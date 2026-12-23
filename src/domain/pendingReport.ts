@@ -14,6 +14,8 @@ import type { SetLogEntry } from './setLog'
 export interface PendingReport {
   id: string
   athleteId: string
+  /** `createdAt` dieses Athleten (`samePerson`); fehlt in älteren Meldungen. */
+  athleteCreatedAt?: string
   /** Konto, dem die Meldung gehört; kein anderes sieht sie oder wird durch sie gesperrt. */
   owner: string | null
   sessionId: string

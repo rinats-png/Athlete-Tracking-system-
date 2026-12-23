@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { ActiveWorkout } from '@/domain/activeWorkout'
+import { personAbsent, type ActiveWorkout } from '@/domain/activeWorkout'
 import { reportedFinish, setsOf } from '@/domain/forgottenWorkout'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { unitPlan } from './bookUnit'
@@ -36,6 +36,8 @@ export function SaveUnitButton({ unit, onSaved, why }: { unit: ActiveWorkout; on
         busy.current = false
       })
   }
+  // Gehört sie jemandem, der gerade nicht vorliegt, gibt es nichts zu sichern.
+  if (personAbsent(unit, app.athletes)) return null
   return (
     <div className="space-y-2">
       {!report && why && <p className="text-[13px] text-ink-secondary">{why}</p>}

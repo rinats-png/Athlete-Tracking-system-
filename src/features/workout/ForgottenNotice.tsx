@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { X } from 'lucide-react'
+import { samePerson } from '@/domain/activeWorkout'
 import { reportCompletion, type PendingReport } from '@/domain/pendingReport'
 import { syncAssignedCompletions } from '@/lib/assignSync'
 import { useLocale } from '@/features/shared/useLocale'
@@ -57,11 +58,11 @@ function PendingAsk() {
   const [later, setLater] = useState<string[]>([])
   useEffect(() => onPendingReportsChange(() => setList(ownPendingReports())), [])
   const find = (r: PendingReport) => {
-    const athlete = athletes.find((a) => a.id === r.athleteId)
+    const athlete = athletes.find((a) => samePerson(r, a))
     return { athlete, block: athlete?.trainingBlocks.find((b) => b.id === r.blockId && b.sessions.some((s) => s.id === r.sessionId)) }
   }
   // Ohne Planeinheit gibt es nichts zu fragen; die Meldung bleibt und sperrt weiter.
-  const open = list.find((r) => r.ask && r.athleteId === activeAthleteId && !later.includes(r.id) && find(r).block)
+  const open = list.find((r) => r.ask && !later.includes(r.id) && find(r).athlete?.id === activeAthleteId && find(r).block)
   if (!open) return null
   const answer = (rpe: number) => {
     const { athlete, block } = find(open)

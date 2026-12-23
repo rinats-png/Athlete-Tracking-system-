@@ -8,6 +8,7 @@ import { Thumb } from '@/components/ui/PhotoCard'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { readActiveWorkout } from '@/lib/activeWorkout'
+import { personAbsent } from '@/domain/activeWorkout'
 import { planMode, statusVisible } from '@/domain/planMode'
 import { METHOD_NOTES, WARMUP_FLOW } from '@/data/mobility'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
@@ -276,14 +277,14 @@ function FreePlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
-  const { data, logFreeSession, workouts, activeAthleteId } = useAppData()
+  const { data, logFreeSession, workouts, activeAthleteId, athletes } = useAppData()
   // Für die Sperren: samt noch nicht gespeicherter Beschwerden.
   const lockBlocks = useLockBlocks()
   const navState = location.state as { session?: StoredPlannedSession; camera?: boolean; warmParts?: number[] } | null
   const fromNav = navState?.session ?? null
   const [resumed] = useState(() => {
     const raw = readActiveWorkout()
-    const d = raw?.kind === 'free' && (raw.athleteId == null || raw.athleteId === activeAthleteId) ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState; warmParts?: number[] } | null) : null
+    const d = raw?.kind === 'free' && (raw.athleteId == null || raw.athleteId === activeAthleteId) && !personAbsent(raw, athletes) ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState; warmParts?: number[] } | null) : null
     return d?.session && Array.isArray(d.session.blocks) && (!fromNav || fromNav.id === d.session.id) ? d : null
   })
   const session = fromNav ?? resumed?.session ?? null

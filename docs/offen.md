@@ -166,6 +166,7 @@ M1, M2, M5, L1 bis L10, N1 bis N4 und E2 sind bearbeitet, nicht neu abgenommen. 
 | Eine **laufende** Einheit (`kydon.workout.active.v1`) samt angekreuzten Beschwerden sieht auch ein anderes Konto am selben Gerät und kann sie beenden oder verwerfen; gebunden ist erst die daraus entstandene Meldung | Betreiber |
 | Eine gemerkte Frage ohne Antwort verfällt nie. Passend wäre das Fenster der Schmerzsperre (14 Tage): danach sperrt die Meldung nichts mehr | Betreiber |
 | Entfernt der **Abgleich** einen Athleten (auf anderem Gerät gelöscht, Team verlassen), bleiben seine gemerkten Meldungen ohne Anzeige auf dem Gerät liegen | Betreiber |
+| Meldung und laufende Einheit gelten nur für die Person (Kennung **und** `createdAt`). Liegt sie nicht vor (Team beigetreten, «bleibt bei mir»), bleibt die Einheit liegen; «Verwerfen» im Konflikthinweis löscht sie weiterhin, ohne die Person zu nennen. Eine zurückgespielte Sicherung derselben Person mit anderem `createdAt` wird von ihren Meldungen nicht gesperrt | Betreiber |
 | «Verwerfen und hier starten» verwirft auch angekreuzte Beschwerden einer begonnenen Einheit | Betreiber |
 | Hinweis zu Nr. 31 und 34 im Planentwurf `/plan/neu`: mit ausgeliefertem Bestand nicht erreichbar (keine Referenz trägt eine Stufe), geprüft nur mit nachgebauten Daten | Sitzung Methoden |
 | Neue Texte und geänderte Übungstexte in sieben Sprachen ohne muttersprachliche Prüfung | Betreiber |

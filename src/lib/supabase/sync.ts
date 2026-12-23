@@ -837,7 +837,7 @@ class Run {
       throw error
     }
     writeSyncState({ ...readSyncState(), pool: this.uid, deleted: stillPending(readSyncState().deleted, state.deleted, pending), conflicts: this.counts().conflicts })
-    followRenamedAthletes(stored.athletes, written.athletes)
+    followRenamedAthletes(stored.athletes, written.athletes, this.uid === this.me)
     return { documents, tombstones, series, embedded, repeat }
   }
 

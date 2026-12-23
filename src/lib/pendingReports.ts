@@ -7,7 +7,7 @@ import type { PendingReport } from '@/domain/pendingReport'
 import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { mine } from '@/lib/deviceAccount'
 import { readAutoSaved, writeAutoSaved } from '@/lib/workoutPrefs'
-import type { ActiveWorkout } from '@/domain/activeWorkout'
+import { samePerson, type ActiveWorkout, type Owned, type Person } from '@/domain/activeWorkout'
 
 const KEY = 'kydon.workout.reports.v1'
 const EVENT = 'kydon:reports'
@@ -40,37 +40,43 @@ export function writePendingReports(list: PendingReport[]): void {
   window.dispatchEvent(new Event(EVENT))
 }
 
-type Person = { id: string; createdAt: string }
-
 /**
  * Der Abgleich hat Athleten eine neue Kennung gegeben (`separate` in
  * `lib/supabase/sync.ts`): Meldungen und laufende Einheit ziehen mit. Erkannt
- * an `createdAt`, das dabei bleibt; nur bei eindeutigem Nachfolger. Der Hinweis
- * nach dem Sichern trägt keine Kennung.
+ * an `createdAt`, das dabei bleibt; nur bei eindeutigem Nachfolger.
+ *
+ * `ownPool`: im eigenen Bestand ist dieselbe Kennung dieselbe Person; gibt der
+ * Abgleich ihr ein anderes `createdAt`, zieht auch das nach. Im Team nie — dort
+ * ist es jemand anderes. Der Hinweis nach dem Sichern trägt keine Kennung.
  */
-export function followRenamedAthletes(before: Person[], after: Person[]): void {
-  const moved = new Map<string, string>()
+export function followRenamedAthletes(before: Person[], after: Person[], ownPool: boolean): void {
+  const moved: [Person, Person][] = []
   for (const a of before) {
     if (after.some((x) => x.id === a.id && x.createdAt === a.createdAt)) continue
-    const next = after.filter((x) => x.createdAt === a.createdAt && !before.some((b) => b.id === x.id))
-    if (next.length === 1) moved.set(a.id, next[0].id)
+    const renamed = after.filter((x) => x.createdAt === a.createdAt && !before.some((b) => b.id === x.id))
+    const next = renamed.length === 1 ? renamed[0] : ownPool ? after.find((x) => x.id === a.id) : undefined
+    if (next) moved.push([a, next])
   }
-  if (moved.size === 0) return
+  const to = (x: Owned) => moved.find(([a]) => samePerson(x, a))?.[1]
+  const follow = <T extends Owned>(x: T): T => {
+    const next = to(x)
+    return next ? { ...x, athleteId: next.id, ...(x.athleteCreatedAt ? { athleteCreatedAt: next.createdAt } : {}) } : x
+  }
   const reports = readPendingReports()
-  if (reports.some((r) => moved.has(r.athleteId))) writePendingReports(reports.map((r) => ({ ...r, athleteId: moved.get(r.athleteId) ?? r.athleteId })))
-  const rename = (w: ActiveWorkout): ActiveWorkout => ({ ...w, ...(w.athleteId ? { athleteId: moved.get(w.athleteId) ?? w.athleteId } : {}), ...(w.parent ? { parent: rename(w.parent) } : {}) })
+  if (reports.some(to)) writePendingReports(reports.map(follow))
+  const rename = (w: ActiveWorkout): ActiveWorkout => ({ ...follow(w), ...(w.parent ? { parent: rename(w.parent) } : {}) })
   const running = readActiveWorkout()
-  if (running) writeActiveWorkout(rename(running))
+  if (running && (to(running) || (running.parent && to(running.parent)))) writeActiveWorkout(rename(running))
 }
 
 /**
  * Löschen heisst auch hier löschen: die Meldungen des angemeldeten Kontos, mit
- * `athleteId` nur die dieses Athleten. Ohne (alles löschen) gehen auch dessen
+ * `athlete` nur die dieser Person. Ohne (alles löschen) gehen auch dessen
  * laufende Einheit und der Hinweis mit. Andere Konten behalten ihre.
  */
-export function forgetReports(athleteId?: string): void {
-  writePendingReports(readPendingReports().filter((r) => !(mine(r.owner) && (athleteId == null || r.athleteId === athleteId))))
-  if (athleteId != null) return
+export function forgetReports(athlete?: Person): void {
+  writePendingReports(readPendingReports().filter((r) => !(mine(r.owner) && (!athlete || samePerson(r, athlete)))))
+  if (athlete) return
   const running = readActiveWorkout()
   if (running && mine(running.user)) writeActiveWorkout(null)
   const notice = readAutoSaved()

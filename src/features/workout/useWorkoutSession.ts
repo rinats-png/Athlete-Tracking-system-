@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { pauseWorkout, resumeWorkout, startWorkout, touchWorkout, validPlannedMin, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
+import { pauseWorkout, personAbsent, resumeWorkout, startWorkout, touchWorkout, validPlannedMin, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
 import { readActiveWorkout, useActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { useWakeLock } from '@/lib/useWakeLock'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -28,7 +28,8 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
   // Trainer: derselbe Plan bei zwei Athleten hat dieselbe Adresse — die Einheit gehört nur einem.
   const { activeAthleteId: athleteId, athletes } = useAppData()
   // Eine Kennung, die es nicht mehr gibt (Abgleich), sperrt die Einheit nicht aus.
-  const sameAthlete = useCallback((w: ActiveWorkout) => w.athleteId == null || w.athleteId === athleteId || !athletes.some((a) => a.id === w.athleteId), [athleteId, athletes])
+  const sameAthlete = useCallback((w: ActiveWorkout) => !personAbsent(w, athletes) && (w.athleteId == null || w.athleteId === athleteId || !athletes.some((a) => a.id === w.athleteId)), [athleteId, athletes])
+  const athleteCreatedAt = athletes.find((a) => a.id === athleteId)?.createdAt
   const owns = useCallback((w: ActiveWorkout) => {
     if (path == null || w.path !== path || !sameAthlete(w)) return false
     const other = (w.data as { session?: { id?: unknown } } | null)?.session?.id
@@ -42,7 +43,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
   const parked = mine == null && active?.parent && owns(active.parent) ? active.parent : null
   const begin = (data: unknown): ActiveWorkout | null => {
     if (input.path == null) return null
-    const fresh = startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data, plannedMin: input.plannedMin, athleteId })
+    const fresh = startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data, plannedMin: input.plannedMin, athleteId, athleteCreatedAt })
     const cur = readActiveWorkout()
     // Eine schon ruhende Einheit bleibt ruhen, auch wenn die darüber ersetzt wird: sonst gingen ihre Sätze verloren.
     const parent = cur && (isParent(cur) ? cur : (cur.parent ?? null))
@@ -57,8 +58,8 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     if (started.current || input.path == null || input.autoStart === false) return
     started.current = true
     if (readActiveWorkout()) return
-    writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data: input.data, plannedMin: input.plannedMin, athleteId }))
-  }, [input.kind, input.title, input.path, input.data, input.autoStart, input.plannedMin, athleteId])
+    writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data: input.data, plannedMin: input.plannedMin, athleteId, athleteCreatedAt }))
+  }, [input.kind, input.title, input.path, input.data, input.autoStart, input.plannedMin, athleteId, athleteCreatedAt])
 
   // Geplante Dauer nachtragen (Zwischenstand von vorher oder Plan erst später geladen) — keine Aktivität.
   const plannedMin = validPlannedMin(input.plannedMin) ? input.plannedMin : undefined

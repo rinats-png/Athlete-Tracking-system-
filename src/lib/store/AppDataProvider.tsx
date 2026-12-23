@@ -77,6 +77,7 @@ import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
 import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
+import { samePerson } from '@/domain/activeWorkout'
 import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
@@ -1373,11 +1374,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // Für den Abgleich vormerken — sonst holt er den Athleten vom Server zurück.
         // Sofort, nicht nachgeladen: wird die App jetzt geschlossen, muss die Marke stehen.
         markAthleteDeleted(id)
-        forgetReports(id)
-        // Die laufende Einheit der gelöschten Person geht mit ihr.
-        const running = readActiveWorkout()
-        if (running?.athleteId === id) writeActiveWorkout(running.parent && running.parent.athleteId !== id ? running.parent : null)
-        else if (running?.parent?.athleteId === id) writeActiveWorkout({ ...running, parent: undefined })
+        const gone = latest().athletes.find((a) => a.id === id)
+        if (gone) {
+          forgetReports(gone)
+          // Die laufende Einheit der gelöschten Person geht mit ihr.
+          const running = readActiveWorkout()
+          if (running && samePerson(running, gone)) writeActiveWorkout(running.parent && !samePerson(running.parent, gone) ? running.parent : null)
+          else if (running?.parent && samePerson(running.parent, gone)) writeActiveWorkout({ ...running, parent: undefined })
+        }
         commitStore({
           ...latest(),
           athletes: rest,

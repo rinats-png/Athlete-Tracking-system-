@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
-import { AT, FakeServer, USER, device, filledStore, syncRun } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, device, filledStore, syncRun } from './syncServer'
 import { CURRENT_SCHEMA_VERSION } from '../src/lib/store/schema'
 
 /**
@@ -99,13 +99,13 @@ test('P2: Athlet löschen nimmt seine Meldungen und seine laufende Einheit mit, 
   s.role = 'coach'
   await put(page, STORE, s)
   await put(page, ACTIVE, { ...runningUnit({ finish: { rpe: null, minutes: null, feedback: null, pain: true } }), athleteId: 'a-zwei', user: '00000000-0000-4000-8000-000000000001' })
-  await put(page, REPORTS, [report('r-eins', first, '00000000-0000-4000-8000-000000000001'), report('r-zwei', 'a-zwei', '00000000-0000-4000-8000-000000000001'), report('r-fremd', 'a-zwei', OTHER)])
+  await put(page, REPORTS, [report('r-eins', first, '00000000-0000-4000-8000-000000000001'), report('r-zwei', 'a-zwei', '00000000-0000-4000-8000-000000000001'), report('r-andere', 'a-zwei', '00000000-0000-4000-8000-000000000001', { athleteCreatedAt: '2000-01-01T00:00:00.000Z' }), report('r-fremd', 'a-zwei', OTHER)])
   await page.goto('/profil')
   const row = page.locator('li').filter({ hasText: 'Zweite Person' })
   await row.getByRole('button', { name: 'Athlet löschen' }).click()
   await row.getByRole('button', { name: 'Endgültig löschen' }).click()
   await expect.poll(async () => (await read(page, STORE)).athletes.length).toBe(1)
-  expect(await ids(page)).toEqual(['r-eins', 'r-fremd'])
+  expect(await ids(page), '«r-andere» stammt von einer anderen Person mit derselben Kennung').toEqual(['r-andere', 'r-eins', 'r-fremd'])
   expect(await read(page, ACTIVE)).toBeNull()
 })
 
@@ -117,4 +117,83 @@ test('P2: «Gerät leeren» räumt Meldungen und laufende Einheit (alle Konten)'
   await page.getByTestId('sign-out-wipe-confirm').click()
   // Danach lädt die App neu: beides in einem Zug lesen.
   await expect.poll(() => page.evaluate((k) => k.map((x) => localStorage.getItem(x)), [REPORTS, ACTIVE]).catch(() => 'lädt')).toEqual([null, null])
+})
+
+const HOUR = 3_600_000
+/** Bestand mit eigener Person (`athlete-1`) samt Plan; `createdAt` unterscheidet die Personen. */
+const person = (createdAt: string) => {
+  const store = filledStore()
+  Object.assign(store.athletes[0], { createdAt, trainingBlocks: [block(false)] })
+  return store
+}
+const blocked = async (page: Page, expected: boolean) => {
+  await page.goto('/plan/block')
+  await page.getByTestId('own-adjust-10').click()
+  await expect(page.getByTestId('own-adjust-blocked')).toHaveCount(expected ? 1 : 0)
+}
+
+test('P3: Beitritt mit «bleibt bei mir»: Meldung und laufende Einheit gelten nicht für die Person des Teams, nach der Rückkehr wieder für die eigene', async ({ browser }) => {
+  test.setTimeout(150_000)
+  const server = new FakeServer()
+  server.pools = { [TRAINER]: TRAINER }
+  const owner = (await device(browser, server, person('2026-03-03T08:00:00.000Z'))).page
+  await syncRun(owner)
+  const { context, page } = await device(browser, server, person('2026-02-02T08:00:00.000Z'), { 'kydon.sensitive.consent.v1': CONSENT }, TRAINER)
+  await syncRun(page)
+  // Vergessene Einheit mit Schmerz ohne Anstrengung: die App merkt die Meldung selbst.
+  const old = { ...runningUnit({ finish: { rpe: null, minutes: null, feedback: null, pain: true } }), startedAt: Date.now() - 5 * HOUR, lastActiveAt: Date.now() - 4 * HOUR, athleteId: 'athlete-1', user: TRAINER }
+  await put(page, ACTIVE, old)
+  await page.goto('/')
+  await expect(page.getByTestId('report-ask')).toBeVisible()
+  await blocked(page, true)
+  // Eine zweite Einheit über den echten Player beginnen, mit Sätzen.
+  await page.goto(unitPath)
+  await expect.poll(async () => (await read(page, ACTIVE))?.path).toBe(unitPath)
+  const fresh = await read(page, ACTIVE)
+  const running = { ...fresh, data: runningUnit({ finish: { rpe: null, minutes: null, feedback: null, pain: true } }).data }
+  await put(page, ACTIVE, running)
+
+  await page.evaluate(() => localStorage.setItem('kydon.team.carry', 'keep'))
+  server.pools = { [TRAINER]: USER }
+  await syncRun(page)
+  expect((await athlete(page)).createdAt).toBe('2026-03-03T08:00:00.000Z')
+  const before = (await athlete(page)).workouts.length
+  await expect.soft(page.getByTestId('report-ask'), 'Frage beim Team-Athleten').toHaveCount(0)
+  await blocked(page, false)
+  await page.goto(unitPath)
+  await expect(page.getByTestId('workout-conflict')).toBeVisible()
+  await expect(page.getByTestId('unit-save')).toHaveCount(0)
+  // Auch vergessen wird sie nicht in die fremde Person gespeichert; sie bleibt liegen.
+  await put(page, ACTIVE, { ...running, lastActiveAt: Date.now() - 4 * HOUR })
+  await page.goto('/')
+  await page.waitForTimeout(3_000)
+  expect((await athlete(page)).workouts.length).toBe(before)
+  expect((await read(page, ACTIVE))?.path).toBe(unitPath)
+  expect((await read(page, REPORTS)).length).toBe(1)
+
+  server.pools = { [TRAINER]: TRAINER }
+  await syncRun(page)
+  await syncRun(page)
+  expect((await athlete(page)).createdAt).toBe('2026-02-02T08:00:00.000Z')
+  await expect(page.getByTestId('report-ask').first()).toBeVisible()
+  await expect.poll(() => read(page, ACTIVE)).toBeNull()
+  expect((await read(page, REPORTS)).length).toBe(2)
+  await blocked(page, true)
+  await context.close()
+})
+
+test('P3: Eigener Bestand, zweites Gerät: ändert der Abgleich nur `createdAt` derselben Person, sperrt die Meldung weiter', async ({ browser }) => {
+  test.setTimeout(90_000)
+  const server = new FakeServer()
+  const first = (await device(browser, server, person('2026-03-03T08:00:00.000Z'))).page
+  await syncRun(first)
+  const { context, page } = await device(browser, server, person('2026-02-02T08:00:00.000Z'), {
+    [REPORTS]: JSON.stringify([report('r-mein', 'athlete-1', USER, { athleteCreatedAt: '2026-02-02T08:00:00.000Z' })]),
+    'kydon.sensitive.consent.v1': CONSENT,
+  })
+  await syncRun(page)
+  const a = await athlete(page)
+  expect((await read(page, REPORTS))[0].athleteCreatedAt).toBe(a.createdAt)
+  await blocked(page, true)
+  await context.close()
 })
