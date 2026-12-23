@@ -7379,6 +7379,7 @@
     "noneRunning": "Ahora no hay ningún plan en marcha. Tus planes guardados están en la vista del bloque.",
     "assignLocked": "La asignación de planes no está activada en esta versión.",
     "programLocked": "Este programa no está activado en esta versión.",
+    "programsHidden": "Hay más programas que no están activados en esta versión: aún falta su revisión por especialistas.",
     "emptyBody": "Crea tu propio plan o entrena libremente.",
     "why": "Este bloque busca: {{intents}}. Las sesiones se han creado a mano.",
     "overrideNote": "Tú decides. Cada cambio del plan queda visible con su motivo."

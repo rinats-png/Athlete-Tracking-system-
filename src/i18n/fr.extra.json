@@ -7379,6 +7379,7 @@
     "noneRunning": "Aucun plan n’est en cours. Tes plans enregistrés se trouvent dans la vue du bloc.",
     "assignLocked": "L’attribution de plans n’est pas activée dans cette version.",
     "programLocked": "Ce programme n’est pas activé dans cette version.",
+    "programsHidden": "D’autres programmes ne sont pas activés dans cette version : leur vérification par des spécialistes est encore en attente.",
     "emptyBody": "Crée ton propre plan ou entraîne-toi librement.",
     "why": "Ce bloc vise : {{intents}}. Les séances ont été créées à la main.",
     "overrideNote": "C’est toi qui décides. Chaque modification du plan reste visible avec son motif."

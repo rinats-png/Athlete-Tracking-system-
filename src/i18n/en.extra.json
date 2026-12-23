@@ -7379,6 +7379,7 @@
     "noneRunning": "No plan is running right now. You find your saved plans in the block view.",
     "assignLocked": "Assigning plans is not switched on in this version.",
     "programLocked": "This programme is not switched on in this version.",
+    "programsHidden": "More programmes are not switched on in this version: their expert review is still pending.",
     "emptyBody": "Build your own plan or train freely.",
     "why": "This block aims at: {{intents}}. The sessions were created by hand.",
     "overrideNote": "You decide. Every change to the plan stays visible with its reason."

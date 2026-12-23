@@ -7379,6 +7379,7 @@
     "noneRunning": "Ingen plan kører lige nu. Dine gemte planer findes i blokvisningen.",
     "assignLocked": "Tildeling af planer er ikke slået til i denne version.",
     "programLocked": "Dette program er ikke slået til i denne version.",
+    "programsHidden": "Flere programmer er ikke slået til i denne version: Den faglige gennemgang mangler endnu.",
     "emptyBody": "Byg din egen plan eller træn frit.",
     "why": "Denne blok sigter mod: {{intents}}. Træningspassene er oprettet i hånden.",
     "overrideNote": "Du bestemmer. Hver ændring i planen vises med begrundelse."

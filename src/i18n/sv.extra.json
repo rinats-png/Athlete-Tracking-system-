@@ -7379,6 +7379,7 @@
     "noneRunning": "Inget schema pågår just nu. Dina sparade scheman finns i blockvyn.",
     "assignLocked": "Att tilldela planer är inte påslaget i den här versionen.",
     "programLocked": "Det här programmet är inte påslaget i den här versionen.",
+    "programsHidden": "Fler program är inte påslagna i den här versionen: den sakkunniga granskningen återstår.",
     "emptyBody": "Bygg ditt eget schema eller träna fritt.",
     "why": "Det här blocket siktar på: {{intents}}. Passen är skapade för hand.",
     "overrideNote": "Du bestämmer. Varje ändring i schemat syns med sin anledning."

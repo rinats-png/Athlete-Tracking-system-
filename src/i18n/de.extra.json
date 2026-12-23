@@ -7379,6 +7379,7 @@
     "noneRunning": "Gerade läuft kein Plan. Deine gespeicherten Pläne findest du in der Blockansicht.",
     "assignLocked": "Pläne zuweisen ist in dieser Fassung nicht eingeschaltet.",
     "programLocked": "Dieses Programm ist in dieser Fassung nicht eingeschaltet.",
+    "programsHidden": "Weitere Programme sind in dieser Fassung nicht eingeschaltet: Ihre fachliche Prüfung steht noch aus.",
     "emptyBody": "Bau dir deinen eigenen Plan oder trainiere frei.",
     "why": "Dieser Block verfolgt: {{intents}}. Die Einheiten sind von Hand angelegt.",
     "overrideNote": "Du entscheidest. Jede Änderung am Plan bleibt mit Grund sichtbar."

@@ -5,7 +5,7 @@ import { adviceModeOf } from '../src/domain/planMode'
 import { normalizeClock } from '../src/domain/workoutClock'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
-import { openDemo, openGuest } from './helpers'
+import { openDemo, openGuest, PLAN_LIVE, PLAN_OFF_REASON, PLAN_ON } from './helpers'
 
 /**
  * Betreiberentscheidung 08, Nr. 10: Ungeprüfte Trainingsregeln erzeugen keine
@@ -200,4 +200,13 @@ test('Zieltempo aus dem Laufzeittest nur mit dem Schalter', async ({ page }) => 
   await go(page, `/plan/heute?s=s-a&d=${today}&auto=1`)
   await expect(page.getByTestId('start-sheet')).toBeVisible()
   await expect(page.getByTestId('start-sheet-pace-test')).toHaveCount(process.env.VITE_PLAN_ADVICE === 'preview' ? 1 : 0)
+})
+
+test('Fertige Pläne: fehlende ungeprüfte Programme werden genannt, nicht verschwiegen', async ({ page }) => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
+  await openGuest(page)
+  await page.goto('/plan/programme', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('prog-count')).toBeVisible()
+  await expect(page.getByTestId('prog-PLN_STR_BASE_8W')).toHaveCount(PLAN_LIVE ? 0 : 1)
+  await expect(page.getByTestId('prog-hidden')).toHaveCount(PLAN_LIVE ? 1 : 0)
 })

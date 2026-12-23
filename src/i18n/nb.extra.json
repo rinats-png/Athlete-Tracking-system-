@@ -7379,6 +7379,7 @@
     "noneRunning": "Ingen plan er i gang akkurat nå. De lagrede planene finner du i blokkvisningen.",
     "assignLocked": "Tildeling av planer er ikke slått på i denne versjonen.",
     "programLocked": "Dette programmet er ikke slått på i denne versjonen.",
+    "programsHidden": "Flere programmer er ikke slått på i denne versjonen: Den faglige gjennomgangen gjenstår.",
     "emptyBody": "Lag din egen plan eller tren fritt.",
     "why": "Denne blokken sikter mot: {{intents}}. Øktene er laget for hånd.",
     "overrideNote": "Du bestemmer. Hver endring i planen vises med begrunnelse."

@@ -7379,6 +7379,7 @@
     "noneRunning": "Er loopt nu geen plan. Je opgeslagen plannen vind je in de blokweergave.",
     "assignLocked": "Plannen toewijzen is in deze versie niet ingeschakeld.",
     "programLocked": "Dit programma is in deze versie niet ingeschakeld.",
+    "programsHidden": "Meer programma’s zijn in deze versie niet ingeschakeld: de vakinhoudelijke controle moet nog gebeuren.",
     "emptyBody": "Maak je eigen plan of train vrij.",
     "why": "Dit blok richt zich op: {{intents}}. De trainingen zijn met de hand aangemaakt.",
     "overrideNote": "Jij beslist. Elke wijziging in het plan blijft met reden zichtbaar."
