@@ -29,5 +29,6 @@
 27. Von Hand abrufen: Rohdaten Houtkamp 2026 (10.17605/OSF.IO/RMBQV, Lizenz zuerst ansehen).
 28. Sprungprofil (Kraft-Geschwindigkeits-Profil aus Sprüngen): so lassen (Wert mit Vorbehalt, ohne Veränderung, Bestleistung und Ziel) oder ruhen lassen? Empfehlung: so lassen; eine Plausibilitätsgrenze nur mit Quelle.
 29. Preistext «Welche Achse für deine Disziplin am meisten bringt»: verspricht eine Wirkung, die nicht belegt ist. Vorschlag: «Wo dein Stand unter der Anforderung deiner Disziplin liegt». Freigeben?
+30. Ruhetag: a) Zählt eine Einheit mit Belastung null als Training oder als Ruhe? b) Alte Tage ohne Eintrag gesammelt als Ruhetage bestätigen lassen? c) Ruhetage auch dem verbundenen Trainer zeigen (braucht Migration und geänderten Freigabetext)? Folge der neuen Regel: Alte Bestände zeigen Belastungsverhältnis und Monotonie erst, wenn fehlende Tage nachgetragen sind.
 
 Zur Kenntnis, entschieden und jederzeit umkehrbar: In der Schwächenanalyse fallen Rang und «Hebel»-Zahl weg (gerechnet aus eigenen Festlegungen, ohne Quelle). Die Fläche bleibt und zeigt je Achse Anforderung und eigenen Stand mit Vergleichsgruppe nebeneinander.
