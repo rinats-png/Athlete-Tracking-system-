@@ -225,19 +225,28 @@ def pmc_zu_pmid(pmcids):
     return aus
 
 
-def crossref(dois):
-    """DOI -> (gefunden, Vermerke, Titel) aus «updated-by», dort stehen auch die Einträge von Retraction Watch."""
-    aus = {d: (False, [], '') for d in dois}
+def crossref_werk(m):
+    vermerke = [
+        {'art': CROSSREF_ARTEN[u.get('type', '').lower()], 'fundstelle': f"Crossref: {u.get('DOI')} ({u.get('source', 'publisher')})", 'pmid': None}
+        for u in m.get('updated-by', []) if u.get('type', '').lower() in CROSSREF_ARTEN
+    ]
+    titel = (m.get('title') or [''])[0]
+    if re.match(r'\W*(retracted|withdrawn)\b', titel, re.I) and not vermerke:
+        vermerke.append({'art': 'rueckzug', 'fundstelle': 'Crossref: Titel', 'pmid': None})
+    return True, vermerke, titel
+
+
+def crossref(dois, bekannte_luecken=()):
+    """DOI -> (gefunden, Vermerke, Titel) aus «updated-by», dort stehen auch die Einträge von Retraction Watch.
+    Die Sammelabfrage lässt gelegentlich eine vorhandene DOI weg; was neu fehlt, wird deshalb einzeln nachgefragt."""
+    aus = {}
     frage = {'filter': ','.join('doi:' + d for d in dois), 'rows': 2 * len(dois)}
     for m in json.loads(holen(CROSSREF + '?' + urllib.parse.urlencode(frage)))['message']['items']:
-        vermerke = [
-            {'art': CROSSREF_ARTEN[u.get('type', '').lower()], 'fundstelle': f"Crossref: {u.get('DOI')} ({u.get('source', 'publisher')})", 'pmid': None}
-            for u in m.get('updated-by', []) if u.get('type', '').lower() in CROSSREF_ARTEN
-        ]
-        titel = (m.get('title') or [''])[0]
-        if re.match(r'\W*(retracted|withdrawn)\b', titel, re.I) and not vermerke:
-            vermerke.append({'art': 'rueckzug', 'fundstelle': 'Crossref: Titel', 'pmid': None})
-        aus[m['DOI'].lower()] = (True, vermerke, titel)
+        aus[m['DOI'].lower()] = crossref_werk(m)
+    for d in dois:
+        if d not in aus:
+            roh = None if d in bekannte_luecken else holen(CROSSREF + '/' + urllib.parse.quote(d, safe='/'))
+            aus[d] = crossref_werk(json.loads(roh)['message']) if roh else (False, [], '')
     return aus
 
 
@@ -263,6 +272,7 @@ def main():
     p.add_argument('--ordner', type=Path, help='Zwischenspeicher für Crossref-Antworten, ausserhalb des Repositorys')
     a = p.parse_args()
 
+    alt = json.loads(ERGEBNIS.read_text(encoding='utf-8')) if ERGEBNIS.exists() else None
     ausfaelle = []  # Dienst antwortet nicht brauchbar
     funde = sammeln()
     print({k: len(v) for k, v in funde.items()}, flush=True)
@@ -297,7 +307,7 @@ def main():
         # Kommas trennen im Filter; solche Kennungen sind ohnehin Lesefehler.
         for paket in pakete([d for d in ausserhalb if d not in bekannt], 40):
             try:
-                bekannt.update(crossref(paket))
+                bekannt.update(crossref(paket, alt['nicht_zuordenbar']['doi'] if alt else ()))
             except (RuntimeError, urllib.error.HTTPError):
                 ohne_antwort += paket
             time.sleep(1)
@@ -371,7 +381,6 @@ def main():
         s = {('quelle', q['doi'] or q['pmid'], v['art'], v['fundstelle']) for q in d['quellen'] for v in q['vermerke']}
         return s | {('zitiert', q['doi'] or q['pmid'], v['art'], u) for q in d['in_uebersichten'] for v in q['vermerke'] for u in q['zitiert_in']}
 
-    alt = json.loads(ERGEBNIS.read_text(encoding='utf-8')) if ERGEBNIS.exists() else None
     frisch = schluessel(neu) - (schluessel(alt) if alt else set())
     print(json.dumps(neu['zahlen'], ensure_ascii=False))
     for f in sorted(frisch, key=str):
@@ -383,6 +392,7 @@ def main():
             luecken += [f'{art} {k}: vom Dienst nicht zurückgegeben' for k in sorted(set(liste) - set(alt['nicht_zuordenbar'].get(art, [])))]
         vorher = {u['pmid']: u['mit_kennung'] for u in alt['uebersichten']}
         luecken += [f'Übersicht {k}: nur {angaben[k][1]} statt {vorher[k]} zitierte Arbeiten mit Kennung' for k in sorted(uebersichten) if angaben[k][1] < vorher.get(k, 0)]
+        luecken += [f'Übersicht {k}: nicht mehr gefunden' for k in sorted(set(vorher) - set(uebersichten))]
     for z in luecken:
         print('UNVOLLSTÄNDIG:', z)
     if a.schreiben:

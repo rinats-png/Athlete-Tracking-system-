@@ -32,6 +32,9 @@ class Netz:
     def __init__(self, **stoerung):
         self.s = stoerung
 
+    def werk(self, doi):
+        return {'DOI': doi, 'title': ['T'], 'updated-by': [{'type': 'retraction', 'DOI': '10.1000/r'}] if self.s.get('crossref_rueckzug') else []}
+
     def __call__(self, url, daten=None, versuche=6):
         s = self.s
         if 'efetch' in url:
@@ -40,14 +43,15 @@ class Netz:
         if 'esearch' in url:
             if s.get('esearch_fehler'):
                 return json.dumps({'esearchresult': {'ERROR': 'Search Backend failed'}}).encode()
-            ids = [p for d, p in DOIS.items() if f'"{d}"' in daten['term']]
+            ids = [p for d, p in DOIS.items() if f'"{d}"' in daten['term'] and p not in s.get('suche_ohne', ())]
             return json.dumps({'esearchresult': {'count': str(len(ids)), 'idlist': ids}}).encode()
         if 'idconv' in url:
             return json.dumps({'records': [] if s.get('idconv_leer') else [{'requested-id': 'PMC1000001', 'pmid': 22222222}]}).encode()
         if 'crossref' in url:
+            if '/works/' in url:  # Einzelabruf
+                return None if s.get('crossref_leer') else json.dumps({'message': self.werk(urllib.parse.unquote(url.split('/works/')[1]))}).encode()
             dois = [f[4:] for f in urllib.parse.parse_qs(urllib.parse.urlparse(url).query)['filter'][0].split(',')]
-            treffer = [{'DOI': d, 'title': ['T'], 'updated-by': [{'type': 'retraction', 'DOI': '10.1000/r'}] if s.get('crossref_rueckzug') else []}
-                       for d in dois if d == '10.2000/b' and not s.get('crossref_leer')]
+            treffer = [self.werk(d) for d in dois if d in ('10.2000/b', '10.1000/m') and not s.get('crossref_leer') and not s.get('sammelabfrage_leer')]
             return json.dumps({'message': {'items': treffer}}).encode()
         return json.dumps({'referenceList': {'reference': []}}).encode()
 
@@ -96,8 +100,18 @@ class Rueckkehrcode(unittest.TestCase):
         self.unvollstaendig(esearch_fehler=True, crossref_leer=True)
         self.unvollstaendig(esearch_fehler=True)
 
+    def test_suche_laesst_eine_uebersicht_weg(self):
+        # Crossref kennt sie, ihre Literaturliste bliebe aber ungeprüft.
+        code, aus = self.lauf(suche_ohne=('44444444',), zurueckgezogen=('33333333',))
+        self.assertEqual(code, 2, aus)
+        self.assertIn('Übersicht 44444444', aus)
+
     def test_crossref_kennt_eine_doi_nicht_mehr(self):
         self.unvollstaendig(crossref_leer=True)
+
+    def test_sammelabfrage_laesst_eine_doi_weg(self):
+        self.assertEqual(self.lauf(sammelabfrage_leer=True)[0], 0)
+        self.assertEqual(self.lauf(sammelabfrage_leer=True, crossref_rueckzug=True)[0], 1)
 
     def test_neuer_vermerk_und_luecke(self):
         code, aus = self.lauf(zurueckgezogen=('11111111',), idconv_leer=True)

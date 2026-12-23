@@ -22,7 +22,7 @@ die App eine Zahl nennt, zitiert eine zurückgezogene Arbeit; in dieser Zahl ste
 
 | Quelle | Vermerk | Abhängige Stelle | Vorschlag |
 |---|---|---|---|
-| Quintana-Cepedal 2025, Copenhagen-Übung, [10.1111/sms.70119](https://doi.org/10.1111/sms.70119) | [Rückzug](https://doi.org/10.1111/sms.70287) | App: keine, der Link wurde schon entfernt (K-70). Nur `docs/r12/abnahmemappe` | nichts zu tun |
+| Quintana-Cepedal 2025, Copenhagen-Übung, [10.1111/sms.70119](https://doi.org/10.1111/sms.70119) | [Rückzug](https://doi.org/10.1111/sms.70287) | App: keine, der Link wurde schon entfernt (K-70). Sonst `docs/r12/abnahmemappe` und das Übungsregister in `content/library`, dessen Korrekturdatei den Link vor dem Bau entfernt | nichts zu tun |
 | Beachtennis, Schulterbeweglichkeit 2025, [10.1186/s13018-025-05600-x](https://doi.org/10.1186/s13018-025-05600-x) | [Rückzug](https://doi.org/10.1186/s13018-025-06295-w) | `referenzdb/verzeichnis-bewegung.json` | Eintrag ausschliessen |
 | Judo-Fallschule bei Älteren 2023, [10.1589/jpts.35.146](https://doi.org/10.1589/jpts.35.146) | [Rückzug](https://doi.org/10.1589/jpts.35.146r1) | Übungsvorschläge 12 und 13 (`referenzdb/UEBUNGEN-PRUEFUNG.md`, `uebungen/vorschlaege.json`), nicht in der App | Quelle streichen, Vorschläge neu belegen oder verwerfen |
 | Fussballspielerinnen, Abstand zwischen Spielen 2023, [10.52082/jssm.2023.614](https://doi.org/10.52082/jssm.2023.614) | [Rückzug](https://doi.org/10.52082/jssm.2025.712) | nur über die nächste Zeile | siehe dort |
@@ -86,5 +86,5 @@ python3 -I scripts/referenzdb/rueckzuege.py --schreiben  # rueckzuege.json neu s
 
 Rückkehrcode 0: nichts Neues, 1: neuer Vermerk (Zeilen mit «NEU»), 2: unvollständig geprüft oder abgebrochen, dann wiederholen. Unvollständig
 heisst auch: Eine Kennung, die beim letzten gespeicherten Lauf gefunden wurde, kam nicht zurück (Zeilen mit «UNVOLLSTÄNDIG», auch bei 1 möglich). Prüffälle ohne Netz:
-`scripts/referenzdb/test_rueckzuege.py`. Neue Vermerke hier von Hand beurteilen.
+`scripts/referenzdb/test_rueckzuege.py`. `--schreiben` nur, wenn keine Lücke offen ist: Es speichert auch Lücken, und die meldet der nächste Lauf nicht mehr. Neue Vermerke hier von Hand beurteilen.
 Werte der App ändert erst eine zweite Prüfung.
