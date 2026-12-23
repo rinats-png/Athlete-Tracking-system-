@@ -155,7 +155,7 @@ export type ExclusionReason =
  *                       dem niedrigsten belegten Wert der Gruppe
  *   range_only          belegt ist nur ein Bereich, kein Rang (gesperrte Stützstelle)
  *   implausible_value   der gespeicherte Wert kann kein Messwert sein
- *   age_open            die Altersgrenze der Quelle ist für dieses Alter ungeklärt
+ *   age_open            die Quelle nennt eine Altersgrenze ihrer Gruppe nicht
  *   comparison_locked   belegte Norm, Fremdvergleich gesperrt (Protokoll weicht ab)
  *   missing_condition   eine Pflichtvorgabe fehlt (Last, Bahnlänge …)
  *   old_protocol        nach einer früheren Anleitung gemessen (protocolRevision.ts)
@@ -213,7 +213,7 @@ export const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
 function gapOfComparison({ entry, percentileRange, shown }: ReferenceComparison): RatingGap {
   if (shown?.tier === 'orientation') return 'small_sample'
   if (entry.fieldRanking) return 'field_only'
-  if (entry.orientationOnly) return 'orientation_only'
+  if (entry.orientationOnly && entry.method !== 'mean') return 'orientation_only'
   if (percentileRange) return percentileRange.to == null ? 'above_range' : percentileRange.from == null ? 'below_range' : 'range_only'
   return shown?.center?.kind === 'median' ? 'median_only' : shown?.center ? 'mean_only' : 'anchor_only'
 }
@@ -265,6 +265,8 @@ function rank(c: ReferenceComparison, disciplineIds: string[]): number {
   score += { A: 30, B: 20, C: 10, D: 0 }[entry.quality]
   if (ratable(c)) score += 5
   else if (c.percentFromMedian != null || c.percentFromMean != null || c.nearCenter) score += 2
+  // Nur Cooper-Test: Dort zählt ein belegter Bereich so viel wie ein Abstand zur Mitte. Bei den Kraftübungen rückte sonst die Relativkraft vor die eigene Klasse.
+  else if (entry.testSlug === 'cooper_12min' && (c.shown?.percentiles?.length ?? 0) > 1) score += 2
   return score
 }
 
@@ -379,7 +381,7 @@ export function referencedChoices(testSlug: string, key: string, person?: Subjec
     return !reason || reason.endsWith('_unknown')
   }
   const wanted = REFERENCES.flatMap((e) =>
-    e.testSlug === testSlug && !e.orientationOnly && e.requires?.values?.[key] != null && fits(e) ? [e.requires.values[key]] : [],
+    e.testSlug === testSlug && (!e.orientationOnly || e.method === 'mean') && e.requires?.values?.[key] != null && fits(e) ? [e.requires.values[key]] : [],
   )
   return [...new Set(wanted)]
 }

@@ -32,8 +32,8 @@ export const VARIANT_CODES = {
   raceTime: { 1: 'official_competition', 2: 'test_or_training' },
   /** Bremslast in Promille des Körpergewichts (75 = 7,5 %) */
   brakeLoad: { 75: '7_5_percent', 90: '9_percent', 100: '10_percent' },
-  /** Wann die Haltezeit endet: beim ersten Absinken oder nach einer erlaubten Korrektur */
-  stopRule: { 1: 'first_drop', 2: 'one_correction' },
+  /** Wann die Haltezeit endet: beim ersten Absinken, nach einer erlaubten Korrektur oder nach dem Ablauf von 10.3390/app15052722 (Band 3 cm unter dem Becken, Ende beim zweiten Kontakt); 4 zählt jeden Formfehler, eine Korrektur (10.1186/s12889-018-5891-x) */
+  stopRule: { 1: 'first_drop', 2: 'one_correction', 3: 'one_warning_hip_band', 4: 'one_warning_any_fault' },
   /** Last eines festen Workouts: wie in der Anleitung oder abgeändert */
   workoutLoad: { 1: 'as_prescribed', 2: 'scaled' },
   /** Rahmen eines Maximalversuchs: Wettkampf im Dreikampf, Wettkampf nur in dieser Übung oder kein Wettkampf */
@@ -52,21 +52,36 @@ export const VARIANT_CODES = {
   lineRule: { 1: 'both_feet_over', 2: 'touch_only', 3: 'both_feet_over_indoor' },
   /** Körperrudern an hüfthoher Stange oder modifizierter Klimmzug mit Band 20 cm unter der Stange */
   rowForm: { 1: 'hip_height_bar', 2: 'modified_pull_up' },
-  /** Die Drückvariante im 10RM-Test; sie gilt für «Drücken 10RM», nicht für die Summe */
-  pressExercise: { 1: 'barbell_bench_press', 2: 'other_press' },
+  /** Die Drückvariante im 10RM-Test; sie gilt für «Drücken 10RM», nicht für die Summe. 3 und 4: mit dem festgelegten Herantasten von 10.47206/ijsc.v1i1.40 */
+  pressExercise: { 1: 'barbell_bench_press', 2: 'other_press', 3: 'bench_press_guided', 4: 'seated_front_press_guided' },
   /** Tragetest der Feuerwehr (Last, Strecke und Absetzen festgelegt) oder eigene Last und Strecke */
   carryForm: { 1: '2x18_kg_4x22_86_m', 2: 'other_load_or_course' },
-  /** Zehn Sprünge: Mittel aller Sprünge oder der fünf besten */
-  jumpForm: { 1: 'all_ten', 2: 'best_five' },
+  /** Zehn Sprünge: Mittel aller Sprünge, der fünf besten oder der fünf besten aus dem besten von drei Durchgängen (10.3390/sports14110482) */
+  jumpForm: { 1: 'all_ten', 2: 'best_five', 3: 'best_five_of_three_sets' },
   /** Kraft-Geschwindigkeits-Test: Reibungsergometer, 4 × 7 s gegen 2 bis 5 kg, oder anders */
   fvForm: { 1: 'friction_4x7_s_2_to_5_kg', 2: 'other' },
   /** Stufung und Schwellenmodell gehören zusammen: jede andere Verbindung ist ein anderer Test */
   lactateForm: { 1: 'treadmill_4_mmol', 2: 'treadmill_mod_dmax', 3: 'other' },
   /** Anlauf vor der fliegenden 20-m-Messstrecke, aus dem Stand; 20 m ist auch der Abschnitt 20–40 m eines 40-m-Sprints */
   flyingRunUp: { 1: 'standing_20_m', 2: 'standing_30_m', 3: 'other' },
+  /** Gelaufene Strecke im 1,5-Meilen-Lauf: 2414 m wie in der Anleitung oder 2,4 km als sechs Bahnrunden (10.3389/fpubh.2023.1076065); nie ineinander umgerechnet */
+  runDistance: { 1: '1_5_miles_2414_m', 2: '2_4_km_2400_m' },
+  /** 5-10-5: anderer Start oder andere Pausen, oder der Ablauf von 10.3390/children8090748 */
+  startForm: { 1: 'other', 2: 'three_point_right_first_30_s_rest' },
 } as const satisfies Record<string, Record<number, string>>
 
 export type VariantKey = keyof typeof VARIANT_CODES
+
+/** Strecke, wo eine Variante eine andere hat als die Anleitung. Ohne Angabe gilt die Anleitung. */
+const VARIANT_DISTANCE_M: Partial<Record<string, { key: VariantKey; meters: Record<number, number> }>> = {
+  run_1_5_mile: { key: 'runDistance', meters: { 2: 2400 } },
+}
+
+/** Die gelaufene Strecke eines Tests mit fester Strecke; `standard` ist die der Anleitung. */
+export function runMeters(slug: string, values: Record<string, number>, standard: number): number {
+  const variant = VARIANT_DISTANCE_M[slug]
+  return (variant && variant.meters[values[variant.key]]) ?? standard
+}
 
 /** Angaben, die nur zu bestimmten Antworten einer anderen gehören. Sonst werden sie weder gefragt noch gespeichert. */
 export const VARIANT_ONLY_WITH: Partial<Record<string, { key: VariantKey; values: readonly number[] }>> = {

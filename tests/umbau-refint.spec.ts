@@ -104,6 +104,12 @@ test.describe('Bindung der Referenzbasis', () => {
     const dodds10 = BASIS_REFERENCES.find((e) => e.id === 'grip-dodds-male-10')!
     expect([dodds10.ageMin, dodds10.ageAnchor, dodds10.ageMax]).toEqual([10, 10, 10])
     expect(dodds10.percentileAnchors).toEqual([10, 25, 50, 75, 90])
+    // Mit 5 Jahren druckt die Quelle 7, 8 und 9 kg für P25, P50 und P75: gerundet zu grob für Bereiche.
+    for (const sex of ['male', 'female']) {
+      const mitFuenf = BASIS_REFERENCES.find((e) => e.id === `grip-dodds-${sex}-5`)!
+      expect(mitFuenf.method, sex).toBe('median')
+      expect(mitFuenf.values, sex).toBeUndefined()
+    }
   })
 
   test('die Namensnennung (CC BY) steht an jedem Basiseintrag', () => {
@@ -178,7 +184,8 @@ test('Kind: Dodds nur Orientierung — keine Stufe, kein Radar, kein Stempel; de
   expect(lookupCandidate(r, context)).toBeNull()
   expect(referenceStampOf(r, context)).toBeNull()
   expect(radarScores(r, context)).toEqual([])
-  expect(csvOf([r])).not.toContain('grip-dodds')
+  // Wie am Ergebnis: Vergleich mit seiner Art, mit dem belegten Bereich statt eines Rangs (VG-2).
+  expect(csvOf([r])).toMatch(/,P50–P75,orientation modelled,[^\n]*,grip-dodds-male-10,/)
 })
 
 /**
@@ -205,7 +212,7 @@ test('Bestand: seit der Regel der Gruppengrössen trägt keine Gruppe eine Stufe
   expect(REFERENCES.filter((e) => !e.orientationOnly && !['mean', 'median'].includes(e.method)).map(ruleIdOf)).toEqual([])
 })
 
-test('Erwachsener: Tomkinson nur Orientierung — keine Stufe, kein Radar, kein Bericht, kein Stempel', () => {
+test('Erwachsener: Tomkinson nur Orientierung — keine Stufe, kein Radar, kein Stempel', () => {
   const context = ctx([], { birthDate: '1980-01-01' })
   const r = result('grip_strength', { gripKg: 50, posture: 1 }, { ageYears: 46 })
   const rating = rateResult(r, context)
@@ -217,7 +224,7 @@ test('Erwachsener: Tomkinson nur Orientierung — keine Stufe, kein Radar, kein 
   expect(lookupCandidate(r, context)).toBeNull()
   expect(referenceStampOf(r, context)).toBeNull()
   expect(radarScores(r, context)).toEqual([])
-  expect(csvOf([r])).not.toContain('grip-intl')
+  expect(csvOf([r])).toMatch(/,P50–P70,orientation modelled,[^\n]*,grip-intl-male-45-49,/)
 })
 
 test('Griffkraft bis 17: stehend oder ohne Angabe gemessen gibt es keinen Vergleich mit Sitzend-Daten', () => {

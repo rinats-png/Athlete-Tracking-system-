@@ -1,10 +1,12 @@
 import type { Formerly } from '@/domain/storedRules'
 import { statedMethod } from '@/domain/protocolMatch'
-import { getTest } from '@/data/testCatalog'
-import { lookupCandidate } from '@/domain/benchmark'
+import { testOf } from '@/data/testCatalog'
+import { rateResult } from '@/domain/rating'
+import { isModelled } from '@/domain/referenceClass'
 import { rankShort } from '@/domain/rankDisplay'
 import { isModelPercentile, ratingContextOf, subjectOf } from '@/domain/referenceSelection'
-import { REFERENCE_VERSION } from '@/data/referenceModel'
+import { REFERENCE_VERSION, ruleIdOf } from '@/data/referenceModel'
+import type { ReferenceComparison } from '@/data/references'
 import { variantExport } from '@/domain/testVariants'
 import { assessQuality } from '@/domain/dataQuality'
 import type { AppLocale } from '@/types/domain'
@@ -53,7 +55,23 @@ const COLUMNS = [
   'notes',
   'quality_reasons',
   'stored_value',
+  // Am Ende, damit die Spalten davor ihren Platz behalten.
+  'reference_source',
 ] as const
+
+/** Art des Vergleichs, wie sie am Ergebnis steht; mehrere mit Leerzeichen getrennt. */
+function comparisonKind(comparison: ReferenceComparison): string {
+  const { entry, percentile } = comparison
+  const kinds = [
+    entry.orientationOnly && 'orientation',
+    isModelled(entry) && 'modelled',
+    isModelPercentile(comparison) && 'model',
+    entry.method === 'mean' && 'group_mean',
+    entry.method === 'median' && 'group_median',
+    entry.method === 'anchor' && 'anchor',
+  ].filter((k): k is string => Boolean(k))
+  return kinds.length ? kinds.join(' ') : percentile == null ? 'band' : 'published'
+}
 
 /**
  * Ein Feld für CSV maskieren.
@@ -99,10 +117,11 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
   const rows = [...data.results]
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
     .map((result) => {
-      const test = getTest(result.testSlug)
+      const test = testOf(result.testSlug, result.values)
       const quality = assessQuality(result, data.profile)
       const context = ratingContextOf(data.profile)
-      const reference = lookupCandidate(result, context)
+      // Dieselbe Auswahl wie am Ergebnis (`ResultScreen`), auch wo sie nur zur Orientierung dient.
+      const reference = result.score == null ? null : rateResult(result, context).comparison
       return [
         result.id,
         result.assessmentId ?? '',
@@ -116,10 +135,10 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
         test?.primaryUnit ?? '',
         test?.direction ?? '',
         // Belegter Bereich oder Marke, nie ein gerechneter Rang.
-        reference?.comparison.percentile == null ? '' : (rankShort(reference.comparison) ?? ''),
-        !reference ? '' : reference.comparison.percentile == null ? 'band' : isModelPercentile(reference.comparison) ? 'model' : 'published',
-        pick(reference?.comparison.entry.cohortLabel, locale) ?? '',
-        reference?.ruleId ?? '',
+        !reference || reference.smallSample ? '' : (rankShort(reference) ?? ''),
+        reference ? comparisonKind(reference) : '',
+        pick(reference?.entry.cohortLabel, locale) ?? '',
+        reference ? ruleIdOf(reference.entry) : '',
         reference ? REFERENCE_VERSION : '',
         quality.status,
         result.bodyWeightKg ?? '',
@@ -141,6 +160,7 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
         quality.reasons.map((r) => r.replace('quality.', '')).join(' '),
         // Nur gesetzt, wenn die heutige Regel etwas anderes ergibt als gespeichert.
         'formerly' in result ? ((result.formerly as Formerly).score ?? '') : '',
+        reference?.entry.source.study ?? '',
       ].map(escapeField)
     })
 

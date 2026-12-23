@@ -5,7 +5,7 @@ import { Pencil } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { getTest } from '@/data/testCatalog'
+import { testOf } from '@/data/testCatalog'
 import { hasErrors, issuesFor } from '@/domain/validation'
 import { FieldHints } from '@/components/ui/FieldHints'
 import { checkEntry, enteredValues } from '@/domain/flyingSplits'
@@ -38,7 +38,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
   const { editResult } = useAppData()
   const [open, setOpen] = useState(false)
   const [saved, setSaved] = useState(false)
-  const test = getTest(result.testSlug)
+  const test = testOf(result.testSlug, result.values)
 
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(Object.entries(enteredValues(result.values)).map(([k, v]) => [k, String(v)])),

@@ -13,7 +13,7 @@ import { toSummaries } from '@/lib/resultView'
 import { HistoryFilters } from './HistoryFilters'
 import { PersonalBests } from './PersonalBests'
 import { EMPTY_QUERY, queryHistory, type HistoryQuery } from '@/domain/historyQuery'
-import { getTest } from '@/data/testCatalog'
+import { getTest, testOf } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { VariantMark } from '@/features/shared/VariantFields'
@@ -47,13 +47,11 @@ export function HistoryScreen() {
   }, [data.results])
 
   const activeSlug = selectedSlug ?? trendable[0]?.slug ?? null
-  const activeTest = activeSlug ? getTest(activeSlug) : null
+  const comparable = useMemo(() => (activeSlug ? comparableResults(data.results, activeSlug) : []), [data.results, activeSlug])
+  const activeTest = activeSlug ? testOf(activeSlug, comparable[0]?.values) : null
 
-  const points = useMemo(() => {
-    if (!activeSlug) return []
-    // Eine Kurve verbindet nur Messungen unter demselben Protokoll.
-    return comparableResults(data.results, activeSlug).map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
-  }, [data.results, activeSlug])
+  // Eine Kurve verbindet nur Messungen unter demselben Protokoll.
+  const points = useMemo(() => comparable.map((r) => ({ performedAt: r.performedAt, value: r.score as number })), [comparable])
 
   if (data.results.length === 0) {
     return <EmptyState title={t('history.emptyTitle')} body={t('history.emptyBody')} />
@@ -126,7 +124,7 @@ export function HistoryScreen() {
                   height={220}
                 />
               </div>
-              <ExcludedNote results={data.results} comparable={comparableResults(data.results, activeSlug ?? '')} className="px-2 pt-2 text-[11px] text-ink-muted" />
+              <ExcludedNote results={data.results} comparable={comparable} className="px-2 pt-2 text-[11px] text-ink-muted" />
             </div>
           </Panel>
         )}

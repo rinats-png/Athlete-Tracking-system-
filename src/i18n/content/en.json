@@ -2487,10 +2487,6 @@
     "en": "Combined aerobic, anaerobic and agility test with shuttles and roundhouse kicks.",
     "de": "Kombinierter aerober, anaerober und Agility-Test mit Shuttles und Roundhouse-Kicks."
   },
-  "Shuttle between two lines 4 m apart. Within each 20-s work interval, perform the defined shuttle/kick sequence. Roundhouse kicks with both legs as specified.": {
-    "en": "Shuttle between two lines 4 m apart. Within each 20-s work interval, perform the defined shuttle/kick sequence. Roundhouse kicks with both legs as specified.",
-    "de": "Zwischen zwei 4 m entfernten Linien shutteln. Innerhalb jedes 20-s-Arbeitsintervalls die definierte Shuttle-/Kick-Sequenz durchführen. Roundhouse-Kicks beidbeinig gemäß Vorgabe."
-  },
   "Measured course with two lines 4 m apart, kick target, audio protocol, heart rate monitor": {
     "en": "Measured course with two lines 4 m apart, kick target, audio protocol, heart rate monitor",
     "de": "Vermessene Strecke mit zwei Linien im Abstand von 4 m, Kickziel, Audio-Protokoll, Pulsmesser"
@@ -3019,9 +3015,9 @@
     "en": "Stop immediately on pain in the lower back.",
     "de": "Bei Schmerz im unteren Rücken sofort abbrechen."
   },
-  "Apply the same stop rule: at the first drop, or after one correction — those are two different tests.": {
-    "en": "Apply the same stop rule: at the first drop, or after one correction — those are two different tests.",
-    "de": "Dieselbe Abbruchregel anwenden: einmal beim ersten Absinken, einmal nach einer Korrektur — das sind zwei verschiedene Tests."
+  "Apply the same stop rule every time. Each stop rule is its own test.": {
+    "en": "Apply the same stop rule every time. Each stop rule is its own test.",
+    "de": "Jedes Mal dieselbe Abbruchregel anwenden. Jede Abbruchregel ist ein eigener Test."
   },
   "Keep the surface and foot spacing the same.": {
     "en": "Keep the surface and foot spacing the same.",
@@ -3879,53 +3875,9 @@
     "en": "Kicks per interval, total kicks, fatigue index %. The source describes technical level differences, not a universal cutoff table.",
     "de": "Kicks je Intervall, Gesamt-Kicks, Fatigue Index %. Quelle beschreibt technische Niveauunterschiede, keine universelle Cutoff-Tabelle."
   },
-  "4-m shuttle course, two lines, kick target, audio/timer, HR measurement.": {
-    "en": "4-m shuttle course, two lines, kick target, audio/timer, HR measurement.",
-    "de": "4-m-Shuttle-Strecke, zwei Linien, Kickziel, Audio/Timer, HF-Messung."
-  },
-  "Shuttle between two lines 4 m apart.": {
-    "en": "Shuttle between two lines 4 m apart.",
-    "de": "Zwischen zwei 4 m entfernten Linien shutteln."
-  },
-  "Within each 20-s work interval, perform the defined shuttle/kick sequence.": {
-    "en": "Within each 20-s work interval, perform the defined shuttle/kick sequence.",
-    "de": "Innerhalb jedes 20-s-Arbeitsintervalls die definierte Shuttle-/Kick-Sequenz durchführen."
-  },
-  "Roundhouse kicks with both legs as specified.": {
-    "en": "Roundhouse kicks with both legs as specified.",
-    "de": "Roundhouse-Kicks beidbeinig gemäß Vorgabe."
-  },
-  "After 20 s, exactly 10 s rest.": {
-    "en": "After 20 s, exactly 10 s rest.",
-    "de": "Nach 20 s exakt 10 s Pause."
-  },
-  "Complete a total of 6 work intervals.": {
-    "en": "Complete a total of 6 work intervals.",
-    "de": "Insgesamt 6 Arbeitsintervalle absolvieren."
-  },
-  "Record HR difference and BMI for the protocol-specific VO2 estimate.": {
-    "en": "Record HR difference and BMI for the protocol-specific VO2 estimate.",
-    "de": "HF-Differenz und BMI für die protokollspezifische VO2-Schätzung erfassen."
-  },
   "6 × 20 s work; 10 s rest.": {
     "en": "6 × 20 s work; 10 s rest.",
     "de": "6 × 20 s Arbeit; 10 s Pause."
-  },
-  "4 m shuttle.": {
-    "en": "4 m shuttle.",
-    "de": "4 m Shuttle."
-  },
-  "Wrong shuttle path, skipped kicks, time structure violated.": {
-    "en": "Wrong shuttle path, skipped kicks, time structure violated.",
-    "de": "Falscher Shuttleweg, ausgelassene Kicks, Zeitstruktur verletzt."
-  },
-  "App adopts the 6×20-s structure with 10-s rests described in the source; identical kick/shuttle sequence.": {
-    "en": "App adopts the 6×20-s structure with 10-s rests described in the source; identical kick/shuttle sequence.",
-    "de": "App übernimmt die in der Quelle beschriebene 6×20-s-Struktur mit 10-s-Pausen; identische Kick-/Shuttlefolge."
-  },
-  "TAAA score and protocol-specific VO2 estimate; do not equate with direct cardiopulmonary exercise testing (spiroergometry).": {
-    "en": "TAAA score and protocol-specific VO2 estimate; do not equate with direct cardiopulmonary exercise testing (spiroergometry).",
-    "de": "TAAA Score und protokollspezifische VO2-Schätzung; nicht mit direkter Spiroergometrie gleichsetzen."
   },
   "Fencing strip/marked course, audio/step protocol, complete standardized equipment.": {
     "en": "Fencing strip/marked course, audio/step protocol, complete standardized equipment.",
@@ -8087,6 +8039,10 @@
     "en": "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.",
     "de": "Auf dem Laufband bis zur Ausbelastung gemessen. Die App prüft nicht, ob du ausbelastet warst; ein zu früher Abbruch ergibt einen zu niedrigen Wert."
   },
+  "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low. The source does not state how ages above 70 are distributed.": {
+    "en": "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low. The source does not state how ages above 70 are distributed.",
+    "de": "Auf dem Laufband bis zur Ausbelastung gemessen. Die App prüft nicht, ob du ausbelastet warst; ein zu früher Abbruch ergibt einen zu niedrigen Wert. Wie sich das Alter oberhalb von 70 Jahren verteilt, nennt die Quelle nicht."
+  },
   "Men's basketball, professional level": {
     "en": "Men's basketball, professional level",
     "de": "Basketball Männer, Profiniveau"
@@ -8591,9 +8547,9 @@
     "en": "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only.",
     "de": "Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung."
   },
-  "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app uses a flying start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.": {
-    "en": "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app uses a flying start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.",
-    "de": "Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung. Die App startet fliegend und fragt die Bremsart nicht ab; auf einem anders gebremsten Rad gilt der Vergleich nicht."
+  "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app does not specify the start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.": {
+    "en": "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app does not specify the start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.",
+    "de": "Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung. Die App legt den Start nicht fest und fragt die Bremsart nicht ab; auf einem anders gebremsten Rad gilt der Vergleich nicht."
   },
   "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts, in the app three. Not a random sample. The percentile is therefore for orientation only.": {
     "en": "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts, in the app three. Not a random sample. The percentile is therefore for orientation only.",
@@ -10030,5 +9986,169 @@
   "Punch count in one short, all-out bout; no comparison values, only your own progress.": {
     "en": "Punch count in one short, all-out bout; no comparison values, only your own progress.",
     "de": "Schlagzahl in einem kurzen, vollen Durchgang; ohne Vergleichswerte, nur der eigene Verlauf."
+  },
+  "Students in the USA, bench press worked up in sets, same weight class": {
+    "en": "Students in the USA, bench press worked up in sets, same weight class",
+    "de": "Studenten in den USA, Bankdrücken mit Herantasten, gleiche Gewichtsklasse"
+  },
+  "Men at one university at the start of a strength course. The source tested five exercises in random order, without a squat; the app also measures a squat and does not ask about the order. Does not apply to the test total.": {
+    "en": "Men at one university at the start of a strength course. The source tested five exercises in random order, without a squat; the app also measures a squat and does not ask about the order. Does not apply to the test total.",
+    "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge, ohne Kniebeuge; die App misst zusätzlich eine Kniebeuge und fragt die Reihenfolge nicht ab. Gilt nicht für die Summe des Tests."
+  },
+  "Young men in military service, Finland": {
+    "en": "Young men in military service, Finland",
+    "de": "Junge Männer im Wehrdienst, Finnland"
+  },
+  "Born in 1981, measured in the first weeks of military service, 19.5 years on average. Anyone below 1200 m or with a BMI of 35 or more is excluded, so the median tends to be too high. The source says little about the procedure.": {
+    "en": "Born in 1981, measured in the first weeks of military service, 19.5 years on average. Anyone below 1200 m or with a BMI of 35 or more is excluded, so the median tends to be too high. The source says little about the procedure.",
+    "de": "Jahrgang 1981, gemessen in den ersten Wochen des Wehrdienstes, im Mittel 19,5 Jahre. Wer unter 1200 m blieb oder einen BMI ab 35 hatte, ist nicht dabei; der Median liegt deshalb eher zu hoch. Den Ablauf beschreibt die Quelle kaum."
+  },
+  "Healthy adults in South Korea, same sex": {
+    "en": "Healthy adults in South Korea, same sex",
+    "de": "Gesunde Erwachsene in Südkorea, gleiches Geschlecht"
+  },
+  "On a 400 m track after 10 min of easy running. Ages 23 to 54, 35 on average. No random sample.": {
+    "en": "On a 400 m track after 10 min of easy running. Ages 23 to 54, 35 on average. No random sample.",
+    "de": "Auf der 400-m-Bahn nach 10 min lockerem Einlaufen. Alter 23 bis 54 Jahre, im Mittel 35. Keine Zufallsauswahl."
+  },
+  "Students in the USA, seated front press, same weight class": {
+    "en": "Students in the USA, seated front press, same weight class",
+    "de": "Studenten in den USA, Frontdrücken im Sitzen, gleiche Gewichtsklasse"
+  },
+  "Preselected conscripts in Norway, 17 to 21 years": {
+    "en": "Preselected conscripts in Norway, 17 to 21 years",
+    "de": "Vorausgewählte Stellungspflichtige in Norwegen, 17 bis 21 Jahre"
+  },
+  "Adults in Spain, men and women together": {
+    "en": "Adults in Spain, men and women together",
+    "de": "Erwachsene in Spanien, Männer und Frauen zusammen"
+  },
+  "Both sexes mixed, mostly young (28 years on average), very wide spread. Values from the second session, one week after the first. Preceded by three 20 s planks, mobility work and ten hip raises.": {
+    "en": "Both sexes mixed, mostly young (28 years on average), very wide spread. Values from the second session, one week after the first. Preceded by three 20 s planks, mobility work and ten hip raises.",
+    "de": "Geschlechter gemischt, überwiegend jung (im Mittel 28 Jahre), sehr grosse Streuung. Werte der zweiten Sitzung, eine Woche nach der ersten. Vorher dreimal 20 s Unterarmstütz, Mobilisation und zehn Beckenheber."
+  },
+  "Children in Canada, same year of age, every form fault counts": {
+    "en": "Children in Canada, same year of age, every form fault counts",
+    "de": "Kinder aus Kanada, gleiches Lebensjahr, jeder Formfehler zählt"
+  },
+  "Eleven sites, no random sample. The percentiles come from a model. Which faults count is set out in the test manual; its 2017 edition was read, while testing followed the edition before.": {
+    "en": "Eleven sites, no random sample. The percentiles come from a model. Which faults count is set out in the test manual; its 2017 edition was read, while testing followed the edition before.",
+    "de": "Elf Standorte, keine Zufallsauswahl. Die Perzentile stammen aus einem Modell. Welche Formfehler zählen, steht im Handbuch zum Test; gelesen wurde dessen Ausgabe von 2017, gemessen wurde nach der Ausgabe davor."
+  },
+  "Recreationally active adults, best of three rounds, same sex": {
+    "en": "Recreationally active adults, best of three rounds, same sex",
+    "de": "Freizeitaktive Erwachsene, bester von drei Durchgängen, gleiches Geschlecht"
+  },
+  "More than four hours of training a week, 37 years on average. Measured with an optical grid; the source did not compare other devices. It gives no upper age limit; 60 is an assumption by KYDON.": {
+    "en": "More than four hours of training a week, 37 years on average. Measured with an optical grid; the source did not compare other devices. It gives no upper age limit; 60 is an assumption by KYDON.",
+    "de": "Mehr als vier Stunden Training je Woche, im Mittel 37 Jahre. Mit einem optischen Gitter gemessen; andere Geräte hat die Quelle nicht verglichen. Ohne obere Altersgrenze in der Quelle; 60 ist eine Annahme von KYDON."
+  },
+  "Taekwondo, men with a red or black belt from Iran": {
+    "en": "Taekwondo, men with a red or black belt from Iran",
+    "de": "Taekwondo, Männer mit Rot- oder Schwarzgurt aus dem Iran"
+  },
+  "At least three years of training. Calculated by KYDON from the individual values of the source, without the 17-year-olds. The source does not say whether a kick at the final signal still counts.": {
+    "en": "At least three years of training. Calculated by KYDON from the individual values of the source, without the 17-year-olds. The source does not say whether a kick at the final signal still counts.",
+    "de": "Mindestens drei Jahre Training. Von KYDON aus den Einzelwerten der Quelle gerechnet, ohne die 17-Jährigen. Ob ein Tritt beim Schlusssignal noch zählt, sagt die Quelle nicht."
+  },
+  "Shuttle between two lines 4 m apart. In each 20 s interval, one roundhouse kick with each leg at every line. The valid kicks per interval are counted.": {
+    "en": "Shuttle between two lines 4 m apart. In each 20 s interval, one roundhouse kick with each leg at every line. The valid kicks per interval are counted.",
+    "de": "Zwischen zwei 4 m entfernten Linien shutteln. In jedem 20-s-Intervall an jeder Linie ein Halbkreistritt mit jedem Bein. Gezählt werden die gültigen Tritte je Intervall."
+  },
+  "Warm up, then a few practice kicks, so it is clear which kick counts as valid.": {
+    "en": "Warm up, then a few practice kicks, so it is clear which kick counts as valid.",
+    "de": "Aufwärmen, dann einige Probetritte: So steht fest, welcher Tritt als gültig zählt."
+  },
+  "Kick from behind the line, with the instep, between navel and nipples, with the usual impact.": {
+    "en": "Kick from behind the line, with the instep, between navel and nipples, with the usual impact.",
+    "de": "Tritt hinter der Linie, mit dem Spann, zwischen Nabel und Brustwarzen, mit üblicher Trefferwucht."
+  },
+  "A second person judges and counts.": {
+    "en": "A second person judges and counts.",
+    "de": "Eine zweite Person beurteilt und zählt."
+  },
+  "Repeated kicks with changes of direction in taekwondo: how many valid kicks per interval?": {
+    "en": "Repeated kicks with changes of direction in taekwondo: how many valid kicks per interval?",
+    "de": "Wiederholte Tritte mit Richtungswechsel im Taekwondo: Wie viele gültige Tritte gelingen je Intervall?"
+  },
+  "Two lines 4 m apart, a kick target at each, timer with a signal.": {
+    "en": "Two lines 4 m apart, a kick target at each, timer with a signal.",
+    "de": "Zwei Linien im Abstand von 4 m, an jeder ein Kickziel, Timer mit Signal."
+  },
+  "Sprint from the start to the first line.": {
+    "en": "Sprint from the start to the first line.",
+    "de": "Vom Start zur ersten Linie sprinten."
+  },
+  "Right roundhouse kick, half turn, left roundhouse kick.": {
+    "en": "Right roundhouse kick, half turn, left roundhouse kick.",
+    "de": "Halbkreistritt rechts, halbe Drehung, Halbkreistritt links."
+  },
+  "Sprint to the other line, do the same there, and so on.": {
+    "en": "Sprint to the other line, do the same there, and so on.",
+    "de": "Zur anderen Linie sprinten, dort dasselbe, und so weiter."
+  },
+  "After 20 s, exactly 10 s rest at the start.": {
+    "en": "After 20 s, exactly 10 s rest at the start.",
+    "de": "Nach 20 s genau 10 s Pause am Start."
+  },
+  "Six intervals; enter the valid kicks of each interval separately.": {
+    "en": "Six intervals; enter the valid kicks of each interval separately.",
+    "de": "Sechs Intervalle; die gültigen Tritte jedes Intervalls einzeln eintragen."
+  },
+  "4 m between the lines.": {
+    "en": "4 m between the lines.",
+    "de": "4 m zwischen den Linien."
+  },
+  "Pain, dizziness or nausea. A skipped interval makes the test invalid.": {
+    "en": "Pain, dizziness or nausea. A skipped interval makes the test invalid.",
+    "de": "Schmerz, Schwindel oder Übelkeit. Ein ausgelassenes Intervall macht den Test ungültig."
+  },
+  "Same distance, same target, same counter. A kick at the final signal is always counted the same way, or never.": {
+    "en": "Same distance, same target, same counter. A kick at the final signal is always counted the same way, or never.",
+    "de": "Gleicher Abstand, gleiches Ziel und gleiche Zählperson. Der Tritt beim Schlusssignal wird immer gleich gezählt oder nie."
+  },
+  "Mean of the six intervals, plus best and weakest interval and the fatigue index: their difference divided by all kicks. Earlier point scores are kept and not converted.": {
+    "en": "Mean of the six intervals, plus best and weakest interval and the fatigue index: their difference divided by all kicks. Earlier point scores are kept and not converted.",
+    "de": "Mittel der sechs Intervalle; dazu bestes und schwächstes Intervall und Ermüdungsindex: Unterschied geteilt durch alle Tritte. Frühere Punktwerte bleiben erhalten und werden nicht umgerechnet."
+  },
+  "Men at the start of military service, Finland 2011": {
+    "en": "Men at the start of military service, Finland 2011",
+    "de": "Männer zu Beginn des Wehrdienstes, Finnland 2011"
+  },
+  "Born 1990 to 1992. The source counts how many stayed below 2200 and below 2800 m; KYDON calculated the percentages from this, nothing is known in between. Of 13,564 men, 2,756 have no run result. The source says little about the procedure.": {
+    "en": "Born 1990 to 1992. The source counts how many stayed below 2200 and below 2800 m; KYDON calculated the percentages from this, nothing is known in between. Of 13,564 men, 2,756 have no run result. The source says little about the procedure.",
+    "de": "Jahrgänge 1990 bis 1992. Die Quelle zählt, wie viele unter 2200 und unter 2800 m blieben; die Prozente hat KYDON daraus gerechnet, dazwischen ist nichts bekannt. Von 13 564 Männern fehlt bei 2756 das Laufergebnis. Den Ablauf beschreibt die Quelle kaum."
+  },
+  "Male conscripts in Singapore, 2.4 km": {
+    "en": "Male conscripts in Singapore, 2.4 km",
+    "de": "Wehrpflichtige Männer in Singapur, 2,4 km"
+  },
+  "First recorded run per person, aged 20.7 years on average, as part of a test series. The source only gives the limits of the five equally sized groups. About two thirds of the men were excluded, mostly because of missing data.": {
+    "en": "First recorded run per person, aged 20.7 years on average, as part of a test series. The source only gives the limits of the five equally sized groups. About two thirds of the men were excluded, mostly because of missing data.",
+    "de": "Erster gespeicherter Lauf je Person, im Mittel mit 20,7 Jahren, als Teil einer Testreihe. Die Quelle nennt nur die Grenzen der fünf gleich grossen Gruppen. Rund zwei Drittel der Männer fielen heraus, meist wegen fehlender Daten."
+  },
+  "Female volleyball players of one club, 15 years on average": {
+    "en": "Female volleyball players of one club, 15 years on average",
+    "de": "Volleyballerinnen eines Vereins, im Mittel 15 Jahre"
+  },
+  "Measured with a light gate. The source does not state its height, position or trigger. The players were 12 to 20 years old, 15 on average. Only a few were under 13 or adults. The test series also included jumps, sprints and a T-test; the source does not state the order.": {
+    "en": "Measured with a light gate. The source does not state its height, position or trigger. The players were 12 to 20 years old, 15 on average. Only a few were under 13 or adults. The test series also included jumps, sprints and a T-test; the source does not state the order.",
+    "de": "Mit der Lichtschranke gemessen. Deren Höhe, Ort und Auslösung nennt die Quelle nicht. Die Spielerinnen waren 12 bis 20 Jahre alt, im Mittel 15. Nur einzelne waren unter 13 oder volljährig. Zur Testreihe gehörten auch Sprünge, Sprint und T-Test; die Reihenfolge nennt die Quelle nicht."
+  },
+  "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only the bench press is fresher. Does not apply to the test total.": {
+    "en": "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only the bench press is fresher. Does not apply to the test total.",
+    "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge; wer nur Bankdrücken testet, ist frischer. Gilt nicht für die Summe des Tests."
+  },
+  "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only this exercise is fresher. Does not apply to the test total.": {
+    "en": "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only this exercise is fresher. Does not apply to the test total.",
+    "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge; wer nur diese Übung testet, ist frischer. Gilt nicht für die Summe des Tests."
+  },
+  "Measured with a light gate. The source does not state its height, position or trigger. The players were 15 years old on average. The test series also included jumps, sprints and a T-test; the source does not state the order.": {
+    "en": "Measured with a light gate. The source does not state its height, position or trigger. The players were 15 years old on average. The test series also included jumps, sprints and a T-test; the source does not state the order.",
+    "de": "Mit der Lichtschranke gemessen. Deren Höhe, Ort und Auslösung nennt die Quelle nicht. Im Mittel waren die Spielerinnen 15 Jahre alt. Zur Testreihe gehörten auch Sprünge, Sprint und T-Test; die Reihenfolge nennt die Quelle nicht."
+  },
+  "Female volleyball players of one club, 12 to 20 years": {
+    "en": "Female volleyball players of one club, 12 to 20 years",
+    "de": "Volleyballerinnen eines Vereins, 12 bis 20 Jahre"
   }
 }

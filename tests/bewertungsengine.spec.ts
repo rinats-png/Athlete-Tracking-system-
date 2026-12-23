@@ -11,6 +11,7 @@ import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
 import { lookupPercentile } from '../src/domain/benchmark'
 import { revisedVersionOf } from '../src/domain/protocolRevision'
 import { rateResult } from '../src/domain/rating'
+import { cites } from '../src/domain/referenceClass'
 import { metricKeysFor, RATING_LEVELS, RATING_THRESHOLDS, ratingFromPercentile, referenceStampOf, selectForResult, selectReferences, type RatingContext, type RatingGap, type Selection, type SubjectContext } from '../src/domain/referenceSelection'
 import { formerRatingOf, referenceStampStatus, ruleById } from '../src/domain/referenceHistory'
 import { targetForNextLevel } from '../src/domain/targetValue'
@@ -684,13 +685,16 @@ test('gesperrte und zurückgezogene Werte erscheinen nirgends', () => {
 
   // Die Zahlen einer nicht vergleichenden Zeile der Basis stehen an keinem Eintrag.
   const zahlen = (e: ReferenceEntry) => JSON.stringify(e.values ?? e.bands?.map((b) => b.upTo) ?? e.median ?? null)
+  // Ausnahme: dieselbe Quelle, seither nur in der Variante mit ihrem Ablauf. Ohne die Variante bleibt sie gesperrt.
+  const alsVariante = (z: { quelle: { doi: string | null } }, e: ReferenceEntry) =>
+    z.quelle.doi != null && cites(e, z.quelle.doi) && Object.keys(e.requires?.values ?? {}).length > 0
   for (const z of REFERENZBASIS.eintraege) {
     if (z.nutzung.status === 'freigegeben' && BINDUNG[z.gruppe.id] && !['gesperrt', 'rechte_offen', 'mehrfach', 'datenzweifel'].includes(BINDUNG[z.gruppe.id])) continue
     const st = z.statistik
     const eigen = JSON.stringify(st.art === 'perzentile' ? st.werte.map((x) => x.wert) : st.art === 'stufen' ? st.stufen.map((x) => x.bis) : st.median)
     pruefe(!aktiv.has(z.id) && ruleById(z.id) == null, () => `${z.id}: gesperrte Zeile ist aktiv`)
     for (const e of REFERENCES) {
-      pruefe(e.testSlug !== z.testSlug || e.metricKey !== z.metricKey || zahlen(e) !== eigen, () => `${z.id}: Werte stehen in ${ruleIdOf(e)}`)
+      pruefe(e.testSlug !== z.testSlug || e.metricKey !== z.metricKey || zahlen(e) !== eigen || alsVariante(z, e), () => `${z.id}: Werte stehen in ${ruleIdOf(e)}`)
     }
     const r = stempel(z.testSlug, z.id, z.metricKey)
     pruefe(formerRatingOf(r) == null, () => `${z.id}: nachrechenbar`)

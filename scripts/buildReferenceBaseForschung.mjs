@@ -25,7 +25,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.11.1'
+const VERSION = 'forschung.18'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -94,7 +94,7 @@ const eintrag = (e) => {
     basis: {
       version: 1,
       historie: [{ version: 1, datum: DATUM, aenderung: 'Erste Fassung nach zwei KI-Lesungen (docs/forschung/EINBAU.md)' }],
-      kategorien: kategorienAus({ kohorte, alter: true, geschlecht: true, niveau: !!e.niveau, position: !!e.koerpergewicht }),
+      kategorien: kategorienAus({ kohorte, alter: true, geschlecht: e.geschlecht !== 'all', niveau: !!e.niveau, position: !!e.koerpergewicht }),
       testSlug: e.test,
       metricKey: e.kennzahl,
       einheit: e.einheit,
@@ -138,7 +138,7 @@ const eintrag = (e) => {
     quelle: e.quelle,
     zeile: {
       id: e.id,
-      alter: { art: band.art, min: band.min, max: band.max, angabeQuelle: band.angabeQuelle, annahme: band.annahme },
+      alter: { art: band.art, min: band.min, max: band.max, angabeQuelle: band.angabeQuelle, annahme: band.annahme, ...(band.abgeleitet ? { abgeleitet: band.abgeleitet } : {}) },
       geschlecht: e.geschlecht,
       n: e.n ?? null,
       nUntergruppe: e.nUntergruppe ?? null,
@@ -232,12 +232,12 @@ function vo2maxLaufband() {
       const ort = `HUNT3 ${g} ${alter}`
       return eintrag({
         id: `vo2max-hunt3-${SEX[g]}-${alter === '70+' ? '70plus' : `${min}-${max}`}`,
-        gruppe: 'vo2_laufband', test: 'vo2max_ergospirometry', kennzahl: 'vo2max_ml_kg_min', einheit: 'ml/kg/min', kohorte: 'population',
+        gruppe: alter === '70+' ? 'vo2_laufband_70' : 'vo2_laufband', test: 'vo2max_ergospirometry', kennzahl: 'vo2max_ml_kg_min', einheit: 'ml/kg/min', kohorte: 'population',
         methoden: ['treadmill'],
         messverfahren: 'Laufband, individuelles Stufenprotokoll bis zur Ausbelastung, Atemgasanalyse (MetaMax II)',
         geraet: 'Laufband, tragbare Spiroergometrie', land: 'Norwegen',
         bereich: 'Erwachsene ohne Herz-, Lungen- oder Krebserkrankung und ohne Blutdruckmittel, Nord-Trøndelag 2006–2008',
-        alter: { min, max, angabeQuelle: alter, ...(alter === '70+' ? { annahme: 'Obere Grenze aus der Altersspanne der Stichprobe (20–90 Jahre).' } : {}) },
+        alter: { min, max, angabeQuelle: alter, ...(alter === '70+' ? { abgeleitet: 'Obere Grenze 90: Die Stichprobe reicht von 20 bis 90 Jahren.' } : {}) },
         geschlecht: SEX[g],
         statistik: mittelSd('Mittelwert ± Standardabweichung', drei(`${ort} Mittel`, mittel, z[0].mittel, b('mean').wert), drei(`${ort} SD`, sd, z[0].sd, b('sd').wert)),
         n: drei(`${ort} n`, n, z[0].n, b('mean').n), nBedeutung: 'Personen je Alters- und Geschlechtsgruppe (Table 2)',
@@ -558,7 +558,7 @@ function klimmzug() {
       id: `klimmzug-aandstad-${SEX[g]}-17-21`,
       gruppe: 'klimmzug_norwegen', test: 'pull_up_max_reps', kennzahl: 'reps', einheit: 'Wdh.', kohorte: 'population',
       vorgaben: { pullGrip: 1 },
-      messverfahren: 'Klimmzüge im Obergriff aus gestreckten Armen, ohne Schwung, bis zur Erschöpfung',
+      messverfahren: 'Klimmzüge im Obergriff aus gestreckten Armen, ohne Schwung',
       geraet: 'Balken statt runder Stange', land: 'Norwegen',
       bereich: 'Stellungspflichtige in der zweiten Auswahlstufe, 2017–2019',
       alter: { min: 17, max: 21, angabeQuelle: '17–21 Jahre' },
@@ -873,14 +873,15 @@ function plank() {
   const erst = csv('welle2/werte/plank_hold__eine_korrektur_capl')
   const blind = blindlesung('capl_plank')
   const P = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95]
-  return ['m', 'w'].flatMap((g) => [8, 9, 10, 11, 12].map((alter) => {
+  // Die erste Gruppe gehört zur Regel «eine Korrektur» der App und bleibt ohne Vergleich; die zweite zählt jeden Formfehler wie die Quelle.
+  return [['plank-capl', 'plank_kanada', 2, 'Unterarmstütz, eine Korrektur der Haltung erlaubt, Ende beim zweiten Verlust'], ['plank-formfehler', 'plank_formfehler', 4, 'Unterarmstütz, jeder Formfehler zählt, eine Korrektur, Ende beim zweiten oder bei Aufgabe']].flatMap(([kennung, gruppe, stopRule, messverfahren]) => ['m', 'w'].flatMap((g) => [8, 9, 10, 11, 12].map((alter) => {
     const e = (s) => erst({ geschlecht: g, alter_von: alter, statistik: s })
     const b = (s) => blind({ geschlecht: g, alter_von: alter, statistik: s })
     return eintrag({
-      id: `plank-capl-${SEX[g]}-${alter}`,
-      gruppe: 'plank_kanada', test: 'plank_hold', kennzahl: 'durationSeconds', einheit: 's', kohorte: 'population',
-      vorgaben: { stopRule: 2 },
-      messverfahren: 'Unterarmstütz, eine Korrektur der Haltung erlaubt, Ende beim zweiten Verlust', land: 'Kanada',
+      id: `${kennung}-${SEX[g]}-${alter}`,
+      gruppe, test: 'plank_hold', kennzahl: 'durationSeconds', einheit: 's', kohorte: 'population',
+      vorgaben: { stopRule },
+      messverfahren, land: 'Kanada',
       bereich: 'Kinder aus elf Standorten, keine Zufallsauswahl',
       alter: { min: alter, max: alter, angabeQuelle: `${alter} Jahre` }, geschlecht: SEX[g],
       statistik: perzentile('Perzentile P5–P95 (GAMLSS)', P.map((p) => [p, beide(`CAPL ${g} ${alter} P${p}`, e(`p${p}`).wert, b(`P${p}`).wert)])),
@@ -892,7 +893,7 @@ function plank() {
       }),
       fund: { tabelle: 'Additional file 3, Table 5', zeile: `${g === 'm' ? 'Boys' : 'Girls'}, ${alter}`, spalte: 'P5–P95 (s)' },
     })
-  }))
+  })))
 }
 
 /**
@@ -997,6 +998,7 @@ const QUELLEN = [
   klimmzug, sprungReichhoehe, liegestuetzGestreckt, liegestuetzKnie, lauf1000, rudern, squatJump, beepTest, medizinball, sprungFussball, crossfit, plank, wingate, griffStehend,
   sportstudierende, taekwondoTTest, jiuJitsu,
   bronco, shuttle55, klimmzugModifiziert, bankdruecken10, carry, sprung105, klimmzugZusatz, laktat, fvErgometer,
+  plankBand, taaa, cooper, cooperAnteile, lauf24, shuttle5105,
   ...(SCHWIMMEN_FREIGEGEBEN ? [schwimmen] : []),
 ]
 
@@ -1224,25 +1226,41 @@ function klimmzugModifiziert() {
   }))
 }
 
-/** 10RM Bankdrücken, Studenten in den USA (Piper et al. 2021), je Klasse des Körpergewichts. Pfund exakt umgerechnet. */
+/**
+ * 10RM Bankdrücken und sitzendes Frontdrücken, Studenten in den USA (Piper et al. 2021), je Klasse des Körpergewichts.
+ * Pfund exakt umgerechnet. Die erste Gruppe gehört zum freien Ablauf der App und bleibt ohne Vergleich.
+ */
+const PIPER = [
+  { kennung: 'bank10rm-piper', gruppe: 'bank10rm_studenten', pressExercise: 1, datei: 'bankdruecken', schluessel: 'strength_10rm', messverfahren: 'Bankdrücken mit der Langhantel, höchste Last für zehn saubere Wiederholungen', tabelle: 'Table 7', zeile: 'Bench Press Pre-Training', personen: [50, 101, 186, 301, 176, 144, 63, 44] },
+  { kennung: 'bank10rm-gefuehrt', gruppe: 'bank10rm_gefuehrt', pressExercise: 3, datei: 'bankdruecken', schluessel: 'strength_10rm', messverfahren: 'Bankdrücken mit der Langhantel, in fünf bis acht Sätzen mit etwa 3 min Pause an die höchste Last für zehn saubere Wiederholungen herangetastet', tabelle: 'Table 7', zeile: 'Bench Press Pre-Training', personen: [50, 101, 186, 301, 176, 144, 63, null] },
+  { kennung: 'front10rm-gefuehrt', gruppe: 'front10rm_gefuehrt', pressExercise: 4, datei: 'frontdruecken_sitzend', schluessel: 'strength_10rm_front', messverfahren: 'Sitzendes Frontdrücken mit der Langhantel, Lehne 75°, Stange bis direkt unter das Kinn, herangetastet wie beim Bankdrücken', tabelle: 'Table 9', zeile: 'Seated Front Press Pre-Training', personen: [null, 99, 184, 294, 171, 144, 63, null] },
+]
 function bankdruecken10() {
-  const erst = csv('welle2/strength_10rm__piper_m_bankdruecken')
-  const blind = variante('strength_10rm')
+  return PIPER.flatMap(piper)
+}
+function piper({ kennung, gruppe, pressExercise, datei, schluessel, messverfahren, tabelle, zeile, personen }) {
+  const erst = csv(`welle2/strength_10rm__piper_m_${datei}`)
+  const blind = variante(schluessel)
   const kg = (lb) => Number((lb * 0.45359237).toFixed(1))
-  return [[null, 135, 50, '<=135 lb'], [135, 150, 101], [150, 165, 186], [165, 190, 301], [190, 210, 176], [210, 240, 144], [240, 270, 63], [270, null, 44, '>270 lb']]
-    .map(([ueber, bis, n, name = `${ueber}<-${bis} lb`]) => eintrag({
-      id: `bank10rm-piper-male-${bis == null ? `ab${ueber}` : `bis${bis}`}lb`, gruppe: 'bank10rm_studenten', test: 'strength_10rm', kennzahl: 'press10RmKg', einheit: 'kg', kohorte: 'population',
-      vorgaben: { pressExercise: 1 }, messverfahren: 'Bankdrücken mit der Langhantel, höchste Last für zehn saubere Wiederholungen', geraet: 'Langhantel 20 kg (45 lb)',
-      land: 'USA', bereich: 'Studenten zu Beginn eines Kraftkurses an einer Hochschule',
-      koerpergewicht: { ueber: ueber == null ? 0 : kg(ueber), bis: bis == null ? null : kg(bis) },
-      alter: { min: 18, max: 25, angabeQuelle: '18–25 Jahre' }, geschlecht: 'male',
-      statistik: perzentile('Perzentile je Klasse des Körpergewichts, Pfund in Kilogramm umgerechnet',
-        [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95].map((p) => [p, kg(beide(`10RM ${name} p${p}`, erst({ n, kennzahl: `p${p}` }).wert, blind('m', name, `p${p}`).wert))])),
-      n: beide(`10RM ${name} n`, n, blind('m', name, 'p50').n), nBedeutung: 'Personen je Klasse des Körpergewichts', qualitaet: 'C',
-      punkt: 'welle2/strength_10rm__piper_m_bankdruecken.csv; blindlesung/varianten.csv',
-      ...beleg({ kurz: 'Piper et al.', band: 'Int J Strength Cond 1(1)', jahr: 2021, doi: '10.47206/ijsc.v1i1.40', titel: 'Establishing Normative Data for 10RM Strength Scores in College-Aged Males' }),
-      fund: { tabelle: 'Table 7', zeile: 'Bench Press Pre-Training', spalte: name },
-    }))
+  return [[null, 135, '<=135 lb'], [135, 150], [150, 165], [165, 190], [190, 210], [210, 240], [240, 270], [270, null, '>270 lb']]
+    .flatMap(([ueber, bis, name = `${ueber}<-${bis} lb`], i) => {
+      const n = personen[i]
+      // Neue Gruppen nur ab 50 Personen (Festlegung der Koordination, 23.12.2026).
+      if (n == null) return []
+      return [eintrag({
+        id: `${kennung}-male-${bis == null ? `ab${ueber}` : `bis${bis}`}lb`, gruppe, test: 'strength_10rm', kennzahl: 'press10RmKg', einheit: 'kg', kohorte: 'population',
+        vorgaben: { pressExercise }, messverfahren, geraet: 'Langhantel 20 kg (45 lb)',
+        land: 'USA', bereich: 'Studenten zu Beginn eines Kraftkurses an einer Hochschule',
+        koerpergewicht: { ueber: ueber == null ? 0 : kg(ueber), bis: bis == null ? null : kg(bis) },
+        alter: { min: 18, max: 25, angabeQuelle: '18–25 Jahre' }, geschlecht: 'male',
+        statistik: perzentile('Perzentile je Klasse des Körpergewichts, Pfund in Kilogramm umgerechnet',
+          [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95].map((p) => [p, kg(beide(`10RM ${kennung} ${name} p${p}`, erst({ n, kennzahl: `p${p}` }).wert, blind('m', name, `p${p}`).wert))])),
+        n: beide(`10RM ${kennung} ${name} n`, n, blind('m', name, 'p50').n), nBedeutung: 'Personen je Klasse des Körpergewichts', qualitaet: 'C',
+        punkt: `welle2/strength_10rm__piper_m_${datei}.csv; blindlesung/varianten.csv`,
+        ...beleg({ kurz: 'Piper et al.', band: 'Int J Strength Cond 1(1)', jahr: 2021, doi: '10.47206/ijsc.v1i1.40', titel: 'Establishing Normative Data for 10RM Strength Scores in College-Aged Males' }),
+        fund: { tabelle, zeile, spalte: name },
+      })]
+    })
 }
 
 /** Farmers Carry, 2 × 18 kg über 4 × 22,86 m, Feuerwehr-Anwärter (Lockie et al. 2022). */
@@ -1268,11 +1286,12 @@ function carry() {
 function sprung105() {
   const erst = csv('welle2/werte/multiple_jump_test__rjt105_freizeit')
   const blind = variante('multiple_jump_test')
-  return ['m', 'w'].map((g) => {
+  // Die erste Gruppe gehört zu einem einzelnen Durchgang und bleibt ohne Vergleich; die zweite verlangt den Ablauf der Quelle.
+  return [['sprung105-freizeit', 'sprung105_freizeit', 2], ['sprung105-drei', 'sprung105_drei_durchgaenge', 3]].flatMap(([kennung, gruppe, jumpForm]) => ['m', 'w'].map((g) => {
     const e = (s) => erst({ geschlecht: g, kennzahl: 'rsi_best5', statistik: s === 'mittel' ? 'mean' : s })
     return eintrag({
-      id: `sprung105-freizeit-${SEX[g]}`, gruppe: 'sprung105_freizeit', test: 'multiple_jump_test', kennzahl: 'rsi', einheit: 'm/s', kohorte: 'population',
-      methoden: ['optical_system'], vorgaben: { jumpForm: 2 }, messverfahren: 'Ein Sprung zum Start, dann zehn Sprünge ohne Pause, Hände an der Hüfte; Mittel der fünf Sprünge mit dem höchsten Index aus Sprunghöhe und Kontaktzeit',
+      id: `${kennung}-${SEX[g]}`, gruppe, test: 'multiple_jump_test', kennzahl: 'rsi', einheit: 'm/s', kohorte: 'population',
+      methoden: ['optical_system'], vorgaben: { jumpForm }, messverfahren: 'Ein Sprung zum Start, dann zehn Sprünge ohne Pause, Hände an der Hüfte; Mittel der fünf Sprünge mit dem höchsten Index aus Sprunghöhe und Kontaktzeit',
       geraet: 'Optisches Kontaktgitter', bereich: 'Freizeitaktive, mehr als vier Stunden Training je Woche',
       alter: { min: 18, max: 60, angabeQuelle: 'ab 18 Jahren, im Mittel 37 Jahre, SD 8 bis 11', annahme: 'Die Quelle nennt keine obere Grenze; 60 ist eine Annahme von KYDON.' }, geschlecht: SEX[g],
       statistik: mittelUndSd(`10/5 ${g}`, (s) => e(s).wert, (s) => blind(g, 'rsi', s).wert),
@@ -1281,7 +1300,7 @@ function sprung105() {
       ...beleg({ kurz: 'Ruza et al.', band: 'Sports 14:482', jahr: 2026, doi: '10.3390/sports14110482', pmid: '43083349', titel: 'Sex Differences in Lower-Limb Strength Qualities Among Recreationally Active Adults: Implications for Neuromuscular Profiling' }),
       fund: { tabelle: 'Abschnitt 3.3', zeile: 'RSI', spalte: `${g === 'm' ? 'Men' : 'Women'}, Mean ± SD` },
     })
-  })
+  }))
 }
 
 /** Klimmzug mit Zusatzgewicht, direktes 1RM, Spezialeinheit der Polizei (Talaber et al. 2022), nur Zeitpunkt 1. */
@@ -1352,6 +1371,135 @@ function fvErgometer() {
       ...beleg(quelle), fund: { tabelle, zeile: 'Pmax (W)', spalte: 'Mean ± SD' },
     })
   })
+}
+
+/** Zusatzvarianten und Cooper-Test: Erstlesung aus welle2/zusatzvarianten.csv, zweite Lesung in blindlesung/varianten.csv. */
+const zusatz = () => csv('welle2/zusatzvarianten')
+
+/** Unterarmstütz mit Band und einer Verwarnung, Erwachsene. Nur die gedruckte Gesamtzeile der Wiederholungssitzung. */
+function plankBand() {
+  const erst = (statistik) => zusatz()({ test: 'plank_hold', statistik })
+  const blind = variante('plank_hold_band')
+  return [eintrag({
+    id: 'plank-band-erwachsene', gruppe: 'plank_band', test: 'plank_hold', kennzahl: 'durationSeconds', einheit: 's', kohorte: 'population',
+    vorgaben: { stopRule: 3 }, messverfahren: 'Unterarmstütz, Band 3 cm unter den Beckenkämmen, Verwarnung beim ersten Kontakt, Ende beim zweiten', geraet: 'Elastisches Band, Stoppuhr',
+    bereich: 'Erwachsene, Männer und Frauen zusammen', alter: { min: 18, max: 62, angabeQuelle: '18–62 Jahre, im Mittel 28' }, geschlecht: 'all',
+    statistik: mittelUndSd('Unterarmstütz Band', (s) => erst(s).wert, (s) => blind('alle', 'wiederholung', s).wert),
+    n: beide('Unterarmstütz Band n', erst('mittel').n, blind('alle', 'wiederholung', 'mittel').n), nBedeutung: 'Personen mit beiden Sitzungen', qualitaet: 'C',
+    punkt: 'welle2/zusatzvarianten.csv; blindlesung/varianten.csv',
+    ...beleg({ kurz: 'Rodríguez-Perea et al.', band: 'Appl Sci 15(5):2722', jahr: 2025, doi: '10.3390/app15052722', titel: 'Criterion-Related Validity and Reliability of the Front Plank Test in Adults: The ADULT-FIT Project' }),
+    fund: { tabelle: 'Table 3', zeile: 'Total', spalte: 'Retest (s)' },
+  })]
+}
+
+/** TAAA-Test, Tritte je 20-s-Intervall; aus den sechs Einzelspalten gerechnet, nur Personen ab 18 (die gedruckte Gruppe enthält 17-Jährige). */
+function taaa() {
+  const erst = (statistik) => zusatz()({ test: 'taaa_test', statistik })
+  const blind = (statistik) => variante('taaa_test')('m', 'mittel_je_intervall', statistik)
+  const wert = (s) => {
+    const [a, b] = [zahl(erst(s).wert), zahl(blind(s).wert)]
+    sicher(Number(b.toFixed(2)) === a, `TAAA ${s}: ${a} gegen ${b}`)
+    verglichen++
+    return a
+  }
+  return [eintrag({
+    id: 'taaa-taati-taekwondo-male', gruppe: 'taaa_taekwondo', test: 'taaa_test', kennzahl: 'taaa_kicks_mean', einheit: 'Kicks', kohorte: 'athlete',
+    sport: 'taekwondo', niveau: { stufen: ['advanced', 'competitive'], angabeQuelle: 'mindestens drei Jahre Training, Rot- und Schwarzgurt' }, fassungen: ['1.1'],
+    messverfahren: 'Sechsmal 20 s mit 10 s Pause, 4 m zwischen den Linien; gültige Halbkreistritte je Intervall, Mittel der sechs Intervalle', bereich: 'Taekwondo', land: 'Iran',
+    alter: { min: 18, max: 35, angabeQuelle: 'Alter je Person in der Datei' }, geschlecht: 'male',
+    statistik: mittelSd('Mittelwert und Standardabweichung, aus den Einzelwerten der Quelle gerechnet', wert('mittel'), wert('sd')),
+    n: beide('TAAA n', erst('mittel').n, blind('mittel').n), nBedeutung: 'Personen ab 18 Jahren', qualitaet: 'C', herkunft: EIGENE_RECHNUNG,
+    punkt: 'welle2/zusatzvarianten.csv; blindlesung/varianten.csv',
+    ...beleg({ kurz: 'Taati et al.', band: 'PLoS One 17(3):e0264910', jahr: 2022, doi: '10.1371/journal.pone.0264910', titel: 'PLoS One 17(3):e0264910' }),
+    fund: { tabelle: 'Zusatzdatei s003', zeile: 'ab 18 Jahren', spalte: 'Kick1 bis Kick6' },
+  })]
+}
+
+/** Cooper-Test: Erwachsene in Korea (auf der Bahn gemessene Strecke, nicht die der Uhr) und Wehrdienstleistende in Finnland. */
+function cooper() {
+  const erst = (geschlecht, schluessel, statistik) => zusatz()({ test: 'cooper_12min', geschlecht, schluessel, statistik })
+  const blind = variante('cooper_12min')
+  const gemeinsam = { test: 'cooper_12min', kennzahl: 'distanceM', einheit: 'm', kohorte: 'population', qualitaet: 'C', punkt: 'welle2/zusatzvarianten.csv; blindlesung/varianten.csv' }
+  return [
+    ...['m', 'w'].map((g) => eintrag({
+      ...gemeinsam, id: `cooper-korea-${SEX[g]}`, gruppe: 'cooper_korea',
+      messverfahren: 'Zwölf Minuten auf der 400-m-Bahn nach 10 min Einlaufen', geraet: 'Marken alle 25 m und Messrad', land: 'Südkorea', bereich: 'Gesunde Erwachsene',
+      alter: { min: 23, max: 54, angabeQuelle: '23–54 Jahre, im Mittel 35' }, geschlecht: SEX[g],
+      statistik: mittelUndSd(`Cooper Korea ${g}`, (s) => erst(g, 'korea', s).wert, (s) => blind(g, 'korea', s).wert),
+      n: beide(`Cooper Korea ${g} n`, erst(g, 'korea', 'mittel').n, blind(g, 'korea', 'mittel').n), nBedeutung: 'Personen',
+      ...beleg({ kurz: 'Lee et al.', band: 'Healthcare 13(7):722, Berichtigung 13(10):1100', jahr: 2025, doi: '10.3390/healthcare13070722', titel: 'Smartwatch-Derived VO2max Prediction Model for Korean Adults: Utilizing Heart Rate and GPS Data from the 12-Minute Cooper Test' }),
+      fund: { tabelle: 'Table 2', zeile: 'Traditional Cooper test, Distance (m)', spalte: g === 'm' ? 'Men' : 'Women' },
+    })),
+    eintrag({
+      ...gemeinsam, id: 'cooper-finnland-male', gruppe: 'cooper_finnland',
+      messverfahren: 'Zwölf-Minuten-Lauf in den ersten drei Wochen des Wehrdienstes', land: 'Finnland', bereich: 'Männer des Jahrgangs 1981 im Wehrdienst',
+      alter: { min: 18, max: 24, angabeQuelle: '17,5 bis 24,8 Jahre, im Mittel 19,5' }, geschlecht: 'male',
+      statistik: { ...mittelSd('Median der Gruppe', null, null), median: beide('Cooper Finnland Median', erst('m', 'finnland', 'median').wert, blind('m', 'finnland', 'median').wert) },
+      n: beide('Cooper Finnland n', erst('m', 'finnland', 'median').n, blind('m', 'finnland', 'median').n), nBedeutung: 'Personen; Strecken unter 1200 m schliesst die Quelle aus',
+      ...beleg({ kurz: 'Nikolakaros et al.', band: 'Front Public Health 5:206', jahr: 2017, doi: '10.3389/fpubh.2017.00206', titel: 'Obesity, Underweight, and Smoking Are Associated with Worse Cardiorespiratory Fitness in Finnish Healthy Young Men: A Population-Based Study' }),
+      fund: { tabelle: 'Table 1', zeile: '12MR score', spalte: 'Median' },
+    }),
+  ]
+}
+
+/** Cooper-Test Finnland 2011: gezählte Anteile unter 2200, 2800 und über 3099 m; die Wertungen der Quelle werden nicht übernommen. */
+function cooperAnteile() {
+  const erst = (schluessel) => zusatz()({ test: 'cooper_12min', geschlecht: 'm', schluessel, statistik: 'anzahl' })
+  const blind = variante('cooper_12min')
+  const klassen = ['unter 2200', '2200-2799', '2800-3099', 'ueber 3099'].map((k) => beide(`Cooper 2011 ${k}`, erst(k).wert, blind('m', k, 'anzahl').wert))
+  const n = klassen.reduce((a, b) => a + b, 0)
+  sicher(n === 10808, `Cooper 2011: Summe ${n}`)
+  // Anteil unterhalb der Grenze, auf ganze Prozent gerundet: 20,6 / 80,5 / 97,0.
+  const bis = (i) => Math.round((klassen.slice(0, i).reduce((a, b) => a + b, 0) / n) * 100)
+  return [eintrag({
+    id: 'cooper-finnland-2011-male', gruppe: 'cooper_finnland_anteile', test: 'cooper_12min', kennzahl: 'distanceM', einheit: 'm', kohorte: 'population', qualitaet: 'C',
+    messverfahren: 'Zwölf-Minuten-Lauf zu Beginn des Wehrdienstes', land: 'Finnland', bereich: 'Männer im Wehrdienst, Januar und Juli 2011',
+    alter: { min: 18, max: 21, angabeQuelle: 'Jahrgänge 1990 bis 1992, im Mittel 19,6 Jahre', abgeleitet: 'Aus den Jahrgängen und dem Messjahr 2011: möglich sind nur 18 bis 21 vollendete Jahre.' }, geschlecht: 'male',
+    statistik: perzentile('Gezählte Anteile unterhalb der drei Grenzen der Quelle, auf ganze Prozent gerundet', [[bis(1), 2200], [bis(2), 2800], [bis(3), 3100]]),
+    n, nBedeutung: 'Personen mit Laufergebnis', herkunft: EIGENE_RECHNUNG,
+    punkt: 'welle2/zusatzvarianten.csv; blindlesung/varianten.csv',
+    ...beleg({ kurz: 'Huttunen et al.', band: 'Odontology 111:192–200', jahr: 2023, doi: '10.1007/s10266-022-00717-5', titel: 'The association between dental caries and physical activity, physical fitness, and background factors among Finnish male conscripts' }),
+    fund: { tabelle: 'Table 3', zeile: 'Total (n)', spalte: 'Cooper' },
+  })]
+}
+
+/** 2,4 km Singapur: gezählte Grenzen der Fünftel. Rang als Leistung: das schnellste Fünftel endet bei P80. */
+function lauf24() {
+  const erst = (schluessel) => zusatz()({ test: 'run_1_5_mile', geschlecht: 'm', schluessel, statistik: 'obergrenze' })
+  const blind = variante('run_1_5_mile')
+  const stufen = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5'].map((q) => {
+    const [e, b] = [erst(q), blind('m', q, 'obergrenze')]
+    return { grenze: beide(`2,4 km ${q}`, e.wert, b.wert), n: beide(`2,4 km ${q} n`, e.n, b.n) }
+  })
+  const n = stufen.reduce((a, x) => a + x.n, 0)
+  sicher(n === 212631, `2,4 km: Summe ${n}`)
+  return [eintrag({
+    id: 'lauf24-singapur-male', gruppe: 'lauf24_singapur', test: 'run_1_5_mile', kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better', kohorte: 'population', qualitaet: 'C',
+    vorgaben: { runDistance: 2 }, messverfahren: '2,4 km als sechs Runden auf der 400-m-Bahn, so schnell wie möglich', land: 'Singapur', bereich: 'Männliche Wehrpflichtige, 1998 bis 2015',
+    alter: { min: 18, max: 24, angabeQuelle: 'beim Lauf im Mittel 20,7 Jahre, SD 1,8', annahme: 'Die Quelle nennt für den Lauf keine Altersgrenzen; 18 bis 24 ist eine Annahme von KYDON.' }, geschlecht: 'male',
+    statistik: perzentile('Gezählte Grenzen der Fünftel; Perzentil als Leistungsrang, die schnellste Zeit steht oben', [3, 2, 1, 0].map((i) => [80 - i * 20, stufen[i].grenze])),
+    n, nBedeutung: 'Personen, je der erste gespeicherte Lauf',
+    punkt: 'welle2/zusatzvarianten.csv; blindlesung/varianten.csv',
+    ...beleg({ kurz: 'Gorny et al.', band: 'Front Public Health 11:1076065', jahr: 2023, doi: '10.3389/fpubh.2023.1076065', titel: 'Cardiorespiratory fitness, body mass index, cardiovascular disease, and mortality in young men: A cohort study' }),
+    fund: { tabelle: 'Table 1', zeile: 'Run-time in s, Range', spalte: 'Q1–Q5' },
+  })]
+}
+
+/** 5-10-5, Volleyballerinnen eines Vereins (Lazić et al. 2021): nur Mittel und Streuung, Durchgang ohne Knieschoner. */
+function shuttle5105() {
+  const erst = (statistik) => zusatz()({ test: 'shuttle_5_10_5', statistik })
+  const blind = (statistik) => variante('shuttle_5_10_5')('w', 'ohne_knieschoner', statistik)
+  return [eintrag({
+    id: 'shuttle5105-volleyball-female', gruppe: 'shuttle5105_volleyball', test: 'shuttle_5_10_5', kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better',
+    kohorte: 'athlete', sport: 'volleyball', methoden: ['light_gate'], vorgaben: { startForm: 2 },
+    messverfahren: '5-10-5 yd auf dem Hallenboden, Dreipunktstart, zuerst nach rechts, drei Versuche mit 30 s Pause, der schnellste', geraet: 'Lichtschranke',
+    bereich: 'Volleyballerinnen eines Vereins', alter: { min: 12, max: 20, angabeQuelle: '12 bis 20 Jahre, im Mittel 14,83 (SD 0,72)', annahme: null }, geschlecht: 'female',
+    statistik: mittelUndSd('5-10-5', (s) => erst(s).wert, (s) => blind(s).wert),
+    n: beide('5-10-5 n', erst('mittel').n, blind('mittel').n), nBedeutung: 'Personen', qualitaet: 'C',
+    punkt: 'welle2/zusatzvarianten.csv; blindlesung/varianten.csv',
+    ...beleg({ kurz: 'Lazić et al.', band: 'Children 8(9):748', jahr: 2021, doi: '10.3390/children8090748', titel: 'Knee Pads Do Not Affect Physical Performance in Young Female Volleyball Players' }),
+    fund: { tabelle: 'Table 2', zeile: '5-10-5 test (s)', spalte: 'ohne Knieschoner' },
+  })]
 }
 
 // --- Schreiben -------------------------------------------------------------------

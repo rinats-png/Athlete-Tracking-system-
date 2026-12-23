@@ -121,7 +121,7 @@ export const eintragSchema = z.strictObject({
   kategorien: z.array(z.enum(REFERENZKATEGORIEN)).min(1),
   testSlug: text,
   metricKey: text,
-  einheit: z.enum(['kg', 'Würfe', 'bpm/Wurf', 'kg/kg', 'ml/kg/min', 'm', 'cm', 'Stufe', 's', 'W', 'Wdh.', 'km/h', 'm/s']),
+  einheit: z.enum(['kg', 'Würfe', 'bpm/Wurf', 'kg/kg', 'ml/kg/min', 'm', 'cm', 'Stufe', 's', 'W', 'Wdh.', 'km/h', 'm/s', 'Kicks']),
   richtung: z.enum(['higher_is_better', 'lower_is_better']),
   verfahren: z.strictObject({
     /** Fassung des Protokolls, wie die Quelle sie nennt. */
@@ -156,6 +156,8 @@ export const eintragSchema = z.strictObject({
     angabeQuelle: textOderNull,
     /** Gesetzte Grenze, die die Quelle selbst nicht nennt. */
     annahme: textOderNull,
+    /** Grenze, die aus anderen Angaben der Quelle zwingend folgt: weder gedruckt noch gesetzt. */
+    abgeleitet: text.optional(),
   }),
   geschlecht: z.enum(['male', 'female', 'all']),
   // Verlangte Merkmale: was hier steht, muss bei der Person bekannt sein und passen.
