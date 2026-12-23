@@ -15,5 +15,11 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
  "seit": "2026-12-23T16:55Z",
- "aktiv": "2026-12-23T16:55Z"
+ "aktiv": "2026-12-23T17:53Z",
+ "verdichtungen": 9,
+ "tokenAus": 557258,
+ "tokenGelesenMio": 168,
+ "ergebnis": "gebaut, gepusht; wartet auf Prüfung",
+ "gleich": 0,
+ "commit": "69c94fcb"
 }
