@@ -38,3 +38,9 @@ export function sportDailyNeed(rule: FuelRule, weightKg: number | null): SportDa
   const g = (band: [number, number]): [number, number] => [Math.round(band[0] * weightKg), Math.round(band[1] * weightKg)]
   return { carbsPerKg: rule.carbsPerKg, carbsG: g(rule.carbsPerKg), proteinG: g(PROTEIN_BAND) }
 }
+
+/** Das Abzeichen verspricht nie mehr als die Regel selbst belegt: es gilt die schwächere Angabe. */
+export function weakerSpecificity(a: SportSpecificity, b: SportSpecificity): SportSpecificity {
+  const rank: SportSpecificity[] = ['same_sport', 'related_sport', 'general_athlete']
+  return rank[Math.max(rank.indexOf(a), rank.indexOf(b))]
+}

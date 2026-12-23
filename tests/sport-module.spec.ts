@@ -107,16 +107,16 @@ test.describe('Die Ablesung', () => {
 
 test.describe('Kritische Geschwindigkeit', () => {
   test('aus zwei Läufen verschiedener Dauer', () => {
-    // 5000 m in 1200 s und 2414 m in 540 s.
-    // CS = (5000 − 2414) / (1200 − 540) = 2586 / 660 = 3,918 m/s
+    // 5000 m in 850 s und 2414 m in 380 s (beide im Fenster 2–15 min).
+    // CS = (5000 − 2414) / (850 − 380) = 2586 / 470 = 5,502 m/s
     const cs = criticalSpeed([
-      result('run_5k', '2026-06-01T10:00:00.000Z', {}, { durationSeconds: 1200 }),
-      result('run_1_5_mile', '2026-05-20T10:00:00.000Z', {}, { durationSeconds: 540 }),
+      result('run_5k', '2026-06-01T10:00:00.000Z', {}, { durationSeconds: 850 }),
+      result('run_1_5_mile', '2026-05-20T10:00:00.000Z', {}, { durationSeconds: 380 }),
     ])!
     expect(cs).toBeTruthy()
-    expect(cs.speed).toBeCloseTo(3.918, 2)
-    // D′ = 2414 − 3,918 · 540 = 298 m
-    expect(cs.reserve).toBeCloseTo(298, 0)
+    expect(cs.speed).toBeCloseTo(5.502, 2)
+    // D′ = 2414 − 5,502 · 380 = 323 m
+    expect(cs.reserve).toBeCloseTo(323, 0)
   })
 
   test('ein einzelner Lauf ergibt nichts', () => {
@@ -126,7 +126,7 @@ test.describe('Kritische Geschwindigkeit', () => {
   test('zwei Läufe aus verschiedenen Jahren beschreiben zwei verschiedene Athleten', () => {
     expect(
       criticalSpeed([
-        result('run_5k', '2026-06-01T10:00:00.000Z', {}, { durationSeconds: 1200 }),
+        result('run_5k', '2026-06-01T10:00:00.000Z', {}, { durationSeconds: 850 }),
         result('run_1_5_mile', '2024-05-20T10:00:00.000Z', {}, { durationSeconds: 540 }),
       ]),
     ).toBeNull()
@@ -138,7 +138,16 @@ test.describe('Kritische Geschwindigkeit', () => {
     expect(
       criticalSpeed([
         result('run_5k', '2026-06-01T10:00:00.000Z', {}, { durationSeconds: 400 }),
-        result('run_1_5_mile', '2026-05-20T10:00:00.000Z', {}, { durationSeconds: 1200 }),
+        result('run_1_5_mile', '2026-05-20T10:00:00.000Z', {}, { durationSeconds: 800 }),
+      ]),
+    ).toBeNull()
+  })
+
+  test('ein Lauf über 15 min zählt nicht', () => {
+    expect(
+      criticalSpeed([
+        result('cooper_12min', '2026-06-01T10:00:00.000Z', {}, { distanceM: 3000 }),
+        result('run_5k', '2026-05-20T10:00:00.000Z', {}, { durationSeconds: 1300 }),
       ]),
     ).toBeNull()
   })
@@ -146,11 +155,11 @@ test.describe('Kritische Geschwindigkeit', () => {
   test('der Cooper-Test zählt mit seiner gelaufenen Strecke', () => {
     const cs = criticalSpeed([
       result('cooper_12min', '2026-06-01T10:00:00.000Z', {}, { distanceM: 3000 }),
-      result('run_5k', '2026-05-20T10:00:00.000Z', {}, { durationSeconds: 1300 }),
+      result('run_1_5_mile', '2026-05-20T10:00:00.000Z', {}, { durationSeconds: 540 }),
     ])
     expect(cs).toBeTruthy()
-    // 720 s für 3000 m, 1300 s für 5000 m → CS = 2000 / 580 = 3,448 m/s
-    expect(cs!.speed).toBeCloseTo(3.448, 2)
+    // 720 s für 3000 m, 540 s für 2414 m → CS = 586 / 180 = 3,256 m/s
+    expect(cs!.speed).toBeCloseTo(3.256, 2)
   })
 })
 

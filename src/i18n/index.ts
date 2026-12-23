@@ -122,10 +122,12 @@ export async function loadLocale(lng: string): Promise<void> {
     if (extraLoaded.size > 0) await loadExtra('de')
     return
   }
-  // Die Ausweichsprache der übrigen zuerst, damit keine Zeile leer bleibt.
-  if (lang !== 'en' && !loaded.has('en')) await loadLocale('en')
-  if (!loaded.has(lang)) {
-    await once(`main:${lang}`, async () => {
+  // Die Ausweichsprache der übrigen gehört dazu, damit keine Zeile leer bleibt.
+  // Alles wird gleichzeitig angefordert: nacheinander kostet jede Datei beim Start eine Runde.
+  const english = lang !== 'en' && !loaded.has('en') ? loadLocale('en') : null
+  const main = loaded.has(lang)
+    ? null
+    : once(`main:${lang}`, async () => {
       try {
         const { default: dict } = await MAIN[lang as keyof typeof MAIN]()
         i18n.addResourceBundle(lang, 'translation', dict, true, true)
@@ -141,8 +143,9 @@ export async function loadLocale(lng: string): Promise<void> {
         /* Ohne die Datei bleibt die Ausweichsprache stehen — lesbar, nur nicht übersetzt. */
       }
     })
-  }
   await Promise.all([
+    english,
+    main,
     loadContent(lang),
     // Der Zusatzteil derselben Sprache gehört dazu, sobald er gebraucht wird.
     extraLoaded.has('de') || extraLoaded.has('en') ? loadExtra(lang) : Promise.resolve(),

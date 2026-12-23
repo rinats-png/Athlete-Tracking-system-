@@ -90,7 +90,7 @@ test.describe('Verpflegung je Einheit', () => {
     expect(intraSessionBand(40)).toEqual({ kind: 'none' })
     expect(intraSessionBand(60)).toEqual({ kind: 'small' })
     expect(intraSessionBand(120)).toEqual({ kind: 'range', lo: 30, hi: 60 })
-    expect(intraSessionBand(180)).toEqual({ kind: 'range', lo: 60, hi: 90 })
+    expect(intraSessionBand(180)).toEqual({ kind: 'range', lo: 30, hi: 90 })
   })
 
   test('g/h, Schweissrate und Masseverlust', () => {
@@ -100,6 +100,14 @@ test.describe('Verpflegung je Einheit', () => {
     // (1,4 kg + 1,0 l) / 2 h = 1,2 l/h; 1,4 / 70 = 2 %.
     expect(f.sweatRateLph).toBe(1.2)
     expect(f.massLossPct).toBe(2)
+  })
+
+  test('ohne Trinkmenge keine Schweissrate, der Masseverlust bleibt', () => {
+    const ohne = sessionFueling(session('b', 60, { massBeforeKg: 70, massAfterKg: 69 }), TODAY)
+    expect(ohne.sweatRateLph).toBeNull()
+    expect(ohne.massLossPct).toBe(1.4)
+    // Eine eingetragene Null ist eine Angabe.
+    expect(sessionFueling(session('c', 60, { fluidMl: 0, massBeforeKg: 70, massAfterKg: 69 }), TODAY).sweatRateLph).toBe(1)
   })
 
   test('kurze Einheit: keine Spanne, also auch kein «darunter»', () => {

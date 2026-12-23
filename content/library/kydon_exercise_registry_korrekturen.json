@@ -293,6 +293,13 @@
       "reason": "Keine HYROX-Station (siehe Ausführung)."
     },
     {
+      "exercise_id": "EX_COND_126_BOX_STEP_OVERS",
+      "field": "transfer",
+      "replace": "trainiert die Quadrizeps-Negative",
+      "with": "fordert die Quadrizeps-Negative",
+      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
+    },
+    {
       "exercise_id": "EX_STR_ACC_018_KURZHANTEL_BANKDRUCKEN",
       "field": "execution",
       "replace": "leicht pronier.",
@@ -305,6 +312,13 @@
       "replace": "Polster über den Vorderfußknöcheln",
       "with": "Polster vorn über den Sprunggelenken",
       "reason": "«Vorderfußknöchel» gibt es nicht; Übersetzungen sagen bereits «vorn über den Knöcheln»."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_024_BEINSTRECKER",
+      "field": "execution",
+      "replace": "keine Schwungbewegung, bei Kniebeschwerden ggf. eingeschränkten Winkel (90–40°) nutzen",
+      "with": "keine Schwungbewegung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
     },
     {
       "exercise_id": "EX_STR_ACC_027_LATZUG_ZUR_BRUST",
@@ -333,6 +347,13 @@
       "replace": "unwillkürliches Runde des",
       "with": "unwillkürliches Runden des",
       "reason": "Tippfehler."
+    },
+    {
+      "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
+      "field": "execution",
+      "replace": ", zu kurze Haltezeiten (< 30 s bringen wenig Adaptation)",
+      "with": "",
+      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): Konrad u. a. 2024, die genannte Quelle, fanden keine bedeutsame Rolle der Dauer."
     },
     {
       "exercise_id": "EX_STR_BAR_017_STEP_UP",
@@ -783,11 +804,25 @@
       "reason": "R12.15: Der Link führte zu Sum et al. 2018 (Fragebogen zur körperlichen Bildung). Die Kotarsky-Studie (Liegestütz-Progression, Bankdrück-1RM) ist Kotarsky et al. 2018, J Strength Cond Res 32(3):651–659, PMID 29466268."
     },
     {
+      "exercise_id": "EX_BW_034_LIEGESTUTZ",
+      "field": "transfer",
+      "replace": "Bei gematchter Muskelaktivierung erzeugen Liegestütz und Bankdrücken vergleichbare Kraft- und Muskelzuwächse ([Calatayud et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000589)); progressive Calisthenics-Liegestütz-Programme steigern die Bankdrück-1RM ähnlich wie klassisches Bankdrücken ([Kotarsky et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000002345)).",
+      "with": "Bei angeglichener Muskelaktivierung brachten Liegestütze mit Band und Bankdrücken bei krafttrainierten Studierenden über 5 Wochen ähnliche Kraftzuwächse ([Calatayud et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000589)); bei mäßig trainierten Männern steigerten progressive Liegestütze über 4 Wochen das Bankdrück-1RM, ebenso wie Bankdrücken ([Kotarsky et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000002345)).",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
+    },
+    {
       "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
       "field": "transfer",
       "replace": "[Nunes et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2024.03.005)",
       "with": "[Nunes et al., Healthcare](https://doi.org/10.3390/healthcare12151462)",
       "reason": "R12.15: Der Link führte zu einem Kommentar über Blutflussrestriktion (Clarkson et al. 2024). Die zitierten Aussagen (bis 51 % weniger Verletzungen, 48 Wdh/Woche Erhaltung) stehen im Umbrella-Review Nunes et al. 2024, Healthcare 12(15):1462, PMID 39120165."
+    },
+    {
+      "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
+      "field": "transfer",
+      "from": "Die evidenzstärkste Einzelübung zur Hamstring-Verletzungsprävention: Metaanalysen zeigen ca. 49–51 % Risikoreduktion bei Programmen mit Nordic Curls ([Al Attar et al., Sports Med](https://doi.org/10.1007/s40279-016-0638-2), [van Dyk et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2018-100045)). Der Mechanismus: exzentrische Belastung verlängert die Muskelfaszikel und erhöht die Kraft bei langen Muskellängen – genau der Abschnitt, in dem Sprintverletzungen in der späten Schwungphase entstehen; bereits ~48 Wiederholungen/Woche erhalten den Effekt ([Nunes et al., Healthcare](https://doi.org/10.3390/healthcare12151462)).",
+      "to": "Die Übung trainiert die Hamstrings stark exzentrisch. Exzentrisch arbeiten sie auch in der späten Schwungphase des Sprints.",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
     },
     {
       "exercise_id": "EX_BW_049_SEITSTUTZ",
@@ -797,11 +832,46 @@
       "reason": "R12.15: Zeitschrift falsch benannt: Rodríguez-Perea et al. 2023 erschien in Biol Sport 40(4):975–992 (PMID 37867742), nicht in Healthcare."
     },
     {
+      "exercise_id": "EX_BW_049_SEITSTUTZ",
+      "field": "transfer",
+      "replace": "begrenzt die Becken-Seitneigung",
+      "with": "arbeitet gegen die Becken-Seitneigung",
+      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
+    },
+    {
+      "exercise_id": "EX_BW_049_SEITSTUTZ",
+      "field": "transfer",
+      "replace": "und stabilisiert den Rumpf",
+      "with": "und hält den Rumpf stabil",
+      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
+    },
+    {
+      "exercise_id": "EX_BW_049_SEITSTUTZ",
+      "field": "transfer",
+      "replace": "Core-Trainings-Metaanalysen zeigen die größten Effekte gerade für Balance- und Stabilitätsparameter ([Rodríguez-Perea et al., Biol Sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)); der Seitstütz ist deren Minimaldosis-Einstieg.",
+      "with": "Bei Gesunden ab 12 Jahren fand eine Metaanalyse nach Rumpftraining von mindestens 4 Wochen bessere Balance- und Sprungwerte ([Rodríguez-Perea et al., Biol Sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)); den Seitstütz allein hat sie nicht untersucht.",
+      "reason": "hinterlegte Quelle trägt die Aussage nicht."
+    },
+    {
       "exercise_id": "EX_CORE_107_UNTERARMSTUTZ",
       "field": "transfer",
       "replace": "[Rodríguez-Perea et al., Healthcare](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)",
       "with": "[Rodríguez-Perea et al., Biol Sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)",
       "reason": "R12.15: Wie bei EX_BW_049: Zeitschrift ist Biol Sport (PMID 37867742)."
+    },
+    {
+      "exercise_id": "EX_CORE_107_UNTERARMSTUTZ",
+      "field": "transfer",
+      "replace": "Die Plank ist die Basis aller Anti-Extensionsarbeit",
+      "with": "Die Plank ist eine Basis der Anti-Extensionsarbeit",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_CORE_107_UNTERARMSTUTZ",
+      "field": "transfer",
+      "replace": "Core-Training verbessert Balance (ES 1,17), Sprung (ES 0,69) und Weitsprung (ES 0,84) meta-analytisch ([Rodríguez-Perea et al., Biol Sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)); die Plank ist deren niedrigst-gedrehter, überall verfügbarer Einstieg. Effektstärke wächst durch Progressionen mit längeren Hebeln (s. Ab Wheel).",
+      "with": "Bei Gesunden ab 12 Jahren verbesserte Rumpftraining von mindestens 4 Wochen in einer Metaanalyse Balance (ES 1,17), Sprunghöhe (ES 0,69) und Weitsprung (ES 0,84) ([Rodríguez-Perea et al., Biol Sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)); den Unterarmstütz allein hat sie nicht untersucht. Er ist ein überall verfügbarer Einstieg; längere Hebel machen die Arbeit schwerer (s. Ab Wheel).",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
     },
     {
       "exercise_id": "EX_KB_078_KETTLEBELL_SWING",
@@ -811,11 +881,32 @@
       "reason": "R12.15: Der Link führte zu einer fachfremden Abschlussarbeit (Bibliothekswesen). Die 15:15-Snatch-Studie (≈ 6 % VO2max bei Fussballerinnen) ist Falatic et al. 2015, J Strength Cond Res 29(7):1943–1947, PMID 26102260."
     },
     {
+      "exercise_id": "EX_KB_078_KETTLEBELL_SWING",
+      "field": "transfer",
+      "replace": "12 Minuten kontinuierliche Swings erzeugen ~87 % HRmax / 65 % VO2max – eine für die aerobe Fitness ausreichende metabolische Intensität ([Farrar et al., J Strength Cond Res / PubMed](https://pubmed.ncbi.nlm.nih.gov/20300022/)); hochintensive KB-Protokolle (15:15 Snatch) steigerten die VO2max von Fußballerinnen um ~6 % ([Falatic et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000845)).",
+      "with": "Bei zehn jungen Männern erzeugten 12 Minuten Swings mit 16 kg ~87 % HRmax / 65 % VO2max ([Farrar et al., J Strength Cond Res / PubMed](https://pubmed.ncbi.nlm.nih.gov/20300022/)). Bei Fußballerinnen stieg die VO2max nach 4 Wochen mit einem 15:15-Snatch-Protokoll (3× pro Woche) um ~6 % ([Falatic et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000845)).",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
+    },
+    {
       "exercise_id": "EX_KB_079_KETTLEBELL_SNATCH",
       "field": "transfer",
       "replace": "[Falatic et al., SJSU](https://scholarworks.sjsu.edu/etd_theses/4542/)",
       "with": "[Falatic et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000845)",
       "reason": "R12.15: Wie bei EX_KB_078 (PMID 26102260)."
+    },
+    {
+      "exercise_id": "EX_KB_079_KETTLEBELL_SNATCH",
+      "field": "transfer",
+      "replace": "ist die anspruchsvollste ballistische",
+      "with": "ist eine anspruchsvolle ballistische",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_KB_079_KETTLEBELL_SNATCH",
+      "field": "transfer",
+      "replace": "bildet im Snatch-Test ein valides Ausdauer-Kraft-Maß. Das 15:15-MVO2-Snatch-Protokoll gehört zu den wenigen KB-Interventionen mit belegtem VO2max-Effekt bei Athleten ([Falatic et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000845)).",
+      "with": "wird im Snatch-Test als Maß der Kraftausdauer verwendet. Bei Fußballerinnen stieg die VO2max nach 4 Wochen mit dem 15:15-Snatch-Protokoll (3× pro Woche) um rund 6 % ([Falatic et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000845)).",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
     },
     {
       "exercise_id": "EX_SPD_091_REAKTIVE_AGILITAT",
@@ -825,11 +916,32 @@
       "reason": "R12.15: Autor falsch: Die verlinkte Meta-Analyse (r = 0,46 zwischen Richtungswechsel und Agilität) ist Carvajal-Espinoza, Talpey & Salazar-Rojas 2025, J Sci Sport Exerc 7(3):253–264 (Crossref)."
     },
     {
+      "exercise_id": "EX_SPD_091_REAKTIVE_AGILITAT",
+      "field": "transfer",
+      "replace": "sie sind teils unabhängige Fähigkeiten ([Carvajal-Espinoza et al., J Sci Sport Exerc](https://doi.org/10.1007/s42978-025-00333-z)). Reaktives Training verbessert die RAT-Leistung groß (ES 0,65) mit Optimum bei 7–8 Wochen und > 3 Einheiten/Woche ([JSSM Multi-Level-Meta](https://www.jssm.org/reviewjssm-25-84.xml.xml)). Nur reaktive Formate trainieren die Wahrnehmungs-Entscheidungs-Komponente, die im Spiel entscheidet.",
+      "with": "sie sind teils unabhängige Fähigkeiten ([Carvajal-Espinoza et al., J Sci Sport Exerc](https://doi.org/10.1007/s42978-025-00333-z)). Agilitätstraining verbesserte bei Mannschaftssportlern in einer Metaanalyse den reaktiven Agilitätstest (ES 0,65; mäßige bis geringe Sicherheit der Evidenz) ([JSSM Multi-Level-Meta](https://www.jssm.org/reviewjssm-25-84.xml.xml)). Reaktive Formate trainieren Wahrnehmung und Entscheidung mit.",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
+    },
+    {
       "exercise_id": "EX_MOB_097_WORLD_S_GREATEST_STRETCH",
       "field": "transfer",
       "replace": "[Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.10.003)",
       "with": "[Behm et al., Appl Physiol Nutr Metab](https://doi.org/10.1139/apnm-2015-0235)",
       "reason": "R12.15: Der Link führte zu einer Schlaganfallstudie (Farrell et al. 2024). Die Aussage betrifft die AKUTE Wirkung im Aufwärmen; Konrad et al. 2024 (J Sport Health Sci) untersucht die chronische. Die akute Wirkung (Bewegungsumfang, dynamisches Dehnen, langes statisches Dehnen) belegt die systematische Übersicht Behm et al. 2016, Appl Physiol Nutr Metab 41(1):1–11, PMID 26642915."
+    },
+    {
+      "exercise_id": "EX_MOB_097_WORLD_S_GREATEST_STRETCH",
+      "field": "transfer",
+      "replace": "adressiert in einem Fluss die vier häufigsten Mobilitätsdefizite von Athleten: verkürzte Hüftbeuger (Sitz-Lebensstil + Laufsport), steife BWS-Rotation, Adduktoren-Steifigkeit und Hamstring-Länge.",
+      "with": "spricht in einem Fluss vier Bereiche an: Hüftbeuger, BWS-Rotation, Adduktoren und Hamstring-Länge.",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_097_WORLD_S_GREATEST_STRETCH",
+      "field": "transfer",
+      "replace": "Als dynamisches Warm-up verbessert sie die akute Gelenkreichweite ohne die leistungsmindernden Effekte langer statischer Dehnung vor explosiver Belastung ([Behm et al., Appl Physiol Nutr Metab](https://doi.org/10.1139/apnm-2015-0235)).",
+      "with": "Dynamisches Dehnen erhöhte laut einer Übersichtsarbeit bei gesunden, aktiven Personen kurzfristig die Reichweite und minderte die Leistung direkt danach nicht ([Behm et al., Appl Physiol Nutr Metab](https://doi.org/10.1139/apnm-2015-0235)).",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
     },
     {
       "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
@@ -839,11 +951,53 @@
       "reason": "R12.15: Der Link führte zu einer Schlaganfallstudie. Gemeint ist Konrad et al. 2024, J Sport Health Sci 13(2):186–194 (chronisches Dehnen und Bewegungsumfang), PMID 37301370."
     },
     {
+      "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
+      "field": "transfer",
+      "replace": "Als tägliche „Positionspflege“ (2 × 60–90 s) ist sie die günstigste Mobilitätsinvestition.",
+      "with": "Unsere Vorgabe zum Üben: täglich 2 × 60–90 s. Eine belegte Dosis ist das nicht.",
+      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): Dosis und «günstigste» ohne Quelle; als eigene Vorgabe gekennzeichnet."
+    },
+    {
+      "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
+      "field": "transfer",
+      "replace": "Die tiefe Hocke ist die fundamentalste menschliche Grundposition",
+      "with": "Die tiefe Hocke ist eine Grundposition",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
+      "field": "transfer",
+      "replace": "Chronisches Dehnen/Halten verbessert messbar die Gelenkreichweite ([Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.06.002)); Sprunggelenks-Dorsalflexion ist dabei der häufigste limitierende Faktor für Squat-Tiefe und landungsbezogene Kniebelastung.",
+      "with": "Dehntraining über Wochen erhöhte bei Gesunden in einer Metaanalyse die Gelenkreichweite ([Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.06.002)). Die Sprunggelenks-Dorsalflexion kann die Squat-Tiefe begrenzen.",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
+    },
+    {
       "exercise_id": "EX_MOB_102_COUCH_STRETCH",
       "field": "transfer",
       "replace": "[Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.10.003)",
       "with": "[Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.06.002)",
       "reason": "R12.15: Wie bei EX_MOB_098 (PMID 37301370)."
+    },
+    {
+      "exercise_id": "EX_MOB_102_COUCH_STRETCH",
+      "field": "transfer",
+      "replace": "produziert chronisch verkürzte Hüftbeuger – verbunden mit anteriorer Beckenkippung, LWS-Überlastung und limitierter Hüftstreckung beim Sprint.",
+      "with": "hält den Hüftbeuger lange in verkürzter Position.",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_102_COUCH_STRETCH",
+      "field": "transfer",
+      "replace": "ist die effektivste statische Dehnung dieses Komplexes, weil er Beckenkippung (Posterior Tilt) erzwingt",
+      "with": "ist eine statische Dehnung dieses Komplexes mit Beckenkippung (Posterior Tilt)",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_102_COUCH_STRETCH",
+      "field": "transfer",
+      "replace": "chronisches Stretching ≥ 2 Wochen verbessert die Gelenkreichweite signifikant ([Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.06.002)).",
+      "with": "Dehntraining über Wochen erhöhte bei Gesunden in einer Metaanalyse die Gelenkreichweite ([Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.06.002)); den Couch Stretch allein hat sie nicht untersucht.",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
     },
     {
       "exercise_id": "EX_STR_BAR_001_KNIEBEUGE",
@@ -853,11 +1007,25 @@
       "reason": "R12.15: DOI existiert nicht (doi.org 404). Die zitierte Korrelation r = −0,77 steht in Seitz et al. 2014, Sports Med 44(12):1693–1702, PMID 25059334."
     },
     {
+      "exercise_id": "EX_STR_BAR_001_KNIEBEUGE",
+      "field": "transfer",
+      "replace": "Meta-analytisch korreliert die Kniebeugenstärke stark mit Sprintleistung (r = −0,77) ([Seitz et al., Sports Med](https://doi.org/10.1007/s40279-014-0227-1)); schwere Beinstreckerkraft verbessert zudem Laufökonomie und Radfahrleistung ([Eihara et al., Sports Med Open](https://doi.org/10.1186/s40798-022-00511-1), [Llanos-Lagos et al., Eur J Appl Physiol](https://doi.org/10.1007/s00421-025-05883-2)).",
+      "with": "In einer Metaanalyse hingen Zuwächse der Kniebeugekraft eng mit Zuwächsen der Sprintleistung zusammen (r = −0,77) ([Seitz et al., Sports Med](https://doi.org/10.1007/s40279-014-0227-1)). Schweres Krafttraining verbesserte in Metaanalysen bei Langstreckenläufern die Laufökonomie ([Eihara et al., Sports Med Open](https://doi.org/10.1186/s40798-022-00511-1)) und bei Ausdauerradsportlern die Leistung, bei geringer Sicherheit der Evidenz ([Llanos-Lagos et al., Eur J Appl Physiol](https://doi.org/10.1007/s00421-025-05883-2)).",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
+    },
+    {
       "exercise_id": "EX_STR_BAR_003_KREUZHEBEN",
       "field": "transfer",
       "replace": "[Thiele et al., J Sports Sci](https://doi.org/10.1080/02640414.2020.1800927)",
       "with": "[Thiele et al., J Sports Sci](https://doi.org/10.1080/02640414.2020.1745502)",
       "reason": "R12.15: DOI existiert nicht (doi.org 404). Thiele et al. 2020, J Sports Sci 38(10):1186–1195, PMID 32216524 (Meta-Analyse Krafttraining bei Ruderern). Sie zeigt Trainingseffekte, keine Korrelationen — die Formulierung prüft die Abnahme."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_003_KREUZHEBEN",
+      "field": "transfer",
+      "replace": "Starke Korrelationen zwischen Bein-/Hüftstreckkraft und sportartspezifischer Leistung sind u. a. für Rudern (2-km-Ergometer) und Lastentransport belegt ([Thiele et al., J Sports Sci](https://doi.org/10.1080/02640414.2020.1745502), [Orr et al., IJERPH](https://www.mdpi.com/1660-4601/18/8/4010)).",
+      "with": "Eine Metaanalyse bei Ruderern fand kleine Effekte von Krafttraining auf die Leistung ([Thiele et al., J Sports Sci](https://doi.org/10.1080/02640414.2020.1745502)). Für Märsche mit Last empfiehlt eine Übersichtsarbeit zu Soldaten Kraft- und Ausdauertraining ([Orr et al., IJERPH](https://www.mdpi.com/1660-4601/18/8/4010)).",
+      "reason": "hinterlegte Quelle trägt die Aussage nicht."
     },
     {
       "exercise_id": "EX_STR_BAR_005_BANKDRUCKEN",
@@ -867,11 +1035,32 @@
       "reason": "R12.15: PMID 28614062 ist in PubMed nicht vorhanden. Die Studie (Liegestütz mit ~40 % 1RM ≈ Bankdrücken bei Hypertrophie und Kraft) ist Kikuchi & Nakazato 2017, J Exerc Sci Fit 15(1):37–42, PMID 29541130."
     },
     {
+      "exercise_id": "EX_STR_BAR_005_BANKDRUCKEN",
+      "field": "transfer",
+      "replace": "EMG-gematchte Studien zeigen, dass Bankdrücken und progressive Liegestütz-Varianten vergleichbare Kraft- und Hypertrophieadaptationen liefern – beide können je nach Ausstattung kombiniert werden ([Calatayud et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000589), [Kikuchi & Nakazato, J Exerc Sci Fit](https://doi.org/10.1016/j.jesf.2017.06.003)).",
+      "with": "In kleinen Studien brachten Bankdrücken und Liegestütze mit angeglichener Belastung ähnliche Kraftzuwächse: bei krafttrainierten Studierenden über 5 Wochen ([Calatayud et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000589)) und bei jungen Männern über 8 Wochen mit 40 % 1RM, dort auch ähnliches Muskelwachstum ([Kikuchi & Nakazato, J Exerc Sci Fit](https://doi.org/10.1016/j.jesf.2017.06.003)).",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
+    },
+    {
       "exercise_id": "EX_STR_BAR_009_SUMO_KREUZHEBEN",
       "field": "transfer",
       "replace": "[Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2018-099661)",
       "with": "[Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2017-098937)",
       "reason": "R12.15: DOI existiert nicht (doi.org 404). Harøy et al. 2019, Br J Sports Med 53(3):150–157, PMID 29891614 (Cluster-RCT, Adduktorenprogramm)."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_009_SUMO_KREUZHEBEN",
+      "field": "transfer",
+      "replace": "bei reduzierter LWS-Belastung und",
+      "with": "bei aufrechterem Oberkörper und",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_009_SUMO_KREUZHEBEN",
+      "field": "transfer",
+      "replace": " Die Adduktorenbeteiligung ist relevant für Leistenstabilität in Sportarten mit Richtungswechseln (vgl. Adduktoren-Präventionsliteratur: [Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2017-098937)).",
+      "with": "",
+      "reason": "hinterlegte Quelle trägt die Aussage nicht."
     },
     {
       "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
@@ -888,39 +1077,193 @@
       "reason": "R12.15: Die verlinkte Arbeit (Quintana-Cepedal et al. 2025, Scand J Med Sci Sports, PMID 40827942) ist in PubMed als zurückgezogen markiert. Der Link entfällt; ob die Einschränkung stehen bleibt und welche Quelle sie trägt, entscheidet die Abnahme."
     },
     {
-      "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
+      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
       "field": "transfer",
-      "replace": "zeigen ca. 49–51 % Risikoreduktion",
-      "with": "zeigen rund 51 % Risikoreduktion",
-      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): 0,49 ist das verbleibende Risikoverhältnis, nicht die Senkung; beide Arbeiten ergeben rund 51 %."
+      "from": "Die Copenhagen-Übung wurde im Fußball populär: Eine Cluster-RCT zeigte 41 % weniger Leistenprobleme ([Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2017-098937)) – allerdings ist die Studienqualität kritisch zu bewerten (sehr niedrige GRADE-Evidenz, konfundierte Ergebnisse). Unstrittig bleibt: Sie ist die höchst-intensivste Adduktoren-Übung mit exzentrischer Betonung, und starke Adduktoren sind plausibel mit reduziertem Leisten-Risiko verknüpft – Dosis langsam aufbauen.",
+      "to": "Die Copenhagen-Übung wurde im Fußball populär. Sie belastet die Adduktoren hoch und mit exzentrischer Betonung – Dosis langsam aufbauen.",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
     },
     {
-      "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
+      "exercise_id": "EX_BW_037_DIPS",
       "field": "execution",
-      "replace": ", zu kurze Haltezeiten (< 30 s bringen wenig Adaptation)",
-      "with": "",
-      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): Konrad u. a. 2024, die genannte Quelle, fanden keine bedeutsame Rolle der Dauer."
+      "replace": "zu tiefe Position bei Schulterproblemen, Schwung",
+      "with": "zu tiefe Position, Schwung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
     },
     {
-      "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
-      "field": "transfer",
-      "replace": "Als tägliche „Positionspflege“ (2 × 60–90 s) ist sie die günstigste Mobilitätsinvestition.",
-      "with": "Unsere Vorgabe zum Üben: täglich 2 × 60–90 s. Eine belegte Dosis ist das nicht.",
-      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): Dosis und «günstigste» ohne Quelle; als eigene Vorgabe gekennzeichnet."
+      "exercise_id": "EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL",
+      "field": "sports",
+      "replace": "Breitensport/Reha-Einstieg",
+      "with": "Breitensport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
     },
     {
-      "exercise_id": "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_",
+      "exercise_id": "EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL",
       "field": "transfer",
-      "replace": "ist die direkteste Methode, sie zu verbessern; 2–3 Wochen tägliche Mobilisation erhöhen den Winkel messbar und damit die technische Qualität aller tiefen Kniebeuge-Muster.",
-      "with": "ist eine Möglichkeit, daran zu arbeiten. Wie lange es bis zu einer Veränderung dauert, ist hier nicht belegt.",
-      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): Zu «2–3 Wochen» und «direkteste» nennt der Text keine Quelle."
+      "replace": " und skaliert vom Rehabilitations- bis zum Leistungsniveau über die Körperneigung",
+      "with": " und lässt sich über die Körperneigung leichter oder schwerer machen",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
     },
     {
-      "exercise_id": "EX_CORE_109_PALLOF_PRESS",
+      "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
+      "field": "abilities",
+      "replace": "Exzentrische Hamstring-Maximalkraft, Verletzungsprävention (Faserlängen-Adaptation), Sprint-spezifische Robustheit",
+      "with": "Exzentrische Hamstring-Maximalkraft",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
+      "field": "sports",
+      "replace": "Rugby – Hamstring-Hochrisiko",
+      "with": "Rugby",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_046_EINBEINIGE_BECKENHEBUNG",
+      "field": "sports",
+      "replace": "Leichtathletik, Reha (Läuferknie/ITBS-Prävention), Skisport",
+      "with": "Leichtathletik, Skisport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_046_EINBEINIGE_BECKENHEBUNG",
       "field": "transfer",
-      "replace": "Sie ist die sicherste Eintrittskarte in das Rotationskraft-Training:",
-      "with": "Sie ist ein möglicher Einstieg in das Rotationskraft-Training:",
-      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): «sicherste» ohne Quelle."
+      "replace": "Schwache Beckenkontrolle in der Stützphase ist mit Laufverletzungen assoziiert; die Übung ist das Basis-Assessment und der Einstieg in die Läufer-Kraftkaskade (Brücke → Hip Thrust → einbeinige Hinge-Muster).",
+      "with": "Die Übung ist ein Einstieg in die Läufer-Kraftkaskade (Brücke → Hip Thrust → einbeinige Hinge-Muster).",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_BW_046_EINBEINIGE_BECKENHEBUNG",
+      "field": "transfer",
+      "replace": "die Schlüsselfunktion des",
+      "with": "eine Funktion des",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_BW_049_SEITSTUTZ",
+      "field": "sports",
+      "replace": "praktisch alle Sportarten (Präventionsbaustein)",
+      "with": "praktisch alle Sportarten",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_050_BEAR_CRAWL",
+      "field": "sports",
+      "replace": "Kinder-/Nachwuchstraining, Reha (Gang-Muster)",
+      "with": "Kinder-/Nachwuchstraining",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_051_SUPERMAN_RUCKENSTRECKEN_HALT",
+      "field": "transfer",
+      "replace": "Die ventral dominanten Trainingsprogramme (Sitzen, Radfahren in Flexion, Druckübungen) erfordern dosiertes Gegentraining der Rückenstrecker-Ausdauer. Isometrische Rückenstrecken-Kapazität (Sørensen-Test-Niveau) korreliert invers mit LWS-Beschwerderaten; als bodennahe, lastfreie Übung ist sie überall einbaubar und dosierbar.",
+      "with": "Ventral dominante Trainingsprogramme (Sitzen, Radfahren in Flexion, Druckübungen) fordern die Rückenstrecker wenig. Die Übung trainiert deren Ausdauer; als bodennahe, lastfreie Übung ist sie überall einbaubar und dosierbar.",
+      "reason": "ohne hinterlegte Quelle."
+    },
+    {
+      "exercise_id": "EX_COND_119_RUDERERGOMETER",
+      "field": "transfer",
+      "replace": "ist der vollständigste Ganzkörper-Conditioner: ~84 % der Muskulatur werden pro Schlag beansprucht, die",
+      "with": "ist ein Ganzkörper-Conditioner: Die",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_COND_119_RUDERERGOMETER",
+      "field": "transfer",
+      "replace": "ist es die direkteste Leistungsmetrik (2.000 m)",
+      "with": "ist es das Gerät für den 2.000-m-Test",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_COND_119_RUDERERGOMETER",
+      "field": "transfer",
+      "replace": "ein gelenkschonendes (nicht-impaktives)",
+      "with": "ein nicht-impaktives",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_COND_119_RUDERERGOMETER",
+      "field": "transfer",
+      "replace": "oft unterbeansprucht bleibt",
+      "with": "weniger gefordert wird",
+      "reason": "ohne hinterlegte Quelle."
+    },
+    {
+      "exercise_id": "EX_COND_120_SKIERG",
+      "field": "transfer",
+      "replace": "ist das einzige gängige Ergometer mit",
+      "with": "ist ein Ergometer mit",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_COND_120_SKIERG",
+      "field": "transfer",
+      "replace": "einen gelenkschonenden Ausdauerreiz",
+      "with": "einen Ausdauerreiz",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_COND_120_SKIERG",
+      "field": "transfer",
+      "replace": "der oberen Körperhälfte, der",
+      "with": "der oberen Körperhälfte ohne Aufprall, der",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_COND_124_SANDBAG_CARRY_SANDBAG_TO_SHO",
+      "field": "transfer",
+      "replace": "realitätsnäher als jede Langhantel für",
+      "with": "ähnlich wie beim",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_COND_124_SANDBAG_CARRY_SANDBAG_TO_SHO",
+      "field": "transfer",
+      "replace": "das Heben/Tragen von Gegnern, Verletzten oder Ausrüstung.",
+      "with": "Heben/Tragen von Gegnern, Verletzten oder Ausrüstung.",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_COND_124_SANDBAG_CARRY_SANDBAG_TO_SHO",
+      "field": "transfer",
+      "replace": "Load-Carriage-Evidenz betont spezifisches Training unter Last für taktische Leistung und Verletzungsresilienz ([Orr et al., IJERPH](https://www.mdpi.com/1660-4601/18/8/4010)); der Sandbag ist dessen gym-tauglichste Form.",
+      "with": "Eine Übersichtsarbeit zu Soldaten empfiehlt Märsche mit Last zusammen mit Kraft- und Ausdauertraining ([Orr et al., IJERPH](https://www.mdpi.com/1660-4601/18/8/4010)); Sandbags hat sie nicht untersucht.",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
+    },
+    {
+      "exercise_id": "EX_COND_125_SLED_DRAG_RUCKWARTS_SCHLITTE",
+      "field": "sports",
+      "replace": "Skisport, Reha (Knie – rückwärts schonend)",
+      "with": "Skisport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_COND_128_ISOMETRISCHER_MID_THIGH_PULL",
+      "field": "abilities",
+      "replace": "gelenkschonende Maximalkraft (kein Verschleiß durch Bewegung), Nervensystem-Aktivierung (PAP)",
+      "with": "Maximalkraft ohne Gelenkbewegung",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_CORE_108_AB_WHEEL_ROLLOUT",
+      "field": "execution",
+      "replace": "LWS kippt in Extension (der klassische Rollout-Fehler → Rückenschmerz)",
+      "with": "LWS kippt in Extension (der klassische Rollout-Fehler)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_110_DEAD_BUG",
+      "field": "abilities",
+      "replace": "LWS-Schonendes Core-Training",
+      "with": "Core-Training in Rückenlage",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_110_DEAD_BUG",
+      "field": "sports",
+      "replace": "Reha/Breitensport (LWS-sicher)",
+      "with": "Breitensport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
     },
     {
       "exercise_id": "EX_CORE_110_DEAD_BUG",
@@ -930,6 +1273,727 @@
       "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): «funktionellste», «sicherste» und die Eignung bei empfindlichem Rücken ohne Quelle."
     },
     {
+      "exercise_id": "EX_CORE_110_DEAD_BUG",
+      "field": "transfer",
+      "replace": "Im Gegensatz zu Sit-ups bleibt die Wirbelsäule in sicherer Position",
+      "with": "Im Gegensatz zu Sit-ups bleibt die Wirbelsäule in neutraler Position",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_CORE_110_DEAD_BUG",
+      "field": "transfer",
+      "replace": "lehrt Bracing ohne Valsalva-Zwang",
+      "with": "übt Bracing mit fließender Atmung",
+      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
+    },
+    {
+      "exercise_id": "EX_CORE_111_BIRD_DOG",
+      "field": "abilities",
+      "replace": "LWS-Gesundheit (McGill Big 3-Komponente)",
+      "with": "McGill-„Big 3“-Übung",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_CORE_111_BIRD_DOG",
+      "field": "sports",
+      "replace": "Kampfsport, Reha (LWS!), Breitensport",
+      "with": "Kampfsport, Breitensport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_111_BIRD_DOG",
+      "field": "transfer",
+      "replace": "ist eine der drei McGill-„Big 3“-Übungen zur LWS-Stabilisation: Sie trainiert die kontralaterale Rumpf-Hüft-Kopplung bei minimaler spinaler Belastung – die evidenzbasierte Basis des rückenschonenden Core-Trainings. Die Multifidus-Aktivierung im diagonalen Muster unterstützt die segmentale Wirbelsäulenkontrolle, die bei allen einseitigen Sportbelastungen (Laufen, Werfen, Rudern) erforderlich ist.",
+      "with": "ist eine der drei McGill-„Big 3“-Übungen: Er trainiert die kontralaterale Rumpf-Hüft-Kopplung ohne Zusatzlast und die segmentale Wirbelsäulenkontrolle, die bei einseitigen Sportbelastungen (Laufen, Werfen, Rudern) gefragt ist.",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
+      "field": "abilities",
+      "replace": "Leisten-Verletzungsprävention, laterale",
+      "with": "laterale",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
+      "field": "sports",
+      "replace": "Fußball (Leisten-Prävention!)",
+      "with": "Fußball",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_117_HANGING_KNEE_RAISE_TOES_TO_B",
+      "field": "transfer",
+      "replace": "Griffausdauer und Schultergesundheit",
+      "with": "Griffausdauer und Schulterstabilität",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_CORE_118_RUSSIAN_TWIST_MIT_MEDIZINBAL",
+      "field": "execution",
+      "replace": "eingerundete LWS unter Last (Bandscheiben-Rotationsrisiko)",
+      "with": "eingerundete LWS unter Last",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_KB_081_TURKISH_GET_UP",
+      "field": "sports",
+      "replace": "Schwimmen (Schulterrobustheit), Breitensport/Reha",
+      "with": "Schwimmen, Breitensport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_KB_081_TURKISH_GET_UP",
+      "field": "transfer",
+      "replace": "kräftigt die Rotatorenmanschette in allen Winkeln",
+      "with": "fordert die Rotatorenmanschette in vielen Winkeln",
+      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
+    },
+    {
+      "exercise_id": "EX_KB_081_TURKISH_GET_UP",
+      "field": "transfer",
+      "replace": "ein Diagnose- und Korrektur-Tool für Asymmetrien und Schulter-/Hüftdefizite",
+      "with": "eine Übung, bei der Seitenunterschiede sichtbar werden",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_KB_085_FARMERS_WALK",
+      "field": "transfer",
+      "replace": "ist die spezifischste Übung für Lastentransport",
+      "with": "ist eine spezifische Übung für Lastentransport",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_KB_085_FARMERS_WALK",
+      "field": "transfer",
+      "replace": "Load-Carriage-Literatur empfiehlt konkurrierendes Kraft-Ausdauer-Training inkl. tragender Muster zur Leistungssteigerung und Verletzungsprävention im Tactical-Bereich ([Orr et al., IJERPH](https://www.mdpi.com/1660-4601/18/8/4010)).",
+      "with": "Eine Übersichtsarbeit zu Soldaten empfiehlt Märsche mit Last zusammen mit Kraft- und Ausdauertraining ([Orr et al., IJERPH](https://www.mdpi.com/1660-4601/18/8/4010)).",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
+    },
+    {
+      "exercise_id": "EX_KB_086_EINBEINIGE_RUMANISCHE_KETTLE",
+      "field": "sports",
+      "replace": "Radsport (Ergänzung), Reha-adjazent",
+      "with": "Radsport (Ergänzung)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_KB_086_EINBEINIGE_RUMANISCHE_KETTLE",
+      "field": "transfer",
+      "replace": "und ist zugleich ein Balance-Assessment (Seitenvergleich) für läuferische Verletzungsprävention",
+      "with": "und erlaubt den Seitenvergleich der Balance",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_099_90_90_HIP_SWITCH",
+      "field": "abilities",
+      "replace": " (oft der limitierendste Bereich!)",
+      "with": "",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_099_90_90_HIP_SWITCH",
+      "field": "abilities",
+      "replace": ", Leisten-/Hüftgesundheit",
+      "with": "",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_099_90_90_HIP_SWITCH",
+      "field": "transfer",
+      "replace": "Die Hüftrotation (besonders Innenrotation) ist die am häufigsten eingeschränkte und am seltensten trainierte Gelenkfunktion – mit direktem Bezug zu Leistenbeschwerden und FAI-Symptomatik. Der 90/90-Wechsel trainiert beide Richtungen aktiv durch den vollen Winkel: Er kombiniert Dehnung mit aktiver Muskelkontrolle in den Endpositionen, was nachhaltigere Mobilität schafft als passive Dehnung allein.",
+      "with": "Der 90/90-Wechsel übt Innen- und Außenrotation der Hüfte aktiv durch den vollen Winkel und kombiniert Dehnung mit Muskelkontrolle in den Endpositionen.",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_",
+      "field": "execution",
+      "replace": "zu aggressive Dehnung mit Schmerz vorn im Gelenk (Impingement-Verdacht)",
+      "with": "zu aggressive Dehnung mit Schmerz vorn im Gelenk",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_",
+      "field": "abilities",
+      "replace": "Squat-/Landungs-Qualität-Basis, Verletzungsprävention",
+      "with": "Squat-/Landungs-Qualität-Basis",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_",
+      "field": "transfer",
+      "replace": "ist die direkteste Methode, sie zu verbessern; 2–3 Wochen tägliche Mobilisation erhöhen den Winkel messbar und damit die technische Qualität aller tiefen Kniebeuge-Muster.",
+      "with": "ist eine Möglichkeit, daran zu arbeiten. Wie lange es bis zu einer Veränderung dauert, ist hier nicht belegt.",
+      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): Zu «2–3 Wochen» und «direkteste» nennt der Text keine Quelle."
+    },
+    {
+      "exercise_id": "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_",
+      "field": "transfer",
+      "replace": "Begrenzte Dorsalflexion zwingt zu kompensatorischem Knievalgus, Fersenabheben und LWS-Flexion in Squats und Landungen – drei verletzungsassoziierte Muster.",
+      "with": "Squats und Landungen verlangen Dorsalflexion im Sprunggelenk.",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_101_OPEN_BOOK",
+      "field": "transfer",
+      "replace": "Die Brustwirbelsäule ist der anatomisch für Rotation gebaute Abschnitt – bei BWS-Steifigkeit kompensiert die LWS (die nur ~13° Rotation hat), ein etablierter Mechanismus für Rückenbeschwerden bei Rotationssportlern. Das Open Book isoliert die BWS-Rotation bei fixiertem Becken und nutzt den Atemzug als Dehnungs-Verstärker – ideal als tägliche Pflege für Wurf-, Schlag- und Schwimm-Rotationen.",
+      "with": "Die Brustwirbelsäule ist der anatomisch für Rotation gebaute Abschnitt. Das Open Book isoliert die BWS-Rotation bei fixiertem Becken und koppelt sie an den Atemzug.",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
+      "field": "execution",
+      "replace": "Alternative (rückenschonender): Figure-4",
+      "with": "Alternative: Figure-4",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
+      "field": "execution",
+      "replace": "Knie-Schmerz ignorieren (Meniskus-Rotation), einseitiges Hüft-Hochziehen, zu aggressives Vorkippen bei Bandscheiben-Problematik",
+      "with": "Knie-Schmerz ignorieren, einseitiges Hüft-Hochziehen, zu aggressives Vorkippen",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
+      "field": "sports",
+      "replace": "Rudern, Reha-adjazent (Piriformis-Beschwerden), Breitensport",
+      "with": "Rudern, Breitensport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_OLY_075_OVERHEAD_SQUAT",
+      "field": "transfer",
+      "replace": "ist gleichzeitig Mobilitäts-Test und -Training: Sie fordert und entwickelt",
+      "with": "verlangt",
+      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
+    },
+    {
+      "exercise_id": "EX_OLY_075_OVERHEAD_SQUAT",
+      "field": "transfer",
+      "replace": "Für Gewichtheber unverzichtbar; für andere Sportarten das wirksamste diagnostische Werkzeug für Overhead-Haltungsschwächen – und dessen Korrektur.",
+      "with": "Für Gewichtheber ein zentraler Baustein; andere Sportarten üben damit die Überkopf-Haltung.",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_OLY_077_MUSCLE_SNATCH",
+      "field": "transfer",
+      "replace": "Er kräftigt die",
+      "with": "Er fordert die",
+      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
+    },
+    {
+      "exercise_id": "EX_OLY_077_MUSCLE_SNATCH",
+      "field": "transfer",
+      "replace": "mit hohem Schulter-Robustheits-Nutzen",
+      "with": "mit hoher Anforderung an die Schulter",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_PLYO_052_BOX_JUMP",
+      "field": "execution",
+      "replace": "(nicht springen – Achillessehnen-Schonung)",
+      "with": "(nicht springen)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_052_BOX_JUMP",
+      "field": "abilities",
+      "replace": "Landetechnik (Prävention)",
+      "with": "Landetechnik",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_052_BOX_JUMP",
+      "field": "transfer",
+      "replace": " – dadurch hohe Sprungkraftreize bei moderaten Lande-Impakten. Plyometrisches Sprungtraining verbessert Sprunghöhe und Sprintleistung robust über Sportarten hinweg; Netzwerk-Metaanalysen zeigen Plyometrie als effektivste Methode für den Countermovement Jump ([García-Valverde/Morris et al. PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11153037/)). Die Landekomponente schult zudem die Knievalgus-Kontrolle als VKB-Prävention.",
+      "with": ". Dabei ist auf die Knieachse zu achten.",
+      "reason": "hinterlegte Quelle trägt die Aussage nicht."
+    },
+    {
+      "exercise_id": "EX_PLYO_055_WEITSPRUNG_AUS_DEM_STAND",
+      "field": "transfer",
+      "replace": "Horizontale Plyometrie überträgt sich stärker auf Beschleunigungsleistung (0–10 m) als vertikale Sprungformen; die Landefähigkeit nach vorn schult die negative Beschleunigung (Abbremsen), eine verletzungsrelevante Qualität im Teamsport.",
+      "with": "Die Landung nach vorn verlangt, die Bewegung abzubremsen.",
+      "reason": "ohne hinterlegte Quelle."
+    },
+    {
+      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
+      "field": "execution",
+      "replace": "Valgus-Kollaps der Landung, Beckenabfall, zu frühe Distanzsteigerung nach Verletzung",
+      "with": "Valgus-Kollaps bei der Landung, Beckenabfall, zu frühe Distanzsteigerung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
+      "field": "execution",
+      "replace": "Seitenvergleich messen (Asymmetrie < 10 % Ziel)",
+      "with": "Seitenvergleich messen",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
+      "field": "abilities",
+      "replace": "Beinachsen-Kontrolle, Return-to-Sport-Kriterium, Asymmetrie-Abbau",
+      "with": "Beinachsen-Kontrolle",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
+      "field": "sports",
+      "replace": "Kampfsport, Reha nach VKB-/Sprunggelenkverletzung",
+      "with": "Kampfsport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
+      "field": "transfer",
+      "from": "Einbein-Hops sind der Standard-Return-to-Sport-Test nach Knieverletzung und zugleich das präziseste Training unilateraler Reaktivkraft: Sportartspezifische Aktionen (Einbeinabdruck Weitsprung, Schneidbewegung, Einbeinlandung nach Kopfbällen) laufen asymmetrisch einbeinig ab. Seitliche Defizite in Hop-Distanz/Landekontrolle gelten als prognostisch für Re-Injury-Raten; die Übung misst und korrigiert sie simultan.",
+      "to": "Einbein-Hops trainieren die unilaterale Reaktivkraft: Sportartspezifische Aktionen (Einbeinabdruck Weitsprung, Schneidbewegung, Einbeinlandung nach Kopfbällen) laufen asymmetrisch einbeinig ab. Die Hop-Distanz lässt sich im Seitenvergleich ablesen.",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_060_SEITLICHE_BOUNDS",
+      "field": "transfer",
+      "replace": "Die meisten Richtungswechsel und Verletzungsmechanismen passieren in der Frontalebene, doch Krafttraining dominieren sagittale Muster.",
+      "with": "Richtungswechsel verlangen Kraft in der Frontalebene, Krafttraining ist oft sagittal geprägt.",
+      "reason": "ohne hinterlegte Quelle."
+    },
+    {
+      "exercise_id": "EX_PLYO_060_SEITLICHE_BOUNDS",
+      "field": "transfer",
+      "replace": "die entscheidende Kraftkomponente von Schneidbewegungen und deren VKB-/Sprunggelenk-Protektion",
+      "with": "Kraftkomponenten von Schneidbewegungen",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ",
+      "field": "abilities",
+      "replace": "Bewegungsqualität (Motor Control), Verletzungsprävention (VKB, Sprunggelenk)",
+      "with": "Bewegungsqualität (Motor Control)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ",
+      "field": "sports",
+      "replace": "Skisport, Reha/Return-to-Sport, Kampfsport",
+      "with": "Skisport, Kampfsport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ",
+      "field": "transfer",
+      "from": "Die meisten nichtkontaktbedingten VKB-Verletzungen entstehen bei Landungen und Abbremsungen mit Knievalgus und geringer Dämpfung. Gezieltes Landungstraining („stick the landing“) mit Feedback verändert die neuromuskuläre Landestrategie messbar und ist Kernbestandteil evidenzbasierter Präventionsprogramme. Es ist die Pflicht-Grundlage, bevor hochintensive Plyometrie (Depth Jumps) folgt.",
+      "to": "Gezieltes Landungstraining („stick the landing“) mit Feedback übt, Landungen und Abbremsungen gedämpft und mit stabiler Beinachse aufzunehmen. Es ist die Pflicht-Grundlage, bevor hochintensive Plyometrie (Depth Jumps) folgt.",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_087_MAXIMAL_SPRINTS",
+      "field": "abilities",
+      "replace": "Hamstring-Robustheit (hochspezifisch)",
+      "with": "Hamstring-Belastung bei hoher Geschwindigkeit",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_SPD_088_BERGSPRINTS",
+      "field": "abilities",
+      "replace": "(reduzierter Verletzungs-Impact)",
+      "with": "(bergauf)",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_SPD_088_BERGSPRINTS",
+      "field": "transfer",
+      "replace": "bei gleichzeitig reduzierter Aufprallbelastung und eingeschränkter Beinüberstreckung (Hamstring-schonend) – das macht sie zur sichersten Sprintkraft-Form für läuferisch orientierte Ausdauerathleten. Für Mittel-/Langstreckler liefern sie die Schnellkraft-Komponente ohne das Verletzungsrisiko flacher Maximalsprints ([Barnes & Kilding, Sports Med Open](https://doi.org/10.1186/s40798-015-0007-y)).",
+      "with": "bei begrenzter Beinüberstreckung. Für Mittel-/Langstreckler bringen sie eine Schnellkraft-Komponente ins Training.",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_SPD_089_SLED_PUSH_PROWLER_PUSH",
+      "field": "transfer",
+      "replace": " (gelenkschonend, DOMS-arm)",
+      "with": "",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_SPD_089_SLED_PUSH_PROWLER_PUSH",
+      "field": "transfer",
+      "replace": "die brückenhafteste Übung zwischen",
+      "with": "eine Brücke zwischen",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_SPD_089_SLED_PUSH_PROWLER_PUSH",
+      "field": "transfer",
+      "replace": " Resisted-Sprint-Evidenz stützt die horizontale Kraftspezifität ([Alcaraz et al., Sports Med](https://doi.org/10.1007/s40279-018-0947-8)).",
+      "with": "",
+      "reason": "hinterlegte Quelle trägt die Aussage nicht."
+    },
+    {
+      "exercise_id": "EX_SPD_090_5_10_5_SHUTTLE_RUN",
+      "field": "transfer",
+      "replace": "die häufigste explosive Handlung",
+      "with": "eine häufige explosive Handlung",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_SPD_090_5_10_5_SHUTTLE_RUN",
+      "field": "transfer",
+      "replace": "die leistungs- und verletzungsentscheidend ist: COD-Training verbessert messbar die Wechselgeschwindigkeit, und RST überträgt sich stärker auf COD als freies Sprinten (SMD 1,10 vs. 0,60) ([Li et al., Front Physiol](https://doi.org/10.3389/fphys.2025.1711992)).",
+      "with": "die Sportler beim Richtungswechsel brauchen. Sprinttraining mit Widerstand hatte bei Sportlern in einer Metaanalyse größere Effekte auf den Richtungswechsel als freies Sprinten (SMD 1,10 vs. 0,60) ([Li et al., Front Physiol](https://doi.org/10.3389/fphys.2025.1711992)); den 5-10-5 selbst hat sie nicht untersucht.",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
+    },
+    {
+      "exercise_id": "EX_SPD_094_ABBREMS_DRILL",
+      "field": "abilities",
+      "replace": "Exzentrische Abbremskraft (verletzungskritisch!)",
+      "with": "Exzentrische Abbremskraft",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_094_ABBREMS_DRILL",
+      "field": "sports",
+      "replace": "Basketball – Verletzungsprävention",
+      "with": "Basketball",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_094_ABBREMS_DRILL",
+      "field": "transfer",
+      "replace": "Abbremsen erzeugt die höchsten exzentrischen Knie-Extensor-Momente im Sport (5–7× Körpergewicht) – und ist der Moment der meisten nichtkontaktbedingten Knieverletzungen. Gezieltes Abbremstraining verbessert die exzentrische Kraftabsorption und lehrt schonende Strategien (kleine Schritte, tiefer Schwerpunkt); es ist die direkteste Intervention gegen den Mechanismus, nicht nur das Risiko. Erst nach sicherem Abbremsen ist vollwertiges COD-Training sinnvoll.",
+      "with": "Abbremsen verlangt hohe exzentrische Kniestrecker-Arbeit. Der Drill übt, Kraft exzentrisch aufzunehmen (kleine Schritte, tiefer Schwerpunkt). Unsere Vorgabe: erst sicher abbremsen, dann vollwertiges COD-Training.",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_SPD_095_SEITWARTS_SHUFFLE_CROSSOVER_",
+      "field": "transfer",
+      "replace": "die Abduktoren-/Adduktoren-Interaktion der Frontalebene – die Muskelgruppen, deren Dysbalance zu Leisten- und Knieproblemen führt",
+      "with": "die Abduktoren-/Adduktoren-Interaktion der Frontalebene",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_018_KURZHANTEL_BANKDRUCKEN",
+      "field": "transfer",
+      "replace": "wertvoll zur Korrektur von Links-Rechts-Defiziten, die bei Stoß- und Wurfsportarten verletzungsrelevant sind.",
+      "with": "Seitenunterschiede werden dabei sichtbar.",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_018_KURZHANTEL_BANKDRUCKEN",
+      "field": "transfer",
+      "replace": "reizt die Brustmuskulatur bei langen Muskellängen, ein hypertrophiewirksamer Reiz; Übertragslogik wie Bankdrücken ([Calatayud et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000589)).",
+      "with": "belastet die Brustmuskulatur bei langen Muskellängen; das Bewegungsmuster entspricht dem Bankdrücken.",
+      "reason": "hinterlegte Quelle trägt die Aussage nicht."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_020_SCHULTERDRUCKEN_MIT_KURZHANT",
+      "field": "abilities",
+      "replace": "Schultergesundheit (Stabilisation)",
+      "with": "Schulterstabilisation",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_020_SCHULTERDRUCKEN_MIT_KURZHANT",
+      "field": "transfer",
+      "replace": "und schonenderer Bewegungsführung für irritierte Schulter (neutraler Griff möglich)",
+      "with": "und freierer Bewegungsführung (neutraler Griff möglich)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_021_GOBLET_SQUAT",
+      "field": "sports",
+      "replace": "Laufen (Einstieg Krafttraining), Reha-adjazent, Tactical",
+      "with": "Laufen (Einstieg Krafttraining), Tactical",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_021_GOBLET_SQUAT",
+      "field": "transfer",
+      "replace": "eine gelenkschonende Option mit geringem Technikrisiko",
+      "with": "eine Option mit wenig Technikaufwand",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_021_GOBLET_SQUAT",
+      "field": "transfer",
+      "replace": "Ideal zum Aufbau",
+      "with": "Geeignet zum Aufbau",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_022_BEINPRESSE",
+      "field": "sports",
+      "replace": "Teamsport (Ergänzung), Reha-Rückführung, Leichtathletik",
+      "with": "Teamsport (Ergänzung), Leichtathletik",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_023_BEINBEUGER_LIEGEND",
+      "field": "sports",
+      "replace": "Kampfsport, Reha nach Hamstring-Verletzung",
+      "with": "Kampfsport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_023_BEINBEUGER_LIEGEND",
+      "field": "transfer",
+      "replace": "decken beide Funktionen der biartikulären Hamstrings ab, die bei Sprintverletzungen differenziell betroffen sind ([van Dyk et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2018-100045))",
+      "with": "decken beide Funktionen der biartikulären Hamstrings ab",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_023_BEINBEUGER_LIEGEND",
+      "field": "transfer",
+      "replace": "ergänzt Hüftdominante Hamstring-Übungen (RDL, Nordic Curl)",
+      "with": "ergänzt hüftdominante Hamstring-Übungen (RDL, Good Morning)",
+      "reason": "Sachlich oder sprachlich falsch (Gegenlesung zu docs/sprint/KEINE-MEDIZIN.md)."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_024_BEINSTRECKER",
+      "field": "sports",
+      "replace": "Teamsport (Ergänzung/Reha)",
+      "with": "Teamsport (Ergänzung)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_026_KABEL_RUDERN_SITZEND",
+      "field": "transfer",
+      "replace": "und sichere Dosierbarkeit",
+      "with": "und gute Dosierbarkeit",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_026_KABEL_RUDERN_SITZEND",
+      "field": "transfer",
+      "replace": "beugt sie der bei Ausdauer- und Kampfsportlern häufigen Druck-Zug-Dysbalance vor",
+      "with": "bildet sie ein Gegenstück zum Druckvolumen",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_028_FACE_PULL",
+      "field": "abilities",
+      "replace": "Schultergesundheit/Außenrotationskraft",
+      "with": "Außenrotationskraft",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_028_FACE_PULL",
+      "field": "transfer",
+      "replace": "Der Face Pull kräftigt gezielt die Außenrotatoren und Skapula-Retraktoren – die Muskelgruppen, die bei Überkopf-Sportarten die Humeruskopf-Zentrierung sichern und Impingement-Risiken senken. Als Ausgleich zum hohen Druck-/Zugvolumen der meisten Programme ist er eine der wichtigsten präventiven Assistenzübungen für Schulterathleten.",
+      "with": "Der Face Pull trainiert gezielt die Außenrotatoren und Skapula-Retraktoren – Muskelgruppen, die bei Überkopf-Sportarten den Humeruskopf führen. Er ergänzt das hohe Druck-/Zugvolumen der meisten Programme.",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_030_BIZEPSCURL_MIT_KURZHANTELN",
+      "field": "abilities",
+      "replace": "Ellenbogengesundheit (Sehnenadaptation)",
+      "with": "Sehnenadaptation",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_030_BIZEPSCURL_MIT_KURZHANTELN",
+      "field": "abilities",
+      "replace": "Griffkraft-Unterstützung, Sehnenadaptation",
+      "with": "Griffkraft-Unterstützung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_032_SEITHEBEN_MIT_KURZHANTELN",
+      "field": "transfer",
+      "replace": ", und unterstützt eine balancierte Schulterentwicklung als Verletzungsprophylaxe",
+      "with": "",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_032_SEITHEBEN_MIT_KURZHANTELN",
+      "field": "transfer",
+      "replace": "Armträgheit beim Schwimm-Recovery",
+      "with": "Armführung in der Schwimm-Rückholphase",
+      "reason": "Sachfehler: gemeint ist die Armführung."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN",
+      "field": "transfer",
+      "replace": "genau jener Kontraktionsmodus, der in der späten Schwungphase des Sprints die Hamstring-Verletzungen verursacht. Kräftige, verlängerungsfähige Hamstrings senken das Risiko und verbessern die Hüftstreckungsleistung bei Beschleunigung; schwere Hinge-Muster verbessern zudem nachweislich die Laufökonomie von Mittel- und Langstreckläufern ([Eihara et al., Sports Med Open](https://doi.org/10.1186/s40798-022-00511-1), [Denadai et al., Sports Med](https://doi.org/10.1007/s40279-016-0604-z)).",
+      "with": "der Kontraktionsmodus, in dem sie auch in der späten Schwungphase des Sprints arbeiten. Bei Ausdauerläufern verbesserte schweres Krafttraining in Metaanalysen die Laufökonomie ([Eihara et al., Sports Med Open](https://doi.org/10.1186/s40798-022-00511-1), [Denadai et al., Sports Med](https://doi.org/10.1007/s40279-016-0604-z)); das Rumänische Kreuzheben allein wurde dort nicht untersucht.",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_006_VORGEBEUGTES_RUDERN",
+      "field": "transfer",
+      "replace": " – ein protektiver Faktor bei rückenbelastenden Sportarten",
+      "with": "",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_006_VORGEBEUGTES_RUDERN",
+      "field": "transfer",
+      "replace": " Zugkraft (z. B. 1RM-Klimmzug/Rudern) korreliert bei taktischen Athleten sogar stärker mit Lastentransportleistung als Beinkraft ([Robinson et al. via MTI Review](https://mtntactical.com/knowledge/minimizing-injury-risk-with-load-carriage-in-tactical-athletes-through-strength-and-conditioning-a-critical-review-of-the-literature/)).",
+      "with": "",
+      "reason": "hinterlegte Quelle trägt die Aussage nicht."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_010_GOOD_MORNING",
+      "field": "transfer",
+      "replace": "dient er der Robustheit gegenüber Flexionsmomenten im Lendenbereich",
+      "with": "fordert er die Rückenstrecker gegen Flexionsmomente im Lendenbereich",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_SPD_087_MAXIMAL_SPRINTS",
+      "field": "transfer",
+      "replace": "Freie Maximal-Sprints sind nicht nur Leistungsziel, sondern selbst das spezifischste Krafttraining: Sie erzeugen die höchsten Hamstring-Exzentrik- und Waden-Sehnen-Belastungen aller Aktivitäten und sind die spezifischste Methode für das Training von Maximalgeschwindigkeit (spezifische Sprintbelastung).",
+      "with": "Freie Maximal-Sprints sind Leistungsziel und zugleich Training: Sie belasten Hamstrings und Waden-Sehnen hoch und üben die Maximalgeschwindigkeit.",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_SPD_087_MAXIMAL_SPRINTS",
+      "field": "transfer",
+      "replace": "Unresisted Sprinttraining verbessert signifikant Sprint (SMD 0,42) und Richtungswechsel ([Li et al., Front Physiol](https://doi.org/10.3389/fphys.2025.1711992)); gleichzeitig ist regelmäßige High-Speed-Exposition die wirksamste dokumentierte Hamstring-Schutzstrategie im Teamsport.",
+      "with": "Sprinttraining ohne Last verbesserte bei Sportlern in einer Metaanalyse Sprint (SMD 0,42) und Richtungswechsel (SMD 0,60) ([Li et al., Front Physiol](https://doi.org/10.3389/fphys.2025.1711992)).",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
+      "field": "transfer",
+      "replace": "Verkürzung hier limitiert die Hüft-Innenrotation und beeinflusst die Knie-Mechanik indirekt über die Beinachse.",
+      "with": "",
+      "reason": "ohne hinterlegte Quelle."
+    },
+    {
+      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
+      "field": "transfer",
+      "replace": "bietet denselben Reiz ohne Knie-Rotationsstress – wichtig für",
+      "with": "ist die Alternative für",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
+      "field": "transfer",
+      "replace": " Die Figure-4-Variante ist die Alternative für Athleten mit Knie-Vorgeschichte.",
+      "with": "Die Figure-4-Variante bietet einen ähnlichen Reiz in Rückenlage.",
+      "reason": "Kein Rat bei Beschwerden (docs/sprint/KEINE-MEDIZIN.md)."
+    },
+    {
+      "exercise_id": "EX_CORE_109_PALLOF_PRESS",
+      "field": "transfer",
+      "replace": "Sie ist die sicherste Eintrittskarte in das Rotationskraft-Training:",
+      "with": "Sie ist ein möglicher Einstieg in das Rotationskraft-Training:",
+      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): «sicherste» ohne Quelle."
+    },
+    {
+      "exercise_id": "EX_CORE_109_PALLOF_PRESS",
+      "field": "transfer",
+      "replace": "stabilisiert die Kraftübertragung",
+      "with": "wird gebraucht für die Kraftübertragung",
+      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
+    },
+    {
+      "exercise_id": "EX_CORE_109_PALLOF_PRESS",
+      "field": "transfer",
+      "replace": " und schützt die LWS vor Rotations-Schubkräften",
+      "with": "",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS",
+      "field": "transfer",
+      "replace": "ist die sicherste Form der",
+      "with": "ist eine Form der",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS",
+      "field": "transfer",
+      "replace": "die Voraussetzung dafür, unter Last (Kreuzheben, Rudern) eine neutrale Position überhaupt zu finden",
+      "with": "nützlich, um unter Last (Kreuzheben, Rudern) eine neutrale Position zu finden",
+      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
+    },
+    {
+      "exercise_id": "EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS",
+      "field": "transfer",
+      "replace": "reduziert es die Steifigkeit der faszialen Rückenkette nach dem Liegen/Sitzen",
+      "with": "passt es nach dem Liegen/Sitzen",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS",
+      "field": "abilities",
+      "replace": "Warm-up/Regeneration, Nerven-Mobilisation (mild)",
+      "with": "Warm-up/Regeneration",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_113_LANDMINE_ROTATION",
+      "field": "transfer",
+      "replace": "ist die sicherste Form geladenen",
+      "with": "ist eine Form geladenen",
+      "reason": "Superlativ ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_CORE_113_LANDMINE_ROTATION",
+      "field": "transfer",
+      "replace": "Rotations-Core-Training steigert Wurfleistung im Handball signifikant ([Dahl & van den Tillaar, J Hum Kinet](https://doi.org/10.2478/hukin-2021-0024)).",
+      "with": "Bei Handballerinnen erhöhte achtwöchiges Rotationstraining am Schlingentrainer die Wurfgeschwindigkeit um rund 3 % ([Dahl & van den Tillaar, J Hum Kinet](https://doi.org/10.2478/hukin-2021-0024)); die Landmine wurde dort nicht untersucht.",
+      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_030_BIZEPSCURL_MIT_KURZHANTELN",
+      "field": "transfer",
+      "replace": "leistungsrelevant; progressive Bizepsarbeit adaptiert zudem die distale Bizepssehne gegen die hohen exzentrischen Zugkräfte bei Würfen und Armbar-Situationen.",
+      "with": "gefragt.",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_COND_125_SLED_DRAG_RUCKWARTS_SCHLITTE",
+      "field": "abilities",
+      "replace": "(DOMS-arm, konzentrisch!), Quadrizeps-spezifisch (rückwärts), aktive Regeneration, Knie-freundliche Beinkraft",
+      "with": "(konzentrisch), Quadrizeps-spezifisch (rückwärts), Beinkraft",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_COND_125_SLED_DRAG_RUCKWARTS_SCHLITTE",
+      "field": "transfer",
+      "replace": "ist fast rein konzentrische Quadrizepsarbeit ohne exzentrische Komponente – dadurch nahezu frei von Muskelkater und kniefreundlich bei hoher lokaler Belastung. Es eignet sich für hohe Bein-Kraftausdauer-Frequenzen (auch an Regenerationstagen), kräftigt den Quadrizeps in der Knie-Streckfunktion (VMO-Betonung) und ist bei HYROX die direkte Sled-Pull-Station. Die DOMS-Armut macht es zum idealen „Unsichtbaren Volumen“ für Ausdauerathleten, die keine Ermüdung vom Lauftraining riskieren wollen.",
+      "with": "ist fast rein konzentrische Quadrizepsarbeit ohne nennenswerte exzentrische Komponente. Es fordert die lokale Kraftausdauer der Beine in der Knie-Streckfunktion und ist bei HYROX die direkte Sled-Pull-Station.",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_COND_128_ISOMETRISCHER_MID_THIGH_PULL",
+      "field": "transfer",
+      "replace": "Isometrische Maximalversuche erzeugen die höchste willkürliche Muskelaktivierung ohne Bewegungsverschleiß und erlauben winkelspezifisches Krafttraining genau an der Schwachpunkt-Position (z. B. Deadlift-Knie-Passage, Scrum-Position). Der IMTP ist zudem ein etablierter Test für Ganzkörper-RFD und Spitzenkraft, der mit Sprung- und Sprintleistung korreliert – als Trainingsreiz überträgt sich isometrische Kraft in den trainierten Winkeln ± 15–20° und dient als potenzierender Aktivator vor Schnellkrafteinheiten.",
+      "with": "Isometrische Maximalversuche erlauben winkelspezifisches Krafttraining an der Schwachpunkt-Position (z. B. Deadlift-Knie-Passage, Scrum-Position). Der IMTP wird zudem als Test für Spitzenkraft und RFD verwendet.",
+      "reason": "ohne hinterlegte Quelle."
+    },
+    {
+      "exercise_id": "EX_PLYO_054_COUNTERMOVEMENT_JUMP",
+      "field": "transfer",
+      "replace": "Er nutzt den langsamen DVZ (< 250 ms Umkehr) und dient als tägliche neuromuskuläre Readiness-Metrik. Als Trainingsreiz verbessert er vertikale Impulsfähigkeit; als Test zeigt er Ermüdung und asymmetrische Defizite früh an. Hohe Reliabilität macht ihn zum Standard in der sportartspezifischen Diagnostik ([Hackett et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2015-094951)).",
+      "with": "Er nutzt den langsamen DVZ. Als Trainingsreiz fordert er die vertikale Impulsfähigkeit; als Test wird er genutzt, um Sprungleistung und Seitenunterschiede über die Zeit zu verfolgen.",
+      "reason": "hinterlegte Quelle trägt die Aussage nicht."
+    },
+    {
+      "exercise_id": "EX_MOB_105_BAND_SHOULDER_DISLOCATE",
+      "field": "abilities",
+      "replace": "Schwimm-/Wurf-Schulter-Pflege",
+      "with": "Schwimm-/Wurf-Vorbereitung",
+      "reason": "Schutz- oder Heilversprechen ohne Beleg."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_018_KURZHANTEL_BANKDRUCKEN",
+      "field": "abilities",
+      "replace": "Asymmetrie-Ausgleich, Schulterstabilisation",
+      "with": "Schulterstabilisation",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_032_SEITHEBEN_MIT_KURZHANTELN",
+      "field": "execution",
+      "replace": "Heben über Schulterhöhe mit Impingement-Position",
+      "with": "Heben weit über Schulterhöhe",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
       "exercise_id": "EX_CORE_115_SUITCASE_CARRY",
       "field": "transfer",
       "replace": "ist die einzige Übung, die Anti-Lateralflexions-Rumpfkraft unter Geh-Belastung trainiert:",
@@ -937,11 +2001,11 @@
       "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): «einzige Übung» ohne Quelle."
     },
     {
-      "exercise_id": "EX_STR_BAR_001_KNIEBEUGE",
+      "exercise_id": "EX_CORE_115_SUITCASE_CARRY",
       "field": "transfer",
-      "replace": "Meta-analytisch korreliert die Kniebeugenstärke stark mit Sprintleistung (r = −0,77) ([Seitz et al., Sports Med](https://doi.org/10.1007/s40279-014-0227-1)); schwere Beinstreckerkraft verbessert zudem Laufökonomie und Radfahrleistung ([Eihara et al., Sports Med Open](https://doi.org/10.1186/s40798-022-00511-1), [Llanos-Lagos et al., Eur J Appl Physiol](https://doi.org/10.1007/s00421-025-05883-2)).",
-      "with": "In einer Metaanalyse hingen Zuwächse der Kniebeugekraft eng mit Zuwächsen der Sprintleistung zusammen (r = −0,77) ([Seitz et al., Sports Med](https://doi.org/10.1007/s40279-014-0227-1)). Schweres Krafttraining verbesserte in Metaanalysen bei Langstreckenläufern die Laufökonomie ([Eihara et al., Sports Med Open](https://doi.org/10.1186/s40798-022-00511-1)) und bei Ausdauerradsportlern die Leistung, bei geringer Sicherheit der Evidenz ([Llanos-Lagos et al., Eur J Appl Physiol](https://doi.org/10.1007/s00421-025-05883-2)).",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
+      "replace": "in einer zeit- effizienten Ganzkörper-Übung.",
+      "with": "in einer Ganzkörper-Übung.",
+      "reason": "Superlativ ohne Beleg."
     },
     {
       "exercise_id": "EX_STR_BAR_002_FRONTKNIEBEUGE",
@@ -965,41 +2029,6 @@
       "reason": "hinterlegte Quelle trägt die Aussage nicht."
     },
     {
-      "exercise_id": "EX_STR_BAR_003_KREUZHEBEN",
-      "field": "transfer",
-      "replace": "Starke Korrelationen zwischen Bein-/Hüftstreckkraft und sportartspezifischer Leistung sind u. a. für Rudern (2-km-Ergometer) und Lastentransport belegt ([Thiele et al., J Sports Sci](https://doi.org/10.1080/02640414.2020.1745502), [Orr et al., IJERPH](https://www.mdpi.com/1660-4601/18/8/4010)).",
-      "with": "Eine Metaanalyse bei Ruderern fand kleine Effekte von Krafttraining auf die Leistung ([Thiele et al., J Sports Sci](https://doi.org/10.1080/02640414.2020.1745502)). Für Märsche mit Last empfiehlt eine Übersichtsarbeit zu Soldaten Kraft- und Ausdauertraining ([Orr et al., IJERPH](https://www.mdpi.com/1660-4601/18/8/4010)).",
-      "reason": "hinterlegte Quelle trägt die Aussage nicht."
-    },
-    {
-      "exercise_id": "EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN",
-      "field": "transfer",
-      "replace": "genau jener Kontraktionsmodus, der in der späten Schwungphase des Sprints die Hamstring-Verletzungen verursacht. Kräftige, verlängerungsfähige Hamstrings senken das Risiko und verbessern die Hüftstreckungsleistung bei Beschleunigung; schwere Hinge-Muster verbessern zudem nachweislich die Laufökonomie von Mittel- und Langstreckläufern ([Eihara et al., Sports Med Open](https://doi.org/10.1186/s40798-022-00511-1), [Denadai et al., Sports Med](https://doi.org/10.1007/s40279-016-0604-z)).",
-      "with": "der Kontraktionsmodus, in dem sie auch in der späten Schwungphase des Sprints arbeiten. Bei Ausdauerläufern verbesserte schweres Krafttraining in Metaanalysen die Laufökonomie ([Eihara et al., Sports Med Open](https://doi.org/10.1186/s40798-022-00511-1), [Denadai et al., Sports Med](https://doi.org/10.1007/s40279-016-0604-z)); das Rumänische Kreuzheben allein wurde dort nicht untersucht.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_STR_BAR_005_BANKDRUCKEN",
-      "field": "transfer",
-      "replace": "EMG-gematchte Studien zeigen, dass Bankdrücken und progressive Liegestütz-Varianten vergleichbare Kraft- und Hypertrophieadaptationen liefern – beide können je nach Ausstattung kombiniert werden ([Calatayud et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000589), [Kikuchi & Nakazato, J Exerc Sci Fit](https://doi.org/10.1016/j.jesf.2017.06.003)).",
-      "with": "In kleinen Studien brachten Bankdrücken und Liegestütze mit angeglichener Belastung ähnliche Kraftzuwächse: bei krafttrainierten Studierenden über 5 Wochen ([Calatayud et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000589)) und bei jungen Männern über 8 Wochen mit 40 % 1RM, dort auch ähnliches Muskelwachstum ([Kikuchi & Nakazato, J Exerc Sci Fit](https://doi.org/10.1016/j.jesf.2017.06.003)).",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
-      "exercise_id": "EX_STR_BAR_006_VORGEBEUGTES_RUDERN",
-      "field": "transfer",
-      "replace": " – ein protektiver Faktor bei rückenbelastenden Sportarten",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_STR_BAR_006_VORGEBEUGTES_RUDERN",
-      "field": "transfer",
-      "replace": " Zugkraft (z. B. 1RM-Klimmzug/Rudern) korreliert bei taktischen Athleten sogar stärker mit Lastentransportleistung als Beinkraft ([Robinson et al. via MTI Review](https://mtntactical.com/knowledge/minimizing-injury-risk-with-load-carriage-in-tactical-athletes-through-strength-and-conditioning-a-critical-review-of-the-literature/)).",
-      "with": "",
-      "reason": "hinterlegte Quelle trägt die Aussage nicht."
-    },
-    {
       "exercise_id": "EX_STR_BAR_008_POWER_CLEAN",
       "field": "transfer",
       "replace": "Der Power Clean erzeugt Leistungsspitzen von ca. 2.950 W – deutlich über klassischen Kraftübungen wie Squat oder Deadlift (~1.100 W) ([García-Valverde et al. / Review in PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11153037/)). ",
@@ -1012,27 +2041,6 @@
       "replace": "Netzwerk-Metaanalysen ordnen Gewichtheber-Derivate als besonders wirksam für Sprintleistung ein; für Sprunghöhe sind sie klassischem Krafttraining überlegen (+5,1 %), gleichziehend mit Plyometrie ([Hackett et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2015-094951)).",
       "with": "Bei Sportlern und Sportstudierenden mit Krafttrainingserfahrung wuchs die Sprunghöhe in einer Metaanalyse mit Gewichtheber-Übungen (mindestens 6 Wochen) stärker als mit klassischem Krafttraining (rund 5 %), ähnlich wie mit Plyometrie ([Hackett et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2015-094951)). Für den Sprint fand eine andere Metaanalyse keinen Vorteil gegenüber den Vergleichsprogrammen ([Crenshaw et al., Int J Sports Med](https://doi.org/10.1055/a-2161-4867)).",
       "reason": "hinterlegte Quelle trägt die Aussage nicht."
-    },
-    {
-      "exercise_id": "EX_STR_BAR_009_SUMO_KREUZHEBEN",
-      "field": "transfer",
-      "replace": "bei reduzierter LWS-Belastung und",
-      "with": "bei aufrechterem Oberkörper und",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_STR_BAR_009_SUMO_KREUZHEBEN",
-      "field": "transfer",
-      "replace": " Die Adduktorenbeteiligung ist relevant für Leistenstabilität in Sportarten mit Richtungswechseln (vgl. Adduktoren-Präventionsliteratur: [Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2017-098937)).",
-      "with": "",
-      "reason": "hinterlegte Quelle trägt die Aussage nicht."
-    },
-    {
-      "exercise_id": "EX_STR_BAR_010_GOOD_MORNING",
-      "field": "transfer",
-      "replace": "dient er der Robustheit gegenüber Flexionsmomenten im Lendenbereich",
-      "with": "fordert er die Rückenstrecker gegen Flexionsmomente im Lendenbereich",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
     },
     {
       "exercise_id": "EX_STR_BAR_011_HIP_THRUST_BECKENHEBEN_MIT_L",
@@ -1084,45 +2092,10 @@
       "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
     },
     {
-      "exercise_id": "EX_STR_ACC_018_KURZHANTEL_BANKDRUCKEN",
-      "field": "transfer",
-      "replace": "wertvoll zur Korrektur von Links-Rechts-Defiziten, die bei Stoß- und Wurfsportarten verletzungsrelevant sind.",
-      "with": "Seitenunterschiede werden dabei sichtbar.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_STR_ACC_018_KURZHANTEL_BANKDRUCKEN",
-      "field": "transfer",
-      "replace": "reizt die Brustmuskulatur bei langen Muskellängen, ein hypertrophiewirksamer Reiz; Übertragslogik wie Bankdrücken ([Calatayud et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000589)).",
-      "with": "belastet die Brustmuskulatur bei langen Muskellängen; das Bewegungsmuster entspricht dem Bankdrücken.",
-      "reason": "hinterlegte Quelle trägt die Aussage nicht."
-    },
-    {
       "exercise_id": "EX_STR_ACC_019_EINARMIGES_KURZHANTEL_RUDERN",
       "field": "transfer",
       "replace": "Die Bank-Abstützung entlastet die LWS gegenüber freiem Rudern und erlaubt höhere absolute Lasten bei sauberer Technik.",
       "with": "Die Bank-Abstützung erlaubt höhere absolute Lasten als freies Rudern bei sauberer Technik.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_STR_ACC_020_SCHULTERDRUCKEN_MIT_KURZHANT",
-      "field": "transfer",
-      "replace": "schonenderer Bewegungsführung für irritierte Schulter (neutraler Griff möglich)",
-      "with": "freierer Bewegungsführung (neutraler Griff möglich)",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_STR_ACC_020_SCHULTERDRUCKEN_MIT_KURZHANT",
-      "field": "abilities",
-      "replace": "Schultergesundheit (Stabilisation)",
-      "with": "Schulterstabilisation",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_STR_ACC_021_GOBLET_SQUAT",
-      "field": "transfer",
-      "replace": "eine gelenkschonende Option mit geringem Technikrisiko",
-      "with": "eine Option mit wenig Technikaufwand",
       "reason": "Schutz- oder Heilversprechen ohne Beleg."
     },
     {
@@ -1131,13 +2104,6 @@
       "replace": "Schwere Beinpress- und Squat-Arbeit verbessert über neuromuskuläre Adaptationen die Tret-Effizienz im Radfahren ([Llanos-Lagos et al., Eur J Appl Physiol](https://doi.org/10.1007/s00421-025-05883-2)).",
       "with": "Bei Ausdauerradsportlern verbesserte schweres Krafttraining in einer Metaanalyse die Tret-Effizienz, bei geringer Sicherheit der Evidenz ([Llanos-Lagos et al., Eur J Appl Physiol](https://doi.org/10.1007/s00421-025-05883-2)).",
       "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
-      "exercise_id": "EX_STR_ACC_023_BEINBEUGER_LIEGEND",
-      "field": "transfer",
-      "replace": "decken beide Funktionen der biartikulären Hamstrings ab, die bei Sprintverletzungen differenziell betroffen sind ([van Dyk et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2018-100045)).",
-      "with": "decken beide Funktionen der biartikulären Hamstrings ab.",
-      "reason": "hinterlegte Quelle trägt die Aussage nicht."
     },
     {
       "exercise_id": "EX_STR_ACC_024_BEINSTRECKER",
@@ -1154,20 +2120,6 @@
       "reason": "hinterlegte Quelle trägt die Aussage nicht."
     },
     {
-      "exercise_id": "EX_STR_ACC_026_KABEL_RUDERN_SITZEND",
-      "field": "transfer",
-      "replace": "und sichere Dosierbarkeit",
-      "with": "und gute Dosierbarkeit",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_STR_ACC_026_KABEL_RUDERN_SITZEND",
-      "field": "transfer",
-      "replace": "beugt sie der bei Ausdauer- und Kampfsportlern häufigen Druck-Zug-Dysbalance vor",
-      "with": "bildet sie ein Gegenstück zum Druckvolumen",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
       "exercise_id": "EX_STR_ACC_027_LATZUG_ZUR_BRUST",
       "field": "transfer",
       "replace": "Starke Latissimus-Kraft stützt die Armzug-Propulsion im Wasser; Schwimm-Metaanalysen zeigen positive Effekte von Dryland-Zugkraft auf 25–100-m-Leistungen ([Jin et al., Front Physiol](https://doi.org/10.3389/fphys.2024.1406518)).",
@@ -1175,39 +2127,11 @@
       "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
     },
     {
-      "exercise_id": "EX_STR_ACC_028_FACE_PULL",
-      "field": "transfer",
-      "replace": "Der Face Pull kräftigt gezielt die Außenrotatoren und Skapula-Retraktoren – die Muskelgruppen, die bei Überkopf-Sportarten die Humeruskopf-Zentrierung sichern und Impingement-Risiken senken. Als Ausgleich zum hohen Druck-/Zugvolumen der meisten Programme ist er eine der wichtigsten präventiven Assistenzübungen für Schulterathleten.",
-      "with": "Der Face Pull trainiert gezielt die Außenrotatoren und Skapula-Retraktoren – Muskelgruppen, die bei Überkopf-Sportarten den Humeruskopf führen. Er ergänzt das hohe Druck-/Zugvolumen der meisten Programme.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_STR_ACC_028_FACE_PULL",
-      "field": "abilities",
-      "replace": "Schultergesundheit/Außenrotationskraft",
-      "with": "Außenrotationskraft",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
       "exercise_id": "EX_STR_ACC_029_BUTTERFLY_CABLE_FLY",
       "field": "transfer",
       "replace": "ein hypertrophiewirksamer Reiz, der das horizontale Adduktionsvermögen (Umklammern, Clinch, Schlag-Rotation) ergänzt",
       "with": "gefordert ist die horizontale Adduktion (Umklammern, Clinch, Schlag-Rotation)",
       "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_STR_ACC_030_BIZEPSCURL_MIT_KURZHANTELN",
-      "field": "transfer",
-      "replace": "leistungsrelevant; progressive Bizepsarbeit adaptiert zudem die distale Bizepssehne gegen die hohen exzentrischen Zugkräfte bei Würfen und Armbar-Situationen.",
-      "with": "gefragt.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_STR_ACC_030_BIZEPSCURL_MIT_KURZHANTELN",
-      "field": "abilities",
-      "replace": ", Ellenbogengesundheit (Sehnenadaptation)",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
     },
     {
       "exercise_id": "EX_STR_ACC_031_TRIZEPSDRUCKEN_AM_KABEL",
@@ -1224,20 +2148,6 @@
       "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
     },
     {
-      "exercise_id": "EX_STR_ACC_032_SEITHEBEN_MIT_KURZHANTELN",
-      "field": "transfer",
-      "replace": ", und unterstützt eine balancierte Schulterentwicklung als Verletzungsprophylaxe",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_BW_034_LIEGESTUTZ",
-      "field": "transfer",
-      "replace": "Bei gematchter Muskelaktivierung erzeugen Liegestütz und Bankdrücken vergleichbare Kraft- und Muskelzuwächse ([Calatayud et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000589)); progressive Calisthenics-Liegestütz-Programme steigern die Bankdrück-1RM ähnlich wie klassisches Bankdrücken ([Kotarsky et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000002345)).",
-      "with": "Bei angeglichener Muskelaktivierung brachten Liegestütze mit Band und Bankdrücken bei krafttrainierten Studierenden über 5 Wochen ähnliche Kraftzuwächse ([Calatayud et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000589)); bei mäßig trainierten Männern steigerten progressive Liegestütze über 4 Wochen das Bankdrück-1RM, ebenso wie Bankdrücken ([Kotarsky et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000002345)).",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
       "exercise_id": "EX_BW_035_KLIMMZUG",
       "field": "transfer",
       "replace": "Der Klimmzug ist eine der am besten untersuchten Übungen für vertikale Zug-Relativkraft und in den zitierten Vergleichen führend.",
@@ -1250,13 +2160,6 @@
       "replace": "Bei taktischen Athleten korreliert die Klimmzugkraft stärker mit Lastentransportleistung als Squat/Deadlift – vermutlich über Haltungsstabilität unter Last ([Robinson et al., zitiert in MTI](https://mtntactical.com/knowledge/minimizing-injury-risk-with-load-carriage-in-tactical-athletes-through-strength-and-conditioning-a-critical-review-of-the-literature/)).",
       "with": "Bei männlichen Polizisten einer Spezialeinheit hing die Klimmzugkraft enger mit der Zeit über 5 km mit 25 kg zusammen als die Kraft in Kniebeuge und Kreuzheben, die Ausdauer noch enger ([Robinson et al., zitiert in MTI](https://mtntactical.com/knowledge/minimizing-injury-risk-with-load-carriage-in-tactical-athletes-through-strength-and-conditioning-a-critical-review-of-the-literature/)).",
       "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
-      "exercise_id": "EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL",
-      "field": "transfer",
-      "replace": "stärkt die skapulären",
-      "with": "trainiert die skapulären",
-      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
     },
     {
       "exercise_id": "EX_BW_039_DIAMANT_LIEGESTUTZ",
@@ -1301,39 +2204,11 @@
       "reason": "ohne hinterlegte Quelle."
     },
     {
-      "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
-      "field": "transfer",
-      "replace": "Die evidenzstärkste Einzelübung zur Hamstring-Verletzungsprävention: Metaanalysen zeigen rund 51 % Risikoreduktion bei Programmen mit Nordic Curls ([Al Attar et al., Sports Med](https://doi.org/10.1007/s40279-016-0638-2), [van Dyk et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2018-100045)). Der Mechanismus: exzentrische Belastung verlängert die Muskelfaszikel und erhöht die Kraft bei langen Muskellängen – genau der Abschnitt, in dem Sprintverletzungen in der späten Schwungphase entstehen; bereits ~48 Wiederholungen/Woche erhalten den Effekt ([Nunes et al., Healthcare](https://doi.org/10.3390/healthcare12151462)).",
-      "with": "Der Nordic Curl belastet die Hamstrings exzentrisch. Zu Hamstring-Verletzungen: Programme mit Nordic Curls senkten das Risiko in Metaanalysen um rund 51 % ([Al Attar et al., Sports Med](https://doi.org/10.1007/s40279-016-0638-2): Fußballspieler; [van Dyk et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2018-100045): verschiedene Sportarten). Eine Übersichtsarbeit fand auch längere Muskelfaszikel und mehr exzentrische Kraft; sie empfiehlt nach einer Phase mit hohem Umfang rund 48 Wiederholungen pro Woche ([Nunes et al., Healthcare](https://doi.org/10.3390/healthcare12151462)).",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
-      "field": "abilities",
-      "replace": "Verletzungsprävention (Faserlängen-Adaptation), Sprint-spezifische Robustheit",
-      "with": "sprintspezifische Kraft",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
       "exercise_id": "EX_BW_043_BULGARISCHE_SPLIT_KNIEBEUGE",
       "field": "transfer",
       "replace": "zwei Anpassungen in einer Übung. Unilaterale Beinkraft überträgt sich auf Beschleunigung, Richtungswechsel und Einbeinlandung; die Kombination aus Kraft und Hüftbeugerlänge adressiert den verkürzten Rectus femoris sprintender Athleten.",
       "with": "beides in einer Übung. Unilaterale Beinkraft wird bei Beschleunigung, Richtungswechsel und Einbeinlandung gebraucht.",
       "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_BW_046_EINBEINIGE_BECKENHEBUNG",
-      "field": "transfer",
-      "replace": "Schwache Beckenkontrolle in der Stützphase ist mit Laufverletzungen assoziiert; die Übung ist das Basis-Assessment und der Einstieg in die Läufer-Kraftkaskade (Brücke → Hip Thrust → einbeinige Hinge-Muster).",
-      "with": "Die Übung ist ein Einstieg in die Läufer-Kraftkaskade (Brücke → Hip Thrust → einbeinige Hinge-Muster).",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_BW_046_EINBEINIGE_BECKENHEBUNG",
-      "field": "sports",
-      "replace": "Reha (Läuferknie/ITBS-Prävention)",
-      "with": "Reha",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
     },
     {
       "exercise_id": "EX_BW_047_HANGENDES_BEINHEBEN",
@@ -1364,60 +2239,11 @@
       "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
     },
     {
-      "exercise_id": "EX_BW_049_SEITSTUTZ",
-      "field": "transfer",
-      "replace": "begrenzt die Becken-Seitneigung",
-      "with": "arbeitet gegen die Becken-Seitneigung",
-      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_BW_049_SEITSTUTZ",
-      "field": "transfer",
-      "replace": "und stabilisiert den Rumpf",
-      "with": "und hält den Rumpf stabil",
-      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_BW_049_SEITSTUTZ",
-      "field": "transfer",
-      "replace": "Core-Trainings-Metaanalysen zeigen die größten Effekte gerade für Balance- und Stabilitätsparameter ([Rodríguez-Perea et al., Biol Sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)); der Seitstütz ist deren Minimaldosis-Einstieg.",
-      "with": "Bei Gesunden ab 12 Jahren fand eine Metaanalyse nach Rumpftraining von mindestens 4 Wochen bessere Balance- und Sprungwerte ([Rodríguez-Perea et al., Biol Sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)); den Seitstütz allein hat sie nicht untersucht.",
-      "reason": "hinterlegte Quelle trägt die Aussage nicht."
-    },
-    {
-      "exercise_id": "EX_BW_049_SEITSTUTZ",
-      "field": "sports",
-      "replace": " (Präventionsbaustein)",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
       "exercise_id": "EX_BW_050_BEAR_CRAWL",
       "field": "transfer",
       "replace": "die neuromuskuläre Basis von Krabbeln, Kriechen, Bodenkampf-Positionierung und letztlich jedem diagonalen Krafttransfer (Wurf, Schlag, Laufarmführung).",
       "with": "das Muster von Krabbeln, Kriechen und Bodenkampf-Positionierung.",
       "reason": "ohne hinterlegte Quelle."
-    },
-    {
-      "exercise_id": "EX_BW_051_SUPERMAN_RUCKENSTRECKEN_HALT",
-      "field": "transfer",
-      "replace": "Die ventral dominanten Trainingsprogramme (Sitzen, Radfahren in Flexion, Druckübungen) erfordern dosiertes Gegentraining der Rückenstrecker-Ausdauer. Isometrische Rückenstrecken-Kapazität (Sørensen-Test-Niveau) korreliert invers mit LWS-Beschwerderaten; als bodennahe, lastfreie Übung ist sie überall einbaubar und dosierbar.",
-      "with": "Ventral dominante Trainingsprogramme (Sitzen, Radfahren in Flexion, Druckübungen) fordern die Rückenstrecker wenig. Die Übung trainiert deren Ausdauer; als bodennahe, lastfreie Übung ist sie überall einbaubar und dosierbar.",
-      "reason": "ohne hinterlegte Quelle."
-    },
-    {
-      "exercise_id": "EX_PLYO_052_BOX_JUMP",
-      "field": "transfer",
-      "replace": " – dadurch hohe Sprungkraftreize bei moderaten Lande-Impakten. Plyometrisches Sprungtraining verbessert Sprunghöhe und Sprintleistung robust über Sportarten hinweg; Netzwerk-Metaanalysen zeigen Plyometrie als effektivste Methode für den Countermovement Jump ([García-Valverde/Morris et al. PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11153037/)). Die Landekomponente schult zudem die Knievalgus-Kontrolle als VKB-Prävention.",
-      "with": ". Dabei ist auf die Knieachse zu achten.",
-      "reason": "hinterlegte Quelle trägt die Aussage nicht."
-    },
-    {
-      "exercise_id": "EX_PLYO_052_BOX_JUMP",
-      "field": "abilities",
-      "replace": "Landetechnik (Prävention)",
-      "with": "Landetechnik",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
     },
     {
       "exercise_id": "EX_PLYO_053_DEPTH_JUMP",
@@ -1434,20 +2260,6 @@
       "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
     },
     {
-      "exercise_id": "EX_PLYO_054_COUNTERMOVEMENT_JUMP",
-      "field": "transfer",
-      "replace": "Er nutzt den langsamen DVZ (< 250 ms Umkehr) und dient als tägliche neuromuskuläre Readiness-Metrik. Als Trainingsreiz verbessert er vertikale Impulsfähigkeit; als Test zeigt er Ermüdung und asymmetrische Defizite früh an. Hohe Reliabilität macht ihn zum Standard in der sportartspezifischen Diagnostik ([Hackett et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2015-094951)).",
-      "with": "Er nutzt den langsamen DVZ. Als Trainingsreiz fordert er die vertikale Impulsfähigkeit; als Test wird er genutzt, um Sprungleistung und Seitenunterschiede über die Zeit zu verfolgen.",
-      "reason": "hinterlegte Quelle trägt die Aussage nicht."
-    },
-    {
-      "exercise_id": "EX_PLYO_055_WEITSPRUNG_AUS_DEM_STAND",
-      "field": "transfer",
-      "replace": "Horizontale Plyometrie überträgt sich stärker auf Beschleunigungsleistung (0–10 m) als vertikale Sprungformen; die Landefähigkeit nach vorn schult die negative Beschleunigung (Abbremsen), eine verletzungsrelevante Qualität im Teamsport.",
-      "with": "Die Landung nach vorn verlangt, die Bewegung abzubremsen.",
-      "reason": "ohne hinterlegte Quelle."
-    },
-    {
       "exercise_id": "EX_PLYO_056_HOCKSTRECKSPRUNG",
       "field": "transfer",
       "replace": "Als Serie ist er zugleich ein Landungs-Qualitätstraining unter zunehmender Ermüdung; die serielle Form darf aber wegen der DVZ-Degradation nur kurz dosiert werden (5–10 Kontakte).",
@@ -1462,34 +2274,6 @@
       "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
     },
     {
-      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
-      "field": "transfer",
-      "replace": "Einbein-Hops sind der Standard-Return-to-Sport-Test nach Knieverletzung und zugleich das präziseste Training unilateraler Reaktivkraft:",
-      "with": "Einbein-Hops werden als Test nach Knieverletzungen und als Training unilateraler Reaktivkraft genutzt:",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
-      "field": "transfer",
-      "replace": "Seitliche Defizite in Hop-Distanz/Landekontrolle gelten als prognostisch für Re-Injury-Raten; die Übung misst und korrigiert sie simultan.",
-      "with": "Der Seitenvergleich zeigt Unterschiede in Hop-Distanz und Landekontrolle.",
-      "reason": "ohne hinterlegte Quelle."
-    },
-    {
-      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
-      "field": "abilities",
-      "replace": "Return-to-Sport-Kriterium, Asymmetrie-Abbau",
-      "with": "Seitenvergleich",
-      "reason": "ohne hinterlegte Quelle."
-    },
-    {
-      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
-      "field": "execution",
-      "replace": "(Asymmetrie < 10 % Ziel)",
-      "with": "(unser Ziel: Seitenunterschied unter 10 %)",
-      "reason": "eigene Vorgabe als solche gekennzeichnet."
-    },
-    {
       "exercise_id": "EX_PLYO_059_BOUNDING",
       "field": "transfer",
       "replace": "ist die brückenhafteste Plyometrie zum Sprint",
@@ -1502,20 +2286,6 @@
       "replace": "eine Qualität, die reine Maximalkraftarbeit nicht erreicht und die Beschleunigungs- und Maximalgeschwindigkeitsleistung direkt bedient",
       "with": "eine andere Qualität als reine Maximalkraft, gefragt bei Beschleunigung und Maximalgeschwindigkeit",
       "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_PLYO_060_SEITLICHE_BOUNDS",
-      "field": "transfer",
-      "replace": "Die meisten Richtungswechsel und Verletzungsmechanismen passieren in der Frontalebene, doch Krafttraining dominieren sagittale Muster.",
-      "with": "Richtungswechsel verlangen Kraft in der Frontalebene, Krafttraining ist oft sagittal geprägt.",
-      "reason": "ohne hinterlegte Quelle."
-    },
-    {
-      "exercise_id": "EX_PLYO_060_SEITLICHE_BOUNDS",
-      "field": "transfer",
-      "replace": "die entscheidende Kraftkomponente von Schneidbewegungen und deren VKB-/Sprunggelenk-Protektion",
-      "with": "Kraftkomponenten von Schneidbewegungen",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
     },
     {
       "exercise_id": "EX_PLYO_061_PLYO_LIEGESTUTZ",
@@ -1558,20 +2328,6 @@
       "replace": "Es baut die Sprunggelenk- und Fußsteifigkeit auf, von der Laufökonomie und Sprungkraft profitieren – Jump-Rope-Training verbesserte in kontrollierten Studien 3-km-Zeitlaufleistung über erhöhte Bein-Reaktivität und Fußgewölbe-Steifigkeit ([García-Pinillos et al., Int J Sports Physiol Perform](https://doi.org/10.1123/ijspp.2019-0529)).",
       "with": "Es fordert die Steifigkeit von Sprunggelenk und Fuß. Bei Freizeit-Ausdauerläufern verbesserte Seilspringen im Aufwärmen (10 Wochen, 2–4× pro Woche) die 3-km-Zeit, die Sprungwerte und die Steifigkeit des Fußgewölbes ([García-Pinillos et al., Int J Sports Physiol Perform](https://doi.org/10.1123/ijspp.2019-0529)).",
       "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
-      "exercise_id": "EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ",
-      "field": "transfer",
-      "replace": "Die meisten nichtkontaktbedingten VKB-Verletzungen entstehen bei Landungen und Abbremsungen mit Knievalgus und geringer Dämpfung. Gezieltes Landungstraining („stick the landing“) mit Feedback verändert die neuromuskuläre Landestrategie messbar und ist Kernbestandteil evidenzbasierter Präventionsprogramme. Es ist die Pflicht-Grundlage, bevor hochintensive Plyometrie (Depth Jumps) folgt.",
-      "with": "Gezieltes Landungstraining („stick the landing“) mit Feedback übt, mit kontrollierter Knieachse und Dämpfung zu landen. Unsere Vorgabe: Es kommt vor hochintensiver Plyometrie (Depth Jumps).",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ",
-      "field": "abilities",
-      "replace": "Verletzungsprävention (VKB, Sprunggelenk)",
-      "with": "Abbremsen und Dämpfen",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
     },
     {
       "exercise_id": "EX_PLYO_066_SPRINT_START_BESCHLEUNIGUNG_",
@@ -1665,74 +2421,11 @@
       "reason": "Superlativ ohne Beleg."
     },
     {
-      "exercise_id": "EX_OLY_075_OVERHEAD_SQUAT",
-      "field": "transfer",
-      "replace": "ist gleichzeitig Mobilitäts-Test und -Training: Sie fordert und entwickelt",
-      "with": "verlangt",
-      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_OLY_075_OVERHEAD_SQUAT",
-      "field": "transfer",
-      "replace": "Für Gewichtheber unverzichtbar; für andere Sportarten das wirksamste diagnostische Werkzeug für Overhead-Haltungsschwächen – und dessen Korrektur.",
-      "with": "Für Gewichtheber ein zentraler Baustein; andere Sportarten üben damit die Überkopf-Haltung.",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
       "exercise_id": "EX_OLY_076_FRONT_SQUAT_THRUSTER",
       "field": "transfer",
       "replace": "ist der prototypische",
       "with": "ist ein typischer",
       "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_OLY_077_MUSCLE_SNATCH",
-      "field": "transfer",
-      "replace": "Er kräftigt die",
-      "with": "Er fordert die",
-      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_OLY_077_MUSCLE_SNATCH",
-      "field": "transfer",
-      "replace": "mit hohem Schulter-Robustheits-Nutzen",
-      "with": "mit hoher Anforderung an die Schulter",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_KB_078_KETTLEBELL_SWING",
-      "field": "transfer",
-      "replace": "12 Minuten kontinuierliche Swings erzeugen ~87 % HRmax / 65 % VO2max – eine für die aerobe Fitness ausreichende metabolische Intensität ([Farrar et al., J Strength Cond Res / PubMed](https://pubmed.ncbi.nlm.nih.gov/20300022/)); hochintensive KB-Protokolle (15:15 Snatch) steigerten die VO2max von Fußballerinnen um ~6 % ([Falatic et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000845)).",
-      "with": "Bei zehn jungen Männern erzeugten 12 Minuten Swings mit 16 kg ~87 % HRmax / 65 % VO2max ([Farrar et al., J Strength Cond Res / PubMed](https://pubmed.ncbi.nlm.nih.gov/20300022/)). Bei Fußballerinnen stieg die VO2max nach 4 Wochen mit einem 15:15-Snatch-Protokoll (3× pro Woche) um ~6 % ([Falatic et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000845)).",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
-      "exercise_id": "EX_KB_079_KETTLEBELL_SNATCH",
-      "field": "transfer",
-      "replace": "ist die anspruchsvollste ballistische",
-      "with": "ist eine anspruchsvolle ballistische",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_KB_079_KETTLEBELL_SNATCH",
-      "field": "transfer",
-      "replace": "bildet im Snatch-Test ein valides Ausdauer-Kraft-Maß. Das 15:15-MVO2-Snatch-Protokoll gehört zu den wenigen KB-Interventionen mit belegtem VO2max-Effekt bei Athleten ([Falatic et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000845)).",
-      "with": "wird im Snatch-Test als Maß der Kraftausdauer verwendet. Bei Fußballerinnen stieg die VO2max nach 4 Wochen mit dem 15:15-Snatch-Protokoll (3× pro Woche) um rund 6 % ([Falatic et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000845)).",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
-      "exercise_id": "EX_KB_081_TURKISH_GET_UP",
-      "field": "transfer",
-      "replace": "kräftigt die Rotatorenmanschette in allen Winkeln",
-      "with": "fordert die Rotatorenmanschette in vielen Winkeln",
-      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_KB_081_TURKISH_GET_UP",
-      "field": "transfer",
-      "replace": "ein Diagnose- und Korrektur-Tool für Asymmetrien und Schulter-/Hüftdefizite",
-      "with": "eine Übung, bei der Seitenunterschiede sichtbar werden",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
     },
     {
       "exercise_id": "EX_KB_082_GOBLET_SQUAT",
@@ -1742,109 +2435,11 @@
       "reason": "Superlativ ohne Beleg."
     },
     {
-      "exercise_id": "EX_KB_085_FARMERS_WALK",
-      "field": "transfer",
-      "replace": "ist die spezifischste Übung für Lastentransport",
-      "with": "ist eine spezifische Übung für Lastentransport",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_KB_085_FARMERS_WALK",
-      "field": "transfer",
-      "replace": "Load-Carriage-Literatur empfiehlt konkurrierendes Kraft-Ausdauer-Training inkl. tragender Muster zur Leistungssteigerung und Verletzungsprävention im Tactical-Bereich ([Orr et al., IJERPH](https://www.mdpi.com/1660-4601/18/8/4010)).",
-      "with": "Eine Übersichtsarbeit zu Soldaten empfiehlt Märsche mit Last zusammen mit Kraft- und Ausdauertraining ([Orr et al., IJERPH](https://www.mdpi.com/1660-4601/18/8/4010)).",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
-      "exercise_id": "EX_KB_086_EINBEINIGE_RUMANISCHE_KETTLE",
-      "field": "transfer",
-      "replace": "und ist zugleich ein Balance-Assessment (Seitenvergleich) für läuferische Verletzungsprävention",
-      "with": "und erlaubt den Seitenvergleich der Balance",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_SPD_087_MAXIMAL_SPRINTS",
-      "field": "transfer",
-      "replace": "Freie Maximal-Sprints sind nicht nur Leistungsziel, sondern selbst das spezifischste Krafttraining: Sie erzeugen die höchsten Hamstring-Exzentrik- und Waden-Sehnen-Belastungen aller Aktivitäten und sind die spezifischste Methode für das Training von Maximalgeschwindigkeit (spezifische Sprintbelastung).",
-      "with": "Freie Maximal-Sprints sind Leistungsziel und zugleich Training: Sie belasten Hamstrings und Waden-Sehnen hoch und üben die Maximalgeschwindigkeit.",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_SPD_087_MAXIMAL_SPRINTS",
-      "field": "transfer",
-      "replace": "Unresisted Sprinttraining verbessert signifikant Sprint (SMD 0,42) und Richtungswechsel ([Li et al., Front Physiol](https://doi.org/10.3389/fphys.2025.1711992)); gleichzeitig ist regelmäßige High-Speed-Exposition die wirksamste dokumentierte Hamstring-Schutzstrategie im Teamsport.",
-      "with": "Sprinttraining ohne Last verbesserte bei Sportlern in einer Metaanalyse Sprint (SMD 0,42) und Richtungswechsel (SMD 0,60) ([Li et al., Front Physiol](https://doi.org/10.3389/fphys.2025.1711992)).",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_SPD_087_MAXIMAL_SPRINTS",
-      "field": "abilities",
-      "replace": "Hamstring-Robustheit (hochspezifisch)",
-      "with": "Hamstring-Belastung bei hoher Geschwindigkeit",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_SPD_088_BERGSPRINTS",
-      "field": "transfer",
-      "replace": "bei gleichzeitig reduzierter Aufprallbelastung und eingeschränkter Beinüberstreckung (Hamstring-schonend) – das macht sie zur sichersten Sprintkraft-Form für läuferisch orientierte Ausdauerathleten. Für Mittel-/Langstreckler liefern sie die Schnellkraft-Komponente ohne das Verletzungsrisiko flacher Maximalsprints ([Barnes & Kilding, Sports Med Open](https://doi.org/10.1186/s40798-015-0007-y)).",
-      "with": "bei begrenzter Beinüberstreckung. Für Mittel-/Langstreckler bringen sie eine Schnellkraft-Komponente ins Training.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_SPD_088_BERGSPRINTS",
-      "field": "abilities",
-      "replace": "(reduzierter Verletzungs-Impact)",
-      "with": "(bergauf)",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
       "exercise_id": "EX_SPD_088_BERGSPRINTS",
       "field": "execution",
       "replace": "(> 10 % verändert Mechanik stark)",
       "with": "(unsere Grenze: 10 %)",
       "reason": "eigene Vorgabe als solche gekennzeichnet."
-    },
-    {
-      "exercise_id": "EX_SPD_089_SLED_PUSH_PROWLER_PUSH",
-      "field": "transfer",
-      "replace": " (gelenkschonend, DOMS-arm)",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_SPD_089_SLED_PUSH_PROWLER_PUSH",
-      "field": "transfer",
-      "replace": "die brückenhafteste Übung zwischen",
-      "with": "eine Brücke zwischen",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_SPD_089_SLED_PUSH_PROWLER_PUSH",
-      "field": "transfer",
-      "replace": " Resisted-Sprint-Evidenz stützt die horizontale Kraftspezifität ([Alcaraz et al., Sports Med](https://doi.org/10.1007/s40279-018-0947-8)).",
-      "with": "",
-      "reason": "hinterlegte Quelle trägt die Aussage nicht."
-    },
-    {
-      "exercise_id": "EX_SPD_090_5_10_5_SHUTTLE_RUN",
-      "field": "transfer",
-      "replace": "die häufigste explosive Handlung",
-      "with": "eine häufige explosive Handlung",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_SPD_090_5_10_5_SHUTTLE_RUN",
-      "field": "transfer",
-      "replace": "die leistungs- und verletzungsentscheidend ist: COD-Training verbessert messbar die Wechselgeschwindigkeit, und RST überträgt sich stärker auf COD als freies Sprinten (SMD 1,10 vs. 0,60) ([Li et al., Front Physiol](https://doi.org/10.3389/fphys.2025.1711992)).",
-      "with": "die Sportler beim Richtungswechsel brauchen. Sprinttraining mit Widerstand hatte bei Sportlern in einer Metaanalyse größere Effekte auf den Richtungswechsel als freies Sprinten (SMD 1,10 vs. 0,60) ([Li et al., Front Physiol](https://doi.org/10.3389/fphys.2025.1711992)); den 5-10-5 selbst hat sie nicht untersucht.",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
-      "exercise_id": "EX_SPD_091_REAKTIVE_AGILITAT",
-      "field": "transfer",
-      "replace": "sie sind teils unabhängige Fähigkeiten ([Carvajal-Espinoza et al., J Sci Sport Exerc](https://doi.org/10.1007/s42978-025-00333-z)). Reaktives Training verbessert die RAT-Leistung groß (ES 0,65) mit Optimum bei 7–8 Wochen und > 3 Einheiten/Woche ([JSSM Multi-Level-Meta](https://www.jssm.org/reviewjssm-25-84.xml.xml)). Nur reaktive Formate trainieren die Wahrnehmungs-Entscheidungs-Komponente, die im Spiel entscheidet.",
-      "with": "sie sind teils unabhängige Fähigkeiten ([Carvajal-Espinoza et al., J Sci Sport Exerc](https://doi.org/10.1007/s42978-025-00333-z)). Agilitätstraining verbesserte bei Mannschaftssportlern in einer Metaanalyse den reaktiven Agilitätstest (ES 0,65; mäßige bis geringe Sicherheit der Evidenz) ([JSSM Multi-Level-Meta](https://www.jssm.org/reviewjssm-25-84.xml.xml)). Reaktive Formate trainieren Wahrnehmung und Entscheidung mit.",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
     },
     {
       "exercise_id": "EX_SPD_092_LEITERDRILLS",
@@ -1859,34 +2454,6 @@
       "replace": "Es lehrt den aktiven Fußkontakt unter dem Schwerpunkt – der technische Schlüssel zu effizienter Maximalgeschwindigkeit und reduzierten Bremskräften. Als neuromuskuläres Warm-up vor Sprints aktiviert es das genau benötigte Bewegungsprogramm (Post-Activation Potentiation der Koordination).",
       "with": "Es übt den aktiven Fußkontakt unter dem Schwerpunkt. Als Warm-up vor Sprints nimmt es deren Bewegungsmuster vorweg.",
       "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_SPD_094_ABBREMS_DRILL",
-      "field": "transfer",
-      "replace": "Abbremsen erzeugt die höchsten exzentrischen Knie-Extensor-Momente im Sport (5–7× Körpergewicht) – und ist der Moment der meisten nichtkontaktbedingten Knieverletzungen. Gezieltes Abbremstraining verbessert die exzentrische Kraftabsorption und lehrt schonende Strategien (kleine Schritte, tiefer Schwerpunkt); es ist die direkteste Intervention gegen den Mechanismus, nicht nur das Risiko. Erst nach sicherem Abbremsen ist vollwertiges COD-Training sinnvoll.",
-      "with": "Abbremsen verlangt hohe exzentrische Kniestrecker-Arbeit. Der Drill übt, Kraft exzentrisch aufzunehmen (kleine Schritte, tiefer Schwerpunkt). Unsere Vorgabe: erst sicher abbremsen, dann vollwertiges COD-Training.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_SPD_094_ABBREMS_DRILL",
-      "field": "abilities",
-      "replace": " (verletzungskritisch!)",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_SPD_094_ABBREMS_DRILL",
-      "field": "sports",
-      "replace": " – Verletzungsprävention",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_SPD_095_SEITWARTS_SHUFFLE_CROSSOVER_",
-      "field": "transfer",
-      "replace": " – die Muskelgruppen, deren Dysbalance zu Leisten- und Knieproblemen führt",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
     },
     {
       "exercise_id": "EX_SPD_096_REAKTIVE_BALL_PARTNER_RICHTU",
@@ -1925,101 +2492,10 @@
     },
     {
       "exercise_id": "EX_MOB_097_WORLD_S_GREATEST_STRETCH",
-      "field": "transfer",
-      "replace": "adressiert in einem Fluss die vier häufigsten Mobilitätsdefizite von Athleten: verkürzte Hüftbeuger (Sitz-Lebensstil + Laufsport), steife BWS-Rotation, Adduktoren-Steifigkeit und Hamstring-Länge.",
-      "with": "spricht in einem Fluss vier Bereiche an: Hüftbeuger, BWS-Rotation, Adduktoren und Hamstring-Länge.",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_097_WORLD_S_GREATEST_STRETCH",
-      "field": "transfer",
-      "replace": "Als dynamisches Warm-up verbessert sie die akute Gelenkreichweite ohne die leistungsmindernden Effekte langer statischer Dehnung vor explosiver Belastung ([Behm et al., Appl Physiol Nutr Metab](https://doi.org/10.1139/apnm-2015-0235)).",
-      "with": "Dynamisches Dehnen erhöhte laut einer Übersichtsarbeit bei gesunden, aktiven Personen kurzfristig die Reichweite und minderte die Leistung direkt danach nicht ([Behm et al., Appl Physiol Nutr Metab](https://doi.org/10.1139/apnm-2015-0235)).",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
-      "exercise_id": "EX_MOB_097_WORLD_S_GREATEST_STRETCH",
       "field": "execution",
       "replace": " (kein Adaptationsreiz)",
       "with": "",
       "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
-      "field": "transfer",
-      "replace": "Die tiefe Hocke ist die fundamentalste menschliche Grundposition",
-      "with": "Die tiefe Hocke ist eine Grundposition",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
-      "field": "transfer",
-      "replace": "Chronisches Dehnen/Halten verbessert messbar die Gelenkreichweite ([Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.06.002)); Sprunggelenks-Dorsalflexion ist dabei der häufigste limitierende Faktor für Squat-Tiefe und landungsbezogene Kniebelastung.",
-      "with": "Dehntraining über Wochen erhöhte bei Gesunden in einer Metaanalyse die Gelenkreichweite ([Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.06.002)). Die Sprunggelenks-Dorsalflexion kann die Squat-Tiefe begrenzen.",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
-      "exercise_id": "EX_MOB_099_90_90_HIP_SWITCH",
-      "field": "transfer",
-      "replace": "Die Hüftrotation (besonders Innenrotation) ist die am häufigsten eingeschränkte und am seltensten trainierte Gelenkfunktion – mit direktem Bezug zu Leistenbeschwerden und FAI-Symptomatik. Der 90/90-Wechsel trainiert beide Richtungen aktiv durch den vollen Winkel: Er kombiniert Dehnung mit aktiver Muskelkontrolle in den Endpositionen, was nachhaltigere Mobilität schafft als passive Dehnung allein.",
-      "with": "Der 90/90-Wechsel übt Innen- und Außenrotation der Hüfte aktiv durch den vollen Winkel und kombiniert Dehnung mit Muskelkontrolle in den Endpositionen.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_099_90_90_HIP_SWITCH",
-      "field": "abilities",
-      "replace": " (oft der limitierendste Bereich!)",
-      "with": "",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_099_90_90_HIP_SWITCH",
-      "field": "abilities",
-      "replace": ", Leisten-/Hüftgesundheit",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_",
-      "field": "transfer",
-      "replace": "Begrenzte Dorsalflexion zwingt zu kompensatorischem Knievalgus, Fersenabheben und LWS-Flexion in Squats und Landungen – drei verletzungsassoziierte Muster.",
-      "with": "Squats und Landungen verlangen Dorsalflexion im Sprunggelenk.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_",
-      "field": "abilities",
-      "replace": ", Verletzungsprävention",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_101_OPEN_BOOK",
-      "field": "transfer",
-      "replace": "Die Brustwirbelsäule ist der anatomisch für Rotation gebaute Abschnitt – bei BWS-Steifigkeit kompensiert die LWS (die nur ~13° Rotation hat), ein etablierter Mechanismus für Rückenbeschwerden bei Rotationssportlern. Das Open Book isoliert die BWS-Rotation bei fixiertem Becken und nutzt den Atemzug als Dehnungs-Verstärker – ideal als tägliche Pflege für Wurf-, Schlag- und Schwimm-Rotationen.",
-      "with": "Die Brustwirbelsäule ist der anatomisch für Rotation gebaute Abschnitt. Das Open Book isoliert die BWS-Rotation bei fixiertem Becken und koppelt sie an den Atemzug.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_102_COUCH_STRETCH",
-      "field": "transfer",
-      "replace": "produziert chronisch verkürzte Hüftbeuger – verbunden mit anteriorer Beckenkippung, LWS-Überlastung und limitierter Hüftstreckung beim Sprint.",
-      "with": "hält den Hüftbeuger lange in verkürzter Position.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_102_COUCH_STRETCH",
-      "field": "transfer",
-      "replace": "ist die effektivste statische Dehnung dieses Komplexes, weil er Beckenkippung (Posterior Tilt) erzwingt",
-      "with": "ist eine statische Dehnung dieses Komplexes mit Beckenkippung (Posterior Tilt)",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_102_COUCH_STRETCH",
-      "field": "transfer",
-      "replace": "chronisches Stretching ≥ 2 Wochen verbessert die Gelenkreichweite signifikant ([Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.06.002)).",
-      "with": "Dehntraining über Wochen erhöhte bei Gesunden in einer Metaanalyse die Gelenkreichweite ([Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.06.002)); den Couch Stretch allein hat sie nicht untersucht.",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
     },
     {
       "exercise_id": "EX_MOB_102_COUCH_STRETCH",
@@ -2030,52 +2506,10 @@
     },
     {
       "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
-      "field": "transfer",
-      "replace": "Verkürzung hier limitiert die Hüft-Innenrotation und beeinflusst die Knie-Mechanik indirekt über die Beinachse.",
-      "with": "",
-      "reason": "ohne hinterlegte Quelle."
-    },
-    {
-      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
-      "field": "transfer",
-      "replace": "bietet denselben Reiz ohne Knie-Rotationsstress – wichtig für",
-      "with": "ist die Alternative für",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
       "field": "abilities",
       "replace": "Regenerations-Downregulation (Parasympathikus via Atmung)",
       "with": "ruhige Atmung",
       "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
-      "field": "sports",
-      "replace": " (Piriformis-Beschwerden)",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS",
-      "field": "transfer",
-      "replace": "ist die sicherste Form der",
-      "with": "ist eine Form der",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS",
-      "field": "transfer",
-      "replace": "die Voraussetzung dafür, unter Last (Kreuzheben, Rudern) eine neutrale Position überhaupt zu finden",
-      "with": "nützlich, um unter Last (Kreuzheben, Rudern) eine neutrale Position zu finden",
-      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS",
-      "field": "transfer",
-      "replace": "reduziert es die Steifigkeit der faszialen Rückenkette nach dem Liegen/Sitzen",
-      "with": "passt es nach dem Liegen/Sitzen",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
     },
     {
       "exercise_id": "EX_MOB_105_BAND_SHOULDER_DISLOCATE",
@@ -2085,32 +2519,11 @@
       "reason": "Superlativ ohne Beleg."
     },
     {
-      "exercise_id": "EX_MOB_105_BAND_SHOULDER_DISLOCATE",
-      "field": "abilities",
-      "replace": "Schwimm-/Wurf-Schulter-Pflege",
-      "with": "Schwimm-/Wurf-Vorbereitung",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
       "exercise_id": "EX_MOB_106_AKTIVE_BEINSCHWINGEN",
       "field": "transfer",
       "replace": "Dynamische Dehnung erhöht die akute Bewegungsreichweite, ohne die Kraft-/Schnellkraft-Leistung zu mindern – im Gegensatz zu langem statischem Dehnen vor explosiver Belastung. Leg Swings sind deshalb die Standard-Dehnform im Sprint-/Sprung-/Tritt-Warm-up; sie erreichen sportartspezifische Geschwindigkeiten der Gelenkbewegung und bereiten das Nervensystem auf die Schwing-Amplituden vor (Hürdenlauf-Bein, High Kick).",
       "with": "Leg Swings sind eine dynamische Dehnform im Sprint-/Sprung-/Tritt-Warm-up; sie führen die Gelenke schwungvoll durch die Bewegungsbereiche von Hürdenlauf-Bein und High Kick.",
       "reason": "ohne hinterlegte Quelle."
-    },
-    {
-      "exercise_id": "EX_CORE_107_UNTERARMSTUTZ",
-      "field": "transfer",
-      "replace": "Die Plank ist die Basis aller Anti-Extensionsarbeit",
-      "with": "Die Plank ist eine Basis der Anti-Extensionsarbeit",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_CORE_107_UNTERARMSTUTZ",
-      "field": "transfer",
-      "replace": "Core-Training verbessert Balance (ES 1,17), Sprung (ES 0,69) und Weitsprung (ES 0,84) meta-analytisch ([Rodríguez-Perea et al., Biol Sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)); die Plank ist deren niedrigst-gedrehter, überall verfügbarer Einstieg. Effektstärke wächst durch Progressionen mit längeren Hebeln (s. Ab Wheel).",
-      "with": "Bei Gesunden ab 12 Jahren verbesserte Rumpftraining von mindestens 4 Wochen in einer Metaanalyse Balance (ES 1,17), Sprunghöhe (ES 0,69) und Weitsprung (ES 0,84) ([Rodríguez-Perea et al., Biol Sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)); den Unterarmstütz allein hat sie nicht untersucht. Er ist ein überall verfügbarer Einstieg; längere Hebel machen die Arbeit schwerer (s. Ab Wheel).",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
     },
     {
       "exercise_id": "EX_CORE_107_UNTERARMSTUTZ",
@@ -2148,97 +2561,6 @@
       "reason": "ohne hinterlegte Quelle."
     },
     {
-      "exercise_id": "EX_CORE_109_PALLOF_PRESS",
-      "field": "transfer",
-      "replace": "stabilisiert die Kraftübertragung",
-      "with": "wird gebraucht für die Kraftübertragung",
-      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_CORE_109_PALLOF_PRESS",
-      "field": "transfer",
-      "replace": " und schützt die LWS vor Rotations-Schubkräften",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_CORE_110_DEAD_BUG",
-      "field": "transfer",
-      "replace": "Im Gegensatz zu Sit-ups bleibt die Wirbelsäule in sicherer Position",
-      "with": "Im Gegensatz zu Sit-ups bleibt die Wirbelsäule in neutraler Position",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_CORE_110_DEAD_BUG",
-      "field": "transfer",
-      "replace": "lehrt Bracing ohne Valsalva-Zwang",
-      "with": "übt Bracing mit fließender Atmung",
-      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_CORE_110_DEAD_BUG",
-      "field": "abilities",
-      "replace": "LWS-Schonendes Core-Training",
-      "with": "Core-Training mit neutraler LWS",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_CORE_110_DEAD_BUG",
-      "field": "sports",
-      "replace": " (LWS-sicher)",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_CORE_111_BIRD_DOG",
-      "field": "transfer",
-      "replace": "ist eine der drei McGill-„Big 3“-Übungen zur LWS-Stabilisation: Sie trainiert die kontralaterale Rumpf-Hüft-Kopplung bei minimaler spinaler Belastung – die evidenzbasierte Basis des rückenschonenden Core-Trainings. Die Multifidus-Aktivierung im diagonalen Muster unterstützt die segmentale Wirbelsäulenkontrolle, die bei allen einseitigen Sportbelastungen (Laufen, Werfen, Rudern) erforderlich ist.",
-      "with": "ist eine der drei McGill-„Big 3“-Übungen: Er trainiert die kontralaterale Rumpf-Hüft-Kopplung ohne Zusatzlast und die segmentale Wirbelsäulenkontrolle, die bei einseitigen Sportbelastungen (Laufen, Werfen, Rudern) gefragt ist.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_CORE_111_BIRD_DOG",
-      "field": "abilities",
-      "replace": "LWS-Gesundheit (McGill Big 3-Komponente)",
-      "with": "McGill-„Big 3“-Übung",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
-      "field": "transfer",
-      "replace": "Eine Cluster-RCT zeigte 41 % weniger Leistenprobleme ([Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2017-098937)) – allerdings ist die Studienqualität kritisch zu bewerten (sehr niedrige GRADE-Evidenz, konfundierte Ergebnisse). Unstrittig bleibt: Sie ist die höchst-intensivste Adduktoren-Übung mit exzentrischer Betonung, und starke Adduktoren sind plausibel mit reduziertem Leisten-Risiko verknüpft – Dosis langsam aufbauen.",
-      "with": "In einer Cluster-RCT mit männlichen Halbprofi-Fußballern lag das Risiko, Leistenprobleme anzugeben, mit einem Programm aus dieser Übung 41 % tiefer (Vorbereitung 3×, Saison 1× pro Woche) ([Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2017-098937)). Sie belastet die Adduktoren stark mit exzentrischer Betonung – Dosis langsam aufbauen.",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
-      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
-      "field": "abilities",
-      "replace": ", Leisten-Verletzungsprävention",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
-      "field": "sports",
-      "replace": " (Leisten-Prävention!)",
-      "with": "",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_CORE_113_LANDMINE_ROTATION",
-      "field": "transfer",
-      "replace": "ist die sicherste Form geladenen",
-      "with": "ist eine Form geladenen",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_CORE_113_LANDMINE_ROTATION",
-      "field": "transfer",
-      "replace": "Rotations-Core-Training steigert Wurfleistung im Handball signifikant ([Dahl & van den Tillaar, J Hum Kinet](https://doi.org/10.2478/hukin-2021-0024)).",
-      "with": "Bei Handballerinnen erhöhte achtwöchiges Rotationstraining am Schlingentrainer die Wurfgeschwindigkeit um rund 3 % ([Dahl & van den Tillaar, J Hum Kinet](https://doi.org/10.2478/hukin-2021-0024)); die Landmine wurde dort nicht untersucht.",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
       "exercise_id": "EX_CORE_114_KABEL_WOODCHOP",
       "field": "transfer",
       "replace": "zum vielseitigsten Rotations-Kraftwerkzeug macht",
@@ -2253,60 +2575,11 @@
       "reason": "Superlativ ohne Beleg."
     },
     {
-      "exercise_id": "EX_CORE_117_HANGING_KNEE_RAISE_TOES_TO_B",
-      "field": "transfer",
-      "replace": "Griffausdauer und Schultergesundheit",
-      "with": "Griffausdauer und Schulterstabilität",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
       "exercise_id": "EX_CORE_118_RUSSIAN_TWIST_MIT_MEDIZINBAL",
       "field": "transfer",
       "replace": "ist er ein wirksames Rotations-Ausdauertraining",
       "with": "ist er ein Rotations-Ausdauertraining",
       "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
-      "exercise_id": "EX_COND_119_RUDERERGOMETER",
-      "field": "transfer",
-      "replace": "ist der vollständigste Ganzkörper-Conditioner: ~84 % der Muskulatur werden pro Schlag beansprucht, die",
-      "with": "ist ein Ganzkörper-Conditioner: Die",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_COND_119_RUDERERGOMETER",
-      "field": "transfer",
-      "replace": "ist es die direkteste Leistungsmetrik (2.000 m)",
-      "with": "ist es das Gerät für den 2.000-m-Test",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_COND_119_RUDERERGOMETER",
-      "field": "transfer",
-      "replace": "ein gelenkschonendes (nicht-impaktives)",
-      "with": "ein nicht-impaktives",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_COND_119_RUDERERGOMETER",
-      "field": "transfer",
-      "replace": "oft unterbeansprucht bleibt",
-      "with": "weniger gefordert wird",
-      "reason": "ohne hinterlegte Quelle."
-    },
-    {
-      "exercise_id": "EX_COND_120_SKIERG",
-      "field": "transfer",
-      "replace": "ist das einzige gängige Ergometer mit",
-      "with": "ist ein Ergometer mit",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_COND_120_SKIERG",
-      "field": "transfer",
-      "replace": "einen gelenkschonenden Ausdauerreiz",
-      "with": "einen Ausdauerreiz",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
     },
     {
       "exercise_id": "EX_COND_121_ASSAULT_BIKE_AIR_BIKE",
@@ -2351,55 +2624,6 @@
       "reason": "ohne hinterlegte Quelle."
     },
     {
-      "exercise_id": "EX_COND_124_SANDBAG_CARRY_SANDBAG_TO_SHO",
-      "field": "transfer",
-      "replace": "realitätsnäher als jede Langhantel für",
-      "with": "ähnlich wie beim",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_COND_124_SANDBAG_CARRY_SANDBAG_TO_SHO",
-      "field": "transfer",
-      "replace": "das Heben/Tragen von Gegnern, Verletzten oder Ausrüstung.",
-      "with": "Heben/Tragen von Gegnern, Verletzten oder Ausrüstung.",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_COND_124_SANDBAG_CARRY_SANDBAG_TO_SHO",
-      "field": "transfer",
-      "replace": "Load-Carriage-Evidenz betont spezifisches Training unter Last für taktische Leistung und Verletzungsresilienz ([Orr et al., IJERPH](https://www.mdpi.com/1660-4601/18/8/4010)); der Sandbag ist dessen gym-tauglichste Form.",
-      "with": "Eine Übersichtsarbeit zu Soldaten empfiehlt Märsche mit Last zusammen mit Kraft- und Ausdauertraining ([Orr et al., IJERPH](https://www.mdpi.com/1660-4601/18/8/4010)); Sandbags hat sie nicht untersucht.",
-      "reason": "Quelle trägt nur die engere Aussage; Gruppe und Programm genannt."
-    },
-    {
-      "exercise_id": "EX_COND_125_SLED_DRAG_RUCKWARTS_SCHLITTE",
-      "field": "transfer",
-      "replace": "ist fast rein konzentrische Quadrizepsarbeit ohne exzentrische Komponente – dadurch nahezu frei von Muskelkater und kniefreundlich bei hoher lokaler Belastung. Es eignet sich für hohe Bein-Kraftausdauer-Frequenzen (auch an Regenerationstagen), kräftigt den Quadrizeps in der Knie-Streckfunktion (VMO-Betonung) und ist bei HYROX die direkte Sled-Pull-Station. Die DOMS-Armut macht es zum idealen „Unsichtbaren Volumen“ für Ausdauerathleten, die keine Ermüdung vom Lauftraining riskieren wollen.",
-      "with": "ist fast rein konzentrische Quadrizepsarbeit ohne nennenswerte exzentrische Komponente. Es fordert die lokale Kraftausdauer der Beine in der Knie-Streckfunktion und ist bei HYROX die direkte Sled-Pull-Station.",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_COND_125_SLED_DRAG_RUCKWARTS_SCHLITTE",
-      "field": "abilities",
-      "replace": "(DOMS-arm, konzentrisch!), Quadrizeps-spezifisch (rückwärts), aktive Regeneration, Knie-freundliche Beinkraft",
-      "with": "(konzentrisch), Quadrizeps-spezifisch (rückwärts), Beinkraft",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_COND_125_SLED_DRAG_RUCKWARTS_SCHLITTE",
-      "field": "sports",
-      "replace": "Reha (Knie – rückwärts schonend)",
-      "with": "Reha (Knie)",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_COND_126_BOX_STEP_OVERS",
-      "field": "transfer",
-      "replace": "trainiert die Quadrizeps-Negative",
-      "with": "fordert die Quadrizeps-Negative",
-      "reason": "Wirkversprechen ohne Beleg, jetzt beschreibend."
-    },
-    {
       "exercise_id": "EX_COND_127_MEDIZINBALL_BRUSTWURF_AUS_DE",
       "field": "transfer",
       "replace": "Medizinball-Wurftraining verbessert signifikant die Wurfgeschwindigkeit von Überkopf-/Wurfsportlern ([Throwing Velocity Review, PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11550301/)); die kniende Form eignet sich als sichere, überall durchführbare Schnellkraft-Einheit vor dem Krafttraining (PAP-Prinzip) oder als Arm-Explosiv-Ergänzung für Kampfsportler.",
@@ -2407,52 +2631,10 @@
       "reason": "hinterlegte Quelle trägt die Aussage nicht."
     },
     {
-      "exercise_id": "EX_COND_128_ISOMETRISCHER_MID_THIGH_PULL",
-      "field": "transfer",
-      "replace": "Isometrische Maximalversuche erzeugen die höchste willkürliche Muskelaktivierung ohne Bewegungsverschleiß und erlauben winkelspezifisches Krafttraining genau an der Schwachpunkt-Position (z. B. Deadlift-Knie-Passage, Scrum-Position). Der IMTP ist zudem ein etablierter Test für Ganzkörper-RFD und Spitzenkraft, der mit Sprung- und Sprintleistung korreliert – als Trainingsreiz überträgt sich isometrische Kraft in den trainierten Winkeln ± 15–20° und dient als potenzierender Aktivator vor Schnellkrafteinheiten.",
-      "with": "Isometrische Maximalversuche erlauben winkelspezifisches Krafttraining an der Schwachpunkt-Position (z. B. Deadlift-Knie-Passage, Scrum-Position). Der IMTP wird zudem als Test für Spitzenkraft und RFD verwendet.",
-      "reason": "ohne hinterlegte Quelle."
-    },
-    {
-      "exercise_id": "EX_COND_128_ISOMETRISCHER_MID_THIGH_PULL",
-      "field": "abilities",
-      "replace": "gelenkschonende Maximalkraft (kein Verschleiß durch Bewegung), Nervensystem-Aktivierung (PAP)",
-      "with": "Maximalkraft ohne Gelenkbewegung",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_COND_120_SKIERG",
-      "field": "transfer",
-      "replace": "der oberen Körperhälfte, der",
-      "with": "der oberen Körperhälfte ohne Aufprall, der",
-      "reason": "Schutz- oder Heilversprechen ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_CORE_115_SUITCASE_CARRY",
-      "field": "transfer",
-      "replace": "in einer zeit- effizienten Ganzkörper-Übung.",
-      "with": "in einer Ganzkörper-Übung.",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
       "exercise_id": "EX_STR_ACC_021_GOBLET_SQUAT",
       "field": "execution",
       "replace": "– ideale Squat-Lernübung",
       "with": "– eine Squat-Lernübung",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_STR_ACC_021_GOBLET_SQUAT",
-      "field": "transfer",
-      "replace": "Ideal zum Aufbau",
-      "with": "Geeignet zum Aufbau",
-      "reason": "Superlativ ohne Beleg."
-    },
-    {
-      "exercise_id": "EX_BW_046_EINBEINIGE_BECKENHEBUNG",
-      "field": "transfer",
-      "replace": "die Schlüsselfunktion des",
-      "with": "eine Funktion des",
       "reason": "Superlativ ohne Beleg."
     },
     {

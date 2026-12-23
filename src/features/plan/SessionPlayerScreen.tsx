@@ -210,6 +210,7 @@ function SessionPlayer() {
   const [timeSub, setTimeSub] = useState<string | null>(null)
   const [openSets, setOpenSets] = useState<number | null>(null)
   const begun = useRef(false)
+  const booked = useRef(false)
 
   // Zurück aus Lauf oder Rundenuhr: gemessene Dauer und Anstrengung übernehmen; gespeichert wird hier.
   const location = useLocation()
@@ -443,8 +444,10 @@ function SessionPlayer() {
   // Beides (gemischte Einheit): nach Zahl der Werte zusammengeführt.
   const pulse = mergeHr(hr, fromWorkout?.hr ?? null)
 
+  // Nach dem Speichern rückt die nächste Einheit nach: ein zweiter Tipp trüge sonst sie ein.
   const done = () => {
-    if (rpe == null || durationMin == null || minutesProblem) return
+    if (booked.current || rpe == null || durationMin == null || minutesProblem) return
+    booked.current = true
     const summary = summarizeSession(log.sets, workouts, catalogKeyOf)
     const planDay = planDayFor(block, occurrence.planned, today)
     const swaps = log.swaps.map(({ part, from, to, toName }) => ({ part, from, to, toName }))
