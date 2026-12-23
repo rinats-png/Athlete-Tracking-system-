@@ -58,3 +58,4 @@ export function beantworteFehlende(athleteId: string, holen: boolean, umgestellt
   const before = bestand()
   localStorage.setItem('kydon.data.v1', JSON.stringify({ ...before, athletes: before.athletes.map((a) => (a.id === athleteId ? markEntriesGone(a, drop.map((m) => m.entryId), new Date().toISOString()) : a)) }))
 }
+export { storedText } from '../src/lib/store/localStore'

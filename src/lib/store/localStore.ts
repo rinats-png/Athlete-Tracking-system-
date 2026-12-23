@@ -1,5 +1,6 @@
 import { settleSyncBase } from './nextSyncBase'
 import { heldEntries, type HeldEntries } from '@/domain/healthConsent'
+import { packAthletes } from '@/domain/dayPack'
 import { OFF_NOTICE } from '@/lib/offNotice'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
@@ -249,11 +250,14 @@ export function readRaw(): string | null {
   }
 }
 
+/** Der Bestand, wie er im Gerätespeicher steht. */
+export const storedText = (data: StoredData): string => JSON.stringify({ ...data, athletes: packAthletes(data.athletes), version: CURRENT_SCHEMA_VERSION })
+
 export function saveData(data: StoredData): boolean {
   // Ein Bestand aus einer neueren Fassung wird nicht überschrieben (s. o.).
   if (writeLocked) return false
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION }))
+    localStorage.setItem(STORAGE_KEY, storedText(data))
     return true
   } catch {
     // Quota überschritten oder Speicher gesperrt. Der Aufrufer meldet das;

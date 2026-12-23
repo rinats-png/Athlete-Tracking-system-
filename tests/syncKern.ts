@@ -282,7 +282,7 @@ export class Geraet {
 
   private put(next: StoredData): boolean {
     try {
-      const raw = JSON.stringify(next)
+      const raw = this.k.storedText(next)
       this.eigen.setItem('kydon.data.v1', raw)
       this.cache = [raw, next]
       return true

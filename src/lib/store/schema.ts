@@ -5,6 +5,7 @@ import { CALIBRATION_KEYS_MAX, CALIBRATION_MAX, MOTION_FEATURE_MAX, MOTION_REP_D
 import { REFERENCE_LIMITS, REFERENCE_MAX } from '@/domain/referenceRecord'
 import { mislabelledEnduranceIds } from '@/domain/activeWorkout'
 import { MERGE_ROOM } from '@/domain/listLimit'
+import { unpackAthletes } from '@/domain/dayPack'
 
 /**
  * Schema, Validierung und Migration des lokalen Bestands.
@@ -2902,6 +2903,9 @@ export function parseStoredData(raw: unknown): ParseOutcome {
       if (working.version === migration.from) working = migration.run(working)
     }
   }
+
+  // Im Gerätespeicher stehen die Listen der Tagesregel kurz (`dayPack.ts`).
+  working = { ...working, athletes: unpackAthletes(working.athletes) }
 
   // Bewegungsdaten an Trainingssätzen (ab Version 49) vorab prüfen: eine
   // beschädigte Zusammenfassung kommt mit Rohwert in den Bericht und fällt
