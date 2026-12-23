@@ -24,3 +24,28 @@ for (const [locale, start] of [['de', openGuest], ['fr', openGuest], ['de', open
     expect(roh).toEqual([])
   })
 }
+
+for (const [was, locale, coach, erwartet] of [
+  ['Trainer', 'de', true, ['CoachToday', 'de.extra']],
+  ['Französisch', 'fr', false, ['en', 'fr', 'testProcedureLibrary']],
+  ['Englisch', 'en', false, ['en']],
+] as const) {
+  test(`${was}: was die Startseite braucht, wird angefragt, bevor das Startpaket da ist`, async ({ page }) => {
+    await openGuest(page)
+    await page.evaluate(([l, c]) => {
+      localStorage.setItem('kydon.locale', l as string)
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      if (c) d.role = 'coach'
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    }, [locale, coach] as const)
+    const start = await page.evaluate(() => document.querySelector('script[type="module"][src]')!.getAttribute('src')!)
+    const angefragt: string[] = []
+    page.on('request', (r) => angefragt.push(r.url().split('/').pop()!))
+    // Das Startpaket bleibt aus: alles, was jetzt trotzdem angefragt wird, läuft gleichzeitig.
+    await page.route('**' + start, () => {})
+    await page.goto('/', { waitUntil: 'commit' })
+    for (const name of erwartet) {
+      await expect.poll(() => angefragt.some((u) => u.startsWith(`${name}-`)), { message: name, timeout: 8000 }).toBe(true)
+    }
+  })
+}
