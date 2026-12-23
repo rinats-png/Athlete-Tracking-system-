@@ -13,7 +13,7 @@ on:
     branches: ['cloud/browserlauf-2']
 
 concurrency:
-  group: browser-abnahme-video
+  group: browser-abnahme-einrichten
   cancel-in-progress: true
 
 permissions:
@@ -28,8 +28,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { browser: firefox, nr: 1 }
           - { browser: webkit, nr: 1 }
+          - { browser: webkit, nr: 2 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,7 +59,7 @@ jobs:
           for bau in neu; do
             echo "######## Bau $bau"
             export KYDON_DIST=/tmp/$bau; [ "${{ matrix.nr }}" -gt 2 ] && export KYDON_OHNE_SW=1
-            lauf 45m tests/abnahme-video-ausfall -g 'Sprung,' --workers=1 || rot=1
+            lauf 45m tests/abnahme-einrichten --repeat-each=20 --workers=1 || rot=1
           done
           exit $rot
       - name: Seitenzustand der roten Fälle
