@@ -8,7 +8,8 @@
   "src/lib/store/wipeDevice.ts",
   "src/lib/store/AppDataProvider.tsx",
   "src/lib/store/backup.ts",
-  "src/lib/store/parkedStore.ts"
+  "src/lib/store/parkedStore.ts",
+  "src/lib/store/place.ts"
  ],
  "haengtAb": [
   "P0-S1"
