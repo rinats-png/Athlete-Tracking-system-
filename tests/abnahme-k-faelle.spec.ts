@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import de from '../src/i18n/de.json' with { type: 'json' }
 import { getTest } from '../src/data/testCatalog'
 import { ARCHIVED_REFERENCES } from '../src/data/referencesArchive'
+import { WITHHELD_REFERENCES } from '../src/data/references'
 import { assessPerformance } from '../src/domain/performanceAssessment'
 import { formerRatingOf, referenceStampStatus, ruleIdOf, type RatingContext } from '../src/domain/referenceSelection'
 import { selectReferences } from '../src/domain/referenceSelection'
@@ -278,7 +279,10 @@ test.describe('K-047 bis K-049 Bewertung', () => {
         testSlug: entry.testSlug, values: { [entry.metricKey]: wert }, metrics: { [entry.metricKey]: wert }, reference: { ruleId: ruleIdOf(entry), referenceVersion: from },
       } as Partial<StoredResult>)
       const vorher = JSON.stringify(r)
-      expect(formerRatingOf(r), ruleIdOf(entry)).not.toBeNull()
+      // Trägt die Gruppe heute keinen Fremdvergleich mehr (Betreiberentscheid zur Gruppengrösse), wird auch der alte nicht wiederholt.
+      const zuKlein = WITHHELD_REFERENCES.some((w) => w.reason === 'sample' && w.basisId === ruleIdOf(entry))
+      if (zuKlein) expect(formerRatingOf(r), ruleIdOf(entry)).toBeNull()
+      else expect(formerRatingOf(r), ruleIdOf(entry)).not.toBeNull()
       expect(referenceStampStatus(r, ohne), ruleIdOf(entry)).not.toBe('current')
       expect(JSON.stringify(r)).toBe(vorher)
       geprueft++
