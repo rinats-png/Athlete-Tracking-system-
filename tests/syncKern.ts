@@ -45,7 +45,7 @@ const ohneIndexedDb: Plugin = {
          export const recoverFromBackup = async () => null`,
 }
 
-type Fabrik = (fenster: unknown, speicher: Storage, sitzung: Storage, navigator: unknown, fetch: unknown, document: undefined) => Kern
+type Fabrik = (fenster: unknown, speicher: Storage, sitzung: Storage, navigator: unknown, fetch: unknown, document: undefined, setTimeout: unknown) => Kern
 let fabrik: Promise<Fabrik> | null = null
 
 /** Einmal je Prüfprozess bündeln. */
@@ -68,7 +68,7 @@ function kern(): Promise<Fabrik> {
     })
     const first = (Array.isArray(out) ? out[0] : out) as { output: { type: string; code?: string }[] }
     const code = first.output.find((o) => o.type === 'chunk')!.code!
-    return new Function('window', 'localStorage', 'sessionStorage', 'navigator', 'fetch', 'document', `${code}\n;return KERN`) as Fabrik
+    return new Function('window', 'localStorage', 'sessionStorage', 'navigator', 'fetch', 'document', 'setTimeout', `${code}\n;return KERN`) as Fabrik
   })())
 }
 
@@ -130,8 +130,29 @@ function sicht(speicher: Speicher, seite: Seite): Storage {
   })
 }
 
-/** Was mit der n-ten Anfrage eines Geräts geschieht. `stop*`: die Seite wird geschlossen, davor oder danach. */
-export type Fehler = 'offline' | 'lost' | 'stop' | 'stopAfter' | number
+/**
+ * Was mit der n-ten Anfrage eines Geräts geschieht. `stop*`: die Seite wird geschlossen, davor oder danach.
+ * `stumm`: keine Antwort und kein Fehler; `stummNach`: angekommen, aber die Antwort kommt nie; `stockt`: sie bricht
+ * mitten im Text ab, ohne zu enden. Alle drei hängen, bis die App selbst abbricht.
+ */
+export type Fehler = 'offline' | 'lost' | 'stop' | 'stopAfter' | 'stumm' | 'stummNach' | 'stockt' | number
+
+/** Fristen ab einer halben Minute vergehen hier tausendmal so schnell. */
+const eilig = (fn: () => void, ms = 0, ...rest: unknown[]) => setTimeout(fn, ms >= 30_000 ? ms / 1000 : ms, ...rest)
+/** Hängt, bis jemand abbricht, wie `fetch` ohne Antwort. */
+const haengt = (signal?: AbortSignal | null) =>
+  new Promise<never>((_, reject) => signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')), { once: true }))
+/** Ein Anfang des Textes kommt, der Rest nie. */
+async function stockt(answer: Response, signal?: AbortSignal | null): Promise<Response> {
+  const text = await answer.text()
+  const body = new ReadableStream({
+    start(c) {
+      c.enqueue(new TextEncoder().encode(text.slice(0, 1)))
+      signal?.addEventListener('abort', () => c.error(new DOMException('aborted', 'AbortError')), { once: true })
+    },
+  })
+  return new Response(body, { status: answer.status, headers: answer.headers })
+}
 
 export class KernServer extends FakeServer {
   constructor() {
@@ -196,14 +217,17 @@ export class Geraet {
       const what = d.plan?.(d.n++, init?.method ?? 'GET', url)
       if (what === 'offline') throw new TypeError('fetch failed')
       if (what === 'stop' || seite.zu) return new Promise(() => {})
+      if (what === 'stumm') return haengt(init?.signal)
       if (typeof what === 'number') return new Response('{"message":"x"}', { status: what, headers: { 'content-type': 'application/json' } })
       const answer = await server.request(user, input, init)
       if (what === 'lost') throw new TypeError('fetch failed')
+      if (what === 'stummNach') return haengt(init?.signal)
+      if (what === 'stockt') return stockt(answer, init?.signal)
       if (what === 'stopAfter' || seite.zu) return new Promise(() => {})
       return answer
     }
     speicher.setItem('kydon.auth', JSON.stringify(stubSession(undefined, user)))
-    const k = (await kern())(fenster, eigen, new Speicher(), { onLine: true, language: 'de' }, fetch, undefined)
+    const k = (await kern())(fenster, eigen, new Speicher(), { onLine: true, language: 'de' }, fetch, undefined, eilig)
     if (!von) speicher.setItem('kydon.data.v1', JSON.stringify(store ?? k.emptyData()))
     return (ref.d = new Geraet(server, user, speicher, ablage, fenster, k, seite, eigen))
   }

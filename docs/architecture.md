@@ -578,6 +578,8 @@ useAutoSync (AppShell): Start +2 s, Änderung +12 s, Netz zurück, Rückkehr nac
 SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  syncOnce()
   →  Besitzermarke kydon.sync.user: fremdes Konto auf dem Gerät? dann nichts schreiben
+  →  jede Anfrage hat eine Frist: 60 s Stille, dann gilt sie als verloren
+     (`fetchWithin`, lib/supabase/client.ts), und der nächste Lauf holt es nach
   →  an Konto, Bestand und Räumungsstand binden; ändert sich davon etwas, endet
      der Lauf vor dem nächsten Vergleichen, Speichern oder Schreiben
   →  sensitive_consents: gesundheitsnahe Angaben nur mit Einwilligung; sonst
