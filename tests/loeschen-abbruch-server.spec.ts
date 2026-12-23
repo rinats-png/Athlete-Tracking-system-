@@ -9,7 +9,7 @@ import { build } from 'vite'
 type Row = Record<string, unknown>
 const WIRKT = ['calendar_feeds', 'push_subscriptions', 'push_due', 'push_agenda', 'push_training', 'push_prefs', 'health_connections']
 
-async function run({ authFails = false, joins = false, missing = [] as string[], paid = false, dataFails = false, checkout = false, listFails = false } = {}) {
+async function run({ authFails = false, joins = false, missing = [] as string[], paid = false, dataFails = false, checkout = false, listFails = false, oldSub = false, searchFails = false } = {}) {
   const out = await build({
     configFile: false,
     logLevel: 'silent',
@@ -24,7 +24,7 @@ async function run({ authFails = false, joins = false, missing = [] as string[],
     env.STRIPE_SECRET_KEY = 'sk_test_nachbau'
   }
   // Die Kasse dieses Stands legt keinen Kunden an: offene und eben bezahlte Kassen tragen nur die Konto-Kennung.
-  if (checkout) env.STRIPE_SECRET_KEY = 'sk_test_nachbau'
+  if (checkout || oldSub) env.STRIPE_SECRET_KEY = 'sk_test_nachbau'
   const sessions = {
     open: [{ id: 'cs_offen', metadata: { user_id: 'u1' } }, { id: 'cs_fremd', metadata: { user_id: 'u2' } }],
     complete: [{ id: 'cs_bezahlt', subscription: 'sub_neu', metadata: { user_id: 'u1' } }, { id: 'cs_anderer', subscription: 'sub_fremd', metadata: { user_id: 'u2' } }],
@@ -35,6 +35,13 @@ async function run({ authFails = false, joins = false, missing = [] as string[],
   const stripe = async (url: string, init?: { method?: string }) => {
     if (init?.method === 'DELETE') ended.push(url)
     if (init?.method === 'POST') expired.push(url.split('/').at(-2)!)
+    // Ein älteres Abo, das weder eine Zeile noch eine junge Kasse noch einen gekennzeichneten Kunden hat.
+    if (url.includes('/subscriptions/search')) {
+      if (searchFails) return new Response('{}', { status: 500 })
+      const second = url.includes('page=zwei')
+      const data = !oldSub ? [] : second ? [{ id: 'sub_alt', status: 'active', metadata: { user_id: 'u1' } }] : [{ id: 'sub_fremd', status: 'active', metadata: { user_id: 'u2' } }]
+      return new Response(JSON.stringify({ data, has_more: oldSub && !second, next_page: 'zwei' }), { status: 200 })
+    }
     const list = /checkout\/sessions\?status=(open|complete)/.exec(url)?.[1] as 'open' | 'complete' | undefined
     if (checkout && list && !url.includes('customer=')) {
       if (listFails) return new Response('{}', { status: 500 })
@@ -131,4 +138,15 @@ test('sind die Kassen nicht lesbar, wird nichts gelöscht', async () => {
 
 test('spätes 409: kein Löschvermerk für ein Konto, das weiterlebt', async () => {
   expect((await run({ joins: true })).marks).not.toContain('account_deleted')
+})
+
+test('älteres Abo ohne Zeile wird über die Konto-Kennung gefunden und beendet', async () => {
+  const f = await run({ oldSub: true })
+  expect(f.status).toBe(200)
+  expect(f.ended.map((u) => u.split('/').at(-1))).toEqual(['sub_alt'])
+})
+
+test('ist die Abo-Suche nicht lesbar, wird nichts gelöscht', async () => {
+  const f = await run({ oldSub: true, searchFails: true })
+  expect([f.status, f.body.error, f.state.dataDeleted]).toEqual([502, 'billing_cancel_failed', false])
 })

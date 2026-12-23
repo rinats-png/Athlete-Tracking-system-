@@ -234,6 +234,25 @@ export async function sessionsOf(userId: string, status: 'open' | 'complete', se
   return null
 }
 
+/**
+ * Alle Abos dieses Kontos über die Konto-Kennung, gleich welcher Kunde oder welche Zeile: zwei Käufe derselben
+ * Stufe teilen sich eine Zeile. Die Suche hinkt etwa eine Minute nach; das Jüngste steht in `sessionsOf`.
+ * null = nicht vollständig lesbar.
+ */
+export async function subscriptionsOf(userId: string, secretKey: string): Promise<(StripeObject & { status?: unknown })[] | null> {
+  const query = encodeURIComponent(`metadata['user_id']:'${userId.replace(/[^A-Za-z0-9-]/g, '')}'`)
+  const out: (StripeObject & { status?: unknown })[] = []
+  let next = ''
+  for (let page = 0; page < 20; page++) {
+    const res = await stripeGet(`subscriptions/search?limit=100&query=${query}${next}`, secretKey)
+    if (!res.ok) return null
+    out.push(...((res.body.data ?? []) as (StripeObject & { status?: unknown })[]).filter((s) => s.metadata?.user_id === userId))
+    if (res.body.has_more !== true || typeof res.body.next_page !== 'string') return out
+    next = `&page=${encodeURIComponent(res.body.next_page)}`
+  }
+  return null
+}
+
 /** Alle Einträge einer Liste bei diesen Kunden (bis 100 je Kunde); null = nicht lesbar. */
 export async function listFor(path: 'subscriptions?status=all' | 'checkout/sessions?status=open', customers: readonly string[], secretKey: string): Promise<StripeObject[] | null> {
   const out: StripeObject[] = []

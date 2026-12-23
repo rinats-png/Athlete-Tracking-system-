@@ -14,7 +14,8 @@ Keine Migration, keine Änderung an Preisen, Regeln oder Rechtstexten. Die App-�
 Behoben: Abbruch nach den Daten (nichts wirkt weiter: Kalender-Abo, Push, Gesundheitsverbindungen, leeres Team),
 verlorene Antwort des Anmeldedienstes (drei Versuche, «schon weg» ist erledigt), zweites Fenster (beide «erledigt»),
 Teaminhaber mit Mitgliedern (409 ohne jede Änderung, unmittelbar vor dem Löschen noch einmal geprüft),
-laufende Abos und offene Kassen enden vorher.
+vor dem Löschen beendet die Funktion die Abos und offenen Kassen, die sie beim
+Anbieter findet (Grenzen unten).
 
 ## App-Teil (Linie `main`, alter Abgleich)
 
@@ -28,6 +29,7 @@ laufende Abos und offene Kassen enden vorher.
 - **Zweites Fenster:** wird der Bestand in einem Fenster entfernt, schreiben die anderen nichts mehr und beginnen neu.
 - **Kassen ohne Kunden:** die Funktion sucht offene und in den letzten vier Tagen bezahlte Kassen auch über die
   Konto-Kennung, weil `create-checkout` auf `main` keinen Kunden kennzeichnet. `cloud/b-kasse` ist dafür nicht nötig.
+- **Ältere Abos:** zusätzlich Suche beim Anbieter nach der Konto-Kennung (zwei Käufe derselben Stufe).
 - **409 Teaminhaber:** eigene Meldung mit dem nächsten Schritt. Kommt das Nein erst, nachdem Abos beendet sind
   (jemand tritt währenddessen bei) oder scheitert danach ein Schritt, sagt die Funktion `subscriptions_ended` und
   die App nennt es.
@@ -47,6 +49,10 @@ laufende Abos und offene Kassen enden vorher.
   Art; darüber wird nichts gelöscht und der Fall steht in `security_events`. Am echten Anbieter ist sie nicht geprüft.
 - Hängt ein Schreiben des eigenen Abgleichs während eines halben Abbruchs, kann ein Dokument liegen bleiben; der
   zweite Anlauf entfernt es.
+- Eine Kasse, die ein zweites Fenster anlegt, nachdem die offenen Kassen gelesen sind, bleibt zahlbar; ein daraus
+  entstehendes Abo beendet der Webhook auf `main` nicht. Der Betreiber muss es beim Anbieter kündigen.
+- Schreibt ein zweites Fenster im selben Augenblick, in dem das erste räumt, kann der Bestand wieder daliegen.
+- Die Abo-Suche des Anbieters hinkt etwa eine Minute nach.
 - Nach vollständiger Löschung bleibt der lokale Bestand auf anderen Geräten liegen.
 - Ist die Sitzung abgelaufen und das Konto schon weg, sagt die App «Sitzung abgelaufen».
 - Die Wege Gesundheitsabgleich und -freigabe haben keinen eigenen Prüffall.

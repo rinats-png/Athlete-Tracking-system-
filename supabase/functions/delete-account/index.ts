@@ -25,7 +25,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { accountMark, findCustomers, isEnded, isMissing, isOurs, listFor, sessionsOf, stripeDelete, stripeGet, stripePost, subscriptionsToCancel } from '../_shared/stripe.ts'
+import { accountMark, findCustomers, isEnded, isMissing, isOurs, listFor, sessionsOf, subscriptionsOf, stripeDelete, stripeGet, stripePost, subscriptionsToCancel } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -240,6 +240,9 @@ Deno.serve(async (req: Request) => {
       if (!res.ok && !isMissing(res)) return failed('Abo lesen', res.status)
       if (res.ok && (res.body.metadata as { user_id?: unknown } | undefined)?.user_id === userId) known.set(id, res.body.status)
     }
+    const tagged = await subscriptionsOf(userId, stripeKey)
+    if (!tagged) return failed('Abos suchen', 502)
+    for (const found of tagged) if (!known.has(found.id)) known.set(found.id, found.status)
     for (const [id, status] of known) {
       if (isEnded(status)) continue
       const res = await stripeDelete(`subscriptions/${encodeURIComponent(id)}`, stripeKey)

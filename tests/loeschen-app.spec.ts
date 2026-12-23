@@ -108,6 +108,8 @@ test('Antwort verloren, Konto weg: gilt als erledigt, das Gerät wird geleert', 
   await open(page, { onDelete: 'lost_gone' })
   await page.getByTestId('delete-account').click()
   await page.getByTestId('delete-account-confirm').click()
+  // Erst den gewollten Seitenwechsel abwarten: mitten darin lässt sich der Speicher nicht lesen.
+  await page.waitForURL((url) => url.pathname === '/')
   await expect.poll(() => stillHere(page)).toBeNull()
 })
 
