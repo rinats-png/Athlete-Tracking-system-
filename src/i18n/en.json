@@ -608,7 +608,7 @@
     "missingCondition": "A test condition is missing, such as load, distance, pool length or bike time. Without it, this result cannot be compared with any other. You can add it under “Correct value”.",
     "brickTotal": "This is the total time of bike and run. After subtracting the bike time, no possible run time remains, so there is no running pace and no comparison. Check the times.",
     "fvOrder": "With more load, jump height must drop, by more than 0.5 cm overall. This gives no profile. Check loads and jump heights.",
-    "fvUncertain": "From two or three loads the profile is only a rough estimate: just 1 cm in one jump height can change the value a lot. No measurement error is known for this procedure.",
+    "fvUncertain": "From two or three loads the profile is only a rough estimate: just 1 cm in one jump height can change the value a lot. No measurement error is known for this procedure. That is why KYDON shows the value but does not compare it.",
     "fvNarrow": "The added load is smaller than the instructions suggest. The closer the loads are to each other, the less certain the profile.",
     "hrRise": "Heart rate after the rest is higher than at the end of the effort. Are the two values swapped?",
     "noBodyWeight": "No body weight on file — relative strength cannot be computed",

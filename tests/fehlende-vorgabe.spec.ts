@@ -5,8 +5,10 @@ import { changeReport, comparableResults } from '../src/domain/change'
 import { assessQuality } from '../src/domain/dataQuality'
 import { comparableTests, compareOnTest } from '../src/domain/groupCompare'
 import { groupStats } from '../src/domain/groupStats'
-import { distanceNotStated, incomparableReason, missingConditions } from '../src/domain/protocolMatch'
+import { distanceNotStated, incomparableReason, missingConditions, protocolKey } from '../src/domain/protocolMatch'
 import { personalBests } from '../src/domain/historyQuery'
+import { recentChanges } from '../src/domain/performanceView'
+import { goalLooksReversed, goalProgress } from '../src/domain/testGoal'
 import { resultCaveats } from '../src/domain/resultCaveats'
 import { selectForResult } from '../src/domain/referenceSelection'
 import { isPersonalBest, radarProfile } from '../src/lib/scoring'
@@ -171,4 +173,49 @@ test('Bildschirm: ein Ergebnis ohne Last heisst nicht Ausgangswert', async ({ pa
   await page.goto('/ergebnis/ohne-last', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('development-not-comparable')).toContainText('Eine Vorgabe fehlt')
   await expect(page.getByText(/Ausgangswert/)).toHaveCount(0)
+})
+
+test('Sprungprofil: Wert mit Vorbehalt, aber ohne Veränderung, Bestleistung, Ziel, Rang und Urteil', () => {
+  const profile = (sjHeight1Cm: number, day: string) => stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm }, day)
+  const series = [25, 25.5, 24.5, 25, 34].map((cm, i) => profile(cm, `2026-0${i + 1}-10`))
+  const last = series[4]
+  expect(last.score).toBeGreaterThan(200)
+  expect(assessQuality(last)).toMatchObject({ status: 'questionable' })
+  expect(changeReport(series, last)).toMatchObject({ verdict: 'first', changePercent: null, previous: null })
+  expect(isPersonalBest(series, last)).toBe(false)
+  expect(personalBests(series)).toEqual([])
+  expect(goalProgress(series, 'fv_profile_jump', 40)).toBeNull()
+  expect(recentChanges(series)).toEqual([])
+  expect(compareOnTest('fv_profile_jump', [person('a', series[0]), person('b', last)])).toBeNull()
+  expect(groupStats([person('a', last)], 'fv_profile_jump', '2026-05-10').measured).toBe(0)
+})
+
+test('Ziel: nur unvergleichbare Messungen erreichen kein Ziel und gelten nicht als Bezug', () => {
+  const brick = stored('brick_bike_run', { durationSeconds: 1500, bikeMinutes: 40, runDistanceM: 5000 }, '2026-01-10')
+  const sled = (seconds: number, day: string, loadKg?: number) => stored('sled_push', { durationSeconds: seconds, ...(loadKg == null ? {} : { loadKg }) }, day)
+  const blind = sled(12, '2026-02-10')
+  expect(goalProgress([brick], 'brick_bike_run', 2400)).toBeNull()
+  expect(goalProgress([blind], 'sled_push', 15)).toBeNull()
+  expect(goalLooksReversed([blind], 'sled_push', 15)).toBe(false)
+  const known = sled(20, '2026-01-10', 100)
+  expect(goalProgress([known, blind], 'sled_push', 15)).toMatchObject({ current: 20, reached: false })
+  expect(goalLooksReversed([known, blind], 'sled_push', 15)).toBe(false)
+})
+
+test('Tragetest nach fester Vorschrift: Last und Strecke dürfen fehlen oder dastehen', () => {
+  const carry = (values: Values) => stored('farmers_carry', { durationSeconds: 40, carryForm: 1, ...values }, '2026-01-10')
+  const same = [carry({}), carry({ loadKg: 36 }), carry({ loadKg: 18, distanceM: 91 })]
+  expect(new Set(same.map(protocolKey)).size).toBe(1)
+  expect(groupStats(same.map((r, i) => person(String(i), r)), 'farmers_carry', '2026-01-10')).toMatchObject({ measured: 3, otherMethod: 0 })
+  expect(compareOnTest('farmers_carry', same.map((r, i) => person(String(i), r)))).toMatchObject({ covered: 3 })
+  // Andere Zahlen als die Vorschrift bleiben eine andere Messung.
+  expect(protocolKey(carry({ loadKg: 60 }))).not.toBe(protocolKey(carry({})))
+})
+
+test('Bildschirm: Sprungprofil zeigt keine Bestleistung und erreicht kein Ziel', async ({ page }) => {
+  const profile = (sjHeight1Cm: number, day: string, id: string) => ({ ...stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm }, day), id })
+  await seed(page, [profile(25, '2026-01-10', 'fv-alt'), profile(34, '2026-02-10', 'fv-neu')])
+  await page.goto('/ergebnis/fv-neu', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('development-not-comparable')).toContainText('vergleicht ihn aber nicht')
+  await expect(page.getByText(/Bestleistung|704/)).toHaveCount(0)
 })

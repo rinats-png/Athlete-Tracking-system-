@@ -778,8 +778,8 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 
 | Offen | Wartet auf |
 |---|---|
-| Zweite Gegenprüfung: drei Befunde der ersten sind berichtigt (Sprungprofil, Koppeltest, Bezugsmessung); dazu die Zuordnung Register zu Rechenweg | Wissenschaft 1 |
-| Sprungprofil gilt immer als «mit Vorbehalt»; eine Grenze für den Höhenunterschied braucht eine Quelle zur Messgenauigkeit | Quelle, Fachprüfung |
+| Gegenprüfung der zweiten Berichtigung (Sprungprofil, Ziel, Tragetest) und Endurteil; dazu die Zuordnung Register zu Rechenweg | Wissenschaft 1 |
+| Sprungprofil: Wert nur mit Vorbehalt, ohne Vergleich, Bestleistung, Ziel und Rang. Soll es dabei bleiben, eine Plausibilitätsgrenze geben oder der Test ruhen? | Betreiber, Quelle zur Messgenauigkeit |
 | Abgleich mit dem externen Paket (Spalte in der Matrix ist leer) | Paket |
 | Alte Ergebnisse mit falschem Lauftempo (Koppeltest) oder «0 %» bei 0/0: beim Lesen neu ableiten, Bestand bleibt (in Arbeit auf `cloud/s-korrektur-3`) | Sitzung Korrekturen, Bestätigung Betreiber |
 | Alte Gruppenergebnisse ohne Last, Bahnlänge oder Radzeit gelten vorläufig als unbekannt: sichtbar und nachtragbar, aber kein Vergleich, Urteil oder Rang | Bestätigung Betreiber |

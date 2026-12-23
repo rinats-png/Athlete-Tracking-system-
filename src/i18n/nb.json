@@ -608,7 +608,7 @@
     "missingCondition": "En testbetingelse mangler, for eksempel belastning, distanse, bassenglengde eller sykkeltid. Uten den kan resultatet ikke sammenlignes med noe annet. Du kan legge den til under «Korriger verdi».",
     "brickTotal": "Her teller den samlede tiden for sykling og løping. Når sykkeltiden trekkes fra, er det ingen mulig løpetid igjen, derfor er det verken løpetempo eller sammenligning. Sjekk tidene.",
     "fvOrder": "Med mer belastning må hopphøyden synke, til sammen med mer enn 0,5 cm. Slik blir det ingen profil. Sjekk belastninger og hopphøyder.",
-    "fvUncertain": "Ut fra to eller tre belastninger er profilen bare et grovt anslag: Allerede 1 cm på én hopphøyde kan endre verdien mye. Det er ikke kjent noen målefeil for denne fremgangsmåten.",
+    "fvUncertain": "Ut fra to eller tre belastninger er profilen bare et grovt anslag: Allerede 1 cm på én hopphøyde kan endre verdien mye. Det er ikke kjent noen målefeil for denne fremgangsmåten. Derfor viser KYDON verdien, men sammenligner den ikke.",
     "fvNarrow": "Den ekstra vekten er mindre enn foreslått i veiledningen. Jo nærmere vektene ligger hverandre, desto mer usikker er profilen.",
     "hrRise": "Pulsen etter pausen er høyere enn ved slutten av belastningen. Er de to verdiene byttet om?",
     "noBodyWeight": "Ingen kroppsvekt registrert — relativ styrke kan ikke beregnes",

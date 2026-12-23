@@ -608,7 +608,7 @@
     "missingCondition": "Eine Vorgabe fehlt, zum Beispiel Last, Strecke, Bahnlänge oder Radzeit. Ohne sie ist das Ergebnis mit keinem anderen vergleichbar. Du kannst sie unter «Wert korrigieren» nachtragen.",
     "brickTotal": "Hier zählt die Gesamtzeit aus Rad und Lauf. Nach Abzug der Radzeit bleibt keine mögliche Laufzeit, deshalb gibt es kein Lauftempo und keinen Vergleich. Prüfe die Zeiten.",
     "fvOrder": "Mit mehr Last muss die Sprunghöhe sinken, und zwar insgesamt um mehr als 0,5 cm. So gibt es kein Profil. Prüfe Lasten und Sprunghöhen.",
-    "fvUncertain": "Aus zwei oder drei Lasten ist das Profil nur eine grobe Schätzung: Schon 1 cm bei einer Sprunghöhe kann den Wert stark verändern. Ein Messfehler für dieses Vorgehen ist nicht bekannt.",
+    "fvUncertain": "Aus zwei oder drei Lasten ist das Profil nur eine grobe Schätzung: Schon 1 cm bei einer Sprunghöhe kann den Wert stark verändern. Ein Messfehler für dieses Vorgehen ist nicht bekannt. Deshalb zeigt KYDON den Wert, vergleicht ihn aber nicht.",
     "fvNarrow": "Die Zusatzlast ist kleiner als in der Anleitung vorgeschlagen. Je näher die Lasten beieinanderliegen, desto unsicherer ist das Profil.",
     "hrRise": "Der Puls nach der Pause ist höher als am Ende der Belastung. Sind die beiden Werte vertauscht?",
     "noBodyWeight": "Kein Körpergewicht hinterlegt — Relativkraft nicht berechenbar",

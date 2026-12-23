@@ -608,7 +608,7 @@
     "missingCondition": "En testförutsättning saknas, till exempel belastning, sträcka, bassänglängd eller cykeltid. Utan den kan resultatet inte jämföras med något annat. Du kan lägga till den under ”Rätta värde”.",
     "brickTotal": "Här räknas den totala tiden för cykling och löpning. När cykeltiden dras av återstår ingen möjlig löptid, därför finns varken löptempo eller jämförelse. Kontrollera tiderna.",
     "fvOrder": "Med mer belastning måste hopphöjden sjunka, totalt med mer än 0,5 cm. Så här blir det ingen profil. Kontrollera belastningar och hopphöjder.",
-    "fvUncertain": "Utifrån två eller tre belastningar är profilen bara en grov uppskattning: Redan 1 cm på en hopphöjd kan ändra värdet mycket. Inget mätfel är känt för detta tillvägagångssätt.",
+    "fvUncertain": "Utifrån två eller tre belastningar är profilen bara en grov uppskattning: Redan 1 cm på en hopphöjd kan ändra värdet mycket. Inget mätfel är känt för detta tillvägagångssätt. Därför visar KYDON värdet men jämför det inte.",
     "fvNarrow": "Den extra vikten är mindre än vad instruktionen föreslår. Ju närmare vikterna ligger varandra, desto osäkrare blir profilen.",
     "hrRise": "Pulsen efter vilan är högre än i slutet av belastningen. Är de två värdena förväxlade?",
     "noBodyWeight": "Ingen kroppsvikt registrerad — relativ styrka kan inte beräknas",

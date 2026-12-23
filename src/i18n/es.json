@@ -608,7 +608,7 @@
     "missingCondition": "Falta una condición de la prueba, por ejemplo la carga, la distancia, la longitud de la piscina o el tiempo de bicicleta. Sin ella, este resultado no se puede comparar con ningún otro. Puedes añadirla en «Corregir valor».",
     "brickTotal": "Aquí cuenta el tiempo total de bici y carrera. Tras restar el tiempo de bici no queda un tiempo de carrera posible, por eso no hay ritmo ni comparación. Revisa los tiempos.",
     "fvOrder": "Con más carga, la altura del salto debe bajar, en total más de 0,5 cm. Así no hay perfil. Revisa las cargas y las alturas.",
-    "fvUncertain": "Con dos o tres cargas, el perfil es solo una estimación aproximada: 1 cm en una altura de salto ya puede cambiar mucho el valor. No se conoce un error de medida para este procedimiento.",
+    "fvUncertain": "Con dos o tres cargas, el perfil es solo una estimación aproximada: 1 cm en una altura de salto ya puede cambiar mucho el valor. No se conoce un error de medida para este procedimiento. Por eso KYDON muestra el valor, pero no lo compara.",
     "fvNarrow": "La carga añadida es menor que la propuesta en las instrucciones. Cuanto más próximas están las cargas, más incierto es el perfil.",
     "hrRise": "La frecuencia cardíaca tras la pausa es más alta que al final del esfuerzo. ¿Están intercambiados los dos valores?",
     "noBodyWeight": "Sin peso corporal registrado — la fuerza relativa no se puede calcular",

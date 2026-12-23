@@ -1,4 +1,4 @@
-import { isEstimatedMax, missingConditions, sameProtocol } from '@/domain/protocolMatch'
+import { isEstimatedMax, incomparableReason, sameProtocol } from '@/domain/protocolMatch'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
@@ -60,16 +60,11 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
   }
   reasons.push(...hints, ...criticalRunReasons(result))
 
-  // Kein veröffentlichter Messfehler passt zu zwei oder drei Lasten (docs/forschung/messfehler); die Steigung hängt an wenigen Zentimetern.
-  if (result.testSlug === 'fv_profile_jump') {
-    reasons.push('quality.fvUncertain')
-    status = 'questionable'
-  }
-
-  // Ältere Gruppentests: Last, Bahnlänge oder Radzeit fehlt. Nachtragbar unter «Wert korrigieren».
-  if (missingConditions(result).length > 0) {
-    reasons.push('quality.missingCondition')
-    status = 'incomplete'
+  // Mit nichts vergleichbar: fehlende Vorgabe (nachtragbar unter «Wert korrigieren»), unmögliche Zeit oder Sprungprofil.
+  const incomparable = incomparableReason(result)
+  if (incomparable) {
+    if (!reasons.includes(incomparable)) reasons.push(incomparable)
+    status = incomparable === 'quality.missingCondition' ? 'incomplete' : 'questionable'
   }
 
   // Relativkraft ohne Körpergewicht ist schlicht nicht berechenbar.

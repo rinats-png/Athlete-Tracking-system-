@@ -14,6 +14,7 @@ Der Auftrag nennt 52 Registereinträge; das ist der Stand von `cloud/integration
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
 74 der 342 Rechenwege gehören zu mindestens einem Registereintrag, 268 zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
 Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (`WEGE` im Skript) und noch nicht gegengeprüft. Alles Übrige liest das Skript.
+Stand auf diesem Zweig: 290 geprüft, 32 behoben, 4 weiter abweichend, 16 nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
 Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfstand; heutige Zeilennummern können abweichen.
 
 ## A. Vom Register aus
@@ -77,7 +78,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 
 ## B. Vom Rechenweg aus
 
-| Nr. | Rechenweg | Datei | Stand der Mathematikprüfung | Registereintrag | Externer Schlüssel |
+| Nr. | Rechenweg | Datei | Stand auf diesem Zweig | Registereintrag | Externer Schlüssel |
 |---|---|---|---|---|---|
 | A-01 | t-Quantil 97,5 %, Tabelle df 1–30 | `domain/studentT.ts:8` | geprüft | – |  |
 | A-02 | t-Quantil über df 30 | `domain/studentT.ts:14` | geprüft | – |  |
@@ -100,7 +101,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | A-22 | vorläufige Richtung | `domain/analytics.ts:171` | geprüft | – |  |
 | A-23 | erste gegen letzte Messung; Terminvergleich | `domain/analytics.ts:207` | geprüft | – |  |
 | A-24 | Belastbarkeit des Profils | `domain/analytics.ts:342` | geprüft | – |  |
-| A-24b | Qualitätsurteil «1RM aus vielen Wiederholungen» | `domain/dataQuality.ts:73` | abweichend M-A04 | – |  |
+| A-24b | Qualitätsurteil «1RM aus vielen Wiederholungen» | `domain/dataQuality.ts:73` | behoben (M-A04), Prüffall verlangt den richtigen Wert | – |  |
 | A-25 | Balance über die Achsen | `domain/analytics.ts:428` | geprüft | – |  |
 | A-26 | Formvorhersage: Gerade | `domain/formProjection.ts:149` | geprüft | – |  |
 | A-27 | Vorhersageband | `domain/formProjection.ts:149` | geprüft | – |  |
@@ -114,7 +115,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | A-40 | Gesamtwert, Abdeckung, fehlende Achsen | `domain/performanceScore.ts:60` | geprüft | – |  |
 | A-41 | Bündelung nach Vergleichsgrundlage | `domain/comparisonBasis.ts:30` | geprüft | – |  |
 | A-42 | Netzdiagramm eigene Bestleistung | `lib/scoring.ts:118` | geprüft | – |  |
-| A-42b | Fenster 18 Monate des Netzdiagramms | `lib/scoring.ts:133` | abweichend M-A01 | – |  |
+| A-42b | Fenster 18 Monate des Netzdiagramms | `lib/scoring.ts:133` | behoben (M-A01), Prüffall verlangt den richtigen Wert | – |  |
 | A-43 | Netzdiagramm Perzentilmodus | `lib/scoring.ts:255` | geprüft | – |  |
 | A-44 | Abdeckung je Fähigkeit, persönliche Bestleistung | `domain/benchmark.ts:52` | geprüft | – |  |
 | A-45 | Zielfortschritt | `domain/testGoal.ts:38` | geprüft | – |  |
@@ -124,12 +125,12 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | A-50 | Stationsauswertung: Median, Quartile, Bestes | `domain/groupStats.ts:39` | geprüft | – |  |
 | A-51 | Rang, Anteil am Besten, Zeitspanne | `domain/groupCompare.ts:111` | geprüft | – |  |
 | A-52 | Median/Min/Max je Achse, ungerade Zahl | `domain/groupCompare.ts:229` | geprüft | – |  |
-| A-52b | Median je Achse, gerade Zahl | `domain/groupCompare.ts:244` | abweichend M-A02 | – |  |
+| A-52b | Median je Achse, gerade Zahl | `domain/groupCompare.ts:244` | behoben (M-A02), Prüffall verlangt den richtigen Wert | – |  |
 | A-53 | Gruppen-Heatmap: Anteil offen und Muster | `domain/groupHeatmap.ts:71` | geprüft | – |  |
-| A-53b | Muster-Schwelle 50 % | `domain/groupHeatmap.ts:108` | abweichend M-A03 | – |  |
+| A-53b | Muster-Schwelle 50 % | `domain/groupHeatmap.ts:108` | behoben (M-A03), Prüffall verlangt den richtigen Wert | – |  |
 | A-54 | Anforderungslücke (Hebel) | `domain/requirementGap.ts:82` | geprüft | – |  |
 | A-54b | Evidenzstufe der Anforderung | `domain/requirementGap.ts:76` | geprüft | – |  |
-| A-54c | Zahl hinter «aus N Messungen» bei der Anforderungslücke | `domain/requirementGap.ts:95` | abweichend M-A05 | – |  |
+| A-54c | Zahl hinter «aus N Messungen» bei der Anforderungslücke | `domain/requirementGap.ts:95` | behoben (M-A05), Prüffall verlangt den richtigen Wert | – |  |
 | A-55 | Community-Perzentil zwischen Stützpunkten | `domain/communityCohort.ts:162` | geprüft | – |  |
 | A-55b | Ausschlussgründe und Kohortenschlüssel | `domain/communityCohort.ts:85` | geprüft | – |  |
 | A-56 | Wirksamkeitsnachweis: Zähler, Nenner, Median | `domain/coachProof.ts:136` | geprüft | – |  |
@@ -150,7 +151,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | A-72 | Kennzahlen beim Messalter (IFT, Beep) | `domain/measurementAge.ts:36` | geprüft | `vo2max_ift_ml_kg_min` |  |
 | A-73 | Höchstalter einer Messung | `domain/testMaxAge.ts:41` | geprüft | – |  |
 | A-80 | Vergleichsliste: eigene Messungen (letzte, Ausgangswert, Schnitt, Bestleistung, Verlauf) | `domain/performanceAssessment.ts:211` | geprüft | – |  |
-| A-80c | eigener Durchschnitt: ab welcher Messung | `domain/performanceAssessment.ts:211` | abweichend M-A06 | – |  |
+| A-80c | eigener Durchschnitt: ab welcher Messung | `domain/performanceAssessment.ts:211` | behoben (M-A06), Prüffall verlangt den richtigen Wert | – |  |
 | A-80b | Vergleichsliste: Referenzgruppe, Sportart, Organisation | `domain/performanceAssessment.ts:229` | geprüft | – |  |
 | A-81 | Urteil bei Gerätewechsel (stark gerätegebunden) | `domain/change.ts:393` | geprüft | – |  |
 | A-81b | gerätekritische Tests: nur dasselbe Gerät | `domain/change.ts:316` | geprüft | – |  |
@@ -161,14 +162,14 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | B-02b | 1RM Lombardi (ohne Aufrufer) | `lib/metrics/strength.ts:8` | geprüft | – |  |
 | B-03 | Relativkraft (auch Bear Complex) | `lib/metrics/strength.ts:45` | geprüft | – |  |
 | B-04 | Sinclair Männer | `lib/metrics/strength.ts:65` | geprüft | `sinclair_points` |  |
-| B-05 | Sinclair Frauen | `lib/metrics/strength.ts:68` | abweichend M-B05 | `sinclair_points` |  |
+| B-05 | Sinclair Frauen | `lib/metrics/strength.ts:68` | offen: abweichend (M-B05) | `sinclair_points` |  |
 | B-06 | Zusatzlast-Klimmzug: Gesamtlast 1RM und je kg | `data/testCatalogAdditions.ts:353` | geprüft | `one_rm_kg` |  |
 | B-07 | Summen 3RM/5RM/10RM | `data/testCatalogProgram.ts:26` | geprüft | – |  |
 | B-08a | Last je Körpergewicht (Carry) | `lib/metrics/derive.ts:69` | geprüft | – |  |
 | B-08b | Griffkraft relativ und Seitenunterschied | `data/testCatalogSportSpecific.ts:117` | geprüft | – |  |
 | B-10a | Sayers Spitzenleistung | `lib/metrics/index.ts:28` | geprüft | `peak_power_w` |  |
 | B-10b | Sayers je kg | `lib/metrics/derive.ts:76` | geprüft | – |  |
-| B-11 | Sayers beim Anlaufsprung | `lib/metrics/derive.ts:75` | abweichend M-B11 | `peak_power_w` |  |
+| B-11 | Sayers beim Anlaufsprung | `lib/metrics/derive.ts:75` | behoben (M-B11), Prüffall verlangt den richtigen Wert | `peak_power_w` |  |
 | B-12 | mittlere Sprunghöhe der Serie | `data/testCatalogAdditions.ts:232` | geprüft | – |  |
 | B-13a | Sprunghöhe aus Flugzeit | `domain/fieldPhysiology.ts:203` | geprüft | – |  |
 | B-13b | RSI Drop Jump | `domain/fieldPhysiology.ts:213` | geprüft | `rsi_m_s` |  |
@@ -199,7 +200,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | B-24a | Critical Swim Speed | `data/testCatalogExtended.ts:38` | geprüft | `css_pace_s_100m` |  |
 | B-24b | Schwimm-Technikwert | `lib/metrics/index.ts:143` | geprüft | `swim_technique_score` |  |
 | B-24c | Züge je 100 m | `data/testDeriveShared.ts:48` | geprüft | – |  |
-| B-25 | CSS bei t400 < 2·t200 | `data/testCatalogExtended.ts:38` | abweichend M-B25 | – |  |
+| B-25 | CSS bei t400 < 2·t200 | `data/testCatalogExtended.ts:38` | behoben (M-B25), Prüffall verlangt den richtigen Wert | – |  |
 | B-26a | FTP aus 20 min | `lib/metrics/index.ts:165` | geprüft | `ftp_watt` |  |
 | B-26b | FTP je kg und Radschwellenwert | `lib/metrics/index.ts:120` | geprüft | `bike_threshold_score` |  |
 | B-27 | W/kg bei Rampe, 5-s-Spitze, Wingate | `lib/metrics/derive.ts:62` | geprüft | – |  |
@@ -217,12 +218,12 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | B-34a | Trainingszonen aus Schwellenpuls (ohne Aufrufer) | `lib/metrics/endurance.ts:155` | geprüft | – |  |
 | B-34b | CS-Intensitätsbereiche | `domain/fieldPhysiology.ts:135` | geprüft | `cs_intensity_domains` |  |
 | B-34c | Zeit aus CS und D′ | `domain/fieldPhysiology.ts:146` | geprüft | – |  |
-| B-35 | Sportmodul: CS ohne Zeitfenster | `domain/sportModule.ts:117` | abweichend M-B35 | `critical_speed_m_s` |  |
+| B-35 | Sportmodul: CS ohne Zeitfenster | `domain/sportModule.ts:117` | behoben (M-B35), Prüffall verlangt den richtigen Wert | `critical_speed_m_s` |  |
 | B-36 | Sportmodul: Gerade durch zwei Läufe | `domain/sportModule.ts:117` | geprüft | `critical_speed_m_s` |  |
 | B-37 | SJFT- und SWFT-Index | `lib/metrics/index.ts:76` | geprüft | `sjft_index`, `swft_index` |  |
 | B-38a | Ermüdungsindex Schlag-/Tritttest 60 s | `data/testDeriveShared.ts:22` | geprüft | `fatigue_index_percent` |  |
 | B-38b | Ermüdungsindex und Rate bei langen Wiederholungstests | `data/testDeriveShared.ts:31` | geprüft | `fatigue_index_percent` |  |
-| B-39 | erste 30 s grösser als Gesamtzahl | `data/testDeriveShared.ts:31` | abweichend M-B39 | `fatigue_index_percent` |  |
+| B-39 | erste 30 s grösser als Gesamtzahl | `data/testDeriveShared.ts:31` | behoben (M-B39), Prüffall verlangt den richtigen Wert | `fatigue_index_percent` |  |
 | B-40a | Ermüdungsindex Wingate | `lib/metrics/index.ts:95` | geprüft | `fatigue_index_percent` |  |
 | B-40b | Ermüdungsindex 30-s-Rudern | `data/testCatalogLibrary.ts:613` | geprüft | `fatigue_index_percent` |  |
 | B-40c | Ermüdungsindex Radsprint-Wiederholungen | `data/testCatalogDocument.ts:521` | geprüft | `fatigue_index_percent` |  |
@@ -242,7 +243,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | B-47 | Laufökonomie-Näherung | `domain/sportScores.ts:152` | geprüft | `run_economy_score` |  |
 | B-48a | Schlagzähler: Schwelle (ungerade Zahl) | `domain/punchCounter.ts:40` | geprüft | – |  |
 | B-48b | Schlagzähler: Zählen der Anschläge | `domain/punchCounter.ts:28` | geprüft | – |  |
-| B-49 | Schwelle bei gerader Zahl Probeschläge | `domain/punchCounter.ts:40` | abweichend M-B49 | – |  |
+| B-49 | Schwelle bei gerader Zahl Probeschläge | `domain/punchCounter.ts:40` | behoben (M-B49), Prüffall verlangt den richtigen Wert | – |  |
 | B-50a | Körperfettmasse, fettfreie Masse, BMI | `domain/bodyComposition.ts:27` | geprüft | – |  |
 | B-50b | Veränderung zwischen zwei Terminen | `domain/bodyComposition.ts:73` | geprüft | – |  |
 | B-51 | Hantelbeladung | `domain/plates.ts:33` | geprüft | – |  |
@@ -255,23 +256,23 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | B-57b | Einheitenumrechnung lb/in/mi/km und m→cm | `lib/format.ts:4` | geprüft | – |  |
 | B-57c | Differenzanzeige | `lib/resultView.ts:84` | geprüft | – |  |
 | B-57d | Zahl lesen (Komma/Punkt) | `lib/format.ts:83` | geprüft | – |  |
-| B-58 | auf null gerundete negative Zeit | `lib/format.ts:145` | abweichend M-B58 | – |  |
+| B-58 | auf null gerundete negative Zeit | `lib/format.ts:145` | offen: abweichend (M-B58) | – |  |
 | C-01 | Einheitenlast, 7/28/90-Tage-Last, Wochensummen | `domain/diary.ts:31; load.ts:69` | geprüft | – |  |
 | C-02 | Veränderung zur Vorwoche % | `domain/load.ts:47` | geprüft | – |  |
-| C-03 | Typische Woche und Lastsprung >30 % | `domain/load.ts:153` | abweichend M-C01 | `load_spike` |  |
+| C-03 | Typische Woche und Lastsprung >30 % | `domain/load.ts:153` | behoben (M-C01), Prüffall verlangt den richtigen Wert | `load_spike` |  |
 | C-04 | Monotonie und Strain | `domain/load.ts:51` | geprüft | `load_monotony` |  |
-| C-05 | Akut/chronisch im Tagebuch | `domain/diary.ts:147` | abweichend M-C02 | `acute_chronic_ratio` |  |
+| C-05 | Akut/chronisch im Tagebuch | `domain/diary.ts:147` | behoben (M-C02), Prüffall verlangt den richtigen Wert | `acute_chronic_ratio` |  |
 | C-06 | Wochengrenzen, Sommerzeit, Ortstag | `domain/diary.ts:80` | geprüft | – |  |
 | C-07 | Bereitschaftswert und Einstufung | `domain/readiness.ts:40` | geprüft | – |  |
 | C-08 | Schlafdauer lesen/schreiben | `domain/readiness.ts:77` | geprüft | – |  |
 | C-09 | Median, MAD×1,4826, z gegen Grundlinie | `domain/readinessContext.ts:120/224` | geprüft | `readiness_band` |  |
-| C-10 | Wochenlast/HRV-Vergleich, Tage ausserhalb, Beobachtungstag | `domain/readinessContext.ts:147/224` | abweichend M-C03 | – |  |
-| C-11 | Check-in: jüngste 3 gegen 28 Tage | `domain/checkin.ts:76` | abweichend M-C04 | – |  |
+| C-10 | Wochenlast/HRV-Vergleich, Tage ausserhalb, Beobachtungstag | `domain/readinessContext.ts:147/224` | behoben (M-C03), Prüffall verlangt den richtigen Wert | – |  |
+| C-11 | Check-in: jüngste 3 gegen 28 Tage | `domain/checkin.ts:76` | behoben (M-C04), Prüffall verlangt den richtigen Wert | – |  |
 | C-12 | Team-Check-in, Wochenbeginn | `domain/checkin.ts:126` | geprüft | – |  |
 | C-13 | Bluetooth-Herzfrequenzpaket | `domain/hrv.ts:70; liveHr.ts` | geprüft | – |  |
-| C-14 | RMSSD, Analysefenster, gültige Schläge | `domain/hrv.ts:128/136` | abweichend M-C06 | `hrv_rmssd_ms` |  |
-| C-14b | Mittelpuls (Ruhepuls) der HRV-Messung | `domain/hrv.ts:128/136` | abweichend M-C07 | – |  |
-| C-15 | Artefaktregel und Ablehnungsgrenzen | `domain/hrv.ts:114/136` | abweichend M-C05 | `hrv_artifact_rule` |  |
+| C-14 | RMSSD, Analysefenster, gültige Schläge | `domain/hrv.ts:128/136` | behoben (M-C06), Prüffall verlangt den richtigen Wert | `hrv_rmssd_ms` |  |
+| C-14b | Mittelpuls (Ruhepuls) der HRV-Messung | `domain/hrv.ts:128/136` | offen: abweichend (M-C07) | – |  |
+| C-15 | Artefaktregel und Ablehnungsgrenzen | `domain/hrv.ts:114/136` | behoben (M-C05), Prüffall verlangt den richtigen Wert | `hrv_artifact_rule` |  |
 | C-16 | Live-Puls Zielzone, Zusammenfassung | `domain/liveHr.ts:30` | geprüft | – |  |
 | C-17 | Zyklusstabilität | `domain/cycleStability.ts:75` | geprüft | – |  |
 | C-18 | Durability: Erhalt je Testart | `domain/durability.ts:118` | geprüft | `durability_retention_pct` |  |
@@ -281,15 +282,15 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | C-22 | Tempo je km und Anzeige | `domain/runTrack.ts:151` | geprüft | – |  |
 | C-23 | Riegel mit Gruppenexponenten | `domain/riegel.ts:23` | geprüft | `run_race_riegel` |  |
 | C-24 | VDOT, Zeit zum VDOT, Tempo zum VO2-Anteil | `domain/runMetrics.ts:61` | geprüft | `run_vdot` |  |
-| C-25 | Aktueller VDOT, Prognose, Spanne, lockeres Tempo | `domain/runMetrics.ts:142` | abweichend M-C14 | `run_vdot` |  |
+| C-25 | Aktueller VDOT, Prognose, Spanne, lockeres Tempo | `domain/runMetrics.ts:142` | offen: abweichend (M-C14) | `run_vdot` |  |
 | C-26 | Maximalpuls, Schwellenpuls, Zonen | `domain/runMetrics.ts:183` | geprüft | `run_threshold_hr` |  |
 | C-27 | Trainingslast Lauf | `domain/runMetrics.ts:213` | geprüft | `run_load` |  |
 | C-28 | Fitness/Ermüdung/Form, Rampe, akut/chronisch, Monotonie | `domain/runMetrics.ts:233` | geprüft | `run_form_banister`, `load_monotony`, `acute_chronic_ratio` |  |
 | C-29 | Taper-Projektion | `domain/runMetrics.ts:298` | geprüft | `run_taper_projection` |  |
 | C-30 | Wochenumfang, Sprung, Wochenziel, Serien | `domain/runMetrics.ts:325` | geprüft | `run_volume_jump` |  |
 | C-31 | Tempo bei gleichem Puls | `domain/runMetrics.ts:420` | geprüft | `run_pace_same_hr` |  |
-| C-32 | Intensität, Startzeiten, Summen, Schuhe, Bestzeiten | `domain/runMetrics.ts:492` | abweichend M-C09 | `run_intensity_rules` |  |
-| C-33 | Befund-Schwellen und Kennzahlen | `domain/runFinding.ts:111` | abweichend M-C08 | – |  |
+| C-32 | Intensität, Startzeiten, Summen, Schuhe, Bestzeiten | `domain/runMetrics.ts:492` | behoben (M-C09), Prüffall verlangt den richtigen Wert | `run_intensity_rules` |  |
+| C-33 | Befund-Schwellen und Kennzahlen | `domain/runFinding.ts:111` | behoben (M-C08), Prüffall verlangt den richtigen Wert | – |  |
 | C-34 | Zieleingaben, Tempo aus Test, Abschnittszeit | `domain/targetPace.ts:147` | geprüft | – |  |
 | C-35 | HYROX-Aufschlüsselung, Kampfrunden-Abfall | `domain/raceSim.ts:85/146` | geprüft | `race_station_change` |  |
 | C-36 | Wetterfenster, Windumrechnung, Antwort | `domain/raceWeather.ts:89` | geprüft | – |  |
@@ -297,8 +298,8 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | C-38 | Reaktionszeit-Auswertung, Bildrate | `domain/reactionTime.ts:89` | geprüft | – |  |
 | C-39 | Tagesbedarf je Disziplin | `domain/fuel.ts:36` | geprüft | `fuel_sport_carbs_g_per_kg` |  |
 | C-40 | Belastungsstufe und Tagesbedarf | `domain/fueling.ts:85` | geprüft | `fuel_carbs_g_per_kg`, `fuel_load_level` |  |
-| C-41 | g/h, Schweissrate, Masseverlust | `domain/fueling.ts:140` | abweichend M-C10 | `intra_carbs_g_per_h`, `sweat_rate_l_per_h` |  |
-| C-42 | Kohlenhydrat-Spanne während der Einheit | `domain/fueling.ts:116` | abweichend M-C11 | `intra_carbs_g_per_h` |  |
+| C-41 | g/h, Schweissrate, Masseverlust | `domain/fueling.ts:140` | behoben (M-C10), Prüffall verlangt den richtigen Wert | `intra_carbs_g_per_h`, `sweat_rate_l_per_h` |  |
+| C-42 | Kohlenhydrat-Spanne während der Einheit | `domain/fueling.ts:116` | behoben (M-C11), Prüffall verlangt den richtigen Wert | `intra_carbs_g_per_h` |  |
 | C-43 | Plan vor/während/nach | `domain/fuelPlan.ts:74` | geprüft | – |  |
 | C-44 | Schweiss-, Verträglichkeits-, Befindensprofil | `domain/fuelPlan.ts:130` | geprüft | `sweat_rate_l_per_h` |  |
 | C-45 | Turniertag | `domain/fuelPlan.ts:205` | geprüft | – |  |
@@ -310,12 +311,12 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | C-51 | Bestwerte, Verlauf, Sätze je Muskel | `domain/training.ts:129` | geprüft | – |  |
 | C-52 | Blockvergleich | `domain/training.ts:190` | geprüft | `e1rm_block_compare` |  |
 | C-53 | Sitzungszusammenfassung | `domain/workoutSummary.ts:79` | geprüft | – |  |
-| C-54 | Trainingslog aus Sätzen | `domain/setLog.ts:90` | abweichend M-C12 | – |  |
+| C-54 | Trainingslog aus Sätzen | `domain/setLog.ts:90` | behoben (M-C12), Prüffall verlangt den richtigen Wert | – |  |
 | C-55 | WOD-Ergebnis | `domain/workoutResult.ts:63` | geprüft | – |  |
 | C-56 | Steigerungsvorschlag und Sperren | `domain/progression.ts:38` | geprüft | – |  |
 | C-57 | Rückmeldungen auswerten | `domain/adaptation.ts:40` | geprüft | – |  |
 | C-58 | Anpassung Bibliothekseinheit | `domain/adaptation.ts:85` | geprüft | – |  |
-| C-59 | Anpassung eigene Einheit, Kappung | `domain/ownAdaptation.ts:108/149` | abweichend M-C13 | – |  |
+| C-59 | Anpassung eigene Einheit, Kappung | `domain/ownAdaptation.ts:108/149` | behoben (M-C13), Prüffall verlangt den richtigen Wert | – |  |
 | C-60 | Wochenrückblick | `domain/weekReview.ts:32` | geprüft | – |  |
 | C-61 | Jahresrückblick | `domain/yearReview.ts:68` | geprüft | – |  |
 | C-62 | Blockwoche, Erledigt je Woche | `domain/trainingBlock.ts:367` | geprüft | – |  |
@@ -335,10 +336,10 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | C-76 | Hinweisregeln an ihren Grenzen (Versorgung, Magen, Gewichtsrate, Durability, Wettkampfsimulation, Lastsprung,… | `domain/insightEngine.ts; fueling.ts; durability.ts:255; raceSim.ts` | geprüft | – |  |
 | C-77 | Bester Fortschritt, überfällige Tests, Wochenbericht (Zahlen, Empfängerfilter), Schwerpunkt-Ergebnis | `domain/weekReview.ts:32; weeklyReport.ts; trainingFocus.ts` | geprüft | – |  |
 | C-78 | Reaktionstest: Reizplan und Gerätevergleich | `domain/reactionTime.ts` | offen: Zufallsplan und Textvergleich, keine Sollgleichung | – |  |
-| C-74b | Gang: Streuungsanteil im Band von Kontaktzeit und Aufsatzwinkel | `domain/gait.ts:1016` | abweichend M-C15 | – |  |
+| C-74b | Gang: Streuungsanteil im Band von Kontaktzeit und Aufsatzwinkel | `domain/gait.ts:1016` | behoben (M-C15), Prüffall verlangt den richtigen Wert | – |  |
 | D-01 | Abstand zweier GPS-Punkte | `domain/activityFiles.ts:406` | geprüft | – |  |
 | D-02 | GPX: Distanz, Dauer, Puls, Schrittfrequenz, Tag/Stunde | `domain/activityFiles.ts:417` | geprüft | – |  |
-| D-03 | GPX: mehrere Abschnitte (trkseg) | `domain/activityFiles.ts:452` | abweichend M-D01 | – |  |
+| D-03 | GPX: mehrere Abschnitte (trkseg) | `domain/activityFiles.ts:452` | behoben (M-D01), Prüffall verlangt den richtigen Wert | – |  |
 | D-04 | TCX: Rundensummen und zeitgewichteter Puls | `domain/activityFiles.ts:509` | geprüft | – |  |
 | D-05 | FIT: Session-Felder, Skalierung, CRC | `domain/activityFiles.ts:189` | geprüft | – |  |
 | D-06 | Zeitgrenzen und Sammelbericht | `domain/activityFiles.ts:610` | geprüft | – |  |
@@ -348,7 +349,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | D-10 | CSV-Abgleich: Distanzeinheit, Kadenz, Pulsgrenzen, Dubletten | `domain/activityImport.ts:212` | geprüft | – |  |
 | D-11 | Strong/Hevy: lb→kg, Meilen, Zählung | `domain/workoutImport.ts:154` | geprüft | – |  |
 | D-12 | RPE → RIR, ganze Stufen | `domain/workoutImport.ts:204` | geprüft | – |  |
-| D-13 | RPE 9,5 → RIR | `domain/workoutImport.ts:204` | abweichend M-D03 | – |  |
+| D-13 | RPE 9,5 → RIR | `domain/workoutImport.ts:204` | behoben (M-D03), Prüffall verlangt den richtigen Wert | – |  |
 | D-14 | Intervalluhr: Phasen, Gesamtzeit, Zustand | `domain/workoutClock.ts:117` | geprüft | – |  |
 | D-15 | Uhranzeige und Signale | `domain/workoutClock.ts:168` | geprüft | – |  |
 | D-16 | Laufende Einheit: Dauer, Pausen, vergessen | `domain/activeWorkout.ts:130` | geprüft | – |  |
@@ -363,7 +364,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | D-25 | Begrenzer, Stärken, nächster Termin, Empfehlungen | `domain/insights.ts:88` | geprüft | – |  |
 | D-26 | Fälligkeit, Überfälligkeit, Intervallvorschlag | `domain/reminders.ts:39` | geprüft | – |  |
 | D-27 | Mengenangaben, Dosisgrenzen, Entlastungswoche, Montag | `domain/library.ts:40` | geprüft | – |  |
-| D-28 | Vorbelegte Wiederholungen bei «AMRAP−2» | `domain/library.ts:530` | abweichend M-D04 | – |  |
+| D-28 | Vorbelegte Wiederholungen bei «AMRAP−2» | `domain/library.ts:530` | behoben (M-D04), Prüffall verlangt den richtigen Wert | – |  |
 | D-29 | Ersatzübungen und Passung | `domain/library.ts:464` | geprüft | – |  |
 | D-30 | Planvorlagen: Fassungen und Grenzen | `domain/planLibrary.ts:24` | geprüft | – |  |
 | D-31 | Muskelstufen | `domain/muscleMap.ts:13` | geprüft | – |  |
@@ -381,10 +382,10 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | D-43 | Frontalansicht: Frequenz, Beckenbewegung | `domain/gaitFrontal.ts:61` | geprüft | – |  |
 | D-44 | Kameraansicht und Beinfrequenz | `domain/gaitView.ts:65` | geprüft | – |  |
 | D-45 | Satz verdichten: Mittel, SD, VK, Spannweite | `domain/motionRecord.ts:256` | geprüft | – |  |
-| D-46 | Band «Wert ± x» im Bewegungsverlauf | `domain/motionRecord.ts:464` | abweichend M-D05 | – |  |
-| D-47 | Änderung des Bewegungsumfangs im Satz | `domain/motionRecord.ts:275` | abweichend M-D06 | – |  |
+| D-46 | Band «Wert ± x» im Bewegungsverlauf | `domain/motionRecord.ts:464` | behoben (M-D05), Prüffall verlangt den richtigen Wert | – |  |
+| D-47 | Änderung des Bewegungsumfangs im Satz | `domain/motionRecord.ts:275` | behoben (M-D06), Prüffall verlangt den richtigen Wert | – |  |
 | D-48 | Seitenunterschied: Differenz | `domain/motionRecord.ts:237` | geprüft | – |  |
-| D-49 | Seitenunterschied: Band bei n = 2 | `domain/motionRecord.ts:241` | abweichend M-D07 | – |  |
+| D-49 | Seitenunterschied: Band bei n = 2 | `domain/motionRecord.ts:241` | behoben (M-D07), Prüffall verlangt den richtigen Wert | – |  |
 | D-50 | Verlauf und Phasenvergleich gegen eigene Streuung | `domain/motionRecord.ts:579` | geprüft | – |  |
 | D-51 | Speichergrenzen und Zählungen | `domain/motionRecord.ts:366` | geprüft | – |  |
 | D-52 | Hantelbahn-/Gangwerte beim Speichern | `domain/motionRecord.ts:775` | geprüft | – |  |
@@ -404,7 +405,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | E-05 | Summe «x von y Wiederholungen» | `domain/setFormats.ts:131` | geprüft | – |  |
 | E-06 | Supersatz: Reihenfolge und Pause (zusammenstehende Gruppen) | `domain/superset.ts:73` | geprüft | – |  |
 | E-07 | Supersatz verbinden und lösen | `domain/superset.ts:38` | geprüft | – |  |
-| E-08 | Verbinden nach oben bei bestehendem Paar | `domain/superset.ts:54` | abweichend M-E01 | – |  |
+| E-08 | Verbinden nach oben bei bestehendem Paar | `domain/superset.ts:54` | behoben (M-E01), Prüffall verlangt den richtigen Wert | – |  |
 | E-09 | Freies Training: Paare und Entfernen | `domain/freeSession.ts:32` | geprüft | – |  |
 | E-10 | Kampfrunde: Seite, Aktionen, Masse, Notiz | `domain/fightLog.ts:59` | geprüft | – |  |
 | E-11 | Freigabestand je Aufgabe | `domain/returnToTraining.ts:59` | geprüft | – |  |
@@ -418,7 +419,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | E-19 | Athlet der Einheit, Plan-Notiz, Fehlzuordnung | `domain/activeWorkout.ts:226` | geprüft | – |  |
 | E-20 | Nachholen nach Blockende; neuer Block | `domain/trainingBlock.ts:245` | geprüft | – |  |
 | E-21 | Widerruf-Listen, Testtag-Grenze, Satzfelder | `domain/healthLists.ts:17` | geprüft | – |  |
-| E-22 | Supersatz nach Lösen der mittleren Übung | `domain/superset.ts:74` | abweichend M-E02 | – |  |
+| E-22 | Supersatz nach Lösen der mittleren Übung | `domain/superset.ts:74` | behoben (M-E02), Prüffall verlangt den richtigen Wert | – |  |
 | E-23 | Uhr: trainierte Zeit, Tagebuchminuten, Zeit-Notiz «auf Zeit» | `features/workout/ClockScreen.tsx:110` | offen: Steckt in der Komponente, nicht als reine Funktion erreichbar. | – |  |
 | E-24 | Vergessene Einheit bei Trainer mit mehreren Athleten | `features/workout/saveForgotten.ts:17` | offen: Braucht Speicher und Sprachdaten; nur gelesen. | – |  |
 

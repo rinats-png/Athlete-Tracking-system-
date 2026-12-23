@@ -5,11 +5,12 @@
  *   node scripts/cloud/zuordnungsmatrix.mjs --pruefen   bricht ab, wenn die Dateien nicht mehr zum Code passen
  *
  * Register, Rechenwege und Katalogschlüssel liest das Skript aus den Dateien.
+ * Der Stand «abweichend» wird aus den Prüffällen dieses Zweigs neu bestimmt (`standVon`).
  * Von Hand gesetzt ist nur WEGE (welcher Rechenweg zu welchem Registereintrag
  * gehört) und, sobald der externe Abgleich gemacht ist, EXTERN. Beides wird
  * gegen den gelesenen Bestand geprüft: fehlende oder unbekannte Einträge brechen ab.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 
@@ -88,6 +89,24 @@ const paths = read('docs/sprint/MATHEMATIK-PRUEFUNG.md')
     const c = l.slice(1, -1).split(/(?<!\\)\|/).map((x) => x.trim())
     return { nr: c[0], name: c[1], file: c[2], result: c.at(-1) }
   })
+/**
+ * Die Prüfung vom 22.12. ist ein Protokoll und bleibt stehen. Ob eine Abweichung
+ * noch besteht, sagen die Prüffälle: Offenes steht als `test.fail` mit der
+ * Mangelnummer da und wird rot, sobald es behoben ist. Fehlt dieser Vermerk und
+ * gibt es einen Prüffall zum Weg, der das Richtige verlangt, ist sie behoben.
+ */
+const tests = readdirSync(new URL('tests/', root)).filter((f) => /^mathematik.*\.spec\.ts$/.test(f)).flatMap((f) => read(`tests/${f}`).split('\n'))
+const standVon = ({ nr, result }) => {
+  if (!result.startsWith('**abweichend**')) return result.replace(/\*\*/g, '')
+  const id = result.match(/M-[A-E]\d+/)?.[0]
+  if (!id) fail(`Abweichung ohne Mangelnummer: ${nr}`)
+  if (tests.some((l) => /test\.fail\(/.test(l) && new RegExp(`${id}(?!\\d)`).test(l))) return `offen: abweichend (${id})`
+  if (!tests.some((l) => /^\s*test\(/.test(l) && new RegExp(`\\b${nr}(?![0-9a-z])`).test(l))) fail(`Kein Prüffall und kein offener Vermerk: ${nr} ${id}`)
+  return `behoben (${id}), Prüffall verlangt den richtigen Wert`
+}
+for (const p of paths) p.stand = standVon(p)
+const zahl = (re) => paths.filter((p) => re.test(p.stand)).length
+
 // Der Katalog selbst, nicht sein Quelltext: viele Tests entstehen aus Fabrikfunktionen.
 const vite = await createServer({
   configFile: false,
@@ -116,7 +135,6 @@ for (const nr of Object.keys(EXTERN)) if (!nrs.has(nr)) fail(`EXTERN nennt einen
 const byPath = (nr) => registry.filter((r) => WEGE[r.key].includes(nr)).map((r) => r.key)
 const linked = paths.filter((p) => byPath(p.nr).length > 0).length
 const code = (xs) => xs.map((x) => `\`${x}\``).join(', ')
-const plain = (s) => s.replace(/\*\*/g, '')
 const ext = (nr) => (EXTERN[nr] ?? []).join(', ')
 const catalogOnly = [...metrics].filter(([k]) => !keys.has(k)).sort(([a], [b]) => a.localeCompare(b))
 
@@ -136,6 +154,7 @@ Der Auftrag nennt 52 Registereinträge; das ist der Stand von \`cloud/integratio
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
 ${linked} der ${paths.length} Rechenwege gehören zu mindestens einem Registereintrag, ${paths.length - linked} zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
 Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (\`WEGE\` im Skript) und noch nicht gegengeprüft. Alles Übrige liest das Skript.
+Stand auf diesem Zweig: ${zahl(/^geprüft/)} geprüft, ${zahl(/^behoben/)} behoben, ${zahl(/^offen: abweichend/)} weiter abweichend, ${zahl(/^offen(?!: abweichend)/)} nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
 Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfstand; heutige Zeilennummern können abweichen.
 
 ## A. Vom Register aus
@@ -146,9 +165,9 @@ ${registry.map((r) => `| \`${r.key}\` | ${r.source === 'published' ? 'publiziert
 
 ## B. Vom Rechenweg aus
 
-| Nr. | Rechenweg | Datei | Stand der Mathematikprüfung | Registereintrag | Externer Schlüssel |
+| Nr. | Rechenweg | Datei | Stand auf diesem Zweig | Registereintrag | Externer Schlüssel |
 |---|---|---|---|---|---|
-${paths.map((p) => `| ${p.nr} | ${p.name} | ${p.file} | ${plain(p.result)} | ${code(byPath(p.nr)) || '–'} | ${ext(p.nr)} |`).join('\n')}
+${paths.map((p) => `| ${p.nr} | ${p.name} | ${p.file} | ${p.stand} | ${code(byPath(p.nr)) || '–'} | ${ext(p.nr)} |`).join('\n')}
 
 ## C. Kennzahlen im Testkatalog ohne Registereintrag
 
@@ -161,7 +180,7 @@ ${catalogOnly.map(([k, t]) => `| \`${k}\` | ${code([...t])} | |`).join('\n')}
 const q = (s) => `"${String(s).replace(/`/g, '').replace(/"/g, '""')}"`
 const csv = [
   'rechenweg_nr;rechenweg;datei;stand;registereintraege;externe_schluessel',
-  ...paths.map((p) => [p.nr, p.name, p.file, plain(p.result), byPath(p.nr).join(' '), ext(p.nr)].map(q).join(';')),
+  ...paths.map((p) => [p.nr, p.name, p.file, p.stand, byPath(p.nr).join(' '), ext(p.nr)].map(q).join(';')),
   '',
 ].join('\n')
 
