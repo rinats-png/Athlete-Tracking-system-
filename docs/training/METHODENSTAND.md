@@ -2,7 +2,7 @@
 
 Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.md](ABGLEICH-METHODEN.md).
 
-**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 42 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2, 29 und 37 mit `cloud/s-methoden-3`; diese 33 sind **fachlich ungeprüft**. 29 davon liegen hinter dem Vorschauschalter; Nr. 7, 11, 25 und 26 (Abwechseln, Supersatz, Minutentakt, Runden zählen) sind reine Bedienung oder Zeitgeber und in jedem Bau da. Nichts ist abgenommen.
+**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 42 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2, 29 und 37 mit `cloud/s-methoden-3`; diese 33 sind **fachlich ungeprüft**. **Nachtrag 23.12.2026:** Hinter dem Vorschauschalter liegen davon nur noch Nr. 17, 20 und 63 (`methodSelectable`, `src/domain/methodClass.ts:38`; angewendet in `src/features/workout/ClockFormats.tsx:13`, `:27` und `src/features/plan/SetFormatPicker.tsx:21`). Die übrigen 30 sind in jedem Bau wählbar, mit Klasse, Herkunft und Prüfstatus. Die frühere Angabe «29 davon hinter dem Schalter» stimmte nicht mehr für den Code. Nr. 7, 11, 25 und 26 (Abwechseln, Supersatz, Minutentakt, Runden zählen) sind reine Bedienung oder Zeitgeber und in jedem Bau da. Nichts ist abgenommen.
 
 | Stand | Anzahl |
 |---|---|
@@ -21,7 +21,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 - 37 ist eine feste Folge aus vier bewegten Übungen vor dem freien Training. Auswahl und Wiederholungen sind unsere Vorgabe; belegt ist nur das kleine, kurze Leistungsplus durch bewegtes Dehnen.
 - 46 zählt als teilweise: «Technik» ist nur der Name der Einheit, einen eigenen Schwerpunkt dafür gibt es im Plan nicht.
 - «Nur teilweise» zählt nicht als eingebaut. `methodenTeilweise` belegt, dass die Übungen heute ausgeführt und festgehalten werden können, und nennt je Methode, was fehlt. Ein grüner Fall macht sie nicht vollständig.
-- Ohne den Vorschauschalter (`VITE_TRAINING_PLAN`) bleiben die Rundenuhr mit vier neutralen Zeitgebern (Runden, Minutentakt, Runden zählen, Intervalle), das freie Training und schon gespeicherte Einheiten benutzbar. Benannte Uhrformate, Satzformen, Pläne und Lasthinweise erscheinen nur mit dem Schalter, Uhrformate und Satzformen dort mit Herkunft und Prüfstatus. Die Übungstexte sind in jedem Bau sichtbar und tragen, wo Ausführung oder Merksätze Zeiten, Strecken oder Wiederholungen nennen, den Hinweis «unsere Vorgabe, keine belegte Dosis».
+- Ohne den Vorschauschalter (`VITE_TRAINING_PLAN`) bleiben die Rundenuhr mit vier neutralen Zeitgebern (Runden, Minutentakt, Runden zählen, Intervalle), das freie Training und schon gespeicherte Einheiten benutzbar. **Nachtrag 23.12.2026 (berichtigt):** Benannte Uhrformate und Satzformen sind in jedem Bau wählbar, jeweils mit Methodenklasse, Herkunft der Zahlen, Quellen und Prüfstatus (`ClockFormats.tsx:27`, `src/features/plan/SetFormatPicker.tsx:21`). Nur 17, 20 und 63 sind ohne Schalter nicht wählbar; eine schon laufende Uhr läuft in jedem Bau weiter. Hinter dem Schalter bleiben die Pläne: Die Plan-Navigation fehlt ohne Schalter (`src/features/dashboard/BottomNav.tsx:106`), die Vorlagenseite zeigt «aus» (`src/features/plan/PlanTemplatesScreen.tsx:55`). Lasthinweise: Steigerungen aus Rückmeldungen nur in der Vorschau (`suggestsMoreLoad`, `src/domain/planMode.ts:24`, angewendet in `src/features/plan/OwnAdjustPanel.tsx:26` und `src/features/library/AdjustPanel.tsx:25`); Entlastungen und eigene Wünsche nicht. Die Übungstexte sind in jedem Bau sichtbar und tragen, wo Ausführung oder Merksätze Zeiten, Strecken oder Wiederholungen nennen, den Hinweis «unsere Vorgabe, keine belegte Dosis».
 - Unabhängige Prüfung der eingebauten Methoden: [PRUEFUNG-METHODEN-2.md](PRUEFUNG-METHODEN-2.md).
 
 | Nr. | Methode | Stand | Bildschirm | Commit | Prüffall |
@@ -111,8 +111,53 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | 83 | Tanz und Ballett · Aktive Arabesque | in der Integration nur teilweise | Freies Training, Übungsdatenbank | f10a3a7a (Einteilung und Hinweis) | methodenTeilweise |
 | 84 | Volleyball · Sprunggelenk und Gleichgewicht | fehlt, nicht hier geplant | — | — | — |
 
+## Methodenklasse je Methode (Stand Code, 23.12.2026)
+
+Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichungen zu [METHODENKLASSEN.md](METHODENKLASSEN.md) stehen unten. Im Code sind 36 Einträge mit Klasse: 19 Uhrformate, 4 Zeitgeber, 4 alte Voreinstellungen, 7 Satzformen, Supersatz und Kontrast. Verteilung: belegt 0, untersucht 14, Praxis 9, konfigurierbar 10, experimentell 3. Alle 36 tragen den Prüfstatus «ungeprüft» (`tests/regel11Schalter.spec.ts:28`).
+
+| Nr. | Code-ID | Klasse | Herkunft | Fundstelle (`src/data/`) |
+|---|---|---|---|---|
+| 17 | `steady_60_60` | experimentell | Studie | `clockFormats.ts:46` |
+| 18 | `max_60_60` | Praxis | Startwert | `clockFormats.ts:47` |
+| 21 | `four_by_four` | untersucht | Studie | `clockFormats.ts:48` |
+| 19 | `sit_30_240` | untersucht | Studie | `clockFormats.ts:50` |
+| 22 | `blocks_30_15` | untersucht | teils | `clockFormats.ts:52` |
+| 20 | `sprints_30m` | experimentell | teils | `clockFormats.ts:53` |
+| 27 | `for_time` | untersucht | Startwert | `clockFormats.ts:54` |
+| 29 | `run_station` | Praxis | Startwert | `clockFormats.ts:56` |
+| 28 | `ladder` | Praxis | Startwert | `clockFormats.ts:57` |
+| 58 | `boxing_olympic` | Praxis | Regelwerk | `clockFormats.ts:59` |
+| 61, 62 | `wrestling` | konfigurierbar | Startwert | `clockFormats.ts:60`, `:41` |
+| 59, 60 | `judo` | konfigurierbar | Startwert | `clockFormats.ts:61` |
+| 65, 66 | `bjj` | konfigurierbar | Startwert | `clockFormats.ts:62` |
+| — | `taekwondo` | konfigurierbar | Startwert | `clockFormats.ts:63` |
+| 70 | `karate` | konfigurierbar | Startwert | `clockFormats.ts:64` |
+| 68 | `muay_thai` | konfigurierbar | Startwert | `clockFormats.ts:65` |
+| 69 | `kickboxing` | Praxis | Regelwerk | `clockFormats.ts:66` |
+| 57 | `box_bursts` | Praxis | Startwert | `clockFormats.ts:67` |
+| 63 | `kick_bursts` | experimentell | Studie | `clockFormats.ts:68` |
+| — | `rounds`, `intervals` | konfigurierbar | Startwert | `clockFormats.ts:72`, `:79`–`:84` |
+| 25 | `emom` | konfigurierbar | Startwert | `clockFormats.ts:82` |
+| 26 | `amrap` | konfigurierbar | Startwert | `clockFormats.ts:83` |
+| 58 | `boxing` | Praxis | Startwert | `clockFormats.ts:89` |
+| 67 | `mma` | Praxis | Startwert | `clockFormats.ts:90` |
+| 65, 66 | `grappling` | Praxis | Startwert | `clockFormats.ts:91` |
+| 23 | `tabata` | untersucht | Studie | `clockFormats.ts:93` |
+| 1 | `gvt_10x10`, `volume_5x10` | untersucht | Studie | `setFormats.ts:27`, `:28` |
+| 3 | `cluster` | untersucht | Startwert | `setFormats.ts:30` |
+| 5 | `rest_pause` | untersucht | Startwert | `setFormats.ts:32` |
+| 4 | `drop_sets` | untersucht | Startwert | `setFormats.ts:33` |
+| 6 | `pyramid`, `reverse_pyramid` | untersucht | Startwert | `setFormats.ts:34`, `:35` |
+| 7 | `superset` | untersucht | keine | `setFormats.ts:44` |
+| 11 | `contrast` | untersucht | keine | `setFormats.ts:45` |
+
+Nicht im Code: die übrigen elf Methoden der METHODENKLASSEN-Tabelle (Nr. 2, 9, 31, 34, 35, 36, 37, 41, 43, 46, 75). Ihre Klasse steht nur dort, ein Feld dafür gibt es im Code nicht. Die Anzeige «Klasse und Quelle in jedem Bau» gilt deshalb für sie nicht.
+
+**Abweichungen METHODENKLASSEN.md zum Code:** keine bei den 36 Einträgen (Klasse, Herkunft und Vorschau-Schalter stimmen). Die Zahl «34 im Code» dort ist um Supersatz und Kontrast zu niedrig: beide tragen ebenfalls eine Klasse im Code (`setFormats.ts:44`–`45`).
+
 ## Bekannte Lücken
 
-- Eine Übung hat höchstens 20 Sätze. Wer nach zwölf Sätzen noch 10 × 10 wählt, bekommt nur acht dazu.
+- **Satzgrenze (Nachtrag 23.12.2026, ersetzt die frühere Angabe zum Kürzen):** Eine Übung hat höchstens 20 Sätze, ein Training höchstens 160 (`src/domain/setLog.ts:40`–`41`). Die Satzformen kürzen nie still. Passt eine Satzform nicht ganz, wird sie nicht angewendet, und der Bildschirm nennt die nötigen und die freien Sätze (`src/domain/setFormats.ts:101`–`103`, Hinweis `setfmt-toolong` in `src/features/plan/SetLogger.tsx:874`, Text `setlog.format.tooLong` in `src/i18n/de.extra.json`). Wer nach zwölf Sätzen 10 × 10 wählt, bekommt also keine acht dazu, sondern den Hinweis. Die Grenze 160 meldet das Protokoll beim Abhaken und beim Hinzufügen; ist sie erreicht, ist «Hinzufügen» gesperrt (`src/features/plan/SetLogger.tsx:418`, `:563`–`564`); im freien Training erscheint die Grenze je Übung bei `free-sets-max` (`src/features/plan/FreeTraining.tsx:232`). Offen: Beim Tausch einer Übung kürzt `rowsAfterSwap` die Zeilen auf 20 (`src/domain/setLog.ts:245`), und beim Übernehmen ins Trainingslog kürzt die Funktion auf 160 (`src/lib/store/AppDataProvider.tsx:1126`, `:1158`); `setGroups` kürzt Übungen und Sätze auf 20 (`src/domain/setLog.ts:118`). Im Normalweg sind diese Grenzen nicht erreichbar, dort ist nichts als Hinweis gemeldet.
+- **Reduktionssätze (Nachtrag 23.12.2026):** Ausserhalb der Vorschau schlägt keine Stufe eine leichtere Last vor. `src/features/plan/SetFormatPicker.tsx:23` setzt den Anteil dann auf 0, `src/domain/setFormats.ts:77` lässt die Last leer.
 - Eine Notiz aus der Uhr geht verloren, wenn die Plan-Einheit vor dem Speichern verlassen und neu geöffnet wird.
 - Haltezeit statt Wiederholungen erscheint im freien Training erst, wenn die Dauer eingetragen ist, zum Beispiel «30 s».
