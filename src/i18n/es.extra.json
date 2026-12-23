@@ -555,7 +555,14 @@
     "lostDiscardAsk": "¿Descartar las entradas pendientes de este día de pruebas?",
     "withoutDay": "Sin día de pruebas",
     "openElsewhereMore_one": "Además, {{count}} borrador más.",
-    "openElsewhereMore_other": "Además, {{count}} borradores más."
+    "openElsewhereMore_other": "Además, {{count}} borradores más.",
+    "deletedDay": "día de pruebas eliminado",
+    "labelled": "{{label}}: {{value}}",
+    "takeHere": "Traer aquí",
+    "takeHereAsk": "Traer aquí: {{values}}.\nDispositivo: {{device}}.\nSuperficie: {{surface}}.",
+    "surfaceUnstated": "sin indicar",
+    "notInDay": "Ya no está en este día de pruebas",
+    "notInTeam": "Ya no está en el equipo"
   },
   "coachDash": {
     "intro": "Una fila por atleta, ordenada por quién necesita atención. La lista debe marcar el trabajo, no el alfabeto.",

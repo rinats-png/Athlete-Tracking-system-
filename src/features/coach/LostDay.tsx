@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { Panel } from '@/components/ui/Panel'
-import { variantFieldsOf } from '@/domain/testVariants'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import type { StoredTestDay } from '@/lib/store/localStore'
 import type { DraftMeta } from './groupDraft'
+import { useDeviceText } from './useDeviceText'
 
 /** Der Testtag, auf dem man steht, ist weg: sagen, was offen ist, und den Weg wählen lassen. */
 export function LostDay({
@@ -32,10 +32,7 @@ export function LostDay({
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const device = [
-    ...(meta.method ? [`${t('protocol.method')}: ${t(`protocol.methods.${meta.method}`)}`] : []),
-    ...variantFieldsOf(slug).flatMap((f) => (meta.variant[f.key] == null ? [] : [`${t(`fields.${f.key}`)}: ${t(`variants.${f.key}.${meta.variant[f.key]}`)}`])),
-  ].join(' · ')
+  const device = useDeviceText()(slug, meta)
   const button = 'min-h-11 max-w-full whitespace-normal [overflow-wrap:anywhere]'
   return (
     <Panel className="p-[18px]" data-testid="testday-lost">

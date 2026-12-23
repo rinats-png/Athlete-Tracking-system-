@@ -555,7 +555,14 @@
     "lostDiscardAsk": "Abandonner les saisies en attente de cette journée de tests ?",
     "withoutDay": "Sans journée de tests",
     "openElsewhereMore_one": "Et {{count}} autre brouillon.",
-    "openElsewhereMore_other": "Et {{count}} autres brouillons."
+    "openElsewhereMore_other": "Et {{count}} autres brouillons.",
+    "deletedDay": "journée de tests supprimée",
+    "labelled": "{{label}} : {{value}}",
+    "takeHere": "Reprendre ici",
+    "takeHereAsk": "Reprendre ici : {{values}}.\nAppareil : {{device}}.\nRevêtement : {{surface}}.",
+    "surfaceUnstated": "non précisé",
+    "notInDay": "Ne fait plus partie de cette journée de tests",
+    "notInTeam": "Ne fait plus partie de l’équipe"
   },
   "coachDash": {
     "intro": "Une ligne par athlète, triée par qui demande de l'attention. C'est la liste qui doit organiser le travail, pas l'alphabet.",
