@@ -371,7 +371,7 @@
     "fatigue_index_percent": "La caída del rendimiento a lo largo del esfuerzo, en porcentaje. Describe la evolución dentro de este único test, no la fatigabilidad en general.",
     "ftp_watt": "La potencia sostenible durante un periodo largo, estimada a partir de un tramo de 20 minutos. Depende del potenciómetro usado.",
     "grip_asymmetry_percent": "La diferencia entre ambas manos, en porcentaje. Una diferencia entre lados es una observación, no un diagnóstico.",
-    "grip_relative": "Fuerza de prensión por kilogramo de peso corporal. Solo comparable con el mismo dispositivo y la misma posición del brazo.",
+    "grip_relative": "Fuerza de prensión de la mano derecha por kilogramo de peso corporal. Solo comparable con el mismo dispositivo y la misma posición del brazo.",
     "hr_drift_percent": "Cuánto sube la frecuencia cardíaca a ritmo constante. Calor, hidratación y forma del día desplazan el valor con independencia de la resistencia.",
     "one_rm_kg": "La carga que se puede mover una vez. Estimada a partir de varias repeticiones, es un valor calculado, no un peso levantado.",
     "relative_strength_bw": "Carga relativa al peso corporal. Sube también cuando solo baja el peso corporal — por eso está junto a la carga absoluta, no en su lugar.",
@@ -2789,7 +2789,8 @@
         "gapDiary_one": "De ellos, {{count}} con entrenamiento solo en el diario: su carga falta aquí. Cuenta cuando la sesión se importa como actividad.",
         "gapDiary_other": "De ellos, {{count}} con entrenamiento solo en el diario: su carga falta aquí. Cuenta cuando la sesión se importa como actividad.",
         "note": "Forma = fitness menos fatiga (Banister, 42 y 7 días). La carga es la duración por la fracción de frecuencia cardiaca al cuadrado. Regla de KYDON, no comprobada científicamente: KYDON ha elegido los límites de las palabras. «Fresco» solo significa menos carga que antes y no es una autorización.",
-        "estimated": "En {{n}} sesiones sin frecuencia cardiaca la carga es una estimación."
+        "estimated": "En {{n}} sesiones sin frecuencia cardiaca la carga es una estimación.",
+        "estimatedRest": "Sin tu pulso en reposo en el perfil, la carga de {{n}} sesiones con pulso es una estimación (supuesto: 50)."
       },
       "year": {
         "title": "Tu año",
@@ -2829,7 +2830,9 @@
           "safe": "Conservador"
         },
         "outlookText": "Tu objetivo {{target}} frente al rango {{low}} a {{high}}.",
-        "note": "Los tiempos son un rango, no una promesa. Suponen recorrido llano, buen día y entrenamiento adecuado; calor, terreno y forma del día los desplazan. En maratón, la estimación suele ser al menos 10 minutos demasiado rápida en corredores aficionados (Vickers & Vertosick 2016). Los dos extremos del margen salen de la misma carrera (distancia y fecha arriba): uno según VDOT, otro según Riegel."
+        "note": "Los tiempos son un rango, no una promesa. Suponen recorrido llano, buen día y entrenamiento adecuado; calor, terreno y forma del día los desplazan. En maratón, la estimación suele ser al menos 10 minutos demasiado rápida en corredores aficionados (Vickers & Vertosick 2016). Los dos extremos del margen salen de la misma carrera (distancia y fecha arriba): uno según VDOT, otro según Riegel.",
+        "timeTotal": "Calculado con el tiempo total {{total}}; el tiempo en movimiento fue {{moving}}.",
+        "timeMoving": "Esta carrera no tiene tiempo total: calculado con el tiempo en movimiento."
       },
       "pace": {
         "title": "Ritmo con la misma frecuencia cardiaca",
@@ -2862,7 +2865,9 @@
         "week": "Mayor semana",
         "elev": "Más desnivel",
         "early": "Inicio más temprano",
-        "month": "Mayor mes"
+        "month": "Mayor mes",
+        "movingOnly": "tiempo en movimiento",
+        "movingAlso": "en movimiento {{time}}"
       },
       "shoes": {
         "title": "Zapatillas",
@@ -6494,7 +6499,8 @@
         "wrongView": "vista incorrecta",
         "romOutlier": "el rango de movimiento difiere mucho de los demás",
         "tempoOutlier": "la duración difiere mucho de las demás",
-        "extra": "más de {{max}} repeticiones, no necesario"
+        "extra": "más de {{max}} repeticiones, no necesario",
+        "ambiguous": "no está claro qué intentos valen: repite la grabación"
       },
       "doneTitle": "Referencia registrada: {{name}}",
       "failed": "Muy pocas repeticiones aprovechables ({{ok}}, se necesitan al menos {{min}}). Repite la grabación o guarda solo la posición inicial.",
@@ -7023,7 +7029,8 @@
     "errorUnknown": "Tu variación habitual se conoce a partir de cinco mediciones. Hasta entonces aquí no dice ni mejor ni peor.",
     "deviceOnly": "Solo mediciones en este dispositivo: {{device}}. Otros dispositivos miden de otra forma y no se comparan.",
     "otherProtocol": "Fuera de la curva por haberse medido de otra forma (método, ejecución, protocolo o carga): {{count}}. Solo se comparan mediciones hechas en las mismas condiciones.",
-    "noBasis": "Aquí no se puede decir si es más que la variación."
+    "noBasis": "Aquí no se puede decir si es más que la variación.",
+    "rateRenamed": "La serie empieza de nuevo: para esta pantalla la app indica ahora {{now}} Hz en lugar de {{before}} Hz. Las mediciones anteriores se conservan, pero no se comparan con las nuevas."
   },
   "radar": {
     "title": "Perfil de rendimiento",
@@ -7420,7 +7427,7 @@
       "note": "La dispersión crece con el número de repeticiones. Reynolds et al. (2006): como máximo diez repeticiones para ecuaciones lineales. La entrada del test admite como máximo diez; en el registro, las series de más de diez repeticiones más RIR no cuentan como mejor valor. El límite de diez solo se ha mostrado en press de pecho y prensa de piernas; la aplicación lo aplica también a otros ejercicios."
     },
     "fight_endurance_score": {
-      "formula": "Media de dos valores parciales (0–100): el menor índice SJFT o SWFT y la menor caída en acciones repetidas",
+      "formula": "Media de dos valores parciales (0–100): el menor índice de la prueba medida más recientemente (SJFT o SWFT) y la menor caída en acciones repetidas",
       "note": "Debe sustituirse por una medida validada de la resistencia a la fatiga propia del combate. El índice SJFT por sí solo está respaldado; su combinación con la caída en las repeticiones no."
     },
     "fatigue_index_percent": {
@@ -7464,7 +7471,7 @@
     },
     "run_race_riegel": {
       "formula": "t2 = t1 · (d2 / d1)^k; k: hombres 1,07732, mujeres 1,08283, hombres a partir de 40 años 1,05352, sin indicar el sexo 1,06",
-      "note": "Exponente por grupo según la tabla de Riegel; las mujeres a partir de 40 años no tienen grupo propio (valor de las mujeres), sin indicar el sexo se usa la aproximación habitual 1,06. Ambos extremos salen de la misma carrera: la competición más reciente de los últimos 150 días y, si no, la mejor carrera. Los 150 días son una decisión de esta aplicación. Junto con el tiempo VDOT resulta un intervalo; no hay ninguna probabilidad en porcentaje. En maratón, en corredores populares a menudo al menos 10 minutos demasiado rápido (Vickers & Vertosick 2016).",
+      "note": "Exponente por grupo según la tabla de Riegel; las mujeres a partir de 40 años no tienen grupo propio (valor de las mujeres), sin indicar el sexo se usa la aproximación habitual 1,06. Ambos extremos salen de la misma carrera: la competición más reciente de los últimos 150 días y, si no, la mejor carrera. Los 150 días son una decisión de esta aplicación. Junto con el tiempo VDOT resulta un intervalo; no hay ninguna probabilidad en porcentaje. En maratón, en corredores populares a menudo al menos 10 minutos demasiado rápido (Vickers & Vertosick 2016). Se calcula con el tiempo total de la carrera; si falta, con el tiempo en movimiento.",
       "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tabla 1 (reproducida en Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
     },
     "run_form_banister": {
@@ -7662,7 +7669,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v en m/min); fracción = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / fracción",
-      "note": "VDOT actual: la mejor carrera de al menos 3 km de los últimos 150 días, con tiempo en movimiento. El trail queda excluido. El valor vale para el nivel de la carrera de la que procede. Decisiones de esta aplicación: desde 3 km, 150 días, también entrenamientos. Una carrera de entrenamiento tiende a dar un valor demasiado bajo; el tiempo en movimiento sin pausas, uno demasiado alto. KYDON considera errores de medición los valores por encima de 90 y no los cuenta (límite propio). Se muestra el VDOT de la última competición en 150 días; sin competición, el de la salida más fuerte.",
+      "note": "VDOT actual: la mejor carrera de al menos 3 km de los últimos 150 días, con el tiempo total; si falta, con el tiempo en movimiento. El trail queda excluido. El valor vale para el nivel de la carrera de la que procede. Decisiones de esta aplicación: desde 3 km, 150 días, también entrenamientos. Una carrera de entrenamiento o las pausas dentro del tiempo total tienden a dar un valor demasiado bajo; el tiempo en movimiento, uno demasiado alto. KYDON considera errores de medición los valores por encima de 90 y no los cuenta (límite propio). Se muestra el VDOT de la última competición en 150 días; sin competición, el de la salida más fuerte.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; ecuaciones reproducidas en: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },
@@ -7722,7 +7729,8 @@
     "pmax": "La Pmax sale de prolongar una recta. Si las alturas de salto con y sin carga adicional están muy próximas, se sobrestima mucho: elige cargas que reduzcan claramente la altura.",
     "ruffierOrder": "El pulso tras el esfuerzo está por debajo del pulso en reposo. Revisa los datos introducidos.",
     "dropHeight": "La altura de salto se calcula a partir del tiempo de vuelo; la altura introducida no cuenta.",
-    "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos."
+    "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos.",
+    "noTransitions": "Sin tiempo de transición: el total solo incluye carreras y estaciones."
   },
   "variants": {
     "lineRule": {
@@ -7784,6 +7792,28 @@
     "taaa_kicks_mean": "Patadas por intervalo, media",
     "taaa_kicks_max": "Patadas, mejor intervalo",
     "taaa_kicks_min": "Patadas, intervalo más flojo",
-    "taaa_fatigue_percent": "Índice de fatiga (%)"
+    "taaa_fatigue_percent": "Índice de fatiga (%)",
+    "peakForceWeakerN": "Fuerza del lado más débil"
+  },
+  "exclusion": {
+    "used_one": "A partir de {{count}} valor",
+    "used_other": "A partir de {{count}} valores",
+    "noValue": "{{count}} sin valor válido",
+    "incomparable": "{{count}} no comparable(s) (falta un dato o no es verificable)",
+    "outdated": "{{count}} según una instrucción anterior",
+    "method": "{{count}} medido(s) de otra forma",
+    "older": "{{count}} vez/veces cuenta una medición anterior; la más reciente no se incluye",
+    "unused": "Medido, no incluido",
+    "title": "No incluidos"
+  },
+  "quality": {
+    "partialReps": "No puede haber más de 2 repeticiones sueltas: la tercera completa la ronda. Sin comparación.",
+    "roundGap": "Falta un asalto en la secuencia. Añádelo; hasta entonces no se compara.",
+    "powerOrder": "Las potencias se contradicen: mínima ≤ media ≤ máxima. Sin comparación.",
+    "jumpMean": "Más de 1,2 m por salto de media: comprueba el número de saltos y la suma de alturas.",
+    "climbOverDistance": "Más desnivel que distancia no es posible. Comprueba ambos datos; sin comparación.",
+    "rsiNoHeight": "Falta el tiempo de vuelo o la altura del salto. Sin uno de ellos no hay índice de fuerza reactiva.",
+    "repsFirst30": "Hay más repeticiones en los primeros 30 s que en total. Comprueba ambas cifras.",
+    "fvPair": "La carga añadida y la altura del salto van juntas. Con solo una, este salto no cuenta."
   }
 }

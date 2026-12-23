@@ -22,7 +22,7 @@ import { journey } from '@/domain/journey'
 import { comparableDevice, comparableResults } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { DirectionNote } from '@/features/shared/DirectionNote'
-import { sameDevice } from '@/domain/reactionTime'
+import { rateRenamed, sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { formatDate, formatMeasurement } from '@/lib/format'
 import { formatChange, formatDifference, formatLimit } from '@/lib/resultView'
@@ -83,6 +83,7 @@ export function HistoryHome() {
   // Andere Geräte nennt schon der Gerätehinweis; hier zählt nur, was am selben Gerät anders gemessen ist.
   const onDevice = device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results
   const comparable = activeSlug ? comparableResults(data.results, activeSlug, device) : []
+  const rate = device ? rateRenamed(device, data.results.filter((r) => r.testSlug === activeSlug).map((r) => r.context?.equipment)) : null
 
   if (measured.length === 0) {
     // Ergebnisse ohne Wert sind trotzdem da: zeigen statt «Noch kein Verlauf».
@@ -220,6 +221,11 @@ export function HistoryHome() {
             {device && (
               <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="history-device">
                 {t('historyHome.deviceOnly', { device })}
+              </p>
+            )}
+            {rate && (
+              <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="history-rate">
+                {t('historyHome.rateRenamed', rate)}
               </p>
             )}
           </>

@@ -1521,7 +1521,7 @@ test.describe('Referenzen', () => {
       const e = c.comparison.entry
       const sport = e.cohort !== 'athlete' ? 0 : d[0] != null && e.disciplineIds?.includes(d[0]) ? 100 : d.slice(1).some((x) => e.disciplineIds?.includes(x)) ? 80 : 60
       const rated = !e.orientationOnly && (c.comparison.percentile != null || c.comparison.band != null)
-      return sport + { A: 30, B: 20, C: 10, D: 0 }[e.quality] + (rated ? 5 : e.method === 'median' || e.method === 'mean' ? 2 : 0)
+      return sport + { A: 30, B: 20, C: 10, D: 0 }[e.quality] + (rated ? 5 : e.method === 'median' || e.method === 'mean' || (c.comparison.shown?.percentiles.length ?? 0) > 1 ? 2 : 0)
     }
     let multi = 0
     let mitStufe = 0

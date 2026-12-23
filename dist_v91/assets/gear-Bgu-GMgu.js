@@ -1,0 +1,1 @@
+const a="kydon.gear.v1";function n(){try{const r=localStorage.getItem(a),t=r?JSON.parse(r):[];return Array.isArray(t)?t.filter(e=>typeof e=="string"&&/^eq_[a-z_]{1,40}$/.test(e)):[]}catch{return[]}}function o(r){try{localStorage.setItem(a,JSON.stringify(r))}catch{}}export{n as r,o as w};

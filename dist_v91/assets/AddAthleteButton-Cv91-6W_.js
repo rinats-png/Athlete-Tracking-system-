@@ -1,0 +1,1 @@
+import{u as n,e as o,f as d,k as t,R as r,$ as u}from"./index-CjaVWH8l.js";function l({className:a}){const{t:e}=n(),s=o(),{addAthlete:i}=d();return t.jsxs(r,{variant:"primary",size:"md",className:a,"data-testid":"coach-add-athlete",onClick:()=>{i(""),s("/profil")},children:[t.jsx(u,{size:16,"aria-hidden":!0}),e("coach.addAthlete")]})}export{l as A};

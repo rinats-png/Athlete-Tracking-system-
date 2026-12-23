@@ -1,0 +1,1 @@
+import{u as l,e as t,k as r,V as u}from"./index-CjaVWH8l.js";function i({active:s}){const{t:a}=l(),e=t();return r.jsx(u,{className:"mb-4",label:a("runs.tabs.label"),value:s,onChange:n=>e(n==="runs"?"/analyse/laeufe":"/analyse"),options:[{value:"profile",label:a("runs.tabs.profile")},{value:"runs",label:a("runs.tabs.runs")}]})}export{i as A};

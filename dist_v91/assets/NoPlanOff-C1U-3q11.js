@@ -1,0 +1,1 @@
+import{u as l,k as t,E as i,L as o}from"./index-CjaVWH8l.js";function f({title:e,stored:n}){const{t:a}=l();return t.jsx(i,{title:e,body:a(n?"planOff.noneRunning":"planOff.noPlan"),action:t.jsx(o,{to:n?"/plan/block":"/plan/eigen",className:"inline-flex min-h-11 items-center text-accent-text underline",children:a(n?"player.toBlock":"planOff.build")})})}export{f as N};

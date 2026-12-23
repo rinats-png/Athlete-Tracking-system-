@@ -61,7 +61,7 @@ import { OutdatedMark } from '@/features/shared/OutdatedMark'
  * Lücken, die Belegstärke jeder Aussage und die Herkunft der Referenzwerte.
  */
 /** Gründe, die erklären, warum eine Zeile keinen oder keinen vergleichbaren Wert hat. */
-const WHY_NO_VALUE = new Set(['quality.noScore', 'quality.storedUnderOldRule', 'quality.unverifiable', 'quality.brickTotal', 'quality.missingCondition'])
+const WHY_NO_VALUE = new Set(['quality.noScore', 'quality.storedUnderOldRule', 'quality.unverifiable', 'quality.brickTotal', 'quality.missingCondition', 'quality.rsiNoHeight'])
 
 export function ReportScreen() {
   const { id } = useParams()

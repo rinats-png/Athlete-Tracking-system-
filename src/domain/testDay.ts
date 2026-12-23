@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult, StoredTestDay } from '@/lib/store/localStore'
 
@@ -136,7 +137,7 @@ export interface StationProgress {
 type Skips = Pick<StoredTestDay, 'skipped'>
 
 const measuredOn = (results: StoredResult[], slug: string, day: string) =>
-  results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
+  results.some((r) => r.testSlug === slug && resultDay(r.performedAt) === day)
 
 export type StationState = 'measured' | 'skipped' | 'open'
 

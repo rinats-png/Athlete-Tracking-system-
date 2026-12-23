@@ -371,7 +371,7 @@
     "fatigue_index_percent": "De prestatiedaling over de inspanning, in procenten. Ze beschrijft het verloop binnen deze ene test, niet vermoeibaarheid in het algemeen.",
     "ftp_watt": "Het vermogen dat over langere tijd vol te houden is, geschat uit een segment van 20 minuten. Het hangt af van de gebruikte vermogensmeter.",
     "grip_asymmetry_percent": "Het verschil tussen beide handen, in procenten. Een zijverschil is een observatie, geen diagnose.",
-    "grip_relative": "Knijpkracht per kilogram lichaamsgewicht. Alleen vergelijkbaar met hetzelfde apparaat en dezelfde armpositie.",
+    "grip_relative": "Knijpkracht van de rechterhand per kilogram lichaamsgewicht. Alleen vergelijkbaar met hetzelfde apparaat en dezelfde armpositie.",
     "hr_drift_percent": "Hoeveel de hartslag stijgt bij constant tempo. Hitte, vochtbalans en dagvorm verschuiven de waarde los van het uithoudingsvermogen.",
     "one_rm_kg": "De belasting die één keer verplaatst kan worden. Geschat uit meerdere herhalingen is het een berekende waarde, geen getild gewicht.",
     "relative_strength_bw": "Belasting ten opzichte van het lichaamsgewicht. Ze stijgt ook als alleen het lichaamsgewicht daalt — daarom staat ze naast de absolute belasting, niet in de plaats ervan.",
@@ -2789,7 +2789,8 @@
         "gapDiary_one": "Daarvan {{count}} met training alleen in het dagboek: de belasting ontbreekt hier. Die telt zodra de training als activiteit is geïmporteerd.",
         "gapDiary_other": "Daarvan {{count}} met training alleen in het dagboek: de belasting ontbreekt hier. Die telt zodra de training als activiteit is geïmporteerd.",
         "note": "Vorm = fitheid min vermoeidheid (Banister, 42 en 7 dagen). Belasting is duur maal hartslagfractie in het kwadraat. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft de grenzen van de woorden zelf gekozen. “Fris” betekent alleen minder belasting dan ervoor en is geen vrijgave.",
-        "estimated": "Bij {{n}} sessies zonder hartslag is de belasting geschat."
+        "estimated": "Bij {{n}} sessies zonder hartslag is de belasting geschat.",
+        "estimatedRest": "Zonder je eigen rusthartslag in het profiel is de belasting van {{n}} trainingen met hartslag geschat (aangenomen: 50)."
       },
       "year": {
         "title": "Jouw jaar",
@@ -2829,7 +2830,9 @@
           "safe": "Behoudend"
         },
         "outlookText": "Je doel {{target}} ten opzichte van de marge {{low}} tot {{high}}.",
-        "note": "De tijden zijn een marge, geen belofte. Ze gaan uit van een vlak parcours, een goede dag en passende training; hitte, terrein en dagvorm verschuiven ze. Op de marathon is de schatting bij recreatieve lopers vaak minstens 10 minuten te snel (Vickers & Vertosick 2016). Beide uiteinden van de bandbreedte komen uit dezelfde loop (afstand en datum hierboven): het ene volgens VDOT, het andere volgens Riegel."
+        "note": "De tijden zijn een marge, geen belofte. Ze gaan uit van een vlak parcours, een goede dag en passende training; hitte, terrein en dagvorm verschuiven ze. Op de marathon is de schatting bij recreatieve lopers vaak minstens 10 minuten te snel (Vickers & Vertosick 2016). Beide uiteinden van de bandbreedte komen uit dezelfde loop (afstand en datum hierboven): het ene volgens VDOT, het andere volgens Riegel.",
+        "timeTotal": "Berekend met de totale tijd {{total}}; de bewegingstijd was {{moving}}.",
+        "timeMoving": "Deze loop heeft geen totale tijd: berekend met de bewegingstijd."
       },
       "pace": {
         "title": "Tempo bij gelijke hartslag",
@@ -2862,7 +2865,9 @@
         "week": "Grootste week",
         "elev": "Meeste hoogtemeters",
         "early": "Vroegste start",
-        "month": "Grootste maand"
+        "month": "Grootste maand",
+        "movingOnly": "bewegingstijd",
+        "movingAlso": "in beweging {{time}}"
       },
       "shoes": {
         "title": "Schoenen",
@@ -6494,7 +6499,8 @@
         "wrongView": "verkeerd aanzicht",
         "romOutlier": "bewegingsuitslag wijkt sterk af van de andere",
         "tempoOutlier": "duur wijkt sterk af van de andere",
-        "extra": "meer dan {{max}} herhalingen, niet nodig"
+        "extra": "meer dan {{max}} herhalingen, niet nodig",
+        "ambiguous": "niet duidelijk welke pogingen gelden – neem opnieuw op"
       },
       "doneTitle": "Referentie opgenomen: {{name}}",
       "failed": "Te weinig bruikbare herhalingen ({{ok}}, minstens {{min}} nodig). Herhaal de opname of sla alleen de beginhouding op.",
@@ -7023,7 +7029,8 @@
     "errorUnknown": "Je gebruikelijke variatie is vanaf vijf metingen bekend. Tot dan staat hier geen beter of slechter.",
     "deviceOnly": "Alleen metingen op dit apparaat: {{device}}. Andere apparaten meten anders en worden niet vergeleken.",
     "otherProtocol": "Niet in de curve omdat anders is gemeten (methode, uitvoering, protocol of last): {{count}}. Alleen metingen onder dezelfde omstandigheden worden vergeleken.",
-    "noBasis": "Of dit meer is dan variatie, is hier niet te zeggen."
+    "noBasis": "Of dit meer is dan variatie, is hier niet te zeggen.",
+    "rateRenamed": "De reeks begint opnieuw: voor dit scherm meldt de app nu {{now}} Hz in plaats van {{before}} Hz. Eerdere metingen blijven bewaard, maar worden niet met de nieuwe vergeleken."
   },
   "radar": {
     "title": "Prestatieprofiel",
@@ -7420,7 +7427,7 @@
       "note": "De spreiding neemt toe met het aantal herhalingen. Reynolds et al. (2006): hoogstens tien herhalingen voor lineaire vergelijkingen. De testinvoer staat hoogstens tien toe; in het trainingslog tellen sets van meer dan tien herhalingen plus RIR niet als beste waarde. De grens van tien is alleen voor borstpers en beenpers aangetoond; de app past haar ook op andere oefeningen toe."
     },
     "fight_endurance_score": {
-      "formula": "Gemiddelde van twee deelwaarden (0–100): laagste SJFT- of SWFT-index en kleinste terugval over herhaalde acties",
+      "formula": "Gemiddelde van twee deelwaarden (0–100): laagste index van de laatst gemeten test (SJFT of SWFT) en kleinste terugval over herhaalde acties",
       "note": "Te vervangen door een gevalideerde maat voor vermoeidheidsweerstand in de gevechtssport. De SJFT-index alleen is onderbouwd; de verrekening met de terugval over herhalingen niet."
     },
     "fatigue_index_percent": {
@@ -7464,7 +7471,7 @@
     },
     "run_race_riegel": {
       "formula": "t2 = t1 · (d2 / d1)^k; k: mannen 1,07732, vrouwen 1,08283, mannen vanaf 40 jaar 1,05352, zonder opgegeven geslacht 1,06",
-      "note": "Exponent per groep uit Riegels tabel; vrouwen vanaf 40 jaar hebben geen eigen groep (waarde van de vrouwen), zonder opgegeven geslacht de gebruikelijke benadering 1,06. Beide uiteinden komen uit dezelfde loop: de recentste wedstrijd van de laatste 150 dagen, anders de sterkste loop. De 150 dagen zijn door deze app vastgelegd. Samen met de VDOT-tijd levert dit een marge op; een kans in procenten is er niet. Op de marathon bij recreatieve lopers vaak minstens 10 minuten te snel (Vickers & Vertosick 2016).",
+      "note": "Exponent per groep uit Riegels tabel; vrouwen vanaf 40 jaar hebben geen eigen groep (waarde van de vrouwen), zonder opgegeven geslacht de gebruikelijke benadering 1,06. Beide uiteinden komen uit dezelfde loop: de recentste wedstrijd van de laatste 150 dagen, anders de sterkste loop. De 150 dagen zijn door deze app vastgelegd. Samen met de VDOT-tijd levert dit een marge op; een kans in procenten is er niet. Op de marathon bij recreatieve lopers vaak minstens 10 minuten te snel (Vickers & Vertosick 2016). Gerekend wordt met de totale tijd van de loop; ontbreekt die, met de bewegingstijd.",
       "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tabel 1 (weergegeven bij Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
     },
     "run_form_banister": {
@@ -7662,7 +7669,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v in m/min); aandeel = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / aandeel",
-      "note": "Actuele VDOT: beste loop vanaf 3 km in de laatste 150 dagen, met bewegingstijd. Trail is uitgesloten. De waarde geldt voor het niveau van de onderliggende loop. Keuzes van deze app: vanaf 3 km, 150 dagen, ook trainingslopen. Een trainingsloop geeft eerder een te lage waarde, bewegingstijd zonder pauzes eerder een te hoge. KYDON ziet waarden boven 90 als meetfout en telt ze niet mee (eigen grens). Getoond wordt de VDOT van de laatste wedstrijd van de afgelopen 150 dagen, zonder wedstrijd die van de sterkste loop.",
+      "note": "Actuele VDOT: beste loop vanaf 3 km in de laatste 150 dagen, met de totale tijd; ontbreekt die, met de bewegingstijd. Trail is uitgesloten. De waarde geldt voor het niveau van de onderliggende loop. Keuzes van deze app: vanaf 3 km, 150 dagen, ook trainingslopen. Een trainingsloop of pauzes in de totale tijd geven eerder een te lage waarde, de bewegingstijd eerder een te hoge. KYDON ziet waarden boven 90 als meetfout en telt ze niet mee (eigen grens). Getoond wordt de VDOT van de laatste wedstrijd van de afgelopen 150 dagen, zonder wedstrijd die van de sterkste loop.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; vergelijkingen weergegeven in: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },
@@ -7722,7 +7729,8 @@
     "pmax": "Pmax komt uit de verlenging van een rechte lijn. Liggen de spronghoogtes met en zonder extra last dicht bij elkaar, dan wordt ze sterk overschat: kies lasten die de hoogte duidelijk verlagen.",
     "ruffierOrder": "De hartslag na de belasting ligt onder de rusthartslag. Controleer je invoer.",
     "dropHeight": "De spronghoogte is berekend uit de vluchttijd; de ingevoerde hoogte telt niet.",
-    "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen."
+    "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen.",
+    "noTransitions": "Zonder wisseltijd: de totaaltijd bevat alleen loopstukken en stations."
   },
   "variants": {
     "lineRule": {
@@ -7784,6 +7792,28 @@
     "taaa_kicks_mean": "Trappen per interval, gemiddelde",
     "taaa_kicks_max": "Trappen, beste interval",
     "taaa_kicks_min": "Trappen, zwakste interval",
-    "taaa_fatigue_percent": "Vermoeidheidsindex (%)"
+    "taaa_fatigue_percent": "Vermoeidheidsindex (%)",
+    "peakForceWeakerN": "Kracht van de zwakste zijde"
+  },
+  "exclusion": {
+    "used_one": "Uit {{count}} waarde",
+    "used_other": "Uit {{count}} waarden",
+    "noValue": "{{count}} zonder geldige waarde",
+    "incomparable": "{{count}} niet vergelijkbaar (gegeven ontbreekt of is niet te controleren)",
+    "outdated": "{{count}} volgens een eerdere instructie",
+    "method": "{{count}} anders gemeten",
+    "older": "{{count}} keer telt een oudere meting; de nieuwste telt niet mee",
+    "unused": "Gemeten, telt niet mee",
+    "title": "Niet meegeteld"
+  },
+  "quality": {
+    "partialReps": "Meer dan 2 losse herhalingen kan niet: de derde maakt de ronde vol. Geen vergelijking.",
+    "roundGap": "Er ontbreekt een ronde in de reeks. Vul die aan; tot dan wordt er niet vergeleken.",
+    "powerOrder": "De vermogens spreken elkaar tegen: laagste ≤ gemiddelde ≤ piek. Geen vergelijking.",
+    "jumpMean": "Gemiddeld meer dan 1,2 m per sprong: controleer het aantal sprongen en de totale hoogte.",
+    "climbOverDistance": "Meer hoogtemeters dan afstand kan niet. Controleer beide waarden; geen vergelijking.",
+    "rsiNoHeight": "Vluchttijd of spronghoogte ontbreekt. Zonder een van beide is er geen reactieve-krachtindex.",
+    "repsFirst30": "Meer herhalingen in de eerste 30 s dan in totaal. Controleer beide getallen.",
+    "fvPair": "Extra gewicht en spronghoogte horen bij elkaar. Met maar één van beide telt deze sprong niet."
   }
 }

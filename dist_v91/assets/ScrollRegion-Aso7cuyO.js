@@ -1,0 +1,1 @@
+import{k as i,U as s}from"./index-CjaVWH8l.js";function t({label:o,className:e,children:r}){return i.jsx("div",{role:"group","aria-label":o,tabIndex:0,className:s("overflow-x-auto focus-visible:outline-offset-[-2px] print:overflow-visible",e),children:r})}export{t as S};

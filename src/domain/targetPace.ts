@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import { PACE_TESTS, type PaceRule } from '@/data/paceRules'
 import { runMeters } from '@/data/testVariants'
 import type { PlanMode } from './planMode'
@@ -130,7 +131,7 @@ export function timeTrialOf(result: { testSlug: string; performedAt: string; val
   const distanceM = def.distanceM != null ? runMeters(result.testSlug, result.values, def.distanceM) : result.values.distanceM
   const seconds = def.seconds ?? result.values.durationSeconds
   if (!(distanceM > 0) || !(seconds > 0)) return null
-  return { testSlug: result.testSlug, day: result.performedAt.slice(0, 10), distanceM, seconds }
+  return { testSlug: result.testSlug, day: resultDay(result.performedAt), distanceM, seconds }
 }
 
 /** Ist die Ableitung in diesem Bau sichtbar? Ungeprüft nur in der Vorschau. */

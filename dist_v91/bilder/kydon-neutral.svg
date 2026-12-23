@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <!-- R9: neutraler Ersatz für Bildflächen ohne passendes Motiv. Graphit,
+       weiches Studiolicht von rechts oben, eine leise Kydon-Welle. Keine
+       Partikel, kein Leuchten, kein Text. Bleibt in beiden Modi dunkel, weil
+       Fotokarten helle Schrift auf dunklem Grund tragen. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B3036"/>
+      <stop offset=".55" stop-color="#1E2226"/>
+      <stop offset="1" stop-color="#141719"/>
+    </linearGradient>
+    <radialGradient id="l" cx=".74" cy=".22" r=".62">
+      <stop offset="0" stop-color="#F2EFE8" stop-opacity=".16"/>
+      <stop offset=".45" stop-color="#F2EFE8" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#F2EFE8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9CDD2" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#C9CDD2" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#E6D8BE" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".035"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <rect width="1200" height="800" fill="url(#l)"/>
+  <path d="M0 610C230 540 420 660 640 560S1000 380 1200 410V800H0Z" fill="url(#f)"/>
+  <path d="M0 610C230 540 420 660 640 560S1000 380 1200 410" fill="none" stroke="url(#w)" stroke-width="2"/>
+  <path d="M0 660C250 600 450 700 670 615S1020 455 1200 480" fill="none" stroke="url(#w)" stroke-width="1" opacity=".55"/>
+</svg>

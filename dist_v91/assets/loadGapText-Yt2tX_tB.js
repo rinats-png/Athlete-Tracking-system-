@@ -1,0 +1,1 @@
+import{y as n}from"./index-CjaVWH8l.js";function s(t,e){return t.slice(0,5).map(r=>n(r,e)).join(", ")+(t.length>5?", …":"")}function o(t,e){return[...t].sort().reverse().map(r=>n(r,e)).join(", ")}function a(t,e){return{weeks:t.weeks,days:t.days,list:s(t.missing,e)}}export{a as g,o as r};

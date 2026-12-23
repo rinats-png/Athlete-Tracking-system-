@@ -1,0 +1,1 @@
+import{k as s,P as i,bn as o,U as t,gr as d}from"./index-CjaVWH8l.js";function f({image:a,float:r=!1,lift:n=!1,className:l,children:c,...e}){return a===d&&(a=null),s.jsxs(i,{float:r,lift:n,className:t(a&&"image-card",l),...e,children:[a&&s.jsx("img",{...o(a,160),alt:"",loading:"lazy",decoding:"async",className:"image-card__img"}),c]})}export{f as I};

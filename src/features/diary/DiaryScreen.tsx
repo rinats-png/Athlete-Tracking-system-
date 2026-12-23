@@ -304,7 +304,7 @@ export function DiaryScreen() {
                     {s.rpe != null && <span className="readout ml-2 text-ink-muted">{sessionLoad(s)} AU</span>}
                     {s.carbsG != null && (
                       <span className="readout ml-2 text-ink-muted" data-testid="session-carbs">
-                        {t('fueling.chip.carbs', { perHour: formatNumber(sessionFueling(s, day).carbsPerHour, locale, 0) })}
+                        {t('fueling.chip.carbs', { perHour: formatNumber(sessionFueling(s, day).perHourShown, locale, Number.isInteger(sessionFueling(s, day).perHourShown) ? 0 : 1) })}
                       </span>
                     )}
                     {shownNote(s.note) && <span className="block text-[12px] text-ink-secondary [overflow-wrap:anywhere]" data-testid="session-note">{shownNote(s.note)}</span>}
