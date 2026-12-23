@@ -45,22 +45,23 @@ Aus dem Skript. Ein Test kann mehrere Arten tragen, die Zeilen ergeben zusammen 
 |---|---|---|---|---|
 | Norm | 0 | 15 | 141 | 5 |
 | Empirisch | 3 | 10 | 143 | 5 |
-| Orientierung | 21 | 37 | 98 | 5 |
+| Orientierung | 15 | 32 | 109 | 5 |
 | Entwicklung | 88 | 72 | 0 | 1 |
 | Ziel | 88 | 72 | 0 | 1 |
 
-Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 137 Tests gibt es Entwicklung und Ziel, aber keinen Fremdvergleich.
+Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 143 Tests gibt es Entwicklung und Ziel, aber keinen Fremdvergleich.
 
 - Kniebeuge und Kreuzheben zählen nur noch als empirisch: Kleine Wettkampfgruppen (unter 120 Personen) galten vorher als Orientierung (Mangel BW-2 der Abnahme).
 - **ja** heisst: für mindestens eine passende Person heute möglich, mit einer passenden Messung nachgerechnet.
 - **bedingt** bei Norm, Empirisch und Orientierung: Quelle vorhanden, noch nicht eingebaut oder mit offener Bedingung. Bei Entwicklung und Ziel: möglich, wenn Gerät, Vorgabe oder Aufbau gleich bleiben.
-- Die ursprünglich 47 bedingten Orientierungen sind einzeln gegen den Bestand geprüft (Register, `BEDARF-98.md`, Verzeichnis der Datensätze; Originalarbeiten nicht neu gelesen).
-  Dreizehn sind jetzt «nein», weil es keine passenden Werte oder zu wenige Personen gibt oder dagegen entschieden ist: `cooper_12min`, `threshold_run_30min`, `ksat_karate`, `taikt_kick_test`,
-  `marathon_finish_time`, `hr_recovery_60s`, `fencing_endurance_test`, `jjapt`, `special_wrestling_fitness_test`, `single_leg_hop`, `fv_profile_jump`, `repeated_sprint_ability`, `illinois_agility`. Bei den übrigen 34 nennt die Übersicht, was fehlt: Festlegung in der App 12, Auskunft 8, Rechte 7, Volltext 6, Rohdaten 1.
-  Zwölf hat die Sitzung Referenzen mit ihren Akten abgeglichen. 18 hat eine weitere Sitzung an den Originalarbeiten gegengelesen (`docs/forschung/orientierung/gegenpruefung.md` auf `cloud/b-recherche`, Stand f66d827a),
-  drei davon doppelt. 20 hat nur der Erbauer geprüft. Alles KI-Lesung, keine fachliche Freigabe. Nach der Gegenlesung kann nur `deadlift_3rm_aft` (Frauen 18 bis 29) ohne weitere Entscheidung eingebaut werden.
-- Drei weitere gelten bis zur Antwort des Betreibers als bedingt statt «ja», weil der Ablauf der Quelle abweicht: `plank_hold` (Quelle zählt jeden Formfehler), `strength_10rm` (Suchweg in der App nicht festgelegt), `multiple_jump_test` (bester von drei Durchgängen gegen einen).
-  Die Sitzung Referenzen blendet diese Vergleiche aus; auf diesem Zweig stehen die Einträge noch im Bestand. `t_test_agility` bleibt «ja», die App erfasst aber nicht, ob die Kegel berührt wurden.
+- Die ursprünglich 47 bedingten Orientierungen sind einzeln geprüft: **24 sind «nein»**, 23 bleiben bedingt. Neun gestrichene hat der Erbauer am Bestand bestimmt und die Sitzung Referenzen mit ihren Akten abgeglichen.
+  39 hat eine weitere Sitzung an den Originalarbeiten gegengelesen (`docs/forschung/orientierung/gegenpruefung.md` auf `cloud/b-recherche`, Stand a64bbf53). Die übrigen acht (sieben gestrichene und `bosco_jump_60s`) sind nur mit den Akten abgeglichen.
+- Neun Tests, die die App heute mit Vergleich zeigt, gelten als bedingt statt «ja», weil die Gegenlesung sie dem Betreiber vorlegt. Regel: «ja» nur, wenn keine Entscheidung zum Ablauf offen ist.
+  `plank_hold`, `strength_10rm`, `multiple_jump_test`: Anleitung angleichen, laut Koordination bis dahin ausgeblendet. `farmers_carry`: Die Gegenlesung empfiehlt Ausblenden.
+  `pull_up_max_reps`, `vertical_jump_reach`, `judogi_chin_up_reps`, `shuttle_5x5m`, `seated_med_ball_throw`: Sie empfiehlt einen sichtbaren Hinweis; bei einem Ja werden sie wieder «ja».
+  Die Einträge stehen noch im Bestand; bis zum Ausblenden zeigt die App dort weiter einen Vergleich.
+- Von den 15 «ja» sind 14 gegengelesen. `inverted_row_max_reps` war nicht prüfbar (nur Kurzfassung zugänglich). `t_test_agility`: Die App erfasst nicht, ob die Kegel berührt wurden.
+- Ohne weitere Entscheidung einbauen lässt sich nur `deadlift_3rm_aft` (Frauen 18 bis 29). Alles ist KI-Lesung, keine fachliche Freigabe.
 
 ## Warum zurzeit keine Gruppe eine Einstufung ergibt
 
@@ -95,7 +96,6 @@ der Originale zurückgezogen. Strittig bleibt nur Pratt (zwei statt drei Versuch
 
 | Punkt | Wartet auf |
 |---|---|
-| 20 bedingte Orientierungen sind nur vom Erbauer geprüft | Sitzung Referenzen oder fachliche Prüfung |
 | Sollen die 54 Studiengruppen das Viertel in Worten nennen? | Betreiber |
 | Rang zwischen den Marken ab 200 Personen: «P62» oder nur «zwischen P50 und P75»? Die Schnittstelle zeigt bis dahin nur den Bereich, die vorhandene Vergleichszeile (`BenchmarkRow.tsx`) bei Orientierungen noch den Rang | Betreiber; danach stellt Bereich A `RANK_RULE` ein und schliesst `BenchmarkRow.tsx` an |
 | Tomkinson als Norm: simulierte Daten zulässig? Zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
