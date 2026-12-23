@@ -1,4 +1,32 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "Det finns ingen granskad norm för det här testet.",
+      "no_dataset": "Det finns ingen lämplig datamängd för det här testet.",
+      "first": "Det här är din första jämförbara mätning. Utvecklingen syns från och med nästa.",
+      "no_goal": "Du har inte satt något mål för det här testet.",
+      "undefined_measure": "Testet anger inte vad värdet räknar. Två resultat kan därför inte jämföras säkert."
+    },
+    "limit": {
+      "protocol_differs": "Källans protokoll eller grupp skiljer sig från din mätning.",
+      "small_sample": "Liten grupp med bara 30 till 49 personer. Gruppens mitt är bara en orientering, utan avstånd och utan rang.",
+      "center_only": "För den här gruppen är bara avståndet till mitten belagt, ingen rang.",
+      "coarse_rank": "Vid den här gruppstorleken är bara fjärdedelen belagd, ingen exakt rang.",
+      "outside_range": "Ditt värde ligger utanför de belagda värdena. Ingen exakt rang är belagd.",
+      "competition_field": "Jämförelsen gäller bara personer som har deltagit i tävlingar.",
+      "low_source_quality": "Källan är bara begränsat tillförlitlig för en jämförelse.",
+      "machine_read": "Värdena har lästs maskinellt ur källan och har ännu inte kontrollerats av en människa."
+    },
+    "deviation": {
+      "pull_up_max_reps": "Annat utförande: i källan gjordes chinsen på en balk, inte på en stång.",
+      "vertical_jump_reach": "Utförandet är inte helt känt: källan anger inte antal försök, hur resultatet räknades eller armsving.",
+      "judogi_chin_up_reps": "Annat utförande: källan räknar vid största böjning i armbågen, appen först när hakan är över grepphöjden.",
+      "shuttle_5x5m": "Utförandet är inte helt känt: källan anger varken tidtagning eller start.",
+      "seated_med_ball_throw": "Annat utförande: källan använder det bästa av två försök, appen det bästa av tre. Den anger varken benposition eller mätpunkt."
+    },
+    "rank": "Rang ungefär {{rank}} av 100, möjligt är {{from}} till {{to}}",
+    "rankNote": "Intervallet tar bara hänsyn till antalet personer i gruppen, inte till variationen i din mätning."
+  },
   "observation": {
     "title": "Observationer",
     "intro": "Siffror som inte är prestation: återhämtning, miljö, sensorer, kropp, screening. De registreras och visas över tid — men bedöms aldrig och räknas aldrig in i prestationsprofilen.",
@@ -853,7 +881,7 @@
     },
     "nextDate": "Nästa tillfälle",
     "nextFixed": "Satt av dig. Det ersätter appens förslag överallt där nästa tillfälle visas.",
-    "nextSuggested": "Appens förslag utifrån det vanliga intervallet. Så snart du väljer ett datum gäller ditt val.",
+    "nextSuggested": "Appens förslag enligt KYDON:s standardvärde. Så snart du väljer ett datum gäller ditt val.",
     "suggested": "Föreslaget",
     "fromDocument": "från källistan",
     "addedForDiscipline": "tillagt",
@@ -1095,13 +1123,13 @@
     "overdueEmpty": "Inget är aktuellt.",
     "overdueLine": "{{test}} har inte testats på {{weeks}} veckor.",
     "intervals": "Omtestintervall",
-    "intervalsHint": "Intervall i dagar per test. Utan värde gäller standarden på {{days}} dagar.",
+    "intervalsHint": "Intervall i dagar per test. Utan uppgift gäller KYDON:s standardvärde på {{days}} dagar.",
     "interval": "Intervall",
     "suggest": "Förslag ur din historik: {{days}} dagar",
     "apply": "Använd",
     "noSuggestion": "Ett förslag visas från tre mätningar.",
     "dueOn": "aktuellt {{date}}",
-    "default": "Standard",
+    "default": "KYDON:s standardvärde",
     "calendar": "Ladda ner kalenderfil",
     "calendarHint": "En heldagshändelse per förfallen ommätning, med påminnelse tre dagar innan. Fungerar i alla kalendrar och offline — det är den pålitliga vägen.",
     "calendarEmpty": "Inget omtest är aktuellt ännu. Så snart ett test ska upprepas finns filen klar här.",
@@ -1733,6 +1761,7 @@
       "quality_flags_recent": "{{count}} av {{total}} mätningar de senaste 60 dagarna har en reservation.",
       "pr_beyond_noise": "Det nya personbästat ligger utanför din mätspridning.",
       "pr_within_noise": "Det nya personbästat ligger fortfarande inom din mätspridning.",
+      "pr_noise_unknown": "Om det nya personbästat ligger utanför mätspridningen vet man ännu inte.",
       "two_declines_beyond_noise": "De två senaste mätningarna ligger längre under din tidigare nivå än din mätspridning förklarar.",
       "week_above_own_level_atLeast": "Den här veckan ligger minst {{pct}} % över din vanliga vecka.",
       "week_above_own_level": "Den här veckan ligger {{pct}} % över din vanliga vecka.",
@@ -6605,12 +6634,24 @@
     "action": "Även vilotider och ansträngningsmål kan saknas. Orsaken var ett tidigare fel vid sparandet. Inget har raderats. Skapa planen på nytt från biblioteket."
   },
   "development": {
+    "literatureMissing": "Det finns ett publicerat mätfel för det här testet. Det gäller ännu inte här eftersom följande uppgifter saknas: {{list}}. När det finns tillräckligt många egna mätningar räknas din egen variation.",
+    "literatureGap": {
+      "method": "mätmetod",
+      "variant": "utförande",
+      "attempts": "antal giltiga försök, det bästa räknas",
+      "equipment": "utrustning",
+      "age": "ålder",
+      "sex": "kön",
+      "level": "prestationsnivå",
+      "discipline": "idrott"
+    },
     "title": "Din utveckling",
     "count_one": "{{count}} jämförbar mätning.",
     "count_other": "{{count}} jämförbara mätningar.",
     "otherProtocol": "Inte medräknade eftersom de mättes på annat sätt: {{count}}.",
     "first": "Det här är ditt startvärde: {{value}} den {{date}}. Med det jämför du allt du mäter senare under samma förhållanden.",
-    "retest": "Förslag: mät igen efter ungefär {{days}} dagar. Samma metod, samma utrustning, ungefär samma tid på dagen.",
+    "retest": "Mät igen senare: samma metod, samma utrustning, ungefär samma tid på dagen.",
+    "retestOwn": "Ditt intervall: {{days}} dagar. Mät sedan igen: samma metod, samma utrustning, ungefär samma tid på dagen.",
     "compareWith": "Jämför med",
     "option": {
       "previous": "Senaste mätningen",
@@ -6862,7 +6903,7 @@
     "overdue": "försenat",
     "nextBasis": {
       "last_assessment": "{{days}} dagar efter ditt senaste slutförda testtillfälle. Intervallet är ett standardvärde i appen, inte en föreskrift från litteraturen.",
-      "last_result": "{{days}} dagar efter din senaste mätning — det finns inget slutfört testtillfälle ännu.",
+      "last_result": "{{days}} dagar efter din senaste mätning — det finns inget slutfört testtillfälle ännu. Intervallet är KYDON:s standardvärde.",
       "none": "Ingen grund för ett förslag ännu.",
       "planned": "Satt av dig."
     },
@@ -6881,7 +6922,6 @@
   "dashboard": {
     "greeting": "Prestationsprofil",
     "lastAssessment": "Senaste testtillfälle",
-    "nextDue": "Nästa testtillfälle",
     "testsLogged": "Registrerade tester",
     "strongest": "Starkaste axel",
     "weakest": "Största gap",
@@ -6898,7 +6938,6 @@
     "demoNotice": "Demodata — ingen session ansluten ännu.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tester",
-    "retestHint": "Rekommenderat intervall: 4 månader",
     "keyData": "Nyckeldata",
     "strongestIs": "Starkaste axel: {{dimension}}",
     "anonymousAthlete": "Atlet",
@@ -7030,7 +7069,7 @@
     "startHint": "Skapar ett tillfälle med dessa tester. Varje test startas för sig; framstegen behålls.",
     "duration": "Uppskattad tid: {{minutes}} min",
     "notFound": "Det här batteriet finns inte.",
-    "doneWithin": "Ett resultat från de senaste {{days}} dagarna räknas som mätt.",
+    "doneWithin": "Ett resultat från de senaste {{days}} dagarna räknas som mätt (KYDON:s standardvärde).",
     "summary": "Efter slutförande skapar appen en sammanfattande utvärdering."
   },
   "calendar": {
@@ -7386,6 +7425,46 @@
     "critical_speed_m_s": {
       "formula": "Lutningen på linjen sträcka = CS · tid + D′ över minst två maximala löppass på vardera 2–15 min, det senaste per distans, högst 90 dagar före det senaste löppasset; i 3-minuterstestet: medelfarten de sista 30 s",
       "note": "Giltighet: skattningsfel mot löpbandet 0,14 m/s (Galbraith 2014), inte ett mätfel mellan testdagar. CS ligger i snitt omkring 8 % över MLSS (Nixon et al. 2021) och är inte detsamma. Löppass under 2 min eller över 15 min räknas inte, och inte heller lopp som bedöms som inte maximala. Från två löppass är det en uppskattning; skattningsfelet är inte beräknat. Ligger resultatet under 70 % av farten i det längsta löppasset finns inget värde (gräns satt av KYDON, preliminär). D′ är skärningspunkten för samma linje. Upprepbarhet enligt Galbraith: CV 0,4 % (10 löpare)."
+    }
+  },
+  "outlook": {
+    "title": "Så går du vidare",
+    "retest": {
+      "title": "När du ska testa igen",
+      "from": "Från {{date}}.",
+      "due": "Dags sedan {{date}}.",
+      "own": "{{days}} dagar efter din senaste mätning, ditt eget intervall.",
+      "none": "Inget intervall är belagt för det här testet. Bestäm själv när du ska mäta igen.",
+      "change": "Ställ in intervall"
+    },
+    "training": {
+      "title": "Träna på egen hand",
+      "hint": "Ingen träningsrekommendation: KYDON härleder varken övningar eller belastning ur ett testresultat. Här hittar du innehåll om det testet mäter; du väljer och ställer in själv.",
+      "search": "Visa {{focus}}"
+    },
+    "reliability": {
+      "title": "Hur säkert är det",
+      "own": "Om något har förändrats bedöms mot din egen variation från {{count}} tidigare mätningar.",
+      "published": "Om något har förändrats bedöms mot ett publicerat mätfel, inte mot din egen variation.",
+      "missing": "Ett enstaka värde är en ögonblicksbild. Jämförbara mätningar som saknas för att bedöma en förändring: {{count}}.",
+      "none": "Det finns ännu ingen grund för att bedöma en förändring."
+    },
+    "goal": {
+      "time": "Måltid",
+      "remaining": "{{amount}} kvar",
+      "one": "Ditt utgångsvärde. Framsteg mot målet syns vid nästa mätning.",
+      "close": "Avståndet till målet är mindre än din variation: ett omtest kan ge ett annat utfall.",
+      "variant": "Du har utfört det här testet på olika sätt, till exempel med annan belastning, sträcka eller mätmetod. Målet gäller testet som helhet, så KYDON markerar det inte som uppnått.",
+      "almost": "nätt och jämnt inte uppnått",
+      "other_one": "{{count}} mätning av det här testet som registrerats annorlunda räknas inte här.",
+      "other_other": "{{count}} mätningar av det här testet som registrerats annorlunda räknas inte här.",
+      "metAtStart": "Redan din första mätning uppfyllde målet.",
+      "since": {
+        "better": "Förbättringen sedan din första mätning är större än din variation.",
+        "worse": "Sedan din första mätning har värdet försämrats mer än din variation.",
+        "within_noise": "Förändringen sedan din första mätning ligger ännu inom variationen.",
+        "unknown_error": "Det går ännu inte att säga om förändringen sedan din första mätning är mer än variation."
+      }
     }
   },
   "competition": {

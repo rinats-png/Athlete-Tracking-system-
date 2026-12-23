@@ -22,6 +22,26 @@ const fail = (msg) => {
   errors++
   console.log('✘', msg)
 }
+/** Schlüssel, die im selben Objekt mehrfach stehen. `JSON.parse` behält still den letzten. */
+const duplicates = (text) => {
+  const found = []
+  const open = []
+  for (const [token, , colon] of text.matchAll(/"((?:[^"\\]|\\.)*)"(\s*:)?|[{}]/g)) {
+    if (token === '{') open.push(new Set())
+    else if (token === '}') open.pop()
+    else if (colon) {
+      const key = JSON.parse(token.slice(0, token.length - colon.length))
+      if (open.at(-1).has(key)) found.push(key)
+      open.at(-1).add(key)
+    }
+  }
+  return found
+}
+const checkDuplicates = (file) => {
+  if (existsSync(file)) for (const key of duplicates(readFileSync(file, 'utf-8'))) fail(`${file}: Schlüssel doppelt im selben Objekt: ${key}`)
+}
+for (const l of new Set(['de', lang])) for (const part of ['', '.extra']) checkDuplicates(`src/i18n/${l}${part}.json`)
+checkDuplicates(`src/i18n/content/${lang}.json`)
 
 for (const part of ['', '.extra']) {
   const ref = flatten(read(`src/i18n/de${part}.json`))

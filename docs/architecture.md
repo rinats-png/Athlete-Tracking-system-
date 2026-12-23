@@ -324,6 +324,9 @@ ein zweiter gebaut.
 | Referenzwerte und Quellen | `src/data/referenceModel.ts`, `references*.ts` |
 | Einordnung, Profil, Score | `src/lib/scoring.ts`, `src/domain/performanceScore.ts` |
 | Veränderung gegen Messfehler | `src/domain/change.ts`; Literaturwerte je Verfahren und Gruppe `src/data/measurementError.ts` |
+| Welche der fünf Auswertungen ein Ergebnis trägt (Norm, empirisch, Orientierung, Entwicklung, Ziel) | `src/domain/evaluation.ts` → `evaluateResult()`; Regeln in [BEWERTUNGSARCHITEKTUR.md](BEWERTUNGSARCHITEKTUR.md) |
+| Wie genau ein Platz in einer Gruppe dasteht (nur Marken oder gerechneter Rang mit Bereich) | `src/domain/rankDisplay.ts` → `shownRank()`; `BenchmarkRow.tsx` folgt nach der Entscheidung des Betreibers |
+| Hinweiszeile, wenn der Ablauf einer Quelle von der App abweicht | `src/domain/protocolDeviation.ts` → `protocolDeviationKey()`; Anzeige `DeviationNote` in `BenchmarkRow.tsx` |
 | Persönliche Entwicklung: Stufen, Aussagen, Vergleiche | `src/domain/performanceAssessment.ts` |
 | Abgeleitete Kennzahlen | `src/lib/metrics/*` |
 | Texte der Oberfläche | `src/i18n/<lang>.json` / `.extra.json` |

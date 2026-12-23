@@ -1,3 +1,4 @@
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -23,7 +24,7 @@ export function DevelopmentScreen() {
   const locale = useLocale()
   const { data, trainingBlocks } = useAppData()
   const today = localDay()
-  const dev = useMemo(() => developmentOf(trainingBlocks, data.results, today), [trainingBlocks, data.results, today])
+  const dev = useMemo(() => developmentOf(trainingBlocks, data.results, today, ratingContextOf(data.profile)), [trainingBlocks, data.results, today, data.profile])
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   if (trainingBlocks.length === 0) return <EmptyState title={t('dev.title')} body={t('dev.none')} action={<Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-accent-text underline">{t('planHub.empty.cta')}</Link>} />

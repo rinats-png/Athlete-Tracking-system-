@@ -97,7 +97,7 @@ function MeasureCard({ titleAs }: { titleAs?: 'h2' | 'p' }) {
   } else if (focus.kind === 'retest') {
     to = `/tests/${focus.due.slug}`
     title = testName(focus.due.slug)
-    sub = t('athleteToday.measure.retest.sub', { date: formatDate(focus.due.lastPerformedAt, locale), days: focus.due.intervalDays })
+    sub = t(data.profile.reminderIntervalDays[focus.due.slug] == null ? 'athleteToday.measure.retest.subDefault' : 'athleteToday.measure.retest.sub', { date: formatDate(focus.due.lastPerformedAt, locale), days: focus.due.intervalDays })
     go = t('athleteToday.measure.retest.go')
     slug = focus.due.slug
   } else if (focus.kind === 'state') {
@@ -288,7 +288,7 @@ function TodayWithData() {
             title={today.gap ? axisLabel(today.gap.axisId, t, locale) : t('athleteToday.gap.title')}
             sub={today.gap ? `${t('athleteToday.gap.title')} · ${t('look.today.percentile', { score: Math.round(today.gap.score ?? 0) })}` : t('athleteToday.gap.title')}
           >
-            <p className="max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">{today.gap ? t('athleteToday.gap.body', { score: Math.round(today.gap.score ?? 0) }) : t('athleteToday.gap.none')}</p>
+            <p className="max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">{today.gap ? t('athleteToday.gap.body', { score: Math.round(today.gap.score ?? 0) }) : t(today.anyRated ? 'athleteToday.gap.none' : today.unrated > 0 ? 'overview.unrated' : 'athleteToday.gap.unknown', { count: today.unrated })}</p>
             <Link to="/performance" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.gap.open')}</Link>
           </Disclosure>
         </RowGroup>
