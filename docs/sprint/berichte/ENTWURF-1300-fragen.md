@@ -12,3 +12,14 @@
 10. `kydon.app` einrichten?
 11. Paket «KYDON-Formelvergleich-V2.zip» fehlt.
 12. Zwei Verlagsarbeiten von Hand lesen (Recherche, 10.1016/j.jsams.2026.03.021 und Schwimm-Stufentest).
+13. Methoden 17 und 20 mit Hinweis freigeben, 63 bis zur Fachprüfung zurückhalten? Bis zur Antwort alle drei in der Auslieferung nicht wählbar.
+14. Entfällt als Frage: «Lockeres Tempo» geht hinter den Empfehlungsschalter (keine Quelle für die Anteile), der Satz zu acht Wochen bei der Anforderungslücke entfällt, das Wochenziel heisst «Schnitt der letzten vier Wochen». Als umgesetzt melden, sobald gepusht.
+15. Aufbewahrung der Löschvermerke: 30 Tage nur für Gesundheitszeilen gelöschter Personen, erst nach einer Ergänzung überall (`docs/sprint/AUFBEWAHRUNG-90-TAGE.md`, `cloud/s-supabase`); Rechtsprüfung nötig.
+16. Im Produktionsprojekt fehlen nach Aktenlage sieben Migrationen, nicht drei: mit der lesenden Abfrage nachsehen.
+17. `taaa_test` (heute ohne sinnvolle Auswertung): auf Tritte je Intervall umstellen?
+18. Lizenz Taylor 2012 widersprüchlich angegeben: Auskunft beim Verlag, nur nach Freigabe.
+19. Lizenzzeile der Handballstudie 10.1016/j.jsams.2024.11.008 auf der Verlagsseite ansehen: Ist sie frei, sind Werte für Squat Jump und Counter Movement Jump möglich.
+20. Alte Ergebnisse mit unmöglichem Lauftempo oder «0 %» bei 0/0: beim Anzeigen neu ableiten, sonst «nicht berechenbar»; Gespeichertes bleibt unverändert. Empfehlung und vorläufiger Stand.
+21. Alte Gruppenergebnisse ohne Last oder Strecke (18 Tests): sichtbar, aber ohne Vergleich, bis die Angabe nachgetragen ist. Empfehlung und vorläufiger Stand.
+22. Beobachtungswerte (FMS, später Y-Balance): veröffentlichten Median zur Orientierung zeigen, ohne Note, Rang, Farbe? Ändert die heutige Zusage, dass diese Werte nie bewertet werden. Nicht durch den Auftrag vom 23.12. gedeckt (dort nur die 161 Tests).
+23. Tragetest, Schlitten, Treppe, Marsch: Strecke zur Pflichtangabe machen? Empfehlung: ja für neue Messungen, letzter Wert vorbelegt; alte ohne Strecke nur untereinander vergleichen.
