@@ -35,8 +35,18 @@ export type Foreign = null | 'store' | 'window'
  * Das Fenster, das noch das frühere Konto zeigt (`window`), wird stattdessen ganz
  * verdeckt (`features/shared/WindowCover.tsx`): dort steht vielleicht gerade eine
  * Eingabe offen, die mit dem Bereich verschwände.
+ *
+ * Zwei Dinge gehen hier zusätzlich, die der Abgleich als Trainingsdaten führt:
+ * die Einschränkungen in eigenen Worten («Kreuzband links») und der Puls samt den
+ * Zonen, die aus ihm entstehen. Wer nicht gemeint ist, soll beides nicht lesen.
  */
-export const withoutPrivate = (data: StoredData): StoredData => ({ ...data, athletes: data.athletes.map((a) => stripHealth(athleteWithoutSensitive(a))) })
+export const withoutPrivate = (data: StoredData): StoredData => ({
+  ...data,
+  athletes: data.athletes.map((athlete) => {
+    const a = stripHealth(athleteWithoutSensitive(athlete))
+    return { ...a, profile: { ...a.profile, constraints: '', maxHr: null }, activities: a.activities.map((x) => ({ ...x, avgHr: null, maxHr: null })) }
+  }),
+})
 
 /** Was aus der letzten abgewiesenen Eingabe wurde: gesichert, nicht gesichert, oder es gab nichts zu sichern. */
 export type Refused = null | 'kept' | 'lost' | 'blocked'
