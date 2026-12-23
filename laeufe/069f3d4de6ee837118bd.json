@@ -1,0 +1,14 @@
+{
+ "schluessel": "069f3d4de6ee837118bd",
+ "commit": "9846bc26",
+ "baum": "b014a29c8b8f808a",
+ "projekt": "phone",
+ "tests": "/abnahme-anleitungen.spec.ts /abnahme-schutzregeln.spec.ts /additionReasons.spec.ts /anleitungen.spec.ts /entwicklung-pruefung.spec.ts /leistungsbewertung.spec.ts /mathematik-a.spec.ts /messen-anleitung.spec.ts /messen-befunde.spec.ts /messen-dritte.spec.ts /messen-nachpruefung.spec.ts /messen-vierte.spec.ts /messfehler-verfahren.spec.ts /observations.spec.ts /protocol-v1.spec.ts /reactionTime.spec.ts /referenzeinbau.spec.ts /schutz-erholung.spec.ts /schutz-grenzen.spec.ts /schutz-maximaltest.spec.ts /schutz-warnung.spec.ts /streichungen-studien.spec.ts /testAufwand.spec.ts /testLibrary.spec.ts /testvorbereitung.spec.ts /umbau-alter.spec.ts /umbau-maengel.spec.ts /umbau-w3-vorbereitung.spec.ts /urteil-einheitlich.spec.ts",
+ "umwelt": [
+  "VITE_TRAINING_PLAN"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:23Z"
+}
