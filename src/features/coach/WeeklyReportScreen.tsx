@@ -83,7 +83,7 @@ export function WeeklyReportScreen() {
         return null
     }
   }
-  const lines = report.facts.map(line).filter((x): x is string => !!x)
+  const lines = [...report.facts.map(line).filter((x): x is string => !!x), ...(report.days ? [t('weeklyReport.days', { ...report.days })] : [])]
   const text = [`${t('weeklyReport.heading', { name: who })} (${d(report.from)} – ${d(report.to)})`, ...lines, ...(note.trim() ? [note.trim()] : []), t('weeklyReport.note')].join('\n')
   const shown = `${athlete.id}|${recipient}|${text}`
   const checked = checkedFor === shown

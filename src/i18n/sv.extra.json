@@ -1956,7 +1956,7 @@
     "disclaimer": "Alla poster är självskattningar en viss dag, inte mätningar. Readiness är det oviktade medelvärdet av de besvarade frågorna — en viktning gick inte att motivera. KYDON härleder varken träningsklartecken eller hälsobedömning ur detta."
   },
   "load": {
-    "gaps": "Uppgifter saknas i {{weeks}} av de senaste 4 veckorna (saknade dagar: {{days}}; senast {{list}}). En vilodag är en post utan pass med minst en uppgift; du kan lägga till den i efterhand i dagboken. Dagar före ditt första pass och dagar med träning eller aktivitet utan pass räknas som okända. Var det träning eller aktivitet en dag, lägg in passet.",
+    "gaps": "Uppgifter saknas i {{weeks}} av de senaste 4 veckorna (saknade dagar: {{days}}; senast {{list}}). En vilodag lägger du in i dagboken med ett tryck, även i efterhand; en post utan pass efter det första passet räknas också som 0.",
     "gapsShort": "Uppgifter saknas i {{weeks}} av 4 veckor",
     "spikeUnchecked": "En hög vecka kan därför inte uteslutas.",
     "restDays": "Räknade som vilodagar (senaste {{weeks}} veckorna): {{list}}",
@@ -3351,6 +3351,7 @@
     }
   },
   "weeklyReport": {
+    "days": "Veckans dagar: träning {{trained}}, vilodag {{rest}}, utan pass {{noSession}}, inget noterat {{undocumented}}.",
     "eyebrow": "Veckorapport",
     "title": "Veckorapport",
     "intro": "Från veckans data. Du granskar, lägger till en mening och för det vidare själv; KYDON skickar inget.",

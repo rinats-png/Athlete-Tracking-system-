@@ -1182,6 +1182,18 @@
     "why": "Slaap, belasting, lichaam: geen prestatie, maar ze maken de volgende meting leesbaar. Een sprong met drie kilo meer lichaamsgewicht betekent iets anders. Niets wordt beoordeeld."
   },
   "diary": {
+    "restDay": {
+      "label": "Rustdag",
+      "undo": "Rustdag terugnemen",
+      "yes": "Ja",
+      "state": {
+        "rest": "Rustdag – telt als 0.",
+        "restOverridden": "Rustdag vervallen: voor deze dag is training vastgelegd, de training telt.",
+        "noSession": "Geen training ingevoerd – gerekend als 0.",
+        "undocumented": "Nog niets over training vastgelegd – telt niet als 0.",
+        "activity": "Training vastgelegd zonder sessie in het dagboek – belasting onbekend."
+      }
+    },
     "eyebrow": "Elke avond",
     "title": "Dagboek",
     "intro": "Gewicht, slaap, energie, sessies. Geen oordeel — alleen de cijfers die de volgende testdag leesbaar maken.",
@@ -1269,7 +1281,7 @@
       "trendMeta": "7-daags gemiddelde tegen de 7 ervoor",
       "trendNeeds": "vereist 3 wegingen in elk van twee weken",
       "ratio": "Belastingsverhouding {{ratio}} (7 tegen 28 dagen)",
-      "ratioNeeds": "verhouding na vier volledig geregistreerde weken; een rustdag is een invoer zonder training",
+      "ratioNeeds": "Verhouding vanaf vier volledig vastgelegde weken; rustdagen tellen mee",
       "completeness": "{{pct}} % van de laatste 14 dagen vastgelegd",
       "noJudgement": "Niets hier is een aanbeveling."
     },

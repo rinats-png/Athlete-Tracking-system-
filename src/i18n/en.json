@@ -1182,6 +1182,18 @@
     "why": "Sleep, load, body: not performance, but they make the next measurement readable. A jump at three kilos more body weight means something else. Nothing is rated."
   },
   "diary": {
+    "restDay": {
+      "label": "Rest day",
+      "undo": "Undo rest day",
+      "yes": "Yes",
+      "state": {
+        "rest": "Rest day – counts as 0.",
+        "restOverridden": "Rest day overridden: training is recorded for this day, the training counts.",
+        "noSession": "No training entered – counted as 0.",
+        "undocumented": "Nothing documented about training yet – does not count as 0.",
+        "activity": "Training recorded without a diary session – load unknown."
+      }
+    },
     "eyebrow": "Every evening",
     "title": "Diary",
     "intro": "Weight, sleep, energy, sessions. No judgement — just the numbers that make the next test day readable.",
@@ -1269,7 +1281,7 @@
       "trendMeta": "7-day mean vs the 7 before",
       "trendNeeds": "needs 3 weigh-ins in each of two weeks",
       "ratio": "Load ratio {{ratio}} (7 vs 28 days)",
-      "ratioNeeds": "ratio after four fully recorded weeks; a rest day is an entry without a session",
+      "ratioNeeds": "Ratio from four fully recorded weeks; rest days count",
       "completeness": "{{pct}} % of the last 14 days recorded",
       "noJudgement": "Nothing here is a recommendation."
     },

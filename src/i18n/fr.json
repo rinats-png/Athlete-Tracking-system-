@@ -1182,6 +1182,18 @@
     "why": "Sommeil, charge, corps : pas de la performance, mais ils rendent la mesure suivante lisible. Un saut avec trois kilos de plus signifie autre chose. Rien n'est évalué."
   },
   "diary": {
+    "restDay": {
+      "label": "Jour de repos",
+      "undo": "Annuler le jour de repos",
+      "yes": "Oui",
+      "state": {
+        "rest": "Jour de repos – compte pour 0.",
+        "restOverridden": "Jour de repos annulé : un entraînement est enregistré ce jour-là, c’est lui qui compte.",
+        "noSession": "Aucun entraînement saisi – compté comme 0.",
+        "undocumented": "Rien n’est encore noté sur l’entraînement – ne compte pas pour 0.",
+        "activity": "Entraînement enregistré sans séance au journal – charge inconnue."
+      }
+    },
     "eyebrow": "Chaque soir",
     "title": "Journal",
     "intro": "Poids, sommeil, énergie, séances. Aucun jugement — seulement les chiffres qui rendent le prochain jour de test lisible.",
@@ -1269,7 +1281,7 @@
       "trendMeta": "moyenne 7 jours contre les 7 précédents",
       "trendNeeds": "nécessite 3 pesées dans chacune des deux semaines",
       "ratio": "Rapport de charge {{ratio}} (7 vs 28 jours)",
-      "ratioNeeds": "rapport après quatre semaines entièrement saisies ; un jour de repos est une saisie sans séance",
+      "ratioNeeds": "Rapport à partir de quatre semaines complètes ; les jours de repos en font partie",
       "completeness": "{{pct}} % des 14 derniers jours saisis",
       "noJudgement": "Rien ici n'est une recommandation."
     },

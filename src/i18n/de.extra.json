@@ -1956,7 +1956,7 @@
     "disclaimer": "Alle Angaben sind Selbsteinschätzungen an einem Tag, keine Messwerte. Die Bereitschaft ist das ungewichtete Mittel der beantworteten Fragen — eine Gewichtung liesse sich nicht begründen. KYDON leitet daraus keine Trainingsfreigabe und keine gesundheitliche Bewertung ab."
   },
   "load": {
-    "gaps": "In {{weeks}} der letzten 4 Wochen fehlen Angaben (fehlende Tage: {{days}}; zuletzt {{list}}). Ein Ruhetag ist ein Eintrag ohne Einheit mit mindestens einer Angabe; du kannst ihn im Tagebuch nachtragen. Tage vor deiner ersten Einheit und Tage mit Training oder Aktivität ohne Einheit gelten als unbekannt. Gab es an einem Tag Training oder Aktivität, trag die Einheit ein.",
+    "gaps": "In {{weeks}} der letzten 4 Wochen fehlen Angaben (fehlende Tage: {{days}}; zuletzt {{list}}). Einen Ruhetag setzt du im Tagebuch mit einem Tipp, auch nachträglich; auch ein Eintrag ohne Einheit zählt nach der ersten Einheit als 0.",
     "gapsShort": "In {{weeks}} von 4 Wochen fehlen Angaben",
     "spikeUnchecked": "Eine hohe Woche ist deshalb nicht ausgeschlossen.",
     "restDays": "Als Ruhetag gezählt (letzte {{weeks}} Wochen): {{list}}",
@@ -3351,6 +3351,7 @@
     }
   },
   "weeklyReport": {
+    "days": "Tage der Woche: Training {{trained}}, Ruhetag {{rest}}, ohne Einheit {{noSession}}, nichts dokumentiert {{undocumented}}.",
     "eyebrow": "Wochenbericht",
     "title": "Wochenbericht",
     "intro": "Aus den Daten der Woche. Du prüfst, ergänzt einen Satz und gibst den Bericht selbst weiter; KYDON verschickt nichts.",

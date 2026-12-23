@@ -1182,6 +1182,18 @@
     "why": "Sömn, belastning, kropp: ingen prestation, men de gör nästa mätning läsbar. Ett hopp vid tre kilo mer kroppsvikt betyder något annat. Inget bedöms."
   },
   "diary": {
+    "restDay": {
+      "label": "Vilodag",
+      "undo": "Ångra vilodag",
+      "yes": "Ja",
+      "state": {
+        "rest": "Vilodag – räknas som 0.",
+        "restOverridden": "Vilodagen gäller inte: träning är registrerad den dagen och träningen räknas.",
+        "noSession": "Ingen träning inlagd – räknas som 0.",
+        "undocumented": "Inget noterat om träning än – räknas inte som 0.",
+        "activity": "Träning registrerad utan pass i dagboken – belastningen okänd."
+      }
+    },
     "eyebrow": "Varje kväll",
     "title": "Dagbok",
     "intro": "Vikt, sömn, energi, pass. Ingen bedömning — bara siffrorna som gör nästa testdag läsbar.",
@@ -1269,7 +1281,7 @@
       "trendMeta": "7-dagarsmedel mot de 7 innan",
       "trendNeeds": "kräver 3 vägningar i var och en av två veckor",
       "ratio": "Belastningskvot {{ratio}} (7 mot 28 dagar)",
-      "ratioNeeds": "kvot efter fyra fullständigt registrerade veckor; en vilodag är en post utan pass",
+      "ratioNeeds": "Kvot från fyra helt registrerade veckor; vilodagar räknas in",
       "completeness": "{{pct}} % av de senaste 14 dagarna registrerade",
       "noJudgement": "Inget här är en rekommendation."
     },

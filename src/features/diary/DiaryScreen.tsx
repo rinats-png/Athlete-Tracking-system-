@@ -41,6 +41,7 @@ import { cn } from '@/lib/utils'
 import { DiaryStrip } from './DiaryStrip'
 import { ReadinessContextPanel } from '@/features/readiness/ReadinessContextPanel'
 import { sessionFueling } from '@/domain/fueling'
+import { RestDayControl } from '@/features/shared/RestDayControl'
 
 const SESSION_KINDS: StoredDiarySession['kind'][] = ['strength', 'endurance', 'sport', 'mobility', 'other']
 
@@ -320,6 +321,8 @@ export function DiaryScreen() {
             </ul>
           )}
 
+          <RestDayControl day={day} className="mt-2" />
+
           {adding ? (
             <div className="mt-3 grid gap-4 border border-line bg-surface-sunken p-3 sm:grid-cols-2">
               <SegmentedControl
@@ -457,7 +460,7 @@ export function DiaryScreen() {
             <div key={metric} className="min-w-0">
               <span className="label-tag">{t(`diary.metrics.${metric}`)}</span>
               <div className="mt-1">
-                <DiaryStrip entries={diary} endDay={today} metric={metric} locale={locale} />
+                <DiaryStrip entries={diary} endDay={today} metric={metric} locale={locale} busy={busy} />
               </div>
             </div>
           ))}

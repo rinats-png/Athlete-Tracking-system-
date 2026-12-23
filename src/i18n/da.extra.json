@@ -1956,7 +1956,7 @@
     "disclaimer": "Alle indtastninger er selvvurderinger på én dag, ikke målinger. Parathed er det uvægtede gennemsnit af de besvarede spørgsmål — en vægtning kunne ikke begrundes. KYDON udleder hverken træningsfrigivelse eller helbredsvurdering af dette."
   },
   "load": {
-    "gaps": "Der mangler oplysninger i {{weeks}} af de sidste 4 uger (manglende dage: {{days}}; senest {{list}}). En hviledag er en registrering uden træningspas med mindst én oplysning; du kan tilføje den senere i dagbogen. Dage før dit første pas og dage med træning eller aktivitet uden pas regnes som ukendte. Var der træning eller aktivitet en dag, så indtast passet.",
+    "gaps": "Der mangler data i {{weeks}} af de sidste 4 uger (manglende dage: {{days}}; senest {{list}}). En hviledag sætter du i dagbogen med ét tryk, også bagefter; en post uden pas efter det første pas tæller også som 0.",
     "gapsShort": "Oplysninger mangler i {{weeks}} af 4 uger",
     "spikeUnchecked": "En høj uge kan derfor ikke udelukkes.",
     "restDays": "Regnet som hviledage (sidste {{weeks}} uger): {{list}}",
@@ -3351,6 +3351,7 @@
     }
   },
   "weeklyReport": {
+    "days": "Ugens dage: træning {{trained}}, hviledag {{rest}}, uden pas {{noSession}}, intet noteret {{undocumented}}.",
     "eyebrow": "Ugerapport",
     "title": "Ugerapport",
     "intro": "Fra ugens data. Du gennemgår, tilføjer en sætning og giver den selv videre; KYDON sender intet.",

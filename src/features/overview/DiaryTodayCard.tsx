@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { TapScale } from '@/components/ui/TapScale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { entryOn, hasCore, localDay } from '@/domain/diary'
+import { RestDayControl } from '@/features/shared/RestDayControl'
 
 /**
  * Der heutige Tag, direkt in der Übersicht.
@@ -37,6 +38,7 @@ export function DiaryTodayCard({ className, style }: { className?: string; style
           lowLabel={t('diary.scale.low')}
           highLabel={t('diary.scale.high')}
         />
+        <RestDayControl day={today} className="mt-3" />
         <Button asChild variant="outline" size="sm" className="mt-3">
           <Link to="/tagebuch">
             {done ? t('diary.card.open') : t('diary.card.more')}

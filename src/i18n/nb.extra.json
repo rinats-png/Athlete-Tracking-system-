@@ -1956,7 +1956,7 @@
     "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Dagsform er det uvektede snittet av de besvarte spørsmålene — en vekting lot seg ikke begrunne. KYDON utleder verken treningsklarering eller helsevurdering av dette."
   },
   "load": {
-    "gaps": "Det mangler opplysninger i {{weeks}} av de siste 4 ukene (manglende dager: {{days}}; sist {{list}}). En hviledag er en oppføring uten økt med minst én opplysning; du kan legge den til senere i dagboken. Dager før din første økt og dager med trening eller aktivitet uten økt regnes som ukjente. Var det trening eller aktivitet en dag, legg inn økten.",
+    "gaps": "Det mangler data i {{weeks}} av de siste 4 ukene (manglende dager: {{days}}; sist {{list}}). En hviledag legger du inn i dagboken med ett trykk, også i etterkant; en oppføring uten økt etter den første økten teller også som 0.",
     "gapsShort": "Opplysninger mangler i {{weeks}} av 4 uker",
     "spikeUnchecked": "En høy uke kan derfor ikke utelukkes.",
     "restDays": "Regnet som hviledager (siste {{weeks}} uker): {{list}}",
@@ -3351,6 +3351,7 @@
     }
   },
   "weeklyReport": {
+    "days": "Ukens dager: trening {{trained}}, hviledag {{rest}}, uten økt {{noSession}}, ingenting notert {{undocumented}}.",
     "eyebrow": "Ukerapport",
     "title": "Ukerapport",
     "intro": "Fra ukens data. Du kontrollerer, legger til en setning og gir den videre selv; KYDON sender ingenting.",

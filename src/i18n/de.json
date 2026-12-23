@@ -1182,6 +1182,18 @@
     "why": "Schlaf, Belastung, Körper: keine Leistung, aber sie machen die nächste Messung lesbar. Ein Sprung bei drei Kilo mehr Körpergewicht bedeutet etwas anderes. Bewertet wird nichts."
   },
   "diary": {
+    "restDay": {
+      "label": "Ruhetag",
+      "undo": "Ruhetag zurücknehmen",
+      "yes": "Ja",
+      "state": {
+        "rest": "Ruhetag – zählt als 0.",
+        "restOverridden": "Ruhetag aufgehoben: Für diesen Tag ist Training erfasst, das Training zählt.",
+        "noSession": "Kein Training eingetragen – wird als 0 gerechnet.",
+        "undocumented": "Noch nichts zum Training dokumentiert – zählt nicht als 0.",
+        "activity": "Training ohne Einheit im Tagebuch erfasst – Belastung unbekannt."
+      }
+    },
     "eyebrow": "Jeden Abend",
     "title": "Tagebuch",
     "intro": "Gewicht, Schlaf, Energie, Einheiten. Keine Bewertung — nur die Zahlen, die den nächsten Testtag lesbar machen.",
@@ -1269,7 +1281,7 @@
       "trendMeta": "7-Tage-Mittel gegen die 7 davor",
       "trendNeeds": "braucht je 3 Wägungen in zwei Wochen",
       "ratio": "Belastungsverhältnis {{ratio}} (7 zu 28 Tage)",
-      "ratioNeeds": "Verhältnis ab vier vollständig erfassten Wochen; ein Ruhetag ist ein Eintrag ohne Einheit",
+      "ratioNeeds": "Verhältnis ab vier vollständig erfassten Wochen; Ruhetage gehören dazu",
       "completeness": "{{pct}} % der letzten 14 Tage erfasst",
       "noJudgement": "Nichts hier ist eine Empfehlung."
     },
