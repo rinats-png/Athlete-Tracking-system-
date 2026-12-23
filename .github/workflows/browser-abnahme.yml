@@ -13,7 +13,7 @@ on:
     branches: ['cloud/browserlauf-2']
 
 concurrency:
-  group: browser-abnahme-messfehler
+  group: browser-abnahme-ziel
   cancel-in-progress: true
 
 permissions:
@@ -28,8 +28,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { browser: webkit, teil: messfehler, nr: 1 }
-          - { browser: firefox, teil: messfehler, nr: 1 }
+          - { browser: webkit, teil: ziel, nr: 1 }
+          - { browser: firefox, teil: ziel, nr: 1 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,8 +42,8 @@ jobs:
         run: npm ci
       - name: Prüfbau mit Platzhalter-Server
         run: |
-          # Geprüft wird der Stand der Messfehlerregel, der noch nicht in der Integration ist.
-          git checkout -q --detach origin/cloud/s-abnahme-messfehler-2
+          # Geprüft wird der Stand Entwicklung und Ziel, der noch nicht in der Integration ist.
+          git checkout -q --detach origin/cloud/s-abnahme-entwicklung
           bash scripts/cloud/bau.sh /tmp/neu
       - name: Browser und Videowerkzeug bereitstellen
         run: |
@@ -59,10 +59,10 @@ jobs:
           lauf() { timeout -s INT "$1" npx playwright test "${@:2}" --project="$B" --retries=1 --trace off --reporter=list --output="/tmp/erg/$RANDOM"; }
           export KYDON_DIST=/tmp/neu
           case "${{ matrix.teil }}" in
-            messfehler)
+            ziel)
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
-              lauf 30m tests/abnahme-messfehler.spec.ts -g 'M6, M7|M11' --workers=1 --repeat-each=2 ;;
+              lauf 30m tests/abnahme-ziel.spec.ts --workers=1 --repeat-each=2 ;;
           esac
           rot=$?
           exit $rot
