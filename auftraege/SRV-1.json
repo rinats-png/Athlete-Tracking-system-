@@ -10,10 +10,10 @@
  "abnahme": "echte lokale DB, Fremdprüfung",
  "angelegt": "2026-12-23T17:52Z",
  "seit": "2026-12-23T18:01Z",
- "aktiv": "2026-12-23T18:57Z",
+ "aktiv": "2026-12-23T19:25Z",
  "uebergaben": 0,
  "verdichtungen": 1,
- "ergebnis": "Nachtrag: Widerruf bleibt am Server stehen (sensitive_consents, ai_consents), TRF-1-Widerruf belegt; 33/33 lokal, korrigierte App 14/14. Gegenprüfung offen. docs/sprint/SRV-1.md",
+ "ergebnis": "Vier Punkte der Gegenprüfung rot nachgestellt und behoben; 38/38 lokal, korrigierte App 15/15 und abgleich 37/39 (2 rot auch ohne SRV-1). Gegenprüfung offen.",
  "gleich": 0,
- "commit": "da6baf10"
+ "commit": "a0cf25db"
 }
