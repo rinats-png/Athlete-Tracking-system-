@@ -1,0 +1,14 @@
+{
+ "schluessel": "4826689f241b0110bb63",
+ "commit": "e347434d",
+ "baum": "b05409f513288250",
+ "projekt": "phone",
+ "tests": "tests/sync-gesundheit.spec.ts tests/gesundheit-person.spec.ts tests/geraeumteZeile.spec.ts tests/health-crypto.spec.ts tests/datenregeln.spec.ts tests/zusage.spec.ts tests/widerruf.spec.ts tests/person-kenntnis.spec.ts",
+ "umwelt": [
+  "KYDON_NO_SERVER"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:23Z"
+}
