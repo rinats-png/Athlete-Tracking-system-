@@ -3224,7 +3224,8 @@
     "backToList": "Tilbage til listen",
     "rule": "Det bedste gyldige forsøg tæller. Ugyldige forsøg bliver gemt, men ikke vurderet.",
     "offline": "Virker uden net. Der gemmes først på denne enhed og synkroniseres, så snart nettet er tilbage.",
-    "discard": "Kassér de indtastede forsøg?"
+    "discard": "Kassér de indtastede forsøg?",
+    "existing": "Der er allerede en værdi denne dag: {{value}}"
   },
   "ask": {
     "eyebrow": "Spørgsmål",

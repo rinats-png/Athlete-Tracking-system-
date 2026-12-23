@@ -3224,7 +3224,8 @@
     "backToList": "Retour à la liste",
     "rule": "Le meilleur essai valide compte. Les essais invalides restent enregistrés mais ne sont pas notés.",
     "offline": "Fonctionne hors ligne. Tout est d’abord enregistré sur cet appareil, puis synchronisé dès que le réseau revient.",
-    "discard": "Abandonner les essais saisis ?"
+    "discard": "Abandonner les essais saisis ?",
+    "existing": "Une valeur existe déjà à cette date : {{value}}"
   },
   "ask": {
     "eyebrow": "Questions",

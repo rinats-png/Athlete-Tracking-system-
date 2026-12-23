@@ -3224,7 +3224,8 @@
     "backToList": "Back to list",
     "rule": "The best valid attempt counts. Invalid attempts stay saved but are not scored.",
     "offline": "Works offline. Results are saved on this device first and synced once the network is back.",
-    "discard": "Discard the attempts you entered?"
+    "discard": "Discard the attempts you entered?",
+    "existing": "There is already a value on this day: {{value}}"
   },
   "ask": {
     "eyebrow": "Questions",

@@ -3224,7 +3224,8 @@
     "backToList": "Tilbake til listen",
     "rule": "Det beste gyldige forsøket teller. Ugyldige forsøk blir lagret, men ikke vurdert.",
     "offline": "Fungerer uten nett. Lagres først på denne enheten og synkroniseres så snart nettet er tilbake.",
-    "discard": "Forkaste forsøkene du har skrevet inn?"
+    "discard": "Forkaste forsøkene du har skrevet inn?",
+    "existing": "Det finnes allerede en verdi denne dagen: {{value}}"
   },
   "ask": {
     "eyebrow": "Spørsmål",

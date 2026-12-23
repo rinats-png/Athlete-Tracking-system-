@@ -3224,7 +3224,8 @@
     "backToList": "Tillbaka till listan",
     "rule": "Det bästa giltiga försöket räknas. Ogiltiga försök sparas men poängsätts inte.",
     "offline": "Fungerar utan nät. Sparas först på den här enheten och synkas så snart nätet är tillbaka.",
-    "discard": "Kasta de inmatade försöken?"
+    "discard": "Kasta de inmatade försöken?",
+    "existing": "Det finns redan ett värde den här dagen: {{value}}"
   },
   "ask": {
     "eyebrow": "Frågor",

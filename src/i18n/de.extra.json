@@ -3224,7 +3224,8 @@
     "backToList": "Zur Liste",
     "rule": "Der beste gültige Versuch zählt. Ungültige Versuche bleiben gespeichert, werden aber nicht gewertet.",
     "offline": "Läuft ohne Netz. Gespeichert wird zuerst auf diesem Gerät, abgeglichen, sobald wieder Netz da ist.",
-    "discard": "Eingetragene Versuche verwerfen?"
+    "discard": "Eingetragene Versuche verwerfen?",
+    "existing": "An diesem Tag liegt bereits ein Wert vor: {{value}}"
   },
   "ask": {
     "eyebrow": "Fragen",

@@ -3224,7 +3224,8 @@
     "backToList": "Terug naar lijst",
     "rule": "De beste geldige poging telt. Ongeldige pogingen blijven bewaard maar worden niet gescoord.",
     "offline": "Werkt zonder netwerk. Er wordt eerst op dit apparaat opgeslagen en gesynchroniseerd zodra er weer netwerk is.",
-    "discard": "Ingevoerde pogingen verwerpen?"
+    "discard": "Ingevoerde pogingen verwerpen?",
+    "existing": "Op deze dag is er al een waarde: {{value}}"
   },
   "ask": {
     "eyebrow": "Vragen",

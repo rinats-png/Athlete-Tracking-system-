@@ -5,10 +5,11 @@ import { SyncParams } from './SyncParams'
 import { draftKeyFor, writeDraftEntry } from './groupDraft'
 import { hasUnsaved, savedOnly } from './savedOnly'
 import { toAppLocale } from '@/i18n/locales'
-import { confirmDraftLoss } from './draftGuard'
+import { formatResultValue } from '@/lib/resultView'
+import { useDraftGuard } from './draftGuard'
 import { teamRoster } from '@/domain/athleteName'
-import { useMemo, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useBlocker, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Check, ChevronRight, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -51,7 +52,8 @@ export function KioskScreen() {
   const { t, i18n } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked, unsavedResults } = useAppData()
+  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked, unsavedResults, unsavedOf, discardUnsaved } = useAppData()
+  const confirmDraftLoss = useDraftGuard()
   const billing = useBilling()
   const [params] = useSearchParams()
   const [slug, setSlug] = useState(() => {
@@ -80,8 +82,45 @@ export function KioskScreen() {
   const filter = useRosterFilter(roster, nameOf)
   const done = useMemo(() => doneOnDay(savedOnly(roster, unsavedResults), slug, day), [roster, slug, day, unsavedResults])
   const [skipHeld, setSkipHeld] = useState(false)
+  // Zurück-Taste und Neuladen: Angefangenes geht nur nach Rückfrage.
+  const dirty = useRef(false)
+  const leave = useRef(() => {})
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty.current && currentLocation.pathname !== nextLocation.pathname)
+  useEffect(() => {
+    if (blocker.state !== 'blocked') return
+    if (window.confirm(t('kiosk.discard'))) {
+      leave.current()
+      blocker.proceed()
+    } else blocker.reset()
+  }, [blocker, t])
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if (dirty.current) event.preventDefault()
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [])
+  // Ein vorhandener Wert dieser Person (auch aus einem anderen Fenster) wird genannt.
+  const [seen, setSeen] = useState({ id: '', value: '' })
+  const [saveHeld, setSaveHeld] = useState(false)
+  useEffect(() => {
+    if (!saveHeld) return
+    const timer = setTimeout(() => setSaveHeld(false), 800)
+    return () => clearTimeout(timer)
+  }, [saveHeld])
   const order = useMemo(() => roster.map((a) => a.id), [roster])
   const selectedAthlete = roster.find((a) => a.id === selected) ?? null
+  const existing = selectedAthlete
+    ? savedOnly([selectedAthlete], unsavedResults)[0]
+        .results.filter((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
+        .map((r) => formatResultValue(r, locale))
+        .join(' · ')
+    : ''
+  if (seen.id !== (selectedAthlete?.id ?? '') || seen.value !== existing) {
+    // Erscheint er unter den Fingern, ist die Taste kurz gesperrt.
+    if (seen.id === selectedAthlete?.id && !seen.value && existing) setSaveHeld(true)
+    setSeen({ id: selectedAthlete?.id ?? '', value: existing })
+  }
   // Ausgelassene zählen nicht zum Nenner und werden nicht als nächste aufgerufen.
   const skipped = new Set(dayPlan ? roster.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
 
@@ -95,7 +134,18 @@ export function KioskScreen() {
   const unreadable = fields.map((f, i) => f.text.trim() !== '' && read[i] == null)
   const inputs: AttemptInput[] = fields.map((f, i) => ({ value: read[i], valid: f.valid }))
   const started = fields.some((f) => f.text.trim() !== '')
-  const confirmDiscard = () => !selectedAthlete || !started || window.confirm(t('kiosk.discard'))
+  const discard = () => {
+    if (selectedAthlete) discardUnsaved(selectedAthlete.id, slug, day)
+  }
+  const confirmDiscard = () => {
+    const open = !!selectedAthlete && (started || unsavedOf(selectedAthlete.id, slug, day).length > 0)
+    if (open && !window.confirm(t('kiosk.discard'))) return false
+    discard()
+    dirty.current = false
+    return true
+  }
+  dirty.current = !!selectedAthlete && (started || hasUnsaved(selectedAthlete, slug, day, unsavedResults))
+  leave.current = discard
   const preview = slug ? kioskResult(slug, inputs) : null
   const bestIdx = slug ? bestInputIndex(slug, inputs) : -1
   const blocked = (a: (typeof roster)[number]) => !consentStatus(a).mayRecord || !billing.mayMeasure(a)
@@ -137,12 +187,17 @@ export function KioskScreen() {
   const toggleSkip = () => {
     if (!dayPlan || !selectedAthlete) return
     const skip = !skipped.has(selectedAthlete.id)
-    if (skip && (!confirmDiscard() || !confirmDraftLoss(t, locale, day, [slug], selectedAthlete.id, dayPlan.id))) return
+    if (skip) {
+      // Einmal fragen: nach Feldern und Ungesichertem zusammen, sonst nach dem Entwurf.
+      const open = started || unsavedOf(selectedAthlete.id, slug, day).length > 0
+      if (open && !window.confirm(t('kiosk.discard'))) return
+      if (!confirmDraftLoss(day, [slug], selectedAthlete.id, dayPlan.id, open)) return
+    }
     saveTestDay(withSkipped(dayPlan, selectedAthlete.id, slug, skip))
-    if (!skip) return
-    // Ein Doppeltipp träfe schon die nächste Person.
+    // Ein Doppeltipp träfe schon die nächste Person oder die umbenannte Taste.
     setSkipHeld(true)
     setTimeout(() => setSkipHeld(false), 800)
+    if (!skip) return
     setSelected(nextOpen(callable(), new Set([...done, ...skipped]).add(selectedAthlete.id), selectedAthlete.id))
     setFields(blank())
     setFlash(null)
@@ -311,7 +366,12 @@ export function KioskScreen() {
                           value={f.text}
                           aria-invalid={issues.length > 0 || undefined}
                           aria-describedby={issues.length > 0 ? `kiosk-fehler-${i + 1}` : undefined}
-                          onChange={(e) => setFields((cur) => cur.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))}
+                          onChange={(e) => {
+                            const next = fields.map((x, j) => (j === i ? { ...x, text: e.target.value } : x))
+                            setFields(next)
+                            // Alles geleert: ein nicht gesicherter Wert ist verworfen.
+                            if (next.every((x) => x.text.trim() === '')) discard()
+                          }}
                           className={cn('min-h-16 w-full min-w-0 flex-1 rounded-[14px] border border-line-strong! bg-surface-raised px-3.5 text-[30px] readout', invalid && 'line-through opacity-60')}
                           data-testid={`kiosk-input-${i + 1}`}
                         />
@@ -337,9 +397,12 @@ export function KioskScreen() {
               {hasUnsaved(selectedAthlete, slug, day, unsavedResults) && (
                 <p role="alert" className="mt-3 text-[15px] font-semibold text-critical" data-testid="kiosk-save-failed">{t('testDay.notSaved')}</p>
               )}
+              {existing && (
+                <p role="status" className="mt-3 text-[15px] font-semibold" data-testid="kiosk-existing">{t('kiosk.existing', { value: existing })}</p>
+              )}
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                <Button variant="primary" size="lg" className="min-h-16 text-[18px]" disabled={!preview || unreadable.some(Boolean)} onClick={save} data-testid="kiosk-save">
-                  {t('kiosk.saveNext')}
+                <Button variant="primary" size="lg" className="min-h-16 text-[18px]" disabled={!preview || saveHeld || unreadable.some(Boolean)} onClick={save} data-testid="kiosk-save">
+                  {t(existing ? 'testDay.saveAgain' : 'kiosk.saveNext')}
                 </Button>
                 <Button variant="outline" size="lg" className="min-h-16" onClick={() => confirmDiscard() && setSelected(null)} data-testid="kiosk-back">
                   {t('kiosk.backToList')}
