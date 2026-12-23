@@ -18,6 +18,7 @@ Stand: 23. Dezember 2026
 | Handballstudie 10.1016/j.jsams.2024.11.008: Lizenzzeile auf der Verlagsseite ansehen. Der Verlag meldet CC BY 4.0 für die Endfassung, die Seite selbst sperrt automatische Abrufe. Möglich wäre ein Messfehler für beide Sprünge, nur für Handballerinnen auf der Kraftmessplatte; der Prüfer ist nicht genannt (Entscheid 24): [HANDBALL-HOUTKAMP.md](forschung/HANDBALL-HOUTKAMP.md) | Betreiber (von Hand) |
 | Messfehler des Counter Movement Jump aus dem Australian Football: auf andere Sportarten übertragbar? | Fachperson |
 | Vier entfallene Vergleiche, zweite Extraktion: Variante belegt für Unterarmstütz (8 bis 12 Jahre), 10RM-Bankdrücken und Mehrfachsprung (10/5), nicht für Farmers Carry. Mit der Fassung von Wissenschaft 2 vergleichen: [varianten-zweitextraktion.md](forschung/varianten-zweitextraktion.md) | Koordination |
+| Messfehler für zehn Feldtests, zweite Extraktion: Mit der ersten Lesung vergleichen. Kein Wert passt heute ohne Weiteres zur App. Klären: Genügt «geschulter Prüfer», und soll die App festhalten, ob dieselbe Person gemessen hat? [messfehler-extraktion.md](forschung/messfehler-extraktion.md) | Koordination |
 | Gi-Griff und Judogi-Klimmzüge: Rechte an 10.12659/AOB.883023 klären | Betreiber (Rechteanfrage) |
 
 ## Stand 23.12., 07:00 — Nachtlauf ([Bericht](sprint/berichte/2026-12-23_0700.md))
