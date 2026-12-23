@@ -2,6 +2,7 @@ import type { StoredData } from './localStore'
 import { STORAGE_PREFIX } from './migrateStorage'
 import { dropBackup, dropSnapshot, readSnapshot, writeSnapshot, type Recovery } from './backup'
 import { printOf, readSyncOwner } from '@/lib/supabase/syncState'
+import { nachladen } from '@/lib/nachladen'
 import { storedUser } from '@/lib/supabase/session'
 
 /**
@@ -133,7 +134,7 @@ export function onUnsentChange(listener: () => void): () => void {
 export async function setAside({ data, savedAt, ownership }: Recovery): Promise<void> {
   const user = ownership?.user ?? storedUser()?.id
   if (!user) return
-  const { unsentOnly } = await import('@/domain/unsent')
+  const { unsentOnly } = await nachladen(() => import('@/domain/unsent'))
   // Ohne gemeinsamen Stand zählt alles; ein leerer Bestand ist nicht der Rede wert.
   const count = unsentOnly(data, null)?.count ?? 0
   const owner = ownership?.user ? printOf(ownership.pool ?? ownership.user) : ''

@@ -7,6 +7,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { reuseGlIds } from './scripts/mediapipeGl'
 import { referenzpaket } from './scripts/referenzpaket'
 import { vorab } from './scripts/vorab'
+import { nachladen } from './scripts/nachladen'
 
 /**
  * Die Laufzeit der Kameraerkennung (MediaPipe, WebAssembly) liegt im Paket
@@ -58,6 +59,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     vorab(),
+    nachladen(),
     VitePWA({
       // `prompt`: die neue Fassung wartet und wird beim nächsten
       // Bildschirmwechsel übernommen, nie mitten in einer Eingabe

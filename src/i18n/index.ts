@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import de from './de.json'
 import { APP_LOCALES, LAZY_LOCALES, toAppLocale, type AppLocale } from './locales'
+import { naechsterAnlass } from '@/lib/nachladen'
 import { augmentContent, type ContentTable } from './contentRegistry'
 
 /**
@@ -76,6 +77,13 @@ function once(key: string, run: () => Promise<void>): Promise<void> {
   return p
 }
 
+/** Kam ein Teil nicht an, folgt beim nächsten Anlass ein neuer Versuch, solange die Sprache noch gilt. */
+function spaeter(laden: () => Promise<void>, lang: AppLocale): void {
+  void naechsterAnlass().then(() => {
+    if (toAppLocale(i18n.language) === lang) return laden()
+  })
+}
+
 /**
  * Wörterbuchteile, die nur auf nachgeladenen Bildschirmen gebraucht werden.
  * Fehlt der Teil noch, zeigt i18next den Schlüssel — deshalb wartet der
@@ -91,6 +99,7 @@ export async function loadExtra(lng: string = i18n.language ?? 'de'): Promise<vo
       extraLoaded.add(lang)
       rerenderIfCurrent(lang)
     } catch {
+      spaeter(() => loadExtra(lang), lang)
       // Erst jetzt die Ausweichsprache holen; fehlt auch sie, bleiben die Schlüssel stehen.
       if (lang !== 'de' && lang !== 'en') await loadExtra('en')
     }
@@ -108,7 +117,8 @@ export async function loadContent(lng: string): Promise<void> {
       contentLoaded.add(lang)
       rerenderIfCurrent(lang)
     } catch {
-      /* Ohne die Tabelle bleiben die Inhalte englisch — pick() fällt zurück. */
+      // Ohne die Tabelle bleiben die Inhalte englisch — pick() fällt zurück.
+      spaeter(() => loadContent(lang), lang)
     }
   })
 }
@@ -138,6 +148,7 @@ export async function loadLocale(lng: string): Promise<void> {
           await i18n.changeLanguage(lang)
         }
       } catch {
+        spaeter(() => loadLocale(lang), lang)
         // Lesbar, nur nicht übersetzt: lieber englisch als deutsch.
         if (lang !== 'en') await loadLocale('en')
       }

@@ -1,4 +1,5 @@
 import { heldEntries, type HeldEntries } from '@/domain/healthConsent'
+import { nachladen } from '@/lib/nachladen'
 import { OFF_NOTICE } from '@/lib/offNotice'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
@@ -230,7 +231,7 @@ function adoptLegacySettings(data: StoredData): StoredData {
  * Schlüssel, den kein Speichern des Bestands berührt.
  */
 function quarantineLater(entries: QuarantineEntry[]): void {
-  void import('./quarantine').then((m) => m.keepInQuarantine(entries))
+  void nachladen(() => import('./quarantine')).then((m) => m.keepInQuarantine(entries))
 }
 
 function emptyReport(): LoadReport {

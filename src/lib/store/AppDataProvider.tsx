@@ -96,6 +96,7 @@ import type { SyncTarget } from '@/lib/supabase/sync'
 import { markEntriesGone, mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
 import { withTracking } from './trackedActions'
+import { nachladen } from '@/lib/nachladen'
 import { isWindowOutdated } from '@/lib/pwaUpdate'
 import type {
   AttemptSelection,
@@ -839,7 +840,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
   // Was widerrufen ist, geht auch aus den Kopien auf dem Gerät: beim Start und nach jedem weiteren Widerruf.
   const withdrawn = useMemo(() => stored.athletes.flatMap((a) => withdrawalsOf(a.health).map((w) => `${a.id}/${w}`)).join(), [stored])
   useEffect(() => {
-    if (mode !== 'demo' && withdrawn) void import('./withdrawnCopies').then((m) => m.clearWithdrawn(storeRef.current))
+    if (mode !== 'demo' && withdrawn) void nachladen(() => import('./withdrawnCopies')).then((m) => m.clearWithdrawn(storeRef.current))
   }, [mode, withdrawn])
   // Das frühere Konto ist wieder da: jetzt gilt, was inzwischen geschrieben wurde.
   useEffect(() => {
@@ -1916,7 +1917,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
       importAthleteJson: (json) => {
         const outcome = importAthlete(json, latest())
         // Vor einem fremden Bestand nichts dazulegen: die Datei gehört nicht zu ihm.
-        if (outcome.quarantine.length > 0 && !foreignNow()) void import('./quarantine').then((m) => m.keepInQuarantine(outcome.quarantine))
+        if (outcome.quarantine.length > 0 && !foreignNow()) void nachladen(() => import('./quarantine')).then((m) => m.keepInQuarantine(outcome.quarantine))
         if (outcome.ok && outcome.data) {
           setGone(NOBODY)
           commitStore(outcome.data)

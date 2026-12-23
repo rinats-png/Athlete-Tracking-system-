@@ -6,6 +6,7 @@ import { readEntering } from './unsent'
 import { foreignHere, onSyncStateChange, openTabFor, readSyncOwner } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
 import { stripHealth } from '@/lib/supabase/series'
+import { nachladen } from '@/lib/nachladen'
 import { athleteWithoutSensitive } from '@/domain/sensitiveData'
 
 /**
@@ -53,7 +54,13 @@ export type Refused = null | 'kept' | 'lost' | 'blocked'
 
 /** Nachgeladen, sobald es gebraucht werden könnte; danach geht das Festhalten ohne zu warten. */
 let keep: typeof import('./foreignKeep') | null = null
-export const loadKeep = () => import('./foreignKeep').then((m) => (keep = m))
+const holeKeep = () => import('./foreignKeep').then((m) => (keep = m))
+/** Kommt es nicht an, erfährt es der Aufrufer sofort; im Hintergrund folgt der nächste Versuch. */
+export const loadKeep = () =>
+  holeKeep().catch((e: unknown) => {
+    void nachladen(holeKeep)
+    throw e
+  })
 
 /** Warum eine Eingabe abgewiesen wurde: fremder Bestand, oder die gemeinte Person gibt es hier nicht mehr (`domain/goneAthletes.ts`). */
 export type RefusedFor = 'foreign' | 'gone'

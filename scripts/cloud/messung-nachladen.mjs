@@ -65,8 +65,11 @@ for (const name of process.argv.slice(2)) {
   r['fetch() scheiterte'] = await page.evaluate(() => fetch('/d.js').then(() => 'geladen', (e) => `gescheitert: ${e.message}`)); an()
   r['fetch() scheiterte: import() danach'] = await laden(page, '/d.js')
 
-  await page.evaluate(() => fetch('/e.js').then((a) => a.text())); aus('/e.js')
+  await page.evaluate(() => fetch('/e.js').then((a) => a.arrayBuffer()).then(() => null)); aus('/e.js')
   r['fetch() gelang, dann Netz weg: import()'] = await laden(page, '/e.js'); an()
+  r['… danach wieder Netz, gleiche Adresse'] = await laden(page, '/e.js')
+  r['Anfragen an den Server für Holen und Laden'] = await page.evaluate(() => fetch('/g.js').then((a) => a.arrayBuffer()).then(() => null)).then(() => laden(page, '/g.js')).then(() => zahl.get('/g.js'))
+  zahl.clear()
 
   r['zwei Adressen, Instanzen'] = await page.evaluate(async () => {
     globalThis.instanzen = 0

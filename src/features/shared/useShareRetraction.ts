@@ -9,9 +9,10 @@ import { withdrawalsOf } from '@/lib/supabase/retractionQueue'
  * nächsten Start, sobald das Netz zurück ist und, blieb etwas offen, wenn die
  * App wieder nach vorn kommt (`lib/supabase/shareRetraction.ts`).
  *
- * Nachgeladen, weil das Startpaket es nicht braucht: beim Start mit Konto, also
- * vor jedem Widerruf, ohne Netz aus dem Vorrat des Service Workers. Kommt es
- * nicht an, bleibt es offen wie ohne Netz.
+ * Nachgeladen, weil im Startpaket der Platz fehlt (rund 20 KB): beim Start mit
+ * Konto, also vor jedem Widerruf, ohne Netz aus dem Vorrat des Service Workers.
+ * Kommt es nicht an, bleibt es offen wie ohne Netz und lädt beim nächsten Anlass
+ * erneut (`lib/bausteine.ts`).
  */
 export function useShareRetraction(): void {
   const { mode, store, syncTarget, foreign } = useAppData()
