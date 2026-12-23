@@ -377,7 +377,8 @@
     "changeNoBasis": "Cette fois, on ne peut pas dire si l'écart dépasse ta variation habituelle. Tu trouveras la raison sous « Ton évolution ».",
     "rankBetween": "Dans le groupe « {{group}} », entre {{from}} et {{to}} personnes sur 100 font moins bien que toi.",
     "rankAbove": "Dans le groupe « {{group}} », au moins {{from}} personnes sur 100 font moins bien que toi. La source n’est pas plus précise.",
-    "rankBelow": "Dans le groupe « {{group}} », au plus {{to}} personnes sur 100 font moins bien que toi. La source n’est pas plus précise."
+    "rankBelow": "Dans le groupe « {{group}} », au plus {{to}} personnes sur 100 font moins bien que toi. La source n’est pas plus précise.",
+    "changeNoiseHeld": "{{change}} d'écart avec tes mesures précédentes. Seul plus de {{limit}} dépasserait ta variation habituelle."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Vitesse moyenne sur la distance. Sur les sprints courts départ arrêté, elle contient aussi la phase d'accélération.",
@@ -563,10 +564,10 @@
     "repeat": "Répéter le test un autre jour aide à savoir s'il persiste : un recul isolé peut aussi être dû au hasard.",
     "declined": "{{name}} : {{amount}} {{unit}} moins bien, au-delà de l'erreur de mesure (prouvé à partir de {{limit}} {{unit}}).",
     "held": {
-      "above": "Depuis le {{date}}, la dernière mesure de chaque jour de test est nettement au-dessus de la valeur antérieure.",
-      "below": "Depuis le {{date}}, la dernière mesure de chaque jour de test est nettement en dessous de la valeur antérieure.",
-      "aboveLower": "Depuis le {{date}}, la dernière mesure de chaque jour de test est nettement au-dessus de la valeur antérieure. Pour ce test, une valeur plus basse est meilleure.",
-      "belowLower": "Depuis le {{date}}, la dernière mesure de chaque jour de test est nettement en dessous de la valeur antérieure. Pour ce test, une valeur plus basse est meilleure."
+      "above": "Du {{from}} au {{to}}, chaque mesure comparable (la dernière de chaque jour) était nettement au-dessus de la moyenne des {{n}} mesures précédentes.",
+      "below": "Du {{from}} au {{to}}, chaque mesure comparable (la dernière de chaque jour) était nettement en dessous de la moyenne des {{n}} mesures précédentes.",
+      "aboveLower": "Du {{from}} au {{to}}, chaque mesure comparable (la dernière de chaque jour) était nettement au-dessus de la moyenne des {{n}} mesures précédentes. Pour ce test, une valeur plus basse est meilleure.",
+      "belowLower": "Du {{from}} au {{to}}, chaque mesure comparable (la dernière de chaque jour) était nettement en dessous de la moyenne des {{n}} mesures précédentes. Pour ce test, une valeur plus basse est meilleure."
     },
     "otherWithin": "Autres tests évalués : aucun changement au-delà de l'erreur de mesure ({{count}})."
   },
@@ -3476,7 +3477,8 @@
       "title": "Rapport du bloc",
       "count": "{{done}} séances sur {{planned}} prévues terminées",
       "noMetrics": "Ce bloc n'a pas de mesure à la fin.",
-      "note": "Le rapport met plan et mesure côte à côte. Il ne dit pas si le plan a causé un changement."
+      "note": "Le rapport met plan et mesure côte à côte. Il ne dit pas si le plan a causé un changement.",
+      "noiseHeld": "Variation de {{change}}, dans l'erreur de mesure (prouvée à partir de {{limit}})."
     },
     "close": "Clore le bloc",
     "next": {
@@ -7965,5 +7967,8 @@
     "repsFirst30": "Plus de répétitions dans les 30 premières secondes qu’au total. Vérifie les deux nombres.",
     "fvPair": "Charge ajoutée et hauteur de saut vont ensemble. Avec une seule des deux, ce saut ne compte pas.",
     "aborted": "L’essai a été interrompu."
+  },
+  "year": {
+    "noGainHeld": "Par rapport à la première mesure de l'année, aucun test évalué ne montre un changement au-delà de ta variation habituelle."
   }
 }

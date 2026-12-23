@@ -571,7 +571,9 @@ export function confirmationOf(results: StoredResult[], result: StoredResult, op
 export interface HeldChange {
   /** Zeitpunkt der Messung, die gemeldet wurde. */
   since: string
-  /** Vergleichswert dieser Meldung. */
+  /** Zeitpunkt der Messung, bis zu der gerechnet wurde. Danach kann es neuere geben, darum steht dieses Ende immer im Satz. */
+  until: string
+  /** Vergleichswert dieser Meldung: das Mittel der `count` Messungen davor. */
   base: ComparisonBase
   verdict: 'better' | 'worse'
   /** Die Werte liegen über dem Vergleichswert. Bei «weniger ist besser» heisst das schlechter. */
@@ -596,6 +598,9 @@ export interface HeldChange {
  */
 export function heldChange(results: StoredResult[], result: StoredResult): HeldChange | null {
   if (result.score == null || !getTest(result.testSlug)) return null
+  // Je Tag gilt die letzte Messung. Gibt es an diesem Tag eine spätere, trägt nur sie die Angabe.
+  const like = underSameConditions(comparableResults(results, result.testSlug, undefined, result), result)
+  if (like.some((r) => r.performedAt > result.performedAt && dayOf(r) === dayOf(result))) return null
   const before = onePerDay(underSameConditions(earlierComparable(results, result), result), result).slice(-COMPARISON_WINDOW)
   for (let i = before.length - 1; i >= 0; i--) {
     const { verdict, basis, base, difference, detectable } = changeReport(results, before[i])
@@ -607,7 +612,7 @@ export function heldChange(results: StoredResult[], result: StoredResult): HeldC
     })
     if (!holds) continue
     const today = changeReport(results, result).verdict
-    return today === (verdict === 'better' ? 'worse' : 'better') ? null : { since: before[i].performedAt, base, verdict, above }
+    return today === (verdict === 'better' ? 'worse' : 'better') ? null : { since: before[i].performedAt, until: result.performedAt, base, verdict, above }
   }
   return null
 }

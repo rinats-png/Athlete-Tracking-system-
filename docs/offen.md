@@ -968,7 +968,7 @@ für Athleten (643 → 810) liessen sich so nicht nachstellen.
 ## Veränderung hält an (Zweig `cloud/b-gestuetzt`, 23.12.)
 
 - Gebaut nach der Regel der Gegenprüfung VER-3: Bestätigt die Wiederholung einen Rückgang oder Fortschritt, sagt die App das mit Datum, statt nur «innerhalb der Schwankung». Urteile und Zählungen unverändert. Umfang: `docs/sprint/GESTUETZTE-VERAENDERUNG.md`.
-- Prüfung durch eine andere Sitzung: Ja, mit Nachbesserungen (Wortlaut, Leistungsprofil, Blockbericht); diese sind eingebaut, aber nicht nachgeprüft. Offen: Gesamtlauf, Durchsicht der Übersetzungen.
+- Zweite Prüfung am Stand 30761603: Nein (Satz bei alten Ergebnissen und Blöcken falsch, Widerspruch daneben, Wortlaut). Behoben: Der Satz nennt Anfang und Ende, vergleichbare Messungen und das Mittel als Vergleichswert. Noch nicht nachgeprüft. Offen: Gesamtlauf, Durchsicht der Übersetzungen.
 - Der Formulierungsdienst (`supabase/functions/_shared/phrase.ts`) lässt die neuen Angaben `heldAbove`, `heldBelow` und `otherWithin` durch, seine Anweisung erklärt sie dem Sprachmodell aber nicht. Änderung und Auslieferung nur mit Freigabe des Betreibers.
 - Trainernachweis und Testziel zeigen die Angabe nicht. Stärken und Entwicklungsmöglichkeiten (`cloud/b-staerken`) können `heldChange` nach der Übernahme lesen.
 - Die Regel ist eine KYDON-Regel ohne wissenschaftliche Quelle.

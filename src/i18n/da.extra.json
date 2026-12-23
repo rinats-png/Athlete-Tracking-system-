@@ -377,7 +377,8 @@
     "changeNoBasis": "Denne gang kan man ikke sige, om forskellen er mere end din sædvanlige variation. Årsagen står under »Din udvikling«.",
     "rankBetween": "I gruppen “{{group}}” klarer mellem {{from}} og {{to}} ud af 100 personer sig dårligere end dig.",
     "rankAbove": "I gruppen “{{group}}” klarer mindst {{from}} ud af 100 personer sig dårligere end dig. Kilden er ikke mere præcis.",
-    "rankBelow": "I gruppen “{{group}}” klarer højst {{to}} ud af 100 personer sig dårligere end dig. Kilden er ikke mere præcis."
+    "rankBelow": "I gruppen “{{group}}” klarer højst {{to}} ud af 100 personer sig dårligere end dig. Kilden er ikke mere præcis.",
+    "changeNoiseHeld": "{{change}} forskel til dine målinger før. Først mere end {{limit}} ville være mere end din sædvanlige variation."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gennemsnitshastighed over distancen. I korte sprints fra stående start indeholder den også accelerationsfasen.",
@@ -563,10 +564,10 @@
     "repeat": "At gentage testen en anden dag hjælper med at afklare, om den varer ved: En enkelt tilbagegang kan også være tilfældig.",
     "declined": "{{name}}: {{amount}} {{unit}} dårligere, over målefejlen (påvist fra {{limit}} {{unit}}).",
     "held": {
-      "above": "Siden {{date}} ligger den sidste måling på hver måledag tydeligt over den tidligere værdi.",
-      "below": "Siden {{date}} ligger den sidste måling på hver måledag tydeligt under den tidligere værdi.",
-      "aboveLower": "Siden {{date}} ligger den sidste måling på hver måledag tydeligt over den tidligere værdi. I denne test er lavere bedre.",
-      "belowLower": "Siden {{date}} ligger den sidste måling på hver måledag tydeligt under den tidligere værdi. I denne test er lavere bedre."
+      "above": "Fra {{from}} til {{to}} lå hver sammenlignelig måling (den sidste pr. dag) tydeligt over gennemsnittet af de {{n}} målinger før.",
+      "below": "Fra {{from}} til {{to}} lå hver sammenlignelig måling (den sidste pr. dag) tydeligt under gennemsnittet af de {{n}} målinger før.",
+      "aboveLower": "Fra {{from}} til {{to}} lå hver sammenlignelig måling (den sidste pr. dag) tydeligt over gennemsnittet af de {{n}} målinger før. I denne test er lavere bedre.",
+      "belowLower": "Fra {{from}} til {{to}} lå hver sammenlignelig måling (den sidste pr. dag) tydeligt under gennemsnittet af de {{n}} målinger før. I denne test er lavere bedre."
     },
     "otherWithin": "Øvrige vurderede tests: ingen ændring ud over målefejlen ({{count}})."
   },
@@ -3476,7 +3477,8 @@
       "title": "Blokrapport",
       "count": "{{done}} af {{planned}} planlagte sessioner afsluttet",
       "noMetrics": "Denne blok har ingen måling til sidst.",
-      "note": "Rapporten stiller plan og måling side om side. Den siger ikke, om planen forårsagede en ændring."
+      "note": "Rapporten stiller plan og måling side om side. Den siger ikke, om planen forårsagede en ændring.",
+      "noiseHeld": "Ændring på {{change}}, inden for målefejlen (påvist fra {{limit}})."
     },
     "close": "Afslut blok",
     "next": {
@@ -7965,5 +7967,8 @@
     "repsFirst30": "Flere gentagelser i de første 30 s end i alt. Tjek begge tal.",
     "fvPair": "Ekstra belastning og springhøjde hører sammen. Med kun den ene tæller dette spring ikke.",
     "aborted": "Forsøget blev afbrudt."
+  },
+  "year": {
+    "noGainHeld": "Sammenlignet med årets første måling viser ingen vurderet test en ændring ud over din sædvanlige variation."
   }
 }

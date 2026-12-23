@@ -377,7 +377,8 @@
     "changeNoBasis": "Denne gangen kan det ikke sies om forskjellen er mer enn din vanlige variasjon. Grunnen står under «Din utvikling».",
     "rankBetween": "I gruppen «{{group}}» presterer mellom {{from}} og {{to}} av 100 personer svakere enn deg.",
     "rankAbove": "I gruppen «{{group}}» presterer minst {{from}} av 100 personer svakere enn deg. Kilden er ikke mer presis.",
-    "rankBelow": "I gruppen «{{group}}» presterer høyst {{to}} av 100 personer svakere enn deg. Kilden er ikke mer presis."
+    "rankBelow": "I gruppen «{{group}}» presterer høyst {{to}} av 100 personer svakere enn deg. Kilden er ikke mer presis.",
+    "changeNoiseHeld": "{{change}} forskjell fra målingene dine før. Først mer enn {{limit}} ville være mer enn din vanlige variasjon."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gjennomsnittshastighet over distansen. I korte sprinter fra stående start inneholder den også akselerasjonsfasen.",
@@ -563,10 +564,10 @@
     "repeat": "Å gjenta testen en annen dag hjelper med å avklare om den varer: En enkelt nedgang kan også være tilfeldig.",
     "declined": "{{name}}: {{amount}} {{unit}} dårligere, over målefeilen (påvist fra {{limit}} {{unit}}).",
     "held": {
-      "above": "Siden {{date}} ligger den siste målingen på hver måledag tydelig over den tidligere verdien.",
-      "below": "Siden {{date}} ligger den siste målingen på hver måledag tydelig under den tidligere verdien.",
-      "aboveLower": "Siden {{date}} ligger den siste målingen på hver måledag tydelig over den tidligere verdien. I denne testen er lavere bedre.",
-      "belowLower": "Siden {{date}} ligger den siste målingen på hver måledag tydelig under den tidligere verdien. I denne testen er lavere bedre."
+      "above": "Fra {{from}} til {{to}} lå hver sammenlignbar måling (den siste per dag) tydelig over gjennomsnittet av de {{n}} målingene før.",
+      "below": "Fra {{from}} til {{to}} lå hver sammenlignbar måling (den siste per dag) tydelig under gjennomsnittet av de {{n}} målingene før.",
+      "aboveLower": "Fra {{from}} til {{to}} lå hver sammenlignbar måling (den siste per dag) tydelig over gjennomsnittet av de {{n}} målingene før. I denne testen er lavere bedre.",
+      "belowLower": "Fra {{from}} til {{to}} lå hver sammenlignbar måling (den siste per dag) tydelig under gjennomsnittet av de {{n}} målingene før. I denne testen er lavere bedre."
     },
     "otherWithin": "Øvrige vurderte tester: ingen endring utover målefeilen ({{count}})."
   },
@@ -3476,7 +3477,8 @@
       "title": "Blokkrapport",
       "count": "{{done}} av {{planned}} planlagte økter fullført",
       "noMetrics": "Denne blokken har ingen måling til slutt.",
-      "note": "Rapporten setter plan og måling side om side. Den sier ikke om planen forårsaket en endring."
+      "note": "Rapporten setter plan og måling side om side. Den sier ikke om planen forårsaket en endring.",
+      "noiseHeld": "Endring på {{change}}, innenfor målefeilen (påvist fra {{limit}})."
     },
     "close": "Avslutt blokk",
     "next": {
@@ -7965,5 +7967,8 @@
     "repsFirst30": "Flere repetisjoner i de første 30 s enn totalt. Sjekk begge tallene.",
     "fvPair": "Ekstra belastning og hopphøyde hører sammen. Med bare den ene teller ikke dette hoppet.",
     "aborted": "Forsøket ble avbrutt."
+  },
+  "year": {
+    "noGainHeld": "Sammenlignet med årets første måling viser ingen vurdert test en endring utover din vanlige variasjon."
   }
 }

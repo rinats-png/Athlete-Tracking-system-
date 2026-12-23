@@ -506,7 +506,7 @@ const NEXT_PHASE: Record<Phase, Phase> = { GPP: 'BUILD', BUILD: 'SPECIFIC', SPEC
 
 export interface NextBlockSuggestion {
   phase: Phase
-  /** Messungen, die den Block nicht belegt verändert haben oder noch fehlen: bleiben als offene Lücke. */
+  /** Messungen ohne belegte Verbesserung. Hält eine frühere Verbesserung an, steht der Test nicht hier. */
   unproven: string[]
   missing: string[]
 }
@@ -519,7 +519,7 @@ export interface NextBlockSuggestion {
 export function nextBlockSuggestion(block: StoredTrainingBlock, report: BlockReport): NextBlockSuggestion {
   return {
     phase: NEXT_PHASE[block.phase],
-    unproven: report.metrics.filter((m) => m.status === 'measured' && m.report && m.report.verdict !== 'better').map((m) => m.metric),
+    unproven: report.metrics.filter((m) => m.status === 'measured' && m.report && m.report.verdict !== 'better' && m.report.held?.verdict !== 'better').map((m) => m.metric),
     missing: report.metrics.filter((m) => m.status === 'open').map((m) => m.metric),
   }
 }

@@ -73,8 +73,8 @@ export interface HeldTest {
   situation: ChangeSituation
 }
 
-/** «Veränderung hält an» als Fakt: nur Test, Tag und Seite, kein Urteil. */
-export const heldFact = (slug: string, held: HeldChange): Fact => ({ key: held.above ? 'heldAbove' : 'heldBelow', params: { slug, day: resultDay(held.since) } })
+/** «Veränderung hält an» als Fakt: Test, Zeitraum, Zahl der Vergleichsmessungen und Seite, kein Urteil. */
+export const heldFact = (slug: string, held: HeldChange): Fact => ({ key: held.above ? 'heldAbove' : 'heldBelow', params: { slug, firstDay: resultDay(held.since), lastDay: resultDay(held.until), points: held.base.count } })
 
 /**
  * Die Lagen als Fakten für Brief und Wochenrückblick. Tests mit anhaltender Veränderung stehen einzeln da und

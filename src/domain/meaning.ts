@@ -166,14 +166,14 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
     lines.push(change.points < MIN_POINTS_FOR_VERDICT ? { key: 'changeUnknown', params: { points: change.points } } : { key: 'changeNoBasis' })
   } else {
     lines.push({
-      key: change.verdict === 'within_noise' ? 'changeNoise' : change.verdict === 'better' ? 'changeBetter' : 'changeWorse',
+      key: change.verdict === 'within_noise' ? (change.held ? 'changeNoiseHeld' : 'changeNoise') : change.verdict === 'better' ? 'changeBetter' : 'changeWorse',
       params: {
         change: formatChange(result.testSlug, change, locale, { signed: false }),
         // Dieselbe Grenze wie unter «Deine Entwicklung».
         limit: formatLimit(result.testSlug, change, locale),
       },
     })
-    if (change.held) lines.push({ key: 'held', fullKey: heldKey(result.testSlug, change.held), params: { date: formatDate(change.held.since, locale) } })
+    if (change.held) lines.push({ key: 'held', fullKey: heldKey(result.testSlug, change.held), params: { from: formatDate(change.held.since, locale), to: formatDate(change.held.until, locale), n: change.held.base.count } })
   }
 
   // --- 3. Was der Wert nicht sagt -----------------------------------------

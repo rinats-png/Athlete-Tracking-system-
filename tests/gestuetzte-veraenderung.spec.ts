@@ -7,11 +7,13 @@ import { changeCounts, recentChanges } from '../src/domain/performanceView'
 import { ratingContextOf } from '../src/domain/referenceSelection'
 import { goalProgress } from '../src/domain/testGoal'
 import { yearReview } from '../src/domain/yearReview'
+import { readFileSync } from 'node:fs'
 import { answer } from '../src/domain/askKydon'
 import { changeReport, heldChange, heldKey } from '../src/domain/change'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredData, StoredResult } from '../src/lib/store/localStore'
 import { sanitizeFacts } from '../supabase/functions/_shared/phrase'
+import { PLAN_OFF_REASON, PLAN_ON } from './helpers'
 import { messung, openStore } from './trainerDemo'
 
 /**
@@ -41,6 +43,14 @@ const woche = (results: StoredResult[]) =>
 const frage = (question: 'changed' | 'whyUnchanged' | 'development', results: StoredResult[]) =>
   answer(question, { athlete: { profile: emptyData().athletes[0].profile, results, workouts: [] }, reminders: { remindersEnabled: false, reminderIntervalDays: {} }, testSlug: 'cooper_12min' }, HEUTE).facts.map((f) => f.key)
 const haelt = (werte: number[]) => { const r = reihe(werte); return heldChange(r, r.at(-1)!) }
+
+/** Zeitraum mit Anfang und Ende, vergleichbare Messungen, benannter Vergleichswert. `tage`: Abstand der Messungen in Zehnerschritten. */
+const satzBis = (schritte: number, ende = 0) => {
+  const tag = (d: number) => new Intl.DateTimeFormat('de', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(HEUTE.getTime() - d * 86_400_000)).replace(/\./g, '\\.')
+  return new RegExp(`Vom ${tag(1 + (ende + schritte) * 10)} bis ${tag(1 + ende * 10)} lag jede vergleichbare Messung \\(je Tag die letzte\\) deutlich unter dem Mittel der 4 Messungen davor\\.`)
+}
+/** Sätze, die der Angabe daneben widersprechen. */
+const WIDERSPRUCH = /Veränderung ist nicht belegt|zählt deshalb nicht als Veränderung|nicht belegen lässt|Kein beurteilter Test hat sich/
 
 test.describe('Regel', () => {
   for (const [name, neu, verdict, above] of [['Rückgang', [2200, 2190, 2195, 2205, 2198], 'worse', false], ['Fortschritt', [3200, 3210, 3190, 3205, 3195], 'better', true]] as const) {
@@ -85,6 +95,13 @@ test.describe('Regel', () => {
     s[6] = { ...s[6], protocol: { ...s[6].protocol, method: 'anders' } as StoredResult['protocol'] }
     expect(heldChange(s, s[7])).toMatchObject({ verdict: 'worse', since: s[5].performedAt })
   })
+  test('7b. Die frühere von zwei Messungen eines Tages trägt keine Angabe, der Satz spricht von der letzten', () => {
+    const r = reihe(ZWEITE)
+    const spaeter = { ...r[6], id: 'abends', score: 2700, performedAt: new Date(Date.parse(r[6].performedAt) + 3_600_000).toISOString() }
+    expect(heldChange(r, r[6])).not.toBeNull()
+    expect(heldChange([...r, spaeter], r[6])).toBeNull()
+    expect(heldChange([...r, spaeter], spaeter)).toBeNull()
+  })
   test('8. Weniger ist besser: der Satz sagt es dazu', () => {
     const zeit = [3.2, 3.21, 3.19, 3.2, 3.21, 2.8, 2.81].map((v, i) => ({ ...reihe([...VORHER, 1, 1])[i], testSlug: 'sprint_20m', score: v, values: { bestS: v }, metrics: { sprint20mS: v }, protocol: undefined }) as unknown as StoredResult)
     const held = heldChange(zeit, zeit[6])
@@ -125,15 +142,16 @@ for (const [name, werte] of [['zweite', ZWEITE], ['dritte', DRITTE]] as const) {
     test('Bildschirme: der Satz mit Datum steht da, die Verneinung nicht', async ({ page }) => {
       await page.clock.setFixedTime(HEUTE)
       await openStore(page, bestand(reihe(werte)))
-      const satz = /Seit .*2026 liegt an allen Messtagen jeweils die letzte Messung deutlich unter dem früheren Wert\./
+      const satz = satzBis(werte.length - 6)
       for (const [pfad, ort] of [['/woche', 'week-win'], ['/brief', 'brief-finding'], ['/analyse/jahr', 'year-development'], ['/verlauf/test/cooper_12min', 'history-held'], ['/performance', 'perf-trend-held']] as const) {
         await page.goto(pfad)
         await expect(page.getByTestId(ort), pfad).toContainText(satz)
-        await expect(page.getByTestId(ort), pfad).not.toContainText(/Kein beurteilter Test hat sich/)
+        await expect(page.getByTestId(ort), pfad).not.toContainText(WIDERSPRUCH)
       }
       await page.goto(`/ergebnis/c-${werte.length - 1}`)
       await expect(page.getByTestId('development-held')).toContainText(satz)
       await expect(page.getByTestId('noise-advantage')).toHaveCount(0)
+      await expect(page.locator('main')).not.toContainText(WIDERSPRUCH)
       await expect(page.getByTestId('development-note-confirmation')).toHaveCount(0)
       for (const pfad of ['/einseiter', '/bericht']) {
         await page.goto(pfad)
@@ -151,7 +169,7 @@ test('Neben der Angabe steht für die übrigen Tests «keine Veränderung» mit 
 })
 
 test('Der Formulierungsdienst nimmt die neuen Fakten an', () => {
-  expect(sanitizeFacts([{ key: 'heldBelow', params: { slug: 'cooper_12min', day: '2026-06-04' } }, { key: 'otherWithin', params: { count: 2 } }])).not.toBeNull()
+  expect(sanitizeFacts([{ key: 'heldBelow', params: { slug: 'cooper_12min', firstDay: '2026-06-04', lastDay: '2026-06-14', points: 4 } }, { key: 'otherWithin', params: { count: 2 } }])).not.toBeNull()
 })
 
 test('Gegenprobe: zurück auf dem alten Niveau bleibt «innerhalb»', () => {
@@ -159,3 +177,52 @@ test('Gegenprobe: zurück auf dem alten Niveau bleibt «innerhalb»', () => {
   expect(woche(r)).toContain('allWithin')
   expect(yearReview(r, [], 2026).situations).toMatchObject({ within: 1, drop: 0 })
 })
+
+test.describe('Spätere Messungen wieder auf dem alten Niveau', () => {
+  // c-5 und c-6 tief, danach drei Messungen auf dem alten Niveau.
+  const danach = reihe([...ZWEITE, 2700, 2705, 2695])
+
+  test('Alte Ergebnisseite: der Satz endet mit dem Tag jener Messung', async ({ page }) => {
+    await page.clock.setFixedTime(HEUTE)
+    await openStore(page, bestand(danach))
+    await page.goto('/ergebnis/c-6')
+    await expect(page.getByTestId('development-held')).toContainText(satzBis(1, 3))
+    await expect(page.locator('main')).not.toContainText(/Seit [^.]*\. ?\S* ?2026 (liegt|liegen)/)
+    await page.goto('/verlauf/test/cooper_12min')
+    await expect(page.getByTestId('history-held')).toHaveCount(0)
+  })
+
+  test('Blockbericht und Entwicklung der Blöcke: Zeitraum bis zum Retest, kein «nicht belegt» daneben', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    await page.clock.setFixedTime(HEUTE)
+    const d = bestand(danach)
+    const at = '2026-03-23T08:00:00.000Z'
+    // Retest-Fenster 27. April bis 18. Mai: die jüngste Messung darin ist c-6 vom 15. Mai.
+    d.athletes[0].trainingBlocks = [{ id: 'b1', family: 'combat_grappling', disciplineId: 'judo', phase: 'BUILD', startDay: '2026-03-23', weeks: 6, retestMetrics: ['cooper_12min'], sessions: [], completions: [], status: 'closed', createdAt: at, updatedAt: at }] as never
+    await openStore(page, d)
+    for (const [pfad, ort] of [['/plan/block', 'block-metric-cooper_12min'], ['/plan/entwicklung', 'dev-metric-b1-cooper_12min']] as const) {
+      await page.goto(pfad)
+      await expect(page.getByTestId(ort), pfad).toContainText(satzBis(1, 3))
+      await expect(page.getByTestId(ort), pfad).not.toContainText(WIDERSPRUCH)
+    }
+  })
+})
+
+for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'sv', 'nb', 'da']) {
+  test(`Sprache ${lang}: Zeitraum, Zahl der Vergleichsmessungen und kein Widerspruch`, async ({ page }) => {
+    const texte = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8'))
+    for (const satz of Object.values(texte.change.held) as string[]) for (const p of ['{{from}}', '{{to}}', '{{n}}']) expect(satz).toContain(p)
+    await page.clock.setFixedTime(HEUTE)
+    await openStore(page, bestand(reihe(ZWEITE)))
+    await page.evaluate((l) => localStorage.setItem('kydon.locale', l), lang)
+    await page.goto('/ergebnis/c-6')
+    const held = page.getByTestId('development-held')
+    const anfang = (texte.change.held.below as string).split('{{from}}')[0]
+    await expect(held).toContainText(anfang)
+    await expect(held).toContainText(/\b4\b/)
+    await expect(held).not.toContainText('{{')
+    // Der letzte Satz von «changeNoise» sagt «zählt nicht als Veränderung».
+    const nein = (texte.meaning.changeNoise as string).split('{{limit}}')[1].split('. ').slice(1).join('. ')
+    await expect(page.locator('main')).not.toContainText(nein)
+  })
+}

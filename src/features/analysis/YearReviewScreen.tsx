@@ -183,7 +183,7 @@ export function YearReviewScreen() {
             )}
             {headline !== 'changed' && (
               <p className="text-ink-secondary">
-                {t(headline === 'all_within' || headline === 'judged_within' ? 'year.noGain' : CARD_SENTENCE[headline])}
+                {t(headline === 'all_within' || headline === 'judged_within' ? (heldChanges.length > 0 ? 'year.noGainHeld' : 'year.noGain') : CARD_SENTENCE[headline])}
               </p>
             )}
             {review.biggestDrop && (
