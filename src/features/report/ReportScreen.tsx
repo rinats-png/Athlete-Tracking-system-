@@ -362,7 +362,7 @@ export function ReportScreen() {
           </tbody>
         </table>
         </div>
-        <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">{t('coverage.explain')}</p>
+        <p className="mt-2 text-[12px] print:text-[11px] leading-relaxed text-ink-muted">{t('coverage.explain')}</p>
       </Section>
 
       <Section no={++sectionNo} title={t('report.measurements')}>
@@ -391,7 +391,7 @@ export function ReportScreen() {
                   <th role="rowheader" scope="row" className="text-left font-normal hyphens-auto max-sm:font-semibold max-sm:[overflow-wrap:anywhere]">
                     {pick(test?.name, locale) ?? result.testSlug}
                     {/* Handzeit und Lichtschranke stehen nie ohne Angabe untereinander. */}
-                    <span className="block text-[12px] text-ink-muted"><MethodLine result={result} /></span>
+                    <span className="block text-[12px] print:text-[11px] text-ink-muted"><MethodLine result={result} /></span>
                   </th>
                   <td role="cell" data-label={t('report.date')} className="num">
                     {formatDate(result.performedAt, locale)}
@@ -402,7 +402,7 @@ export function ReportScreen() {
                   </td>
                   <td role="cell" data-label={t('report.comparison')} className="num" data-rule={reference?.ruleId}>
                     {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
-                    <span className="block text-[12px] text-ink-muted" data-testid={`report-group-${result.testSlug}`}>
+                    <span className="block text-[12px] print:text-[11px] text-ink-muted" data-testid={`report-group-${result.testSlug}`}>
                       {reference ? pick(reference.comparison.entry.cohortLabel, locale) : t('report.selfOnly')}
                       {reference && !candidate && ` · ${t('report.anchorOnly')}`}
                       {candidate && isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
@@ -411,7 +411,7 @@ export function ReportScreen() {
                   </td>
                   <td role="cell" data-label={t('table.quality')}>
                     {t(`quality.status.${quality.status}`)}
-                    {quality.reasons.filter((r) => WHY_NO_VALUE.has(r)).map((r) => <span key={r} className="block text-[12px] text-ink-muted">{t(r)}</span>)}
+                    {quality.reasons.filter((r) => WHY_NO_VALUE.has(r)).map((r) => <span key={r} className="block text-[12px] print:text-[11px] text-ink-muted">{t(r)}</span>)}
                   </td>
                 </tr>
               )
@@ -453,7 +453,7 @@ export function ReportScreen() {
                     </td>
                     <td role="cell" data-label={t('analysis.changeFirstLatest')} className="num">
                       {formatChange(row.testSlug, row.judged, locale)}
-                      <span className="block text-[12px] text-ink-muted">
+                      <span className="block text-[12px] print:text-[11px] text-ink-muted">
                         {verdictNote(row.judged)} ({t('analysis.overDays', { count: row.daysBetween })})
                       </span>
                       <JudgedLimit result={row.current} judged={row.judged} />
@@ -504,7 +504,7 @@ export function ReportScreen() {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
+          <p className="mt-2 text-[12px] print:text-[11px] leading-relaxed text-ink-muted">
             {t('insights.findingsMethod')}
           </p>
         </Section>
@@ -550,7 +550,7 @@ export function ReportScreen() {
                         : row.judged == null
                           ? '—'
                           : formatChange(row.testSlug, row.judged, locale)}
-                    {row.judged && <span className="block text-[12px] text-ink-muted">{verdictNote(row.judged)}</span>}
+                    {row.judged && <span className="block text-[12px] print:text-[11px] text-ink-muted">{verdictNote(row.judged)}</span>}
                   </td>
                 </tr>
               ))}
@@ -563,7 +563,7 @@ export function ReportScreen() {
       {assessment?.readiness && (
         <Section no={++sectionNo} title={t('readiness.title')}>
           <ReadinessBreakdown readiness={assessment.readiness} ageYears={age} dense />
-          <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
+          <p className="mt-1 text-[12px] print:text-[11px] leading-relaxed text-ink-muted">
             {t('readiness.disclaimer')}
           </p>
         </Section>
@@ -601,7 +601,7 @@ export function ReportScreen() {
               </li>
             ))}
           </ol>
-          <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
+          <p className="mt-2 text-[12px] print:text-[11px] leading-relaxed text-ink-muted">
             {t('emphasis.disclaimer')}
           </p>
         </Section>
@@ -627,9 +627,9 @@ export function ReportScreen() {
           er wird nicht als Erfolg gezeigt, nur weil er gesetzt wurde. */}
       {openFocuses.length > 0 && (
         <Section no={++sectionNo} title={t('focus.reportTitle')}>
-          <p className="mb-2 text-[12px] leading-relaxed text-ink-muted">{t('focus.reportIntro')}</p>
+          <p className="mb-2 text-[12px] print:text-[11px] leading-relaxed text-ink-muted">{t('focus.reportIntro')}</p>
           <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
-          <table role="table" className="report-stack report-table text-[12px] leading-relaxed">
+          <table role="table" className="report-stack report-table text-[12px] print:text-[11px] leading-relaxed">
             <thead role="rowgroup">
               <tr role="row">
                 <th role="columnheader" scope="col">{t('focus.priorityLabel')}</th>
@@ -674,7 +674,7 @@ export function ReportScreen() {
             </tbody>
           </table>
           </div>
-          <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
+          <p className="mt-2 text-[12px] print:text-[10px] leading-relaxed text-ink-muted">
             {t('focus.notATrainingPlan')}
           </p>
         </Section>
@@ -692,7 +692,7 @@ export function ReportScreen() {
       )}
 
       <Section no={++sectionNo} title={t('report.method')}>
-        <ul className="space-y-1 text-[12px] leading-relaxed text-ink-secondary">
+        <ul className="space-y-1 text-[12px] print:text-[11px] leading-relaxed text-ink-secondary">
           <li>{t('report.methodConfidence')}</li>
           <li>{t('report.methodNorms')}</li>
           <li>{t('report.methodDerived')}</li>
@@ -706,7 +706,7 @@ export function ReportScreen() {
           sie ersetzen müsste (§81). */}
       {usedFormulas.length > 0 && (
         <Section no={++sectionNo} title={t('report.formulas')}>
-          <ul className="space-y-1.5 text-[12px] leading-relaxed text-ink-secondary">
+          <ul className="space-y-1.5 text-[12px] print:text-[11px] leading-relaxed text-ink-secondary">
             {usedFormulas.map((f) => (
               <li key={f.metricKey}>
                 <span className="font-semibold text-ink">{t(`metrics.${f.metricKey}`)}</span>{' '}
@@ -722,7 +722,7 @@ export function ReportScreen() {
       )}
 
       {/* Zusammenhalten: das Wortzeichen steht nie allein auf einer letzten Seite. */}
-      <footer className="mt-7 break-inside-avoid border-t border-line pt-3 text-[12px] leading-relaxed text-ink-muted">
+      <footer className="mt-7 break-inside-avoid border-t border-line pt-3 text-[12px] print:text-[10px] leading-relaxed text-ink-muted">
         <p>{t('assessments.disclaimer')}</p>
         {data.branding.footer && <p className="mt-1">{data.branding.footer}</p>}
         {/* Das Wortzeichen schliesst das Dokument, wie es die Landeseite tut —
