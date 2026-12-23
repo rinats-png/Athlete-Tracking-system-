@@ -1,0 +1,21 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "src/lib/store/quarantine.ts",
+  "src/features/dashboard/DataLoadNotice.tsx",
+  "src/lib/store/schema.ts"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "RET-1",
+ "titel": "Verschwundene Testtage zurückholen (Temperatur), Liste gleicher Fallen",
+ "wer": "Formelabgleich E",
+ "fehler": "testtag-temperatur",
+ "abnahme": "Prüfung Profil, zweimal Laden ohne Doppel",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:56Z",
+ "seit": "2026-12-23T16:56Z",
+ "aktiv": "2026-12-23T16:56Z"
+}
