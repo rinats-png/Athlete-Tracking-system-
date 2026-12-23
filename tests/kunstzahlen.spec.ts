@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openDemo, readDict } from './helpers'
+import { openDemo, openGuest, readDict } from './helpers'
+import { availabilitySignals } from '../src/domain/availability'
+import { emptyData } from '../src/lib/store/schema'
+import type { StoredAssessment, StoredAthlete } from '../src/lib/store/localStore'
 
 /**
  * Keine zusammengefassten Kunstzahlen in der Anzeige (Produktdoktrin §9, §10, §14).
@@ -16,6 +19,49 @@ async function alsTrainer(page: Page) {
     localStorage.setItem('kydon.data.v1', JSON.stringify(d))
   })
 }
+
+test.describe('Bereitschaft ohne Prozent', () => {
+  test('Erfassen und Anzeige beim Testtermin zeigen nur die Einzelantworten', async ({ page }) => {
+    await openGuest(page)
+    await page.goto('/diagnostik/neu', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Diagnostik anlegen' }).click()
+    await page.getByRole('button', { name: 'Erfassen' }).click()
+    await page.getByLabel('Motivation').fill('9')
+    const formular = page.locator('main')
+    await expect(formular).toContainText('1 von 6 Fragen beantwortet')
+    await expect(formular).not.toContainText(/\d\s*%|Zusammenfassung/)
+    await page.getByRole('button', { name: 'Übernehmen' }).click()
+    const block = page.getByTestId('readiness-summary')
+    await expect(block.locator('[data-part="motivation"]')).toContainText('9/10')
+    await expect(block).not.toContainText(/\d\s*%|Zusammenfassung/)
+  })
+
+  const termin = (day: string, angaben: Record<string, number>): StoredAssessment =>
+    ({
+      id: `a-${day}`, title: null, batterySlug: null, performedOn: day, status: 'completed', plannedTestSlugs: [],
+      readiness: { sleepMinutes: null, sleepQuality: null, fatigue: null, stress: null, soreness: null, motivation: null, ...angaben, recordedAt: `${day}T08:00:00.000Z` },
+      nextAssessmentOn: null, createdAt: `${day}T08:00:00.000Z`, completedAt: `${day}T10:00:00.000Z`,
+    }) as StoredAssessment
+  const person = (assessments: StoredAssessment[]): StoredAthlete => ({ ...emptyData().athletes[0], id: 'a', name: 'a', assessments })
+
+  test('Verfügbarkeit vergleicht nur Termine mit denselben beantworteten Fragen', () => {
+    const gut = (d: string) => termin(d, { motivation: 9, sleepQuality: 9 })
+    // Andere Fragen, deutlich tiefer: kein Vergleich mit den Terminen davor.
+    const anders = (d: string) => termin(d, { fatigue: 9, stress: 9 })
+    const [s] = availabilitySignals([person([gut('2026-01-01'), gut('2026-02-01'), anders('2026-03-01'), anders('2026-04-01')])])
+    expect(s.status).toBe('insufficient')
+    expect(s.points).toBe(2)
+    // Dazwischenliegende andere Termine werden übergangen.
+    const tief = (d: string) => termin(d, { motivation: 2, sleepQuality: 2 })
+    const [t] = availabilitySignals([person([gut('2026-01-01'), gut('2026-02-01'), gut('2026-03-01'), tief('2026-04-01'), anders('2026-04-15'), tief('2026-05-01')])])
+    expect(t.status).toBe('declining')
+    expect(t.points).toBe(5)
+  })
+
+  test('der Hinweis beim Trainer trägt keine Bereitschaftszahlen', () => {
+    for (const sprache of SPRACHEN) expect.soft(readDict(sprache).coachDash.signals.declining, sprache).not.toMatch(/\{\{(latest|baseline|drop)\}\}|%/)
+  })
+})
 
 test.describe('Trainernachweis ohne Median über Tests', () => {
   test('die Kennzahlen nennen nur Anzahlen', async ({ page }) => {

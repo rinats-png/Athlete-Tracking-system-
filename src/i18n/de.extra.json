@@ -606,10 +606,10 @@
     },
     "signals": {
       "availability": "Verfügbarkeit",
-      "availabilityIntro": "Selbsteinschätzung über die Termine. Ein Anlass für ein Gespräch — keine Freigabe, keine Sperre.",
-      "declining": "{{name}}: {{latest}} nach zuvor {{baseline}} — {{drop}} Punkte unter der eigenen Linie, zwei Termine in Folge.",
+      "availabilityIntro": "Selbsteinschätzung über die Termine. Verglichen werden nur Termine mit denselben beantworteten Fragen. Ein Anlass für ein Gespräch — keine Freigabe, keine Sperre.",
+      "declining": "{{name}}: Selbsteinschätzung an zwei Terminen in Folge deutlich unter der eigenen Linie.",
       "steady": "Niemand liegt zurzeit unter seiner eigenen Linie.",
-      "insufficient": "Für einen Trend braucht es drei Selbsteinschätzungen je Athlet.",
+      "insufficient": "Für einen Trend braucht es je Athlet drei Selbsteinschätzungen mit denselben beantworteten Fragen.",
       "newcomers": "Neuzugänge",
       "newcomersIntro": "Nach einem Termin eingeordnet — nicht nach sechs Monaten Hinschauen.",
       "newcomer": "seit {{days}} Tagen · {{results}} Messungen · {{covered}} von {{total}} Achsen belegt",
@@ -1935,10 +1935,6 @@
     "measureStrap": "HRV mit Brustgurt messen"
   },
   "readiness": {
-    "summary": "Zusammenfassung",
-    "summaryBasis_one": "aus {{count}} Angabe, gleich gewichtet",
-    "summaryBasis_other": "aus {{count}} Angaben, gleich gewichtet",
-    "equalWeights": "gleich gewichtet",
     "lean": {
       "favourable": "günstig",
       "middle": "mittel",
@@ -1963,12 +1959,11 @@
       "soreness": "1 = keiner, 10 = stark",
       "motivation": "1 = keine, 10 = sehr hoch"
     },
-    "score": "Bereitschaft",
     "basis": "{{answered}} von {{total}} Fragen beantwortet",
     "noAnswers": "Noch keine Frage beantwortet.",
     "save": "Übernehmen",
     "skip": "Überspringen",
-    "disclaimer": "Alle Angaben sind Selbsteinschätzungen an einem Tag, keine Messwerte. Die Bereitschaft ist das ungewichtete Mittel der beantworteten Fragen — eine Gewichtung liesse sich nicht begründen. KYDON leitet daraus keine Trainingsfreigabe und keine gesundheitliche Bewertung ab.",
+    "disclaimer": "Alle Angaben sind Selbsteinschätzungen an einem Tag, keine Messwerte. Jede Angabe steht für sich. KYDON leitet daraus keine Trainingsfreigabe und keine gesundheitliche Bewertung ab.",
     "sleepRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Für diese eine Nacht gilt unter 6 h als «ungünstig», ab 7 h als «günstig».",
     "sleepRuleMinor": "KYDON-Regel, nicht wissenschaftlich geprüft: Für diese eine Nacht gilt unter 8 h (bis 12 Jahre unter 9 h) als «ungünstig». Die Stundengrenzen nutzt die US-Behörde CDC für den üblichen Schlaf."
   },

@@ -606,10 +606,10 @@
     },
     "signals": {
       "availability": "Tilgængelighed",
-      "availabilityIntro": "Selvvurdering på tværs af sessioner. En anledning til en samtale — ikke en frigivelse, ikke et forbud.",
-      "declining": "{{name}}: {{latest}} efter {{baseline}} før — {{drop}} point under egen linje, to sessioner i træk.",
+      "availabilityIntro": "Selvvurdering på tværs af sessioner. Kun sessioner med de samme besvarede spørgsmål sammenlignes. En anledning til en samtale — ikke en frigivelse, ikke et forbud.",
+      "declining": "{{name}}: selvvurderingen ligger tydeligt under egen linje i to sessioner i træk.",
       "steady": "Ingen ligger i øjeblikket under egen linje.",
-      "insufficient": "En tendens kræver tre selvvurderinger pr. atlet.",
+      "insufficient": "En tendens kræver tre selvvurderinger pr. atlet med de samme besvarede spørgsmål.",
       "newcomers": "Nye",
       "newcomersIntro": "Indplaceret efter én session — ikke efter seks måneders observation.",
       "newcomer": "i {{days}} dage · {{results}} målinger · {{covered}} af {{total}} akser dækket",
@@ -1935,10 +1935,6 @@
     "measureStrap": "Mål HRV med brystbælte"
   },
   "readiness": {
-    "summary": "Sammenfatning",
-    "summaryBasis_one": "fra {{count}} angivelse, ligeligt vægtet",
-    "summaryBasis_other": "fra {{count}} angivelser, ligeligt vægtet",
-    "equalWeights": "ligeligt vægtet",
     "lean": {
       "favourable": "gunstig",
       "middle": "middel",
@@ -1963,12 +1959,11 @@
       "soreness": "1 = ingen, 10 = kraftig",
       "motivation": "1 = ingen, 10 = meget høj"
     },
-    "score": "Parathed",
     "basis": "{{answered}} af {{total}} spørgsmål besvaret",
     "noAnswers": "Intet spørgsmål besvaret endnu.",
     "save": "Anvend",
     "skip": "Spring over",
-    "disclaimer": "Alle indtastninger er selvvurderinger på én dag, ikke målinger. Parathed er det uvægtede gennemsnit af de besvarede spørgsmål — en vægtning kunne ikke begrundes. KYDON udleder hverken træningsfrigivelse eller helbredsvurdering af dette.",
+    "disclaimer": "Alle indtastninger er selvvurderinger på én dag, ikke målinger. Hvert svar står for sig selv. KYDON udleder hverken træningsfrigivelse eller helbredsvurdering af dette.",
     "sleepRule": "KYDON-regel, ikke videnskabeligt efterprøvet: For denne ene nat regnes under 6 t som »ugunstigt« og fra 7 t som »gunstigt«.",
     "sleepRuleMinor": "KYDON-regel, ikke videnskabeligt efterprøvet: For denne ene nat regnes under 8 t (til og med 12 år under 9 t) som »ugunstigt«. Den amerikanske myndighed CDC bruger disse timegrænser for den sædvanlige søvn."
   },

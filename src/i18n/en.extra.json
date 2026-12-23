@@ -606,10 +606,10 @@
     },
     "signals": {
       "availability": "Availability",
-      "availabilityIntro": "Self-assessment across sessions. A reason for a conversation — not a clearance, not a ban.",
-      "declining": "{{name}}: {{latest}} after {{baseline}} before — {{drop}} points below their own line, two sessions in a row.",
+      "availabilityIntro": "Self-assessment across sessions. Only sessions with the same questions answered are compared. A reason for a conversation — not a clearance, not a ban.",
+      "declining": "{{name}}: self-assessment clearly below their own line at two sessions in a row.",
       "steady": "Nobody currently sits below their own line.",
-      "insufficient": "A trend needs three self-assessments per athlete.",
+      "insufficient": "A trend needs three self-assessments per athlete with the same questions answered.",
       "newcomers": "Newcomers",
       "newcomersIntro": "Placed after one session — not after six months of watching.",
       "newcomer": "for {{days}} days · {{results}} measurements · {{covered}} of {{total}} axes covered",
@@ -1935,10 +1935,6 @@
     "measureStrap": "Measure HRV with a chest strap"
   },
   "readiness": {
-    "summary": "Summary",
-    "summaryBasis_one": "from {{count}} entry, equally weighted",
-    "summaryBasis_other": "from {{count}} entries, equally weighted",
-    "equalWeights": "equally weighted",
     "lean": {
       "favourable": "favourable",
       "middle": "middle",
@@ -1963,12 +1959,11 @@
       "soreness": "1 = none, 10 = severe",
       "motivation": "1 = none, 10 = very high"
     },
-    "score": "Readiness",
     "basis": "{{answered}} of {{total}} questions answered",
     "noAnswers": "No question answered yet.",
     "save": "Apply",
     "skip": "Skip",
-    "disclaimer": "All entries are self-assessments on one day, not measurements. Readiness is the unweighted mean of the questions answered — a weighting could not be justified. KYDON derives no training clearance and no health assessment from this.",
+    "disclaimer": "All entries are self-assessments on one day, not measurements. Each entry stands on its own. KYDON derives no training clearance and no health assessment from this.",
     "sleepRule": "KYDON rule, not scientifically reviewed: For this single night, under 6 h counts as “unfavourable”, 7 h or more as “favourable”.",
     "sleepRuleMinor": "KYDON rule, not scientifically reviewed: For this single night, under 8 h (up to age 12, under 9 h) counts as “unfavourable”. The US agency CDC uses these hour limits for usual sleep."
   },

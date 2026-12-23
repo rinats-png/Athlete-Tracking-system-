@@ -606,10 +606,10 @@
     },
     "signals": {
       "availability": "Beschikbaarheid",
-      "availabilityIntro": "Zelfbeoordeling over sessies heen. Een aanleiding voor een gesprek — geen vrijgave, geen verbod.",
-      "declining": "{{name}}: {{latest}} na eerder {{baseline}} — {{drop}} punten onder de eigen lijn, twee sessies op rij.",
+      "availabilityIntro": "Zelfbeoordeling over sessies heen. Alleen sessies met dezelfde beantwoorde vragen worden vergeleken. Een aanleiding voor een gesprek — geen vrijgave, geen verbod.",
+      "declining": "{{name}}: zelfbeoordeling twee sessies op rij duidelijk onder de eigen lijn.",
       "steady": "Niemand zit momenteel onder de eigen lijn.",
-      "insufficient": "Een trend vereist drie zelfbeoordelingen per atleet.",
+      "insufficient": "Een trend vereist per atleet drie zelfbeoordelingen met dezelfde beantwoorde vragen.",
       "newcomers": "Nieuwkomers",
       "newcomersIntro": "Geplaatst na één sessie — niet na zes maanden kijken.",
       "newcomer": "sinds {{days}} dagen · {{results}} metingen · {{covered}} van {{total}} assen gedekt",
@@ -1935,10 +1935,6 @@
     "measureStrap": "HRV meten met borstband"
   },
   "readiness": {
-    "summary": "Samenvatting",
-    "summaryBasis_one": "uit {{count}} gegeven, gelijk gewogen",
-    "summaryBasis_other": "uit {{count}} gegevens, gelijk gewogen",
-    "equalWeights": "gelijk gewogen",
     "lean": {
       "favourable": "gunstig",
       "middle": "gemiddeld",
@@ -1963,12 +1959,11 @@
       "soreness": "1 = geen, 10 = ernstig",
       "motivation": "1 = geen, 10 = zeer hoog"
     },
-    "score": "Gereedheid",
     "basis": "{{answered}} van {{total}} vragen beantwoord",
     "noAnswers": "Nog geen vraag beantwoord.",
     "save": "Toepassen",
     "skip": "Overslaan",
-    "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Gereedheid is het ongewogen gemiddelde van de beantwoorde vragen — een weging was niet te verantwoorden. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af.",
+    "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Elk antwoord staat op zichzelf. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af.",
     "sleepRule": "KYDON-regel, niet wetenschappelijk getoetst: Voor deze ene nacht geldt minder dan 6 uur als «ongunstig», vanaf 7 uur als «gunstig».",
     "sleepRuleMinor": "KYDON-regel, niet wetenschappelijk getoetst: Voor deze ene nacht geldt minder dan 8 uur (tot en met 12 jaar minder dan 9 uur) als «ongunstig». De Amerikaanse dienst CDC gebruikt deze uurgrenzen voor de gebruikelijke slaap."
   },

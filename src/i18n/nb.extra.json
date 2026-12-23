@@ -606,10 +606,10 @@
     },
     "signals": {
       "availability": "Tilgjengelighet",
-      "availabilityIntro": "Egenvurdering på tvers av økter. En grunn til en samtale — ikke en klarering, ikke et forbud.",
-      "declining": "{{name}}: {{latest}} etter {{baseline}} før — {{drop}} poeng under egen linje, to økter på rad.",
+      "availabilityIntro": "Egenvurdering på tvers av økter. Bare økter med de samme besvarte spørsmålene sammenlignes. En grunn til en samtale — ikke en klarering, ikke et forbud.",
+      "declining": "{{name}}: egenvurderingen ligger tydelig under egen linje i to økter på rad.",
       "steady": "Ingen ligger for tiden under egen linje.",
-      "insufficient": "En trend krever tre egenvurderinger per utøver.",
+      "insufficient": "En trend krever tre egenvurderinger per utøver med de samme besvarte spørsmålene.",
       "newcomers": "Nykommere",
       "newcomersIntro": "Plassert etter én økt — ikke etter seks måneders observasjon.",
       "newcomer": "i {{days}} dager · {{results}} målinger · {{covered}} av {{total}} akser dekket",
@@ -1935,10 +1935,6 @@
     "measureStrap": "Mål HRV med pulsbelte"
   },
   "readiness": {
-    "summary": "Sammendrag",
-    "summaryBasis_one": "fra {{count}} opplysning, likt vektet",
-    "summaryBasis_other": "fra {{count}} opplysninger, likt vektet",
-    "equalWeights": "likt vektet",
     "lean": {
       "favourable": "gunstig",
       "middle": "middels",
@@ -1963,12 +1959,11 @@
       "soreness": "1 = ingen, 10 = kraftig",
       "motivation": "1 = ingen, 10 = svært høy"
     },
-    "score": "Dagsform",
     "basis": "{{answered}} av {{total}} spørsmål besvart",
     "noAnswers": "Ingen spørsmål besvart ennå.",
     "save": "Bruk",
     "skip": "Hopp over",
-    "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Dagsform er det uvektede snittet av de besvarte spørsmålene — en vekting lot seg ikke begrunne. KYDON utleder verken treningsklarering eller helsevurdering av dette.",
+    "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Hvert svar står for seg. KYDON utleder verken treningsklarering eller helsevurdering av dette.",
     "sleepRule": "KYDON-regel, ikke vitenskapelig vurdert: For denne ene natten regnes under 6 t som «ugunstig» og fra 7 t som «gunstig».",
     "sleepRuleMinor": "KYDON-regel, ikke vitenskapelig vurdert: For denne ene natten regnes under 8 t (til og med 12 år under 9 t) som «ugunstig». Den amerikanske etaten CDC bruker disse timegrensene for vanlig søvn."
   },

@@ -606,10 +606,10 @@
     },
     "signals": {
       "availability": "Disponibilidad",
-      "availabilityIntro": "Autoevaluación a lo largo de las sesiones. Un motivo para una conversación — no una autorización, no una prohibición.",
-      "declining": "{{name}}: {{latest}} tras {{baseline}} antes — {{drop}} puntos por debajo de su propia línea, dos sesiones seguidas.",
+      "availabilityIntro": "Autoevaluación a lo largo de las sesiones. Solo se comparan sesiones con las mismas preguntas respondidas. Un motivo para una conversación — no una autorización, no una prohibición.",
+      "declining": "{{name}}: autoevaluación claramente por debajo de su propia línea en dos sesiones seguidas.",
       "steady": "Nadie está ahora mismo por debajo de su propia línea.",
-      "insufficient": "Una tendencia necesita tres autoevaluaciones por atleta.",
+      "insufficient": "Una tendencia necesita tres autoevaluaciones por atleta con las mismas preguntas respondidas.",
       "newcomers": "Recién llegados",
       "newcomersIntro": "Situados tras una sesión — no tras seis meses de observación.",
       "newcomer": "desde hace {{days}} días · {{results}} mediciones · {{covered}} de {{total}} ejes cubiertos",
@@ -1935,10 +1935,6 @@
     "measureStrap": "Medir la VFC con banda pectoral"
   },
   "readiness": {
-    "summary": "Resumen",
-    "summaryBasis_one": "de {{count}} dato, con igual peso",
-    "summaryBasis_other": "de {{count}} datos, con igual peso",
-    "equalWeights": "con igual peso",
     "lean": {
       "favourable": "favorable",
       "middle": "intermedio",
@@ -1963,12 +1959,11 @@
       "soreness": "1 = ninguna, 10 = intensas",
       "motivation": "1 = ninguna, 10 = muy alta"
     },
-    "score": "Disposición",
     "basis": "{{answered}} de {{total}} preguntas respondidas",
     "noAnswers": "Aún no se ha respondido ninguna pregunta.",
     "save": "Aplicar",
     "skip": "Omitir",
-    "disclaimer": "Todas las entradas son autoevaluaciones de un día, no mediciones. La disposición es la media no ponderada de las preguntas respondidas — una ponderación no podría justificarse. KYDON no deriva de esto ninguna autorización para entrenar ni ninguna valoración de salud.",
+    "disclaimer": "Todas las entradas son autoevaluaciones de un día, no mediciones. Cada dato se muestra por separado. KYDON no deriva de esto ninguna autorización para entrenar ni ninguna valoración de salud.",
     "sleepRule": "Regla de KYDON, sin revisión científica: Para esta sola noche, menos de 6 h cuenta como «desfavorable» y a partir de 7 h como «favorable».",
     "sleepRuleMinor": "Regla de KYDON, sin revisión científica: Para esta sola noche, menos de 8 h (hasta los 12 años, menos de 9 h) cuenta como «desfavorable». La agencia estadounidense CDC usa estos límites de horas para el sueño habitual."
   },

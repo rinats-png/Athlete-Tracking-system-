@@ -606,10 +606,10 @@
     },
     "signals": {
       "availability": "Tillgänglighet",
-      "availabilityIntro": "Självskattning över flera tillfällen. Ett skäl till samtal — inget klartecken, inget förbud.",
-      "declining": "{{name}}: {{latest}} efter {{baseline}} tidigare — {{drop}} poäng under sin egen linje, två tillfällen i rad.",
+      "availabilityIntro": "Självskattning över flera tillfällen. Bara tillfällen med samma besvarade frågor jämförs. Ett skäl till samtal — inget klartecken, inget förbud.",
+      "declining": "{{name}}: självskattningen ligger tydligt under den egna linjen vid två tillfällen i rad.",
       "steady": "Ingen ligger just nu under sin egen linje.",
-      "insufficient": "En trend kräver tre självskattningar per atlet.",
+      "insufficient": "En trend kräver tre självskattningar per atlet med samma besvarade frågor.",
       "newcomers": "Nykomlingar",
       "newcomersIntro": "Placerade efter ett tillfälle — inte efter sex månaders observation.",
       "newcomer": "sedan {{days}} dagar · {{results}} mätningar · {{covered}} av {{total}} axlar täckta",
@@ -1935,10 +1935,6 @@
     "measureStrap": "Mät HRV med pulsband"
   },
   "readiness": {
-    "summary": "Sammanfattning",
-    "summaryBasis_one": "från {{count}} uppgift, lika viktad",
-    "summaryBasis_other": "från {{count}} uppgifter, lika viktade",
-    "equalWeights": "lika viktade",
     "lean": {
       "favourable": "gynnsamt",
       "middle": "medel",
@@ -1963,12 +1959,11 @@
       "soreness": "1 = ingen, 10 = svår",
       "motivation": "1 = ingen, 10 = mycket hög"
     },
-    "score": "Readiness",
     "basis": "{{answered}} av {{total}} frågor besvarade",
     "noAnswers": "Ingen fråga besvarad ännu.",
     "save": "Använd",
     "skip": "Hoppa över",
-    "disclaimer": "Alla poster är självskattningar en viss dag, inte mätningar. Readiness är det oviktade medelvärdet av de besvarade frågorna — en viktning gick inte att motivera. KYDON härleder varken träningsklartecken eller hälsobedömning ur detta.",
+    "disclaimer": "Alla poster är självskattningar en viss dag, inte mätningar. Varje svar står för sig. KYDON härleder varken träningsklartecken eller hälsobedömning ur detta.",
     "sleepRule": "KYDON-regel, inte vetenskapligt granskad: För den här enda natten räknas under 6 h som ”ogynnsamt” och från 7 h som ”gynnsamt”.",
     "sleepRuleMinor": "KYDON-regel, inte vetenskapligt granskad: För den här enda natten räknas under 8 h (upp till 12 år under 9 h) som ”ogynnsamt”. Den amerikanska myndigheten CDC använder dessa timgränser för vanlig sömn."
   },
