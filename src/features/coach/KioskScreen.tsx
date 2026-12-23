@@ -356,11 +356,12 @@ export function KioskScreen() {
           )}
 
           {/* Die Liste bleibt auch nach dem letzten Wert: so ist ein bewusster Neuversuch möglich. */}
+          {/* Nach «Speichern» steht sie, wo eben der Knopf war: der zweite Tipp eines Doppeltipps (detail ≥ 2) wählt niemanden. */}
           {!selectedAthlete && roster.length > 0 && (
             <>
               <RosterFilter filter={filter} className="mb-3" />
               {hasNext && (
-              <Button variant="primary" size="lg" className="mb-3 min-h-16 w-full text-[18px]" onClick={() => { const n = nextOpen(callable(), new Set([...done, ...skipped]), null); if (n) pick1(n) }} data-testid="kiosk-next-open">
+              <Button variant="primary" size="lg" className="mb-3 min-h-16 w-full text-[18px]" onClick={(e) => { const n = nextOpen(callable(), new Set([...done, ...skipped]), null); if (n && e.detail < 2) pick1(n) }} data-testid="kiosk-next-open">
                 {t('kiosk.nextOpen')}
                 <ChevronRight size={20} aria-hidden />
               </Button>
@@ -374,7 +375,7 @@ export function KioskScreen() {
                       <button
                         type="button"
                         disabled={isBlocked}
-                        onClick={() => pick1(a.id)}
+                        onClick={(e) => { if (e.detail < 2) pick1(a.id) }}
                         data-testid={`kiosk-athlete-${a.id}`}
                         className={cn('flex min-h-16 w-full items-center gap-3 rounded-[18px] border px-4 text-left text-[17px]', isDone ? 'border-accent bg-accent-quiet' : 'border-line bg-surface', isBlocked && 'opacity-50')}
                       >
