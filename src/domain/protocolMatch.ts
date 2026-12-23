@@ -1,6 +1,7 @@
-import { sameDevice } from '@/domain/reactionTime'
+import { sameDevice } from '@/domain/sameDevice'
 import { PRESET_METHODS, PROTOCOL_VERSION } from '@/data/protocolV1'
 import { getTest } from '@/data/testCatalog'
+import { VARIANT_NOT_SEPARATING } from '@/data/testVariants'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -100,7 +101,7 @@ export function protocolKey(result: StoredResult): string {
     ...(CONDITION_FIELDS[result.testSlug] ?? []).map((key) => result.values[key] ?? null),
     // Andere Vorgaben sind eine andere Messung (Regel wie in change.ts). Bei Runden zählen auch Pause und Rundenzahl.
     roundCount(result),
-    ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice').map((f) => result.values[f.key] ?? null),
+    ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice' && !VARIANT_NOT_SEPARATING.has(f.key)).map((f) => result.values[f.key] ?? null),
   ])
 }
 

@@ -302,7 +302,7 @@
   "meaning": {
     "title": "Vad betyder det här?",
     "hint": "Beräknat ur dina mätningar och, där en sådan finns, den angivna jämförelsegruppen. Inget av detta är ett medicinskt utlåtande.",
-    "percentile": "Av 100 personer ur gruppen ”{{group}}” skulle ungefär {{below}} ligga under ditt värde och {{above}} över.",
+    "percentile": "Av 100 värden ur gruppen ”{{group}}” skulle ungefär {{below}} ligga under ditt värde och {{above}} över.",
     "band": "Källan placerar värdet i bandet ”{{band}}”, i förhållande till {{group}}. Det ger ingen percentil.",
     "noReference": "Det finns ingen publicerad jämförelsegrupp för det här testet. Värdet säger något om dig jämfört med dig själv — och appen påstår inget mer här.",
     "changeFirst": "Ingen tidigare mätning ännu: från den andra ser du skillnaden, från den femte också om den är mer än din vanliga variation.",
@@ -321,15 +321,15 @@
       "median": "Gruppmedian: {{median}}",
       "alone": "Ingen annan i truppen har mätt det här testet ännu. Från två mätningar visas en jämförelse här."
     },
-    "percentileModel": "Uppskattning från medelvärde och spridning: av 100 personer i gruppen ”{{group}}” skulle cirka ≈{{below}} ligga under ditt värde och ≈{{above}} över.",
+    "percentileModel": "Uppskattning från medelvärde och spridning: av 100 värden i gruppen ”{{group}}” skulle cirka ≈{{below}} ligga under ditt värde och ≈{{above}} över.",
     "limitSwim": "För att nästa mätning ska gå att jämföra: samma bassäng, simsätt, starttyp, tidtagning och tid på dagen.",
     "changeFirstProtocol": "Ännu ingen tidigare mätning under samma förhållanden. Mätningar med annan metod, annat protokoll eller annan belastning visar ingen förändring hos dig, utan en annan mätning.",
-    "percentileLower": "Av 100 personer ur gruppen ”{{group}}” skulle ungefär {{above}} ligga över ditt värde och {{below}} under. Här är det lägre värdet det bättre.",
-    "percentileModelLower": "Uppskattning från medelvärde och spridning: av 100 personer i gruppen ”{{group}}” skulle cirka ≈{{above}} ligga över ditt värde och ≈{{below}} under. Här är det lägre värdet det bättre.",
+    "percentileLower": "Av 100 värden ur gruppen ”{{group}}” skulle ungefär {{above}} ligga över ditt värde och {{below}} under. Här är det lägre värdet det bättre.",
+    "percentileModelLower": "Uppskattning från medelvärde och spridning: av 100 värden i gruppen ”{{group}}” skulle cirka ≈{{above}} ligga över ditt värde och ≈{{below}} under. Här är det lägre värdet det bättre.",
     "changeNoBasis": "Den här gången går det inte att säga om skillnaden är mer än din vanliga variation. Orsaken står under ”Din utveckling”."
   },
   "metricMeaning": {
-    "avg_velocity_m_s": "Medelhastighet över distansen. I korta sprinter innehåller den också accelerationsfasen.",
+    "avg_velocity_m_s": "Medelhastighet över distansen. I korta sprinter från stående start innehåller den också accelerationsfasen.",
     "fatigue_index_percent": "Prestationsfallet över insatsen, i procent. Det beskriver förloppet inom just detta test, inte uttröttbarhet i allmänhet.",
     "ftp_watt": "Den effekt som kan hållas under längre tid, skattad från ett 20-minutersavsnitt. Den beror på den effektmätare som används.",
     "grip_asymmetry_percent": "Skillnaden mellan händerna, i procent. En sidoskillnad är en observation, ingen diagnos.",
@@ -347,7 +347,8 @@
     "station_total_s": "De åtta stationerna sammanlagt, utan löpningar och växlingar.",
     "run_decay_percent": "Hur mycket långsammare löpning 7–8 var än löpning 1–2, i procent. Lägre betyder: tempot håller över loppet.",
     "total_actions": "Alla aktioner över ronderna sammanlagt.",
-    "round_decay_percent": "Hur många färre aktioner sista ronden hade än den första, i procent. Lägre betyder: jämnt ända till slutet."
+    "round_decay_percent": "Hur många färre aktioner sista ronden hade än den första, i procent. Lägre betyder: jämnt ända till slutet.",
+    "grip_mean_kg": "Medelvärdet av värdena för den starkare och den svagare handen. Beräknas bara om båda händerna har mätts."
   },
   "pricing": {
     "eyebrow": "Profil",
@@ -660,7 +661,6 @@
     "export": "Exportera",
     "import": "Importera",
     "importFailed": "Filen kunde inte läsas.",
-    "loadDemo": "Ladda demodata",
     "reset": "Radera alla data",
     "resetConfirm": "Verkligen radera allt?",
     "resetYes": "Ja, radera",
@@ -1074,7 +1074,16 @@
     "rangeAbove": "över percentil {{percentile}}",
     "rangeBelow": "under percentil {{percentile}}",
     "rangeBetween": "mellan percentil {{from}} och {{to}}",
-    "readByAi": "Värdena har lästs två gånger ur källan av en AI, ännu inte granskade av en fackperson."
+    "nearCenter": "inom mittområdet",
+    "centerRange": "{{value}} (95 %-intervall {{from}} till {{to}})",
+    "smallSample": "{{center}} {{value}} · litet urval, {{n}} personer",
+    "fieldQuarter": {
+      "1": "Nedersta fjärdedelen inom tävlingsfältet",
+      "2": "Andra fjärdedelen nedifrån inom tävlingsfältet",
+      "3": "Andra fjärdedelen uppifrån inom tävlingsfältet",
+      "4": "Översta fjärdedelen inom tävlingsfältet"
+    },
+    "readByAi": "Värdena har lästs eller beräknats två gånger ur källan av en AI, ännu inte granskade av en fackperson."
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -1136,6 +1145,7 @@
     "anchor": "Ankarvärde {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
+    "nAtLeast": "minst {{n}} personer",
     "nUnknown": "n okänt",
     "qualityHint": {
       "A": "A – normtabell eller metaanalys",
@@ -1204,7 +1214,18 @@
       "withdraw": "Återkalla",
       "confirm": "Därmed raderas {{count}} poster i den här kategorin slutgiltigt. Exporten dessförinnan är din enda kopia.",
       "confirmYes": "Återkalla och radera",
-      "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt."
+      "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt.",
+      "open": {
+        "state": "Oklart om det fortfarande gäller",
+        "question": "Appen vet inte om samtycket fortfarande gäller: det har skett en återkallelse på en annan enhet, en ny fras, uppgifter från en fil, eller så saknas dess poster på den här enheten. Tills du säger till visas, överförs och delas inget av det.",
+        "count": "{{category}}, berörda poster på den här enheten: {{count}}. ”Nej” raderar dem slutgiltigt.",
+        "none": "På den här enheten finns inga sådana poster.",
+        "keep": "Ja, det gäller",
+        "drop": "Nej, radera",
+        "no": "Nej",
+        "missing_one": "I kontot finns fortfarande {{count}} sådan post som saknas här. ”Nej” raderar den slutgiltigt.",
+        "missing_other": "I kontot finns fortfarande {{count}} sådana poster som saknas här. ”Nej” raderar dem slutgiltigt."
+      }
     },
     "categories": {
       "lab": "Labbvärden",
@@ -1439,13 +1460,14 @@
     "share": {
       "title": "Dela med en tränare",
       "subtitle": "Per kategori, en i taget, går att dra tillbaka när som helst.",
-      "intro": "En delning är en avskrift av dagens läge, krypterad för just den tränaren. Nya poster når hen först när du uppdaterar den.",
+      "intro": "En delning är en avskrift av dagens läge, krypterad för just den tränaren. Nya poster når hen först när du uppdaterar den. Raderar du en post försvinner den även ur avskriften.",
       "checking": "Kontrollerar …",
       "locked": "Skriv in din fras först. Utan den kan appen inte kryptera något som någon annan kan öppna.",
       "noCoach": "Inget tränarkonto kopplat. En delning går bara till någon du är kopplad till.",
       "noConsent": "Ingen kategori samtyckt till ännu. Du kan bara dela det som finns i dina data.",
       "coachHasNoKey": "Den här tränaren har ännu ingen nyckel. Hen måste logga in en gång med sin fras.",
       "unnamedCoach": "Tränarkonto utan namn",
+      "someCoach": "ett tränarkonto",
       "give": "Dela",
       "refresh": "Uppdatera",
       "revoke": "Dra tillbaka",
@@ -1459,8 +1481,15 @@
         "not_signed_in": "Inte inloggad.",
         "no_envelope": "Ditt nyckelpar kunde inte skapas.",
         "no_coach_key": "Den här tränarens nyckel går inte att nå.",
-        "failed": "Det gick inte."
-      }
+        "failed": "Det gick inte.",
+        "changed": "Samtycket för den här kategorin har ändrats, kanske på en annan enhet. Inget har delats."
+      },
+      "ended": "{{category}} till {{coach}}: appen har dragit tillbaka delningen eftersom det är oklart om samtycket bakom den fortfarande gäller.",
+      "endedEntry": "{{category}} till {{coach}}: du har raderat en post. Appen kunde inte ta bort den enskilt ur avskriften och har därför dragit tillbaka hela delningen.",
+      "endedAgain": "Du kan dela på nytt.",
+      "endedSeen": "Uppfattat",
+      "elsewhere": "Andra delningar från det här kontot",
+      "unknownPerson": "Personen finns inte på den här enheten"
     },
     "shared": {
       "eyebrow": "Tränarområde",
@@ -1473,6 +1502,23 @@
       "unreadable": "Den här delningen hör till ett tidigare nyckelpar och går inte längre att öppna. Idrottaren måste ge den på nytt.",
       "takenAt": "Avskrift från {{date}}",
       "reload": "Ladda om"
+    },
+    "entries": {
+      "title": "Dina poster",
+      "closed": "Du kan alltid se, exportera och ta bort dem.",
+      "open": "Se och ta bort enskilda dagar."
+    },
+    "missing": {
+      "title_one": "På den här enheten saknas {{count}} post som fortfarande finns i kontot.",
+      "title_other": "På den här enheten saknas {{count}} poster som fortfarande finns i kontot.",
+      "why": "Du kanske raderade något här innan appen uppdaterades: den tidigare versionen meddelade inte kontot. Tills du svarar ligger allt kvar i kontot, visas inte här och skickas inte vidare till någon från den här enheten. ”Radera slutgiltigt” gäller på alla enheter. Om du är osäker: återställ och radera sedan posterna en i taget.",
+      "unsure_one": "{{count}} post laddades upp av en annan enhet efter den senaste synkroniseringen här. Den kan vara ny och är därför inte ikryssad.",
+      "unsure_other": "{{count}} poster laddades upp av en annan enhet efter den senaste synkroniseringen här. De kan vara nya och är därför inte ikryssade.",
+      "each": "Visa och välj en i taget",
+      "hint": "”Radera slutgiltigt” raderar de ikryssade posterna på alla enheter, övriga kommer tillbaka.",
+      "uploaded": "uppladdad {{date}}",
+      "restore": "Återställ",
+      "drop": "Radera slutgiltigt"
     }
   },
   "peak": {
@@ -2914,7 +2960,8 @@
       "no_time": "utan tidsstämplar, längden går inte att bestämma",
       "out_of_range": "orimlig starttid (före 2000 eller i framtiden)",
       "unsafe_xml": "innehåller deklarationer som av säkerhetsskäl inte läses"
-    }
+    },
+    "notTaken": "Inte importerat. Meddelandet på den här sidan säger vad som hände med det."
   },
   "coachToday": {
     "eyebrow": "Lagöversikt",
@@ -4711,7 +4758,8 @@
       "offline_one": "Offline: en ändring väntar på den här enheten",
       "offline_other": "Offline: {{count}} ändringar väntar på den här enheten",
       "conflicts_one": "En post behöver ditt beslut",
-      "conflicts_other": "{{count}} poster behöver ditt beslut"
+      "conflicts_other": "{{count}} poster behöver ditt beslut",
+      "removal": "Ditt återkallande är inte helt genomfört än"
     },
     "unsent_one": "Den {{date}} bytte den här enheten till andra data. En post var ännu inte synkroniserad. Den finns bara här: spara den som fil, så kan den importeras i de tidigare uppgifterna.",
     "unsent_other": "Den {{date}} bytte den här enheten till andra data. {{count}} poster var ännu inte synkroniserade. De finns bara här: spara dem som fil, så kan de importeras i de tidigare uppgifterna.",
@@ -4719,7 +4767,43 @@
     "unsentDrop": "Kasta",
     "unsentAsk": "Vill du verkligen kasta? Det går inte att ångra.",
     "unsentDropNow": "Kasta för gott",
-    "unsentFailed": "Den sparade kopian gick inte att läsa."
+    "unsentFailed": "Den sparade kopian gick inte att läsa.",
+    "unsentUnknown_one": "På den här enheten fanns en sparad kopia från {{date}} med en post. Det är inte känt vilket konto den hör till. Den har därför inte tagits över och synkroniseras inte. Är den din, spara den som fil och importera den i din profil.",
+    "unsentUnknown_other": "På den här enheten fanns en sparad kopia från {{date}} med {{count}} poster. Det är inte känt vilket konto den hör till. Den har därför inte tagits över och synkroniseras inte. Är den din, spara den som fil och importera den i din profil.",
+    "foreign": {
+      "window": "Det här fönstret är fortfarande öppet för det tidigare kontot, men nu är ett annat konto inloggat. Därför är innehållet dolt. Något du har börjat skriva in finns kvar bakom och kommer tillbaka så snart det tidigare kontot loggar in. Det går förlorat om du trycker på ”Ladda om”.",
+      "hidden": "Appen visar hälsouppgifter och uppgifter om mående i den här datan bara för kontot som den tillhör.",
+      "begin": "Börja med egen data",
+      "beginHint": "Den nuvarande datan blir kvar på enheten som en sparad kopia för sitt konto.",
+      "copies": "Till dina sparade kopior",
+      "reload": "Ladda om",
+      "kept": "Inte sparat i den här datan. Det du skrev in finns som en sparad kopia på enheten. Du hittar den i profilen under synkronisering.",
+      "lost": "Inte sparat, inte heller som kopia. Låt sidan vara öppen och skriv upp värdet.",
+      "blocked": "Inget ändrat: datan hör till ett annat konto.",
+      "failed": "Den nuvarande datan gick inte att säkerhetskopiera. Inget har ändrats. Frigör utrymme på enheten och försök igen.",
+      "accountStays": "På enheten finns också data från ett annat konto. Den blir kvar här oförändrad.",
+      "wipeTakes": "På enheten finns också data från ett annat konto. Den tas också bort, även det som inte har synkats än."
+    },
+    "gone": {
+      "shown": "”{{name}}” finns inte längre i din data, till exempel för att personen har raderats på en annan enhet. Det du skriver in här hamnar inte hos någon annan. Det blir kvar som en sparad kopia på enheten.",
+      "unnamed": "Den här personen",
+      "absent": "Det du skrev in för {{names}} hör inte längre till någon i din data.",
+      "unsure": "Det går inte längre att se vem det här var för. Kontrollera vem som är vald, tryck på ”Fortsätt” och skriv in det där igen.",
+      "blocked": "Inget ändrat: personen finns inte längre i din data.",
+      "next": "Fortsätt med {{name}}",
+      "go": "Fortsätt",
+      "unit": "Det pågående passet startade innan uppgifterna från ditt konto hade kommit till den här enheten. Kontrollera vem som är vald och tryck på ”Fortsätt”: då hör det till den personen."
+    },
+    "unsentStore": "Den {{date}} började ett annat konto på den här enheten. Sedan dess finns din data här som en sparad kopia, poster: {{count}}. Det som redan var synkat kommer tillbaka från ditt konto. För allt annat sparar du kopian som fil och importerar den i profilen.",
+    "unsentEntered": "Inmatat den {{date}}, när enheten inte kunde spara något eftersom datan hörde till ett annat konto. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i din egen data.",
+    "unsentGone": "Inmatat den {{date}} för en person som inte längre fanns i din data. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i profilen om du vill behålla dem.",
+    "removalOpen": "I ditt konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem vid nästa synkronisering och försöker igen tills servern bekräftar det.",
+    "removalTeam": "I ditt eget konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem så snart den här enheten arbetar med dina egna data igen i stället för teamets.",
+    "unsentDeleted_one": "{{name}} togs bort på en annan enhet och även här den {{date}}. En post fanns bara på den här enheten. Spara den som fil om du vill behålla den.",
+    "unsentDeleted_other": "{{name}} togs bort på en annan enhet och även här den {{date}}. {{count}} poster fanns bara på den här enheten. Spara dem som fil om du vill behålla dem.",
+    "unsentFor": "För: {{names}}",
+    "unsentForMore_one": "För: {{names}} och en person till",
+    "unsentForMore_other": "För: {{names}} och {{count}} personer till"
   },
   "sensitiveConsent": {
     "title": "Synka hälsorelaterade uppgifter",
@@ -5163,7 +5247,10 @@
       "close": "Stäng meddelandet",
       "note": "Sparat automatiskt: avslutat efter 3 timmar utan inmatning, tid fram till sista inmatningen.",
       "bodyPlanned": "Planerat för mer än 3 timmar: avslutat först efter den planerade tiden plus 1 timme utan inmatning och sparat i träningsloggen med {{min}} min – tiden fram till den planerade längden är antagen, kontrollera den. Ansträngningen saknas – fyll i den där, så räknas passet in i belastningen.",
-      "notePlanned": "Sparat automatiskt: planerat {{min}} min, avslutat efter den planerade tiden plus 1 timme utan inmatning; tid fram till den planerade längden antagen – kontrollera den."
+      "notePlanned": "Sparat automatiskt: planerat {{min}} min, avslutat efter den planerade tiden plus 1 timme utan inmatning; tid fram till den planerade längden antagen – kontrollera den.",
+      "emptyTitle": "Pass avslutat: {{title}}",
+      "emptyBody": "Det fanns inget att spara än: inget set och mindre än en minut.",
+      "deleted": "Personen som passet startades för har raderats."
     },
     "say": {
       "restOver": "Vilan är slut"
@@ -7221,6 +7308,11 @@
       "save": "Spara lösenord",
       "expired": "Länken har gått ut eller har redan använts. Begär en ny via ”Glömt lösenordet?” på inloggningsskärmen.",
       "samePassword": "Det nya lösenordet måste skilja sig från det tidigare."
+    },
+    "deleteUnclear": {
+      "body": "Appen vet inte om ditt konto redan är raderat: serverns svar kom inte fram. Försök igen eller logga in på nytt. Om inget av det fungerar längre finns kontot förmodligen inte kvar. Då kan du ta bort allt som hör till det från den här enheten.",
+      "wipe": "Ta bort kontots data från enheten",
+      "warning": "Det som bara finns på den här enheten är sedan borta för gott. Om kontot ändå finns kvar behålls det, och du loggas ut här."
     }
   },
   "nutrition": {
@@ -7242,6 +7334,10 @@
     "note": "Jämförs bara med dina egna mätningar. Testet säger inte varifrån en skillnad kommer.",
     "open_past": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet: det fanns för få jämförbara mätningar före den.",
     "reversed": "I genomsnitt var det den andra sidan i dina tidigare mätningar."
+  },
+  "push": {
+    "offer": "Push är av på den här enheten sedan du loggade ut här. Du kan också slå på det senare under ”Påminnelser”.",
+    "offerLater": "Inte nu"
   },
   "formulaText": {
     "one_rm_kg": {

@@ -31,6 +31,8 @@ export function OutdatedWindow() {
       if (!isOvertaken()) return
       event.preventDefault()
       event.stopImmediatePropagation()
+      // Ein offenes Dialogfenster verdeckt den Hinweis; es geht zu, ohne dass sein Knopf wirkt.
+      target.closest('dialog')?.close()
       box.current?.focus()
     }
     window.addEventListener('click', stop, true)

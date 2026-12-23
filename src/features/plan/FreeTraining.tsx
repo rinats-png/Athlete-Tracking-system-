@@ -246,7 +246,7 @@ function FreePlayer() {
   const fromNav = navState?.session ?? null
   const [resumed] = useState(() => {
     const raw = readActiveWorkout()
-    const d = raw?.kind === 'free' && (raw.athleteId == null || raw.athleteId === activeAthleteId) ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState } | null) : null
+    const d = raw?.kind === 'free' && (raw.athleteId == null || raw.athleteId === activeAthleteId || raw.undecided) ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState } | null) : null
     return d?.session && Array.isArray(d.session.blocks) && (!fromNav || fromNav.id === d.session.id) ? d : null
   })
   const session = fromNav ?? resumed?.session ?? null
@@ -269,8 +269,9 @@ function FreePlayer() {
     if (rpe == null || durationMin == null || minutesProblem) return
     const today = localDay()
     const summary = summarizeSession(log.sets, workouts, catalogKeyOf)
+    // Nicht angenommen: die Einheit bleibt stehen, der Hinweis sagt, wo sie liegt.
+    if (!logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOfSession(session), sets: log.sets })) return
     saved.current = true
-    logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOfSession(session), sets: log.sets })
     run.clear()
     const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: null, summary, distanceM: null, rounds: null, back: '/plan' }
     navigate('/plan/fertig', { state })

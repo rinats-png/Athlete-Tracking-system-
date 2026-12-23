@@ -2,6 +2,8 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState, type Componen
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
+import { ForeignStoreNotice } from '@/features/shared/ForeignStore'
+import { WindowCover } from '@/features/shared/WindowCover'
 import { AthleteToday } from '@/features/today/AthleteToday'
 import { DiagnosticsHub } from '@/features/diagnostics/DiagnosticsHub'
 import { OutdatedWindow } from '@/features/shared/OutdatedWindow'
@@ -55,8 +57,12 @@ function mitTexten<T>(load: () => Promise<T>): Promise<T> {
 }
 const AuthScreen = lazy(() => mitTexten(() => import('@/features/auth/AuthScreen')).then((m) => ({ default: m.AuthScreen })))
 const RecoveryScreen = lazy(() => mitTexten(() => import('@/features/auth/RecoveryScreen')).then((m) => ({ default: m.RecoveryScreen })))
+/** Die Beispieldaten kommen nur, wenn jemand die Demo öffnet, und dann vor dem ersten Bild. */
+const DemoDataProvider = lazy(() =>
+  import('@/data/demoSeed').then((demo) => ({ default: (props: Pick<AppDataProviderProps, 'areaPerWindow' | 'children'>) => <AppDataProvider mode="demo" demo={demo} {...props} /> })),
+)
 const IntroSequence = lazy(() => mitTexten(() => import('@/features/intro/IntroSequence')).then((m) => ({ default: m.IntroSequence })))
-import { AppDataProvider, readMode, writeMode, useAppData, type AppMode } from '@/lib/store/AppDataProvider'
+import { AppDataProvider, readMode, writeMode, useAppData, type AppDataProviderProps, type AppMode } from '@/lib/store/AppDataProvider'
 import i18n, { loadExtra } from '@/i18n'
 import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
@@ -251,9 +257,10 @@ const router = createBrowserRouter([
           { path: 'ernaehrung', element: <Gate feature="nutrition">{screen(() => import('@/features/nutrition/NutritionScreen'), 'NutritionScreen')}</Gate> },
           { path: 'fuel', element: <Gate feature="nutrition">{screen(() => import('@/features/fuel/FuelScreen'), 'FuelScreen')}</Gate> },
           // Die Gesundheitsschicht hat drei Tore: die Stufe hier, das Alter im
-          // Bildschirm, die Einwilligung je Kategorie darin (S5, Art. 9).
-          { path: 'gesundheit', element: <Gate feature="health">{screen(() => import('@/features/health/HealthScreen'), 'HealthScreen')}</Gate> },
-          { path: 'peakweek', element: <Gate feature="peakWeek">{screen(() => import('@/features/health/PeakWeekScreen'), 'PeakWeekScreen')}</Gate> },
+          // Bildschirm, die Einwilligung je Kategorie darin (S5, Art. 9). Widerrufen,
+          // entziehen, löschen und ausgeben hängt an keinem davon (`own`).
+          { path: 'gesundheit', element: <Gate feature="health" own={screen(() => import('@/features/health/OwnHealth'), 'OwnHealth')}>{screen(() => import('@/features/health/HealthScreen'), 'HealthScreen')}</Gate> },
+          { path: 'peakweek', element: <Gate feature="peakWeek" own={screen(() => import('@/features/health/PeakWeekScreen'), 'OwnPeakWeeks')}>{screen(() => import('@/features/health/PeakWeekScreen'), 'PeakWeekScreen')}</Gate> },
           { path: 'sportmodul', element: <Gate feature="sportModule">{screen(() => import('@/features/sport/SportModuleScreen'), 'SportModuleScreen')}</Gate> },
           // Die Trainerseite der Gesundheitsschicht. KEINE Bezahlschranke: Der
           // Trainer liest hier nur, was ein Athlet ihm ausdrücklich freigegeben
@@ -298,6 +305,9 @@ router.subscribe((state) => {
   lastPath = state.location.pathname
   applyPendingUpdate()
 })
+
+/** «Beides»: jedes Fenster bleibt in seinem Bereich, auch wenn ein anderes wechselt. */
+const areaPerWindow = () => isBoth(readAccount())
 
 export default function App() {
   const [account, setAccount] = useState<Account | null>(() => readAccount())
@@ -386,14 +396,21 @@ export default function App() {
     )
   }
 
-  return (
-    <AppDataProvider mode={mode}>
-      <BillingProvider>
-        <RoleFromAccount role={account.role} both={isBoth(account)} />
-        <OnboardingGate />
-      </BillingProvider>
-    </AppDataProvider>
+  const app = (
+    <BillingProvider>
+      <RoleFromAccount role={account.role} both={isBoth(account)} />
+      <OnboardingGate />
+      <WindowCover />
+    </BillingProvider>
   )
+  if (mode === 'demo') {
+    return (
+      <ChunkBoundary><Suspense fallback={null}>
+        <DemoDataProvider areaPerWindow={areaPerWindow}>{app}</DemoDataProvider>
+      </Suspense></ChunkBoundary>
+    )
+  }
+  return <AppDataProvider mode={mode} areaPerWindow={areaPerWindow}>{app}</AppDataProvider>
 }
 
 /**
@@ -424,7 +441,7 @@ function RoleFromAccount({ role, both }: { role: Account['role']; both: boolean 
  * und «alles löschen» führt ehrlich wieder durch den Einstieg.
  */
 function OnboardingGate() {
-  const { data, loadReport } = useAppData()
+  const { data, loadReport, foreign } = useAppData()
   const [target, setTarget] = useState<string | null>(null)
 
   // Die Rolle wird IM Einstieg gewählt — er läuft deshalb für beide. Ein
@@ -435,6 +452,14 @@ function OnboardingGate() {
   // Bestand dieser Sitzung nur ein Platzhalter: kein Einstieg, sondern die
   // App mit der Meldung, dass sie zu alt ist (DataLoadNotice).
   if (data.profile.onboardingCompletedAt == null && !loadReport.fromNewerVersion) {
+    // Der begonnene Einstieg eines anderen Kontos: hier liesse sich nichts speichern.
+    if (foreign === 'store') {
+      return (
+        <main className="mx-auto max-w-xl px-5 py-10">
+          <ForeignStoreNotice link={false} />
+        </main>
+      )
+    }
     return (
       <ChunkBoundary><Suspense fallback={null}>
         <OnboardingFlow onDone={setTarget} />

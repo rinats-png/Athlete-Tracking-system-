@@ -46,6 +46,24 @@ test('hebt ein anderes Fenster den Bestand an, verwirft «Speichern» die Messun
   await expect(page.getByTestId('newer-version-notice')).toBeVisible()
 })
 
+test('ein offenes Dialogfenster geht mit seinem Knopf zu und gibt «Neu laden» frei', async ({ page, context }) => {
+  await openGuest(page)
+  await page.addInitScript(() => localStorage.setItem('kydon.whatsnew.seen', '2026-01-01'))
+  await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+  const fenster = page.getByTestId('whats-new')
+  await expect(fenster).toBeVisible()
+  const zweites = await context.newPage()
+  await zweites.goto('/favicon.svg')
+  await anheben(zweites)
+  const hinweis = page.getByTestId('outdated-window')
+  await expect(hinweis).toHaveCount(1)
+  await fenster.getByRole('button').click()
+  await expect(fenster).toBeHidden()
+  await expect(hinweis).toBeFocused()
+  await hinweis.getByRole('button', { name: 'Neu laden' }).click()
+  await expect(page.getByTestId('newer-version-notice')).toBeAttached()
+})
+
 test('ohne neuere Fassung im anderen Fenster speichert alles wie immer', async ({ page, context }) => {
   await openGuest(page)
   await tippen(page)

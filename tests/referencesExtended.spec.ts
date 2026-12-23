@@ -1,8 +1,10 @@
 import { selectReferences } from '../src/domain/referenceSelection'
 import { expect, test } from '@playwright/test'
-import { REFERENCES, REFERENCE_GAPS, compareToReferences } from '../src/data/references'
+import { REFERENCES, compareToReferences } from '../src/data/references'
+import { REFERENCE_GAPS } from '../src/data/referenceGaps'
 import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
 import { LIBRARY_PROCEDURES } from '../src/data/testProcedureLibrary'
+import { mitSjftKlassen } from './referenceFixture'
 import { rateResult } from '../src/domain/rating'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { revisedVersionOf } from '../src/domain/protocolRevision'
@@ -63,6 +65,13 @@ test.describe('SJFT nach Altersklasse', () => {
     expect(cadet.level).toBeNull()
     expect(cadet.gap).toBe('license_pending')
 
+    // Junioren und Senioren: die Quelle belegt zu wenige verschiedene Personen, auch das steht als Grund da.
+    for (const ageYears of [19, 25]) {
+      const r = rateResult(result('special_judo_fitness_test', {}, { sjft_index: 12.5, totalThrows: 27 }, { ageYears }), context(['judo']))
+      expect([r.comparison, r.level, r.gap], String(ageYears)).toEqual([null, null, 'sample_unproven'])
+    }
+
+    const zurueck = mitSjftKlassen()
     const junior = rateResult(
       result('special_judo_fitness_test', {}, { sjft_index: 12.5, totalThrows: 27 }, { ageYears: 19 }),
       context(['judo']),
@@ -74,10 +83,13 @@ test.describe('SJFT nach Altersklasse', () => {
       context(['judo']),
     )
     expect(senior.comparison?.entry.cohortLabel.de).toContain('Senioren')
+    zurueck()
   })
 
   test('die Metaanalyse nennt alle fünf Stufen, kein «Mittlerer Bereich» mehr', () => {
+    const zurueck = mitSjftKlassen()
     const sjft = REFERENCES.filter((e) => e.testSlug === 'special_judo_fitness_test')
+    zurueck()
     expect(sjft).toHaveLength(4)
     for (const e of sjft) {
       expect(e.bands, e.id).toHaveLength(5)
@@ -126,11 +138,11 @@ test.describe('Perzentiltabellen mit eigenen Stützstellen', () => {
       selectReferences('grip_strength', { gripKg: kg, posture: 1 }, { sex: 'male', ageYears: 10, disciplineIds: [] }).all.find(
         (c) => c.ruleId === 'grip-dodds-male-10',
       )?.comparison
-    expect(at(11)?.percentile, 'unter P10 darf die Tabelle nichts sagen').toBeNull()
-    expect(at(23)?.percentile, 'über P90 ebenso wenig').toBeNull()
-    expect(at(15)?.percentile).toBeCloseTo(25, 5)
+    expect(at(11)?.orientationPercentile ?? null, 'unter P10 darf die Tabelle nichts sagen').toBeNull()
+    expect(at(23)?.orientationPercentile ?? null, 'über P90 ebenso wenig').toBeNull()
+    expect(at(15)?.orientationPercentile).toBeCloseTo(25, 5)
     // Innerhalb der Reihe linear: 18,5 kg liegt in der Mitte zwischen P50 und P75.
-    expect(at(18.5)?.percentile).toBeCloseTo(62.5, 5)
+    expect(at(18.5)?.orientationPercentile).toBeCloseTo(62.5, 5)
   })
 
   test('die Standardreihe klemmt weiterhin an den Rändern', () => {

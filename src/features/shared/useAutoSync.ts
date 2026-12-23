@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { hasStoredSession, onSessionLost, sessionLost } from '@/lib/supabase/session'
 import { onUnsentChange, readUnsent } from '@/lib/store/unsent'
 import { onSyncPreferenceChange, syncEnabled } from '@/lib/supabase/syncPreference'
-import { onSyncStateChange, readSyncOwner, readSyncState } from '@/lib/supabase/syncState'
+import { onSyncStateChange, readSyncState, storeIsForeign } from '@/lib/supabase/syncState'
 import { planMode } from '@/domain/planMode'
 
 /**
@@ -25,7 +25,13 @@ import { planMode } from '@/domain/planMode'
  * Zurück kommt, was der Mensch wissen muss — und nur das. Ein fehlendes Netz
  * ist kein Hinweis wert, es ist der Normalfall in der Halle.
  */
-export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount' | 'unreadable' | 'newerVersion' | 'plans' | 'unsent'
+export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount' | 'unreadable' | 'newerVersion' | 'storageFull' | 'plans' | 'unsent' | 'unsentDeleted'
+
+/** Was zuletzt gesichert wurde: ein gewechselter Bestand oder ein anderswo gelöschter Athlet. */
+function unsentKind(): 'unsent' | 'unsentDeleted' | null {
+  const last = readUnsent().at(-1)
+  return last ? (last.deleted ? 'unsentDeleted' : 'unsent') : null
+}
 
 const START_DELAY_MS = 2_000
 const AFTER_CHANGE_MS = 12_000
@@ -37,16 +43,17 @@ const RETRY_MAX_MS = 15 * 60_000
 export function useAutoSync(): SyncAttention {
   const { mode, store, syncTarget } = useAppData()
   const [enabled, setEnabled] = useState(syncEnabled)
+  // Offene Entscheidungen eines anderen Kontos sind nicht die des angemeldeten.
   const [attention, setAttention] = useState<SyncAttention>(() =>
-    readSyncState().conflicts.length > 0 ? 'conflict' : null,
+    storeIsForeign() ? 'otherAccount' : readSyncState().conflicts.length > 0 ? 'conflict' : null,
   )
 
   // Der Dienst hat die Sitzung beendet: das zeigt sich mitten im Betrieb und
   // auch ohne einen Lauf des Abgleichs.
   const [lost, setLost] = useState(sessionLost)
   useEffect(() => onSessionLost(() => setLost(true)), [])
-  const [unsent, setUnsent] = useState(() => readUnsent(readSyncOwner()).length > 0)
-  useEffect(() => onUnsentChange(() => setUnsent(readUnsent(readSyncOwner()).length > 0)), [])
+  const [unsent, setUnsent] = useState(unsentKind)
+  useEffect(() => onUnsentChange(() => setUnsent(unsentKind())), [])
 
   const running = useRef(false)
   const again = useRef(false)
@@ -55,12 +62,17 @@ export function useAutoSync(): SyncAttention {
   const first = useRef(true)
   const failures = useRef(0)
 
-  // Ein Konflikt entsteht oder löst sich auch im Profil (SyncPanel) und in anderen Läufen.
+  /** Der letzte vollständige Abgleich, als der Speicher nicht reichte. */
+  const fullSince = useRef<string | null>(null)
+
+  // Ein Konflikt entsteht oder löst sich auch im Profil (SyncPanel) und in anderen Läufen;
+  // ein voller Speicher ist erledigt, sobald irgendeiner davon ganz durch ist.
   useEffect(
     () =>
-      onSyncStateChange(() =>
-        setAttention((now) => (now == null || now === 'conflict' ? (readSyncState().conflicts.length > 0 ? 'conflict' : null) : now)),
-      ),
+      onSyncStateChange(() => {
+        const { conflicts, lastSyncedAt } = readSyncState()
+        setAttention((now) => (now == null || now === 'conflict' || (now === 'storageFull' && lastSyncedAt !== fullSince.current) ? (conflicts.length > 0 ? 'conflict' : null) : now))
+      }),
     [],
   )
 
@@ -87,8 +99,15 @@ export function useAutoSync(): SyncAttention {
       // `ok` ist bei einem Konflikt falsch — der Lauf ist trotzdem durch, und
       // genau dann muss der Hinweis erscheinen.
       else if (report.reason == null) setAttention(report.conflicts.length > 0 ? 'conflict' : null)
-      // offline / unknown: still weiterarbeiten, von selbst noch einmal.
-      else failed = report.reason === 'offline' || report.reason === 'unknown'
+      // offline / unknown: still weiterarbeiten, von selbst noch einmal. Ein voller
+      // Speicher löst sich nicht von selbst: das muss jemand wissen.
+      else {
+        failed = true
+        if (report.reason === 'storage_full') {
+          fullSince.current = readSyncState().lastSyncedAt
+          setAttention('storageFull')
+        }
+      }
     } catch {
       /* Ein Fehler im Abgleich darf die App nicht stören. */
       failed = true
@@ -150,5 +169,5 @@ export function useAutoSync(): SyncAttention {
   // Nach einem Abgleich können zwei Pläne laufen: das entscheidet ein Mensch.
   const plansOpen = planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off' && (store.athletes.find((a) => a.id === store.activeAthleteId)?.trainingBlocks.filter((b) => b.status === 'active').length ?? 0) > 1
   if (lost && enabled && mode !== 'demo') return 'signedOut'
-  return (active ? attention : null) ?? (unsent ? 'unsent' : null) ?? (plansOpen ? 'plans' : null)
+  return (active ? attention : null) ?? unsent ?? (plansOpen ? 'plans' : null)
 }

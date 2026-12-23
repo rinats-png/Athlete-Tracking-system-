@@ -52,6 +52,12 @@ export interface ActiveWorkout {
    */
   athleteId?: string
   /**
+   * Auf einem frischen Gerät begonnen, und dann kamen mehrere Personen an: für
+   * wen sie ist, hat noch niemand gesagt. Bis dahin darf jede gewählte Person
+   * sie weiterführen, gespeichert wird sie erst danach (`claimedWorkout`).
+   */
+  undecided?: true
+  /**
    * Die Plan-Einheit, aus der Lauf oder Rundenuhr gestartet wurden (gemischte
    * Einheit): sie ruht hier mit ihren Sätzen und kommt beim Speichern oder
    * Verwerfen zurück. Ihre Laufzeit zählt weiter. Nie tiefer als eine Stufe.
@@ -111,6 +117,7 @@ export function parseActiveWorkout(raw: unknown): ActiveWorkout | null {
     ...(num(o.lastActiveAt) ? { lastActiveAt: o.lastActiveAt } : {}),
     ...(validPlannedMin(o.plannedMin) ? { plannedMin: o.plannedMin } : {}),
     ...(typeof o.athleteId === 'string' && o.athleteId ? { athleteId: o.athleteId.slice(0, 80) } : {}),
+    ...(o.undecided === true ? { undecided: true as const } : {}),
     ...parentOf(o.parent),
   }
 }
@@ -126,6 +133,21 @@ export const validPlannedMin = (v: unknown): v is number => num(v) && v >= 1 && 
 
 export function startWorkout(input: { kind: WorkoutKind; title: string; path: string; now: number; data?: unknown; plannedMin?: number | null; athleteId?: string }): ActiveWorkout {
   return { v: 1, kind: input.kind, title: input.title.slice(0, 80), path: input.path, startedAt: input.now, pausedMs: 0, pausedAt: null, restEnd: null, data: input.data ?? null, lastActiveAt: input.now, ...(validPlannedMin(input.plannedMin) ? { plannedMin: input.plannedMin } : {}), ...(input.athleteId ? { athleteId: input.athleteId } : {}) }
+}
+
+/**
+ * Die Einheit nach einem Wechsel, den niemand an diesem Gerät wollte: was unter
+ * `from` lief, gehört `to`; `null`, wenn noch offen ist, wem. Unverändert, wenn
+ * nichts davon `from` gehört.
+ */
+export function claimedWorkout(w: ActiveWorkout, from: string, to: string | null): ActiveWorkout {
+  const one = (x: ActiveWorkout): ActiveWorkout => {
+    if (x.athleteId !== from || (to == null && x.undecided)) return x
+    const { undecided: _open, ...rest } = x
+    return to == null ? { ...rest, undecided: true } : { ...rest, athleteId: to }
+  }
+  const [unit, parent] = [one(w), w.parent && one(w.parent)]
+  return unit === w && parent === w.parent ? w : { ...unit, ...(parent ? { parent } : {}) }
 }
 
 /** Aktivität vermerken (nie rückwärts). */

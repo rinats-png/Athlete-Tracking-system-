@@ -115,7 +115,7 @@ Zahl der Tests).
 | `brick_bike_run` | – | – | keine | nicht gezielt gesucht | – | Eigenvergleich; freie Quelle fehlt |
 | `hyrox_simulation` | 10.3389/fphys.2026.1847569 | CC BY 4.0 | eine | **passt nicht** – Wettkampfzeiten; Perzentile nur als Abbildung | HYROX PRO/ELITE, m/w | nur Fundstelle; Eigenvergleich |
 | `combat_rounds` | – | – | keine | eigenes Verfahren der App | – | Eigenvergleich |
-| `special_wrestling_fitness_test` | 10.2478/hukin-2022-0069 | CC BY 4.0 | zwei | **passt nicht** – Quelle wirft eine Puppe, App am Partner | Ringer Serbien, Männer ca. 18–29 J. | gesperrt lassen; nur mit Puppen-Protokoll nutzbar (Protokollwechsel) |
+| `special_wrestling_fitness_test` | 10.2478/hukin-2022-0069 | CC BY 4.0 | zwei | **passt nicht** – Quelle wirft eine Puppe, App am Partner | Ringer Serbien, ca. 18–29 J., Geschlecht in der Quelle nicht genannt | gesperrt lassen; nur mit Puppen-Protokoll nutzbar (Protokollwechsel) |
 | `uchi_komi_fitness_test` | 10.3389/fpsyg.2022.1059727 | CC BY 4.0 | eine | **passt nicht** – Original: 6 Abschnitte à 20 s mit Judogi-Halten, zwei Uke | Judo, 10 Frauen um 18 J. | Eigenvergleich oder Protokoll neu |
 | `jjapt` | 10.64898/2026.06.24.26356347 | CC BY 4.0 | eine | **passt nicht** – 1-min-Serien mit 45 s Pause statt 180 s (Preprint) | Amateur-BJJ Brasilien, n=23 | Eigenvergleich oder Protokoll neu |
 | `punch_test_180s` | – | – | keine | eigenes Verfahren der App | – | Eigenvergleich |

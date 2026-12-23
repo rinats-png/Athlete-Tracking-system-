@@ -302,7 +302,7 @@
   "meaning": {
     "title": "What does this mean?",
     "hint": "Computed from your measurements and, where there is one, from the named comparison group. None of it is a medical statement.",
-    "percentile": "Of 100 people from the group “{{group}}”, roughly {{below}} would be below your value and {{above}} above it.",
+    "percentile": "Of 100 values in the group “{{group}}”, roughly {{below}} would be below your value and {{above}} above it.",
     "band": "The source assigns this value to the band “{{band}}”, relative to {{group}}. It yields no percentile.",
     "noReference": "There is no published comparison group for this test. The value says something about you compared with yourself — and the app claims nothing more here.",
     "changeFirst": "No earlier measurement yet: from the second one you see the difference, from the fifth also whether it is more than your usual variation.",
@@ -321,15 +321,15 @@
       "median": "Group median: {{median}}",
       "alone": "Nobody else in the roster has measured this test yet. From two measurements, a comparison appears here."
     },
-    "percentileModel": "Estimate from mean and spread: out of 100 people in the group “{{group}}”, about ≈{{below}} would be below your value and ≈{{above}} above it.",
+    "percentileModel": "Estimate from mean and spread: out of 100 values in the group “{{group}}”, about ≈{{below}} would be below your value and ≈{{above}} above it.",
     "limitSwim": "To keep the next measurement comparable: same pool, stroke, start type, timing and time of day.",
     "changeFirstProtocol": "No earlier measurement under the same conditions yet. Measurements with a different method, protocol or load do not show a change in you, but a different measurement.",
-    "percentileLower": "Of 100 people from the group “{{group}}”, roughly {{above}} would be above your value and {{below}} below it. Here the lower value is the better one.",
-    "percentileModelLower": "Estimate from mean and spread: out of 100 people in the group “{{group}}”, about ≈{{above}} would be above your value and ≈{{below}} below it. Here the lower value is the better one.",
+    "percentileLower": "Of 100 values in the group “{{group}}”, roughly {{above}} would be above your value and {{below}} below it. Here the lower value is the better one.",
+    "percentileModelLower": "Estimate from mean and spread: out of 100 values in the group “{{group}}”, about ≈{{above}} would be above your value and ≈{{below}} below it. Here the lower value is the better one.",
     "changeNoBasis": "Whether the difference is more than your usual variation cannot be said this time. You will find the reason under “Your development”."
   },
   "metricMeaning": {
-    "avg_velocity_m_s": "Mean velocity over the distance. In short sprints it also contains the acceleration phase.",
+    "avg_velocity_m_s": "Mean velocity over the distance. In short sprints from a standing start it also contains the acceleration phase.",
     "fatigue_index_percent": "The drop in performance across the effort, in percent. It describes the course within this one test, not fatigability in general.",
     "ftp_watt": "The power sustainable over a longer period, estimated from a 20-minute segment. It depends on the power meter used.",
     "grip_asymmetry_percent": "The difference between both hands, in percent. A side difference is an observation, not a diagnosis.",
@@ -347,7 +347,8 @@
     "station_total_s": "The eight stations together, without runs and transitions.",
     "run_decay_percent": "How much slower runs 7–8 were than runs 1–2, in per cent. Smaller means: the pace holds over the race.",
     "total_actions": "All actions across the rounds together.",
-    "round_decay_percent": "How many fewer actions the last round had than the first, in per cent. Smaller means: even through to the end."
+    "round_decay_percent": "How many fewer actions the last round had than the first, in per cent. Smaller means: even through to the end.",
+    "grip_mean_kg": "The average of the values of the stronger and the weaker hand. Calculated only if both hands were measured."
   },
   "pricing": {
     "eyebrow": "Profile",
@@ -660,7 +661,6 @@
     "export": "Export",
     "import": "Import",
     "importFailed": "The file could not be read.",
-    "loadDemo": "Load demo data",
     "reset": "Delete all data",
     "resetConfirm": "Really delete everything?",
     "resetYes": "Yes, delete",
@@ -1074,7 +1074,16 @@
     "rangeAbove": "above percentile {{percentile}}",
     "rangeBelow": "below percentile {{percentile}}",
     "rangeBetween": "between percentile {{from}} and {{to}}",
-    "readByAi": "Values read twice from the source by an AI, not yet checked by a specialist."
+    "nearCenter": "within the range of the middle",
+    "centerRange": "{{value}} (95% range {{from}} to {{to}})",
+    "smallSample": "{{center}} {{value}} · small sample, {{n}} people",
+    "fieldQuarter": {
+      "1": "Bottom quarter within the competition field",
+      "2": "Second quarter from the bottom within the competition field",
+      "3": "Second quarter from the top within the competition field",
+      "4": "Top quarter within the competition field"
+    },
+    "readByAi": "Values read or calculated twice from the source by an AI, not yet checked by a specialist."
   },
   "reminders": {
     "eyebrow": "History",
@@ -1136,6 +1145,7 @@
     "anchor": "Anchor {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
+    "nAtLeast": "at least {{n}} people",
     "nUnknown": "n unknown",
     "qualityHint": {
       "A": "A – normative table or meta-analysis",
@@ -1204,7 +1214,18 @@
       "withdraw": "Withdraw",
       "confirm": "This permanently deletes {{count}} entries in this category. An export beforehand is your only copy.",
       "confirmYes": "Withdraw and delete",
-      "local": "This data stays on your device. It only reaches the second copy end-to-end encrypted with your phrase — without the phrase none of it leaves this device. Your export contains it in full."
+      "local": "This data stays on your device. It only reaches the second copy end-to-end encrypted with your phrase — without the phrase none of it leaves this device. Your export contains it in full.",
+      "open": {
+        "state": "Unclear whether it still applies",
+        "question": "The app does not know whether this consent still applies: there was a withdrawal on another device, a new phrase, data from a file, or its entries are missing on this device. Until you say so, none of it is shown, transferred or shared.",
+        "count": "{{category}}, entries affected on this device: {{count}}. “No” deletes them permanently.",
+        "none": "There are no entries for it on this device.",
+        "keep": "Yes, it applies",
+        "drop": "No, delete",
+        "no": "No",
+        "missing_one": "Your account still holds {{count}} entry for it that is missing here. “No” deletes it permanently.",
+        "missing_other": "Your account still holds {{count}} entries for it that are missing here. “No” deletes them permanently."
+      }
     },
     "categories": {
       "lab": "Laboratory values",
@@ -1439,13 +1460,14 @@
     "share": {
       "title": "Sharing with a coach",
       "subtitle": "Per category, one at a time, revocable whenever.",
-      "intro": "Sharing means a copy of today’s state, encrypted for this one coach. New entries only reach them once you refresh it.",
+      "intro": "Sharing means a copy of today’s state, encrypted for this one coach. New entries only reach them once you refresh it. If you delete an entry, it also disappears from the copy.",
       "checking": "Checking …",
       "locked": "Enter your phrase first. Without it the app cannot encrypt anything another person could open.",
       "noCoach": "No coach account linked. Sharing only goes to someone you are linked with.",
       "noConsent": "No category consented to yet. You can only share what exists in your data.",
       "coachHasNoKey": "This coach has not created a key yet. They need to sign in with their phrase once.",
       "unnamedCoach": "Coach account without a name",
+      "someCoach": "a coach account",
       "give": "Share",
       "refresh": "Refresh",
       "revoke": "Withdraw",
@@ -1459,8 +1481,15 @@
         "not_signed_in": "Not signed in.",
         "no_envelope": "Your key pair could not be created.",
         "no_coach_key": "This coach’s key is not reachable.",
-        "failed": "That did not work."
-      }
+        "failed": "That did not work.",
+        "changed": "The consent for this category has changed, perhaps on another device. Nothing was shared."
+      },
+      "ended": "{{category}} to {{coach}}: the app withdrew this share because it is unclear whether the consent behind it still applies.",
+      "endedEntry": "{{category}} to {{coach}}: you deleted an entry. The app could not remove it from the copy on its own, so it withdrew the whole share.",
+      "endedAgain": "You can share it again.",
+      "endedSeen": "Understood",
+      "elsewhere": "Other shares from this account",
+      "unknownPerson": "Person not on this device"
     },
     "shared": {
       "eyebrow": "Coach area",
@@ -1473,6 +1502,23 @@
       "unreadable": "This share belongs to an earlier key pair and can no longer be opened. The athlete has to grant it again.",
       "takenAt": "Copy from {{date}}",
       "reload": "Reload"
+    },
+    "entries": {
+      "title": "Your entries",
+      "closed": "You can always view, export and delete them.",
+      "open": "View and delete individual days."
+    },
+    "missing": {
+      "title_one": "{{count}} entry that is still in your account is missing on this device.",
+      "title_other": "{{count}} entries that are still in your account are missing on this device.",
+      "why": "Perhaps you deleted something here before the app was updated: the earlier version did not tell your account. Until you answer, everything stays in your account, is not shown here and is not passed on to anyone from this device. “Delete permanently” applies on all devices. If in doubt: restore, then delete entries one by one.",
+      "unsure_one": "{{count}} entry was uploaded by another device after the last sync here. It may be new, so it is not ticked.",
+      "unsure_other": "{{count}} entries were uploaded by another device after the last sync here. They may be new, so they are not ticked.",
+      "each": "View and choose individually",
+      "hint": "“Delete permanently” deletes the ticked entries on all devices; the others come back.",
+      "uploaded": "uploaded on {{date}}",
+      "restore": "Restore",
+      "drop": "Delete permanently"
     }
   },
   "peak": {
@@ -2914,7 +2960,8 @@
       "no_time": "no timestamps, so the duration cannot be determined",
       "out_of_range": "implausible start time (before 2000 or in the future)",
       "unsafe_xml": "contains declarations that are not read for security reasons"
-    }
+    },
+    "notTaken": "Not imported. The notice on this page says what happened to it."
   },
   "coachToday": {
     "eyebrow": "Team overview",
@@ -4711,7 +4758,8 @@
       "offline_one": "Offline: one change is waiting on this device",
       "offline_other": "Offline: {{count}} changes are waiting on this device",
       "conflicts_one": "One entry needs your decision",
-      "conflicts_other": "{{count}} entries need your decision"
+      "conflicts_other": "{{count}} entries need your decision",
+      "removal": "Your withdrawal is not fully carried out yet"
     },
     "unsent_one": "On {{date}} this device switched to different data. One entry had not been synced yet. It exists only here: save it as a file, then it can be imported into the previous data.",
     "unsent_other": "On {{date}} this device switched to different data. {{count}} entries had not been synced yet. They exist only here: save them as a file, then they can be imported into the previous data.",
@@ -4719,7 +4767,43 @@
     "unsentDrop": "Discard",
     "unsentAsk": "Really discard? This cannot be undone.",
     "unsentDropNow": "Discard for good",
-    "unsentFailed": "The saved copy could not be read."
+    "unsentFailed": "The saved copy could not be read.",
+    "unsentUnknown_one": "This device held a saved copy from {{date}} with one entry. It is not known which account it belongs to, so it was not used and is not synced. If it is yours, save it as a file and import it in your profile.",
+    "unsentUnknown_other": "This device held a saved copy from {{date}} with {{count}} entries. It is not known which account it belongs to, so it was not used and is not synced. If it is yours, save it as a file and import it in your profile.",
+    "foreign": {
+      "window": "This window is still open for the previous account, but a different one is signed in now. That is why its content is covered. An entry you had started is still behind it and comes back as soon as the previous account signs in. It is lost if you tap “Reload”.",
+      "hidden": "The app shows health details and well-being entries from this data only to the account it belongs to.",
+      "begin": "Start your own records",
+      "beginHint": "The existing records stay on this device as a saved copy for their account.",
+      "copies": "Go to your saved copies",
+      "reload": "Reload",
+      "kept": "Not saved to these records. Your entry is kept as a saved copy on this device. You will find it in your profile under sync.",
+      "lost": "Not saved, not even as a copy. Keep this page open and write the value down.",
+      "blocked": "Not changed: these records belong to another account.",
+      "failed": "The existing records could not be backed up. Nothing was changed. Free up space on the device and try again.",
+      "accountStays": "This device also holds data of another account. It stays here unchanged.",
+      "wipeTakes": "This device also holds data of another account. It is deleted too, including anything not yet synced."
+    },
+    "gone": {
+      "shown": "“{{name}}” is no longer in your records, for example deleted on another device. Anything you still enter here is not added to anyone else. It stays on this device as a saved copy.",
+      "unnamed": "This person",
+      "absent": "The entry for {{names}} no longer belongs to anyone in your records.",
+      "unsure": "It is no longer clear who this entry was for. Check who is selected, tap “Continue” and enter it again there.",
+      "blocked": "Not changed: this person is no longer in your records.",
+      "next": "Continue with {{name}}",
+      "go": "Continue",
+      "unit": "The running session started before your account’s data arrived on this device. Check who is selected and tap “Continue”: it then belongs to that person."
+    },
+    "unsentStore": "On {{date}} another account started on this device. Your records have been here as a saved copy since then, entries: {{count}}. Whatever was already synced comes back from your account. For everything else, save the copy as a file and import it in your profile.",
+    "unsentEntered": "Entered on {{date}}, when this device could not save to the records because they belonged to another account. Entries: {{count}}. They exist only here: save them as a file and import them into your own records.",
+    "unsentGone": "Entered on {{date}} for a person who was no longer in your records. Entries: {{count}}. They exist only here: save them as a file and import them in your profile if you want to keep them.",
+    "removalOpen": "Your account may still hold health-related data. KYDON removes it with the next sync and keeps trying until the server confirms it.",
+    "removalTeam": "Your own account may still hold health-related data. KYDON removes it as soon as this device works with your own data again instead of your team’s.",
+    "unsentDeleted_one": "{{name}} was deleted on another device and removed here on {{date}}. One entry existed only on this device. Save it as a file if you want to keep it.",
+    "unsentDeleted_other": "{{name}} was deleted on another device and removed here on {{date}}. {{count}} entries existed only on this device. Save them as a file if you want to keep them.",
+    "unsentFor": "For: {{names}}",
+    "unsentForMore_one": "For: {{names}} and one more person",
+    "unsentForMore_other": "For: {{names}} and {{count}} more people"
   },
   "sensitiveConsent": {
     "title": "Sync health-related details",
@@ -5163,7 +5247,10 @@
       "close": "Close notice",
       "note": "Saved automatically: ended after 3 hours without input, time up to the last input.",
       "bodyPlanned": "Planned for more than 3 hours: ended only after the planned duration plus 1 hour without input and saved to the training log with {{min}} min – the time up to the planned duration is assumed, please check. The effort is missing – add it there and the session counts towards your load.",
-      "notePlanned": "Saved automatically: planned {{min}} min, ended after the planned duration plus 1 hour without input; time up to the planned duration assumed – please check."
+      "notePlanned": "Saved automatically: planned {{min}} min, ended after the planned duration plus 1 hour without input; time up to the planned duration assumed – please check.",
+      "emptyTitle": "Session ended: {{title}}",
+      "emptyBody": "There was nothing to save yet: no set and less than one minute.",
+      "deleted": "The person it was started for has been deleted."
     },
     "say": {
       "restOver": "Rest is over"
@@ -7221,6 +7308,11 @@
       "save": "Save password",
       "expired": "This link has expired or has already been used. Request a new one via “Forgot your password?” on the sign-in screen.",
       "samePassword": "The new password must differ from the previous one."
+    },
+    "deleteUnclear": {
+      "body": "The app does not know whether your account has already been deleted: the server’s answer did not arrive. Try again or sign in again. If neither works any more, the account probably no longer exists. You can then remove everything that belongs to it from this device.",
+      "wipe": "Remove this account’s data from the device",
+      "warning": "Anything stored only on this device is then gone for good. If the account still exists after all, it stays, and you are signed out here."
     }
   },
   "nutrition": {
@@ -7242,6 +7334,10 @@
     "note": "Compared only with your own measurements. The test does not say where a difference comes from.",
     "open_past": "Difference {{difference}}. Whether that is more than day-to-day form is open: there were too few comparable measurements before it.",
     "reversed": "On average in your earlier measurements it was the other side."
+  },
+  "push": {
+    "offer": "Push has been off on this device since you signed out here. You can also turn it on later under “Reminders”.",
+    "offerLater": "Not now"
   },
   "formulaText": {
     "one_rm_kg": {

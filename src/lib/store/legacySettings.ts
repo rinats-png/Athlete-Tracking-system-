@@ -1,4 +1,4 @@
-import { cleanBounds } from '@/domain/ownAdaptation'
+import { cleanBounds } from '@/domain/ownBounds'
 import { cleanMaxAgeSettings } from '@/domain/testMaxAge'
 import type { ValidatedData } from './schema'
 

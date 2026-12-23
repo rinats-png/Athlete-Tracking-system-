@@ -2,6 +2,7 @@ import { CURRENT_SCHEMA_VERSION, newId } from '@/lib/store/localStore'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { readAthlete } from '@/lib/store/readAthlete'
 import type { QuarantineEntry } from '@/lib/store/schema'
+import { fromFile, withoutHeld } from '@/domain/healthConsent'
 
 /**
  * Übergabe eines einzelnen Athleten.
@@ -36,8 +37,9 @@ export function exportAthlete(store: StoredData, athleteId: string): string | nu
     schemaVersion: CURRENT_SCHEMA_VERSION,
     createdAt: new Date().toISOString(),
     // Die Marke des abgebenden Geräts bleibt draussen: sie gehört dem
-    // Trainer, nicht dem Athleten.
-    athlete,
+    // Trainer, nicht dem Athleten. Draussen bleibt auch, wofür unklar ist,
+    // ob die Einwilligung noch gilt.
+    athlete: { ...athlete, health: withoutHeld(athlete.health) },
   }
   return JSON.stringify(envelope, null, 2)
 }
@@ -111,6 +113,8 @@ export function importAthlete(json: string, store: StoredData): HandoverOutcome 
     // Ein übergebener Athlet ist nicht archiviert — sonst käme er an und
     // wäre unsichtbar.
     archived: false,
+    // Die Datei kann älter sein als ein Widerruf: gefragt wird, bevor etwas gilt.
+    health: fromFile(incoming.health),
   }
 
   return {

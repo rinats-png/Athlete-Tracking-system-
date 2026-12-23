@@ -95,7 +95,7 @@ Ruhepuls oder HRV in die Fakten, reicht Art. 6 nicht mehr: Dann braucht es
 eine **ausdrückliche** Einwilligung nach Art. 9 Abs. 2 lit. a, und die
 Fassung muss steigen.
 
-**TDDDG § 25:** Der Merker auf dem Gerät (`kydon.ai.consent.v1`) speichert
+**TDDDG § 25:** Der Merker auf dem Gerät (`kydon.ai.consent.v1:<Konto>`, je Konto einer) speichert
 nur den Stand der Einwilligung für eine Funktion, die die Person selbst
 anfordert. Er gilt als unbedingt erforderlich und braucht keine eigene
 Einwilligung.

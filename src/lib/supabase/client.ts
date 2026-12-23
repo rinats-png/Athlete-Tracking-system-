@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { CURRENT_SCHEMA_VERSION } from '@/lib/store/schema'
 import { AUTH_KEY, sessionStorageAdapter } from './session'
 
 /**
@@ -18,6 +19,15 @@ import { AUTH_KEY, sessionStorageAdapter } from './session'
  * Die Bibliothek wird erst beim ersten Zugriff nachgeladen. Wer offline
  * arbeitet, zahlt sie nicht im Startpaket mit.
  */
+
+/**
+ * Mit jeder Anfrage geht die Schemanummer mit: nur daran kann der Server später
+ * erkennen, dass eine alte Fassung abgleicht (docs/architecture.md, §5). Sie steht
+ * in einem Kopf, den die Bibliothek ohnehin schickt und der überall erlaubt ist;
+ * ein eigener könnte an der Freigabe für fremde Herkunft scheitern und den
+ * Abgleich blockieren. Sonst steht nichts darin: kein Gerät, keine Person.
+ */
+export const CLIENT_INFO = { 'X-Client-Info': `kydon-schema/${CURRENT_SCHEMA_VERSION}` }
 
 export interface SupabaseConfig {
   url: string
@@ -112,6 +122,7 @@ export function getSupabase(): Promise<SupabaseClient | null> {
   pending = import('@supabase/supabase-js')
     .then(({ createClient }) => {
       client = createClient(config.url, config.publishableKey, {
+        global: { headers: CLIENT_INFO },
         auth: {
           persistSession: true,
           autoRefreshToken: true,

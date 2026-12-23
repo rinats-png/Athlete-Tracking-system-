@@ -501,13 +501,14 @@ function RegisterDetails({
     // Die Wahl gilt für genau dieses Konto. Sie steht zuerst auf dem Gerät und
     // geht mit dem ersten Abgleich auf den Server — oft gibt es jetzt noch
     // keine Sitzung, weil erst die E-Mail bestätigt werden muss. Ohne Haken
-    // gilt «nicht eingewilligt»; eine alte Wahl eines anderen Kontos fällt weg.
+    // gilt «nicht eingewilligt». Was andere Konten an diesem Gerät gewählt
+    // haben, bleibt ihres.
     // (Nachgeladen wie das Feld selbst — das Startpaket trägt es nicht.)
     const consent = await import('@/lib/sensitiveConsent')
     if (sensitive.granted && sensitive.ageConfirmed) {
       consent.chooseSensitiveConsent({ granted: true, kind: role === 'coach' ? 'coach' : 'self', ageConfirmed: true, email })
-    } else if (consent.readSensitiveConsent().state !== 'unset') {
-      consent.writeSensitiveConsent({ ...consent.readSensitiveConsent(), state: 'unset', pending: false })
+    } else {
+      consent.dropRegistrationConsent()
     }
 
     setBusy(true)

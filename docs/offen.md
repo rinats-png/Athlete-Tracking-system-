@@ -5,7 +5,7 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 22. Dezember 2026
+Stand: 23. Dezember 2026
 
 ## Stand 23.12. — Wechsel der App-Fassung (Zweig `cloud/umbau-fassungswechsel`)
 
@@ -13,19 +13,95 @@ Stand: 22. Dezember 2026
 - Bei dieser einen Ablösung lädt das alte Fenster sofort neu, auch mitten in einer Eingabe, wie heute bei jeder Auslieferung. Das entscheidet die alte App; von der neuen aus lässt es sich nicht verhindern. Auslieferung deshalb in einer ruhigen Stunde.
 - Behoben: Mit zwei offenen Fenstern lud die Übernahme in einem auch das andere neu. Und eine verspätete Übernahme lädt nicht mehr von selbst.
 - Behoben nach der Fremdprüfung (L1, L2), wartet auf deren zweite Runde: Hebt ein anderes Fenster den Bestand mit einer neueren Fassung an, löst in diesem Fenster kein Knopf mehr etwas aus; die Eingabe bleibt stehen, ein Hinweis sagt, dass sie nicht gespeichert ist (`OutdatedWindow.tsx`). Kommt ein nachgeladener Teil nicht an (Timer, Kamera), bleibt der Bildschirm stehen (`LoadablePart.tsx`).
-- Entscheidung des Betreibers, nicht eilig: Soll der Server später alte App-Fassungen vom Abgleich ausschliessen? Übrig bleiben sonst Geräte, auf denen sich die neue Fassung nicht laden lässt; ihre einzelnen Löschungen und Widerrufe können verloren gehen. Ohne Datenverlust geht es nur, wenn Lesen und Schreiben genau dreier Tabellen abgewiesen wird; die alte App nennt dabei keinen Grund (Prüfung: `docs/sprint/ABGLEICH-REGRESSION.md` auf `cloud/s-supabase`). Damit es möglich bleibt, schickt schon die erste neue Fassung ihre Schemanummer mit.
+- Behoben nach der zweiten Runde (H2, H3), wartet auf deren Nachprüfung: Eine vergessene Einheit bleibt im überholten Fenster liegen; ein offenes Dialogfenster geht mit seinem Knopf zu und gibt «Neu laden» frei.
+- Entschieden 23.12.: Der Server weist alte App-Fassungen nach der Auslieferung kontrolliert ab; Konzept bei der Sitzung Supabase.
 - Zurückrollen auf die bisherige App geht nicht: Sie zeigt den Einstieg wie auf einem leeren Gerät. Fehler nach der Auslieferung deshalb nach vorn beheben.
 - Prüffälle `tests/fassungswechsel.spec.ts`, `tests/ueberholtesFenster.spec.ts`; nicht geprüft: iPhone, installierte App, Firefox.
 - Reihenfolge der Auslieferung: Migration 20261222130000 vor der App, 20261222150000 davor oder danach.
-## Stand 23.12., 03:00 — Nachtlauf
 
-Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen», zehn korrigierte Formeln (sechs unabhängige Prüfrunden, `docs/forschung/formeln/GEGENPRUEFUNG-1.md`). Nichts davon ist abgenommen.
+## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
+
+Behoben nach der zweiten Gegenprüfung: Einwilligung und Widerruf gehören dem Konto, das sie gewählt hat; ein Widerruf gilt erst als geräumt, wenn der Vermerk ihn getroffen hat; ein unbekannter gemeinsamer Stand wird nicht mehr als halber gespeichert; Sicherungen verdrängen einander nicht; Beispieldaten ersetzen weder einen Bestand mit Zielen, Schwellen oder Höchstalter noch nach einer Räumung die Zweitschrift. In einen fremden Bestand schreibt niemand mehr (`docs/architecture.md` §5). Fälle: `tests/sync-einwilligung.spec.ts`, `tests/sync-bestand.spec.ts`, `tests/sync-abmelden.spec.ts`. Nur gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| Kontowechsel am selben Gerät, Einwilligung je Konto und Räumvermerk am echten Stack nachprüfen | Echtprüfung |
+| Kommt das erste Konto zurück, liegt sein beiseitegelegter Bestand als Sicherung im Profil (als Datei speichern, importieren). Soll er sich stattdessen von selbst zurücklegen? | Betreiber |
+| «Alle Daten löschen» entfernt auch die Sicherungen anderer Konten auf diesem Gerät. «Abmelden und Gerät leeren» entfernt zudem einen Widerruf, den der Server noch nicht hat. Vorher warnen? | Betreiber |
+| Nach dem Leeren eines Geräts läuft der erste Abgleich erst nach dem Einstieg an. Ein Widerruf, dessen Räumen dabei abbrach, bleibt so lange im Konto offen | Entwicklung (nach der Echtprüfung) |
+
+## Stand 22.12., nachts — Zwei Konten an einem Gerät, Nebenwege (Zweig `cloud/p0-gesamt`)
+
+Behoben (FP1 bis FP4, FP11 der Fremdprüfung): Meldet sich ein zweites Konto an, geht aus dem Bestand des ersten nichts mehr unter dem Namen des zweiten hinaus, weder ins Kalender-Abo noch als Push-Termin, KI-Text, Planzusage oder Freigabe. Die KI-Einwilligung gilt je Konto, ein wartender Widerruf trifft nur das Konto, das ihn erteilt hat. Gesundheitsangaben des ersten Kontos sind nicht mehr zu sehen. Aufbau: `docs/architecture.md` §5. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| Push am geteilten Gerät: behoben (`docs/push.md`, «Geteiltes Gerät»). War Push schon vor dieser Fassung eingeschaltet und meldet sich das Konto ab, bevor die neue Fassung einmal mit Netz gelaufen ist, bleibt seine Adresse am Server stehen, bis der Push-Dienst sie als ungültig meldet. Auf dem Gerät kommt trotzdem nichts mehr an | zur Kenntnis |
+| Push am echten Browser nachprüfen: abmelden, zweites Konto einschalten, zurück zum ersten. In den Prüffällen sind Browser und Server nachgebildet | Echtprüfung |
+| «Konto löschen»: Scheitert der Dienst erst beim letzten Schritt (`auth_delete_failed`), sind die Daten schon weg, das Konto besteht aber noch. Die App sagt, dass der Ausgang unklar ist, und bietet den zweiten Versuch und das Räumen des Geräts an. Die Edge Function selbst ist im Teststack nie gelaufen | Echtprüfung |
+
+## Stand 23.12. — Eine Eingabe gehört ihrer Person (Zweig `cloud/p0-gesamt`)
+
+Behoben (Z1, Z2, Z7, Z8, Z10, Z13 der Fremdprüfung und verwandte Wege): Was für jemanden begonnen wurde, wird für diese Person gespeichert oder als Sicherung mit ihrem Namen abgelegt, auch wenn es erst fertig wird, nachdem jemand anderes gewählt ist, auch nach einem Neuladen und auch wenn sie inzwischen gelöscht ist. Mit der Rolle «Beides» stellt ein zweites Fenster das erste nicht mehr um. Ein Fenster, das noch unter dem früheren Konto offen steht, ist verdeckt, sobald sich ein anderes Konto anmeldet; die Eingabe dahinter bleibt. Die Zyklusphase am Laborbefund fragt die App nur mit der Einwilligung für den Zyklus. Aufbau: `docs/architecture.md` §5. Fälle: `tests/sync-eingabe.spec.ts`, `tests/sync-zuordnung.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts`. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| Damit nach einem Neuladen noch dasteht, wer verschwunden ist, merkt sich das Gerät diese Person bis zu 48 Stunden: Name, Geschlecht, Geburtsdatum und Einwilligung, sonst nichts, je Konto. Kürzer? | Betreiber |
+| Meldet sich das frühere Konto ab und niemand anderes an, zeigt ein zweites offenes Fenster seinen Inhalt weiter, bis sich jemand anmeldet | zur Kenntnis |
+| Ohne die Stufe und unter 18 bleiben die eigenen Gesundheitsangaben und das Peak-Week-Protokoll erreichbar: ansehen, ausgeben, löschen, widerrufen, Freigabe zurückziehen, Zweitschrift nachführen oder löschen (`features/health/OwnHealth.tsx`, Fälle `tests/gesundheitStufe.spec.ts`). Erfassen und Auswerten, Preise und Freischaltung sind unverändert | zur Kenntnis |
+| Vor dem Bestand eines anderen Kontos fehlen jetzt auch die Einschränkungen und der Puls von Einheiten samt Zonen (`foreignStore.ts`, `withoutPrivate`). Offen bleibt: beides geht wie bisher ohne die Einwilligung für gesundheitsbezogene Daten in den Abgleich, weil `athleteWithoutSensitive` es nicht führt. Der Einwilligungstext nennt den Puls von Einheiten, die Einschränkungen nicht | Entscheid Betreiber: Texte und Umfang der Einwilligung |
+| Beginnt ein zweites Konto seinen eigenen Bestand, warten noch nicht abgeglichene Löschungen von Personen und Gesundheitseinträgen auf das erste Konto (`kydon.sync.deleted.v1:<Konto>`, nur Kennung und Zeitpunkt). Kommt es an dieses Gerät zurück, fragt der Abgleich bei Personen nach und räumt die Einträge auf dem Server. Kommt es nur an einem anderen Gerät zurück, weiss dort niemand von der Löschung. Messungen, Tagebuch und Training, ohne Netz gelöscht, kommen vom Server wieder | zur Kenntnis |
+| Schon gespeicherte Zyklusphasen bleiben am Befund, auch ohne Einwilligung für den Zyklus; an den Trainer gehen sie nicht. Löschen? | Betreiber |
+
+## Stand 22.12., abends — Verschlüsselter Abgleich der Gesundheitsangaben (Zweig `cloud/p0-gesamt`)
+
+Behoben: einzeln Gelöschtes und Widerrufenes ist auf dem Server ohne Inhalt und kommt von keinem Gerät zurück; geschrieben wird nur, was noch so dasteht wie gelesen; die Geräteuhr entscheidet nur noch, wenn zwei Geräte denselben Eintrag geändert haben. Ob eine Einwilligung gilt, entscheidet keine Uhr mehr: jede Zusage hat eine Kennung, ein Widerruf trifft die Zusagen, die das Gerät kannte (W1 bis W3, E1 bis E9, G1 bis G11, P2, P3, P10 der Fremdprüfung; lokaler Bestand Version 53). Aufbau: `docs/architecture.md` §5. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| Fälle G1–G8 am echten Stack nachprüfen (`tests/real/gesundheit.real.ts`) | Echtprüfung |
+| Migration `20261222140000_health_entries_touch_insert.sql` einspielen? Beim Anlegen setzt dann der Server den Zeitpunkt. Die App setzt sie nicht voraus | Betreiber |
+| Migration `20261222150000_health_person_tombstone.sql` einspielen? Mit dem Grabstein eines Athleten vermerkt der Server dann seine Gesundheitszeilen als gelöscht, und ihre Frist von 90 Tagen läuft. Entfernt wird dabei nichts: welche Zeile die Widerrufe trägt, kann der Server nicht wissen. Zweite Sicherung, die App setzt sie nicht voraus; darum steht sie nicht in der Sammeldatei. Reihenfolge: vor oder nach der App, beides geht; `20261222130000_consent_cleared.sql` dagegen gehört vor die App | Betreiber |
+| Ist unklar, ob eine Einwilligung noch gilt (Widerruf und neue Zusage auf zwei Geräten ohne Wissen voneinander, jede neue Einwilligung in einer älteren App nach einem Widerruf auf einem neuen Gerät, neue Phrase, Stand aus einer Datei, Einträge ohne jede Einwilligungszeile), hält die App die Einträge zurück und fragt im Gesundheitsprofil. Vorsichtige Fassung; soll in einem dieser Fälle etwas ohne Rückfrage gelten? | Betreiber |
+| Voll greift der Schutz erst, wenn alle Geräte eines Kontos die neue Fassung haben. Eine ältere App zeigt nach Widerruf und neuer Einwilligung «widerrufen»; widerruft sie und willigt vor dem nächsten Abgleich neu ein, erfahren die anderen Geräte von dem Widerruf nichts. Schreibt sie nach einem Widerruf an den Einwilligungen, gehen die laufenden Freigaben der Kategorie. Geht die Uhr der älteren App nach, sendet sie ihren eigenen Widerruf nie: sie hält den Serverstand für neuer und übernimmt ihn. Das lässt sich nur dort beheben, durch die neue Fassung | Auslieferung |
+| Bestandsgeräte beim Aktualisieren: Was in der früheren Fassung gelöscht oder widerrufen wurde und den Server nie erreichte, kommt nicht mehr still zurück. Die App hält es beim ersten Gesundheitsabgleich zurück und fragt einmal: «Auf diesem Gerät fehlen n Einträge, die im Konto noch liegen.» (Wiederherstellen / Endgültig löschen). Jeder Eintrag steht mit Art und Tag da; was seither ein anderes Gerät hochgeladen hat, kann neu sein und ist nicht zum Löschen angekreuzt. Fehlt eine Kategorie ganz, fragt sie zuerst, ob deren Einwilligung noch gilt. Das trifft auch, wer nur den letzten Eintrag einer Kategorie gelöscht hat. Wortlaut in Ordnung? | Betreiber; Fälle A1, A3 am echten Stack |
+| Freigaben von vorher haben keinen Vermerk. Ohne Phrase auf dem Gerät lässt sich nicht nachsehen, ob es einen gibt; sie bleiben, solange dort kein Widerruf bekannt ist | Auslieferung |
+| Gelöschte Personen: die App entfernt ihre Zeilen in `health_entries` jetzt selbst, auch nachträglich; ein Gerät ohne Phrase vermerkt sie nur als gelöscht, dann räumt das nächste mit Phrase oder die Frist von 90 Tagen. Offen bleibt, wer den Grabstein nicht mehr sieht (älter als 90 Tage und auf keinem Gerät vermerkt), wer den Abgleich ausgeschaltet hat und wer die App nicht mehr öffnet | Betreiber |
+| Ein Gerät, das länger als 90 Tage ohne Netz war, bringt Gelöschtes zurück: so lange bleibt der Löschvermerk auf dem Server | Betreiber |
+| Wird ein Eintrag gelöscht, verschwindet er auch aus der Abschrift beim Trainer. Hat der Mensch andere Einträge seit der Freigabe geändert, fehlen auch diese, bis er auffrischt (die alte Fassung hat die App nicht mehr); der Bildschirm sagt, dass sich etwas geändert hat. Freigaben von vorher lassen sich nicht kürzen, sie enden mit der ersten Löschung | zur Kenntnis |
+| Die Zyklusphase am Laborbefund geht nicht mehr mit der Laborfreigabe mit. Freigaben von vorher enthalten sie, bis sie aufgefrischt oder entzogen werden. Gehört sie unter die Einwilligung «Laborwerte» oder «Zyklus»? | Betreiber |
+
+## Stand 22.12. — Abgleich: Bestand und Widerruf (Zweig `cloud/p0-bestand`)
+
+Behoben aus `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`: Nr. 3, 4, 7, 8, 9, 11 und die Adresslänge bei vielen Athleten (Echtprüfung 20c, 20d). Nur gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| 20c und 20d am echten Stack nachprüfen (250 Athleten; Widerruf bis nichts mehr im Konto steht) | Echtprüfung |
+| Migration `20261222130000_consent_cleared.sql` einspielen, **bevor** die App ausgeliefert wird; ohne sie räumt jedes Gerät einmal wie bisher | Betreiber |
+| Vor der Auslieferung fünf Edge Functions mit ausliefern: `delete-account`, `create-checkout`, `billing-portal`, `change-plan`, `phrase`. Bis jetzt erlaubten sie im Browser zwei Köpfe nicht, die die App immer mitschickt (`apikey`, `x-client-info`); danach müsste der Browser den Aufruf abbrechen. Ob «Konto löschen» und Bezahlen heute draussen scheitern, ist nicht gemessen; man sieht es an der Antwort auf die Voranfrage (OPTIONS) oder in der Browserkonsole | Betreiber |
+| Alte Fassungen am Server abweisen? Jede Anfrage trägt ab jetzt die Schemanummer (`X-Client-Info`). Abgewiesen wird nichts; Vorschlag und Grenzen in `ABGLEICH-REGRESSION.md` auf `cloud/s-supabase` | Betreiber |
+| Widerruf eines Trainers, der im Team arbeitet: sein eigenes Konto wird erst geräumt, wenn das Gerät wieder mit dem eigenen Bestand arbeitet. Reicht das (mit Hinweis im Profil), oder soll der Server sofort räumen? | Betreiber |
+| Beispielathleten und quittierte Gesundheitshinweise, die früher schon ins Konto gelangt sind, werden nicht von selbst entfernt (Hinweise: nur durch Widerruf) | Betreiber |
+
+## Stand 23.12., 05:30 — Nachtlauf
+
+Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen», zehn korrigierte Formeln (sechs unabhängige Prüfrunden, `docs/forschung/formeln/GEGENPRUEFUNG-1.md`). Dazu das Referenzpaket (e6b2735e): 26 statt 9 Tests mit Fremdvergleich (17 Median oder Mittelwert, 9 Orientierung), keiner mit Einstufung. Nichts davon ist abgenommen.
 
 | Offen | Wartet auf |
 |---|---|
 | Wechsel der App-Fassung im offenen Fenster: behoben auf `cloud/umbau-fassungswechsel`, muss vor der ersten Auslieferung hinein | Fremdprüfung |
 | Kaltstart: Athlet rund 3,0 s, Englisch 3,1 s, Trainer 4,1 s, Französisch 4,0 s (Ziel 3,2 s); nur rund 12 KiB Luft im Startpaket | Sitzung Training |
-| Firefox und WebKit, zweiter Lauf (51217908758): Die angefangene Einheit übersteht das Neuladen, die App startet ohne Server (Firefox 3 von 3, WebKit 2 von 3, der dritte hing im Prüffall). Offen: Tab-Reihenfolge in Firefox, Abgleich nach einem Widerruf in WebKit | Sitzung Abnahme, P0 |
+| Firefox und WebKit (GitHub, `cloud/browserlauf`): Die rund 90 roten Abgleichsfälle in WebKit lagen am Prüfwerkzeug: Anfragen einer Seite unter dem Service Worker gehen dort an der Nachbildung des Servers vorbei. Ohne ihn grün, bis auf bekannte Mängel. **Offen:** In 3 von 15 Versuchen richtet sich der Service Worker in WebKit (Linux) nicht zu Ende ein; die App läuft dann, aber nicht ohne Netz. Ob Safari das auch tut, zeigt nur ein echtes iPhone | Betreiber (Gerät), Koordination |
+| **Voller Gerätespeicher:** Eingaben waren nach dem Neustart weg, auch schon in der ausgelieferten App (bis aufs letzte Zeichen voll, oder zwei offene Fenster). Behoben auf `cloud/umbau-speicherrand` | zweite Gegenprüfung (Sitzung Design) |
+| **VA-1, Videoauswertung (Vorschau):** konnte nach wenigen Bildern aufhören und als fertig gelten. Behoben auf `cloud/umbau-videostart` | Sitzung Abnahme |
+| Ein Gewicht oder Schlafwert, der auf einem neuen Gerät getippt wird, geht verloren, wenn im selben Augenblick der Bestand aus dem Konto eintrifft (B3) | P0, in Arbeit |
+| Laufende Einheiten gelöschter Personen endeten zu früh oder ohne Hinweis (B1, B2, B12): behoben auf `cloud/p0-gesamt` | Fremdprüfung |
+| Fünf Serverfunktionen (`delete-account`, `create-checkout`, `billing-portal`, `change-plan`, `phrase`) erlauben zwei Kopfzeilen nicht, die der Browser mitschickt (nur gelesen, nicht gemessen). Wirkt erst, wenn die Funktionen neu eingespielt sind | P0, danach Betreiber (Einspielen) |
+| Freigabe an den Trainer: Bei unklarer Einwilligung endet sie mit dem ersten Abgleich, schon vor der Antwort, und muss erneuert werden. «Endgültig löschen» beendet jede Freigabe aus der alten App. Einverstanden? | Betreiber |
+| Ohne Einstufungen bleiben Netzdiagramm und Rangfolge der Lücken leer. So lassen? | Betreiber (Produkt) |
+| Referenzen, technische Reste: CSV-Import ohne Grenzprüfung; ein alter Versuch bleibt nach einer Korrektur «bester»; Schlüssel `reps` doppelt in 8 Sprachdateien | Sitzung Referenzen |
+| A14-5: Ab dem zweiten Besuch beginnt eine Seite nicht oben, sondern an der alten Rollposition | Entwicklung |
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Feld «Ruhetag» mit einem Tipp? (Abschnitt unten; braucht eine Migration) | Betreiber |
 | Hängt die kleine Startdatei `theme-init.js`, startet die App nicht. Abhilfe wäre, sie mit Prüfsumme in die Seite zu schreiben; das ändert die Sicherheitskopfzeile (`public/_headers`) | Betreiber |
@@ -61,17 +137,15 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Was | Wartet auf |
 |---|---|
 | Abgleich mit der Zweitrecherche fertig: Gruppe A/C/D 35 Tests, Gruppe B 96 von 96 (`docs/forschung/welle2/abgleich-zweitrecherche-*.md`). Illinois und Ruffier-Dickson bleiben mit den neuen Quellen nur persönlich vergleichbar (unter 30 Personen je Gruppe, entschieden). Nichts davon eingebaut. Drei Protokollfehler bestätigt | Einbau: Sitzung Referenzen |
-| Referenzdatenbank ([Übersicht](forschung/referenzdb/README.md)): 801 Kraftdreikampf-Gruppen (704 ab 120 Personen, 97 kleinere als Median oder Orientierungswert) doppelt gerechnet und unabhängig nachgerechnet (KI, keine Fachprüfung), noch nicht in der App. Rohdaten nur in flüchtigen Cloud-Containern, per `scripts/referenzdb/laden.py` neu ladbar, läuft monatlich mit. Dauerhafter privater Ablageort? | Einbau: Sitzung Referenzen; Ablageort: Betreiber |
+| Referenzdatenbank ([Übersicht](forschung/referenzdb/README.md)): 801 Kraftdreikampf-Gruppen (704 ab 120 Personen, 97 kleinere als Median oder Orientierungswert) doppelt gerechnet und unabhängig nachgerechnet (KI, keine Fachprüfung), auf dem Zweig `cloud/s-referenzen-kdk` in der App. Rohdaten nur in flüchtigen Cloud-Containern, per `scripts/referenzdb/laden.py` neu ladbar, läuft monatlich mit. Dauerhafter privater Ablageort? | Einbau: Sitzung Referenzen; Ablageort: Betreiber |
 | Sprintdaten Olympiatoppen: Das Archiv nennt CC0, der Artikel sagt, die Daten gehörten dem Verband und seien nicht weiterzugeben. Werte zurückgehalten, im aktuellen Stand gelöscht. In der öffentlichen Historie eines Arbeitszweigs stehen noch zusammengefasste Sprintwerte und zwei Personenkennungen aus Forschungsdaten (ohne Namen). Entfernen ginge nur durch Umschreiben der Historie oder Löschen des Zweigs | Betreiber |
 | Kraftdreikampf (OpenPowerlifting): Das Projekt gibt die Daten gemeinfrei, sammelt sie aber von Verbänden, deren Rechte nicht geprüft sind. Betrifft auch die schon eingebauten Werte aus van den Hoek 2024 | rechtliche Prüfung |
 | Schwimmen und HYROX: **entschieden**, vorerst keine Nutzung der ungeklärten Tabellen. Offen: freie Alternativen suchen, Lizenzanfragen versandfertig vorbereiten (nicht versenden) | Sitzung Leistungsdaten |
-| Mindestgrösse einer Vergleichsgruppe: **entschieden** (abgestuft ab 30, 50, 120, 200, 400 Personen, jede Person einmal), Wortlaut in [06-BETREIBERENTSCHEIDUNGEN-1900.md](masterauftraege/06-BETREIBERENTSCHEIDUNGEN-1900.md). Umsetzung in `src/domain`; Kraftdreikampf-Einträge zählen Personen mehrfach und verlieren die Einstufung bis zum Ersatz | Sitzung Referenzen |
-| Kiosk-Prüffall `tests/umbau-coach-reste.spec.ts:86` rot: Die Haltung (stehend oder sitzend) ist im Kiosk wählbar, der Fall wählt sie nicht | Sitzung Korrekturen |
-| **P0, Gesundheitsangaben:** (1) einzeln gelöschte Einträge bleiben auf dem Server; (2) widerruft ein Gerät, während ein zweites abgleicht, kann das zweite die Einwilligung wieder auf «erteilt» setzen; (3) Widerruf und neue Einwilligung vor dem nächsten Abgleich lassen alte Befunde auf dem Server; (4) nachgehende Geräteuhr: Zeilen leer, Einwilligung bleibt «erteilt». Quelle: Gegenprüfung der Trainingsmethoden, gegen den Stand des Abgleichs noch zu bestätigen | Abgleich, vor dem Einbau |
+| Mindestgrösse einer Vergleichsgruppe: **entschieden und gebaut** (Zweig `cloud/s-referenzen-kdk`), [Neubewertung je Test](forschung/GRUPPENGROESSEN.md). Tests mit Fremdvergleich 21 → 15, mit den Bewegungsdaten (Zweig `cloud/s-referenzen-bewegung`) 17, mit den festen Messvarianten (Zweig `cloud/s-referenzen-varianten-2`) 26, mit Note 4 → 0; grobe Einstufung nach Vierteln bei Kniebeuge, Bankdrücken und Kreuzheben. Lauf 1000 m gesperrt, weil die Zeiten der Quellen beschädigt sein können. Offen: Griffkraft mit 15 Jahren (geschätzter Wert, niemand gemessen); dürfen Tomkinson-Perzentile (Griffkraft, von der Quelle aus Mittel und Streuung simuliert) bleiben? Unsicherheit an den Grenzen der Viertel ab 120 Personen; Vergleich im eigenen Team | Einbau: Abnahme; Fragen: Fachperson, Betreiber |
+| Gesundheitsangaben auf dem Server und mehrere Konten an einem Gerät: auf `cloud/p0-gesamt` behoben, siehe die ersten vier Abschnitte. **Keine Abnahme**, solange die Prüfung am echten Stack nicht steht | Echtprüfung |
 | **Schutzregeln** ([vorschlaege.md](forschung/schwellen/vorschlaege.md) Abschnitt 5): L1–L13, L19 sowie Nr. 11 und 12 umgesetzt auf `cloud/s-schutz` (KI-Lesung, keine Fachfreigabe). Zur Entscheidung: ein gespeichertes Gewichtsband ist unter 18 weder sicht- noch löschbar; ein selbst eingetragener Ruheumsatz aus dem Labor hat keine Altersprüfung; die Sperren sitzen in den Bildschirmen, nicht beim Speichern. Offen: restliche Risikogruppe (Abschnitte 1–4) | Sitzung Schutzregeln |
 | Schutzregeln, Reste aus der Gegenprüfung: `/plan/sprung` (Vorschau) und die Maximaltest-Einheit in `PLN_PL_PEAK_8W` ohne Sicherheitshinweis; «Koffein» bleibt als Messhinweis in zwei Kampfsportplänen und bei `hr_recovery_60s` stehen (keine Wirkungsaussage); Massezunahme warnt schon ab 0,1 kg; die 1-%-Warnung hängt nur am eingestellten Band; L19 greift nicht, wenn nur das meldende Gerät keine Einwilligung hat | Fachperson, Sitzung Schutzregeln |
 | Schutzregeln, Reste zu L19/L13: «Rückgängig» hebt nach Schmerz eine übernommene Absenkung wieder auf; «Schmerz bekannt» hängt nur an der Einwilligung dieses Geräts, auch wenn der Abgleich aus ist oder noch nicht lief; ein Trainerplan mit `rst_30m` ist unter 14 oder über 35 nicht annehmbar, der Trainer erfährt den Grund nicht | Sitzung Schutzregeln, Fachperson |
-| **Kontowechsel auf einem Gerät:** nach normalem Abmelden bleiben Einwilligung und Bestand liegen. Meldet sich ein anderes Konto an, sieht es den fremden Plan samt Schmerzmeldung, und «Schmerz unbekannt» fehlt (im Prüfbau nachgestellt). Eine nie abgeglichene Einwilligung ohne E-Mail könnte als die des nächsten Kontos hochgehen (nur gelesen). Vorschlag: Einwilligung an die Kontokennung binden. «Abmelden und Gerät räumen» ist sauber. Vor einer Freigabe für geteilte Geräte zu beheben | Bearbeiter Abgleich |
 | Schutzregeln, Reste zu den Lauf-Befunden: Hinweis unter jedem Befund sagt «was am deutlichsten steht», es gilt aber eine feste Rangfolge; Form −25,3 erscheint als «−25 … unter −25»; bei Überlast entfällt der Satz zum Umfangssprung; unter 5 abgeschlossenen Wochen gibt es nie eine Sprungwarnung, das steht nirgends | Sitzung Schutzregeln, Fachperson |
 | Prüffall `tests/fuelNav.spec.ts:28` rot, auch ohne die Änderungen der Schutzregeln: die Leiste hat 4 Knöpfe, erwartet werden 5 | Koordination |
 | 19 Fragen zu Schwellen (Mindestalter, Protein-Spanne, Wort «Frisch», Schmerzsperre auf dem zweiten Gerät …), gesammelt am Anfang von [vorschlaege.md](forschung/schwellen/vorschlaege.md). Bis dahin gilt der vorsichtigere Vorschlag | Betreiber, Recht, Fachperson |
@@ -80,27 +154,25 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Kampfzeiten der Verbände: starten neutral mit 3×3:00, weil die Seiten das Auslesen untersagen oder ungeprüft sind. Von Hand nachtragen? | Betreiber |
 | Neuer Trainingsplan: pausiert heute sofort den laufenden (auf dem Trainingszweig jetzt mit Hinweis). Oder erst ab dem Startdatum des neuen? | Betreiber |
 | `cloud/r-daten-leistung`: Löschung genehmigt, Sicherung zweifach geprüft ([SICHERUNG.md](forschung/referenzdb/SICHERUNG.md)). Die Cloud-Umgebung darf Zweige nicht löschen (Zugriff verweigert), deshalb von Hand auf GitHub. Danach bleiben Inhalte über Prüfsummen und in älteren Ständen anderer Arbeitszweige erreichbar; Einzelheiten nur im Chat | **Betreiber, eine Minute** |
-| Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
-| Schwer, am echten Stack gefunden (cloud/p0-abmelden, 2 von 2): Misst Konto B auf einem Gerät mit dem Bestand von Konto A, geht die Messung in den Bestand von A | Entwicklung (läuft) |
 | Messfehler aller 160 Tests geprüft (`docs/forschung/messfehler/`): 9 Werte für 7 Tests könnten ein Urteil vor der 5. Messung tragen, nur mit Auflagen; für 77 Tests keine passende Quelle. Vorher muss die App das Messverfahren beim Messfehler prüfen | Sitzung Korrekturen, dann Einbau |
 | Datensatz Dublin-Stufentests: Archiv nennt CC BY, die Beschreibung nur Forschung und Lehre. Ausgeschlossen; auch die neuere Fassung trägt denselben Widerspruch. Autoren anfragen? | Betreiber |
-| Startpaket 1496 von 1500 KiB | Sitzung Training |
+| Startpaket 1483 von 1500 KiB | Sitzung Training |
 | Monatslauf beobachtet jetzt auch 211 Veröffentlichungen der Zweitrecherche, 12 Datensätze und neue offene Datensätze je Testbereich (60 Prüfungen ohne Netz grün, dazu eine Teilprobe mit Netz). Offen: der Befehl zum Neuladen der Referenzdatenbank in `wissenschaft/CLOUD-LAUF.md` §3b, sobald `scripts/referenzdb/` integriert ist | Koordination, erster fälliger Lauf 03.01.2027 |
 | Korrekturhinweise zu zwei Quellen der Gruppe B: `ramp_test_bike` (falscher Faktor in Gleichung 2, in der App nicht verwendet), `reaction_choice_tap` (Inhalt der Korrektur unbekannt, bis dahin keine Werte) | Sitzung Wissenschaft 2 |
 | Erwachsene bekommen aus der Griffkraft keine Lücke mehr für den berechneten Plan, weil der Vergleich ab 18 nur Orientierung ist (gewollt). Der Hinweis «keine Einheit» nennt den Grund nicht | Sitzung Training |
 | Fremden Bestand nach einem Kontowechsel sperren oder sichtbar lassen? Geräte, die sich noch mit der alten Fassung abgemeldet haben: hinnehmen oder einmal nachfragen? Zweitschrift ohne bekannten Besitzer anzeigen? | Betreiber |
-| Nie abgeglichene Symptome oder Schlafwerte, wenn der Athlet auf einem anderen Gerät gelöscht wird: heute gesichert und angezeigt | Betreiber (Grundsatz) |
 | Schwellen (245 Einträge, 15 dringlich), Formeln (51 von 51, 11 dringlich) und Testdauern (108 von 108) auf Quellen geprüft (`docs/forschung/schwellen`, `formeln`, `dauer`). Darunter: Belastungsverhältnis zeigt bei gleicher Last an Tag 14 den Wert 2,0; Schweissrate rechnet fehlende Trinkmenge als 0; 4 × 30 s; Kampfrunden 3 gegen 5; 1-%-Regel | Sitzung Korrekturen |
 | Alle 200 Schwellen haben einen Vorschlag: 6 mit freier Quelle, 136 als gekennzeichnete Hausregel, 53 streichen, 5 schon erledigt. Umsetzung beginnt mit den Meldungen, die ohne echte Veränderung erscheinen (Blockvergleich, Plateau, HYROX-Station) | Cloud (`cloud/s-schwellen-bau`), Fachperson |
 | Produktentscheide aus der Prüfung: Meldung «e1RM unverändert» (Plateau) abschalten? HYROX-Stationsurteil erst nach zwei Simulationen? VO2max aus dem 30-15-Test: Altersgrenze oder Hinweis (die Formel steigt mit dem Alter)? Sinclair 2025–2028 übernehmen (nur aus zweiter Hand belegt, ändert gespeicherte Werte)? Judogi-Hang und gehaltener Klimmzug zusammenlegen? Seitenvergleich per Kamera ohne Frontkalibrierung sperren? | Betreiber |
 | HYROX: Die Nutzungsbedingungen des Veranstalters untersagen laut KI-Lesung die Nutzung in KI-Systemen. Das Regelwerk 26/27 war am 22.12. zuvor kurz geladen; Kopien sind gelöscht, im Repository steht nichts daraus, weitere Abrufe sind untersagt. Zu klären: Regelwerkbezüge in App und Dossiers behalten? Werte aus frei lizenzierten Artikeln nutzen, deren Daten aus den offiziellen Ranglisten stammen? Bis dahin kein Einbau | Betreiber, rechtliche Prüfung |
+| Abnahmefälle K-007 bis K-024 ([Stand](forschung/ABNAHMEFAELLE-K.md)): K-017 wartet auf die Rechte am norwegischen Datensatz, K-020/021 auf den Volltext der PROFE-Studie (von Hand öffnen), K-024 empfohlen zu streichen | Betreiber |
+| Messvarianten, von Hand am Original nachzusehen, weil die Seiten automatischen Abruf ablehnen: Bronco (Autorenmanuskript der Manchester Metropolitan University: Lizenz, Zahlen, Fussregel) und Klimmzug zum Band (NCHS Data Brief 139). Die Zahlen sind im Haus zweimal gelesen, die Gegenprüfung kam nicht an die Quelle | Betreiber |
 | Gruppe B: `run_2_mile` (Armee 1988) ohne ausdrücklichen Lizenzhinweis; Marathon-Finisher bleibt ausgeschlossen; Rechte an Judogi-Tabellen | Betreiber |
 | Weg, Athleten mit eigenem Konto einzuladen und zu verknüpfen, fehlt in der Oberfläche. Vorschlag: [VORSCHLAG-ATHLETENEINLADUNG.md](sprint/VORSCHLAG-ATHLETENEINLADUNG.md) | Betreiber (berührt Nutzerdaten und RLS) |
 | Firefox und WebKit: laufen über GitHub (`.github/workflows/browser-abnahme.yml`, Zweig `cloud/browserlauf`), erstes Ergebnis steht aus. Echter Bildschirmleser und echtes Telefon fehlen weiter | Cloud, danach Betreiber (Gerät) |
 | Security Gate auf GitHub neu aufgeteilt: schnelles Tor auf jedem Zweig, alle Browserfälle in 10 Teilen auf `main`, Pull Requests und den Integrationszweigen. Teilzweige unter `cloud/` ohne Browserfälle. Erster vollständiger Lauf steht aus; letzter ganz grüner Lauf davor am 07.12. | Cloud (Regression) |
 | Beobachtungswerte (Y-Balance, Schulterbeweglichkeit, Knie zur Wand) werden laut `src/data/observations.ts` nie gegen eine Norm bewertet. Dürfen geprüfte Gruppenwerte dort als Orientierung ohne Note und Rang stehen? Bis zur Antwort nicht | Betreiber (Grundsatz) |
 | Zwei Prüffälle unter hoher Last rot, allein grün: `langzeit-ui` (Seite nach 5 s noch leer) und Bedienzeiten bei 250 Personen (Testtagbericht über 10 s, gedrosselt). Ladezeit der nachgeladenen Teile messen | Cloud (Regression) |
-| `umbau-maengel.spec.ts:240` (M7, knapper Abstand) ist rot, weil Griffkraft nur noch Orientierungswert ohne Stufe ist und es daher kein «nächstes Ziel» gibt. Kein Programmfehler. Der Fall braucht einen Test mit einstufbarer Referenz; nicht überspringen, die Anzeige bleibt sonst ungeprüft | Cloud (Referenzen) |
 | Gilt die Grenze von 30 Personen auch für die Rangliste innerhalb des eigenen Trainerteams? Bis zur Antwort bleibt sie, aber ohne wissenschaftlichen Anstrich | Betreiber (Grundsatz) |
 | Rolle «Beides»: Trägt das eigene Profil einen Namen, erscheint es im Trainerbereich wie ein Athlet; ohne Namen fehlt es dort überall. Soll es auch mit Namen nie als Athlet zählen? Empfehlung: ja | Betreiber (Grundsatz) |
 | Zur Kenntnis: Nach Auftrag 07 («alle anderen Werkzeuge bleiben zugänglich») werden in «off» Übungsliste, selbst erstellte Pläne samt Kalender und Tagesansicht geöffnet; Pläne aus KYDON-Regeln, Programme und Steigerungsvorschläge bleiben gesperrt. Im Bau bei der Sitzung Wissenschaft 1 | Entwicklung, Betreiber zur Kenntnis |
@@ -108,7 +180,6 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Haftungstext (`disclaimer`, Auswertung und Bericht) endet mit «Die hinterlegten Referenzwerte sind vorläufige Platzhalter und noch nicht gegen eine publizierte Normstichprobe abgeglichen.» Das ist überholt: alle aktiven Einträge haben eine Studie. Vorschlag: «Referenzwerte sind eine Vergleichsgrundlage und kein physiologischer Grenzwert; wo keine publizierte Referenz vorliegt, steht das an der Zeile.» | Betreiber (Rechtstext) |
 | Formelregister (rund 100 Texte in Profil, Bericht, Sportmodul) ist nur deutsch. Übersetzung in 7 Sprachen als eigenes Paket, sobald die Referenzen übernommen sind | Entwicklung |
 | Website: Der Abschnitt Brustgurte nennt den Polar H10 noch «Empfohlen». Die App tut das nicht mehr, weil KYDON keinen Gurt geprüft hat. Fertiger Text in 8 Sprachen liegt auf `cloud/s-schwellen-bau-4` (Ordner `landing/`). Übernehmen? | Betreiber (Website) |
-| Einwilligung auf einem Gerät, Widerruf auf einem anderen ohne Netz, Reihenfolge nicht feststellbar: Gebaut wird die vorsichtige Fassung (nichts löschen, nichts senden, einmal nachfragen). Einverstanden? | Betreiber |
 | Auslieferung mit `preview` oder `off` (`netlify.toml`)? Werkzeuge sind entschieden (22.12.): Uhr- und Satzformen in jedem Bau, nur 17, 20 und 63 hinter dem Schalter. Offen bleiben nur Pläne und Regeln, die selbst eine Belastung vorschlagen (37 Regeln, fachlich ungeprüft). Empfehlung: `off`, bis eine Fachperson geprüft hat | Betreiber |
 | Technikstufe je Übung (Methode Nr. 14) braucht ein neues Datenfeld. Aufnehmen? | Betreiber |
 | Ohne Geburtsdatum zeigt die App jetzt auch Erwachsenen weder Kalorienumsatz noch Gewichtsband, mit Verweis aufs Profil (Schutz unter 18) | Betreiber (zur Kenntnis) |
@@ -139,7 +210,7 @@ Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei 
 | Was | Wartet auf |
 |---|---|
 | Wiedereinstieg nach Verletzung: nur Entwurf und reine Logik (`docs/training/ENTWURF-WIEDEREINSTIEG.md`). Speicherort, Einwilligung, Sichtbarkeit, Einordnung als Medizinprodukt offen | Betreiber, rechtliche Prüfung, Fachperson |
-| Einzeln gelöschte Gesundheitseinträge erreichen den Server nicht: `planHealthPush` bildet dafür nie einen Löschvermerk. Auch der Widerruf einer Kategorie räumt den Server nicht in jedem Fall | Bearbeiter des Abgleichs (P0) |
+| Behoben auf `cloud/p0-gesamt`, nicht abgenommen: einzeln gelöschte Gesundheitseinträge und der Widerruf einer Kategorie räumen den Server | Prüfung am echten Stack |
 | Kampfzeiten Judo, Ringen, BJJ, Taekwondo, Karate, Muay Thai: Verbandsseiten untersagen das Auslesen oder waren nicht prüfbar. Die Uhr startet neutral, die Zeit stellt der Nutzer ein. Zahlen von Hand nachtragen oder Verbände anfragen? | Betreiber |
 | Alle Uhr- und Satzformate sind ungeprüft (nur Lesung durch Modelle) | Fachperson |
 | Freies Training: Ein abgehakter Satz ohne Wiederholungen, Zeit oder Strecke (zum Beispiel nur mit Last) zählt auf dem Bildschirm als erfasst, fehlt danach aber ohne Hinweis im Trainingslog. Vorschlag: Hinweis am Satz, neuer Text in 8 Sprachen | Sitzung Training |
@@ -161,10 +232,10 @@ Zehn weitere offene Datensätze (Ausdauer, Sprung, Sprint, Wurf, Unterarmstütz)
 | NHANES, NNYFS (Griffkraft, Unterarmstütz, geschätzte VO2max) und Canada Fitness Survey 1981: Nutzung bedeutet Zustimmung zu einer Nutzungsvereinbarung. Nichts gerechnet, geladene Dateien gelöscht | Entscheidung des Nutzers |
 | KiGGS/DEGS Laktat Rad (OSF u8h9b): beste gefundene Quelle für Laktatschwellen, aber ohne Lizenz; bräuchte eine Anfrage | Entscheidung des Nutzers |
 | Concept2, World Aquatics, World Athletics: gesperrt ohne schriftliche Zustimmung | Entscheidung des Nutzers |
-| Sieben Lizenz- und Auskunftsanfragen (Schwimmen, HYROX, drei Datensätze) sind entworfen, nichts versendet: [anfragen-leistung.md](forschung/anfragen-leistung.md) | Freigabe des Nutzers |
+| Zehn Lizenz- und Auskunftsanfragen (Schwimmen, HYROX, sechs Datensätze; neu Beep-Test, Standweitsprung und Sportstudierende Valencia) sind entworfen, nichts versendet: [anfragen-leistung.md](forschung/anfragen-leistung.md) | Freigabe des Nutzers |
 | Von den 98 Tests ohne Quelle liess sich mit freien Rohdaten bisher keiner schliessen; 1000 m wegen Speicherfehlern verworfen: [VORSCHLAG-98.md](forschung/referenzdb/VORSCHLAG-98.md) | zur Kenntnis |
-| 98 Tests ohne Quelle: Rangliste, was je Test gebraucht wird (13 nur Festlegung oder Prüfung, 19 Anfrage, 27 eigener Datensatz als Konzept, 39 nichts): [BEDARF-98.md](forschung/referenzdb/BEDARF-98.md). Die 13 werden nach und nach gebaut (Messvarianten sind freigegeben). Frage: Welche Anfragen freigeben? | Entscheidung des Nutzers |
-| 1000 m: Zwei chinesische Hochschuldateien haben fehlerhafte Zeiten ([VORSCHLAG-98.md](forschung/referenzdb/VORSCHLAG-98.md)). Ob die 1000-m-Quellen aus Welle 2 (Jiangsu, ländliches China) denselben Fehler haben, ist ungeprüft; bis dahin nicht einbauen | Sitzung Referenzen |
+| 98 Tests ohne Quelle: Rangliste, was je Test gebraucht wird (13 nur Festlegung oder Prüfung, 19 Anfrage, 27 eigener Datensatz als Konzept, 39 nichts): [BEDARF-98.md](forschung/referenzdb/BEDARF-98.md). Von den 13 sind neun gebaut ([EINBAU.md](forschung/EINBAU.md)), Rudern hatte schon einen Vergleich; zurückgestellt sind `fv_profile_jump` (fünf Zusatzlasten nötig), `run_1000m` (gesperrt) und `taaa_test` (App zählt undefinierte «Punkte», Quelle zählt Tritte: Schemaänderung und fachliche Festlegung). Frage: Welche Anfragen freigeben? | Entscheidung des Nutzers |
+| 1000 m: Zwei chinesische Hochschuldateien haben fehlerhafte Zeiten ([VORSCHLAG-98.md](forschung/referenzdb/VORSCHLAG-98.md)). Die 1000-m-Quellen aus Welle 2 sind deshalb in der App gesperrt; aufheben erst mit Rohzeiten | Anfrage, Freigabe des Nutzers |
 | Mendeley- und Dryad-Datensätze, die sich nur im Browser laden lassen (Verzeichnis, «nicht erreichbar») | Mensch lädt von Hand |
 | Eigene Varianten nötig: Shuttle-Run in FitnessGram-Fassung, Yo-Yo IR1 für Kinder über 16 m | Entscheidung des Nutzers |
 | Pflichtfeld Bahnlänge bei `swim_50m`, `swim_100m`, `swim_400m`; Mittelwert aus drei Sprüngen beim CMJ; Eingabeschritt 0,5 beim Shuttle-Run | Sitzung Referenzen |
@@ -185,7 +256,7 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 |---|---|
 | 15 neue Fehler im Abgleich (F1–F4 in der Browserprüfung, Nr. 1–11 in `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`), davon 1 kritisch: Löschen während eines laufenden Abgleichs; Szenario 21 (Kontowechsel) rot | Entwicklung (läuft), danach neue unabhängige Prüfung und voller Echtlauf |
 | Rolle «Beides»: Trennung vom Teambestand und Pro-Funktionen im Trainertarif entschieden, noch nicht gebaut; rechtliche Prüfung bleibt nötig | Sitzung Supabase |
-| Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
+| Einbau der Messvarianten (Zweig `cloud/s-referenzen-abnahme`): neue unabhängige Abnahme | Sitzung Abnahme |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
 
 ## Stand 22.12. — Prüfung des Teils Bewegung (Zweig `cloud/s-wissenschaft-ad`)
@@ -206,7 +277,6 @@ Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Fre
 | Boxen Mexiko (183): Alter ergänzen (Median 15 Jahre) und Auswahlsatz berichtigen, vor einer Anzeige; kleine Angaben bei Fechten und Karate | Datensitzung Bewegung |
 | Griffkraft Taiwan ab 55 Jahren: Kilogramm ist nicht belegbar. Autorenanfrage erlauben? | Entscheidung des Nutzers |
 | Softwarelizenz und Datenlizenz in beiden Verzeichnissen trennen (Vorschlag in `GEGENPRUEFUNG.md`); die sechs Copyleft-Einträge der Leistung stehen inzwischen auf «ausgeschlossen» | Koordination, dann beide Datensitzungen |
-| Kraftdreikampf ist nachgerechnet und haltbar; vor der Anzeige muss die App Wettkampf, Ausrüstungsklasse und Dopingwertung abfragen | Sitzung Referenzen |
 
 ## Stand 22.12. — Prüfung der 57 Übungsvorschläge (Zweig `cloud/s-wissenschaft-ad`)
 
@@ -240,7 +310,7 @@ Regelverstösse beim Beschaffen, abgestellt: Rohdaten mit einzelnen Personenname
 engere Rechte gelesen war; mehrere Verlagsseiten wurden abgerufen, ohne ihre Bedingungen für automatischen Zugriff zu prüfen.
 
 Übernommen ohne die Historie des Zweigs. Unabhängige Prüfung: [PRUEFUNG-BEWEGUNG.md](forschung/referenzdb/PRUEFUNG-BEWEGUNG.md). Die drei Quartilgruppen der Sportstudierenden
-(Valencia) gelten jetzt nur für Männer von 18 bis 24 Jahren (123 Personen); die Quelle nennt das Alter je Person doch.
+(Valencia) sind in der App gesperrt: An der Datei bestehen begründete Zweifel, siehe [EINBAU.md](forschung/EINBAU.md).
 
 ## Stand 22.12. — Kraftdreikampf, kleine Gruppen gegengeprüft (Zweig `cloud/s-wissenschaft-ad`)
 
@@ -250,7 +320,7 @@ engere Rechte gelesen war; mehrere Verlagsseiten wurden abgerufen, ohne ihre Bed
 |---|---|
 | Männer 70–79 bis 59 kg: wohl 48 statt 50 Personen (vertauschte Namen), also Orientierungswert statt Median | Datensitzung |
 | Vier Hinweise berichtigen: Anteil USA (9 Einträge), Japan und Indien (18), fehlende Herkunft (30), Richtung bei fehlendem Alter (10) | Datensitzung |
-| Übernahmeskript auf die neuen Stufen umstellen; Anzeige danach prüfen | Sitzung Referenzen |
+| Übernahmeskript auf die neuen Stufen umgestellt, Unsicherheitsbereich und Hinweise eingebaut; Anzeige prüfen | Sitzung Abnahme |
 
 ## Stand 22.12. — Fehlerliste zum Forschungspaket (Zweig `cloud/s-wissenschaft-ad`)
 
@@ -268,9 +338,9 @@ zusätzlich auswertbar: Illinois (Nachwuchsfussball) und Ruffier-Dickson (sitzen
 
 | Offen | Wartet auf |
 |---|---|
-| Drei Protokollfehler samt sechs Folgestellen einbauen (`docs/forschung/welle2/protokollfehler-vorschlag.json`); Übersetzungen muttersprachlich gegenlesen | Sitzung Referenzen; Gegenlesung durch einen Menschen |
+| Drei Protokollfehler auf `cloud/s-referenzen-abnahme` behoben; der Vorschlag `docs/forschung/welle2/protokollfehler-vorschlag.json` ist überholt. Übersetzungen muttersprachlich gegenlesen | Gegenlesung durch einen Menschen |
 | HYROX: Regelwerk gesperrt (Nutzungsbedingungen untersagen KI-Nutzung), Ranglistenwerte vorerst nicht nutzen (entschieden) | Lizenzanfrage vorbereiten |
-| Reaktive Agilität: Vorschrift nennt Median und Bestwert, vorbelegt und gespeichert wird nur der Bestwert | Sitzung Referenzen |
+| Judogi-Hang: Testbild und `docs/bildauftrag.md` zeigen gestreckte statt gebeugte Arme | Bildsitzung |
 | Ringertest: Einträge führen die Gruppe als Männer, die Quelle nennt kein Geschlecht (`entries.generated.ts`, `EINBAULISTE.md`) | Sitzung Referenzen |
 | `TESTSTATUS.md` bei `casualty_drag_20m`, `eccentric_adductor_strength`, `copenhagen_adductor_hold` veraltet | Koordination |
 | Neue Varianten in `varianten.json` ergänzen; Sprintzeiten aus Andrašić 2021 (5, 10, 20 m) prüfen | Forschung, nach Freigabe der Reihenfolge |
@@ -295,12 +365,23 @@ Alle 50 Tests der Gruppen A, D und Ziffer 2 sind entschieden, dazu 3 Schwimmtest
 
 | Was | Wartet auf |
 |---|---|
-| 19 Varianten als Referenz und 37 als Orientierung einbauen, jeweils mit den Auflagen im Eintrag | Sitzung Referenzen |
+| Messvarianten: 18 Tests auf `cloud/s-referenzen-abnahme`, neun weitere auf `cloud/s-referenzen-varianten-2`; zurückgestellt sind 1000 m, Kraft-Leistungs-Profil im Sprung und der Taekwondo-Test | Sitzung Referenzen |
+| Festlegungen der App ohne Quelle (SJFT ab 18 Jahren und Index ab 6,9; 3 Prozentpunkte, 3 % und 1 % als kleinste Veränderung): beibehalten oder streichen? Die 1 % beim e1RM liegen unter dem veröffentlichten Messfehler (Median 4,2 %). Liste in `docs/forschung/EINBAU.md` | Entscheidung des Nutzers |
+| Offene Leistungslücke im berechneten Plan (Vorschau): Seit die Griffkraft nur noch orientiert, trägt für Kampfsport und Hybrid keine Referenz mehr ein Perzentil mit Stufe. Der Plan findet deshalb keine belegte Lücke und schlägt keinen Block vor. Quelle suchen oder Regel für Lücken ändern? | Entscheidung des Nutzers |
+| Vor einem Vergleich beim 3RM-Kreuzheben die Versuchszahl prüfen (Quelle: höchstens zwei). Der Beep-Test nimmt noch halbe Stufen an, obwohl nur ganze zählen | Referenzsitzung |
+| Zurzeit trägt keine Referenz eine Stufe (0 mit Stufe, 9 nur Orientierung, 17 nur Mittel). Folge: Das Netzdiagramm im Profil und die Rangfolge der Anforderungslücken bleiben bei allen leer, auch im Kraftdreikampf; die Bildschirme nennen den Grund. Die Prüffälle dazu laufen mit einer nur im Test gesetzten Stufe | Entscheidung des Nutzers, ob das so bleibt |
+| Der Satz «Abstand kleiner als die angezeigte Genauigkeit» (`targetLineClose`) ist ohne Referenz mit Stufe am Bildschirm nicht erreichbar und dort ungeprüft; der Rechenkern ist geprüft | mit der Entscheidung über die Karte «Nächstes Ziel» |
+| Schlüssel `reps` steht in allen acht `src/i18n/*.json` doppelt im selben Objekt (gleicher Text, ohne Folge); `checkLocale` meldet das nicht | Koordination |
+| CSV-Import übernimmt Werte ohne Prüfung der Grenzen (99 s und −3 s über 20 m lassen sich speichern, `CsvImportScreen.tsx`, `apply`); der Weg ist für alle Tests derselbe | Koordination, eigener Auftrag |
+| Startpaket: Prüfangaben der Referenzbasis bleiben beim Bau draussen (`scripts/referenzpaket.ts`), Daten als Listen (`paket.ts`), zusammen rund 1483 KB bei einer Grenze von 1500; die Ladezeit-Arbeit hat Heute-Ansicht und Diagnostik ins Startpaket zurückgeholt (gut 100 KB). Der nächste grössere Datenzuwachs braucht das Nachladen der Referenzbasis oder eine höhere Grenze | Entwicklung, Grenze mit dem Betreiber |
+| Ringertest: Das Geschlecht der Gruppe ist unbekannt, nicht «für beide belegt». Vor einem Entsperren neu entscheiden | Referenzsitzung |
+| Reaktive Agilität: Die Anleitung nennt Median und Bestwert, gespeichert wird eine Auswahl, vorbelegt mit dem Bestwert. Der Ablauf ist ein App-Standard ohne Quelle. Vorschlag: nur bei diesem Test den Median vorbelegen, ältere Ergebnisse unverändert lassen und als eigene Reihe führen. Das ändert künftige Werte und ist deshalb nicht gebaut | Koordination |
+| Sprint-Drag-Carry, Wenden, fliegende 20 m: berichtigt auf `cloud/s-referenzen-abnahme`, dazu Bauchlage beim Start, Umkehr mit Fuss und Hand sowie höchstens zwei Wertungsversuche beim 3RM-Kreuzheben. Frühere deutsche Zeiten im Sprint-Drag-Carry können mit Überkreuzen gelaufen sein; Übersetzungen nicht muttersprachlich gegengelesen. Der Anlauf beim fliegenden Sprint ist jetzt eine eigene Angabe | Sitzung Referenzen |
+| Eigene Referenzdatenbank: ob überhaupt, Mindestzahlen, erster Test, Prüfperson und Budget (`docs/forschung/EIGENE-REFERENZDATENBANK.md` §14) | Entscheidung des Nutzers |
 | `taaa_test`: Die Quelle kennt keinen Punktwert. Umstellung auf Tritte je Intervall braucht eine Migration | Entscheidung des Nutzers |
 | NBA-Combine-Sprungwerte: Artikel CC BY, Nutzungsbedingungen der Datenquelle enger. Werte gesperrt | Entscheidung des Nutzers |
 | T-Test: Pauole 2000 und Negra 2017 sind nicht frei lesbar. Lesinski liegt bis dahin in `zurueckgestellt/` | Entscheidung des Nutzers über die Beschaffung |
 | CMJ mit Armschwung (Spanien): Artikel noch «in Press», vor der Freigabe mit der Endfassung abgleichen | Sitzung Referenzen |
-| Gewichtheben: aktuelle Gewichtsklassen der IWF vor dem Einbau prüfen | Sitzung Referenzen |
 | Dossier C06, T-Test Jungen 13 J.: P20 ist in der Quelle falsch gedruckt (11,96 statt 11,69 s); Dossier und Zweitlesung nachtragen | Sitzung Wissenschaft |
 | Dossier C19: Reliabilität des Mid-Thigh Pull stammt aus dem Abstract, Table 2 ist ungünstiger | Sitzung Wissenschaft |
 
@@ -318,6 +399,18 @@ T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `test
 | Früher verfälschte Vorlagen werden jetzt erkannt und angezeigt (Vorlagenliste, vor dem Zuweisen, im Angebot beim Athleten; `docs/sprint/ERKENNUNG-VERFAELSCHT.md`). Offene Zuweisungen in der Trainerliste: dafür muss `fetchCoachAssignments` die Nutzlast mitlesen (`src/lib/supabase`) | Sitzung Abgleich, danach Entwicklung |
 | Import: eine für den Empfänger nicht zulässige Regel wird weiterhin eine eigene Einheit ohne Übungen (im Bericht gezählt) | Produktentscheidung |
 | Aus dem Audit offen: F2 (Vorgabe in Zeit oder Strecke im eigenen Plan; braucht Schemaänderung), F4 (Übung für Kraftteile der Ableitung wählen), F5 (Uhr für Sprintwiederholungen und Sprünge). Pause je Übung im eigenen Plan ebenfalls nur mit Schemaänderung (heute Geräte-Vorgabe im Profil) | Entwicklung |
+
+## Stand 22.12. — Browserprüfung des Abgleichs (`docs/sprint/ABNAHME-ABGLEICH-BROWSER.md`)
+
+Geprüft an `c53d72e` mit nachgestelltem Server. F1 bis F4 sowie Nr. 1, 2, 5, 6 und 10 der Gegenprüfung (`docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`) sind auf `cloud/p0-abmelden` behoben: Abmelden behält Herkunft, gemeinsamen Stand und Vormerkungen; ein Lauf gilt nur für das Konto, den Bestand und den Räumungsstand, mit denen er begann (`docs/architecture.md` §5). Fälle: `tests/abnahme-abgleich.spec.ts`, `tests/sync-abmelden.spec.ts`. Nicht abgenommen: alle Fälle laufen gegen den nachgestellten Server. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Szenarien 21, 21b und 22 gegen echtes Supabase wiederholen | Prüfung |
+| Meldet sich ein anderes Konto an, bleibt der fremde Bestand sichtbar; abgeglichen oder verändert wird er nicht mehr. Ganz sperren oder sichtbar lassen? | Betreiber |
+| Restfall von F1: Wer sich noch mit einer älteren Fassung abgemeldet hat und seither aus dem Team entfernt wurde, bekommt den Teambestand beim nächsten Abgleich weiterhin ins eigene Konto. Das Gerät weiss es nicht mehr, und der Fall sieht aus wie ein gewöhnliches Einzelkonto. Ist das Mitglied noch im Team, bleibt alles als Sicherung und geht nirgendwohin | Betreiber: hinnehmen, oder nach dem Update einmal nachfragen? |
+| Zweitschrift ohne bekannten Besitzer: sie liegt nach einer Räumung als Sicherung bereit («nicht bekannt, zu welchem Konto») und ist dort für das angemeldete Konto sichtbar, auch wenn sie von jemand anderem stammt. So lassen? | Betreiber |
+| Über 5000 noch nicht übertragene Löschungen je Athlet fallen die ältesten heraus (Grenze des Schemas) | nichts |
 
 ## Stand 22.12. 13:35 — Cloud-Sprint (Bericht: `docs/sprint/berichte/2026-12-22_1300.md`)
 
@@ -382,7 +475,6 @@ Die eindeutigen Fälle sind berichtigt, die übrigen gelistet in [sprint/PROTOKO
 
 | Was | Wartet auf |
 |---|---|
-| Squat Jump (2 und 3 s), Griffkraft (sitzend/stehend), Schlagkraft nach Schlagart, Ausfallschritt-Zeit: als getrennte Varianten entschieden (22.12., 16:00) | Entwicklung (Sitzung Referenzen, läuft) |
 | Versuchstabelle behoben; früher mit Tabelle gespeicherte Ergebnisse der 14 Tests können ein falsches Feld tragen. Hinweis am Ergebnis in der App? | Nutzer |
 
 ## Stand 22.12. — Speicher der Videoanalyse
@@ -420,13 +512,12 @@ Gebaut: serverseitige Revisionen, Zusammenführen je Datensatz, Gegenüberstellu
 | Migration `20261222100000_sync_revisions.sql` VOR der App einspielen; ohne sie gleicht die neue App nicht ab (sie schreibt dann nichts) | Betreiber |
 | Prüfung gegen eine echte Datenbank mit mehreren Geräten; die Prüffälle im Repo laufen gegen einen nachgebildeten Server | Prüfung |
 | Geräte mit einer älteren App rühren ein Dokument ab Bestand 51 nicht mehr an, bis sie aktualisiert sind | Auslieferung |
-| Verschlüsselte Gesundheitsschicht (`health_entries`) gleicht weiter nach Gerätezeit ab | eigener Auftrag |
 
 Nachgebessert nach der unabhängigen Gegenprüfung (Einwilligung im Team, Wechsel des Bestands, Zurückspielen, Obergrenzen, derselbe Tagebuchtag unter zwei Kennungen; Fälle in `tests/sync-besitz.spec.ts`, `tests/sync-merge.spec.ts` und `tests/sync-konflikte.spec.ts`). Nicht abgenommen — auch diese Fälle laufen gegen den nachgebildeten Server. Offen:
 
 | Was | Wartet auf |
 |---|---|
-| Zweitschriften aus der Zeit vor dieser Fassung kennen ihren Besitzer nicht: räumt der Browser den Gerätespeicher und meldet sich dann ein anderes Konto an, bekommt es sie wie bisher. Mit dem ersten Speichern in der neuen Fassung ist es behoben | nichts; läuft aus |
+| Zweitschriften aus der Zeit vor dieser Fassung kennen ihren Besitzer nicht: nach einer Räumung werden sie nicht übernommen, sondern als Sicherung beiseitegelegt. Der Besitzer wird beim nächsten Start nachgetragen, auch wenn sich am Bestand nichts ändert | nichts; läuft aus |
 | Fehlt der gemeinsame Stand beim Verlassen eines Teams, zählt als ungesendet nur, was nach dem letzten Abgleich entstand; Einträge ohne Zeitstempel und ältere, nie übertragene Änderungen gelten dann als Teambestand und bleiben nicht zurück | Betreiber, falls anders gewünscht |
 | Widerruft ein Trainer im Team, behält sein Gerät die bis dahin erhaltenen gesundheitsnahen Angaben (`docs/datenschutz-art9-abgleich.md`, Grenzen) | Betreiber (rechtliche Bewertung) |
 
@@ -436,7 +527,7 @@ Fremdvergleich jetzt bei **9 von 160 Tests** (vorher 2): neu Kniebeuge, Bankdrü
 
 | Was | Wartet auf |
 |---|---|
-| Beep-Test, Medizinballwurf, Weitsprung Fussball, Fran und Grace einbauen | Sitzung «Referenzen»; Anleitung und Fallen in `docs/forschung/EINBAU.md`, Abschnitt «Übergabe» |
+| Beep-Test, Fran, Grace, SJFT, Yo-Yo IR1 und Standweitsprung (MoMo) vergleichen nicht mehr, weil die Quellen keine Personen je Gruppe nennen. Neue Quelle suchen oder bei den Autoren anfragen | Sitzung Wissenschaft; Anfragen nur mit Freigabe des Betreibers |
 | Prüffälle mit Seitenaufruf gegen einen neuen Prüfbau (`referenzeinbau`, `referenzmodell`, `umbau-sperren`, `referenceGaps`): seit der Zusammenführung vor der VO2max nicht gelaufen. Fachlogik, Bewertungsengine, Typen und Sprachen sind geprüft | freie Maschine |
 | Menschliche Fachprüfung der übernommenen Werte | Fachperson |
 | SJFT: untere Altersgrenze 18 der Junioren ist eine Annahme der App | Entscheidung, falls Jüngere verglichen werden sollen |
@@ -444,7 +535,7 @@ Fremdvergleich jetzt bei **9 von 160 Tests** (vorher 2): neu Kniebeuge, Bankdrü
 
 ## Stand 22.12. — Referenzbasis angebunden (Umbau, Sprint refint)
 
-Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft: bis 17 mit Stufe, nur sitzend gemessen; 18 und 19 Orientierung), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–21 und ab 22, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
+Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft: nur Orientierung, genau 5, 10 und 15 Jahre, sitzend), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–21 und ab 22, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
 
 | Was | Wartet auf |
 |---|---|

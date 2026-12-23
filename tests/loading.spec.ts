@@ -5,6 +5,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { blockFonts, openDemo } from './helpers'
+import { doddsMitStufe } from './referenceFixture'
 
 /**
  * Ein Bestand mit belegten Perzentilen (Kraftdreikampf). Der Demobestand hat
@@ -12,21 +13,22 @@ import { blockFonts, openDemo } from './helpers'
  * Diagramm, an dem sich Laden und Layout prüfen liessen.
  */
 async function openRated(page: Page) {
+  const geprueft = await doddsMitStufe(page)
   await blockFonts(page)
   await page.context().route('**/*.supabase.co/**', (route) => route.abort())
   await page.goto('/', { waitUntil: 'domcontentloaded' })
   const store = emptyData()
   const a = store.athletes[0]
-  Object.assign(a.profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1998-01-01', disciplineId: 'powerlifting', performanceLevel: 'competitive' })
-  a.results = ([['back_squat_1rm', 2.3], ['bench_press_1rm', 1.6], ['deadlift_1rm', 2.7]] as const).map(
-    ([slug, ratio]) =>
-      ({
-        id: slug, testSlug: slug, performedAt: '2026-05-02T09:00:00.000Z', values: { weightKg: ratio * 80, reps: 1 }, metrics: { relative_strength_bw: ratio }, score: ratio * 80, bodyWeightKg: 80, ageYears: 28, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
-        protocol: { version: '1.0', method: 'direct_1rm', tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
-        context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
-        photo: null, createdAt: '2026-05-02T09:00:00.000Z',
-      }) as StoredResult,
-  )
+  // Im Bestand trägt zurzeit keine Referenz eine Stufe; ohne sie gibt es kein Netzdiagramm. Hier trägt sie die Griffkraft mit 15 Jahren.
+  Object.assign(a.profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '2011-01-01', disciplineId: 'wrestling', performanceLevel: 'competitive' })
+  a.results = [
+    {
+      id: 'griff', testSlug: 'grip_strength', performedAt: '2026-05-02T09:00:00.000Z', values: { gripKg: 30, posture: 1 }, metrics: { gripKg: 30 }, score: 30, bodyWeightKg: 60, ageYears: 15, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
+      protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+      context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+      photo: null, createdAt: '2026-05-02T09:00:00.000Z',
+    } as unknown as StoredResult,
+  ]
   await page.evaluate((data) => {
     localStorage.clear()
     localStorage.setItem('kydon.locale', 'de')
@@ -38,6 +40,7 @@ async function openRated(page: Page) {
     localStorage.setItem('kydon.sync.enabled', 'off')
   }, store)
   await page.reload({ waitUntil: 'domcontentloaded' })
+  geprueft()
 }
 
 /**
@@ -60,6 +63,9 @@ const ASSETS = pathToFileURL(path.resolve(fileURLToPath(new URL('../', import.me
  */
 
 test.describe('Auslieferung', () => {
+  // Der Service Worker lieferte das Paket ohne die im Test gesetzte Stufe (`doddsMitStufe`).
+  test.use({ serviceWorkers: 'block' })
+
   test('es wird überhaupt keine Diagrammbibliothek ausgeliefert', () => {
     // Geprüft wird die Abhängigkeit selbst, nicht ein Dateiname: gebaute
     // Bausteine tragen zufällige Kennungen, und ein Suchmuster darauf trifft
@@ -231,6 +237,14 @@ test.describe("Grösse des Startpakets", () => {
     expect(entry, "kein gebautes Hauptpaket gefunden").toBeTruthy();
     const kb = statSync(new URL(entry!, dir)).size / 1024;
     expect(Math.round(kb), `${entry} ist ${Math.round(kb)} KB`).toBeLessThanOrEqual(BUDGET_KB);
+  });
+
+  // Was nachgeladen wird, muss auch ohne Netz da sein, selbst wenn es noch nie gebraucht wurde.
+  test("jedes nachgeladene Paket liegt im Vorrat des Service Workers", () => {
+    const sw = readFileSync(new URL("../sw.js", ASSETS), "utf8");
+    const files = readdirSync(ASSETS).filter((f) => f.endsWith(".js"));
+    expect(files.length).toBeGreaterThan(50);
+    expect(files.filter((f) => !sw.includes(`"assets/${f}"`))).toEqual([]);
   });
 
   test("die zweite Sprache liegt in einem eigenen Paket", () => {

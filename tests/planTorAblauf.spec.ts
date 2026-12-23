@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
+import { doddsMitStufe } from './referenceFixture'
 
 /**
  * Vom Prüftor zum Block (T04) und die Langzeitentwicklung mit Block (T15),
@@ -7,15 +8,18 @@ import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
  * und Bildschirmfälle mit von Hand gesetzten Blöcken; der Plan-Bildschirmfall
  * liess null Einheiten als Ergebnis zu.
  *
- * Ausgangslage: der Demobestand als 17-jähriger Ringer (Pflichtbereiche
+ * Ausgangslage: der Demobestand als 15-jähriger Ringer (Pflichtbereiche
  * Kraftausdauer, Maximal-, Relativ- und Schnellkraft, Familie
  * combat_grappling). Alle Messungen werden so verschoben, dass die jüngste
  * zehn Tage alt ist — das Tor verlangt höchstens 120 Tage. Die Griffkraft
- * wird sitzend angegeben und liegt unter der
- * Mitte ihrer Altersreferenz (Dodds et al., ab 18 nur noch Orientierung): Maximalkraft ist
+ * liegt unter der Mitte ihrer Altersreferenz (Dodds et al.): Maximalkraft ist
  * damit eine offene Lücke, für die es eine Regel gibt (Maximalkraft ab
  * 80 % 1RM). Die übrigen Bereiche sind gemessen, haben aber keine geprüfte
  * Referenz und damit keine belegte Lücke.
+ *
+ * Im Bestand dient die Griffkraft seit Referenzstand T22:00 nur der
+ * Orientierung. Für die Abläufe trägt sie hier eine Stufe (`doddsMitStufe`);
+ * ein eigener Fall hält fest, was ohne sie geschieht.
  */
 
 const WEAK: Record<string, string[]> = {
@@ -24,16 +28,18 @@ const WEAK: Record<string, string[]> = {
   deadlift_1rm: ['loadKg', 'one_rm_kg', 'relative_strength_bw'],
 }
 
-async function ringerMitLuecke(page: Page, opts: { aktuell: boolean }) {
+async function ringerMitLuecke(page: Page, opts: { aktuell: boolean; mitStufe?: boolean }) {
+  const geprueft = opts.mitStufe === false ? () => {} : await doddsMitStufe(page)
   await openDemo(page)
+  geprueft()
   const geburt = new Date()
-  geburt.setUTCFullYear(geburt.getUTCFullYear() - 17)
+  geburt.setUTCFullYear(geburt.getUTCFullYear() - 15)
   geburt.setUTCDate(geburt.getUTCDate() - 60)
   await page.evaluate(({ weak, aktuell, geburt }) => {
     const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
     const a = data.athletes[0]
     a.profile.disciplineId = 'wrestling'
-    // Griffkraft bis 17 Jahre, sitzend (Dodds et al.), ist die Referenz, an der eine offene Lücke hängen kann.
+    // Griffkraft mit 15 Jahren (Dodds et al.) ist die Referenz, an der eine offene Lücke hängen kann.
     a.profile.birthDate = geburt
     const latest = Math.max(...a.results.map((r: { performedAt: string }) => new Date(r.performedAt).getTime()))
     const shift = aktuell ? Date.now() - 10 * 86_400_000 - latest : 0
@@ -46,7 +52,7 @@ async function ringerMitLuecke(page: Page, opts: { aktuell: boolean }) {
         }
         r.score = Math.round(r.score * 40) / 100
       }
-      // 23 kg liegen mit 17 Jahren zwischen P10 und P25; darunter nennt die Quelle kein Perzentil.
+      // 23 kg sitzend liegen mit 15 Jahren zwischen P10 und P25; darunter nennt die Quelle kein Perzentil.
       if (r.testSlug === 'grip_strength') {
         r.values.gripKg = 23
         r.values.posture = 1
@@ -81,16 +87,8 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     await expect(page.getByTestId('gate-row-relative_strength')).toHaveAttribute('data-status', 'stale')
   })
 
-  test('erwachsen: die Griffkraft ist nur Orientierung, die Vorschau sagt, warum keine Einheit entsteht', async ({ page }) => {
-    // Ab 18 Jahren begründet Dodds et al. keine Stufe (referencesBase.ts, haltungDodds) und damit keine Lücke.
-    await ringerMitLuecke(page, { aktuell: true })
-    await page.evaluate(() => {
-      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
-      const born = new Date(data.athletes[0].profile.birthDate)
-      born.setUTCFullYear(born.getUTCFullYear() - 2)
-      data.athletes[0].profile.birthDate = born.toISOString().slice(0, 10)
-      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
-    })
+  test('Bestand ohne Stufe: nur Orientierung ergibt keine offene Lücke; die Vorschau sagt, warum keine Einheit entsteht', async ({ page }) => {
+    await ringerMitLuecke(page, { aktuell: true, mitStufe: false })
     await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('plan-no-gap')).toContainText('keine Lücke')
     await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
