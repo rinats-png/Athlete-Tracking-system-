@@ -7,7 +7,7 @@
   "supabase/functions/"
  ],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "P0-D2",
  "titel": "D Widerruf über 1000 Freigaben (seitenweise), Push-Grenzen",
  "wer": "Supabase",
@@ -17,5 +17,9 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
  "seit": "2026-12-23T16:55Z",
- "aktiv": "2026-12-23T16:55Z"
+ "aktiv": "2026-12-23T17:28Z",
+ "verdichtungen": 36,
+ "ergebnis": "freigaben-seiten baf22536, push-menge c4247ad1 am echten Stapel grün, Fremdprüfung offen",
+ "gleich": 0,
+ "commit": "baf22536"
 }
