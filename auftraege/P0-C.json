@@ -29,7 +29,8 @@
   "tests/fremdpruefung-p0.spec.ts",
   "tests/sync-abmelden.spec.ts",
   "tests/raeumen-zweites-fenster.spec.ts",
-  "tests/zwei-reiter-start.spec.ts"
+  "tests/zwei-reiter-start.spec.ts",
+  "src/domain/gone.ts"
  ],
  "haengtAb": [
   "P0-S1"
@@ -44,7 +45,7 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-23T21:02Z",
+ "aktiv": "2026-12-23T21:26Z",
  "verdichtungen": 3,
  "ergebnis": "b-kontosicht dddbb212 eingeführt, Rückfrage bei Bestand ohne Besitzer gebaut, Lücke behoben (gelöschtes Konto kam aus zweitem Fenster zurück). Noch rot, alle schon auf dddbb212: alteAppAktualisiert 381 und 482 (Team), fremdpruefung-loeschen K1 anderer und K5, sync-eingabe 164, security 179. Nicht abgenommen.",
  "gleich": 0,
