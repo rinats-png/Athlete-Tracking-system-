@@ -301,7 +301,8 @@ type Flaeche = { wo: string; namen: (page: Page) => Promise<string[]> }
 const texte = (page: Page, sel: string) => page.locator(sel).allInnerTexts()
 
 const FLAECHEN: Flaeche[] = [
-  { wo: 'Gruppentest', namen: async (p) => { await geh(p, '/trainer/gruppentest?test=grip_strength'); return texte(p, 'main ul li > span:first-child') } },
+  // Zeilen ausserhalb des Bildes überspringt der Browser (content-visibility); `innerText` ist dort in Firefox und WebKit leer.
+  { wo: 'Gruppentest', namen: async (p) => { await geh(p, '/trainer/gruppentest?test=grip_strength'); return p.locator('main ul li > span:first-child').allTextContents() } },
   { wo: 'Kiosk', namen: async (p) => { await geh(p, '/trainer/kiosk?test=grip_strength'); return texte(p, '[data-testid="kiosk-list"] button > span:first-child') } },
   { wo: 'Testtag neu', namen: async (p) => { await geh(p, '/trainer/testtag'); await p.getByRole('button', { name: 'Testtag anlegen' }).first().click(); return texte(p, 'main label:has(input[type="checkbox"])') } },
   { wo: 'Testtag Anwesenheit', namen: async (p) => { await geh(p, '/trainer/testtag/tag-1'); return texte(p, 'main label:has(input[type="checkbox"])') } },
