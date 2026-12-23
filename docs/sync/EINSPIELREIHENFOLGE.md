@@ -131,7 +131,7 @@ Gemessen: jede Tabelle gefüllt, die auf ein Konto verweist, dann gelöscht und 
 | Server | Stand |
 |---|---|
 | mit den sechs | **gemessen** von `cloud/s-supabase` am echten Stapel: gleiches Endergebnis wie ohne (ALT1, ALT2) |
-| mit den sechs **und B** | **gemessen** von `cloud/s-supabase` am echten Stapel. Alltag der alten App mit der früheren Fassung (`7a2dc01c`); Löschen, Weiternutzen, Registrierung und Rückweg mit `3e475c45` (`5d9f5a73`), alles grün. Auch `59860090` (KI-Einwilligung, Einladungen, Kalender-Abo) ist dort grün. **Noch nicht** dort gemessen: das zweite Räumen beim Weiternutzen (`clear_old_grants`) und der Widerruf des Athleten bei gesperrtem Trainer (`a_refuse_deleted_update`) |
+| mit den sechs **und B** | **gemessen** von `cloud/s-supabase` am echten Stapel. Alltag der alten App mit der früheren Fassung (`7a2dc01c`); Löschen, Weiternutzen, Registrierung und Rückweg mit `3e475c45` (`5d9f5a73`), alles grün. Auch `59860090` (KI-Einwilligung, Einladungen, Kalender-Abo) ist dort grün. Die jetzige Fassung `990d8d98`, mit zweitem Räumen und dem Widerruf bei gesperrtem Trainer: 11 von 12 Fällen grün, Rückweg läuft durch. **Nicht gemessen:** der zwölfte, B zusammen mit der neuen Trainerfreigabe (TRF-1); der Prüffall brach vor der Messung ab |
 
 Ergebnis dieser Messung, übernommen und nicht selbst wiederholt:
 
