@@ -60,7 +60,12 @@ export async function saveForgotten(
     const minutes = given(finish?.minutes, 600) ?? Math.min(600, Math.max(1, Math.round(forgottenElapsedS(unit, now.getTime()) / 60)))
     const sets = setsOf(unit.data)
     const planned = !manual && forgottenAssumedPlanned(unit, now.getTime())
-    const outcome = report && chosen != null ? bookUnit(app(), unit, { rpe: chosen, minutes }, i18n.t('workout.unitSave.note')) : false
+    const book = () => (report && chosen != null ? bookUnit(app(), unit, { rpe: chosen, minutes }, i18n.t('workout.unitSave.note')) : false)
+    const recorded = () => unitPlan(app(), unit).recorded
+    // Ist der Termin schon erledigt, sichert das Trainingslog die Sätze, und zwar zuerst: nimmt der Bestand sie nicht
+    // an, ist noch nichts ergänzt, und der nächste Versuch schreibt die Angaben nicht ein zweites Mal dazu.
+    const later = report != null && chosen != null && recorded()
+    let outcome = later ? false : book()
     if (outcome === 'refused') return false
     if (outcome === 'booked') {
       kept = true
@@ -78,6 +83,12 @@ export async function saveForgotten(
       })
       const refused = entry && (await saveWorkout(entry, { rpeNotRecorded: entry.rpe == null, origin: unit, athleteId: who }))
       if (refused != null && refused !== 'kept') return false
+      if (later && recorded()) outcome = book()
+      // Das Training steht schon: die Angaben bleiben als Meldung liegen, sonst käme es beim nächsten Versuch doppelt.
+      if (outcome === 'refused') {
+        if (!entry) return false
+        outcome = false
+      }
       let told: AutoSaved['report'] = outcome === 'noted' ? 'noted' : undefined
       if (report && !outcome) {
         const { athleteId, block, sessionId, slot, day } = unitPlan(app(), unit)
