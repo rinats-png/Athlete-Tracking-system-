@@ -629,9 +629,11 @@
   },
   "coverage": {
     "title": "Testdekking",
-    "overall": "{{percent}} % over alle assen",
     "axisLabel": "Testdekking {{axis}}",
-    "explain": "De referentie is het aantal tests in de catalogus dat elke as voedt. Een totaalwaarde van 82 bij 40 % dekking is een andere uitspraak dan dezelfde waarde bij 100 % — ze berust op minder."
+    "explain": "De referentie is het aantal tests in de catalogus dat elke as voedt.",
+    "core": "{{measured}} van {{total}} kerntests van de sport gemeten",
+    "tests_one": "{{count}} test gemeten",
+    "tests_other": "{{count}} tests gemeten"
   },
   "benchmark": {
     "band": "Prestatieband",

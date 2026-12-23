@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUp, Minus } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ConfidencePanel } from './ConfidencePanel'
 import { CoveragePanel } from './CoveragePanel'
+import { coverageLine } from '@/features/shared/coverageLine'
 import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { InsightsPanel } from './InsightsPanel'
 import { FlagList } from './FlagList'
@@ -89,7 +90,7 @@ export function AnalysisDeepDive() {
     <>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <ConfidencePanel confidence={confidence} />
-        <CoveragePanel coverage={coverage} />
+        <CoveragePanel coverage={coverage} headline={coverageLine(t, data.profile.disciplineId, data.results)} />
 
         <Panel>
           <PanelHeader title={t('analysis.balance')} note={t('analysis.balanceHint')} />

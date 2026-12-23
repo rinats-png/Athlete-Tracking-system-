@@ -34,6 +34,7 @@ import { RadarProfile } from '@/components/charts/RadarProfile'
 import { SportArt } from '@/components/signature/SportArt'
 import { compareAssessments } from '@/domain/analytics'
 import { coverageByDimension } from '@/domain/benchmark'
+import { coverageLine } from '@/features/shared/coverageLine'
 import { ReadinessBreakdown } from '@/features/assessments/ReadinessBreakdown'
 import { getTest as lookupTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -327,13 +328,13 @@ export function ReportScreen() {
       </Section>
 
       <Section no={++sectionNo} title={t('coverage.title')}>
+        <p className="mb-2 text-[13px]">{coverageLine(t, data.profile.disciplineId, data.results)}</p>
         <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
         <table className="report-table text-[12px]">
           <thead>
             <tr>
               <th scope="col">{t('table.dimension')}</th>
               <th scope="col">{t('coverage.title')}</th>
-              <th scope="col" aria-hidden />
               <th scope="col">{t('report.testsMeasured')}</th>
             </tr>
           </thead>
@@ -343,7 +344,6 @@ export function ReportScreen() {
                 <th scope="row" className="text-left font-normal">
                   {t(`dimensions.${entry.dimension}`)}
                 </th>
-                <td className="num">{entry.percent} %</td>
                 <td>
                   {/* Dieselben zwei Zeichen wie in den Diagrammen: Streifen
                       für das Belegte, Schraffur für das Fehlende. */}

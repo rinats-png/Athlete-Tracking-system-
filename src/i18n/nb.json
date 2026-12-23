@@ -629,9 +629,11 @@
   },
   "coverage": {
     "title": "Testdekning",
-    "overall": "{{percent}} % over alle akser",
     "axisLabel": "Testdekning {{axis}}",
-    "explain": "Referansen er antall tester i katalogen som inngår i hver akse. En samlet verdi på 82 ved 40 % dekning er et annet utsagn enn samme verdi ved 100 % — den hviler på mindre."
+    "explain": "Referansen er antall tester i katalogen som inngår i hver akse.",
+    "core": "{{measured}} av {{total}} kjernetester for idretten målt",
+    "tests_one": "{{count}} test målt",
+    "tests_other": "{{count}} tester målt"
   },
   "benchmark": {
     "band": "Prestasjonsbånd",

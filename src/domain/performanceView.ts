@@ -60,7 +60,8 @@ export const COVERAGE_WINDOW_DAYS = 548
 
 /**
  * Assessment Coverage als ANZAHL («6 von 8 Kerntests»), nie als Prozent
- * (Doktrin §14, §22): ein Prozentwert klänge wie eine Bereitschaft.
+ * (KYDON-Festlegung; die Doktrin §14/§22 zeigt selbst ein Prozentbeispiel):
+ * ein Prozentwert klänge wie eine Bereitschaft.
  */
 export function assessmentCoverage(disciplineId: string | null | undefined, results: StoredResult[], asOf: Date = new Date()): Coverage | null {
   const discipline = disciplineId ? disciplineById(disciplineId) : undefined

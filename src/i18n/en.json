@@ -629,9 +629,11 @@
   },
   "coverage": {
     "title": "Test coverage",
-    "overall": "{{percent}} % across all axes",
     "axisLabel": "Test coverage {{axis}}",
-    "explain": "The reference is the number of tests in the catalogue that feed each axis. An overall value of 82 at 40 % coverage is a different statement from the same value at 100 % — it rests on less."
+    "explain": "The reference is the number of tests in the catalogue that feed each axis.",
+    "core": "{{measured}} of {{total}} core tests of your sport measured",
+    "tests_one": "{{count}} test measured",
+    "tests_other": "{{count}} tests measured"
   },
   "benchmark": {
     "band": "Performance band",

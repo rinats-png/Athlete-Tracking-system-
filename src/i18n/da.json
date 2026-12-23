@@ -629,9 +629,11 @@
   },
   "coverage": {
     "title": "Testdækning",
-    "overall": "{{percent}} % på tværs af alle akser",
     "axisLabel": "Testdækning {{axis}}",
-    "explain": "Referencen er antallet af tests i kataloget, der bidrager til hver akse. En samlet værdi på 82 ved 40 % dækning er et andet udsagn end samme værdi ved 100 % — den hviler på mindre."
+    "explain": "Referencen er antallet af tests i kataloget, der bidrager til hver akse.",
+    "core": "{{measured}} af {{total}} kernetest for sportsgrenen målt",
+    "tests_one": "{{count}} test målt",
+    "tests_other": "{{count}} test målt"
   },
   "benchmark": {
     "band": "Præstationsbånd",

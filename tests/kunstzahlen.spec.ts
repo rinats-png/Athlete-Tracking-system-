@@ -20,6 +20,23 @@ async function alsTrainer(page: Page) {
   })
 }
 
+test.describe('Testabdeckung ohne Prozent', () => {
+  test('Kerntests der Sportart als Anzahl, je Achse «x / y», kein Prozent', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
+    const panel = page.getByTestId('coverage-panel')
+    await expect(panel).toContainText(/\d+ \/ \d+/)
+    await expect(panel).toContainText(/\d+ von \d+ Kerntests der Sportart gemessen/)
+    await expect(panel).not.toContainText(/%|Gesamtwert/)
+    await page.goto('/bericht', { waitUntil: 'domcontentloaded' })
+    const tabelle = page.locator('table').filter({ has: page.getByRole('columnheader', { name: 'Testabdeckung' }) })
+    await expect(tabelle).toContainText(/\d+ \/ \d+/)
+    await expect(tabelle).not.toContainText('%')
+    await expect(page.locator('main')).toContainText(/\d+ von \d+ Kerntests der Sportart gemessen/)
+    await expect(page.locator('main')).not.toContainText('Gesamtwert von')
+  })
+})
+
 test.describe('Bereitschaft ohne Prozent', () => {
   test('Erfassen und Anzeige beim Testtermin zeigen nur die Einzelantworten', async ({ page }) => {
     await openGuest(page)

@@ -629,9 +629,11 @@
   },
   "coverage": {
     "title": "Testabdeckung",
-    "overall": "{{percent}} % über alle Achsen",
     "axisLabel": "Testabdeckung {{axis}}",
-    "explain": "Bezugsgrösse ist die Zahl der Tests im Katalog, die auf die jeweilige Achse einzahlen. Ein Gesamtwert von 82 bei 40 % Abdeckung ist eine andere Aussage als derselbe Wert bei 100 % — er beruht auf weniger."
+    "explain": "Bezugsgrösse ist die Zahl der Tests im Katalog, die auf die jeweilige Achse einzahlen.",
+    "core": "{{measured}} von {{total}} Kerntests der Sportart gemessen",
+    "tests_one": "{{count}} Test gemessen",
+    "tests_other": "{{count}} Tests gemessen"
   },
   "benchmark": {
     "band": "Leistungsband",

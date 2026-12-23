@@ -5,23 +5,16 @@ import type { DimensionCoverage } from '@/domain/benchmark'
 /**
  * Testabdeckung je Achse (§17).
  *
- * Der Zweck dieses Panels ist ein einziger Satz, den der Nutzer verstehen
- * soll: ein Gesamtwert von 82 bei 40 % Abdeckung ist weniger belastbar als
- * derselbe Wert bei 100 %. Deshalb steht neben jedem Balken die Zahl der
- * gemessenen Tests — der Balken allein wäre wieder nur ein Gefühl.
+ * Oben die Kerntests der Sportart als Anzahl, darunter je Achse die Zahl der
+ * gemessenen Tests — der Balken allein wäre nur ein Gefühl. Prozentzahlen
+ * stehen hier nicht (KYDON-Festlegung).
  */
-export function CoveragePanel({ coverage }: { coverage: DimensionCoverage[] }) {
+export function CoveragePanel({ coverage, headline }: { coverage: DimensionCoverage[]; headline: string }) {
   const { t } = useTranslation()
-  const overall = Math.round(
-    coverage.reduce((sum, c) => sum + c.percent, 0) / Math.max(1, coverage.length),
-  )
 
   return (
-    <Panel>
-      <PanelHeader
-        title={t('coverage.title')}
-        subtitle={t('coverage.overall', { percent: overall })}
-      />
+    <Panel data-testid="coverage-panel">
+      <PanelHeader title={t('coverage.title')} subtitle={headline} />
       <ul className="space-y-3 px-4 py-4">
         {coverage.map((entry) => (
           <li key={entry.dimension}>
@@ -30,7 +23,7 @@ export function CoveragePanel({ coverage }: { coverage: DimensionCoverage[] }) {
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-[13px]">
               <span>{t(`dimensions.${entry.dimension}`)}</span>
               <span className="readout tabular-nums text-ink-secondary">
-                {entry.measured} / {entry.available} · {entry.percent} %
+                {entry.measured} / {entry.available}
               </span>
             </div>
             <div
@@ -38,6 +31,7 @@ export function CoveragePanel({ coverage }: { coverage: DimensionCoverage[] }) {
               aria-valuenow={entry.percent}
               aria-valuemin={0}
               aria-valuemax={100}
+              aria-valuetext={`${entry.measured} / ${entry.available}`}
               // Ausdrücklich mit «Testabdeckung» benannt und nicht nur mit
               // «Abdeckung»: die Belastbarkeit hat eine gleichnamige
               // Komponente, und zwei Anzeigen mit demselben Namen sind für

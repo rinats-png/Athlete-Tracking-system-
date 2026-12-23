@@ -629,9 +629,11 @@
   },
   "coverage": {
     "title": "Testtäckning",
-    "overall": "{{percent}} % över alla axlar",
     "axisLabel": "Testtäckning {{axis}}",
-    "explain": "Referensen är antalet tester i katalogen som matar varje axel. Ett totalvärde på 82 vid 40 % täckning är en annan utsaga än samma värde vid 100 % — det vilar på mindre."
+    "explain": "Referensen är antalet tester i katalogen som matar varje axel.",
+    "core": "{{measured}} av {{total}} kärntester för sporten mätta",
+    "tests_one": "{{count}} test mätt",
+    "tests_other": "{{count}} tester mätta"
   },
   "benchmark": {
     "band": "Prestationsband",

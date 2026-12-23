@@ -629,9 +629,11 @@
   },
   "coverage": {
     "title": "Couverture des tests",
-    "overall": "{{percent}} % sur l'ensemble des axes",
     "axisLabel": "Couverture des tests {{axis}}",
-    "explain": "La référence est le nombre de tests du catalogue qui alimentent chaque axe. Une valeur globale de 82 à 40 % de couverture n'est pas la même affirmation qu'à 100 % — elle repose sur moins."
+    "explain": "La référence est le nombre de tests du catalogue qui alimentent chaque axe.",
+    "core": "{{measured}} sur {{total}} tests clés du sport mesurés",
+    "tests_one": "{{count}} test mesuré",
+    "tests_other": "{{count}} tests mesurés"
   },
   "benchmark": {
     "band": "Bande de performance",

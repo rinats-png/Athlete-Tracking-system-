@@ -12,7 +12,8 @@ import type { RadarAxis, PerformanceDimension } from '@/types/domain'
  * welche Dimensionen die Sportart verlangt, wie aktuell und wie oft gemessen.
  *
  * Abdeckung steht als ANZAHL («3 von 4 Pflichtdimensionen»), nie als Prozent:
- * ein Prozentwert klänge wie eine Bereitschaft (Doktrin §14, §22).
+ * ein Prozentwert klänge wie eine Bereitschaft. Das ist eine KYDON-Festlegung;
+ * die Doktrin (§14, §22) zeigt selbst ein Prozentbeispiel.
  *
  * PRODUKTENTSCHEIDUNGEN, keine Literaturwerte (Teil der fachlichen Prüfung):
  *  - Pflicht = Anforderungshöhe der Disziplin ≥ `OPEN_AXIS_MIN_REQUIREMENT`;
