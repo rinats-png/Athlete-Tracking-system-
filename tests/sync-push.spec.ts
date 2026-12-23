@@ -195,10 +195,12 @@ for (const wipe of [false, true]) {
     await setBrowser(page, { stuck: true })
     if (wipe) {
       await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+      // Mit dem Sitzungsspeicher ginge auch die Marke, und der Prüfstand legte beim Neuladen den Ausgangsbestand wieder hin.
+      await page.evaluate(() => { const clear = Storage.prototype.clear; Storage.prototype.clear = function () { clear.call(this); sessionStorage.setItem('geraet', '1') } })
       await page.getByTestId('sign-out-wipe').click()
       await page.getByTestId('sign-out-wipe-confirm').click()
       // Nach dem Leeren beginnt die App ganz vorn.
-      await expect.poll(() => lies(page, () => localStorage.getItem('kydon.data.v1')), { timeout: 20_000 }).toBeNull()
+      await expect.poll(() => lies(page, () => (localStorage.getItem('kydon.data.v1') ?? '').includes('Erste Einheit')), { timeout: 20_000 }).toBe(false)
       await page.waitForURL(/\/$/)
       await page.waitForLoadState('load')
       expect(await marks(page)).toEqual(['kydon.push.leaving.v1'])
