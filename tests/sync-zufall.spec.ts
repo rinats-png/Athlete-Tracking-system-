@@ -682,13 +682,15 @@ for (const [saat, art] of [
     expect(await play(saat)).toEqual([])
   })
 
-/** Dieselben Reste im Tagebuch, behoben mit der Tagesregel (docs/sync/TAGESREGEL.md): bleiben als Regression. */
+/** Behoben, die ersten fünf im Tagebuch mit der Tagesregel (docs/sync/TAGESREGEL.md): bleiben als Regression. */
 for (const [saat, art] of [
   [52463, 'ein eingetragener Wert war still weg'],
   [8000087, 'ein geleerter Wert war still wieder da'],
   [8000037, 'ein ganzer Tag verschwand'],
   [8000520, '«abgeglichen», obwohl hier ein Eintrag fehlte'],
   [52477, 'eine Rückfrage ohne Inhalt'],
+  // Kein Tagebuch, sondern S1a (`sync-person-frage.spec.ts`).
+  [920377, 'ein Körpergewicht war still weg: Person dort gelöscht, während hier die Frage offen war'],
 ] as const)
   test(`behoben, Startwert ${saat}: ${art}`, async () => {
     expect(await play(saat)).toEqual([])

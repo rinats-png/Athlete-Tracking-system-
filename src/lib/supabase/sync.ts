@@ -20,7 +20,7 @@ import {
   type RecordArea,
   type SeriesArea,
 } from '@/domain/syncRecords'
-import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
+import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, holdsDisputed, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
 import { answerDay, dayStamp, hiddenLists, reconcileDays, unsentDays, withHiddenLists } from '@/domain/syncDays'
 import { LISTS, isSensitiveKey, listsHash, listsOfRow, only, union, type DayLists } from '@/domain/syncDay'
@@ -923,6 +923,7 @@ class Run {
         const untouched =
           known !== undefined
             ? changedInDocument(mine, known.items).length === 0 &&
+              !holdsDisputed(mine, known.items) &&
               unsentDays(mine, base.series[id] ?? {}).length === 0 &&
               reconcileSeries(mine, [], base.series[id] ?? {}, [], { full: false, purgedThrough: 0 }).pushes.length === 0
             : legacy?.base[id] !== undefined && legacy.base[id] === this.legacyPrint(athlete) && !this.legacyChanged(athlete, legacy)
@@ -1049,8 +1050,10 @@ class Run {
         const sent = base.sent[id]
         const document = contents.get(id)
         const theirs = document && known && head.revision > upTo! ? readRemote(document.document, head.schema_version) : null
+        const seenSoFar = theirs && known ? ((sent?.document && learnedDocument(this.shape(theirs), known.items, sent.document, known.revision !== head.revision)) ?? known.items) : null
+        // Wo eine Frage offen war, steht nirgends, welche Fassung hier zu sehen war: Dann wird im Zweifel noch einmal gefragt.
         const documentSeen = known
-          ? head.revision <= upTo! || (theirs !== null && changedInDocument(this.shape(theirs), (sent?.document && learnedDocument(this.shape(theirs), known.items, sent.document, known.revision !== head.revision)) ?? known.items).length === 0)
+          ? head.revision <= upTo! || (seenSoFar !== null && changedInDocument(this.shape(theirs!), seenSoFar).length === 0 && !holdsDisputed(this.shape(theirs!), seenSoFar))
           : legacy?.seen[id] === head.updated_at
         const read = new Map(this.readRows(id, rows).rows.map((r) => [`${r.area}/${r.id}`, r]))
         const rowsSeen = rows.every((r) => {

@@ -528,6 +528,23 @@ export function isOpen(base: Shared | undefined): boolean {
   return base === OPEN || (typeof base === 'object' && Object.values(base).includes(OPEN))
 }
 
+/**
+ * Ob `athlete` an einer Stelle etwas trägt, zu der eine Frage offen ist. {@link changedInDocument} zählt das nicht mit,
+ * weil es ohne Antwort nicht hinausgeht. Geht der ganze Athlet, zählt es: Die hiesige Fassung war nie im Konto, und von
+ * der dortigen ist nicht belegt, dass sie hier jemand gesehen hat.
+ */
+export function holdsDisputed(athlete: StoredAthlete, base: Record<string, Shared>): boolean {
+  return Object.entries(base).some(([key, shared]) => {
+    if (!isOpen(shared)) return false
+    const at = key.indexOf('/')
+    const area = key.slice(0, at) as DocArea | 'profile' | 'athlete'
+    const mine = area === 'profile' ? (athlete.profile as unknown as Entry) : area === 'athlete' ? (athlete as unknown as Entry) : entriesOf(athlete, area).get(key.slice(at + 1))
+    if (!mine || typeof shared === 'string' || !isFieldArea(area)) return mine !== undefined
+    const fields = fieldsOf(area, mine)
+    return Object.keys(shared).some((field) => shared[field] === OPEN && fields.has(field))
+  })
+}
+
 // --- Einen Konflikt entscheiden ------------------------------------------------------
 
 export type Choice = 'mine' | 'theirs' | 'both'
