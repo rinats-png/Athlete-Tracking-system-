@@ -23,7 +23,7 @@ Stand: 23. Dezember 2026
 | Erste Messung ohne Aussage bei 139 von 161 Tests: Ziel und zweiten Termin anbieten (an die Sitzung Profil gegeben, 23.12.) | Sitzung Profil |
 | Vergleiche mit abweichendem Ablauf. **Entschieden 23.12. (Koordination):** Er bleibt nur, wenn die App alle Bedingungen der Quelle abfragt. `pull_up_max_reps` bleibt gekennzeichnete Orientierung ohne Viertel, `judogi_chin_up_reps` wird zurückgehalten, `shuttle_5x5m` nur mit bestätigter Halle. Übersicht dazu auf `cloud/b-auswertungsarten` | Sitzung Referenzen |
 | Gegenprüfung `cloud/b-referenzen-2-teil1` (cfd6e5bc): alle fünf Punkte behoben, Ja zur Übernahme: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Koordination |
-| `cloud/b-referenzen-2`: 34b93e03 stimmt. d5c196b6 noch nicht übernehmen: Die neue Reihenfolge ändert auch Vergleiche bei Kraftwerten, drei Prüffälle rot. Regel für gesetzte Altersgrenzen entscheiden: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Sitzung Referenzen, Koordination |
+| `cloud/basis-5`, `cloud/b-referenzen-2`, `cloud/b-testvorbereitung`: 2600 Baudateien (`dist_v91`, 75 MB) entfernen, vor dem Zusammenführen. Reihenfolge der Vergleiche ist behoben; A-67 noch rot: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Koordination, Sitzung Referenzen |
 | Gegenprüfung `cloud/b-zufall` (f777d6a2): Rechnungen stimmen. Vor der Übernahme «Braucht Aufmerksamkeit» und das Wort «Bestätigt» klären; klein: 505-Seitenvergleich ohne Geräteangabe, Satz auf der Startseite: [Bericht](forschung/gegenpruefung-zufall.md) | Sitzung Bewertung A |
 | Gi-Griff und Judogi-Klimmzüge: Rechte an 10.12659/AOB.883023 klären | Betreiber (Rechteanfrage) |
 

@@ -176,3 +176,26 @@ Rot auf d5c196b6, grün auf 34b93e03:
 
 29 betroffene Prüfdateien: 691 bestanden, 3 rot. Typprüfung und sieben Sprachdateien ohne Befund. Die ganze Suite lief nicht.
 Skript `scripts/forschung/reihenfolge-kraft.mjs`.
+
+# Stand e02a9065 und Wingate-Erwachsene
+
+23.12.2026, dieselbe unbeteiligte Sitzung.
+
+**Ergebnis: Die Reihenfolge ist behoben. Vor der Übernahme müssen die versehentlich eingecheckten Baudateien heraus, und A-67 ist noch rot.**
+
+- **Reihenfolge:** In allen 6255 gerechneten Kraftlagen gleich wie vor der Änderung. Beim Cooper-Test bleibt Finnland 2011 vorn.
+- **Vergleiche:** 578 auf 572. Es fehlen genau die sechs Gruppen des Standweitsprungs im Handball (U11, U13, U15). Kein Zahlenwert geändert. 34 Mittelwert-Vergleiche tragen neu den Zusatz «nur Orientierung». Die geänderten Hinweistexte habe ich nicht neu am Original gelesen.
+- **Prüffälle** (`gruppengroesse`, `mathematik-a`, `referenzeinbau`, `umbau-refint`): 182 bestanden, 1 rot (A-67, wegen der Cooper-Ausnahme, Rückfrage läuft). Typprüfung ohne Befund. Bildschirm und ganze Suite nicht geprüft.
+- **Baudateien:** `dist_v91/` und `dist_v91.env`, 2600 Dateien, 75 MB. Sie kamen mit der Zusammenführung 6758e431 in `cloud/basis-5`; beide Ausgangsstände enthalten sie nicht. Auch `cloud/b-referenzen-2` und `cloud/b-testvorbereitung` haben sie. In der `.env` stehen nur sieben Schalterwerte, und eine Suche nach üblichen Schlüsselmustern fand nichts.
+
+## Wingate, Fussballer ab 22 Jahren (10.3389/fphys.2018.01619)
+
+Eigene Lesung des Volltexts (PMC6249309). **Die Quelle nennt 22 bis 39 Jahre.**
+
+- Zusammenfassung: «for a single adult age group (22–39 years old)».
+- Schlussabsatz: «from 11 to 39 years old» für alle und «for a single age group from 22 to 39 years old».
+- Tabellen 2 und 3: Spalte «≥ 22», ohne Obergrenze. n = 211, Alter 27,1 Jahre; die Streuung ist verdruckt («± .7»).
+- Einzige abweichende Stelle, Methoden: «1 year age groups from 11 to 35 years». Das beschreibt die Einteilung nach einzelnen Jahrgängen, nicht die Erwachsenengruppe der Perzentile.
+
+22 bis 39 ist damit belegt und keine Annahme. Die Gruppe kann wieder erscheinen, als `angabeQuelle` «22–39 years old». Die übrigen Bedingungen bleiben: Männer, Fussball, dritte und vierte Liga, Bremslast 0,075.
+Die gedruckte Teilnehmerzahl «Hundred and ninety five» in der Zusammenfassung ist ein Druckfehler; Text und Tabellen nennen 995, die Altersgruppen ergeben zusammen 995.
