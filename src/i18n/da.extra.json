@@ -7480,7 +7480,7 @@
       "more_other": "og {{count}} flere"
     },
     "group": {
-      "development": "Hver person mod sin egen udgangsværdi. Kolonnerne sammenligner ikke personerne med hinanden.",
+      "development": "Hver person mod sin egen udgangsværdi. Ingen sammenlignes her med andre.",
       "goal": "Hver person mod sine egne mål, som andel af vejen. Målene er sat forskelligt højt.",
       "foot_development": "Tilbagegang",
       "foot_goal": "Målet nået"

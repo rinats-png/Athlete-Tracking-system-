@@ -7480,7 +7480,7 @@
       "more_other": "und {{count}} weitere"
     },
     "group": {
-      "development": "Jede Person gegen ihren eigenen Ausgangswert. Die Spalten vergleichen niemanden miteinander.",
+      "development": "Jede Person gegen ihren eigenen Ausgangswert. Niemand wird hier mit anderen verglichen.",
       "goal": "Jede Person gegen ihre eigenen Ziele, als Anteil des Wegs. Die Ziele sind verschieden hoch gesetzt.",
       "foot_development": "Rückschritt",
       "foot_goal": "Ziel erreicht"

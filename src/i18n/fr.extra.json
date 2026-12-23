@@ -7480,7 +7480,7 @@
       "more_other": "et {{count}} autres"
     },
     "group": {
-      "development": "Chaque personne par rapport à sa propre valeur de départ. Les colonnes ne comparent personne.",
+      "development": "Chaque personne par rapport à sa propre valeur de départ. Personne n’est comparé aux autres ici.",
       "goal": "Chaque personne par rapport à ses propres objectifs, en part du chemin. Les objectifs n’ont pas la même hauteur.",
       "foot_development": "Recul",
       "foot_goal": "Objectif atteint"

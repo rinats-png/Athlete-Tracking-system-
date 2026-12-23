@@ -7480,7 +7480,7 @@
       "more_other": "y {{count}} más"
     },
     "group": {
-      "development": "Cada persona frente a su propio valor de partida. Las columnas no comparan a las personas entre sí.",
+      "development": "Cada persona frente a su propio valor de partida. Aquí no se compara a nadie con los demás.",
       "goal": "Cada persona frente a sus propios objetivos, como parte del camino. Los objetivos tienen distinta exigencia.",
       "foot_development": "Retroceso",
       "foot_goal": "Objetivo alcanzado"

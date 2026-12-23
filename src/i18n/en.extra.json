@@ -7480,7 +7480,7 @@
       "more_other": "and {{count}} more"
     },
     "group": {
-      "development": "Each person against their own starting value. The columns do not compare people with each other.",
+      "development": "Each person against their own starting value. Nobody is compared with anyone else here.",
       "goal": "Each person against their own goals, as a share of the way. Goals are set at different heights.",
       "foot_development": "Setback",
       "foot_goal": "Goal reached"

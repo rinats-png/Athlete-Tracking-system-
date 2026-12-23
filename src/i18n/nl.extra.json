@@ -7480,7 +7480,7 @@
       "more_other": "en nog {{count}}"
     },
     "group": {
-      "development": "Elke persoon ten opzichte van de eigen beginwaarde. De kolommen vergelijken niemand met elkaar.",
+      "development": "Elke persoon ten opzichte van de eigen beginwaarde. Niemand wordt hier met anderen vergeleken.",
       "goal": "Elke persoon ten opzichte van de eigen doelen, als deel van de weg. De doelen liggen niet even hoog.",
       "foot_development": "Achteruitgang",
       "foot_goal": "Doel bereikt"
