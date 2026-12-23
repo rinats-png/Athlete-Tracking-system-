@@ -25,7 +25,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { isEnded, isMissing, stripeDelete, stripeGet, subscriptionsToCancel } from '../_shared/stripe.ts'
+import { accountMark, isEnded, isMissing, isOurs, stripeDelete, stripeGet, subscriptionsToCancel } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -138,7 +138,9 @@ Deno.serve(async (req: Request) => {
       const res = await stripeGet(`subscriptions?customer=${encodeURIComponent(customer as string)}&status=all&limit=100`, stripeKey)
       if (!res.ok && !isMissing(res)) return failed('Abos lesen', res.status)
       for (const sub of (res.body.data ?? []) as { id: string; status?: unknown; metadata?: { user_id?: unknown } }[]) {
-        if (sub.metadata?.user_id === userId) known.set(sub.id, sub.status)
+        // Nur was nachweislich dieses Konto UND uns meint. Ein Abo aus einer
+        // eigenen Zeile ist schon dadurch belegt.
+        if (sub.metadata?.user_id === userId && (subscriptions.includes(sub.id) || isOurs(sub, env))) known.set(sub.id, sub.status)
       }
     }
     for (const id of subscriptions) {
@@ -161,6 +163,11 @@ Deno.serve(async (req: Request) => {
     console.error('delete-account: Fachdaten', dataError.message)
     return json(req, { error: 'delete_failed' }, 500)
   }
+
+  // Nachweis für den Webhook: nur was zu einem HIER gelöschten Konto gehört,
+  // darf er später beenden.
+  const { error: markError } = await admin.rpc('log_security_event', { p_event: 'account_deleted', p_detail: { account: await accountMark(userId) } })
+  if (markError) console.error('delete-account: Vermerk', markError.message)
 
   const { error: authError } = await admin.auth.admin.deleteUser(userId)
   if (authError) {

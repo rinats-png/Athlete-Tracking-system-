@@ -104,16 +104,25 @@ export async function stripePost(path: string, secretKey: string, fields: Record
   return { ok: res.ok, status: res.status, body: json }
 }
 
+/** Stripe nicht erreichbar oder zu langsam zählt als Fehlerantwort, nicht als Absturz. */
+async function reach(url: string, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, { ...init, signal: AbortSignal.timeout(10_000) })
+  } catch {
+    return new Response('{}', { status: 503 })
+  }
+}
+
 /** Ein lesender Aufruf gegen die Stripe-API. */
 export async function stripeGet(path: string, secretKey: string): Promise<{ ok: boolean; status: number; body: Record<string, unknown> }> {
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, { headers: { Authorization: `Bearer ${secretKey}` } })
+  const res = await reach(`https://api.stripe.com/v1/${path}`, { headers: { Authorization: `Bearer ${secretKey}` } })
   const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
   return { ok: res.ok, status: res.status, body: json }
 }
 
 /** Ein Abo bei Stripe sofort beenden (DELETE). */
 export async function stripeDelete(path: string, secretKey: string, fields?: Record<string, string>): Promise<{ ok: boolean; status: number; body: Record<string, unknown> }> {
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+  const res = await reach(`https://api.stripe.com/v1/${path}`, {
     method: 'DELETE',
     headers: { Authorization: `Bearer ${secretKey}`, ...(fields ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}) },
     ...(fields ? { body: new URLSearchParams(fields) } : {}),
@@ -145,6 +154,26 @@ export function subscriptionsToCancel(rows: readonly { status?: unknown; stripe_
     if (typeof r.stripe_subscription_id === 'string' && r.stripe_subscription_id) out.add(r.stripe_subscription_id)
   }
   return [...out]
+}
+
+/** Die Kennzeichnung, die create-checkout an Kasse und Abo schreibt. */
+export const APP_MARK = 'kydon'
+
+/**
+ * Gehört ein Abo oder eine Kasse nachweislich zu KYDON? Eigene Kennzeichnung
+ * oder ein Preis aus unserer Preisliste (STRIPE_PRICE_…). Was das nicht
+ * belegt, wird nie beendet: im selben Stripe-Konto kann Fremdes laufen.
+ */
+export function isOurs(object: Record<string, unknown>, env: (name: string) => string): boolean {
+  if ((object.metadata as { app?: unknown } | undefined)?.app === APP_MARK) return true
+  const price = (object.items as { data?: { price?: { id?: unknown } }[] } | undefined)?.data?.[0]?.price?.id
+  if (typeof price !== 'string' || !price) return false
+  return PRODUCTS.some((p) => (['yearly', 'monthly', 'once'] as const).some((i) => env(priceEnvName(p, i)) === price))
+}
+
+/** Der Vermerk «dieses Konto wurde hier gelöscht» führt nur den Fingerabdruck der Kennung. */
+export async function accountMark(userId: string): Promise<string> {
+  return hex(await crypto.subtle.digest('SHA-256', enc.encode(userId)))
 }
 
 /** Bei Stripe endgültig beendet: bucht nie wieder ab und lässt sich nicht mehr kündigen. */

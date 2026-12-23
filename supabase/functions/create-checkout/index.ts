@@ -17,7 +17,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { allowedOrigins, checkoutConflict, corsFor, customerFields, founderCouponFields, priceEnvName, productOf, RUNNING_STATUSES, stripePost } from '../_shared/stripe.ts'
+import { allowedOrigins, APP_MARK, checkoutConflict, corsFor, customerFields, founderCouponFields, priceEnvName, productOf, RUNNING_STATUSES, stripePost } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -105,6 +105,8 @@ Deno.serve(async (req: Request) => {
     'metadata[user_id]': userId,
     'metadata[product]': choice.product,
     'metadata[interval]': choice.interval,
+    // Woran der Webhook erkennt, dass etwas von uns ist (isOurs).
+    'metadata[app]': APP_MARK,
     // Rechnungen brauchen eine Adresse; Stripe fragt sie an der Kasse ab.
     billing_address_collection: 'required',
     'automatic_tax[enabled]': env('STRIPE_AUTOMATIC_TAX') === 'on' ? 'true' : 'false',
@@ -114,6 +116,7 @@ Deno.serve(async (req: Request) => {
   if (choice.interval !== 'once') {
     fields['subscription_data[metadata][user_id]'] = userId
     fields['subscription_data[metadata][product]'] = choice.product
+    fields['subscription_data[metadata][app]'] = APP_MARK
   }
 
   // Der Gründerpreis: ein Gutschein bei Stripe, nur für Trainerstufen. Wie oft

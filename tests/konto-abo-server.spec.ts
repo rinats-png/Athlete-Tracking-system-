@@ -8,10 +8,14 @@ import { signForTest } from '../supabase/functions/_shared/stripe'
  * Datenbank und nachgestelltem Zahlungsanbieter.
  */
 
-type Sub = { id: string; status: string; customer: string; metadata: { user_id: string; product: string } }
+type Sub = { id: string; status: string; customer: string; metadata: { user_id: string; product: string; app?: string }; items?: { data: { price: { id: string } }[] } }
 type Row = { status: string; stripe_subscription_id: string | null; stripe_customer_id: string | null }
 
-const sub = (id: string, status: string, user = 'u1'): Sub => ({ id, status, customer: 'cus_1', metadata: { user_id: user, product: 'athlete_plus' } })
+const sub = (id: string, status: string, user = 'u1'): Sub => ({ id, status, customer: 'cus_1', metadata: { user_id: user, product: 'athlete_plus', app: 'kydon' } })
+/** Im selben Stripe-Konto, aber nicht von uns: keine Kennzeichnung, fremder Preis. */
+const foreign = (id: string): Sub => ({ id, status: 'active', customer: 'cus_1', metadata: { user_id: 'u1', product: 'athlete_plus' }, items: { data: [{ price: { id: 'price_fremd' } }] } })
+/** Von vor der Kennzeichnung: erkennbar am Preis aus der Preisliste. */
+const byPrice = (id: string): Sub => ({ ...foreign(id), items: { data: [{ price: { id: 'price_unser' } }] } })
 const row = (id: string | null, status: string): Row => ({ status, stripe_subscription_id: id, stripe_customer_id: 'cus_1' })
 
 async function load(name: string, params: string[]) {
@@ -31,7 +35,7 @@ async function load(name: string, params: string[]) {
 }
 
 /** Eine Function mit Bestand beim Anbieter und in der Datenbank. */
-async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, down = '', key = 'sk' }) {
+async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, key = 'sk' }) {
   const stripe = new Map(subs.map((s) => [s.id, { ...s }]))
   const calls: string[] = []
   const logged: Record<string, unknown>[] = []
@@ -42,6 +46,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     const path = url.pathname.replace('/v1/', '')
     calls.push(`${method} ${path}`)
     const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status })
+    if (offline) throw new TypeError('fetch failed')
     if (down && `${method} ${path}`.startsWith(down)) return json({ error: { code: 'x' } }, 500)
     if (path === 'subscriptions') return json({ data: [...stripe.values()].filter((s) => s.customer === url.searchParams.get('customer')) })
     if (path.startsWith('payment_intents/')) return json({})
@@ -52,15 +57,16 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     return json(found)
   }
   const foreignKey = { code: '23503', message: 'fk' }
-  const query = () => {
+  const query = (table: string) => {
     let write: string | null = null
     let single = false
     const chain: Record<string, unknown> = {}
-    for (const m of ['select', 'eq', 'neq']) chain[m] = () => chain
+    for (const m of ['select', 'eq', 'neq', 'limit']) chain[m] = () => chain
     for (const m of ['update', 'upsert', 'delete']) chain[m] = () => { write = m; return chain }
     chain.maybeSingle = () => { single = true; return chain }
     chain.then = (done: (v: unknown) => unknown) => done(
-      write === 'upsert' ? { error: userGone ? foreignKey : null }
+      table === 'security_events' ? { data: (deletedHere ?? userGone) ? [{ id: 1 }] : [], error: null }
+        : write === 'upsert' ? { error: userGone ? foreignKey : null }
         : write ? { data: [], error: null }
           : { data: single ? null : rows, error: null })
     return chain
@@ -74,11 +80,12 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     },
     auth: { getUser: async () => ({ data: { user: { id: 'u1' } }, error: null }), admin: { deleteUser: async () => ({ error: null }) } },
   })
-  const env: Record<string, string> = { SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a', STRIPE_WEBHOOK_SECRET: 'wh', STRIPE_SECRET_KEY: key }
+  const env: Record<string, string> = { SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a', STRIPE_WEBHOOK_SECRET: 'wh', STRIPE_SECRET_KEY: key, STRIPE_PRICE_ATHLETE_PLUS_YEARLY: 'price_unser' }
   let serve: ((req: Request) => Promise<Response>) | null = null
   const make = await load(name, ['Deno', 'fetch', '__client', 'console'])
   make({ env: { get: (k: string) => env[k] }, serve: (h: typeof serve) => { serve = h } }, fetch, client, { ...console, error: () => {} })
-  return { serve: serve!, calls, logged, state, status: () => Object.fromEntries([...stripe].map(([id, s]) => [id, s.status])) }
+  const online = () => { offline = false; down = '' }
+  return { online, stripe, serve: serve!, calls, logged, state, status: () => Object.fromEntries([...stripe].map(([id, s]) => [id, s.status])) }
 }
 
 const remove = (serve: (req: Request) => Promise<Response>) => serve(new Request('http://f/delete-account', { method: 'POST', headers: { Authorization: 'Bearer t' } }))
@@ -130,7 +137,7 @@ test.describe('Kasse, die nach dem Löschen bezahlt wird', () => {
       const f = await run('stripe-webhook', { subs: [sub('sub_1', status)], userGone: true })
       expect((await hook(f.serve, { mode: 'subscription', subscription: 'sub_1' })).status).toBe(200)
       expect(f.status()).toEqual({ sub_1: 'canceled' })
-      expect(f.logged).toEqual([{ p_event: 'billing_without_account', p_detail: { product: 'athlete_plus', customer: 'cus_1', subscription: 'sub_1' } }])
+      expect(f.logged).toEqual([{ p_event: 'billing_without_account', p_detail: { product: 'athlete_plus', customer: 'cus_1', subscription: 'sub_1', proven: true } }])
       expect(f.calls.filter((c) => c.includes('refund'))).toEqual([])
     })
   }
@@ -148,7 +155,7 @@ test.describe('Kasse, die nach dem Löschen bezahlt wird', () => {
 
   test('Einmalkauf: festgehalten statt tagelang wiederholt', async () => {
     const f = await run('stripe-webhook', { userGone: true })
-    expect((await hook(f.serve, { mode: 'payment', payment_status: 'paid', payment_intent: 'pi_1', metadata: { user_id: 'u1', product: 'athlete_termin', interval: 'once' } })).status).toBe(200)
+    expect((await hook(f.serve, { mode: 'payment', payment_status: 'paid', payment_intent: 'pi_1', metadata: { user_id: 'u1', product: 'athlete_termin', interval: 'once', app: 'kydon' } })).status).toBe(200)
     expect(f.calls).toEqual(['POST payment_intents/pi_1'])
     expect(f.logged).toHaveLength(1)
   })
@@ -158,5 +165,69 @@ test.describe('Kasse, die nach dem Löschen bezahlt wird', () => {
     expect((await hook(f.serve, { mode: 'subscription', subscription: 'sub_1' })).status).toBe(200)
     expect(f.status()).toEqual({ sub_1: 'active' })
     expect(f.logged).toEqual([])
+  })
+})
+
+test.describe('Fremdes im selben Stripe-Konto', () => {
+  const event = { mode: 'subscription', subscription: 'sub_1' }
+
+  test('fremdes Abo im selben Stripe-Konto bleibt unberührt (Webhook)', async () => {
+    for (const deletedHere of [false, true]) {
+      const f = await run('stripe-webhook', { subs: [foreign('sub_1')], userGone: true, deletedHere })
+      expect((await hook(f.serve, event)).status).toBe(200)
+      expect(f.status(), `hier gelöscht: ${deletedHere}`).toEqual({ sub_1: 'active' })
+      expect(f.logged).toHaveLength(1)
+    }
+  })
+
+  test('ein Konto, das hier nie gelöscht wurde (anderes Projekt): nichts beenden', async () => {
+    const f = await run('stripe-webhook', { subs: [sub('sub_1', 'active')], userGone: true, deletedHere: false })
+    expect((await hook(f.serve, event)).status).toBe(200)
+    expect(f.status()).toEqual({ sub_1: 'active' })
+  })
+
+  test('am Preis erkennbar und hier gelöscht: beendet', async () => {
+    const f = await run('stripe-webhook', { subs: [byPrice('sub_1')], userGone: true })
+    await hook(f.serve, event)
+    expect(f.status()).toEqual({ sub_1: 'canceled' })
+  })
+
+  test('fremder Einmalkauf wird bei Stripe nicht angefasst', async () => {
+    const f = await run('stripe-webhook', { userGone: true })
+    expect((await hook(f.serve, { mode: 'payment', payment_status: 'paid', payment_intent: 'pi_1', metadata: { user_id: 'u1', product: 'athlete_termin' } })).status).toBe(200)
+    expect(f.calls).toEqual([])
+  })
+
+  test('Kontolöschen: fremdes Abo am selben Kunden bleibt, eigenes ohne Zeile endet', async () => {
+    const f = await run('delete-account', { subs: [foreign('sub_fremd'), byPrice('sub_alt'), sub('sub_neu', 'active')], rows: [row('sub_neu', 'active')] })
+    expect((await remove(f.serve)).status).toBe(200)
+    expect(f.status()).toEqual({ sub_fremd: 'active', sub_alt: 'canceled', sub_neu: 'canceled' })
+    expect(f.logged.map((l) => l.p_event)).toEqual(['account_deleted'])
+    expect(JSON.stringify(f.logged), 'nur der Fingerabdruck').not.toContain('"u1"')
+  })
+})
+
+test.describe('Stripe gestört beim Löschen', () => {
+  for (const [label, fault] of [['antwortet mit Fehler', { down: 'GET' }], ['nicht erreichbar', { offline: true }]] as const) {
+    test(`${label}: ehrliche Antwort, nichts gelöscht, der zweite Versuch genügt`, async () => {
+      const f = await run('delete-account', { subs: [sub('sub_1', 'active')], rows: [row('sub_1', 'active')], ...fault })
+      const first = await remove(f.serve)
+      expect([first.status, await first.json()]).toEqual([502, { error: 'billing_cancel_failed' }])
+      expect(f.state.deleted).toBe(false)
+      expect(f.logged).toEqual([])
+      f.online()
+      expect((await remove(f.serve)).status).toBe(200)
+      expect(f.status()).toEqual({ sub_1: 'canceled' })
+    })
+  }
+
+  test('bricht es zwischen zwei Abos ab, bleibt das Konto ganz und der zweite Versuch beendet den Rest', async () => {
+    const f = await run('delete-account', { subs: [sub('sub_1', 'active'), sub('sub_2', 'active')], rows: [row('sub_1', 'active'), row('sub_2', 'active')], down: 'DELETE subscriptions/sub_2' })
+    expect((await remove(f.serve)).status).toBe(502)
+    expect(f.state.deleted).toBe(false)
+    expect(f.status()).toEqual({ sub_1: 'canceled', sub_2: 'active' })
+    f.online()
+    expect((await remove(f.serve)).status).toBe(200)
+    expect(f.status()).toEqual({ sub_1: 'canceled', sub_2: 'canceled' })
   })
 })
