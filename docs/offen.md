@@ -724,3 +724,13 @@ Trainer «Heute» gleichzeitig mit dem Startpaket an: Englisch 3,65 → 3,23 s, 
   müssen mit «noch nicht geladen» umgehen, ohne eine Bewertung falsch zu zeigen.
   Erst nach dem Referenzen-Zweig.
 - `theme-init.js` blockiert bei Hänger den Start (Frage zur Sicherheitskopfzeile liegt beim Betreiber).
+
+## Folgebesuch mit Service Worker (23.12.)
+
+Gemessen wie in `docs/sprint/REGRESSION-2212.md` (CPU 4x, 150 ms, neue Seite im selben
+Kontext), hier Median aus 7 bis 15: Trainer vor der Aufteilung 750, 27db9475 792,
+jetzt 709 ms. Athlet (Demo) vorher 685 und 746, jetzt 725 und 769 ms; mit eigenem
+Bestand vorher 578 bis 699, jetzt 574 ms. Ursache beim Trainer: Die Teile kommen in
+Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
+aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
+für Athleten (643 → 810) liessen sich so nicht nachstellen.

@@ -103,3 +103,21 @@ test('Trainer: «Heute» steht ohne den Zusatzteil, ohne Schlüsselnamen', async
   const roh = await page.evaluate(() => document.body.innerText.match(/\b[a-z][a-zA-Z]+(\.[a-zA-Z_0-9]+)+/g) ?? [])
   expect(roh).toEqual([])
 })
+
+// Folgebesuch: die Teile liegen im Vorrat. Ein Platzhalter mit Aufdecken danach kostet rund 0,3 s.
+test('Trainer: «Heute» erscheint ohne Lade-Platzhalter davor', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    d.role = 'coach'
+    localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+  })
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (document.querySelector('main [aria-busy="true"]')) (window as unknown as { platzhalter: boolean }).platzhalter = true
+    }).observe(document, { subtree: true, childList: true, attributes: true })
+  })
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('main h1').first()).toBeVisible()
+  expect(await page.evaluate(() => (window as unknown as { platzhalter?: boolean }).platzhalter ?? false)).toBe(false)
+})
