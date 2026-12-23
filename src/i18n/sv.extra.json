@@ -3108,6 +3108,7 @@
       "gap": "Största mätbara lucka",
       "change": "Största förändring",
       "next": "Rekommenderat nästa test",
+      "none": "Kan inte fastställas ännu.",
       "gapNote": "Percentil {{score}} i den nuvarande profilen",
       "gapNone": "Ingen axel med högt krav under referensens mitt.",
       "changeNone": "Ingen belagd förändring ännu."

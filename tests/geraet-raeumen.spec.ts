@@ -58,8 +58,12 @@ const lies = (page: Page) =>
 const of = (text: string, marks = ['QBESTAND', '4817', 'QANDERE', 'QSCHLUESSEL']) => marks.filter((m) => text.includes(m))
 const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }
 async function answer(page: Page, status: number, error: string) {
+<<<<<<< HEAD
   page.on('requestfailed', (r) => { if (r.url().includes('delete-account')) console.log('GESCHEITERT', r.method(), r.failure()?.errorText) })
   await page.context().unroute('**/functions/v1/delete-account')
+=======
+  // Die neueste Umleitung gilt. Abgemeldet wird die alte nicht: in WebKit ging die Anfrage sonst manchmal daran vorbei ins Netz.
+>>>>>>> cloud/b-nachladen
   await page.context().route('**/functions/v1/delete-account', (r) => r.fulfill({ status, contentType: 'application/json', headers: cors, body: status === 200 ? '{"ok":true}' : JSON.stringify({ error }) }))
 }
 async function remove(page: Page) {

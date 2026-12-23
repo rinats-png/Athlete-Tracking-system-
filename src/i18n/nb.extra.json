@@ -3108,6 +3108,7 @@
       "gap": "Største målbare gap",
       "change": "Største endring",
       "next": "Anbefalt neste test",
+      "none": "Kan ikke fastslås ennå.",
       "gapNote": "Persentil {{score}} i den nåværende profilen",
       "gapNone": "Ingen akse med høyt krav under referansens midtpunkt.",
       "changeNone": "Ingen påvist endring ennå."
