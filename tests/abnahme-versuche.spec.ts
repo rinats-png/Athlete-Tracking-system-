@@ -31,7 +31,7 @@ const labels = de.fields as Record<string, string>
 for (const slug of AFFECTED) {
   test(`${slug}: jedes Feld kommt unverändert im Bestand an`, async ({ page }) => {
     const def = TEST_CATALOG.find((t) => t.slug === slug)!
-    const numeric = def.fields.filter((f) => f.type !== 'rpe')
+    const numeric = def.fields.filter((f) => f.type !== 'rpe' && f.type !== 'choice')
     const want: Record<string, number> = {}
     numeric.forEach((f, i) => {
       const min = f.min ?? 0

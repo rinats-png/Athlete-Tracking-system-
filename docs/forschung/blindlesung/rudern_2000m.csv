@@ -1,0 +1,37 @@
+quelle_doi,tabelle,test,kennzahl,einheit,geschlecht,alter_von,alter_bis,niveau,n,statistik,wert
+10.3390/ijerph19138115,Table 1,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,m,15,16,"Lizenzierte Ruderer, 7 Klubs, Ungarn",55,mean,7.51
+10.3390/ijerph19138115,Table 1,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,m,15,16,"Lizenzierte Ruderer, 7 Klubs, Ungarn",55,sd,0.51
+10.3390/ijerph19138115,Table 1,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,m,15,16,"Lizenzierte Ruderer, 7 Klubs, Ungarn",55,min,6.85
+10.3390/ijerph19138115,Table 1,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,m,15,16,"Lizenzierte Ruderer, 7 Klubs, Ungarn",55,max,9.09
+10.3390/ijerph19138115,Table 1,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,w,15,16,"Lizenzierte Ruderer, 7 Klubs, Ungarn",36,mean,8.34
+10.3390/ijerph19138115,Table 1,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,w,15,16,"Lizenzierte Ruderer, 7 Klubs, Ungarn",36,sd,0.47
+10.3390/ijerph19138115,Table 1,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,w,15,16,"Lizenzierte Ruderer, 7 Klubs, Ungarn",36,min,7.50
+10.3390/ijerph19138115,Table 1,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,w,15,16,"Lizenzierte Ruderer, 7 Klubs, Ungarn",36,max,9.30
+10.3390/ijerph19138115,Table 2,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,m,17,18,"Lizenzierte Ruderer, 7 Klubs, Ungarn",52,mean,6.87
+10.3390/ijerph19138115,Table 2,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,m,17,18,"Lizenzierte Ruderer, 7 Klubs, Ungarn",52,sd,0.41
+10.3390/ijerph19138115,Table 2,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,m,17,18,"Lizenzierte Ruderer, 7 Klubs, Ungarn",52,min,6.20
+10.3390/ijerph19138115,Table 2,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,m,17,18,"Lizenzierte Ruderer, 7 Klubs, Ungarn",52,max,7.90
+10.3390/ijerph19138115,Table 2,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,w,17,18,"Lizenzierte Ruderer, 7 Klubs, Ungarn",26,mean,7.90
+10.3390/ijerph19138115,Table 2,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,w,17,18,"Lizenzierte Ruderer, 7 Klubs, Ungarn",26,sd,0.36
+10.3390/ijerph19138115,Table 2,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,w,17,18,"Lizenzierte Ruderer, 7 Klubs, Ungarn",26,min,7.35
+10.3390/ijerph19138115,Table 2,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,w,17,18,"Lizenzierte Ruderer, 7 Klubs, Ungarn",26,max,8.75
+10.3390/ijerph19138115,Table 3,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,m,19,22,"Lizenzierte Ruderer, 7 Klubs, Ungarn",23,mean,6.56
+10.3390/ijerph19138115,Table 3,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,m,19,22,"Lizenzierte Ruderer, 7 Klubs, Ungarn",23,sd,0.32
+10.3390/ijerph19138115,Table 3,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,m,19,22,"Lizenzierte Ruderer, 7 Klubs, Ungarn",23,min,6.08
+10.3390/ijerph19138115,Table 3,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,m,19,22,"Lizenzierte Ruderer, 7 Klubs, Ungarn",23,max,7.08
+10.3390/ijerph19138115,Table 3,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,w,19,22,"Lizenzierte Ruderer, 7 Klubs, Ungarn",8,mean,7.45
+10.3390/ijerph19138115,Table 3,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,w,19,22,"Lizenzierte Ruderer, 7 Klubs, Ungarn",8,sd,0.41
+10.3390/ijerph19138115,Table 3,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,w,19,22,"Lizenzierte Ruderer, 7 Klubs, Ungarn",8,min,7.07
+10.3390/ijerph19138115,Table 3,Ruderergometer 2000 m (Concept2 D),Time 2000 m,min,w,19,22,"Lizenzierte Ruderer, 7 Klubs, Ungarn",8,max,8.32
+10.3390/jfmk11010039,Table 1,Ruderergometer 2000 m (Concept2 D),Ergo (Durchschnittsleistung),W,w,,,"Ruderer nationale Elite, 10 Laender, alle weiblich",48,mean,237.546
+10.3390/jfmk11010039,Table 1,Ruderergometer 2000 m (Concept2 D),Ergo (Durchschnittsleistung),W,w,,,"Ruderer nationale Elite, 10 Laender, alle weiblich",48,sd,30.384
+10.3390/jfmk11010039,Table 1,Ruderergometer 2000 m (Concept2 D),Ergo (Durchschnittsleistung),W,m,,,"Ruderer nationale Elite, 10 Laender, alle maennlich",146,mean,359.453
+10.3390/jfmk11010039,Table 1,Ruderergometer 2000 m (Concept2 D),Ergo (Durchschnittsleistung),W,m,,,"Ruderer nationale Elite, 10 Laender, alle maennlich",146,sd,45.736
+10.3390/jfmk11010039,Table 2,Ruderergometer 2000 m (Concept2 D),Ergo (Durchschnittsleistung),W,w,16,18,"Junior female (JF), nationale Elite",27,mean,227.733
+10.3390/jfmk11010039,Table 2,Ruderergometer 2000 m (Concept2 D),Ergo (Durchschnittsleistung),W,w,16,18,"Junior female (JF), nationale Elite",27,sd,32.010
+10.3390/jfmk11010039,Table 2,Ruderergometer 2000 m (Concept2 D),Ergo (Durchschnittsleistung),W,m,16,18,"Junior male (JM), nationale Elite",71,mean,339.994
+10.3390/jfmk11010039,Table 2,Ruderergometer 2000 m (Concept2 D),Ergo (Durchschnittsleistung),W,m,16,18,"Junior male (JM), nationale Elite",71,sd,46.106
+10.3390/jfmk11010039,Table 2,Ruderergometer 2000 m (Concept2 D),Ergo (Durchschnittsleistung),W,w,18,,"Adult female (AF, >18 J.), nationale Elite",21,mean,250.162
+10.3390/jfmk11010039,Table 2,Ruderergometer 2000 m (Concept2 D),Ergo (Durchschnittsleistung),W,w,18,,"Adult female (AF, >18 J.), nationale Elite",21,sd,23.246
+10.3390/jfmk11010039,Table 2,Ruderergometer 2000 m (Concept2 D),Ergo (Durchschnittsleistung),W,m,18,,"Adult male (AM, >18 J.), nationale Elite",75,mean,377.875
+10.3390/jfmk11010039,Table 2,Ruderergometer 2000 m (Concept2 D),Ergo (Durchschnittsleistung),W,m,18,,"Adult male (AM, >18 J.), nationale Elite",75,sd,37.157

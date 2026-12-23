@@ -11,6 +11,7 @@ import {
   threeMinuteAllOut,
   vo2maxFromIft,
 } from '@/domain/fieldPhysiology'
+import { variantField } from './testVariants'
 
 /**
  * Feldtests aus der Mastertabelle v2 (Nr. 133–160).
@@ -173,7 +174,7 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     slug: 'bronco_shuttle_1200m',
     primaryMetric: 'durationSeconds',
     primaryUnit: 's',
-    fields: [seconds(180, 900), ...HR_RPE],
+    fields: [seconds(180, 900), variantField('broncoForm'), variantField('rugbyPosition'), ...HR_RPE],
     protocol: { mode: 'stopwatch', targetDistanceM: 1200 },
     requiresBodyWeight: false,
     derivedMetrics: [],
@@ -319,7 +320,14 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     slug: 'flying_sprint_20m',
     primaryMetric: 'durationSeconds',
     primaryUnit: 's',
-    fields: [{ key: 'durationSeconds', type: 'number', unit: 's', required: true, min: 1.5, max: 6, step: 0.01 }, RPE],
+    fields: [
+      { key: 'durationSeconds', type: 'number', unit: 's', required: true, min: 1.5, max: 6, step: 0.01 },
+      // Wahlweise ein 40-m-Sprint: die Zeit entsteht aus der Differenz (`domain/flyingSplits.ts`).
+      { key: 'split20S', type: 'number', unit: 's', required: false, min: 1.5, max: 10, step: 0.01 },
+      { key: 'split40S', type: 'number', unit: 's', required: false, min: 3, max: 16, step: 0.01 },
+      variantField('flyingRunUp'),
+      RPE,
+    ],
     protocol: { mode: 'attempts', attempts: 3, targetDistanceM: 20 },
     requiresBodyWeight: false,
     // Über 20 m fliegend ist Handstoppung ungeeignet (Haugen & Buchheit 2016).
@@ -329,12 +337,12 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: 'Fliegender 20-m-Sprint', en: 'Flying 20 m sprint' },
     shortName: { de: '20 m fliegend', en: '20 m flying' },
     summary: {
-      de: '20 m Messstrecke nach Anlauf. Die Zeit ergibt die mittlere Geschwindigkeit auf diesen 20 m, nicht den höchsten Augenblickswert.',
-      en: '20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.',
+      de: '20 m Messstrecke nach Anlauf. Das Ergebnis ist das Durchschnittstempo auf diesen 20 m, eine Näherung an die maximale Sprintgeschwindigkeit (MSS). Das momentane Spitzentempo kann höher liegen.',
+      en: '20 m timed zone after a run-up. The result is the average speed over these 20 m, an approximation of maximal sprint speed (MSS). Momentary peak speed can be higher.',
     },
     instructions: {
-      de: 'Etwa 20–30 m Anlauf, dann mit voller Geschwindigkeit durch die 20-m-Messstrecke. Zeit mit Lichtschranken am Anfang und Ende der Messstrecke. Drei Versuche, volle Pausen.',
-      en: 'About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.',
+      de: 'Etwa 20–30 m Anlauf, dann mit voller Geschwindigkeit durch die 20-m-Messstrecke. Zeit mit Lichtschranken am Anfang und Ende der Messstrecke. Drei Versuche, volle Pausen. Anlauflänge festhalten und bei jeder Messung gleich lassen. Du kannst auch einen 40-m-Sprint aus dem Stand mit Schranken bei 20 m und 40 m laufen und beide Zeiten eintragen.',
+      en: 'About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest. Record the run-up length and keep it the same every time. You can also run a 40 m sprint from a standing start with gates at 20 m and 40 m and enter both times.',
     },
     equipmentIds: [['timing_gates'], ['tape_measure'], ['cones']],
     equipment: { de: 'Lichtschranken, Massband, Markierungen', en: 'Timing gates, tape measure, markers' },
@@ -552,7 +560,7 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     slug: 'inverted_row_max_reps',
     primaryMetric: 'reps',
     primaryUnit: 'Wdh.',
-    fields: [reps(100), RPE],
+    fields: [reps(100), variantField('rowForm'), RPE],
     protocol: { mode: 'attempts', attempts: 1 },
     requiresBodyWeight: false,
     derivedMetrics: [],
@@ -564,8 +572,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
       en: 'Maximum repetitions at a hip-height bar. Horizontal pulling strength endurance.',
     },
     instructions: {
-      de: 'Unter einer hüfthohen Stange hängen, Körper gestreckt, Fersen am Boden. Brust zur Stange ziehen und vollständig ablassen. Stangenhöhe notieren und bei Wiederholung gleich lassen.',
-      en: 'Hang under a hip-height bar, body straight, heels on the floor. Pull the chest to the bar and lower fully. Note the bar height and keep it the same when retesting.',
+      de: 'Unter einer hüfthohen Stange hängen, Körper gestreckt, Fersen am Boden. Brust zur Stange ziehen und vollständig ablassen. Stangenhöhe notieren und bei Wiederholung gleich lassen. Für den modifizierten Klimmzug ein Band 20 cm unter der Stange spannen, im Obergriff ziehen und nur zählen, wenn die Brust das Band berührt.',
+      en: 'Hang under a hip-height bar, body straight, heels on the floor. Pull the chest to the bar and lower fully. Note the bar height and keep it the same when retesting. For the modified pull-up, fix a band 20 cm below the bar, use an overhand grip and count only when the chest touches the band.',
     },
     equipmentIds: [['pull_up_bar', 'barbell']],
     equipment: { de: 'Stange im Rack oder Ringe', en: 'Bar in a rack or rings' },

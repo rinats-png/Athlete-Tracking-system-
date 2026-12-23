@@ -1,0 +1,7 @@
+quelle_doi,tabelle,test,kennzahl,einheit,geschlecht,alter_von,alter_bis,niveau,n,statistik,wert
+10.1038/s41598-023-31190-x,"Table 1, Spalte 2019 (d)",1000-m-Lauf,Laufzeit,s,m,13,15,"Schueler laendlicher Gebiete, Han, China (CNSSCH 2019)",12962,mean,277.26
+10.1038/s41598-023-31190-x,"Table 1, Spalte 2019 (d)",1000-m-Lauf,Laufzeit,s,m,13,15,"Schueler laendlicher Gebiete, Han, China (CNSSCH 2019)",12962,sd,47.47
+10.1038/s41598-023-31190-x,"Table 1, Spalte 2019 (d)",1000-m-Lauf,Laufzeit,s,m,16,18,"Schueler laendlicher Gebiete, Han, China (CNSSCH 2019)",12720,mean,262.83
+10.1038/s41598-023-31190-x,"Table 1, Spalte 2019 (d)",1000-m-Lauf,Laufzeit,s,m,16,18,"Schueler laendlicher Gebiete, Han, China (CNSSCH 2019)",12720,sd,39.26
+10.1371/journal.pone.0335194,"Table 3, Zeile Total",1000-m-Lauf,Laufzeit,Seconds,m,18,24,"Studierende, Provinz Jiangsu, China (2021)",706858,mean,263.79
+10.1371/journal.pone.0335194,"Table 3, Zeile Total",1000-m-Lauf,Laufzeit,Seconds,m,18,24,"Studierende, Provinz Jiangsu, China (2021)",706858,sd,41.07
