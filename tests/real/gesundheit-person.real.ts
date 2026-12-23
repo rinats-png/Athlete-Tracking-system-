@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { hasConsent } from '../../src/domain/health'
 import { abgleichen, abmelden, anmelden, bestand, konflikte, ungesendet, type Geraet } from './geraet'
-import { bestandSetzen } from './handgriffe'
+import { ausgelaufen, bestandSetzen, haltestelle } from './handgriffe'
 import { antworten, befund, frist, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen, serverLabor, zeigt } from './schicht'
 import { APP, dokumente, festhalten, konto, sql, type Konto } from './stack'
 
@@ -391,3 +391,41 @@ test.describe('alte App-Fassung daneben', () => {
     expect(ende).toEqual({ server: { Ada: 2, Bea: 0 }, zwei: { Ada: [70] } })
   })
 })
+
+for (const wann of ['vorher', 'während die Löschung hochgeht'] as const)
+  test(`P10 Gerät 2 erfasst für Bea einen Befund (${wann}), Gerät 1 kennt ihn nicht und löscht Bea: der Befund verschwindet nicht still`, async ({ browser }) => {
+    test.setTimeout(420_000)
+    const { k, g, phrase, ids } = await adaUndBea(browser, 'p10')
+    const zwei = await zweites(browser, k, phrase)
+    await wechseln(zwei, 'Bea')
+    await befund(zwei, 57, '2026-09-02')
+    const erfasst = async () => {
+      await schichtAbgleichen(zwei, phrase)
+      return server(k, ids).Bea
+    }
+    g.netz = false
+    const dort = wann === 'vorher' ? await erfasst() : null
+    await personLoeschen(g, 'Bea')
+    const halt = wann === 'vorher' ? null : await haltestelle(g, (r, u) => r.method() === 'PATCH' && u.pathname.endsWith('/athlete_documents') && (r.postData() ?? '').includes('deleted_at'))
+    const seit = g.anfragen.length
+    g.netz = true
+    await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    let waehrend: number | null = null
+    if (halt) {
+      await halt.erreicht
+      waehrend = await erfasst()
+      halt.frei()
+    }
+    await ausgelaufen(g, seit)
+    const nachLoeschung = { server: server(k, ids), fragenEins: (await konflikte(g)).length }
+    for (const x of [zwei, g, zwei]) {
+      await abgleichen(x)
+      await schichtAbgleichen(x, phrase)
+    }
+    const fragen = [(await konflikte(g)).length, (await konflikte(zwei)).length]
+    const ende = { server: server(k, ids), eins: await labore(g), zwei: await labore(zwei), fragen }
+    const gesichert = await zwei.page.evaluate(() => Object.values(localStorage).some((x) => String(x).includes('"value":57')))
+    festhalten(`p10-${wann === 'vorher' ? 'vorher' : 'waehrend'}`, { dort, waehrend, nachLoeschung, ende, gesichert })
+    expect(dort ?? waehrend, 'Ausgangslage: der neue Befund stand auf dem Server, bevor die Löschung ankam').toBe(4)
+    expect((ende.zwei.Bea ?? []).includes(57) || (ende.eins.Bea ?? []).includes(57) || fragen[0] + fragen[1] > 0, JSON.stringify(ende)).toBe(true)
+  })

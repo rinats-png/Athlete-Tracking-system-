@@ -12,7 +12,7 @@ Auch nacheinander geht das Training verloren: Der erste Abgleich fragt richtig, 
 
 ## Entwurf
 
-Eine Funktion statt der direkten Änderung am Dokument. Sie sperrt denselben Zähler wie `push_series`. Dadurch kommt As Zeile entweder vorher an und wird bemerkt, oder nachher, und `push_series` antwortet `gone`.
+Eine Funktion statt der direkten Änderung am Dokument. Sie sperrt zuerst das Dokument, dann denselben Zähler wie `push_series`. Dadurch kommt As Zeile entweder vorher an und wird bemerkt, oder nachher, und `push_series` antwortet `gone`.
 
 ```sql
 create or replace function public.delete_person(
@@ -23,11 +23,13 @@ as $$
 declare
   v_doc public.athlete_documents%rowtype;
   v_revision bigint;
+  v_found boolean;
 begin
-  perform public.lock_sync_revision(p_owner);  -- prüft can_use_pool, sperrt den Zähler
   select * into v_doc from public.athlete_documents d
    where d.owner_id = p_owner and d.athlete_id = p_athlete_id for update;
-  if not found then return jsonb_build_object('status', 'gone', 'revision', null); end if;
+  v_found := found;
+  perform public.lock_sync_revision(p_owner);  -- prüft can_use_pool, sperrt den Zähler
+  if not v_found then return jsonb_build_object('status', 'gone', 'revision', null); end if;
   if v_doc.deleted_at is not null then return jsonb_build_object('status', 'same', 'revision', v_doc.revision); end if;
   if v_doc.revision is distinct from p_expected or exists (
     select 1 from public.athlete_series s
@@ -50,6 +52,22 @@ grant execute on function public.delete_person(uuid, text, bigint, bigint, text,
 - **Antwort `conflict`:** Die App behält die Löschung vorgemerkt und zeigt die vorhandene Frage zur Person.
 - **Eigene Zeilen** desselben Geräts zählen nicht als fremd, wie heute in der App.
 
+- **Reihenfolge der Sperren:** erst Dokument, dann Zähler, wie beim gewöhnlichen Schreiben. Der erste Entwurf machte es umgekehrt und verklemmte sich unter Last, siehe unten.
+
+## Geprüft mit zwei gleichzeitigen Verbindungen
+
+Echte lokale Datenbank, 23.12.2026. Die erste Verbindung blieb jeweils zwei Sekunden offen, die zweite wartete rund 1,4 s.
+
+| Zuerst | Danach | Ergebnis |
+|---|---|---|
+| Training schreiben | Löschen | Löschen antwortet `conflict`, Training bleibt |
+| Löschen | Training schreiben | Schreiben antwortet `gone`, die Person bleibt gelöscht |
+| Dokument ändern | Löschen | Löschen antwortet `conflict`, die Änderung bleibt |
+| Löschen | Dokument ändern | die Änderung trifft keine Zeile (Revision passt nicht mehr) |
+
+- Beide zugleich gestartet, 40 Runden: 22-mal «Training bleibt, Löschen abgelehnt», 18-mal «gelöscht, Schreiben abgelehnt». Nie beides angenommen.
+- Dauerlauf, sechs Verbindungen, 15 s: erster Entwurf (Zähler zuerst) **29 Verklemmungen**; dieser Entwurf 0 bei 9765 Vorgängen.
+
 ## Migration und RLS
 
 - Nur eine neue Funktion: keine Tabelle, keine Spalte, keine geänderten Daten. Mehrfach ausführbar.
@@ -63,8 +81,22 @@ Zuerst eine App ausliefern, die die Funktion nicht mehr ruft, dann `drop functio
 ## Was der Vorschlag nicht löst
 
 - Ältere App-Fassungen ändern das Dokument weiter direkt und behalten die Lücke. Schliessen liesse sie sich nur mit der Abweisung alter Fassungen ([KONZEPT-ALTE-FASSUNGEN.md](KONZEPT-ALTE-FASSUNGEN.md)).
-- Gesundheitseinträge (`health_entries`) haben keine Revision und sind hier nicht erfasst. Ob dort dasselbe Fenster besteht, ist nicht geprüft.
+- Gesundheitseinträge: siehe nächster Abschnitt.
+
+## Dasselbe Fenster bei Gesundheitseinträgen: gemessen, offen
+
+Fall P10 in `tests/real/gesundheit-person.real.ts`, 505c37fa, je zwei Läufe, alle rot: Gerät 2 erfasst für Bea einen Laborbefund und gleicht ihn ab, Gerät 1 kennt ihn nicht und löscht Bea. Der Befund ist danach auf dem Server und beiden Geräten weg, ohne Frage und ohne Kopie.
+
+- Das geschieht nicht nur im engen Fenster, sondern **auch wenn der Befund lange vorher auf dem Server stand**. Der Abgleich der Dokumente sieht vor der Löschung nicht nach, ob es ungesehene Gesundheitszeilen gibt.
+- War der Befund noch nicht gesendet (P1b), liegt er auf Gerät 2 noch in einer Kopie; gefragt wird auch dort nicht.
+
+Zwei Stufen, beide nicht gebaut und nicht geprüft:
+
+1. **In der App:** vor der Löschung die Zeilen der Person (`entry_id`, `updated_at`) mit dem gemerkten Stand vergleichen. Kennt das Gerät eine nicht, die Frage zur Person stellen. Das geht ohne Phrase, denn verglichen werden nur Kennungen und Zeitpunkte. Ein Gerät, das die Gesundheitsdaten nie abgeglichen hat, kennt keine Zeile und müsste immer fragen. Es bleibt das enge Fenster.
+2. **Am Server:** `delete_person` bekommt die bekannten Zeilen mit und lehnt ab, wenn eine lebende fehlt oder neuer ist. Zusätzlich muss das Schreiben von Gesundheitszeilen dieselbe Dokumentzeile sperren und nach einer Löschung abgelehnt werden, sonst schützt die Prüfung nicht. Zu klären: die Reihenfolge der Sperren und Teams, in denen Dokument und Gesundheitszeilen verschiedenen Konten gehören.
+
+Die Verschärfung darf Widerrufenes nicht zurückbringen: Der Abgleich nach einem Widerruf muss weiter räumen können.
 
 ## Zu entscheiden
 
-Ob die Funktion gebaut wird, entscheidet der Betreiber, weil sie eine Migration an der Produktion verlangt. Der App-Fehler oben braucht das nicht und kommt zuerst.
+Der Vorschlag geht zuerst in die Architekturprüfung. Ob die Funktion danach gebaut und eingespielt wird, entscheidet der Betreiber. Der App-Fehler oben braucht das nicht und kommt zuerst.
