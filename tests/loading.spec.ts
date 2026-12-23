@@ -239,6 +239,14 @@ test.describe("Grösse des Startpakets", () => {
     expect(Math.round(kb), `${entry} ist ${Math.round(kb)} KB`).toBeLessThanOrEqual(BUDGET_KB);
   });
 
+  // Was nachgeladen wird, muss auch ohne Netz da sein, selbst wenn es noch nie gebraucht wurde.
+  test("jedes nachgeladene Paket liegt im Vorrat des Service Workers", () => {
+    const sw = readFileSync(new URL("../sw.js", ASSETS), "utf8");
+    const files = readdirSync(ASSETS).filter((f) => f.endsWith(".js"));
+    expect(files.length).toBeGreaterThan(50);
+    expect(files.filter((f) => !sw.includes(`"assets/${f}"`))).toEqual([]);
+  });
+
   test("die zweite Sprache liegt in einem eigenen Paket", () => {
     const dir = ASSETS;
     const files = readdirSync(dir);

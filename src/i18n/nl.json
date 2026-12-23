@@ -4,6 +4,7 @@
     "tagline": "Prestatiediagnostiek",
     "fullName": "KYDON – Performance Diagnostics",
     "routeError": {
+      "part": "Dit onderdeel kon niet worden geladen. Je invoer blijft staan. Sla die eerst op en laad daarna opnieuw.",
       "title": "Dit onderdeel kan nu niet worden geopend",
       "chunk": "Een deel van de app kon niet worden geladen, meestal na een nieuwe versie. Opnieuw laden lost dit op. Je opgeslagen gegevens blijven behouden.",
       "offline": "Dit onderdeel staat nog niet op dit apparaat en heeft één keer een verbinding nodig. Meten en alle al geopende onderdelen blijven werken.",
@@ -137,6 +138,7 @@
     "percentOfBest": "% van record"
   },
   "storage": {
+    "overtaken": "In een ander venster draait al een nieuwere KYDON-versie. In dit venster wordt niets meer opgeslagen. Noteer wat hier nog openstaat en laad daarna opnieuw.",
     "reimportRuns": "Afgewezen runs: importeer het oorspronkelijke bestand opnieuw onder Analyse → Runs. De oude items blijven bewaard.",
     "blocked": "De apparaatopslag is vol of niet beschikbaar (privémodus). Nieuwe invoer is niet veilig opgeslagen — exporteer je gegevens nu.",
     "migrated": "Je gegevens komen uit een oudere versie (versie {{from}}) en zijn overgenomen. Er is niets verloren gegaan.",
@@ -1875,7 +1877,7 @@
   },
   "syncAttention": {
     "signedOut": "Je aanmelding is verlopen. Meten gaat door op dit apparaat; synchroniseren pas na opnieuw inloggen.",
-    "otherAccount": "De gegevens op dit apparaat horen bij een ander account en worden daarom niet gesynchroniseerd. Log in met dat account of leeg het apparaat in je profiel.",
+    "otherAccount": "De gegevens op dit apparaat horen bij een ander account. Je kunt ze bekijken, maar er niets in opslaan. Ze worden niet gesynchroniseerd.",
     "conflict": "Een item is op twee apparaten verschillend gewijzigd. Beide versies zijn bewaard — beslis in je profiel.",
     "signIn": "Opnieuw inloggen",
     "open": "Naar synchronisatie",
@@ -1883,7 +1885,12 @@
     "newerVersion": "In je account staan gegevens uit een nieuwere KYDON-versie. Die blijven onaangeroerd. Werk de app bij om ze hier te zien.",
     "plans": "Er lopen twee trainingsplannen tegelijk. Beide zijn bewaard — kies welk plan doorloopt.",
     "openPlans": "Naar de plannen",
-    "unsent": "Bij het wisselen van gegevens waren er items nog niet gesynchroniseerd. Ze zijn op dit apparaat bewaard."
+    "unsent": "Op dit apparaat staat een kopie met items die niet worden gesynchroniseerd.",
+    "updateRequired": "Deze versie van KYDON is te oud om te synchroniseren. Je items blijven op dit apparaat en gaan na het bijwerken naar je account. Sla eerst op wat je nu invoert.",
+    "update": "Nu bijwerken",
+    "updating": "Wordt bijgewerkt …",
+    "storageFull": "Er is te weinig opslagruimte op dit apparaat om te synchroniseren. Hier gaat niets verloren, maar nieuwe items komen niet in je account. Maak in je profiel een back-up van je gegevens en maak ruimte vrij.",
+    "unsentDeleted": "Een atleet is op een ander apparaat verwijderd. Gegevens die alleen hier stonden, zijn op dit apparaat bewaard."
   },
   "quickStart": {
     "title": "Meteen beginnen — zonder plan",

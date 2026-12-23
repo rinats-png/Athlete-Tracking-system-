@@ -4,6 +4,7 @@
     "tagline": "Leistungsdiagnose",
     "fullName": "KYDON – Performance Diagnostics",
     "routeError": {
+      "part": "Dieser Teil konnte nicht geladen werden. Deine Eingaben bleiben stehen. Speichere sie zuerst und lade dann neu.",
       "title": "Dieser Bereich lässt sich gerade nicht öffnen",
       "chunk": "Ein Teil der App konnte nicht geladen werden, meist nach einer neuen Fassung. Neu laden behebt das. Deine gespeicherten Daten bleiben erhalten.",
       "offline": "Dieser Bereich liegt auf diesem Gerät noch nicht vor und braucht einmal eine Verbindung. Messen und alle schon geöffneten Bereiche funktionieren weiter.",
@@ -137,6 +138,7 @@
     "percentOfBest": "% Bestleistung"
   },
   "storage": {
+    "overtaken": "In einem anderen Fenster läuft schon eine neuere KYDON-Version. In diesem Fenster wird nichts mehr gespeichert. Notiere, was hier noch offen steht, und lade dann neu.",
     "reimportRuns": "Abgewiesene Läufe: Importiere die ursprüngliche Datei unter Analyse → Läufe noch einmal. Die alten Einträge bleiben aufbewahrt.",
     "blocked": "Der Gerätespeicher ist voll oder nicht verfügbar (privater Modus). Neue Eingaben sind nicht sicher gespeichert — exportiere deine Daten jetzt.",
     "migrated": "Deine Daten stammen aus einer älteren Version (Stand {{from}}) und wurden übernommen. Es ist nichts verloren gegangen.",
@@ -1875,7 +1877,7 @@
   },
   "syncAttention": {
     "signedOut": "Deine Anmeldung ist abgelaufen. Gemessen wird weiter auf diesem Gerät, abgeglichen erst nach einer neuen Anmeldung.",
-    "otherAccount": "Der Bestand auf diesem Gerät gehört zu einem anderen Konto und wird deshalb nicht abgeglichen. Melde dich mit jenem Konto an oder leere das Gerät im Profil.",
+    "otherAccount": "Der Bestand auf diesem Gerät gehört zu einem anderen Konto. Du kannst ihn ansehen, aber nichts darin speichern. Abgeglichen wird er nicht.",
     "conflict": "Ein Eintrag wurde auf zwei Geräten verschieden geändert. Beide Fassungen sind erhalten — entscheide im Profil.",
     "signIn": "Neu anmelden",
     "open": "Zum Abgleich",
@@ -1883,7 +1885,12 @@
     "newerVersion": "Im Konto liegen Daten aus einer neueren KYDON-Version. Sie bleiben unberührt. Aktualisiere die App, damit sie hier erscheinen.",
     "plans": "Zwei Trainingspläne laufen gleichzeitig. Beide sind erhalten — wähle, welcher weiterläuft.",
     "openPlans": "Zu den Plänen",
-    "unsent": "Beim Wechsel des Bestands waren Einträge noch nicht übertragen. Sie sind auf diesem Gerät gesichert."
+    "unsent": "Auf diesem Gerät liegt eine Sicherung mit Einträgen, die nicht abgeglichen werden.",
+    "updateRequired": "Diese KYDON-Version ist zu alt für den Abgleich. Deine Einträge bleiben auf diesem Gerät und gehen nach dem Aktualisieren ins Konto. Speichere zuerst, was du gerade eingibst.",
+    "update": "Jetzt aktualisieren",
+    "updating": "Wird aktualisiert …",
+    "storageFull": "Auf diesem Gerät ist zu wenig Speicher für den Abgleich. Hier geht nichts verloren, aber Neues kommt nicht ins Konto. Sichere deine Daten im Profil und schaffe Platz.",
+    "unsentDeleted": "Ein Athlet wurde auf einem anderen Gerät gelöscht. Angaben, die nur hier standen, sind auf diesem Gerät gesichert."
   },
   "quickStart": {
     "title": "Sofort los — ohne Plan",

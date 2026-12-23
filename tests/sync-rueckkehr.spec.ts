@@ -1,0 +1,125 @@
+import { expect, test } from '@playwright/test'
+import type { StoredAthlete } from '../src/lib/store/localStore'
+import { Geraet, KernServer, person, storeOf } from './syncKern'
+import { USER, filledStore } from './syncServer'
+
+/**
+ * Zurück zum alten Wert, während eine Antwort verloren ging. A ändert, das Geänderte
+ * kommt an, A erfährt es nicht. B sieht es und stellt den alten Wert bewusst wieder
+ * her. A liest danach genau das, was es zuletzt kannte: Das heisst NICHT, dass sein
+ * Schreiben nie ankam. Ohne Frage überschriebe A, was B eben entschieden hat.
+ *
+ * Gefunden von der Architekturprüfung. Ohne Browser, gegen eine NACHBILDUNG des
+ * Servers. Nur synthetische Daten.
+ */
+
+const NOW = '2026-12-20T10:00:00.000Z'
+type Tag = StoredAthlete['diary'][number]
+const tag = (felder: Partial<Tag>): Tag => ({ id: 'd1', day: '2026-12-05', weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: NOW, updatedAt: NOW, ...felder })
+const bestand = filledStore().athletes[0]
+const einheit = bestand.workouts.slice(0, 1)
+
+interface Fall {
+  was: string
+  alt: Partial<StoredAthlete>
+  neu: (a: StoredAthlete) => Partial<StoredAthlete>
+  /** Wie der Mensch an B den alten Stand wiederherstellt. */
+  zurueck: (a: StoredAthlete) => Partial<StoredAthlete>
+  lies: (a: StoredAthlete) => unknown
+}
+const FAELLE: Fall[] = [
+  { was: 'Gewicht im Tagebuch geändert', alt: { diary: [tag({ weightKg: 80 })] }, neu: () => ({ diary: [tag({ weightKg: 81 })] }), zurueck: () => ({ diary: [tag({ weightKg: 80 })] }), lies: (a) => a.diary[0]?.weightKg },
+  { was: 'Gewicht im Tagebuch geleert', alt: { diary: [tag({ weightKg: 80, steps: 9000 })] }, neu: () => ({ diary: [tag({ steps: 9000 })] }), zurueck: () => ({ diary: [tag({ weightKg: 80, steps: 9000 })] }), lies: (a) => a.diary[0]?.weightKg },
+  { was: 'Gewicht im Tagebuch ergänzt', alt: { diary: [tag({ steps: 9000 })] }, neu: () => ({ diary: [tag({ steps: 9000, weightKg: 80 })] }), zurueck: () => ({ diary: [tag({ steps: 9000 })] }), lies: (a) => a.diary[0]?.weightKg },
+  { was: 'ein neuer Tag, dort um ein Feld gekürzt', alt: {}, neu: () => ({ diary: [tag({ steps: 9000, weightKg: 80 })] }), zurueck: () => ({ diary: [tag({ steps: 9000 })] }), lies: (a) => a.diary[0]?.weightKg },
+  { was: 'eine Einheit umbenannt', alt: { workouts: einheit }, neu: (a) => ({ workouts: a.workouts.map((w) => ({ ...w, title: 'Neu' })) }), zurueck: () => ({ workouts: einheit }), lies: (a) => a.workouts[0]?.title },
+  { was: 'eine Einheit gelöscht', alt: { workouts: einheit }, neu: () => ({ workouts: [] }), zurueck: () => ({ workouts: einheit }), lies: (a) => a.workouts.length },
+  { was: 'ein Messergebnis berichtigt', alt: { results: bestand.results }, neu: (a) => ({ results: a.results.map((r, i) => (i === 0 ? { ...r, score: Number(r.score) + 7 } : r)) }), zurueck: () => ({ results: bestand.results }), lies: (a) => a.results[0]?.score },
+  { was: 'die Notiz am Athleten geändert', alt: { notes: 'alt' }, neu: () => ({ notes: 'neu' }), zurueck: () => ({ notes: 'alt' }), lies: (a) => a.notes },
+]
+
+async function paar(alt: Partial<StoredAthlete>) {
+  const server = new KernServer()
+  server.consentOf(USER, true)
+  const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich', alt), person('u-anna', 'Anna')))
+  await a.sync()
+  const b = await Geraet.neu(server)
+  await b.sync()
+  return { server, a, b }
+}
+const ich = (d: Geraet) => d.athlete('athlete-1')!
+
+for (const { was, alt, neu, zurueck, lies } of FAELLE) {
+  test(`${was}, Antwort verloren; drüben gesehen und bewusst zurückgestellt: es wird gefragt`, async () => {
+    const { a, b } = await paar(alt)
+    const vorher = lies(ich(a))
+    a.edit('athlete-1', neu)
+    const geaendert = lies(ich(a))
+    a.plan = (_n, method) => (method === 'GET' ? undefined : 'lost')
+    await a.sync()
+    a.plan = null
+    await b.sync()
+    expect(lies(ich(b)), 'B sieht das Geänderte').toEqual(geaendert)
+    b.edit('athlete-1', zurueck)
+    await b.sync()
+    for (const d of [a, b, a]) await d.sync()
+    expect(lies(ich(b)), 'was B entschieden hat, steht noch').toEqual(vorher ?? lies(ich(b)))
+    expect(a.conflicts.length, 'A fragt').toBe(1)
+    // Und die Antwort gilt, auf beiden Geräten.
+    await a.decide(a.conflicts[0], 'mine')
+    for (const d of [a, b, a]) await d.sync()
+    for (const d of [a, b]) {
+      expect(d.conflicts).toEqual([])
+      expect(lies(ich(d))).toEqual(geaendert)
+    }
+  })
+
+  test(`${was}, nicht angekommen, und niemand sonst ändert etwas: ohne Frage überall`, async () => {
+    const { a, b } = await paar(alt)
+    a.edit('athlete-1', neu)
+    const geaendert = lies(ich(a))
+    a.plan = (_n, method) => (method === 'GET' ? undefined : 'offline')
+    await a.sync()
+    a.plan = null
+    for (const d of [b, a, b]) await d.sync()
+    for (const d of [a, b]) {
+      expect(d.conflicts).toEqual([])
+      expect(lies(ich(d))).toEqual(geaendert)
+    }
+  })
+}
+
+/**
+ * Die Gegenseite: Gefragt wird nur, was WIRKLICH unterwegs war. Was der Lauf erst noch senden wollte, als er
+ * abbrach oder von vorn begann, kann niemand drüben gesehen und zurückgestellt haben.
+ */
+for (const { was, stoere } of [
+  { was: 'das Dokument wurde abgelehnt, die Einträge gingen nicht hinaus', stoere: 'zugleich' },
+  { was: 'die Verbindung riss beim Dokument, die Einträge gingen nicht hinaus', stoere: 'offline' },
+] as const) {
+  test(`${was}; drüben ändert jemand ein anderes Feld desselben Tages: beides gilt, ohne Frage`, async () => {
+    const { a, b } = await paar({ diary: [tag({ steps: 9000 })], notes: 'alt' })
+    a.edit('athlete-1', () => ({ diary: [tag({ steps: 9000, weightKg: 80 })], profile: { ...ich(a).profile, heightCm: 180 } }))
+    const drueben = async () => {
+      b.edit('athlete-1', () => ({ diary: [tag({ steps: 9500 })], ...(stoere === 'zugleich' ? { notes: 'neu' } : {}) }))
+      await b.sync()
+    }
+    let einmal = true
+    if (stoere === 'zugleich') {
+      a.vor = async (method, url) => {
+        if (!einmal || method === 'GET' || !url.includes('athlete_documents')) return
+        einmal = false
+        await drueben()
+      }
+    } else a.plan = (_n, method) => (method === 'GET' ? undefined : 'offline')
+    await a.sync()
+    a.vor = null
+    a.plan = null
+    if (stoere === 'offline') await drueben()
+    for (const d of [a, b, a]) await d.sync()
+    for (const d of [a, b]) {
+      expect(d.conflicts).toEqual([])
+      expect([ich(d).diary[0].steps, ich(d).diary[0].weightKg, ich(d).profile.heightCm, ich(d).notes]).toEqual([9500, 80, 180, stoere === 'zugleich' ? 'neu' : 'alt'])
+    }
+  })
+}

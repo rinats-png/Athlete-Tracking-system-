@@ -1,7 +1,7 @@
 import type { StoredPlanCompletion, StoredTrainingBlock } from '@/lib/store/localStore'
 import type { ActiveWorkout } from './activeWorkout'
 import { localDay } from './diary'
-import { isRecordedCompletion, planDayFor } from './trainingBlock'
+import { isRecordedCompletion, planDayFor } from './blockDays'
 import type { SetLogEntry } from './setLog'
 
 /**
@@ -21,6 +21,8 @@ export interface PendingReport {
   /** Plantermin aus der Adresse der Einheit. */
   slot: string
   day: string
+  /** Wann gemerkt: ein Widerruf nimmt mit, was davor lag. */
+  at?: string
   title: string
   pain: boolean
   feedback: number | null

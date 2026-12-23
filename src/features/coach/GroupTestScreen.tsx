@@ -1,6 +1,6 @@
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
-import { memo, useCallback, useMemo, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
@@ -27,6 +27,7 @@ import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
 import { dropDraft, readDraft, readMeta, writeDraft, writeMeta } from './groupDraft'
+import type { StoredAthlete } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { stationState, testDayFor, testDaysFor } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
@@ -38,6 +39,10 @@ import { MethodField } from '@/features/shared/MethodField'
 import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
 import type { TestDefinition } from '@/data/testCatalog'
+
+const NO_STRAYS: StoredAthlete[] = []
+/** Zu wem ein Feld gehört: `id` oder `id|Rohwert`. */
+const personOf = (key: string): string => key.split('|')[0]
 
 /**
  * Ein Test, alle Athleten nacheinander (Konzept §37).
@@ -55,7 +60,7 @@ import type { TestDefinition } from '@/data/testCatalog'
 export function GroupTestScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { role, athletes, recordForGroup, testDays } = useAppData()
+  const { role, athletes, recordForGroup, testDays, gone, foreign, refused, refusedGone } = useAppData()
   const billing = useBilling()
 
   // Aus dem Testtag heraus stehen Station und Termin schon fest. Wer an der
@@ -73,6 +78,23 @@ export function GroupTestScreen() {
   const [draft, setDraft] = useState(() => ({ key: `${slug}|${day}`, values: readDraft(`${slug}|${day}`) }))
   const draftKey = `${slug}|${day}`
   const entries = draft.key === draftKey ? draft.values : readDraft(draftKey)
+  /** Werte wegnehmen, die ihren Platz gefunden haben; der Rest bleibt stehen. */
+  const drop = useCallback(
+    (ids: string[]) =>
+      setDraft((current) => {
+        const values = Object.fromEntries(Object.entries(current.key === draftKey ? current.values : readDraft(draftKey)).filter(([key]) => !ids.includes(personOf(key))))
+        writeDraft(draftKey, values)
+        return { key: draftKey, values }
+      }),
+    [draftKey],
+  )
+  // Abgewiesen und als Sicherung abgelegt: dann hat der Wert hier ausgedient.
+  const [waiting, setWaiting] = useState<string[]>([])
+  useEffect(() => {
+    if (waiting.length === 0 || (foreign ? refused : refusedGone) == null) return
+    if ((foreign ? refused : refusedGone) === 'kept') drop(waiting)
+    setWaiting([])
+  }, [waiting, foreign, refused, refusedGone, drop])
   /** Ein Messverfahren für die ganze Station; ohne Wahl bleibt es unbekannt. */
   const [method, setMethodState] = useState<string | null>(() => readMeta(`${slug}|${day}`).method)
   /** Eine Messvariante für die ganze Station; ohne Wahl bleibt sie unbekannt. */
@@ -94,9 +116,16 @@ export function GroupTestScreen() {
   const [testDayId, setTestDayId] = useState(() => params.get('testtag'))
   const dayPlans = testDaysFor(testDays, day, slug)
   const dayPlan = testDayFor(testDays, day, slug, testDayId)
-  const active = useMemo(() => {
+  const team = useMemo(() => {
     return dayPlan ? athletes.filter((a) => !a.archived && dayPlan.athleteIds.includes(a.id)) : teamRoster(athletes)
   }, [athletes, dayPlan])
+  // Auf einem anderen Gerät gelöscht, während hier ihr Wert steht: die Zeile
+  // bleibt, der Wert fällt nicht still weg (`domain/goneAthletes.ts`).
+  const strays = useMemo(() => {
+    const list = gone.people.filter((p) => Object.entries(entries).some(([key, v]) => v != null && personOf(key) === p.id) && !team.some((a) => a.id === p.id))
+    return list.length > 0 ? list : NO_STRAYS
+  }, [gone.people, entries, team])
+  const active = useMemo(() => (strays.length > 0 ? [...team, ...strays] : team), [team, strays])
   const nameOf = useAthleteNames()
   const filter = useRosterFilter(active, nameOf)
   const setEntry = useCallback(
@@ -167,11 +196,12 @@ export function GroupTestScreen() {
     // sie einmal erfasst wurden.
     setWritten(recordForGroup(test.slug, performedAt, values, dayPlan?.conditions, method))
     // Gespeichert ist gespeichert: die Felder leeren, damit «nächste Station»
-    // oder ein zweites Tippen dieselben Werte nicht noch einmal anlegt.
-    // Was nicht geschrieben wurde (anderer Testtag am selben Tag), bleibt stehen.
-    const rest = Object.fromEntries(Object.entries(entries).filter(([key]) => !(key.split('|')[0] in values)))
-    writeDraft(draftKey, rest)
-    setDraft({ key: draftKey, values: rest })
+    // oder ein zweites Tippen dieselben Werte nicht noch einmal anlegt. Was der
+    // Bestand nicht annimmt, bleibt stehen, bis es als Sicherung daliegt; was
+    // nicht geschrieben wurde (anderer Testtag am selben Tag), bleibt ohnehin.
+    const open = foreign ? Object.keys(values) : Object.keys(values).filter((id) => gone.people.some((p) => p.id === id))
+    drop(Object.keys(values).filter((id) => !open.includes(id)))
+    setWaiting(open)
   }
 
   return (

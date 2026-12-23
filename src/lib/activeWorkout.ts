@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { parseActiveWorkout, type ActiveWorkout } from '@/domain/activeWorkout'
-import { deviceAccount } from '@/lib/deviceAccount'
+import { accountHere, handOverKey, keyHere } from '@/lib/supabase/syncState'
 
 /**
  * Zwischenstand der laufenden Einheit auf diesem Gerät (`domain/activeWorkout.ts`).
@@ -10,13 +10,29 @@ import { deviceAccount } from '@/lib/deviceAccount'
  * Jede Änderung meldet sich an alle offenen Bildschirme (gleicher Tab per
  * Ereignis, andere Tabs über `storage`), damit die Leiste «Training läuft»
  * immer stimmt.
+ *
+ * Er gehört zum Bestand auf dem Gerät. Arbeitet hier ein anderes Konto, hat es
+ * seinen eigenen Zettel daneben: sonst führte es die Einheit des ersten weiter,
+ * und die vergessene landete im falschen Bestand.
  */
 const KEY = 'kydon.workout.active.v1'
 const EVENT = 'kydon:active-workout'
 
+let person: string | null = null
+/** Wer gerade gewählt ist: mit dieser Person beginnt die nächste Einheit. */
+export function workoutPerson(id: string): void {
+  person = id
+}
+
+/** Der Bestand von `owner` macht dem von `user` Platz: seine laufende Einheit wartet auf ihn. */
+export function handOverActiveWorkout(owner: string, user: string | null): void {
+  handOverKey(KEY, owner, user)
+  window.dispatchEvent(new Event(EVENT))
+}
+
 export function readActiveWorkout(): ActiveWorkout | null {
   try {
-    const raw = localStorage.getItem(KEY)
+    const raw = localStorage.getItem(keyHere(KEY))
     return raw ? parseActiveWorkout(JSON.parse(raw)) : null
   } catch {
     return null
@@ -25,8 +41,8 @@ export function readActiveWorkout(): ActiveWorkout | null {
 
 export function writeActiveWorkout(w: ActiveWorkout | null): void {
   try {
-    if (w) localStorage.setItem(KEY, JSON.stringify({ ...w, user: w.user ?? deviceAccount() ?? undefined }))
-    else localStorage.removeItem(KEY)
+    if (w) localStorage.setItem(keyHere(KEY), JSON.stringify({ ...w, athleteId: w.athleteId ?? w.parent?.athleteId ?? person ?? undefined, user: w.user ?? accountHere() ?? undefined }))
+    else localStorage.removeItem(keyHere(KEY))
   } catch {
     // Privater Modus oder voller Speicher: die Einheit läuft weiter, übersteht nur kein Neuladen.
   }
@@ -35,7 +51,7 @@ export function writeActiveWorkout(w: ActiveWorkout | null): void {
 
 export function onActiveWorkoutChange(fn: () => void): () => void {
   const storage = (e: StorageEvent) => {
-    if (e.key === KEY) fn()
+    if (e.key?.startsWith(KEY)) fn()
   }
   window.addEventListener(EVENT, fn)
   window.addEventListener('storage', storage)

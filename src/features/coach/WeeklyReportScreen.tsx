@@ -29,9 +29,11 @@ export function WeeklyReportScreen() {
   const nameOf = useAthleteNames()
   const [id, setId] = useState<string | null>(null)
   const [recipient, setRecipient] = useState<Recipient>('athlete')
-  const [note, setNote] = useState('')
-  const [checked, setChecked] = useState(false)
-  const [copied, setCopied] = useState(false)
+  // Der Satz gehört der Person, für die er geschrieben wurde; das Häkchen genau dem
+  // Bericht, der beim Setzen dastand. Beides wandert bei keinem Wechsel mit.
+  const [notes, setNotes] = useState<Record<string, string>>({})
+  const [checkedFor, setCheckedFor] = useState('')
+  const [copiedFor, setCopiedFor] = useState('')
   const athlete = active.find((a) => a.id === id) ?? active[0] ?? null
 
   const report = useMemo(
@@ -44,6 +46,7 @@ export function WeeklyReportScreen() {
   const name = (slug: unknown) => pick(getTest(String(slug))?.name, locale) ?? String(slug)
   const num = (v: unknown, digits = 1) => formatNumber(Number(v), locale, digits)
   const who = nameOf(athlete.id)
+  const note = notes[athlete.id] ?? ''
 
   const line = (f: Fact): string | null => {
     const p = f.params
@@ -82,11 +85,14 @@ export function WeeklyReportScreen() {
   }
   const lines = report.facts.map(line).filter((x): x is string => !!x)
   const text = [`${t('weeklyReport.heading', { name: who })} (${d(report.from)} – ${d(report.to)})`, ...lines, ...(note.trim() ? [note.trim()] : []), t('weeklyReport.note')].join('\n')
+  const shown = `${athlete.id}|${recipient}|${text}`
+  const checked = checkedFor === shown
+  const copied = copiedFor === shown
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text)
-      setCopied(true)
+      setCopiedFor(shown)
     } catch {
       // Ohne Zwischenablage: Drucken bleibt.
     }
@@ -98,7 +104,7 @@ export function WeeklyReportScreen() {
       <div className="mb-4 flex flex-wrap items-end gap-3 print:hidden">
         <label className="max-w-full min-w-0 text-[13px]">
           <span className="label-tag">{t('weeklyReport.athlete')}</span>
-          <select data-testid="report-athlete" value={athlete.id} onChange={(e) => { setId(e.target.value); setChecked(false); setCopied(false) }} className="mt-1.5 block min-h-11 max-w-full rounded-md border border-line bg-surface px-3 text-[16px]">
+          <select data-testid="report-athlete" value={athlete.id} onChange={(e) => setId(e.target.value)} className="mt-1.5 block min-h-11 max-w-full rounded-md border border-line bg-surface px-3 text-[16px]">
             {active.map((a) => (
               <option key={a.id} value={a.id}>
                 {nameOf(a.id)}
@@ -113,7 +119,7 @@ export function WeeklyReportScreen() {
               type="button"
               data-testid={`report-to-${r}`}
               aria-pressed={recipient === r}
-              onClick={() => { setRecipient(r); setChecked(false); setCopied(false) }}
+              onClick={() => setRecipient(r)}
               className={cn('min-h-11 rounded-pill border px-4 text-[13px]', recipient === r ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line hover:bg-surface-sunken')}
             >
               {t(`weeklyReport.to.${r}`)}
@@ -136,10 +142,10 @@ export function WeeklyReportScreen() {
       <div className="mt-4 space-y-3 print:hidden">
         <label className="block text-[13px]">
           <span className="label-tag">{t('weeklyReport.noteLabel')}</span>
-          <textarea data-testid="report-note" value={note} maxLength={400} rows={3} onChange={(e) => { setNote(e.target.value); setChecked(false) }} className="mt-1.5 w-full rounded-md border border-line bg-surface px-3 py-2 text-[16px]" />
+          <textarea data-testid="report-note" value={note} maxLength={400} rows={3} onChange={(e) => setNotes((m) => ({ ...m, [athlete.id]: e.target.value }))} className="mt-1.5 w-full rounded-md border border-line bg-surface px-3 py-2 text-[16px]" />
         </label>
         <label className="flex min-h-11 items-center gap-2 text-[14px]">
-          <input type="checkbox" data-testid="report-checked" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="size-5" />
+          <input type="checkbox" data-testid="report-checked" checked={checked} onChange={(e) => setCheckedFor(e.target.checked ? shown : '')} className="size-5" />
           {t('weeklyReport.checked')}
         </label>
         <div className="flex flex-wrap gap-2">

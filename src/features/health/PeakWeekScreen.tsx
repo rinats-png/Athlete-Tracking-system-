@@ -39,7 +39,13 @@ export function PeakWeekScreen() {
   return <PeakWeeks key={activeAthleteId} />
 }
 
-function PeakWeeks() {
+/** Ohne die Stufe: was protokolliert ist, bleibt lesbar und löschbar. */
+export function OwnPeakWeeks() {
+  const { activeAthleteId, peakWeeks } = useAppData()
+  return peakWeeks.length === 0 ? null : <PeakWeeks key={activeAthleteId} closed />
+}
+
+function PeakWeeks({ closed = false }: { closed?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, peakWeeks, savePeakWeek, deletePeakWeek } = useAppData()
@@ -49,6 +55,7 @@ function PeakWeeks() {
   const open = sorted.find((w) => w.id === openId) ?? null
   // Schutzregel (KYDON, nicht wissenschaftlich geprüft): Neues nur ab 18; Vorhandenes bleibt lesbar und löschbar.
   const adult = ageAllows(data.profile.birthDate)
+  const writable = adult && !closed
 
   const create = (name: string, eventDate: string) => {
     const at = new Date().toISOString()
@@ -68,7 +75,7 @@ function PeakWeeks() {
       </Button>
       <ScreenHeader eyebrow={t('peak.eyebrow')} title={t('peak.title')} intro={t('peak.intro')} image={AREA_IMAGES.peak} />
 
-      {!adult && (
+      {!adult && !closed && (
         <Panel className="mb-4" data-testid="peak-age">
           <div className="px-4 py-3 text-[13px] leading-relaxed">
             <p className="max-w-[62ch] text-ink-secondary">{t('peak.age')}</p>
@@ -84,7 +91,7 @@ function PeakWeeks() {
           title={t('peak.events')}
           subtitle={t('peak.eventsHint')}
           action={
-            adult ? (
+            writable ? (
               <Button type="button" variant="primary" size="sm" onClick={() => setCreating((v) => !v)}>
                 <Plus size={13} aria-hidden />
                 {t('peak.new')}
@@ -93,7 +100,7 @@ function PeakWeeks() {
           }
         />
         <div className="px-4 py-3">
-          {adult && creating && <NewWeek onCreate={create} onCancel={() => setCreating(false)} />}
+          {writable && creating && <NewWeek onCreate={create} onCancel={() => setCreating(false)} />}
           {sorted.length === 0 && !creating && <p className="text-[13px] text-ink-secondary">{t('peak.empty')}</p>}
           <ul className="divide-y divide-line">
             {sorted.map((w) => {
@@ -126,7 +133,7 @@ function PeakWeeks() {
         </div>
       </Panel>
 
-      {open && <WeekDetail key={open.id} week={open} adult={adult} />}
+      {open && <WeekDetail key={open.id} week={open} writable={writable} />}
     </>
   )
 }
@@ -159,7 +166,7 @@ function NewWeek({ onCreate, onCancel }: { onCreate: (name: string, eventDate: s
   )
 }
 
-function WeekDetail({ week, adult }: { week: StoredPeakWeek; adult: boolean }) {
+function WeekDetail({ week, writable }: { week: StoredPeakWeek; writable: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { savePeakWeek } = useAppData()
@@ -206,7 +213,7 @@ function WeekDetail({ week, adult }: { week: StoredPeakWeek; adult: boolean }) {
           title={t('peak.days')}
           subtitle={t('peak.daysHint')}
           action={
-            adult ? (
+            writable ? (
               <Button type="button" variant="primary" size="sm" onClick={() => setAdding((v) => !v)}>
                 <Plus size={13} aria-hidden />
                 {t('peak.addDay')}
@@ -215,7 +222,7 @@ function WeekDetail({ week, adult }: { week: StoredPeakWeek; adult: boolean }) {
           }
         />
         <div className="px-4 py-3">
-          {adult && adding && <DayForm week={week} onSave={saveDay} onDone={() => setAdding(false)} />}
+          {writable && adding && <DayForm week={week} onSave={saveDay} onDone={() => setAdding(false)} />}
           {days.length === 0 && !adding && <p className="text-[13px] text-ink-secondary">{t('peak.noDays')}</p>}
           <ul className="divide-y divide-line">
             {days.map((d) => (

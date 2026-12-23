@@ -9,10 +9,10 @@ import type { useAppData } from '@/lib/store/AppDataProvider'
 
 export type Booker = Pick<ReturnType<typeof useAppData>, 'athletes' | 'activeAthleteId' | 'completePlannedSession' | 'addPlanReport'>
 
-/** Wem die begonnene Einheit gehört und wohin ihre Angaben gehören. */
+/** Wem die begonnene Einheit gehört und wohin ihre Angaben gehören. Gibt es die Person nicht mehr, nie jemand anderem. */
 export function unitPlan(app: Pick<Booker, 'athletes' | 'activeAthleteId'>, unit: ActiveWorkout) {
-  const athlete = app.athletes.find((a) => a.id === unit.athleteId) ?? app.athletes.find((a) => a.id === app.activeAthleteId)
-  return { athleteId: athlete?.id ?? unit.athleteId ?? app.activeAthleteId, ...planTarget(athlete?.trainingBlocks ?? [], unit) }
+  const athlete = app.athletes.find((a) => a.id === (unit.athleteId ?? app.activeAthleteId))
+  return { athleteId: unit.athleteId ?? app.activeAthleteId, ...planTarget(athlete?.trainingBlocks ?? [], unit) }
 }
 
 /** Sätze und Tausche der Einheit, wie die Erledigung sie führt. */
@@ -28,9 +28,10 @@ export function unitLog(unit: ActiveWorkout) {
  *
  * `booked`: wie beim Abschluss gespeichert, samt Sätzen. `noted`: der Termin
  * war schon erledigt, die Angaben sind dort ergänzt; die Sätze sichert der
- * Aufrufer. `false`: die Planeinheit gibt es nicht mehr.
+ * Aufrufer. `refused`: der Bestand nahm sie nicht an, nichts ist gespeichert.
+ * `false`: die Planeinheit gibt es nicht mehr.
  */
-export function bookUnit(app: Booker, unit: ActiveWorkout, { rpe, minutes }: { rpe: number; minutes: number }, note: string): 'booked' | 'noted' | false {
+export function bookUnit(app: Booker, unit: ActiveWorkout, { rpe, minutes }: { rpe: number; minutes: number }, note: string): 'booked' | 'noted' | 'refused' | false {
   const { athleteId, block, sessionId, slot, day, recorded } = unitPlan(app, unit)
   const report = reportedFinish(unit.data)
   const session = block?.sessions.find((s) => s.id === sessionId)
@@ -38,9 +39,9 @@ export function bookUnit(app: Booker, unit: ActiveWorkout, { rpe, minutes }: { r
   const { sets, swaps, logged } = unitLog(unit)
   const hr = parseHrSummary((unit.data as { hr?: unknown }).hr)
   const completion = { ...reportCompletion(block, { sessionId, slot, day, minutes, sets, swaps, ...report }, rpe), avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null }
-  if (recorded) app.addPlanReport(athleteId, block.id, completion)
-  else {
-    app.completePlannedSession({
+  const accepted = recorded
+    ? app.addPlanReport(athleteId, block.id, completion)
+    : app.completePlannedSession({
       blockId: block.id,
       athleteId,
       sessionId,
@@ -57,7 +58,7 @@ export function bookUnit(app: Booker, unit: ActiveWorkout, { rpe, minutes }: { r
       substitutions: logged.filter((x) => x.keep).map(({ from, fromName, to, toName }) => ({ from, fromName, to, toName })),
       note,
     })
-  }
+  if (!accepted) return 'refused'
   if (block.assignmentId) void syncAssignedCompletions({ ...block, completions: [...block.completions, completion] })
   return recorded ? 'noted' : 'booked'
 }

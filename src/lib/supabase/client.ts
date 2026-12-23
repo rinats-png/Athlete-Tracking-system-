@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { CURRENT_SCHEMA_VERSION } from '@/lib/store/schema'
 import { AUTH_KEY, sessionStorageAdapter } from './session'
 
 /**
@@ -18,6 +19,15 @@ import { AUTH_KEY, sessionStorageAdapter } from './session'
  * Die Bibliothek wird erst beim ersten Zugriff nachgeladen. Wer offline
  * arbeitet, zahlt sie nicht im Startpaket mit.
  */
+
+/**
+ * Mit jeder Anfrage geht die Schemanummer mit: nur daran kann der Server später
+ * erkennen, dass eine alte Fassung abgleicht (docs/architecture.md, §5). Sie steht
+ * in einem Kopf, den die Bibliothek ohnehin schickt und der überall erlaubt ist;
+ * ein eigener könnte an der Freigabe für fremde Herkunft scheitern und den
+ * Abgleich blockieren. Sonst steht nichts darin: kein Gerät, keine Person.
+ */
+export const CLIENT_INFO = { 'X-Client-Info': `kydon-schema/${CURRENT_SCHEMA_VERSION}` }
 
 export interface SupabaseConfig {
   url: string
@@ -93,6 +103,76 @@ export function isSupabaseConfigured(): boolean {
   return supabaseConfig() != null
 }
 
+/**
+ * Status, mit dem der Server eine zu alte App-Fassung abweist (426, «Upgrade Required»).
+ * Heute schickt ihn niemand. Die App muss ihn vor der ersten Auslieferung kennen:
+ * einer Fassung, die schon auf den Geräten ist, lässt er sich nicht mehr beibringen.
+ * Gezählt an der einen Stelle, durch die jede Anfrage geht.
+ */
+const TOO_OLD = 426
+let refusals = 0
+
+/** Wie oft der Server diese Fassung seit dem Laden der Seite abgewiesen hat. */
+export const versionRefusals = () => refusals
+
+/**
+ * So lange darf es still sein: bis zur Antwort und zwischen zwei Stücken davon.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: `fetch` kennt keine Frist. Kam auf eine Anfrage weder
+ * Antwort noch Fehler (Funkloch, eingeschlafene Leitung), endete der Abgleich nie, und
+ * bis zum Neuladen begann auch keiner mehr: es läuft immer nur einer.
+ *
+ * Gemessen wird Stille, nicht Dauer: Eine langsame Leitung, auf der etwas ankommt,
+ * bricht nicht ab. Beim Hochladen ist nichts zu sehen; dafür gibt es Zeit nach Grösse
+ * (10 Zeichen je Millisekunde). Was abgebrochen wurde, kann angekommen sein: Der Abgleich
+ * behandelt es wie jede verlorene Antwort. Ohne Frist bleiben die Serverfunktionen,
+ * hinter denen andere Dienste stehen.
+ */
+const SILENCE_MS = 60_000
+const UPLOAD_PER_MS = 10
+const LIMITED = /\/(rest|auth)\/v1\//
+
+const urlOf = (input: RequestInfo | URL): string => (typeof input === 'string' ? input : input instanceof URL ? input.href : input.url)
+
+async function fetchWithin(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  if (!LIMITED.test(urlOf(input))) return fetch(input, init)
+  const limit = new AbortController()
+  const stop = () => limit.abort()
+  if (init?.signal?.aborted) stop()
+  init?.signal?.addEventListener('abort', stop, { once: true })
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const quiet = (ms = SILENCE_MS) => {
+    clearTimeout(timer)
+    timer = setTimeout(stop, ms)
+  }
+  try {
+    quiet(SILENCE_MS + (typeof init?.body === 'string' ? init.body.length / UPLOAD_PER_MS : 0))
+    const answer = await fetch(input, { ...init, signal: limit.signal })
+    if (!answer.body || answer.status === 204) return answer
+    // Hier zu Ende lesen: Auch eine Antwort, die mitten im Text verstummt, muss ein Ende haben.
+    const parts: BlobPart[] = []
+    for (const reader = answer.body.getReader(); ; ) {
+      quiet()
+      const { done, value } = await reader.read()
+      if (done) break
+      parts.push(value)
+    }
+    return new Response(new Blob(parts), { status: answer.status, statusText: answer.statusText, headers: answer.headers })
+  } finally {
+    clearTimeout(timer)
+    init?.signal?.removeEventListener('abort', stop)
+  }
+}
+
+const watchedFetch: typeof fetch = async (input, init) => {
+  const answer = await fetchWithin(input, init)
+  if (answer.status !== TOO_OLD) return answer
+  refusals += 1
+  // Beim Erneuern der Anmeldung hielte der Client die Abweisung für eine ungültige
+  // Anmeldung und meldete den Menschen ab. 503 heisst für ihn: später noch einmal.
+  return urlOf(input).includes('/auth/v1/') ? new Response(answer.body, { status: 503, headers: answer.headers }) : answer
+}
+
 let client: SupabaseClient | null = null
 let pending: Promise<SupabaseClient | null> | null = null
 
@@ -112,6 +192,7 @@ export function getSupabase(): Promise<SupabaseClient | null> {
   pending = import('@supabase/supabase-js')
     .then(({ createClient }) => {
       client = createClient(config.url, config.publishableKey, {
+        global: { headers: CLIENT_INFO, fetch: watchedFetch },
         auth: {
           persistSession: true,
           autoRefreshToken: true,

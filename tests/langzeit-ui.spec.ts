@@ -430,7 +430,8 @@ test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
     await expect.poll(async () => { const d = await zwei(page); return [d.eins.workouts.length, d.zwei.workouts.length] }).toEqual([1, 1])
   })
 
-  test('vergessen mit unbekannter Kennung: die Sätze gehen beim gewählten Athleten nicht verloren', async ({ page }) => {
+  // Eine Einheit gehört der Person, für die sie begonnen wurde: kennt der Bestand sie nicht mehr, liegt sie als Sicherung da.
+  test('vergessen mit unbekannter Kennung: die Sätze gehen nicht verloren und an niemand anderen', async ({ page }) => {
     await zweiMitDemselbenPlan(page)
     await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('setlog-tick-0-0').click()
@@ -440,7 +441,9 @@ test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
     }, KEY)
     await page.clock.setSystemTime(new Date(`${START}T12:00:00+01:00`))
     await page.reload({ waitUntil: 'domcontentloaded' })
-    await expect.poll(async () => { const d = await zwei(page); return d.eins.workouts.length + d.zwei.workouts.length }).toBe(1)
+    await expect(page.getByTestId('gone-refused')).toHaveAttribute('data-kept', 'yes', { timeout: 20_000 })
+    const d = await zwei(page)
+    expect([d.eins.workouts.length, d.zwei.workouts.length]).toEqual([0, 0])
   })
 
   for (const status of ['paused', 'closed']) test(`neuer Block während der Einheit (alter ${status}): «Zurück» führt wieder zu den abgehakten Sätzen`, async ({ page }) => {

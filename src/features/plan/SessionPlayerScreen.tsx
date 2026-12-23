@@ -471,7 +471,7 @@ function SessionPlayer() {
     const summary = summarizeSession(log.sets, workouts, catalogKeyOf)
     const planDay = planDayFor(block, occurrence.planned, today)
     const swaps = log.swaps.map(({ part, from, to, toName }) => ({ part, from, to, toName }))
-    completePlannedSession({
+    const accepted = completePlannedSession({
       blockId: block.id,
       sessionId: session.id,
       day: today,
@@ -490,6 +490,8 @@ function SessionPlayer() {
       result: fromWorkout ? { rounds: fromWorkout.rounds ?? null, reps: fromWorkout.reps ?? null, distanceM: fromWorkout.distanceM } : null,
       note: fromWorkout?.note,
     })
+    // Nicht angenommen: die Einheit bleibt stehen, der Hinweis sagt, wo sie liegt.
+    if (!accepted) return
     // Zugewiesener Block: Fortschritt nachmelden (best effort, ohne Netz geht es später).
     if (block.assignmentId) void syncAssignedCompletions({ ...block, completions: [...block.completions, { sessionId: session.id, day: today, durationMin, rpe, diarySessionId: null, avgHr: pulse?.avg ?? null, maxHr: pulse?.max ?? null, feedback, pain, planDay, sets: log.sets, swaps }] })
     run.clear()

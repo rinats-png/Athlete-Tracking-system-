@@ -52,10 +52,16 @@ export interface ActiveWorkout {
    */
   athleteId?: string
   /**
-   * Das Konto, das sie begonnen hat (`lib/deviceAccount`): was daraus als
+   * Das Konto, das sie begonnen hat (`accountHere`): was daraus als
    * Beschwerde auf dem Gerät bleibt, gehört nur ihm.
    */
   user?: string
+  /**
+   * Auf einem frischen Gerät begonnen, und dann kamen mehrere Personen an: für
+   * wen sie ist, hat noch niemand gesagt. Bis dahin darf jede gewählte Person
+   * sie weiterführen, gespeichert wird sie erst danach (`claimedWorkout`).
+   */
+  undecided?: true
   /**
    * Die Plan-Einheit, aus der Lauf oder Rundenuhr gestartet wurden (gemischte
    * Einheit): sie ruht hier mit ihren Sätzen und kommt beim Speichern oder
@@ -112,6 +118,7 @@ export function parseActiveWorkout(raw: unknown): ActiveWorkout | null {
     ...(validPlannedMin(o.plannedMin) ? { plannedMin: o.plannedMin } : {}),
     ...(typeof o.athleteId === 'string' && o.athleteId ? { athleteId: o.athleteId.slice(0, 80) } : {}),
     ...(typeof o.user === 'string' && o.user ? { user: o.user.slice(0, 80) } : {}),
+    ...(o.undecided === true ? { undecided: true as const } : {}),
     ...parentOf(o.parent),
   }
 }
@@ -124,6 +131,21 @@ function parentOf(raw: unknown): { parent?: ActiveWorkout } {
 
 /** Geplante Dauer in Minuten, 1..24 h. */
 export const validPlannedMin = (v: unknown): v is number => num(v) && v >= 1 && v <= MAX_PLANNED_MIN
+
+/**
+ * Die Einheit nach einem Wechsel, den niemand an diesem Gerät wollte: was unter
+ * `from` lief, gehört `to`; `null`, wenn noch offen ist, wem. Unverändert, wenn
+ * nichts davon `from` gehört.
+ */
+export function claimedWorkout(w: ActiveWorkout, from: string, to: string | null): ActiveWorkout {
+  const one = (x: ActiveWorkout): ActiveWorkout => {
+    if (x.athleteId !== from || (to == null && x.undecided)) return x
+    const { undecided: _open, ...rest } = x
+    return to == null ? { ...rest, undecided: true } : { ...rest, athleteId: to }
+  }
+  const [unit, parent] = [one(w), w.parent && one(w.parent)]
+  return unit === w && parent === w.parent ? w : { ...unit, ...(parent ? { parent } : {}) }
+}
 
 /** Laufzeit in Sekunden ohne Pausen. */
 export function workoutElapsedS(w: Pick<ActiveWorkout, 'startedAt' | 'pausedMs' | 'pausedAt'>, now: number): number {

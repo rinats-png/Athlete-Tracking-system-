@@ -35,13 +35,14 @@ function Runs() {
   const [report, setReport] = useState<ImportReport | null>(null)
   const [error, setError] = useState(false)
   const [failed, setFailed] = useState<{ name: string; error: ActivityFileError }[]>([])
-  const [added, setAdded] = useState<number | null>(null)
+  /** Wie viele neu sind. `null`: der Bestand hat sie nicht angenommen. */
+  const [added, setAdded] = useState<number | null | undefined>()
   /** Text der CSV, solange nach dem Dezimalzeichen gefragt wird. */
   const [csvText, setCsvText] = useState<string | null>(null)
   const [confirmClear, setConfirmClear] = useState(false)
 
   const show = (r: ImportReport | null) => {
-    setAdded(null)
+    setAdded(undefined)
     if (!r || r.activities.length === 0) {
       setReport(null)
       setError(true)
@@ -189,9 +190,9 @@ function Runs() {
             </div>
           </div>
         )}
-        {added != null && (
+        {added !== undefined && (
           <p className="border-t border-line px-4 py-3 text-[13px]" role="status" data-testid="runs-added">
-            {added > 0 ? t('runs.added', { count: added }) : t('runs.addedNone')}
+            {added == null ? t('runs.notTaken') : added > 0 ? t('runs.added', { count: added }) : t('runs.addedNone')}
           </p>
         )}
       </Panel>

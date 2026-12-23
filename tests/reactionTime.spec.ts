@@ -7,11 +7,11 @@ import {
   planStimuli,
   REACTION_PROTOCOL,
   refreshHz,
-  sameDevice,
   summarizeTrials,
   TIMEOUT_MS,
   type Trial,
 } from '../src/domain/reactionTime'
+import { sameDevice } from '../src/domain/sameDevice'
 import { changeReport } from '../src/domain/change'
 import { getTest } from '../src/data/testCatalog'
 import { procedureFor } from '../src/data/testProcedure'

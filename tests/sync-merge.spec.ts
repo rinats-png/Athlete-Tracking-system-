@@ -30,7 +30,7 @@ const diary = (id: string, day: string, patch: object = {}) =>
 const session = (id: string) => ({ id, kind: 'strength', durationMin: 60, rpe: 7, note: '' })
 const weight = (id: string, kg: number, day = '2026-12-20') => ({ id, measuredOn: day, bodyWeightKg: kg, bodyFatPercent: null, restingHr: null, createdAt: AT })
 const block = (id: string, status: 'active' | 'paused' | 'closed', done: string[], patch: object = {}) =>
-  ({ id, name: id, phase: 'base', startDay: '2026-11-30', weeks: 4, status, sessions: [], moves: [], completions: done.map((day) => ({ sessionId: 's', day, planDay: null, pain: false })), ...patch }) as unknown as StoredAthlete['trainingBlocks'][number]
+  ({ id, name: id, family: null, phase: 'GPP', startDay: '2026-11-30', createdAt: AT, updatedAt: AT, closedAt: null, weeks: 4, status, sessions: [], moves: [], completions: done.map((day) => ({ sessionId: 's', day, durationMin: 60, rpe: 5, planDay: null, pain: false })), ...patch }) as unknown as StoredAthlete['trainingBlocks'][number]
 const gone = (area: DeletionMark['area'], id: string, n = 1): DeletionMark => ({ area, id, at: AT, n, gone: true })
 const one = (patch: Partial<StoredAthlete> = {}): StoredAthlete => ({ ...emptyData().athletes[0], createdAt: AT, ...patch })
 const ids = (list: { id: string }[]) => list.map((e) => e.id).sort()
@@ -177,7 +177,7 @@ test.describe('Einen Konflikt entscheiden', () => {
 })
 
 test.describe('Zeitreihen', () => {
-  const row = (e: { id: string }, revision: number, area: ReadRow['area'] = 'diary'): ReadRow => ({ area, id: e.id, revision, value: e as unknown as Entry, own: false })
+  const row = (e: { id: string }, revision: number, area: ReadRow['area'] = 'diary'): ReadRow => ({ area, id: e.id, revision, value: e as unknown as Entry })
   const run = (own: StoredAthlete, rows: ReadRow[], base: SeriesBase = {}, full = false) => reconcileSeries(own, rows, base, [], { full, purgedThrough: 0 })
 
   test('Neues geht hoch, Unverändertes nicht, Gelöschtes als Löschung', () => {
@@ -191,7 +191,7 @@ test.describe('Zeitreihen', () => {
   test('derselbe Tag unter zwei Kennungen: hat das andere Gerät ihn schon zusammengeführt und entschieden, wird hier nicht noch einmal gefragt', () => {
     const mine = diary('x2', '2026-12-01', { weightKg: 80, note: 'gemeinsam' })
     const base = { 'diary/x2': [7, run(one({ diary: [mine] }), [], {}, true).pushes[0].shared!] } as SeriesBase
-    const merged: ReadRow[] = [row(diary('x1', '2026-12-01', { weightKg: 81, note: 'gemeinsam' }), 9), { area: 'diary', id: 'x2', revision: 10, value: null, own: false }]
+    const merged: ReadRow[] = [row(diary('x1', '2026-12-01', { weightKg: 81, note: 'gemeinsam' }), 9), { area: 'diary', id: 'x2', revision: 10, value: null }]
     const plan = run(one({ diary: [mine] }), merged, base)
     expect(plan.conflicts).toEqual([])
     expect(plan.local.diary.map((e) => [e.id, e.weightKg, e.note])).toEqual([['x1', 81, 'gemeinsam']])
@@ -237,7 +237,7 @@ test.describe('Zeitreihen', () => {
   test('dort gelöscht: unverändert geht mit, hier geändert wird gefragt', () => {
     const start = diary('d1', '2026-12-01', { note: 'x' })
     const base = { 'diary/d1': [1, run(one({ diary: [start] }), [], {}, true).pushes[0].shared!] } as SeriesBase
-    const grave: ReadRow = { area: 'diary', id: 'd1', revision: 2, value: null, own: false }
+    const grave: ReadRow = { area: 'diary', id: 'd1', revision: 2, value: null }
     expect(run(one({ diary: [start] }), [grave], base).local.diary).toEqual([])
     const kept = run(one({ diary: [{ ...start, note: 'y' }] }), [grave], base)
     expect(kept.local.diary).toHaveLength(1)

@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
+import { outgoing } from '@/lib/supabase/outgoing'
 import { COACH_RANK, type CoachTierId } from '@/data/pricing'
 
 /**
@@ -160,12 +161,10 @@ export interface PlanChangePreview {
 
 export async function invokeChange(body: Record<string, unknown>): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; reason: PlanChangeError }> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
-  const supabase = await getSupabase()
-  if (!supabase) return { ok: false, reason: 'offline' }
-  const { data: auth } = await supabase.auth.getUser()
-  if (!auth.user) return { ok: false, reason: 'not_signed_in' }
+  const out = await outgoing('account')
+  if (!out.ok) return { ok: false, reason: out.reason === 'unavailable' ? 'offline' : 'not_signed_in' }
   try {
-    const { data, error } = await supabase.functions.invoke('change-plan', { method: 'POST', body })
+    const { data, error } = await out.send((supabase) => supabase.functions.invoke('change-plan', { method: 'POST', body }))
     if (error) {
       const ctx = (error as { context?: Response }).context
       const status = ctx?.status

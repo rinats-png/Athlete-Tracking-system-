@@ -17,7 +17,7 @@ die Regeln. Wer eine davon brechen müsste, hält an und fragt (Abschnitt 21).
 │  features/*  ──►  domain/* (reine Logik)  ◄──  data/* (Kataloge)  │
 │       │                                                           │
 │       ▼                                                           │
-│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v51)     │
+│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v53)     │
 │       │                                                           │
 │  lib/supabase/sync ──────────────┐   Service Worker (Workbox)     │
 └──────────────────────────────────┼────────────────────────────────┘
@@ -118,7 +118,18 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
   benanntem Fehler abgelehnt (`newer_version`, `unknown_format`,
   `storage_full`, `invalid_json`).
 - **Weitere Schlüssel:** `kydon.sync.v1` (Sync-Zustand), `kydon.sync.base.v1`
-  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.theme`,
+  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.sync.user`
+  (welchem Konto der Bestand gehört), `kydon.sync.epoch` (Räumungsstand, §5),
+  `kydon.unsent.v1` (Verzeichnis der Sicherungen mit Ungesendetem),
+  `kydon.workout.reports.v1` (gemerkte Beschwerden, ebenso je Konto),
+  `kydon.workout.active.v1` (laufende Einheit; mit `:<Konto>` die eines Kontos,
+  dessen Bestand gerade nicht hier liegt), `kydon.quarantine.v1` (Rohwerte, die
+  beim Laden abgewiesen wurden, zum Bestand gehörig wie die laufende Einheit),
+  `kydon.sync.deleted.v1:<Konto>` (gelöschte Personen und Löschmarken der
+  Gesundheitsschicht, solange der Bestand des Kontos nicht hier liegt), `kydon.gone.v1:<Konto>` (wer aus dem
+  Bestand verschwunden ist, §5), `kydon.push.v1` (wer Push hier eingeschaltet
+  hat; mit `kydon.push.leaving.v1` und `kydon.push.left.v1:<Konto>`:
+  `docs/push.md`), `kydon.theme`,
   `kydon.locale`, `kydon.coachStatus.v1` (letzter Zählstand), `kydon.billing.mode`.
   Alte `baseline.*`-Schlüssel werden beim Start umbenannt (`migrateStorage.ts`).
 
@@ -131,6 +142,10 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
 | Dokument | `athlete_documents` | ein JSON je Athlet: Profil, Ergebnisse, Pläne, Notizen | Update nur mit `revision = erwartet` |
 | Serie | `athlete_series` | eine Zeile je Eintrag (Tagebuch, Einheit, Entscheidung, Mahlzeit) | `rpc('push_series')`: je Zeile Vergleich-und-Setze gegen die Revision, Löschen als Grabstein |
 
+- **Die Fassung der App steht auf jeder Anfrage:** `X-Client-Info:
+  kydon-schema/<CURRENT_SCHEMA_VERSION>` (`CLIENT_INFO` in `supabase/client.ts`), sonst nichts über
+  Gerät oder Person. Nur daran kann der Server alte Fassungen später erkennen; abgewiesen wird
+  heute keine. Kein eigener Kopf: der könnte an der Freigabe für fremde Herkunft scheitern.
 - **Reihenfolge sagt der Server, nicht die Geräteuhr.** Jeder Schreibvorgang
   bekommt im Trigger die nächste Revision des Bestands (`sync_revisions`,
   Migration `20261222100000`). Geräte lesen «alles über Revision N».
@@ -151,9 +166,153 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   Team arbeitet im Bestand des Inhabers; `rpc('my_pool_owner')` liefert,
   welcher Pool gilt. Beim Wechsel wird der lokale Bestand ersetzt; beim
   Beitreten kommt der eigene Bestand nur mit ausdrücklicher Wahl mit.
+- **Herkunft** (`syncState.ts`): Der Bestand gehört dem Konto, das ihn anlegt
+  (`kydon.sync.user`), und einem Pool (`kydon.sync.v1`). Beides, der gemeinsame
+  Stand und die Löschvormerkungen bleiben, solange die Daten bleiben, also auch
+  nach dem Abmelden. Ein anderes Konto übernimmt, entscheidet und löscht hier
+  nichts still. Die Zweitschrift trägt dieselben Angaben; ohne bekannten
+  Besitzer wird sie als Sicherung beiseitegelegt (`setAside` in `unsent.ts`).
+- **Fremder Bestand** (`store/foreignStore.ts`): Gehört der Bestand einem anderen
+  Konto als dem angemeldeten, lässt er sich ansehen, aber nicht ändern.
+  `commitStore` ist die eine Stelle, die das durchsetzt. Der Hinweis steht über
+  jedem Bildschirm, also vor der Messung. Eine trotzdem gemachte Eingabe geht
+  nicht verloren: sie liegt als Sicherung für das Konto da, unter dem der Reiter
+  geöffnet wurde (`foreignKeep.ts`). Bis sie dort liegt, steht sie in
+  `kydon.unsent.entering.v1`, auch über ein Neuladen hinweg. «Eigenen Bestand beginnen» sichert zuerst
+  den fremden Bestand für sein Konto und gibt danach den Speicher frei.
+  Gesundheitsangaben und Gesundheitsnahes zeigt der Hinweisfall nicht
+  (`withoutPrivate`); im Bestand selbst bleiben sie. Dasselbe gilt für jede
+  Datei, die das zweite Konto daraus ausgibt. Löscht es sein eigenes Konto, geht
+  von diesem Gerät nur, was ihm gehört (`wipeAccount` in `store/wipeDevice.ts`);
+  `wipeDevice` räumt weiter alles und sagt vorher, dass Fremdes mitgeht.
+  Geräumt wird in einem Zug, der einen Abbruch übersteht: der Vermerk
+  `kydon.clearing.v1` steht, bevor etwas gelöscht wird, und fällt erst, wenn
+  IndexedDB leer ist. Bis dahin liest dort niemand; der nächste Start räumt zu
+  Ende (`finishClearing` in `backup.ts`).
+- **Fenster des früheren Kontos** (`features/shared/WindowCover.tsx`): Hat sich in
+  einem anderen Fenster jemand anderes angemeldet, wird der ganze Inhalt verdeckt,
+  auch offene Dialoge. Verdeckt, nicht verworfen: die Bildschirme bleiben stehen
+  und sind wieder da, wenn sich das Konto wieder anmeldet. Bis dahin übernimmt das
+  Fenster auch keinen fremden Bestand.
+- **Eine Eingabe gehört ihrer Person** (`domain/goneAthletes.ts`). Die App wechselt
+  die gewählte Person nie von selbst. Verschwindet sie (anderswo gelöscht), zeigt
+  der Reiter sie weiter, bis jemand weitergeht; was noch für sie eingetragen wird,
+  liegt danach als Sicherung mit ihrem Namen da. Geprüft wird an einer Stelle vor
+  dem Schreiben (`aimed` und `commitStore`), nicht an jedem Weg, auf dem die Person
+  wechseln kann: eine Handlung rechnet für die Person, die gezeigt wurde, als sie
+  begann. Dass jemand fehlt, übersteht ein Neuladen (`kydon.gone.v1:<Konto>`,
+  höchstens 48 Stunden, nie abgeglichen). Eine laufende Einheit trägt ihre Person.
+  Beendet wird sie nur, wenn deren Löschung bekannt ist (Löschmarke) und kein
+  Fenster sie mehr zeigt (`lib/personShown.ts`). Dass die Person im Bestand fehlt,
+  genügt nicht: Auf einem frischen Gerät kommt sie vielleicht erst an, und ein
+  Bestand aus einer neueren Fassung lässt sich nicht lesen. Im Zweifel bleibt die
+  Einheit liegen, und nie endet sie ohne Sicherung oder Hinweis.
+  **Frisches Gerät:** Weicht nur der leere Platzhalter den Personen vom Konto, hat
+  niemand die Person gewechselt. Ein Bildschirm, auf dem schon etwas eingetippt
+  oder angetippt ist, bleibt stehen (`routes/screenKey.ts`); bei jedem echten
+  Wechsel beginnt er neu. Kam eine Person an, gehört ihr, was für den Platzhalter
+  begonnen wurde, auch wenn inzwischen jemand anderes gewählt ist. Kamen mehrere
+  an, wird erst nach «Weiter» gespeichert, für die dann gewählte; eine laufende
+  Einheit trägt bis dahin `undecided` und lässt sich von jeder weiterführen.
+- **Konto löschen ohne klare Antwort** (`supabase/deletionNote.ts`): Ging die
+  Antwort verloren, weiss niemand, ob es das Konto noch gibt. Der Vermerk steht
+  vor der Anfrage; das Profil bietet dann an, die Daten dieses Kontos vom Gerät
+  zu entfernen. Von selbst räumt die App nicht, und eine abgelaufene Sitzung
+  allein ist kein Grund.
+- **Tor für alle anderen Schreibaufrufe** (`supabase/outgoing.ts`): Kalender-Abo,
+  Push, Planzuweisung, Freigaben, KI-Texte, Kasse. `outgoing('store')` für
+  Inhalte aus dem Bestand: er muss dem angemeldeten Konto gehören.
+  `outgoing('account')` für Handlungen am Konto selbst (widerrufen, abbestellen):
+  die darf auch, wer vor einem fremden Bestand sitzt, aber nicht aus einem
+  Reiter, der noch unter einem anderen Konto offen steht. Geschrieben wird über
+  `send`, das unmittelbar vor der Anfrage noch einmal prüft. Was auf Netz wartet
+  (Widerruf der KI-Einwilligung), trägt sein Konto und wartet auf genau dieses.
+  `tests/ausgehend.spec.ts` durchsucht den Quelltext: ein neuer Schreibaufruf
+  ohne Tor fällt dort auf.
+- **Bindung:** Ein Lauf gilt für Konto, Pool und Räumungsstand
+  (`kydon.sync.epoch`), mit denen er begann, und prüft sie vor jedem
+  Vergleichen, Speichern und Schreiben. Der Räumungsstand wechselt, sobald der
+  Bestand dieses Geräts durch einen anderen ersetzt wird (`forgetSharedState`).
 - **Gesundheit** wird aus dem Dokument entfernt und getrennt, verschlüsselt
   übertragen (`lib/health/*`, `healthSync.ts`). Der Schlüssel stammt aus einer
   eigenen Passphrase, nicht aus dem Passwort.
+  Gemerkt wird je Zeile das `updated_at` des Servers und die Fassung, die darin
+  steht, kein Zeitpunkt des letzten Laufs. Überschrieben wird eine Zeile nur,
+  wenn sie noch so dasteht wie gelesen, sonst beginnt der Lauf von vorn.
+  Einwilligungen werden vor den Einträgen geklärt und danach nachgesehen
+  (`settleMeta`). Löschen heisst: Inhalt überschreiben und als gelöscht
+  vermerken.
+- **Nach dem Aktualisieren von einer Fassung bis Schema 42** (`healthRun.ts`,
+  `healthMissing.ts`): Jene Fassung meldete dem Server weder das Löschen eines
+  einzelnen Eintrags noch jeden Widerruf. Ihr Merkstand, ein Zeitpunkt des
+  Servers, gilt darum noch für den ersten vollständigen Lauf. Was der Server
+  davor schon hatte und hier fehlt, wird nicht geholt, nicht gelöscht und nicht
+  freigegeben, sondern einmal erfragt (`health-missing`), mit Art und Tag. Was
+  der Server als alt belegt, ist zum Löschen angekreuzt (`sure`): Die Zeile ist
+  nicht jünger als der Merkstand oder kam von diesem Gerät. Hat ein anderes Gerät
+  sie später hochgeladen, kann der Eintrag neu sein; er ist nicht angekreuzt und
+  wird nur gelöscht, wenn der Mensch ihn einzeln wählt. «Endgültig löschen» gilt
+  der Fassung der Zeile, die er dabei sah (`drop` im Merkstand): Ändert ein anderes
+  Gerät sie vor oder nach der Antwort, bleibt sie und wird ohne Kreuz noch einmal
+  erfragt. Den Inhalt einer Zeile holt «Inhalt zeigen» nur zum
+  Anzeigen (`readHealthRows`), er wird nicht abgelegt. Was gleich aussieht,
+  ist nicht angekreuzt und nur zusammen wählbar. Die Zeit im Eintrag setzt
+  die Uhr eines Geräts: sie entscheidet höchstens, ob gefragt wird, nie, was
+  gelöscht wird. Fehlt eine Kategorie ganz, gilt auch ihre Einwilligung
+  auf diesem Gerät nicht, bis jemand antwortet; diese Frage kommt zuerst. Ohne
+  Merkstand (frisches Gerät) wird normal geholt.
+- **Nach mehr als 90 Tagen Abwesenheit** (`KnownRow.lost`): Der Server räumt
+  Löschvermerke nach 90 Tagen (`purge_expired`). Ein Gerät, das einen Eintrag
+  führt und dessen Zeile es beim letzten Lauf auf dem Server kannte, legt sie
+  nicht neu an, wenn sie fehlt, sondern fragt (`health-lost`), nichts ist
+  angekreuzt. Bis zur Antwort geht der Eintrag in keine Freigabe. «Endgültig
+  löschen» schreibt den Löschvermerk ohne Inhalt neu, damit das nächste
+  Gerät nicht auch fragt. Fehlen auch die Einwilligungen der Person oder sind sie
+  als gelöscht vermerkt, war sie als Ganzes geräumt und kommt zurück: Dann schreibt
+  das Gerät alles ohne Frage. Was sich ein Gerät nicht gemerkt hat (Fassung bis
+  Schema 42, beiseitegelegter Bestand, neue Phrase), erkennt es nicht.
+- **Kennung je Zusage** (`domain/healthConsent.ts`, dort steht die Regel ganz):
+  Ob eine Einwilligung gilt, entscheidet keine Uhr. Jede Zusage hat eine Kennung;
+  Einträge und Freigaben tragen die der Zusage, unter der sie entstanden. Ein
+  Widerruf nennt die Zusagen, die das Gerät kannte, eine Zusage die Widerrufe,
+  die es kannte. Beide Listen wachsen nur und werden vereinigt, in jeder
+  Reihenfolge. Was so nicht zu klären ist, ist UNKLAR: Einträge bleiben in ihrer
+  Liste auf dem Gerät (`athletes[].health.labs` usw.), aber kein Bildschirm, kein
+  Abgleich und keine Datei bekommt sie (`withoutHeld`, im Bestand der App schon
+  angewandt), laufende Freigaben gehen, und das Gesundheitsprofil fragt einmal je
+  Kategorie (`consent-open-<kategorie>`). Einwilligungen aus einer Datei oder
+  einer zurückgespielten Person sind immer unklar, ausser das Gerät kennt sie.
+  Unklar sind auch die Zusage einer älteren App und ein Widerruf von anderswo,
+  gleich in welcher Reihenfolge die Uhren sie nennen: die ältere App sagt nicht,
+  ob sie von ihm wusste. Lässt sie an einem Eintrag die Kennung weg, schreibt das
+  Gerät, das sie kennt, sie zurück.
+  Was ein Gerät über Zusagen und Widerrufe weiss, hält es zusätzlich neben dem
+  Bestand fest (`supabase/healthMemory.ts`, je Konto): das übersteht neue Phrase,
+  alte Sicherung, gelöschte Person und eine ältere App, die die Zeile ohne die
+  Listen zurückschreibt.
+  Wird eine ganze Person gelöscht, entfernt die App ihre Zeilen
+  (`healthPerson.ts`): nach dem Abgleich der Dokumente von selbst, auch ohne
+  Phrase und auch für früher Gelöschte. Massgeblich ist der Grabstein ihres
+  Dokuments; solange dort jemand entscheiden muss, bleibt alles stehen. Bleiben
+  darf nur, welche Einwilligungen widerrufen waren, verschlüsselt und als
+  gelöscht vermerkt, damit eine alte Sicherung Widerrufenes nicht zurückbringt.
+  Ohne Phrase ist nicht zu erkennen, welche Zeile das ist: dann werden alle nur
+  vermerkt, und das nächste Gerät mit Phrase räumt den Rest.
+- **Freigaben an Trainer** (`health_shares`) sind Abschriften. Ein Widerruf und
+  das Löschen einer Person nehmen sie mit (`supabase/shareRetraction.ts`): auf
+  dem Gerät des Widerrufs vorgemerkt je Konto, auf jedem anderen durch Vergleich
+  mit dem Bestand, ohne Phrase und auch bei ausgeschaltetem Abgleich. Unter
+  welcher Zusage eine Freigabe entstand, steht mit der Prüfsumme ihres Umschlags
+  verschlüsselt auf dem Server, bevor es sie gibt (`lib/health/shareNotes.ts`).
+  Einen unbekannten Umschlag, etwa von einer älteren App, zieht die App zurück,
+  sobald es in der Kategorie je einen Widerruf gab, und sagt es
+  (`share-ended-<kategorie>`). Ein einzeln gelöschter Eintrag geht auch aus der
+  Abschrift: der Vermerk nennt als Fingerabdrücke, was darin steht, und die App
+  verschliesst sie neu mit dem, was in derselben Fassung noch da ist, unter dem
+  alten Datum (`supabase/shareCopy.ts`). Neues und Geändertes geht nur mit
+  «Auffrischen» hinaus. Lässt sie sich nicht kürzen, endet sie ebenfalls mit
+  Hinweis. Jede laufende Freigabe des Kontos steht zum
+  Zurückziehen da, auch die einer Person, die es hier nicht mehr gibt.
 
 ## 6. Backend (Supabase)
 
@@ -189,6 +348,10 @@ Projekt `baseline-diagnostics`, Region `eu-central-1` (Frankfurt).
 | `delete-account` | Kontolöschung; einziger Ort mit Service-Role-Schlüssel | ja |
 | `push` | Web Push: fällige Erinnerungen (Cron), Test, Rundruf, Trainer | ja / Cron-Geheimnis |
 | `track` | Analytics-Eingang ohne IP und User-Agent | ja |
+
+Jede Function, die die App über den Client aufruft, erlaubt in ihrer Antwort auf die
+Voranfrage `authorization, x-client-info, apikey, content-type`; fehlt einer, bricht der Browser
+den Aufruf ab, bevor sie läuft (`tests/anfragekopf.spec.ts` ruft die Handler unmittelbar auf).
 
 Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 `_shared/push.ts`, `_shared/analytics.ts`.
@@ -243,7 +406,8 @@ Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 - CSP `default-src 'self'`, `connect-src` nur Supabase und Open Food Facts,
   `frame-ancestors 'none'`, HSTS, COOP/CORP (`public/_headers`).
 - Der öffentliche Supabase-Schlüssel steht bewusst im Build; Schutz über RLS.
-- Abmelden leert das Gerät; Kontolöschung serverseitig; sicherheitsrelevante
+- Abmelden lässt den Bestand und seine Herkunft auf dem Gerät (§5); «Abmelden
+  und Gerät leeren» räumt beides; Kontolöschung serverseitig; sicherheitsrelevante
   Ereignisse in `security_events` mit Aufbewahrungsfrist.
 - `npm run security`: Typen, Richtlinienprüfung, Geheimnissuche, `npm audit`.
 - Details und Restrisiken: [sicherheit.md](sicherheit.md).
@@ -314,6 +478,7 @@ ein zweiter gebaut.
 | Form und Version der gespeicherten Daten | `src/lib/store/schema.ts` (zod, `MIGRATIONS`) |
 | Abgleich mit dem Server | `src/lib/supabase/sync.ts` (`syncOnce`, `resolveConflict`) |
 | Zwei Stände vergleichen und zusammenführen | `src/domain/syncMerge.ts` (Dokument), `src/domain/syncSeries.ts` (Einträge) |
+| Was gesundheitsnah ist und nur mit Einwilligung abgeglichen wird | `src/domain/sensitiveData.ts`; ob ein Widerruf umgesetzt ist: `removalOpen()` in `src/lib/sensitiveConsent.ts` |
 | Sicherung zurückspielen (Vorschau, Auswahl, rückgängig) | `src/domain/restore.ts` |
 | Welcher Pool (eigener Bestand oder Team) | SQL `my_pool_owner()` / `can_use_pool()` |
 | Zugriff auf Serverdaten | RLS-Richtlinien in `supabase/migrations` |
@@ -336,7 +501,7 @@ ein zweiter gebaut.
 | Texte der Inhalte (Testnamen …) | `{ de, en }` im Datenmodul + `src/i18n/content/<lang>.json` |
 | Gesundheitsdaten verschlüsseln | `src/lib/health/crypto.ts` |
 | Erinnerungen versenden | Edge Function `push` + Cron |
-| Termine eines Blocks (Datum, Uhrzeit, Verschiebung) und Erinnerungszeitpunkte | `src/domain/trainingBlock.ts` (`occurrences`), `src/domain/trainingReminder.ts`; Ortszeit → Zeitpunkt nur in `src/lib/trainingReminders.ts` |
+| Termine eines Blocks (Datum, Uhrzeit, Verschiebung) und Erinnerungszeitpunkte | `src/domain/blockDays.ts` (`occurrences`; Bearbeiten und Bericht in `trainingBlock.ts`), `src/domain/trainingReminder.ts`; Ortszeit → Zeitpunkt nur in `src/lib/trainingReminders.ts` |
 | Kalenderdatei des Plans (UID, SEQUENCE, Absagen, «Plan seit Export geändert») | `src/lib/export/ics.ts` (`buildPlanIcs`), `src/lib/export/icsSync.ts` (`planExport`); Merkzettel `src/lib/calendarExport.ts` (`kydon.calendar.export.v1`) |
 | Kalender-Abo (webcal): Schlüssel, Kalendertext hochladen, Auslieferung | `src/lib/supabase/calendarFeed.ts` (Text aus `buildPlanIcs`, gerechnet nur in der App); Edge Function `calendar-feed` liefert nur aus (docs/kalender-erinnerung.md) |
 | Farben, Flächen, Tiefe | `src/styles/theme.css` (Tokens) |
@@ -360,8 +525,8 @@ ein zweiter gebaut.
 | Laufanalyse aus Video (Messkette, Fehlerband, was gezeigt wird) | `src/domain/gait.ts`, Signale `src/domain/gaitSignals.ts`, künstlicher Läufer `src/domain/gaitSynthetic.ts`; Video Bild für Bild `src/lib/videoPose.ts`; Referenz der Rechnung `bewegungsanalyse/` (Prüfstand) |
 | Vergessene Einheit (3-h-Regel, letzte Aktivität, Sicherung; Tagebuch mit RPE «nicht erfasst» ab Schema 48) | `src/domain/activeWorkout.ts`, `src/domain/forgottenWorkout.ts`; ausgelöst in `src/features/workout/useForgottenWorkout.ts`; Tagebuch-Einheit `saveWorkout(…, { rpeNotRecorded })` |
 | Gespeicherte Zusammenfassung einer Bewegungsanalyse (nur Kennzahlen, «nicht validiert», Fassung) | `gaitEntry` in `src/domain/gait.ts`, `barPathEntry` in `src/domain/barPath.ts`, `jumpEntry` in `src/domain/jump.ts` (zurückgehaltene Werte `null` mit Grund); Store `motionEntries`; Liste `src/features/motion/MotionEntryList.tsx`; ab Schema 49 zusätzlich `withGaitProfile` / `withBarPathDetail` in `src/domain/motionRecord.ts` |
-| Bewegungsdaten je Kamerasatz (Zusammenfassung aus dem Zähler, Grenzen im Gerätespeicher, Verlauf, Vergleich bei gleicher Last, Zeiträume) | `src/domain/motionRecord.ts` (`fromCounterSummary`, `compactWorkoutsMotion`, `motionTrend`, `comparePhases`, `motionOverview`, frühere Sätze für das Feedback `toPastSets`); gespeichert am Trainingssatz (`workoutSetSchema.motion`); Ansicht `src/features/training/MotionTrendPanel.tsx` (docs/r12/bewegungsdaten.md) |
-| Kalibrierungen der Kamera (R12.7) | Store `calibrations` am Athleten, `saveCalibration`/`deleteCalibration`; Grenzen `keepCalibrations` in `src/domain/motionRecord.ts` |
+| Bewegungsdaten je Kamerasatz (Zusammenfassung aus dem Zähler, Grenzen im Gerätespeicher, Verlauf, Vergleich bei gleicher Last, Zeiträume) | `src/domain/motionRecord.ts` (`fromCounterSummary`, `motionTrend`, `comparePhases`, `motionOverview`, frühere Sätze für das Feedback `toPastSets`), Grenzen in `src/domain/motionLimits.ts` (`compactWorkoutsMotion`); gespeichert am Trainingssatz (`workoutSetSchema.motion`); Ansicht `src/features/training/MotionTrendPanel.tsx` (docs/r12/bewegungsdaten.md) |
+| Kalibrierungen der Kamera (R12.7) | Store `calibrations` am Athleten, `saveCalibration`/`deleteCalibration`; Grenzen `keepCalibrations` in `src/domain/motionLimits.ts` |
 | Kamera-Zählregeln je Übung (Winkel, Ansicht, Bedingungen, Technikurteile mit Quelle) | `src/data/cameraExercises.ts`; Zählwerk `src/domain/repCounter.ts`; Glättung von Messreihen `src/domain/smoothing.ts` |
 
 ## 17. Grenzen: was darf was berühren
@@ -384,6 +549,7 @@ Edge Functions →  _shared · Datenbank
   (`getSupabase().from(…)`, `.rpc(…)`). Sie gehen über eine Funktion in
   `src/lib/…`. Bekannte Ausnahme: `features/admin/useIsAdmin.ts` — beim
   nächsten Anfassen nach `lib/supabase/analyticsAdmin.ts` ziehen.
+- Ausser dem Abgleich schreibt nichts am Tor `lib/supabase/outgoing.ts` vorbei (§5).
 - Bildschirme schreiben nie selbst in `localStorage` für Fachdaten; nur über
   den Store. Einstellungen (`kydon.theme`, `kydon.locale` …) sind erlaubt.
 - Der Client schreibt nie in `entitlements`, `coach_usage`, `teams`,
@@ -416,14 +582,26 @@ useAutoSync (AppShell): Start +2 s, Änderung +12 s, Netz zurück, Rückkehr nac
 SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  syncOnce()
   →  Besitzermarke kydon.sync.user: fremdes Konto auf dem Gerät? dann nichts schreiben
+  →  jede Anfrage hat eine Frist: 60 s Stille, dann gilt sie als verloren
+     (`fetchWithin`, lib/supabase/client.ts), und der nächste Lauf holt es nach
+  →  an Konto, Bestand und Räumungsstand binden; ändert sich davon etwas, endet
+     der Lauf vor dem nächsten Vergleichen, Speichern oder Schreiben
   →  sensitive_consents: gesundheitsnahe Angaben nur mit Einwilligung; sonst
      bleiben sie auf beiden Seiten, wie sie sind — weder gesendet noch gelöscht
      (sensitiveRule, docs/datenschutz-art9-abgleich.md)
+     Widerruf: einmal räumen, nachlesen, auf dem Server festhalten
+     (cleared_withdrawal); bis dahin gilt der Lauf als gescheitert
   →  rpc('my_pool_owner')  (Pool wechseln? Ungesendetes sichern, dann lokalen
      Bestand ersetzen; aus dem eigenen Konto heraus vorher alles hochschicken)
   →  sync_revisions, Köpfe, geänderte Dokumente, Zeilen über dem Lesestand holen
+     (Kennungen in Gruppen: jede Adresse unter 4000 Zeichen)
   →  Drei-Wege-Vergleich und saveData() in einem Zug (SyncTarget.write)
-  →  gemeinsamen Stand speichern (kydon.sync.base.v1)
+     Ein Ergebnis, das niemand lesen könnte, wird weder gespeichert noch
+     gesendet: das Feld wird zur Rückfrage, sonst meldet der Lauf unreadable.
+     Eine offene Rückfrage hält die dortige Fassung fest; ohne Einwilligung
+     gilt sie nur ohne ihre gesundheitsnahen Angaben
+  →  gemeinsamen Stand speichern (kydon.sync.base.v1); passt er nicht in den
+     Speicher: nichts Halbes, der Lauf endet mit storage_full und einem Hinweis
   →  schreiben: Grabsteine, Dokumente (.eq('revision', erwartet)), push_series
        ↳ jemand war schneller → von vorn, nichts überschrieben
   →  kydon.sync.v1 aktualisiert
@@ -492,7 +670,7 @@ Link /team/beitreten#token  →  accept_team_invite(token)  (SHA-256-Vergleich)
 |---|---|---|
 | Neuer Test | `src/data/testCatalog*.ts` (passende Datei nach Herkunft) | Protokoll in `testProcedure.ts`, Kennzahlen in `lib/metrics`, Texte in `i18n/content/*`, Prüffall |
 | Test aus der Testbibliothek | `src/data/testCatalogLibrary.ts`, Beschreibung in `testProcedureLibrary.ts` | siehe [testbibliothek.md](testbibliothek.md) |
-| Neue Referenzwerte | `src/data/referenceBase/` (erzeugt), Bindung in `src/data/referencesBase.ts` | alle Pflichtfelder (`null` = unbekannt), Kategorien R1–R6, verlangte Merkmale, Versionshistorie; Lücke aus `REFERENCE_GAPS` entfernen; neuer Referenzstand (nächste Zeile); liest `referencesBase.ts` ein weiteres Feld der Basis, auch in `scripts/referenzpaket.ts` aufnehmen (der Bau bricht sonst ab) |
+| Neue Referenzwerte | `src/data/referenceBase/` (erzeugt), Bindung in `src/data/referencesBase.ts` | alle Pflichtfelder (`null` = unbekannt), Kategorien R1–R6, verlangte Merkmale, Versionshistorie; Lücke aus `REFERENCE_GAPS` (`referenceGaps.ts`) entfernen; neuer Referenzstand (nächste Zeile); liest `referencesBase.ts` ein weiteres Feld der Basis, auch in `scripts/referenzpaket.ts` aufnehmen (der Bau bricht sonst ab) |
 | Geänderte oder entfallene Referenzregel | bisherige Fassung nach `src/data/referencesArchive.ts` | `REFERENCE_VERSION` hochsetzen, `npm run check:refbase -- --stand`; ohne Archiv bricht der Bau ab, weil alte Einordnungen nicht mehr nachrechenbar wären |
 | Neue Sportart / Disziplin | `src/data/sportProfiles*.ts` | Achsen (`profileAxes.ts`), Bild (`sportArt.ts`), ggf. Batterie |
 | Neue Rechenregel | `src/domain/<thema>.ts`, reine Funktion | Prüffall in `tests/`, ohne Browser |
@@ -513,6 +691,17 @@ Link /team/beitreten#token  →  accept_team_invite(token)  (SHA-256-Vergleich)
 
 Vor dem Anlegen: suchen, ob es das schon gibt (Store-Methode, Domain-Funktion,
 UI-Primitive). Erweitern geht vor Neubauen.
+
+**Startpaket (höchstens 1500 KB, `tests/loading.spec.ts`).** Alles, was
+`AppDataProvider`, `schema.ts`, `AppShell` oder die Startseite fest einbinden,
+lädt jeder Start mit, und zwar die ganze Datei, sobald irgendein Bildschirm den
+Rest davon braucht. Braucht der Start nur einen kleinen Teil eines grossen
+Moduls, steht dieser Teil in einer eigenen Datei (`motionLimits.ts`,
+`blockDays.ts`, `restoreApply.ts`, `ownBounds.ts`, `activityReplace.ts`,
+`lib/pushDevice.ts`), und der Start bindet nur sie ein. Nachgeladen
+(`import()`) wird, was selten gebraucht wird; es liegt im Vorrat des Service
+Workers und muss auch dann folgenlos ausbleiben können, wenn es einmal nicht
+ankommt (`useShareRetraction`).
 
 ## 21. Wann anhalten und fragen
 

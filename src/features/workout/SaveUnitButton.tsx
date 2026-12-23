@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ActiveWorkout } from '@/domain/activeWorkout'
 import { reportedFinish, setsOf } from '@/domain/forgottenWorkout'
+import { onceAcrossWindows } from '@/lib/personShown'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { unitPlan } from './bookUnit'
 import { saveForgotten } from './saveForgotten'
@@ -18,6 +19,8 @@ import { saveForgotten } from './saveForgotten'
 export function SaveUnitButton({ unit, onSaved, why }: { unit: ActiveWorkout; onSaved?: () => void; why?: string }) {
   const { t } = useTranslation()
   const app = useAppData()
+  const latest = useRef(app)
+  latest.current = app
   const busy = useRef(false)
   const [ask, setAsk] = useState(false)
   const report = unit.kind === 'plan' && reportedFinish(unit.data) != null
@@ -30,8 +33,12 @@ export function SaveUnitButton({ unit, onSaved, why }: { unit: ActiveWorkout; on
     if (busy.current) return
     if (needsRpe && !rated && rpe == null) return setAsk(true)
     busy.current = true
-    void saveForgotten(unit, app.saveWorkout, { manual: true, rpe, app })
-      .then(onSaved)
+    // Dieselbe Sperre wie beim Sichern von selbst: sonst speicherten beide.
+    void onceAcrossWindows(`kydon-forgotten:${unit.startedAt}`, () => saveForgotten(unit, (x, opts) => latest.current.saveWorkout(x, opts), { manual: true, rpe, app: () => latest.current }))
+      // Nicht angenommen: sie liegt noch da, und den Grund nennt der Hinweis zum Bestand.
+      .then((ok) => {
+        if (ok) onSaved?.()
+      })
       .finally(() => {
         busy.current = false
       })

@@ -707,7 +707,6 @@
     "export": "Exportieren",
     "import": "Importieren",
     "importFailed": "Die Datei liess sich nicht lesen.",
-    "loadDemo": "Demodaten laden",
     "reset": "Alle Daten löschen",
     "resetConfirm": "Wirklich alles löschen?",
     "resetYes": "Ja, löschen",
@@ -1267,7 +1266,18 @@
       "withdraw": "Widerrufen",
       "confirm": "Damit werden {{count}} Einträge dieser Kategorie endgültig gelöscht. Der Export vorher ist deine einzige Kopie.",
       "confirmYes": "Widerrufen und löschen",
-      "local": "Diese Daten bleiben auf deinem Gerät. In die Zweitschrift gehen sie nur Ende-zu-Ende-verschlüsselt mit deiner Phrase — ohne Phrase verlässt nichts davon dieses Gerät. Dein Export enthält sie vollständig."
+      "local": "Diese Daten bleiben auf deinem Gerät. In die Zweitschrift gehen sie nur Ende-zu-Ende-verschlüsselt mit deiner Phrase — ohne Phrase verlässt nichts davon dieses Gerät. Dein Export enthält sie vollständig.",
+      "open": {
+        "state": "Unklar, ob sie noch gilt",
+        "question": "Ob diese Einwilligung noch gilt, weiss die App nicht: Es gab einen Widerruf auf einem anderen Gerät, eine neue Phrase, einen Stand aus einer Datei, oder ihre Einträge fehlen auf diesem Gerät. Bis du es sagst, wird nichts davon angezeigt, übertragen oder freigegeben.",
+        "count": "{{category}}, betroffene Einträge auf diesem Gerät: {{count}}. «Nein» löscht sie endgültig.",
+        "none": "Auf diesem Gerät liegen dazu keine Einträge.",
+        "keep": "Ja, sie gilt",
+        "drop": "Nein, löschen",
+        "no": "Nein",
+        "missing_one": "Im Konto liegt dazu noch {{count}} Eintrag, der hier fehlt. «Nein» löscht ihn endgültig.",
+        "missing_other": "Im Konto liegen dazu noch {{count}} Einträge, die hier fehlen. «Nein» löscht sie endgültig."
+      }
     },
     "categories": {
       "lab": "Laborwerte",
@@ -1502,13 +1512,14 @@
     "share": {
       "title": "Freigabe an einen Trainer",
       "subtitle": "Je Kategorie, einzeln, jederzeit widerrufbar.",
-      "intro": "Eine Freigabe ist eine Abschrift vom heutigen Stand, verschlüsselt für genau diesen Trainer. Neue Einträge sieht er erst, wenn du auffrischst.",
+      "intro": "Eine Freigabe ist eine Abschrift vom heutigen Stand, verschlüsselt für genau diesen Trainer. Neue Einträge sieht er erst, wenn du auffrischst. Löschst du einen Eintrag, verschwindet er auch aus der Abschrift.",
       "checking": "Wird geprüft …",
       "locked": "Gib zuerst deine Phrase ein. Ohne sie kann die App nichts verschlüsseln, was ein anderer öffnen könnte.",
       "noCoach": "Kein Trainerkonto verknüpft. Eine Freigabe geht nur an einen Menschen, mit dem du verknüpft bist.",
       "noConsent": "Noch keine Kategorie eingewilligt. Freigeben kannst du nur, was es in deinem Bestand gibt.",
       "coachHasNoKey": "Dieser Trainer hat noch keinen Schlüssel angelegt. Er muss sich einmal mit seiner Phrase anmelden.",
       "unnamedCoach": "Trainerkonto ohne Namen",
+      "someCoach": "ein Trainerkonto",
       "give": "Freigeben",
       "refresh": "Auffrischen",
       "revoke": "Zurückziehen",
@@ -1522,8 +1533,15 @@
         "not_signed_in": "Nicht angemeldet.",
         "no_envelope": "Dein Schlüsselpaar liess sich nicht anlegen.",
         "no_coach_key": "Der Schlüssel dieses Trainers ist nicht erreichbar.",
-        "failed": "Hat nicht geklappt."
-      }
+        "failed": "Hat nicht geklappt.",
+        "changed": "Die Einwilligung für diese Kategorie hat sich geändert, vielleicht auf einem anderen Gerät. Es wurde nichts freigegeben."
+      },
+      "ended": "{{category}} an {{coach}}: Die App hat diese Freigabe zurückgezogen, weil unklar ist, ob die Einwilligung dahinter noch gilt.",
+      "endedEntry": "{{category}} an {{coach}}: Du hast einen Eintrag gelöscht. Die App konnte ihn nicht einzeln aus der Abschrift nehmen und hat darum die ganze Freigabe zurückgezogen.",
+      "endedAgain": "Du kannst neu freigeben.",
+      "endedSeen": "Verstanden",
+      "elsewhere": "Weitere Freigaben dieses Kontos",
+      "unknownPerson": "Person nicht auf diesem Gerät"
     },
     "shared": {
       "eyebrow": "Trainerbereich",
@@ -1536,6 +1554,34 @@
       "unreadable": "Diese Freigabe gehört zu einem früheren Schlüsselpaar und lässt sich nicht mehr öffnen. Der Athlet muss sie neu erteilen.",
       "takenAt": "Abschrift vom {{date}}",
       "reload": "Neu laden"
+    },
+    "entries": {
+      "title": "Deine Einträge",
+      "closed": "Ansehen, ausgeben und löschen kannst du sie immer.",
+      "open": "Einzelne Tage ansehen und löschen."
+    },
+    "lost": {
+      "title_one": "{{count}} Eintrag liegt auf diesem Gerät, im Konto aber nicht mehr.",
+      "title_other": "{{count}} Einträge liegen auf diesem Gerät, im Konto aber nicht mehr.",
+      "why": "Wahrscheinlich hast du das vor mehr als 90 Tagen auf einem anderen Gerät gelöscht; so lange merkt sich das Konto eine Löschung. Bis du antwortest, bleibt alles hier und geht weder ins Konto noch in eine Freigabe.",
+      "hint": "Angekreuztes löscht «Endgültig löschen» auf allen Geräten, das Übrige bleibt und kommt wieder ins Konto.",
+      "alike": "{{count}} Einträge sehen hier gleich aus und sind nur zusammen wählbar.",
+      "keep": "Behalten"
+    },
+    "missing": {
+      "title_one": "Auf diesem Gerät fehlt {{count}} Eintrag, der im Konto noch liegt.",
+      "title_other": "Auf diesem Gerät fehlen {{count}} Einträge, die im Konto noch liegen.",
+      "why": "Vielleicht hast du hier etwas gelöscht, bevor die App aktualisiert wurde: Die frühere Fassung hat das dem Konto nicht gemeldet. Bis du antwortest, bleibt alles im Konto, erscheint hier nicht und geht von diesem Gerät aus an niemanden. «Endgültig löschen» gilt auf allen Geräten. Im Zweifel: wiederherstellen und danach einzeln löschen.",
+      "unsure_one": "{{count}} Eintrag hat ein anderes Gerät erst nach dem letzten Abgleich hier hochgeladen. Er kann neu sein und ist darum nicht angekreuzt.",
+      "unsure_other": "{{count}} Einträge hat ein anderes Gerät erst nach dem letzten Abgleich hier hochgeladen. Sie können neu sein und sind darum nicht angekreuzt.",
+      "each": "Einzeln ansehen und auswählen",
+      "hint": "Angekreuztes löscht «Endgültig löschen» auf allen Geräten, das Übrige kommt zurück.",
+      "uploaded": "hochgeladen am {{date}}",
+      "alike": "{{count}} Einträge sehen hier gleich aus. Sie sind darum nicht angekreuzt und nur zusammen wählbar. «Inhalt zeigen» unterscheidet sie.",
+      "show": "Inhalt zeigen",
+      "unread": "Der Inhalt lässt sich gerade nicht lesen.",
+      "restore": "Wiederherstellen",
+      "drop": "Endgültig löschen"
     }
   },
   "peak": {
@@ -3005,7 +3051,8 @@
       "no_time": "ohne Zeitangaben, die Dauer lässt sich nicht bestimmen",
       "out_of_range": "Startzeit unplausibel (vor 2000 oder in der Zukunft)",
       "unsafe_xml": "enthält Deklarationen, die aus Sicherheitsgründen nicht gelesen werden"
-    }
+    },
+    "notTaken": "Nicht übernommen. Der Hinweis auf dieser Seite sagt, was damit geschehen ist."
   },
   "more": {
     "eyebrow": "Mehr",
@@ -4728,7 +4775,8 @@
       "offline_one": "Ohne Netz: eine Änderung wartet auf diesem Gerät",
       "offline_other": "Ohne Netz: {{count}} Änderungen warten auf diesem Gerät",
       "conflicts_one": "Ein Eintrag braucht deine Entscheidung",
-      "conflicts_other": "{{count}} Einträge brauchen deine Entscheidung"
+      "conflicts_other": "{{count}} Einträge brauchen deine Entscheidung",
+      "removal": "Dein Widerruf ist noch nicht ganz umgesetzt"
     },
     "unsent_one": "Am {{date}} hat der Bestand auf diesem Gerät gewechselt. Ein Eintrag war noch nicht übertragen. Er liegt nur hier: Speichere ihn als Datei, dann lässt er sich im früheren Bestand importieren.",
     "unsent_other": "Am {{date}} hat der Bestand auf diesem Gerät gewechselt. {{count}} Einträge waren noch nicht übertragen. Sie liegen nur hier: Speichere sie als Datei, dann lassen sie sich im früheren Bestand importieren.",
@@ -4736,7 +4784,44 @@
     "unsentDrop": "Verwerfen",
     "unsentAsk": "Wirklich verwerfen? Das lässt sich nicht zurücknehmen.",
     "unsentDropNow": "Endgültig verwerfen",
-    "unsentFailed": "Die Sicherung liess sich nicht lesen."
+    "unsentFailed": "Die Sicherung liess sich nicht lesen.",
+    "unsentUnknown_one": "Auf diesem Gerät lag eine Sicherung vom {{date}} mit einem Eintrag. Zu welchem Konto sie gehört, ist nicht bekannt. Sie wurde deshalb nicht übernommen und wird nicht abgeglichen. Gehört sie dir, speichere sie als Datei und importiere sie im Profil.",
+    "unsentUnknown_other": "Auf diesem Gerät lag eine Sicherung vom {{date}} mit {{count}} Einträgen. Zu welchem Konto sie gehört, ist nicht bekannt. Sie wurde deshalb nicht übernommen und wird nicht abgeglichen. Gehört sie dir, speichere sie als Datei und importiere sie im Profil.",
+    "foreign": {
+      "window": "In diesem Fenster ist noch das frühere Konto offen, angemeldet ist inzwischen ein anderes. Deshalb ist der Inhalt verdeckt. Eine begonnene Eingabe steht noch dahinter und ist wieder da, sobald sich das frühere Konto anmeldet. Mit «Neu laden» geht sie verloren.",
+      "hidden": "Gesundheitsangaben und Befinden aus diesem Bestand zeigt die App nur dem Konto, dem er gehört.",
+      "begin": "Eigenen Bestand beginnen",
+      "beginHint": "Der bisherige Bestand bleibt dabei als Sicherung für sein Konto auf diesem Gerät.",
+      "copies": "Zu deinen Sicherungen",
+      "reload": "Neu laden",
+      "kept": "Nicht in diesen Bestand gespeichert. Deine Eingabe liegt als Sicherung auf diesem Gerät. Du findest sie im Profil beim Abgleich.",
+      "lost": "Nicht gespeichert, auch nicht als Sicherung. Lass diese Seite offen und notiere dir den Wert.",
+      "blocked": "Nicht geändert: Dieser Bestand gehört zu einem anderen Konto.",
+      "failed": "Der bisherige Bestand liess sich nicht sichern. Es wurde nichts verändert. Schaffe Platz auf dem Gerät und versuche es noch einmal.",
+      "accountStays": "Auf diesem Gerät liegen auch Daten eines anderen Kontos. Sie bleiben unverändert hier.",
+      "wipeTakes": "Auf diesem Gerät liegen auch Daten eines anderen Kontos. Sie werden mitgelöscht, auch was noch nicht abgeglichen ist."
+    },
+    "gone": {
+      "shown": "«{{name}}» ist nicht mehr in deinem Bestand, zum Beispiel auf einem anderen Gerät gelöscht. Was du hier noch einträgst, kommt zu niemand anderem. Es bleibt als Sicherung auf diesem Gerät.",
+      "unnamed": "Diese Person",
+      "absent": "Die Eingabe für {{names}} gehört zu niemandem mehr in deinem Bestand.",
+      "unsure": "Für wen diese Eingabe war, ist nicht mehr zu erkennen. Prüfe, wer gewählt ist, tippe auf «Weiter» und trage sie dort neu ein.",
+      "blocked": "Nicht geändert: Diese Person ist nicht mehr in deinem Bestand.",
+      "next": "Weiter mit {{name}}",
+      "go": "Weiter",
+      "unit": "Die laufende Einheit hat begonnen, bevor die Daten deines Kontos auf diesem Gerät ankamen. Prüfe, wer gewählt ist, und tippe auf «Weiter»: Dann gehört sie dieser Person."
+    },
+    "unsentStore": "Am {{date}} hat auf diesem Gerät ein anderes Konto begonnen. Dein Bestand liegt seither als Sicherung hier, Einträge: {{count}}. Was schon abgeglichen war, kommt aus deinem Konto zurück. Für alles andere speichere die Sicherung als Datei und importiere sie im Profil.",
+    "unsentEntered": "Am {{date}} eingetragen, als dieses Gerät nichts in den Bestand speichern konnte, weil er zu einem anderen Konto gehörte. Einträge: {{count}}. Sie liegen nur hier: Speichere sie als Datei und importiere sie in deinem Bestand.",
+    "unsentGone": "Am {{date}} eingetragen für eine Person, die nicht mehr in deinem Bestand war. Einträge: {{count}}. Sie liegen nur hier: Speichere sie als Datei und importiere sie im Profil, wenn du sie behalten willst.",
+    "removalOpen": "In deinem Konto können noch gesundheitsnahe Angaben liegen. KYDON entfernt sie beim nächsten Abgleich und versucht es weiter, bis der Server es bestätigt.",
+    "consentOverruled": "Deine Zustimmung von diesem Gerät gilt nicht: In deinem Konto war inzwischen widerrufen. Die Angaben bleiben auf diesem Gerät. Willst du zustimmen, tu es hier noch einmal.",
+    "removalTeam": "In deinem eigenen Konto können noch gesundheitsnahe Angaben liegen. KYDON entfernt sie, sobald dieses Gerät wieder mit deinen eigenen Daten arbeitet statt mit denen deines Teams.",
+    "unsentDeleted_one": "{{name}} wurde auf einem anderen Gerät gelöscht und am {{date}} auch hier entfernt. Ein Eintrag stand nur auf diesem Gerät. Speichere ihn als Datei, wenn du ihn behalten willst.",
+    "unsentDeleted_other": "{{name}} wurde auf einem anderen Gerät gelöscht und am {{date}} auch hier entfernt. {{count}} Einträge standen nur auf diesem Gerät. Speichere sie als Datei, wenn du sie behalten willst.",
+    "unsentFor": "Für: {{names}}",
+    "unsentForMore_one": "Für: {{names}} und eine weitere Person",
+    "unsentForMore_other": "Für: {{names}} und {{count}} weitere Personen"
   },
   "sensitiveConsent": {
     "title": "Gesundheitsnahe Angaben abgleichen",
@@ -5194,7 +5279,10 @@
       "close": "Hinweis schließen",
       "note": "Automatisch gesichert: nach 3 Stunden ohne Eingabe beendet, Zeit bis zur letzten Eingabe.",
       "bodyPlanned": "Länger als 3 Stunden geplant: erst nach der geplanten Dauer plus 1 Stunde ohne Eingabe beendet und mit {{min}} min ins Trainingslog gesichert – die Zeit bis zur geplanten Dauer ist angenommen, bitte prüfen. Die Anstrengung fehlt – trag sie dort nach, dann zählt die Einheit in die Belastung.",
-      "notePlanned": "Automatisch gesichert: geplant {{min}} min, nach der geplanten Dauer plus 1 Stunde ohne Eingabe beendet; Zeit bis zur geplanten Dauer angenommen – bitte prüfen."
+      "notePlanned": "Automatisch gesichert: geplant {{min}} min, nach der geplanten Dauer plus 1 Stunde ohne Eingabe beendet; Zeit bis zur geplanten Dauer angenommen – bitte prüfen.",
+      "emptyTitle": "Einheit beendet: {{title}}",
+      "emptyBody": "Es gab noch nichts zu sichern: kein Satz und weniger als eine Minute.",
+      "deleted": "Die Person, mit der sie begonnen hat, wurde gelöscht."
     },
     "say": {
       "restOver": "Pause vorbei"
@@ -7279,6 +7367,7 @@
       "weak_password": "Das Passwort ist zu kurz.",
       "needs_confirmation": "Diese E-Mail ist noch nicht bestätigt. Der Link steht in deinem Postfach.",
       "too_many_attempts": "Zu viele Fehlversuche. Bitte einen Moment warten und es dann erneut versuchen.",
+      "storage_full": "Der Speicher dieser App ist voll, die Anmeldung lässt sich nicht ablegen. Deine Daten auf diesem Gerät sind noch da. Schliesse andere offene Fenster der App und versuche es noch einmal. Lösche nicht die Websitedaten: Damit wären auch deine Messwerte hier weg.",
       "offline": "Keine Verbindung. Für die Anmeldung braucht KYDON einmal Netz — danach misst du auch offline.",
       "not_configured": "Für dieses Gerät ist kein Projekt hinterlegt.",
       "unknown": "Das hat nicht geklappt. Versuch es später noch einmal."
@@ -7290,6 +7379,11 @@
       "save": "Passwort speichern",
       "expired": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere bei der Anmeldung über «Passwort vergessen?» einen neuen an.",
       "samePassword": "Das neue Passwort muss sich vom bisherigen unterscheiden."
+    },
+    "deleteUnclear": {
+      "body": "Ob dein Konto schon gelöscht ist, weiss die App nicht: Die Antwort des Servers kam nicht an. Versuche es noch einmal oder melde dich neu an. Geht beides nicht mehr, gibt es das Konto wahrscheinlich nicht mehr. Dann kannst du hier alles, was zu ihm gehört, von diesem Gerät entfernen.",
+      "wipe": "Daten dieses Kontos vom Gerät entfernen",
+      "warning": "Was nur auf diesem Gerät liegt, ist danach endgültig weg. Besteht das Konto doch noch, bleibt es bestehen, und du wirst hier abgemeldet."
     }
   },
   "nutrition": {
@@ -7430,6 +7524,10 @@
     "emptyBody": "Bau dir deinen eigenen Plan oder trainiere frei.",
     "why": "Dieser Block verfolgt: {{intents}}. Die Einheiten sind von Hand angelegt.",
     "overrideNote": "Du entscheidest. Jede Änderung am Plan bleibt mit Grund sichtbar."
+  },
+  "push": {
+    "offer": "Push ist auf diesem Gerät aus, seit du dich hier abgemeldet hast. Einschalten kannst du es auch später unter «Erinnerungen».",
+    "offerLater": "Nicht jetzt"
   },
   "formulaText": {
     "one_rm_kg": {

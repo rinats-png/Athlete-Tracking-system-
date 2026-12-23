@@ -4,6 +4,7 @@
     "tagline": "Præstationsdiagnostik",
     "fullName": "KYDON – Performance Diagnostics",
     "routeError": {
+      "part": "Denne del kunne ikke indlæses. Dine indtastninger bliver stående. Gem dem først, og genindlæs derefter.",
       "title": "Dette område kan ikke åbnes lige nu",
       "chunk": "En del af appen kunne ikke indlæses, typisk efter en ny version. Genindlæs løser det. Dine gemte data bevares.",
       "offline": "Dette område findes endnu ikke på enheden og kræver forbindelse én gang. Måling og alle områder, du allerede har åbnet, virker fortsat.",
@@ -137,6 +138,7 @@
     "percentOfBest": "% af bedste"
   },
   "storage": {
+    "overtaken": "En nyere KYDON-version kører allerede i et andet vindue. I dette vindue gemmes der ikke mere. Notér det, der stadig er åbent her, og genindlæs derefter.",
     "reimportRuns": "Afviste løb: importér den oprindelige fil igen under Analyse → Løb. De gamle poster bevares.",
     "blocked": "Enhedens lager er fuldt eller utilgængeligt (privat tilstand). Nye indtastninger er ikke sikkert gemt — eksportér dine data nu.",
     "migrated": "Dine data stammer fra en ældre version (version {{from}}) og er blevet overført. Intet er gået tabt.",
@@ -1875,7 +1877,7 @@
   },
   "syncAttention": {
     "signedOut": "Dit login er udløbet. Du kan stadig måle på denne enhed; synkronisering sker først efter et nyt login.",
-    "otherAccount": "Dataene på denne enhed hører til en anden konto og synkroniseres derfor ikke. Log ind med den konto, eller ryd enheden i profilen.",
+    "otherAccount": "Dataene på denne enhed hører til en anden konto. Du kan se dem, men ikke gemme noget i dem. De synkroniseres ikke.",
     "conflict": "En post er ændret forskelligt på to enheder. Begge versioner er bevaret — beslut i profilen.",
     "signIn": "Log ind igen",
     "open": "Til synkronisering",
@@ -1883,7 +1885,12 @@
     "newerVersion": "I kontoen ligger data fra en nyere KYDON-version. De forbliver urørte. Opdater appen for at se dem her.",
     "plans": "To træningsplaner kører samtidig. Begge er bevaret — vælg, hvilken der fortsætter.",
     "openPlans": "Til planerne",
-    "unsent": "Da data skiftede, var nogle poster ikke synkroniseret. De er gemt på denne enhed."
+    "unsent": "På denne enhed ligger en gemt kopi med poster, der ikke synkroniseres.",
+    "updateRequired": "Denne version af KYDON er for gammel til at synkronisere. Dine poster bliver på denne enhed og kommer på kontoen efter opdateringen. Gem først det, du er ved at indtaste.",
+    "update": "Opdater nu",
+    "updating": "Opdaterer …",
+    "storageFull": "Der er for lidt hukommelse på denne enhed til at synkronisere. Intet går tabt her, men nye poster når ikke frem til kontoen. Sikkerhedskopiér dine data i profilen, og frigør plads.",
+    "unsentDeleted": "En atlet blev slettet på en anden enhed. Data, der kun fandtes her, er gemt på denne enhed."
   },
   "quickStart": {
     "title": "Kom i gang nu — uden plan",

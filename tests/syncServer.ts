@@ -1,4 +1,4 @@
-import { expect, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test'
+import { expect, test, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredWorkout } from '../src/lib/store/localStore'
 import { canonicalJson } from '../src/domain/fingerprint'
@@ -27,10 +27,28 @@ export type Row = Record<string, unknown>
 const reorder = (v: unknown): unknown =>
   Array.isArray(v) ? v.map(reorder) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().reverse().map((k) => [k, reorder((v as Row)[k])])) : v
 
+/**
+ * `timestamptz` rechnet in Mikrosekunden und kommt als «…:00.123456+00:00»
+ * heraus, ohne Nullen am Ende. Wer einen solchen Zeitpunkt durch ein `Date`
+ * schickt, kürzt ihn und trifft die Zeile nicht mehr.
+ */
+const micros = (at: string): number => Date.parse(at) * 1000 + Number((/\.(\d+)/.exec(at)?.[1] ?? '').padEnd(6, '0').slice(3, 6))
+const timestamptz = (us: number): string => {
+  const fraction = String(us % 1_000_000).padStart(6, '0').replace(/0+$/, '')
+  return `${new Date(Math.floor(us / 1000)).toISOString().slice(0, 19)}${fraction && `.${fraction}`}+00:00`
+}
+const isTime = (key: string, value: unknown): value is string => /(_at|_withdrawal)$/.test(key) && typeof value === 'string' && !Number.isNaN(Date.parse(value))
+const asStored = (row: Row): Row => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, isTime(key, value) ? timestamptz(micros(value)) : value]))
+
 export class FakeServer {
   documents: Row[] = []
   series: Row[] = []
   consent: Row[] = []
+  aiConsent: Row[] = []
+  /** Die verschlüsselte Gesundheitsschicht: nur das eigene Konto, auch kein Trainer. */
+  health: Row[] = []
+  /** Freigaben an Trainer: schreiben darf der Athlet, lesen auch der Trainer. Dessen Verknüpfung prüft die Nachbildung nicht. */
+  shares: Row[] = []
   private clock = 0
   revision = 0
   purgedThrough = 0
@@ -42,15 +60,25 @@ export class FakeServer {
   poolOwner = USER
   /** Dasselbe je Konto, wenn mehrere Konten mitspielen. */
   pools: Record<string, string> = {}
+  /** Als wäre 20261222150000_health_person_tombstone.sql eingespielt: der Grabstein vermerkt die Gesundheitszeilen der Person als gelöscht, mit seinem Zeitpunkt. */
+  clearsHealth = false
   /** Höchstens so viele Zeilen je Antwort, wie beim echten Dienst. */
   maxRows = 1000
+  /** Längere Adressen lehnt der Dienst ab — gemessen am lokalen Stack: 200 Kennungen gehen, 250 nicht. */
+  maxUrl = 8192
+  /** Die längste Adresse, die jemand angefragt hat. */
+  longestUrl = 0
   /** Antworten auf Bestellung: die nächste passende Anfrage bekommt diesen Fehler; 'lost' = geschrieben, Antwort verloren. */
   faults: { match: (method: string, url: string) => boolean; status: number | 'lost' }[] = []
   private gate: { match: (method: string, url: string) => boolean; reached: () => void; open: Promise<void> } | null = null
 
+  /** Die Uhr des Dienstes. Bleibt richtig, auch wenn ein Prüffall die des Geräts verstellt. */
+  time: () => number = Date.now
+
   now(): string {
-    this.clock = Math.max(Date.now(), this.clock + 1)
-    return new Date(this.clock).toISOString()
+    // Bruchteile, die kein `Date` kennt. Zwei Schreibvorgänge fallen oft in dieselbe Millisekunde.
+    this.clock = Math.max(this.time() * 1000 + 457, this.clock + 1)
+    return timestamptz(this.clock)
   }
 
   /** Die nächste passende Anfrage anhalten. `reached` meldet ihr Eintreffen, `release` lässt sie durch. */
@@ -120,7 +148,7 @@ export class FakeServer {
     await context.route('**/*.supabase.co/**', (route) => this.handle(route, user))
   }
 
-  private async handle(route: Route, user: string) {
+  protected async handle(route: Route, user: string) {
     const req = route.request()
     const url = new URL(req.url())
     const method = req.method()
@@ -132,6 +160,8 @@ export class FakeServer {
       await gate.open
     }
     const path = url.pathname
+    this.longestUrl = Math.max(this.longestUrl, req.url().length)
+    if (req.url().length > this.maxUrl) return route.fulfill({ status: 414, contentType: 'text/html', body: '<html><head><title>414 Request-URI Too Large</title></head></html>' })
     const at = this.faults.findIndex((f) => f.match(method, req.url()))
     const fault = at >= 0 ? this.faults.splice(at, 1)[0].status : null
     if (typeof fault === 'number') return json(fault, { message: 'Fehler im Prüflauf' })
@@ -147,18 +177,26 @@ export class FakeServer {
       const answers = this.pushSeries(body)
       return fault === 'lost' ? route.abort('connectionreset') : json(200, answers)
     }
-    const table: Row[] | null = path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : null
+    const table: Row[] | null = path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : path.endsWith('/rest/v1/ai_consents') ? this.aiConsent : path.endsWith('/rest/v1/health_entries') ? this.health : path.endsWith('/rest/v1/health_shares') ? this.shares : null
     if (!table) return path.includes('/rest/v1/') ? json(200, []) : route.abort()
 
     const filters = [...url.searchParams].filter(([k]) => !['select', 'order', 'limit', 'offset', 'on_conflict', 'columns'].includes(k))
     // Zeilenschutz: Fremdes fehlt still, wie beim echten Dienst.
+    const own = table === this.health || table === this.shares
     const matches = (row: Row) =>
-      (row.owner_id === undefined || this.mayUse(user, row.owner_id)) &&
+      (own ? row.owner_id === user || (table === this.shares && method === 'GET' && row.coach_id === user) : row.owner_id === undefined || this.mayUse(user, row.owner_id)) &&
       filters.every(([key, value]) => {
         const [op, ...rest] = value.split('.')
         const arg = rest.join('.')
+        const there = row[key]
+        if (isTime(key, there) && ['eq', 'neq', 'gt'].includes(op)) {
+          const apart = micros(there) - micros(arg)
+          return op === 'eq' ? apart === 0 : op === 'neq' ? apart !== 0 : apart > 0
+        }
         if (op === 'eq') return String(row[key]) === arg
-        if (op === 'gt') return typeof row[key] === 'number' ? row[key] > Number(arg) : String(row[key]) > arg
+        // Text vergleicht die Datenbank nach derselben Regel, nach der sie ihn unten ordnet.
+        if (op === 'gt') return typeof row[key] === 'number' ? row[key] > Number(arg) : String(row[key]).localeCompare(arg) > 0
+        if (op === 'neq') return String(row[key]) !== arg
         if (op === 'is') return row[key] == null
         if (op === 'in') return arg.slice(1, -1).split(',').map((v) => v.replace(/^"|"$/g, '')).includes(String(row[key]))
         throw new Error(`Filter ${op} nicht nachgebildet`)
@@ -166,7 +204,7 @@ export class FakeServer {
     const single = (req.headers()['accept'] ?? '').includes('pgrst.object')
     const answer = (rows: Row[]) => {
       if (fault === 'lost') return route.abort('connectionreset')
-      rows = rows.map(reorder) as Row[]
+      rows = rows.map((row) => reorder(asStored(row))) as Row[]
       if (!single) return json(200, rows)
       return rows.length === 1 ? json(200, rows[0]) : json(406, { code: 'PGRST116', details: 'The result contains 0 rows', message: 'no rows' })
     }
@@ -177,7 +215,8 @@ export class FakeServer {
       if (order.length) {
         rows = [...rows].sort((a, b) => {
           for (const [key, dir] of order) {
-            const c = typeof a[key] === 'number' ? a[key] - Number(b[key]) : String(a[key]).localeCompare(String(b[key]))
+            const [x, y] = [a[key], b[key]]
+            const c = typeof x === 'number' ? x - Number(y) : isTime(key, x) && isTime(key, y) ? micros(x) - micros(y) : String(a[key]).localeCompare(String(b[key]))
             if (c) return dir === 'desc' ? -c : c
           }
           return 0
@@ -188,6 +227,11 @@ export class FakeServer {
       return answer(rows.slice(offset, offset + limit))
     }
 
+    if (method === 'DELETE') {
+      const rows = table.filter(matches)
+      for (const row of rows) table.splice(table.indexOf(row), 1)
+      return answer(rows)
+    }
     const body = req.postDataJSON() as Row | Row[]
     if (method === 'PATCH') {
       const rows = table.filter(matches)
@@ -195,9 +239,10 @@ export class FakeServer {
         // Wie der Auslöser athlete_document_tombstone: ein Grabstein leert Dokument und Zeitreihen.
         const buried = table === this.documents && (body as Row).deleted_at && row.deleted_at !== (body as Row).deleted_at
         this.stamp(Object.assign(row, body))
-        this.writes.push(`document/${row.athlete_id}${buried ? ' gelöscht' : ''}`)
+        if (table === this.documents) this.writes.push(`document/${row.athlete_id}${buried ? ' gelöscht' : ''}`)
         if (!buried) continue
         row.document = {}
+        if (this.clearsHealth) for (const r of this.health) if (r.owner_id === row.owner_id && r.athlete_id === row.athlete_id && !r.deleted_at) this.stamp(Object.assign(r, { deleted_at: row.deleted_at }))
         for (const r of this.series.filter((r) => r.athlete_id === row.athlete_id)) this.stamp(Object.assign(r, { deleted_at: r.deleted_at ?? row.deleted_at, payload: {} }))
       }
       return answer(rows)
@@ -206,12 +251,14 @@ export class FakeServer {
       const conflict = url.searchParams.get('on_conflict')?.split(',') ?? (table === this.documents ? ['owner_id', 'athlete_id'] : [])
       const written: Row[] = []
       for (const incoming of Array.isArray(body) ? body : [body]) {
-        if (incoming.owner_id !== undefined && !this.mayUse(user, incoming.owner_id)) return json(403, { code: '42501', message: 'new row violates row-level security policy' })
+        if (own ? incoming.owner_id !== user : incoming.owner_id !== undefined && !this.mayUse(user, incoming.owner_id)) return json(403, { code: '42501', message: 'new row violates row-level security policy' })
         const found = table.find((r) => conflict.every((k) => r[k] === incoming[k]))
         if (found && !url.searchParams.get('on_conflict')) return json(409, { code: '23505', message: 'duplicate key' })
+        // `on conflict do nothing`: die vorhandene Zeile bleibt, und in der Antwort fehlt sie.
+        if (found && (req.headers()['prefer'] ?? '').includes('ignore-duplicates')) continue
         const row = found ?? { deleted_at: null }
         this.stamp(Object.assign(row, JSON.parse(JSON.stringify(incoming))))
-        this.writes.push(`document/${row.athlete_id}`)
+        if (table === this.documents) this.writes.push(`document/${row.athlete_id}`)
         if (!found) table.push(row)
         written.push(row)
       }
@@ -253,8 +300,23 @@ export function filledStore(): StoredData {
 
 // --- Geräte -------------------------------------------------------------------
 
+/**
+ * Geräte des vorigen Falls. Playwright schliesst nur Fenster, die es selbst
+ * geöffnet hat; bliebe jedes Gerät offen, hielte der Browser nach hundert Fällen
+ * den ganzen Speicher.
+ */
+let used: { test: string; contexts: BrowserContext[] } = { test: '', contexts: [] }
+
 export async function device(browser: Browser, server: FakeServer, store: StoredData, extra: Record<string, string> = {}, user = USER): Promise<{ context: BrowserContext; page: Page }> {
+  const { testId, repeatEachIndex, retry } = test.info()
+  const now = [testId, repeatEachIndex, retry].join()
+  if (used.test !== now) {
+    const before = used.contexts
+    used = { test: now, contexts: [] }
+    await Promise.all(before.map((c) => c.close().catch(() => undefined)))
+  }
   const context = await browser.newContext()
+  used.contexts.push(context)
   await context.route('**/fonts.g**', (route) => route.abort())
   await server.attach(context, user)
   await context.addInitScript(({ store, session, extra }) => {
@@ -285,7 +347,8 @@ export const syncState = (page: Page): Promise<{ lastSyncedAt: string | null; co
 export async function syncRun(page: Page, path = '/') {
   const before = page.url() === 'about:blank' ? null : (await syncState(page)).lastSyncedAt
   await page.goto(path, { waitUntil: 'domcontentloaded' })
-  await expect.poll(async () => (await syncState(page)).lastSyncedAt, { timeout: 20_000 }).not.toBe(before)
+  // Ein Bestandswechsel leert den Zeitpunkt zwischendurch: das ist noch kein fertiger Lauf.
+  await expect.poll(async () => { const at = (await syncState(page)).lastSyncedAt; return at != null && at !== before }, { timeout: 20_000 }).toBe(true)
 }
 
 export const doc = (server: FakeServer, id = 'athlete-1') => server.documents.find((d) => d.athlete_id === id)!.document as StoredAthlete

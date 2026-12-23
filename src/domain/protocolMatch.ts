@@ -1,7 +1,7 @@
 import { unverifiable } from '@/domain/storedRules'
 import { brickPace, impossibleEntry } from '@/domain/entryHints'
 import { entryConflict } from '@/domain/variantCheck'
-import { sameDevice } from '@/domain/reactionTime'
+import { sameDevice } from '@/domain/sameDevice'
 import { PRESET_METHODS, PROTOCOL_VERSION } from '@/data/protocolV1'
 import { getTest } from '@/data/testCatalog'
 import { VARIANT_NOT_SEPARATING } from '@/data/testVariants'

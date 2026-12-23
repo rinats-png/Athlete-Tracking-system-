@@ -516,7 +516,11 @@ test.describe('Der Bestand wechselt (Team verlassen)', () => {
     expect(server.writes.slice(before).filter((w) => w.includes('w3')), 'nichts hochgeladen').toEqual([])
 
     // Der Inhaber spielt die Datei ein: nur das Fehlende kommt dazu.
-    const owner = await device(browser, new FakeServer(), filledStore())
+    // Sein Server nennt ihn auch als Eigner. Sonst nimmt ihm der erste Abgleich den Bestand,
+    // und es entscheidet die Ladezeit, ob die Vorschau vorher noch zu bedienen ist.
+    const ownServer = new FakeServer()
+    ownServer.poolOwner = '00000000-0000-4000-8000-000000000002'
+    const owner = await device(browser, ownServer, filledStore(), {}, '00000000-0000-4000-8000-000000000002')
     await owner.page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await owner.page.locator('input[type=file][aria-label]').first().setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(text) })
     await expect(owner.page.getByTestId('restore-new')).toHaveAttribute('data-count', '2')
