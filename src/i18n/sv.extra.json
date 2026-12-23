@@ -266,7 +266,11 @@
     "change": "Ändra",
     "emptyTitle": "Planera din första testdag",
     "noParticipants": "Ingen är vald som deltagare på den här testdagen.",
-    "draftLoss": "Kasta värdet som inte har sparats? {{values}}"
+    "draftLoss": "Kasta värdet som inte har sparats? {{values}}",
+    "unsavedState": "Inte sparat",
+    "notSaved": "Inte sparat: enhetens lagring är full. Inmatningen står kvar, spara igen.",
+    "valueExists": "Det finns nu ett värde: {{value}}",
+    "saveAgain": "Spara som ett extra värde"
   },
   "consent": {
     "title": "Samtycke",
@@ -564,7 +568,9 @@
     "openFields_other": "Obligatoriska fält kvar: {{count}}",
     "otherRounds": "Annat eller saknat antal ronder eller andra förutsättningar, inte medräknat",
     "forRounds_one": "för {{count}} rond",
-    "forRounds_other": "för {{count}} ronder"
+    "forRounds_other": "för {{count}} ronder",
+    "againDay_one": "{{count}} person har redan ett värde den här dagen. Spara som ett extra värde",
+    "againDay_other": "{{count}} personer har redan ett värde den här dagen. Spara som extra värden"
   },
   "coachDash": {
     "title": "Tränarområde",
@@ -3274,7 +3280,8 @@
     "saveNext": "Spara, nästa atlet",
     "backToList": "Tillbaka till listan",
     "rule": "Det bästa giltiga försöket räknas. Ogiltiga försök sparas men poängsätts inte.",
-    "offline": "Fungerar utan nät. Sparas först på den här enheten och synkas så snart nätet är tillbaka."
+    "offline": "Fungerar utan nät. Sparas först på den här enheten och synkas så snart nätet är tillbaka.",
+    "discard": "Kasta de inmatade försöken?"
   },
   "ask": {
     "eyebrow": "Frågor",

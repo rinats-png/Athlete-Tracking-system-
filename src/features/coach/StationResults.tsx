@@ -13,6 +13,7 @@ import { useAthleteNames } from './useAthleteNames'
 import { RosterFilter, ShowMore } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
 import { confirmDraftLoss } from './draftGuard'
+import { hasUnsaved, savedOnly } from './savedOnly'
 
 const ACTION = 'min-h-11 min-w-11 rounded-pill px-1 text-left text-[14px] leading-tight font-semibold text-accent-text hover:underline underline-offset-4 disabled:opacity-40'
 const CHIP = {
@@ -54,7 +55,7 @@ export function StationResults({
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { switchAthlete, saveTestDay } = useAppData()
+  const { switchAthlete, saveTestDay, unsavedResults } = useAppData()
   const nameOf = useAthleteNames()
   const id = useId()
   const filter = useRosterFilter(athletes, nameOf)
@@ -77,7 +78,9 @@ export function StationResults({
           {filter.filtered.slice(0, limit).map((athlete) => {
             const results = athlete.results.filter((r) => r.testSlug === testSlug && r.performedAt.slice(0, 10) === day)
             const absent = !!testDay?.absentIds.includes(athlete.id)
-            const state = absent ? 'absent' : testDay ? stationState(testDay, athlete, testSlug) : results.length ? 'measured' : 'open'
+            const unsaved = hasUnsaved(athlete, testSlug, day, unsavedResults)
+            const kept = savedOnly([athlete], unsavedResults)[0]
+            const state = absent ? 'absent' : testDay ? stationState(testDay, kept, testSlug) : results.length && !unsaved ? 'measured' : 'open'
             const nameId = `${id}-${athlete.id}`
             return (
               // Rundung innen: am Listeneintrag bögen sich die Trennlinien mit.
@@ -91,8 +94,8 @@ export function StationResults({
                   </span>
                   <span className="col-span-2 flex flex-wrap items-center justify-between gap-x-3 @[40rem]:contents">
                     <span>
-                      <span className={cn('inline-block rounded-pill px-3 py-1 text-[12px] font-semibold', CHIP[state === 'measured' ? 'saved' : state])}>
-                        {t(state === 'measured' ? 'testDay.savedState' : state === 'skipped' ? 'testDay.skippedState' : state === 'absent' ? 'testDay.absent' : 'testDay.openState')}
+                      <span className={cn('inline-block rounded-pill px-3 py-1 text-[12px] font-semibold', CHIP[unsaved ? 'absent' : state === 'measured' ? 'saved' : state])}>
+                        {t(unsaved ? 'testDay.unsavedState' : state === 'measured' ? 'testDay.savedState' : state === 'skipped' ? 'testDay.skippedState' : state === 'absent' ? 'testDay.absent' : 'testDay.openState')}
                       </span>
                     </span>
                     <span className="ml-auto flex flex-wrap items-center justify-end gap-x-3 @[40rem]:ml-0 @[40rem]:justify-start">
@@ -114,7 +117,7 @@ export function StationResults({
                       {testDay && (state === 'open' || state === 'skipped') && (
                         <button type="button" className={cn(ACTION, 'font-medium text-ink-secondary')} aria-describedby={nameId} onClick={() => {
                           if (state !== 'skipped') {
-                            if (!confirmDraftLoss(t, locale, day, [testSlug], athlete.id)) return
+                            if (!confirmDraftLoss(t, locale, day, [testSlug], athlete.id, testDay.id)) return
                             onDiscard?.(athlete.id)
                           }
                           saveTestDay(withSkipped(testDay, athlete.id, testSlug, state !== 'skipped'))

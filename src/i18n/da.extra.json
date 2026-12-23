@@ -266,7 +266,11 @@
     "change": "Ændr",
     "emptyTitle": "Planlæg din første testdag",
     "noParticipants": "Ingen er valgt som deltager på denne testdag.",
-    "draftLoss": "Kassér den værdi, der ikke er gemt? {{values}}"
+    "draftLoss": "Kassér den værdi, der ikke er gemt? {{values}}",
+    "unsavedState": "Ikke gemt",
+    "notSaved": "Ikke gemt: enhedens lager er fuldt. Indtastningen bliver stående, gem igen.",
+    "valueExists": "Der findes nu en værdi: {{value}}",
+    "saveAgain": "Gem som ekstra værdi"
   },
   "consent": {
     "title": "Samtykke",
@@ -564,7 +568,9 @@
     "openFields_other": "Obligatoriske felter, der mangler: {{count}}",
     "otherRounds": "Andet eller manglende antal runder eller andre betingelser, ikke medregnet",
     "forRounds_one": "for {{count}} runde",
-    "forRounds_other": "for {{count}} runder"
+    "forRounds_other": "for {{count}} runder",
+    "againDay_one": "{{count}} person har allerede en værdi denne dag. Gem som ekstra værdi",
+    "againDay_other": "{{count}} personer har allerede en værdi denne dag. Gem som ekstra værdier"
   },
   "coachDash": {
     "title": "Trænerområde",
@@ -3274,7 +3280,8 @@
     "saveNext": "Gem, næste atlet",
     "backToList": "Tilbage til listen",
     "rule": "Det bedste gyldige forsøg tæller. Ugyldige forsøg bliver gemt, men ikke vurderet.",
-    "offline": "Virker uden net. Der gemmes først på denne enhed og synkroniseres, så snart nettet er tilbage."
+    "offline": "Virker uden net. Der gemmes først på denne enhed og synkroniseres, så snart nettet er tilbage.",
+    "discard": "Kassér de indtastede forsøg?"
   },
   "ask": {
     "eyebrow": "Spørgsmål",

@@ -266,7 +266,11 @@
     "change": "Cambiar",
     "emptyTitle": "Planifica tu primer día de test",
     "noParticipants": "Nadie está marcado como participante en este día de pruebas.",
-    "draftLoss": "¿Descartar el valor sin guardar? {{values}}"
+    "draftLoss": "¿Descartar el valor sin guardar? {{values}}",
+    "unsavedState": "Sin guardar",
+    "notSaved": "Sin guardar: el almacenamiento del dispositivo está lleno. La entrada se mantiene; guarda de nuevo.",
+    "valueExists": "Entretanto ya hay un valor: {{value}}",
+    "saveAgain": "Guardar como valor adicional"
   },
   "consent": {
     "title": "Consentimiento",
@@ -564,7 +568,9 @@
     "openFields_other": "Campos obligatorios pendientes: {{count}}",
     "otherRounds": "Número de rondas distinto o no indicado, u otras condiciones, no incluido",
     "forRounds_one": "para {{count}} ronda",
-    "forRounds_other": "para {{count}} rondas"
+    "forRounds_other": "para {{count}} rondas",
+    "againDay_one": "{{count}} persona ya tiene un valor en este día. Guardar como valor adicional",
+    "againDay_other": "{{count}} personas ya tienen un valor en este día. Guardar como valores adicionales"
   },
   "coachDash": {
     "title": "Área de entrenador",
@@ -3274,7 +3280,8 @@
     "saveNext": "Guardar, siguiente atleta",
     "backToList": "Volver a la lista",
     "rule": "Cuenta el mejor intento válido. Los intentos no válidos quedan guardados pero no se puntúan.",
-    "offline": "Funciona sin conexión. Se guarda primero en este dispositivo y se sincroniza en cuanto vuelve la red."
+    "offline": "Funciona sin conexión. Se guarda primero en este dispositivo y se sincroniza en cuanto vuelve la red.",
+    "discard": "¿Descartar los intentos introducidos?"
   },
   "ask": {
     "eyebrow": "Preguntas",

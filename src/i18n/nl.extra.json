@@ -266,7 +266,11 @@
     "change": "Wijzigen",
     "emptyTitle": "Plan je eerste testdag",
     "noParticipants": "Niemand is als deelnemer gekozen voor deze testdag.",
-    "draftLoss": "Niet-opgeslagen waarde verwerpen? {{values}}"
+    "draftLoss": "Niet-opgeslagen waarde verwerpen? {{values}}",
+    "unsavedState": "Niet opgeslagen",
+    "notSaved": "Niet opgeslagen: de opslag van het apparaat is vol. De invoer blijft staan, sla opnieuw op.",
+    "valueExists": "Er is intussen al een waarde: {{value}}",
+    "saveAgain": "Als extra waarde opslaan"
   },
   "consent": {
     "title": "Toestemming",
@@ -564,7 +568,9 @@
     "openFields_other": "Verplichte velden nog open: {{count}}",
     "otherRounds": "Ander of ontbrekend aantal rondes of andere voorwaarden, niet meegerekend",
     "forRounds_one": "voor {{count}} ronde",
-    "forRounds_other": "voor {{count}} rondes"
+    "forRounds_other": "voor {{count}} rondes",
+    "againDay_one": "{{count}} persoon heeft op deze dag al een waarde. Als extra waarde opslaan",
+    "againDay_other": "{{count}} personen hebben op deze dag al een waarde. Als extra waarden opslaan"
   },
   "coachDash": {
     "title": "Trainersgedeelte",
@@ -3274,7 +3280,8 @@
     "saveNext": "Opslaan, volgende atleet",
     "backToList": "Terug naar lijst",
     "rule": "De beste geldige poging telt. Ongeldige pogingen blijven bewaard maar worden niet gescoord.",
-    "offline": "Werkt zonder netwerk. Er wordt eerst op dit apparaat opgeslagen en gesynchroniseerd zodra er weer netwerk is."
+    "offline": "Werkt zonder netwerk. Er wordt eerst op dit apparaat opgeslagen en gesynchroniseerd zodra er weer netwerk is.",
+    "discard": "Ingevoerde pogingen verwerpen?"
   },
   "ask": {
     "eyebrow": "Vragen",

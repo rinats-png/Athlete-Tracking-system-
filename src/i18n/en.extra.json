@@ -266,7 +266,11 @@
     "change": "Change",
     "emptyTitle": "Plan your first test day",
     "noParticipants": "Nobody is selected as taking part in this test day.",
-    "draftLoss": "Discard the unsaved value? {{values}}"
+    "draftLoss": "Discard the unsaved value? {{values}}",
+    "unsavedState": "Not saved",
+    "notSaved": "Not saved: the device storage is full. Your entry stays here, please save again.",
+    "valueExists": "A value now exists: {{value}}",
+    "saveAgain": "Save as an additional value"
   },
   "consent": {
     "title": "Consent",
@@ -564,7 +568,9 @@
     "openFields_other": "Required fields still open: {{count}}",
     "otherRounds": "Other or missing number of rounds or other settings, not included",
     "forRounds_one": "for {{count}} round",
-    "forRounds_other": "for {{count}} rounds"
+    "forRounds_other": "for {{count}} rounds",
+    "againDay_one": "{{count}} person already has a value on this day. Save as an additional value",
+    "againDay_other": "{{count}} people already have a value on this day. Save as additional values"
   },
   "coachDash": {
     "title": "Coach area",
@@ -3274,7 +3280,8 @@
     "saveNext": "Save, next athlete",
     "backToList": "Back to list",
     "rule": "The best valid attempt counts. Invalid attempts stay saved but are not scored.",
-    "offline": "Works offline. Results are saved on this device first and synced once the network is back."
+    "offline": "Works offline. Results are saved on this device first and synced once the network is back.",
+    "discard": "Discard the attempts you entered?"
   },
   "ask": {
     "eyebrow": "Questions",

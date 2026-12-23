@@ -266,7 +266,11 @@
     "change": "Modifier",
     "emptyTitle": "Planifiez votre première journée de tests",
     "noParticipants": "Personne n’est sélectionné comme participant pour cette journée de tests.",
-    "draftLoss": "Abandonner la valeur non enregistrée ? {{values}}"
+    "draftLoss": "Abandonner la valeur non enregistrée ? {{values}}",
+    "unsavedState": "Non enregistré",
+    "notSaved": "Non enregistré : la mémoire de l’appareil est pleine. La saisie reste en place, veuillez enregistrer à nouveau.",
+    "valueExists": "Une valeur existe désormais : {{value}}",
+    "saveAgain": "Enregistrer comme valeur supplémentaire"
   },
   "consent": {
     "title": "Consentement",
@@ -564,7 +568,9 @@
     "openFields_other": "Champs obligatoires restants : {{count}}",
     "otherRounds": "Nombre de rounds différent ou manquant, ou autres conditions, non pris en compte",
     "forRounds_one": "pour {{count}} round",
-    "forRounds_other": "pour {{count}} rounds"
+    "forRounds_other": "pour {{count}} rounds",
+    "againDay_one": "{{count}} personne a déjà une valeur à cette date. Enregistrer comme valeur supplémentaire",
+    "againDay_other": "{{count}} personnes ont déjà une valeur à cette date. Enregistrer comme valeurs supplémentaires"
   },
   "coachDash": {
     "title": "Espace entraîneur",
@@ -3274,7 +3280,8 @@
     "saveNext": "Enregistrer, athlète suivant",
     "backToList": "Retour à la liste",
     "rule": "Le meilleur essai valide compte. Les essais invalides restent enregistrés mais ne sont pas notés.",
-    "offline": "Fonctionne hors ligne. Tout est d’abord enregistré sur cet appareil, puis synchronisé dès que le réseau revient."
+    "offline": "Fonctionne hors ligne. Tout est d’abord enregistré sur cet appareil, puis synchronisé dès que le réseau revient.",
+    "discard": "Abandonner les essais saisis ?"
   },
   "ask": {
     "eyebrow": "Questions",
