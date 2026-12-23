@@ -31,7 +31,7 @@ const ohneIndexedDb: Plugin = {
   load: (id) =>
     id !== ABLAGE
       ? null
-      : `export const writeSnapshot = async (k, d) => { if (window.__voll) return false; window.__ablage.set(k, structuredClone(d)); return true }
+      : `export const writeSnapshot = async (k, d) => { if (window.__seite?.zu) return new Promise(() => {}); if (window.__voll) return false; window.__ablage.set(k, structuredClone(d)); return true }
          export const readSnapshot = async (k) => window.__ablage.get(k) ?? null
          export const dropSnapshot = async (k) => { window.__ablage.delete(k) }
          export const dropBackup = async () => true
@@ -76,6 +76,8 @@ function kern(): Promise<Fabrik> {
 export class Speicher implements Storage {
   private readonly m = new Map<string, string>()
   max = Infinity
+  /** Nur dieser Schlüssel passt nicht mehr hinein. */
+  gesperrt: string | null = null
   get length() {
     return this.m.size
   }
@@ -85,7 +87,7 @@ export class Speicher implements Storage {
   setItem(k: string, v: string) {
     let n = k.length + String(v).length
     for (const [key, value] of this.m) if (key !== k) n += key.length + value.length
-    if (n > this.max) throw Object.assign(new Error('voll'), { name: 'QuotaExceededError' })
+    if (n > this.max || k === this.gesperrt) throw Object.assign(new Error('voll'), { name: 'QuotaExceededError' })
     this.m.set(k, String(v))
   }
   removeItem(k: string) {
@@ -101,6 +103,31 @@ export class Speicher implements Storage {
   get used() {
     return [...this.m].reduce((n, [k, v]) => n + k.length + v.length, 0)
   }
+}
+
+/**
+ * Eine geöffnete Seite. `schritte`: nach so vielen Schreibvorgängen im
+ * Gerätespeicher wird sie geschlossen. Danach schreibt und fragt sie nichts mehr,
+ * auch wenn ihr Lauf im Prüfprozess noch weiterginge.
+ */
+export interface Seite { zu: boolean; schritte: number; beiZu: (() => void) | null }
+
+/** Der Gerätespeicher, wie ihn EINE Seite sieht. */
+function sicht(speicher: Speicher, seite: Seite): Storage {
+  const schreiben = (was: 'setItem' | 'removeItem') => (k: string, v: string) => {
+    if (seite.zu) return
+    speicher[was](k, v)
+    if (--seite.schritte > 0) return
+    seite.zu = true
+    seite.beiZu?.()
+  }
+  return new Proxy(speicher, {
+    get(target, key) {
+      if (key === 'setItem' || key === 'removeItem') return schreiben(key)
+      const value = Reflect.get(target, key, target) as unknown
+      return typeof value === 'function' ? (value as () => unknown).bind(target) : value
+    },
+  })
 }
 
 /** Was mit der n-ten Anfrage eines Geräts geschieht. `stop*`: die Seite wird geschlossen, davor oder danach. */
@@ -149,29 +176,33 @@ export class Geraet {
     readonly ablage: Map<string, unknown>,
     readonly fenster: EventTarget & { __ablage: Map<string, unknown>; __voll?: boolean; __schluessel?: HealthKeys },
     readonly k: Kern,
+    readonly seite: Seite,
+    private readonly eigen: Storage,
   ) {}
 
   static async neu(server: KernServer, store: StoredData | null = null, user = USER, von?: Geraet): Promise<Geraet> {
     const speicher = von?.speicher ?? new Speicher()
     const ablage = von?.ablage ?? new Map<string, unknown>()
-    const fenster = Object.assign(new EventTarget(), { __ablage: ablage, __schluessel: von?.user === user ? von.fenster.__schluessel : undefined, localStorage: speicher, location: { pathname: '/', origin: 'http://x', href: 'http://x/', hash: '' } })
+    const seite: Seite = { zu: false, schritte: Infinity, beiZu: null }
+    const eigen = sicht(speicher, seite)
+    const fenster = Object.assign(new EventTarget(), { __ablage: ablage, __seite: seite, __schluessel: von?.user === user ? von.fenster.__schluessel : undefined, localStorage: eigen, location: { pathname: '/', origin: 'http://x', href: 'http://x/', hash: '' } })
     const ref: { d?: Geraet } = {}
     const fetch = async (input: string | { url: string }, init?: RequestInit) => {
       const d = ref.d!
       const url = typeof input === 'string' ? input : input.url
       const what = d.plan?.(d.n++, init?.method ?? 'GET', url)
       if (what === 'offline') throw new TypeError('fetch failed')
-      if (what === 'stop') return new Promise(() => {})
+      if (what === 'stop' || seite.zu) return new Promise(() => {})
       if (typeof what === 'number') return new Response('{"message":"x"}', { status: what, headers: { 'content-type': 'application/json' } })
       const answer = await server.request(user, input, init)
       if (what === 'lost') throw new TypeError('fetch failed')
-      if (what === 'stopAfter') return new Promise(() => {})
+      if (what === 'stopAfter' || seite.zu) return new Promise(() => {})
       return answer
     }
     speicher.setItem('kydon.auth', JSON.stringify(stubSession(undefined, user)))
-    const k = (await kern())(fenster, speicher, new Speicher(), { onLine: true, language: 'de' }, fetch, undefined)
+    const k = (await kern())(fenster, eigen, new Speicher(), { onLine: true, language: 'de' }, fetch, undefined)
     if (!von) speicher.setItem('kydon.data.v1', JSON.stringify(store ?? k.emptyData()))
-    return (ref.d = new Geraet(server, user, speicher, ablage, fenster, k))
+    return (ref.d = new Geraet(server, user, speicher, ablage, fenster, k, seite, eigen))
   }
 
   /** Seite neu geladen: derselbe Gerätespeicher, neuer Lauf. */
@@ -194,7 +225,7 @@ export class Geraet {
   private put(next: StoredData): boolean {
     try {
       const raw = JSON.stringify(next)
-      this.speicher.setItem('kydon.data.v1', raw)
+      this.eigen.setItem('kydon.data.v1', raw)
       this.cache = [raw, next]
       return true
     } catch {

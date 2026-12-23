@@ -487,7 +487,7 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     await settle(page)
     expect((await storeOf(page)).athletes.map((a) => a.id), 'keine Löschung vorgemerkt').toEqual(before.athletes.map((a) => a.id))
     expect(server.documents.filter((d) => d.owner_id === USER && d.deleted_at)).toEqual([])
-    expect(JSON.stringify(rowsOf(server, USER))).not.toMatch(/201|PLN_RUN5K/)
+    expect(JSON.stringify(rowsOf(server, USER))).not.toMatch(/"heightCm":201|PLN_RUN5K/)
   })
 
   test('«Eigenen Bestand beginnen»: A liegt vollständig beiseite, B beginnt leer; kommt A zurück, ist alles da', async ({ browser }) => {

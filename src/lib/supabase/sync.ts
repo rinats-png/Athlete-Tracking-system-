@@ -304,7 +304,7 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
     poolSwitched = true
     // Gleich festhalten: nach einem Abbruch darf der Wechsel nicht ein zweites Mal räumen.
     writeSyncBase(emptyBase(uid))
-    writeSyncState({ lastSyncedAt: null, conflicts: [], pool: uid, deleted: {}, legacy: null })
+    writeSyncState({ lastSyncedAt: null, conflicts: [], pool: uid, deleted: {}, legacy: null, halfway: false })
   } else if (!poolError) {
     // Kein Wechsel: eine Wahl von einem Beitritt, der nicht zustande kam, gilt nicht für den nächsten.
     clearCarryChoice()
@@ -608,6 +608,8 @@ class Run {
     const plan = this.reconcile({ heads, contents, delta, past, history: new Set(history), full, purgedThrough, revision, legacy })
     const saved = await this.keepLeaving(plan.leaving)
     const clean = await this.push(plan)
+    // Jede Antwort ist da und festgehalten.
+    if (readSyncState().halfway) writeSyncState({ ...readSyncState(), halfway: false })
     return clean && !plan.repeat && !saved
   }
 
@@ -752,7 +754,7 @@ class Run {
         }
         shaped = { ...shaped, diary: shaped.diary.filter((e) => known[`diary/${e.id}`] || !showsNothing('diary', e)) }
       }
-      const plan = reconcileSeries(shaped, compared, known, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure })
+      const plan = reconcileSeries(shaped, compared, known, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure, halfway: state.halfway })
       base.series[raw.id] = { ...plan.base, ...resting }
       if (this.rule === 'strip') {
         // Räumen: jede Zeile, an der dort noch etwas Zurückgehaltenes steht — auch, wenn sich sonst nichts geändert hat.
@@ -1026,7 +1028,10 @@ class Run {
     athletes.push(...kept.filter((k) => !store.athletes.some((a) => a.id === k.id)))
     // Ein Bestand ohne Athleten ist nicht darstellbar: dann ein leerer.
     if (athletes.length === 0) athletes = [emptyAthlete()]
-    if (changed || deletions !== stored.deletions || athletes.length !== store.athletes.length) {
+    const stores = changed || deletions !== stored.deletions || athletes.length !== store.athletes.length
+    const sends = documents.length > 0 || tombstones.length > 0 || series.size > 0 || embedded.size > 0
+    if ((stores || sends) && !state.halfway) writeSyncState({ ...readSyncState(), halfway: true })
+    if (stores) {
       const activeAthleteId = athletes.some((a) => a.id === store.activeAthleteId) ? store.activeAthleteId : nextActive(athletes, store.role)
       // Nicht dauerhaft gespeichert (Speicher voll): dann darf der gemeinsame
       // Stand nicht behaupten, dieses Gerät habe die neuen Einträge.
@@ -1046,7 +1051,7 @@ class Run {
       throw new StorageFull()
     }
     this.unsure = false
-    writeSyncState({ ...readSyncState(), pool: this.uid, deleted: { ...adopted, ...stillPending(readSyncState().deleted, state.deleted, pending) }, conflicts: this.counts().conflicts })
+    writeSyncState({ ...readSyncState(), pool: this.uid, deleted: { ...adopted, ...stillPending(readSyncState().deleted, state.deleted, pending) }, conflicts: this.counts().conflicts, halfway: sends })
     return { documents, tombstones, series, embedded, leaving, repeat }
   }
 
