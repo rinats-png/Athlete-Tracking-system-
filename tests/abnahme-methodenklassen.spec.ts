@@ -1122,7 +1122,11 @@ test.describe('18 Drei Stunden ohne Eingabe, Beschwerden waren angekreuzt', () =
     await expect(page.getByTestId('own-adjust-panel')).toBeVisible()
     await page.waitForTimeout(1_000)
     test.info().annotations.push({ type: 'Befund', description: await page.getByTestId('own-adjust-panel').innerText() })
-    await expect(page.getByTestId('own-adjust-suggested')).toHaveCount(0)
+    // Nach Beschwerden darf der Vorschlag entlasten, nie steigern.
+    await expect(page.getByTestId('own-adjust-suggested')).toHaveCount(1)
+    await expect(page.getByTestId('own-adjust-suggested')).not.toContainText(/\+ ?\d/)
+    await page.getByTestId('own-adjust-10').click()
+    await expect(page.getByTestId('own-adjust-blocked')).toBeVisible()
   })
 })
 
@@ -1132,8 +1136,8 @@ test.describe('18 Drei Stunden ohne Eingabe, Beschwerden waren angekreuzt', () =
  * mit den Kilogramm auf die Relativkraft. Ohne diese Eingriffe hat keine
  * HYROX-Person je eine offene Lücke (nächster Fall).
  */
-async function freeReferences(page: Page) {
-  const hit = [0, 0, 0, 0]
+async function freeReferences(page: Page, extra: [RegExp, string][] = []) {
+  const hit = Array.from({ length: 4 + extra.length }, () => 0)
   await page.route('**/assets/*.js', async (route) => {
     const got = await route.fetch().then(async (response) => ({ response, body: await response.text() })).catch(() => null)
     if (!got) return void (await route.abort().catch(() => {}))
@@ -1143,6 +1147,7 @@ async function freeReferences(page: Page) {
       [/(vo2_fahrrad:\s*)(["'`])orientierung\2/, '$1$2stufe$2'],
       [/(vo2_fahrrad:\s*\(?\w+\)?\s*=>\s*)(\w+\.geschlecht)/, '$1!0?500:$2'],
       [/(relative_strength:\s*)(["'`])grip_relative\2/, '$1$2gripKg$2'],
+      ...extra,
     ]
     swaps.forEach(([from, to], i) => { const next = body.replace(from, to); if (next !== body) hit[i]++; body = next })
     await route.fulfill({ response: got.response, body })
@@ -1150,13 +1155,13 @@ async function freeReferences(page: Page) {
   return () => expect(hit.every((n) => n > 0), `Eingriffe: ${hit}`).toBe(true)
 }
 /** HYROX, 62 Jahre, je zwei Messungen Griffkraft und VO2max weit unter der Mitte. */
-async function hyroxGaps(page: Page) {
+async function hyroxGaps(page: Page, vo2 = 29) {
   const s = await store(page)
   const a = s.athletes.find((x: Any) => x.id === s.activeAthleteId)
   const base = a.results[0]
   Object.assign(a.profile, { disciplineId: 'hyrox', sex: 'male', birthDate: '1964-03-01', trainingAgeYears: 9, maxHr: 165 })
   const mk = (testSlug: string, ago: number, values: Any, method: string | null) => ({ ...base, id: crypto.randomUUID(), testSlug, score: Object.values(values)[0], values, metrics: values, performedAt: new Date(Date.now() - ago * 86_400_000).toISOString(), assessmentId: null, sex: 'male', ageYears: 62, protocol: { ...base.protocol, version: null, method } })
-  a.results = [3, 30].flatMap((n) => [mk('grip_strength', n, { gripKg: 34, posture: 1 }, null), mk('vo2max_ergospirometry', n, { vo2max_ml_kg_min: 29 }, 'cycle_ergometer')])
+  a.results = [3, 30].flatMap((n) => [mk('grip_strength', n, { gripKg: 34, posture: 1 }, null), mk('vo2max_ergospirometry', n, { vo2max_ml_kg_min: vo2 }, 'cycle_ergometer')])
   await put(page, STORE, s)
 }
 
@@ -1230,9 +1235,14 @@ test.describe('20 Eingebaute Methoden und Messverfahren', () => {
 })
 
 test('21 Trainingsschwerpunkt je Achse: was Analyse und Bericht von sich aus nennen', async ({ page }) => {
-  const check = await freeReferences(page)
+  // Der Schwerpunkt braucht drei Achsen auf einer Grundlage. Darum zählt die Griffkraft hier auch auf
+  // die Kraftausdauer, alle Gruppen gelten als eine, und die VO2max liegt weit über der Kraft.
+  const check = await freeReferences(page, [
+    [/(relative_strength:\s*)(["'`])gripKg\2/, '$1$2gripKg$2,strength_endurance:$2gripKg$2'],
+    [/(\.cohortLabel\.de\]\.join\((["'`])\|\2\))/, '$1.slice(0,0)'],
+  ])
   await openDemo(page)
-  await hyroxGaps(page)
+  await hyroxGaps(page, 36)
   const seen: Record<string, boolean> = {}
   for (const path of ['/analyse', '/bericht']) {
     await page.goto(path)
