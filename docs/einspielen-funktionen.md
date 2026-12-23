@@ -19,8 +19,8 @@ Steht vollständig in [einspielen-konto-loeschen.md](einspielen-konto-loeschen.m
 
 ## Stufe 2: Bezahlen
 
-**Noch nicht freigegeben:** Laut Gegenprüfung fehlt ein Durchlauf im Stripe-Testmodus. Unabhängig geprüft ist `2ac710b0`;
-die letzte Änderung an `delete-account` in `e30f779d` (Löschvermerk) ist es noch nicht.
+**Noch nicht freigegeben:** Laut Gegenprüfung (`cloud/s-supabase`, `eeb9b123`; `e30f779d` geprüft) erst nach einem
+Durchlauf mit Stripe im Testmodus.
 
 Voraussetzungen: Die Migrationen und die App des Abgleichs sind eingespielt (deren Anleitung), Stripe ist
 eingerichtet. Die Funktionen selbst brauchen keine neue Migration. Ist der Stand des Abgleichs bis dahin weiter
