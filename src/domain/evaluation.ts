@@ -50,6 +50,8 @@ export type EvaluationGap =
   /** Erste vergleichbare Messung. */
   | 'first'
   | 'no_goal'
+  /** Der Test legt nicht fest, was der Wert zählt ({@link UNDEFINED_MEASURE}). */
+  | 'undefined_measure'
 
 /** Was die Aussage einschränkt. Einzelne Tatsachen, absichtlich keine gemeinsame Zahl. */
 export type EvaluationLimit =
@@ -176,8 +178,8 @@ export interface EvaluationOptions {
 /**
  * Zu welcher Art ein Eintrag gehört; null: er zeigt nichts.
  *
- *   norm         echte Verteilung oder Klassen der Quelle, passendes Protokoll, Güte A oder B
- *   empirical    Rang im Wettkampffeld, oder eine Verteilung geringerer Güte
+ *   norm         von der Quelle als Norm erhoben und so geprüft (`normative`), passendes Protokoll, Güte A oder B
+ *   empirical    Rang im Wettkampffeld, oder eine Verteilung ohne diesen Anspruch, auch bei vielen Personen
  *   orientation  alles Übrige: abweichendes Protokoll, nur Mittel, Median oder Bezugswert.
  *                Auch Mittel mit Streuung: daraus wird kein Rang gerechnet.
  */
@@ -188,7 +190,7 @@ export function kindOfEntry(entry: ReferenceEntry): ComparisonKind | null {
   if (!ranks) return 'orientation'
   if (entry.fieldRanking) return 'empirical'
   if (entry.orientationOnly) return 'orientation'
-  return entry.quality === 'A' || entry.quality === 'B' ? 'norm' : 'empirical'
+  return entry.normative && (entry.quality === 'A' || entry.quality === 'B') ? 'norm' : 'empirical'
 }
 
 /** Die Einträge des Bestands, die für einen Test in Frage kommen. */
@@ -289,7 +291,15 @@ function comparisonGap(kind: ComparisonKind, result: StoredResult, context: Rati
 
 // --- Entwicklung und Ziel -----------------------------------------------------
 
+/**
+ * Tests, deren Zahl keine Rechenregel hat: Zwei Ergebnisse sind nicht nachweislich
+ * dieselbe Grösse, also auch kein Vergleich mit sich selbst. Der gemessene Wert
+ * bleibt sichtbar. Begründung je Test: docs/forschung/auswertungsarten.json.
+ */
+export const UNDEFINED_MEASURE: ReadonlySet<string> = new Set(['taaa_test'])
+
 function developmentOf(result: StoredResult, assessment: PerformanceAssessment): ResultEvaluation['development'] {
+  if (UNDEFINED_MEASURE.has(result.testSlug)) return { kind: 'development', available: false, reason: 'undefined_measure' }
   if (result.score == null) return { kind: 'development', available: false, reason: 'no_value' }
   if (!assessment.observed) return { kind: 'development', available: false, reason: 'first' }
   const { reliable, tendency } = assessment
@@ -310,6 +320,7 @@ function developmentOf(result: StoredResult, assessment: PerformanceAssessment):
 }
 
 function goalOf(results: StoredResult[], result: StoredResult, goal: number | undefined, assessment: PerformanceAssessment): ResultEvaluation['goal'] {
+  if (UNDEFINED_MEASURE.has(result.testSlug)) return { kind: 'goal', available: false, reason: 'undefined_measure' }
   if (result.score == null) return { kind: 'goal', available: false, reason: 'no_value' }
   const earlier = earlierComparable(results, result)
   // Stand der Messung: spätere zählen nicht mit.

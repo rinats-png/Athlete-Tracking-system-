@@ -8,7 +8,8 @@
  *   ja       die App kann die Auswertung heute für mindestens eine passende Person zeigen.
  *            Bei Fremdvergleichen wird das mit einer passenden Messung nachgerechnet.
  *   bedingt  es gibt eine Quelle oder einen Nutzen, aber eine benannte Bedingung ist offen
- *   nein     keine Quelle, zurückgezogen oder fachlich nicht sinnvoll
+ *   nein     keine passende Quelle: fachlich zulässig, sobald es eine gibt
+ *   unzulässig  fachlich nicht sinnvoll, auch mit Quelle; in Zählungen «nein, nicht sinnvoll»
  *
  * Fachliche Zuordnungen, die der Code nicht hergibt, stehen mit Begründung in
  * docs/forschung/auswertungsarten.json; der Quellenstand in teststatus.json.
@@ -24,7 +25,7 @@ const fachlich = json('auswertungsarten.json')
 const feldname = JSON.parse(readFileSync(path.resolve(import.meta.dirname, '../src/i18n/de.json'), 'utf8')).fields
 const register = new Map(json('teststatus.json').map((z) => [z.test, z]))
 
-const [{ TEST_CATALOG }, { WITHHELD_REFERENCES }, { selectReferences }, { REFERENCE_VERSION, ruleIdOf }, { entriesForTest, kindOfEntry }, { CONDITION_FIELDS }, { REFERENZBASIS }, { BINDUNG }, { shownOf }] =
+const [{ TEST_CATALOG }, { WITHHELD_REFERENCES }, { selectReferences }, { REFERENCE_VERSION, ruleIdOf }, { entriesForTest, kindOfEntry, UNDEFINED_MEASURE }, { CONDITION_FIELDS }, { REFERENZBASIS }, { BINDUNG }, { shownOf }] =
   await ladeModule(['data/testCatalog', 'data/references', 'domain/referenceSelection', 'data/referenceModel', 'domain/evaluation', 'domain/protocolMatch', 'data/referenceBase/index', 'data/referencesBase', 'domain/groupSize'])
 
 const fehler = []
@@ -33,6 +34,7 @@ for (const [liste, eintraege] of Object.entries(fachlich)) {
   if (typeof eintraege === 'string') continue
   for (const slug of Object.keys(eintraege)) if (!slugs.has(slug)) fehler.push(`auswertungsarten.json, ${liste}: ${slug} ist kein Test im Katalog`)
 }
+if ([...UNDEFINED_MEASURE].sort().join() !== Object.keys(fachlich.eigenvergleich_nein).sort().join()) fehler.push('eigenvergleich_nein und UNDEFINED_MEASURE (src/domain/evaluation.ts) sind verschieden')
 for (const slug of slugs) if (!register.has(slug)) fehler.push(`${slug}: fehlt in teststatus.json`)
 
 const basis = new Map(REFERENZBASIS.eintraege.map((e) => [e.id, e]))
@@ -53,6 +55,7 @@ const personen = (eintraege) => {
 const ja = (grund, quelle = null) => ({ urteil: 'ja', grund, quelle })
 const bedingt = (grund, quelle = null) => ({ urteil: 'bedingt', grund, quelle })
 const nein = (grund, quelle = null) => ({ urteil: 'nein', grund, quelle })
+const unzulaessig = (grund) => ({ urteil: 'unzulässig', grund, quelle: null })
 
 function zeile(test) {
   const { slug } = test
@@ -91,18 +94,21 @@ function zeile(test) {
     ['high', 'critical'].includes(test.deviceBound) && 'Nur mit demselben Gerät',
     CONDITION_FIELDS[slug] && `Nur bei gleicher Vorgabe (${CONDITION_FIELDS[slug].map((k) => feldname[k] ?? k).join(', ')})`,
   ].filter(Boolean)
-  const eigen = fachlich.eigenvergleich_nein[slug] ? nein(fachlich.eigenvergleich_nein[slug])
+  const eigen = fachlich.eigenvergleich_nein[slug] ? unzulaessig(fachlich.eigenvergleich_nein[slug])
     : bedingungen.length ? bedingt(bedingungen.join('. '))
     : ja('Gleiche Anleitung genügt')
-  return { slug, name: test.name.de, a, b, c, d: eigen, e: eigen }
+  const offenFuerAlle = fachlich.fremdvergleich_nein[slug]
+  if (offenFuerAlle && [a, b, c].some((x) => x.urteil !== 'nein')) fehler.push(`${slug}: fremdvergleich_nein, aber der Bestand hat eine Quelle`)
+  const fremd = (x) => (offenFuerAlle ? unzulaessig(offenFuerAlle) : x)
+  return { slug, name: test.name.de, a: fremd(a), b: fremd(b), c: fremd(c), d: eigen, e: eigen }
 }
 
 const ARTEN = { a: 'Norm', b: 'Empirisch', c: 'Orientierung', d: 'Entwicklung', e: 'Ziel' }
 const zeilen = TEST_CATALOG.map(zeile)
 const zahl = (art, urteil) => zeilen.filter((z) => z[art].urteil === urteil).length
 // Ohne belastbaren Eigenvergleich und ohne heutigen Fremdvergleich sagt das Ergebnis dem Nutzer nichts.
-const ohne = zeilen.filter((z) => z.d.urteil === 'nein' && z.e.urteil === 'nein' && ['a', 'b', 'c'].every((k) => z[k].urteil !== 'ja'))
-const nurEigen = zeilen.filter((z) => z.d.urteil !== 'nein' && ['a', 'b', 'c'].every((k) => z[k].urteil !== 'ja'))
+const ohne = zeilen.filter((z) => z.d.urteil === 'unzulässig' && z.e.urteil === 'unzulässig' && ['a', 'b', 'c'].every((k) => z[k].urteil !== 'ja'))
+const nurEigen = zeilen.filter((z) => z.d.urteil !== 'unzulässig' && ['a', 'b', 'c'].every((k) => z[k].urteil !== 'ja'))
 
 const feld = (text) => (text ?? '–').replace(/\|/g, '/').replace(/\s*\n\s*/g, ' ')
 const md = `# Auswertungsarten je Test
@@ -111,11 +117,22 @@ Erzeugt mit \`npm run status:auswertungen -- --stand\`. Nicht von Hand ändern. 
 
 - **ja**: Die App kann die Auswertung heute für mindestens eine passende Person zeigen. Es heisst nicht, dass jede Person sie bekommt.
 - **bedingt**: Quelle oder Nutzen vorhanden, eine benannte Bedingung ist offen. Bei Entwicklung und Ziel heisst es: nur aussagekräftig, wenn die Bedingung bei jeder Messung gleich ist.
-- **nein**: keine Quelle, zurückgezogen oder fachlich nicht sinnvoll.
+- **nein**: keine passende Quelle im Bestand. Kein Dauerzustand: Mit einer passenden Quelle wäre die Auswertung zulässig.
+- **unzulässig**: fachlich nicht sinnvoll, auch mit Quelle, solange der Test bleibt, wie er ist.
 
-| Auswertungsart | ja | bedingt | nein |
-|---|---|---|---|
-${Object.entries(ARTEN).map(([k, name]) => `| ${name} | ${zahl(k, 'ja')} | ${zahl(k, 'bedingt')} | ${zahl(k, 'nein')} |`).join('\n')}
+| Anzeige | fachlich zulässig | in der App möglich |
+|---|---|---|
+| ja | ja | ja |
+| bedingt (Norm, Empirisch, Orientierung) | erst mit der genannten Bedingung | noch nicht eingebaut |
+| bedingt (Entwicklung, Ziel) | nur unter der genannten Bedingung | ja |
+| nein | ja, sobald eine Quelle passt | nein |
+| unzulässig | nein | nein |
+
+Ein Test kann mehrere Arten tragen; die Spalten ergeben zusammen nicht 161.
+
+| Auswertungsart | ja | bedingt | nein | unzulässig |
+|---|---|---|---|---|
+${Object.entries(ARTEN).map(([k, name]) => `| ${name} | ${zahl(k, 'ja')} | ${zahl(k, 'bedingt')} | ${zahl(k, 'nein')} | ${zahl(k, 'unzulässig')} |`).join('\n')}
 
 Keine sinnvolle Auswertung: **${ohne.length}** von ${zeilen.length} Tests${ohne.length ? ` (${ohne.map((z) => `\`${z.slug}\``).join(', ')})` : ''}. Heute nur Entwicklung und Ziel, kein Fremdvergleich: ${nurEigen.length}.
 
@@ -140,7 +157,7 @@ if (process.argv.includes('--pruefen')) {
   try { alt = readFileSync(UEBERSICHT, 'utf8') } catch { /* fehlt */ }
   if (alt !== md) fehler.push('docs/forschung/AUSWERTUNGSARTEN.md ist veraltet: npm run status:auswertungen -- --stand')
 }
-for (const [k, name] of Object.entries(ARTEN)) console.log(`${name.padEnd(13)} ja ${zahl(k, 'ja')}, bedingt ${zahl(k, 'bedingt')}, nein ${zahl(k, 'nein')}`)
+for (const [k, name] of Object.entries(ARTEN)) console.log(`${name.padEnd(13)} ja ${zahl(k, 'ja')}, bedingt ${zahl(k, 'bedingt')}, nein ${zahl(k, 'nein')}, unzulässig ${zahl(k, 'unzulässig')}`)
 console.log(`Keine sinnvolle Auswertung: ${ohne.length}; nur Entwicklung und Ziel: ${nurEigen.length}; Tests: ${zeilen.length}`)
 if (fehler.length) {
   console.error(fehler.map((f) => `- ${f}`).join('\n'))

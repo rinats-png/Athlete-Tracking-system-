@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { REFERENCES } from '../src/data/references'
 import type { ReferenceEntry } from '../src/data/referenceModel'
-import { comparisonKindsOf, evaluateResult, kindOfEntry, rankInterval, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
+import { comparisonKindsOf, evaluateResult, kindOfEntry, rankInterval, UNDEFINED_MEASURE, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { withReference } from './referenceFixture'
@@ -35,7 +35,7 @@ const PERSON: RatingContext = { sex: 'male', birthDate: '2000-06-01', discipline
 const werte = (rs: StoredResult[], over: Partial<EvaluationOptions> = {}, r = rs[rs.length - 1]) => evaluateResult(rs, r, { context: PERSON, ...over })
 const quelle = (n: number | null) => ({ study: 'Erfundener Eintrag für die Prüfung', n, license: 'published_values' as const })
 type Eintrag = Parameters<typeof withReference>[0]
-const VERTEILUNG: Eintrag = { testSlug: LEER, metricKey: LEER_KEY, method: 'percentiles', values: [5.2, 5, 4.8, 4.6, 4.4, 4.2, 4], percentileAnchors: [5, 10, 25, 50, 75, 90, 95] }
+const VERTEILUNG: Eintrag = { testSlug: LEER, metricKey: LEER_KEY, method: 'percentiles', values: [5.2, 5, 4.8, 4.6, 4.4, 4.2, 4], percentileAnchors: [5, 10, 25, 50, 75, 90, 95], normative: true }
 const messung = (zeit: number) => [ergebnis(LEER, zeit, 0, { values: { [LEER_KEY]: zeit } })]
 const mit = (e: Partial<ReferenceEntry>, zeit = 4.5, person = PERSON) => withReference({ ...VERTEILUNG, ...e } as Eintrag, () => werte(messung(zeit), { context: person }))
 const erste = <K extends 'norm' | 'empirical' | 'orientation'>(x: ComparisonEvaluation<K>[] | { reason: string }) => {
@@ -59,6 +59,12 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
     const f = erste(e.empirical)
     expect(f).toMatchObject({ level: null, place: { quarter: 3 }, limits: ['competition_field'] })
     expect(e.norm).toMatchObject({ available: false, reason: 'field_only' })
+  })
+
+  test('viele Personen machen keine Norm: ohne Normanspruch der Quelle empirisch und ohne Stufe', () => {
+    const e = mit({ normative: undefined, source: quelle(5000) })
+    expect(erste(e.empirical)).toMatchObject({ level: null, group: { persons: 5000 } })
+    expect(e.norm).toMatchObject({ available: false })
   })
 
   test('Verteilung geringer Güte ist keine Norm und trägt hier keine Stufe', () => {
@@ -169,6 +175,13 @@ test.describe('Persönliche Entwicklung', () => {
     expect(werte([ergebnis(LEER, null)], { goal: 4 })).toMatchObject({ development: { reason: 'no_value' }, goal: { reason: 'no_value' } })
   })
 
+  test('ein Test ohne Rechenregel trägt weder Entwicklung noch Ziel, der Rest bleibt', () => {
+    const e = werte(reihe('taaa_test', [10, 20, 30]), { goal: 40 })
+    expect(e.development).toEqual({ kind: 'development', available: false, reason: 'undefined_measure' })
+    expect(e.goal).toEqual({ kind: 'goal', available: false, reason: 'undefined_measure' })
+    expect(e.measurement).toBeTruthy()
+  })
+
   test('spätere Messungen ändern eine alte Auswertung nicht', () => {
     const rs = reihe(LEER, [4.5, 4.52, 4.49, 4.51, 4.2, 3.9])
     const alt = rs.slice(0, 5)
@@ -207,7 +220,7 @@ test.describe('Bestand', () => {
   })
 
   test('jeder Test: Entwicklung und Ziel lassen sich rechnen, ohne Absturz und ohne Stufe ausserhalb der Norm', () => {
-    for (const { slug } of TEST_CATALOG) {
+    for (const { slug } of TEST_CATALOG.filter((t) => !UNDEFINED_MEASURE.has(t.slug))) {
       const rs = reihe(slug, [10, 11, 10.5, 10.8, 12])
       const e = werte(rs, { goal: 13 })
       expect(e.development, slug).toMatchObject({ available: true, strength: 'judged' })

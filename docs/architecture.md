@@ -324,6 +324,7 @@ ein zweiter gebaut.
 | Referenzwerte und Quellen | `src/data/referenceModel.ts`, `references*.ts` |
 | Einordnung, Profil, Score | `src/lib/scoring.ts`, `src/domain/performanceScore.ts` |
 | Veränderung gegen Messfehler | `src/domain/change.ts`; Literaturwerte je Verfahren und Gruppe `src/data/measurementError.ts` |
+| Welche der fünf Auswertungen ein Ergebnis trägt (Norm, empirisch, Orientierung, Entwicklung, Ziel) | `src/domain/evaluation.ts` → `evaluateResult()`; Regeln in [BEWERTUNGSARCHITEKTUR.md](BEWERTUNGSARCHITEKTUR.md) |
 | Persönliche Entwicklung: Stufen, Aussagen, Vergleiche | `src/domain/performanceAssessment.ts` |
 | Abgeleitete Kennzahlen | `src/lib/metrics/*` |
 | Texte der Oberfläche | `src/i18n/<lang>.json` / `.extra.json` |

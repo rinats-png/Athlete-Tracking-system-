@@ -36,5 +36,12 @@
   },
   "eigenvergleich_nein": {
     "taaa_test": "Der Punktwert hat in der Quelle keine Rechenregel. Zwei Ergebnisse sind nicht nachweislich dieselbe Grösse (Umstellung auf Tritte je Intervall offen, docs/offen.md)"
+  },
+  "fremdvergleich_nein": {
+    "combat_rounds": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: die Aktion ist frei wählbar",
+    "fatigue_circuit_4x30s": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: die Technik ist frei wählbar",
+    "whole_body_isometric_force": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: Position, Gelenkwinkel und Gerät sind nicht festgelegt",
+    "force_velocity_jump_profile": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: Laststufen und Sprungform sind nicht festgelegt",
+    "pencak_silat_agility": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: kein Parcours beschrieben"
   }
 }
