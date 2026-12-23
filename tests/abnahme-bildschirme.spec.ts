@@ -119,7 +119,7 @@ for (const [slug, hinweis] of Object.entries(ABWEICHEND))
     expect(ohne).toEqual([])
   })
 
-test('Abweichender Ablauf: Hinweiszeile in 8 Sprachen übersetzt, bei 320 px ganz lesbar, hell und dunkel, ohne Netz', async ({ page, context }) => {
+test('Abweichender Ablauf: Hinweiszeile in 8 Sprachen übersetzt, bei 320 px ganz lesbar, hell und dunkel', async ({ page }) => {
   test.setTimeout(240_000)
   await page.setViewportSize({ width: 320, height: 700 })
   for (const slug of Object.keys(ABWEICHEND)) {
