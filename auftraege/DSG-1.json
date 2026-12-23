@@ -16,11 +16,11 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:56Z",
  "seit": "2026-12-23T16:56Z",
- "aktiv": "2026-12-23T17:07Z",
+ "aktiv": "2026-12-23T17:33Z",
  "verdichtungen": 21,
- "tokenAus": 767425,
- "tokenGelesenMio": 269,
- "ergebnis": "basis-12 nachgeführt und gesichert, Startpaket 1455376 B; betroffene Fälle laufen, 1 rot unter Last (abnahme-methodenklassen:271), einzeln 3 von 3 grün",
+ "tokenAus": 780781,
+ "tokenGelesenMio": 274,
+ "ergebnis": "9846bc26: betroffene Fälle geklärt (8 rot, 7 behoben oder nachgeführt, 2 lastbedingte Fälle einzeln grün); Eignungssatz stand nach dem Mischen dreifach, behoben; voller Telefonlauf 51395676866 gestartet",
  "gleich": 0,
- "commit": "57f59879"
+ "commit": "9846bc26"
 }
