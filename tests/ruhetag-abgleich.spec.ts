@@ -61,3 +61,31 @@ test('zurückgenommen, während anderswo der Schlaf geändert wird: keine Rückf
   expect(payload(server)?.sleepHours).toBe(8)
   expect((await local(a))?.restDay ?? null).not.toBe(true)
 })
+
+/**
+ * So schreibt die ausgelieferte Fassung (`ruhetag-altfassung.spec.ts`): direkt
+ * in die Tabelle, ohne das Feld `restDay` und ohne Schemanummer.
+ */
+test('eine alte Fassung schreibt die Zeile ohne das Feld: ein Gerät, das den Ruhetag kennt, stellt ihn wieder her', async ({ browser }) => {
+  const store = filledStore()
+  store.athletes[0].diary = [entry({ restDay: true })]
+  const server = new FakeServer()
+  const a = await device(browser, server, store)
+  await syncRun(a.page)
+  const { restDay, ...ohne } = row(server).payload as Row
+  expect(restDay).toBe(true)
+  Object.assign(row(server), { payload: { ...ohne, weightKg: 80, updatedAt: new Date().toISOString() }, device_id: 'alt', schema_version: 0 })
+  server.stamp(row(server))
+  await syncRun(a.page)
+  await syncRun(a.page)
+  expect((await local(a.page))?.weightKg).toBe(80)
+  // Das Gerät, das den Ruhetag kennt, behält ihn und schreibt ihn zurück: ein fehlendes Feld ist keine Rücknahme.
+  expect((await local(a.page))?.restDay).toBe(true)
+  expect(payload(server)?.restDay).toBe(true)
+  expect(payload(server)?.weightKg).toBe(80)
+  expect((await syncState(a.page)).conflicts).toEqual([])
+  // Ein Gerät, das den Tag noch nie gesehen hat, bekommt danach beides.
+  const b = await device(browser, server, filledStore())
+  await syncRun(b.page)
+  expect((await local(b.page))?.restDay).toBe(true)
+})
