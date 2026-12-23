@@ -669,9 +669,9 @@
     "need": "Du trenger",
     "compareRow": "Sammenligning",
     "ownMeasurements": "Dine tidligere målinger",
-    "guide": "Veiledning og egnethet",
+    "guide": "Veiledning",
     "guideOpen": "Åpne",
-    "guideHint": "Les veiledningen og stoppkriteriene før start.",
+    "guideHint": "Veiledning, sammenligning og gjennomføring.",
     "prepareStart": "Forbered start"
   },
   "emphasis": {

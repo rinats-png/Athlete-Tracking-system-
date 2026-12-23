@@ -669,9 +669,9 @@
     "need": "Du brauchst",
     "compareRow": "Vergleich",
     "ownMeasurements": "Deine bisherigen Messungen",
-    "guide": "Anleitung & Eignung",
+    "guide": "Anleitung",
     "guideOpen": "Öffnen",
-    "guideHint": "Lies vor dem Start Anleitung und Abbruchhinweise.",
+    "guideHint": "Anleitung, Einordnung und Durchführung.",
     "prepareStart": "Start vorbereiten"
   },
   "emphasis": {

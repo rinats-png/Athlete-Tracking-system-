@@ -62,11 +62,13 @@ export function ProcedurePanel({ test, bare = false }: { test: TestDefinition; b
  * `part` teilt sie auf der Detailseite: das Dringende (`urgent`) steht vor der
  * Starttaste, der Rest darunter.
  */
-export function SafetyNotice({ test, part, field = false }: {
+export function SafetyNotice({ test, part, field = false, inGuide = false }: {
   test: TestDefinition
   part?: 'urgent' | 'rest'
   /** Durchführung: der Kasten IST die Angabe «abort» der Vorbereitung. */
   field?: boolean
+  /** Die Anleitung steht gerade offen da: ihre Sätze nicht ein zweites Mal. */
+  inGuide?: boolean
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -76,18 +78,21 @@ export function SafetyNotice({ test, part, field = false }: {
   const frame = 'rounded-[14px] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-relaxed break-words hyphens-auto text-[color:var(--k-tone-note-ink)]'
   // Braucht der Versuch eine zweite Person, steht das offen da — nicht nur in
   // der zugeklappten Anleitung. Die Sätze sind die des Katalogs.
+  const fromGuide = inGuide ? undefined : test.instructions
+  // Der Aufbau nennt den Spotter schon unter «Material»: hier nur der Verweis.
+  const spotter = /spotter/i.test(procedure.setup?.en ?? '')
   const spotting = [
-    /spotter/i.test(procedure.setup?.en ?? '') ? procedure.setup : undefined,
-    /spotting/i.test(test.instructions.en) ? test.instructions : undefined,
+    /spotting/i.test(test.instructions.en) ? fromGuide : undefined,
   ].filter((item) => item != null)
-  // Was vor oder beim Test zu beachten ist und sonst nur in der zugeklappten
-  // Anleitung stünde: Wettkampfnähe, Befestigen des Judogi, Wind.
+  // Was vor oder beim Test zu beachten ist: Wettkampfnähe, Befestigen des
+  // Judogi, Wind. Steht die Anleitung offen, ist es dort zu lesen.
   const notes = [
-    /week before|secure the judogi|\bwind\b/i.test(test.instructions.en) ? test.instructions : undefined,
+    /week before|secure the judogi|\bwind\b/i.test(test.instructions.en) ? fromGuide : undefined,
     ...procedure.standardise.filter((item) => /heat/i.test(item.en) && /\bwind\b/i.test(item.en)),
   ].filter((item) => item != null && !spotting.includes(item))
   const urgent = (
     <>
+      {spotter && <p className="font-semibold">{t('prep.spotter')}</p>}
       {spotting.map((item) => <p key={item.de} className="font-semibold">{pick(item, locale)}</p>)}
       {gated && <p className="font-semibold">{t('prep.warningSigns')}</p>}
       {hot && <p className="mt-1.5">{t('prep.heat')}</p>}
@@ -111,7 +116,7 @@ export function SafetyNotice({ test, part, field = false }: {
           ))}
         </ul>
       )}
-      {!part && (gated || hot || spotting.length > 0) && <div className="mt-2">{urgent}</div>}
+      {!part && (gated || hot || spotter || spotting.length > 0) && <div className="mt-2">{urgent}</div>}
       {notes.map((item) => <p key={item!.de} className="mt-2">{pick(item!, locale)}</p>)}
       <p className="mt-2">{t('prep.suitabilityNote')}</p>
     </>

@@ -6485,6 +6485,8 @@
     }
   },
   "prep": {
+    "spotter": "With a spotter (see equipment).",
+    "inInstructions": "See instructions.",
     "title": "Before the test",
     "purpose": "Purpose",
     "material": "Equipment and setup",

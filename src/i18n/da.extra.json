@@ -6485,6 +6485,8 @@
     }
   },
   "prep": {
+    "spotter": "Med spotter (se udstyr).",
+    "inInstructions": "Se vejledningen.",
     "title": "Før testen",
     "purpose": "Formål",
     "material": "Udstyr",

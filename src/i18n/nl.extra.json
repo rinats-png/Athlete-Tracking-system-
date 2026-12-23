@@ -6485,6 +6485,8 @@
     }
   },
   "prep": {
+    "spotter": "Met een spotter (zie materiaal).",
+    "inInstructions": "Zie de uitleg.",
     "title": "Voor de test",
     "purpose": "Doel",
     "material": "Materiaal",

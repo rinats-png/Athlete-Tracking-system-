@@ -6485,6 +6485,8 @@
     }
   },
   "prep": {
+    "spotter": "Avec un pareur (voir matériel).",
+    "inInstructions": "Voir les consignes.",
     "title": "Avant le test",
     "purpose": "Objectif",
     "material": "Matériel",

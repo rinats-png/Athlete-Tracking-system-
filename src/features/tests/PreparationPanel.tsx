@@ -30,12 +30,14 @@ export function ownSummary(test: TestDefinition, locale: AppLocale): string | un
  * Platzhalter wäre eine Erfindung. Die Eignung ist heute bei keinem Test
  * hinterlegt.
  */
-export function PreparationPanel({ test, measuredOn, part }: {
+export function PreparationPanel({ test, measuredOn, part, inGuide = false }: {
   test: TestDefinition
   measuredOn?: string
   /** `short` steht immer offen, `more` in der Aufklappkarte. Die Abbruchhinweise
    *  trägt der Hinweiskasten (`SafetyNotice field`) — nichts steht doppelt. */
   part: 'short' | 'more'
+  /** Die Anleitung steht gerade offen da. */
+  inGuide?: boolean
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -79,7 +81,10 @@ export function PreparationPanel({ test, measuredOn, part }: {
             </span>
           ))}
         </Field>
-        <Field name="duration">{duration}</Field>
+        <Field name="duration">
+          {/* Steht der Satz schon offen in der Anleitung, hier nur der Verweis. */}
+          {inGuide && duration && pick(test.instructions, locale)?.includes(duration) ? t('prep.inInstructions') : duration}
+        </Field>
         <Field name="suitability">{t('prep.notStored')}</Field>
       </dl>
     )
