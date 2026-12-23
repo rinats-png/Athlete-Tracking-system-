@@ -27,3 +27,13 @@ Geprüft: `cloud/b-rueckfall` `770a6d407` gegen die neue App `f3713e50`, nur lok
 | Neuerer Reiter schon zu, der ältere speichert | **rot**, 4 von 4: Die noch nicht abgeglichene Messung der neuen App fehlt beim nächsten Start, auf dem Gerät und im Konto |
 
 F3 bleibt grün. Der zweite Ablauf ist neu in `tests/real/rueckfall.real.ts`.
+
+## Nachtrag, 23.12., 19:27 UTC: F4 mit `cloud/p0-kontowechsel` `b672f1e1` (eigene Zweitschrift je Bestandsfassung)
+
+| Ablauf | gegen die ausgelieferte Fassung | gegen die Umgebung der Rückfallfassung |
+|---|---|---|
+| neuerer Reiter noch offen | grün, 3 von 3 | grün, 1 von 1 |
+| neuerer Reiter schon zu | grün, 3 von 3 | grün, 1 von 1 |
+
+Alle drei Messungen stehen danach auf dem Gerät und im Konto. F3 ist ebenfalls grün. Bekannte Grenzen, von P0-C als erwartete Fehlschläge festgehalten (`tests/zwei-reiter-start.spec.ts`):
+Stürzt der neuere Reiter ab, bevor die Zweitschrift geschrieben ist, fehlt die Messung. Und was im älteren Reiter gelöscht wurde, kommt zurück, wenn dessen Fassung keine Löschmarken kennt.
