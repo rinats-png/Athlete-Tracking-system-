@@ -122,7 +122,8 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
   (welchem Konto der Bestand gehört), `kydon.sync.epoch` (Räumungsstand, §5),
   `kydon.unsent.v1` (Verzeichnis der Sicherungen mit Ungesendetem),
   `kydon.workout.active.v1` (laufende Einheit; mit `:<Konto>` die eines Kontos,
-  dessen Bestand gerade nicht hier liegt), `kydon.theme`,
+  dessen Bestand gerade nicht hier liegt), `kydon.gone.v1:<Konto>` (wer aus dem
+  Bestand verschwunden ist, §5), `kydon.theme`,
   `kydon.locale`, `kydon.coachStatus.v1` (letzter Zählstand), `kydon.billing.mode`.
   Alte `baseline.*`-Schlüssel werden beim Start umbenannt (`migrateStorage.ts`).
 
@@ -178,6 +179,20 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   `kydon.clearing.v1` steht, bevor etwas gelöscht wird, und fällt erst, wenn
   IndexedDB leer ist. Bis dahin liest dort niemand; der nächste Start räumt zu
   Ende (`finishClearing` in `backup.ts`).
+- **Fenster des früheren Kontos** (`features/shared/WindowCover.tsx`): Hat sich in
+  einem anderen Fenster jemand anderes angemeldet, wird der ganze Inhalt verdeckt,
+  auch offene Dialoge. Verdeckt, nicht verworfen: die Bildschirme bleiben stehen
+  und sind wieder da, wenn sich das Konto wieder anmeldet. Bis dahin übernimmt das
+  Fenster auch keinen fremden Bestand.
+- **Eine Eingabe gehört ihrer Person** (`domain/goneAthletes.ts`). Die App wechselt
+  die gewählte Person nie von selbst. Verschwindet sie (anderswo gelöscht), zeigt
+  der Reiter sie weiter, bis jemand weitergeht; was noch für sie eingetragen wird,
+  liegt danach als Sicherung mit ihrem Namen da. Geprüft wird an einer Stelle vor
+  dem Schreiben (`aimed` und `commitStore`), nicht an jedem Weg, auf dem die Person
+  wechseln kann: eine Handlung rechnet für die Person, die gezeigt wurde, als sie
+  begann. Dass jemand fehlt, übersteht ein Neuladen (`kydon.gone.v1:<Konto>`,
+  höchstens 48 Stunden, nie abgeglichen). Eine laufende Einheit trägt ihre Person;
+  gibt es sie nicht mehr, wird die Einheit gesichert und beendet.
 - **Konto löschen ohne klare Antwort** (`supabase/deletionNote.ts`): Ging die
   Antwort verloren, weiss niemand, ob es das Konto noch gibt. Der Vermerk steht
   vor der Anfrage; das Profil bietet dann an, die Daten dieses Kontos vom Gerät
