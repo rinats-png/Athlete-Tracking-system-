@@ -117,7 +117,10 @@ export function KioskScreen() {
   const listed = roster.find((a) => a.id === selected)
   // Wird die Person im anderen Fenster herausgenommen, bleibt die Karte, solange etwas offen ist.
   const open = !!selected && (fields.some((f) => f.text.trim() !== '') || unsavedOf(selected, slug, day).length > 0)
-  const selectedAthlete = listed ?? (open ? (athletes.find((a) => a.id === selected) ?? null) : null)
+  // Einmal so gezeigt, bleibt sie bis zu einer Wahl — auch mit geleertem Feld.
+  const [kept, setKept] = useState<string | null>(null)
+  if (selected && !listed && open && kept !== selected) setKept(selected)
+  const selectedAthlete = listed ?? (open || (!!selected && kept === selected) ? (athletes.find((a) => a.id === selected) ?? null) : null)
   const existing = selectedAthlete
     ? savedOnly([selectedAthlete], unsavedResults)[0]
         .results.filter((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
@@ -394,7 +397,7 @@ export function KioskScreen() {
             <section data-testid="kiosk-entry" aria-label={nameOf(selectedAthlete.id)}>
               <p className="font-display text-[34px] leading-tight font-semibold [overflow-wrap:anywhere]" data-testid="kiosk-athlete-name"><PersonName name={nameOf(selectedAthlete.id)} /></p>
               {!listed && (
-                <p role="status" className="mt-1 text-[14px] font-semibold" data-testid="kiosk-stray">{t(dayPlan ? 'group.notInDay' : 'group.notInTeam')}</p>
+                <p role="status" className="mt-1 text-[14px] font-semibold" data-testid="kiosk-stray">{t(selectedAthlete.archived ? 'coach.archived' : dayPlan ? 'group.notInDay' : 'group.notInTeam')}</p>
               )}
               {methodChoicesFor(slug).length > 0 && (
                 <p className="mt-1 text-[14px] text-ink-secondary" data-testid="kiosk-method">
