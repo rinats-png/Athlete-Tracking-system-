@@ -26,6 +26,7 @@ import { rawFieldsOf } from './rawFields'
 import { useStationSave } from './useStationSave'
 import { useDraftMeta } from './useDraftMeta'
 import { draftKeyFor, readDraft, writeDraftEntry } from './groupDraft'
+import { OpenElsewhere } from './OpenElsewhere'
 import { hasUnsaved, savedOnly } from './savedOnly'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { SyncParams } from './SyncParams'
@@ -112,6 +113,8 @@ export function TestDayDetailScreen() {
   const [holdUntil, setHoldUntil] = useState(0)
   const [shownOpen, setShownOpen] = useState('')
   const [saved, setSaved] = useState('')
+  /** Zählt «hierher übernehmen»: die Karte liest ihren Entwurf nur beim Aufbau. */
+  const [taken, setTaken] = useState(0)
   /** Zählt Erledigtes und das Verlassen des Wertfelds: beides prüft und zeichnet neu. */
   const [checks, redraw] = useState(0)
   const navigate = useNavigate()
@@ -279,7 +282,7 @@ export function TestDayDetailScreen() {
                 }}
               >
                 <StationEntryCard
-                  key={`${current.slug}-${person.id}`}
+                  key={`${current.slug}-${person.id}-${taken}`}
                   draftKey={draftKey}
                   athleteId={person.id}
                   name={nameOf(person.id)}
@@ -337,6 +340,22 @@ export function TestDayDetailScreen() {
               <p className="mt-1 mb-4 text-[13px] leading-snug text-ink-secondary">
                 {[pick(test.name, locale), pick(test.equipment, locale), t('coach.filter.people', { count: present.length })].join(' · ')}
               </p>
+              <OpenElsewhere
+                slug={current.slug}
+                day={day.plannedOn}
+                draftKey={draftKey}
+                entries={readDraft(draftKey)}
+                meta={meta}
+                dayPlan={day}
+                people={new Set(day.athleteIds)}
+                onGo={(other) => navigate(`/trainer/gruppentest?test=${current.slug}&tag=${other.on}&testtag=${other.id}`)}
+                onTaken={(_, next) => {
+                  setMeta(next)
+                  setTaken((n) => n + 1)
+                  requestAnimationFrame(focusEntry)
+                }}
+                className="mb-4"
+              />
               <StationProgress
                 measured={counts?.measured ?? 0}
                 open={(counts?.planned ?? 0) - (counts?.measured ?? 0)}
