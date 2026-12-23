@@ -7,7 +7,7 @@
   "src/features/shared/useAutoSync.ts"
  ],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "ENT-1",
  "titel": "Neuerer Bestand, Rückfallfassung, langsame zweite Kopie",
  "wer": "Entwicklung B",
@@ -17,5 +17,9 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:56Z",
  "seit": "2026-12-23T16:56Z",
- "aktiv": "2026-12-23T16:56Z"
+ "aktiv": "2026-12-23T17:23Z",
+ "verdichtungen": 36,
+ "ergebnis": "b-neuerer-bestand dc922410 fertig; gegen aktuellen Stand noch nicht gebaut",
+ "gleich": 0,
+ "commit": "dc922410"
 }
