@@ -1,8 +1,10 @@
 -- =============================================================================
 -- RÜCKWEG zu den sechs Migrationen vom 22.12.2026, jüngste zuerst
 --
--- NUR IM NOTFALL. Der gewöhnliche Rückweg ist, die alte App wieder auszuliefern
--- und die Datenbank zu lassen, wie sie ist: die alte App läuft mit allen sechs.
+-- NUR IM NOTFALL, wenn eine Migration selbst stört. Stört die neue App, wird sie
+-- berichtigt und neu ausgeliefert; die Datenbank bleibt. Die ALTE App nach der
+-- neuen NICHT wieder ausliefern: sie hält den neuen Bestand für leer, und wer neu
+-- einrichtet, verliert, was noch nicht abgeglichen war.
 -- Anleitung und was verloren geht: docs/sprint/MIGRATIONEN-EINSPIELEN.md.
 --
 -- Von oben nach unten, nur so weit wie nötig: ein Block setzt voraus, dass die
