@@ -618,3 +618,25 @@ Vier Gegenproben rot (Verfahren, Last, Abbruch, Genauigkeit); den Fall zum Abbru
 **Bekannte Grenze, kein Mangel:** Eine einzige Messung mit anderer Last sperrt «erreicht» weiter, weil nicht gespeichert ist, für welche Ausführung das Ziel gilt. Das braucht ein neues Feld und damit eine Entscheidung zur Schemaänderung.
 
 **A19 ist trotzdem noch nicht abnahmefähig:** Der Zweig enthält weiter den nicht freigegebenen Messfehlerwert für die Reichhöhe. Firefox und WebKit laufen, der Abgleich der Ziele (D10) ist nicht geprüft.
+
+## Stand 23.12., 08:30 UTC: schwerer Fehler im Abgleich (AB-1), A19 in allen Browsern
+
+### AB-1, schwer: letztes Ziel entfernt, der Abgleich des anderen Geräts steht
+
+Gefunden bei D10. Besteht schon auf `cloud/integration`, nicht aus `cloud/b-entwicklung`. Auf `main` gibt es die betroffene Funktion nicht.
+
+**Nachstellen:** Zwei Geräte, ein Konto, ein Ziel (Cooper-Test). Auf B «Ziel entfernen», B abgleichen, A abgleichen. Dann auf A eine Messung speichern und dreimal abgleichen.
+
+**Folge:** A übernimmt von B nichts mehr, auch keine neuen Messungen, und behält das Ziel. Neue Messungen auf A gehen nicht nach oben. Direkt nach dem ersten Abgleich steht auf A «synced», nach eigenen Änderungen «Eine Änderung wartet auf den Abgleich», ohne Grund und ohne Ende. Geht A verloren, fehlen die Messungen. Dasselbe beim Entfernen des letzten eigenen Testabstands. Geleerte Texte, Zahlen und der Wettkampf kommen richtig an.
+
+**Ursache, nachgerechnet:** `emptyLike` in `src/domain/syncRecords.ts:198` macht aus einer geleerten Zuordnung `null`. `testGoals` und `reminderIntervalDays` müssen im Schema aber Objekte sein. `parseAthlete` lehnt deshalb den ganzen Athleten ab.
+
+### AB-2, mittel: Ziele für verschiedene Tests auf zwei Geräten
+
+Alle Ziele sind im Abgleich ein Feld. Setzt man auf A ein Ziel für Cooper und auf B eines für Griffkraft, wird gefragt, und jede der beiden Antworten verwirft ein Ziel. Die Rückfrage nennt nur «Profil» und «Die Fassungen unterscheiden sich in weiteren Einzelheiten», also nicht, worum es geht. Auch das besteht schon auf der Integration.
+
+Fälle: `cloud/s-abnahme-entwicklung` `9ca18ee7`, `tests/abnahme-ziel-abgleich.spec.ts` (nachgestellter Server, kein Nachweis für die echte Datenbank).
+
+### A19, Browserlauf 51284552491
+
+Eigene Zielfälle auf `9f9d0898`, je zweimal: Firefox und WebKit grün. Damit ist die Anzeige in drei Browsern belegt. Offen vor der Abnahmefähigkeit: der nicht freigegebene Messfehlerwert im Zweig und D10 (AB-1, AB-2).
