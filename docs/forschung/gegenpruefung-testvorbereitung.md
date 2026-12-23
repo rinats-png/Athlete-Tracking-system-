@@ -17,3 +17,15 @@ Stand `cloud/b-testvorbereitung` f6ac427c, 23.12.2026. Unbeteiligte KI-Sitzung, 
 2. **Klein: maximale Tests ohne Aufwärmen.** Bei 28 Tests nennt die Anleitung kein Aufwärmen, darunter Judo- und Ringer-Fitnesstest und der Schlagtest über 3 Minuten. Dort steht «Etwa 3 min». Das folgt der Anleitung, wirkt aber zu kurz. Vorschlag: «Aufwärmen nicht enthalten: Die Anleitung nennt keines.» Die Lücke liegt in den Anleitungen selbst.
 3. **Klein: «etwa» statt «mindestens».** Beim Herzfrequenz-Drift verlangt die Anleitung «mindestens 60 Minuten»; angezeigt wird «Etwa 60 min».
 4. **Klein: Critical Power.** «Etwa 22 min + Erholung dazwischen»: Die 3, 7 und 12 Minuten sind in der Anleitung ein Beispiel. Die Erholung kann länger dauern als der Test; ihre Länge nennt die Anleitung nicht.
+
+# Endurteil am Stand e9ca700a (`cloud/b-testvorbereitung-2`)
+
+23.12.2026, KI-Prüfung. **Übernehmbar.** Die Befunde 1 bis 3 sind behoben.
+
+- **Schutzhinweis:** auf allen 160 Testseiten mit körperlicher Belastung genau einmal und ohne Aufklappen sichtbar, auf den zwei Reaktionstests nicht. Selbst ausgezählt, alle 162 Seiten auf Deutsch (Person 30 Jahre) und Englisch (15 Jahre), je sechs Seiten in den übrigen sechs Sprachen. Der Satz «nicht an die Leistungsgrenze» steht nur bei den drei submaximalen Tests, immer mit dem Hinweis.
+- **«Mindestens 60 min»** beim Herzfrequenz-Drift: in acht Sprachen richtig.
+- **«Ohne Aufwärmen: Die Anleitung nennt keins.»** bei 28 Tests, genau dort, wo die Anleitung keines nennt.
+- **Übersetzungen** der neuen Sätze in sieben Sprachen: Sinn stimmt.
+- 71 Prüffälle aus drei Dateien bestanden, Typprüfung und Sprachdateien ohne Befund, keine Baudateien. Die ganze Suite lief nicht.
+
+Kein Hindernis: «Ohne Aufwärmen» lässt sich als Aufforderung missverstehen, vor allem bei maximalen Tests. Eindeutiger wäre «Aufwärmen nicht eingerechnet: Die Anleitung nennt keins.» Offen bleibt Befund 4 (Critical Power).

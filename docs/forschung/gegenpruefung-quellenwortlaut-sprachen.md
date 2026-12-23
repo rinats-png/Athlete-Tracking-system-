@@ -16,3 +16,7 @@ Kleine Verbesserungen:
 | 6 | nb, reaktive Agilität | «uavhengige ferdigheter» | «uavhengige evner» | Fähigkeiten, nicht Fertigkeiten |
 
 Nicht geprüft: ob die deutschen Aussagen die Studien richtig wiedergeben, und die Darstellung am Bildschirm.
+
+## Zuwachs bis 6f83e0fd
+
+Alle sechs Vorschläge sind richtig übernommen (acht Stellen in fünf Sprachen). Sonst hat sich an den Übersetzungen nichts geändert. **Übersetzungen übernehmbar.** Den deutschen Inhalt und die Ableitung der Stufe je Plan (75b16432) prüft eine andere Sitzung.
