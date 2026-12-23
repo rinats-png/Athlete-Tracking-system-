@@ -422,9 +422,11 @@ test.describe('C-73 Laufkinematik und Abschnittsvergleich', () => {
     const a = [180, 182, 181, NaN]
     const b = [186, 187, 185, 188]
     const c = compareSections(a, b)!
-    const thr = 1.96 * Math.hypot(sdev([180, 182, 181]) / Math.sqrt(3), sdev(b) / 2)
+    // Welch von Hand: SE² = 1/3 und (5/3)/4 = 5/12, Summe 3/4;
+    // Freiheitsgrade (3/4)² / ((1/3)²/2 + (5/12)²/3) = 4,959.
+    // Tafelwerte t 97,5 %: 4 FG 2,7764, 5 FG 2,5706; dazwischen linear 2,5790.
     near(c.diff, 186.5 - 181)
-    near(c.threshold, thr)
+    near(c.threshold, 2.579 * Math.sqrt(3 / 4), 5e-3)
     expect(c).toMatchObject({ beyondError: true, first: { n: 3 }, second: { n: 4 } })
     expect(compareSections(a, b, 5.5)!.beyondError).toBe(false) // genau auf der Schwelle: kein Unterschied
     expect(compareSections([1, 2], b)).toBeNull()
