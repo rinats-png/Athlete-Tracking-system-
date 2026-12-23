@@ -203,8 +203,20 @@ export function formatMeasurement(
           { value: formatNumber(value, locale, Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1), unit: 'cm' }
 
     default:
-      return { value: formatNumber(value, locale, value < 10 ? 2 : 0), unit }
+      // 19,5 km/h sind nicht 20: wo eine Nachkommastelle da ist, bleibt sie stehen.
+      return { value: formatNumber(value, locale, value < 10 ? 2 : Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1), unit }
   }
+}
+
+/** Umrechnung für eine Achse: dieselbe Einheit, die {@link formatMeasurement} für den Wert wählt. */
+export function chartScale(unit: string, units: UnitSystem, near: number): { factor: number; unit: string } {
+  const imperial = units === 'imperial'
+  if (unit === 'kg' && imperial) return { factor: 1 / KG_PER_LB, unit: 'lb' }
+  if (unit === 'cm' && imperial) return { factor: 1 / 2.54, unit: 'in' }
+  if (unit === 'km' && imperial) return { factor: 1 / 1.609344, unit: 'mi' }
+  if (unit === 'm' && near < 10) return imperial ? { factor: 39.3701, unit: 'in' } : { factor: 100, unit: 'cm' }
+  if (unit === 'm' && imperial) return { factor: 1 / M_PER_MILE, unit: 'mi' }
+  return { factor: 1, unit }
 }
 
 /**
