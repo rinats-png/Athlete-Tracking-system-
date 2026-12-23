@@ -73,7 +73,6 @@ test('B7: Norm nur mit Anspruch der Quelle, passendem Protokoll und Güte A oder
 })
 
 test('B7: Die Art hängt an der Quelle, nicht an der Zahl der Personen', () => {
-  test.fail(true, 'Mangel BW-2: Dieselbe Quelle ist ab 120 Personen Norm oder Datensatz, darunter Orientierung')
   for (const e of [{ normative: true }, {}, { fieldRanking: true, orientationOnly: true }] as E[]) expect.soft(fremd(mitGruppe(60, 4.5, e))[0].kind).toBe(fremd(mitGruppe(500, 4.5, e))[0].kind)
 })
 
@@ -100,13 +99,14 @@ test('B8: Zwei Gruppen, die sich in einem Merkmal unterscheiden, werden nie eine
 })
 
 test('Schlüssel: Gleicher Schlüssel heisst gleiche Quelle und gleiche Art von Zahl', () => {
-  test.fail(true, 'Mangel BW-1: Der Schlüssel kennt nur den Namen der Gruppe, nicht Studie, Geschlecht, Alter und Art der Zahl')
   // Die Regel des Erbauers: Nur gleicher Schlüssel darf in ein Diagramm oder einen Mittelwert.
   const s = (e: E) => fremd(mitGruppe(500, 4.5, { orientationOnly: true, ...e }))[0]
   const rang = s({})
   const abstand = s({ method: 'median', values: undefined, percentileAnchors: undefined })
-  expect([rang.place.percentile != null, abstand.place.percentFromCenter != null]).toEqual([true, true])
+  expect([rang.place.range != null, abstand.place.percentFromCenter != null]).toEqual([true, true])
   expect.soft(abstand.basisKey, 'Rang und Abstand in Prozent').not.toBe(rang.basisKey)
+  expect.soft(s({ sex: 'all' }).basisKey, 'anderes Geschlecht').not.toBe(rang.basisKey)
+  expect.soft(s({ ageMax: 30 }).basisKey, 'anderes Alter').not.toBe(rang.basisKey)
   expect.soft(s({ source: { study: 'Andere Studie', n: 500, license: 'published_values' } }).basisKey, 'andere Studie, gleicher Gruppenname').not.toBe(rang.basisKey)
 })
 
@@ -128,10 +128,8 @@ test('B1, B14: Übersicht vollständig, Zählung der Fremdvergleiche selbst gere
   const sonst = new Set(REFERENCES.filter((e) => !e.fieldRanking && personen(e) >= 30).map((e) => e.testSlug))
   const ja = (i: number) => [...zeilen].filter(([, u]) => u[i] === 'ja').map(([k]) => k).sort()
   expect(ja(1)).toEqual([...feld].sort())
-  // Kniebeuge und Kreuzheben kommen nur über Wettkampfgruppen unter 120 Personen hinzu (Mangel BW-2).
-  const nurFeld = new Set(REFERENCES.filter((e) => e.fieldRanking && personen(e) >= 30 && personen(e) < 120).map((e) => e.testSlug))
-  expect(ja(2)).toEqual([...new Set([...sonst, ...nurFeld])].sort())
-  expect(ja(2).filter((x) => !sonst.has(x))).toEqual(['back_squat_1rm', 'deadlift_1rm'])
+  // Kleine Wettkampfgruppen sind keine Orientierung (BW-2, behoben).
+  expect(ja(2)).toEqual([...sonst].sort())
 })
 
 test('D: Ziel und Entwicklung, zufällige Reihen in beide Richtungen', () => {
@@ -176,6 +174,47 @@ test('B10: Bereich des Rangs gegen eine eigene Simulation', () => {
 })
 
 test('B4, strenge Lesart: Ab 200 Personen steht der Bereich zwischen zwei Marken, kein errechneter Rang', () => {
-  test.fail(true, 'Mangel BW-4 (vorläufig, Betreiber entscheidet): zwischen P50 und P75 rechnet die App P62,5')
   for (const [name, e] of ARTEN) for (const n of [200, 400]) expect.soft(fremd(mitGruppe(n, 4.7, e))[0].place, `${name} ${n}`).toMatchObject({ percentile: null, range: { from: 50, to: 75 } })
+})
+
+test('Schlüssel: Prozentabstände verschiedener Tests teilen nie eine Bezugsgrösse', () => {
+  test.fail(true, 'Mangel BW-5: Der Schlüssel nennt den Test nicht; 5 % beim Sprint und 5 % beim Sprung gelten als dieselbe Zahl')
+  const e = { method: 'median', median: 40, orientationOnly: true, source: { study: 'Eine Studie', n: 100, license: 'published_values' } } as const
+  const sprung = withReference({ ...e, testSlug: 'countermovement_jump', metricKey: 'heightCm' } as never, () => {
+    const r = mess('countermovement_jump', 44, 0, { values: { heightCm: 44 }, metrics: { heightCm: 44 } } as Partial<StoredResult>)
+    return fremd(evaluateResult([r], r, { context: PERSON })).find((c) => c.metricKey === 'heightCm')
+  })
+  const sprint = fremd(mitGruppe(100, 4.5, { ...e, median: 4.8, values: undefined, percentileAnchors: undefined }))[0]
+  expect(sprung?.place.percentFromCenter).toBeCloseTo(10, 6)
+  expect(sprint.place.percentFromCenter).toBeCloseTo(6.25, 6)
+  expect(sprung?.basisKey).not.toBe(sprint.basisKey)
+})
+
+test('Hinweise: Unter 50 Personen ist nie von einem Abstand die Rede', () => {
+  test.fail(true, 'Mangel BW-6: Bei 30 bis 49 Personen steht «Die Quelle erlaubt nur den Abstand zur Mitte», obwohl kein Abstand gezeigt wird')
+  const [c] = fremd(mitGruppe(40, 4.5, { orientationOnly: true }))
+  expect(c.place.percentFromCenter).toBeNull()
+  expect(c.limits).toContain('small_sample')
+  expect(c.limits).not.toContain('center_only')
+})
+
+test('Netz: Urteil gegen den Ausgangswert und Anteil des Wegs sind zwei Bezugsgrössen und tragen keine Rohwerte', () => {
+  const reihe = (slug: string, werte: number[]) => werte.map((s, i) => mess(slug, s, i * 20))
+  const netz = (slug: string, werte: number[], goal: number) => { const rs = reihe(slug, werte); return evaluateResult(rs, rs.at(-1)!, { context: PERSON, goal }) }
+  const a = netz('sprint_30m', [5, 4.98, 4.99, 5.01, 4.5], 4.4)
+  const b = netz('countermovement_jump', [40, 40.2, 39.8, 40.1, 40], 50)
+  for (const e of [a, b]) if (!e.development.available || !e.goal.available) throw new Error('nicht verfügbar')
+  const [da, db] = [a, b].map((e) => (e.development.available ? e.development.net : null)!)
+  const [ga, gb] = [a, b].map((e) => (e.goal.available ? e.goal.net : null)!)
+  expect([da.key, ga.key]).toEqual([db.key, gb.key])
+  expect(da.key).not.toBe(ga.key)
+  expect(da.verdict).toBe('better')
+  expect(db.verdict).toBe('within_noise')
+  expect(Object.keys(da).sort()).toEqual(['days', 'from', 'key', 'to', 'verdict'])
+  expect(ga.percent).toBeCloseTo(83, 0)
+  expect(gb.percent).toBe(0)
+  // Kein Weg: erste Messung oder Ziel schon am Anfang erfüllt. Nie 100 % ohne erreichtes Ziel.
+  for (const [werte, ziel] of [[[5], 4.4], [[4.3, 4.6], 4.4]] as const) { const e = netz('sprint_30m', [...werte], ziel); expect(e.goal.available && e.goal.net).toBeNull() }
+  const knapp = netz('sprint_30m', [5, 4.401], 4.4)
+  expect(knapp.goal.available && knapp.goal.net!.percent).toBe(99)
 })
