@@ -26,7 +26,7 @@ export function ownSummary(test: TestDefinition, locale: AppLocale): string | un
 
 /**
  * Was man vor dem Test wissen muss: bis zu sieben Angaben. Den Abbruch trägt
- * der Hinweiskasten.
+ * der Hinweiskasten, ebenso den allgemeinen Satz zur Eignung.
  *
  * Alles stammt aus Katalog, Vorschrift und Referenztabelle. Dauer und Eignung
  * leitet `domain/testPreparation` aus der Anleitung ab; gibt sie nichts her,
@@ -74,7 +74,6 @@ export function PreparationPanel({ test, measuredOn, part, inGuide = false }: {
 
   if (part === 'short') {
     return (
-      <>
       <dl className="divide-y divide-line">
         <Field name="purpose">{purpose}</Field>
         <Field name="material">
@@ -105,9 +104,6 @@ export function PreparationPanel({ test, measuredOn, part, inGuide = false }: {
           </Field>
         )}
       </dl>
-      {/* Gilt für jeden Test, auch ohne Zeile «Eignung». */}
-      <p className="border-t border-line px-4 py-2.5 text-[12px] text-ink-muted" data-testid="preparation-note">{t('prep.suitabilityNote')}</p>
-      </>
     )
   }
 
@@ -130,8 +126,6 @@ export function PreparationPanel({ test, measuredOn, part, inGuide = false }: {
           {profileMissing && <span className="block text-[12px] text-ink-muted">{t('prep.profileMissing')}</span>}
         </Field>
       </dl>
-      {/* Gilt für jeden Test, auch ohne Zeile «Eignung». */}
-      <p className="border-t border-line px-4 py-2.5 text-[12px] text-ink-muted" data-testid="preparation-note">{t('prep.suitabilityNote')}</p>
       {last && (
         <p className="border-t border-line px-4 py-3 text-[13px] text-ink-secondary" data-testid="preparation-last">
           {t('prep.lastMeasured', {

@@ -1,9 +1,12 @@
 /**
  * Vorbereitung vor und nach der ersten Messung: ohne Messung steht die
  * Anleitung offen, danach darf sie zugeklappt beginnen. Zweck, Material,
- * Dauer, Eignung und Abbruchhinweise stehen immer da — auch ohne Netz.
+ * Dauer und Abbruchhinweise stehen immer da, die Eignung genau dann, wenn die
+ * Anleitung eine hergibt (`suitabilityOf`) — auch ohne Netz.
  */
 import { expect, test, type Page } from '@playwright/test'
+import { getTest } from '../src/data/testCatalog'
+import { suitabilityOf } from '../src/domain/testPreparation'
 import { openGuest } from './helpers'
 import { netz } from './ohneNetz'
 
@@ -12,7 +15,13 @@ const GUIDE = ['instructions', 'context']
 
 async function check(page: Page, path: string, open: boolean) {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  const fit = suitabilityOf(getTest(path.split('/')[2])!)
+  await expect(page.getByText('KYDON prüft nicht, ob dieser Test'), path).toHaveCount(1)
   for (const field of ALWAYS) {
+    if (field === 'suitability' && !fit) {
+      await expect(page.locator('[data-field="suitability"]'), `${path} ${field}`).toHaveCount(0)
+      continue
+    }
     const value = page.getByTestId('preparation').locator(`[data-field="${field}"] dd`)
     await expect(value, `${path} ${field}`).toBeVisible()
     expect(await value.evaluate((n) => !!n.closest('details')), `${path} ${field}`).toBe(false)
