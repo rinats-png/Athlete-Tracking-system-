@@ -138,7 +138,7 @@ const eintrag = (e) => {
     quelle: e.quelle,
     zeile: {
       id: e.id,
-      alter: { art: band.art, min: band.min, max: band.max, angabeQuelle: band.angabeQuelle, annahme: band.annahme, ...(band.abgeleitet ? { abgeleitet: band.abgeleitet } : {}) },
+      alter: { art: band.art, min: band.min, max: band.max, angabeQuelle: band.angabeQuelle, annahme: band.annahme, ...(band.abgeleitet ? { abgeleitet: band.abgeleitet } : {}), ...(band.gesamtspanne ? { gesamtspanne: band.gesamtspanne } : {}) },
       geschlecht: e.geschlecht,
       n: e.n ?? null,
       nUntergruppe: e.nUntergruppe ?? null,
@@ -727,7 +727,7 @@ function squatJump() {
       messverfahren: 'Squat Jump aus etwa 90° Kniebeugung, etwa 2 s gehalten, Hände an den Hüften, ohne Zusatzlast', geraet: 'Optische Messung (OptoJump Next)',
       bereich: 'Sportler verschiedener Sportarten und Niveaus',
       // Nur Erwachsene (Urteil Wissenschaft 1, 23.12.2026): Wie viele der 16- und 17-Jährigen aus dieser Sportart kommen, ist offen.
-      alter: { min: 18, max: 34, angabeQuelle: '23,5 ± 5,2 Jahre (16–34), alle Sportarten zusammen', abgeleitet: 'Spanne aller Sportarten der Studie, nicht der einzelnen; verglichen wird erst ab 18 Jahren.' },
+      alter: { min: 18, max: 34, angabeQuelle: '23,5 ± 5,2 Jahre (16–34), alle Sportarten zusammen', gesamtspanne: 'Spanne aller Sportarten der Studie, nicht der einzelnen; verglichen wird erst ab 18 Jahren.' },
       geschlecht: 'male',
       statistik: mittelSd('Mittelwert und Standardabweichung, Meter in Zentimeter umgerechnet', inCm('mean'), inCm('sd')),
       n: beide(`Jiménez ${kurz} n`, e('mean').n, b('mean').n), nBedeutung: 'Personen der Sportart und des Niveaus', qualitaet: 'C',

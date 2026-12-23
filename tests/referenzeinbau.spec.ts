@@ -330,12 +330,12 @@ test.describe('Gruppe C: Sprung und Wurf', () => {
       const bei = (alter: number) => selectReferences('squat_jump', { jumpHeightCm: 38.5, holdSeconds: 2 }, person(sportart, niveau, alter, optisch))
       for (const alter of [18, 24, 34]) {
         const sel = bei(alter)
-        expect([sel.all.map((c) => c.ruleId), sel.primary, sel.gap], `${sportart} ${alter}`).toEqual([[`sj2-jimenez-${sportart}-male`], null, sel.gap])
+        expect([sel.all.map((c) => c.ruleId), sel.primary, sel.gap], `${sportart} ${alter}`).toEqual([[`sj2-jimenez-${sportart}-male`], null, 'small_sample'])
         expect(sel.all[0].comparison.entry).toMatchObject({ orientationOnly: true, method: 'mean' })
         expect(sel.all[0].comparison.entry.cohortLabel.de).toContain('Spanne aller Sportarten')
       }
       for (const alter of [16, 17, 35]) expect(bei(alter).all, `${sportart} ${alter}`).toEqual([])
-      expect(REFERENZBASIS.eintraege.find((e) => e.id === `sj2-jimenez-${sportart}-male`)!.alter).toMatchObject({ annahme: null, abgeleitet: expect.stringContaining('aller Sportarten') })
+      expect(REFERENZBASIS.eintraege.find((e) => e.id === `sj2-jimenez-${sportart}-male`)!.alter).toMatchObject({ annahme: null, gesamtspanne: expect.stringContaining('aller Sportarten') })
     }
     expect(referenceAt('sj2-jimenez-handball-male', '2026-12-23T16:00', REFERENCES)).toMatchObject({ mean: 35, ageMin: 16 })
   })
@@ -769,8 +769,17 @@ test('Reihenfolge: bei den Kraftübungen steht die eigene Gewichtsklasse vor der
 })
 
 test('Handball: Altersklassen ohne Stichtag in der Quelle vergleichen nicht (B1)', () => {
-  expect(REFERENCES.filter((e) => e.id?.startsWith('sprung-') && /jfmk11030250/.test(e.source.study))).toEqual([])
+  // Im Bestand stehen sie, in den Vergleichen nicht.
+  expect(REFERENZBASIS.eintraege.filter((e) => e.id.startsWith('slj-krichen-'))).toHaveLength(6)
+  expect(eintraege('slj-krichen-')).toEqual([])
   expect(selectReferences('standing_broad_jump', { distanceM: 1.4 }, person('handball', 'competitive', 11, { method: 'tape_measure', protocolVersion: '1.0' })).gap).toBe('age_open')
+})
+
+test('Altersgrenze ohne gedruckte Zahl: nur diese fünf Einträge dürfen ohne Annahme vergleichen (N2)', () => {
+  // Wer einen Eintrag hinzufügt, braucht vorher das Urteil, dass die Grenze zwingend folgt.
+  const mit = (feld: 'abgeleitet' | 'gesamtspanne') => REFERENZBASIS.eintraege.filter((e) => e.alter[feld] != null).map((e) => e.id).sort()
+  expect(mit('abgeleitet')).toEqual(['cooper-finnland-2011-male', 'vo2max-hunt3-female-70plus', 'vo2max-hunt3-male-70plus'])
+  expect(mit('gesamtspanne')).toEqual(['sj2-jimenez-football-male', 'sj2-jimenez-handball-male'])
 })
 
 test('5-10-5: Das mittlere Alter der Gruppe steht im sichtbaren Namen (B2)', () => {

@@ -425,6 +425,7 @@ test('RS-1: am Ergebnis steht, wenn kein früherer Referenzstand gespeichert ist
     { ...ohne, id: 'heute', reference: stamp },
     // Damals mit 41 Jahren eingeordnet, etwa vor der Korrektur des Geburtsdatums.
     { ...ohne, id: 'damals', reference: { ruleId: 'grip-intl-male-40-44', referenceVersion: REFERENCE_VERSION } },
+    { ...ohne, id: 'gleicherTag', reference: { ruleId: 'grip-intl-male-40-44', referenceVersion: '2026-12-23T18:00' } },
   ]
   const data = emptyData()
   Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1980-01-01' })
@@ -449,6 +450,10 @@ test('RS-1: am Ergebnis steht, wenn kein früherer Referenzstand gespeichert ist
   await expect(page.getByTestId('reclassified')).toContainText('Damals verglichen mit')
   await expect(page.getByTestId('former-rating')).toContainText(/P\d+/)
   await expect(page.getByTestId('reference-state')).toHaveCount(0)
+  // Zwei Stände vom selben Tag: Erst die Uhrzeit unterscheidet sie.
+  await page.goto('/ergebnis/gleicherTag', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('reclassified')).toContainText('18:00')
+  await expect(page.getByTestId('reclassified')).toContainText('19:00')
   // Ansehen trägt nichts nach.
   const danach = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].results)
   expect(danach.find((r: { id: string }) => r.id === 'ohne').reference ?? null).toBeNull()

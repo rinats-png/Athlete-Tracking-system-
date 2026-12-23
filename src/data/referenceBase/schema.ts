@@ -158,6 +158,8 @@ export const eintragSchema = z.strictObject({
     annahme: textOderNull,
     /** Grenze, die aus anderen Angaben der Quelle zwingend folgt: weder gedruckt noch gesetzt. */
     abgeleitet: text.optional(),
+    /** Gedruckt ist nur die Spanne der ganzen Stichprobe, nicht die der Teilgruppe: Die Ränder sind für diese Gruppe nicht belegt. */
+    gesamtspanne: text.optional(),
   }),
   geschlecht: z.enum(['male', 'female', 'all']),
   // Verlangte Merkmale: was hier steht, muss bei der Person bekannt sein und passen.

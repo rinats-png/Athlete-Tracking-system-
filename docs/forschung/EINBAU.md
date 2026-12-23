@@ -208,7 +208,7 @@ Quellen eine dritte (`zweitlesung/`). Jede übernommene Zelle ist in allen vorha
 | Rudern 2000 m | Podstawski 2022 (Zeit, Verein, 15–18 J.), Suszter 2026 (Watt, Elite, Männer) | Einheit Dezimalminuten, Dämpfer und Vorermüdung offen | in Sekunden umgerechnet; Verfahren Ergometer-Anzeige; Niveau verlangt; ab 19 bis 39 angenommen | Mittelwert |
 | Schwimmen 50, 100, 400 m Freistil, 100 m Rücken, Brust, Schmetterling | Born 2022, Europa, 10–26 J. | Bahnlänge; Wettkampf oder Test | Vorgaben 25-m-Bahn und Wettkampfzeit; nur Querschnitt; Quelle nutzt Jahresbestzeiten | **Gesperrt**, bis der Betreiber über die Rechte an der Ergebnisdatenbank entschieden hat (`rechte_offen` in `referencesBase.ts`); danach Orientierung |
 | Unterarmstütz | Tremblay 2018 (CAPL), Kanada, 8–12 J. | Abbruchregel | Vorgabe «eine Korrektur erlaubt» | Orientierung |
-| Wingate 30 s | Nikolaidis 2018, Fussball, Griechenland, Männer | Bremslast | Vorgabe 7,5 %; Bremsart im Hinweis, die App fragt sie nicht ab; 21 J. (28 Personen) fehlt; ab 22 bis 39 angenommen | Orientierung |
+| Wingate 30 s | Nikolaidis 2018, Fussball, Griechenland, Männer | Bremslast | Vorgabe 7,5 %; Bremsart im Hinweis, die App fragt sie nicht ab; 21 J. (28 Personen) fehlt; 22 bis 39 laut Zusammenfassung und Schluss der Quelle | Orientierung |
 | Griffkraft stehend, Arm gestreckt | Pratt 2021 (GenoFit), Irland, 18–79 J. | Haltung; Kennzahl | eigene Haltung «Stehend, Arm gestreckt»; neue Kennzahl «Mittel beider Hände» | Orientierung |
 
 Schwimmen gilt für die vier Beckendisziplinen, nicht für Freiwasser oder Triathlon. Ob die Quelle das Alter nach Jahrgang zählt, nennt sie nicht (Hinweis am Vergleich).

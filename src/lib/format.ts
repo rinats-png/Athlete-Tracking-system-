@@ -134,6 +134,13 @@ export function formatDate(iso: string | null | undefined, locale: AppLocale): s
  */
 const CALENDAR_DAY = /^\d{4}-\d{2}-\d{2}(T12:00(:00(\.000)?)?Z)?$/
 
+/** Referenzstand; tragen zwei verschiedene Stände denselben Tag, steht die Uhrzeit dabei. */
+export function formatVersion(version: string | null | undefined, other: string, locale: AppLocale): string {
+  const day = formatDate(version, locale)
+  if (!version || version === other || version.slice(0, 10) !== other.slice(0, 10) || !version.includes('T')) return day
+  return `${day}, ${new Date(version).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}`
+}
+
 /** "vor 3 Monaten" — im Diagnostikkontext die wichtigere Zeitangabe. */
 export function formatRelativeMonths(iso: string | null | undefined, locale: AppLocale): string {
   if (!iso) return '—'

@@ -31,7 +31,7 @@ import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { metricLabelKey } from '@/domain/metricLabel'
 import { assessQuality } from '@/domain/dataQuality'
 import { formulaFor } from '@/domain/formulaRegistry'
-import { formatDate, formatNumber, formatSigned } from '@/lib/format'
+import { formatDate, formatVersion, formatNumber, formatSigned } from '@/lib/format'
 import { formatReferenceValue, formatDerived, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
@@ -209,7 +209,7 @@ export function ResultScreen() {
           {reclassified && (
             <p className="mx-4 mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="reclassified" data-status={reclassified}>
               {reclassified === 'withdrawn' && <strong className="block font-semibold">{t('rating.ruleWithdrawn')}</strong>}
-              {t(`result.${reclassified}`, { version: formatDate(result.reference?.referenceVersion, locale), current: formatDate(REFERENCE_VERSION, locale) })}
+              {t(`result.${reclassified}`, { version: formatVersion(result.reference?.referenceVersion, REFERENCE_VERSION, locale), current: formatVersion(REFERENCE_VERSION, result.reference?.referenceVersion ?? '', locale) })}
               {former && ` ${t('result.formerGroup', { group: pick(former.comparison.entry.cohortLabel, locale) })}`}
               {former && (former.level || former.comparison.band || rankShort(former.comparison)) && (
                 <span className="block" data-testid="former-rating">

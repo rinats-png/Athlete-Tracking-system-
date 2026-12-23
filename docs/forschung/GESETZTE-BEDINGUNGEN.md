@@ -23,12 +23,12 @@ Seit Commit 34b93e03 ohne Vergleich. **Entschieden am 23.12.2026 (Urteil Wissens
 
 Zusammen waren es 21 Vergleiche; Squat Jump (2) und Wingate Erwachsene (1) sind wieder frei. Sechs Tests bleiben ohne ihren einzigen Fremdvergleich.
 
-**Berichtigung `wingate_fussball_erw`:** Die Obergrenze 39 ist nicht von KYDON gesetzt. Zusammenfassung und Schlussfolgerung der Quelle nennen «a single adult age group (22–39 years old)», nur die Tabelle schreibt «≥ 22». Unsere erste Lesung hatte das übersehen. Referenzdatenbank 2 hat die Stellen am Original bestätigt. Die Gruppe gehört damit nicht unter A und vergleicht seit T19:00 wieder.
+**Berichtigung `wingate_fussball_erw`:** Die Obergrenze 39 ist nicht von KYDON gesetzt. Zusammenfassung und Schlussfolgerung der Quelle nennen «a single adult age group (22–39 years old)», nur die Tabelle schreibt «≥ 22». Unsere erste Lesung hatte das übersehen. Referenzdatenbank 2 hat die Stellen am Original bestätigt. Der Methodenteil widerspricht: Dort heissen die Altersgruppen «from 11 to 35 years». KYDON folgt Zusammenfassung und Schluss, die dieselbe Zahl nennen. Die Gruppe gehört damit nicht unter A und vergleicht seit T19:00 wieder.
 
 ## B. Aus Angaben der Quelle abgeleitet
 
 Fachlich geprüft durch Wissenschaft 1 (`PRUEFUNG-ZUSATZVARIANTEN.md` auf `cloud/s-varianten-pruefung`; KI-Prüfung, keine Fachfreigabe).
-Zulässige Ableitungen stehen im Bestand unter `alter.abgeleitet`, weder als gedruckt noch als Annahme.
+Zulässige Ableitungen stehen im Bestand unter `alter.abgeleitet`, weder als gedruckt noch als Annahme. Beim Squat Jump folgt die Grenze nicht zwingend; er trägt den eigenen Vermerk `alter.gesamtspanne`. Welche Einträge das dürfen, hält ein Prüffall fest.
 
 | Test | Gruppe | Quelle | Die Quelle nennt | KYDON hat daraus gelesen | Ergebnis |
 |---|---|---|---|---|---|
