@@ -491,8 +491,8 @@ test.describe('Erholung', () => {
     near(c.z, r1((week(0) - m) / Math.max(1.4826 * med(base.map((v) => Math.abs(v - m))), 30)), 1e-9)
     expect(c.marker).toBe(false) // Last hat keine «bedenkliche» Richtung
     // HRV: je Tag die späteste Beobachtung
-    const obs: Any[] = [...Array(10).keys()].map((i) => ({ key: 'hrv_rmssd_ms', observedAt: `${add(TODAY, -1 - i)}T06:00:00.000Z`, value: 50 }))
-    obs.push({ key: 'hrv_rmssd_ms', observedAt: `${TODAY}T05:00:00.000Z`, value: 10 }, { key: 'hrv_rmssd_ms', observedAt: `${TODAY}T07:00:00.000Z`, value: 45 })
+    const obs: Any[] = [...Array(10).keys()].map((i) => ({ key: 'hrv_rmssd_ms', observedAt: new Date(`${add(TODAY, -1 - i)}T06:00:00`).toISOString(), value: 50 }))
+    obs.push({ key: 'hrv_rmssd_ms', observedAt: new Date(`${TODAY}T05:00:00`).toISOString(), value: 10 }, { key: 'hrv_rmssd_ms', observedAt: new Date(`${TODAY}T07:00:00`).toISOString(), value: 45 })
     const h = readinessContext([], obs, TODAY).components.find((k) => k.key === 'hrv')!
     near(h.current, 45, 0)
     near(h.z, -2.5, 1e-9) // (45 − 50) / Mindestbreite 2
@@ -1194,7 +1194,7 @@ test.describe('Lauf', () => {
     for (const pace of [180, 241, 300, 415]) for (const d of [200, 400, 1000, 1600]) near(tp.segmentTargetS(pace, d), Math.round((pace * d) / 1000), 0)
     near(tp.paceFromKnownDistance(1600, 400), 250, 1e-9)
     expect(tp.paceFromKnownDistance(0, 400)).toBeNull()
-    const cooper = tp.timeTrialOf({ testSlug: 'cooper_12min', performedAt: `${TODAY}T10:00:00Z`, values: { distanceM: 2800 } })!
+    const cooper = tp.timeTrialOf({ testSlug: 'cooper_12min', performedAt: new Date(`${TODAY}T10:00:00`).toISOString(), values: { distanceM: 2800 } })!
     expect([cooper.distanceM, cooper.seconds]).toEqual([2800, 720])
     near(tp.timeTrialOf({ testSlug: 'run_1_5_mile', performedAt: TODAY, values: { durationSeconds: 600 } })?.distanceM, 1.5 * 1609.344, 0.1)
     const rule: Any = { minM: 1500, maxM: 42195, maxAgeDays: 365, exponent: 1.06, review: { state: 'reviewed' } }
@@ -2461,7 +2461,7 @@ test.describe('Hinweisregeln', () => {
     const sleep = (low: number) => [...Array(20).keys()].map((i) => entry(add(TODAY, -i), [], { sleepHours: i < low ? 4 : 8 }))
     expect(hit(ctx({ diary: sleep(3) }), 'sleep_deviation')[0].values).toEqual({ days: 3, of: 4 })
     expect(hit(ctx({ diary: sleep(2) }), 'sleep_deviation')).toHaveLength(0)
-    const obs = (key: string, high: number, val: number) => [...Array(20).keys()].map((i) => ({ key, observedAt: `${add(TODAY, -i)}T12:00:00.000Z`, value: i < high ? val : 50 }) as Any)
+    const obs = (key: string, high: number, val: number) => [...Array(20).keys()].map((i) => ({ key, observedAt: new Date(`${add(TODAY, -i)}T12:00:00`).toISOString(), value: i < high ? val : 50 }) as Any)
     expect(hit(ctx({ observations: obs('hrv_rmssd_ms', 3, 20) }), 'hrv_deviation')).toHaveLength(1)
     expect(hit(ctx({ observations: obs('hrv_rmssd_ms', 2, 20) }), 'hrv_deviation')).toHaveLength(0)
     expect(hit(ctx({ observations: obs('resting_hr_bpm', 3, 60) }), 'rhr_deviation')).toHaveLength(1)
@@ -2509,6 +2509,8 @@ test.describe('Rückblick und Bericht', () => {
     const input: Any = { athlete: { profile: { sex: null, birthDate: null, sportId: null, reminderIntervalDays: {}, weeklyTarget: { sessions: null, loadAU: null } }, results: [], workouts: [], diary }, reminders: settings, trainingBlocks: [block] }
     const week = sum([...Array(7).keys()].map((i) => (60 + i) * 5))
     const prior = sum([...Array(28).keys()].map((i) => (67 + i) * 5))
+    // Ortsmittag: Das Tagebuch zählt Kalendertage, TODAY muss in jeder Zeitzone der heutige sein.
+    const asOf = new Date(`${TODAY}T12:00:00`)
     const all = weeklyReport(input, 'athlete', asOf)
     const f = (k: string) => all.facts.find((x) => x.key === k)!.params
     expect(f('load')).toEqual({ week, mean: r1(prior / 4) })

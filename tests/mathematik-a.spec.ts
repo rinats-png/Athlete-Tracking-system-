@@ -161,6 +161,8 @@ const r2d = (v: number) => Math.round(v * 100) / 100
 
 const DAY = 86_400_000
 const iso = (day: number, hour = 12) => new Date(Date.UTC(2025, 0, 1, hour) + day * DAY).toISOString()
+/** Ortszeit statt UTC: wo die App Kalendertage zählt, muss der Tag in jeder Zeitzone derselbe sein. */
+const ortszeit = (day: number, hour = 12) => new Date(2025, 0, 1 + day, hour).toISOString()
 let counter = 0
 function res(testSlug: string, score: number | null, day: number, extra: Partial<StoredResult> = {}): StoredResult {
   const t = TEST_CATALOG.find((x) => x.slug === testSlug)!
@@ -467,14 +469,14 @@ test.describe('Veränderungsregel', () => {
 
   test('A-14b je Tag zählt die letzte Messung, der eigene Tag nicht', () => {
     // vier Versuche am Tag 1, je einer an Tag 8, 15, 22; bewertet an Tag 29
-    const list = [...[50, 51, 52, 53].map((x, i) => res('plank_hold', x, 1, { performedAt: iso(1, 8 + i) })), res('plank_hold', 60, 8), res('plank_hold', 58, 15), res('plank_hold', 62, 22), res('plank_hold', 80, 29)]
+    const list = [...[50, 51, 52, 53].map((x, i) => res('plank_hold', x, 1, { performedAt: ortszeit(1, 8 + i) })), ...[[60, 8], [58, 15], [62, 22], [80, 29]].map(([x, d]) => res('plank_hold', x, d, { performedAt: ortszeit(d) }))]
     const now = list[list.length - 1]
     const window = Ch.comparisonWindow(Ch.earlierComparable(list, now), now)
     expect(window.map((x) => x.score)).toEqual([53, 60, 58, 62])
     const rep = Ch.changeReport(list, now)
     const want = Math.max(tExact(succDf(4)) * succSd([53, 60, 58, 62]) * Math.sqrt(1.25), 1)
     close(rep.detectable, want, want * 0.015)
-    const sameDay = [res('plank_hold', 50, 1), res('plank_hold', 70, 1, { performedAt: iso(1, 15) })]
+    const sameDay = [res('plank_hold', 50, 1, { performedAt: ortszeit(1) }), res('plank_hold', 70, 1, { performedAt: ortszeit(1, 15) })]
     expect(Ch.changeReport(sameDay, sameDay[1]).reason).toBe('same_day')
   })
 })
@@ -1041,8 +1043,8 @@ test.describe('Gruppe und Team', () => {
       const slug = lower ? 'sprint_10m' : 'plank_hold'
       const n = 1 + Math.floor(r() * 12)
       const v = series(r, n, lower ? 2 : 90, lower ? 0.1 : 15, lower ? 0.01 : 1)
-      const team = [...v.map((x, k) => athlete(`${k}`, [res(slug, x, 3)])), athlete('leer', [])]
-      const s = groupStats(team, slug, iso(3).slice(0, 10))
+      const team = [...v.map((x, k) => athlete(`${k}`, [res(slug, x, 3, { performedAt: ortszeit(3) })])), athlete('leer', [])]
+      const s = groupStats(team, slug, '2025-01-04')
       close(s.measured, n, 0)
       close(s.total, n + 1, 0)
       close(s.median, percentileInc(v, 0.5), 0.00501)
