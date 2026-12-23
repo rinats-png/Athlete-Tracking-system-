@@ -166,10 +166,12 @@ export interface CameraExercise {
  * dieser Umgebung nicht erreichbar). Aktuelle Fassung: Technical Rules Book
  * 2026 (Datei vom 1. Januar 2026; laut Schiedsrichterunterlage der IPF gültig
  * ab 1. März 2026, Änderung betrifft die Hantelablage, nicht die Tiefe).
+ * Nachtrag: Wortlaut am PDF 2026 (Version 3) gelesen; fachlich nicht
+ * abgezeichnet.
  * Bestätigt: die Grenze «Oberseite der Beine am Hüftgelenk tiefer als
  * Oberkante der Knie». Abweichung korrigiert: `rule` sagte «Hüftfalte» — das
  * ist die übliche Trainersprache, nicht der Wortlaut. `fullTextChecked` und
- * `review` bleiben, bis jemand das PDF gelesen und fachlich abgezeichnet hat.
+ * `review` bleiben, bis jemand die Näherung fachlich abgezeichnet hat.
  */
 export const CAMERA_SOURCES: Record<string, TrainingSource> = {
   ipf_technical_rules: {
@@ -184,7 +186,7 @@ export const CAMERA_SOURCES: Record<string, TrainingSource> = {
 const same = (point: BodyPoint): PointRef => ({ point, side: 'same' })
 const mid = (point: BodyPoint): PointRef => ({ point, side: 'mid' })
 
-/** Hüfte tiefer als Knie (seitlich). */
+/** Hüfte tiefer als Knie (seitlich). Näherung an die IPF-Regel über Gelenkpunkte; kein Regelurteil. */
 const DEPTH: PositionCondition = { feature: 'depthReached', window: 'rep', test: { kind: 'below', a: same('hip'), b: same('knee') } }
 
 export const IPF_SQUAT_DEPTH: TechniqueCriterion = {
@@ -198,7 +200,7 @@ export const IPF_SQUAT_DEPTH: TechniqueCriterion = {
     'Wettkampfregel des Kraftdreikampfs, keine Aussage über Gesundheit oder Trainingswirkung.',
     'Hüft- und Kniepunkt sind Gelenkmitten, nicht Oberseite der Beine am Hüftgelenk und Knieoberkante; die Abweichung ist nicht vermessen.',
     'Nur seitlich und mit aufrechtem Telefon; eine geneigte Kamera verschiebt die Grenze.',
-    'Wortlaut am 28.10.2026 nur aus Suchauszügen der Fassungen 2021/2024/2026 bestätigt; das PDF selbst ist nicht gelesen.',
+    'Wortlaut am PDF 2026 (Version 3) gelesen; fachlich nicht abgezeichnet.',
   ],
   review: { state: 'unreviewed' },
 }

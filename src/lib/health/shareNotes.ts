@@ -1,6 +1,6 @@
 import type { HealthCategory } from '@/lib/store/schema'
 import type { StoredHealth } from '@/lib/store/localStore'
-import { LIST_OF, consentFor, grantsStanding, wasEverWithdrawn } from '@/domain/health'
+import { grantsStanding, wasEverWithdrawn } from '@/domain/healthConsent'
 import { fingerprint } from '@/domain/fingerprint'
 import { hashOf } from '@/domain/syncRecords'
 
@@ -27,11 +27,13 @@ export interface ShareNote {
   at?: string
   /** Was darin steht, als Fingerabdrücke: Eintrag und Fassung. Fehlt es, weiss niemand mehr, was der Trainer liest. */
   has?: Record<string, string>
+  /** Der Umschlag, der lief, als diese entstand. Kommt sie nicht an, läuft er weiter. */
+  over?: string
 }
 
 /** So viele bleiben je Kategorie und Trainer. Mehr als eine, weil ein Vermerk auch dasteht, wenn die Freigabe danach scheiterte. */
 const KEEP = 4
-/** Bei so vielen steht dabei, was darin ist. */
+/** Bei so vielen steht dabei, was darin ist, und bei der Freigabe, die sie ablösen sollten: eine von ihnen läuft. */
 const DETAILED = 2
 /** Mehr Einträge würden den Datensatz sprengen; dann gilt der Inhalt als unbekannt. */
 const MAX_ENTRIES = 1500
@@ -60,23 +62,21 @@ export function mergeNotes(...lists: (ShareNote[] | undefined)[]): ShareNote[] {
   for (const note of lists.flatMap((l) => l ?? [])) if (!all.get(note.e)?.has) all.set(note.e, note)
   const sorted = [...all.values()].sort((a, b) => b.n - a.n || (a.e < b.e ? -1 : 1))
   const count = new Map<string, number>()
-  return sorted.flatMap((note) => {
+  const running = new Set<string>()
+  const ranked = sorted.map((note) => {
     const pair = `${note.category}/${note.coachId}`
     const rank = (count.get(pair) ?? 0) + 1
     count.set(pair, rank)
-    if (rank > KEEP) return []
+    if (rank <= DETAILED && note.over) running.add(note.over)
+    return { note, rank }
+  })
+  return ranked.flatMap(({ note, rank }) => {
+    if (rank <= DETAILED || running.has(note.e)) return [note]
     const { has: _, ...head } = note
-    return [rank > DETAILED ? head : note]
+    return rank <= KEEP ? [head] : []
   })
 }
 export const sameNotes = (a: ShareNote[] | undefined, b: ShareNote[] | undefined): boolean => JSON.stringify(mergeNotes(a)) === JSON.stringify(mergeNotes(b))
-
-/** Die Zusagen hinter dem, was jetzt freigegeben würde. */
-export function grantsBehind(health: StoredHealth, category: HealthCategory): string[] {
-  const { grantedAt } = consentFor(health, category)
-  const entries: { grant?: string }[] = health[LIST_OF[category]]
-  return [...new Set([...entries.flatMap((e) => (e.grant ? [e.grant] : [])), ...(grantedAt ? [grantedAt] : [])])]
-}
 
 /** Ein ausstehender Entzug. Nur Person und Kategorie: ein Widerruf. */
 export interface Retraction {

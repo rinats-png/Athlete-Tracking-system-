@@ -71,8 +71,44 @@ export async function dropUnsent(at: string): Promise<void> {
 }
 
 /** Mit «alles löschen» geht der Inhalt (`clearBackup`) — dann auch die Einträge dazu, ausser den genannten. */
-export function forgetUnsent(keep: (copy: UnsentCopy) => boolean = () => false): void {
+export function forgetUnsent(keep: (copy: Pick<UnsentCopy, 'user'>) => boolean = () => false): void {
   writeList((list) => list.filter(keep))
+  writeEntering(readEntering().filter((e) => keep(e.copy)))
+}
+
+/**
+ * Was gerade eingetragen wurde und noch nicht in seiner Sicherung liegt.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: die Sicherung liegt in IndexedDB, und dorthin ist
+ * es immer ein Umweg. Lud jemand gleich nach dem Speichern neu, war die Eingabe
+ * weg. Hier steht sie sofort und so lange, bis die Sicherung sie hat; der nächste
+ * Start führt es zu Ende (`foreignKeep.ts`).
+ */
+export interface Entering {
+  id: string
+  /** Die Sicherung, in die es gehört. */
+  copy: Omit<UnsentCopy, 'count'>
+  more: StoredData
+  /** In welchem Reiter und wann: ein anderer mischt sich nicht ein, solange dieser vielleicht noch dran ist. */
+  tab: string
+  since: number
+}
+export const ENTERING_KEY = `${STORAGE_PREFIX}unsent.entering.v1`
+export function readEntering(): Entering[] {
+  try {
+    const list = JSON.parse(localStorage.getItem(ENTERING_KEY) ?? '[]') as unknown
+    return Array.isArray(list) ? (list as Entering[]) : []
+  } catch {
+    return []
+  }
+}
+export function writeEntering(list: Entering[]): void {
+  try {
+    if (list.length > 0) localStorage.setItem(ENTERING_KEY, JSON.stringify(list))
+    else localStorage.removeItem(ENTERING_KEY)
+  } catch {
+    /* Kein Platz: dann bleibt der Umweg über IndexedDB allein. */
+  }
 }
 
 export function onUnsentChange(listener: () => void): () => void {

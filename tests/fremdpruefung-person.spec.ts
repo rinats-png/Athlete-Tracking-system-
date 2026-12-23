@@ -4,7 +4,7 @@ import { decryptJson, deriveKey, newSalt, type HealthKeys } from '../src/lib/hea
 import type { StoredAthlete, StoredData, StoredLabEntry } from '../src/lib/store/localStore'
 import { exportAthlete, importAthlete } from '../src/lib/store/handover'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
-import { inhalt, liegtAufGeraet } from './zusageHilfen'
+import { antworte, inhalt, liegtAufGeraet } from './zusageHilfen'
 
 /**
  * Fremdprüfung zu G9 (gelöschte Person, `lib/supabase/healthPerson.ts`):
@@ -188,6 +188,11 @@ test('P6 dieselbe Person neu angelegt oder aus ihrer Athletendatei aufgenommen: 
       expect(r.ok).toBe(true)
       id = r.athleteId!
       a.act(() => r.data!)
+      // Seit U4: eine Zusage aus einer Datei gilt nie ohne Nachfrage. Vorher geht nichts hinaus, danach alles.
+      await both(a)
+      expect(await labsThere(server)).toEqual([])
+      expect(labsOf(a, id)).toEqual(['l1', 'l2'])
+      await antworte(a, id, 'lab', true)
     }
     expect(id).not.toBe('b2')
     const da = labsOf(a, id)

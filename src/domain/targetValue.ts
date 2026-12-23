@@ -31,14 +31,7 @@ export interface TargetValue {
   distance: number
 }
 
-/**
- * Umkehrung der Standardnormalverteilung.
- *
- * Näherung nach Beasley-Springer-Moro in der einfachen Form; die Genauigkeit
- * liegt bei rund 4·10⁻⁴ und damit weit unter dem, was eine Referenzgruppe
- * mit n = 300 überhaupt auflöst. Eine genauere Umkehrung würde eine
- * Genauigkeit vortäuschen, die die Quelle nicht hat.
- */
+/** Umkehrung der Standardnormalverteilung nach P. J. Acklam (rationale Näherung). Abweichung im genutzten Bereich unter 1e-8. Die Genauigkeit der Referenzgruppe ist viel gröber. */
 function inverseNormalCdf(p: number): number {
   const clamped = Math.min(0.9999, Math.max(0.0001, p))
   const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924]

@@ -23,10 +23,13 @@ import { i18nReady } from './i18n'
 import { setupPwaUpdates } from './lib/pwaUpdate'
 import { installErrorCapture } from './lib/errorCapture'
 import { ThemeProvider } from './lib/theme'
+import { finishClearing } from './lib/store/backup'
 import App from './App'
 
 // Erststart erkennen, bevor irgendetwas Bestand anlegt: wer neu ist, sieht keine «Neuerungen».
 initWhatsNew()
+// Ging das Fenster zu, während das Gerät geleert wurde: zu Ende räumen (lib/store/backup.ts).
+void finishClearing()
 // Muss vor dem Rendern laufen: die Registrierung soll nicht auf React warten.
 setupPwaUpdates()
 // Eigene Fehlererfassung — schickt nur mit Einwilligung (lib/errorCapture.ts).

@@ -2,30 +2,49 @@ import type { ReferenceEntry } from '@/data/references'
 import type { TestDefinition } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
 import { exclusionOf, metricKeysFor, selectReferences, type RatingContext, type RatingGap, type SubjectContext } from '@/domain/referenceSelection'
+import { startsWithoutConfirmation } from '@/domain/testEffort'
 
 /**
  * Vor dem Test: zwei reine Fragen an den Katalog, ohne React und Speicher.
  */
 
 /**
- * Tests, die nach ihrem eigenen Katalogtext NICHT an die Leistungsgrenze
- * gehen: Reaktion am Bildschirm, Talk-Test (erste Schwelle), submaximaler
- * Effizienztest, Herzfrequenzdrift im ruhigen Tempo.
- *
- * Die Liste ist bewusst die Ausnahme: ein neuer Test verlangt die
- * Bestätigung, bis jemand ihn hier begründet einträgt.
+ * Maximal- oder Ausbelastungstest: Start nur nach ausdrücklicher Bestätigung.
+ * Die Ausnahmen stehen in `domain/testEffort.ts`.
  */
-const SUBMAXIMAL = new Set([
-  'reaction_simple_tap',
-  'reaction_choice_tap',
-  'vt1_talk_test',
-  'submax_efficiency_bike',
-  'hr_drift_test',
+export function needsEffortConfirmation(test: Pick<TestDefinition, 'slug'>): boolean {
+  return !startsWithoutConfirmation(test.slug)
+}
+
+/**
+ * Schwere Belastungen ausserhalb der Dimension Ausdauer, die im Freien oder
+ * warm stattfinden können. KYDON-Regel, nicht wissenschaftlich geprüft.
+ */
+const HOT_LOADS = new Set([
+  'murph',
+  'loaded_march',
+  'sled_push',
+  'sled_drag',
+  'sprint_drag_carry',
+  'casualty_drag_20m',
+  'obstacle_course_sim',
+  'hyrox_simulation',
+  'stair_climb',
+  'repeated_sprint_ability',
+  'repeated_sprint_bike',
+  'cindy_20min_amrap',
+  'assault_bike_10min_cal',
+  'combat_rounds',
+  'grappling_circuit_5min',
+  'sandbag_lunges_100m',
+  'burpee_broad_jump_80m',
+  'row_1000m',
+  'farmers_carry',
 ])
 
-/** Maximal- oder Ausbelastungstest: Start nur nach ausdrücklicher Bestätigung. */
-export function needsEffortConfirmation(test: Pick<TestDefinition, 'slug'>): boolean {
-  return !SUBMAXIMAL.has(test.slug)
+/** Zeigt die Vorbereitung den Hinweis zur Hitze? Keine Gradzahl. */
+export function heatSensitive(test: Pick<TestDefinition, 'slug' | 'dimension'>): boolean {
+  return test.dimension === 'endurance' || HOT_LOADS.has(test.slug)
 }
 
 export type ReferencePerson = RatingContext

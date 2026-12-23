@@ -1,4 +1,4 @@
-import { LIST_OF } from '@/domain/health'
+import { LIST_OF } from '@/domain/healthConsent'
 import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
 import type { StoredHealth } from '@/lib/store/localStore'
 

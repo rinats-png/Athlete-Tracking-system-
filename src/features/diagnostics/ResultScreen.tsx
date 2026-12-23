@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import { isMetricShown } from '@/domain/retiredMetrics'
+import { statedMethod } from '@/domain/protocolMatch'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -19,6 +21,7 @@ import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { rateResult } from '@/domain/rating'
+import { SideBlock } from '@/features/diagnostics/SideBlock'
 import { GroupStandingPanel, MeaningPanel } from './MeaningPanel'
 import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
@@ -134,10 +137,10 @@ export function ResultScreen() {
                 {t('result.dataQuality')}: {t(`quality.status.${quality.status}`)} — {quality.reasons.map((r) => t(r)).join(' ')}
               </p>
             )}
-            {test.derivedMetrics.some((key) => result.metrics[key] != null) && (
+            {test.derivedMetrics.some((key) => isMetricShown(key) && result.metrics[key] != null) && (
               <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3 text-[12px]">
                 {test.derivedMetrics
-                  .filter((key) => result.metrics[key] != null)
+                  .filter((key) => isMetricShown(key) && result.metrics[key] != null)
                   .map((key) => (
                     <div key={key} className="contents">
                       <dt className="text-ink-muted">
@@ -156,6 +159,7 @@ export function ResultScreen() {
                   ))}
               </dl>
             )}
+            <SideBlock results={data.results} result={result} />
             <AgeNote result={result} />
             {result.notes && <p className="mt-3 text-[12px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
             {isOutdatedProtocol(result) ? (
@@ -261,7 +265,7 @@ export function ResultScreen() {
             </div>
           </Disclosure>
           {/* Auch ohne passende Gruppe (etwa ohne Alter) bleibt die Kennzahl erklärt. */}
-          <MetricMeaning metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => result.metrics[key] != null) ?? test.primaryMetric} />
+          <MetricMeaning metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && result.metrics[key] != null) ?? test.primaryMetric} />
         </Panel>
 
         <Panel className="lg:col-span-2">
@@ -595,7 +599,7 @@ function ProtocolLine({ result, documented }: { result: StoredResult; documented
   const parts = [
     t('protocol.version', { version: protocol.version }),
     // Wo das Verfahren zählt, steht es als eigene Zeile da — auch wenn es fehlt.
-    protocol.method && !asksMethod ? t(`protocol.methods.${protocol.method}`) : null,
+    !asksMethod && statedMethod(result) ? t(`protocol.methods.${statedMethod(result)}`) : null,
     protocol.tester ? `${t('protocol.tester')}: ${protocol.tester}` : null,
   ].filter(Boolean)
   return (

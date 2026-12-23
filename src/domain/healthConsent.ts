@@ -27,6 +27,8 @@ import type { StoredHealth } from '@/lib/store/localStore'
  * zurück und lässt nur die Listen weg; die Unterscheidung übersteht das. Nur für
  * die alten gilt noch die Zeit: sie sind widerrufen, wenn sie nicht nach dem
  * Widerruf liegen, denn jede neue Einwilligung überschrieb dort die frühere.
+ * Das gilt innerhalb EINES Stands. Kommen Zusage und Widerruf von zwei Seiten,
+ * die nichts voneinander wussten, sagt die Uhr nichts: dann ist sie unklar.
  *
  * WAS DIE ÄLTERE APP LIEST, steht in denselben zwei Feldern (`rowFrom`): ihr
  * gilt jeder Widerruf, der dasteht, als letztes Wort. Trägt `withdrawnAt` mehr
@@ -89,9 +91,13 @@ const grantId = (at: string): string => at.replace('Z', `0${String(1 + Math.floo
  */
 const sameGrant = (a: string, b: string): boolean => a === b || (isMarked(a) !== isMarked(b) && ms(a) === ms(b))
 
-/** Der Zweifel an einer Zusage, die eine ältere App als unklar zurückschrieb. */
+/** Der Zweifel an einer Zusage einer älteren App: unklar zurückgeschrieben, oder neben einem Widerruf, der sie nicht kannte. */
 const unclear = (at: string) => `alt:${at}`
-/** Der Zweifel an einer Zusage aus einer Datei. Er fällt weg, sobald jemand sie kennt, der sie nicht aus einer Datei hat. */
+/**
+ * Der Zweifel an einer Zusage aus einer Datei. Er fällt weg, wenn dieselbe Person
+ * sie auf dem Gerät oder im Konto auch ohne Datei hat; dort erfährt sie auch von
+ * einem Widerruf. Für eine Kopie unter anderer Kennung gilt das nicht (`recognised`).
+ */
 const fromAFile = (at: string) => `datei:${at}`
 
 // --- Listen --------------------------------------------------------------------
@@ -129,7 +135,8 @@ function standing({ grants, withdrawals }: Lists, at: string): Standing {
 function endings({ grants, withdrawals }: Lists, at: string): string[] {
   const own = grantOf(grants, at)
   const id = own?.at ?? at
-  return withdrawals.filter((w) => w.grants.some((g) => sameGrant(g, id)) || (!isMarked(id) && !own?.knew.includes(w.at) && order(w.at, id) >= 0)).map((w) => w.at)
+  const byTime = !isMarked(id) && !own?.doubts.includes(unclear(id))
+  return withdrawals.filter((w) => w.grants.some((g) => sameGrant(g, id)) || (byTime && !own?.knew.includes(w.at) && order(w.at, id) >= 0)).map((w) => w.at)
 }
 const ofStanding = (lists: Lists, wanted: Standing): Grant[] => lists.grants.filter((g) => standing(lists, g.at) === wanted)
 const current = (lists: Lists): Grant | null => {
@@ -154,9 +161,18 @@ function rowFrom(category: HealthCategory, { grants, withdrawals }: Lists): Heal
   return { category, grantedAt: now?.at ?? null, withdrawnAt, version: now?.version ?? '', ...lists }
 }
 
+/** Die alten Zusagen aus `own`, die `other` nicht kennt, während es von einem Widerruf weiss, nach dessen Uhr sie widerrufen wären: unklar. */
+function strangers(own: Lists, other: Lists): Grant[] {
+  const news = other.withdrawals.filter((w) => !own.withdrawals.some((x) => x.at === w.at))
+  return own.grants.map((g) => {
+    const late = !isMarked(g.at) && !grantOf(other.grants, g.at) && news.some((w) => order(w.at, g.at) >= 0 && !g.knew.includes(w.at) && !w.grants.some((x) => sameGrant(x, g.at)))
+    return late ? { ...g, doubts: union(g.doubts, [unclear(g.at)]) } : g
+  })
+}
+
 function merged(a: Lists, b: Lists): Lists {
-  const grants = new Map(a.grants.map((g) => [g.at, g]))
-  for (const g of b.grants) {
+  const grants = new Map(strangers(a, b).map((g) => [g.at, g]))
+  for (const g of strangers(b, a)) {
     const own = grants.get(g.at) ?? [...grants.values()].find((x) => sameGrant(x.at, g.at))
     if (!own) grants.set(g.at, g)
     else {
@@ -204,7 +220,7 @@ export interface CategoryConsent {
 export function consentFor(health: StoredHealth, category: HealthCategory): CategoryConsent {
   const lists = listsOf(rowOf(health, category))
   const now = current(lists)
-  if (!now) return { category, state: 'missing', grantedAt: null, version: '' }
+  if (!now) return { category, state: lists.withdrawals.length > 0 ? 'withdrawn' : 'missing', grantedAt: null, version: '' }
   const its = standing(lists, now.at)
   const state = its === 'ended' ? 'withdrawn' : its === 'open' ? 'open' : now.version !== HEALTH_CONSENT_VERSION ? 'outdated' : 'granted'
   return { category, state, grantedAt: now.at, version: now.version }
@@ -225,6 +241,12 @@ export const wasEverWithdrawn = (c: HealthConsent | undefined): boolean => {
   return withdrawals.length > 0 || grants.some((g) => g.doubts.length > 0)
 }
 
+/** Die Zusagen, unter denen diese Einträge entstanden. Ohne Kennung kommt jede in Frage. */
+export function grantsUnder(health: StoredHealth, category: HealthCategory): string[] {
+  const list = listOf(health, category)
+  const now = activeGrant(health, category)
+  return union(labelsIn(list), now ? [now] : [], list.some((e) => !e.grant) ? listsOf(rowOf(health, category)).grants.map((g) => g.at) : [])
+}
 /** Wie es um die Zusagen steht, auf die sich etwas beruft. */
 export const grantsStanding = (c: HealthConsent | undefined, grants: string[]): Standing[] => grants.map((at) => standing(listsOf(c), at))
 /**
@@ -237,9 +259,15 @@ export const rewritten = (mine: HealthConsent | undefined, theirs: HealthConsent
   mine != null && isPlain(theirs) && (wasEverWithdrawn(mine) || listsOf(theirs).grants.some((g) => !grantOf(listsOf(mine).grants, g.at)))
 
 /**
- * Ob ein Eintrag gilt. Trägt er keine Kennung (eine ältere App lässt sie weg),
- * zählt wie dort, ob er bis zum letzten Widerruf erfasst war. Der Tag, für den er
- * gilt, zählt nie.
+ * Ob ein Eintrag gilt. Der Tag, für den er gilt, zählt nie.
+ *
+ * OHNE KENNUNG kommt er aus einer älteren App, und jedes Gerät muss ihn gleich
+ * beurteilen, wann immer er bei ihm ankommt. Gab es in der Kategorie nie einen
+ * Widerruf, gilt er wie sie. Sonst zählen die Zusagen älterer Apps, die vor ihm
+ * liegen; gibt es keine, die noch gilt, war er entweder bis zum letzten Widerruf
+ * erfasst und ist weg, oder danach, ohne von ihm zu wissen: dann ist er unklar.
+ * Eine neue Zusage kennt keine ältere App. Unklar ist er auch, wo gar keine
+ * Einwilligung steht.
  *
  * Ein Fall bleibt offen, obwohl die Zusage widerrufen ist: hier danach erfasst,
  * ohne vom Widerruf zu wissen, und inzwischen gibt es wieder eine Zusage. Die Uhr
@@ -250,23 +278,43 @@ export function entryStanding(health: StoredHealth, category: HealthCategory, en
   const createdAt = typeof entry?.createdAt === 'string' ? entry.createdAt : null
   const label = typeof entry?.grant === 'string' ? entry.grant : null
   const now = current(lists)
-  const state = now ? standing(lists, now.at) : lists.withdrawals.length > 0 ? 'ended' : 'valid'
+  const state = now ? standing(lists, now.at) : lists.withdrawals.length > 0 ? 'ended' : 'open'
   const by = (times: string[]) => {
     const last = newest(times)
     return last != null && createdAt != null && order(createdAt, last) > 0
   }
   if (!label) {
-    if (state === 'ended' || lists.withdrawals.length === 0) return state
-    return createdAt == null || by(lists.withdrawals.map((w) => w.at)) ? state : 'ended'
+    if (lists.withdrawals.length === 0) return state
+    const old = oldGrants(lists, createdAt).map((g) => standing(lists, g.at))
+    if (old.length > 0) return old.includes('valid') ? 'valid' : 'open'
+    return state !== 'ended' && (createdAt == null || by(lists.withdrawals.map((w) => w.at))) ? 'open' : 'ended'
   }
   const its = standing(lists, label)
   return its === 'ended' && state !== 'ended' && by(endings(lists, label)) ? 'open' : its
 }
 
+export interface HeldEntries {
+  category: HealthCategory
+  /** Die Kennungen der Einträge. */
+  entries: string[]
+}
+/** Je Kategorie die Einträge, die zurückgehalten sind, bis jemand antwortet. */
+export function heldEntries(health: StoredHealth): HeldEntries[] {
+  return HEALTH_CATEGORIES.flatMap((category) => {
+    const entries = listOf(health, category).flatMap((e) => (entryStanding(health, category, e) === 'open' ? [e.id] : []))
+    return entries.length > 0 ? [{ category, entries }] : []
+  })
+}
+
+/** Die Zusagen älterer Apps, unter denen ein Eintrag ohne Kennung entstanden sein kann und die niemand widerrufen hat. */
+const oldGrants = (lists: Lists, createdAt: string | null): Grant[] =>
+  lists.grants.filter((g) => !isMarked(g.at) && (createdAt == null || order(createdAt, g.at) >= 0) && standing(lists, g.at) !== 'ended')
+
 /** Je Kategorie, was unklar ist: wie viele Einträge hier darauf warten. Leer, wenn es nichts zu fragen gibt. */
 export function openConsents(health: StoredHealth): { category: HealthCategory; count: number }[] {
+  const held = new Map(heldEntries(health).map((h) => [h.category, h.entries.length]))
   return HEALTH_CATEGORIES.flatMap((category) => {
-    const count = listOf(health, category).filter((e) => entryStanding(health, category, e) === 'open').length
+    const count = held.get(category) ?? 0
     return count > 0 || consentFor(health, category).state === 'open' ? [{ category, count }] : []
   })
 }
@@ -305,14 +353,23 @@ const labelsIn = (list: Entry[]): string[] => list.flatMap((e) => (e.grant ? [e.
 /** Die Zusage, unter der hier gerade erfasst wird. */
 const activeGrant = (health: StoredHealth, category: HealthCategory): string | null => current(listsOf(rowOf(health, category)))?.at ?? null
 
-/** Einträge einer älteren Fassung bekommen die Zusage, unter der sie hier liegen. Vor allem, was neue Widerrufe bringt. */
+/**
+ * Einträge einer älteren Fassung bekommen die Zusage, unter der sie entstanden.
+ * Vor allem, was neue Widerrufe bringt. Kommt mehr als eine in Frage, bleiben sie
+ * ohne: sonst ergänzte jedes Gerät die, die es gerade kennt, und zwei Geräte
+ * beurteilten denselben Eintrag verschieden.
+ */
 export function labelled(health: StoredHealth): StoredHealth {
   let next = health
-  for (const { category } of health.consents) {
-    const grant = activeGrant(health, category)
-    const list = listOf(health, category)
-    if (!grant || list.every((e) => e.grant)) continue
-    next = withList(next, category, list.map((e) => (e.grant || entryStanding(health, category, e) === 'ended' ? e : { ...e, grant })))
+  for (const row of health.consents) {
+    const lists = listsOf(row)
+    const list = listOf(health, row.category)
+    if (list.every((e) => e.grant)) continue
+    const labels = list.map((e) => {
+      const grants = e.grant ? [] : lists.withdrawals.length === 0 ? lists.grants : oldGrants(lists, e.createdAt)
+      return grants.length === 1 ? { ...e, grant: grants[0].at } : e
+    })
+    if (labels.some((e, i) => e !== list[i])) next = withList(next, row.category, labels)
   }
   return next
 }
@@ -459,12 +516,31 @@ export function fromFile(health: StoredHealth): StoredHealth {
   return { ...labelled(health), consents }
 }
 
-/** Dieselben Zusagen, mit allem, was `known` von ihnen weiss, unter welcher Person auch immer: eine Datei legt sie unter neuer Kennung an. */
-export function recognised(health: StoredHealth, known: HealthConsent[][]): StoredHealth {
-  const rows = known.flat()
-  const consents = health.consents.map((c) => {
-    const own = listsOf(c).grants
-    return rows.filter((k) => k.category === c.category && listsOf(k).grants.some((g) => grantOf(own, g.at))).reduce((all, k) => mergeConsents([all], [k])[0], c)
+/** Ob hier noch eine Zusage aus einer Datei auf ihre Antwort wartet. */
+export const waitsFromFile = (consents: HealthConsent[]): boolean =>
+  consents.some((c) => {
+    const lists = listsOf(c)
+    return lists.grants.some((g) => g.doubts.includes(fromAFile(g.at)) && standing(lists, g.at) === 'open')
   })
-  return sameConsents(consents, health.consents) ? health : withoutWithdrawn({ ...health, consents })
+
+/**
+ * Was `known`, die Einwilligungen ANDERER Personen auf diesem Gerät, von denselben
+ * Zusagen weiss: eine Datei legt die Person vielleicht unter neuer Kennung an.
+ * Übernommen werden Widerrufe und was die Zusagen von ihnen wussten, nie eine
+ * Zusage und nie die Antwort auf die Nachfrage. Gälte die Kopie, weil das Original
+ * gilt, erführe sie von dessen Widerruf nichts mehr.
+ */
+export function recognised(consents: HealthConsent[], known: HealthConsent[][]): HealthConsent[] {
+  const next = consents.map((c) => {
+    const own = listsOf(c)
+    const others = known.flat().flatMap((k) => (k.category === c.category && listsOf(k).grants.some((g) => grantOf(own.grants, g.at)) ? [listsOf(k)] : []))
+    if (others.length === 0) return c
+    const grants = own.grants.map((g) => {
+      const same = others.flatMap((l) => grantOf(l.grants, g.at) ?? [])
+      return { ...g, knew: union(g.knew, ...same.map((x) => x.knew.filter((k) => k !== fromAFile(x.at)))), doubts: union(g.doubts, ...same.map((x) => x.doubts)) }
+    })
+    const { withdrawals } = others.reduce((all, l) => merged(all, { grants: [], withdrawals: l.withdrawals }), { grants: [], withdrawals: own.withdrawals })
+    return rowFrom(c.category, { grants, withdrawals })
+  })
+  return sameConsents(next, consents) ? consents : next
 }

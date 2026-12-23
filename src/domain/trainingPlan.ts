@@ -42,6 +42,8 @@ export interface PlanInput {
   disciplineId?: string | null
   phase: Phase
   trainingAgeYears: number | null
+  /** Lebensalter für Regeln mit Altersgrenze; fehlt = unbekannt. */
+  ageYears?: number | null
   /** Tage, an denen eine zusätzliche Einheit möglich ist (1 bis 7). */
   availableDays: number[]
   fixedSessions: FixedSession[]
@@ -162,7 +164,7 @@ export function planBlock(input: PlanInput): BlockPlan {
     // Erste passende Regel in der Reihenfolge der Intentionen; ungenutzte Regeln nur einmal je Block.
     const candidates: EvidenceRule[] = []
     for (const intent of INTENTS_FOR_DIMENSION[dimension]) {
-      candidates.push(...eligibleRules({ family: input.family, phase: input.phase, intent, mode: input.mode, trainingAgeYears: input.trainingAgeYears }, TRAINING_RULES).filter((r) => !used.has(r.id)))
+      candidates.push(...eligibleRules({ family: input.family, phase: input.phase, intent, mode: input.mode, trainingAgeYears: input.trainingAgeYears, ageYears: input.ageYears }, TRAINING_RULES).filter((r) => !used.has(r.id)))
     }
     if (candidates.length === 0) {
       skipped.push({ dimension, reason: 'no_rule', ruleId: null })

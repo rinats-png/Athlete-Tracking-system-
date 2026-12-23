@@ -175,7 +175,7 @@ liefert die sechs Achsen als 0–100-Werte in zwei Modi:
 Achse — die Grundlage für die Prozentangaben im Trainer-Report.
 
 Die Formeln der App (`src/lib/metrics/`) sind rein und getrennt vom UI:
-1RM nach Epley/Brzycki/Lombardi, VO2max nach Cooper und Léger, Sinclair,
+1RM nach Epley/Brzycki/Lombardi, VO2max nach Cooper und Léger,
 Ruder-Watt nach Concept2, Laktatschwelle und daraus abgeleitete Trainingszonen.
 
 ### ⚠ Referenzwerte sind Platzhalter

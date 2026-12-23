@@ -1,7 +1,7 @@
 import { getSupabase, isSupabaseConfigured } from './client'
 import { outgoing } from './outgoing'
 import { clearPeople, gonePeople, scopeOf } from './healthPerson'
-import { keyChange, readMemory, remember, rememberKeyChange } from './healthMemory'
+import { keyChange, othersKnow, readMemory, remember, rememberKeyChange } from './healthMemory'
 import { readHealthRun, writeHealthRun, type KnownRow } from './healthRun'
 import { noteRetraction } from './retractionQueue'
 import { claimStore, foreignHere, readEpoch, renewEpoch } from './syncState'
@@ -9,7 +9,7 @@ import { storedUser } from './session'
 import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
-import { doubtUnconfirmed, labelled, mergeConsents, rewritten } from '@/domain/health'
+import { doubtUnconfirmed, labelled, mergeConsents, recognised, rewritten, waitsFromFile } from '@/domain/healthConsent'
 import { asStored, deletedEntries, healthRecords, mergeHealth, metaData, metaOf, planHealthPush, recordStanding, restoredEntries, sameMeta, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
 import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
@@ -351,10 +351,13 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     // gemerkte Stand ist der von damals und sagt nicht, was sich hier geändert hat.
     const was = last?.consents.some((c) => !mine.health.consents.some((x) => x.category === c.category)) ? null : last
     // Dieses Gerät vergisst nicht, was es einmal wusste, gleich was der Bestand oder der Server davon noch trägt.
-    const memory = readMemory(uid)[athleteId]
+    const memories = readMemory(uid)
+    const memory = memories[athleteId]
     let consents = mergeConsents(mergeConsents(mine.health.consents, memory?.consents ?? []), last?.consents ?? [])
     // Ein neuer Schlüssel hat den Serverstand ersetzt: was dort nicht bestätigt ist, könnte widerrufen sein.
     if (memory?.key && memory.key !== metaId) consents = doubtUnconfirmed(consents, theirs?.consents ?? [], keyChange(metaId))
+    // Als Kopie aus einer Datei aufgenommen: ein Widerruf am Original trifft auch sie.
+    if (waitsFromFile(consents)) consents = recognised(consents, othersKnow(memories, athleteId))
     if (theirs && (memory?.key || last)) {
       const notes = [...(memory?.shares ?? []), ...(theirs.shares ?? [])]
       for (const c of theirs.consents) if (rewritten(consents.find((x) => x.category === c.category), c)) noteRetraction(athleteId, c.category, notes.flatMap((n) => (n.category === c.category ? [n.e] : [])))

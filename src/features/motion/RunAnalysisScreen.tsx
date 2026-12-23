@@ -133,19 +133,20 @@ export function RunAnalysisScreen() {
       const slow = tb.slowSource === 'none' && slowMotionSuspect(legFrequencyHz(tb.t, frames), tb.fileFps).suspect
       setPhase({ step: 'error', reason: slow ? 'slow_motion' : reason, source })
     }
+    // Bildrate und Ausfall aus derselben Zeitbasis: das Band bildet die Datei mit ihren Lücken nach.
     const conditions = { dropShare: tb.missingShare, jitter: jitterParam(tb.jitter) }
     const base = { source: source.kind, poses, meta, timebase: tb, detected, view }
     if (view === 'front' || view === 'back') {
       const fa = analyzeFrontal(tb.t, frames)
       if (!fa.ok) return failed(fa.reason)
-      const fband = await computeBand({ kind: 'front', frameRate: fa.frameRate, noiseRel: fa.noiseRel, opts: { conditions, runs: BAND_RUNS } }, onProgress, ctrl.signal)
+      const fband = await computeBand({ kind: 'front', frameRate: tb.nominalFps, noiseRel: fa.noiseRel, opts: { conditions, runs: BAND_RUNS } }, onProgress, ctrl.signal)
       if (!ctrl.signal.aborted) setPhase({ step: 'done', ev: { ...base, side: null, frontal: { analysis: fa, band: fband } } })
       return
     }
     const analysis = analyzeGait(tb.t, frames)
     if (!analysis.ok) return failed(analysis.reason)
     const band = await computeBand(
-      { kind: 'side', frameRate: analysis.frameRate, noiseRel: analysis.noiseFootPx / analysis.legLengthPx, opts: { conditions: { ...conditions, lowVisShare: analysis.uncertainLegShare }, kinematics: true, runs: BAND_RUNS } },
+      { kind: 'side', frameRate: tb.nominalFps, noiseRel: analysis.noiseFootPx / analysis.legLengthPx, opts: { conditions: { ...conditions, lowVisShare: analysis.uncertainLegShare }, kinematics: true, runs: BAND_RUNS } },
       onProgress,
       ctrl.signal,
     )
@@ -239,14 +240,14 @@ export function RunAnalysisScreen() {
     const warnings: GaitReport['warnings'] = []
     if (ev.side) {
       const report = gaitReport(ev.side.analysis, ev.side.band, { speedMs, seekTiming, droppedShare: ev.timebase.missingShare, interrupted: ev.poses.interrupted })
-      const profile = gaitProfile({ view: ev.view, fps: ev.timebase.effectiveFps, seekTiming, speedMs, hipRatio: ev.detected.hipRatio, side: { ...ev.side, report } })
+      const profile = gaitProfile({ view: ev.view, fps: ev.timebase.effectiveFps, seekTiming, speedMs, hipRatio: ev.detected.hipRatio, shoulderRatio: ev.detected.shoulderRatio, side: { ...ev.side, report } })
       return { report, profile }
     }
     if (ev.frontal) {
       if (ev.poses.interrupted) warnings.push('interrupted')
       if (seekTiming) warnings.push('seek_timing')
       if (ev.timebase.missingShare > 0.05) warnings.push('dropped_frames')
-      const profile = gaitProfile({ view: ev.view, fps: ev.timebase.effectiveFps, seekTiming, speedMs, hipRatio: ev.detected.hipRatio, frontal: ev.frontal })
+      const profile = gaitProfile({ view: ev.view, fps: ev.timebase.effectiveFps, seekTiming, speedMs, hipRatio: ev.detected.hipRatio, shoulderRatio: ev.detected.shoulderRatio, frontal: ev.frontal })
       return { report: frontalReport(ev.frontal.analysis, profile, warnings), profile }
     }
     return null

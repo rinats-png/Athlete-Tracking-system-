@@ -130,6 +130,7 @@ export const METHOD_CHOICES: Record<string, MeasurementMethod[]> = {
   shuttle_5_10_5: TIMING,
   shuttle_5x5m: TIMING,
   shuttle_4x10m: TIMING,
+  agility_505: TIMING,
   t_test_agility: TIMING,
   illinois_agility: TIMING,
   pencak_silat_agility: TIMING,
@@ -194,8 +195,8 @@ export const PROTOCOL_V1: Record<string, ProtocolSpec> = {
         'Léger (1988) version. A different version gives different levels and is a protocol deviation.',
       ),
       bi(
-        'Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Strecke.',
-        'Ends after two consecutive missed lines; the last fully completed shuttle counts.',
+        'Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Stufe.',
+        'Ends after two consecutive missed lines; the last fully completed stage counts.',
       ),
     ],
     standardise: [WARM_UP, RETEST],

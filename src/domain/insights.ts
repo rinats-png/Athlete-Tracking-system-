@@ -48,14 +48,7 @@ export interface AxisFinding {
 /** Ab welchem Abstand zum eigenen Mittel eine Achse überhaupt auffällt. */
 export const AXIS_GAP_THRESHOLD = 10
 
-/**
- * Wie stark ist eine Aussage belegt?
- *
- * Ausschliesslich eine Aussage über die Datenmenge, nicht über die
- * Trainingswissenschaft dahinter. Eine Achse mit drei Messungen aus zwei
- * Tests ist besser belegt als eine mit einer einzigen — mehr behauptet
- * diese Einstufung nicht.
- */
+/** Nur Datenmenge, keine Belegstärke; nicht als «belegt» anzeigen. AXIS_GAP_THRESHOLD ist eine eigene Setzung und nicht gegen den Messfehler geprüft. */
 function evidenceFrom(measurements: number): Evidence {
   if (measurements >= 3) return 'strong'
   if (measurements === 2) return 'moderate'
@@ -111,7 +104,7 @@ function axisFindings(axes: RadarAxis[], results: StoredResult[]): AxisFinding[]
   return scored
     .map((axis): AxisFinding => {
       const othersMean = (total - axis.score) / (scored.length - 1)
-      const measurements = axis.dimension ? (counts.get(axis.dimension) ?? 0) : axis.testCount
+      const measurements = axis.dimension ? (counts.get(axis.dimension) ?? 0) : (axis.measurementCount ?? axis.testCount)
       return {
         axisId: axis.axisId,
         dimension: axis.dimension,
@@ -339,15 +332,7 @@ export interface NextAssessmentSuggestion {
   overdue: boolean
 }
 
-/**
- * Vorschlag für den nächsten Testtermin.
- *
- * Der Abstand ist eine Voreinstellung dieser App und keine aus der Literatur
- * abgeleitete Vorgabe: er ist so gewählt, dass zwischen zwei Terminen
- * überhaupt eine Veränderung entstehen kann, die grösser ist als die
- * Messstreuung. Wer anders testen will, testet anders — der Vorschlag steht
- * nicht im Weg.
- */
+/** Voreinstellung dieser App, keine Quelle. Ob sich in 90 Tagen etwas über den Messfehler hinaus ändert, ist nicht geprüft. */
 export const DEFAULT_RETEST_INTERVAL_DAYS = 90
 
 export function nextAssessment(

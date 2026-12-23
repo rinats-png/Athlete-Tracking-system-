@@ -1,13 +1,13 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
-import { LIST_OF, grantsStanding, mergeConsents, wasEverWithdrawn } from '@/domain/health'
+import { LIST_OF, grantsStanding, mergeConsents, wasEverWithdrawn } from '@/domain/healthConsent'
 import { entryMark, isWithdrawal, mayRun, mergeNotes, type ShareNote } from '@/lib/health/shareNotes'
 import { hashOf } from '@/domain/syncRecords'
 import { sha256Hex } from './calendarFeed'
 import { readMemory } from './healthMemory'
 import { readServerMeta } from './healthMetaRow'
 import { mayLeave, outgoing } from './outgoing'
-import { noteEnded, readRetractions, writeRetractions } from './retractionQueue'
+import { noteEnded, readRetractions, removedSoFar, writeRetractions } from './retractionQueue'
 import { storedUser } from './session'
 import { placeCopy } from './shareCopy'
 
@@ -66,7 +66,7 @@ export const withdrawalsOf = (store: Store): string =>
  * `end`: durch den eigenen Widerruf, `unclear`: weil niemand sagen kann, ob die
  * Zusage noch gilt, `entry`: weil Gelöschtes darin stehen kann.
  */
-type Verdict = 'stays' | 'end' | 'unclear' | 'entry' | { without: ShareNote; athlete: StoredAthlete | undefined }
+type Verdict = 'stays' | 'end' | 'unclear' | 'entry' | { without: ShareNote }
 
 /** Nie zwei zugleich: ein verspäteter Entzug träfe sonst eine Freigabe, die danach erteilt wurde. */
 let running: Promise<boolean> = Promise.resolve(true)
@@ -131,7 +131,7 @@ async function retract(store: () => Store): Promise<boolean> {
     const queued = (pending?.ids ?? []).filter((id) => !present.has(id))
     if (its?.has) {
       const { has } = its
-      return [...queued, ...removed.map((m) => m.id)].some((id) => entryMark(id) in has) ? { without: its, athlete } : 'stays'
+      return [...queued, ...removed.map((m) => m.id)].some((id) => entryMark(id) in has) ? { without: its } : 'stays'
     }
     // Der Inhalt ist unbekannt: weg muss sie, wenn das Gelöschte darin stehen kann.
     const since = its?.at ?? share.updated_at
@@ -139,15 +139,17 @@ async function retract(store: () => Store): Promise<boolean> {
   }
 
   /** Die Abschrift ohne das Gelöschte. `end`: das geht hier nicht. */
-  const shorten = async (share: ShareHead, { has, at }: ShareNote, athlete: StoredAthlete | undefined): Promise<'done' | 'open' | 'end'> => {
-    if (!athlete || !own() || !at) return 'end'
+  const shorten = async (share: ShareHead, { e, has, at }: ShareNote): Promise<'done' | 'open' | 'end'> => {
     const from = await outgoing('store')
+    // Wie die Person jetzt dasteht: seit dem Nachsehen kann noch etwas gelöscht worden sein.
+    const athlete = own() ? store().athletes.find((a) => a.id === share.athlete_id) : undefined
+    if (!athlete || !at) return 'end'
     if (!from.ok || from.userId !== userId) return 'open'
     const category = share.category as HealthCategory
     const outcome = await placeCopy(
       from,
       athlete.health,
-      { athleteId: athlete.id, category, coachId: share.coach_id, takenAt: at },
+      { athleteId: athlete.id, category, coachId: share.coach_id, takenAt: at, over: e, since: removedSoFar(userId) },
       (row) => from.send((db) => db.from('health_shares').update(row).eq('owner_id', userId).eq('coach_id', share.coach_id).eq('athlete_id', athlete.id).eq('category', category).eq('updated_at', share.updated_at).select('updated_at')),
       (entry) => has?.[entryMark((entry as { id: string }).id)] === hashOf(entry),
     )
@@ -161,7 +163,7 @@ async function retract(store: () => Store): Promise<boolean> {
     if (verdict === 'stays') continue
     let settled = false
     if (verdict && typeof verdict === 'object') {
-      const outcome = await shorten(share, verdict.without, verdict.athlete)
+      const outcome = await shorten(share, verdict.without)
       settled = outcome === 'done'
       verdict = outcome === 'end' ? 'entry' : null
     }

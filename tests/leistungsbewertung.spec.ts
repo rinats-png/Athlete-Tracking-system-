@@ -85,7 +85,8 @@ test.describe('Stufen', () => {
       expect(a.tendency).toMatchObject({ direction: 'better', provisional: true, points: values.length })
       expect(a.reliable.verdict, `${values}`).toBeNull()
       expect(option(a, 'longterm').available).toBe(true)
-      expect(option(a, 'average')).toMatchObject({ available: true, verdict: 'unknown_error' })
+      // LEISTUNGSBEWERTUNG Nr. 4: das Mittel der vier vorherigen erst ab der fünften.
+      expect(option(a, 'average'), `${values}`).toMatchObject({ available: false, reason: 'needs_five' })
     }
   })
 
@@ -199,14 +200,16 @@ test.describe('Belastbar nur mit Grundlage', () => {
 
   test('ein Literaturwert zählt nur zweitgelesen und nur, wenn Alter, Geschlecht und Sportart passen', () => {
     const footballer = person({ sex: 'male', birthDate: '2006-06-01', disciplineIds: ['football'] })
-    const rs = series('ift_30_15', [18, 19])
+    const rs = series('ift_30_15', [18, 18, 19])
+    // Die Quelle misst nach Eingewöhnung: erst die dritte Messung bekommt ein Urteil.
+    expect(assessPerformance(series('ift_30_15', [18, 19]), last(series('ift_30_15', [18, 19])), { context: footballer }).reliable).toMatchObject({ verdict: null, literature: null })
     const at = (context: RatingContext, results = rs, published?: PublishedError[]) => assessPerformance(results, last(results), { context, published }).reliable
 
     // 1,96 · √2 · 0,35 = 0,97 km/h.
     const a = at(footballer)
     expect(a).toMatchObject({ verdict: 'better', basis: 'published', comparedTo: 'previous', literature: { id: 'ift_cheng_2025', sample: 20 } })
     expect(a.detectable!).toBeCloseTo(0.97, 2)
-    expect(at(footballer, series('ift_30_15', [18, 18.5])).verdict).toBe('within_noise')
+    expect(at(footballer, series('ift_30_15', [18, 18, 18.5])).verdict).toBe('within_noise')
 
     const none = { verdict: null, reason: 'too_few', literature: null }
     expect(at(person({ ...footballer, sex: 'female' })), 'Frau').toMatchObject(none)
@@ -227,6 +230,9 @@ test.describe('Belastbar nur mit Grundlage', () => {
     expect(at([70, 72, 79], 'elite').verdict).toBe('within_noise')
     expect(at([70, 72, 80], 'amateur')).toMatchObject({ verdict: null, reason: 'too_few' })
     expect(at([70, 72, 80], null).verdict).toBeNull()
+    // Unter 17 wurde niemand untersucht (Einschluss 17–40 Jahre).
+    const rs16 = series('burpee_test_3min', [70, 72, 80])
+    expect(assessPerformance(rs16, last(rs16), { context: person({ sex: 'female', birthDate: '2010-06-01', mainSport: { performanceLevel: 'elite' } as RatingContext['mainSport'] }) }).reliable.verdict).toBeNull()
   })
 
   test('die eigene Schwankung geht vor, sobald sie bekannt ist', () => {

@@ -3,9 +3,10 @@ import { answerConsent, changeHealth, consentFor, entryStanding, fromFile, grant
 import { applyRestore, planRestore } from '../src/domain/restore'
 import { decryptJson, deriveKey, encryptJson, newSalt, type HealthKeys } from '../src/lib/health/crypto'
 import { exportAthlete, importAthlete } from '../src/lib/store/handover'
-import type { StoredAthlete, StoredLabEntry } from '../src/lib/store/localStore'
+import { exportData, importData, type StoredAthlete, type StoredLabEntry } from '../src/lib/store/localStore'
 import { emptyData, parseStoredData } from '../src/lib/store/schema'
 import { TRAINER, FakeServer, USER, athlete, device } from './syncServer'
+import { AUSGELIEFERT, AltGeraet, vorhanden } from './altKern'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
 
 /**
@@ -166,10 +167,10 @@ test('was eine ältere App liest: der Widerruf einer neuen Zusage steht als solc
   expect(consentFor({ ...first, consents: mergeConsents(first.consents, dort) }, 'lab').state).toBe('withdrawn')
 })
 
-test('Bestand von Version 53: gültig bleibt gültig, widerrufen bleibt widerrufen, und nichts bekommt eine gewürfelte Kennung', () => {
+test('Bestand von Version 52: gültig bleibt gültig, widerrufen bleibt widerrufen, und nichts bekommt eine gewürfelte Kennung', () => {
   const consent = (grantedAt: string | null, withdrawnAt: string | null) => [{ category: 'lab', grantedAt, withdrawnAt, version: consentFor(grantConsent(ada().health, 'lab', AT), 'lab').version }]
   const laden = (grantedAt: string | null, withdrawnAt: string | null, labs: StoredLabEntry[]) => {
-    const alt = { ...storeOf({ ...ada(), health: { ...ada().health, labs } }), version: 53 } as unknown as { athletes: { health: { consents: unknown } }[] }
+    const alt = { ...storeOf({ ...ada(), health: { ...ada().health, labs } }), version: 52 } as unknown as { athletes: { health: { consents: unknown } }[] }
     alt.athletes[0].health.consents = consent(grantedAt, withdrawnAt)
     return parseStoredData(alt).data!.athletes[0].health
   }
@@ -181,6 +182,158 @@ test('Bestand von Version 53: gültig bleibt gültig, widerrufen bleibt widerruf
   const wieder = laden('2026-12-03T08:00:00.000Z', '2026-12-02T08:00:00.000Z', [lab('l2', '2026-12-04T08:00:00.000Z')])
   expect([consentFor(wieder, 'lab').state, withoutHeld(wieder).labs.length]).toEqual(['granted', 1])
   expect(consentFor(laden('2026-12-03T08:00:00.000Z', '2026-12-02T08:00:00.000Z', []), 'lab').state).toBe('open')
+})
+
+// --- Nachfrage statt stiller Annahme und stillem Wegfall (U2, U4, U5, M2 der Fremdprüfung) ---
+
+test.describe('Die alte Zusage und der Widerruf, die nichts voneinander wussten', () => {
+  const zeile = (grantedAt: string | null, withdrawnAt: string | null) => [{ category: 'lab' as const, grantedAt, withdrawnAt, version: consentFor(grantConsent(ada().health, 'lab', AT), 'lab').version }]
+  // Dort neu eingewilligt um 8 Uhr; hier um 9 Uhr widerrufen, die Uhr ging vielleicht vor. Der Widerruf nennt nur die Zusage von früher.
+  const dort = { ...ada().health, consents: zeile(AT, null), labs: [lab('alt-neu', '2026-12-01T08:05:00.000Z')] }
+  const hier = withdrawConsent({ ...ada().health, consents: zeile('2026-11-01T08:00:00.000Z', null) }, 'lab', '2026-12-01T09:00:00.000Z')
+  const beide = [{ ...dort, consents: mergeConsents(dort.consents, hier.consents) }, { ...dort, consents: mergeConsents(hier.consents, dort.consents) }]
+
+  test('unklar, von welcher Seite auch zusammengeführt wird; der Eintrag wartet', () => {
+    expect(beide[0].consents).toEqual(beide[1].consents)
+    for (const h of beide) expect([consentFor(h, 'lab').state, entryStanding(h, 'lab', h.labs[0]), entryStanding(h, 'lab', lab('davor', '2026-11-05T08:00:00.000Z'))]).toEqual(['open', 'open', 'ended'])
+  })
+
+  for (const gilt of [true, false]) {
+    test(`Antwort ${gilt ? 'ja: er gilt' : 'nein: er geht'}, und beim nächsten Zusammenführen bleibt es dabei`, () => {
+      const h = answerConsent(beide[0], 'lab', gilt, '2026-12-02T08:00:00.000Z')
+      expect(withoutHeld(h).labs.map((l) => l.id)).toEqual(gilt ? ['alt-neu'] : [])
+      expect(openConsents(h)).toEqual([])
+      for (const andere of [dort, hier, beide[0]]) {
+        const next = { ...h, labs: beide[0].labs, consents: mergeConsents(andere.consents, h.consents) }
+        expect([consentFor(next, 'lab').state, withoutHeld(next).labs.length]).toEqual(gilt ? ['granted', 1] : ['withdrawn', 0])
+      }
+    })
+  }
+
+  test('liegt die neue Zusage nach dem Widerruf, gilt sie ohne Frage; nennt der Widerruf sie, ist sie widerrufen', () => {
+    expect(consentFor({ ...hier, consents: mergeConsents(hier.consents, zeile('2026-12-01T10:00:00.000Z', null)) }, 'lab').state).toBe('granted')
+    expect(consentFor({ ...hier, consents: mergeConsents(hier.consents, zeile('2026-11-01T08:00:00.000Z', null)) }, 'lab').state).toBe('withdrawn')
+  })
+})
+
+test.describe('Ein Eintrag ohne Kennung aus einer älteren App (M2 der Fremdprüfung)', () => {
+  const alt = (id: string, at: string) => lab(id, at)
+  const T = (day: number) => `2026-12-0${day}T08:00:00.000Z`
+  const alteZeile = { ...ada().health, consents: [{ category: 'lab' as const, grantedAt: AT, withdrawnAt: null, version: consentFor(grantConsent(ada().health, 'lab', AT), 'lab').version }] }
+  const urteil = (h: Health, at: string) => entryStanding(h, 'lab', alt('x', at))
+
+  test('nie widerrufen: er gilt; nach Widerruf und neuer Zusage erfasst: unklar; davor: widerrufen', () => {
+    expect(urteil(alteZeile, T(2))).toBe('valid')
+    const neu = grantConsent(withdrawConsent(alteZeile, 'lab', T(3)), 'lab', T(4))
+    expect([urteil(neu, T(2)), urteil(neu, T(5))]).toEqual(['ended', 'open'])
+    // Ohne neue Zusage bleibt es beim Widerruf.
+    expect(urteil(withdrawConsent(alteZeile, 'lab', T(3)), T(5))).toBe('ended')
+  })
+
+  test('auch das Gerät, das ihn erst nach dem Ergänzen der Kennungen sieht, urteilt gleich', () => {
+    const neu = grantConsent(withdrawConsent(alteZeile, 'lab', T(3)), 'lab', T(4))
+    const da = changeHealth({ ...neu, labs: [alt('x', T(5))] }, (h) => ({ ...h, labs: [...h.labs, lab('neu', T(6))] }), T(6))
+    expect(da.labs.map((l) => [l.id, l.grant != null, entryStanding(da, 'lab', l)])).toEqual([['x', false, 'open'], ['neu', true, 'valid']])
+    expect(withoutHeld(da).labs.map((l) => l.id)).toEqual(['neu'])
+  })
+
+  for (const gilt of [true, false]) {
+    test(`Antwort ${gilt ? 'ja' : 'nein'} auf einem Gerät: beide neuen Geräte sind sich einig, der gültige Eintrag daneben bleibt`, async () => {
+      test.skip(!vorhanden(AUSGELIEFERT), 'die ältere Fassung fehlt in dieser Kopie der Versionsgeschichte')
+      const server = new KernServer()
+      const [a, b] = [await Geraet.neu(server, storeOf(ada())), await Geraet.neu(server, storeOf(ada()))]
+      const altes = await AltGeraet.neu(server)
+      const abAlt = async () => expect((await altes.sync(key)).ok).toBe(true)
+      altes.change((h) => altes.k.grantConsent(h, 'lab', after(0)))
+      for (const lauf of [abAlt, () => ok(a), () => ok(b), pause]) await lauf()
+      change(b, (h) => withdrawConsent(h, 'lab', after(0)))
+      await pause()
+      change(b, (h) => grantConsent(h, 'lab', after(0)))
+      change(b, (h) => ({ ...h, labs: [lab('neu', after(0))] }))
+      await pause()
+      altes.change((h) => ({ ...h, labs: [...h.labs, lab('x', after(0))] }))
+      const alle = async () => { for (let i = 0; i < 3; i++) { await abAlt(); await ok(a); await ok(b) } }
+      await alle()
+      for (const g of [a, b]) expect([labsOf(g), withoutHeld(healthOf(g)).labs.map((l) => l.id), openConsents(healthOf(g))]).toEqual([['neu', 'x'], ['neu'], [{ category: 'lab', count: 1 }]])
+      await pause()
+      change(a, (h) => answerConsent(h, 'lab', gilt, after(0)))
+      await ok(a)
+      await alle()
+      for (const g of [a, b]) expect([labsOf(g), withoutHeld(healthOf(g)).labs.map((l) => l.id).sort(), openConsents(healthOf(g))]).toEqual([gilt ? ['neu', 'x'] : ['neu'], gilt ? ['neu', 'x'] : ['neu'], []])
+    })
+  }
+})
+
+test.describe('Eine Kopie der Person aus ihrer Datei', () => {
+  async function mitKopie() {
+    const server = new KernServer()
+    const a = await Geraet.neu(server, storeOf(ada()))
+    change(a, (h) => grantConsent(h, 'lab', after(0)))
+    change(a, (h) => ({ ...h, labs: [lab('l1')] }))
+    await ok(a)
+    const b = await Geraet.neu(server, storeOf(ada()))
+    await ok(b)
+    let kopie = ''
+    b.act((d) => {
+      const r = importAthlete(exportAthlete(d, 'athlete-1')!, d)
+      kopie = r.athleteId!
+      return r.data!
+    })
+    const h = () => b.athlete(kopie)!.health
+    expect([consentFor(h(), 'lab').state, h().labs.length, withoutHeld(h()).labs.length], 'das Original gilt, die Kopie wartet').toEqual(['open', 1, 0])
+    return { server, a, b, kopie, h }
+  }
+
+  test('erfährt dieses Gerät vom Widerruf am Original, geht auch die Kopie', async () => {
+    const { server, a, b, h } = await mitKopie()
+    await pause()
+    change(a, (x) => withdrawConsent(x, 'lab', after(0)))
+    await ok(a)
+    await ok(b)
+    expect([consentFor(h(), 'lab').state, h().labs.length]).toEqual(['withdrawn', 0])
+    await ok(b)
+    expect(await live(server)).toEqual([])
+  })
+
+  test('auch, wenn hier selbst widerrufen wird', async () => {
+    const { b, h } = await mitKopie()
+    change(b, (x) => withdrawConsent(x, 'lab', after(0)))
+    expect([state(b), consentFor(h(), 'lab').state, h().labs.length]).toEqual(['withdrawn', 'withdrawn', 0])
+  })
+
+  test('nach «behalten» gilt sie für sich; der Widerruf am Original trifft sie dann nicht mehr', async () => {
+    const { server, a, b, kopie, h } = await mitKopie()
+    b.edit(kopie, (x) => ({ health: answerConsent(x.health, 'lab', true, after(0)) }))
+    await ok(b)
+    expect(withoutHeld(h()).labs.map((l) => l.id)).toEqual(['l1'])
+    expect(await live(server)).toEqual(['lab:l1', 'lab:l1'])
+    await pause()
+    change(a, (x) => withdrawConsent(x, 'lab', after(0)))
+    await ok(a)
+    await ok(b)
+    expect([state(b), consentFor(h(), 'lab').state, h().labs.length]).toEqual(['withdrawn', 'granted', 1])
+  })
+})
+
+for (const gilt of [true, false]) {
+  test(`Einträge ohne jede Einwilligungszeile warten; Antwort ${gilt ? 'ja' : 'nein'}`, async () => {
+    const server = new KernServer()
+    const a = await Geraet.neu(server, storeOf(ada((h) => ({ ...h, labs: [lab('l1')] }))))
+    await ok(a)
+    expect([openConsents(healthOf(a)), hasConsent(healthOf(a), 'lab'), withoutHeld(healthOf(a)).labs.length, await live(server)]).toEqual([[{ category: 'lab', count: 1 }], false, 0, []])
+    change(a, (h) => answerConsent(h, 'lab', gilt, after(0)))
+    await ok(a)
+    expect([openConsents(healthOf(a)), hasConsent(healthOf(a), 'lab'), labsOf(a), await live(server)]).toEqual(gilt ? [[], true, ['l1'], ['lab:l1']] : [[], false, [], []])
+  })
+}
+
+test('Der Gesamtexport nennt, was «Einwilligung ungeklärt» ist, und lässt sich einlesen; ohne Zurückgehaltenes steht nichts da', () => {
+  const store = storeOf(ada((h) => fromFile({ ...changeHealth(grantConsent(h, 'lab', AT), (x) => ({ ...x, labs: [lab('l1')] }), AT) })))
+  const datei = JSON.parse(exportData(store, 'test'))
+  expect(datei.consentUnclear).toEqual([{ note: 'Einwilligung ungeklärt', athleteId: 'athlete-1', category: 'lab', entries: ['l1'] }])
+  expect(datei.data.athletes[0].health.labs).toHaveLength(1)
+  expect(importData(JSON.stringify(datei)).data!.athletes[0].health).toEqual(store.athletes[0].health)
+  expect(JSON.parse(exportData(storeOf(ada()), 'test'))).not.toHaveProperty('consentUnclear')
 })
 
 // --- In der App -----------------------------------------------------------------

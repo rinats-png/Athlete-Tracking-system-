@@ -50,6 +50,8 @@ export interface ProfileAxis {
   source:
     | { kind: 'dimension'; dimension: PerformanceDimension }
     | { kind: 'metric'; metricKey: string; direction: ScoringDirection }
+  /** Noch nicht messbar: die Achse steht im Profil, aber KYDON hat keinen Messwert dafür. */
+  pending?: boolean
 }
 
 const dimensionAxis = (
@@ -78,8 +80,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
     en: 'How much force can be produced once.',
   }),
   relative_strength: dimensionAxis('relative_strength', {
-    de: 'Kraft im Verhältnis zum eigenen Körpergewicht — in Gewichtsklassen die entscheidende Grösse.',
-    en: 'Strength relative to body weight — the decisive quantity in weight classes.',
+    de: 'Kraft im Verhältnis zum eigenen Körpergewicht.',
+    en: 'Strength relative to body weight.',
   }),
   strength_endurance: dimensionAxis('strength_endurance', {
     de: 'Wie oft eine kraftvolle Aktion wiederholt werden kann, bevor sie einbricht.',
@@ -99,8 +101,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
     id: 'grip',
     name: { de: 'Griffkraft', en: 'Grip' },
     meaning: {
-      de: 'Griffkraft je Körpergewicht. In Griffkampfsportarten entscheidet sie die letzten Minuten.',
-      en: 'Grip strength per body weight. In gripping sports it decides the final minutes.',
+      de: 'Griffkraft je Körpergewicht.',
+      en: 'Grip strength per body weight.',
     },
     source: { kind: 'metric', metricKey: 'grip_relative', direction: 'higher_is_better' },
   },
@@ -112,6 +114,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
       en: 'Repeatability of maximal actions with incomplete recovery.',
     },
     source: { kind: 'metric', metricKey: 'fight_endurance_score', direction: 'higher_is_better' },
+    // Kein Test speichert diese Kennzahl. Die Achse gilt als «noch nicht messbar», bis ein belegter Wert angeschlossen ist.
+    pending: true,
   },
   fatigue_resistance: {
     id: 'fatigue_resistance',
@@ -130,13 +134,15 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
       en: 'How close to threshold pace a race is held. Does not replace spiroergometry.',
     },
     source: { kind: 'metric', metricKey: 'run_economy_score', direction: 'higher_is_better' },
+    // Kein Test speichert diese Kennzahl. Die Achse gilt als «noch nicht messbar», bis ein belegter Wert angeschlossen ist.
+    pending: true,
   },
   durability: {
     id: 'durability',
     name: { de: 'Dauerbelastbarkeit', en: 'Durability' },
     meaning: {
-      de: 'Anstieg der Herzfrequenz bei gleichbleibendem Tempo. Auf Langdistanzen aussagekräftiger als jeder Maximalwert.',
-      en: 'Rise in heart rate at constant pace. Over long distances more telling than any maximal value.',
+      de: 'Anstieg der Herzfrequenz bei gleichbleibendem Tempo.',
+      en: 'Rise in heart rate at constant pace.',
     },
     source: { kind: 'metric', metricKey: 'hr_drift_percent', direction: 'lower_is_better' },
   },
@@ -144,8 +150,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
     id: 'bike_threshold',
     name: { de: 'Schwellenleistung Rad', en: 'Bike threshold' },
     meaning: {
-      de: 'Dauerleistung je Körpergewicht — die Grösse, die am Berg entscheidet.',
-      en: 'Sustainable power per body weight — the quantity that decides on a climb.',
+      de: 'Dauerleistung je Körpergewicht.',
+      en: 'Sustainable power per body weight.',
     },
     source: { kind: 'metric', metricKey: 'ftp_watt_per_kg', direction: 'higher_is_better' },
   },
@@ -162,8 +168,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
     id: 'load_carriage',
     name: { de: 'Tragleistung', en: 'Load carriage' },
     meaning: {
-      de: 'Zusatzlast je Körpergewicht. Im Einsatz die häufigste Form der Belastung.',
-      en: 'Additional load per body weight. On duty the most common form of loading.',
+      de: 'Zusatzlast je Körpergewicht.',
+      en: 'Additional load per body weight.',
     },
     source: { kind: 'metric', metricKey: 'load_relative', direction: 'higher_is_better' },
   },
@@ -171,8 +177,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
     id: 'climbing',
     name: { de: 'Steigleistung', en: 'Climbing' },
     meaning: {
-      de: 'Höhenmeter je Stunde. Am Berg entscheidet sie über die Zeit.',
-      en: 'Vertical metres per hour. On a climb it decides the time.',
+      de: 'Höhenmeter je Stunde.',
+      en: 'Vertical metres per hour.',
     },
     source: { kind: 'metric', metricKey: 'vertical_speed_m_per_h', direction: 'higher_is_better' },
   },
@@ -187,6 +193,10 @@ export const GENERAL_AXIS_IDS: string[] = [...PERFORMANCE_DIMENSIONS]
 
 export function axisById(id: string): ProfileAxis | undefined {
   return PROFILE_AXES[id]
+}
+
+export function isPendingAxis(axisId: string): boolean {
+  return PROFILE_AXES[axisId]?.pending === true
 }
 
 /**

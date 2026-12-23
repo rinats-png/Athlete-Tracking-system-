@@ -9,6 +9,7 @@ import type { EvidenceRule, EvidenceSpecificity, Intent, Phase, SportFamily } fr
  */
 
 import { planMode, type PlanMode } from '@/domain/planMode'
+import { isKnownAdult } from '@/domain/minor'
 export { planMode, type PlanMode }
 
 export const isReviewed = (rule: EvidenceRule): boolean => rule.review.state === 'reviewed'
@@ -27,6 +28,8 @@ export interface RuleQuery {
   intent?: Intent
   mode: PlanMode
   trainingAgeYears?: number | null
+  /** Lebensalter; unbekannt schliesst nichts aus (die Grenze steht als Text an der Regel). */
+  ageYears?: number | null
 }
 
 export function eligibleRules(q: RuleQuery, rules: EvidenceRule[] = TRAINING_RULES): EvidenceRule[] {
@@ -36,9 +39,17 @@ export function eligibleRules(q: RuleQuery, rules: EvidenceRule[] = TRAINING_RUL
     if (q.phase && !r.eligiblePhases.includes(q.phase)) return false
     if (q.intent && r.intent !== q.intent) return false
     if (r.minimumTrainingAgeYears != null && (q.trainingAgeYears == null || q.trainingAgeYears < r.minimumTrainingAgeYears)) return false
+    if (r.ageRange && q.ageYears != null && (q.ageYears < r.ageRange[0] || q.ageYears > r.ageRange[1])) return false
     return true
   })
 }
+
+/** Regeln an der Leistungsgrenze, die unter 18 nur mit Aufsicht gedacht sind (KYDON-Regel). */
+const SUPERVISED_UNDER_18 = new Set(['max_strength_80'])
+
+/** Ohne belegtes Erwachsenenalter steht der Aufsichtshinweis an der Einheit. */
+export const needsSupervisionNote = (ruleId: string | null | undefined, birthDate: string | null | undefined, today: string): boolean =>
+  !!ruleId && SUPERVISED_UNDER_18.has(ruleId) && !isKnownAdult(birthDate, today)
 
 /**
  * Spezifität der Regel: erst die Disziplin, wenn die Studienlage sie nennt,

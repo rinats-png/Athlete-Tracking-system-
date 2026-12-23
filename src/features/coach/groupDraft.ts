@@ -33,3 +33,26 @@ export function writeDraft(key: string, entries: Entries): void {
 export function dropDraft(key: string): void {
   writeDraft(key, {})
 }
+
+/** Messverfahren und Variante gehören zu den Werten: ohne sie stünden sie nach dem Neuladen ohne Angabe im Bestand. */
+export interface DraftMeta {
+  method: string | null
+  variant: Record<string, number | null>
+}
+
+export function readMeta(key: string): DraftMeta {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(PREFIX + key + '#meta') ?? '{}') as Partial<DraftMeta> | null
+    return { method: typeof raw?.method === 'string' ? raw.method : null, variant: raw?.variant && typeof raw.variant === 'object' ? raw.variant : {} }
+  } catch {
+    return { method: null, variant: {} }
+  }
+}
+
+export function writeMeta(key: string, meta: DraftMeta): void {
+  try {
+    sessionStorage.setItem(PREFIX + key + '#meta', JSON.stringify(meta))
+  } catch {
+    // wie oben
+  }
+}

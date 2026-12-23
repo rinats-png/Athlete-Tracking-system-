@@ -8,7 +8,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { deviceTimeZone, parseActivityExport, type ActivitySport, type ImportReport } from '@/domain/activityImport'
+import { deviceTimeZone, isImplausible, parseActivityExport, replacedActivities, type ActivitySport, type DecimalMark, type ImportReport } from '@/domain/activityImport'
 import { ACTIVITY_FILE_MAX_BYTES, parseActivityFile, reportFromFiles, type ActivityFileError } from '@/domain/activityFiles'
 import { formatDate, formatNumber } from '@/lib/format'
 import { AnalysisTabs } from './AnalysisTabs'
@@ -22,7 +22,13 @@ const SPORTS: ActivitySport[] = ['run', 'trail', 'bike', 'strength', 'hike', 'sw
  * Spalte wofür), und erst auf «Übernehmen» landet etwas im Bestand. Alles
  * bleibt auf dem Gerät.
  */
+/** Je Athlet neu aufgebaut: Vorschau und Löschbestätigung gehen nie zum nächsten mit. */
 export function RunsScreen() {
+  const { activeAthleteId } = useAppData()
+  return <Runs key={activeAthleteId} />
+}
+
+function Runs() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { activities, importActivities, clearActivities } = useAppData()
@@ -30,6 +36,8 @@ export function RunsScreen() {
   const [error, setError] = useState(false)
   const [failed, setFailed] = useState<{ name: string; error: ActivityFileError }[]>([])
   const [added, setAdded] = useState<number | null>(null)
+  /** Text der CSV, solange nach dem Dezimalzeichen gefragt wird. */
+  const [csvText, setCsvText] = useState<string | null>(null)
   const [confirmClear, setConfirmClear] = useState(false)
 
   const show = (r: ImportReport | null) => {
@@ -49,7 +57,11 @@ export function RunsScreen() {
     const csv = files.find((f) => /\.csv$/i.test(f.name) || f.type === 'text/csv')
     if (csv) {
       setFailed([])
-      void csv.text().then((text) => show(parseActivityExport(text, deviceTimeZone())))
+      void csv.text().then((text) => {
+        const parsed = parseActivityExport(text, deviceTimeZone())
+        setCsvText(parsed?.ambiguousNumber ? text : null)
+        show(parsed)
+      })
       return
     }
     const tz = deviceTimeZone()
@@ -77,6 +89,9 @@ export function RunsScreen() {
     SPORTS.filter((s) => counts[s] > 0)
       .map((s) => `${formatNumber(counts[s], locale, 0)} ${t(`runs.sport.${s}`)}`)
       .join(' · ')
+  const choose = (mark: DecimalMark) => csvText != null && show(parseActivityExport(csvText, deviceTimeZone(), mark))
+  const replaced = useMemo(() => (report ? replacedActivities(activities, report.activities).length : 0), [report, activities])
+  const suspicious = useMemo(() => activities.filter(isImplausible).length, [activities])
   const day = (d: string) => formatDate(`${d}T12:00:00Z`, locale)
 
   return (
@@ -136,8 +151,28 @@ export function RunsScreen() {
             )}
             {report.withoutHr > 0 && <p className="mt-1 text-[12px] text-ink-muted">{t('runs.preview.noHr', { n: formatNumber(report.withoutHr, locale, 0) })}</p>}
             {report.skipped > 0 && <p className="mt-1 text-[12px] text-ink-muted">{t('runs.preview.skipped', { n: formatNumber(report.skipped, locale, 0) })}</p>}
+            {report.ambiguousNumber && (
+              <div className="mt-3" role="alert">
+                <p className="text-[13px] text-warning">{t('runs.preview.ambiguous', { sample: report.ambiguousNumber })}</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <Button variant="outline" size="sm" data-testid="runs-decimal-comma" onClick={() => choose(',')}>
+                    {t('runs.preview.commaDecimal')}
+                  </Button>
+                  <Button variant="outline" size="sm" data-testid="runs-decimal-dot" onClick={() => choose('.')}>
+                    {t('runs.preview.dotDecimal')}
+                  </Button>
+                </div>
+              </div>
+            )}
+            {!report.ambiguousNumber && report.implausible > 0 && (
+              <p className="mt-2 text-[13px] text-warning" role="alert" data-testid="runs-implausible">{t('runs.preview.implausible', { count: report.implausible })}</p>
+            )}
+            {!report.ambiguousNumber && replaced > 0 && (
+              <p className="mt-2 text-[13px]" data-testid="runs-replaced">{t('runs.preview.replaced', { count: replaced })}</p>
+            )}
             <div className="mt-3 flex gap-2">
               <Button
+                disabled={report.ambiguousNumber != null}
                 variant="primary"
                 size="sm"
                 data-testid="runs-apply"
@@ -163,6 +198,9 @@ export function RunsScreen() {
 
       <Panel className="mb-4" data-testid="runs-stored">
         <PanelHeader title={t('runs.stored.title')} subtitle={stored ? t('runs.stored.period', { from: day(stored.first), to: day(stored.last), n: formatNumber(activities.length, locale, 0) }) : t('runs.stored.empty')} />
+        {suspicious > 0 && (
+          <p className="border-t border-line px-4 py-3 text-[13px] text-warning" data-testid="runs-suspicious">{t('runs.stored.implausible', { count: suspicious })}</p>
+        )}
         {stored && (
           <div className="px-4 py-3 text-[13px]">
             <p data-testid="runs-stored-sports">{sportLine(stored.counts)}</p>

@@ -41,7 +41,7 @@ export const CONDITION_FIELDS: Record<string, string[]> = {
   uphill_run_test: ['distanceM', 'elevationGainM'],
   downhill_run_test: ['distanceM', 'elevationLossM'],
   brick_bike_run: ['bikeMinutes', 'runDistanceM'],
-  combat_rounds: ['roundSeconds'],
+  combat_rounds: ['roundSeconds', 'restSeconds'],
   obstacle_course_sim: ['stations'],
   swim_100m_backstroke: ['poolLengthM'],
   swim_100m_breaststroke: ['poolLengthM'],
@@ -54,7 +54,18 @@ export const CONDITION_FIELDS: Record<string, string[]> = {
 
 const text = (value: string | null | undefined) => (value ?? '').trim().toLowerCase().replace(/\s+/g, ' ')
 
-type WithProtocol = Pick<StoredResult, 'testSlug' | 'protocol'>
+type WithProtocol = Pick<StoredResult, 'testSlug' | 'protocol'> & Partial<Pick<StoredResult, 'values'>>
+
+/**
+ * Ein 1RM aus mehreren Wiederholungen ist gerechnet (Epley), nicht gehoben —
+ * gleich, was als Verfahren am Ergebnis steht. Gilt für jeden Test mit Last
+ * und Wiederholungen, dessen Wert ein 1RM oder die Gesamtlast ist.
+ */
+export function isEstimatedMax({ testSlug, values }: Pick<WithProtocol, 'testSlug' | 'values'>): boolean {
+  const test = getTest(testSlug)
+  if (!test || !(Number(values?.reps) > 1)) return false
+  return (test.primaryMetric === 'one_rm_kg' || test.primaryMetric === 'total_load_kg') && test.fields.some((f) => f.key === 'reps')
+}
 
 /** Das Verfahren stand als stille Vorgabe am Ergebnis und wurde nie bestätigt ({@link PRESET_METHODS}). */
 export function isPresetMethod({ testSlug, protocol }: WithProtocol): boolean {
@@ -64,12 +75,17 @@ export function isPresetMethod({ testSlug, protocol }: WithProtocol): boolean {
 
 /** Das angegebene Messverfahren; null = unbekannt. Geraten oder umgeschrieben wird nichts. */
 export function statedMethod(result: WithProtocol): string | null {
+  if (isEstimatedMax(result)) return 'estimated_e1rm'
   return isPresetMethod(result) ? null : (result.protocol?.method ?? null)
 }
 
 /** Die Ablösung der stillen Vorgabe ist keine neue Durchführung: beide Versionen zählen als dieselbe. */
 const versionOf = ({ testSlug, protocol }: WithProtocol): string | null =>
   protocol?.version != null && protocol.version === PRESET_METHODS[testSlug]?.since ? PROTOCOL_VERSION : (protocol?.version ?? null)
+
+/** Zahl der erfassten Kampfsport-Runden; null bei anderen Tests. Auch die Gruppenauswertung trennt danach. */
+export const roundCount = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): number | null =>
+  testSlug === 'combat_rounds' ? [1, 2, 3, 4, 5].filter((n) => values?.[`round${n}Actions`] != null).length : null
 
 /** Alles ausser dem Gerät. Gleicher Schlüssel = gleiches Protokoll. */
 export function protocolKey(result: StoredResult): string {
@@ -82,6 +98,8 @@ export function protocolKey(result: StoredResult): string {
     text(protocol?.abortReason),
     selection == null || selection === 'best' ? null : selection,
     ...(CONDITION_FIELDS[result.testSlug] ?? []).map((key) => result.values[key] ?? null),
+    // Andere Vorgaben sind eine andere Messung (Regel wie in change.ts). Bei Runden zählen auch Pause und Rundenzahl.
+    roundCount(result),
     ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice').map((f) => result.values[f.key] ?? null),
   ])
 }

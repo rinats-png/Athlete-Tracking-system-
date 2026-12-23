@@ -26,6 +26,7 @@ import { VariantFields, VariantMark } from '@/features/shared/VariantFields'
 import { variantFieldsOf, variantValues } from '@/domain/testVariants'
 import { MethodField } from '@/features/shared/MethodField'
 import { testImageUrl } from '@/data/testImages'
+import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { AREA_IMAGES } from '@/data/visuals'
 import { localDay } from '@/domain/diary'
 
@@ -191,6 +192,8 @@ export function KioskScreen() {
             </div>
           </div>
 
+          <MaxTestWarning test={test} />
+
           {!selectedAthlete && dayPlans.length > 1 && (
             <div className="mb-3">
               <TestDaySelect days={dayPlans} value={dayPlan!.id} onChange={setTestDayId} />
@@ -242,7 +245,7 @@ export function KioskScreen() {
                         data-testid={`kiosk-athlete-${a.id}`}
                         className={cn('flex min-h-16 w-full items-center gap-3 rounded-lg border px-4 text-left text-[17px]', isDone ? 'border-accent bg-accent-quiet' : 'border-line bg-surface', isBlocked && 'opacity-50')}
                       >
-                        <span className="min-w-0 flex-1 truncate">{nameOf(a.id)}</span>
+                        <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{nameOf(a.id)}</span>
                         {isDone && <Check size={20} aria-hidden className="text-accent-text" />}
                         {isBlocked && <span className="text-[11px] text-ink-muted">{t('kiosk.blocked')}</span>}
                         {skipped.has(a.id) && <span className="text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
@@ -256,7 +259,7 @@ export function KioskScreen() {
 
           {selectedAthlete && (
             <section data-testid="kiosk-entry" aria-label={nameOf(selectedAthlete.id)}>
-              <p className="font-display text-[34px] leading-tight font-semibold" data-testid="kiosk-athlete-name">{nameOf(selectedAthlete.id)}</p>
+              <p className="font-display text-[34px] leading-tight font-semibold [overflow-wrap:anywhere]" data-testid="kiosk-athlete-name">{nameOf(selectedAthlete.id)}</p>
               {methodChoicesFor(slug).length > 0 && (
                 <p className="mt-1 text-[14px] text-ink-secondary" data-testid="kiosk-method">
                   {t('protocol.method')}: {t(method ? `protocol.methods.${method}` : 'protocol.methodUnstated')}

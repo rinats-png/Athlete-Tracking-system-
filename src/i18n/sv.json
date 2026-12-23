@@ -110,72 +110,6 @@
     "speed": "Snabbhet",
     "conditioning": "Kondition"
   },
-  "radar": {
-    "title": "Prestationsprofil",
-    "subtitle": "Sex axlar, {{mode}}",
-    "modePersonalBest": "mot personbästa",
-    "modePopulation": "mot referensdata",
-    "personalBest": "Personbästa",
-    "population": "Referens",
-    "current": "Aktuell",
-    "previous": "Föregående",
-    "referenceMedian": "Median (P50)",
-    "noData": "Inte testad ännu",
-    "axisUnitPersonalBest": "% av personbästa",
-    "axisUnitPopulation": "Percentil",
-    "emptyTitle": "Ingen profil ännu",
-    "emptyBody": "Genomför minst ett test per axel för att bygga profilen.",
-    "coverage": "{{count}} av {{total}} axlar täckta",
-    "modeHintPersonalBest": "100 = ditt hittills bästa resultat på axeln. Visar form i förhållande till dig själv.",
-    "modeHintPopulation": "Percentil mot den angivna jämförelsegruppen.",
-    "hatchMeaning": "Skrafferat: inte täckt",
-    "mixedBasis": "Axlarna jämförs med olika grupper. Jämför bara axlar som står på samma rad.",
-    "otherBasisTests": "Ingår inte i axelvärdet eftersom de jämförs med en annan grupp – tester: {{count}}.",
-    "noneRated": "Ingen axel har någon referens ännu, därför visas inget radardiagram.",
-    "noneRatedPersonal": "Ingen axel har mätts två gånger ännu, därför visas inget radardiagram.",
-    "measuredUnrated": "Mätta men utan referens: {{count}}",
-    "measuredOnce": "Mätta bara en gång: {{count}}"
-  },
-  "dashboard": {
-    "greeting": "Prestationsprofil",
-    "lastAssessment": "Senaste testtillfälle",
-    "nextDue": "Nästa testtillfälle",
-    "testsLogged": "Registrerade tester",
-    "strongest": "Starkaste axel",
-    "weakest": "Största gap",
-    "biometrics": "Biometri",
-    "bodyWeight": "Kroppsvikt",
-    "height": "Längd",
-    "restingHr": "Vilopuls",
-    "maxHr": "Maxpuls",
-    "age": "Ålder",
-    "years": "år",
-    "recentTests": "Senaste resultat",
-    "trend": "Trend",
-    "breakdown": "Axlarna i detalj",
-    "demoNotice": "Demodata — ingen session ansluten ännu.",
-    "testCount_one": "{{count}} test",
-    "testCount_other": "{{count}} tester",
-    "retestHint": "Rekommenderat intervall: 4 månader",
-    "keyData": "Nyckeldata",
-    "strongestIs": "Starkaste axel: {{dimension}}",
-    "anonymousAthlete": "Atlet",
-    "emptyTitle": "Inga mätningar ännu",
-    "emptyBody": "Genomför ditt första test så börjar prestationsprofilen byggas. Relativ styrka och percentiler kräver dessutom kön, födelsedatum och kroppsvikt i profilen.",
-    "completeProfile": "Fyll i profilen",
-    "overall": "Samlad prestation",
-    "overallNote": "Konfidens {{confidence}} %",
-    "primaryLimiter": "Främsta begränsning",
-    "noLimiter": "Ingen axel ligger tydligt efter",
-    "biggestChange": "Största förändring",
-    "assessmentStatus": "Testtillfälle pågår",
-    "plannedAhead": "föreslaget",
-    "sportScores": "Sportspecifika sammansatta poäng",
-    "sportScoresHint": "Bildas av flera tester. Komponenterna är uppmätta; sättet de vägs samman på är en definition gjord av den här appen.",
-    "scoreBasis": "från {{tests}}",
-    "noSportTitle": "Välj din idrott",
-    "noSportHint": "KYDON föreslår då exakt de tester som mäts för din disciplin."
-  },
   "table": {
     "dimension": "Axel",
     "score": "Poäng",
@@ -202,73 +136,8 @@
     "percentile": "percentil",
     "percentOfBest": "% av bästa"
   },
-  "welcome": {
-    "eyebrow": "KYDON – Performance Diagnostics",
-    "headline": "Ta reda på var du faktiskt står.",
-    "body": "Idrottsspecifika tester, referensvärden med källa, en prestationsprofil och nästa rimliga test. Därifrån kan en träningsplan växa fram — bara ur belagda regler.",
-    "continueEmail": "Fortsätt med e-post",
-    "haveAccount": "Jag har ett konto",
-    "viewDemo": "Visa demo",
-    "legal": "Genom att fortsätta godkänner du användarvillkoren och bekräftar att du har läst integritetspolicyn.",
-    "startOwn": "Skapa dina egna data",
-    "privacy": "Mätningen sker först på din enhet, även utan nät. Med ditt konto säkerhetskopieras dina data automatiskt på servrar i EU; en tränare ser bara det du delar. Exporten är alltid fullständig och gratis.",
-    "points": [
-      "Sportspecifik diagnostik",
-      "Referensvärden med källor",
-      "Prestationsjämförelse",
-      "Personlig utveckling"
-    ],
-    "halo": {
-      "version": "Performance Diagnostics · v1",
-      "navLabel": "Sidnavigering",
-      "nav": {
-        "what": "Vad som mäts",
-        "how": "Metod",
-        "privacy": "Integritet"
-      },
-      "lines": [
-        "Ta reda på",
-        "var du faktiskt",
-        "står."
-      ],
-      "since": "säkrat i EU",
-      "aboutLabel": "om kydon",
-      "aboutHeadline": "Kydon mäter, sätter i sammanhang och visar vad som faktiskt förändrades — och vad som bara var en bra dag.",
-      "aboutBody": "Idrottsspecifika testprotokoll, referensvärden med källa, en prestationsprofil över sex axlar och nästa rimliga test. Inga påhittade normer, inga medicinska påståenden.",
-      "cards": {
-        "protocol": {
-          "title": "Testprotokoll",
-          "body": "Varje test med genomförande, enhet och villkor — så att nästa mätning är jämförbar med den förra."
-        },
-        "dimensions": {
-          "title": "Sex axlar",
-          "body": "Maxstyrka, relativ styrka, styrkeuthållighet, uthållighet, power, agility — bedömda var för sig, lästa tillsammans."
-        },
-        "reference": {
-          "title": "Referens & förändring",
-          "body": "Din percentil där en dokumenterad referens finns — och en förändring först när den överstiger din egen variation."
-        }
-      },
-      "claim": "Measure. Benchmark. Develop.",
-      "missionLabel": "metod:",
-      "missionA": "Diagnostik för varje",
-      "missionB": "ambition",
-      "systemNote": "Mätsystem för moderna atleter.",
-      "missionBody": "Vi gör råa mätvärden till tydliga profiler — från testprotokollet via prestationsprofilen till långsiktig utveckling. Vi påstår inget som inte kan visas: utan dokumenterad referens ingen percentil, och under ditt eget typiska mätfel ingen förändring."
-    },
-    "legalTerms": "Användarvillkor",
-    "legalPrivacy": "Integritetspolicy",
-    "legalImprint": "Ansvarig utgivare"
-  },
-  "body": {
-    "figureLabel": "Kroppsvy med markerade prestationsdimensioner",
-    "index": "Kydon-index",
-    "detail_population_one": "Från {{count}} test, jämfört med tränade vuxna i din ålder och av ditt kön.",
-    "detail_population_other": "Från {{count}} tester, jämfört med tränade vuxna i din ålder och av ditt kön.",
-    "detail_personalBest_one": "Från {{count}} test, mätt mot ditt personbästa.",
-    "detail_personalBest_other": "Från {{count}} tester, mätt mot ditt personbästa."
-  },
   "storage": {
+    "reimportRuns": "Avvisade löppass: importera originalfilen igen under Analys → Löpning. De gamla posterna sparas.",
     "blocked": "Enhetens lagring är full eller otillgänglig (privat läge). Nya inmatningar är inte säkert sparade — exportera dina data nu.",
     "migrated": "Dina data kommer från en äldre version (version {{from}}) och har förts över. Inget gick förlorat.",
     "newerVersion": "Dessa data sparades av en nyare version av KYDON. Den här appen är äldre och rör dem inte: de visas inte och ändringar i den här sessionen sparas inte. Uppdatera appen innan du fortsätter.",
@@ -533,13 +402,15 @@
     "takeOff": "Avstamp",
     "punchType": "Slagtyp",
     "bodySide": "Kroppssida",
-    "pullGrip": "Grepp"
+    "pullGrip": "Grepp",
+    "turnLeftS": "Tid, vändning på vänster ben",
+    "turnRightS": "Tid, vändning på höger ben"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrka",
-    "sinclair_points": "Sinclair-poäng",
+    "sinclair_points": "Sinclair-uppskattning (enskilt lyft, faktorer 2021–2024)",
     "avg_pace_s_per_500m": "Tempo per 500 m",
     "avg_power_w": "Medeleffekt",
     "watts_per_kg": "Watt per kg",
@@ -623,7 +494,20 @@
     "run_taper_projection": "Formprognos vid nedtrappning",
     "lactate_threshold_4mmol": "Laktattröskel 4 mmol/l",
     "readiness_band": "Beredskap mot ditt eget spann",
-    "e1rm_block_compare": "e1RM-blockjämförelse"
+    "e1rm_block_compare": "e1RM-blockjämförelse",
+    "reps": "Repetitioner",
+    "durationSeconds": "Tid",
+    "peakForceN": "Toppkraft",
+    "reboundHeightCm": "Hopphöjd",
+    "hopDistanceCm": "Hopplängd, svagare sida (cm)",
+    "limbSymmetryIndex": "Svagare sida i % av den starkare",
+    "meanSprintTimeS": "Genomsnittlig sprinttid (s)",
+    "rsaDecrementPercent": "Prestationsfall över sprinterna (%)",
+    "total5RmKg": "Summa av de tre 5RM (kg)",
+    "hrDropBpm": "Pulsfall (bpm)",
+    "total3RmKg": "Summa av de tre 3RM (kg)",
+    "total10RmKg": "Summa av de tre 10RM (kg)",
+    "slowerSideTimeS": "Tid, långsammare sida (s)"
   },
   "categoriesShort": {
     "endurance": "Uthållighet",
@@ -645,7 +529,8 @@
     "deviceRequired": "I det här testet beror resultatet på utrustningen. Ange vad som användes — annars är värdet inte jämförbart senare.",
     "notANumber": "Inget entydigt tal – t.ex. {{example}}",
     "date": "Ange ett giltigt datum",
-    "choice": "Välj ett av alternativen"
+    "choice": "Välj ett av alternativen",
+    "flightPerJump": "Mer än 1 s flygtid per hopp är inte möjligt. Kontrollera antal hopp och flygtid."
   },
   "attempts": {
     "title": "Försök",
@@ -670,7 +555,8 @@
       "line_missed": "Ogiltigt: missad linje",
       "equipment": "Ogiltigt: utrustning",
       "other": "Ogiltigt: annan orsak"
-    }
+    },
+    "hintSides": "Varje rad är ett försök per sida (försök 1, 2, 3). För varje sida räknas det bästa eller medelvärdet, och alla försök sparas. Är bara ena sidan ogiltig, lämna dess fält tomt."
   },
   "quality": {
     "status": {
@@ -685,41 +571,6 @@
     "noBenchmarkContext": "Kön eller ålder saknas — ingen percentiljämförelse möjlig",
     "submaximal": "RPE under 8: inte utfört till max",
     "estimatedFromManyReps": "1RM skattat från många repetitioner — större spridning"
-  },
-  "insights": {
-    "findings": "Anmärkningsvärda axlar",
-    "findingsHint": "Axlar tydligt över eller under dina övriga.",
-    "noFindings": "Ingen axel ligger tydligt över eller under de andra. Utsagan kräver minst tre belagda axlar — med två är en alltid den svagare.",
-    "findingsMethod": "Varje axel jämförs med medelvärdet av de övriga, inte med totalmedelvärdet: annars drar en svag axel ner sin egen referens. Den namnges här från ett gap på 10 poäng. Omätta axlar visas inte — en saknad mätning är inte en svag prestation.",
-    "limiterGap": "ligger {{gap}} poäng under dina övriga axlar",
-    "strengthGap": "ligger {{gap}} poäng över dina övriga axlar",
-    "basedOn_one": "{{count}} mätning",
-    "basedOn_other": "{{count}} mätningar",
-    "evidence": {
-      "strong": "väl belagt",
-      "moderate": "delvis belagt",
-      "weak": "svagt belagt — hittills bara en mätning"
-    },
-    "nextAssessment": "Nästa tillfälle",
-    "nextNone": "När ett testtillfälle är slutfört visas ett förslag här.",
-    "overdue": "försenat",
-    "nextBasis": {
-      "last_assessment": "{{days}} dagar efter ditt senaste slutförda testtillfälle. Intervallet är ett standardvärde i appen, inte en föreskrift från litteraturen: det är valt så att en förändring större än mätspridningen kan uppstå mellan två tillfällen.",
-      "last_result": "{{days}} dagar efter din senaste mätning — det finns inget slutfört testtillfälle ännu.",
-      "none": "Ingen grund för ett förslag ännu.",
-      "planned": "Satt av dig."
-    },
-    "recommendations": "Vad som gör profilen mer meningsfull",
-    "recommendationsHint": "Ordnat efter värde för profilens meningsfullhet, inte efter träningsbetydelse.",
-    "noRecommendations": "Inget utestående — profilen är komplett, aktuell och belagd mer än en gång.",
-    "recommendation": {
-      "add_profile_data": "Lägg till kön och födelsedatum. Utan båda finns ingen jämförelse mot en referens, bara mot dig själv.",
-      "measure_missing_axis": "{{dimension}} har inte mätts. Så länge axeln saknas är profilen ett fragment.",
-      "retest_stale": "Senaste mätningen är {{days}} dagar gammal. Den beskriver inte nödvändigtvis var du står i dag.",
-      "deepen_axis": "{{dimension}} vilar på en enda mätning. Ett andra värde visar om det första var regel eller undantag.",
-      "improve_data_quality": "{{count}} av {{total}} mätningar läses bara med förbehåll — oftast saknas kroppsvikt eller så utfördes testet inte till max.",
-      "address_limiter": "{{dimension}} ligger {{gap}} poäng under dina övriga axlar, baserat på {{measurements}} mätningar. KYDON mäter och sätter i sammanhang; vad du drar för slutsatser för träningen avgör du eller din tränare."
-    }
   },
   "charts": {
     "unavailable": "Diagrammet kunde inte laddas. Värdena finns i sin helhet i tabellvyn.",
@@ -745,33 +596,6 @@
     "notValidated": "Experimentell referens — inte avstämd mot ett publicerat normativt urval.",
     "method": "Metod",
     "sampleUnknown": "urval inte insamlat"
-  },
-  "readiness": {
-    "title": "Självskattning",
-    "optional": "Valfritt — kan hoppas över.",
-    "notRecorded": "Inte registrerad",
-    "record": "Registrera",
-    "sleepDuration": "Sömnlängd",
-    "sleepHint": "Som 7:30 eller som 7.5 — båda förstås.",
-    "sleepInvalid": "Använd timmar:minuter (7:30) eller decimaltal (7.5).",
-    "sleepQuality": "Sömnkvalitet",
-    "fatigue": "Trötthet",
-    "stress": "Stress",
-    "soreness": "Träningsvärk",
-    "motivation": "Motivation",
-    "scale": {
-      "sleepQuality": "1 = mycket dålig, 10 = mycket bra",
-      "fatigue": "1 = utvilad, 10 = helt slut",
-      "stress": "1 = avslappnad, 10 = under hård press",
-      "soreness": "1 = ingen, 10 = svår",
-      "motivation": "1 = ingen, 10 = mycket hög"
-    },
-    "score": "Readiness",
-    "basis": "{{answered}} av {{total}} frågor besvarade",
-    "noAnswers": "Ingen fråga besvarad ännu.",
-    "save": "Använd",
-    "skip": "Hoppa över",
-    "disclaimer": "Alla poster är självskattningar en viss dag, inte mätningar. Readiness är det oviktade medelvärdet av de besvarade frågorna — en viktning gick inte att motivera. KYDON härleder varken träningsklartecken eller hälsobedömning ur detta."
   },
   "context": {
     "title": "Förhållanden",
@@ -807,14 +631,14 @@
   },
   "emphasis": {
     "title": "Tyngdpunkt",
-    "volume": "{{minSessions}}–{{maxSessions}} pass per vecka, omtest efter {{minWeeks}}–{{maxWeeks}} veckor",
+    "volume": "KYDON-regel, inte vetenskapligt granskad: mät igen efter {{minWeeks}}–{{maxWeeks}} veckor.",
     "verifyWith": "Verifiera med: {{tests}}",
     "confidence": {
-      "high": "Väl belagt",
-      "medium": "Delvis belagt",
-      "low": "Svagt belagt"
+      "high": "Axeln mätt minst tre gånger",
+      "medium": "Axeln mätt två gånger",
+      "low": "Axeln mätt högst en gång"
     },
-    "disclaimer": "En prestationsrekommendation, inte medicinsk rådgivning eller ett träningsprogram. Det som namnges är axelns kvaliteter och en volym som intervall — inga övningar, set eller repetitioner. Tidsfönstren är ett standardvärde i appen, inte en föreskrift från litteraturen.",
+    "disclaimer": "En prestationsrekommendation, inte medicinsk rådgivning eller ett träningsprogram. Bara axelns kvaliteter namnges, ingen volym, inga övningar, set eller repetitioner.",
     "focus": {
       "explosiveStrength": "Explosiv styrka",
       "jumpTechnique": "Hoppteknik",
@@ -834,20 +658,6 @@
       "threshold": "Tröskelarbete",
       "runningEconomy": "Löpekonomi"
     }
-  },
-  "flags": {
-    "personal_best": "Nytt personbästa",
-    "personal_best_change": "Nytt personbästa — tidigare {{previous}}, {{change}}",
-    "significant_improvement": "Förbättring utöver din vanliga variation: {{change}}",
-    "significant_regression": "Försämring utöver din vanliga variation: {{change}}",
-    "insufficient_data": "Första mätningen i det här testet",
-    "submaximal_effort": "Inte utfört till max (RPE {{rpe}})",
-    "missing_context": "Uppgifter ofullständiga",
-    "outlier": "Ovanligt värde — kontrollera mätningen",
-    "efficiency_gain": "{{change}} mer output vid {{rpeDelta}} poäng lägre upplevd ansträngning",
-    "threshold": "En förändring nämns först när den är större än din egen vanliga variation i testet. Det kräver minst fem jämförbara mätningar. Den här tröskeln är appens eget val.",
-    "regressionTitle": "Största nedgång",
-    "regressionNeutral": "En nedgång namnges här precis som en förbättring. Den kan ha många orsaker — dagsform, sjukdom, ett träningsblock med annat fokus."
   },
   "notes": {
     "title": "Anteckningar",
@@ -871,169 +681,6 @@
       "athlete": "Atlet",
       "data": "Data",
       "focus": "Fokus"
-    }
-  },
-  "gate": {
-    "step": "Steg 1 av 1",
-    "title": "Vilken idrott?",
-    "body": "KYDON föreslår sedan exakt de tester som mäts för den här grenen — med protokoll och motivering. Du kan ändra det när som helst.",
-    "noMatch": "Ingen idrott hittades för ”{{query}}”. Välj ”Allmän bedömning” nedan — idrotten kan läggas till senare.",
-    "general": "Allmän bedömning",
-    "generalHint": "Utan idrott: ett batteri över alla sex axlar. Kan ändras när som helst i testområdet."
-  },
-  "onboarding": {
-    "stepOf": "Steg {{step}} av {{total}}",
-    "next": "Nästa",
-    "back": "Tillbaka",
-    "skip": "Hoppa över",
-    "finish": "Skapa diagnostikprofil",
-    "toOverview": "Till översikten",
-    "allTests": "Visa alla tester",
-    "profile": {
-      "title": "Din profil",
-      "body": "Ålder, kön och kroppsdata avgör vilka referensgrupper dina värden jämförs med. Uppgifterna tillhör dig och kan ändras när som helst.",
-      "required": "Obligatoriskt",
-      "optional": "Valfritt",
-      "weight": "Kroppsvikt",
-      "ageClass": "Åldersklass",
-      "age": "Ålder",
-      "years": "år",
-      "trainingYears": "Träningsår",
-      "sessionsPerWeek": "Pass per vecka",
-      "level": "Erfarenhetsnivå",
-      "levelNone": "Ej angiven",
-      "missing": "Saknas fortfarande: {{fields}}",
-      "birthDateWhy": "Utan födelsedatum passar ingen åldersklass — och nästan varje referens är indelad efter ålder.",
-      "weightWhy": "Vikt behövs för relativ styrka och för tester vars mått är relativt kroppsmassan."
-    },
-    "sport": {
-      "title": "Din huvudidrott",
-      "body": "Den avgör vilka tester som föreslås först och vilka idrottargrupper du jämförs med. Fler idrotter lägger du till senare i profilen.",
-      "search": "Sök idrott",
-      "searchPlaceholder": "Sök — t.ex. judo, maraton, brandman",
-      "noMatch": "Ingen idrott hittades för \"{{query}}\". \"Allmän fitness\" passar allt som inte finns i listan.",
-      "selected": "Vald: {{name}}",
-      "main": "Huvudidrott",
-      "more": "Fler idrotter",
-      "change": "Ändra"
-    },
-    "additional": {
-      "title": "Fler idrotter",
-      "body": "Valfritt. Varje ytterligare idrott får egna tester, referenser och profil — översikten följer huvudidrotten.",
-      "count": "{{count}} valda",
-      "none": "Ingen ytterligare idrott"
-    },
-    "goal": {
-      "title": "Ditt mål",
-      "body": "Valfritt. Målet viktar nästa testförslag — inget mer. Det ändrar ingen mätning och ingen referens.",
-      "options": {
-        "general_performance": "Allmän prestationsförbättring",
-        "competition": "Tävlingsförberedelse",
-        "diagnostics": "Prestationsdiagnostik",
-        "elite": "Elit / landslagsnivå",
-        "hyrox": "HYROX-mål",
-        "fitness": "Förbättra kondition",
-        "orientation": "Bara ta reda på var jag står"
-      }
-    },
-    "existing": {
-      "title": "Befintliga värden",
-      "body": "Valfritt. Har du resultat från tidigare tester anger du dem här — de går direkt in i din profil med dagens datum.",
-      "none": "Det finns inga enkelvärdestester för det här valet.",
-      "hint": "Endast tester med ett enda mätvärde. Allt annat kan registreras senare med fullt protokoll.",
-      "fromTable": "Från ett kalkylblad",
-      "byHand": "Ange för hand",
-      "csvFound": "{{count}} värden identifierade. De importeras när du fortsätter.",
-      "csvNone": "Inga värden identifierades i filen. I profilen finns den fullständiga importen, där du själv tilldelar kolumnerna."
-    },
-    "result": {
-      "eyebrow": "Din diagnostikprofil",
-      "title": "Din {{sport}}-diagnostik",
-      "titleGeneral": "Din diagnostik",
-      "found": "{{count}} relevanta tester hittade",
-      "start": "Rekommenderad start",
-      "further": "Fler relevanta tester",
-      "reasons": {
-        "core": "bär profilen",
-        "reference": "referens finns",
-        "field": "inget labb krävs",
-        "not_measured": "inte mätt ännu",
-        "universal": "över idrottsgränser"
-      },
-      "body": "Du avgör om du följer rekommendationen eller tittar på alla tester. Urvalet anpassas så snart de första resultaten finns."
-    },
-    "intro": {
-      "title": "Vad KYDON är",
-      "body": "Innan du anger något: vad appen gör, och vad den uttryckligen inte gör.",
-      "points": {
-        "measures": "Den mäter din prestation med tester som följer ett fast protokoll — så att samma test betyder samma sak om ett år.",
-        "compares": "Den placerar dina värden i namngivna referensgrupper, med källa och datakvalitet vid varje jämförelse. Där ingen källbelagd referens finns säger den det i stället för att hitta på en siffra.",
-        "plan": "KYDON mäter var du står. Därifrån kan en träningsplan växa fram, men bara ur belagda regler med källa och granskningsstatus. Varje block avslutas med en ny mätning. Du eller din tränare bestämmer.",
-        "notMedical": "Den är ingen medicinsk diagnostik. Inga diagnoser, inga behandlingsrekommendationer, ingen bedömning av sjukdom.",
-        "data": "Dina data tillhör dig. De ligger först på din enhet, och mätning fungerar även utan nät. Med ditt konto säkerhetskopieras de dessutom automatiskt på servrar i EU. En tränare ser bara det du delar, och du kan dra tillbaka varje delning. Exporten är alltid fullständig och gratis."
-      }
-    },
-    "person": {
-      "title": "Dina uppgifter",
-      "body": "Var och en av dessa avgör vilken grupp du jämförs med. Utan dem kan ett värde lagras men inte placeras — och att placera värden är vad appen är byggd för."
-    },
-    "equipment": {
-      "title": "Var testar du?",
-      "body": "Det avgör vilka tester du faktiskt kan genomföra. Flerval — mäter du både i klubben och på gymmet väljer du båda.",
-      "hint": "En approximation, inget kontrakt: i testkatalogen kan du när som helst ange utrustningen exakt. Väljer du inget får du hela katalogen — ett tomt filter döljer inget."
-    },
-    "rhythm": {
-      "title": "Hur ofta vill du mäta?",
-      "body": "Intervallet avgör när ett test räknas som aktuellt igen. Det kan justeras per test.",
-      "interval": "Intervall mellan två mätningar",
-      "monthly": "4 veckor",
-      "sixWeeks": "6 veckor",
-      "quarterly": "3 månader",
-      "halfYear": "6 månader",
-      "remind": "Påminn mig när ett test är aktuellt"
-    },
-    "athletes": {
-      "title": "Dina atleter",
-      "body": "Lägg till de personer du tränar. Namn räcker — kön, födelsedatum och idrott fyller du i per atlet senare, när du har dem.",
-      "name": "Namn",
-      "add": "Lägg till",
-      "none": "Ingen tillagd ännu. Du kan göra det senare i tränarområdet.",
-      "firstIsYou": "Den befintliga första posten kvarstår — du kan döpa om eller arkivera den i tränarområdet.",
-      "hint": "Upp till 10 atleter ingår i tränarnivån. Varje atlet behåller sina egna data och sin egen export."
-    },
-    "plan": {
-      "coachBody": "Inställningarna är klara. I tränarområdet ser du alla du tränar på en gång och kan testa en grupp vid en station i tur och ordning.",
-      "coachHint": "En atlet du lägger till går inte igenom den här inställningen igen — det vore ett frågeformulär till fel person.",
-      "startFirst": "Skapa första tillfället",
-      "firstTitle": "Första testtillfället",
-      "toCoach": "Till tränarområdet"
-    },
-    "way": {
-      "title": "Hur vill du börja?",
-      "body": "Vi frågar bara om tid och utrustning när vi rekommenderar något.",
-      "options": {
-        "check": {
-          "label": "Fitnesscheck",
-          "hint": "En allmän bild, utan idrott."
-        },
-        "sport": {
-          "label": "Idrottsdiagnostik",
-          "hint": "Tester som passar din idrott."
-        },
-        "single": {
-          "label": "Enskilt test",
-          "hint": "Du väljer själv ett test i katalogen."
-        }
-      }
-    },
-    "time": {
-      "label": "Hur mycket tid har du?",
-      "options": {
-        "15": "15 min",
-        "30": "30 min",
-        "60": "60 min+"
-      },
-      "hint": "Styr hur många tester vi föreslår till att börja med."
     }
   },
   "ageClass": {
@@ -1202,19 +849,8 @@
     "setMain": "Gör till huvudidrott",
     "isMain": "Huvudidrott",
     "isAdditional": "Ytterligare idrott",
-    "profileTitle": "Prestationsprofil {{sport}}"
-  },
-  "battery": {
-    "eyebrow": "Testbatteri",
-    "progress": "{{done}} / {{total}} slutförda",
-    "done": "mätt",
-    "open": "öppet",
-    "start": "Starta batteri",
-    "startHint": "Skapar ett tillfälle med dessa tester. Varje test startas för sig; framstegen behålls.",
-    "duration": "Uppskattad tid: {{minutes}} min",
-    "notFound": "Det här batteriet finns inte.",
-    "doneWithin": "Ett resultat från de senaste {{days}} dagarna räknas som mätt.",
-    "summary": "Efter slutförande skapar appen en sammanfattande utvärdering."
+    "profileTitle": "Prestationsprofil {{sport}}",
+    "rationaleNote": "KYDONs bedömning, inte vetenskapligt granskad."
   },
   "testCard": {
     "lastValue": "Senaste resultat",
@@ -1236,22 +872,6 @@
       "external": "Extern mätning"
     }
   },
-  "analysisHome": {
-    "eyebrow": "Analys",
-    "title": "Var är jag stark — och var finns potential?",
-    "intro": "Styrkor, potential, nästa rimliga test och prestationsprofilen per idrott. Den djupare utvärderingen — konfidens, balans, jämförelse av tillfällen — ligger nedan.",
-    "recommendation": "Rekommendation",
-    "reasonLabel": "Skäl",
-    "profiles": "Prestationsprofil",
-    "profileNote": "Dessa värden är inga ursprungliga mätvärden utan en normaliserad framställning (0–100). Det uppmätta värdet förblir synligt i historiken.",
-    "benchmark": "Jämförelse",
-    "benchmarkHint": "Ditt senaste resultat per test mot varje matchande referensgrupp — åldersklass, kön, idrott, elit och, där det finns, allmänbefolkningen.",
-    "chooseTest": "Välj test",
-    "noMeasured": "Så snart ett resultat finns visas jämförelsen här.",
-    "community": "Community-jämförelse",
-    "communityHint": "Anonymiserad jämförelse med andra användare — inga data ännu.",
-    "deepDive": "Djupare utvärdering"
-  },
   "community": {
     "eyebrow": "Community",
     "title": "Anonymiserad jämförelse",
@@ -1264,66 +884,6 @@
     "principle1": "Inget flöde, inga likes, inga flammor — en jämförelse, inget annat.",
     "principle2": "Jämförelsedata hanteras skilt från dina data och delas bara efter samtycke.",
     "principle3": "En community-percentil ersätter ingen publicerad referens; båda står sida vid sida, med ursprung."
-  },
-  "historyHome": {
-    "eyebrow": "Historik",
-    "title": "Utveckling",
-    "intro": "Varje test över tid — absolut och, där det är meningsfullt, i procent.",
-    "range": {
-      "1m": "1 månad",
-      "3m": "3 månader",
-      "6m": "6 månader",
-      "1y": "1 år",
-      "all": "Alla"
-    },
-    "development": "Utveckling",
-    "improved": "Förbättrad",
-    "declined": "Försämrad",
-    "stable": "Stabil",
-    "insufficient": "För få mätningar ännu",
-    "first": "Första",
-    "latest": "Senaste",
-    "change": "Förändring",
-    "noneInRange": "Ingen mätning i den här perioden.",
-    "chooseTest": "Välj test",
-    "values": "Mina värden",
-    "valuesHint": "Alla resultat med filter.",
-    "calendar": "Kalender",
-    "calendarHint": "När du testade och vad som är aktuellt.",
-    "reminders": "Påminnelser",
-    "remindersHint": "Aktuella tester och omtestintervall.",
-    "emptyTitle": "Ingen historik ännu",
-    "emptyBody": "Så snart resultat finns visas utvecklingen per test här.",
-    "observations": "Observationer",
-    "observationsHint": "Återhämtning, miljö, sensorer, kropp — registrerat, inte bedömt.",
-    "withinNoise": "Inom din variation",
-    "noVerdict": "Inget utlåtande",
-    "errorBasis": "Först en skillnad på mer än {{limit}} är mer än din vanliga variation.",
-    "errorUnknown": "Din vanliga variation är känd från fem mätningar. Till dess står det varken bättre eller sämre här.",
-    "deviceOnly": "Endast mätningar på den här enheten: {{device}}. Andra enheter mäter annorlunda och jämförs inte.",
-    "otherProtocol": "Inte i kurvan eftersom mätningen gjordes på annat sätt (metod, utförande, protokoll eller belastning): {{count}}. Bara mätningar under samma förhållanden jämförs.",
-    "noBasis": "Om det är mer än variation går inte att säga här."
-  },
-  "calendar": {
-    "eyebrow": "Historik",
-    "title": "Kalender",
-    "prev": "Föregående månad",
-    "next": "Nästa månad",
-    "today": "I dag",
-    "legendResult": "resultat",
-    "legendDue": "aktuellt",
-    "dayEmpty": "Inget test den här dagen.",
-    "due": "Aktuellt",
-    "results": "Resultat",
-    "weekdays": [
-      "Må",
-      "Ti",
-      "On",
-      "To",
-      "Fr",
-      "Lö",
-      "Sö"
-    ]
   },
   "stages": {
     "up": "Ett steg upp",
@@ -1375,6 +935,9 @@
     "roleOf": "Betydelse för kolumn {{column}}",
     "roleIgnore": "importera inte",
     "roleDate": "Datum",
+    "roleTestColumn": "Test (per rad)",
+    "roleValue": "Värde (per rad)",
+    "roleNote": "Anteckning",
     "step3": "3. Förhandsgranskning",
     "step3Hint": "Först efter detta skrivs något.",
     "willImport": "{{count}} värden importeras.",
@@ -1455,22 +1018,6 @@
       "now": "I dag"
     }
   },
-  "intro": {
-    "label": "Introsekvens",
-    "tagline": "Mät · Placera · Förstå · Utveckla",
-    "skip": "Hoppa över",
-    "notMeasured": "inte mätt ännu",
-    "setting": "Sekvens vid start",
-    "settingHint": "Den korta introsekvensen när appen startar. Den körs högst en gång per session och kan alltid hoppas över.",
-    "system": "Systemet klart",
-    "stages": [
-      "Prestationsdiagnostik",
-      "Testprotokoll",
-      "Sex axlar",
-      "Referensjämförelse",
-      "Kydon"
-    ]
-  },
   "focus": {
     "title": "Träningsfokus",
     "hint": "Ett fynd från diagnostiken, en prioritet och din mening om det. Inget träningsprogram.",
@@ -1511,82 +1058,6 @@
     "reportIntro": "Satt av tränaren. Bedömningen bredvid är uppmätt, inte uppskattad."
   },
   "auth": {
-    "eyebrow": "Logga in",
-    "claim": "Measure. Benchmark. Develop.",
-    "noBackend": "Ingen tjänst är konfigurerad för den här versionen. KYDON kräver ett konto, så inloggning är inte möjlig här.",
-    "signIn": "Logga in",
-    "register": "Skapa konto",
-    "email": "E-post",
-    "password": "Lösenord",
-    "passwordNotStored": "Skickas krypterat till inloggningstjänsten och lagras inte på den här enheten.",
-    "name": "Namn",
-    "defaultName": "Atlet",
-    "createAccount": "Skapa konto",
-    "next": "Nästa",
-    "back": "Tillbaka",
-    "roleQuestion": "Vad använder du KYDON till?",
-    "role": {
-      "athlete": "Jag vill testa mig",
-      "coach": "Jag tränar ett lag",
-      "both": "Båda"
-    },
-    "roleHint": {
-      "athlete": "Dina egna värden, din historik, dina rapporter.",
-      "coach": "Flera atleter, grupptester, träningsfokus per person.",
-      "both": "Jag vill använda KYDON för mina egna prestationstester och för att träna mina idrottare. De två områdena hålls åtskilda. Jag bestämmer själv vilka uppgifter jag delar med andra."
-    },
-    "planQuestion": "Vilken nivå passar? Du kan ändra det när som helst.",
-    "planNotYet": "Inget kan köpas ännu: det finns ingen betalningshantering. Valet sparas och formar vad appen erbjuder — det är ingen beställning.",
-    "planSkip": "Bestäm senare",
-    "signOut": "Logga ut",
-    "signOutAndWipe": "Logga ut och rensa enheten",
-    "wipeConfirmTitle": "Radera alla data på den här enheten?",
-    "wipeConfirmBody": "Mätningar, profiler och inställningar för den här appen tas bort från enheten — permanent. Det som synkats med ditt konto finns kvar på servern och kommer tillbaka vid nästa inloggning. Det som tillkommit sedan senaste synkningen finns då bara i exporten.",
-    "wipeConfirm": "Radera permanent",
-    "wipeCancel": "Avbryt",
-    "deleteAccount": "Radera kontot permanent",
-    "deleteAccountHint": "Raderar kontot och alla data som sparats med det på servern. Exportera först det du vill behålla.",
-    "deleteConfirmTitle": "Radera kontot och alla data?",
-    "deleteConfirmBody": "Kontot, serverkopian och alla mätvärden tas bort. Adepter du hanterar utan eget konto raderas också; de med eget konto behåller sina data. Steget går inte att ångra.",
-    "deleteConfirm": "Radera permanent",
-    "deleteFailed": {
-      "not_configured": "Ingen tjänst är konfigurerad för den här versionen; det finns inget att radera på en server.",
-      "offline": "Ingen anslutning. Försök igen senare.",
-      "unauthorized": "Sessionen har gått ut. Logga in igen och försök på nytt.",
-      "failed": "Raderingen misslyckades. Inget togs bort."
-    },
-    "signedInAs": "Inloggad som {{name}}",
-    "planChosen": "Vald nivå: {{plan}}",
-    "planNone": "Ingen nivå vald ännu.",
-    "signOutKeepsData": "Logga ut avslutar inloggningen på den här enheten. Dina mätningar ligger kvar här och säkrade i ditt konto — efter nästa inloggning fortsätter du där du var.",
-    "backendNote": "KYDON kräver ett konto. Mätningen sker först på din enhet, även utan nät; när du loggar in säkerhetskopieras dina data automatiskt på servrar i EU. Det som redan finns på enheten behålls.",
-    "passwordRule": "Minst {{count}} tecken.",
-    "confirmTitle": "Bekräfta din e-post",
-    "confirmBody": "Vi har skickat ett meddelande till {{email}}. Öppna länken i det, sedan kan du logga in.",
-    "backToSignIn": "Tillbaka till inloggning",
-    "forgotPassword": "Glömt lösenordet?",
-    "resetSent": "Om ett konto finns för adressen är ett meddelande på väg.",
-    "resetNeedsEmail": "Skriv först in din e-postadress ovan — dit skickas länken till ett nytt lösenord.",
-    "resetTooMany": "Just nu har för många länkar begärts. Vänta en stund och försök sedan igen.",
-    "working": "Ett ögonblick …",
-    "error": {
-      "invalid_credentials": "E-post eller lösenord stämmer inte.",
-      "email_taken": "Ett konto finns redan för den här e-posten. Logga in eller återställ lösenordet.",
-      "weak_password": "Lösenordet är för kort.",
-      "needs_confirmation": "E-posten är inte bekräftad ännu. Länken finns i din inkorg.",
-      "too_many_attempts": "För många misslyckade försök. Vänta en stund och försök igen.",
-      "offline": "Ingen anslutning. KYDON behöver nät en gång för att logga in — sedan kan du mäta även offline.",
-      "not_configured": "Inget projekt är konfigurerat för den här enheten.",
-      "unknown": "Det gick inte. Försök igen senare."
-    },
-    "recovery": {
-      "title": "Nytt lösenord",
-      "intro": "För {{email}}. Efteråt är du inloggad.",
-      "newPassword": "Nytt lösenord",
-      "save": "Spara lösenord",
-      "expired": "Länken har gått ut eller har redan använts. Begär en ny via ”Glömt lösenordet?” på inloggningsskärmen.",
-      "samePassword": "Det nya lösenordet måste skilja sig från det tidigare."
-    },
     "planPrice": {
       "free": "gratis, permanent",
       "once": "{{amount}} € en gång · fram till ditt datum",
@@ -1623,6 +1094,7 @@
     "noDiscipline": "Utan vald disciplin finns inget krav att läsa profilen mot. Välj en i din profil.",
     "tooFew": "Så snart en axel i din disciplin är täckt visar detta var tiden hör hemma.",
     "unmeasured": "Inte mätt ännu — den största okända, inget fynd:",
+    "pending": "KYDON har ännu inget mätvärde för detta:",
     "unweighted": "Mätta axlar utan kravnivå, alltså inte rangordnade:",
     "where": "Appen säger var tiden hör hemma. Vad som ska göras där avgör du — med din tränare.",
     "all": "Hela rangordningen",
@@ -1656,8 +1128,9 @@
       "misses": "Målet {{goal}} utom räckhåll",
       "unclear": "Målet {{goal}} öppet — bandet sträcker sig över det"
     },
-    "noProjection": "En projektion kräver tre mätningar över tid per test — och dagen får inte ligga längre bort än vad mätningarna bär.",
-    "assumption": "Projektionen antar att inget förändras. Det är exakt dess utsaga: här hamnar det om inget förändras. Bandet kommer från din egen variation: ju längre bort dagen är och ju färre mätningar som finns, desto bredare blir det."
+    "noProjection": "En framskrivning kräver fyra mätningar över tid per test – och dagen får inte ligga längre bort än mätningarna räcker.",
+    "assumption": "Projektionen antar att inget förändras. Det är exakt dess utsaga: här hamnar det om inget förändras. Bandet kommer från din egen variation: ju längre bort dagen är och ju färre mätningar som finns, desto bredare blir det. Stapeln visar var din mätning på dagen troligen hamnar; strecket i den är bara mitten av det området, den prickade linjen är ditt mål. Inget av detta är ett löfte.",
+    "bandLabel": "Område {{low}} till {{high}} {{unit}}, mitt {{value}} {{unit}}"
   },
   "between": {
     "title": "Mellan tester",
@@ -1795,6 +1268,8 @@
       "repeatSet": "Upprepa set",
       "newSet": "Tomt set",
       "e1rmUnsure": "(osäker över 10 rep + RIR, inget rekord)",
+      "rirOver5": "Mer än 5 i reserv: ingen e1RM-uppskattning",
+      "noReserve": "Reserv inte angiven, räknat till gränsen",
       "duration": "Längd",
       "rpe": "Ansträngning (RPE 1–10)",
       "toDiary": "Går in i dagens dagbok som pass med {{load}} AU.",
@@ -1813,7 +1288,7 @@
     },
     "best": {
       "title": "Rekord",
-      "why": "Bästa e1RM per övning, med historik. Uppskattat med Epley och RIR — inte ett uppmätt 1RM.",
+      "why": "Bästa e1RM per övning, med historik. Uppskattat med Epley och RIR — inte ett uppmätt 1RM. KYDON-regel, inte vetenskapligt granskad: reserven (RIR) räknas som repetitioner. De senaste 4 veckorna jämförs med de 4 innan, från fyra träningsdagar i det tidigare blocket och två i det senaste. En skillnad räknas först utöver din vanliga variation, och minst cirka 3 % (en repetition).",
       "empty": "Rekord dyker upp med första passet.",
       "sessions_one": "{{count}} pass",
       "sessions_other": "{{count}} pass",
@@ -1821,7 +1296,7 @@
       "block": {
         "up": "senaste 4 veckorna {{delta}} % över de 4 innan",
         "down": "senaste 4 veckorna {{delta}} % under de 4 innan",
-        "unchanged": "senaste 4 veckorna oförändrade mot de 4 innan"
+        "within_noise": "senaste 4 veckorna: ingen urskiljbar skillnad mot de 4 innan"
       }
     },
     "week": {
@@ -1881,7 +1356,6 @@
       "stress_above_baseline": "Stress: medel7 {{recent}} ligger {{pct}} % över medel28 {{base}}.",
       "weight_change_fast": "Vikt: {{kg}} kg på sju dagar ({{pct}} %), utanför den satta ramen {{limit}} % per vecka.",
       "adherence_low": "Planföljsamhet: medel7 {{recent}} av 5, under den satta tröskeln {{limit}}.",
-      "plateau": "{{exercise}}: e1RM senaste fyra veckorna ({{current}} kg) oförändrat mot de fyra innan ({{previous}} kg).",
       "data_thin": "Fullständighet {{pct}} % av de senaste 14 dagarna, under satta {{limit}} %."
     },
     "decision": {
@@ -2008,9 +1482,9 @@
     },
     "reference": {
       "title": "Referens, inget mål",
-      "why": "Uppmätt slår uppskattat: den observerade förbrukningen står före den beräknade.",
+      "why": "Båda förbrukningsvärdena är uppskattningar. Det från dina poster står först, det från formeln bredvid.",
       "observed": "Observerad förbrukning",
-      "observedMeta": "från {{days}} dagars intag och {{delta}} kg viktförändring över 28 dagar",
+      "observedMeta": "från {{days}} dagar med måltider och {{delta}} kg skillnad mellan första och sista veckan (21 dagar emellan)",
       "observedNeeds": "kräver {{days}} dagar med måltider och vikt i början och slutet",
       "tdee": "Beräknad förbrukning",
       "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
@@ -2025,7 +1499,7 @@
         "1_725": "Mycket aktiv",
         "1_9": "Extremt aktiv"
       },
-      "formula": "Basalmetabolism enligt Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. Skattningsfel omkring ±{{error}} %. PAL är självskattad, inte uppmätt.",
+      "formula": "Basalomsättning enligt Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. I studier av vuxna idrottare låg formeln bara för ungefär hälften inom ±10 % av det uppmätta värdet (O’Neill m.fl. 2023, CC BY 4.0). Se den som en grov uppskattning. PAL är en egen uppgift, ingen mätning.",
       "noTarget": "Det är en måttstock, inget mål. Appen säger inte vad du ska äta."
     },
     "links": {

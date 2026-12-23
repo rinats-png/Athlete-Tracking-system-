@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { answerConsent, changeHealth, grantConsent, hasConsent, openConsents, withdrawConsent, withoutHeld } from '../src/domain/health'
 import { applyRestore, planRestore } from '../src/domain/restore'
 import { decryptJson, deriveKey, makeVerifier, newSalt, opaqueId, type HealthKeys } from '../src/lib/health/crypto'
+import { HEALTH_CATEGORIES } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredLabEntry } from '../src/lib/store/localStore'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
 
@@ -80,6 +81,8 @@ test('gelöscht auf einem Gerät: auf dem Server ohne Inhalt, und das andere Ger
 test('jede Art: Befund, Symptom, Zyklus, Körperbild, Supplement, Foto, Peak Week', async () => {
   const first = store()
   const p = first.athletes[0]
+  // Einträge ohne Einwilligungszeile bleiben auf dem Gerät, bis jemand sie bestätigt.
+  for (const c of HEALTH_CATEGORIES) p.health = grantConsent(p.health, c, AT)
   p.health = { ...p.health, symptoms: [entry('s1')], cycle: [entry('c1')], selfImage: [entry('b1')], meds: [entry('m1')], photos: [entry('f1')] }
   p.peakWeeks = [entry('w1')]
   const server = new KernServer()

@@ -221,9 +221,8 @@ export interface GroupAxisStat {
 /**
  * Die Achsen einer Gruppe als Verteilung.
  *
- * Median statt Mittelwert: bei acht Athleten verschiebt ein einzelner
- * Ausreisser den Mittelwert um mehr, als eine Trainingsperiode die Gruppe
- * bewegt. Und immer mit dem Nenner daneben — ein Median über zwei von zwölf
+ * Median statt Mittelwert: ein einzelner Ausreisser verschiebt den
+ * Mittelwert. Und immer mit dem Nenner daneben — ein Median über zwei von zwölf
  * ist keine Aussage über die Gruppe.
  */
 export function groupAxisStats(

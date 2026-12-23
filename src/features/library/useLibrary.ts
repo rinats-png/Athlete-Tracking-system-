@@ -20,6 +20,8 @@ function cached<T>(key: string, make: () => Promise<T>): Promise<T> {
   if (!p) {
     p = make()
     memo.set(key, p)
+    // Ein gescheiterter Ladeversuch (Funkloch) bleibt nicht liegen; der nächste Aufruf lädt neu.
+    p.catch(() => memo.delete(key))
   }
   return p
 }

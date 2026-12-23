@@ -17,7 +17,7 @@ die Regeln. Wer eine davon brechen müsste, hält an und fragt (Abschnitt 21).
 │  features/*  ──►  domain/* (reine Logik)  ◄──  data/* (Kataloge)  │
 │       │                                                           │
 │       ▼                                                           │
-│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v51)     │
+│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v53)     │
 │       │                                                           │
 │  lib/supabase/sync ──────────────┐   Service Worker (Workbox)     │
 └──────────────────────────────────┼────────────────────────────────┘
@@ -166,13 +166,23 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   `commitStore` ist die eine Stelle, die das durchsetzt. Der Hinweis steht über
   jedem Bildschirm, also vor der Messung. Eine trotzdem gemachte Eingabe geht
   nicht verloren: sie liegt als Sicherung für das Konto da, unter dem der Reiter
-  geöffnet wurde (`foreignKeep.ts`). «Eigenen Bestand beginnen» sichert zuerst
+  geöffnet wurde (`foreignKeep.ts`). Bis sie dort liegt, steht sie in
+  `kydon.unsent.entering.v1`, auch über ein Neuladen hinweg. «Eigenen Bestand beginnen» sichert zuerst
   den fremden Bestand für sein Konto und gibt danach den Speicher frei.
   Gesundheitsangaben und Gesundheitsnahes zeigt der Hinweisfall nicht
   (`withoutPrivate`); im Bestand selbst bleiben sie. Dasselbe gilt für jede
   Datei, die das zweite Konto daraus ausgibt. Löscht es sein eigenes Konto, geht
   von diesem Gerät nur, was ihm gehört (`wipeAccount` in `store/wipeDevice.ts`);
   `wipeDevice` räumt weiter alles und sagt vorher, dass Fremdes mitgeht.
+  Geräumt wird in einem Zug, der einen Abbruch übersteht: der Vermerk
+  `kydon.clearing.v1` steht, bevor etwas gelöscht wird, und fällt erst, wenn
+  IndexedDB leer ist. Bis dahin liest dort niemand; der nächste Start räumt zu
+  Ende (`finishClearing` in `backup.ts`).
+- **Konto löschen ohne klare Antwort** (`supabase/deletionNote.ts`): Ging die
+  Antwort verloren, weiss niemand, ob es das Konto noch gibt. Der Vermerk steht
+  vor der Anfrage; das Profil bietet dann an, die Daten dieses Kontos vom Gerät
+  zu entfernen. Von selbst räumt die App nicht, und eine abgelaufene Sitzung
+  allein ist kein Grund.
 - **Tor für alle anderen Schreibaufrufe** (`supabase/outgoing.ts`): Kalender-Abo,
   Push, Planzuweisung, Freigaben, KI-Texte, Kasse. `outgoing('store')` für
   Inhalte aus dem Bestand: er muss dem angemeldeten Konto gehören.

@@ -59,6 +59,9 @@ export interface SearchDoc {
   aliases?: string[]
   /** Nur bei Einheiten: wo sie im Plan steht, damit der Player sie bauen kann. */
   session?: { planId: string; planTitle: string; goal: string; template: string; week: number; index: number }
+  /** Nur bei Sportarten: die Namen der Disziplin ohne den Sportbereich. */
+  own?: string[]
+  categoryId?: string
   /** Nur bei Tests: die Sportarten, zu denen er gehört. */
   sportIds?: string[]
 }
@@ -131,6 +134,8 @@ export function sportDocs(disciplines: Discipline[]): SearchDoc[] {
       secondary: '',
       focus: [],
       aliases: names,
+      own: variants(disciplineNames(d)),
+      categoryId: d.categoryId,
     }
   })
 }
@@ -160,13 +165,16 @@ export function testDocs(tests: TestDefinition[], disciplines: Discipline[]): Se
   return tests.map((t) => {
     const sports = sportsOf.get(t.slug) ?? []
     const names = variants([...localizedTexts(t.name), ...localizedTexts(t.shortName), ...(TEST_SYNONYMS[t.slug] ?? [])])
+    const secondary = variants([t.slug.replace(/_/g, ' '), ...TEST_CATEGORY_SYNONYMS[t.category], ...sports.flatMap(disciplineNames)])
+    // «Laufen» ist kein Teil von «5-km-Lauf»; als Beiwort findet es Lauftests, ohne die Sportarten zu verdrängen.
+    if (names.some((n) => n.includes('lauf'))) secondary.push('laufen')
     return {
       kind: 'test',
       id: t.slug,
       name: t.name,
       primary: names.join(' '),
       aliases: names,
-      secondary: variants([t.slug.replace(/_/g, ' '), ...TEST_CATEGORY_SYNONYMS[t.category], ...sports.flatMap(disciplineNames)]).join(' '),
+      secondary: secondary.join(' '),
       focus: testFoci(t),
       sportIds: sports.map((d) => d.id),
     }
@@ -358,6 +366,17 @@ export function searchAll(docs: SearchDoc[], query: string, chips: TrainingFocus
   let hits = rank((doc) => scoreDoc(doc, q, qf))
   // Erst wenn nichts genau passt: Tippfehler verzeihen.
   if (hits.length === 0 && q) hits = rank((doc) => typoScore(doc, words(q)))
+  // Nennt die Eingabe genau eine Sportart («Freistil»), bringt der Sportname
+  // allein keine Tests anderer Sportbereiche mit («Freistil-Ringen»). Tests
+  // des eigenen Bereichs und ohne Sportbindung bleiben (Laktatstufen, HF-Drift).
+  const named = new Set(docs.filter((d) => d.kind === 'sport' && q && d.own?.includes(q)).map((d) => d.id))
+  if (named.size > 0) {
+    // Bei gleichem Rang zuerst, was eigens zu diesem Sportbereich gehört: Schwimmtests vor Klimmzug und Unterarmstütz.
+    const categoryOf = new Map(docs.filter((d) => d.kind === 'sport').map((d) => [d.id, d.categoryId]))
+    const categories = new Set([...named].map((id) => categoryOf.get(id)))
+    hits = hits.filter((h) => h.doc.kind !== 'test' || !h.doc.sportIds?.length || words(q).every((w) => h.doc.primary.includes(w)) || h.doc.sportIds.some((id) => categories.has(categoryOf.get(id))))
+    hits = hits.map((h) => (h.doc.kind !== 'test' || !h.doc.sportIds?.length ? h : { ...h, score: h.score + h.doc.sportIds.filter((id) => categories.has(categoryOf.get(id))).length / h.doc.sportIds.length }))
+  }
   return hits.sort((a, b) => b.score - a.score || nameLength(a.doc) - nameLength(b.doc) || a.doc.primary.localeCompare(b.doc.primary))
 }
 

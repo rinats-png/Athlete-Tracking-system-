@@ -90,12 +90,12 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Uchi-komi Fitness Test', en: 'Uchi-komi fitness test' },
     shortName: { de: 'UFT', en: 'UFT' },
     summary: {
-      de: 'Eingangsbewegungen ohne Wurf, zwei Minuten am Stück. Misst die Wiederholbarkeit der Angriffsvorbereitung — die Bewegung, die im Kampf am häufigsten vorkommt.',
-      en: 'Entry movements without the throw, two minutes straight. Measures repeatability of attack preparation — the movement that occurs most often in a bout.',
+      de: 'Eingangsbewegungen ohne Wurf, zwei Minuten am Stück. Misst die Wiederholbarkeit der Angriffsvorbereitung.',
+      en: 'Entry movements without the throw, two minutes straight. Measures repeatability of attack preparation.',
     },
     instructions: {
-      de: 'Zwei Minuten Uchi-komi in gleichbleibender Technik an einem Partner ähnlicher Grösse; jede vollständige Eindrehung zählt. Die Wiederholungen der ersten 30 Sekunden getrennt notieren — der Abfall über die zwei Minuten ist die eigentliche Aussage. Technik nicht wechseln, sonst ist der Wert nicht vergleichbar.',
-      en: 'Two minutes of uchi-komi with one constant technique on a partner of similar size; each complete entry counts. Note the first 30 seconds separately — the drop-off across the two minutes is the actual finding. Do not switch technique, or the value is not comparable.',
+      de: 'Zwei Minuten Uchi-komi in gleichbleibender Technik an einem Partner ähnlicher Grösse; jede vollständige Eindrehung zählt. Die Wiederholungen der ersten 30 Sekunden getrennt notieren, so sieht man den Abfall über die zwei Minuten. Technik nicht wechseln, sonst ist der Wert nicht vergleichbar.',
+      en: 'Two minutes of uchi-komi with one constant technique on a partner of similar size; each complete entry counts. Note the first 30 seconds separately to see the drop-off across the two minutes. Do not switch technique, or the value is not comparable.',
     },
     equipmentIds: [['partner'], ['mat']],
     equipment: { de: 'Partner ähnlicher Grösse, Matte', en: 'Partner of similar size, mat' },
@@ -137,8 +137,8 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Schlagtest über 3 Minuten', en: 'Three-minute punch test' },
     shortName: { de: '3-min Schlag', en: '3-min punch' },
     summary: {
-      de: 'Eine volle Runde statt einer Minute. Der Unterschied zum 60-Sekunden-Test ist die eigentliche Aussage: wer beide macht, sieht, ob die Frequenz oder die Ausdauer begrenzt.',
-      en: 'A full round instead of one minute. The difference from the 60-second test is the actual finding: doing both shows whether frequency or endurance is the limit.',
+      de: 'Eine volle Runde statt einer Minute. Zusammen mit dem 60-Sekunden-Test zeigt er, wie sich die Schlagfrequenz über die längere Dauer ändert.',
+      en: 'A full round instead of one minute. Together with the 60-second test it shows how punch rate changes over the longer duration.',
     },
   }),
   {
@@ -264,8 +264,8 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
       en: 'Ankle stiffness and rhythm over a full round. In boxing it is part of the warm-up, so it is measurable without extra effort.',
     },
     instructions: {
-      de: 'Drei Minuten Seilspringen, einfache Durchschläge, maximale Zahl. Unterbrechungen zählen und eintragen — sie sind der aussagekräftigere Wert als die reine Sprungzahl.',
-      en: 'Three minutes of skipping, single unders, maximum count. Count and enter the breaks — they are more informative than the raw jump count.',
+      de: 'Drei Minuten Seilspringen, einfache Durchschläge, maximale Zahl. Unterbrechungen zählen und eintragen.',
+      en: 'Three minutes of skipping, single unders, maximum count. Count and enter the breaks.',
     },
     equipmentIds: [['skipping_rope'], ['open_space']],
     equipment: { de: 'Springseil, ebener Boden', en: 'Skipping rope, level floor' },
@@ -395,8 +395,8 @@ export const DOCUMENT_RUNNING_TESTS: TestBlueprint[] = [
     name: { de: 'Bergauflauf', en: 'Uphill run test' },
     shortName: { de: 'Bergauf', en: 'Uphill' },
     summary: {
-      de: 'Steigleistung in Höhenmetern je Stunde. Am Berg entscheidet sie über die Zeit, und sie lässt sich aus einer Flachbestzeit nicht ableiten.',
-      en: 'Climbing performance in vertical metres per hour. On a climb it decides the time, and it cannot be derived from a flat personal best.',
+      de: 'Steigleistung in Höhenmetern je Stunde. Sie lässt sich aus einer Flachbestzeit nicht ableiten.',
+      en: 'Climbing performance in vertical metres per hour. It cannot be derived from a flat personal best.',
     },
     instructions: {
       de: 'Eine feste Steigung wählen und beibehalten. Distanz und Höhenmeter eintragen; daraus wird die Steigleistung gerechnet. Ein Wechsel der Strecke macht den Verlauf wertlos — die Steigung geht unmittelbar in das Ergebnis ein.',
@@ -427,8 +427,8 @@ export const DOCUMENT_RUNNING_TESTS: TestBlueprint[] = [
     name: { de: 'Bergablauf', en: 'Downhill run test' },
     shortName: { de: 'Bergab', en: 'Downhill' },
     summary: {
-      de: 'Die exzentrische Seite des Geländelaufs. Sie begrenzt lange Trailrennen häufiger als die Steigleistung und wird selten gemessen.',
-      en: 'The eccentric side of trail running. It limits long trail races more often than climbing does, and is rarely measured.',
+      de: 'Die exzentrische Seite des Geländelaufs.',
+      en: 'The eccentric side of trail running.',
     },
     instructions: {
       de: 'Dieselbe Strecke wie beim Bergauflauf, in umgekehrter Richtung, kontrolliert schnell. Nicht in der Woche vor einem Wettkampf durchführen: die exzentrische Belastung braucht mehrere Tage Erholung. Bei Beschwerden abbrechen.',
@@ -448,7 +448,7 @@ export const DOCUMENT_RUNNING_TESTS: TestBlueprint[] = [
     fields: [
       { key: 'hrFirstHalf', type: 'integer', unit: 'bpm', required: true, min: 80, max: 220 },
       { key: 'hrSecondHalf', type: 'integer', unit: 'bpm', required: true, min: 80, max: 220 },
-      { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 1800, max: 10800 },
+      { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 3600, max: 10800 },
       { key: 'distanceM', type: 'number', unit: 'm', required: false, min: 3000, max: 60000, step: 100 },
       RPE,
     ],
@@ -465,8 +465,8 @@ export const DOCUMENT_RUNNING_TESTS: TestBlueprint[] = [
     name: { de: 'Herzfrequenzdrift', en: 'Heart rate drift' },
     shortName: { de: 'HF-Drift', en: 'HR drift' },
     summary: {
-      de: 'Der Anstieg der Herzfrequenz bei gleichbleibendem Tempo. Auf Langdistanzen sagt er mehr über die Dauerbelastbarkeit als jeder Maximalwert.',
-      en: 'The rise in heart rate at constant pace. Over long distances it says more about durability than any maximal value.',
+      de: 'Der Anstieg der Herzfrequenz bei gleichbleibendem Tempo.',
+      en: 'The rise in heart rate at constant pace.',
     },
     instructions: {
       de: 'Mindestens 60 Minuten in gleichbleibendem, ruhigem Tempo. Mittlere Herzfrequenz der ersten und der zweiten Hälfte getrennt eintragen. Das Tempo muss über beide Hälften gleich bleiben — sonst misst der Wert die Tempoänderung, nicht die Drift. Nicht bei Hitze durchführen, wenn der Vorwert bei Kühle entstand.',
@@ -507,12 +507,12 @@ export const DOCUMENT_CYCLING_TESTS: TestBlueprint[] = [
     name: { de: 'Submaximaler Effizienztest', en: 'Submaximal efficiency test' },
     shortName: { de: 'Submax Rad', en: 'Submax bike' },
     summary: {
-      de: 'Leistung je Herzschlag bei fester Wattzahl. Der einzige Test dieser Liste, der sich wöchentlich wiederholen lässt, ohne Erholung zu kosten — und genau deshalb für die Verlaufsbeobachtung der nützlichste.',
-      en: 'Power per heartbeat at fixed watts. The one test in this list that can be repeated weekly without costing recovery — and for that reason the most useful for tracking.',
+      de: 'Leistung je Herzschlag bei fester Wattzahl. Submaximal, gedacht für die Verlaufsbeobachtung.',
+      en: 'Power per heartbeat at fixed watts. Submaximal, meant for tracking over time.',
     },
     instructions: {
-      de: 'Zehn Minuten bei fest eingestellter Leistung, ungefähr 70 % der Schwelle, nach 15 Minuten Einfahren. Mittlere Herzfrequenz der letzten fünf Minuten eintragen. Dieselbe Wattzahl über die Termine beibehalten — der Vergleich lebt davon. Nicht nach harten Einheiten und nicht bei Hitze durchführen.',
-      en: 'Ten minutes at a fixed power, roughly 70 % of threshold, after 15 minutes of warm-up. Enter mean heart rate for the final five minutes. Keep the same wattage across sessions — the comparison depends on it. Do not perform it after hard sessions or in heat.',
+      de: 'KYDON-Regel, nicht wissenschaftlich geprüft: Zehn Minuten bei fest eingestellter Leistung, ungefähr 70 % der Schwelle, nach 15 Minuten Einfahren. Mittlere Herzfrequenz der letzten fünf Minuten eintragen. Dieselbe Wattzahl über die Termine beibehalten — der Vergleich lebt davon. Nicht nach harten Einheiten und nicht bei Hitze durchführen.',
+      en: 'KYDON rule, not scientifically reviewed: ten minutes at a fixed power, roughly 70 % of threshold, after 15 minutes of warm-up. Enter mean heart rate for the final five minutes. Keep the same wattage across sessions — the comparison depends on it. Do not perform it after hard sessions or in heat.',
     },
     equipmentIds: [['power_meter', 'bike_erg'], ['heart_rate_monitor']],
     equipment: { de: 'Leistungsmesser oder Ergometer, Pulsgurt', en: 'Power meter or ergometer, heart rate strap' },
@@ -537,8 +537,8 @@ export const DOCUMENT_CYCLING_TESTS: TestBlueprint[] = [
     name: { de: 'Wiederholter Sprint auf dem Rad', en: 'Repeated sprint, bike' },
     shortName: { de: 'Wdh.-Sprint', en: 'Rep. sprint' },
     summary: {
-      de: 'Sechs Antritte mit kurzer Pause. Im Rennen entscheidet nicht der erste Antritt, sondern der sechste — und der Abfall dazwischen ist der eigentliche Messwert.',
-      en: 'Six efforts with short rest. In a race it is not the first effort that decides but the sixth — and the drop between them is the actual measurement.',
+      de: 'Sechs Antritte mit kurzer Pause. Erfasst werden die höchste Spitzenleistung und der Abfall bis zum letzten Sprint.',
+      en: 'Six efforts with short rest. The highest peak power and the drop to the last sprint are recorded.',
     },
     instructions: {
       de: 'Sechs Sprints à 10 s aus dem Rollen, dazwischen 30 s locker. Höchste Spitzenleistung und die Spitzenleistung des letzten Sprints eintragen. Immer dieselbe Zahl an Sprints und dieselbe Pausenlänge — beides geht direkt in den Ermüdungsindex ein.',
@@ -577,8 +577,8 @@ const strokeTimeTrial = (
   shortName: { de: nameDe, en: nameEn },
   summary: { de: summaryDe, en: summaryEn },
   instructions: {
-    de: '100 m in der angegebenen Lage, maximal. Bahnlänge eintragen — eine 25-m-Bahn hat doppelt so viele Wenden wie eine 50-m-Bahn und ergibt dadurch eine schnellere Zeit. Zugzahl mitzählen lassen, wenn jemand am Beckenrand steht.',
-    en: '100 m in the given stroke, maximal. Enter the pool length — a 25 m pool has twice the turns of a 50 m pool and therefore yields a faster time. Have someone count strokes from the poolside if possible.',
+    de: '100 m in der angegebenen Lage, maximal. Bahnlänge eintragen — eine 25-m-Bahn hat drei Wenden, eine 50-m-Bahn eine. Zeiten von verschiedenen Bahnlängen nicht direkt vergleichen. Zugzahl mitzählen lassen, wenn jemand am Beckenrand steht.',
+    en: '100 m in the given stroke, maximal. Enter the pool length — a 25 m pool has three turns, a 50 m pool one. Do not compare times from different pool lengths directly. Have someone count strokes from the poolside if possible.',
   },
   equipmentIds: [['pool'], ['stopwatch']],
   equipment: { de: 'Schwimmbahn, Stoppuhr', en: 'Pool lane, stopwatch' },
@@ -590,24 +590,24 @@ export const DOCUMENT_SWIM_TESTS: TestBlueprint[] = [
     650,
     'Rücken 100 m',
     'Backstroke 100 m',
-    'Die Rückenzeit neben der Freistilzeit zeigt, ob eine Schwäche an der Ausdauer liegt oder an der Lage.',
-    'Backstroke time beside freestyle time shows whether a weakness lies in endurance or in the stroke.',
+    'Eigene Zeitmessung für die Rückenlage. Woran ein Abstand zur Freistilzeit liegt, sagt der Test nicht.',
+    'A timed trial of its own for backstroke. The test does not say what causes a gap to the freestyle time.',
   ),
   strokeTimeTrial(
     'swim_100m_breaststroke',
     651,
     'Brust 100 m',
     'Breaststroke 100 m',
-    'Die technikabhängigste Lage: hier trennt die Zugeffizienz zwei Schwimmer mit gleicher Ausdauer am deutlichsten.',
-    'The most technique-dependent stroke: here stroke efficiency separates two swimmers of equal endurance most clearly.',
+    'Stark technikabhängige Lage. Die Zugzahl gehört deshalb neben die Zeit.',
+    'A strongly technique-dependent stroke. Stroke count therefore belongs beside the time.',
   ),
   strokeTimeTrial(
     'swim_100m_butterfly',
     652,
     'Schmetterling 100 m',
     'Butterfly 100 m',
-    'Höchste anaerobe Last aller Lagen. Der Einbruch auf der zweiten Bahnhälfte ist hier der aussagekräftigste Teil der Zeit.',
-    'The highest anaerobic load of all strokes. The drop on the second half is the most informative part of the time here.',
+    'Eigene Zeitmessung für die Schmetterlingslage.',
+    'A timed trial of its own for butterfly.',
   ),
 ]
 

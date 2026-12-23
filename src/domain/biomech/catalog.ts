@@ -126,7 +126,7 @@ const REQ_SIDE = 'Kamera seitlich (Schulterbreite/Rumpf ≤ 0,3; schräg bis 0,5
 const REQ_FRONT = 'Kamera frontal (Schulterbreite/Rumpf ≥ 0,5), beide Körperseiten sichtbar (Sichtbarkeit ≥ 0,5)'
 const REQ_BODY = 'beteiligte Punkte in mindestens 60 % der Bilder der Wiederholung und mindestens 6 Bilder'
 const REQ_TIMED = 'Wiederholung ohne Lücke über der Glättung (`Rep.timed`)'
-const ERR_POSE = 'systematische Abweichung der Gelenkmitten der Posenerkennung (Ota 2020; Washabaugh 2022: Hüfte 3,7°, Knie 5,1° im Gang) — nicht in u enthalten'
+const ERR_POSE = 'systematische Abweichung der Gelenkmitten der Posenerkennung; für das Modell der App nicht bekannt — nicht in u enthalten'
 const ERR_YAW = 'Kamera schräg zur Bewegungsebene: Bildwinkel ≠ Gelenkwinkel (als Ansichtsfehler in u)'
 const ERR_TILT = 'geneigtes Telefon: Bildsenkrechte ≠ Lot; Neigungen um den Kippwinkel verschoben'
 const ERR_OCCL = 'Verdeckung durch Hantel, Scheiben, Bank, weite Kleidung; abgewandte Seite unsicherer (Wade 2023)'
@@ -249,9 +249,9 @@ export const BIOMECH_FEATURES: BiomechFeature[] = [
     unit: 'rel',
     formula: 'max von (Hüfte_y − Knie_y) / Rumpflänge der kameranahen Seite; > 0: Hüftpunkt tiefer als Kniepunkt. Rumpflänge = 0,9-Quantil Hüftmitte–Schultermitte der Wiederholung',
     requires: [REQ_SIDE, REQ_BODY],
-    errors: [ERR_POSE, 'Hüftpunkt der Erkennung ≠ Hüftfalte (Wettkampfregel); Kamerahöhe (Perspektive)', ERR_NOISE],
+    errors: [ERR_POSE, 'Hüftpunkt der Erkennung ≠ Oberseite der Beine am Hüftgelenk (IPF-Regel); Kamerahöhe (Perspektive)', ERR_NOISE],
     sources: ['schoenfeld2010', 'needham2021'],
-    limits: LIM + LIM_SET + ' Keine Wettkampftiefe (IPF-Regel ist ein eigenes Kriterium in cameraExercises.ts).',
+    limits: LIM + LIM_SET + ' Kein Regelurteil (die Näherung an die IPF-Regel ist ein eigenes Kriterium in cameraExercises.ts).',
     needsCalibration: 'benefits',
     calibration: { kind: 'range', base: (rec) => (Number.isFinite(rec.segments.thigh) ? -rec.segments.thigh : null), note: 'Anteil am eigenen Weg vom Stand (Hüfte eine Oberschenkellänge über dem Knie) zur Referenztiefe; Oberschenkel/Rumpf aus der Kalibrierung' },
     compute: depth,

@@ -1,4 +1,4 @@
-import { newWithdrawals, removedEntries } from '@/domain/health'
+import { newWithdrawals, removedEntries } from '@/domain/healthConsent'
 import type { StoredHealth } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
 import { isWithdrawal, type Retraction } from '@/lib/health/shareNotes'
@@ -14,6 +14,9 @@ import { storedUser } from './session'
 const KEY = 'kydon.health.retract.v1'
 /** Wie oft an diesem Konto hier schon ein Widerruf vorgemerkt wurde: eine Freigabe, die gerade unterwegs ist, sieht danach nach. */
 const COUNT = 'kydon.health.retracted.v1'
+/** Was zuletzt einzeln gelöscht wurde, mit laufender Nummer, für dieselbe Frage. */
+const REMOVED = 'kydon.health.removed.v1'
+const REMOVED_KEPT = 200
 /** Freigaben, die die App von sich aus beendet hat, bis der Mensch es gesehen hat. */
 const ENDED = 'kydon.health.ended.v1'
 
@@ -66,9 +69,18 @@ export function noteRetraction(athleteId: string, category: HealthCategory, enve
   }
 }
 /** Einzelne Einträge sind gelöscht: sie sollen auch aus der Abschrift beim Trainer. */
-function noteRemoval(athleteId: string, category: HealthCategory, ids: string[]): void {
-  note(athleteId, category, (known) => ({ ...(known && isWithdrawal(known) ? { withdrawn: true } : {}), ids: [...new Set([...(known?.ids ?? []), ...ids])] }))
+export function noteRemoval(athleteId: string, category: HealthCategory, ids: string[]): void {
+  const userId = note(athleteId, category, (known) => ({ ...(known && isWithdrawal(known) ? { withdrawn: true } : {}), ids: [...new Set([...(known?.ids ?? []), ...ids])] }))
+  if (!userId) return
+  const list = readList<Removed>(REMOVED, userId)
+  const n = removedSoFar(userId) + 1
+  writeList(REMOVED, userId, [...list, ...ids.map((id) => ({ athleteId, category, id, n }))].slice(-REMOVED_KEPT))
 }
+type Removed = Pair & { id: string; n: number }
+/** Bis hierher ist gelöscht worden. Vor einer Freigabe gemerkt, damit sie danach nachsehen kann ({@link removedSince}). */
+export const removedSoFar = (userId: string): number => Math.max(0, ...readList<Removed>(REMOVED, userId).map((x) => x.n))
+export const removedSince = (userId: string, n: number, athleteId: string, category: HealthCategory): string[] =>
+  readList<Removed>(REMOVED, userId).flatMap((x) => (x.n > n && same(x, { athleteId, category }) ? [x.id] : []))
 /** Nach einer Handlung am Gesundheitsprofil: was davon auch den Trainer betrifft. */
 export function noteHealthChange(athleteId: string, before: StoredHealth, after: StoredHealth): void {
   for (const category of newWithdrawals(before, after)) noteRetraction(athleteId, category)

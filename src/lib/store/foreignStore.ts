@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import type { AppMode } from './AppDataProvider'
 import type { StoredData } from './localStore'
 import { DEMO_ATHLETE } from './placeholder'
+import { readEntering } from './unsent'
 import { foreignHere, onSyncStateChange, openTabFor, readSyncOwner } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
 import { stripHealth } from '@/lib/supabase/series'
@@ -39,6 +40,10 @@ export const withoutPrivate = (data: StoredData): StoredData => ({ ...data, athl
 
 /** Was aus der letzten abgewiesenen Eingabe wurde: gesichert, nicht gesichert, oder es gab nichts zu sichern. */
 export type Refused = null | 'kept' | 'lost' | 'blocked'
+
+/** Nachgeladen, sobald es gebraucht werden könnte; danach geht das Festhalten ohne zu warten. */
+let keep: typeof import('./foreignKeep') | null = null
+export const loadKeep = () => import('./foreignKeep').then((m) => (keep = m))
 
 /** Warum eine Eingabe abgewiesen wurde: fremder Bestand, oder die gemeinte Person gibt es hier nicht mehr (`domain/goneAthletes.ts`). */
 export type RefusedFor = 'foreign' | 'gone'
@@ -78,10 +83,14 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
   }, [foreignNow])
   // Vorab laden: gebraucht wird es vielleicht erst ohne Netz.
   useEffect(() => {
-    if (foreign) void import('./foreignKeep').catch(() => undefined)
+    if (foreign) void loadKeep().catch(() => undefined)
   }, [foreign])
 
   const running = useRef<Promise<void>>(Promise.resolve())
+  // Neu geladen, bevor die letzte Eingabe in ihrer Sicherung lag: jetzt.
+  useEffect(() => {
+    if (readEntering().length > 0) running.current = running.current.then(loadKeep).then((m) => m.finishEntered()).catch(() => undefined)
+  }, [])
   const refuse = useCallback(
     (before: StoredData, next: StoredData, reason: RefusedFor = 'foreign') => {
       setForeign(foreignNow())
@@ -89,10 +98,11 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
       const say = reason === 'gone' ? setRefusedGone : setRefused
       // Jede Abweisung ist eine neue Antwort, auch wenn sie gleich ausfällt.
       say(null)
-      // Nacheinander: jede Eingabe baut auf der Sicherung der vorigen auf.
+      // Sofort festhalten, dann nacheinander sichern: jede Eingabe baut auf der Sicherung der vorigen auf.
+      const noted = keep?.noteEntered(openedBy, owner, before, next, reason)
       running.current = running.current
-        .then(() => import('./foreignKeep'))
-        .then((m) => m.keepEntered(openedBy, owner, before, next, reason))
+        .then(loadKeep)
+        .then((m) => m.keepEntered(noted === undefined ? m.noteEntered(openedBy, owner, before, next, reason) : noted))
         .catch(() => 'lost' as const)
         .then(say)
     },

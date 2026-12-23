@@ -354,6 +354,112 @@ test.describe('Im Bildschirm', () => {
     await expect(page.getByTestId('photo-panel')).toHaveCount(0)
   })
 
+  test('zwei Befunde am selben Tag: der Papierkorb löscht genau seine Zeile', async ({ page }) => {
+    await asElite(page)
+    await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('consent-lab').getByRole('button', { name: 'Einwilligen' }).click()
+    for (const value of ['60', '70']) {
+      await page.getByRole('button', { name: 'Befund eintragen' }).click()
+      await page.getByLabel('Wert', { exact: true }).fill(value)
+      await page.getByRole('button', { name: 'Speichern' }).click()
+    }
+    await page.getByTestId('lab-panel').locator('li > button').first().click()
+    await page.getByTestId('lab-panel').locator('li li').filter({ hasText: /^70/ }).getByRole('button', { name: 'Löschen' }).click()
+    await expect
+      .poll(() => page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].health.labs as { value: number }[]).map((l) => l.value)))
+      .toEqual([60])
+  })
+
+  const today = () => new Date().toLocaleDateString('sv')
+  const dayBefore = () => new Date(Date.now() - 86_400_000).toLocaleDateString('sv')
+  const athlete = (page: import('@playwright/test').Page) => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0])
+
+  test('Symptome: ein früherer Tag zeigt seinen Eintrag, Speichern nimmt ihm nichts', async ({ page }) => {
+    await asElite(page)
+    await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('consent-symptoms').getByRole('button', { name: 'Einwilligen' }).click()
+    const panel = page.locator('section, div').filter({ has: page.getByRole('button', { name: 'Tag eintragen' }) }).last()
+    await panel.getByRole('button', { name: 'Tag eintragen' }).click()
+    const form = page.getByTestId('symptom-form')
+    await form.locator('input[type=date]').fill(dayBefore())
+    await form.locator('input:not([type=date])').fill('Knie links')
+    await form.getByRole('button', { name: 'Speichern' }).click()
+    await panel.getByRole('button', { name: 'Tag eintragen' }).click()
+    await form.locator('input[type=date]').fill(dayBefore())
+    await expect(form.locator('input:not([type=date])')).toHaveValue('Knie links')
+    await form.getByRole('button', { name: 'Speichern' }).click()
+    expect((await athlete(page)).health.symptoms.map((e: { note: string }) => e.note)).toEqual(['Knie links'])
+  })
+
+  test('Peak Week: ein zweiter Eintrag am selben Tag behält Gewicht und Notiz', async ({ page }) => {
+    await asElite(page)
+    await page.goto('/peakweek', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Neuer Wettkampf' }).click()
+    await page.getByLabel('Name').fill('Herbstpokal')
+    await page.getByRole('button', { name: 'Speichern' }).click()
+    await page.getByRole('button', { name: 'Tag eintragen' }).click()
+    await page.getByLabel('Gewicht morgens (kg)').fill('82')
+    await page.getByRole('button', { name: 'Speichern' }).click()
+    await page.getByRole('button', { name: 'Tag eintragen' }).click()
+    await expect(page.getByLabel('Gewicht morgens (kg)')).toHaveValue('82')
+    await page.getByTestId('peak-day-form').getByLabel(/Notiz/).fill('flach')
+    await page.getByRole('button', { name: 'Speichern' }).click()
+    const days = (await athlete(page)).peakWeeks[0].days
+    expect(days.map((d: { weightKg: number; note: string; day: string }) => [d.day, d.weightKg, d.note])).toEqual([[today(), 82, 'flach']])
+  })
+
+  test('Gewicht am selben Tag erneut speichern lässt das Körperfett stehen', async ({ page }) => {
+    await asElite(page)
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('spinbutton', { name: 'Körpergewicht' }).fill('80')
+    await page.getByRole('spinbutton', { name: 'Körperfett' }).fill('15')
+    await page.getByRole('button', { name: 'Gewicht speichern' }).click()
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Gewicht speichern' }).click()
+    expect((await athlete(page)).biometrics.find((b: { measuredOn: string }) => b.measuredOn === today()).bodyFatPercent).toBe(15)
+  })
+
+  test('Symptome: Getipptes bleibt beim Datumswechsel und bei Änderungen im Bestand', async ({ page }) => {
+    await asElite(page)
+    await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('consent-symptoms').getByRole('button', { name: 'Einwilligen' }).click()
+    await page.getByTestId('consent-cycle').getByRole('button', { name: 'Einwilligen' }).click()
+    await page.getByTestId('symptom-panel').getByRole('button', { name: 'Tag eintragen' }).click()
+    const form = page.getByTestId('symptom-form')
+    await form.locator('input:not([type=date])').fill('Knie links')
+    await form.locator('input[type=date]').fill(dayBefore())
+    await page.getByTestId('cycle-panel').getByRole('group').first().getByRole('button').first().click()
+    await expect(form.locator('input[type=date]')).toHaveValue(dayBefore())
+    await expect(form.locator('input:not([type=date])')).toHaveValue('Knie links')
+    await form.locator('input[type=date]').fill('')
+    await expect(form.getByRole('button', { name: 'Speichern' })).toBeDisabled()
+  })
+
+  test('Körperfett wandert nicht zum anderen Athleten und bewusstes Leeren gilt', async ({ page }) => {
+    await asElite(page)
+    await page.evaluate(() => {
+      const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const next = { ...store.athletes[0], id: 'berta', name: 'Berta Zweite', profile: { ...store.athletes[0].profile, name: 'Berta Zweite' }, biometrics: [] }
+      localStorage.setItem('kydon.data.v1', JSON.stringify({ ...store, role: 'coach', athletes: [...store.athletes, next] }))
+    })
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    const weight = page.getByRole('spinbutton', { name: 'Körpergewicht' })
+    const fat = page.getByRole('spinbutton', { name: 'Körperfett' })
+    await weight.fill('80')
+    await fat.fill('15')
+    await page.locator('header button[aria-haspopup=listbox]').click()
+    await page.getByRole('option', { name: /Berta Zweite/ }).click()
+    await expect(weight).toHaveValue('')
+    await expect(fat).toHaveValue('')
+    await weight.fill('60')
+    await fat.fill('25')
+    await page.getByRole('button', { name: 'Gewicht speichern' }).click()
+    await fat.fill('')
+    await page.getByRole('button', { name: 'Gewicht speichern' }).click()
+    const berta = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[1].biometrics)
+    expect(berta.map((b: { bodyWeightKg: number; bodyFatPercent: number | null }) => [b.bodyWeightKg, b.bodyFatPercent])).toEqual([[60, null]])
+  })
+
   test('Peak Week protokolliert, ohne etwas vorzugeben', async ({ page }) => {
     await asElite(page)
     await page.goto('/peakweek', { waitUntil: 'domcontentloaded' })

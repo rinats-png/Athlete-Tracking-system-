@@ -5,7 +5,6 @@ import { ArrowRight, Check, ChevronDown, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
 import { getTest } from '@/data/testCatalog'
-import { exerciseByKey } from '@/data/exercises'
 import { axisLabel } from '@/data/profileAxes'
 import { formatDate, formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
@@ -16,7 +15,7 @@ import type { Insight, InsightAction } from '@/domain/insightEngine'
  * Ein Hinweis der Insight Engine.
  *
  * Aufbau, immer gleich: Titel · Satz mit den Zahlen · «Warum jetzt» ·
- * Belastbarkeit · aufklappbare Belege · Handlungen. Die Handlungen sind
+ * aufklappbare Belege · Handlungen. Die Handlungen sind
  * «Erledigt» (ruht die Sperrfrist lang in «Erledigt») und «Ausblenden»
  * (erscheint während der Sperrfrist nicht). Es gibt keinen Knopf, der
  * etwas im Training ändert — ein Hinweis ist ein Anlass, keine Anweisung.
@@ -59,7 +58,6 @@ export function InsightCard({
         <>
           <p className="mt-1 text-[12px] text-ink-muted">
             <span className="font-medium">{t('hints.whyNow')}</span> {t(`hints.why.${insight.whyNow}`, values)}
-            {insight.confidenceLabel && ` · ${t(`metric.confidence.${insight.confidenceLabel}`)}`}
           </p>
           {insight.evidence.length > 0 && (
             <div className="mt-1">
@@ -128,10 +126,6 @@ function subjectLabel(insight: Insight, t: T, locale: ReturnType<typeof useLocal
   if (test) return pick(test.name, locale)
   if (['measure_missing_axis', 'deepen_axis', 'benchmark_gap'].includes(insight.ruleId)) {
     return axisLabel(insight.subject, (k) => t(k), locale)
-  }
-  if (insight.ruleId === 'strength_plateau') {
-    const ex = exerciseByKey(insight.subject)
-    return ex ? pick(ex.name, locale) : insight.subject
   }
   return insight.subject
 }

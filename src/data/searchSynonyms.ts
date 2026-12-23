@@ -23,7 +23,7 @@ const ENDURANCE_SPORTS = list('Ausdauersport|endurance sports|udholdenhedssport|
 export const CATEGORY_SYNONYMS: Record<SportCategoryId, string[]> = {
   combat: list('Kampfsport|Kampfkunst|combat sports|martial arts|fighting|kampsport|kampkunst|deportes de combate|deportes de contacto|artes marciales|sports de combat|arts martiaux|vechtsport|vechtsporten|kampidrett|kampsporter'),
   hybrid: list('Functional Fitness|hybrid fitness|fitness funcional|fitness fonctionnel|funktionel fitness|funksjonell trening|functionele fitness|funktionell träning'),
-  running: [...list('Laufsport|running|løb|løping|løp|löpning|carrera|correr|atletismo de fondo|course à pied|hardlopen'), ...ENDURANCE_SPORTS],
+  running: [...list('Laufsport|running|løb|løping|løp|löpning|carrera|correr|atletismo de fondo|course à pied|hardlopen|jogging'), ...ENDURANCE_SPORTS],
   cycling: [...list('Radsport|Radfahren|cycling|bike|cykling|cykel|sykling|sykkel|ciclismo|bici|cyclisme|vélo|wielrennen|fietsen'), ...ENDURANCE_SPORTS],
   swimming: [...list('Schwimmsport|swimming|svømning|svømming|simning|natación|nadar|natation|nager|zwemmen'), ...ENDURANCE_SPORTS],
   triathlon: [...list('Triathlon|triatlon|triatlón|triathlonsport'), ...ENDURANCE_SPORTS],
@@ -36,7 +36,7 @@ export const CATEGORY_SYNONYMS: Record<SportCategoryId, string[]> = {
 
 /** Zweitnamen je Disziplin, zusätzlich zu Namen und `aliases` im Profil. */
 export const DISCIPLINE_SYNONYMS: Record<string, string[]> = {
-  wrestling: list('Freistil-Ringen|freestyle wrestling|Greco-Roman|lucha libre olímpica|lucha grecorromana|lutte libre|lutte gréco-romaine|fribrydning|fribryting|fribrottning'),
+  wrestling: list('Freistil-Ringen|freestyle wrestling|Greco-Roman|lucha libre olímpica|lucha grecorromana|lutte libre|lutte gréco-romaine|fribrydning|fribryting|fribrottning|Ringkampf|wrestler'),
   bjj: list('Jiu Jitsu|Jiujitsu|brazilian jujitsu'),
   boxing: list('Faustkampf|pugilism|boxe anglaise|pugilismo'),
   muay_thai: list('Thaiboksning|thaiboksing|thaiboxning|thaiboksen|boxe thaï|boxe thaïlandaise|boxeo tailandés'),
@@ -44,7 +44,7 @@ export const DISCIPLINE_SYNONYMS: Record<string, string[]> = {
   taekwondo: list('Tae Kwon Do|TKD'),
   ju_jutsu: list('Jujutsu|Ju Jitsu|Jujitsu'),
   pencak_silat: list('Silat'),
-  fencing: list('Fechtsport|fægtning|fekting|fäktning|schermen|escrime|esgrima'),
+  fencing: list('Fechtsport|fægtning|fekting|fäktning|schermen|escrime|esgrima|Säbelfechten|Degenfechten|fencer'),
   functional_fitness: list('Cross Fit'),
   ocr: list('Hindernislauf|obstacle race|obstacle run|obstacle course race|hinderbana'),
   run_800m: list('800m|Mittelstrecke|middle distance|mellemdistance|media distancia|demi-fond|mellomdistanse|middellange afstand|medeldistans'),
@@ -54,16 +54,16 @@ export const DISCIPLINE_SYNONYMS: Record<string, string[]> = {
   half_marathon: list('HM|21 km|medio maraton|semi'),
   marathon: list('42 km|maraton|maratón'),
   ultramarathon: list('Ultra|Ultralauf|ultra running|ultratrail'),
-  trail_running: list('Trail|Traillauf|trail run|trailløp|traillöpning'),
-  road_race: list('Radrennen|road cycling|Strassenradsport|ciclismo de ruta|cyclisme sur route|wielrennen op de weg|landsväg|landevei|landevej'),
-  time_trial: list('TT|Einzelzeitfahren|ITT|crono'),
+  trail_running: list('Trail|Traillauf|trail run|trailløp|traillöpning|Berglauf'),
+  road_race: list('Radrennen|road cycling|Strassenradsport|ciclismo de ruta|cyclisme sur route|wielrennen op de weg|landsväg|landevei|landevej|landevejscykling|landsvägscykling|landeveissykling'),
+  time_trial: list('TT|Einzelzeitfahren|ITT|crono|temporitt'),
   track_cycling: list('Bahnrad|piste|velodrome'),
-  mtb: list('MTB|mountain biking|VTT|BTT|terrengsykling'),
+  mtb: list('MTB|mountain biking|VTT|BTT|terrengsykling|vélo tout terrain'),
   gravel: list('Gravelbike|gravel cycling|grusvei|grusväg'),
-  freestyle: list('Kraul|Kraulschwimmen|Freistilschwimmen|front crawl|crawl|crol|frisvømning|crawlsvømning|borstcrawl|frisim|crawlsim'),
+  freestyle: list('Kraul|Kraulschwimmen|Freistilschwimmen|front crawl|crawl|crol|frisvømning|crawlsvømning|borstcrawl|frisim|crawlsim|estilo libre|natación libre|fritt simsätt'),
   backstroke: list('Rückenschwimmen|Rückenkraul|rygsvømning|ryggsvømming|ryggsim|estilo espalda|dos crawlé|rugcrawl'),
   breaststroke: list('Brustschwimmen|breast stroke|brystsvømming|bröstsim|estilo braza|schoolslag'),
-  butterfly: list('Delfin|Delphin|Delfinschwimmen|butterfly stroke|mariposa|papillon|vlinderslag|fjäril'),
+  butterfly: list('Delfin|Delphin|Delfinschwimmen|butterfly stroke|mariposa|papillon|vlinderslag|fjäril|Schmetterlingsschwimmen'),
   open_water: list('Freiwasserschwimmen|open water swimming|open-water|åpent vann|öppet vatten'),
   triathlon_sprint: list('Sprintdistanz|sprint distance'),
   triathlon_olympic: list('Kurzdistanz|olympische Distanz|olympic distance|distance olympique|distancia olímpica'),
@@ -71,7 +71,7 @@ export const DISCIPLINE_SYNONYMS: Record<string, string[]> = {
   triathlon_ironman: list('Langdistanz|long distance triathlon|full distance'),
   police: list('Polizei|Polizist|police officer|politibetjent|policía|policier|politie|polis'),
   firefighter: list('Feuerwehrmann|Feuerwehrfrau|fire service|fire fighter|brannmann|brandman|brandweerman|pompier|bomberos'),
-  military: list('Militär|Soldat|soldier|army|armée|ejército|leger|forsvaret'),
+  military: list('Militär|Soldat|soldier|army|armée|ejército|leger|forsvaret|Bundeswehr|armée de terre|soldado'),
   special_forces: list('Spezialkräfte|Spezialeinheit|special operations'),
   ems: list('Sanitäter|Rettungssanitäter|Notfallsanitäter|paramedic|EMS|ambulance|redder'),
   basketball: list('Basket|baloncesto|básquetbol'),
@@ -82,6 +82,9 @@ export const DISCIPLINE_SYNONYMS: Record<string, string[]> = {
   sprint_athletics: list('Sprinten|sprinting|velocidad|sprint athlétisme'),
   rowing: list('Rudersport|Rowing Ergometer|Ruderergometer|rowing machine'),
   powerlifting: list('KDK|Power Lifting|Kraft-Dreikampf|levantamiento de potencia|force athlétique'),
+  karate: list('Karateka'),
+  judo: list('judoka'),
+  kickboxing: list('kickboksning'),
 }
 
 /** Wörter für die Testkategorie (Oberbegriff der Tests). */
@@ -103,6 +106,7 @@ const PULL_UP = list('Klimmzug|Klimmzüge|pull-up|pullup|chin-up|dominadas|tract
 const PUSH_UP = list('Liegestütz|Liegestütze|push-up|pushup|press-up|armbøjninger|flexiones|pompes|armhevinger|opdrukken|armhävningar')
 
 export const TEST_SYNONYMS: Record<string, string[]> = {
+  agility_505: list('505 test|505-Test|test 505'),
   back_squat_1rm: SQUAT,
   strength_10rm: SQUAT,
   strength_3rm: [...SQUAT, ...DEADLIFT, ...BENCH],

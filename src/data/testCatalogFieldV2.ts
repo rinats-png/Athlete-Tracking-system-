@@ -45,8 +45,9 @@ import {
  *     Agilität. Sie stehen als Beobachtungswerte (Screening), nicht als
  *     Tests auf einer Leistungsachse.
  *   - Das Change-of-Direction-Deficit fehlt: belegt ist es für den 505-Test
- *     minus 10-m-Sprint (Nimphius 2016); den 505-Test gibt es im Katalog
- *     nicht, und für den 5-10-5 ist keine Referenzstrecke belegt.
+ *     minus 10-m-Sprint (Nimphius 2016). Den 505-Test gibt es (`agility_505`),
+ *     das Defizit wird bisher nicht gerechnet; für den 5-10-5 ist keine
+ *     Referenzstrecke belegt.
  */
 
 const HR_RPE: TestField[] = [
@@ -180,8 +181,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: 'Bronco-Test (1200 m Pendel)', en: 'Bronco test (1200 m shuttle)' },
     shortName: { de: 'Bronco', en: 'Bronco' },
     summary: {
-      de: 'Fünf Durchgänge 20-40-60 m Pendellauf ohne Pause, 1200 m insgesamt. Mannschaftssporttest für die aerobe Leistungsfähigkeit.',
-      en: 'Five sets of 20-40-60 m shuttles without rest, 1200 m in total. A team-sport test of aerobic capacity.',
+      de: 'Fünf Durchgänge 20-40-60 m Pendellauf ohne Pause, 1200 m insgesamt. Ausdauertest aus dem Mannschaftssport.',
+      en: 'Five sets of 20-40-60 m shuttles without rest, 1200 m in total. An endurance test from team sport.',
     },
     instructions: {
       de: 'Markierungen bei 0, 20, 40 und 60 m. Ein Durchgang: 20 m hin und zurück, 40 m hin und zurück, 60 m hin und zurück. Fünf Durchgänge ohne Pause auf Zeit.',
@@ -328,8 +329,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: 'Fliegender 20-m-Sprint', en: 'Flying 20 m sprint' },
     shortName: { de: '20 m fliegend', en: '20 m flying' },
     summary: {
-      de: '20 m Messstrecke nach Anlauf. Die Geschwindigkeit darauf ist die maximale Sprintgeschwindigkeit (MSS).',
-      en: '20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).',
+      de: '20 m Messstrecke nach Anlauf. Die Zeit ergibt die mittlere Geschwindigkeit auf diesen 20 m, nicht den höchsten Augenblickswert.',
+      en: '20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.',
     },
     instructions: {
       de: 'Etwa 20–30 m Anlauf, dann mit voller Geschwindigkeit durch die 20-m-Messstrecke. Zeit mit Lichtschranken am Anfang und Ende der Messstrecke. Drei Versuche, volle Pausen.',
@@ -748,8 +749,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
       en: 'Drag a dummy or partner 20 m backwards in a rescue grip. A job-related task for fire, police, military and emergency services.',
     },
     instructions: {
-      de: 'Puppe oder Partner von hinten unter den Achseln greifen und 20 m rückwärts ziehen. Masse der Puppe eintragen und bei Wiederholung gleich lassen — sie bestimmt das Ergebnis mehr als alles andere.',
-      en: 'Grip the dummy or partner from behind under the arms and drag 20 m backwards. Enter the dummy mass and keep it the same when retesting — it drives the result more than anything else.',
+      de: 'Puppe oder Partner von hinten unter den Achseln greifen und 20 m rückwärts ziehen. Masse der Puppe eintragen und bei Wiederholung gleich lassen — sie beeinflusst das Ergebnis.',
+      en: 'Grip the dummy or partner from behind under the arms and drag 20 m backwards. Enter the dummy mass and keep it the same when retesting — it affects the result.',
     },
     equipmentIds: [['added_load', 'partner'], ['measured_course'], ['stopwatch']],
     equipment: { de: 'Rettungspuppe oder Partner, 20 m Strecke, Stoppuhr', en: 'Rescue dummy or partner, 20 m course, stopwatch' },
@@ -773,6 +774,43 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     instructions: {
       de: 'Zwei Linien im Abstand von 10 m. Auf Signal zur anderen Linie sprinten, mit einem Fuss hinter die Linie treten, zurück — insgesamt viermal 10 m. Zeit bis zum Überqueren der Ziellinie. Zwei Versuche.',
       en: 'Two lines 10 m apart. On the signal sprint to the other line, step behind it with one foot, and back — four times 10 m in total. Time until crossing the finish line. Two attempts.',
+    },
+    equipmentIds: [['cones'], ['tape_measure'], ['stopwatch', 'timing_gates']],
+    equipment: { de: 'Markierungen, Massband, Stoppuhr oder Lichtschranke', en: 'Markers, tape measure, stopwatch or timing gates' },
+  },
+  {
+    // Ablauf nach Bishop et al. 2019 (10.3390/sports7010029): 15 m Anlauf,
+    // Zeitnahme bei 10 m, 180°-Wende, zwei Versuche je Bein, 90 s Pause, der
+    // schnellste zählt. Gültigkeit an der Linie und «langsamere Seite» sind
+    // Festlegungen der App. Keine Norm: der Seitenunterschied wird nur gegen
+    // die eigene Schwankung beurteilt (`domain/sideDifference.ts`).
+    slug: 'agility_505',
+    primaryMetric: 'slowerSideTimeS',
+    primaryUnit: 's',
+    fields: [
+      { key: 'turnLeftS', type: 'number', unit: 's', required: true, min: 1.5, max: 6, step: 0.01 },
+      { key: 'turnRightS', type: 'number', unit: 's', required: true, min: 1.5, max: 6, step: 0.01 },
+      RPE,
+    ],
+    protocol: { mode: 'attempts', attempts: 2 },
+    requiresBodyWeight: false,
+    deviceBound: 'high',
+    derivedMetrics: ['slowerSideTimeS'],
+    derive: (values, _ctx, put) => {
+      if (values.turnLeftS == null || values.turnRightS == null) return
+      // Bei Zeiten ist die grössere Zahl die schwächere Seite.
+      put('slowerSideTimeS', Math.max(values.turnLeftS, values.turnRightS))
+    },
+    sortOrder: 966,
+    name: { de: '505-Richtungswechsel (je Bein)', en: '505 change of direction (each leg)' },
+    shortName: { de: '505', en: '505' },
+    summary: {
+      de: 'Ein Sprint mit einer Wende um 180°, einmal über das linke und einmal über das rechte Bein. Zeigt, wie schnell du abbremst, drehst und wieder antrittst.',
+      en: 'One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.',
+    },
+    instructions: {
+      de: '15 m geradeaus sprinten, um 180° wenden und zurücksprinten. Die Zeit läuft ab der Marke bei 10 m bis zum erneuten Überqueren dieser Marke: 5 m hin, 5 m zurück. «Links» heisst: Du bremst und drehst auf dem linken Bein. Zwei Versuche je Bein.',
+      en: 'Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.',
     },
     equipmentIds: [['cones'], ['tape_measure'], ['stopwatch', 'timing_gates']],
     equipment: { de: 'Markierungen, Massband, Stoppuhr oder Lichtschranke', en: 'Markers, tape measure, stopwatch or timing gates' },
