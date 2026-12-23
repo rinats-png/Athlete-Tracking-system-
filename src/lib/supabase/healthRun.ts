@@ -18,6 +18,14 @@ export interface KnownRow {
   mine: string
   /** Der Eintrag war hier und fehlt; die Kennung, bis der Mensch sagt, was gilt ({@link HealthState.since}). */
   held?: string
+  /**
+   * Zu `held`: die Zeiten des Servers belegen, dass er schon dort war, als dieses
+   * Gerät zuletzt alles gesehen hatte. Fehlt es, kann er neu sein, und «Endgültig
+   * löschen» trifft ihn nur, wenn der Mensch ihn einzeln ankreuzt.
+   */
+  sure?: true
+  /** Zu `held`: sein Tag, `''` ohne; damit der Mensch weiss, wonach gefragt ist. Fehlt er, liest ihn der nächste Lauf. */
+  day?: string
 }
 export interface Known {
   meta: ServerMeta | null
@@ -37,6 +45,7 @@ export type HealthRun = Record<string, Known>
  * Jetzt gilt er für den ersten Lauf noch: was der Server davor schon hatte und
  * hier fehlt, wird weder geholt noch gelöscht, sondern erfragt (`held`). `at` und
  * die Zeit der Zeile kommen beide vom Server, die Uhr des Geräts spielt nicht mit.
+ * Was sich so nicht einordnen lässt, wird auch erfragt, zählt aber nicht als `sure`.
  */
 interface HealthState {
   athletes: HealthRun
@@ -98,10 +107,10 @@ export function endSeenBefore(): void {
 // --- Was hier fehlt ------------------------------------------------------------
 
 /** Was von einer Person zurückgehalten ist und noch keine Antwort hat (`healthMissing.ts`). */
-export function heldRows(athleteId: string): { row: string; entryId: string }[] {
+export function heldRows(athleteId: string): { row: string; entryId: string; sure: boolean; day: string; at: string }[] {
   const { athletes, back } = read()
   const wanted = new Set(back?.[athleteId])
-  return Object.entries(athletes[athleteId]?.rows ?? {}).flatMap(([row, { held }]) => (held && !wanted.has(row) ? [{ row, entryId: held }] : []))
+  return Object.entries(athletes[athleteId]?.rows ?? {}).flatMap(([row, { held, sure = false, day = '', at }]) => (held && !wanted.has(row) ? [{ row, entryId: held, sure, day, at }] : []))
 }
 export const wantedBack = (athleteId: string): ReadonlySet<string> => new Set(read().back?.[athleteId])
 export function wantBack(athleteId: string, rows: string[]): void {
@@ -132,14 +141,15 @@ const both = (a: Record<string, string[]> = {}, b: Record<string, string[]> = {}
 
 /**
  * Der Bestand von `owner` verlässt das Gerät. Was je Zeile gemerkt ist, galt für
- * ihn: sonst fehlte dem nächsten alles Ältere. Offene Fragen warten auf ihr Konto.
+ * ihn: sonst fehlte dem nächsten alles Ältere. Offene Fragen warten auf ihr Konto,
+ * ohne den Tag des Eintrags: der gehört nicht auf das Gerät eines anderen.
  */
 export function parkHealthRun(owner: string | null, leaving: StoredAthlete[]): void {
   if (owner) unparkHealthRun(owner)
   notePeople(leaving)
   const { athletes, since, seen, back, had } = read()
   const held = Object.entries(athletes).flatMap(([id, { rows }]) => {
-    const open = Object.entries(rows).filter(([, row]) => row.held)
+    const open = Object.entries(rows).flatMap(([row, { day: _, ...known }]) => (known.held ? [[row, known] as const] : []))
     return open.length > 0 ? [[id, { meta: null, rows: Object.fromEntries(open) }] as const] : []
   })
   const here = Object.fromEntries(leaving.map((a) => [a.id, healthRecords(a).flatMap((record) => (record.kind === 'meta' ? [] : [record.entryId]))]))

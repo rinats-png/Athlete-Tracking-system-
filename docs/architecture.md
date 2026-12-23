@@ -246,9 +246,13 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   einzelnen Eintrags noch jeden Widerruf. Ihr Merkstand, ein Zeitpunkt des
   Servers, gilt darum noch für den ersten vollständigen Lauf. Was der Server
   davor schon hatte und hier fehlt, wird nicht geholt, nicht gelöscht und nicht
-  freigegeben, sondern einmal erfragt (`health-missing`). Verglichen werden nur
-  Zeiten des Servers; sagen sie nichts, weil ein anderes Gerät alles noch einmal
-  hochlud, wird gefragt. Fehlt eine Kategorie ganz, gilt auch ihre Einwilligung
+  freigegeben, sondern einmal erfragt (`health-missing`), mit Art und Tag. Was
+  der Server als alt belegt, ist zum Löschen angekreuzt (`sure`): Die Zeile ist
+  nicht jünger als der Merkstand oder kam von diesem Gerät. Hat ein anderes Gerät
+  sie später hochgeladen, kann der Eintrag neu sein; er ist nicht angekreuzt und
+  wird nur gelöscht, wenn der Mensch ihn einzeln wählt. Die Zeit im Eintrag setzt
+  die Uhr eines Geräts: sie entscheidet höchstens, ob gefragt wird, nie, was
+  gelöscht wird. Fehlt eine Kategorie ganz, gilt auch ihre Einwilligung
   auf diesem Gerät nicht, bis jemand antwortet; diese Frage kommt zuerst. Ohne
   Merkstand (frisches Gerät) wird normal geholt.
 - **Kennung je Zusage** (`domain/healthConsent.ts`, dort steht die Regel ganz):

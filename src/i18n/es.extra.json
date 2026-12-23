@@ -1512,6 +1512,11 @@
       "title_one": "En este dispositivo falta {{count}} entrada que sigue en tu cuenta.",
       "title_other": "En este dispositivo faltan {{count}} entradas que siguen en tu cuenta.",
       "why": "Quizá borraste algo aquí antes de que se actualizara la aplicación: la versión anterior no se lo comunicó a tu cuenta. Hasta que respondas, todo permanece en tu cuenta, no aparece aquí y no se envía a nadie desde este dispositivo. «Borrar definitivamente» vale para todos los dispositivos. En caso de duda: restaura y luego borra las entradas una por una.",
+      "unsure_one": "Otro dispositivo subió {{count}} entrada después de la última sincronización aquí. Puede ser nueva y por eso no está marcada.",
+      "unsure_other": "Otro dispositivo subió {{count}} entradas después de la última sincronización aquí. Pueden ser nuevas y por eso no están marcadas.",
+      "each": "Ver y elegir una por una",
+      "hint": "«Borrar definitivamente» borra las entradas marcadas en todos los dispositivos; las demás vuelven.",
+      "uploaded": "subida el {{date}}",
       "restore": "Restaurar",
       "drop": "Borrar definitivamente"
     }

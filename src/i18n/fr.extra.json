@@ -1512,6 +1512,11 @@
       "title_one": "Il manque sur cet appareil {{count}} entrée qui se trouve encore dans ton compte.",
       "title_other": "Il manque sur cet appareil {{count}} entrées qui se trouvent encore dans ton compte.",
       "why": "Tu as peut-être supprimé quelque chose ici avant la mise à jour de l’application : la version précédente ne l’a pas signalé à ton compte. Tant que tu n’as pas répondu, tout reste dans ton compte, n’apparaît pas ici et n’est transmis à personne depuis cet appareil. « Supprimer définitivement » vaut pour tous les appareils. En cas de doute : restaure, puis supprime les entrées une par une.",
+      "unsure_one": "{{count}} entrée a été envoyée par un autre appareil après la dernière synchronisation ici. Elle est peut-être nouvelle et n’est donc pas cochée.",
+      "unsure_other": "{{count}} entrées ont été envoyées par un autre appareil après la dernière synchronisation ici. Elles sont peut-être nouvelles et ne sont donc pas cochées.",
+      "each": "Voir et choisir une par une",
+      "hint": "« Supprimer définitivement » supprime les entrées cochées sur tous les appareils ; les autres reviennent.",
+      "uploaded": "envoyée le {{date}}",
       "restore": "Restaurer",
       "drop": "Supprimer définitivement"
     }

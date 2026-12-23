@@ -97,6 +97,13 @@ export function restoredEntries(athlete: StoredAthlete): Map<string, string> {
   return marksOf(athlete, false)
 }
 
+/** Der Tag eines Eintrags, wie er in der Liste steht. `''`: keiner. */
+export function dayOf(data: unknown): string {
+  const { day, from, eventDate } = (data ?? {}) as Record<string, unknown>
+  const found = day ?? from ?? eventDate
+  return typeof found === 'string' ? found : ''
+}
+
 /** Diese Einträge sind gelöscht, auch wenn sie nicht in diesem Bestand liegen: der nächste Abgleich leert ihre Zeilen. */
 export function markEntriesGone(athlete: StoredAthlete, entryIds: string[], at: string): StoredAthlete {
   const deletions = [...KIND_OF].reduce((marks, [area, kind]) => remark(marks, area as RecordArea, entryIds.flatMap((id) => (id.startsWith(`${kind}:`) ? [id.slice(kind.length + 1)] : [])), [], at), athlete.deletions)

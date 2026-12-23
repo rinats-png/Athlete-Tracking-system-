@@ -1512,6 +1512,11 @@
       "title_one": "{{count}} entry that is still in your account is missing on this device.",
       "title_other": "{{count}} entries that are still in your account are missing on this device.",
       "why": "Perhaps you deleted something here before the app was updated: the earlier version did not tell your account. Until you answer, everything stays in your account, is not shown here and is not passed on to anyone from this device. “Delete permanently” applies on all devices. If in doubt: restore, then delete entries one by one.",
+      "unsure_one": "{{count}} entry was uploaded by another device after the last sync here. It may be new, so it is not ticked.",
+      "unsure_other": "{{count}} entries were uploaded by another device after the last sync here. They may be new, so they are not ticked.",
+      "each": "View and choose individually",
+      "hint": "“Delete permanently” deletes the ticked entries on all devices; the others come back.",
+      "uploaded": "uploaded on {{date}}",
       "restore": "Restore",
       "drop": "Delete permanently"
     }
