@@ -119,6 +119,13 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
       en: 'Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.',
     },
   },
+  vo2_laufband_70: {
+    name: { de: 'Gesunde Erwachsene in Norwegen, Laufband (HUNT3)', en: 'Healthy adults in Norway, treadmill (HUNT3)' },
+    hinweis: {
+      de: 'Auf dem Laufband bis zur Ausbelastung gemessen. Die App prüft nicht, ob du ausbelastet warst; ein zu früher Abbruch ergibt einen zu niedrigen Wert. Wie sich das Alter oberhalb von 70 Jahren verteilt, nennt die Quelle nicht.',
+      en: 'Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low. The source does not state how ages above 70 are distributed.',
+    },
+  },
   vo2_fahrrad: {
     name: { de: 'Erwachsene von 55 bis 75 Jahren in den Niederlanden, Fahrradergometer', en: 'Adults aged 55 to 75 in the Netherlands, cycle ergometer' },
     hinweis: {
@@ -318,15 +325,15 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
   bank10rm_gefuehrt: {
     name: { de: 'Studenten in den USA, Bankdrücken mit Herantasten, gleiche Gewichtsklasse', en: 'Students in the USA, bench press worked up in sets, same weight class' },
     hinweis: {
-      de: 'Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge; wer nur Bankdrücken testet, ist frischer. Gilt nicht für die Summe des Tests.',
-      en: 'Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only the bench press is fresher. Does not apply to the test total.',
+      de: 'Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge, ohne Kniebeuge; die App misst zusätzlich eine Kniebeuge und fragt die Reihenfolge nicht ab. Gilt nicht für die Summe des Tests.',
+      en: 'Men at one university at the start of a strength course. The source tested five exercises in random order, without a squat; the app also measures a squat and does not ask about the order. Does not apply to the test total.',
     },
   },
   front10rm_gefuehrt: {
     name: { de: 'Studenten in den USA, Frontdrücken im Sitzen, gleiche Gewichtsklasse', en: 'Students in the USA, seated front press, same weight class' },
     hinweis: {
-      de: 'Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge; wer nur diese Übung testet, ist frischer. Gilt nicht für die Summe des Tests.',
-      en: 'Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only this exercise is fresher. Does not apply to the test total.',
+      de: 'Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge, ohne Kniebeuge; die App misst zusätzlich eine Kniebeuge und fragt die Reihenfolge nicht ab. Gilt nicht für die Summe des Tests.',
+      en: 'Men at one university at the start of a strength course. The source tested five exercises in random order, without a squat; the app also measures a squat and does not ask about the order. Does not apply to the test total.',
     },
   },
   sprung105_drei_durchgaenge: {
@@ -365,10 +372,10 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
     },
   },
   shuttle5105_volleyball: {
-    name: { de: 'Volleyballerinnen eines Vereins, 12 bis 20 Jahre', en: 'Female volleyball players of one club, 12 to 20 years' },
+    name: { de: 'Volleyballerinnen eines Vereins, im Mittel 15 Jahre', en: 'Female volleyball players of one club, 15 years on average' },
     hinweis: {
-      de: 'Mit der Lichtschranke gemessen. Deren Höhe, Ort und Auslösung nennt die Quelle nicht. Im Mittel waren die Spielerinnen 15 Jahre alt. Zur Testreihe gehörten auch Sprünge, Sprint und T-Test; die Reihenfolge nennt die Quelle nicht.',
-      en: 'Measured with a light gate. The source does not state its height, position or trigger. The players were 15 years old on average. The test series also included jumps, sprints and a T-test; the source does not state the order.',
+      de: 'Mit der Lichtschranke gemessen. Deren Höhe, Ort und Auslösung nennt die Quelle nicht. Die Spielerinnen waren 12 bis 20 Jahre alt, im Mittel 15. Nur einzelne waren unter 13 oder volljährig. Zur Testreihe gehörten auch Sprünge, Sprint und T-Test; die Reihenfolge nennt die Quelle nicht.',
+      en: 'Measured with a light gate. The source does not state its height, position or trigger. The players were 12 to 20 years old, 15 on average. Only a few were under 13 or adults. The test series also included jumps, sprints and a T-test; the source does not state the order.',
     },
   },
   lauf24_singapur: {

@@ -25,7 +25,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.17'
+const VERSION = 'forschung.18'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -138,7 +138,7 @@ const eintrag = (e) => {
     quelle: e.quelle,
     zeile: {
       id: e.id,
-      alter: { art: band.art, min: band.min, max: band.max, angabeQuelle: band.angabeQuelle, annahme: band.annahme },
+      alter: { art: band.art, min: band.min, max: band.max, angabeQuelle: band.angabeQuelle, annahme: band.annahme, ...(band.abgeleitet ? { abgeleitet: band.abgeleitet } : {}) },
       geschlecht: e.geschlecht,
       n: e.n ?? null,
       nUntergruppe: e.nUntergruppe ?? null,
@@ -232,12 +232,12 @@ function vo2maxLaufband() {
       const ort = `HUNT3 ${g} ${alter}`
       return eintrag({
         id: `vo2max-hunt3-${SEX[g]}-${alter === '70+' ? '70plus' : `${min}-${max}`}`,
-        gruppe: 'vo2_laufband', test: 'vo2max_ergospirometry', kennzahl: 'vo2max_ml_kg_min', einheit: 'ml/kg/min', kohorte: 'population',
+        gruppe: alter === '70+' ? 'vo2_laufband_70' : 'vo2_laufband', test: 'vo2max_ergospirometry', kennzahl: 'vo2max_ml_kg_min', einheit: 'ml/kg/min', kohorte: 'population',
         methoden: ['treadmill'],
         messverfahren: 'Laufband, individuelles Stufenprotokoll bis zur Ausbelastung, Atemgasanalyse (MetaMax II)',
         geraet: 'Laufband, tragbare Spiroergometrie', land: 'Norwegen',
         bereich: 'Erwachsene ohne Herz-, Lungen- oder Krebserkrankung und ohne Blutdruckmittel, Nord-Trøndelag 2006–2008',
-        alter: { min, max, angabeQuelle: alter, ...(alter === '70+' ? { annahme: 'Obere Grenze aus der Altersspanne der Stichprobe (20–90 Jahre).' } : {}) },
+        alter: { min, max, angabeQuelle: alter, ...(alter === '70+' ? { abgeleitet: 'Obere Grenze 90: Die Stichprobe reicht von 20 bis 90 Jahren.' } : {}) },
         geschlecht: SEX[g],
         statistik: mittelSd('Mittelwert ± Standardabweichung', drei(`${ort} Mittel`, mittel, z[0].mittel, b('mean').wert), drei(`${ort} SD`, sd, z[0].sd, b('sd').wert)),
         n: drei(`${ort} n`, n, z[0].n, b('mean').n), nBedeutung: 'Personen je Alters- und Geschlechtsgruppe (Table 2)',
@@ -1454,7 +1454,7 @@ function cooperAnteile() {
   return [eintrag({
     id: 'cooper-finnland-2011-male', gruppe: 'cooper_finnland_anteile', test: 'cooper_12min', kennzahl: 'distanceM', einheit: 'm', kohorte: 'population', qualitaet: 'C',
     messverfahren: 'Zwölf-Minuten-Lauf zu Beginn des Wehrdienstes', land: 'Finnland', bereich: 'Männer im Wehrdienst, Januar und Juli 2011',
-    alter: { min: 18, max: 21, angabeQuelle: 'Jahrgänge 1990 bis 1992, im Mittel 19,6 Jahre' }, geschlecht: 'male',
+    alter: { min: 18, max: 21, angabeQuelle: 'Jahrgänge 1990 bis 1992, im Mittel 19,6 Jahre', abgeleitet: 'Aus den Jahrgängen und dem Messjahr 2011: möglich sind nur 18 bis 21 vollendete Jahre.' }, geschlecht: 'male',
     statistik: perzentile('Gezählte Anteile unterhalb der drei Grenzen der Quelle, auf ganze Prozent gerundet', [[bis(1), 2200], [bis(2), 2800], [bis(3), 3100]]),
     n, nBedeutung: 'Personen mit Laufergebnis', herkunft: EIGENE_RECHNUNG,
     punkt: 'welle2/zusatzvarianten.csv; blindlesung/varianten.csv',

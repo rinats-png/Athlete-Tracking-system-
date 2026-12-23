@@ -181,7 +181,8 @@
     "scoringNote": "La app solo clasifica un resultado donde hay una referencia documentada.",
     "figure": "Esquema",
     "imageAlt": "Ilustración de la prueba: {{name}}",
-    "houseRule": "Regla de KYDON, sin revisión científica: El calentamiento, las series de aproximación, las pausas y los intervalos entre repeticiones los fija KYDON."
+    "houseRule": "Regla de KYDON, sin revisión científica: El calentamiento, las series de aproximación, las pausas y los intervalos entre repeticiones los fija KYDON.",
+    "variantRule": "Si al registrar eliges una variante con procedimiento propio, ese procedimiento sustituye a estas instrucciones."
   },
   "compare": {
     "title": "Comparación de atletas",
@@ -7774,7 +7775,7 @@
     },
     "pressExercise": {
       "3": "Calentar de 5 a 10 min. Empezar con una carga que seguro sale de 5 a 8 veces. Unos 3 min de pausa y más peso, de 5 a 8 series en total. Cuenta la carga más alta con 10 repeticiones limpias, sin llegar al fallo. Cualquier ayuda anula el intento. Solo con ayudante o topes de seguridad.",
-      "4": "Respaldo a 75°, barra delante de la cara hasta justo debajo de la barbilla. Calentar de 5 a 10 min. Empezar con una carga que seguro sale de 5 a 8 veces. Unos 3 min de pausa y más peso, de 5 a 8 series en total. Cuenta la carga más alta con 10 repeticiones limpias, sin llegar al fallo. Solo con ayudante o topes de seguridad."
+      "4": "Respaldo a 75°, barra delante de la cara hasta justo debajo de la barbilla. Calentar de 5 a 10 min. Empezar con una carga que seguro sale de 5 a 8 veces. Unos 3 min de pausa y más peso, de 5 a 8 series en total. Cuenta la carga más alta con 10 repeticiones limpias, sin llegar al fallo. Cualquier ayuda anula el intento. Solo con ayudante o topes de seguridad."
     },
     "jumpForm": {
       "3": "15 min de calentamiento, tres saltos máximos sueltos, 4 min de pausa y una serie de prueba suave. Después tres series con 90 s de pausa: un salto inicial que no cuenta y diez saltos sin pausa, manos en la cadera, rodillas y cadera rígidas. Por serie, media de los cinco saltos con el índice más alto; cuenta la mejor serie. Carga alta: solo descansado y sin molestias."

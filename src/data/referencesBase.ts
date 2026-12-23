@@ -64,6 +64,7 @@ export const BINDUNG: Record<string, Bindung> = {
   ...Object.fromEntries(Object.keys(OPL_TEXTE).map((id) => [id, 'feldrang' as const])),
   // HUNT3 (Loe et al. 2013), Laufband: nur Mittelwert und Streuung freigegeben.
   vo2_laufband: 'mittelwert',
+  vo2_laufband_70: 'mittelwert',
   // AMCOHF (Houtkamp et al. 2026), Fahrrad: Modellwerte bei mittlerer Grösse und Masse.
   vo2_fahrrad: 'orientierung',
   // Schmitz et al. 2018, Yo-Yo IR1: gepoolte Studien, einzelne bis zu fünfmal in einer Gruppe, Personen je Studie nicht genannt (GRUPPENGROESSEN.md).
@@ -399,16 +400,10 @@ function nurMedianMitFuenf(e: ReferenceEntry | null): ReferenceEntry | null {
 }
 
 /**
- * Gruppen, deren Vermerk zum Alter keine gesetzte Grenze ist, sondern sagt, wie eine gedruckte zu lesen ist:
- * Altersklassen U11 bis U15 einer Arbeit über 9- bis 15-Jährige; «70+» bei einer Stichprobe von 20 bis 90 Jahren.
- */
-const ALTER_GELESEN = new Set(['sprung_handball', 'vo2_laufband'])
-
-/**
  * Nennt die Quelle eine Altersgrenze nicht (`alter.annahme`), gibt es keinen Fremdvergleich: Eine angenommene Spanne
  * vergliche Menschen, die sie vielleicht nie untersucht hat. Neue Vermerke sperren von selbst.
  */
-export const alterAngenommen = (e: Pick<ReferenzEintrag, 'alter' | 'gruppe'>): boolean => e.alter.annahme != null && !ALTER_GELESEN.has(e.gruppe.id)
+export const alterAngenommen = (e: Pick<ReferenzEintrag, 'alter'>): boolean => e.alter.annahme != null
 
 /** Die angebundenen Einträge, unabhängig von der Reihenfolge in der Basis. */
 export function referencesFromBase(eintraege: readonly ReferenzEintrag[]): ReferenceEntry[] {

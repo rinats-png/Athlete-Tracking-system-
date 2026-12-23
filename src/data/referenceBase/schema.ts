@@ -156,6 +156,8 @@ export const eintragSchema = z.strictObject({
     angabeQuelle: textOderNull,
     /** Gesetzte Grenze, die die Quelle selbst nicht nennt. */
     annahme: textOderNull,
+    /** Grenze, die aus anderen Angaben der Quelle zwingend folgt: weder gedruckt noch gesetzt. */
+    abgeleitet: text.optional(),
   }),
   geschlecht: z.enum(['male', 'female', 'all']),
   // Verlangte Merkmale: was hier steht, muss bei der Person bekannt sein und passen.

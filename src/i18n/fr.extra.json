@@ -181,7 +181,8 @@
     "scoringNote": "L’application ne situe un résultat que là où une référence documentée est enregistrée.",
     "figure": "Schéma",
     "imageAlt": "Illustration du test : {{name}}",
-    "houseRule": "Règle KYDON, non vérifiée scientifiquement : L’échauffement, les séries d’échauffement, les pauses et les délais avant répétition sont fixés par KYDON."
+    "houseRule": "Règle KYDON, non vérifiée scientifiquement : L’échauffement, les séries d’échauffement, les pauses et les délais avant répétition sont fixés par KYDON.",
+    "variantRule": "Si tu choisis à la saisie une variante avec son propre déroulement, celui-ci remplace ces instructions."
   },
   "compare": {
     "title": "Comparaison d'athlètes",
@@ -7774,7 +7775,7 @@
     },
     "pressExercise": {
       "3": "S’échauffer 5 à 10 min. Commencer avec une charge soulevée à coup sûr 5 à 8 fois. Environ 3 min de repos, puis plus lourd, 5 à 8 séries en tout. Compte la charge la plus lourde pour 10 répétitions propres, sans aller à l’échec. Toute aide annule l’essai. Uniquement avec pareur ou sécurités.",
-      "4": "Dossier à 75°, barre devant le visage jusque juste sous le menton. S’échauffer 5 à 10 min. Commencer avec une charge soulevée à coup sûr 5 à 8 fois. Environ 3 min de repos, puis plus lourd, 5 à 8 séries en tout. Compte la charge la plus lourde pour 10 répétitions propres, sans aller à l’échec. Uniquement avec pareur ou sécurités."
+      "4": "Dossier à 75°, barre devant le visage jusque juste sous le menton. S’échauffer 5 à 10 min. Commencer avec une charge soulevée à coup sûr 5 à 8 fois. Environ 3 min de repos, puis plus lourd, 5 à 8 séries en tout. Compte la charge la plus lourde pour 10 répétitions propres, sans aller à l’échec. Toute aide annule l’essai. Uniquement avec pareur ou sécurités."
     },
     "jumpForm": {
       "3": "15 min d’échauffement, puis trois sauts isolés maximaux, 4 min de repos et une série d’essai facile. Ensuite trois séries avec 90 s de repos : un saut de départ qui ne compte pas, puis dix sauts sans pause, mains sur les hanches, genoux et hanches raides. Par série, moyenne des cinq sauts à l’indice le plus élevé ; la meilleure série compte. Charge élevée : seulement reposé et sans douleur."

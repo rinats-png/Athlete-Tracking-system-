@@ -8039,6 +8039,10 @@
     "en": "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.",
     "de": "Auf dem Laufband bis zur Ausbelastung gemessen. Die App prüft nicht, ob du ausbelastet warst; ein zu früher Abbruch ergibt einen zu niedrigen Wert."
   },
+  "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low. The source does not state how ages above 70 are distributed.": {
+    "en": "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low. The source does not state how ages above 70 are distributed.",
+    "de": "Auf dem Laufband bis zur Ausbelastung gemessen. Die App prüft nicht, ob du ausbelastet warst; ein zu früher Abbruch ergibt einen zu niedrigen Wert. Wie sich das Alter oberhalb von 70 Jahren verteilt, nennt die Quelle nicht."
+  },
   "Men's basketball, professional level": {
     "en": "Men's basketball, professional level",
     "de": "Basketball Männer, Profiniveau"
@@ -9987,9 +9991,9 @@
     "en": "Students in the USA, bench press worked up in sets, same weight class",
     "de": "Studenten in den USA, Bankdrücken mit Herantasten, gleiche Gewichtsklasse"
   },
-  "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only the bench press is fresher. Does not apply to the test total.": {
-    "en": "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only the bench press is fresher. Does not apply to the test total.",
-    "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge; wer nur Bankdrücken testet, ist frischer. Gilt nicht für die Summe des Tests."
+  "Men at one university at the start of a strength course. The source tested five exercises in random order, without a squat; the app also measures a squat and does not ask about the order. Does not apply to the test total.": {
+    "en": "Men at one university at the start of a strength course. The source tested five exercises in random order, without a squat; the app also measures a squat and does not ask about the order. Does not apply to the test total.",
+    "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge, ohne Kniebeuge; die App misst zusätzlich eine Kniebeuge und fragt die Reihenfolge nicht ab. Gilt nicht für die Summe des Tests."
   },
   "Young men in military service, Finland": {
     "en": "Young men in military service, Finland",
@@ -10010,10 +10014,6 @@
   "Students in the USA, seated front press, same weight class": {
     "en": "Students in the USA, seated front press, same weight class",
     "de": "Studenten in den USA, Frontdrücken im Sitzen, gleiche Gewichtsklasse"
-  },
-  "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only this exercise is fresher. Does not apply to the test total.": {
-    "en": "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only this exercise is fresher. Does not apply to the test total.",
-    "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge; wer nur diese Übung testet, ist frischer. Gilt nicht für die Summe des Tests."
   },
   "Preselected conscripts in Norway, 17 to 21 years": {
     "en": "Preselected conscripts in Norway, 17 to 21 years",
@@ -10127,12 +10127,28 @@
     "en": "First recorded run per person, aged 20.7 years on average, as part of a test series. The source only gives the limits of the five equally sized groups. About two thirds of the men were excluded, mostly because of missing data.",
     "de": "Erster gespeicherter Lauf je Person, im Mittel mit 20,7 Jahren, als Teil einer Testreihe. Die Quelle nennt nur die Grenzen der fünf gleich grossen Gruppen. Rund zwei Drittel der Männer fielen heraus, meist wegen fehlender Daten."
   },
-  "Female volleyball players of one club, 12 to 20 years": {
-    "en": "Female volleyball players of one club, 12 to 20 years",
-    "de": "Volleyballerinnen eines Vereins, 12 bis 20 Jahre"
+  "Female volleyball players of one club, 15 years on average": {
+    "en": "Female volleyball players of one club, 15 years on average",
+    "de": "Volleyballerinnen eines Vereins, im Mittel 15 Jahre"
+  },
+  "Measured with a light gate. The source does not state its height, position or trigger. The players were 12 to 20 years old, 15 on average. Only a few were under 13 or adults. The test series also included jumps, sprints and a T-test; the source does not state the order.": {
+    "en": "Measured with a light gate. The source does not state its height, position or trigger. The players were 12 to 20 years old, 15 on average. Only a few were under 13 or adults. The test series also included jumps, sprints and a T-test; the source does not state the order.",
+    "de": "Mit der Lichtschranke gemessen. Deren Höhe, Ort und Auslösung nennt die Quelle nicht. Die Spielerinnen waren 12 bis 20 Jahre alt, im Mittel 15. Nur einzelne waren unter 13 oder volljährig. Zur Testreihe gehörten auch Sprünge, Sprint und T-Test; die Reihenfolge nennt die Quelle nicht."
+  },
+  "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only the bench press is fresher. Does not apply to the test total.": {
+    "en": "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only the bench press is fresher. Does not apply to the test total.",
+    "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge; wer nur Bankdrücken testet, ist frischer. Gilt nicht für die Summe des Tests."
+  },
+  "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only this exercise is fresher. Does not apply to the test total.": {
+    "en": "Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only this exercise is fresher. Does not apply to the test total.",
+    "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge; wer nur diese Übung testet, ist frischer. Gilt nicht für die Summe des Tests."
   },
   "Measured with a light gate. The source does not state its height, position or trigger. The players were 15 years old on average. The test series also included jumps, sprints and a T-test; the source does not state the order.": {
     "en": "Measured with a light gate. The source does not state its height, position or trigger. The players were 15 years old on average. The test series also included jumps, sprints and a T-test; the source does not state the order.",
     "de": "Mit der Lichtschranke gemessen. Deren Höhe, Ort und Auslösung nennt die Quelle nicht. Im Mittel waren die Spielerinnen 15 Jahre alt. Zur Testreihe gehörten auch Sprünge, Sprint und T-Test; die Reihenfolge nennt die Quelle nicht."
+  },
+  "Female volleyball players of one club, 12 to 20 years": {
+    "en": "Female volleyball players of one club, 12 to 20 years",
+    "de": "Volleyballerinnen eines Vereins, 12 bis 20 Jahre"
   }
 }

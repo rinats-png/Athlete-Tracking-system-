@@ -264,8 +264,9 @@ function rank(c: ReferenceComparison, disciplineIds: string[]): number {
   }
   score += { A: 30, B: 20, C: 10, D: 0 }[entry.quality]
   if (ratable(c)) score += 5
-  // Ein belegter Bereich sagt so viel wie ein Abstand zur Mitte; sonst stünde die Quelle ohne Median immer hinten.
-  else if (c.percentFromMedian != null || c.percentFromMean != null || c.nearCenter || (c.shown?.percentiles?.length ?? 0) > 1) score += 2
+  else if (c.percentFromMedian != null || c.percentFromMean != null || c.nearCenter) score += 2
+  // Nur Cooper-Test: Dort zählt ein belegter Bereich so viel wie ein Abstand zur Mitte. Bei den Kraftübungen rückte sonst die Relativkraft vor die eigene Klasse.
+  else if (entry.testSlug === 'cooper_12min' && (c.shown?.percentiles?.length ?? 0) > 1) score += 2
   return score
 }
 

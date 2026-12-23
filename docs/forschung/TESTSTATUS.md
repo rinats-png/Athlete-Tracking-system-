@@ -1,6 +1,6 @@
 # Status je Test: wissenschaftlicher Fremdvergleich
 
-Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-23T17:30.
+Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-23T18:00.
 
 | Status | Tests |
 |---|---|
@@ -21,7 +21,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `back_squat_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | openpowerlifting.org | Nur Orientierung für m+w 20–79 J. (powerlifting) | – |
 | `deadlift_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | openpowerlifting.org | Nur Orientierung für m+w 20–79 J. (powerlifting) | – |
 | `bench_press_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jcm15135176, openpowerlifting.org | Nur Orientierung für m 21–31 J. (bjj); m+w 20–79 J. (powerlifting) | – |
-| `standing_broad_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jcm15135176, 10.3390/jfmk11030250, 10.3389/fphys.2024.1502694 | Nur Gruppenmittel für m 21–31 J. (bjj); m+w 9–14 J. (handball); m 12–16 J. (football) | – |
+| `standing_broad_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jcm15135176, 10.3389/fphys.2024.1502694 | Nur Gruppenmittel für m 21–31 J. (bjj); m 12–16 J. (football) | – |
 | `shuttle_5_10_5` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/children8090748 | Nur Gruppenmittel für w 12–20 J. (volleyball) | – |
 | `t_test_agility` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1371/journal.pone.0264910 | Nur Gruppenmittel für m 18–35 J. (taekwondo) | – |
 | `countermovement_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1111/sms.70322, 10.1371/journal.pone.0237423 | Nur Gruppenmittel für m+w 21–55 J.; m+w 12–15 J. | – |

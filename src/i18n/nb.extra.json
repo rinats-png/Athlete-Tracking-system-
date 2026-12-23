@@ -181,7 +181,8 @@
     "scoringNote": "Appen plasserer bare et resultat der en dokumentert referanse er lagret.",
     "figure": "Skisse",
     "imageAlt": "Illustrasjon til testen: {{name}}",
-    "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Oppvarming, oppvarmingssett, pauser og intervaller før ny test fastsetter KYDON."
+    "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Oppvarming, oppvarmingssett, pauser og intervaller før ny test fastsetter KYDON.",
+    "variantRule": "Velger du en variant med eget opplegg når du fører inn resultatet, gjelder det opplegget i stedet for denne veiledningen."
   },
   "compare": {
     "title": "Utøversammenligning",
@@ -7774,7 +7775,7 @@
     },
     "pressExercise": {
       "3": "Varm opp i 5 til 10 min. Start med en vekt du sikkert klarer 5 til 8 ganger. Rundt 3 min pause, så mer vekt, totalt 5 til 8 sett. Den tyngste vekten med 10 rene repetisjoner teller, ikke til utmattelse. Hjelp gjør forsøket ugyldig. Bare med sikrer eller sikringsstenger.",
-      "4": "Ryggstø på 75°, stang foran ansiktet til rett under haken. Varm opp i 5 til 10 min. Start med en vekt du sikkert klarer 5 til 8 ganger. Rundt 3 min pause, så mer vekt, totalt 5 til 8 sett. Den tyngste vekten med 10 rene repetisjoner teller, ikke til utmattelse. Bare med sikrer eller sikringsstenger."
+      "4": "Ryggstø på 75°, stang foran ansiktet til rett under haken. Varm opp i 5 til 10 min. Start med en vekt du sikkert klarer 5 til 8 ganger. Rundt 3 min pause, så mer vekt, totalt 5 til 8 sett. Den tyngste vekten med 10 rene repetisjoner teller, ikke til utmattelse. Hjelp gjør forsøket ugyldig. Bare med sikrer eller sikringsstenger."
     },
     "jumpForm": {
       "3": "15 min oppvarming, så tre maksimale enkelthopp, 4 min pause og en lett prøverunde. Deretter tre runder med 90 s pause: ett starthopp som ikke teller, så ti hopp uten pause, hendene på hoftene, stive knær og hofter. Per runde snittet av de fem hoppene med høyest indeks; beste runde teller. Høy belastning: bare uthvilt og uten plager."

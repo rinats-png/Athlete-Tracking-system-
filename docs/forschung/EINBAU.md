@@ -464,4 +464,4 @@ Nennt die Quelle eine Altersgrenze nicht, vergleicht die App nicht. Messung, Var
 | `rudern_regatta`, nur Männer ab 19 | 19–39 | keine obere Grenze |
 
 - **Kein Vergleich war es schon vorher** bei `cmj_valencia` und `sj4_valencia` (Studierende, 18–24 gesetzt): zurückgehalten wegen Zweifeln an den Daten.
-- **Bleiben, fachlich zu prüfen:** `sprung_handball` (Klassen U11 bis U15, als 9–10, 11–12, 13–14 gelesen; die Arbeit nennt 9 bis 15 Jahre), `vo2_laufband` (70+ endet bei 90, der Obergrenze der Stichprobe), `cooper_finnland_anteile` (18–21 aus den Jahrgängen 1990–1992 bei Messung 2011).
+- **Nach der Prüfung durch Wissenschaft 1 (Stand T18:00):** `sprung_handball` ruht, weil die Quelle keinen Stichtag nennt. `vo2_laufband_70` und `cooper_finnland_anteile` bleiben, als «abgeleitet» gekennzeichnet.

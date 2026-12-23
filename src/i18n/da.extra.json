@@ -181,7 +181,8 @@
     "scoringNote": "Appen indplacerer kun et resultat, hvor en dokumenteret reference er lagret.",
     "figure": "Skitse",
     "imageAlt": "Illustration til testen: {{name}}",
-    "houseRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Opvarmning, opvarmningssæt, pauser og intervaller før gentagelse fastlægger KYDON."
+    "houseRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Opvarmning, opvarmningssæt, pauser og intervaller før gentagelse fastlægger KYDON.",
+    "variantRule": "Vælger du ved indtastning en variant med eget forløb, gælder det forløb i stedet for denne vejledning."
   },
   "compare": {
     "title": "Atletsammenligning",
@@ -7774,7 +7775,7 @@
     },
     "pressExercise": {
       "3": "Varm op i 5 til 10 min. Start med en vægt, du sikkert kan løfte 5 til 8 gange. Cirka 3 min pause, så mere vægt, i alt 5 til 8 sæt. Den tungeste vægt med 10 rene gentagelser tæller, ikke til udmattelse. Hjælp gør forsøget ugyldigt. Kun med hjælper eller sikringsstænger.",
-      "4": "Ryglæn på 75°, stang foran ansigtet til lige under hagen. Varm op i 5 til 10 min. Start med en vægt, du sikkert kan løfte 5 til 8 gange. Cirka 3 min pause, så mere vægt, i alt 5 til 8 sæt. Den tungeste vægt med 10 rene gentagelser tæller, ikke til udmattelse. Kun med hjælper eller sikringsstænger."
+      "4": "Ryglæn på 75°, stang foran ansigtet til lige under hagen. Varm op i 5 til 10 min. Start med en vægt, du sikkert kan løfte 5 til 8 gange. Cirka 3 min pause, så mere vægt, i alt 5 til 8 sæt. Den tungeste vægt med 10 rene gentagelser tæller, ikke til udmattelse. Hjælp gør forsøget ugyldigt. Kun med hjælper eller sikringsstænger."
     },
     "jumpForm": {
       "3": "15 min opvarmning, så tre maksimale enkelthop, 4 min pause og en let prøverunde. Derefter tre runder med 90 s pause: ét starthop, der ikke tæller, så ti hop uden pause, hænder på hofterne, stive knæ og hofter. Pr. runde gennemsnittet af de fem hop med højest indeks; bedste runde tæller. Høj belastning: kun udhvilet og uden gener."

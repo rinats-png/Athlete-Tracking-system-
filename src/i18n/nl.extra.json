@@ -181,7 +181,8 @@
     "scoringNote": "De app plaatst een resultaat alleen in context waar een onderbouwde referentie is opgeslagen.",
     "figure": "Schets",
     "imageAlt": "Illustratie bij de test: {{name}}",
-    "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: Warming-up, opwarmsets, pauzes en herhalingsintervallen legt KYDON vast."
+    "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: Warming-up, opwarmsets, pauzes en herhalingsintervallen legt KYDON vast.",
+    "variantRule": "Kies je bij het invoeren een variant met een eigen verloop, dan geldt dat verloop in plaats van deze handleiding."
   },
   "compare": {
     "title": "Atletenvergelijking",
@@ -7774,7 +7775,7 @@
     },
     "pressExercise": {
       "3": "Warm 5 tot 10 min op. Begin met een gewicht dat zeker 5 tot 8 keer lukt. Rust ongeveer 3 min, dan zwaarder, in totaal 5 tot 8 sets. Het zwaarste gewicht voor 10 nette herhalingen telt, niet tot falen. Hulp maakt de poging ongeldig. Alleen met helper of veiligheidssteunen.",
-      "4": "Rugleuning op 75°, stang voor het gezicht tot net onder de kin. Warm 5 tot 10 min op. Begin met een gewicht dat zeker 5 tot 8 keer lukt. Rust ongeveer 3 min, dan zwaarder, in totaal 5 tot 8 sets. Het zwaarste gewicht voor 10 nette herhalingen telt, niet tot falen. Alleen met helper of veiligheidssteunen."
+      "4": "Rugleuning op 75°, stang voor het gezicht tot net onder de kin. Warm 5 tot 10 min op. Begin met een gewicht dat zeker 5 tot 8 keer lukt. Rust ongeveer 3 min, dan zwaarder, in totaal 5 tot 8 sets. Het zwaarste gewicht voor 10 nette herhalingen telt, niet tot falen. Hulp maakt de poging ongeldig. Alleen met helper of veiligheidssteunen."
     },
     "jumpForm": {
       "3": "15 min warming-up, dan drie maximale losse sprongen, 4 min rust en één rustige proefronde. Daarna drie rondes met 90 s rust: één startsprong die niet telt, dan tien sprongen zonder pauze, handen op de heupen, knieën en heupen stijf. Per ronde het gemiddelde van de vijf sprongen met de hoogste index; de beste ronde telt. Hoge belasting: alleen uitgerust en klachtenvrij."

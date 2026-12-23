@@ -1,6 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import { resultsToCsv } from '../src/lib/export/csv'
+import { emptyData } from '../src/lib/store/schema'
+import { TEST_CATALOG } from '../src/data/testCatalog'
 import { REFERENZBASIS } from '../src/data/referenceBase/index'
 import { REFERENCES, WITHHELD_REFERENCES, type ReferenceEntry } from '../src/data/references'
 import { alterAngenommen, readByAi } from '../src/data/referencesBase'
@@ -230,22 +233,18 @@ test.describe('Standweitsprung (MoMo, Handball-Nachwuchs)', () => {
     expect([3, 17, 30].map((a) => selectReferences(SLJ, weite(1.45), kind(a)).gap)).toEqual(['no_reference', 'no_reference', 'no_reference'])
   })
 
-  test('Handball und Fussball: eigene Gruppen, nur der Abstand zum Median', () => {
-    const spieler = (alter: number, niveau: PerformanceLevel = 'competitive', sport = 'handball') => person(sport, niveau, alter, band)
+  test('Handball und Fussball: nur Fussball vergleicht, Handball nennt das offene Alter', () => {
+    const spieler = (alter: number, niveau: PerformanceLevel = 'competitive', sport = 'football') => person(sport, niveau, alter, band)
     const sel = selectReferences(SLJ, weite(1.45), spieler(12))
-    expect(sel.all.map((c) => [c.ruleId, c.comparison.percentFromMedian, c.comparison.orientationPercentile, c.level])).toEqual([['slj-krichen-male-u13', 0, null, null]])
+    expect(sel.all.map((c) => [c.ruleId, c.level])).toEqual([['slj-nowak-male-12', null]])
     expect([sel.primary, sel.percentile]).toEqual([null, null])
-    expect([8, 9, 10, 11, 14, 15].map((a) => wen(spieler(a))[0] ?? null)).toEqual([
-      null, 'slj-krichen-male-u11', 'slj-krichen-male-u11', 'slj-krichen-male-u13', 'slj-krichen-male-u15', null,
-    ])
-    // 40 Personen: kleine Stichprobe.
-    expect(selectReferences(SLJ, weite(1.6), spieler(14)).gap).toBe('small_sample')
-    for (const s of [spieler(12, 'recreational'), spieler(12, 'competitive', 'basketball'), spieler(12, 'recreational', 'football')]) expect(wen(s)).toEqual([])
-    expect(wen(spieler(12, 'competitive', 'football'))).toEqual(['slj-nowak-male-12'])
+    // Die Quelle nennt für U11 bis U15 keinen Stichtag.
+    for (const alter of [9, 10, 11, 12, 13, 14]) expect(selectReferences(SLJ, weite(1.45), spieler(alter, 'competitive', 'handball')), String(alter)).toMatchObject({ all: [], gap: 'age_open' })
+    for (const s of [spieler(12, 'recreational', 'handball'), spieler(12, 'competitive', 'basketball'), spieler(12, 'recreational')]) expect(wen(s)).toEqual([])
   })
 
   test('Protokoll und fehlende Angaben', () => {
-    const spieler = (alter: number | null, over: Partial<SubjectContext> = {}) => person('handball', 'competitive', alter, { ...band, ...over })
+    const spieler = (alter: number | null, over: Partial<SubjectContext> = {}) => person('football', 'competitive', alter, { ...band, ...over })
     keinVergleich(SLJ, weite(1.45), [
       ['andere Fassung', spieler(12, { protocolVersion: '0.9' }), 'other_method'],
       ['Abweichung vermerkt', spieler(12, { protocolDeviated: true }), 'protocol_deviation'],
@@ -743,4 +742,85 @@ test('Ergebnis: was die Quelle nicht nennt und KYDON gesetzt hat, steht sichtbar
   await expect(page.getByTestId('protocol-deviation').filter({ visible: true }).first()).toContainText('KYDON nimmt an, dass der Ablauf sonst dem der App entspricht')
   await expect(page.getByTestId('level-assigned').filter({ visible: true }).first()).toContainText('KYDON hat ihre Gruppe «Wettkampf / Elite» zugeordnet')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
+test('Reihenfolge: bei den Kraftübungen steht die eigene Gewichtsklasse vor der Relativkraft', () => {
+  // Kleine Klassen (30 bis 49 Personen): Der belegte Bereich der Relativkraft über alle Klassen rückt nicht davor.
+  const klassen = REFERENCES.filter((e) => ['bench_press_1rm', 'back_squat_1rm', 'deadlift_1rm'].includes(e.testSlug)
+    && e.metricKey === 'one_rm_kg' && e.requires?.bodyWeightKg && (e.persons ?? e.source.n ?? 0) < 50)
+  expect(klassen.length).toBeGreaterThan(5)
+  for (const e of klassen) {
+    const { bodyWeightKg: kg, values, methods, protocolVersions } = e.requires!
+    const gewicht = kg!.upTo ?? kg!.above! + 1
+    for (const relativ of [0.4, 0.8, 1.7]) {
+      const erster = selectReferences(e.testSlug, { ...values, one_rm_kg: gewicht * relativ, relative_strength_bw: relativ },
+        person('powerlifting', null, e.ageMin!, { sex: e.sex as 'male', bodyWeightKg: gewicht, method: methods?.[0] ?? null, protocolVersion: protocolVersions?.[0] ?? null })).all[0]
+      expect(erster.ruleId, `${e.id} × ${relativ}`).toBe(e.id)
+    }
+  }
+})
+
+test('Handball: Altersklassen ohne Stichtag in der Quelle vergleichen nicht (B1)', () => {
+  expect(REFERENCES.filter((e) => e.id?.startsWith('sprung-') && /jfmk11030250/.test(e.source.study))).toEqual([])
+  expect(selectReferences('standing_broad_jump', { distanceM: 1.4 }, person('handball', 'competitive', 11, { method: 'tape_measure', protocolVersion: '1.0' })).gap).toBe('age_open')
+})
+
+test('5-10-5: Das mittlere Alter der Gruppe steht im sichtbaren Namen (B2)', () => {
+  const e = REFERENCES.find((x) => x.id === 'shuttle5105-volleyball-female')!
+  expect(e.cohortLabel.de).toContain('im Mittel 15 Jahre')
+  expect(e.protocolNote?.de).toContain('Nur einzelne waren unter 13 oder volljährig.')
+  expect([e.ageMin, e.ageMax]).toEqual([12, 20])
+})
+
+test('10RM geführt: Der Hinweis nennt die Kniebeuge, die die App zusätzlich verlangt (B3)', () => {
+  const own = REFERENCES.filter((x) => /^(bank|front)10rm-gefuehrt/.test(x.id ?? ''))
+  expect(own.length).toBeGreaterThan(0)
+  for (const e of own) {
+    expect(e.protocolNote?.de, e.id).toContain('ohne Kniebeuge; die App misst zusätzlich eine Kniebeuge und fragt die Reihenfolge nicht ab')
+    expect(e.protocolNote?.de, e.id).not.toContain('frischer')
+  }
+})
+
+test('CSV: Vergleich, Art und Quelle wie am Ergebnis, ohne Rang, wo der Bildschirm keinen zeigt (VG-2)', () => {
+  const zeile = (slug: string, values: Record<string, number>, metrics: Record<string, number>, alter: number, verfahren: string | null, profil: object = {}) => {
+    const data = emptyData().athletes[0]
+    data.profile = { ...data.profile, sex: 'male', birthDate: `${2026 - alter}-01-01`, ...profil }
+    const test = getTest(slug)!
+    data.results = [{
+      id: 'x', testSlug: slug, performedAt: '2026-06-01T10:00:00.000Z', values, metrics, score: { ...values, ...metrics }[test.primaryMetric] ?? 1, bodyWeightKg: 80, ageYears: alter, sex: 'male', assessmentId: null,
+      attempts: [], attemptSelection: null, protocol: { version: '1.0', method: verfahren, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+      context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }, photo: null, createdAt: '2026-06-01T10:00:00.000Z',
+    }] as never
+    const [kopf, z] = resultsToCsv({ ...data, branding: emptyData().branding } as never, 'de').split('\r\n')
+    const felder = [...z.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].map((m) => m[1].replace(/^"|"$/g, ''))
+    return Object.fromEntries(kopf.split(',').map((k, i) => [k, felder[i]]))
+  }
+  const griff = zeile('grip_strength', { gripKg: 50, posture: 1 }, {}, 34, 'hydraulic_dynamometer')
+  expect(griff.reference_rule_id).not.toBe('')
+  expect(griff.reference_group).not.toBe('')
+  expect(griff).toMatchObject({ percentile: '', percentile_kind: 'orientation modelled' })
+  expect(griff.reference_source).toContain('10.')
+  // Belegte Marken: der Bereich, wie er am Ergebnis steht.
+  expect(zeile('cooper_12min', { distanceM: 2500 }, {}, 20, null)).toMatchObject({ reference_rule_id: 'cooper-finnland-2011-male', percentile: 'P21–P80', percentile_kind: 'orientation' })
+  // Kleine Gruppe, nur ein Mittelwert: kein Rang.
+  const bank = zeile('bench_press_1rm', { loadKg: 100, reps: 1 }, { one_rm_kg: 100 }, 25, 'direct_1rm', { disciplineId: 'bjj', performanceLevel: 'competitive' })
+  expect(bank).toMatchObject({ reference_rule_id: 'bjj-bank-male', percentile: '', percentile_kind: 'orientation group_mean' })
+  // Ohne Vergleich bleiben alle Spalten leer.
+  expect(zeile('farmers_carry', { durationSeconds: 30 }, {}, 30, null)).toMatchObject({ percentile: '', percentile_kind: '', reference_group: '', reference_rule_id: '', reference_version: '', reference_source: '' })
+})
+
+test('Anleitung: Bei Tests mit eigenem Ablauf je Variante steht, dass dieser gilt (B4)', async ({ page }) => {
+  const { openGuest } = await import('./helpers')
+  await openGuest(page)
+  const schritte = JSON.parse(readFileSync(new URL('../src/i18n/de.extra.json', import.meta.url), 'utf-8')).variantSteps
+  // Alle Varianten mit eigenem Ablauf, nicht nur die drei gemeldeten.
+  const mitAblauf = TEST_CATALOG.filter((t) => t.fields.some((f) => f.choices?.some((c) => schritte[f.key]?.[c])))
+  expect(mitAblauf.map((t) => t.slug).sort()).toEqual(['multiple_jump_test', 'plank_hold', 'run_1_5_mile', 'shuttle_5_10_5', 'shuttle_5x5m', 'strength_10rm'])
+  for (const { slug } of mitAblauf) {
+    await page.goto(`/tests/${slug}`)
+    await expect(page.getByTestId('procedure-variant-rule').first(), slug).toHaveText(/gilt deren Ablauf/)
+  }
+  await page.goto('/tests/grip_strength')
+  await expect(page.getByTestId('procedure-house-rule').first()).toBeAttached()
+  await expect(page.getByTestId('procedure-variant-rule')).toHaveCount(0)
 })
