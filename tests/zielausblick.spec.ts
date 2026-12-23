@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { goalProgress, goalVariantUnclear } from '../src/domain/testGoal'
 import { retestFor, trainingFociOf } from '../src/domain/outlook'
 import type { StoredResult } from '../src/lib/store/localStore'
-import { openGuest } from './helpers'
+import { openGuest, PLAN_ON } from './helpers'
 import type { Page } from '@playwright/test'
 
 /** Zielerreichung und «Wie es weitergeht»: die Randfälle. */
@@ -114,10 +114,15 @@ test.describe('Wie es weitergeht: Bildschirm', () => {
     const outlook = page.getByTestId('outlook')
     await expect(outlook.getByTestId('outlook-retest')).toContainText('kein Abstand belegt')
     await expect(outlook.getByTestId('outlook-reliability')).toContainText('Momentaufnahme')
-    await expect(outlook.getByTestId('outlook-training')).toContainText('Keine Trainingsempfehlung')
-    await outlook.locator('[data-testid^="outlook-focus-"]').first().click()
-    await expect(page.getByTestId('search-screen')).toBeVisible()
-    await page.goBack()
+    if (PLAN_ON) {
+      await expect(outlook.getByTestId('outlook-training')).toContainText('Keine Trainingsempfehlung')
+      await outlook.locator('[data-testid^="outlook-focus-"]').first().click()
+      await expect(page.getByTestId('search-screen')).toBeVisible()
+      await page.goBack()
+    } else {
+      // Ohne Trainingsbereich führt kein Weg dorthin.
+      await expect(outlook.getByTestId('outlook-training')).toHaveCount(0)
+    }
 
     await page.getByRole('button', { name: 'Ziel setzen' }).click()
     await page.getByPlaceholder('min').fill('2')
