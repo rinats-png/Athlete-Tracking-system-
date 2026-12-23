@@ -31,11 +31,11 @@ const session = (id: string) => ({ id, kind: 'strength', durationMin: 60, rpe: 7
 const editW1 = (at: string) => (a: StoredAthlete) => ({ workouts: a.workouts.map((w) => (w.id === 'w1' ? { ...w, title: 'Ergaenzt', updatedAt: at } : w)) })
 const del = (page: Page) => page.getByRole('button', { name: /löschen: Erste Einheit/i }).first().click()
 
-async function pair(browser: Browser, store = filledStore()) {
+async function pair(browser: Browser, store = filledStore(), second = store) {
   const server = new FakeServer()
   const a = await device(browser, server, store)
   await syncRun(a.page)
-  const b = await device(browser, server, store)
+  const b = await device(browser, server, second)
   await syncRun(b.page)
   return { server, a: a.page, b: b.page }
 }
@@ -99,7 +99,8 @@ test('G5 zwei Ergaenzungen am selben Tageseintrag', async ({ browser }) => {
 test('G6 Training mit Tagebuch-Einheit geloescht: Einheit auch auf B weg', async ({ browser }) => {
   const s = filledStore(); s.athletes[0].diary = [diary('d1', { day: '2026-12-01', weightKg: 80, sessions: [session('sA')] })]
   s.athletes[0].workouts[0] = { ...s.athletes[0].workouts[0], diarySessionId: 'sA', durationMin: 60, rpe: 7 }
-  const { a, b } = await pair(browser, s)
+  // B holt den Bestand aus dem Konto. Bekäme es ihn fertig hingestellt, gälten beide Eingaben als unabhängig, und es würde gefragt (T4).
+  const { a, b } = await pair(browser, s, blankStore())
   await a.goto('/training'); await del(a)
   await expect.poll(async () => (await athlete(a)).workouts.length).toBe(1)
   await syncRun(a, '/training'); await syncRun(b)

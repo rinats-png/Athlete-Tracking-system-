@@ -4,6 +4,7 @@ import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/s
 import type { StoredAthlete, StoredData, StoredWorkout } from '../src/lib/store/localStore'
 import { canonicalJson } from '../src/domain/fingerprint'
 import type { Entry } from '../src/domain/syncRecords'
+import { dayFields } from '../src/domain/syncDay'
 import { stubSession } from './helpers'
 import { clearLists, dayTrigger, type SeriesVersion } from './tagesAusloeser'
 
@@ -172,6 +173,11 @@ export class FakeServer {
 
   live(kind: string): Row[] {
     return this.series.filter((r) => r.kind === kind && !r.deleted_at)
+  }
+
+  /** Tagebuchzeilen, in denen etwas steht: Ein gelöschter Tag bleibt als leere Zeile, damit jedes Gerät weiss, was abgelöst ist. */
+  days(): Row[] {
+    return this.live('diary').filter((r) => dayFields(r.payload as Entry).size > 0)
   }
 
   /** Wie `can_use_pool`: der eigene Bestand immer, ein fremder nur als Trainer seines Teams. */

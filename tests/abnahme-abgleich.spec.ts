@@ -563,7 +563,7 @@ test.describe('Über 1000 Einträge', () => {
     })
     await settle(b, '/', 90_000)
     await settle(a, '/', 90_000)
-    expect(server.live('diary')).toHaveLength(1200)
+    expect(server.days()).toHaveLength(1200)
     for (const page of [a, b]) {
       const x = await athlete(page)
       expect([x.diary.length, ids(x.diary)[0]]).toEqual([1200, 'd1100'])
@@ -615,13 +615,14 @@ test.describe('Über 1000 Einträge', () => {
     const { page } = await device(browser, server, store)
     await settle(page, '/', 60_000)
     await expect.poll(() => server.live('diary').length, { timeout: 60_000 }).toBe(2300)
-    // So legt es `markDeletions` ab: dieselbe Funktion, die jede Handlung in der App durchläuft.
+    // So legen es `markDeletions` und `trackDays` ab: dieselben Funktionen, die jede Handlung in der App durchläuft.
     const { markDeletions } = await import('../src/domain/syncRecords')
+    const { trackDays } = await import('../src/domain/trackDays')
     const before = await storeOf(page)
-    const after = markDeletions(before, { ...before, athletes: before.athletes.map((x) => ({ ...x, diary: x.diary.slice(2250) })) })
+    const after = trackDays(before, markDeletions(before, { ...before, athletes: before.athletes.map((x) => ({ ...x, diary: x.diary.slice(2250) })) }), () => crypto.randomUUID())
     await page.evaluate((d) => localStorage.setItem('kydon.data.v1', JSON.stringify(d)), after)
     await settle(page, '/', 90_000)
     await settle(page, '/', 90_000)
-    expect([(await athlete(page)).diary.length, server.live('diary').length]).toEqual([50, 50])
+    expect([(await athlete(page)).diary.length, server.days().length]).toEqual([50, 50])
   })
 })
