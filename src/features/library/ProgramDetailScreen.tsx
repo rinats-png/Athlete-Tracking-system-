@@ -159,7 +159,9 @@ export function ProgramDetailScreen() {
       <Panel className="mt-4" data-testid="prog-retest">
         <PanelHeader title={t('prog.retest')} />
         <div className="space-y-2 px-4 pb-4 text-[14px]">
-          <p className="text-ink-secondary">{plan.retest.timing} · {plan.retest.decision_rule}</p>
+          {/* `decision_rule` bleibt weg: feste Schwellen ohne Messfehler (Regel 7) und Freigaben wie «Wettkampf freigegeben». */}
+          <p className="text-ink-secondary">{plan.retest.timing}</p>
+          <p className="text-ink-secondary" data-testid="prog-retest-verdict">{t('sportModule.toHistory')}</p>
           {tests.map((x) => (
             <div key={x.test_id} className="rounded-md bg-surface-sunken px-3 py-2">
               <p className="font-semibold">{SEED_TEST_TO_SLUG[x.test_id] ? <Link to={`/tests/${SEED_TEST_TO_SLUG[x.test_id]}/details`} className="text-accent-text underline underline-offset-2" data-testid={`prog-test-${x.test_id}`}>{x.name}</Link> : x.name}</p>

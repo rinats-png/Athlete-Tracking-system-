@@ -358,6 +358,22 @@ test.describe('Programmbibliothek: Übernehmen', () => {
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(over).toBeLessThanOrEqual(0)
   })
+
+  test('Wiederholungstest: keine festen Schwellen und kein Freispruch, das Urteil steht im Verlauf (Regel 7)', async ({ page }) => {
+    test.skip(!PREVIEW, OFF)
+    const { openDemo } = await import('./helpers')
+    test.setTimeout(90_000)
+    await openDemo(page)
+    for (const p of index.plans) {
+      await page.goto(`/plan/programme/${p.plan_id}`, { waitUntil: 'domcontentloaded' })
+      await page.getByTestId('prog-background').locator('summary').first().click()
+      const box = page.getByTestId('prog-retest')
+      await expect(box, p.plan_id).toContainText(p.retest.timing)
+      await expect(box, p.plan_id).not.toContainText(p.retest.decision_rule)
+      await expect(box, p.plan_id).not.toContainText('→')
+      await expect(page.getByTestId('prog-retest-verdict'), p.plan_id).toBeVisible()
+    }
+  })
 })
 
 test.describe('Adaptive Anpassung', () => {
