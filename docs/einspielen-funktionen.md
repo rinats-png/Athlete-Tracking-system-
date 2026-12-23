@@ -9,7 +9,7 @@ keine Migration.
 | Stufe | Was | Stand | Wann |
 |---|---|---|---|
 | 1 | nur `delete-account` | `b22ddac0` (`cloud/b-funktionen-einspielen`) | sofort möglich |
-| 2 | die vier Zahlungsfunktionen und `delete-account` erneut, danach `VITE_BILLING=on` | `16fd8d45` (`cloud/b-konto-abo`) | erst, wenn der Abgleich samt seinen Migrationen und seiner App eingespielt ist |
+| 2 | die vier Zahlungsfunktionen und `delete-account` erneut, danach `VITE_BILLING=on` | `71b79bab` (`cloud/b-konto-abo`) | erst nach den Migrationen des Abgleichs; Reihenfolge zur App siehe Stufe 2 |
 
 `push` bleibt unberührt, `phrase` in Stufe 1 ebenfalls (siehe unten).
 
@@ -20,15 +20,30 @@ Steht vollständig in [einspielen-konto-loeschen.md](einspielen-konto-loeschen.m
 ## Stufe 2: Bezahlen
 
 **Noch nicht freigegeben:** Laut Gegenprüfung (`cloud/s-supabase`, `eeb9b123`; `e30f779d` geprüft) erst nach einem
-Durchlauf mit Stripe im Testmodus. Die Änderungen in `16fd8d45` (Anmeldekonto, Meldungen) sind noch nicht geprüft.
+Durchlauf mit Stripe im Testmodus. Geändert seither und **noch nicht geprüft**: alles nach `16fd8d45`, zuletzt B1
+und B3 der Fremdprüfung.
 
-Voraussetzungen: Die Migrationen und die App des Abgleichs sind eingespielt (deren Anleitung), Stripe ist
+### Reihenfolge App und Funktion (B4)
+
+**Zuerst `delete-account` aus diesem Stand, dann erst die neue App**, nie umgekehrt:
+
+- Neue App mit der heutigen Funktion: Sie zeigt «ob dein Konto gelöscht ist, weiss die App nicht» und bietet das
+  Räumen an, obwohl nichts geschah.
+- Neue App mit der Funktion aus Stufe 1 (`b22ddac0`): Dem Teaminhaber sagt sie «so lässt sich dein Konto nicht
+  löschen», gelöscht wird trotzdem. Den Teamschutz hat erst diese Fassung.
+- Diese Funktion mit der heutigen App geht: Deren Meldung «nichts entfernt» ist bei Teams und Abo richtig.
+
+Also: Migrationen des Abgleichs, `delete-account` (Befehl unten), App, die übrigen vier Funktionen, `VITE_BILLING=on`.
+Die neue App wird nicht ausgeliefert, solange diese `delete-account` fehlt. Zurück in umgekehrter Folge: **App vor
+Funktion**.
+
+Voraussetzungen: Die Migrationen des Abgleichs sind eingespielt (deren Anleitung; zur App siehe oben), Stripe ist
 eingerichtet. Die Funktionen selbst brauchen keine neue Migration. Ist der Stand des Abgleichs bis dahin weiter
-als `df2e758e`, zuerst `git diff 16fd8d45 <neuer Stand> -- supabase/functions` ansehen.
+als `df2e758e`, zuerst `git diff 71b79bab <neuer Stand> -- supabase/functions` ansehen.
 
 ```bash
 git fetch origin cloud/b-konto-abo
-git worktree add ../kydon-stufe2 16fd8d45 && cd ../kydon-stufe2
+git worktree add ../kydon-stufe2 71b79bab && cd ../kydon-stufe2
 npx supabase@3.8.0 link --project-ref <PROJEKT-REF>
 ```
 

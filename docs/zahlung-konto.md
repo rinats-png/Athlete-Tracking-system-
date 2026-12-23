@@ -150,10 +150,11 @@ gelöschten Daten wieder hoch. Die **ausgelieferte** App lädt nicht von selbst 
 
 **Was bleibt:**
 
-- Fällt beides zusammen (halb gelöscht **und** Antwort verloren), kennt das Gerät den halben Stand nicht; der
-  Abgleich läuft weiter, bis der nächste Versuch gelingt.
-- Andere Geräte desselben Kontos können nach einer halben Löschung wieder hochladen. Eine Sperre auf dem Server
-  bräuchte eine Migration.
+- Ging die Antwort verloren, schaltet das Gerät den Abgleich aus und behauptet auch später nie, es sei nichts
+  gelöscht (B1). Wer den Abgleich selbst wieder einschaltet, gleicht gegen den Stand ab, der dann auf dem Server liegt.
+- Andere Geräte erfahren die halbe Löschung vom Vermerk am Anmeldekonto und schalten vor dem automatischen Abgleich
+  aus (B3). Das ist keine Sperre: Ein Lauf zwischen Löschen und Vermerk, ein Abgleich von Hand und ältere App-Stände
+  schreiben weiter. Eine Sperre auf dem Server bräuchte eine Migration.
 - Ist die Sitzung abgelaufen und das Konto weg, zeigt die App die Anmeldung; das Angebot zum Räumen steht nur im Profil.
 - Ein beendetes Abo bleibt beendet, auch wenn das Löschen danach scheitert.
 
