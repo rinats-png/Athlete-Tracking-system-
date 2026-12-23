@@ -278,7 +278,7 @@ function gespeichert(over: Partial<StoredResult> = {}): StoredResult {
 const KIND = { sex: 'male' as const, birthDate: null, disciplineIds: [] }
 const REGEL = 'grip-dodds-male-10'
 /** Ein gedachter früherer Stand, an dem die Regel anders aussah. */
-const FRUEHER = '2026-12-01'
+const FRUEHER = REFERENZSTAENDE[0].version
 
 /** Tauscht die aktive Fassung der Regel (null = zurückgezogen) und legt die bisherige ins Archiv. */
 function nachAenderung<T>(neu: ((e: ReferenceEntry) => ReferenceEntry) | null, run: () => T): T {

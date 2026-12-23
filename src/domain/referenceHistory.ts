@@ -31,6 +31,8 @@ export function formerRatingOf(result: StoredResult): Candidate | null {
   // Trägt die Gruppe heute keinen Fremdvergleich mehr (zu klein, Personen mehrfach), wird auch der frühere nicht wiederholt.
   if (WITHHELD_REFERENCES.some((w) => w.reason === 'sample' && w.basisId === stamp.ruleId)) return null
   const entry = referenceAt(stamp.ruleId, stamp.referenceVersion, REFERENCES)
+  // Die heutige Fassung gilt nur dort als damalige, wo der Bestand je Stand geprüft ist.
+  if (entry && entry === ruleById(stamp.ruleId) && !checkedVersion(stamp.referenceVersion)) return null
   const value = entry ? (result.metrics[entry.metricKey] ?? result.values[entry.metricKey]) : undefined
   if (!entry || value == null || !Number.isFinite(value)) return null
   const direction = directionOf(result.testSlug, entry.metricKey)
@@ -42,6 +44,7 @@ export function formerRatingOf(result: StoredResult): Candidate | null {
 
 /** Ab diesem Stand belegt der Fingerabdruck je Stand, dass jede geänderte Fassung im Archiv steht (`staende.generated.ts`). */
 export const REFERENCES_CHECKED_SINCE = '2026-12-22T12:00'
+const checkedVersion = (version: string) => version >= REFERENCES_CHECKED_SINCE && version <= REFERENCE_VERSION
 
 /**
  * Gilt die Regel heute in derselben Fassung wie zum Stand `version`? Der
@@ -49,8 +52,7 @@ export const REFERENCES_CHECKED_SINCE = '2026-12-22T12:00'
  * eine an der eigenen. Lässt es sich nicht belegen, gilt sie als geändert.
  */
 function sameRuleAt(ruleId: string, version: string): boolean {
-  if (version < REFERENCES_CHECKED_SINCE || version > REFERENCE_VERSION) return false
-  return referenceAt(ruleId, version, REFERENCES) === ruleById(ruleId)
+  return checkedVersion(version) && referenceAt(ruleId, version, REFERENCES) === ruleById(ruleId)
 }
 
 /**

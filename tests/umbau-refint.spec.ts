@@ -8,7 +8,7 @@ import { BASIS_REFERENCES, BINDUNG, PROTOKOLLHINWEIS, referencesFromBase } from 
 import { lookupCandidate } from '../src/domain/benchmark'
 import { rateResult } from '../src/domain/rating'
 import { referenceStampOf, ruleIdOf, selectReferences, type RatingContext, type SubjectContext } from '../src/domain/referenceSelection'
-import { REFERENCES_CHECKED_SINCE, referenceStampStatus, ruleById } from '../src/domain/referenceHistory'
+import { formerRatingOf, REFERENCES_CHECKED_SINCE, referenceStampStatus, ruleById } from '../src/domain/referenceHistory'
 import { ARCHIVED_REFERENCES } from '../src/data/referencesArchive'
 import { REFERENZSTAENDE } from '../src/data/referenceBase/staende.generated'
 import { resultsToCsv } from '../src/lib/export/csv'
@@ -483,4 +483,53 @@ test('RS-1: Bericht, Einseiter und Analyse sagen es ebenfalls, wenn der Referenz
   await page.getByRole('button', { name: 'Korrektur speichern' }).click()
   await expect(page.getByTestId('reference-state')).toContainText('Einordnung nach Referenzstand vom')
   await expect(page.getByTestId('reference-state-missing')).toHaveCount(0)
+})
+
+test('RS-1: ohne archivierte Fassung wird vor den geprüften Ständen keine damalige Einordnung behauptet', () => {
+  const r = result('grip_strength', { gripKg: 50, posture: 1 }, { ageYears: 46 })
+  const bei = (ruleId: string, referenceVersion: string) => formerRatingOf({ ...r, reference: { ruleId, referenceVersion } })
+  const regel = 'grip-intl-male-45-49'
+  const frueheste = ARCHIVED_REFERENCES.filter((a) => ruleIdOf(a.entry) === regel).map((a) => a.from).sort()[0] ?? REFERENCES_CHECKED_SINCE
+  expect(bei(regel, '2025-01-01')).toBeNull()
+  expect(bei(regel, '2099-01-01')).toBeNull()
+  expect(bei(regel, frueheste)).not.toBeNull()
+  expect(bei(regel, REFERENCE_VERSION)).not.toBeNull()
+})
+
+test('RS-1: Bearbeiten behält den alten Nachweis, solange nichts Einordnendes ändert', async ({ page }) => {
+  const { resetState } = await import('./helpers')
+  const damals = { ruleId: 'grip-intl-male-40-44', referenceVersion: REFERENCE_VERSION }
+  const basis = result('grip_strength', {}, {
+    score: 50, ageYears: 46, bodyWeightKg: null, values: { gripKg: 50, posture: 1 }, context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }, photo: null,
+    protocol: { version: revisedVersionOf('grip_strength'), method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+  } as Partial<StoredResult>)
+  const data = emptyData()
+  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1980-01-01' })
+  data.athletes[0].results = [{ ...basis, id: 'alt', reference: damals }, { ...basis, id: 'ohne' }] as never
+  await resetState(page)
+  await page.evaluate((store) => {
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    localStorage.setItem('kydon.mode', 'guest')
+    localStorage.setItem('kydon.locale', 'de')
+  }, data)
+  const nachweis = (id: string) => page.evaluate((i) => {
+    const r = JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].results.find((x: { id: string }) => x.id === i)
+    return { reference: r.reference ?? null, deriveVersion: r.deriveVersion ?? null, gripKg: r.values.gripKg }
+  }, id)
+  const speichern = async (id: string, wert?: string) => {
+    await page.goto(`/ergebnis/${id}`, { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Wert korrigieren' }).click()
+    if (wert) await page.getByLabel(/^Griffkraft/).first().fill(wert)
+    await page.getByRole('button', { name: 'Korrektur speichern' }).click()
+    // Der Vermerk der Rechenfassung zeigt, dass wirklich gespeichert wurde.
+    await expect.poll(async () => (await nachweis(id)).deriveVersion).not.toBeNull()
+  }
+  await speichern('alt')
+  expect((await nachweis('alt')).reference).toEqual(damals)
+  await expect(page.getByTestId('reclassified')).toContainText('Damals verglichen mit')
+  await speichern('ohne')
+  expect((await nachweis('ohne')).reference).toBeNull()
+  await speichern('alt', '51')
+  await expect.poll(async () => (await nachweis('alt')).gripKg).toBe(51)
+  expect((await nachweis('alt')).reference).toEqual({ ruleId: 'grip-intl-male-45-49', referenceVersion: REFERENCE_VERSION })
 })

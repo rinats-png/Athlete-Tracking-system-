@@ -14,7 +14,7 @@ import type { HandoverOutcome } from '@/lib/store/handover'
 import { getTest, isFormerMeasure, testOf } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { athleteAtMeasurementAge } from '@/domain/measurementAge'
-import { ageAt, ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
+import { ageAt, ratingContextOf, referenceStampAfterEdit, referenceStampOf } from '@/domain/referenceSelection'
 import { clearSkipped } from '@/domain/testDay'
 import { diaryKindOf, diaryKindOfSession, planNote, type ActiveWorkout } from '@/domain/activeWorkout'
 import {
@@ -1599,7 +1599,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         }
         // Abgeschaltete Kennzahlen: der gespeicherte Wert bleibt stehen.
         next.metrics = carryRetiredMetrics(previous, next)
-        next.reference = referenceStampOf(next, ratingContextOf(data.profile)) ?? undefined
+        next.reference = referenceStampAfterEdit(previous, next, ratingContextOf(data.profile))
 
         commitAthlete((current) => upsertResult(current, next), {
           action: 'edited',

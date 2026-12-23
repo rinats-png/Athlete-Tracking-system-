@@ -545,4 +545,17 @@ export function referenceStampOf(
   return rule ? { ruleId: rule.ruleId, referenceVersion: REFERENCE_VERSION } : null
 }
 
+/**
+ * Der Nachweis nach einer Bearbeitung. Bleibt alles gleich, wonach eingeordnet
+ * wird, bleibt auch der alte Nachweis — oder sein Fehlen: Eine Notiz oder ein
+ * Speichern ohne Änderung ist keine neue Einordnung.
+ */
+export function referenceStampAfterEdit(previous: StoredResult, next: StoredResult, context: RatingContext): StoredResult['reference'] {
+  const basis = (r: StoredResult) => {
+    const all: Record<string, number> = { ...r.values, ...r.metrics }
+    return JSON.stringify([Object.keys(all).sort().map((k) => [k, all[k]]), r.ageYears ?? null, r.sex ?? null, r.protocol?.version ?? null, r.protocol?.method ?? null])
+  }
+  return basis(previous) === basis(next) ? previous.reference : (referenceStampOf(next, context) ?? undefined)
+}
+
 // Gespeicherte Regelkennungen und frühere Fassungen: `referenceHistory.ts` (nicht von hier weiterreichen, sonst kommt das Archiv mit dem Start).
