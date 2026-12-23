@@ -10,6 +10,17 @@ Stand: 23. Dezember 2026
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
+## Viertel in Worten, unabhängige Prüfung (Zweig `cloud/s-quartile`, [Bericht](forschung/QUARTILPRUEFUNG.md))
+
+Alle 426 Gruppen ab 120 Personen am Original geprüft, nicht abgenommen, kein Produktcode geändert: 364 zulässig, 4 nur Median, 28 modellierte Referenz, 30 nicht zulässig.
+
+| Offen | Wartet auf |
+|---|---|
+| Abgleich mit der parallel gebauten Einordnung im Code | Koordination |
+| An der Grenze zweier Viertel beide nennen; Bereiche je Gruppe liegen in `quartilpruefung.json` | Koordination, danach Referenzen und Texte in acht Sprachen |
+| Klimmzüge Männer: gedruckte Quartile 3 und 10 (Aandstad, Tab. 1) fehlen im Bestand | Referenzen |
+| Wingate: Startart steht im Hinweis am Vergleich, aber nicht in der Anleitung; Bremsart und Stufenablauf des Laktattests werden nicht abgefragt | Referenzen |
+
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
 Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvariante, getrennt davon die Aussage gegen die Schwankung), Wiederholungstermin, Verweise auf selbst einstellbares Training (keine Empfehlung) und worauf ein Urteil sich stützt. Nutzt `domain/evaluation.ts` aus `cloud/b-bewertung`. Nicht abgenommen.
