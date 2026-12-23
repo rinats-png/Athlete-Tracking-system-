@@ -20,13 +20,12 @@
     "deviation": {
       "pull_up_max_reps": "Anden udførelse: i kilden blev der trukket op i en bjælke, ikke i en stang.",
       "vertical_jump_reach": "Udførelsen er ikke fuldt kendt: kilden oplyser ikke antal forsøg, opgørelse eller armsving.",
-      "judogi_chin_up_reps": "Anden udførelse: kilden tæller ved størst bøjning i albuen, appen først når hagen er over grebshøjden.",
       "shuttle_5x5m": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken tidtagning eller start.",
       "seated_med_ball_throw": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken benstilling eller målepunkt."
     },
     "class": {
       "modelled": "Modelleret reference: kilden har beregnet værdierne med en statistisk model og ikke talt dem direkte blandt de målte personer. De er ikke en norm.",
-      "empirical": "Empirisk sammenligning: fordelingen af de personer, der faktisk er målt i gruppen. Hverken norm eller karakter."
+      "simulated": "Modelleret reference: kilden har simuleret enkeltværdier ud fra andre studiers gennemsnit og spredning og beregnet en model på dem. De er ikke en norm."
     },
     "attempts": "Andet antal forsøg: {{source}} i kilden, {{app}} i appen. Flere forsøg forbedrer i gennemsnit den bedste værdi en smule."
   },
@@ -148,9 +147,7 @@
       "median": "Median {{median}} af {{max}} point, {{n}} personer",
       "note": "Kun en observation af disse grupper: ingen norm, ingen karakter, ingen grænseværdi og intet udsagn om skader.",
       "source": "Kilde: {{source}}",
-      "fms_iran": "Kvindelige deltagere i en national universitetsolympiade i Iran, i gennemsnit 22 år. Efter 5 minutters opvarmning.",
-      "fms_hockey": "Professionelle ishockeyspillere i Polen, mænd på 18 til 38 år. Før opvarmning, smerte giver 0 point.",
-      "fms_students": "Kvindelige idrætsstuderende i Polen, i gennemsnit 22 år. Uden opvarmning; kilden oplyser ikke antallet af forsøg."
+      "fms_hockey": "Professionelle ishockeyspillere i Polen, mænd på 18 til 38 år. Før opvarmning, smerte giver 0 point."
     }
   },
   "procedure": {
@@ -879,7 +876,7 @@
     "summaryGaps": "Ikke målt: {{axes}}. Disse akser mangler i denne sessions profil.",
     "stillOpen": "Stadig åbne: {{tests}}",
     "partOf": "Del af testrunden “{{title}}”",
-    "disclaimer": "KYDON er ikke medicinsk diagnostik. Værdierne beskriver sportslig præstation og er hverken en diagnose eller en behandlingsanbefaling. De gemte referenceværdier er foreløbige pladsholdere og er endnu ikke afstemt mod en publiceret normstikprøve.",
+    "disclaimer": "KYDON er ikke medicinsk diagnostik. Værdierne beskriver sportslig præstation og er hverken en diagnose eller en behandlingsanbefaling. Referenceværdierne stammer fra offentliggjorte kilder eller datasæt. De gælder kun for den gruppe og testudførelse, der blev undersøgt dér, og er et sammenligningsgrundlag, ikke en fysiologisk grænseværdi. Hvor der ikke findes en passende kilde, er der ingen normsammenligning.",
     "status": {
       "planned": "Planlagt",
       "in_progress": "I gang",
@@ -936,7 +933,7 @@
     "date": "Dato",
     "method": "Om metoden",
     "methodConfidence": "Konfidens består i lige dele af aksedækning, aktualitet, datakvalitet og dybde. Den er uvægtet, fordi en vægtning ikke kunne begrundes.",
-    "methodNorms": "Hver percentil gælder den sammenligningsgruppe, der er nævnt ved værdien. Percentiler markeret med ≈ er estimeret ud fra kildens gennemsnit og spredning. Percentiler fra forskellige grupper lægges ikke sammen.",
+    "methodNorms": "Hver percentil gælder den sammenligningsgruppe, der er nævnt ved værdien. Percentiler fra forskellige grupper lægges ikke sammen.",
     "methodDerived": "Afledte værdier: 1RM efter Epley, VO2max efter Cooper ud fra løbedistance. Begge er estimationsformler; deres spredning vokser med henholdsvis antal gentagelser og ujævnt terræn.",
     "branding": "Tilpas rapport",
     "brandingHint": "Navn og logo til udskrevne rapporter.",
@@ -962,6 +959,7 @@
     "comparison": "Sammenligning",
     "selfOnly": "ingen sammenligningsgruppe, kun egne værdier",
     "anchorOnly": "referenceværdi uden niveau",
+    "modelledOnly": "modelleret reference uden niveau",
     "notMeasured": "Ikke målt: {{names}}. En manglende test vurderes ikke."
   },
   "analysis": {
@@ -1122,12 +1120,6 @@
       "4": "Øverste fjerdedel inden for konkurrencefeltet"
     },
     "readByAi": "Værdierne er læst eller beregnet to gange fra kilden af en AI, endnu ikke kontrolleret af en fagperson.",
-    "quarter": {
-      "1": "I den nederste fjerdedel af denne gruppe",
-      "2": "I den anden fjerdedel nedefra i denne gruppe",
-      "3": "I den anden fjerdedel oppefra i denne gruppe",
-      "4": "I den øverste fjerdedel af denne gruppe"
-    },
     "modelledRange": "{{range}} · modelleret reference",
     "quarterEdge": {
       "1": "Mellem den nederste fjerdedel og den anden fjerdedel nedefra. Med {{persons}} personer kan det ikke siges mere præcist.",
@@ -7677,20 +7669,20 @@
   "outlook": {
     "title": "Sådan går det videre",
     "retest": {
-        "title": "Hvornår du skal teste igen",
-        "from": "Fra {{date}}.",
-        "due": "Forfalden siden {{date}}.",
-        "own_one": "Dit interval: hver {{count}}. dag.",
-        "own_other": "Dit interval: hver {{count}}. dag.",
-        "preset_one": "KYDON-standard: hver {{count}}. dag – ikke videnskabeligt belagt, kan ændres.",
-        "preset_other": "KYDON-standard: hver {{count}}. dag – ikke videnskabeligt belagt, kan ændres.",
-        "off": "Påmindelsen er slået fra.",
-        "change": "Vælg interval"
-      },
+      "title": "Hvornår du skal teste igen",
+      "from": "Fra {{date}}.",
+      "due": "Forfalden siden {{date}}.",
+      "own_one": "Dit interval: hver {{count}}. dag.",
+      "own_other": "Dit interval: hver {{count}}. dag.",
+      "preset_one": "KYDON-standard: hver {{count}}. dag – ikke videnskabeligt belagt, kan ændres.",
+      "preset_other": "KYDON-standard: hver {{count}}. dag – ikke videnskabeligt belagt, kan ændres.",
+      "off": "Påmindelsen er slået fra.",
+      "change": "Vælg interval"
+    },
     "training": {
       "title": "Træn på egen hånd",
       "hint": "Ingen træningsanbefaling: KYDON udleder hverken øvelser eller belastning af et testresultat. Her finder du indhold om det, testen måler; du vælger og indstiller selv.",
-        "none": "KYDON har intet træningsindhold til det, denne test måler.",
+      "none": "KYDON har intet træningsindhold til det, denne test måler.",
       "search": "Se {{focus}}"
     },
     "reliability": {
@@ -7731,5 +7723,10 @@
     "ruffierOrder": "Pulsen efter belastningen ligger under hvilepulsen. Tjek venligst indtastningerne.",
     "dropHeight": "Springhøjden er beregnet ud fra flyvetiden; den indtastede højde tæller ikke.",
     "boscoFlight": "Den gennemsnitlige flyvetid pr. spring er urealistisk lang. Tjek venligst flyvetid og antal spring."
+  },
+  "variants": {
+    "lineRule": {
+      "3": "Begge fødder over linjen, indendørs"
+    }
   }
 }

@@ -36,10 +36,10 @@ Grundlage: Betreiberentscheidungen 23.12. ([Abschnitt 2](masterauftraege/08-BETR
 3. **Norm nur mit Anspruch.** Eine Norm braucht das Kennzeichen `normative`, ein passendes Protokoll und Güte A oder B. Die Art hängt an Bindung und Güte der Quelle, nie an der Zahl der Personen; die Grösse bestimmt nur, wie viel gezeigt wird.
 4. **Kein Rang aus Mittelwert und Streuung.** Bei B und C darf der Platz in der benannten Gruppe stehen (Viertel, Rang mit Bereich, Abstand zur Mitte), so fein, wie Entscheidung 06 es für die Grösse zulässt, immer mit Gruppe, Personenzahl und Quelle. Nie Note, Stufe, Punktzahl, Ampelfarbe oder eine Folge daraus (Klärung der Abnahme zu Kriterium B4, 23.12.).
    Unter 120 Personen heisst das nur Mitte und Abstand. Ab 120 steht der belegte Bereich da («zwischen P50 und P75»), nie ein einzelner Rang.
-   Das **Viertel in Worten** gibt es nur im Wettkampffeld und bei Quartilen, die an Personen abgezählt sind und zu Gruppe, Haltung und Kennzahl passen.
+   Das **Viertel in Worten** gibt es zurzeit nur im Wettkampffeld. Eine Studie bekommt es erst, wenn sie selbst sagt, dass ihre Quartile an Personen abgezählt sind, und Gruppe, Haltung und Kennzahl passen.
    **An einer Grenze stehen beide Seiten.** Liegt der Wert im 95-%-Bereich einer Marke, nennt die App beide Viertel und den Grund, bei feineren Marken den Bereich über die Marke hinweg.
    Liegt er in den Bereichen zweier Viertelgrenzen, gibt es kein Viertel. Das ist keine Schwelle, die Breite folgt aus der Personenzahl (`rankInterval`).
-   Den Messwert dazu rechnet die App aus den Nachbarmarken. Bei den zwölf Gruppen von Pratt deckt sich das mit den [unabhängig gerechneten Bereichen](forschung/QUARTILPRUEFUNG.md);
+   Den Messwert dazu rechnet die App aus den Nachbarmarken. Bei den zwölf Gruppen von Pratt deckt sich das mit unabhängig gerechneten Bereichen (`docs/forschung/QUARTILPRUEFUNG.md` auf `cloud/s-quartile`);
    bei den Wettkampfgruppen stimmt die Breite im Mittel, einzelne Gruppen weichen wegen vieler gleicher Lasten um die Hälfte ab.
 5. **Entwicklung nur gegen den Messfehler** (`src/domain/change.ts`). Vorher heisst es «beobachtet» oder «vorläufig».
 6. **Ziel mit Sicherheit.** `certainty` sagt, ob der Abstand grösser ist als die Schwankung einer Messung.
@@ -48,18 +48,18 @@ Grundlage: Betreiberentscheidungen 23.12. ([Abschnitt 2](masterauftraege/08-BETR
 
 ## Zählung
 
-Aus dem Skript. Ein Test kann mehrere Arten tragen, die Zeilen ergeben zusammen nicht 161.
+Aus dem Skript. Ein Test kann mehrere Arten tragen, die Zeilen ergeben zusammen nicht 162.
 
 | Art | ja | bedingt | nein, keine passende Quelle | fachlich nicht sinnvoll |
 |---|---|---|---|---|
-| Norm | 0 | 15 | 141 | 5 |
-| Empirisch | 4 | 10 | 142 | 5 |
-| Modelliert | 3 | 0 | 153 | 5 |
-| Orientierung | 13 | 32 | 111 | 5 |
-| Entwicklung | 88 | 72 | 0 | 1 |
-| Ziel | 88 | 72 | 0 | 1 |
+| Norm | 0 | 15 | 142 | 5 |
+| Empirisch | 3 | 10 | 144 | 5 |
+| Modelliert | 3 | 0 | 154 | 5 |
+| Orientierung | 14 | 32 | 111 | 5 |
+| Entwicklung | 89 | 72 | 0 | 1 |
+| Ziel | 89 | 72 | 0 | 1 |
 
-Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 143 Tests gibt es Entwicklung und Ziel, aber keinen Fremdvergleich.
+Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 144 Tests gibt es Entwicklung und Ziel, aber keinen Fremdvergleich.
 
 - Kniebeuge und Kreuzheben zählen nur noch als empirisch: Kleine Wettkampfgruppen (unter 120 Personen) galten vorher als Orientierung (Mangel BW-2 der Abnahme).
 - **ja** heisst: für mindestens eine passende Person heute möglich, mit einer passenden Messung nachgerechnet.
@@ -68,8 +68,8 @@ Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 143 Tests gibt es E
   39 hat eine weitere Sitzung an den Originalarbeiten gegengelesen (`docs/forschung/orientierung/gegenpruefung.md` auf `cloud/b-recherche`, Stand a64bbf53). Die übrigen acht (sieben gestrichene und `bosco_jump_60s`) sind nur mit den Akten abgeglichen.
 - Neun Tests, die die App heute mit Vergleich zeigt, gelten als bedingt statt «ja», weil die Gegenlesung sie dem Betreiber vorlegt. Regel: «ja» nur, wenn keine Entscheidung zum Ablauf offen ist.
   `plank_hold`, `strength_10rm`, `multiple_jump_test`: Anleitung angleichen. `farmers_carry`: Die Gegenlesung empfiehlt Ausblenden. Diese vier sind bis zur Antwort gesperrt.
-  `pull_up_max_reps`, `vertical_jump_reach`, `judogi_chin_up_reps`, `shuttle_5x5m`, `seated_med_ball_throw`: Sie empfiehlt einen sichtbaren Hinweis. Er steht jetzt in 8 Sprachen als eigene Zeile an jedem dieser Vergleiche (`src/domain/protocolDeviation.ts`); genügt er dem Betreiber, werden sie wieder «ja».
-  Die App zeigt nur noch diese fünf. Deshalb nennt `status:referenzen` 22 nutzbare Vergleiche: 13 «ja» der Orientierung, diese fünf, zwei nur mit Wettkampffeld (Kniebeuge, Kreuzheben) und zwei, deren Quelle jetzt als modelliert gilt.
+  `pull_up_max_reps`, `vertical_jump_reach`, `shuttle_5x5m` (nur mit bestätigter Halle), `seated_med_ball_throw`: Sie empfiehlt einen sichtbaren Hinweis. Er steht jetzt in 8 Sprachen als eigene Zeile an jedem dieser Vergleiche (`src/domain/protocolDeviation.ts`); genügt er dem Betreiber, werden sie wieder «ja».
+  `judogi_chin_up_reps` ist zurückgehalten, weil die Quelle anders zählt. Die App zeigt nur noch die vier genannten. Deshalb nennt `status:referenzen` 21 nutzbare Vergleiche: 14 «ja» der Orientierung (mit Griffkraft), diese vier, zwei nur mit Wettkampffeld (Kniebeuge, Kreuzheben) und zwei, deren Quelle jetzt als modelliert gilt.
 - Von den ursprünglich 15 «ja» der Orientierung sind 14 gegengelesen. `inverted_row_max_reps` war nicht prüfbar (nur Kurzfassung zugänglich). `t_test_agility`: Die App erfasst nicht, ob die Kegel berührt wurden.
 - Ohne weitere Entscheidung einbauen lässt sich nur `deadlift_3rm_aft` (Frauen 18 bis 29). Alles ist KI-Lesung, keine fachliche Freigabe.
 
@@ -89,14 +89,14 @@ Alle acht Studien mit ihren damals 54 Gruppen geprüft, anhand der Angaben im Be
 |---|---|---|---|
 | Tomkinson 2025, Griffkraft | 20 | berechtigt | Am nächsten an einer Norm (A): Die Quelle nennt ihre Werte Normen, Haltung und Alter passen. Offen: Perzentile aus simulierten Daten; die App verlangt weder die zweite Hand noch ein hydraulisches Gerät |
 | Dodds 2014, Griffkraft | 6 | berechtigt | bleibt C: gilt nur für genau 5, 10 und 15 Jahre, gemischte Geräte, mit 15 wurde niemand gemessen |
-| Pratt 2021, Griffkraft stehend | 12 | vorsichtig | Kandidat für B: Haltung und Kennzahl passen, zwei statt drei Versuche, keine Zufallsauswahl |
+| Pratt 2021, Griffkraft stehend | 12 | vorsichtig | bleibt C: nicht belegt, wie die Tabelle entstand. Haltung und Kennzahl passen, zwei statt drei Versuche, keine Zufallsauswahl |
 | Tremblay 2018, Unterarmstütz | 10 | berechtigt | bleibt C: Die Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte |
 | Piper 2021, Bankdrücken 10RM | 1 | berechtigt | bleibt C: enge Einzelgruppe, Suchweg in der App nicht festgelegt |
 | Aandstad 2021, Klimmzüge | 2 | berechtigt | bleibt C: Balken statt Stange, bei der Musterung mehr Fitte |
 | Nikolaidis 2018, Wingate | 2 | berechtigt | bleibt C: Start und Haltung nennt die Quelle nicht, die App fragt die Bremsart nicht ab |
 | Schwesig 2019, Laktatstufentest | 1 | berechtigt | bleibt C: Stufendauer und Steigerung legt die App nicht fest |
 
-Heute erfüllt also keine Quelle die Bedingungen für A. Pratt gilt seit Entscheid 04 als empirisch (B), Tomkinson und Dodds seit Entscheid 05 als modelliert. Beides ohne Stufe.
+Heute erfüllt also keine Quelle die Bedingungen für A. Pratt ist seit der Gegenprüfung vom 23.12. wieder Orientierung, Tomkinson und Dodds seit Entscheid 05 als modelliert. Beides ohne Stufe.
 
 ## Wie die Perzentile entstanden sind
 
@@ -109,7 +109,7 @@ Fünf Quellen hat ein unbeteiligter Prüfer (KI) im Volltext gelesen, ohne die E
 | Houtkamp 2025, VO₂max | geglättetes Modell; zwei Werte der Tabelle sind wohl Druckfehler (Frauen 60–64 P75, Männer 70–75 P97) | modelliert |
 | Weakley, 1,2-km-Shuttle-Lauf | aus einem gemischten Modell | modelliert |
 | MoMo, DAFIS, Tremblay | aus Modellen (Akten) | modelliert, falls je wieder eingebaut |
-| Pratt 2021, Griffkraft stehend | **vermutlich je Klasse abgezählt.** Die Arbeit nennt das Modell nur für ihre Kurven, für die Tabelle sagt sie nichts. Zwei Nachrechnungen sprechen unabhängig für Zählung; bewiesen ist es ohne Rohdaten nicht | empirisch |
+| Pratt 2021, Griffkraft stehend | **vermutlich je Klasse abgezählt.** Die Arbeit nennt das Modell nur für ihre Kurven, für die Tabelle sagt sie nichts. Zwei Nachrechnungen sprechen unabhängig für Zählung; bewiesen ist es ohne Rohdaten nicht. Entscheid 04 verlangt eine «geeignete Datenbasis», deshalb zurückgenommen | Orientierung, ohne Viertelwort |
 | OpenPowerlifting | an Personen abgezählt | empirisch, Wettkampffeld |
 
 ### Pratt je Gruppe
@@ -126,7 +126,8 @@ Zwei statt drei Versuche und die fehlende Zufallsauswahl stehen am Vergleich.
 
 ## Beobachtungswerte ohne Einordnung
 
-Entscheid 22, zuerst beim FMS: drei Gruppen ab 18 Jahren mit Median, Personenzahl und Quelle, als Text ohne Note, Rang, Farbe oder Diagnose. Ohne Geschlecht oder Alter erscheint nichts.
+Entscheid 22, zuerst beim FMS: eine Gruppe (Eishockeyprofis, Männer von 18 bis 38 Jahren) mit Median, Personenzahl und Quelle, als Text ohne Note, Rang, Farbe oder Diagnose. Ohne Geschlecht oder Alter erscheint nichts.
+Zwei Gruppen von Frauen sind wieder entfernt: Beide Arbeiten nennen vom Alter nur Mittel und Streuung, keine Spanne. Eine Grenze wäre geschätzt.
 
 ## Messfehler aus der Literatur
 

@@ -6,7 +6,6 @@ import { REFERENCES } from '../src/data/references'
 import type { ReferenceEntry } from '../src/data/referenceModel'
 import { COMPARISON_LIMITS, comparisonKindsOf, comparisonLimitKey, evaluateResult, evaluationGapKey, kindOfEntry, rankInterval, UNDEFINED_MEASURE, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
 import { PROTOCOL_DEVIATIONS, protocolDeviationKey } from '../src/domain/protocolDeviation'
-import { isEmpirical } from '../src/domain/referenceClass'
 import { shownRank } from '../src/domain/rankDisplay'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
@@ -296,7 +295,7 @@ test.describe('Bestand', () => {
       if (kind === 'norm') expect(e.orientationOnly, e.id).toBeFalsy()
       if (kind !== 'orientation') expect(['percentiles', 'bands'], e.id).toContain(e.method)
       if (e.fieldRanking && kind) expect(kind, e.id).toBe('empirical')
-      if (kind === 'empirical' && e.orientationOnly) expect(e.fieldRanking || isEmpirical(e), e.id).toBe(true)
+      if (kind === 'empirical' && e.orientationOnly) expect(e.fieldRanking, e.id).toBe(true)
     }
   })
 

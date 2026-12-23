@@ -20,13 +20,12 @@
     "deviation": {
       "pull_up_max_reps": "Annat utförande: i källan gjordes chinsen på en balk, inte på en stång.",
       "vertical_jump_reach": "Utförandet är inte helt känt: källan anger inte antal försök, hur resultatet räknades eller armsving.",
-      "judogi_chin_up_reps": "Annat utförande: källan räknar vid största böjning i armbågen, appen först när hakan är över grepphöjden.",
       "shuttle_5x5m": "Utförandet är inte helt känt: källan anger varken tidtagning eller start.",
       "seated_med_ball_throw": "Utförandet är inte helt känt: källan anger varken benställning eller mätpunkt."
     },
     "class": {
       "modelled": "Modellerad referens: källan har beräknat värdena med en statistisk modell och inte räknat dem direkt bland de uppmätta personerna. De är ingen norm.",
-      "empirical": "Empirisk jämförelse: fördelningen av de personer som faktiskt mätts i gruppen. Varken norm eller betyg."
+      "simulated": "Modellerad referens: källan har simulerat enskilda värden utifrån andra studiers medelvärden och spridning och beräknat en modell på dem. De är ingen norm."
     },
     "attempts": "Annat antal försök: {{source}} i källan, {{app}} i appen. Fler försök förbättrar i genomsnitt det bästa värdet något."
   },
@@ -148,9 +147,7 @@
       "median": "Median {{median}} av {{max}} poäng, {{n}} personer",
       "note": "Enbart en observation av dessa grupper: ingen norm, inget betyg, inget gränsvärde och inget om skador.",
       "source": "Källa: {{source}}",
-      "fms_iran": "Kvinnliga deltagare i en nationell universitetsolympiad i Iran, i genomsnitt 22 år. Efter 5 minuters uppvärmning.",
-      "fms_hockey": "Professionella ishockeyspelare i Polen, män mellan 18 och 38 år. Före uppvärmning, smärta ger 0 poäng.",
-      "fms_students": "Kvinnliga idrottsstudenter i Polen, i genomsnitt 22 år. Utan uppvärmning; källan anger inte antalet försök."
+      "fms_hockey": "Professionella ishockeyspelare i Polen, män mellan 18 och 38 år. Före uppvärmning, smärta ger 0 poäng."
     }
   },
   "procedure": {
@@ -879,7 +876,7 @@
     "summaryGaps": "Inte mätt: {{axes}}. Dessa axlar saknas i tillfällets profil.",
     "stillOpen": "Fortfarande öppet: {{tests}}",
     "partOf": "Del av testtillfället ”{{title}}”",
-    "disclaimer": "KYDON är ingen medicinsk diagnostik. Värdena beskriver idrottslig prestation och är varken diagnos eller behandlingsrekommendation. De lagrade referensvärdena är preliminära platshållare och har ännu inte stämts av mot ett publicerat normativt urval.",
+    "disclaimer": "KYDON är ingen medicinsk diagnostik. Värdena beskriver idrottslig prestation och är varken diagnos eller behandlingsrekommendation. Referensvärdena kommer från publicerade källor eller datamängder. De gäller bara för den grupp och det testutförande som undersökts där och är ett jämförelseunderlag, inte en fysiologisk gräns. Där det saknas en passande källa görs ingen normjämförelse.",
     "status": {
       "planned": "Planerat",
       "in_progress": "Pågår",
@@ -936,7 +933,7 @@
     "date": "Datum",
     "method": "Om metoden",
     "methodConfidence": "Konfidensen består i lika delar av axeltäckning, aktualitet, datakvalitet och djup. Den är oviktad eftersom en viktning inte gick att motivera.",
-    "methodNorms": "Varje percentil avser den jämförelsegrupp som anges vid värdet. Percentiler märkta med ≈ är uppskattade från källans medelvärde och spridning. Percentiler från olika grupper slås inte ihop.",
+    "methodNorms": "Varje percentil avser den jämförelsegrupp som anges vid värdet. Percentiler från olika grupper slås inte ihop.",
     "methodDerived": "Härledda värden: 1RM enligt Epley, VO2max enligt Cooper från löpdistans. Båda är skattningsformler; deras spridning växer med antalet repetitioner respektive med ojämn terräng.",
     "branding": "Anpassa rapport",
     "brandingHint": "Namn och logotyp för utskrivna rapporter.",
@@ -962,6 +959,7 @@
     "comparison": "Jämförelse",
     "selfOnly": "ingen jämförelsegrupp, bara egna värden",
     "anchorOnly": "referensvärde utan nivå",
+    "modelledOnly": "modellerad referens utan nivå",
     "notMeasured": "Inte mätt: {{names}}. Ett saknat test bedöms inte."
   },
   "analysis": {
@@ -1122,12 +1120,6 @@
       "4": "Översta fjärdedelen inom tävlingsfältet"
     },
     "readByAi": "Värdena har lästs eller beräknats två gånger ur källan av en AI, ännu inte granskade av en fackperson.",
-    "quarter": {
-      "1": "I den nedersta fjärdedelen av gruppen",
-      "2": "I den andra fjärdedelen nedifrån i gruppen",
-      "3": "I den andra fjärdedelen uppifrån i gruppen",
-      "4": "I den översta fjärdedelen av gruppen"
-    },
     "modelledRange": "{{range}} · modellerad referens",
     "quarterEdge": {
       "1": "Mellan den nedersta fjärdedelen och den andra fjärdedelen nedifrån. Med {{persons}} personer går det inte att säga mer exakt.",
@@ -7677,20 +7669,20 @@
   "outlook": {
     "title": "Så går du vidare",
     "retest": {
-        "title": "När du ska testa igen",
-        "from": "Från {{date}}.",
-        "due": "Dags sedan {{date}}.",
-        "own_one": "Ditt intervall: var {{count}}:e dag.",
-        "own_other": "Ditt intervall: var {{count}}:e dag.",
-        "preset_one": "KYDON-förval: var {{count}}:e dag – inte vetenskapligt belagt, kan ändras.",
-        "preset_other": "KYDON-förval: var {{count}}:e dag – inte vetenskapligt belagt, kan ändras.",
-        "off": "Påminnelsen är avstängd.",
-        "change": "Ställ in intervall"
-      },
+      "title": "När du ska testa igen",
+      "from": "Från {{date}}.",
+      "due": "Dags sedan {{date}}.",
+      "own_one": "Ditt intervall: var {{count}}:e dag.",
+      "own_other": "Ditt intervall: var {{count}}:e dag.",
+      "preset_one": "KYDON-förval: var {{count}}:e dag – inte vetenskapligt belagt, kan ändras.",
+      "preset_other": "KYDON-förval: var {{count}}:e dag – inte vetenskapligt belagt, kan ändras.",
+      "off": "Påminnelsen är avstängd.",
+      "change": "Ställ in intervall"
+    },
     "training": {
       "title": "Träna på egen hand",
       "hint": "Ingen träningsrekommendation: KYDON härleder varken övningar eller belastning ur ett testresultat. Här hittar du innehåll om det testet mäter; du väljer och ställer in själv.",
-        "none": "KYDON har inget träningsinnehåll för det som det här testet mäter.",
+      "none": "KYDON har inget träningsinnehåll för det som det här testet mäter.",
       "search": "Visa {{focus}}"
     },
     "reliability": {
@@ -7731,5 +7723,10 @@
     "ruffierOrder": "Pulsen efter belastningen ligger under vilopulsen. Kontrollera uppgifterna.",
     "dropHeight": "Hopphöjden är beräknad från flygtiden; den inmatade höjden räknas inte.",
     "boscoFlight": "Den genomsnittliga flygtiden per hopp är orealistiskt lång. Kontrollera flygtiden och antalet hopp."
+  },
+  "variants": {
+    "lineRule": {
+      "3": "Båda fötterna över linjen, inomhus"
+    }
   }
 }

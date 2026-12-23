@@ -20,13 +20,12 @@
     "deviation": {
       "pull_up_max_reps": "Different procedure: in the source, people pulled up on a beam, not a bar.",
       "vertical_jump_reach": "Procedure not fully known: the source does not state the number of attempts, the scoring or the arm swing.",
-      "judogi_chin_up_reps": "Different procedure: the source counts at maximum elbow flexion, the app only with the chin above grip height.",
       "shuttle_5x5m": "Procedure not fully known: the source does not state how time was taken or how the run started.",
       "seated_med_ball_throw": "Procedure not fully known: the source states neither the leg position nor the measuring point."
     },
     "class": {
       "modelled": "Modelled reference: the source calculated these values with a statistical model and did not count them directly from the people measured. They are not a norm.",
-      "empirical": "Empirical comparison: distribution of the people actually measured in this group. Not a norm and not a grade."
+      "simulated": "Modelled reference: the source simulated individual values from the means and spreads of other studies and fitted a model to them. They are not a norm."
     },
     "attempts": "Different number of attempts: {{source}} in the source, {{app}} in the app. On average, more attempts slightly improve the best value."
   },
@@ -148,9 +147,7 @@
       "median": "Median {{median}} out of {{max}} points, {{n}} people",
       "note": "Purely an observation of these groups: no norm, no grade, no cut-off and no statement about injuries.",
       "source": "Source: {{source}}",
-      "fms_iran": "Female participants in a national university Olympiad in Iran, mean age 22. After 5 minutes of warm-up.",
-      "fms_hockey": "Professional ice hockey players in Poland, men aged 18 to 38. Before warm-up, pain scores 0 points.",
-      "fms_students": "Female sport students in Poland, mean age 22. Without warm-up; the source does not state the number of attempts."
+      "fms_hockey": "Professional ice hockey players in Poland, men aged 18 to 38. Before warm-up, pain scores 0 points."
     }
   },
   "procedure": {
@@ -879,7 +876,7 @@
     "summaryGaps": "Not measured: {{axes}}. These axes are missing from this session's profile.",
     "stillOpen": "Still open: {{tests}}",
     "partOf": "Part of the assessment “{{title}}”",
-    "disclaimer": "KYDON is not medical diagnostics. The values describe athletic performance and are neither a diagnosis nor a treatment recommendation. The stored reference values are provisional placeholders and have not yet been reconciled against a published normative sample.",
+    "disclaimer": "KYDON is not medical diagnostics. The values describe athletic performance and are neither a diagnosis nor a treatment recommendation. The reference values come from published sources or datasets. They apply only to the group and test procedure studied there and are a basis for comparison, not a physiological limit. Where no suitable source exists, there is no norm comparison.",
     "status": {
       "planned": "Planned",
       "in_progress": "In progress",
@@ -936,7 +933,7 @@
     "date": "Date",
     "method": "On the method",
     "methodConfidence": "Confidence is composed in equal parts of axis coverage, recency, data quality and depth. It is unweighted because a weighting could not be justified.",
-    "methodNorms": "Each percentile refers to the comparison group named next to the value. Percentiles marked ≈ are estimated from the source's mean and spread. Percentiles from different groups are not combined.",
+    "methodNorms": "Each percentile refers to the comparison group named next to the value. Percentiles from different groups are not combined.",
     "methodDerived": "Derived values: 1RM by Epley, VO2max by Cooper from running distance. Both are estimation formulas; their spread grows with the number of repetitions and with uneven terrain respectively.",
     "branding": "Customise report",
     "brandingHint": "Name and logo for printed reports.",
@@ -962,6 +959,7 @@
     "comparison": "Comparison",
     "selfOnly": "no comparison group, only your own values",
     "anchorOnly": "reference point without a level",
+    "modelledOnly": "modelled reference without a level",
     "notMeasured": "Not measured: {{names}}. A missing test is not rated."
   },
   "analysis": {
@@ -1122,12 +1120,6 @@
       "4": "Top quarter within the competition field"
     },
     "readByAi": "Values read or calculated twice from the source by an AI, not yet checked by a specialist.",
-    "quarter": {
-      "1": "In the bottom quarter of this group",
-      "2": "In the second quarter from the bottom of this group",
-      "3": "In the second quarter from the top of this group",
-      "4": "In the top quarter of this group"
-    },
     "modelledRange": "{{range}} · modelled reference",
     "quarterEdge": {
       "1": "Between the bottom quarter and the second quarter from the bottom. With {{persons}} people, this cannot be stated more precisely.",
@@ -7677,20 +7669,20 @@
   "outlook": {
     "title": "What comes next",
     "retest": {
-        "title": "When to test again",
-        "from": "From {{date}}.",
-        "due": "Due since {{date}}.",
-        "own_one": "Your interval: every {{count}} day.",
-        "own_other": "Your interval: every {{count}} days.",
-        "preset_one": "KYDON default: every {{count}} day – not scientifically established, can be changed.",
-        "preset_other": "KYDON default: every {{count}} days – not scientifically established, can be changed.",
-        "off": "The reminder is turned off.",
-        "change": "Set interval"
-      },
+      "title": "When to test again",
+      "from": "From {{date}}.",
+      "due": "Due since {{date}}.",
+      "own_one": "Your interval: every {{count}} day.",
+      "own_other": "Your interval: every {{count}} days.",
+      "preset_one": "KYDON default: every {{count}} day – not scientifically established, can be changed.",
+      "preset_other": "KYDON default: every {{count}} days – not scientifically established, can be changed.",
+      "off": "The reminder is turned off.",
+      "change": "Set interval"
+    },
     "training": {
       "title": "Train on your own",
       "hint": "Not a training recommendation: KYDON derives neither exercises nor load from a test result. Here you find content on what this test measures; you choose and set it up yourself.",
-        "none": "KYDON has no training content for what this test measures.",
+      "none": "KYDON has no training content for what this test measures.",
       "search": "View {{focus}}"
     },
     "reliability": {
@@ -7731,5 +7723,10 @@
     "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.",
     "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.",
     "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."
+  },
+  "variants": {
+    "lineRule": {
+      "3": "Both feet over the line, indoors"
+    }
   }
 }

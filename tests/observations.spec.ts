@@ -108,20 +108,16 @@ test.describe('Im Bildschirm', () => {
       await page.getByLabel('Beobachtungswerte', { exact: true }).selectOption('fms_total')
       await expect(page.getByTestId('observation-procedure')).toBeVisible()
     }
-    await person('female', '2002-01-01')
+    await person('male', '2000-01-01')
     await oeffnen()
-    await expect(block.getByRole('listitem')).toHaveCount(2)
-    await expect(block).toContainText('Median 17 von 21 Punkten, 280 Personen')
+    await expect(block.getByRole('listitem')).toHaveCount(1)
+    await expect(block).toContainText('Median 15 von 21 Punkten, 86 Personen')
     await expect(block).toContainText('keine Norm, keine Note, kein Grenzwert')
-    await expect(block).not.toContainText('Eishockey')
     // Der eigene Wert ändert daran nichts: kein Rang, kein «über» oder «unter».
     const vorher = await block.textContent()
     await page.getByLabel('Wert', { exact: true }).fill('9')
     expect(await block.textContent()).toBe(vorher)
-    await person('male', '2000-01-01')
-    await oeffnen()
-    await expect(block).toContainText('Median 15 von 21 Punkten, 86 Personen')
-    for (const [sex, geboren] of [['male', '1970-01-01'], ['female', '2012-01-01'], [null, null]] as const) {
+    for (const [sex, geboren] of [['male', '1970-01-01'], ['female', '2002-01-01'], ['female', '1966-01-01'], ['female', '2012-01-01'], [null, null]] as const) {
       await person(sex, geboren)
       await oeffnen()
       await expect(block).toHaveCount(0)

@@ -12,7 +12,7 @@ import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
 import { attemptsDiffer, protocolDeviationKey } from '@/domain/protocolDeviation'
 import { shownRank } from '@/domain/rankDisplay'
-import { isEmpirical, isModelled } from '@/domain/referenceClass'
+import { isModelled, isSimulated } from '@/domain/referenceClass'
 
 /** «Median der Gruppe» oder «Mittel», je nachdem, was die Quelle nennt. */
 export const centerLabel = (kind: 'median' | 'mean', t: TFunction): string =>
@@ -48,7 +48,7 @@ export function standingText(comparison: ReferenceComparison, t: TFunction, loca
   if (quarters.length) {
     const words = quarters.length === 2
       ? t(`result.quarterEdge.${quarters[0]}`, { persons: comparison.shown!.persons })
-      : t(`result.${comparison.entry.fieldRanking ? 'fieldQuarter' : 'quarter'}.${quarters[0]}`)
+      : t(`result.fieldQuarter.${quarters[0]}`)
     // Bis 199 Personen ist das Viertel selbst der belegte Bereich.
     return comparison.shown?.tier === 'quartiles' || quarters.length === 2 ? words : `${words} · ${place}`
   }
@@ -90,7 +90,7 @@ export function DeviationNote({ entry }: { entry: ReferenceComparison['entry'] }
   const { t } = useTranslation()
   const key = protocolDeviationKey(entry)
   const attempts = attemptsDiffer(entry)
-  const kind = isModelled(entry) ? 'modelled' : isEmpirical(entry) ? 'empirical' : null
+  const kind = isSimulated(entry) ? 'simulated' : isModelled(entry) ? 'modelled' : null
   return (
     <>
       {kind && <span className="mt-1 block text-[12px] text-ink" data-testid="reference-class" data-class={kind}>{t(`evaluation.class.${kind}`)}</span>}

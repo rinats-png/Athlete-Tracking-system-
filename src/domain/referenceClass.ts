@@ -19,10 +19,12 @@ const MODELLED = [
   '10.1186/s12889-018-5891-x', // Tremblay 2018 (CAPL): GAMLSS
 ]
 
-/** An Personen abgezählte Quartile, dazu Gruppe, Haltung und Kennzahl wie in der App. */
-const EMPIRICAL = [
-  '10.1007/s11357-021-00410-5', // Pratt 2021 (GenoFit), Griffkraft stehend
-]
+/** Davon mit simulierten Einzelwerten: Dort war das Modell nicht einmal an gemessene Personen angepasst. */
+const SIMULATED = ['10.1016/j.jshs.2024.101014']
+
+// Eine Liste «an Personen abgezählt» gibt es bewusst nicht mehr: Bei Pratt 2021
+// (10.1007/s11357-021-00410-5) nennt die Arbeit nicht, wie Tabelle 2 entstand.
+// Bis das belegt ist, bleibt sie eine Orientierung ohne Viertel in Worten.
 
 type Sourced = Pick<ReferenceEntry, 'source'>
 /** Die DOI steht am Ende oder vor einem Trennzeichen; ein blosser Anfang einer anderen zählt nicht. */
@@ -33,4 +35,4 @@ export const cites = (entry: Sourced, doi: string): boolean => {
 }
 
 export const isModelled = (entry: Sourced): boolean => MODELLED.some((doi) => cites(entry, doi))
-export const isEmpirical = (entry: Sourced): boolean => EMPIRICAL.some((doi) => cites(entry, doi))
+export const isSimulated = (entry: Sourced): boolean => SIMULATED.some((doi) => cites(entry, doi))

@@ -20,13 +20,12 @@
     "deviation": {
       "pull_up_max_reps": "Procedimiento distinto: en la fuente se hicieron las dominadas en una viga, no en una barra.",
       "vertical_jump_reach": "Procedimiento no del todo conocido: la fuente no indica el número de intentos, la valoración ni el impulso de brazos.",
-      "judogi_chin_up_reps": "Procedimiento distinto: la fuente cuenta con la máxima flexión del codo; la app, solo con la barbilla por encima del agarre.",
       "shuttle_5x5m": "Procedimiento no del todo conocido: la fuente no indica el cronometraje ni la salida.",
       "seated_med_ball_throw": "Procedimiento no del todo conocido: la fuente no indica la posición de las piernas ni el punto de medición."
     },
     "class": {
       "modelled": "Referencia modelada: la fuente calculó estos valores con un modelo estadístico, no los contó directamente en las personas medidas. No son una norma.",
-      "empirical": "Comparación empírica: distribución de las personas realmente medidas en este grupo. Ni norma ni nota."
+      "simulated": "Referencia modelada: la fuente simuló valores individuales a partir de las medias y dispersiones de otros estudios y ajustó un modelo a ellos. No son una norma."
     },
     "attempts": "Número de intentos distinto: {{source}} en la fuente, {{app}} en la app. De media, más intentos mejoran ligeramente el mejor valor."
   },
@@ -148,9 +147,7 @@
       "median": "Mediana {{median}} de {{max}} puntos, {{n}} personas",
       "note": "Solo una observación de estos grupos: ni norma, ni nota, ni valor límite, ni información sobre lesiones.",
       "source": "Fuente: {{source}}",
-      "fms_iran": "Participantes en una olimpiada universitaria nacional en Irán, mujeres, 22 años de media. Tras 5 minutos de calentamiento.",
-      "fms_hockey": "Jugadores profesionales de hockey sobre hielo en Polonia, hombres de 18 a 38 años. Antes del calentamiento, el dolor puntúa 0.",
-      "fms_students": "Estudiantes de deporte en Polonia, mujeres, 22 años de media. Sin calentamiento; la fuente no indica el número de intentos."
+      "fms_hockey": "Jugadores profesionales de hockey sobre hielo en Polonia, hombres de 18 a 38 años. Antes del calentamiento, el dolor puntúa 0."
     }
   },
   "procedure": {
@@ -879,7 +876,7 @@
     "summaryGaps": "Sin medir: {{axes}}. Estos ejes faltan en el perfil de esta sesión.",
     "stillOpen": "Aún abiertos: {{tests}}",
     "partOf": "Parte de la evaluación «{{title}}»",
-    "disclaimer": "KYDON no es diagnóstico médico. Los valores describen rendimiento deportivo y no son ni un diagnóstico ni una recomendación de tratamiento. Los valores de referencia guardados son marcadores provisionales y aún no se han contrastado con una muestra normativa publicada.",
+    "disclaimer": "KYDON no es diagnóstico médico. Los valores describen rendimiento deportivo y no son ni un diagnóstico ni una recomendación de tratamiento. Los valores de referencia proceden de fuentes o conjuntos de datos publicados. Solo valen para el grupo y el procedimiento de prueba estudiados allí y son una base de comparación, no un límite fisiológico. Cuando no hay una fuente adecuada, no se compara con ninguna norma.",
     "status": {
       "planned": "Planificada",
       "in_progress": "En curso",
@@ -936,7 +933,7 @@
     "date": "Fecha",
     "method": "Sobre el método",
     "methodConfidence": "La confianza se compone a partes iguales de cobertura de ejes, actualidad, calidad de datos y profundidad. No está ponderada porque una ponderación no podría justificarse.",
-    "methodNorms": "Cada percentil se refiere al grupo de comparación indicado junto al valor. Los percentiles marcados con ≈ se estiman a partir de la media y la dispersión de la fuente. Los percentiles de grupos distintos no se combinan.",
+    "methodNorms": "Cada percentil se refiere al grupo de comparación indicado junto al valor. Los percentiles de grupos distintos no se combinan.",
     "methodDerived": "Valores derivados: 1RM según Epley, VO2max según Cooper a partir de la distancia de carrera. Ambas son fórmulas de estimación; su dispersión crece con el número de repeticiones y con el terreno irregular, respectivamente.",
     "branding": "Personalizar informe",
     "brandingHint": "Nombre y logotipo para los informes impresos.",
@@ -962,6 +959,7 @@
     "comparison": "Comparación",
     "selfOnly": "sin grupo de comparación, solo tus propios valores",
     "anchorOnly": "valor de referencia sin nivel",
+    "modelledOnly": "referencia modelada sin nivel",
     "notMeasured": "Sin medir: {{names}}. Un test que falta no se valora."
   },
   "analysis": {
@@ -1122,12 +1120,6 @@
       "4": "Cuarto superior dentro del campo de competición"
     },
     "readByAi": "Valores leídos o calculados dos veces a partir de la fuente por una IA, aún sin revisar por un especialista.",
-    "quarter": {
-      "1": "En el cuarto inferior de este grupo",
-      "2": "En el segundo cuarto desde abajo de este grupo",
-      "3": "En el segundo cuarto desde arriba de este grupo",
-      "4": "En el cuarto superior de este grupo"
-    },
     "modelledRange": "{{range}} · referencia modelada",
     "quarterEdge": {
       "1": "Entre el cuarto inferior y el segundo cuarto desde abajo. Con {{persons}} personas no se puede precisar más.",
@@ -7677,20 +7669,20 @@
   "outlook": {
     "title": "Cómo seguir",
     "retest": {
-        "title": "Cuándo repetir el test",
-        "from": "A partir del {{date}}.",
-        "due": "Pendiente desde el {{date}}.",
-        "own_one": "Tu intervalo: cada {{count}} día.",
-        "own_other": "Tu intervalo: cada {{count}} días.",
-        "preset_one": "Valor de KYDON: cada {{count}} día; sin base científica, se puede cambiar.",
-        "preset_other": "Valor de KYDON: cada {{count}} días; sin base científica, se puede cambiar.",
-        "off": "El recordatorio está desactivado.",
-        "change": "Fijar intervalo"
-      },
+      "title": "Cuándo repetir el test",
+      "from": "A partir del {{date}}.",
+      "due": "Pendiente desde el {{date}}.",
+      "own_one": "Tu intervalo: cada {{count}} día.",
+      "own_other": "Tu intervalo: cada {{count}} días.",
+      "preset_one": "Valor de KYDON: cada {{count}} día; sin base científica, se puede cambiar.",
+      "preset_other": "Valor de KYDON: cada {{count}} días; sin base científica, se puede cambiar.",
+      "off": "El recordatorio está desactivado.",
+      "change": "Fijar intervalo"
+    },
     "training": {
       "title": "Entrenar por tu cuenta",
       "hint": "No es una recomendación de entrenamiento: KYDON no deduce ejercicios ni carga de un resultado de test. Aquí encuentras contenidos sobre lo que mide este test; tú eliges y ajustas.",
-        "none": "KYDON no tiene contenidos de entrenamiento para lo que mide este test.",
+      "none": "KYDON no tiene contenidos de entrenamiento para lo que mide este test.",
       "search": "Ver {{focus}}"
     },
     "reliability": {
@@ -7731,5 +7723,10 @@
     "ruffierOrder": "El pulso tras el esfuerzo está por debajo del pulso en reposo. Revisa los datos introducidos.",
     "dropHeight": "La altura de salto se calcula a partir del tiempo de vuelo; la altura introducida no cuenta.",
     "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos."
+  },
+  "variants": {
+    "lineRule": {
+      "3": "Ambos pies tras la línea, en sala"
+    }
   }
 }

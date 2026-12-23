@@ -15,7 +15,7 @@ import {
 import { gapKey } from '@/domain/meaning'
 import { attemptsDiffer, protocolDeviationKey } from '@/domain/protocolDeviation'
 import { shownRank } from '@/domain/rankDisplay'
-import { isEmpirical, isModelled } from '@/domain/referenceClass'
+import { isModelled } from '@/domain/referenceClass'
 import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { goalProgress, goalVariantUnclear, type GoalProgress } from '@/domain/testGoal'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -230,7 +230,7 @@ export interface EvaluationOptions {
  * bestimmt nur, wie viel davon gezeigt wird (`groupSize.ts`).
  *
  *   norm         von der Quelle als Norm erhoben und so geprüft (`normative`), passendes Protokoll, Güte A oder B
- *   empirical    Wettkampffeld, geprüft abgezählte Quartile, oder eine Verteilung ohne diesen Anspruch
+ *   empirical    Wettkampffeld oder eine Verteilung ohne diesen Anspruch
  *   modelled     Werte aus einem Modell oder simulierten Daten, auch wenn die Quelle sie Norm nennt
  *   orientation  alles Übrige: abweichendes Protokoll, nur Mittel, Median oder Bezugswert.
  *                Auch Mittel mit Streuung: daraus wird kein Rang gerechnet.
@@ -239,7 +239,7 @@ export function kindOfEntry(entry: ReferenceEntry): ComparisonKind | null {
   if (!shownOf(entry)) return null
   if (isModelled(entry)) return 'modelled'
   if (entry.method !== 'percentiles' && entry.method !== 'bands') return 'orientation'
-  if (entry.fieldRanking || isEmpirical(entry)) return 'empirical'
+  if (entry.fieldRanking) return 'empirical'
   if (entry.orientationOnly) return 'orientation'
   return entry.normative && (entry.quality === 'A' || entry.quality === 'B') ? 'norm' : 'empirical'
 }
