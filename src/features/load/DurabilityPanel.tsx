@@ -31,12 +31,12 @@ export function DurabilityPanel({ className }: { className?: string }) {
       {series.length === 0 ? (
         <div className="px-4 py-4 text-[13px] leading-relaxed text-ink-secondary">
           <p>{t('durability.empty')}</p>
-          <ul className="mt-2 flex flex-wrap gap-1.5">
+          <ul className="mt-2 flex flex-wrap gap-2">
             {DURABILITY_SOURCES.map((slug) => {
               const test = getTest(slug)
               return (
                 <li key={slug}>
-                  <Link to={`/tests/${slug}`} className="inline-block rounded-pill border border-line px-2.5 py-1 text-[12px] hover:border-line-strong">
+                  <Link to={`/tests/${slug}`} className="inline-flex min-h-11 items-center rounded-pill border border-line-strong px-3.5 py-1 text-[13px] text-ink hover:border-line-strong">
                     {test ? pick(test.name, locale) : slug}
                   </Link>
                 </li>
@@ -51,7 +51,7 @@ export function DurabilityPanel({ className }: { className?: string }) {
           ))}
         </ul>
       )}
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('durability.method')}</p>
+      <p className="border-t border-line px-4 py-2 text-[13px] leading-snug text-ink-muted">{t('durability.method')}</p>
     </Panel>
   )
 }

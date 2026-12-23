@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight } from 'lucide-react'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { Info } from 'lucide-react'
+import { InfoNote } from '@/components/ui/InfoNote'
+import { MoreList, TestThumb } from '@/features/shared/TestRows'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TEST_CATALOG, getTest, type TestDefinition } from '@/data/testCatalog'
 import { disciplineById, coreSlugs, optionalSlugs } from '@/data/sportProfiles'
@@ -17,8 +18,6 @@ import type { TestCategory } from '@/types/domain'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { PhotoCard, Segments, Thumb } from '@/components/ui/PhotoCard'
-import { testThumbImage } from '@/data/testImages'
 import { SearchEntry } from '@/features/search/SearchEntry'
 
 type Filter = TestCategory | 'all'
@@ -61,6 +60,30 @@ export function TestCatalogScreen() {
   const [owned, setOwned] = useState<Set<EquipmentId>>(() => readOwnedEquipment())
   const { data } = useAppData()
 
+  // Die Leiste mit Suche und Filter bekommt erst einen Grund, wenn sie klebt;
+  // vorher liegt sie frei auf dem Seitenhintergrund.
+  const mark = useRef<HTMLDivElement>(null)
+  const [stuck, setStuck] = useState(false)
+  useEffect(() => {
+    if (!mark.current) return
+    const observer = new IntersectionObserver(([entry]) => setStuck(!entry.isIntersecting), { rootMargin: '-72px 0px 0px 0px' })
+    observer.observe(mark.current)
+    return () => observer.disconnect()
+  }, [])
+
+  // Wechselt der Filter in der klebenden Leiste, beginnt die neue Liste oben
+  // und nicht irgendwo in der Mitte.
+  const toStart = useRef(false)
+  const chooseFilter = (next: Filter) => {
+    toStart.current = stuck
+    setFilter(next)
+  }
+  useLayoutEffect(() => {
+    if (!toStart.current) return
+    toStart.current = false
+    mark.current?.scrollIntoView({ block: 'start' })
+  }, [filter])
+
   const discipline = data.profile.disciplineId
     ? disciplineById(data.profile.disciplineId)
     : undefined
@@ -92,12 +115,12 @@ export function TestCatalogScreen() {
   const rest = useMemo(
     () =>
       TEST_CATALOG.filter((test) => filter === 'all' || test.category === filter)
-        .filter((test) => !disciplineSlugs.has(test.slug))
+        .filter((test) => filter !== 'all' || !disciplineSlugs.has(test.slug))
         // Der allgemeine Katalog richtet sich nach der Ausstattung. Die
         // Tests der eigenen Sportart bleiben dagegen stehen: sie zu
         // verstecken hiesse, jemandem seine Kernbatterie vorzuenthalten,
         // weil ihm heute ein Gerät fehlt.
-        .filter((test) => canPerform(test.equipmentIds, owned))
+        .filter((test) => disciplineSlugs.has(test.slug) || canPerform(test.equipmentIds, owned))
         .sort((a, b) => a.sortOrder - b.sortOrder),
     [filter, disciplineSlugs, owned],
   )
@@ -107,26 +130,24 @@ export function TestCatalogScreen() {
     const origin = discipline ? provenanceOf(discipline.id, test.slug) : 'unknown'
     const missing = missingFor(test.equipmentIds, owned)
     return (
-      <li key={test.slug}>
+      <div key={test.slug} className="flex items-center gap-1">
         <Link
           to={`/tests/${test.slug}${assessmentQuery}`}
-          // min-h-16 hält die Zeile über der 44-px-Grenze, auch wenn der Name
-          // nur einzeilig ist.
-          className="flex min-h-16 items-center gap-3 px-4 py-3 transition-colors hover:bg-accent-quiet"
+          className="flex min-h-16 min-w-0 flex-1 items-center gap-3 py-3"
         >
-          <Thumb src={testThumbImage(test.slug)} />
-          <div className="min-w-0 flex-1">
-            <p className="font-medium">{pick(test.name, locale)}</p>
-            <p className="mt-0.5 text-[12px] text-ink-muted">
+          <TestThumb slug={test.slug} category={test.category} />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16px] leading-snug font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
+            <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">
               {t(`dimensions.${test.dimension}`)}
               {origin === 'document' && ` · ${t('assessments.fromDocument')}`}
               {origin === 'addition' && ` · ${t('assessments.addedForDiscipline')}`}
               {test.setting === 'lab' && ` · ${t('tests.labSetting')}`}
               {last && ` · ${t('tests.lastRun', { date: formatDate(last, locale) })}`}
               {!last && ` · ${t('tests.neverRun')}`}
-            </p>
+            </span>
             {missing.length > 0 && (
-              <p className="mt-0.5 text-[12px] text-ink-muted">
+              <span className="mt-0.5 block text-[12px] text-ink-muted">
                 {t('tests.equipmentMissing', {
                   items: missing
                     .map((group) =>
@@ -134,97 +155,113 @@ export function TestCatalogScreen() {
                     )
                     .join(', '),
                 })}
-              </p>
+              </span>
             )}
-          </div>
-          <ChevronRight size={16} className="shrink-0 text-ink-muted" aria-hidden />
+          </span>
         </Link>
         {/* Der Weg zur Detailseite liegt neben dem Weg zur Messung und nicht
             dahinter: wer wissen will, wie ein Test geht, will ihn nicht schon
             starten. */}
-        <div className="-mt-1 px-4 pb-2">
-          <Link
-            to={`/tests/${test.slug}/details`}
-            className="inline-flex min-h-11 items-center text-[12px] text-ink-muted underline-offset-2 hover:text-ink hover:underline"
-          >
-            {t('testDetail.open')}
-          </Link>
-        </div>
-      </li>
+        <Link
+          to={`/tests/${test.slug}/details`}
+          aria-label={`${t('testDetail.open')}: ${pick(test.name, locale)}`}
+          title={t('testDetail.open')}
+          className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-pill text-ink-muted hover:text-accent-text"
+        >
+          <Info size={19} aria-hidden />
+        </Link>
+      </div>
     )
   }
+
+  const measuredCore = core.filter((c) => lastByTest.has(c.slug)).length
+  // Nach Fähigkeit gegliedert; mit gewähltem Filter steht die Gruppe ganz da.
+  const groups = FILTERS.filter((key): key is TestCategory => key !== 'all')
+    .map((key) => ({ key, tests: rest.filter((test) => test.category === key) }))
+    .filter((group) => group.tests.length > 0)
 
   return (
     <>
       <ScreenHeader eyebrow={t('nav.tests')} title={t('tests.title')} intro={t('tests.intro')} />
 
-      {discipline && core.length > 0 && (
-        <PhotoCard image={testThumbImage(core[0].slug)} className="mb-4 min-h-[150px] gap-1 p-4" data-testid="tests-hero">
-          <span className="label-tag">{pick(discipline.name, locale)}</span>
-          <span className="font-display text-[26px] leading-none font-semibold">{t('look.tests.measured', { measured: core.filter((c) => lastByTest.has(c.slug)).length, total: core.length })}</span>
-          <Segments total={core.length} done={core.filter((c) => lastByTest.has(c.slug)).length} className="mt-2" />
-        </PhotoCard>
-      )}
-
-      <SearchEntry testId="tests-search" className="mb-4" />
-
+      {/* Sportart, Fortschritt und «Ändern» in einer Karte. */}
       <div className="mb-4">
-        <SportSelector />
+        <SportSelector
+          progress={
+            discipline && core.length > 0 ? (
+              <div className="w-full" data-testid="tests-hero">
+                <p className="text-[14px] font-semibold text-accent-text">{t('look.tests.measured', { measured: measuredCore, total: core.length })}</p>
+                <div className="mt-1.5 h-2 overflow-hidden rounded-pill bg-[var(--k-progress-track)]" aria-hidden>
+                  <span className="block h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${(measuredCore / core.length) * 100}%` }} />
+                </div>
+              </div>
+            ) : null
+          }
+        />
       </div>
 
       <EquipmentFilter owned={owned} onChange={setOwned} locale={locale} />
 
-      {discipline && (
-        <>
-          <Panel className="mb-4">
-            <PanelHeader
-              title={t('tests.coreFor', { sport: pick(discipline.name, locale) })}
-              subtitle={rationale(discipline.id)}
-            />
-            <ul className="divide-y divide-line">{core.map(row)}</ul>
-          </Panel>
+      {/* Suche und Fähigkeit bleiben beim Scrollen erreichbar. */}
+      <div ref={mark} aria-hidden className="scroll-mt-[calc(env(safe-area-inset-top)+64px)] lg:scroll-mt-[77px]" />
+      <div data-testid="tests-filterbar" className={`${stuck ? 'bg-plane' : ''} sticky top-[calc(env(safe-area-inset-top)+64px)] z-10 -mx-5 mb-5 space-y-2 px-5 py-2 sm:-mx-6 sm:px-6 lg:top-[77px] [@media(max-height:560px)]:static`}>
+        <SearchEntry testId="tests-search" />
+        <SegmentedControl<Filter>
+          label={t('tests.filter')}
+          value={filter}
+          onChange={chooseFilter}
+          className="rail-fade flex-nowrap overflow-x-auto sm:w-full"
+          options={FILTERS.map((key) => ({
+            value: key,
+            // Kurzform: die volle Kategoriebezeichnung bricht im Chip um.
+            label: key === 'all' ? t('tests.all') : t(`categoriesShort.${key}`),
+          }))}
+        />
+      </div>
 
+      {discipline && filter === 'all' && (
+        <>
+          <MoreList
+            className="mb-7"
+            title={t('tests.coreFor', { sport: pick(discipline.name, locale) })}
+            action={<InfoNote text={rationale(discipline.id)} title={t('tests.coreFor', { sport: pick(discipline.name, locale) })} />}
+            items={core}
+            limit={8}
+            render={row}
+          />
           {optional.length > 0 && (
-            <Panel className="mb-4">
-              <PanelHeader
-                title={t('tests.optionalFor', { sport: pick(discipline.name, locale) })}
-                note={t('tests.optionalHint')}
-              />
-              <ul className="divide-y divide-line">{optional.map(row)}</ul>
-            </Panel>
+            <MoreList
+              className="mb-7"
+              title={t('tests.optionalFor', { sport: pick(discipline.name, locale) })}
+              action={<InfoNote text={t('tests.optionalHint')} title={t('tests.optionalFor', { sport: pick(discipline.name, locale) })} />}
+              items={optional}
+              limit={4}
+              render={row}
+            />
           )}
         </>
       )}
 
-      <Panel>
-        <PanelHeader
-          title={discipline ? t('tests.otherTests') : t('tests.catalog')}
-          subtitle={
-            owned.size > 0
-              ? t('tests.equipmentDoable', { count: rest.length })
-              : t('tests.count', { count: rest.length })
-          }
-        />
-        <div className="-mx-px overflow-x-auto border-b border-line px-4 py-3">
-          <SegmentedControl<Filter>
-            label={t('tests.filter')}
-            value={filter}
-            onChange={setFilter}
-            options={FILTERS.map((key) => ({
-              value: key,
-              // Kurzform: die volle Kategoriebezeichnung bricht im Chip um.
-              label: key === 'all' ? t('tests.all') : t(`categoriesShort.${key}`),
-            }))}
-          />
-        </div>
+      <section data-testid="catalog-rest">
+        <h2 className="section-title">{discipline ? t('tests.otherTests') : t('tests.catalog')}</h2>
+        <p className="mt-1 mb-4 text-[13px] text-ink-secondary" data-testid="catalog-count">
+          {owned.size > 0
+            ? t('tests.equipmentDoable', { count: rest.filter((test) => canPerform(test.equipmentIds, owned)).length })
+            : t('tests.count', { count: rest.length })}
+        </p>
         {rest.length === 0 ? (
-          <p className="px-4 py-6 text-[13px] text-ink-secondary">
+          <p className="panel px-[18px] py-5 text-[14px] text-ink-secondary">
             {t('tests.equipmentNoneDoable')}
           </p>
         ) : (
-          <ul className="divide-y divide-line">{rest.map(row)}</ul>
+          groups.map((group) => (
+            <div key={group.key} className="mb-5">
+              <h3 className="eyebrow mb-1">{t(`categories.${group.key}`)}</h3>
+              <MoreList items={group.tests} limit={filter === 'all' ? 3 : group.tests.length} render={row} />
+            </div>
+          ))
         )}
-      </Panel>
+      </section>
     </>
   )
 }

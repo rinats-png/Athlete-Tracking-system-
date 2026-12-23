@@ -125,7 +125,7 @@ export function FreeCatalogScreen() {
               {sessions.map((s, i) => (
                 <li key={`${week}-${i}`} className="flex min-h-16 items-center gap-3 py-2">
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[14px]">{s.name}</span>
+                    <span className="block text-[14px] leading-snug hyphens-auto [overflow-wrap:anywhere]">{s.name}</span>
                     <span className="block text-[12px] text-ink-secondary">{t('free.items', { n: s.items.length })}</span>
                   </span>
                   <button type="button" onClick={() => start(i)} data-testid={`free-session-${i}`} className="k-action min-h-11 px-4 text-[13px] font-semibold">{t('player.start')}</button>
@@ -211,7 +211,7 @@ export function FreeBuildScreen() {
                   <button type="button" onClick={() => { setPicks([...picks, { exerciseId: e.id, name: e.name, sets: 3, reps: null }]); setQuery('') }} data-testid={`free-add-${e.id}`} className="flex min-h-12 w-full items-center gap-3 px-3 py-1.5 text-left text-[14px]">
                     <Thumb src={exerciseThumbImage(e.id)} className="size-9" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate">{e.name}</span>
+                      <span className="block [overflow-wrap:anywhere]">{e.name}</span>
                       <SafetyTags id={e.id} />
                     </span>
                     <Plus size={16} aria-hidden className="text-accent-text" />
@@ -296,7 +296,7 @@ function FreePlayer() {
   const [card] = useState(startWithCard)
   const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, unit: session?.id, data: session ? { session, warmParts } : undefined })
 
-  if (!session) return <EmptyState title={t('free.eyebrow')} body={t('free.lost')} action={<Link to="/plan/start" className="inline-flex min-h-11 items-center text-accent-text underline">{t('start.title')}</Link>} />
+  if (!session) return <EmptyState title={t('free.eyebrow')} body={t('free.lost')} action={<Link to="/plan/start" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('start.title')}</Link>} />
 
   // Eingetragen geht vor gemessen. Ohne beides wird keine Dauer erfunden.
   const durationMin = minutes ?? (run.workout ? measuredMinutes(run.workout, run.now) : null)
@@ -312,7 +312,7 @@ function FreePlayer() {
     logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOfSession(session), sets: log.sets })
     run.clear()
     const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: null, summary, distanceM: null, rounds: null, back: '/plan' }
-    navigate('/plan/fertig', { state })
+    navigate('/plan/fertig', { state, replace: true })
   }
 
   return (

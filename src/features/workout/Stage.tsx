@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { cloneElement, useEffect, useRef, useState, type HTMLAttributes, type ReactElement, type ReactNode, type Ref } from 'react'
 import { isCutoutUrl, NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
@@ -31,13 +31,51 @@ import { pictureProps } from '@/data/exerciseImages'
  */
 
 /** Hängt eine Vollbild-Bühne an `document.body` (siehe oben). */
-export function StagePortal({ children }: { children: ReactNode }) {
+export function StagePortal({ children, label, onEscape }: { children: ReactElement<HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }>; /** Name für Vorleser. */ label?: string; /** Esc: derselbe Weg wie die Zurück-Taste; fehlt bei gesperrtem Schirm. */ onEscape?: () => void }) {
   if (typeof document === 'undefined') return <>{children}</>
-  return createPortal(children, document.body)
+  return createPortal(<ModalLayer label={label} onEscape={onEscape}>{children}</ModalLayer>, document.body)
+}
+
+/** Offene Vollbild-Ebenen; solange eine offen ist, ruht die Seite dahinter. */
+let layers = 0
+
+/**
+ * Hält Tastatur und Vorleser in der Ebene: die Seite dahinter ist `inert`, der
+ * Fokus kommt beim Öffnen herein und geht beim Schliessen zurück. Vorher
+ * sprang der erste Tab hinter Blatt und Bühne, und Enter setzte dort
+ * verdeckt eine Belastung.
+ */
+function ModalLayer({ children, label, onEscape }: { children: ReactElement<HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }>; label?: string; onEscape?: () => void }) {
+  const ref = useRef<HTMLElement>(null)
+  // Schon beim ersten Zeichnen gemerkt: Kinder setzen ihren Fokus vor diesem Effekt.
+  const [before] = useState(() => (document.activeElement instanceof HTMLElement ? document.activeElement : null))
+  useEffect(() => {
+    const root = document.getElementById('root')
+    layers += 1
+    if (root) root.inert = true
+    if (!ref.current?.contains(document.activeElement)) ref.current?.focus({ preventScroll: true })
+    return () => {
+      layers -= 1
+      if (layers > 0) return
+      if (root) root.inert = false
+      if (before?.isConnected) before.focus({ preventScroll: true })
+    }
+  }, [before])
+  // Ohne eigene Hülle: die Bühne hängt weiter unmittelbar an `document.body`.
+  return cloneElement(children, {
+    ref,
+    tabIndex: -1,
+    ...(label ? { role: 'dialog', 'aria-modal': true, 'aria-label': label } : {}),
+    onKeyDown: (e) => {
+      if (e.key !== 'Escape' || !onEscape) return
+      e.stopPropagation()
+      onEscape()
+    },
+  })
 }
 
 /** Vollbildfläche jeder Bühne: Sand bzw. Graphit des Modus (`.k-scene`), dazu Lichtquelle und Welle (`.kt-scene`). */
-export const STAGE_SCENE = 'k-scene kt-scene fixed inset-0 z-[60] isolate flex flex-col overflow-y-auto overscroll-contain px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]'
+export const STAGE_SCENE = 'k-scene kt-scene outline-none fixed inset-0 z-[60] isolate flex flex-col overflow-y-auto overscroll-contain px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]'
 /** Runde Glastaste der Bühne (Pause, Weiter, +10 s, Runde) — Größe setzt der Aufrufer; Material `.kt-btn`. */
 export const STAGE_BTN = 'kt-btn grid place-items-center rounded-full text-ink disabled:opacity-40'
 /** «Beenden – gedrückt halten»: ruhige Glaskante, abgesetzt von der Aktion. */

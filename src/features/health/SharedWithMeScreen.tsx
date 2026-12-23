@@ -48,7 +48,7 @@ export function SharedWithMeScreen() {
     <>
       <ScreenHeader eyebrow={t('health.shared.eyebrow')} title={t('health.shared.title')} intro={t('health.shared.intro')} />
 
-      <p role="note" className="mb-4 border-l-2 border-line-strong px-3 py-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="shared-scope">
+      <p role="note" className="mb-4 rounded-[14px] bg-surface-sunken px-3 py-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="shared-scope">
         {t('health.shared.scope')}
       </p>
 

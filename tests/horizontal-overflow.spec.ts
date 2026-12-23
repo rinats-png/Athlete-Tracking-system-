@@ -93,7 +93,7 @@ test("R11.8 Übersicht passt bei 320 px auch auf Niederländisch", async ({ page
   await page.setViewportSize({ width: 320, height: 800 });
   await page.evaluate(() => localStorage.setItem("kydon.locale", "nl"));
   await page.goto("/uebersicht", { waitUntil: "domcontentloaded" });
-  await page.getByText("Grootste potentieel").waitFor();
+  await page.getByTestId("lever-panel").getByText(/Wedstrijduithoudingsvermogen/).first().waitFor();
   await page.waitForTimeout(300);
   const { scrollWidth, clientWidth } = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
@@ -126,3 +126,54 @@ test("R12.0 Quellenlinks in Fuel sind mindestens 24 px hoch (WCAG 2.5.8)", async
     if (b) expect(b.height).toBeGreaterThanOrEqual(24);
   }
 });
+
+// Lange Übungsnamen ohne Trennstelle («Kurzhantel/Langhantel») schoben den Satzlogger über den Rand.
+for (const width of [320, 390]) {
+  test(`Satzlogger mit langem Übungsnamen bleibt bei ${width} px in der Breite`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await openDemo(page);
+    await page.goto("/plan/frei/neu", { waitUntil: "domcontentloaded" });
+    await page.getByTestId("free-search").fill("Thruster");
+    await page.getByTestId("free-add-EX_OLY_076_FRONT_SQUAT_THRUSTER").click();
+    await page.getByTestId("free-build-start").click();
+    await page.getByTestId("setlog-stage-close").click();
+    const name = page.getByTestId("setlog-focus-name");
+    await expect(name).toBeVisible();
+    const box = (await name.evaluate((el) => {
+      const r = document.createRange(); r.selectNodeContents(el);
+      return r.getBoundingClientRect().right;
+    }));
+    expect(box).toBeLessThanOrEqual(width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
+/** Der Tabellenimport lief bei 320 px quer, je nach Sprache leer oder mit geladener Datei. */
+for (const lang of ["de", "en", "es", "fr", "nl", "da", "nb", "sv"]) {
+  test(`Tabellenimport passt bei 320 px in die Breite (${lang})`, async ({ page }) => {
+    await openDemo(page);
+    await page.setViewportSize({ width: 320, height: 800 });
+    // Als Trainer, mit langem Namen ohne Trennstelle: dann steht auch die Zielperson da.
+    await page.evaluate((l) => {
+      localStorage.setItem("kydon.locale", l);
+      const store = JSON.parse(localStorage.getItem("kydon.data.v1")!);
+      Object.assign(store, { role: "coach", appMode: "coach" });
+      store.athletes[0].name = "Testpersonmitsehrlangemnamenohnetrennstelle";
+      localStorage.setItem("kydon.data.v1", JSON.stringify(store));
+    }, lang);
+    await page.goto("/profil/import", { waitUntil: "domcontentloaded" });
+    const file = page.locator('input[type="file"]');
+    await page.getByTestId("import-target").waitFor();
+    await file.waitFor({ state: "attached" });
+    const wide = () => page.evaluate(() => ({
+      over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      who: [...document.querySelectorAll("main *")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest("table"))
+        .slice(0, 4).map((e) => `${e.tagName}.${e.className} «${e.textContent?.slice(0, 40)}»`),
+    }));
+    expect(await wide(), "ohne Datei").toMatchObject({ over: 0 });
+    await file.setInputFiles({ name: "werte.csv", mimeType: "text/csv", buffer: Buffer.from("Datum;Griffkraft;Bemerkungsspalteohnetrennstelle\n2026-05-04;48,5;gut\n2026-06-04;999;hoch") });
+    await page.locator("select").first().waitFor();
+    await page.waitForTimeout(200);
+    expect(await wide(), "mit Datei").toMatchObject({ over: 0 });
+  });
+}

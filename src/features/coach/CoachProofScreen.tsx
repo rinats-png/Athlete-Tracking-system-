@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -59,7 +60,7 @@ export function CoachProofScreen() {
         <EmptyState title={t('coachDash.proof.title')} body={t('coachDash.proof.empty')} />
       ) : (
         <>
-          <div className="mb-4 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4" data-testid="proof-stats">
+          <div className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="proof-stats">
             <Stat label={t('coachDash.proof.measured')} value={String(proof.athletesMeasured)} />
             <Stat label={t('coachDash.proof.withGain')} value={String(proof.athletesWithGain)} tone="good" />
             <Stat label={t('coachDash.proof.compared')} value={String(proof.totalCompared)} />
@@ -69,11 +70,11 @@ export function CoachProofScreen() {
             <Stat label={t('coachDash.proof.unknown')} value={String(proof.totalUnknown)} />
             <Stat
               label={t('coachDash.proof.medianGain')}
-              value={proof.medianGainPercent == null ? '—' : `+${formatNumber(proof.medianGainPercent, locale, 1)} %`}
+              value={proof.medianGainPercent == null ? '—' : `+${formatNumber(proof.medianGainPercent, locale, 1)}\u00a0%`}
             />
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Panel>
               <PanelHeader title={t('coachDash.proof.perAthlete')} />
               <ScrollRegion label={t('coachDash.proof.perAthlete')}>
@@ -92,7 +93,7 @@ export function CoachProofScreen() {
                   <tbody>
                     {proof.athletes.map((a) => (
                       <tr key={a.athleteId} className="border-b border-line last:border-b-0" data-testid="proof-row">
-                        <th scope="row" className="px-3 py-2 text-left font-normal whitespace-nowrap">{a.name || t('coach.unnamed')}</th>
+                        <th scope="row" className="min-w-40 px-3 py-2 text-left font-normal"><PersonName name={a.name || t('coach.unnamed')} /></th>
                         <td className="readout px-2 py-2 text-right tabular-nums">{a.testsCompared}</td>
                         <td className="readout px-2 py-2 text-right tabular-nums text-good">{a.gains}</td>
                         <td className={cn('readout px-2 py-2 text-right tabular-nums', a.drops > 0 && 'text-critical')}>{a.drops}</td>
@@ -152,8 +153,8 @@ export function CoachProofScreen() {
 
 function Stat({ label, value, tone = 'neutral' }: { label: string; value: string; tone?: 'neutral' | 'good' | 'warn' }) {
   return (
-    <div className="bg-plane px-4 py-3">
-      <span className="label-tag">{label}</span>
+    <div className="panel min-w-0 px-[18px] py-3">
+      <span className="label-tag block hyphens-auto [overflow-wrap:anywhere]">{label}</span>
       <p
         className={cn(
           'readout mt-1 font-display text-[26px] leading-none font-semibold tabular-nums',

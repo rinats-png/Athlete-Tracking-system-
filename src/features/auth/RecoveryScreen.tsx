@@ -83,7 +83,7 @@ export function RecoveryScreen({ link, onDone }: { link: Exclude<RecoveryLink, n
     onDone(account)
   }
 
-  const field = 'mt-1.5 min-h-12 w-full rounded-[var(--radius-sm)] border border-line bg-surface-raised px-3.5 py-2 text-[16px] outline-none focus:border-[var(--focus)]'
+  const field = 'mt-1.5 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 py-2 text-[16px] outline-none focus:border-[var(--focus)]'
 
   return (
     <main className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden px-[var(--k-gutter)] py-10">
@@ -91,7 +91,7 @@ export function RecoveryScreen({ link, onDone }: { link: Exclude<RecoveryLink, n
       <div className="relative w-full max-w-[26rem]" data-testid="recovery-screen">
         <BrandMark className="mb-6 px-1" />
         <div className="k-glass px-[22px] py-7 sm:px-8" data-depth="hero">
-          <h1 className="font-display text-[26px] leading-[1.15] font-semibold text-ink">{t('auth.recovery.title')}</h1>
+          <h1 className="font-display text-[28px] leading-[1.15] font-bold text-ink">{t('auth.recovery.title')}</h1>
           {state === 'checking' && <p className="mt-3 text-[15px] text-ink-secondary">{t('auth.working')}</p>}
           {state === 'expired' && (
             <>
@@ -117,7 +117,7 @@ export function RecoveryScreen({ link, onDone }: { link: Exclude<RecoveryLink, n
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
-                <span className="mt-1 block text-[12px] text-ink-muted">{t('auth.passwordRule', { count: MIN_PASSWORD_LENGTH })}</span>
+                <span className="mt-1 block text-[13px] text-ink-muted">{t('auth.passwordRule', { count: MIN_PASSWORD_LENGTH })}</span>
               </label>
               {error && (
                 <p role="alert" className="text-[13px] text-critical">

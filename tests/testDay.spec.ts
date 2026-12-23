@@ -142,7 +142,10 @@ test.describe('Testtag im Bildschirm', () => {
     await page.getByLabel('Batterie').selectOption({ label: 'Allgemeine Fitness' })
     await page.getByRole('button', { name: 'Anlegen', exact: true }).click()
     await page.getByRole('link', { name: 'Öffnen' }).first().click()
+    // Löschen fragt seit der Nachprüfung zurück.
+    page.once('dialog', (d) => void d.accept())
     await page.getByRole('button', { name: 'Testtag löschen' }).click()
+    await expect(page).toHaveURL(/\/trainer\/testtag$|\/trainer\/testtag\/[^/]+$/)
 
     await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
     await expect(page.getByText(/12/).first()).toBeVisible()

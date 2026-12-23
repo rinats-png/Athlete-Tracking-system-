@@ -60,7 +60,7 @@ export function BriefScreen() {
           <div className="px-4 pb-4 text-[14px]">
             <p>{load.key === 'load' ? t('brief.load.compare', { week: num(load.params.week, 0), mean: num(load.params.mean, 0) }) : t('brief.load.noBaseline', { week: num(load.params.week, 0) })}</p>
             <p className="mt-1 text-ink-secondary">{t('brief.checkins', { count: Number(checkins.params.days) })}</p>
-            <p className="mt-2 text-[11px] text-ink-muted">{t('brief.load.note')}</p>
+            <p className="mt-2 text-[12px] text-ink-muted">{t('brief.load.note')}</p>
           </div>
         </Panel>
         {(plan || countdown) && (
@@ -74,7 +74,7 @@ export function BriefScreen() {
               {plan && Number(plan.params.loadTarget) >= 0 && (
                 <p>{t('brief.plan.load', { actual: num(plan.params.load, 0), target: num(plan.params.loadTarget, 0) })}</p>
               )}
-              {plan && <p className="pt-1 text-[11px] text-ink-muted">{t('brief.plan.note')}</p>}
+              {plan && <p className="pt-1 text-[12px] text-ink-muted">{t('brief.plan.note')}</p>}
             </div>
           </Panel>
         )}
@@ -95,11 +95,11 @@ export function BriefScreen() {
         </Panel>
       </div>
       {phraseEnabled() && role !== 'coach' && (
-        <Panel className="mt-4" data-testid="brief-phrase">
+        <Panel className="mt-4 p-4" data-testid="brief-phrase">
           <PhraseButton kind="brief" facts={brief.facts} />
         </Panel>
       )}
-      <p className="mt-3 text-[11px] text-ink-muted">{t('brief.note')}</p>
+      <p className="mt-3 text-[12px] text-ink-muted">{t('brief.note')}</p>
     </div>
   )
 }

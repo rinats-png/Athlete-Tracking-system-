@@ -28,7 +28,7 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'panel float rise mx-auto max-w-lg px-6 py-12 text-center sm:py-16',
+        'panel float rise mx-auto max-w-lg px-6 py-9 text-center sm:py-12',
         className,
       )}
     >
@@ -40,12 +40,12 @@ export function EmptyState({
        */}
       <span
         aria-hidden
-        className="mx-auto mb-6 flex size-14 items-center justify-center rounded-pill border border-accent/25"
+        className="mx-auto mb-4 flex size-12 items-center justify-center rounded-pill border border-accent/25"
       >
         <span className="size-2.5 rounded-pill bg-accent" />
       </span>
-      <Heading className="font-display text-[26px] leading-tight font-semibold sm:text-[32px]">{title}</Heading>
-      <p className="mx-auto mt-3 max-w-[38ch] text-[14px] leading-relaxed text-ink-secondary">
+      <Heading className="font-display text-[24px] leading-tight font-bold tracking-[-0.02em] sm:text-[28px]">{title}</Heading>
+      <p className="mx-auto mt-3 max-w-[38ch] text-[14px] leading-snug text-ink-secondary">
         {body}
       </p>
       {action && <div className="mt-6 flex justify-center">{action}</div>}

@@ -22,7 +22,7 @@ export function SetFeedbackSummary({ summary, name, count, criterionNote = false
   const locale = useLocale()
   const unit = unitSymbol(summary.unit)
   const fmt1 = (v: number) => formatNumber(v, locale, 1)
-  const mark = (m: string | null) => (m ? <span className={cn('ml-1 text-[11.5px]', m === 'within' ? 'text-ink-secondary' : 'text-[var(--k-signal-note)]')}>{t(`feedback.sum.${m}`)}</span> : null)
+  const mark = (m: string | null) => (m ? <span className={cn('ml-1 text-[12px]', m === 'within' ? 'text-ink-secondary' : 'text-[var(--k-signal-note)]')}>{t(`feedback.sum.${m}`)}</span> : null)
   // Tempo und Umfang getrennt (R12.19c) statt «Tempoverlust» aus Grad/s.
   const pace = tempoLineText(summary.tempo, t, locale, summary.unit)
   // Gegen die eigenen Referenzwiederholungen der Kalibrierung (R12.19c); fehlt ohne passende Referenz.
@@ -65,7 +65,7 @@ export function SetFeedbackSummary({ summary, name, count, criterionNote = false
                   <tr key={r.index} data-testid={`feedback-row-${r.index}`}>
                     <td className="py-1.5">
                       {r.index}
-                      {r.reference && <span className="ml-1 text-[11.5px] text-ink-secondary">{t('feedback.sum.reference')}</span>}
+                      {r.reference && <span className="ml-1 text-[12px] text-ink-secondary">{t('feedback.sum.reference')}</span>}
                     </td>
                     <td className="py-1.5">{r.durationS != null ? `${fmt1(r.durationS)} s` : <span className="text-ink-secondary">{t('feedback.sum.notTimed')}</span>}</td>
                     <td className="py-1.5">

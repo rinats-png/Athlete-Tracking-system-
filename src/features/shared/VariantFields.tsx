@@ -52,7 +52,7 @@ export function VariantFields({
             <select
               value={values[key] ?? ''}
               onChange={(e) => onChange(variantChange(slug, values, key, e.target.value === '' ? null : Number(e.target.value)))}
-              className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
               data-testid={`variant-${key}`}
             >
               <option value="">{t('protocol.methodUnstated')}</option>
@@ -78,12 +78,12 @@ export function VariantFields({
       })}
       <p className="text-[12px] leading-snug text-ink-muted">{t('variants.hint')}</p>
       {changed && (
-        <p className="border-l-2 border-line px-3 text-[12px] leading-snug text-ink-secondary" data-testid="variant-changed">
+        <p className="rounded-[12px] bg-surface-sunken px-3 py-2 text-[12px] leading-snug text-ink-secondary" data-testid="variant-changed">
           {t('variants.changed')}
         </p>
       )}
       {firstStated && (
-        <p className="border-l-2 border-line px-3 text-[12px] leading-snug text-ink-secondary" data-testid="variant-first-stated">
+        <p className="rounded-[12px] bg-surface-sunken px-3 py-2 text-[12px] leading-snug text-ink-secondary" data-testid="variant-first-stated">
           {t('variants.firstStated')}
         </p>
       )}

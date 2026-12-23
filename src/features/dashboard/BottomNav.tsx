@@ -194,18 +194,18 @@ export function BottomNav({
             aria-current={isActive ? 'page' : undefined}
             onClick={() => choose(key)}
             data-testid={`dock-${key}`}
-            className="flex min-h-14 w-full min-w-11 flex-col items-center justify-center gap-0.5 rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
+            className="flex min-h-[56px] w-full min-w-[44px] flex-col items-center justify-center gap-[2px] rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
           >
             <span
               aria-hidden
               className={cn(
-                'grid h-7 w-11 shrink-0 place-items-center transition-colors duration-[var(--motion-fast)]',
+                'grid h-[28px] w-[44px] shrink-0 place-items-center transition-colors duration-[var(--motion-fast)]',
                 isActive ? 'text-accent-text' : 'text-ink-muted',
               )}
             >
               <Icon size={22} strokeWidth={isActive ? 2.2 : 1.8} />
             </span>
-            <span className={cn('max-w-full text-center text-[10px] leading-[1.1] hyphens-manual [overflow-wrap:anywhere] min-[390px]:text-[11px]', isActive ? 'font-semibold text-accent-text' : 'text-ink-muted')}>
+            <span className={cn('max-w-full text-center text-[10px] leading-[1.1] hyphens-auto [overflow-wrap:anywhere] min-[390px]:text-[11px]', isActive ? 'font-semibold text-accent-text' : 'text-ink-muted')}>
               {t(`nav.short.${key}`)}
             </span>
           </button>
@@ -219,7 +219,7 @@ export function BottomNav({
       data-visual-inset={visualInset || undefined}
       className={'nav-glass no-print fixed inset-x-0 bottom-0 z-40 [html:has(&)]:scroll-pb-[calc(env(safe-area-inset-bottom)+96px)] lg:[html:has(&)]:scroll-pb-0 pb-[env(safe-area-inset-bottom)] lg:hidden'}
     >
-      <div data-testid="nav-dock" className="mx-auto flex h-[68px] max-w-lg items-center bg-surface">
+      <div data-testid="nav-dock" className="mx-auto flex min-h-[68px] max-w-lg items-center bg-surface">
         <ul className="flex w-full items-center">{items.map(slot)}</ul>
       </div>
     </nav>

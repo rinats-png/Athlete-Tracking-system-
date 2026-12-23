@@ -98,7 +98,7 @@ export function PushPanel() {
   return (
     <div className="border-t border-line px-4 py-3" data-testid="push-panel">
       <span className="label-tag">{t('push.title')}</span>
-      <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary">{t('push.hint')}</p>
+      <p className="mt-1 text-[13px] leading-snug text-ink-secondary">{t('push.hint')}</p>
       {state == null ? null : state === 'on' ? (
         <>
           <p className="mt-2 text-[12px] text-ink-muted">{t('push.on')}</p>
@@ -109,7 +109,7 @@ export function PushPanel() {
                 <input type="checkbox" className="mt-1" checked={topics.includes(tp)} onChange={() => void toggleTopic(tp)} data-topic={tp} />
                 <span>
                   {t(`push.topics.${tp}`)}
-                  <span className="block text-[11px] text-ink-muted">{t(`push.topics.${tp}Hint`)}</span>
+                  <span className="block text-[12px] text-ink-muted">{t(`push.topics.${tp}Hint`)}</span>
                 </span>
               </label>
             ))}
@@ -119,7 +119,7 @@ export function PushPanel() {
               <input type="checkbox" className="mt-1" checked={notifyCoach} onChange={() => void toggleNotifyCoach()} data-testid="push-notify-coach" />
               <span>
                 {t('push.notifyCoach')}
-                <span className="block text-[11px] text-ink-muted">{t('push.notifyCoachHint')}</span>
+                <span className="block text-[12px] text-ink-muted">{t('push.notifyCoachHint')}</span>
               </span>
             </label>
           )}

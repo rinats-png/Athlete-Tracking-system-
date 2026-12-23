@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { useAthleteNames } from './useAthleteNames'
 import { isUnratedAxis } from '@/lib/scoring'
@@ -97,7 +98,7 @@ export function AthleteCompare() {
             return (
               <label
                 key={athlete.id}
-                className={`flex min-h-11 cursor-pointer items-center gap-2 border px-3 text-[13px] ${on ? 'border-[var(--line-strong)]' : 'border-line text-ink-secondary'}`}
+                className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border px-3.5 text-[13px] ${on ? 'border-[var(--line-strong)] bg-accent-quiet' : 'border-line text-ink-secondary'}`}
               >
                 <input
                   type="checkbox"
@@ -110,7 +111,7 @@ export function AthleteCompare() {
                     )
                   }
                 />
-                {nameOf(athlete.id)}
+                <PersonName name={nameOf(athlete.id)} />
               </label>
             )
           })}
@@ -133,7 +134,7 @@ export function AthleteCompare() {
                     <th className="label-tag px-3 py-2 font-semibold">{t('compare.axes')}</th>
                     {selected.map((a) => (
                       <th key={a.id} className="label-tag px-3 py-2 font-semibold">
-                        {nameOf(a.id)}
+                        <PersonName name={nameOf(a.id)} />
                       </th>
                     ))}
                   </tr>
@@ -215,13 +216,16 @@ function TestBlock({ comparison, coverage, locale }: { comparison: TestCompariso
           selected: comparison.selected,
         })}
       />
+      {comparison.covered > 1 && (
+        <p className="px-4 pb-2 text-[13px] text-ink-secondary" data-testid="compare-no-verdict">{t('compare.noVerdict')}</p>
+      )}
       {comparison.covered > 1 && <ScrollRegion label={pick(test.name, locale)}>
-        <table className="w-full min-w-[520px] border-collapse text-[13px]">
+        <table className="w-full border-collapse text-[13px]">
           <thead>
             <tr className="border-b border-line text-left">
-              {(['rank', 'value', ...(share ? (['shareOfBest'] as const) : []), 'date'] as const).map((col) => (
+              {(['athlete', 'value', ...(share ? (['shareOfBest'] as const) : [])] as const).map((col) => (
                 <th key={col} className="label-tag px-3 py-2 font-semibold">
-                  {col === 'rank' ? t('compare.rank') : t(`compare.${col}`)}
+                  {t(col === 'athlete' ? 'coachDash.name' : `compare.${col}`)}
                 </th>
               ))}
             </tr>
@@ -233,11 +237,14 @@ function TestBlock({ comparison, coverage, locale }: { comparison: TestCompariso
                 <tr key={entry.athleteId} className="border-b border-line/60">
                   <td className="px-3 py-2">
                     <span className="readout mr-2">{entry.rank}</span>
-                    {nameOf(entry.athleteId)}
+                    <PersonName name={nameOf(entry.athleteId)} />
                   </td>
-                  <td className="readout px-3 py-2">
-                    {shown.value}
-                    {shown.unit ? ` ${shown.unit}` : ''}
+                  <td className="px-3 py-2" data-testid="compare-value">
+                    <span className="readout">
+                      {shown.value}
+                      {shown.unit ? ` ${shown.unit}` : ''}
+                    </span>
+                    <span className="block text-[12px] text-ink-secondary">{formatDate(entry.performedAt, locale)}</span>
                   </td>
                   {share && <td className="px-3 py-2">
                     <span
@@ -247,9 +254,6 @@ function TestBlock({ comparison, coverage, locale }: { comparison: TestCompariso
                     />
                     <span className="readout text-[12px]">{entry.shareOfBest}</span>
                   </td>}
-                  <td className="px-3 py-2 text-ink-secondary">
-                    {formatDate(entry.performedAt, locale)}
-                  </td>
                 </tr>
               )
             })}

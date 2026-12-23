@@ -15,20 +15,37 @@ import { formatDate } from '@/lib/format'
 import { localDay } from '@/domain/diary'
 import { pick } from '@/i18n/pick'
 import { useVariantSteps } from './ProcedurePanel'
-import { heatSensitive, matchingReferences, needsEffortConfirmation, possibleReferences, profileWouldHelp, withheldGap } from './preparation'
+import type { AppLocale } from '@/i18n/locales'
+import { matchingReferences, possibleReferences, profileWouldHelp, withheldGap } from './preparation'
+
+/** Die Kurzbeschreibung, falls sie nicht ohnehin als «Zweck» dasteht. */
+export function ownSummary(test: TestDefinition, locale: AppLocale): string | undefined {
+  const goal = procedureFor(test).procedure.goal
+  const summary = pick(test.summary, locale)
+  return goal && pick(goal, locale) !== summary ? summary : undefined
+}
 
 /**
- * Was man vor dem Test wissen muss — bis zu sieben Angaben.
+ * Was man vor dem Test wissen muss: bis zu sieben Angaben. Den Abbruch trägt
+ * der Hinweiskasten, ebenso den allgemeinen Satz zur Eignung.
  *
  * Alles stammt aus Katalog, Vorschrift und Referenztabelle. Dauer und Eignung
  * leitet `domain/testPreparation` aus der Anleitung ab; gibt sie nichts her,
  * entfällt die Zeile. Ein ausgefüllter Platzhalter wäre eine Erfindung.
  */
-export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; measuredOn?: string }) {
+export function PreparationPanel({ test, measuredOn, part, inGuide = false }: {
+  test: TestDefinition
+  measuredOn?: string
+  /** `short` steht immer offen, `more` in der Aufklappkarte. Die Abbruchhinweise
+   *  trägt der Hinweiskasten (`SafetyNotice field`) — nichts steht doppelt. */
+  part: 'short' | 'more'
+  /** Die Anleitung steht gerade offen da (beide Teile). */
+  inGuide?: boolean
+}) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
-  const { procedure, source } = procedureFor(test)
+  const { procedure } = procedureFor(test)
   const references = describeTest(test.slug)?.references ?? []
   const person = ratingContextOf(data.profile)
   const day = measuredOn ?? localDay()
@@ -48,16 +65,26 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
   const asksMethod = methodChoicesFor(test.slug).length > 0
 
   const ownSteps = useVariantSteps(test)
+  // Steht die Anleitung offen, führt der Satz sie an; sonst steht er in der Kurzfassung.
+  const variantRule = ownSteps && (
+    <span className="mb-1.5 block text-ink" data-testid="preparation-variant-rule">
+      {t('procedure.variantFirst')}
+    </span>
+  )
   const purpose = pick(procedure.goal ?? test.summary, locale)
   const time = timeNeeded(test.slug)
   const fit = suitabilityOf(test)
   // Ohne ableitbare Dauer bleibt die Zeitvorgabe der Vorschrift, zum Beispiel «15 s je Versuch».
   const timeSpec = time ? null : pick(procedure.timeSpec, locale)
-  const material = [pick(test.equipment, locale), pick(procedure.setup, locale)].filter(Boolean)
+  // Ein Aufbau, der Material nennt, ersetzt die Kurzangabe des Katalogs:
+  // beides untereinander stand doppelt da.
+  const material = [pick(procedure.setup, locale) || pick(test.equipment, locale)].filter(Boolean)
 
-  return (
-    <div data-testid="preparation">
+  if (part === 'short') {
+    return (
       <dl className="divide-y divide-line">
+        {/* Offen und vor allem anderen: Wer erst nach dem Messen wählt, hat nach dem falschen Ablauf gemessen. */}
+        {variantRule && !inGuide && <div className="px-4 pt-2.5 pb-1 text-[13px] leading-relaxed">{variantRule}</div>}
         <Field name="purpose">{purpose}</Field>
         <Field name="material">
           {material.map((line) => (
@@ -71,16 +98,12 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
             <TimeLines time={time} />
           </Field>
         )}
-        {timeSpec && <Field name="duration">{timeSpec}</Field>}
-        <Field name="instructions">
-          {/* Offen und vor der Kurzanleitung: Wer erst nach dem Messen wählt, hat nach dem falschen Ablauf gemessen. */}
-          {ownSteps && (
-            <span className="mb-1.5 block text-ink" data-testid="preparation-variant-rule">
-              {t('procedure.variantFirst')}
-            </span>
-          )}
-          {pick(test.instructions, locale)}
-        </Field>
+        {timeSpec && (
+          <Field name="duration">
+            {/* Steht der Satz schon offen in der Anleitung, hier nur der Verweis. */}
+            {inGuide && pick(test.instructions, locale)?.includes(timeSpec) ? t('prep.inInstructions') : timeSpec}
+          </Field>
+        )}
         {fit && (
           <Field name="suitability">
             {suitabilityLines(fit, t, locale).map((line) => (
@@ -90,14 +113,16 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
             ))}
           </Field>
         )}
-        <Field name="abort" tag={source === 'generic' ? t('procedure.genericTag') : undefined}>
-          {procedure.abort.map((item) => (
-            <span key={item.de} className="block">
-              {pick(item, locale)}
-            </span>
-          ))}
-          {needsEffortConfirmation(test) && <span className="mt-1 block font-semibold text-warning">{t('prep.warningSigns')}</span>}
-          {heatSensitive(test) && <span className="mt-1 block text-warning">{t('prep.heat')}</span>}
+      </dl>
+    )
+  }
+
+  return (
+    <div>
+      <dl className="divide-y divide-line">
+        <Field name="instructions">
+          {inGuide && variantRule}
+          {pick(test.instructions, locale)}
         </Field>
         <Field name="context">
           <span className="block">
@@ -114,8 +139,6 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
           {profileMissing && <span className="block text-[12px] text-ink-muted">{t('prep.profileMissing')}</span>}
         </Field>
       </dl>
-      {/* Gilt für jeden Test, auch ohne Zeile «Eignung». */}
-      <p className="border-t border-line px-4 py-2.5 text-[12px] text-ink-muted" data-testid="preparation-note">{t('prep.suitabilityNote')}</p>
       {last && (
         <p className="border-t border-line px-4 py-3 text-[13px] text-ink-secondary" data-testid="preparation-last">
           {t('prep.lastMeasured', {

@@ -1,9 +1,8 @@
-import { pictureProps } from '@/data/exerciseImages'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
-import { ArrowUpFromLine, CalendarRange, Check, ClipboardList, Flag, Library, MessageSquareText, Play, Timer, TrendingUp, Users, Video } from 'lucide-react'
+import { CalendarDays, ArrowUpFromLine, CalendarRange, Check, ClipboardList, Flag, Library, MessageSquareText, Play, Timer, TrendingUp, Users, Video } from 'lucide-react'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Panel } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
@@ -17,7 +16,7 @@ import { JUMP_VALIDATION } from '@/data/jumpValidation'
 import { planAssignEnabled } from '@/lib/planAssign'
 import { PlanOffersPanel } from '@/features/plan/PlanOffersPanel'
 import { addDays, blockWeek, daysToRetest, mondayOf, occurrences, openSessionsOn, sessionInWeek, shownBlock, weekChecks } from '@/domain/trainingBlock'
-import { PhotoCard, Segments } from '@/components/ui/PhotoCard'
+import { Thumb, PhotoCard, Segments } from '@/components/ui/PhotoCard'
 import { HUB_IMAGES, intentImage, sessionImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
 import { daysTo } from '@/domain/weeklyPlan'
@@ -42,7 +41,7 @@ import { localDay } from '@/domain/diary'
  */
 /** Etikett auf dem Foto: helle Bildschrift auf leiser Glasur (wie .photo-card). */
 const chipOnImage = 'inline-flex min-h-6 items-center gap-1 rounded-pill bg-[color-mix(in_oklab,var(--k-image-ink)_16%,transparent)] px-2.5 py-0.5 text-[12px] text-[var(--k-image-ink)]'
-const chip = 'inline-flex min-h-6 items-center gap-1 rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary'
+const chip = 'inline-flex min-h-6 items-center gap-1 rounded-pill border border-line px-2.5 py-0.5 text-[12px] text-ink-secondary'
 
 export function PlanHubScreen() {
   const { t } = useTranslation()
@@ -126,12 +125,12 @@ export function PlanHubScreen() {
                 </Link>
               ) : (
                 <>
-                  <Link to="/plan/programme" data-testid="hub-ready" className="k-action inline-flex min-h-11 items-center px-5 text-[14px] font-semibold">
-                    {t('planHub.empty.ready')}
-                  </Link>
-                  <Link to="/plan/waehlen" data-testid="hub-choose" className="inline-flex min-h-11 items-center rounded-pill border border-glass-border bg-glass-strong px-4 text-[14px] font-semibold text-ink shadow-[inset_0_1px_0_var(--glass-edge)]">
+              <Link to="/plan/programme" data-testid="hub-ready" className="k-action inline-flex min-h-11 items-center px-5 text-[14px] font-semibold">
+                {t('planHub.empty.ready')}
+              </Link>
+              <Link to="/plan/waehlen" data-testid="hub-choose" className="inline-flex min-h-11 items-center rounded-pill border border-glass-border bg-glass-strong px-4 text-[14px] font-semibold text-ink shadow-[inset_0_1px_0_var(--glass-edge)]">
                     {t(adviceMode() === 'off' ? 'planWay.title' : 'planHub.empty.otherWays')}
-                  </Link>
+              </Link>
                 </>
               )}
             </div>
@@ -175,9 +174,9 @@ export function PlanHubScreen() {
                 const missed = !o.done && o.date < today
                 return (
                   <li key={`${o.session.id}|${o.planned}`} className="flex min-h-16 items-center gap-3 py-2">
-                    <img {...pictureProps(sessionImage(o.session), 48)} alt="" loading="lazy" decoding="async" className="thumb" />
+                    <Thumb src={sessionImage(o.session)} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[14px]">{weekday(o.date)} · {sessionName(o.session, t)}</span>
+                      <span className="block text-[14px] leading-snug hyphens-auto [overflow-wrap:anywhere]">{weekday(o.date)} · {sessionName(o.session, t)}</span>
                       <span className="block text-[12px] text-ink-secondary">
                         {missed ? t('cal.missed') : t(`plan.intent.${o.session.primaryIntent}`)}
                         {o.session.plannedDurationMin != null && !missed && ` · ${t('cal.minutes', { n: o.session.plannedDurationMin })}`}
@@ -226,7 +225,7 @@ export function PlanHubScreen() {
           {!off && <Row to="/plan/programme" testId="hub-to-programs" lead={<RowThumb image={HUB_IMAGES.programs} />} title={t('prog.title')} />}
           <Row to="/plan/uebungen" testId="hub-to-exercises" lead={<RowThumb image={HUB_IMAGES.exercises} />} title={t('look.hub.exercises')} />
           <Row to="/plan/eigen" testId="hub-to-own" lead={<RowThumb image={HUB_IMAGES.own} />} title={t('look.hub.own')} />
-          <Row to="/plan/kalender" testId="hub-to-calendar" lead={<RowThumb image={HUB_IMAGES.calendar} />} title={t('cal.link')} />
+          <Row to="/plan/kalender" testId="hub-to-calendar" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('cal.link')} />
         </RowGroup>
       </nav>
       {/* Weitere Wege als ruhige Zeilen (statt Linkzeile und Kachelknöpfen). */}

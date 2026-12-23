@@ -81,7 +81,7 @@ export function FightFields({ value, onChange }: { value: FightSetup; onChange: 
               {value.opponent && (
                 <label className="flex items-center gap-1.5 text-[14px]">
                   <span className="sr-only">{t('workout.clock.fight.mass')}</span>
-                  <DecimalInput value={value.massKg} onValue={(x) => onChange({ ...value, massKg: x })} min={MASS_LIMITS.min} max={MASS_LIMITS.max} data-testid="clock-mass" className="min-h-11 w-20 rounded-md border border-line bg-surface px-3 text-[16px]" />kg
+                  <DecimalInput value={value.massKg} onValue={(x) => onChange({ ...value, massKg: x })} min={MASS_LIMITS.min} max={MASS_LIMITS.max} data-testid="clock-mass" className="min-h-11 w-20 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />kg
                 </label>
               )}
             </div>

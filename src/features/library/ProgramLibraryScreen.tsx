@@ -1,4 +1,4 @@
-import { pictureProps } from '@/data/exerciseImages'
+import { Thumb } from '@/components/ui/PhotoCard'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -65,7 +65,7 @@ export function ProgramLibraryScreen() {
   if (!index) return <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>
 
   const shown = items.filter((i) => (!goal || i.goal === goal) && (!fitting || i.fit === 'match' || i.fit === 'supports'))
-  const chip = (active: boolean) => cn('min-h-10 shrink-0 rounded-pill border px-4 text-[13px]', active ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')
+  const chip = (active: boolean) => cn('min-h-11 shrink-0 rounded-pill border px-4 text-[13px]', active ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line bg-surface-raised')
 
   return (
     <div data-testid="program-library">
@@ -82,7 +82,7 @@ export function ProgramLibraryScreen() {
         {shown.map((i) => (
           <li key={i.key}>
             <Link to={i.to} data-testid={`prog-${i.key}`} className="flex min-h-16 items-center gap-3 py-3">
-              <img {...pictureProps(goalImage(i.goal), 48)} alt="" loading="lazy" decoding="async" className="thumb" />
+              <Thumb src={goalImage(i.goal)} />
               <div className="min-w-0 flex-1">
                 <p className="font-display text-[16px] leading-tight font-semibold">{i.title}</p>
                 <p className="mt-0.5 text-[12px] text-ink-secondary">{i.meta}</p>

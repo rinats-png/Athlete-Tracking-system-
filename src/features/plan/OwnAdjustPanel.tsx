@@ -73,7 +73,7 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
         )}
         <div>
           <span className="label-tag">{t('adapt.manual')}</span>
-          <div className="mt-1.5 grid grid-cols-6 gap-1.5" role="group" aria-label={t('adapt.manual')}>
+          <div className="mt-1.5 grid grid-cols-3 gap-2 sm:grid-cols-6" role="group" aria-label={t('adapt.manual')}>
             {INTENT_STEPS.map((p) => (
               <button key={p} type="button" aria-pressed={pct === p && source === 'manual'} onClick={() => { setPct(p); setSource('manual') }} data-testid={`own-adjust-${p}`} className={cn('min-h-11 rounded-md border text-[13px]', pct === p ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
                 {p > 0 ? `+${p}` : p} %
@@ -95,10 +95,10 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
                     <div key={f.field} className="mt-1 flex flex-wrap items-center gap-2 text-[12px]">
                       <span className="w-28 text-ink-secondary">{t(`adapt.field.${f.field}`)} ({f.value})</span>
                       <label className="flex items-center gap-1">{t('ownAdapt.min')}
-                        <input type="number" inputMode="numeric" min={1} className="min-h-11 w-16 rounded-md border border-line bg-surface px-2 text-[16px]" data-testid={`own-bound-${pos.key}-${f.field}-min`} value={Number.isFinite(bounds[pos.key]?.[f.field]?.[0]) ? String(bounds[pos.key]?.[f.field]?.[0]) : ''} onChange={(e) => setBound(pos.key, f.field, 0, e.target.value)} />
+                        <input type="number" inputMode="numeric" min={1} className="min-h-11 w-16 rounded-[12px] border border-line-strong bg-surface-raised px-2 text-[16px]" data-testid={`own-bound-${pos.key}-${f.field}-min`} value={Number.isFinite(bounds[pos.key]?.[f.field]?.[0]) ? String(bounds[pos.key]?.[f.field]?.[0]) : ''} onChange={(e) => setBound(pos.key, f.field, 0, e.target.value)} />
                       </label>
                       <label className="flex items-center gap-1">{t('ownAdapt.max')}
-                        <input type="number" inputMode="numeric" min={1} className="min-h-11 w-16 rounded-md border border-line bg-surface px-2 text-[16px]" data-testid={`own-bound-${pos.key}-${f.field}-max`} value={Number.isFinite(bounds[pos.key]?.[f.field]?.[1]) ? String(bounds[pos.key]?.[f.field]?.[1]) : ''} onChange={(e) => setBound(pos.key, f.field, 1, e.target.value)} />
+                        <input type="number" inputMode="numeric" min={1} className="min-h-11 w-16 rounded-[12px] border border-line-strong bg-surface-raised px-2 text-[16px]" data-testid={`own-bound-${pos.key}-${f.field}-max`} value={Number.isFinite(bounds[pos.key]?.[f.field]?.[1]) ? String(bounds[pos.key]?.[f.field]?.[1]) : ''} onChange={(e) => setBound(pos.key, f.field, 1, e.target.value)} />
                       </label>
                     </div>
                   ))}

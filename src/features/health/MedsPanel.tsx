@@ -78,7 +78,7 @@ export function MedsPanel() {
             <ul className="divide-y divide-line">{past.map(row)}</ul>
           </>
         )}
-        <p className="mt-3 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">{t('health.meds.noAdvice')}</p>
+        <p className="mt-3 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('health.meds.noAdvice')}</p>
       </div>
     </Panel>
   )
@@ -88,76 +88,76 @@ export function MedsPanel() {
 function MedForm({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation()
   const { updateHealth } = useAppData()
-  const [kind, setKind] = useState<StoredMedEntry['kind']>('supplement')
-  const [name, setName] = useState('')
-  const [dose, setDose] = useState('')
+    const [kind, setKind] = useState<StoredMedEntry['kind']>('supplement')
+    const [name, setName] = useState('')
+    const [dose, setDose] = useState('')
   const [from, setFrom] = useState(localDay)
-  const [to, setTo] = useState('')
-  const [note, setNote] = useState('')
+    const [to, setTo] = useState('')
+    const [note, setNote] = useState('')
 
-  const save = () => {
-    if (!name.trim()) return
-    const at = new Date().toISOString()
-    const entry: StoredMedEntry = {
-      id: newId(),
-      kind,
-      name: name.trim().slice(0, 120),
-      dose: dose.trim().slice(0, 60),
-      from,
-      to: to || null,
-      note: note.trim().slice(0, 400),
-      createdAt: at,
-      updatedAt: at,
+    const save = () => {
+      if (!name.trim()) return
+      const at = new Date().toISOString()
+      const entry: StoredMedEntry = {
+        id: newId(),
+        kind,
+        name: name.trim().slice(0, 120),
+        dose: dose.trim().slice(0, 60),
+        from,
+        to: to || null,
+        note: note.trim().slice(0, 400),
+        createdAt: at,
+        updatedAt: at,
+      }
+      updateHealth((h) => ({ ...h, meds: [...h.meds, entry] }))
+      onDone()
     }
-    updateHealth((h) => ({ ...h, meds: [...h.meds, entry] }))
-    onDone()
-  }
 
-  return (
-    <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="med-form">
-      <div className="flex flex-wrap gap-2" role="group" aria-label={t('health.meds.kind')}>
-        {(['supplement', 'medication'] as const).map((k) => (
-          <button
-            key={k}
-            type="button"
-            aria-pressed={kind === k}
-            onClick={() => setKind(k)}
-            className={cn('min-h-11 rounded-pill border px-3 text-[12px]', kind === k ? 'border-accent bg-accent-quiet text-ink' : 'border-line text-ink-muted')}
-          >
-            {t(`health.meds.kinds.${k}`)}
-          </button>
-        ))}
+    return (
+      <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="med-form">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t('health.meds.kind')}>
+          {(['supplement', 'medication'] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={kind === k}
+              onClick={() => setKind(k)}
+              className={cn('min-h-11 rounded-pill border px-3 text-[12px]', kind === k ? 'border-accent bg-accent-quiet text-ink' : 'border-line text-ink-muted')}
+            >
+              {t(`health.meds.kinds.${k}`)}
+            </button>
+          ))}
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('health.meds.name')}</span>
+            <input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+          </label>
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('health.meds.dose')}</span>
+            <input value={dose} onChange={(e) => setDose(e.target.value)} placeholder={t('health.meds.dosePlaceholder')} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+          </label>
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('health.meds.from')}</span>
+            <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+          </label>
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('health.meds.to')}</span>
+            <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+          </label>
+        </div>
+        <label className="mt-3 block text-[13px]">
+          <span className="label-tag">{t('health.note')}</span>
+          <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+        </label>
+        <div className="mt-3 flex gap-2">
+          <Button type="button" variant="primary" size="sm" disabled={!name.trim()} onClick={save}>
+            {t('actions.save')}
+          </Button>
+          <Button type="button" variant="ghost" size="sm" onClick={onDone}>
+            {t('actions.cancel')}
+          </Button>
+        </div>
       </div>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.meds.name')}</span>
-          <input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.meds.dose')}</span>
-          <input value={dose} onChange={(e) => setDose(e.target.value)} placeholder={t('health.meds.dosePlaceholder')} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.meds.from')}</span>
-          <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.meds.to')}</span>
-          <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-      </div>
-      <label className="mt-3 block text-[13px]">
-        <span className="label-tag">{t('health.note')}</span>
-        <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-      </label>
-      <div className="mt-3 flex gap-2">
-        <Button type="button" variant="primary" size="sm" disabled={!name.trim()} onClick={save}>
-          {t('actions.save')}
-        </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={onDone}>
-          {t('actions.cancel')}
-        </Button>
-      </div>
-    </div>
-  )
+    )
 }

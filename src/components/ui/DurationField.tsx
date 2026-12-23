@@ -26,12 +26,16 @@ export function DurationField({
   onChange,
   required = false,
   issues = [],
+  readOnly = false,
+  note,
 }: {
   label: string
   value: number | null
   onChange: (seconds: number | null) => void
   required?: boolean
   issues?: ValidationIssue[]
+  readOnly?: boolean
+  note?: string
 }) {
   const id = useId()
   const { t, i18n } = useTranslation()
@@ -81,32 +85,35 @@ export function DurationField({
           placeholder="min"
           min={0}
           value={minutes}
+          readOnly={readOnly}
           aria-invalid={(left && unclear.minutes) || undefined}
           aria-describedby={describedBy}
           onValue={(m, invalid) => push({ minutes: m }, { minutes: invalid === true })}
-          className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
+          className="readout h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px] outline-none focus:border-accent"
         />
         <span className="readout text-ink-muted">:</span>
         <DecimalInput
           placeholder="sek"
           min={0}
           value={seconds}
+          readOnly={readOnly}
           aria-invalid={(left && unclear.seconds) || undefined}
           aria-describedby={problem ? `${id}-problem` : undefined}
           onValue={(s, invalid) => push({ seconds: s }, { seconds: invalid === true })}
-          className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
+          className="readout h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px] outline-none focus:border-accent"
         />
       </div>
       {problem && (
-        <p id={`${id}-problem`} role="alert" className="mt-1 text-[11px] text-critical">
+        <p id={`${id}-problem`} role="alert" className="mt-1 text-[12px] text-critical">
           {problem}
         </p>
       )}
       {errors.length > 0 && (
-        <p role="alert" className="mt-1 text-[11px] text-critical">
+        <p role="alert" className="mt-1 text-[12px] text-critical">
           {errors.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
         </p>
       )}
+      {note && <p className="mt-1 text-[12px] text-ink-muted">{note}</p>}
       <FieldHints id={`${id}-hint`} hints={hints} />
     </div>
   )

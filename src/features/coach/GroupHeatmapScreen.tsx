@@ -1,3 +1,5 @@
+import { levelText } from '@/features/shared/levelText'
+import { PersonName } from './PersonName'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -10,6 +12,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
+import { GruppenBezug } from '@/features/profil/GruppenBezug'
 import { patternKnown, unratedColumns, groupHeatmap, PATTERN_MIN_ATHLETES, type HeatmapGroup } from '@/domain/groupHeatmap'
 import { OPEN_AXIS_MAX_SCORE, OPEN_AXIS_MIN_REQUIREMENT } from '@/domain/requirementGap'
 import { formatNumber } from '@/lib/format'
@@ -46,7 +49,9 @@ export function GroupHeatmapScreen() {
       {role !== 'coach' || measured < 2 ? (
         <EmptyState title={t('coachDash.heatmap.title')} body={t('coachDash.heatmap.empty')} />
       ) : (
-        groups.map((group) => <GroupBlock key={group.disciplineId ?? 'general'} group={group} />)
+        <GruppenBezug athletes={athletes}>
+          {groups.map((group) => <GroupBlock key={group.disciplineId ?? 'general'} group={group} />)}
+        </GruppenBezug>
       )}
 
       <p className="mt-4 max-w-[70ch] text-[12px] leading-relaxed text-ink-muted">
@@ -66,7 +71,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
   return (
     <div className="mb-6" data-testid="heatmap-group">
       {group.patterns.length > 0 ? (
-        <Panel ticked float className="mb-3">
+        <Panel className="mb-3">
           <PanelHeader title={t('coachDash.heatmap.pattern')} />
           <ul className="space-y-2 px-4 py-3">
             {group.patterns.map((column) => (
@@ -104,7 +109,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
                   <th key={column.axisId} scope="col" className="px-2 py-2 text-center font-medium">
                     <span className="block">{axisLabel(column.axisId, t, locale)}</span>
                     {column.requirement != null && (
-                      <span className="readout block text-[11px] tabular-nums text-ink-muted">
+                      <span className="readout block text-[12px] tabular-nums text-ink-muted">
                         {t('lever.requirement')} {formatNumber(column.requirement, locale, 1)}
                       </span>
                     )}
@@ -116,23 +121,23 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
               {group.athletes.map((athlete) => (
                 <tr key={athlete.id} className="border-b border-line last:border-b-0">
                   <th scope="row" className="px-3 py-2 text-left font-normal">
-                    {athlete.name || t('coach.unnamed')}
+                    <PersonName name={athlete.name || t('coach.unnamed')} />
                   </th>
                   {group.columns.map((column) => {
                     const c = cell(athlete.id, column.axisId)
                     return (
                       <td key={column.axisId} className="px-2 py-1.5 text-center">
                         {c?.score == null ? (
-                          <span className="text-[11px] text-ink-muted">{c?.measured ? t('coachDash.heatmap.noReference') : '—'}</span>
+                          <span className="text-[12px] text-ink-muted">{c?.measured ? t('coachDash.heatmap.noReference') : '—'}</span>
                         ) : (
                           <span
                             className={cn(
-                              'readout inline-flex min-w-9 items-center justify-center gap-1 rounded-[var(--radius-sm)] px-1.5 py-0.5 tabular-nums',
+                              'inline-flex min-w-9 items-center justify-center gap-1 rounded-[var(--radius-sm)] px-1.5 py-0.5 text-[12px]',
                               c.open ? 'bg-warning/15 text-warning' : 'bg-accent-quiet text-ink',
                             )}
                             data-open={c.open ? 'true' : 'false'}
                           >
-                            {Math.round(c.score)}
+                            {levelText(c.score, t)}
                             {c.open && <span aria-label={t('coachDash.heatmap.open')}>▲</span>}
                           </span>
                         )}

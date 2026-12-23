@@ -208,7 +208,9 @@
     "phaseSet": "Set {{n}} of {{of}}",
     "phaseRest": "Rest",
     "splitTime": "Timed zone from the split times: {{time}} s",
-    "splitHint": "Enter either the time for the timed zone or both split times of a 40 m sprint."
+    "splitHint": "Enter either the time for the timed zone or both split times of a 40 m sprint.",
+    "showMore": "Show {{count}} more",
+    "showLess": "Show fewer"
   },
   "history": {
     "title": "History",
@@ -680,7 +682,15 @@
     "lower_is_better": "Lower is better",
     "attempts": "Attempts per protocol",
     "needs": "Requires",
-    "bodyWeight": "Body weight in profile"
+    "bodyWeight": "Body weight in profile",
+    "measuredHead": "What is measured?",
+    "need": "You need",
+    "compareRow": "Comparison",
+    "ownMeasurements": "Your earlier measurements",
+    "guide": "Instructions",
+    "guideOpen": "Open",
+    "guideHint": "Instructions, comparison and procedure.",
+    "prepareStart": "Prepare to start"
   },
   "emphasis": {
     "title": "Emphasis",
@@ -809,10 +819,10 @@
     "axisUnmeasured": "not measured yet",
     "strengths": "Your strengths",
     "unrated": "Measured axes without a level: {{count}}. The available comparison values are not sufficient for one; each result states the reason.",
-    "noStrengths": "Strengths need at least three measured axes.",
-    "potential": "Biggest potential",
-    "potentialBody": "The diagnostics so far show the largest room for improvement here.",
-    "potentialUnmeasured": "No measurement with a value here yet — the biggest gap in the profile.",
+    "noStrengths": "Strengths need at least three axes with a level.",
+    "potential": "Lowest standing",
+    "potentialBody": "Lowest standing against: {{group}}. Only axes of this group are compared.",
+    "potentialUnmeasured": "A measurement with a value is still missing here.",
     "openAnalysis": "Open analysis",
     "nextTest": "Next recommended test",
     "lastResult": "Last result",
@@ -962,15 +972,6 @@
     },
     "firstToLast": "First against latest measurement"
   },
-  "score": {
-    "title": "Summary",
-    "coverage": "from {{rated}} of {{total}} axes with a sourced reference",
-    "tooFew": "A summary still needs {{count}} more axes with a sourced reference. From one or two axes it would not be a summary, just those axes under another name.",
-    "measuredWithoutReference": "You measured {{count}} further axes, but there is no sourced reference for them. They do not enter the number — counted as zero they would make you look worse than you were measured.",
-    "caveat": "The mean of the percentiles of your axes against the same comparison group. Not a fitness score, not a judgement of you, and not comparable between sports.",
-    "provisional": "provisional",
-    "otherBasis": "Axes rated against other comparison groups: {{count}} (comparison bases in total: {{groups}}). Percentiles from different groups are not combined into one number."
-  },
   "goal": {
     "title": "Your goal",
     "none": "You have not set a goal for this test.",
@@ -1052,10 +1053,6 @@
     "cardSentenceDrop": "{{test}}: {{change}} — a drop beyond your own variation.",
     "cardSentenceJudged": "No change beyond your own variation in any judged test.",
     "cardSentenceNoComparison": "No comparison is possible yet this year."
-  },
-  "orb": {
-    "alt": "Performance profile as a shape: value {{score}}, from {{rated}} of {{total}} axes with a sourced reference.",
-    "altNoScore": "Performance profile as a shape. A summary still needs more sourced axes."
   },
   "actionOrb": {
     "open": "Open quick actions",
@@ -1156,20 +1153,19 @@
     "title": "Requirement gap",
     "intro": "Your discipline's requirement against your measured profile, axis by axis.",
     "requirement": "Requirement",
-    "yours": "You",
+    "yours": "Where you are",
     "open": "open",
-    "leverValue": "Leverage {{value}}",
     "evidence_one": "from {{count}} measurement",
     "evidence_other": "from {{count}} measurements",
     "noDiscipline": "Without a chosen discipline there is no requirement to read the profile against. Choose one in your profile.",
-    "unrated": "Measured, but without a level:",
     "tooFew": "As soon as one axis of your discipline is covered, the comparison appears here.",
     "unmeasured": "Not measured yet — the biggest unknown, not a finding:",
     "pending": "KYDON has no measure for this yet:",
     "unweighted": "Metric axes without a requirement level, so not ranked:",
     "where": "What follows from this is your call — with your coach.",
-    "all": "Full ranking",
-    "method": "Leverage = the discipline's requirement level (0–1, a default of this app, not a literature value) × headroom (100 − percentile). “Open” means: requirement from {{req}} and percentile below {{score}}."
+    "all": "All axes",
+    "method": "The order is that of the profile, not a ranking: percentiles from different comparison groups cannot be ranked against each other. “Open” is a KYDON rule without a study source: demand from {{req}} and percentile below {{score}}.",
+    "unrated": "Measured, but without a level:"
   },
   "competition": {
     "title": "Your competition",
@@ -1760,11 +1756,11 @@
       "sub_previous": "compared with the measurement before"
     },
     "gap": {
-      "title": "Largest measurable gap",
-      "body": "In your current profile this axis is at percentile {{score}}, with a high requirement for the discipline. A measurable gap is not a cause of competition performance.",
+      "title": "Open against the demand",
+      "body": "In your current profile this axis is rated “{{level}}”, with a high requirement for the discipline. A measurable gap is not a cause of competition performance.",
       "none": "In your current profile no axis with a high requirement is below the reference midpoint.",
-      "unknown": "Cannot be determined yet.",
-      "open": "To the performance profile"
+      "open": "To the performance profile",
+      "unknown": "Cannot be determined yet."
     },
     "session": {
       "title": "Today's session",
@@ -1801,7 +1797,8 @@
       "focus": "Today’s focus",
       "weekTitle": "Your week",
       "weekCount": "{{done}} / {{planned}} sessions",
-      "weekCountNoPlan": "{{done}} sessions",
+      "weekCountNoPlan_one": "{{count}} session",
+      "weekCountNoPlan_other": "{{count}} sessions",
       "activeMinutes": "min active this week",
       "start": "Start session"
     },
@@ -2092,8 +2089,7 @@
   "look": {
     "info": "More info",
     "today": {
-      "missed": "missed · make it up?",
-      "percentile": "Percentile {{score}}"
+      "missed": "missed · make it up?"
     }
   },
   "own": {
@@ -2311,7 +2307,7 @@
     "matrix": {
       "noData": "no data",
       "open": "Open heatmap",
-      "sub": "Percentile per axis, darker means higher",
+      "sub": "Level per axis, darker means higher",
       "title": "Team heatmap"
     },
     "pattern": {
@@ -2328,12 +2324,12 @@
       "title": "Look at first"
     },
     "reason": {
-      "declining_one": "Trend falling: {{test}}",
-      "declining_other": "Trend falling in {{count}} tests",
       "no_assessment": "No measurement yet",
       "overdue": "Measurement overdue",
       "overdueDays": "Measurement overdue for {{days}} days",
-      "thin_data": "Data still thin"
+      "thin_data": "Data still thin",
+      "declining_one": "Trend falling: {{test}}",
+      "declining_other": "Trend falling in {{count}} tests"
     },
     "status": {
       "athletes_one": "{{count}} athlete",
@@ -2369,5 +2365,9 @@
   },
   "testDay": {
     "plural": "Test days"
+  },
+  "result": {
+    "vsPrevious": "compared with the last test",
+    "vsAverage": "compared with the average of the {{count}} before"
   }
 }

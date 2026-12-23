@@ -29,7 +29,7 @@ export function InsightsPanel({
   const { t } = useTranslation()
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
       <Panel data-testid="insights-findings">
         <PanelHeader title={t('insights.findings')} note={t('insights.findingsHint')} />
         <div className="px-4 py-4">
@@ -186,7 +186,7 @@ function RecommendationRow({
                 .join(', '),
             })}
           </p>
-          <p className="mt-1.5 text-[11px] leading-relaxed text-ink-muted">
+          <p className="mt-1.5 text-[12px] leading-relaxed text-ink-muted">
             {/* Bei «low» steht die Datenmenge schon oben (insights.evidence.weak). */}
             {recommendation.emphasisConfidence !== 'low' && `${t(`emphasis.confidence.${recommendation.emphasisConfidence}`)} · `}
             {t('emphasis.disclaimer')}

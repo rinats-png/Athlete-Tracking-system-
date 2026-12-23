@@ -11,6 +11,14 @@ type Entries = Record<string, number | null>
 
 const PREFIX = 'kydon.draft.group.'
 
+/** Schlüssel eines Entwurfs; mit Testtag, damit zwei Testtage eines Datums sich nichts teilen. */
+export const draftKeyFor = (slug: string | undefined, day: string | undefined, testDayId?: string | null): string =>
+  testDayId ? `${slug}|${day}|${testDayId}` : `${slug}|${day}`
+
+/**
+ * Lesen bindet nichts: ein Entwurf wechselt seinen Platz nie von selbst, nur durch eine
+ * ausdrückliche Wahl («hierher übernehmen»). Entwürfe ohne Testtag-Kennung heissen «ohne Testtag».
+ */
 export function readDraft(key: string): Entries {
   try {
     const raw: unknown = JSON.parse(sessionStorage.getItem(PREFIX + key) ?? '{}')
@@ -30,8 +38,9 @@ export function writeDraft(key: string, entries: Entries): void {
   }
 }
 
-export function dropDraft(key: string): void {
-  writeDraft(key, {})
+/** Den Entwurf einer Person setzen oder (null) entfernen; die übrigen bleiben. */
+export function writeDraftEntry(key: string, id: string, value: number | null): void {
+  writeDraft(key, { ...readDraft(key), [id]: value })
 }
 
 /** Messverfahren und Variante gehören zu den Werten: ohne sie stünden sie nach dem Neuladen ohne Angabe im Bestand. */
@@ -46,6 +55,34 @@ export function readMeta(key: string): DraftMeta {
     return { method: typeof raw?.method === 'string' ? raw.method : null, variant: raw?.variant && typeof raw.variant === 'object' ? raw.variant : {} }
   } catch {
     return { method: null, variant: {} }
+  }
+}
+
+/** Alle Schlüssel dieser Station, unter denen Werte liegen (jedes Datum, jeder Testtag). */
+export function draftKeys(slug: string): string[] {
+  try {
+    return Object.keys(sessionStorage)
+      .filter((k) => k.startsWith(`${PREFIX}${slug}|`) && !k.endsWith('#meta'))
+      .map((k) => k.slice(PREFIX.length))
+      .sort()
+  } catch {
+    return []
+  }
+}
+
+/** Alle Entwürfe mit Werten unter diesem Testtag, je Station und Datum. */
+export function draftsOfDay(testDayId: string): { key: string; slug: string; day: string }[] {
+  try {
+    return Object.keys(sessionStorage)
+      .filter((k) => k.startsWith(PREFIX) && k.endsWith(`|${testDayId}`))
+      .sort()
+      .map((k) => {
+        const key = k.slice(PREFIX.length)
+        const [slug, day] = key.split('|')
+        return { key, slug, day }
+      })
+  } catch {
+    return []
   }
 }
 

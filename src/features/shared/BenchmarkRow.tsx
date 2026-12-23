@@ -120,25 +120,25 @@ export function BenchmarkRow({ comparison, rated }: { comparison: ReferenceCompa
   const level = entry.orientationOnly ? null : ratingFromPercentile(comparison.percentile)
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">
-      <span className="min-w-0">
+      <span className="min-w-0 [overflow-wrap:anywhere]">
         <span className="label-tag">{t(`result.groups.${entry.cohort}`)}</span>
         <span className="block text-[13px]">{pick(entry.cohortLabel, locale)}</span>
         {center && <span className="block text-[12px] text-ink-secondary">{center}</span>}
         <DeviationNote entry={entry} />
-        <span className="block text-[11px] text-ink-muted">
+        <span className="block text-[12px] text-ink-muted">
           {t('result.quality', { quality: entry.quality })} · {entry.source.study} · {personsText(entry, t)}
           {isModelPercentile(comparison) && ` · ${t('result.modelPercentile')}`}
         </span>
         {/* Was die Quelle anders macht, steht immer beim Vergleich, nicht erst im Aufklappteil. */}
         {entry.protocolNote && (
-          <span className="block text-[11px] text-ink-secondary" data-testid="orientation-note">
+          <span className="block text-[12px] text-ink-secondary" data-testid="orientation-note">
             {t('result.protocolNote', { note: pick(entry.protocolNote, locale) })}
           </span>
         )}
-        {readByAi(entry) && <span className="block text-[11px] text-ink-muted" data-testid="read-by-ai">{t('result.readByAi')}</span>}
+        {readByAi(entry) && <span className="block text-[12px] text-ink-muted" data-testid="read-by-ai">{t('result.readByAi')}</span>}
         {rated && <RuleStatusNote result={rated.result} context={rated.context} />}
       </span>
-      <span className="flex items-center gap-3">
+      <span className="flex min-w-0 flex-wrap items-center gap-3">
         {comparison.sdFromMean != null && (
           <span className="text-[12px] text-ink-secondary">{t('result.sdFromMean', { sd: formatNumber(comparison.sdFromMean, locale, 1) })}</span>
         )}

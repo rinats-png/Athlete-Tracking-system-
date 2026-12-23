@@ -68,7 +68,7 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
           className={cn('inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-pill border px-3.5 text-[13px] font-medium', open || active.length ? 'border-accent text-accent-text' : 'border-line')}>
           <SlidersHorizontal size={16} aria-hidden />
           {t('lib.filter.toggle')}
-          {active.length > 0 && <span className="grid min-w-5 place-items-center rounded-pill bg-accent px-1.5 text-[11px] leading-5 font-semibold text-accent-ink" data-testid="exdb-filter-count">{active.length}</span>}
+          {active.length > 0 && <span className="grid min-w-5 place-items-center rounded-pill bg-accent px-1.5 text-[12px] leading-5 font-semibold text-accent-ink" data-testid="exdb-filter-count">{active.length}</span>}
           <ChevronDown size={14} aria-hidden className={cn('transition-transform motion-reduce:transition-none', open && 'rotate-180')} />
         </button>
         <div className="exdb-rail flex min-w-0 flex-1 gap-2 overflow-x-auto" role="group" aria-label={t('lib.filter.pattern')}>
@@ -106,7 +106,7 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
         </div>
       )}
       {/* Erweiterte Filter im Glas, beim Öffnen zu — die Liste steht oben. */}
-      <div id="exdb-filters" hidden={!open} data-testid="exdb-filters" className="k-glass k-shape-leaf-r mb-3 px-4 pt-3 pb-1" data-depth="raised" data-light="green">
+      <div id="exdb-filters" hidden={!open} data-testid="exdb-filters" className="panel mb-3 px-4 pt-3 pb-1" data-depth="raised" data-light="green">
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-[13px]"><span className="label-tag">{t('lib.filter.pattern')}</span>
             <select value={f.pattern ?? ''} onChange={(e) => set({ pattern: e.target.value || null })} className={field} data-testid="exdb-pattern">
@@ -153,14 +153,14 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
                     {img ? <img {...pictureProps(img, 40)} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="grid h-10 w-10 shrink-0 place-items-center rounded bg-surface-sunken"><ComplexityDot level={e.complexity} /></span>}
                     <span className="min-w-0 flex-1">
                       <span className="block text-[14px]">{e.name}</span>
-                      <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-ink-secondary">
+                      <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-ink-secondary">
                         <span>{t(`lib.cat.${e.category}`)}</span>
                         <span aria-hidden>·</span>
                         <span>{t(`lib.complexity.${e.complexity}`)}</span>
                         {ROM_KIND[e.id] && <><span aria-hidden>·</span><span>{t(`lib.rom.${ROM_KIND[e.id]}`)}</span></>}
                         <CoachPill gate={e.coachGate} />
                         <SafetyTags id={e.id} own={e.caution} pregnancy={false} />
-                        {e.caution.filter((c) => !isSafetyKind(c)).slice(0, 2).map((c) => <span key={c} className="rounded-pill bg-warning/15 px-2 py-0.5 text-warning">{t(`lib.cautionShort.${c}`)}</span>)}
+                        {e.caution.filter((c) => !isSafetyKind(c)).slice(0, 2).map((c) => <span key={c} className="max-w-full hyphens-auto rounded-pill bg-[var(--k-tone-note)] px-2 py-0.5 text-[var(--k-tone-note-ink)]">{t(`lib.cautionShort.${c}`)}</span>)}
                       </span>
                     </span>
                     <ChevronRight size={16} aria-hidden className="text-ink-muted" />

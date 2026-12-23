@@ -5,7 +5,7 @@ import { ArrowDown, ArrowRight, ArrowUp, Minus } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ConfidencePanel } from './ConfidencePanel'
 import { CoveragePanel } from './CoveragePanel'
-import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
+import { MIN_AXES_FOR_FINDINGS, unratedAxesBlocking } from '@/domain/performanceScore'
 import { InsightsPanel } from './InsightsPanel'
 import { FlagList } from './FlagList'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -14,11 +14,11 @@ import {
   compareAssessments,
   confidenceScore,
   latestComparablePair,
-  performanceBalance,
   testTrend,
   type Trend,
 } from '@/domain/analytics'
 import { coverageByDimension } from '@/domain/benchmark'
+import { judgedChange } from '@/domain/performanceAssessment'
 import { flagsFor, largestRegression } from '@/domain/flags'
 import { buildInsights } from '@/domain/insights'
 import { adviceMode } from '@/lib/adviceMode'
@@ -58,17 +58,15 @@ export function AnalysisDeepDive() {
     data.results,
     data.profile,
   ])
-  const balance = useMemo(() => performanceBalance(axes), [axes])
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const insights = useMemo(
     () => buildInsights(axes, data.results, data.assessments, data.profile, new Date(), adviceMode()),
     [axes, data.results, data.assessments, data.profile],
   )
   // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
-  const open = balance.unmeasured.filter((id) => !isPendingAxis(id))
+  const open = axes.filter((a) => a.score == null && !a.hasData && !isPendingAxis(a.axisId)).map((a) => a.axisId)
   const unmeasured = open.filter((id) => !unvaluedAxis(data.results, id))
   const unvalued = open.filter((id) => unvaluedAxis(data.results, id))
-  const balanceUnrated = unratedAxesBlocking(axes, 2)
   const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
   const regression = useMemo(() => largestRegression(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
 
@@ -84,76 +82,35 @@ export function AnalysisDeepDive() {
   const [afterId, setAfterId] = useState(() => defaultPair?.[1].id ?? '')
 
   const comparisonRows = useMemo(
-    () => (beforeId && afterId && beforeId !== afterId ? compareAssessments(data, beforeId, afterId) : []),
+    () =>
+      beforeId && afterId && beforeId !== afterId
+        ? compareAssessments(data, beforeId, afterId)
+        : [],
     [data, beforeId, afterId],
   )
 
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
         <ConfidencePanel confidence={confidence} />
         <CoveragePanel coverage={coverage} />
-
-        <Panel>
-          <PanelHeader title={t('analysis.balance')} note={t('analysis.balanceHint')} />
-          <div className="px-4 py-4">
-            {balance.balance == null ? (
-              <p className="text-[13px] text-ink-secondary" data-testid="balance-empty">{balanceUnrated > 0 ? t('overview.unrated', { count: balanceUnrated }) : t('analysis.balanceTooFew')}</p>
-            ) : (
-              <>
-                <div className="flex items-baseline gap-2">
-                  <span className="readout font-display text-[40px] leading-none font-semibold tabular-nums">
-                    {Math.round(balance.balance)}
-                  </span>
-                  <span className="text-[13px] text-ink-muted">/ 100</span>
-                </div>
-                <dl className="mt-4 space-y-2 text-[13px]">
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-ink-secondary">{t('analysis.strongest')}</dt>
-                    <dd className="text-right">
-                      {axisLabel(balance.strongest!.axisId, t, locale)}{' '}
-                      <span className="readout tabular-nums">
-                        {Math.round(balance.strongest!.score)}
-                      </span>
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-ink-secondary">{t('analysis.weakest')}</dt>
-                    <dd className="text-right">
-                      {axisLabel(balance.weakest!.axisId, t, locale)}{' '}
-                      <span className="readout tabular-nums">
-                        {Math.round(balance.weakest!.score)}
-                      </span>
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-ink-secondary">{t('analysis.spread')}</dt>
-                    <dd className="readout tabular-nums">{balance.spread} {t('analysis.points')}</dd>
-                  </div>
-                </dl>
-              </>
-            )}
-            {unmeasured.length > 0 && (
-              <p className="mt-4 border-t border-line pt-3 text-[12px] leading-relaxed text-ink-muted">
-                {t('analysis.unmeasuredNote', {
-                  axes: unmeasured.map((d) => axisLabel(d, t, locale)).join(', '),
-                })}
-              </p>
-            )}
-            {unvalued.length > 0 && (
-              <p className="mt-4 border-t border-line pt-3 text-[12px] leading-relaxed text-ink-muted">
-                {t('analysis.unvaluedNote', { axes: unvalued.map((d) => axisLabel(d, t, locale)).join(', ') })}
-              </p>
-            )}
-          </div>
-        </Panel>
       </div>
+      {unmeasured.length > 0 && (
+        <p className="mt-3 text-[13px] leading-relaxed text-ink-secondary" data-testid="axes-unmeasured">
+          {t('analysis.unmeasuredNote', { axes: unmeasured.map((d) => axisLabel(d, t, locale)).join(', ') })}
+        </p>
+      )}
+      {unvalued.length > 0 && (
+        <p className="mt-3 text-[13px] leading-relaxed text-ink-secondary" data-testid="axes-unvalued">
+          {t('analysis.unvaluedNote', { axes: unvalued.map((d) => axisLabel(d, t, locale)).join(', ') })}
+        </p>
+      )}
 
       {/* §71: Regression wird genauso prominent behandelt wie Fortschritt.
           Eine App, die nur Verbesserungen zeigt, ist ein Motivationswerkzeug
           und keine Diagnostik. */}
       {regression && (
-        <div className="mt-4 border-l-2 border-critical bg-critical/8 px-4 py-3">
+        <div className="mt-4 rounded-[var(--radius-card)] bg-critical/8 p-[18px]">
           <p className="label-tag">{t('flags.regressionTitle')}</p>
           <p className="mt-1 text-[14px]">
             {pick(getTest(regression.result.testSlug)?.name, locale) ?? regression.result.testSlug}{' '}
@@ -161,7 +118,7 @@ export function AnalysisDeepDive() {
               {formatChange(regression.result.testSlug, regression.report, locale)}
             </span>{' '}
             <span className="text-ink-secondary">
-              ({t(`athleteToday.changes.sub_${regression.report.comparedTo}`)}{' '}
+              ({t(`athleteToday.changes.sub_${regression.report.comparedTo}`)} ·{' '}
               {formatDate(regression.result.performedAt, locale)})
             </span>
           </p>
@@ -172,7 +129,7 @@ export function AnalysisDeepDive() {
       )}
 
       <div className="mt-4">
-        <InsightsPanel report={insights} unrated={unratedAxesBlocking(axes, MIN_AXES_FOR_SCORE)} locale={locale} />
+        <InsightsPanel report={insights} unrated={unratedAxesBlocking(axes, MIN_AXES_FOR_FINDINGS)} locale={locale} />
       </div>
 
       <Panel className="mt-4">
@@ -187,8 +144,8 @@ export function AnalysisDeepDive() {
                   <th scope="col" className="px-4 py-2 font-medium">{t('table.test')}</th>
                   <th scope="col" className="px-4 py-2 font-medium">{t('analysis.first')}</th>
                   <th scope="col" className="px-4 py-2 font-medium">{t('analysis.latest')}</th>
-                  <th scope="col" className="px-4 py-2 font-medium">{t('analysis.change')}</th>
-                  <th scope="col" className="px-4 py-2 font-medium">{t('analysis.trend')}</th>
+                  <th scope="col" className="px-4 py-2 font-medium">{t('analysis.changeFirstLatest')}</th>
+                  <th scope="col" className="px-4 py-2 font-medium">{t('analysis.trendAll')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -199,21 +156,21 @@ export function AnalysisDeepDive() {
                     <tr key={row.testSlug} className="border-b border-line last:border-b-0">
                       <th scope="row" className="px-4 py-2.5 text-left font-normal">
                         {pick(test?.name, locale) ?? row.testSlug}
-                        <span className="block text-[11px] text-ink-muted">
+                        <span className="block text-[12px] text-ink-muted">
                           {t('analysis.overDays', { count: row.daysBetween })}
                         </span>
                         <DirectionNote slug={row.testSlug} />
                       </th>
                       <td className="readout px-4 py-2.5 tabular-nums text-ink-secondary">
                         {formatResultValue(row.baseline, locale, data.profile.unitSystem)}
-                        <span className="block text-[11px] text-ink-muted">
+                        <span className="block text-[12px] text-ink-muted">
                           {formatDate(row.baseline.performedAt, locale)}
                         </span>
                         <OutdatedMark result={row.baseline} />
                       </td>
                       <td className="readout px-4 py-2.5 tabular-nums">
                         {formatResultValue(row.current, locale, data.profile.unitSystem)}
-                        <span className="block text-[11px] text-ink-muted">
+                        <span className="block text-[12px] text-ink-muted">
                           {formatDate(row.current.performedAt, locale)}
                         </span>
                         <OutdatedMark result={row.current} />
@@ -224,13 +181,14 @@ export function AnalysisDeepDive() {
                             wenn die Veränderung über dem Messfehler liegt;
                             ohne bekannten Messfehler «keine Aussage» (Regel 7). */}
                         <JudgedChange slug={row.testSlug} judged={row.judged} testId={`analysis-noise-${row.testSlug}`} />
-                        {row.device && <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={`analysis-device-${row.testSlug}`}>{t('analysis.deviceOnly', { device: row.device })}</span>}
+                        {row.device && <span className="mt-0.5 block text-[12px] text-ink-muted" data-testid={`analysis-device-${row.testSlug}`}>{t('analysis.deviceOnly', { device: row.device })}</span>}
                       </td>
                       <td className="px-4 py-2.5">
                         <TrendBadge trend={trend} />
                         <FlagList
                           slug={row.testSlug}
                           flags={flagsFor(row.current, data.results, data.profile, ratingContextOf(data.profile))}
+                          report={judgedChange(data.results, row.current, ratingContextOf(data.profile))}
                           className="mt-1"
                         />
                       </td>
@@ -366,7 +324,7 @@ function JudgedChange({ slug, judged, testId }: { slug: string; judged: JudgedCo
         <Icon size={13} strokeWidth={2.4} aria-hidden />
         {formatChange(slug, judged, locale)}
       </span>
-      <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={testId}>
+      <span className="mt-0.5 block text-[12px] text-ink-muted" data-testid={testId}>
         {verdict === 'unknown_error' ? t('analysis.noVerdict') : t(verdict === 'within_noise' ? 'analysis.withinNoise' : 'analysis.beyondNoise', { limit: formatLimit(slug, judged, locale) })}
       </span>
     </>

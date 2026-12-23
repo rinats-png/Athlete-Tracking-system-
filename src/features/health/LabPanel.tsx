@@ -107,10 +107,10 @@ export function LabPanel() {
             {series.map((p, i) => (
               <circle key={p.id} cx={x(i)} cy={y(p.value)} r="3.5" className="fill-accent" />
             ))}
-            <text x="4" y="82" className="fill-ink-muted text-[9px]">
+            <text x="4" y="82" className="fill-ink-muted text-[12px]">
               {formatDate(series[0].day, locale)}
             </text>
-            <text x="300" y="82" className="fill-ink-muted text-[9px]">
+            <text x="300" y="82" className="fill-ink-muted text-[12px]">
               {formatDate(series[series.length - 1].day, locale)}
             </text>
           </svg>
@@ -161,150 +161,150 @@ export function LabPanel() {
 function LabForm({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation()
   const { updateHealth } = useAppData()
-  const today = localDay()
-  const [day, setDay] = useState(today)
-  const [key, setKey] = useState(LAB_MARKERS[0].key)
-  const [custom, setCustom] = useState('')
-  const [value, setValue] = useState('')
-  const [unit, setUnit] = useState(LAB_MARKERS[0].unit)
-  const [refLow, setRefLow] = useState('')
-  const [refHigh, setRefHigh] = useState('')
-  const [lab, setLab] = useState('')
-  const [time, setTime] = useState('')
-  const [fasting, setFasting] = useState<boolean | null>(null)
-  const [trained, setTrained] = useState<boolean | null>(null)
-  const [infection, setInfection] = useState<boolean | null>(null)
-  const [phase, setPhase] = useState<(typeof CYCLE_PHASES)[number] | null>(null)
-  const [note, setNote] = useState('')
+    const today = localDay()
+    const [day, setDay] = useState(today)
+    const [key, setKey] = useState(LAB_MARKERS[0].key)
+    const [custom, setCustom] = useState('')
+    const [value, setValue] = useState('')
+    const [unit, setUnit] = useState(LAB_MARKERS[0].unit)
+    const [refLow, setRefLow] = useState('')
+    const [refHigh, setRefHigh] = useState('')
+    const [lab, setLab] = useState('')
+    const [time, setTime] = useState('')
+    const [fasting, setFasting] = useState<boolean | null>(null)
+    const [trained, setTrained] = useState<boolean | null>(null)
+    const [infection, setInfection] = useState<boolean | null>(null)
+    const [phase, setPhase] = useState<(typeof CYCLE_PHASES)[number] | null>(null)
+    const [note, setNote] = useState('')
 
-  const num = (s: string) => (s.trim() === '' ? null : Number(s.replace(',', '.')))
-  const parsed = num(value)
+    const num = (s: string) => (s.trim() === '' ? null : Number(s.replace(',', '.')))
+    const parsed = num(value)
 
-  const save = () => {
-    if (parsed == null || !Number.isFinite(parsed)) return
-    const at = new Date().toISOString()
-    const entry: StoredLabEntry = {
-      id: newId(),
-      day,
-      marker: key === 'custom' ? custom.trim().slice(0, 60) : key,
-      value: parsed,
-      unit: unit.trim().slice(0, 20),
-      refLow: num(refLow),
-      refHigh: num(refHigh),
-      lab: lab.trim().slice(0, 80),
-      time: time.slice(0, 5),
-      fasting,
-      trainingDayBefore: trained,
-      cyclePhase: phase,
-      infection,
-      note: note.trim().slice(0, 400),
-      createdAt: at,
-      updatedAt: at,
+    const save = () => {
+      if (parsed == null || !Number.isFinite(parsed)) return
+      const at = new Date().toISOString()
+      const entry: StoredLabEntry = {
+        id: newId(),
+        day,
+        marker: key === 'custom' ? custom.trim().slice(0, 60) : key,
+        value: parsed,
+        unit: unit.trim().slice(0, 20),
+        refLow: num(refLow),
+        refHigh: num(refHigh),
+        lab: lab.trim().slice(0, 80),
+        time: time.slice(0, 5),
+        fasting,
+        trainingDayBefore: trained,
+        cyclePhase: phase,
+        infection,
+        note: note.trim().slice(0, 400),
+        createdAt: at,
+        updatedAt: at,
+      }
+      if (!entry.marker) return
+      updateHealth((h) => ({ ...h, labs: [...h.labs, entry] }))
+      onDone()
     }
-    if (!entry.marker) return
-    updateHealth((h) => ({ ...h, labs: [...h.labs, entry] }))
-    onDone()
-  }
 
-  return (
-    <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="lab-form">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.lab.day')}</span>
-          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.lab.marker')}</span>
-          <select
-            value={key}
-            onChange={(e) => {
-              setKey(e.target.value)
-              const m = labMarkerByKey(e.target.value)
-              if (m) setUnit(m.unit)
-            }}
-            className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[14px]"
-          >
-            {LAB_GROUPS.map((group) => (
-              <optgroup key={group} label={t(`health.labGroups.${group}`)}>
-                {LAB_MARKERS.filter((m) => m.group === group).map((m) => (
-                  <option key={m.key} value={m.key}>
-                    {t(`health.markers.${m.key}`)}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-            <option value="custom">{t('health.lab.customMarker')}</option>
-          </select>
-        </label>
-        {key === 'custom' && (
+    return (
+      <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="lab-form">
+        <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-[13px]">
-            <span className="label-tag">{t('health.lab.customName')}</span>
-            <input value={custom} onChange={(e) => setCustom(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+            <span className="label-tag">{t('health.lab.day')}</span>
+            <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
-        )}
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.lab.value')}</span>
-          <input inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.lab.unit')}</span>
-          <input value={unit} onChange={(e) => setUnit(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.lab.refLow')}</span>
-          <input inputMode="decimal" value={refLow} onChange={(e) => setRefLow(e.target.value)} className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.lab.refHigh')}</span>
-          <input inputMode="decimal" value={refHigh} onChange={(e) => setRefHigh(e.target.value)} className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.lab.lab')}</span>
-          <input value={lab} onChange={(e) => setLab(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.lab.time')}</span>
-          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-      </div>
-
-      <p className="label-tag mt-3">{t('health.lab.preanalytics')}</p>
-      <p className="mt-1 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">{t('health.lab.preanalyticsWhy')}</p>
-      <div className="mt-2 space-y-2">
-        <Tri label={t('health.lab.fastingQ')} value={fasting} onChange={setFasting} />
-        <Tri label={t('health.lab.trainedQ')} value={trained} onChange={setTrained} />
-        <Tri label={t('health.lab.infectionQ')} value={infection} onChange={setInfection} />
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t('health.lab.phaseQ')}>
-          <span className="label-tag">{t('health.lab.phaseQ')}</span>
-          {CYCLE_PHASES.map((p) => (
-            <button
-              key={p}
-              type="button"
-              aria-pressed={phase === p}
-              onClick={() => setPhase(phase === p ? null : p)}
-              className={cn('min-h-11 rounded-pill border px-3 text-[12px]', phase === p ? 'border-accent bg-accent-quiet text-ink' : 'border-line text-ink-muted')}
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('health.lab.marker')}</span>
+            <select
+              value={key}
+              onChange={(e) => {
+                setKey(e.target.value)
+                const m = labMarkerByKey(e.target.value)
+                if (m) setUnit(m.unit)
+              }}
+              className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[14px]"
             >
-              {t(`health.cyclePhases.${p}`)}
-            </button>
-          ))}
+              {LAB_GROUPS.map((group) => (
+                <optgroup key={group} label={t(`health.labGroups.${group}`)}>
+                  {LAB_MARKERS.filter((m) => m.group === group).map((m) => (
+                    <option key={m.key} value={m.key}>
+                      {t(`health.markers.${m.key}`)}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+              <option value="custom">{t('health.lab.customMarker')}</option>
+            </select>
+          </label>
+          {key === 'custom' && (
+            <label className="block text-[13px]">
+              <span className="label-tag">{t('health.lab.customName')}</span>
+              <input value={custom} onChange={(e) => setCustom(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+            </label>
+          )}
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('health.lab.value')}</span>
+            <input inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+          </label>
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('health.lab.unit')}</span>
+            <input value={unit} onChange={(e) => setUnit(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+          </label>
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('health.lab.refLow')}</span>
+            <input inputMode="decimal" value={refLow} onChange={(e) => setRefLow(e.target.value)} className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+          </label>
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('health.lab.refHigh')}</span>
+            <input inputMode="decimal" value={refHigh} onChange={(e) => setRefHigh(e.target.value)} className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+          </label>
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('health.lab.lab')}</span>
+            <input value={lab} onChange={(e) => setLab(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+          </label>
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('health.lab.time')}</span>
+            <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+          </label>
+        </div>
+
+        <p className="label-tag mt-3">{t('health.lab.preanalytics')}</p>
+        <p className="mt-1 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('health.lab.preanalyticsWhy')}</p>
+        <div className="mt-2 space-y-2">
+          <Tri label={t('health.lab.fastingQ')} value={fasting} onChange={setFasting} />
+          <Tri label={t('health.lab.trainedQ')} value={trained} onChange={setTrained} />
+          <Tri label={t('health.lab.infectionQ')} value={infection} onChange={setInfection} />
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t('health.lab.phaseQ')}>
+            <span className="label-tag">{t('health.lab.phaseQ')}</span>
+            {CYCLE_PHASES.map((p) => (
+              <button
+                key={p}
+                type="button"
+                aria-pressed={phase === p}
+                onClick={() => setPhase(phase === p ? null : p)}
+                className={cn('min-h-11 rounded-pill border px-3 text-[12px]', phase === p ? 'border-accent bg-accent-quiet text-ink' : 'border-line text-ink-muted')}
+              >
+                {t(`health.cyclePhases.${p}`)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <label className="mt-3 block text-[13px]">
+          <span className="label-tag">{t('health.note')}</span>
+          <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+        </label>
+
+        <div className="mt-3 flex gap-2">
+          <Button type="button" variant="primary" size="sm" disabled={parsed == null} onClick={save}>
+            {t('actions.save')}
+          </Button>
+          <Button type="button" variant="ghost" size="sm" onClick={onDone}>
+            {t('actions.cancel')}
+          </Button>
         </div>
       </div>
-
-      <label className="mt-3 block text-[13px]">
-        <span className="label-tag">{t('health.note')}</span>
-        <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-      </label>
-
-      <div className="mt-3 flex gap-2">
-        <Button type="button" variant="primary" size="sm" disabled={parsed == null} onClick={save}>
-          {t('actions.save')}
-        </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={onDone}>
-          {t('actions.cancel')}
-        </Button>
-      </div>
-    </div>
-  )
+    )
 }
 
 function Tri({ label, value: v, onChange }: { label: string; value: boolean | null; onChange: (n: boolean | null) => void }) {

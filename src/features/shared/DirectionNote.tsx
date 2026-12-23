@@ -12,7 +12,7 @@ export function DirectionNote({ slug, short = false }: { slug: string; /** Nur d
   const direction = directionOf(slug)
   if (!direction) return null
   return (
-    <span className="block text-[11px] leading-snug text-ink-muted" data-testid={`direction-${slug}`}>
+    <span className="block text-[12px] leading-snug text-ink-muted" data-testid={`direction-${slug}`}>
       {t(`testDetail.${direction}`)}
       {!short && hasRatioScale(slug) && ` · ${t(`change.plus.${direction}`)}`}
     </span>

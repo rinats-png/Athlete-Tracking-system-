@@ -61,6 +61,8 @@ export interface RadarAxis {
   basis?: AxisBasis | null
   /** Eingeordnete Tests, die gegen eine andere Gruppe stehen und deshalb nicht im Wert sind. */
   otherBasisTests?: number
+  /** Datum der jüngsten Messung hinter `score`. */
+  scoredAt?: string | null
 }
 
 export interface RadarDelta {

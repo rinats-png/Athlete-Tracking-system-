@@ -101,7 +101,7 @@ export function GroupReportScreen() {
               note={t('compare.group.medianHint')}
             />
             <ScrollRegion label={label}>
-              <table className="report-table w-full min-w-[520px] border-collapse text-[13px]">
+              <table className="report-table w-full min-w-[520px] border-collapse text-[13px] [&_tr>*:first-child]:pl-2.5!">
                 <thead>
                   <tr className="border-b border-line text-left">
                     <th className="label-tag px-3 py-2 font-semibold">{t('compare.axes')}</th>
@@ -124,7 +124,7 @@ export function GroupReportScreen() {
                           }
                           aria-hidden
                         />
-                        <span className="readout text-[12px]">
+                        <span className="readout text-[12px] whitespace-nowrap">
                           {t('compare.coverage', { covered: axis.median == null ? axis.measured : axis.covered, selected: axis.selected })}
                         </span>
                       </td>

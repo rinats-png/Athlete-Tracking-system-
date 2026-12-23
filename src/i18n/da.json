@@ -208,7 +208,9 @@
     "phaseSet": "Serie {{n}} af {{of}}",
     "phaseRest": "Pause",
     "splitTime": "Målestrækning ud fra mellemtiderne: {{time}} s",
-    "splitHint": "Indtast enten tiden for målestrækningen eller begge mellemtider fra en 40 m sprint."
+    "splitHint": "Indtast enten tiden for målestrækningen eller begge mellemtider fra en 40 m sprint.",
+    "showMore": "Vis {{count}} flere",
+    "showLess": "Vis færre"
   },
   "history": {
     "title": "Historik",
@@ -680,7 +682,15 @@
     "lower_is_better": "Lavere er bedre",
     "attempts": "Forsøg ifølge protokol",
     "needs": "Kræver",
-    "bodyWeight": "Kropsvægt i profilen"
+    "bodyWeight": "Kropsvægt i profilen",
+    "measuredHead": "Hvad måles der?",
+    "need": "Du skal bruge",
+    "compareRow": "Sammenligning",
+    "ownMeasurements": "Dine tidligere målinger",
+    "guide": "Vejledning",
+    "guideOpen": "Åbn",
+    "guideHint": "Vejledning, sammenligning og udførelse.",
+    "prepareStart": "Forbered start"
   },
   "emphasis": {
     "title": "Fokus",
@@ -809,10 +819,10 @@
     "axisUnmeasured": "ikke målt endnu",
     "strengths": "Dine styrker",
     "unrated": "Målte akser uden niveau: {{count}}. De tilgængelige sammenligningsværdier er ikke tilstrækkelige; hvert resultat angiver årsagen.",
-    "noStrengths": "Styrker kræver mindst tre målte akser.",
-    "potential": "Største potentiale",
-    "potentialBody": "Diagnostikken indtil nu viser det største forbedringsrum her.",
-    "potentialUnmeasured": "Her mangler der endnu enhver måling med en værdi — det største hul i profilen.",
+    "noStrengths": "Styrker kræver mindst tre akser med et niveau.",
+    "potential": "Laveste niveau",
+    "potentialBody": "Laveste niveau i forhold til: {{group}}. Kun akser i den gruppe sammenlignes.",
+    "potentialUnmeasured": "Her mangler stadig en måling med en værdi.",
     "openAnalysis": "Åbn analyse",
     "nextTest": "Næste anbefalede test",
     "lastResult": "Seneste resultat",
@@ -962,15 +972,6 @@
     },
     "firstToLast": "Første mod seneste måling"
   },
-  "score": {
-    "title": "Sammenfatning",
-    "coverage": "fra {{rated}} af {{total}} akser med kildebelagt reference",
-    "tooFew": "En sammenfatning kræver stadig {{count}} akser mere med kildebelagt reference. Fra én eller to akser ville det ikke være en sammenfatning, blot de akser under et andet navn.",
-    "measuredWithoutReference": "Du har målt {{count}} yderligere akser, men der findes ingen kildebelagt reference for dem. De indgår ikke i tallet — talt som nul ville de få dig til at se svagere ud, end du blev målt.",
-    "caveat": "Gennemsnittet af percentilerne for dine akser mod den samme sammenligningsgruppe. Ikke et fitnesstal, ikke en vurdering af dig som person og ikke sammenligneligt mellem sportsgrene.",
-    "provisional": "foreløbig",
-    "otherBasis": "Akser vurderet mod andre sammenligningsgrupper: {{count}} (sammenligningsgrundlag i alt: {{groups}}). Percentiler fra forskellige grupper lægges ikke sammen til ét tal."
-  },
   "goal": {
     "title": "Dit mål",
     "none": "Du har ikke sat et mål for denne test.",
@@ -1052,10 +1053,6 @@
     "cardSentenceDrop": "{{test}}: {{change}} — tilbagegang ud over din egen variation.",
     "cardSentenceJudged": "Ingen ændring ud over din egen variation i de vurderede tests.",
     "cardSentenceNoComparison": "I år er der endnu ingen sammenligning mulig."
-  },
-  "orb": {
-    "alt": "Præstationsprofil som form: værdi {{score}}, fra {{rated}} af {{total}} akser med kildebelagt reference.",
-    "altNoScore": "Præstationsprofil som form. En sammenfatning kræver stadig flere kildebelagte akser."
   },
   "actionOrb": {
     "open": "Åbn hurtige handlinger",
@@ -1156,20 +1153,19 @@
     "title": "Afstand til kravet",
     "intro": "Din disciplins krav mod din målte profil, akse for akse.",
     "requirement": "Krav",
-    "yours": "Dig",
+    "yours": "Dit niveau",
     "open": "åben",
-    "leverValue": "Løftestang {{value}}",
     "evidence_one": "fra {{count}} måling",
     "evidence_other": "fra {{count}} målinger",
     "noDiscipline": "Uden en valgt disciplin er der intet krav at læse profilen mod. Vælg en i din profil.",
-    "unrated": "Målt, men uden niveau:",
     "tooFew": "Så snart én akse i din disciplin er dækket, vises sammenligningen her.",
     "unmeasured": "Ikke målt endnu — det største ubekendte, ikke et fund:",
     "pending": "KYDON har endnu ingen måleværdi for dette:",
     "unweighted": "Metriske akser uden kravniveau, derfor ikke rangeret:",
     "where": "Hvad der følger af det, er din beslutning — sammen med din træner.",
-    "all": "Fuld rangering",
-    "method": "Løftestang = disciplinens kravniveau (0–1, en standard i denne app, ikke en litteraturværdi) × råderum (100 − percentil). “Åben” betyder: krav fra {{req}} og percentil under {{score}}."
+    "all": "Alle akser",
+    "method": "Rækkefølgen er profilens, ikke en rangordning: percentiler fra forskellige sammenligningsgrupper kan ikke rangordnes mod hinanden. «Åben» er en regel fra KYDON uden studiekilde: krav fra {{req}} og percentil under {{score}}.",
+    "unrated": "Målt, men uden niveau:"
   },
   "competition": {
     "title": "Din konkurrence",
@@ -1760,11 +1756,11 @@
       "sub_previous": "sammenlignet med målingen før"
     },
     "gap": {
-      "title": "Største målbare hul",
-      "body": "I den nuværende profil ligger denne akse på percentil {{score}}, ved højt krav i disciplinen. Et målbart hul er ingen årsag til konkurrenceresultatet.",
+      "title": "Åben mod kravet",
+      "body": "I den nuværende profil er denne akse vurderet som »{{level}}«, ved højt krav i disciplinen. Et målbart hul er ingen årsag til konkurrenceresultatet.",
       "none": "I den nuværende profil ligger ingen akse med højt krav under referencens midte.",
-      "unknown": "Kan ikke fastslås endnu.",
-      "open": "Til præstationsprofilen"
+      "open": "Til præstationsprofilen",
+      "unknown": "Kan ikke fastslås endnu."
     },
     "session": {
       "title": "Dagens pas",
@@ -1801,7 +1797,8 @@
       "focus": "I fokus i dag",
       "weekTitle": "Din uge",
       "weekCount": "{{done}} / {{planned}} træninger",
-      "weekCountNoPlan": "{{done}} træninger",
+      "weekCountNoPlan_one": "{{count}} træning",
+      "weekCountNoPlan_other": "{{count}} træninger",
       "activeMinutes": "min aktiv denne uge",
       "start": "Start træning"
     },
@@ -2092,8 +2089,7 @@
   "look": {
     "info": "Mere info",
     "today": {
-      "missed": "misset · indhente?",
-      "percentile": "Percentil {{score}}"
+      "missed": "misset · indhente?"
     }
   },
   "own": {
@@ -2311,7 +2307,7 @@
     "matrix": {
       "noData": "ingen data",
       "open": "Åbn varmekortet",
-      "sub": "Percentil pr. akse, mørkere betyder højere",
+      "sub": "Niveau pr. akse, mørkere betyder højere",
       "title": "Holdets varmekort"
     },
     "pattern": {
@@ -2328,12 +2324,12 @@
       "title": "Se først"
     },
     "reason": {
-      "declining_one": "Forløb falder: {{test}}",
-      "declining_other": "Forløb falder i {{count}} tests",
       "no_assessment": "Ingen måling endnu",
       "overdue": "Måling overskredet",
       "overdueDays": "Måling overskredet med {{days}} dage",
-      "thin_data": "Datagrundlaget er stadig tyndt"
+      "thin_data": "Datagrundlaget er stadig tyndt",
+      "declining_one": "Forløb falder: {{test}}",
+      "declining_other": "Forløb falder i {{count}} tests"
     },
     "status": {
       "athletes_one": "{{count}} atlet",
@@ -2369,5 +2365,9 @@
   },
   "testDay": {
     "plural": "Testdage"
+  },
+  "result": {
+    "vsPrevious": "i forhold til forrige måling",
+    "vsAverage": "i forhold til gennemsnittet af de {{count}} før"
   }
 }

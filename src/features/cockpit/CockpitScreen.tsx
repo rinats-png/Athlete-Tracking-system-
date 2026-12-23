@@ -103,7 +103,7 @@ export function CockpitScreen() {
       </Panel>
 
       {/* --- Zum Hinschauen ---------------------------------------------- */}
-      <Panel ticked className="mb-4" data-testid="cockpit-signals">
+      <Panel className="mb-4" data-testid="cockpit-signals">
         <PanelHeader title={t('cockpit.signals.title')} note={t('cockpit.signals.why')} />
         {signals.length === 0 && overdue.length === 0 ? (
           <p className="px-4 py-4 text-[13px] text-ink-secondary">{t('cockpit.signals.none')}</p>
@@ -137,12 +137,12 @@ export function CockpitScreen() {
             ))}
           </ul>
         )}
-        <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('cockpit.signals.noAdvice')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">{t('cockpit.signals.noAdvice')}</p>
       </Panel>
 
       {/* --- Formular ------------------------------------------------------ */}
       {editing && (
-        <Panel ticked float className="mb-4 px-4 py-4">
+        <Panel className="mb-4 px-4 py-4">
           <DecisionForm
             initial={editing}
             workouts={workouts}
@@ -159,6 +159,7 @@ export function CockpitScreen() {
       {/* --- Entscheidungen ---------------------------------------------- */}
       <Panel className="mb-4">
         <PanelHeader
+          className="flex-wrap [&>div:first-child]:min-w-[min(13rem,100%)]"
           title={t('cockpit.log.title')}
           note={t('cockpit.log.why')}
           action={
@@ -180,7 +181,7 @@ export function CockpitScreen() {
               return (
                 <li key={d.id} className="px-4 py-3" data-testid="decision">
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
                       <p className="flex flex-wrap gap-2 text-[12px] text-ink-muted">
                         <span>{formatDate(`${d.decidedOn}T12:00:00Z`, locale)}</span>
                         <span>· {t(`cockpit.areas.${d.area}`)}</span>
@@ -219,7 +220,7 @@ export function CockpitScreen() {
                     )}
                   </div>
                   {reviewing?.id === d.id && (
-                    <div className="mt-3 border border-line bg-surface-sunken p-3">
+                    <div className="mt-3 rounded-[18px] bg-surface-sunken p-3">
                       <label className="block text-[13px]">
                         <span className="label-tag">{t('cockpit.decision.actual')}</span>
                         <textarea
@@ -228,7 +229,7 @@ export function CockpitScreen() {
                           maxLength={600}
                           value={reviewing.actual}
                           onChange={(e) => setReviewing({ id: d.id, actual: e.target.value })}
-                          className="mt-1.5 w-full border border-line bg-surface px-3 py-2 text-[15px]"
+                          className="mt-1.5 w-full rounded-[14px] border border-line bg-surface px-3 py-2 text-[16px]"
                         />
                       </label>
                       <div className="mt-2 flex gap-2">

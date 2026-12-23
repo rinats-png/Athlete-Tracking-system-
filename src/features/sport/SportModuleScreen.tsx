@@ -6,17 +6,23 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { metricLabelKey } from '@/domain/metricLabel'
 import { CRITICAL_SPEED_SOURCE, criticalSpeed, criticalSpeedIssue, moduleReadout, type MetricReadout } from '@/domain/sportModule'
+import { getTest } from '@/data/testCatalog'
 import type { SportCategoryId } from '@/data/sportProfiles'
 import { eurReadout, speedReserveReadout } from '@/domain/combinedMetrics'
 import { csIntensityDomains } from '@/domain/fieldPhysiology'
 import { formulaFor } from '@/domain/formulaRegistry'
+
+/** Name des Tests in der Sprache der Oberfläche; ohne Katalogeintrag das Kürzel. */
+const testName = (slug: string, locale: Parameters<typeof pick>[1]) => {
+  const test = getTest(slug)
+  return test ? pick(test.name, locale) : slug
+}
 
 /**
  * Das Sportmodul: die Kennzahlen der eigenen Sportart an einer Stelle.
@@ -37,10 +43,6 @@ import { formulaFor } from '@/domain/formulaRegistry'
 export function SportModuleScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const testName = (slug: string) => {
-    const test = getTest(slug)
-    return test ? pick(test.name, locale) : slug
-  }
   const { data } = useAppData()
 
   const category = (data.profile.sportCategoryId ?? null) as SportCategoryId | null
@@ -75,7 +77,7 @@ export function SportModuleScreen() {
     <>
       <ScreenHeader eyebrow={t('sportModule.eyebrow')} title={t('sportModule.title')} intro={t('sportModule.intro')} />
 
-      <p role="note" className="mb-4 border-l-2 border-line-strong px-3 py-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="sport-module-scope">
+      <p role="note" className="mb-4 rounded-[20px] bg-[var(--k-tone-ok)] px-[18px] py-4 text-[14px] leading-snug text-ink" data-testid="sport-module-scope">
         {t('sportModule.scope')}
       </p>
 
@@ -109,8 +111,8 @@ export function SportModuleScreen() {
             <p className="mt-2 text-[12px] text-ink-muted">
               {cs.from.length === 2
                 ? t('sportModule.fromTwoRuns', {
-                    first: testName(cs.from[0].testSlug),
-                    second: testName(cs.from[1].testSlug),
+                    first: testName(cs.from[0].testSlug, locale),
+                    second: testName(cs.from[1].testSlug, locale),
                   })
                 : t('sportModule.fromRuns', { n: cs.from.length })}
               {cs.outside > 0 && <> {t('sportModule.runsOutside', { n: cs.outside })}</>}
@@ -124,7 +126,7 @@ export function SportModuleScreen() {
                 })}
               </p>
             )}
-            <p className="mt-2 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">
+            <p className="mt-2 max-w-[62ch] text-[13px] leading-snug text-ink-muted">
               {t('formulaText.critical_speed_m_s.formula')} — {CRITICAL_SPEED_SOURCE}. {t('formulaText.critical_speed_m_s.note')}
               {domains && <> · {formulaFor('cs_intensity_domains')?.reference}</>}
             </p>
@@ -195,7 +197,7 @@ export function SportModuleScreen() {
               </li>
             )}
           </ul>
-          <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-muted">{t('sportModule.combinedNote')}</p>
+          <p className="border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-muted">{t('sportModule.combinedNote')}</p>
         </Panel>
       )}
 
@@ -219,7 +221,7 @@ export function SportModuleScreen() {
     if (metric.latest == null) {
       return (
         <div className="flex flex-wrap items-baseline gap-x-3">
-          <span className="min-w-[12rem]">{name}</span>
+          <span className="min-w-0 basis-48">{name}</span>
           {/* Nicht gemessen ist nicht schwach — und keine Null. */}
           <span className="text-[13px] text-ink-muted" data-testid={`unmeasured-${metric.key}`}>
             {t(metric.outdated ? 'result.outdatedMetric' : 'sportModule.notMeasured')}
@@ -233,10 +235,10 @@ export function SportModuleScreen() {
 
     return (
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="min-w-[12rem]">{name}</span>
+        <span className="min-w-0 basis-48">{name}</span>
         <span className="readout text-[20px] tabular-nums">
           {formatNumber(metric.latest, locale, metric.digits)}
-          {/_(percent|pct)$/.test(metric.key) && ' %'}
+          {/_(percent|pct)$/.test(metric.key) && '\u00a0%'}
         </span>
         {metric.change != null && metric.previousAt && (
           // Die Differenz mit Vorzeichen. Keine Farbe, kein Pfeil, kein
@@ -249,7 +251,7 @@ export function SportModuleScreen() {
         {metric.latestAt && (
           <span className="text-[12px] text-ink-muted">
             {formatDate(metric.latestAt, locale)}
-            {metric.fromTest ? ` · ${testName(metric.fromTest)}` : ''}
+            {metric.fromTest ? ` · ${testName(metric.fromTest, locale)}` : ''}
           </span>
         )}
       </div>

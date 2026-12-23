@@ -1,5 +1,6 @@
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { unvaluedAxis } from '@/domain/uncounted'
+import { levelText } from '@/features/shared/levelText'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { GateNotice } from '@/features/billing/Gate'
@@ -15,19 +16,18 @@ import {
   type RequirementRow,
 } from '@/domain/requirementGap'
 import { useLocale } from '@/features/shared/useLocale'
-import { formatNumber } from '@/lib/format'
-import { cn } from '@/lib/utils'
+import { formatDate, formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 
 /**
  * Die Anforderungslücke als Fläche.
  *
- * Zwei Zeilen je Achse: die Anforderung der Disziplin als Marke auf einer
- * Skala, das eigene Perzentil als Balken darunter. Der Abstand zwischen
- * beiden IST die Aussage — kein Wort erklärt sie besser als die Lücke selbst.
+ * Je Achse stehen die beiden Ausgangsgrössen NEBENEINANDER: was die Disziplin
+ * verlangt (Festlegung von KYDON) und der eigene Stand mit Vergleichsgruppe und
+ * Datum. Keine Rangziffer, keine verrechnete Zahl und keine gemeinsame Skala;
+ * die Achsen stehen in der festen Reihenfolge des Profils.
  *
- * `compact` zeigt die drei grössten Hebel (Übersicht); ohne zeigt die Fläche
- * die ganze Rangfolge samt dem, was nicht einzureihen ist (Analyse).
+ * `compact` (Übersicht) lässt Einleitung und Rechenweg weg.
  */
 export function LeverPanel({
   gap,
@@ -44,10 +44,10 @@ export function LeverPanel({
   const locale = useLocale()
   const { data } = useAppData()
   const billing = useBilling()
-  const rows = compact ? gap.ranked.slice(0, 3) : gap.ranked
+  const rows = gap.ranked
   // Gemessen, aber ohne Einstufung, ist nicht «noch nicht gemessen».
   const stored = (r: (typeof gap.unmeasured)[number]) => r.measurements > 0 || unvaluedAxis(data.results, r.axisId)
-  const unrated = gap.unmeasured.filter(stored)
+  const unrated = gap.unmeasured.filter((r) => !isPendingAxis(r.axisId) && stored(r))
   const open = gap.unmeasured.filter((r) => !stored(r))
   if (!billing.can('requirementGap')) return <GateNotice feature="requirementGap" />
 
@@ -59,36 +59,36 @@ export function LeverPanel({
       ) : rows.length === 0 ? (
         <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{unrated.length > 0 ? t('overview.unrated', { count: unrated.length }) : t('lever.tooFew')}</p>
       ) : (
-        <ol className="divide-y divide-line">
-          {rows.map((row, i) => (
-            <LeverRow key={row.axisId} row={row} rank={i + 1} />
+        <ul className="divide-y divide-line">
+          {rows.map((row) => (
+            <LeverRow key={row.axisId} row={row} />
           ))}
-        </ol>
+        </ul>
       )}
 
-      {!compact &&
-        ([
+      {/* Nicht eingereiht, mit Grund: gemessen ohne Vergleich, nie gemessen, ohne Messwert in KYDON. */}
+      {([
           ['lever.unrated', unrated],
           ['lever.unmeasured', open.filter((r) => !isPendingAxis(r.axisId))],
           ['lever.pending', open.filter((r) => isPendingAxis(r.axisId))],
         ] as const).map(([key, list]) =>
           list.length === 0 ? null : (
-            <p key={key} data-testid={key.replace('.', '-')} className="border-t border-line px-4 py-2.5 text-[12px] leading-relaxed text-ink-muted">
+            <p key={key} data-testid={key.replace('.', '-')} className="border-t border-line px-4 py-2.5 text-[13px] leading-snug text-ink-muted">
               {t(key)} {list.map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
             </p>
           ),
         )}
       {!compact && gap.unweighted.length > 0 && (
-        <p className="border-t border-line px-4 py-2.5 text-[12px] leading-relaxed text-ink-muted">
+        <p className="border-t border-line px-4 py-2.5 text-[13px] leading-snug text-ink-muted">
           {t('lever.unweighted')}{' '}
           {gap.unweighted
-            .map((r) => `${axisLabel(r.axisId, t, locale)} ${formatNumber(r.score, locale, 0)}`)
+            .map((r) => `${axisLabel(r.axisId, t, locale)} (${levelText(r.score, t)})`)
             .join(', ')}
         </p>
       )}
 
       <div className="border-t border-line px-4 py-3">
-        <p className="text-[12px] leading-relaxed text-ink-secondary">{t('lever.where')}</p>
+        <p className="text-[13px] leading-snug text-ink-secondary">{t('lever.where')}</p>
         {compact ? (
           <Button asChild variant="ghost" size="sm" className="mt-2 -ml-2">
             <Link to="/analyse">
@@ -97,7 +97,7 @@ export function LeverPanel({
             </Link>
           </Button>
         ) : (
-          <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">
+          <p className="mt-2 text-[13px] leading-snug text-ink-muted">
             {t('lever.method', { req: formatNumber(OPEN_AXIS_MIN_REQUIREMENT, locale, 1), score: OPEN_AXIS_MAX_SCORE })}
           </p>
         )}
@@ -106,53 +106,40 @@ export function LeverPanel({
   )
 }
 
-function LeverRow({ row, rank }: { row: RequirementRow; rank: number }) {
+function LeverRow({ row }: { row: RequirementRow }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const requirementPercent = Math.round((row.requirement ?? 0) * 100)
-  const score = Math.round(row.score ?? 0)
   const meaning = pick(axisById(row.axisId)?.meaning, locale)
 
   return (
-    <li className="px-4 py-3">
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="flex min-w-0 items-baseline gap-2">
-          <span className="readout text-[12px] text-ink-muted">[{String(rank).padStart(2, '0')}]</span>
-          <span className="truncate text-[14px] font-medium">{axisLabel(row.axisId, t, locale)}</span>
-          {row.open && (
-            <span className="label-tag shrink-0 text-warning" data-testid="lever-open">
-              {t('lever.open')}
-            </span>
-          )}
-        </span>
-        <span className="readout shrink-0 text-[13px] tabular-nums text-ink-secondary">
-          {t('lever.leverValue', { value: formatNumber(row.leverage, locale, 0) })}
-        </span>
-      </div>
-
-      {/* Die Skala: Anforderung als Marke, eigenes Perzentil als Balken. */}
-      <div className="relative mt-2 h-2 rounded-[var(--radius-sm)] bg-surface-sunken" aria-hidden>
-        <div
-          className={cn('absolute inset-y-0 left-0 rounded-[var(--radius-sm)]', row.open ? 'bg-warning' : 'bg-accent')}
-          style={{ width: `${score}%` }}
-        />
-        <div
-          className="absolute top-[-3px] h-[14px] w-[2px] bg-ink"
-          style={{ left: `calc(${requirementPercent}% - 1px)` }}
-        />
-      </div>
-      <p className="mt-1.5 flex flex-wrap gap-x-3 text-[11px] text-ink-muted">
-        <span>
-          {t('lever.requirement')}{' '}
-          <span className="readout tabular-nums text-ink-secondary">{formatNumber(row.requirement, locale, 1)}</span>
-        </span>
-        <span>
-          {t('lever.yours')}{' '}
-          <span className="readout tabular-nums text-ink-secondary">P{score}</span>
-        </span>
-        <span>{t('lever.evidence', { count: row.measurements })}</span>
+    <li className="px-4 py-3" data-testid={`lever-row-${row.axisId}`}>
+      <p className="flex flex-wrap items-baseline gap-x-2">
+        <span className="min-w-0 text-[14px] font-medium [overflow-wrap:anywhere]">{axisLabel(row.axisId, t, locale)}</span>
+        {row.open && (
+          <span className="label-tag !text-warning" data-testid="lever-open">
+            {t('lever.open')}
+          </span>
+        )}
       </p>
-      {meaning && <p className="mt-1 text-[11px] leading-snug text-ink-muted">{meaning}</p>}
+
+      <dl className="mt-2 grid grid-cols-1 gap-x-4 gap-y-2 text-[12px] leading-snug min-[360px]:grid-cols-2">
+        <div className="min-w-0">
+          <dt className="text-ink-muted">{t('lever.requirement')}</dt>
+          <dd className="readout text-[14px] tabular-nums">{t('lever.requirementOf', { value: formatNumber(row.requirement, locale, 1) })}</dd>
+          <dd className="text-ink-muted">{t('lever.requirementSource')}</dd>
+        </div>
+        <div className="min-w-0">
+          <dt className="text-ink-muted">{t('lever.yours')}</dt>
+          <dd className="text-[14px] font-semibold">{levelText(row.score, t)}</dd>
+          <dd className="text-ink-muted [overflow-wrap:anywhere]">
+            {pick(row.basis?.label, locale)}
+            {row.basis?.evidence === 'model' && ` · ${t('result.modelPercentile')}`}
+            {row.scoredAt && ` · ${formatDate(row.scoredAt, locale)}`}
+            {` · ${t('lever.evidence', { count: row.measurements })}`}
+          </dd>
+        </div>
+      </dl>
+      {meaning && <p className="mt-1 text-[12px] leading-snug text-ink-muted">{meaning}</p>}
     </li>
   )
 }

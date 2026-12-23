@@ -208,7 +208,9 @@
     "phaseSet": "Serie {{n}} av {{of}}",
     "phaseRest": "Vila",
     "splitTime": "Mätsträcka enligt mellantiderna: {{time}} s",
-    "splitHint": "Fyll i antingen tiden för mätsträckan eller båda mellantiderna från en 40 m-sprint."
+    "splitHint": "Fyll i antingen tiden för mätsträckan eller båda mellantiderna från en 40 m-sprint.",
+    "showMore": "Visa {{count}} till",
+    "showLess": "Visa färre"
   },
   "history": {
     "title": "Historik",
@@ -680,7 +682,15 @@
     "lower_is_better": "Lägre är bättre",
     "attempts": "Försök enligt protokoll",
     "needs": "Kräver",
-    "bodyWeight": "Kroppsvikt i profilen"
+    "bodyWeight": "Kroppsvikt i profilen",
+    "measuredHead": "Vad mäts?",
+    "need": "Du behöver",
+    "compareRow": "Jämförelse",
+    "ownMeasurements": "Dina tidigare mätningar",
+    "guide": "Instruktion",
+    "guideOpen": "Öppna",
+    "guideHint": "Instruktion, jämförelse och genomförande.",
+    "prepareStart": "Förbered start"
   },
   "emphasis": {
     "title": "Tyngdpunkt",
@@ -809,10 +819,10 @@
     "axisUnmeasured": "inte mätt ännu",
     "strengths": "Dina styrkor",
     "unrated": "Mätta axlar utan nivå: {{count}}. De tillgängliga jämförelsevärdena räcker inte till; varje resultat anger skälet.",
-    "noStrengths": "Styrkor kräver minst tre mätta axlar.",
-    "potential": "Största potential",
-    "potentialBody": "Diagnostiken hittills visar störst utrymme för förbättring här.",
-    "potentialUnmeasured": "Här saknas ännu alla mätningar med ett värde — den största luckan i profilen.",
+    "noStrengths": "Styrkor kräver minst tre axlar med en nivå.",
+    "potential": "Lägsta nivå",
+    "potentialBody": "Lägsta nivå jämfört med: {{group}}. Bara axlar i den gruppen jämförs.",
+    "potentialUnmeasured": "Här saknas fortfarande en mätning med ett värde.",
     "openAnalysis": "Öppna analys",
     "nextTest": "Nästa rekommenderade test",
     "lastResult": "Senaste resultat",
@@ -962,15 +972,6 @@
     },
     "firstToLast": "Första mot senaste mätningen"
   },
-  "score": {
-    "title": "Sammanfattning",
-    "coverage": "från {{rated}} av {{total}} axlar med källbelagd referens",
-    "tooFew": "En sammanfattning kräver ännu {{count}} axlar till med källbelagd referens. Från en eller två axlar vore det ingen sammanfattning, bara de axlarna under ett annat namn.",
-    "measuredWithoutReference": "Du har mätt {{count}} axlar till, men det finns ingen källbelagd referens för dem. De ingår inte i siffran — räknade som noll skulle de få dig att se sämre ut än du mättes.",
-    "caveat": "Medelvärdet av percentilerna för dina axlar mot samma jämförelsegrupp. Inget konditionsvärde, ingen bedömning av dig som person och inte jämförbart mellan idrotter.",
-    "provisional": "preliminär",
-    "otherBasis": "Axlar som jämförs med andra grupper: {{count}} (jämförelsegrunder totalt: {{groups}}). Percentiler från olika grupper slås inte ihop till ett tal."
-  },
   "goal": {
     "title": "Ditt mål",
     "none": "Du har inte satt något mål för det här testet.",
@@ -1052,10 +1053,6 @@
     "cardSentenceDrop": "{{test}}: {{change}} — nedgång bortom din egen variation.",
     "cardSentenceJudged": "Ingen förändring bortom din egen variation i de bedömda testerna.",
     "cardSentenceNoComparison": "I år är ingen jämförelse möjlig än."
-  },
-  "orb": {
-    "alt": "Prestationsprofil som form: värde {{score}}, från {{rated}} av {{total}} axlar med källbelagd referens.",
-    "altNoScore": "Prestationsprofil som form. En sammanfattning kräver fler källbelagda axlar."
   },
   "actionOrb": {
     "open": "Öppna snabbåtgärder",
@@ -1156,20 +1153,19 @@
     "title": "Kravgap",
     "intro": "Din disciplins krav mot din uppmätta profil, axel för axel.",
     "requirement": "Krav",
-    "yours": "Du",
+    "yours": "Din nivå",
     "open": "öppet",
-    "leverValue": "Hävstång {{value}}",
     "evidence_one": "från {{count}} mätning",
     "evidence_other": "från {{count}} mätningar",
     "noDiscipline": "Utan vald disciplin finns inget krav att läsa profilen mot. Välj en i din profil.",
-    "unrated": "Mätta, men utan nivå:",
     "tooFew": "Så snart en axel i din disciplin är täckt visas jämförelsen här.",
     "unmeasured": "Inte mätt ännu — den största okända, inget fynd:",
     "pending": "KYDON har ännu inget mätvärde för detta:",
     "unweighted": "Mätta axlar utan kravnivå, alltså inte rangordnade:",
     "where": "Vad som följer av det avgör du — med din tränare.",
-    "all": "Hela rangordningen",
-    "method": "Hävstång = disciplinens kravnivå (0–1, ett standardvärde i appen, inget litteraturvärde) × utrymme (100 − percentil). ”Öppet” betyder: krav från {{req}} och percentil under {{score}}."
+    "all": "Alla axlar",
+    "method": "Ordningen är profilens, ingen rangordning: percentiler från olika jämförelsegrupper kan inte rangordnas mot varandra. ”Öppen” är en regel från KYDON utan studiekälla: krav från {{req}} och percentil under {{score}}.",
+    "unrated": "Mätta, men utan nivå:"
   },
   "competition": {
     "title": "Din tävling",
@@ -1760,11 +1756,11 @@
       "sub_previous": "jämfört med mätningen innan"
     },
     "gap": {
-      "title": "Största mätbara lucka",
-      "body": "I den nuvarande profilen ligger den här axeln på percentil {{score}}, vid högt krav i disciplinen. En mätbar lucka är ingen orsak till tävlingsprestationen.",
+      "title": "Öppet mot kravet",
+      "body": "I den nuvarande profilen är den här axeln bedömd som ”{{level}}”, vid högt krav i disciplinen. En mätbar lucka är ingen orsak till tävlingsprestationen.",
       "none": "I den nuvarande profilen ligger ingen axel med högt krav under referensens mitt.",
-      "unknown": "Kan inte fastställas ännu.",
-      "open": "Till prestationsprofilen"
+      "open": "Till prestationsprofilen",
+      "unknown": "Kan inte fastställas ännu."
     },
     "session": {
       "title": "Dagens pass",
@@ -1801,7 +1797,8 @@
       "focus": "I fokus i dag",
       "weekTitle": "Din vecka",
       "weekCount": "{{done}} / {{planned}} pass",
-      "weekCountNoPlan": "{{done}} pass",
+      "weekCountNoPlan_one": "{{count}} pass",
+      "weekCountNoPlan_other": "{{count}} pass",
       "activeMinutes": "min aktiv den här veckan",
       "start": "Starta passet"
     },
@@ -2092,8 +2089,7 @@
   "look": {
     "info": "Mer info",
     "today": {
-      "missed": "missad · ta igen?",
-      "percentile": "Percentil {{score}}"
+      "missed": "missad · ta igen?"
     }
   },
   "own": {
@@ -2311,7 +2307,7 @@
     "matrix": {
       "noData": "inga data",
       "open": "Öppna värmekartan",
-      "sub": "Percentil per axel, mörkare betyder högre",
+      "sub": "Nivå per axel, mörkare betyder högre",
       "title": "Lagets värmekarta"
     },
     "pattern": {
@@ -2328,12 +2324,12 @@
       "title": "Titta först"
     },
     "reason": {
-      "declining_one": "Utveckling sjunker: {{test}}",
-      "declining_other": "Utveckling sjunker i {{count}} tester",
       "no_assessment": "Ingen mätning ännu",
       "overdue": "Mätning försenad",
       "overdueDays": "Mätning försenad i {{days}} dagar",
-      "thin_data": "Data fortfarande tunna"
+      "thin_data": "Data fortfarande tunna",
+      "declining_one": "Utveckling sjunker: {{test}}",
+      "declining_other": "Utveckling sjunker i {{count}} tester"
     },
     "status": {
       "athletes_one": "{{count}} atlet",
@@ -2369,5 +2365,9 @@
   },
   "testDay": {
     "plural": "Testdagar"
+  },
+  "result": {
+    "vsPrevious": "mot förra mätningen",
+    "vsAverage": "mot medelvärdet av de {{count}} före"
   }
 }

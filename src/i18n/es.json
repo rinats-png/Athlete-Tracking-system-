@@ -208,7 +208,9 @@
     "phaseSet": "Serie {{n}} de {{of}}",
     "phaseRest": "Descanso",
     "splitTime": "Tramo cronometrado según los parciales: {{time}} s",
-    "splitHint": "Introduce el tiempo del tramo cronometrado o los dos parciales de un sprint de 40 m."
+    "splitHint": "Introduce el tiempo del tramo cronometrado o los dos parciales de un sprint de 40 m.",
+    "showMore": "Ver {{count}} más",
+    "showLess": "Ver menos"
   },
   "history": {
     "title": "Historial",
@@ -680,7 +682,15 @@
     "lower_is_better": "Más bajo es mejor",
     "attempts": "Intentos según protocolo",
     "needs": "Requiere",
-    "bodyWeight": "Peso corporal en el perfil"
+    "bodyWeight": "Peso corporal en el perfil",
+    "measuredHead": "¿Qué se mide?",
+    "need": "Necesitas",
+    "compareRow": "Comparación",
+    "ownMeasurements": "Tus mediciones anteriores",
+    "guide": "Instrucciones",
+    "guideOpen": "Abrir",
+    "guideHint": "Instrucciones, comparación y procedimiento.",
+    "prepareStart": "Preparar inicio"
   },
   "emphasis": {
     "title": "Énfasis",
@@ -809,10 +819,10 @@
     "axisUnmeasured": "aún sin medir",
     "strengths": "Tus puntos fuertes",
     "unrated": "Ejes medidos sin nivel: {{count}}. Los valores de comparación disponibles no bastan; cada resultado indica el motivo.",
-    "noStrengths": "Los puntos fuertes necesitan al menos tres ejes medidos.",
-    "potential": "Mayor potencial",
-    "potentialBody": "El diagnóstico hasta ahora muestra aquí el mayor margen de mejora.",
-    "potentialUnmeasured": "Aquí aún no hay ninguna medición con valor: el mayor vacío del perfil.",
+    "noStrengths": "Los puntos fuertes necesitan al menos tres ejes con nivel.",
+    "potential": "Nivel más bajo",
+    "potentialBody": "Nivel más bajo frente a: {{group}}. Solo se comparan los ejes de este grupo.",
+    "potentialUnmeasured": "Aquí falta todavía una medición con valor.",
     "openAnalysis": "Abrir análisis",
     "nextTest": "Próximo test recomendado",
     "lastResult": "Último resultado",
@@ -962,15 +972,6 @@
     },
     "firstToLast": "Primera frente a última medición"
   },
-  "score": {
-    "title": "Resumen",
-    "coverage": "de {{rated}} de {{total}} ejes con referencia documentada",
-    "tooFew": "Un resumen necesita todavía {{count}} ejes más con referencia documentada. Con uno o dos ejes no sería un resumen, solo esos ejes con otro nombre.",
-    "measuredWithoutReference": "Has medido {{count}} ejes más, pero no hay referencia documentada para ellos. No entran en la cifra — contados como cero te harían parecer peor de lo medido.",
-    "caveat": "La media de los percentiles de tus ejes frente al mismo grupo de comparación. No es un índice de forma física ni una valoración de tu persona, y no es comparable entre deportes.",
-    "provisional": "provisional",
-    "otherBasis": "Ejes referidos a otros grupos de comparación: {{count}} (bases de comparación en total: {{groups}}). Los percentiles de grupos distintos no se combinan en una sola cifra."
-  },
   "goal": {
     "title": "Tu objetivo",
     "none": "No has fijado objetivo para este test.",
@@ -1052,10 +1053,6 @@
     "cardSentenceDrop": "{{test}}: {{change}} — descenso por encima de tu propia variación.",
     "cardSentenceJudged": "Ningún cambio por encima de tu propia variación en los tests evaluados.",
     "cardSentenceNoComparison": "Este año aún no es posible comparar."
-  },
-  "orb": {
-    "alt": "Perfil de rendimiento como forma: valor {{score}}, de {{rated}} de {{total}} ejes con referencia documentada.",
-    "altNoScore": "Perfil de rendimiento como forma. Un resumen necesita todavía más ejes con referencia."
   },
   "actionOrb": {
     "open": "Abrir acciones rápidas",
@@ -1156,20 +1153,19 @@
     "title": "Brecha de exigencia",
     "intro": "La exigencia de tu disciplina frente a tu perfil medido, eje por eje.",
     "requirement": "Exigencia",
-    "yours": "Tú",
+    "yours": "Tu nivel",
     "open": "abierto",
-    "leverValue": "Palanca {{value}}",
     "evidence_one": "de {{count}} medición",
     "evidence_other": "de {{count}} mediciones",
     "noDiscipline": "Sin disciplina elegida no hay exigencia contra la que leer el perfil. Elige una en tu perfil.",
-    "unrated": "Medidos, pero sin nivel:",
     "tooFew": "En cuanto un eje de tu disciplina esté cubierto, aquí aparece la comparación.",
     "unmeasured": "Aún sin medir — la mayor incógnita, no un hallazgo:",
     "pending": "KYDON todavía no tiene una medición para esto:",
     "unweighted": "Ejes métricos sin nivel de exigencia, por eso sin clasificar:",
     "where": "Qué se deriva de ello es decisión tuya — con tu entrenador.",
-    "all": "Clasificación completa",
-    "method": "Palanca = nivel de exigencia de la disciplina (0–1, valor por defecto de esta app, no un valor de la literatura) × margen (100 − percentil). «Abierto» significa: exigencia desde {{req}} y percentil por debajo de {{score}}."
+    "all": "Todos los ejes",
+    "method": "El orden es el del perfil, no una clasificación: los percentiles de grupos distintos no se pueden ordenar entre sí. «Abierto» es una regla de KYDON sin fuente científica: exigencia desde {{req}} y percentil inferior a {{score}}.",
+    "unrated": "Medidos, pero sin nivel:"
   },
   "competition": {
     "title": "Tu competición",
@@ -1760,11 +1756,11 @@
       "sub_previous": "comparado con la medición anterior"
     },
     "gap": {
-      "title": "Mayor brecha medible",
-      "body": "En el perfil actual este eje está en el percentil {{score}}, con una exigencia alta de la disciplina. Una brecha medible no es la causa del rendimiento en competición.",
+      "title": "Abierto frente a la exigencia",
+      "body": "En el perfil actual este eje está clasificado como «{{level}}», con una exigencia alta de la disciplina. Una brecha medible no es la causa del rendimiento en competición.",
       "none": "En el perfil actual ningún eje de exigencia alta está por debajo de la mitad de la referencia.",
-      "unknown": "Aún no determinable.",
-      "open": "Al perfil de rendimiento"
+      "open": "Al perfil de rendimiento",
+      "unknown": "Aún no determinable."
     },
     "session": {
       "title": "Sesión de hoy",
@@ -1801,7 +1797,8 @@
       "focus": "Hoy en foco",
       "weekTitle": "Tu semana",
       "weekCount": "{{done}} / {{planned}} sesiones",
-      "weekCountNoPlan": "{{done}} sesiones",
+      "weekCountNoPlan_one": "{{count}} sesión",
+      "weekCountNoPlan_other": "{{count}} sesiones",
       "activeMinutes": "min activos esta semana",
       "start": "Iniciar sesión de entrenamiento"
     },
@@ -2092,8 +2089,7 @@
   "look": {
     "info": "Más información",
     "today": {
-      "missed": "perdida · ¿recuperarla?",
-      "percentile": "Percentil {{score}}"
+      "missed": "perdida · ¿recuperarla?"
     }
   },
   "own": {
@@ -2311,7 +2307,7 @@
     "matrix": {
       "noData": "sin datos",
       "open": "Abrir mapa de calor",
-      "sub": "Percentil por eje, más oscuro significa más alto",
+      "sub": "Nivel por eje, más oscuro significa más alto",
       "title": "Mapa de calor del equipo"
     },
     "pattern": {
@@ -2328,12 +2324,12 @@
       "title": "Mirar primero"
     },
     "reason": {
-      "declining_one": "Evolución a la baja: {{test}}",
-      "declining_other": "Evolución a la baja en {{count}} tests",
       "no_assessment": "Aún sin medición",
       "overdue": "Medición atrasada",
       "overdueDays": "Medición atrasada {{days}} días",
-      "thin_data": "Datos aún escasos"
+      "thin_data": "Datos aún escasos",
+      "declining_one": "Evolución a la baja: {{test}}",
+      "declining_other": "Evolución a la baja en {{count}} tests"
     },
     "status": {
       "athletes_one": "{{count}} atleta",
@@ -2369,5 +2365,9 @@
   },
   "testDay": {
     "plural": "Jornadas de test"
+  },
+  "result": {
+    "vsPrevious": "frente a la última medición",
+    "vsAverage": "frente a la media de las {{count}} anteriores"
   }
 }

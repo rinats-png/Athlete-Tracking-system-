@@ -154,6 +154,7 @@
       "bia_fat_mass_percent": "Porcentaje de grasa corporal de una medición por bioimpedancia. Solo comparable con el mismo equipo, la misma hora del día y una hidratación similar; no mezclar con DXA.",
       "rmr_kcal_day": "La energía que el cuerpo usa en reposo, medida por calorimetría indirecta, en kcal por día. Solo comparable con el mismo dispositivo, tiempo de ayuno y hora del día; no es una medida de rendimiento."
     },
+    "ofMax": "{{value}} de {{max}}",
     "orientation": {
       "title": "Como orientación: valores de estudios",
       "median": "Mediana {{median}} de {{max}} puntos, {{n}} personas",
@@ -221,7 +222,8 @@
       "print": "Imprimir informe",
       "generated": "Creado el {{date}}",
       "medianHint": "Mediana en lugar de media: un solo valor atípico desplaza la media."
-    }
+    },
+    "noVerdict": "Ordenado por valor, sin error de medición: una diferencia no dice quién es mejor."
   },
   "testDay": {
     "attendance": "Asistencia",
@@ -291,7 +293,39 @@
     "skippedCount": "Omitidos: {{count}}",
     "report": "Informe de la jornada de test",
     "reportIntro": "Asistencia y resultados por estación.",
-    "reportHint": "Lo registrado se cuenta sobre los presentes sin los omitidos. La mediana, el mejor y el peor valor se refieren solo a las personas medidas."
+    "reportHint": "Lo registrado se cuenta sobre los presentes sin los omitidos. La mediana, el mejor y el peor valor se refieren solo a las personas medidas.",
+    "countMeasured_one": "{{count}} medido",
+    "countMeasured_other": "{{count}} medidos",
+    "countOpen_one": "{{count}} pendiente",
+    "countOpen_other": "{{count}} pendientes",
+    "countSkipped_one": "{{count}} omitido",
+    "countSkipped_other": "{{count}} omitidos",
+    "countAbsent_one": "{{count}} ausente",
+    "countAbsent_other": "{{count}} ausentes",
+    "stationN": "Estación {{n}}",
+    "switchStation": "Cambiar de estación",
+    "entry": "Entrada actual",
+    "valueLabel": "Valor ({{unit}})",
+    "saveFor": "Guardar para {{name}}",
+    "savedFor": "Guardado para {{name}}.",
+    "markAbsent": "Marcar como ausente",
+    "noneOpen": "Ya no queda nadie pendiente en esta estación.",
+    "results": "Resultados",
+    "colPerson": "Persona",
+    "colValue": "Valor",
+    "colStatus": "Estado",
+    "savedState": "Guardado",
+    "enter": "Registrar",
+    "change": "Cambiar",
+    "emptyTitle": "Planifica tu primer día de test",
+    "noParticipants": "Nadie está marcado como participante en este día de pruebas.",
+    "draftLoss": "¿Descartar el valor sin guardar? {{values}}",
+    "unsavedState": "Sin guardar",
+    "notSaved": "Sin guardar: el almacenamiento del dispositivo está lleno. La entrada se mantiene; guarda de nuevo.",
+    "valueExists": "Entretanto ya hay un valor: {{value}}",
+    "saveAgain": "Guardar como valor adicional",
+    "deleteConfirm": "¿Eliminar este día de test? Las mediciones se quedan con los atletas.",
+    "deleteLoses": "Se perderán las entradas sin guardar: {{values}}"
   },
   "consent": {
     "title": "Consentimiento",
@@ -349,7 +383,8 @@
     "summaryLine": "{{measured}} de {{planned}} ejes cubiertos. Confianza del perfil: {{confidence}} %.",
     "noData": "Aún no existen mediciones de este atleta.",
     "disclaimer": "KYDON no es diagnóstico médico. Este informe no hace ningún diagnóstico, no da ninguna recomendación terapéutica y no valora ningún estado clínico. Los valores de referencia son una base de comparación, no un límite fisiológico; donde no existe referencia publicada, la fila lo indica.",
-    "generated": "Creado el {{date}} con KYDON"
+    "generated": "Creado el {{date}} con KYDON",
+    "valueOfBest": "% de la mejor marca"
   },
   "meaning": {
     "title": "¿Qué significa esto?",
@@ -361,6 +396,9 @@
     "changeNoise": "{{change}} de diferencia con tus mediciones anteriores. Solo más de {{limit}} superaría tu variación habitual. Por eso la diferencia no cuenta como cambio.",
     "changeBetter": "{{change}} mejor que tus mediciones anteriores. Es más que tu variación habitual: el límite está en {{limit}}.",
     "changeWorse": "{{change}} peor que tus mediciones anteriores. Es más que tu variación habitual: el límite está en {{limit}}.",
+    "changeNoisePublished": "{{change}} de diferencia con tus mediciones anteriores. Solo más de {{limit}} superaría el error de medida. El límite procede de un estudio (fuente en «Tu evolución»).",
+    "changeBetterPublished": "{{change}} mejor que tus mediciones anteriores. Es más que el error de medida: el límite de {{limit}} procede de un estudio (fuente en «Tu evolución»).",
+    "changeWorsePublished": "{{change}} peor que tus mediciones anteriores. Es más que el error de medida: el límite de {{limit}} procede de un estudio (fuente en «Tu evolución»).",
     "limit": "Para que la siguiente medición siga siendo comparable: {{text}}",
     "limitGeneric": "Aún no hay un procedimiento propio guardado para este test. En general: {{text}}",
     "next": "Razonable medir a continuación: {{test}}. Qué se entrena en consecuencia es decisión del entrenador — no de esta app.",
@@ -523,7 +561,11 @@
     "noAthletes": "Aún no hay atletas. Puedes añadirlos en el área de entrenador.",
     "rowHint": "Los campos vacíos se omiten — quien estuvo ausente no recibe valor.",
     "unnamed": "sin nombre",
-    "save": "Guardar {{count}} valores",
+    "save_one": "Guardar {{count}} valor",
+    "save_other": "Guardar {{count}} valores",
+    "again_one": "{{count}} persona ya tiene un valor hoy. Guardar como valor adicional",
+    "again_other": "{{count}} personas ya tienen un valor hoy. Guardar como valores adicionales",
+    "measuredValue": "Medido: {{value}}",
     "progress": "{{filled}} de {{total}} introducidos",
     "result": "El grupo en esta estación",
     "resultHint": "Mediana y dispersión, no la media.",
@@ -546,7 +588,31 @@
     "openFields_other": "Campos obligatorios pendientes: {{count}}",
     "otherRounds": "Número de rondas distinto o no indicado, u otras condiciones, no incluido",
     "forRounds_one": "para {{count}} ronda",
-    "forRounds_other": "para {{count}} rondas"
+    "forRounds_other": "para {{count}} rondas",
+    "againDay_one": "{{count}} persona ya tiene un valor en este día. Guardar como valor adicional",
+    "againDay_other": "{{count}} personas ya tienen un valor en este día. Guardar como valores adicionales",
+    "typedValue": "Introducido: {{value}}",
+    "openElsewhere_one": "En «{{day}}» queda {{count}} entrada sin guardar.",
+    "openElsewhere_other": "En «{{day}}» quedan {{count}} entradas sin guardar.",
+    "openElsewhereGo": "Ir a «{{day}}»",
+    "lostDeleted": "Este día de pruebas se ha eliminado.",
+    "lostChanged": "Este día de pruebas ya no tiene esta estación en esta fecha.",
+    "lostHint": "Aún pendiente, nada de esto está guardado:",
+    "lostKeep": "Conservar sin día de pruebas",
+    "lostGo": "Seguir sin día de pruebas",
+    "lostOpen": "Abrir sin día de pruebas",
+    "lostDiscard": "Descartar entradas",
+    "lostDiscardAsk": "¿Descartar las entradas pendientes de este día de pruebas?",
+    "withoutDay": "Sin día de pruebas",
+    "openElsewhereMore_one": "Además, {{count}} borrador más.",
+    "openElsewhereMore_other": "Además, {{count}} borradores más.",
+    "deletedDay": "día de pruebas eliminado",
+    "labelled": "{{label}}: {{value}}",
+    "takeHere": "Traer aquí",
+    "takeHereAsk": "Traer aquí: {{values}}.\nDispositivo: {{device}}.\nSuperficie: {{surface}}.",
+    "surfaceUnstated": "sin indicar",
+    "notInDay": "Ya no está en este día de pruebas",
+    "notInTeam": "Ya no está en el equipo"
   },
   "cockpit": {
     "effect": {
@@ -638,9 +704,9 @@
       "newcomers": "Recién llegados",
       "newcomersIntro": "Situados tras una sesión — no tras seis meses de observación.",
       "newcomer": "desde hace {{days}} días · {{results}} mediciones · {{covered}} de {{total}} ejes cubiertos",
-      "lever": "Mayor palanca frente a la exigencia: {{axis}}",
       "limiter": "Se queda atrás respecto a los otros ejes: {{axis}}",
-      "noNewcomers": "Ningún recién llegado ahora — nadie con una primera medición en los últimos {{days}} días."
+      "noNewcomers": "Ningún recién llegado ahora — nadie con una primera medición en los últimos {{days}} días.",
+      "compared": "Ejes con comparación: {{axes}}"
     },
     "dpa": {
       "missing": "El contrato de encargo de tratamiento aún no se ha aceptado. Quien gestione atletas en KYDON lo necesita (art. 28 RGPD).",
@@ -733,6 +799,7 @@
     "importFailed": "El archivo no pudo leerse.",
     "loadDemo": "Cargar datos de demo",
     "reset": "Borrar todos los datos",
+    "resetWhat": "Las mediciones, los perfiles y los ajustes desaparecen de este dispositivo. Guarda antes lo que quieras conservar.",
     "resetConfirm": "¿Borrar todo de verdad?",
     "resetYes": "Sí, borrar",
     "importError": {
@@ -946,7 +1013,9 @@
     "axesWord": "ejes",
     "scopeHint": "Cada test adicional amplía la base: más ejes cubiertos significan una clasificación más fiable y un historial más completo. No cambia la precisión de la medición individual.",
     "alsoIncluded": "También en esta sesión",
-    "alsoIncludedHint": "Añadidos desde una batería o del resto del catálogo."
+    "alsoIncludedHint": "Añadidos desde una batería o del resto del catálogo.",
+    "finishNeedsResult": "Registra al menos un resultado y podrás finalizar.",
+    "nextPast": "Esta fecha ya ha pasado."
   },
   "report": {
     "open": "Informe",
@@ -1017,14 +1086,7 @@
       "quality": "{{valid}} de {{total}} sin reservas",
       "depth": "{{deepEnough}} de {{total}} ejes medidos más de una vez"
     },
-    "balance": "Equilibrio",
-    "balanceHint": "Distancia entre el eje medido más fuerte y el más débil.",
-    "balanceTooFew": "Esto necesita al menos dos ejes con datos.",
-    "strongest": "Eje más fuerte",
-    "weakest": "Eje más débil",
-    "spread": "Distancia",
-    "points": "puntos",
-    "unmeasuredNote": "No cuentan para el equilibrio por no estar medidos: {{axes}}. Sin medir no es lo mismo que débil.",
+    "unmeasuredNote": "Sin medir: {{axes}}. Sin medir no es lo mismo que débil.",
     "sinceKydon": "Desde la primera medición",
     "sinceKydonHint": "Primera frente a última medición por test, con el intervalo al lado — un 4 % en ocho semanas y un 4 % en dos años no son la misma afirmación.",
     "needTwoPerTest": "Aún no se ha medido ningún test dos veces.",
@@ -1069,7 +1131,9 @@
       "worse": "por ahora más bien peor",
       "mixed": "aún sin una imagen clara"
     },
-    "unvaluedNote": "No se incluye en el equilibrio porque no hay valor: {{axes}}."
+    "unvaluedNote": "Medido, pero sin valor: {{axes}}.",
+    "changeFirstLatest": "Última y primera",
+    "trendAll": "Tendencia, todas las mediciones"
   },
   "result": {
     "outdatedNote": "Los valores anteriores del circuito para el índice de fatiga se calcularon de otra forma y no cuentan.",
@@ -1163,7 +1227,28 @@
       "1": "Entre el cuarto inferior y el segundo cuarto desde abajo. Con {{persons}} personas no se puede precisar más.",
       "2": "Entre los dos cuartos centrales. Con {{persons}} personas no se puede precisar más.",
       "3": "Entre el segundo cuarto desde arriba y el cuarto superior. Con {{persons}} personas no se puede precisar más."
-    }
+    },
+    "viewLabel": "Vista",
+    "viewOwn": "Mi historial",
+    "viewAge": "Grupo de edad",
+    "viewSport": "Deporte",
+    "noChecked": "Todavía no hay una comparación verificada para esta vista.",
+    "howCompared": "¿Cómo se compara?",
+    "details": "Detalles",
+    "retestTitle": "Volver a medir",
+    "retestBody": "También puedes entrenar fuera de KYDON y añadir tu resultado más tarde.",
+    "errorBars": "Barras: variación de medida ±{{error}} %, estimada a partir de tus valores",
+    "measurement": "Sobre la medición",
+    "errorNone": "Variación de medición aún desconocida",
+    "errorPublished": "Tu variación propia aún no se puede estimar; el juicio usa un valor publicado",
+    "refPrevious": "vs. la última",
+    "refFirst": "desde la primera",
+    "ageRange": "Edades de la fuente: {{from}}–{{to}} años",
+    "ageFrom": "Edades de la fuente: desde {{from}} años",
+    "ageTo": "Edades de la fuente: hasta {{to}} años",
+    "ageNone": "La fuente no indica un rango de edad.",
+    "errorBarsUnit": "Barras: variación de medida ±{{error}}, estimada a partir de tus valores",
+    "errorStep": "Tus valores anteriores eran iguales. Como variación de medida cuenta el paso de lectura: {{step}}"
   },
   "reminders": {
     "eyebrow": "Historial",
@@ -1403,6 +1488,7 @@
       "ffmMissing": "Desconocida sin medición de grasa corporal",
       "training": "Gasto estimado por entrenamiento y día",
       "trainingHint": "Un autoinforme, como el PAL en nutrición. La aplicación no mide tu gasto por entrenamiento — estimarlo significaría inventar el mayor error de este cálculo.",
+      "formula": "(ingesta − gasto del entrenamiento) ÷ masa libre de grasa",
       "noThreshold": "Deliberadamente sin umbral. El valor límite conocido de la literatura es un valor clínico referido a un riesgo de enfermedad; mostrarlo aquí significaría clasificarte. Lo que significa la cifra lo dice una persona."
     },
     "markers": {
@@ -3058,7 +3144,7 @@
       "report": "Informe",
       "hints": "Indicaciones",
       "diary": "Diario",
-      "training": "Entrenamiento",
+      "training": "Registro de entrenamiento",
       "load": "Carga",
       "cockpit": "Cockpit",
       "fuel": "Fuel",
@@ -3094,7 +3180,7 @@
       },
       "compare": {
         "title": "Comparación",
-        "body": "Atletas lado a lado, con método de medición y error."
+        "body": "Atletas uno junto a otro, cada valor con su fecha."
       },
       "report": {
         "title": "Informe de grupo",
@@ -3145,11 +3231,11 @@
     },
     "cards": {
       "strongest": "Mayor fortaleza",
-      "gap": "Mayor brecha medible",
+      "gap": "Abierto frente a la exigencia",
       "change": "Mayor cambio",
       "next": "Próximo test recomendado",
       "none": "Aún no determinable.",
-      "gapNote": "Percentil {{score}} en el perfil actual",
+      "gapNote": "«{{level}}» en el perfil actual",
       "gapNone": "Ningún eje de exigencia alta por debajo de la mitad de la referencia.",
       "changeNone": "Aún sin cambio demostrado."
     },
@@ -3231,7 +3317,9 @@
     "saveNext": "Guardar, siguiente atleta",
     "backToList": "Volver a la lista",
     "rule": "Cuenta el mejor intento válido. Los intentos no válidos quedan guardados pero no se puntúan.",
-    "offline": "Funciona sin conexión. Se guarda primero en este dispositivo y se sincroniza en cuanto vuelve la red."
+    "offline": "Funciona sin conexión. Se guarda primero en este dispositivo y se sincroniza en cuanto vuelve la red.",
+    "discard": "¿Descartar los intentos introducidos?",
+    "existing": "Ya hay un valor en este día: {{value}}"
   },
   "ask": {
     "eyebrow": "Preguntas",
@@ -3453,6 +3541,11 @@
       "vo2_4x4": {
         "limit3": "Regla de KYDON, sin revisión científica: solo una sesión por semana y a partir de un año de entrenamiento. El nivel de evidencia vale para el programa del estudio, no para esta frecuencia menor."
       }
+    },
+    "focus": {
+      "title": "Elige una prioridad",
+      "hint": "Hay varios ejes abiertos. KYDON no elige ninguno, decides tú.",
+      "first": "Elige primero una prioridad y entonces se crea la propuesta."
     }
   },
   "block": {
@@ -3946,7 +4039,8 @@
       "block": {
         "name": "Bloque de desarrollo",
         "why": "Un bloque limitado en el tiempo de la biblioteca y después medir de nuevo. Aún no hay ninguna carencia demostrada; comprueba que el plan encaje con tu deporte.",
-        "whyGap": "Un bloque limitado en el tiempo, porque tu mayor carencia demostrada es: {{dimension}}. Comprueba que el plan encaje con tu deporte y mide de nuevo."
+        "whyGap": "Un bloque limitado porque hay una brecha demostrada en {{dimension}}. Comprueba que el plan encaje con tu deporte y vuelve a medir.",
+        "whySeveral": "Un bloque limitado y después vuelve a medir. Hay varios ejes abiertos: comprueba que el plan encaje con tu prioridad."
       },
       "external": {
         "name": "Asesoramiento externo",
@@ -5198,7 +5292,7 @@
       "lost": "Aquí no hay ninguna sesión. Las guardadas están en el diario.",
       "toTraining": "Al entrenamiento",
       "saved": "Guardado · {{date}}",
-      "duration": "Duración medida",
+      "duration": "Duración",
       "sets": "Series",
       "distance": "Distancia",
       "pace": "Ritmo",
@@ -5266,7 +5360,7 @@
     "title": "Encuentra lo que quieres entrenar",
     "intro": "Deporte, test, sesión u objetivo: un solo campo para todo.",
     "label": "Término de búsqueda",
-    "placeholder": "Buscar deporte, test, sesión u objetivo",
+    "placeholder": "Buscar deporte, test u objetivo",
     "focusLabel": "¿Qué quieres entrenar?",
     "hint": "Escribe un nombre, por ejemplo Norwegian 4×4, Cooper o Judo, o elige un objetivo.",
     "none": "No se encontró nada. Prueba otro término u objetivo.",
@@ -5531,7 +5625,7 @@
   },
   "coachRec": {
     "title": "Coach KYDON: plan adecuado",
-    "subtitle": "Según deporte, objetivo y fase, mayor brecha medida, tiempo y material",
+    "subtitle": "Según deporte, objetivo y fase, brecha demostrada, tiempo y material",
     "testsTitle": "Tests obligatorios del perfil ({{n}})",
     "test": {
       "ok": "hace {{days}} días (como máximo {{max}})",
@@ -5546,7 +5640,7 @@
     "reason": {
       "fit_match": "Hecho para tu deporte (asignación del catálogo de programas).",
       "fit_supports": "Entrena una capacidad que tu deporte exige mucho.",
-      "gap": "Apunta a tu mayor brecha medida: {{dimension}} (clasificación, no una afirmación de efecto).",
+      "gap": "Apunta a una brecha demostrada: {{dimension}} (una posición, no una promesa de efecto).",
       "phase_event": "Encaja con la fase antes de la competición (quedan {{weeks}} semanas).",
       "phase_base": "Encaja con una fase de base o desarrollo (sin competición en las próximas 12 semanas).",
       "phase_other": "Pensado para otra fase distinta de la actual.",
@@ -5570,7 +5664,8 @@
       "unreviewed_hidden": "Hay planes adecuados, pero sus reglas aún no están revisadas. Aparecerán tras la revisión.",
       "only_advanced": "Los planes adecuados son solo para avanzados. KYDON no te recomienda ninguno."
     },
-    "ruleNote": "Regla de KYDON, sin revisión científica: la selección sigue criterios propios, por ejemplo fase de competición desde 12 semanas antes de la fecha. Con menos de un año de entrenamiento, ningún plan avanzado aparece primero."
+    "ruleNote": "Regla de KYDON, sin revisión científica: la selección sigue criterios propios, por ejemplo fase de competición desde 12 semanas antes de la fecha. Con menos de un año de entrenamiento, ningún plan avanzado aparece primero.",
+    "focusMissed": "Has elegido {{dimension}}. «{{plan}}» no entrena este eje de forma específica."
   },
   "coachMaxAge": {
     "title": "Antigüedad máxima de las mediciones",
@@ -6569,6 +6664,8 @@
     }
   },
   "prep": {
+    "spotter": "Con spotter (ver material).",
+    "inInstructions": "Ver instrucciones.",
     "title": "Antes del test",
     "purpose": "Objetivo",
     "material": "Material",
@@ -6833,6 +6930,8 @@
     },
     "limit": {
       "own": "Solo una diferencia de más de {{limit}} supera tu variación habitual, estimada a partir de tus {{count}} mediciones anteriores.",
+      "short": "Límite: {{limit}} (de {{count}})",
+      "shortNote": "Límite: solo una diferencia mayor que este valor supera tu variación habitual. Se estima a partir de tus mediciones anteriores; su número figura entre paréntesis.",
       "published": "Solo una diferencia de más de {{limit}} supera el error de medición. Tu propia variación aún no se conoce, por eso este límite viene de un estudio."
     },
     "literature": {
@@ -6903,7 +7002,7 @@
       "title": "Tu deporte principal",
       "body": "Determina qué tests se proponen primero y con qué grupos de deportistas te comparas. Puedes añadir más deportes después en el perfil.",
       "search": "Buscar deporte",
-      "searchPlaceholder": "Buscar — p. ej. judo, maratón, bombero",
+      "searchPlaceholder": "Buscar deporte",
       "noMatch": "No se encontró ningún deporte para «{{query}}». «Fitness general» sirve para todo lo que no está en la lista.",
       "selected": "Seleccionado: {{name}}",
       "main": "Deporte principal",
@@ -7032,7 +7131,7 @@
   "insights": {
     "findings": "Ejes destacados",
     "findingsHint": "Ejes claramente por encima o por debajo de los demás.",
-    "noFindings": "Ningún eje está claramente por encima o por debajo de los demás. Esta afirmación necesita al menos tres ejes con datos — con dos, uno siempre es el más débil.",
+    "noFindings": "Por ahora no hay ningún hallazgo. Solo se comparan los ejes con nivel; hacen falta al menos tres.",
     "findingsMethod": "Cada eje se compara con la media de los demás, no con la media global: si no, un eje débil arrastra su propia referencia. Regla de KYDON, sin revisión científica: Un eje se nombra a partir de una brecha de 10 puntos respecto a los demás. Los ejes sin medir no aparecen — una medición que falta no es un rendimiento débil.",
     "limiterGap": "está {{gap}} puntos por debajo de tus otros ejes",
     "strengthGap": "está {{gap}} puntos por encima de tus otros ejes",
@@ -7088,8 +7187,6 @@
     "emptyTitle": "Aún sin mediciones",
     "emptyBody": "Completa tu primer test y tu perfil de rendimiento empieza a formarse. La fuerza relativa y los percentiles necesitan además sexo, fecha de nacimiento y peso corporal en tu perfil.",
     "completeProfile": "Completar perfil",
-    "overall": "Rendimiento global",
-    "overallNote": "Confianza {{confidence}} %",
     "primaryLimiter": "Limitante principal",
     "noLimiter": "Ningún eje queda claramente rezagado",
     "biggestChange": "Mayor cambio",
@@ -7170,7 +7267,7 @@
   },
   "flags": {
     "personal_best": "Nueva mejor marca",
-    "personal_best_change": "Nueva mejor marca — antes {{previous}}, {{change}}",
+    "personal_best_change": "Nueva marca personal — marca anterior {{previous}}, {{change}} respecto a ella",
     "significant_improvement": "Mejora por encima de tu variación habitual: {{change}}",
     "significant_regression": "Descenso por encima de tu variación habitual: {{change}}",
     "insufficient_data": "Primera medición de este test",
@@ -7187,7 +7284,7 @@
   "analysisHome": {
     "eyebrow": "Análisis",
     "title": "¿Dónde soy fuerte — y dónde hay potencial?",
-    "intro": "Puntos fuertes, potencial, el siguiente test razonable y el perfil de rendimiento por deporte. La evaluación más profunda — confianza, equilibrio, comparación de sesiones — está abajo.",
+    "intro": "Puntos fuertes, potencial, el siguiente test razonable y el perfil de rendimiento por deporte. La evaluación más profunda — confianza, cobertura, comparación de sesiones — está abajo.",
     "recommendation": "Recomendación",
     "reasonLabel": "Motivo",
     "profiles": "Perfil de rendimiento",
@@ -7791,18 +7888,20 @@
       "title": "Cuándo repetir el test",
       "from": "A partir del {{date}}.",
       "due": "Pendiente desde el {{date}}.",
+      "change": "Fijar intervalo",
       "own_one": "Tu intervalo: cada {{count}} día.",
       "own_other": "Tu intervalo: cada {{count}} días.",
       "preset_one": "Valor de KYDON: cada {{count}} día; sin base científica, se puede cambiar.",
       "preset_other": "Valor de KYDON: cada {{count}} días; sin base científica, se puede cambiar.",
       "off": "El recordatorio está desactivado.",
-      "change": "Fijar intervalo"
+      "own": "{{days}} días después de tu última medición, tu propio intervalo.",
+      "none": "No hay un intervalo demostrado para este test. Decide tú cuándo volver a medir."
     },
     "training": {
       "title": "Entrenar por tu cuenta",
       "hint": "No es una recomendación de entrenamiento: KYDON no deduce ejercicios ni carga de un resultado de test. Aquí encuentras contenidos sobre lo que mide este test; tú eliges y ajustas.",
-      "none": "KYDON no tiene contenidos de entrenamiento para lo que mide este test.",
-      "search": "Ver {{focus}}"
+      "search": "Ver {{focus}}",
+      "none": "KYDON no tiene contenidos de entrenamiento para lo que mide este test."
     },
     "reliability": {
       "title": "Qué seguridad tiene",
@@ -7904,7 +8003,13 @@
     "taaa_kicks_max": "Patadas, mejor intervalo",
     "taaa_kicks_min": "Patadas, intervalo más flojo",
     "taaa_fatigue_percent": "Índice de fatiga (%)",
-    "peakForceWeakerN": "Fuerza del lado más débil"
+    "peakForceWeakerN": "Fuerza del lado más débil",
+    "hopDistanceCm": "Distancia del salto",
+    "meanSprintTimeS": "Tiempo medio de sprint",
+    "total3RmKg": "Suma 3RM",
+    "total5RmKg": "Suma 5RM",
+    "total10RmKg": "Suma 10RM",
+    "hrDropBpm": "Caída del pulso"
   },
   "exclusion": {
     "used_one": "A partir de {{count}} valor",
@@ -7926,5 +8031,105 @@
     "rsiNoHeight": "Falta el tiempo de vuelo o la altura del salto. Sin uno de ellos no hay índice de fuerza reactiva.",
     "repsFirst30": "Hay más repeticiones en los primeros 30 s que en total. Comprueba ambas cifras.",
     "fvPair": "La carga añadida y la altura del salto van juntas. Con solo una, este salto no cuenta."
+  },
+  "lever": {
+    "requirementOf": "{{value}} de 1",
+    "requirementSource": "Fijado por KYDON, sin fuente científica"
+  },
+  "entryDraft": {
+    "restored": "Se ha recuperado la entrada que habías empezado.",
+    "discard": "Descartar",
+    "discardQuestion": "¿Descartar la entrada que has empezado?",
+    "otherAppointment": "Esta entrada se empezó para otra cita. Solo cuenta para la cita en curso si marcas la casilla."
+  },
+  "diag": {
+    "areaNotFound": "Esta área no existe."
+  },
+  "tests": {
+    "fromAttempts": "Calculado a partir de los intentos."
+  },
+  "athleteToday": {
+    "gap": {
+      "several": "Abiertos: {{axes}}. La prioridad la eliges tú."
+    }
+  },
+  "overview": {
+    "unmeasuredTitle": "Aún sin medir",
+    "potentialNone": "Se necesitan al menos dos ejes con el mismo grupo de comparación."
+  },
+  "profilBezug": {
+    "title": "Perfil de rendimiento",
+    "choose": "Referencia",
+    "option": {
+      "population": "Comparación",
+      "development": "Evolución",
+      "goal": "Objetivos"
+    },
+    "against": {
+      "population": "Frente a un grupo de comparación documentado",
+      "development": "Frente a tu valor de partida",
+      "goal": "Frente a tus propios objetivos"
+    },
+    "noAxis": "Sin eje de perfil",
+    "development": {
+      "basis": "Tu última medición frente a la primera comparable. Solo hay veredicto si el cambio supera el error de medición. Sin comparación con otras personas.",
+      "chart": "Gráfico de red: evolución por eje frente al valor de partida. Los valores figuran en la lista de abajo.",
+      "legend": "Interior: todas las pruebas peor (−) · centro: todas dentro del error de medida (=) · exterior: todas mejor (+). Rayado: sin medir. Punteado: sin valoración conjunta, las cifras están en la lista.",
+      "single": "Una medición: {{value}}. La evolución aparece a partir de la segunda medición comparable.",
+      "fromTo": "{{from}} → {{to}}",
+      "state": {
+        "better": "mejor",
+        "worse": "peor",
+        "mixed": "{{worse}} de {{total}} pruebas peor",
+        "within_noise": "dentro del error",
+        "open": "aún sin veredicto",
+        "missing": "sin medir",
+        "few": "solo una medición",
+        "partial": "{{better}} de {{total}} pruebas mejor"
+      },
+      "start": "Aún no hay mediciones. La primera prueba muestra tu punto de partida; una segunda igual muestra tu evolución.",
+      "measure": "Medir una prueba",
+      "repeat": "Repetir {{test}} de la misma forma"
+    },
+    "goal": {
+      "basis": "Cuánto has avanzado desde tu primera medición hacia el objetivo que fijaste. Con varios objetivos en un eje, cuenta el más lejano.",
+      "chart": "Gráfico de red: parte del camino hacia tu objetivo por eje. Los valores figuran en la lista de abajo.",
+      "legend": "Anillo exterior: objetivo alcanzado · anillo interior: mitad del camino. Rayado: sin objetivo. Punteado: objetivo sin porcentaje.",
+      "none": "Aún no has fijado ningún objetivo. Puedes fijarlo en la página de una prueba.",
+      "percent": "{{percent}} % del camino",
+      "noValue": "aún sin porcentaje",
+      "noGoal": "sin objetivo",
+      "unmeasured": "Objetivo {{goal}}: aún sin medir.",
+      "line": "Ahora {{current}} · objetivo {{goal}} · inicio {{start}}"
+    },
+    "focus": {
+      "title": "En qué puedes trabajar",
+      "sub": "Sin compararte con otras personas",
+      "regression": "Retroceso superior al error de medición",
+      "regressionNone": "Ningún retroceso demostrado.",
+      "goals": "Objetivos propios pendientes",
+      "goalsNone": "No hay objetivos pendientes.",
+      "due": "Para volver a medir",
+      "dueNone": "No toca medir nada.",
+      "dueLine": "Última vez el {{date}}, intervalo de {{days}} días.",
+      "limits": "Las tres listas no se pueden ordenar entre sí. No dicen si una capacidad es más débil que otra o que la de otras personas.",
+      "all": "Todo sobre el rendimiento",
+      "more_one": "y {{count}} más",
+      "more_other": "y {{count}} más",
+      "dueLinePreset": "Última vez el {{date}}. {{days}} días es el valor predeterminado de KYDON, no un intervalo demostrado."
+    },
+    "group": {
+      "development": "Cada persona frente a su propio valor de partida. Aquí no se compara a nadie con los demás.",
+      "goal": "Cada persona frente a sus propios objetivos, como parte del camino. Los objetivos tienen distinta exigencia.",
+      "foot_development": "Retroceso",
+      "foot_goal": "Objetivo alcanzado"
+    },
+    "first": {
+      "title": "Solo una medición",
+      "intro": "La evolución aparece a partir de la segunda medición idéntica. Ya es posible: un objetivo y una fecha.",
+      "offer": "{{test}}: fijar un objetivo y planificar la segunda medición",
+      "preset": "Sin una elección propia, la repetición vence a los {{days}} días. Es el valor de KYDON, no un intervalo demostrado.",
+      "own": "Tu intervalo: {{days}} días."
+    }
   }
 }

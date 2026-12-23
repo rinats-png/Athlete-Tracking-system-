@@ -8,7 +8,7 @@ import { confidenceScore, RECENCY_FULL_DAYS } from '@/domain/analytics'
 import { type ChangeReport } from '@/domain/change'
 import type { QualityPerson } from '@/domain/dataQuality'
 import { nextTests, type NextTestSuggestion } from '@/domain/nextTest'
-import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
+import { OPEN_AXIS_MAX_SCORE, requirementGap, type RequirementRow } from '@/domain/requirementGap'
 import { radarProfile } from '@/lib/scoring'
 import type { StoredAthlete, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 import { axesByBasis } from '@/domain/comparisonBasis'
@@ -158,12 +158,13 @@ export interface AthleteToday {
   coverage: Coverage | null
   changes: RecentChange[]
   changeCounts: ReturnType<typeof changeCounts>
-  /** Größte messbare Lücke im vorhandenen Profil — nur wenn eine Achse offen ist. */
+  /** Die einzige offene Achse; bei mehreren wird keine vorgewählt (`openGaps`). */
   gap: RequirementRow | null
   /** Gemessene Achsen ohne Einstufung, solange keine Achse eingestuft ist: der Grund für leere Karten. */
   unrated: number
   /** Mindestens eine Achse ist eingestuft. Ohne sie ist «keine Lücke» keine Aussage. */
   anyRated: boolean
+  openGaps: RequirementRow[]
   /** Höchstes Perzentil INNERHALB der Gruppe, gegen die die meisten Achsen stehen; ohne zweite Achse dort kein Vergleich. */
   strongest: (RequirementRow & { basis: AxisBasis | null }) | null
   nextTest: NextTestSuggestion | null
@@ -182,9 +183,12 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
   const scored = results.filter((r) => r.score != null)
   const axes = radarProfile(scored, 'population', asOf, profile.disciplineId, ratingContextOf(profile))
   const gapAll = requirementGap(axes, profile.disciplineId)
-  const gap = gapAll.ranked.find((r) => r.open) ?? null
+  const openGaps = gapAll.ranked.filter((r) => r.open)
+  const gap = openGaps.length === 1 ? openGaps[0] : null
   const group = axesByBasis(axes.filter((a) => gapAll.ranked.some((r) => r.axisId === a.axisId)))[0] ?? []
-  const top = group.length >= 2 ? [...group].sort((a, b) => b.score - a.score)[0] : null
+  const highest = group.length >= 2 ? [...group].sort((a, b) => b.score - a.score)[0] : null
+  // Unter der Referenzmitte ist auch der höchste Stand keine Stärke.
+  const top = highest && highest.score >= OPEN_AXIS_MAX_SCORE ? highest : null
   const topRow = top ? gapAll.ranked.find((r) => r.axisId === top.axisId) : null
   const strongest = top && topRow ? { ...topRow, basis: top.basis ?? null } : null
   const today = dayOf(asOf)
@@ -210,6 +214,7 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     changes: changes.slice(0, 3),
     changeCounts: changeCounts(changes),
     gap,
+    openGaps,
     strongest,
     nextTest: suggestions[0] ?? null,
     event,

@@ -1,3 +1,4 @@
+import { levelText } from '@/features/shared/levelText'
 import { lazy, Suspense, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -9,6 +10,7 @@ import { catchUpOccurrences, occurrences, openOccurrencesOn, shownBlock } from '
 import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
 import { PlanLockedNotice } from '@/features/plan/PlanLockedNotice'
 import { sessionThumbImage } from '@/data/visuals'
+import { comparedToText } from '@/features/shared/comparedTo'
 import { useLocale } from '@/features/shared/useLocale'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -57,12 +59,14 @@ export function AthleteToday() {
   if (!data.results.some((r) => r.score != null))
     return (
       <>
-        {/* Vor der H1 der Übersicht: der Kartentitel ist hier keine Überschrift. */}
-        <div className="mb-5">
-          <MeasureCard titleAs="p" />
-          {locked && <div className="mt-3"><PlanLockedNotice block={locked} /></div>}
-        </div>
-        <OverviewScreen />
+        <OverviewScreen
+          lead={
+            <>
+              <MeasureCard titleAs="p" />
+              {locked && <div className="mt-3"><PlanLockedNotice block={locked} /></div>}
+            </>
+          }
+        />
         <Suspense fallback={quickFallback('mt-5')}>
           <QuickStarts className="mt-5" />
         </Suspense>
@@ -250,11 +254,11 @@ function TodayWithData() {
                   key={c.slug}
                   testId={`change-${c.slug}`}
                   title={testName(c.slug)}
-                  sub={<DirectionNote slug={c.slug} short />}
+                  sub={<><DirectionNote slug={c.slug} short /><span className="block" data-testid={`change-base-${c.slug}`}>{comparedToText(t, c.report)}</span></>}
                   value={
                     // Etikett unter der Zahl: bei 320 px bleibt dem Testnamen die Breite.
                     <span className="inline-flex flex-col-reverse items-end gap-1">
-                      {unsure && <span className="rounded-md bg-surface-raised px-1.5 py-0.5 text-[11px] font-semibold text-ink-secondary" title={t(`athleteToday.changes.verdict.${v}`)}>{t('athleteToday.changes.unsure')}</span>}
+                      {unsure && <span className="rounded-md bg-surface-raised px-1.5 py-0.5 text-[12px] font-semibold text-ink-secondary" title={t(`athleteToday.changes.verdict.${v}`)}>{t('athleteToday.changes.unsure')}</span>}
                       <span className={cn('inline-flex items-center gap-1 font-display text-[22px] leading-none font-semibold', tone)}>
                         {Icon && <Icon size={16} aria-hidden />}
                         {formatChange(c.slug, c.report, locale)}
@@ -286,9 +290,9 @@ function TodayWithData() {
             testId="today-gap"
             lead={<RowThumb><TrendingUp aria-hidden /></RowThumb>}
             title={today.gap ? axisLabel(today.gap.axisId, t, locale) : t('athleteToday.gap.title')}
-            sub={today.gap ? `${t('athleteToday.gap.title')} · ${t('look.today.percentile', { score: Math.round(today.gap.score ?? 0) })}` : t('athleteToday.gap.title')}
+            sub={today.gap ? `${t('athleteToday.gap.title')} · ${levelText(today.gap.score, t)}` : undefined}
           >
-            <p className="max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">{today.gap ? t('athleteToday.gap.body', { score: Math.round(today.gap.score ?? 0) }) : t(today.anyRated ? 'athleteToday.gap.none' : today.unrated > 0 ? 'overview.unrated' : 'athleteToday.gap.unknown', { count: today.unrated })}</p>
+            <p className="max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">{today.gap ? t('athleteToday.gap.body', { level: levelText(today.gap.score, t) }) : today.openGaps.length > 1 ? t('athleteToday.gap.several', { axes: today.openGaps.map((g) => axisLabel(g.axisId, t, locale)).join(', ') }) : t(today.anyRated ? 'athleteToday.gap.none' : today.unrated > 0 ? 'overview.unrated' : 'athleteToday.gap.unknown', { count: today.unrated })}</p>
             <Link to="/performance" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.gap.open')}</Link>
           </Disclosure>
         </RowGroup>

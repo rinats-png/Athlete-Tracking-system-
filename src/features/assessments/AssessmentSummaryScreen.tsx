@@ -1,6 +1,7 @@
 import { unvaluedAxis } from '@/domain/uncounted'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { localDay } from '@/domain/diary'
 import { ArrowLeft, FileText, TriangleAlert } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -44,7 +45,7 @@ export function AssessmentSummaryScreen() {
   if (!assessment) {
     return (
       <Panel className="p-6">
-        <p className="text-ink-secondary">{t('assessments.notFound')}</p>
+        <h1 className="section-title">{t('assessments.notFound')}</h1>
         <Button asChild variant="outline" size="sm" className="mt-4">
           <Link to="/diagnostik">{t('assessments.back')}</Link>
         </Button>
@@ -54,6 +55,9 @@ export function AssessmentSummaryScreen() {
 
   const results = resultsForAssessment(data, assessment.id)
   const progress = assessmentProgress(assessment, results)
+  // Ein nächster Termin, der schon vorbei ist, wird benannt.
+  const nextDate = assessment.nextAssessmentOn ?? nextAssessment(data.assessments, data.results).date
+  const nextIsPast = !!nextDate && nextDate < localDay()
   const missing = missingDimensions(results)
   const covered = coveredDimensions(results)
 
@@ -68,8 +72,8 @@ export function AssessmentSummaryScreen() {
 
       <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-        <span className="label-tag">{t('assessments.summary')}</span>
-        <h1 className="mt-1 font-display text-[28px] leading-tight font-semibold sm:text-[34px]">
+        <span className="eyebrow block">{t('assessments.summary')}</span>
+        <h1 className="font-display text-[32px] leading-[1.12] font-bold hyphens-auto [overflow-wrap:anywhere] sm:text-[40px]">
           {assessment.title ?? formatDate(assessment.performedOn, locale)}
         </h1>
         <p className="mt-1.5 text-[14px] text-ink-secondary">
@@ -87,13 +91,13 @@ export function AssessmentSummaryScreen() {
       </header>
 
       {missing.some((d) => unvaluedAxis(results, d)) && (
-        <p className="mb-4 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-snug text-ink-secondary">
+        <p className="mb-4 rounded-[var(--radius-card)] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-snug text-[color:var(--k-tone-note-ink)]">
           {t('analysis.unvaluedNote', { axes: missing.filter((d) => unvaluedAxis(results, d)).map((d) => t(`dimensions.${d}`)).join(', ') })}
         </p>
       )}
 
       {missing.some((d) => !unvaluedAxis(results, d)) && (
-        <p className="mb-4 flex gap-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-snug text-ink-secondary">
+        <p className="mb-4 flex gap-2 rounded-[var(--radius-card)] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-snug text-[color:var(--k-tone-note-ink)]">
           <TriangleAlert size={15} className="mt-px shrink-0" aria-hidden />
           <span>
             {t('assessments.summaryGaps', {
@@ -109,46 +113,50 @@ export function AssessmentSummaryScreen() {
           <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('assessments.noResults')}</p>
         ) : (
           <ScrollRegion label={t('assessments.results')}>
-            <table className="w-full min-w-[560px] text-[13px]">
-              <thead>
-                <tr className="border-b border-line text-left text-ink-muted">
-                  <th scope="col" className="px-4 py-2 font-medium">{t('table.test')}</th>
-                  <th scope="col" className="px-4 py-2 font-medium">{t('table.value')}</th>
-                  <th scope="col" className="px-4 py-2 font-medium">{t('table.percentile')}</th>
-                  <th scope="col" className="px-4 py-2 font-medium">{t('table.quality')}</th>
+            <table role="table" className="w-full text-[13px] hyphens-auto max-sm:block">
+              <thead role="rowgroup" className="max-sm:sr-only">
+                <tr role="row" className="border-b border-line text-left text-ink-muted">
+                  <th role="columnheader" scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.test')}</th>
+                  <th role="columnheader" scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.value')}</th>
+                  <th role="columnheader" scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.percentile')}</th>
+                  <th role="columnheader" scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.quality')}</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup" className="max-sm:block">
                 {results.map((result) => {
                   const test = getTest(result.testSlug)
                   const quality = assessQuality(result, data.profile)
                   const outlier = isOutlier(result, data.results)
                   const candidate = test && result.score != null ? lookupCandidate(result, ratingContextOf(data.profile)) : null
                   return (
-                    <tr key={result.id} className="border-b border-line last:border-b-0">
-                      <th scope="row" className="px-4 py-2.5 text-left font-normal">
+                    <tr role="row" key={result.id} className="border-b border-line last:border-b-0 max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:px-[18px] max-sm:py-3">
+                      <th role="rowheader" scope="row" className="py-2.5 pr-2 pl-[18px] text-left font-normal max-sm:p-0 max-sm:text-[15px] max-sm:font-semibold">
                         {pick(test?.name, locale) ?? result.testSlug}
                         {result.attemptSelection && (
-                          <span className="ml-1.5 text-[11px] text-ink-muted">
+                          <span className="ml-1.5 text-[12px] text-ink-muted">
                             ({t(`assessments.attempt.${result.attemptSelection}`)})
                           </span>
                         )}
                       </th>
-                      <td className="readout px-4 py-2.5 tabular-nums">
+                      <td role="cell" className="readout px-2 py-2.5 whitespace-nowrap tabular-nums max-sm:p-0 max-sm:text-right max-sm:text-[15px]">
                         {formatResultValue(result, locale, data.profile.unitSystem)}
                         <OutdatedMark result={result} />
                       </td>
-                      <td className="px-4 py-2.5 tabular-nums text-ink-secondary">
+                      <td
+                        role="cell"
+                        // Ohne Einordnung steht in der Zeilenliste kein verlorener Strich.
+                        className={cn('px-2 py-2.5 tabular-nums text-ink-secondary max-sm:col-span-2 max-sm:p-0 max-sm:pt-1', !candidate && 'max-sm:sr-only')}
+                      >
                         {candidate?.comparison.percentile != null && rankShort(candidate.comparison) ? rankShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
                         {candidate && (
-                          <span className="block text-[11px] text-ink-muted">
+                          <span className="block text-[12px] text-ink-muted">
                             {pick(candidate.comparison.entry.cohortLabel, locale)}
                             {isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
                           </span>
                         )}
                         {candidate && <RuleStatusNote result={result} context={ratingContextOf(data.profile)} />}
                       </td>
-                      <td className="px-4 py-2.5">
+                      <td role="cell" className="py-2.5 pr-[18px] pl-2 max-sm:col-span-2 max-sm:p-0">
                         <span
                           className={cn(
                             'text-[12px]',
@@ -176,9 +184,12 @@ export function AssessmentSummaryScreen() {
         <PanelHeader title={t('insights.nextAssessment')} />
         <div className="flex flex-wrap items-end gap-3 px-4 py-4">
           <label className="block">
-            <span className="label-tag">{t('assessments.nextDate')}</span>
+            <span className="label-tag block">{t('assessments.nextDate')}</span>
             <input
               type="date"
+              min={localDay()}
+              aria-invalid={nextIsPast || undefined}
+              aria-describedby={nextIsPast ? 'termin-vergangen' : undefined}
               value={
                 assessment.nextAssessmentOn ??
                 nextAssessment(data.assessments, data.results).date ??
@@ -187,7 +198,7 @@ export function AssessmentSummaryScreen() {
               onChange={(e) =>
                 saveAssessment({ ...assessment, nextAssessmentOn: e.target.value || null })
               }
-              className="mt-1.5 h-11 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 block h-11 field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
           <p className="max-w-[46ch] flex-1 text-[12px] leading-relaxed text-ink-muted">
@@ -195,6 +206,11 @@ export function AssessmentSummaryScreen() {
               ? t('assessments.nextFixed')
               : t('assessments.nextSuggested')}
           </p>
+          {nextIsPast && (
+            <p id="termin-vergangen" role="alert" className="w-full text-[13px] text-critical">
+              {t('assessments.nextPast')}
+            </p>
+          )}
         </div>
       </Panel>
 

@@ -2,8 +2,10 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { Panel } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { TestCard } from '@/features/shared/TestCard'
+import { MoreList } from '@/features/shared/TestRows'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -17,7 +19,16 @@ export function AreaScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
-  if (!AREAS.includes(area as Area)) return null
+  if (!AREAS.includes(area as Area)) {
+    return (
+      <Panel className="p-6">
+        <h1 className="section-title">{t('diag.areaNotFound')}</h1>
+        <Button asChild variant="outline" size="sm" className="mt-4">
+          <Link to="/diagnostik">{t('diag.eyebrow')}</Link>
+        </Button>
+      </Panel>
+    )
+  }
   const key = area as Area
   const main = disciplineById(data.profile.disciplineId)
   const all = testsForArea(key)
@@ -26,6 +37,9 @@ export function AreaScreen() {
   const rest = all.filter((test) => !ownSlugs.has(test.slug))
   const context = ratingContextOf(data.profile)
   const reminders = reminderSettingsOf(data.profile)
+  const card = (test: (typeof all)[number]) => (
+    <TestCard key={test.slug} slug={test.slug} results={data.results} context={context} reminders={reminders} />
+  )
 
   return (
     <>
@@ -38,29 +52,21 @@ export function AreaScreen() {
       <ScreenHeader eyebrow={t('diag.eyebrow')} title={t(`diag.areaTitle.${key}`)} intro={t('diag.areaIntro')} />
 
       {main && (
-        <section className="mb-6">
-          <h2 className="label-tag mb-2">
+        <section className="mb-7">
+          <h2 className="section-title">
             {t('diag.forYourSport')} · {pick(main.name, locale)}
           </h2>
           {own.length === 0 ? (
-            <p className="text-[13px] text-ink-secondary">{t('diag.noneInArea')}</p>
+            <p className="mt-2 text-[13px] text-ink-secondary">{t('diag.noneInArea')}</p>
           ) : (
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-              {own.map((test) => (
-                <TestCard key={test.slug} slug={test.slug} results={data.results} context={context} reminders={reminders} />
-              ))}
-            </div>
+            <MoreList grid items={own} limit={6} render={card} />
           )}
         </section>
       )}
 
       <section>
-        <h2 className="label-tag mb-2">{t('diag.allInArea')}</h2>
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {rest.map((test) => (
-            <TestCard key={test.slug} slug={test.slug} results={data.results} context={context} reminders={reminders} />
-          ))}
-        </div>
+        <h2 className="section-title">{t('diag.allInArea')}</h2>
+        <MoreList grid items={rest} limit={6} render={card} />
       </section>
     </>
   )

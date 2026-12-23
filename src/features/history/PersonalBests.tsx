@@ -48,7 +48,7 @@ export function PersonalBests({
         title={t('history.personalBests')}
         subtitle={t('history.personalBestsCount', { count: bests.length })}
       />
-      <ul className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
         {shown.map((best) => {
           const test = getTest(best.testSlug)
           const stale = isStale(best.result.performedAt)
@@ -58,11 +58,11 @@ export function PersonalBests({
                 to={`/tests/${best.testSlug}/details`}
                 className="flex min-h-16 flex-col justify-center gap-0.5 px-4 py-3 transition-colors hover:bg-surface-sunken"
               >
-                <span className="truncate text-[13px]">{pick(test?.name, locale) ?? best.testSlug}</span>
+                <span className="text-[13px] hyphens-auto [overflow-wrap:anywhere]">{pick(test?.name, locale) ?? best.testSlug}</span>
                 <span className="readout font-display text-[19px] leading-tight font-semibold tabular-nums">
                   {formatResultValue(best.result, locale, data.profile.unitSystem)}
                 </span>
-                <span className={cn('text-[11px]', stale ? 'text-warning' : 'text-ink-muted')}>
+                <span className={cn('text-[12px]', stale ? 'text-warning' : 'text-ink-muted')}>
                   {formatDate(best.result.performedAt, locale)}
                   {stale && ` · ${t('history.staleBest')}`}
                   {` · ${t('history.attempts', { count: best.attempts })}`}

@@ -8,11 +8,11 @@ import * as An from '../src/domain/analytics'
 import { groupStats, leadingMethod } from '../src/domain/groupStats'
 import { compareOnTest, comparableTests, groupAxisStats, compareOnAxes } from '../src/domain/groupCompare'
 import { groupHeatmap } from '../src/domain/groupHeatmap'
-import { requirementGap, biggestLever } from '../src/domain/requirementGap'
+import { requirementGap } from '../src/domain/requirementGap'
 import { cohortContribution, cohortStanding } from '../src/domain/communityCohort'
 import { coachProof } from '../src/domain/coachProof'
 import { parseReportedSets, reportedMoves, reportedSets, setsByExercise } from '../src/domain/assignmentReport'
-import { axisCoverage, missingAxesForScore, performanceScore } from '../src/domain/performanceScore'
+import { axisCoverage } from '../src/domain/performanceScore'
 import { axesByBasis, basisOf } from '../src/domain/comparisonBasis'
 import { buildMetric, confidenceFromSample, confidenceLabel, qualityFromSample } from '../src/domain/metricContract'
 import { isPersonalBest, radarProfile } from '../src/lib/scoring'
@@ -842,36 +842,16 @@ test.describe('Trend und Analyse', () => {
     return { groups, main: groups.reduce((best, g) => (g.length > best.length ? g : best), [] as RadarAxis[]), scored }
   }
 
-  test('A-25/40/41 Balance, Gesamtwert, Bündelung nach Grundlage', () => {
+  test('A-25/40/41 Abdeckung, Bündelung nach Grundlage', () => {
     const r = rng(25)
     let numbers = 0
     for (let i = 0; i < 600; i++) {
       const axes = randomAxes(r)
       const { groups, main, scored } = mainGroup(axes)
       expect(axesByBasis(axes).map((g) => g.length)).toEqual(groups.map((g) => g.length).sort((a, b) => b - a))
-      const s = performanceScore(axes)
-      close(s.ratedAxes, main.length, 0)
-      close(s.totalAxes, axes.length, 0)
-      close(s.otherBasisAxes, scored.length - main.length, 0)
-      close(s.coverage, main.length / axes.length, 1e-12)
-      close(s.measuredWithoutReference, axes.filter((a) => a.hasData && a.score == null).length, 0)
-      if (main.length >= 3) {
-        numbers++
-        close(s.value, Math.round(avg(main.map((a) => a.score!))), 0)
-        expect(s.provisional).toBe(main.length < axes.length || main[0].basis!.key.startsWith('m'))
-      } else expect(s.value).toBeNull()
-      close(missingAxesForScore(axes), Math.max(0, 3 - main.length), 0)
+      if (main.length >= 3) numbers++
       close(axisCoverage(axes).rated, scored.length, 0)
-      const b = An.performanceBalance(axes)
-      if (main.length >= 2) {
-        const v = main.map((a) => a.score!)
-        const spread = Math.max(...v) - Math.min(...v)
-        close(b.spread, spread, 0.0501)
-        close(b.balance, 100 - spread, 0.0501)
-        close(b.strongest?.score, Math.max(...v), 0)
-        close(b.weakest?.score, Math.min(...v), 0)
-      } else expect(b.balance).toBeNull()
-      expect(b.unmeasured).toEqual(axes.filter((a) => a.score == null && !a.hasData).map((a) => a.axisId))
+      close(axisCoverage(axes).measuredUnrated, axes.filter((a) => a.hasData && a.score == null).length, 0)
     }
     expect(numbers).toBeGreaterThan(100)
   })
@@ -1136,22 +1116,19 @@ test.describe('Gruppe und Team', () => {
     expect(c.pattern).toBe(false)
   })
 
-  test('A-54 Anforderungslücke: Hebel = Anforderung × (100 − Perzentil)', () => {
+  test('A-54 Anforderungslücke: feste Profilreihenfolge, keine verrechnete Zahl (P9)', () => {
     const r = rng(54)
     const weights = discipline.dimensionWeights as Record<string, number>
     for (let i = 0; i < 300; i++) {
       const axes = discipline.axisIds.map((id) => ({ axisId: id, dimension: null, score: r() < 0.2 ? null : Math.round(r() * 1000) / 10, testCount: 1, latestPerformedAt: null, hasData: true }) as RadarAxis)
       const gap = requirementGap(axes, discipline.id)
-      let previous = Infinity
+      const ids = gap.ranked.map((x) => x.axisId)
+      expect(ids).toEqual(discipline.axisIds.filter((id) => ids.includes(id)))
       for (const row of gap.ranked) {
-        const w = weights[row.dimension!]
-        close(row.leverage, w * (100 - row.score!), 0.0501)
-        expect(row.leverage!).toBeLessThanOrEqual(previous)
-        previous = row.leverage!
-        expect(row.open).toBe(w >= 0.7 && row.score! < 50)
+        expect(row).not.toHaveProperty('leverage')
+        expect(row.open).toBe(weights[row.dimension!] >= 0.7 && row.score! < 50)
       }
       close(gap.openCount, gap.ranked.filter((x) => x.open).length, 0)
-      expect(biggestLever(gap)?.axisId).toBe(gap.ranked[0]?.axisId)
       expect(gap.unmeasured.length).toBe(axes.filter((a) => a.score == null).length)
     }
     expect(disciplineById(discipline.id)).toBeTruthy()

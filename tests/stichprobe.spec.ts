@@ -9,6 +9,7 @@ import { formatDate } from '../src/lib/format'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
+import { getTest } from '../src/data/testCatalog'
 import { openGuest, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 
 /**
@@ -136,8 +137,9 @@ test('S-4 in der Oberfläche: bei Stufen fehlt die Spalte «% des besten Werts»
   const table = (name: string) => page.getByRole('group', { name }).getByRole('table')
   await expect(table('Standweitsprung')).toContainText('% des besten Werts')
   await expect(table('Standweitsprung')).toContainText('50')
-  const beep = page.getByRole('table').filter({ hasNotText: '% des besten Werts' }).filter({ hasText: 'Rang' })
+  const beep = table(getTest('beep_test_20m')!.name.de)
   await expect(beep).toHaveCount(1)
+  await expect(beep).not.toContainText('% des besten Werts')
   await expect(beep).toContainText('12')
   await expect(beep).not.toContainText(/null|NaN/)
 })
@@ -181,6 +183,10 @@ test.describe('S-5 Alter der Messung in Kalendertagen', () => {
     await expect(page.getByTestId('retest-weeks-6')).toBeVisible()
     await expect(page.getByTestId('retest-weeks-4')).toHaveCount(0)
     await page.goto('/diagnostik/bereich/strength')
+    // Die Liste zeigt zuerst sechs Karten.
+    const more = page.getByRole('button', { name: /weitere anzeigen$/ })
+    await expect(more.first()).toBeVisible()
+    while (await more.count()) await more.first().click()
     await expect(page.getByRole('article').filter({ has: page.locator('a[href="/tests/plank_hold/details"]') }).first()).toContainText(/fällig/i)
   })
 })
@@ -208,7 +214,9 @@ test.describe('Kraftverlauf nennt den Trainingstag', () => {
     await page.clock.setFixedTime(new Date('2026-02-10T00:00:00.000Z'))
     await openGuest(page)
     const at = '2026-02-02T06:00:00.000Z'
-    await seed(page, { workouts: [{ id: 'w1', day: '2026-02-02', title: 'Kraft', durationMin: null, rpe: null, diarySessionId: null, note: '', createdAt: at, updatedAt: at, exercises: [{ id: 'e1', exerciseKey: 'back_squat', customName: '', sets: [{ id: 's1', weightKg: 100, reps: 5, rir: 0 }] }] }] })
+    // Ein einzelner Punkt ist kein Verlauf: dazu eine zweite Einheit eine Woche später.
+    const unit = (id: string, day: string, weightKg: number) => ({ id, day, title: 'Kraft', durationMin: null, rpe: null, diarySessionId: null, note: '', createdAt: at, updatedAt: at, exercises: [{ id: `e-${id}`, exerciseKey: 'back_squat', customName: '', sets: [{ id: `s-${id}`, weightKg, reps: 5, rir: 0 }] }] })
+    await seed(page, { workouts: [unit('w1', '2026-02-02', 100), unit('w2', '2026-02-09', 102.5)] })
     await page.goto('/training')
     await expect(page.locator('svg title', { hasText: /kg$/ }).first()).toHaveText(/^2026-02-02: /)
   })

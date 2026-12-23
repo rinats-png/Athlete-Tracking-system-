@@ -59,7 +59,7 @@ export function ExerciseDetailScreen() {
       <SafetyNote ids={[e.id]} own={e.caution} testId="ex-safety" className="mb-4" />
 
       {load.length > 0 && (
-        <div data-testid="ex-caution" className="mb-4 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]">
+        <div data-testid="ex-caution" className="mb-4 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px]">
           <p className="mb-1 flex items-center gap-2 font-semibold"><AlertTriangle size={16} aria-hidden className="text-warning" />{t('lib.cautionTitle')}</p>
           <ul className="space-y-1 text-ink-secondary">{load.map((c) => <li key={c}>{t(`lib.caution.${c}`)}</li>)}</ul>
           <p className="mt-1 text-[12px] text-ink-muted">{t('lib.cautionNote')}</p>
@@ -132,7 +132,7 @@ export function ExerciseDetailScreen() {
             <div data-testid="ex-sport-transfer">
               <span className="label-tag">{t('lib.sportTransfer')}</span>
               <ul className="mt-1 flex flex-wrap gap-1.5">{x.sportTransfer.sports.map((s) => <li key={s} className="rounded-pill border border-line px-2.5 py-0.5 text-[12px]">{t(`lib.sportCode.${s}`)}</li>)}</ul>
-              <p className="mt-1 text-[11px] text-ink-muted">{t('plan.evidence.specificity', { level: t(`plan.specificity.${x.sportTransfer.evidence}`) })} · {t('plan.review.unreviewed')} · {t('lib.sportTransferNote')}</p>
+              <p className="mt-1 text-[12px] text-ink-muted">{t('plan.evidence.specificity', { level: t(`plan.specificity.${x.sportTransfer.evidence}`) })} · {t('plan.review.unreviewed')} · {t('lib.sportTransferNote')}</p>
             </div>
           )}
           <p className="text-[13px] text-ink-secondary"><span className="label-tag">{t('lib.sportsNote')}</span><br />{x.sportsNote}</p>

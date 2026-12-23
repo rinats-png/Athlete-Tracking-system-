@@ -208,7 +208,9 @@
     "phaseSet": "Série {{n}} sur {{of}}",
     "phaseRest": "Repos",
     "splitTime": "Zone chronométrée d’après les temps intermédiaires : {{time}} s",
-    "splitHint": "Saisis soit le temps de la zone chronométrée, soit les deux temps intermédiaires d’un sprint de 40 m."
+    "splitHint": "Saisis soit le temps de la zone chronométrée, soit les deux temps intermédiaires d’un sprint de 40 m.",
+    "showMore": "Afficher {{count}} de plus",
+    "showLess": "Afficher moins"
   },
   "history": {
     "title": "Historique",
@@ -680,7 +682,15 @@
     "lower_is_better": "Plus bas est mieux",
     "attempts": "Tentatives selon le protocole",
     "needs": "Requiert",
-    "bodyWeight": "Poids de corps dans le profil"
+    "bodyWeight": "Poids de corps dans le profil",
+    "measuredHead": "Qu’est-ce qui est mesuré ?",
+    "need": "Il te faut",
+    "compareRow": "Comparaison",
+    "ownMeasurements": "Tes mesures précédentes",
+    "guide": "Consignes",
+    "guideOpen": "Ouvrir",
+    "guideHint": "Consignes, comparaison et déroulement.",
+    "prepareStart": "Préparer le départ"
   },
   "emphasis": {
     "title": "Priorité",
@@ -809,10 +819,10 @@
     "axisUnmeasured": "pas encore mesuré",
     "strengths": "Tes points forts",
     "unrated": "Axes mesurés sans niveau : {{count}}. Les valeurs de comparaison disponibles ne suffisent pas ; chaque résultat en indique la raison.",
-    "noStrengths": "Les points forts demandent au moins trois axes mesurés.",
-    "potential": "Plus grand potentiel",
-    "potentialBody": "Le diagnostic réalisé montre ici la plus grande marge de progression.",
-    "potentialUnmeasured": "Ici, aucune mesure avec une valeur pour l’instant — la plus grande lacune du profil.",
+    "noStrengths": "Les points forts demandent au moins trois axes avec un niveau.",
+    "potential": "Niveau le plus bas",
+    "potentialBody": "Niveau le plus bas face à : {{group}}. Seuls les axes de ce groupe sont comparés.",
+    "potentialUnmeasured": "Il manque encore une mesure avec une valeur ici.",
     "openAnalysis": "Ouvrir l'analyse",
     "nextTest": "Prochain test recommandé",
     "lastResult": "Dernier résultat",
@@ -962,15 +972,6 @@
     },
     "firstToLast": "Première contre dernière mesure"
   },
-  "score": {
-    "title": "Synthèse",
-    "coverage": "d'après {{rated}} axes sur {{total}} avec référence sourcée",
-    "tooFew": "Une synthèse demande encore {{count}} axes de plus avec référence sourcée. À partir d'un ou deux axes, ce ne serait pas une synthèse, juste ces axes sous un autre nom.",
-    "measuredWithoutReference": "Tu as mesuré {{count}} axes de plus, mais ils n'ont pas de référence sourcée. Ils n'entrent pas dans le chiffre — comptés à zéro, ils te feraient paraître plus faible que mesuré.",
-    "caveat": "La moyenne des percentiles de tes axes par rapport au même groupe de comparaison. Ni un score de forme, ni un jugement sur ta personne, et non comparable entre sports.",
-    "provisional": "provisoire",
-    "otherBasis": "Axes situés par rapport à d'autres groupes : {{count}} (bases de comparaison au total : {{groups}}). Des percentiles de groupes différents ne sont pas réunis en un seul chiffre."
-  },
   "goal": {
     "title": "Ton objectif",
     "none": "Tu n'as pas fixé d'objectif pour ce test.",
@@ -1052,10 +1053,6 @@
     "cardSentenceDrop": "{{test}} : {{change}} — recul au-delà de ta propre variation.",
     "cardSentenceJudged": "Aucun changement au-delà de ta propre variation dans les tests évalués.",
     "cardSentenceNoComparison": "Aucune comparaison possible pour l’instant cette année."
-  },
-  "orb": {
-    "alt": "Profil de performance sous forme de figure : valeur {{score}}, d'après {{rated}} axes sur {{total}} avec référence sourcée.",
-    "altNoScore": "Profil de performance sous forme de figure. Une synthèse demande encore d'autres axes sourcés."
   },
   "actionOrb": {
     "open": "Ouvrir les actions rapides",
@@ -1156,20 +1153,19 @@
     "title": "Écart à l'exigence",
     "intro": "L'exigence de ta discipline face à ton profil mesuré, axe par axe.",
     "requirement": "Exigence",
-    "yours": "Toi",
+    "yours": "Ton niveau",
     "open": "ouvert",
-    "leverValue": "Levier {{value}}",
     "evidence_one": "d'après {{count}} mesure",
     "evidence_other": "d'après {{count}} mesures",
     "noDiscipline": "Sans discipline choisie, il n'y a pas d'exigence pour lire le profil. Choisis-en une dans ton profil.",
-    "unrated": "Mesurés, mais sans niveau :",
     "tooFew": "Dès qu'un axe de ta discipline est couvert, la comparaison s'affiche ici.",
     "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :",
     "pending": "KYDON n'a pas encore de mesure pour cela :",
     "unweighted": "Axes mesurés sans niveau d'exigence, donc non classés :",
     "where": "Ce que tu en tires est ton affaire — avec ton entraîneur.",
-    "all": "Classement complet",
-    "method": "Levier = niveau d'exigence de la discipline (0–1, un réglage par défaut de cette app, pas une valeur de la littérature) × marge (100 − percentile). « Ouvert » signifie : exigence à partir de {{req}} et percentile sous {{score}}."
+    "all": "Tous les axes",
+    "method": "L’ordre est celui du profil, pas un classement : des centiles issus de groupes différents ne se classent pas entre eux. « Ouvert » est une règle de KYDON sans source scientifique : exigence à partir de {{req}} et centile sous {{score}}.",
+    "unrated": "Mesurés, mais sans niveau :"
   },
   "competition": {
     "title": "Ta compétition",
@@ -1760,11 +1756,11 @@
       "sub_previous": "comparé à la mesure précédente"
     },
     "gap": {
-      "title": "Plus grand écart mesurable",
-      "body": "Dans le profil actuel, cet axe est au centile {{score}}, avec une exigence élevée de la discipline. Un écart mesurable n'est pas la cause de la performance en compétition.",
+      "title": "Ouvert face à l’exigence",
+      "body": "Dans le profil actuel, cet axe est classé « {{level}} », avec une exigence élevée de la discipline. Un écart mesurable n'est pas la cause de la performance en compétition.",
       "none": "Dans le profil actuel, aucun axe à exigence élevée n'est sous le milieu de la référence.",
-      "unknown": "Pas encore déterminable.",
-      "open": "Vers le profil de performance"
+      "open": "Vers le profil de performance",
+      "unknown": "Pas encore déterminable."
     },
     "session": {
       "title": "Séance du jour",
@@ -1801,7 +1797,8 @@
       "focus": "Au programme aujourd’hui",
       "weekTitle": "Ta semaine",
       "weekCount": "{{done}} / {{planned}} séances",
-      "weekCountNoPlan": "{{done}} séances",
+      "weekCountNoPlan_one": "{{count}} séance",
+      "weekCountNoPlan_other": "{{count}} séances",
       "activeMinutes": "min d’activité cette semaine",
       "start": "Démarrer la séance"
     },
@@ -2092,8 +2089,7 @@
   "look": {
     "info": "En savoir plus",
     "today": {
-      "missed": "manquée · la rattraper ?",
-      "percentile": "Percentile {{score}}"
+      "missed": "manquée · la rattraper ?"
     }
   },
   "own": {
@@ -2311,7 +2307,7 @@
     "matrix": {
       "noData": "pas de données",
       "open": "Ouvrir la heatmap",
-      "sub": "Centile par axe, plus foncé signifie plus élevé",
+      "sub": "Niveau par axe, plus foncé signifie plus élevé",
       "title": "Heatmap de l'équipe"
     },
     "pattern": {
@@ -2328,12 +2324,12 @@
       "title": "À voir en premier"
     },
     "reason": {
-      "declining_one": "Évolution en baisse : {{test}}",
-      "declining_other": "Évolution en baisse sur {{count}} tests",
       "no_assessment": "Pas encore de mesure",
       "overdue": "Mesure en retard",
       "overdueDays": "Mesure en retard depuis {{days}} jours",
-      "thin_data": "Données encore minces"
+      "thin_data": "Données encore minces",
+      "declining_one": "Évolution en baisse : {{test}}",
+      "declining_other": "Évolution en baisse sur {{count}} tests"
     },
     "status": {
       "athletes_one": "{{count}} athlète",
@@ -2369,5 +2365,9 @@
   },
   "testDay": {
     "plural": "Journées de tests"
+  },
+  "result": {
+    "vsPrevious": "par rapport à la dernière mesure",
+    "vsAverage": "par rapport à la moyenne des {{count}} précédentes"
   }
 }

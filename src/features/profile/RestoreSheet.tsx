@@ -81,7 +81,7 @@ export function RestoreSheet({ file, onClose }: { file: ImportOutcome; onClose: 
         </p>
 
         {foreign && (
-          <label className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-warning/40 bg-warning/10 px-3 py-2" data-testid="restore-foreign">
+          <label className="flex items-start gap-3 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2" data-testid="restore-foreign">
             <input type="checkbox" className="mt-1 size-5 shrink-0" checked={foreignOk} onChange={(e) => setForeignOk(e.target.checked)} />
             <span>{t('restore.foreign')}</span>
           </label>

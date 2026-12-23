@@ -208,7 +208,9 @@
     "phaseSet": "Serie {{n}} van {{of}}",
     "phaseRest": "Rust",
     "splitTime": "Meetstuk uit de tussentijden: {{time}} s",
-    "splitHint": "Vul de tijd van het meetstuk in, of beide tussentijden van een sprint van 40 m."
+    "splitHint": "Vul de tijd van het meetstuk in, of beide tussentijden van een sprint van 40 m.",
+    "showMore": "Nog {{count}} tonen",
+    "showLess": "Minder tonen"
   },
   "history": {
     "title": "Historie",
@@ -680,7 +682,15 @@
     "lower_is_better": "Lager is beter",
     "attempts": "Pogingen volgens protocol",
     "needs": "Vereist",
-    "bodyWeight": "Lichaamsgewicht in profiel"
+    "bodyWeight": "Lichaamsgewicht in profiel",
+    "measuredHead": "Wat wordt gemeten?",
+    "need": "Je hebt nodig",
+    "compareRow": "Vergelijking",
+    "ownMeasurements": "Je eerdere metingen",
+    "guide": "Uitleg",
+    "guideOpen": "Openen",
+    "guideHint": "Uitleg, vergelijking en uitvoering.",
+    "prepareStart": "Start voorbereiden"
   },
   "emphasis": {
     "title": "Accent",
@@ -809,10 +819,10 @@
     "axisUnmeasured": "nog niet gemeten",
     "strengths": "Je sterke punten",
     "unrated": "Gemeten assen zonder niveau: {{count}}. De beschikbare vergelijkingswaarden zijn daarvoor niet voldoende; elk resultaat noemt de reden.",
-    "noStrengths": "Sterke punten vereisen minstens drie gemeten assen.",
-    "potential": "Grootste potentieel",
-    "potentialBody": "De diagnostiek tot nu toe toont hier de meeste ruimte voor verbetering.",
-    "potentialUnmeasured": "Hier ontbreekt nog elke meting met een waarde — het grootste gat in het profiel.",
+    "noStrengths": "Sterke punten vereisen minstens drie assen met een niveau.",
+    "potential": "Laagste stand",
+    "potentialBody": "Laagste stand ten opzichte van: {{group}}. Alleen assen van deze groep worden vergeleken.",
+    "potentialUnmeasured": "Hier ontbreekt nog een meting met een waarde.",
     "openAnalysis": "Analyse openen",
     "nextTest": "Volgende aanbevolen test",
     "lastResult": "Laatste resultaat",
@@ -962,15 +972,6 @@
     },
     "firstToLast": "Eerste tegenover laatste meting"
   },
-  "score": {
-    "title": "Samenvatting",
-    "coverage": "uit {{rated}} van {{total}} assen met een gedocumenteerde referentie",
-    "tooFew": "Een samenvatting vereist nog {{count}} assen meer met een gedocumenteerde referentie. Uit één of twee assen zou het geen samenvatting zijn, alleen die assen onder een andere naam.",
-    "measuredWithoutReference": "Je hebt {{count}} verdere assen gemeten, maar daarvoor bestaat geen gedocumenteerde referentie. Ze gaan niet in het getal — als nul geteld zou je er slechter uitzien dan je bent gemeten.",
-    "caveat": "Het gemiddelde van de percentielen van je assen tegenover dezelfde vergelijkingsgroep. Geen fitheidsscore, geen oordeel over jou, en niet vergelijkbaar tussen sporten.",
-    "provisional": "voorlopig",
-    "otherBasis": "Assen tegenover andere vergelijkingsgroepen: {{count}} (vergelijkingsgrondslagen in totaal: {{groups}}). Percentielen van verschillende groepen worden niet tot één getal samengevoegd."
-  },
   "goal": {
     "title": "Je doel",
     "none": "Je hebt voor deze test geen doel gesteld.",
@@ -1052,10 +1053,6 @@
     "cardSentenceDrop": "{{test}}: {{change}} — daling boven je eigen variatie.",
     "cardSentenceJudged": "Bij geen beoordeelde test een verandering boven je eigen variatie.",
     "cardSentenceNoComparison": "Dit jaar is nog geen vergelijking mogelijk."
-  },
-  "orb": {
-    "alt": "Prestatieprofiel als vorm: waarde {{score}}, uit {{rated}} van {{total}} assen met een gedocumenteerde referentie.",
-    "altNoScore": "Prestatieprofiel als vorm. Een samenvatting vereist nog meer gedocumenteerde assen."
   },
   "actionOrb": {
     "open": "Snelle acties openen",
@@ -1156,20 +1153,19 @@
     "title": "Eisenkloof",
     "intro": "De eis van je discipline tegenover je gemeten profiel, as voor as.",
     "requirement": "Eis",
-    "yours": "Jij",
+    "yours": "Jouw niveau",
     "open": "open",
-    "leverValue": "Hefboom {{value}}",
     "evidence_one": "uit {{count}} meting",
     "evidence_other": "uit {{count}} metingen",
     "noDiscipline": "Zonder gekozen discipline is er geen eis om het profiel tegen af te lezen. Kies er een in je profiel.",
-    "unrated": "Gemeten, maar zonder niveau:",
     "tooFew": "Zodra één as van je discipline is gedekt, verschijnt hier de vergelijking.",
     "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:",
     "pending": "Hiervoor heeft KYDON nog geen meetwaarde:",
     "unweighted": "Metrische assen zonder eisniveau, dus niet gerangschikt:",
     "where": "Wat daaruit volgt, is jouw beslissing — met je trainer.",
-    "all": "Volledige rangschikking",
-    "method": "Hefboom = eisniveau van de discipline (0–1, een standaardwaarde van deze app, geen literatuurwaarde) × ruimte (100 − percentiel). “Open” betekent: eis vanaf {{req}} en percentiel onder {{score}}."
+    "all": "Alle assen",
+    "method": "De volgorde is die van het profiel, geen rangorde: percentielen uit verschillende vergelijkingsgroepen kun je niet tegen elkaar rangschikken. ‘Open’ is een regel van KYDON zonder studiebron: eis vanaf {{req}} en percentiel onder {{score}}.",
+    "unrated": "Gemeten, maar zonder niveau:"
   },
   "competition": {
     "title": "Je wedstrijd",
@@ -1760,11 +1756,11 @@
       "sub_previous": "vergeleken met de meting ervoor"
     },
     "gap": {
-      "title": "Grootste meetbare kloof",
-      "body": "In het huidige profiel ligt deze as op percentiel {{score}}, bij een hoge eis van de discipline. Een meetbare kloof is geen oorzaak van de wedstrijdprestatie.",
+      "title": "Open ten opzichte van de eis",
+      "body": "In het huidige profiel is deze as ingedeeld als ‘{{level}}’, bij een hoge eis van de discipline. Een meetbare kloof is geen oorzaak van de wedstrijdprestatie.",
       "none": "In het huidige profiel ligt geen as met een hoge eis onder het midden van de referentie.",
-      "unknown": "Nog niet te bepalen.",
-      "open": "Naar het prestatieprofiel"
+      "open": "Naar het prestatieprofiel",
+      "unknown": "Nog niet te bepalen."
     },
     "session": {
       "title": "Sessie van vandaag",
@@ -1801,7 +1797,8 @@
       "focus": "Vandaag in focus",
       "weekTitle": "Jouw week",
       "weekCount": "{{done}} / {{planned}} trainingen",
-      "weekCountNoPlan": "{{done}} trainingen",
+      "weekCountNoPlan_one": "{{count}} training",
+      "weekCountNoPlan_other": "{{count}} trainingen",
       "activeMinutes": "min actief deze week",
       "start": "Training starten"
     },
@@ -2092,8 +2089,7 @@
   "look": {
     "info": "Meer info",
     "today": {
-      "missed": "gemist · inhalen?",
-      "percentile": "Percentiel {{score}}"
+      "missed": "gemist · inhalen?"
     }
   },
   "own": {
@@ -2311,7 +2307,7 @@
     "matrix": {
       "noData": "geen gegevens",
       "open": "Heatmap openen",
-      "sub": "Percentiel per as, donkerder betekent hoger",
+      "sub": "Niveau per as, donkerder betekent hoger",
       "title": "Team-heatmap"
     },
     "pattern": {
@@ -2328,12 +2324,12 @@
       "title": "Eerst bekijken"
     },
     "reason": {
-      "declining_one": "Verloop daalt: {{test}}",
-      "declining_other": "Verloop daalt bij {{count}} tests",
       "no_assessment": "Nog geen meting",
       "overdue": "Meting achterstallig",
       "overdueDays": "Meting {{days}} dagen achterstallig",
-      "thin_data": "Gegevens nog dun"
+      "thin_data": "Gegevens nog dun",
+      "declining_one": "Verloop daalt: {{test}}",
+      "declining_other": "Verloop daalt bij {{count}} tests"
     },
     "status": {
       "athletes_one": "{{count}} atleet",
@@ -2369,5 +2365,9 @@
   },
   "testDay": {
     "plural": "Testdagen"
+  },
+  "result": {
+    "vsPrevious": "t.o.v. de vorige meting",
+    "vsAverage": "t.o.v. het gemiddelde van de {{count}} ervoor"
   }
 }

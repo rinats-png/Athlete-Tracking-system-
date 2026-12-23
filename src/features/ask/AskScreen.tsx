@@ -9,6 +9,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { answer, askableTests, QUESTIONS, type Fact, type QuestionKey } from '@/domain/askKydon'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
+import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { PhraseButton } from '@/components/PhraseButton'
 
@@ -33,8 +34,15 @@ export function AskScreen() {
   )
   const name = (s: string) => pick(getTest(s)?.name, locale) ?? s
 
+  // Ohne Tausendertrenner, damit eine Zahl als eine Zahl lesbar bleibt. «count» und «n» steuern die Mehrzahl und bleiben Zahlen.
+  const shown = (v: unknown): unknown => {
+    if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) return formatDate(v, locale)
+    return typeof v === 'number' && !Number.isInteger(v) ? new Intl.NumberFormat(locale, { maximumFractionDigits: 2, useGrouping: false }).format(v) : v
+  }
+
   const text = (f: Fact): string => {
-    const p: Record<string, unknown> = { ...f.params }
+    // Die Fakten bleiben roh (der Zahlenwächter prüft gegen sie); nur die Anzeige folgt der Sprache.
+    const p: Record<string, unknown> = Object.fromEntries(Object.entries(f.params).map(([k, v]) => [k, shown(v)]))
     if (typeof p.slug === 'string') p.name = name(p.slug)
     let key = `ask.fact.${f.key}`
     if (f.key === 'verdict' || f.key === 'changed') key = `ask.fact.${f.key}_${String(p.verdict)}`
@@ -96,7 +104,7 @@ export function AskScreen() {
             </Link>
           </p>
         )}
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('ask.note')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('ask.note')}</p>
       </Panel>
     </div>
   )

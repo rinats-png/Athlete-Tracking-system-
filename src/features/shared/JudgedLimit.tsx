@@ -8,7 +8,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /** Die Grenze hinter einem Änderungsurteil im Bericht, mit Herkunft, wo sie aus einer Studie stammt. */
-export function JudgedLimit({ result, judged }: { result: StoredResult; judged: Pick<ChangeReport, 'verdict' | 'basis' | 'detectable' | 'detectablePercent' | 'changePercent' | 'difference' | 'base'> }) {
+export function JudgedLimit({ result, judged, short = false }: { result: StoredResult; judged: Pick<ChangeReport, 'verdict' | 'basis' | 'detectable' | 'detectablePercent' | 'changePercent' | 'difference' | 'base'>; /** Nur Grenze und Anzahl; die Erklärung (`development.limit.shortNote`) steht einmal darunter. */ short?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
@@ -17,8 +17,8 @@ export function JudgedLimit({ result, judged }: { result: StoredResult; judged: 
   const literature = judged.basis === 'published' ? publishedErrorFor(result, ratingContextOf(data.profile), earlier) : null
   const limit = formatLimit(result.testSlug, judged, locale)
   return (
-    <span className="block text-[11px] text-ink-muted" data-testid="judged-limit">
-      {literature ? t('development.limit.published', { limit }) : t('development.limit.own', { limit, count: earlier.length })}
+    <span className="block text-[12px] text-ink-muted" data-testid="judged-limit">
+      {literature ? t('development.limit.published', { limit }) : t(short ? 'development.limit.short' : 'development.limit.own', { limit, count: earlier.length })}
       {literature && (
         <>
           {' '}

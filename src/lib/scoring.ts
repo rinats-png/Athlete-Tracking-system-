@@ -264,6 +264,7 @@ export function radarProfile(
       latestPerformedAt: entry.latest,
       hasData: entry.measured > 0,
       basis: lead?.basis ?? null,
+      scoredAt: used.map((s) => s.performedAt).sort().at(-1) ?? null,
       otherBasisTests: entry.scores.length - used.length,
     }
   })

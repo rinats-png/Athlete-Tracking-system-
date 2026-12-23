@@ -18,7 +18,7 @@ export function MetricMeta({ metric, className }: { metric: Pick<DerivedMetric<u
   const warnings = metric.warnings.filter((w) => w !== 'insufficient_data' || metric.value == null)
   return (
     <p
-      className={cn('text-[11px] leading-relaxed text-ink-muted', metric.confidenceLabel === 'LOW' && 'text-warning', className)}
+      className={cn('text-[12px] leading-relaxed text-ink-muted', metric.confidenceLabel === 'LOW' && 'text-warning', className)}
       title={t('metric.algorithm', { algorithm: metric.algorithm, version: metric.algorithmVersion })}
       data-testid="metric-meta"
     >

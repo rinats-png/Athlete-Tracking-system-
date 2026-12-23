@@ -81,7 +81,7 @@ export function TimeReminderPanel({ block }: { block: StoredTrainingBlock }) {
             {!push && <Link to="/verlauf/erinnerungen" data-testid="reminder-push-link" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('cal.remind.pushLink')}</Link>}
           </>
         )}
-        <p className="text-[11px] text-ink-muted">{t('cal.remind.icsNote')}</p>
+        <p className="text-[12px] text-ink-muted">{t('cal.remind.icsNote')}</p>
       </div>
     </Panel>
   )

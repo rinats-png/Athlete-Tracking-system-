@@ -30,7 +30,7 @@ export function RestRing({ leftS, totalS, next, nextImage = null, elapsedS = nul
   const frac = totalS > 0 ? Math.min(1, Math.max(0, leftS / totalS)) : null
   return (
     <StagePortal>
-    <div role="dialog" aria-modal="false" aria-label={t('workout.rest.title')} data-testid="setlog-rest" className={cn(STAGE_SCENE, 'z-[70] items-center pb-[max(1.5rem,env(safe-area-inset-bottom))]')}>
+    <div role="dialog" aria-modal="true" aria-label={t('workout.rest.title')} data-testid="setlog-rest" className={cn(STAGE_SCENE, 'z-[70] items-center pb-[max(1.5rem,env(safe-area-inset-bottom))]')}>
       {/* Gesamtzeit oben mittig (A5), an derselben Stelle wie im Satz-Vollbild. */}
       <div className="flex h-11 w-full max-w-md shrink-0 items-center justify-center">
         {elapsedS != null && <StageTotal seconds={elapsedS} testId="rest-elapsed" />}

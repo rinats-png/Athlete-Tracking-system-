@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { useLocale } from '@/features/shared/useLocale'
@@ -5,8 +6,10 @@ import { procedureFor } from '@/data/testProcedure'
 import type { Bilingual, TestProcedure } from '@/data/testProcedure'
 import type { TestDefinition } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
+import { cn } from '@/lib/utils'
 import type { AppLocale } from '@/i18n/locales'
 import { TestImage } from './TestImage'
+import { heatSensitive, needsEffortConfirmation } from './preparation'
 
 /**
  * Die Durchführungsvorschrift zu einem Test.
@@ -20,42 +23,128 @@ import { TestImage } from './TestImage'
  * gekennzeichnet. Ohne diese Kennzeichnung läse sich ein allgemeiner
  * Hinweis wie ein geprüftes Protokoll.
  */
-export function ProcedurePanel({ test }: { test: TestDefinition }) {
+export function ProcedurePanel({ test, bare = false }: { test: TestDefinition; bare?: boolean }) {
+  // `bare`: in der Aufklappkarte. Die ausführliche Vorschrift bleibt darin noch
+  // einmal zugeklappt — vor der ersten Messung steht die Karte offen, und Zweck,
+  // Aufbau und Abbruch stehen schon darüber.
   const { t } = useTranslation()
   const { source } = procedureFor(test)
+  const Frame = bare ? 'details' : Panel
+  const header = (
+    <PanelHeader
+      title={t('procedure.title')}
+      subtitle={t('procedure.intro')}
+      action={source === 'generic' ? <span className="label-tag">{t('procedure.genericTag')}</span> : undefined}
+    />
+  )
 
   return (
-    <Panel>
-      <PanelHeader
-        title={t('procedure.title')}
-        subtitle={t('procedure.intro')}
-        action={source === 'generic' ? <span className="label-tag">{t('procedure.genericTag')}</span> : undefined}
-      />
+    <Frame className={bare ? 'group/procedure' : undefined}>
+      {bare ? (
+        <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-2 pr-[18px] [&::-webkit-details-marker]:hidden">
+          <span className="min-w-0 flex-1">{header}</span>
+          <ChevronDown size={18} aria-hidden className="mt-4 shrink-0 text-accent-text transition-transform group-open/procedure:rotate-180" />
+        </summary>
+      ) : header}
       {source === 'generic' && (
         <p className="border-b border-line px-4 py-2 text-[12px] text-ink-muted">{t('procedure.genericHint')}</p>
       )}
       <ProcedureBody test={test} />
-    </Panel>
+    </Frame>
   )
 }
 
 /**
- * Dieselbe Vorschrift während der Durchführung: zugeklappt, weil dort das
- * Formular die Hauptsache ist — aber erreichbar, ohne die Seite zu wechseln
- * und die begonnene Eingabe zu verlieren.
+ * Abbruchhinweise, Warnzeichen, Hitze und Eignungssatz — IMMER offen, nie
+ * hinter einem Aufklappen: wer vor einem Test bestätigt, sie gelesen zu haben,
+ * muss sie gesehen haben.
+ *
+ * `part` teilt sie auf der Detailseite: das Dringende (`urgent`) steht vor der
+ * Starttaste, der Rest darunter.
  */
-export function ProcedureDetails({ test }: { test: TestDefinition }) {
+export function SafetyNotice({ test, part, field = false, inGuide = false }: {
+  test: TestDefinition
+  part?: 'urgent' | 'rest'
+  /** Durchführung: der Kasten IST die Angabe «abort» der Vorbereitung. */
+  field?: boolean
+  /** Die Anleitung steht gerade offen da: ihre Sätze nicht ein zweites Mal. */
+  inGuide?: boolean
+}) {
   const { t } = useTranslation()
-  const { source } = procedureFor(test)
+  const locale = useLocale()
+  const { procedure, source } = procedureFor(test)
+  const gated = needsEffortConfirmation(test)
+  const hot = heatSensitive(test)
+  const frame = 'rounded-[14px] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-relaxed break-words hyphens-auto text-[color:var(--k-tone-note-ink)]'
+  // Braucht der Versuch eine zweite Person, steht das offen da — nicht nur in
+  // der zugeklappten Anleitung. Die Sätze sind die des Katalogs.
+  const fromGuide = inGuide ? undefined : test.instructions
+  // Der Aufbau nennt den Spotter schon unter «Material»: hier nur der Verweis.
+  const spotter = /spotter/i.test(procedure.setup?.en ?? '')
+  const spotting = [
+    /spotting/i.test(test.instructions.en) ? fromGuide : undefined,
+  ].filter((item) => item != null)
+  // Was vor oder beim Test zu beachten ist: Wettkampfnähe, Befestigen des
+  // Judogi, Wind. Steht die Anleitung offen, ist es dort zu lesen.
+  const notes = [
+    /week before|secure the judogi|\bwind\b/i.test(test.instructions.en) ? fromGuide : undefined,
+    ...procedure.standardise.filter((item) => /heat/i.test(item.en) && /\bwind\b/i.test(item.en)),
+  ].filter((item) => item != null && !spotting.includes(item))
+  const urgent = (
+    <>
+      {spotter && <p className="font-semibold">{t('prep.spotter')}</p>}
+      {spotting.map((item) => <p key={item.de} className="font-semibold">{pick(item, locale)}</p>)}
+      {gated && <p className="font-semibold">{t('prep.warningSigns')}</p>}
+      {hot && <p className="mt-1.5">{t('prep.heat')}</p>}
+    </>
+  )
+
+  if (part === 'urgent') {
+    return (
+      <div className={cn(frame, 'px-3 py-2 leading-snug [&_p+p]:mt-1')} data-testid="safety-urgent">
+        {urgent}
+      </div>
+    )
+  }
+
+  const body = (
+    <>
+      {procedure.abort.length > 0 && (
+        <ul className="mt-1 space-y-1">
+          {procedure.abort.map((item) => (
+            <li key={item.de}>{pick(item, locale)}</li>
+          ))}
+        </ul>
+      )}
+      {!part && (gated || hot || spotter || spotting.length > 0) && <div className="mt-2">{urgent}</div>}
+      {notes.map((item) => <p key={item!.de} className="mt-2">{pick(item!, locale)}</p>)}
+      <p className="mt-2">{t('prep.suitabilityNote')}</p>
+    </>
+  )
+
+  const title = (
+    <>
+      {t('prep.abort')}
+      {source === 'generic' && <span className="ml-1.5 text-[12px] font-normal">({t('procedure.genericTag')})</span>}
+    </>
+  )
 
   return (
-    <details className="border-t border-line">
-      <summary className="cursor-pointer px-4 py-2.5 text-[13px] font-semibold">
-        {t('procedure.title')}
-        {source === 'generic' && <span className="label-tag ml-2">{t('procedure.genericTag')}</span>}
-      </summary>
-      <ProcedureBody test={test} />
-    </details>
+    <div className={frame} data-testid="safety-notice" data-field={field ? 'abort' : undefined}>
+      {field ? (
+        // Liste aus einem Begriff und seiner Angabe, wie in der Vorbereitung.
+        // Die Überschrift bleibt eine: in <dt> darf kein <h2> stehen.
+        <dl>
+          <dt><span role="heading" aria-level={2} className="block text-[15px] leading-snug font-bold">{title}</span></dt>
+          <dd>{body}</dd>
+        </dl>
+      ) : (
+        <>
+          {(procedure.abort.length > 0 || gated || hot) && <h2 className="text-[15px] leading-snug font-bold">{title}</h2>}
+          {body}
+        </>
+      )}
+    </div>
   )
 }
 
@@ -79,7 +168,7 @@ function ProcedureBody({ test }: { test: TestDefinition }) {
         </p>
       )}
       <ProcedureContent procedure={procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted" data-testid="procedure-house-rule">
+      <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted" data-testid="procedure-house-rule">
         {t('procedure.houseRule')}
       </p>
     </>
@@ -124,7 +213,7 @@ export function ProcedureContent({ procedure, image }: { procedure: TestProcedur
         )}
       </dl>
       {procedure.origin && (
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">
           {t('procedure.origin', { origin: procedure.origin })}
         </p>
       )}
@@ -157,7 +246,7 @@ function Block({
             </li>
           ))}
         </ul>
-        {note && <p className="mt-2 text-[11px] text-ink-muted">{note}</p>}
+        {note && <p className="mt-2 text-[12px] text-ink-muted">{note}</p>}
       </dd>
     </div>
   )

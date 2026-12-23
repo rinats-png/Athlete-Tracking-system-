@@ -49,7 +49,7 @@ export function AdminBroadcast() {
             value={title}
             maxLength={60}
             onChange={(e) => setTitle(e.target.value)}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
         </label>
         <label className="block">
@@ -117,7 +117,7 @@ export function AdminRelease() {
       <div className="space-y-3 px-4 py-3">
         <label className="block">
           <span className="label-tag">Kennung der Fassung</span>
-          <input type="text" value={id} maxLength={14} onChange={(e) => setId(e.target.value)} className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="text" value={id} maxLength={14} onChange={(e) => setId(e.target.value)} className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <Button variant="outline" size="sm" disabled={busy || id.trim().length === 0} onClick={() => void send()}>
           <Send size={14} aria-hidden />

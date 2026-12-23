@@ -18,6 +18,34 @@ Stand: 23. Dezember 2026
 
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
+## Stand 23.12. abends — Design gesamt (`cloud/s-design-basis12`)
+
+| Offen | Wartet auf |
+|---|---|
+| 94 Ansichten gebaut, keine abgenommen | unabhängige Gesamtprüfung (Koordination) |
+| `abnahme-trainer-formeln:63` rot: Strain 8.818 (aus ungerundeter Monotonie) statt 8.820 (Prüffall rechnet mit 2,45) | Entscheidung Bewertung/Formeln; Design hat die Rechnung nicht geändert |
+| `abnahme-ladezeit:166` einmal auf CI rot (Englisch statt Französisch), lokal 15 von 15 grün | Beobachten |
+| Voller Lauf im Profil desktop fehlt | Integrationsstand |
+
+## Stand 23.12. — Leistungsprofil ohne Fremdvergleich (`cloud/b-profil`)
+
+Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppenansicht ([Bestand, Entwurf, acht Fragen](design/PROFIL-BEZUGSGROESSEN.md)). Auf den vorläufigen Designstand zusammengeführt (zuletzt `00c6e863`). Nicht abgenommen.
+
+| Offen | Wartet auf |
+|---|---|
+| Zwei Prüffälle zum Literaturwert rot seit dem neuen Messfehler-Stand | Sitzung Entwicklung und Design |
+| Betreibervorgabe 23.12. 13:00 (Profil nie leer ohne Norm) eingebaut (`fc2cf5a5`), Bilder in `docs/design/profil-bezug-bilder/`; Quartile ab 120 Personen noch nicht | Abnahme; Referenzen |
+| Bei «erst eine Messung»: Ziel setzen und zweiten Termin planen (`8242d8e8`), im Designstand `6a978527` enthalten; Gestaltung von `src/features/profil` liegt jetzt bei Design | Abnahme; Design |
+| Am Designstand `6a978527` rot: `design-befunde:92` (Stufenkarte fehlt ohne Vergleichsgruppe) und `design-nachpruefung:171` (Wiederholungskarte steht unter der Entwicklung). Ergebnisbildschirm, Anpassung bei Design | Design |
+| P9 umgesetzt: keine Rangziffer, keine «Hebel»-Zahl, feste Profilreihenfolge in Karte, Trainerübersicht, «Heute», Leistungsprofil, Planvorschlag und Empfehlung: Bestätigung | Abnahme |
+| Preistext zur Anforderungslücke («am meisten bringt») verspricht eine Rangfolge, die es nicht mehr gibt | Betreiber |
+| Schwerpunktwahl bei mehreren offenen Achsen (Planvorschlag, Empfehlung): am Bildschirm ungeprüft, weil zurzeit keine zwei Achsen eine Einstufung haben | Abnahme |
+| `cloud/b-methoden-regeln` nicht eingemischt (22 Konflikte); beim Zusammenführen muss die Wahl hinter `adviceMode()` bleiben | Integration |
+| 31 rote Prüffälle (Abnahme, Literaturwert, Speicher voll) waren schon vor P9 rot | Integration und Design |
+| `design-system` «Demobestand: Netz oder Grund» zählt vor dem nachgeladenen Netz und ist gelegentlich rot | Sitzung Design |
+| «Wieder zu testen» ohne eigenen Abstand: Profil nennt die KYDON-Vorgabe, Ergebnis keinen Termin | Koordination |
+| Trainerliste, Export, Teilbild und Trainingsschwerpunkte zeigen ohne Einstufung weiter nichts | Koordination |
+| Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 
 ## Stand 23.12., 19:00 — was offen ist ([Bericht](sprint/berichte/2026-12-23_1900.md))
 

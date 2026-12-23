@@ -1,27 +1,25 @@
-import { OutdatedNote } from '@/features/shared/OutdatedNote'
-import { useMemo, useState } from 'react'
+import { levelText } from '@/features/shared/levelText'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { Row as UiRow, RowGroup } from '@/components/ui/Row'
-import { SegmentedControl } from '@/components/ui/SegmentedControl'
-import { RadarProfile } from '@/components/charts/RadarProfile'
+import { BezugsProfil } from '@/features/profil/BezugsProfil'
+import { Schwerpunkte } from '@/features/profil/Schwerpunkte'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { LatestTrend } from './LatestTrend'
 import { useLocale } from '@/features/shared/useLocale'
 import { confidenceTone } from '@/features/today/AthleteToday'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { athleteToday } from '@/domain/performanceView'
-import { radarProfile } from '@/lib/scoring'
 import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
-import type { AxisBasis, ScoreMode } from '@/types/domain'
-import { ratingContextOf, ratingFromPercentile } from '@/domain/referenceSelection'
+import type { AxisBasis } from '@/types/domain'
 import { formatNumber } from '@/lib/format'
 
 /**
@@ -38,10 +36,6 @@ export function PerformanceScreen() {
   const { data, workouts } = useAppData()
   const { profile, results } = data
   const today = useMemo(() => athleteToday({ profile, results, workouts }), [profile, results, workouts])
-  const [mode, setMode] = useState<ScoreMode>('population')
-  const axes = useMemo(() => radarProfile(results.filter((r) => r.score != null), mode, new Date(), profile.disciplineId, ratingContextOf(profile)), [results, profile, mode])
-  // Nie ein einzelner Rang (Entscheid 02): nur die Stufe, die aus ihm folgt.
-  const levelText = (score: number | null) => (score == null ? '–' : t(`rating.levels.${ratingFromPercentile(score)}`))
   const groupOf = (basis: AxisBasis | null) => (basis ? pick(basis.label, locale) : null)
   const gapBasis = today.dimensions.find((d) => d.axisId === today.gap?.axisId)?.basis ?? null
   const discipline = disciplineById(profile.disciplineId)
@@ -57,7 +51,7 @@ export function PerformanceScreen() {
     <div data-testid="performance-screen">
       <ScreenHeader eyebrow={pick(discipline?.name, locale) ?? t('performance.eyebrow')} title={t('performance.title')} intro={t('performance.intro')} />
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
         <div className="empty:hidden lg:col-span-2">
           <LatestTrend results={results} />
         </div>
@@ -91,29 +85,7 @@ export function PerformanceScreen() {
           <InfoNote text={t('performance.basis.noTotal')} className="px-4" />
         </Panel>
 
-        <Panel>
-          <PanelHeader title={mode === 'population' ? t('performance.radar.title') : t('radar.title')} subtitle={mode === 'population' ? undefined : t('radar.modePersonalBest')} />
-          <div className="px-4 pt-3">
-            {/* Ohne Normen trägt der Vergleich mit der eigenen Bestleistung das Profil. */}
-            <SegmentedControl<ScoreMode>
-              label={t('performance.view')}
-              value={mode}
-              onChange={setMode}
-              options={[
-                { value: 'population', label: t('radar.population') },
-                { value: 'personal_best', label: t('radar.personalBest') },
-              ]}
-            />
-          </div>
-          <div className="px-2 pb-2">
-            {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
-            <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
-              <RadarProfile axes={axes} mode={mode} locale={locale} />
-            </div>
-          </div>
-          <p className="px-4 pb-3 text-center text-[12px] text-ink-muted">{t('performance.radar.note')}</p>
-          <OutdatedNote results={data.results} />
-        </Panel>
+        <BezugsProfil />
 
         <Panel className="lg:col-span-2" data-testid="perf-dimensions">
           <PanelHeader title={t('performance.dimensions.title')} note={t('performance.dimensions.sub')} />
@@ -123,9 +95,9 @@ export function PerformanceScreen() {
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <span className="min-w-0 text-[15px] font-medium hyphens-auto [overflow-wrap:anywhere]">{axisLabel(d.axisId, t, locale)}</span>
                   {d.status === 'referenced' ? (
-                    <span className="readout text-[18px]">{levelText(d.score)}</span>
+                    <span className="readout text-[18px]">{levelText(d.score, t)}</span>
                   ) : (
-                    <span className="rounded-md bg-surface-raised px-2 py-0.5 text-[12px] text-ink-secondary">
+                    <span className="rounded-pill bg-surface-sunken px-2.5 py-0.5 text-[12px] text-ink-secondary">
                       {t(`performance.status.${d.status}`)}
                     </span>
                   )}
@@ -152,12 +124,12 @@ export function PerformanceScreen() {
           </ul>
         </Panel>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">
+        <Panel className="grid divide-y divide-line px-[18px] py-1 lg:col-span-2 lg:grid-cols-2 lg:gap-x-8">
           <Card title={t('performance.cards.strongest')} testId="perf-strongest">
             {best ? (
               <>
                 <p className="font-display text-[22px] leading-tight font-semibold">{axisLabel(best.axisId, t, locale)}</p>
-                <p className="text-[12px] text-ink-secondary">{[levelText(best.score), groupOf(best.basis)].filter(Boolean).join(' · ')}</p>
+                <p className="text-[12px] text-ink-secondary">{[levelText(best.score, t), groupOf(best.basis)].filter(Boolean).join(' · ')}</p>
               </>
             ) : (
               <p className="text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('performance.cards.none')}</p>
@@ -167,11 +139,11 @@ export function PerformanceScreen() {
             {today.gap ? (
               <>
                 <p className="font-display text-[22px] leading-tight font-semibold">{axisLabel(today.gap.axisId, t, locale)}</p>
-                <p className="text-[12px] text-ink-secondary">{t('performance.cards.gapNote', { score: Math.round(today.gap.score ?? 0) })}</p>
+                <p className="text-[12px] text-ink-secondary">{t('performance.cards.gapNote', { level: levelText(today.gap.score, t) })}</p>
                 {groupOf(gapBasis) && <p className="text-[12px] text-ink-muted">{groupOf(gapBasis)}</p>}
               </>
             ) : (
-              <p className="text-[13px] text-ink-secondary">{today.anyRated ? t('performance.cards.gapNone') : unrated > 0 ? t('overview.unrated', { count: unrated }) : t('performance.cards.none')}</p>
+              <p className="text-[13px] text-ink-secondary">{today.openGaps.length > 1 ? t('athleteToday.gap.several', { axes: today.openGaps.map((g) => axisLabel(g.axisId, t, locale)).join(', ') }) : today.anyRated ? t('performance.cards.gapNone') : unrated > 0 ? t('overview.unrated', { count: unrated }) : t('performance.cards.none')}</p>
             )}
           </Card>
           <Card title={t('performance.cards.change')} testId="perf-change">
@@ -196,7 +168,9 @@ export function PerformanceScreen() {
               <p className="text-[13px] text-ink-secondary">{t('performance.cards.none')}</p>
             )}
           </Card>
-        </div>
+        </Panel>
+
+        <Schwerpunkte className="lg:col-span-2" />
 
         <RowGroup className="lg:col-span-2" title={t('performance.linksTitle')}>
           {(
@@ -217,18 +191,19 @@ export function PerformanceScreen() {
 
 function Row({ label, value, testId }: { label: string; value: string; testId?: string }) {
   return (
-    <div className="flex justify-between gap-3 border-t border-line py-2 first:border-t-0" data-testid={testId}>
+    <div className="flex flex-wrap justify-between gap-x-3 border-t border-line py-2 first:border-t-0" data-testid={testId}>
       <dt className="text-ink-secondary">{label}</dt>
-      <dd className="readout text-right">{value}</dd>
+      <dd className="readout min-w-0 text-right [overflow-wrap:anywhere]">{value}</dd>
     </div>
   )
 }
 
+/** Eine Aussage als ruhige Zeile in der gemeinsamen Karte — keine Karte in der Karte. */
 function Card({ title, testId, children }: { title: string; testId: string; children: React.ReactNode }) {
   return (
-    <Panel className="px-4 py-4" data-testid={testId}>
-      <p className="label-tag mb-1">{title}</p>
+    <div className="min-w-0 py-4 hyphens-auto [overflow-wrap:anywhere]" data-testid={testId}>
+      <p className="eyebrow mb-1.5">{title}</p>
       {children}
-    </Panel>
+    </div>
   )
 }

@@ -7,9 +7,9 @@ export function ExclusionLines({ excluded, older = 0, reasons = ['noValue', 'inc
   return (
     <>
       {reasons.filter((key) => excluded[key] > 0).map((key) => (
-        <span key={key} className="block font-sans text-[11px] font-normal text-ink-muted" data-testid={`excluded-${key}`}>{t(`exclusion.${key}`, { count: excluded[key] })}</span>
+        <span key={key} className="block font-sans text-[12px] font-normal text-ink-muted" data-testid={`excluded-${key}`}>{t(`exclusion.${key}`, { count: excluded[key] })}</span>
       ))}
-      {older > 0 && <span className="block font-sans text-[11px] font-normal text-ink-muted" data-testid="excluded-older">{t('exclusion.older', { count: older })}</span>}
+      {older > 0 && <span className="block font-sans text-[12px] font-normal text-ink-muted" data-testid="excluded-older">{t('exclusion.older', { count: older })}</span>}
     </>
   )
 }

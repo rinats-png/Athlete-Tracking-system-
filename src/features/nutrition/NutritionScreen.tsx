@@ -21,9 +21,6 @@ import { MacroRing, MACRO_COLORS } from './MacroBar'
 import { FuelingPanels } from './FuelingPanels'
 import { CoachSegments } from '@/features/insights/CoachSegments'
 import { MetricMeta } from '@/features/shared/MetricMeta'
-import { useTheme } from '@/lib/theme'
-import foodLight from '@/assets/foto/essen-hell.webp'
-import foodDark from '@/assets/foto/essen-dunkel.webp'
 
 const SLOTS: StoredMeal['slot'][] = ['breakfast', 'lunch', 'dinner', 'snack', 'pre', 'intra', 'post']
 
@@ -79,12 +76,11 @@ export function NutritionScreen() {
 
   return (
     <div className="relative isolate">
-      <NutritionPhoto />
       <ScreenHeader eyebrow={t('nutrition.eyebrow')} title={t('nutrition.title')} intro={role === 'coach' ? t('nutrition.introCoach') : t('nutrition.intro')} />
       {role !== 'coach' && <CoachSegments active="/ernaehrung" />}
 
       {/* --- Der Tag: Datum als Orientierung, dann Energiering links und Makros rechts (Muster «Ernährung» aus 63461). --- */}
-      <section data-frost="" data-depth="raised" className="k-glass k-shape-leaf mb-3 overflow-hidden" data-testid="nutrition-day">
+      <section className="panel mb-3 overflow-hidden" data-testid="nutrition-day">
         <div className="flex items-center justify-between gap-2 px-2 pt-2">
           <Button variant="ghost" size="icon" aria-label={t('diary.prevDay')} onClick={() => setDay(shift(day, -1))}>
             <ChevronLeft size={18} aria-hidden />
@@ -108,7 +104,7 @@ export function NutritionScreen() {
           <div className="relative isolate grid aspect-square w-full max-w-[220px] place-items-center justify-self-center">
             <MacroRing macros={totals} />
             <p className="text-center">
-              <span className="readout block text-[32px] leading-none font-semibold text-ink">{formatNumber(totals.kcal, locale, 0)}</span>
+              <span className="readout block text-[clamp(26px,9.2vw,36px)] leading-none font-bold tracking-[-0.03em] text-ink">{formatNumber(totals.kcal, locale, 0)}</span>
               <span className="block text-[13px] text-ink-secondary">kcal</span>
             </p>
           </div>
@@ -157,11 +153,11 @@ export function NutritionScreen() {
                   {meal.items.map((item) => {
                     const im = itemMacros(item)
                     return (
-                      <li key={item.id} className="flex items-center justify-between gap-3 px-4 py-2">
+                      <li key={item.id} className="flex items-center justify-between gap-3 px-4 py-2 [&>button]:shrink-0">
                         <div className="min-w-0">
-                          <p className="truncate text-[14px]">
+                          <p className="text-[14px] leading-snug hyphens-auto [overflow-wrap:anywhere]">
                             {item.name}
-                            <span className="ml-2 text-[11px] text-ink-muted">{t(`nutrition.source.${item.source}`)}</span>
+                            <span className="ml-2 text-[12px] text-ink-muted">{t(`nutrition.source.${item.source}`)}</span>
                           </p>
                           <p className="readout text-[12px] text-ink-muted">
                             {item.grams} g · {formatNumber(im.kcal, locale, 0)} kcal · P {formatNumber(im.protein, locale, 0)} · KH {formatNumber(im.carbs, locale, 0)} · F {formatNumber(im.fat, locale, 0)}
@@ -237,24 +233,24 @@ export function NutritionScreen() {
                 options={PAL_LEVELS.map((p) => ({ value: String(p), label: t(`nutrition.reference.palLevels.${String(p).replace('.', '_')}`), hint: String(p) }))}
                 className="flex-wrap"
               />
-              <p className="mt-2 text-[12px] leading-relaxed text-ink-secondary">{t('nutrition.reference.palRule')}</p>
-              {observed && <p className="mb-2 text-[12px] leading-relaxed text-ink-secondary">{t('nutrition.reference.observedRule')}</p>}
+              <p className="mt-2 text-[13px] leading-snug text-ink-secondary">{t('nutrition.reference.palRule')}</p>
+              {observed && <p className="mb-2 text-[13px] leading-snug text-ink-secondary">{t('nutrition.reference.observedRule')}</p>}
               <MetricMeta metric={observedMetric} className="mb-2" />
-              <p className="mt-2 text-[12px] leading-relaxed text-ink-secondary">{t('nutrition.reference.formula')}</p>
-              <p className="mt-1 text-[11px] text-ink-muted">{t('nutrition.reference.noTarget')}</p>
+              <p className="mt-2 text-[13px] leading-snug text-ink-secondary">{t('nutrition.reference.formula')}</p>
+              <p className="mt-1 text-[12px] text-ink-muted">{t('nutrition.reference.noTarget')}</p>
             </div>
           </>
         ) : (
           <>
             <StatTile label={t('nutrition.reference.intake')} value={intake28.mean != null ? formatNumber(intake28.mean, locale, 0) : '—'} unit={intake28.mean != null ? 'kcal' : undefined} meta={intake28.mean != null ? t('nutrition.reference.intakeMeta', { n: intake28.days }) : t('nutrition.day.empty')} />
-            <div className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="nutrition-reference-minor">
+            <div className="border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-secondary" data-testid="nutrition-reference-minor">
               <p>{t('nutrition.reference.minor')}</p>
               {ageAt(data.profile.birthDate, today) == null && (
                 <Button asChild variant="outline" size="sm" className="mt-2">
                   <Link to="/profil">{t('nav.profile')}</Link>
                 </Button>
               )}
-              <p className="mt-2 text-[11px] text-ink-muted">{t('nutrition.reference.noTarget')}</p>
+              <p className="mt-2 text-[12px] text-ink-muted">{t('nutrition.reference.noTarget')}</p>
             </div>
           </>
         )}
@@ -262,7 +258,7 @@ export function NutritionScreen() {
 
       <Panel>
         <div className="px-4 py-3">
-          <p className="text-[12px] leading-relaxed text-ink-secondary">{t('nutrition.links.why')}</p>
+          <p className="text-[13px] leading-snug text-ink-secondary">{t('nutrition.links.why')}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <Button asChild variant="outline" size="sm">
               <Link to="/tagebuch">
@@ -285,23 +281,6 @@ export function NutritionScreen() {
           </div>
         </div>
       </Panel>
-    </div>
-  )
-}
-
-/**
- * Fotofläche rechts neben dem Kopf (R6): eine Mahlzeit im Licht des Modus —
- * Hell auf hellem Stein, Dunkel auf Schiefer. Rein dekorativ (alt=""), läuft
- * nach unten und zur Schrift hin aus, damit Titel und Segmentleiste lesbar
- * bleiben. Die
- * Tageskarte darunter zeichnet das Foto weich (data-frost). Je Modus wird nur
- * ein Bild geladen.
- */
-function NutritionPhoto() {
-  const { resolved } = useTheme()
-  return (
-    <div aria-hidden data-testid="nutrition-photo" className="nutrition-photo pointer-events-none absolute -z-10 overflow-hidden">
-      <img src={resolved === 'dark' ? foodDark : foodLight} alt="" decoding="async" className="size-full object-cover" />
     </div>
   )
 }

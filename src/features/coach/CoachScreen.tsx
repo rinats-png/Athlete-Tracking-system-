@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { readAccount } from '@/features/auth/account'
 import { DPA_VERSION } from '@/features/legal/dpaVersion'
 import { Link } from 'react-router-dom'
+import { ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { CoachDashboard } from './CoachDashboard'
@@ -12,7 +13,16 @@ import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useLocale } from '@/features/shared/useLocale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { AREA_IMAGES } from '@/data/visuals'
+
+const TOOLS = [
+  ['/trainer/testtag', 'testDay.plural'],
+  ['/trainer/gruppentest', 'group.title'],
+  ['/trainer/vergleich', 'compare.title'],
+  ['/trainer/gruppenbericht', 'compare.group.title'],
+  ['/trainer/heatmap', 'coachDash.heatmap.title'],
+  ['/trainer/nachweis', 'coachDash.proof.title'],
+  ['/cockpit', 'cockpit.title'],
+] as const
 
 /**
  * Trainerbereich.
@@ -27,37 +37,26 @@ export function CoachScreen() {
 
   return (
     <>
-      <ScreenHeader eyebrow={t('coachToday.eyebrow')} title={t('coachDash.title')} intro={t('coachDash.intro')} image={AREA_IMAGES.team} />
+      <ScreenHeader eyebrow={t('coachToday.eyebrow')} title={t('coachDash.title')} intro={t('coachDash.intro')} />
 
       {role === 'coach' ? (
         <>
           <DpaNotice />
           <CoachLimitLine />
           <AddAthleteButton className="mb-3 w-full sm:w-auto" />
-          {/* Werkzeuge als eine ruhige, seitlich scrollbare Leiste statt einer umbrechenden Knopfwand. */}
-          <nav aria-label={t('coachDash.title')} className="mb-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&>*]:shrink-0 [&>*]:whitespace-nowrap">
-            <Button asChild variant="primary" size="sm">
-              <Link to="/trainer/testtag">{t('testDay.plural')}</Link>
+          {/* Werkzeuge: alle sichtbar, keine seitlich versteckten (Audit 16). */}
+          <nav aria-label={t('coachDash.title')} className="mb-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+            {TOOLS.map(([to, key]) => (
+              <Button key={to} asChild variant="outline" size="sm" className="min-w-0 hyphens-auto [overflow-wrap:anywhere] max-[359px]:rounded-[14px] max-[359px]:px-2 max-[359px]:text-[13px]">
+                <Link to={to}>{t(key)}</Link>
             </Button>
-            <Button asChild variant="outline" size="sm">
-              <Link to="/trainer/gruppentest">{t('group.title')}</Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
-              <Link to="/trainer/vergleich">{t('compare.title')}</Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
-              <Link to="/trainer/gruppenbericht">{t('compare.group.title')}</Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
-              <Link to="/trainer/heatmap">{t('coachDash.heatmap.title')}</Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
-              <Link to="/trainer/nachweis">{t('coachDash.proof.title')}</Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
-              <Link to="/cockpit">{t('cockpit.title')}</Link>
-            </Button>
+            ))}
           </nav>
+          {/* Personen verwalten liegt im Profil weit unten (Audit 6): von hier direkt dorthin. */}
+          <Link to="/profil#betreute-athleten" className="mb-5 inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-accent-text underline-offset-4 hover:underline" data-testid="coach-manage">
+            {t('teamHub.manage')}
+            <ChevronRight size={16} aria-hidden />
+          </Link>
           <CoachSignals />
           <CoachDashboard locale={locale} />
         </>
@@ -90,7 +89,7 @@ function DpaNotice() {
   if (!account || account.role !== 'coach') return null
   if (account.dpaAcceptedAt && account.dpaVersion === DPA_VERSION) return null
   return (
-    <p role="status" data-testid="dpa-notice" className="mb-4 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-relaxed text-ink-secondary">
+    <p role="status" data-testid="dpa-notice" className="mb-4 rounded-[14px] bg-[var(--k-tone-note)] px-3.5 py-3 text-[13px] leading-snug text-[var(--k-tone-note-ink)]">
       {account.dpaAcceptedAt ? t('coachDash.dpa.outdated') : t('coachDash.dpa.missing')}{' '}
       <Link to="/auftragsverarbeitung" className="underline underline-offset-2">
         {t('coachDash.dpa.open')}

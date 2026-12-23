@@ -25,7 +25,7 @@ export function UnsentCopies() {
   }
 
   return copies.map((c) => (
-    <div key={c.at} className="space-y-2 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2" data-testid="sync-unsent" data-count={c.count}>
+    <div key={c.at} className="space-y-2 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2" data-testid="sync-unsent" data-count={c.count}>
       <p className="text-ink-secondary">{t('sync.unsent', { count: c.count, date: formatDate(c.at, locale) })}</p>
       {asking === c.at && <p className="font-medium">{t('sync.unsentAsk')}</p>}
       {failed && <p role="alert" className="text-critical">{t('sync.unsentFailed')}</p>}

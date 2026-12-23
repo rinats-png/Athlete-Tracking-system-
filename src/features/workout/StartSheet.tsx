@@ -8,6 +8,9 @@ import { formatMinSec, formatTarget, parseRunTarget, parseTarget, type RunTarget
 import type { SheetPart, StartKind } from '@/domain/trainingStart'
 import { cn } from '@/lib/utils'
 import { invalidSetFields, SET_LIMITS } from '@/domain/setLog'
+import { ReviewMark } from '@/features/plan/ReviewMark'
+import type { ReviewState } from '@/domain/planReview'
+import { StagePortal } from './Stage'
 import { DecimalInput } from '@/components/ui/DecimalInput'
 
 /**
@@ -55,9 +58,14 @@ export interface PaceOffers {
   test: { paceSPerKm: number; testName: string; day: string; group?: RiegelGroup; exponent?: number } | null
 }
 
-export function StartSheet({ title, kind, parts, progression, run, paceOffers, cyclic, onStart, onClose }: {
+export function StartSheet({ title, kind, review = null, distanceParts = [], timeParts = [], parts, progression, run, paceOffers, cyclic, onStart, onClose }: {
   title: string
   kind: StartKind
+  /** Prüfstatus der Einheit: der schnelle Weg geht am Kopf der Karte vorbei. */
+  review?: ReviewState | null
+  /** Übungen, deren Vorgabe eine Strecke (m) bzw. eine Zeit ist statt Wiederholungen. */
+  distanceParts?: number[]
+  timeParts?: number[]
   /** Kraft: je Übung des (ersten) Kraftblocks. */
   parts?: SheetPart[]
   /** Kraft: Progressionshinweis je Position (nur, wo die Regel ihn zeigt). */
@@ -82,7 +90,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
     setList((l) => l.map((p, n) => (n === i ? { ...p, [k]: v === '' ? (k === 'sets' ? 0 : null) : Number(v) } : p)))
   // Nichts wird still begrenzt: ungültige Werte bleiben stehen und sperren den Start.
   const invalidOf = (p: SheetPart) => [
-    ...invalidSetFields({ weightKg: p.weightKg, reps: p.reps }).map((f) => t('setlog.invalid', { field: t(`setlog.f.${f}`), min: SET_LIMITS[f].min, max: SET_LIMITS[f].max })),
+    ...invalidSetFields({ weightKg: p.weightKg, ...(distanceParts.includes(p.part) ? { distanceM: p.reps } : { reps: p.reps }) }).map((f) => t('setlog.invalid', { field: t(`setlog.f.${f}`), min: SET_LIMITS[f].min, max: SET_LIMITS[f].max })),
     ...(Number.isInteger(p.sets) && p.sets >= 1 && p.sets <= 20 ? [] : [t('setlog.invalid', { field: t('startSheet.sets'), min: 1, max: 20 })]),
   ]
   const blocked = list.some((p) => invalidOf(p).length > 0)
@@ -94,18 +102,20 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
     else if (cyclic) onStart({ kind: 'cyclic', unit: cyclic.unit, value: parseTarget(cyclic.unit, cyc) })
   }
 
-  const input = 'mt-1 block min-h-12 w-full min-w-0 rounded-md border border-line bg-plane px-3 text-[18px]'
+  const input = 'mt-1 block min-h-12 w-full min-w-0 rounded-[14px] border border-line-strong bg-surface-raised px-3 text-[18px]'
   const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-3 text-[13px]', on ? 'border-accent bg-accent-quiet font-semibold text-accent-text' : 'border-line')
   const rule = PACE_RULES[0]
   const source = PACE_SOURCES[rule.evidence.sourceIds[0]]
 
   return (
-    <div className="fixed inset-0 z-[65] flex flex-col justify-end bg-black/50" data-testid="start-sheet" onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <StagePortal onEscape={onClose}>
+    <div className="fixed inset-0 z-[65] flex outline-none flex-col justify-end bg-black/50" data-testid="start-sheet" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div role="dialog" aria-modal="true" aria-labelledby="start-sheet-title" className="flex max-h-[90dvh] flex-col rounded-t-[var(--radius-hero)] border border-glass-border bg-surface text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-3)]">
         <div className="flex items-center gap-2 px-4 pt-3">
           <div className="min-w-0 flex-1">
             <p className="label-tag">{t('startSheet.eyebrow')}</p>
-            <h2 id="start-sheet-title" className="truncate font-display text-[24px] leading-tight font-semibold">{title}</h2>
+            <h2 id="start-sheet-title" className="font-display text-[24px] leading-tight [overflow-wrap:anywhere] font-semibold">{title}</h2>
+            <ReviewMark state={review} testId="start-sheet-unreviewed" />
           </div>
           <button type="button" onClick={onClose} aria-label={t('startSheet.close')} data-testid="start-sheet-close" className="grid size-11 place-items-center rounded-full"><X size={20} aria-hidden /></button>
         </div>
@@ -119,17 +129,19 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
               {list.map((p, i) => (
                 <li key={p.part} className="rounded-2xl bg-plane/60 p-3" data-testid={`start-sheet-part-${p.part}`}>
                   <p className="line-clamp-2 font-display text-[17px] leading-tight font-semibold">{p.name}</p>
-                  <div className={cn('mt-2 grid gap-2', p.load ? 'grid-cols-3' : 'grid-cols-2')}>
+                  <div className={cn('mt-2 grid gap-2', ['grid-cols-1', 'grid-cols-2', 'grid-cols-3'][(p.load ? 1 : 0) + (timeParts.includes(p.part) ? 0 : 1)])}>
                     {p.load && (
                       <label className="text-[12px]">
                         <span className="label-tag">{t('setlog.f.weightKg')}</span>
                         <DecimalInput value={p.weightKg} onValue={(x) => setPart(i, 'weightKg', x == null ? '' : String(x))} data-testid={`start-sheet-weight-${p.part}`} className={input} />
                       </label>
                     )}
+                    {!timeParts.includes(p.part) && (
                     <label className="text-[12px]">
-                      <span className="label-tag">{t('setlog.f.reps')}</span>
-                      <input type="number" inputMode="numeric" min={0} max={SET_LIMITS.reps.max} value={p.reps ?? ''} onChange={(e) => setPart(i, 'reps', e.target.value)} data-testid={`start-sheet-reps-${p.part}`} className={input} />
+                        <span className="label-tag">{distanceParts.includes(p.part) ? t('workout.run.workM') : t('setlog.f.reps')}</span>
+                        <input type="number" inputMode="numeric" min={0} max={distanceParts.includes(p.part) ? SET_LIMITS.distanceM.max : SET_LIMITS.reps.max} value={p.reps ?? ''} onChange={(e) => setPart(i, 'reps', e.target.value)} data-testid={`start-sheet-reps-${p.part}`} className={input} />
                     </label>
+                    )}
                     <label className="text-[12px]">
                       <span className="label-tag">{t('startSheet.sets')}</span>
                       <input type="number" inputMode="numeric" min={1} max={20} value={p.sets || ''} onChange={(e) => setPart(i, 'sets', e.target.value)} data-testid={`start-sheet-sets-${p.part}`} className={input} />
@@ -182,7 +194,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
                     {paceOffers.test && <button type="button" onClick={() => setText(formatTarget('pace_km', paceOffers.test?.paceSPerKm ?? null))} data-testid="start-sheet-pace-test" className={chip(false)}>{t('startSheet.fromTest', { pace: formatTarget('pace_km', paceOffers.test.paceSPerKm) })}</button>}
                   </div>
                   {paceOffers.test && (
-                    <p className="text-[11px] text-ink-muted" data-testid="start-sheet-pace-why">
+                    <p className="text-[12px] text-ink-muted" data-testid="start-sheet-pace-why">
                       {t('startSheet.testWhy', { test: paceOffers.test.testName, day: `${paceOffers.test.day.slice(8, 10)}.${paceOffers.test.day.slice(5, 7)}.${paceOffers.test.day.slice(0, 4)}` })} {paceOffers.test.group && paceOffers.test.exponent != null && <span data-testid="start-sheet-pace-group">{t('startSheet.riegelGroup', { exp: paceOffers.test.exponent.toFixed(3).replace('.', t('startSheet.decimal')), group: t(`startSheet.riegel.${paceOffers.test.group}`) })} </span>}{source.citation} · {t('plan.evidence.strength', { level: t(`plan.strength.${rule.evidence.strength}`) })} · <span className="font-semibold text-warning" data-testid="start-sheet-pace-review">{rule.review.state === 'reviewed' ? t('plan.review.reviewed', { name: rule.review.reviewer, date: rule.review.reviewedOn }) : t('plan.review.unreviewed')}</span>
                     </p>
                   )}
@@ -206,5 +218,6 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
         </div>
       </div>
     </div>
+    </StagePortal>
   )
 }

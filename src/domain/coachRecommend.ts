@@ -115,6 +115,8 @@ export interface CoachInput {
   discipline: Pick<Discipline, 'id' | 'tests' | 'dimensionWeights'>
   gate: GateResult
   gap: RequirementGap
+  /** Vom Menschen gewählter Schwerpunkt, falls mehrere Achsen offen sind. */
+  focus?: PerformanceDimension | null
   results: StoredResult[]
   plans: PlanHead[]
   rules: MethodRule[]
@@ -155,9 +157,19 @@ export function requiredTests(discipline: Pick<Discipline, 'tests'>, results: St
     })
 }
 
-/** Größte belegte Lücke: offene, gemessene Achse mit dem größten Hebel. */
-export function largestGap(gap: RequirementGap): PerformanceDimension | null {
-  return gap.ranked.find((r) => r.open && r.measurements > 0 && r.dimension != null)?.dimension ?? null
+/** Offene, gemessene Fähigkeiten in Profilreihenfolge. Keine Rangfolge. */
+export function openDimensions(gap: RequirementGap): PerformanceDimension[] {
+  return gap.ranked.flatMap((r) => (r.open && r.measurements > 0 && r.dimension != null ? [r.dimension] : []))
+}
+
+/**
+ * Worauf ein Vorschlag zielen darf (P9): auf die einzige offene Achse — oder
+ * auf die, die der Mensch gewählt hat. Bei mehreren wählt die App keine vor.
+ */
+export function focusDimension(gap: RequirementGap, chosen: PerformanceDimension | null = null): PerformanceDimension | null {
+  const open = openDimensions(gap)
+  if (chosen && open.includes(chosen)) return chosen
+  return open.length === 1 ? open[0] : null
 }
 
 const phaseClass = (p: PlanHead): 'event' | 'base' | 'all' => {
@@ -183,7 +195,7 @@ export function missingGear(weeks: PlanWeek[], exercises: LibraryExercise[], gea
 
 export function coachRecommendation(input: CoachInput): CoachResult {
   const tests = requiredTests(input.discipline, input.results, input.asOf, input.maxAgeOverrides, input.maxAge)
-  const gapDim = largestGap(input.gap)
+  const gapDim = focusDimension(input.gap, input.focus)
   const base = { tests, gap: gapDim, best: null, alternatives: [] as PlanRecommendation[] }
   if (!input.gate.open) return { ...base, status: 'gate_closed' }
   if (tests.length === 0 || tests.some((t) => t.status !== 'ok')) return { ...base, status: 'tests_missing' }

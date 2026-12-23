@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Minus, Plus, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { useLocale } from '@/features/shared/useLocale'
 
 /**
  * Der Stufenzähler für Stufentests (Konzept §13).
@@ -29,12 +30,13 @@ export function StageCounter({
   step: number
   min: number
   max: number
-  onChange: (next: number) => void
+  onChange: (next: number | null) => void
   label: string
   /** Vor der Bestätigung eines Ausbelastungstests zählt und läuft nichts. */
   locked?: boolean
 }) {
   const { t } = useTranslation()
+  const locale = useLocale()
   const [seconds, setSeconds] = useState(0)
   const [running, setRunning] = useState(false)
   const started = useRef<number | null>(null)
@@ -57,7 +59,9 @@ export function StageCounter({
       started.current = Date.now()
       setRunning(true)
     }
-    const next = Math.min(max, Math.max(min, Math.round((current + delta) / step) * step))
+    // Der erste Tipp ist die erste Stufe, nicht die zweite. Ein von Hand
+    // eingetragener halber Wert behält seine Hälfte.
+    const next = value == null && delta > 0 ? min : Math.min(max, Math.max(min, current + delta))
     onChange(Number(next.toFixed(2)))
   }
 
@@ -65,7 +69,7 @@ export function StageCounter({
     setRunning(false)
     setSeconds(0)
     started.current = null
-    onChange(min)
+    onChange(null)
   }
 
   const mm = String(Math.floor(seconds / 60)).padStart(2, '0')
@@ -90,7 +94,7 @@ export function StageCounter({
           <Minus size={16} aria-hidden />
         </Button>
         <output className="readout min-w-16 text-center text-[28px] tabular-nums">
-          {value == null ? '—' : value}
+          {value == null ? '—' : new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)}
         </output>
         <Button variant="outline" size="sm" aria-label={t('stages.up')} onClick={() => bump(step)} disabled={locked}>
           <Plus size={16} aria-hidden />

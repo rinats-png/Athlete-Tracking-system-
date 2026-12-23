@@ -4,6 +4,7 @@ import { openDemo } from './helpers'
 import { ADDITION_REASONS } from '../src/data/additionReasons'
 import { additionReason } from '../src/data/documentCoverage'
 import { DISCIPLINES, disciplineById } from '../src/data/sportProfiles'
+import { splitLead } from '../src/features/tests/preparation'
 import { pruefeUebersetzt, texte } from './streichungen'
 
 /**
@@ -43,6 +44,7 @@ test('die Sätze liegen nicht im Startpaket', () => {
 })
 
 for (const [ort, route] of [['Sportseite', `/sport/${DEMO}`], ['neuer Termin', '/diagnostik/neu']] as const) {
+  // Der erste Satz steht an der Zeile, der Rest hinter dem ⓘ; alle Tests stehen erst nach «alle anzeigen».
   test(`${ort}: Begründungen in der gewählten Sprache, kein deutscher Satz`, async ({ page }) => {
     expect(saetze.length).toBeGreaterThan(5)
     await openDemo(page)
@@ -50,9 +52,20 @@ for (const [ort, route] of [['Sportseite', `/sport/${DEMO}`], ['neuer Termin', '
       await page.evaluate((x) => localStorage.setItem('kydon.locale', x), l)
       await page.goto(route, { waitUntil: 'domcontentloaded' })
       await expect(page.locator('h1').first()).toBeVisible()
+      const mehr = page.locator('main button[aria-expanded="false"]').filter({ hasText: /\d/ })
+      await mehr.last().click()
       for (const r of saetze) {
-        await expect(page.getByText(satz(r.en, l), { exact: true }).first(), `${l}: ${r.de}`).toBeAttached()
-        expect(await page.getByText(r.de, { exact: true }).count(), `${l}: ${r.de}`).toBe(0)
+        const voll = satz(r.en, l)
+        const [kopf, rest] = route.startsWith('/sport/') ? [voll, ''] : splitLead(voll)
+        await expect(page.getByText(kopf, { exact: true }).first(), `${l}: ${r.de}`).toBeVisible()
+        if (rest) {
+          await page.getByRole('listitem').filter({ hasText: kopf }).locator('button[aria-haspopup="dialog"]').click()
+          await expect(page.getByTestId('info-sheet'), `${l}: ${r.de}`).toContainText(voll)
+          await expect(page.getByTestId('info-sheet')).not.toContainText(r.de)
+          await page.keyboard.press('Escape')
+          await expect(page.getByTestId('info-sheet')).toHaveCount(0)
+        }
+        for (const de of [r.de, ...splitLead(r.de)].filter(Boolean)) expect(await page.getByText(de, { exact: true }).count(), `${l}: ${r.de}`).toBe(0)
       }
     }
   })

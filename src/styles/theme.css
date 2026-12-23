@@ -482,9 +482,20 @@
   --spacing-bottom-nav: var(--bottom-nav-h);
 }
 
-* {
-  border-color: var(--line);
+/* In der Grundebene, damit die Klassen gewinnen: ausserhalb jeder Ebene überstimmte
+   diese Regel jede Rahmenfarbe der App (border-accent, border-warning, border-line-strong …). */
+@layer base {
+  * {
+    border-color: var(--line);
+  }
 }
+
+/* Eingabefelder: Rahmen mit mindestens 3:1 zur Karte (WCAG 1.4.11). Eigene
+   Klasse ausserhalb der Ebenen, weil die Regel oben sonst jede Rahmenfarbe
+   aus den Hilfsklassen übertrifft. */
+.field-box { border-color: var(--line-strong); }
+.field-box:is(:focus, :focus-within) { border-color: var(--accent); }
+.field-box:is([aria-invalid='true'], [data-invalid]) { border-color: var(--critical); }
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -511,6 +522,11 @@ body {
   transition: color 0.5s ease;
 }
 
+/* Ein Wort, das breiter ist als seine Karte (doppelte Schriftgrösse, 320 px), bricht, statt die Seite zu verschieben. */
+main { overflow-wrap: break-word; }
+/* Messwerte nie: «180,0 k|g» liest sich als anderer Wert. */
+.readout, .k-value { overflow-wrap: normal; }
+
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
@@ -528,18 +544,20 @@ body {
   font-size: 12.5px;
   letter-spacing: 0.01em;
   color: var(--ink-secondary);
+  hyphens: auto;
 }
 
 /* Kennung über dem Seitentitel und über Wertkarten (Vorschau 17B):
    gesperrte Versalien, leise grün. */
 .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.5;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--eyebrow-ink, var(--eyebrow));
   overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 /* Auf dunklen Karten ist die Aktionsfläche Limette (in beiden Modi). */
@@ -552,12 +570,40 @@ body {
 /* Dunkelgrüne Wertkarte (Vorschau 17B «Dein Ergebnis»): in beiden Themes dunkel. */
 .deep-card {
   --eyebrow-ink: var(--k-deep-accent);
+  /* Schriftrollen auf dunklem Grund: gemeinsame Bausteine (InfoNote, MetricMeta) bleiben lesbar. */
+  --ink: var(--k-deep-ink);
+  --ink-secondary: var(--k-deep-soft);
+  --ink-muted: var(--k-deep-soft);
+  --accent-text: var(--k-deep-accent);
+  --warning: #FFD9A0;
+  --line: rgb(255 255 255 / 0.16);
   background: var(--k-deep);
   color: var(--k-deep-ink);
   border-radius: var(--radius-card);
   box-shadow: var(--elev-2);
 }
 @media (forced-colors: active) { .deep-card { border: 1px solid CanvasText; } }
+
+/* Helle Fläche in einer dunklen Karte (Aufklapper der Stationskarte): dort
+   gelten wieder die Schriftrollen der Seite, gemerkt am Wurzelelement. */
+:root {
+  --page-ink: var(--ink);
+  --page-ink-secondary: var(--ink-secondary);
+  --page-ink-muted: var(--ink-muted);
+  --page-accent-text: var(--accent-text);
+  --page-warning: var(--warning);
+  --page-line: var(--line);
+  --page-eyebrow: var(--eyebrow);
+}
+.on-page {
+  --ink: var(--page-ink);
+  --ink-secondary: var(--page-ink-secondary);
+  --ink-muted: var(--page-ink-muted);
+  --accent-text: var(--page-accent-text);
+  --warning: var(--page-warning);
+  --line: var(--page-line);
+  --eyebrow-ink: var(--page-eyebrow);
+}
 
 /* Hauptkarte der Übersicht (Vorschau 17B): Testbild rechts, Schleier von
    links, Schrift immer hell — auch ohne Bild (offline) lesbar. */
@@ -600,18 +646,19 @@ body {
   border-radius: var(--radius-pill);
   background: linear-gradient(90deg, color-mix(in oklab, var(--k-green) 14%, var(--surface-sunken)), color-mix(in oklab, var(--k-green) 55%, var(--surface-sunken)) 55%, color-mix(in oklab, var(--k-green) 70%, #0c3b25));
 }
-.percentile-track__mark {
+.percentile-track__range {
   position: absolute;
   top: 50%;
-  width: 18px;
   height: 18px;
-  translate: -50% -50%;
+  min-width: 18px;
+  margin-inline: -9px;
+  translate: 0 -50%;
   border-radius: var(--radius-pill);
   border: 4px solid var(--surface-raised);
   background: var(--accent-text);
   box-shadow: 0 0 0 2px var(--accent-text);
 }
-@media (forced-colors: active) { .percentile-track { border: 1px solid CanvasText; } .percentile-track__mark { background: CanvasText; } }
+@media (forced-colors: active) { .percentile-track { border: 1px solid CanvasText; } .percentile-track__range { background: CanvasText; } }
 
 /* Messwerte. Tabellenziffern, damit Spalten und Verläufe nicht springen. */
 .readout {
@@ -625,6 +672,8 @@ body {
 h1.font-display { letter-spacing: -0.035em; }
 h2.font-display { letter-spacing: -0.025em; }
 /* Abschnittstitel der Vorschau: 21 px, fett, eng. */
+/* Zeichen schrumpfen in engen Zeilen nicht mit. */
+:where(svg.lucide) { flex-shrink: 0; }
 .section-title { font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); hyphens: auto; overflow-wrap: anywhere; }
 
 /* --- Flächen und Ebenen -------------------------------------------------
@@ -1084,8 +1133,11 @@ h2.font-display { letter-spacing: -0.025em; }
 .report-head-no {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent-text);
+}
+@media print {
+  .report-head-no { font-size: 11px; }
 }
 .report-head-line {
   flex: 1;
@@ -1107,6 +1159,46 @@ h2.font-display { letter-spacing: -0.025em; }
 }
 
 /* Tabellen im Bericht: Zahlen rechts, Zeilen durch Haarlinien getrennt. */
+/* Einseiter am Telefon: Zeilen gestapelt statt Buchstabenspalten. Nur am
+   Bildschirm — der Druck bleibt eine Tabelle. */
+@media screen and (max-width: 639px) {
+  .report-stack,
+  .report-stack tbody,
+  .report-stack tr,
+  .report-stack tbody th,
+  .report-stack td {
+    display: block;
+  }
+  .report-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .report-stack tr {
+    padding: 0.4rem 0;
+  }
+  .report-stack.report-table tbody th,
+  .report-stack.report-table td {
+    border: 0;
+    padding: 0.1rem 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .report-stack.report-table tbody tr {
+    border-bottom: 1px solid var(--line);
+  }
+  .report-stack.report-table tbody th {
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .report-stack td[data-label]::before {
+    content: attr(data-label) ': ';
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+}
 .report-table {
   width: 100%;
   border-collapse: collapse;
@@ -1134,6 +1226,11 @@ h2.font-display { letter-spacing: -0.025em; }
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
+}
+/* Nur die Zahl bleibt in einer Zeile: Erläuterungen darunter brechen um,
+   sonst schiebt die Vergleichsgruppe im Druck die letzte Spalte vom Blatt. */
+.report-table .num > span {
+  white-space: normal;
 }
 
 /* Die Wellen am Referenzspektrum (Ergebnisbildschirm).
@@ -1241,6 +1338,13 @@ h2.font-display { letter-spacing: -0.025em; }
   background:
     radial-gradient(70% 80% at 0% 30%, var(--k-reflex), transparent 70%),
     linear-gradient(20deg, rgb(15 17 20 / 0.86) 8%, rgb(15 17 20 / 0.42) 52%, rgb(15 17 20 / 0.04) 82%);
+}
+/* Bildkarte ohne Schrift: kein Kontrastverlauf, das Bild bleibt hell. */
+.photo-card--plain::before { content: none; }
+/* Waagrechte Filterbahn auf schmalen Geräten: rechts auslaufend, damit man
+   weitere Einträge erkennt. */
+@media (max-width: 639px) {
+  .rail-fade { padding-right: 28px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
 }
 .photo-card::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
@@ -1369,10 +1473,6 @@ h2.font-display { letter-spacing: -0.025em; }
   .k-ring [data-arc] { stroke:CanvasText; }
 }
 
-/* Fokuskarte auf «Heute»: Text links, runde Starttaste rechts unten im
-   geschützten Bereich (Vorlage). Ersetzt den Platzhalter-Innenabstand der
-   allgemeinen .k-sculpt. */
-.today-focus { padding: 22px 22px 20px 22px; }
 
 /* Fotoband: läuft nach unten über eine Maske in den Grund aus. */
 .k-photo-band {
@@ -1384,23 +1484,6 @@ h2.font-display { letter-spacing: -0.025em; }
   background:
     linear-gradient(180deg, var(--k-veil-top), transparent 24%),
     linear-gradient(98deg, var(--k-veil) 0%, color-mix(in oklab, var(--k-veil) 45%, transparent) 38%, transparent 64%);
-}
-/* Ernährung: Mahlzeit rechts oben neben Kennung und Titel. Schmaler als die
-   Seite, damit das Motiv (im Ausgangsbild unten) bei voller Höhe neben dem
-   Titel steht; Maske nach unten (Segmentleiste) und nach links (Titel). */
-.nutrition-photo {
-  top: -196px; right: -20px; inline-size: min(80%, 560px); block-size: 330px;
-  -webkit-mask-image: linear-gradient(180deg, #000 46%, transparent 86%), linear-gradient(90deg, transparent, #000 38%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(180deg, #000 46%, transparent 86%), linear-gradient(90deg, transparent, #000 38%);
-  mask-composite: intersect;
-}
-.nutrition-photo img { object-position: 100% 100%; }
-:root[data-theme="dark"] .nutrition-photo { top: -150px; }
-:root[data-theme="dark"] .nutrition-photo img { object-position: 82% 60%; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .nutrition-photo { top: -150px; }
-  :root:not([data-theme="light"]) .nutrition-photo img { object-position: 82% 60%; }
 }
 @media (min-width: 640px) {
   .today-landscape { block-size: 520px; }
@@ -1436,7 +1519,32 @@ input[data-number-state='range'] {
 }
 
 /* Ziele mindestens 24 px (WCAG 2.5.8): kein Kontrollkästchen kleiner, auch wo es `size-4`/`h-5` trägt. */
+input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); }
 input[type='checkbox'] {
   min-width: 24px;
   min-height: 24px;
 }
+
+/* Einseiter im Druck: nichts unter 9 pt (12 px). */
+@media print {
+  .onepager-sheet :is(.label-tag, [class~='text-[10px]'], [class~='text-[10px]'] p, [class~='text-[11px]']) {
+    font-size: 12px !important;
+  }
+}
+
+/* Breite Tabellen (Audit 16): ein weicher Schatten am Rand zeigt, dass es
+   seitlich weitergeht (gesetzt von ScrollRegion). Ohne Deckfläche in einer
+   Flächenfarbe; die unteren Ecken erben die Kartenrundung. */
+.scroll-hint {
+  --scroll-shade: rgb(var(--shadow-hue) / 0.22);
+  --shade-left: transparent;
+  --shade-right: transparent;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  background:
+    radial-gradient(farthest-side at left, var(--shade-left), transparent) left / 16px 100% no-repeat,
+    radial-gradient(farthest-side at right, var(--shade-right), transparent) right / 16px 100% no-repeat;
+}
+.scroll-hint[data-more-left] { --shade-left: var(--scroll-shade); }
+.scroll-hint[data-more-right] { --shade-right: var(--scroll-shade); }
+@media print { .scroll-hint { background: none; padding-inline: 0; } }

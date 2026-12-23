@@ -93,7 +93,7 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     await expect(page.getByTestId('between-panel')).toBeVisible()
   })
 
-  test('mit belegten Perzentilen steht die Rangfolge mit Hebel da', async ({ page }) => {
+  test('mit belegten Perzentilen stehen Anforderung und Stand nebeneinander, ohne Rang und ohne verrechnete Zahl (P9)', async ({ page }) => {
     // Im Bestand trägt zurzeit keine Referenz eine Stufe; hier trägt sie die Griffkraft mit 15 Jahren.
     const geprueft = await doddsMitStufe(page)
     const griff = { ...result('grip_strength', '2026-05-02', 23), values: { gripKg: 23, posture: 1 }, metrics: { gripKg: 23 }, ageYears: 15 }
@@ -101,16 +101,30 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     geprueft()
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
     const lever = page.getByTestId('lever-panel')
-    await expect(lever.getByText(/Hebel \d+/).first()).toBeVisible()
+    const zeile = lever.locator('[data-testid^="lever-row-"]').first()
+    await expect(zeile).toContainText(/Anforderung.*von 1.*Festlegung von KYDON, ohne Studienquelle/s)
+    await expect(zeile).toContainText(/Dein Stand.*(Schwach|Durchschnitt|Gut|Sehr gut|Elite).*aus 1 Messung/s)
+    // Entscheid 02: nie ein einzelner Rang.
+    await expect(lever).not.toContainText(/\bP\d+|Perzentil \d/)
+    await expect(zeile).toContainText('2026')
+    await expect(lever).not.toContainText(/am meisten|grösste Hebel/i)
+    await expect(lever).not.toContainText(/Hebel|\[0\d\]/)
     await expect(lever.getByText(/Was daraus folgt, entscheidest du/)).toBeVisible()
+    // Dieselbe Regel auf jeder Ansicht, die den Stand der Achse nennt.
+    // Ein Bereich («zwischen Perzentil 10 und 25», «P50–P75») ist erlaubt, ein einzelner Rang nicht.
+    for (const path of ['/', '/performance', '/analyse']) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
+      const main = page.getByRole('main')
+      await expect(main.getByText(/Schwach|Durchschnitt|Sehr gut|Elite/).first(), path).toBeVisible()
+      expect(await main.innerText(), path).not.toMatch(/(?<!zwischen )Perzentil \d|(?<!–)\bP\d{1,2}\b(?!–)/)
+    }
   })
 
   test('die Analyse zeigt die ganze Rangfolge samt Rechenweg', async ({ page }) => {
     await openDemo(page)
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
     const lever = page.getByTestId('lever-panel')
-    await expect(lever.getByText(/Anforderungshöhe der Disziplin/)).toBeVisible()
-    await expect(lever.getByText(/Voreinstellung dieser App/)).toBeVisible()
+    await expect(lever.getByText(/die des Profils, keine Rangfolge/)).toBeVisible()
     await expect(lever.getByText(/acht Wochen|wo die Zeit hingehört/)).toHaveCount(0)
   })
 

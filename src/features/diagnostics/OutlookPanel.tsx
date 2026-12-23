@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { ArrowRight } from 'lucide-react'
+import { Panel } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
@@ -38,43 +39,46 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
     : t('outlook.reliability.none')
 
   return (
-    <Panel className="lg:col-span-2">
-      <PanelHeader title={t('outlook.title')} />
-      <div className="divide-y divide-line text-[13px] leading-relaxed" data-testid="outlook">
-        <section className="px-4 py-3" data-testid="outlook-retest">
-          <h3 className="label-tag">{t('outlook.retest.title')}</h3>
-          {retest && (
-            <>
-              <p className="mt-1">{t(retest.own ? 'outlook.retest.own' : 'outlook.retest.preset', { count: retest.intervalDays })}</p>
-              <p className="mt-0.5 text-[12px] text-ink-muted">
-                {retest.dueDay ? t(retest.due ? 'outlook.retest.due' : 'outlook.retest.from', { date: formatDate(`${retest.dueDay}T12:00:00`, locale) }) : t('outlook.retest.off')}
-              </p>
-            </>
-          )}
-          <Button asChild variant="outline" size="sm" className="mt-2">
-            <Link to={`/verlauf/erinnerungen?test=${result.testSlug}`}>{t('outlook.retest.change')}</Link>
-          </Button>
+    <div className="space-y-3" data-testid="outlook">
+      {/* Erneut messen (Vorschau 17B): die dritte Karte, gleich nach Wert und Vergleich. */}
+      <section className="rounded-[var(--radius-card)] bg-[var(--k-tone-ok)] p-[18px] text-[var(--k-tone-ok-ink)]" data-testid="outlook-retest">
+        <div className="flex flex-wrap items-center justify-between gap-x-3">
+          <h2 className="text-[17px] font-bold">{t('result.retestTitle')}</h2>
+          <Link to={`/verlauf/erinnerungen?test=${result.testSlug}`} className="-my-2 inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-accent-text">
+            {t('result.planRetest')}
+            <ArrowRight size={15} aria-hidden />
+          </Link>
+        </div>
+        {retest && (
+          <p className="mt-1 text-[13px] leading-relaxed">
+            <span className="font-semibold">{t(retest.own ? 'outlook.retest.own' : 'outlook.retest.preset', { count: retest.intervalDays })}</span>{' '}
+            {retest.dueDay ? t(retest.due ? 'outlook.retest.due' : 'outlook.retest.from', { date: formatDate(`${retest.dueDay}T12:00:00`, locale) }) : t('outlook.retest.off')}
+          </p>
+        )}
+        <p className="mt-1 text-[13px] leading-relaxed" data-testid="development-retest">{t('development.retest')}</p>
+        <p className="mt-1 text-[13px] leading-relaxed">{t('result.retestBody')}</p>
+      </section>
+      <Panel className="divide-y divide-line px-[18px] text-[13px] leading-relaxed">
+        <section className="py-3.5" data-testid="outlook-reliability">
+          <h2 className="text-[15px] font-semibold">{t('outlook.reliability.title')}</h2>
+          <p className="mt-1 text-ink-secondary">{reliability}</p>
         </section>
         {training && (
-          <section className="px-4 py-3" data-testid="outlook-training">
-            <h3 className="label-tag">{t('outlook.training.title')}</h3>
+          <section className="py-3.5" data-testid="outlook-training">
+            <h2 className="text-[15px] font-semibold">{t('outlook.training.title')}</h2>
             <p className="mt-1 text-ink-secondary">{t(foci.length ? 'outlook.training.hint' : 'outlook.training.none')}</p>
             {foci.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-2">
-                {foci.map((f) => (
-                  <Button key={f} asChild variant="outline" size="sm">
-                    <Link to={`/suche?ziel=${f}`} data-testid={`outlook-focus-${f}`}>{t('outlook.training.search', { focus: t(`search.focus.${f}`) })}</Link>
-                  </Button>
-                ))}
-              </div>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {foci.map((f) => (
+                <Button key={f} asChild variant="outline" size="sm">
+                  <Link to={`/suche?ziel=${f}`} data-testid={`outlook-focus-${f}`}>{t('outlook.training.search', { focus: t(`search.focus.${f}`) })}</Link>
+                </Button>
+              ))}
+            </div>
             )}
           </section>
         )}
-        <section className="px-4 py-3" data-testid="outlook-reliability">
-          <h3 className="label-tag">{t('outlook.reliability.title')}</h3>
-          <p className="mt-1 text-ink-secondary">{reliability}</p>
-        </section>
-      </div>
-    </Panel>
+      </Panel>
+    </div>
   )
 }

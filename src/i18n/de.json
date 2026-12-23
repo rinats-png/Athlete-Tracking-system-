@@ -208,7 +208,9 @@
     "phaseSet": "Serie {{n}} von {{of}}",
     "phaseRest": "Pause",
     "splitTime": "Messstrecke aus den Zwischenzeiten: {{time}} s",
-    "splitHint": "Entweder die Zeit der Messstrecke eintragen oder beide Zwischenzeiten eines 40-m-Sprints."
+    "splitHint": "Entweder die Zeit der Messstrecke eintragen oder beide Zwischenzeiten eines 40-m-Sprints.",
+    "showMore": "{{count}} weitere anzeigen",
+    "showLess": "Weniger anzeigen"
   },
   "history": {
     "title": "Verlauf",
@@ -680,7 +682,15 @@
     "lower_is_better": "Weniger ist besser",
     "attempts": "Versuche laut Protokoll",
     "needs": "Voraussetzung",
-    "bodyWeight": "Körpergewicht im Profil"
+    "bodyWeight": "Körpergewicht im Profil",
+    "measuredHead": "Was wird gemessen?",
+    "need": "Du brauchst",
+    "compareRow": "Vergleich",
+    "ownMeasurements": "Deine bisherigen Messungen",
+    "guide": "Anleitung",
+    "guideOpen": "Öffnen",
+    "guideHint": "Anleitung, Einordnung und Durchführung.",
+    "prepareStart": "Start vorbereiten"
   },
   "emphasis": {
     "title": "Schwerpunkt",
@@ -809,10 +819,10 @@
     "axisUnmeasured": "noch nicht gemessen",
     "strengths": "Deine Stärken",
     "unrated": "Gemessene Achsen ohne Einstufung: {{count}}. Die vorhandenen Vergleichswerte reichen dafür nicht aus; den Grund nennt das jeweilige Ergebnis.",
-    "noStrengths": "Für Stärken braucht es mindestens drei Achsen mit Messwerten.",
-    "potential": "Grösstes Potenzial",
-    "potentialBody": "Die bisherige Diagnostik zeigt hier das grösste Verbesserungspotenzial.",
-    "potentialUnmeasured": "Hier fehlt noch jede Messung mit Wert — die grösste Lücke im Profil.",
+    "noStrengths": "Für Stärken braucht es mindestens drei Achsen mit Einstufung.",
+    "potential": "Niedrigster Stand",
+    "potentialBody": "Niedrigster Stand gegenüber: {{group}}. Verglichen sind nur Achsen dieser Gruppe.",
+    "potentialUnmeasured": "Hier fehlt noch eine Messung mit Wert.",
     "openAnalysis": "Analyse öffnen",
     "nextTest": "Nächster empfohlener Test",
     "lastResult": "Letztes Ergebnis",
@@ -962,15 +972,6 @@
     },
     "firstToLast": "Erste gegen letzte Messung"
   },
-  "score": {
-    "title": "Zusammenfassung",
-    "coverage": "aus {{rated}} von {{total}} Achsen mit belegter Referenz",
-    "tooFew": "Für eine Zusammenfassung fehlen noch {{count}} Achsen mit belegter Referenz. Aus ein oder zwei Achsen wäre es keine Zusammenfassung, sondern diese Achsen unter anderem Namen.",
-    "measuredWithoutReference": "{{count}} weitere Achsen hast du gemessen, für sie gibt es aber keine belegte Referenz. Sie gehen nicht in die Zahl ein — als Null gezählt würden sie dich schlechter aussehen lassen, als du gemessen wurdest.",
-    "caveat": "Das Mittel der Perzentile deiner Achsen gegen dieselbe Vergleichsgruppe. Kein Fitnesswert, keine Bewertung deiner Person, und zwischen Sportarten nicht vergleichbar.",
-    "provisional": "vorläufig",
-    "otherBasis": "Eingeordnete Achsen gegen andere Vergleichsgruppen: {{count}} (Vergleichsgrundlagen insgesamt: {{groups}}). Perzentile verschiedener Gruppen werden nicht zu einer Zahl verrechnet."
-  },
   "goal": {
     "title": "Dein Ziel",
     "none": "Für diesen Test hast du kein Ziel gesetzt.",
@@ -1052,10 +1053,6 @@
     "cardSentenceDrop": "{{test}}: {{change}} — Rückgang über die eigene Schwankung hinaus.",
     "cardSentenceJudged": "Bei keinem beurteilten Test eine Veränderung über der eigenen Schwankung.",
     "cardSentenceNoComparison": "In diesem Jahr ist noch kein Vergleich möglich."
-  },
-  "orb": {
-    "alt": "Leistungsprofil als Form: Wert {{score}}, aus {{rated}} von {{total}} Achsen mit belegter Referenz.",
-    "altNoScore": "Leistungsprofil als Form. Für eine Zusammenfassung fehlen noch belegte Achsen."
   },
   "actionOrb": {
     "open": "Schnellaktionen öffnen",
@@ -1156,20 +1153,19 @@
     "title": "Anforderungslücke",
     "intro": "Die Anforderung deiner Disziplin gegen dein gemessenes Profil, Achse für Achse.",
     "requirement": "Anforderung",
-    "yours": "Du",
+    "yours": "Dein Stand",
     "open": "offen",
-    "leverValue": "Hebel {{value}}",
     "evidence_one": "aus {{count}} Messung",
     "evidence_other": "aus {{count}} Messungen",
     "noDiscipline": "Ohne gewählte Disziplin gibt es keine Anforderung, gegen die sich das Profil lesen liesse. Wähle sie im Profil.",
-    "unrated": "Gemessen, aber ohne Einstufung:",
     "tooFew": "Sobald eine Achse deiner Disziplin belegt ist, steht hier der Vergleich.",
     "unmeasured": "Noch nicht gemessen — die grösste Unbekannte, kein Befund:",
     "pending": "Dafür hat KYDON noch keinen Messwert:",
     "unweighted": "Kennzahlachsen ohne Anforderungshöhe, deshalb nicht eingereiht:",
     "where": "Was daraus folgt, entscheidest du — mit deinem Trainer.",
-    "all": "Ganze Rangfolge",
-    "method": "Hebel = Anforderungshöhe der Disziplin (0–1, eine Voreinstellung dieser App, kein Literaturwert) × Luft nach oben (100 − Perzentil). «Offen» heisst: Anforderung ab {{req}} und Perzentil unter {{score}}."
+    "all": "Alle Achsen",
+    "method": "Die Reihenfolge ist die des Profils, keine Rangfolge: Perzentile aus verschiedenen Vergleichsgruppen lassen sich nicht gegeneinander reihen. «Offen» ist eine Regel von KYDON ohne Studienquelle: Anforderung ab {{req}} und Perzentil unter {{score}}.",
+    "unrated": "Gemessen, aber ohne Einstufung:"
   },
   "competition": {
     "title": "Dein Wettkampf",
@@ -1760,11 +1756,11 @@
       "sub_previous": "verglichen mit der Messung davor"
     },
     "gap": {
-      "title": "Größte messbare Lücke",
-      "body": "Im vorhandenen Profil liegt diese Achse beim Perzentil {{score}}, bei hoher Anforderung der Disziplin. Eine messbare Lücke ist keine Ursache für die Wettkampfleistung.",
+      "title": "Offen zur Anforderung",
+      "body": "Im vorhandenen Profil ist diese Achse als «{{level}}» eingestuft, bei hoher Anforderung der Disziplin. Eine messbare Lücke ist keine Ursache für die Wettkampfleistung.",
       "none": "Im vorhandenen Profil liegt keine Achse mit hoher Anforderung unter der Referenzmitte.",
-      "unknown": "Noch nicht ermittelbar.",
-      "open": "Zum Leistungsprofil"
+      "open": "Zum Leistungsprofil",
+      "unknown": "Noch nicht ermittelbar."
     },
     "session": {
       "title": "Heutige Einheit",
@@ -1801,7 +1797,8 @@
       "focus": "Heute im Fokus",
       "weekTitle": "Deine Woche",
       "weekCount": "{{done}} / {{planned}} Einheiten",
-      "weekCountNoPlan": "{{done}} Einheiten",
+      "weekCountNoPlan_one": "{{count}} Einheit",
+      "weekCountNoPlan_other": "{{count}} Einheiten",
       "activeMinutes": "Min. aktiv diese Woche",
       "start": "Einheit starten"
     },
@@ -2092,8 +2089,7 @@
   "look": {
     "info": "Mehr dazu",
     "today": {
-      "missed": "verpasst · nachholen?",
-      "percentile": "Perzentil {{score}}"
+      "missed": "verpasst · nachholen?"
     }
   },
   "own": {
@@ -2311,7 +2307,7 @@
     "matrix": {
       "noData": "keine Daten",
       "open": "Zur Heatmap",
-      "sub": "Perzentil je Achse, dunkler heißt höher",
+      "sub": "Stufe je Achse, dunkler heißt höher",
       "title": "Team-Heatmap"
     },
     "pattern": {
@@ -2328,12 +2324,12 @@
       "title": "Zuerst ansehen"
     },
     "reason": {
-      "declining_one": "Verlauf fällt: {{test}}",
-      "declining_other": "Verlauf fällt in {{count}} Tests",
       "no_assessment": "Noch keine Messung",
       "overdue": "Messung überfällig",
       "overdueDays": "Messung seit {{days}} Tagen überfällig",
-      "thin_data": "Datenlage noch dünn"
+      "thin_data": "Datenlage noch dünn",
+      "declining_one": "Verlauf fällt: {{test}}",
+      "declining_other": "Verlauf fällt in {{count}} Tests"
     },
     "status": {
       "athletes_one": "{{count}} Athlet",
@@ -2369,5 +2365,9 @@
   },
   "testDay": {
     "plural": "Testtage"
+  },
+  "result": {
+    "vsPrevious": "zur letzten Messung",
+    "vsAverage": "zum Mittel der {{count}} davor"
   }
 }

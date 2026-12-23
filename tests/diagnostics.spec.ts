@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, openGuest } from './helpers'
+import { openDemo, openGuest, openDetails } from './helpers'
 
 /**
  * Übersicht und Diagnostik (Konzept §6–§18) als Abläufe: was jemand sieht,
@@ -11,17 +11,18 @@ test.describe('Übersicht', () => {
   test('ohne Messung stehen die drei Tests zum Start', async ({ page }) => {
     await openGuest(page)
     await expect(page.getByText('Zum Start empfohlen')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Test starten' })).toHaveCount(3)
+    const start = page.getByTestId('overview-start').getByRole('link')
+    await expect(start).toHaveCount(3)
+    // Jede Zeile führt direkt in den Testlauf.
+    for (const link of await start.all()) await expect(link).toHaveAttribute('href', /^\/tests\/[a-z0-9_]+$/)
   })
 
-  test('mit Messungen: Orb, Stärken, Potenzial, nächster Test, letzte Ergebnisse', async ({ page }) => {
+  test('mit Messungen: Leistungsprofil, Stärken, Potenzial, nächster Test, letzte Ergebnisse', async ({ page }) => {
     await openDemo(page)
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
-    // Das Leistungsprofil steht seit dem Umbau als Orb da, nicht als
-    // Balkenliste — die Aussage ist dieselbe, die Form eine andere.
-    await expect(page.getByRole('img', { name: /Leistungsprofil als Form/ })).toBeVisible()
+    await expect(page.getByTestId('overview-profile')).toBeVisible()
     await expect(page.getByText('Deine Stärken')).toBeVisible()
-    await expect(page.getByText('Grösstes Potenzial')).toBeVisible()
+    await expect(page.getByText(/^(Niedrigster Stand|Noch nicht gemessen)$/)).toBeVisible()
     await expect(page.getByText('Nächster sinnvoller Test')).toBeVisible()
     await expect(page.getByText('Letzte Ergebnisse')).toBeVisible()
   })
@@ -53,8 +54,15 @@ test.describe('Diagnostik', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Kraft' })).toBeVisible()
     const card = page.locator('article').first()
     await expect(card.getByText('Offen')).toBeVisible()
-    await expect(card.getByText('Letztes Ergebnis')).toBeVisible()
+    // Ohne Messung keine leere Ergebniszeile: «Offen» sagt es schon.
+    await expect(card.getByText('Letztes Ergebnis')).toHaveCount(0)
     await expect(card.getByRole('link', { name: 'Test starten' })).toBeVisible()
+  })
+
+  test('eine gemessene Testkarte nennt das letzte Ergebnis', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/diagnostik/bereich/strength', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('article').filter({ hasNotText: 'Offen' }).first().getByText('Letztes Ergebnis')).toBeVisible()
   })
 
   test('die Sportseite führt Stand, empfohlene Tests, Filter und Batterien', async ({ page }) => {
@@ -80,6 +88,7 @@ test.describe('Diagnostik', () => {
   test('die Testdetailseite zeigt Protokoll, Modus und die wissenschaftliche Grundlage', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/grip_strength/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
     await expect(page.getByText('Protokoll').first()).toBeVisible()
     await expect(page.getByText('Testmodus')).toBeVisible()
     await expect(page.getByText('Wissenschaftliche Grundlage')).toBeVisible()
@@ -93,6 +102,7 @@ test.describe('Diagnostik', () => {
     // genau darum geht es hier: die Seite darf keinen erfinden.
     await openGuest(page)
     await page.goto('/tests/rope_climb/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
     await expect(page.getByText(/keine publizierte Referenz/)).toBeVisible()
   })
 })

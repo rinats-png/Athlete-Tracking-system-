@@ -80,12 +80,12 @@ export function CompetitionPanel({
           <CheckpointRow key={checkpoint.kind} checkpoint={checkpoint} isNext={plan.next?.kind === checkpoint.kind} />
         ))}
       </ol>
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('competition.houseRule')}</p>
+      <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">{t('competition.houseRule')}</p>
 
       <div className="border-t border-line px-4 py-3">
         <span className="label-tag">{t('competition.projection')}</span>
         {projections.length === 0 ? (
-          <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary">{t('competition.noProjection')}</p>
+          <p className="mt-1 text-[13px] leading-snug text-ink-secondary">{t('competition.noProjection')}</p>
         ) : (
           <ul className="mt-2 space-y-2.5">
             {projections.map((p) => (
@@ -93,7 +93,7 @@ export function CompetitionPanel({
             ))}
           </ul>
         )}
-        <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('competition.assumption')}</p>
+        <p className="mt-2 text-[13px] leading-snug text-ink-muted">{t('competition.assumption')}</p>
       </div>
     </Panel>
   )
@@ -120,7 +120,7 @@ function CheckpointRow({ checkpoint, isNext }: { checkpoint: Checkpoint; isNext:
         <p className="flex flex-wrap items-baseline gap-x-2 text-[14px]">
           <span className="font-medium">{t(`competition.kind.${checkpoint.kind}`)}</span>
           <span className="readout text-[12px] tabular-nums text-ink-muted">{formatDate(checkpoint.on, locale)}</span>
-          <span className="text-[11px] text-ink-muted">
+          <span className="text-[12px] text-ink-muted">
             {t('competition.weeksBefore', { count: checkpoint.weeksBefore })} · {t(`competition.status.${checkpoint.status}`)}
           </span>
         </p>
@@ -173,7 +173,7 @@ function ProjectionRow({ projection }: { projection: FormProjection }) {
         scale={bandScale(band, projection.projected, projection.goal)}
         label={t('competition.bandLabel', { low, high, value, unit })}
       />
-      <p className="mt-0.5 flex flex-wrap gap-x-2 text-[11px] text-ink-muted">
+      <p className="mt-0.5 flex flex-wrap gap-x-2 text-[12px] text-ink-muted">
         <span>
           {t('competition.latest')}{' '}
           <span className="readout tabular-nums">{formatNumber(projection.latest, locale, decimals)} {unit}</span>

@@ -1,10 +1,11 @@
+import { codeFirst } from './nameCode'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui/Button'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { AREA_IMAGES } from '@/data/visuals'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useLocale } from '@/features/shared/useLocale'
 import { situationText } from '@/features/shared/situationText'
@@ -91,19 +92,19 @@ export function WeeklyReportScreen() {
 
   return (
     <div data-testid="weekly-report">
-      <ScreenHeader eyebrow={t('weeklyReport.eyebrow')} title={t('weeklyReport.title')} intro={t('weeklyReport.intro')} image={AREA_IMAGES.testDay} />
+      <ScreenHeader eyebrow={t('weeklyReport.eyebrow')} title={t('weeklyReport.title')} intro={t('weeklyReport.intro')} />
       <div className="mb-4 flex flex-wrap items-end gap-3 print:hidden">
         <label className="max-w-full min-w-0 text-[13px]">
           <span className="label-tag">{t('weeklyReport.athlete')}</span>
-          <select data-testid="report-athlete" value={athlete.id} onChange={(e) => { setId(e.target.value); setChecked(false); setCopied(false) }} className="mt-1.5 block min-h-11 max-w-full rounded-md border border-line bg-surface px-3 text-[16px]">
+          <select data-testid="report-athlete" value={athlete.id} onChange={(e) => { setId(e.target.value); setChecked(false); setCopied(false) }} className="mt-1.5 block min-h-11 max-w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]">
             {active.map((a) => (
               <option key={a.id} value={a.id}>
-                {nameOf(a.id)}
+                {codeFirst(nameOf(a.id))}
               </option>
             ))}
           </select>
         </label>
-        <div role="group" aria-label={t('weeklyReport.recipient')} className="flex flex-wrap gap-2">
+        <div role="group" aria-label={t('weeklyReport.recipient')} className="flex w-full flex-wrap gap-0.5 rounded-[26px] bg-[var(--segment-track)] p-1 sm:w-fit">
           {RECIPIENTS.map((r) => (
             <button
               key={r}
@@ -111,7 +112,7 @@ export function WeeklyReportScreen() {
               data-testid={`report-to-${r}`}
               aria-pressed={recipient === r}
               onClick={() => { setRecipient(r); setChecked(false); setCopied(false) }}
-              className={cn('min-h-11 rounded-pill border px-4 text-[13px]', recipient === r ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line hover:bg-surface-sunken')}
+              className={cn('min-h-11 flex-1 rounded-pill px-4 text-[14px] font-medium', recipient === r ? 'bg-[var(--segment-on)] font-semibold text-[var(--segment-on-ink)] shadow-[0_2px_8px_rgb(0_0_0/0.10)]' : 'text-ink-secondary hover:text-ink')}
             >
               {t(`weeklyReport.to.${r}`)}
             </button>
@@ -127,27 +128,27 @@ export function WeeklyReportScreen() {
           ))}
           {note.trim() && <li data-testid="report-note-text">{note.trim()}</li>}
         </ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t(`weeklyReport.scope.${recipient}`)}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t(`weeklyReport.scope.${recipient}`)}</p>
       </Panel>
 
       <div className="mt-4 space-y-3 print:hidden">
         <label className="block text-[13px]">
           <span className="label-tag">{t('weeklyReport.noteLabel')}</span>
-          <textarea data-testid="report-note" value={note} maxLength={400} rows={3} onChange={(e) => { setNote(e.target.value); setChecked(false) }} className="mt-1.5 w-full rounded-md border border-line bg-surface px-3 py-2 text-[16px]" />
+          <textarea data-testid="report-note" value={note} maxLength={400} rows={3} onChange={(e) => { setNote(e.target.value); setChecked(false) }} className="mt-1.5 w-full rounded-[14px] border border-line bg-surface px-3 py-2 text-[16px]" />
         </label>
         <label className="flex min-h-11 items-center gap-2 text-[14px]">
           <input type="checkbox" data-testid="report-checked" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="size-5" />
           {t('weeklyReport.checked')}
         </label>
         <div className="flex flex-wrap gap-2">
-          <button type="button" data-testid="report-copy" disabled={!checked} onClick={() => void copy()} className="min-h-11 rounded-pill border border-line px-4 text-[13px] enabled:hover:bg-surface-sunken disabled:opacity-45">
+          <Button variant="primary" data-testid="report-copy" disabled={!checked} onClick={() => void copy()}>
             {copied ? t('coachToday.copilot.copied') : t('coachToday.copilot.copy')}
-          </button>
-          <button type="button" data-testid="report-print" disabled={!checked} onClick={() => window.print()} className="min-h-11 rounded-pill border border-line px-4 text-[13px] enabled:hover:bg-surface-sunken disabled:opacity-45">
+          </Button>
+          <Button variant="outline" data-testid="report-print" disabled={!checked} onClick={() => window.print()}>
             {t('weeklyReport.print')}
-          </button>
+          </Button>
         </div>
-        {!checked && <p className="text-[11px] text-ink-muted">{t('weeklyReport.needsCheck')}</p>}
+        {!checked && <p className="text-[12px] text-ink-muted">{t('weeklyReport.needsCheck')}</p>}
       </div>
     </div>
   )

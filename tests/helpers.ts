@@ -394,6 +394,15 @@ export const EXPERIMENTAL_ON = ADVICE_ON && !PLAN_LIVE
 export const ADVICE_OFF_REASON = 'Automatische Empfehlungen in diesem Bau aus'
 export const PLAN_OFF_REASON = 'Trainingsbereich in diesem Bau aus'
 
+/**
+ * Öffnet die aufklappbaren Karten einer Seite (17B): das Ausführliche der
+ * Testseiten steht erst nach dem Antippen da.
+ */
+export async function openDetails(page: Page) {
+  await page.locator('main details').first().waitFor()
+  await page.$$eval('main details', (nodes) => nodes.forEach((n) => ((n as HTMLDetailsElement).open = true)))
+}
+
 /** Uhr mit 8 × 20 s Arbeit und 10 s Pause stellen: die Vorlage «Tabata», in jedem Bau da. */
 export async function uhr20zu10(page: Page): Promise<void> {
   await page.getByTestId('clock-preset-tabata').click()

@@ -1,7 +1,7 @@
 import { disciplineById } from '@/data/sportProfiles'
 import { axisById } from '@/data/profileAxes'
 import { axisIdsFor } from '@/lib/scoring'
-import type { PerformanceDimension, RadarAxis } from '@/types/domain'
+import type { AxisBasis, PerformanceDimension, RadarAxis } from '@/types/domain'
 import type { Evidence } from '@/domain/insights'
 
 /**
@@ -15,17 +15,13 @@ import type { Evidence } from '@/domain/insights'
  * stellt die andere Frage: gegenüber der DISZIPLIN — welche Achse verlangt
  * sie am stärksten, und wie weit ist der Athlet dort?
  *
- * WIE GERECHNET WIRD: jede Disziplin trägt in `sportProfiles.ts` eine
+ * WIE ES DASTEHT: jede Disziplin trägt in `sportProfiles.ts` eine
  * Anforderungshöhe je Fähigkeit (0–1, ausdrücklich als Voreinstellung dieser
  * App gekennzeichnet, nicht als Literaturwert). Das Profil liefert je Achse
- * ein Perzentil (0–100). Der Hebel einer Achse ist
- *
- *     Anforderung × (100 − Perzentil) / 100
- *
- * Eine Achse mit hoher Anforderung und viel Luft nach oben steht vorn; eine
- * mit geringer Anforderung fällt auch bei niedrigem Perzentil zurück. Das ist
- * keine Prognose eines Trainingseffekts, sondern eine Rangfolge: WO die Zeit
- * hingehört. WAS dort zu tun ist, sagt die App nicht (§81).
+ * ein Perzentil (0–100). Beides steht nebeneinander und wird NICHT zu einer
+ * Zahl verrechnet; die Reihenfolge ist die feste Reihenfolge des Profils
+ * (Entscheidung zu P9): Perzentile aus verschiedenen Vergleichsgruppen lassen
+ * sich nicht gegeneinander reihen. WAS zu tun ist, sagt die App nicht (§81).
  *
  * WAS HIER NICHT PASSIERT: Kennzahlachsen ohne Anforderungshöhe (Laufökonomie,
  * Griffwert) werden nicht eingereiht — für sie gibt es kein Gewicht, und ein
@@ -41,8 +37,9 @@ export interface RequirementRow {
   requirement: number | null
   /** Perzentil gegenüber der Referenz, 0–100. Null ohne Referenz. */
   score: number | null
-  /** Anforderung × Luft nach oben, 0–100. Grundlage der Rangfolge. */
-  leverage: number | null
+  /** Vergleichsgruppe hinter `score` und Datum der jüngsten Messung darin. */
+  basis?: AxisBasis | null
+  scoredAt?: string | null
   /** Ob die Achse als offen gilt — siehe OPEN_AXIS_MIN_REQUIREMENT / _MAX_SCORE. */
   open: boolean
   measurements: number
@@ -52,13 +49,13 @@ export interface RequirementRow {
 
 export interface RequirementGap {
   disciplineId: string | null
-  /** Eingereihte Achsen, grösster Hebel zuerst. */
+  /** Achsen mit Anforderung und belastbarem Vergleich, in Profilreihenfolge. */
   ranked: RequirementRow[]
   /** Achsen der Disziplin ohne Punktwert. `measured` trennt «nicht gemessen» von «ohne Referenz». */
   unmeasured: RequirementRow[]
   /** Kennzahlachsen ohne Anforderungshöhe: gemessen, aber nicht einzureihen. */
   unweighted: RequirementRow[]
-  /** Anzahl der offenen Achsen unter den eingereihten. */
+  /** Anzahl der offenen Achsen darunter. */
   openCount: number
 }
 
@@ -91,15 +88,14 @@ export function requirementGap(axes: RadarAxis[], disciplineId: string | null | 
     const dimension = def?.source.kind === 'dimension' ? def.source.dimension : null
     const requirement = dimension ? (weights[dimension] ?? null) : null
     const score = axis?.score ?? null
-    const leverage =
-      requirement != null && score != null ? Math.round(requirement * (100 - score) * 10) / 10 : null
     const measurements = axis?.measurementCount ?? axis?.testCount ?? 0
     return {
       axisId,
       dimension,
       requirement,
       score,
-      leverage,
+      basis: axis?.basis ?? null,
+      scoredAt: axis?.scoredAt ?? null,
       open: requirement != null && score != null && requirement >= OPEN_AXIS_MIN_REQUIREMENT && score < OPEN_AXIS_MAX_SCORE,
       measurements,
       measured: axis?.hasData === true,
@@ -107,9 +103,8 @@ export function requirementGap(axes: RadarAxis[], disciplineId: string | null | 
     }
   })
 
-  const ranked = rows
-    .filter((r) => r.leverage != null)
-    .sort((a, b) => (b.leverage ?? 0) - (a.leverage ?? 0) || (b.requirement ?? 0) - (a.requirement ?? 0))
+  // Keine Sortierung: `rows` folgt bereits der festen Reihenfolge des Profils.
+  const ranked = rows.filter((r) => r.requirement != null && r.score != null)
   const unmeasured = rows.filter((r) => r.score == null)
   const unweighted = rows.filter((r) => r.score != null && r.requirement == null)
 
@@ -120,9 +115,4 @@ export function requirementGap(axes: RadarAxis[], disciplineId: string | null | 
     unweighted,
     openCount: ranked.filter((r) => r.open).length,
   }
-}
-
-/** Die Achse, die den grössten Hebel trägt — oder null, wenn nichts einzureihen ist. */
-export function biggestLever(gap: RequirementGap): RequirementRow | null {
-  return gap.ranked[0] ?? null
 }

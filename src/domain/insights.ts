@@ -1,3 +1,5 @@
+import { isPendingAxis } from '@/data/profileAxes'
+import { OPEN_AXIS_MAX_SCORE } from '@/domain/requirementGap'
 import { unvaluedAxis } from '@/domain/uncounted'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
@@ -89,6 +91,48 @@ export function strengths(axes: RadarAxis[], results: StoredResult[]): AxisFindi
   return axisFindings(axes, results)
     .filter((f) => f.gapToMean >= AXIS_GAP_THRESHOLD)
     .sort((a, b) => b.gapToMean - a.gapToMean)
+}
+
+/**
+ * «Niedrigster Stand» und «höchste Stände» gibt es nur innerhalb einer
+ * Vergleichsgruppe: genommen wird die grösste, mit mindestens zwei Achsen.
+ */
+export function comparableAxes(axes: RadarAxis[]): (RadarAxis & { score: number })[] {
+  const group = axesByBasis(axes)[0] ?? []
+  return group.length >= 2 ? [...group].sort((a, b) => b.score - a.score) : []
+}
+
+export type AxisFocus =
+  | { kind: 'lowest'; axis: RadarAxis }
+  /** `axisIds` nie gemessen, `unvaluedIds` gemessen, aber ohne verwertbaren Wert. */
+  | { kind: 'unmeasured'; axisIds: string[]; unvaluedIds: string[] }
+  | null
+
+/** Was die Karte über dem Profil nennt: auffällig niedrig, sonst ungemessen, sonst der niedrigste Stand der Gruppe. */
+export function axisFocus(axes: RadarAxis[], results: StoredResult[]): AxisFocus {
+  const group = comparableAxes(axes)
+  const weak = limiters(axes, results)[0]
+  const byId = weak ? axes.find((a) => a.axisId === weak.axisId) : null
+  if (byId) return { kind: 'lowest', axis: byId }
+  // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
+  const open = axes.filter((a) => !a.hasData && !isPendingAxis(a.axisId)).map((a) => a.axisId)
+  if (open.length > 0) {
+    return { kind: 'unmeasured', axisIds: open.filter((id) => !unvaluedAxis(results, id)), unvaluedIds: open.filter((id) => unvaluedAxis(results, id)) }
+  }
+  const lowest = group.at(-1)
+  return lowest ? { kind: 'lowest', axis: lowest } : null
+}
+
+/**
+ * «Deine Stärken»: nur ab der Referenzmitte (eine offene Achse ist keine
+ * Stärke) und nie die Achse, die darüber als niedrigster Stand steht.
+ */
+export function shownStrengths(axes: RadarAxis[], results: StoredResult[]): { axisId: string; score: number }[] {
+  const focus = axisFocus(axes, results)
+  const lowest = focus?.kind === 'lowest' ? focus.axis.axisId : null
+  const fits = (a: { axisId: string; score: number }) => a.score >= OPEN_AXIS_MAX_SCORE && a.axisId !== lowest
+  const marked = strengths(axes, results).filter(fits)
+  return marked.length > 0 ? marked.slice(0, 3) : comparableAxes(axes).filter(fits).slice(0, 2)
 }
 
 function axisFindings(axes: RadarAxis[], results: StoredResult[]): AxisFinding[] {

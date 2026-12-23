@@ -202,7 +202,7 @@ function FocusRow({
         <FocusChange focus={focus} outcome={outcome} locale={locale} />
       </p>
 
-      <div className="mt-2 flex gap-2">
+      <div className="mt-2 flex flex-wrap gap-2">
         {onClose && (
           <Button type="button" size="sm" variant="ghost" onClick={onClose}>
             {t('focus.close')}

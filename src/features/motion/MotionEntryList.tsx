@@ -92,7 +92,7 @@ export function MotionEntryList({ entries, kind, onDelete, exerciseName }: {
           <div className="min-w-0 flex-1">
             <p className="text-[15px] text-ink">
               {when(e.measuredAt)}
-              <span className="ml-2 rounded-pill bg-warning/10 px-2 py-0.5 text-[11px] font-semibold text-warning" data-testid="motion-entry-unvalidated">
+              <span className="ml-2 rounded-pill bg-[var(--k-tone-note)] px-2 py-0.5 text-[12px] font-semibold text-[var(--k-tone-note-ink)]" data-testid="motion-entry-unvalidated">
                 {t('motionLog.unvalidated')}
               </span>
             </p>

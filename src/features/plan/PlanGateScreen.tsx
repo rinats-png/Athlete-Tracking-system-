@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
+import type { PerformanceDimension } from '@/types/domain'
 import { Link, Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Lock, LockOpen } from 'lucide-react'
@@ -20,7 +21,7 @@ import { cn } from '@/lib/utils'
 import { GOALS_OF_DISCIPLINE } from '@/domain/library'
 import { CoachRecommendation } from '@/features/plan/CoachRecommendation'
 import { PlanAlternatives } from '@/features/plan/PlanAlternatives'
-import { largestGap } from '@/domain/coachRecommend'
+import { focusDimension, openDimensions } from '@/domain/coachRecommend'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
@@ -36,6 +37,7 @@ export function PlanGateScreen() {
   const { data } = useAppData()
   const mode = adviceMode()
   const profile = data.profile
+  const [focus, setFocus] = useState<PerformanceDimension | null>(null)
   const discipline = disciplineById(profile.disciplineId)
   // Berechnen kann KYDON nur für die Pilotfamilien; empfehlen (KYDON-Coach) auch
   // für Sportarten, denen der Programm-Seed Bibliothekspläne zuordnet.
@@ -61,7 +63,7 @@ export function PlanGateScreen() {
   if (!discipline || (!supported && !hasLibrary)) return (
     <>
       <EmptyState title={t('gate.title')} body={discipline ? t('gate.alt.noPlan', { sport }) : t('plan.noDiscipline')} />
-      <PlanAlternatives mode={mode} gap={largestGap(gap)} />
+      <PlanAlternatives mode={mode} gap={focusDimension(gap)} several={openDimensions(gap).length > 1} />
     </>
   )
 
@@ -75,7 +77,7 @@ export function PlanGateScreen() {
             const reached = order[gate.level] >= order[l]
             const Icon = reached ? LockOpen : Lock
             return (
-              <li key={l} data-testid={`gate-level-${l}`} data-reached={reached} className={cn('flex gap-3 border-t border-line px-4 py-3 first:border-t-0', !reached && 'opacity-70')}>
+              <li key={l} data-testid={`gate-level-${l}`} data-reached={reached} className={cn('flex gap-3 border-t border-line px-4 py-3 first:border-t-0', !reached && 'bg-surface-sunken')}>
                 <Icon size={18} className="mt-0.5 shrink-0" aria-hidden />
                 <div>
                   <p className="font-display text-[15px] font-semibold">{t(`gate.level.${l}.name`)}<span className="ml-2 text-[12px] font-normal text-ink-secondary">{t(reached ? 'gate.reached' : 'gate.locked')}</span></p>
@@ -99,11 +101,11 @@ export function PlanGateScreen() {
                   {t(r.required ? 'gate.required' : 'gate.recommended')} · {t(`gate.status.${r.status}`, { n: r.measurements, days: r.ageDays ?? 0, max: GATE_MAX_AGE_DAYS })}
                 </p>
               </div>
-              <span className="inline-flex min-h-6 shrink-0 items-center rounded-pill border border-line px-2.5 text-[11px]">{t(`performance.level.${r.confidence}`)}</span>
+              <span className="inline-flex min-h-6 shrink-0 items-center rounded-pill border border-line px-2.5 text-[12px]">{t(`performance.level.${r.confidence}`)}</span>
             </li>
           ))}
         </ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('gate.note', { max: GATE_MAX_AGE_DAYS })}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('gate.note', { max: GATE_MAX_AGE_DAYS })}</p>
       </Panel>
 
       <Panel data-testid="gate-action">
@@ -130,9 +132,9 @@ export function PlanGateScreen() {
         </div>
       </Panel>
 
-      <CoachRecommendation discipline={discipline} gate={gate} gap={gap} mode={mode} />
+      <CoachRecommendation discipline={discipline} gate={gate} gap={gap} mode={mode} focus={focus} onFocus={setFocus} />
 
-      <PlanAlternatives mode={mode} gap={largestGap(gap)} />
+      <PlanAlternatives mode={mode} gap={focusDimension(gap, focus)} several={openDimensions(gap).length > 1} />
     </div>
   )
 }

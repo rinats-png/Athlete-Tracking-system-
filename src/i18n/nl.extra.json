@@ -154,6 +154,7 @@
       "bia_fat_mass_percent": "Aandeel lichaamsvet uit een bio-impedantiemeting. Alleen vergelijkbaar met hetzelfde apparaat, hetzelfde tijdstip van de dag en vergelijkbare hydratatie; meng niet met DXA.",
       "rmr_kcal_day": "De energie die het lichaam in rust verbruikt, gemeten met indirecte calorimetrie, in kcal per dag. Alleen vergelijkbaar bij hetzelfde apparaat, dezelfde nuchtere tijd en hetzelfde tijdstip van de dag; geen prestatiemaat."
     },
+    "ofMax": "{{value}} van {{max}}",
     "orientation": {
       "title": "Ter oriëntatie: waarden uit studies",
       "median": "Mediaan {{median}} van {{max}} punten, {{n}} personen",
@@ -221,7 +222,8 @@
       "print": "Rapport afdrukken",
       "generated": "Aangemaakt op {{date}}",
       "medianHint": "Mediaan in plaats van gemiddelde: één uitschieter verschuift het gemiddelde."
-    }
+    },
+    "noVerdict": "Gesorteerd op meetwaarde, zonder meetfout: een verschil zegt niet wie beter is."
   },
   "testDay": {
     "attendance": "Deelname",
@@ -291,7 +293,39 @@
     "skippedCount": "Overgeslagen: {{count}}",
     "report": "Rapport van de testdag",
     "reportIntro": "Deelname en resultaten per station.",
-    "reportHint": "Vastgelegd wordt geteld tegen de aanwezigen zonder wie overslaat. Mediaan, beste en zwakste waarde gelden alleen voor wie gemeten is."
+    "reportHint": "Vastgelegd wordt geteld tegen de aanwezigen zonder wie overslaat. Mediaan, beste en zwakste waarde gelden alleen voor wie gemeten is.",
+    "countMeasured_one": "{{count}} gemeten",
+    "countMeasured_other": "{{count}} gemeten",
+    "countOpen_one": "{{count}} open",
+    "countOpen_other": "{{count}} open",
+    "countSkipped_one": "{{count}} overgeslagen",
+    "countSkipped_other": "{{count}} overgeslagen",
+    "countAbsent_one": "{{count}} afwezig",
+    "countAbsent_other": "{{count}} afwezig",
+    "stationN": "Station {{n}}",
+    "switchStation": "Station wisselen",
+    "entry": "Huidige invoer",
+    "valueLabel": "Waarde ({{unit}})",
+    "saveFor": "Opslaan voor {{name}}",
+    "savedFor": "Opgeslagen voor {{name}}.",
+    "markAbsent": "Als afwezig markeren",
+    "noneOpen": "Bij dit station staat niemand meer open.",
+    "results": "Resultaten",
+    "colPerson": "Persoon",
+    "colValue": "Waarde",
+    "colStatus": "Status",
+    "savedState": "Opgeslagen",
+    "enter": "Invoeren",
+    "change": "Wijzigen",
+    "emptyTitle": "Plan je eerste testdag",
+    "noParticipants": "Niemand is als deelnemer gekozen voor deze testdag.",
+    "draftLoss": "Niet-opgeslagen waarde verwerpen? {{values}}",
+    "unsavedState": "Niet opgeslagen",
+    "notSaved": "Niet opgeslagen: de opslag van het apparaat is vol. De invoer blijft staan, sla opnieuw op.",
+    "valueExists": "Er is intussen al een waarde: {{value}}",
+    "saveAgain": "Als extra waarde opslaan",
+    "deleteConfirm": "Deze testdag verwijderen? De metingen blijven bij de atleten.",
+    "deleteLoses": "Niet opgeslagen invoer gaat verloren: {{values}}"
   },
   "consent": {
     "title": "Toestemming",
@@ -349,7 +383,8 @@
     "summaryLine": "{{measured}} van {{planned}} assen gedekt. Profielbetrouwbaarheid: {{confidence}} %.",
     "noData": "Voor deze atleet bestaan nog geen metingen.",
     "disclaimer": "KYDON is geen medische diagnostiek. Dit rapport stelt geen diagnose, geeft geen therapeutisch advies en beoordeelt geen klinische toestand. Referentiewaarden zijn een vergelijkingsbasis, geen fysiologische grens; waar geen gepubliceerde referentie bestaat, zegt de rij dat.",
-    "generated": "Aangemaakt op {{date}} met KYDON"
+    "generated": "Aangemaakt op {{date}} met KYDON",
+    "valueOfBest": "% van je beste"
   },
   "meaning": {
     "title": "Wat betekent dit?",
@@ -361,6 +396,9 @@
     "changeNoise": "{{change}} verschil met je metingen ervoor. Pas meer dan {{limit}} zou meer zijn dan je gebruikelijke variatie. Het verschil telt daarom niet als verandering.",
     "changeBetter": "{{change}} beter dan je metingen ervoor. Dat is meer dan je gebruikelijke variatie: de grens ligt bij {{limit}}.",
     "changeWorse": "{{change}} zwakker dan je metingen ervoor. Dat is meer dan je gebruikelijke variatie: de grens ligt bij {{limit}}.",
+    "changeNoisePublished": "{{change}} verschil met je metingen ervoor. Pas meer dan {{limit}} zou meer zijn dan de meetfout. De grens komt uit een studie (bron onder „Jouw ontwikkeling”).",
+    "changeBetterPublished": "{{change}} beter dan je metingen ervoor. Dat is meer dan de meetfout: de grens van {{limit}} komt uit een studie (bron onder „Jouw ontwikkeling”).",
+    "changeWorsePublished": "{{change}} zwakker dan je metingen ervoor. Dat is meer dan de meetfout: de grens van {{limit}} komt uit een studie (bron onder „Jouw ontwikkeling”).",
     "limit": "Zodat de volgende meting vergelijkbaar blijft: {{text}}",
     "limitGeneric": "Voor deze test is nog geen eigen uitvoering opgeslagen. In het algemeen: {{text}}",
     "next": "Zinvol om als volgende te meten: {{test}}. Wat daaruit getraind wordt, is een beslissing van de trainer — niet van deze app.",
@@ -523,7 +561,11 @@
     "noAthletes": "Er bestaan nog geen atleten. Je kunt ze toevoegen in het trainersgedeelte.",
     "rowHint": "Lege velden worden overgeslagen — wie afwezig was, krijgt geen waarde.",
     "unnamed": "naamloos",
-    "save": "{{count}} waarden opslaan",
+    "save_one": "{{count}} waarde opslaan",
+    "save_other": "{{count}} waarden opslaan",
+    "again_one": "{{count}} persoon heeft vandaag al een waarde. Als extra waarde opslaan",
+    "again_other": "{{count}} personen hebben vandaag al een waarde. Als extra waarden opslaan",
+    "measuredValue": "Gemeten: {{value}}",
     "progress": "{{filled}} van {{total}} ingevoerd",
     "result": "De groep op dit station",
     "resultHint": "Mediaan en spreiding, niet het gemiddelde.",
@@ -546,7 +588,31 @@
     "openFields_other": "Verplichte velden nog open: {{count}}",
     "otherRounds": "Ander of ontbrekend aantal rondes of andere voorwaarden, niet meegerekend",
     "forRounds_one": "voor {{count}} ronde",
-    "forRounds_other": "voor {{count}} rondes"
+    "forRounds_other": "voor {{count}} rondes",
+    "againDay_one": "{{count}} persoon heeft op deze dag al een waarde. Als extra waarde opslaan",
+    "againDay_other": "{{count}} personen hebben op deze dag al een waarde. Als extra waarden opslaan",
+    "typedValue": "Ingevoerd: {{value}}",
+    "openElsewhere_one": "In “{{day}}” staat nog {{count}} niet opgeslagen invoer.",
+    "openElsewhere_other": "In “{{day}}” staan nog {{count}} niet opgeslagen invoeren.",
+    "openElsewhereGo": "Naar “{{day}}”",
+    "lostDeleted": "Deze testdag is verwijderd.",
+    "lostChanged": "Deze testdag heeft dit station niet meer op deze datum.",
+    "lostHint": "Nog open, niets hiervan is opgeslagen:",
+    "lostKeep": "Behouden zonder testdag",
+    "lostGo": "Doorgaan zonder testdag",
+    "lostOpen": "Openen zonder testdag",
+    "lostDiscard": "Invoer weggooien",
+    "lostDiscardAsk": "De openstaande invoer van deze testdag weggooien?",
+    "withoutDay": "Zonder testdag",
+    "openElsewhereMore_one": "Plus nog {{count}} concept.",
+    "openElsewhereMore_other": "Plus nog {{count}} concepten.",
+    "deletedDay": "verwijderde testdag",
+    "labelled": "{{label}}: {{value}}",
+    "takeHere": "Hierheen overnemen",
+    "takeHereAsk": "Hierheen overnemen: {{values}}.\nApparaat: {{device}}.\nOndergrond: {{surface}}.",
+    "surfaceUnstated": "niet opgegeven",
+    "notInDay": "Niet meer in deze testdag",
+    "notInTeam": "Niet meer in het team"
   },
   "cockpit": {
     "effect": {
@@ -638,9 +704,9 @@
       "newcomers": "Nieuwkomers",
       "newcomersIntro": "Geplaatst na één sessie — niet na zes maanden kijken.",
       "newcomer": "sinds {{days}} dagen · {{results}} metingen · {{covered}} van {{total}} assen gedekt",
-      "lever": "Grootste hefboom tegenover de eis: {{axis}}",
       "limiter": "Blijft achter bij de andere assen: {{axis}}",
-      "noNewcomers": "Momenteel geen nieuwkomer — niemand met een eerste meting in de laatste {{days}} dagen."
+      "noNewcomers": "Momenteel geen nieuwkomer — niemand met een eerste meting in de laatste {{days}} dagen.",
+      "compared": "Assen met een vergelijking: {{axes}}"
     },
     "dpa": {
       "missing": "De verwerkersovereenkomst is nog niet aanvaard. Wie atleten in KYDON beheert, heeft haar nodig (art. 28 AVG).",
@@ -733,6 +799,7 @@
     "importFailed": "Het bestand kon niet worden gelezen.",
     "loadDemo": "Demodata laden",
     "reset": "Alle gegevens verwijderen",
+    "resetWhat": "Metingen, profielen en instellingen verdwijnen van dit apparaat. Bewaar eerst wat je wilt houden.",
     "resetConfirm": "Werkelijk alles verwijderen?",
     "resetYes": "Ja, verwijderen",
     "importError": {
@@ -946,7 +1013,9 @@
     "axesWord": "assen",
     "scopeHint": "Elke extra test verbreedt de basis: meer gedekte assen betekenen een betrouwbaardere classificatie en een vollediger historie. Het verandert niets aan de precisie van de afzonderlijke meting.",
     "alsoIncluded": "Ook in deze sessie",
-    "alsoIncludedHint": "Toegevoegd uit een batterij of de rest van de catalogus."
+    "alsoIncludedHint": "Toegevoegd uit een batterij of de rest van de catalogus.",
+    "finishNeedsResult": "Leg minstens één resultaat vast, dan kun je afronden.",
+    "nextPast": "Deze datum ligt in het verleden."
   },
   "report": {
     "open": "Rapport",
@@ -1017,14 +1086,7 @@
       "quality": "{{valid}} van {{total}} zonder voorbehoud",
       "depth": "{{deepEnough}} van {{total}} assen meer dan één keer gemeten"
     },
-    "balance": "Balans",
-    "balanceHint": "Verschil tussen de sterkste en de zwakste gemeten as.",
-    "balanceTooFew": "Hiervoor zijn minstens twee assen met meetwaarden nodig.",
-    "strongest": "Sterkste as",
-    "weakest": "Zwakste as",
-    "spread": "Verschil",
-    "points": "punten",
-    "unmeasuredNote": "Niet meegeteld in de balans omdat niet gemeten: {{axes}}. Ongemeten is niet hetzelfde als zwak.",
+    "unmeasuredNote": "Niet gemeten: {{axes}}. Ongemeten is niet hetzelfde als zwak.",
     "sinceKydon": "Sinds de eerste meting",
     "sinceKydonHint": "Eerste tegenover laatste meting per test, met de tijdspanne ernaast — 4 % in acht weken en 4 % in twee jaar zijn niet dezelfde uitspraak.",
     "needTwoPerTest": "Nog geen test is twee keer gemeten.",
@@ -1069,7 +1131,9 @@
       "worse": "voorlopig eerder slechter",
       "mixed": "nog geen duidelijk beeld"
     },
-    "unvaluedNote": "Niet meegeteld in de balans omdat er geen waarde is: {{axes}}."
+    "unvaluedNote": "Gemeten, maar zonder waarde: {{axes}}.",
+    "changeFirstLatest": "Laatste t.o.v. eerste",
+    "trendAll": "Verloop, alle metingen"
   },
   "result": {
     "outdatedNote": "Eerdere circuitwaarden voor de vermoeidheidsindex zijn anders berekend en tellen niet mee.",
@@ -1163,7 +1227,28 @@
       "1": "Tussen het onderste kwart en het tweede kwart van onderen. Met {{persons}} personen is dit niet nauwkeuriger te zeggen.",
       "2": "Tussen de twee middelste kwarten. Met {{persons}} personen is dit niet nauwkeuriger te zeggen.",
       "3": "Tussen het tweede kwart van boven en het bovenste kwart. Met {{persons}} personen is dit niet nauwkeuriger te zeggen."
-    }
+    },
+    "viewLabel": "Weergave",
+    "viewOwn": "Mijn verloop",
+    "viewAge": "Leeftijd",
+    "viewSport": "Sport",
+    "noChecked": "Voor deze weergave is nog geen gecontroleerde vergelijking beschikbaar.",
+    "howCompared": "Hoe wordt vergeleken?",
+    "details": "Details",
+    "retestTitle": "Opnieuw meten",
+    "retestBody": "Je kunt ook buiten KYDON trainen en je resultaat later toevoegen.",
+    "errorBars": "Balken: meetschommeling ±{{error}} %, geschat uit je eigen waarden",
+    "measurement": "Over de meting",
+    "errorNone": "Meetschommeling nog onbekend",
+    "errorPublished": "Je eigen meetschommeling is nog niet te schatten; het oordeel gebruikt een literatuurwaarde",
+    "refPrevious": "t.o.v. vorige",
+    "refFirst": "sinds de eerste",
+    "ageRange": "Leeftijden in de bron: {{from}}–{{to}} jaar",
+    "ageFrom": "Leeftijden in de bron: vanaf {{from}} jaar",
+    "ageTo": "Leeftijden in de bron: tot {{to}} jaar",
+    "ageNone": "De bron noemt geen leeftijdsbereik.",
+    "errorBarsUnit": "Balken: meetschommeling ±{{error}}, geschat uit je eigen waarden",
+    "errorStep": "Je eerdere waarden waren gelijk. Als meetschommeling geldt de afleesstap: {{step}}"
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -1403,6 +1488,7 @@
       "ffmMissing": "Zonder vetpercentagemeting niet bekend",
       "training": "Geschat trainingsverbruik per dag",
       "trainingHint": "Een eigen opgave, zoals het PAL bij voeding. De app meet je trainingsverbruik niet — het schatten zou betekenen dat de grootste fout van deze berekening wordt verzonnen.",
+      "formula": "(inname − trainingsverbruik) ÷ vetvrije massa",
       "noThreshold": "Bewust zonder drempel. De bekende grenswaarde uit de literatuur is een klinische waarde voor een ziekterisico; die hier tonen zou betekenen dat je wordt ingedeeld. Wat het getal betekent, zegt een mens."
     },
     "markers": {
@@ -3058,7 +3144,7 @@
       "report": "Rapport",
       "hints": "Aanwijzingen",
       "diary": "Dagboek",
-      "training": "Training",
+      "training": "Trainingslog",
       "load": "Belasting",
       "cockpit": "Cockpit",
       "fuel": "Fuel",
@@ -3094,7 +3180,7 @@
       },
       "compare": {
         "title": "Vergelijking",
-        "body": "Atleten naast elkaar, met meetmethode en fout."
+        "body": "Atleten naast elkaar, elke waarde met datum."
       },
       "report": {
         "title": "Groepsrapport",
@@ -3145,11 +3231,11 @@
     },
     "cards": {
       "strongest": "Grootste sterkte",
-      "gap": "Grootste meetbare kloof",
+      "gap": "Open ten opzichte van de eis",
       "change": "Grootste verandering",
       "next": "Aanbevolen volgende test",
       "none": "Nog niet te bepalen.",
-      "gapNote": "Percentiel {{score}} in het huidige profiel",
+      "gapNote": "‘{{level}}’ in het huidige profiel",
       "gapNone": "Geen as met een hoge eis onder het midden van de referentie.",
       "changeNone": "Nog geen bewezen verandering."
     },
@@ -3231,7 +3317,9 @@
     "saveNext": "Opslaan, volgende atleet",
     "backToList": "Terug naar lijst",
     "rule": "De beste geldige poging telt. Ongeldige pogingen blijven bewaard maar worden niet gescoord.",
-    "offline": "Werkt zonder netwerk. Er wordt eerst op dit apparaat opgeslagen en gesynchroniseerd zodra er weer netwerk is."
+    "offline": "Werkt zonder netwerk. Er wordt eerst op dit apparaat opgeslagen en gesynchroniseerd zodra er weer netwerk is.",
+    "discard": "Ingevoerde pogingen verwerpen?",
+    "existing": "Op deze dag is er al een waarde: {{value}}"
   },
   "ask": {
     "eyebrow": "Vragen",
@@ -3453,6 +3541,11 @@
       "vo2_4x4": {
         "limit3": "KYDON-regel, niet wetenschappelijk getoetst: slechts één training per week en pas na een jaar training. De bewijsgraad geldt voor het programma van de studie, niet voor deze lagere frequentie."
       }
+    },
+    "focus": {
+      "title": "Kies een focus",
+      "hint": "Meerdere assen zijn open. KYDON kiest er geen, dat doe jij.",
+      "first": "Kies eerst een focus, dan wordt het voorstel gemaakt."
     }
   },
   "block": {
@@ -3946,7 +4039,8 @@
       "block": {
         "name": "Ontwikkelblok",
         "why": "Een tijdelijk blok uit de bibliotheek, daarna opnieuw meten. Er is nog geen tekort aangetoond; controleer of het plan bij je sport past.",
-        "whyGap": "Een tijdelijk blok, omdat je grootste aangetoonde tekort bij {{dimension}} ligt. Controleer of het plan bij je sport past en meet daarna opnieuw."
+        "whyGap": "Een blok voor beperkte tijd omdat er een aangetoond gat is bij {{dimension}}. Controleer of het plan bij je sport past en meet daarna opnieuw.",
+        "whySeveral": "Een blok voor beperkte tijd, meet daarna opnieuw. Meerdere assen zijn open: controleer of het plan bij je focus past."
       },
       "external": {
         "name": "Externe begeleiding",
@@ -5198,7 +5292,7 @@
       "lost": "Hier is geen training. Opgeslagen trainingen vind je in het dagboek.",
       "toTraining": "Naar training",
       "saved": "Opgeslagen · {{date}}",
-      "duration": "Gemeten duur",
+      "duration": "Duur",
       "sets": "Sets",
       "distance": "Afstand",
       "pace": "Tempo",
@@ -5266,7 +5360,7 @@
     "title": "Vind wat je wilt trainen",
     "intro": "Sport, test, training of trainingsdoel: één veld voor alles.",
     "label": "Zoekterm",
-    "placeholder": "Zoek sport, test, training of doel",
+    "placeholder": "Zoek sport, test of doel",
     "focusLabel": "Wat wil je trainen?",
     "hint": "Typ een naam, bijvoorbeeld Norwegian 4×4, Cooper of Judo, of kies een doel.",
     "none": "Niets gevonden. Probeer een andere term of een doel.",
@@ -5531,7 +5625,7 @@
   },
   "coachRec": {
     "title": "KYDON-coach: passend plan",
-    "subtitle": "Op basis van sport, doel en fase, grootste gemeten tekort, tijd en materiaal",
+    "subtitle": "Uit sport, doel en fase, aangetoond gat, tijd en materiaal",
     "testsTitle": "Verplichte tests van het profiel ({{n}})",
     "test": {
       "ok": "{{days}} dagen geleden (hooguit {{max}})",
@@ -5546,7 +5640,7 @@
     "reason": {
       "fit_match": "Gebouwd voor jouw sport (toewijzing van de programmacatalogus).",
       "fit_supports": "Traint een vermogen dat jouw sport sterk vraagt.",
-      "gap": "Richt zich op je grootste gemeten tekort: {{dimension}} (indeling, geen effectclaim).",
+      "gap": "Richt zich op een aangetoond gat: {{dimension}} (een inschaling, geen belofte van effect).",
       "phase_event": "Past bij de fase voor de wedstrijd (nog {{weeks}} weken).",
       "phase_base": "Past bij een opbouw- of basisfase (geen wedstrijd in de komende 12 weken).",
       "phase_other": "Bedoeld voor een andere fase dan je huidige.",
@@ -5570,7 +5664,8 @@
       "unreviewed_hidden": "Er zijn passende plannen, maar hun regels zijn nog niet gecontroleerd. Ze verschijnen na de controle.",
       "only_advanced": "Passende schema’s zijn er alleen voor gevorderden. KYDON beveelt je er geen aan."
     },
-    "ruleNote": "KYDON-regel, niet wetenschappelijk getoetst: de keuze volgt eigen afspraken, bijvoorbeeld wedstrijdfase vanaf 12 weken voor de datum. Met minder dan een jaar training staat geen plan voor gevorderden bovenaan."
+    "ruleNote": "KYDON-regel, niet wetenschappelijk getoetst: de keuze volgt eigen afspraken, bijvoorbeeld wedstrijdfase vanaf 12 weken voor de datum. Met minder dan een jaar training staat geen plan voor gevorderden bovenaan.",
+    "focusMissed": "Je koos {{dimension}}. ‘{{plan}}’ traint deze as niet gericht."
   },
   "coachMaxAge": {
     "title": "Maximale leeftijd van metingen",
@@ -6569,6 +6664,8 @@
     }
   },
   "prep": {
+    "spotter": "Met een spotter (zie materiaal).",
+    "inInstructions": "Zie de uitleg.",
     "title": "Voor de test",
     "purpose": "Doel",
     "material": "Materiaal",
@@ -6833,6 +6930,8 @@
     },
     "limit": {
       "own": "Pas een verschil van meer dan {{limit}} is meer dan je gebruikelijke variatie, geschat uit je {{count}} metingen ervoor.",
+      "short": "Grens: {{limit}} (uit {{count}})",
+      "shortNote": "Grens: pas een groter verschil dan deze waarde is meer dan je gebruikelijke variatie. Ze is geschat uit je metingen ervoor; het aantal staat tussen haakjes.",
       "published": "Pas een verschil van meer dan {{limit}} is meer dan de meetfout. Je eigen variatie is nog niet bekend, daarom komt deze grens uit een studie."
     },
     "literature": {
@@ -6903,7 +7002,7 @@
       "title": "Je hoofdsport",
       "body": "Die bepaalt welke tests eerst worden voorgesteld en met welke groepen sporters je wordt vergeleken. Meer sporten voeg je later toe in je profiel.",
       "search": "Sport zoeken",
-      "searchPlaceholder": "Zoeken — bijv. judo, marathon, brandweer",
+      "searchPlaceholder": "Sport zoeken",
       "noMatch": "Geen sport gevonden voor \"{{query}}\". \"Algemene fitheid\" past bij alles wat niet in de lijst staat.",
       "selected": "Gekozen: {{name}}",
       "main": "Hoofdsport",
@@ -7032,7 +7131,7 @@
   "insights": {
     "findings": "Opvallende assen",
     "findingsHint": "Assen die duidelijk boven of onder je andere liggen.",
-    "noFindings": "Geen as ligt duidelijk boven of onder de andere. Deze uitspraak vereist minstens drie assen met meetwaarden — bij twee is er altijd één de zwakkere.",
+    "noFindings": "Op dit moment geen bevinding. Alleen assen met een niveau worden vergeleken; er zijn er minstens drie nodig.",
     "findingsMethod": "Elke as wordt vergeleken met het gemiddelde van de andere, niet met het totaalgemiddelde: anders trekt een zwakke as zijn eigen referentie omlaag. KYDON-regel, niet wetenschappelijk getoetst: Een as wordt genoemd vanaf een verschil van 10 punten met de andere. Ongemeten assen verschijnen niet — een ontbrekende meting is geen zwakke prestatie.",
     "limiterGap": "ligt {{gap}} punten onder je andere assen",
     "strengthGap": "ligt {{gap}} punten boven je andere assen",
@@ -7088,8 +7187,6 @@
     "emptyTitle": "Nog geen metingen",
     "emptyBody": "Voer je eerste test uit en je prestatieprofiel begint zich op te bouwen. Relatieve kracht en percentielen hebben ook geslacht, geboortedatum en lichaamsgewicht in je profiel nodig.",
     "completeProfile": "Profiel aanvullen",
-    "overall": "Totaalprestatie",
-    "overallNote": "Betrouwbaarheid {{confidence}} %",
     "primaryLimiter": "Belangrijkste beperking",
     "noLimiter": "Geen as blijft duidelijk achter",
     "biggestChange": "Grootste verandering",
@@ -7170,7 +7267,7 @@
   },
   "flags": {
     "personal_best": "Nieuw persoonlijk record",
-    "personal_best_change": "Nieuw persoonlijk record — eerder {{previous}}, {{change}}",
+    "personal_best_change": "Nieuw record — vorig record {{previous}}, {{change}} daartegenover",
     "significant_improvement": "Verbetering boven je gebruikelijke variatie: {{change}}",
     "significant_regression": "Achteruitgang boven je gebruikelijke variatie: {{change}}",
     "insufficient_data": "Eerste meting van deze test",
@@ -7187,7 +7284,7 @@
   "analysisHome": {
     "eyebrow": "Analyse",
     "title": "Waar ben ik sterk — en waar zit potentieel?",
-    "intro": "Sterke punten, potentieel, de volgende zinvolle test en het prestatieprofiel per sport. De diepere evaluatie — betrouwbaarheid, balans, sessievergelijking — staat hieronder.",
+    "intro": "Sterke punten, potentieel, de volgende zinvolle test en het prestatieprofiel per sport. De diepere evaluatie — betrouwbaarheid, dekking, sessievergelijking — staat hieronder.",
     "recommendation": "Aanbeveling",
     "reasonLabel": "Reden",
     "profiles": "Prestatieprofiel",
@@ -7791,18 +7888,20 @@
       "title": "Wanneer opnieuw testen",
       "from": "Vanaf {{date}}.",
       "due": "Gepland sinds {{date}}.",
+      "change": "Interval instellen",
       "own_one": "Jouw interval: elke {{count}} dag.",
       "own_other": "Jouw interval: elke {{count}} dagen.",
       "preset_one": "KYDON-standaard: elke {{count}} dag – niet wetenschappelijk onderbouwd, aanpasbaar.",
       "preset_other": "KYDON-standaard: elke {{count}} dagen – niet wetenschappelijk onderbouwd, aanpasbaar.",
       "off": "De herinnering staat uit.",
-      "change": "Interval instellen"
+      "own": "{{days}} dagen na je laatste meting, je eigen interval.",
+      "none": "Voor deze test is geen interval onderbouwd. Bepaal zelf wanneer je opnieuw meet."
     },
     "training": {
       "title": "Zelf trainen",
       "hint": "Geen trainingsadvies: KYDON leidt uit een testresultaat geen oefeningen of belasting af. Hier vind je inhoud over wat deze test meet; je kiest en stelt zelf in.",
-      "none": "KYDON heeft geen trainingsinhoud voor wat deze test meet.",
-      "search": "{{focus}} bekijken"
+      "search": "{{focus}} bekijken",
+      "none": "KYDON heeft geen trainingsinhoud voor wat deze test meet."
     },
     "reliability": {
       "title": "Hoe zeker is dit",
@@ -7904,7 +8003,13 @@
     "taaa_kicks_max": "Trappen, beste interval",
     "taaa_kicks_min": "Trappen, zwakste interval",
     "taaa_fatigue_percent": "Vermoeidheidsindex (%)",
-    "peakForceWeakerN": "Kracht van de zwakste zijde"
+    "peakForceWeakerN": "Kracht van de zwakste zijde",
+    "hopDistanceCm": "Sprongafstand",
+    "meanSprintTimeS": "Gemiddelde sprinttijd",
+    "total3RmKg": "Totaal 3RM",
+    "total5RmKg": "Totaal 5RM",
+    "total10RmKg": "Totaal 10RM",
+    "hrDropBpm": "Daling van de hartslag"
   },
   "exclusion": {
     "used_one": "Uit {{count}} waarde",
@@ -7926,5 +8031,105 @@
     "rsiNoHeight": "Vluchttijd of spronghoogte ontbreekt. Zonder een van beide is er geen reactieve-krachtindex.",
     "repsFirst30": "Meer herhalingen in de eerste 30 s dan in totaal. Controleer beide getallen.",
     "fvPair": "Extra gewicht en spronghoogte horen bij elkaar. Met maar één van beide telt deze sprong niet."
+  },
+  "lever": {
+    "requirementOf": "{{value}} van 1",
+    "requirementSource": "Vastgesteld door KYDON, zonder studiebron"
+  },
+  "entryDraft": {
+    "restored": "Je begonnen invoer is hersteld.",
+    "discard": "Wissen",
+    "discardQuestion": "De begonnen invoer verwijderen?",
+    "otherAppointment": "Deze invoer is voor een andere afspraak begonnen. Hij telt alleen voor de lopende afspraak als je het vakje aanvinkt."
+  },
+  "diag": {
+    "areaNotFound": "Dit gebied bestaat niet."
+  },
+  "tests": {
+    "fromAttempts": "Berekend uit de pogingen."
+  },
+  "athleteToday": {
+    "gap": {
+      "several": "Open: {{axes}}. Jij kiest de focus."
+    }
+  },
+  "overview": {
+    "unmeasuredTitle": "Nog niet gemeten",
+    "potentialNone": "Hiervoor zijn minstens twee assen met dezelfde vergelijkingsgroep nodig."
+  },
+  "profilBezug": {
+    "title": "Prestatieprofiel",
+    "choose": "Referentie",
+    "option": {
+      "population": "Vergelijking",
+      "development": "Ontwikkeling",
+      "goal": "Doelen"
+    },
+    "against": {
+      "population": "Ten opzichte van een onderbouwde vergelijkingsgroep",
+      "development": "Ten opzichte van je eigen beginwaarde",
+      "goal": "Ten opzichte van je eigen doelen"
+    },
+    "noAxis": "Zonder profielas",
+    "development": {
+      "basis": "Je laatste meting tegenover je eerste vergelijkbare. Een oordeel komt er alleen als de verandering groter is dan de meetfout. Geen vergelijking met anderen.",
+      "chart": "Webdiagram: ontwikkeling per as ten opzichte van de beginwaarde. De waarden staan in de lijst eronder.",
+      "legend": "Binnen: alle tests slechter (−) · midden: alle binnen de meetfout (=) · buiten: alle beter (+). Gearceerd: niet gemeten. Gestippeld: geen gezamenlijk oordeel, de cijfers staan in de lijst.",
+      "single": "Eén meting: {{value}}. Ontwikkeling zie je vanaf de tweede vergelijkbare meting.",
+      "fromTo": "{{from}} → {{to}}",
+      "state": {
+        "better": "beter",
+        "worse": "slechter",
+        "mixed": "{{worse}} van {{total}} tests slechter",
+        "within_noise": "binnen de meetfout",
+        "open": "nog geen oordeel",
+        "missing": "niet gemeten",
+        "few": "nog maar één meting",
+        "partial": "{{better}} van {{total}} tests beter"
+      },
+      "start": "Nog geen meting. De eerste test laat zien waar je staat, een tweede gelijke test laat je ontwikkeling zien.",
+      "measure": "Een test meten",
+      "repeat": "{{test}} op dezelfde manier herhalen"
+    },
+    "goal": {
+      "basis": "Hoe ver je van je eerste meting bent richting het doel dat je hebt gesteld. Bij meerdere doelen op een as telt het verste.",
+      "chart": "Webdiagram: deel van de weg naar je eigen doel per as. De waarden staan in de lijst eronder.",
+      "legend": "Buitenring: doel bereikt · binnenring: halverwege. Gearceerd: geen doel. Gestippeld: doel zonder aandeel.",
+      "none": "Je hebt nog geen doel gesteld. Dat doe je op de pagina van een test.",
+      "percent": "{{percent}} % van de weg",
+      "noValue": "nog geen aandeel",
+      "noGoal": "geen doel",
+      "unmeasured": "Doel {{goal}} – nog niet gemeten.",
+      "line": "Nu {{current}} · doel {{goal}} · start {{start}}"
+    },
+    "focus": {
+      "title": "Waar je aan kunt werken",
+      "sub": "Zonder vergelijking met anderen",
+      "regression": "Achteruitgang groter dan de meetfout",
+      "regressionNone": "Geen aantoonbare achteruitgang.",
+      "goals": "Open eigen doelen",
+      "goalsNone": "Geen open doelen.",
+      "due": "Opnieuw testen",
+      "dueNone": "Niets is aan de beurt.",
+      "dueLine": "Laatst op {{date}}, interval {{days}} dagen.",
+      "limits": "De drie lijsten kun je niet tegen elkaar rangschikken. Ze zeggen niet of een vaardigheid zwakker is dan een andere of dan die van anderen.",
+      "all": "Alles over de prestatie",
+      "more_one": "en nog {{count}}",
+      "more_other": "en nog {{count}}",
+      "dueLinePreset": "Laatst op {{date}}. {{days}} dagen is de standaard van KYDON, geen onderbouwd interval."
+    },
+    "group": {
+      "development": "Elke persoon ten opzichte van de eigen beginwaarde. Niemand wordt hier met anderen vergeleken.",
+      "goal": "Elke persoon ten opzichte van de eigen doelen, als deel van de weg. De doelen liggen niet even hoog.",
+      "foot_development": "Achteruitgang",
+      "foot_goal": "Doel bereikt"
+    },
+    "first": {
+      "title": "Nog maar één meting",
+      "intro": "Ontwikkeling is zichtbaar vanaf de tweede gelijke meting. Nu al mogelijk: een doel en een datum.",
+      "offer": "{{test}}: doel instellen, tweede meting plannen",
+      "preset": "Zonder eigen keuze geldt de herhaling na {{days}} dagen als verschuldigd. Dat is de standaard van KYDON, geen onderbouwd interval.",
+      "own": "Je eigen interval: {{days}} dagen."
+    }
   }
 }
