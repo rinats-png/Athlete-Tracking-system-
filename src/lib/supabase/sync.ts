@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './client'
 import { CURRENT_SCHEMA_VERSION, emptyAthlete } from '@/lib/store/schema'
 import { readAthlete } from '@/lib/store/readAthlete'
+import { followRenamedAthletes } from '@/lib/pendingReports'
 import { isWriteLocked, newId, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder, isFreshSetup } from '@/lib/store/placeholder'
 import { canonicalJson, fingerprint, sameDocument } from '@/domain/fingerprint'
@@ -836,6 +837,7 @@ class Run {
       throw error
     }
     writeSyncState({ ...readSyncState(), pool: this.uid, deleted: stillPending(readSyncState().deleted, state.deleted, pending), conflicts: this.counts().conflicts })
+    followRenamedAthletes(stored.athletes, written.athletes)
     return { documents, tombstones, series, embedded, repeat }
   }
 

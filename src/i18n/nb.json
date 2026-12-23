@@ -1143,7 +1143,7 @@
   },
   "lever": {
     "title": "Kravgap",
-    "intro": "Der åtte uker gir mest: kravet i disiplinen din mot din målte profil, akse for akse.",
+    "intro": "Kravet i disiplinen din mot din målte profil, akse for akse.",
     "requirement": "Krav",
     "yours": "Du",
     "open": "åpent",
@@ -1152,11 +1152,11 @@
     "evidence_other": "fra {{count}} målinger",
     "noDiscipline": "Uten valgt disiplin finnes det ikke noe krav å lese profilen mot. Velg én i profilen din.",
     "unrated": "Målt, men uten nivå:",
-    "tooFew": "Så snart én akse i disiplinen din er dekket, viser dette hvor tiden hører hjemme.",
-    "unmeasured": "Ikke målt ennå — den største ukjente, ikke et funn:", 
+    "tooFew": "Så snart én akse i disiplinen din er dekket, vises sammenligningen her.",
+    "unmeasured": "Ikke målt ennå — den største ukjente, ikke et funn:",
     "pending": "KYDON har ennå ingen måleverdi for dette:",
     "unweighted": "Metriske akser uten kravnivå, derfor ikke rangert:",
-    "where": "Appen sier hvor tiden hører hjemme. Hva du gjør der, er ditt valg — sammen med treneren din.",
+    "where": "Hva som følger av det, er ditt valg — sammen med treneren din.",
     "all": "Full rangering",
     "method": "Hevstang = disiplinens kravnivå (0–1, en standard i denne appen, ikke en litteraturverdi) × handlingsrom (100 − persentil). «Åpent» betyr: krav fra {{req}} og persentil under {{score}}."
   },
@@ -2303,7 +2303,8 @@
     "pattern": {
       "body": "For {{open}} av {{covered}} utøvere ligger «{{axis}}» under kravet for disiplinen. Det er en observasjon om gruppen, ikke en årsak.",
       "none": "Ingen mønster: ingen akse der minst 4 utøvere og halvparten av de vurderte ligger under kravet.",
-      "title": "Mønster i laget"
+      "title": "Mønster i laget",
+      "unknown": "Kan ikke fastslås ennå."
     },
     "priority": {
       "all": "Alle utøvere",
@@ -2313,7 +2314,8 @@
       "title": "Se først"
     },
     "reason": {
-      "declining": "Utvikling faller over flere tester",
+      "declining_one": "Utvikling faller: {{test}}",
+      "declining_other": "Utvikling faller i {{count}} tester",
       "no_assessment": "Ingen måling ennå",
       "overdue": "Måling forfalt",
       "overdueDays": "Måling forfalt for {{days}} dager siden",

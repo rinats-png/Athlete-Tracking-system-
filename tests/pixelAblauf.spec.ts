@@ -162,7 +162,9 @@ test.describe.serial('Trockenlauf ohne Gerät (Prüfbau, künstliche Kamera)', (
   test.afterAll(() => dashboard?.kill())
 
   test('Simulation: ganzer Ablauf, Export, gekennzeichnet «Simulation, kein Gerät»', async () => {
-    const r = await startMessung(['--simulation', '--kurz', '--url', URL_APP, '--ausgabe', aus, '--ohne-fragen'])
+    // Eine Minute statt der 30 s von --kurz: Ein langsamer Rechner braucht je Probe (mit
+    // Speicherbereinigung) mehrere Sekunden und käme sonst nicht auf genügend Proben.
+    const r = await startMessung(['--simulation', '--kurz', '--dauer', '1', '--url', URL_APP, '--ausgabe', aus, '--ohne-fragen'])
     expect(r.out).not.toMatch(/✘ Prüfbau|Cannot find/)
     expect(r.code, r.out.slice(-3000)).toBe(0)
     const dir = ergebnisOrdner(aus)
@@ -186,7 +188,7 @@ test.describe.serial('Trockenlauf ohne Gerät (Prüfbau, künstliche Kamera)', (
     expect(lt.some((e: { model: string; available: boolean }) => e.model === 'heavy' && !e.available)).toBe(true)
     // Dauerlauf: Proben mit Heap nach Speicherbereinigung, Stillstand ohne Zählung.
     const dl = b.abschnitte.dauerlauf
-    expect(dl.proben.length).toBeGreaterThan(8)
+    expect(dl.proben.length, `Zeitpunkte der Proben in s: ${dl.proben.map((p: { t: number }) => p.t).join(', ')}`).toBeGreaterThan(8)
     expect(dl.proben.every((p: { heapMb: number | null }) => typeof p.heapMb === 'number')).toBe(true)
     expect(dl.kennzahlen.zaehlungMax).toBe(0)
     // GPU-Ausfall: Kontextverlust während der Zählung → Rückfall auf CPU bestätigt.

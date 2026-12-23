@@ -108,9 +108,7 @@ test('Bildschirm: Heute zeigt Veränderung, Lücke und nächsten Test; ohne Rohs
   // Telefon und Tablet: die Leiste nach Vorlage 17B, ab lg die Kopfzeile.
   // Die Schnellaktionen stehen auf jeder Breite in der Kopfzeile.
   const wide = (page.viewportSize()?.width ?? 0) >= 1024
-  const plan = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
-  const tabs = ['Übersicht', 'Messen', 'Leistungsprofil', ...(plan ? ['Entwickeln'] : [])]
-  const labels = [...tabs, ...(wide ? ['Mehr'] : plan ? [] : ['Profil'])]
+  const labels = ['Übersicht', 'Messen', 'Leistungsprofil', 'Entwickeln', ...(wide ? ['Mehr'] : [])]
   for (const label of labels) await expect(nav.getByRole('button', { name: label, exact: true })).toBeVisible()
   await expect(page.getByRole('banner').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
 })

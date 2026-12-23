@@ -17,6 +17,13 @@
       "low_source_quality": "Die Quelle ist für einen Vergleich nur eingeschränkt belastbar.",
       "machine_read": "Die Werte wurden maschinell aus der Quelle gelesen und noch nicht von einem Menschen geprüft."
     },
+    "deviation": {
+      "pull_up_max_reps": "Ablauf weicht ab: In der Quelle wurde an einem Balken gezogen, nicht an einer Stange.",
+      "vertical_jump_reach": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Zahl der Versuche noch Wertung und Armschwung.",
+      "judogi_chin_up_reps": "Ablauf weicht ab: Die Quelle zählt bei grösster Beugung im Ellbogen, die App erst mit dem Kinn über der Griffhöhe.",
+      "shuttle_5x5m": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Zeitmessung noch Start.",
+      "seated_med_ball_throw": "Ablauf weicht ab: In der Quelle zählt der beste von zwei Versuchen, in der App von drei. Beinstellung und Messpunkt nennt sie nicht."
+    },
     "rank": "Rang etwa {{rank}} von 100, möglich sind {{from}} bis {{to}}",
     "rankNote": "Der Bereich berücksichtigt nur die Zahl der Personen in der Gruppe, nicht die Schwankung deiner Messung."
   },
@@ -2781,16 +2788,16 @@
       "week": {
         "title": "Wochenumfang",
         "sub": "Kilometer je Woche und Wochen mit mindestens drei Läufen",
-        "noGoal": "Noch kein Wochenziel ableitbar",
-        "ringsAlt": "Diese Woche {{week}} Prozent des Kilometerziels; Wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}",
+        "noGoal": "Noch kein Schnitt aus vier Wochen",
+        "ringsAlt": "Diese Woche {{week}} Prozent des Schnitts der letzten vier Wochen; Wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}",
         "ringWeek": "Diese Woche",
         "ringConsistency": "Jüngste Wochen mit 3+ Läufen",
-        "derived": "Das Ziel ist aus deinen letzten Wochen abgeleitet, nicht vorgegeben.",
+        "derived": "Vergleichswert ist der Schnitt deiner letzten vier abgeschlossenen Wochen, kein Ziel.",
         "w12": "12 Wochen",
         "w26": "26 Wochen",
         "w52": "52 Wochen",
         "barsAlt": "Wochenkilometer, diese Woche {{km}} km",
-        "goalLine": "Wochenziel {{km}} km",
+        "goalLine": "Schnitt der letzten vier Wochen: {{km}} km",
         "active": "Aktive Tage",
         "ringsAltNoGoal": "Wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}"
       },
@@ -4111,7 +4118,8 @@
       "eq_sled": "Schlitten",
       "eq_smith_machine": "Multipresse",
       "eq_stability_ball": "Gymnastikball",
-      "eq_track": "Laufbahn"
+      "eq_track": "Laufbahn",
+      "eq_rings": "Turnringe"
     },
     "cat": {
       "STR_BAR": "Langhantel",
@@ -4224,9 +4232,10 @@
     "methodNote": {
       "warmup": "Bewegtes Dehnen kurz vor der Belastung ging im Mittel mit einem kleinen, kurzen Leistungsplus einher.",
       "handball": "Handball: Ein Schulterprogramm im Aufwärmen half in Eliteteams etwas, im Amateurbereich fand eine zweite Studie keinen Unterschied.",
-      "wrestling": "Ringen: Bei 20 Junioren verbesserte zusätzliches Rumpftraining Brücken und Überkopfwurf. Die Studie ist klein.",
+      "wrestling": "Ringen: Bei 20 Junioren verbesserte zusätzliches Rumpftraining Brücken und Medizinballwurf über Kopf. Die Studie ist klein.",
       "running": "Laufen: Bei Anfängern gab es mit angeleitetem Hüft- und Rumpftraining weniger Beinverletzungen als mit Dehnen. Ohne Anleitung ist das offen."
     },
+    "doseNote": "Zeiten, Strecken und Wiederholungen in der Beschreibung sind unsere Vorgabe, keine belegte Dosis. Fachlich noch nicht geprüft.",
     "safetyTitle": "Sicherheitshinweis",
     "safetyRule": "KYDON-Regel, nicht wissenschaftlich geprüft."
   },
@@ -4372,7 +4381,10 @@
       "too_easy": "Deine Rückmeldungen ({{n}}) sagen: eher leicht. Ob du etwas änderst, entscheidest du oder dein Trainer.",
       "too_hard": "Deine Rückmeldungen ({{n}}) sagen: eher schwer. Vorschlag: etwas leichter.",
       "pain": "Du hast Schmerzen gemeldet. Steigerungen sind gesperrt; Vorschlag: etwas leichter. Bei anhaltenden Beschwerden ärztlich abklären.",
-      "too_easy_held": "Deine Rückmeldungen ({{n}}) sagen: eher leicht. KYDON schlägt hier keine Steigerung vor."
+      "easy_minor": "Deine Rückmeldungen ({{n}}) sagen: eher leicht. Unter 18 schlägt die App keine Steigerung vor. Besprich sie mit der Fachperson, die dich beim Training betreut.",
+      "too_easy_held": "Deine Rückmeldungen ({{n}}) sagen: eher leicht. KYDON schlägt hier keine Steigerung vor.",
+      "pain_held": "Du hast Schmerzen gemeldet. Steigerungen sind gesperrt. Bei anhaltenden Beschwerden ärztlich abklären.",
+      "too_hard_held": "Deine Rückmeldungen ({{n}}) sagen: eher schwer. KYDON schlägt hier daraus nichts vor."
     },
     "useSuggestion": "Vorschlag ansehen ({{pct}} %)",
     "manual": "Eigener Wunsch",
@@ -4399,6 +4411,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: nur {{min}} bis {{max}}. Nichts wurde geändert, der Satz ist noch offen.",
+    "missing": "Eine Angabe fehlt ({{field}}). Der Satz ist noch offen und zählt erst damit.",
     "title": "Satz-Log",
     "count": "Sätze erfasst: {{n}}",
     "note": "Haken setzen, wenn der Satz gemacht ist. Vorbefüllte Zahlen zählen erst mit Haken.",
@@ -4451,6 +4464,19 @@
       "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). In Studien angewandt, ihre Wirkung ist nicht geprüft. Fachlich noch nicht geprüft.",
       "short": "Keine Empfehlung: Ob du steigerst, entscheidest du, und nur bei sauberer Technik."
     },
+    "double": {
+      "title": "Vorschau · ungeprüft: Erst Wiederholungen, dann Last",
+      "raise": "Letztes Mal {{reps}} mit {{kg}} kg: jeder Satz am oberen Ende ({{target}}), mindestens {{rir}} Wiederholungen in Reserve. War die Technik sauber, kommt ein kleiner Schritt mehr Last infrage. Wie viel, entscheidest du.",
+      "hold": "Letztes Mal {{reps}} mit {{kg}} kg. Bleib bei dieser Last, bis alle geplanten Sätze {{target}} Wiederholungen erreichen.",
+      "close": "Letztes Mal {{reps}} mit {{kg}} kg: oberes Ende erreicht, aber mit weniger als {{rir}} Wiederholungen in Reserve. Bleib noch bei dieser Last.",
+      "reserve": "Letztes Mal {{reps}} mit {{kg}} kg: oberes Ende erreicht. Trag heute unter RIR ein, wie viele Wiederholungen je Satz noch möglich gewesen wären. Erst dann lässt sich der nächste Schritt einordnen. Die Zahl ist eine Schätzung.",
+      "source": "Eigene Praxisregel: Keine Quelle hat sie geprüft, eine fachliche Prüfung steht aus. Verwandt: Larsen u. a. 2021, Plotkin u. a. 2022."
+    },
+    "youth": {
+      "title": "Zuerst die Technik, dann mehr Last",
+      "why": "Kinder und Jugendliche trainieren Kraft nur unter Aufsicht einer qualifizierten erwachsenen Fachperson. Mehr Last kommt erst, wenn die Fachperson deine Technik für sicher hält, nie allein nach Zahlen oder Alter.",
+      "source": "Vorschau, fachlich noch nicht geprüft. Dazu: Chaabene u. a. 2025."
+    },
     "superset": "Supersatz {{letter}}",
     "gear": "Was hast du hier?",
     "gearNone": "Nichts gewählt: alle Ersatzübungen.",
@@ -4481,15 +4507,23 @@
         "reverse_pyramid": "Umgekehrte Pyramide"
       },
       "about": {
-        "gvt_10x10": "Zehn Sätze mit gleicher Last, 90 s Pause. Trag ein, was du schaffst.",
-        "volume_5x10": "Fünf Sätze mit gleicher Last, 90 s Pause.",
+        "gvt_10x10": "Zehn Sätze zu zehn mit gleicher Last, 90 s Pause. In zwei kleinen Studien brachten zehn Sätze nicht mehr als fünf.",
+        "volume_5x10": "Fünf Sätze zu zehn mit gleicher Last, 90 s Pause. So trainierte die Vergleichsgruppe in zwei kleinen Studien.",
         "cluster": "Drei Blöcke zu 3 × 2, im Block 20 s Pause, danach die volle Pause.",
         "rest_pause": "Ein Satz, 20 s Pause, weiter mit derselben Last, noch einmal. Wiederholungen trägst du ein.",
         "drop_sets": "Ein Satz, dann ohne Pause leichter weiter. Die Last ist ein Vorschlag, passe sie an.",
+        "drop_sets_own": "Ein Satz, dann ohne Pause leichter weiter. Die Last der leichteren Stufen trägst du selbst ein.",
         "pyramid": "12, 10, 8 Wiederholungen. Die Last je Satz stellst du ein.",
         "reverse_pyramid": "8, 10, 12 Wiederholungen. Die Last je Satz stellst du ein."
       },
-      "own": "Pausen und Aufteilung sind unser Startwert, alles ist änderbar."
+      "own": "Pausen und Aufteilung sind unser Startwert, alles ist änderbar.",
+      "tooLong": "{{name}} wurde nicht angewendet, weil nicht alle Sätze passen. Nötige Sätze: {{need}}, noch frei: {{free}}. Lösche Sätze, wähle eine kürzere Form oder mache sie in einem neuen Training.",
+      "ownPlain": "Alles ist änderbar."
+    },
+    "max": {
+      "exercise": "Höchstens {{max}} Sätze je Übung.",
+      "delete": "Für einen neuen Satz lösche zuerst einen.",
+      "session": "Höchstens {{max}} Sätze je Training. Beginne für weitere Sätze ein neues Training."
     }
   },
   "fit": {
@@ -4565,7 +4599,9 @@
     "rest": "Pause nach dem Satz",
     "restDefault": "Pause: Vorgabe",
     "restN": "{{s}} s Pause",
-    "pair": "Mit der Übung davor abwechseln"
+    "pair": "Mit der Übung davor abwechseln",
+    "warmupAdd": "Bewegtes Aufwärmen voranstellen",
+    "warmupAbout": "Bewegte Übungen, je ein Satz ohne Pause, einseitige je Seite. Sie zählen als Aufwärmen, nicht als Arbeitssätze. Auswahl und Wiederholungen sind unsere Vorgabe."
   },
   "storage": {
     "newerTitle": "Neuere KYDON-Version erkannt",
@@ -4893,15 +4929,15 @@
     },
     "clock": {
       "title": "Runden und Intervalle",
-      "intro": "Eine Uhr für Kampfsport-Runden, Tabata, EMOM, AMRAP und Intervalle. Ton, Vibration und Ansage — der Bildschirm bleibt an.",
+      "intro": "Eine Uhr für Runden, Minutentakt und Intervalle. Ton, Vibration und Ansage — der Bildschirm bleibt an.",
       "presets": "Vorlagen",
       "preset": {
         "boxing": "Boxen 12 × 3:00",
         "mma": "MMA 3 × 5:00",
         "grappling": "Grappling 5 × 6:00",
         "tabata": "Tabata",
-        "emom": "EMOM",
-        "amrap": "AMRAP",
+        "emom": "Minutentakt (EMOM)",
+        "amrap": "Runden zählen (AMRAP)",
         "intervals": "Intervalle",
         "steady_60_60": "60/60 gleichmäßig",
         "max_60_60": "60/60 so viel wie möglich",
@@ -4920,7 +4956,9 @@
         "box_bursts": "Boxen: Kurzserien",
         "kick_bursts": "Tritte: Kurzserien",
         "boxing_olympic": "Boxen olympisch",
-        "bjj": "BJJ"
+        "bjj": "BJJ",
+        "run_station": "Lauf + Station",
+        "rounds": "Runden"
       },
       "work": "Arbeit (Sek.)",
       "total": "Gesamtzeit (Sek.)",
@@ -4954,19 +4992,25 @@
       "about": {
         "steady_60_60": "Alle Runden gleich schnell. Der Versuch dazu lief auf dem Rad.",
         "max_60_60": "Jede Runde so viel wie möglich. Nicht dasselbe wie 60/60 gleichmäßig.",
-        "four_by_four": "Vier lange Intervalle, dazwischen drei Minuten locker.",
-        "sit_30_240": "Vier Sprints mit langer Pause. Sehr anstrengend, vorher gut aufwärmen.",
-        "blocks_30_15": "Kurze Belastung, kürzere Pause. Runden und Blöcke stellst du selbst ein.",
-        "sprints_30m": "Nach jedem Sprint tippen, dann läuft die Pause.",
+        "four_by_four": "Vier lange Intervalle, dazwischen drei Minuten locker. Diese Zeiten kommen in Studien vor.",
+        "sit_30_240": "Vier Sprints mit langer Pause. Sehr anstrengend, vorher gut aufwärmen. Diese Zeiten kommen in Studien vor.",
+        "blocks_30_15": "Kurze Belastung, kürzere Pause. 30/15 und drei Minuten Blockpause kommen in Studien vor. Runden und Blöcke sind unser Startwert.",
+        "sprints_30m": "Nach jedem Sprint tippen, dann läuft die Pause. Die Höchstzeit je Sprint ist unser Startwert.",
         "for_time": "Die Uhr zählt hoch, bis alle Runden angetippt sind.",
         "ladder": "Eine Übung, die Wiederholungen steigen und fallen.",
         "box_bursts": "Fünf Sekunden schnelle Schläge am Sandsack, fünfzehn Sekunden locker.",
         "kick_bursts": "Sechs Sekunden Tritte, zehn Sekunden Pause. Der Versuch begann mit drei Blöcken.",
-        "rules": "Kampfzeit nach dem Regelwerk ({{name}}).",
         "own": "Neutral voreingestellt. Stell Runden, Kampfzeit und Pause nach deinem Regelwerk ein.",
-        "practice": "Übliches Praxisformat, nicht aus einer Studie."
+        "run_station": "Laufen und eine Station im Wechsel, je Abschnitt ein Tipp. Der Weg zählt zum nächsten Abschnitt. Eigene Variante, kein Wettkampfvergleich.",
+        "boxing_olympic": "Kampfzeit nach dem Regelwerk ({{name}}) für Elite und U19. U17 boxt 2 Minuten.",
+        "start": "Unser Startwert, nicht aus einer Studie. Alles ist änderbar.",
+        "timer": "Ein Zeitgeber mit unseren Startwerten, keine Trainingsvorgabe. Alles ist änderbar.",
+        "boxing": "Zwölf Runden zu drei Minuten, dazwischen eine Minute Pause.",
+        "mma": "Drei Runden zu fünf Minuten, dazwischen eine Minute Pause.",
+        "grappling": "Fünf Runden zu sechs Minuten, dazwischen eine Minute Pause.",
+        "tabata": "Acht Runden mit 20 Sekunden Arbeit und 10 Sekunden Pause. In der Trainingsstudie von 1996 waren es sieben bis acht sehr harte Runden auf dem Rad.",
+        "kickboxing": "Kampfzeit nach dem Regelwerk ({{name}}) für den Ring. Auf der Matte gelten je nach Alter und Turnier kürzere Zeiten."
       },
-      "source": "Quelle: {{name}} · fachlich noch nicht freigegeben",
       "cap": "Höchstens (Sek.)",
       "blocks": "Blöcke",
       "roundsPerBlock": "Runden je Block",
@@ -4999,7 +5043,9 @@
       "note": {
         "steps": "Folge {{steps}}",
         "stepsEach": "Folge {{steps}} je Seite",
-        "time": "Zeit {{time}}"
+        "time": "Zeit {{time}}",
+        "run": "Lauf {{times}}",
+        "station": "Station {{times}}"
       },
       "fight": {
         "title": "Seite, Partner, Aktionen",
@@ -5019,7 +5065,11 @@
         "less": "Eine Aktion weniger",
         "total": "Aktionen: {{n}}",
         "count": "Gültige Aktionen zählen"
-      }
+      },
+      "tapRun": "Lauf fertig",
+      "runMetres": "Laufstrecke je Runde (m)",
+      "openWork": "Arbeit endet mit einem Tipp (Sprint)",
+      "sprintMetres": "Strecke je Sprint (m)"
     },
     "punch": {
       "enable": "Schläge zählen (Mikrofon, Vorschau)",
@@ -5117,6 +5167,28 @@
     },
     "say": {
       "restOver": "Pause vorbei"
+    },
+    "report": {
+      "done": "Deine Angaben zu Beschwerden und Rückmeldung sind mitgespeichert; die Einheit gilt im Plan als erledigt.",
+      "noted": "Deine Angaben zu Beschwerden und Rückmeldung sind beim schon erledigten Termin ergänzt.",
+      "ask": "Deine Angaben zu Beschwerden und Rückmeldung sind auf diesem Gerät gemerkt. Im Plan werden sie erst mit der Anstrengung gespeichert. Angekreuzte Beschwerden sperren schon jetzt Steigerungen.",
+      "gone": "Die geplante Einheit gibt es nicht mehr. Deine Angaben zu Beschwerden und Rückmeldung bleiben nur auf diesem Gerät gemerkt; angekreuzte Beschwerden sperren hier 14 Tage lang Steigerungen.",
+      "noSets": "Beendet ohne abgehakte Sätze; im Tagebuch stehen {{min}} min.",
+      "askTitle": "Anstrengung fehlt: {{title}} vom {{day}}",
+      "askBody": "Du hast zu dieser Einheit Beschwerden oder eine Rückmeldung eingetragen. Mit der Anstrengung werden sie im Plan gespeichert.",
+      "later": "Später"
+    },
+    "unitSave": {
+      "reportNoted": "Du hast Beschwerden oder eine Rückmeldung eingetragen. Der Termin ist im Plan schon erledigt; damit sie nicht verloren gehen, werden sie dort ergänzt. Dafür braucht es die Anstrengung.",
+      "reportGone": "Die geplante Einheit gibt es nicht mehr. Deine Angaben zu Beschwerden und Rückmeldung gehen nicht verloren, bleiben aber nur auf diesem Gerät gemerkt; angekreuzte Beschwerden sperren hier 14 Tage lang Steigerungen.",
+      "buttonReport": "Angaben sichern und beenden",
+      "report": "Du hast Beschwerden oder eine Rückmeldung eingetragen. Damit sie nicht verloren gehen, wird die Einheit wie beim Abschluss gespeichert und gilt im Plan als erledigt. Dafür braucht es die Anstrengung.",
+      "button": "Sätze sichern und beenden",
+      "why": "Du kannst sie hier sichern. Die Sätze kommen ins Trainingslog, die geplante Einheit bleibt im Plan offen.",
+      "done": "Gesichert: {{title}}",
+      "body": "Beendet und mit {{min}} min ins Trainingslog gesichert, im Tagebuch mit «RPE nicht erfasst». Trag die Anstrengung im Trainingslog nach, dann zählt die Einheit in die Belastung.",
+      "bodyRated": "Beendet und mit {{min}} min ins Trainingslog gesichert, mit deiner Anstrengung.",
+      "note": "Von dir gesichert und beendet."
     }
   },
   "search": {
@@ -5139,7 +5211,8 @@
       "test": "Tests",
       "sport": "Sportarten",
       "plan": "Pläne",
-      "exercise": "Übungen"
+      "exercise": "Übungen",
+      "clock": "Uhr und Timer"
     },
     "focus": {
       "endurance": "Ausdauer",
@@ -5221,7 +5294,7 @@
     "pause": "Anhalten",
     "resume": "Weiter",
     "stop": "Timer beenden",
-    "toClock": "Rundenuhr: Runden, Tabata, EMOM, AMRAP, Intervalle"
+    "toClock": "Rundenuhr: Runden, Minutentakt, Runden zählen, Intervalle"
   },
   "feedback": {
     "hint": {
@@ -7192,6 +7265,110 @@
       "palRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die fünf Stufen sind eine grobe Einteilung. Bei viel Training kann dein Bedarf deutlich höher sein."
     }
   },
+  "method": {
+    "class": {
+      "proven": "Wissenschaftlich belegt",
+      "studied": "Wissenschaftlich untersucht",
+      "practice": "Praxisorientierte Trainingsmethode",
+      "configurable": "Individuell konfigurierbar",
+      "experimental": "Experimentell / fachlich ungeprüft"
+    },
+    "criterion": {
+      "proven": "Eine Übersichtsarbeit oder mehrere kontrollierte Studien stützen die Wirkung für eine benannte Gruppe, im Vergleich mit Training ohne die Methode und ohne widersprechende Befunde. Die Form hier entspricht der untersuchten.",
+      "studied": "Diese Form kommt in mindestens einer gelesenen Studie vor. Das ist keine Aussage darüber, ob sie wirkt.",
+      "practice": "Eine Methode aus Sport oder Regelwerk, auch eine eigene Zusammenstellung; dann steht bei der Herkunft «unser Startwert». Ob sie wirkt, ist damit nicht gesagt.",
+      "configurable": "Ein neutrales Werkzeug mit Startwerten. Die App gibt keine Methode vor, du stellst alles selbst ein.",
+      "experimental": "Eine Vorlage nach einer Studie, fachlich nicht geprüft. Darum hält der Betreiber sie bis zur Prüfung zurück."
+    },
+    "origin": {
+      "study": "aus der Quelle",
+      "partly": "zum Teil aus der Quelle, der Rest ist unser Startwert",
+      "rules": "aus dem Regelwerk",
+      "start": "unser Startwert",
+      "none": "keine Zahlen vorgegeben",
+      "planned": "aus deiner Einheit"
+    },
+    "originLabel": "Herkunft der Zahlen: {{origin}}",
+    "source": "Quelle: {{name}}",
+    "background": "Nur Hintergrund: {{name}}",
+    "noSource": "Keine Quelle hinterlegt.",
+    "unreviewed": "Fachlich noch nicht freigegeben.",
+    "forTemplate": "Die Einordnung gilt für die Vorlage, nicht für geänderte Werte.",
+    "allClasses": "Alle fünf Klassen",
+    "pair": {
+      "superset": {
+        "name": "Supersatz",
+        "about": "Zwei Übungen im Wechsel, die Pause kommt nach dem Paar."
+      },
+      "contrast": {
+        "name": "Kontrast",
+        "about": "Erst eine schwere, dann eine schnelle Übung im Wechsel. Last und Pause wählst du selbst."
+      }
+    },
+    "measure": "Messverfahren",
+    "builtIn": {
+      "ring_support": {
+        "name": "Stütz an Ringen",
+        "note": "Eine Übung ohne vorgegebene Dosis. Die Quelle prüfte nur ein Mischprogramm, nicht diese Übung."
+      },
+      "adductor_levers": {
+        "name": "Adduktoren, Hebelstufen",
+        "note": "Drei Stufen vom kurzen zum langen Hebel, in eigenem Wortlaut. Die Stufen der Studien sind nicht übernommen."
+      },
+      "hurdle_legs": {
+        "name": "Schwungbein und Nachziehbein",
+        "note": "Zwei Übungen ohne vorgegebene Dosis."
+      },
+      "arabesque": {
+        "name": "Aktive Arabesque",
+        "note": "Eine Übung ohne vorgegebene Dosis. Eine Studie zum Training damit ist nicht hinterlegt."
+      },
+      "double_progression": {
+        "name": "Doppelte Progression",
+        "note": "Erst die Wiederholungen bis zum oberen Ende, dann mehr Last. Die Regel selbst hat keine Quelle geprüft."
+      },
+      "isometric": {
+        "name": "Isometrisch halten",
+        "note": "Übersicht über 26 Arbeiten. Haltezeit und Sätze hier sind nicht daraus."
+      },
+      "running_strength": {
+        "name": "Laufen mit Kraft",
+        "note": "Die Wirkung hängt an hoher Last oder Kombinationen; der Wochenplan legt das nicht fest."
+      },
+      "concurrent": {
+        "name": "Kraft und Ausdauer",
+        "note": "43 Studien zur Verträglichkeit beider, nicht zu diesem Wochenplan."
+      },
+      "taper": {
+        "name": "Taper",
+        "note": "Untersucht bei Ausdauersportlern, nicht im Kampfsport. Eine Umfangszahl ist nicht hinterlegt."
+      },
+      "session_load": {
+        "name": "Dauer × Empfinden",
+        "note": "Ein Messverfahren für die Belastung, keine Trainingsform."
+      },
+      "warmup": {
+        "name": "Bewegtes Aufwärmen",
+        "note": "Bewegtes Dehnen brachte sofort rund 1,3 % mehr Leistung, mit weiteren Übungen ohne klaren Effekt. Diese Folge ist nicht untersucht."
+      },
+      "anti_rotation": {
+        "name": "Rumpf gegen Rotation",
+        "note": "Die Quelle behandelt Rumpftraining allgemein; der Pallof Press kommt darin nicht vor."
+      },
+      "nordic": {
+        "name": "Nordic Curl",
+        "note": "Die Studien untersuchten Programme, die diese Übung enthalten. Unsere Dosis ist ein eigener Startwert."
+      },
+      "split_sessions": {
+        "name": "Einheiten trennen",
+        "note": "Eine Einteilung im eigenen Plan, ohne Quelle."
+      },
+      "ankle_squat": {
+        "name": "Tiefe Hocke, Knie zur Wand",
+        "note": "Die Quelle behandelt Dehnen allgemein, nicht diese beiden Übungen."
+      }
+    }
+  },
   "sides": {
     "title": "Links und rechts",
     "left": "Wende auf dem linken Bein",
@@ -7204,6 +7381,21 @@
     "note": "Verglichen wird nur mit deinen eigenen Messungen. Woher ein Unterschied kommt, sagt der Test nicht.",
     "open_past": "Unterschied {{difference}}. Ob das mehr ist als Tagesform, ist offen: Davor gab es zu wenige vergleichbare Messungen.",
     "reversed": "Im Mittel deiner früheren Messungen war es die andere Seite."
+  },
+  "planOff": {
+    "title": "Gespeicherter Plan",
+    "locked": "Dein Plan ist gespeichert, in dieser Fassung aber nicht eingeschaltet.",
+    "kept": "Er bleibt mit allen Einheiten unverändert erhalten.",
+    "pauseWhy": "Willst du hier einen eigenen Plan anlegen, pausiere diesen zuerst. Fortsetzen kannst du ihn jederzeit.",
+    "build": "Eigenen Plan bauen",
+    "noPlan": "Es gibt noch keinen Plan. Du kannst einen eigenen anlegen.",
+    "noneRunning": "Gerade läuft kein Plan. Deine gespeicherten Pläne findest du in der Blockansicht.",
+    "assignLocked": "Pläne zuweisen ist in dieser Fassung nicht eingeschaltet.",
+    "programLocked": "Dieses Programm ist in dieser Fassung nicht eingeschaltet.",
+    "programsHidden": "Weitere Programme sind in dieser Fassung nicht eingeschaltet: Ihre fachliche Prüfung steht noch aus.",
+    "emptyBody": "Bau dir deinen eigenen Plan oder trainiere frei.",
+    "why": "Dieser Block verfolgt: {{intents}}. Die Einheiten sind von Hand angelegt.",
+    "overrideNote": "Du entscheidest. Jede Änderung am Plan bleibt mit Grund sichtbar."
   },
   "formulaText": {
     "one_rm_kg": {
@@ -7461,16 +7653,20 @@
   "outlook": {
     "title": "Wie es weitergeht",
     "retest": {
-      "title": "Wann erneut testen",
-      "from": "Ab {{date}}.",
-      "due": "Fällig seit {{date}}.",
-      "own": "{{days}} Tage nach deiner letzten Messung, dein eigener Abstand.",
-      "none": "Für diesen Test ist kein Abstand belegt. Lege selbst fest, wann du wieder messen willst.",
-      "change": "Abstand festlegen"
-    },
+        "title": "Wann erneut testen",
+        "from": "Ab {{date}}.",
+        "due": "Fällig seit {{date}}.",
+        "own_one": "Dein Abstand: alle {{count}} Tag.",
+        "own_other": "Dein Abstand: alle {{count}} Tage.",
+        "preset_one": "KYDON-Vorgabe: alle {{count}} Tag – nicht wissenschaftlich belegt, änderbar.",
+        "preset_other": "KYDON-Vorgabe: alle {{count}} Tage – nicht wissenschaftlich belegt, änderbar.",
+        "off": "Die Erinnerung ist ausgeschaltet.",
+        "change": "Abstand festlegen"
+      },
     "training": {
       "title": "Selbst trainieren",
       "hint": "Keine Trainingsempfehlung: Aus einem Testergebnis leitet KYDON weder Übungen noch Belastung ab. Hier findest du Inhalte zu dem, was dieser Test misst; auswählen und einstellen kannst du selbst.",
+        "none": "Zu dem, was dieser Test misst, hat KYDON keine Trainingsinhalte.",
       "search": "{{focus}} ansehen"
     },
     "reliability": {

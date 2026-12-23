@@ -39,10 +39,10 @@ import {
 } from '@/data/searchFocus'
 import { CATEGORY_SYNONYMS, DISCIPLINE_SYNONYMS, TEST_CATEGORY_SYNONYMS, TEST_SYNONYMS } from '@/data/searchSynonyms'
 
-export type SearchKind = 'session' | 'test' | 'sport' | 'plan' | 'exercise'
+export type SearchKind = 'session' | 'clock' | 'test' | 'sport' | 'plan' | 'exercise'
 
 /** Reihenfolge der Gruppen: wer trainieren will, sieht zuerst die Einheiten. */
-export const SEARCH_KINDS: SearchKind[] = ['session', 'test', 'sport', 'plan', 'exercise']
+export const SEARCH_KINDS: SearchKind[] = ['session', 'clock', 'test', 'sport', 'plan', 'exercise']
 
 export interface SearchDoc {
   kind: SearchKind
@@ -201,6 +201,14 @@ export function exerciseDocs(exercises: LibraryExercise[]): SearchDoc[] {
     focus: exerciseFoci(e),
     aliases: aliasesOfRegistryExercise(e.id).map(normalizeSearch),
   }))
+}
+
+/**
+ * Zeitgeber und Formate der Rundenuhr, nur über ihren Namen auffindbar. Sie
+ * tragen kein Trainingsziel: dafür steht an der Uhr ihre Einordnung.
+ */
+export function clockDocs(names: { id: string; name: string }[]): SearchDoc[] {
+  return names.map(({ id, name }) => ({ kind: 'clock', id, name, primary: normalizeSearch(name), secondary: normalizeSearch(id.replace(/_/g, ' ')), focus: [] }))
 }
 
 /** Sportarten, deren Planziel dieser Plan trägt (`GOALS_OF_DISCIPLINE`). */

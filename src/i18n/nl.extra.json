@@ -17,6 +17,13 @@
       "low_source_quality": "De bron is maar beperkt betrouwbaar voor een vergelijking.",
       "machine_read": "De waarden zijn automatisch uit de bron gelezen en nog niet door een mens gecontroleerd."
     },
+    "deviation": {
+      "pull_up_max_reps": "Andere uitvoering: in de bron werd aan een balk opgetrokken, niet aan een stang.",
+      "vertical_jump_reach": "Uitvoering niet volledig bekend: de bron vermeldt geen aantal pogingen, beoordeling of armzwaai.",
+      "judogi_chin_up_reps": "Andere uitvoering: de bron telt bij maximale buiging van de elleboog, de app pas met de kin boven greephoogte.",
+      "shuttle_5x5m": "Uitvoering niet volledig bekend: de bron vermeldt geen tijdmeting en geen startwijze.",
+      "seated_med_ball_throw": "Andere uitvoering: de bron neemt de beste van twee pogingen, de app de beste van drie. Beenpositie en meetpunt vermeldt ze niet."
+    },
     "rank": "Rang ongeveer {{rank}} van 100, mogelijk is {{from}} tot {{to}}",
     "rankNote": "Het bereik houdt alleen rekening met het aantal personen in de groep, niet met de schommeling van je meting."
   },
@@ -2781,16 +2788,16 @@
       "week": {
         "title": "Weekomvang",
         "sub": "Kilometers per week en weken met minstens drie loopjes",
-        "noGoal": "Nog geen weekdoel af te leiden",
-        "ringsAlt": "Deze week {{week}} procent van het kilometerdoel; weken met minstens drie loopjes: {{hits}} van {{weeks}}",
+        "noGoal": "Nog geen gemiddelde over vier weken",
+        "ringsAlt": "Deze week {{week}} procent van het gemiddelde van de laatste vier weken; weken met minstens drie loopjes: {{hits}} van {{weeks}}",
         "ringWeek": "Deze week",
         "ringConsistency": "Recente weken met 3+ loopjes",
-        "derived": "Het doel is afgeleid van je laatste weken, niet vooraf ingesteld.",
+        "derived": "De vergelijkingswaarde is het gemiddelde van je laatste vier afgesloten weken, geen doel.",
         "w12": "12 weken",
         "w26": "26 weken",
         "w52": "52 weken",
         "barsAlt": "Weekkilometers, deze week {{km}} km",
-        "goalLine": "Weekdoel {{km}} km",
+        "goalLine": "Gemiddelde van de laatste vier weken: {{km}} km",
         "active": "Actieve dagen",
         "ringsAltNoGoal": "Weken met minstens drie loopjes: {{hits}} van {{weeks}}"
       },
@@ -4111,7 +4118,8 @@
       "eq_sled": "Slee",
       "eq_smith_machine": "Smithmachine",
       "eq_stability_ball": "Fitnessbal",
-      "eq_track": "Atletiekbaan"
+      "eq_track": "Atletiekbaan",
+      "eq_rings": "Turnringen"
     },
     "cat": {
       "STR_BAR": "Kracht met halter",
@@ -4224,9 +4232,10 @@
     "methodNote": {
       "warmup": "Bewegend rekken kort voor de inspanning ging gemiddeld samen met een kleine, korte prestatiewinst.",
       "handball": "Handbal: een schouderprogramma in de warming-up hielp topteams iets; een tweede studie bij amateurs vond geen verschil.",
-      "wrestling": "Worstelen: bij 20 junioren verbeterde extra romptraining de brug en de bovenhandse worp. De studie is klein.",
+      "wrestling": "Worstelen: bij 20 junioren verbeterde extra romptraining de brug en de medicijnbalworp boven het hoofd. De studie is klein.",
       "running": "Hardlopen: beginners hadden minder beenblessures met begeleide heup- en romptraining dan met rekken. Zonder begeleiding is dat onbekend."
     },
+    "doseNote": "Tijden, afstanden en herhalingen in de beschrijving zijn ons eigen voorstel, geen bewezen dosis. Nog niet inhoudelijk gecontroleerd.",
     "safetyTitle": "Veiligheidsaanwijzing",
     "safetyRule": "KYDON-regel, niet wetenschappelijk getoetst."
   },
@@ -4372,7 +4381,10 @@
       "too_easy": "Je feedback ({{n}}) zegt: eerder licht. Of je iets verandert, bepaal jij of je coach.",
       "too_hard": "Je feedback ({{n}}) zegt: eerder zwaar. Voorstel: iets lichter.",
       "pain": "Je hebt pijn gemeld. Verhogingen zijn geblokkeerd; voorstel: iets lichter. Bij aanhoudende klachten een arts raadplegen.",
-      "too_easy_held": "Je terugkoppeling ({{n}}) zegt: eerder licht. KYDON stelt hier geen verhoging voor."
+      "easy_minor": "Je feedback ({{n}}) zegt: eerder licht. Onder de 18 stelt de app geen verhoging voor. Bespreek het met de deskundige die je training begeleidt.",
+      "too_easy_held": "Je feedback ({{n}}) zegt: eerder licht. KYDON stelt hier geen verhoging voor.",
+      "pain_held": "Je hebt pijn gemeld. Verhogingen zijn geblokkeerd. Laat het bij aanhoudende klachten door een arts bekijken.",
+      "too_hard_held": "Je terugmeldingen ({{n}}) zeggen: eerder zwaar. KYDON stelt hier op basis daarvan niets voor."
     },
     "useSuggestion": "Voorstel bekijken ({{pct}} %)",
     "manual": "Eigen wens",
@@ -4399,6 +4411,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: alleen {{min}} tot {{max}}. Er is niets gewijzigd, de set staat nog open.",
+    "missing": "Er ontbreekt een waarde ({{field}}). De set staat nog open en telt pas mee als je die invult.",
     "title": "Setlog",
     "count": "Sets vastgelegd: {{n}}",
     "note": "Vink een set af als hij gedaan is. Vooraf ingevulde getallen tellen pas met een vinkje.",
@@ -4451,6 +4464,19 @@
       "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). In studies toegepast, maar het effect ervan is niet getoetst. Nog niet inhoudelijk gecontroleerd.",
       "short": "Geen aanbeveling: of je verhoogt, bepaal je zelf, en alleen met een zuivere techniek."
     },
+    "double": {
+      "title": "Voorbeeld · ongecontroleerd: eerst herhalingen, dan gewicht",
+      "raise": "Vorige keer {{reps}} met {{kg}} kg: elke set aan de bovenkant van het bereik ({{target}}) en minstens {{rir}} herhalingen over. Was je techniek goed, dan kun je een kleine stap meer gewicht overwegen. Hoeveel, bepaal je zelf.",
+      "hold": "Vorige keer {{reps}} met {{kg}} kg. Blijf bij dit gewicht tot alle geplande sets {{target}} herhalingen halen.",
+      "close": "Vorige keer {{reps}} met {{kg}} kg: bovenkant van het bereik gehaald, maar met minder dan {{rir}} herhalingen over. Blijf voorlopig bij dit gewicht.",
+      "reserve": "Vorige keer {{reps}} met {{kg}} kg: bovenkant van het bereik gehaald. Vul vandaag bij RIR in hoeveel herhalingen er per set nog mogelijk waren geweest. Pas dan is de volgende stap te beoordelen. Het getal is een schatting.",
+      "source": "Eigen praktijkregel: geen bron heeft hem getoetst en inhoudelijke controle volgt nog. Verwant: Larsen e.a. 2021, Plotkin e.a. 2022."
+    },
+    "youth": {
+      "title": "Eerst de techniek, dan meer gewicht",
+      "why": "Kinderen en jongeren doen alleen aan krachttraining onder toezicht van een gekwalificeerde volwassen deskundige. Meer gewicht komt pas als die deskundige je techniek veilig vindt, nooit alleen op basis van getallen of leeftijd.",
+      "source": "Voorbeeld, nog niet inhoudelijk gecontroleerd. Zie ook: Chaabene e.a. 2025."
+    },
     "superset": "Superset {{letter}}",
     "gear": "Wat heb je hier?",
     "gearNone": "Niets gekozen: alle vervangende oefeningen.",
@@ -4481,15 +4507,23 @@
         "reverse_pyramid": "Omgekeerde piramide"
       },
       "about": {
-        "gvt_10x10": "Tien sets met hetzelfde gewicht, 90 s rust. Noteer wat je haalt.",
-        "volume_5x10": "Vijf sets met hetzelfde gewicht, 90 s rust.",
+        "gvt_10x10": "Tien sets van tien met hetzelfde gewicht, 90 s rust. In twee kleine studies leverden tien sets niet meer op dan vijf.",
+        "volume_5x10": "Vijf sets van tien met hetzelfde gewicht, 90 s rust. Zo trainde de vergelijkingsgroep in twee kleine studies.",
         "cluster": "Drie blokken van 3 × 2, 20 s rust binnen het blok, daarna de volledige rust.",
         "rest_pause": "Eén set, 20 s rust, verder met hetzelfde gewicht, nog een keer. Jij vult de herhalingen in.",
         "drop_sets": "Eén set, dan lichter verder zonder rust. Het gewicht is een voorstel, pas het aan.",
+        "drop_sets_own": "Eén set, dan lichter verder zonder rust. Het gewicht van de lichtere stappen vul je zelf in.",
         "pyramid": "12, 10, 8 herhalingen. Jij stelt het gewicht per set in.",
         "reverse_pyramid": "8, 10, 12 herhalingen. Jij stelt het gewicht per set in."
       },
-      "own": "Rust en verdeling zijn ons startpunt, alles is aan te passen."
+      "own": "Rust en verdeling zijn ons startpunt, alles is aan te passen.",
+      "tooLong": "{{name}} is niet toegepast omdat niet alle sets passen. Benodigde sets: {{need}}, nog vrij: {{free}}. Verwijder sets, kies een kortere vorm of doe die in een nieuwe training.",
+      "ownPlain": "Alles is aan te passen."
+    },
+    "max": {
+      "exercise": "Maximaal {{max}} sets per oefening.",
+      "delete": "Wil je een set toevoegen, verwijder er dan eerst een.",
+      "session": "Maximaal {{max}} sets per training. Begin een nieuwe training voor meer sets."
     }
   },
   "fit": {
@@ -4565,7 +4599,9 @@
     "rest": "Rust na de set",
     "restDefault": "Rust: standaard",
     "restN": "{{s}} s rust",
-    "pair": "Afwisselen met de vorige oefening"
+    "pair": "Afwisselen met de vorige oefening",
+    "warmupAdd": "Begin met een bewegende warming-up",
+    "warmupAbout": "Bewegende oefeningen, elk één set zonder rust, eenzijdige per kant. Ze tellen als warming-up, niet als werksets. De keuze en de herhalingen zijn ons eigen voorstel."
   },
   "storage": {
     "newerTitle": "Nieuwere KYDON-versie gevonden",
@@ -4893,15 +4929,15 @@
     },
     "clock": {
       "title": "Rondes en intervallen",
-      "intro": "Een klok voor vechtsportrondes, Tabata, EMOM, AMRAP en intervallen. Geluid, trilling en stem — het scherm blijft aan.",
+      "intro": "Een klok voor rondes, werk per minuut en intervallen. Geluid, trilling en stem — het scherm blijft aan.",
       "presets": "Sjablonen",
       "preset": {
         "boxing": "Boksen 12 × 3:00",
         "mma": "MMA 3 × 5:00",
         "grappling": "Grappling 5 × 6:00",
         "tabata": "Tabata",
-        "emom": "EMOM",
-        "amrap": "AMRAP",
+        "emom": "Elke minuut (EMOM)",
+        "amrap": "Rondes tellen (AMRAP)",
         "intervals": "Intervallen",
         "steady_60_60": "60/60 gelijkmatig",
         "max_60_60": "60/60 zo veel mogelijk",
@@ -4920,7 +4956,9 @@
         "box_bursts": "Boksen: korte series",
         "kick_bursts": "Trappen: korte series",
         "boxing_olympic": "Olympisch boksen",
-        "bjj": "BJJ"
+        "bjj": "BJJ",
+        "run_station": "Lopen + station",
+        "rounds": "Rondes"
       },
       "work": "Werk (sec)",
       "total": "Totale tijd (sec)",
@@ -4954,19 +4992,25 @@
       "about": {
         "steady_60_60": "Elke ronde even snel. Het onderzoek was op de fiets.",
         "max_60_60": "Elke ronde zo veel mogelijk. Niet hetzelfde als 60/60 gelijkmatig.",
-        "four_by_four": "Vier lange intervallen, met drie rustige minuten ertussen.",
-        "sit_30_240": "Vier sprints met lange rust. Erg zwaar, eerst goed opwarmen.",
-        "blocks_30_15": "Korte inspanning, kortere rust. Rondes en blokken stel je zelf in.",
-        "sprints_30m": "Tik na elke sprint, dan start de rust.",
+        "four_by_four": "Vier lange intervallen, met drie rustige minuten ertussen. Deze tijden komen in studies voor.",
+        "sit_30_240": "Vier sprints met lange rust. Erg zwaar, eerst goed opwarmen. Deze tijden komen in studies voor.",
+        "blocks_30_15": "Korte inspanning, kortere rust. 30/15 en drie minuten tussen de blokken komen in studies voor. Rondes en blokken zijn onze startwaarde.",
+        "sprints_30m": "Tik na elke sprint, dan loopt de rust. De maximale tijd per sprint is onze startwaarde.",
         "for_time": "De klok telt op tot alle rondes zijn aangetikt.",
         "ladder": "Eén oefening, de herhalingen lopen op en weer af.",
         "box_bursts": "Vijf seconden snelle stoten op de zak, vijftien seconden rustig.",
         "kick_bursts": "Zes seconden trappen, tien seconden rust. Het onderzoek begon met drie blokken.",
-        "rules": "Partijduur volgens het reglement ({{name}}).",
         "own": "Neutrale voorinstelling. Stel rondes, wedstrijdtijd en rust in volgens jouw reglement.",
-        "practice": "Gangbaar praktijkformat, niet uit een onderzoek."
+        "run_station": "Lopen en een station afwisselend, één tik per deel. De weg ertussen telt bij het volgende deel. Eigen variant, niet te vergelijken met een wedstrijd.",
+        "boxing_olympic": "Partijduur volgens het reglement ({{name}}) voor elite en U19. U17 bokst 2 minuten.",
+        "start": "Onze startwaarde, niet uit een studie. Alles is aan te passen.",
+        "timer": "Een timer met onze startwaarden, geen trainingsvoorschrift. Alles is aan te passen.",
+        "boxing": "Twaalf rondes van drie minuten, met een minuut rust ertussen.",
+        "mma": "Drie rondes van vijf minuten, met een minuut rust ertussen.",
+        "grappling": "Vijf rondes van zes minuten, met een minuut rust ertussen.",
+        "tabata": "Acht rondes met 20 seconden arbeid en 10 seconden rust. In de trainingsstudie uit 1996 waren het zeven tot acht zeer zware rondes op de fiets.",
+        "kickboxing": "Partijduur volgens het reglement ({{name}}) voor de ring. Op de mat gelden, afhankelijk van leeftijd en toernooi, kortere tijden."
       },
-      "source": "Bron: {{name}} · nog niet vakkundig vrijgegeven",
       "cap": "Hoogstens (sec)",
       "blocks": "Blokken",
       "roundsPerBlock": "Rondes per blok",
@@ -4999,7 +5043,9 @@
       "note": {
         "steps": "Reeks {{steps}}",
         "stepsEach": "Reeks {{steps}} per kant",
-        "time": "Tijd {{time}}"
+        "time": "Tijd {{time}}",
+        "run": "Loop {{times}}",
+        "station": "Station {{times}}"
       },
       "fight": {
         "title": "Kant, partner, acties",
@@ -5019,7 +5065,11 @@
         "less": "Eén actie minder",
         "total": "Acties: {{n}}",
         "count": "Geldige acties tellen"
-      }
+      },
+      "tapRun": "Loop klaar",
+      "runMetres": "Loopafstand per ronde (m)",
+      "openWork": "Arbeid eindigt met een tik (sprint)",
+      "sprintMetres": "Afstand per sprint (m)"
     },
     "punch": {
       "enable": "Stoten tellen (microfoon, preview)",
@@ -5117,6 +5167,28 @@
     },
     "say": {
       "restOver": "Pauze voorbij"
+    },
+    "report": {
+      "done": "Je klachten en terugkoppeling zijn mee opgeslagen; de training telt in het plan als gedaan.",
+      "noted": "Je klachten en terugkoppeling zijn toegevoegd aan de al afgeronde training.",
+      "ask": "Je klachten en terugkoppeling zijn op dit apparaat bewaard. In het plan worden ze pas met je inspanning opgeslagen. Een aangevinkte klacht blokkeert nu al verhogingen.",
+      "gone": "De geplande training bestaat niet meer. Je gegevens blijven alleen op dit apparaat bewaard; een aangevinkte klacht blokkeert hier 14 dagen verhogingen.",
+      "noSets": "Beëindigd zonder afgevinkte sets; in het dagboek staan {{min}} min.",
+      "askTitle": "Inspanning ontbreekt: {{title}} van {{day}}",
+      "askBody": "Je hebt bij deze training klachten of een terugkoppeling ingevuld. Met je inspanning worden ze in het plan opgeslagen.",
+      "later": "Later"
+    },
+    "unitSave": {
+      "reportNoted": "Je hebt klachten of een terugkoppeling ingevuld. Deze training is in het plan al gedaan; om ze niet te verliezen worden ze daar toegevoegd. Daarvoor is je inspanning nodig.",
+      "reportGone": "De geplande training bestaat niet meer. Je gegevens gaan niet verloren, maar blijven alleen op dit apparaat; een aangevinkte klacht blokkeert hier 14 dagen verhogingen.",
+      "buttonReport": "Gegevens opslaan en beëindigen",
+      "report": "Je hebt klachten of een terugkoppeling ingevuld. Om die niet te verliezen wordt de training opgeslagen zoals bij het afronden en telt ze in het plan als gedaan. Daarvoor is je inspanning nodig.",
+      "button": "Sets opslaan en beëindigen",
+      "why": "Je kunt haar hier opslaan. De sets gaan naar het trainingslogboek, de geplande training blijft open in het plan.",
+      "done": "Opgeslagen: {{title}}",
+      "body": "Beëindigd en met {{min}} min in het trainingslogboek opgeslagen, in het dagboek als ‘RPE niet vastgelegd’. Vul de inspanning in het trainingslogboek aan, dan telt de training mee in de belasting.",
+      "bodyRated": "Beëindigd en met {{min}} min in het trainingslogboek opgeslagen, met jouw inspanning.",
+      "note": "Door jou opgeslagen en beëindigd."
     }
   },
   "search": {
@@ -5139,7 +5211,8 @@
       "test": "Tests",
       "sport": "Sporten",
       "plan": "Plannen",
-      "exercise": "Oefeningen"
+      "exercise": "Oefeningen",
+      "clock": "Timers"
     },
     "focus": {
       "endurance": "Uithoudingsvermogen",
@@ -5221,7 +5294,7 @@
     "pause": "Pauzeren",
     "resume": "Verder",
     "stop": "Timer stoppen",
-    "toClock": "Rondetimer: rondes, Tabata, EMOM, AMRAP, intervallen"
+    "toClock": "Rondetimer: rondes, elke minuut, rondes tellen, intervallen"
   },
   "feedback": {
     "hint": {
@@ -7192,6 +7265,110 @@
       "palRule": "KYDON-regel, niet wetenschappelijk getoetst: De vijf niveaus zijn een grove indeling. Bij veel training kan je behoefte duidelijk hoger zijn."
     }
   },
+  "method": {
+    "class": {
+      "proven": "Wetenschappelijk onderbouwd",
+      "studied": "Wetenschappelijk onderzocht",
+      "practice": "Trainingsmethode uit de praktijk",
+      "configurable": "Zelf in te stellen",
+      "experimental": "Experimenteel / niet door deskundigen beoordeeld"
+    },
+    "criterion": {
+      "proven": "Een overzichtsstudie of meerdere gecontroleerde studies ondersteunen het effect voor een genoemde groep, vergeleken met training zonder de methode en zonder tegenstrijdige bevindingen. De vorm hier komt overeen met de onderzochte.",
+      "studied": "Deze vorm komt voor in minstens één studie die we hebben gelezen. Dat zegt niets over de vraag of ze werkt.",
+      "practice": "Een methode uit de sport of een reglement, of een eigen samenstelling; dan staat bij de herkomst ‘onze startwaarde’. Daarmee is niet gezegd dat ze werkt.",
+      "configurable": "Een neutraal hulpmiddel met startwaarden. De app schrijft geen methode voor, je stelt alles zelf in.",
+      "experimental": "Een sjabloon op basis van een studie, niet door deskundigen beoordeeld. Daarom houdt de aanbieder het tot de beoordeling achter."
+    },
+    "origin": {
+      "study": "uit de bron",
+      "partly": "deels uit de bron, de rest is onze startwaarde",
+      "rules": "uit het reglement",
+      "start": "onze startwaarde",
+      "none": "geen getallen opgegeven",
+      "planned": "uit je training"
+    },
+    "originLabel": "Herkomst van de getallen: {{origin}}",
+    "source": "Bron: {{name}}",
+    "background": "Alleen achtergrond: {{name}}",
+    "noSource": "Geen bron vastgelegd.",
+    "unreviewed": "Nog niet door een deskundige goedgekeurd.",
+    "forTemplate": "De indeling geldt voor het sjabloon, niet voor gewijzigde waarden.",
+    "allClasses": "Alle vijf klassen",
+    "pair": {
+      "superset": {
+        "name": "Superset",
+        "about": "Twee oefeningen afwisselend, de rust komt na het paar."
+      },
+      "contrast": {
+        "name": "Contrast",
+        "about": "Eerst een zware, dan een snelle oefening, afwisselend. Gewicht en rust kies je zelf."
+      }
+    },
+    "measure": "Meetmethode",
+    "builtIn": {
+      "ring_support": {
+        "name": "Steun aan de ringen",
+        "note": "Een oefening zonder vaste dosering. De bron toetste alleen een gemengd programma, niet deze oefening."
+      },
+      "adductor_levers": {
+        "name": "Adductoren, hefboomstappen",
+        "note": "Drie stappen van korte naar lange hefboom, in eigen woorden. De stappen uit de studies zijn niet overgenomen."
+      },
+      "hurdle_legs": {
+        "name": "Zwaaibeen en bijtrekbeen",
+        "note": "Twee oefeningen zonder vaste dosering."
+      },
+      "arabesque": {
+        "name": "Actieve arabesque",
+        "note": "Een oefening zonder vaste dosering. Een studie naar training ermee is niet opgenomen."
+      },
+      "double_progression": {
+        "name": "Dubbele progressie",
+        "note": "Eerst de herhalingen tot de bovengrens, dan meer gewicht. Geen bron heeft de regel zelf getoetst."
+      },
+      "isometric": {
+        "name": "Isometrisch vasthouden",
+        "note": "Overzicht van 26 studies. Houdtijd en sets hier komen daar niet uit."
+      },
+      "running_strength": {
+        "name": "Lopen met kracht",
+        "note": "Het effect hangt af van zware belasting of combinaties; het weekplan legt dat niet vast."
+      },
+      "concurrent": {
+        "name": "Kracht en duur",
+        "note": "43 studies over hoe goed beide samengaan, niet over dit weekplan."
+      },
+      "taper": {
+        "name": "Taper",
+        "note": "Onderzocht bij duursporters, niet in vechtsport. Er is geen volumecijfer vastgelegd."
+      },
+      "session_load": {
+        "name": "Duur × zwaarte",
+        "note": "Een manier om belasting te meten, geen trainingsvorm."
+      },
+      "warmup": {
+        "name": "Dynamische warming-up",
+        "note": "Dynamisch rekken gaf direct ongeveer 1,3 % meer prestatie, zonder duidelijk effect als er nog oefeningen volgden. Deze reeks is niet onderzocht."
+      },
+      "anti_rotation": {
+        "name": "Romp tegen rotatie",
+        "note": "De bron gaat over romptraining in het algemeen; de Pallof press komt er niet in voor."
+      },
+      "nordic": {
+        "name": "Nordic curl",
+        "note": "De studies onderzochten programma’s waarin deze oefening zit. Onze dosis is een eigen startwaarde."
+      },
+      "split_sessions": {
+        "name": "Trainingen scheiden",
+        "note": "Een indeling in je eigen plan, zonder bron."
+      },
+      "ankle_squat": {
+        "name": "Diepe squat, knie naar de muur",
+        "note": "De bron gaat over rekken in het algemeen, niet over deze twee oefeningen."
+      }
+    }
+  },
   "sides": {
     "title": "Links en rechts",
     "left": "Draai op het linkerbeen",
@@ -7204,6 +7381,21 @@
     "note": "Alleen vergeleken met je eigen metingen. Waar een verschil vandaan komt, zegt de test niet.",
     "open_past": "Verschil {{difference}}. Of dat meer is dan je dagvorm, blijft open: ervoor waren er te weinig vergelijkbare metingen.",
     "reversed": "Gemiddeld was het in je eerdere metingen de andere kant."
+  },
+  "planOff": {
+    "title": "Opgeslagen plan",
+    "locked": "Je plan is opgeslagen, maar in deze versie niet ingeschakeld.",
+    "kept": "Het blijft ongewijzigd, met alle trainingen.",
+    "pauseWhy": "Wil je hier een eigen plan maken, pauzeer dit dan eerst. Je kunt het altijd hervatten.",
+    "build": "Eigen plan maken",
+    "noPlan": "Er is nog geen plan. Je kunt er zelf een maken.",
+    "noneRunning": "Er loopt nu geen plan. Je opgeslagen plannen vind je in de blokweergave.",
+    "assignLocked": "Plannen toewijzen is in deze versie niet ingeschakeld.",
+    "programLocked": "Dit programma is in deze versie niet ingeschakeld.",
+    "programsHidden": "Meer programma’s zijn in deze versie niet ingeschakeld: de vakinhoudelijke controle moet nog gebeuren.",
+    "emptyBody": "Maak je eigen plan of train vrij.",
+    "why": "Dit blok richt zich op: {{intents}}. De trainingen zijn met de hand aangemaakt.",
+    "overrideNote": "Jij beslist. Elke wijziging in het plan blijft met reden zichtbaar."
   },
   "formulaText": {
     "one_rm_kg": {
@@ -7461,16 +7653,20 @@
   "outlook": {
     "title": "Hoe verder",
     "retest": {
-      "title": "Wanneer opnieuw testen",
-      "from": "Vanaf {{date}}.",
-      "due": "Gepland sinds {{date}}.",
-      "own": "{{days}} dagen na je laatste meting, je eigen interval.",
-      "none": "Voor deze test is geen interval onderbouwd. Bepaal zelf wanneer je opnieuw meet.",
-      "change": "Interval instellen"
-    },
+        "title": "Wanneer opnieuw testen",
+        "from": "Vanaf {{date}}.",
+        "due": "Gepland sinds {{date}}.",
+        "own_one": "Jouw interval: elke {{count}} dag.",
+        "own_other": "Jouw interval: elke {{count}} dagen.",
+        "preset_one": "KYDON-standaard: elke {{count}} dag – niet wetenschappelijk onderbouwd, aanpasbaar.",
+        "preset_other": "KYDON-standaard: elke {{count}} dagen – niet wetenschappelijk onderbouwd, aanpasbaar.",
+        "off": "De herinnering staat uit.",
+        "change": "Interval instellen"
+      },
     "training": {
       "title": "Zelf trainen",
       "hint": "Geen trainingsadvies: KYDON leidt uit een testresultaat geen oefeningen of belasting af. Hier vind je inhoud over wat deze test meet; je kiest en stelt zelf in.",
+        "none": "KYDON heeft geen trainingsinhoud voor wat deze test meet.",
       "search": "{{focus}} bekijken"
     },
     "reliability": {

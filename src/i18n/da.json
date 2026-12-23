@@ -1143,7 +1143,7 @@
   },
   "lever": {
     "title": "Afstand til kravet",
-    "intro": "Hvor otte uger giver mest: din disciplins krav mod din målte profil, akse for akse.",
+    "intro": "Din disciplins krav mod din målte profil, akse for akse.",
     "requirement": "Krav",
     "yours": "Dig",
     "open": "åben",
@@ -1152,11 +1152,11 @@
     "evidence_other": "fra {{count}} målinger",
     "noDiscipline": "Uden en valgt disciplin er der intet krav at læse profilen mod. Vælg en i din profil.",
     "unrated": "Målt, men uden niveau:",
-    "tooFew": "Så snart én akse i din disciplin er dækket, viser dette, hvor tiden hører hjemme.",
-    "unmeasured": "Ikke målt endnu — det største ubekendte, ikke et fund:", 
+    "tooFew": "Så snart én akse i din disciplin er dækket, vises sammenligningen her.",
+    "unmeasured": "Ikke målt endnu — det største ubekendte, ikke et fund:",
     "pending": "KYDON har endnu ingen måleværdi for dette:",
     "unweighted": "Metriske akser uden kravniveau, derfor ikke rangeret:",
-    "where": "Appen siger, hvor tiden hører hjemme. Hvad du gør der, er din beslutning — sammen med din træner.",
+    "where": "Hvad der følger af det, er din beslutning — sammen med din træner.",
     "all": "Fuld rangering",
     "method": "Løftestang = disciplinens kravniveau (0–1, en standard i denne app, ikke en litteraturværdi) × råderum (100 − percentil). “Åben” betyder: krav fra {{req}} og percentil under {{score}}."
   },
@@ -2303,7 +2303,8 @@
     "pattern": {
       "body": "For {{open}} af {{covered}} atleter ligger «{{axis}}» under disciplinens krav. Det er en iagttagelse om gruppen, ikke en årsag.",
       "none": "Intet mønster: ingen akse, hvor mindst 4 atleter og halvdelen af de vurderede ligger under kravet.",
-      "title": "Mønster på holdet"
+      "title": "Mønster på holdet",
+      "unknown": "Kan ikke fastslås endnu."
     },
     "priority": {
       "all": "Alle atleter",
@@ -2313,7 +2314,8 @@
       "title": "Se først"
     },
     "reason": {
-      "declining": "Forløb falder over flere tests",
+      "declining_one": "Forløb falder: {{test}}",
+      "declining_other": "Forløb falder i {{count}} tests",
       "no_assessment": "Ingen måling endnu",
       "overdue": "Måling overskredet",
       "overdueDays": "Måling overskredet med {{days}} dage",

@@ -164,7 +164,7 @@ test.describe('Im Bildschirm', () => {
     await page.getByLabel('Übung hinzufügen').fill('knie')
     await page.getByRole('option', { name: /Kniebeuge \(Langhantel\)/ }).click()
     await page.getByLabel('Satz 1: Gewicht').fill('100')
-    await page.getByLabel('Dauer').fill('75')
+    await page.getByRole('slider', { name: 'Dauer', exact: true }).fill('75')
     await page.getByRole('radio', { name: 'Anstrengung (RPE 1–10): 7' }).click()
     await expect(page.getByText(/525 AU/).first()).toBeVisible()
     await page.getByRole('button', { name: 'Einheit speichern' }).click()
