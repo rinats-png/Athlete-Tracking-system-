@@ -4,7 +4,6 @@ import { Minus, Plus } from 'lucide-react'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { clampResult, EMPTY_RESULT, invalidResultFields, RESULT_LIMITS, type WorkoutResult } from '@/domain/workoutResult'
 import { cn } from '@/lib/utils'
-import { DecimalInput } from '@/components/ui/DecimalInput'
 
 export type ResultField = 'rounds' | 'repsPerRound' | 'extraReps' | 'distanceM'
 
@@ -97,7 +96,8 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
                     {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-accent-text">{t('stage.result.measured')}</span>}
                   </span>
                   <span className="flex items-baseline gap-1">
-                    <DecimalInput
+                    <CheckedNumberInput
+                      report={false}
                       value={result.distanceM != null ? result.distanceM / 1000 : null}
                       placeholder={t('stage.result.optional')}
                       onValue={(x) => set('distanceM', x == null ? null : x * 1000)}

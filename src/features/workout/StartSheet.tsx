@@ -9,7 +9,6 @@ import { formatMinSec, formatTarget, parseRunTarget, parseTarget, type RunTarget
 import type { SheetPart, StartKind } from '@/domain/trainingStart'
 import { cn } from '@/lib/utils'
 import { invalidSetFields, SET_LIMITS } from '@/domain/setLog'
-import { DecimalInput } from '@/components/ui/DecimalInput'
 
 /**
  * Einstellungsblatt vor dem Start (docs/training-starten.md, A3): höchstens
@@ -124,7 +123,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
                     {p.load && (
                       <label className="text-[12px]">
                         <span className="label-tag">{t('setlog.f.weightKg')}</span>
-                        <DecimalInput value={p.weightKg} onValue={(x) => setPart(i, 'weightKg', x)} data-testid={`start-sheet-weight-${p.part}`} className={input} />
+                        <CheckedNumberInput report={false} value={p.weightKg} onValue={(x) => setPart(i, 'weightKg', x)} data-testid={`start-sheet-weight-${p.part}`} className={input} />
                       </label>
                     )}
                     <label className="text-[12px]">

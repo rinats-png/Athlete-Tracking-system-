@@ -15,9 +15,8 @@ import { formatInputNumber, readInputNumber, stepInputNumber } from '@/lib/forma
  * Nie still umdeuten (R10): «92 5», «1.234,5» oder auf Deutsch «1.234»
  * (Tausenderpunkt?) gelten als ungültig — das Feld bleibt stehen, wird rot
  * markiert (`aria-invalid`, Hinweis für Bildschirmleser) und meldet `null`,
- * bis eine eindeutige Zahl dasteht. Getippte Buchstaben werden wie bei
- * `type="number"` nicht angenommen; eingefügter Text bleibt sichtbar stehen,
- * damit man sieht, was nicht passt.
+ * bis eine eindeutige Zahl dasteht. Das gilt für Getipptes und Eingefügtes:
+ * kein Zeichen verschwindet, damit man sieht, was nicht passt.
  *
  * Pfeil hoch/runter zählen um `step` (Standard 1) in den Grenzen `min`/`max`.
  * Getippte Werte außerhalb der Grenzen werden nicht still begrenzt, sondern
@@ -86,10 +85,8 @@ export function DecimalInput({
         title={invalid ? t('validation.notANumber', { example: formatInputNumber(whole ? 10 : 92.5, locale) }) : rest.title}
         value={text}
         onChange={(e) => {
+          // Fremde Zeichen bleiben stehen und werden markiert: still gestrichen würde aus «1'5» 15 und aus «1:30» 130.
           const raw = e.target.value
-          // Tippen: fremde Zeichen nicht annehmen. Einfügen: stehen lassen und markieren.
-          const pasted = (e.nativeEvent as InputEvent).inputType === 'insertFromPaste'
-          if (!pasted && !/^[-+]?[\d.,\s\u00a0]*$/.test(raw)) return
           setText(raw)
           const next = readInputNumber(raw, locale)
           onValue(next.value, next.value == null && next.state !== 'empty')

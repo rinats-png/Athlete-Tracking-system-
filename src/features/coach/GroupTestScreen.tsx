@@ -1,3 +1,4 @@
+import { focusUnreadable } from '@/lib/focusUnreadable'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { memo, useCallback, useMemo, useState } from 'react'
@@ -153,6 +154,7 @@ export function GroupTestScreen() {
   const rows = active.filter((a) => inFilter.has(a.id) || (!locked.has(a.id) && hasErrors(issuesOf(a.id))))
 
   const save = () => {
+    if (focusUnreadable()) return
     if (!test || implausible || !isDay(day)) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
     // Die Werte stehen je Personen-ID — die Aktion schreibt sie in EINEM Vorgang.
