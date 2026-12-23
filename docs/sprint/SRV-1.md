@@ -58,8 +58,9 @@ Steht ein Widerruf, weist der Server jetzt ab (403, `consent_withdrawn`): **jede
 Leeren des Widerrufs ohne neue Zusage. Frei bleibt die neue Zusage gegen den gelesenen Stand, wie sie `consentGrant.ts` (auf `cloud/b-laufmarke-p0`) schreibt.
 - **Nachgehende Uhr:** Trägt die neue Zusage eine Zeit vor dem Widerruf, gilt sie, mit der Zeit des Servers. Die erste Fassung wies sie ab; die App schickte
   dann immer dieselbe Zeit, zeigte «eingewilligt» und kam nie durch (Gegenprüfung Nr. 1).
-- **Grenze:** Ob eine Änderung gegen den gelesenen Stand ging, sieht der Server nicht. Ein bedingungsloses Ändern mit neuer Zeit hebt einen Widerruf auf. Keine
-  Fassung der App schreibt so. Ganz schliessen liesse sich das nur mit einer eigenen Funktion, der die App den gesehenen Widerruf nennt (wie `grant_health_consent`).
+- **Bekannte Grenze, bewusst offen gelassen (Koordination, 23.12.2026):** Ob eine Änderung gegen den gelesenen Stand ging, sieht der Server nicht. Ein
+  bedingungsloses PATCH mit neuer Zeit hebt einen Widerruf auf. Keine App-Fassung schreibt so, und **keine künftige darf es**: Zusagen nur über `writeGrant`.
+  Ganz schliessen würde es eine Funktion, der die App den gesehenen Widerruf nennt (wie `grant_health_consent`). Sie wird vorerst nicht gebaut.
 - **Die App braucht die Korrektur trotzdem:** Ohne sie bleibt der Widerruf zwar stehen und nichts geht hoch, das Gerät zeigt aber weiter «eingewilligt», und eine
   bewusste neue Zusage nach einem Widerruf käme nicht durch.
 - Der ältere Vorschlag `entwuerfe/einwilligung-schutz.sql` ist damit ersetzt.
