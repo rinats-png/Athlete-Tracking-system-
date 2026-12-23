@@ -5,9 +5,14 @@ import type { ReferenzEintrag } from './schema'
  * benannter Felder, gemeinsame Angaben je Gruppe und Perzentilleisten nur
  * einmal. Geschrieben beim Bau (`scripts/referenzpaket.ts`), der dabei prüft,
  * dass jeder Vergleich gleich bleibt; gelesen nur im gebauten Paket.
+ *
+ * Achtung: Der Typ verspricht mehr, als das Paket trägt. Es fehlen die
+ * Prüfangaben und bei Perzentilen Mittelwert, Streuung und Median. Liest
+ * `referencesBase.ts` künftig ein weiteres Feld, gehört es hierher und in
+ * `gemeinsam`; ausserhalb davon liest die App keine Basiseinträge.
  */
 export interface Paket {
-  /** Gemeinsame Angaben je Gruppe; ein Feld aus `leer`, das fehlt, ist `null`. */
+  /** Gemeinsame Angaben je Gruppe; ein Feld aus `LEER`, das fehlt, ist `null`. */
   gruppen: object[]
   /** Perzentilleisten, zum Beispiel [10, 25, 50, 75, 90]. */
   leisten: number[][]
