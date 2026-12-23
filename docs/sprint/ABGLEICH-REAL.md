@@ -169,6 +169,9 @@ ankommender Widerruf räumt die Kategorie nicht.
 
 ## Wiederholen
 
+**Vor dem nächsten Neuaufbau (Vorgabe der Koordination, 23.12.):** `scripts/cloud/stapel.sh` von `cloud/p0-a2` nehmen (ersetzt die Produktionsadresse in den
+Zeitplänen) und den Stapel nur in einem Docker-Netz mit `--internal` starten, also ohne Weg nach aussen. Zu prüfen: `--internal` gibt keine Ports am Rechner frei.
+
 **Nach jedem Neuaufbau zuerst:** Die Migrationen legen fünf Zeitpläne an, die fest die Produktionsadresse der Function `push`
 aufrufen. Abschalten mit `select cron.unschedule(jobid) from cron.job where command like '%http_post%';`. Auf diesem Stack liefen
 sie bis zum 23.12. mit, ohne gültiges Geheimnis. Die noch belegten 56 Versuche scheiterten vor dem Senden; ältere sind nicht mehr nachweisbar.
