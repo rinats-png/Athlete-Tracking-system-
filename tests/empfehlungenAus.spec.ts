@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { clockFormat } from '../src/data/clockFormats'
 import { adviceModeOf } from '../src/domain/planMode'
+import { normalizeClock } from '../src/domain/workoutClock'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
 import { openDemo, openGuest } from './helpers'
@@ -142,6 +144,25 @@ test.describe('Bau wie die Auslieferung: Vorschau ohne automatische Empfehlungen
       await expect(page.getByTestId('clock-skip')).toBeEnabled()
     }
   })
+
+  for (const id of EXPERIMENTAL) {
+    test(`${id}: dieselben Zeiten lassen sich von Hand einstellen und starten`, async ({ page }) => {
+      const want = normalizeClock(clockFormat(id)!.spec)
+      await openGuest(page)
+      await go(page, '/plan/uhr')
+      await page.getByTestId('clock-preset-intervals').click()
+      for (const k of ['workS', 'restS', 'rounds', 'blocks', 'blockRestS', 'warnS', 'cooldownS'] as const) await page.getByTestId(`clock-${k}`).fill(String(want[k] ?? (k === 'blocks' ? 1 : 0)))
+      if (want.openWork) {
+        await page.getByTestId('clock-openWork').check()
+        await page.getByTestId('clock-metres').fill(String(want.metres))
+      }
+      await page.getByTestId('clock-start').click()
+      await expect(page.getByTestId('clock-run')).toBeVisible()
+      const got = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!).data.spec, ACTIVE_KEY)
+      const times = (c: typeof want) => ({ kind: c.kind, workS: c.workS, restS: c.restS, rounds: c.rounds, blocks: c.blocks ?? 1, blockRestS: c.blockRestS ?? 0, warnS: c.warnS ?? 0, cooldownS: c.cooldownS ?? 0, openWork: c.openWork === true, metres: c.metres ?? null })
+      expect(times(got)).toEqual(times(want))
+    })
+  }
 
   test('Reduktionssätze: von Hand wählbar, die leichtere Last trägt der Mensch ein', async ({ page }) => {
     await openGuest(page)
