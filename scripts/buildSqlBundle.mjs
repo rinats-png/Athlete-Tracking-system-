@@ -22,6 +22,9 @@ export const OPEN_MIGRATIONS = [
   '20261222120000_account_both.sql',
   // Geräumt je Widerruf statt je Gerät: vor der App-Fassung, die es liest.
   '20261222130000_consent_cleared.sql',
+  // Die App setzt diese zwei nicht voraus; sie gehören trotzdem zum selben Stand.
+  '20261222140000_health_entries_touch_insert.sql',
+  '20261222150000_health_person_tombstone.sql',
 ]
 
 export function buildBundle(read = (f) => readFileSync(`supabase/migrations/${f}`, 'utf8')) {
@@ -35,13 +38,21 @@ export function buildBundle(read = (f) => readFileSync(`supabase/migrations/${f}
 -- Enthalten:
 ${OPEN_MIGRATIONS.map((f) => `--   ${f}`).join('\n')}
 --
+-- VORHER und NACHHER: was_fehlt.sql (nur lesend) zeigt, welche davon fehlen.
+--
 -- EINMAL ausführen. Alles läuft in EINER Transaktion: schlägt ein Schritt
 -- fehl, wird nichts übernommen — dann die Fehlermeldung weitergeben, nicht
 -- erneut starten. Voraussetzung: pg_cron, pg_net und der Vault-Eintrag
 -- push_cron_secret sind eingerichtet (siehe docs/push.md).
+--
+-- Meldet der Editor «canceling statement due to lock timeout», war gerade ein
+-- anderer Vorgang an einer Tabelle. Es ist nichts geändert: kurz warten und
+-- noch einmal ausführen.
 -- =============================================================================
 
 begin;
+set local lock_timeout = '3s';
+set local statement_timeout = '15min';
 `
   const parts = OPEN_MIGRATIONS.map((f) => `\n-- ########## ${f} ##########\n\n${read(f).replace(/\s+$/, '')}\n`)
   return head + parts.join('') + '\ncommit;\n'
