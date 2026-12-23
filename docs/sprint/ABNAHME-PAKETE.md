@@ -895,7 +895,7 @@ Die Erwartung zu Strain in T3 war falsch (764 aus der gerundeten Monotonie); ric
 | VB-1 | gering | «Ohne Aufwärmen: Die Anleitung nennt keins.» lässt sich als Aufforderung lesen; betrifft 27 meist maximale Tests | `/tests/special_judo_fitness_test/details` |
 | RT-3 | gering | «Strain = Wochenlast × Monotonie» ergibt mit den gezeigten Zahlen 764 statt 768; dass ungerundet gerechnet wird, steht nirgends | Woche 300, 0, 480, 0, 200, 0, 0 auf `/belastung` |
 
-## Stand 23.12., 17:35 UTC: Kalendertage, K3-1, Browser für A08, A14 und A20
+## Stand 23.12., 17:15 UTC: Kalendertage, K3-1, Browser für A08, A14 und A20
 
 **D-26, Intervallvorschlag nach Kalendertagen** (`cloud/regression-2212` `0936cf63`, Fall `abnahme-kalendertage` auf `cloud/s-abnahme-kalender` `d362f23a`): in Ordnung.
 Zehn Verläufe je in Berlin, New York, Auckland, Kiritimati und UTC, Messungen um 23:50 und 00:10, über die Umstellungen; Sollwerte von Hand. Mit dem alten Code

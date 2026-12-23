@@ -49,7 +49,7 @@ Dabei gefunden: **RS-1 (mittel)**, Rang und Viertel ohne gespeicherten Referenzs
 
 ## Lighthouse und Ladezeit
 
-**Berichtigt am 23.12., 17:30 UTC.** Die frühere Tabelle an dieser Stelle galt nur für den Anmeldebildschirm und nicht, wie dort stand, für eine
+**Berichtigt am 23.12., 17:15 UTC.** Die frühere Tabelle an dieser Stelle galt nur für den Anmeldebildschirm und nicht, wie dort stand, für eine
 eingerichtete Person. Sie ist durch die Werte unten ersetzt.
 
 Gemessen örtlich ohne Nebenlast, Kaltstart, Telefon, abwechselnd, je 5 Durchgänge, Median (kleinster bis grösster Wert). «Gedrosselt» heisst:
