@@ -2,7 +2,7 @@ import { useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Activity, ChevronDown, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
+import { isTestImageUrl, NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 
 /**
  * Bausteine des ruhigen Designs (docs/design-ruhig.md): Listen sind Zeilen
@@ -13,6 +13,8 @@ const rowClass = 'flex min-h-14 w-full items-center gap-3 py-3 text-left'
 
 /** Kleines Bild oder Symbol links in einer Zeile. */
 export function RowThumb({ image, children }: { image?: string | null; children?: ReactNode }) {
+  // Testbilder in Grün gestimmt wie die Hauptkarten; Freisteller bleiben, wie sie sind.
+  if (image && isTestImageUrl(image)) return <span className="k-testbild-grund h-[46px] w-[57px] shrink-0 rounded-[14px] min-[360px]:h-[53px] min-[360px]:w-[66px]"><img {...pictureProps(image, 66)} alt="" loading="lazy" decoding="async" className="k-testbild size-full object-cover" /></span>
   if (image && image !== NEUTRAL_IMAGE) return <img {...pictureProps(image, 66)} alt="" loading="lazy" decoding="async" className="h-[46px] w-[57px] shrink-0 rounded-[14px] bg-surface-sunken object-cover min-[360px]:h-[53px] min-[360px]:w-[66px]" />
   return <span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-accent-text [&_svg]:size-5">{children ?? <Activity aria-hidden />}</span>
 }
