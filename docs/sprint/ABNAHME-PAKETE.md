@@ -598,8 +598,23 @@ Ursache von EN-2 und EN-3: `GoalBlock.tsx:47` formatiert mit `formatDifference` 
 
 Sieben Gegenproben. Sechs wurden sofort rot (Prozent trotz erfülltem Ausgangswert, Richtung vergessen, falscher Ausgangspunkt, immer «gesichert», spätere Messungen mitgezählt, BW-5/6 zurückgenommen). «100 % vor dem Ziel» blieb zuerst grün; der Fall ist ergänzt und jetzt rot.
 
-### Nachtrag 08:15 UTC: neuer Stand `cloud/b-entwicklung` `37f8200b`
+### Nachtrag 08:06 UTC: neuer Stand `cloud/b-entwicklung` `37f8200b`
 
 **So nicht übernehmen.** Der Zweig enthält jetzt über `cloud/b-messfehler-verfahren` den Messfehlerwert für die Reichhöhe (`reach_chiwaridzo_2021`), dessen Freigabe durch den Betreiber fehlt. Beide Sitzungen sind informiert.
 
 MF-3 ist auf diesem Stand behoben: «Er gilt hier noch nicht, weil diese Angaben fehlen: Gerät.» In 8 Sprachen bei 320 px, und nicht, wenn das Verfahren ohnehin abweicht oder der Wert schon gilt. MF-1, MF-2, MF-4, MF-5 sowie EN-1 bis EN-3 bestehen weiter. Fälle: `cloud/s-abnahme-entwicklung` `23d60adc`.
+
+### Nachtrag 08:17 UTC: `cloud/b-entwicklung` `9f9d0898`
+
+**EN-1, EN-2 und EN-3 behoben**, in Chromium nachgeprüft: 24 von 24 eigenen Fällen ohne Mangelmarke. Fälle: `cloud/s-abnahme-entwicklung` `3db2f603`.
+
+| Punkt | Beleg |
+|---|---|
+| EN-1 | Fehlendes Verfahren, Vermerk und Abbruch sperren «erreicht» nicht mehr; darunter steht in 8 Sprachen, wie viele anders erfasste Messungen nicht zählen. Gegenseite geprüft: andere Last, Strecke, anderes Verfahren und geschätztes statt gehobenes 1RM sperren weiter |
+| EN-2, EN-3 | Jedes Ziel mit bis zu zwei Nachkommastellen steht im ganzen Katalog genau da; ein Rest unter 0,005 heisst «knapp nicht erreicht» |
+
+Vier Gegenproben rot (Verfahren, Last, Abbruch, Genauigkeit); den Fall zum Abbruch musste ich dafür schärfen.
+
+**Bekannte Grenze, kein Mangel:** Eine einzige Messung mit anderer Last sperrt «erreicht» weiter, weil nicht gespeichert ist, für welche Ausführung das Ziel gilt. Das braucht ein neues Feld und damit eine Entscheidung zur Schemaänderung.
+
+**A19 ist trotzdem noch nicht abnahmefähig:** Der Zweig enthält weiter den nicht freigegebenen Messfehlerwert für die Reichhöhe. Firefox und WebKit laufen, der Abgleich der Ziele (D10) ist nicht geprüft.
