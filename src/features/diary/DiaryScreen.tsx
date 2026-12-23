@@ -30,6 +30,7 @@ import {
   dayLoad,
   entryOn,
   loadSum,
+  documentedDays,
   localDay,
   rollingMean,
   sessionLoad,
@@ -144,6 +145,7 @@ export function DiaryScreen() {
   const gaps = loadGaps(diary, today, busy)
   const restedDays = restDays(diary, today, busy)
   const rest = restedDays.length
+  const knownDays = documentedDays(diary, today, 7, busy)
   const full = completeness(diary, today, 14)
 
   return (
@@ -494,12 +496,14 @@ export function DiaryScreen() {
           />
           <StatTile
             label={t('diary.stats.load7')}
-            value={formatNumber(load7, locale, 0)}
+            // Ohne einen belegten Tag unbekannt, nicht 0; unter sieben Tagen ausdrücklich eine Teilsumme.
+            value={knownDays === 0 && load7 === 0 ? '—' : formatNumber(load7, locale, 0)}
             unit="AU"
             meta={
-              ratio == null
+              (knownDays < 7 ? `${t('load.daysKnown', { known: knownDays })} · ` : '') +
+              (ratio == null
                 ? gaps.days > 0 ? t('load.gapsShort', gaps) : t('diary.stats.ratioNeeds')
-                : `${t('diary.stats.ratio', { ratio: formatNumber(ratio, locale, 2) })}${rest > 0 ? ` · ${t('load.restCount', { n: rest })}` : ''}`
+                : `${t('diary.stats.ratio', { ratio: formatNumber(ratio, locale, 2) })}${rest > 0 ? ` · ${t('load.restCount', { n: rest })}` : ''}`)
             }
           />
         </div>

@@ -1978,6 +1978,7 @@
     "gapsShort": "Data missing in {{weeks}} of 4 weeks",
     "spikeUnchecked": "So a high week cannot be ruled out.",
     "restDays": "Counted as rest days (last {{weeks}} weeks): {{list}}",
+    "daysKnown": "{{known}} of 7 days documented",
     "restCount": "Rest days included: {{n}}",
     "limits": "Limitations",
     "evenLoad": "The days vary by less than 5 % of their mean or carry no load; then there is no monotony (KYDON rule).",
@@ -1990,7 +1991,7 @@
     "noAdvice": "Descriptive. No traffic light, no injury risk, no training recommendation — an RPE of 7 does not mean the same for two people, so only the comparison with yourself counts.",
     "sums": {
       "title": "Sums",
-      "why": "Session load after Foster in AU. Days without an entry count as not recorded, not as rest days.",
+      "why": "Session load after Foster in AU. Days without a session or rest day count as not recorded, not as rest days.",
       "days": "{{days}} days"
     },
     "weeks": {
@@ -1999,7 +2000,7 @@
       "noTypical": "A usual week needs at least two of the four preceding weeks, fully recorded.",
       "aria": "Weekly load of the last twelve weeks as bars",
       "thisWeek": "this week",
-      "legend": "Faded: week with fewer than three entries. Dash: week without an entry."
+      "legend": "Faded: week with fewer than three documented days (session or rest day). Line: week without a documented day."
     },
     "detail": {
       "title": "This week",
@@ -3270,6 +3271,8 @@
     "load": {
       "title": "Load",
       "compare": "This week {{week}} AU, on average {{mean}} AU in the four weeks before.",
+      "partial": "Partial total: {{days}} of 7 days documented.",
+      "unknown": "This week’s load is unknown: no day with a session or rest day.",
       "noBaseline": "This week {{week}} AU. Diary data is missing for a comparison.",
       "note": "Session load after Foster, a description without a corridor."
     },

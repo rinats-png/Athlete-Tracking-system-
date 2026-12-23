@@ -41,10 +41,12 @@ export function mondayBrief(input: BriefInput, asOf: Date = new Date()): MondayB
     facts.push(fact('noFinding', { results: review.results }))
   }
 
+  // Belegte Tage werden nur genannt, wenn die Woche nicht vollständig ist.
+  const partial: Record<string, number> = review.loadDays < 7 ? { days: review.loadDays } : {}
   facts.push(
     review.load.previousWeeklyMean != null
-      ? fact('load', { week: Math.round(review.load.week), mean: review.load.previousWeeklyMean })
-      : fact('loadNoBaseline', { week: Math.round(review.load.week) }),
+      ? fact('load', { week: Math.round(review.load.week), mean: review.load.previousWeeklyMean, ...partial })
+      : fact('loadNoBaseline', { week: Math.round(review.load.week), ...partial }),
   )
   facts.push(fact('checkins', { days: review.checkinDays }))
 

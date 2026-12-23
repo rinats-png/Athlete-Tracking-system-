@@ -2,7 +2,7 @@ import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { checkinsOf } from '@/domain/checkin'
 import { type ChangeReport } from '@/domain/change'
-import { busyDays, fullLoadMean, knownDayLoad, loadDiary, loadSum, localDay, window as diaryWindow, resultDay } from '@/domain/diary'
+import { busyDays, documentedDays, fullLoadMean, knownDayLoad, loadDiary, loadSum, localDay, window as diaryWindow, resultDay } from '@/domain/diary'
 import { overdueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
 import type { StoredDiaryEntry, StoredResult } from '@/lib/store/localStore'
 
@@ -18,6 +18,8 @@ export interface WeekReview {
   from: string
   to: string
   load: { week: number; previousWeeklyMean: number | null }
+  /** Vollständig belegte Tage der sieben; unter sieben ist `load.week` eine Teilsumme. */
+  loadDays: number
   checkinDays: number
   results: number
   /** Die größte belegte Verbesserung einer Messung in diesem Fenster (über der Messschwankung). */
@@ -62,6 +64,7 @@ export function weekReview(
     from,
     to,
     load: { week, previousWeeklyMean },
+    loadDays: documentedDays(input.diary, to, 7, busyDays(input.activities, input.workouts)),
     checkinDays: new Set(checkinsOf(input.diary).filter((c) => c.day >= from && c.day <= to).map((c) => c.day)).size,
     results: inWindow.length,
     win: wins[0] ?? null,

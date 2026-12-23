@@ -77,9 +77,10 @@ export function CockpitScreen() {
               [t('cockpit.overview.weight'), formatNumber(overview.weight.recent.mean, locale, 1), 'kg', pair(overview.weight, 1)],
               [
                 t('cockpit.overview.load'),
-                formatNumber(overview.load.recent, locale, 0),
+                // Ohne einen belegten Tag ist die Last unbekannt, nicht 0; unter sieben Tagen eine Teilsumme.
+                overview.load.recentDays === 0 && overview.load.recent === 0 ? '—' : formatNumber(overview.load.recent, locale, 0),
                 'AU',
-                overview.load.baseWeekly != null && overview.load.baseWeekly > 0 ? t('cockpit.overview.vs28', { value: formatNumber(overview.load.baseWeekly, locale, 0) }) : t('cockpit.overview.noBase'),
+                `${overview.load.recentDays < 7 ? `${t('load.daysKnown', { known: overview.load.recentDays })} · ` : ''}${overview.load.baseWeekly != null && overview.load.baseWeekly > 0 ? t('cockpit.overview.vs28', { value: formatNumber(overview.load.baseWeekly, locale, 0) }) : t('cockpit.overview.noBase')}`,
               ],
             ] as const
           ).map(([label, value, unit, meta]) => (
@@ -175,7 +176,7 @@ export function CockpitScreen() {
         ) : (
           <ul className="divide-y divide-line">
             {sorted.map((d) => {
-              const effect = decisionEffect(d, diary, workouts, data.results, today)
+              const effect = decisionEffect(d, diary, workouts, data.results, today, activities)
               const name = metricName(d)
               return (
                 <li key={d.id} className="px-4 py-3" data-testid="decision">

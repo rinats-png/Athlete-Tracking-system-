@@ -1978,6 +1978,7 @@
     "gapsShort": "Uppgifter saknas i {{weeks}} av 4 veckor",
     "spikeUnchecked": "En hög vecka kan därför inte uteslutas.",
     "restDays": "Räknade som vilodagar (senaste {{weeks}} veckorna): {{list}}",
+    "daysKnown": "{{known}} av 7 dagar dokumenterade",
     "restCount": "Medräknade vilodagar: {{n}}",
     "limits": "Begränsningar",
     "evenLoad": "Dagarna varierar mindre än 5 % av medelvärdet eller har ingen belastning; då finns ingen monotoni (KYDON-regel).",
@@ -1990,7 +1991,7 @@
     "noAdvice": "Beskrivande. Inget trafikljus, ingen skaderisk, ingen träningsrekommendation — en RPE på 7 betyder inte samma sak för två människor, därför räknas bara jämförelsen med dig själv.",
     "sums": {
       "title": "Summor",
-      "why": "Passbelastning enligt Foster i AU. Dagar utan anteckning räknas som ej registrerade, inte som vilodagar.",
+      "why": "Passbelastning enligt Foster i AU. Dagar utan pass och utan vilodag räknas som inte registrerade, inte som vilodag.",
       "days": "{{days}} dagar"
     },
     "weeks": {
@@ -1999,7 +2000,7 @@
       "noTypical": "En vanlig vecka kräver minst två av de fyra föregående veckorna, fullständigt registrerade.",
       "aria": "Veckobelastning de senaste tolv veckorna som staplar",
       "thisWeek": "den här veckan",
-      "legend": "Blek: vecka med färre än tre anteckningar. Streck: vecka utan anteckning."
+      "legend": "Blek: vecka med färre än tre dokumenterade dagar (pass eller vilodag). Streck: vecka utan dokumenterad dag."
     },
     "detail": {
       "title": "Den här veckan",
@@ -3270,6 +3271,8 @@
     "load": {
       "title": "Belastning",
       "compare": "Den här veckan {{week}} AU, i snitt {{mean}} AU de fyra veckorna före.",
+      "partial": "Delsumma: {{days}} av 7 dagar dokumenterade.",
+      "unknown": "Veckans belastning är okänd: ingen dag med pass eller vilodag.",
       "noBaseline": "Den här veckan {{week}} AU. Det saknas uppgifter i dagboken för en jämförelse.",
       "note": "Passbelastning enligt Foster, en beskrivning utan korridor."
     },

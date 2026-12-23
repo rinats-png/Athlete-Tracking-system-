@@ -1978,6 +1978,7 @@
     "gapsShort": "Faltan datos en {{weeks}} de 4 semanas",
     "spikeUnchecked": "Por eso no se puede descartar una semana alta.",
     "restDays": "Contados como descanso (últimas {{weeks}} semanas): {{list}}",
+    "daysKnown": "{{known}} de 7 días documentados",
     "restCount": "Días de descanso incluidos: {{n}}",
     "limits": "Limitaciones",
     "evenLoad": "Los días varían menos del 5 % de su media o no tienen carga; entonces no hay monotonía (regla de KYDON).",
@@ -1990,7 +1991,7 @@
     "noAdvice": "Descriptivo. Sin semáforo, sin riesgo de lesión, sin recomendación de entrenamiento — un RPE de 7 no significa lo mismo para dos personas; por eso solo cuenta la comparación contigo mismo.",
     "sums": {
       "title": "Sumas",
-      "why": "Carga de sesión según Foster en AU. Los días sin entrada cuentan como no registrados, no como día de descanso.",
+      "why": "Carga por sesión según Foster en AU. Los días sin sesión ni día de descanso cuentan como no registrados, no como descanso.",
       "days": "{{days}} días"
     },
     "weeks": {
@@ -1999,7 +2000,7 @@
       "noTypical": "Una semana habitual necesita al menos dos de las cuatro semanas anteriores, registradas por completo.",
       "aria": "Carga semanal de las últimas doce semanas en barras",
       "thisWeek": "esta semana",
-      "legend": "Pálida: semana con menos de tres entradas. Raya: semana sin entrada."
+      "legend": "Tenue: semana con menos de tres días documentados (sesión o descanso). Raya: semana sin ningún día documentado."
     },
     "detail": {
       "title": "Esta semana",
@@ -3270,6 +3271,8 @@
     "load": {
       "title": "Carga",
       "compare": "Esta semana {{week}} UA, de media {{mean}} UA en las cuatro semanas anteriores.",
+      "partial": "Suma parcial: {{days}} de 7 días documentados.",
+      "unknown": "La carga de esta semana es desconocida: ningún día con sesión o descanso.",
       "noBaseline": "Esta semana {{week}} UA. Faltan datos en el diario para comparar.",
       "note": "Carga de sesión según Foster, una descripción sin corredor."
     },

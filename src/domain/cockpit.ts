@@ -1,5 +1,5 @@
 import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
-import { acuteChronic, completeness, dayLoad, loadGaps, restDays, localDay, rollingMean, toDay, fullLoadMean, loadDiary, weightTrend, window as diaryWindow, resultDay } from '@/domain/diary'
+import { acuteChronic, completeness, dayLoad, loadGaps, restDays, localDay, rollingMean, toDay, fullLoadMean, loadDiary, weightTrend, window as diaryWindow, resultDay, documentedDays, knownDayLoad, busyDays } from '@/domain/diary'
 import { bestE1rmInWorkout } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 
@@ -164,7 +164,7 @@ export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay(), b
     sleep: pair('sleepHours'),
     energy: pair('energy'),
     weight: pair('weightKg'),
-    load: { recent: load7, baseWeekly: mean == null ? null : mean * 7 },
+    load: { recent: load7, recentDays: documentedDays(diary, today, RECENT_DAYS, busy), baseWeekly: mean == null ? null : mean * 7 },
     ratio: acuteChronic(diary, today, busy),
     loadGaps: loadGaps(diary, today, busy),
     restDays: restDays(diary, today, busy).length,
@@ -227,14 +227,16 @@ export function metricSeries(
   diary: StoredDiaryEntry[],
   workouts: StoredWorkout[],
   results: StoredResult[],
+  activities: readonly { day: string }[] = [],
 ): { day: string; value: number }[] {
   if (!metric) return []
   if (metric.kind === 'diary') {
     const key = metric.key as 'weightKg' | 'sleepHours' | 'energy' | 'stress' | 'soreness' | 'adherence' | 'load'
-    return [...(key === 'load' ? loadDiary(diary) : diary)]
+    // Last: belegte Tage, ein Ruhetag als 0; ohne RPE oder mit Training ohne Einheit unbekannt.
+    return [...(key === 'load' ? loadDiary(diary, busyDays(activities, workouts)) : diary)]
       .sort((a, b) => a.day.localeCompare(b.day))
-      .map((e) => ({ day: e.day, value: key === 'load' ? dayLoad(e) : (e[key] ?? null) }))
-      .filter((p): p is { day: string; value: number } => p.value != null && (key !== 'load' || p.value > 0))
+      .map((e) => ({ day: e.day, value: key === 'load' ? knownDayLoad(e) : (e[key] ?? null) }))
+      .filter((p): p is { day: string; value: number } => p.value != null)
   }
   if (metric.kind === 'exercise') {
     return [...workouts]
@@ -253,9 +255,10 @@ export function decisionEffect(
   workouts: StoredWorkout[],
   results: StoredResult[],
   today = localDay(),
+  activities: readonly { day: string }[] = [],
 ): EffectReport | null {
   if (!decision.metric) return null
-  const series = metricSeries(decision.metric, diary, workouts, results)
+  const series = metricSeries(decision.metric, diary, workouts, results, activities)
   const start = shiftDay(decision.decidedOn, -EFFECT_WINDOW_DAYS)
   const end = decision.reviewOn && decision.reviewOn < today ? decision.reviewOn : today
   const before = series.filter((p) => p.day >= start && p.day < decision.decidedOn).map((p) => p.value)
