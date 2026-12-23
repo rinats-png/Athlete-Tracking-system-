@@ -4679,7 +4679,10 @@
       "referenceReps": "Egna referensrepetitioner"
     },
     "trimmed_one": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}.",
-    "trimmed_other": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}."
+    "trimmed_other": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}.",
+    "repairedDay": "Testdag «{{name}}»: Temperaturen {{value}} °C var inte rimlig och har tagits bort. Ange den igen; allt annat finns kvar.",
+    "repairedResults_one": "{{count}} mätning från testdagen: Temperaturen {{value}} °C var inte rimlig och har tagits bort. Mätningen finns kvar.",
+    "repairedResults_other": "{{count}} mätningar från testdagen: Temperaturen {{value}} °C var inte rimlig och har tagits bort. Mätningarna finns kvar."
   },
   "sync": {
     "title": "Synkning med kontot",

@@ -1,15 +1,17 @@
+import { QUARANTINE_KEY, QUARANTINE_MAX_CHARS } from './reviveQuarantine'
 import { CURRENT_SCHEMA_VERSION, type QuarantineEntry } from './schema'
-
-/** Abgewiesene Rohdaten (siehe `keepInQuarantine`). */
-const QUARANTINE_KEY = 'kydon.quarantine.v1'
-/** Mehr als das hält die Quarantäne nicht — sie darf den Bestand nicht verdrängen. */
-const QUARANTINE_MAX_CHARS = 1_500_000
 
 export interface StoredQuarantineEntry extends QuarantineEntry {
   /** Wann der Eintrag abgewiesen wurde. */
   savedAt: string
   /** Die Schemafassung, an der er gescheitert ist. */
   schemaVersion: number
+  /** Geprüft und erledigt: ausgebessert, zurückgeholt oder schon wieder da (`reviveQuarantine.ts`). */
+  settledAt?: string
+  /** Steht ohne die unmögliche Angabe im Bestand; die Meldung bleibt, bis sie bestätigt ist. */
+  repaired?: boolean
+  /** Meldung bestätigt. */
+  seenAt?: string
 }
 
 /**
@@ -53,6 +55,16 @@ export function readQuarantine(): StoredQuarantineEntry[] {
     return Array.isArray(parsed) ? (parsed as StoredQuarantineEntry[]) : []
   } catch {
     return []
+  }
+}
+
+/** Die Meldung über ausgebesserte Einträge ist gelesen. Die Rohwerte bleiben liegen. */
+export function confirmRepaired(now = new Date()): void {
+  try {
+    const at = now.toISOString()
+    localStorage.setItem(QUARANTINE_KEY, JSON.stringify(readQuarantine().map((e) => (e.repaired && !e.seenAt ? { ...e, seenAt: at } : e))))
+  } catch {
+    /* Dann steht die Meldung beim nächsten Start noch einmal da. */
   }
 }
 

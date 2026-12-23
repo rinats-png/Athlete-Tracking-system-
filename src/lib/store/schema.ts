@@ -33,6 +33,8 @@ const unitSystemSchema = z.enum(['metric', 'imperial'])
 
 /** Endliche Zahl. Verhindert NaN und Infinity aus manipulierten Dateien. */
 const finite = z.number().finite()
+/** Temperatur am Testort in °C. */
+const temperatureSchema = finite.min(-30).max(55)
 
 const isoDate = z
   .string()
@@ -267,7 +269,7 @@ const contextSchema = z.object({
   /** Untergrund, Halle/Bahn/Rasen — freier Text, weil die Vielfalt gross ist. */
   surface: z.string().max(60).default(''),
   /** Temperatur in Grad Celsius. */
-  temperatureC: finite.min(-30).max(55).nullable().default(null),
+  temperatureC: temperatureSchema.nullable().default(null),
   /** Tageszeit als HH:MM. */
   timeOfDay: z
     .string()
@@ -546,7 +548,7 @@ const testDaySchema = z.object({
   conditions: z
     .object({
       surface: z.string().max(60).default(''),
-      temperatureC: finite.min(-30).max(55).nullable().default(null),
+      temperatureC: temperatureSchema.nullable().default(null),
       equipment: z.string().max(80).default(''),
     })
     .default(() => ({ surface: '', temperatureC: null, equipment: '' })),
@@ -2724,7 +2726,16 @@ export interface LoadReport {
    * kostet: nach einer Korrektur lassen sie sich wieder einlesen.
    */
   quarantine: QuarantineEntry[]
+  /**
+   * Übernommen, aber ohne einen unmöglichen Nebenwert (`repairTemperatures`),
+   * mit dem ursprünglichen Rohwert. Der Eintrag selbst ist vollständig lesbar
+   * und zählt deshalb nicht als abgewiesen.
+   */
+  repaired: QuarantineEntry[]
 }
+
+/** Begründung ausgebesserter Einträge. */
+export const REPAIRED_TEMPERATURE = 'temperature_removed'
 
 export interface QuarantineEntry {
   kind: string
@@ -2738,7 +2749,7 @@ export interface ParseOutcome {
   report: LoadReport
 }
 
-const emptyReport = (): LoadReport => ({ migratedFrom: null, fromNewerVersion: false, rejected: [], quarantine: [] })
+const emptyReport = (): LoadReport => ({ migratedFrom: null, fromNewerVersion: false, rejected: [], quarantine: [], repaired: [] })
 
 /**
  * Einen einzelnen Athleten aus fremder Quelle pruefen — etwa ein Dokument vom
@@ -2840,6 +2851,7 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // allein weg, statt das ganze Training mitzunehmen.
   working = quarantineSetMotion(working, report)
   quarantineOverfullDays(working, report)
+  working = repairTemperatures(working, report)
 
   // Erst das Ganze versuchen; scheitert es, Datensatz für Datensatz retten.
   const whole = storedDataSchema.safeParse(working)
@@ -2925,6 +2937,45 @@ function quarantineOverfullDays(working: any, report: LoadReport): void {
       reject(report, 'testDays', entryId(day, index), 'participants_trimmed', day)
     }
   }
+}
+
+/**
+ * Eine unmögliche Temperatur kostet nicht mehr den ganzen Eintrag.
+ *
+ * Das frühere Zahlenfeld las «21.5» je nach Browser als 215. Damit fielen beim
+ * nächsten Laden der Testtag weg und mit ihm jedes Ergebnis, das seine
+ * Bedingungen übernommen hatte, samt Messwert. Die Angabe wird hier leer; der
+ * Rohwert steht im Bericht. Nur, wenn der Eintrag sonst gültig ist.
+ */
+function repairTemperatures(working: any, report: LoadReport): any {
+  if (!isPlainObject(working)) return working
+  const repair = (list: unknown, schema: z.ZodTypeAny, part: 'conditions' | 'context', kind: string, owner: string): unknown => {
+    if (!Array.isArray(list)) return list
+    let hit = false
+    const next = list.map((entry: unknown, index) => {
+      const holder = isPlainObject(entry) ? entry[part] : undefined
+      if (!isPlainObject(entry) || !isPlainObject(holder) || holder.temperatureC == null || temperatureSchema.safeParse(holder.temperatureC).success) return entry
+      const fixed = { ...entry, [part]: { ...holder, temperatureC: null } }
+      if (!schema.safeParse(fixed).success) return entry
+      hit = true
+      report.repaired.push({ kind, id: `${owner}/${entryId(entry, index)}`, reason: REPAIRED_TEMPERATURE, raw: entry })
+      return fixed
+    })
+    return hit ? next : list
+  }
+  const testDays = repair(working.testDays, testDaySchema, 'conditions', 'testDays', '-')
+  let touched = testDays !== working.testDays
+  const athletes = !Array.isArray(working.athletes)
+    ? working.athletes
+    : working.athletes.map((athlete: unknown, index) => {
+        if (!isPlainObject(athlete)) return athlete
+        const owner = typeof athlete.id === 'string' && athlete.id ? athlete.id : `athlete-${index + 1}`
+        const results = repair(athlete.results, resultSchema, 'context', 'results', owner)
+        if (results === athlete.results) return athlete
+        touched = true
+        return { ...athlete, results }
+      })
+  return touched ? { ...working, testDays, athletes } : working
 }
 
 /**

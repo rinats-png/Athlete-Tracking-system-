@@ -4679,7 +4679,10 @@
       "referenceReps": "Egne referanserepetisjoner"
     },
     "trimmed_one": "Testdager med mer enn 250 deltakere er kortet ned til 250: {{count}}.",
-    "trimmed_other": "Testdager med mer enn 250 deltakere er kortet ned til 250: {{count}}."
+    "trimmed_other": "Testdager med mer enn 250 deltakere er kortet ned til 250: {{count}}.",
+    "repairedDay": "Testdag «{{name}}»: Temperaturen {{value}} °C var ikke plausibel og er fjernet. Legg den inn på nytt; alt annet er beholdt.",
+    "repairedResults_one": "{{count}} måling fra testdagen: Temperaturen {{value}} °C var ikke plausibel og er fjernet. Målingen er beholdt.",
+    "repairedResults_other": "{{count}} målinger fra testdagen: Temperaturen {{value}} °C var ikke plausibel og er fjernet. Målingene er beholdt."
   },
   "sync": {
     "title": "Synkronisering med kontoen",
