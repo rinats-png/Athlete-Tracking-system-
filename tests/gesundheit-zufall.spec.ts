@@ -178,3 +178,8 @@ for (const lage of ['alle', 'eines', 'widerruf'] as const) {
     expect(found).toEqual([])
   })
 }
+
+/** Einmal rot, dann behoben: nach einem abgebrochenen Lauf wusste das Gerät nicht mehr, was es geschickt oder geholt hatte (H1, H1b). */
+for (const seed of [700016, 700019]) test(`Gesundheit, Startwert ${seed}`, async () => {
+  expect(await lauf(seed, 'alle')).toEqual([])
+})

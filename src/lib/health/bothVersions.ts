@@ -18,21 +18,34 @@ import { categoryOf, healthRecords, mergeHealth, sameContent, type HealthRecord 
  */
 
 /**
- * Dazu, was dieses Gerät zuletzt abschickte. Kommt die Antwort nicht an, steht dort
- * vielleicht schon die eigene Fassung: ohne das hielte es sie für eine fremde.
+ * Dazu, welche Fassungen seit dem gemeinsamen Stand dort gestanden haben können: jede, die dieses Gerät abschickte,
+ * und die fremde, die es dabei ersetzen wollte. Kommt die Antwort nicht an, steht dort vielleicht schon die eigene;
+ * ohne das hielte es sie für eine fremde. Und es weiss, dass die andere Seite von der hiesigen Fassung noch nichts wissen muss.
  */
-export type SentRow = KnownRow & { sent?: string }
+export type SentRow = KnownRow & { sent?: string[] }
 
-/** Ob auf dem Server noch steht, was dieses Gerät kannte oder selbst dorthin schrieb. `version`: `updatedAt` im Eintrag dort. */
-export const knewRow = (last: SentRow, at: string, version: string): boolean => last.at === at || version === last.sent || (last.mine !== '?' && version === last.mine)
+/**
+ * Ob auf dem Server noch steht, was dieses Gerät kannte oder selbst dorthin schrieb. `version`: `updatedAt` im Eintrag
+ * dort. `own`: die Zeile kam von diesem Gerät; sonst kann ein anderes in derselben Millisekunde geschrieben haben.
+ */
+export const knewRow = (last: SentRow, at: string, version: string, own: boolean): boolean => last.at === at || (own && (last.sent?.includes(version) ?? false)) || (last.mine !== '?' && version === last.mine)
 
 /**
  * Wer seit dem gemeinsamen Stand geändert hat. Ohne gemeinsamen Stand weiss es niemand: dann zählen beide. Auch wenn
  * beide dieselbe Zeit tragen: zwei Geräte können im selben Augenblick schreiben, ob es dasselbe ist, sagt der Inhalt.
  */
-export function changedBy(last: SentRow | undefined, here: string | null, at: string, there: string): 'here' | 'there' | 'both' {
+export function changedBy(last: SentRow | undefined, here: string | null, at: string, there: string, own: boolean): 'here' | 'there' | 'both' {
   if (last && last.mine === here) return 'there'
-  return last && knewRow(last, at, there) ? 'here' : 'both'
+  return last && knewRow(last, at, there, own) ? 'here' : 'both'
+}
+
+/**
+ * Dort gelöscht: ob hier eine Fassung steht, die der Löschende nicht kennen musste. Dann bleibt sie.
+ * Ohne gemeinsamen Stand gilt die Löschung nur, wenn dort nie etwas anderes gestanden haben kann als das Hiesige.
+ */
+export function unknownToDeleter(last: SentRow | undefined, here: string | null | undefined): boolean {
+  if (!last || last.held || last.mine === '?') return false
+  return last.mine !== '' ? last.mine !== here : (last.sent ?? []).some((version) => version !== here)
 }
 
 /** Eine Sicherung aus diesem Abgleich. Den Tag nennt nur ihr Inhalt: der geht mit einem Widerruf, diese Zeile nicht. */

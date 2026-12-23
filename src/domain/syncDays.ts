@@ -378,6 +378,19 @@ function keepApart(athleteId: string, lists: DayLists, was: DayLists | undefined
   return { lists: mineAll, mine: there, shown, question }
 }
 
+/**
+ * Eine liegengebliebene Frage, seit dieses Gerät weniger vergleichen darf (Widerruf). Nach dem Zurückgehaltenen fragt sie
+ * nicht mehr, und die Antwort «dort» leert es hier nicht: An seiner Stelle steht auf beiden Seiten das Hiesige.
+ * `null`: Es bleibt nichts zu fragen.
+ */
+export function visibleQuestion(c: Conflict, mine: Diary | undefined, visible: (key: string) => boolean): Conflict | null {
+  const fields = c.fields.filter(visible)
+  if (fields.length === 0) return null
+  const own = [...dayFields(asEntry(mine) ?? {})].filter(([key]) => !visible(key))
+  const theirs = c.theirs && dayEntry(new Map([...[...dayFields(c.theirs)].filter(([key]) => visible(key)), ...own]), c.theirs)
+  return { ...c, fields, theirs, ...(c.seen ? { seen: Object.fromEntries(Object.entries(c.seen).filter(([key]) => visible(key))) } : {}) }
+}
+
 /** Die Antwort auf eine Frage zum Tagebuch: Sie löst ab, was der Mensch dabei vor sich hatte, und sonst nichts. */
 export function answerDay(athlete: StoredAthlete, c: Conflict, choice: Choice, id: string, at: string): StoredAthlete | null {
   const day = c.day

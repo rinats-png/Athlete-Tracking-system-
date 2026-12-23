@@ -51,7 +51,8 @@ test('der Vermerk kostet nie einen Abgleich: was ohne ihn in den Speicher passt,
   }
   const tag = (i: number) => ({ day: `2026-11-${String(i + 1).padStart(2, '0')}`, weightKg: 70 + i, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: 1000 + i, adherence: null, sessions: [], note: '', createdAt: '2026-11-30T08:00:00.000Z', updatedAt: '2026-11-30T08:00:00.000Z' })
   let ende = Infinity
-  ende = (await mit(Infinity)).belegt
+  // Fingerabdrücke sind verschieden lang: dieselbe Lage belegt mal ein paar Zeichen mehr oder weniger.
+  ende = (await mit(Infinity)).belegt + 20
   const passt: number[] = []
   for (const frei of [0, 100, 400, 1000, 2000, 4000, 8000]) if ((await mit(frei)).ok) passt.push(frei)
   expect(passt).toEqual([0, 100, 400, 1000, 2000, 4000, 8000])

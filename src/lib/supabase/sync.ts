@@ -22,7 +22,7 @@ import {
 } from '@/domain/syncRecords'
 import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, holdsDisputed, isOpen, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
-import { answerDay, dayStamp, hiddenLists, reconcileDays, unsentDays, withHiddenLists } from '@/domain/syncDays'
+import { answerDay, dayStamp, hiddenLists, reconcileDays, unsentDays, visibleQuestion, withHiddenLists } from '@/domain/syncDays'
 import { LISTS, disputed, isSensitiveKey, listsHash, listsOfRow, only, union, type DayLists } from '@/domain/syncDay'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
 import { nextActive, withIds } from '@/domain/goneAthletes'
@@ -776,7 +776,10 @@ class Run {
     const conflicts: Conflict[] = []
     // Eine offene Frage hält die dortige Fassung fest, wie sie beim Fragen war. Gilt die Einwilligung inzwischen
     // nicht mehr, darf dieses Gerät ihre gesundheitsnahen Angaben nicht noch einmal ins Konto schreiben.
-    const previous = base.conflicts.map((c) => (c.theirs && hides(c.area) ? { ...c, theirs: this.shapeEntry(c.area, c.theirs) } : c))
+    const previous = base.conflicts.flatMap((c) => {
+      if (c.area === 'diary' && c.day) return visibleQuestion(c, store.athletes.find((x) => x.id === c.athleteId)?.diary.find((e) => e.day === c.day), this.visible) ?? []
+      return [c.theirs && hides(c.area) ? { ...c, theirs: this.shapeEntry(c.area, c.theirs) } : c]
+    })
     let repeat = false
     /** Nicht alles Gelesene ist eingearbeitet: das nächste Mal wieder von Anfang an lesen. */
     let partial = false

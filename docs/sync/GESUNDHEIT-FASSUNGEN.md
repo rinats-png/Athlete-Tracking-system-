@@ -15,7 +15,7 @@ Umsetzung von [UEBERGABE-STUFE2.md](UEBERGABE-STUFE2.md), Punkt 1, und feste Fä
 | Widerruf | Räumt auch die Sicherung. Kommt er, während sie entsteht, bleibt sie nicht liegen. |
 | Anderes Konto auf demselben Gerät | Sieht die Sicherung nicht. |
 
-- **Wer was kannte** entscheidet `changedBy` in `src/lib/health/bothVersions.ts`, keine Uhr. Gemerkt wird je Zeile zusätzlich `sent`, die zuletzt abgeschickte Fassung: Geht die Antwort verloren, hält das Gerät die eigene nicht für eine fremde.
+- **Wer was kannte** entscheidet `changedBy` in `src/lib/health/bothVersions.ts`, keine Uhr. Gemerkt wird je Zeile zusätzlich `sent`: jede Fassung, die seit dem gemeinsamen Stand dort gestanden haben kann. Geht die Antwort verloren, hält das Gerät die eigene nicht für eine fremde, und eine Löschung dort trifft hier nichts, was der Löschende nicht kennen musste (H1). Geholtes wird sofort gemerkt, nicht erst am Ende des Laufs (H1b).
 - **Die Sicherung** ist eine gewöhnliche aus `lib/store/unsent.ts` mit dem Merkmal `health: true`. Den Tag nennt nur ihr Inhalt, damit er mit einem Widerruf verschwindet.
 - `HealthSyncReport.kept` zählt die ungeklärten Sicherungen. `ok` bleibt `true`; «alles abgeglichen» darf die Oberfläche nur bei `kept === 0` sagen.
 
@@ -50,6 +50,8 @@ Gemessen in einem eigenen Arbeitsordner, je ein eingebauter Fehler. A, D, I, J, 
 
 - **Der allgemeine Zufallslauf** (`sync-zufall.spec.ts`, `getippt.ts`) ist unverändert: Er findet A, D, I, J und K weiterhin nicht selbst. Kontowechsel, Personenlöschung und Wiederherstellung fehlen auch im neuen Zufallslauf. Die 2000 neuen Startwerte stehen aus.
 - **Ohne gemeinsamen Stand** (neue Phrase, geräumter Merkstand) weiss das Gerät nicht, wer geändert hat. Es sichert dann auch, wenn nur eine Seite geändert hat.
+- **Gleiche Millisekunde (H2):** Schreibt ein anderes Gerät im selben Augenblick, unterscheidet sie der Schreiber der Zeile. Offen bleibt nur, dass EIN Gerät denselben Eintrag vor und nach einem Abgleich mit derselben Millisekunde ändert (stehende Uhr, `KYDON_GLEICH=1`).
+- **Die Sicherung nennt nur den Tag, nicht den Wert (H3).**
 - **Ohne gemeinsamen Stand und hier oder dort gelöscht** gilt weiter die bisherige Regel: Hier Gelöschtes entscheidet die Uhr, dort Gelöschtes geht auch hier. Eine Änderung kann dabei verloren gehen.
 - **Löscht jemand die ganze Person**, bleibt eine schon angelegte Sicherung auf dem Gerät, bis er sie verwirft.
 - Wie eine als Datei gespeicherte Sicherung beim Import neben dem vorhandenen Eintrag behandelt wird, ist nicht geprüft.

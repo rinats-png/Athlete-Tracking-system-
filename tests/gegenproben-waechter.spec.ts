@@ -76,11 +76,13 @@ for (const [was, lage] of [
         for (const g of [b, a]) {
           await g.sync()
           expect(JSON.stringify(server.series), 'im Konto').not.toMatch(/"stress":[1-5]/)
-          expect(JSON.stringify(b.conflicts), 'in der offenen Frage').not.toMatch(/"stress":[1-5]/)
+          // Der eigene Wert (5) steht auf beiden Seiten der Frage, damit sie ihn nicht als Unterschied zeigt; er verlässt das Gerät nicht.
+          expect(JSON.stringify(b.conflicts), 'aus dem Konto, in der offenen Frage').not.toMatch(/"stress":[1-4]/)
+          expect(b.conflicts.flatMap((c) => c.fields), 'gefragt').not.toContain('stress')
         }
         if (i === 0) for (const c of b.conflicts) await b.decide(c, antwort)
       }
-      expect(b.athlete(ID)!.diary[0].stress, 'auf dem eigenen Gerät bleibt sie').not.toBeNull()
+      expect(b.athlete(ID)!.diary[0].stress, 'auf dem eigenen Gerät bleibt der eigene Wert').toBe(5)
     })
   }
 }

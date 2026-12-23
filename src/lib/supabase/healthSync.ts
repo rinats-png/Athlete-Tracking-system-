@@ -14,7 +14,7 @@ import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSa
 import { doubtMissing, doubtUnconfirmed, labelled, mergeConsents, recognised, rewritten, waitsFromFile } from '@/domain/healthConsent'
 import { asStored, categoryOf, dayOf, deletedEntries, forServer, healthRecords, lacksGrant, mergeHealth, metaData, metaOf, planHealthPush, recordStanding, restoredEntries, sameContent, sameMeta, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
 import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
-import { changedBy, holdsVersion, isVersionCopy, knewRow, versionsAside, withoutRevoked, type SentRow, type VersionCopy } from '@/lib/health/bothVersions'
+import { changedBy, holdsVersion, isVersionCopy, knewRow, unknownToDeleter, versionsAside, withoutRevoked, type SentRow, type VersionCopy } from '@/lib/health/bothVersions'
 import { copiesHere, dropUnsent, keepUnsent, readUnsent, unsentData } from '@/lib/store/unsent'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -556,10 +556,13 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     // --- Sichern: was hier UND dort geändert wurde. Vor dem Einarbeiten, denn das darf nicht warten. ---
     const ready = athlete(athleteId)
     if (!ready) return 'ok'
+    // Der Kopf wurde früher gelesen als der Inhalt: hat inzwischen jemand anderes die Zeile geschrieben, ist nicht bekannt, wer.
+    const writer = (id: string, at: string): string => (heads.get(id)!.updated_at === at ? heads.get(id)!.device_id : '')
+    const byUs = (id: string, at: string): boolean => writer(id, at) === device
     /** Ob dieser Eintrag hier und dort verschieden geändert ist. */
     const clash = (owner: StoredAthlete, { id, at, entryId, data }: Opened): boolean => {
       const own = healthRecords(owner).find((record) => record.entryId === entryId)
-      return own != null && changedBy(last[id], own.updatedAt, at, there.get(id)!.mine) === 'both' && !sameContent(own.data, data)
+      return own != null && changedBy(last[id], own.updatedAt, at, there.get(id)!.mine, byUs(id, at)) === 'both' && !sameContent(own.data, data)
     }
     const valid = (owner: StoredAthlete, entryId: string, data: unknown) => recordStanding(owner.health, entryId, data) === 'valid'
     const aside = opened.filter((row) => clash(ready, row) && valid(ready, row.entryId, row.data))
@@ -585,8 +588,6 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     // Eintrag gibt sich als älter aus. Diese Zeit setzt die Uhr jenes Geräts, sie belegt nichts: der Eintrag kann neu
     // sein. Ein Verdacht reicht zum Fragen, nie zum Löschen.
     const since = seenBefore()
-    // Der Kopf wurde früher gelesen als der Inhalt: hat inzwischen jemand anderes die Zeile geschrieben, ist nicht bekannt, wer.
-    const writer = (id: string, at: string): string => (heads.get(id)!.updated_at === at ? heads.get(id)!.device_id : '')
     const repeats = new Set(opened.flatMap(({ id, at, entryId }) => (since != null && at > since && there.get(id)!.mine === local.get(entryId) ? [writer(id, at)] : [])).filter(Boolean))
     const seen = seenHere(athleteId)
     const wasHere = ({ id, at, entryId, data }: Opened): 'proven' | 'repeated' | 'perhaps' | null => {
@@ -602,9 +603,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     // Gelöscht dort, und hier danach ausdrücklich zurückgeholt: dann gilt das.
     // Ebenso, wenn er hier seit dem gemeinsamen Stand geändert wurde: wer dort löschte, kannte diese Fassung nicht.
     for (const { id, entryId, at } of buried) {
-      const was = last[id]
-      const changedHere = was != null && !was.held && was.mine !== '' && was.mine !== '?' && was.mine !== local.get(entryId)
-      if (!changedHere && !((back.get(entryId) ?? '') > at)) incoming.push({ entryId, deleted: true, data: null })
+      if (!unknownToDeleter(last[id], local.get(entryId)) && !((back.get(entryId) ?? '') > at)) incoming.push({ entryId, deleted: true, data: null })
     }
     for (const row of opened) {
       const { id, at, entryId, data } = row
@@ -614,7 +613,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       // Ohne Stand entscheidet der Zeitpunkt der Zeile; im Zweifel bleibt der Eintrag.
       const version = there.get(id)!.mine
       // Dort geändert, seit dieses Gerät die Zeile kannte: gelöscht wurde hier eine andere Fassung.
-      const unseen = last[id] != null && !last[id].held && !knewRow(last[id], at, version)
+      const unseen = last[id] != null && !last[id].held && !knewRow(last[id], at, version, byUs(id, at))
       if (gone && unseen) {
         const standing = recordStanding(now.health, entryId, data)
         // Unter einem Widerruf räumt ihn der Schritt unten; ist die Zusage unklar, bleibt er dort, bis der Mensch antwortet.
@@ -622,7 +621,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
         if (standing === 'valid') incoming.push({ entryId, deleted: false, data })
         continue
       }
-      if (gone && (last[id] ? last[id].mine !== '' || last[id].sent === version : gone > at || was === 'proven' || was === 'repeated')) continue
+      if (gone && (last[id] ? last[id].mine !== '' || last[id].sent?.includes(version) : gone > at || was === 'proven' || was === 'repeated')) continue
       // Hier fehlt es, und niemand weiss, warum. Unter einem Widerruf räumt es der Schritt unten.
       if (!gone && !local.has(entryId) && !wantedAgain.has(id) && (last[id]?.held || (was && !left.has(entryId)))) {
         if (recordStanding(now.health, entryId, data) === 'ended') continue
@@ -650,7 +649,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
         // Die hiesige geht gleich hinaus, auch wenn beide dieselbe Zeit tragen.
         there.set(id, { at, mine: '?' })
       }
-      const by = local.has(entryId) ? changedBy(last[id], local.get(entryId) ?? null, at, version) : 'there'
+      const by = local.has(entryId) ? changedBy(last[id], local.get(entryId) ?? null, at, version, byUs(id, at)) : 'there'
       const same = by === 'both' && !clash(now, row)
       incoming.push({ entryId, deleted: false, data, ...(same ? {} : { wins: by === 'there' }) })
     }
@@ -664,6 +663,19 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       report.pulled += onMerge(athleteId, incoming)
       if (!arrived(athleteId, expected.athlete)) return 'failed'
     }
+    // Sofort gemerkt, nicht erst nach dem Schreiben: reisst der Lauf dabei ab, weiss der nächste sonst nicht, welche
+    // Fassung dieses Gerät vor sich hatte, und eine Löschung träfe auch eine spätere, die hier nie zu sehen war.
+    const taken = new Map(healthRecords(athlete(athleteId) ?? now).map((record) => [record.entryId, record.updatedAt]))
+    const shared = opened.flatMap(({ id, at, entryId }): [string, SentRow][] => {
+      const row = there.get(id)!
+      return !waiting.has(id) && !row.held && row.mine !== '?' && taken.get(entryId) === row.mine ? [[id, { at, mine: row.mine }]] : []
+    })
+    const note = (rows: [string, SentRow][]) => {
+      if (rows.length === 0) return
+      known[athleteId] = { ...known[athleteId], rows: { ...known[athleteId]?.rows, ...Object.fromEntries(rows) } }
+      save()
+    }
+    note(shared)
 
     // --- Schreiben: was der Server nicht so hat wie dieses Gerät. ---
     const own = athlete(athleteId)
@@ -702,12 +714,14 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     // Vor dem Schreiben gemerkt: geht die Antwort verloren, erkennt der nächste Lauf dort die eigene Fassung.
     const sending = plan.flatMap((record): [string, SentRow][] => {
       const id = ids.get(record.entryId)!
-      return record.updatedAt && !lost.has(id) ? [[id, { ...(last[id] ?? { at: '', mine: '' }), sent: record.updatedAt }]] : []
+      if (!record.updatedAt || lost.has(id)) return []
+      const was: SentRow = known[athleteId]?.rows[id] ?? { at: '', mine: '' }
+      const stood = (served.get(record.entryId)?.data as { updatedAt?: unknown } | null | undefined)?.updatedAt
+      return [[id, { ...was, sent: [...new Set([...(was.sent ?? []), ...(typeof stood === 'string' ? [stood] : []), record.updatedAt])] }]]
     })
-    if (sending.length > 0) {
-      known[athleteId] = { ...known[athleteId], rows: { ...known[athleteId]?.rows, ...Object.fromEntries(sending) } }
-      save()
-    }
+    note(sending)
+    /** Abgeschickt, aber nicht angenommen: es gilt weiter der Stand von vorher. */
+    const refused = new Map(sending)
     for (const record of plan) {
       const id = ids.get(record.entryId)!
       const row = there.get(id)
@@ -722,6 +736,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       if (at === null) again = true
       else {
         there.set(id, { at, mine: record.updatedAt ?? '?' })
+        refused.delete(id)
         wrote += 1
       }
     }
@@ -737,7 +752,9 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       if (made.size < rows.length) again = true
       for (const record of fresh.slice(i, i + 100)) {
         const at = made.get(ids.get(record.entryId)!)
-        if (at) there.set(ids.get(record.entryId)!, { at, mine: record.updatedAt ?? '?' })
+        if (!at) continue
+        there.set(ids.get(record.entryId)!, { at, mine: record.updatedAt ?? '?' })
+        refused.delete(ids.get(record.entryId)!)
       }
       wrote += made.size
     }
@@ -788,7 +805,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       if (last[id]) there.set(id, last[id])
       else there.delete(id)
     }
-    known[athleteId] = { ...known[athleteId], rows: Object.fromEntries([...lost, ...[...there].filter(([id, row]) => row.mine === '' || row.held || stored.has(id))]) }
+    known[athleteId] = { ...known[athleteId], rows: Object.fromEntries([...lost, ...[...there].filter(([id, row]) => row.mine === '' || row.held || stored.has(id)), ...refused]) }
     save()
     return again ? 'again' : wrote > 0 ? 'wrote' : 'ok'
   }
