@@ -7268,7 +7268,8 @@
   "entryDraft": {
     "restored": "Deine begonnene Eingabe wurde wiederhergestellt.",
     "discard": "Verwerfen",
-    "discardQuestion": "Die begonnene Eingabe wirklich verwerfen?"
+    "discardQuestion": "Die begonnene Eingabe wirklich verwerfen?",
+    "otherAppointment": "Diese Eingabe wurde für einen anderen Termin begonnen. Zum laufenden Termin zählt sie nur, wenn du den Haken setzt."
   },
   "diag": {
     "areaNotFound": "Diesen Bereich gibt es nicht."

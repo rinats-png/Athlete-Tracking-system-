@@ -7268,7 +7268,8 @@
   "entryDraft": {
     "restored": "Din påbörjade inmatning har återställts.",
     "discard": "Kasta",
-    "discardQuestion": "Vill du kasta den påbörjade inmatningen?"
+    "discardQuestion": "Vill du kasta den påbörjade inmatningen?",
+    "otherAppointment": "Den här inmatningen påbörjades för ett annat tillfälle. Den räknas bara till det pågående om du kryssar i rutan."
   },
   "diag": {
     "areaNotFound": "Det här området finns inte."

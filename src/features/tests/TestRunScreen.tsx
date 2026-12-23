@@ -69,7 +69,7 @@ function TestRun() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { data, recordResult, bodyWeightAt, role, athletes, activeAthleteId, storageBlocked } = useAppData()
+  const { data, recordResult, bodyWeightAt, role, athletes, activeAthleteId, storageBlocked, switchAthlete } = useAppData()
   const [searchParams] = useSearchParams()
 
   // Läuft dieser Test innerhalb einer Diagnostik? Dann gehört das Ergebnis
@@ -96,14 +96,27 @@ function TestRun() {
         ) ?? null)
       : null
   // Der Entwurf hängt am Termin aus der Adresse, nie am vorgeschlagenen (runDraft.ts).
-  const draftKey = runDraftKey(activeAthleteId, slug, namedAssessment?.id ?? null)
-  const [draft] = useState(() => readRunDraft(draftKey))
-  const [useOpen, setUseOpen] = useState(draft?.useOpen ?? true)
+  // Beim Öffnen festgehalten: endet die Sitzung, bleibt es derselbe Entwurf.
+  const [draftKey] = useState(() => runDraftKey(activeAthleteId, slug, namedAssessment?.id ?? null))
+  const [draft] = useState(() => {
+    const stored = readRunDraft(draftKey)
+    if (!stored?.recorded || !data.results.some((r) => r.id === stored.recorded!.resultId)) return stored
+    // Schon im Bestand und gesichert: der Entwurf ist erledigt.
+    if (storageBlocked) return stored
+    writeRunDraft(draftKey, null)
+    return null
+  })
+  // Aufgezeichnet, aber nicht gesichert: gesperrt anzeigen, nur noch sichern.
+  const recorded = draft?.recorded && data.results.some((r) => r.id === draft.recorded!.resultId) ? draft.recorded : null
+  // Für einen anderen Termin begonnen: nicht still dem jetzigen zuschlagen.
+  const otherAppointment =
+    namedAssessment == null && draft?.openId != null && openAssessment != null && draft.openId !== openAssessment.id
+  const [useOpen, setUseOpen] = useState(otherAppointment ? false : (draft?.useOpen ?? true))
   const assessment = namedAssessment ?? (useOpen ? openAssessment : null)
 
   const test = getTest(slug)
   const [restored, setRestored] = useState(draft != null)
-  const [defaultDay] = useState(() => (assessment ? assessment.performedOn : localDay()))
+  const [defaultDay, setDefaultDay] = useState(() => (assessment ? assessment.performedOn : localDay()))
   const [values, setValues] = useState<Record<string, number | null>>(draft?.values ?? {})
   const [performedOn, setPerformedOn] = useState(draft?.performedOn ?? defaultDay)
   const [attempts, setAttempts] = useState<Record<string, number>[]>(draft?.attempts ?? [])
@@ -111,7 +124,9 @@ function TestRun() {
   const [notes, setNotes] = useState(draft?.notes ?? '')
   const [measurementContext, setMeasurementContext] = useState<Partial<ValidatedContext>>(draft?.measurementContext ?? {})
   /** Aufgezeichnet: wohin danach, und zu welchem Termin. */
-  const [saved, setSaved] = useState<{ to: string; assessmentId: string } | null>(null)
+  const [saved, setSaved] = useState<{ resultId: string; to: string; assessmentId: string } | null>(recorded)
+  /** Jemand hat den Hinweis aufs fehlende Gerät angetippt. */
+  const [showDevice, setShowDevice] = useState(0)
   const [askDiscard, setAskDiscard] = useState(false)
   /** Bestätigung vor einem Maximaltest: je Test und Person, nie gespeichert. */
   const [confirmedFor, setConfirmedFor] = useState<string | null>(null)
@@ -132,14 +147,16 @@ function TestRun() {
     performedOn !== defaultDay ||
     Object.values(measurementContext).some(Boolean) ||
     Object.values(protocol).some(Boolean)
+  const openId = useOpen
+    ? (openAssessment?.id ?? draft?.openId ?? null)
+    : (draft?.openId ?? openAssessment?.id ?? null)
+  const entryDraft = { values, attempts, invalid, selection, notes, performedOn, measurementContext, protocol, useOpen, openId }
   useEffect(() => {
     // Nach dem Speichern räumt der Effekt darunter auf.
     if (saved) return
-    writeRunDraft(
-      draftKey,
-      touched ? { values, attempts, invalid, selection, notes, performedOn, measurementContext, protocol, useOpen } : null,
-    )
-  }, [draftKey, touched, saved, values, attempts, invalid, selection, notes, performedOn, measurementContext, protocol, useOpen])
+    writeRunDraft(draftKey, touched ? entryDraft : null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftKey, touched, saved, values, attempts, invalid, selection, notes, performedOn, measurementContext, protocol, useOpen, openId])
 
   // Erst weiter, wenn der Bestand wirklich geschrieben ist: `recordResult`
   // liefert auch bei vollem Speicher ein Ergebnis. Dann bleibt der Entwurf,
@@ -151,7 +168,7 @@ function TestRun() {
     const entry = (d: { values?: Record<string, number | null>; attempts?: Record<string, number>[] }) =>
       JSON.stringify([Object.entries(d.values ?? {}).filter(([, v]) => v != null).sort(), d.attempts ?? []])
     const mine = entry({ values, attempts })
-    clearRunDrafts(activeAthleteId, slug, (other, d) =>
+    clearRunDrafts(draftKey, (other, d) =>
       other !== '' && other !== saved.assessmentId && open.has(other) && entry(d) !== mine)
     // Kurz die Bestätigung zeigen, dann weiter.
     const timer = window.setTimeout(() => navigate(saved.to), 700)
@@ -165,7 +182,10 @@ function TestRun() {
     setInvalid({})
     setSelection(defaultSelectionFor(slug))
     setNotes('')
-    setPerformedOn(defaultDay)
+    // Der Haken ist wieder an: dann gilt auch wieder das Datum des Termins.
+    const day = (namedAssessment ?? openAssessment)?.performedOn ?? localDay()
+    setDefaultDay(day)
+    setPerformedOn(day)
     setMeasurementContext({})
     setProtocol({})
     setUseOpen(true)
@@ -272,6 +292,7 @@ function TestRun() {
   const billing = useBilling()
   const overLimit = role === 'coach' && activeAthlete != null && !billing.mayMeasure(activeAthlete)
   const blocked = hasErrors(issues) || consentMissing || overLimit
+  const deviceIssue = issues.find((issue) => issue.field === 'equipment' && issue.severity === 'error')
 
   /**
    * Doppeltes Tippen (R11.6): `saved` sperrt den Knopf erst nach dem nächsten
@@ -281,6 +302,12 @@ function TestRun() {
    */
   const savingRef = useRef(false)
   const save = () => {
+    if (saved) {
+      // Nicht noch einmal aufzeichnen: den Bestand erneut schreiben. Der Wechsel
+      // auf die aktive Person ändert nichts und sichert alles.
+      switchAthlete(activeAthleteId)
+      return
+    }
     if (blocked || savingRef.current) return
     const performedAt = new Date(`${performedOn}T12:00:00`).toISOString()
     savingRef.current = true
@@ -320,10 +347,14 @@ function TestRun() {
     if (result) {
       // Innerhalb eines Termins zurück zum Termin, sonst direkt in die
       // Auswertung (Konzept §14: «Speichern & auswerten»).
-      setSaved({
+      const done = {
+        resultId: result.id,
         to: assessment ? `/diagnostik/${assessment.id}` : `/ergebnis/${result.id}`,
         assessmentId: assessment?.id ?? '',
-      })
+      }
+      // Sofort vermerken: ein zweites Aufzeichnen darf es nicht geben.
+      writeRunDraft(draftKey, { ...entryDraft, recorded: done })
+      setSaved(done)
     }
   }
 
@@ -341,6 +372,7 @@ function TestRun() {
           <input
             type="checkbox"
             className="mt-0.5 size-5 shrink-0"
+            disabled={saved != null}
             checked={useOpen}
             onChange={(e) => setUseOpen(e.target.checked)}
           />
@@ -350,6 +382,12 @@ function TestRun() {
             })}
           </span>
         </label>
+      )}
+
+      {otherAppointment && (
+        <p className="mb-3 rounded-[var(--radius-sm)] bg-[var(--k-tone-note)] px-3 py-2 text-[13px] text-[color:var(--k-tone-note-ink)]" data-testid="draft-other-appointment">
+          {t('entryDraft.otherAppointment')}
+        </p>
       )}
 
       {namedAssessment && (
@@ -426,6 +464,7 @@ function TestRun() {
               slug={test.slug}
               results={data.results}
               onResult={(o) => {
+                if (saved) return
                 setValues((current) => ({ ...current, ...o.values }))
                 setMeasurementContext((c) => ({ ...c, equipment: o.device }))
               }}
@@ -451,7 +490,7 @@ function TestRun() {
               min={stageField.min ?? 1}
               max={stageField.max ?? 99}
               label={t(`fields.${stageField.key}`)}
-              locked={locked}
+              locked={locked || saved != null}
               // «Zurücksetzen» (null) nimmt auch das Shuttle mit.
               onChange={(next) => setValues((current) => ({
                 ...current,
@@ -474,6 +513,8 @@ function TestRun() {
                 </button>
               </div>
             )}
+            {/* Nach dem Aufzeichnen gesperrt: eine Änderung ginge still verloren. */}
+            <fieldset disabled={saved != null} className="min-w-0 space-y-4">
             <label className="block">
               <span className="label-tag">{t('tests.performedOn')}</span>
               <input
@@ -629,6 +670,8 @@ function TestRun() {
 
             <ContextFields
               value={measurementContext}
+              deviceError={deviceIssue && (touched || showDevice > 0) ? t(deviceIssue.messageKey) : undefined}
+              jump={showDevice}
               onChange={(patch) => setMeasurementContext((c) => ({ ...c, ...patch }))}
             />
 
@@ -643,6 +686,8 @@ function TestRun() {
                 className="mt-1.5 w-full resize-y field-box rounded-[14px] border bg-surface-raised px-3 py-2 text-[16px]"
               />
             </label>
+
+            </fieldset>
 
             {overLimit && billing.limit && (
               <div className="mb-2">
@@ -668,7 +713,7 @@ function TestRun() {
               variant="primary"
               size="lg"
               className="min-h-[52px] w-full"
-              disabled={blocked || saved != null}
+              disabled={saved ? !storageBlocked : blocked}
               onClick={save}
             >
               <Check size={15} strokeWidth={2.5} aria-hidden />
@@ -679,7 +724,12 @@ function TestRun() {
                 {t('storage.blocked')}
               </p>
             )}
-            {blocked && (
+            {blocked && !saved && deviceIssue && (
+              <button type="button" className="min-h-11 w-full text-center text-[12px] text-critical underline underline-offset-2" onClick={() => setShowDevice((n) => n + 1)}>
+                {t(deviceIssue.messageKey)}
+              </button>
+            )}
+            {blocked && !saved && (!deviceIssue || issues.some((i) => i.severity === 'error' && i !== deviceIssue)) && (
               <p className="text-center text-[12px] text-ink-muted" role="status">
                 {t('tests.fixErrors')}
               </p>

@@ -7268,7 +7268,8 @@
   "entryDraft": {
     "restored": "Din påbegyndte indtastning er gendannet.",
     "discard": "Kassér",
-    "discardQuestion": "Vil du kassere den påbegyndte indtastning?"
+    "discardQuestion": "Vil du kassere den påbegyndte indtastning?",
+    "otherAppointment": "Denne indtastning blev påbegyndt til en anden aftale. Den tæller kun med i den igangværende, hvis du sætter hak."
   },
   "diag": {
     "areaNotFound": "Dette område findes ikke."

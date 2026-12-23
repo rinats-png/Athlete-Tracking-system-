@@ -7268,7 +7268,8 @@
   "entryDraft": {
     "restored": "Je begonnen invoer is hersteld.",
     "discard": "Wissen",
-    "discardQuestion": "De begonnen invoer verwijderen?"
+    "discardQuestion": "De begonnen invoer verwijderen?",
+    "otherAppointment": "Deze invoer is voor een andere afspraak begonnen. Hij telt alleen voor de lopende afspraak als je het vakje aanvinkt."
   },
   "diag": {
     "areaNotFound": "Dit gebied bestaat niet."

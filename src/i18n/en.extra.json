@@ -7268,7 +7268,8 @@
   "entryDraft": {
     "restored": "Your unfinished entry has been restored.",
     "discard": "Discard",
-    "discardQuestion": "Discard the entry you started?"
+    "discardQuestion": "Discard the entry you started?",
+    "otherAppointment": "This entry was started for a different appointment. It only counts towards the current one if you tick the box."
   },
   "diag": {
     "areaNotFound": "This area does not exist."

@@ -64,6 +64,12 @@ export function SafetyNotice({ test, part }: { test: TestDefinition; part?: 'urg
     /spotter/i.test(procedure.setup?.en ?? '') ? procedure.setup : undefined,
     /spotting/i.test(test.instructions.en) ? test.instructions : undefined,
   ].filter((item) => item != null)
+  // Was vor oder beim Test zu beachten ist und sonst nur in der zugeklappten
+  // Anleitung stünde: Wettkampfnähe, Befestigen des Judogi, Wind.
+  const notes = [
+    /week before|secure the judogi|\bwind\b/i.test(test.instructions.en) ? test.instructions : undefined,
+    ...procedure.standardise.filter((item) => /heat/i.test(item.en) && /\bwind\b/i.test(item.en)),
+  ].filter((item) => item != null && !spotting.includes(item))
   const urgent = (
     <>
       {spotting.map((item) => <p key={item.de} className="font-semibold">{pick(item, locale)}</p>)}
@@ -92,6 +98,7 @@ export function SafetyNotice({ test, part }: { test: TestDefinition; part?: 'urg
         ))}
       </ul>
       {!part && (gated || hot || spotting.length > 0) && <div className="mt-2">{urgent}</div>}
+      {notes.map((item) => <p key={item!.de} className="mt-2">{pick(item!, locale)}</p>)}
       <p className="mt-2">{t('prep.suitabilityNote')}</p>
     </div>
   )

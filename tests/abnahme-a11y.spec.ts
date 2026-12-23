@@ -1067,7 +1067,6 @@ test('Suchfeld behält jedes getippte Zeichen (langsames Gerät, normales Tippte
 })
 
 test('Gesperrtes Speichern nennt das fehlende Feld (gerätegebundener Test)', async ({ page }) => {
-  test.fail(true, 'Mangel A14-14: «markierte Felder korrigieren», aber nichts ist markiert; die Pflichtangabe Gerät steckt zugeklappt unter den «freiwilligen» Bedingungen')
   await openStore(page, athlet().store)
   await lade(page, '/tests/grip_strength')
   await page.getByRole('checkbox', { name: /Leistungsgrenze/ }).check()

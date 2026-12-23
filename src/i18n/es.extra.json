@@ -7268,7 +7268,8 @@
   "entryDraft": {
     "restored": "Se ha recuperado la entrada que habías empezado.",
     "discard": "Descartar",
-    "discardQuestion": "¿Descartar la entrada que has empezado?"
+    "discardQuestion": "¿Descartar la entrada que has empezado?",
+    "otherAppointment": "Esta entrada se empezó para otra cita. Solo cuenta para la cita en curso si marcas la casilla."
   },
   "diag": {
     "areaNotFound": "Esta área no existe."

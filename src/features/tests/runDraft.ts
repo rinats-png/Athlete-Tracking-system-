@@ -24,6 +24,10 @@ export interface RunDraft {
   protocol: Partial<ProtocolInfo>
   /** Haken «Zum laufenden Termin zählen». */
   useOpen: boolean
+  /** Der Termin, für den die Eingabe begonnen wurde. */
+  openId: string | null
+  /** Schon aufgezeichnet, aber vielleicht noch nicht gesichert (voller Speicher). */
+  recorded?: { resultId: string; to: string; assessmentId: string }
 }
 
 const PREFIX = 'kydon.draft.test.'
@@ -56,11 +60,11 @@ export function writeRunDraft(key: string, draft: RunDraft | null): void {
  * offener Termin mit anderem Wert).
  */
 export function clearRunDrafts(
-  athleteId: string,
-  slug: string,
+  /** Der beim Öffnen festgehaltene Schlüssel: die Sitzung kann inzwischen zu Ende sein. */
+  draftKey: string,
   keep: (assessmentId: string, draft: Partial<RunDraft>) => boolean,
 ): void {
-  const own = runDraftKey(athleteId, slug, null)
+  const own = draftKey.slice(0, draftKey.lastIndexOf('|') + 1)
   try {
     for (const key of Object.keys(sessionStorage)) {
       if (!key.startsWith(own)) continue

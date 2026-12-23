@@ -7268,7 +7268,8 @@
   "entryDraft": {
     "restored": "Den påbegynte registreringen din er gjenopprettet.",
     "discard": "Forkast",
-    "discardQuestion": "Vil du forkaste inntastingen du har begynt på?"
+    "discardQuestion": "Vil du forkaste inntastingen du har begynt på?",
+    "otherAppointment": "Denne inntastingen ble påbegynt for en annen avtale. Den teller bare med i den pågående hvis du krysser av."
   },
   "diag": {
     "areaNotFound": "Dette området finnes ikke."
