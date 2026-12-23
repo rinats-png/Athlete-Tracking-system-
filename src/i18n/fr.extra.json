@@ -7339,7 +7339,7 @@
       "noValue": "pas encore de part",
       "noGoal": "aucun objectif",
       "unmeasured": "Objectif {{goal}} – pas encore mesuré.",
-      "line": "Actuel {{current}} · objectif {{goal}} · départ {{start}}."
+      "line": "Actuel {{current}} · objectif {{goal}} · départ {{start}}"
     },
     "focus": {
       "title": "Ce que vous pouvez travailler",

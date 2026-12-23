@@ -7339,7 +7339,7 @@
       "noValue": "nog geen aandeel",
       "noGoal": "geen doel",
       "unmeasured": "Doel {{goal}} – nog niet gemeten.",
-      "line": "Nu {{current}} · doel {{goal}} · start {{start}}."
+      "line": "Nu {{current}} · doel {{goal}} · start {{start}}"
     },
     "focus": {
       "title": "Waar je aan kunt werken",

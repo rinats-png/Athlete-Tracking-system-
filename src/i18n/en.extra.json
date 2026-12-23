@@ -7339,7 +7339,7 @@
       "noValue": "no share yet",
       "noGoal": "no goal",
       "unmeasured": "Goal {{goal}} – not measured yet.",
-      "line": "Now {{current}} · goal {{goal}} · start {{start}}."
+      "line": "Now {{current}} · goal {{goal}} · start {{start}}"
     },
     "focus": {
       "title": "What you can work on",

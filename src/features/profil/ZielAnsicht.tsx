@@ -65,7 +65,7 @@ export function GoalLine({ row }: { row: GoalRow }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const test = getTest(row.testSlug)
-  const num = (v: number) => `${formatNumber(v, locale, 2)} ${test?.primaryUnit ?? ''}`.trim()
+  const num = (v: number) => `${formatNumber(v, locale, Number.isInteger(v) ? 0 : 2)} ${test?.primaryUnit ?? ''}`.trim()
   const p = row.progress
   return (
     <div className="mt-1 text-[12px] leading-relaxed text-ink-secondary" data-testid={`bezug-ziel-${row.testSlug}`}>
@@ -74,8 +74,8 @@ export function GoalLine({ row }: { row: GoalRow }) {
         <p>{t('profilBezug.goal.unmeasured', { goal: num(row.goal) })}</p>
       ) : (
         <p>
-          {t('profilBezug.goal.line', { current: num(p.current), goal: num(p.goal), start: num(p.start) })}{' '}
-          {p.reached ? t('goal.reached') : t('goal.remaining', { amount: formatNumber(p.remaining, locale, 2), unit: test?.primaryUnit ?? '' })}
+          {t('profilBezug.goal.line', { current: num(p.current), goal: num(p.goal), start: num(p.start) })}{' · '}
+          {p.reached ? t('goal.reached') : t('goal.remaining', { amount: formatNumber(p.remaining, locale, Number.isInteger(p.remaining) ? 0 : 2), unit: test?.primaryUnit ?? '' })}
           {!p.reached && p.percent != null && ` · ${t('profilBezug.goal.percent', { percent: p.percent })}`}
         </p>
       )}

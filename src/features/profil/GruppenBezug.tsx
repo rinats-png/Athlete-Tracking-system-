@@ -73,7 +73,8 @@ function GroupTable({ group, athletes, basis }: { group: HeatmapGroup; athletes:
   return (
     <Panel className="mb-4">
       <PanelHeader title={title} subtitle={t('coachDash.heatmap.athletes', { count: group.athletes.length })} />
-      <ScrollRegion label={title}>
+      {/* relative: hält die unsichtbaren Vorlesetexte im Rollbereich, sonst wird die Seite breiter. */}
+      <ScrollRegion label={title} className="relative">
         <table className="w-full min-w-[560px] text-[13px]">
           <thead>
             <tr className="border-b border-line text-left text-ink-secondary">

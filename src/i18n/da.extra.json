@@ -7339,7 +7339,7 @@
       "noValue": "ingen andel endnu",
       "noGoal": "intet mål",
       "unmeasured": "Mål {{goal}} – ikke målt endnu.",
-      "line": "Nu {{current}} · mål {{goal}} · start {{start}}."
+      "line": "Nu {{current}} · mål {{goal}} · start {{start}}"
     },
     "focus": {
       "title": "Det kan du arbejde med",

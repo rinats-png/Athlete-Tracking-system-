@@ -7339,7 +7339,7 @@
       "noValue": "aún sin porcentaje",
       "noGoal": "sin objetivo",
       "unmeasured": "Objetivo {{goal}}: aún sin medir.",
-      "line": "Ahora {{current}} · objetivo {{goal}} · inicio {{start}}."
+      "line": "Ahora {{current}} · objetivo {{goal}} · inicio {{start}}"
     },
     "focus": {
       "title": "En qué puedes trabajar",
