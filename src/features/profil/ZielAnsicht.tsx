@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { axisLabel } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { axisGoal, goalRows, type GoalRow } from '@/domain/profilBezug'
+import type { RatingContext } from '@/domain/referenceSelection'
 import { useLocale } from '@/features/shared/useLocale'
 import { pick } from '@/i18n/pick'
 import { formatNumber } from '@/lib/format'
@@ -11,10 +12,10 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { BezugsNetz, type Spoke } from './BezugsNetz'
 
 /** Das Profil gegen die eigenen Ziele: Länge = Anteil des Wegs vom Ausgangswert zum Ziel. */
-export function ZielAnsicht({ results, goals, disciplineId }: { results: StoredResult[]; goals: Record<string, number>; disciplineId: string | null }) {
+export function ZielAnsicht({ results, goals, disciplineId, context }: { results: StoredResult[]; goals: Record<string, number>; disciplineId: string | null; context?: RatingContext }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const rows = goalRows(results, goals, disciplineId)
+  const rows = goalRows(results, goals, disciplineId, context)
 
   if (rows.length === 0) {
     return (
@@ -79,6 +80,7 @@ export function GoalLine({ row }: { row: GoalRow }) {
           {!p.reached && p.percent != null && ` · ${t('profilBezug.goal.percent', { percent: p.percent })}`}
         </p>
       )}
+      {row.withinNoise && <p data-testid="bezug-ziel-schwankung">{t('profilBezug.goal.withinNoise')}</p>}
     </div>
   )
 }

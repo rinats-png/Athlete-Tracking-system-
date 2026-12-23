@@ -2,7 +2,9 @@ import { getTest } from '@/data/testCatalog'
 import { axisById } from '@/data/profileAxes'
 import { baselineComparisons } from '@/domain/analytics'
 import { changeReport, type ChangeJudgement, type ChangeReport } from '@/domain/change'
+import { evaluateResult } from '@/domain/evaluation'
 import { dueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
+import type { RatingContext } from '@/domain/referenceSelection'
 import { goalProgress, type GoalProgress } from '@/domain/testGoal'
 import { axisIdsFor } from '@/lib/scoring'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -72,9 +74,19 @@ export interface GoalRow {
   goal: number
   /** null: zu diesem Ziel gibt es noch keine Messung. */
   progress: GoalProgress | null
+  /** Der Abstand zum Ziel ist kleiner als die Schwankung einer Messung: eine Wiederholung könnte anders ausgehen. */
+  withinNoise: boolean
 }
 
-export function goalRows(results: StoredResult[], goals: Record<string, number>, disciplineId: string | null): GoalRow[] {
+/** Die Sicherheit des Zielstands aus der gemeinsamen Schnittstelle (`evaluation.ts`); ohne Angaben zur Person bleibt sie offen. */
+function goalWithinNoise(results: StoredResult[], testSlug: string, goal: number, context: RatingContext | undefined): boolean {
+  const latest = results.filter((r) => r.testSlug === testSlug && r.score != null).sort((a, b) => a.performedAt.localeCompare(b.performedAt)).at(-1)
+  if (!latest || !context) return false
+  const evaluation = evaluateResult(results, latest, { context, goal }).goal
+  return evaluation.available && evaluation.certainty === 'within_noise'
+}
+
+export function goalRows(results: StoredResult[], goals: Record<string, number>, disciplineId: string | null, context?: RatingContext): GoalRow[] {
   return Object.entries(goals)
     .filter(([slug, goal]) => getTest(slug) && Number.isFinite(goal))
     .map(([testSlug, goal]) => ({
@@ -82,6 +94,7 @@ export function goalRows(results: StoredResult[], goals: Record<string, number>,
       goal,
       axisIds: axesOfTest(results, testSlug, disciplineId),
       progress: goalProgress(results, testSlug, goal),
+      withinNoise: goalWithinNoise(results, testSlug, goal, context),
     }))
 }
 

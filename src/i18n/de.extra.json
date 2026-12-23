@@ -7339,6 +7339,7 @@
       "noValue": "noch kein Anteil",
       "noGoal": "kein Ziel",
       "unmeasured": "Ziel {{goal}} – noch keine Messung.",
+      "withinNoise": "Abstand zum Ziel kleiner als deine übliche Schwankung: Eine Wiederholung könnte anders ausgehen.",
       "line": "Stand {{current}} · Ziel {{goal}} · Start {{start}}"
     },
     "focus": {

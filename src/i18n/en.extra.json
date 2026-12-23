@@ -7339,6 +7339,7 @@
       "noValue": "no share yet",
       "noGoal": "no goal",
       "unmeasured": "Goal {{goal}} – not measured yet.",
+      "withinNoise": "The gap to the goal is smaller than your usual variation: a repeat could turn out differently.",
       "line": "Now {{current}} · goal {{goal}} · start {{start}}"
     },
     "focus": {

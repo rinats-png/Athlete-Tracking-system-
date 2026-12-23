@@ -7339,6 +7339,7 @@
       "noValue": "ingen andel ennå",
       "noGoal": "ingen mål",
       "unmeasured": "Mål {{goal}} – ikke målt ennå.",
+      "withinNoise": "Avstanden til målet er mindre enn din vanlige variasjon: en gjentakelse kan slå annerledes ut.",
       "line": "Nå {{current}} · mål {{goal}} · start {{start}}"
     },
     "focus": {

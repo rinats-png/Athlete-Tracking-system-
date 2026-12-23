@@ -47,7 +47,7 @@ export function BezugsProfil({ className }: { className?: string }) {
       {bezug === 'development' ? (
         <EntwicklungsAnsicht results={results} disciplineId={profile.disciplineId} units={profile.unitSystem} />
       ) : bezug === 'goal' ? (
-        <ZielAnsicht results={results} goals={profile.testGoals} disciplineId={profile.disciplineId} />
+        <ZielAnsicht results={results} goals={profile.testGoals} disciplineId={profile.disciplineId} context={ratingContextOf(profile)} />
       ) : (
         <div className="px-2 pb-2" style={{ ['--accent' as string]: 'var(--series-1)' }}>
           <RadarProfile

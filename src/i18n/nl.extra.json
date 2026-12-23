@@ -7339,6 +7339,7 @@
       "noValue": "nog geen aandeel",
       "noGoal": "geen doel",
       "unmeasured": "Doel {{goal}} – nog niet gemeten.",
+      "withinNoise": "De afstand tot het doel is kleiner dan je gebruikelijke schommeling: een herhaling kan anders uitvallen.",
       "line": "Nu {{current}} · doel {{goal}} · start {{start}}"
     },
     "focus": {

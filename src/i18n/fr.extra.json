@@ -7339,6 +7339,7 @@
       "noValue": "pas encore de part",
       "noGoal": "aucun objectif",
       "unmeasured": "Objectif {{goal}} – pas encore mesuré.",
+      "withinNoise": "L’écart à l’objectif est inférieur à votre variation habituelle : une répétition pourrait donner un autre résultat.",
       "line": "Actuel {{current}} · objectif {{goal}} · départ {{start}}"
     },
     "focus": {

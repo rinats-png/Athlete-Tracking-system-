@@ -7339,6 +7339,7 @@
       "noValue": "aún sin porcentaje",
       "noGoal": "sin objetivo",
       "unmeasured": "Objetivo {{goal}}: aún sin medir.",
+      "withinNoise": "La distancia al objetivo es menor que tu variación habitual: una repetición podría dar otro resultado.",
       "line": "Ahora {{current}} · objetivo {{goal}} · inicio {{start}}"
     },
     "focus": {
