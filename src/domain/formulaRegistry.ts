@@ -293,6 +293,13 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     note: 'KYDON-Regel, nicht wissenschaftlich geprüft. Fenster und Mindestzahl der Trainingstage (vier früher, zwei zuletzt) sind Festlegungen der App. Die Deckelung auf vier Tage berücksichtigt, dass benachbarte Tage zusammenhängen.',
   },
   {
+    metricKey: 'race_station_change',
+    source: 'provisional',
+    formula: 'Zeit einer Station gegen den eigenen Median der früheren Simulationen; «langsamer»/«schneller» erst ab sechs vergleichbaren Simulationen und nur, wenn die beiden jüngsten über der eigenen Streuung und über 3 % abweichen',
+    reference: null,
+    note: 'Die Untergrenze von 3 %, die Mindestzahl von sechs und die Bestätigung durch zwei Simulationen sind Festlegungen dieser App ohne Quelle. Die 3 % greifen nur, wenn die eigene Streuung kleiner ausfällt. Zu ersetzen durch einen veröffentlichten Messfehler je Station.',
+  },
+  {
     metricKey: 'hrv_artifact_rule',
     source: 'provisional',
     formula: 'RR ausserhalb 300–2000 ms oder mehr als 20 % Abweichung vom vorigen gültigen Intervall gilt als Artefakt; über 5 % Artefakte ist die Messung nicht auswertbar',
@@ -380,7 +387,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'speed_reserve_ratio',
     source: 'published',
-    formula: 'ASR = MSS − MAS; SRR = MSS / MAS (als MSS dient die mittlere Geschwindigkeit des fliegenden 20-m-Sprints, MAS aus dem 5-Minuten-Lauf)',
+    formula: 'ASR = MSS − MAS; SRR = MSS / MAS (MSS genähert als Durchschnittstempo über 20 m fliegend, MAS aus dem 5-Minuten-Lauf)',
     reference: 'Sandford et al. (2019, 2021)',
     note: 'Nur die Zahlen. Publizierte Profilgrenzen gelten nur für männliche Elite-Mittelstreckler; Fasertypen lassen sich daraus nicht ableiten.',
   },

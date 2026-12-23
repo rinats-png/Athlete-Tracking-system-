@@ -43,7 +43,7 @@ const metricOf = (r: StoredResult, key: string): number | null => {
 }
 
 export interface SpeedReserveReadout {
-  /** Maximale Sprintgeschwindigkeit in m/s (fliegender 20-m-Sprint). */
+  /** Durchschnittstempo über die fliegende Strecke, Näherung an die maximale Sprintgeschwindigkeit in m/s (fliegender 20-m-Sprint). */
   mss: number
   /** Maximale aerobe Geschwindigkeit in m/s (5-Minuten-Lauf). */
   mas: number
