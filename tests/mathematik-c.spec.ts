@@ -1163,7 +1163,7 @@ test.describe('Lauf', () => {
     old.push(act(TODAY, { sport: 'bike', movingS: 0 })) // letzte 7 Tage ohne Last
     const m = rm.computeRunMetrics(old)!
     expect(m.monotony).toBeNull()
-    expect(findInsights(m).find((x) => x.key === 'risk')!.params.mono).not.toBe(0)
+    expect(findInsights(m).find((x) => x.key === 'risk')?.params.mono).not.toBe(0)
   })
 
   test('C-32 abweichend (bekannt, formeln #21): Zonenverteilung nimmt 365 Tage, Text sagt 12 Wochen', () => {

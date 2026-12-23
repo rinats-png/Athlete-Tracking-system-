@@ -5,6 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 import path from 'node:path'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { reuseGlIds } from './scripts/mediapipeGl'
+import { referenzpaket } from './scripts/referenzpaket'
 import { vorab } from './scripts/vorab'
 
 /**
@@ -53,6 +54,7 @@ export default defineConfig({
   },
   plugins: [
     copyMediapipe(),
+    referenzpaket(),
     react(),
     tailwindcss(),
     vorab(),

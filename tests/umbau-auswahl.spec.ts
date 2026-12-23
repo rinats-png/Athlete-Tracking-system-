@@ -8,7 +8,7 @@ import {
   type RatingContext, type SubjectContext,
 } from '../src/domain/referenceSelection'
 import { radarProfile } from '../src/lib/scoring'
-import { VO2_POPULATION, withReference } from './referenceFixture'
+import { mitSjftKlassen, VO2_POPULATION, withReference } from './referenceFixture'
 import { resultsToCsv } from '../src/lib/export/csv'
 import { CURRENT_SCHEMA_VERSION, emptyData, MIGRATIONS, parseStoredData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
@@ -48,12 +48,14 @@ test('2: Eigenvergleich nimmt die grösste Wurfzahl als Bestleistung', () => {
 })
 
 test('3 und 4: Bänder sind nicht invertiert', () => {
+  const zurueck = mitSjftKlassen()
   // SJFT-Metaanalyse, Junioren 18–20: Würfe grösser besser, Index kleiner besser.
   const judo = (metrics: Record<string, number>) => rateResult(result(SJFT, metrics, { ageYears: 19 }), ctx(['judo'])).level
   expect(judo({ totalThrows: 20 })).toBe('weak')
   expect(judo({ totalThrows: 31 })).toBe('elite')
   expect(judo({ sjft_index: 11 })).toBe('elite')
   expect(judo({ sjft_index: 16 })).toBe('weak')
+  zurueck()
   // SWFT: Fremdvergleich gesperrt (Quelle: Puppe, App: Partner) — keine Stufe, aber der Grund.
   const swft = rateResult(result('special_wrestling_fitness_test', { swft_index: 9 }), ctx(['wrestling']))
   expect(swft.level).toBeNull()
@@ -61,8 +63,8 @@ test('3 und 4: Bänder sind nicht invertiert', () => {
 })
 
 test('5: ohne Alter keine Altersgruppe und kein Ersatzwert', () => {
-  const r = result(SJFT, { sjft_index: 12 }, { ageYears: null })
-  const selection = selectForResult(r, ctx(['judo']))
+  const r = result('plank_hold', { durationSeconds: 60 }, { values: { stopRule: 2 }, ageYears: null })
+  const selection = selectForResult(r, ctx())
   expect(selection.primary).toBeNull()
   expect(selection.gap).toBe('no_age')
   expect(selection.excluded.age_unknown).toBeGreaterThan(0)
@@ -70,7 +72,7 @@ test('5: ohne Alter keine Altersgruppe und kein Ersatzwert', () => {
 
 test('6: ohne Geschlecht keine geschlechtsgetrennte Gruppe', () => {
   for (const sex of [null, 'other'] as const) {
-    const selection = selectReferences(SJFT, { sjft_index: 12, totalThrows: 27 }, { sex, ageYears: 25, disciplineIds: ['judo'] })
+    const selection = selectReferences('grip_strength', { gripKg: 18, posture: 1 }, { sex, ageYears: 10, disciplineIds: [] })
     expect(selection.all).toEqual([])
     expect(selection.excluded.sex_unknown).toBeGreaterThan(0)
     // Eine Gruppe über beide Geschlechter bleibt.
@@ -102,11 +104,13 @@ test('7: Ergebnis, Radar, Bericht und CSV nennen dieselbe Regel und dasselbe Per
 })
 
 test('8: Alter zum Messdatum, nicht zum heutigen Tag', () => {
+  const zurueck = mitSjftKlassen()
   // Gespeichert 22 (Senioren), am Messdatum 19 (Junioren 18–20).
   const r = result(SJFT, { sjft_index: 12 }, { performedAt: '2023-06-01T09:00:00.000Z', ageYears: 22 })
   const context = ctx(['judo'], { birthDate: '2004-01-15' })
   expect(subjectOf(r, context).ageYears).toBe(19)
   expect(rateResult(r, context).comparison?.entry.ageMax).toBe(21)
+  zurueck()
   expect(r.ageYears).toBe(22)
 })
 
@@ -120,6 +124,7 @@ test('Alter: Geburtstag, Schaltjahr, Zukunft, unvollständig, Bereichsende', () 
 })
 
 test('SJFT: Junioren bis einschliesslich 21, Senioren ab 22, wie die Quelle', () => {
+  const zurueck = mitSjftKlassen()
   const sjft = (ageYears: number | null, values: Record<string, number>, over: Partial<SubjectContext> = {}) =>
     selectReferences(SJFT, values, { sex: 'male', ageYears, disciplineIds: ['judo'], ...over })
   for (const [kennzahl, wert] of [['sjft_index', 11.5], ['totalThrows', 28]] as const) {
@@ -139,6 +144,7 @@ test('SJFT: Junioren bis einschliesslich 21, Senioren ab 22, wie die Quelle', ()
   expect([ageAt('2004-05-02', '2026-05-01T12:00:00Z'), ageAt('2004-05-01', '2026-05-01T12:00:00Z')]).toEqual([21, 22])
   // Der Name der Gruppe nennt keine Wettkampfklasse.
   for (const e of REFERENCES.filter((r) => r.testSlug === SJFT)) expect(`${e.cohortLabel.de} ${e.cohortLabel.en}`).not.toMatch(/U ?21/)
+  zurueck()
 })
 
 test('Auswahl ist von der Dateireihenfolge unabhängig', () => {
@@ -188,14 +194,19 @@ test('Perzentile nur im belegten Bereich, nie P0 oder P100', () => {
 })
 
 test('Stufe einer Bandtabelle folgt der Richtung der Kennzahl', () => {
+  const zurueck = mitSjftKlassen()
+  let geprueft = 0
   for (const entry of REFERENCES.filter((e) => e.method === 'bands')) {
-    const levels = entry.bands!.map((band) => ['weak', 'average', 'good', 'very_good', 'elite'].indexOf(ratingFromBand({ entry, band, percentile: null, sdFromMean: null, percentOfAnchor: null, percentFromMedian: null })!))
+    const levels = entry.bands!.map((band) => ['weak', 'average', 'good', 'very_good', 'elite'].indexOf(ratingFromBand({ entry, band, percentile: null, sdFromMean: null, percentOfAnchor: null, percentFromMedian: null, shown: null })!))
     const slug = entry.testSlug
     const sign = directionOf(slug, entry.metricKey) === 'higher_is_better' ? 1 : -1
     for (let i = 1; i < levels.length; i++) expect((levels[i] - levels[i - 1]) * sign, `${slug} ${entry.metricKey}`).toBeGreaterThanOrEqual(0)
+    geprueft++
     // Mehr Bänder als Stufen dürfen sich eine Stufe teilen; die Enden nicht.
     expect((levels.at(-1)! - levels[0]) * sign).toBeGreaterThan(0)
   }
+  zurueck()
+  expect(geprueft).toBe(4)
 })
 
 test('Schema 50: Referenzstempel, Wiederholung und Rückweg', () => {
@@ -213,7 +224,9 @@ test('Schema 50: Referenzstempel, Wiederholung und Rückweg', () => {
   // Wiederholung: ein zweiter Durchlauf ändert nichts.
   expect(parseStoredData(JSON.parse(JSON.stringify(up))).data).toEqual(up)
   // Mit Stempel: bleibt beim Lesen erhalten.
+  const zurueck = mitSjftKlassen()
   const stamp = referenceStampOf(up.athletes[0].results[0] as StoredResult, ctx(['judo']))!
+  zurueck()
   expect(stamp.ruleId).toContain('sjft_index')
   up.athletes[0].results[0].reference = stamp
   const again = parseStoredData(JSON.parse(JSON.stringify(up))).data!

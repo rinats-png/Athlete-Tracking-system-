@@ -10,7 +10,16 @@ import { isMetricShown } from '@/domain/retiredMetrics'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /** Kurzformen der abgeleiteten Metriken für die Ergebnisliste. */
-const METRIC_UNITS: Record<string, string> = {
+export const METRIC_UNITS: Record<string, string> = {
+  d_prime_m: 'm',
+  cs_see_m: 'm',
+  f0_n_per_kg: 'N/kg',
+  v0_m_s: 'm/s',
+  pmax_w_per_kg_fv: 'W/kg',
+  bosco_power_w_per_kg: 'W/kg',
+  reboundHeightCm: 'cm',
+  vo2max_ift_ml_kg_min: 'ml/kg/min',
+  critical_speed_m_s: 'm/s',
   vo2max_ml_kg_min: 'ml/kg/min',
   one_rm_kg: 'kg',
   relative_strength_bw: '× KG',
@@ -76,6 +85,17 @@ export function formatResultValue(
   if (!test || result.score == null) return '—'
   const { value, unit } = formatMeasurement(result.score, test.primaryUnit, locale, units)
   return `${value}${unit ? `\u00a0${unit}` : ''}`
+}
+
+/** Ein Gruppenwert (Median oder Mittel) in der Einheit seiner Kennzahl, wie ein Messwert geschrieben. */
+export function formatReferenceValue(entry: { testSlug: string; metricKey: string }, value: number, locale: AppLocale): string {
+  const test = getTest(entry.testSlug)
+  if (entry.metricKey === 'relative_strength_bw') return `${formatNumber(value, locale, 2)}\u00a0kg/kg`
+  const unit = test?.fields.find((f) => f.key === entry.metricKey)?.unit ?? (test?.primaryMetric === entry.metricKey ? test.primaryUnit : METRIC_UNITS[entry.metricKey]) ?? ''
+  const shown = ['s', 'kg', 'm', 'cm', 'km', 'W'].includes(unit)
+    ? formatMeasurement(value, unit, locale)
+    : { value: formatNumber(value, locale, Math.abs(value) >= 10 || Math.abs(value * 10 - Math.round(value * 10)) < 1e-9 ? 1 : 2), unit }
+  return `${shown.value}${shown.unit ? `\u00a0${shown.unit}` : ''}`
 }
 
 /**

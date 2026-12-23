@@ -31,7 +31,8 @@ import { formatNumber } from '@/lib/format'
 import { ageAt } from '@/domain/age'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { formulaFor } from '@/domain/formulaRegistry'
-import { hasErrors, issuesFor, validateTestInput } from '@/domain/validation'
+import { hasErrors, issuesFor } from '@/domain/validation'
+import { checkEntry, resolveSplits, splitSegment, takesSplits } from '@/domain/flyingSplits'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AttemptSelection, ProtocolInfo, ValidatedContext } from '@/lib/store/schema'
 import { pick } from '@/i18n/pick'
@@ -128,12 +129,15 @@ export function TestRunScreen() {
     )
   }, [attempts, selection, attemptContext, invalid])
 
-  const numericValues = useMemo(() => {
+  const rawValues = useMemo(() => {
     const manual = Object.fromEntries(
       Object.entries(values).filter(([, v]) => v != null && Number.isFinite(v)),
     ) as Record<string, number>
     return aggregated ? { ...manual, ...aggregated } : manual
   }, [values, aggregated])
+
+  // Aus zwei Zwischenzeiten wird die Zeit der Messstrecke (`domain/flyingSplits.ts`).
+  const numericValues = useMemo(() => (test ? resolveSplits(test, rawValues).values : rawValues), [test, rawValues])
 
   const preview = useMemo(() => {
     if (!test) return {}
@@ -161,8 +165,9 @@ export function TestRunScreen() {
   const effortKey = `${slug}:${activeAthleteId}`
   const locked = gated && confirmedFor !== effortKey
 
-  // Eine Quelle für alle Regeln: dieselbe Funktion prüft auch beim Import.
-  const issues = validateTestInput(test, { ...values, ...numericValues }, {
+  // Eine Quelle für alle Regeln: dieselbe Funktion prüft auch beim Korrigieren.
+  const splitTime = splitSegment(rawValues)
+  const { issues } = checkEntry(test, rawValues, {
     bodyWeightKg: bodyWeightAt(`${performedOn}T12:00:00.000Z`),
     performedOn,
     equipment: measurementContext.equipment,
@@ -377,11 +382,13 @@ export function TestRunScreen() {
 
             <VariantFields
               slug={slug}
-              values={values}
-              onChange={(key, v) => setValues((s) => ({ ...s, [key]: v }))}
+              values={{ ...values, ...numericValues }}
+              onChange={(changed) => setValues((s) => ({ ...s, ...changed }))}
               last={lastResult}
               person={{ ...ratingContextOf(data.profile), ageYears: ageAt(data.profile.birthDate, performedOn) }}
             />
+
+            {takesSplits(test) && <p className="text-[12px] leading-snug text-ink-secondary">{t('tests.splitHint')}</p>}
 
             {test.fields.filter((f) => f.type !== 'choice').map((field) =>
               field.type === 'duration' ? (
@@ -443,6 +450,12 @@ export function TestRunScreen() {
                 </span>
               </p>
             ))}
+
+            {splitTime != null && (
+              <p className="text-[12px] leading-snug text-ink-secondary" data-testid="split-time">
+                {t('tests.splitTime', { time: formatNumber(splitTime, locale, 2) })}
+              </p>
+            )}
 
             {Object.keys(preview).length > 0 && (
               <div className="border-t border-line pt-3">

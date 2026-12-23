@@ -1,4 +1,6 @@
 {
+  "sportModule": {"criticalSpeedRuns": "Hier tellen alleen 1,5 mijl, 2 mijl, 5 km en Cooper. De Critical speed-test en de 3-minutentest tonen hun eigen waarde bij de test."},
+  "caveat": {"vo2maxIft": "VO2max is hier een schatting uit gegevens van spelers van rond de 16 jaar. Al bij 19,5 jaar lag die gemiddeld ongeveer 4 ml/kg/min te hoog; voor andere leeftijdsgroepen is die niet getoetst.", "pmax": "Pmax komt uit de verlenging van een rechte lijn. Liggen de spronghoogtes met en zonder extra last dicht bij elkaar, dan wordt ze sterk overschat: kies lasten die de hoogte duidelijk verlagen.", "ruffierOrder": "De hartslag na de belasting ligt onder de rusthartslag. Controleer je invoer.", "dropHeight": "De spronghoogte is berekend uit de vluchttijd; de ingevoerde hoogte telt niet.", "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen."},
   "observation": {
     "title": "Observaties",
     "intro": "Getallen die geen prestatie zijn: herstel, omgeving, sensoren, lichaam, screening. Ze worden vastgelegd en in de tijd getoond — maar nooit beoordeeld en nooit meegeteld in het prestatieprofiel.",
@@ -145,7 +147,7 @@
     "axesHint": "Aandeel van het persoonlijk record, niet van een norm. Twee atleten op 100 zitten beiden op hun eigen top — niet even sterk.",
     "tests": "Gedeelde tests",
     "coverage": "{{covered}} van {{selected}}",
-    "notMeasured": "niet gemeten",
+    "noValue": "Gemeten, zonder vergelijkingswaarde", "notMeasured": "niet gemeten",
     "rank": "Rang",
     "value": "Waarde",
     "date": "Gemeten op",
@@ -302,7 +304,7 @@
   "meaning": {
     "title": "Wat betekent dit?",
     "hint": "Berekend uit je metingen en, waar die er is, uit de genoemde vergelijkingsgroep. Niets daarvan is een medische uitspraak.",
-    "percentile": "Van 100 mensen uit de groep “{{group}}” zouden er ongeveer {{below}} onder jouw waarde liggen en {{above}} erboven.",
+    "percentile": "Van 100 waarden uit de groep “{{group}}” zouden er ongeveer {{below}} onder jouw waarde liggen en {{above}} erboven.",
     "band": "De bron deelt deze waarde in bij de band “{{band}}”, ten opzichte van {{group}}. Ze levert geen percentiel op.",
     "noReference": "Voor deze test bestaat geen gepubliceerde vergelijkingsgroep. De waarde zegt iets over jou vergeleken met jezelf — en de app beweert hier niets meer.",
     "changeFirst": "Nog geen eerdere meting: vanaf de tweede zie je het verschil, vanaf de vijfde ook of het meer is dan je gebruikelijke variatie.",
@@ -321,15 +323,15 @@
       "median": "Groepsmediaan: {{median}}",
       "alone": "Niemand anders in de lijst heeft deze test al gemeten. Vanaf twee metingen verschijnt hier een vergelijking."
     },
-    "percentileModel": "Schatting uit gemiddelde en spreiding: van 100 personen uit de groep ‘{{group}}’ zouden er ongeveer ≈{{below}} onder jouw waarde zitten en ≈{{above}} erboven.",
+    "percentileModel": "Schatting uit gemiddelde en spreiding: van 100 waarden uit de groep ‘{{group}}’ zouden er ongeveer ≈{{below}} onder jouw waarde zitten en ≈{{above}} erboven.",
     "limitSwim": "Om de volgende meting vergelijkbaar te houden: hetzelfde bad, dezelfde slag, startwijze, tijdmeting en tijd van de dag.",
     "changeFirstProtocol": "Nog geen eerdere meting onder dezelfde omstandigheden. Metingen met een andere methode, een ander protocol of een andere last tonen geen verandering bij jou, maar een andere meting.",
-    "percentileLower": "Van 100 mensen uit de groep “{{group}}” zouden er ongeveer {{above}} boven jouw waarde liggen en {{below}} eronder. Hier is de lagere waarde de betere.",
-    "percentileModelLower": "Schatting uit gemiddelde en spreiding: van 100 personen uit de groep ‘{{group}}’ zouden er ongeveer ≈{{above}} boven jouw waarde zitten en ≈{{below}} eronder. Hier is de lagere waarde de betere.",
+    "percentileLower": "Van 100 waarden uit de groep “{{group}}” zouden er ongeveer {{above}} boven jouw waarde liggen en {{below}} eronder. Hier is de lagere waarde de betere.",
+    "percentileModelLower": "Schatting uit gemiddelde en spreiding: van 100 waarden uit de groep ‘{{group}}’ zouden er ongeveer ≈{{above}} boven jouw waarde zitten en ≈{{below}} eronder. Hier is de lagere waarde de betere.",
     "changeNoBasis": "Of het verschil meer is dan je gebruikelijke variatie, is deze keer niet te zeggen. De reden staat onder ‘Jouw ontwikkeling’."
   },
   "metricMeaning": {
-    "avg_velocity_m_s": "Gemiddelde snelheid over de afstand. Bij korte sprints bevat ze ook de versnellingsfase.",
+    "avg_velocity_m_s": "Gemiddelde snelheid over de afstand. Bij korte sprints uit stand bevat ze ook de versnellingsfase.",
     "fatigue_index_percent": "De prestatiedaling over de inspanning, in procenten. Ze beschrijft het verloop binnen deze ene test, niet vermoeibaarheid in het algemeen.",
     "ftp_watt": "Het vermogen dat over langere tijd vol te houden is, geschat uit een segment van 20 minuten. Het hangt af van de gebruikte vermogensmeter.",
     "grip_asymmetry_percent": "Het verschil tussen beide handen, in procenten. Een zijverschil is een observatie, geen diagnose.",
@@ -347,7 +349,8 @@
     "station_total_s": "De acht stations samen, zonder loopstukken en wissels.",
     "run_decay_percent": "Hoeveel langzamer loopstukken 7–8 waren dan loopstukken 1–2, in procenten. Kleiner betekent: het tempo houdt stand over de race.",
     "total_actions": "Alle acties over de rondes samen.",
-    "round_decay_percent": "Hoeveel minder acties de laatste ronde had dan de eerste, in procenten. Kleiner betekent: gelijkmatig tot het einde."
+    "round_decay_percent": "Hoeveel minder acties de laatste ronde had dan de eerste, in procenten. Kleiner betekent: gelijkmatig tot het einde.",
+    "grip_mean_kg": "Het gemiddelde van de waarden van de sterkste en de zwakste hand. Alleen berekend als beide handen zijn gemeten."
   },
   "pricing": {
     "eyebrow": "Profiel",
@@ -1074,7 +1077,16 @@
     "rangeAbove": "boven percentiel {{percentile}}",
     "rangeBelow": "onder percentiel {{percentile}}",
     "rangeBetween": "tussen percentiel {{from}} en {{to}}",
-    "readByAi": "Waarden twee keer door een AI uit de bron gelezen, nog niet door een vakpersoon gecontroleerd."
+    "nearCenter": "binnen het middengebied",
+    "centerRange": "{{value}} (95%-bereik {{from}} tot {{to}})",
+    "smallSample": "{{center}} {{value}} · kleine steekproef, {{n}} personen",
+    "fieldQuarter": {
+      "1": "Onderste kwart binnen het wedstrijdveld",
+      "2": "Tweede kwart van onderen binnen het wedstrijdveld",
+      "3": "Tweede kwart van boven binnen het wedstrijdveld",
+      "4": "Bovenste kwart binnen het wedstrijdveld"
+    },
+    "readByAi": "Waarden twee keer door een AI uit de bron gelezen of berekend, nog niet door een vakpersoon gecontroleerd."
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -1136,6 +1148,7 @@
     "anchor": "Ankerwaarde {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
+    "nAtLeast": "minstens {{n}} personen",
     "nUnknown": "n onbekend",
     "qualityHint": {
       "A": "A – normtabel of meta-analyse",
@@ -2285,7 +2298,7 @@
     "noAdapter": "Bluetooth is op dit apparaat uitgeschakeld of niet aanwezig.",
     "title": "HRV-meting",
     "rejected": {
-      "too_many_artifacts": "Te veel verstoorde slagen (meer dan 5 %). Meestal zit de band niet goed of zijn de elektroden droog — meet nog een keer.",
+      "too_many_artifacts": "Te veel verstoorde slagen (meer dan 5 %). Meestal zit de band niet goed of zijn de elektroden droog — meet nog een keer. Schommelt je hartslag sterk met de ademhaling, dan kan deze regel ook te streng zijn; opnieuw meten helpt dan niet.",
       "too_short": "Te weinig bruikbare slagen voor een uitspraak — meet nog een keer."
     },
     "noContact": "Geen huidcontact — band goed leggen, elektroden bevochtigen.",
@@ -2700,7 +2713,7 @@
       },
       "findingNote": "Een bevinding beschrijft wat het sterkst opvalt in je gegevens. Ze vervangt noch training noch medisch advies. KYDON-regel, niet wetenschappelijk getoetst: KYDON meldt een sprong in omvang pas vanaf 30 km per week en meer dan 30 % toename. Daaronder is er geen waarschuwing.",
       "period": "Periode",
-      "unrealistic_one": "{{count}} loop lijkt een meetfout en telt niet mee voor VDOT, prognose en records.", "unrealistic_other": "{{count}} lopen lijken meetfouten en tellen niet mee voor VDOT, prognose en records.", "sourceNote": "Alle waarden worden berekend uit je geïmporteerde sessies op dit apparaat.",
+      "unrealistic_one": "{{count}} loop lijkt een meetfout en telt niet mee voor VDOT, prognose en records.", "unrealistic_other": "{{count}} lopen lijken meetfouten en tellen niet mee voor VDOT, prognose en records.", "tooOld": "De laatst geïmporteerde loop is meer dan een jaar oud; de analyse omvat alleen de laatste 365 dagen.", "sourceNote": "Alle waarden worden berekend uit je geïmporteerde sessies op dit apparaat.",
       "form": {
         "title": "Vormcurve",
         "sub": "Fitheid en vermoeidheid uit je belasting",
@@ -2717,7 +2730,7 @@
         "fitness": "Fitheid",
         "fatigue": "Vermoeidheid",
         "ramp": "Verschil 7 dagen",
-        "asOf": "Stand bij je laatste training op {{date}}. Daarna wordt niet verder gerekend.", "tooShort": "De vorm verschijnt na 28 dagen geschiedenis (eigen grens van KYDON).",
+        "asOf": "Stand bij je laatste training op {{date}}. Daarna wordt niet verder gerekend.", "tooShort": "De vorm verschijnt na 28 dagen geschiedenis (eigen grens van KYDON).", "gap_one": "{{count}} dag van de laatste 35 is onbekend: daarom is er geen belastingsverhouding (eentonigheid en toename hebben de laatste 7 dagen nodig). Rustdagen voer je in het dagboek in.", "gap_other": "{{count}} dagen van de laatste 35 zijn onbekend: daarom is er geen belastingsverhouding (eentonigheid en toename hebben de laatste 7 dagen nodig). Rustdagen voer je in het dagboek in.", "gapLink": "Naar het dagboek",
         "note": "Vorm = fitheid min vermoeidheid (Banister, 42 en 7 dagen). Belasting is duur maal hartslagfractie in het kwadraat.",
         "estimated": "Bij {{n}} sessies zonder hartslag is de belasting geschat."
       },
@@ -2839,7 +2852,7 @@
       "volume_jump": {
         "lead": "Je omvang is",
         "accent": "gesprongen",
-        "text": "De laatste week lag {{pct}} procent boven het gemiddelde ervoor: {{km}} km. KYDON-regel, niet wetenschappelijk getoetst: Let na zo’n sprong extra op klachten."
+        "text": "De laatste week lag {{pct}} procent boven het gemiddelde ervoor: {{km}} km. KYDON-regel, niet wetenschappelijk getoetst: Een aanwijzing, geen beoordeling."
       },
       "hard_too_hard": {
         "lead": "Zware sessies liggen",
@@ -7247,6 +7260,7 @@
     "reversed": "Gemiddeld was het in je eerdere metingen de andere kant."
   },
   "formulaText": {
+    "race_station_change": {"formula": "Tijd van een station tegen je eigen mediaan van eerdere simulaties; «langzamer»/«sneller» pas vanaf zes vergelijkbare simulaties en alleen als de twee meest recente meer dan je eigen spreiding en meer dan 3 % afwijken", "note": "De ondergrens van 3 %, het minimum van zes en de bevestiging door twee simulaties zijn eigen keuzes van deze app zonder bron. De 3 % geldt alleen als je eigen spreiding kleiner is. Te vervangen door een gepubliceerde meetfout per station."},
     "run_race_riegel": {"formula": "t2 = t1 · (d2 / d1)^k; k: mannen 1,07732, vrouwen 1,08283, mannen vanaf 40 jaar 1,05352, zonder opgegeven geslacht 1,06", "note": "Exponent per groep uit Riegels tabel; vrouwen vanaf 40 jaar hebben geen eigen groep (waarde van de vrouwen), zonder opgegeven geslacht de gebruikelijke benadering 1,06. Uit de langste wedstrijd van de twaalf maanden. Samen met de VDOT-tijd levert dit een marge op; een kans in procenten is er niet. Op de marathon bij recreatieve lopers vaak minstens 10 minuten te snel (Vickers & Vertosick 2016). De marge gebruikt de sterkste loop en de langste wedstrijd van de twaalf maanden.", "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tabel 1 (weergegeven bij Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"},
     "run_form_banister": {"formula": "Fitheid: exponentieel gewogen gemiddelde met factor 1/42; vermoeidheid: met 1/7; vorm = fitheid − vermoeidheid (beide gewichten 1); start: gemiddelde van de eerste 28 dagen", "note": "Het impuls-responsmodel is gepubliceerd. Deze versie zet beide gewichten op 1 en de tijdconstanten op de praktijkconventie van 42/7 dagen, in plaats van ze per atleet aan prestaties aan te passen — dit is de vereenvoudigde vorm uit de trainingspraktijk, geen individueel bepaald model. Hellard et al. (2006) vonden zelfs bij aangepaste modellen zeer ruime betrouwbaarheidsintervallen van de parameters. De woordgrenzen van de vorm (−25, −10, +5, +15) zijn door deze app vastgelegd. Pas getoond vanaf 28 dagen verloop (eigen grens).", "reference": "Banister et al. (1975), A systems model of training for athletic performance; beperkingen: Hellard et al. (2006), J Sports Sci 24(5):509–520"},
     "run_load": {"formula": "Uren · hartslagaandeel² · 100 met hartslagaandeel = (gemiddelde hartslag − rusthartslag) / (drempelhartslag − rusthartslag); zonder hartslag uren · factor² · 100 (kracht 0,55, fietsen 0,65, wandelen 0,6, hardlopen 0,75, trail 0,8, overig 0,6)", "note": "Geïnspireerd op het TRIMP-idee (Banister 1991); het gekwadrateerde hartslagaandeel en de factoren zonder hartslag zijn door deze app vastgelegd. Erbij staat hoeveel trainingen zo geschat zijn."},
@@ -7259,24 +7273,24 @@
     "hrv_rmssd_ms": {"formula": "Wortel uit het gemiddelde van de gekwadrateerde verschillen tussen opeenvolgende RR-intervallen, na 30 s inslingeren, minstens 60 s beoordeeld", "note": "Alleen tegen je eigen bandbreedte gelezen. Meetmoment, lichaamshouding en apparaat verschuiven de waarde sterk — meet daarom altijd op dezelfde manier.", "reference": "Task Force of the ESC and NASPE (1996); Plews et al. (2013)"},
     "sinclair_points": {"formula": "Geschatte 1RM van de losse oefening × 10^(A · (log10(lichaamsmassa / b))²) onder b, anders × 1; A en b 2021–2024, bij vrouwen b = 153,655 uit 2017–2020 (afwijking onder 0,1 %)", "note": "Momenteel uitgeschakeld (retiredMetrics.ts). De formule is bedoeld voor de tweekamp. Hier staat een geschatte losse oefening; niet met officiële Sinclair-punten vergelijken. Voor 2025–2028 zijn er nieuwe tabellen, de app rekent nog met 2021–2024.", "reference": "Tabellen van de Alberta Weightlifting Association en BC Weightlifting (secundaire bronnen; IWF-document niet ingezien)"},
     "avg_power_w": {"formula": "Roeien: watt = 2,80 / (seconden per meter)³", "note": "Definitie van de ergometerfabrikant, geldt voor Concept2-ergometers. Andere ergometers rekenen anders; waarden van verschillende apparaten zijn niet vergelijkbaar.", "reference": "Concept2, omrekening van tempo naar watt (opgave van de fabrikant)"},
-    "typical_error_percent": {"formula": "s = √(Σ verschil² / 2(n − 1)) uit opeenvolgende eerdere metingen, in procent van het gemiddelde; meer dan schommeling pas boven t(0,975) · s · √(1 + 1/k) tegenover het gemiddelde van k eerdere metingen, minstens één afleesstap", "note": "Hopkins bepaalt de typische fout uit herhaalde metingen zonder training ertussen. Hier komt ze uit het verloop: één losse sprong maakt haar groter, een gelijkmatige stijging niet. De drempel is door de app vastgelegd, niet door de bron; de t-waarde houdt rekening met de onzekere schatting uit weinig metingen. Vanaf vier eerdere metingen.", "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"},
+    "typical_error_percent": {"formula": "s = √(Σ verschil² / 2(n − 1)) uit opeenvolgende eerdere metingen, in procent van het gemiddelde; meer dan schommeling pas boven t(0,975) · s · √(1 + 1/k) tegenover het gemiddelde van k eerdere metingen, minstens één afleesstap", "note": "Hopkins bepaalt de typische fout uit herhaalde metingen zonder training ertussen. Hier komt ze uit het verloop: één losse sprong maakt haar groter, een langzame, gelijkmatige stijging nauwelijks. De drempel is door de app vastgelegd, niet door de bron; de t-waarde houdt rekening met de onzekere schatting uit weinig metingen. Vanaf vier eerdere metingen.", "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"},
     "run_volume_jump": {"formula": "Laatste afgesloten week vanaf 30 km meer dan 30 % boven het gemiddelde van de vier weken ervoor", "note": "Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747. Exploratief cohort met beginnende lopers: meer dan 30 % toename ging samen met meer omvanggerelateerde blessures (HR 1,59; 95 %-BI 0,96–2,66, niet significant). De vergelijkingsbasis van vier weken en de ondergrens van 30 km zijn door deze app vastgelegd. Een aanwijzing, geen risicowaarde."},
-    "run_taper_projection": {"formula": "Vanaf 14 dagen voor de wedstrijd belasting 55 % van de gemiddelde dagbelasting van de laatste 28 dagen, vormmodel zoals run_form_banister", "note": "Bosquet: twee weken, omvang met 41–60 % verlaagd, intensiteit behouden. De verlaging in één stap in plaats van exponentieel is een vereenvoudiging van deze app; het getal is een modelprojectie, geen voorschrift.", "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"},
-    "lactate_threshold_4mmol": {"formula": "Lineaire interpolatie tussen de trappen die 4 mmol/l insluiten; gelezen in trapvolgorde (eerste stijging boven 4 mmol/l)", "note": "Vaste drempel, geen individuele. Bij duurgetrainden ligt de maximale lactaat-steady-state vaak onder 4 mmol/l. Een methode met individuele drempel vraagt meer trappen en een curvefit.", "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"},
-    "e1rm_block_compare": {"formula": "Gemiddelde van de beste e1RM per trainingsdag, 28 dagen tegen de 28 dagen ervoor; verschil pas boven de eigen detectiegrens (de grootste van twee spreidingen, per blok hoogstens vier dagen meegerekend), minstens één herhaling", "note": "KYDON-regel, niet wetenschappelijk getoetst. De vensters en het minimumaantal trainingsdagen (vier eerder, twee recent) zijn door de app vastgelegd. De begrenzing tot vier dagen houdt er rekening mee dat aangrenzende dagen samenhangen."},
-    "hrv_artifact_rule": {"formula": "RR buiten 300–2000 ms of meer dan 20 % afwijking van het vorige geldige interval geldt als artefact; boven 5 % artefacten is de meting niet te beoordelen", "note": "In de HRV-praktijk gebruikelijke afspraken, maar geen norm. Te vervangen door een gepubliceerde correctiemethode (bijv. Lipponen & Tarvainen 2019) als de meting verder gaat dan korte metingen in de ochtend."},
-    "d_prime_m": {"formula": "Snijpunt met de as van de rechte afstand = CS · tijd + D′; in de 3-minutentest: afstand boven CS", "note": "Slecht reproduceerbaar (CV 13 %, Galbraith 2014; SEM 27 % in de 3-minutentest, Busso 2024) en geen maat voor de anaerobe capaciteit (Zagatto & Gobatto 2012). Alleen als ruwe waarde getoond, zonder beoordeling.", "reference": "Monod & Scherrer (1965); Pettitt, Jamnick & Clark (2012); Galbraith et al. (2014); Busso et al. (2024)"},
-    "cs_see_m": {"formula": "Standaardfout van de schatting van de lineaire regressie van afstand tegen tijd, vanaf drie lopen", "note": "Bij twee lopen is die er niet — de rechte gaat door beide punten.", "reference": "Galbraith et al. (2014)"},
+    "run_taper_projection": {"formula": "Vanaf 14 dagen voor de wedstrijd belasting 55 % van de gemiddelde dagbelasting van de laatste 28 dagen, vormmodel zoals run_form_banister", "note": "Bosquet: twee weken, omvang met 41–60 % verlaagd, intensiteit behouden. De verlaging in één stap in plaats van exponentieel is een vereenvoudiging van deze app; het getal is een modelprojectie, geen voorschrift. Wordt momenteel op geen enkel scherm getoond.", "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"},
+    "lactate_threshold_4mmol": {"formula": "Lineaire interpolatie tussen de trappen die 4 mmol/l insluiten; gelezen in trapvolgorde (eerste stijging boven 4 mmol/l)", "note": "Vaste drempel, geen individuele. De maximale lactaat-steady-state ligt afhankelijk van persoon en sport onder of boven 4 mmol/l. Een methode met individuele drempel vraagt meer trappen en een curvefit. Wordt momenteel op geen enkel scherm getoond.", "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"},
+    "e1rm_block_compare": {"formula": "Gemiddelde van de beste e1RM per trainingsdag, 28 dagen tegen de 28 dagen ervoor; verschil pas boven de eigen detectiegrens (de grootste van twee spreidingen, per blok hoogstens vier dagen meegerekend), minstens één herhaling", "note": "KYDON-regel, niet wetenschappelijk getoetst. De vensters en het minimumaantal trainingsdagen (vier eerder, twee recent) zijn door de app vastgelegd. De begrenzing tot vier dagen houdt er rekening mee dat aangrenzende dagen samenhangen. Hangen aangrenzende dagen sterk samen, dan komen valse alarmen toch vaker voor; de begrenzing verzacht dat alleen."},
+    "hrv_artifact_rule": {"formula": "RR buiten 300–2000 ms of meer dan 20 % afwijking van het vorige geldige interval (aan het begin: van de mediaan van de eerste vijf slagen) geldt als artefact; boven 5 % artefacten is de meting niet te beoordelen", "note": "In de HRV-praktijk gebruikelijke afspraken, maar geen norm. Te vervangen door een gepubliceerde correctiemethode (bijv. Lipponen & Tarvainen 2019) als de meting verder gaat dan korte metingen in de ochtend. De starre grens van 20 % verwerpt bij sterke schommeling door de ademhaling, vooral bij jongeren en bij hoge HRV, ook zuivere metingen (Karlsson et al. 2012, doi 10.1186/1475-925X-11-2)."},
+    "d_prime_m": {"formula": "Snijpunt met de as van de rechte afstand = CS · tijd + D′; in de 3-minutentest: afstand boven CS", "note": "Slecht reproduceerbaar (CV 13 %, Galbraith 2014; SEM 27 % in de 3-minutentest, Busso 2024) en geen maat voor de anaerobe capaciteit (Zagatto & Gobatto 2012). Alleen als ruwe waarde getoond, zonder beoordeling. Ook de validiteit is zwak: veld tegenover loopband 88 m schattingsfout zonder significant verband (Galbraith 2014, 10 lopers); de bevinding over de anaerobe capaciteit komt uit het tafeltennis met 9 personen.", "reference": "Monod & Scherrer (1965); Pettitt, Jamnick & Clark (2012); Galbraith et al. (2014); Busso et al. (2024)"},
+    "cs_see_m": {"formula": "Standaardfout van de schatting van de lineaire regressie van afstand tegen tijd, vanaf drie lopen", "note": "Bij twee lopen is die er niet — de rechte gaat door beide punten. Het genoemde werk onderbouwt de veldtest met drie lopen, niet dit kengetal.", "reference": "Galbraith et al. (2014)"},
     "mas_kmh": {"formula": "Afstand in 5 min / 300 s · 3,6", "note": "Meetfout bij herhaling: SEM 0,15–0,34 km/u (Dabonneville 2003). Validiteit: r = 0,94 tegenover de MAS op de loopband (Berthon 1997). Een VO2max wordt er bewust niet uit geschat — Berthon en collega’s achten dat niet nauwkeurig genoeg.", "reference": "Dabonneville et al. (2003); Berthon et al. (1997)"},
-    "vo2max_ift_ml_kg_min": {"formula": "28,3 − 2,15·G − 0,741·leeftijd − 0,0357·massa + 0,0586·leeftijd·V_IFT + 1,03·V_IFT (G = 1 mannen, 2 vrouwen)", "note": "Een schatting. Validiteit tegenover spiro-ergometrie bij voetballers: standaardfout 4,9 ml/kg/min, bias +4,1 (Cheng 2025) — geen meetfout tussen testdagen. Vereist leeftijd, geslacht en lichaamsgewicht.", "reference": "Buchheit (2008); toetsing van de validiteit: Cheng et al. (2025)"},
-    "ruffier_index": {"formula": "(rusthartslag + hartslag na 30 squats + hartslag na 1 min − 200) / 10", "note": "Alleen de index. Klassegrenzen zijn in de primaire literatuur niet te vinden; het verband met de duurprestatie is zwak (r = −0,40, Sartor et al. 2016).", "reference": "Ruffier (1950)"},
-    "dickson_index": {"formula": "((hartslag na belasting − 70) + 2 · (hartslag na 1 min − rusthartslag)) / 10", "note": "Alleen de index, geen klassen (zie ruffier_index).", "reference": "Dickson (1950); Sartor et al. (2016)"},
+    "vo2max_ift_ml_kg_min": {"formula": "28,3 − 2,15·G − 0,741·leeftijd − 0,0357·massa + 0,0586·leeftijd·V_IFT + 1,03·V_IFT (G = 1 mannen, 2 vrouwen)", "note": "Een schatting. Validiteit tegenover spiro-ergometrie bij voetballers: standaardfout 4,9 ml/kg/min, bias +4,1 (Cheng 2025) — geen meetfout tussen testdagen. De vergelijking komt van spelers van rond de 16 jaar (Buchheit 2008); al bij 19,5 jaar lag ze gemiddeld ongeveer 4 ml/kg/min te hoog, en voor andere leeftijdsgroepen is ze niet getoetst. Vereist leeftijd, geslacht en lichaamsgewicht.", "reference": "Buchheit (2008); toetsing van de validiteit: Cheng et al. (2025)"},
+    "ruffier_index": {"formula": "(rusthartslag + hartslag na 30 squats + hartslag na 1 min − 200) / 10", "note": "Alleen de index. Klassegrenzen zijn in de primaire literatuur niet te vinden.", "reference": "Ruffier (1950)"},
+    "dickson_index": {"formula": "((hartslag na belasting − 70) + 2 · (hartslag na 1 min − rusthartslag)) / 10", "note": "Alleen de index, geen klassen (zie Ruffier-index). Het verband met de absolute VO2max is zwak (r = −0,40, Sartor et al. 2016, 81 gezonde personen).", "reference": "Dickson (1950); Sartor et al. (2016)"},
     "stair_power_w": {"formula": "Lichaamsmassa · 9,81 · hoogte tussen trede 3 en 9 / tijd", "note": "Helling en trap geven waarden die ongeveer 9 % verschillen (Huskey 1989) — een verschil in de soort klim, geen meetfout. Daarom apparaatafhankelijk. De formule bevoordeelt zware atleten (Nedeljkovic 2007).", "reference": "Margaria, Aghemo & Rovelli (1966); Kalamen (1968); Huskey et al. (1989)"},
     "rsi_m_s": {"formula": "Spronghoogte (m) / grondcontacttijd (s); hoogte uit de vluchttijd h = g·t²/8 als het meetsysteem die levert", "note": "CV 2–3 % bij 20–50 cm valhoogte, gemeten binnen één dag (Markwick 2015) — geen meetfout tussen testdagen; voor 30 cm is geen waarde onderbouwd. Waarden van verschillende valhoogtes zijn niet vergelijkbaar.", "reference": "Young (1995); Bosco, Luhtanen & Komi (1983); Markwick et al. (2015)"},
     "bosco_power_w_per_kg": {"formula": "g² · totale vluchttijd · testduur / (4 · sprongen · (testduur − totale vluchttijd))", "note": "Reproduceerbaarheid r = 0,95; meetfout in W/kg niet gepubliceerd.", "reference": "Bosco, Luhtanen & Komi (1983)"},
-    "pmax_w_per_kg_fv": {"formula": "Per belasting F = m·g·(h/hPO + 1), v = √(g·h/2); rechte F(v) over alle belastingen; Pmax = F0 · v0 / 4", "note": "Grote meetfout (Sfv CV 14–30 %, Lindberg 2021). Het optimale profiel en de FV-disbalans ontbreken bewust tot de oorspronkelijke vergelijking is gecontroleerd.", "reference": "Samozino et al. (2008, 2014)"},
+    "pmax_w_per_kg_fv": {"formula": "Per belasting F = m·g·(h/hPO + 1), v = √(g·h/2); rechte F(v) over alle belastingen; Pmax = F0 · v0 / 4", "note": "Bij Lindberg (2021), met vijf belastingen tot 80 kg, varieerde Pmax met 4,4–5,8 % (vluchttijdmethode); voor twee belastingen is dat niet onderbouwd. De fout is groot bij de helling (CV 14–30 %) en v0. Liggen de spronghoogtes dicht bij elkaar, dan wordt Pmax sterk overschat. Het optimale profiel en de FV-disbalans ontbreken bewust tot de oorspronkelijke vergelijking is gecontroleerd.", "reference": "Samozino et al. (2008, 2014)"},
     "speed_reserve_ratio": {"formula": "ASR = MSS − MAS; SRR = MSS / MAS (als MSS dient de gemiddelde snelheid van de vliegende 20 m-sprint, MAS uit de 5-minutenloop)", "note": "Alleen de getallen. Gepubliceerde profielgrenzen gelden alleen voor mannelijke middenafstandslopers op eliteniveau; vezeltypes kunnen er niet uit worden afgeleid.", "reference": "Sandford et al. (2019, 2021)"},
-    "eccentric_utilization_ratio": {"formula": "CMJ-hoogte / squat-jumphoogte", "note": "Een verhouding zonder beoordeling; een betrouwbaarheid is niet gepubliceerd. Beide sprongen moeten bij voorkeur van dezelfde dag en hetzelfde meetsysteem komen.", "reference": "McGuigan et al. (2006)"},
+    "eccentric_utilization_ratio": {"formula": "CMJ-hoogte / squat-jumphoogte", "note": "Een verhouding zonder beoordeling; de betrouwbaarheid is weinig onderzocht (Newbould 2025, 17 vrouwen: ICC 0,74, CV 4,4 %). Beide sprongen moeten bij voorkeur van dezelfde dag en hetzelfde meetsysteem komen.", "reference": "McGuigan et al. (2006)"},
     "cs_intensity_domains": {"formula": "matig tot 82,3 % CS, zwaar tot CS, daarboven zeer zwaar", "note": "Alleen deze twee grenzen zijn onderbouwd. Vaste zones in procenten van CS (bijv. 65/76/87/96/102/112 %) zijn niet gepubliceerd.", "reference": "Hunter et al. (2024); Poole et al. (2016)"},
     "vo2max_ml_kg_min": {
       "reference": "Cooper (1968), JAMA 203(3):201–204; Léger, Mercier, Gadoury & Lambert (1988), J Sports Sci 6(2):93–101",
@@ -7357,11 +7371,11 @@
     "load_monotony": {
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115",
       "formula": "Sessiebelasting = duur (min) × sessie-RPE; monotonie = gemiddelde van de dagbelastingen / standaarddeviatie over 7 dagen (alle zeven dagen, anders geen waarde); strain = weekbelasting × monotonie. Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit",
-      "note": "Het dagboek vraagt alle zeven dagen met invoer en volledige RPE: een ontbrekende dag is geen rustdag, een rustdag is een invoer zonder training. De loopanalyse gebruikt de op hartslag gebaseerde belasting en telt dagen zonder activiteit als 0. KYDON-regel, niet wetenschappelijk getoetst: variëren de dagen minder dan 5 % van het gemiddelde, dan is er geen waarde. Standaarddeviatie met n; de bron legt dat niet vast. Foster noemt geen algemene grenzen, alleen individueel herkenbare."
+      "note": "Het dagboek vraagt alle zeven dagen met invoer en volledige RPE: een ontbrekende dag is geen rustdag, een rustdag is een invoer zonder training. De loopanalyse gebruikt de op hartslag gebaseerde belasting ; ook daar is een dag zonder activiteit alleen een rustdag als die zo in het dagboek staat. KYDON-regel, niet wetenschappelijk getoetst: variëren de dagen minder dan 5 % van het gemiddelde, dan is er geen waarde. Standaarddeviatie met n; de bron legt dat niet vast. Foster noemt geen algemene grenzen, alleen individueel herkenbare."
     },
     "acute_chronic_ratio": {
       "reference": "Kritiek: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Dagboek: gemiddelde van de laatste 7 dagen / gemiddelde van de laatste 28 dagen (gekoppeld), alleen als alle 28 dagen bekend zijn (een rustdag is een invoer zonder training; geen invoer of een training zonder RPE is onbekend); is de huidige dag nog open, dan eindigt het venster gisteren. Lopen: belasting van de laatste 7 dagen / weekgemiddelde van de 28 dagen ervoor (ontkoppeld), vanaf 35 dagen na de eerste loop. Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit",
+      "formula": "Dagboek: gemiddelde van de laatste 7 dagen / gemiddelde van de laatste 28 dagen (gekoppeld), alleen als alle 28 dagen bekend zijn (een rustdag is een invoer zonder training; geen invoer of een training zonder RPE is onbekend); is de huidige dag nog open, dan eindigt het venster gisteren. Lopen: belasting van de laatste 7 dagen / weekgemiddelde van de 28 dagen ervoor (ontkoppeld), vanaf 35 dagen inclusief de eerste activiteit, en alleen als alle 35 dagen bekend zijn (een activiteit of een in het dagboek ingevoerde rustdag; hoogstens de huidige dag is open). Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit",
       "note": "Alleen beschrijvend, zonder bandbreedte en zonder stoplicht. Impellizzeri et al. (2020): geen bewijs dat sturen op het quotiënt blessures voorkomt; de gekoppelde vorm levert schijncorrelaties op (Lolli 2019). De twee versies in het product zijn niet hetzelfde getal."
     },
     "readiness_band": {

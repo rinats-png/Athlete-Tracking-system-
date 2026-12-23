@@ -205,7 +205,9 @@
     "equipmentNoneDoable": "Niets hiervan is met dit materiaal te meten. Eén item erbij en de catalogus vult zich weer.",
     "attachToOpen": "Meetellen bij de open sessie \"{{title}}\". Zonder vinkje blijft het resultaat een losse test en blijft de sessie open.",
     "phaseSet": "Serie {{n}} van {{of}}",
-    "phaseRest": "Rust"
+    "phaseRest": "Rust",
+    "splitTime": "Meetstuk uit de tussentijden: {{time}} s",
+    "splitHint": "Vul de tijd van het meetstuk in, of beide tussentijden van een sprint van 40 m."
   },
   "history": {
     "title": "Historie",
@@ -403,6 +405,27 @@
     "punchType": "Stoottype",
     "bodySide": "Lichaamszijde",
     "pullGrip": "Greep",
+    "raceTime": "Soort tijd",
+    "brakeLoad": "Remlast",
+    "stopRule": "Stopregel",
+    "pushUpForm": "Vorm van de push-up",
+    "workoutLoad": "Last van de workout",
+    "liftEvent": "Waar getild",
+    "liftGear": "Uitrusting",
+    "dopingTested": "Dopingcontrole",
+    "broncoForm": "Uitvoering",
+    "rugbyPosition": "Positie (rugby union)",
+    "lineRule": "Keren bij de lijn",
+    "rowForm": "Uitvoering",
+    "pressExercise": "Drukoefening",
+    "carryForm": "Gewicht en afstand",
+    "jumpForm": "Berekening",
+    "fvForm": "Verloop",
+    "lactateForm": "Stappen en drempel",
+    "dragFactor": "Drag factor (te zien op het toestel)",
+    "split20S": "Tijd op 20 m",
+    "split40S": "Tijd op 40 m",
+    "flyingRunUp": "Aanloop",
     "turnLeftS": "Tijd, draai op het linkerbeen",
     "turnRightS": "Tijd, draai op het rechterbeen"
   },
@@ -429,6 +452,7 @@
     "totalThrows": "Totaal worpen",
     "grip_relative": "Knijpkracht per lichaamsgewicht",
     "grip_asymmetry_percent": "Knijpkracht-asymmetrie",
+    "grip_mean_kg": "Knijpkracht, gemiddelde van beide handen",
     "load_relative": "Belasting per lichaamsgewicht",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP per kg",
@@ -496,6 +520,9 @@
     "lactate_threshold_4mmol": "Lactaatdrempel 4 mmol/l",
     "readiness_band": "Paraatheid ten opzichte van je eigen bandbreedte",
     "e1rm_block_compare": "e1RM-blokvergelijking",
+    "race_station_change": "Kleinste verandering per station",
+    "press10RmKg": "Press 10RM",
+    "rsi": "Reactieve krachtindex (RSI)",
     "reps": "Herhalingen",
     "durationSeconds": "Tijd",
     "peakForceN": "Piekkracht",
@@ -531,6 +558,12 @@
     "notANumber": "Geen eenduidig getal – bijv. {{example}}",
     "date": "Vul een geldige datum in",
     "choice": "Kies een van de mogelijkheden",
+    "splitBoth": "Vul beide tussentijden in",
+    "splitOrder": "De tijd op 40 m moet groter zijn dan de tijd op 20 m",
+    "splitConflict": "De tijd past niet bij de tussentijden. Vul maar een van beide in",
+    "splitRunUp": "Bij tussentijden is de aanloop 20 m uit stand. Pas de aanloop aan",
+    "carryMismatch": "Het gewicht of de afstand past niet bij 2 × 18 kg en 4 × 22,86 m (91 m). Zo is er geen vergelijking.",
+    "rsiMismatch": "De index past niet bij spronghoogte en contacttijd. Bedoeld is hoogte in meters gedeeld door contacttijd in seconden. Zo is er geen vergelijking.",
     "flightPerJump": "Meer dan 1 s vluchttijd per sprong kan niet. Controleer het aantal sprongen en de vluchttijd."
   },
   "attempts": {
@@ -712,9 +745,13 @@
       "anchor_only": "De bron noemt slechts één ankerwaarde, geen verdeling — dat toont een afstand, geen niveau.",
       "median_only": "De bron noemt alleen de groepsmediaan, geen spreiding — dat toont een afstand, geen niveau.",
       "orientation_only": "Het protocol of de groep van de bron past niet precies bij je meting. De vergelijking staat er daarom alleen ter oriëntatie, met een opmerking over het verschil — een niveau volgt daar niet uit.",
+      "small_sample": "De vergelijkingsgroep telt maar 30 tot 49 personen. Daarom zie je alleen de middelste waarde als grove oriëntatie; een niveau of rang zou met zo weinig personen niet betrouwbaar zijn.",
+      "field_only": "Er wordt alleen vergeleken met mensen die aan wedstrijden hebben meegedaan, niet met iedereen die traint. Daarom staat hier de vergelijking met het wedstrijdveld, maar geen niveau.",
+      "sample_unproven": "Voor deze meting zijn er vergelijkingswaarden, maar de groep is te klein of de bron toont niet aan hoeveel verschillende personen erin zitten. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
       "comparison_locked": "Voor deze test bestaat een gepubliceerde norm, maar het protocol wijkt af van dat van de app — een vergelijking zou niet geldig zijn. De waarde blijft vergelijkbaar met jezelf.",
       "license_pending": "Voor deze groep bestaat een gepubliceerde norm, maar het gebruik is niet geklaard — ze wordt niet getoond. De waarde blijft vergelijkbaar met jezelf.",
       "reference_withdrawn": "De eerdere vergelijkingswaarde voor deze test is ingetrokken: de controle van de bron bevestigde die niet voor deze groep. De waarde blijft vergelijkbaar met jezelf.",
+      "data_doubt": "Er zijn vergelijkingswaarden voor deze test, maar er bestaat twijfel over de oorspronkelijke gegevens van de bron die niet kon worden weggenomen. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
       "old_protocol": "Gemeten volgens een eerdere instructie — geen beoordeling ten opzichte van referentiewaarden.",
       "no_level": "De vergelijkingswaarden gelden voor een bepaald prestatieniveau. In je profiel staat er geen voor deze sport.",
       "no_position": "De vergelijkingswaarden gelden voor een bepaalde positie of discipline. In je profiel staat er geen voor deze sport.",
@@ -1344,8 +1381,8 @@
       "energy": "Gem. energie 7 d",
       "weight": "Gem. gewicht 7 d",
       "load": "Belasting 7 d",
-      "vs28": "Gem. 28 d: {{value}}",
-      "noBase": "geen vergelijking: in de 28 dagen ontbreken gegevens",
+      "vs28": "Gem. van de 4 weken ervoor: {{value}}",
+      "noBase": "geen vergelijking: in de 4 weken ervoor ontbreken gegevens",
       "completeness": "{{pct}} % van de laatste 14 dagen vastgelegd"
     },
     "signals": {
@@ -1560,7 +1597,7 @@
     "domains": "Matig tot {{moderate}} per km, zwaar tot {{heavy}} per km, sneller is zeer zwaar.",
     "combined": "Uit twee tests",
     "combinedSub": "Kengetallen die twee metingen combineren.",
-    "speedReserve": "Sprint {{mss}} km/u (vliegende 20 m), aeroob {{mas}} km/u (5-minutenloop).",
+    "speedReserve": "Sprint Ø {{mss}} km/u (vliegende 20 m), aeroob {{mas}} km/u (5-minutenloop).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, op {{date}}.",
     "combinedNote": "Alleen de getallen en hun formule. Gepubliceerde grenzen bestaan alleen voor afzonderlijke groepen — daarom deelt de app hier niets in."
@@ -1855,11 +1892,13 @@
     "suggestion": "Voorstel: {{variant}}. Daarvoor bestaan onderbouwde vergelijkingswaarden.",
     "posture": {
       "1": "Zittend",
-      "2": "Staand"
+      "2": "Staand",
+      "3": "Staand, arm gestrekt"
     },
     "holdSeconds": {
       "2": "2 s",
-      "3": "3 s"
+      "3": "3 s",
+      "4": "4 s"
     },
     "takeOff": {
       "1": "Uit stand",
@@ -1879,6 +1918,92 @@
       "1": "Bovenhands",
       "2": "Neutrale greep",
       "3": "Onderhands"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Officiële wedstrijd",
+      "2": "Test of training"
+    },
+    "brakeLoad": {
+      "75": "7,5 % van het lichaamsgewicht",
+      "90": "9 % van het lichaamsgewicht",
+      "100": "10 % van het lichaamsgewicht"
+    },
+    "stopRule": {
+      "1": "Eerste daling van de heupen",
+      "2": "Eén correctie toegestaan"
+    },
+    "workoutLoad": {
+      "1": "Zoals voorgeschreven",
+      "2": "Aangepast"
+    },
+    "liftEvent": {
+      "1": "Wedstrijd, drie lifts",
+      "2": "Wedstrijd, alleen deze lift",
+      "3": "Test of training"
+    },
+    "liftGear": {
+      "1": "Raw (kniesleeves toegestaan)",
+      "2": "Met kniebandages of ondersteunend pak"
+    },
+    "dopingTested": {
+      "1": "Categorie met dopingcontrole",
+      "2": "Niet als gecontroleerd vermeld"
+    },
+    "pushUpForm": {
+      "1": "40 s, gestrekt lichaam",
+      "2": "40 s, op de knieën",
+      "3": "Zonder tijdslimiet, gestrekt lichaam",
+      "4": "Zonder tijdslimiet, op de knieën"
+    },
+    "broncoForm": {
+      "1": "Gras, schoenen met noppen, bij elke keer een voet op de lijn",
+      "2": "Anders"
+    },
+    "rugbyPosition": {
+      "1": "Eerste rij (props, hooker)",
+      "2": "Tweede rij",
+      "3": "Derde rij",
+      "4": "Halfbacks (scrumhalf, flyhalf)",
+      "5": "Centers",
+      "6": "Wings en fullback"
+    },
+    "lineRule": {
+      "1": "Beide voeten over de lijn",
+      "2": "Lijn alleen aangeraakt"
+    },
+    "rowForm": {
+      "1": "Stang op heuphoogte, hielen op de vloer",
+      "2": "Aangepaste pull-up: borst tot een band 20 cm onder de stang"
+    },
+    "pressExercise": {
+      "1": "Bankdrukken met de halterstang",
+      "2": "Andere drukoefening"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, neerzetten toegestaan",
+      "2": "Ander gewicht of andere afstand"
+    },
+    "jumpForm": {
+      "1": "Gemiddelde van alle 10 sprongen",
+      "2": "Gemiddelde van de 5 beste van 10 sprongen"
+    },
+    "fvForm": {
+      "1": "Wrijvingsergometer, 4 × 7 s tegen 2, 3, 4 en 5 kg",
+      "2": "Anders"
+    },
+    "lactateForm": {
+      "1": "Loopband 0%, vanaf 7,2 km/u, +1,8 km/u per 3 min, drempel 4 mmol/l",
+      "2": "Loopband 1%, vanaf 8,6 km/u, +1,4 km/u per 5 min, drempel volgens aangepaste Dmax",
+      "3": "Anders"
+    },
+    "flyingRunUp": {
+      "1": "20 m uit stand",
+      "2": "30 m uit stand",
+      "3": "Andere aanloop"
     }
   },
   "assessments": {

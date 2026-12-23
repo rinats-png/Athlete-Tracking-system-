@@ -19,6 +19,9 @@ Vor dem Versand zu entscheiden:
 | 5 | Autoren 1,5-Meilen-Datensatz | Auskunft | Englisch |
 | 6 | Autoren Shuttle-Run Barcelona | Auskunft | Englisch |
 | 7 | Autoren CMJ-Datensatz Schottland | Auskunft | Englisch |
+| 8 | Autoren DAFIS (20-m-Shuttle-Run) | Auskunft | Englisch |
+| 9 | Autoren MoMo (Standweitsprung) | Auskunft | Deutsch |
+| 10 | Autoren Sportstudierende Valencia | Auskunft | Englisch |
 
 ---
 
@@ -284,6 +287,105 @@ the source. In our analysis the 2005/06 countermovement jump values are almost a
 5. Does the consent given by players or guardians cover such reuse?
 
 We would use only aggregated values by age group, never individual rows. Thank you.
+
+Yours sincerely,
+[Your name]
+[Role, organisation]
+
+---
+
+## 8. DAFIS, 20-m-Shuttle-Run
+
+| | |
+|---|---|
+| Veröffentlichung | Iglesias-Soler u. a. 2021, [10.3389/fpsyg.2021.627834](https://doi.org/10.3389/fpsyg.2021.627834), CC BY 4.0 |
+| Belegt | Perzentile je Lebensjahr, Personen beim Shuttle-Run nur als Summe über 10 bis 18 Jahre: 4837 Jungen und 4886 Mädchen laut Zusatztabellen der Schwesterarbeit [10.3390/ijerph19073963](https://doi.org/10.3390/ijerph19073963). Unsere frühere Angabe 4868 und 4916 war im Artikeltext nicht wiederzufinden; vor dem Versand an den Tabellen prüfen |
+| Wirkung | Ohne Personenzahl je Lebensjahr zeigt KYDON keinen Fremdvergleich |
+| Empfänger | korrespondierende Person laut Artikelseite |
+
+**To:** [Corresponding author as stated on the article page]
+**From:** [Your name], [Organisation], [Postal address], [Contact e-mail]
+**Date:** [Date]
+
+**Subject:** Sample size per year of age, 20 m shuttle run, DAFIS percentiles (fpsyg.2021.627834)
+
+Dear Colleague,
+
+[Product name] is a commercial performance diagnostics application. We would like to show the published 20 m shuttle run percentiles, cited to
+your article under CC BY 4.0. We only show percentiles where the number of people in the group is known.
+
+1. How many boys and how many girls had a valid 20 m shuttle run result at each year of age from 10 to 18?
+2. Does each person count once per table, or can someone appear at more than one age?
+3. Were the percentiles calculated per year of age or smoothed across ages?
+
+Totals per year are sufficient; we do not ask for individual data. Thank you for your time.
+
+Yours sincerely,
+[Your name]
+[Role, organisation]
+
+---
+
+## 9. MoMo, Standweitsprung
+
+| | |
+|---|---|
+| Veröffentlichung | Niessner u. a. 2020, [10.3389/fpubh.2020.00458](https://doi.org/10.3389/fpubh.2020.00458), CC BY 4.0 |
+| Belegt | Perzentile je Lebensjahr; Personen nur je Altersband (Zusatzdatei Tab. 1), insgesamt und nicht je Test |
+| Wirkung | Ohne Personenzahl je Lebensjahr zeigt KYDON keinen Fremdvergleich |
+| Empfänger | korrespondierende Person laut Artikelseite |
+
+**An:** [Korrespondierende Person laut Artikelseite]
+**Von:** [Name], [Organisation], [Anschrift], [Kontaktadresse]
+**Datum:** [Datum]
+
+**Betreff:** Personenzahl je Lebensjahr beim Standweitsprung, MoMo-Perzentile (fpubh.2020.00458)
+
+Guten Tag
+
+[Produktname] ist eine kostenpflichtige Anwendung für Leistungsdiagnostik. Wir möchten die veröffentlichten Perzentile zum Standweitsprung mit
+Quellenangabe unter CC BY 4.0 zeigen. Perzentile zeigen wir nur, wenn die Personenzahl der Gruppe bekannt ist.
+
+1. Wie viele Jungen und wie viele Mädchen hatten je Lebensjahr von 4 bis 17 einen gültigen Wert im Standweitsprung?
+2. Zählt jede Person einmal, oder gehen Wiederholungsmessungen ein?
+3. Sind die Perzentile über die Altersjahre geglättet, und gilt ein Wert für das vollendete Lebensjahr oder für das genaue Alter?
+
+Summen je Lebensjahr genügen; Einzeldaten brauchen wir nicht. Vielen Dank für Ihre Mühe.
+
+Freundliche Grüsse
+[Name]
+[Funktion, Organisation]
+
+---
+
+## 10. Sportstudierende Valencia
+
+| | |
+|---|---|
+| Datensatz | [10.5281/zenodo.18190244](https://doi.org/10.5281/zenodo.18190244), CC BY 4.0 |
+| Belegt | 123 Männer von 18 bis 24 Jahren mit Countermovement Jump und Squat Jump auf der Kontaktmatte |
+| Zweifel | Grösse und Gewicht wirken auffällig: Frauen im Mittel 176,3 cm und 64,4 kg, Männer 173,2 cm und 62,5 kg; BMI der Männer von P5 bis P95 nur 19,8 bis 21,7. Rumpfhaltezeit bei 23 aufeinanderfolgenden Männern im Median 23 s, sonst 64 bis 109 s |
+| Wirkung | beide Sprünge sind in der App gesperrt, bis das geklärt ist |
+| Empfänger | Person, die den Datensatz hinterlegt hat |
+
+**To:** [Depositor of the Zenodo record]
+**From:** [Your name], [Organisation], [Postal address], [Contact e-mail]
+**Date:** [Date]
+
+**Subject:** Questions on the field-test dataset of sport sciences students (zenodo 18190244)
+
+Dear Colleague,
+
+[Product name] is a commercial performance diagnostics application. We are examining your open dataset as a possible comparison group for the
+countermovement jump and squat jump. Before using it we would like to understand a few points.
+
+1. Were height and body mass measured or self-reported? In the file, women are on average slightly taller and heavier than men, and body mass follows height very closely.
+2. Could the columns for sex, height or body mass have been shifted, sorted or filled in later?
+3. For the countermovement jump, were the hands on the hips, and which of the two attempts was recorded?
+4. Which device was used for the Abalakov jump? The article and the protocol file seem to differ.
+5. Records 28 to 53 show much shorter trunk extension times than the others. Was the stopping rule or the tester different?
+
+We would use only aggregated values, never individual rows. Thank you for your time.
 
 Yours sincerely,
 [Your name]

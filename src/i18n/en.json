@@ -205,7 +205,9 @@
     "equipmentNoneDoable": "Nothing here can be measured with this equipment. One more item and the catalogue fills up again.",
     "attachToOpen": "Count towards the open session \"{{title}}\". Unchecked, the result stays a single test and the session stays open.",
     "phaseSet": "Set {{n}} of {{of}}",
-    "phaseRest": "Rest"
+    "phaseRest": "Rest",
+    "splitTime": "Timed zone from the split times: {{time}} s",
+    "splitHint": "Enter either the time for the timed zone or both split times of a 40 m sprint."
   },
   "history": {
     "title": "History",
@@ -403,6 +405,27 @@
     "punchType": "Punch type",
     "bodySide": "Body side",
     "pullGrip": "Grip",
+    "raceTime": "Type of time",
+    "brakeLoad": "Brake load",
+    "stopRule": "Stopping rule",
+    "pushUpForm": "Push-up form",
+    "workoutLoad": "Workout load",
+    "liftEvent": "Where lifted",
+    "liftGear": "Equipment",
+    "dopingTested": "Drug testing",
+    "broncoForm": "How it was run",
+    "rugbyPosition": "Position (rugby union)",
+    "lineRule": "Turn at the line",
+    "rowForm": "Execution",
+    "pressExercise": "Press exercise",
+    "carryForm": "Load and course",
+    "jumpForm": "Scoring",
+    "fvForm": "Procedure",
+    "lactateForm": "Steps and threshold",
+    "dragFactor": "Drag factor (shown on the machine)",
+    "split20S": "Time at 20 m",
+    "split40S": "Time at 40 m",
+    "flyingRunUp": "Run-up",
     "turnLeftS": "Time, turn on left leg",
     "turnRightS": "Time, turn on right leg"
   },
@@ -429,6 +452,7 @@
     "totalThrows": "Total throws",
     "grip_relative": "Grip strength per body weight",
     "grip_asymmetry_percent": "Grip asymmetry",
+    "grip_mean_kg": "Grip strength, average of both hands",
     "load_relative": "Load per body weight",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP per kg",
@@ -496,6 +520,9 @@
     "lactate_threshold_4mmol": "Lactate threshold 4 mmol/L",
     "readiness_band": "Readiness against your own range",
     "e1rm_block_compare": "e1RM block comparison",
+    "race_station_change": "Smallest change per station",
+    "press10RmKg": "Press 10RM",
+    "rsi": "Reactive strength index (RSI)",
     "reps": "Repetitions",
     "durationSeconds": "Time",
     "peakForceN": "Peak force",
@@ -531,6 +558,12 @@
     "notANumber": "Not a clear number – e.g. {{example}}",
     "date": "Please enter a valid date",
     "choice": "Please choose one of the options",
+    "splitBoth": "Please enter both split times",
+    "splitOrder": "The time at 40 m must be greater than the time at 20 m",
+    "splitConflict": "The time does not match the split times. Please enter only one of the two",
+    "splitRunUp": "With split times the run-up is 20 m from standing. Please adjust the run-up setting",
+    "carryMismatch": "Load or distance does not match 2 × 18 kg and 4 × 22.86 m (91 m). As entered, there is no comparison.",
+    "rsiMismatch": "The index does not match jump height and contact time. It means height in metres divided by contact time in seconds. As entered, there is no comparison.",
     "flightPerJump": "More than 1 s of flight per jump is not possible. Please check jump count and flight time."
   },
   "attempts": {
@@ -712,9 +745,13 @@
       "anchor_only": "The source names only a single anchor, no distribution — that shows a distance, not a level.",
       "median_only": "The source names only the group median, no spread — that shows a distance, not a level.",
       "orientation_only": "The source’s protocol or group does not match your measurement exactly. The comparison is therefore shown for orientation only, with a note on the difference — it does not yield a level.",
+      "small_sample": "The comparison group has only 30 to 49 people. Only its middle value is therefore shown as a rough orientation; a level or rank would not be reliable with so few people.",
+      "field_only": "The comparison is only with people who entered competitions, not with everyone who trains. It therefore shows the comparison with the competition field, but no level.",
+      "sample_unproven": "There are comparison values for this measurement, but the group is too small or the source does not prove how many different people it includes. KYDON therefore compares only with your own values here.",
       "comparison_locked": "A published norm exists for this test, but its protocol differs from the app’s — a comparison would not be valid. The value stays comparable with yourself.",
       "license_pending": "A published norm exists for this group, but its use is not cleared — it is not shown. The value stays comparable with yourself.",
       "reference_withdrawn": "The earlier comparison value for this test has been withdrawn: checking the source did not confirm it for this group. The value stays comparable with yourself.",
+      "data_doubt": "Comparison values exist for this test, but there are doubts about the underlying data of the source that could not be settled. That is why KYDON compares only with your own values here.",
       "old_protocol": "Measured under earlier instructions — no rating against reference values.",
       "no_level": "The comparison values apply to a specific performance level. Your profile does not state one for this sport.",
       "no_position": "The comparison values apply to a specific position or event. Your profile does not state one for this sport.",
@@ -1344,8 +1381,8 @@
       "energy": "Avg energy 7 days",
       "weight": "Avg weight 7 days",
       "load": "Load 7 days",
-      "vs28": "Avg 28 days: {{value}}",
-      "noBase": "no comparison: data is missing in the 28 days",
+      "vs28": "Avg of the 4 weeks before: {{value}}",
+      "noBase": "no comparison: data is missing in the 4 weeks before",
       "completeness": "{{pct}} % of the last 14 days recorded"
     },
     "signals": {
@@ -1560,7 +1597,7 @@
     "domains": "Moderate up to {{moderate}} per km, heavy up to {{heavy}} per km, faster is severe.",
     "combined": "From two tests",
     "combinedSub": "Figures that combine two measurements.",
-    "speedReserve": "Sprint {{mss}} km/h (flying 20 m), aerobic {{mas}} km/h (5-minute run).",
+    "speedReserve": "Sprint Ø {{mss}} km/h (flying 20 m), aerobic {{mas}} km/h (5-minute run).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, on {{date}}.",
     "combinedNote": "Only the numbers and their formula. Published profile cut-offs exist only for single groups — so the app does not classify anything here."
@@ -1855,11 +1892,13 @@
     "suggestion": "Suggestion: {{variant}}. Documented reference values exist for it.",
     "posture": {
       "1": "Seated",
-      "2": "Standing"
+      "2": "Standing",
+      "3": "Standing, arm straight"
     },
     "holdSeconds": {
       "2": "2 s",
-      "3": "3 s"
+      "3": "3 s",
+      "4": "4 s"
     },
     "takeOff": {
       "1": "From standing",
@@ -1879,6 +1918,92 @@
       "1": "Overhand grip",
       "2": "Neutral grip",
       "3": "Underhand grip"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Official competition",
+      "2": "Test or training"
+    },
+    "brakeLoad": {
+      "75": "7.5% of body weight",
+      "90": "9% of body weight",
+      "100": "10% of body weight"
+    },
+    "stopRule": {
+      "1": "First drop of the hips",
+      "2": "One correction allowed"
+    },
+    "workoutLoad": {
+      "1": "As prescribed",
+      "2": "Scaled"
+    },
+    "liftEvent": {
+      "1": "Competition, full meet",
+      "2": "Competition, this lift only",
+      "3": "Test or training"
+    },
+    "liftGear": {
+      "1": "Raw (knee sleeves allowed)",
+      "2": "With knee wraps or supportive suit"
+    },
+    "dopingTested": {
+      "1": "Drug-tested category",
+      "2": "Not listed as tested"
+    },
+    "pushUpForm": {
+      "1": "40 s, straight body",
+      "2": "40 s, on the knees",
+      "3": "No time limit, straight body",
+      "4": "No time limit, on the knees"
+    },
+    "broncoForm": {
+      "1": "Grass, studded boots, foot on the line at every turn",
+      "2": "Other"
+    },
+    "rugbyPosition": {
+      "1": "Front row (props, hooker)",
+      "2": "Second row",
+      "3": "Back row",
+      "4": "Half-backs",
+      "5": "Centres",
+      "6": "Wings and full-back"
+    },
+    "lineRule": {
+      "1": "Both feet over the line",
+      "2": "Line only touched"
+    },
+    "rowForm": {
+      "1": "Hip-height bar, heels on the floor",
+      "2": "Modified pull-up: chest to a band 20 cm below the bar"
+    },
+    "pressExercise": {
+      "1": "Barbell bench press",
+      "2": "Another press"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22.86 m, setting down allowed",
+      "2": "Another load or course"
+    },
+    "jumpForm": {
+      "1": "Mean of all 10 jumps",
+      "2": "Mean of the best 5 of 10 jumps"
+    },
+    "fvForm": {
+      "1": "Friction ergometer, 4 × 7 s against 2, 3, 4 and 5 kg",
+      "2": "Other"
+    },
+    "lactateForm": {
+      "1": "Treadmill 0%, from 7.2 km/h, +1.8 km/h every 3 min, threshold 4 mmol/l",
+      "2": "Treadmill 1%, from 8.6 km/h, +1.4 km/h every 5 min, threshold by modified Dmax",
+      "3": "Other"
+    },
+    "flyingRunUp": {
+      "1": "20 m from standing",
+      "2": "30 m from standing",
+      "3": "Other run-up"
     }
   },
   "assessments": {

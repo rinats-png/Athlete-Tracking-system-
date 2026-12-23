@@ -1,4 +1,6 @@
 {
+  "sportModule": {"criticalSpeedRuns": "Ici seuls comptent 1,5 mile, 2 miles, 5 km et Cooper. Le test de vitesse critique et le test de 3 minutes affichent leur propre valeur dans le test."},
+  "caveat": {"vo2maxIft": "La VO2max est ici une estimation à partir de données de joueurs d’environ 16 ans. Dès 19,5 ans, elle était en moyenne trop élevée d’environ 4 ml/kg/min ; elle n’est pas vérifiée pour d’autres tranches d’âge.", "pmax": "La Pmax vient du prolongement d’une droite. Si les hauteurs de saut avec et sans charge additionnelle sont proches, elle est fortement surestimée : choisis des charges qui réduisent nettement la hauteur.", "ruffierOrder": "La fréquence cardiaque après l’effort est inférieure à celle de repos. Vérifie les saisies.", "dropHeight": "La hauteur de saut est calculée à partir du temps de vol ; la hauteur saisie ne compte pas.", "boscoFlight": "Le temps de vol moyen par saut est d’une longueur irréaliste. Vérifie le temps de vol et le nombre de sauts."},
   "observation": {
     "title": "Observations",
     "intro": "Des chiffres qui ne sont pas de la performance : récupération, environnement, capteurs, corps, dépistage. Ils sont enregistrés et affichés dans le temps — mais jamais évalués et jamais comptés dans le profil de performance.",
@@ -145,7 +147,7 @@
     "axesHint": "Part du record personnel, pas d'une norme. Deux athlètes à 100 sont chacun à leur propre sommet — pas également forts.",
     "tests": "Tests communs",
     "coverage": "{{covered}} sur {{selected}}",
-    "notMeasured": "non mesuré",
+    "noValue": "Mesuré, sans valeur de comparaison", "notMeasured": "non mesuré",
     "rank": "Rang",
     "value": "Valeur",
     "date": "Mesuré le",
@@ -302,7 +304,7 @@
   "meaning": {
     "title": "Qu'est-ce que cela signifie ?",
     "hint": "Calculé à partir de tes mesures et, lorsqu'il existe, du groupe de comparaison nommé. Rien de cela n'est un avis médical.",
-    "percentile": "Sur 100 personnes du groupe « {{group}} », environ {{below}} seraient sous ta valeur et {{above}} au-dessus.",
+    "percentile": "Sur 100 valeurs du groupe « {{group}} », environ {{below}} seraient sous ta valeur et {{above}} au-dessus.",
     "band": "La source attribue cette valeur à la bande « {{band}} », par rapport à {{group}}. Elle ne donne pas de percentile.",
     "noReference": "Il n'existe pas de groupe de comparaison publié pour ce test. La valeur dit quelque chose de toi par rapport à toi-même — et l'app n'affirme rien de plus ici.",
     "changeFirst": "Pas encore de mesure précédente : dès la deuxième tu vois l'écart, dès la cinquième aussi s'il dépasse ta variation habituelle.",
@@ -321,15 +323,15 @@
       "median": "Médiane du groupe : {{median}}",
       "alone": "Personne d'autre dans l'effectif n'a encore mesuré ce test. À partir de deux mesures, une comparaison apparaît ici."
     },
-    "percentileModel": "Estimation à partir de la moyenne et de la dispersion : sur 100 personnes du groupe « {{group}} », environ ≈{{below}} seraient sous ta valeur et ≈{{above}} au-dessus.",
+    "percentileModel": "Estimation à partir de la moyenne et de la dispersion : sur 100 valeurs du groupe « {{group}} », environ ≈{{below}} seraient sous ta valeur et ≈{{above}} au-dessus.",
     "limitSwim": "Pour que la prochaine mesure soit comparable : même bassin, même nage, même type de départ, même chronométrage et même heure.",
     "changeFirstProtocol": "Pas encore de mesure antérieure dans les mêmes conditions. Des mesures avec une autre méthode, un autre protocole ou une autre charge ne montrent pas un changement chez toi, mais une autre mesure.",
-    "percentileLower": "Sur 100 personnes du groupe « {{group}} », environ {{above}} seraient au-dessus de ta valeur et {{below}} en dessous. Ici, la valeur la plus basse est la meilleure.",
-    "percentileModelLower": "Estimation à partir de la moyenne et de la dispersion : sur 100 personnes du groupe « {{group}} », environ ≈{{above}} seraient au-dessus de ta valeur et ≈{{below}} en dessous. Ici, la valeur la plus basse est la meilleure.",
+    "percentileLower": "Sur 100 valeurs du groupe « {{group}} », environ {{above}} seraient au-dessus de ta valeur et {{below}} en dessous. Ici, la valeur la plus basse est la meilleure.",
+    "percentileModelLower": "Estimation à partir de la moyenne et de la dispersion : sur 100 valeurs du groupe « {{group}} », environ ≈{{above}} seraient au-dessus de ta valeur et ≈{{below}} en dessous. Ici, la valeur la plus basse est la meilleure.",
     "changeNoBasis": "Cette fois, on ne peut pas dire si l'écart dépasse ta variation habituelle. Tu trouveras la raison sous « Ton évolution »."
   },
   "metricMeaning": {
-    "avg_velocity_m_s": "Vitesse moyenne sur la distance. Sur les sprints courts, elle contient aussi la phase d'accélération.",
+    "avg_velocity_m_s": "Vitesse moyenne sur la distance. Sur les sprints courts départ arrêté, elle contient aussi la phase d'accélération.",
     "fatigue_index_percent": "La baisse de performance au cours de l'effort, en pourcent. Elle décrit l'évolution dans ce seul test, pas la fatigabilité en général.",
     "ftp_watt": "La puissance tenable sur une longue durée, estimée à partir d'un segment de 20 minutes. Elle dépend du capteur de puissance utilisé.",
     "grip_asymmetry_percent": "La différence entre les deux mains, en pourcent. Une différence latérale est une observation, pas un diagnostic.",
@@ -347,7 +349,8 @@
     "station_total_s": "Les huit stations ensemble, sans courses ni transitions.",
     "run_decay_percent": "De combien les courses 7–8 ont été plus lentes que les courses 1–2, en pourcent. Plus petit signifie : l'allure tient sur toute la course.",
     "total_actions": "Toutes les actions sur l'ensemble des reprises.",
-    "round_decay_percent": "Combien d'actions en moins la dernière reprise a comptées par rapport à la première, en pourcent. Plus petit signifie : régulier jusqu'à la fin."
+    "round_decay_percent": "Combien d'actions en moins la dernière reprise a comptées par rapport à la première, en pourcent. Plus petit signifie : régulier jusqu'à la fin.",
+    "grip_mean_kg": "La moyenne des valeurs de la main la plus forte et de la plus faible. Calculée seulement si les deux mains ont été mesurées."
   },
   "pricing": {
     "eyebrow": "Profil",
@@ -1074,7 +1077,16 @@
     "rangeAbove": "au-dessus du percentile {{percentile}}",
     "rangeBelow": "en dessous du percentile {{percentile}}",
     "rangeBetween": "entre les percentiles {{from}} et {{to}}",
-    "readByAi": "Valeurs lues deux fois dans la source par une IA, pas encore vérifiées par un spécialiste."
+    "nearCenter": "dans la zone du milieu",
+    "centerRange": "{{value}} (intervalle à 95 % : {{from}} à {{to}})",
+    "smallSample": "{{center}} {{value}} · petit échantillon, {{n}} personnes",
+    "fieldQuarter": {
+      "1": "Quart inférieur au sein des concurrents en compétition",
+      "2": "Deuxième quart en partant du bas au sein des concurrents en compétition",
+      "3": "Deuxième quart en partant du haut au sein des concurrents en compétition",
+      "4": "Quart supérieur au sein des concurrents en compétition"
+    },
+    "readByAi": "Valeurs lues ou calculées deux fois à partir de la source par une IA, pas encore vérifiées par un spécialiste."
   },
   "reminders": {
     "eyebrow": "Historique",
@@ -1136,6 +1148,7 @@
     "anchor": "Point d'ancrage {{anchor}}",
     "percentiles": "P{{from}}–P{{to}} : {{values}}",
     "n": "n = {{n}}",
+    "nAtLeast": "au moins {{n}} personnes",
     "nUnknown": "n inconnu",
     "qualityHint": {
       "A": "A – table normative ou méta-analyse",
@@ -2285,7 +2298,7 @@
     "noAdapter": "Le Bluetooth est désactivé ou absent sur cet appareil.",
     "title": "Mesure de la VFC",
     "rejected": {
-      "too_many_artifacts": "Trop de battements perturbés (plus de 5 %). En général, la ceinture est mal placée ou les électrodes sont sèches — merci de mesurer à nouveau.",
+      "too_many_artifacts": "Trop de battements perturbés (plus de 5 %). En général, la ceinture est mal placée ou les électrodes sont sèches — merci de mesurer à nouveau. Si ta fréquence cardiaque varie fortement avec la respiration, cette règle peut aussi être trop stricte ; mesurer à nouveau n’aide alors pas.",
       "too_short": "Trop peu de battements exploitables pour conclure — merci de mesurer à nouveau."
     },
     "noContact": "Pas de contact avec la peau — réajuste la ceinture, humidifie les électrodes.",
@@ -2700,7 +2713,7 @@
       },
       "findingNote": "Un constat décrit ce qui ressort le plus de tes données. Il ne remplace ni l'entraînement ni un avis médical. Règle KYDON, non vérifiée scientifiquement : KYDON ne signale un bond de volume qu’à partir de 30 km par semaine et plus de 30 % d’augmentation. En dessous, aucune alerte.",
       "period": "Période",
-      "unrealistic_one": "{{count}} course ressemble à une erreur de mesure et ne compte pas pour le VDOT, la prévision ni les records.", "unrealistic_other": "{{count}} courses ressemblent à des erreurs de mesure et ne comptent pas pour le VDOT, la prévision ni les records.", "sourceNote": "Toutes les valeurs sont calculées à partir de tes séances importées, sur cet appareil.",
+      "unrealistic_one": "{{count}} course ressemble à une erreur de mesure et ne compte pas pour le VDOT, la prévision ni les records.", "unrealistic_other": "{{count}} courses ressemblent à des erreurs de mesure et ne comptent pas pour le VDOT, la prévision ni les records.", "tooOld": "La dernière course importée date de plus d’un an ; l’analyse ne couvre que les 365 derniers jours.", "sourceNote": "Toutes les valeurs sont calculées à partir de tes séances importées, sur cet appareil.",
       "form": {
         "title": "Courbe de forme",
         "sub": "Fitness et fatigue à partir de ta charge",
@@ -2717,7 +2730,7 @@
         "fitness": "Fitness",
         "fatigue": "Fatigue",
         "ramp": "Variation 7 jours",
-        "asOf": "État à ta dernière séance, le {{date}}. Rien n’est calculé au-delà.", "tooShort": "La forme apparaît après 28 jours d’historique (limite propre à KYDON).",
+        "asOf": "État à ta dernière séance, le {{date}}. Rien n’est calculé au-delà.", "tooShort": "La forme apparaît après 28 jours d’historique (limite propre à KYDON).", "gap_one": "{{count}} jour des 35 derniers n’est pas renseigné : il n’y a donc pas de rapport de charge (la monotonie et la hausse demandent les 7 derniers jours). Tu saisis les jours de repos dans le journal.", "gap_other": "{{count}} jours des 35 derniers ne sont pas renseignés : il n’y a donc pas de rapport de charge (la monotonie et la hausse demandent les 7 derniers jours). Tu saisis les jours de repos dans le journal.", "gapLink": "Vers le journal",
         "note": "Forme = fitness moins fatigue (Banister, 42 et 7 jours). La charge est la durée multipliée par la fraction de fréquence cardiaque au carré.",
         "estimated": "Pour {{n}} séances sans fréquence cardiaque, la charge est estimée."
       },
@@ -2839,7 +2852,7 @@
       "volume_jump": {
         "lead": "Ton volume a",
         "accent": "bondi",
-        "text": "La dernière semaine dépassait de {{pct}} pour cent la moyenne précédente : {{km}} km. Règle KYDON, non vérifiée scientifiquement : Après un tel bond, surveille de plus près tes douleurs."
+        "text": "La dernière semaine dépassait de {{pct}} pour cent la moyenne précédente : {{km}} km. Règle KYDON, non vérifiée scientifiquement : Un signal, pas un jugement."
       },
       "hard_too_hard": {
         "lead": "Les séances dures sont",
@@ -7247,6 +7260,7 @@
     "reversed": "En moyenne, lors de tes mesures précédentes, c’était l’autre côté."
   },
   "formulaText": {
+    "race_station_change": {"formula": "Temps d’une station comparé à ta propre médiane des simulations précédentes ; « plus lent »/« plus rapide » seulement à partir de six simulations comparables et seulement si les deux plus récentes s’écartent de plus que ta propre dispersion et de plus de 3 %", "note": "La limite inférieure de 3 %, le minimum de six et la confirmation par deux simulations sont des choix propres à cette application, sans source. Les 3 % ne s’appliquent que si ta propre dispersion est plus petite. À remplacer par une erreur de mesure publiée pour chaque station."},
     "run_race_riegel": {"formula": "t2 = t1 · (d2 / d1)^k ; k : hommes 1,07732, femmes 1,08283, hommes à partir de 40 ans 1,05352, sexe non renseigné 1,06", "note": "Exposant par groupe tiré du tableau de Riegel ; les femmes à partir de 40 ans n’ont pas de groupe propre (valeur des femmes), sans sexe renseigné on prend l’approximation courante 1,06. À partir de la course la plus longue des douze mois. Avec le temps VDOT, cela donne une fourchette ; il n’y a pas de probabilité en pourcentage. Sur marathon, chez les coureurs amateurs, souvent au moins 10 minutes trop rapide (Vickers & Vertosick 2016). La fourchette utilise la meilleure sortie et la course la plus longue des douze mois.", "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tableau 1 (reproduit dans Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"},
     "run_form_banister": {"formula": "Condition : moyenne pondérée exponentiellement avec un facteur 1/42 ; fatigue : avec 1/7 ; forme = condition − fatigue (les deux poids à 1) ; départ : moyenne des 28 premiers jours", "note": "Le modèle impulsion-réponse est publié. Cette version fixe les deux poids à 1 et les constantes de temps à la convention pratique de 42/7 jours, au lieu de les ajuster aux performances de chaque athlète : c’est la forme simplifiée de la pratique de l’entraînement, pas un modèle déterminé individuellement. Hellard et al. (2006) ont trouvé, même avec des modèles ajustés, des intervalles de confiance très larges pour les paramètres. Les seuils des mots décrivant la forme (−25, −10, +5, +15) sont un choix propre à cette application. Affiché seulement à partir de 28 jours d’historique (limite propre).", "reference": "Banister et al. (1975), A systems model of training for athletic performance ; limites : Hellard et al. (2006), J Sports Sci 24(5):509–520"},
     "run_load": {"formula": "Heures · part de fréquence cardiaque² · 100 avec part de fréquence cardiaque = (fréquence cardiaque moyenne − fréquence cardiaque de repos) / (fréquence cardiaque au seuil − fréquence cardiaque de repos) ; sans fréquence cardiaque heures · facteur² · 100 (musculation 0,55, vélo 0,65, randonnée 0,6, course 0,75, trail 0,8, autres 0,6)", "note": "Inspiré de l’idée du TRIMP (Banister 1991) ; la part de fréquence cardiaque au carré et les facteurs sans fréquence cardiaque sont des choix propres à cette application. Le nombre de séances estimées ainsi est indiqué."},
@@ -7259,24 +7273,24 @@
     "hrv_rmssd_ms": {"formula": "Racine de la moyenne des carrés des différences entre intervalles RR voisins, après 30 s de stabilisation, au moins 60 s analysées", "note": "Lu uniquement par rapport à ta propre plage de variation. Le moment de la mesure, la position du corps et l’appareil décalent fortement la valeur — mesure donc toujours de la même façon.", "reference": "Task Force of the ESC and NASPE (1996); Plews et al. (2013)"},
     "sinclair_points": {"formula": "1RM estimé de l’exercice seul × 10^(A · (log10(masse corporelle / b))²) en dessous de b, sinon × 1 ; A et b 2021–2024, pour les femmes b = 153,655 de 2017–2020 (écart inférieur à 0,1 %)", "note": "Actuellement désactivée (retiredMetrics.ts). La formule est conçue pour le total à deux mouvements. Il s’agit ici d’un exercice seul estimé ; ne pas comparer aux points Sinclair officiels. Il existe de nouveaux tableaux pour 2025–2028, l’application calcule encore avec 2021–2024.", "reference": "Tableaux de l’Alberta Weightlifting Association et de BC Weightlifting (sources secondaires ; document de l’IWF non consulté)"},
     "avg_power_w": {"formula": "Aviron : watts = 2,80 / (secondes par mètre)³", "note": "Définition du fabricant d’ergomètres, valable pour les ergomètres Concept2. D’autres ergomètres calculent autrement ; les valeurs d’appareils différents ne sont pas comparables.", "reference": "Concept2, conversion de l’allure en watts (indication du fabricant)"},
-    "typical_error_percent": {"formula": "s = √(Σ différence² / 2(n − 1)) à partir de mesures antérieures consécutives, en pour cent de la moyenne ; plus qu’une fluctuation seulement au-delà de t(0,975) · s · √(1 + 1/k) par rapport à la moyenne de k mesures antérieures, au minimum un pas de lecture", "note": "Hopkins détermine l’erreur type à partir de mesures répétées sans entraînement entre elles. Ici elle vient de l’historique : un bond isolé l’augmente, une progression régulière non. Le seuil est un choix de l’application, pas de la source ; la valeur t tient compte de l’estimation incertaine à partir de peu de mesures. À partir de quatre mesures antérieures.", "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"},
+    "typical_error_percent": {"formula": "s = √(Σ différence² / 2(n − 1)) à partir de mesures antérieures consécutives, en pour cent de la moyenne ; plus qu’une fluctuation seulement au-delà de t(0,975) · s · √(1 + 1/k) par rapport à la moyenne de k mesures antérieures, au minimum un pas de lecture", "note": "Hopkins détermine l’erreur type à partir de mesures répétées sans entraînement entre elles. Ici elle vient de l’historique : un bond isolé l’augmente, une progression lente et régulière à peine. Le seuil est un choix de l’application, pas de la source ; la valeur t tient compte de l’estimation incertaine à partir de peu de mesures. À partir de quatre mesures antérieures.", "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"},
     "run_volume_jump": {"formula": "Dernière semaine terminée d’au moins 30 km dépassant de plus de 30 % la moyenne des quatre semaines précédentes", "note": "Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747. Cohorte exploratoire de coureurs débutants : une hausse de plus de 30 % allait avec davantage de blessures liées au volume (HR 1,59 ; IC à 95 % 0,96–2,66, non significatif). La base de comparaison de quatre semaines et le plancher de 30 km sont des choix propres à cette application. Un signal, pas une valeur de risque."},
-    "run_taper_projection": {"formula": "À partir de 14 jours avant la course, charge de 55 % de la charge quotidienne moyenne des 28 derniers jours, modèle de forme comme run_form_banister", "note": "Bosquet : deux semaines, volume réduit de 41–60 %, intensité maintenue. La réduction en une seule étape au lieu d’une réduction exponentielle est une simplification de cette application ; le chiffre est une projection du modèle, pas une consigne.", "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"},
-    "lactate_threshold_4mmol": {"formula": "Interpolation linéaire entre les paliers qui encadrent 4 mmol/l ; lue dans l’ordre des paliers (première montée au-dessus de 4 mmol/l)", "note": "Seuil fixe, pas individuel. Chez les personnes entraînées en endurance, l’état stable maximal du lactate est souvent inférieur à 4 mmol/l. Une méthode à seuil individuel demande plus de paliers et un ajustement de courbe.", "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"},
-    "e1rm_block_compare": {"formula": "Moyenne des meilleurs e1RM par jour d’entraînement, 28 jours contre les 28 précédents ; différence seulement au-delà de sa propre limite de détection (la plus grande de deux dispersions, au plus quatre jours comptés par bloc), au minimum une répétition", "note": "Règle KYDON, non validée scientifiquement. Les fenêtres et le nombre minimal de jours d’entraînement (quatre avant, deux récemment) sont des choix de l’application. Le plafond de quatre jours tient compte du fait que des jours voisins sont liés."},
-    "hrv_artifact_rule": {"formula": "Un RR hors de 300–2000 ms ou s’écartant de plus de 20 % de l’intervalle valide précédent est considéré comme un artefact ; au-delà de 5 % d’artefacts la mesure n’est pas exploitable", "note": "Conventions courantes dans la pratique de la HRV, mais pas une norme. À remplacer par une méthode de correction publiée (p. ex. Lipponen & Tarvainen 2019) si la mesure dépasse les mesures courtes du matin."},
-    "d_prime_m": {"formula": "Ordonnée à l’origine de la droite distance = CS · temps + D′ ; au test de 3 minutes : distance au-dessus de la CS", "note": "Peu reproductible (CV 13 %, Galbraith 2014 ; SEM 27 % au test de 3 minutes, Busso 2024) et pas une mesure de la capacité anaérobie (Zagatto & Gobatto 2012). Affiché seulement comme valeur brute, sans classement.", "reference": "Monod & Scherrer (1965); Pettitt, Jamnick & Clark (2012); Galbraith et al. (2014); Busso et al. (2024)"},
-    "cs_see_m": {"formula": "Erreur type d’estimation de la régression linéaire de la distance en fonction du temps, à partir de trois courses", "note": "Avec deux courses il n’y en a pas : la droite passe par les deux points.", "reference": "Galbraith et al. (2014)"},
+    "run_taper_projection": {"formula": "À partir de 14 jours avant la course, charge de 55 % de la charge quotidienne moyenne des 28 derniers jours, modèle de forme comme run_form_banister", "note": "Bosquet : deux semaines, volume réduit de 41–60 %, intensité maintenue. La réduction en une seule étape au lieu d’une réduction exponentielle est une simplification de cette application ; le chiffre est une projection du modèle, pas une consigne. N’est actuellement affiché sur aucun écran.", "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"},
+    "lactate_threshold_4mmol": {"formula": "Interpolation linéaire entre les paliers qui encadrent 4 mmol/l ; lue dans l’ordre des paliers (première montée au-dessus de 4 mmol/l)", "note": "Seuil fixe, pas individuel. L’état stable maximal du lactate se situe, selon la personne et le sport, en dessous ou au-dessus de 4 mmol/l. Une méthode à seuil individuel demande plus de paliers et un ajustement de courbe. N’est actuellement affiché sur aucun écran.", "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"},
+    "e1rm_block_compare": {"formula": "Moyenne des meilleurs e1RM par jour d’entraînement, 28 jours contre les 28 précédents ; différence seulement au-delà de sa propre limite de détection (la plus grande de deux dispersions, au plus quatre jours comptés par bloc), au minimum une répétition", "note": "Règle KYDON, non validée scientifiquement. Les fenêtres et le nombre minimal de jours d’entraînement (quatre avant, deux récemment) sont des choix de l’application. Le plafond de quatre jours tient compte du fait que des jours voisins sont liés. Si des jours voisins sont fortement liés, les fausses alertes restent plus fréquentes ; le plafond ne fait que l’atténuer."},
+    "hrv_artifact_rule": {"formula": "Un RR hors de 300–2000 ms ou s’écartant de plus de 20 % de l’intervalle valide précédent (au début : de la médiane des cinq premiers battements) est considéré comme un artefact ; au-delà de 5 % d’artefacts la mesure n’est pas exploitable", "note": "Conventions courantes dans la pratique de la HRV, mais pas une norme. À remplacer par une méthode de correction publiée (p. ex. Lipponen & Tarvainen 2019) si la mesure dépasse les mesures courtes du matin. La limite rigide de 20 % rejette aussi des mesures propres quand la variation liée à la respiration est forte, surtout chez les plus jeunes et avec une HRV élevée (Karlsson et al. 2012, doi 10.1186/1475-925X-11-2)."},
+    "d_prime_m": {"formula": "Ordonnée à l’origine de la droite distance = CS · temps + D′ ; au test de 3 minutes : distance au-dessus de la CS", "note": "Peu reproductible (CV 13 %, Galbraith 2014 ; SEM 27 % au test de 3 minutes, Busso 2024) et pas une mesure de la capacité anaérobie (Zagatto & Gobatto 2012). Affiché seulement comme valeur brute, sans classement. La validité est elle aussi faible : terrain contre tapis, 88 m d’erreur d’estimation sans lien significatif (Galbraith 2014, 10 coureurs) ; le résultat sur la capacité anaérobie vient du tennis de table avec 9 personnes.", "reference": "Monod & Scherrer (1965); Pettitt, Jamnick & Clark (2012); Galbraith et al. (2014); Busso et al. (2024)"},
+    "cs_see_m": {"formula": "Erreur type d’estimation de la régression linéaire de la distance en fonction du temps, à partir de trois courses", "note": "Avec deux courses il n’y en a pas : la droite passe par les deux points. Le travail cité étaye le test de terrain à trois courses, pas cet indicateur.", "reference": "Galbraith et al. (2014)"},
     "mas_kmh": {"formula": "Distance en 5 min / 300 s · 3,6", "note": "Erreur de mesure à la répétition : SEM 0,15–0,34 km/h (Dabonneville 2003). Validité : r = 0,94 par rapport à la MAS sur tapis (Berthon 1997). On n’en estime volontairement pas de VO2max : Berthon et ses collègues ne jugent pas cela assez précis.", "reference": "Dabonneville et al. (2003); Berthon et al. (1997)"},
-    "vo2max_ift_ml_kg_min": {"formula": "28,3 − 2,15·G − 0,741·âge − 0,0357·masse + 0,0586·âge·V_IFT + 1,03·V_IFT (G = 1 hommes, 2 femmes)", "note": "Une estimation. Validité par rapport à la spiroergométrie chez des footballeurs : erreur type 4,9 ml/kg/min, biais +4,1 (Cheng 2025) — pas une erreur de mesure entre jours de test. Nécessite l’âge, le sexe et le poids.", "reference": "Buchheit (2008); vérification de la validité : Cheng et al. (2025)"},
-    "ruffier_index": {"formula": "(fréquence cardiaque de repos + fréquence cardiaque après 30 flexions + fréquence cardiaque après 1 min − 200) / 10", "note": "Uniquement l’indice. Les limites de classes sont introuvables dans la littérature primaire ; le lien avec la performance d’endurance est faible (r = −0,40, Sartor et al. 2016).", "reference": "Ruffier (1950)"},
-    "dickson_index": {"formula": "((fréquence cardiaque après l’effort − 70) + 2 · (fréquence cardiaque après 1 min − fréquence cardiaque de repos)) / 10", "note": "Uniquement l’indice, pas de classes (voir ruffier_index).", "reference": "Dickson (1950); Sartor et al. (2016)"},
+    "vo2max_ift_ml_kg_min": {"formula": "28,3 − 2,15·G − 0,741·âge − 0,0357·masse + 0,0586·âge·V_IFT + 1,03·V_IFT (G = 1 hommes, 2 femmes)", "note": "Une estimation. Validité par rapport à la spiroergométrie chez des footballeurs : erreur type 4,9 ml/kg/min, biais +4,1 (Cheng 2025) — pas une erreur de mesure entre jours de test. L’équation provient de joueurs d’environ 16 ans (Buchheit 2008) ; dès 19,5 ans elle était en moyenne trop élevée d’environ 4 ml/kg/min, et elle n’est pas vérifiée pour d’autres tranches d’âge. Nécessite l’âge, le sexe et le poids.", "reference": "Buchheit (2008); vérification de la validité : Cheng et al. (2025)"},
+    "ruffier_index": {"formula": "(fréquence cardiaque de repos + fréquence cardiaque après 30 flexions + fréquence cardiaque après 1 min − 200) / 10", "note": "Uniquement l’indice. Les limites de classes sont introuvables dans la littérature primaire.", "reference": "Ruffier (1950)"},
+    "dickson_index": {"formula": "((fréquence cardiaque après l’effort − 70) + 2 · (fréquence cardiaque après 1 min − fréquence cardiaque de repos)) / 10", "note": "Uniquement l’indice, pas de classes (voir Indice de Ruffier). Le lien avec la VO2max absolue est faible (r = −0,40, Sartor et al. 2016, 81 personnes en bonne santé).", "reference": "Dickson (1950); Sartor et al. (2016)"},
     "stair_power_w": {"formula": "Masse corporelle · 9,81 · hauteur entre les marches 3 et 9 / temps", "note": "La rampe et l’escalier donnent des valeurs différant d’environ 9 % (Huskey 1989) : une différence de type de montée, pas une erreur de mesure. D’où la dépendance à l’appareil. La formule avantage les athlètes lourds (Nedeljkovic 2007).", "reference": "Margaria, Aghemo & Rovelli (1966); Kalamen (1968); Huskey et al. (1989)"},
     "rsi_m_s": {"formula": "Hauteur de saut (m) / temps de contact au sol (s) ; hauteur à partir du temps de vol h = g·t²/8 si le système de mesure le fournit", "note": "CV 2–3 % pour des hauteurs de chute de 20–50 cm, mesuré au cours d’une même journée (Markwick 2015) — pas une erreur de mesure entre jours de test ; pour 30 cm aucune valeur n’est établie. Les valeurs de hauteurs de chute différentes ne sont pas comparables.", "reference": "Young (1995); Bosco, Luhtanen & Komi (1983); Markwick et al. (2015)"},
     "bosco_power_w_per_kg": {"formula": "g² · somme des temps de vol · durée du test / (4 · sauts · (durée du test − somme des temps de vol))", "note": "Reproductibilité r = 0,95 ; erreur de mesure en W/kg non publiée.", "reference": "Bosco, Luhtanen & Komi (1983)"},
-    "pmax_w_per_kg_fv": {"formula": "Pour chaque charge F = m·g·(h/hPO + 1), v = √(g·h/2) ; droite F(v) sur toutes les charges ; Pmax = F0 · v0 / 4", "note": "Grande erreur de mesure (Sfv CV 14–30 %, Lindberg 2021). Le profil optimal et le déséquilibre FV manquent volontairement tant que l’équation d’origine n’a pas été vérifiée.", "reference": "Samozino et al. (2008, 2014)"},
+    "pmax_w_per_kg_fv": {"formula": "Pour chaque charge F = m·g·(h/hPO + 1), v = √(g·h/2) ; droite F(v) sur toutes les charges ; Pmax = F0 · v0 / 4", "note": "Chez Lindberg (2021), avec cinq charges jusqu’à 80 kg, la Pmax variait de 4,4–5,8 % (méthode du temps de vol) ; ce n’est pas établi pour deux charges. L’erreur est grande pour la pente (CV 14–30 %) et v0. Si les hauteurs de saut sont proches, la Pmax est fortement surestimée. Le profil optimal et le déséquilibre FV manquent volontairement tant que l’équation d’origine n’a pas été vérifiée.", "reference": "Samozino et al. (2008, 2014)"},
     "speed_reserve_ratio": {"formula": "ASR = MSS − MAS ; SRR = MSS / MAS (la MSS est la vitesse moyenne du sprint lancé de 20 m, la MAS vient de la course de 5 minutes)", "note": "Uniquement les chiffres. Les seuils de profil publiés ne valent que pour des coureurs de demi-fond masculins d’élite ; on ne peut pas en déduire les types de fibres.", "reference": "Sandford et al. (2019, 2021)"},
-    "eccentric_utilization_ratio": {"formula": "Hauteur CMJ / hauteur squat jump", "note": "Un rapport sans jugement ; aucune fiabilité n’est publiée. Les deux sauts devraient provenir du même jour et du même système de mesure.", "reference": "McGuigan et al. (2006)"},
+    "eccentric_utilization_ratio": {"formula": "Hauteur CMJ / hauteur squat jump", "note": "Un rapport sans jugement ; sa fiabilité a été peu étudiée (Newbould 2025, 17 femmes : ICC 0,74, CV 4,4 %). Les deux sauts devraient provenir du même jour et du même système de mesure.", "reference": "McGuigan et al. (2006)"},
     "cs_intensity_domains": {"formula": "modéré jusqu’à 82,3 % de la CS, lourd jusqu’à la CS, au-delà très lourd", "note": "Seules ces deux limites sont étayées. Des zones fixes en pourcentage de la CS (p. ex. 65/76/87/96/102/112 %) ne sont pas publiées.", "reference": "Hunter et al. (2024); Poole et al. (2016)"},
     "vo2max_ml_kg_min": {
       "reference": "Cooper (1968), JAMA 203(3):201–204; Léger, Mercier, Gadoury & Lambert (1988), J Sports Sci 6(2):93–101",
@@ -7357,11 +7371,11 @@
     "load_monotony": {
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115",
       "formula": "Charge de séance = durée (min) × RPE de séance ; monotonie = moyenne des charges quotidiennes / écart type sur 7 jours (les sept jours, sinon aucune valeur) ; strain = charge hebdomadaire × monotonie. Une saisie sans séance ne compte comme jour de repos qu’à partir de la première séance, et jamais les jours avec entraînement ou activité",
-      "note": "Le journal exige les sept jours avec saisie et RPE complet : un jour manquant n’est pas un jour de repos, un jour de repos est une saisie sans séance. L’analyse de course utilise la charge fondée sur la fréquence cardiaque et compte les jours sans activité comme 0. Règle KYDON, non vérifiée scientifiquement : si les jours varient de moins de 5 % de la moyenne, il n’y a aucune valeur. Écart type avec n ; la source ne le précise pas. Foster ne donne aucune limite générale, seulement des limites reconnaissables individuellement."
+      "note": "Le journal exige les sept jours avec saisie et RPE complet : un jour manquant n’est pas un jour de repos, un jour de repos est une saisie sans séance. L’analyse de course utilise la charge fondée sur la fréquence cardiaque  ; là aussi, un jour sans activité n’est un jour de repos que s’il figure comme tel dans le journal. Règle KYDON, non vérifiée scientifiquement : si les jours varient de moins de 5 % de la moyenne, il n’y a aucune valeur. Écart type avec n ; la source ne le précise pas. Foster ne donne aucune limite générale, seulement des limites reconnaissables individuellement."
     },
     "acute_chronic_ratio": {
       "reference": "Critique: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Journal : moyenne des 7 derniers jours / moyenne des 28 derniers jours (couplé), seulement si les 28 jours sont connus (un jour de repos est une saisie sans séance ; l’absence de saisie ou une séance sans RPE est inconnue) ; si le jour en cours est encore ouvert, la fenêtre se termine hier. Courses : charge des 7 derniers jours / moyenne hebdomadaire des 28 jours précédents (découplé), à partir de 35 jours après la première course. Une saisie sans séance ne compte comme jour de repos qu’à partir de la première séance, et jamais les jours avec entraînement ou activité",
+      "formula": "Journal : moyenne des 7 derniers jours / moyenne des 28 derniers jours (couplé), seulement si les 28 jours sont connus (un jour de repos est une saisie sans séance ; l’absence de saisie ou une séance sans RPE est inconnue) ; si le jour en cours est encore ouvert, la fenêtre se termine hier. Courses : charge des 7 derniers jours / moyenne hebdomadaire des 28 jours précédents (découplé), à partir de 35 jours, première activité comprise, et seulement si les 35 jours sont connus (une activité ou un jour de repos saisi dans le journal ; au plus le jour en cours est ouvert). Une saisie sans séance ne compte comme jour de repos qu’à partir de la première séance, et jamais les jours avec entraînement ou activité",
       "note": "Seulement descriptif, sans couloir et sans feu tricolore. Impellizzeri et al. (2020) : aucune preuve que piloter le quotient évite des blessures ; la forme couplée produit des corrélations artificielles (Lolli 2019). Les deux versions du produit ne sont pas le même nombre."
     },
     "readiness_band": {

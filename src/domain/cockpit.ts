@@ -1,5 +1,5 @@
 import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
-import { acuteChronic, completeness, dayLoad, loadGaps, restDays, localDay, rollingMean, toDay, closedEnd, fullLoadMean, loadDiary, weightTrend, window as diaryWindow } from '@/domain/diary'
+import { acuteChronic, completeness, dayLoad, loadGaps, restDays, localDay, rollingMean, toDay, fullLoadMean, loadDiary, weightTrend, window as diaryWindow } from '@/domain/diary'
 import { bestE1rmInWorkout } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 
@@ -155,7 +155,8 @@ export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay(), b
   const load7 = diaryWindow(diary, today, RECENT_DAYS).reduce((s, w) => s + (w.entry ? dayLoad(w.entry) : 0), 0)
   // Mittel nur aus ganz bekannten Tagen: ein fehlender Tag ist nicht 0.
   const trusted = loadDiary(diary, busy)
-  const mean = fullLoadMean(trusted, closedEnd(trusted, today), BASELINE_DAYS)
+  // Wie Belastung, Rückblick und Bereitschaft: nur die Wochen vor der laufenden.
+  const mean = fullLoadMean(trusted, shiftDay(today, -RECENT_DAYS), BASELINE_DAYS)
   return {
     sleep: pair('sleepHours'),
     energy: pair('energy'),
