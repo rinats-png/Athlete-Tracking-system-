@@ -58,7 +58,7 @@ export function BriefScreen() {
           <PanelHeader title={t('brief.load.title')} />
           <div className="px-4 pb-4 text-[14px]">
             {/* Ohne belegten Tag keine Zahl; unter sieben belegten Tagen als Teilsumme gekennzeichnet. */}
-            {Number(load.params.week) < 0 ? (
+            {load.params.week == null ? (
               <p>{t('brief.load.unknown')}</p>
             ) : (
               <p>
@@ -76,12 +76,12 @@ export function BriefScreen() {
             <PanelHeader title={t('brief.plan.title')} />
             <div className="space-y-1 px-4 pb-4 text-[14px]">
               {countdown && <p>{t(countdown.params.name ? 'brief.plan.countdownNamed' : 'brief.plan.countdown', { days: Number(countdown.params.days), name: String(countdown.params.name) })}</p>}
-              {plan && Number(plan.params.sessionsTarget) >= 0 && (
+              {plan && plan.params.sessionsTarget != null && (
                 <p>{t('brief.plan.sessions', { actual: Number(plan.params.sessions), target: Number(plan.params.sessionsTarget) })}</p>
               )}
-              {plan && Number(plan.params.loadTarget) >= 0 && (
+              {plan && plan.params.loadTarget != null && (
                 <p data-testid="brief-plan-load">
-                  {Number(plan.params.load) < 0 ? t('loadState.planUnknown', { target: num(plan.params.loadTarget, 0) }) : t('brief.plan.load', { actual: num(plan.params.load, 0), target: num(plan.params.loadTarget, 0) })}
+                  {plan.params.load == null ? t('loadState.planUnknown', { target: num(plan.params.loadTarget, 0) }) : t('brief.plan.load', { actual: num(plan.params.load, 0), target: num(plan.params.loadTarget, 0) })}
                   {plan.params.days != null && ` ${t('load.daysKnown', { known: Number(plan.params.days) })}.`}
                 </p>
               )}

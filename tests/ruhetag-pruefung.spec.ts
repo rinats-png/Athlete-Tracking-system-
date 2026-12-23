@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { mondayBrief } from '../src/domain/mondayBrief'
+import { sanitizeFacts } from '../supabase/functions/_shared/phrase'
 import { emptyData } from '../src/lib/store/schema'
 import { openGuest } from './helpers'
 
@@ -108,7 +109,20 @@ test('Wochenziel: ein Ruhetag neben importierter Aktivität ist keine 0', () => 
     athlete: { ...athlete, profile: { ...athlete.profile, weeklyTarget: { sessions: null, loadAU: 500 } }, diary: [eintrag(1, { restDay: true })] as never, activities: [{ day: iso(1) }] as never },
     reminders: { enabled: false } as never,
   })
-  expect(brief.facts.find((f) => f.key === 'plan')!.params.load).toBe(-1)
+  expect(brief.facts.find((f) => f.key === 'plan')!.params.load).toBeUndefined()
+})
+
+test('Sprachmodell: unbekannte Werte und Ziele gehen nicht als −1 mit', () => {
+  // Dieselbe Bereinigung wie in `phraseFacts`: das Ergebnis ist, was gesendet würde. Kein Dienstaufruf.
+  const gesendet = (weeklyTarget: { sessions: number | null; loadAU: number | null }) => {
+    const athlete = emptyData().athletes[0]
+    const brief = mondayBrief({ athlete: { ...athlete, profile: { ...athlete.profile, weeklyTarget } }, reminders: { enabled: false } as never })
+    return Object.fromEntries(sanitizeFacts(brief.facts)!.map((f) => [f.key, f.params]))
+  }
+  const nurLast = gesendet({ sessions: null, loadAU: 500 })
+  expect(nurLast.loadNoBaseline).toEqual({ days: 0 })
+  expect(nurLast.plan).toEqual({ sessions: 0, loadTarget: 500 })
+  expect(gesendet({ sessions: 3, loadAU: null }).plan).toEqual({ sessions: 0, sessionsTarget: 3 })
 })
 
 test('Montagsbrief: die Zielzeile nennt die belegten Tage einer Teilsumme', async ({ page }) => {

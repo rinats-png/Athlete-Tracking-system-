@@ -71,8 +71,8 @@ test('Wochenziel und Montagsbrief: ohne bewertete Angabe keine 0 AU', () => {
   const athlete = { ...emptyAthlete('a'), diary: woche(ohneRpe) }
   athlete.profile = { ...athlete.profile, weeklyTarget: ziel }
   const facts = mondayBrief({ athlete: athlete as never, reminders: { enabled: false } as never }, am).facts
-  expect(facts.find((f) => f.key === 'loadNoBaseline')?.params).toMatchObject({ week: -1, unrated: 7 })
-  expect(facts.find((f) => f.key === 'plan')?.params).toMatchObject({ load: -1 })
+  expect(facts.find((f) => f.key === 'loadNoBaseline')?.params).toEqual({ days: expect.any(Number), unrated: 7 })
+  expect(facts.find((f) => f.key === 'plan')?.params).not.toHaveProperty('load')
 })
 
 /** Wer nur importiert: Läufe jeden zweiten Tag, im Tagebuch nichts als bestätigte Ruhetage. */

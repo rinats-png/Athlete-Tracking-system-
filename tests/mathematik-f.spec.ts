@@ -502,7 +502,7 @@ test.describe('D-73 Montagsbericht und Bedeutungszeilen', () => {
     const empty = brief({})
     expect(get(empty, 'form')).toEqual({ level: 'INSUFFICIENT', score: 0 })
     expect(get(empty, 'noFinding')).toEqual({ results: 0 })
-    expect(get(empty, 'loadNoBaseline')).toEqual({ week: -1, days: 0 }) // kein belegter Tag: unbekannt, nicht 0
+    expect(get(empty, 'loadNoBaseline')).toEqual({ days: 0 }) // kein belegter Tag: unbekannt, nicht 0
     expect(get(empty, 'plan')).toBeUndefined()
     expect([empty.from, empty.to]).toEqual([add(TODAY, -6), TODAY])
     // 35 Tage: jede Einheit 47 min · RPE 3 = 141; davor im Wechsel 1 und 2 Einheiten
@@ -510,7 +510,7 @@ test.describe('D-73 Montagsbericht und Bedeutungszeilen', () => {
     const prior = sum(Array.from({ length: 28 }, (_, i) => (1 + ((i + 7) % 2)) * 141))
     const b = brief({ diary, profile: { weeklyTarget: { sessions: 5, loadAU: null } } })
     expect(get(b, 'load')).toEqual({ week: 7 * 141, mean: Math.round((prior / 4) * 10) / 10 })
-    expect(get(b, 'plan')).toEqual({ sessions: 7, sessionsTarget: 5, load: 987, loadTarget: -1 })
+    expect(get(b, 'plan')).toEqual({ sessions: 7, sessionsTarget: 5, load: 987 })
     // Die vier Wochen davor müssen ganz bekannt sein: 35 Tage genügen, 34 nicht (ein fehlender Tag ist nicht 0)
     expect(get(brief({ diary: diary.slice(0, 35) }), 'load')).toBeDefined()
     expect(get(brief({ diary: diary.slice(0, 34) }), 'load')).toBeUndefined()
