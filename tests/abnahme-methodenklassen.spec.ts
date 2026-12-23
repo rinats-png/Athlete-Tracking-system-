@@ -482,7 +482,7 @@ test.describe('7 Keine Belastungsempfehlung aus Ungeprüftem ausserhalb der Vors
       await page.goto(path)
       await page.waitForLoadState('load')
       if (path === '/plan/block' && PLAN_ON) await expect(page.getByTestId('own-adjust-panel')).toBeVisible()
-      await expect(page.getByTestId('own-adjust-suggested'), path).toHaveCount(ADVICE && path === '/plan/block' ? 1 : 0)
+      await expect(page.getByTestId('own-adjust-suggested'), path).toHaveCount(0)
     }
     expect((await athlete(page)).trainingBlocks[0].planVersion).toBe(1)
   })

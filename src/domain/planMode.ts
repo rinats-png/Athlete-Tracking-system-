@@ -37,3 +37,9 @@ export function adviceModeOf(plan: string | undefined, advice: string | undefine
   const mode = planMode(plan)
   return mode === 'preview' && advice !== 'preview' ? 'off' : mode
 }
+
+/**
+ * Lockeres Tempo in der Laufauswertung: eine ungeprüfte Regel ohne belegte
+ * Anteile, darum nur mit dem Empfehlungsschalter (`adviceMode`, Regel 11).
+ */
+export const easyPaceVisible = (mode: PlanMode): boolean => mode === 'preview'

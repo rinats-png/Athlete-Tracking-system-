@@ -407,6 +407,7 @@ export function PlanCalendarScreen() {
                 {warnings.map((w) => <li key={w} className="flex items-start gap-2"><AlertTriangle size={14} aria-hidden className="mt-0.5 shrink-0 text-warning" />{t(`cal.warn.${w}`)}</li>)}
               </ul>
             )}
+            {warnings.length > 0 && <p className="text-[11px] text-ink-muted" data-testid="cal-warn-note">{t('cal.warnNote')}</p>}
             {picked && !picked.done && !series && !block.rotation && (
               <label className="flex flex-wrap items-center gap-2 text-[13px]">
                 <span className="label-tag">{t('cal.time.occurrence')}</span>

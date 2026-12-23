@@ -17,6 +17,7 @@ import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
 import { openGuest, uhr20zu10 } from './helpers'
 import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, syncRun, withResult } from './syncServer'
+import { netz } from './ohneNetz'
 
 /**
  * Unabhängige Abnahme der K-Fälle (docs/masterauftraege/05, Paket H), eigene Worte und eigene
@@ -173,9 +174,9 @@ test.describe('K-043 Kontowechsel mit Ungesendetem', () => {
     server.pools = { [USER]: USER, [TRAINER]: TRAINER }
     const { page, context } = await device(browser, server, filledStore())
     await syncRun(page)
-    await context.setOffline(true)
+    await netz(context, false)
     await changeHere(page, (a) => withResult(a, 'r77'))
-    await context.setOffline(false)
+    await netz(context, true)
     // Kein Abgleich mehr vor dem Wechsel: abmelden über die Oberfläche.
     server.faults.push(...Array.from({ length: 40 }, () => ({ match: (m: string) => m !== 'GET', status: 503 as const })))
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })

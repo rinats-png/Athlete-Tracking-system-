@@ -13,6 +13,8 @@ import { cn } from '@/lib/utils'
 import { ComplexityDot, CoachPill } from './bits'
 import { builtInMethod } from '@/domain/builtInMethods'
 import { MethodClassInfo } from '@/features/shared/MethodClassInfo'
+import { SafetyTags } from './SafetyNote'
+import { isSafetyKind } from '@/domain/exerciseCaution'
 
 const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]'
 
@@ -157,7 +159,8 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
                         <span>{t(`lib.complexity.${e.complexity}`)}</span>
                         {ROM_KIND[e.id] && <><span aria-hidden>·</span><span>{t(`lib.rom.${ROM_KIND[e.id]}`)}</span></>}
                         <CoachPill gate={e.coachGate} />
-                        {e.caution.slice(0, 2).map((c) => <span key={c} className="rounded-pill bg-warning/15 px-2 py-0.5 text-warning">{t(`lib.cautionShort.${c}`)}</span>)}
+                        <SafetyTags id={e.id} own={e.caution} pregnancy={false} />
+                        {e.caution.filter((c) => !isSafetyKind(c)).slice(0, 2).map((c) => <span key={c} className="rounded-pill bg-warning/15 px-2 py-0.5 text-warning">{t(`lib.cautionShort.${c}`)}</span>)}
                       </span>
                     </span>
                     <ChevronRight size={16} aria-hidden className="text-ink-muted" />

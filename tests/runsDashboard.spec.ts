@@ -133,7 +133,7 @@ test('Anzeige: Befund, Form, Jahr, Woche, Prognose, Daten und Annahmen erscheine
 test('Anzeige: «Lockeres Tempo» nur mit dem Empfehlungsschalter, die Prognose bleibt', async ({ page }) => {
   await importCsv(page)
   await expect(page.getByTestId('pred-half')).toBeVisible()
-  await expect(page.getByTestId('runs-pred').getByText(/Lockeres Tempo/)).toHaveCount(EXPERIMENTAL_ON ? 1 : 0)
+  await expect(page.getByTestId('pred-easy')).toHaveCount(EXPERIMENTAL_ON ? 1 : 0)
 })
 
 test('Anzeige: kein horizontales Überlaufen, hell und dunkel', async ({ page }) => {
@@ -197,5 +197,21 @@ test.describe('Befund: Rangfolge und Einstufung', () => {
     expect(de.finding.easy_too_hard.text).not.toContain('Wer locker meint')
     for (const k of ['hard_too_hard', 'volume_jump', 'easy_too_hard', 'overload']) expect(de.finding[k].text, k).toContain('KYDON-Regel')
     expect(de.dash.findingNote).toContain('30 Wochenkilometern')
+    expect(de.dash.findingNote).toContain('zwei abgeschlossene Wochen')
   })
+})
+
+test('der Tempo-Befund bleibt auch ab 10 Läufen ein Hinweis (schwellen.md: ohne Quelle)', () => {
+  const m = computeRunMetrics(steadyBlock())!
+  const f = findFinding({ ...m, jump: null, form: null, intensity: { ...m.intensity, easyRuns12w: [], hardSessions12w: 0 }, paceAtHr: { ...(m.paceAtHr ?? { bandLo: 135, bandHi: 145 }), deltaSPerKm: -20, runsInBand: 12 } as NonNullable<typeof m.paceAtHr> })
+  expect(f.kind).toBe('progress')
+  expect(f.basis).toBe('hint')
+})
+
+test('Anzeige: der Wochenvergleich heisst Schnitt, nicht Ziel', async ({ page }) => {
+  await importCsv(page)
+  const week = page.getByTestId('runs-week')
+  await expect(week.getByText(/Schnitt der letzten vier Wochen: \d+/)).toBeVisible()
+  await expect(week).toContainText('kein Ziel')
+  await expect(week).not.toContainText(/Wochenziel|Kilometerziel/)
 })

@@ -28,6 +28,8 @@ import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
+import { safetyIdOfBlock } from '@/domain/exerciseCaution'
 
 /**
  * Aktiver Trainingsblock: Wochenprüfung, Einheiten mit Coach Override (Grund
@@ -138,6 +140,7 @@ export function BlockScreen() {
 
       <Panel className="mb-4" data-testid="block-sessions">
         <PanelHeader title={block.libraryPlanId ? t('adapt.sessionsOfWeek', { n: shownWeek }) : t('block.sessions')} />
+        <SafetyNote ids={block.sessions.filter((s) => !s.removed && (!block.libraryPlanId || sessionInWeek(s, shownWeek, block.weeks))).flatMap((s) => s.blocks.map(safetyIdOfBlock))} className="mx-4 mb-2" />
         <ul>
           {[...block.sessions].filter((s) => !block.libraryPlanId || sessionInWeek(s, shownWeek, block.weeks)).sort((a, b) => a.day - b.day).map((s) => (
             <li key={s.id} className={cn('border-t border-line px-4 py-3 first:border-t-0', s.removed && 'opacity-60')} data-testid={`block-session-${s.id}`}>
@@ -167,7 +170,7 @@ export function BlockScreen() {
                 </label>
               )}
               {s.blocks.map((b, i) => (
-                <p key={i} className="mt-1 text-[14px]">{blockText(b, t)}</p>
+                <p key={i} className="mt-1 text-[14px]">{blockText(b, t)} <SafetyTags id={safetyIdOfBlock(b)} /></p>
               ))}
               <SessionWhy session={s} block={block} />
               {s.coachModified && (

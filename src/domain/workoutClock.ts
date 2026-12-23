@@ -98,7 +98,11 @@ const MIN_INTERVAL_WORK_S = 2
 export const MAX_STEPS = 20
 const MAX_STEP_REPS = 999
 
-/** Gängige Formate als Startpunkt; jede Zahl bleibt änderbar. */
+/**
+ * Übliche Formate als Startpunkt, keine Trainingsregel und kein geprüftes
+ * Wettkampfreglement (Rundenzeiten unterscheiden sich nach Verband, Alter und
+ * Klasse); jede Zahl bleibt änderbar.
+ */
 export const CLOCK_PRESETS: Record<string, ClockSpec> = {
   boxing: { kind: 'rounds', workS: 180, restS: 60, rounds: 12, warnS: 10, prepS: 10 },
   mma: { kind: 'rounds', workS: 300, restS: 60, rounds: 3, warnS: 10, prepS: 10 },

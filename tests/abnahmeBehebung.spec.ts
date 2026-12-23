@@ -255,11 +255,12 @@ test.describe('M5 Keine Vorschläge aus Rückmeldungen ausserhalb der Vorschau',
   })
 
   for (const [name, feedback, pain] of [['leicht', 1, false], ['schwer', 5, false], ['Schmerz', 3, true]] as const) {
+    // Zu mehr Belastung rät die App in keinem Bau (Schutzregeln).
     test(`${name}: Vorschlag nur in der Vorschau, eigener Wunsch bleibt`, async ({ page }) => {
       await seed(page, [rated(feedback, pain)])
       await page.goto('/plan/block')
       await expect(page.getByTestId('own-adjust-panel')).toBeVisible()
-      await expect(page.getByTestId('own-adjust-suggested')).toHaveCount(EXPERIMENTAL_ON ? 1 : 0)
+      await expect(page.getByTestId('own-adjust-suggested')).toHaveCount(EXPERIMENTAL_ON && feedback !== 1 ? 1 : 0)
       if (!EXPERIMENTAL_ON) await expect(page.getByTestId('own-adjust-review').filter({ hasText: 'Vorschlag:' })).toHaveCount(0)
       if (!EXPERIMENTAL_ON && !pain) await expect(page.getByTestId('own-adjust-review')).toContainText(feedback === 5 ? 'schlägt hier daraus nichts vor' : 'keine Steigerung')
       if (pain) await expect(page.getByTestId('own-adjust-review')).toContainText('Steigerungen sind gesperrt')

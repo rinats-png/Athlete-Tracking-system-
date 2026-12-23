@@ -20,6 +20,8 @@ import { SetStage } from '@/features/workout/SetStage'
 import { announce, cueCount, cueDone } from '@/lib/workoutCues'
 import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
 import { loadHintOf } from '@/features/plan/startFlow'
+import { safetyCautions } from '@/domain/exerciseCaution'
+import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 import { planMode } from '@/domain/planMode'
 import { adviceMode } from '@/lib/adviceMode'
 import { localDay } from '@/domain/diary'
@@ -523,6 +525,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         of: list.length,
         order: k + 1,
         name: c.name,
+        safety: safetyCautions(c.id).map((k) => t(`lib.cautionShort.${k}`)).join(' · ') || null,
         fields,
         // Nur das Bild DIESER Übung, sonst ein neutrales Sportbild (A7).
         image: exerciseStageImage(c.id ?? (p.type === 'strength' || p.type === 'exercise' ? p.exerciseKey : null)),
@@ -566,6 +569,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       {(rowCount > MAX_SETS_PER_SESSION || doneCount >= MAX_SETS_PER_SESSION) && (
         <p role="alert" className="mb-3 text-[13px] text-warning" data-testid="setlog-max-session">{t('setlog.max.session', { max: MAX_SETS_PER_SESSION })}</p>
       )}
+      <SafetyNote ids={parts.map(({ p, i }) => current(i, p).id)} className="mb-3" />
       {focus ? (
         <div
           data-testid="setlog-focus"
@@ -671,6 +675,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         const values = rows[focus.i]?.[focus.n]?.values ?? {}
         return (
           <SetStage
+            safety={focus.safety}
             name={focus.name}
             order={focus.order}
             ofParts={parts.length}
@@ -737,6 +742,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                     {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 align-middle text-[11px] text-accent-text" data-testid={`setlog-superset-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
                     {c.name}
                   </p>
+                  <SafetyTags id={c.id} />
                   <p className="text-[12px] text-ink-secondary">{p.type === 'library_exercise' ? blockText({ ...p, name: c.name }, t).split(': ').slice(1).join(': ') : p.type === 'exercise' ? blockText(p, t) : ''}</p>
                   {sw && <p className="mt-1 text-[12px] text-accent-text" data-testid={`setlog-swapped-${i}`}>{t('setlog.swappedFrom', { name: sw.fromName })}</p>}
                   {last && <p className="mt-1 text-[12px] text-ink-muted" data-testid={`setlog-last-${i}`}>{t('setlog.last', { day: `${last.day.slice(8, 10)}.${last.day.slice(5, 7)}.`, sets: last.sets.map((s) => [s.weightKg != null ? `${kg(s.weightKg)} kg` : '', s.reps != null ? `× ${s.reps}` : '', s.durationS != null ? `${s.durationS} s` : ''].filter(Boolean).join(' ')).join(' · ') })}</p>}
@@ -775,7 +781,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                         <li key={e.id}>
                           <button type="button" onClick={() => pick(i, p, e)} data-testid={`setlog-option-${e.id}`} className="flex min-h-11 w-full items-center gap-2 rounded px-1 text-left text-[14px] hover:bg-accent-quiet">
                             <ComplexityDot level={e.complexity} />
-                            <span className="flex-1">{e.name}</span>
+                            <span className="min-w-0 flex-1">{e.name} <SafetyTags id={e.id} /></span>
                             {fromPlan && <span className="rounded-pill border border-line px-2 text-[11px] text-ink-secondary">{t('setlog.fromPlan')}</span>}
                           </button>
                         </li>

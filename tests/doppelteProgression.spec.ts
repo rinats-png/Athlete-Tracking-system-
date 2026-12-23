@@ -84,7 +84,7 @@ test('Genau ein Hinweis: Sperren, Altersschutz und Schalter gehen vor', () => {
 
 test('Nr. 14 Rückmeldung «zu leicht» unter 18: kein Vorschlag zur Steigerung, «zu schwer» bleibt', () => {
   const rated = (feedback: number) => (block([1, 2].map((d) => ({ ...done(d, three(8, 8, 8)), feedback }))) as StoredTrainingBlock[])[0]
-  expect(reviewFeedback(rated(1), day(0))).toMatchObject({ reason: 'too_easy', suggestedPct: 10 })
+  expect(reviewFeedback(rated(1), day(0))).toMatchObject({ reason: 'too_easy', suggestedPct: null })
   expect(reviewFeedback(rated(1), day(0), true, undefined, true)).toMatchObject({ reason: 'easy_minor', suggestedPct: null })
   // Schmerz geht auch unter 18 vor.
   const hurt = rated(1) as unknown as { completions: object[] }

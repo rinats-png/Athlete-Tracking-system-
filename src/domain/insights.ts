@@ -226,7 +226,7 @@ export function recommendations(
       kind: 'retest_stale',
       priority: 2,
       evidence: 'strong',
-      values: { days: ageDays },
+      values: { days: ageDays, measurements: scored.filter((r) => r.testSlug === testSlug).length },
       suggestedTestSlugs: [testSlug],
       dimension: getTest(testSlug)?.dimension ?? null,
       emphasis: null,

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { TEST_CATALOG, getTest, type TestDefinition } from '../src/data/testCatalog'
 import { procedureFor } from '../src/data/testProcedure'
 import { openGuest, readDict } from './helpers'
+import { netz } from './ohneNetz'
 
 /**
  * Abnahmepaket A08 — Testanleitungen (Auftrag F.3, Sprintauftrag §12
@@ -343,7 +344,7 @@ test('ohne Netz: Vorbereitung bleibt nach dem Neuladen lesbar', async ({ page, c
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
   await page.reload()
   await page.getByTestId('preparation').waitFor()
-  await context.setOffline(true)
+  await netz(context, false)
   await page.reload()
   await expect(page.getByTestId('preparation').locator('[data-field="instructions"] dd'))
     .toHaveText(getTest('special_wrestling_fitness_test')!.instructions.de)
