@@ -42,6 +42,7 @@ export function TrendChart({
   height = 180,
   showFit = false,
   errorPercent = null,
+  errorAbsolute = null,
 }: {
   points: TrendPoint[]
   unit: string
@@ -52,6 +53,8 @@ export function TrendChart({
   showFit?: boolean
   /** Typische Abweichung in Prozent aus `domain/change.ts`; null = unbekannt. */
   errorPercent?: number | null
+  /** Dieselbe Schwankung in der Einheit des Tests, wo Prozent nichts bedeuten. */
+  errorAbsolute?: number | null
 }) {
   const { t } = useTranslation()
   const hatch = useHatchId()
@@ -64,7 +67,7 @@ export function TrendChart({
     const values = sorted.map((p) => p.value)
     const days = sorted.map((p) => new Date(p.performedAt).getTime() / 86_400_000)
 
-    const spread = (v: number) => (errorPercent == null ? 0 : (Math.abs(v) * errorPercent) / 100)
+    const spread = (v: number) => errorAbsolute ?? (errorPercent == null ? 0 : (Math.abs(v) * errorPercent) / 100)
     const min = Math.min(...values.map((v) => v - spread(v)))
     const max = Math.max(...values.map((v) => v + spread(v)))
     // Etwas Luft, damit der höchste Wert nicht am Rand klebt. Bei einer
@@ -104,10 +107,10 @@ export function TrendChart({
     }
 
     return { sorted, values, x, y, lo, hi, fit, gaps, spread }
-  }, [points, showFit, errorPercent, H, W])
+  }, [points, showFit, errorPercent, errorAbsolute, H, W])
 
-  const formatValue = (value: number) => {
-    if (unit !== 's') return formatNumber(value, locale, value < 10 ? 2 : 0)
+  const formatValue = (value: number, digits = value < 10 ? 2 : Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1) => {
+    if (unit !== 's') return formatNumber(value, locale, digits)
     const shown = formatMeasurement(value, unit, locale)
     return `${shown.value}${shown.unit ? ` ${shown.unit}` : ''}`
   }
@@ -123,6 +126,10 @@ export function TrendChart({
     // Ganze Sekunden nur, wo die Spanne die Marken auseinanderhält und im Bild lässt; sonst Hundertstel.
     return hi - lo >= 5 ? Math.round(v) : Math.round(v * 100) / 100
   })
+
+  // So viele Stellen, dass keine zwei Marken dieselbe Zahl zeigen.
+  let digits = (lo + hi) / 2 < 10 ? 2 : 0
+  while (unit !== 's' && digits < 2 && new Set(ticks.map((v) => formatNumber(v, locale, digits))).size < ticks.length) digits += 1
 
   // Daten unter der Achse nur, wo sie nebeneinander passen; erstes und letztes immer.
   const last = sorted.length - 1
@@ -150,7 +157,7 @@ export function TrendChart({
           <g key={i}>
             <line x1={PAD_L} y1={y(v)} x2={W - PAD_R} y2={y(v)} stroke="var(--line)" strokeWidth={1} strokeDasharray="3 5" />
             <text x={PAD_L - 6} y={y(v) + 3} textAnchor="end" className="readout" fontSize={10} fill="var(--ink-muted)">
-              {formatValue(v)}
+              {formatValue(v, digits)}
             </text>
           </g>
         ))}
@@ -168,7 +175,7 @@ export function TrendChart({
           />
         )}
 
-        {errorPercent != null &&
+        {(errorPercent != null || errorAbsolute != null) &&
           sorted.map((p, i) => (
             <line key={`e${p.performedAt}${i}`} x1={x(i)} x2={x(i)} y1={y(p.value - spread(p.value))} y2={y(p.value + spread(p.value))} stroke="var(--series-1)" strokeOpacity={0.35} strokeWidth={8} strokeLinecap="round" />
           ))}

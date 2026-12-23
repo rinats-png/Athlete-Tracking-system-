@@ -1145,7 +1145,9 @@
     "ageRange": "Källans åldersspann: {{from}}–{{to}} år",
     "ageFrom": "Källans åldersspann: från {{from}} år",
     "ageTo": "Källans åldersspann: upp till {{to}} år",
-    "ageNone": "Källan anger inget åldersspann."
+    "ageNone": "Källan anger inget åldersspann.",
+    "errorBarsUnit": "Staplar: mätvariation ±{{error}}, skattad från dina värden",
+    "errorStep": "Dina tidigare värden var lika. Avläsningssteget räknas som mätvariation: {{step}}"
   },
   "reminders": {
     "eyebrow": "Historik",

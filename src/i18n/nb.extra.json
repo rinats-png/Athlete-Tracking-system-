@@ -1145,7 +1145,9 @@
     "ageRange": "Kildens aldersspenn: {{from}}–{{to}} år",
     "ageFrom": "Kildens aldersspenn: fra {{from}} år",
     "ageTo": "Kildens aldersspenn: opptil {{to}} år",
-    "ageNone": "Kilden oppgir ikke noe aldersspenn."
+    "ageNone": "Kilden oppgir ikke noe aldersspenn.",
+    "errorBarsUnit": "Stolper: målevariasjon ±{{error}}, anslått fra dine verdier",
+    "errorStep": "De tidligere verdiene dine var like. Avlesningstrinnet gjelder som målevariasjon: {{step}}"
   },
   "reminders": {
     "eyebrow": "Historikk",

@@ -9,21 +9,21 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { ChangePill } from '@/components/charts/ChangePill'
 import { DeepChart } from '@/components/charts/DeepChart'
-import { scatterLine } from '@/features/shared/scatterLine'
+import { scatterLine, scatterOf } from '@/features/shared/scatterLine'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { changeReport, comparableDevice, comparableResults, earlierComparable, judgeAgainst } from '@/domain/change'
+import { comparableDevice, comparableResults, earlierComparable, judgeAgainst } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { assessPerformance, publishedErrorFor } from '@/domain/performanceAssessment'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
-import { formatDate, formatMeasurement } from '@/lib/format'
+import { chartScale, formatDate, formatMeasurement } from '@/lib/format'
 import { formatChange, formatDifference, formatLimit } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
@@ -96,7 +96,9 @@ export function HistoryHome() {
   const judged = shown.length >= 2 ? judgeAgainst(data.results, latestShown!, [shown[0]], { sem }) : null
   // Schwankung und Grundlage: dieselbe Quelle wie das Ergebnis der jüngsten Messung.
   const latestReliable = latestShown ? assessPerformance(data.results, latestShown, { context }).reliable : null
-  const error = latestShown ? changeReport(data.results, latestShown, { sem }).typicalErrorPercent : null
+  const scatter = scatterOf(data.results, latestShown, sem)
+  // Die Achse steht in derselben Einheit wie der Wert darüber (Zollsystem).
+  const scale = test ? chartScale(test.primaryUnit, data.profile.unitSystem, last?.value ?? 0) : { factor: 1, unit: '' }
   // Farbe nur, wenn auch die belastbare Einordnung der jüngsten Messung ein Urteil hat.
   const coloured = shown.length >= 2 && latestReliable?.verdict != null
   const change = judged && test ? formatChange(test.slug, judged, locale) : null
@@ -135,7 +137,7 @@ export function HistoryHome() {
           label={t('historyHome.range.all')}
           value={range}
           onChange={setRange}
-          className="[&>button]:min-w-0 [&>button]:whitespace-normal [&>button]:[overflow-wrap:anywhere] [&>button]:px-2 [&>button]:text-[13px]"
+          className="[&>button]:px-2 [&>button]:text-[13px]"
           options={RANGES.map((key) => ({ value: key, label: t(`historyHome.range.${key}`) }))}
         />
       </div>
@@ -149,17 +151,17 @@ export function HistoryHome() {
           ) : (
             <>
               <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                <span className="font-display text-[clamp(34px,12vw,46px)] leading-none font-bold tracking-[-0.03em] tabular-nums">{fmt(last!.value)}</span>
+                <span className="font-display text-[clamp(34px,12vw,46px)] leading-none font-bold tracking-[-0.03em] tabular-nums">{fmt(last!.value).replace(/\u00a0/g, ' ')}</span>
                 {judged && test && (
                   <ChangePill slug={test.slug} diff={judged.difference} near={first!.value} locale={locale} units={data.profile.unitSystem} reference={t('result.refFirst')} />
                 )}
               </div>
               {last && <OutdatedMark result={last} className="mt-1 text-[var(--k-deep-soft)]" />}
-              {test && <DeepChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} height={200} showFit errorPercent={error} />}
+              {test && <DeepChart points={points.map((p) => ({ ...p, value: p.value * scale.factor }))} unit={scale.unit} locale={locale} label={pick(test.name, locale)} height={200} showFit errorPercent={scatter.percent} errorAbsolute={scatter.absolute == null ? null : scatter.absolute * scale.factor} />}
               <p className="mt-2 text-[12px] leading-snug text-[var(--k-deep-soft)]">
-                {test && !(test.primaryUnit === 's' && points.some((p) => p.value >= 60)) && test.primaryUnit && `${test.primaryUnit} · `}
+                {test && !(scale.unit === 's' && points.some((p) => p.value >= 60)) && scale.unit && `${scale.unit} · `}
                 {test && `${t(`testDetail.${test.direction}`)} · `}
-                {scatterLine(t, locale, latestReliable?.basis ?? null, error)}
+                {scatterLine(t, locale, scatter, latestShown, data.profile.unitSystem)}
               </p>
             </>
           )}
@@ -169,8 +171,8 @@ export function HistoryHome() {
             {/* Veränderung im gewählten Zeitraum; grün nur, wenn sie über dem
                 eigenen Messfehler liegt (Regel 7). */}
             <p className="text-[14px] text-ink-secondary">{change ? t('historyHome.change') : t('historyHome.latest')}</p>
-            <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] text-ink', coloured && improved === 'improved' && 'text-delta-up', coloured && improved === 'declined' && 'text-delta-down')}>
-              {change ?? (last ? fmt(last.value) : '—')}
+            <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] break-words text-ink', coloured && improved === 'improved' && 'text-delta-up', coloured && improved === 'declined' && 'text-delta-down')}>
+              {(change ?? (last ? fmt(last.value) : '—')).replace(/\u00a0/g, ' ')}
             </p>
             <p className="mt-1 text-[13px] text-ink-muted">{change && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
             {test && <DirectionNote slug={test.slug} />}

@@ -110,9 +110,22 @@ export function ResultScreen() {
           {pick(test.name, locale)}
         </Link>
       </Button>
-      <ScreenHeader eyebrow={`${t('nav.short.athletePerformance')} / ${t(`categories.${test.category}`)}`} title={pick(test.name, locale)} />
+      <ScreenHeader eyebrow={`${t('nav.short.athletePerformance')} / ${t(`categories.${test.category}`)} · ${t('result.measuredOn', { date: formatDate(result.performedAt, locale) })}`} title={pick(test.name, locale)} />
 
       <ResultViews
+        // Erneut messen (Vorschau 17B): die dritte Karte, gleich nach Wert und Vergleich.
+        retest={
+        <div className="rounded-[var(--radius-card)] bg-[var(--k-tone-ok)] p-[18px] text-[var(--k-tone-ok-ink)]">
+          <div className="flex flex-wrap items-center justify-between gap-x-3">
+            <h2 className="text-[17px] font-bold">{t('result.retestTitle')}</h2>
+            <Link to={`/verlauf/erinnerungen?test=${test.slug}`} className="-my-2 inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-accent-text">
+              {t('result.planRetest')}
+              <ArrowRight size={15} aria-hidden />
+            </Link>
+          </div>
+          <p className="mt-1 text-[13px] leading-relaxed">{t('result.retestBody')}</p>
+        </div>
+        }
         result={result}
         results={data.results}
         rating={rating}
@@ -189,7 +202,7 @@ export function ResultScreen() {
                   .filter((key) => isMetricShown(key) && result.metrics[key] != null)
                   .map((key) => (
                     <div key={key} className="contents">
-                      <dt className="text-ink-muted">
+                      <dt className="min-w-0 text-ink-muted hyphens-auto [overflow-wrap:anywhere]">
                         {t(`metrics.${key}`)}
                         {formulaFor(key)?.source === 'provisional' && (
                           <span className="ml-1 text-[11px]">{t('tests.provisional')}</span>
@@ -280,17 +293,6 @@ export function ResultScreen() {
 
       {/* Aktionsleiste: eine Haupttaste, alles Weitere leise darunter. */}
       <div className="mt-5 space-y-2" data-testid="result-actions">
-        {/* Erneut messen (Vorschau 17B): ruhige grüne Karte mit Termin. */}
-        <div className="rounded-[var(--radius-card)] bg-[var(--k-tone-ok)] p-[18px] text-[var(--k-tone-ok-ink)] mb-4">
-          <div className="flex flex-wrap items-center justify-between gap-x-3">
-            <h2 className="text-[17px] font-bold">{t('result.retestTitle')}</h2>
-            <Link to={`/verlauf/erinnerungen?test=${test.slug}`} className="-my-2 inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-accent-text">
-              {t('result.planRetest')}
-              <ArrowRight size={15} aria-hidden />
-            </Link>
-          </div>
-          <p className="mt-1 text-[13px] leading-relaxed">{t('result.retestBody')}</p>
-        </div>
         {nextTest && (
           <Button asChild variant="primary" size="md" className="h-auto min-h-12 w-full py-2 text-center whitespace-normal sm:w-auto">
             <Link to={`/tests/${nextTest.slug}`}>
@@ -317,7 +319,6 @@ export function ResultScreen() {
           </Button>
           <ShareLine result={result} test={test} rating={rating} />
         </div>
-        <p className="text-[12px] text-ink-muted">{t('result.measuredOn', { date: formatDate(result.performedAt, locale) })}</p>
         <RawData result={result} />
       </div>
     </>

@@ -1145,7 +1145,9 @@
     "ageRange": "Kildens aldersspænd: {{from}}–{{to}} år",
     "ageFrom": "Kildens aldersspænd: fra {{from}} år",
     "ageTo": "Kildens aldersspænd: op til {{to}} år",
-    "ageNone": "Kilden angiver intet aldersspænd."
+    "ageNone": "Kilden angiver intet aldersspænd.",
+    "errorBarsUnit": "Søjler: måleudsving ±{{error}}, anslået ud fra dine værdier",
+    "errorStep": "Dine tidligere værdier var ens. Aflæsningstrinnet gælder som måleudsving: {{step}}"
   },
   "reminders": {
     "eyebrow": "Historik",

@@ -15,19 +15,22 @@ export function DeepTrend({
   points,
   locale,
   errorPercent = null,
+  errorAbsolute = null,
   dates = 'full',
 }: {
   points: { id: string; at: string; value: number; current?: boolean }[]
   locale: AppLocale
   /** Typische Abweichung in Prozent aus `domain/change.ts`; null = unbekannt. */
   errorPercent?: number | null
+  /** Dieselbe Schwankung in der Einheit des Tests, wo Prozent nichts bedeuten. */
+  errorAbsolute?: number | null
   dates?: 'full' | 'month'
 }) {
   // Breite gemessen, Höhe fest: eine breite Karte macht die Kurve nicht höher.
   const [box, W] = useMeasuredWidth()
   if (points.length < 2) return null
   const times = points.map((p) => Date.parse(p.at))
-  const spread = (v: number) => (errorPercent == null ? 0 : (Math.abs(v) * errorPercent) / 100)
+  const spread = (v: number) => errorAbsolute ?? (errorPercent == null ? 0 : (Math.abs(v) * errorPercent) / 100)
   const lo = Math.min(...points.map((p) => p.value - spread(p.value)))
   const hi = Math.max(...points.map((p) => p.value + spread(p.value)))
   const [from, to] = [times[0], times[times.length - 1]]
@@ -43,7 +46,7 @@ export function DeepTrend({
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block max-w-full overflow-visible" aria-hidden>
         {[PAD, H / 2, H - PAD].map((g) => <line key={g} x1={PAD} x2={W - PAD} y1={g} y2={g} stroke="currentColor" strokeOpacity="0.18" strokeDasharray="3 5" />)}
         <polygon points={`${x(0)},${H} ${line} ${x(points.length - 1)},${H}`} fill="var(--k-deep-accent)" fillOpacity="0.14" />
-        {errorPercent != null &&
+        {(errorPercent != null || errorAbsolute != null) &&
           points.map((p, i) => (
             <line key={`e${p.id}`} x1={x(i)} x2={x(i)} y1={y(p.value - spread(p.value))} y2={y(p.value + spread(p.value))} stroke="var(--k-deep-accent)" strokeOpacity="0.45" strokeWidth="7" strokeLinecap="round" />
           ))}

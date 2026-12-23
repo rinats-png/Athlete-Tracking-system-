@@ -1145,7 +1145,9 @@
     "ageRange": "Source age range: {{from}}–{{to}} years",
     "ageFrom": "Source age range: {{from}} years and over",
     "ageTo": "Source age range: up to {{to}} years",
-    "ageNone": "The source gives no age range."
+    "ageNone": "The source gives no age range.",
+    "errorBarsUnit": "Bars: measurement variation ±{{error}}, estimated from your values",
+    "errorStep": "Your earlier values were identical. The reading step counts as measurement variation: {{step}}"
   },
   "reminders": {
     "eyebrow": "History",

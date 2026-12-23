@@ -6,13 +6,13 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Disclosure } from '@/components/ui/Row'
 import { ChangePill } from '@/components/charts/ChangePill'
 import { DeepChart } from '@/components/charts/DeepChart'
-import { scatterLine } from '@/features/shared/scatterLine'
+import { scatterLine, scatterOf } from '@/features/shared/scatterLine'
 import { standingText } from '@/features/shared/BenchmarkRow'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { MeaningPanel } from './MeaningPanel'
-import { changeReport, comparableResults } from '@/domain/change'
+import { comparableResults } from '@/domain/change'
 import { gapKey } from '@/domain/meaning'
 import type { PerformanceAssessment } from '@/domain/performanceAssessment'
 import { isModelPercentile, ruleIdOf } from '@/domain/referenceSelection'
@@ -38,6 +38,7 @@ export function ResultViews({
   assessment: a,
   notes,
   disciplineIds,
+  retest,
   reclassified,
   comparisonBlock,
 }: {
@@ -49,6 +50,8 @@ export function ResultViews({
   notes: ReactNode
   disciplineIds: (string | null | undefined)[]
   reclassified: ReactNode
+  /** «Erneut messen»: dritte Karte. */
+  retest: ReactNode
   /** «Quelle & Messverfahren» zu einer Gruppe. */
   comparisonBlock: (comparison: ReferenceComparison) => ReactNode
 }) {
@@ -68,13 +71,14 @@ export function ResultViews({
 
   // Ein älteres Ergebnis zeigt nur, was bis dahin gemessen war.
   const past = a.series
-  const scatter = result.score == null ? null : changeReport(results, result, { sem: a.reliable.literature?.sem ?? null }).typicalErrorPercent
+  const scatter = scatterOf(results, result, a.reliable.literature?.sem ?? null)
   const root = useRef<HTMLDivElement>(null)
   const openReference = () => {
     setView(primaryView!)
     requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus())
   }
-  const value = formatResultValue(result, locale)
+  // Die Einheit darf bei grosser Schrift in die nächste Zeile; die Zahl bleibt ganz.
+  const value = formatResultValue(result, locale).replace(/\u00a0/g, ' ')
   const eyebrow = (
     <span className="eyebrow block">
       <span>{t('result.yourValue')}</span> · {pick(test.name, locale)}
@@ -89,7 +93,7 @@ export function ResultViews({
   return (
     <div ref={root} className="space-y-3" data-testid="result-views">
       <SegmentedControl<View>
-        className="[&>button]:min-w-0 [&>button]:whitespace-normal [&>button]:[overflow-wrap:anywhere] [&>button]:px-2 [&>button]:text-[13px]"
+        className="[&>button]:px-2 [&>button]:text-[13px]"
         label={t('result.viewLabel')}
         value={view}
         onChange={setView}
@@ -121,11 +125,12 @@ export function ResultViews({
                     label={t('development.chart', { test: pick(test.name, locale) })}
                     height={190}
                     showFit={a.stage === 'established'}
-                    errorPercent={scatter}
+                    errorPercent={scatter.percent}
+                    errorAbsolute={scatter.absolute}
                   />
                   <p className="mt-2 text-[12px] leading-snug text-[var(--k-deep-soft)]">
                     {!seconds && test.primaryUnit && `${test.primaryUnit} · `}
-                    {t(`testDetail.${test.direction}`)} · {scatterLine(t, locale, a.reliable.basis, scatter)}
+                    {t(`testDetail.${test.direction}`)} · {scatterLine(t, locale, scatter, result)}
                   </p>
                 </>
               )}
@@ -211,6 +216,7 @@ export function ResultViews({
           </>
         )}
       </div>
+      {retest}
       {/* Der Vergleich mit sich selbst und der Umschalter «Vergleichen mit»: in jeder Ansicht da. */}
       <Panel className="p-[18px]">
         <DevelopmentBlock results={results} result={result} chart={false} />

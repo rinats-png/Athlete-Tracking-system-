@@ -1145,7 +1145,9 @@
     "ageRange": "Âges de la source : {{from}}–{{to}} ans",
     "ageFrom": "Âges de la source : à partir de {{from}} ans",
     "ageTo": "Âges de la source : jusqu’à {{to}} ans",
-    "ageNone": "La source n’indique pas de tranche d’âge."
+    "ageNone": "La source n’indique pas de tranche d’âge.",
+    "errorBarsUnit": "Barres : variation de mesure ±{{error}}, estimée à partir de tes valeurs",
+    "errorStep": "Tes valeurs précédentes étaient identiques. La variation de mesure retenue est le pas de lecture : {{step}}"
   },
   "reminders": {
     "eyebrow": "Historique",

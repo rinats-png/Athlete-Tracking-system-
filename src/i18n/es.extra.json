@@ -1145,7 +1145,9 @@
     "ageRange": "Edades de la fuente: {{from}}–{{to}} años",
     "ageFrom": "Edades de la fuente: desde {{from}} años",
     "ageTo": "Edades de la fuente: hasta {{to}} años",
-    "ageNone": "La fuente no indica un rango de edad."
+    "ageNone": "La fuente no indica un rango de edad.",
+    "errorBarsUnit": "Barras: variación de medida ±{{error}}, estimada a partir de tus valores",
+    "errorStep": "Tus valores anteriores eran iguales. Como variación de medida cuenta el paso de lectura: {{step}}"
   },
   "reminders": {
     "eyebrow": "Historial",

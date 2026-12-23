@@ -1145,7 +1145,9 @@
     "ageRange": "Altersspanne der Quelle: {{from}}–{{to}} Jahre",
     "ageFrom": "Altersspanne der Quelle: ab {{from}} Jahren",
     "ageTo": "Altersspanne der Quelle: bis {{to}} Jahre",
-    "ageNone": "Die Quelle führt keine Altersspanne."
+    "ageNone": "Die Quelle führt keine Altersspanne.",
+    "errorBarsUnit": "Balken: Messschwankung ±{{error}}, geschätzt aus deinen Werten",
+    "errorStep": "Deine früheren Werte waren gleich. Als Messschwankung gilt der Ableseschritt: {{step}}"
   },
   "reminders": {
     "eyebrow": "Verlauf",

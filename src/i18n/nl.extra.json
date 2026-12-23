@@ -1145,7 +1145,9 @@
     "ageRange": "Leeftijden in de bron: {{from}}–{{to}} jaar",
     "ageFrom": "Leeftijden in de bron: vanaf {{from}} jaar",
     "ageTo": "Leeftijden in de bron: tot {{to}} jaar",
-    "ageNone": "De bron noemt geen leeftijdsbereik."
+    "ageNone": "De bron noemt geen leeftijdsbereik.",
+    "errorBarsUnit": "Balken: meetschommeling ±{{error}}, geschat uit je eigen waarden",
+    "errorStep": "Je eerdere waarden waren gelijk. Als meetschommeling geldt de afleesstap: {{step}}"
   },
   "reminders": {
     "eyebrow": "Historie",
