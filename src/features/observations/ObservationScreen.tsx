@@ -16,6 +16,9 @@ import { ProcedureContent } from '@/features/tests/ProcedurePanel'
 import type { LibraryProcedure } from '@/data/testProcedureLibrary'
 import type { TestProcedure } from '@/data/testProcedure'
 import { localDay } from '@/domain/diary'
+import { inputDraftKey, readInputDraft, writeInputDraft } from '@/features/tests/runDraft'
+
+interface ObservationDraft { key: string; value: string; observedAt: string; device: string; note: string }
 
 const GROUPS: ObservationGroup[] = ['recovery', 'load', 'environment', 'sensor', 'body', 'screening', 'skill']
 
@@ -34,13 +37,23 @@ const GROUPS: ObservationGroup[] = ['recovery', 'load', 'environment', 'sensor',
 export function ObservationScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { observations, addObservation, deleteObservation } = useAppData()
+  const { observations, addObservation, deleteObservation, activeAthleteId } = useAppData()
 
-  const [key, setKey] = useState(ACTIVE_OBSERVATIONS[0].key)
-  const [value, setValue] = useState('')
-  const [observedAt, setObservedAt] = useState(() => localDay())
-  const [device, setDevice] = useState('')
-  const [note, setNote] = useState('')
+  // Begonnene Eingabe überlebt das Neuladen (je Konto und Person, nur dieser Tab).
+  const draftKey = inputDraftKey('observation', activeAthleteId)
+  const [draft] = useState(() => {
+    const stored = readInputDraft<ObservationDraft>(draftKey)
+    return stored && ACTIVE_OBSERVATIONS.some((o) => o.key === stored.key) ? stored : null
+  })
+  const [key, setKey] = useState(draft?.key ?? ACTIVE_OBSERVATIONS[0].key)
+  const [value, setValue] = useState(draft?.value ?? '')
+  const [observedAt, setObservedAt] = useState(() => (draft?.value ? draft.observedAt : localDay()))
+  const [device, setDevice] = useState(draft?.device ?? '')
+  const [note, setNote] = useState(draft?.note ?? '')
+  const touched = value !== '' || device !== '' || note !== '' || key !== ACTIVE_OBSERVATIONS[0].key
+  useEffect(() => {
+    writeInputDraft(draftKey, touched ? { key, value, observedAt, device, note } : null)
+  }, [draftKey, touched, key, value, observedAt, device, note])
 
   const definition = observationByKey(key)
 

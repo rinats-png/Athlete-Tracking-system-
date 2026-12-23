@@ -7,6 +7,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { checkinsOf, CHECKIN_FIELDS, type CheckinField } from '@/domain/checkin'
 import { entryOn, localDay } from '@/domain/diary'
 import { checkinShareEnabled } from '@/lib/checkinShare'
+import { inputDraftKey, readInputDraft, writeInputDraft } from '@/features/tests/runDraft'
 import { publishCheckins, withdrawCheckins, type ShareResult } from '@/lib/supabase/checkinShare'
 
 /**
@@ -24,16 +25,28 @@ import { publishCheckins, withdrawCheckins, type ShareResult } from '@/lib/supab
  */
 export function CheckInPanel({ className, autoOpen = false }: { className?: string; autoOpen?: boolean }) {
   const { t } = useTranslation()
-  const { diary, saveDiaryEntry, shareCheckins, setShareCheckins } = useAppData()
+  const { diary, saveDiaryEntry, shareCheckins, setShareCheckins, activeAthleteId } = useAppData()
   const day = localDay()
   const saved = entryOn(diary, day)
-  const [values, setValues] = useState<Record<CheckinField, number | null>>({
-    energy: saved?.energy ?? null,
-    soreness: saved?.soreness ?? null,
-    stress: saved?.stress ?? null,
-  })
+  const stored = { energy: saved?.energy ?? null, soreness: saved?.soreness ?? null, stress: saved?.stress ?? null }
+  // Begonnene Antworten überleben das Neuladen. `base` ist der Stand, auf dem
+  // sie begonnen wurden: hat er sich geändert, wird nichts gemischt.
+  const draftKey = inputDraftKey('checkin', activeAthleteId, day)
+  const base = JSON.stringify(stored)
+  const readDraft = () => {
+    const draft = readInputDraft<{ base: string; values: Record<CheckinField, number | null>; step: number }>(draftKey)
+    return draft?.base === base ? draft : null
+  }
+  const [initial] = useState(readDraft)
+  const [restored, setRestored] = useState(initial != null)
+  const [values, setValues] = useState<Record<CheckinField, number | null>>(initial?.values ?? stored)
   const [open, setOpen] = useState(autoOpen)
-  const [step, setStep] = useState(0)
+  const [step, setStep] = useState(initial?.step ?? 0)
+  const keep = (next: Record<CheckinField, number | null>, at: number) => {
+    setValues(next)
+    setStep(at)
+    writeInputDraft(draftKey, { base, values: next, step: at })
+  }
   const [done, setDone] = useState(false)
   const [shareNote, setShareNote] = useState<ShareResult | null>(null)
   const any = CHECKIN_FIELDS.some((f) => values[f] != null)
@@ -41,12 +54,15 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
 
   useEffect(() => {
     // Ein anderer Tag oder ein anderer Athlet: die Anzeige folgt dem Bestand.
-    setValues({ energy: saved?.energy ?? null, soreness: saved?.soreness ?? null, stress: saved?.stress ?? null })
-  }, [saved?.energy, saved?.soreness, saved?.stress, day])
+    setValues(readDraft()?.values ?? stored)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [saved?.energy, saved?.soreness, saved?.stress, day, activeAthleteId])
 
   const save = async () => {
     saveDiaryEntry(day, { energy: values.energy, soreness: values.soreness, stress: values.stress })
     setDone(true)
+    writeInputDraft(draftKey, null)
+    setRestored(false)
     if (shareCheckins && checkinShareEnabled()) {
       const list = checkinsOf([...diary.filter((e) => e.day !== day), { day, ...values } as never])
       setShareNote(await publishCheckins(list))
@@ -71,13 +87,18 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
           <span className="block text-[17px] font-bold tracking-[-0.015em]">{t('checkin.screenTitle')}</span>
           <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">{savedAny ? summary : t('checkin.rowSub')}</span>
         </span>
-        <button type="button" onClick={() => { setStep(0); setDone(false); setOpen(true) }} data-testid="checkin-open" className="min-h-11 rounded-pill border border-line bg-surface-raised px-4 text-[14px] font-semibold">
+        <button type="button" onClick={() => { setStep(readDraft()?.step ?? 0); setDone(false); setOpen(true) }} data-testid="checkin-open" className="min-h-11 rounded-pill border border-line bg-surface-raised px-4 text-[14px] font-semibold">
           {savedAny ? t('checkin.edit') : t('checkin.open')}
         </button>
       </div>
       <Sheet open={open} onClose={() => setOpen(false)} title={done ? t('checkin.saved') : undefined} label={t('checkin.screenTitle')} testId="checkin-panel">
         {!done ? (
           <div>
+            {restored && (
+              <p role="status" className="mb-3 rounded-[14px] bg-[var(--k-tone-note)] px-3 py-2 text-[13px] text-[color:var(--k-tone-note-ink)]" data-testid="checkin-restored">
+                {t('entryDraft.restored')}
+              </p>
+            )}
             <div className="flex gap-1.5" aria-hidden>
               {CHECKIN_FIELDS.map((f, i) => <span key={f} className={cn('h-1 flex-1 rounded-pill', i <= step ? 'bg-accent' : 'bg-line')} />)}
             </div>
@@ -91,7 +112,7 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
                   type="button"
                   role="radio"
                   aria-checked={values[field] === n}
-                  onClick={() => setValues((cur) => ({ ...cur, [field]: n }))}
+                  onClick={() => keep({ ...values, [field]: n }, step)}
                   className={cn('grid size-14 place-items-center rounded-full text-[19px] font-semibold', values[field] === n ? 'k-action !p-0' : 'border border-line bg-surface-raised')}
                 >
                   {n}
@@ -101,11 +122,11 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
             <div className="mt-1.5 flex justify-between text-[12px] text-ink-secondary"><span>{t('checkin.scale.low')}</span><span>{t('checkin.scale.high')}</span></div>
             <p className="mt-5 text-center text-[12px] text-ink-muted">{t('checkin.note')}</p>
             <div className="mt-4 flex gap-2">
-              {step > 0 && <button type="button" onClick={() => setStep(step - 1)} data-testid="checkin-back" className="min-h-14 rounded-pill border border-line bg-surface-raised px-5 text-[15px] font-semibold">{t('checkin.back')}</button>}
+              {step > 0 && <button type="button" onClick={() => keep(values, step - 1)} data-testid="checkin-back" className="min-h-14 rounded-pill border border-line bg-surface-raised px-5 text-[15px] font-semibold">{t('checkin.back')}</button>}
               {last ? (
                 <button type="button" onClick={() => void save()} disabled={!any} data-testid="checkin-save" className="min-h-14 flex-1 k-action text-[16px] font-semibold disabled:opacity-45">{t('checkin.save')}</button>
               ) : (
-                <button type="button" onClick={() => setStep(step + 1)} data-testid="checkin-next" className="min-h-14 flex-1 k-action text-[16px] font-semibold">{t('checkin.next')}</button>
+                <button type="button" onClick={() => keep(values, step + 1)} data-testid="checkin-next" className="min-h-14 flex-1 k-action text-[16px] font-semibold">{t('checkin.next')}</button>
               )}
             </div>
           </div>

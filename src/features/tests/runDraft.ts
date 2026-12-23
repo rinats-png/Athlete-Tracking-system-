@@ -76,10 +76,27 @@ export function clearRunDrafts(
   }
 }
 
+/**
+ * Dieselben Mittel für Check-in und Beobachtungswert: gebunden an Konto und
+ * Person (beim Check-in auch an den Tag), nur in diesem Tab.
+ */
+export const inputDraftKey = (kind: 'checkin' | 'observation', ...parts: string[]) =>
+  `kydon.draft.${kind}.${[storedUser()?.id ?? '', ...parts].join('|')}`
+
+export function readInputDraft<T>(key: string): T | null {
+  return readRunDraft(key) as T | null
+}
+
+export function writeInputDraft(key: string, draft: object | null): void {
+  writeRunDraft(key, draft as RunDraft | null)
+}
+
 /** Beim Abmelden: keine begonnene Eingabe bleibt liegen. */
 export function clearAllRunDrafts(): void {
   try {
-    for (const key of Object.keys(sessionStorage)) if (key.startsWith(PREFIX)) sessionStorage.removeItem(key)
+    for (const key of Object.keys(sessionStorage)) {
+      if ([PREFIX, 'kydon.draft.checkin.', 'kydon.draft.observation.'].some((p) => key.startsWith(p))) sessionStorage.removeItem(key)
+    }
   } catch {
     // Ohne Sitzungsspeicher gibt es keine Entwürfe.
   }
