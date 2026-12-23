@@ -12,5 +12,9 @@
  "ausgang": "3d3ff24c",
  "angelegt": "2026-12-23T17:56Z",
  "seit": "2026-12-23T17:56Z",
- "aktiv": "2026-12-23T17:56Z"
+ "aktiv": "2026-12-23T17:59Z",
+ "verdichtungen": 0,
+ "ergebnis": "MR_L7 Nein (RPE 3-6 für alle), MR_TS8 Nein (85-95 % nicht belegt), Taperwoche Nein (Umfang -73 bis -80 %). Offen: B10/B11 wartet auf BSW-1, zwei Pläne",
+ "gleich": 0,
+ "commit": "9bd50dcb"
 }
