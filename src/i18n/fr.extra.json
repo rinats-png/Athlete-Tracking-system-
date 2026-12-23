@@ -7339,7 +7339,6 @@
       "noValue": "pas encore de part",
       "noGoal": "aucun objectif",
       "unmeasured": "Objectif {{goal}} – pas encore mesuré.",
-      "withinNoise": "L’écart à l’objectif est inférieur à votre variation habituelle : une répétition pourrait donner un autre résultat.",
       "line": "Actuel {{current}} · objectif {{goal}} · départ {{start}}"
     },
     "focus": {
@@ -7362,6 +7361,42 @@
       "goal": "Chaque personne par rapport à ses propres objectifs, en part du chemin. Les objectifs n’ont pas la même hauteur.",
       "foot_development": "Recul",
       "foot_goal": "Objectif atteint"
+    }
+  },
+  "outlook": {
+    "title": "Et ensuite",
+    "retest": {
+      "title": "Quand retester",
+      "from": "À partir du {{date}}.",
+      "due": "Prévu depuis le {{date}}.",
+      "own": "{{days}} jours après ta dernière mesure, ton propre intervalle.",
+      "preset": "{{days}} jours après ta dernière mesure. C’est le réglage par défaut de l’application, pas un intervalle validé.",
+      "change": "Modifier l’intervalle"
+    },
+    "training": {
+      "title": "T’entraîner par toi-même",
+      "hint": "Ce n’est pas une recommandation d’entraînement : KYDON ne déduit ni exercices ni charge d’un résultat de test. Tu trouves ici des contenus sur ce que ce test mesure ; tu choisis et règles toi-même.",
+      "search": "Voir {{focus}}"
+    },
+    "reliability": {
+      "title": "Fiabilité de l’affirmation",
+      "own": "Un changement est jugé par rapport à ta propre variation, tirée de {{count}} mesures antérieures.",
+      "published": "Un changement est jugé par rapport à une erreur de mesure publiée, pas à ta propre variation.",
+      "missing": "Une valeur isolée est un instantané. Mesures comparables manquantes avant de juger un changement : {{count}}.",
+      "none": "Il n’y a pas encore de base pour juger un changement."
+    },
+    "goal": {
+      "time": "Temps visé",
+      "remaining": "encore {{amount}}",
+      "one": "Ta valeur de départ. La progression vers l’objectif apparaît à la prochaine mesure.",
+      "close": "L’écart à l’objectif est inférieur à ta variation : une répétition pourrait donner un autre résultat.",
+      "metAtStart": "Ta première mesure atteignait déjà cet objectif.",
+      "since": {
+        "better": "L’amélioration depuis ta première mesure dépasse ta variation.",
+        "worse": "Depuis ta première mesure, la valeur s’est dégradée au-delà de ta variation.",
+        "within_noise": "Le changement depuis ta première mesure reste dans la variation.",
+        "unknown_error": "On ne peut pas encore dire si le changement depuis ta première mesure dépasse la variation."
+      }
     }
   }
 }

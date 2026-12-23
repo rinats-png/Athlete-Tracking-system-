@@ -7339,7 +7339,6 @@
       "noValue": "nog geen aandeel",
       "noGoal": "geen doel",
       "unmeasured": "Doel {{goal}} – nog niet gemeten.",
-      "withinNoise": "De afstand tot het doel is kleiner dan je gebruikelijke schommeling: een herhaling kan anders uitvallen.",
       "line": "Nu {{current}} · doel {{goal}} · start {{start}}"
     },
     "focus": {
@@ -7362,6 +7361,42 @@
       "goal": "Elke persoon ten opzichte van de eigen doelen, als deel van de weg. De doelen liggen niet even hoog.",
       "foot_development": "Achteruitgang",
       "foot_goal": "Doel bereikt"
+    }
+  },
+  "outlook": {
+    "title": "Hoe verder",
+    "retest": {
+      "title": "Wanneer opnieuw testen",
+      "from": "Vanaf {{date}}.",
+      "due": "Gepland sinds {{date}}.",
+      "own": "{{days}} dagen na je laatste meting, je eigen interval.",
+      "preset": "{{days}} dagen na je laatste meting. Dit is de standaardinstelling van de app, geen onderbouwd interval.",
+      "change": "Interval wijzigen"
+    },
+    "training": {
+      "title": "Zelf trainen",
+      "hint": "Geen trainingsadvies: KYDON leidt uit een testresultaat geen oefeningen of belasting af. Hier vind je inhoud over wat deze test meet; je kiest en stelt zelf in.",
+      "search": "{{focus}} bekijken"
+    },
+    "reliability": {
+      "title": "Hoe zeker is dit",
+      "own": "Of er iets veranderd is, wordt beoordeeld aan je eigen variatie uit {{count}} eerdere metingen.",
+      "published": "Of er iets veranderd is, wordt beoordeeld aan een gepubliceerde meetfout, niet aan je eigen variatie.",
+      "missing": "Eén waarde is een momentopname. Vergelijkbare metingen die nog ontbreken voor een oordeel over verandering: {{count}}.",
+      "none": "Er is nog geen basis om een verandering te beoordelen."
+    },
+    "goal": {
+      "time": "Streeftijd",
+      "remaining": "nog {{amount}}",
+      "one": "Je uitgangswaarde. Vooruitgang naar het doel zie je vanaf de volgende meting.",
+      "close": "De afstand tot het doel is kleiner dan je variatie: een herhaling kan anders uitvallen.",
+      "metAtStart": "Je eerste meting voldeed al aan dit doel.",
+      "since": {
+        "better": "De verbetering sinds je eerste meting is groter dan je variatie.",
+        "worse": "Sinds je eerste meting is de waarde meer dan je variatie verslechterd.",
+        "within_noise": "De verandering sinds je eerste meting ligt nog binnen de variatie.",
+        "unknown_error": "Of de verandering sinds je eerste meting meer is dan variatie, valt nog niet te zeggen."
+      }
     }
   }
 }

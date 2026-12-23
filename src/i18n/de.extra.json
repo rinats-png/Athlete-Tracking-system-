@@ -7339,7 +7339,6 @@
       "noValue": "noch kein Anteil",
       "noGoal": "kein Ziel",
       "unmeasured": "Ziel {{goal}} – noch keine Messung.",
-      "withinNoise": "Abstand zum Ziel kleiner als deine übliche Schwankung: Eine Wiederholung könnte anders ausgehen.",
       "line": "Stand {{current}} · Ziel {{goal}} · Start {{start}}"
     },
     "focus": {
@@ -7362,6 +7361,42 @@
       "goal": "Jede Person gegen ihre eigenen Ziele, als Anteil des Wegs. Die Ziele sind verschieden hoch gesetzt.",
       "foot_development": "Rückschritt",
       "foot_goal": "Ziel erreicht"
+    }
+  },
+  "outlook": {
+    "title": "Wie es weitergeht",
+    "retest": {
+      "title": "Wann erneut testen",
+      "from": "Ab {{date}}.",
+      "due": "Fällig seit {{date}}.",
+      "own": "{{days}} Tage nach deiner letzten Messung, dein eigener Abstand.",
+      "preset": "{{days}} Tage nach deiner letzten Messung. Das ist die Voreinstellung der App, kein belegtes Intervall.",
+      "change": "Abstand ändern"
+    },
+    "training": {
+      "title": "Selbst trainieren",
+      "hint": "Keine Trainingsempfehlung: Aus einem Testergebnis leitet KYDON weder Übungen noch Belastung ab. Hier findest du Inhalte zu dem, was dieser Test misst; auswählen und einstellen kannst du selbst.",
+      "search": "{{focus}} ansehen"
+    },
+    "reliability": {
+      "title": "Wie sicher ist die Aussage",
+      "own": "Ob sich etwas verändert hat, wird an deiner eigenen Schwankung aus {{count}} früheren Messungen beurteilt.",
+      "published": "Ob sich etwas verändert hat, wird an einem veröffentlichten Messfehler beurteilt, nicht an deiner eigenen Schwankung.",
+      "missing": "Ein einzelner Wert ist eine Momentaufnahme. Bis zu einem Urteil über Veränderungen fehlen vergleichbare Messungen: {{count}}.",
+      "none": "Für ein Urteil über Veränderungen gibt es noch keine Grundlage."
+    },
+    "goal": {
+      "time": "Zielzeit",
+      "remaining": "noch {{amount}}",
+      "one": "Dein Ausgangswert. Einen Fortschritt zum Ziel zeigt erst die nächste Messung.",
+      "close": "Der Abstand zum Ziel ist kleiner als deine Schwankung: Eine Wiederholung könnte anders ausgehen.",
+      "metAtStart": "Schon deine erste Messung hat dieses Ziel erfüllt.",
+      "since": {
+        "better": "Die Verbesserung seit deiner ersten Messung ist grösser als deine Schwankung.",
+        "worse": "Seit deiner ersten Messung ist der Wert um mehr als deine Schwankung schlechter geworden.",
+        "within_noise": "Die Veränderung seit deiner ersten Messung liegt noch innerhalb der Schwankung.",
+        "unknown_error": "Ob die Veränderung seit deiner ersten Messung mehr als Schwankung ist, lässt sich noch nicht sagen."
+      }
     }
   }
 }

@@ -80,7 +80,7 @@ export function GoalLine({ row }: { row: GoalRow }) {
           {!p.reached && p.percent != null && ` · ${t('profilBezug.goal.percent', { percent: p.percent })}`}
         </p>
       )}
-      {row.withinNoise && <p data-testid="bezug-ziel-schwankung">{t('profilBezug.goal.withinNoise')}</p>}
+      {row.withinNoise && <p data-testid="bezug-ziel-schwankung">{t('outlook.goal.close')}</p>}
     </div>
   )
 }

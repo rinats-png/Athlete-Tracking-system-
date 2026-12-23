@@ -7339,7 +7339,6 @@
       "noValue": "aún sin porcentaje",
       "noGoal": "sin objetivo",
       "unmeasured": "Objetivo {{goal}}: aún sin medir.",
-      "withinNoise": "La distancia al objetivo es menor que tu variación habitual: una repetición podría dar otro resultado.",
       "line": "Ahora {{current}} · objetivo {{goal}} · inicio {{start}}"
     },
     "focus": {
@@ -7362,6 +7361,42 @@
       "goal": "Cada persona frente a sus propios objetivos, como parte del camino. Los objetivos tienen distinta exigencia.",
       "foot_development": "Retroceso",
       "foot_goal": "Objetivo alcanzado"
+    }
+  },
+  "outlook": {
+    "title": "Cómo seguir",
+    "retest": {
+      "title": "Cuándo repetir el test",
+      "from": "A partir del {{date}}.",
+      "due": "Pendiente desde el {{date}}.",
+      "own": "{{days}} días después de tu última medición, tu propio intervalo.",
+      "preset": "{{days}} días después de tu última medición. Es el ajuste predeterminado de la app, no un intervalo demostrado.",
+      "change": "Cambiar intervalo"
+    },
+    "training": {
+      "title": "Entrenar por tu cuenta",
+      "hint": "No es una recomendación de entrenamiento: KYDON no deduce ejercicios ni carga de un resultado de test. Aquí encuentras contenidos sobre lo que mide este test; tú eliges y ajustas.",
+      "search": "Ver {{focus}}"
+    },
+    "reliability": {
+      "title": "Qué seguridad tiene",
+      "own": "Si algo ha cambiado se juzga según tu propia variación, calculada con {{count}} mediciones anteriores.",
+      "published": "Si algo ha cambiado se juzga según un error de medición publicado, no según tu propia variación.",
+      "missing": "Un solo valor es una instantánea. Mediciones comparables que faltan para juzgar un cambio: {{count}}.",
+      "none": "Todavía no hay base para juzgar un cambio."
+    },
+    "goal": {
+      "time": "Tiempo objetivo",
+      "remaining": "faltan {{amount}}",
+      "one": "Tu valor de partida. El avance hacia el objetivo se verá con la próxima medición.",
+      "close": "La distancia al objetivo es menor que tu variación: una repetición podría salir de otra forma.",
+      "metAtStart": "Tu primera medición ya cumplía este objetivo.",
+      "since": {
+        "better": "La mejora desde tu primera medición supera tu variación.",
+        "worse": "Desde tu primera medición el valor ha empeorado más que tu variación.",
+        "within_noise": "El cambio desde tu primera medición sigue dentro de la variación.",
+        "unknown_error": "Todavía no se puede saber si el cambio desde tu primera medición supera la variación."
+      }
     }
   }
 }

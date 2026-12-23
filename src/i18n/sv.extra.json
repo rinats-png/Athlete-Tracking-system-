@@ -7339,7 +7339,6 @@
       "noValue": "ingen andel ännu",
       "noGoal": "inget mål",
       "unmeasured": "Mål {{goal}} – inte mätt ännu.",
-      "withinNoise": "Avståndet till målet är mindre än din vanliga variation: en upprepning kan ge ett annat utfall.",
       "line": "Nu {{current}} · mål {{goal}} · start {{start}}"
     },
     "focus": {
@@ -7362,6 +7361,42 @@
       "goal": "Varje person mot sina egna mål, som andel av vägen. Målen är olika högt satta.",
       "foot_development": "Tillbakagång",
       "foot_goal": "Målet nått"
+    }
+  },
+  "outlook": {
+    "title": "Så går du vidare",
+    "retest": {
+      "title": "När du ska testa igen",
+      "from": "Från {{date}}.",
+      "due": "Dags sedan {{date}}.",
+      "own": "{{days}} dagar efter din senaste mätning, ditt eget intervall.",
+      "preset": "{{days}} dagar efter din senaste mätning. Det är appens förval, inte ett belagt intervall.",
+      "change": "Ändra intervall"
+    },
+    "training": {
+      "title": "Träna på egen hand",
+      "hint": "Ingen träningsrekommendation: KYDON härleder varken övningar eller belastning ur ett testresultat. Här hittar du innehåll om det testet mäter; du väljer och ställer in själv.",
+      "search": "Visa {{focus}}"
+    },
+    "reliability": {
+      "title": "Hur säkert är det",
+      "own": "Om något har förändrats bedöms mot din egen variation från {{count}} tidigare mätningar.",
+      "published": "Om något har förändrats bedöms mot ett publicerat mätfel, inte mot din egen variation.",
+      "missing": "Ett enstaka värde är en ögonblicksbild. Jämförbara mätningar som saknas för att bedöma en förändring: {{count}}.",
+      "none": "Det finns ännu ingen grund för att bedöma en förändring."
+    },
+    "goal": {
+      "time": "Måltid",
+      "remaining": "{{amount}} kvar",
+      "one": "Ditt utgångsvärde. Framsteg mot målet syns vid nästa mätning.",
+      "close": "Avståndet till målet är mindre än din variation: ett omtest kan ge ett annat utfall.",
+      "metAtStart": "Redan din första mätning uppfyllde målet.",
+      "since": {
+        "better": "Förbättringen sedan din första mätning är större än din variation.",
+        "worse": "Sedan din första mätning har värdet försämrats mer än din variation.",
+        "within_noise": "Förändringen sedan din första mätning ligger ännu inom variationen.",
+        "unknown_error": "Det går ännu inte att säga om förändringen sedan din första mätning är mer än variation."
+      }
     }
   }
 }

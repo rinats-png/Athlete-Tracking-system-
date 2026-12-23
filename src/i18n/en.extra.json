@@ -7339,7 +7339,6 @@
       "noValue": "no share yet",
       "noGoal": "no goal",
       "unmeasured": "Goal {{goal}} – not measured yet.",
-      "withinNoise": "The gap to the goal is smaller than your usual variation: a repeat could turn out differently.",
       "line": "Now {{current}} · goal {{goal}} · start {{start}}"
     },
     "focus": {
@@ -7362,6 +7361,42 @@
       "goal": "Each person against their own goals, as a share of the way. Goals are set at different heights.",
       "foot_development": "Setback",
       "foot_goal": "Goal reached"
+    }
+  },
+  "outlook": {
+    "title": "What comes next",
+    "retest": {
+      "title": "When to test again",
+      "from": "From {{date}}.",
+      "due": "Due since {{date}}.",
+      "own": "{{days}} days after your last measurement, your own interval.",
+      "preset": "{{days}} days after your last measurement. This is the app’s default, not an evidence-based interval.",
+      "change": "Change interval"
+    },
+    "training": {
+      "title": "Train on your own",
+      "hint": "Not a training recommendation: KYDON derives neither exercises nor load from a test result. Here you find content on what this test measures; you choose and set it up yourself.",
+      "search": "View {{focus}}"
+    },
+    "reliability": {
+      "title": "How certain is this",
+      "own": "Whether something has changed is judged against your own variation from {{count}} earlier measurements.",
+      "published": "Whether something has changed is judged against a published measurement error, not your own variation.",
+      "missing": "A single value is a snapshot. Comparable measurements still needed before a change can be judged: {{count}}.",
+      "none": "There is no basis yet for judging a change."
+    },
+    "goal": {
+      "time": "Target time",
+      "remaining": "{{amount}} to go",
+      "one": "Your starting value. Progress towards the goal shows from the next measurement.",
+      "close": "The distance to the goal is smaller than your variation: a repeat could turn out differently.",
+      "metAtStart": "Your first measurement already met this goal.",
+      "since": {
+        "better": "The improvement since your first measurement is larger than your variation.",
+        "worse": "Since your first measurement the value has worsened by more than your variation.",
+        "within_noise": "The change since your first measurement is still within the variation.",
+        "unknown_error": "It cannot be said yet whether the change since your first measurement is more than variation."
+      }
     }
   }
 }
