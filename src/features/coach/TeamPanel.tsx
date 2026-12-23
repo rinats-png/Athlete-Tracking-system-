@@ -25,7 +25,10 @@ import {
   type TeamInvite,
 } from '@/lib/coachStatus'
 import { syncOnce, withSyncLock } from '@/lib/supabase/sync'
-import { setSyncEnabled } from '@/lib/supabase/syncPreference'
+import { onSyncPreferenceChange, setSyncEnabled, syncEnabled } from '@/lib/supabase/syncPreference'
+import { deletionOpen } from '@/lib/supabase/deletionNote'
+import { storedUser } from '@/lib/supabase/session'
+import { SyncAfterDelete } from '@/features/shared/SyncAfterDelete'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 
 /**
@@ -54,10 +57,20 @@ export function TeamPanel() {
     <Panel data-testid="team-panel">
       <PanelHeader title={t('team.title')} note={t('team.subtitle')} />
       <div className="space-y-4 px-4 py-4 text-[13px] leading-relaxed">
+        {coach.team && <ResumeSync />}
         {coach.team ? coach.team.role === 'owner' ? <OwnerView /> : <MemberView /> : <NoTeamView />}
       </div>
     </Panel>
   )
+}
+
+/** Im Team, aber der Abgleich ist wegen einer begonnenen Löschung aus. */
+function ResumeSync() {
+  const { syncTarget } = useAppData()
+  const [on, setOn] = useState(syncEnabled)
+  useEffect(() => onSyncPreferenceChange(() => setOn(syncEnabled())), [])
+  if (on || !deletionOpen(storedUser()?.id)) return null
+  return <SyncAfterDelete onDone={() => void syncOnce(syncTarget)} />
 }
 
 function useAfterTeamChange() {
@@ -66,7 +79,8 @@ function useAfterTeamChange() {
   return async () => {
     // Ein Team gibt es nur auf dem Server — war der Abgleich ausgeschaltet,
     // ist er damit wieder an. Der Beitrittstext sagt das vorher (team.joinPrivacy).
-    setSyncEnabled(true)
+    // Nach einer begonnenen Löschung bleibt er aus, bis die Warnung bestätigt ist (unten im Kasten).
+    if (!deletionOpen(storedUser()?.id)) setSyncEnabled(true)
     await billing.refresh()
     // Gleich abgleichen, damit dieses Gerät im richtigen Bestand steht — und
     // nicht erst beim nächsten Tipp auf «Abgleichen».

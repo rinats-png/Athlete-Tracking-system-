@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { syncEnabled } from './syncPreference'
 import { getSupabase } from './client'
 import { CURRENT_SCHEMA_VERSION, emptyAthlete } from '@/lib/store/schema'
 import { readAthlete } from '@/lib/store/readAthlete'
@@ -215,6 +216,8 @@ const fail = (reason: SyncReport['reason']): SyncReport => ({ ok: false, pushed:
  */
 export async function syncOnce(target: SyncTarget): Promise<SyncReport> {
   return withSyncLock(async () => {
+    // Wer auf die Sperre gewartet hat, während gelöscht wurde, findet den Abgleich ausgeschaltet vor.
+    if (!syncEnabled()) return fail('unknown')
     const report = await syncUnlocked(target)
     // Wen das Konto nicht mehr hat, von dem bleiben auch keine Gesundheitszeilen. Misslingt es, dann beim nächsten Mal.
     if (report.reason == null) await clearGonePeople(target.read).catch(() => false)
@@ -223,10 +226,20 @@ export async function syncOnce(target: SyncTarget): Promise<SyncReport> {
 }
 
 /** Sperre für Abgleich, Entscheidungen und den Beitritt zu einem Team; ohne `navigator.locks` (alte Browser) ungesperrt wie bisher. */
-export function withSyncLock<T>(run: () => Promise<T>): Promise<T> {
+export function withSyncLock<T>(run: () => Promise<T>, waitMs?: number): Promise<T> {
   const locks = typeof navigator !== 'undefined' ? (navigator as Navigator & { locks?: LockManager }).locks : undefined
   if (!locks?.request) return run()
-  return locks.request('kydon-sync', () => run()) as Promise<T>
+  if (waitMs == null) return locks.request('kydon-sync', () => run()) as Promise<T>
+  // Höchstens so lange warten, dann ohne Sperre: ein hängender Lauf darf das Löschen nicht für immer aufhalten.
+  let entered = false
+  const locked = locks.request('kydon-sync', { signal: AbortSignal.timeout(waitMs) }, () => {
+    entered = true
+    return run()
+  }) as Promise<T>
+  return locked.catch((error: unknown) => {
+    if (entered) throw error
+    return run()
+  })
 }
 
 async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncReport> {

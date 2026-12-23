@@ -295,7 +295,16 @@ export type DeleteAccountOutcome =
 /** Antworten, nach denen es das Konto sicher noch gibt (`delete-account`). */
 const NOT_DELETED = new Set(['delete_failed', 'billing_cancel_failed', 'server_misconfigured', 'team_has_members'])
 
+/**
+ * Unter der Sperre des Abgleichs: ein laufender Abgleich dieses Geräts ist vorher fertig, keiner läuft dazwischen.
+ * Hängt er länger als 10 Sekunden, wird trotzdem gelöscht. Andere Geräte hält erst der Server an.
+ */
 export async function deleteAccount(): Promise<DeleteAccountOutcome> {
+  const sync = await import('./sync').catch(() => null)
+  return sync ? sync.withSyncLock(deleteUnderLock, 10_000) : { ok: false, reason: 'offline' }
+}
+
+async function deleteUnderLock(): Promise<DeleteAccountOutcome> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
   // Dieser Reiter zeigt noch ein anderes Konto: gelöscht würde das inzwischen angemeldete.
   if (!mayLeave('account')) return { ok: false, reason: 'unauthorized' }

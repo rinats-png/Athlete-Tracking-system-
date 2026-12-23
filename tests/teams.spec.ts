@@ -127,3 +127,19 @@ test.describe('Team', () => {
     await expect(page.getByTestId('coach-plan')).toContainText('Die Stufe gehört dem Team')
   })
 })
+
+test('nach begonnener Löschung schaltet der Team-Weg den Abgleich erst nach der Warnung ein', async ({ page }) => {
+  await asCoachWith(page, status({ is_owner: false, team: { id: 't1', name: 'Halle Nord', role: 'coach', open_invites: 0, members: [] } }))
+  await page.evaluate(() => {
+    const user = JSON.parse(localStorage.getItem('kydon.auth')!).user.id
+    localStorage.setItem('kydon.account.deleting.v1', JSON.stringify({ user, at: 0, partial: true }))
+    localStorage.setItem('kydon.sync.enabled', 'off')
+  })
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  const note = page.getByTestId('team-panel').getByTestId('sync-after-delete')
+  await expect(note).toContainText('nichts entfernt')
+  expect(await page.evaluate(() => localStorage.getItem('kydon.sync.enabled'))).toBe('off')
+  await note.getByTestId('sync-after-delete-confirm').click()
+  await expect(note).toHaveCount(0)
+  expect(await page.evaluate(() => localStorage.getItem('kydon.sync.enabled'))).toBe('on')
+})

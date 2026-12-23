@@ -12,6 +12,15 @@ const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers
 /** `mark`: true/false wie der Server, null = der Server kennt die Funktion nicht. */
 async function open(browser: Browser, mark: boolean | null, { deleted = false } = {}) {
   const { page, context } = await device(browser, new FakeServer(), filledStore())
+  // Das Räumen leert auch die Marke des Prüfgeräts (`device`): ohne sie legte der Prüfaufbau den Bestand neu an.
+  await context.addInitScript(() => {
+    const clear = Storage.prototype.clear
+    Storage.prototype.clear = function () {
+      const session = this === sessionStorage
+      clear.call(this)
+      if (session) sessionStorage.setItem('geraet', '1')
+    }
+  })
   const server = { mark, asked: 0, resumed: 0, deletions: 0 }
   const json = (status: number, body: unknown) => ({ status, contentType: 'application/json', headers: cors, body: JSON.stringify(body) })
   await context.route('**/rest/v1/rpc/my_account_deletion', (r) => {
