@@ -7323,7 +7323,24 @@
         "about": "D’abord un exercice lourd, puis un exercice rapide, en alternance. Tu choisis la charge et la pause."
       }
     },
+    "measure": "Méthode de mesure",
     "builtIn": {
+      "ring_support": {
+        "name": "Appui aux anneaux",
+        "note": "Un exercice sans dose fixée. La source n’a testé qu’un programme mixte, pas cet exercice."
+      },
+      "adductor_levers": {
+        "name": "Adducteurs, paliers de levier",
+        "note": "Trois paliers du levier court au levier long, avec nos propres mots. Les paliers des études ne sont pas repris."
+      },
+      "hurdle_legs": {
+        "name": "Jambe d’attaque et jambe de retour",
+        "note": "Deux exercices sans dose fixée."
+      },
+      "arabesque": {
+        "name": "Arabesque active",
+        "note": "Un exercice sans dose fixée. Aucune étude sur son entraînement n’est enregistrée."
+      },
       "double_progression": {
         "name": "Double progression",
         "note": "D’abord les répétitions jusqu’au haut de la fourchette, puis plus de charge. La règle elle-même n’a été testée par aucune source."

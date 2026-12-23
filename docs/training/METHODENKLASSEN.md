@@ -6,13 +6,13 @@ Die Einordnung stammt von einer KI. **Eine fachliche Freigabe durch einen Mensch
 | Klasse | Anzahl |
 |---|---|
 | Wissenschaftlich belegt (`proven`) | 0 |
-| Wissenschaftlich untersucht (`studied`) | 21 |
+| Wissenschaftlich untersucht (`studied`) | 20 |
 | Praxisorientierte Trainingsmethode (`practice`) | 15 |
 | Individuell konfigurierbar (`configurable`) | 12 |
 | Experimentell / fachlich ungeprüft (`experimental`) | 3 |
-| Summe | 51 |
+| Summe | 50 |
 
-Von den 51 Einträgen tragen 47 die Kennzeichnung in der App: 34 im Code (19 Uhrformate, 4 Zeitgeber, 4 alte Voreinstellungen, 7 Satzformen), dazu Supersatz und Kontrast sowie 11 weitere eingebaute Methoden. Sie decken alle 40 Methoden des Prüfberichts ab, dazu Nr. 2, 29 und 37. Die vier übrigen (71, 80, 82, 83) sind Übungen ohne Kennzeichnung in der App. Nr. 12 ist nicht gebaut, Nr. 13 ist ein Messverfahren; beide zählen nicht mit.
+Alle 50 Einträge tragen die Kennzeichnung in der App: 34 im Code (19 Uhrformate, 4 Zeitgeber, 4 alte Voreinstellungen, 7 Satzformen), dazu Supersatz und Kontrast sowie 14 weitere eingebaute Methoden. Sie decken 39 der 40 Methoden des Prüfberichts ab (Nr. 36 ist ein Messverfahren), dazu Nr. 2, 29, 37, 71, 80, 82 und 83. Nr. 12 ist nicht gebaut; Nr. 13 und 36 sind Messverfahren ohne Klasse (bei Nr. 36 zeigt die App Quelle und Hinweis). Keiner davon zählt mit.
 
 ## Kriterien
 
@@ -108,7 +108,7 @@ Im Code: `src/data/builtInMethods.ts` (Kurztexte `method.builtIn.<id>`, Orte in 
 | 31 · Laufen mit Kraft | studied | Startwert | [Llanos-Lagos 2024](https://doi.org/10.1007/s40279-023-01978-y) | A, früher V | Die Wirkung hängt an hoher Last oder Kombinationen; der Wochenplan legt das nicht fest. Die Grenze von 3 ist unsere. |
 | 34 · Kraft und Ausdauer | studied | Startwert | [Schumann 2022](https://doi.org/10.1007/s40279-021-01587-7) | A, früher V | 43 Studien zur Verträglichkeit, nicht zu unserem Wochenplan. |
 | 35 · Taper | studied | Startwert | [Wang 2023](https://doi.org/10.1371/journal.pone.0282838) | A, früher V | Belegt bei Ausdauersportlern; unsere Vorlagen sind für Kampfsport und nennen keine Umfangszahl. |
-| 36 · Dauer × Empfinden | studied | Studie | [Haddad 2017](https://doi.org/10.3389/fnins.2017.00612) | A, früher V | Ein Messverfahren, keine Trainingsform; keine Vorhersage von Verletzungen. |
+| 36 · Dauer × Empfinden | keine, Messverfahren | Studie | [Haddad 2017](https://doi.org/10.3389/fnins.2017.00612) | A, früher V | Ein Messverfahren, keine Trainingsform; keine Vorhersage von Verletzungen. |
 | 37 · Bewegtes Aufwärmen | studied | Startwert | [Behm 2016](https://doi.org/10.1139/apnm-2015-0235) | A | +1,3 % Sofortleistung durch bewegtes Dehnen; mit weiteren bewegten Übungen danach kein klarer Effekt. Unsere Folge ist nicht untersucht. |
 | 41 · Rumpf gegen Rotation | practice | Startwert | [Saeterbakken 2022](https://doi.org/10.1007/s40279-021-01637-0) nur als Hintergrund | V | Untersucht ist Rumpftraining allgemein; die Pallof Press kommt im Text nicht vor. |
 | 43 · Nordic Curl | studied | Startwert | [van Dyk 2019](https://doi.org/10.1136/bjsports-2018-100045), [Al Attar 2017](https://doi.org/10.1007/s40279-016-0638-2), dagegen [Impellizzeri 2021](https://doi.org/10.1016/j.jclinepi.2021.09.007) | A | Zwei Metaanalysen fanden rund 51 % weniger Verletzungen mit Programmen, die die Übung enthalten; die Neuauswertung nennt den Beleg nicht schlüssig. |
@@ -117,7 +117,7 @@ Im Code: `src/data/builtInMethods.ts` (Kurztexte `method.builtIn.<id>`, Orte in 
 
 ### Übungen und Test aus dem Abgleich (Nr. 12, 13, 71, 80, 82, 83)
 
-Zu diesen zeigt die App keine Kennzeichnung der Methode; die Zeilen ordnen sie nur im Dokument ein.
+Nr. 71, 80, 82 und 83 zeigen Klasse, Herkunft und Quelle in der App wie die übrigen eingebauten Methoden (Übungsseite und Satz-Log, in jedem Bau). Nr. 12 und 13 zeigen keine Kennzeichnung.
 
 | Nr. | Klasse | Herkunft | Quelle | Gelesen | Was eingebaut ist |
 |---|---|---|---|---|---|
@@ -150,10 +150,9 @@ Nordic Curl (43) bleibt trotz zweier Metaanalysen bei «untersucht», weil eine 
 ## Strittig, Entscheid offen
 
 1. **`emom`, `amrap`, `for_time`:** Alle drei kommen in Studien vor. Als neutrale Zeitgeber stehen sie bei «konfigurierbar», die Studien als Hintergrund.
-2. **Nr. 36, Dauer × Empfinden:** ein Messverfahren wie Nr. 13, in der App aber als «untersucht» gekennzeichnet. Ob die Kennzeichnung bleibt, ist offen.
-3. **`box_bursts`:** Kurze Schlagserien sind untersucht, unsere Zeiten nicht. Darum «Praxis».
-4. **`max_60_60`, `run_station`, `grappling`:** eigene Zusammenstellungen. Ob sie im Sport verbreitet sind, ist nicht belegt; sie stehen mangels passenderer Klasse bei «Praxis».
-5. **`sprints_30m`:** Zum Training mit wiederholten Sprints gibt es eine eigene Metaanalyse ([Thurlow 2024](https://doi.org/10.1007/s40279-023-01959-1), Abstract; Vergleichsprogramm 3 × 6 × 30 m). «Experimentell» folgt dem Entscheid, nicht der Studienlage.
+2. **`box_bursts`:** Kurze Schlagserien sind untersucht, unsere Zeiten nicht. Darum «Praxis».
+3. **`max_60_60`, `run_station`, `grappling`:** eigene Zusammenstellungen. Ob sie im Sport verbreitet sind, ist nicht belegt; sie stehen mangels passenderer Klasse bei «Praxis».
+4. **`sprints_30m`:** Zum Training mit wiederholten Sprints gibt es eine eigene Metaanalyse ([Thurlow 2024](https://doi.org/10.1007/s40279-023-01959-1), Abstract; Vergleichsprogramm 3 × 6 × 30 m). «Experimentell» folgt dem Entscheid, nicht der Studienlage.
 
 ## Falsche oder ungenaue Angaben im Code
 

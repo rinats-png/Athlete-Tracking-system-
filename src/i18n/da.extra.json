@@ -7323,7 +7323,24 @@
         "about": "Først en tung, derefter en hurtig øvelse, på skift. Vægt og pause vælger du selv."
       }
     },
+    "measure": "Målemetode",
     "builtIn": {
+      "ring_support": {
+        "name": "Støtte i ringe",
+        "note": "En øvelse uden fastsat dosis. Kilden testede kun et blandet program, ikke denne øvelse."
+      },
+      "adductor_levers": {
+        "name": "Adduktorer, vægtarmstrin",
+        "note": "Tre trin fra kort til lang vægtarm, med egne ord. Studiernes trin er ikke overtaget."
+      },
+      "hurdle_legs": {
+        "name": "Svingben og eftertræksben",
+        "note": "To øvelser uden fastsat dosis."
+      },
+      "arabesque": {
+        "name": "Aktiv arabesque",
+        "note": "En øvelse uden fastsat dosis. Der er ikke registreret en undersøgelse af træning med den."
+      },
       "double_progression": {
         "name": "Dobbelt progression",
         "note": "Først gentagelserne op til den øvre grænse, så mere vægt. Ingen kilde har testet selve reglen."

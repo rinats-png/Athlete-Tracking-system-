@@ -7323,7 +7323,24 @@
         "about": "Först en tung, sedan en snabb övning, växelvis. Vikt och vila väljer du själv."
       }
     },
+    "measure": "Mätmetod",
     "builtIn": {
+      "ring_support": {
+        "name": "Stöd i ringar",
+        "note": "En övning utan fastställd dos. Källan prövade bara ett blandat program, inte den här övningen."
+      },
+      "adductor_levers": {
+        "name": "Adduktorer, hävarmssteg",
+        "note": "Tre steg från kort till lång hävarm, med egna ord. Studiernas steg är inte övertagna."
+      },
+      "hurdle_legs": {
+        "name": "Attackben och eftersläpande ben",
+        "note": "Två övningar utan fastställd dos."
+      },
+      "arabesque": {
+        "name": "Aktiv arabesque",
+        "note": "En övning utan fastställd dos. Ingen studie om träning med den finns angiven."
+      },
       "double_progression": {
         "name": "Dubbel progression",
         "note": "Först repetitionerna upp till övre gränsen, sedan mer vikt. Ingen källa har prövat själva regeln."

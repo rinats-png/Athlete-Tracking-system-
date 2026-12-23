@@ -30,6 +30,9 @@ export type Classification =
 
 export type Method = Classification & { origin: NumberOrigin }
 
+/** Ein Messverfahren (Nr. 36) ist keine Trainingsmethode: Quelle und Prüfstatus, aber keine Klasse. */
+export type Measure = { klass: null; status: 'unreviewed' | 'reviewed'; sources: readonly MethodSource[]; origin: NumberOrigin }
+
 /**
  * Was neu wählbar ist. An die Vorschau gebunden sind nur die experimentellen
  * Studienvorlagen; alles andere gibt es in jedem Bau. Gespeichertes und

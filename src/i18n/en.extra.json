@@ -7323,7 +7323,24 @@
         "about": "First a heavy, then a fast exercise, in alternation. You choose load and rest."
       }
     },
+    "measure": "Measurement method",
     "builtIn": {
+      "ring_support": {
+        "name": "Ring support",
+        "note": "An exercise with no set dose. The source tested only a mixed programme, not this exercise."
+      },
+      "adductor_levers": {
+        "name": "Adductors, lever steps",
+        "note": "Three steps from a short to a long lever, in our own wording. The steps used in the studies are not adopted."
+      },
+      "hurdle_legs": {
+        "name": "Lead leg and trail leg",
+        "note": "Two exercises with no set dose."
+      },
+      "arabesque": {
+        "name": "Active arabesque",
+        "note": "An exercise with no set dose. No study on training with it is on file."
+      },
       "double_progression": {
         "name": "Double progression",
         "note": "Reps up to the top of the range first, then more load. No source has tested the rule itself."

@@ -7323,7 +7323,24 @@
         "about": "Først en tung, så en rask øvelse, vekselvis. Vekt og pause velger du selv."
       }
     },
+    "measure": "Målemetode",
     "builtIn": {
+      "ring_support": {
+        "name": "Støtte i ringer",
+        "note": "En øvelse uten fastsatt dose. Kilden testet bare et blandet program, ikke denne øvelsen."
+      },
+      "adductor_levers": {
+        "name": "Adduktorer, vektarmtrinn",
+        "note": "Tre trinn fra kort til lang vektarm, med egne ord. Trinnene fra studiene er ikke overtatt."
+      },
+      "hurdle_legs": {
+        "name": "Svingbein og ettertrekksbein",
+        "note": "To øvelser uten fastsatt dose."
+      },
+      "arabesque": {
+        "name": "Aktiv arabesque",
+        "note": "En øvelse uten fastsatt dose. Ingen studie om trening med den er lagt inn."
+      },
       "double_progression": {
         "name": "Dobbel progresjon",
         "note": "Først repetisjonene opp til øvre grense, så mer vekt. Ingen kilde har testet selve regelen."

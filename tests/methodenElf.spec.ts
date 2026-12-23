@@ -10,30 +10,34 @@ import { readFileSync } from 'node:fs'
 import { openDemo, openGuest, PLAN_OFF_REASON, PLAN_ON } from './helpers'
 
 /**
- * Die elf eingebauten Methoden ohne Uhr- oder Satzform (docs/training/METHODENKLASSEN.md,
+ * Die eingebauten Methoden ohne Uhr- oder Satzform (docs/training/METHODENKLASSEN.md,
  * «Übrige eingebaute Methoden»): Klasse, Herkunft und Quellen dort, wo man ihnen begegnet.
  */
 const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
 const NAMES = { studied: 'Wissenschaftlich untersucht', practice: 'Praxisorientierte Trainingsmethode', configurable: 'Individuell konfigurierbar' } as const
-const doi = (x: string) => `https://doi.org/${x}`
+const doi = (x: string) => (x.startsWith('https:') ? x : `https://doi.org/${x}`)
 
 /** Aus der Tabelle des Dokuments: Nr., Klasse, Herkunft, Quellen (`~` = nur Hintergrund). */
-const EXPECTED: Record<BuiltInId, [number, keyof typeof NAMES, string, string[]]> = {
+const EXPECTED: Record<BuiltInId, [number, keyof typeof NAMES | null, string, string[]]> = {
   double_progression: [2, 'practice', 'start', ['~10.7717/peerj.10663', '~10.7717/peerj.14142']],
   isometric: [9, 'studied', 'start', ['10.1111/sms.13375']],
   running_strength: [31, 'studied', 'start', ['10.1007/s40279-023-01978-y']],
   concurrent: [34, 'studied', 'start', ['10.1007/s40279-021-01587-7']],
   taper: [35, 'studied', 'start', ['10.1371/journal.pone.0282838']],
-  session_load: [36, 'studied', 'study', ['10.3389/fnins.2017.00612']],
+  session_load: [36, null, 'study', ['10.3389/fnins.2017.00612']],
   warmup: [37, 'studied', 'start', ['10.1139/apnm-2015-0235']],
   anti_rotation: [41, 'practice', 'start', ['~10.1007/s40279-021-01637-0']],
   nordic: [43, 'studied', 'start', ['10.1136/bjsports-2018-100045', '10.1007/s40279-016-0638-2', '10.1016/j.jclinepi.2021.09.007']],
   split_sessions: [46, 'configurable', 'none', []],
   ankle_squat: [75, 'practice', 'start', ['~10.1016/j.jshs.2023.06.002']],
+  ring_support: [71, 'practice', 'none', ['~https://pubmed.ncbi.nlm.nih.gov/34846050/']],
+  adductor_levers: [80, 'studied', 'partly', ['10.1136/bjsports-2017-098937', '10.1136/bmjsem-2019-000570']],
+  hurdle_legs: [82, 'practice', 'none', []],
+  arabesque: [83, 'practice', 'none', []],
 }
 
 test.describe('Fachlogik', () => {
-  test('Elf Methoden, genau wie im Dokument, alle ungeprüft', () => {
+  test('Fünfzehn Einträge, genau wie im Dokument, alle ungeprüft; Nr. 36 ohne Klasse', () => {
     expect(BUILT_IN_METHODS.map((m) => m.id).sort()).toEqual(Object.keys(EXPECTED).sort())
     for (const [id, [nr, klass, origin, sources]] of Object.entries(EXPECTED)) {
       const m = builtInMethod(id as BuiltInId)
@@ -45,7 +49,7 @@ test.describe('Fachlogik', () => {
   test('Keine Medizin: kein Kurztext nennt Verletzungen, Vorbeugung oder eine Risikozahl', () => {
     for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'sv', 'nb', 'da']) {
       const all = JSON.parse(readFileSync(new URL(`../src/i18n/${lang}.extra.json`, import.meta.url), 'utf8')) as { method: { builtIn: Record<string, { name: string; note: string }> } }
-      expect(Object.keys(all.method.builtIn)).toHaveLength(11)
+      expect(Object.keys(all.method.builtIn)).toHaveLength(15)
       expect(JSON.stringify(all.method.builtIn), lang).not.toMatch(/51|verletz|vorbeug|präventi|injur|preventi|blessure|lesi[oó]n|skade|skador|forebyg|forebygg|förebygg/i)
     }
   })
@@ -68,7 +72,8 @@ test.describe('Fachlogik', () => {
 async function expectMethod(page: Page, testId: string, id: BuiltInId) {
   const m = builtInMethod(id)
   const toggle = page.getByTestId(`${testId}-toggle`)
-  await expect(toggle, testId).toHaveText(NAMES[EXPECTED[id][1]])
+  const klass = EXPECTED[id][1]
+  await expect(toggle, testId).toHaveText(klass ? NAMES[klass] : 'Messverfahren')
   expect((await toggle.boundingBox())!.height).toBeGreaterThanOrEqual(44)
   await toggle.click()
   const box = page.getByTestId(testId)
@@ -82,10 +87,15 @@ const EXERCISES: [BuiltInId, string, string][] = [
   ['anti_rotation', 'pallof', 'EX_CORE_109_PALLOF_PRESS'],
   ['nordic', 'nordic', 'EX_BW_042_NORDIC_HAMSTRING_CURL'],
   ['ankle_squat', 'tiefe hock', 'EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION'],
+  ['ring_support', 'ring support', 'EX_BW_129_RINGSTUTZ_HALTEN'],
+  ['adductor_levers', 'copenhagen', 'EX_CORE_112_COPENHAGEN_ADDUKTION'],
+  ['hurdle_legs', 'schwungbein', 'EX_MOB_130_HURDEN_SCHWUNGBEIN'],
+  ['hurdle_legs', 'nachziehbein', 'EX_MOB_131_HURDEN_NACHZIEHBEIN'],
+  ['arabesque', 'arabesque', 'EX_MOB_132_AKTIVE_ARABESQUE'],
 ]
 
 for (const [id, query, exercise] of EXERCISES) {
-  test(`Nr. ${EXPECTED[id][0]}: Übungsseite und Satz-Log, in jedem Bau`, async ({ page }) => {
+  test(`Nr. ${EXPECTED[id][0]} (${exercise}): Übungsseite und Satz-Log, in jedem Bau`, async ({ page }) => {
     await openGuest(page)
     await page.goto(`/plan/uebungen/${exercise}`)
     await expectMethod(page, `ex-method-${id}`, id)
@@ -106,10 +116,14 @@ test('Nr. 43: neutral eingeordnet, keine Zahl zu Verletzungen', async ({ page })
   await expect(box).not.toContainText(/51|verletz|vorbeug|schützt/i)
 })
 
-test('Nr. 36: Tagebuch, in jedem Bau', async ({ page }) => {
+test('Nr. 36: Tagebuch, in jedem Bau: Messverfahren ohne Methodenklasse', async ({ page }) => {
   await openGuest(page)
   await page.goto('/tagebuch')
   await expectMethod(page, 'diary-method-session_load', 'session_load')
+  const box = page.getByTestId('diary-method-session_load')
+  await expect(box).toContainText('keine Trainingsform')
+  await expect(box).not.toContainText(/Wissenschaftlich|Alle Klassen|Praxisorientiert/)
+  await expect(page.getByTestId('diary-method-session_load-all')).toHaveCount(0)
 })
 
 test('Nr. 36: Belastung, in jedem Bau', async ({ page }) => {

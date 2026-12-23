@@ -7323,7 +7323,24 @@
         "about": "Primero un ejercicio pesado y luego uno rápido, alternados. La carga y la pausa las eliges tú."
       }
     },
+    "measure": "Método de medición",
     "builtIn": {
+      "ring_support": {
+        "name": "Apoyo en anillas",
+        "note": "Un ejercicio sin dosis fijada. La fuente solo probó un programa mixto, no este ejercicio."
+      },
+      "adductor_levers": {
+        "name": "Aductores, niveles de palanca",
+        "note": "Tres niveles de palanca corta a larga, con nuestras propias palabras. No se adoptan los niveles de los estudios."
+      },
+      "hurdle_legs": {
+        "name": "Pierna de ataque y pierna de recobro",
+        "note": "Dos ejercicios sin dosis fijada."
+      },
+      "arabesque": {
+        "name": "Arabesque activo",
+        "note": "Un ejercicio sin dosis fijada. No hay registrado ningún estudio sobre su entrenamiento."
+      },
       "double_progression": {
         "name": "Doble progresión",
         "note": "Primero las repeticiones hasta el límite alto, luego más carga. Ninguna fuente ha probado la regla en sí."

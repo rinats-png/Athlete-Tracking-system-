@@ -7323,7 +7323,24 @@
         "about": "Eerst een zware, dan een snelle oefening, afwisselend. Gewicht en rust kies je zelf."
       }
     },
+    "measure": "Meetmethode",
     "builtIn": {
+      "ring_support": {
+        "name": "Steun aan de ringen",
+        "note": "Een oefening zonder vaste dosering. De bron toetste alleen een gemengd programma, niet deze oefening."
+      },
+      "adductor_levers": {
+        "name": "Adductoren, hefboomstappen",
+        "note": "Drie stappen van korte naar lange hefboom, in eigen woorden. De stappen uit de studies zijn niet overgenomen."
+      },
+      "hurdle_legs": {
+        "name": "Zwaaibeen en bijtrekbeen",
+        "note": "Twee oefeningen zonder vaste dosering."
+      },
+      "arabesque": {
+        "name": "Actieve arabesque",
+        "note": "Een oefening zonder vaste dosering. Een studie naar training ermee is niet opgenomen."
+      },
       "double_progression": {
         "name": "Dubbele progressie",
         "note": "Eerst de herhalingen tot de bovengrens, dan meer gewicht. Geen bron heeft de regel zelf getoetst."

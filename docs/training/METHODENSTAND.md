@@ -2,7 +2,7 @@
 
 Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.md](ABGLEICH-METHODEN.md).
 
-**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 46 von 84.** Nr. 13, 71, 82 und 83 kamen mit `cloud/s-methoden-4` und `-5` dazu (505-Test, Übungen; fachlich ungeprüft, ohne Kennzeichnung der Methode in der App). 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2, 29 und 37 mit `cloud/s-methoden-3`; diese 33 sind **fachlich ungeprüft**. **Nachtrag 23.12.2026:** Hinter dem Vorschauschalter liegen davon nur noch Nr. 17, 20 und 63 (`methodSelectable`, `src/domain/methodClass.ts:38`; angewendet in `src/features/workout/ClockFormats.tsx:13`, `:27` und `src/features/plan/SetFormatPicker.tsx:21`). Die übrigen 30 sind in jedem Bau wählbar, mit Klasse, Herkunft und Prüfstatus. Die frühere Angabe «29 davon hinter dem Schalter» stimmte nicht mehr für den Code. Nr. 7, 11, 25 und 26 (Abwechseln, Supersatz, Minutentakt, Runden zählen) sind reine Bedienung oder Zeitgeber und in jedem Bau da. Nichts ist abgenommen.
+**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 46 von 84.** Nr. 13, 71, 82 und 83 kamen mit `cloud/s-methoden-4` und `-5` dazu (505-Test, Übungen; fachlich ungeprüft; Nr. 71, 82 und 83 mit Kennzeichnung in der App, Nr. 13 ohne). 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2, 29 und 37 mit `cloud/s-methoden-3`; diese 33 sind **fachlich ungeprüft**. **Nachtrag 23.12.2026:** Hinter dem Vorschauschalter liegen davon nur noch Nr. 17, 20 und 63 (`methodSelectable`, `src/domain/methodClass.ts:38`; angewendet in `src/features/workout/ClockFormats.tsx:13`, `:27` und `src/features/plan/SetFormatPicker.tsx:21`). Die übrigen 30 sind in jedem Bau wählbar, mit Klasse, Herkunft und Prüfstatus. Die frühere Angabe «29 davon hinter dem Schalter» stimmte nicht mehr für den Code. Nr. 7, 11, 25 und 26 (Abwechseln, Supersatz, Minutentakt, Runden zählen) sind reine Bedienung oder Zeitgeber und in jedem Bau da. Nichts ist abgenommen.
 
 | Stand | Anzahl |
 |---|---|
@@ -113,7 +113,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 
 ## Methodenklasse je Methode (Stand Code, 23.12.2026)
 
-Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichungen zu [METHODENKLASSEN.md](METHODENKLASSEN.md) stehen unten. Im Code sind 47 Einträge mit Klasse (die elf übrigen weiter unten); davon 36 mit Uhr-, Satz- oder Paarform: 19 Uhrformate, 4 Zeitgeber, 4 alte Voreinstellungen, 7 Satzformen, Supersatz und Kontrast. Verteilung: belegt 0, untersucht 13, Praxis 9, konfigurierbar 11, experimentell 3. Alle 36 tragen den Prüfstatus «ungeprüft» (`tests/regel11Schalter.spec.ts:28`).
+Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichungen zu [METHODENKLASSEN.md](METHODENKLASSEN.md) stehen unten. Im Code sind 50 Einträge mit Klasse (die 14 übrigen weiter unten, dazu Nr. 36 ohne Klasse); davon 36 mit Uhr-, Satz- oder Paarform: 19 Uhrformate, 4 Zeitgeber, 4 alte Voreinstellungen, 7 Satzformen, Supersatz und Kontrast. Verteilung: belegt 0, untersucht 13, Praxis 9, konfigurierbar 11, experimentell 3. Alle 36 tragen den Prüfstatus «ungeprüft» (`tests/regel11Schalter.spec.ts:28`).
 
 | Nr. | Code-ID | Klasse | Herkunft | Fundstelle (`src/data/`) |
 |---|---|---|---|---|
@@ -151,7 +151,7 @@ Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichung
 | 7 | `superset` | untersucht | keine | `setFormats.ts:44` |
 | 11 | `contrast` | untersucht | keine | `setFormats.ts:45` |
 
-### Die elf übrigen eingebauten Methoden
+### Die übrigen eingebauten Methoden
 
 Nachtrag 23.12.2026: Ihre Klasse, Herkunft und Quellen stehen in `src/data/builtInMethods.ts`, alle «ungeprüft». Anzeige über `MethodClassInfo`, in jedem Bau, in dem die Methode sichtbar ist.
 
@@ -162,10 +162,11 @@ Nachtrag 23.12.2026: Ihre Klasse, Herkunft und Quellen stehen in `src/data/built
 | 31, 34 | Planvorlagen (`tpl-method-…`), Planentwurf `/plan/neu` (`plan-method-…`) | an, Vorschau |
 | 31, 34 | eigener Plan (`own-method-…`), Kalender (`cal-method-…`) | aus, an, Vorschau |
 | 35 | Planvorlagen mit Phase Taper | an, Vorschau |
-| 36 | Tagebuch (`diary-method-…`), Belastung (`load-method-…`) | aus, an, Vorschau |
+| 36 (Messverfahren, ohne Klasse) | Tagebuch (`diary-method-…`), Belastung (`load-method-…`) | aus, an, Vorschau |
 | 37 | Satz-Log mit Aufwärmteil; Hinweis in der Übungsdatenbank (`exdb-method-warmup`) | Satz-Log: aus, an, Vorschau; Datenbank: an, Vorschau |
 | 37 | beim Knopf «Aufwärmen dazu» im freien Training (`free-method-warmup`) | Vorschau (die Folge selbst) |
 | 46 | eigener Plan (`own-method-split_sessions`), Kalender (`cal-method-split_sessions`) | aus, an, Vorschau |
+| 71, 80, 82, 83 | Übungsseite (`ex-method-…`) und Satz-Log (`setlog-method-<Teil>-…`) | aus, an, Vorschau |
 
 In der Übungsdatenbank steht nur der Aufwärm-Hinweis in jedem Bau: Er gibt wieder, was eine Studie fand. Die Hinweise zu Handball, Ringen und Laufen legen ein Zusatzprogramm nahe und bleiben in der Vorschau.
 
@@ -173,7 +174,7 @@ Offen: Die Zeile im Planentwurf `/plan/neu` ist nicht am Bildschirm geprüft. Au
 
 Keine Medizin: Die Kurztexte in der App nennen weder Verletzungszahlen noch Vorbeugung, auch nicht mit Studie. Nr. 43 sagt nur, dass Programme mit der Übung untersucht wurden; die Quellen stehen als Fundstelle da. Die Übungstexte selbst bereinigt die Integration (`docs/sprint/KEINE-MEDIZIN.md`).
 
-**Abweichungen METHODENKLASSEN.md zum Code:** keine bei den 36 Einträgen (Klasse, Herkunft und Vorschau-Schalter stimmen) und den 11 übrigen (tests/methodenElf.spec.ts). METHODENKLASSEN.md zählt Supersatz und Kontrast neben den 34 übrigen Einträgen: 34 + 2 + 11 = 47. Dazu ordnet es vier Übungen ohne Kennzeichnung in der App ein (Nr. 71, 82, 83 «Praxis», Nr. 80 «untersucht»), zusammen 51: belegt 0, untersucht 21, Praxis 15, konfigurierbar 12, experimentell 3. Nr. 13 ist ein Messverfahren ohne Klasse, Nr. 12 nicht gebaut.
+**Abweichungen METHODENKLASSEN.md zum Code:** keine bei den 36 Einträgen (Klasse, Herkunft und Vorschau-Schalter stimmen) und den übrigen (tests/methodenElf.spec.ts). Zusammen 34 + 2 + 14 = 50 mit Klasse: belegt 0, untersucht 20, Praxis 15, konfigurierbar 12, experimentell 3. Nr. 13 und 36 sind Messverfahren ohne Klasse, Nr. 12 ist nicht gebaut.
 
 ## Bekannte Lücken
 

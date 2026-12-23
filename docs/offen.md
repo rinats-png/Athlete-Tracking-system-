@@ -114,7 +114,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 |---|---|
 | Nr. 13, neuer Test `agility_505` (505 je Bein): ohne Norm, Verlauf nur gegen eigene Messungen, Seitenunterschied nur gegen die eigene Schwankung. Eigene Festlegungen, nicht aus der Studie: die langsamere Seite zählt als Gesamtwert, Versuch ohne Berühren der Linie ist ungültig | Fachperson |
 | 505 benutzt vorerst Motiv 41 mit; eigenes Bild ist in `docs/bildauftrag.md` vermerkt | Betreiber (Bild) |
-| Zweig `cloud/s-methoden-5` (über `cloud/s-methoden-klassen`): Nr. 71, 82, 83 als vier Übungen, Nr. 80 Hebelstufen berichtigt. Klassen in [METHODENKLASSEN.md](training/METHODENKLASSEN.md). Die vier Übungen zeigen in der App keine Kennzeichnung der Methode | Fachperson (Texte); Betreiber (Kennzeichnung) |
+| Zweig `cloud/s-methoden-5` (über `cloud/s-methoden-klassen`): Nr. 71, 82, 83 als vier Übungen, Nr. 80 Hebelstufen berichtigt. Klassen in [METHODENKLASSEN.md](training/METHODENKLASSEN.md). Die vier Übungen tragen Klasse, Herkunft und Quelle in der App | Fachperson (Texte) |
 | Nr. 12: Schlittenrechner zurückgenommen, weil die Quellenprüfung den Vergleich beladener mit freien Zeiten untersagt ([METHODENKLASSEN.md](training/METHODENKLASSEN.md)). Wieder einbauen? | Betreiber, Fachperson |
 | Nr. 80: Hinweis «Knie» bei der Copenhagen-Adduktion ergänzt; Stufe «Unterschenkel» ist nur biomechanisch abgeleitet | Fachperson |
 | Vier Übungen ohne Bild, sie zeigen das neutrale Bild; Motive in [bildauftrag.md](bildauftrag.md) §8 beschrieben | Betreiber (Bild) |
@@ -126,7 +126,8 @@ M1, M2, M5 und L1 bis L9 sind bearbeitet, nicht neu abgenommen. Offen:
 
 | Was | Wartet auf |
 |---|---|
-| «Sätze sichern und beenden» übernimmt abgehakte Sätze, Anstrengung und Dauer, nicht die Angaben zu Schmerz und Rückmeldung | Betreiber (Umfang) |
+| Das automatische Sichern nach drei Stunden übernimmt Schmerz und Rückmeldung nicht (nur «Sätze sichern und beenden»: Einheit gilt dann wie beim Abschluss als erledigt) | Betreiber (Umfang) |
+| «Sätze sichern und beenden»: Ohne passende Planeinheit (gelöscht) oder bei schon erledigtem Termin gehen nur Sätze, Anstrengung und Dauer ins Trainingslog, Schmerz und Rückmeldung nicht | Betreiber (braucht Schemaänderung) |
 | Hinweis zu Nr. 31 und 34 im Planentwurf `/plan/neu` nicht am Bildschirm geprüft (kein Bestand, der Kraft und Ausdauer zugleich plant) | Sitzung Methoden |
 | Neue Texte und geänderte Übungstexte in sieben Sprachen ohne muttersprachliche Prüfung | Betreiber |
 

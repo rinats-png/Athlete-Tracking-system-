@@ -7323,7 +7323,24 @@
         "about": "Erst eine schwere, dann eine schnelle Übung im Wechsel. Last und Pause wählst du selbst."
       }
     },
+    "measure": "Messverfahren",
     "builtIn": {
+      "ring_support": {
+        "name": "Stütz an Ringen",
+        "note": "Eine Übung ohne vorgegebene Dosis. Die Quelle prüfte nur ein Mischprogramm, nicht diese Übung."
+      },
+      "adductor_levers": {
+        "name": "Adduktoren, Hebelstufen",
+        "note": "Drei Stufen vom kurzen zum langen Hebel, in eigenem Wortlaut. Die Stufen der Studien sind nicht übernommen."
+      },
+      "hurdle_legs": {
+        "name": "Schwungbein und Nachziehbein",
+        "note": "Zwei Übungen ohne vorgegebene Dosis."
+      },
+      "arabesque": {
+        "name": "Aktive Arabesque",
+        "note": "Eine Übung ohne vorgegebene Dosis. Eine Studie zum Training damit ist nicht hinterlegt."
+      },
       "double_progression": {
         "name": "Doppelte Progression",
         "note": "Erst die Wiederholungen bis zum oberen Ende, dann mehr Last. Die Regel selbst hat keine Quelle geprüft."
