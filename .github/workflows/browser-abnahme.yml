@@ -28,12 +28,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { browser: webkit, teil: bewertung, nr: 1 }
-          - { browser: firefox, teil: bewertung, nr: 1 }
-          - { browser: webkit, teil: profil, nr: 1 }
-          - { browser: firefox, teil: profil, nr: 1 }
-          - { browser: webkit, teil: basis, nr: 1 }
-          - { browser: firefox, teil: basis, nr: 1 }
+          - { browser: webkit, teil: design, nr: 1 }
+          - { browser: firefox, teil: design, nr: 1 }
+          - { browser: webkit, teil: design, nr: 2 }
+          - { browser: firefox, teil: design, nr: 2 }
+          - { browser: webkit, teil: design, nr: 3 }
+          - { browser: firefox, teil: design, nr: 3 }
+          - { browser: webkit, teil: pflicht, nr: 1 }
+          - { browser: firefox, teil: pflicht, nr: 1 }
+          - { browser: webkit, teil: k3, nr: 1 }
+          - { browser: firefox, teil: k3, nr: 1 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,6 +83,22 @@ jobs:
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181 KYDON_ACHSENBAU=1
               lauf 45m tests/abnahme-profil-p9.spec.ts --workers=1 ;;
+            design)
+              node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
+              export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
+              case ${{ matrix.nr }} in
+                1) lauf 50m tests/abnahme-kraftdreikampf.spec.ts tests/abnahme-profil-leer.spec.ts tests/abnahme-anleitungen.spec.ts tests/abnahme-gruppen.spec.ts --workers=1 ;;
+                2) lauf 50m tests/abnahme-a11y.spec.ts tests/abnahme-a11yFormulare.spec.ts --workers=1 --grep-invert "axe |Breiten|Tab-Lauf|Zoom|html lang" ;;
+                3) lauf 50m tests/abnahme-a11y.spec.ts --workers=2 -g "Breiten|Zoom|html lang" ;;
+              esac ;;
+            pflicht)
+              node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
+              export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
+              lauf 45m tests/abnahme-pflicht.spec.ts --workers=1 ;;
+            k3)
+              node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
+              export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
+              lauf 45m tests/abnahme-entfallen.spec.ts tests/entfallen-rest.spec.ts --workers=1 ;;
             basis)
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
