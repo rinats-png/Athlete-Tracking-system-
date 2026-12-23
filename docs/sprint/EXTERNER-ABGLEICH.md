@@ -91,8 +91,19 @@ Der Bericht nennt bei allen zehn Tests «keine Vergleichsgruppe, nur Eigenvergle
 - **17 Formkurve.** Der Startwert hängt an den ersten 28 Tagen. Ab dann ist er fest.
 - **32 Taper, 35 Blockvergleich, 50 Laufbereiche.** Modell- und Textfragen ohne falsche Zahl auf dem Bildschirm.
 - **49 CMJ/SJ.** Fehlt bei beiden Sprüngen die Messmethode, rechnet KYDON trotzdem, ohne es dort zu sagen.
-- **94 Summe der 10RM.** Die gewählten Übungen werden nicht gespeichert. Abhilfe bräuchte ein neues Feld.
+- **94 Summe der 10RM.** Berichtigt am 23.12.: Die Drückübung ist wählbar (Bankdrücken oder andere) und trennt den Vergleich. Es fehlt die Kniebeugevariante. Entwurf unten.
 - **20 Tempo bei gleichem Puls.** Läufe ohne Höhenangabe gelten als flach.
+
+## Entwurf zu Schlüssel 94
+
+Nur Entwurf, nicht gebaut.
+
+- Neues Auswahlfeld `squatExercise` neben `pressExercise` (`src/data/testVariants.ts`): Kniebeuge hinten, Kniebeuge vorn, Goblet, andere. Die Liste ist ein Vorschlag und braucht eine fachliche Durchsicht.
+- Gespeichert wird es wie `pressExercise` als Zahl in `values`. Das Schema lässt dort jeden Schlüssel zu; nach heutigem Stand braucht es deshalb keine neue Schemafassung.
+- Beide Angaben bei neuen Messungen Pflicht. Verglichen wird nur bei gleicher Kniebeuge und gleicher Drückübung; das leistet `protocolKey` für Auswahlfelder schon.
+- «Andere» sagt nicht, welche Übung es war. Zwei Messungen mit «andere» sollten deshalb auch nicht verglichen werden.
+- Alte Messungen: Übungen unbekannt, also kein Vergleich, auch nicht untereinander. Heute gelten zwei Messungen ohne Angabe noch als gleich; das gehört nach `incomparableReason`. Nachtragen bleibt über «Wert korrigieren» möglich.
+- Texte in acht Sprachen: Feldname, vier Auswahlwerte, Grund für den fehlenden Vergleich.
 
 ## Grenzen dieses Abgleichs
 

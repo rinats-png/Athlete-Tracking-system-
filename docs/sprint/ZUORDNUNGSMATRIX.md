@@ -607,7 +607,7 @@ Verglichen auf `eb14f416` (Stand der externen Prüfung) und `a3197399`. Begründ
 | 91 | `peakForceN` | B-44b | Beschreibung | «Spitzenkraft» zeigt die Kraft der schwächeren Seite | ja | erst durch den Abgleich | bestätigt | ja |
 | 92 | `total5RmKg` | B-07 | – | Summe stimmt | ja | – | bestätigt | nein |
 | 93 | `total3RmKg` | B-07 | – | Summe stimmt | ja | – | bestätigt | nein |
-| 94 | `total10RmKg` | B-07 | Eingabe | Summe stimmt. Welche zwei Übungen es waren, speichert KYDON nicht; ein Wechsel fällt im Vergleich nicht auf | ja | erst durch den Abgleich | offen | ja |
+| 94 | `total10RmKg` | B-07 | Eingabe | Summe stimmt. Die Drückübung ist heute wählbar (Bankdrücken oder andere) und trennt den Vergleich. Welche Kniebeuge es war, fragt KYDON nicht; ein Wechsel fällt nicht auf | ja | erst durch den Abgleich | offen | ja |
 | 95 | `hrDropBpm` | B-31c | Eingabe | Steigt der Puls, gibt es keinen Wert, heute mit Hinweis auf vertauschte Eingaben. Ein negativer Wert wird nicht gezeigt | teilweise | selbst, vor dem Paket | bereits behoben | nein |
 | 96 | `stair_power_w_per_kg` | B-15 | Nutzung | Die Masse kürzt sich heraus, der Wert ginge auch ohne sie. Vorschlag, kein Fehler | teilweise | – | nur einseitig beobachtet | nein |
 | 97 | `reboundHeightCm` | B-13a | Eingabe | Ohne Flugzeit und ohne Sprunghöhe wird gespeichert, ohne die fehlende Angabe zu nennen. Bei doppelter Angabe steht am Ergebnis, was zählt | teilweise | erst durch den Abgleich | bestätigt | ja |

@@ -846,8 +846,9 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 |---|---|
 | Gegenprüfung der zweiten Berichtigung (Sprungprofil, Ziel, Tragetest) und Endurteil; dazu die Zuordnung Register zu Rechenweg | Wissenschaft 1 |
 | Sprungprofil: **entschieden 23.12.**, bleibt mit Vorbehalt, ohne Vergleich, Bestleistung und Ziel. Gebaut | Gegenprüfung |
-| Summe der 10RM speichert die gewählten Übungen nicht (Schlüssel 94); CMJ/SJ rechnet auch, wenn bei beiden Sprüngen die Messmethode fehlt (49) | Koordination: 94 bräuchte ein neues Feld |
+| Summe der 10RM fragt die Kniebeugevariante nicht (Schlüssel 94), Entwurf in [EXTERNER-ABGLEICH.md](sprint/EXTERNER-ABGLEICH.md); CMJ/SJ rechnet auch, wenn bei beiden Sprüngen die Messmethode fehlt (49) | nach dem Abgleich |
 | Alte Ergebnisse mit falschem Lauftempo (Koppeltest) oder «0 %» bei 0/0: beim Lesen neu ableiten, Bestand bleibt (gebaut auf `cloud/s-korrektur-3`, gegengeprüft) | **entschieden 23.12.**; Gegenprüfung |
 | Alte Gruppenergebnisse ohne Last, Bahnlänge oder Radzeit gelten als unbekannt: sichtbar und nachtragbar, aber kein Vergleich, Urteil oder Rang | **entschieden 23.12.**; Gegenprüfung |
-| Strecke bei Tragetest, Schlitten, Treppe und Marsch: **entschieden 23.12.**, bei neuen Messungen Pflicht; alte ohne Strecke bis zur Ergänzung ohne regulären Vergleich. Auf diesem Zweig noch freiwillig | Umsetzung, Koordination |
+| Strecke bei Tragetest, Schlitten, Treppe und Marsch: **entschieden 23.12.**, bei neuen Messungen Pflicht; gebaut auf `cloud/b-texte-pflicht` | Gegenprüfung (Wissenschaft 1) |
+| Gegenprüfung von `cloud/b-formelrest`: [neun Punkte ja, zwei nein](sprint/GEGENPRUEFUNG-FORMELREST.md) (Ausreisser bei Referenzwiederholungen, Gewicht in der Vorschau ab UTC+12) | Behebung durch den Bauenden |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |
