@@ -5,12 +5,18 @@
   "src/data/library/"
  ],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "FKL-1",
  "titel": "b-formelklaerung-2: Rohschlüssel bei 10RM, Klärungsdatei, Je Hand",
  "wer": "Schutzregeln",
  "abnahme": "Fall für die Anzeige, Zweitprüfung Formelabgleich E",
  "angelegt": "2026-12-23T17:04Z",
  "seit": "2026-12-23T17:04Z",
- "aktiv": "2026-12-23T17:04Z"
+ "aktiv": "2026-12-23T17:08Z",
+ "verdichtungen": 4,
+ "tokenAus": 266702,
+ "tokenGelesenMio": 127,
+ "ergebnis": "b-formelklaerung-2 2b5f83c9: vier Prüfpunkte behoben (Schlüssel, Klärungsdatei, Je Hand, carryForm 1); Hellard als KYDON-Regel. 770 betroffene grün, 1 rot einzeln grün. Bereit zur Nachprüfung.",
+ "gleich": 0,
+ "commit": "2b5f83c9"
 }
