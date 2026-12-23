@@ -198,6 +198,21 @@ Firefox und WebKit fehlen weiterhin für alle Zeilen mit Oberfläche. Der Lauf 5
 
 PW-4 ist mit `f2751737` **behoben**; `abnahme-personenwechsel` auf dem zusammengeführten Bau grün.
 
+### Trainersicht der zehn Formeln auf `e630a69b` (23.12., nachts, nur Chromium)
+
+Eigene Fälle: `tests/abnahme-trainer-formeln.spec.ts` (21; davon 2 als offene Mängel), Sollwerte von Hand gerechnet, fünf fiktive Personen.
+
+| Teil | Ergebnis | Beleg |
+|---|---|---|
+| «Belastung», Cockpit, Tagebuch, Hinweise | in Ordnung | Summen 3600 und 9000 AU, Vorwoche +100 %, Monotonie 2,45, Strain 8820, Verhältnis 1,60. Nach dem Wechsel der Person ohne Neuladen steht keine Zahl der vorigen; bei Lücken steht der Grund statt eines Werts |
+| Sportmodul | **TF-1** (gering) | Kritische Geschwindigkeit 3,57 m/s richtig; alter Zirkelwert ohne Zahl mit Hinweis, neuer mit 20,0 |
+| Gruppenansichten (Trainerbereich, Heatmap, Vergleich, Gruppenbericht, Heute) | kein alter Wert sichtbar | Schwacher Beleg: Diese Ansichten zeigen den Ermüdungsindex auch neu nicht. Kampfausdauer ist dort absichtlich noch nicht messbar |
+| Wochenbericht | **TF-2** (mittel) | siehe Mängel |
+| 8 Sprachen bei 320 px, axe hell und dunkel | in Ordnung | Keine Schlüsselnamen, kein waagrechtes Rollen; im Profil stehen die sechs vorläufigen der zehn Formeln in jeder Sprache. Die übrigen Formeln im Profil sind noch deutsch (bekannt) |
+| Anrede | Hinweis | Trainer lesen über eine andere Person «deiner üblichen Woche», «vor deiner ersten Einheit». Das gilt für die App insgesamt |
+
+Nicht geprüft: 1RM und Kohlenhydrate je Disziplin mit eigenen Zahlen, Bericht mit allen zehn Formeln, Erholungsband der Bereitschaft mit eigenen Zahlen, Firefox und WebKit.
+
 ### Schutzregeln auf `bffee9b0` (cloud/s-schutz-2, noch nicht in cloud/integration)
 
 `abnahme-schutzregeln`: 40 von 40 grün im Browser, nur Chromium. A17-1 dort **behoben**. S14 angepasst: Der automatische Vorschlag «etwas schwerer»
@@ -327,8 +342,10 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | PW-2 | mittel | **Behoben** (`990fa669`). Offene Rückfrage zum Widerruf der Gesundheitseinwilligung bleibt beim Wechsel offen und gilt dann für die andere Person | Gesundheit, Labor «Widerrufen», Person wechseln |
 | PW-3 | mittel | **Behoben** (`990fa669`). Fotoformular verliert Notiz und Bildauswahl bei jeder Änderung im Gesundheitsbestand (Muster TE-2; Komponente liegt in `PhotoPanel`) | Foto öffnen, Notiz tippen, Zyklustag antippen |
 | PW-4 | gering | **Behoben** (`f2751737`). «Auswählen» in der Athletenliste leert das Suchfeld, die Liste zeigt wieder alle | Profil, 42 Athleten, «Testperson 3» suchen, Testperson 37 wählen |
-| LZ-1 | gering | Antwortet `vorab.js` nicht, startet die App nicht: Das Skript hält das Lesen der Seite an (`theme-init.js` ebenso, schon vorher). Vorschlag `async` | `cloud/s-training-ladezeit` `45e990c4`, Anfrage an `/vorab.js` unbeantwortet lassen |
-| KM-1 | gering | Landungstraining war «Pflicht-Grundlage» vor Depth Jumps, jetzt «Grundlage»; das war eine Trainingsvoraussetzung, keine Medizinaussage | `cloud/s-beschwerden`, `EX_PLYO_065`, Feld Transfer |
+| LZ-1 | gering | **Behoben** (`18ea87de`, nachgeprüft auf `e630a69b`). Antwortet `vorab.js` nicht, startet die App nicht: Das Skript hält das Lesen der Seite an (`theme-init.js` ebenso, schon vorher). Vorschlag `async` | `cloud/s-training-ladezeit` `45e990c4`, Anfrage an `/vorab.js` unbeantwortet lassen |
+| KM-1 | gering | Laut Bauseite behoben (`61388680`). Landungstraining war «Pflicht-Grundlage» vor Depth Jumps, jetzt «Grundlage»; das war eine Trainingsvoraussetzung, keine Medizinaussage | `cloud/s-beschwerden`, `EX_PLYO_065`, Feld Transfer |
+| TF-1 | gering | Sportmodul zeigt unter der Zahl die Kennung des Tests («fatigue_circuit_4x30s», «special_judo_fitness_test») statt seines Namens, in allen Sprachen; dem Ermüdungsindex fehlt das Prozentzeichen | Judo-Profil mit Zirkel, `/sportmodul`. `SportModuleScreen.tsx`: `tests.<slug>.name` gibt es nicht, `testName` steht in derselben Datei |
+| TF-2 | mittel | Der Wochenbericht vergleicht mit dem Mittel der vier Vorwochen, sobald 21 Tage erfasst sind, und zählt die bis zu 7 fehlenden Tage als 0. Das Mittel kann so bis zu ein Viertel zu tief liegen und eine Steigerung vortäuschen. «Belastung» verweigert denselben Vergleich. Der Bericht ist auch für Eltern und Verband gedacht; `/woche` und der Montagsbrief nutzen dieselbe Rechnung | In jeder Vorwoche einen Tag ohne Eintrag lassen, `/trainer/wochenbericht`: «im Mittel der vier Wochen davor 1.800 AU». `weekReview.ts:42` |
 | A14-16 | gering | Zehnerskalen (Peak Week gemessen; Körperbild, Libido und RPE nutzen dasselbe Element): Tasten 18,6 px breit bei 22,6 px Abstand statt 24 px (WCAG 2.5.8) | Peak Week, Tag eintragen, 320 px |
 | A17-1 | gering | Der Befund «Tempo bei gleichem Puls hat sich bewegt» trägt ab 10 Läufen «Belegt durch deine Daten»; 10 s/km und 10 Läufe sind eigene Setzungen. `schwellen.md:554` schlägt «Hinweis» vor, in `vorschlaege.md` fehlt der Punkt | `runFinding.ts:85`, 10 Läufe im selben Pulsband, 10 s/km schneller |
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |
@@ -371,8 +388,8 @@ auf `9e3ceb23`, 22.12.: 764 Ausführungen (382 Fälle je Browser), 722 wie erwar
 | Gedrosselte CPU (CDP) | 1 | 1 | Prüffall, geht nur in Chromium |
 | Aufruf abgebrochen (`NS_BINDING_ABORTED`, `NS_ERROR_FAILURE`, unterbrochene Navigation) | 6 | 1 | wahrscheinlich Prüffall: ruft die nächste Seite auf, während die App noch wechselt |
 | Namen unterscheidbar (Gruppentest) | 1 | 1 | wahrscheinlich Prüffall: zählt die Zeilen, ohne auf die Liste zu warten (4 bzw. 0 von 12) |
-| Tastatur: `/suche` und Ablauf bis zum Bericht | 3 | – | **ungeklärt**: Tab erreicht auf `/suche` sechs Elemente nicht, im Ablauf den Verweis auf `/tests` nicht |
-| Uhr nach dem Neuladen | 2 | – | **ungeklärt**: Die angefangene Einheit erscheint nach dem Neuladen nicht (`abnahme-training.spec.ts:803`). Möglicher Datenverlust, zuerst klären |
+| Tastatur: `/suche` und Ablauf bis zum Bericht | 3 | – | **Prüffall, richtiggestellt**: Tab verlässt in Firefox am Ende die Seite. Mit nachgestelltem Verhalten in Chromium scheitert der alte Ablauf mit demselben Fehlertext, der neue besteht und wird bei Fokusfalle und unerreichbarem Ziel rot. Neu: Umschalt+Tab ab dem Suchfeld. Bestätigung im echten Firefox steht aus |
+| Uhr nach dem Neuladen | 2 | – | Laut Koordination im zweiten Lauf (51217908758) in beiden Browsern grün; von mir nicht nachgesehen |
 | Widerruf K-046 | – | 2 | **ungeklärt**: Der zweite Abgleich wird nicht fertig; ob die App oder der nachgebildete Server schuld ist, zeigt das Protokoll nicht |
 | Gegenprobe Kontrast | – | 1 | **ungeklärt**: Die Messung erkennt blasse Schrift dort nicht, Kontrastwerte aus WebKit zählen daher nicht |
 

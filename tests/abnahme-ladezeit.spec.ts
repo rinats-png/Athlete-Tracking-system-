@@ -3,7 +3,7 @@ import { openDemo, openGuest } from './helpers'
 
 /**
  * Unabhängig: Was zeigt die App, solange der Zusatzteil des Wörterbuchs fehlt?
- * Geprüft auf cloud/s-training-ladezeit (45e990c4); ohne diesen Zweig sind die
+ * Geprüft auf cloud/s-training-ladezeit (45e990c4); ohne diese Änderung sind die
  * Fälle «ohne Zusatzteil» und «Vorrat» rot.
  */
 type Any = any // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -169,7 +169,6 @@ test.describe('vorab.js', () => {
     await expect(page.locator('main h1').first()).toHaveText(/Aperçu|Vue|ensemble/)
   })
   test('antwortet vorab.js nicht, startet die App trotzdem', async ({ page }) => {
-    test.fail(true, 'Mangel LZ-1: vorab.js hält das Lesen der Seite an, bis es da ist')
     await openGuest(page)
     await page.route('**/vorab.js', () => {})
     await page.goto('/', { waitUntil: 'commit' })
