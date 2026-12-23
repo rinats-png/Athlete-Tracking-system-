@@ -26,7 +26,8 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
     () => (result.score == null ? null : assessPerformance(data.results, result, { context: ratingContextOf(data.profile), maxAge: coachMaxAge })),
     [data.results, data.profile, result, coachMaxAge],
   )
-  const foci = planEnabled() ? trainingFociOf(result.testSlug) : []
+  const training = planEnabled()
+  const foci = training ? trainingFociOf(result.testSlug) : []
   if (!a) return null
 
   const { basis, missing } = a.reliable
@@ -54,17 +55,19 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
             <Link to={`/verlauf/erinnerungen?test=${result.testSlug}`}>{t('outlook.retest.change')}</Link>
           </Button>
         </section>
-        {foci.length > 0 && (
+        {training && (
           <section className="px-4 py-3" data-testid="outlook-training">
             <h3 className="label-tag">{t('outlook.training.title')}</h3>
-            <p className="mt-1 text-ink-secondary">{t('outlook.training.hint')}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {foci.map((f) => (
-                <Button key={f} asChild variant="outline" size="sm">
-                  <Link to={`/suche?ziel=${f}`} data-testid={`outlook-focus-${f}`}>{t('outlook.training.search', { focus: t(`search.focus.${f}`) })}</Link>
-                </Button>
-              ))}
-            </div>
+            <p className="mt-1 text-ink-secondary">{t(foci.length ? 'outlook.training.hint' : 'outlook.training.none')}</p>
+            {foci.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-2">
+                {foci.map((f) => (
+                  <Button key={f} asChild variant="outline" size="sm">
+                    <Link to={`/suche?ziel=${f}`} data-testid={`outlook-focus-${f}`}>{t('outlook.training.search', { focus: t(`search.focus.${f}`) })}</Link>
+                  </Button>
+                ))}
+              </div>
+            )}
           </section>
         )}
         <section className="px-4 py-3" data-testid="outlook-reliability">

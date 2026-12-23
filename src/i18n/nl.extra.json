@@ -7249,6 +7249,7 @@
     "training": {
       "title": "Zelf trainen",
       "hint": "Geen trainingsadvies: KYDON leidt uit een testresultaat geen oefeningen of belasting af. Hier vind je inhoud over wat deze test meet; je kiest en stelt zelf in.",
+        "none": "KYDON heeft geen trainingsinhoud voor wat deze test meet.",
       "search": "{{focus}} bekijken"
     },
     "reliability": {

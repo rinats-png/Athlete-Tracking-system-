@@ -7249,6 +7249,7 @@
     "training": {
       "title": "T’entraîner par toi-même",
       "hint": "Ce n’est pas une recommandation d’entraînement : KYDON ne déduit ni exercices ni charge d’un résultat de test. Tu trouves ici des contenus sur ce que ce test mesure ; tu choisis et règles toi-même.",
+        "none": "KYDON n’a pas de contenu d’entraînement pour ce que mesure ce test.",
       "search": "Voir {{focus}}"
     },
     "reliability": {

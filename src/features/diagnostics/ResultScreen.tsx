@@ -124,6 +124,10 @@ export function ResultScreen() {
             <p className="readout text-[64px] leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px]">
               {formatResultValue(result, locale)}
             </p>
+            {/* Was gemessen wurde: derselbe Satz wie auf der Testseite. */}
+            <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="result-measures">
+              {pick(test.summary, locale)}
+            </p>
             {pace && (
               <p className="mt-2 text-[16px] font-medium" data-testid="result-pace">
                 {t('result.pace', { pace: pace.pace, unit: pace.unit })}

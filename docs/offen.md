@@ -18,6 +18,7 @@ Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvari
 | Ein Ziel gilt je Test, nicht je Ausführung: liegen nachweislich andere Ausführungen vor, meldet KYDON kein «erreicht» und sagt das am Ziel. Spätere Fassung (Koordination, 23.12.: jetzt nicht bauen), Skizze: additives Feld `profile.testGoalBasis {slug: Messungs-Id}`, gesetzt beim Speichern des Ziels auf die angezeigte Messung; Migration füllt nichts (alte Ziele bleiben ohne Bezug und wie heute); `goalVariantUnclear` entfällt, sobald ein Bezug da ist. Beim Abgleich AB-2 (alle Ziele sind ein Feld) mitdenken | Koordination |
 | Bei doppelter Schrift rollt die Ergebnisseite quer (Kopf- und Fussleiste, 320 px: 33 px) | Oberfläche/Marke |
 | Das Änderungsurteil kommt jetzt überall aus `judgedChange`/`judgedBetween` (mit dem veröffentlichten Messfehler, wo er passt). Ausgenommen: Formprognose und Ausdauer-Stabilität, die nur mit eigener Streuung rechnen. Der Messfehler zur Reichhöhe ist nicht freigegeben und nicht im Bestand; die verbleibenden Einträge gelten derzeit nirgends, weil ihr Verfahren nicht vollständig erfasst wird | Messfehler-Sitzung |
+| Ergebnisbildschirm: ohne jede Referenz steht weiterhin die leere Stufenleiste («Deine Einordnung —», Schwach bis Elite) offen da; sie beantwortet keine der acht Fragen | Oberfläche/Marke, Koordination |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 
 ## Bewertungsarchitektur (Zweig `cloud/b-bewertung`, [Bericht](BEWERTUNGSARCHITEKTUR.md))
