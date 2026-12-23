@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { formulaFor } from '../src/domain/formulaRegistry'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import { loadSpike, loadSummary } from '../src/domain/load'
@@ -139,4 +141,27 @@ test('S2: ein alter Zirkelwert heisst nicht «noch nicht gemessen»', () => {
   const alt = { testSlug: 'fatigue_circuit_4x30s', values: {}, metrics: { fatigue_index_percent: 13.3 }, deriveVersion: '2026.12.1', performedAt: '2026-10-01T10:00:00.000Z', protocol: {}, score: 1 } as unknown as StoredResult
   const m = moduleReadout([alt], 'combat')!.metrics.find((x) => x.key === 'fatigue_index_percent')!
   expect(m).toMatchObject({ latest: null, outdated: true })
+})
+
+// --- M4: Registertexte in acht Sprachen --------------------------------------
+
+const ZEHN = ['one_rm_kg', 'fight_endurance_score', 'fatigue_index_percent', 'load_spike', 'durability_retention_pct', 'fuel_sport_carbs_g_per_kg', 'load_monotony', 'acute_chronic_ratio', 'readiness_band', 'critical_speed_m_s']
+const zahlen = (text: string) => (text.replace(/(\d),(\d)/g, '$1.$2').match(/\d+(\.\d+)?/g) ?? []).sort().join(' ')
+
+test('M4: die zehn Registertexte gibt es in acht Sprachen mit denselben Zahlen', () => {
+  for (const lang of ['de', 'en', 'da', 'es', 'fr', 'nb', 'nl', 'sv']) {
+    const d = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8')).formulaText
+    for (const key of ZEHN) {
+      const de = formulaFor(key)!
+      for (const feld of ['formula', 'note'] as const) {
+        const text: string = d?.[key]?.[feld] ?? ''
+        expect(text, `${lang} ${key}.${feld}`).not.toBe('')
+        if (lang === 'de') expect(text).toBe(de[feld])
+        else {
+          expect(text, `${lang} ${key}.${feld} ist unübersetzt`).not.toBe(de[feld])
+          expect(zahlen(text), `${lang} ${key}.${feld}`).toBe(zahlen(de[feld]))
+        }
+      }
+    }
+  }
 })

@@ -1,3 +1,4 @@
+import type { AdditionReasonKey } from './additionReasons'
 import type { DisciplineTest } from './sportProfiles'
 
 /**
@@ -168,10 +169,10 @@ export function masterV2Tests(disciplineId: string, existing: DisciplineTest[]):
  * Später hinzugekommen, NICHT aus der Tabelle: dort steht kein 505-Test. Er
  * steht nur bei Sportarten mit schnellen Wenden, als Zusatztest mit Grund.
  */
-const ADDED: { slug: string; reason: string; disciplines: string[] }[] = [
+const ADDED: { slug: string; reason: AdditionReasonKey; disciplines: string[] }[] = [
   {
     slug: 'agility_505',
-    reason: 'Richtungswechsel je Bein getrennt gemessen; der Sprint geradeaus zeigt Wenden nicht. Eigene Zuordnung, ohne Norm.',
+    reason: 'codEachLeg',
     disciplines: ['football', 'basketball', 'handball', 'rugby', 'volleyball', 'cricket'],
   },
 ]

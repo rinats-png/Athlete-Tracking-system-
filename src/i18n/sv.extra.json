@@ -7394,5 +7394,47 @@
     "note": "Jämförs bara med dina egna mätningar. Testet säger inte varifrån en skillnad kommer.",
     "open_past": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet: det fanns för få jämförbara mätningar före den.",
     "reversed": "I genomsnitt var det den andra sidan i dina tidigare mätningar."
+  },
+  "formulaText": {
+    "one_rm_kg": {
+      "formula": "Belastning × (1 + repetitioner / 30); en repetition är belastningen själv. I träningsloggen räknas repetitioner plus RIR",
+      "note": "Spridningen växer med antalet repetitioner. Reynolds et al. (2006): högst tio repetitioner för linjära ekvationer. Testinmatningen tillåter högst tio; i träningsloggen räknas set över tio repetitioner plus RIR inte som bästa värde. Gränsen tio har bara visats för bröstpress och benpress; appen tillämpar den även på andra övningar."
+    },
+    "fight_endurance_score": {
+      "formula": "Medelvärde av två delvärden (0–100): lägsta SJFT- eller SWFT-index och minsta fall över upprepade aktioner",
+      "note": "Ska ersättas av ett validerat mått på kampnära uttröttningsmotstånd. SJFT-indexet ensamt är belagt; sammanvägningen med fallet över repetitionerna är det inte."
+    },
+    "fatigue_index_percent": {
+      "formula": "Cirkel 4 × 30 s: (första − sista setet) / första × 100. Sprint- och effekttester: (bästa − sämsta eller sista värdet) / bästa × 100. Slag- och repetitionstester: de första 30 s mot resten per 30 s. Vid ökning inget värde",
+      "note": "Själva beräkningen är vanlig i sprintlitteraturen, men första mot sista setet går dåligt att upprepa (Glaister et al. 2004, på sprint); vad som räknas som ett påtagligt fall är fastställt här och kräver referensvärden per idrott."
+    },
+    "load_spike": {
+      "formula": "Veckobelastning (sRPE, 7 dagar) mer än 30 % över den genomsnittliga veckobelastningen under veckorna före (de senaste fyra, minst två av dem). Bara veckor där alla sju dagar är kända jämförs (en vilodag är en post utan pass; ingen post och pass utan RPE är okända). Är den aktuella dagen fortfarande öppen slutar veckan i går",
+      "note": "Själva passbelastningen är publicerad (Foster 1998/2001). Tröskeln 30 % är appens egen fastställelse för tipset «se över belastningen», inte en gräns för skaderisk — en sådan är inte belagd."
+    },
+    "durability_retention_pct": {
+      "formula": "trött / utvilad prestation × 100 (set 4 / set 1, sista / bästa sprint, kastfrekvens C / A, utvilat 5-km-tempo / brick-tempo, HYROX lopp 1–2 / 7–8, match sista / första ronden)",
+      "note": "Kvoten är vanlig; vilken förändring som kan upptäckas kommer från din egen spridning (samma tröskel som för det typiska mätfelet), aldrig mindre än ett avläsningssteg för de två mätningarna. Ett publicerat mätfel per test saknas."
+    },
+    "fuel_sport_carbs_g_per_kg": {
+      "formula": "Kolhydrat per dag efter disciplin. Uthållighet: löpning 5–10 km 5–8, maraton/ultra 6–10, cykel 5–12, simning 5–8, triathlon kort 5–10, lång 6–12, rodd 5–8 g per kg. För kampsport, fäktning och lagsport gäller egna intervall i reglerna",
+      "note": "Arbetsintervall från Master-specifikationen Fuel Management v2.0, överförda från konsensusartiklarna till disciplinen och inte kontrollerade mot primärtexten. Varje regel har sitt evidensobjekt; utan regel visar appen ingenting."
+    },
+    "load_monotony": {
+      "formula": "Passbelastning = tid (min) × pass-RPE; monotoni = medelvärdet av dagsbelastningarna / standardavvikelsen över 7 dagar (alla sju dagar, annars inget värde); strain = veckobelastning × monotoni",
+      "note": "Dagboken kräver alla sju dagar med post och fullständig RPE: en saknad dag är inte en vilodag, en vilodag är en post utan pass. Löpanalysen använder pulsbaserad belastning och räknar dagar utan aktivitet som 0. KYDON-regel, inte vetenskapligt granskad: varierar dagarna mindre än 5 % av medelvärdet finns inget värde. Standardavvikelse med n; källan fastställer inte detta. Foster anger inga allmänna gränser, bara individuellt igenkännbara."
+    },
+    "acute_chronic_ratio": {
+      "formula": "Dagbok: medelvärdet av de senaste 7 dagarna / medelvärdet av de senaste 28 dagarna (kopplat), bara när alla 28 dagar är kända (en vilodag är en post utan pass; ingen post eller ett pass utan RPE är okänt); är den aktuella dagen fortfarande öppen slutar fönstret i går. Lopp: belastningen de senaste 7 dagarna / veckosnittet för de 28 dagarna före (frikopplat), från 35 dagar efter det första loppet",
+      "note": "Endast beskrivande, utan korridor och utan trafikljus. Impellizzeri et al. (2020): inga belägg för att styrning av kvoten förebygger skador; den kopplade formen ger skenkorrelationer (Lolli 2019). De två versionerna i produkten är inte samma tal."
+    },
+    "readiness_band": {
+      "formula": "Senaste värdet mot median och MAD × 1,4826 för de senaste 28 dagarna; utanför från |z| > 1; från sju värden, det senaste högst 2 dagar gammalt; spridningen har en nedre gräns per storhet; veckobelastningen mot de glidande veckosummorna för dag 7 till 34 bakåt",
+      "note": "Den robusta skalan är statistisk standard; |z| > 1 och fönsterlängden är appens egna fastställelser. För HRV rekommenderar litteraturen logaritmerat RMSSD och ett glidande 7-dagarsmedelvärde i stället för enskilt värde (Plews et al. 2012, 2013); en version efter det skulle ligga närmare litteraturen men inte heller vara validerad."
+    },
+    "critical_speed_m_s": {
+      "formula": "Lutningen på linjen sträcka = CS · tid + D′ över minst två maximala lopp på vardera 2–15 min; i 3-minuterstestet: medelfarten de sista 30 s",
+      "note": "Giltighet: skattningsfel mot löpbandet 0,14 m/s (Galbraith 2014), inte ett mätfel mellan testdagar. CS ligger i snitt omkring 8 % över MLSS (Nixon et al. 2021) och är inte detsamma. Lopp under 2 min eller över 15 min räknas inte, och inte heller lopp som bedöms som inte maximala. Från två lopp är det en uppskattning utan skattningsfel. Ligger resultatet under 70 % av farten i det längsta loppet finns inget värde (gräns satt av KYDON, preliminär). D′ är skärningspunkten för samma linje. Upprepbarhet enligt Galbraith: CV 0,4 % (10 löpare)."
+    }
   }
 }

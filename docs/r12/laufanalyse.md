@@ -269,6 +269,16 @@ mit statistischem Anteil im Band (Vorschlag in §10).
 | `tests/gaitProScreen.spec.ts` (eigener Bau, Port 4307) | 2 bestanden |
 | `npm run lint`, `checkLocale` (7 Sprachen) | grün |
 
+**Vermerk zur Abnahme, Bildausfall (Fassung 1.2.1, 22.12.2026):**
+
+- Der unbeteiligte Prüfer (KI) hat Stand `567c039f` gelesen und nachgerechnet: übernehmbar. Danach wurde `baseStep`
+  noch geändert: Die Bedingung zur Bildzahl der Datei entfiel, weil sie die Sperre bei Bildverlust schon in der Aufnahme
+  aufhob. Diese Änderung hat die Koordination gelesen, **nicht der Prüfer**. Der Vergleich beider Fassungen an
+  10 880 künstlichen Videos ohne Angabe der Bildzahl ergab keinen Unterschied; er stammt von der Sitzung, die gebaut hat.
+- **Bekannte Grenze:** Bei 13 von 301 künstlichen Videos mit wahrem Ausfall über 50 % wurde der Ausfall zu klein gemessen
+  und die Kadenz trotzdem gezeigt. Bei keinem dieser 13 lag sie außerhalb des angezeigten Fehlerbands.
+- Echte Videos wurden nicht geprüft. Abgenommen ist damit nichts.
+
 ---
 
 ## 10. Offen und Vorschläge

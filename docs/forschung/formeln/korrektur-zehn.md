@@ -31,7 +31,8 @@ als Ruhetag, auch wenn eine Einheit nur vergessen wurde.
 
 ## Offen aus den Gegenprüfungen
 
-- M4: Registertexte nur auf Deutsch, eigenes Paket (Entscheidung der Koordination).
+- M4: Die zehn Registertexte liegen in acht Sprachen vor (maschinell übersetzt, nicht muttersprachlich geprüft).
+  Das Register der übrigen Formeln und die Quellenzeilen («Kritik:», «Gültigkeitsgrenze:») sind noch deutsch.
 - S2: Alte Zirkelwerte werden ausgeschlossen, nicht neu berechnet. Wird ein
   altes Ergebnis bearbeitet, rechnet die App es ohne Ansage neu.
 - Nr. 10: Bei Steigerung steht weiter keine Erklärung.

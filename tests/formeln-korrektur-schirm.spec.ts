@@ -26,3 +26,11 @@ test('Belastung: ohne ganz erfasste Wochen steht, warum', async ({ page }) => {
   await page.goto('/belastung')
   await expect(page.getByTestId('load-needs-full-weeks')).toContainText('Ein Ruhetag ist ein Eintrag ohne Einheit')
 })
+
+test('Profil: die Formeltexte erscheinen in der gewählten Sprache', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => localStorage.setItem('kydon.locale', 'en'))
+  await page.goto('/profil')
+  await expect(page.getByText('Weekly load (sRPE, 7 days)', { exact: false }).first()).toBeAttached()
+  await expect(page.getByText('Wochenlast (sRPE, 7 Tage)', { exact: false })).toHaveCount(0)
+})

@@ -7394,5 +7394,47 @@
     "note": "Der sammenlignes kun med dine egne målinger. Testen siger ikke, hvor en forskel kommer fra.",
     "open_past": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent: Der var for få sammenlignelige målinger før den.",
     "reversed": "I gennemsnit var det den anden side i dine tidligere målinger."
+  },
+  "formulaText": {
+    "one_rm_kg": {
+      "formula": "Belastning × (1 + gentagelser / 30); én gentagelse er selve belastningen. I træningsloggen tæller gentagelser plus RIR",
+      "note": "Spredningen vokser med antallet af gentagelser. Reynolds et al. (2006): højst ti gentagelser for lineære ligninger. Testindtastningen tillader højst ti; i træningsloggen tæller sæt over ti gentagelser plus RIR ikke som bedste værdi. Grænsen på ti er kun vist for brystpres og benpres; appen anvender den også på andre øvelser."
+    },
+    "fight_endurance_score": {
+      "formula": "Gennemsnit af to delværdier (0–100): laveste SJFT- eller SWFT-indeks og mindste fald over gentagne aktioner",
+      "note": "Skal erstattes af et valideret mål for kampnær træthedsmodstand. SJFT-indekset alene er belagt; dets sammenregning med faldet over gentagelser er det ikke."
+    },
+    "fatigue_index_percent": {
+      "formula": "Cirkel 4 × 30 s: (første − sidste sæt) / første × 100. Sprint- og effekttest: (bedste − dårligste eller sidste værdi) / bedste × 100. Slag- og gentagelsestest: de første 30 s mod resten pr. 30 s. Ved stigning ingen værdi",
+      "note": "Selve beregningen er almindelig i sprintlitteraturen, men første mod sidste sæt kan dårligt gentages (Glaister et al. 2004, på sprint); hvad der tæller som et påfaldende fald, er fastsat her og kræver referenceværdier pr. idrætsgren."
+    },
+    "load_spike": {
+      "formula": "Ugebelastning (sRPE, 7 dage) mere end 30 % over den gennemsnitlige ugebelastning i de foregående uger (de sidste fire, mindst to af dem). Kun uger, hvor alle syv dage er kendt, sammenlignes (en hviledag er en registrering uden træningspas; ingen registrering og pas uden RPE er ukendte). Er den aktuelle dag stadig åben, slutter ugen i går",
+      "note": "Selve pasbelastningen er publiceret (Foster 1998/2001). Tærsklen på 30 % er appens egen fastsættelse for rådet «se på belastningen», ikke en grænse for skadesrisiko — en sådan er ikke påvist."
+    },
+    "durability_retention_pct": {
+      "formula": "træt / frisk præstation × 100 (sæt 4 / sæt 1, sidste / bedste sprint, kastefrekvens C / A, frisk 5-km-tempo / brick-tempo, HYROX løb 1–2 / 7–8, kamp sidste / første runde)",
+      "note": "Kvotienten er almindelig; hvilken ændring der kan erkendes, kommer fra din egen spredning (samme tærskel som ved den typiske målefejl), aldrig mindre end ét aflæsningstrin for de to målinger. En publiceret målefejl pr. test mangler."
+    },
+    "fuel_sport_carbs_g_per_kg": {
+      "formula": "Kulhydrat pr. dag efter disciplin. Udholdenhed: løb 5–10 km 5–8, maraton/ultra 6–10, cykling 5–12, svømning 5–8, triatlon kort 5–10, lang 6–12, roning 5–8 g pr. kg. For kampsport, fægtning og holdsport gælder egne intervaller i reglerne",
+      "note": "Arbejdsintervaller fra Master-specifikationen Fuel Management v2.0, overført fra konsensusartiklerne til disciplinen og ikke kontrolleret mod primærteksten. Hver regel har sit evidensobjekt; uden regel viser appen intet."
+    },
+    "load_monotony": {
+      "formula": "Pasbelastning = varighed (min) × pas-RPE; monotoni = gennemsnit af dagsbelastningerne / standardafvigelse over 7 dage (alle syv dage, ellers ingen værdi); strain = ugebelastning × monotoni",
+      "note": "Dagbogen kræver alle syv dage med registrering og fuldstændig RPE: en manglende dag er ikke en hviledag, en hviledag er en registrering uden træningspas. Løbeanalysen bruger pulsbaseret belastning og tæller dage uden aktivitet som 0. KYDON-regel, ikke videnskabeligt efterprøvet: varierer dagene mindre end 5 % af gennemsnittet, er der ingen værdi. Standardafvigelse med n; kilden fastlægger det ikke. Foster angiver ingen generelle grænser, kun individuelt genkendelige."
+    },
+    "acute_chronic_ratio": {
+      "formula": "Dagbog: gennemsnit af de sidste 7 dage / gennemsnit af de sidste 28 dage (koblet), kun når alle 28 dage er kendt (en hviledag er en registrering uden træningspas; ingen registrering eller et pas uden RPE er ukendt); er den aktuelle dag stadig åben, slutter vinduet i går. Løb: belastningen i de sidste 7 dage / ugegennemsnittet for de 28 dage før (afkoblet), fra 35 dage efter det første løb",
+      "note": "Kun beskrivende, uden korridor og uden trafiklys. Impellizzeri et al. (2020): intet belæg for, at styring af kvotienten forebygger skader; den koblede form skaber skinkorrelationer (Lolli 2019). De to udgaver i produktet er ikke det samme tal."
+    },
+    "readiness_band": {
+      "formula": "Seneste værdi mod median og MAD × 1,4826 for de sidste 28 dage; udenfor fra |z| > 1; fra syv værdier, den seneste højst 2 dage gammel; spredningen har en nedre grænse pr. størrelse; ugebelastning mod de glidende ugesummer for dag 7 til 34 tilbage",
+      "note": "Den robuste skala er statistisk standard; |z| > 1 og vindueslængden er appens egne fastsættelser. For HRV anbefaler litteraturen logaritmeret RMSSD og et glidende 7-dages gennemsnit i stedet for enkeltværdien (Plews et al. 2012, 2013); en udgave efter det ville ligge tættere på litteraturen, men heller ikke være valideret."
+    },
+    "critical_speed_m_s": {
+      "formula": "Hældningen på linjen distance = CS · tid + D′ over mindst to maksimale løb på hver 2–15 min; i 3-minutters-testen: gennemsnitsfarten i de sidste 30 s",
+      "note": "Gyldighed: estimationsfejl mod løbebåndet 0,14 m/s (Galbraith 2014), ikke en målefejl mellem testdage. CS ligger i gennemsnit omkring 8 % over MLSS (Nixon et al. 2021) og er ikke det samme. Løb under 2 min eller over 15 min tæller ikke, og heller ikke løb, der vurderes som ikke maksimale. Ud fra to løb er det en tilnærmelse uden estimationsfejl. Ligger resultatet under 70 % af tempoet i det længste løb, er der ingen værdi (grænse fastsat af KYDON, foreløbig). D′ er skæringspunktet for samme linje. Gentagelighed ifølge Galbraith: CV 0,4 % (10 løbere)."
+    }
   }
 }

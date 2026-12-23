@@ -112,8 +112,8 @@ test('Testtagbericht: Median mit Rundenzahl, Ausschluss mit Grund', async ({ pag
 })
 
 test('Sportprofile: Begründungen ergänzter Tests ohne unbelegte Rang- und Ursachenaussagen', () => {
-  const text = readFileSync('src/data/sportProfiles.ts', 'utf8')
-  for (const phrase of ['aussagekräftigere Form', 'die begrenzende Grösse']) expect(text, phrase).not.toContain(phrase)
+  const text = readFileSync('src/data/additionReasons.ts', 'utf8')
+  for (const phrase of ['aussagekräftigere Form', 'die begrenzende Grösse', 'die begrenzende Eigenschaft', 'Abfahrten begrenzend', 'ständig gefordert', 'bestimmend.', 'bestimmende Griffform', 'mit hohem Anteil', 'ermüdet schneller', 'die verbreitetste', 'die einzige Agilitätsprobe', 'entscheidet den Zielsprint', 'zeigt Ermüdung vor', 'genauer als', 'häufiger als', 'die häufigste', 'die eigentliche Aussage', 'das Renntempo bestimmt', 'am nächsten kommt', 'hundertfach', 'hunderte Male']) expect(text, phrase).not.toContain(phrase)
 })
 
 test('Achsen mit Messwerten heissen nicht «belegt» (Balance, Stärken)', () => {
