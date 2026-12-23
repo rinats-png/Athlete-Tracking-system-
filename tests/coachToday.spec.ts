@@ -1,9 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { openDemo } from './helpers'
 import { bucketOf, coachToday, weekOf } from '../src/domain/coachToday'
 import { emptyData } from '../src/lib/store/schema'
 import { COACH_NAV_ITEMS, NAV_ITEMS, navItemsFor, navKeyForPath } from '../src/features/dashboard/BottomNav'
-import type { StoredAthlete, StoredTestDay } from '../src/lib/store/localStore'
+import type { StoredAthlete, StoredResult, StoredTestDay } from '../src/lib/store/localStore'
 
 /** Etappe 1 des Umbaus nach der Produktdoktrin: Trainer-Navigation und Heute-Seite. */
 
@@ -15,6 +16,17 @@ const athlete = (id: string, over: Partial<StoredAthlete> = {}): StoredAthlete =
 }
 
 test.describe('Fachlogik', () => {
+  // «Heute» des Trainers lädt ohne Zusatzwörterbuch: Fehlt ein Text im Hauptwörterbuch, steht sein Schlüssel am Bildschirm.
+  test('jeder Text der Trainer-Startseite steht im Hauptwörterbuch, 8 Sprachen', () => {
+    const keys = [...readFileSync('src/features/coach/CoachToday.tsx', 'utf8').matchAll(/\bt\('([\w.]+)'/g)].map((m) => m[1])
+    expect(keys.length).toBeGreaterThan(20)
+    for (const l of ['de', 'da', 'en', 'es', 'fr', 'nb', 'nl', 'sv']) {
+      const d = JSON.parse(readFileSync(`src/i18n/${l}.json`, 'utf8'))
+      const has = (k: string) => k.split('.').reduce<unknown>((o, p) => (o as Record<string, unknown> | undefined)?.[p], d) !== undefined
+      expect(keys.filter((k) => ![k, `${k}_one`, `${k}_other`].some(has)), l).toEqual([])
+    }
+  })
+
   test('Woche läuft von Montag bis Sonntag', () => {
     expect(weekOf(asOf)).toEqual({ from: '2026-10-05', to: '2026-10-11' })
     expect(weekOf(new Date('2026-10-11T08:00:00.000Z'))).toEqual({ from: '2026-10-05', to: '2026-10-11' })
@@ -70,6 +82,59 @@ test.describe('Navigation nach Rolle', () => {
     expect(navKeyForPath('/datenschutz', 'coach')).toBe('coachMore')
     expect(navKeyForPath('/fuel', 'solo')).toBe('athleteMore')
   })
+})
+
+/**
+ * TG-1: «Verlauf fällt über mehrere Tests» stand auch da, wenn nur ein Test
+ * fiel. Aussage und Zahl müssen zusammenpassen; gezählt werden nur Tests,
+ * deren Verlauf ausserhalb des Messfehlers fällt.
+ */
+const series = (testSlug: string, scores: number[]): StoredResult[] =>
+  scores.map((score, i) => {
+    const performedAt = `2026-0${i + 4}-02T09:00:00.000Z`
+    return {
+      id: `${testSlug}-${i}`, testSlug, performedAt, createdAt: performedAt, values: {}, metrics: {}, score, bodyWeightKg: 82, ageYears: 30, sex: 'male',
+      assessmentId: null, attempts: [], attemptSelection: null, context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+    } as unknown as StoredResult
+  })
+const FALLS_SQUAT = series('back_squat_1rm', [172, 166, 161, 154, 149])
+const FALLS_BENCH = series('bench_press_1rm', [120, 115, 111, 106, 101])
+/** Liegt am Ende tiefer als am Anfang, aber innerhalb der eigenen Schwankung. */
+const NOISY_COOPER = series('cooper_12min', [3000, 2900, 3020, 2890, 2980])
+
+test.describe('fallender Verlauf: Aussage und Zahl (TG-1)', () => {
+  const first = (results: StoredResult[]) => coachToday([athlete('a', { results })], [], asOf).priority[0]
+
+  test('ein fallender Test wird genannt', () => {
+    expect(first([...FALLS_SQUAT, ...NOISY_COOPER])).toMatchObject({ reason: 'declining', declining: ['back_squat_1rm'] })
+  })
+
+  test('zwei fallende Tests werden gezählt', () => {
+    expect(first([...FALLS_SQUAT, ...FALLS_BENCH, ...NOISY_COOPER])).toMatchObject({ reason: 'declining', declining: ['back_squat_1rm', 'bench_press_1rm'] })
+  })
+
+  test('fällt kein Test ausserhalb des Messfehlers, gibt es keine solche Aussage', () => {
+    const p = first(NOISY_COOPER)
+    expect(p.reason).not.toBe('declining')
+    expect(p.declining).toBeUndefined()
+  })
+
+  for (const [wann, results, text] of [
+    ['einem', [...FALLS_SQUAT, ...NOISY_COOPER], /^Verlauf fällt: .*[Kk]niebeuge/],
+    ['zwei', [...FALLS_SQUAT, ...FALLS_BENCH], /^Verlauf fällt in 2 Tests$/],
+  ] as const) {
+    test(`Bildschirm: bei ${wann} fallenden Test(s) stimmt der Satz`, async ({ page }) => {
+      await openDemo(page)
+      await page.evaluate((rs) => {
+        const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+        store.athletes = [{ ...store.athletes[0], results: rs, assessments: [] }]
+        store.role = 'coach'
+        localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+      }, results)
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await expect(page.getByTestId('today-priority').getByText(text)).toBeVisible()
+    })
+  }
 })
 
 async function asCoach(page: import('@playwright/test').Page) {

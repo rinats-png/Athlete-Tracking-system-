@@ -2287,7 +2287,8 @@
     "pattern": {
       "body": "For {{open}} af {{covered}} atleter ligger «{{axis}}» under disciplinens krav. Det er en iagttagelse om gruppen, ikke en årsag.",
       "none": "Intet mønster: ingen akse, hvor mindst 4 atleter og halvdelen af de vurderede ligger under kravet.",
-      "title": "Mønster på holdet"
+      "title": "Mønster på holdet",
+      "unknown": "Kan ikke fastslås endnu."
     },
     "priority": {
       "all": "Alle atleter",
@@ -2297,7 +2298,8 @@
       "title": "Se først"
     },
     "reason": {
-      "declining": "Forløb falder over flere tests",
+      "declining_one": "Forløb falder: {{test}}",
+      "declining_other": "Forløb falder i {{count}} tests",
       "no_assessment": "Ingen måling endnu",
       "overdue": "Måling overskredet",
       "overdueDays": "Måling overskredet med {{days}} dage",

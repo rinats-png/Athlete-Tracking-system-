@@ -2287,7 +2287,8 @@
     "pattern": {
       "body": "Bei {{open}} von {{covered}} Athleten liegt «{{axis}}» unter der Anforderung der Disziplin. Das ist eine Beobachtung über die Gruppe, keine Ursache.",
       "none": "Kein Muster: keine Achse, auf der mindestens 4 Athleten und die Hälfte der Eingeordneten unter der Anforderung liegen.",
-      "title": "Muster im Team"
+      "title": "Muster im Team",
+      "unknown": "Noch nicht ermittelbar."
     },
     "priority": {
       "all": "Alle Athleten",
@@ -2297,7 +2298,8 @@
       "title": "Zuerst ansehen"
     },
     "reason": {
-      "declining": "Verlauf fällt über mehrere Tests",
+      "declining_one": "Verlauf fällt: {{test}}",
+      "declining_other": "Verlauf fällt in {{count}} Tests",
       "no_assessment": "Noch keine Messung",
       "overdue": "Messung überfällig",
       "overdueDays": "Messung seit {{days}} Tagen überfällig",

@@ -266,6 +266,8 @@ test('Profil: Auswahl in der Athletenliste lässt Zeile und Suche stehen', async
   await suche.fill('Testperson 3')
   const zeile = page.locator('main li').filter({ has: page.locator('input[value="Testperson 37"]') })
   await zeile.scrollIntoViewIfNeeded()
+  // Erst den Knopf ins Bild holen: sonst rollt der Klick selbst (flaches Querformat) und verfälscht die Messung.
+  await zeile.getByRole('button').first().scrollIntoViewIfNeeded()
   const y = (await zeile.boundingBox())!.y
   await zeile.getByRole('button').first().click()
   await expect.poll(async () => (await bestand(page)).activeAthleteId).toBe('p37')

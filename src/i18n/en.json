@@ -2287,7 +2287,8 @@
     "pattern": {
       "body": "For {{open}} of {{covered}} athletes, “{{axis}}” is below the discipline's requirement. That is an observation about the group, not a cause.",
       "none": "No pattern: no axis where at least 4 athletes and half of those rated are below the requirement.",
-      "title": "Pattern in the team"
+      "title": "Pattern in the team",
+      "unknown": "Cannot be determined yet."
     },
     "priority": {
       "all": "All athletes",
@@ -2297,7 +2298,8 @@
       "title": "Look at first"
     },
     "reason": {
-      "declining": "Trend falling across several tests",
+      "declining_one": "Trend falling: {{test}}",
+      "declining_other": "Trend falling in {{count}} tests",
       "no_assessment": "No measurement yet",
       "overdue": "Measurement overdue",
       "overdueDays": "Measurement overdue for {{days}} days",

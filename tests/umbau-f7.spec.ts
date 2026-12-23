@@ -9,7 +9,7 @@ import { mergeHr, parseHrSummary, parseIntervalTimer } from '../src/domain/worko
 import { parseWorkoutExport } from '../src/domain/workoutImport'
 import { planFit } from '../src/domain/library'
 import { DISCIPLINES } from '../src/data/sportProfiles'
-import { openDemo } from './helpers'
+import { openDemo, querBlickDannHochkant } from './helpers'
 
 /** F7-Reste: leeres Gewicht, Abschlussblatt, gemischte Einheit, Intervalluhr und Puls nach Neuladen. */
 
@@ -95,6 +95,8 @@ test.describe('Bildschirme', () => {
     await expect(page.getByTestId('workout-conflict')).toHaveCount(0)
     await page.getByTestId('clock-start').click()
     await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
+    await expect(page.getByTestId('clock-run')).toBeVisible()
     expect(await active(page)).toMatchObject({ kind: 'clock', parent: { kind: 'plan' } })
 
     // Ein freier Lauf ersetzt die Uhr, nicht die ruhende Einheit.
@@ -113,6 +115,8 @@ test.describe('Bildschirme', () => {
 
     await page.getByTestId('player-start-clock').click()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-pause').click()
     await page.getByTestId('clock-finish').click()
     // Abschlussblatt: Ungültiges bleibt stehen und sperrt das Speichern.
