@@ -26,7 +26,8 @@
   "tests/kontobindung.spec.ts",
   "tests/konto-loeschen.spec.ts",
   "tests/syncKern.ts",
-  "tests/fremdpruefung-p0.spec.ts"
+  "tests/fremdpruefung-p0.spec.ts",
+  "tests/sync-abmelden.spec.ts"
  ],
  "haengtAb": [
   "P0-S1"
