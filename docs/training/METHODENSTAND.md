@@ -113,7 +113,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 
 ## Methodenklasse je Methode (Stand Code, 23.12.2026)
 
-Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichungen zu [METHODENKLASSEN.md](METHODENKLASSEN.md) stehen unten. Im Code sind 36 Einträge mit Klasse: 19 Uhrformate, 4 Zeitgeber, 4 alte Voreinstellungen, 7 Satzformen, Supersatz und Kontrast. Verteilung: belegt 0, untersucht 14, Praxis 9, konfigurierbar 10, experimentell 3. Alle 36 tragen den Prüfstatus «ungeprüft» (`tests/regel11Schalter.spec.ts:28`).
+Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichungen zu [METHODENKLASSEN.md](METHODENKLASSEN.md) stehen unten. Im Code sind 47 Einträge mit Klasse (die elf übrigen weiter unten); davon 36 mit Uhr-, Satz- oder Paarform: 19 Uhrformate, 4 Zeitgeber, 4 alte Voreinstellungen, 7 Satzformen, Supersatz und Kontrast. Verteilung: belegt 0, untersucht 14, Praxis 9, konfigurierbar 10, experimentell 3. Alle 36 tragen den Prüfstatus «ungeprüft» (`tests/regel11Schalter.spec.ts:28`).
 
 | Nr. | Code-ID | Klasse | Herkunft | Fundstelle (`src/data/`) |
 |---|---|---|---|---|
@@ -151,9 +151,27 @@ Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichung
 | 7 | `superset` | untersucht | keine | `setFormats.ts:44` |
 | 11 | `contrast` | untersucht | keine | `setFormats.ts:45` |
 
-Nicht im Code: die übrigen elf Methoden der METHODENKLASSEN-Tabelle (Nr. 2, 9, 31, 34, 35, 36, 37, 41, 43, 46, 75). Ihre Klasse steht nur dort, ein Feld dafür gibt es im Code nicht. Die Anzeige «Klasse und Quelle in jedem Bau» gilt deshalb für sie nicht.
+### Die elf übrigen eingebauten Methoden
 
-**Abweichungen METHODENKLASSEN.md zum Code:** keine bei den 36 Einträgen (Klasse, Herkunft und Vorschau-Schalter stimmen). METHODENKLASSEN.md zählt Supersatz und Kontrast neben den 34 übrigen Einträgen: 34 + 2 + 11 = 47.
+Nachtrag 23.12.2026: Ihre Klasse, Herkunft und Quellen stehen in `src/data/builtInMethods.ts`, alle «ungeprüft». Anzeige über `MethodClassInfo`, in jedem Bau, in dem die Methode sichtbar ist.
+
+| Nr. | Wo die Kennzeichnung steht | Sichtbar in |
+|---|---|---|
+| 2 | beim Hinweis zur Laststeigerung (`setlog-double-method`) | Vorschau (die Regel selbst) |
+| 9, 41, 43, 75 | Übungsseite (`ex-method-…`) und Satz-Log (`setlog-method-<Teil>-…`) | aus, an, Vorschau |
+| 31, 34 | Planvorlagen (`tpl-method-…`) | an, Vorschau |
+| 35 | Planvorlagen mit Phase Taper | an, Vorschau |
+| 36 | Tagebuch (`diary-method-…`), Belastung (`load-method-…`) | aus, an, Vorschau |
+| 37 | Satz-Log mit Aufwärmteil; Hinweis in der Übungsdatenbank (`exdb-method-warmup`) | Satz-Log: aus, an, Vorschau; Datenbank: an, Vorschau |
+| 46 | noch an keiner Stelle: gehört in den eigenen Plan (`OwnPlanScreen`) | – |
+
+In der Übungsdatenbank steht nur der Aufwärm-Hinweis in jedem Bau: Er gibt wieder, was eine Studie fand. Die Hinweise zu Handball, Ringen und Laufen legen ein Zusatzprogramm nahe und bleiben in der Vorschau.
+
+Offen: `OwnPlanScreen` und `PlanCalendarScreen` (Nr. 31, 34, 46 im eigenen Plan), der Aufwärm-Knopf im freien Training (Nr. 37), der Planentwurf `/plan/neu` (Nr. 31, 34; dort steht bisher nur der Hinweis zur Studienlage).
+
+Keine Medizin: Die Kurztexte in der App nennen weder Verletzungszahlen noch Vorbeugung, auch nicht mit Studie. Nr. 43 sagt nur, dass Programme mit der Übung untersucht wurden; die Quellen stehen als Fundstelle da. Die Übungstexte selbst bereinigt die Integration (`docs/sprint/KEINE-MEDIZIN.md`).
+
+**Abweichungen METHODENKLASSEN.md zum Code:** keine bei den 36 Einträgen (Klasse, Herkunft und Vorschau-Schalter stimmen) und den 11 übrigen (tests/methodenElf.spec.ts). METHODENKLASSEN.md zählt Supersatz und Kontrast neben den 34 übrigen Einträgen: 34 + 2 + 11 = 47.
 
 ## Bekannte Lücken
 

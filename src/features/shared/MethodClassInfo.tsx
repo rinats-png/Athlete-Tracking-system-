@@ -12,8 +12,9 @@ const link = 'inline-flex min-h-11 items-center gap-1 text-accent-text underline
  * Antippen Kriterium, Herkunft der Zahlen, alle Quellen, Prüfstatus und die
  * Übersicht der fünf Klassen (docs/training/METHODENKLASSEN.md).
  * `planned`: die Zahlen kommen aus der Einheit, nicht aus der Vorlage.
+ * `note`: Kurztext zur Methode, steht über der Herkunft. `template={false}`: es gibt keine Vorlage.
  */
-export function MethodClassInfo({ method, testId, planned = false, className }: { method: Method; testId: string; planned?: boolean; className?: string }) {
+export function MethodClassInfo({ method, testId, planned = false, note, template = true, className }: { method: Method; testId: string; planned?: boolean; note?: string; template?: boolean; className?: string }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [all, setAll] = useState(false)
@@ -27,6 +28,7 @@ export function MethodClassInfo({ method, testId, planned = false, className }: 
       {open && (
         <div id={id} className="mt-1 space-y-2 rounded-2xl bg-surface p-3 text-left [overflow-wrap:anywhere]" data-testid={`${testId}-details`}>
           <p className="text-ink">{t(`method.criterion.${method.klass}`)}</p>
+          {note && <p>{note}</p>}
           <p>{t('method.originLabel', { origin: t(`method.origin.${planned ? 'planned' : method.origin}`) })}</p>
           {method.sources.length === 0 ? <p>{t('method.noSource')}</p> : (
             <ul>
@@ -40,7 +42,7 @@ export function MethodClassInfo({ method, testId, planned = false, className }: 
             </ul>
           )}
           {method.status === 'unreviewed' && <p data-testid={`${testId}-status`}>{t('method.unreviewed')}</p>}
-          <p>{t('method.forTemplate')}</p>
+          {template && <p>{t('method.forTemplate')}</p>}
           <button type="button" aria-expanded={all} onClick={() => setAll(!all)} data-testid={`${testId}-all`} className={cn(toggle, 'text-accent-text')}>
             {t('method.allClasses')}<ChevronDown size={16} aria-hidden className={cn('shrink-0 transition-transform', all && 'rotate-180')} />
           </button>

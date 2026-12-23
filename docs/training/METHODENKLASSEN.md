@@ -99,6 +99,8 @@ Gelesen als: **V** = einschlägige Stellen im Volltext, **A** = nur Abstract, **
 
 ### Übrige eingebaute Methoden
 
+Im Code: `src/data/builtInMethods.ts` (Kurztexte `method.builtIn.<id>`, Orte in [METHODENSTAND.md](METHODENSTAND.md)). Die Spalte «Begründung» ist Arbeitsstand; die App nennt zu keiner Übung Verletzungszahlen oder Vorbeugung.
+
 | Nr. | Klasse | Herkunft | Quelle | Gelesen | Begründung |
 |---|---|---|---|---|---|
 | 2 · Doppelte Progression | practice | Startwert | [Larsen 2021](https://doi.org/10.7717/peerj.10663), [Plotkin 2022](https://doi.org/10.7717/peerj.14142) nur als Hintergrund | früher | Die Regel selbst hat keine Quelle geprüft. |

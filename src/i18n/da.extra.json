@@ -7311,6 +7311,52 @@
         "name": "Kontrast",
         "about": "Først en tung, derefter en hurtig øvelse, på skift. Vægt og pause vælger du selv."
       }
+    },
+    "builtIn": {
+      "double_progression": {
+        "name": "Dobbelt progression",
+        "note": "Først gentagelserne op til den øvre grænse, så mere vægt. Ingen kilde har testet selve reglen."
+      },
+      "isometric": {
+        "name": "Holde isometrisk",
+        "note": "Oversigt over 26 arbejder. Holdetid og sæt her stammer ikke derfra."
+      },
+      "running_strength": {
+        "name": "Løb med styrke",
+        "note": "Virkningen afhænger af tung belastning eller kombinationer; ugeplanen fastlægger det ikke."
+      },
+      "concurrent": {
+        "name": "Styrke og udholdenhed",
+        "note": "43 studier om, hvor godt de to går sammen, ikke om denne ugeplan."
+      },
+      "taper": {
+        "name": "Formtopning",
+        "note": "Undersøgt hos udholdenhedsatleter, ikke i kampsport. Der er ikke angivet et tal for mængden."
+      },
+      "session_load": {
+        "name": "Varighed × anstrengelse",
+        "note": "En måde at måle belastning på, ikke en træningsform."
+      },
+      "warmup": {
+        "name": "Dynamisk opvarmning",
+        "note": "Dynamisk udstrækning gav straks omkring 1,3 % bedre præstation, uden klar virkning når flere øvelser fulgte. Denne rækkefølge er ikke undersøgt."
+      },
+      "anti_rotation": {
+        "name": "Kropsstamme mod rotation",
+        "note": "Kilden handler om træning af kropsstammen generelt; Pallof press indgår ikke."
+      },
+      "nordic": {
+        "name": "Nordic curl",
+        "note": "Studierne undersøgte programmer, der indeholder øvelsen. Vores dosis er en egen startværdi."
+      },
+      "split_sessions": {
+        "name": "Adskille træningerne",
+        "note": "En opdeling i din egen plan, uden kilde."
+      },
+      "ankle_squat": {
+        "name": "Dyb squat, knæ mod væg",
+        "note": "Kilden handler om udstrækning generelt, ikke disse to øvelser."
+      }
     }
   },
   "sides": {

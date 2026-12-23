@@ -21,6 +21,8 @@ import { cn } from '@/lib/utils'
 import { GOAL_OF_FAMILY, planFit } from '@/domain/library'
 import { FitTag, useMySport } from '@/features/library/bits'
 import { localDay } from '@/domain/diary'
+import { weekPlanMethods } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 
 /**
  * Planbibliothek, Plan-Detail und «Plan anpassen» (Trainingsbereich Etappe 2).
@@ -135,6 +137,7 @@ export function PlanTemplateDetailScreen() {
         <ul>{tpl.slots.map((s) => <SlotRow key={s.key} tpl={tpl} slot={s} />)}</ul>
         <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('tpl.structureNote')}</p>
       </Panel>
+      <BuiltInMethodNotes ids={weekPlanMethods(tpl.slots.map((s) => s.intent), tpl)} testId="tpl-method" className="mb-4" />
       <Link to={`/plan/vorlagen/${tpl.id}/anpassen`} data-testid="tpl-fit-link" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">
         {t('tpl.fit.cta')}
       </Link>

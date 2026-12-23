@@ -3,6 +3,8 @@ import type { LoadHint } from '@/domain/progression'
 import { formatAmount } from '@/lib/format'
 import { PainUnknownNote } from './PainUnknownNote'
 import { useLocale } from '@/features/shared/useLocale'
+import { builtInMethod } from '@/domain/builtInMethods'
+import { MethodClassInfo } from '@/features/shared/MethodClassInfo'
 
 /** Der eine Hinweis zur Last im Fokus des Satz-Logs (`domain/progression.ts`): Bedingung und Quelle, nie ein Betrag. */
 export function LoadHintCard({ hint }: { hint: LoadHint }) {
@@ -19,6 +21,7 @@ export function LoadHintCard({ hint }: { hint: LoadHint }) {
       <p className="mt-0.5 text-ink-secondary">{text.why}</p>
       {(hint.kind === 'two_for_two' || (hint.kind === 'double' && (hint.state === 'raise' || hint.state === 'reserve'))) && <PainUnknownNote className="mt-1" />}
       <p className="mt-1 text-[11px] text-ink-muted">{text.source}</p>
+      {hint.kind === 'double' && <MethodClassInfo method={builtInMethod('double_progression')} testId="setlog-double-method" template={false} note={t('method.builtIn.double_progression.note')} className="mt-1" />}
     </div>
   )
 }
