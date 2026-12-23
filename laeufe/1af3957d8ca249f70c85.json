@@ -1,0 +1,12 @@
+{
+ "schluessel": "1af3957d8ca249f70c85",
+ "commit": "7c336cd8",
+ "baum": "a85f25644123888d",
+ "projekt": "phone",
+ "tests": "tests/referenzeinbau.spec.ts tests/umbau-refint.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:34Z"
+}
