@@ -996,7 +996,7 @@ vorher 4 rot). Am gemeinsamen Tag sind weiter 91 von 903 rot, **still**, alle mi
 - 9400115 (Gewicht) und 9400290 (Schlaf): Ein Tagebuchtag verschwindet, und der Wert steht nirgends mehr im Konto. **Verlust**; das Bild passt zu Zeile 3 der Resteliste («ein ganzer Tag fehlt»), den Ablauf haben wir nicht einzeln verfolgt.
 - 9400239 (`remindersEnabled`): kein Verlust. Gerät 2 antwortete nur auf «Person gelöscht» mit «behalten» und hatte die Angabe nie geändert; das Prüfbuch `getippt.ts` wertet das zu streng als eigene Aussage.
 
-Die Kernfälle wurden am Zeitlimit beendet und laufen neu.
+Kernfälle ohne Browser: 707 wie erwartet. Darin zehn mit `test.fail` markierte, die bekannte Reste belegen (Zeilen 3 bis 7); sie zeigen den Fehler weiterhin.
 
 ## Tagesregel (Entwurf) an `72afc76f`, überholt: Regeln tragen, Migration `20261223100000` so nicht einspielen
 
