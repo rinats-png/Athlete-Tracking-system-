@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { metricLabelKey } from '@/domain/metricLabel'
 import { isMetricShown } from '@/domain/retiredMetrics'
 import { isEstimatedMax } from '@/domain/protocolMatch'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
@@ -466,7 +467,7 @@ export function TestRunScreen() {
                     .map((key) => (
                       <li key={key} className="flex justify-between gap-3 text-[13px]">
                         <span className="text-ink-secondary">
-                          {t(`metrics.${key}`)}
+                          {t(metricLabelKey(test.slug, key))}
                           {/* Kennzeichnet Werte, deren Formel diese App
                               festgelegt hat und die noch durch eine belegte
                               zu ersetzen ist (§81). Ohne die Kennzeichnung
