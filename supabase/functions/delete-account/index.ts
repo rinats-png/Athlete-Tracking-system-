@@ -86,6 +86,21 @@ async function athleteFolders(admin: Admin, userId: string): Promise<string[]> {
 }
 
 /**
+ * Was sonst erst mit dem Anmeldekonto fiele, aber bis dahin WIRKT: das Kalender-Abo unter seiner geheimen Adresse,
+ * geplante Mitteilungen, Verbindungen zu Gesundheitsanbietern. Bricht es beim Anmeldekonto ab, darf davon nichts
+ * bleiben. Ein Fehler hält die Löschung nicht auf: ein zweiter Anlauf oder das Konto selbst nimmt die Zeilen mit.
+ */
+const STILL_ACTIVE = ['calendar_feeds', 'push_subscriptions', 'push_due', 'push_agenda', 'push_training', 'push_prefs', 'health_connections']
+
+async function removeStillActive(admin: Admin, userId: string, teamId: string | undefined) {
+  const gone = [...STILL_ACTIVE.map((table) => [table, 'user_id', userId]), ...(teamId ? [['teams', 'id', teamId]] : [])]
+  for (const [table, column, value] of gone) {
+    const { error } = await admin.from(table).delete().eq(column, value)
+    if (error && error.code !== '42P01' && error.code !== 'PGRST205') console.error('delete-account: Rest', table, error.message)
+  }
+}
+
+/**
  * Berichte, Logo und Profilbild entfernen. Die Datenbank kennt sie nicht, ohne diesen Schritt blieben sie liegen.
  * Ein Fehler hält die Löschung nicht auf; er steht im Protokoll, mit dem Ordner, den der Betreiber leeren muss.
  */
@@ -232,6 +247,20 @@ Deno.serve(async (req: Request) => {
     }
   } else if (markError) console.error('delete-account: Vermerk', markError.message)
 
+  // Das Team noch einmal, unmittelbar vor dem Löschen: zwischen der ersten Prüfung und hier liegen die Anfragen beim
+  // Zahlungsanbieter. Erst die offenen Einladungen weg, damit niemand mehr dazukommt, dann zählen.
+  const teamId = (team.data as { id?: string } | null)?.id
+  if (teamId) {
+    const invites = await admin.from('team_invites').delete().eq('team_id', teamId)
+    const joined = await admin.from('team_members').select('user_id').eq('team_id', teamId).neq('user_id', userId)
+    const failed = invites.error ?? joined.error
+    if (failed && !noTeams(failed)) {
+      console.error('delete-account: Team', failed.message)
+      return json(req, { error: 'delete_failed' }, 500)
+    }
+    if (joined.data?.length) return json(req, { error: 'team_has_members' }, 409)
+  }
+
   // ENTWURF (Migration B nicht freigegeben): das Konto nimmt ab jetzt nichts mehr an. Als EIGENE Anfrage, in einer
   // Transaktion mit dem Löschen verklemmt es sich (docs/sync/EINSPIELREIHENFOLGE.md, Abschnitt 2). Nach den Abos:
   // scheitert deren Ende, darf das Konto nicht gesperrt zurückbleiben. Ohne die Funktion (PGRST202) wie bisher.
@@ -251,6 +280,8 @@ Deno.serve(async (req: Request) => {
     console.error('delete-account: Fachdaten', dataError.message)
     return json(req, { error: 'delete_failed' }, 500)
   }
+
+  await removeStillActive(admin, userId, teamId)
 
   // Für andere Geräte desselben Kontos: ab jetzt ist der leere Serverstand kein Abgleichsstand mehr. Gelingt
   // der nächste Schritt, ist der Vermerk mit dem Konto weg. `app_metadata` schreibt nur der Server.
