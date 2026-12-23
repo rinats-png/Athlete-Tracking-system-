@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useDialogFocus } from './useDialogFocus'
 
 /**
  * Blatt von unten (ruhiges Design, docs/design-ruhig.md): Erklärungen,
@@ -13,15 +14,6 @@ import { cn } from '@/lib/utils'
  * Öffnen ins Blatt, bleibt dort (Tab läuft im Kreis) und springt beim
  * Schließen zurück.
  */
-const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])'
-
-/** Die Seite hinter einem Blatt ist nicht bedienbar: auch für Vorlesehilfen, die `aria-modal` nicht beachten. */
-let openSheets = 0
-function lockPage(step: 1 | -1) {
-  openSheets += step
-  document.getElementById('root')?.toggleAttribute('inert', openSheets > 0)
-}
-
 export function Sheet({ open, onClose, title, label, children, testId = 'sheet', className }: {
   open: boolean
   onClose: () => void
@@ -35,44 +27,7 @@ export function Sheet({ open, onClose, title, label, children, testId = 'sheet',
   const { t } = useTranslation()
   const id = useId()
   const box = useRef<HTMLDivElement>(null)
-  // Die Aufrufer reichen bei jedem Neurendern eine neue Funktion herein; hinge
-  // der Effekt an ihr, spränge der Fokus beim Tippen zurück an den Anfang.
-  const close = useRef(onClose)
-  close.current = onClose
-  useEffect(() => {
-    if (!open) return
-    const before = document.activeElement as HTMLElement | null
-    lockPage(1)
-    box.current?.focus()
-    const onKey = (e: KeyboardEvent) => {
-      const own = box.current
-      // Liegen mehrere Dialoge übereinander, gilt nur der oberste.
-      if (!own || Array.from(document.querySelectorAll('[aria-modal="true"]')).at(-1) !== own) return
-      if (e.key === 'Escape') close.current()
-      if (e.key !== 'Tab') return
-      const items = Array.from(own.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.getClientRects().length > 0)
-      const first = items[0]
-      const last = items.at(-1)
-      const at = document.activeElement
-      const outside = !own.contains(at)
-      if (!first || !last) {
-        e.preventDefault()
-        own.focus()
-      } else if (e.shiftKey && (outside || at === first || at === own)) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && (outside || at === last)) {
-        e.preventDefault()
-        first.focus()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      lockPage(-1)
-      before?.focus?.()
-    }
-  }, [open])
+  useDialogFocus(open, onClose, box)
   if (!open) return null
   return createPortal(
     <div className="fixed inset-0 z-[95] flex items-end justify-center bg-black/50 sm:items-center" onClick={onClose}>

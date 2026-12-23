@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState, type Componen
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
+import { useSeitentitel } from '@/features/shared/useSeitentitel'
 import { AthleteToday } from '@/features/today/AthleteToday'
 import { DiagnosticsHub } from '@/features/diagnostics/DiagnosticsHub'
 import { ChunkBoundary, RouteError } from '@/routes/RouteError'
@@ -305,6 +306,7 @@ router.subscribe((state) => {
 })
 
 export default function App() {
+  useSeitentitel()
   const [account, setAccount] = useState<Account | null>(() => readAccount())
   const [mode, setMode] = useState<AppMode | null>(() => readMode())
   /*

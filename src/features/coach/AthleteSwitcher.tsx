@@ -4,7 +4,7 @@ import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
 import { useBoth } from '@/features/auth/useBoth'
 import { isOwnProfile } from '@/domain/athleteName'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Check, ChevronDown, LayoutList, Plus, Users } from 'lucide-react'
@@ -30,10 +30,34 @@ export function AthleteSwitcher() {
   // «Beides»: das eigene Profil gehört in den Athletenbereich, nicht in die Auswahl.
   const visible = useMemo(() => athletes.filter((a) => !a.archived && !(both && isOwnProfile(a))), [athletes, both])
   const filter = useRosterFilter(visible, nameOf)
+  const trigger = useRef<HTMLButtonElement>(null)
   const close = () => {
     setOpen(false)
     filter.setQuery('')
     filter.setSport('')
+  }
+  const closeAndReturn = () => {
+    close()
+    trigger.current?.focus()
+  }
+  const closeRef = useRef(closeAndReturn)
+  closeRef.current = closeAndReturn
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') closeRef.current()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+  /** Pfeiltasten wandern durch die Liste; Tab geht wie gewohnt weiter. */
+  const onArrow = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+    e.preventDefault()
+    const options = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role="option"]'))
+    const at = options.indexOf(document.activeElement as HTMLElement)
+    const next = at < 0 ? 0 : (at + (e.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length
+    options[next]?.focus()
   }
 
   if (role !== 'coach') return null
@@ -43,6 +67,7 @@ export function AthleteSwitcher() {
   return (
     <div className="relative min-w-0">
       <button
+        ref={trigger}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
@@ -68,38 +93,40 @@ export function AthleteSwitcher() {
           />
           <div className="absolute right-0 z-40 mt-1 flex max-h-[60vh] w-64 max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[var(--radius-md)] border border-line bg-surface-raised shadow-elev-3">
           <RosterFilter filter={filter} className="border-b border-line p-2" />
-          <ul role="listbox" aria-label={t('coach.athletes')} className="min-h-0 overflow-y-auto">
+          <div className="min-h-0 overflow-y-auto">
+          {/* In der Liste stehen nur Einträge; «Trainerübersicht» und «Anlegen» sind keine Auswahl. */}
+          <div role="listbox" aria-label={t('coach.athletes')} onKeyDown={onArrow}>
             {filter.filtered.map((athlete) => (
-              <li key={athlete.id}>
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={athlete.id === activeAthleteId}
-                  onClick={() => {
-                    switchAthlete(athlete.id)
-                    close()
-                  }}
+              <button
+                key={athlete.id}
+                type="button"
+                role="option"
+                aria-selected={athlete.id === activeAthleteId}
+                onClick={() => {
+                  switchAthlete(athlete.id)
+                  closeAndReturn()
+                }}
+                className={cn(
+                  'flex min-h-11 w-full items-center gap-2 px-3 text-left text-[14px] transition-colors hover:bg-surface-sunken',
+                  athlete.id === activeAthleteId && 'bg-accent/10',
+                )}
+              >
+                <Check
+                  size={14}
+                  aria-hidden
                   className={cn(
-                    'flex min-h-11 w-full items-center gap-2 px-3 text-left text-[14px] transition-colors hover:bg-surface-sunken',
-                    athlete.id === activeAthleteId && 'bg-accent/10',
+                    'shrink-0',
+                    athlete.id === activeAthleteId ? 'text-accent-text' : 'invisible',
                   )}
-                >
-                  <Check
-                    size={14}
-                    aria-hidden
-                    className={cn(
-                      'shrink-0',
-                      athlete.id === activeAthleteId ? 'text-accent-text' : 'invisible',
-                    )}
-                  />
-                  <span className="min-w-0 flex-1 py-1.5 [overflow-wrap:anywhere]"><PersonName name={label(athlete)} /></span>
-                  <span className="shrink-0 text-[11px] text-ink-muted tabular-nums">
-                    {athlete.results.length}
-                  </span>
-                </button>
-              </li>
+                />
+                <span className="min-w-0 flex-1 py-1.5 [overflow-wrap:anywhere]"><PersonName name={label(athlete)} /></span>
+                <span className="shrink-0 text-[11px] text-ink-muted tabular-nums">
+                  {athlete.results.length}
+                </span>
+              </button>
             ))}
-            <li className="border-t border-line">
+          </div>
+            <div className="border-t border-line">
               <Link
                 to="/trainer"
                 onClick={close}
@@ -108,8 +135,8 @@ export function AthleteSwitcher() {
                 <LayoutList size={14} className="shrink-0" aria-hidden />
                 {t('coachDash.title')}
               </Link>
-            </li>
-            <li className="border-t border-line">
+            </div>
+            <div className="border-t border-line">
               <button
                 type="button"
                 onClick={() => {
@@ -121,8 +148,8 @@ export function AthleteSwitcher() {
                 <Plus size={14} className="shrink-0" aria-hidden />
                 {t('coach.addAthlete')}
               </button>
-            </li>
-          </ul>
+            </div>
+          </div>
           </div>
         </>
       )}

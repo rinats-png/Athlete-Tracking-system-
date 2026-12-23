@@ -61,7 +61,7 @@ export function CoachToday() {
     <div data-testid="coach-today">
       <header className="mb-5">
         <p className="eyebrow">{t('coachToday.eyebrow')}</p>
-        <h1 className="mt-1 font-display text-[32px] leading-[1.12] font-bold [overflow-wrap:anywhere] hyphens-auto sm:text-[40px]">{data.branding.organisation || t('coachToday.title')}</h1>
+        <h1 data-title={t('coachToday.title')} className="mt-1 font-display text-[32px] leading-[1.12] font-bold [overflow-wrap:anywhere] hyphens-auto sm:text-[40px]">{data.branding.organisation || t('coachToday.title')}</h1>
         <p className="mt-1 text-[14px] text-ink-secondary">{t('coachToday.week', { from: d(today.week.from), to: d(today.week.to) })}</p>
       </header>
 

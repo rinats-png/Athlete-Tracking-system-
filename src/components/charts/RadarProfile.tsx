@@ -18,11 +18,10 @@ interface RadarProfileProps {
   mode: ScoreMode
   locale: AppLocale
   /**
-   * Anforderungskontur der gewählten Disziplin (Achsengewichte 0–1).
+   * Anforderung der gewählten Disziplin (Achsengewichte 0–1).
    *
-   * Nur im Populationsmodus sinnvoll: dort ist die Skala ein Perzentil und
-   * die Kontur sagt «hier sollte ein Wettkämpfer dieser Disziplin liegen».
-   * Im Bestleistungsmodus wäre sie eine Linie ohne Bezug.
+   * Eigene Festlegung von KYDON und kein Perzentil: sie steht nur in der
+   * Tabelle, mit Herkunft, nie als Marke auf der Perzentilskala des Netzes.
    */
   disciplineWeights?: Partial<Record<PerformanceDimension, number>>
   disciplineLabel?: string
@@ -59,9 +58,7 @@ const RADIUS = 96
  * und er endet dort, wo die Messung endet. Nichts verbindet zwei Achsen, weil
  * nichts sie verbindet.
  *
- * Die LÜCKE ZUR ANFORDERUNG wird schraffiert. Wer unter der Kontur seiner
- * Disziplin liegt, sieht nicht nur einen kürzeren Strahl, sondern die
- * fehlende Strecke als eigene Gestalt. Eine ungemessene Achse ist ganz
+ * Eine ungemessene Achse ist ganz
  * schraffiert — eine fehlende Messung ist keine schwache Leistung, und beides
  * darf nicht gleich aussehen.
  *
@@ -90,14 +87,10 @@ export function RadarProfile({
     return axes.map((axis, i) => {
       const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n
       const value = axis.score ?? 0
-      const required =
-        mode === 'population' && axis.dimension && disciplineWeights?.[axis.dimension] != null
-          ? disciplineWeights[axis.dimension]! * 100
-          : null
       const previous = previousAxes?.find((p) => p.axisId === axis.axisId)?.score ?? null
-      return { axis, angle, value, required, previous }
+      return { axis, angle, value, previous }
     })
-  }, [axes, previousAxes, mode, disciplineWeights])
+  }, [axes, previousAxes])
 
   const point = (angle: number, fraction: number) => ({
     x: CX + Math.cos(angle) * RADIUS * fraction,
@@ -181,7 +174,7 @@ export function RadarProfile({
               />
             ))}
 
-            {geometry.map(({ axis, angle, value, required, previous }) => {
+            {geometry.map(({ axis, angle, value, previous }) => {
               const end = point(angle, 1)
               const label = point(angle, 1.14)
               const anchor = anchorFor(angle)
@@ -214,27 +207,9 @@ export function RadarProfile({
                 )
               }
 
-              const shortfall = required != null && required > value
               return (
                 <g key={axis.axisId}>
                   <title>{`${axisLabel(axis.axisId, t, lang)}: ${formatNumber(value, locale, 0)}`}</title>
-
-                  {/* Die Fehlstelle zwischen Messung und Anforderung. */}
-                  {shortfall && (
-                    <path
-                      d={(() => {
-                        // Nicht im Mittelpunkt beginnen: sonst laufen die
-                        // Schraffuren zweier gegenüberliegender Achsen zu
-                        // einem Balken quer durchs Bild zusammen.
-                        const v = point(angle, Math.max(value / 100, 0.1))
-                        const r = point(angle, required / 100)
-                        const w = 5
-                        return `M${v.x - nx * w},${v.y - ny * w} L${r.x - nx * w},${r.y - ny * w} L${r.x + nx * w},${r.y + ny * w} L${v.x + nx * w},${v.y + ny * w} Z`
-                      })()}
-                      fill={`url(#${hatch})`}
-                      stroke="none"
-                    />
-                  )}
 
                   {/*
                     Eine gemessene Null bekommt eine eigene Marke.
@@ -266,18 +241,6 @@ export function RadarProfile({
                       opacity={l.opacity}
                     />
                   ))}
-
-                  {/* Anforderung der Disziplin: ein kräftiger Querstrich. */}
-                  {required != null && (
-                    <line
-                      x1={point(angle, required / 100).x - nx * 9}
-                      y1={point(angle, required / 100).y - ny * 9}
-                      x2={point(angle, required / 100).x + nx * 9}
-                      y2={point(angle, required / 100).y + ny * 9}
-                      stroke="var(--ink)"
-                      strokeWidth={1.6}
-                    />
-                  )}
 
                   {/* Der frühere Stand: eine feine Marke, keine zweite Fläche. */}
                   {previous != null && (
@@ -334,12 +297,6 @@ export function RadarProfile({
           </svg>
 
           <p className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1 px-4 text-[11px] text-ink-muted">
-            {disciplineLabel && (
-              <span>
-                <span aria-hidden className="mr-1 inline-block h-2 w-px align-middle bg-ink" />
-                {disciplineLabel}
-              </span>
-            )}
             {previousLabel && (
               <span>
                 <span
@@ -386,7 +343,7 @@ export function RadarProfile({
                     <td className="readout py-2 pr-3 text-right text-ink-secondary">
                       {axis.dimension == null || disciplineWeights[axis.dimension] == null
                         ? '—'
-                        : formatNumber(disciplineWeights[axis.dimension]! * 100, locale, 0)}
+                        : t('lever.requirementOf', { value: formatNumber(disciplineWeights[axis.dimension]!, locale, 1) })}
                     </td>
                   ) : null}
                   <td className="readout py-2 pr-3 text-right text-ink-secondary">
@@ -399,6 +356,12 @@ export function RadarProfile({
               ))}
             </tbody>
           </table>
+          {disciplineWeights && (
+            <p className="mt-2 text-[12px] leading-relaxed text-ink-muted" data-testid="radar-requirement-source">
+              {t('table.requirement')}
+              {disciplineLabel ? ` (${disciplineLabel})` : ''}: {t('lever.requirementSource')}
+            </p>
+          )}
         </div>
       )}
 

@@ -9,6 +9,11 @@ Stand: 23. Dezember 2026
 
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
+## Stand 23.12. — Bedienmängel der Abnahme (`cloud/b-bedienung`)
+
+- Behoben: PR-6, A13-2, A13-4, A14-1, A14-2, A14-3, A14-4, A14-12. Gezielte Prüffälle grün (nur Chromium); der volle Telefonlauf steht noch aus. Nicht abgenommen.
+- Wartet auf: Design (einmischen), Abnahme (prüfen).
+
 ## Stand 23.12. — Leistungsprofil ohne Fremdvergleich (`cloud/b-profil`)
 
 Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppenansicht ([Bestand, Entwurf, acht Fragen](design/PROFIL-BEZUGSGROESSEN.md)). Auf den vorläufigen Designstand zusammengeführt (zuletzt `00c6e863`). Nicht abgenommen.

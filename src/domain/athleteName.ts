@@ -23,8 +23,12 @@ export function teamRoster<T extends Pick<StoredAthlete, 'isSelf' | 'name' | 'ar
 
 type Named = Pick<StoredAthlete, 'id' | 'name' | 'profile'>
 
+/** Doppelte Leerzeichen und zerlegte Umlaute sehen gleich aus und gelten darum als derselbe Name. */
 const baseName = (a: Named) =>
-  a.name.trim() || [a.profile?.firstName, a.profile?.lastName].filter(Boolean).join(' ').trim()
+  (a.name.trim() || [a.profile?.firstName, a.profile?.lastName].filter(Boolean).join(' '))
+    .normalize('NFC')
+    .replace(/\s+/g, ' ')
+    .trim()
 
 const codeOf = (id: string, length: number) => id.replace(/[^a-z0-9]/gi, '').slice(-length).toUpperCase()
 

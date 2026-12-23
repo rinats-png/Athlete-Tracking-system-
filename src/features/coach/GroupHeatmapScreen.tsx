@@ -1,4 +1,7 @@
 import { PersonName } from './PersonName'
+import { useAthleteNames } from './useAthleteNames'
+import { RosterFilter } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -9,6 +12,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { teamRoster } from '@/domain/athleteName'
 import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
 import { GruppenBezug } from '@/features/profil/GruppenBezug'
@@ -34,6 +38,9 @@ export function GroupHeatmapScreen() {
   const { athletes, role } = useAppData()
   const groups = useMemo(() => groupHeatmap(athletes), [athletes])
   const measured = groups.reduce((n, g) => n + g.athletes.length, 0)
+  // Gefiltert werden nur die Zeilen: Muster und Fusszeile gelten weiter für die ganze Gruppe.
+  const filter = useRosterFilter(teamRoster(athletes), useAthleteNames())
+  const shown = new Set(filter.filtered.map((a) => a.id))
 
   return (
     <>
@@ -49,7 +56,10 @@ export function GroupHeatmapScreen() {
         <EmptyState title={t('coachDash.heatmap.title')} body={t('coachDash.heatmap.empty')} />
       ) : (
         <GruppenBezug athletes={athletes}>
-          {groups.map((group) => <GroupBlock key={group.disciplineId ?? 'general'} group={group} />)}
+          <RosterFilter filter={filter} className="mb-3" />
+          {groups
+            .filter((group) => !filter.active || group.athletes.some((a) => shown.has(a.id)))
+            .map((group) => <GroupBlock key={group.disciplineId ?? 'general'} group={group} shown={shown} />)}
         </GruppenBezug>
       )}
 
@@ -60,7 +70,7 @@ export function GroupHeatmapScreen() {
   )
 }
 
-function GroupBlock({ group }: { group: HeatmapGroup }) {
+function GroupBlock({ group, shown }: { group: HeatmapGroup; shown: Set<string> }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const discipline = group.disciplineId ? disciplineById(group.disciplineId) : null
@@ -117,7 +127,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
               </tr>
             </thead>
             <tbody>
-              {group.athletes.map((athlete) => (
+              {group.athletes.filter((a) => shown.has(a.id)).map((athlete) => (
                 <tr key={athlete.id} className="border-b border-line last:border-b-0">
                   <th scope="row" className="px-3 py-2 text-left font-normal">
                     <PersonName name={athlete.name || t('coach.unnamed')} />
