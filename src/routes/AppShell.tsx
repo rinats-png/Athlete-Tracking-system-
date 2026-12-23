@@ -1,4 +1,5 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { PaymentNotice } from '@/features/billing/PaymentNotice'
 import { useScreenKey } from '@/routes/useScreenKey'
 import { AppHeader } from '@/features/dashboard/AppHeader'
 import { BottomNav, dockItemsFor, dockKeyForPath, headerProfileFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
@@ -156,6 +157,7 @@ export function AppShell() {
         )}
         {foreign === 'store' ? <ForeignStoreNotice /> : <SyncAttentionNotice attention={syncAttention === 'otherAccount' ? null : syncAttention} />}
         {someoneGone && <GoneNotice />}
+        <PaymentNotice />
         <AdminBar />
         <AnalyticsConsentStrip />
         {autoSaved && (

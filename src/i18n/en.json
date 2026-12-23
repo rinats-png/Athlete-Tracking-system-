@@ -1547,6 +1547,9 @@
     }
   },
   "billing": {
+    "paymentFailed": "Your last payment failed. Please check your payment method.",
+    "paymentGraceUntil": "Your plan stays available until {{date}}.",
+    "paymentPaused": "The affected plan is paused until the payment succeeds. Your data stays.",
     "partOf": "Part of {{plan}}",
     "unlock": "Unlock",
     "allPlans": "All plans",

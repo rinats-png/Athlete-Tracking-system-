@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { accessFor, canUse, type Access } from '@/domain/entitlement'
 import type { PlanFeature } from '@/data/pricing'
-import { billingEnabled, readBillingState, refreshBillingState, type BillingState } from '@/lib/billing'
+import { billingEnabled, paymentGraceDays, readBillingState, refreshBillingState, type BillingState } from '@/lib/billing'
 import { applyPlanChange, fetchCoachStatus, readCoachStatus, type CoachStatus } from '@/lib/coachStatus'
 import { canMeasureAthlete, limitStatus, type LimitStatus } from '@/domain/upgrade'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -61,7 +61,7 @@ export function BillingProvider({ children }: { children: ReactNode }) {
   // Im Team kommt die Stufe vom Inhaber: die eigene Freischaltung gibt es nicht.
   const teamTier = isCoach && coach && !coach.isOwner ? coach.tier : null
   const access = useMemo(
-    () => accessFor(isCoach ? 'coach' : 'athlete', state.entitlements, state.coachGrant, new Date(), teamTier, state.checkedAt),
+    () => accessFor(isCoach ? 'coach' : 'athlete', state.entitlements, state.coachGrant, new Date(), teamTier, state.checkedAt, paymentGraceDays()),
     [isCoach, state, teamTier],
   )
 

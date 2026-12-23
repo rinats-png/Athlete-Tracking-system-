@@ -1547,6 +1547,9 @@
     }
   },
   "billing": {
+    "paymentFailed": "Din seneste betaling mislykkedes. Tjek din betalingsmetode.",
+    "paymentGraceUntil": "Dit abonnementsniveau bevares indtil {{date}}.",
+    "paymentPaused": "Niveauet er sat på pause, indtil betalingen lykkes. Dine data bevares.",
     "partOf": "Del af {{plan}}",
     "unlock": "Lås op",
     "allPlans": "Alle niveauer",
