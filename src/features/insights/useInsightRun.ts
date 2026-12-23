@@ -35,6 +35,7 @@ export function useInsightRun() {
           results: data.results,
           assessments: data.assessments,
           profile: { sex: data.profile.sex, birthDate: data.profile.birthDate },
+          ratingContext: ratingContextOf(data.profile),
           diary,
           activities,
           workouts,
@@ -46,7 +47,7 @@ export function useInsightRun() {
         },
         insightState,
       ),
-    [today, axes, data.results, data.assessments, data.profile.sex, data.profile.birthDate, diary, activities, workouts, decisions, observations, meals, nutrition, billing, insightState],
+    [today, axes, data.results, data.assessments, data.profile, diary, activities, workouts, decisions, observations, meals, nutrition, billing, insightState],
   )
 
   const act = useCallback(

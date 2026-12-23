@@ -888,6 +888,7 @@ test.describe('A10 Oberflächenbedingungen', () => {
     await page.getByTestId('player-rpe-7').click()
     await page.getByTestId('player-done').click()
     await expect(page).toHaveURL(/\/plan\/fertig/)
+    await expect(page.locator('main h1').first()).toBeVisible()
     await page.reload({ waitUntil: 'domcontentloaded' })
     const a = await athlete(page)
     expect(a.trainingBlocks[0].completions).toHaveLength(1)

@@ -169,7 +169,7 @@ test.describe('Befund: Rangfolge und Einstufung', () => {
       if (name === 'Intervalle') expect(i.hardAtOrAboveThreshold / i.hardSessions12w).toBeGreaterThanOrEqual(0.5)
       else expect(i.easyAboveZ3 / i.easyRuns12w.length).toBeGreaterThanOrEqual(0.5)
       expect(findFinding({ ...m, jump: null }).kind, name).toBe('overload')
-      expect(findFinding({ ...m, jump: { start: m.today, km: 80, pct: 100 } }).kind, name).toBe('overload')
+      expect(findFinding({ ...m, jump: { start: m.today, km: 80, pct: 100, weeks: 4 } }).kind, name).toBe('overload')
     }
   })
 

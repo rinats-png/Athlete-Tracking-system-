@@ -198,7 +198,6 @@
     "presentOf": "{{present}} af {{total}} deltager",
     "tooMany": "Højst {{max}} deltagere pr. testdag.",
     "title": "Testdag",
-    "plural": "Testdage",
     "intro": "Én session, flere atleter, flere stationer. Appen fordeler grupperne og siger, hvem der er hvor, hvornår.",
     "new": "Opret testdag",
     "none": "Ingen testdag er planlagt.",
@@ -529,7 +528,6 @@
     "sortedBy": "Den, der kræver opmærksomhed, kommer først.",
     "filterAttention": "Kun markerede",
     "noneFlagged": "Ingen er markeret lige nu.",
-    "name": "Navn",
     "lastAssessment": "Seneste testrunde",
     "attention": "Markering",
     "results_one": "{{count}} måling",
@@ -542,8 +540,6 @@
       "no_assessment": "Ingen måling endnu"
     },
     "method": "Tendensen er en flertalsafgørelse på tværs af de tests, hvor en overhovedet kan beregnes — bevidst ikke et gennemsnit af hældninger, fordi procent pr. 30 dage ikke meningsfuldt kan midles på tværs af forskellige tests. “Kræver opmærksomhed” er ikke en bedømmelse af personen, men en henvisning til en af de nævnte årsager. En test tæller kun, hvis ændringen er større end den egen målefejl.",
-    "emptyTitle": "Ingen atleter endnu",
-    "emptyBody": "Tryk på “Tilføj atlet” i trænerområdet. Et navn er nok.",
     "soloTitle": "Trænertilstand er slået fra",
     "soloBody": "Dette område viser flere trænede atleter side om side. I solotilstand ville det være en tabel med præcis én række — det siger oversigten bedre.",
     "switchMode": "Skift tilstand",
@@ -1758,6 +1754,7 @@
       "quality_flags_recent": "{{count}} af {{total}} målinger fra de sidste 60 dage har et forbehold.",
       "pr_beyond_noise": "Den nye personlige rekord ligger uden for din målespredning.",
       "pr_within_noise": "Den nye personlige rekord ligger stadig inden for din målespredning.",
+      "pr_noise_unknown": "Om den nye bedste præstation ligger uden for målevariationen, vides endnu ikke.",
       "two_declines_beyond_noise": "De to seneste målinger ligger længere under dit tidligere niveau, end din målespredning forklarer.",
       "week_above_own_level_atLeast": "Denne uge ligger mindst {{pct}} % over din sædvanlige uge.",
       "week_above_own_level": "Denne uge ligger {{pct}} % over din sædvanlige uge.",
@@ -2431,7 +2428,7 @@
     },
     "error": {
       "unreadable": "Videoen kunne ikke læses.",
-      "model": "Genkendelsen kunne ikke indlæses.",
+      "model": "Genkendelsen mislykkedes. Prøv igen.",
       "no_person": "Der blev ikke genkendt nogen person i videoen.",
       "too_few_frames": "For få billeder med en genkendt person.",
       "no_motion": "Ingen løbebevægelse genkendt.",
@@ -2737,7 +2734,7 @@
         "evidenced": "Understøttet af dine data",
         "hint": "Et fingerpeg, ingen diagnose"
       },
-      "findingNote": "Et fund beskriver det, der træder tydeligst frem i dine data. Det erstatter hverken træning eller lægelig rådgivning. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON melder først et spring i mængden fra 30 km om ugen og mere end 30 % stigning. Derunder er der ingen advarsel. Der skal også være to afsluttede uger med data; der sammenlignes med gennemsnittet af op til fire uger før.",
+      "findingNote": "Et fund beskriver det, der træder tydeligst frem i dine data. Det erstatter hverken træning eller lægelig rådgivning. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON melder først et spring i mængden fra 30 km om ugen og mere end 30 % stigning. Derunder er der ingen advarsel. Der skal også være to afsluttede uger med data. Der sammenlignes med gennemsnittet af de talte uger blandt de fire før (registrerede løb eller dokumenteret hvile); ugen lige før skal tælle.",
       "period": "Periode",
       "sourceNote": "Alle værdier beregnes ud fra dine importerede pas på denne enhed.",
       "form": {
@@ -2878,7 +2875,7 @@
       "volume_jump": {
         "lead": "Din volumen er",
         "accent": "sprunget",
-        "text": "Sidste uge lå {{pct}} procent over gennemsnittet før: {{km}} km. KYDON-regel, ikke videnskabeligt efterprøvet: Vær ekstra opmærksom på gener efter sådan et spring."
+        "text": "Sidste uge lå {{pct}} procent over gennemsnittet før: {{km}} km. Sammenligningsuger med registrerede løb eller dokumenteret hvile: {{weeks}}. KYDON-regel, ikke videnskabeligt efterprøvet: Vær ekstra opmærksom på gener efter sådan et spring."
       },
       "hard_too_hard": {
         "lead": "Hårde pas ligger",
@@ -2957,89 +2954,6 @@
       "no_time": "uden tidsstempler, varigheden kan ikke bestemmes",
       "out_of_range": "usandsynligt starttidspunkt (før 2000 eller i fremtiden)",
       "unsafe_xml": "indeholder erklæringer, der af sikkerhedshensyn ikke læses"
-    }
-  },
-  "coachToday": {
-    "eyebrow": "Holdoversigt",
-    "title": "I dag",
-    "week": "Uge {{from}} til {{to}}",
-    "status": {
-      "title": "Holdstatus",
-      "athletes_one": "{{count}} atlet",
-      "athletes_other": "{{count}} atleter",
-      "current": "Opdateret",
-      "review": "Bør gennemgås",
-      "overdue": "Overskredet",
-      "note": "De tre grupper beskriver kun dataene: hvornår der sidst blev målt, og om et forløb eller datagrundlaget bør gennemgås. De er ingen vurdering af en person."
-    },
-    "priority": {
-      "title": "Se først",
-      "flagged_one": "{{count}} markeret",
-      "flagged_other": "{{count}} markeret",
-      "all": "Alle atleter",
-      "none": "Ingen behøver en gennemgang af data i denne uge."
-    },
-    "reason": {
-      "declining": "Forløb falder over flere tests",
-      "overdue": "Måling overskredet",
-      "overdueDays": "Måling overskredet med {{days}} dage",
-      "thin_data": "Datagrundlaget er stadig tyndt",
-      "no_assessment": "Ingen måling endnu"
-    },
-    "matrix": {
-      "title": "Holdets varmekort",
-      "sub": "Percentil pr. akse, mørkere betyder højere",
-      "open": "Åbn varmekortet",
-      "noData": "ingen data"
-    },
-    "testDay": {
-      "title": "Næste testdag",
-      "body": "{{athletes}} atleter · {{stations}} stationer",
-      "open": "Åbn testdagen",
-      "none": "Ingen testdag planlagt."
-    },
-    "pattern": {
-      "title": "Mønster på holdet",
-      "body": "For {{open}} af {{covered}} atleter ligger «{{axis}}» under disciplinens krav. Det er en iagttagelse om gruppen, ikke en årsag.",
-      "none": "Intet mønster: ingen akse, hvor mindst 4 atleter og halvdelen af de vurderede ligger under kravet."
-    },
-    "actions": {
-      "title": "Hurtig adgang",
-      "testDay": "Planlæg testdag",
-      "review": "Gennemgå atleter",
-      "report": "Grupperapport"
-    },
-    "checkins": {
-      "title": "Check-ins denne uge",
-      "count": "{{done}} af {{total}} atleter",
-      "none": "Endnu ingen check-ins denne uge.",
-      "noneFlagged": "Ingen afviger fra sin egen baseline.",
-      "dev": {
-        "soreness": "Muskelømhed højere end de 28 dage før",
-        "stress": "Stress højere end de 28 dage før",
-        "energy": "Energi lavere end de 28 dage før"
-      },
-      "values": "Gns. {{recent}} i stedet for {{baseline}}",
-      "note": "Beskriver kun afvigelsen fra atletens egen baseline (seneste 3 dage mod de 28 før). Selvvurdering, ikke en måling, ingen årsag."
-    },
-    "copilot": {
-      "title": "Oversigt og udkast",
-      "sub": "KYDON skriver udkast, du sender dem selv.",
-      "status": "{{current}} opdateret, {{review}} at gennemgå, {{overdue}} forfaldne, af {{total}} atleter.",
-      "priority_one": "Se først på {{count}} atlet.",
-      "priority_other": "Se først på {{count}} atleter.",
-      "testDay": "Næste testdag: {{title}} den {{on}} med {{athletes}} atleter.",
-      "draftsTitle": "Beskedudkast",
-      "copy": "Kopier",
-      "copied": "Kopieret",
-      "none": "Ingen udkast nødvendige.",
-      "noName": "Atlet",
-      "draft": {
-        "overdue": "Hej {{name}}, din næste måling har været aktuel i {{days}} dage. Passer en tid i denne uge?",
-        "declining": "Hej {{name}}, jeg ser en faldende udvikling i dine seneste målinger. Lad os se på data sammen.",
-        "thin_data": "Hej {{name}}, for en pålidelig vurdering mangler der flere målinger. Skal vi planlægge en session?",
-        "no_assessment": "Hej {{name}}, der findes endnu ingen måling af dig. Hvornår passer en første session?"
-      }
     }
   },
   "more": {
@@ -3325,20 +3239,6 @@
       "sessions": "Sessioner: {{actual}} af {{target}} planlagte.",
       "load": "Belastning: {{actual}} AU mod et mål på {{target}} AU.",
       "note": "Målet sætter du selv. KYDON sammenligner kun og vurderer ikke."
-    }
-  },
-  "phrase": {
-    "button": "Formuler som tekst",
-    "note": "Formuleret af en sprogmodel. Alle tal stammer fra fakta og er kontrolleret.",
-    "usage": "{{used}} af {{limit}} kald denne måned.",
-    "reason": {
-      "disabled": "Omformulering er ikke slået til.",
-      "unavailable": "Det kræver en konto og forbindelse. Det faste svar bliver stående.",
-      "not_entitled": "Omformulering hører til Pro. Det faste svar bliver stående.",
-      "limit_reached": "De 30 omformuleringer denne måned er brugt. Det faste svar bliver stående.",
-      "rejected": "Teksten bestod ikke talkontrollen og vises ikke. Det faste svar bliver stående.",
-      "failed": "Det lykkedes ikke. Det faste svar bliver stående.",
-      "no_consent": "Uden dit samtykke sendes intet til sprogmodellen. Det faste svar bliver stående."
     }
   },
   "weeklyReport": {
@@ -4653,31 +4553,6 @@
     "restDefault": "Pause: standard",
     "restN": "{{s}} s pause",
     "pair": "Skift med øvelsen før"
-  },
-  "aiConsent": {
-    "title": "Samtykke: lad en sprogmodel formulere tekster",
-    "point": {
-      "what": "Hvad der sendes: kun fakta fra dette svar – faste nøgleord og tal, fx „ændring +3,2 %, tærskel 2,8 %“. Sprogmodellen formulerer en tekst ud fra dem. KYDON kontrollerer hvert tal og viser ellers det faste svar.",
-      "notSent": "Hvad der ikke sendes: dit navn, din e-mailadresse, noter, dagbog og anden fritekst, data fra sundhedslaget og id’er for din konto.",
-      "who": "Modtager: Anthropic (sprogmodellen Claude) som databehandler. Behandlingen kan finde sted i USA; overførslen bygger på standardkontraktbestemmelser. Udbyderen bruger ikke dataene til at træne sine modeller. KYDON gemmer hverken fakta eller tekst – kun hvor ofte du har brugt funktionen i måneden, og dette samtykke.",
-      "label": "Tekster fra sprogmodellen er markeret som sådan. Modellen omformulerer kun: den vurderer intet, stiller ingen diagnose og træffer ingen træningsbeslutning.",
-      "voluntary": "Frivilligt: uden samtykke fungerer KYDON fuldt ud – svarene vises da som faste tekster. Retsgrundlaget er dit samtykke (art. 6, stk. 1, litra a, GDPR)."
-    },
-    "withdraw": "Du kan til enhver tid trække dit samtykke tilbage i din profil under „Data“ med virkning for fremtiden.",
-    "more": "Mere i privatlivspolitikken",
-    "age": "Jeg er mindst 16 år.",
-    "accept": "Giv samtykke og formulér",
-    "decline": "Ikke nu",
-    "failed": "Samtykket kunne ikke gemmes. Det kræver forbindelse og en konto. Intet blev sendt.",
-    "settingTitle": "Tekster fra sprogmodellen",
-    "state": {
-      "granted": "Samtykke givet. Ved tryk sendes fakta til Anthropic for at blive formuleret.",
-      "withdrawn": "Trukket tilbage. Der sendes intet længere.",
-      "unset": "Intet samtykke. Der sendes intet."
-    },
-    "withdrawButton": "Træk samtykke tilbage",
-    "grantButton": "Giv samtykke …",
-    "withdrawnLocal": "På denne enhed gælder tilbagetrækningen straks. Serveren modtager den, så snart der er forbindelse."
   },
   "storage": {
     "newerTitle": "Nyere KYDON-version fundet",
@@ -6228,7 +6103,7 @@
       "model": "Indlæser posemodel …",
       "reading": "Billede for billede: {{percent}} %"
     },
-    "modelError": "Posemodellen kunne ikke indlæses. Du kan sætte afsæt og landing manuelt nedenfor.",
+    "modelError": "Den automatiske genkendelse mislykkedes. Du kan sætte afsæt og landing manuelt nedenfor.",
     "settingsTitle": "Test og slowmotion-faktor",
     "settingsNote": "En ændring regner igen ud fra de samme billeder; dine rettelser starter så forfra.",
     "calib": {
@@ -6748,7 +6623,6 @@
     "literature": {
       "burpee_tai_2022": "Værdi fra litteraturen: 20 kvinder og mænd på nationalt niveau, i gennemsnit 23 år, efter tilvænning.",
       "ift_cheng_2025": "Værdi fra litteraturen: 20 mandlige universitetsfodboldspillere, i gennemsnit 19,5 år (pilotstudie).",
-      "reach_chiwaridzo_2021": "Værdi fra litteraturen: 41 mandlige skolerugbyspillere (U19), i gennemsnit 17,5 år, efter tilvænning. Ikke gennemgået af en fagperson.",
       "caution": "En lille gruppe: hos dig kan grænsen være en anden."
     },
     "noCause": "Målingen siger ikke, hvorfor værdien har ændret sig.",
@@ -7389,7 +7263,7 @@
       "remaining": "{{amount}} tilbage",
       "one": "Din udgangsværdi. Fremskridt mod målet ses ved næste måling.",
       "close": "Afstanden til målet er mindre end din variation: en gentagelse kan falde anderledes ud.",
-      "variant": "Du har målt denne test på forskellige måder. Dit mål gælder pr. test, ikke pr. måde, så KYDON melder det ikke som nået her.",
+      "variant": "Du har udført denne test på forskellige måder, for eksempel med anden belastning, distance eller målemetode. Målet gælder testen som helhed, så KYDON markerer det ikke som nået.",
       "almost": "lige netop ikke nået",
       "other_one": "{{count}} måling af denne test, der er registreret anderledes, tæller ikke her.",
       "other_other": "{{count}} målinger af denne test, der er registreret anderledes, tæller ikke her.",

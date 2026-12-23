@@ -1,4 +1,6 @@
-import { comparableResults, judgeAgainst, type ChangeJudgement } from '@/domain/change'
+import type { RatingContext } from '@/domain/referenceSelection'
+import { judgedBetween } from '@/domain/performanceAssessment'
+import { comparableResults, type ChangeJudgement } from '@/domain/change'
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { comparableByProtocol } from '@/domain/protocolRevision'
@@ -74,6 +76,7 @@ export function goalProgress(
   results: StoredResult[],
   testSlug: string,
   goal: Goal | undefined,
+  context?: RatingContext,
 ): GoalProgress | null {
   const test = getTest(testSlug)
   if (!test || !validGoal(goal)) return null
@@ -108,7 +111,7 @@ export function goalProgress(
     metAtStart,
     remaining: round2(now),
     side: !range || reached ? null : current < range.min ? 'below' : 'above',
-    sinceStart: series.length < 2 ? null : judgeAgainst(results, latest, [first]).verdict,
+    sinceStart: series.length < 2 ? null : judgedBetween(results, latest, [first], context).verdict,
   }
 }
 

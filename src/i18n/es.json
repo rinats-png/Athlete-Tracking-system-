@@ -2045,7 +2045,10 @@
     "unnamed": "Sin nombre"
   },
   "coachDash": {
-    "title": "Área de entrenador"
+    "title": "Área de entrenador",
+    "emptyBody": "Toca «Añadir atleta» en el área de entrenador. Basta con un nombre.",
+    "emptyTitle": "Aún sin atletas",
+    "name": "Nombre"
   },
   "lib": {
     "minutes": "{{n}} min",
@@ -2203,5 +2206,130 @@
       "tournament": "Planificador de jornada de torneo para deportes de combate: comida y líquido entre combates."
     },
     "title": "Novedades en KYDON:"
+  },
+  "aiConsent": {
+    "accept": "Consentir y redactar",
+    "age": "Tengo al menos 16 años.",
+    "decline": "Ahora no",
+    "failed": "No se pudo guardar el consentimiento. Hace falta conexión y una cuenta. No se envió nada.",
+    "grantButton": "Dar consentimiento …",
+    "more": "Más en la política de privacidad",
+    "point": {
+      "label": "Los textos del modelo de lenguaje se marcan como tales. El modelo solo reformula: no evalúa nada, no hace diagnósticos ni toma decisiones de entrenamiento.",
+      "notSent": "Qué no se envía: tu nombre, tu correo electrónico, notas, diario y otros textos libres, datos de la capa de salud e identificadores de tu cuenta.",
+      "voluntary": "Voluntario: sin consentimiento, KYDON funciona por completo – las respuestas aparecen entonces como textos fijos. La base jurídica es tu consentimiento (art. 6.1.a RGPD).",
+      "what": "Qué se envía: solo los hechos de esta respuesta – palabras clave fijas y cifras, por ejemplo «cambio +3,2 %, umbral 2,8 %». El modelo de lenguaje redacta un texto a partir de ellos. KYDON comprueba cada cifra y, si no coincide, muestra la respuesta fija.",
+      "who": "Destinatario: Anthropic (modelo de lenguaje Claude) como encargado del tratamiento. El tratamiento puede realizarse en Estados Unidos; la transferencia se basa en cláusulas contractuales tipo. El proveedor no usa los datos para entrenar sus modelos. KYDON no guarda ni hechos ni texto – solo cuántas veces usaste la función este mes y este consentimiento."
+    },
+    "settingTitle": "Textos del modelo de lenguaje",
+    "state": {
+      "granted": "Consentimiento dado. Al pulsar, se envían hechos a Anthropic para redactarlos.",
+      "unset": "Sin consentimiento. No se envía nada.",
+      "withdrawn": "Retirado. Ya no se envía nada."
+    },
+    "title": "Consentimiento: que un modelo de lenguaje redacte textos",
+    "withdraw": "Puedes retirar tu consentimiento en cualquier momento en tu perfil, en «Datos», con efecto para el futuro.",
+    "withdrawButton": "Retirar consentimiento",
+    "withdrawnLocal": "En este dispositivo, la retirada se aplica al instante. El servidor la recibirá en cuanto haya conexión."
+  },
+  "coachToday": {
+    "actions": {
+      "report": "Informe de grupo",
+      "review": "Revisar atletas",
+      "testDay": "Planificar jornada de tests",
+      "title": "Acceso rápido"
+    },
+    "checkins": {
+      "count": "{{done}} de {{total}} atletas",
+      "dev": {
+        "energy": "Energía más baja que en los 28 días anteriores",
+        "soreness": "Agujetas más altas que en los 28 días anteriores",
+        "stress": "Estrés más alto que en los 28 días anteriores"
+      },
+      "none": "Aún no hay check-ins esta semana.",
+      "noneFlagged": "Nadie se desvía de su propia base.",
+      "note": "Describe solo la desviación de la propia base del atleta (últimos 3 días frente a los 28 anteriores). Autoevaluación, no una medición, sin causa.",
+      "title": "Check-ins esta semana",
+      "values": "Media {{recent}} en lugar de {{baseline}}"
+    },
+    "copilot": {
+      "copied": "Copiado",
+      "copy": "Copiar",
+      "draft": {
+        "declining": "Hola {{name}}, veo una evolución a la baja en tus últimas mediciones. Miremos los datos juntos.",
+        "no_assessment": "Hola {{name}}, todavía no hay ninguna medición tuya. ¿Cuándo te vendría bien una primera sesión?",
+        "overdue": "Hola {{name}}, tu próxima medición está atrasada {{days}} días. ¿Te viene bien una cita esta semana?",
+        "thin_data": "Hola {{name}}, para una valoración fiable aún faltan mediciones. ¿Planificamos una sesión?"
+      },
+      "draftsTitle": "Borradores de mensajes",
+      "noName": "Atleta",
+      "none": "No hacen falta borradores.",
+      "priority_one": "Mirar primero {{count}} atleta.",
+      "priority_other": "Mirar primero {{count}} atletas.",
+      "status": "{{current}} al día, {{review}} por revisar, {{overdue}} atrasados, de {{total}} atletas.",
+      "sub": "KYDON escribe borradores, tú los envías.",
+      "testDay": "Próxima jornada de pruebas: {{title}} el {{on}} con {{athletes}} atletas.",
+      "title": "Resumen y borradores"
+    },
+    "eyebrow": "Resumen del equipo",
+    "matrix": {
+      "noData": "sin datos",
+      "open": "Abrir mapa de calor",
+      "sub": "Percentil por eje, más oscuro significa más alto",
+      "title": "Mapa de calor del equipo"
+    },
+    "pattern": {
+      "body": "En {{open}} de {{covered}} atletas, «{{axis}}» está por debajo del requisito de la disciplina. Es una observación sobre el grupo, no una causa.",
+      "none": "Sin patrón: ningún eje en el que al menos 4 atletas y la mitad de los clasificados estén por debajo del requisito.",
+      "title": "Patrón en el equipo"
+    },
+    "priority": {
+      "all": "Todos los atletas",
+      "flagged_one": "{{count}} marcado",
+      "flagged_other": "{{count}} marcados",
+      "none": "Esta semana nadie necesita una revisión de datos.",
+      "title": "Mirar primero"
+    },
+    "reason": {
+      "declining": "Evolución a la baja en varios tests",
+      "no_assessment": "Aún sin medición",
+      "overdue": "Medición atrasada",
+      "overdueDays": "Medición atrasada {{days}} días",
+      "thin_data": "Datos aún escasos"
+    },
+    "status": {
+      "athletes_one": "{{count}} atleta",
+      "athletes_other": "{{count}} atletas",
+      "current": "Al día",
+      "note": "Los tres grupos solo describen los datos: cuándo fue la última medición y si hay que revisar una evolución o la base de datos. No son un juicio sobre una persona.",
+      "overdue": "Atrasado",
+      "review": "A revisar",
+      "title": "Estado del equipo"
+    },
+    "testDay": {
+      "body": "{{athletes}} atletas · {{stations}} estaciones",
+      "none": "No hay jornada de tests planificada.",
+      "open": "Abrir jornada de tests",
+      "title": "Próxima jornada de tests"
+    },
+    "title": "Hoy",
+    "week": "Semana del {{from}} al {{to}}"
+  },
+  "phrase": {
+    "button": "Formular como texto",
+    "note": "Formulado por un modelo de lenguaje. Todas las cifras proceden de los hechos y se han comprobado.",
+    "reason": {
+      "disabled": "La reformulación no está activada.",
+      "failed": "No ha funcionado. La respuesta fija se mantiene.",
+      "limit_reached": "Se han agotado las 30 reformulaciones de este mes. La respuesta fija se mantiene.",
+      "no_consent": "Sin tu consentimiento no se envía nada al modelo de lenguaje. Se mantiene la respuesta fija.",
+      "not_entitled": "La reformulación forma parte de Pro. La respuesta fija se mantiene.",
+      "rejected": "El texto no superó la comprobación de cifras y no se muestra. La respuesta fija se mantiene.",
+      "unavailable": "Hace falta una cuenta y conexión. La respuesta fija se mantiene."
+    },
+    "usage": "{{used}} de {{limit}} usos este mes."
+  },
+  "testDay": {
+    "plural": "Jornadas de test"
   }
 }
