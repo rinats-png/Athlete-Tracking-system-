@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
-import { entpackt, sicherGleich, verpackt } from '../scripts/referenzpaket'
+import { sicherGleich, verpackt } from '../scripts/referenzpaket'
 import { REFERENZBASIS } from '../src/data/referenceBase/index'
+import { entpackt } from '../src/data/referenceBase/paket'
 import { BASIS_REFERENCES, BASIS_WITHHELD, referencesFromBase, withheldFromBase } from '../src/data/referencesBase'
 
 /** Das ausgelieferte Paket trägt die Referenzbasis ohne Prüfangaben; vergleichen muss es genau wie der volle Bestand. */
@@ -12,7 +13,7 @@ test('gekürzter Bestand: dieselben Vergleiche, Sperren und Quellenangaben, deut
   expect(referencesFromBase(kurz)).toEqual(BASIS_REFERENCES)
   expect(withheldFromBase(kurz)).toEqual(BASIS_WITHHELD)
   expect(kurz.map((e) => e.pruefung.leser)).toEqual(voll.map((e) => e.pruefung.leser))
-  expect(JSON.stringify(paket).length).toBeLessThan(JSON.stringify(voll).length / 4)
+  expect(JSON.stringify(paket).length).toBeLessThan(JSON.stringify(voll).length / 8)
   expect(JSON.stringify(paket)).not.toContain('messverfahren')
 })
 
