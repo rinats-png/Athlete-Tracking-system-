@@ -3861,7 +3861,7 @@
       },
       "ANALYZE": {
         "name": "Analysere",
-        "body": "Styrker, solide områder og udviklingspotentiale. Ved god datapålidelighed og halvdelen af de obligatoriske områder."
+        "body": "Styrker, solide områder og udviklingspotentiale. Fra halvdelen af de påkrævede områder."
       },
       "PRESCRIBE": {
         "name": "Ordinere",
@@ -3872,20 +3872,18 @@
     "locked": "stadig låst",
     "profile": "Præstationsprofil",
     "coverage": "{{ok}} af {{total}} obligatoriske områder målt tilstrækkeligt",
-    "reliability": "Samlet datapålidelighed: {{level}}",
     "required": "Obligatorisk",
     "recommended": "Anbefalet",
     "status": {
-      "ok": "{{n}} målinger, aktuelle",
-      "thin": "{{n}} måling, mindst to kræves",
-      "stale": "{{n}} målinger, seneste for {{days}} dage siden (grænse {{max}})",
+      "ok": "målt tilstrækkeligt",
+      "thin": "endnu ikke tilstrækkeligt",
+      "stale": "for gammel",
       "missing": "ikke målt"
     },
-    "note": "Tilstrækkeligt betyder: mindst to målinger, den seneste ikke ældre end {{max}} dage. Obligatorisk er det, din sport kræver stærkt. Det er appens valg, ikke litteraturværdier.",
+    "note": "Tilstrækkeligt betyder: en test i området er målt brugbart på to forskellige dage med samme fremgangsmåde, og den nyeste måling er højst {{max}} dage gammel. Påkrævet er det, din sportsgren stiller store krav til. Det er KYDON-regler uden videnskabelig kilde.",
     "open": "Alle obligatoriske områder er målt tilstrækkeligt. Planen kan beregnes.",
     "compute": "Beregn plan",
     "closed": "For en beregnet plan mangler stadig:",
-    "reliabilityMissing": "Den samlede datapålidelighed er stadig for lav.",
     "planTests": "Planlæg tests",
     "preview": "Udviklerforhåndsvisning: beregn alligevel",
     "alt": {
@@ -7753,5 +7751,19 @@
   },
   "metrics": {
     "peakForceWeakerN": "Kraft på den svageste side"
+  },
+  "gaps": {
+    "unmeasured": "{{test}}: ikke målt endnu.",
+    "unusable": "{{test}}: målt, men kan ikke bruges. {{reason}}",
+    "otherProcedure": "{{test}}: tidligere målinger fulgte en anden fremgangsmåde. Gentag testen på samme måde.",
+    "noRepeat": "{{test}}: målt på én dag. Der mangler en måling på en anden dag.",
+    "stale": "{{test}}: seneste måling for {{days}} dage siden, grænse {{max}} dage.",
+    "noScatter": "{{test}}: hvor meget værdien svinger fra dag til dag, er endnu ukendt.",
+    "noGroup": "{{test}}: ingen passende sammenligningsgruppe.",
+    "repeat": "Gentagelse fra {{date}}, {{age}}.",
+    "ageDays_one": "{{count}} dag gammel",
+    "ageDays_other": "{{count}} dage gammel",
+    "ageMonths_one": "{{count}} måned gammel",
+    "ageMonths_other": "{{count}} måneder gammel"
   }
 }

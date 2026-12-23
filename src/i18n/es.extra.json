@@ -3861,7 +3861,7 @@
       },
       "ANALYZE": {
         "name": "Analizar",
-        "body": "Fortalezas, áreas sólidas y margen de mejora. Con buena fiabilidad de datos y la mitad de las áreas obligatorias."
+        "body": "Puntos fuertes, áreas sólidas y potencial de mejora. A partir de la mitad de las áreas obligatorias."
       },
       "PRESCRIBE": {
         "name": "Prescribir",
@@ -3872,20 +3872,18 @@
     "locked": "aún bloqueado",
     "profile": "Perfil de rendimiento",
     "coverage": "{{ok}} de {{total}} áreas obligatorias medidas lo suficiente",
-    "reliability": "Fiabilidad global de los datos: {{level}}",
     "required": "Obligatorio",
     "recommended": "Recomendado",
     "status": {
-      "ok": "{{n}} mediciones, actuales",
-      "thin": "{{n}} medición, hacen falta al menos dos",
-      "stale": "{{n}} mediciones, la última hace {{days}} días (límite {{max}})",
+      "ok": "medido lo suficiente",
+      "thin": "aún no es suficiente",
+      "stale": "demasiado antiguo",
       "missing": "sin medir"
     },
-    "note": "Suficiente significa: al menos dos mediciones, la última no más antigua que {{max}} días. Obligatorio es lo que tu deporte exige con fuerza. Son decisiones de la app, no valores de la literatura.",
+    "note": "Suficiente significa: una prueba del área se ha medido de forma utilizable en dos días distintos con el mismo procedimiento, y la medición más reciente tiene como máximo {{max}} días. Es obligatorio lo que tu deporte exige mucho. Son reglas de KYDON sin fuente científica.",
     "open": "Todas las áreas obligatorias están medidas lo suficiente. Se puede calcular el plan.",
     "compute": "Calcular plan",
     "closed": "Para un plan calculado aún falta:",
-    "reliabilityMissing": "La fiabilidad global de los datos sigue siendo baja.",
     "planTests": "Planificar tests",
     "preview": "Vista previa de desarrollo: calcular igualmente",
     "alt": {
@@ -7753,5 +7751,19 @@
   },
   "metrics": {
     "peakForceWeakerN": "Fuerza del lado más débil"
+  },
+  "gaps": {
+    "unmeasured": "{{test}}: aún sin medir.",
+    "unusable": "{{test}}: medido, pero no utilizable. {{reason}}",
+    "otherProcedure": "{{test}}: las mediciones anteriores siguieron otro procedimiento. Repite la prueba con el mismo procedimiento.",
+    "noRepeat": "{{test}}: medido un solo día. Falta una segunda medición otro día.",
+    "stale": "{{test}}: última medición hace {{days}} días, límite {{max}} días.",
+    "noScatter": "{{test}}: aún no se sabe cuánto varía el valor de un día a otro.",
+    "noGroup": "{{test}}: no hay un grupo de comparación adecuado.",
+    "repeat": "Repetición del {{date}}, {{age}}.",
+    "ageDays_one": "de hace {{count}} día",
+    "ageDays_other": "de hace {{count}} días",
+    "ageMonths_one": "de hace {{count}} mes",
+    "ageMonths_other": "de hace {{count}} meses"
   }
 }

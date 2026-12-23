@@ -154,6 +154,45 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
   })
 })
 
+/** Je Test nur die jüngste Messung, dazu eine zweite eine Stunde davor: zwei Messungen, kein zweiter Tag. */
+const nurEinTag = (page: Page) =>
+  page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+    const a = data.athletes[0]
+    const latest = new Map<string, { id: string; testSlug: string; performedAt: string }>()
+    for (const r of [...a.results].sort((x: { performedAt: string }, y: { performedAt: string }) => x.performedAt.localeCompare(y.performedAt))) latest.set(r.testSlug, r)
+    a.results = [...latest.values()].flatMap((r) => [r, { ...r, id: `${r.id}-b`, performedAt: new Date(Date.parse(r.performedAt) - 3_600_000).toISOString() }])
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+
+test.describe('Gesperrtes Tor: nur neue Berechnungen', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
+  test('/plan/neu zählt wie das Tor: zwei Messungen am selben Tag ergeben keine Einheit', async ({ page }) => {
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
+    test.skip(PLAN_LIVE, 'ohne geprüfte Regel entsteht ohnehin keine Einheit')
+    await ringerMitLuecke(page, { aktuell: true })
+    await nurEinTag(page)
+    await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('plan-skipped')).toContainText('Maxkraft: zu wenige Messungen')
+    await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
+    await expect(page.getByTestId('plan-adopt-button')).toBeDisabled()
+  })
+
+  test('ein laufender Block bleibt stehen, auch wenn das Tor inzwischen zu ist', async ({ page }) => {
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
+    test.skip(PLAN_LIVE, 'ohne geprüfte Regel lässt sich kein berechneter Block übernehmen')
+    await ringerMitLuecke(page, { aktuell: true })
+    await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('plan-adopt-button').click()
+    await expect(page).toHaveURL(/\/plan\/block$/)
+    await nurEinTag(page)
+    await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('gate-closed')).toBeVisible()
+    await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('[data-testid^="block-session-max_strength_80-d"]')).toHaveCount(2)
+  })
+})
+
 test.describe('Langzeitentwicklung mit Block (T15)', () => {
   test.skip(!PLAN_ON, PLAN_OFF_REASON)
   test('der übernommene Block erscheint als laufend mit offener Messung; zwölf Wochen ohne Prognose', async ({ page }) => {

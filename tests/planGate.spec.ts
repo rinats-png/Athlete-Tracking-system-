@@ -2,44 +2,110 @@ import { expect, test } from '@playwright/test'
 import { openDemo, PLAN_ON, PLAN_OFF_REASON, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
 import { assessmentGate, GATE_MAX_AGE_DAYS } from '../src/domain/planGate'
 import type { RequirementGap, RequirementRow } from '../src/domain/requirementGap'
-import type { RadarAxis } from '../src/types/domain'
+import { requirementGap } from '../src/domain/requirementGap'
+import { radarProfile } from '../src/lib/scoring'
+import { TEST_CATALOG, getTest } from '../src/data/testCatalog'
+import { DISCIPLINES } from '../src/data/sportProfiles'
+import { isMaximalTest } from '../src/domain/dataQuality'
+import type { RatingContext } from '../src/domain/referenceSelection'
+import type { StoredResult } from '../src/lib/store/localStore'
 
 /** Trainingsbereich Etappe 6: Bewertungstor und Leistungsprofil. */
 
-const ASOF = new Date('2026-10-05T00:00:00Z')
-const row = (axisId: string, dimension: RequirementRow['dimension'], requirement: number, measurements: number): RequirementRow => ({ axisId, dimension, requirement, score: measurements ? 40 : null, leverage: measurements ? 30 : null, open: false, measurements, measured: true, evidence: 'weak' })
-const axis = (axisId: string, count: number, daysAgo: number | null): RadarAxis => ({ axisId, dimension: null, score: 40, testCount: count, hasData: count > 0, latestPerformedAt: daysAgo == null ? null : new Date(ASOF.getTime() - daysAgo * 86_400_000).toISOString() })
-const gapOf = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'judo', ranked: rows.filter((r) => r.leverage != null), unmeasured: rows.filter((r) => r.score == null), unweighted: [], openCount: 0 })
+const ASOF = new Date('2026-10-05T12:00:00Z')
+const DAY = 86_400_000
+const person: RatingContext = { sex: 'male', birthDate: '1995-03-01', disciplineIds: [] }
+let n = 0
+/** Ein Ergebnis mit Werten für alle Bereiche, die der Test speist. */
+function result(slug: string, daysAgo: number, over: Record<string, unknown> = {}): StoredResult {
+  const test = getTest(slug)!
+  const metrics = Object.fromEntries(Object.values(test.dimensionMetrics).map((key) => [key as string, 50]))
+  return { id: `r${++n}`, testSlug: slug, performedAt: new Date(ASOF.getTime() - daysAgo * DAY).toISOString(), score: 50, values: {}, metrics, bodyWeightKg: 80, ageYears: 31, sex: 'male', ...over } as unknown as StoredResult
+}
+const contested = (slug: string, daysAgo: number) => result(slug, daysAgo, { values: { rpe: 1 } })
+const row = (axisId: string, requirement: number): RequirementRow => ({ axisId, dimension: axisId as RequirementRow['dimension'], requirement, score: 40, leverage: 30, open: false, measurements: 2, measured: true, evidence: 'weak' })
+const gapOf = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'judo', ranked: rows, unmeasured: [], unweighted: [], openCount: 0 })
+const oneTestPer = (dimension: string, without: string) => TEST_CATALOG.find((t) => dimension in t.dimensionMetrics && !(without in t.dimensionMetrics) && isMaximalTest(t.slug))!.slug
+const A = oneTestPer('max_strength', 'power')
+const B = oneTestPer('power', 'max_strength')
+const gate = (rows: RequirementRow[], results: StoredResult[], context = person) => assessmentGate(gapOf(rows), results, context, ASOF)
+const twice = (slug: string, latest = 10, earlier = 40) => [result(slug, latest), result(slug, earlier)]
 
 test.describe('Bewertungstor: Fachlogik', () => {
-  const rows = [row('a', 'endurance', 0.9, 3), row('b', 'max_strength', 0.8, 2), row('c', 'power', 0.5, 0)]
+  const rows = [row('max_strength', 0.9), row('power', 0.8), row('endurance', 0.5)]
 
-  test('alle Pflichtbereiche ausreichend und Zuverlässigkeit MODERATE: Verordnen offen; Empfohlenes darf fehlen', () => {
-    const g = assessmentGate(gapOf(rows), [axis('a', 3, 10), axis('b', 2, 30)], 'MODERATE', ASOF)
+  test('alle Pflichtbereiche an zwei Tagen gemessen: Verordnen offen; Empfohlenes darf fehlen', () => {
+    const g = gate(rows, [...twice(A), ...twice(B)])
     expect(g).toMatchObject({ open: true, level: 'PRESCRIBE', requiredTotal: 2, requiredOk: 2, missing: [] })
-    expect(g.rows.find((r) => r.axisId === 'a')).toMatchObject({ status: 'ok', confidence: 'HIGH', required: true })
-    expect(g.rows.find((r) => r.axisId === 'b')?.confidence).toBe('MODERATE')
-    expect(g.rows.find((r) => r.axisId === 'c')).toMatchObject({ status: 'missing', confidence: 'INSUFFICIENT', required: false })
+    expect(g.rows.find((r) => r.axisId === 'endurance')).toMatchObject({ status: 'missing', required: false, test: null })
+    expect(g).not.toHaveProperty('overall')
   })
 
-  test('zu alt, zu wenig oder ungemessen sperrt, und die fehlenden Pflichtbereiche stehen in der Liste', () => {
-    const stale = assessmentGate(gapOf(rows), [axis('a', 3, GATE_MAX_AGE_DAYS + 1), axis('b', 2, 30)], 'HIGH', ASOF)
-    expect(stale.open).toBe(false)
-    expect(stale.missing.map((m) => [m.axisId, m.status])).toEqual([['a', 'stale']])
-    const thin = assessmentGate(gapOf([row('a', 'endurance', 0.9, 1), row('b', 'max_strength', 0.8, 0)]), [axis('a', 1, 5)], 'HIGH', ASOF)
-    expect(thin.missing.map((m) => m.status).sort()).toEqual(['missing', 'thin'])
+  test('zu alt, einmal oder ungemessen sperrt; die Hälfte ergibt Analysieren', () => {
+    const stale = gate(rows, [...twice(A, GATE_MAX_AGE_DAYS + 1, 200), ...twice(B)])
+    expect(stale.missing.map((m) => [m.axisId, m.status, m.test?.gaps.filter((k) => k === 'stale')])).toEqual([['max_strength', 'stale', ['stale']]])
+    expect(stale.level).toBe('ANALYZE')
+    const thin = gate(rows, [result(A, 5)])
+    expect(thin.missing.map((m) => m.status)).toEqual(['thin', 'missing'])
     expect(thin.level).toBe('EXPLAIN')
   })
 
-  test('niedrige Gesamtzuverlässigkeit sperrt trotz voller Abdeckung; die Hälfte ergibt Analysieren', () => {
-    const all = [axis('a', 3, 10), axis('b', 2, 30)]
-    expect(assessmentGate(gapOf(rows), all, 'LOW', ASOF)).toMatchObject({ open: false, level: 'EXPLAIN' })
-    const half = assessmentGate(gapOf([row('a', 'endurance', 0.9, 3), row('b', 'max_strength', 0.8, 0)]), [axis('a', 3, 10)], 'MODERATE', ASOF)
-    expect(half).toMatchObject({ open: false, level: 'ANALYZE', requiredOk: 1, requiredTotal: 2 })
+  test('ohne Pflichtbereich öffnet nichts', () => {
+    expect(gate([row('power', 0.5)], twice(B)).open).toBe(false)
   })
 
-  test('ohne Pflichtbereich öffnet nichts', () => {
-    expect(assessmentGate(gapOf([row('c', 'power', 0.5, 5)]), [axis('c', 5, 1)], 'HIGH', ASOF).open).toBe(false)
+  test('die jüngere Messung zählt genau bis 120 Tage, die Wiederholung darf älter sein und wird genannt', () => {
+    const one = [row('max_strength', 0.9)]
+    expect(gate(one, twice(A, 120, 500)).open).toBe(true)
+    expect(gate(one, twice(A, 121, 500)).open).toBe(false)
+    const g = gate(one, twice(A, 1, 487))
+    expect(g.open).toBe(true)
+    expect(g.rows[0]!.test?.repeat?.ageDays).toBe(487)
+  })
+
+  test('verschiedene Tests, derselbe Tag, anderes Verfahren oder Gerät ergeben keine Wiederholung', () => {
+    const one = [row('max_strength', 0.9)]
+    const other = TEST_CATALOG.find((t) => 'max_strength' in t.dimensionMetrics && !('power' in t.dimensionMetrics) && t.slug !== A)!.slug
+    expect(gate(one, [result(A, 10), result(other, 40)]).open).toBe(false)
+    const hour = [result(A, 10), result(A, 10, { performedAt: new Date(ASOF.getTime() - 10 * DAY + 3_600_000).toISOString() })]
+    expect(gate(one, hour).open).toBe(false)
+    const changed = gate(one, [result(A, 10, { protocol: { version: '2' } }), result(A, 40, { protocol: { version: '1' } })])
+    expect(changed.rows[0]!.test?.gaps).toContain('otherProcedure')
+    expect(changed.open).toBe(false)
+  })
+
+  test('beanstandete Messungen zählen nicht; eine frische Messung an einem anderen Test heilt nichts', () => {
+    const bad = gate(rows, [contested(A, 10), contested(A, 40), ...twice(B)])
+    expect(bad.open).toBe(false)
+    expect(bad.missing[0]!.test).toMatchObject({ gaps: ['unusable'], reason: 'quality.submaximal' })
+    expect(gate(rows, [result(A, 200), result(A, 300), ...twice(B)]).open).toBe(false)
+  })
+
+  test('fehlendes Geburtsdatum sperrt nicht', () => {
+    const results = [...twice(A), ...twice(B)].map((r) => ({ ...r, sex: undefined, ageYears: undefined }) as unknown as StoredResult)
+    expect(gate(rows, results, { sex: null, birthDate: null, disciplineIds: [] }).open).toBe(true)
+  })
+
+  test('in allen Sportarten: nur beanstandete, einmalige oder stundengleiche Messungen geben nie den Plan frei', () => {
+    expect(DISCIPLINES.length).toBe(53)
+    const maximal = TEST_CATALOG.filter((t) => isMaximalTest(t.slug))
+    const sets: Record<string, StoredResult[]> = {
+      beanstandet: maximal.flatMap((t) => [contested(t.slug, 10), contested(t.slug, 40)]),
+      einmal: TEST_CATALOG.map((t) => result(t.slug, 10)),
+      stundengleich: TEST_CATALOG.flatMap((t) => [result(t.slug, 10), result(t.slug, 10, { performedAt: new Date(ASOF.getTime() - 10 * DAY + 3_600_000).toISOString() })]),
+      sauber: TEST_CATALOG.flatMap((t) => twice(t.slug)),
+    }
+    const open: Record<string, string[]> = {}
+    for (const [name, results] of Object.entries(sets)) {
+      open[name] = DISCIPLINES.filter((d) => {
+        const context = { ...person, disciplineIds: [d.id] }
+        const gap = requirementGap(radarProfile(results, 'population', ASOF, d.id, context), d.id)
+        return assessmentGate(gap, results, context, ASOF).open
+      }).map((d) => d.id)
+    }
+    expect({ beanstandet: open.beanstandet, einmal: open.einmal, stundengleich: open.stundengleich }).toEqual({ beanstandet: [], einmal: [], stundengleich: [] })
+    // Gegenprobe: mit sauberen Wiederholungen öffnet das Tor in fast allen Sportarten.
+    expect(open.sauber!.length).toBeGreaterThan(45)
   })
 })
 
@@ -65,7 +131,7 @@ test.describe('Bewertungstor: Bildschirm', () => {
     await expect(page.getByTestId('gate-plan-tests')).toHaveAttribute('href', '/diagnostik')
   })
 
-  test('das Demo-Profil zeigt je Bereich Status und Zuverlässigkeit', async ({ page }) => {
+  test('das Demo-Profil zeigt je Bereich Status und benannte Lücken', async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
     test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await openDemo(page)
@@ -75,10 +141,13 @@ test.describe('Bewertungstor: Bildschirm', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(data))
     })
     await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('gate-overall')).toBeVisible()
+    await expect(page.getByTestId('gate-overall')).toHaveCount(0)
     const rows = page.locator('[data-testid^="gate-row-"]')
+    await expect(rows.first()).toBeVisible()
     expect(await rows.count()).toBeGreaterThan(2)
     for (const s of await rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-status')))) expect(['ok', 'thin', 'stale', 'missing']).toContain(s)
-    await expect(page.getByTestId('gate-overall')).toContainText('Datenzuverlässigkeit')
+    await expect(page.getByTestId('gate-profile')).not.toContainText('Datenzuverlässigkeit')
+    // Je Bereich die benannte Lücke oder die Wiederholung, keine Stufe.
+    await expect(page.getByTestId('gate-profile')).toContainText(/Eine zweite Messung|Wiederholung vom|noch nicht gemessen|letzte Messung vor/)
   })
 })

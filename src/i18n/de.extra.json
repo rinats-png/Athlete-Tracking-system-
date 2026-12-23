@@ -3861,7 +3861,7 @@
       },
       "ANALYZE": {
         "name": "Analysieren",
-        "body": "Stärken, solide Bereiche und Entwicklungspotenzial. Ab guter Datenzuverlässigkeit und der Hälfte der Pflichtbereiche."
+        "body": "Stärken, solide Bereiche und Entwicklungspotenzial. Ab der Hälfte der Pflichtbereiche."
       },
       "PRESCRIBE": {
         "name": "Verordnen",
@@ -3872,20 +3872,18 @@
     "locked": "noch gesperrt",
     "profile": "Leistungsprofil",
     "coverage": "{{ok}} von {{total}} Pflichtbereichen ausreichend gemessen",
-    "reliability": "Datenzuverlässigkeit insgesamt: {{level}}",
     "required": "Pflicht",
     "recommended": "Empfohlen",
     "status": {
-      "ok": "{{n}} Messungen, aktuell",
-      "thin": "{{n}} Messung, mindestens zwei nötig",
-      "stale": "{{n}} Messungen, letzte vor {{days}} Tagen (Grenze {{max}})",
+      "ok": "ausreichend gemessen",
+      "thin": "noch nicht ausreichend",
+      "stale": "zu alt",
       "missing": "nicht gemessen"
     },
-    "note": "Ausreichend heißt: mindestens zwei Messungen, die letzte nicht älter als {{max}} Tage. Pflicht ist, was deine Sportart stark verlangt. Das sind Festlegungen der App, keine Literaturwerte.",
+    "note": "Ausreichend heißt: ein Test des Bereichs ist verwertbar an zwei verschiedenen Tagen im gleichen Verfahren gemessen, die jüngere Messung höchstens {{max}} Tage alt. Pflicht ist, was deine Sportart stark verlangt. Das sind KYDON-Regeln ohne wissenschaftliche Quelle.",
     "open": "Alle Pflichtbereiche sind ausreichend gemessen. Der Plan kann berechnet werden.",
     "compute": "Plan berechnen",
     "closed": "Für einen berechneten Plan fehlt noch:",
-    "reliabilityMissing": "Die Datenzuverlässigkeit insgesamt ist noch zu niedrig.",
     "planTests": "Tests planen",
     "preview": "Entwicklervorschau: trotzdem rechnen",
     "alt": {
@@ -7753,5 +7751,19 @@
   },
   "metrics": {
     "peakForceWeakerN": "Kraft der schwächeren Seite"
+  },
+  "gaps": {
+    "unmeasured": "{{test}}: noch nicht gemessen.",
+    "unusable": "{{test}}: gemessen, aber nicht verwertbar. {{reason}}",
+    "otherProcedure": "{{test}}: frühere Messungen liefen nach einem anderen Verfahren. Wiederhole den Test im gleichen Verfahren.",
+    "noRepeat": "{{test}}: an einem Tag gemessen. Eine zweite Messung an einem anderen Tag fehlt.",
+    "stale": "{{test}}: letzte Messung vor {{days}} Tagen, Grenze {{max}} Tage.",
+    "noScatter": "{{test}}: wie stark der Wert von Tag zu Tag schwankt, ist noch unbekannt.",
+    "noGroup": "{{test}}: keine passende Vergleichsgruppe.",
+    "repeat": "Wiederholung vom {{date}}, {{age}}.",
+    "ageDays_one": "{{count}} Tag alt",
+    "ageDays_other": "{{count}} Tage alt",
+    "ageMonths_one": "{{count}} Monat alt",
+    "ageMonths_other": "{{count}} Monate alt"
   }
 }

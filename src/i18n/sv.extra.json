@@ -3861,7 +3861,7 @@
       },
       "ANALYZE": {
         "name": "Analysera",
-        "body": "Styrkor, stabila områden och utvecklingspotential. Vid god datatillförlitlighet och hälften av de obligatoriska områdena."
+        "body": "Styrkor, stabila områden och utvecklingspotential. Från hälften av de obligatoriska områdena."
       },
       "PRESCRIBE": {
         "name": "Ordinera",
@@ -3872,20 +3872,18 @@
     "locked": "ännu låst",
     "profile": "Prestationsprofil",
     "coverage": "{{ok}} av {{total}} obligatoriska områden tillräckligt mätta",
-    "reliability": "Total datatillförlitlighet: {{level}}",
     "required": "Obligatoriskt",
     "recommended": "Rekommenderat",
     "status": {
-      "ok": "{{n}} mätningar, aktuella",
-      "thin": "{{n}} mätning, minst två behövs",
-      "stale": "{{n}} mätningar, senaste för {{days}} dagar sedan (gräns {{max}})",
+      "ok": "tillräckligt mätt",
+      "thin": "ännu inte tillräckligt",
+      "stale": "för gammalt",
       "missing": "inte mätt"
     },
-    "note": "Tillräckligt betyder: minst två mätningar, den senaste inte äldre än {{max}} dagar. Obligatoriskt är det din idrott kräver starkt. Det är appens val, inte litteraturvärden.",
+    "note": "Tillräckligt betyder: ett test i området har mätts användbart två olika dagar på samma sätt, och den senaste mätningen är högst {{max}} dagar gammal. Obligatoriskt är det din idrott kräver mycket av. Det här är KYDON-regler utan vetenskaplig källa.",
     "open": "Alla obligatoriska områden är tillräckligt mätta. Planen kan beräknas.",
     "compute": "Beräkna plan",
     "closed": "För en beräknad plan saknas fortfarande:",
-    "reliabilityMissing": "Den totala datatillförlitligheten är fortfarande för låg.",
     "planTests": "Planera tester",
     "preview": "Utvecklarförhandsvisning: beräkna ändå",
     "alt": {
@@ -7753,5 +7751,19 @@
   },
   "metrics": {
     "peakForceWeakerN": "Kraft på den svagare sidan"
+  },
+  "gaps": {
+    "unmeasured": "{{test}}: inte mätt än.",
+    "unusable": "{{test}}: mätt, men kan inte användas. {{reason}}",
+    "otherProcedure": "{{test}}: tidigare mätningar följde ett annat tillvägagångssätt. Upprepa testet på samma sätt.",
+    "noRepeat": "{{test}}: mätt en enda dag. En andra mätning en annan dag saknas.",
+    "stale": "{{test}}: senaste mätningen för {{days}} dagar sedan, gräns {{max}} dagar.",
+    "noScatter": "{{test}}: hur mycket värdet varierar från dag till dag är ännu okänt.",
+    "noGroup": "{{test}}: ingen passande jämförelsegrupp.",
+    "repeat": "Upprepning från {{date}}, {{age}}.",
+    "ageDays_one": "{{count}} dag gammal",
+    "ageDays_other": "{{count}} dagar gammal",
+    "ageMonths_one": "{{count}} månad gammal",
+    "ageMonths_other": "{{count}} månader gammal"
   }
 }

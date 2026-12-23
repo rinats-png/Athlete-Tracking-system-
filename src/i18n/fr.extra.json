@@ -3861,7 +3861,7 @@
       },
       "ANALYZE": {
         "name": "Analyser",
-        "body": "Forces, zones solides et potentiel de progression. Avec une bonne fiabilité des données et la moitié des zones obligatoires."
+        "body": "Points forts, domaines solides et potentiel de progrès. À partir de la moitié des domaines obligatoires."
       },
       "PRESCRIBE": {
         "name": "Prescrire",
@@ -3872,20 +3872,18 @@
     "locked": "encore verrouillé",
     "profile": "Profil de performance",
     "coverage": "{{ok}} zones obligatoires sur {{total}} suffisamment mesurées",
-    "reliability": "Fiabilité globale des données : {{level}}",
     "required": "Obligatoire",
     "recommended": "Recommandé",
     "status": {
-      "ok": "{{n}} mesures, récentes",
-      "thin": "{{n}} mesure, au moins deux nécessaires",
-      "stale": "{{n}} mesures, dernière il y a {{days}} jours (limite {{max}})",
+      "ok": "suffisamment mesuré",
+      "thin": "pas encore suffisant",
+      "stale": "trop ancien",
       "missing": "non mesuré"
     },
-    "note": "Suffisant signifie : au moins deux mesures, la dernière pas plus ancienne que {{max}} jours. Obligatoire = ce que ton sport exige fortement. Ce sont des choix de l’app, pas des valeurs de la littérature.",
+    "note": "Suffisant signifie : un test du domaine a été mesuré de façon exploitable deux jours différents avec le même protocole, la mesure la plus récente datant de {{max}} jours au plus. Est obligatoire ce que ton sport exige fortement. Ce sont des règles KYDON sans source scientifique.",
     "open": "Toutes les zones obligatoires sont suffisamment mesurées. Le plan peut être calculé.",
     "compute": "Calculer le plan",
     "closed": "Pour un plan calculé, il manque encore :",
-    "reliabilityMissing": "La fiabilité globale des données est encore trop basse.",
     "planTests": "Planifier des tests",
     "preview": "Aperçu développeur : calculer quand même",
     "alt": {
@@ -7753,5 +7751,19 @@
   },
   "metrics": {
     "peakForceWeakerN": "Force du côté le plus faible"
+  },
+  "gaps": {
+    "unmeasured": "{{test}} : pas encore mesuré.",
+    "unusable": "{{test}} : mesuré, mais inexploitable. {{reason}}",
+    "otherProcedure": "{{test}} : les mesures précédentes suivaient un autre protocole. Refais le test avec le même protocole.",
+    "noRepeat": "{{test}} : mesuré un seul jour. Il manque une deuxième mesure un autre jour.",
+    "stale": "{{test}} : dernière mesure il y a {{days}} jours, limite {{max}} jours.",
+    "noScatter": "{{test}} : on ne sait pas encore de combien la valeur varie d’un jour à l’autre.",
+    "noGroup": "{{test}} : aucun groupe de comparaison adapté.",
+    "repeat": "Répétition du {{date}}, {{age}}.",
+    "ageDays_one": "datant de {{count}} jour",
+    "ageDays_other": "datant de {{count}} jours",
+    "ageMonths_one": "datant de {{count}} mois",
+    "ageMonths_other": "datant de {{count}} mois"
   }
 }

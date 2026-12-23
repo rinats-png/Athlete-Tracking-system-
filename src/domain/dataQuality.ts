@@ -113,7 +113,7 @@ function criticalRunReasons(result: StoredResult): string[] {
 }
 
 /** Tests, die per Protokoll bis zur Ausbelastung gehen. */
-function isMaximalTest(slug: string): boolean {
+export function isMaximalTest(slug: string): boolean {
   const test = getTest(slug)
   if (!test || lowEffortIsFine(slug)) return false
   return test.category === 'max_strength' || test.protocol.mode === 'attempts' || test.category === 'endurance'
