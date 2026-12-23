@@ -788,7 +788,7 @@ Trainer «Heute» gleichzeitig mit dem Startpaket an: Englisch 3,65 → 3,23 s, 
   müssen mit «noch nicht geladen» umgehen, ohne eine Bewertung falsch zu zeigen.
   Erst nach dem Referenzen-Zweig.
 - `theme-init.js` blockiert bei Hänger den Start (Frage zur Sicherheitskopfzeile liegt beim Betreiber).
-- **Umfangssprung (Schutzregel) warnt falsch, seit cc43f39c in der Integration:** Fehlen Wochen, zählt `volumeJump` in `runMetrics.ts` sie als 0; laut Gegenprüfung 42 bis 43 % Fehlwarnungen ohne echten Sprung (`cloud/s-register-pruefung-2`, Teil M). Behebung bei der Sitzung Korrekturen, Übernahme mit dem Formelpaket. Nicht ausgeliefert.
+- **Umfangssprung: behoben und unabhängig geprüft** (65a59489): Wochen ohne Eintrag zählen nicht mehr als 0, Fehlwarnungen in der Simulation 5 bis 7 statt 43 %. Restlücke: Fehlen in einer Woche einzelne Läufe, kann weiter falsch gewarnt werden (bei 20 % fehlenden Läufen in 42 % der simulierten Fälle).
 
 ## Folgebesuch mit Service Worker (23.12.)
 
