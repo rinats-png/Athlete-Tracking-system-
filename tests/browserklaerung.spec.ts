@@ -81,11 +81,13 @@ test('Ohne Netz: Der Server ist abgeschaltet, die App startet neu und behält de
     server.close()
     server.closeAllConnections()
     for (const pfad of ['/', '/tests', '/diagnostik', '/verlauf']) {
+      console.log(`[${test.info().project.name}] ohne Server: ${pfad}`)
       await page.goto(pfad, { waitUntil: 'domcontentloaded' })
       await expect(page.locator('#main h1, #main h2').first(), pfad).toBeVisible({ timeout: 15_000 })
     }
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes.length)).toBe(vorher)
   } finally {
+    console.log(`[${test.info().project.name}] ohne Server: Schritte beendet, schliessen`)
     await ctx.close()
     server.closeAllConnections()
     server.close()

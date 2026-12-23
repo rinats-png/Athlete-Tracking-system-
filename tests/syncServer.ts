@@ -279,7 +279,8 @@ export function filledStore(): StoredData {
 // --- Geräte -------------------------------------------------------------------
 
 export async function device(browser: Browser, server: FakeServer, store: StoredData, extra: Record<string, string> = {}, user = USER): Promise<{ context: BrowserContext; page: Page }> {
-  const context = await browser.newContext()
+  // Nur für die Klärung in WebKit: mit KYDON_OHNE_SW=1 läuft die App ohne Service Worker.
+  const context = await browser.newContext(process.env.KYDON_OHNE_SW === '1' ? { serviceWorkers: 'block' } : {})
   await context.route('**/fonts.g**', (route) => route.abort())
   await server.attach(context, user)
   await context.addInitScript(({ store, session, extra }) => {

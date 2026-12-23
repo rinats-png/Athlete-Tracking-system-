@@ -4,16 +4,16 @@
 # beiden anderen Browsern. Kein Tor und kein Ersatz für das Security Gate: ein roter
 # Lauf ist ein Befund für die Abnahme.
 #
-# Ausgelöst wird bewusst nur über den Zweig `cloud/browserlauf`, sonst liefe er bei
+# Ausgelöst wird bewusst nur über den Zweig `cloud/browserlauf-2`, sonst liefe er bei
 # jedem Push mit und nähme dem Security Gate die Läufer weg.
 name: Abnahme Firefox und WebKit
 
 on:
   push:
-    branches: ['cloud/browserlauf']
+    branches: ['cloud/browserlauf-2']
 
 concurrency:
-  group: browser-abnahme
+  group: browser-abnahme-2
   cancel-in-progress: true
 
 permissions:
@@ -22,12 +22,17 @@ permissions:
 jobs:
   abnahme:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy:
       # Ein Teil darf den anderen nicht abbrechen: gesucht ist die vollständige Liste.
       fail-fast: false
       matrix:
-        browser: [firefox, webkit]
+        include:
+          - { browser: firefox, teil: strittig }
+          - { browser: webkit, teil: strittig }
+          # In WebKit sind fast alle Fälle mit wiederholtem Abgleich rot. Derselbe Satz ohne
+          # Service Worker zeigt, ob die App oder die Umleitung des Prüfwerkzeugs versagt.
+          - { browser: webkit, teil: ohne-sw }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,19 +43,32 @@ jobs:
         run: npm ci
       - name: Prüfbau mit Platzhalter-Server
         run: bash scripts/cloud/bau.sh /tmp/kydon-bau
-      - name: Browser bereitstellen
-        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Browser und Videowerkzeug bereitstellen
+        run: |
+          npx playwright install --with-deps ${{ matrix.browser }}
+          command -v ffmpeg || sudo apt-get install -y ffmpeg
       - name: Abnahmefälle
         env:
           KYDON_DIST: /tmp/kydon-bau
           KYDON_PORT: '4173'
           KYDON_ALLE_BROWSER: '1'
-        # Dritter Lauf: der umgebaute Abgleich (cloud/p0-gesamt aaad00fd) in beiden Browsern.
+          B: ${{ matrix.browser }}
         run: |
           set +e
-          npx playwright test tests/browserklaerung -g 'Ohne Netz' --project=${{ matrix.browser }} --retries=0 --repeat-each=5 --workers=1 --trace off --reporter=list --output=/tmp/erg-a; a=$?
-          npx playwright test tests/abnahme-k-faelle tests/abnahme-abgleich tests/abnahme-p0-sync tests/fremdpruefung- tests/sync- tests/gesundheit tests/konto-loeschen --project=${{ matrix.browser }} --retries=0 --workers=2 --trace off --reporter=list --output=/tmp/erg-b; b=$?
-          exit $((a + b))
+          lauf() { timeout -s INT "$1" npx playwright test "${@:2}" --project="$B" --retries=0 --trace off --reporter=list --output="/tmp/erg/$RANDOM"; }
+          rot=0
+          if [ '${{ matrix.teil }}' = strittig ]; then
+            lauf 15m tests/browserklaerung-2 --repeat-each=2 --workers=1 || rot=1
+            lauf 15m tests/browserklaerung.spec.ts -g 'Ohne Netz' --repeat-each=5 --workers=1 || rot=1
+            lauf 40m tests/abnahme-a11y -g 'Tab-Lauf über alle Routen|Suche: vom automatisch|Ablauf nur mit Tastatur' --repeat-each=3 --workers=2 || rot=1
+            lauf 25m tests/abnahme-k-faelle tests/sync-konflikte tests/sync-zuordnung tests/abnahme-eingabe-neues-geraet -g 'K-043|K-046|eigene Sicherung, sonst|zwei Personen|Video:|Neues Gerät' --repeat-each=3 --workers=2 || rot=1
+          else
+            export KYDON_OHNE_SW=1
+            lauf 5m tests/browserklaerung-2 -g 'Abgleich über drei' --repeat-each=2 --workers=1 || rot=1
+            lauf 10m tests/abnahme-k-faelle -g 'K-046|K-043' --repeat-each=3 --workers=2 || rot=1
+            lauf 60m tests/abnahme-abgleich tests/abnahme-p0-sync tests/fremdpruefung-p0 tests/sync- --workers=2 || rot=1
+          fi
+          exit $rot
       - name: Seitenzustand der roten Fälle
         if: failure()
-        run: find /tmp/erg-a /tmp/erg-b -name error-context.md 2>/dev/null | while read -r f; do echo "===== $f"; head -c 12000 "$f"; echo; done
+        run: find /tmp/erg -name error-context.md 2>/dev/null | head -40 | while read -r f; do echo "===== $f"; head -c 5000 "$f"; echo; done
