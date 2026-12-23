@@ -11,6 +11,9 @@ import { countPending, onSyncStateChange, readConflicts, readSyncState, resolveC
 import type { Choice, Conflict } from '@/domain/syncMerge'
 import { UnsentCopies } from './UnsentCopies'
 import { ConflictList } from './ConflictList'
+import { deletionOpen, noteResumed } from '@/lib/supabase/deletionNote'
+import { storedUser } from '@/lib/supabase/session'
+import { forgetSharedState } from '@/lib/supabase/syncState'
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } from '@/lib/supabase/syncPreference'
 import { storeIsForeign } from '@/lib/supabase/syncState'
 import { onSensitiveConsentChange, removalOpen } from '@/lib/sensitiveConsent'
@@ -90,6 +93,9 @@ export function SyncPanel() {
     [],
   )
 
+  /** Nach einer begonnenen Löschung: erst sagen, was passiert, dann einschalten. */
+  const [askResume, setAskResume] = useState(false)
+
   useEffect(() => {
     const el = dialog.current
     if (confirming && el && !el.open) el.showModal()
@@ -148,12 +154,39 @@ export function SyncPanel() {
               size="sm"
               variant="primary"
               onClick={() => {
+                if (deletionOpen(storedUser()?.id)) return setAskResume(true)
                 setSyncEnabled(true)
                 setReport(null)
               }}
             >
               {t('sync.enable')}
             </Button>
+            {askResume && (
+              <div role="alertdialog" data-testid="sync-after-delete" className="space-y-2 border-l-2 border-warning bg-warning/10 px-3 py-2">
+                <p>{t('auth.syncAfterDelete.warning')}</p>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    data-testid="sync-after-delete-confirm"
+                    onClick={() => {
+                      // Ohne gemeinsamen Stand hält der Abgleich nichts auf dem Gerät für anderswo gelöscht.
+                      forgetSharedState()
+                      noteResumed(storedUser()!.id)
+                      setAskResume(false)
+                      setSyncEnabled(true)
+                      setReport(null)
+                    }}
+                  >
+                    {t('auth.syncAfterDelete.confirm')}
+                  </Button>
+                  <Button type="button" size="sm" variant="ghost" onClick={() => setAskResume(false)}>
+                    {t('auth.wipeCancel')}
+                  </Button>
+                </div>
+              </div>
+            )}
           </>
         ) : foreign ? (
           <p className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-ink-secondary" data-testid="sync-foreign" role="status">

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { clearAccount, isBoth, plansForRole, readAccount } from './account'
 import { currentUser, deleteAccount, signOut } from '@/lib/supabase/auth'
 import { readDeletion, unclearDeletion } from '@/lib/supabase/deletionNote'
+import { onSyncPreferenceChange, syncEnabled } from '@/lib/supabase/syncPreference'
 import { othersHere, wipeAccount, wipeDevice } from '@/lib/store/wipeDevice'
 import { storedUser } from '@/lib/supabase/session'
 import { useBilling } from '@/features/billing/BillingProvider'
@@ -47,6 +48,8 @@ export function AccountPanel() {
     if (unclearDeletion()) void currentUser().then(() => setUnclear(unclearDeletion()))
   }, [])
   const unclearHere = unclear != null && (storedUser()?.id ?? unclear) === unclear ? unclear : null
+  const [syncOn, setSyncOn] = useState(syncEnabled)
+  useEffect(() => onSyncPreferenceChange(() => setSyncOn(syncEnabled())), [])
   const half = readDeletion()
   const partialHere = half?.partial === true && (storedUser()?.id ?? half.user) === half.user
   if (!account) return null
@@ -152,6 +155,7 @@ export function AccountPanel() {
           {partialHere && !askDelete && (
             <p role="status" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed" data-testid="delete-partial">
               {t('auth.deleteFailed.partial')}
+              {!syncOn && <> {t('auth.deleteFailed.partialSync')}</>}
             </p>
           )}
         </div>
@@ -191,7 +195,7 @@ export function AccountPanel() {
                     setBusy(false)
                     setUnclear(unclearDeletion())
                     void import('@/lib/supabase/accountDeletion').then((m) => m.recheckDeletion())
-                    setDeleteError(outcome.reason === 'unclear' ? null : t(`auth.deleteFailed.${outcome.reason}`))
+                    setDeleteError(outcome.reason === 'unclear' ? null : t(`auth.deleteFailed.${outcome.reason}`) + (outcome.reason.startsWith('partial') ? ` ${t('auth.deleteFailed.partialSync')}` : ''))
                     return
                   }
                   if (user) await wipeAccount(user)

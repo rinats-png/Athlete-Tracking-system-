@@ -69,3 +69,46 @@ test('B3: das zweite Gerät leert sich nicht und lädt nichts hinauf', async ({ 
   await expect(page.getByTestId('delete-partial')).toBeVisible()
   expect(await page.evaluate(() => localStorage.getItem('kydon.sync.enabled'))).toBe('off')
 })
+
+const nutzer = (vermerk: boolean) => ({ id: USER, aud: 'authenticated', role: 'authenticated', email: 'pruef@baseline.test', created_at: '2026-01-01T00:00:00.000Z', user_metadata: { role: 'athlete', display_name: 'P' }, app_metadata: vermerk ? { data_deleted: true } : {} })
+async function kennt(context: BrowserContext, vermerk: boolean) {
+  await context.route('**/auth/v1/user', (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(nutzer(vermerk)) }))
+}
+
+/** Am echten lokalen Stapel gemessen (71b79bab): die Meldung rät selbst zur neuen Anmeldung, und die löscht den Verdacht. */
+test('L3: nach einem unklaren Versuch neu angemeldet, wie geraten: ein Nein wegen des Abos sagt nicht «nicht gelöscht»', async ({ browser }) => {
+  const { page, context } = await halbUndOhneAntwort(browser)
+  await kennt(context, true)
+  await context.route('**/auth/v1/logout*', (r) => r.fulfill({ status: 204, headers: cors }))
+  await context.route('**/auth/v1/token*', (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify({ access_token: 'stub.stub.stub', refresh_token: 'stub', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, user: nutzer(true) }) }))
+  await profil(page)
+  await page.getByRole('button', { name: 'Abmelden', exact: true }).first().click()
+  // Nach dem Abmelden lädt die Seite neu: ohne diese Pause gingen die Eingaben verloren.
+  await page.waitForTimeout(3_000)
+  await page.locator('input[type=email]').first().fill('pruef@baseline.test')
+  await page.locator('input[type=password]').first().fill('Pruef-12345678')
+  await page.locator('input[type=password]').first().press('Enter')
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.auth') != null), { message: 'wieder angemeldet', timeout: 20_000 }).toBe(true)
+  await nein(context, 502, 'billing_cancel_failed')
+  await profil(page)
+  await loeschen(page)
+  const meldung = page.getByRole('alertdialog').getByRole('alert')
+  await expect(meldung).toContainText('Abo')
+  await expect(meldung).not.toContainText('wurde nicht gelöscht', { timeout: 2_000 })
+})
+
+/** Der Vermerk am Konto fällt nie: auch wer das Konto danach bewusst weiter nutzt, bekommt auf jedem neuen Gerät nichts. */
+test('B3b: nach halber Löschung weiter genutzt: ein neues Gerät bekommt den neuen Stand', async ({ browser }) => {
+  const server = new FakeServer()
+  server.pools = { [USER]: USER }
+  const { page: a } = await device(browser, server, filledStore())
+  await syncRun(a)
+  expect(server.documents.length, 'der neue Stand liegt auf dem Server').toBeGreaterThan(0)
+  const leer = filledStore()
+  leer.athletes[0].results = []
+  const { page: c, context } = await device(browser, server, leer)
+  await kennt(context, true)
+  await profil(c)
+  await c.waitForTimeout(8_000)
+  expect(await c.evaluate(() => localStorage.getItem('kydon.sync.enabled')), 'der Abgleich läuft').not.toBe('off')
+})

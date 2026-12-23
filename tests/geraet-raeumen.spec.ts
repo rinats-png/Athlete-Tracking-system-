@@ -191,6 +191,10 @@ test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
     await answer(page, 500, 'irgendein_fehler')
     await remove(page)
     await expect(offer(page)).toBeVisible()
+    await answer(page, 401, 'unauthorized')
+    await page.getByTestId('delete-account-confirm').click()
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()
+    await expect(offer(page), 'die abgelaufene Sitzung klärt nichts').toBeVisible()
     for (const [error, status] of [['delete_failed', 500], ['billing_cancel_failed', 502]] as const) {
       await answer(page, status, error)
       await page.getByTestId('delete-account-confirm').click()

@@ -24,12 +24,14 @@ export interface Deletion {
   done?: boolean
   /** Der Dienst hat das Konto seither gesehen: das Angebot zum Räumen verschwindet, der offene Ausgang bleibt. */
   seen?: boolean
+  /** Nach der Löschung hat ein Mensch den Abgleich bewusst wieder eingeschaltet: es wird nicht noch einmal gewarnt. */
+  resumed?: boolean
 }
 
 export function readDeletion(): Deletion | null {
   try {
     const note = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<Deletion> | null
-    return typeof note?.user === 'string' ? { user: note.user, at: Number(note.at) || 0, partial: note.partial === true, done: note.done === true, seen: note.seen === true } : null
+    return typeof note?.user === 'string' ? { user: note.user, at: Number(note.at) || 0, partial: note.partial === true, done: note.done === true, seen: note.seen === true, resumed: note.resumed === true } : null
   } catch {
     return null
   }
@@ -51,13 +53,23 @@ export function noteDeletion(user: string): void {
 export const notePartial = (user: string): void => write({ user, at: Date.now(), partial: true })
 export const noteDeleted = (user: string): void => write({ user, at: Date.now(), done: true })
 
+/** Liegt über dieses Konto eine begonnene Löschung vor, sodass der Serverstand fehlen kann? */
+export const deletionOpen = (user: string | undefined): boolean => {
+  const note = readDeletion()
+  return note != null && note.user === user && !note.done && !note.resumed
+}
+export function noteResumed(user: string): void {
+  const note = readDeletion()
+  if (note?.user === user) write({ ...note, resumed: true })
+}
+
 /** Das Konto, von dem niemand weiss, ob es noch besteht. */
 export const unclearDeletion = (): string | null => {
   const note = readDeletion()
   return note && !note.partial && !note.done && !note.seen ? note.user : null
 }
 
-/** Es besteht noch: der Dienst hat genau diesen Versuch beantwortet, oder jemand hat sich eben damit angemeldet. */
+/** Es besteht noch: der Dienst hat genau diesen Versuch beantwortet. */
 export function accountExists(user: string | undefined): void {
   if (!user || readDeletion()?.user !== user) return
   try {
