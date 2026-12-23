@@ -639,4 +639,4 @@ Fälle: `cloud/s-abnahme-entwicklung` `9ca18ee7`, `tests/abnahme-ziel-abgleich.s
 
 ### A19, Browserlauf 51284552491
 
-Eigene Zielfälle auf `9f9d0898`, je zweimal: Firefox und WebKit grün. Damit ist die Anzeige in drei Browsern belegt. Offen vor der Abnahmefähigkeit: der nicht freigegebene Messfehlerwert im Zweig und D10 (AB-1, AB-2).
+Eigene Zielfälle auf `9f9d0898`, je zweimal: Firefox 48 von 48; WebKit 47 von 48 im ersten Anlauf, einer (8 Sprachen am Bildschirm) erst im zweiten: Im Prüffall unterbrach ein Seitenaufruf den nächsten, keine falsche Anzeige. Damit ist die Anzeige in drei Browsern belegt. Offen vor der Abnahmefähigkeit: der nicht freigegebene Messfehlerwert im Zweig und D10 (AB-1, AB-2).
