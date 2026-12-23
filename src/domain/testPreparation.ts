@@ -58,12 +58,17 @@ export function timeNeeded(slug: string): TimeNeeded | null {
 export interface Suitability extends TestFit {
   /** Braucht Geräte oder Personal, die es meist nur in einem Institut gibt (`setting: 'lab'`). */
   lab: boolean
-  /** Geht an die Leistungsgrenze: dann gilt der Schutzhinweis «heute nicht testen». */
-  maximal: boolean
+  /** Geht laut Anleitung nicht an die Leistungsgrenze; die Ausnahme unter den Tests. */
+  submaximal: boolean
 }
 
-export const suitabilityOf = (test: { slug: string; setting?: 'field' | 'lab' }): Suitability => ({
-  ...TEST_FIT[test.slug],
-  lab: test.setting === 'lab',
-  maximal: !startsWithoutConfirmation(test.slug),
-})
+/**
+ * Nur, was für diesen Test etwas Eigenes sagt; sonst `null`, und die Zeile
+ * entfällt. Der allgemeine Schutzhinweis steht vor der Bestätigung im Test.
+ */
+export function suitabilityOf(test: { slug: string; setting?: 'field' | 'lab' }): Suitability | null {
+  const own: TestFit | undefined = TEST_FIT[test.slug]
+  const lab = test.setting === 'lab'
+  const submaximal = startsWithoutConfirmation(test.slug)
+  return own || lab || submaximal ? { ...own, lab, submaximal } : null
+}

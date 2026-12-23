@@ -11,7 +11,7 @@ Erzeugt aus `testvorbereitung.json`; dieselben Angaben stehen in `src/data/testP
 - Die Dauer eines Laufs, eines Haltens oder eines Stufentests hängt von der Person ab. Dafür steht «deine Zeit über die Strecke» und Ähnliches, keine Zahl.
 - Gibt die Anleitung nichts her, fehlt die Zeile. Das betrifft 32 Tests. Bei 4 davon steht stattdessen die Zeitvorgabe der Vorschrift (`whole_body_isometric_force`, `ckcuest`, `isometric_adduction_single_leg`, `isometric_mid_thigh_pull`).
 - `docs/forschung/dauer/` nennt weitergehende Gesamtzeiten, die auf Annahmen beruhen. Sie sind hier bewusst nicht übernommen.
-- **Eignung** nennt Zielgruppe und Ausschlüsse nur aus der eigenen Beschreibung. Der Schutzhinweis «Teste nicht mit Fieber …» ist der vorhandene Text `prep.notToday` und erscheint bei allen 157 Tests, die eine Bestätigung verlangen (`src/domain/testEffort.ts`).
+- **Eignung** nennt Zielgruppe und Ausschlüsse nur aus der eigenen Beschreibung, dazu «braucht ein Institut» bei Labortests und «nicht an die Leistungsgrenze» bei den fünf Tests ohne Bestätigung. Sagt die Anleitung nichts Eigenes, fehlt die Zeile. Der Schutzhinweis «Teste nicht mit Fieber …» (`prep.notToday`) steht nur vor der Bestätigung im Test; «KYDON prüft nicht, ob dieser Test für dich geeignet ist» steht unter den Angaben jedes Tests.
 - **Altersgrenzen:** Im Katalog und in den Vorschriften steht bei keinem Test eine. Deshalb nennt die App keine. Altersspannen der Vergleichsgruppen sind keine Eignungsgrenze und stehen unter «Einordnung».
 
 ## Ausgelegte Stellen

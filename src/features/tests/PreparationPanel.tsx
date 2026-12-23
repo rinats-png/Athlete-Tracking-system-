@@ -48,6 +48,7 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
 
   const purpose = pick(procedure.goal ?? test.summary, locale)
   const time = timeNeeded(test.slug)
+  const fit = suitabilityOf(test)
   // Ohne ableitbare Dauer bleibt die Zeitvorgabe der Vorschrift, zum Beispiel «15 s je Versuch».
   const timeSpec = time ? null : pick(procedure.timeSpec, locale)
   const material = [pick(test.equipment, locale), pick(procedure.setup, locale)].filter(Boolean)
@@ -70,14 +71,15 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
         )}
         {timeSpec && <Field name="duration">{timeSpec}</Field>}
         <Field name="instructions">{pick(test.instructions, locale)}</Field>
-        <Field name="suitability">
-          {suitabilityLines(suitabilityOf(test), t, locale).map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
-          ))}
-          <span className="block text-[12px] text-ink-muted">{t('prep.suitabilityNote')}</span>
-        </Field>
+        {fit && (
+          <Field name="suitability">
+            {suitabilityLines(fit, t, locale).map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </Field>
+        )}
         <Field name="abort" tag={source === 'generic' ? t('procedure.genericTag') : undefined}>
           {procedure.abort.map((item) => (
             <span key={item.de} className="block">
@@ -102,6 +104,8 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
           {profileMissing && <span className="block text-[12px] text-ink-muted">{t('prep.profileMissing')}</span>}
         </Field>
       </dl>
+      {/* Gilt für jeden Test, auch ohne Zeile «Eignung». */}
+      <p className="border-t border-line px-4 py-2.5 text-[12px] text-ink-muted" data-testid="preparation-note">{t('prep.suitabilityNote')}</p>
       {last && (
         <p className="border-t border-line px-4 py-3 text-[13px] text-ink-secondary" data-testid="preparation-last">
           {t('prep.lastMeasured', {
@@ -143,7 +147,7 @@ function suitabilityLines(fit: Suitability, t: TFunction, locale: ReturnType<typ
     ...(fit.only ? [t(`prep.fit.${fit.only}`)] : []),
     ...(fit.lab ? [t('prep.fit.lab')] : []),
     ...(fit.notWhen ? [t(`prep.fit.${fit.notWhen}`)] : []),
-    t(fit.maximal ? 'prep.notToday' : 'prep.fit.submaximal'),
+    ...(fit.submaximal ? [t('prep.fit.submaximal')] : []),
   ]
 }
 

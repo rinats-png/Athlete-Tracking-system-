@@ -3,7 +3,7 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { procedureFor } from '../src/data/testProcedure'
 import { REFERENCES } from '../src/data/references'
 import { matchingReferences, needsEffortConfirmation } from '../src/features/tests/preparation'
-import { timeNeeded } from '../src/domain/testPreparation'
+import { suitabilityOf, timeNeeded } from '../src/domain/testPreparation'
 import { openGuest } from './helpers'
 
 /**
@@ -47,6 +47,11 @@ test.describe('Vorschaltblock', () => {
         // Dauer nur, wo die Anleitung sie hergibt (A08-4).
         if (field === 'duration' && !timeNeeded(item.slug) && !procedureFor(item).procedure.timeSpec) {
           await expect(page.locator('[data-testid="preparation"] [data-field="duration"]'), item.slug).toHaveCount(0)
+          continue
+        }
+        // Eignung nur, wo sie für diesen Test etwas Eigenes sagt (A08-12).
+        if (field === 'suitability' && !suitabilityOf(item)) {
+          await expect(page.locator('[data-testid="preparation"] [data-field="suitability"]'), item.slug).toHaveCount(0)
           continue
         }
         await expect(page.locator(`[data-testid="preparation"] [data-field="${field}"] dd`), `${item.slug}/${field}`).not.toBeEmpty()

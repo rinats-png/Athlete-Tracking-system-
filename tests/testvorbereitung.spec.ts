@@ -68,10 +68,11 @@ test('Summen: gerechnet, gerundet, ohne erfundene Teile', () => {
 })
 
 test('Eignung: Leistungsgrenze, Labor und Zielgruppe', () => {
-  expect(TEST_CATALOG.filter((t) => !suitabilityOf(t).maximal).map((t) => t.slug).sort())
+  expect(TEST_CATALOG.filter((t) => suitabilityOf(t)?.submaximal).map((t) => t.slug).sort())
     .toEqual(['hr_drift_test', 'reaction_choice_tap', 'reaction_simple_tap', 'submax_efficiency_bike', 'vt1_talk_test'])
-  expect(suitabilityOf(getTest('wingate_30s')!)).toMatchObject({ lab: true, maximal: true, notWhen: 'otherMax' })
+  expect(suitabilityOf(getTest('wingate_30s')!)).toMatchObject({ lab: true, submaximal: false, notWhen: 'otherMax' })
   expect(suitabilityOf(getTest('strength_3rm')!)).toMatchObject({ only: 'experienced' })
+  for (const slug of ['cooper_12min', 'back_squat_1rm', 'plank_hold']) expect(suitabilityOf(getTest(slug)!), slug).toBeNull()
 })
 
 const field = (page: Page, name: string) => page.getByTestId('preparation').locator(`[data-field="${name}"] dd`)
@@ -80,23 +81,28 @@ async function open(page: Page, slug: string, details = true) {
   await page.getByTestId('preparation').waitFor()
 }
 
-test('Bildschirm: Dauer als «etwa» und als Angabe von KYDON, Eignung mit Zielgruppe und Schutzhinweis', async ({ page }) => {
+test('Bildschirm: Dauer als «etwa» und als Angabe von KYDON, Eignung nur mit Eigenem', async ({ page }) => {
   await openGuest(page)
   for (const details of [true, false]) {
     await open(page, 'run_5k', details)
     await expect(field(page, 'duration')).toContainText('Etwa 10–15 min + deine Zeit über die Strecke')
     await expect(field(page, 'duration')).toContainText('Angabe von KYDON')
     await expect(field(page, 'suitability')).toContainText('Nicht am selben Tag wie andere Ausdauertests')
-    await expect(field(page, 'suitability')).toContainText('Fieber')
-    await expect(field(page, 'suitability')).toContainText('KYDON prüft nicht')
+    await expect(field(page, 'suitability')).not.toContainText('Fieber')
+    // Beide allgemeinen Hinweise höchstens einmal je Seite; «Fieber» nur vor der Bestätigung.
+    await expect(page.getByText('KYDON prüft nicht, ob dieser Test')).toHaveCount(1)
+    await expect(page.getByText('Teste nicht mit Fieber')).toHaveCount(details ? 0 : 1)
   }
+  await open(page, 'cooper_12min', false)
+  await expect(field(page, 'suitability')).toHaveCount(0)
+  await expect(page.getByText('KYDON prüft nicht, ob dieser Test')).toHaveCount(1)
+  await expect(page.getByTestId('effort-gate')).toContainText('Teste nicht mit Fieber')
   await open(page, 'clean_1rm')
   await expect(field(page, 'duration')).toContainText('Bis zu 25 min + Aufwärmen + die Versuche selbst')
   await open(page, 'special_judo_fitness_test')
   await expect(field(page, 'suitability')).toContainText('Gedacht für: Judo')
   await open(page, 'vt1_talk_test')
   await expect(field(page, 'suitability')).toContainText('nicht an die Leistungsgrenze')
-  await expect(field(page, 'suitability')).not.toContainText('Fieber')
 })
 
 test('Bildschirm: ohne ableitbare Dauer fehlt die Zeile, eine Zeitvorgabe der Vorschrift bleibt', async ({ page }) => {
