@@ -122,7 +122,9 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
   (welchem Konto der Bestand gehört), `kydon.sync.epoch` (Räumungsstand, §5),
   `kydon.unsent.v1` (Verzeichnis der Sicherungen mit Ungesendetem),
   `kydon.workout.active.v1` (laufende Einheit; mit `:<Konto>` die eines Kontos,
-  dessen Bestand gerade nicht hier liegt), `kydon.gone.v1:<Konto>` (wer aus dem
+  dessen Bestand gerade nicht hier liegt), `kydon.quarantine.v1` (Rohwerte, die
+  beim Laden abgewiesen wurden, zum Bestand gehörig wie die laufende Einheit),
+  `kydon.gone.v1:<Konto>` (wer aus dem
   Bestand verschwunden ist, §5), `kydon.push.v1` (wer Push hier eingeschaltet
   hat; mit `kydon.push.leaving.v1` und `kydon.push.left.v1:<Konto>`:
   `docs/push.md`), `kydon.theme`,

@@ -514,6 +514,26 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     expect(JSON.stringify(await copyData(page, TRAINER))).toContain('Eigene Einheit')
   })
 
+  test('was am Bestand von A nicht zu lesen war, geht mit ihm: B bekommt es nicht, A findet es wieder', async ({ browser }) => {
+    const raw = [{ kind: 'health.labs', id: 'a1/l9', reason: 'invalid', raw: { note: 'QROHWERT' }, savedAt: AT, schemaVersion: 1 }]
+    const { server, page, context } = await handedOver(browser, { 'kydon.quarantine.v1': JSON.stringify(raw) })
+    const where = () => page.evaluate(() => Object.keys(localStorage).filter((k) => localStorage.getItem(k)!.includes('QROHWERT')))
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('foreign-begin').click()
+    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
+    expect(await where()).toEqual([`kydon.quarantine.v1:${USER}`])
+    const mine = blankStore()
+    Object.assign(mine.athletes[0], { name: 'Tomke', workouts: [workout('t1', 'Eigene Einheit')] })
+    await setKeys(page, { 'kydon.data.v1': JSON.stringify(mine), 'kydon.mode': 'own' })
+    await settle(page)
+
+    await backToFirst(page, context, server)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('foreign-begin').click()
+    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toContain('Tomke')
+    expect(await where()).toEqual(['kydon.quarantine.v1'])
+  })
+
   test('lässt sich der Bestand nicht beiseitelegen, bleibt alles stehen, und die Meldung sagt es', async ({ browser }) => {
     const { page, before } = await handedOver(browser)
     await page.goto('/', { waitUntil: 'domcontentloaded' })

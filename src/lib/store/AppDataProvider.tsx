@@ -83,7 +83,7 @@ import type { KioskResult } from '@/domain/kiosk'
 import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
-import { adoptOwnership, claimStore, forgetSharedState, markAthleteDeleted, onSyncStateChange, ownerPrint, readSyncOwner, releaseStore, storeIsForeign, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
+import { QUARANTINE_KEY, adoptOwnership, claimStore, forgetQuarantine, forgetSharedState, handOverKey, markAthleteDeleted, onSyncStateChange, ownerPrint, readSyncOwner, releaseStore, storeIsForeign, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
 import { dropUnsent, forgetUnsent, setAside } from './unsent'
 import { handOverActiveWorkout, readActiveWorkout, workoutPerson, writeActiveWorkout } from '@/lib/activeWorkout'
@@ -1824,7 +1824,8 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
       exportAthleteJson: (athleteId) => exportAthlete(foreignNow() ? withoutPrivate(everyone()) : everyone(), athleteId),
       importAthleteJson: (json) => {
         const outcome = importAthlete(json, latest())
-        if (outcome.quarantine.length > 0) void import('./quarantine').then((m) => m.keepInQuarantine(outcome.quarantine))
+        // Vor einem fremden Bestand nichts dazulegen: die Datei gehört nicht zu ihm.
+        if (outcome.quarantine.length > 0 && !foreignNow()) void import('./quarantine').then((m) => m.keepInQuarantine(outcome.quarantine))
         if (outcome.ok && outcome.data) {
           setGone(NOBODY)
           commitStore(outcome.data)
@@ -1860,6 +1861,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
           handOverActiveWorkout(owner, storedUser()?.id ?? null)
         }
         clearData()
+        forgetQuarantine()
         lastRawRef.current = null
         void clearBackup()
         forgetUnsent()
@@ -1894,6 +1896,8 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
         releaseStore()
         handOverActiveWorkout(owner, storedUser()?.id ?? null)
         clearData()
+        // Erst jetzt: sie kann gross sein und braucht den frei gewordenen Platz.
+        handOverKey(QUARANTINE_KEY, owner, storedUser()?.id ?? null)
         lastRawRef.current = null
         // Die Zweitschrift des fremden Bestands käme beim nächsten Start zurück; die Sicherungen bleiben.
         dropPendingBackup()

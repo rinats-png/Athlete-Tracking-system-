@@ -291,6 +291,34 @@ export function adoptOldAiConsent(): void {
   }
 }
 
+/**
+ * Was neben dem Bestand liegt und zu ihm gehört, steht unter seinem Schlüssel
+ * ohne Konto. Macht der Bestand von `owner` dem von `user` Platz, wartet es mit
+ * der Kennung am Ende, und was `user` hier schon hat, rückt nach.
+ */
+export function handOverKey(key: string, owner: string, user: string | null): void {
+  try {
+    const theirs = localStorage.getItem(key)
+    if (theirs) localStorage.setItem(`${key}:${owner}`, theirs)
+    const mine = user && localStorage.getItem(`${key}:${user}`)
+    if (mine) localStorage.setItem(key, mine)
+    else localStorage.removeItem(key)
+    if (user) localStorage.removeItem(`${key}:${user}`)
+  } catch {
+    /* Kein Platz: es bleibt, wo es ist. */
+  }
+}
+/** Abgewiesene Rohdaten (`store/quarantine.ts`). */
+export const QUARANTINE_KEY = 'kydon.quarantine.v1'
+/** «Alle Daten löschen»: auch, was für andere Konten wartet, wie bei den Sicherungen. */
+export function forgetQuarantine(): void {
+  try {
+    for (const key of Object.keys(localStorage)) if (key.startsWith(QUARANTINE_KEY)) localStorage.removeItem(key)
+  } catch {
+    /* Nichts zu löschen. */
+  }
+}
+
 /** Der Bestand eines anderen Kontos ist von diesem Gerät gelöscht: es gehört keinem mehr. */
 export function releaseStore(): void {
   adoptOldConsent()
