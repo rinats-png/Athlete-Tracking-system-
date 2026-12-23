@@ -32,6 +32,7 @@ import { formatDate, formatDuration, formatNumber, formatSigned } from '@/lib/fo
 import { formatReferenceValue, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
+import { OutlookPanel } from './OutlookPanel'
 import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
@@ -173,7 +174,7 @@ export function ResultScreen() {
             )}
             <ContextLine context={result.context} />
           </div>
-          <GoalBlock testSlug={result.testSlug} />
+          <GoalBlock key={result.testSlug} result={result} />
           <PhotoBlock
             photo={result.photo}
             onChange={(dataUrl) => setResultPhoto(result.id, dataUrl)}
@@ -243,6 +244,7 @@ export function ResultScreen() {
           }
         />
         <GroupStandingPanel result={result} />
+        <OutlookPanel result={result} />
 
         {/*
           Stufe, Benchmark und Quellen sind Nachschlagewerk und zugeklappt. Fehlt

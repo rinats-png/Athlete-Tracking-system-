@@ -1,7 +1,9 @@
+import type { RatingContext } from '@/domain/referenceSelection'
+import { judgedChange } from '@/domain/performanceAssessment'
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
 import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { confidenceScore, RECENCY_FULL_DAYS } from '@/domain/analytics'
-import { changeReport, type ChangeReport } from '@/domain/change'
+import { type ChangeReport } from '@/domain/change'
 import type { QualityPerson } from '@/domain/dataQuality'
 import { nextTests, type NextTestSuggestion } from '@/domain/nextTest'
 import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
@@ -92,7 +94,7 @@ export interface RecentChange {
  * Belegte Veränderungen («besser», «schlechter») stehen vor «im Rauschen»;
  * Erstmessungen erscheinen nicht, weil es nichts zu vergleichen gibt.
  */
-export function recentChanges(results: StoredResult[], limit = 3): RecentChange[] {
+export function recentChanges(results: StoredResult[], limit = 3, context?: RatingContext): RecentChange[] {
   const latest = new Map<string, StoredResult>()
   for (const r of results) {
     if (r.score == null) continue
@@ -100,7 +102,7 @@ export function recentChanges(results: StoredResult[], limit = 3): RecentChange[
     if (!cur || r.performedAt > cur.performedAt) latest.set(r.testSlug, r)
   }
   const all = [...latest.entries()]
-    .map(([slug, result]) => ({ slug, result, report: changeReport(results, result) }))
+    .map(([slug, result]) => ({ slug, result, report: judgedChange(results, result, context) }))
     .filter((c) => c.report.verdict !== 'first')
   const rank = (c: RecentChange) => (c.report.verdict === 'better' || c.report.verdict === 'worse' ? 0 : 1)
   return all.sort((a, b) => rank(a) - rank(b) || b.result.performedAt.localeCompare(a.result.performedAt)).slice(0, limit)
@@ -194,7 +196,7 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     hasData: scored.length > 0,
     confidence: dataConfidence(results, asOf, profile),
     coverage: assessmentCoverage(profile.disciplineId, results, asOf),
-    changes: recentChanges(results),
+    changes: recentChanges(results, 3, ratingContextOf(profile)),
     gap,
     strongest,
     nextTest: suggestions[0] ?? null,

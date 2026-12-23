@@ -267,7 +267,7 @@ test.describe('Individuelle Zielerreichung', () => {
   const ziel = (zeiten: number[], goal?: number, slug = LEER) => werte(reihe(slug, zeiten), { goal }).goal
   test('ohne Ziel nicht möglich; mit Ziel schon ab der ersten Messung, Sicherheit unbekannt', () => {
     expect(ziel([4.5])).toMatchObject({ available: false, reason: 'no_goal' })
-    expect(ziel([4.5], 4.3)).toMatchObject({ available: true, certainty: 'unknown', detectable: null, progress: { reached: false, percent: 0 }, limits: ['too_few'] })
+    expect(ziel([4.5], 4.3)).toMatchObject({ available: true, certainty: 'unknown', detectable: null, progress: { reached: false, percent: null }, limits: ['too_few'] })
   })
 
   test('knapp erreicht liegt in der Schwankung, deutlich erreicht nicht', () => {

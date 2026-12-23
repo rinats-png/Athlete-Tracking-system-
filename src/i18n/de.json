@@ -807,7 +807,7 @@
     "why": "Warum?",
     "reasons": {
       "never_measured": "Dieser Test fehlt im Profil noch ganz.",
-      "overdue": "Die letzte Messung ist älter als der eingestellte Abstand.",
+      "overdue": "Die letzte Messung ist älter als der Abstand: deine Einstellung, sonst die KYDON-Vorgabe.",
       "feeds_weak_axis": "Der Test zahlt auf die Achse mit dem grössten offenen Informationsbedarf ein.",
       "questionable_last": "Das letzte Ergebnis steht mit Vorbehalt da.",
       "reference": "Für dich gibt es eine Referenz — der Wert lässt sich einordnen.",
@@ -1788,6 +1788,7 @@
       "retest": {
         "chip": "Wiederholung fällig",
         "sub": "Zuletzt gemessen am {{date}} · Abstand {{days}} Tage",
+        "subDefault": "Zuletzt gemessen am {{date}} · Abstand {{days}} Tage (KYDON-Vorgabe)",
         "go": "Wiederholung messen"
       },
       "state": {

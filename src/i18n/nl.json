@@ -807,7 +807,7 @@
     "why": "Waarom?",
     "reasons": {
       "never_measured": "Deze test ontbreekt nog in het profiel.",
-      "overdue": "De laatste meting is ouder dan het ingestelde interval.",
+      "overdue": "De laatste meting is ouder dan het interval: jouw instelling, anders de KYDON-standaard.",
       "feeds_weak_axis": "De test voedt de as met de grootste openstaande informatiebehoefte.",
       "questionable_last": "Het laatste resultaat staat met voorbehoud.",
       "reference": "Er is een referentie voor jou — de waarde kan worden geclassificeerd.",
@@ -1788,6 +1788,7 @@
       "retest": {
         "chip": "Hertest nodig",
         "sub": "Laatst gemeten op {{date}} · interval {{days}} dagen",
+        "subDefault": "Laatst gemeten op {{date}} · interval {{days}} dagen (KYDON-standaard)",
         "go": "Opnieuw meten"
       },
       "state": {
