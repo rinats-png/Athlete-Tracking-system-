@@ -4,6 +4,7 @@ import { changeSituation, countSituations, situationFacts, situationHeadline } f
 import { mondayBrief } from '../src/domain/mondayBrief'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredData, StoredResult } from '../src/lib/store/localStore'
+import { yearReview } from '../src/domain/yearReview'
 import { weeklyReport } from '../src/domain/weeklyReport'
 import { buildPrompt, sanitizeFacts } from '../supabase/functions/_shared/phrase'
 import { readDict } from './helpers'
@@ -33,6 +34,9 @@ const FORTSCHRITT = () => weit(2, 2.01, 1.99, 2, 2.01, 2.4)
 const INNERHALB = () => cooper(2700, 2750, 2650, 2720, 2680, 2705)
 const UNBEKANNT = () => griff(50, 45)
 const ERSTE = () => reihe('plank_hold', 'durationSeconds', [90])
+
+/** Fünf Messungen auf einem Gerät, die letzte auf einem anderen. */
+const GERAETEWECHSEL = () => reihe('flying_sprint_20m', 'durationSeconds', [2.5, 2.51, 2.49, 2.5, 2.5, 2.9]).map((r, i) => ({ ...r, context: { ...r.context, equipment: i < 5 ? 'Gerät A' : 'Gerät B' } }))
 
 const OFF = { remindersEnabled: false, reminderIntervalDays: {} }
 const fakten = (results: StoredResult[]) => {
@@ -145,6 +149,21 @@ test.describe('Bildschirme', () => {
       await page.goto(weg)
       await expect(page.getByTestId(id)).toContainText('Kein beurteilter Test')
     }
+  })
+
+  test('Gerätewechsel: das Jahr nennt keinen Vergleich, keine Zahl und keinen falschen Grund', async ({ page }) => {
+    const jahr = yearReview(GERAETEWECHSEL(), [], 2026)
+    expect(jahr.changes).toEqual([])
+    expect(jahr.situations).toMatchObject({ incomparable: 1, unknown: 0, total: 1 })
+    await gemalt(page)
+    await openStore(page, bestand(GERAETEWECHSEL()))
+    await page.goto('/analyse/jahr')
+    const k = page.getByTestId('year-development')
+    await expect(k).toContainText(/kein Vergleich/i)
+    await expect(k).not.toContainText(/mindestens fünf/)
+    const gezeichnet = await karte(page)
+    expect(gezeichnet).toMatch(/noch kein Vergleich möglich/)
+    expect(gezeichnet).not.toMatch(/16,0|Schwankung noch unbekannt/)
   })
 
   test('alle Lagen zusammen in einer Woche und auf der Jahreskarte', async ({ page }) => {

@@ -909,11 +909,12 @@ für Athleten (643 → 810) liessen sich so nicht nachstellen.
 Wochenrückblick, Montagsbrief, Wochenbericht, Jahresrückblick mit Jahreskarte und Trainernachweis verneinten einen belegten Rückgang
 oder nannten Offenes «keine Veränderung» (Regel 7). Gebaut, nicht abgenommen: eine Fachfunktion (`src/domain/changeSituation.ts`) für
 Fortschritt, Rückgang, innerhalb, Schwankung unbekannt und kein Vergleich; die Zahlen gehen überall auf (`tests/veraenderung-lagen.spec.ts`). Offen:
-- Unabhängige Prüfung durch die Sitzung Regression.
+- Nachprüfung durch die Sitzung Regression: Der Jahresrückblick zeigte nach einem Gerätewechsel eine Zahl und den falschen Grund; behoben, mit Prüffall.
+- Der Wochenbericht nennt den belegten Rückgang jedem Empfänger, auch Eltern und Verband. Das ist eine Weitergabe, die der Betreiber kennen soll.
 - Der Text für das Sprachmodell (`supabase/functions/_shared/phrase.ts`) ist geändert, aber nicht ausgeliefert. Bis dahin kann die umformulierte Fassung Offenes noch «innerhalb des Messfehlers» nennen.
 - Die Jahreskarte ist aus 20fe433a übernommen; der übrige Zweig der Gestaltung nicht.
 - Stehen Fortschritt und Rückgang zusammen, wird die Karte im Wochenrückblick am Telefon lang (schmale Spalte): Gestaltung.
-- `tests/abnahme-trainer-formeln.spec.ts` («Belastung: Werte von Hand gerechnet») ist schon auf basis-12 rot, nicht durch diese Änderung.
+- `tests/abnahme-trainer-formeln.spec.ts` («Belastung: Werte von Hand gerechnet») ist schon auf basis-12 rot (veralteter Sollwert); die Koordination berichtigt ihn im gemeinsamen Stand.
 - Muttersprachliche Prüfung der neuen Sätze.
 
 ## Veränderungen gegen den Zufall (Zweig cloud/b-zufall, 23.12.)

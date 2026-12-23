@@ -63,7 +63,7 @@ export interface YearReview {
   biggestGain: YearTestChange | null
   /** Grösster belegter Rückgang — er gehört genauso dazu. */
   biggestDrop: YearTestChange | null
-  /** Alle Tests mit zwei Messungen im Jahr, stärkste Veränderung zuerst. */
+  /** Alle Tests mit zwei vergleichbaren Messungen im Jahr, stärkste Veränderung zuerst. */
   changes: YearTestChange[]
   /** Alle Tests des Jahres nach Lage; ohne zweite vergleichbare Messung im Jahr: kein Vergleich. */
   situations: SituationCounts
@@ -108,6 +108,9 @@ export function yearReview(
     // die Streuung eines Tests ist eine Eigenschaft des Tests und des
     // Athleten, keine des Kalenders.
     const { verdict, reason, changePercent, difference } = judgedBetween(results, last, [first], context)
+    const situation = changeSituation({ verdict, reason })
+    // Etwa ein Gerätewechsel: die Differenz ist keine Entwicklung. Der Test zählt unten als «kein Vergleich».
+    if (situation === 'incomparable') continue
     changes.push({
       testSlug,
       first: first.score as number,
@@ -116,7 +119,7 @@ export function yearReview(
       difference,
       up: difference > 0 !== (test.direction === 'lower_is_better'),
       proven: verdict === 'unknown_error' ? null : verdict !== 'within_noise',
-      situation: changeSituation({ verdict, reason }),
+      situation,
     })
   }
   changes.sort((a, b) => Math.abs(b.changePercent ?? 0) - Math.abs(a.changePercent ?? 0))
