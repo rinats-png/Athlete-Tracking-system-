@@ -77,3 +77,84 @@ Deutsch, 320 px, Phone, ein Arbeiter, Bau mit `scripts/cloud/bau.sh`.
 - Wie die Handballarbeit ihre Klassen tatsächlich gebildet hat.
 - Andere Bildschirme als Eingabe, Ergebnis und Bericht; andere Sprachen am Bildschirm; helles Farbschema; Trainersicht.
 - Die Teile A, C, D und E von `docs/forschung/GESETZTE-BEDINGUNGEN.md`.
+
+---
+
+# Nachtrag: Nachprüfung vom 23. Dezember 2026
+
+KI-Prüfung, keine fachliche Freigabe. Ausgangspunkt war `e02a9065` gegen `54125875`, danach `bf6c0582`, `128c9f17` und zuletzt **`fc4fae67`**. Welcher Lauf auf welchem Stand lief, steht unten.
+
+**Bestand:** Beim Einmischen der Basis ging keine Gruppe verloren und keine wurde wieder sichtbar (578 Vergleiche vorher und nachher). Mit B1 fielen genau die sechs Handballzeilen weg (572). Danach kamen drei dazu: Squat Jump Handball, Squat Jump Fussball und Wingate Erwachsene (575). Kein angebundener Eintrag trägt eine `annahme`.
+
+## B1 bis B4
+
+| Befund | Behoben | Neues Ergebnis, 320 px | Altes Ergebnis |
+|---|---|---|---|
+| B1 Handball | ja | 11 Jahre, 1,35 m: kein Vergleich, «die Quelle nennt nicht, für welches Alter genau sie gelten» | «Regel zurückgezogen», kein Vergleich |
+| B2 5-10-5 | ja | 12, 15 und 20 Jahre: «Volleyballerinnen eines Vereins, im Mittel 15 Jahre»; der Name ist in allen 8 Sprachen ohne Aufklappen sichtbar, kein Überlauf | gleicher Name, dazu «Damals verglichen mit: … 12 bis 20 Jahre» |
+| B3 10RM | ja | Bank und Front: «ohne Kniebeuge; die App misst zusätzlich eine Kniebeuge und fragt die Reihenfolge nicht ab» | gleicher Hinweis |
+| B4 Anleitung | **teilweise** | siehe N1 | entfällt |
+
+`vo2_laufband` ab 70 bleibt angebunden (75 Jahre: Vergleich da, neuer Hinweis zur Altersverteilung). Ein Eintrag mit `annahme` **und** `abgeleitet` bleibt gesperrt; mit einem künstlichen Eintrag nachgerechnet.
+
+Aus B8: «Hilfe macht den Versuch ungültig» gilt in der Quelle für alle Übungen, «iliac crests» entspricht der Quelle. Beides passt in allen 8 Sprachen.
+
+## Neue Befunde
+
+**N1, mittel: Der Vorrangsatz fehlt dort, wo am Testtag gelesen wird.** Auf der Testseite (`/tests/<test>/details`) steht er sichtbar über der Anleitung. Auf der Durchführungsseite (`/tests/<test>`) steckt er bei allen sechs Tests im zugeklappten Teil «Durchführung». Offen sichtbar ist nur die Kurzanleitung unter «Vor dem Test» (`src/features/tests/PreparationPanel.tsx`), und die passt bei drei Tests nicht zu den Varianten:
+
+- Unterarmstütz: «bis zum ersten sichtbaren Absinken der Hüfte», eine erlaubte Korrektur wird erwähnt. Band, geschlossene Füsse und die übrigen Fehler der Varianten 3 und 4 fehlen.
+- 5×5 m: Linie «berühren oder überqueren»; Variante 3 verlangt beide Füsse darüber.
+- 10/5-Sprung: ein Durchgang mit zehn Sprüngen; Variante 3 verlangt drei Durchgänge.
+
+Dazu kommt: Der Ablauf der Variante erscheint erst nach der Wahl unter «Ergebnis erfassen», also oft nach der Messung.
+Kleinste Lösung: denselben Satz auch unter die Kurzanleitung setzen, mit dem Zusatz, dass die Variante vor dem Messen zu wählen ist. Die Einzeltexte müssen dann nicht umgeschrieben werden. Ein vergessener Test wurde nicht gefunden: Bei Griffkraft, Liegestütz, modifiziertem Klimmzug und Sprung aus dem Stand nennt die Anleitung die Varianten selbst.
+
+**N2, mittel: `abgeleitet` ist eine offene Tür.** Das Schema verlangt, dass die Grenze «zwingend folgt», geprüft wird das nirgends. Ein Eintrag, der seine Annahme nur unter `abgeleitet` führt, ist gültig und angebunden (nachgerechnet). Kleinste Lösung: ein Prüffall mit der festen Liste der fünf Einträge, die `abgeleitet` tragen dürfen.
+
+**N3, gering: Zwei wirkungslose Zusicherungen** in `tests/referenzeinbau.spec.ts`. Der Prüffall (B1) sucht Handball-Kennungen mit `sprung-`, sie heissen `slj-krichen-…`; diese Zeile ist auch auf dem alten Stand grün. Wirksam ist nur die zweite. Im Prüffall zum Squat Jump wird `sel.gap` mit sich selbst verglichen.
+
+## Squat Jump Handball und Fussball, 18 bis 34 Jahre
+
+Original: 10.7717/peerj.5937. Der Verlag antwortete mit 403, gelesen wurde der offene Volltext bei PubMed Central. Werte stimmen: Handball Elite 35 ± 4 cm (n = 31), Fussball halbprofessionell 33 ± 3 cm (n = 34), beide optisch gemessen, rund 2 s gehalten.
+
+**Alter: vertretbar als Orientierung, aber keine Ableitung im strengen Sinn.** «16–34» gilt für alle 333 Männer. Daraus folgt, dass kein Handballer jünger als 16 oder älter als 34 war. Es folgt nicht, dass ein 18- oder 34-jähriger Handballer dabei war. Für die Ränder ist der Vergleich also unbelegt. Tragbar ist er, weil die App weder Rang noch Stufe zeigt und die Einschränkung offen im Gruppennamen steht: «(Alter: Spanne aller Sportarten)». Mit 17 und 35 Jahren erscheint kein Vergleich. Der Unterschied zu den ruhenden Gruppen: Dort fehlt eine Grenze ganz, hier sind beide gedruckt.
+Auflage: Das Feld `abgeleitet` sagt «folgt zwingend» und passt hier nicht. Besser ein eigener Vermerk, etwa «Spanne der Gesamtstichprobe».
+
+**Bester oder mittlerer Versuch: vertretbar.** Für die Kraft-Geschwindigkeits-Kurve nahm die Quelle «the trial with higher jump height». Für die Sprunghöhe in Tabelle 2 sagt sie es nicht ausdrücklich; der beste von zwei ist naheliegend. Die App wertet den besten von drei. Der Hinweis «nennt die Quelle nicht» stimmt und steht offen am Vergleich.
+
+## Wingate, Fussballer 22 bis 39 Jahre
+
+Original: 10.3389/fphys.2018.01619. **Die 39 steht in der Quelle**, zweimal: Zusammenfassung («a single adult age group (22–39 years old)») und Schluss («from 11 to 39 years old … from 22 to 39 years old»). Die Tabellen 2 und 3 schreiben «≥ 22» (n = 211, Mittel 27,1 Jahre). Die fünf nachgelesenen Perzentile stimmen. Die Freigabe ist richtig.
+Ein Widerspruch steht bisher nirgends: Der Methodenteil nennt Altersgruppen «from 11 to 35 years». Er gehört in `GESETZTE-BEDINGUNGEN.md`. In `EINBAU.md`, Zeile zum Wingate, steht noch «ab 22 bis 39 angenommen».
+
+## Ausnahme Cooper im Prüffall A-67
+
+**Berechtigt.** Die Ausnahme bildet eine bewusste Regel im Produkt ab (`src/domain/referenceSelection.ts`). Ohne sie schlägt der Prüffall fehl. Finnland 2011 (18 bis 21 Jahre, n = 10 808) nennt nur gezählte Anteile und stünde sonst immer hinter Finnland 18 bis 24. Ein eigener Prüffall hält die Reihenfolge für 18, 21 und 22 Jahre mit festen Kennungen fest. A-67 allein würde die Regel nicht belegen, weil er sie nachbaut.
+
+## RS-1: Regel und Referenzstand zu jedem Vergleich
+
+- **Nachweis gleich Anzeige: ja.** 55 400 Zufallsfälle über alle Tests, 18 104 mit Vergleich, 117 davon mit mehreren passenden. Getroffen wurden 574 von 575 Regeln; es fehlt eine Regel beim Kreuzheben. Keine Abweichung.
+- **Falsches «unverändert»: nie.** 11 480 Paare aus Regel und Stand gegen die Fingerabdrücke, dazu vier echte frühere Bestände (T17:00, T17:30, T18:00, T19:00): kein Fehler. Stände vor dem 22.12.2026, 12:00, aus einer neueren App oder unlesbare gelten als geändert.
+- **Falsches «geändert»: 5 Paare**, bei CMJ Mädchen 13 Jahre und Wingate Erwachsene. Harmlos.
+- **Archiv ohne Netz:** Es ist fest in den Ergebnisbildschirm eingebunden. Fehlt es, lädt der Bildschirm nicht; eine falsche Aussage entsteht nicht. Aus dem Code gelesen, nicht ohne Netz ausgeführt.
+- **Hinweis bei fehlendem Nachweis: richtig.** Alte Ergebnisse ohne Nachweis zeigen «kein früherer Referenzstand gespeichert» am Ergebnis, im Bericht und in der Analyse, in allen 8 Sprachen gleichen Sinnes und bei 320 px ohne Überlauf. Messwert und Datensatz bleiben beim Ansehen unverändert. Bei neu gespeicherten Ergebnissen kann er nach dem Code nur erscheinen, wenn es beim Speichern noch keinen Vergleich gab, etwa weil das Geburtsdatum fehlte; dann stimmt er.
+- **Bearbeiten überschreibt den Nachweis (gering).** Wer an einem alten Ergebnis «Wert korrigieren» speichert, bekommt den heutigen Stand, auch wenn sich der Wert nicht ändert (aus dem Code gelesen); der Hinweis «Damals verglichen mit …» verschwindet. Das steht so in `docs/offen.md`, und der geltende Stand ist danach lesbar. Kleinste Lösung, falls unerwünscht: bei unveränderten Werten und Messdatum den alten Nachweis behalten.
+- **B5 nur zum Teil gelöst.** Ein Hinweis kommt jetzt nur, wenn sich die eigene Regel geändert hat (Unterarmstütz mit altem Stand: kein Hinweis mehr). Hat sie sich am selben Tag geändert, steht weiter zweimal «23. Dez. 2026». Kleinste Lösung: bei gleichem Datum die Uhrzeit dazu.
+
+## Läufe
+
+Alle mit einem Arbeiter; Bildschirm Deutsch, 320 px, Phone, ausser wo Sprachen genannt sind.
+
+- `fc4fae67`, eigene Bildschirmfälle: 28 von 29. Der fehlende Fall (neues Ergebnis eintragen und den gespeicherten Nachweis lesen) scheiterte zweimal am eigenen Skript, weil Bestätigung und Messgerät fehlten; ein dritter Lauf fand wegen der Warteschlange nicht statt. Vorhandene Prüffälle: 217 von 217 (`referenzeinbau`, `umbau-refint`, `referenzmodell`, `bewertungsengine`, `messvarianten`, `referenz-klassen`), dazu 3 von 3 aus `mathematik-a` mit dem Filter «A-60|A-67».
+- `fc4fae67`, Zufalls- und Standvergleich ohne Server: 2 von 2.
+- `bf6c0582`: eigene Bildschirmfälle 43 von 43, davon 8 Sprachfälle erst im zweiten Lauf (Fehler im eigenen Skript). Vorhandene Prüffälle 167 von 167.
+- Prüffälle (B1) bis (B3): auf `54125875` 3 von 3 rot, auf `e02a9065` 3 von 3 grün. (B4): rot gegen einen Bau von `d5c196b6`, weil für `54125875` keiner gebaut wurde; dort fehlt der Satz ebenfalls im Code. Grün auf `bf6c0582` und `fc4fae67`.
+
+## Im Nachtrag nicht geprüft
+
+- Neu eintragen und gespeicherten Nachweis lesen, am Bildschirm. Belegt ist nur die gemeinsame Funktion (Zufallsfälle) und das Bearbeiten (vorhandener Prüffall).
+- Trainersicht, Kiosk und Testtag am Bildschirm; helles Farbschema.
+- Squat Jump und Wingate am Bildschirm in anderen Sprachen als Deutsch (Texte gelesen).
+- Speichern über Kiosk und Gruppentest: nur im Code gelesen, dass derselbe Nachweis entsteht.
+- Die übrige Basis in `fc4fae67`; gelesen wurden nur die Änderungen im Referenzbereich.
