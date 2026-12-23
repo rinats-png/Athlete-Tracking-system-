@@ -173,7 +173,6 @@ test('Ohne Netz bleibt die Wahl bedienbar', async ({ page, context }) => {
 
 test.describe('Mängel', () => {
   test('PR-1: Trotz belegter offener Achsen steht «Noch ist keine Lücke belegt», auch nach der Wahl', async ({ page }) => {
-    test.fail(true, 'Mangel PR-1: PlanGateScreen kennt die Wahl nicht und hält mehrere Lücken für keine')
     await lade(page, DREI)
     await page.goto('/plan/pruefung')
     await expect(knoepfe(page)).toHaveCount(3)
@@ -182,7 +181,6 @@ test.describe('Mängel', () => {
   })
 
   test('PR-2: Die Wertkarten der Übersicht reihen Achsen verschiedener Gruppen nach Höhe', async ({ page }) => {
-    test.fail(true, 'Mangel PR-2: ratedAxes sortiert Perzentile über Vergleichsgruppen hinweg und lässt die niedrigen weg')
     const folge = async (a: Achsen) => {
       await lade(page, a)
       await page.goto('/uebersicht')
@@ -195,7 +193,6 @@ test.describe('Mängel', () => {
   })
 
   test('PR-3: Eine offene Achse steht zugleich unter «Deine Stärken» und als «Niedrigster Stand»', async ({ page }) => {
-    test.fail(true, 'Mangel PR-3: comparableAxes(...).slice(0, 2) nennt bei zwei Achsen beide «Stärke», auch unter der Referenzmitte')
     await lade(page, { strength_endurance: [30, 'Gruppe A', 3], endurance: [48, 'Gruppe A', 3], relative_strength: [45, 'Gruppe B', 3], max_strength: [45, 'Gruppe C', 3], power: [45, 'Gruppe D', 3], ...TRAGEN })
     await page.goto('/analyse')
     await expect(page.getByTestId('analysis-potential')).toContainText('Kraftausdauer')
@@ -206,7 +203,6 @@ test.describe('Mängel', () => {
   })
 
   test('PR-4: Ohne Wahl nennt der Planvorschlag Tage und Daten als Grund, nicht die fehlende Wahl', async ({ page }) => {
-    test.fail(true, 'Mangel PR-4: plan-none verschweigt, dass erst ein Schwerpunkt gewählt werden muss')
     await lade(page, DREI)
     await page.goto('/plan/neu')
     await expect(page.getByTestId('plan-none')).toBeVisible()
@@ -214,7 +210,6 @@ test.describe('Mängel', () => {
   })
 
   test('PR-5: Trifft der beste Plan die gewählte Achse nicht, sagt das niemand', async ({ page }) => {
-    test.fail(true, 'Mangel PR-5: die Wahl tauscht still einen Alternativplan ein; weder dort noch beim besten Plan steht ein Bezug zur Wahl')
     await lade(page, DREI)
     await page.goto('/plan/pruefung')
     await expect(knoepfe(page)).toHaveCount(3)
