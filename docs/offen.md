@@ -7,6 +7,17 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12. — Leistungsprofil ohne Fremdvergleich (`cloud/b-profil`)
+
+Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppenansicht ([Bestand und Entwurf](design/PROFIL-BEZUGSGROESSEN.md)). Bausteine sind committet, der Einbau in fünf Bildschirme liegt als Patch bei. Nicht abgenommen.
+
+| Offen | Wartet auf |
+|---|---|
+| Patch `design/profil-bezug-einbau.patch` auf den gemeinsamen Zweig des neuen Erscheinungsbilds einspielen | Sitzung Design (Zweig und Commit) |
+| Übersicht: die Kugel zeichnet ohne jede Referenz eine gefüllte Fläche | Sitzung Design, Koordination |
+| Trainerliste, Export, Teilbild und Trainingsschwerpunkte zeigen ohne Einstufung weiter nichts | Koordination |
+| Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
+
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
 Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvariante, getrennt davon die Aussage gegen die Schwankung), Wiederholungstermin, Verweise auf selbst einstellbares Training (keine Empfehlung) und worauf ein Urteil sich stützt. Nutzt `domain/evaluation.ts` aus `cloud/b-bewertung`. Nicht abgenommen.
