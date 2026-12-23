@@ -48,7 +48,7 @@ Literatur-Messfehler.
 | SRR-Grenzen 1,80 / 1,95, Fasertyp aus SRR | nicht gefunden; publiziert nur 1,36/1,48/1,58 für männliche Elite-Mittelstreckler |
 | Zonen 65/76/87/96/102/112 % CS | nicht gefunden |
 | Riegel-Bewertung 1,04–1,06 / > 1,09 | nicht gefunden |
-| CODD-Stufen 1,25 / 1,50 s; CODD für 5-10-5 | nicht gefunden; belegt nur 505 − 10 m (kein 505 im Katalog) |
+| CODD-Stufen 1,25 / 1,50 s; CODD für 5-10-5 | nicht gefunden; belegt nur 505 − 10 m (505 seit 22.12.2026 als `agility_505`, Defizit nicht gerechnet) |
 | Samozino-Optimum mit Faktor 2,1, FV-Imbalance | Formel falsch; Originalgleichung noch nicht gegen den Anhang geprüft |
 | Handzeit +0,24 s „nach Hetzler“ | Hetzler 2008 lehnt eine Korrektur ab |
 | Dickson-/Ruffier-Klassen | keine Primärquelle |
@@ -85,5 +85,5 @@ Literatur-Messfehler.
 - Samozino-Optimum nach Originalgleichung (Anhang Samozino 2012) prüfen.
 - Normwerte, wo es sie gibt (Burpee: Podstawski 2019; Y-Balance: Plisky 2021;
   3MT: Kramer 2020), nach Prüfung des Volltexts aufnehmen.
-- 505-Test aufnehmen, dann CODD nach Nimphius 2016.
+- CODD nach Nimphius 2016 aus `agility_505` und `sprint_10m` (der 505-Test steht im Katalog, das Defizit fehlt).
 - Knee-to-Wall als Beobachtungswert (MDC 1,6–1,9 cm, Powden 2015).

@@ -110,3 +110,20 @@ test('Testtagbericht: Median mit Rundenzahl, Ausschluss mit Grund', async ({ pag
   await expect(station).toContainText('Andere oder fehlende Rundenzahl')
   await expect(station).not.toContainText('Messmethode')
 })
+
+test('Sportprofile: Begründungen ergänzter Tests ohne unbelegte Rang- und Ursachenaussagen', () => {
+  const text = readFileSync('src/data/additionReasons.ts', 'utf8')
+  for (const phrase of ['aussagekräftigere Form', 'die begrenzende Grösse', 'die begrenzende Eigenschaft', 'Abfahrten begrenzend', 'ständig gefordert', 'bestimmend.', 'bestimmende Griffform', 'mit hohem Anteil', 'ermüdet schneller', 'die verbreitetste', 'die einzige Agilitätsprobe', 'entscheidet den Zielsprint', 'zeigt Ermüdung vor', 'genauer als', 'häufiger als', 'die häufigste', 'die eigentliche Aussage', 'das Renntempo bestimmt', 'am nächsten kommt', 'hundertfach', 'hunderte Male']) expect(text, phrase).not.toContain(phrase)
+})
+
+test('Achsen mit Messwerten heissen nicht «belegt» (Balance, Stärken)', () => {
+  const words = { de: 'belegte Achsen', en: 'evidenced axes', fr: 'axes étayés', nl: 'onderbouwde assen', sv: 'belagda axlar', da: 'belagte akser', nb: 'belagte akser' }
+  for (const [lang, word] of Object.entries(words)) {
+    const extra = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8'))
+    const base = JSON.parse(readFileSync(`src/i18n/${lang}.json`, 'utf8'))
+    const find = (o: Record<string, unknown>, key: string): string[] => Object.entries(o).flatMap(([k, v]) => (k === key ? [String(v)] : v && typeof v === 'object' ? find(v as Record<string, unknown>, key) : []))
+    const texts = [...find(extra, 'balanceTooFew'), ...find(base, 'noStrengths')]
+    expect(texts, lang).toHaveLength(2)
+    for (const text of texts) expect(text, lang).not.toContain(word)
+  }
+})

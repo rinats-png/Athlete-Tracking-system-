@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { openGuest } from './helpers'
+import { isMetricShown } from '../src/domain/retiredMetrics'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { attemptContextFor } from '../src/domain/assessment'
 import { kioskSupported } from '../src/domain/kiosk'
@@ -48,7 +49,7 @@ test.describe('Versuchstabelle — Regel', () => {
       const others = t.fields.filter((f) => f.required && f.key !== context.key && f.key !== context.other && !SAME_FOR_ALL.includes(f.key))
       // Die Kennzahl selbst, oder die Last, aus der das 1RM gerechnet wird.
       // Je Seite ein Feld (K-025-1): die Kennzahl ist der schwächere Wert beider.
-      const carries = (t.slug === 'single_leg_hop' && context.key === 'hopLeftCm' && context.other === 'hopRightCm') || context.key === t.primaryMetric || ['loadKg', 'addedLoadKg'].includes(context.key)
+      const carries = (t.slug === 'single_leg_hop' && context.key === 'hopLeftCm' && context.other === 'hopRightCm') || (t.slug === 'agility_505' && context.key === 'turnLeftS' && context.other === 'turnRightS') || context.key === t.primaryMetric || ['loadKg', 'addedLoadKg'].includes(context.key)
       if (!field || !carries || others.length > 0) wrong.push(t.slug)
     }
     expect(wrong).toEqual([])
@@ -59,6 +60,13 @@ test.describe('Versuchstabelle — Regel', () => {
       if (kioskSupported(t.slug)) expect(attemptContextFor(t.slug)?.key, t.slug).toBe(t.primaryMetric)
     }
     for (const slug of WITHOUT_TABLE) expect(kioskSupported(slug), slug).toBe(false)
+  })
+
+  test('jede angezeigte Kennzahl des Katalogs hat eine Beschriftung', () => {
+    // Sonst steht auf dem Ergebnis der rohe Schlüssel («metrics.durationSeconds»).
+    const labels = de.metrics as Record<string, string>
+    const missing = TEST_CATALOG.flatMap((t) => t.derivedMetrics.filter((k) => isMetricShown(k) && !labels[k]).map((k) => `${t.slug}: ${k}`))
+    expect(missing).toEqual([])
   })
 
   test('jedes Eingabefeld des Katalogs hat eine Beschriftung', () => {
