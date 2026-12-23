@@ -16,3 +16,5 @@
 14. «Lockeres Tempo», «Anforderungslücke», Wochenziel in Kilometern: fallen sie unter Entscheidung 10? Tabelle folgt aus `cloud/b-methoden-regeln`.
 15. Aufbewahrung der Löschvermerke: 30 Tage nur für Gesundheitszeilen gelöschter Personen, erst nach einer Ergänzung überall (`docs/sprint/AUFBEWAHRUNG-90-TAGE.md`, `cloud/s-supabase`); Rechtsprüfung nötig.
 16. Im Produktionsprojekt fehlen nach Aktenlage sieben Migrationen, nicht drei: mit der lesenden Abfrage nachsehen.
+17. `taaa_test` (heute ohne sinnvolle Auswertung): auf Tritte je Intervall umstellen?
+18. Lizenz Taylor 2012 widersprüchlich angegeben: Auskunft beim Verlag, nur nach Freigabe.
