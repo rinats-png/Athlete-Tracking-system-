@@ -155,3 +155,20 @@ ausgelieferte App tut das weiterhin, bis eine neue App eingespielt ist.
   bräuchte eine Migration.
 - Ist die Sitzung abgelaufen und das Konto weg, zeigt die App die Anmeldung; das Angebot zum Räumen steht nur im Profil.
 - Ein beendetes Abo bleibt beendet, auch wenn das Löschen danach scheitert.
+
+## Kulanz nach gescheiterter Zahlung (Vorschlag, ausgeschaltet)
+
+Stand heute: Bei `past_due` zählt die Stufe **nicht** mehr, es gibt keine Frist. Auf `cloud/b-konto-abo`:
+
+- Die Meldung «Deine letzte Zahlung ist gescheitert» mit Weg ins Kundenportal erscheint sofort, auch ohne Kulanz.
+- Kulanz: beim Bau `VITE_PAYMENT_GRACE=on` (Vorgabe 7 Tage, `VITE_PAYMENT_GRACE_DAYS`), ab Beginn der Periode, in
+  der die Zahlung scheiterte. Ohne die Variable ändert sich nichts.
+- **Vor dem Einschalten:** Die serverseitigen Schranken (`coach_product_of`: Teamplätze und Zugriff der
+  Teammitglieder, Reports) kennen die Frist nicht. Dafür braucht es eine Migration; sie ist nicht geschrieben.
+- Eine E-Mail bei gescheiterter Zahlung stellt man in Stripe ein; die App verschickt nichts.
+
+## Team und Kontolöschung
+
+`delete-account` (Stufe 2) löscht ein Konto, das ein Team mit weiteren Mitgliedern leitet, nicht
+(`team_has_members`), und die Rückfrage sagt es vorher; bei eingeschaltetem Bezahlen steht dort auch, dass ein Abo
+sofort und ohne anteilige Erstattung endet. Entwurf zur Übertragung: `docs/entwuerfe/team-uebertragung.md`.
