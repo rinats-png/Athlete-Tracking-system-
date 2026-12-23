@@ -5,7 +5,8 @@ import { openGuest, PLAN_LIVE, PLAN_OFF_REASON, PLAN_ON } from './helpers'
 /**
  * Betreiberentscheidung 07, Abschnitt 2: Eine ungeprüfte KYDON-Regel schlägt
  * ausserhalb der Vorschau von sich aus keine Steigerung vor. Entlasten und der
- * eigene Wunsch bleiben in jedem Bau möglich.
+ * eigene Wunsch bleiben in `on` und `preview` möglich; in `off` gibt es gar keinen
+ * Vorschlag (`offEigenePlaene.spec.ts`).
  */
 const day = (off: number) => new Date(Date.now() + off * 86_400_000).toISOString().slice(0, 10)
 const NOW = `${day(-10)}T08:00:00.000Z`

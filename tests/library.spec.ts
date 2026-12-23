@@ -199,7 +199,7 @@ test('Mengenangaben: Einheit entscheidet über die Grenze', async () => {
 
 test.describe('Übungsdatenbank: Bildschirm', () => {
   test('ohne Schalter: die Datenbank ist offen, Programme sagen, dass der Trainingsplan nicht eingeschaltet ist', async ({ page }) => {
-    test.skip(PREVIEW, 'nur im Bau ohne Trainingsplan')
+    test.skip(PREVIEW || process.env.VITE_TRAINING_PLAN === 'on', 'nur im Bau ohne Trainingsplan')
     const { openDemo } = await import('./helpers')
     await openDemo(page)
     const off = page.getByText('Der Trainingsplan ist in dieser Fassung nicht eingeschaltet.')
