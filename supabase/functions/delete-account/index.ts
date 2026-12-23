@@ -25,7 +25,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { stripeDelete, subscriptionsToCancel } from '../_shared/stripe.ts'
+import { isEnded, isMissing, stripeDelete, stripeGet, subscriptionsToCancel } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -112,26 +112,45 @@ Deno.serve(async (req: Request) => {
   // Betreibers (docs/r11/monetarisierung.md).
   const { data: entitlementRows, error: entitlementError } = await admin
     .from('entitlements')
-    .select('status, stripe_subscription_id')
+    .select('status, stripe_subscription_id, stripe_customer_id')
     .eq('user_id', userId)
   if (entitlementError) {
     console.error('delete-account: Freischaltungen', entitlementError.message)
     return json(req, { error: 'delete_failed' }, 500)
   }
-  const subscriptions = subscriptionsToCancel(entitlementRows ?? [])
-  if (subscriptions.length > 0) {
-    const stripeKey = env('STRIPE_SECRET_KEY')
-    if (!stripeKey) {
-      console.error('delete-account: laufendes Abo, aber kein Stripe-Schlüssel')
-      return json(req, { error: 'billing_cancel_failed' }, 500)
+  const rows = entitlementRows ?? []
+  const subscriptions = subscriptionsToCancel(rows)
+  const customers = [...new Set(rows.map((r: { stripe_customer_id?: unknown }) => r.stripe_customer_id).filter((c: unknown): c is string => typeof c === 'string' && c !== ''))]
+  const stripeKey = env('STRIPE_SECRET_KEY')
+  if (subscriptions.length > 0 && !stripeKey) {
+    console.error('delete-account: laufendes Abo, aber kein Stripe-Schlüssel')
+    return json(req, { error: 'billing_cancel_failed' }, 500)
+  }
+  if (stripeKey && (subscriptions.length > 0 || customers.length > 0)) {
+    const failed = (what: string, status: number) => {
+      console.error(`delete-account: ${what}`, status)
+      return json(req, { error: 'billing_cancel_failed' }, 502)
+    }
+    // Stand je Abo, wie Stripe ihn kennt. Über den Kunden werden auch Abos
+    // gefunden, deren Zeile ein neueres derselben Stufe übernommen hat.
+    const known = new Map<string, unknown>()
+    for (const customer of customers) {
+      const res = await stripeGet(`subscriptions?customer=${encodeURIComponent(customer as string)}&status=all&limit=100`, stripeKey)
+      if (!res.ok && !isMissing(res)) return failed('Abos lesen', res.status)
+      for (const sub of (res.body.data ?? []) as { id: string; status?: unknown; metadata?: { user_id?: unknown } }[]) {
+        if (sub.metadata?.user_id === userId) known.set(sub.id, sub.status)
+      }
     }
     for (const id of subscriptions) {
+      if (known.has(id)) continue
+      const res = await stripeGet(`subscriptions/${encodeURIComponent(id)}`, stripeKey)
+      if (!res.ok && !isMissing(res)) return failed('Abo lesen', res.status)
+      if (res.ok) known.set(id, res.body.status)
+    }
+    for (const [id, status] of known) {
+      if (isEnded(status)) continue
       const res = await stripeDelete(`subscriptions/${encodeURIComponent(id)}`, stripeKey)
-      // 404: bei Stripe schon weg — das ist das gewünschte Ergebnis.
-      if (!res.ok && res.status !== 404) {
-        console.error('delete-account: Abo beenden', res.status)
-        return json(req, { error: 'billing_cancel_failed' }, 502)
-      }
+      if (!res.ok && !isMissing(res)) return failed('Abo beenden', res.status)
     }
   }
 

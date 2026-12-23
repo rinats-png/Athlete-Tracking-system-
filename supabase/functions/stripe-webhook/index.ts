@@ -26,12 +26,24 @@
 
 // @ts-expect-error — Deno-Modulauflösung.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { mayTakeOverRow, planWebhook, stripeGet, subscriptionState, verifyStripeSignature, type WebhookEvent } from '../_shared/stripe.ts'
+import { isEnded, isMissing, mayTakeOverRow, planWebhook, stripeDelete, stripeGet, stripePost, subscriptionState, verifyStripeSignature, type WebhookEvent } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno-Laufzeit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
 
 const reply = (body: unknown, status: number) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+
+/**
+ * Bezahlt, aber das Konto gibt es nicht mehr. Erstattet wird nicht von selbst:
+ * Der Fall wird für den Betreiber festgehalten, hier im Protokoll und als
+ * Vermerk bei Stripe. Nur Kennungen von Stripe.
+ */
+async function noteOrphan(admin: { rpc: (name: string, args: Record<string, unknown>) => PromiseLike<{ error: { message: string } | null }> }, detail: Record<string, unknown>) {
+  console.error('stripe-webhook: Zahlung ohne Konto, Erstattung prüfen', JSON.stringify(detail))
+  const { error } = await admin.rpc('log_security_event', { p_event: 'billing_without_account', p_detail: detail })
+  if (error) console.error('stripe-webhook: Protokoll', error.message)
+}
+const ORPHAN_NOTE = 'KYDON: Konto gelöscht, Erstattung prüfen'
 
 // @ts-expect-error — Deno-Laufzeit.
 Deno.serve(async (req: Request) => {
@@ -78,6 +90,18 @@ Deno.serve(async (req: Request) => {
       billing_interval: plan.interval,
     }
     const { error } = await admin.from('entitlements').upsert(row, { onConflict: 'user_id,product' })
+    // Fremdschlüssel verletzt: das Konto ist gelöscht.
+    if (error?.code === '23503') {
+      const object = (event.data?.object ?? {}) as Record<string, unknown>
+      const intent = typeof object.payment_intent === 'string' ? object.payment_intent : null
+      const secretKey = env('STRIPE_SECRET_KEY')
+      if (intent && secretKey) {
+        const marked = await stripePost(`payment_intents/${encodeURIComponent(intent)}`, secretKey, { 'metadata[kydon]': ORPHAN_NOTE })
+        if (!marked.ok && marked.status !== 404) return reply({ error: 'stripe_unavailable' }, 500)
+      }
+      await noteOrphan(admin, { product: plan.product, customer: plan.customer, payment_intent: intent })
+      return reply({ ok: true, ignored: 'unknown_user' }, 200)
+    }
     if (error) {
       console.error('stripe-webhook: upsert', error.message)
       return reply({ error: 'write_failed' }, 500)
@@ -140,8 +164,17 @@ Deno.serve(async (req: Request) => {
       { onConflict: 'user_id,product' },
     )
     // Fremdschlüssel verletzt: den Nutzer gibt es nicht mehr (Konto
-    // gelöscht). Kein Grund für Wiederholungen.
-    if (upsertError?.code === '23503') return reply({ ok: true, ignored: 'unknown_user' }, 200)
+    // gelöscht). Lebt das Abo noch, endet es hier — sonst buchte es weiter,
+    // ohne dass jemand kündigen könnte.
+    if (upsertError?.code === '23503') {
+      if (!isEnded(fresh.body.status)) {
+        const ended = await stripeDelete(`subscriptions/${encodeURIComponent(plan.subscriptionId)}`, secretKey, { 'cancellation_details[comment]': ORPHAN_NOTE })
+        // 500: Stripe wiederholt das Ereignis, und wir versuchen es wieder.
+        if (!ended.ok && !isMissing(ended)) return reply({ error: 'stripe_unavailable' }, 500)
+        await noteOrphan(admin, { product, customer, subscription: plan.subscriptionId })
+      }
+      return reply({ ok: true, ignored: 'unknown_user' }, 200)
+    }
     if (upsertError) {
       console.error('stripe-webhook: upsert', upsertError.message)
       return reply({ error: 'write_failed' }, 500)
