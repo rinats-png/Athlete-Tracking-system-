@@ -1265,6 +1265,7 @@
       "grant": "Samtyck",
       "withdraw": "Återkalla",
       "confirm": "Därmed raderas {{count}} poster i den här kategorin slutgiltigt. Exporten dessförinnan är din enda kopia.",
+      "endsPause": "Därmed upphör också en paus i ökningen på grund av besvär.",
       "confirmYes": "Återkalla och radera",
       "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt.",
       "open": {
@@ -4485,7 +4486,8 @@
     },
     "weekShort": "V{{n}}",
     "sessionsOfWeek": "Pass vecka {{n}}",
-    "painUnknown": "KYDON-regel, inte vetenskapligt granskad: Smärtrapporter från andra enheter syns inte här. Öka inte om du har haft ont de senaste 14 dagarna."
+    "painUnknown": "KYDON-regel, inte vetenskapligt granskad: Smärtrapporter från andra enheter syns inte här. Öka inte om du har haft ont de senaste 14 dagarna.",
+    "painNoConsent": "KYDON vet inget om besvär. Öka bara om du är fri från besvär."
   },
   "setlog": {
     "invalid": "{{field}}: endast {{min}} till {{max}}. Inget har ändrats, setet är fortfarande öppet.",

@@ -1265,6 +1265,7 @@
       "grant": "Samtyk",
       "withdraw": "Tilbagekald",
       "confirm": "Dermed slettes {{count}} poster i denne kategori endeligt. Eksporten forinden er din eneste kopi.",
+      "endsPause": "Dermed slutter også en pause i øgningen på grund af gener.",
       "confirmYes": "Tilbagekald og slet",
       "local": "Disse data bliver på din enhed. De når kun frem til andenkopien totalsikret krypteret med din frase — uden frasen forlader intet af det denne enhed. Din eksport indeholder dem fuldstændigt.",
       "open": {
@@ -4485,7 +4486,8 @@
     },
     "weekShort": "U{{n}}",
     "sessionsOfWeek": "Pas i uge {{n}}",
-    "painUnknown": "KYDON-regel, ikke videnskabeligt efterprøvet: Smertemeldinger fra andre enheder kan ikke ses her. Øg ikke, hvis du har haft smerter de seneste 14 dage."
+    "painUnknown": "KYDON-regel, ikke videnskabeligt efterprøvet: Smertemeldinger fra andre enheder kan ikke ses her. Øg ikke, hvis du har haft smerter de seneste 14 dage.",
+    "painNoConsent": "KYDON ved intet om gener. Øg kun, hvis du er uden gener."
   },
   "setlog": {
     "invalid": "{{field}}: kun {{min}} til {{max}}. Intet er ændret, sættet er stadig åbent.",

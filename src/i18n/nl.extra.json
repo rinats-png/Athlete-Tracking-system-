@@ -1265,6 +1265,7 @@
       "grant": "Toestemming geven",
       "withdraw": "Intrekken",
       "confirm": "Daarmee worden {{count}} gegevens van deze categorie definitief verwijderd. De export vooraf is je enige kopie.",
+      "endsPause": "Daarmee eindigt ook een pauze in het verhogen vanwege klachten.",
       "confirmYes": "Intrekken en verwijderen",
       "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw zin — zonder die zin verlaat er niets dit apparaat. Je export bevat ze volledig.",
       "open": {
@@ -4485,7 +4486,8 @@
     },
     "weekShort": "W{{n}}",
     "sessionsOfWeek": "Sessies in week {{n}}",
-    "painUnknown": "KYDON-regel, niet wetenschappelijk getoetst: Pijnmeldingen van andere apparaten zijn hier niet zichtbaar. Verhoog niet als je de afgelopen 14 dagen pijn had."
+    "painUnknown": "KYDON-regel, niet wetenschappelijk getoetst: Pijnmeldingen van andere apparaten zijn hier niet zichtbaar. Verhoog niet als je de afgelopen 14 dagen pijn had.",
+    "painNoConsent": "KYDON weet niets over klachten. Verhoog alleen als je klachtenvrij bent."
   },
   "setlog": {
     "invalid": "{{field}}: alleen {{min}} tot {{max}}. Er is niets gewijzigd, de set staat nog open.",

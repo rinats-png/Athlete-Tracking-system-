@@ -1265,6 +1265,7 @@
       "grant": "Consent",
       "withdraw": "Withdraw",
       "confirm": "This permanently deletes {{count}} entries in this category. An export beforehand is your only copy.",
+      "endsPause": "This also ends a pause on increases because of pain or symptoms.",
       "confirmYes": "Withdraw and delete",
       "local": "This data stays on your device. It only reaches the second copy end-to-end encrypted with your phrase — without the phrase none of it leaves this device. Your export contains it in full.",
       "open": {
@@ -4485,7 +4486,8 @@
     },
     "weekShort": "W{{n}}",
     "sessionsOfWeek": "Sessions in week {{n}}",
-    "painUnknown": "KYDON rule, not scientifically reviewed: Pain reports from other devices are not visible here. Do not increase if you had pain in the last 14 days."
+    "painUnknown": "KYDON rule, not scientifically reviewed: Pain reports from other devices are not visible here. Do not increase if you had pain in the last 14 days.",
+    "painNoConsent": "KYDON knows nothing about pain or symptoms. Only increase if you have none."
   },
   "setlog": {
     "invalid": "{{field}}: only {{min}} to {{max}}. Nothing was changed, the set is still open.",

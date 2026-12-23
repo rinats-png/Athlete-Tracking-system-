@@ -6,6 +6,9 @@ import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { painRecently } from '@/domain/adaptation'
+import { localDay } from '@/domain/diary'
+import { useLockBlocks } from '@/features/plan/useLockBlocks'
 import { allConsents, answerConsent, entryCount, grantConsent, openConsents, withdrawConsent } from '@/domain/health'
 import { HEALTH_CONSENT_VERSION, type HealthCategory } from '@/lib/store/schema'
 import { cn } from '@/lib/utils'
@@ -35,7 +38,10 @@ import { useMissing } from './useMissing'
 export function ConsentPanel({ withdrawOnly = false }: { withdrawOnly?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { health: shown, store, activeAthleteId, updateHealth } = useAppData()
+  const { health: shown, store, activeAthleteId, updateHealth, trainingBlocks } = useAppData()
+  // Mit dem Widerruf gehen die gemerkten Beschwerden. Hält eine im Plan gespeicherte Meldung die Pause, endet sie nicht.
+  const lockBlocks = useLockBlocks()
+  const endsPause = painRecently(lockBlocks, localDay()) && !painRecently(trainingBlocks, localDay())
   const { all: missing } = useMissing()
   const [confirming, setConfirming] = useState<HealthCategory | null>(null)
   // Der Bestand selbst: `shown` lässt weg, wonach hier gefragt wird.
@@ -111,6 +117,7 @@ export function ConsentPanel({ withdrawOnly = false }: { withdrawOnly?: boolean 
                 {confirming === row.category && (
                   <div className={cn('mt-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed')} role="alert">
                     <p>{t('health.consent.confirm', { count })}</p>
+                    {row.category === 'symptoms' && endsPause && <p className="mt-1" data-testid="consent-ends-pause">{t('health.consent.endsPause')}</p>}
                     <div className="mt-2 flex gap-2">
                       <Button
                         type="button"

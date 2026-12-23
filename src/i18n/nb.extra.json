@@ -1265,6 +1265,7 @@
       "grant": "Samtykk",
       "withdraw": "Trekk tilbake",
       "confirm": "Dermed slettes {{count}} oppføringer i denne kategorien endelig. Eksporten på forhånd er din eneste kopi.",
+      "endsPause": "Dermed slutter også en pause i økningen på grunn av plager.",
       "confirmYes": "Trekk tilbake og slett",
       "local": "Disse dataene blir på enheten din. De når andrekopien bare ende-til-ende-kryptert med frasen din — uten frasen forlater ingenting av det denne enheten. Eksporten din inneholder dem fullstendig.",
       "open": {
@@ -4485,7 +4486,8 @@
     },
     "weekShort": "U{{n}}",
     "sessionsOfWeek": "Økter uke {{n}}",
-    "painUnknown": "KYDON-regel, ikke vitenskapelig vurdert: Smertemeldinger fra andre enheter vises ikke her. Ikke øk hvis du har hatt smerter de siste 14 dagene."
+    "painUnknown": "KYDON-regel, ikke vitenskapelig vurdert: Smertemeldinger fra andre enheter vises ikke her. Ikke øk hvis du har hatt smerter de siste 14 dagene.",
+    "painNoConsent": "KYDON vet ingenting om plager. Øk bare hvis du er uten plager."
   },
   "setlog": {
     "invalid": "{{field}}: bare {{min}} til {{max}}. Ingenting er endret, settet er fortsatt åpent.",

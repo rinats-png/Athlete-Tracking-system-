@@ -1265,6 +1265,7 @@
       "grant": "Consentir",
       "withdraw": "Retirer",
       "confirm": "Cela supprime définitivement {{count}} entrées de cette catégorie. Un export préalable est ta seule copie.",
+      "endsPause": "Cela met aussi fin à la pause des augmentations due à des douleurs.",
       "confirmYes": "Retirer et supprimer",
       "local": "Ces données restent sur ton appareil. Elles ne rejoignent la copie de sécurité que chiffrées de bout en bout avec ta phrase — sans la phrase, rien ne quitte cet appareil. Ton export les contient intégralement.",
       "open": {
@@ -4485,7 +4486,8 @@
     },
     "weekShort": "S{{n}}",
     "sessionsOfWeek": "Séances de la semaine {{n}}",
-    "painUnknown": "Règle KYDON, non vérifiée scientifiquement : Les douleurs signalées sur d’autres appareils ne sont pas visibles ici. N’augmente pas si tu as eu des douleurs ces 14 derniers jours."
+    "painUnknown": "Règle KYDON, non vérifiée scientifiquement : Les douleurs signalées sur d’autres appareils ne sont pas visibles ici. N’augmente pas si tu as eu des douleurs ces 14 derniers jours.",
+    "painNoConsent": "KYDON ne sait rien d’éventuelles douleurs. N’augmente que si tu n’en as aucune."
   },
   "setlog": {
     "invalid": "{{field}} : uniquement de {{min}} à {{max}}. Rien n’a été modifié, la série reste ouverte.",

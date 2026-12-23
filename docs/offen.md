@@ -20,9 +20,9 @@ Umgesetzt und fachlich gegengeprüft ohne Auflage (Stand 62a28368; Barrierefreih
 
 Nur gegen den nachgestellten Server geprüft: **keine Abnahme**. Gemerkte Beschwerden gehören jetzt dem Konto nach denselben Regeln wie die laufende Einheit (`lib/pendingReports.ts`); eine abgewiesene Einheit oder Meldung bleibt liegen.
 
-| Was | Wartet auf |
-|---|---|
-| Gemerkte Beschwerden (nur auf dem Gerät) gehen mit, wenn die Kategorie «Symptome» widerrufen wird, und damit endet ihre Sperre für Steigerungen. Der Widerruf des Abgleichs lässt sie stehen, weil sein Text sagt: «diese Angaben bleiben auf diesem Gerät». Einverstanden? | Betreiber |
+Mit dem Widerruf «Symptome» gehen gemerkte Beschwerden samt ihrer Sperre, und der Dialog sagt es vorher; der Widerruf nur des Abgleichs lässt sie stehen. Ohne diese Einwilligung steht bei jeder Steigerung, dass KYDON nichts weiss (`tests/beschwerdenEinwilligung.spec.ts`).
+
+- [ ] Beschwerden, die schon an einer erledigten Einheit im Plan gespeichert sind, bleiben nach dem Widerruf «Symptome» stehen und sperren weiter bis zu 14 Tage. Sollen sie mitgehen? (Betreiber)
 
 ## Stand 23.12., mittags — Widerruf und offene Rückfragen im Abgleich (Zweig `cloud/p0-nachtrag`)
 

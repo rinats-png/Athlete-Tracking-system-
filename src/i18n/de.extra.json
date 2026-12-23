@@ -1265,6 +1265,7 @@
       "grant": "Einwilligen",
       "withdraw": "Widerrufen",
       "confirm": "Damit werden {{count}} Einträge dieser Kategorie endgültig gelöscht. Der Export vorher ist deine einzige Kopie.",
+      "endsPause": "Damit endet auch eine Pause der Steigerung wegen Beschwerden.",
       "confirmYes": "Widerrufen und löschen",
       "local": "Diese Daten bleiben auf deinem Gerät. In die Zweitschrift gehen sie nur Ende-zu-Ende-verschlüsselt mit deiner Phrase — ohne Phrase verlässt nichts davon dieses Gerät. Dein Export enthält sie vollständig.",
       "open": {
@@ -4485,7 +4486,8 @@
     },
     "weekShort": "W{{n}}",
     "sessionsOfWeek": "Einheiten in Woche {{n}}",
-    "painUnknown": "KYDON-Regel, nicht wissenschaftlich geprüft: Schmerzmeldungen von anderen Geräten sind hier nicht sichtbar. Steigere nicht, wenn du in den letzten 14 Tagen Schmerzen hattest."
+    "painUnknown": "KYDON-Regel, nicht wissenschaftlich geprüft: Schmerzmeldungen von anderen Geräten sind hier nicht sichtbar. Steigere nicht, wenn du in den letzten 14 Tagen Schmerzen hattest.",
+    "painNoConsent": "KYDON weiss nichts über Beschwerden. Steigere nur, wenn du beschwerdefrei bist."
   },
   "setlog": {
     "invalid": "{{field}}: nur {{min}} bis {{max}}. Nichts wurde geändert, der Satz ist noch offen.",
