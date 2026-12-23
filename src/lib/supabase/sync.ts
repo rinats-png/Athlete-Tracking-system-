@@ -382,12 +382,19 @@ async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Bind
   }
   const run = new Run(supabase, target, binding, rule, deletions)
   let settled = false
+  const refused = versionRefusals()
   try {
     for (let round = 0; round < ROUNDS && !settled; round++) settled = await run.round()
   } catch (error) {
     if (!(error instanceof Interrupted)) throw error
     if (holds(binding)) run.saveState(false)
     if (error instanceof PoolChanged) throw error
+    if (versionRefusals() > refused) {
+      // Misslingt auch das, bleibt die Löschung vorgemerkt; der Grund dieses Laufs ist die Abweisung.
+      await run.entombUnread().catch((e: unknown) => {
+        if (!(e instanceof Interrupted)) throw e
+      })
+    }
     return { ...run.counts(), ok: false, reason: error instanceof StorageFull ? 'storage_full' : 'unknown' }
   }
   if (!holds(binding)) return { ...run.counts(), ok: false, reason: 'unknown' }
@@ -1278,6 +1285,56 @@ class Run {
 
   // --- Schreiben --------------------------------------------------------------------------
 
+  /** Eine Person dort als gelöscht vermerken, wenn ihr Dokument noch auf `expected` steht. `false`: tut es nicht. */
+  private async entomb(id: string, at: string, expected: number, healthUpTo: string): Promise<boolean> {
+    const { base } = this
+    this.check()
+    const { data, error } = await this.supabase
+      .from('athlete_documents')
+      .update({ deleted_at: at, device_id: deletedBy(this.device, this.readTo, healthUpTo) })
+      .eq('owner_id', this.uid)
+      .eq('athlete_id', id)
+      .eq('revision', expected)
+      .select('revision')
+      .maybeSingle()
+    if (error) throw new Interrupted()
+    if (!data) return false
+    delete base.documents[id]
+    delete base.series[id]
+    this.save()
+    const { [id]: _done, ...deleted } = readSyncState().deleted
+    writeSyncState({ ...readSyncState(), deleted })
+    this.pushed += 1
+    return true
+  }
+
+  /**
+   * Der Server weist diese Fassung ab (426): Er gibt nichts mehr heraus und nimmt nur noch Löschungen. Eine Löschung darf
+   * nicht liegen bleiben, bis jemand die App erneuert, aber auch nichts mitnehmen, was hier niemand kennt. Das sagt der
+   * Zähler, der lesbar bleibt: Jede Zeile bekommt genau eine Nummer. Ist seit dem letzten Lesen jede Nummer von hier
+   * vergeben, hat niemand sonst etwas geschrieben. Sonst wartet die Löschung und wird nach dem Erneuern verglichen oder gefragt.
+   */
+  async entombUnread(): Promise<void> {
+    const { base } = this
+    const waiting = Object.entries(readSyncState().deleted).filter(([id]) => {
+      const known = base.documents[id]
+      return known && !known.skipped && !this.rereads(id) && !base.conflicts.some((c) => c.athleteId === id) && !this.target.read().athletes.some((a) => a.id === id)
+    })
+    if (this.unsure || base.cursor == null || waiting.length === 0) return
+    const { data, error } = await this.supabase.from('sync_revisions').select('revision, purged_through').eq('owner_id', this.uid).maybeSingle()
+    if (error || !data) return
+    const upTo = Number(data.revision)
+    const mine = new Set([...Object.values(base.documents).map((d) => d.revision), ...Object.values(base.series).flatMap((rows) => Object.values(rows).map(([revision]) => revision))])
+    for (let r = base.cursor + 1; r <= upTo; r++) if (!mine.has(r)) return
+    if (Number(data.purged_through) > base.cursor) return
+    this.readTo = upTo
+    for (const [id, at] of waiting) {
+      const known = base.documents[id]
+      const health = await this.healthOf(id)
+      if (health.unknown === '' || health.unknown === known.confirmedHealth) await this.entomb(id, at, known.revision, health.upTo)
+    }
+  }
+
   /** `false`: jemand war schneller, der Lauf beginnt von vorn. */
   private async push(plan: PushPlan): Promise<boolean> {
     const { base, supabase, uid } = this
@@ -1293,26 +1350,7 @@ class Run {
         clean = false
         continue
       }
-      this.check()
-      const { data, error } = await supabase
-        .from('athlete_documents')
-        .update({ deleted_at: t.at, device_id: deletedBy(this.device, this.readTo, health.upTo) })
-        .eq('owner_id', uid)
-        .eq('athlete_id', t.id)
-        .eq('revision', t.expected)
-        .select('revision')
-        .maybeSingle()
-      if (error) throw new Interrupted()
-      if (!data) {
-        clean = false
-        continue
-      }
-      delete base.documents[t.id]
-      delete base.series[t.id]
-      this.save()
-      const { [t.id]: _done, ...deleted } = readSyncState().deleted
-      writeSyncState({ ...readSyncState(), deleted })
-      this.pushed += 1
+      if (!(await this.entomb(t.id, t.at, t.expected, health.upTo))) clean = false
     }
 
     // Zeitreihen aus einem alten Dokument zuerst in ihre Zeilen: das neue trägt sie nicht mehr.
