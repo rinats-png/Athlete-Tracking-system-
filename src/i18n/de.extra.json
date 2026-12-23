@@ -17,6 +17,13 @@
       "low_source_quality": "Die Quelle ist für einen Vergleich nur eingeschränkt belastbar.",
       "machine_read": "Die Werte wurden maschinell aus der Quelle gelesen und noch nicht von einem Menschen geprüft."
     },
+    "deviation": {
+      "pull_up_max_reps": "Ablauf weicht ab: In der Quelle wurde an einem Balken gezogen, nicht an einer Stange.",
+      "vertical_jump_reach": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Zahl der Versuche noch Wertung und Armschwung.",
+      "judogi_chin_up_reps": "Ablauf weicht ab: Die Quelle zählt bei grösster Beugung im Ellbogen, die App erst mit dem Kinn über der Griffhöhe.",
+      "shuttle_5x5m": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Zeitmessung noch Start.",
+      "seated_med_ball_throw": "Ablauf weicht ab: In der Quelle zählt der beste von zwei Versuchen, in der App von drei. Beinstellung und Messpunkt nennt sie nicht."
+    },
     "rank": "Rang etwa {{rank}} von 100, möglich sind {{from}} bis {{to}}",
     "rankNote": "Der Bereich berücksichtigt nur die Zahl der Personen in der Gruppe, nicht die Schwankung deiner Messung."
   },

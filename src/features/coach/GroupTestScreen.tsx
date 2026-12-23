@@ -338,7 +338,8 @@ export function GroupTestScreen() {
               {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
             </dl>
             <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>
-            <Button variant="outline" size="sm" className="mt-3" onClick={() => setWritten(null)}>
+            {/* Ein Doppeltipp auf «Speichern» trifft quer diesen Knopf: der zweite Tipp zählt nicht. */}
+            <Button variant="outline" size="sm" className="mt-3" onClick={(e) => { if (e.detail < 2) setWritten(null) }}>
               {t('group.nextStation')}
             </Button>
           </div>

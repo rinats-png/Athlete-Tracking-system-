@@ -55,7 +55,18 @@ const BEOBACHTER = () => {
  * Verstöße, die den Worker betreffen. «script-src eval» kommt nicht vom Band: zod prüft einmal
  * mit `new Function("")`, ob es Code erzeugen darf (`allowsEval`, abgefangen) — mit und ohne Worker.
  */
-const workerVerstoesse = (v: string[]) => v.filter((x) => !/^script-src(-elem)? eval\b/.test(x))
+const workerVerstoesse = (v: string[]) => v.filter((x) => !/^script-src(-elem)? eval\b/.test(x) && !anPlatzhalter(x))
+
+/**
+ * Der Prüfbau (`scripts/cloud/bau.sh`) kennt nur einen Platzhalter-Server. Die CSP der Auslieferung
+ * nennt ihn zu Recht nicht, also meldet sie dessen Anfragen. Ausgenommen ist genau diese Herkunft
+ * und nur `connect-src`; jede andere Adresse und jede andere Regel bleibt ein Verstoß.
+ */
+const PLATZHALTER = 'https://kydon-pruefung-platzhalter.supabase.co'
+const anPlatzhalter = (x: string) => {
+  const [regel, uri] = x.split(' ')
+  return regel === 'connect-src' && URL.canParse(uri) && new URL(uri).origin === PLATZHALTER
+}
 
 type Log = { angelegt: number; beendet: number; fehler: number; auftraege: BandJob[]; ergebnisse: unknown[]; verstoesse: string[] }
 const log = (page: Page) => page.evaluate(() => (window as unknown as { __worker: Log }).__worker)
@@ -127,6 +138,27 @@ test.describe('R12.19e: Fehlerband im Worker', () => {
     expect(workerVerstoesse((await log(p2)).verstoesse)).toEqual([])
     expect(ohneWorker).toBe(mitWorker)
     await ctx.close()
+  })
+
+  test('Gegenfall: nur die Platzhalter-Adresse des Prüfbaus ist ausgenommen, jeder andere Verstoß bleibt', async ({ page }) => {
+    await mitCsp(page)
+    await page.addInitScript(BEOBACHTER)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    const fremd = [
+      'https://kydon-pruefung-platzhalter.supabase.co.fremd.example/a',
+      'https://fremd.example/kydon-pruefung-platzhalter.supabase.co',
+      'http://kydon-pruefung-platzhalter.supabase.co:81/a',
+      'https://anderes-projekt.supabase.co/auth/v1/user',
+    ]
+    await page.evaluate(async (ziele) => {
+      for (const z of ziele) await fetch(z).catch(() => {})
+    }, [`${PLATZHALTER}/gegenfall`, ...fremd])
+    const alle = async () => (await log(page)).verstoesse
+    // Die CSP hat wirklich alle fünf gemeldet, auch den Platzhalter.
+    for (const z of [`${PLATZHALTER}/gegenfall`, ...fremd]) await expect.poll(alle).toContain(`connect-src ${z}`)
+    expect(workerVerstoesse(await alle()).sort()).toEqual(fremd.map((z) => `connect-src ${z}`).sort())
+    // Dieselbe Adresse unter einer anderen Regel zählt weiter.
+    expect(workerVerstoesse([`script-src-elem ${PLATZHALTER}/x.js`, 'worker-src blob'])).toHaveLength(2)
   })
 
   test('«Abbrechen» während des Bandes beendet den Worker', async ({ page }) => {

@@ -17,6 +17,13 @@
       "low_source_quality": "De bron is maar beperkt betrouwbaar voor een vergelijking.",
       "machine_read": "De waarden zijn automatisch uit de bron gelezen en nog niet door een mens gecontroleerd."
     },
+    "deviation": {
+      "pull_up_max_reps": "Andere uitvoering: in de bron werd aan een balk opgetrokken, niet aan een stang.",
+      "vertical_jump_reach": "Uitvoering niet volledig bekend: de bron vermeldt geen aantal pogingen, beoordeling of armzwaai.",
+      "judogi_chin_up_reps": "Andere uitvoering: de bron telt bij maximale buiging van de elleboog, de app pas met de kin boven greephoogte.",
+      "shuttle_5x5m": "Uitvoering niet volledig bekend: de bron vermeldt geen tijdmeting en geen startwijze.",
+      "seated_med_ball_throw": "Andere uitvoering: de bron neemt de beste van twee pogingen, de app de beste van drie. Beenpositie en meetpunt vermeldt ze niet."
+    },
     "rank": "Rang ongeveer {{rank}} van 100, mogelijk is {{from}} tot {{to}}",
     "rankNote": "Het bereik houdt alleen rekening met het aantal personen in de groep, niet met de schommeling van je meting."
   },

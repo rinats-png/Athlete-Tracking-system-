@@ -2303,7 +2303,8 @@
     "pattern": {
       "body": "En {{open}} de {{covered}} atletas, «{{axis}}» está por debajo del requisito de la disciplina. Es una observación sobre el grupo, no una causa.",
       "none": "Sin patrón: ningún eje en el que al menos 4 atletas y la mitad de los clasificados estén por debajo del requisito.",
-      "title": "Patrón en el equipo"
+      "title": "Patrón en el equipo",
+      "unknown": "Aún no determinable."
     },
     "priority": {
       "all": "Todos los atletas",

@@ -2303,7 +2303,8 @@
     "pattern": {
       "body": "Bei {{open}} von {{covered}} Athleten liegt «{{axis}}» unter der Anforderung der Disziplin. Das ist eine Beobachtung über die Gruppe, keine Ursache.",
       "none": "Kein Muster: keine Achse, auf der mindestens 4 Athleten und die Hälfte der Eingeordneten unter der Anforderung liegen.",
-      "title": "Muster im Team"
+      "title": "Muster im Team",
+      "unknown": "Noch nicht ermittelbar."
     },
     "priority": {
       "all": "Alle Athleten",
