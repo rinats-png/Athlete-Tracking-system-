@@ -21,7 +21,7 @@ export const sechsNochmal = () => psql('-f', `${process.env.EINSPIEL_DIR}/offene
 export function bWeg() {
   if (!hatB()) return
   psql('-c', [
-    ...['athlete_documents', 'athlete_series', 'health_entries', 'shared_checkins', 'plan_assignments', 'sync_revisions'].map((t) => `drop trigger a_refuse_deleted on public.${t};`),
+    ...['athlete_documents', 'athlete_series', 'health_entries', 'shared_checkins', 'plan_assignments', 'sync_revisions', 'calendar_feeds'].map((t) => `drop trigger a_refuse_deleted on public.${t};`),
     'drop trigger accounts_data_deleted on public.accounts; drop trigger profiles_data_deleted on public.profiles;',
   ].join(' '))
   sechsNochmal()

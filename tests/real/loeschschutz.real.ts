@@ -1,3 +1,4 @@
+import { createHash, randomBytes } from 'node:crypto'
 import { expect, test } from '@playwright/test'
 import { abgleichen, anmelden, bestand, entscheiden, konflikte, messen, tagebuch, type Geraet } from './geraet'
 import { bestandSetzen, nachgleichen } from './handgriffe'
@@ -235,6 +236,69 @@ test('B6 mit B: Registrierung, Sperre und Weiternutzen über den echten Dienst, 
     expect.soft(r.danach.seit).toBe(r.geraeumt.seit)
     expect.soft(r.ganzWeg).toEqual([200, false, 0])
   }
+})
+
+test('B7 mit B: nach dem Löschen gilt keine alte Zusage, Einladung und Kalender-Adresse mehr; das Nachbarkonto behält alles', async () => {
+  test.skip(!process.env.REAL_KALENDER, 'REAL_KALENDER fehlt: Adresse der laufenden Function calendar-feed')
+  test.setTimeout(300_000)
+  stelle(true)
+  const spaeter = new Date(Date.now() + 86_400_000).toISOString()
+  const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n'
+  const schluessel = () => randomBytes(32).toString('base64url')
+  const abo = (k: Konto, t: string) => anfrage(k.token, 'POST', '/rest/v1/calendar_feeds?on_conflict=user_id', { user_id: k.id, token_hash: createHash('sha256').update(t).digest('hex'), ics }, { prefer: 'resolution=merge-duplicates,return=representation' })
+  const abruf = async (t: string) => (await fetch(`${process.env.REAL_KALENDER}/calendar-feed?t=${t}`)).status
+  const termine = async (k: Konto) => [
+    (await anfrage(k.token, 'POST', '/rest/v1/push_due', { user_id: k.id, due_at: spaeter })).status,
+    (await anfrage(k.token, 'POST', '/rest/v1/push_agenda', { user_id: k.id, kind: 'competition', due_at: spaeter })).status,
+    (await anfrage(k.token, 'POST', '/rest/v1/push_training', { user_id: k.id, due_at: spaeter })).status,
+  ]
+  const zusage = (k: Konto, mehr = {}) => anfrage(k.token, 'POST', '/rest/v1/ai_consents', { user_id: k.id, version: '1', ...mehr })
+  const stand = (k: Konto) => sql(`select
+    (select count(*)::int from public.ai_consents where user_id = '${k.id}' and withdrawn_at is null) as ki,
+    (select count(*)::int from public.ai_consents where user_id = '${k.id}' and withdrawn_at is not null) as ki_widerruf,
+    (select count(*)::int from public.team_invites i join public.teams t on t.id = i.team_id where t.owner_id = '${k.id}' and i.accepted_at is null) as offen,
+    (select count(*)::int from public.calendar_feeds where user_id = '${k.id}') as kalender,
+    (select count(*)::int from public.health_connections where user_id = '${k.id}') as quellen,
+    (select count(*)::int from public.push_due where user_id = '${k.id}') + (select count(*)::int from public.push_agenda where user_id = '${k.id}') + (select count(*)::int from public.push_training where user_id = '${k.id}') as termine,
+    (select count(*)::int from public.push_subscriptions where user_id = '${k.id}') as geraete`)[0]
+  const einrichten = async (k: Konto, t: string, mehr = {}) => {
+    ausfuehren(`with t as (insert into public.teams (owner_id, name) values ('${k.id}', 'x') on conflict (owner_id) do update set name = 'x' returning id)
+      insert into public.team_invites (team_id, token_hash) select id, 'offen-${k.id}' from t;
+      insert into public.health_connections (user_id, provider) values ('${k.id}', 'health_connect');
+      insert into public.push_subscriptions (user_id, endpoint, p256dh, auth) values ('${k.id}', 'https://127.0.0.1/${k.id}', 'x', 'x')`)
+    return [(await zusage(k, mehr)).status, (await abo(k, t)).status, ...(await termine(k))]
+  }
+  const wer = { gilt: await konto('b7g'), widerrufen: await konto('b7w'), nachbar: await konto('b7n') }
+  const t = { gilt: schluessel(), widerrufen: schluessel(), nachbar: schluessel(), neu: schluessel(), ungelesen: schluessel() }
+  const angelegt = [await einrichten(wer.gilt, t.gilt), await einrichten(wer.widerrufen, t.widerrufen, { withdrawn_at: new Date().toISOString() }), await einrichten(wer.nachbar, t.nachbar)]
+  const vorher = { gilt: stand(wer.gilt), widerrufen: stand(wer.widerrufen), nachbar: stand(wer.nachbar), abruf: [await abruf(t.gilt), await abruf(t.nachbar)] }
+  for (const k of [wer.gilt, wer.widerrufen]) ausfuehren(`select public.begin_account_deletion('${k.id}')`)
+  // Der Function zum ersten Mal vorgelegt: sie führt die Abrufzeit nach, was die Sperre ablehnt. Ausliefern muss sie trotzdem.
+  const gesperrt = { aboNeu: (await abo(wer.gilt, t.neu)).status, abruf: await abruf(t.widerrufen) }
+  for (const k of [wer.gilt, wer.widerrufen]) ausfuehren(`select public.delete_account_data('${k.id}')`)
+  const geraeumt = { gilt: stand(wer.gilt), widerrufen: stand(wer.widerrufen), nachbar: stand(wer.nachbar), abrufSofort: await abruf(t.gilt), aboNeu: (await abo(wer.gilt, t.neu)).status }
+  // Was ein noch angemeldetes Gerät während der Sperre schreiben kann.
+  const waehrend = { termine: await termine(wer.gilt), ki: (await zusage(wer.gilt)).status, stand: stand(wer.gilt) }
+  // Die Function merkt sich eine Antwort bis zu einer Minute.
+  await new Promise((fertig) => setTimeout(fertig, 61_000))
+  const nachMinute = { gilt: await abruf(t.gilt), widerrufen: await abruf(t.widerrufen), nachbar: await abruf(t.nachbar) }
+  const weiter = [(await rpc(wer.gilt.token, 'resume_account')).status, (await rpc(wer.widerrufen.token, 'resume_account')).status]
+  const danach = { gilt: stand(wer.gilt), widerrufen: stand(wer.widerrufen), aboNeu: (await abo(wer.gilt, t.ungelesen)).status, abrufNeu: await abruf(t.ungelesen), abrufAlt: await abruf(t.gilt) }
+  const ganzWeg = [(await anfrage(wer.gilt.token, 'POST', '/functions/v1/delete-account')).status, gibtEs(wer.gilt.id), stand(wer.gilt)]
+  festhalten('b7', { angelegt, vorher, gesperrt, geraeumt, waehrend, nachMinute, weiter, danach, ganzWeg })
+  const voll = { ki: 1, ki_widerruf: 0, offen: 1, kalender: 1, quellen: 1, termine: 3, geraete: 1 }
+  const leer = { ki: 0, ki_widerruf: 0, offen: 0, kalender: 0, quellen: 0, termine: 0, geraete: 1 }
+  expect(vorher, 'Ausgangslage').toEqual({ gilt: voll, widerrufen: { ...voll, ki: 0, ki_widerruf: 1 }, nachbar: voll, abruf: [200, 200] })
+  expect.soft(gesperrt).toEqual({ aboNeu: 403, abruf: 200 })
+  expect.soft(geraeumt.gilt).toEqual(leer)
+  expect.soft(geraeumt.widerrufen, 'der Widerruf bleibt').toEqual({ ...leer, ki_widerruf: 1 })
+  expect.soft(geraeumt.nachbar, 'das Nachbarkonto').toEqual(voll)
+  expect.soft(geraeumt.aboNeu).toBe(403)
+  expect.soft(nachMinute).toEqual({ gilt: 404, widerrufen: 404, nachbar: 200 })
+  expect.soft(weiter).toEqual([204, 204])
+  expect.soft([danach.gilt.ki_widerruf, danach.gilt.offen, danach.gilt.kalender, danach.gilt.quellen]).toEqual([0, 0, 0, 0])
+  expect.soft([danach.aboNeu, danach.abrufNeu, danach.abrufAlt]).toEqual([201, 200, 404])
+  expect.soft(ganzWeg).toEqual([200, false, { ...leer, geraete: 0 }])
 })
 
 test.describe('B5 delete-account mit dem zusätzlichen Aufruf', () => {
