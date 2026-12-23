@@ -9,6 +9,13 @@
  ],
  "node": "v22.24.0",
  "playwright": "1.62.1",
- "status": "läuft",
- "am": "2026-12-23T17:23Z"
+ "status": "fertig",
+ "am": "2026-12-23T17:26Z",
+ "rc": 1,
+ "summe": "4 failed, 2 skipped, 153 passed",
+ "rot": [
+  "tests/health-crypto.spec.ts:223:3",
+  "tests/zusage.spec.ts:435:3",
+  "tests/zusage.spec.ts:454:1"
+ ]
 }
