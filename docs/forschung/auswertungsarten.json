@@ -66,9 +66,9 @@
     "grace": "Selbst gemeldete Zeiten, Personenzahl je Workout fehlt",
     "row_30s_power": "Lizenzangaben widersprechen sich; die Spitze ist dort das Mittel der fünf stärksten Schläge",
     "row_1000m": "Nur 16 Männer und 12 Frauen, gezeigt wird erst ab 30; dazu unmögliche Wattwerte",
-    "critical_speed_run": "Smyth 2020 schätzt aus Trainingsdaten und steht unter CC BY-NC-ND; Barbosa 2025 (10.1016/j.jbmt.2024.12.027) ist nur als Kurzfassung lesbar",
+    "critical_speed_run": "Smyth 2020 (10.1249/mss.0000000000002412) schätzt aus Trainingsdaten und steht unter CC BY-NC-ND; Follador 2020 (10.1080/02640414.2020.1847504) und Barbosa 2025 (10.1016/j.jbmt.2024.12.027) sind nur als Kurzfassung lesbar",
     "run_3min_all_out": "Nur Kurzfassungen lesbar, keine offene Lizenz",
-    "run_5min_mas": "Berthon 1997 ist nur als Kurzfassung lesbar, keine offene Lizenz",
+    "run_5min_mas": "Berthon 1997 (10.1007/s004210050153) ist nur als Kurzfassung lesbar, Samardzija 1988 (Masterarbeit ohne DOI) nicht abrufbar; beide ohne offene Lizenz",
     "overhead_press_1rm": "Nur Kurzfassung lesbar, keine offene Lizenz"
   },
   "orientierung_bedarf": {

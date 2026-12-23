@@ -15,7 +15,7 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 |---|---|
 | 47 bedingte Orientierungen einzeln geprüft: 23 bleiben mit benanntem Bedarf, 24 gestrichen; bis auf `bosco_jump_60s` gegengelesen oder abgeglichen, alles KI-Lesung | Fachliche Prüfung |
 | Neun gezeigte Vergleiche mit offener Frage zum Ablauf: Anleitung angleichen (`plank_hold`, `strength_10rm`, `multiple_jump_test`), ausblenden (`farmers_carry`) oder Hinweis zeigen (`pull_up_max_reps`, `vertical_jump_reach`, `judogi_chin_up_reps`, `shuttle_5x5m`, `seated_med_ball_throw`)? Dazu sechs gebündelte Fragen in `gegenpruefung.md` auf `cloud/b-recherche` | Betreiber |
-| Falsch zugeordnete DOI in `teststatus.json`: `critical_speed_run` und `run_5min_mas` | Sitzung Referenzen |
+| DOI in `teststatus.json` für `critical_speed_run` und `run_5min_mas`: berichtigt auf `cloud/b-referenzen-auflagen` (bc4a9872), hier erst nach dem Zusammenführen; danach `npm run status:auswertungen -- --stand` | Koordination (Zusammenführen) |
 | Sollen 54 Studiengruppen ihr Viertel in Worten nennen? 12 davon (Pratt) als empirischer Vergleich statt Orientierung? | Betreiber |
 | Griffkraft (Tomkinson) als erste Norm: simulierte Daten zulässig, zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
 | Rang zwischen den Marken («P62») oder nur der Bereich? `BenchmarkRow.tsx` zeigt heute den Rang. Beide Fassungen liegen bereit (`src/domain/rankDisplay.ts`) | Betreiber |
