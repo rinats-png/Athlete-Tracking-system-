@@ -7034,7 +7034,7 @@
   "insights": {
     "findings": "Anmärkningsvärda axlar",
     "findingsHint": "Axlar tydligt över eller under dina övriga.",
-    "noFindings": "Ingen axel ligger tydligt över eller under de andra. Utsagan kräver minst tre axlar med mätvärden — med två är en alltid den svagare.",
+    "noFindings": "Inget fynd just nu. Endast axlar med en nivå jämförs; det krävs minst tre.",
     "findingsMethod": "Varje axel jämförs med medelvärdet av de övriga, inte med totalmedelvärdet: annars drar en svag axel ner sin egen referens. KYDON-regel, inte vetenskapligt granskad: En axel namnges från ett gap på 10 poäng till de övriga. Omätta axlar visas inte — en saknad mätning är inte en svag prestation.",
     "limiterGap": "ligger {{gap}} poäng under dina övriga axlar",
     "strengthGap": "ligger {{gap}} poäng över dina övriga axlar",

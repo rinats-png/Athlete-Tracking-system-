@@ -96,7 +96,7 @@ export function TodayWeek({ strip }: { strip: WeekStrip }) {
           <ChevronRight size={16} aria-hidden className="text-ink-muted" />
         </span>
         <span className="text-[14px] text-ink-secondary tabular-nums" data-testid="today-week-count">
-          {strip.planned != null ? t('athleteToday.hero.weekCount', { done: strip.done, planned: strip.planned }) : t('athleteToday.hero.weekCountNoPlan', { done: strip.done })}
+          {strip.planned != null ? t('athleteToday.hero.weekCount', { done: strip.done, planned: strip.planned }) : t('athleteToday.hero.weekCountNoPlan', { count: strip.done })}
         </span>
       </span>
       <span className="mt-3 grid grid-cols-7 gap-1.5">
@@ -113,7 +113,7 @@ export function TodayWeek({ strip }: { strip: WeekStrip }) {
               )}
             >
               <span className="font-medium">{wd(d.date)}</span>
-              {done ? <Check size={14} strokeWidth={2.6} className="mt-0.5 text-[var(--good)]" aria-label={t('athleteToday.hero.weekCountNoPlan', { done: d.done })} /> : d.isToday ? <span aria-hidden className="mt-1 size-1.5 rounded-full bg-[var(--k-signal-note)]" /> : d.planned > 0 ? <span aria-hidden className="mt-1 size-1.5 rounded-full bg-ink-muted/50" /> : <span className="mt-1 h-1.5" />}
+              {done ? <Check size={14} strokeWidth={2.6} className="mt-0.5 text-[var(--good)]" aria-label={t('athleteToday.hero.weekCountNoPlan', { count: d.done })} /> : d.isToday ? <span aria-hidden className="mt-1 size-1.5 rounded-full bg-[var(--k-signal-note)]" /> : d.planned > 0 ? <span aria-hidden className="mt-1 size-1.5 rounded-full bg-ink-muted/50" /> : <span className="mt-1 h-1.5" />}
             </span>
           )
         })}

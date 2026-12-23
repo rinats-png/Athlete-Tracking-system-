@@ -7034,7 +7034,7 @@
   "insights": {
     "findings": "Auffälligkeiten",
     "findingsHint": "Achsen, die deutlich über oder unter deinen übrigen liegen.",
-    "noFindings": "Keine Achse liegt deutlich über oder unter den anderen. Für diese Aussage braucht es mindestens drei Achsen mit Messwerten — bei zweien ist die eine immer die schwächere.",
+    "noFindings": "Zurzeit kein Befund. Verglichen werden nur Achsen mit Einstufung; es braucht mindestens drei davon.",
     "findingsMethod": "Verglichen wird jede Achse gegen das Mittel der übrigen, nicht gegen das Gesamtmittel: sonst zieht eine schwache Achse ihren eigenen Bezugswert mit nach unten. KYDON-Regel, nicht wissenschaftlich geprüft: Eine Achse wird ab 10 Punkten Abstand zu den übrigen genannt. Ungemessene Achsen erscheinen nicht — fehlende Messung ist keine schwache Leistung.",
     "limiterGap": "liegt {{gap}} Punkte unter deinen übrigen Achsen",
     "strengthGap": "liegt {{gap}} Punkte über deinen übrigen Achsen",

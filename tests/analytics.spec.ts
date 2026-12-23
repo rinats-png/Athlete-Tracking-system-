@@ -284,7 +284,7 @@ test.describe('Belastbarkeit', () => {
 })
 
 test.describe('Analyse-Bildschirm', () => {
-  test('zeigt Belastbarkeit, Ausgewogenheit und Terminvergleich', async ({ page }) => {
+  test('zeigt Belastbarkeit und Terminvergleich', async ({ page }) => {
     const { openDemo } = await import('./helpers')
     await openDemo(page)
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })

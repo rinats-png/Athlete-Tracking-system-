@@ -47,7 +47,8 @@ export function YearReviewScreen() {
     [data.results, data.assessments, year, data.profile],
   )
   const axes = useMemo(
-    () => radarProfile(data.results, 'population', new Date(`${year}-12-31T23:59:59Z`), data.profile.disciplineId, ratingContextOf(data.profile)),
+    // Nur Messungen dieses Jahres: «4 von 5 Achsen gemessen» steht unter der Jahreszahl.
+    () => radarProfile(data.results.filter((r) => yearOf(r.performedAt) === year), 'population', new Date(`${year}-12-31T23:59:59Z`), data.profile.disciplineId, ratingContextOf(data.profile)),
     [data.results, year, data.profile],
   )
   const sport = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : null
@@ -67,26 +68,29 @@ export function YearReviewScreen() {
           test: pick(getTest(gain.testSlug)?.shortName, locale) ?? gain.testSlug,
           change: formatChange(gain.testSlug, gain, locale),
         })
-      : t('year.cardSentenceNone')
+      : // Ohne bekannte Schwankung ist auch «keine Veränderung» kein Befund (Regel 7).
+        t(review.changes.length > 0 && review.changes.every((c) => c.proven === null) ? 'year.cardSentenceOpen' : 'year.cardSentenceNone')
     drawPerformanceCard(canvas, {
       locale,
       title: pick(sport?.name, locale) ?? t('year.generalProfile'),
       subtitle: String(review.year),
       coverage: t('radar.measured', { count: axes.filter((a) => a.hasData).length, total: axes.length }),
+      measured: axes.filter((a) => a.hasData).map((a) => axisLabel(a.axisId, t, locale)),
       axes: axes.map((axis) => ({ label: axisLabel(axis.axisId, t, locale), score: axis.score })),
       changes: review.changes.slice(0, 6).map((change) => ({
         label: pick(getTest(change.testSlug)?.shortName, locale) ?? change.testSlug,
         percent: change.changePercent,
         change: formatChange(change.testSlug, change, locale),
         up: change.up,
-        proven: change.proven === true,
+        proven: change.proven,
       })),
       sentence,
       footer: t('year.cardFooter', { results: review.results, year: review.year }),
-      caveat: t('year.cardCaveat'),
+      caveat: [...(axes.some((a) => a.score != null) ? [t('year.cardAxesNote')] : []), t('year.cardCaveat')].join(' '),
       labels: {
         proven: t('year.cardProven'),
         withinNoise: t('year.cardWithinNoise'),
+        open: t('year.cardOpen'),
         profile: t('year.cardProfile'),
         changes: t('year.development'),
       },

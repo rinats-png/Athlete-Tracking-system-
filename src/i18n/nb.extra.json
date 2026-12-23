@@ -7034,7 +7034,7 @@
   "insights": {
     "findings": "Akser som skiller seg ut",
     "findingsHint": "Akser tydelig over eller under de andre.",
-    "noFindings": "Ingen akse ligger tydelig over eller under de andre. Denne uttalelsen krever minst tre akser med målinger — med to er én alltid den svakeste.",
+    "noFindings": "Ingen funn akkurat nå. Bare akser med et nivå sammenlignes; det trengs minst tre av dem.",
     "findingsMethod": "Hver akse sammenlignes med snittet av de andre, ikke med totalsnittet: ellers drar en svak akse ned sin egen referanse. KYDON-regel, ikke vitenskapelig vurdert: En akse nevnes fra et gap på 10 poeng til de andre. Umålte akser vises ikke — en manglende måling er ikke en svak prestasjon.",
     "limiterGap": "ligger {{gap}} poeng under dine andre akser",
     "strengthGap": "ligger {{gap}} poeng over dine andre akser",

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { axisCoverage, unratedAxesBlocking } from '../src/domain/performanceScore'
 import type { RadarAxis } from '../src/types/domain'
@@ -38,5 +39,41 @@ test.describe('Achsen statt Gesamtwert', () => {
       await page.goto(path, { waitUntil: 'networkidle' })
       expect(await page.getByRole('main').innerText(), path).not.toMatch(VERBOTEN)
     }
+  })
+})
+
+test.describe('Leertexte und Jahreskarte versprechen nichts', () => {
+  test('der leere Befund behauptet keinen Vergleich, der nicht stattfand', () => {
+    for (const sprache of ['de', 'en', 'es', 'fr', 'nl', 'da', 'nb', 'sv']) {
+      const extra = JSON.parse(readFileSync(`src/i18n/${sprache}.extra.json`, 'utf8'))
+      // Früher: «Keine Achse liegt deutlich über oder unter den anderen … drei Achsen mit Messwerten».
+      expect(extra.insights.noFindings, sprache).not.toMatch(/Keine Achse|No axis|Ningún eje|Aucun axe|Geen as|Ingen aks|Ingen axel/)
+      expect(extra.insights.noFindings, sprache).toMatch(/Einstufung|level|nivel|niveau|nivå/)
+    }
+  })
+
+  test('ohne eingestufte Achse zeichnet die Jahreskarte kein Netz und erklärt keines', async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { karte: string[]; punkte: number }
+      w.karte = []
+      w.punkte = 0
+      const p = CanvasRenderingContext2D.prototype
+      const text = p.fillText
+      p.fillText = function (s: string, ...rest) {
+        w.karte.push(s)
+        return text.call(this, s, ...rest)
+      }
+    })
+    await openDemo(page)
+    await page.goto('/analyse/jahr', { waitUntil: 'domcontentloaded' })
+    await expect.poll(() => page.evaluate(() => (window as unknown as { karte: string[] }).karte.join(' '))).toMatch(/\d+ von \d+ Achsen gemessen/)
+    const karte = await page.evaluate(() => (window as unknown as { karte: string[] }).karte.join(' '))
+    expect(karte).not.toMatch(/eingestufte Achsen haben eine Länge/)
+    expect(karte).toMatch(/Keine medizinische Aussage/)
+    // Unbekannte Schwankung ist weder «innerhalb» noch «keine Veränderung» (Regel 7).
+    expect(karte).toMatch(/Schwankung noch unbekannt/)
+    expect(karte).not.toMatch(/innerhalb der Schwankung|Keine Veränderung über/)
+    // Die gemessenen Achsen stehen mit Namen da.
+    expect(karte).toMatch(/Griffkraft/)
   })
 })

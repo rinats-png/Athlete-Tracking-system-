@@ -1061,9 +1061,9 @@ test('D-34 Jahreskarte: Balkenlänge und -richtung, Radarpunkte', async () => {
   if (!had) (globalThis as Record<string, unknown>).Path2D = class {}
   const r = rng(134)
   for (let n = 0; n < 40; n++) {
-    const changes = Array.from({ length: int(r, 1, 8) }, () => ({ label: 'L', change: 'c', up: r() > 0.5, percent: r() < 0.15 ? null : int(r, -300, 300) / 10, proven: r() > 0.3 }))
+    const changes = Array.from({ length: int(r, 1, 8) }, () => ({ label: 'L', change: 'c', up: r() > 0.5, percent: r() < 0.15 ? null : int(r, -300, 300) / 10, proven: r() < 0.2 ? null : r() > 0.3 }))
     const axes = Array.from({ length: int(r, 3, 7) }, () => ({ label: 'A', score: r() < 0.2 ? null : int(r, 0, 100) }))
-    const content: CardContent = { title: 't', subtitle: 's', coverage: 'c', axes, changes, sentence: 'x', footer: 'f', caveat: 'v', labels: { proven: 'p', withinNoise: 'w', profile: 'pr', changes: 'ch' } }
+    const content: CardContent = { title: 't', subtitle: 's', coverage: 'c', axes, changes, sentence: 'x', footer: 'f', caveat: 'v', labels: { proven: 'p', withinNoise: 'w', open: 'o', profile: 'pr', changes: 'ch' } }
     const f = fakeCanvas()
     drawPerformanceCard(f.canvas, content)
     const rows = changes.slice(0, 6)

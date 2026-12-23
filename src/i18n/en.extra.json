@@ -7034,7 +7034,7 @@
   "insights": {
     "findings": "Notable axes",
     "findingsHint": "Axes clearly above or below your others.",
-    "noFindings": "No axis sits clearly above or below the others. This statement needs at least three axes with measurements — with two, one is always the weaker.",
+    "noFindings": "No finding at present. Only axes with a level are compared; at least three of them are needed.",
     "findingsMethod": "Each axis is compared against the mean of the others, not the overall mean: otherwise a weak axis drags down its own reference. KYDON rule, not scientifically reviewed: An axis is named from a gap of 10 points to the others. Unmeasured axes do not appear — a missing measurement is not a weak performance.",
     "limiterGap": "sits {{gap}} points below your other axes",
     "strengthGap": "sits {{gap}} points above your other axes",

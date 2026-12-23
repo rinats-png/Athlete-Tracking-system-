@@ -7034,7 +7034,7 @@
   "insights": {
     "findings": "Opvallende assen",
     "findingsHint": "Assen die duidelijk boven of onder je andere liggen.",
-    "noFindings": "Geen as ligt duidelijk boven of onder de andere. Deze uitspraak vereist minstens drie assen met meetwaarden — bij twee is er altijd één de zwakkere.",
+    "noFindings": "Op dit moment geen bevinding. Alleen assen met een niveau worden vergeleken; er zijn er minstens drie nodig.",
     "findingsMethod": "Elke as wordt vergeleken met het gemiddelde van de andere, niet met het totaalgemiddelde: anders trekt een zwakke as zijn eigen referentie omlaag. KYDON-regel, niet wetenschappelijk getoetst: Een as wordt genoemd vanaf een verschil van 10 punten met de andere. Ongemeten assen verschijnen niet — een ontbrekende meting is geen zwakke prestatie.",
     "limiterGap": "ligt {{gap}} punten onder je andere assen",
     "strengthGap": "ligt {{gap}} punten boven je andere assen",

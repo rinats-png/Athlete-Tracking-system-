@@ -7034,7 +7034,7 @@
   "insights": {
     "findings": "Ejes destacados",
     "findingsHint": "Ejes claramente por encima o por debajo de los demás.",
-    "noFindings": "Ningún eje está claramente por encima o por debajo de los demás. Esta afirmación necesita al menos tres ejes con datos — con dos, uno siempre es el más débil.",
+    "noFindings": "Por ahora no hay ningún hallazgo. Solo se comparan los ejes con nivel; hacen falta al menos tres.",
     "findingsMethod": "Cada eje se compara con la media de los demás, no con la media global: si no, un eje débil arrastra su propia referencia. Regla de KYDON, sin revisión científica: Un eje se nombra a partir de una brecha de 10 puntos respecto a los demás. Los ejes sin medir no aparecen — una medición que falta no es un rendimiento débil.",
     "limiterGap": "está {{gap}} puntos por debajo de tus otros ejes",
     "strengthGap": "está {{gap}} puntos por encima de tus otros ejes",
