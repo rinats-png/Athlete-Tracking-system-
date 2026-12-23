@@ -2712,7 +2712,7 @@
         "evidenced": "Backed by your data",
         "hint": "A hint, not a diagnosis"
       },
-      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning. It also needs two completed weeks of data; the comparison is with the average of up to four weeks before.",
+      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning. It also needs two completed weeks of data. The comparison is with the average of the counted weeks among the four before (logged runs or recorded rest); the week directly before must count.",
       "period": "Period",
       "sourceNote": "All values are calculated from your imported sessions on this device.",
       "form": {
@@ -2853,7 +2853,7 @@
       "volume_jump": {
         "lead": "Your volume",
         "accent": "jumped",
-        "text": "Last week was {{pct}} percent above the average before it: {{km}} km. KYDON rule, not scientifically reviewed: After a jump like this, watch more closely for complaints."
+        "text": "Last week was {{pct}} percent above the average before it: {{km}} km. Comparison weeks with logged runs or recorded rest: {{weeks}}. KYDON rule, not scientifically reviewed: After a jump like this, watch more closely for complaints."
       },
       "hard_too_hard": {
         "lead": "Hard sessions sit",
