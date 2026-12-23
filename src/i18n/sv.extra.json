@@ -31,17 +31,19 @@
     "deviation": {
       "pull_up_max_reps": "Annat utförande: i källan gjordes chinsen på en balk, inte på en stång.",
       "vertical_jump_reach": "Utförandet är inte helt känt: källan anger inte antal försök, hur resultatet räknades eller armsving.",
-      "judogi_chin_up_reps": "Annat utförande: källan räknar vid största böjning i armbågen, appen först när hakan är över grepphöjden.",
       "shuttle_5x5m": "Utförandet är inte helt känt: källan anger varken tidtagning eller start.",
-      "seated_med_ball_throw": "Annat utförande: källan använder det bästa av två försök, appen det bästa av tre. Den anger varken benposition eller mätpunkt."
+      "seated_med_ball_throw": "Utförandet är inte helt känt: källan anger varken benställning eller mätpunkt."
     },
-    "rank": "Rang ungefär {{rank}} av 100, möjligt är {{from}} till {{to}}",
-    "rankNote": "Intervallet tar bara hänsyn till antalet personer i gruppen, inte till variationen i din mätning."
+    "class": {
+      "modelled": "Modellerad referens: källan har beräknat värdena med en statistisk modell och inte räknat dem direkt bland de uppmätta personerna. De är ingen norm.",
+      "simulated": "Modellerad referens: källan har simulerat enskilda värden utifrån andra studiers medelvärden och spridning och beräknat en modell på dem. De är ingen norm."
+    },
+    "attempts": "Annat antal försök: {{source}} i källan, {{app}} i appen. Fler försök förbättrar i genomsnitt det bästa värdet något."
   },
   "observation": {
     "title": "Observationer",
     "intro": "Siffror som inte är prestation: återhämtning, miljö, sensorer, kropp, screening. De registreras och visas över tid — men bedöms aldrig och räknas aldrig in i prestationsprofilen.",
-    "why": "Det finns ingen hållbar norm för något av dessa värden. Att lägga en skala från ”svag” till ”elit” på dem vore påhittat — och här kan det få hälsokonsekvenser.",
+    "why": "KYDON har varken norm eller betyg för dessa värden. Där det finns lämpliga studier visas ett gruppvärde som orientering.",
     "noMedical": "KYDON tolkar inte dessa värden. Vad ett laboratorievärde betyder avgör en läkare, inte en idrottsapp.",
     "add": "Registrera värde",
     "value": "Värde",
@@ -150,6 +152,13 @@
       "dxa_fat_mass_percent": "Kroppsfettandel från en DXA-skanning. Blanda inte DXA och BIA: jämför bara värden från samma metod och samma apparat; notera vätskestatus och tidpunkt i anteckningen.",
       "bia_fat_mass_percent": "Kroppsfettandel från en bioimpedansmätning. Jämförbar endast med samma apparat, tid på dagen och liknande vätskestatus; blanda inte med DXA.",
       "rmr_kcal_day": "Den energi kroppen förbrukar i vila, mätt med indirekt kalorimetri, i kcal per dag. Jämförbar endast med samma enhet, fastetid och tid på dygnet; inte ett prestationsmått."
+    },
+    "orientation": {
+      "title": "Som orientering: värden från studier",
+      "median": "Median {{median}} av {{max}} poäng, {{n}} personer",
+      "note": "Enbart en observation av dessa grupper: ingen norm, inget betyg, inget gränsvärde och inget om skador.",
+      "source": "Källa: {{source}}",
+      "fms_hockey": "Professionella ishockeyspelare i Polen, män mellan 18 och 38 år. Före uppvärmning, smärta ger 0 poäng."
     }
   },
   "procedure": {
@@ -343,7 +352,6 @@
   "meaning": {
     "title": "Vad betyder det här?",
     "hint": "Beräknat ur dina mätningar och, där en sådan finns, den angivna jämförelsegruppen. Inget av detta är ett medicinskt utlåtande.",
-    "percentile": "Av 100 värden ur gruppen ”{{group}}” skulle ungefär {{below}} ligga under ditt värde och {{above}} över.",
     "band": "Källan placerar värdet i bandet ”{{band}}”, i förhållande till {{group}}. Det ger ingen percentil.",
     "noReference": "Det finns ingen publicerad jämförelsegrupp för det här testet. Värdet säger något om dig jämfört med dig själv — och appen påstår inget mer här.",
     "changeFirst": "Ingen tidigare mätning ännu: från den andra ser du skillnaden, från den femte också om den är mer än din vanliga variation.",
@@ -362,12 +370,12 @@
       "median": "Gruppmedian: {{median}}",
       "alone": "Ingen annan i truppen har mätt det här testet ännu. Från två mätningar visas en jämförelse här."
     },
-    "percentileModel": "Uppskattning från medelvärde och spridning: av 100 värden i gruppen ”{{group}}” skulle cirka ≈{{below}} ligga under ditt värde och ≈{{above}} över.",
     "limitSwim": "För att nästa mätning ska gå att jämföra: samma bassäng, simsätt, starttyp, tidtagning och tid på dagen.",
     "changeFirstProtocol": "Ännu ingen tidigare mätning under samma förhållanden. Mätningar med annan metod, annat protokoll eller annan belastning visar ingen förändring hos dig, utan en annan mätning.",
-    "percentileLower": "Av 100 värden ur gruppen ”{{group}}” skulle ungefär {{above}} ligga över ditt värde och {{below}} under. Här är det lägre värdet det bättre.",
-    "percentileModelLower": "Uppskattning från medelvärde och spridning: av 100 värden i gruppen ”{{group}}” skulle cirka ≈{{above}} ligga över ditt värde och ≈{{below}} under. Här är det lägre värdet det bättre.",
-    "changeNoBasis": "Den här gången går det inte att säga om skillnaden är mer än din vanliga variation. Orsaken står under ”Din utveckling”."
+    "changeNoBasis": "Den här gången går det inte att säga om skillnaden är mer än din vanliga variation. Orsaken står under ”Din utveckling”.",
+    "rankBetween": "I gruppen ”{{group}}” presterar mellan {{from}} och {{to}} av 100 personer sämre än du.",
+    "rankAbove": "I gruppen ”{{group}}” presterar minst {{from}} av 100 personer sämre än du. Källan är inte mer exakt.",
+    "rankBelow": "I gruppen ”{{group}}” presterar högst {{to}} av 100 personer sämre än du. Källan är inte mer exakt."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Medelhastighet över distansen. I korta sprinter från stående start innehåller den också accelerationsfasen.",
@@ -894,7 +902,7 @@
     "summaryGaps": "Inte mätt: {{axes}}. Dessa axlar saknas i tillfällets profil.",
     "stillOpen": "Fortfarande öppet: {{tests}}",
     "partOf": "Del av testtillfället ”{{title}}”",
-    "disclaimer": "KYDON är ingen medicinsk diagnostik. Värdena beskriver idrottslig prestation och är varken diagnos eller behandlingsrekommendation. De lagrade referensvärdena är preliminära platshållare och har ännu inte stämts av mot ett publicerat normativt urval.",
+    "disclaimer": "KYDON är ingen medicinsk diagnostik. Värdena beskriver idrottslig prestation och är varken diagnos eller behandlingsrekommendation. Referensvärdena kommer från publicerade källor eller datamängder. De gäller bara för den grupp och det testutförande som undersökts där och är ett jämförelseunderlag, inte en fysiologisk gräns. Där det saknas en passande källa görs ingen normjämförelse.",
     "status": {
       "planned": "Planerat",
       "in_progress": "Pågår",
@@ -951,7 +959,7 @@
     "date": "Datum",
     "method": "Om metoden",
     "methodConfidence": "Konfidensen består i lika delar av axeltäckning, aktualitet, datakvalitet och djup. Den är oviktad eftersom en viktning inte gick att motivera.",
-    "methodNorms": "Varje percentil avser den jämförelsegrupp som anges vid värdet. Percentiler märkta med ≈ är uppskattade från källans medelvärde och spridning. Percentiler från olika grupper slås inte ihop.",
+    "methodNorms": "Varje percentil avser den jämförelsegrupp som anges vid värdet. Percentiler från olika grupper slås inte ihop.",
     "methodDerived": "Härledda värden: 1RM enligt Epley, VO2max enligt Cooper från löpdistans. Båda är skattningsformler; deras spridning växer med antalet repetitioner respektive med ojämn terräng.",
     "branding": "Anpassa rapport",
     "brandingHint": "Namn och logotyp för utskrivna rapporter.",
@@ -977,6 +985,7 @@
     "comparison": "Jämförelse",
     "selfOnly": "ingen jämförelsegrupp, bara egna värden",
     "anchorOnly": "referensvärde utan nivå",
+    "modelledOnly": "modellerad referens utan nivå",
     "notMeasured": "Inte mätt: {{names}}. Ett saknat test bedöms inte."
   },
   "analysis": {
@@ -1091,7 +1100,6 @@
     "derived": "Härledda mått",
     "note": "Anteckning",
     "dataQuality": "Datakvalitet",
-    "percentileTop": "Percentil >99",
     "photoAdd": "Fotografera eller välj ett underlag",
     "photoWorking": "Förminskar bild …",
     "photoRemove": "Ta bort underlag",
@@ -1137,7 +1145,13 @@
       "3": "Andra fjärdedelen uppifrån inom tävlingsfältet",
       "4": "Översta fjärdedelen inom tävlingsfältet"
     },
-    "readByAi": "Värdena har lästs eller beräknats två gånger ur källan av en AI, ännu inte granskade av en fackperson."
+    "readByAi": "Värdena har lästs eller beräknats två gånger ur källan av en AI, ännu inte granskade av en fackperson.",
+    "modelledRange": "{{range}} · modellerad referens",
+    "quarterEdge": {
+      "1": "Mellan den nedersta fjärdedelen och den andra fjärdedelen nedifrån. Med {{persons}} personer går det inte att säga mer exakt.",
+      "2": "Mellan de två mittersta fjärdedelarna. Med {{persons}} personer går det inte att säga mer exakt.",
+      "3": "Mellan den andra fjärdedelen uppifrån och den översta fjärdedelen. Med {{persons}} personer går det inte att säga mer exakt."
+    }
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -6506,6 +6520,7 @@
         "wrongView": "fel vy",
         "romOutlier": "rörelseomfånget avviker kraftigt från de andra",
         "tempoOutlier": "längden avviker kraftigt från de andra",
+        "ambiguous": "oklart vilka försök som gäller – spela in igen",
         "extra": "fler än {{max}} repetitioner, behövs inte"
       },
       "doneTitle": "Referens inspelad: {{name}}",
@@ -6693,7 +6708,8 @@
       "age": "ålder",
       "sex": "kön",
       "level": "prestationsnivå",
-      "discipline": "idrott"
+      "discipline": "idrott",
+      "tester": "testledare"
     },
     "title": "Din utveckling",
     "count_one": "{{count}} jämförbar mätning.",
@@ -7009,6 +7025,7 @@
     "noSportHint": "KYDON föreslår då exakt de tester som mäts för din disciplin."
   },
   "historyHome": {
+    "rateRenamed": "Serien börjar om: för den här skärmen anger appen nu {{now}} Hz i stället för {{before}} Hz. Tidigare mätningar sparas men jämförs inte med de nya.",
     "eyebrow": "Historik",
     "title": "Utveckling",
     "intro": "Varje test över tid — absolut och, där det är meningsfullt, i procent.",
@@ -7693,20 +7710,20 @@
   "outlook": {
     "title": "Så går du vidare",
     "retest": {
-        "title": "När du ska testa igen",
-        "from": "Från {{date}}.",
-        "due": "Dags sedan {{date}}.",
-        "own_one": "Ditt intervall: var {{count}}:e dag.",
-        "own_other": "Ditt intervall: var {{count}}:e dag.",
-        "preset_one": "KYDON-förval: var {{count}}:e dag – inte vetenskapligt belagt, kan ändras.",
-        "preset_other": "KYDON-förval: var {{count}}:e dag – inte vetenskapligt belagt, kan ändras.",
-        "off": "Påminnelsen är avstängd.",
-        "change": "Ställ in intervall"
-      },
+      "title": "När du ska testa igen",
+      "from": "Från {{date}}.",
+      "due": "Dags sedan {{date}}.",
+      "own_one": "Ditt intervall: var {{count}}:e dag.",
+      "own_other": "Ditt intervall: var {{count}}:e dag.",
+      "preset_one": "KYDON-förval: var {{count}}:e dag – inte vetenskapligt belagt, kan ändras.",
+      "preset_other": "KYDON-förval: var {{count}}:e dag – inte vetenskapligt belagt, kan ändras.",
+      "off": "Påminnelsen är avstängd.",
+      "change": "Ställ in intervall"
+    },
     "training": {
       "title": "Träna på egen hand",
       "hint": "Ingen träningsrekommendation: KYDON härleder varken övningar eller belastning ur ett testresultat. Här hittar du innehåll om det testet mäter; du väljer och ställer in själv.",
-        "none": "KYDON har inget träningsinnehåll för det som det här testet mäter.",
+      "none": "KYDON har inget träningsinnehåll för det som det här testet mäter.",
       "search": "Visa {{focus}}"
     },
     "reliability": {
@@ -7747,5 +7764,10 @@
     "ruffierOrder": "Pulsen efter belastningen ligger under vilopulsen. Kontrollera uppgifterna.",
     "dropHeight": "Hopphöjden är beräknad från flygtiden; den inmatade höjden räknas inte.",
     "boscoFlight": "Den genomsnittliga flygtiden per hopp är orealistiskt lång. Kontrollera flygtiden och antalet hopp."
+  },
+  "variants": {
+    "lineRule": {
+      "3": "Båda fötterna över linjen, inomhus"
+    }
   }
 }

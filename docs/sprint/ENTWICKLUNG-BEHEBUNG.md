@@ -100,4 +100,5 @@ Der Faktor bei S-6 (1,96 bei zwei, 2,21 bei drei, 2,44 bei fünf, 2,74 bei zwöl
 - Browserlauf über 69 betroffene Dateien: 1257 bestanden, 35 übersprungen, 2 rot. Der eine (`insightEngine`) beschrieb die alte Geräteregel und ist angepasst; der andere (`langzeit-ui`) bestand allein wiederholt auf diesem und dem Ausgangsstand, er lief unter Last in die Zeitgrenze.
 - Nachtrag: `tests/zufall-nachtrag*.spec.ts`; zweiter Browserlauf über 41 Dateien: 546 bestanden, 51 übersprungen, 2 rot (einmal alter Wortlaut, angepasst; einmal Zeitgrenze unter Last, allein grün).
 - Nach dem Einmischen von `cloud/basis-2`: 511 reine Fälle und 307 Fälle im Browser bestanden.
+- Nach der Gegenprüfung und dem Einmischen von `cloud/basis-4`: 581 reine Fälle und 375 im Browser bestanden; `mathematik-f` C-72 (Hantelband) und E-8 (Prüfer als Pflichtangabe) angepasst. Rot bleibt `mathematik-a` A-60b, schon auf `cloud/basis-4` (Judogi-Klimmzüge ohne Vergleichswert). Mit Zeitzone Auckland sind neun Prüffälle rot, dieselben wie auf `cloud/basis-4`.
 - Nicht gelaufen: der vollständige Gesamtlauf, axe über alle Seiten und die anderen Geräteprofile.

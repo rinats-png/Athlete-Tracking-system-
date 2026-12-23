@@ -1,5 +1,5 @@
+import { resultDay } from '@/domain/diary'
 import { getTest } from '@/data/testCatalog'
-import { localDay } from '@/domain/diary'
 import { DEFAULT_RETEST_DAYS } from '@/domain/nextTest'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -56,7 +56,7 @@ export function dueTests(
         slug: result.testSlug,
         lastPerformedAt: result.performedAt,
         intervalDays,
-        dueOn: localDay(due),
+        dueOn: resultDay(due.toISOString()),
         overdueDays: Math.floor((asOf.getTime() - due.getTime()) / DAY),
       }
     })

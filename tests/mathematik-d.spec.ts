@@ -792,7 +792,8 @@ test('D-24 Tempo und Perzentil von 100', () => {
   }
   expect(paceFigure(result('run_5k', TODAY, 1, { metrics: { avg_pace_s_per_km: 0 } }))).toBeNull()
   expect(paceFigure(result('swim_400m', TODAY))).toBeNull()
-  for (const [p, own] of [[0, 1], [0.4, 1], [50.5, 51], [99.6, 99], [100, 99]]) {
+  // Entscheidung 02: Aus einem gerechneten Rang wird nie ein Satz, auch nicht an den Enden.
+  for (const p of [0, 0.4, 50.5, 99.6, 100]) {
     const lines = meaningLines({
       result: result('standing_broad_jump', TODAY, 200),
       rating: { comparison: { percentile: p, entry: { cohortLabel: { de: 'G', en: 'G' }, direction: 'higher_is_better', method: 'x' } } } as never,
@@ -800,7 +801,7 @@ test('D-24 Tempo und Perzentil von 100', () => {
       locale: 'de',
       nextInput: { disciplineId: null, additionalDisciplineIds: [], goalKey: null, sex: 'male', birthDate: '1995-01-01', reminderIntervalDays: {}, results: [] } as never,
     })
-    expect([lines[0].params!.below, lines[0].params!.above], `P${p}`).toEqual([own, 100 - own])
+    expect(lines.filter((l) => /percentile|rank/i.test(l.key)), `P${p}`).toEqual([])
   }
 })
 

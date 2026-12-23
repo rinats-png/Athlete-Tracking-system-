@@ -15,7 +15,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { isModelPercentile } from '@/domain/referenceSelection'
-import { BenchmarkRow, centerLine, centerText, DeviationNote, percentileLabel, personsText, standingText } from '@/features/shared/BenchmarkRow'
+import { BenchmarkRow, centerLine, centerText, DeviationNote, personsText, standingText } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
@@ -38,7 +38,8 @@ import { OutlookPanel } from './OutlookPanel'
 import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
-import { percentileShort, ruleIdOf } from '@/domain/referenceSelection'
+import { rankShort } from '@/domain/rankDisplay'
+import { ruleIdOf } from '@/domain/referenceSelection'
 import { formerRatingOf } from '@/domain/referenceHistory'
 import { pick } from '@/i18n/pick'
 import { isVariantKey } from '@/domain/testVariants'
@@ -214,7 +215,7 @@ export function ResultScreen() {
                   {t('result.formerRating', {
                     rating: [
                       ...(former.level ? [t(`rating.levels.${former.level}`)] : []),
-                      former.comparison.percentile != null ? percentileShort(former.comparison) : pick(former.comparison.band?.label, locale),
+                      former.comparison.percentile != null ? rankShort(former.comparison) : pick(former.comparison.band?.label, locale),
                     ].join(' · '),
                   })}
                 </span>
@@ -276,7 +277,7 @@ export function ResultScreen() {
               <p className="mt-3 text-[12px] leading-relaxed text-ink-secondary">
                 {rating.level && primary?.percentile != null
                   ? t('rating.basisPercentile', {
-                      percentile: `${isModelPercentile(primary) ? '≈' : ''}${percentileLabel(primary.percentile, locale)}`,
+                      percentile: rankShort(primary) ?? '—',
                       group: pick(primary.entry.cohortLabel, locale),
                     })
                   : rating.basis === 'band' && primary

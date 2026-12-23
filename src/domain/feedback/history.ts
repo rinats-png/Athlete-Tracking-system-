@@ -22,7 +22,7 @@
 import type { BiomechView } from '@/domain/biomech/types'
 import type { Rep } from '@/domain/repCounter'
 import { judgeSeries, lastPerDay, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
-import { localDay } from '@/domain/diary'
+import { resultDay } from '@/domain/diary'
 import { HISTORY_MIN_REPS, MIN_OBSERVATION_QUALITY } from './catalog'
 import { repQuality } from './observe'
 
@@ -102,7 +102,7 @@ export function compareWithHistory(current: { ruleId: string; unit: 'deg' | 'per
     .sort((a, b) => a.date.localeCompare(b.date))
   const now = currentSetMeans(current.reps)
   // Je Tag der letzte Satz: Sätze eines Tages liegen näher beieinander, als Tage es tun.
-  const dayOf = (iso: string) => localDay(new Date(iso))
+  const dayOf = resultDay
   const lines = (['duration', 'rom', 'speed'] as const).map((metric): HistoryLine => {
     const cur = now[metric]
     const sets = same.map((s) => ({ date: s.date, v: pastMean(s, metric) })).filter((x): x is { date: string; v: number } => x.v != null)

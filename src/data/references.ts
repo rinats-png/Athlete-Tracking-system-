@@ -1,5 +1,5 @@
 import type { ScoringDirection, Sex } from '@/types/domain'
-import { quarterOf, shownOf, type GroupCenter, type Quarter, type ShownReference } from '../domain/groupSize.ts'
+import { quarterOf, shownOf, type GroupCenter, type ShownReference } from '../domain/groupSize.ts'
 import { type ReferenceBand, type ReferenceEntry, type WithheldReference } from './referenceModel.ts'
 import { BASIS_REFERENCES, BASIS_WITHHELD } from './referencesBase.ts'
 import { EXTENDED_WITHHELD } from './referencesExtended.ts'
@@ -330,8 +330,8 @@ export interface ReferenceComparison {
   smallSample?: GroupCenter | null
   /** Unter 120 Personen: der Wert liegt im 95-%-Intervall des Medians. Dann steht kein Abstand da. */
   nearCenter?: boolean
-  /** Nur bei `fieldRanking` ab 120 Personen: Viertel innerhalb des Wettkampffelds. */
-  quarter?: Quarter | null
+  /** Der verglichene Wert, wie die Quelle ihn zählt; für den Platz am Rand einer Marke (`domain/rankDisplay.ts`). */
+  value?: number
 }
 
 function matches(
@@ -392,7 +392,7 @@ export function compareToEntry(entry: ReferenceEntry, measured: number, passedDi
   const lower = (entry.direction ?? passedDirection) === 'lower_is_better'
   const shown = shownOf(entry)
   const result: ReferenceComparison = {
-    entry, shown, percentile: null, percentileRange: null, sdFromMean: null, band: null, percentOfAnchor: null, percentFromMedian: null, percentFromMean: null,
+    entry, shown, value, percentile: null, percentileRange: null, sdFromMean: null, band: null, percentOfAnchor: null, percentFromMedian: null, percentFromMean: null,
   }
   if (!shown) return result
   const ci = shown.tier === 'orientation' || shown.tier === 'median' ? entry.medianCi : undefined
@@ -417,11 +417,6 @@ export function compareToEntry(entry: ReferenceEntry, measured: number, passedDi
     } else {
       percentile = place.percentile
       result.percentileRange = place.range
-    }
-    if (entry.fieldRanking) {
-      // Unter dem tiefsten und über dem höchsten Perzentil liegt das äusserste Viertel.
-      const range = result.percentileRange
-      result.quarter = percentile != null ? quarterOf(percentile) : range?.from != null ? quarterOf(range.from) : range?.to != null ? 1 : null
     }
   } else if (shown.bands.length) {
     const v = roundTo(value, entry.bandRounding)

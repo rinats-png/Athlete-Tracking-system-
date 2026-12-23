@@ -4,7 +4,7 @@ import { getTest } from '@/data/testCatalog'
 import { comparableResults, dailyResults, detectionLimit, deviceStated, directionOf, hasRatioScale, ownScatter, readingStep, underSameConditions } from '@/domain/change'
 import { overdueDecisions } from '@/domain/cockpit'
 import { assessQuality } from '@/domain/dataQuality'
-import { completeness, localDay, toDay } from '@/domain/diary'
+import { completeness, localDay, toDay, resultDay } from '@/domain/diary'
 import { recommendations, type Recommendation } from '@/domain/insights'
 import { busyDays } from '@/domain/diary'
 import { loadSpike, loadSummary } from '@/domain/load'
@@ -226,14 +226,14 @@ const measurementQualityLow: InsightRule = {
     // Nur jüngere Messungen: ein fragwürdiger Wert von vor zwei Jahren ist
     // kein Anlass, heute hinzuschauen.
     const since = shift(ctx.today, -60)
-    const recent = ctx.results.filter((r) => r.score != null && r.performedAt.slice(0, 10) >= since)
+    const recent = ctx.results.filter((r) => r.score != null && resultDay(r.performedAt) >= since)
     const flagged = recent.filter((r) => assessQuality(r, ctx.profile).status !== 'valid')
     if (flagged.length === 0) return []
     return [
       {
         subject: 'recent',
         values: { count: flagged.length, total: recent.length },
-        evidence: flagged.slice(0, 5).map((r) => ({ kind: 'result', id: r.id, key: r.testSlug, day: r.performedAt.slice(0, 10) })),
+        evidence: flagged.slice(0, 5).map((r) => ({ kind: 'result', id: r.id, key: r.testSlug, day: resultDay(r.performedAt) })),
         whyNow: 'quality_flags_recent',
         confidence: 0.9,
         link: { kind: 'route', target: '/verlauf/werte' },
@@ -267,7 +267,7 @@ const performancePr: InsightRule = {
       const series = seriesOf(ctx.results, slug)
       if (!test || series.length < 2) continue
       const latest = series[series.length - 1]
-      if (latest.performedAt.slice(0, 10) < since || assessQuality(latest, ctx.profile).status !== 'valid') continue
+      if (resultDay(latest.performedAt) < since || assessQuality(latest, ctx.profile).status !== 'valid') continue
       const earlier = series.slice(0, -1).map((r) => r.score as number)
       const lowerIsBetter = test.direction === 'lower_is_better'
       const best = lowerIsBetter ? Math.min(...earlier) : Math.max(...earlier)
@@ -277,7 +277,7 @@ const performancePr: InsightRule = {
       hits.push({
         subject: slug,
         values: { previousBest: best, value: latest.score as number, verdict: change.verdict },
-        evidence: [{ kind: 'result', id: latest.id, key: slug, value: latest.score as number, day: latest.performedAt.slice(0, 10) }],
+        evidence: [{ kind: 'result', id: latest.id, key: slug, value: latest.score as number, day: resultDay(latest.performedAt) }],
         // Ohne bekannte Schwankung heisst es nicht «innerhalb»: das wäre ein Urteil.
         whyNow: change.verdict === 'better' ? 'pr_beyond_noise' : change.verdict === 'within_noise' ? 'pr_within_noise' : 'pr_noise_unknown',
         confidence: change.verdict === 'better' ? 0.9 : 0.4,
@@ -330,7 +330,7 @@ const performanceRegression: InsightRule = {
       hits.push({
         subject: slug,
         values: { change: -shown(Math.max(...drops)), detectable: shown(detectable), unit: relative ? '%' : test.primaryUnit },
-        evidence: recent.map((r) => ({ kind: 'result' as const, id: r.id, key: slug, value: r.score as number, day: r.performedAt.slice(0, 10) })),
+        evidence: recent.map((r) => ({ kind: 'result' as const, id: r.id, key: slug, value: r.score as number, day: resultDay(r.performedAt) })),
         whyNow: 'two_declines_beyond_noise',
         confidence: series.length >= 7 ? 0.8 : 0.6,
         link: { kind: 'test', target: slug },

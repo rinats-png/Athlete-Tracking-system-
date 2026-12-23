@@ -1,4 +1,4 @@
-import { localDay } from '@/domain/diary'
+import { resultDay } from '@/domain/diary'
 import { assessQuality } from '@/domain/dataQuality'
 import { comparableResults, judgeDifference, ownScatter, underSameConditions } from '@/domain/change'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
@@ -109,7 +109,7 @@ const stepPp = (fresh: number, fatigued: number, freshStep = 1, fatiguedStep = 1
 
 function point(r: StoredResult, fresh: number | null, fatigued: number | null, unit: string, source: DurabilitySource, freshStep = 1, fatiguedStep = 1): DurabilityPoint | null {
   if (fresh == null || fatigued == null || fresh <= 0 || fatigued < 0) return null
-  return { source, resultId: r.id, day: localDay(new Date(r.performedAt)), retentionPct: round1((fatigued / fresh) * 100), fresh, fatigued, unit, stepPp: stepPp(fresh, fatigued, freshStep, fatiguedStep) }
+  return { source, resultId: r.id, day: resultDay(r.performedAt), retentionPct: round1((fatigued / fresh) * 100), fresh, fatigued, unit, stepPp: stepPp(fresh, fatigued, freshStep, fatiguedStep) }
 }
 
 /** Frische 5-km-Pace in s/km aus einem Ergebnis. */
@@ -167,7 +167,7 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
           const e = (early[0]! + early[1]!) / 2
           const l = (late[0]! + late[1]!) / 2
           // Zeit: kleiner ist schneller — Erhalt ist frisch / ermüdet.
-          if (e > 0 && l > 0) p = { source: r.testSlug, resultId: r.id, day: localDay(new Date(r.performedAt)), retentionPct: round1((e / l) * 100), fresh: e, fatigued: l, unit: 's_per_run', stepPp: stepPp(l, e) }
+          if (e > 0 && l > 0) p = { source: r.testSlug, resultId: r.id, day: resultDay(r.performedAt), retentionPct: round1((e / l) * 100), fresh: e, fatigued: l, unit: 's_per_run', stepPp: stepPp(l, e) }
         }
         break
       }
@@ -187,7 +187,7 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
         const fp = fresh && v.runDistanceM === 5000 ? freshPace(fresh) : null
         // Pace: kleiner ist schneller — Erhalt ist frisch / ermüdet.
         if (fp != null && brickPace != null && brickPace > 0) {
-          p = { source: r.testSlug, resultId: r.id, day: localDay(new Date(r.performedAt)), retentionPct: round1((fp / brickPace) * 100), fresh: fp, fatigued: brickPace, unit: 's_per_km', freshResultId: fresh!.id, stepPp: stepPp(brickPace, fp) }
+          p = { source: r.testSlug, resultId: r.id, day: resultDay(r.performedAt), retentionPct: round1((fp / brickPace) * 100), fresh: fp, fatigued: brickPace, unit: 's_per_km', freshResultId: fresh!.id, stepPp: stepPp(brickPace, fp) }
         }
         break
       }

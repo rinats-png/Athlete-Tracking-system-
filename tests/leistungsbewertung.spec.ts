@@ -54,7 +54,7 @@ function series(slug: string, values: number[], over: (i: number) => Partial<Sto
 
 /** Bestandseinträge, als erfasste die App Verfahren und Ausführung: prüft Gruppe und Rechnung für sich. */
 const CAPTURED = PUBLISHED_ERRORS.map((e) => ({ ...e, procedure: { ...e.procedure, variant: {} } }))
-const stated = (method: string) => () => ({ protocol: { version: null, method, tester: '', deviation: '', abortReason: '', invalidAttempts: [] } }) as unknown as Partial<StoredResult>
+const stated = (method: string) => () => ({ protocol: { version: null, method, tester: 'Prüferin A', deviation: '', abortReason: '', invalidAttempts: [] } }) as unknown as Partial<StoredResult>
 const ift = (values: number[]) => series('ift_30_15', values, stated('audio_protocol'), 7)
 const burpee = (values: number[]) => series('burpee_test_3min', values, stated('rep_count'), 7)
 

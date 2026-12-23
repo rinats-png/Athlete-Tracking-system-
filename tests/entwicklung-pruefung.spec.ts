@@ -172,7 +172,7 @@ test.describe('Behobene Mängel', () => {
       id: 'probe', testSlug: 'cooper_12min', sem: 50, review: 'zweitgelesen', expertReviewed: false, sample: 20, retestDays: [3, 7], minEarlier: 1,
       procedure: { method: 'gps' as never, variant: {}, bestOf: 1 }, group: { sex: null, ageMin: 18, ageMax: 40, levels: null, disciplineIds: null }, source: { title: '', doi: '', license: '' },
     }
-    const at = (v: number, day: number) => measured(v, day, 'cooper_12min', { ageYears: 25, protocol: { version: null, method: 'gps' as never, tester: '', deviation: '', abortReason: '', invalidAttempts: [] } })
+    const at = (v: number, day: number) => measured(v, day, 'cooper_12min', { ageYears: 25, protocol: { version: null, method: 'gps' as never, tester: 'Prüferin A', deviation: '', abortReason: '', invalidAttempts: [] } })
     const near = [at(2500, 0), at(2700, 5)]
     expect(assessPerformance(near, near[1], { published: [entry] }).reliable.basis, 'der Probewert passt sonst').toBe('published')
     const far = [at(2500, 0), at(2700, 300)]

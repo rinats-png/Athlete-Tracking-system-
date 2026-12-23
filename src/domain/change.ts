@@ -3,7 +3,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { incomparableReason, protocolKey, sameProtocol } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
 import { comparableByProtocol } from '@/domain/protocolRevision'
-import { localDay } from '@/domain/diary'
+import { resultDay } from '@/domain/diary'
 import { studentT975, studentT975At } from '@/domain/studentT'
 
 /**
@@ -423,7 +423,7 @@ export function typicalErrorOfSeries(values: number[]): number | null {
 const DAY = 86_400_000
 /** Ganze Tage zwischen zwei Messungen. */
 export const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY)
-const dayOf = (r: StoredResult) => localDay(new Date(r.performedAt))
+const dayOf = (r: StoredResult) => resultDay(r.performedAt)
 /** Früher gemessen; ohne die Messung selbst. */
 const isBefore = (result: StoredResult) => (r: StoredResult) => r.id !== result.id && r.performedAt < result.performedAt
 

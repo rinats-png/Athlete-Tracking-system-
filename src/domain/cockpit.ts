@@ -1,5 +1,5 @@
 import { comparableResults, dailyResults, dayToDayLinked, detectionLimit, lastPerDay, ownScatter, plainScatter, underSameConditions } from '@/domain/change'
-import { acuteChronic, completeness, dayLoad, loadGaps, restDays, localDay, rollingMean, toDay, fullLoadMean, loadDiary, weightTrend, window as diaryWindow } from '@/domain/diary'
+import { acuteChronic, completeness, dayLoad, loadGaps, restDays, localDay, rollingMean, toDay, fullLoadMean, loadDiary, weightTrend, window as diaryWindow, resultDay } from '@/domain/diary'
 import { bestE1rmInWorkout } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 
@@ -266,7 +266,7 @@ export function metricSeries(
   }
   // Davor gegen danach nur unter einem Protokoll (Verfahren, Last, Strecke …), auf einem Gerät und mit gleich vielen Versuchen.
   const daily = dailyResults(comparableResults(results, metric.key))
-  return underSameConditions(daily, daily.at(-1)).map((r) => ({ day: localDay(new Date(r.performedAt)), value: r.score as number }))
+  return underSameConditions(daily, daily.at(-1)).map((r) => ({ day: resultDay(r.performedAt), value: r.score as number }))
 }
 
 /** Die Wirkung einer Entscheidung: Fenster davor gegen Fenster danach. */
