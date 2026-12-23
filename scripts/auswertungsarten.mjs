@@ -88,7 +88,7 @@ function zeile(test) {
   const offen = ['variante_moeglich', 'nicht_ausreichend_geprueft', 'nutzung_ungeklaert'].includes(z?.status) && z.quelle && !nurWettkampf
   // Eine offene Entscheidung zum Ablauf geht vor, auch solange die App den Eintrag noch zeigt.
   const c = fachlich.orientierung_ablauf[slug] ? bedingt(fachlich.orientierung_ablauf[slug], quellen(orientierung) || z?.quelle)
-    : orientierung.length ? ja(`${orientierung.some((e) => shownOf(e).percentiles.length) ? 'Platz zwischen den Marken der Quelle, ohne Stufe' : 'Abstand zum Mittelpunkt der Gruppe'}, ${personen(orientierung)}`, quellen(orientierung))
+    : orientierung.length ? ja(`${orientierung.some((e) => shownOf(e).percentiles.length) ? 'Platz zwischen den Marken der Quelle, ohne Stufe' : 'Abstand zum Mittelpunkt der Gruppe'}, ${personen(orientierung)}${fachlich.orientierung_vorbehalt[slug] ? `. ${fachlich.orientierung_vorbehalt[slug]}` : ''}`, quellen(orientierung))
     : fachlich.orientierung_nein[slug] ? nein(fachlich.orientierung_nein[slug], z?.quelle)
     : offen ? bedingt(z.grund, z.quelle)
     : nein(z?.status === 'keine_quelle' ? z.grund : nurWettkampf ? 'Nur Wettkampfdaten, siehe empirischer Vergleich' : `Quelle misst etwas anderes: ${z?.grund}`, z?.status === 'keine_quelle' ? null : z?.quelle)

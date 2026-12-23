@@ -130,6 +130,10 @@
     "shuttle_5x5m": "Die Quelle beschreibt die Zeitnahme nicht. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt",
     "seated_med_ball_throw": "Die Quelle beschreibt die Beinhaltung nicht. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt",
     "illinois_agility": "237 Männer einer US-Feuerwehr, Stoppuhr ab der ersten Bewegung; die App legt den Zeitstart nicht fest. Nur als eigene Variante und nur für Männer",
-    "mcgill_flexor_endurance": "51 Frauen in den Rohdaten; die Füsse waren laut Abbildung frei, in der App sind sie fixiert. Nur als eigene Variante"
+    "mcgill_flexor_endurance": "51 Frauen in den Rohdaten; die Füsse waren laut Abbildung frei, in der App sind sie fixiert. Nur als eigene Variante",
+    "shuttle_5_10_5": "Nutzbar wären nur 80 Jungen aus dem Eishockey; der Frauenwert gehört zu einer Teilgruppe und bleibt draussen. Den Linienabstand schreibt die Quelle nicht aus"
+  },
+  "orientierung_vorbehalt": {
+    "inverted_row_max_reps": "Von der Gegenprüfung nicht bestätigt: nur die Kurzfassung war zugänglich"
   }
 }
