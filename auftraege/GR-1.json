@@ -1,0 +1,18 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "src/features/diagnostics/MeaningPanel.tsx",
+  "src/domain/groupRank.ts",
+  "tests/gruppenrang.spec.ts"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "GR-1",
+ "titel": "Gruppenrang: Messdatum/Aktualität je Person, Zeiträume, vergleichbare Protokolle, historisch gegen aktuell; R5-1, R5-2",
+ "wer": "Gruppenrang-GR1",
+ "abnahme": "unabhängige Prüfung",
+ "angelegt": "2026-12-23T17:54Z",
+ "seit": "2026-12-23T17:54Z",
+ "aktiv": "2026-12-23T17:54Z"
+}
