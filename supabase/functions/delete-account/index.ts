@@ -184,13 +184,14 @@ Deno.serve(async (req: Request) => {
   const stripeKey = env('STRIPE_SECRET_KEY')
   // Für ein spätes Nein (Team): die App muss sagen können, dass ein Abo dann schon beendet ist.
   let ended = 0
+  const afterBilling = (error: string) => ({ error, ...(ended ? { subscriptions_ended: true } : {}) })
   // Ein dauerhaft falscher Schlüssel verhinderte sonst still jede Löschung (Art. 17 DSGVO): jeder Fall steht für
   // den Betreiber in `security_events`, nur mit dem Fingerabdruck des Kontos.
   const blocked = async (step: string, status: number, answer: number) => {
     console.error(`delete-account: ${step}`, status)
     const { error } = await admin.rpc('log_security_event', { p_event: 'account_deletion_blocked', p_detail: { account: await accountMark(userId), step, status } })
     if (error) console.error('delete-account: Vermerk', error.message)
-    return json(req, { error: 'billing_cancel_failed' }, answer)
+    return json(req, afterBilling('billing_cancel_failed'), answer)
   }
   if (subscriptions.length > 0 && !stripeKey) return blocked('kein Stripe-Schlüssel', 0, 500)
   if (stripeKey) {
@@ -246,7 +247,7 @@ Deno.serve(async (req: Request) => {
     const { data: mark, error: readError } = await admin.from('security_events').select('id').eq('event', 'account_deleted').eq('detail->>account', account).limit(1)
     if (markError || readError || !mark?.length) {
       console.error('delete-account: Vermerk', markError?.message ?? readError?.message ?? 'fehlt')
-      return json(req, { error: 'delete_failed' }, 500)
+      return json(req, afterBilling('delete_failed'), 500)
     }
   } else if (markError) console.error('delete-account: Vermerk', markError.message)
 
@@ -259,9 +260,9 @@ Deno.serve(async (req: Request) => {
     const failed = invites.error ?? joined.error
     if (failed && !noTeams(failed)) {
       console.error('delete-account: Team', failed.message)
-      return json(req, { error: 'delete_failed' }, 500)
+      return json(req, afterBilling('delete_failed'), 500)
     }
-    if (joined.data?.length) return json(req, { error: 'team_has_members', ...(ended ? { subscriptions_ended: true } : {}) }, 409)
+    if (joined.data?.length) return json(req, afterBilling('team_has_members'), 409)
   }
 
   // ENTWURF (Migration B nicht freigegeben): das Konto nimmt ab jetzt nichts mehr an. Als EIGENE Anfrage, in einer
@@ -270,7 +271,7 @@ Deno.serve(async (req: Request) => {
   const { error: lockError } = await admin.rpc('begin_account_deletion', { p_user_id: userId })
   if (lockError && lockError.code !== 'PGRST202') {
     console.error('delete-account: Löschschutz', lockError.message)
-    return json(req, { error: 'delete_failed' }, 500)
+    return json(req, afterBilling('delete_failed'), 500)
   }
 
   // Dateien (ZK-3): welche Athleten mitgehen, weiss man nur VOR dem Löschen.
@@ -281,7 +282,7 @@ Deno.serve(async (req: Request) => {
   })
   if (dataError) {
     console.error('delete-account: Fachdaten', dataError.message)
-    return json(req, { error: 'delete_failed' }, 500)
+    return json(req, afterBilling('delete_failed'), 500)
   }
 
   await removeStillActive(admin, userId, teamId)

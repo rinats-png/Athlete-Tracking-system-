@@ -1374,7 +1374,7 @@
       "partial": "Dine data på serveren er slettet, men login-kontoen er ikke. Intet er fjernet fra denne enhed. Tryk igen på »Slet kontoen permanent«.",
       "unknown": "Der kom intet entydigt svar. Det vides ikke, om noget er slettet. Prøv igen, når du har forbindelse.",
       "team_has_members": "Dit hold har stadig andre medlemmer. Fjern dem eller opløs holdet, og slet derefter kontoen igen.",
-      "team_has_members_after_billing": "Dit hold har stadig andre medlemmer. Fjern dem eller opløs holdet, og slet derefter kontoen igen. Et løbende abonnement er allerede opsagt."
+      "subscription_ended": "Et løbende abonnement er allerede opsagt."
     },
     "signedInAs": "Logget ind som {{name}}",
     "planChosen": "Valgt pakke: {{plan}}",

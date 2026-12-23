@@ -1374,7 +1374,7 @@
       "partial": "Vos données sur le serveur sont supprimées, mais pas encore le compte de connexion. Rien n'a été retiré de cet appareil. Touchez à nouveau « Supprimer définitivement le compte ».",
       "unknown": "Aucune réponse claire n'est arrivée. On ne sait pas si quelque chose a été supprimé. Réessayez une fois connecté.",
       "team_has_members": "Votre équipe compte encore d'autres membres. Retirez-les ou dissolvez l'équipe, puis supprimez à nouveau le compte.",
-      "team_has_members_after_billing": "Votre équipe compte encore d'autres membres. Retirez-les ou dissolvez l'équipe, puis supprimez à nouveau le compte. Un abonnement en cours a déjà été résilié."
+      "subscription_ended": "Un abonnement en cours a déjà été résilié."
     },
     "signedInAs": "Connecté en tant que {{name}}",
     "planChosen": "Offre choisie : {{plan}}",

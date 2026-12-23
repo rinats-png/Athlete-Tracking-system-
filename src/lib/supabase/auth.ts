@@ -210,7 +210,7 @@ export async function requestPasswordReset(email: string): Promise<boolean> {
  */
 export type DeleteAccountOutcome =
   | { ok: true }
-  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'partial' | 'unknown' | 'team_has_members' | 'team_has_members_after_billing' }
+  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'partial' | 'unknown' | 'team_has_members'; subscriptionsEnded?: boolean }
 
 export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
@@ -231,7 +231,7 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   } catch {
     /* Keine Antwort: der Server kann trotzdem gelöscht haben. */
   }
-  if (code === 'team_has_members') return { ok: false, reason: subscriptionsEnded ? 'team_has_members_after_billing' : 'team_has_members' }
+  if (code === 'team_has_members') return { ok: false, reason: 'team_has_members', subscriptionsEnded }
 
   // Eine verlorene Antwort oder ein Fehler sagt nicht, was geschehen ist. Der
   // Kontozustand schon: auch ein zweiter Anlauf nach halbem Abbruch, der
@@ -243,5 +243,5 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   if (status === 401) return { ok: false, reason: 'unauthorized' }
   // Diese Antworten kommen vor dem Löschen der Daten. Sie gelten aber nur für DIESEN Anlauf: ein früherer kann
   // schon gelöscht haben, und das verneint erst ein beantworteter Kontozustand.
-  return { ok: false, reason: state === 'active' && (code === 'delete_failed' || code === 'billing_cancel_failed') ? 'failed' : 'unknown' }
+  return { ok: false, reason: state === 'active' && (code === 'delete_failed' || code === 'billing_cancel_failed') ? 'failed' : 'unknown', subscriptionsEnded }
 }

@@ -1374,7 +1374,7 @@
       "partial": "Dataene dine på serveren er slettet, men påloggingskontoen er ikke det. Ingenting er fjernet fra denne enheten. Trykk på «Slett kontoen permanent» igjen.",
       "unknown": "Det kom ikke noe entydig svar. Det er uklart om noe ble slettet. Prøv igjen når du har forbindelse.",
       "team_has_members": "Teamet ditt har fortsatt andre medlemmer. Fjern dem eller oppløs teamet, og slett deretter kontoen på nytt.",
-      "team_has_members_after_billing": "Teamet ditt har fortsatt andre medlemmer. Fjern dem eller oppløs teamet, og slett deretter kontoen på nytt. Et løpende abonnement er allerede avsluttet."
+      "subscription_ended": "Et løpende abonnement er allerede avsluttet."
     },
     "signedInAs": "Logget inn som {{name}}",
     "planChosen": "Valgt nivå: {{plan}}",

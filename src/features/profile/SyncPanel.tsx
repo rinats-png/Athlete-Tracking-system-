@@ -106,6 +106,7 @@ export function SyncPanel() {
                 : t('sync.never')}
             </p>
 
+            {report?.reason === 'not_signed_in' && signedIn !== false && <p role="alert" className="text-warning">{t('sync.signedOut')}</p>}
             {report?.reason === 'offline' && <p className="text-ink-secondary">{t('sync.offline')}</p>}
             {report?.reason === 'account_deleted' && <p role="alert" className="text-warning">{t('sync.accountDeleted')}</p>}
             {report && report.reason == null && (

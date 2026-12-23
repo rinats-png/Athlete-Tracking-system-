@@ -9,7 +9,7 @@ import { build } from 'vite'
 type Row = Record<string, unknown>
 const WIRKT = ['calendar_feeds', 'push_subscriptions', 'push_due', 'push_agenda', 'push_training', 'push_prefs', 'health_connections']
 
-async function run({ authFails = false, joins = false, missing = [] as string[], paid = false } = {}) {
+async function run({ authFails = false, joins = false, missing = [] as string[], paid = false, dataFails = false } = {}) {
   const out = await build({
     configFile: false,
     logLevel: 'silent',
@@ -55,7 +55,7 @@ async function run({ authFails = false, joins = false, missing = [] as string[],
       return chain
     },
     storage: { from: () => ({ list: async () => ({ data: [], error: null }), remove: async () => ({ error: null }) }) },
-    rpc: async (fn: string) => (fn === 'delete_account_data' ? ((state.dataDeleted = true), { data: {}, error: null }) : { data: {}, error: null }),
+    rpc: async (fn: string) => (fn === 'delete_account_data' && dataFails ? { data: null, error: { message: 'weg' } } : fn === 'delete_account_data' ? ((state.dataDeleted = true), { data: {}, error: null }) : { data: {}, error: null }),
     auth: {
       getUser: async () => ({ data: { user: { id: 'u1' } }, error: null }),
       admin: {
@@ -95,4 +95,9 @@ test('spätes 409 nach beendeten Abos: die Antwort sagt es', async () => {
   const f = await run({ joins: true, paid: true })
   expect([f.status, f.ended.length, f.body.subscriptions_ended]).toEqual([409, 1, true])
   expect((await run({ joins: true })).body.subscriptions_ended).toBeUndefined()
+})
+
+test('Fehler beim Löschen der Daten nach beendetem Abo: die Antwort sagt es', async () => {
+  const f = await run({ dataFails: true, paid: true })
+  expect([f.status, f.body.error, f.body.subscriptions_ended]).toEqual([500, 'delete_failed', true])
 })

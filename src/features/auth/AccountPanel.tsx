@@ -164,7 +164,8 @@ export function AccountPanel() {
                     // hat: sonst stünde jemand ohne seine Daten da, dessen
                     // Konto noch existiert.
                     setBusy(false)
-                    setDeleteError(t(`auth.deleteFailed.${outcome.reason}`))
+                    const ended = outcome.subscriptionsEnded ? ` ${t('auth.deleteFailed.subscription_ended')}` : ''
+                    setDeleteError(t(`auth.deleteFailed.${outcome.reason}`) + ended)
                     return
                   }
                   await wipeDevice()

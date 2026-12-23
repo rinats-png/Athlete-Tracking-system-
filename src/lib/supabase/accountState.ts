@@ -13,13 +13,16 @@ type MarkedUser = { app_metadata?: Record<string, unknown> } | null | undefined
 
 export const isDataDeleted = (user: MarkedUser): boolean => user?.app_metadata?.data_deleted === true
 
-export type AccountState = 'active' | 'data_deleted' | 'gone' | 'unknown'
+export type AccountState = 'active' | 'data_deleted' | 'gone' | 'signed_out' | 'unknown'
 
 export async function accountState(supabase: SupabaseClient): Promise<AccountState> {
   try {
     const { data, error } = await supabase.auth.getUser()
     if (data.user) return isDataDeleted(data.user) ? 'data_deleted' : 'active'
-    return (error as { code?: string } | null)?.code === 'user_not_found' ? 'gone' : 'unknown'
+    const failure = error as { code?: string; name?: string; status?: number } | null
+    if (failure?.code === 'user_not_found') return 'gone'
+    // Die Sitzung trägt nicht mehr. Ein Netzausfall oder eine Störung sieht anders aus und bleibt «unbekannt».
+    return failure?.name === 'AuthSessionMissingError' || failure?.status === 401 || failure?.status === 403 ? 'signed_out' : 'unknown'
   } catch {
     return 'unknown'
   }

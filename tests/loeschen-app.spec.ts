@@ -19,6 +19,9 @@ interface Server {
   /** Der Anmeldedienst ist ab dem Lesen der Dokumente bzw. ab der Löschanfrage nicht erreichbar. */
   authDropsOn?: 'read' | 'delete'
   authDown?: boolean
+  /** Die Sitzung läuft ab, während der Abgleich liest. */
+  expiresWhileReading?: boolean
+  expired?: boolean
   /** Die Ablehnung kommt, nachdem Abos schon beendet sind. */
   lateRefusal?: boolean
   code?: string
@@ -32,6 +35,7 @@ async function open(page: Page, init: Partial<Server> = {}): Promise<Server> {
     const json = (status: number, body: unknown) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
     if (url.includes('/auth/v1/user')) {
       if (server.authDown) return route.abort()
+      if (server.expired) return json(403, { code: 'session_not_found', error_code: 'session_not_found', msg: 'Session from session_id claim in JWT does not exist' })
       return server.gone
         ? json(403, { code: 'user_not_found', error_code: 'user_not_found', msg: 'User from sub claim in JWT does not exist' })
         : json(200, { ...USER, app_metadata: server.dataDeleted ? { data_deleted: true } : {} })
@@ -41,7 +45,7 @@ async function open(page: Page, init: Partial<Server> = {}): Promise<Server> {
       if (method === 'OPTIONS') return json(200, {})
       if (server.authDropsOn === 'delete') server.authDown = true
       if (server.onDelete === 'team') return json(409, { error: 'team_has_members', ...(server.lateRefusal ? { subscriptions_ended: true } : {}) })
-      if (server.onDelete === 'refused') return json(500, { error: server.code ?? 'delete_failed' })
+      if (server.onDelete === 'refused') return json(500, { error: server.code ?? 'delete_failed', ...(server.lateRefusal ? { subscriptions_ended: true } : {}) })
       if (server.onDelete !== 'lost') server.dataDeleted = true
       if (server.onDelete === 'lost_gone') server.gone = true
       return server.onDelete === 'half' ? json(500, { error: 'auth_delete_failed' }) : route.abort()
@@ -51,6 +55,7 @@ async function open(page: Page, init: Partial<Server> = {}): Promise<Server> {
     if (url.includes('/rest/v1/')) {
       if (method === 'GET' || method === 'HEAD') {
         if (server.deletedWhileReading && url.includes('athlete_documents')) server.dataDeleted = true
+        if (server.expiresWhileReading && url.includes('athlete_documents')) server.expired = true
         if (server.authDropsOn === 'read' && url.includes('athlete_documents')) server.authDown = true
         return json(200, [])
       }
@@ -167,6 +172,24 @@ test('spätes 409 nach beendeten Abos: die Meldung nennt das', async ({ page }) 
   await expect(alert).toContainText('Team hat noch weitere Mitglieder')
   await expect(alert).toContainText('Abo wurde bereits beendet')
 })
+
+test('Sitzung läuft mitten im Abgleich ab: Anmeldehinweis, auch beim nächsten Druck', async ({ page }) => {
+  const server = await open(page, { expiresWhileReading: true })
+  for (let press = 0; press < 2; press++) {
+    await syncNow(page)
+    await expect(page.getByText('Dafür musst du angemeldet sein.')).toBeVisible()
+    await expect(page.getByText('Keine Verbindung. Der Abgleich holt es nach')).toHaveCount(0)
+    await expect(page.getByText('Es wird nichts hochgeladen')).toHaveCount(0)
+  }
+  expect(server.writes).toEqual([])
+})
+
+for (const code of ['delete_failed', 'billing_cancel_failed']) {
+  test(`${code} nach beendetem Abo: die Meldung nennt das Abo`, async ({ page }) => {
+    await open(page, { onDelete: 'refused', code, lateRefusal: true })
+    await expect(await confirmDelete(page)).toContainText('Abo wurde bereits beendet')
+  })
+}
 
 /** Die übrigen Wege, die von selbst hochladen: Check-ins für den Trainer und die Push-Termine. */
 async function uploads(dataDeleted: boolean): Promise<string[]> {

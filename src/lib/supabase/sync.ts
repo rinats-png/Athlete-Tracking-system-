@@ -163,7 +163,10 @@ export async function syncOnce(
 
   const { data: auth } = await supabase.auth.getUser()
   const me = auth.user?.id
-  if (!me) return fail((await accountState(supabase)) === 'gone' ? 'account_deleted' : 'not_signed_in')
+  if (!me) {
+    const state = await accountState(supabase)
+    return fail(state === 'gone' ? 'account_deleted' : state === 'unknown' ? 'offline' : 'not_signed_in')
+  }
   // Halb gelöschtes Konto: weder holen (der leere Serverstand gilt nicht) noch schreiben.
   if (isDataDeleted(auth.user)) return fail('account_deleted')
 
@@ -255,7 +258,7 @@ export async function syncOnce(
   // und die Meldung dazu rät zum endgültigen Löschen.
   const stopped = async (): Promise<SyncReport> => {
     const state = await accountState(supabase)
-    const reason = state === 'data_deleted' || state === 'gone' ? 'account_deleted' : state === 'active' ? 'unknown' : 'offline'
+    const reason = state === 'data_deleted' || state === 'gone' ? 'account_deleted' : state === 'signed_out' ? 'not_signed_in' : state === 'active' ? 'unknown' : 'offline'
     return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, reason }
   }
 
