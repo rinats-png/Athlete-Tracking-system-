@@ -79,8 +79,12 @@ export async function dropUnsent(at: string): Promise<void> {
   writeList((list) => list.filter((c) => c.at !== at))
 }
 
+/** Was {@link setAside} noch ablegen will. Es kann auf das Netz warten; Gelöschtes darf danach nicht wiederkommen. */
+const waiting = new Set<{ user: string; gone: boolean }>()
+
 /** Mit «alles löschen» geht der Inhalt (`clearBackup`) — dann auch die Einträge dazu, ausser den genannten. */
 export function forgetUnsent(keep: (copy: Pick<UnsentCopy, 'user'>) => boolean = () => false): void {
+  for (const w of waiting) w.gone ||= !keep(w)
   writeList((list) => list.filter(keep))
   writeEntering(readEntering().filter((e) => keep(e.copy)))
 }
@@ -134,7 +138,11 @@ export function onUnsentChange(listener: () => void): () => void {
 export async function setAside({ data, savedAt, ownership }: Recovery): Promise<void> {
   const user = ownership?.user ?? storedUser()?.id
   if (!user) return
+  const mine = { user, gone: false }
+  waiting.add(mine)
   const { unsentOnly } = await nachladen(() => import('@/domain/unsent'))
+  waiting.delete(mine)
+  if (mine.gone) return
   // Ohne gemeinsamen Stand zählt alles; ein leerer Bestand ist nicht der Rede wert.
   const count = unsentOnly(data, null)?.count ?? 0
   const owner = ownership?.user ? printOf(ownership.pool ?? ownership.user) : ''

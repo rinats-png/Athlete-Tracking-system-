@@ -1,6 +1,6 @@
 import { heldEntries, type HeldEntries } from '@/domain/healthConsent'
-import { nachladen } from '@/lib/nachladen'
 import { OFF_NOTICE } from '@/lib/offNotice'
+import { keepInQuarantine } from './quarantine'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
   CURRENT_SCHEMA_VERSION,
@@ -177,7 +177,7 @@ export function loadData(): LoadResult {
     parsedJson = JSON.parse(raw)
   } catch {
     const entry: QuarantineEntry = { kind: 'file', id: '-', reason: 'Kein gültiges JSON', raw }
-    quarantineLater([entry])
+    keepInQuarantine([entry])
     return {
       data: emptyData(),
       report: { ...emptyReport(), rejected: [{ kind: entry.kind, id: entry.id, reason: entry.reason }], quarantine: [entry] },
@@ -192,7 +192,7 @@ export function loadData(): LoadResult {
   const parsed = parseStoredData(parsedJson)
   const report = parsed.report
   let data = parsed.data
-  if (report.quarantine.length > 0) quarantineLater(report.quarantine)
+  if (report.quarantine.length > 0) keepInQuarantine(report.quarantine)
   // Neuere Fassung: nicht «abwesend» — sonst spränge die (ältere)
   // Zweitschrift ein und das nächste Speichern überschriebe den Bestand.
   writeLocked = report.fromNewerVersion
@@ -222,16 +222,6 @@ function adoptLegacySettings(data: StoredData): StoredData {
   }
   if (saveData(merged.data)) removeLegacySettings()
   return merged.data
-}
-
-/**
- * Abgewiesenes in die Quarantäne (`quarantine.ts`), nachgeladen: das Modul
- * gehört nicht ins Startpaket. Sicher ist das trotzdem — die Rohwerte liegen
- * bis dahin im Bericht im Speicher, und die Quarantäne hat einen eigenen
- * Schlüssel, den kein Speichern des Bestands berührt.
- */
-function quarantineLater(entries: QuarantineEntry[]): void {
-  void nachladen(() => import('./quarantine')).then((m) => m.keepInQuarantine(entries))
 }
 
 function emptyReport(): LoadReport {
