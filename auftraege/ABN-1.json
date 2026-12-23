@@ -1,0 +1,16 @@
+{
+ "art": "pruefung",
+ "prio": 2,
+ "schreibt": [],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "ABN-1",
+ "titel": "D-26 Kalendertage prüfen, Probelauf und Ladezeit auswerten",
+ "wer": "Abnahme",
+ "abnahme": "Ja/Nein, Messwerte",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:56Z",
+ "seit": "2026-12-23T16:56Z",
+ "aktiv": "2026-12-23T16:56Z"
+}
