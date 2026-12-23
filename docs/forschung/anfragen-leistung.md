@@ -22,6 +22,7 @@ Vor dem Versand zu entscheiden:
 | 8 | Autoren DAFIS (20-m-Shuttle-Run) | Auskunft | Englisch |
 | 9 | Autoren MoMo (Standweitsprung) | Auskunft | Deutsch |
 | 10 | Autoren Sportstudierende Valencia | Auskunft | Englisch |
+| 11 | Journal of Human Kinetics (Unterarmstütz) | Klärung der Lizenz und Auskunft | Englisch |
 
 ---
 
@@ -388,5 +389,52 @@ countermovement jump and squat jump. Before using it we would like to understand
 We would use only aggregated values, never individual rows. Thank you for your time.
 
 Yours sincerely,
+[Your name]
+[Role, organisation]
+
+## 11. Strand u. a. 2014 (Unterarmstütz auf Zeit)
+
+| | |
+|---|---|
+| Veröffentlichung | J Hum Kinet 2014;40:93–102, [10.2478/hukin-2014-0011](https://doi.org/10.2478/hukin-2014-0011), PMID 25031677, PMC4096102 |
+| Lizenz | widersprüchlich: Volltext bei PMC CC BY 3.0, Crossref CC BY-NC-ND 3.0 (beides am 23.12.2026 erneut abgerufen) |
+| Rechtehinweis im Artikel | © Editorial Committee of Journal of Human Kinetics |
+| Empfänger | Redaktion der Zeitschrift; Verlag laut Crossref heute Termedia. Kopie an die korrespondierende Person laut Artikel |
+| Benötigt | Tab. 2: Perzentile der Haltezeit je Geschlecht (Studierende) |
+| Zweifel | Die Gruppengrössen von Kader und Nicht-Kader im Kopf von Tab. 2 wirken gegenüber dem Text vertauscht |
+| Ohne Anfrage gedeckt | nur Orientierung: [10.3390/app15052722](https://doi.org/10.3390/app15052722), CC BY 4.0, 82 Erwachsene, Mittel und Streuung |
+| Vor dem Versand | Kontaktweg auf der Seite der Zeitschrift nachsehen |
+
+**To:** [Editorial Office, Journal of Human Kinetics]
+**Cc:** [Corresponding author as stated in the article]
+**From:** [Your name], [Organisation], [Postal address], [Contact e-mail]
+**Date:** [Date]
+
+**Subject:** Which licence applies to J Hum Kinet 2014;40:93–102 (doi:10.2478/hukin-2014-0011)?
+
+Dear Sir or Madam,
+
+I am writing about: Strand SL, Hjelm J, Shoepe TC, Fajardo MA. Norms for an Isometric Muscle Endurance Test. J Hum Kinet 2014;40:93–102.
+
+The full text in PubMed Central states that the article is distributed under the Creative Commons Attribution licence (CC BY 3.0). The Crossref
+record for the same article lists CC BY-NC-ND 3.0. We would like to respect the licence that actually applies.
+
+[Product name] is a performance diagnostics application for athletes and coaches, offered with paid plans and in several languages. When an adult user
+performs the plank test as described in your article, we would like to show where the hold time lies within your published percentiles.
+
+**What we would use:** the percentiles of hold time for men and women in Table 2, with full citation, DOI and licence notice.
+**What we would not use:** the article text, figures or table layout, or any individual data.
+
+1. Which licence applies to this article, and could the differing record be corrected?
+2. If it is CC BY 3.0, do you agree that the use described above is covered?
+3. If it is not, could you grant a non-exclusive, worldwide permission for this use? Who holds the rights, and are there conditions or fees? Please let
+   us know before we take any further step.
+4. In the header of Table 2, the numbers of varsity and non-varsity participants seem to be interchanged compared with the text. Which are correct, and
+   does this affect the percentiles for men and women?
+5. Are there any corrections to the article that we should know about?
+
+We will not use the values until the licence has been clarified in writing. Thank you for your time.
+
+Yours faithfully,
 [Your name]
 [Role, organisation]

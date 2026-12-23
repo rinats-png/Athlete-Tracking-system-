@@ -119,16 +119,18 @@ Test. Maximale Haltezeit, Stoppuhr. Im Aufwärmen dreimal 20 s Unterarmstütz, M
 (`one_correction`) ist für die Kinderstudie angelegt; deshalb eine neue Zahl, etwa `one_warning_hip_band`. Fussstellung
 «zusammen», Band und Aufwärmen gehören zum bestätigten Ablauf.
 
-**Beobachtungswerte (Haltezeit, s), Wiederholungssitzung:** Männer 170,05 ± 73,95 (n = 51), Frauen 150,66 ± 81,26 (n = 31).
-Die erste Sitzung (167,93 ± 70,04 und 143,39 ± 74,12) folgte auf Maximalkontraktionen und eignet sich weniger.
+**Beobachtungswert (Haltezeit, s), Wiederholungssitzung:** Männer und Frauen zusammen 162,72 ± 76,88 (n = 82). Die erste Sitzung
+(158,65 ± 72,15) folgte auf Maximalkontraktionen und eignet sich weniger.
 
-**Vorbehalte:** n je Geschlecht ist nicht gedruckt, sondern abgeleitet: Mit 51 und 31 ergeben beide Zeilen in beiden Sitzungen
-genau die gedruckte Gesamtzeile (n = 82). Die Zeilen nach Alter sind dagegen rechnerisch unmöglich (Gesamtstreuung kleiner
-als beide Teilstreuungen) und werden nicht verwendet, ebenso die Angaben zum Messfehler. Sehr grosse Streuung.
+**Nur die gedruckte Gesamtzeile verwenden** (Festlegung der Koordination vom 23.12.2026). Die Zeilen nach Geschlecht bleiben draussen,
+weil n je Geschlecht nicht gedruckt ist; abgeleitet wären es 51 Männer und 31 Frauen, damit ergibt sich genau die Gesamtzeile. Die Zeilen
+nach Alter sind rechnerisch unmöglich (Gesamtstreuung kleiner als beide Teilstreuungen), die Angaben zum Messfehler unbrauchbar. In der
+Anzeige muss stehen: Geschlechter gemischt, überwiegend jung, sehr grosse Streuung.
 
 **Weitere Quellen:** 10.3390/ijerph21030274 (CC BY, 296 Feuerwehrmänner) nennt keine genaue Abbruchregel.
 10.1186/s12889-025-24711-y (CC BY) trennt nicht nach Geschlecht. 10.2478/hukin-2014-0011 hätte den besten Ablauf mit Perzentilen
-je Geschlecht, bleibt aber wegen widersprüchlicher Lizenzangaben gesperrt: Kandidat für eine vorbereitete Lizenzanfrage.
+je Geschlecht, bleibt aber wegen widersprüchlicher Lizenzangaben gesperrt: Der
+Anfrageentwurf steht in [anfragen-leistung.md](../anfragen-leistung.md), Nr. 11; versendet ist nichts.
 
 ## `farmers_carry`: keine Zusatzvariante
 
