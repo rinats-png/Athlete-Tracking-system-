@@ -1,0 +1,102 @@
+# Abschnitt G des Masterauftrags auf einem festen Stand (docs/sprint/ABNAHME-G.md).
+#
+# Läuft nur auf dem Zweig `cloud/g-lauf`: STAND auf den endgültigen Commit setzen, pushen.
+# Den Bau «Vorschau» mit desktop und phone fährt das Security Gate auf der Integration;
+# hier kommt dazu, was dort fehlt. Kein Tor, kein Deployment, keine echten Dienste.
+name: Abschnitt G
+
+on:
+  push:
+    branches: ['cloud/g-lauf']
+
+concurrency:
+  group: g-lauf
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Der zu prüfende Commit. Alle Aufträge bauen genau diesen.
+  STAND: b0422423d1efa17e017198e72e1113f836f1946c
+  # Vergleichsstand für Lighthouse (vor dem Umbau ausgeliefert).
+  BASIS: fcb5f5c8
+
+jobs:
+  suite:
+    name: Suite Trainingsplan ${{ matrix.plan }} ${{ matrix.teil }}/8
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        plan: ['off', 'on']
+        teil: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ env.STAND }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Bauen
+        run: VITE_TRAINING_PLAN=${{ matrix.plan }} bash scripts/cloud/bau.sh /tmp/g
+      - name: Tests
+        env: { KYDON_DIST: /tmp/g }
+        run: npx playwright test --project=phone --shard=${{ matrix.teil }}/8 --trace off
+
+  browser:
+    name: Abnahmefälle ${{ matrix.browser }} ${{ matrix.teil }}/6
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+        teil: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ env.STAND }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }} && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: bash scripts/cloud/bau.sh /tmp/g
+      - name: Tests
+        env: { KYDON_DIST: /tmp/g, KYDON_ALLE_BROWSER: '1' }
+        run: |
+          node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
+          export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
+          npx playwright test tests/abnahme-*.spec.ts --project=${{ matrix.browser }} --shard=${{ matrix.teil }}/6 --workers=1 --retries=1 --trace off --reporter=list
+
+  auslieferung:
+    name: Unter Auslieferungsbedingungen, Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ env.STAND }}', fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Stand und Basis bauen
+        run: |
+          VITE_PLAN_ADVICE=off bash scripts/cloud/bau.sh /tmp/neu
+          git worktree add -q --detach /tmp/basis "$BASIS"
+          cp scripts/cloud/bau.sh /tmp/bau.sh
+          mkdir -p /tmp/basis/scripts/cloud && cp /tmp/bau.sh /tmp/basis/scripts/cloud/bau.sh
+          ln -s "$PWD/node_modules" /tmp/basis/node_modules
+          VITE_PLAN_ADVICE=off bash /tmp/basis/scripts/cloud/bau.sh /tmp/alt
+          # Der Prüfserver verlangt die Erkennungsdateien; die alte Fassung hatte sie nicht im Bau. Die gemessenen Seiten laden sie nicht.
+          cp -rn /tmp/neu/mediapipe /tmp/neu/models /tmp/alt/
+      - name: Lighthouse
+        run: |
+          mkdir -p /tmp/lh && (cd /tmp/lh && npm init -y >/dev/null && npm i --ignore-scripts lighthouse@13.9.1 >/dev/null)
+          # Das Werkzeug kommt von diesem Zweig, geprüft wird STAND.
+          git checkout -q "$GITHUB_SHA" -- scripts/cloud/lighthouse.mjs scripts/cloud/lighthouse-seiten.json
+          LIGHTHOUSE=/tmp/lh SCHEMA_AUS=/tmp/basis node scripts/cloud/lighthouse.mjs /tmp/lighthouse.json /tmp/neu /tmp/alt
+      - name: Kopfzeilen, CSP, Service Worker wie im Betrieb
+        if: ${{ !cancelled() }}
+        env: { KYDON_DIST: /tmp/neu }
+        run: npx playwright test -c playwright.auslieferung.config.ts --trace off
