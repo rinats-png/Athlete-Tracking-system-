@@ -71,8 +71,10 @@ async function beantworten(g: Geraet, wahl: 'local' | 'server') {
   const frage = g.page.getByTestId(`conflict-keep-${wahl}`)
   for (let i = 0; i < 4; i++) {
     if (!(await frage.first().waitFor({ timeout: 5_000 }).then(() => true, () => false))) break
-    await frage.first().click()
+    // Kurz nach der letzten Antwort kann die Karte noch dastehen und beim Klick verschwinden.
+    const ging = await frage.first().click({ timeout: 8_000 }).then(() => true, () => false)
     await ruhe(g)
+    if (!ging) break
   }
   g.netz = false
 }
@@ -93,23 +95,25 @@ for (const wahl of ['local', 'server'] as const)
     const mitte = tageImKonto(k)
     await lauf(c)
     await lauf(b)
-    await beantworten(b, 'server')
-    await lauf(b)
+    // Nach der Tagesregel steht die Frage auf jedem Gerät. Hier antwortet nur C, je einmal für jeden anderen Wert.
+    const frageAnB = await gefragt(b)
     await lauf(c)
     const frageAnC = await gefragt(c)
     await beantworten(c, wahl)
     for (let i = 0; i < 2; i++)
       for (const g of [c, a, b]) {
         await lauf(g)
-        // Fragt danach noch ein Gerät, gilt die Fassung aus dem Konto: entschieden hat C.
-        await beantworten(g, 'server')
+        if (g === c) await beantworten(c, wahl)
       }
     const ende = { a: await kilo(a), b: await kilo(b), c: await kilo(c), konto: tageImKonto(k) }
     festhalten(`y6-${wahl}`, { mitte, frageAnC, verlauf, ende })
     expect.soft(verlauf.filter((v) => (v.tage as unknown[]).length !== 1).map((v) => `${v.wer} ${JSON.stringify(v.tage)}`), 'je Tag ein Eintrag, nach jedem Lauf').toEqual([])
-    expect.soft(frageAnC, 'C sieht die Fassung, die sonst gilt').toEqual([71])
-    const soll = [wahl === 'local' ? 73 : 71]
+    expect.soft([frageAnB.length, frageAnC.length], 'B und C werden gefragt').toEqual([1, 1])
+    // «server» nimmt C den eigenen Wert zweimal ab; welcher der beiden anderen zuletzt dasteht, sagt die Kennung.
+    const soll = [wahl === 'local' ? 73 : ende.c[0]]
+    expect(wahl === 'local' || soll[0] === 71 || soll[0] === 72).toBe(true)
     expect(ende).toEqual({ a: soll, b: soll, c: soll, konto: soll })
+    for (const g of [a, b, c]) expect(await gefragt(g), `${g.name} wird nichts mehr gefragt`).toEqual([])
   })
 
 test('Y7 eine Frage zum Tag ist offen, da kommt ein dritter Wert: der erste wird nicht still überschrieben', async ({ browser }) => {

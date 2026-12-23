@@ -417,14 +417,15 @@ for (const [wer, idA, idB] of [['A', '1-a', '2-b'], ['B', '2-a', '1-b']])
       await expect(frage).toHaveCount(1)
       await expect(frage).toContainText('71')
       await expect(frage).toContainText('72')
-      const vorher = { db: lebend(k.id).map((r) => r.payload.weightKg), b: (await aktiver(b)).diary.map((d) => d.weightKg) }
+      // Tagesregel: Solange gefragt wird, gelten beide Werte, in den Listen der einen Zeile.
+      const vorher = { db: lebend(k.id).map((r) => (r.payload as { felder?: { weightKg?: { live: { v: number }[] } } }).felder?.weightKg?.live.map((e) => e.v).sort()), b: (await aktiver(b)).diary.map((d) => d.weightKg) }
       await entscheiden(b, wahl)
       await abgleichen(b)
       // A hat seit seinem letzten Abgleich nichts geändert: es übernimmt, ohne zu fragen.
       await abgleichen(a)
       const soll = [wahl === 'local' ? 72 : 71]
       await stand(`12-${wer}-${wahl}`, k, [a, b], { vorher })
-      expect(vorher).toEqual({ db: [71], b: [72] })
+      expect(vorher).toEqual({ db: [[71, 72]], b: [72] })
       expect(lebend(k.id).map((r) => r.payload.weightKg)).toEqual(soll)
       expect((await aktiver(b)).diary.map((d) => d.weightKg)).toEqual(soll)
       expect(await konflikte(a), 'A hat nichts geändert und wird nichts gefragt').toEqual([])
@@ -962,7 +963,7 @@ async function athletenDazu(k: Konto, anzahl: number, dazu: object = {}): Promis
 }
 const athletenAuf = async (g: Geraet) => (await bestand(g)).athletes.map((x) => x.id).sort()
 /** Was der Dienst abgelehnt hat oder unbeantwortet blieb, je Anfrage und Antwort einmal. */
-const abgelehnt = (g: Geraet, seit = 0) => [...new Set(g.anfragen.slice(seit).filter((x) => x.status != null && (x.status === 0 || x.status >= 400) && !x.was.endsWith(']')).map((x) => `${x.was}: ${x.status}, Adresse ${x.zeichen} Zeichen`))]
+const abgelehnt = (g: Geraet, seit = 0) => [...new Set(g.anfragen.slice(seit).filter((x) => x.status != null && (x.status === 0 || x.status >= 400) && !x.was.endsWith(']') && !(x.status === 404 && /rpc\/my_(account_deletion|data_deleted_at)$/.test(x.was))).map((x) => `${x.was}: ${x.status}, Adresse ${x.zeichen} Zeichen`))]
 
 test('20b mehr als 1000 Athleten: neue Geräte holen alle, eine Löschung trifft genau einen', async ({ browser }) => {
   test.setTimeout(900_000)

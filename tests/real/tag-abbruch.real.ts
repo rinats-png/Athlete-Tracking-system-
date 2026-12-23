@@ -25,6 +25,8 @@ const neu = async (...args: Parameters<typeof geraet>) => {
 }
 const imKonto = (k: Konto) => reihen(k.id).filter((r) => r.kind === 'diary').map((r) => ({ id: r.entry_id, weg: !!r.deleted_at, kg: r.deleted_at ? null : r.payload.weightKg }))
 const lebend = (k: Konto) => imKonto(k).filter((r) => !r.weg).map((r) => r.kg)
+/** Tagesregel: solange gefragt wird, gelten beide Werte, in den Listen der einen Zeile. */
+const gilt = (k: Konto) => reihen(k.id).filter((r) => r.kind === 'diary' && !r.deleted_at).flatMap((r) => Object.values(r.payload as object).flatMap((l) => (l as { weightKg?: { live: { v: number }[] } } | null)?.weightKg?.live?.map((e) => e.v) ?? [])).sort()
 const kilo = async (g: Geraet) => (await aktiver(g)).diary.map((d) => d.weightKg)
 
 const FAELLE = (['vor', 'nach'] as const).flatMap((art) => [
@@ -63,7 +65,7 @@ for (const { art, erst, wahl, bleibt } of FAELLE)
       await abgleichen(a)
       const nachA = imKonto(k)
       await abgleichen(b)
-      dazwischen = { nachA, lebend: lebend(k), a: await kilo(a), b: await kilo(b), fragen: (await syncStand(a)).conflicts.length }
+      dazwischen = { nachA, gilt: gilt(k), a: await kilo(a), b: await kilo(b), fragen: (await syncStand(a)).conflicts.length }
     }
     // Erst ohne Netz ins Profil: sonst gliche schon das Laden ab, bevor geantwortet ist.
     await a.page.goto('/profil', { waitUntil: 'domcontentloaded' })
@@ -75,7 +77,7 @@ for (const { art, erst, wahl, bleibt } of FAELLE)
 
     expect(abgebrochen, 'Ausgangslage: gestört, zusammengeführt, gefragt').toMatchObject({ a: [82], fragen: 1 })
     expect(gestoert, 'Ausgangslage: das Schreiben brach ab').toBeGreaterThan(0)
-    if (dazwischen) expect.soft(dazwischen, 'solange gefragt wird, steht der Tag überall').toMatchObject({ lebend: [87], a: [82], b: [87], fragen: 1 })
+    if (dazwischen) expect.soft(dazwischen, 'solange gefragt wird, steht der Tag überall').toMatchObject({ gilt: [82, 87], a: [82], b: [87], fragen: 1 })
     expect(gefragt).toBe(true)
     const soll = [wahl === 'local' ? 82 : 87]
     expect(ende).toEqual({ lebend: soll, a: soll, b: soll, fragen: [0, 0] })
