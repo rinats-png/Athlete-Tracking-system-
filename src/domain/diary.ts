@@ -76,6 +76,26 @@ export function toDay(at: Date): string {
   return at.toISOString().slice(0, 10)
 }
 
+/**
+ * Kalendertag eines gespeicherten Zeitpunkts als Ortstag des Geräts (R11.5).
+ * Nicht `slice(0, 10)`: das ist der UTC-Tag – in Neuseeland liegt schon der
+ * gespeicherte Ortsmittag auf dem Vortag. Reine Tagesangaben bleiben, wie sie sind.
+ */
+export function resultDay(iso: string): string {
+  const at = new Date(iso)
+  return iso.length <= 10 || Number.isNaN(at.getTime()) ? iso.slice(0, 10) : localDay(at)
+}
+
+/** Zeitpunkt auf einen anderen Ortstag legen; die Ortsuhrzeit bleibt. */
+export function moveToDay(iso: string, day: string): string {
+  if (day === resultDay(iso)) return iso
+  const at = new Date(iso)
+  if (iso.length <= 10 || Number.isNaN(at.getTime())) return day
+  const [y, m, d] = day.split('-').map(Number)
+  at.setFullYear(y, m - 1, d)
+  return Number.isNaN(at.getTime()) ? iso : at.toISOString()
+}
+
 /** Tagesarithmetik auf «JJJJ-MM-TT» (UTC, ohne Zeitumstellung): `shiftDay(localDay(), -7)` = vor einer Woche. */
 export function shiftDay(day: string, deltaDays: number): string {
 
@@ -84,7 +104,7 @@ export function shiftDay(day: string, deltaDays: number): string {
 
 /** Kalendertage zwischen dem Ortstag eines Zeitpunkts und heute; heute = 0. Die eine Rechnung für das Alter einer Messung. */
 export function daysSince(at: string, asOf: Date = new Date()): number {
-  return Math.round((Date.parse(localDay(asOf)) - Date.parse(localDay(new Date(at)))) / 86_400_000)
+  return Math.round((Date.parse(localDay(asOf)) - Date.parse(resultDay(at))) / 86_400_000)
 }
 
 /** Eintrag eines Tages, oder null. */

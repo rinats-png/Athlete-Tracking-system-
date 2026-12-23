@@ -223,5 +223,6 @@ export function torsoJitter(frames: readonly ({ x: number; y: number; visibility
   }
   if (steps.length < 5) return null
   steps.sort((x, y) => x - y)
-  return steps[Math.floor(steps.length / 2)]
+  const m = steps.length >> 1
+  return steps.length % 2 ? steps[m] : (steps[m - 1] + steps[m]) / 2
 }

@@ -787,11 +787,10 @@
       "no_variant": "The reference values apply to one specific way of performing the test. This measurement does not record how it was performed; you can add it under “Correct value”.",
       "other_variant": "The reference values apply to a different way of performing the test than your measurement. The value stays comparable with yourself."
     },
-    "basisPercentile": "from percentile {{percentile}} against {{group}}",
+    "basisPercentile": "from {{percentile}} against {{group}}",
     "basisBand": "from the source's band \"{{band}}\", against {{group}}",
     "caveat": "The levels sit at −1, 0, +1 and +2 standard deviations of a normal distribution. They are set, not derived from the data, and a reference value is a basis for comparison, not a physiological limit.",
     "scaleLabel": "Rating scale",
-    "orientationPercentile": "Percentile {{percentile}} · orientation only",
     "ruleWithdrawn": "Rule withdrawn",
     "ruleRecalculated": "Rating recalculated",
     "orientationRange": "{{range}} · orientation only"
@@ -2214,6 +2213,7 @@
     "close": "Got it",
     "eyebrow": "What's new",
     "items": {
+      "reactionRate": "Reaction test: screens with 50 or 75 Hz are now named correctly (previously 48 or 72 Hz). On such devices the comparison series starts again; earlier measurements are kept.",
       "account": "Account and sync: KYDON now syncs with your account on its own. Your data is backed up on servers in the EU and up to date on all your devices. You can turn this off in your profile — you will see first what stops working.",
       "design": "New design: frosted-glass cards with layers, mono digits for measured values and calmer transitions — light and dark.",
       "energy": "Diary: new field “Energy during the session” (1–5) next to fuelling and gut symptoms.",

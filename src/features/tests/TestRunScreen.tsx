@@ -142,7 +142,7 @@ export function TestRunScreen() {
   const preview = useMemo(() => {
     if (!test) return {}
     return deriveMetrics(test, numericValues, {
-      bodyWeightKg: bodyWeightAt(`${performedOn}T12:00:00.000Z`),
+      bodyWeightKg: bodyWeightAt(performedOn),
       // Alter am Messtag, nicht heute (nachgetragene Ergebnisse).
       ageYears: ageAt(data.profile.birthDate, performedOn),
       sex: data.profile.sex,
@@ -168,7 +168,7 @@ export function TestRunScreen() {
   // Eine Quelle für alle Regeln: dieselbe Funktion prüft auch beim Korrigieren.
   const splitTime = splitSegment(rawValues)
   const { issues } = checkEntry(test, rawValues, {
-    bodyWeightKg: bodyWeightAt(`${performedOn}T12:00:00.000Z`),
+    bodyWeightKg: bodyWeightAt(performedOn),
     performedOn,
     equipment: measurementContext.equipment,
   })

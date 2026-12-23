@@ -1,7 +1,7 @@
+import { resultDay } from '@/domain/diary'
 import { getTest } from '@/data/testCatalog'
 import type { DueTest } from '@/domain/reminders'
 import type { AppLocale } from '@/types/domain'
-import { localDay } from '@/domain/diary'
 import { isValidTimeZone, vtimezone, zonedInstant, zonedStamp } from '@/lib/export/timeZone'
 
 /**
@@ -83,8 +83,8 @@ export function buildIcs(due: DueTest[], locale: AppLocale, now: Date = new Date
       locale === 'de' ? `Nachmessung: ${test.name.de}` : `Re-test: ${test.name.en}`
     const description =
       locale === 'de'
-        ? `Zuletzt gemessen am ${localDay(new Date(entry.lastPerformedAt))}. Vorgeschlagenes Intervall: ${entry.intervalDays} Tage. Bedingungen wie beim letzten Mal halten, sonst sind die beiden Messungen nicht vergleichbar.`
-        : `Last measured on ${localDay(new Date(entry.lastPerformedAt))}. Suggested interval: ${entry.intervalDays} days. Keep the conditions identical, otherwise the two measurements are not comparable.`
+        ? `Zuletzt gemessen am ${resultDay(entry.lastPerformedAt)}. Vorgeschlagenes Intervall: ${entry.intervalDays} Tage. Bedingungen wie beim letzten Mal halten, sonst sind die beiden Messungen nicht vergleichbar.`
+        : `Last measured on ${resultDay(entry.lastPerformedAt)}. Suggested interval: ${entry.intervalDays} days. Keep the conditions identical, otherwise the two measurements are not comparable.`
 
     lines.push(
       'BEGIN:VEVENT',

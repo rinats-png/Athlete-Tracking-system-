@@ -1,5 +1,5 @@
 import { getTest } from '@/data/testCatalog'
-import { daysSince, localDay, shiftDay } from '@/domain/diary'
+import { daysSince, resultDay, shiftDay } from '@/domain/diary'
 import { DEFAULT_RETEST_DAYS } from '@/domain/nextTest'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -60,7 +60,7 @@ export function dueTests(
   return [...latest.values()]
     .map((result) => {
       const intervalDays = intervalFor(result.testSlug, settings)
-      const dueOn = shiftDay(localDay(new Date(result.performedAt)), intervalDays)
+      const dueOn = shiftDay(resultDay(result.performedAt), intervalDays)
       return {
         slug: result.testSlug,
         lastPerformedAt: result.performedAt,

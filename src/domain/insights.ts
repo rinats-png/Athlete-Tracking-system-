@@ -8,7 +8,7 @@ import type { PerformanceDimension, RadarAxis } from '@/types/domain'
 import { suggestsFromFeedback, type PlanMode } from '@/domain/planMode'
 import { emphasisConfidence, emphasisFor, type Emphasis } from '@/domain/emphasis'
 import type { StoredAssessment, StoredResult } from '@/lib/store/localStore'
-import { daysSince, localDay, shiftDay } from '@/domain/diary'
+import { daysSince, localDay, resultDay, shiftDay } from '@/domain/diary'
 
 /**
  * Ableitungen aus dem Profil.
@@ -369,7 +369,7 @@ export function nextAssessment(
     .filter((r) => r.score != null)
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
 
-  const anchor = lastCompleted?.performedOn ?? (lastResult ? localDay(new Date(lastResult.performedAt)) : null)
+  const anchor = lastCompleted?.performedOn ?? (lastResult ? resultDay(lastResult.performedAt) : null)
   const basis: NextAssessmentSuggestion['basis'] = lastCompleted
     ? 'last_assessment'
     : lastResult

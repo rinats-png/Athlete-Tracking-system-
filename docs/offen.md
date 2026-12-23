@@ -14,7 +14,6 @@ Stand: 23. Dezember 2026
 
 Umgesetzt, Gegenprüfung steht aus: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone. Testkarte, Wiederholungsplaner, Testbatterie und Testvorschläge rechnen Alter und Fälligkeit mit denselben Funktionen (`daysSince`, `retestDue`); die Tage bis zum Retest kommen überall aus `daysToRetest`.
 
-- [ ] UTC-Tag bei Gruppentest, Stationen, Kiosk, Testtag, Verlaufsfilter, Rennsimulation, Hinweisen und beim Bearbeiten eines Ergebnisses: behebt `cloud/b-formelrest` mit `resultDay()`, hier nicht gebaut. Nach dessen Übernahme diesen Zweig nachführen: `resultDay()` und dessen `formatDate` gelten, Termin und Alter bleiben bei `shiftDay`, `daysSince` und `retestDue`.
 - [ ] Der Ortstag richtet sich nach der Zeitzone des Geräts beim Lesen. Wer nach der Messung weit reist, kann einen Tag Unterschied sehen; die Zone der Messung ist nicht gespeichert.
 
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
@@ -42,7 +41,8 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 |---|---|
 | 47 bedingte Orientierungen einzeln geprüft: 23 bleiben mit benanntem Bedarf, 24 gestrichen; bis auf `bosco_jump_60s` gegengelesen oder abgeglichen, alles KI-Lesung | Fachliche Prüfung |
 | Neun Vergleiche mit offener Frage zum Ablauf. Bis zur Antwort gesperrt: `plank_hold`, `strength_10rm`, `multiple_jump_test` (Anleitung angleichen?), `farmers_carry`. Weiter gezeigt: `pull_up_max_reps`, `vertical_jump_reach`, `judogi_chin_up_reps`, `shuttle_5x5m`, `seated_med_ball_throw`, mit eigener Hinweiszeile (genügt sie?). Sechs gebündelte Fragen in `gegenpruefung.md` auf `cloud/b-recherche` | Betreiber |
-| Sollen 43 Studiengruppen ihr Viertel in Worten nennen? 12 davon (Pratt) als empirischer Vergleich statt Orientierung? | Betreiber |
+| Griffkraft stehend (Pratt): Viertelworte sind nach der Gegenprüfung zurückgenommen, weil die Arbeit nicht sagt, wie ihre Tabelle entstand. Zurück kämen sie nur mit einem Beleg, etwa einer Auskunft der Autoren (Anfrage erst nach Freigabe) | Referenzen |
+| FMS bei Frauen: ohne Vergleichswerte, bis eine Quelle ihre Altersspanne nennt | Referenzen |
 | Griffkraft (Tomkinson) als erste Norm: simulierte Daten zulässig, zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
 | Rang zwischen den Marken («P62») oder nur der Bereich? `BenchmarkRow.tsx` zeigt heute den Rang. Beide Fassungen liegen bereit (`src/domain/rankDisplay.ts`) | Betreiber |
 | Mängel BW-5 und BW-6 behoben (BW-1 bis BW-4 erledigt) | Nachprüfung Abnahme |
@@ -809,6 +809,7 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 | RTMPose-L: Prüfsumme nicht im Katalog; echter Lauf mit `--mit-gross` bricht ab | Betreiber |
 | Echtgerät (Pixel 10 Pro XL, ThinkPad P15): physische Messung, Checkliste `docs/r13/pixel-messpaket-checkliste.md` | extern, nicht simuliert |
 | Impressum-Betreiberfelder leer; Art.-9-Frage; Dritte im Bild; Modellrechte | Betreiber / Juristen |
+| Montagsbrief-Meldung (`push.ts`, `weekly`): `weekStartUtc` sperrt nur Doppelsendungen und rechnet richtig. Falsch ist der Sendezeitpunkt für Zeitzonen westlich von UTC−7: Cron `0 7 * * 1` meldet z. B. in Anchorage (UTC−9) am **Sonntag** um 22 Uhr «Deine Montagsübersicht». Behebung braucht eine Zeitzone je Gerät (Schema) oder eine spätere Uhrzeit per Migration; nicht gebaut, kein Deployment | Betreiber |
 
 ## Stand 21.12. — Gesundheitsbereich (D02) und Termin-Pass (D04)
 
@@ -882,6 +883,35 @@ Bestand vorher 578 bis 699, jetzt 574 ms. Ursache beim Trainer: Die Teile kommen
 Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
 aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
 für Athleten (643 → 810) liessen sich so nicht nachstellen.
+
+## Mathematikprüfung: die letzten 16 Rechenwege (23.12., Zweig cloud/s-formelrest)
+
+Alle 342 Wege sind jetzt nachgerechnet: 299 stimmen, 43 weichen ab. Von den letzten 16
+stimmen neun, sieben haben eine Abweichung, alle gering und nicht behoben
+([MATHEMATIK-PRUEFUNG.md](sprint/MATHEMATIK-PRUEFUNG.md), «Nachtrag: die letzten 16»).
+
+- **Zu beheben (Koordination verteilt):** M-B53b, M-C78, M-D54, M-D73, M-D75, M-D86, M-D86b, M-D87, M-D87b.
+- **Klären bei M-B53b:** Soll der geprüfte Versuch im Median mitzählen? Kommentar und Code widersprechen sich, je nach Lesart.
+- **Nicht prüfbar ohne Referenzaufnahmen:** wie genau die Bilderkennung an echten Aufnahmen ist (neun Wege).
+- **Nachlesen:** Ablauf des Reaktionstests im Volltext (Deary, Liewald & Nissan 2011).
+
+## Mathematikrest behoben (23.12., Zweig cloud/b-formelrest)
+
+M-B53b, M-C78, M-D54, M-D73, M-D75, M-D86, M-D86b, M-D87, M-D87b behoben, dazu M-C03 (Tag der
+Beobachtung). Tagesangaben aus Zeitpunkten laufen über `resultDay` (`src/domain/diary.ts`),
+Prüffälle in `tests/ortstag.spec.ts`. Nicht abgenommen.
+
+- **M-B53b:** Median der übrigen Versuche; verworfen wird je Durchgang nur der grösste Abweichler,
+  dann neu gerechnet. Gleichstand zweier Lager: «nicht eindeutig, bitte wiederholen».
+- **Rot seit dem Einmischen von basis-formel, nicht berichtigt:** `mathematik-f.spec.ts` C-73
+  (erwartet noch 1,96 statt Welch).
+- **Offen, andere Sitzung (cloud/b-domainrechnen):** `DurationField` verteilt dreistellige Sekunden
+  schon beim Tippen (600 → 60 s).
+- **M-C78:** Geräte mit 50 oder 75 Hz melden jetzt diese Rate; ältere Messungen tragen 48 oder 72.
+- **Gemeldet, nicht geändert:** Altersklasse der Vergleichsgruppe nimmt das UTC-Jahr
+  (`communityCohort.ts`, nur an Silvester); der Server-Wochenbeginn in
+  `supabase/functions/_shared/push.ts` rechnet in UTC; `compositionChange` (`bodyComposition.ts`)
+  schneidet den UTC-Tag ab, hat aber keinen Aufrufer.
 
 ## Formelabgleich, neun Bereiche (23.12.)
 

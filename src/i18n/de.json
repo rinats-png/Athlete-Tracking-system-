@@ -787,11 +787,10 @@
       "no_variant": "Die Vergleichswerte gelten für eine bestimmte Ausführung des Tests. An dieser Messung ist nicht festgehalten, wie er ausgeführt wurde; unter «Wert korrigieren» lässt sich das nachtragen.",
       "other_variant": "Die Vergleichswerte gelten für eine andere Ausführung des Tests als deine Messung. Der Wert bleibt vergleichbar mit dir selbst."
     },
-    "basisPercentile": "aus Perzentil {{percentile}} gegenüber {{group}}",
+    "basisPercentile": "aus {{percentile}} gegenüber {{group}}",
     "basisBand": "aus dem Band «{{band}}» der Quelle, gegenüber {{group}}",
     "caveat": "Die Stufen liegen bei −1, 0, +1 und +2 Standardabweichungen einer Normalverteilung. Sie sind gesetzt, nicht aus den Daten abgeleitet, und ein Referenzwert ist eine Vergleichsgrundlage, kein physiologischer Grenzwert.",
     "scaleLabel": "Einordnungsskala",
-    "orientationPercentile": "Perzentil {{percentile}} · nur Orientierung",
     "ruleWithdrawn": "Regel zurückgezogen",
     "ruleRecalculated": "Einordnung neu berechnet",
     "orientationRange": "{{range}} · nur Orientierung"
@@ -2214,6 +2213,7 @@
     "close": "Verstanden",
     "eyebrow": "Was ist neu",
     "items": {
+      "reactionRate": "Reaktionstest: Bildschirme mit 50 oder 75 Hz werden jetzt richtig benannt (vorher 48 oder 72 Hz). Auf solchen Geräten beginnt die Vergleichsreihe neu; frühere Messungen bleiben gespeichert.",
       "account": "Konto und Abgleich: KYDON gleicht jetzt mit deinem Konto von selbst ab. Deine Daten sind auf Servern in der EU gesichert und auf jedem deiner Geräte aktuell. Ausschalten kannst du das im Profil — vorher siehst du, was dann nicht mehr geht.",
       "design": "Neues Design: Milchglas-Karten mit Ebenen, Mono-Ziffern für Messwerte und ruhigere Übergänge — hell und dunkel.",
       "energy": "Tagebuch: neues Feld „Energie in der Einheit“ (1–5) neben Verpflegung und Magen-Darm.",
