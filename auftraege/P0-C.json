@@ -42,7 +42,8 @@
   "docs/offen.md",
   "src/lib/store/healthKeyStore.ts",
   "src/lib/store/withdrawnCopies.ts",
-  "src/lib/supabase/healthMetaRow.ts"
+  "src/lib/supabase/healthMetaRow.ts",
+  "src/lib/supabase/healthPerson.ts"
  ],
  "haengtAb": [
   "P0-S1"
@@ -57,7 +58,7 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-23T22:55Z",
+ "aktiv": "2026-12-23T22:56Z",
  "verdichtungen": 4,
  "ergebnis": "Z2, Z3a, Z1 der Fremdprüfung an b672f1e1 rot nachgestellt und behoben, Nachprüfung offen. Grenze: Uhr geht nach und Einheit/Tag/Mahlzeit gelöscht, kommt weiter zurück. Nicht abgenommen.",
  "gleich": 0,
