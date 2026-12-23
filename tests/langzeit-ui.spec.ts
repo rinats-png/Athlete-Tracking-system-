@@ -163,6 +163,7 @@ test.describe('Zwölf Wochen über die Oberfläche', () => {
   })
 
   test('Bibliotheksplan: acht Wochen, Blockende, Planwechsel, noch vier Wochen', async ({ page }) => {
+    test.skip(PLAN_LIVE, 'ungeprüfte Bibliothekspläne sind im Betrieb gesperrt')
     await page.clock.install({ time: new Date(`${START}T07:00:00+01:00`) })
     await openGuest(page)
     const uebernehmen = async (id: string) => {
@@ -333,6 +334,7 @@ test.describe('Wiederanmeldung', () => {
 
 test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
   test.skip(!PLAN_ON, PLAN_OFF_REASON)
+  test.skip(PLAN_LIVE, 'ungeprüfte Bibliothekspläne sind im Betrieb gesperrt')
 
   /** Trainerbestand: zwei Athleten mit demselben Bibliotheksplan (gleiche Einheiten-Kennungen). Aktiv ist der erste. */
   async function zweiMitDemselbenPlan(page: Page) {

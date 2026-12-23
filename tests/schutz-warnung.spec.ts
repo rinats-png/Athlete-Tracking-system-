@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { openGuest, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openGuest, PLAN_ON, PLAN_LIVE } from './helpers'
 
 /**
  * Sicherheitshinweise an Übungen: Nacken, Partner, Sturz, Höhe und
@@ -77,7 +77,7 @@ test('Übungsliste: Kurzschild vor den Belastungsschildern', async ({ page }) =>
 })
 
 test('Programmansicht: Hinweise der gezeigten Woche und Schild an der Übung', async ({ page }) => {
-  test.skip(!PLAN_ON, PLAN_OFF_REASON)
+  test.skip(!PLAN_ON || PLAN_LIVE, 'ungeprüfte Bibliothekspläne sind im Betrieb gesperrt')
   await openGuest(page)
   await page.goto('/plan/programme/PLN_RUN5K_BASE_8W', { waitUntil: 'domcontentloaded' })
   const weeks = page.getByTestId('prog-weeks')

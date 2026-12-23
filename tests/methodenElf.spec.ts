@@ -7,7 +7,7 @@ import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libr
 import { materializePlan } from '../src/domain/library'
 import { occurrences } from '../src/domain/trainingBlock'
 import { readFileSync } from 'node:fs'
-import { openDemo, openGuest, PLAN_OFF_REASON, PLAN_ON, ADVICE_ON } from './helpers'
+import { openDemo, openGuest, PLAN_OFF_REASON, PLAN_ON, EXPERIMENTAL_ON } from './helpers'
 
 /**
  * Die eingebauten Methoden ohne Uhr- oder Satzform (docs/training/METHODENKLASSEN.md,
@@ -227,7 +227,7 @@ test('Nr. 2: beim Hinweis zur Laststeigerung; die Regel bleibt hinter dem Schalt
     localStorage.setItem('kydon.data.v1', JSON.stringify(d))
   }, { ...b, completions })
   await page.goto(`/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrences(b).find((o) => o.session.id === session.id)!.planned}`, { waitUntil: 'domcontentloaded' })
-  if (!ADVICE_ON) {
+  if (!EXPERIMENTAL_ON) {
     await expect(page.getByTestId('setlog-double')).toHaveCount(0)
     return
   }

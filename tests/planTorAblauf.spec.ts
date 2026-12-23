@@ -110,12 +110,11 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     await page.getByTestId('gate-compute').click()
     await expect(page).toHaveURL(/\/plan\/neu/)
     if (PLAN_LIVE) {
-      // Keine geprüfte Regel: beide Lücken stehen offen da, es entsteht kein Block.
+      // Keine geprüfte Regel: die Lücke steht offen da, es entsteht kein Block.
       await expect(page.getByTestId('plan-preview-banner')).toHaveCount(0)
       await expect(page.getByTestId('plan-none')).toBeVisible()
       await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
-      await expect(page.getByTestId('plan-skipped')).toContainText('Kraftausdauer: keine passende Regel')
-      await expect(page.getByTestId('plan-skipped')).toContainText('Relativkraft: keine passende Regel')
+      await expect(page.getByTestId('plan-skipped')).toContainText('Maxkraft: keine passende Regel')
       await expect(page.getByTestId('plan-adopt-button')).toBeDisabled()
       return
     }

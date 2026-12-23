@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { openDemo, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
+import { openDemo, ADVICE_ON, ADVICE_OFF_REASON } from './helpers'
 import { coachRecommendation, largestGap, maxAgeFor, requiredTests, type CoachInput } from '../src/domain/coachRecommend'
 import { DEFAULT_TEST_MAX_AGE_DAYS, MAX_REQUIRED_TESTS } from '../src/data/coachSettings'
 import { GATE_MAX_AGE_DAYS, type GateResult } from '../src/domain/planGate'
@@ -151,7 +151,7 @@ test.describe('KYDON-Coach: Fachlogik', () => {
 
 test.describe('KYDON-Coach: Bildschirm', () => {
   test('nach dem Tor: Pflichttests mit Höchstalter, Begründung, Prüfstatus und Weg zum Plan ohne Übernahme', async ({ page }) => {
-    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
+    test.skip(!ADVICE_ON, ADVICE_OFF_REASON)
     await openDemo(page)
     const blocksBefore = await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -181,7 +181,7 @@ test.describe('KYDON-Coach: Bildschirm', () => {
   })
 
   test('Höchstalter einstellen: Standard für alle Tests, je Test überschreiben, zurücksetzen; im Bestand je Athlet', async ({ page }) => {
-    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
+    test.skip(!ADVICE_ON, ADVICE_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -241,7 +241,7 @@ test.describe('KYDON-Coach: Bildschirm', () => {
   })
 
   test('mit offenem Tor und frischen Pflichttests: Empfehlung erscheint, Übernehmen erst auf der Planseite', async ({ page }) => {
-    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
+    test.skip(!ADVICE_ON, ADVICE_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
