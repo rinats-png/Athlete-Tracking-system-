@@ -175,3 +175,22 @@ Das Startpaket ist nur von 445 auf 405 KB (gzip) geschrumpft. Die Startseite wir
 Verzögerung beim Start kommt vermutlich daher, dass dieses Teilpaket und der Zusatzteil des Wörterbuchs erst nach dem
 Startpaket angefordert werden. Diese Ursache ist nicht einzeln nachgemessen. Nicht gemessen: Folgebesuche mit aktivem
 Service Worker, dort liegen die Teilpakete im Cache und der Netzanteil entfällt. Nichts umgebaut.
+
+## Lauf 4, Desktop (Stand 990fa669)
+
+Vollständiger Durchlauf `desktop`, 2 Worker, 1,8 h: **4996 bestanden, 9 rot, 63 ausgelassen**.
+
+| Fall | Einordnung | Stand |
+|---|---|---|
+| `abnahme-a11y` «axe vor dem Tor» (dark) | Produktfehler: Fliesstext im Einstieg liegt ab breiten Fenstern über dem Bergfoto, gemessen 4,27:1 statt 4,5:1 | behoben (`text-ink` statt `text-ink-secondary` in `OnboardingFlow.tsx`) |
+| `abnahme-a11y:977` und `:987` (A14-6, A14-7) | Prüffallfehler: die erwarteten Fehlschläge treten nur auf schmalen Bildschirmen auf | behoben (Erwartung an Breite unter 700 px gebunden) |
+| `abnahme-schutzregeln:148` (A17-1) | überholter Vermerk, der Mangel ist im Produkt behoben (auch auf `phone`) | Vermerk entfernt, Erwartung unverändert |
+| `mobile-tablet:47` | Prüffallfehler: misst, bevor der nachgeladene Startbildschirm steht | behoben (wartet auf das Raster) |
+| `abnahme-personenwechsel:153` | Prüffallfehler, in f0f6dc7a bereits behoben | grün mit dem neuen Prüffall |
+| `sync-konflikte:427` | Last: einzeln grün | keine Änderung |
+| `r12BandWorker:96` | Umgebung: Platzhalteradresse gegen die Auslieferungs-CSP | unverändert |
+| `umbau-maengel:240` (M7) | bekannt (Referenzen) | offen |
+
+Gegenprüfung nach den Korrekturen (Stand cloud/integration 6f391d64, neuer Prüfbau): die fünf betroffenen
+Prüfdateien bzw. Fälle auf `desktop` und `tablet` je 42 bestanden, auf `phone` 41 bestanden und 1 ausgelassen,
+0 rot. Kein Gesamtlauf auf diesem Stand; `tablet` und `phone-landscape` sind als Gesamtlauf nicht gelaufen.
