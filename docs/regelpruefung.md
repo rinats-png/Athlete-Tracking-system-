@@ -99,8 +99,9 @@ review: { state: 'reviewed', reviewer: 'Dr. … (Sportwissenschaft) / … (A-Liz
   ohne Volltext» ab.
 
 **Bibliotheksregeln** (`content/library/…` → `node scripts/buildLibrary.mjs`):
-- `review_status: 'REVIEWED'` setzen und `fulltext_checked: true` an den
-  Quellen.
+- `review_status: 'REVIEWED'`, `reviewed_role` (fachliche Rolle, **kein
+  Name**) und `reviewed_on` (JJJJ-MM-TT) setzen, dazu `fulltext_checked: true`
+  an den Quellen. Fehlt Rolle, Tag oder Quelle, gilt die Regel als ungeprüft.
 - `planReviewed()` (library.ts) gibt einen Plan erst frei, wenn **alle**
   seine Regeln geprüft sind. Erst dann verschwindet in der App das
   Kennzeichen «Fachlich noch nicht geprüft».
