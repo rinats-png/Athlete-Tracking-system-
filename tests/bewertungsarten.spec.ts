@@ -1,0 +1,221 @@
+import { expect, test } from '@playwright/test'
+import { TEST_CATALOG } from '../src/data/testCatalog'
+import { REFERENCES } from '../src/data/references'
+import type { ReferenceEntry } from '../src/data/referenceModel'
+import { comparisonKindsOf, evaluateResult, kindOfEntry, rankInterval, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
+import type { RatingContext } from '../src/domain/referenceSelection'
+import type { StoredResult } from '../src/lib/store/localStore'
+import { withReference } from './referenceFixture'
+
+/**
+ * Die fünf Auswertungsarten eines Ergebnisses (docs/BEWERTUNGSARCHITEKTUR.md),
+ * reine Rechnung (KYDON_NO_SERVER=1 reicht). Normzahlen sind erfunden, wo sie
+ * nicht ausdrücklich aus dem Bestand kommen.
+ */
+
+const DAY = 86_400_000
+const START = Date.UTC(2026, 0, 5, 10)
+const CMJ = 'countermovement_jump'
+/** Ein Test ohne jeden Eintrag im Bestand, damit nur der erfundene zählt. */
+const LEER = 'sprint_30m'
+const LEER_KEY = 'durationSeconds'
+
+const ergebnis = (slug: string, score: number | null, i = 0, over: Partial<StoredResult> = {}) =>
+  ({
+    id: `${slug}-${i}`, testSlug: slug, performedAt: new Date(START + i * 30 * DAY).toISOString(), values: {}, metrics: {}, score,
+    bodyWeightKg: null, ageYears: null, sex: null, assessmentId: null, attempts: [], attemptSelection: null,
+    protocol: { version: '1.0', method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+    context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+    photo: null, createdAt: '2026-01-01T10:00:00.000Z', ...over,
+  }) as unknown as StoredResult
+const reihe = (slug: string, werte: number[], over: (i: number) => Partial<StoredResult> = () => ({})) => werte.map((w, i) => ergebnis(slug, w, i, over(i)))
+
+const PERSON: RatingContext = { sex: 'male', birthDate: '2000-06-01', disciplineIds: ['mma'] }
+const werte = (rs: StoredResult[], over: Partial<EvaluationOptions> = {}, r = rs[rs.length - 1]) => evaluateResult(rs, r, { context: PERSON, ...over })
+const quelle = (n: number | null) => ({ study: 'Erfundener Eintrag für die Prüfung', n, license: 'published_values' as const })
+type Eintrag = Parameters<typeof withReference>[0]
+const VERTEILUNG: Eintrag = { testSlug: LEER, metricKey: LEER_KEY, method: 'percentiles', values: [5.2, 5, 4.8, 4.6, 4.4, 4.2, 4], percentileAnchors: [5, 10, 25, 50, 75, 90, 95] }
+const messung = (zeit: number) => [ergebnis(LEER, zeit, 0, { values: { [LEER_KEY]: zeit } })]
+const mit = (e: Partial<ReferenceEntry>, zeit = 4.5, person = PERSON) => withReference({ ...VERTEILUNG, ...e } as Eintrag, () => werte(messung(zeit), { context: person }))
+const erste = <K extends 'norm' | 'empirical' | 'orientation'>(x: ComparisonEvaluation<K>[] | { reason: string }) => {
+  if (!Array.isArray(x)) throw new Error(`nicht verfügbar: ${x.reason}`)
+  return x[0]
+}
+
+test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
+  test('geprüfte Verteilung bei passendem Protokoll ist eine Norm, mit Stufe', () => {
+    const e = mit({})
+    const n = erste(e.norm)
+    expect(n.place.percentile).toBeCloseTo(62.5, 5)
+    expect(n.level).toBe('good')
+    expect(n.limits).toEqual([])
+    expect(e.empirical).toEqual({ kind: 'empirical', available: false, reason: 'no_dataset' })
+    expect(e.orientation).toEqual({ kind: 'orientation', available: false, reason: 'no_reference' })
+  })
+
+  test('Wettkampffeld ist ein empirischer Vergleich, nie eine Norm und nie mit Stufe', () => {
+    const e = mit({ orientationOnly: true, fieldRanking: true })
+    const f = erste(e.empirical)
+    expect(f).toMatchObject({ level: null, place: { quarter: 3 }, limits: ['competition_field'] })
+    expect(e.norm).toMatchObject({ available: false, reason: 'field_only' })
+  })
+
+  test('Verteilung geringer Güte ist keine Norm und trägt hier keine Stufe', () => {
+    const e = mit({ quality: 'C' })
+    expect(erste(e.empirical)).toMatchObject({ level: null, limits: ['low_source_quality'] })
+    expect(Array.isArray(e.norm)).toBe(false)
+  })
+
+  test('abweichendes Protokoll: Orientierung mit Rang, ohne Stufe', () => {
+    const e = mit({ orientationOnly: true })
+    const o = erste(e.orientation)
+    expect(o.place.percentile).toBeCloseTo(62.5, 5)
+    expect(o).toMatchObject({ level: null, limits: ['protocol_differs'] })
+    expect(e.norm).toMatchObject({ available: false, reason: 'orientation_only' })
+  })
+
+  test('Mittel mit Streuung ergibt keinen Rang', () => {
+    for (const method of ['mean', 'mean_sd'] as const) {
+      const o = erste(mit({ method, values: undefined, percentileAnchors: undefined, mean: 5, sd: 0.2 }).orientation)
+      expect(o.place).toMatchObject({ percentile: null, percentileInterval: null, center: { kind: 'mean', value: 5 } })
+      expect(o.level).toBeNull()
+      expect(o.limits).toContain('center_only')
+    }
+  })
+
+  test('Gruppengrössen: 29 nichts, 30 Mittelpunkt, 50 Abstand, 120 Viertel, 200 Rang', () => {
+    expect(mit({ source: quelle(29) }).norm).toMatchObject({ available: false })
+    expect(mit({ source: quelle(null) }).orientation).toMatchObject({ available: false })
+    expect(erste(mit({ source: quelle(30) }).orientation)).toMatchObject({ limits: ['small_sample', 'center_only'], place: { percentFromCenter: null } })
+    expect(erste(mit({ source: quelle(50) }).orientation).place.percentFromCenter).toBeCloseTo(((4.6 - 4.5) / 4.6) * 100, 6)
+    expect(erste(mit({ source: quelle(120) }).norm)).toMatchObject({ place: { percentile: null, range: { from: 50, to: 75 } }, level: null, limits: ['coarse_rank'] })
+    expect(erste(mit({ source: quelle(200) }).norm).place.percentile).toBeCloseTo(62.5, 5)
+  })
+
+  test('ausserhalb der belegten Reihe: Bereich, kein Rang', () => {
+    expect(erste(mit({}, 3.9).norm)).toMatchObject({ place: { percentile: null, range: { from: 95, to: null } }, level: null, limits: ['outside_range'] })
+  })
+
+  test('zwei Gruppen verschiedener Art stehen nebeneinander und teilen keinen Schlüssel', () => {
+    const e = withReference({ ...VERTEILUNG } as Eintrag, () => mit({ orientationOnly: true, fieldRanking: true, cohortLabel: { de: 'Feld (erfunden)', en: 'Field (invented)' } }))
+    expect(erste(e.norm).basisKey).not.toBe(erste(e.empirical).basisKey)
+  })
+})
+
+test.describe('Gründe, wenn ein Vergleich fehlt', () => {
+  test('eine fehlende Angabe wird nur genannt, wenn sie diesen Vergleich öffnen würde', () => {
+    const ohne = { ...PERSON, sex: null }
+    const e = mit({}, 4.5, ohne)
+    expect(e.norm).toMatchObject({ reason: 'no_sex' })
+    expect(e.empirical).toMatchObject({ reason: 'no_dataset' })
+    expect(mit({}, 4.5, { ...PERSON, birthDate: null }).norm).toMatchObject({ reason: 'no_age' })
+    expect(mit({ requires: { performanceLevels: ['elite'] } }).norm).toMatchObject({ reason: 'no_level' })
+  })
+
+  test('andere Person: kein Vergleich, kein Ersatz durch eine andere Gruppe', () => {
+    const e = mit({ sex: 'female' })
+    expect([e.norm, e.empirical, e.orientation].some(Array.isArray)).toBe(false)
+    expect(e.norm).toMatchObject({ reason: 'no_reference' })
+  })
+
+  test('ohne jede Quelle', () => {
+    expect(werte(messung(4.5))).toMatchObject({ norm: { reason: 'no_norm' }, empirical: { reason: 'no_dataset' }, orientation: { reason: 'no_reference' } })
+  })
+
+  test('unmöglicher Wert: kein Fremdvergleich', () => {
+    expect(mit({}, -1).norm).toMatchObject({ reason: 'implausible_value' })
+  })
+})
+
+test.describe('Rangunsicherheit', () => {
+  test('Wilson-Intervall gegen von Hand gerechnete Werte', () => {
+    // n = 400, P50: 50 ± 1,96·√(0,25/400 + 3,8416/640000)/(1 + 3,8416/400) = 50 ± 4,876
+    const [a, b] = rankInterval(50, 400)
+    expect(a).toBeCloseTo(45.124, 2)
+    expect(b).toBeCloseTo(54.876, 2)
+  })
+
+  test('enger mit mehr Personen, nie ausserhalb 0 bis 100, enthält den Rang', () => {
+    for (const p of [0, 5, 10, 50, 90, 95, 100]) {
+      let vorher = Infinity
+      for (const n of [30, 50, 120, 200, 400, 10_000]) {
+        const [a, b] = rankInterval(p, n)
+        expect(a).toBeGreaterThanOrEqual(0)
+        expect(b).toBeLessThanOrEqual(100)
+        expect(a).toBeLessThanOrEqual(p + 1e-9)
+        expect(b).toBeGreaterThanOrEqual(p - 1e-9)
+        expect(b - a).toBeLessThan(vorher)
+        vorher = b - a
+      }
+    }
+  })
+})
+
+test.describe('Persönliche Entwicklung', () => {
+  const stand = (zeiten: number[]) => werte(reihe(LEER, zeiten)).development
+  test('erste Messung: nicht möglich; zweite: nur beobachtet', () => {
+    expect(stand([4.5])).toEqual({ kind: 'development', available: false, reason: 'first' })
+    expect(stand([4.5, 4.4])).toMatchObject({ available: true, strength: 'observed', limits: expect.arrayContaining(['too_few']) })
+  })
+
+  test('ab fünf Messungen beurteilt, auch wenn das Urteil «innerhalb der Schwankung» lautet', () => {
+    expect(stand([4.5, 4.52, 4.49, 4.51, 4.5])).toMatchObject({ strength: 'judged', limits: expect.arrayContaining(['within_noise']) })
+    const besser = stand([4.5, 4.52, 4.49, 4.51, 4.2])
+    expect(besser).toMatchObject({ strength: 'judged', assessment: { reliable: { verdict: 'better' } } })
+  })
+
+  test('ohne Wert keine Entwicklung und kein Ziel', () => {
+    expect(werte([ergebnis(LEER, null)], { goal: 4 })).toMatchObject({ development: { reason: 'no_value' }, goal: { reason: 'no_value' } })
+  })
+
+  test('spätere Messungen ändern eine alte Auswertung nicht', () => {
+    const rs = reihe(LEER, [4.5, 4.52, 4.49, 4.51, 4.2, 3.9])
+    const alt = rs.slice(0, 5)
+    expect(werte(rs, { goal: 4 }, rs[4])).toEqual(werte(alt, { goal: 4 }))
+  })
+})
+
+test.describe('Individuelle Zielerreichung', () => {
+  const ziel = (zeiten: number[], goal?: number, slug = LEER) => werte(reihe(slug, zeiten), { goal }).goal
+  test('ohne Ziel nicht möglich; mit Ziel schon ab der ersten Messung, Sicherheit unbekannt', () => {
+    expect(ziel([4.5])).toMatchObject({ available: false, reason: 'no_goal' })
+    expect(ziel([4.5], 4.3)).toMatchObject({ available: true, certainty: 'unknown', detectable: null, progress: { reached: false, percent: 0 }, limits: ['too_few'] })
+  })
+
+  test('knapp erreicht liegt in der Schwankung, deutlich erreicht nicht', () => {
+    const vorher = [4.5, 4.52, 4.49, 4.51]
+    expect(ziel([...vorher, 4.49], 4.5)).toMatchObject({ progress: { reached: true }, certainty: 'within_noise' })
+    expect(ziel([...vorher, 4.2], 4.5)).toMatchObject({ progress: { reached: true }, certainty: 'clear' })
+    expect(ziel([...vorher, 4.5], 4)).toMatchObject({ progress: { reached: false }, certainty: 'clear' })
+  })
+
+  test('mehr ist besser: dieselbe Regel in die andere Richtung', () => {
+    expect(ziel([40, 40.5, 39.8, 40.2, 46], 42, CMJ)).toMatchObject({ progress: { reached: true, percent: 100 }, certainty: 'clear' })
+    expect(ziel([40, 40.5, 39.8, 40.2, 40], 46, CMJ)).toMatchObject({ progress: { reached: false }, certainty: 'clear' })
+  })
+})
+
+test.describe('Bestand', () => {
+  test('eine Orientierung oder ein Mittelwert wird nirgends zur Norm', () => {
+    for (const e of REFERENCES) {
+      const kind = kindOfEntry(e)
+      if (kind === 'norm') expect(e.orientationOnly, e.id).toBeFalsy()
+      if (kind !== 'orientation') expect(['percentiles', 'bands'], e.id).toContain(e.method)
+      if (kind === 'empirical' && e.orientationOnly) expect(e.fieldRanking, e.id).toBe(true)
+    }
+  })
+
+  test('jeder Test: Entwicklung und Ziel lassen sich rechnen, ohne Absturz und ohne Stufe ausserhalb der Norm', () => {
+    for (const { slug } of TEST_CATALOG) {
+      const rs = reihe(slug, [10, 11, 10.5, 10.8, 12])
+      const e = werte(rs, { goal: 13 })
+      expect(e.development, slug).toMatchObject({ available: true, strength: 'judged' })
+      expect(e.goal, slug).toMatchObject({ available: true })
+      for (const k of ['empirical', 'orientation'] as const) {
+        const x = e[k]
+        if (Array.isArray(x)) for (const c of x) expect(c.level, slug).toBeNull()
+      }
+      expect(comparisonKindsOf(slug).length).toBeLessThanOrEqual(3)
+    }
+  })
+})
