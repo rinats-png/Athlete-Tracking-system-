@@ -7477,7 +7477,8 @@
       "limits": "De tre lister kan ikke rangordnes mod hinanden. De siger ikke, om en evne er svagere end en anden eller end andres.",
       "all": "Alt om præstationen",
       "more_one": "og {{count}} mere",
-      "more_other": "og {{count}} flere"
+      "more_other": "og {{count}} flere",
+      "dueLinePreset": "Sidst {{date}}. {{days}} dage er KYDONs standard, ikke et dokumenteret interval."
     },
     "group": {
       "development": "Hver person mod sin egen udgangsværdi. Ingen sammenlignes her med andre.",

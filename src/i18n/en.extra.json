@@ -7477,7 +7477,8 @@
       "limits": "The three lists cannot be ranked against each other. They do not say whether one ability is weaker than another, or weaker than other people's.",
       "all": "All about performance",
       "more_one": "and {{count}} more",
-      "more_other": "and {{count}} more"
+      "more_other": "and {{count}} more",
+      "dueLinePreset": "Last on {{date}}. {{days}} days is KYDON’s default, not an evidence-based interval."
     },
     "group": {
       "development": "Each person against their own starting value. Nobody is compared with anyone else here.",

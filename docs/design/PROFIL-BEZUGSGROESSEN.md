@@ -67,19 +67,35 @@ heisst nicht «erreicht».
 
 ## 3. Einbau in die Bildschirme
 
-Die Bausteine liegen in `src/features/profil/`. Der Einbau ist ein eigener
-Commit (`831f2a03`), weil dieselben Dateien zugleich für das neue Erscheinungsbild
-umgebaut werden: Beim Zusammenführen sind dort Konflikte zu erwarten.
+Die Bausteine liegen in `src/features/profil/`. Der Einbau ist auf den
+gemeinsamen Designstand (`cloud/s-design-gesamt` `feeb06a4`, vorläufig) samt
+`cloud/b-bewertung` und `cloud/b-entwicklung` zusammengeführt.
 
 | Bildschirm | Einbau |
 |---|---|
-| `PerformanceScreen` | `<BezugsProfil />` ersetzt Netz und Umschalter; `<Schwerpunkte />` nach den vier Karten |
+| `PerformanceScreen` | `<BezugsProfil />` ersetzt Netz und Umschalter; `<Schwerpunkte />` nach den Karten |
 | `AnalysisHome` | `<Schwerpunkte />` nach «analysis-potential» |
-| `OverviewScreen` | `<Schwerpunkte kompakt />` unter dem Hebel, nur wenn der Fremdvergleich nichts reiht |
+| `OverviewScreen` | `<Schwerpunkte compact />` unter dem Hebel, nur wenn der Fremdvergleich nichts reiht |
 | `ReportScreen` | `<BezugsBericht />` nach dem Netz, nur ohne Einstufung |
 | `GroupHeatmapScreen` | `<GruppenBezug athletes={athletes}>` um die Tabellen |
 
 Die neuen Texte stehen nur in den `*.extra.json`, nicht im Startpaket.
+
+## Die acht Nutzerfragen (B15 bis B22), bezogen auf Profil, Analyse, Bericht, Gruppe
+
+«Ergebnis» meint den Ergebnisbildschirm; dort antworten die Zweige Bewertung,
+Entwicklung und Design. Jede Zeile im Profil verlinkt zum Verlauf des Tests.
+
+| Frage | In den Bausteinen dieses Zweigs | Fundstelle (`data-testid`) | Fehlt hier |
+|---|---|---|---|
+| B15 Was wurde gemessen? | Testname, Wert, Einheit, Datum | `bezug-test-*`, `bezug-ziel-*` | Protokoll und Verfahren: nur im Ergebnis und Verlauf |
+| B16 Was bedeutet es? | **nein** | – | Sinn der Grösse: nur im Ergebnis |
+| B17 Wie habe ich mich entwickelt? | Urteil gegen den Ausgangswert, Werte, Zeitraum | `bezug-entwicklung`, `bezug-zeitraum`, `bericht-entwicklung`, `gruppe-person` | – |
+| B18 Mit wem vergleichen? | Reiter «Vergleich» (Netz oder «keine Referenz»); Entwicklung sagt «Kein Vergleich mit anderen» | `bezugs-profil`, `bezug-basis` | Gruppe, Personenzahl, Quelle: nur im Ergebnis |
+| B19 Wie weit zum Ziel? | Abstand in der Einheit, Anteil des Wegs; ohne Ziel der Weg zum Setzen | `bezug-ziel`, `bezug-keine-ziele`, `fokus-ziele` | – |
+| B20 Was trainieren? | **nein**, die Schwerpunkte geben keinen Trainingsvorschlag | – | Verweise: nur im Ergebnis |
+| B21 Wann erneut testen? | letzte Messung und Abstand, eigener oder als unbelegte KYDON-Vorgabe benannt | `fokus-faellig` | – |
+| B22 Wie zuverlässig? | Urteil nur über dem Messfehler, mit Grenze; «innerhalb der Schwankung» beim Ziel | `bezug-test-*`, `bezug-ziel-schwankung` | Quelle des Messfehlers und Zahl der Messungen: nur im Ergebnis |
 
 ## 4. Geprüft
 
@@ -93,13 +109,10 @@ Bildschirmleser, echtes Gerät, Muttersprachler.
 
 ## 5. Offen
 
-- **Übersicht, Kugel:** `PerformanceOrb` zeichnet ohne jede Referenz eine
-  gefüllte Fläche. Im neuen Erscheinungsbild (`cloud/s-design-konto`) ist die
-  Datei gelöscht, deshalb hier nicht geändert. Wird `cloud/integration` vorher
-  allein ausgeliefert, muss es dort behoben werden.
-- Zusammenführung: zuerst das neue Erscheinungsbild, dann `b-bewertung`,
-  `b-entwicklung` und dieser Zweig. Der Einbau ist auf den neuen Bildschirmen
-  von Hand nachzuziehen, vor allem Übersicht und Hebel.
+- Der Designstand ist vorläufig; spätere Commits sind nachzuziehen.
+- Gegenüber dem B-Stand lässt das Profil bei «Wieder zu testen» Tests auch ohne
+  eigenen Abstand erscheinen (mit Hinweis), der Ergebnisbildschirm nennt ohne
+  eigene Angabe keinen Termin. Das sollte einheitlich entschieden werden.
 - Trainerliste, Export, Teilbild, Trainingsschwerpunkte: siehe Tabelle 1.
 - Im Bericht tragen die zwei neuen Abschnitte keine Nummer wie die übrigen.
 - `profilBezug`-Texte sind nicht muttersprachlich geprüft.

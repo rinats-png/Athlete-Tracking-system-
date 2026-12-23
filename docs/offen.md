@@ -9,12 +9,12 @@ Stand: 23. Dezember 2026
 
 ## Stand 23.12. — Leistungsprofil ohne Fremdvergleich (`cloud/b-profil`)
 
-Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppenansicht ([Bestand und Entwurf](design/PROFIL-BEZUGSGROESSEN.md)). Bausteine und Einbau in fünf Bildschirme (eigener Commit `831f2a03`) liegen auf dem Zweig. Nicht abgenommen.
+Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppenansicht ([Bestand, Entwurf, acht Fragen](design/PROFIL-BEZUGSGROESSEN.md)). Auf den vorläufigen Designstand `feeb06a4` zusammengeführt. Nicht abgenommen.
 
 | Offen | Wartet auf |
 |---|---|
-| Einbau (`831f2a03`) mit dem gemeinsamen Zweig des neuen Erscheinungsbilds zusammenführen | Sitzung Design (Zweig und Commit) |
-| Übersicht: die Kugel zeichnet ohne Referenz eine Fläche; entfällt mit dem neuen Erscheinungsbild, sonst vorher beheben | Koordination |
+| Spätere Commits von `cloud/s-design-gesamt` nachziehen | Sitzung Design |
+| «Wieder zu testen» ohne eigenen Abstand: Profil nennt die KYDON-Vorgabe, Ergebnis keinen Termin | Koordination |
 | Trainerliste, Export, Teilbild und Trainingsschwerpunkte zeigen ohne Einstufung weiter nichts | Koordination |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 

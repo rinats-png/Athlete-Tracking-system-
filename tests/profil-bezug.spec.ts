@@ -145,6 +145,7 @@ test.describe('Profil ohne Fremdvergleich', () => {
     // Ziele: der grösste offene Anteil zuerst (Cooper liegt hinter dem Start).
     await expect(box.getByTestId('fokus-ziele').getByRole('listitem').first()).toContainText('Cooper')
     await expect(box.getByTestId('fokus-faellig')).toContainText('Zuletzt am')
+    await expect(box.getByTestId('fokus-faellig')).toContainText('kein belegter Abstand')
     await expect(box.getByTestId('fokus-grenzen')).toContainText('nicht gegeneinander reihen')
   })
 

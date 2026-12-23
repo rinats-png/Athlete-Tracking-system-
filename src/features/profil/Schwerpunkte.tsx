@@ -51,7 +51,7 @@ export function Schwerpunkte({ compact = false, className }: { compact?: boolean
         {cut(focus.due).map((d) => (
           <li key={d.slug} className="text-[12px] text-ink-secondary">
             {link(d.slug)}
-            <p>{t('profilBezug.focus.dueLine', { date: formatDate(d.lastPerformedAt, locale), days: d.intervalDays })}</p>
+            <p>{t(data.profile.reminderIntervalDays[d.slug] != null ? 'profilBezug.focus.dueLine' : 'profilBezug.focus.dueLinePreset', { date: formatDate(d.lastPerformedAt, locale), days: d.intervalDays })}</p>
           </li>
         ))}
       </Block>

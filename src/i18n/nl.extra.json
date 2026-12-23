@@ -7477,7 +7477,8 @@
       "limits": "De drie lijsten kun je niet tegen elkaar rangschikken. Ze zeggen niet of een vaardigheid zwakker is dan een andere of dan die van anderen.",
       "all": "Alles over de prestatie",
       "more_one": "en nog {{count}}",
-      "more_other": "en nog {{count}}"
+      "more_other": "en nog {{count}}",
+      "dueLinePreset": "Laatst op {{date}}. {{days}} dagen is de standaard van KYDON, geen onderbouwd interval."
     },
     "group": {
       "development": "Elke persoon ten opzichte van de eigen beginwaarde. Niemand wordt hier met anderen vergeleken.",

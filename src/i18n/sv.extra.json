@@ -7477,7 +7477,8 @@
       "limits": "De tre listorna kan inte rangordnas mot varandra. De säger inte om en förmåga är svagare än en annan eller än andras.",
       "all": "Allt om prestationen",
       "more_one": "och {{count}} till",
-      "more_other": "och {{count}} till"
+      "more_other": "och {{count}} till",
+      "dueLinePreset": "Senast {{date}}. {{days}} dagar är KYDONs förval, inte ett belagt intervall."
     },
     "group": {
       "development": "Varje person mot sitt eget utgångsvärde. Ingen jämförs här med någon annan.",

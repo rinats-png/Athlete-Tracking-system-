@@ -7477,7 +7477,8 @@
       "limits": "Les trois listes ne peuvent pas être classées entre elles. Elles ne disent pas si une capacité est plus faible qu’une autre ou que celle d’autres personnes.",
       "all": "Tout sur la performance",
       "more_one": "et {{count}} autre",
-      "more_other": "et {{count}} autres"
+      "more_other": "et {{count}} autres",
+      "dueLinePreset": "Dernière fois le {{date}}. {{days}} jours sont le réglage par défaut de KYDON, pas un intervalle établi."
     },
     "group": {
       "development": "Chaque personne par rapport à sa propre valeur de départ. Personne n’est comparé aux autres ici.",

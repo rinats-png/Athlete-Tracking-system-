@@ -7477,7 +7477,8 @@
       "limits": "De tre listene kan ikke rangeres mot hverandre. De sier ikke om en ferdighet er svakere enn en annen eller enn andres.",
       "all": "Alt om prestasjonen",
       "more_one": "og {{count}} til",
-      "more_other": "og {{count}} til"
+      "more_other": "og {{count}} til",
+      "dueLinePreset": "Sist {{date}}. {{days}} dager er KYDONs standard, ikke et dokumentert intervall."
     },
     "group": {
       "development": "Hver person mot sin egen utgangsverdi. Ingen sammenlignes her med andre.",
