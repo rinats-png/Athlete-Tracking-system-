@@ -9,7 +9,9 @@
 --
 -- WAS ABGEWIESEN WIRD: Lesen UND Schreiben der Abgleichtabellen (426). Nur das Schreiben zu sperren ist nicht
 -- zulässig: Die alte App liest dann weiter und holt sich zurück, was auf ihr widerrufen wurde (V3).
--- WAS IMMER FREI BLEIBT: Anmeldung, Löschen (DELETE), Freigaben beenden, Einwilligungen, Kontolöschung.
+-- WAS IMMER FREI BLEIBT: Anmeldung, Freigaben beenden, Einwilligungen, Kontolöschung und Löschen: DELETE, `delete_person`
+-- und der Löschvermerk per PATCH. Ob ein PATCH nur löscht, steht im Inhalt; den sieht erst der Auslöser `a0_delete_only`.
+-- NICHT FREI: `push_series`, auch für Löschvermerke. Bei einem Konflikt käme der Inhalt zurück, und Lesen ist gesperrt.
 --
 -- ZÄHLUNG JE SITZUNG, NICHT JE GERÄT: Die Kennung der Sitzung steht in jeder Anmeldung; eine Gerätekennung bekommt
 -- der Server nicht und soll er nicht bekommen. Gespeichert: Sitzung, Nummer der Fassung, Tag. Nach 60 Tagen weg.
@@ -100,9 +102,9 @@ begin
       end if;
     end if;
 
-    -- `push_series` und `delete_person` schreiben dieselben Tabellen über eine Funktion.
+    -- `push_series` schreibt dieselben Tabellen über eine Funktion. `delete_person` fehlt mit Absicht: Löschen bleibt frei.
     v_area := case
-      when current_setting('request.path', true) ~ '^/(athlete_documents|athlete_series|rpc/push_series|rpc/delete_person)/?$' then 'documents'
+      when current_setting('request.path', true) ~ '^/(athlete_documents|athlete_series|rpc/push_series)/?$' then 'documents'
       when current_setting('request.path', true) ~ '^/health_entries/?$' then 'health'
       -- Abschriften für Trainer: nur das Schreiben. Die Liste der eigenen Freigaben muss lesbar bleiben, sonst findet
       -- die alte App nicht, was sie beenden soll. Zurückgelesen wird daraus nichts, V3 greift hier nicht.
@@ -115,12 +117,48 @@ begin
     return;
   end;
   if coalesce(v_schema, 0) < coalesce(v_min, 0) then
+    if current_setting('request.method', true) = 'PATCH' and current_setting('request.path', true) !~ '^/health_shares' then
+      perform set_config('kydon.delete_only', 'on', true);  -- gilt für diese Anfrage; `a0_delete_only` entscheidet je Zeile
+      return;
+    end if;
     raise sqlstate 'PT426' using message = 'App-Fassung zu alt', hint = 'app_update_required';
   end if;
 end;
 $$;
 revoke execute on function public.check_app_version() from public;
 grant execute on function public.check_app_version() to anon, authenticated, service_role;
+
+-- Über der Grenze darf ein PATCH nur als gelöscht vermerken: mit unverändertem oder leerem Inhalt, in der Gesundheitsschicht
+-- auch mit der kurzen Nutzlast, in der die App Widerrufe festhält.
+create or replace function public.refuse_unless_deletion()
+returns trigger
+language plpgsql security invoker set search_path = ''
+as $$
+declare
+  v_free text[] := array['deleted_at', 'device_id', 'updated_at', 'revision', 'schema_version', 'document', 'payload'];
+  v_old jsonb := to_jsonb(old);
+  v_new jsonb := to_jsonb(new);
+  v_content jsonb := coalesce(v_new -> 'document', v_new -> 'payload');
+begin
+  if new.deleted_at is not null and v_new - v_free = v_old - v_free
+     and (v_content = coalesce(v_old -> 'document', v_old -> 'payload') or v_content = '{}'::jsonb
+          or (tg_table_name = 'health_entries' and octet_length(v_new ->> 'payload') <= 4096)) then
+    return new;
+  end if;
+  raise sqlstate 'PT426' using message = 'App-Fassung zu alt', hint = 'app_update_required';
+end;
+$$;
+revoke execute on function public.refuse_unless_deletion() from public, anon, authenticated;
+do $$
+declare t text;
+begin
+  foreach t in array array['athlete_documents', 'athlete_series', 'health_entries'] loop
+    execute format('drop trigger if exists a0_delete_only on public.%I', t);
+    execute format('create trigger a0_delete_only before update on public.%I for each row
+                      when (current_setting(''kydon.delete_only'', true) = ''on'') execute function public.refuse_unless_deletion()', t);
+  end loop;
+end;
+$$;
 
 -- Damit sich auch ein Gerät meldet, das nur liest. Tut nichts; gezählt wird davor.
 create or replace function public.note_app_version()
@@ -207,6 +245,8 @@ grant execute on function public.set_app_gate(text, integer, text) to service_ro
 --   select public.set_app_gate('documents', 0); select public.set_app_gate('health', 0);      -- weist niemanden mehr ab
 --   alter role authenticator reset pgrst.db_pre_request; notify pgrst, 'reload config';        -- Prüfung ganz aus
 -- RÜCKBAU, erst nach der Rücknahme UND nach dem Rückbau von 20261224110000:
+--   drop trigger a0_delete_only on public.athlete_documents;  drop trigger a0_delete_only on public.athlete_series;
+--   drop trigger a0_delete_only on public.health_entries;     drop function public.refuse_unless_deletion();
 --   drop function public.set_app_gate(text, integer, text), public.app_gate_connected(), public.app_version_share(integer),
 --                 public.note_app_version(), public.check_app_version();
 --   drop table public.app_sessions, public.app_releases, public.app_gate_log, public.app_gates;

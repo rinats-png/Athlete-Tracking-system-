@@ -333,6 +333,44 @@ test('H6 Kontodaten gelöscht: von gelöschten Personen bleibt kein Nachweis, ei
   assert.equal(psql(`select string_agg(athlete_id || ':' || coalesce(ended_by, 'gilt'), ',' order by id) from public.health_layer_consents where owner_id='${k.id}'`), 'c:withdrawn')
 })
 
+test('H7 ein Gerät, das den Widerruf nur auf Millisekunden kennt, kann neu zusagen; ein früherer Widerruf genügt weiter nicht', async () => {
+  const k = await konto()
+  const w1 = (await widerrufen(k, 'a')).body.withdrawn_at
+  await warte(5)
+  const w2 = (await widerrufen(k, 'a')).body.withdrawn_at
+  assert.equal((await zusagen(k, 'a', new Date(w1).toISOString())).body.status, 'withdrawn')
+  assert.equal((await zusagen(k, 'a', new Date(w2).toISOString())).body.status, 'ok')
+})
+test('G8 über der Grenze: eine abgewiesene App kann Personen und Einträge löschen, aber nichts ändern, anlegen oder wiederbeleben', async () => {
+  const k = await konto()
+  const alt = { app: 'kydon-schema/59' }
+  for (const a of ['a', 'b', 'c']) { await dok(k, a, { results: [1] }); await zusagen(k, a); await gesund(k, a, 'x'); await gesund(k, a, 'y'); await tag(k, a, { weightKg: 70 }) }
+  grenze('documents', 60)
+  const wo = (t, a, mehr = '') => `/${t}?owner_id=eq.${k.id}&athlete_id=eq.${a}${mehr}`
+  const an = async (pfad, body) => { const r = await ruf(k, 'PATCH', pfad, body, alt); return r.status === 200 ? r.body.length : r.status }
+  const jetzt = new Date().toISOString()
+  // Alles, was kein reines Löschen ist: abgewiesen, und es steht unverändert da.
+  const nein = {
+    dokument: await an(wo('athlete_documents', 'a'), { document: { results: [2] } }), getarnt: await an(wo('athlete_documents', 'a'), { deleted_at: jetzt, document: { results: [2] } }),
+    tag: await an(wo('athlete_series', 'a'), { payload: { weightKg: 71 } }), tagGetarnt: await an(wo('athlete_series', 'a'), { deleted_at: jetzt, payload: { weightKg: 71 } }),
+    eintrag: await an(wo('health_entries', 'a'), { payload: 'v1.neu' }), eintragGetarnt: await an(wo('health_entries', 'a'), { deleted_at: jetzt, payload: `v1.${'g'.repeat(9000)}` }),
+    umhaengen: await an(wo('health_entries', 'a'), { deleted_at: jetzt, athlete_id: 'z' }), lesen: (await ruf(k, 'GET', '/athlete_documents', undefined, alt)).status,
+    anlegen: (await dok(k, 'n', {}, alt)).status, reihe: (await tag(k, 'a', {}, null, alt)).status, abschrift: await an(wo('health_shares', 'a'), { payload: 'v1.y' }),
+  }
+  assert.deepEqual([...new Set(Object.values(nein))], [426], JSON.stringify(nein))
+  assert.equal(psql(`select document->>'results' from public.athlete_documents where owner_id='${k.id}' and athlete_id='a'`), '[1]')
+  // Löschen: ein Eintrag, ein Tag, eine Person auf beiden Wegen.
+  assert.equal(await an(wo('health_entries', 'a', '&entry_id=eq.x'), { deleted_at: jetzt, payload: 'v1.widerrufe' }), 1)
+  assert.equal(await an(wo('athlete_series', 'a'), { deleted_at: jetzt }), 1)
+  assert.equal(await an(wo('athlete_documents', 'b'), { deleted_at: jetzt, document: {} }), 1)
+  const revision = Number(psql(`select revision from public.athlete_documents where owner_id='${k.id}' and athlete_id='c'`))
+  const health = JSON.parse(psql(`select json_agg(json_build_object('id', entry_id, 'at', updated_at)) from public.health_entries where owner_id='${k.id}' and athlete_id='c'`))
+  assert.equal((await rpc(k, 'delete_person', { p_owner: k.id, p_athlete_id: 'c', p_expected: revision, p_seen: 1e9, p_health: health, p_device: 'p' }, alt)).body.status, 'ok')
+  assert.deepEqual(['a', 'b', 'c'].map((a) => [lebend(k, a), verlauf(k, a)]), [[1, 'gilt'], [0, 'person_deleted'], [0, 'person_deleted']])
+  assert.equal(await an(wo('athlete_documents', 'b'), { deleted_at: null }), 426, 'wiederbeleben'); assert.equal(await an(wo('health_entries', 'a', '&entry_id=eq.x'), { deleted_at: null }), 426)
+  grenze('documents', 53)
+})
+
 // --- Gleichzeitigkeit --------------------------------------------------------------------------------------------
 /** Eine Sitzung an der Datenbank, die als dieses Konto schreibt und offen bleibt. */
 function sitzung(k) {

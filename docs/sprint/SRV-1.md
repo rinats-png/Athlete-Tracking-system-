@@ -26,6 +26,7 @@ Zyklusdaten führt. Zeiten setzt der Server, der Verlauf bleibt stehen. Schreibe
 
 - **Widerruf** gilt sofort, wartet laufende Schreiber ab und entfernt Zweitschrift und Freigaben dieser Person. Er geht immer, auch während einer Kontolöschung.
 - **Offline:** Eine Zusage muss den letzten bekannten Widerruf nennen, sonst antwortet der Server `withdrawn`. Eine alte Zusage hebt so keinen Widerruf auf.
+  Verglichen wird auf Millisekunden, genauer hält JavaScript keine Zeit (Fremdprüfung, G11).
 - **Immer frei:** Lesen, Löschen, als gelöscht vermerken. In der verschlüsselten Schicht darf der Vermerk höchstens 4 KB tragen, die App hält darin Widerrufe fest.
   In Dokument und Tagebuch darf er nichts Gesundheitsnahes **neu** mitbringen, und Wiederbeleben braucht die Zusage für alles darin (Gegenprüfung Nr. 2).
 - **Jeder Widerruf** wird vermerkt, auch ein zweiter ohne offene Zusage. Sonst hebt eine Zusage ohne Netz, die nur den ersten kennt, den zweiten auf (Gegenprüfung Nr. 3).
@@ -46,6 +47,9 @@ Zyklusdaten führt. Zeiten setzt der Server, der Verlauf bleibt stehen. Schreibe
 - Die Einwilligungsregeln greifen nur, solange die Grenze Geräte fernhält, die sie nicht kennen. Sinkt die Grenze, ruhen sie von selbst.
 - **Abschriften für Trainer (`health_shares`)** gehören zum Bereich `health`: Schreiben 426, Lesen und Beenden bleiben frei. Ohne die Liste fände die alte App
   nicht, was sie beenden soll (Gegenprüfung Nr. 4).
+- **Löschen bleibt frei (A.4):** DELETE, `delete_person` und der Löschvermerk per PATCH. Ob ein PATCH nur löscht, prüft der Auslöser `a0_delete_only` je Zeile:
+  Inhalt unverändert oder leer, sonst 426. **Nicht frei** ist `push_series`, auch nicht für Löschvermerke: Bei einem Konflikt käme Inhalt zurück. Einzelne
+  Tage löscht eine abgewiesene App per PATCH oder nach dem Aktualisieren (Fremdprüfung, G7).
 - Frei bleiben Anmeldung, `my_pool_owner`, Löschen, Freigabe beenden, Zusagen und Widerrufe, Kontolöschung.
 - Ein Fehler in der Prüfung lässt die Anfrage durch.
 
@@ -79,13 +83,14 @@ Lokaler Stapel, 23.12.2026, frisch gebaut. App-Bauten: alte App (Schema 42, `ori
 |---|---|
 | Beide Migrationen je zweimal, mit und ohne B | ohne Fehler |
 | Rückbau wörtlich aus den Dateien | ohne Fehler; danach bleibt nur `health_layer_consents` stehen (Absicht: Nachweis) |
-| `tests/real/srv1/srv1.test.mjs` mit B `990d8d98` | **42 von 42**, viermal auf frischem Stapel, keine Verklemmung im Protokoll |
+| `tests/real/srv1/srv1.test.mjs` mit B `990d8d98` | **44 von 44**, zweimal auf frischem Stapel, keine Verklemmung im Protokoll. Vor der Behebung rot: H7 (Millisekunden), G8 (Löschen über der Grenze) |
+| Gegenfälle der Fremdprüfung (`srv1-gegen.real.ts`) auf diesem Stand | 12 von 15. G11 erwartet noch das alte Verhalten (die zweite Zusage ist jetzt `same`); G6 und G9 siehe Abschnitt 5, Nr. 8 und 9 |
 | Person löschen (H5, N4) und Wiederbeleben gegen Widerruf (N5) vor der Behebung | je rot: Zusage gilt nach allen drei Löschwegen weiter; Widerruf scheitert an `40P01` |
 | Korrigierte App nach der Behebung, `abgleich` nur die Löschfälle | 6 von 7; rot 20b, wie unten auch ohne SRV-1 |
 | Dasselbe vorab ohne `20261224120000` und mit B `59860090` | 24 grün, **9 rot** wie erwartet: Z1, Z2, Z4 je Tabelle und P1 |
 | Die vier Punkte der Gegenprüfung vor der Behebung | je rot: Z5 (zwei Tabellen), C2, C3, C4; dazu W3 mit zwei Stunden **nachgehender** Uhr an der echten App |
 | Schutz des Widerrufs zusammen mit dem Entwurf «Eingangszeit» (Nr. 6); Rückbau | Z-Fälle 10 von 10; Rückbau ohne Rest |
-| **Korrigierte App** (`cloud/b-laufmarke-p0` `a1a482ff`), alle Regeln wie oben (`einwilligung`, `zusage`, W3 auch mit nachgehender Uhr) | 15 von 15, 1 übersprungen (W5) |
+| **Korrigierte App** (`cloud/b-laufmarke-p0` `a1a482ff`), alle Regeln wie oben (`einwilligung`, `zusage`, W3 auch mit nachgehender Uhr) | 15 von 15, 1 übersprungen (W5); nach der Fremdprüfung wiederholt |
 | Korrigierte App, `abgleich` vollständig | 37 von 39. Rot: 20b und 21 «inzwischen aus dem Team entfernt»: Der Prüffall findet einen Knopf im Profil nicht («Athlet löschen», «Jetzt abgleichen»). **Mit ausgeschalteter Regel und Grenze ebenso rot**, also nicht durch SRV-1; Ursache (App oder älterer Prüffall) nicht untersucht |
 | **Unkorrigierte App** (Schema 53, `cloud/umbau-fassungswechsel`), W1 und W2 | Widerruf bleibt, nichts geht hoch; rot nur noch die Anzeige auf dem Gerät |
 | Gegenprobe ohne `b_consent_lock` | N2 rot, Verklemmung `40P01`: die Sperre ist nötig |
@@ -104,7 +109,7 @@ Für diesen Lauf in der Arbeitskopie geändert: Säanfragen mit Fassungskopf, be
 **Kosten:** `check_app_version` rund 0,4 ms je Aufruf. Ein Dokument von 2,5 MB mit 9501 Werten kostet beim Schreiben grob 0,1 bis 0,3 s zusätzlich (Auszug je rund 95 ms, neu und alt).
 
 **Nicht gemessen:** gehosteter Dienst; V4 (Teamtrainer) gegen die echte Prüfung; wie sich die App bei 403 `health` verhält (keine App schreibt den Nachweis);
-die Regel `health` mit einer echten App; `einwilligung`, `zusage` und die alte App nach der Behebung von G3 (vorher grün); Last mit vielen Geräten zugleich.
+die Regel `health` mit einer echten App; eine App, die über der Grenze wirklich löscht (siehe 5, Nr. 10); Last mit vielen Geräten zugleich.
 
 ## 5. Was die App braucht (nur beschrieben, `sync.ts` und `client.ts` nicht angefasst)
 
@@ -116,6 +121,10 @@ die Regel `health` mit einer echten App; `einwilligung`, `zusage` und die alte A
 6. **Andere Geräte:** `health_layer_consents` vor dem Schreiben lesen. Was vor dem letzten Widerruf (`ended_at`) zugesagt war, gilt als widerrufen. Sonst
    schriebe ein zweites Gerät nach einer neuen Zusage Widerrufenes wieder hin; der Server erkennt das nicht.
 7. Die Fassung, die 3 bis 6 kann, braucht eine eigene Schemanummer; sie kommt als `needs_schema` in die Regel `health`.
+8. **Vor dem Senden filtern:** Ein gesundheitsnaher Tag ohne Zusage weist die ganze Sendung von `push_series` ab, nicht nur den Tag (G9).
+9. **Widerruf auf einer abgewiesenen App:** Er gilt sofort, die Werte im Konto verschwinden aber erst, wenn eine aktuelle Fassung sie räumt. Das muss die App
+   der Person sagen (G6). Die App auf `main` kennt diese Einwilligung nicht.
+10. **Löschen bei 426:** Der Abgleich beginnt mit Lesen und bricht dort ab. Eine vorgemerkte Löschung einer Person muss die App darum trotzdem senden.
 
 ## 6. Reihenfolge
 

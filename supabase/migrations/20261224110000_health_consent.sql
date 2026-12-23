@@ -95,7 +95,8 @@ begin
   end if;
   select max(c.ended_at) into v_last from public.health_layer_consents c
    where c.owner_id = v_uid and c.athlete_id = p_athlete_id and c.ended_by in ('withdrawn', 'person_deleted');
-  if v_last is distinct from p_seen_withdrawal then
+  -- Auf Millisekunden: genauer hält JavaScript keine Zeit.
+  if date_trunc('milliseconds', v_last) is distinct from date_trunc('milliseconds', p_seen_withdrawal) then
     return jsonb_build_object('status', 'withdrawn', 'withdrawn_at', v_last);
   end if;
   select * into v_open from public.health_layer_consents c
