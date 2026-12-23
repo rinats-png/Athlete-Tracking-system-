@@ -158,6 +158,15 @@ gelöschten Daten wieder hoch. Die **ausgelieferte** App lädt nicht von selbst 
 - Ist die Sitzung abgelaufen und das Konto weg, zeigt die App die Anmeldung; das Angebot zum Räumen steht nur im Profil.
 - Ein beendetes Abo bleibt beendet, auch wenn das Löschen danach scheitert.
 
+## Zweite Kasse (ZK-1 bis ZK-3, `cloud/b-kasse`, noch nicht geprüft)
+
+Ein Stripe-Kunde je Konto, je Familie eine offene Kasse, vor der Kasse ein Blick auf die Abos bei Stripe. Läuft
+trotzdem ein zweites, vermerkt es der Webhook; der Betreiber klärt und erstattet von Hand:
+`select occurred_at, detail from public.security_events where event = 'billing_duplicate_subscription';`
+`delete-account` schliesst offene Kassen und entfernt Berichte, Logo und Profilbild. Schlägt das Entfernen fehl,
+steht der Ordner im Funktionsprotokoll. Nur nachgestellt, nicht gegen Stripe: Ob Kundensuche und Ablauf der Kasse
+sich dort so verhalten, zeigt erst der Lauf im Testmodus. Für Stufe 1 (`b22ddac0`): Dateien bleiben liegen.
+
 ## Kulanz nach gescheiterter Zahlung (Vorschlag, ausgeschaltet)
 
 Stand heute: Bei `past_due` zählt die Stufe **nicht** mehr, es gibt keine Frist. Auf `cloud/b-konto-abo`:
