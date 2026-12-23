@@ -278,6 +278,7 @@ test.describe('Sprung', () => {
 
   test('B-16 Kraft-Geschwindigkeits-Profil (Samozino)', () => {
     let checked = 0
+    let refused = 0
     for (let i = 0; i < N; i++) {
       const bw = num(50, 120)
       const po = int(25, 50)
@@ -286,20 +287,35 @@ test.describe('Sprung', () => {
       const h0 = num(30, 55)
       const h1 = num(18, h0 - 5)
       const h2 = num(5, h1 - 4)
-      const pts = [[0, h0], [l1, h1], [l2, h2]].map(([add, h]) => ({ v: Math.sqrt(9.81 * (h / 100) / 2), f: (bw + add) * 9.81 * (h / 100 / (po / 100) + 1) }))
       // Normalgleichungen
-      const s = pts.reduce((a, p) => ({ x: a.x + p.v, y: a.y + p.f, xx: a.xx + p.v * p.v, xy: a.xy + p.v * p.f }), { x: 0, y: 0, xx: 0, xy: 0 })
-      const slope = (3 * s.xy - s.x * s.y) / (3 * s.xx - s.x * s.x)
-      const f0 = (s.y - slope * s.x) / 3
-      if (!(slope < 0 && f0 > 0)) continue
-      const v0 = -f0 / slope
+      const fit = (heights: number[]) => {
+        const pts = [0, l1, l2].map((add, k) => ({ v: Math.sqrt(9.81 * (heights[k] / 100) / 2), f: (bw + add) * 9.81 * (heights[k] / 100 / (po / 100) + 1) }))
+        const s = pts.reduce((a, p) => ({ x: a.x + p.v, y: a.y + p.f, xx: a.xx + p.v * p.v, xy: a.xy + p.v * p.f }), { x: 0, y: 0, xx: 0, xy: 0 })
+        const slope = (3 * s.xy - s.x * s.y) / (3 * s.xx - s.x * s.x)
+        const f0 = (s.y - slope * s.x) / 3
+        return { f0, v0: -f0 / slope, pmax: slope < 0 && f0 > 0 ? (f0 * (-f0 / slope)) / 4 : null }
+      }
+      const { f0, v0, pmax } = fit([h0, h1, h2])
+      if (pmax == null) continue
+      // KYDON-Festlegung: ein halber Ableseschritt darf Pmax höchstens um 5,8 % verschieben.
+      const stable = [0, 1, 2, 3, 4, 5, 6, 7].every((mask) => {
+        const moved = fit([h0, h1, h2].map((h, k) => h + (mask & (1 << k) ? 0.25 : -0.25))).pmax
+        return moved != null && Math.abs(moved / pmax - 1) <= 0.058
+      })
       const m = d('fv_profile_jump', { pushOffCm: po, sjHeight0Cm: h0, load1Kg: l1, sjHeight1Cm: h1, load2Kg: l2, sjHeight2Cm: h2 }, { bodyWeightKg: bw })
+      if (!stable) {
+        expect('pmax_w_per_kg_fv' in m).toBe(false)
+        refused++
+        continue
+      }
       near(m.f0_n_per_kg, f0 / bw)
       near(m.v0_m_s, v0)
       near(m.pmax_w_per_kg_fv, (f0 * v0) / 4 / bw)
       checked++
     }
-    expect(checked).toBeGreaterThan(120)
+    expect(checked + refused).toBeGreaterThan(120)
+    expect(checked).toBeGreaterThan(50)
+    expect(refused).toBeGreaterThan(0)
     // Höhere Last, höherer Sprung: keine fallende Gerade, keine Zahl.
     expect('pmax_w_per_kg_fv' in d('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 20, load1Kg: 20, sjHeight1Cm: 40 })).toBe(false)
   })
