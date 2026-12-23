@@ -333,9 +333,10 @@ const sprintProcedure = (meters: string): TestProcedure => ({
       en: `Measure and mark start and finish at ${meters}; keep enough run-out beyond the finish.`,
     },
   ],
+  // Aufwärmen, Versuche, Pausen: eigene Setzung, keine Quelle.
   attempts: {
-    de: 'Drei Versuche mit voller Pause (3 bis 5 Minuten). Gewertet wird der schnellste. Ohne diese Pause misst man Ermüdung statt Schnelligkeit.',
-    en: 'Three attempts with full recovery (3 to 5 minutes). The fastest counts. Without that rest you measure fatigue, not speed.',
+    de: 'Drei Versuche mit voller Pause (3 bis 5 Minuten). Gewertet wird der schnellste.',
+    en: 'Three attempts with full recovery (3 to 5 minutes). The fastest counts.',
   },
   valid: [
     {
@@ -430,8 +431,8 @@ const agilityCourse = (layout: Bilingual, own: Partial<TestProcedure> = {}): Tes
   ],
   standardise: [
     {
-      de: 'Massband statt Schrittmass: schon 20 cm Abweichung im Aufbau verschieben die Zeit deutlich.',
-      en: 'Measure the layout with a tape, not by paces: even 20 cm changes the time noticeably.',
+      de: 'Massband statt Schrittmass: Abweichungen im Aufbau verändern die Zeit.',
+      en: 'Measure the layout with a tape, not by paces: differences in the layout change the time.',
     },
     {
       de: 'Untergrund, Schuhe, Startseite und Zeitnahme gleich halten.',
@@ -664,8 +665,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
     ],
     abort: [
       bi(
-        'Bei rutschendem Untergrund abbrechen — die Landung ist die verletzungsträchtige Stelle.',
-        'Stop if the surface is slippery — the landing is where injuries happen.',
+        'Bei rutschendem Untergrund abbrechen.',
+        'Stop if the surface is slippery.',
       ),
     ],
     standardise: [
@@ -688,6 +689,24 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
         bi(
           'Jede Linie wird mit der Hand berührt. Ohne Berührung ist der Versuch ungültig.',
           'Each line is touched by hand. Without the touch the attempt is invalid.',
+        ),
+      ],
+    },
+  ),
+  agility_505: agilityCourse(
+    bi(
+      'Drei Marken in einer Linie setzen: Start bei 0 m, Zeitmarke bei 10 m, Wendelinie bei 15 m. Die Zeitnahme steht an der 10-m-Marke.',
+      'Set three marks in one line: start at 0 m, timing mark at 10 m, turning line at 15 m. Timing takes place at the 10 m mark.',
+    ),
+    {
+      attempts: bi(
+        'Zwei Versuche je Drehbein mit mindestens 90 Sekunden Pause. Gewertet wird je Seite der schnellste gültige, das Ergebnis ist die langsamere Seite.',
+        'Two attempts per turning leg with at least 90 seconds rest. The fastest valid one per side counts; the result is the slower side.',
+      ),
+      valid: [
+        bi(
+          'Der drehende Fuss steht auf oder hinter der Wendelinie, und gedreht wird auf dem vorgesehenen Bein. Sonst ist der Versuch ungültig.',
+          'The turning foot is on or behind the turning line, and the turn is made on the intended leg. Otherwise the attempt is invalid.',
         ),
       ],
     },
@@ -760,8 +779,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
         'Keep course, surface, time of day and footwear the same.',
       ),
       bi(
-        'Wetter notieren; Hitze und Wind verschieben die Distanz um mehr, als eine Trainingsperiode sie bewegt.',
-        'Note the weather; heat and wind shift the distance by more than a training block does.',
+        'Wetter notieren; Hitze und Wind verändern die Distanz.',
+        'Note the weather; heat and wind change the distance.',
       ),
     ],
   },

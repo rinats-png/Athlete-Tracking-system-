@@ -1,15 +1,41 @@
 # Regression 22.12.: Zweig `cloud/regression-2212`
 
-**Zwischenstand 18:50 UTC.** Läufe 1 und 2 sind ausgewertet; von Lauf 3 ist phone fertig, getrennte Viewports, desktop, tablet und Querformat folgen. Nichts ist damit abgenommen.
+**Stand 22.12., nach Lauf 4.** Grundlage ist Lauf 4 (phone, ganze Suite auf `2df30430`) und eine gezielte Nachprüfung auf
+`754a089a`. Nichts ist damit abgenommen.
 
 | Lauf | geprüfter Stand | Zustand |
 |---|---|---|
 | 1 | `87e91cd` | phone, getrennte Viewports, desktop fertig |
-| 2 | `ec72439` mit den Korrekturen dieses Zweigs | phone fertig; übrige Projekte zugunsten von Lauf 3 nicht gestartet |
-| 3 | `54f13c3` (`cloud/integration`, enthält `5b2f604`) | läuft: phone (3948 Fälle), getrennte Viewports, desktop, tablet, Querformat |
+| 2 | `ec72439` mit den Korrekturen dieses Zweigs | phone fertig |
+| 3 | `54f13c3` | phone und getrennte Viewports fertig; desktop nach 1204 Fällen (0 rot) abgebrochen; tablet und Querformat nicht gelaufen |
+| P0 | `454a270f` (`cloud/p0-gesamt`), phone, 72 Dateien | 900 bestanden, 8 rot, 6 ausgelassen |
+| 4 | `2df30430` (`cloud/integration`), phone | 4813 bestanden, 6 rot, 19 ausgelassen (118 min) |
 
-Statische Prüfungen auf `54f13c3`: lint, security, sieben Sprachdateien, Referenzbasis (175 Einträge) und Prüfbau grün;
-`npm audit` 4 moderate.
+## Lauf 4 (`2df30430`), phone: 4813 bestanden, 6 rot, 19 ausgelassen
+
+Statisch auf `2df30430` und auf `754a089a`: lint, security, Referenzbasis und Prüfbau grün; sieben Sprachdateien grün
+(`check:refquellen` und `check:monatslauf` auf `2df30430` ebenfalls grün, auf `754a089a` nicht wiederholt).
+
+| Fall | Einordnung | Stand |
+|---|---|---|
+| `sync-konflikte.spec.ts:99` (local) | Last: einzeln grün | nichts zu tun |
+| `abnahme-a11y.spec.ts:1030` | veraltete Fehlererwartung (Kontrast A14-15 ist behoben) | auf `754a089a` schon entfernt |
+| `security.spec.ts:147` | Projektregel verletzt: drei Quellenlinks ohne `noopener` | behoben (`56e97492`); grün |
+| `umbau-w3-nav.spec.ts:127` («Laufen») | Produktfehler aus der Sportsuche (A01): das zusätzliche Wort «laufen» stand im Testnamen und hob Lauftests in der Rangfolge vor die Sportarten | behoben (`56e97492`): Wort steht im Begleittext; grün, Lauftests werden weiter gefunden |
+| `umbau-maengel.spec.ts:240` (M7) | bekannt, liegt bei den Referenzen | **offen** |
+| `r12BandWorker.spec.ts:96` | Umgebung (Platzhalter-Backend, CSP) | unverändert |
+
+Nachprüfung auf `754a089a` mit den zwei Korrekturen (alle seit `2df30430` geänderten Prüfdateien und die betroffenen):
+1127 bestanden, 2 rot. Rot sind M7 (wie oben) und `abnahme-a11y.spec.ts:1059` (Suchfeld, A14-13): der Fall war noch als
+erwarteter Fehler markiert, der Mangel ist aber behoben (5 von 5 Wiederholungen bestanden). Die Markierung ist entfernt,
+die Erwartung selbst unverändert.
+
+## Lauf P0 (`454a270f`): 900 bestanden, 8 rot, 6 ausgelassen
+
+Vier rote Fälle aus der Synchronisation (`sync-abmelden:463`, `sync-besitz:386`, `sync-konflikte:99`, `:212`) waren
+Zeitüberschreitungen unter Last, einzeln alle grün. Die übrigen vier sind alte Befunde (`security:147`,
+`umbau-coach-reste:86`, `r12BandWorker:96`). Die sechs ausgelassenen brauchen ein echtes Backend. Die Läufe nutzen den
+Mock-Server; für die Abnahme der Synchronisation genügt das nicht.
 
 ## Lauf 3 (`54f13c3`), phone: 3912 bestanden, 17 rot, 19 ausgelassen (91 min)
 
@@ -128,3 +154,43 @@ Demobestand angepasst wird oder die Demo diese Fläche ohne Rangfolge zeigt. Der
 
 Der Speicherfall in `r12Performance` misst 200 Hantelweg-Einträge (unter einem Zehntel der Quote). Zulässig sind nach dem
 Zusammenführen 600; das wäre rechnerisch rund das Dreifache und ist nicht eigens geprüft.
+
+## Ladezeit vor und nach der Aufteilung des Startpakets
+
+Gemessen direkt um die Zusammenführung `c14adfb7` (vorher `94cd7fa1`), gegengeprüft mit `e1700171` und `754a089a`
+(gleiche Werte). Chromium, Telefonformat, CPU 4-fach gedrosselt, Netz 150 ms Verzögerung und 1,6 Mbit/s, Service Worker
+gesperrt, Browser-Cache vor jeder Runde geleert (also erster Besuch), Demobestand, Median aus 5 Runden.
+Zeit bis die Überschrift des Bildschirms steht.
+
+| Weg | vorher | nachher | Unterschied |
+|---|---|---|---|
+| Kaltstart `/` | 3063 ms | 4896 ms | **+1833 ms** |
+| Wechsel `/diagnostik` | 48 ms | 376 ms | **+328 ms** |
+| Wechsel `/plan` | 719 ms | 842 ms | +123 ms |
+| Wechsel `/profil` | 1137 ms | 1205 ms | +68 ms (auf `754a089a`: 1141 ms) |
+| Wechsel `/tests/grip_strength/details` | 776 ms | 839 ms | +63 ms |
+| Wechsel `/suche`, `/verlauf`, `/team` | 545 / 747 / 101 ms | 577 / 770 / 106 ms | +5 bis +32 ms |
+
+Das Startpaket ist nur von 445 auf 405 KB (gzip) geschrumpft. Die Startseite wird seither selbst nachgeladen; die
+Verzögerung beim Start kommt vermutlich daher, dass dieses Teilpaket und der Zusatzteil des Wörterbuchs erst nach dem
+Startpaket angefordert werden. Diese Ursache ist nicht einzeln nachgemessen. Nicht gemessen: Folgebesuche mit aktivem
+Service Worker, dort liegen die Teilpakete im Cache und der Netzanteil entfällt. Nichts umgebaut.
+
+## Lauf 4, Desktop (Stand 990fa669)
+
+Vollständiger Durchlauf `desktop`, 2 Worker, 1,8 h: **4996 bestanden, 9 rot, 63 ausgelassen**.
+
+| Fall | Einordnung | Stand |
+|---|---|---|
+| `abnahme-a11y` «axe vor dem Tor» (dark) | Produktfehler: Fliesstext im Einstieg liegt ab breiten Fenstern über dem Bergfoto, gemessen 4,27:1 statt 4,5:1 | behoben (`text-ink` statt `text-ink-secondary` in `OnboardingFlow.tsx`) |
+| `abnahme-a11y:977` und `:987` (A14-6, A14-7) | Prüffallfehler: die erwarteten Fehlschläge treten nur auf schmalen Bildschirmen auf | behoben (Erwartung an Breite unter 700 px gebunden) |
+| `abnahme-schutzregeln:148` (A17-1) | überholter Vermerk, der Mangel ist im Produkt behoben (auch auf `phone`) | Vermerk entfernt, Erwartung unverändert |
+| `mobile-tablet:47` | Prüffallfehler: misst, bevor der nachgeladene Startbildschirm steht | behoben (wartet auf das Raster) |
+| `abnahme-personenwechsel:153` | Prüffallfehler, in f0f6dc7a bereits behoben | grün mit dem neuen Prüffall |
+| `sync-konflikte:427` | Last: einzeln grün | keine Änderung |
+| `r12BandWorker:96` | Umgebung: Platzhalteradresse gegen die Auslieferungs-CSP | unverändert |
+| `umbau-maengel:240` (M7) | bekannt (Referenzen) | offen |
+
+Gegenprüfung nach den Korrekturen (Stand cloud/integration 6f391d64, neuer Prüfbau): die fünf betroffenen
+Prüfdateien bzw. Fälle auf `desktop` und `tablet` je 42 bestanden, auf `phone` 41 bestanden und 1 ausgelassen,
+0 rot. Kein Gesamtlauf auf diesem Stand; `tablet` und `phone-landscape` sind als Gesamtlauf nicht gelaufen.

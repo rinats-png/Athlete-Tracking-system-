@@ -28,7 +28,6 @@ jobs:
       fail-fast: false
       matrix:
         browser: [firefox, webkit]
-        teil: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,6 +45,13 @@ jobs:
           KYDON_DIST: /tmp/kydon-bau
           KYDON_PORT: '4173'
           KYDON_ALLE_BROWSER: '1'
-        run: >
-          npx playwright test tests/abnahme- --project=${{ matrix.browser }}
-          --shard=${{ matrix.teil }}/4 --retries=0 --workers=2 --trace off --reporter=list
+        # Zweiter Lauf: nur die ungeklärten Fälle des ersten (docs/sprint/ABNAHME-PAKETE.md, Abschnitt 4).
+        run: |
+          set +e
+          npx playwright test tests/browserklaerung --project=${{ matrix.browser }} --retries=0 --repeat-each=3 --workers=2 --trace off --reporter=list --output=/tmp/erg-a; a=$?
+          npx playwright test tests/abnahme-a11y tests/abnahme-training tests/abnahme-k-faelle --project=${{ matrix.browser }} --retries=0 --workers=2 --trace off --reporter=list --output=/tmp/erg-b \
+            -g 'Tab-Lauf über alle Routen|Ablauf nur mit Tastatur|Neuladen, Fortsetzen|K-046|absichtlich blasse Schrift'; b=$?
+          exit $((a + b))
+      - name: Seitenzustand der roten Fälle
+        if: failure()
+        run: find /tmp/erg-a /tmp/erg-b -name error-context.md 2>/dev/null | while read -r f; do echo "===== $f"; head -c 12000 "$f"; echo; done

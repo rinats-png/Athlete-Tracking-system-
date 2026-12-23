@@ -25,7 +25,7 @@ import { localDay } from '@/domain/diary'
 export function MedsPanel() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { health, updateHealth } = useAppData()
+  const { health, updateHealth, activeAthleteId } = useAppData()
   const [open, setOpen] = useState(false)
   const today = localDay()
   const active = health.meds.filter((m) => m.to == null || m.to >= today)
@@ -64,7 +64,7 @@ export function MedsPanel() {
         }
       />
       <div className="px-4 py-3">
-        {open && <MedForm onDone={() => setOpen(false)} />}
+        {open && <MedForm key={activeAthleteId} onDone={() => setOpen(false)} />}
         {health.meds.length === 0 && !open && <p className="text-[13px] text-ink-secondary">{t('health.meds.empty')}</p>}
         {active.length > 0 && (
           <>
@@ -82,79 +82,82 @@ export function MedsPanel() {
       </div>
     </Panel>
   )
+}
 
-  function MedForm({ onDone }: { onDone: () => void }) {
-    const [kind, setKind] = useState<StoredMedEntry['kind']>('supplement')
-    const [name, setName] = useState('')
-    const [dose, setDose] = useState('')
-    const [from, setFrom] = useState(today)
-    const [to, setTo] = useState('')
-    const [note, setNote] = useState('')
+/** Steht auf Modulebene, damit eine Änderung im Bestand Getipptes nicht verwirft; der Schlüssel je Person sitzt am Aufruf. */
+function MedForm({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation()
+  const { updateHealth } = useAppData()
+  const [kind, setKind] = useState<StoredMedEntry['kind']>('supplement')
+  const [name, setName] = useState('')
+  const [dose, setDose] = useState('')
+  const [from, setFrom] = useState(localDay)
+  const [to, setTo] = useState('')
+  const [note, setNote] = useState('')
 
-    const save = () => {
-      if (!name.trim()) return
-      const at = new Date().toISOString()
-      const entry: StoredMedEntry = {
-        id: newId(),
-        kind,
-        name: name.trim().slice(0, 120),
-        dose: dose.trim().slice(0, 60),
-        from,
-        to: to || null,
-        note: note.trim().slice(0, 400),
-        createdAt: at,
-        updatedAt: at,
-      }
-      updateHealth((h) => ({ ...h, meds: [...h.meds, entry] }))
-      onDone()
+  const save = () => {
+    if (!name.trim()) return
+    const at = new Date().toISOString()
+    const entry: StoredMedEntry = {
+      id: newId(),
+      kind,
+      name: name.trim().slice(0, 120),
+      dose: dose.trim().slice(0, 60),
+      from,
+      to: to || null,
+      note: note.trim().slice(0, 400),
+      createdAt: at,
+      updatedAt: at,
     }
-
-    return (
-      <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="med-form">
-        <div className="flex flex-wrap gap-2" role="group" aria-label={t('health.meds.kind')}>
-          {(['supplement', 'medication'] as const).map((k) => (
-            <button
-              key={k}
-              type="button"
-              aria-pressed={kind === k}
-              onClick={() => setKind(k)}
-              className={cn('min-h-11 rounded-pill border px-3 text-[12px]', kind === k ? 'border-accent bg-accent-quiet text-ink' : 'border-line text-ink-muted')}
-            >
-              {t(`health.meds.kinds.${k}`)}
-            </button>
-          ))}
-        </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <label className="block text-[13px]">
-            <span className="label-tag">{t('health.meds.name')}</span>
-            <input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-          </label>
-          <label className="block text-[13px]">
-            <span className="label-tag">{t('health.meds.dose')}</span>
-            <input value={dose} onChange={(e) => setDose(e.target.value)} placeholder={t('health.meds.dosePlaceholder')} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-          </label>
-          <label className="block text-[13px]">
-            <span className="label-tag">{t('health.meds.from')}</span>
-            <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-          </label>
-          <label className="block text-[13px]">
-            <span className="label-tag">{t('health.meds.to')}</span>
-            <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-          </label>
-        </div>
-        <label className="mt-3 block text-[13px]">
-          <span className="label-tag">{t('health.note')}</span>
-          <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-        <div className="mt-3 flex gap-2">
-          <Button type="button" variant="primary" size="sm" disabled={!name.trim()} onClick={save}>
-            {t('actions.save')}
-          </Button>
-          <Button type="button" variant="ghost" size="sm" onClick={onDone}>
-            {t('actions.cancel')}
-          </Button>
-        </div>
-      </div>
-    )
+    updateHealth((h) => ({ ...h, meds: [...h.meds, entry] }))
+    onDone()
   }
+
+  return (
+    <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="med-form">
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t('health.meds.kind')}>
+        {(['supplement', 'medication'] as const).map((k) => (
+          <button
+            key={k}
+            type="button"
+            aria-pressed={kind === k}
+            onClick={() => setKind(k)}
+            className={cn('min-h-11 rounded-pill border px-3 text-[12px]', kind === k ? 'border-accent bg-accent-quiet text-ink' : 'border-line text-ink-muted')}
+          >
+            {t(`health.meds.kinds.${k}`)}
+          </button>
+        ))}
+      </div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <label className="block text-[13px]">
+          <span className="label-tag">{t('health.meds.name')}</span>
+          <input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+        </label>
+        <label className="block text-[13px]">
+          <span className="label-tag">{t('health.meds.dose')}</span>
+          <input value={dose} onChange={(e) => setDose(e.target.value)} placeholder={t('health.meds.dosePlaceholder')} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+        </label>
+        <label className="block text-[13px]">
+          <span className="label-tag">{t('health.meds.from')}</span>
+          <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+        </label>
+        <label className="block text-[13px]">
+          <span className="label-tag">{t('health.meds.to')}</span>
+          <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+        </label>
+      </div>
+      <label className="mt-3 block text-[13px]">
+        <span className="label-tag">{t('health.note')}</span>
+        <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+      </label>
+      <div className="mt-3 flex gap-2">
+        <Button type="button" variant="primary" size="sm" disabled={!name.trim()} onClick={save}>
+          {t('actions.save')}
+        </Button>
+        <Button type="button" variant="ghost" size="sm" onClick={onDone}>
+          {t('actions.cancel')}
+        </Button>
+      </div>
+    </div>
+  )
 }

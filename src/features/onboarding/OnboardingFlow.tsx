@@ -146,12 +146,15 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         performanceLevel: draft.performanceLevel,
         onboardingStep: nextIndex,
       })
-      if (draft.weightKg != null) {
+      // Nur ein geändertes Gewicht ist eine Messung von heute; das vorbelegte ist womöglich alt.
+      // Was heute schon gemessen wurde, bleibt daneben stehen.
+      if (draft.weightKg != null && draft.weightKg !== data.biometrics.find((b) => b.bodyWeightKg != null)?.bodyWeightKg) {
+        const today = data.biometrics.find((b) => b.measuredOn === localDay())
         saveBiometric({
           measuredOn: localDay(),
           bodyWeightKg: draft.weightKg,
-          bodyFatPercent: null,
-          restingHr: null,
+          bodyFatPercent: today?.bodyFatPercent ?? null,
+          restingHr: today?.restingHr ?? null,
         })
       }
       return
@@ -236,7 +239,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         <h1 ref={heading} tabIndex={-1} className="mt-2 font-display text-[30px] leading-[1.1] font-semibold break-words text-ink sm:text-[40px]">
           {t(`onboarding.${step}.title`)}
         </h1>
-        <p className="mt-2.5 max-w-[56ch] text-[14px] leading-relaxed text-ink-secondary">
+        <p className="mt-2.5 max-w-[56ch] text-[14px] leading-relaxed text-ink">
           {t(`onboarding.${step}.body`)}
         </p>
       </header>

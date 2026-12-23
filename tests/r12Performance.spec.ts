@@ -79,6 +79,7 @@ function startGraph(): Set<string> {
  * um die Posenerkennung samt Bibliothek.
  */
 const NICHT_IM_START = [
+  /^src\/data\/additionReasons\.ts$/,
   /^src\/domain\/motionModels\//,
   /^src\/domain\/skeleton\//,
   /^src\/domain\/gait/,

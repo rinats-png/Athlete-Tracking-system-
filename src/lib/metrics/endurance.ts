@@ -138,24 +138,3 @@ export function powerAtLactateThreshold(
   }
   return null
 }
-
-/**
- * Trainingszonen aus der Schwellenherzfrequenz — die Ableitung, die im
- * Trainer-Report als Handlungsempfehlung ausgegeben wird.
- * Fünf-Zonen-Modell relativ zur anaeroben Schwellen-HF.
- */
-export const TRAINING_ZONES = [
-  { key: 'recovery', lower: 0.0, upper: 0.81 },
-  { key: 'endurance', lower: 0.81, upper: 0.89 },
-  { key: 'tempo', lower: 0.89, upper: 0.96 },
-  { key: 'threshold', lower: 0.96, upper: 1.02 },
-  { key: 'vo2max', lower: 1.02, upper: 1.2 },
-] as const
-
-export function trainingZonesFromThresholdHr(thresholdHr: number) {
-  return TRAINING_ZONES.map((zone) => ({
-    key: zone.key,
-    lowerBpm: Math.round(thresholdHr * zone.lower),
-    upperBpm: Math.round(thresholdHr * zone.upper),
-  }))
-}
