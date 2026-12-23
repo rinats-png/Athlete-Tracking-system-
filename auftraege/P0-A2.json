@@ -1,0 +1,14 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "P0-A2",
+ "titel": "Tagesregel am Server: Entwurf, Gegenfälle T1-T5, 129 Verlustabläufe als Regression",
+ "wer": "Architektur",
+ "abnahme": "Fremdprüfung, 2000 Läufe, echte lokale DB",
+ "angelegt": "2026-12-23T17:52Z",
+ "seit": "2026-12-23T17:52Z",
+ "aktiv": "2026-12-23T17:52Z"
+}
