@@ -7871,6 +7871,7 @@
       "entwicklung": "gesunken",
       "ziel": "Ziel offen",
       "vergleich": "Lage"
-    }
+    },
+    "abgebrochen": "Die neueste Messung wurde abgebrochen."
   }
 }

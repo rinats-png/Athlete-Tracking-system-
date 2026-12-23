@@ -6,7 +6,7 @@ import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { InsightReport, Recommendation } from '@/domain/insights'
-import { AussagenListe, useStaerken } from '@/features/shared/StaerkenListe'
+import { AussagenListe, leerText, useStaerken } from '@/features/shared/StaerkenListe'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import type { AppLocale } from '@/types/domain'
 import { pick } from '@/i18n/pick'
@@ -34,15 +34,18 @@ export function InsightsPanel({
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
+      {/* Ist oben etwas belegt und hier nichts zu sagen, entfällt der Kasten. */}
+      {(profil.verlauf.length > 0 || !data.profile.disciplineId || profil.naechsterSchritt) && (
       <Panel data-testid="insights-findings">
         <PanelHeader title={t('staerken.verlauf')} />
         <div>
           {/* Stärken, Möglichkeiten und Lagen stehen oben; hier nur, was dort fehlt. */}
-          <AussagenListe aussagen={profil.verlauf} leer={t('staerken.keine')} />
+          <AussagenListe aussagen={profil.verlauf} leer={profil.naechsterSchritt ? leerText(profil, t) : undefined} />
           {!data.profile.disciplineId && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('staerken.ohneDisziplin')}</p>}
           {profil.naechsterSchritt && unrated > 0 && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('overview.unrated', { count: unrated })}</p>}
         </div>
       </Panel>
+      )}
 
       <div className="space-y-4">
         <Panel>

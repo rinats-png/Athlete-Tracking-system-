@@ -7871,6 +7871,7 @@
       "entwicklung": "down",
       "ziel": "goal open",
       "vergleich": "standing"
-    }
+    },
+    "abgebrochen": "The latest measurement was aborted."
   }
 }

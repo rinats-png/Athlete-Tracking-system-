@@ -105,3 +105,13 @@ test('evaluation: eine abgebrochene Messung zählt nicht zum Ziel', () => {
   expect(goalOf('').available).toBe(true)
   expect(goalOf('Schmerz')).toMatchObject({ available: false, reason: 'no_value' })
 })
+
+test('neueste Messung ohne Wert: keine Empfehlung aus der älteren, nächster Schritt ist Wiederholen', () => {
+  const results = [r('back_squat_1rm', '2026-04-01', 145), { ...r('back_squat_1rm', '2026-04-25', 0), score: null }]
+  const goals = { back_squat_1rm: 160 }
+  const rec = recommendations(results, { sex: 'male', birthDate: '1996-01-01', testGoals: goals }, asOf)
+  expect(rec.filter((x) => x.kind === 'address_limiter')).toEqual([])
+  const p = staerkenProfil({ profile: profile({ testGoals: goals }), results }, asOf)
+  expect(p.naechsterSchritt).toBe('wiederholen')
+  expect(p.moeglichkeiten).toEqual([])
+})

@@ -56,6 +56,7 @@ function befund(a: Aussage, t: TFunction, locale: ReturnType<typeof useLocale>):
   if (a.grundlage === 'entwicklung') {
     if (a.art === 'unveraendert') return t('staerken.unveraendert')
     if (a.art === 'ohne_urteil') return t('staerken.ohneUrteil')
+    if (a.art === 'nicht_vergleichbar' && a.hinweis === 'staerken.abgebrochen') return t(a.hinweis)
     if (a.art === 'nicht_vergleichbar') return [t('staerken.nichtVergleichbar'), a.hinweis && t(a.hinweis)].filter(Boolean).join(' ')
     // Eine einzelne Messung: nächster Schritt ist die Wiederholung, nicht Training.
     return [

@@ -203,7 +203,7 @@ export function recommendations(
 
   // 6. Erst zuletzt die inhaltliche Beobachtung: eine belegte Entwicklungsmöglichkeit je Test.
   const seen = new Set<string>()
-  const profil = staerkenProfil({ profile: profile as StoredAthlete['profile'], results: scored }, asOf, maxAge)
+  const profil = staerkenProfil({ profile: profile as StoredAthlete['profile'], results }, asOf, maxAge)
   for (const aussage of profil.moeglichkeiten) {
     if (aussage.grundlage === 'anforderung' || seen.has(aussage.testSlug)) continue
     seen.add(aussage.testSlug)

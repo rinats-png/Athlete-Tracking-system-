@@ -30,7 +30,7 @@ export type Aussage =
   | { grundlage: 'entwicklung'; art: 'moeglichkeit' | 'fortschritt'; testSlug: string; performedAt: string; bestaetigung: Confirmation | null }
   /** Kein Befund, aber gesagt: sonst liest sich Schweigen als «keine Veränderung». */
   | { grundlage: 'entwicklung'; art: 'unveraendert' | 'ohne_urteil'; testSlug: string; performedAt: string }
-  | { grundlage: 'entwicklung'; art: 'nicht_vergleichbar'; testSlug: string; performedAt: string; hinweis: ReturnType<typeof incomparableReason> }
+  | { grundlage: 'entwicklung'; art: 'nicht_vergleichbar'; testSlug: string; performedAt: string; hinweis: ReturnType<typeof incomparableReason> | 'staerken.abgebrochen' }
   | { grundlage: 'ziel'; art: Etikett; testSlug: string; performedAt: string; progress: GoalProgress; knapp: boolean }
   | { grundlage: 'vergleich'; art: Etikett | 'lage'; testSlug: string; performedAt: string; vergleich: ComparisonEvaluation }
   | { grundlage: 'anforderung'; art: 'offen'; axisId: string; grund: 'nicht_gemessen' | 'veraltet'; zuletzt: string | null; testSlugs: string[] }
@@ -103,9 +103,10 @@ export function staerkenProfil(
     }
     const hinweis = incomparableReason(result)
     // Abgebrochen: die Zahl gibt weder Ziel- noch Entwicklungsbefund.
-    if (result.score == null || hinweis || result.protocol?.abortReason?.trim()) {
+    const abbruch = !!result.protocol?.abortReason?.trim()
+    if (result.score == null || hinweis || abbruch) {
       unbrauchbar.add(testSlug)
-      out.push({ grundlage: 'entwicklung', art: 'nicht_vergleichbar', testSlug, performedAt, hinweis })
+      out.push({ grundlage: 'entwicklung', art: 'nicht_vergleichbar', testSlug, performedAt, hinweis: abbruch ? 'staerken.abgebrochen' : hinweis })
       continue
     }
     frisch.add(testSlug)
@@ -166,7 +167,7 @@ export function staerkenProfil(
     offen: out.filter((a) => a.art === 'offen'),
     naechsterSchritt:
       staerken.length || moeglichkeiten.length ? null
-        : frisch.size === 0 ? (alt.size ? 'veraltet' : 'messen')
+        : frisch.size === 0 ? (unbrauchbar.size ? 'wiederholen' : alt.size ? 'veraltet' : 'messen')
           : [...frisch].some((slug) => (counts.get(slug) ?? 0) < 2) ? 'wiederholen' : 'ziel',
   }
 }
