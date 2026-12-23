@@ -65,7 +65,7 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['shuttle_5x5m', 'durationSeconds', { lineRule: 1 }, { lineRule: 2 }],
   ['shuttle_5x5m', 'durationSeconds', { lineRule: 1 }, { lineRule: 3 }],
   ['inverted_row_max_reps', 'reps', { rowForm: 1 }, { rowForm: 2 }],
-  ['strength_10rm', 'total10RmKg', { pressExercise: 1 }, { pressExercise: 2 }],
+  ['strength_10rm', 'total10RmKg', { squatExercise: 1 }, { squatExercise: 2 }],
   ['farmers_carry', 'durationSeconds', { carryForm: 1 }, { carryForm: 2 }],
   ['multiple_jump_test', 'meanJumpHeightCm', { jumpForm: 1 }, { jumpForm: 2 }],
   ['fv_profile_ergometer', 'pmaxW', { fvForm: 1 }, { fvForm: 2 }],
@@ -81,6 +81,7 @@ const PFLICHT: Record<string, Record<string, number>> = {
   swim_100m_breaststroke: { poolLengthM: 25 },
   swim_100m_butterfly: { poolLengthM: 25 },
   farmers_carry: { loadKg: 60 },
+  strength_10rm: { pressExercise: 1 },
 }
 
 test.describe('Fachlogik', () => {
@@ -95,6 +96,7 @@ test.describe('Fachlogik', () => {
         expect(hasErrors(valueIssues(t, f.key, c))).toBe(false)
       }
       expect(hasErrors(valueIssues(t, f.key, 9))).toBe(true)
+      // Feldname und Auswahlwerte dürfen im Nachladeteil stehen: jeder Bildschirm mit Feldern lädt ihn.
       expect([...Object.keys(de.fields), ...Object.keys(extra.fields)]).toContain(f.key)
     }
     // Neuere Varianten stehen im nachgeladenen Zusatzwörterbuch; doppelt steht keine da.

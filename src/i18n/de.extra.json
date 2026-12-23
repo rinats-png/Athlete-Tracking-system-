@@ -7588,7 +7588,7 @@
     },
     "run_form_banister": {
       "formula": "Fitness: exponentiell gewichtetes Mittel mit Faktor 1/42; Ermüdung: mit 1/7; Form = Fitness − Ermüdung (beide Gewichte 1); Start: Mittel der ersten 28 Tage",
-      "note": "Das Impuls-Antwort-Modell ist veröffentlicht. Diese Fassung setzt beide Gewichte auf 1 und die Zeitkonstanten auf die Praxiskonvention 42/7 Tage, statt sie je Athlet an Leistungen anzupassen — das ist die vereinfachte Form der Trainingspraxis, kein individuell bestimmtes Modell. Hellard et al. (2006) fanden selbst bei angepassten Modellen sehr weite Vertrauensbereiche der Parameter. Die Wortgrenzen der Form (−25, −10, +5, +15) sind eine Festlegung dieser App. Angezeigt erst ab 28 Tagen Verlauf (eigene Grenze). Ist einer der letzten 35 Tage ungeklärt, zeigt die App keine Form und keine Zunahme. Die 35 Tage sind eine eigene Festlegung: Bei 42 Tagen Zeitkonstante wirkt eine ältere Lücke noch zu rund 43 % nach. Gegenrechnung (Festlegung dieser App): Sind Tage ohne Angabe im Verlauf, wird zusätzlich mit dem Schnitt der bekannten Tage gerechnet; ergibt das eine andere Einordnung, werden keine Zahlen gezeigt.",
+      "note": "Das Impuls-Antwort-Modell ist veröffentlicht. Diese Fassung setzt beide Gewichte auf 1 und die Zeitkonstanten auf die Praxiskonvention 42/7 Tage, statt sie je Athlet an Leistungen anzupassen — das ist die vereinfachte Form der Trainingspraxis, kein individuell bestimmtes Modell. Hellard et al. (2006) fanden selbst bei angepassten Modellen sehr weite Vertrauensbereiche der Parameter. Die Wortgrenzen der Form (−25, −10, +5, +15) sind eine Festlegung dieser App. Angezeigt erst ab 28 Tagen Verlauf (eigene Grenze). Ist einer der letzten 35 Tage ungeklärt, zeigt die App keine Form und keine Zunahme. Die 35 Tage sind eine eigene Festlegung: Bei 42 Tagen Zeitkonstante wirkt eine ältere Lücke noch zu rund 43 % nach. Gegenrechnung (Festlegung dieser App): Sind Tage ohne Angabe im Verlauf, wird zusätzlich mit dem Schnitt der bekannten Tage gerechnet; ergibt das eine andere Einordnung, werden keine Zahlen gezeigt. Der Startwert (Mittel der ersten 28 Tage) ist eine Festlegung dieser App, ohne Quelle. Bis Tag 84 ist die Form vorläufig; auch diese Grenze hat KYDON selbst gewählt.",
       "reference": "Banister et al. (1975), A systems model of training for athletic performance; Grenzen: Hellard et al. (2006), J Sports Sci 24(5):509–520"
     },
     "run_load": {
@@ -7638,7 +7638,7 @@
     },
     "typical_error_percent": {
       "formula": "s = √(Σ Differenz² / 2(n − 1)) aus aufeinanderfolgenden früheren Messungen, in Prozent des Mittels; mehr als Schwankung erst über t(0,975) · s · √(1 + 1/k) gegen das Mittel aus k früheren Messungen, mindestens ein Ableseschritt",
-      "note": "Hopkins bestimmt den typischen Fehler aus Wiederholungsmessungen ohne Training dazwischen. Hier stammt er aus dem Verlauf: ein einzelner Sprung vergrössert ihn, ein langsamer gleichmässiger Anstieg kaum. Die Schwelle ist eine Festlegung der App, nicht der Quelle; der t-Wert trägt der unsicheren Schätzung aus wenigen Messungen Rechnung. Ab vier früheren Messungen.",
+      "note": "Hopkins bestimmt den typischen Fehler aus Wiederholungsmessungen ohne Training dazwischen. Hier stammt er aus dem Verlauf: ein einzelner Sprung vergrössert ihn. Auch ein gleichmässiger Anstieg vergrössert ihn, umso mehr, je grösser die Schritte sind; das Urteil fällt dann vorsichtiger aus. Für so wenige Messungen einer Person ist kein Verfahren belegt. Die Schwelle ist eine Festlegung der App, nicht der Quelle; der t-Wert trägt der unsicheren Schätzung aus wenigen Messungen Rechnung. Ab vier früheren Messungen.",
       "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"
     },
     "run_volume_jump": {
@@ -7647,7 +7647,7 @@
     },
     "run_taper_projection": {
       "formula": "Ab 14 Tagen vor dem Rennen Last 55 % der mittleren Tageslast der letzten 28 Tage, Formmodell wie run_form_banister",
-      "note": "Bosquet: zwei Wochen, Umfang um 41–60 % gesenkt, Intensität gehalten. Die Absenkung in einem Schritt statt exponentiell ist eine Vereinfachung dieser App; die Zahl ist eine Modellprojektion, keine Vorgabe. Wird zurzeit auf keinem Bildschirm angezeigt.",
+      "note": "Bosquet: zwei Wochen, Umfang um 41–60 % gesenkt, Intensität gehalten. Die Absenkung in einem Schritt statt exponentiell ist eine Vereinfachung dieser App; die Zahl ist eine Modellprojektion, keine Vorgabe. Wird zurzeit auf keinem Bildschirm angezeigt. KYDON-Regel: Gerechnet wird bis zum Vortag; die Last am Renntag zählt nicht.",
       "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
     },
     "lactate_threshold_4mmol": {
@@ -7656,7 +7656,7 @@
       "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"
     },
     "e1rm_block_compare": {
-      "formula": "Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (grössere von zwei Streuungen, je Block höchstens vier Tage angerechnet), mindestens eine Wiederholung",
+      "formula": "Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (grössere von zwei Streuungen, je Block höchstens vier Tage angerechnet), mindestens ein Dreissigstel des früheren Blockmittels, etwas mehr als eine Wiederholung",
       "note": "KYDON-Regel, nicht wissenschaftlich geprüft. Fenster und Mindestzahl der Trainingstage (vier früher, zwei zuletzt) sind Festlegungen der App. Die Deckelung auf vier Tage berücksichtigt, dass benachbarte Tage zusammenhängen. Hängen benachbarte Tage stark zusammen, sind Fehlalarme trotzdem häufiger; die Deckelung mildert das nur."
     },
     "hrv_artifact_rule": {
@@ -7730,7 +7730,7 @@
     },
     "cs_intensity_domains": {
       "formula": "moderat bis 82,3 % CS, schwer bis CS, darüber sehr schwer",
-      "note": "Belegt sind nur diese zwei Grenzen. Feste Zonen in Prozent der CS (z. B. 65/76/87/96/102/112 %) sind nicht publiziert.",
+      "note": "Belegt sind nur diese zwei Grenzen. Die erste ist eine Schätzung aus Gruppenmitteln: Bei einzelnen Personen kann sie deutlich anders liegen; genauer ist ein Test. Für feinere feste Zonen in Prozent der CS hat KYDON keine Quelle gefunden.",
       "reference": "Hunter et al. (2024); Poole et al. (2016)"
     },
     "vo2max_ml_kg_min": {
@@ -7833,6 +7833,7 @@
     "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die Testtermine 12, 6 und 2 Wochen vor dem Wettkampf sind ein Vorschlag."
   },
   "sportModule": {
+    "eurNoMethod": "CMJ/SJ: Messverfahren nicht angegeben, deshalb kein Verhältnis.",
     "criticalSpeedRuns": "Hier zählen nur 1,5 Meilen, 2 Meilen, 5 km und Cooper. Der Critical-Speed-Test und der 3-Minuten-Test zeigen ihren eigenen Wert beim Test."
   },
   "caveat": {
@@ -7865,6 +7866,20 @@
     "startForm": {
       "1": "Andere Ausführung",
       "2": "Dreipunktstart, 30 s Pause"
+    },
+    "loadBasis": {
+      "1": "Je Hand",
+      "2": "Beide Hände zusammen"
+    },
+    "strokeUnit": {
+      "1": "Jeder Armzug",
+      "2": "Ganzer Zyklus (links und rechts)"
+    },
+    "squatExercise": {
+      "1": "Kniebeuge hinten (Langhantel)",
+      "2": "Frontkniebeuge",
+      "3": "Goblet-Kniebeuge",
+      "4": "Andere Kniebeuge"
     }
   },
   "variantSteps": {
@@ -7897,7 +7912,10 @@
     "taaaKicks5": "Tritte im Intervall 5",
     "taaaKicks6": "Tritte im Intervall 6",
     "runDistance": "Gelaufene Strecke",
-    "startForm": "Start und Pausen"
+    "startForm": "Start und Pausen",
+    "loadBasis": "Zählweise des Gewichts",
+    "strokeUnit": "Zählweise der Züge",
+    "squatExercise": "Kniebeugevariante"
   },
   "metrics": {
     "taaa_kicks_mean": "Tritte je Intervall, Mittel",
@@ -7918,6 +7936,7 @@
     "title": "Nicht eingeflossen"
   },
   "quality": {
+    "exerciseUnknown": "Kniebeuge- oder Drückübung nicht angegeben oder «andere»: Die Summe wird mit nichts verglichen.",
     "partialReps": "Mehr als 2 Restwiederholungen gibt es nicht: die dritte schliesst die Runde. Ohne Vergleich.",
     "roundGap": "In der Rundenfolge fehlt eine Runde. Trage sie nach; bis dahin wird nicht verglichen.",
     "powerOrder": "Die Leistungen widersprechen sich: Tief ≤ Mittel ≤ Spitze. Ohne Vergleich.",

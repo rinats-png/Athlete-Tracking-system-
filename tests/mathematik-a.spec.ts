@@ -706,7 +706,7 @@ test.describe('Formvorhersage', () => {
       const got = taperProjection(s, iso(len - 1 + steps).slice(0, 10))!
       const base = avg(load.slice(-28))
       const full = Math.max(0, steps - 15)
-      const low = steps - full
+      const low = steps - 1 - full
       const run = (v0: number, tau: number) => {
         const q = 1 - 1 / tau
         const v1 = base + (v0 - base) * q ** full

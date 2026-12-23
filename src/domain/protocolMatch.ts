@@ -1,5 +1,6 @@
 import { unverifiable } from '@/domain/storedRules'
 import { brickPace, impossibleEntry } from '@/domain/entryHints'
+import { comparedVariant } from '@/domain/testVariants'
 import { entryConflict } from '@/domain/variantCheck'
 import { sameDevice } from '@/domain/reactionTime'
 import { PRESET_METHODS, PROTOCOL_VERSION } from '@/data/protocolV1'
@@ -141,12 +142,15 @@ export function missingConditions({ testSlug, values }: Pick<StoredResult, 'test
  * Es bleibt mit Vorbehalt sichtbar, aber ohne Veränderung, Bestleistung, Ziel,
  * Rang und Urteil. Jede Stelle fragt hier, keine entscheidet selbst.
  */
-export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'values'>): 'quality.missingCondition' | 'quality.brickTotal' | 'quality.unverifiable' | 'quality.fvUncertain' | NonNullable<ReturnType<typeof impossibleEntry>>['messageKey'] | null {
+export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'values'>): 'quality.missingCondition' | 'quality.brickTotal' | 'quality.unverifiable' | 'quality.fvUncertain' | 'quality.exerciseUnknown' | NonNullable<ReturnType<typeof impossibleEntry>>['messageKey'] | null {
   if (missingConditions(result).length > 0) return 'quality.missingCondition'
   if (unverifiable(result)) return 'quality.unverifiable'
   const { durationSeconds, bikeMinutes, runDistanceM } = result.values ?? {}
   if (result.testSlug === 'brick_bike_run' && durationSeconds != null && brickPace(durationSeconds, bikeMinutes, runDistanceM) == null) return 'quality.brickTotal'
   if (result.testSlug === 'fv_profile_jump') return 'quality.fvUncertain'
+  // Summe zweier gewählter Übungen: ohne beide Angaben oder mit «andere» ist unbekannt, was addiert wurde.
+  const { squatExercise, pressExercise } = result.values ?? {}
+  if (result.testSlug === 'strength_10rm' && (![1, 2, 3].includes(squatExercise) || pressExercise !== 1)) return 'quality.exerciseUnknown'
   return impossibleEntry(result.testSlug, result.values ?? {})?.messageKey ?? null
 }
 
@@ -171,7 +175,7 @@ export function protocolKey(result: StoredResult): string {
     hasTransitions(result),
     // Unbekannte Vorgabe oder unmögliche Zeit: nur sich selbst gleich.
     incomparableReason(result) ? result.id : null,
-    ...variantKeys(result.testSlug).map((key) => result.values[key] ?? null),
+    ...variantKeys(result.testSlug).map((key) => comparedVariant(result.values, key)),
   ])
 }
 

@@ -54,8 +54,14 @@ export const VARIANT_CODES = {
   rowForm: { 1: 'hip_height_bar', 2: 'modified_pull_up' },
   /** Die Drückvariante im 10RM-Test; sie gilt für «Drücken 10RM», nicht für die Summe. 3 und 4: mit dem festgelegten Herantasten von 10.47206/ijsc.v1i1.40 */
   pressExercise: { 1: 'barbell_bench_press', 2: 'other_press', 3: 'bench_press_guided', 4: 'seated_front_press_guided' },
+  /** Die Kniebeugevariante im 10RM-Test (Liste fachlich noch nicht durchgesehen) */
+  squatExercise: { 1: 'back_squat', 2: 'front_squat', 3: 'goblet_squat', 4: 'other_squat' },
   /** Tragetest der Feuerwehr (Last, Strecke und Absetzen festgelegt) oder eigene Last und Strecke */
   carryForm: { 1: '2x18_kg_4x22_86_m', 2: 'other_load_or_course' },
+  /** Tragetest: gilt das eingetragene Gewicht je Hand oder für beide zusammen? */
+  loadBasis: { 1: 'per_hand', 2: 'both_hands' },
+  /** Rücken: wurde jeder Armzug gezählt oder der ganze Zyklus (links und rechts)? */
+  strokeUnit: { 1: 'arm_strokes', 2: 'full_cycles' },
   /** Zehn Sprünge: Mittel aller Sprünge, der fünf besten oder der fünf besten aus dem besten von drei Durchgängen (10.3390/sports14110482) */
   jumpForm: { 1: 'all_ten', 2: 'best_five', 3: 'best_five_of_three_sets' },
   /** Kraft-Geschwindigkeits-Test: Reibungsergometer, 4 × 7 s gegen 2 bis 5 kg, oder anders */
@@ -89,8 +95,15 @@ export const VARIANT_ONLY_WITH: Partial<Record<string, { key: VariantKey; values
   dopingTested: { key: 'liftEvent', values: [1, 2] },
 }
 
-/** Beschreibt nur die Vergleichsgruppe, nicht die Durchführung: trennt weder Verlauf noch Bestwert. */
-export const VARIANT_NOT_SEPARATING: ReadonlySet<string> = new Set<VariantKey>(['dopingTested', 'rugbyPosition'])
+/** Angaben, die je nach den übrigen Eingaben gar nichts beschreiben. */
+export const VARIANT_ASKED_WHEN: Partial<Record<string, (values: Record<string, number | null | undefined>) => boolean>> = {
+  // Die feste Vorschrift nennt die Gewichte schon.
+  loadBasis: (values) => values.carryForm !== 1,
+  strokeUnit: (values) => values.strokeCount != null,
+}
+
+/** Ändert den Hauptwert nicht (Vergleichsgruppe, Zählweise der Züge): trennt weder Verlauf noch Bestwert. */
+export const VARIANT_NOT_SEPARATING: ReadonlySet<string> = new Set<VariantKey>(['dopingTested', 'rugbyPosition', 'strokeUnit'])
 
 /** Das Auswahlfeld einer Variante; `choices` schränkt ein, wo ein Test nicht alle zulässt. */
 export const variantField = (key: VariantKey, choices: readonly number[] = Object.keys(VARIANT_CODES[key]).map(Number)): TestField => ({

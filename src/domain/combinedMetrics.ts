@@ -78,12 +78,26 @@ export interface EurReadout {
   performedAt: string
 }
 
-/** CMJ/SJ-Verhältnis aus Sprüngen desselben Tages. */
-export function eurReadout(results: StoredResult[]): EurReadout | null {
+/** Die jüngsten Sprünge beider Arten, wenn sie vom selben Tag sind. */
+function sameDayJumps(results: StoredResult[]): [StoredResult, StoredResult] | null {
   const cmj = latest(results, 'countermovement_jump')
   const sj = latest(results, 'squat_jump')
   if (!cmj || !sj || resultDay(cmj.performedAt) !== resultDay(sj.performedAt)) return null
-  if (statedMethod(cmj) !== statedMethod(sj)) return null
+  return [cmj, sj]
+}
+
+/** Beide Sprünge da, aber bei einem fehlt das Messverfahren: die Ansicht sagt, warum kein Verhältnis steht. */
+export function eurMethodMissing(results: StoredResult[]): boolean {
+  return sameDayJumps(results)?.some((r) => statedMethod(r) == null) ?? false
+}
+
+/** CMJ/SJ-Verhältnis aus Sprüngen desselben Tages mit demselben angegebenen Messverfahren. */
+export function eurReadout(results: StoredResult[]): EurReadout | null {
+  const pair = sameDayJumps(results)
+  if (!pair) return null
+  const [cmj, sj] = pair
+  const method = statedMethod(cmj)
+  if (method == null || method !== statedMethod(sj)) return null
   const cmjCm = metricOf(cmj, 'jumpHeightCm')
   const sjCm = metricOf(sj, 'jumpHeightCm')
   if (cmjCm == null || sjCm == null) return null

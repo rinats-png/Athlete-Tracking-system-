@@ -7588,7 +7588,7 @@
     },
     "run_form_banister": {
       "formula": "Kondition: exponentiellt viktat medelvärde med faktor 1/42; trötthet: med 1/7; form = kondition − trötthet (båda vikterna 1); start: medelvärdet av de första 28 dagarna",
-      "note": "Impuls–respons-modellen är publicerad. Denna version sätter båda vikterna till 1 och tidskonstanterna till praxiskonventionen 42/7 dagar i stället för att anpassa dem till varje idrottares prestationer — det är den förenklade formen från träningspraktiken, inte en individuellt bestämd modell. Hellard et al. (2006) fann även med anpassade modeller mycket vida konfidensintervall för parametrarna. Ordgränserna för formen (−25, −10, +5, +15) är fastställda av den här appen. Visas först från 28 dagars förlopp (egen gräns). Är en av de senaste 35 dagarna oklar visar appen varken form eller ökning. De 35 dagarna är appens eget val: med en tidskonstant på 42 dagar verkar en äldre lucka fortfarande med cirka 43 %. Kontrollberäkning (fastställd av den här appen): finns dagar utan uppgift räknas även med snittet av de kända dagarna; ger det en annan bedömning visas inga siffror.",
+      "note": "Impuls–respons-modellen är publicerad. Denna version sätter båda vikterna till 1 och tidskonstanterna till praxiskonventionen 42/7 dagar i stället för att anpassa dem till varje idrottares prestationer — det är den förenklade formen från träningspraktiken, inte en individuellt bestämd modell. Hellard et al. (2006) fann även med anpassade modeller mycket vida konfidensintervall för parametrarna. Ordgränserna för formen (−25, −10, +5, +15) är fastställda av den här appen. Visas först från 28 dagars förlopp (egen gräns). Är en av de senaste 35 dagarna oklar visar appen varken form eller ökning. De 35 dagarna är appens eget val: med en tidskonstant på 42 dagar verkar en äldre lucka fortfarande med cirka 43 %. Kontrollberäkning (fastställd av den här appen): finns dagar utan uppgift räknas även med snittet av de kända dagarna; ger det en annan bedömning visas inga siffror. Startvärdet (medelvärdet av de första 28 dagarna) är appens eget fastställande utan källa. Fram till dag 84 är formen preliminär; även den gränsen har KYDON valt själv.",
       "reference": "Banister et al. (1975), A systems model of training for athletic performance; begränsningar: Hellard et al. (2006), J Sports Sci 24(5):509–520"
     },
     "run_load": {
@@ -7638,7 +7638,7 @@
     },
     "typical_error_percent": {
       "formula": "s = √(Σ skillnad² / 2(n − 1)) från på varandra följande tidigare mätningar, i procent av medelvärdet; mer än variation först över t(0,975) · s · √(1 + 1/k) mot medelvärdet av k tidigare mätningar, minst ett avläsningssteg",
-      "note": "Hopkins bestämmer det typiska felet från upprepade mätningar utan träning emellan. Här kommer det från förloppet: ett enstaka hopp gör det större, en långsam, jämn ökning knappast. Tröskeln är fastställd av appen, inte av källan; t-värdet tar hänsyn till den osäkra skattningen från få mätningar. Från fyra tidigare mätningar.",
+      "note": "Hopkins bestämmer det typiska felet från upprepade mätningar utan träning emellan. Här kommer det från förloppet: ett enstaka hopp gör det större. Även en jämn ökning gör det större, desto mer ju större stegen är; bedömningen blir då försiktigare. För så få mätningar av en person finns ingen belagd metod. Tröskeln är fastställd av appen, inte av källan; t-värdet tar hänsyn till den osäkra skattningen från få mätningar. Från fyra tidigare mätningar.",
       "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"
     },
     "run_volume_jump": {
@@ -7647,7 +7647,7 @@
     },
     "run_taper_projection": {
       "formula": "Från 14 dagar före loppet belastning 55 % av den genomsnittliga dagsbelastningen de senaste 28 dagarna, formmodell som run_form_banister",
-      "note": "Bosquet: två veckor, volymen minskad med 41–60 %, intensiteten bibehållen. Att minska i ett steg i stället för exponentiellt är en förenkling i den här appen; siffran är en modellprojektion, inget krav. Visas för närvarande inte på någon skärm.",
+      "note": "Bosquet: två veckor, volymen minskad med 41–60 %, intensiteten bibehållen. Att minska i ett steg i stället för exponentiellt är en förenkling i den här appen; siffran är en modellprojektion, inget krav. Visas för närvarande inte på någon skärm. KYDON-regel: Beräkningen går till dagen före; belastningen på tävlingsdagen räknas inte.",
       "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
     },
     "lactate_threshold_4mmol": {
@@ -7656,7 +7656,7 @@
       "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"
     },
     "e1rm_block_compare": {
-      "formula": "Medelvärde av bästa e1RM per träningsdag, 28 dagar mot de 28 dagarna före; skillnad först över den egna detektionsgränsen (den större av två spridningar, högst fyra dagar räknade per block), minst en repetition",
+      "formula": "Medelvärde av bästa e1RM per träningsdag, 28 dagar mot de 28 dagarna före; skillnad först över den egna detektionsgränsen (den större av två spridningar, högst fyra dagar räknade per block), minst en trettiondel av det tidigare blockmedelvärdet, något mer än en repetition",
       "note": "KYDON-regel, inte vetenskapligt prövad. Fönstren och minsta antalet träningsdagar (fyra tidigare, två senast) är fastställda av appen. Taket på fyra dagar tar hänsyn till att intilliggande dagar hänger ihop. Hänger intilliggande dagar starkt ihop är falsklarm ändå vanligare; taket mildrar det bara."
     },
     "hrv_artifact_rule": {
@@ -7730,7 +7730,7 @@
     },
     "cs_intensity_domains": {
       "formula": "måttlig upp till 82,3 % CS, tung upp till CS, däröver mycket tung",
-      "note": "Endast dessa två gränser är belagda. Fasta zoner i procent av CS (t.ex. 65/76/87/96/102/112 %) är inte publicerade.",
+      "note": "Bara dessa två gränser har stöd. Den första är en uppskattning från gruppmedelvärden: för en enskild person kan den ligga tydligt annorlunda; ett test är mer exakt. KYDON har inte hittat någon källa för finare fasta zoner i procent av CS.",
       "reference": "Hunter et al. (2024); Poole et al. (2016)"
     },
     "vo2max_ml_kg_min": {
@@ -7833,6 +7833,7 @@
     "houseRule": "KYDON-regel, inte vetenskapligt granskad: Testdatumen 12, 6 och 2 veckor före tävlingen är ett förslag."
   },
   "sportModule": {
+    "eurNoMethod": "CMJ/SJ: mätmetoden är inte angiven, därför ingen kvot.",
     "criticalSpeedRuns": "Här räknas bara 1,5 mile, 2 miles, 5 km och Cooper. Critical speed-testet och 3-minuterstestet visar sitt eget värde vid testet."
   },
   "caveat": {
@@ -7865,6 +7866,20 @@
     "startForm": {
       "1": "Annat utförande",
       "2": "Trepunktsstart, 30 s vila"
+    },
+    "loadBasis": {
+      "1": "Per hand",
+      "2": "Båda händerna tillsammans"
+    },
+    "strokeUnit": {
+      "1": "Varje armtag",
+      "2": "Hel cykel (vänster och höger)"
+    },
+    "squatExercise": {
+      "1": "Knäböj bak (skivstång)",
+      "2": "Frontböj",
+      "3": "Gobletböj",
+      "4": "Annan knäböj"
     }
   },
   "variantSteps": {
@@ -7897,7 +7912,10 @@
     "taaaKicks5": "Sparkar i intervall 5",
     "taaaKicks6": "Sparkar i intervall 6",
     "runDistance": "Löpt sträcka",
-    "startForm": "Start och pauser"
+    "startForm": "Start och pauser",
+    "loadBasis": "Räkning av vikten",
+    "strokeUnit": "Räkning av simtag",
+    "squatExercise": "Knäböjsvariant"
   },
   "metrics": {
     "taaa_kicks_mean": "Sparkar per intervall, medel",
@@ -7918,6 +7936,7 @@
     "title": "Inte medräknade"
   },
   "quality": {
+    "exerciseUnknown": "Knäböjs- eller pressövning inte angiven eller «annan»: summan jämförs inte med något.",
     "partialReps": "Det kan inte bli mer än 2 extra repetitioner: den tredje fullbordar rundan. Ingen jämförelse.",
     "roundGap": "En rond saknas i följden. Lägg till den; tills dess jämförs inget.",
     "powerOrder": "Effektvärdena motsäger varandra: lägsta ≤ medel ≤ topp. Ingen jämförelse.",

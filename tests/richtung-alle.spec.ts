@@ -18,6 +18,8 @@ import { openGuest } from './helpers'
 const vorgaben = (slug: string) => ({
   ...Object.fromEntries((getTest(slug)?.fields ?? []).filter((f) => f.required).map((f) => [f.key, f.min ?? 1])),
   ...(slug === 'brick_bike_run' ? { durationSeconds: 3600, runDistanceM: 5000 } : {}),
+  // Die Summe der 10RM wird nur mit benanntem Übungspaar verglichen.
+  ...(slug === 'strength_10rm' ? { squatExercise: 1, pressExercise: 1 } : {}),
 })
 // Das Sprungprofil wird nie verglichen (kein passender Messfehler); es steht im letzten Fall.
 const VERGLEICHBAR = TEST_CATALOG.filter((t) => t.slug !== 'fv_profile_jump')

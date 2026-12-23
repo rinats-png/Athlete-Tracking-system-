@@ -14,7 +14,7 @@ Der Auftrag nennt 52 Registereinträge; das ist der Stand von `cloud/integration
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
 74 der 342 Rechenwege gehören zu mindestens einem Registereintrag, 268 zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
 Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (`WEGE` im Skript) und noch nicht gegengeprüft. Alles Übrige liest das Skript.
-Stand auf diesem Zweig: 290 geprüft, 33 behoben, 3 weiter abweichend, 16 nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
+Stand auf diesem Zweig: 299 geprüft, 40 behoben, 3 weiter abweichend, 0 nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
 Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfstand; heutige Zeilennummern können abweichen.
 
 ## A. Vom Register aus
@@ -181,7 +181,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | B-17c | Zeitbasis des Clips (Bildrate) | `domain/jump.ts:283` | geprüft | – |  |
 | B-17d | Speichern mit Rundung nach aussen | `domain/jump.ts:1274` | geprüft | – |  |
 | B-17e | Seitendifferenz und Referenzabgleich | `domain/jump.ts:844` | geprüft | – |  |
-| B-17f | Standweite aus Bildgeometrie | `domain/jump.ts:1048` | offen: Bildgeometrie/Skelett, gehört zur Bilderkennung. | – |  |
+| B-17f | Standweite aus Bildgeometrie | `domain/jump.ts:1048` | geprüft (nur Rechnung) | – |  |
 | B-18a | CMJ/SJ-Verhältnis | `domain/combinedMetrics.ts:79` | geprüft | `eccentric_utilization_ratio` |  |
 | B-18b | Speed Reserve ASR/SRR | `domain/combinedMetrics.ts:58` | geprüft | `speed_reserve_ratio` |  |
 | B-19 | VO2max Cooper | `lib/metrics/endurance.ts:20` | geprüft | `vo2max_ml_kg_min` |  |
@@ -249,7 +249,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | B-51 | Hantelbeladung | `domain/plates.ts:33` | geprüft | – |  |
 | B-52 | Referenzwiederholungen: Ausreisser | `domain/referenceReps.ts:89` | geprüft | – |  |
 | B-53 | Vergleich gegen Referenz (Umfang, Tempo) | `domain/referenceReps.ts:231` | geprüft | – |  |
-| B-53b | Referenz aufbauen (Mittel und Unsicherheit) | `domain/referenceReps.ts:135` | offen: Braucht Kamera-Rohdaten/Features; nur vorhandene tests/referenceReps.spec.ts. | – |  |
+| B-53b | Referenz aufbauen (Mittel und Unsicherheit) | `domain/referenceReps.ts:135` | behoben (M-B53), Prüffall verlangt den richtigen Wert | – |  |
 | B-54a | Versuche: bester/schlechtester/Mittel/Median | `domain/assessment.ts:119` | geprüft | – |  |
 | B-56 | Zeitformat h:mm:ss | `lib/format.ts:23` | geprüft | – |  |
 | B-57a | Messwertformat: Sekunden und Differenzen | `lib/format.ts:145` | geprüft | – |  |
@@ -329,13 +329,13 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | C-69 | Gang: periodischer Umfang | `domain/gaitKinematics.ts:179` | geprüft | – |  |
 | C-70 | Gang: Schrittzeiten, Asymmetrie, Streuung | `domain/gaitKinematics.ts:442` | geprüft | – |  |
 | C-71 | Gang: Bänder und Vergleiche | `domain/gaitProfile.ts:190` | geprüft | – |  |
-| C-72 | Bildverfolgung Hantelscheibe (Kandidaten, Spur, Phasen, Massstab) | `domain/barPath.ts` | offen: Bilderkennung: ohne Referenzvideo keine unabhängige Sollgrösse | – |  |
-| C-73 | Gang: Bild-/Posenerkennung, Kontakterkennung, Filter | `domain/gaitKinematics.ts, gaitProfile.ts` | offen: Bilderkennung bzw. Signalverarbeitung: braucht Referenzaufnahmen mit Goldstandard | – |  |
+| C-72 | Bildverfolgung Hantelscheibe (Kandidaten, Spur, Phasen, Massstab) | `domain/barPath.ts` | geprüft (nur Rechnung) | – |  |
+| C-73 | Gang: Bild-/Posenerkennung, Kontakterkennung, Filter | `domain/gaitKinematics.ts, gaitProfile.ts` | geprüft (nur Rechnung) | – |  |
 | C-74 | Gang: Flugzeit, Schrittlänge, Kontaktzeit-/Aufsatzwinkelband, Perspektiv- und Bildratengrenzen | `domain/gaitProfile.ts:190; domain/gait.ts:983` | geprüft | – |  |
 | C-75 | Hantelbahn: Verlustzeile, schnellste Wiederholung, Lastsatz, gespeicherte Werte, Freigabe, Übungseignung | `domain/barPath.ts:1669` | geprüft | – |  |
 | C-76 | Hinweisregeln an ihren Grenzen (Versorgung, Magen, Gewichtsrate, Durability, Wettkampfsimulation, Lastsprung,… | `domain/insightEngine.ts; fueling.ts; durability.ts:255; raceSim.ts` | geprüft | – |  |
 | C-77 | Bester Fortschritt, überfällige Tests, Wochenbericht (Zahlen, Empfängerfilter), Schwerpunkt-Ergebnis | `domain/weekReview.ts:32; weeklyReport.ts; trainingFocus.ts` | geprüft | – |  |
-| C-78 | Reaktionstest: Reizplan und Gerätevergleich | `domain/reactionTime.ts` | offen: Zufallsplan und Textvergleich, keine Sollgleichung | – |  |
+| C-78 | Reaktionstest: Reizplan und Gerätevergleich | `domain/reactionTime.ts` | behoben (M-C78), Prüffall verlangt den richtigen Wert | – |  |
 | C-74b | Gang: Streuungsanteil im Band von Kontaktzeit und Aufsatzwinkel | `domain/gait.ts:1016` | behoben (M-C15), Prüffall verlangt den richtigen Wert | – |  |
 | D-01 | Abstand zweier GPS-Punkte | `domain/activityFiles.ts:406` | geprüft | – |  |
 | D-02 | GPX: Distanz, Dauer, Puls, Schrittfrequenz, Tag/Stunde | `domain/activityFiles.ts:417` | geprüft | – |  |
@@ -389,15 +389,15 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | D-50 | Verlauf und Phasenvergleich gegen eigene Streuung | `domain/motionRecord.ts:579` | geprüft | – |  |
 | D-51 | Speichergrenzen und Zählungen | `domain/motionRecord.ts:366` | geprüft | – |  |
 | D-52 | Hantelbahn-/Gangwerte beim Speichern | `domain/motionRecord.ts:775` | geprüft | – |  |
-| D-73 | Montagsbericht: Formstand und Befund; athleteToday; Bedeutungszeilen ausser Perzentil | `domain/mondayBrief.ts` | offen: Setzen auf Kennzahlen anderer Teile auf; hier nicht nachgerechnet. | – |  |
-| D-86 | Eingabe Minuten:Sekunden | `components/ui/DurationField.tsx` | offen: Umrechnung steckt in der Komponente (push), nicht als reine Funktion erreichbar. | – |  |
-| D-87 | library.ts: materializePlan, auditPlan, Übungsfilter, Satzfelder | `domain/library.ts` | offen: Zuordnung/Filter, in diesem Durchgang nicht nachgerechnet. | – |  |
-| D-53 | Wiederholungszählung | `domain/repCounter.ts` | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert | – |  |
-| D-54 | Gangsignale (Ereigniserkennung) | `domain/gaitSignals.ts` | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert | – |  |
-| D-55 | Bewegungsmodelle | `domain/motionModels/` | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert | – |  |
-| D-61 | Ausführungshinweise | `domain/feedback/` | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert | – |  |
-| D-74 | Merkmale der Biomechanik | `domain/biomech/compute.ts` | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert | – |  |
-| D-75 | Kamera, Bildqualität, Verzögerung | `lib/camera/` | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert | – |  |
+| D-73 | Montagsbericht: Formstand und Befund; athleteToday; Bedeutungszeilen ausser Perzentil | `domain/mondayBrief.ts` | behoben (M-D73), Prüffall verlangt den richtigen Wert | – |  |
+| D-86 | Eingabe Minuten:Sekunden | `components/ui/DurationField.tsx` | behoben (M-D86), Prüffall verlangt den richtigen Wert | – |  |
+| D-87 | library.ts: materializePlan, auditPlan, Übungsfilter, Satzfelder | `domain/library.ts` | behoben (M-D87), Prüffall verlangt den richtigen Wert | – |  |
+| D-53 | Wiederholungszählung | `domain/repCounter.ts` | geprüft (nur Rechnung) | – |  |
+| D-54 | Gangsignale (Ereigniserkennung) | `domain/gaitSignals.ts` | behoben (M-D54), Prüffall verlangt den richtigen Wert | – |  |
+| D-55 | Bewegungsmodelle | `domain/motionModels/` | geprüft (nur Rechnung) | – |  |
+| D-61 | Ausführungshinweise | `domain/feedback/` | geprüft (nur Rechnung) | – |  |
+| D-74 | Merkmale der Biomechanik | `domain/biomech/compute.ts` | geprüft (nur Rechnung) | – |  |
+| D-75 | Kamera, Bildqualität, Verzögerung | `lib/camera/` | behoben (M-D75), Prüffall verlangt den richtigen Wert | – |  |
 | E-01 | Last des Reduktionssatzes | `domain/setFormats.ts:44` | geprüft | – |  |
 | E-02 | Satzformen: Wiederholungen, Pausen, Anteile | `data/setFormats.ts:23` | geprüft | – |  |
 | E-03 | Satzform anwenden | `domain/setFormats.ts:68` | geprüft | – |  |
@@ -420,8 +420,8 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | E-20 | Nachholen nach Blockende; neuer Block | `domain/trainingBlock.ts:245` | geprüft | – |  |
 | E-21 | Widerruf-Listen, Testtag-Grenze, Satzfelder | `domain/healthLists.ts:17` | geprüft | – |  |
 | E-22 | Supersatz nach Lösen der mittleren Übung | `domain/superset.ts:74` | behoben (M-E02), Prüffall verlangt den richtigen Wert | – |  |
-| E-23 | Uhr: trainierte Zeit, Tagebuchminuten, Zeit-Notiz «auf Zeit» | `features/workout/ClockScreen.tsx:110` | offen: Steckt in der Komponente, nicht als reine Funktion erreichbar. | – |  |
-| E-24 | Vergessene Einheit bei Trainer mit mehreren Athleten | `features/workout/saveForgotten.ts:17` | offen: Braucht Speicher und Sprachdaten; nur gelesen. | – |  |
+| E-23 | Uhr: trainierte Zeit, Tagebuchminuten, Zeit-Notiz «auf Zeit» | `features/workout/ClockScreen.tsx:110` | geprüft | – |  |
+| E-24 | Vergessene Einheit bei Trainer mit mehreren Athleten | `features/workout/saveForgotten.ts:17` | geprüft | – |  |
 
 ## C. Kennzahlen im Testkatalog ohne Registereintrag
 
