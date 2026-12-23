@@ -145,8 +145,8 @@ Auch die Tabelle «spätestens bei der 2. und 6. Messung» stimmt auf höchstens
 ## Befunde
 
 1. **Vor der Übernahme: «stützt den Unterschied nicht» sagt zu viel.** Bei einer echten, bleibenden Veränderung um zwei Schwankungsbreiten erscheint der Satz in 59 % der Meldungen, oft neben dem Trendwort «besser» (42 % dieser Fälle). Beispiel am Bildschirm: acht Messungen um 2500 m, dann 2600, 2610, 2590 m. Es steht «Richtung der Messreihe: besser» und darunter «Diese Messung stützt den Unterschied nicht». Der Zusatz «Eine kleine Veränderung kann es trotzdem geben» verharmlost: Es kann auch eine grosse sein. Vorschlag:
-   - am Ergebnis: «Die nächste Messung liegt für sich allein nicht ausserhalb deiner üblichen Schwankung. Ob sich etwas verändert hat, bleibt offen.»
-   - an der nächsten Messung: «Die Messung davor lag ausserhalb deiner üblichen Schwankung, diese für sich allein nicht. Ob sich etwas verändert hat, bleibt offen.»
+   - am Ergebnis: «Die nächste Messung liegt für sich allein nicht ausserhalb deiner üblichen Schwankung. Mehr sagt die Richtung der ganzen Messreihe.»
+   - an der nächsten Messung: «Die Messung davor lag ausserhalb deiner üblichen Schwankung, diese für sich allein nicht. Mehr sagt die Richtung der ganzen Messreihe.»
 2. **Klein:** Der Satz bei «gestützt» beschreibt noch die alte Regel («deutlich auf derselben Seite, und zusammen …»). Falsch ist er nicht. Genauer: «Auch die nächste Messung liegt für sich allein ausserhalb deiner üblichen Schwankung, in derselben Richtung.»
 3. **Klein, Bericht und Kommentar:** 12 statt 14 % bei acht Messungen davor. Unter «noch offen» steht weiter «7 bis 12 %» beim Cockpit; das ist überholt (höchstens 0,2 %).
 
@@ -159,3 +159,5 @@ Auch die Tabelle «spätestens bei der 2. und 6. Messung» stimmt auf höchstens
 ## Prüfläufe
 
 Typprüfung ohne Fehler, sieben Sprachdateien stimmig, 271 Prüffälle aus neun Dateien bestanden, acht Beispielreihen am Bildschirm. Keine Baudateien im Zweig. Nicht geprüft: die ganze Suite.
+
+Nachtrag: Der erste Vorschlag endete mit «Ob sich etwas verändert hat, bleibt offen». Das hätte neben «Richtung der Messreihe: besser» wieder widersprochen und ist ersetzt. Stand 2a3c67ef enthält noch einen Zwischenwortlaut mit demselben Mangel.
