@@ -50,6 +50,7 @@ test.describe("Platz auf dem Tablet", () => {
     // nur breiter gezogen, mit halbleeren Zeilen.
     await openDemo(page);
     await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#main .grid").first()).toBeVisible();
     const columns = await page.evaluate(() => {
       const grid = document.querySelector("#main .grid");
       return grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : 0;
