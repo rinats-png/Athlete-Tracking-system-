@@ -1914,7 +1914,10 @@
     "unnamed": "Unavngivet"
   },
   "coachDash": {
-    "title": "Trænerområde"
+    "title": "Trænerområde",
+    "emptyBody": "Tryk på “Tilføj atlet” i trænerområdet. Et navn er nok.",
+    "emptyTitle": "Ingen atleter endnu",
+    "name": "Navn"
   },
   "lib": {
     "minutes": "{{n}} min",
@@ -2072,5 +2075,130 @@
       "tournament": "Konkurrencedagsplanlægger til kampsport: mad og væske mellem kampene."
     },
     "title": "Nyt i KYDON:"
+  },
+  "aiConsent": {
+    "accept": "Giv samtykke og formulér",
+    "age": "Jeg er mindst 16 år.",
+    "decline": "Ikke nu",
+    "failed": "Samtykket kunne ikke gemmes. Det kræver forbindelse og en konto. Intet blev sendt.",
+    "grantButton": "Giv samtykke …",
+    "more": "Mere i privatlivspolitikken",
+    "point": {
+      "label": "Tekster fra sprogmodellen er markeret som sådan. Modellen omformulerer kun: den vurderer intet, stiller ingen diagnose og træffer ingen træningsbeslutning.",
+      "notSent": "Hvad der ikke sendes: dit navn, din e-mailadresse, noter, dagbog og anden fritekst, data fra sundhedslaget og id’er for din konto.",
+      "voluntary": "Frivilligt: uden samtykke fungerer KYDON fuldt ud – svarene vises da som faste tekster. Retsgrundlaget er dit samtykke (art. 6, stk. 1, litra a, GDPR).",
+      "what": "Hvad der sendes: kun fakta fra dette svar – faste nøgleord og tal, fx „ændring +3,2 %, tærskel 2,8 %“. Sprogmodellen formulerer en tekst ud fra dem. KYDON kontrollerer hvert tal og viser ellers det faste svar.",
+      "who": "Modtager: Anthropic (sprogmodellen Claude) som databehandler. Behandlingen kan finde sted i USA; overførslen bygger på standardkontraktbestemmelser. Udbyderen bruger ikke dataene til at træne sine modeller. KYDON gemmer hverken fakta eller tekst – kun hvor ofte du har brugt funktionen i måneden, og dette samtykke."
+    },
+    "settingTitle": "Tekster fra sprogmodellen",
+    "state": {
+      "granted": "Samtykke givet. Ved tryk sendes fakta til Anthropic for at blive formuleret.",
+      "unset": "Intet samtykke. Der sendes intet.",
+      "withdrawn": "Trukket tilbage. Der sendes intet længere."
+    },
+    "title": "Samtykke: lad en sprogmodel formulere tekster",
+    "withdraw": "Du kan til enhver tid trække dit samtykke tilbage i din profil under „Data“ med virkning for fremtiden.",
+    "withdrawButton": "Træk samtykke tilbage",
+    "withdrawnLocal": "På denne enhed gælder tilbagetrækningen straks. Serveren modtager den, så snart der er forbindelse."
+  },
+  "coachToday": {
+    "actions": {
+      "report": "Grupperapport",
+      "review": "Gennemgå atleter",
+      "testDay": "Planlæg testdag",
+      "title": "Hurtig adgang"
+    },
+    "checkins": {
+      "count": "{{done}} af {{total}} atleter",
+      "dev": {
+        "energy": "Energi lavere end de 28 dage før",
+        "soreness": "Muskelømhed højere end de 28 dage før",
+        "stress": "Stress højere end de 28 dage før"
+      },
+      "none": "Endnu ingen check-ins denne uge.",
+      "noneFlagged": "Ingen afviger fra sin egen baseline.",
+      "note": "Beskriver kun afvigelsen fra atletens egen baseline (seneste 3 dage mod de 28 før). Selvvurdering, ikke en måling, ingen årsag.",
+      "title": "Check-ins denne uge",
+      "values": "Gns. {{recent}} i stedet for {{baseline}}"
+    },
+    "copilot": {
+      "copied": "Kopieret",
+      "copy": "Kopier",
+      "draft": {
+        "declining": "Hej {{name}}, jeg ser en faldende udvikling i dine seneste målinger. Lad os se på data sammen.",
+        "no_assessment": "Hej {{name}}, der findes endnu ingen måling af dig. Hvornår passer en første session?",
+        "overdue": "Hej {{name}}, din næste måling har været aktuel i {{days}} dage. Passer en tid i denne uge?",
+        "thin_data": "Hej {{name}}, for en pålidelig vurdering mangler der flere målinger. Skal vi planlægge en session?"
+      },
+      "draftsTitle": "Beskedudkast",
+      "noName": "Atlet",
+      "none": "Ingen udkast nødvendige.",
+      "priority_one": "Se først på {{count}} atlet.",
+      "priority_other": "Se først på {{count}} atleter.",
+      "status": "{{current}} opdateret, {{review}} at gennemgå, {{overdue}} forfaldne, af {{total}} atleter.",
+      "sub": "KYDON skriver udkast, du sender dem selv.",
+      "testDay": "Næste testdag: {{title}} den {{on}} med {{athletes}} atleter.",
+      "title": "Oversigt og udkast"
+    },
+    "eyebrow": "Holdoversigt",
+    "matrix": {
+      "noData": "ingen data",
+      "open": "Åbn varmekortet",
+      "sub": "Percentil pr. akse, mørkere betyder højere",
+      "title": "Holdets varmekort"
+    },
+    "pattern": {
+      "body": "For {{open}} af {{covered}} atleter ligger «{{axis}}» under disciplinens krav. Det er en iagttagelse om gruppen, ikke en årsag.",
+      "none": "Intet mønster: ingen akse, hvor mindst 4 atleter og halvdelen af de vurderede ligger under kravet.",
+      "title": "Mønster på holdet"
+    },
+    "priority": {
+      "all": "Alle atleter",
+      "flagged_one": "{{count}} markeret",
+      "flagged_other": "{{count}} markeret",
+      "none": "Ingen behøver en gennemgang af data i denne uge.",
+      "title": "Se først"
+    },
+    "reason": {
+      "declining": "Forløb falder over flere tests",
+      "no_assessment": "Ingen måling endnu",
+      "overdue": "Måling overskredet",
+      "overdueDays": "Måling overskredet med {{days}} dage",
+      "thin_data": "Datagrundlaget er stadig tyndt"
+    },
+    "status": {
+      "athletes_one": "{{count}} atlet",
+      "athletes_other": "{{count}} atleter",
+      "current": "Opdateret",
+      "note": "De tre grupper beskriver kun dataene: hvornår der sidst blev målt, og om et forløb eller datagrundlaget bør gennemgås. De er ingen vurdering af en person.",
+      "overdue": "Overskredet",
+      "review": "Bør gennemgås",
+      "title": "Holdstatus"
+    },
+    "testDay": {
+      "body": "{{athletes}} atleter · {{stations}} stationer",
+      "none": "Ingen testdag planlagt.",
+      "open": "Åbn testdagen",
+      "title": "Næste testdag"
+    },
+    "title": "I dag",
+    "week": "Uge {{from}} til {{to}}"
+  },
+  "phrase": {
+    "button": "Formuler som tekst",
+    "note": "Formuleret af en sprogmodel. Alle tal stammer fra fakta og er kontrolleret.",
+    "reason": {
+      "disabled": "Omformulering er ikke slået til.",
+      "failed": "Det lykkedes ikke. Det faste svar bliver stående.",
+      "limit_reached": "De 30 omformuleringer denne måned er brugt. Det faste svar bliver stående.",
+      "no_consent": "Uden dit samtykke sendes intet til sprogmodellen. Det faste svar bliver stående.",
+      "not_entitled": "Omformulering hører til Pro. Det faste svar bliver stående.",
+      "rejected": "Teksten bestod ikke talkontrollen og vises ikke. Det faste svar bliver stående.",
+      "unavailable": "Det kræver en konto og forbindelse. Det faste svar bliver stående."
+    },
+    "usage": "{{used}} af {{limit}} kald denne måned."
+  },
+  "testDay": {
+    "plural": "Testdage"
   }
 }

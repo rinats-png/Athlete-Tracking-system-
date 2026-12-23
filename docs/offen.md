@@ -718,8 +718,9 @@ Trainer «Heute» gleichzeitig mit dem Startpaket an: Englisch 3,65 → 3,23 s, 
 - Französisch (und die übrigen Fremdsprachen): vor dem ersten Bild sind rund 635 KB
   nötig, das sind bei 1,6 Mbit allein 3,2 s. Weg nur über ein kleineres Startpaket oder
   darüber, die Kataloginhalte nach dem ersten Bild nachzutragen (Namen kurz englisch).
-- Trainer: wartet auf das 116-KB-Zusatzwörterbuch. Weg: die rund 90 Schlüssel von «Heute»
-  ins Hauptwörterbuch (6 KiB) und das React-Aufdecken von 0,3 s vermeiden.
-- Startpaket hat rund 12 KiB Luft. Vorschlag: `referenceBase/*.generated.ts` (rund 175 KiB)
-  nachladen, braucht eine asynchrone Bewertung; `demoSeed.ts` (10 KiB) erst im Demo-Modus,
-  braucht einen asynchronen Demo-Start. Beides ist nicht umgesetzt.
+- Vorschlag für mehr Luft im Startpaket, nicht umgesetzt: `referenceBase/*.generated.ts`
+  und `staende` (rund 175 KiB) nachladen. Aufwand etwa ein bis zwei Arbeitstage:
+  `references.ts`, `referencesBase.ts`, `referencesArchive.ts` und alle Bewertungsstellen
+  müssen mit «noch nicht geladen» umgehen, ohne eine Bewertung falsch zu zeigen.
+  Erst nach dem Referenzen-Zweig.
+- `theme-init.js` blockiert bei Hänger den Start (Frage zur Sicherheitskopfzeile liegt beim Betreiber).
