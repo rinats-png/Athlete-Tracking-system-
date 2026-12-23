@@ -22,7 +22,7 @@ import { MERGE_ROOM } from '@/domain/listLimit'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 53
+export const CURRENT_SCHEMA_VERSION = 55
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -656,6 +656,14 @@ const diaryEntrySchema = z.object({
   /** Wie gut der Plan eingehalten wurde — Selbstauskunft, 1–5. */
   adherence: scale5.nullable().default(null),
   sessions: z.array(diarySessionSchema).max(6 * MERGE_ROOM).default([]),
+  /**
+   * Ruhetag, ausdrücklich erklärt (ab Version 55). `true` = belegte Null,
+   * `false` = zurückgenommen (wie nie erklärt), fehlt = nie gesagt.
+   * Zurückgenommen wird mit `false`, nicht mit `null`: ein geleertes Feld
+   * holte das Zusammenführen zweier Geräte sonst zurück. Training am selben
+   * Tag hebt den Ruhetag in der Rechnung auf (`domain/diary.ts`).
+   */
+  restDay: z.boolean().nullish(),
   note: z.string().max(500).default(''),
   createdAt: isoDate,
   updatedAt: isoDate,
@@ -2722,6 +2730,15 @@ export const MIGRATIONS: Migration[] = [
       version: 53,
       athletes: (data.athletes ?? []).map((athlete: any) => (Array.isArray(athlete?.health?.consents) ? { ...athlete, health: { ...athlete.health, consents: athlete.health.consents.map((c: any) => regranted(athlete.health, c)) } } : athlete)),
     }),
+  },
+  {
+    // 54 ist für die Rolle «Beides» vorgesehen (Koordination): wer sie einführt,
+    // setzt ihre Stufe 53→54 davor und macht diese zu 54→55.
+    from: 53,
+    to: 55,
+    describe: 'Tagebuch: ausdrücklich erklärter Ruhetag (restDay)',
+    // Nichts wird erfunden: ein alter Eintrag ohne Einheit wird nicht zum erklärten Ruhetag.
+    run: (data: any) => ({ ...data, version: 55 }),
   },
 ]
 
