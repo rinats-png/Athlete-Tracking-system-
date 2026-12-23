@@ -188,6 +188,8 @@ drop trigger if exists a_refuse_deleted on public.shared_checkins;
 create trigger a_refuse_deleted before insert or update on public.shared_checkins for each row execute function public.refuse_deleted_account('owner_id');
 drop trigger if exists a_refuse_deleted on public.plan_assignments;
 create trigger a_refuse_deleted before insert or update on public.plan_assignments for each row execute function public.refuse_deleted_account('coach_id');
+drop trigger if exists a_refuse_deleted on public.calendar_feeds;
+create trigger a_refuse_deleted before insert or update on public.calendar_feeds for each row execute function public.refuse_deleted_account('user_id');
 
 -- Ruft nur die Edge Function `delete-account`, vor `delete_account_data`, als eigene Anfrage.
 create or replace function public.begin_account_deletion(p_user_id uuid)
@@ -212,10 +214,21 @@ language plpgsql security definer set search_path = ''
 as $$
 begin
   update public.account_deletions a set data_deleted_at = clock_timestamp(), resumed_at = null where a.user_id = old.id;
-  -- Eine geltende Einwilligung fällt mit den Daten: Wer das Konto weiter nutzt, wird neu gefragt. Ein Widerruf bleibt,
-  -- andere Geräte räumen erst, wenn sie ihn sehen. Nur bei einer begonnenen Löschung.
+  -- Nur bei einer begonnenen Löschung. Nach «Konto weiter nutzen» darf keine alte Zusage und keine alte Freigabe
+  -- wieder gelten. Geltende Einwilligungen fallen, ein Widerruf bleibt: Andere Geräte räumen erst, wenn sie ihn sehen.
   if found then
     delete from public.sensitive_consents c where c.user_id = old.id and c.withdrawn_at is null;
+    delete from public.ai_consents c where c.user_id = old.id and c.withdrawn_at is null;
+    -- Offene Einladungen ins eigene Team: Wer sie später annimmt, sähe den neuen Bestand.
+    delete from public.team_invites i using public.teams t
+     where t.id = i.team_id and t.owner_id = old.id and i.accepted_at is null;
+    -- Kalender-Abo: enthält Angaben aus dem Bestand und ist über seine Adresse ohne Anmeldung lesbar.
+    delete from public.calendar_feeds f where f.user_id = old.id;
+    delete from public.health_connections h where h.user_id = old.id;
+    -- Termine für Erinnerungen, aus dem Bestand gerechnet. Die Anmeldung der Geräte bleibt.
+    delete from public.push_due d where d.user_id = old.id;
+    delete from public.push_agenda d where d.user_id = old.id;
+    delete from public.push_training d where d.user_id = old.id;
   end if;
   return null;
 end;
@@ -283,7 +296,7 @@ grant execute on function public.my_account_deletion(), public.my_data_deleted_a
 
 -- RÜCKWEG (Nutzdaten nicht betroffen; vorher eine App ausliefern, die delete_person nicht mehr ruft):
 --   drop trigger a_refuse_deleted on public.athlete_documents;   -- ebenso athlete_series, health_entries,
---                                                                -- shared_checkins, plan_assignments, sync_revisions
+--                                                                -- shared_checkins, plan_assignments, sync_revisions, calendar_feeds
 --   drop trigger accounts_data_deleted on public.accounts;  drop trigger profiles_data_deleted on public.profiles;
 --   20261222120000 noch einmal ausführen (setzt handle_new_user zurück), dann:
 --   drop function public.ensure_account_rows(uuid, jsonb), public.note_data_deleted(), public.my_data_deleted_at();

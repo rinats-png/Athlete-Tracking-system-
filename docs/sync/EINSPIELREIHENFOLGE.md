@@ -39,11 +39,10 @@ Unter Last, acht Verbindungen auf einem Konto, 15 s. Die Last ist weit über dem
 
 | | Kontolöschungen gelungen | gescheitert | Verklemmungen |
 |---|---|---|---|
-| die sechs, dann B | 107 | 0 | 0 |
-| danach die sechs noch einmal | 108 | 0 | 0 |
+| die sechs, dann B | 94 | 0 | 0 |
+| danach die sechs noch einmal (Fassung vor der letzten Ergänzung) | 108 | 0 | 0 |
 | zum Vergleich ohne den Auslöser am Zähler | 40 | **27** | 86 |
 
-Daten blieben in keinem Lauf zurück.
 
 **Zweiter Fund, unabhängig von B:** `…110000` und `…120000` legen beide `handle_new_user` an. Läuft `…110000` zuletzt, geht `self_testing` bei neuen Konten still verloren (18 der 40 Zufallsreihenfolgen). In der Nummernfolge passiert das nicht,
 auch nicht beim Wiederholen. Regel deshalb: **die sechs immer in ihrer Nummernfolge**, nie `…110000` einzeln nachholen.
@@ -99,11 +98,27 @@ if (markError && markError.code !== 'PGRST202') {
 | Zeilen in `accounts`, `profiles`, `athletes` | werden angelegt wie bei der Registrierung, über dieselbe Hilfsfunktion |
 | Rolle | die der **Registrierung**, nicht eine später geänderte; lässt sich danach speichern |
 | Gesundheitszeilen | der Server nimmt sie wieder an |
-| Einwilligung (`sensitive_consents`) | überstand das Löschen bisher; mit B fällt sie mit den Daten, und die App fragt neu. Ein Widerruf bleibt stehen |
 | Löschen läuft noch, dann «weiter nutzen» | wartet das Ende ab, alle Zeilen da |
 | «Weiter nutzen» zuerst, Löschen wird danach fertig | das Löschen gilt, das Konto ist wieder gesperrt und fragt noch einmal |
 
-Offen: Die Einwilligung für KI (`ai_consents`) übersteht das Löschen weiterhin.
+### Was nach dem Löschen der Daten bleibt, wenn das Konto bleibt
+
+Gemessen: jede Tabelle gefüllt, die auf ein Konto verweist, dann gelöscht und «weiter nutzen». Nach dem vollständigen Löschen des Kontos fällt alles mit ihm, auch der Vermerk (`on delete cascade`).
+
+| Tabelle | Bisher | Mit B |
+|---|---|---|
+| `sensitive_consents`, `ai_consents` | blieben, die Zusage galt weiter | Geltende Zusage fällt, die App fragt neu. **Ein Widerruf bleibt** |
+| `health_shares` (Gesundheitsfreigabe an Trainer) | fällt | fällt |
+| `coach_athlete_links`, `athlete_invitations` | fallen mit der Athleten- oder Profilzeile | ebenso. «Weiter nutzen» legt eine **neue** Athletenzeile an, keine alte Verbindung passt darauf |
+| `shared_checkins`, `plan_assignments` samt Freigaben | fallen | fallen |
+| **`team_invites`** des eigenen Teams | offene Einladungen blieben bis zu 14 Tage gültig: Wer sie annimmt, sähe den neuen Bestand | offene fallen |
+| **`calendar_feeds`** (Kalender-Abo) | blieb. Enthält Angaben aus dem Bestand und ist über seine geheime Adresse ohne Anmeldung lesbar | fällt, und während der Sperre entsteht keines neu |
+| `health_connections` | blieb (die App nutzt die Tabelle nicht) | fällt |
+| `push_due`, `push_agenda`, `push_training` | blieben, Erinnerungen kämen weiter | fallen |
+| `teams`, `team_members` | bleiben. Ein eigenes Team mit weiteren Mitgliedern verhindert das Löschen schon vorher (409) | unverändert. Die Mitgliedschaft in einem **fremden** Team bleibt: Sie öffnet dessen Bestand, nicht den eigenen |
+| `push_subscriptions`, `push_prefs`, `entitlements`, Nutzungszähler | bleiben | unverändert: Geräteanmeldung, Einstellung, Abo |
+
+**Keine alte Freigabe des eigenen Bestands lebt wieder auf.** `delete_account_data` selbst bleibt unverändert; Vermerk und Zusatz laufen als Auslöser in derselben Transaktion und nur, wenn vorher `begin_account_deletion` lief.
 
 ## 3. Ausgelieferte App gegen den neuen Server
 
@@ -118,7 +133,7 @@ Ergebnis dieser Messung, übernommen und nicht selbst wiederholt:
 2. Ungesendetes zu einer gelöschten Person wird zum Löschvermerk, andere Personen im selben Paket kommen an. Die verschlüsselten Inhalte der vermerkten Gesundheitszeilen bleiben, bis ein neues Gerät abgleicht.
 3. Konto mit Vermerk: jeder Schreibversuch 403, das Gerät behält alles.
 4. «Weiter nutzen» nach blossem Vermerk: alles kommt an. Nach dem Löschen der Daten war es rot; das behebt die jetzige Fassung (oben, nur am lokalen Postgres).
-5. Kontolöschung mit und ohne B grün, `PGRST202` bestätigt. **Offen:** ob erneutes Löschen nach einem Abbruch genügt.
+5. Kontolöschung mit und ohne B grün, `PGRST202` bestätigt. Nach einem Abbruch genügt erneutes Löschen (`ab5a6460`, ein Lauf).
 
 ## 4. Was niemand geprüft hat
 
