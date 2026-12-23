@@ -95,3 +95,57 @@ Stand e4a69b77, Vorschaubau mit `scripts/cloud/bau.sh`, ein Arbeiter, Projekt `p
 - Volltexte von Issurin 2010 und 2016, Moesgaard, Rhea & Alderman, Zourdos, Helgerud, Seiler, Robineau, Held, Amirthalingam, Sawka, Thomas und Chaouachi: kein freier Volltext gefunden (PubMed Central, OpenAlex). Zu Zourdos ist eine Fassung in einem Hochschularchiv verzeichnet; der Abruf lieferte nur eine Webseite, keinen Text.
 - Ob `MR_TS2` zurückgehalten werden sollte: beurteilt die Koordination.
 - Die übrigen 19 Volltext-Kennzeichen einzeln; Übersetzungen durch Muttersprachler.
+
+## Nachtrag zu c678f41e (04f4d710, c678f41e, 75b16432, 6f83e0fd)
+
+23.12.2026, **KI-Prüfung, keine fachliche Freigabe.** Neu gegen die Kurzfassungen in PubMed gelesen, nicht gegen den Bericht oben.
+
+**Übernahme: nein in dieser Fassung, ja nach einem Satz in `MR_K8`.**
+
+### Korrektur an meinem eigenen Ersatztext zu `MR_K8`
+
+«… die maximale Sauerstoffaufnahme erst mit 24 h» liest sich, als sei sie nur mit 24 h gestiegen. Laut Kurzfassung ([Robineau 2016](https://doi.org/10.1519/JSC.0000000000000798)) stieg sie mit 0, 6 und 24 h, mit 24 h stärker als mit 0 und 6 h. Der Ersatztext oben gilt darum nicht mehr. Neuer Wortlaut (Fassung der Koordination):
+
+«58 Amateur-Rugbyspieler in fünf Gruppen, 7 Wochen: Mit 6 oder 24 h zwischen Kraft und Ausdauer stieg die Maximalkraft in Bankdrücken und halber Kniebeuge stärker als ohne Pause. Die maximale Sauerstoffaufnahme stieg in allen drei Gruppen, mit 24 h am stärksten (Robineau 2016).»
+
+Er trägt. Klarer wäre «in allen drei Gruppen mit Kraft und Ausdauer», weil der Satz davor fünf Gruppen nennt. Betroffen sind alle acht Sprachen und die Erwartung «Sauerstoffaufnahme erst mit 24 h» in `tests/quellenwortlaut.spec.ts`.
+
+### Übrige Sätze
+
+| Stelle | Urteil |
+|---|---|
+| `MR_K8`, [Eddens 2018](https://doi.org/10.1007/s40279-017-0784-1) | Trägt. Die Aufzählung nennt genau die Grössen ohne Unterschied. |
+| `MR_K8`, [Held 2026](https://doi.org/10.1007/s40279-026-02401-y) | Trägt. Weggelassen ist die dort genannte Tendenz für Kraft zuerst. Empfohlen: «…, nannte aber eine Tendenz für Kraft zuerst». |
+| `MR_TS21`, [Helms 2018](https://doi.org/10.3389/fphys.2018.00247), [Zourdos 2016](https://doi.org/10.1519/JSC.0000000000001049) | Trägt. |
+| `MR_TS2`, Issurin [2010](https://doi.org/10.2165/11319770-000000000-00000), [2016](https://doi.org/10.1007/s40279-015-0425-5) | Trägt. |
+| `MR_K5`, [Seiler 2010](https://doi.org/10.1123/ijspp.5.3.276) | Trägt. |
+| `MR_TS1`, [Moesgaard 2022](https://doi.org/10.1007/s40279-021-01636-1) | Trägt, jetzt mit «bei gleichem Gesamtumfang». |
+
+Englisch und Französisch haben denselben Sinn, samt dem Fehler in `MR_K8`. Der 2-%-Satz in `formulaRegistry.ts`, der Verweis auf `docs/training-engine-pruefung.md` und die Auslegung zum Kraftdreikampf sind erledigt. Keine Dosis geändert (Feldvergleich gegen e4a69b77).
+
+### Volltext-Kennzeichen
+
+Jetzt ist nur Scott 2016 `true`. «Volltext nicht geprüft» stimmt damit in vier Einträgen nicht: Helms (`MR_TS21`), Eddens (`MR_K8` und `MR_H2`) und Ojeda-Aravena (`MR_K3`) sind für diesen Bericht im Volltext gelesen. Sie dürfen mit diesem Bericht als Beleg auf `true`; der Prüffall, der nur Scott erlaubt, muss mitgehen. Alle übrigen bleiben `false`. Hackett, Robinson und Zhao stehen nicht im Programmverzeichnis. Das Kennzeichen sagt nur «gelesen», nicht «trägt die Dosis». Dass es eine KI-Lesung war, sagt die App bei `true` nirgends.
+
+### Stufe je Plan
+
+`plans[].evidence` gleicht jetzt in allen 16 Plänen der Regel. Die meisten Stufen wurden schwächer, **vier wurden stärker**, von «verwandt» auf «direkt»: L1, L2 und L3 in `PLN_HYROX_PERF_12W` und TS19 in `PLN_PL_OFFSEASON_10W`. Für HYROX ist das zu stark, die Quellen sind Ausdauerstudien. Vorschlag: die schwächere von Plan- und Regelstufe nehmen. Kein Bildschirm liest das Feld. Die Regelkarte im Plandetail zeigt bei L1 bis L3 schon länger «direkt», auch im HYROX-Plan.
+
+## Endurteil zu beb33a74
+
+**Übernahme: ja.** Der Feldvergleich gegen c678f41e zeigt nur den Text von `MR_K8`, vier Volltext-Kennzeichen und vier Planstufen.
+
+- `MR_K8` sagt jetzt in allen acht Sprachen, dass die Sauerstoffaufnahme in allen drei Gruppen stieg und mit 24 h am stärksten. Die Tendenz bei Held 2026 ist genannt.
+- Volltext-Kennzeichen: `true` nur bei Scott, Helms, Eddens (zweimal) und Ojeda-Aravena, jeweils belegt.
+- Kein Plan ist stärker ausgewiesen als die Regel oder die Rohquelle.
+- Offen, nicht blockierend: Bei gelesenem Volltext sagt die App nicht, dass es eine KI-Lesung war. Die Regelkarten L1 bis L3 zeigen auch im HYROX-Plan «direkt».
+
+### Läufe
+
+Stand beb33a74, `quellenwortlaut`, `library`, `sportwissenschaft`, `sportwissenschaft-r12`:
+
+- 77 Rechenfälle ohne Browser: alle bestanden.
+- 7 Fälle mit Bildschirm (Vorschaubau, ein Arbeiter, Projekt `phone`): 6 bestanden, 1 übersprungen (Fall ohne Schalter).
+- `checkLocale` für en, fr, es, nl, da, sv, nb und Typprüfung: ohne Befund.
+
+Nicht geprüft: Baue `live` und `off`; Übersetzungen durch Muttersprachler. Von den übrigen Sprachen ist nur `MR_K8` auf den Sinn gelesen.
