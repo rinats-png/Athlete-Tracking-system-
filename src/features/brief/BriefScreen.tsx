@@ -80,7 +80,10 @@ export function BriefScreen() {
                 <p>{t('brief.plan.sessions', { actual: Number(plan.params.sessions), target: Number(plan.params.sessionsTarget) })}</p>
               )}
               {plan && Number(plan.params.loadTarget) >= 0 && (
-                <p>{Number(plan.params.load) < 0 ? t('loadState.planUnknown', { target: num(plan.params.loadTarget, 0) }) : t('brief.plan.load', { actual: num(plan.params.load, 0), target: num(plan.params.loadTarget, 0) })}</p>
+                <p data-testid="brief-plan-load">
+                  {Number(plan.params.load) < 0 ? t('loadState.planUnknown', { target: num(plan.params.loadTarget, 0) }) : t('brief.plan.load', { actual: num(plan.params.load, 0), target: num(plan.params.loadTarget, 0) })}
+                  {plan.params.days != null && ` ${t('load.daysKnown', { known: Number(plan.params.days) })}.`}
+                </p>
               )}
               {plan && <p className="pt-1 text-[11px] text-ink-muted">{t('brief.plan.note')}</p>}
             </div>

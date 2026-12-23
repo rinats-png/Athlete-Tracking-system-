@@ -76,6 +76,8 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
   const n = (m: DerivedMetric<number>, digits = 0) => (m.value == null ? '—' : formatNumber(m.value, locale, digits))
   const max = Math.max(1, ...summary.weeks.map((w) => w.load))
 
+  // Gezeichnete Wochen, denen Tage fehlen, die jüngste zuerst.
+  const partial = summary.weeks.filter((w) => !noSum(w) && w.known < 7).reverse()
   return (
     <>
       {/* Blickfang: die Last der letzten sieben Tage groß mit ruhiger Welle; 28 und 90 Tage als Zeilen darunter. */}
@@ -142,6 +144,14 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
             <span>{t('load.weeks.thisWeek')}</span>
           </div>
           <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('load.weeks.legend')}</p>
+          {/* Teilsummen beim Namen: ein Balken allein sagt nicht, dass Tage fehlen. */}
+          {partial.length > 0 && (
+            <ul className="mt-1 text-[11px] leading-relaxed text-ink-secondary" data-testid="load-weeks-partial">
+              {partial.map((w) => (
+                <li key={w.end}>{formatDate(w.end, locale)}: {t('load.daysKnown', { known: w.known })}</li>
+              ))}
+            </ul>
+          )}
         </div>
       </Panel>
 

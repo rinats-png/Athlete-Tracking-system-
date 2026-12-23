@@ -7757,7 +7757,10 @@
     "confirm_other": "Bekräfta {{count}} dagar som vilodagar",
     "done_one": "{{count}} vilodag införd.",
     "done_other": "{{count}} vilodagar införda.",
-    "undo": "Ångra"
+    "undo": "Ångra",
+    "declared": "Registrerade vilodagar",
+    "remove": "Ta bort",
+    "removeDay": "Ta bort vilodag: {{date}}"
   },
   "sportModule": {
     "criticalSpeedRuns": "Här räknas bara 1,5 mile, 2 miles, 5 km och Cooper. Critical speed-testet och 3-minuterstestet visar sitt eget värde vid testet."

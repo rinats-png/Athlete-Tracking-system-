@@ -7757,7 +7757,10 @@
     "confirm_other": "Confirmer {{count}} jours comme repos",
     "done_one": "{{count}} jour de repos noté.",
     "done_other": "{{count}} jours de repos notés.",
-    "undo": "Annuler"
+    "undo": "Annuler",
+    "declared": "Jours de repos enregistrés",
+    "remove": "Retirer",
+    "removeDay": "Retirer le jour de repos : {{date}}"
   },
   "sportModule": {
     "criticalSpeedRuns": "Ici seuls comptent 1,5 mile, 2 miles, 5 km et Cooper. Le test de vitesse critique et le test de 3 minutes affichent leur propre valeur dans le test."

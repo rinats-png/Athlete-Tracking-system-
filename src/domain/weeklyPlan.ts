@@ -23,6 +23,8 @@ export interface WeekVsTarget {
   sessions: number
   /** Null: in diesem Fenster ist keine Last belegt. */
   loadAU: number | null
+  /** Vollständig belegte Tage des Fensters; unter sieben ist `loadAU` eine Teilsumme. */
+  known: number
   /** Ziel minus Ist ist bewusst nicht gerechnet; die Differenz ist Ist minus Ziel. */
   sessionsDelta: number | null
   loadDelta: number | null
@@ -34,7 +36,7 @@ const shift = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`
 export const hasTarget = (t: WeeklyTarget): boolean => t.sessions != null || t.loadAU != null
 
 /** Die letzten `weeks` Fenster zu je sieben Tagen, das jüngste zuerst. */
-export function weeksAgainstTarget(diary: StoredDiaryEntry[], target: WeeklyTarget, asOf: Date = new Date(), weeks = 4): WeekVsTarget[] {
+export function weeksAgainstTarget(diary: StoredDiaryEntry[], target: WeeklyTarget, asOf: Date = new Date(), weeks = 4, /** Tage mit Aktivität oder Training (`busyDays`): ein Ruhetag dort ist keine 0. */ busy?: ReadonlySet<string>): WeekVsTarget[] {
   const today = localDay(asOf)
   const out: WeekVsTarget[] = []
   for (let w = 0; w < weeks; w++) {
@@ -42,13 +44,14 @@ export function weeksAgainstTarget(diary: StoredDiaryEntry[], target: WeeklyTarg
     const from = shift(to, -6)
     const entries = diary.filter((e) => e.day >= from && e.day <= to)
     const sessions = entries.reduce((n, e) => n + e.sessions.length, 0)
-    const sum = windowLoad(diary, to, 7)
+    const sum = windowLoad(diary, to, 7, busy)
     const loadAU = sum.load == null ? null : Math.round(sum.load)
     out.push({
       from,
       to,
       sessions,
       loadAU,
+      known: sum.known,
       sessionsDelta: target.sessions != null ? sessions - target.sessions : null,
       // Eine Teilwoche wird nicht gegen das Ziel verrechnet: fehlende Tage wären sonst 0.
       loadDelta: target.loadAU != null && loadAU != null && sum.known === 7 ? loadAU - target.loadAU : null,

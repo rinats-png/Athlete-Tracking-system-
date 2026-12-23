@@ -7757,7 +7757,10 @@
     "confirm_other": "Confirmar {{count}} días como descanso",
     "done_one": "{{count}} día de descanso anotado.",
     "done_other": "{{count}} días de descanso anotados.",
-    "undo": "Deshacer"
+    "undo": "Deshacer",
+    "declared": "Días de descanso registrados",
+    "remove": "Quitar",
+    "removeDay": "Quitar día de descanso: {{date}}"
   },
   "sportModule": {
     "criticalSpeedRuns": "Aquí solo cuentan 1,5 millas, 2 millas, 5 km y Cooper. El test de velocidad crítica y el test de 3 minutos muestran su propio valor en el test."

@@ -7757,7 +7757,10 @@
     "confirm_other": "Bekreft {{count}} dager som hviledager",
     "done_one": "{{count}} hviledag ført.",
     "done_other": "{{count}} hviledager ført.",
-    "undo": "Angre"
+    "undo": "Angre",
+    "declared": "Registrerte hviledager",
+    "remove": "Fjern",
+    "removeDay": "Fjern hviledag: {{date}}"
   },
   "sportModule": {
     "criticalSpeedRuns": "Her teller bare 1,5 mile, 2 miles, 5 km og Cooper. Critical speed-testen og 3-minutterstesten viser sin egen verdi ved testen."

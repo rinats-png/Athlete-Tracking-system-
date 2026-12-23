@@ -7757,7 +7757,10 @@
     "confirm_other": "Confirm {{count}} days as rest days",
     "done_one": "{{count}} rest day entered.",
     "done_other": "{{count}} rest days entered.",
-    "undo": "Undo"
+    "undo": "Undo",
+    "declared": "Recorded rest days",
+    "remove": "Remove",
+    "removeDay": "Remove rest day: {{date}}"
   },
   "sportModule": {
     "criticalSpeedRuns": "Only 1.5 miles, 2 miles, 5 km and Cooper count here. The critical speed test and the 3-minute test show their own value with the test."

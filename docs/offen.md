@@ -14,6 +14,8 @@ Stand: 23. Dezember 2026
 
 Ruhetag mit einem Fingertipp (Betreiberentscheidung Nr. 5 und Nr. 30): setzen und zurücknehmen, auch rückwirkend und als Sammelbestätigung; «Belastung null» als eigene Angabe (`loadZero`); Summen ohne RPE sind unbekannt. Ein Tagebucheintrag ohne Einheit zählt nur noch als Ruhetag, wenn er als solcher erklärt ist. Übertragen sind nur die Ruhetag-Änderungen von `cloud/b-ruhetag`, ohne die Abgleich-Korrekturen aus `cloud/p0-gesamt`, auf denen jener Zweig steht. **Nicht abgenommen.**
 
+Nach dem Zwischenurteil der Prüfung: eingetragene Ruhetage in der Sammelliste einzeln zurücknehmbar (auch nach dem Neuladen), Wochenziel zählt einen Ruhetag neben importierter Aktivität nicht als 0, Teilsummen nennen die belegten Tage (Montagsbrief, Zwölf Wochen). Der vermutete Übertrag beim Athletenwechsel trat nicht auf (`screenKeyFor` baut den Bildschirm neu auf); Prüffall in `tests/ruhetag-pruefung.spec.ts`.
+
 | Was | Wartet auf |
 |---|---|
 | **Vor Auslieferung:** Schema springt hier 52→55. Stufen 52→53 (Einwilligungen) und 53→54 («Beides») davorsetzen und die Ruhetag-Stufe auf 54→55 ändern. Bis dahin ist «die Kette ist lückenlos …» in `tests/persistence.spec.ts` absichtlich rot | Koordination |

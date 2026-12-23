@@ -1,6 +1,7 @@
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { changeNumbers, type Fact } from '@/domain/askKydon'
 import { dataConfidence, athleteToday } from '@/domain/performanceView'
+import { busyDays } from '@/domain/diary'
 import { weekReview } from '@/domain/weekReview'
 import { daysTo, hasTarget, weeksAgainstTarget } from '@/domain/weeklyPlan'
 import type { ReminderSettings } from '@/domain/reminders'
@@ -55,8 +56,8 @@ export function mondayBrief(input: BriefInput, asOf: Date = new Date()): MondayB
 
   const target = athlete.profile.weeklyTarget
   if (hasTarget(target)) {
-    const w = weeksAgainstTarget(athlete.diary, target, asOf, 1)[0]
-    facts.push(fact('plan', { sessions: w.sessions, sessionsTarget: target.sessions ?? -1, load: w.loadAU ?? -1, loadTarget: target.loadAU ?? -1 }))
+    const w = weeksAgainstTarget(athlete.diary, target, asOf, 1, busyDays(athlete.activities, athlete.workouts))[0]
+    facts.push(fact('plan', { sessions: w.sessions, sessionsTarget: target.sessions ?? -1, load: w.loadAU ?? -1, loadTarget: target.loadAU ?? -1, ...(w.loadAU != null && w.known < 7 ? { days: w.known } : {}) }))
   }
   const comp = athlete.profile.competition
   if (comp && daysTo(comp.on, asOf) >= 0) facts.push(fact('countdown', { days: daysTo(comp.on, asOf), name: comp.name }))

@@ -5,7 +5,7 @@ import { Panel } from '@/components/ui/Panel'
 import { useLocale } from '@/features/shared/useLocale'
 import { useToday } from '@/features/shared/useToday'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { busyDays, shiftDay, trainingDayState } from '@/domain/diary'
+import { busyDays, entryOn, shiftDay, trainingDayState } from '@/domain/diary'
 import { formatDate } from '@/lib/format'
 
 /** Mehr Tage auf einmal prüft niemand ehrlich (KYDON-Festlegung). */
@@ -16,7 +16,9 @@ export const BULK_MAX_DAYS = 92
  *
  * Zeitraum selbst wählen, jeder Tag steht sichtbar in der Liste, nichts ist
  * angekreuzt. Tage mit Training oder Aktivität sind gekennzeichnet und nicht
- * wählbar. «Rückgängig» nimmt genau die eben bestätigten Tage zurück.
+ * wählbar. «Rückgängig» nimmt genau die eben bestätigten Tage zurück. Dauerhaft
+ * zurücknehmbar ist jeder eingetragene Ruhetag einzeln in der Liste: ohne
+ * gewählten Zeitraum stehen dort die Ruhetage der letzten Tage, auch nach dem Neuladen.
  */
 export function RestDayBulk() {
   const { t } = useTranslation()
@@ -35,6 +37,9 @@ export function RestDayBulk() {
   const tooLong = valid && shiftDay(from, BULK_MAX_DAYS - 1) < to
   const days: string[] = []
   if (valid && !tooLong) for (let d = to; d >= from; d = shiftDay(d, -1)) days.push(d)
+  // Ohne gültigen Zeitraum: die eingetragenen Ruhetage, jüngster zuerst.
+  const since = shiftDay(today, -BULK_MAX_DAYS)
+  const listed = days.length > 0 ? days : diary.filter((e) => e.restDay === true && e.day >= since && e.day <= yesterday).map((e) => e.day).sort().reverse()
   const open = days.filter((d) => trainingDayState(diary, d, busy) === 'undocumented')
   const chosen = open.filter((d) => checked.has(d))
 
@@ -73,13 +78,14 @@ export function RestDayBulk() {
         </div>
         {complete && !valid && <p className="mt-2 text-[13px] text-ink-secondary" role="alert">{t('restBulk.invalid')}</p>}
         {tooLong && <p className="mt-2 text-[13px] text-ink-secondary" role="alert">{t('restBulk.tooLong', { max: BULK_MAX_DAYS })}</p>}
-        {days.length > 0 && (
+        {days.length === 0 && listed.length > 0 && <p className="mt-2 text-[13px] text-ink-secondary">{t('restBulk.declared')}</p>}
+        {listed.length > 0 && (
           <ul className="mt-2 max-h-80 divide-y divide-line overflow-y-auto" aria-label={t('restBulk.list')} tabIndex={0}>
-            {days.map((d) => {
+            {listed.map((d) => {
               const state = trainingDayState(diary, d, busy)
               return (
-                <li key={d} data-day={d}>
-                  <label className="flex min-h-11 items-center gap-3 py-1 text-[14px]">
+                <li key={d} data-day={d} className="flex items-center gap-2">
+                  <label className="flex min-h-11 min-w-0 flex-1 items-center gap-3 py-1 text-[14px]">
                     <input
                       type="checkbox"
                       className="size-5 shrink-0"
@@ -96,6 +102,12 @@ export function RestDayBulk() {
                     <span className="readout">{formatDate(`${d}T12:00:00Z`, locale)}</span>
                     {state !== 'undocumented' && <span className="text-[12px] text-ink-secondary">{t(state === 'rest' ? 'restBulk.already' : 'restBulk.trained')}</span>}
                   </label>
+                  {entryOn(diary, d)?.restDay === true && (
+                    // Zurückgenommen wird mit `false`, nicht durch Entfernen des Feldes (schema.ts).
+                    <Button variant="outline" size="sm" className="min-h-11 shrink-0" aria-label={t('restBulk.removeDay', { date: formatDate(`${d}T12:00:00Z`, locale) })} onClick={() => { saveDiaryEntry(d, { restDay: false }); setDone((list) => list.filter((x) => x !== d)) }}>
+                      {t('restBulk.remove')}
+                    </Button>
+                  )}
                 </li>
               )
             })}

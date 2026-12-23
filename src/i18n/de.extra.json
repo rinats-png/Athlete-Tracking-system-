@@ -7757,7 +7757,10 @@
     "confirm_other": "{{count}} Tage als Ruhetag bestätigen",
     "done_one": "{{count}} Ruhetag eingetragen.",
     "done_other": "{{count}} Ruhetage eingetragen.",
-    "undo": "Rückgängig"
+    "undo": "Rückgängig",
+    "declared": "Eingetragene Ruhetage",
+    "remove": "Zurücknehmen",
+    "removeDay": "Ruhetag zurücknehmen: {{date}}"
   },
   "sportModule": {
     "criticalSpeedRuns": "Hier zählen nur 1,5 Meilen, 2 Meilen, 5 km und Cooper. Der Critical-Speed-Test und der 3-Minuten-Test zeigen ihren eigenen Wert beim Test."

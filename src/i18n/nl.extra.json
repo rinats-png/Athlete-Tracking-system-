@@ -7757,7 +7757,10 @@
     "confirm_other": "{{count}} dagen als rustdag bevestigen",
     "done_one": "{{count}} rustdag genoteerd.",
     "done_other": "{{count}} rustdagen genoteerd.",
-    "undo": "Ongedaan maken"
+    "undo": "Ongedaan maken",
+    "declared": "Genoteerde rustdagen",
+    "remove": "Intrekken",
+    "removeDay": "Rustdag intrekken: {{date}}"
   },
   "sportModule": {
     "criticalSpeedRuns": "Hier tellen alleen 1,5 mijl, 2 mijl, 5 km en Cooper. De Critical speed-test en de 3-minutentest tonen hun eigen waarde bij de test."
