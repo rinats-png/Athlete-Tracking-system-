@@ -5074,6 +5074,9 @@
         "tabata": "Huit rounds de 20 secondes d’effort et 10 secondes de pause. L’étude d’entraînement de 1996 comptait sept à huit rounds très durs à vélo.",
         "kickboxing": "Durée de combat selon le règlement ({{name}}) pour le ring. Sur le tatami, des durées plus courtes s’appliquent selon l’âge et le tournoi."
       },
+      "caution": {
+        "max_60_60": "Très dur. Seulement si tu as déjà l’habitude des intervalles intenses, et bien échauffé·e. Pas en cas de fièvre, d’infection ou de symptômes. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical. Arrête immédiatement en cas de vertiges ou de douleur."
+      },
       "cap": "Au maximum (s)",
       "blocks": "Blocs",
       "roundsPerBlock": "Intervalles par bloc",

@@ -237,6 +237,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | «Nächstes Ziel» aus der Einstufung erscheint nach der Grössenregel bei keinem Test mehr. Karte entfernen oder bis zu passenden Referenzen stehen lassen? Bis zur Antwort bleibt der Code, sichtbar ist nichts | Betreiber (Produkt) |
 | Plateau-Meldung entfernt, HYROX-Station erst nach zwei gleichgerichteten Abweichungen beurteilt: in der empfohlenen Fassung gebaut, Widerspruch möglich | Betreiber (zur Kenntnis) |
 | Einladung: `athlete_invitations` verlangt eine E-Mail-Adresse und erlaubt Trainern direktes Schreiben; vor dem Bau über eine neue Migration lösen (Kriterien E1–E16 in `docs/sprint/ABNAHMEKRITERIEN-NEU.md`) | Cloud, nach Abnahme des Abgleichs |
+| `max_60_60` (Nr. 18, 10 × 1 min so viel wie möglich): Warnhinweis vor dem Start in 8 Sprachen, **keine Sperre** (Auftrag 07, Abschnitt 1). Wortlaut fachlich und von Sprachkundigen ungeprüft. Offen: Sperre wie bei 17? Und derselbe Hinweis bei Tabata, 4 × 30 s und 4 × 4 min? | Betreiber (Sperre), Wissenschaft 1 (Hinweise) |
 ## Sitzung Methoden, Zweig `cloud/s-methoden-4` (22.12. abends)
 
 | Was | Wartet auf |

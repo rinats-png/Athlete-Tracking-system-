@@ -5074,6 +5074,9 @@
         "tabata": "Acht rondes met 20 seconden arbeid en 10 seconden rust. In de trainingsstudie uit 1996 waren het zeven tot acht zeer zware rondes op de fiets.",
         "kickboxing": "Partijduur volgens het reglement ({{name}}) voor de ring. Op de mat gelden, afhankelijk van leeftijd en toernooi, kortere tijden."
       },
+      "caution": {
+        "max_60_60": "Erg zwaar. Alleen als je al gewend bent aan zware intervallen, en alleen goed opgewarmd. Niet bij koorts, een infectie of klachten. Bij een hartaandoening, zwangerschap of een medisch sportverbod eerst met een arts overleggen. Stop direct bij duizeligheid of pijn."
+      },
       "cap": "Hoogstens (sec)",
       "blocks": "Blokken",
       "roundsPerBlock": "Rondes per blok",

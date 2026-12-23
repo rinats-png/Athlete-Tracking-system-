@@ -5074,6 +5074,9 @@
         "tabata": "Acht Runden mit 20 Sekunden Arbeit und 10 Sekunden Pause. In der Trainingsstudie von 1996 waren es sieben bis acht sehr harte Runden auf dem Rad.",
         "kickboxing": "Kampfzeit nach dem Regelwerk ({{name}}) für den Ring. Auf der Matte gelten je nach Alter und Turnier kürzere Zeiten."
       },
+      "caution": {
+        "max_60_60": "Sehr anstrengend. Nur, wenn du harte Intervalle schon gewohnt bist, und nur gut aufgewärmt. Nicht bei Fieber, Infekt oder Beschwerden. Bei Herzleiden, Schwangerschaft oder ärztlichem Sportverbot vorher ärztlich abklären. Hör bei Schwindel oder Schmerz sofort auf."
+      },
       "cap": "Höchstens (Sek.)",
       "blocks": "Blöcke",
       "roundsPerBlock": "Runden je Block",

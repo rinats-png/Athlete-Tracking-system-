@@ -5074,6 +5074,9 @@
         "tabata": "Ocho rondas de 20 segundos de trabajo y 10 segundos de pausa. El estudio de entrenamiento de 1996 tenía de siete a ocho rondas muy duras en bicicleta.",
         "kickboxing": "Tiempo de combate según el reglamento ({{name}}) para el ring. En el tatami se aplican tiempos más cortos según la edad y el torneo."
       },
+      "caution": {
+        "max_60_60": "Muy duro. Solo si ya entrenas intervalos duros y has calentado bien. No con fiebre, infección o molestias. Con enfermedad cardíaca, embarazo o prohibición médica de hacer deporte, consulta antes con un médico. Para de inmediato si sientes mareo o dolor."
+      },
       "cap": "Como máximo (s)",
       "blocks": "Bloques",
       "roundsPerBlock": "Rondas por bloque",
