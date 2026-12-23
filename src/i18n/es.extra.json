@@ -3238,7 +3238,7 @@
       "title": "Carga",
       "compare": "Esta semana {{week}} UA, de media {{mean}} UA en las cuatro semanas anteriores.",
       "partial": "Suma parcial: {{days}} de 7 días documentados.",
-      "unknown": "La carga de esta semana es desconocida: ningún día con sesión o descanso.",
+      "unknown": "La carga de esta semana es desconocida: ningún día está completo.",
       "noBaseline": "Esta semana {{week}} UA. Faltan datos en el diario para comparar.",
       "note": "Carga de sesión según Foster, una descripción sin corredor."
     },
@@ -7383,5 +7383,29 @@
   },
   "competition": {
     "houseRule": "Regla de KYDON, sin revisión científica: Las fechas de test 12, 6 y 2 semanas antes de la competición son una propuesta."
+  },
+  "loadState": {
+    "zeroLabel": "Sin carga",
+    "zeroHint": "La sesión tuvo lugar y no tuvo carga (0 AU). No es lo mismo que «esfuerzo no registrado».",
+    "zero": "Carga cero indicada",
+    "unrated_one": "{{count}} sesión sin esfuerzo registrado no está incluida.",
+    "unrated_other": "{{count}} sesiones sin esfuerzo registrado no están incluidas.",
+    "planUnknown": "Carga: desconocida; tu objetivo es {{target}} AU."
+  },
+  "restBulk": {
+    "title": "Confirmar varios días de descanso",
+    "intro": "Elige un periodo y marca cada día en que no entrenaste. No hay nada preseleccionado.",
+    "from": "Desde",
+    "to": "Hasta",
+    "list": "Días del periodo",
+    "invalid": "El inicio debe ser anterior al final, y ambos anteriores a hoy.",
+    "tooLong": "Como máximo {{max}} días a la vez.",
+    "trained": "Entrenamiento o actividad: no se puede elegir",
+    "already": "Ya anotado como descanso",
+    "confirm_one": "Confirmar {{count}} día como descanso",
+    "confirm_other": "Confirmar {{count}} días como descanso",
+    "done_one": "{{count}} día de descanso anotado.",
+    "done_other": "{{count}} días de descanso anotados.",
+    "undo": "Deshacer"
   }
 }

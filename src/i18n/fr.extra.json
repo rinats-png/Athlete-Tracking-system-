@@ -3238,7 +3238,7 @@
       "title": "Charge",
       "compare": "Cette semaine {{week}} UA, en moyenne {{mean}} UA sur les quatre semaines précédentes.",
       "partial": "Somme partielle : {{days}} jours documentés sur 7.",
-      "unknown": "La charge de cette semaine est inconnue : aucun jour avec séance ou repos.",
+      "unknown": "La charge de cette semaine est inconnue : aucun jour complètement renseigné.",
       "noBaseline": "Cette semaine {{week}} UA. Des données manquent dans le journal pour une comparaison.",
       "note": "Charge de séance selon Foster, une description sans corridor."
     },
@@ -7383,5 +7383,29 @@
   },
   "competition": {
     "houseRule": "Règle KYDON, non vérifiée scientifiquement : Les dates de test 12, 6 et 2 semaines avant la compétition sont une proposition."
+  },
+  "loadState": {
+    "zeroLabel": "Sans charge",
+    "zeroHint": "La séance a eu lieu et n’a représenté aucune charge (0 UA). Ce n’est pas la même chose que « effort non saisi ».",
+    "zero": "Charge nulle indiquée",
+    "unrated_one": "{{count}} séance sans effort saisi n’est pas comptée.",
+    "unrated_other": "{{count}} séances sans effort saisi ne sont pas comptées.",
+    "planUnknown": "Charge : inconnue, ton objectif est de {{target}} UA."
+  },
+  "restBulk": {
+    "title": "Confirmer plusieurs jours de repos",
+    "intro": "Choisis une période et coche chaque jour sans entraînement. Rien n’est présélectionné.",
+    "from": "Du",
+    "to": "Au",
+    "list": "Jours de la période",
+    "invalid": "Le début doit précéder la fin, les deux avant aujourd’hui.",
+    "tooLong": "Au maximum {{max}} jours à la fois.",
+    "trained": "Entraînement ou activité – non sélectionnable",
+    "already": "Déjà noté comme repos",
+    "confirm_one": "Confirmer {{count}} jour comme repos",
+    "confirm_other": "Confirmer {{count}} jours comme repos",
+    "done_one": "{{count}} jour de repos noté.",
+    "done_other": "{{count}} jours de repos notés.",
+    "undo": "Annuler"
   }
 }

@@ -30,7 +30,7 @@ export const FELDER: Record<string, { geht?: string; nah?: string; bleibt?: stri
   'results[].reference': { geht: 'ruleId referenceVersion' },
   'observations[]': { geht: 'id key observedAt value device note createdAt' },
   'diary[]': { geht: 'id day weightKg steps adherence note restDay createdAt updatedAt', nah: 'sleepHours sleepQuality energy stress soreness' },
-  'diary[].sessions[]': { geht: 'id kind durationMin rpe rpeNotRecorded note carbsG fluidMl massBeforeKg massAfterKg rounds reps distanceM', nah: 'giScore energyFeel' },
+  'diary[].sessions[]': { geht: 'id kind durationMin rpe rpeNotRecorded loadZero note carbsG fluidMl massBeforeKg massAfterKg rounds reps distanceM', nah: 'giScore energyFeel' },
   'activities[]': { bleibt: 'id source startedAt day hour sport name distanceM movingS elapsedS avgHr maxHr elevM gear calories cadence' },
   'workouts[]': { geht: 'id day title durationMin rpe diarySessionId note origin createdAt updatedAt' },
   'workouts[].exercises[]': { geht: 'id exerciseKey customName' },

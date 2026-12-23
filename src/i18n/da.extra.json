@@ -3238,7 +3238,7 @@
       "title": "Belastning",
       "compare": "Denne uge {{week}} AU, i gennemsnit {{mean}} AU de fire uger før.",
       "partial": "Delsum: {{days}} af 7 dage dokumenteret.",
-      "unknown": "Ugens belastning er ukendt: ingen dag med pas eller hviledag.",
+      "unknown": "Ugens belastning er ukendt: ingen fuldt dokumenteret dag.",
       "noBaseline": "Denne uge {{week}} AU. Der mangler oplysninger i dagbogen til en sammenligning.",
       "note": "Sessionsbelastning efter Foster, en beskrivelse uden korridor."
     },
@@ -7383,5 +7383,29 @@
   },
   "competition": {
     "houseRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Testdatoerne 12, 6 og 2 uger før konkurrencen er et forslag."
+  },
+  "loadState": {
+    "zeroLabel": "Uden belastning",
+    "zeroHint": "Passet fandt sted og havde ingen belastning (0 AU). Ikke det samme som «anstrengelse ikke registreret».",
+    "zero": "Belastning nul angivet",
+    "unrated_one": "{{count}} pas uden registreret anstrengelse er ikke regnet med.",
+    "unrated_other": "{{count}} pas uden registreret anstrengelse er ikke regnet med.",
+    "planUnknown": "Belastning: ukendt, dit mål er {{target}} AU."
+  },
+  "restBulk": {
+    "title": "Bekræft flere hviledage",
+    "intro": "Vælg en periode, og sæt kryds ved hver dag, hvor du ikke trænede. Intet er valgt på forhånd.",
+    "from": "Fra",
+    "to": "Til",
+    "list": "Dage i perioden",
+    "invalid": "Starten skal ligge før slutningen, begge før i dag.",
+    "tooLong": "Højst {{max}} dage ad gangen.",
+    "trained": "Træning eller aktivitet – kan ikke vælges",
+    "already": "Allerede indført som hviledag",
+    "confirm_one": "Bekræft {{count}} dag som hviledag",
+    "confirm_other": "Bekræft {{count}} dage som hviledage",
+    "done_one": "{{count}} hviledag indført.",
+    "done_other": "{{count}} hviledage indført.",
+    "undo": "Fortryd"
   }
 }

@@ -70,9 +70,9 @@ const rueckblick = (diary: StoredDiaryEntry[]) =>
   weekReview({ diary, results: [], reminders: { enabled: false } as never }, new Date(`${HEUTE}T12:00:00`)).load
 
 test('Wochenrückblick: vergleicht nur mit vier ganz bekannten Vorwochen', () => {
-  expect(rueckblick(tagebuch())).toEqual({ week: 1500, previousWeeklyMean: 1500 })
+  expect(rueckblick(tagebuch())).toEqual({ week: 1500, unrated: 0, previousWeeklyMean: 1500 })
   // Sieben Trainingstage der Vorwochen fehlen: nie «1500 gegen 975».
-  expect(rueckblick(tagebuch([7, 8, 9, 14, 15, 16, 21]))).toEqual({ week: 1500, previousWeeklyMean: null })
+  expect(rueckblick(tagebuch([7, 8, 9, 14, 15, 16, 21]))).toEqual({ week: 1500, unrated: 0, previousWeeklyMean: null })
   // Auch eine Lücke in der laufenden Woche macht den Vergleich schief.
   expect(rueckblick(tagebuch([2])).previousWeeklyMean).toBeNull()
 })

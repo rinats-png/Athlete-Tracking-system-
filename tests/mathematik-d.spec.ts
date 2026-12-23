@@ -688,7 +688,11 @@ test('D-21 Wochenziel: vier Fenster, Abweichung, Tage bis', () => {
     withTz(tz, () => {
       for (const today of ['2026-03-29', '2026-03-30', '2026-10-25', '2026-11-02', '2026-01-01']) {
         const asOf = new Date(`${today}T12:00:00`)
-        const diary = Array.from({ length: 40 }, (_, i) => entry(add(today, -i), { sessions: Array.from({ length: int(r, 0, 2) }, () => sess(int(r, 10, 100), int(r, 1, 10))) }))
+        const diary = Array.from({ length: 40 }, (_, i) => {
+          const sessions = Array.from({ length: int(r, 0, 2) }, () => sess(int(r, 10, 100), int(r, 1, 10)))
+          // Ein Tag ohne Einheit ist nur als bestätigter Ruhetag belegt; die Differenz braucht sieben belegte Tage.
+          return entry(add(today, -i), { sessions, ...(sessions.length === 0 ? { restDay: true } : {}) })
+        })
         const rows = weeksAgainstTarget(diary, { sessions: 4, loadAU: 2000 }, asOf)
         expect(rows).toHaveLength(4)
         rows.forEach((w, k) => {

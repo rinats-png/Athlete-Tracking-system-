@@ -94,7 +94,7 @@ test.describe('Wochenrückblick: Fachlogik', () => {
   const reminders = { remindersEnabled: true, reminderIntervalDays: {} } as never
   test('ohne Tagebuch: keine Basis für den Vergleich, nichts erfunden', () => {
     const r = weekReview({ diary: [], results: [], reminders }, asOf)
-    expect(r.load).toEqual({ week: 0, previousWeeklyMean: null })
+    expect(r.load).toEqual({ week: null, unrated: 0, previousWeeklyMean: null })
     expect(r.checkinDays).toBe(0)
     expect(r.win).toBeNull()
     expect(r.from).toBe('2026-10-01')

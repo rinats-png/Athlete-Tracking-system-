@@ -65,7 +65,7 @@ export function describeRecord(area: RestoreArea, entry: Entry, t: TFunction, lo
       return { title: date(e.measuredOn), lines }
     case 'diary':
       for (const key of ['weightKg', 'sleepHours', 'sleepQuality', 'energy', 'stress', 'soreness', 'steps', 'adherence']) put(key, e[key], t(`diary.fields.${key}`))
-      for (const s of list(e.sessions)) put(`s:${String(s.id)}`, join(t(`diary.sessions.kinds.${String(s.kind)}`, { defaultValue: '' }), `${String(s.durationMin)} min`, s.rpe != null && `RPE ${String(s.rpe)}`, shownNote(String(s.note ?? ''))), t('record.field.session'))
+      for (const s of list(e.sessions)) put(`s:${String(s.id)}`, join(t(`diary.sessions.kinds.${String(s.kind)}`, { defaultValue: '' }), `${String(s.durationMin)} min`, s.rpe != null && `RPE ${String(s.rpe)}`, s.loadZero === true && t('loadState.zero'), shownNote(String(s.note ?? ''))), t('record.field.session'))
       put('restDay', e.restDay === true ? t('diary.restDay.yes') : null, t('diary.restDay.label'))
       put('note', e.note)
       return { title: date(e.day), lines }

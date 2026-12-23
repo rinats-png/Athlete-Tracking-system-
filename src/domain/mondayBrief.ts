@@ -42,17 +42,20 @@ export function mondayBrief(input: BriefInput, asOf: Date = new Date()): MondayB
 
   // Belegte Tage werden nur genannt, wenn die Woche nicht vollständig ist.
   const partial: Record<string, number> = review.loadDays < 7 ? { days: review.loadDays } : {}
+  if (review.load.unrated > 0) partial.unrated = review.load.unrated
+  // -1: unbekannt (wie bei einem nicht gesetzten Ziel).
+  const week = review.load.week == null ? -1 : Math.round(review.load.week)
   facts.push(
     review.load.previousWeeklyMean != null
-      ? fact('load', { week: Math.round(review.load.week), mean: review.load.previousWeeklyMean, ...partial })
-      : fact('loadNoBaseline', { week: Math.round(review.load.week), ...partial }),
+      ? fact('load', { week, mean: review.load.previousWeeklyMean, ...partial })
+      : fact('loadNoBaseline', { week, ...partial }),
   )
   facts.push(fact('checkins', { days: review.checkinDays }))
 
   const target = athlete.profile.weeklyTarget
   if (hasTarget(target)) {
     const w = weeksAgainstTarget(athlete.diary, target, asOf, 1)[0]
-    facts.push(fact('plan', { sessions: w.sessions, sessionsTarget: target.sessions ?? -1, load: w.loadAU, loadTarget: target.loadAU ?? -1 }))
+    facts.push(fact('plan', { sessions: w.sessions, sessionsTarget: target.sessions ?? -1, load: w.loadAU ?? -1, loadTarget: target.loadAU ?? -1 }))
   }
   const comp = athlete.profile.competition
   if (comp && daysTo(comp.on, asOf) >= 0) facts.push(fact('countdown', { days: daysTo(comp.on, asOf), name: comp.name }))

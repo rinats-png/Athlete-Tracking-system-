@@ -15,8 +15,6 @@ Befund zu alten Einträgen: Ein Tagebucheintrag ohne Einheit zählte bisher als 
 
 | Was | Wartet auf |
 |---|---|
-| Alte Ruhetage nachtragen geht Tag für Tag. Soll es eine Sammelbestätigung geben («diese Tage waren ohne Training»)? | Betreiber |
-| «Einheit mit Last null» lässt sich nicht erfassen: Dauer ab 1 Minute, RPE 1–10 oder nicht erfasst. Ist ein solcher Zustand gewollt? | Betreiber |
 | Verbundene Trainer (geteilte Check-ins) sehen nur Energie, Muskelkater, Stress, keinen Ruhetag. Dafür bräuchte es Servermigration und neuen Freigabetext | Betreiber |
 | Schema 54 (Rolle «Beides») beim Zusammenführen: Stufe 53→54 davorsetzen und die Ruhetag-Stufe auf 54→55 ändern, sonst läuft nur eine von beiden | Koordination |
 | **Vor Auslieferung klären**, ausgelieferte Fassung (`fcb5f5c8`, Schema 42), an ihrem eigenen Bau gegen den nachgestellten Server nachgemessen (`tests/ruhetag-altfassung.spec.ts`): Holen allein ändert am Server nichts. Trägt sie nach dem Neuladen am selben Tag etwas ein, fehlt `restDay` in der hochgeschriebenen Zeile; ein Gerät, das den Ruhetag kennt, schreibt ihn beim nächsten Abgleich zurück (`tests/ruhetag-abgleich.spec.ts`), verloren ist er nur, wenn keines mehr abgleicht. Reine Ruhetage entfernt sie nur lokal (beim Leeren des Tages, laut Code auch beim Speichern einer Einheit), ohne Löschmarke am Server. Aus dem Code: einen neueren Bestand auf demselben Gerät (Zurückrollen) liest sie nicht und sperrt das Schreiben nicht; die erste Eingabe ersetzt ihn. Damit ist die frühere Angabe «löscht am Server» nicht bestätigt | Betreiber, Entscheidung Nr. 3 |
@@ -26,11 +24,10 @@ Befund zu alten Einträgen: Ein Tagebucheintrag ohne Einheit zählte bisher als 
 
 Nach der Gegenprüfung offen, kann warten:
 
-1. `/belastung`: Einheiten ohne RPE stehen als «0 AU» mit «Datenmenge: hoch» (`sumWindow` in `src/domain/load.ts`; bestand schon vorher).
-2. `brief.load.unknown` sagt «kein Tag mit Einheit oder Ruhetag», auch wenn Einheiten ohne RPE da sind; besser «kein vollständig belegter Tag».
-3. Tagebuch über Mitternacht: Der gewählte Tag bleibt der alte, der zweite Tipp schreibt sichtbar auf «Gestern».
-4. Energie-Tipp in der Übersichtskarte wird direkt nach Mitternacht ohne Hinweis verworfen.
-5. Französisch: «UA» und «AU» gemischt.
+1. Energie-Tipp in der Übersichtskarte wird direkt nach Mitternacht ohne Hinweis verworfen.
+2. Französisch: «UA» und «AU» gemischt.
+
+Nr. 30 (23.12., 13:00) auf diesem Zweig: «Belastung null» als eigene Angabe an der Einheit (`loadZero`, Schema bleibt 55), Sammelbestätigung vergangener Ruhetage im Tagebuch, Summen ohne RPE als unbekannt. Trainerfreigabe nur als Entwurf (`docs/entwurf-ruhetag-trainerfreigabe.md`), wartet auf den Betreiber. Ältere Fassungen kennen `loadZero` nicht und lesen «unbekannt»; schreiben sie den Tag zurück, geht die Angabe verloren.
 
 ## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
 

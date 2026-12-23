@@ -236,6 +236,8 @@ test.describe('Belastung', () => {
     for (let run = 0; run < 40; run++) {
       const diary: Any[] = []
       const truth = new Map<string, number>()
+      // Vollständig belegt: keine Einheit ohne RPE. Nur diese Tage zählen als Datenmenge.
+      const full = new Set<string>()
       for (let back = 0; back < 100; back++) {
         if (r() < 0.3) continue
         const day = add(TODAY, -back)
@@ -249,6 +251,7 @@ test.describe('Belastung', () => {
           ss.push(session(dur, rpe))
         }
         truth.set(day, load)
+        if (ss.every((x) => x.rpe != null)) full.add(day)
         diary.push(entry(day, ss, ss.length === 0 ? { restDay: true } : {}))
       }
       const s = loadSummary(diary, TODAY)
@@ -259,10 +262,13 @@ test.describe('Belastung', () => {
       ] as const) {
         const keys = [...Array(days).keys()].map((i) => add(TODAY, -i)).filter((d) => truth.has(d))
         const expected = sum(keys.map((d) => truth.get(d)!))
-        expect(metric.sampleSize).toBe(keys.length)
-        if (keys.length >= min) near(metric.value, expected, 0, `load${days}`)
-        else expect(metric.value).toBeNull()
-        near(metric.confidence, Math.round(Math.min(1, keys.length / Math.ceil(days * 0.8)) * (keys.length / days) * 1000) / 1000, 0.0011, 'confidence')
+        const known = keys.filter((d) => full.has(d)).length
+        expect(metric.sampleSize).toBe(known)
+        // Zu wenig belegte Tage, oder nur Einheiten ohne RPE neben Nullen: weder Wert noch Vertrauenswert.
+        if (known >= min && (expected > 0 || known === keys.length)) {
+          near(metric.value, expected, 0, `load${days}`)
+          near(metric.confidence, Math.round(Math.min(1, known / Math.ceil(days * 0.8)) * (known / days) * 1000) / 1000, 0.0011, 'confidence')
+        } else expect([metric.value, metric.confidence]).toEqual([null, null])
       }
       near(loadSum(diary, TODAY, 7), sum([...Array(7).keys()].map((i) => truth.get(add(TODAY, -i)) ?? 0)))
       // zwölf rollende Wochen, die letzte endet heute
@@ -284,7 +290,7 @@ test.describe('Belastung', () => {
     expect(empty.strain.value).toBeNull()
     expect(loadSum([], TODAY, 7)).toBe(0)
     const one = loadSummary([entry(TODAY, [session(60, 7)])], TODAY)
-    expect(one.weeks[11]).toEqual({ end: TODAY, load: 420, daysWithEntry: 1 })
+    expect(one.weeks[11]).toEqual({ end: TODAY, load: 420, daysWithEntry: 1, known: 1, unrated: 0 })
     expect(one.load7.value).toBeNull()
     expect(loadSum([entry(TODAY, [session(60, 7), session(30, null)])], TODAY, 7)).toBe(420)
   })

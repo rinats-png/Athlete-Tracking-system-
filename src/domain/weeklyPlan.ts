@@ -1,4 +1,4 @@
-import { dayLoad, localDay } from '@/domain/diary'
+import { localDay, windowLoad } from '@/domain/diary'
 import type { StoredDiaryEntry } from '@/lib/store/localStore'
 
 /**
@@ -20,7 +20,8 @@ export interface WeekVsTarget {
   from: string
   to: string
   sessions: number
-  loadAU: number
+  /** Null: in diesem Fenster ist keine Last belegt. */
+  loadAU: number | null
   /** Ziel minus Ist ist bewusst nicht gerechnet; die Differenz ist Ist minus Ziel. */
   sessionsDelta: number | null
   loadDelta: number | null
@@ -40,14 +41,16 @@ export function weeksAgainstTarget(diary: StoredDiaryEntry[], target: WeeklyTarg
     const from = shift(to, -6)
     const entries = diary.filter((e) => e.day >= from && e.day <= to)
     const sessions = entries.reduce((n, e) => n + e.sessions.length, 0)
-    const loadAU = Math.round(entries.reduce((n, e) => n + dayLoad(e), 0))
+    const sum = windowLoad(diary, to, 7)
+    const loadAU = sum.load == null ? null : Math.round(sum.load)
     out.push({
       from,
       to,
       sessions,
       loadAU,
       sessionsDelta: target.sessions != null ? sessions - target.sessions : null,
-      loadDelta: target.loadAU != null ? loadAU - target.loadAU : null,
+      // Eine Teilwoche wird nicht gegen das Ziel verrechnet: fehlende Tage wären sonst 0.
+      loadDelta: target.loadAU != null && loadAU != null && sum.known === 7 ? loadAU - target.loadAU : null,
     })
   }
   return out

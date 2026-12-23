@@ -59,16 +59,17 @@ export function WeeklyReportScreen() {
         return t('brief.finding.none')
       case 'load':
       case 'loadNoBaseline': {
-        if (Number(p.days) === 0 && Number(p.week) === 0) return t('brief.load.unknown')
+        const unrated = p.unrated != null ? ` ${t('loadState.unrated', { count: Number(p.unrated) })}` : ''
+        if (Number(p.week) < 0) return t('brief.load.unknown') + unrated
         const text = f.key === 'load' ? t('brief.load.compare', { week: num(p.week, 0), mean: num(p.mean, 0) }) : t('brief.load.noBaseline', { week: num(p.week, 0) })
-        return p.days != null ? `${text} ${t('brief.load.partial', { days: Number(p.days) })}` : text
+        return (p.days != null ? `${text} ${t('brief.load.partial', { days: Number(p.days) })}` : text) + unrated
       }
       case 'checkins':
         return t('brief.checkins', { count: Number(p.days) })
       case 'plan': {
         const parts: string[] = []
         if (Number(p.sessionsTarget) >= 0) parts.push(t('brief.plan.sessions', { actual: Number(p.sessions), target: Number(p.sessionsTarget) }))
-        if (Number(p.loadTarget) >= 0) parts.push(t('brief.plan.load', { actual: num(p.load, 0), target: num(p.loadTarget, 0) }))
+        if (Number(p.loadTarget) >= 0) parts.push(Number(p.load) < 0 ? t('loadState.planUnknown', { target: num(p.loadTarget, 0) }) : t('brief.plan.load', { actual: num(p.load, 0), target: num(p.loadTarget, 0) }))
         return parts.join(' ')
       }
       case 'countdown':

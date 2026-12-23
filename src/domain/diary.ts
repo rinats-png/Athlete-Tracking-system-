@@ -29,12 +29,13 @@ import type { StoredDiaryEntry, StoredDiarySession } from '@/lib/store/localStor
  * Anzeige nennt solche Einheiten ausdrücklich (`isRpeMissing`).
  */
 export function sessionLoad(session: Pick<StoredDiarySession, 'durationMin' | 'rpe'>): number {
+  // Ohne RPE steht hier 0: «Belastung null angegeben» (loadZero) oder nicht zählbar (isRpeMissing).
   return session.rpe == null ? 0 : session.durationMin * session.rpe
 }
 
-/** Ob die Anstrengung dieser Einheit nicht erfasst ist (dann keine Last). */
-export function isRpeMissing(session: Pick<StoredDiarySession, 'rpe'>): boolean {
-  return session.rpe == null
+/** Ob die Anstrengung dieser Einheit nicht erfasst ist (dann keine Last). «Belastung null» ist erfasst. */
+export function isRpeMissing(session: Pick<StoredDiarySession, 'rpe' | 'loadZero'>): boolean {
+  return session.rpe == null && session.loadZero !== true
 }
 
 /** Last eines Tages: Summe aller Einheiten. Ohne Einheit: 0 — das ist eine echte Null. */
@@ -131,6 +132,18 @@ export function rollingMean(
 /** Summe der Tageslasten über die letzten `days` Tage. */
 export function loadSum(entries: StoredDiaryEntry[], endDay: string, days = 7): number {
   return window(entries, endDay, days).reduce((sum, { entry }) => sum + (entry ? dayLoad(entry) : 0), 0)
+}
+
+/**
+ * Lastsumme eines Fensters mit dem, was ihr fehlt. `load` ist null, wenn nichts
+ * Bewertetes eine 0 trüge: kein belegter Tag, oder nur Einheiten ohne RPE neben
+ * Nullen. `unrated` zählt die Einheiten, die nicht in der Summe stehen.
+ */
+export function windowLoad(entries: StoredDiaryEntry[], endDay: string, days = 7, busy?: ReadonlySet<string>): { load: number | null; unrated: number; known: number } {
+  const unrated = window(entries, endDay, days).reduce((n, { entry }) => n + (entry?.sessions.filter(isRpeMissing).length ?? 0), 0)
+  const known = documentedDays(entries, endDay, days, busy)
+  const sum = loadSum(entries, endDay, days)
+  return { load: sum === 0 && (unrated > 0 || known === 0) ? null : sum, unrated, known }
 }
 
 /**

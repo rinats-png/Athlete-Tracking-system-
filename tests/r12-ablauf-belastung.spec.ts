@@ -24,10 +24,13 @@ test.describe('Tagebuch → Belastung und Tageskontext (D06, D08)', () => {
         schlaf: '7',
         einheit: i % 2 === 0 ? { art: 'Kraft', dauer: '60', rpe: 7 } : undefined,
       })
+      // Ein Tag nur mit Check-in ist nicht dokumentiert: erst der Ruhetag macht ihn zum Datenpunkt.
+      if (i % 2 === 1) await page.getByRole('button', { name: 'Ruhetag', exact: true }).click()
       await page.getByRole('button', { name: 'Nächster Tag' }).click()
     }
     // Heute: deutlich schlechter als üblich.
     await tagebuchEintrag(page, { energie: 1, schlaf: '3.5' })
+    await page.getByRole('button', { name: 'Ruhetag', exact: true }).click()
 
     await expect(page.getByText('2 von 2 Angaben ausserhalb deiner üblichen Bandbreite.')).toBeVisible()
     await expect(page.getByText('üblich 7,0 h')).toBeVisible()

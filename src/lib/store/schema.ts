@@ -600,6 +600,12 @@ const diarySessionSchema = z.object({
   rpe: z.number().int().min(1).max(10).nullable(),
   /** Kennzeichen «RPE nicht erfasst» (ab Version 48); nur zusammen mit `rpe: null`. */
   rpeNotRecorded: z.literal(true).optional(),
+  /**
+   * «Belastung null», ausdrücklich angegeben (ab Version 55, Betreiberentscheidung
+   * Nr. 30); nur mit `rpe: null`. Kein Skalenwert: die Einheit fand statt, ihre
+   * Last ist 0. Ältere Fassungen kennen das Feld nicht und lesen «unbekannt».
+   */
+  loadZero: z.literal(true).optional(),
   note: z.string().max(200).default(''),
   /**
    * Fueling während der Einheit (Schicht S4, Ausbau 26.09.2026). Alles

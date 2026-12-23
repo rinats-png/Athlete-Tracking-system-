@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { HatchPattern, useHatchId, useMeasuredWidth } from '@/components/charts/marks'
-import { dayLoad, trainingDayState, window as diaryWindow } from '@/domain/diary'
+import { knownDayLoad, trainingDayState, window as diaryWindow } from '@/domain/diary'
 import { formatNumber } from '@/lib/format'
 import type { StoredDiaryEntry } from '@/lib/store/localStore'
 import type { AppLocale } from '@/types/domain'
@@ -47,7 +47,7 @@ export function DiaryStrip({
   // Bei der Last ist nur belegt, was eine Einheit oder einen erklärten Ruhetag trägt.
   const states = metric === 'load' ? list.map(({ day }) => trainingDayState(entries, day, busy)) : null
   const values = list.map(({ entry }, i) =>
-    entry == null ? null : metric !== 'load' ? (entry[metric] ?? null) : entry.sessions.length > 0 ? dayLoad(entry) : states![i] === 'rest' ? 0 : null,
+    entry == null ? null : metric !== 'load' ? (entry[metric] ?? null) : entry.sessions.length > 0 ? knownDayLoad(entry) : states![i] === 'rest' ? 0 : null,
   )
   const present = values.filter((v): v is number => v != null)
   const max = present.length ? Math.max(...present) : 1

@@ -3238,7 +3238,7 @@
       "title": "Belastung",
       "compare": "Diese Woche {{week}} AU, im Mittel der vier Wochen davor {{mean}} AU.",
       "partial": "Teilsumme: {{days}} von 7 Tagen belegt.",
-      "unknown": "Die Last dieser Woche ist unbekannt: kein Tag mit Einheit oder Ruhetag.",
+      "unknown": "Die Last dieser Woche ist unbekannt: kein vollständig belegter Tag.",
       "noBaseline": "Diese Woche {{week}} AU. Für einen Vergleich fehlen Angaben im Tagebuch.",
       "note": "Sitzungslast nach Foster, eine Beschreibung ohne Korridor."
     },
@@ -7383,5 +7383,29 @@
   },
   "competition": {
     "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die Testtermine 12, 6 und 2 Wochen vor dem Wettkampf sind ein Vorschlag."
+  },
+  "loadState": {
+    "zeroLabel": "Ohne Belastung",
+    "zeroHint": "Die Einheit fand statt und hatte keine Belastung (0 AU). Nicht dasselbe wie «Anstrengung nicht erfasst».",
+    "zero": "Belastung null angegeben",
+    "unrated_one": "{{count}} Einheit ohne erfasste Anstrengung ist nicht eingerechnet.",
+    "unrated_other": "{{count}} Einheiten ohne erfasste Anstrengung sind nicht eingerechnet.",
+    "planUnknown": "Last: unbekannt, dein Ziel sind {{target}} AU."
+  },
+  "restBulk": {
+    "title": "Mehrere Ruhetage bestätigen",
+    "intro": "Wähle einen Zeitraum und kreuze jeden Tag an, an dem du nicht trainiert hast. Nichts ist vorausgewählt.",
+    "from": "Von",
+    "to": "Bis",
+    "list": "Tage im Zeitraum",
+    "invalid": "Der Beginn muss vor dem Ende liegen, beides vor heute.",
+    "tooLong": "Höchstens {{max}} Tage auf einmal.",
+    "trained": "Training oder Aktivität – nicht wählbar",
+    "already": "Schon als Ruhetag eingetragen",
+    "confirm_one": "{{count}} Tag als Ruhetag bestätigen",
+    "confirm_other": "{{count}} Tage als Ruhetag bestätigen",
+    "done_one": "{{count}} Ruhetag eingetragen.",
+    "done_other": "{{count}} Ruhetage eingetragen.",
+    "undo": "Rückgängig"
   }
 }

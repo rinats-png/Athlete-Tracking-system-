@@ -3238,7 +3238,7 @@
       "title": "Belasting",
       "compare": "Deze week {{week}} AU, gemiddeld {{mean}} AU in de vier weken ervoor.",
       "partial": "Deelsom: {{days}} van 7 dagen vastgelegd.",
-      "unknown": "De belasting van deze week is onbekend: geen dag met sessie of rustdag.",
+      "unknown": "De belasting van deze week is onbekend: geen volledig vastgelegde dag.",
       "noBaseline": "Deze week {{week}} AU. Voor een vergelijking ontbreken gegevens in het dagboek.",
       "note": "Sessiebelasting volgens Foster, een beschrijving zonder corridor."
     },
@@ -7383,5 +7383,29 @@
   },
   "competition": {
     "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: De testmomenten 12, 6 en 2 weken voor de wedstrijd zijn een voorstel."
+  },
+  "loadState": {
+    "zeroLabel": "Zonder belasting",
+    "zeroHint": "De training vond plaats en had geen belasting (0 AU). Niet hetzelfde als «inspanning niet vastgelegd».",
+    "zero": "Belasting nul opgegeven",
+    "unrated_one": "{{count}} training zonder vastgelegde inspanning is niet meegerekend.",
+    "unrated_other": "{{count}} trainingen zonder vastgelegde inspanning zijn niet meegerekend.",
+    "planUnknown": "Belasting: onbekend, je doel is {{target}} AU."
+  },
+  "restBulk": {
+    "title": "Meerdere rustdagen bevestigen",
+    "intro": "Kies een periode en vink elke dag aan waarop je niet trainde. Niets is vooraf gekozen.",
+    "from": "Van",
+    "to": "Tot en met",
+    "list": "Dagen in de periode",
+    "invalid": "Het begin moet vóór het einde liggen, beide vóór vandaag.",
+    "tooLong": "Hoogstens {{max}} dagen tegelijk.",
+    "trained": "Training of activiteit – niet te kiezen",
+    "already": "Al als rustdag genoteerd",
+    "confirm_one": "{{count}} dag als rustdag bevestigen",
+    "confirm_other": "{{count}} dagen als rustdag bevestigen",
+    "done_one": "{{count}} rustdag genoteerd.",
+    "done_other": "{{count}} rustdagen genoteerd.",
+    "undo": "Ongedaan maken"
   }
 }
