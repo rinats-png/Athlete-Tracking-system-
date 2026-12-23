@@ -82,7 +82,7 @@ export function RemindersScreen() {
         )}
       </Panel>
 
-      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+      <div className="grid gap-4 lg:grid-cols-2 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
         <Panel>
           <PanelHeader title={settings.remindersEnabled ? t('reminders.enabled') : t('reminders.disabled')} />
           <div className="px-4 py-3">
@@ -131,7 +131,7 @@ export function RemindersScreen() {
               <Button
                 variant="outline"
                 size="sm"
-                className="mt-2"
+                className="mt-2 h-auto min-h-11 min-w-0 hyphens-auto py-2 [overflow-wrap:anywhere]"
                 onClick={() => void requestNotifyPermission().then(setPermission)}
               >
                 <Bell size={14} aria-hidden />

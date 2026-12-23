@@ -63,7 +63,8 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(option.value)}
             className={cn(
               // Aktives Segment in beiden Modi hell mit dunkler Schrift (Vorlage).
-              'min-h-11 min-w-fit flex-1 basis-0 rounded-pill px-3.5 text-[14px] font-medium whitespace-nowrap transition-[background-color,color,box-shadow]',
+              // Mindestens 44 px breit: der leere Streifen hält auch «1M» bei px-2 offen. Ein Wort, das allein nicht in die Bahn passt, bricht an der Wortgrenze um.
+              "min-h-11 min-w-fit flex-1 basis-0 rounded-pill px-3.5 text-[14px] font-medium transition-[background-color,color,box-shadow] after:block after:h-0 after:w-7 after:content-['']",
               selected
                 ? 'bg-[var(--segment-on)] text-[var(--segment-on-ink)] font-semibold shadow-[0_2px_8px_rgb(0_0_0/0.10)]'
                 : 'text-ink-secondary hover:text-ink',

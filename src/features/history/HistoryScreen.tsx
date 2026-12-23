@@ -87,7 +87,7 @@ export function HistoryScreen() {
 
       <PersonalBests results={data.results} locale={locale} />
 
-      <div className="grid gap-4 lg:grid-cols-5">
+      <div className="grid gap-4 lg:grid-cols-5 [&>*]:min-w-0">
         {activeTest && points.length >= 2 && (
           <Panel className="lg:col-span-5">
             <PanelHeader
