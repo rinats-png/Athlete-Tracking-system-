@@ -17,9 +17,9 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:56Z",
  "seit": "2026-12-23T16:56Z",
- "aktiv": "2026-12-23T17:23Z",
- "verdichtungen": 36,
- "ergebnis": "b-neuerer-bestand dc922410 fertig; gegen aktuellen Stand noch nicht gebaut",
+ "aktiv": "2026-12-23T17:37Z",
+ "verdichtungen": 6,
+ "ergebnis": "Nachbesserung: b-rueckfall 770a6d40 und b-ent1 05f3b6ac (auf b-nachladen-klein): Neu laden holt wartende Fassung, langsame Zweitschrift; Zwei-Reiter-Verlust als roter Fall für P0-C",
  "gleich": 0,
- "commit": "dc922410"
+ "commit": "05f3b6ac"
 }
