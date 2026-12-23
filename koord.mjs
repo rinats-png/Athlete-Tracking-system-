@@ -72,7 +72,9 @@ function verbrauch() {
 function baum() {
   const dir = mkdtempSync(join(tmpdir(), 'baum-')), env = { ...process.env, GIT_INDEX_FILE: join(dir, 'i') }, cwd = git(['rev-parse', '--show-toplevel'])
   try {
-    git(['read-tree', 'HEAD'], { env, cwd }); git(['add', '-A', '--', '.', ':!docs', ':!*.md', ':!dist*'], { env, cwd })
+    git(['read-tree', 'HEAD'], { env, cwd }); git(['add', '-u'], { env, cwd })
+    const neu = git(['ls-files', '-o', '--exclude-standard', '--', 'src', 'tests', 'scripts', 'supabase', 'public'], { env, cwd })
+    if (neu) git(['add', '--', ...neu.split('\n')], { env, cwd })
     const l = git(['ls-files', '-s'], { env, cwd }).split('\n').filter((z) => !/\t(docs\/|dist|.*\.md$)/.test(z)).join('\n')
     return createHash('sha256').update(l).digest('hex').slice(0, 16)
   } finally { rmSync(dir, { recursive: true, force: true }) }
