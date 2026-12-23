@@ -84,5 +84,5 @@ Den **Prüfer** erfasst die App bei keinem dieser Tests. Entscheid 24 verlangt a
 
 - Je Test zwei bis fünf gezielte Suchen, keine systematische Übersicht. Zusatzdateien der Arbeiten wurden nicht gelesen.
 - **Entschieden (Koordination, 23.12.):** «Geschulte Prüfer» genügt nicht als «derselbe Prüfer». Die Griffkraft im Australian Football ist damit nicht übernehmbar.
-- **Entschieden (Koordination, 23.12.):** Kein neues Feld für den Prüfer, solange der Abgleich beider Lesungen offen ist. Danach wieder aufnehmen.
-- Nicht mit der ersten Lesung verglichen; das macht die Koordination.
+- **Entschieden (Koordination, 23.12.):** Kein neues Feld für den Prüfer, solange der Abgleich beider Lesungen offen war. Die Koordination hat das Feld für danach vorgemerkt.
+- Abgleich: Nach Angabe der Koordination (23.12.) stimmt diese zweite Lesung mit der ersten überein.

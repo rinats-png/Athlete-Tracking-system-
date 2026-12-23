@@ -52,18 +52,21 @@ Gezählt wurde, in wie vielen Sportprofilen ein Test vorkommt. Nutzungszahlen gi
 |---|---|---|---|
 | – | `plank_hold` | 25 | schon bearbeitet, wartet auf die Ablaufentscheidung |
 | 1 | `run_1_5_mile` | 19 | untersucht |
-| 2 | `shuttle_5_10_5` | 18 | untersucht |
-| 3 | `sprint_30m` | 15 | untersucht |
-| 4 | `run_5k` | 12 | untersucht |
-| 5 | `threshold_run_30min` | 12 | untersucht |
+| – | `shuttle_5_10_5` | 18 | liegt bei einer anderen Sitzung, siehe Hinweis unter Teil B |
+| 2 | `sprint_30m` | 15 | untersucht |
+| 3 | `run_5k` | 12 | untersucht |
+| 4 | `threshold_run_30min` | 12 | untersucht |
 | – | `fatigue_circuit_4x30s` | 12 | Fremdvergleich unzulässig, da frei zusammengestellt |
-| 6 | `sprint_10m` | 10 | untersucht |
+| 5 | `sprint_10m` | 10 | untersucht |
 | – | `farmers_carry` | 10 | schon bearbeitet, Nein |
-| 7 | `cooper_12min` | 9 | untersucht |
-| 8 | `swim_400m` | 9 | untersucht |
-| 9 | `ftp_20min` | 9 | untersucht |
+| 6 | `cooper_12min` | 9 | untersucht |
+| 7 | `swim_400m` | 9 | untersucht |
+| 8 | `ftp_20min` | 9 | untersucht |
 | – | `combat_rounds` | 9 | Fremdvergleich unzulässig |
-| 10 | `run_10k` | 8 | untersucht |
+| 9 | `run_10k` | 8 | untersucht |
+| 10 | `ramp_test_bike` | 6 | untersucht |
+
+Mit 6 Profilen liegen fünf Tests gleichauf: `ramp_test_bike`, `swim_css_test`, `sled_drag`, `punch_test_60s`, `assault_bike_10min_cal`. Genommen wurde der Rampentest, weil dafür am ehesten freie Arbeiten zu erwarten waren.
 
 ## Teil B: Quellen für die zehn Tests
 
@@ -72,11 +75,11 @@ Gezählt wurde, in wie vielen Sportprofilen ein Test vorkommt. Nutzungszahlen gi
 | `run_1_5_mile` | **Ja, mit Auflagen** | Singapur, 212 631 Wehrpflichtige |
 | `cooper_12min` | **Ja, mit Auflagen** | Finnland, 10 808 Wehrpflichtige |
 | `sprint_30m`, `sprint_10m` | Nein | nur Arbeiten mit abweichendem Start, zu breiter Altersspanne oder Druckfehlern |
-| `shuttle_5_10_5` | Nein | nur abweichender Ablauf oder kleine Gruppen |
 | `run_5k`, `run_10k` | Nein | nur Rennergebnisse und kleine Studien |
 | `threshold_run_30min` | Nein | kein Treffer mit gleichem Ablauf |
 | `swim_400m` | Nein | nur kleine Kindergruppen |
 | `ftp_20min` | Nein | nur kleine Gruppen oder geschätzte Werte |
+| `ramp_test_bike` | Nein | Stufenhöhe in jeder Quelle anders, in der App nicht festgelegt |
 
 ### 1,5 Meilen: Ja, mit Auflagen
 
@@ -141,7 +144,9 @@ Die App verlangt Start 0,5 m hinter der ersten Lichtschranke, drei Versuche, bes
 
 **Beifang für `sprint_20m`, nicht vertieft:** Schulkinder in Chile, [10.1016/j.jped.2026.101596](https://doi.org/10.1016/j.jped.2026.101596), CC BY 4.0, 1573 Kinder von 6 bis 17 Jahren, Handstoppuhr, zwei Versuche, **modellierte** Perzentile. Jugendbasketball in Portugal, [10.3389/fspor.2021.629453](https://doi.org/10.3389/fspor.2021.629453), CC BY 4.0, Lichtschranke, P10 bis P90 nach Alter. Beide weichen mit zwei Versuchen vom Ablauf der App ab.
 
-### Pendelsprint 5-10-5: Nein
+### Hinweis: Pendelsprint 5-10-5
+
+Zählt nicht zu den zehn, liegt bei einer anderen Sitzung. Er war schon durchsucht, als das bekannt wurde. Gefunden wurde nichts Passendes:
 
 - [10.3390/children11040396](https://doi.org/10.3390/children11040396), CC BY 4.0: 304 Schulkinder von 13 bis 14 Jahren. Nach der Beschreibung starten sie am äusseren Kegel, nicht in der Mitte.
 - [10.3390/jfmk10010008](https://doi.org/10.3390/jfmk10010008), CC BY 4.0: American Football in Italien, je Position 9 bis 14 Personen.
@@ -174,6 +179,14 @@ Zwei Suchen, 29 und 7 Treffer. Keiner beschreibt einen maximalen 30-Minuten-Lauf
 - Radnachwuchs [10.3390/biology10111196](https://doi.org/10.3390/biology10111196), CC BY 4.0: 61 Personen, FTP nur aus dem Stufentest **geschätzt**, nicht gefahren.
 - [10.3390/sports7100217](https://doi.org/10.3390/sports7100217) und [10.3390/jfmk6040088](https://doi.org/10.3390/jfmk6040088): je 11 Fahrer; bei der zweiten 17 der 20 Minuten mit vorgegebener Leistung.
 
+### Rampentest auf dem Rad: Nein
+
+Das Ergebnis hängt davon ab, wie schnell die Leistung steigt. Die App legt Stufenhöhe und Stufendauer nicht fest («protokollabhängig»). Ohne diese Angabe ist kein Vergleich möglich.
+
+- [10.1007/s00421-019-04255-x](https://doi.org/10.1007/s00421-019-04255-x), CC BY 4.0: 31 Männer und 26 Frauen, 19 bis 24 Jahre, Steigerung um 25 W alle 10 s. Das ist ein eigener, viel steilerer Test; die Perzentile sind modelliert.
+- [10.1186/s40798-023-00622-3](https://doi.org/10.1186/s40798-023-00622-3), CC BY 4.0: 909 Kinder in Frankreich, im Mittel 11,4 Jahre. Die Stufen von 10, 15 oder 20 W je Minute wurden je Kind gewählt; Belastungstest mit Atemgasmessung.
+- [10.3389/fspor.2026.1868914](https://doi.org/10.3389/fspor.2026.1868914), CC BY 4.0: 22 junge Radsportler, Auswertung nach Reife.
+
 ## Suchprotokoll
 
 Europe PMC, 23.12.2026, zwei Runden, Filter auf freien Zugang und Lizenz CC BY oder CC0. Je Suche wurden höchstens die ersten 18 Treffer nach Titel gesichtet, rund 70 Volltexte ganz oder an den entscheidenden Stellen gelesen.
@@ -188,6 +201,7 @@ Europe PMC, 23.12.2026, zwei Runden, Filter auf freien Zugang und Lizenz CC BY o
 | 12 Minuten | «Cooper test», «12-min run» (60); mit conscripts, recruits, normative im Titel (14). Runde 2: Finnish, police, referees, students |
 | 400 m Schwimmen | «400-m freestyle», «400-m front crawl» (22). Runde 2: young, masters, triathletes |
 | FTP | «functional threshold power», «20-min time trial» (37); mit normative/percentile (15). Runde 2: 95 %, W/kg |
+| Rampentest | «ramp test», «peak power output» mit normative/percentile im Titel (1); «cycle ergometer» mit reference im Titel (2); «ramp test» bei cyclists (4) |
 
 **Grenzen:** Gezielte Suche, keine systematische Übersicht. Bei langen Trefferlisten, vor allem beim Pendelsprint, blieb der grösste Teil ungesehen. Nur englische Suchbegriffe. Amtliche Tabellen ausserhalb von Europe PMC wurden in dieser Runde nicht gesucht; Tabellen mit Nutzungsvorbehalt wurden nicht umgangen.
 
