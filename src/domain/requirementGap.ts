@@ -1,7 +1,7 @@
 import { disciplineById } from '@/data/sportProfiles'
 import { axisById } from '@/data/profileAxes'
 import { axisIdsFor } from '@/lib/scoring'
-import type { PerformanceDimension, RadarAxis } from '@/types/domain'
+import type { AxisBasis, PerformanceDimension, RadarAxis } from '@/types/domain'
 import type { Evidence } from '@/domain/insights'
 
 /**
@@ -43,6 +43,9 @@ export interface RequirementRow {
   score: number | null
   /** Anforderung × Luft nach oben, 0–100. Grundlage der Rangfolge. */
   leverage: number | null
+  /** Vergleichsgruppe hinter `score` und Datum der jüngsten Messung darin. */
+  basis?: AxisBasis | null
+  scoredAt?: string | null
   /** Ob die Achse als offen gilt — siehe OPEN_AXIS_MIN_REQUIREMENT / _MAX_SCORE. */
   open: boolean
   measurements: number
@@ -99,6 +102,8 @@ export function requirementGap(axes: RadarAxis[], disciplineId: string | null | 
       requirement,
       score,
       leverage,
+      basis: axis?.basis ?? null,
+      scoredAt: axis?.scoredAt ?? null,
       open: requirement != null && score != null && requirement >= OPEN_AXIS_MIN_REQUIREMENT && score < OPEN_AXIS_MAX_SCORE,
       measurements,
       evidence: evidenceFrom(measurements),

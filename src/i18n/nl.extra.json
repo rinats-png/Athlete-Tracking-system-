@@ -7256,7 +7256,12 @@
     "reversed": "Gemiddeld was het in je eerdere metingen de andere kant."
   },
   "lever": {
-    "noReference": "Gemeten, maar zonder passende vergelijkingsgroep:"
+    "noReference": "Gemeten, maar zonder passende vergelijkingsgroep:",
+    "whyTop": "Staat bovenaan omdat hier veel gevraagd wordt en er tegelijk veel ruimte naar boven is, meer dan bij de assen eronder.",
+    "requirementOf": "{{value}} van 1",
+    "requirementSource": "Vastgesteld door KYDON, zonder studiebron",
+    "noneRanked": "Geen as van je discipline is ingeschaald, daarom is er geen volgorde.",
+    "whyOnly": "De enige ingeschaalde as van je discipline. Er is nog geen volgorde."
   },
   "formulaText": {
     "one_rm_kg": {

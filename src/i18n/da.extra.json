@@ -7256,7 +7256,12 @@
     "reversed": "I gennemsnit var det den anden side i dine tidligere målinger."
   },
   "lever": {
-    "noReference": "Målt, men uden passende sammenligningsgruppe:"
+    "noReference": "Målt, men uden passende sammenligningsgruppe:",
+    "whyTop": "Står øverst, fordi kravet er højt og der samtidig er meget plads opad, mere end på akserne nedenfor.",
+    "requirementOf": "{{value}} af 1",
+    "requirementSource": "Fastsat af KYDON, uden studiekilde",
+    "noneRanked": "Ingen akse i din disciplin er placeret, derfor er der ingen rækkefølge.",
+    "whyOnly": "Den eneste placerede akse i din disciplin. Der er ingen rækkefølge endnu."
   },
   "formulaText": {
     "one_rm_kg": {

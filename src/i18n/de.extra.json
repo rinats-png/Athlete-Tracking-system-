@@ -7256,7 +7256,12 @@
     "reversed": "Im Mittel deiner früheren Messungen war es die andere Seite."
   },
   "lever": {
-    "noReference": "Gemessen, aber ohne passende Vergleichsgruppe:"
+    "noReference": "Gemessen, aber ohne passende Vergleichsgruppe:",
+    "whyTop": "Steht oben, weil hier viel verlangt wird und zugleich viel Abstand nach oben ist, mehr als bei den folgenden Achsen.",
+    "requirementOf": "{{value}} von 1",
+    "requirementSource": "Festlegung von KYDON, ohne Studienquelle",
+    "noneRanked": "Keine Achse deiner Disziplin ist eingeordnet, deshalb gibt es keine Reihenfolge.",
+    "whyOnly": "Die einzige Achse deiner Disziplin mit Einordnung. Eine Reihenfolge gibt es noch nicht."
   },
   "formulaText": {
     "one_rm_kg": {
