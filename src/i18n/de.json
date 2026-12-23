@@ -1133,7 +1133,7 @@
     "evidence_other": "aus {{count}} Messungen",
     "noDiscipline": "Ohne gewählte Disziplin gibt es keine Anforderung, gegen die sich das Profil lesen liesse. Wähle sie im Profil.",
     "tooFew": "Sobald eine Achse deiner Disziplin belegt ist, steht hier, wo die Zeit hingehört.",
-    "unmeasured": "Noch nicht gemessen — die grösste Unbekannte, kein Befund:",
+    "unmeasured": "Noch nicht gemessen — die grösste Unbekannte, kein Befund:", "unrated": "Gemessen, aber ohne Referenz:",
     "pending": "Dafür hat KYDON noch keinen Messwert:",
     "unweighted": "Kennzahlachsen ohne Anforderungshöhe, deshalb nicht eingereiht:",
     "where": "Die App sagt, wo die Zeit hingehört. Was dort zu tun ist, entscheidest du — mit deinem Trainer.",
@@ -1381,8 +1381,8 @@
       "energy": "Ø Energie 7 Tage",
       "weight": "Ø Gewicht 7 Tage",
       "load": "Last 7 Tage",
-      "vs28": "Ø 28 Tage: {{value}}",
-      "noBase": "noch keine 28-Tage-Basis",
+      "vs28": "Ø der 4 Wochen davor: {{value}}",
+      "noBase": "kein Vergleich: in den 4 Wochen davor fehlen Angaben",
       "completeness": "{{pct}} % der letzten 14 Tage erfasst"
     },
     "signals": {

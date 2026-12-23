@@ -223,7 +223,6 @@ test.describe('Sprung', () => {
   })
 
   test('B-11 Sayers nicht beim Anlaufsprung', () => {
-    test.fail(true, 'Mangel M-B11 (bekannt, formeln.md Nr. 2): Standsprung-Gleichung auch bei takeOff = 2 (Anlauf)')
     const m = d('vertical_jump_reach', { jumpHeightCm: 70, takeOff: 2 })
     expect(m.peak_power_w, `App rechnet ${m.peak_power_w} W`).toBeUndefined()
   })

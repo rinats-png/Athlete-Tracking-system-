@@ -159,8 +159,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
     id: 'swim_technique',
     name: { de: 'Technikwert Schwimmen', en: 'Swim technique' },
     meaning: {
-      de: 'Zuglänge im Verhältnis zur Geschwindigkeit. Trennt zwei Schwimmer mit gleicher Ausdauer.',
-      en: 'Stroke length relative to speed. Separates two swimmers with equal endurance.',
+      de: 'Zuglänge mal Geschwindigkeit (Stroke Index). Trennt zwei Schwimmer mit gleicher Ausdauer.',
+      en: 'Stroke length times speed (stroke index). Separates two swimmers with equal endurance.',
     },
     source: { kind: 'metric', metricKey: 'swim_technique_score', direction: 'higher_is_better' },
   },

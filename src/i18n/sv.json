@@ -1133,7 +1133,7 @@
     "evidence_other": "från {{count}} mätningar",
     "noDiscipline": "Utan vald disciplin finns inget krav att läsa profilen mot. Välj en i din profil.",
     "tooFew": "Så snart en axel i din disciplin är täckt visar detta var tiden hör hemma.",
-    "unmeasured": "Inte mätt ännu — den största okända, inget fynd:",
+    "unmeasured": "Inte mätt ännu — den största okända, inget fynd:", "unrated": "Mätt men utan referens:",
     "pending": "KYDON har ännu inget mätvärde för detta:",
     "unweighted": "Mätta axlar utan kravnivå, alltså inte rangordnade:",
     "where": "Appen säger var tiden hör hemma. Vad som ska göras där avgör du — med din tränare.",
@@ -1381,8 +1381,8 @@
       "energy": "Medelenergi 7 d",
       "weight": "Medelvikt 7 d",
       "load": "Belastning 7 d",
-      "vs28": "Medel 28 d: {{value}}",
-      "noBase": "ingen 28-dagarsbas ännu",
+      "vs28": "Medel för de 4 veckorna före: {{value}}",
+      "noBase": "ingen jämförelse: uppgifter saknas under de 4 veckorna före",
       "completeness": "{{pct}} % av de senaste 14 dagarna registrerade"
     },
     "signals": {

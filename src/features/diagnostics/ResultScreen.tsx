@@ -1,6 +1,8 @@
-import { outdatedMetric } from '@/domain/metricContract'
+import { METRIC_UNITS } from '@/lib/resultView'
+import { resultCaveats } from '@/domain/resultCaveats'
+import { isApproachWatt, outdatedMetric } from '@/domain/metricContract'
 import { useMemo, useState } from 'react'
-import { isMetricShown } from '@/domain/retiredMetrics'
+import { hasUnsourcedScore, isMetricShown } from '@/domain/retiredMetrics'
 import { statedMethod } from '@/domain/protocolMatch'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -120,7 +122,8 @@ export function ResultScreen() {
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%]"><KydonCurve type="exercise" /></div>
             {/* Der Messwert ist der Held der Oberfläche — vor Überschrift,
                 Symbol und Fläche. Deshalb diese Grösse. */}
-            <p className="readout text-[64px] leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px]">
+            {/* Lange Werte («29,5 W/kg») liefen bei 320 px über den Rand. */}
+            <p className={`readout leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px] ${formatResultValue(result, locale).length > 8 ? 'text-[48px]' : 'text-[64px]'}`}>
               {formatResultValue(result, locale)}
             </p>
             {pace && (
@@ -138,10 +141,15 @@ export function ResultScreen() {
                 {t('result.dataQuality')}: {t(`quality.status.${quality.status}`)} — {quality.reasons.map((r) => t(r)).join(' ')}
               </p>
             )}
-            {test.derivedMetrics.some((key) => isMetricShown(key) && result.metrics[key] != null) && (
+            {hasUnsourcedScore(result.metrics) && (
+              <p className="mt-2 text-[12px] text-ink-secondary" data-testid="score-unsourced">
+                {t(`metrics.${hasUnsourcedScore(result.metrics)}`)}: {t('rating.none')}
+              </p>
+            )}
+            {test.derivedMetrics.some((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) && (
               <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3 text-[12px]">
                 {test.derivedMetrics
-                  .filter((key) => isMetricShown(key) && result.metrics[key] != null)
+                  .filter((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null)
                   .map((key) => (
                     <div key={key} className="contents">
                       <dt className="text-ink-muted">
@@ -155,12 +163,17 @@ export function ResultScreen() {
                         {/* Ein Tempo liest man als Minuten und Sekunden, nicht als «285,00». */}
                         {key.startsWith('avg_pace_s_')
                           ? formatDuration(result.metrics[key])
-                          : formatNumber(result.metrics[key], locale, 2)}
+                          : `${formatNumber(result.metrics[key], locale, 2)}${METRIC_UNITS[key] ? `\u00a0${METRIC_UNITS[key]}` : ''}`}
                       </dd>
                     </div>
                   ))}
               </dl>
             )}
+            {resultCaveats(result).map((key) => (
+              <p key={key} className="mt-2 text-[12px] leading-relaxed text-ink-muted" data-testid="result-caveat">
+                {t(key)}
+              </p>
+            ))}
             <SideBlock results={data.results} result={result} />
             <AgeNote result={result} />
             {result.notes && <p className="mt-3 text-[12px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
@@ -267,7 +280,7 @@ export function ResultScreen() {
             </div>
           </Disclosure>
           {/* Auch ohne passende Gruppe (etwa ohne Alter) bleibt die Kennzahl erklärt. */}
-          <MetricMeaning metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && result.metrics[key] != null) ?? test.primaryMetric} />
+          <MetricMeaning metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) ?? test.primaryMetric} />
         </Panel>
 
         <Panel className="lg:col-span-2">

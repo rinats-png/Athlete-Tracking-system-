@@ -1133,7 +1133,7 @@
     "evidence_other": "from {{count}} measurements",
     "noDiscipline": "Without a chosen discipline there is no requirement to read the profile against. Choose one in your profile.",
     "tooFew": "As soon as one axis of your discipline is covered, this shows where the time belongs.",
-    "unmeasured": "Not measured yet — the biggest unknown, not a finding:",
+    "unmeasured": "Not measured yet — the biggest unknown, not a finding:", "unrated": "Measured, but without a reference:",
     "pending": "KYDON has no measure for this yet:",
     "unweighted": "Metric axes without a requirement level, so not ranked:",
     "where": "The app says where the time belongs. What to do there is your call — with your coach.",
@@ -1381,8 +1381,8 @@
       "energy": "Avg energy 7 days",
       "weight": "Avg weight 7 days",
       "load": "Load 7 days",
-      "vs28": "Avg 28 days: {{value}}",
-      "noBase": "no 28-day baseline yet",
+      "vs28": "Avg of the 4 weeks before: {{value}}",
+      "noBase": "no comparison: data is missing in the 4 weeks before",
       "completeness": "{{pct}} % of the last 14 days recorded"
     },
     "signals": {

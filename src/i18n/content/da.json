@@ -85,7 +85,7 @@
   "Durability": "Holdbarhed",
   "Bike threshold": "Cykeltærskel",
   "Swim technique": "Svømmeteknik",
-  "Stroke length relative to speed. Separates two swimmers with equal endurance.": "Taglængde i forhold til hastighed. Adskiller to svømmere med lige stor udholdenhed.",
+  "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.": "Taglængde gange hastighed (stroke index). Adskiller to svømmere med lige stor udholdenhed.",
   "Load carriage": "Bæring af last",
   "Climbing": "Klatring",
   "Excellent": "Fremragende",

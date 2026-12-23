@@ -10,6 +10,8 @@
  * Es ist die Buchführung über die eigene Beleglage.
  */
 
+import { isMetricShown } from '@/domain/retiredMetrics'
+
 export type FormulaSource = 'published' | 'provisional'
 
 export interface FormulaEntry {
@@ -41,28 +43,35 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Cooper-Test: (Distanz in m − 504,9) / 44,73. 20-m-Shuttle-Run: 31,025 + 3,238·v − 3,248·A + 0,1536·v·A mit v = 8 + 0,5·Stufe (km/h) und A = Alter, ab 18 Jahren konstant 18',
     reference: 'Cooper (1968), JAMA 203(3):201–204; Léger, Mercier, Gadoury & Lambert (1988), J Sports Sci 6(2):93–101',
-    note: 'Cooper gilt für den 12-Minuten-Lauf auf ebener, vermessener Strecke; Gelände und Wind verändern das Ergebnis erheblich, unter 505 m gibt es keinen Wert. Shuttle-Run: ohne Alter oder unter 8 Jahren kein Wert; r = 0,71 (Kinder) bzw. 0,90 (Erwachsene) gegen die gemessene VO2max.',
+    note: 'Cooper gilt für den 12-Minuten-Lauf auf ebener, vermessener Strecke; Gelände und Wind verändern das Ergebnis erheblich, unter 505 m gibt es keinen Wert. Shuttle-Run: ohne Alter oder unter 8 Jahren kein Wert; r = 0,71 (Kinder) bzw. 0,90 (Erwachsene) gegen die gemessene VO2max. Die Cooper-Gleichung stammt aus Daten von 115 Männern der US Air Force, der Erwachsenenteil des Shuttle-Runs aus 18–50 Jahren.',
   },
   {
     metricKey: 'peak_power_w',
     source: 'published',
     formula: '60,7 × Sprunghöhe (cm) + 45,3 × Körpermasse (kg) − 2055',
     reference: 'Sayers et al. (1999)',
-    note: 'An Squat-Jump-Daten aufgestellt (SEE 355 W); mit CMJ-Höhen im Mittel 2,7 % zu hoch. Ausserhalb von 15–90 cm wird kein Wert geliefert — diese Spanne ist eine Plausibilitätsgrenze dieser App, nicht aus der Quelle.',
+    note: 'An Squat-Jump-Daten aufgestellt (SEE 355 W); für die Sprunghöhe beschreibt die Quelle (Jump-and-Reach) keinen Anlauf, der Anlaufsprung bekommt deshalb keinen Wert; mit CMJ-Höhen im Mittel 2,7 % zu hoch. Ausserhalb von 15–90 cm wird kein Wert geliefert — diese Spanne ist eine Plausibilitätsgrenze dieser App, nicht aus der Quelle.',
   },
   {
     metricKey: 'sjft_index',
     source: 'published',
     formula: '(HF direkt nach Belastung + HF nach 1 min Pause) / Gesamtzahl der Würfe',
-    reference: 'Sterkowicz — Special Judo Fitness Test',
+    reference: 'Sterkowicz (1995), nach Sterkowicz-Przybycień, Fukuda & Franchini (2019), Sports 7(8):194, doi:10.3390/sports7080194',
     note: 'Kleinerer Wert ist besser. Nur mit dem Standardprotokoll (15/30/30 s, zwei Partner) vergleichbar.',
+  },
+  {
+    metricKey: 'swft_index',
+    source: 'published',
+    formula: '(HF direkt nach Belastung + HF nach 1 min Pause) / Gesamtzahl der Würfe (Ringen)',
+    reference: 'Aufbau wie der SJFT; Protokoll: Marković et al. (2022), PMC9465761',
+    note: 'Kleinerer Wert ist besser. Die Quelle (Marković et al. 2022) wirft eine Puppe (22, 27 oder 32 kg nach Körpergewicht), KYDON verlangt einen Partner; die Werte der Quelle sind deshalb nicht vergleichbar.',
   },
   {
     metricKey: 'ftp_watt',
     source: 'published',
     formula: '95 % der mittleren Leistung über 20 Minuten',
     reference: 'Allen & Coggan — Trainingsmethodik mit Leistungsmessung; Prüfung: Borszcz et al. (2018), Int J Sports Med 39(10):737–742',
-    note: 'Gebräuchliche Schätzung der FTP, kein Laborwert. Borszcz et al. (2018): im Mittel kaum Abweichung zur individuellen anaeroben Schwelle, aber Übereinstimmungsgrenzen von etwa ±40 bis ±60 W — für den Einzelnen nicht austauschbar. Das beschreibt die Gültigkeit, nicht den Messfehler zwischen Testtagen.',
+    note: 'Gebräuchliche Schätzung der FTP, kein Laborwert. Borszcz et al. (2018): im Mittel kaum Abweichung zur individuellen anaeroben Schwelle, aber Übereinstimmungsgrenzen von etwa ±40 bis ±60 W — für den Einzelnen nicht austauschbar. Das beschreibt die Gültigkeit, nicht den Messfehler zwischen Testtagen. KYDONs Testvorschrift enthält den 5-Minuten-Maximalabschnitt des Aufwärmens nach Allen & Coggan nicht.',
   },
 
   // --- Vorläufig: von dieser App festgelegt, noch zu ersetzen -------------
@@ -97,9 +106,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'swim_technique_score',
     source: 'provisional',
-    formula: 'Aus Zuglänge und Geschwindigkeit gebildeter Wirkungsgrad, auf 0–100 skaliert',
+    formula: 'Stroke Index (Zuglänge × Geschwindigkeit), auf 0–100 skaliert',
     reference: null,
-    note: 'Zu ersetzen durch einen belegten Schwimmwirkungsgrad. Zuglänge und Geschwindigkeit sind Rohwerte, ihre Verrechnung zu einem Technikwert ist hier gesetzt.',
+    note: 'Das Produkt ist als Stroke Index veröffentlicht (Post et al. 2023); die Skalierung auf 0–100 ist eine Festlegung dieser App. Offen ist, ob die Zuglänge je Armzyklus oder je Armzug erfasst wird.',
   },
   {
     metricKey: 'fatigue_index_percent',
@@ -127,7 +136,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Kohlenhydrate je Tag nach Belastungsstufe: 3–5 / 5–7 / 6–10 / 8–12 g je kg; Protein 1,6–2,2 g je kg',
     reference: 'Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) für Protein',
-    note: 'Spannen, keine Ziele. Wie die Stufe aus den Trainingsminuten entsteht, ist unter fuel_load_level als vorläufig geführt.',
+    note: 'Spannen, keine Ziele. Wie die Stufe aus den Trainingsminuten entsteht, ist unter fuel_load_level als vorläufig geführt. Das Proteinband stammt aus Daten zum Krafttraining (Morton); 2,2 ist die Obergrenze des Vertrauensbereichs; Morton et al. nennen etwa 2,2 g je kg als vorsichtige Empfehlung für maximalen Zuwachs an fettfreier Masse durch Krafttraining. Thomas nennt 1,2–2,0 g je kg.',
   },
   {
     metricKey: 'fuel_sport_carbs_g_per_kg',
@@ -140,22 +149,22 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     metricKey: 'run_vdot',
     source: 'published',
     formula: 'VO2 = −4,60 + 0,182258·v + 0,000104·v² (v in m/min); Anteil = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / Anteil',
-    reference: 'Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels\' Running Formula',
-    note: 'Aktueller VDOT: bester Lauf ab 3 km in den letzten 150 Tagen, mit Bewegungszeit. Trail ist ausgeschlossen. Der Wert gilt für das Niveau des Beleglaufs.',
+    reference: 'Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels\' Running Formula; Wiedergabe der Gleichungen: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028',
+    note: 'Aktueller VDOT: bester Lauf ab 3 km in den letzten 150 Tagen, mit Bewegungszeit. Trail ist ausgeschlossen. Der Wert gilt für das Niveau des Beleglaufs. Festlegungen dieser App: ab 3 km, 150 Tage, auch Trainingsläufe. Ein Trainingslauf ergibt eher einen zu niedrigen Wert, Bewegungszeit ohne Pausen eher einen zu hohen. Werte über 90 gelten in KYDON als Messfehler und zählen nicht (eigene Grenze).',
   },
   {
     metricKey: 'run_race_riegel',
     source: 'published',
     formula: 't2 = t1 · (d2 / d1)^k; k: Männer 1,07732, Frauen 1,08283, Männer ab 40 1,05352, ohne Geschlechtsangabe 1,06',
     reference: 'Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), Tabelle 1 (wiedergegeben bei Drake 2022, bioRxiv 10.1101/2022.08.31.506028)',
-    note: 'Exponent je Gruppe aus Riegels Tabelle; Frauen ab 40 ohne eigene Gruppe (Wert der Frauen), ohne Geschlechtsangabe die gebräuchliche Näherung 1,06. Aus dem längsten Rennen der zwölf Monate. Zusammen mit der VDOT-Zeit ergibt sich eine Spanne; eine Chance in Prozent gibt es nicht.',
+    note: 'Exponent je Gruppe aus Riegels Tabelle; Frauen ab 40 ohne eigene Gruppe (Wert der Frauen), ohne Geschlechtsangabe die gebräuchliche Näherung 1,06. Aus dem längsten Rennen der zwölf Monate. Zusammen mit der VDOT-Zeit ergibt sich eine Spanne; eine Chance in Prozent gibt es nicht. Beim Marathon bei Freizeitläufern oft mindestens 10 Minuten zu schnell (Vickers & Vertosick 2016). Die Spanne nutzt den stärksten Lauf und das längste Rennen der zwölf Monate.',
   },
   {
     metricKey: 'run_form_banister',
     source: 'published',
     formula: 'Fitness: exponentiell gewichtetes Mittel mit Faktor 1/42; Ermüdung: mit 1/7; Form = Fitness − Ermüdung (beide Gewichte 1); Start: Mittel der ersten 28 Tage',
     reference: 'Banister et al. (1975), A systems model of training for athletic performance; Grenzen: Hellard et al. (2006), J Sports Sci 24(5):509–520',
-    note: 'Das Impuls-Antwort-Modell ist veröffentlicht. Diese Fassung setzt beide Gewichte auf 1 und die Zeitkonstanten auf die Praxiskonvention 42/7 Tage, statt sie je Athlet an Leistungen anzupassen — das ist die vereinfachte Form der Trainingspraxis, kein individuell bestimmtes Modell. Hellard et al. (2006) fanden selbst bei angepassten Modellen sehr weite Vertrauensbereiche der Parameter. Die Wortgrenzen der Form (−25, −10, +5, +15) sind eine Festlegung dieser App.',
+    note: 'Das Impuls-Antwort-Modell ist veröffentlicht. Diese Fassung setzt beide Gewichte auf 1 und die Zeitkonstanten auf die Praxiskonvention 42/7 Tage, statt sie je Athlet an Leistungen anzupassen — das ist die vereinfachte Form der Trainingspraxis, kein individuell bestimmtes Modell. Hellard et al. (2006) fanden selbst bei angepassten Modellen sehr weite Vertrauensbereiche der Parameter. Die Wortgrenzen der Form (−25, −10, +5, +15) sind eine Festlegung dieser App. Angezeigt erst ab 28 Tagen Verlauf (eigene Grenze). Ungeklärte Tage rechnet die Reihe als Ruhe.',
   },
   {
     metricKey: 'run_load',
@@ -169,7 +178,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'provisional',
     formula: 'Durchschnittspuls des stärksten Laufs (höchster VDOT) zwischen 9,5 und 21,5 km; unter 15 km mal 0,98; Zonen bei 85/90/95/100 % davon',
     reference: null,
-    note: 'Ein Schätzwert aus einem Lauf, kein Laktatschwellentest. Zonen sind Anteile dieses Werts, keine individuelle Messung.',
+    note: 'Ein Schätzwert aus einem Lauf, kein Laktatschwellentest. Zonen sind Anteile dieses Werts, keine individuelle Messung. Nur Läufe der letzten 365 Tage (eigene Grenze).',
   },
   {
     metricKey: 'run_pace_same_hr',
@@ -183,7 +192,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'provisional',
     formula: 'Lockerer Lauf: Lauf 5–22 km, langsamer als das prognostizierte Marathontempo, Name ohne Qualitätswörter; harte Einheit: Name mit Intervall, Schwelle, Tempo oder ×; jede Einheit zählt komplett in der Zone ihres Durchschnittspulses',
     reference: null,
-    note: 'Regeln dieser App auf Basis der Namen, keine Messung der Intensität innerhalb der Einheit. Intervalle mit Einlaufen und Pausen haben einen niedrigeren Durchschnittspuls als ihre schnellen Abschnitte.',
+    note: 'Regeln dieser App auf Basis der Namen, keine Messung der Intensität innerhalb der Einheit. Intervalle mit Einlaufen und Pausen haben einen niedrigeren Durchschnittspuls als ihre schnellen Abschnitte. Ausgewertet werden die letzten 12 Wochen (eigene Grenze).',
   },
   {
     metricKey: 'fuel_load_level',
@@ -232,19 +241,19 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 's = √(Σ Differenz² / 2(n − 1)) aus aufeinanderfolgenden früheren Messungen, in Prozent des Mittels; mehr als Schwankung erst über t(0,975) · s · √(1 + 1/k) gegen das Mittel aus k früheren Messungen, mindestens ein Ableseschritt',
     reference: 'Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15',
-    note: 'Hopkins bestimmt den typischen Fehler aus Wiederholungsmessungen ohne Training dazwischen. Hier stammt er aus dem Verlauf: ein einzelner Sprung vergrössert ihn, ein gleichmässiger Anstieg nicht. Die Schwelle ist eine Festlegung der App, nicht der Quelle; der t-Wert trägt der unsicheren Schätzung aus wenigen Messungen Rechnung. Ab vier früheren Messungen.',
+    note: 'Hopkins bestimmt den typischen Fehler aus Wiederholungsmessungen ohne Training dazwischen. Hier stammt er aus dem Verlauf: ein einzelner Sprung vergrössert ihn, ein langsamer gleichmässiger Anstieg kaum. Die Schwelle ist eine Festlegung der App, nicht der Quelle; der t-Wert trägt der unsicheren Schätzung aus wenigen Messungen Rechnung. Ab vier früheren Messungen.',
   },
   {
     metricKey: 'load_monotony',
     source: 'published',
     formula: 'Session-Last = Dauer (min) × Session-RPE; Monotonie = Mittel der Tageslasten / Standardabweichung über 7 Tage (alle sieben Tage, sonst kein Wert); Strain = Wochenlast × Monotonie. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität',
     reference: 'Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115',
-    note: 'Im Tagebuch braucht es alle sieben Tage mit Eintrag und vollständigem RPE: ein fehlender Tag ist kein Ruhetag, ein Ruhetag ist ein Eintrag ohne Einheit. Die Lauf-Auswertung nutzt die pulsbasierte Last und zählt Tage ohne Aktivität als 0. KYDON-Regel, nicht wissenschaftlich geprüft: streuen die Tage um weniger als 5 % des Mittels, gibt es keinen Wert. Standardabweichung durch n; die Quelle legt das nicht fest. Foster nennt keine allgemeinen Grenzwerte, nur individuell erkennbare.',
+    note: 'Im Tagebuch braucht es alle sieben Tage mit Eintrag und vollständigem RPE: ein fehlender Tag ist kein Ruhetag, ein Ruhetag ist ein Eintrag ohne Einheit. Die Lauf-Auswertung nutzt die pulsbasierte Last; auch dort ist ein Tag ohne Aktivität nur dann ein Ruhetag, wenn er im Tagebuch als solcher steht. KYDON-Regel, nicht wissenschaftlich geprüft: streuen die Tage um weniger als 5 % des Mittels, gibt es keinen Wert. Standardabweichung durch n; die Quelle legt das nicht fest. Foster nennt keine allgemeinen Grenzwerte, nur individuell erkennbare.',
   },
   {
     metricKey: 'acute_chronic_ratio',
     source: 'published',
-    formula: 'Tagebuch: Mittel der letzten 7 Tage / Mittel der letzten 28 Tage (gekoppelt), nur wenn alle 28 Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag oder eine Einheit ohne RPE ist unbekannt); ist der laufende Tag noch offen, endet das Fenster gestern. Läufe: Last der letzten 7 Tage / Wochenschnitt der 28 Tage davor (entkoppelt), ab 35 Tagen seit dem ersten Lauf. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität',
+    formula: 'Tagebuch: Mittel der letzten 7 Tage / Mittel der letzten 28 Tage (gekoppelt), nur wenn alle 28 Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag oder eine Einheit ohne RPE ist unbekannt); ist der laufende Tag noch offen, endet das Fenster gestern. Läufe: Last der letzten 7 Tage / Wochenschnitt der 28 Tage davor (entkoppelt), ab 35 Tagen einschliesslich der ersten Aktivität, und nur wenn alle 35 Tage bekannt sind (Aktivität oder im Tagebuch eingetragener Ruhetag; höchstens der heutige Tag ist offen). Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität',
     reference: 'Kritik: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913',
     note: 'Nur beschreibend, ohne Korridor und ohne Ampel. Impellizzeri et al. (2020): kein Beleg, dass das Steuern des Quotienten Verletzungen verhindert; die gekoppelte Form erzeugt Scheinkorrelationen (Lolli 2019). Die beiden Fassungen im Produkt sind nicht dieselbe Zahl.',
   },
@@ -260,14 +269,14 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Ab 14 Tagen vor dem Rennen Last 55 % der mittleren Tageslast der letzten 28 Tage, Formmodell wie run_form_banister',
     reference: 'Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365',
-    note: 'Bosquet: zwei Wochen, Umfang um 41–60 % gesenkt, Intensität gehalten. Die Absenkung in einem Schritt statt exponentiell ist eine Vereinfachung dieser App; die Zahl ist eine Modellprojektion, keine Vorgabe.',
+    note: 'Bosquet: zwei Wochen, Umfang um 41–60 % gesenkt, Intensität gehalten. Die Absenkung in einem Schritt statt exponentiell ist eine Vereinfachung dieser App; die Zahl ist eine Modellprojektion, keine Vorgabe. Wird zurzeit auf keinem Bildschirm angezeigt.',
   },
   {
     metricKey: 'lactate_threshold_4mmol',
     source: 'published',
     formula: 'Lineare Interpolation zwischen den Stufen, die 4 mmol/l einschliessen; gelesen in Stufenfolge (erster Anstieg über 4 mmol/l)',
     reference: 'Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130',
-    note: 'Feste Schwelle, keine individuelle. Bei Ausdauertrainierten liegt das maximale Laktat-Gleichgewicht oft unter 4 mmol/l. Ein Verfahren mit individueller Schwelle braucht mehr Stufen und eine Kurvenanpassung.',
+    note: 'Feste Schwelle, keine individuelle. Das maximale Laktat-Gleichgewicht liegt je nach Person und Sportart unter oder über 4 mmol/l. Ein Verfahren mit individueller Schwelle braucht mehr Stufen und eine Kurvenanpassung. Wird zurzeit auf keinem Bildschirm angezeigt.',
   },
   {
     metricKey: 'readiness_band',
@@ -281,21 +290,21 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'provisional',
     formula: 'Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (grössere von zwei Streuungen, je Block höchstens vier Tage angerechnet), mindestens eine Wiederholung',
     reference: null,
-    note: 'KYDON-Regel, nicht wissenschaftlich geprüft. Fenster und Mindestzahl der Trainingstage (vier früher, zwei zuletzt) sind Festlegungen der App. Die Deckelung auf vier Tage berücksichtigt, dass benachbarte Tage zusammenhängen.',
+    note: 'KYDON-Regel, nicht wissenschaftlich geprüft. Fenster und Mindestzahl der Trainingstage (vier früher, zwei zuletzt) sind Festlegungen der App. Die Deckelung auf vier Tage berücksichtigt, dass benachbarte Tage zusammenhängen. Hängen benachbarte Tage stark zusammen, sind Fehlalarme trotzdem häufiger; die Deckelung mildert das nur.',
   },
   {
     metricKey: 'race_station_change',
     source: 'provisional',
-    formula: 'Zeit einer Station gegen den eigenen Median der früheren Simulationen; «langsamer»/«schneller» erst ab sechs vergleichbaren Simulationen und nur, wenn die beiden jüngsten über der eigenen Streuung und über 3 % abweichen',
+    formula: 'Zeit einer Station gegen den eigenen Median der früheren Simulationen (ohne die beiden jüngsten); «langsamer»/«schneller» erst ab sechs vergleichbaren Simulationen an verschiedenen Tagen und nur, wenn die beiden jüngsten über der eigenen Streuung und über 3 % abweichen',
     reference: null,
     note: 'Die Untergrenze von 3 %, die Mindestzahl von sechs und die Bestätigung durch zwei Simulationen sind Festlegungen dieser App ohne Quelle. Die 3 % greifen nur, wenn die eigene Streuung kleiner ausfällt. Zu ersetzen durch einen veröffentlichten Messfehler je Station.',
   },
   {
     metricKey: 'hrv_artifact_rule',
     source: 'provisional',
-    formula: 'RR ausserhalb 300–2000 ms oder mehr als 20 % Abweichung vom vorigen gültigen Intervall gilt als Artefakt; über 5 % Artefakte ist die Messung nicht auswertbar',
+    formula: 'RR ausserhalb 300–2000 ms oder mehr als 20 % Abweichung vom vorigen gültigen Intervall (zu Beginn: vom Median der ersten fünf Schläge) gilt als Artefakt; über 5 % Artefakte ist die Messung nicht auswertbar',
     reference: null,
-    note: 'In der HRV-Praxis übliche Festlegungen, aber keine Norm. Zu ersetzen durch ein veröffentlichtes Korrekturverfahren (z. B. Lipponen & Tarvainen 2019), wenn die Messung über Kurzmessungen am Morgen hinausgeht.',
+    note: 'In der HRV-Praxis übliche Festlegungen, aber keine Norm. Zu ersetzen durch ein veröffentlichtes Korrekturverfahren (z. B. Lipponen & Tarvainen 2019), wenn die Messung über Kurzmessungen am Morgen hinausgeht. Die starre 20-%-Grenze verwirft bei starker Atemschwankung, vor allem bei Jüngeren und hoher HRV, auch saubere Messungen (Karlsson et al. 2012, doi 10.1186/1475-925X-11-2).',
   },
   // --- Feldphysiologie, Mastertabelle v2 (domain/fieldPhysiology.ts) --------
   {
@@ -303,49 +312,49 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Steigung der Geraden Strecke = CS · Zeit + D′ über mindestens zwei maximale Läufe von je 2–15 min, je Strecke der jüngste, höchstens 90 Tage vor dem jüngsten Lauf; im 3-Minuten-Test: mittlere Geschwindigkeit der letzten 30 s',
     reference: 'Monod & Scherrer (1965); Galbraith et al. (2014); Pettitt, Jamnick & Clark (2012)',
-    note: 'Gültigkeit: Schätzfehler gegen das Laufband 0,14 m/s (Galbraith 2014), kein Messfehler zwischen Testtagen. CS liegt im Mittel rund 8 % über dem MLSS (Nixon et al. 2021) und ist nicht dasselbe. Läufe unter 2 min oder über 15 min zählen nicht, ebenso als nicht maximal erkannte. Aus zwei Läufen ist es eine Näherung; der Schätzfehler ist nicht berechnet. Liegt das Ergebnis unter 70 % des Tempos im längsten Lauf, gibt es keinen Wert (Grenze von KYDON gesetzt, vorläufig). D′ ist der Achsenabschnitt derselben Geraden. Wiederholungsstreuung nach Galbraith: CV 0,4 % (10 Läufer).',
+    note: 'Gültigkeit: Schätzfehler gegen das Laufband 0,14 m/s (Galbraith 2014), kein Messfehler zwischen Testtagen. CS liegt im Mittel rund 8 % über dem MLSS (Nixon et al. 2021) und ist nicht dasselbe. Läufe unter 2 min oder über 15 min zählen nicht, ebenso als nicht maximal erkannte. Aus zwei Läufen ist es eine Näherung; der Schätzfehler ist nicht berechnet. Liegt das Ergebnis unter 70 % des Tempos im längsten Lauf, gibt es keinen Wert (Grenze von KYDON gesetzt, vorläufig). D′ ist der Achsenabschnitt derselben Geraden. Wiederholungsstreuung nach Galbraith: CV 0,4 % (10 Läufer). Im Sportmodul gibt es den Wert nur, wenn sich zwei Zeiten um mehr als 60 s unterscheiden (eigene Festlegung von KYDON).',
   },
   {
     metricKey: 'd_prime_m',
     source: 'published',
     formula: 'Achsenabschnitt der Geraden Strecke = CS · Zeit + D′; im 3-Minuten-Test: Strecke über CS',
     reference: 'Monod & Scherrer (1965); Pettitt, Jamnick & Clark (2012); Galbraith et al. (2014); Busso et al. (2024)',
-    note: 'Schlecht reproduzierbar (CV 13 %, Galbraith 2014; SEM 27 % im 3-Minuten-Test, Busso 2024) und kein Mass der anaeroben Kapazität (Zagatto & Gobatto 2012). Nur als Rohwert gezeigt, ohne Einordnung.',
+    note: 'Schlecht reproduzierbar (CV 13 %, Galbraith 2014; SEM 27 % im 3-Minuten-Test, Busso 2024) und kein Mass der anaeroben Kapazität (Zagatto & Gobatto 2012). Nur als Rohwert gezeigt, ohne Einordnung. Auch die Gültigkeit ist schwach: Feld gegen Laufband 88 m Schätzfehler ohne signifikanten Zusammenhang (Galbraith 2014, 10 Läufer); der Befund zur anaeroben Kapazität stammt aus dem Tischtennis mit 9 Personen.',
   },
   {
     metricKey: 'cs_see_m',
     source: 'published',
     formula: 'Standardfehler der Schätzung der linearen Regression Strecke gegen Zeit, ab drei Läufen',
     reference: 'Galbraith et al. (2014)',
-    note: 'Bei zwei Läufen gibt es keinen — die Gerade geht durch beide Punkte.',
+    note: 'Bei zwei Läufen gibt es keinen — die Gerade geht durch beide Punkte. Die genannte Arbeit belegt den Feldtest mit drei Läufen, nicht diese Kennzahl.',
   },
   {
     metricKey: 'mas_kmh',
     source: 'published',
     formula: 'Strecke in 5 min / 300 s · 3,6',
-    reference: 'Dabonneville et al. (2003); Berthon et al. (1997)',
-    note: 'Messfehler bei Wiederholung: SEM 0,15–0,34 km/h (Dabonneville 2003). Gültigkeit: r = 0,94 gegen die Laufband-MAS (Berthon 1997). Eine VO2max wird daraus bewusst nicht geschätzt — Berthon und Kollegen halten das nicht für ausreichend genau.',
+    reference: 'Dabonneville et al. (2003); Berthon et al. (1997a, 1997b)',
+    note: 'Messfehler bei Wiederholung: SEM 0,15–0,34 km/h (Dabonneville 2003). Gültigkeit: r = 0,94 gegen die Laufband-MAS (Berthon 1997a). Eine VO2max wird daraus bewusst nicht geschätzt — Berthon und Kollegen (1997b) halten das nicht für ausreichend genau.',
   },
   {
     metricKey: 'vo2max_ift_ml_kg_min',
     source: 'published',
     formula: '28,3 − 2,15·G − 0,741·Alter − 0,0357·Masse + 0,0586·Alter·V_IFT + 1,03·V_IFT (G = 1 Männer, 2 Frauen)',
     reference: 'Buchheit (2008); Prüfung der Gültigkeit: Cheng et al. (2025)',
-    note: 'Ein Schätzwert. Gültigkeit gegen Spiroergometrie bei Fussballern: Standardfehler 4,9 ml/kg/min, Bias +4,1 (Cheng 2025) — kein Messfehler zwischen Testtagen. Braucht Alter, Geschlecht und Körpergewicht.',
+    note: 'Ein Schätzwert. Gültigkeit gegen Spiroergometrie bei Fussballern: Standardfehler 4,9 ml/kg/min, Bias +4,1 (Cheng 2025) — kein Messfehler zwischen Testtagen. Die Gleichung stammt von Spielern um 16 Jahre (Buchheit 2008); schon mit 19,5 Jahren lag sie im Mittel rund 4 ml/kg/min zu hoch, für andere Altersgruppen ist sie nicht geprüft. Braucht Alter, Geschlecht und Körpergewicht.',
   },
   {
     metricKey: 'ruffier_index',
     source: 'published',
     formula: '(Ruhepuls + Puls nach 30 Kniebeugen + Puls nach 1 min − 200) / 10',
     reference: 'Ruffier (1950)',
-    note: 'Nur der Index. Klassengrenzen sind in der Primärliteratur nicht auffindbar; der Zusammenhang mit der Ausdauerleistung ist schwach (r = −0,40, Sartor et al. 2016).',
+    note: 'Nur der Index. Klassengrenzen sind in der Primärliteratur nicht auffindbar.',
   },
   {
     metricKey: 'dickson_index',
     source: 'published',
     formula: '((Puls nach Belastung − 70) + 2 · (Puls nach 1 min − Ruhepuls)) / 10',
     reference: 'Dickson (1950); Sartor et al. (2016)',
-    note: 'Nur der Index, keine Klassen (siehe ruffier_index).',
+    note: 'Nur der Index, keine Klassen (siehe Ruffier-Index). Der Zusammenhang mit der absoluten VO2max ist schwach (r = −0,40, Sartor et al. 2016, 81 Gesunde).',
   },
   {
     metricKey: 'stair_power_w',
@@ -373,12 +382,12 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Je Last F = m·g·(h/hPO + 1), v = √(g·h/2); Gerade F(v) über alle Lasten; Pmax = F0 · v0 / 4',
     reference: 'Samozino et al. (2008, 2014)',
-    note: 'Grosser Messfehler (Sfv CV 14–30 %, Lindberg 2021). Das optimale Profil und die FV-Imbalance fehlen bewusst, bis die Originalgleichung geprüft ist.',
+    note: 'Pmax streute bei Lindberg (2021) mit fünf Lasten bis 80 kg um 4,4–5,8 % (Flugzeitmethode); für zwei Lasten ist das nicht belegt. Gross ist der Fehler bei Steigung (CV 14–30 %) und v0. Liegen die Sprunghöhen nahe beieinander, wird Pmax stark überschätzt. Das optimale Profil und die FV-Imbalance fehlen bewusst, bis die Originalgleichung geprüft ist.',
   },
   {
     metricKey: 'speed_reserve_ratio',
     source: 'published',
-    formula: 'ASR = MSS − MAS; SRR = MSS / MAS (MSS genähert als Durchschnittstempo über 20 m fliegend, MAS aus dem 5-Minuten-Lauf)',
+    formula: 'ASR = MSS − MAS; SRR = MSS / MAS (als MSS dient die mittlere Geschwindigkeit des fliegenden 20-m-Sprints, MAS aus dem 5-Minuten-Lauf)',
     reference: 'Sandford et al. (2019, 2021)',
     note: 'Nur die Zahlen. Publizierte Profilgrenzen gelten nur für männliche Elite-Mittelstreckler; Fasertypen lassen sich daraus nicht ableiten.',
   },
@@ -387,7 +396,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'CMJ-Höhe / Squat-Jump-Höhe',
     reference: 'McGuigan et al. (2006)',
-    note: 'Ein Verhältnis ohne Bewertung; eine Reliabilität ist nicht publiziert. Beide Sprünge sollten vom selben Tag und Messsystem stammen.',
+    note: 'Ein Verhältnis ohne Bewertung; die Reliabilität ist wenig untersucht (Newbould 2025, 17 Frauen: ICC 0,74, CV 4,4 %). Beide Sprünge sollten vom selben Tag und Messsystem stammen.',
   },
   {
     metricKey: 'cs_intensity_domains',
@@ -401,8 +410,11 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
 export const FORMULA_BY_METRIC = new Map(FORMULA_REGISTRY.map((f) => [f.metricKey, f]))
 
 /** Alle Kennzahlen, deren Formel noch durch eine belegte zu ersetzen ist. */
+/** Im Register geführt, aber auf keinem Bildschirm gerechnet. */
+const NOT_COMPUTED = new Set(['grip_score', 'run_economy_score'])
+
 export function provisionalFormulas(): FormulaEntry[] {
-  return FORMULA_REGISTRY.filter((f) => f.source === 'provisional')
+  return FORMULA_REGISTRY.filter((f) => f.source === 'provisional' && !NOT_COMPUTED.has(f.metricKey) && isMetricShown(f.metricKey))
 }
 
 export function formulaFor(metricKey: string): FormulaEntry | undefined {

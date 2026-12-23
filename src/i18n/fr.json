@@ -1133,7 +1133,7 @@
     "evidence_other": "d'après {{count}} mesures",
     "noDiscipline": "Sans discipline choisie, il n'y a pas d'exigence pour lire le profil. Choisis-en une dans ton profil.",
     "tooFew": "Dès qu'un axe de ta discipline est couvert, ceci montre où le temps est le mieux placé.",
-    "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :",
+    "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :", "unrated": "Mesuré, mais sans référence :",
     "pending": "KYDON n'a pas encore de mesure pour cela :",
     "unweighted": "Axes mesurés sans niveau d'exigence, donc non classés :",
     "where": "L'app dit où le temps est le mieux placé. Ce que tu y fais est ton affaire — avec ton entraîneur.",
@@ -1381,8 +1381,8 @@
       "energy": "Énergie moyenne 7 j",
       "weight": "Poids moyen 7 j",
       "load": "Charge 7 j",
-      "vs28": "Moy. 28 j : {{value}}",
-      "noBase": "pas encore de base sur 28 jours",
+      "vs28": "Moy. des 4 semaines précédentes : {{value}}",
+      "noBase": "pas de comparaison : des données manquent sur les 4 semaines précédentes",
       "completeness": "{{pct}} % des 14 derniers jours saisis"
     },
     "signals": {

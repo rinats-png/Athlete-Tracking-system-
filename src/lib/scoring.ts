@@ -1,4 +1,5 @@
 import { outdatedMetric } from '@/domain/metricContract'
+import { isMetricShown } from '@/domain/retiredMetrics'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { directionOf } from '@/data/metricDirection'
 import { basisOf } from '@/domain/comparisonBasis'
@@ -116,6 +117,12 @@ function toMeasurements(results: StoredResult[], axisIds: string[]): Measurement
   return out
 }
 
+/** Achse, deren Kennzahl nicht eingeordnet wird: gemessen oder nicht, sie bekommt keine Zahl. */
+export function isUnratedAxis(axisId: string): boolean {
+  const source = axisById(axisId)?.source
+  return source?.kind === 'metric' && !isMetricShown(source.metricKey)
+}
+
 export function radarProfile(
   results: StoredResult[],
   mode: ScoreMode,
@@ -201,6 +208,9 @@ export function radarProfile(
             : Math.min(100, (reference / m.value) * 100)
       }
     }
+
+    // Punktwerte ohne Quelle zählen als gemessen, aber nicht als Zahl.
+    if (!isMetricShown(m.metricKey)) score = null
 
     const entry = byAxis.get(m.axisId) ?? { scores: [], latest: m.performedAt, measured: 0 }
     entry.measured += 1
