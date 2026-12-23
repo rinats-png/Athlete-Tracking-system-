@@ -45,3 +45,29 @@ Beobachtungswerte speichern nur Zahl, Datum, Gerät und Notiz. Ausserdem gibt es
 | `shoulder_rom_deg`, Innenrotation | 5,84° | 10.1186/s40945-020-00084-w, CC BY 4.0 | Richtung, Seite, aktiv oder passiv, Armposition (90° Abduktion), Prüfer |
 | `ankle_dorsiflexion_deg`, Knie gebeugt | 1,89° | 10.7717/peerj.11977, CC BY 4.0 | Ausführung (Ausfallschritt), Kniestellung, Seite, Prüfer |
 | `ankle_dorsiflexion_deg`, Knie gestreckt | 3,2° | 10.1186/s12891-018-2113-8, CC BY 4.0 | wie oben |
+
+## Vorschlag: Angaben mit einem Tipp erfassen
+
+Nur Vorschlag, nichts davon ist gebaut. Fachliche Einschätzung durch KI, nicht menschlich geprüft.
+
+**Was ein Messfehler überhaupt bringt:** Er wirkt nur bei der dritten und vierten Messung und nur in der Gruppe der Quelle. Ab der fünften gilt die eigene Schwankung. Ein zusätzlicher Tipp für alle lohnt sich dafür allein selten.
+Er lohnt sich, wo die Angabe ohnehin Messungen trennt, die nicht vergleichbar sind; das nützt jeder Person bei jeder Messung.
+
+**Schema:** Varianten von Tests stehen als Zahl in `values` und brauchen keine neue Fassung (`src/data/testVariants.ts`). Beobachtungswerte brauchen neue Felder, also eine Migration nach Fassung 55.
+Alle Auswahlfelder bleiben freiwillig und ohne Vorbelegung. Beschriftungen brauchen acht Sprachen.
+
+| Test (Messfehler) | Feld | Auswahlwerte | Tipps | Schema | Nutzen gegen Aufwand | Vorschlag |
+|---|---|---|---|---|---|---|
+| 30-15 IFT (0,35 km/h) | neue Variante `iftForm` | 1: Rasen, 40 m, Ende nach drei verfehlten Zonen in Folge oder Aufgabe · 2: Halle, sonst gleich · 3: anders | 1 | nein | Boden und Abbruchregel verschieben den Wert und trennen Verläufe für alle. Messfehler nur für Fussballer von 17 bis 22 Jahren; urteilen lässt sich erst ab einer Stufe mehr oder weniger als der nächsten, also ab 1,0 km/h | **ja, zuerst** |
+| Burpees 3 min (2,8 Wdh.) | neue Variante `burpeeForm` | 1: wie Anleitung, ohne Liegestütz und ohne Sprung, nur vollständige gezählt · 2: mit Liegestütz oder Sprung | 1 | nein | Die Ausführung ändert die Zahl stark und trennt Verläufe für alle. Messfehler nur für Elite von 17 bis 30 Jahren, Grenze rund 8 Wiederholungen | **ja** |
+| Vertikalsprung, Reichhöhe (0,97 cm) | Verfahren und Absprung gibt es schon. Neu: Knopf «Gleiches Gerät wie letztes Mal» neben dem Textfeld | Ja, oder Text eingeben | 1 statt Eintippen | nein | Das Gerät ist Pflicht für das Urteil und steckt heute in einem zugeklappten Textfeld. Der Knopf hilft bei allen geräteabhängigen Tests; er muss ausdrücklich getippt werden, nichts wird still übernommen | **ja** |
+| Countermovement Jump, Kraftmessplatte (1,3 cm) | neue Variante «Rechenweg der Platte», nur bei Kraftmessplatte gefragt | 1: Impulsverfahren · 2: Flugzeit · 3: weiss nicht | 1 | nein | Impuls und Flugzeit ergeben verschiedene Höhen, das trennt Verläufe zu Recht. Viele kennen den Rechenweg ihrer Platte nicht. Der Messfehler griffe trotzdem für niemanden, weil Australian Football als Sportart fehlt | später, nicht wegen des Messfehlers |
+| Sit-and-Reach, Bestwert (1,42 cm) und Mittel aus drei (2,27 cm) | Nullpunkt und Auswertung | Nullpunkt: an der Fusssohle · Kasten mit anderem Nullpunkt. Auswertung: Bestwert · Mittel aus drei. Dazu gleicher Prüfer: ja · nein | 3 | **ja** | Ohne Nullpunkt ist die Zahl auch im eigenen Verlauf mehrdeutig. Grenzen 3,9 und 6,3 cm. Für Beobachtungswerte müsste ausserdem erst ein Veränderungsurteil gebaut werden | Nullpunkt **ja** (1 Tipp), das Übrige nicht nur für den Messfehler |
+| Sprunggelenk, Knie gebeugt (1,89°) und gestreckt (3,2°) | Ausführung und Seite | Ausfallschritt, Knie gebeugt · Ausfallschritt, Knie gestreckt · anders. Seite: links · rechts. Dazu gleicher Prüfer | 3 | **ja** | Seite und Kniestellung sind Voraussetzung für jeden sinnvollen Verlauf. Grenzen 5,2° und 8,9°, gestreckt also grob. Veränderungsurteil fehlt | Ausführung und Seite **ja** (2 Tipps), Messfehler zweitrangig |
+| Schulter, Innenrotation (5,84°) | Bewegung, Seite, Prüfer | Innenrotation passiv bei 90° Abduktion · andere. Seite: links · rechts | 3 | **ja** | Grenze 16,2°: Eine so grosse Änderung ist selten, der Messfehler hilft kaum. Seite und Richtung braucht der Verlauf trotzdem | Messfehler **nein**; Felder nur für den Verlauf |
+
+**Mit wirklich einem Tipp** sind also drei Tests zu gewinnen: 30-15 IFT, Burpees und Vertikalsprung. Alle drei kommen ohne neue Schemafassung aus.
+
+**Folge für die Regel:** Beim 30-15 IFT und bei Burpees gibt es kein gesondertes Messverfahren zur Wahl. Damit ein Tipp genügt, müsste die Variante das Verfahren einschliessen und der Eintrag das ausdrücklich so führen (`method` leer, Verfahren in der Variante). Das wäre eine Änderung der eben gebauten Regel und gehört vorher in die Abnahme.
+
+**Folge für den Bestand:** Ältere Messungen haben die Angabe nicht. Sie bilden dann eine eigene Reihe, bis jemand sie über «Wert korrigieren» ergänzt. Wer das nicht tut, beginnt den Verlauf bei diesen Tests neu.
