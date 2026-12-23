@@ -1,3 +1,8 @@
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync } from 'node:fs'
+import { createServer, type Server } from 'node:https'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { expect, test, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredWorkout } from '../src/lib/store/localStore'
@@ -39,6 +44,10 @@ const timestamptz = (us: number): string => {
 }
 const isTime = (key: string, value: unknown): value is string => /(_at|_withdrawal)$/.test(key) && typeof value === 'string' && !Number.isNaN(Date.parse(value))
 const asStored = (row: Row): Row => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, isTime(key, value) ? timestamptz(micros(value)) : value]))
+
+const ECHT = process.env.KYDON_ECHTER_SERVER
+let horcht: Server | null = null
+let aktiv: FakeServer | null = null
 
 export class FakeServer {
   documents: Row[] = []
@@ -145,7 +154,39 @@ export class FakeServer {
   }
 
   async attach(context: BrowserContext | Page, user = USER) {
+    if (ECHT) return this.serve()
     await context.route('**/*.supabase.co/**', (route) => this.handle(route, user))
+  }
+
+  /**
+   * `KYDON_ECHTER_SERVER=<port>`: derselbe Server über eine echte Verbindung auf diesem Rechner statt abgefangen.
+   * Playwright-WebKit fängt nichts mehr ab, sobald der Service Worker die Seite steuert. Nur mit einem Arbeiter und
+   * einem Bau gegen `https://127.0.0.1:<port>`; Fälle mit eigenen Regeln für `*.supabase.co` greifen hier nicht.
+   */
+  private async serve() {
+    aktiv = this
+    if (horcht) return
+    // Die App nimmt nur https an; das Zertifikat gilt nur für diesen Lauf (`ignoreHTTPSErrors`).
+    const ort = mkdtempSync(join(tmpdir(), 'kydon-zert-'))
+    execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=127.0.0.1', '-addext', 'subjectAltName=IP:127.0.0.1', '-keyout', join(ort, 'k.pem'), '-out', join(ort, 'c.pem')], { stdio: 'ignore' })
+    horcht = createServer({ key: readFileSync(join(ort, 'k.pem')), cert: readFileSync(join(ort, 'c.pem')) }, (req, res) => {
+      const teile: Buffer[] = []
+      req.on('data', (t: Buffer) => teile.push(t))
+      req.on('end', () => {
+        const kopf = { 'access-control-allow-origin': '*', 'access-control-allow-headers': req.headers['access-control-request-headers'] ?? '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': '*' }
+        if (req.method === 'OPTIONS') return void res.writeHead(204, kopf).end()
+        const url = `https://127.0.0.1:${ECHT}${req.url}`
+        const route = {
+          request: () => ({ url: () => url, method: () => req.method!, headers: () => req.headers, postData: () => Buffer.concat(teile).toString(), postDataJSON: () => JSON.parse(Buffer.concat(teile).toString()) }),
+          fulfill: (r: { status?: number; contentType?: string; body?: string; headers?: Record<string, string> }) => void res.writeHead(r.status ?? 200, { ...kopf, 'content-type': r.contentType ?? 'application/json', ...r.headers }).end(r.body),
+          abort: () => void res.destroy(),
+        }
+        const konto = /stub-([0-9a-f-]{36})/.exec(req.headers.authorization ?? '')?.[1] ?? USER
+        void aktiv!.handle(route as unknown as Route, konto).catch(() => res.destroy())
+      })
+    })
+    await new Promise<void>((ok) => horcht!.listen(Number(ECHT), '127.0.0.1', ok))
+    horcht.unref()
   }
 
   protected async handle(route: Route, user: string) {

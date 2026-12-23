@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 OUT=$1; URL=${2:-https://kydon-pruefung-platzhalter.supabase.co}
-case "$URL" in https://kydon-pruefung-platzhalter.supabase.co|http://127.0.0.1:*) ;; *) echo "Nur Platzhalter oder 127.0.0.1 erlaubt"; exit 1;; esac
+case "$URL" in https://kydon-pruefung-platzhalter.supabase.co|http://127.0.0.1:*|https://127.0.0.1:*) ;; *) echo "Nur Platzhalter oder 127.0.0.1 erlaubt"; exit 1;; esac
 export VITE_SUPABASE_URL=$URL VITE_SUPABASE_PUBLISHABLE_KEY=${KEY:-platzhalter}
 export VITE_BILLING=off VITE_RACE_WEATHER=on VITE_CHECKIN_SHARE=on VITE_AI_PHRASE=on VITE_TRAINING_PLAN=preview VITE_PLAN_ASSIGN=on
 npx vite build --outDir "$OUT" --emptyOutDir 2>&1 | tail -2

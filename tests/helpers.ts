@@ -82,7 +82,8 @@ export async function resetState(page: Page) {
 export function stubSession(email = 'pruef@baseline.test', id = '00000000-0000-4000-8000-000000000001') {
   const user = { id, email }
   return {
-    access_token: 'stub',
+    // Der echte Prüfserver (tests/syncServer.ts) erkennt das Konto am Schlüssel.
+    access_token: process.env.KYDON_ECHTER_SERVER ? `stub-${id}` : 'stub',
     refresh_token: 'stub',
     token_type: 'bearer',
     expires_in: 3600,
