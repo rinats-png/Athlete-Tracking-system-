@@ -4,7 +4,7 @@ import { compareAssessments, testTrend } from '../src/domain/analytics'
 import { changeReport, directedPercent, hasRatioScale } from '../src/domain/change'
 import { toSummaries } from '../src/lib/resultView'
 import type { StoredResult } from '../src/lib/store/localStore'
-import { CONDITION_FIELDS, incomparableReason } from '../src/domain/protocolMatch'
+import { incomparableReason } from '../src/domain/protocolMatch'
 import { openGuest } from './helpers'
 
 /*
@@ -14,8 +14,11 @@ import { openGuest } from './helpers'
  */
 
 // Pflichtvorgaben (Last, Bahnlänge …) müssen dastehen, sonst wird zu Recht nichts verglichen.
-const vorgaben = (slug: string) =>
-  Object.fromEntries((getTest(slug)?.fields ?? []).filter((f) => f.required && CONDITION_FIELDS[slug]?.includes(f.key)).map((f) => [f.key, f.min ?? 1]))
+// Ohne Pflichteingabe liesse sich der Wert nicht nachprüfen; beim Koppeltest muss die Gesamtzeit möglich sein.
+const vorgaben = (slug: string) => ({
+  ...Object.fromEntries((getTest(slug)?.fields ?? []).filter((f) => f.required).map((f) => [f.key, f.min ?? 1])),
+  ...(slug === 'brick_bike_run' ? { durationSeconds: 3600, runDistanceM: 5000 } : {}),
+})
 // Das Sprungprofil wird nie verglichen (kein passender Messfehler); es steht im letzten Fall.
 const VERGLEICHBAR = TEST_CATALOG.filter((t) => t.slug !== 'fv_profile_jump')
 
