@@ -1020,7 +1020,6 @@ test('Athletenwahl: gültige ARIA-Struktur im offenen Zustand', async ({ page })
 for (const besuch of ['erster', 'zweiter'] as const)
   test(`Nach einem Seitenwechsel beginnt die neue Seite oben (${besuch} Besuch)`, async ({ page }) => {
     // Beim ersten Besuch ist die neue Seite kurz leer, weil sie noch lädt; nur dadurch steht sie oben.
-    test.fail(besuch === 'zweiter', 'Mangel A14-5: ab dem zweiten Besuch bleibt die Rollposition der alten Seite stehen')
     await openStore(page, athlet().store)
     await lade(page, '/mehr')
     const zumProfil = page.locator('main a[href="/profil"]').first()
@@ -1044,7 +1043,6 @@ for (const besuch of ['erster', 'zweiter'] as const)
   })
 
 test('Textvergrösserung 200 %: Name der Trainingseinheit bleibt sichtbar', async ({ page }) => {
-  test.fail((page.viewportSize()?.width ?? 0) < 700, 'Mangel A14-6: bei Schriftgrösse 200 % ist der Name der Einheit 0 px breit')
   await openStore(page, athlet().store)
   await lade(page, '/training')
   const titel = page.locator('main li').getByText('Unterkörper', { exact: true }).first()
@@ -1054,7 +1052,6 @@ test('Textvergrösserung 200 %: Name der Trainingseinheit bleibt sichtbar', asyn
 })
 
 test('Textvergrösserung 200 %: kein waagrechtes Rollen auf Sportmodul und Impressum', async ({ page }) => {
-  test.fail((page.viewportSize()?.width ?? 0) < 700, 'Mangel A14-7: min-w-[12rem] lässt die Seite breiter als den Bildschirm werden')
   await openStore(page, athlet().store)
   for (const r of ['/sportmodul', '/impressum']) {
     await lade(page, r)
@@ -1064,7 +1061,6 @@ test('Textvergrösserung 200 %: kein waagrechtes Rollen auf Sportmodul und Impre
 })
 
 test('Kalender: Tage des Nachbarmonats sind lesbar (4.5:1)', async ({ page }) => {
-  test.fail(true, 'Mangel A14-8: text-ink-muted/60 ergibt 2,7:1 hell und 3,7:1 dunkel')
   await openStore(page, athlet().store)
   for (const thema of ['light', 'dark'] as const) {
     await setzeThema(page, thema)
@@ -1076,7 +1072,6 @@ test('Kalender: Tage des Nachbarmonats sind lesbar (4.5:1)', async ({ page }) =>
 })
 
 test('Diagnostik-Tor und neue Diagnostik: Text erreicht 4.5:1', async ({ page }) => {
-  test.fail(true, 'Mangel A14-9: gesperrte Stufen (opacity-70) 4,0:1; Zeitangabe auf gewählter Karte 4,45:1 hell, 4,15:1 dunkel')
   await openStore(page, athlet().store)
   await setzeThema(page, 'light')
   const f: Fund[] = []
@@ -1088,7 +1083,6 @@ test('Diagnostik-Tor und neue Diagnostik: Text erreicht 4.5:1', async ({ page })
 })
 
 test('Zielgrösse der Sportarten-Verweise in den Testdetails (WCAG 2.5.8)', async ({ page }) => {
-  test.fail(true, 'Mangel A14-10: Verweise 19,5 px hoch ohne Abstand')
   await openStore(page, athlet().store)
   await lade(page, '/tests/grip_strength/details')
   const f: Fund[] = []
@@ -1137,7 +1131,6 @@ test('Suchfeld behält jedes getippte Zeichen (langsames Gerät, normales Tippte
 })
 
 test('Gesperrtes Speichern nennt das fehlende Feld (gerätegebundener Test)', async ({ page }) => {
-  test.fail(true, 'Mangel A14-14: «markierte Felder korrigieren», aber nichts ist markiert; die Pflichtangabe Gerät steckt zugeklappt unter den «freiwilligen» Bedingungen')
   await openStore(page, athlet().store)
   await lade(page, '/tests/grip_strength')
   await page.getByRole('checkbox', { name: /Leistungsgrenze/ }).check()
