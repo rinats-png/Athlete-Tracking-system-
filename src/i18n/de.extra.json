@@ -7101,7 +7101,6 @@
   },
   "body": {
     "figureLabel": "Körperdarstellung mit hervorgehobenen Leistungsdimensionen",
-    "index": "Kydon-Index",
     "detail_population_one": "Aus {{count}} Test, verglichen mit trainierten Erwachsenen deines Alters und Geschlechts.",
     "detail_population_other": "Aus {{count}} Tests, verglichen mit trainierten Erwachsenen deines Alters und Geschlechts.",
     "detail_personalBest_one": "Aus {{count}} Test, gemessen an deiner bisherigen Bestleistung.",

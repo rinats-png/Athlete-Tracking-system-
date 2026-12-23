@@ -7101,7 +7101,6 @@
   },
   "body": {
     "figureLabel": "Vue du corps avec les dimensions de performance mises en évidence",
-    "index": "Indice Kydon",
     "detail_population_one": "D'après {{count}} test, comparé à des adultes entraînés de ton âge et de ton sexe.",
     "detail_population_other": "D'après {{count}} tests, comparé à des adultes entraînés de ton âge et de ton sexe.",
     "detail_personalBest_one": "D'après {{count}} test, rapporté à ton record personnel.",

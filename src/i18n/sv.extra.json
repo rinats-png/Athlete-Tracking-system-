@@ -7101,7 +7101,6 @@
   },
   "body": {
     "figureLabel": "Kroppsvy med markerade prestationsdimensioner",
-    "index": "Kydon-index",
     "detail_population_one": "Från {{count}} test, jämfört med tränade vuxna i din ålder och av ditt kön.",
     "detail_population_other": "Från {{count}} tester, jämfört med tränade vuxna i din ålder och av ditt kön.",
     "detail_personalBest_one": "Från {{count}} test, mätt mot ditt personbästa.",

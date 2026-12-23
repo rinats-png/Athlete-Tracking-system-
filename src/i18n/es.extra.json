@@ -7101,7 +7101,6 @@
   },
   "body": {
     "figureLabel": "Vista corporal con las dimensiones de rendimiento resaltadas",
-    "index": "Índice Kydon",
     "detail_population_one": "A partir de {{count}} test, comparado con adultos entrenados de tu edad y sexo.",
     "detail_population_other": "A partir de {{count}} tests, comparado con adultos entrenados de tu edad y sexo.",
     "detail_personalBest_one": "A partir de {{count}} test, medido frente a tu mejor marca personal.",
