@@ -319,11 +319,49 @@ export function forgetQuarantine(): void {
   }
 }
 
+/**
+ * Gelöschte Personen, die im Konto noch stehen, warten auf ihr Konto, wenn sein
+ * Bestand dem eines anderen Platz macht (`{ pool, deleted }`).
+ *
+ * DER FEHLER, DEN DAS BEHEBT: eine Löschung steht in keiner Sicherung. Kam das
+ * erste Konto zurück, holte der Abgleich die Person still wieder. Mit der
+ * Vormerkung fragt er nach, denn ohne gemeinsamen Stand weiss er nicht, was dort
+ * seither geschah.
+ */
+const LEFT_KEY = 'kydon.sync.deleted.v1'
+function readLeft(user: string): { pool: string | null; deleted: Record<string, string> } {
+  try {
+    const left = JSON.parse(localStorage.getItem(`${LEFT_KEY}:${user}`) ?? '{}') as Record<string, unknown> | null
+    return { pool: text(left?.pool), deleted: strings(left?.deleted) }
+  } catch {
+    return { pool: null, deleted: {} }
+  }
+}
+function leaveDeletions(owner: string): void {
+  const { pool, deleted } = readSyncState()
+  if (Object.keys(deleted).length === 0) return
+  const left = readLeft(owner)
+  try {
+    localStorage.setItem(`${LEFT_KEY}:${owner}`, JSON.stringify({ pool, deleted: { ...(left.pool === pool ? left.deleted : {}), ...deleted } }))
+  } catch {
+    /* Kein Platz: dann kommt die Person zurück und lässt sich noch einmal löschen. */
+  }
+}
+/** Der Abgleich gegen `pool` beginnt: was dort noch zu löschen ist, gilt wieder, ausser wer inzwischen zurückgeholt wurde (`here`). */
+export function takeBackDeletions(user: string, pool: string, here: string[]): void {
+  const left = readLeft(user)
+  if ((left.pool ?? user) !== pool || Object.keys(left.deleted).length === 0) return
+  const state = readSyncState()
+  writeSyncState({ ...state, deleted: { ...Object.fromEntries(Object.entries(left.deleted).filter(([id]) => !here.includes(id))), ...state.deleted } })
+  localStorage.removeItem(`${LEFT_KEY}:${user}`)
+}
+
 /** Der Bestand eines anderen Kontos ist von diesem Gerät gelöscht: es gehört keinem mehr. */
 export function releaseStore(): void {
   adoptOldConsent()
   adoptOldAiConsent()
   const owner = readSyncOwner()
+  if (owner) leaveDeletions(owner)
   try {
     // Mit dem Bestand geht, was das Gerät über die Einwilligung seines Kontos wusste; der Server weiss es auch.
     // Nur ein Widerruf, den er noch nicht hat, bleibt: er geht hinaus, sobald sich das Konto wieder anmeldet.

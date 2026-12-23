@@ -33,7 +33,7 @@ import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBas
 import { deviceId } from './device'
 import { clearGonePeople } from './healthPerson'
 import { storedUser } from './session'
-import { claimStore, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, writeSyncState, type LegacyState } from './syncState'
+import { claimStore, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, takeBackDeletions, writeSyncState, type LegacyState } from './syncState'
 
 /**
  * Synchronisierung: der Bestand als Zweitschrift auf dem Server.
@@ -303,6 +303,8 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
     // Kein Wechsel: eine Wahl von einem Beitritt, der nicht zustande kam, gilt nicht für den nächsten.
     clearCarryChoice()
   }
+
+  takeBackDeletions(me, uid, target.read().athletes.map((a) => a.id))
 
   try {
     const report = await runIn(supabase, target, { me, uid, epoch }, consent)
@@ -913,6 +915,8 @@ class Run {
           delete pending[id]
           continue
         }
+        // Nach einem Bestandswechsel steht nur noch die Vormerkung da; die Gesundheitszeilen räumt, wer die Marke sieht.
+        if (!deletions.some((m) => m.area === 'person' && m.id === id && m.gone)) deletions = remark(deletions, 'person', [id], [], pending[id])
         const known = base.documents[id]
         const { rows } = rowsOf(id)
         const upTo = known?.confirmed ?? known?.revision
