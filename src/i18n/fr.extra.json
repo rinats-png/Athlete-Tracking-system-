@@ -7277,7 +7277,7 @@
       "offline": "Pas de connexion. Veuillez réessayer plus tard.",
       "unauthorized": "La session a expiré. Reconnectez-vous puis réessayez.",
       "failed": "La suppression a échoué. Ton compte existe toujours. Réessaie.",
-      "billing": "Un abonnement n’a pas pu être résilié de façon sûre, rien n’a donc été supprimé. Ton compte existe toujours. Réessaie plus tard.",
+      "billing": "Le service de paiement n’a pas permis de garantir qu’aucun abonnement ne continue. Rien n’a donc été supprimé et votre compte existe toujours. Réessayez plus tard.",
       "partial": "Suppression partielle : tes données sur le serveur sont effacées, mais ton compte de connexion existe encore. Supprime à nouveau. La synchronisation est désactivée sur cet appareil.",
       "team": "Tu diriges une équipe avec d’autres membres, ton compte ne peut donc pas être supprimé ainsi. Retire d’abord les membres ou dissous l’équipe. Les athlètes des données de l’équipe sont supprimés avec ton compte.",
       "uncertain": "La suppression a échoué. On ignore si une tentative précédente a déjà supprimé des données. Veuillez réessayer. La synchronisation est désactivée sur cet appareil ; vous pouvez la réactiver dans le profil.",

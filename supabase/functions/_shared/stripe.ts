@@ -192,11 +192,11 @@ export function isMissing(res: { status: number; body: Record<string, unknown> }
 
 export type StripeObject = { id: string; status?: unknown; created?: unknown; mode?: unknown; metadata?: { user_id?: unknown; product?: unknown; app?: unknown } }
 
-/** Kunden dieses Kontos bei Stripe. Die Suche hinkt wenige Minuten nach; null = nicht lesbar. */
-export async function findCustomers(userId: string, secretKey: string): Promise<string[] | null> {
+/** Kunden dieses Kontos bei Stripe. Die Suche hinkt wenige Minuten nach; eine Zahl = nicht lesbar, der Status (401: falscher Schlüssel). */
+export async function findCustomers(userId: string, secretKey: string): Promise<string[] | number> {
   const query = `metadata['user_id']:'${userId.replace(/[^A-Za-z0-9-]/g, '')}' AND metadata['app']:'${APP_MARK}'`
   const res = await stripeGet(`customers/search?limit=100&query=${encodeURIComponent(query)}`, secretKey)
-  return res.ok ? ((res.body.data ?? []) as { id: string }[]).map((c) => c.id) : null
+  return res.ok ? ((res.body.data ?? []) as { id: string }[]).map((c) => c.id) : res.status
 }
 
 /**
@@ -207,7 +207,7 @@ export async function findCustomers(userId: string, secretKey: string): Promise<
 export async function customerFor(userId: string, email: string | undefined, known: readonly unknown[], secretKey: string): Promise<{ all: string[] } | null> {
   const ids = known.filter((c): c is string => typeof c === 'string' && c.startsWith('cus_'))
   const found = await findCustomers(userId, secretKey)
-  if (!found) return null
+  if (typeof found === 'number') return null
   const all = [...new Set([...ids, ...found.sort()])]
   if (all.length > 0) return { all }
   const res = await stripePost('customers', secretKey, { 'metadata[user_id]': userId, 'metadata[app]': APP_MARK, ...(email ? { email } : {}) }, { 'Idempotency-Key': `kydon-customer-${await accountMark(`${userId} ${email ?? ''}`)}` })
@@ -228,6 +228,23 @@ export async function listFor(path: 'subscriptions?status=all' | 'checkout/sessi
 /** Die laufenden Abos von KYDON für dieses Konto in dieser Familie — auch unbezahlte und pausierte. */
 export function liveSubscriptions(subs: readonly StripeObject[], userId: string, family: 'athlete' | 'coach', env: (name: string) => string): StripeObject[] {
   return subs.filter((s) => !isEnded(s.status) && s.metadata?.user_id === userId && planFamily(s.metadata?.product) === family && isOurs(s as unknown as Record<string, unknown>, env))
+}
+
+/**
+ * Ein Einmalkauf, der bei Stripe schon läuft oder bezahlt ist, aber vielleicht noch nicht eingetragen (Webhook
+ * verspätet, Lastschrift über Tage). Gescheitert oder erstattet zählt nicht. null = nicht lesbar.
+ */
+export async function boughtOnce(customers: readonly string[], userId: string, product: Product, secretKey: string): Promise<boolean | null> {
+  for (const customer of customers) {
+    const res = await stripeGet(`checkout/sessions?status=complete&limit=100&expand[]=data.payment_intent.latest_charge&customer=${encodeURIComponent(customer)}`, secretKey)
+    if (!res.ok && !isMissing(res)) return null
+    for (const s of (res.body.data ?? []) as (StripeObject & { payment_intent?: { status?: unknown; latest_charge?: { refunded?: unknown } | null } | null })[]) {
+      const intent = s.payment_intent
+      if (s.metadata?.user_id !== userId || s.metadata?.product !== product || !intent) continue
+      if ((intent.status === 'processing' || intent.status === 'succeeded') && intent.latest_charge?.refunded !== true) return true
+    }
+  }
+  return false
 }
 
 /** Von mehreren offenen Kassen gilt die jüngste; bei gleicher Sekunde entscheidet die Kennung. */

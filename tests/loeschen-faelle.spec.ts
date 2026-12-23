@@ -76,7 +76,7 @@ test('Abo nicht beendet: die Meldung nennt das Abo, alles bleibt', async ({ brow
   await answer(context, 502, 'billing_cancel_failed')
   await profile(page)
   await remove(page)
-  await expect(alert(page)).toContainText('Ein Abo liess sich nicht sicher beenden')
+  await expect(alert(page)).toContainText('dass kein Abo weiterläuft')
   expect(await athletes(page)).toBe(1)
 })
 

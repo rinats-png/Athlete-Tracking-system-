@@ -7277,7 +7277,7 @@
       "offline": "Ingen anslutning. Försök igen senare.",
       "unauthorized": "Sessionen har gått ut. Logga in igen och försök på nytt.",
       "failed": "Raderingen misslyckades. Ditt konto finns kvar. Försök igen.",
-      "billing": "En prenumeration kunde inte avslutas säkert, därför raderades ingenting. Ditt konto finns kvar. Försök igen senare.",
+      "billing": "Det gick inte att säkerställa hos betaltjänsten att inget abonnemang fortsätter. Därför har ingenting raderats och ditt konto finns kvar. Försök igen senare.",
       "partial": "Bara delvis raderat: dina uppgifter på servern är borttagna, men ditt inloggningskonto finns kvar. Radera en gång till. Synkroniseringen är avstängd på den här enheten.",
       "team": "Du leder ett team med andra medlemmar, så ditt konto kan inte raderas så här. Ta först bort medlemmarna eller upplös teamet. Idrottarna i teamets data raderas tillsammans med ditt konto.",
       "uncertain": "Raderingen misslyckades. Det är inte känt om ett tidigare försök redan har raderat data. Försök igen. Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen.",
