@@ -2,12 +2,16 @@ import { useEffect, useMemo } from 'react'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { hasStoredSession } from '@/lib/supabase/session'
-import { retractShares, withdrawalsOf } from '@/lib/supabase/shareRetraction'
+import { withdrawalsOf } from '@/lib/supabase/retractionQueue'
 
 /**
  * Nach einem Widerruf die Freigabe an den Trainer zurückziehen: sofort, beim
  * nächsten Start, sobald das Netz zurück ist und, blieb etwas offen, wenn die
  * App wieder nach vorn kommt (`lib/supabase/shareRetraction.ts`).
+ *
+ * Nachgeladen, weil das Startpaket es nicht braucht: beim Start mit Konto, also
+ * vor jedem Widerruf, ohne Netz aus dem Vorrat des Service Workers. Kommt es
+ * nicht an, bleibt es offen wie ohne Netz.
  */
 export function useShareRetraction(): void {
   const { mode, store, syncTarget, foreign } = useAppData()
@@ -16,7 +20,7 @@ export function useShareRetraction(): void {
     if (mode === 'demo' || !isSupabaseConfigured() || !hasStoredSession()) return
     let done = false
     const run = async () => {
-      done = await retractShares(syncTarget.read)
+      done = await import('@/lib/supabase/shareRetraction').then((m) => m.retractShares(syncTarget.read)).catch(() => false)
     }
     const visible = () => {
       if (!done && document.visibilityState === 'visible') void run()

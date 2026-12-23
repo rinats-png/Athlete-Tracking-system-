@@ -1,7 +1,7 @@
 import type { MethodRule } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import type { ValidatedPlanAdjustment } from '@/lib/store/schema'
-import { blockWeek } from '@/domain/trainingBlock'
+import { blockWeek } from '@/domain/blockDays'
 
 /**
  * Adaptive Schwierigkeit für Bibliothekspläne (Gesamtmaster v3 §11, Programm-

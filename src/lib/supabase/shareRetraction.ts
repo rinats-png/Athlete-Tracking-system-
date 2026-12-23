@@ -7,7 +7,7 @@ import { sha256Hex } from './calendarFeed'
 import { readMemory } from './healthMemory'
 import { readServerMeta } from './healthMetaRow'
 import { mayLeave, outgoing } from './outgoing'
-import { noteEnded, readRetractions, removedSoFar, writeRetractions } from './retractionQueue'
+import { noteEnded, readRetractions, removedSoFar, withdrawalsOf, writeRetractions } from './retractionQueue'
 import { storedUser } from './session'
 import { placeCopy } from './shareCopy'
 
@@ -50,17 +50,8 @@ interface ShareHead {
 
 type Store = Pick<StoredData, 'athletes' | 'deletions'>
 
-const LISTS = new Set<string>(Object.values(LIST_OF))
 /** Die gelöschten Einträge einer Kategorie, soweit das Gerät davon weiss. */
 const removedOf = (athlete: StoredAthlete | undefined, category: string) => (athlete?.deletions ?? []).filter((m) => m.gone && m.area === LIST_OF[category as HealthCategory])
-
-/** Was am Bestand entscheidet, ob eine Freigabe weg muss oder kürzer wird: ändert es sich, ist nachzusehen. */
-export const withdrawalsOf = (store: Store): string =>
-  [
-    ...store.athletes.flatMap((a) => a.health.consents.flatMap((c) => (wasEverWithdrawn(c) ? [`${a.id}/${c.category}/${JSON.stringify([c.withdrawnAt, c.grants, c.withdrawals])}`] : []))),
-    ...store.athletes.flatMap((a) => a.deletions.flatMap((m) => (m.gone && LISTS.has(m.area) ? [`${a.id}/${m.area}/${m.id}`] : []))),
-    ...store.deletions.flatMap((m) => (m.area === 'person' && m.gone ? [m.id] : [])),
-  ].join()
 
 /**
  * `end`: durch den eigenen Widerruf, `unclear`: weil niemand sagen kann, ob die

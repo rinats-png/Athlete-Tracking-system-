@@ -11,8 +11,8 @@ import { sharePayload, staleShares } from '@/lib/health/share'
 import { differs } from '@/lib/health/shareNotes'
 import { keyState } from '@/lib/supabase/healthSync'
 import { ensureEnvelope, myCoaches, ownShares, revokeShare, shareCategory, type CoachRow, type OwnShare } from '@/lib/supabase/healthShare'
-import { dismissEnded, endedShares } from '@/lib/supabase/retractionQueue'
-import { retractShares, withdrawalsOf } from '@/lib/supabase/shareRetraction'
+import { dismissEnded, endedShares, withdrawalsOf } from '@/lib/supabase/retractionQueue'
+import { retractShares } from '@/lib/supabase/shareRetraction'
 import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
 
 /**

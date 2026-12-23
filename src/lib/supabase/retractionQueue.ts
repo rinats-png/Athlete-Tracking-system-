@@ -1,5 +1,5 @@
-import { newWithdrawals, removedEntries } from '@/domain/healthConsent'
-import type { StoredHealth } from '@/lib/store/localStore'
+import { LIST_OF, newWithdrawals, removedEntries, wasEverWithdrawn } from '@/domain/healthConsent'
+import type { StoredData, StoredHealth } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
 import { isWithdrawal, type Retraction } from '@/lib/health/shareNotes'
 import { mayLeave } from './outgoing'
@@ -106,3 +106,12 @@ export function dismissEnded(athleteId: string, category: HealthCategory, coachI
   const userId = storedUser()?.id
   if (userId) writeList(ENDED, userId, readList<EndedShare>(ENDED, userId).filter((e) => !same(e, { athleteId, category }) || (coachId != null && e.coachId !== coachId)))
 }
+
+const LISTS = new Set<string>(Object.values(LIST_OF))
+/** Was am Bestand entscheidet, ob eine Freigabe weg muss oder kürzer wird: ändert es sich, ist nachzusehen. */
+export const withdrawalsOf = (store: Pick<StoredData, 'athletes' | 'deletions'>): string =>
+  [
+    ...store.athletes.flatMap((a) => a.health.consents.flatMap((c) => (wasEverWithdrawn(c) ? [`${a.id}/${c.category}/${JSON.stringify([c.withdrawnAt, c.grants, c.withdrawals])}`] : []))),
+    ...store.athletes.flatMap((a) => a.deletions.flatMap((m) => (m.gone && LISTS.has(m.area) ? [`${a.id}/${m.area}/${m.id}`] : []))),
+    ...store.deletions.flatMap((m) => (m.area === 'person' && m.gone ? [m.id] : [])),
+  ].join()

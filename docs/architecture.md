@@ -479,7 +479,7 @@ ein zweiter gebaut.
 | Texte der Inhalte (Testnamen …) | `{ de, en }` im Datenmodul + `src/i18n/content/<lang>.json` |
 | Gesundheitsdaten verschlüsseln | `src/lib/health/crypto.ts` |
 | Erinnerungen versenden | Edge Function `push` + Cron |
-| Termine eines Blocks (Datum, Uhrzeit, Verschiebung) und Erinnerungszeitpunkte | `src/domain/trainingBlock.ts` (`occurrences`), `src/domain/trainingReminder.ts`; Ortszeit → Zeitpunkt nur in `src/lib/trainingReminders.ts` |
+| Termine eines Blocks (Datum, Uhrzeit, Verschiebung) und Erinnerungszeitpunkte | `src/domain/blockDays.ts` (`occurrences`; Bearbeiten und Bericht in `trainingBlock.ts`), `src/domain/trainingReminder.ts`; Ortszeit → Zeitpunkt nur in `src/lib/trainingReminders.ts` |
 | Kalenderdatei des Plans (UID, SEQUENCE, Absagen, «Plan seit Export geändert») | `src/lib/export/ics.ts` (`buildPlanIcs`), `src/lib/export/icsSync.ts` (`planExport`); Merkzettel `src/lib/calendarExport.ts` (`kydon.calendar.export.v1`) |
 | Kalender-Abo (webcal): Schlüssel, Kalendertext hochladen, Auslieferung | `src/lib/supabase/calendarFeed.ts` (Text aus `buildPlanIcs`, gerechnet nur in der App); Edge Function `calendar-feed` liefert nur aus (docs/kalender-erinnerung.md) |
 | Farben, Flächen, Tiefe | `src/styles/theme.css` (Tokens) |
@@ -503,8 +503,8 @@ ein zweiter gebaut.
 | Laufanalyse aus Video (Messkette, Fehlerband, was gezeigt wird) | `src/domain/gait.ts`, Signale `src/domain/gaitSignals.ts`, künstlicher Läufer `src/domain/gaitSynthetic.ts`; Video Bild für Bild `src/lib/videoPose.ts`; Referenz der Rechnung `bewegungsanalyse/` (Prüfstand) |
 | Vergessene Einheit (3-h-Regel, letzte Aktivität, Sicherung; Tagebuch mit RPE «nicht erfasst» ab Schema 48) | `src/domain/activeWorkout.ts`, `src/domain/forgottenWorkout.ts`; ausgelöst in `src/features/workout/useForgottenWorkout.ts`; Tagebuch-Einheit `saveWorkout(…, { rpeNotRecorded })` |
 | Gespeicherte Zusammenfassung einer Bewegungsanalyse (nur Kennzahlen, «nicht validiert», Fassung) | `gaitEntry` in `src/domain/gait.ts`, `barPathEntry` in `src/domain/barPath.ts`, `jumpEntry` in `src/domain/jump.ts` (zurückgehaltene Werte `null` mit Grund); Store `motionEntries`; Liste `src/features/motion/MotionEntryList.tsx`; ab Schema 49 zusätzlich `withGaitProfile` / `withBarPathDetail` in `src/domain/motionRecord.ts` |
-| Bewegungsdaten je Kamerasatz (Zusammenfassung aus dem Zähler, Grenzen im Gerätespeicher, Verlauf, Vergleich bei gleicher Last, Zeiträume) | `src/domain/motionRecord.ts` (`fromCounterSummary`, `compactWorkoutsMotion`, `motionTrend`, `comparePhases`, `motionOverview`, frühere Sätze für das Feedback `toPastSets`); gespeichert am Trainingssatz (`workoutSetSchema.motion`); Ansicht `src/features/training/MotionTrendPanel.tsx` (docs/r12/bewegungsdaten.md) |
-| Kalibrierungen der Kamera (R12.7) | Store `calibrations` am Athleten, `saveCalibration`/`deleteCalibration`; Grenzen `keepCalibrations` in `src/domain/motionRecord.ts` |
+| Bewegungsdaten je Kamerasatz (Zusammenfassung aus dem Zähler, Grenzen im Gerätespeicher, Verlauf, Vergleich bei gleicher Last, Zeiträume) | `src/domain/motionRecord.ts` (`fromCounterSummary`, `motionTrend`, `comparePhases`, `motionOverview`, frühere Sätze für das Feedback `toPastSets`), Grenzen in `src/domain/motionLimits.ts` (`compactWorkoutsMotion`); gespeichert am Trainingssatz (`workoutSetSchema.motion`); Ansicht `src/features/training/MotionTrendPanel.tsx` (docs/r12/bewegungsdaten.md) |
+| Kalibrierungen der Kamera (R12.7) | Store `calibrations` am Athleten, `saveCalibration`/`deleteCalibration`; Grenzen `keepCalibrations` in `src/domain/motionLimits.ts` |
 | Kamera-Zählregeln je Übung (Winkel, Ansicht, Bedingungen, Technikurteile mit Quelle) | `src/data/cameraExercises.ts`; Zählwerk `src/domain/repCounter.ts`; Glättung von Messreihen `src/domain/smoothing.ts` |
 
 ## 17. Grenzen: was darf was berühren
@@ -642,7 +642,7 @@ Link /team/beitreten#token  →  accept_team_invite(token)  (SHA-256-Vergleich)
 |---|---|---|
 | Neuer Test | `src/data/testCatalog*.ts` (passende Datei nach Herkunft) | Protokoll in `testProcedure.ts`, Kennzahlen in `lib/metrics`, Texte in `i18n/content/*`, Prüffall |
 | Test aus der Testbibliothek | `src/data/testCatalogLibrary.ts`, Beschreibung in `testProcedureLibrary.ts` | siehe [testbibliothek.md](testbibliothek.md) |
-| Neue Referenzwerte | `src/data/referenceBase/` (erzeugt), Bindung in `src/data/referencesBase.ts` | alle Pflichtfelder (`null` = unbekannt), Kategorien R1–R6, verlangte Merkmale, Versionshistorie; Lücke aus `REFERENCE_GAPS` entfernen; neuer Referenzstand (nächste Zeile); liest `referencesBase.ts` ein weiteres Feld der Basis, auch in `scripts/referenzpaket.ts` aufnehmen (der Bau bricht sonst ab) |
+| Neue Referenzwerte | `src/data/referenceBase/` (erzeugt), Bindung in `src/data/referencesBase.ts` | alle Pflichtfelder (`null` = unbekannt), Kategorien R1–R6, verlangte Merkmale, Versionshistorie; Lücke aus `REFERENCE_GAPS` (`referenceGaps.ts`) entfernen; neuer Referenzstand (nächste Zeile); liest `referencesBase.ts` ein weiteres Feld der Basis, auch in `scripts/referenzpaket.ts` aufnehmen (der Bau bricht sonst ab) |
 | Geänderte oder entfallene Referenzregel | bisherige Fassung nach `src/data/referencesArchive.ts` | `REFERENCE_VERSION` hochsetzen, `npm run check:refbase -- --stand`; ohne Archiv bricht der Bau ab, weil alte Einordnungen nicht mehr nachrechenbar wären |
 | Neue Sportart / Disziplin | `src/data/sportProfiles*.ts` | Achsen (`profileAxes.ts`), Bild (`sportArt.ts`), ggf. Batterie |
 | Neue Rechenregel | `src/domain/<thema>.ts`, reine Funktion | Prüffall in `tests/`, ohne Browser |
@@ -663,6 +663,17 @@ Link /team/beitreten#token  →  accept_team_invite(token)  (SHA-256-Vergleich)
 
 Vor dem Anlegen: suchen, ob es das schon gibt (Store-Methode, Domain-Funktion,
 UI-Primitive). Erweitern geht vor Neubauen.
+
+**Startpaket (höchstens 1500 KB, `tests/loading.spec.ts`).** Alles, was
+`AppDataProvider`, `schema.ts`, `AppShell` oder die Startseite fest einbinden,
+lädt jeder Start mit, und zwar die ganze Datei, sobald irgendein Bildschirm den
+Rest davon braucht. Braucht der Start nur einen kleinen Teil eines grossen
+Moduls, steht dieser Teil in einer eigenen Datei (`motionLimits.ts`,
+`blockDays.ts`, `restoreApply.ts`, `ownBounds.ts`, `activityReplace.ts`,
+`lib/pushDevice.ts`), und der Start bindet nur sie ein. Nachgeladen
+(`import()`) wird, was selten gebraucht wird; es liegt im Vorrat des Service
+Workers und muss auch dann folgenlos ausbleiben können, wenn es einmal nicht
+ankommt (`useShareRetraction`).
 
 ## 21. Wann anhalten und fragen
 

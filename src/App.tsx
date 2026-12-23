@@ -56,8 +56,12 @@ function mitTexten<T>(load: () => Promise<T>): Promise<T> {
 }
 const AuthScreen = lazy(() => mitTexten(() => import('@/features/auth/AuthScreen')).then((m) => ({ default: m.AuthScreen })))
 const RecoveryScreen = lazy(() => mitTexten(() => import('@/features/auth/RecoveryScreen')).then((m) => ({ default: m.RecoveryScreen })))
+/** Die Beispieldaten kommen nur, wenn jemand die Demo öffnet, und dann vor dem ersten Bild. */
+const DemoDataProvider = lazy(() =>
+  import('@/data/demoSeed').then((demo) => ({ default: (props: Pick<AppDataProviderProps, 'areaPerWindow' | 'children'>) => <AppDataProvider mode="demo" demo={demo} {...props} /> })),
+)
 const IntroSequence = lazy(() => mitTexten(() => import('@/features/intro/IntroSequence')).then((m) => ({ default: m.IntroSequence })))
-import { AppDataProvider, readMode, writeMode, useAppData, type AppMode } from '@/lib/store/AppDataProvider'
+import { AppDataProvider, readMode, writeMode, useAppData, type AppDataProviderProps, type AppMode } from '@/lib/store/AppDataProvider'
 import i18n, { loadExtra } from '@/i18n'
 import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
@@ -391,15 +395,21 @@ export default function App() {
     )
   }
 
-  return (
-    <AppDataProvider mode={mode} areaPerWindow={areaPerWindow}>
-      <BillingProvider>
-        <RoleFromAccount role={account.role} both={isBoth(account)} />
-        <OnboardingGate />
-        <WindowCover />
-      </BillingProvider>
-    </AppDataProvider>
+  const app = (
+    <BillingProvider>
+      <RoleFromAccount role={account.role} both={isBoth(account)} />
+      <OnboardingGate />
+      <WindowCover />
+    </BillingProvider>
   )
+  if (mode === 'demo') {
+    return (
+      <ChunkBoundary><Suspense fallback={null}>
+        <DemoDataProvider areaPerWindow={areaPerWindow}>{app}</DemoDataProvider>
+      </Suspense></ChunkBoundary>
+    )
+  }
+  return <AppDataProvider mode={mode} areaPerWindow={areaPerWindow}>{app}</AppDataProvider>
 }
 
 /**

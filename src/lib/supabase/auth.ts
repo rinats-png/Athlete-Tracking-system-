@@ -7,7 +7,7 @@ import { noteFailure, noteSuccess, remainingDelayMs } from './throttle'
 import { trackEvent } from '@/lib/analytics'
 import { clearBillingState } from '@/lib/billing'
 import { clearCoachStatus } from '@/lib/coachStatus'
-import { leavePush, pushRowGone } from '@/lib/push'
+import { leavePush, pushRowGone } from '@/lib/pushDevice'
 
 /**
  * Anmeldung gegen das Projekt.
