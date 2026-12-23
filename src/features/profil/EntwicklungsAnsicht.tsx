@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { axisLabel } from '@/data/profileAxes'
+import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { axisDevelopment, developmentRows, periodOf, type AxisDevelopment, type DevelopmentRow } from '@/domain/profilBezug'
 import type { RatingContext } from '@/domain/referenceSelection'
@@ -40,7 +40,7 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
           <li key={a.axisId} className="border-t border-line py-2" data-testid={`bezug-achse-${a.axisId}`}>
             <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px]">
               <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{i + 1}. {axisLabel(a.axisId, t, locale)}</span>
-              <span className="text-ink-secondary">{t(`profilBezug.development.state.${a.state}`)}</span>
+              <span className="text-ink-secondary">{isPendingAxis(a.axisId) ? t('performance.status.pending') : t(`profilBezug.development.state.${a.state}`)}</span>
             </p>
             <Period rows={a.rows} />
             {a.rows.map((row) => <DevelopmentLine key={row.testSlug} row={row} units={units} />)}
@@ -68,7 +68,7 @@ function DevelopmentLine({ row, units }: { row: DevelopmentRow; units: UnitSyste
   const locale = useLocale()
   const name = pick(getTest(row.testSlug)?.name, locale) ?? row.testSlug
   const value = (r: StoredResult) => `${formatResultValue(r, locale, units)} (${formatDate(r.performedAt, locale)})`
-  const judged = row.comparison
+  const judged = row.comparison?.judged
   return (
     <div className="mt-1 text-[12px] leading-relaxed text-ink-secondary" data-testid={`bezug-test-${row.testSlug}`}>
       <Link to={`/verlauf/test/${row.testSlug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">{name}</Link>

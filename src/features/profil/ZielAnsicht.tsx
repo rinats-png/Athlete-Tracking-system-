@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { axisLabel } from '@/data/profileAxes'
+import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { axisGoal, goalRows, type GoalRow } from '@/domain/profilBezug'
 import type { RatingContext } from '@/domain/referenceSelection'
@@ -45,7 +45,7 @@ export function ZielAnsicht({ results, goals, disciplineId, context }: { results
             <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px]">
               <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{i + 1}. {axisLabel(a.axisId, t, locale)}</span>
               <span className="text-ink-secondary">
-                {a.percent != null ? t('profilBezug.goal.percent', { percent: a.percent }) : t(a.rows.length > 0 ? 'profilBezug.goal.noValue' : 'profilBezug.goal.noGoal')}
+                {isPendingAxis(a.axisId) ? t('performance.status.pending') : a.percent != null ? t('profilBezug.goal.percent', { percent: a.percent }) : t(a.rows.length > 0 ? 'profilBezug.goal.noValue' : 'profilBezug.goal.noGoal')}
               </span>
             </p>
             {a.rows.map((row) => <GoalLine key={row.testSlug} row={row} />)}

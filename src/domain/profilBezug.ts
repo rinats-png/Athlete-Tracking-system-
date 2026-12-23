@@ -1,8 +1,8 @@
 import { getTest } from '@/data/testCatalog'
-import { axisById } from '@/data/profileAxes'
-import { changeReport, earlierComparable, type ChangeJudgement, type ChangeReport } from '@/domain/change'
-import { evaluateResult } from '@/domain/evaluation'
-import type { ComparisonOption } from '@/domain/performanceAssessment'
+import { axisById, isPendingAxis } from '@/data/profileAxes'
+import { baselineComparisons } from '@/domain/analytics'
+import { changeReport, type ChangeJudgement, type ChangeReport } from '@/domain/change'
+import { evaluateResult, UNDEFINED_MEASURE } from '@/domain/evaluation'
 import { dueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { goalProgress, type GoalProgress } from '@/domain/testGoal'
@@ -30,7 +30,8 @@ export function axesOfTest(results: StoredResult[], testSlug: string, discipline
   const keys = new Set(results.filter((r) => r.testSlug === testSlug).flatMap((r) => Object.keys({ ...r.values, ...r.metrics })))
   return axisIdsFor(disciplineId).filter((id) => {
     const source = axisById(id)?.source
-    if (!source) return false
+    // Eine Achse, die KYDON noch nicht misst, trägt auch im Eigenvergleich nichts.
+    if (!source || isPendingAxis(id)) return false
     if (source.kind === 'metric') return keys.has(source.metricKey)
     const metric = (test.dimensionMetrics as Record<string, string>)[source.dimension]
     return metric != null && keys.has(metric)
@@ -45,30 +46,32 @@ export interface DevelopmentRow {
   /** Erste vergleichbare Messung; bei `first` die jüngste. */
   baseline: StoredResult
   current: StoredResult
-  comparison: ComparisonOption | null
+  comparison: ReturnType<typeof baselineComparisons>[number] | null
 }
 
-const measuredSlugs = (results: StoredResult[]) => [...new Set(results.filter((r) => r.score != null && getTest(r.testSlug)).map((r) => r.testSlug))]
+const measuredSlugs = (results: StoredResult[]) =>
+  [...new Set(results.filter((r) => r.score != null && getTest(r.testSlug) && !UNDEFINED_MEASURE.has(r.testSlug)).map((r) => r.testSlug))]
 
 const latestOf = (results: StoredResult[], testSlug: string) =>
   results.filter((r) => r.testSlug === testSlug && r.score != null).sort((a, b) => a.performedAt.localeCompare(b.performedAt)).at(-1)!
 
-/** Urteil gegen den Ausgangswert aus der gemeinsamen Schnittstelle, damit es überall gleich lautet. */
+/**
+ * Das Urteil gegen den Ausgangswert steht in `development.net` (`evaluation.ts`);
+ * die Zahlen dazu liefert dieselbe Rechnung, `baselineComparisons`.
+ */
 export function developmentRows(results: StoredResult[], disciplineId: string | null, context: RatingContext): DevelopmentRow[] {
+  const compared = new Map(baselineComparisons(results).map((c) => [c.testSlug, c]))
   return measuredSlugs(results).map((testSlug) => {
     const latest = latestOf(results, testSlug)
     const development = evaluateResult(results, latest, { context }).development
-    // Bei zwei Messungen ist die vorige zugleich der Ausgangswert.
-    const options = development.available ? development.assessment.comparisons : []
-    const comparison = options.find((c) => c.key === 'baseline' && c.available)
-      ?? options.find((c) => c.key === 'previous' && c.available) ?? null
-    const baseline = comparison ? earlierComparable(results, latest)[0] : latest
+    const net = development.available ? development.net : null
+    const comparison = net ? (compared.get(testSlug) ?? null) : null
     return {
       testSlug,
       axisIds: axesOfTest(results, testSlug, disciplineId),
-      verdict: comparison ? (comparison.verdict ?? 'unknown_error') : 'first',
-      baseline,
-      current: latest,
+      verdict: comparison && net ? net.verdict : 'first',
+      baseline: comparison?.baseline ?? latest,
+      current: comparison?.current ?? latest,
       comparison,
     }
   })
@@ -104,7 +107,7 @@ function goalWithinNoise(results: StoredResult[], testSlug: string, goal: number
 
 export function goalRows(results: StoredResult[], goals: Record<string, number>, disciplineId: string | null, context?: RatingContext): GoalRow[] {
   return Object.entries(goals)
-    .filter(([slug, goal]) => getTest(slug) && Number.isFinite(goal))
+    .filter(([slug, goal]) => getTest(slug) && Number.isFinite(goal) && !UNDEFINED_MEASURE.has(slug))
     .map(([testSlug, goal]) => ({
       testSlug,
       goal,

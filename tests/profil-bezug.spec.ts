@@ -74,15 +74,18 @@ const BILDER = process.env.PROFIL_BILDER
 
 test.describe('Bilder', () => {
   test.skip(!BILDER, 'nur für Aufnahmen: PROFIL_BILDER=<Verzeichnis>')
-  for (const theme of ['light', 'dark']) {
-    for (const [name, path] of [['profil', '/performance'], ['analyse', '/analyse'], ['uebersicht', '/uebersicht'], ['bericht', '/bericht'], ['heatmap', '/trainer/heatmap']]) {
-      test(`${name} ${theme}`, async ({ page }) => {
-        await page.setViewportSize({ width: 390, height: 844 })
-        await seed(page, { theme, coach: name === 'heatmap' })
-        await open(page, path)
-        await page.waitForTimeout(1500)
-        await page.screenshot({ path: `${BILDER}/${name}-${theme}.png`, fullPage: true })
-      })
+  for (const breite of [320, 390]) {
+    for (const theme of ['light', 'dark']) {
+      for (const [name, path] of [['profil', '/performance'], ['analyse', '/analyse'], ['uebersicht', '/uebersicht'], ['bericht', '/bericht'], ['heatmap', '/trainer/heatmap']]) {
+        test(`${name} ${theme} ${breite}`, async ({ page }) => {
+          await page.setViewportSize({ width: breite, height: 844 })
+          await seed(page, { theme, coach: name === 'heatmap' })
+          await open(page, path)
+          if (name === 'heatmap') await page.getByTestId('gruppen-bezug').getByRole('radio', { name: 'Entwicklung' }).click()
+          await page.waitForTimeout(1500)
+          await page.screenshot({ path: `${BILDER}/${name}-${theme}-${breite}.png`, fullPage: true })
+        })
+      }
     }
   }
 })
