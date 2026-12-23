@@ -141,6 +141,15 @@ test.describe('Bea ist gewählt und wird auf einem anderen Gerät gelöscht', ()
     expect((await named(page, 'ada')).diary, 'Ada').toEqual([])
     await refused(page)
     expect((await keptFor(page)).diary.flatMap((d) => d.sessions.map((s) => s.rpe))).toEqual([8])
+    // Der Hinweis steht dort, wo man gerade ist: in der Abschlussansicht. Die Seite darunter ist verdeckt und zeigt ihn nicht noch einmal.
+    await expect(notice(page)).toHaveCount(1)
+    await expect(notice(page)).toContainText('«Bea» ist nicht mehr in deinem Bestand')
+    await expect(notice(page)).toContainText('Deine Eingabe liegt als Sicherung auf diesem Gerät')
+    await expect(page.getByTestId('gone-refused')).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('main').getByTestId('gone-person')).toHaveCount(0)
+    // Ist die Ansicht zu, steht er wieder auf der Seite.
+    await page.getByRole('button', { name: 'Weitertrainieren' }).click()
+    await expect(page.locator('main').getByTestId('gone-person')).toContainText('«Bea» ist nicht mehr in deinem Bestand')
   })
 
   test('Einheit: Sätze am Gerät ebenso, und nichts geht mit dem Hinweis verloren', async ({ browser }) => {
