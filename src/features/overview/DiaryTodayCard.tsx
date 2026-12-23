@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { TapScale } from '@/components/ui/TapScale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { entryOn, hasCore, localDay } from '@/domain/diary'
+import { refreshToday, useToday } from '@/features/shared/useToday'
 import { RestDayControl } from '@/features/shared/RestDayControl'
 
 /**
@@ -23,7 +24,7 @@ import { RestDayControl } from '@/features/shared/RestDayControl'
 export function DiaryTodayCard({ className, style }: { className?: string; style?: React.CSSProperties }) {
   const { t } = useTranslation()
   const { diary, saveDiaryEntry } = useAppData()
-  const today = localDay()
+  const today = useToday()
   const entry = entryOn(diary, today)
   const done = entry != null && hasCore(entry)
 
@@ -34,11 +35,12 @@ export function DiaryTodayCard({ className, style }: { className?: string; style
         <TapScale
           label={t('diary.fields.energy')}
           value={entry?.energy ?? null}
-          onChange={(v) => saveDiaryEntry(today, { energy: v })}
+          // Nach Mitternacht nicht auf den Vortag schreiben: erst neu zeichnen.
+          onChange={(v) => (localDay() === today ? saveDiaryEntry(today, { energy: v }) : refreshToday())}
           lowLabel={t('diary.scale.low')}
           highLabel={t('diary.scale.high')}
         />
-        <RestDayControl day={today} className="mt-3" />
+        <RestDayControl className="mt-3" />
         <Button asChild variant="outline" size="sm" className="mt-3">
           <Link to="/tagebuch">
             {done ? t('diary.card.open') : t('diary.card.more')}

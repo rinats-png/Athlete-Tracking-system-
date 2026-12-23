@@ -1203,6 +1203,7 @@
   "diary": {
     "restDay": {
       "label": "Rest day",
+      "newDay": "A new day has started. Nothing was saved – please tap again.",
       "undo": "Undo rest day",
       "yes": "Yes",
       "state": {

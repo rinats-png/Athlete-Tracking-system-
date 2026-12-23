@@ -1203,6 +1203,7 @@
   "diary": {
     "restDay": {
       "label": "Jour de repos",
+      "newDay": "Un nouveau jour a commencé. Rien n’a été enregistré : touche à nouveau.",
       "undo": "Annuler le jour de repos",
       "yes": "Oui",
       "state": {

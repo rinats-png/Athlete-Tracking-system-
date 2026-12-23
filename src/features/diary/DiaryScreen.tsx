@@ -31,7 +31,6 @@ import {
   entryOn,
   loadSum,
   documentedDays,
-  localDay,
   rollingMean,
   sessionLoad,
   toDay,
@@ -44,6 +43,7 @@ import { ReadinessContextPanel } from '@/features/readiness/ReadinessContextPane
 import { sessionFueling } from '@/domain/fueling'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { RestDayControl } from '@/features/shared/RestDayControl'
+import { useToday } from '@/features/shared/useToday'
 
 const SESSION_KINDS: StoredDiarySession['kind'][] = ['strength', 'endurance', 'sport', 'mobility', 'other']
 
@@ -78,7 +78,7 @@ export function DiaryScreen() {
   const locale = useLocale()
   const { diary, activities, workouts, saveDiaryEntry, diaryFields, setDiaryFields, role } = useAppData()
   const billing = useBilling()
-  const today = localDay()
+  const today = useToday()
   const [day, setDay] = useState(today)
   const entry = useMemo(() => entryOn(diary, day), [diary, day])
   const enabled = (field: DiaryOptionalField) => diaryFields.includes(field)
