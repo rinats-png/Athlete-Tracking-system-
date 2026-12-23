@@ -1974,7 +1974,7 @@
     "sleepRuleMinor": "KYDON-Regel, nicht wissenschaftlich geprüft: Für diese eine Nacht gilt unter 8 h (bis 12 Jahre unter 9 h) als «ungünstig». Die Stundengrenzen nutzt die US-Behörde CDC für den üblichen Schlaf."
   },
   "load": {
-    "gaps": "In {{weeks}} der letzten 4 Wochen fehlen Angaben (fehlende Tage: {{days}}; zuletzt {{list}}). Einen Ruhetag setzt du im Tagebuch mit einem Tipp, auch nachträglich; auch ein Eintrag ohne Einheit zählt nach der ersten Einheit als 0.",
+    "gaps": "In {{weeks}} der letzten 4 Wochen fehlen Angaben (fehlende Tage: {{days}}; zuletzt {{list}}). Als Null zählt ein Tag ohne Einheit nur als Ruhetag: im Tagebuch mit einem Tipp, auch nachträglich. Gab es Training oder Aktivität, trag die Einheit ein.",
     "gapsShort": "In {{weeks}} von 4 Wochen fehlen Angaben",
     "spikeUnchecked": "Eine hohe Woche ist deshalb nicht ausgeschlossen.",
     "restDays": "Als Ruhetag gezählt (letzte {{weeks}} Wochen): {{list}}",
@@ -2112,9 +2112,9 @@
     },
     "need": {
       "title": "Bedarf nach Belastung",
-      "level": "Belastungsstufe {{level}}: im Mittel {{minutes}} min Training je erfasstem Tag ({{days}} von 7 Tagen erfasst).",
+      "level": "Belastungsstufe {{level}}: im Mittel {{minutes}} min Training je belegtem Tag (Einheit oder Ruhetag: {{days}} von 7 Tagen).",
       "noWeight": "Ohne Körpermasse keine Spanne — trag im Tagebuch dein Gewicht ein.",
-      "noDiary": "Ohne Tagebucheintrag in den letzten sieben Tagen ist die Belastung unbekannt.",
+      "noDiary": "Ohne Einheit oder Ruhetag in den letzten sieben Tagen ist die Belastung unbekannt.",
       "eaten": "Heute gegessen: {{value}} g",
       "source": "Spannen je kg Körpermasse nach Thomas, Erdman & Burke (2016, ACSM-Positionspapier) und Burke et al. (2011): Kohlenhydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg nach Stufe. Die Stufe aus den Trainingsminuten ist eine Festlegung von KYDON. Ein Massstab, kein Ziel — was du isst, entscheidest du.",
       "proteinSource": "Protein: Spanne von KYDON, angelehnt an Morton et al. (2018, Krafttraining). Die Internationale Gesellschaft für Sporternährung nennt für die meisten Trainierenden 1,4–2,0 g/kg (Jäger u. a. 2017, CC BY 4.0).",
@@ -3138,7 +3138,7 @@
     "load": {
       "title": "Belastung",
       "compare": "Im Mittel der vier Wochen davor: {{mean}} AU pro Woche.",
-      "noBaseline": "Für einen Vergleich müssen diese Woche und die vier Wochen davor vollständig sein: je Tag ein Eintrag, ohne Einheit zählt er als Ruhetag.",
+      "noBaseline": "Für einen Vergleich müssen diese Woche und die vier Wochen davor vollständig sein: je Tag eine Einheit oder ein Ruhetag.",
       "note": "Sitzungslast nach Foster (Dauer mal Anstrengung). Eine Beschreibung, kein Korridor."
     },
     "activity": {
@@ -3293,7 +3293,7 @@
     }
   },
   "weeklyReport": {
-    "days": "Tage der Woche: Training {{trained}}, Ruhetag {{rest}}, ohne Einheit {{noSession}}, nichts dokumentiert {{undocumented}}.",
+    "days": "Tage der Woche: Training {{trained}}, Ruhetag {{rest}}, nichts dokumentiert {{undocumented}}.",
     "eyebrow": "Wochenbericht",
     "title": "Wochenbericht",
     "intro": "Aus den Daten der Woche. Du prüfst, ergänzt einen Satz und gibst den Bericht selbst weiter; KYDON verschickt nichts.",
@@ -7447,7 +7447,7 @@
       "note": "Die Rechnung selbst ist in der Sprintliteratur üblich, erster gegen letzten Satz aber schlecht wiederholbar (Glaister et al. 2004, an Sprints); was als auffälliger Abfall gilt, ist hier gesetzt und braucht Referenzwerte je Sportart."
     },
     "load_spike": {
-      "formula": "Wochenlast (sRPE, 7 Tage) mehr als 30 % über der mittleren Wochenlast der Vorwochen (letzte vier, mindestens zwei davon). Verglichen werden nur Wochen, in denen alle sieben Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag und Einheiten ohne RPE sind unbekannt). Ist der laufende Tag noch offen, endet die Woche gestern. Fehlen in der laufenden Woche Angaben, sind aber alle vier Vorwochen vollständig, wird nur gemeldet, wenn die eingetragenen Einheiten allein schon mehr als 30 % darüber liegen («mindestens»). Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität",
+      "formula": "Wochenlast (sRPE, 7 Tage) mehr als 30 % über der mittleren Wochenlast der Vorwochen (letzte vier, mindestens zwei davon). Verglichen werden nur Wochen, in denen alle sieben Tage bekannt sind (ein Ruhetag zählt nur, wenn er ausdrücklich gesetzt ist; kein Eintrag und Einheiten ohne RPE sind unbekannt). Ist der laufende Tag noch offen, endet die Woche gestern. Fehlen in der laufenden Woche Angaben, sind aber alle vier Vorwochen vollständig, wird nur gemeldet, wenn die eingetragenen Einheiten allein schon mehr als 30 % darüber liegen («mindestens»). Ein Tag ohne Einheit zählt nur als ausdrücklich gesetzter Ruhetag ohne Training oder Aktivität",
       "note": "Die Session-Last selbst ist publiziert (Foster 1998/2001). Die Schwelle von 30 % ist eine Festlegung dieser App für den Hinweis «Belastung ansehen», kein Grenzwert für Verletzungsrisiko — ein solcher ist nicht belegt."
     },
     "durability_retention_pct": {
@@ -7459,17 +7459,17 @@
       "note": "Arbeitsbereiche der Master-Spezifikation Fuel Management v2.0, aus den Konsensuspapieren auf die Disziplin übertragen, nicht am Primärtext geprüft. Jede Regel trägt ihr Evidenzobjekt; ohne Regel zeigt die App nichts."
     },
     "load_monotony": {
-      "formula": "Session-Last = Dauer (min) × Session-RPE; Monotonie = Mittel der Tageslasten / Standardabweichung über 7 Tage (alle sieben Tage, sonst kein Wert); Strain = Wochenlast × Monotonie. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität",
-      "note": "Im Tagebuch braucht es alle sieben Tage mit Eintrag und vollständigem RPE: ein fehlender Tag ist kein Ruhetag, ein Ruhetag ist ein Eintrag ohne Einheit. Die Lauf-Auswertung nutzt die pulsbasierte Last; auch dort ist ein Tag ohne Aktivität nur dann ein Ruhetag, wenn er im Tagebuch als solcher steht. KYDON-Regel, nicht wissenschaftlich geprüft: streuen die Tage um weniger als 5 % des Mittels, gibt es keinen Wert. Standardabweichung durch n; die Quelle legt das nicht fest. Foster nennt keine allgemeinen Grenzwerte, nur individuell erkennbare.",
+      "formula": "Session-Last = Dauer (min) × Session-RPE; Monotonie = Mittel der Tageslasten / Standardabweichung über 7 Tage (alle sieben Tage, sonst kein Wert); Strain = Wochenlast × Monotonie. Ein Tag ohne Einheit zählt nur als ausdrücklich gesetzter Ruhetag ohne Training oder Aktivität",
+      "note": "Im Tagebuch braucht es alle sieben Tage mit Eintrag und vollständigem RPE: ein fehlender Tag ist kein Ruhetag, ein Ruhetag zählt nur, wenn er ausdrücklich gesetzt ist. Die Lauf-Auswertung nutzt die pulsbasierte Last; auch dort ist ein Tag ohne Aktivität nur dann ein Ruhetag, wenn er im Tagebuch als solcher steht. KYDON-Regel, nicht wissenschaftlich geprüft: streuen die Tage um weniger als 5 % des Mittels, gibt es keinen Wert. Standardabweichung durch n; die Quelle legt das nicht fest. Foster nennt keine allgemeinen Grenzwerte, nur individuell erkennbare.",
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115"
     },
     "acute_chronic_ratio": {
       "reference": "Kritik: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Tagebuch: Mittel der letzten 7 Tage / Mittel der letzten 28 Tage (gekoppelt), nur wenn alle 28 Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag oder eine Einheit ohne RPE ist unbekannt); ist der laufende Tag noch offen, endet das Fenster gestern. Läufe: Last der letzten 7 Tage / Wochenschnitt der 28 Tage davor (entkoppelt), ab 35 Tagen einschliesslich der ersten Aktivität, und nur wenn alle 35 Tage bekannt sind (Aktivität oder im Tagebuch eingetragener Ruhetag; höchstens der heutige Tag ist offen). Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität",
+      "formula": "Tagebuch: Mittel der letzten 7 Tage / Mittel der letzten 28 Tage (gekoppelt), nur wenn alle 28 Tage bekannt sind (ein Ruhetag zählt nur, wenn er ausdrücklich gesetzt ist; kein Eintrag oder eine Einheit ohne RPE ist unbekannt); ist der laufende Tag noch offen, endet das Fenster gestern. Läufe: Last der letzten 7 Tage / Wochenschnitt der 28 Tage davor (entkoppelt), ab 35 Tagen einschliesslich der ersten Aktivität, und nur wenn alle 35 Tage bekannt sind (Aktivität oder im Tagebuch eingetragener Ruhetag; höchstens der heutige Tag ist offen). Ein Tag ohne Einheit zählt nur als ausdrücklich gesetzter Ruhetag ohne Training oder Aktivität",
       "note": "Nur beschreibend, ohne Korridor und ohne Ampel. Impellizzeri et al. (2020): kein Beleg, dass das Steuern des Quotienten Verletzungen verhindert; die gekoppelte Form erzeugt Scheinkorrelationen (Lolli 2019). Die beiden Fassungen im Produkt sind nicht dieselbe Zahl."
     },
     "readiness_band": {
-      "formula": "Jüngster Wert gegen Median und MAD × 1,4826 der letzten 28 Tage; ausserhalb ab |z| > 1; ab sieben Werten, der jüngste höchstens 2 Tage alt; die Streuung hat je Größe eine Untergrenze; Wochenlast gegen die gleitenden Wochensummen der Tage 7 bis 34 zurück. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität. Gezählt werden nur ganz bekannte Wochen; ein noch offener laufender Tag wird ausgelassen",
+      "formula": "Jüngster Wert gegen Median und MAD × 1,4826 der letzten 28 Tage; ausserhalb ab |z| > 1; ab sieben Werten, der jüngste höchstens 2 Tage alt; die Streuung hat je Größe eine Untergrenze; Wochenlast gegen die gleitenden Wochensummen der Tage 7 bis 34 zurück. Ein Tag ohne Einheit zählt nur als ausdrücklich gesetzter Ruhetag ohne Training oder Aktivität. Gezählt werden nur ganz bekannte Wochen; ein noch offener laufender Tag wird ausgelassen",
       "note": "Der robuste Massstab ist Statistik-Standard, |z| > 1 und die Fensterlänge sind Festlegungen dieser App. Für die HRV empfiehlt die Literatur das logarithmierte RMSSD und ein gleitendes 7-Tage-Mittel statt des Einzelwerts (Plews et al. 2012, 2013); eine Fassung danach läge näher an der Literatur, auch sie wäre nicht validiert."
     },
     "critical_speed_m_s": {

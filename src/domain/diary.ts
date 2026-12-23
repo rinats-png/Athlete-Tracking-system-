@@ -154,23 +154,23 @@ export function rollingMean(
 }
 
 /**
- * Tageslast, soweit bekannt. Ein Eintrag ohne Einheit ist ein Ruhetag (0).
- * Kein Eintrag oder eine Einheit ohne RPE heisst unbekannt, nicht 0.
+ * Tageslast, soweit bekannt. Kein Eintrag oder eine Einheit ohne RPE heisst
+ * unbekannt, nicht 0. Ein Eintrag ohne Einheit kommt hier nur als erklärter
+ * Ruhetag an (`loadDiary`).
  */
 export function knownDayLoad(entry: StoredDiaryEntry | null | undefined): number | null {
   return !entry || entry.sessions.some(isRpeMissing) ? null : dayLoad(entry)
 }
 
 /**
- * Einträge, aus denen Last gelesen werden darf. Ohne Einheit ist ein Eintrag
- * ein Ruhetag, wenn er ausdrücklich als solcher erklärt ist (`restDay`) oder
- * nach der ersten Einheit liegt (wer erst nur den Schlaf führte, hat nicht
- * geruht) — und nur, wenn an dem Tag weder eine Aktivität noch ein Training
- * vorliegt (`busy`). Sonst ist der Tag unbekannt.
+ * Einträge, aus denen Last gelesen werden darf: mit Einheit, oder ausdrücklich
+ * als Ruhetag erklärt und ohne Aktivität oder Training an dem Tag (`busy`).
+ *
+ * Ein Eintrag ohne Einheit und ohne Erklärung ist eine FEHLENDE Angabe, keine
+ * Null: das Tagebuch hat vor Version 55 nie nach «kein Training» gefragt.
  */
 export function loadDiary(entries: StoredDiaryEntry[], busy: ReadonlySet<string> = new Set()): StoredDiaryEntry[] {
-  const first = entries.reduce<string | null>((m, e) => (e.sessions.length > 0 && (m == null || e.day < m) ? e.day : m), null)
-  return entries.filter((e) => e.sessions.length > 0 || (!busy.has(e.day) && (e.restDay === true || (first != null && e.day > first))))
+  return entries.filter((e) => e.sessions.length > 0 || (e.restDay === true && !busy.has(e.day)))
 }
 
 /** Tage mit importierter Aktivität oder erfasstem Training. */
@@ -185,37 +185,33 @@ export function restDays(entries: StoredDiaryEntry[], today: string, busy?: Read
 }
 
 /**
- * Was zum Training eines Tages dasteht. Fünf Fälle, die die Oberfläche
+ * Was zum Training eines Tages dasteht. Vier Fälle, die die Oberfläche
  * auseinanderhält:
  *
  *   trained        Einheit (oder Aktivität, erfasstes Training)
- *   rest           ausdrücklich erklärter Ruhetag: belegte Null
+ *   rest           erklärter Ruhetag: belegte Null
  *   restOverridden erklärter Ruhetag, aber es gibt Training: das Training gilt
- *   noSession      Eintrag ohne Einheit, der als 0 gezählt wird (`loadDiary`)
  *   undocumented   nichts zum Training gesagt: unbekannt, nicht 0
  */
-export type TrainingDayState = 'trained' | 'rest' | 'restOverridden' | 'noSession' | 'undocumented'
-export function trainingDayState(entries: StoredDiaryEntry[], day: string, today: string, busy: ReadonlySet<string> = new Set()): TrainingDayState {
+export type TrainingDayState = 'trained' | 'rest' | 'restOverridden' | 'undocumented'
+export function trainingDayState(entries: StoredDiaryEntry[], day: string, busy: ReadonlySet<string> = new Set()): TrainingDayState {
   const entry = entryOn(entries, day)
   const trained = (entry?.sessions.length ?? 0) > 0 || busy.has(day)
   if (entry?.restDay === true) return trained ? 'restOverridden' : 'rest'
-  if (trained) return 'trained'
-  // Der laufende Tag ist noch offen.
-  return day < today && loadDiary(entries, busy).some((e) => e.day === day) ? 'noSession' : 'undocumented'
+  return trained ? 'trained' : 'undocumented'
 }
 
 export interface TrainingDayCounts {
   trained: number
   rest: number
-  noSession: number
   undocumented: number
 }
 
 /** Die Tage eines Fensters nach Zustand; ein aufgehobener Ruhetag ist ein Trainingstag. */
-export function countTrainingDays(entries: StoredDiaryEntry[], endDay: string, days: number, today: string, busy?: ReadonlySet<string>): TrainingDayCounts {
-  const out: TrainingDayCounts = { trained: 0, rest: 0, noSession: 0, undocumented: 0 }
+export function countTrainingDays(entries: StoredDiaryEntry[], endDay: string, days: number, busy?: ReadonlySet<string>): TrainingDayCounts {
+  const out: TrainingDayCounts = { trained: 0, rest: 0, undocumented: 0 }
   for (const { day } of window(entries, endDay, days)) {
-    const state = trainingDayState(entries, day, today, busy)
+    const state = trainingDayState(entries, day, busy)
     out[state === 'restOverridden' ? 'trained' : state] += 1
   }
   return out

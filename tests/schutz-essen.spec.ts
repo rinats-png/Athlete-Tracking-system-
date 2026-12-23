@@ -41,8 +41,8 @@ test.describe('Regel', () => {
 
   test('Nr. 162: keine Proteinspanne ohne belegtes Erwachsenenalter', () => {
     const rule = fuelRuleFor('judo')!.rule
-    expect(dailyFuelNeed([entry('2026-09-26')], '2026-09-26', 60, true, '2026-09-27')!.proteinG).toBeNull()
-    expect(dailyFuelNeed([entry('2026-09-26')], '2026-09-26', 60, false, '2026-09-27')!.proteinG).toEqual([96, 132])
+    expect(dailyFuelNeed([entry('2026-09-26')], '2026-09-26', 60, true)!.proteinG).toBeNull()
+    expect(dailyFuelNeed([entry('2026-09-26')], '2026-09-26', 60, false)!.proteinG).toEqual([96, 132])
     expect(sportDailyNeed(rule, 60, true)!.proteinG).toBeNull()
     const plan = (minor: boolean) => planFuel({ rule, weightKg: 60, durationMin: 90, kind: 'training', hoursToNext: null, gutTroubleGPerH: null, lossKg: null, minor })
     expect(plan(true).after.proteinPerMealG).toBeNull()

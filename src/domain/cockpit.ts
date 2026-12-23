@@ -231,7 +231,7 @@ export function metricSeries(
   if (!metric) return []
   if (metric.kind === 'diary') {
     const key = metric.key as 'weightKg' | 'sleepHours' | 'energy' | 'stress' | 'soreness' | 'adherence' | 'load'
-    return [...diary]
+    return [...(key === 'load' ? loadDiary(diary) : diary)]
       .sort((a, b) => a.day.localeCompare(b.day))
       .map((e) => ({ day: e.day, value: key === 'load' ? dayLoad(e) : (e[key] ?? null) }))
       .filter((p): p is { day: string; value: number } => p.value != null && (key !== 'load' || p.value > 0))

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Moon } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { busyDays, entryOn, localDay, trainingDayState } from '@/domain/diary'
+import { busyDays, entryOn, trainingDayState } from '@/domain/diary'
 
 /**
  * Was zum Training eines Tages dasteht, und der Ruhetag mit einem Tipp.
@@ -16,14 +16,14 @@ export function RestDayControl({ day, className }: { day: string; className?: st
   const { t } = useTranslation()
   const { diary, activities, workouts, saveDiaryEntry } = useAppData()
   const busy = useMemo(() => busyDays(activities, workouts), [activities, workouts])
-  const state = trainingDayState(diary, day, localDay(), busy)
+  const state = trainingDayState(diary, day, busy)
   const declared = entryOn(diary, day)?.restDay === true
   // Mit Einheit steht schon alles in der Liste; nur Training ohne Einheit braucht den Hinweis.
   const unlisted = state === 'trained' && !entryOn(diary, day)?.sessions.length
   if (state === 'trained' && !unlisted) return null
   return (
     <div className={className}>
-      <p className="text-[13px] text-ink-secondary" data-testid="day-state">{t(`diary.restDay.state.${unlisted ? 'activity' : state}`)}</p>
+      <p className="text-[13px] text-ink-secondary" role="status" data-testid="day-state">{t(`diary.restDay.state.${unlisted ? 'activity' : state}`)}</p>
       {(declared || state !== 'trained') && (
         <Button variant="outline" size="sm" className="mt-2 min-h-11" onClick={() => saveDiaryEntry(day, { restDay: !declared })}>
           <Moon size={14} aria-hidden />

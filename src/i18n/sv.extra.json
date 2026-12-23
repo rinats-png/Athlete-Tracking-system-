@@ -1974,7 +1974,7 @@
     "sleepRuleMinor": "KYDON-regel, inte vetenskapligt granskad: För den här enda natten räknas under 8 h (upp till 12 år under 9 h) som ”ogynnsamt”. Den amerikanska myndigheten CDC använder dessa timgränser för vanlig sömn."
   },
   "load": {
-    "gaps": "Uppgifter saknas i {{weeks}} av de senaste 4 veckorna (saknade dagar: {{days}}; senast {{list}}). En vilodag lägger du in i dagboken med ett tryck, även i efterhand; en post utan pass efter det första passet räknas också som 0.",
+    "gaps": "Uppgifter saknas i {{weeks}} av de senaste 4 veckorna (saknade dagar: {{days}}; senast {{list}}). En dag utan pass räknas som noll bara som vilodag: ett tryck i dagboken, även i efterhand. Var det träning eller aktivitet, lägg in passet.",
     "gapsShort": "Uppgifter saknas i {{weeks}} av 4 veckor",
     "spikeUnchecked": "En hög vecka kan därför inte uteslutas.",
     "restDays": "Räknade som vilodagar (senaste {{weeks}} veckorna): {{list}}",
@@ -2112,9 +2112,9 @@
     },
     "need": {
       "title": "Behov efter belastning",
-      "level": "Belastningsnivå {{level}}: i medel {{minutes}} min träning per registrerad dag ({{days}} av 7 dagar registrerade).",
+      "level": "Belastningsnivå {{level}}: i genomsnitt {{minutes}} min träning per dokumenterad dag (pass eller vilodag: {{days}} av 7 dagar).",
       "noWeight": "Utan kroppsvikt inget intervall — registrera din vikt i dagboken.",
-      "noDiary": "Utan dagboksanteckning de senaste sju dagarna är belastningen okänd.",
+      "noDiary": "Utan pass eller vilodag de senaste sju dagarna är belastningen okänd.",
       "eaten": "Ätit i dag: {{value}} g",
       "source": "Intervall per kg kroppsvikt enligt Thomas, Erdman & Burke (2016, ACSM-ståndpunkt) och Burke et al. (2011): kolhydrater 3–5 / 5–7 / 6–10 / 8–12 g/kg efter nivå. Nivån utifrån träningsminuterna är ett val av KYDON. En måttstock, inget mål — vad du äter bestämmer du.",
       "proteinSource": "Protein: intervall satt av KYDON, utifrån Morton et al. (2018, styrketräning). International Society of Sports Nutrition anger 1,4–2,0 g/kg för de flesta som tränar (Jäger et al. 2017, CC BY 4.0).",
@@ -3138,7 +3138,7 @@
     "load": {
       "title": "Belastning",
       "compare": "Genomsnitt för de fyra veckorna före: {{mean}} AU per vecka.",
-      "noBaseline": "En jämförelse kräver att den här veckan och de fyra veckorna innan är fullständiga: en post per dag, utan pass räknas den som vilodag.",
+      "noBaseline": "En jämförelse kräver att den här veckan och de fyra före är kompletta: varje dag ett pass eller en vilodag.",
       "note": "Passbelastning enligt Foster (tid gånger ansträngning). En beskrivning, ingen korridor."
     },
     "activity": {
@@ -3293,7 +3293,7 @@
     }
   },
   "weeklyReport": {
-    "days": "Veckans dagar: träning {{trained}}, vilodag {{rest}}, utan pass {{noSession}}, inget noterat {{undocumented}}.",
+    "days": "Veckans dagar: träning {{trained}}, vilodag {{rest}}, inget noterat {{undocumented}}.",
     "eyebrow": "Veckorapport",
     "title": "Veckorapport",
     "intro": "Från veckans data. Du granskar, lägger till en mening och för det vidare själv; KYDON skickar inget.",
@@ -7447,7 +7447,7 @@
       "note": "Själva beräkningen är vanlig i sprintlitteraturen, men första mot sista setet går dåligt att upprepa (Glaister et al. 2004, på sprint); vad som räknas som ett påtagligt fall är fastställt här och kräver referensvärden per idrott."
     },
     "load_spike": {
-      "formula": "Veckobelastning (sRPE, 7 dagar) mer än 30 % över den genomsnittliga veckobelastningen under veckorna före (de senaste fyra, minst två av dem). Bara veckor där alla sju dagar är kända jämförs (en vilodag är en post utan pass; ingen post och pass utan RPE är okända). Är den aktuella dagen fortfarande öppen slutar veckan i går. Saknas uppgifter i den aktuella veckan men alla fyra föregående veckor är fullständiga, meddelas det bara när de registrerade passen ensamma redan ligger mer än 30 % över («minst»). En post utan pass räknas som vilodag först från det första passet och aldrig på dagar med träning eller aktivitet",
+      "formula": "Veckobelastning (sRPE, 7 dagar) mer än 30 % över den genomsnittliga veckobelastningen under veckorna före (de senaste fyra, minst två av dem). Bara veckor där alla sju dagar är kända jämförs (en vilodag räknas bara när den är uttryckligen angiven; ingen post och pass utan RPE är okända). Är den aktuella dagen fortfarande öppen slutar veckan i går. Saknas uppgifter i den aktuella veckan men alla fyra föregående veckor är fullständiga, meddelas det bara när de registrerade passen ensamma redan ligger mer än 30 % över («minst»). En dag utan pass räknas bara som uttryckligen angiven vilodag utan träning eller aktivitet",
       "note": "Själva passbelastningen är publicerad (Foster 1998/2001). Tröskeln 30 % är appens egen fastställelse för tipset «se över belastningen», inte en gräns för skaderisk — en sådan är inte belagd."
     },
     "durability_retention_pct": {
@@ -7459,17 +7459,17 @@
       "note": "Arbetsintervall från Master-specifikationen Fuel Management v2.0, överförda från konsensusartiklarna till disciplinen och inte kontrollerade mot primärtexten. Varje regel har sitt evidensobjekt; utan regel visar appen ingenting."
     },
     "load_monotony": {
-      "formula": "Passbelastning = tid (min) × pass-RPE; monotoni = medelvärdet av dagsbelastningarna / standardavvikelsen över 7 dagar (alla sju dagar, annars inget värde); strain = veckobelastning × monotoni. En post utan pass räknas som vilodag först från det första passet och aldrig på dagar med träning eller aktivitet",
-      "note": "Dagboken kräver alla sju dagar med post och fullständig RPE: en saknad dag är inte en vilodag, en vilodag är en post utan pass. Löpanalysen använder pulsbaserad belastning; även där är en dag utan aktivitet en vilodag bara om den står så i dagboken. KYDON-regel, inte vetenskapligt granskad: varierar dagarna mindre än 5 % av medelvärdet finns inget värde. Standardavvikelse med n; källan fastställer inte detta. Foster anger inga allmänna gränser, bara individuellt igenkännbara.",
+      "formula": "Passbelastning = tid (min) × pass-RPE; monotoni = medelvärdet av dagsbelastningarna / standardavvikelsen över 7 dagar (alla sju dagar, annars inget värde); strain = veckobelastning × monotoni. En dag utan pass räknas bara som uttryckligen angiven vilodag utan träning eller aktivitet",
+      "note": "Dagboken kräver alla sju dagar med post och fullständig RPE: en saknad dag är inte en vilodag, en vilodag räknas bara när den är uttryckligen angiven. Löpanalysen använder pulsbaserad belastning; även där är en dag utan aktivitet en vilodag bara om den står så i dagboken. KYDON-regel, inte vetenskapligt granskad: varierar dagarna mindre än 5 % av medelvärdet finns inget värde. Standardavvikelse med n; källan fastställer inte detta. Foster anger inga allmänna gränser, bara individuellt igenkännbara.",
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115"
     },
     "acute_chronic_ratio": {
       "reference": "Kritik mot metoden: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Dagbok: medelvärdet av de senaste 7 dagarna / medelvärdet av de senaste 28 dagarna (kopplat), bara när alla 28 dagar är kända (en vilodag är en post utan pass; ingen post eller ett pass utan RPE är okänt); är den aktuella dagen fortfarande öppen slutar fönstret i går. Löpning: belastningen de senaste 7 dagarna / veckosnittet för de 28 dagarna före (frikopplat), från 35 dagar inklusive den första aktiviteten, och bara när alla 35 dagar är kända (en aktivitet eller en vilodag införd i dagboken; högst den aktuella dagen är öppen). En post utan pass räknas som vilodag först från det första passet och aldrig på dagar med träning eller aktivitet",
+      "formula": "Dagbok: medelvärdet av de senaste 7 dagarna / medelvärdet av de senaste 28 dagarna (kopplat), bara när alla 28 dagar är kända (en vilodag räknas bara när den är uttryckligen angiven; ingen post eller ett pass utan RPE är okänt); är den aktuella dagen fortfarande öppen slutar fönstret i går. Löpning: belastningen de senaste 7 dagarna / veckosnittet för de 28 dagarna före (frikopplat), från 35 dagar inklusive den första aktiviteten, och bara när alla 35 dagar är kända (en aktivitet eller en vilodag införd i dagboken; högst den aktuella dagen är öppen). En dag utan pass räknas bara som uttryckligen angiven vilodag utan träning eller aktivitet",
       "note": "Endast beskrivande, utan korridor och utan trafikljus. Impellizzeri et al. (2020): inga belägg för att styrning av kvoten förebygger skador; den kopplade formen ger skenkorrelationer (Lolli 2019). De två versionerna i produkten är inte samma tal."
     },
     "readiness_band": {
-      "formula": "Senaste värdet mot median och MAD × 1,4826 för de senaste 28 dagarna; utanför från |z| > 1; från sju värden, det senaste högst 2 dagar gammalt; spridningen har en nedre gräns per storhet; veckobelastningen mot de glidande veckosummorna för dag 7 till 34 bakåt. En post utan pass räknas som vilodag först från det första passet och aldrig på dagar med träning eller aktivitet. Bara helt kända veckor räknas; en pågående dag som ännu är öppen utelämnas",
+      "formula": "Senaste värdet mot median och MAD × 1,4826 för de senaste 28 dagarna; utanför från |z| > 1; från sju värden, det senaste högst 2 dagar gammalt; spridningen har en nedre gräns per storhet; veckobelastningen mot de glidande veckosummorna för dag 7 till 34 bakåt. En dag utan pass räknas bara som uttryckligen angiven vilodag utan träning eller aktivitet. Bara helt kända veckor räknas; en pågående dag som ännu är öppen utelämnas",
       "note": "Den robusta skalan är statistisk standard; |z| > 1 och fönsterlängden är appens egna fastställelser. För HRV rekommenderar litteraturen logaritmerat RMSSD och ett glidande 7-dagarsmedelvärde i stället för enskilt värde (Plews et al. 2012, 2013); en version efter det skulle ligga närmare litteraturen men inte heller vara validerad."
     },
     "critical_speed_m_s": {

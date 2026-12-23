@@ -1208,7 +1208,6 @@
       "state": {
         "rest": "Hviledag – tæller som 0.",
         "restOverridden": "Hviledagen gælder ikke: der er registreret træning den dag, og træningen tæller.",
-        "noSession": "Ingen træning indtastet – regnes som 0.",
         "undocumented": "Intet noteret om træning endnu – tæller ikke som 0.",
         "activity": "Træning registreret uden pas i dagbogen – belastning ukendt."
       }

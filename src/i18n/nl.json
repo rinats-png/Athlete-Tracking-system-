@@ -1208,7 +1208,6 @@
       "state": {
         "rest": "Rustdag – telt als 0.",
         "restOverridden": "Rustdag vervallen: voor deze dag is training vastgelegd, de training telt.",
-        "noSession": "Geen training ingevoerd – gerekend als 0.",
         "undocumented": "Nog niets over training vastgelegd – telt niet als 0.",
         "activity": "Training vastgelegd zonder sessie in het dagboek – belasting onbekend."
       }

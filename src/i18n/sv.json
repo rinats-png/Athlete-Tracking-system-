@@ -1208,7 +1208,6 @@
       "state": {
         "rest": "Vilodag – räknas som 0.",
         "restOverridden": "Vilodagen gäller inte: träning är registrerad den dagen och träningen räknas.",
-        "noSession": "Ingen träning inlagd – räknas som 0.",
         "undocumented": "Inget noterat om träning än – räknas inte som 0.",
         "activity": "Träning registrerad utan pass i dagboken – belastningen okänd."
       }

@@ -236,7 +236,7 @@ test.describe('Übergreifende Steuerung', () => {
   test('Monotonie und Strain nach Foster 1998', () => {
     // Tageslasten 300, 0, 450, 300, 0, 600, 300 → Mittel 278,571; SD (durch n) 203,289 → 1,370
     const loads = [300, 0, 450, 300, 0, 600, 300]
-    const diary = loads.map((l, i) => ({ day: `2026-03-0${i + 1}`, sessions: l > 0 ? [{ durationMin: l / 5, rpe: 5 }] : [] })) as unknown as StoredDiaryEntry[]
+    const diary = loads.map((l, i) => ({ day: `2026-03-0${i + 1}`, sessions: l > 0 ? [{ durationMin: l / 5, rpe: 5 }] : [], restDay: l === 0 })) as unknown as StoredDiaryEntry[]
     const s = loadSummary(diary, '2026-03-07')
     expect(s.load7.value).toBe(1950)
     expect(s.monotony.value).toBeCloseTo(1.37, 2)

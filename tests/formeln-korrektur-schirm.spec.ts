@@ -24,7 +24,7 @@ test('Auswertung: alter Zirkelwert trägt den Hinweis, kein roher Schlüssel', a
 test('Belastung: ohne ganz erfasste Wochen steht, warum', async ({ page }) => {
   await saeen(page)
   await page.goto('/belastung')
-  await expect(page.getByTestId('load-needs-full-weeks')).toContainText('Einen Ruhetag setzt du im Tagebuch')
+  await expect(page.getByTestId('load-needs-full-weeks')).toContainText('nur als Ruhetag: im Tagebuch mit einem Tipp')
 })
 
 test('Profil: die Formeltexte erscheinen in der gewählten Sprache', async ({ page }) => {
@@ -49,7 +49,7 @@ test('Sprung trotz Lücke: «Belastung» sagt «mindestens» und gibt keine Entw
     const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
     const stand = '2026-10-01T10:00:00.000Z'
     const tag = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10)
-    s.athletes[0].diary = Array.from({ length: 37 }, (_, n) => ({ id: `d${n}`, createdAt: stand, updatedAt: stand, day: tag(n), sessions: n % 7 > 4 ? [] : [{ id: `s${n}`, durationMin: 60, rpe: n < 7 ? 10 : 5 }], weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' })).filter((_, n) => n !== 1)
+    s.athletes[0].diary = Array.from({ length: 37 }, (_, n) => ({ id: `d${n}`, createdAt: stand, updatedAt: stand, day: tag(n), restDay: n % 7 > 4, sessions: n % 7 > 4 ? [] : [{ id: `s${n}`, durationMin: 60, rpe: n < 7 ? 10 : 5 }], weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' })).filter((_, n) => n !== 1)
     localStorage.setItem('kydon.data.v1', JSON.stringify(s))
   })
   await page.goto('/belastung')
@@ -59,14 +59,14 @@ test('Sprung trotz Lücke: «Belastung» sagt «mindestens» und gibt keine Entw
 
 const gestern = () => new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)
 
-/** 37 Tage, an fünf von sieben eine Einheit; `gestern` ist ein Eintrag ohne Einheit (womöglich vergessen). */
+/** 37 Tage, an fünf von sieben eine Einheit; `gestern` ist als Ruhetag gesetzt (womöglich versehentlich). */
 async function mitRuhetagen(page: Page) {
   await openGuest(page)
   await page.evaluate(() => {
     const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
     const stand = '2026-10-01T10:00:00.000Z'
     const tag = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10)
-    s.athletes[0].diary = Array.from({ length: 37 }, (_, n) => ({ id: `d${n}`, createdAt: stand, updatedAt: stand, day: tag(n), sessions: n % 7 === 1 || n % 7 === 5 ? [] : [{ id: `s${n}`, durationMin: 60, rpe: 5 }], weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' }))
+    s.athletes[0].diary = Array.from({ length: 37 }, (_, n) => ({ id: `d${n}`, createdAt: stand, updatedAt: stand, day: tag(n), restDay: n % 7 === 1 || n % 7 === 5, sessions: n % 7 === 1 || n % 7 === 5 ? [] : [{ id: `s${n}`, durationMin: 60, rpe: 5 }], weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' }))
     localStorage.setItem('kydon.data.v1', JSON.stringify(s))
   })
 }
@@ -89,8 +89,8 @@ test('H3: die Sprungmeldung nennt ihre Bedingung, und «Belastung» zeigt die Ru
     const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
     const stand = '2026-10-01T10:00:00.000Z'
     const tag = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10)
-    // Laufende Woche doppelt so hoch; Tag 33 ist ein Eintrag ohne Einheit, womöglich vergessen.
-    s.athletes[0].diary = Array.from({ length: 40 }, (_, n) => ({ id: `d${n}`, createdAt: stand, updatedAt: stand, day: tag(n), sessions: n === 33 ? [] : [{ id: `s${n}`, durationMin: 60, rpe: n < 7 ? 10 : 5 }], weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' }))
+    // Laufende Woche doppelt so hoch; Tag 33 ist als Ruhetag gesetzt, womöglich versehentlich.
+    s.athletes[0].diary = Array.from({ length: 40 }, (_, n) => ({ id: `d${n}`, createdAt: stand, updatedAt: stand, day: tag(n), restDay: n === 33, sessions: n === 33 ? [] : [{ id: `s${n}`, durationMin: 60, rpe: n < 7 ? 10 : 5 }], weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' }))
     localStorage.setItem('kydon.data.v1', JSON.stringify(s))
   })
   await page.goto('/belastung')

@@ -8,7 +8,7 @@ export function loadSum(entries: StoredDiaryEntry[], endDay: string, days = 7): 
   return window(entries, endDay, days).reduce((sum, { entry }) => sum + (entry ? dayLoad(entry) : 0), 0)
 }
 
-/** Alle belegten Ruhetage: Eintrag ohne Einheit nach den Regeln von `loadDiary`. */
+/** Alle belegten Ruhetage: ausdrücklich erklärt und ohne Training (`loadDiary`). */
 export function documentedRestDays(entries: StoredDiaryEntry[], busy?: ReadonlySet<string>): Set<string> {
   return new Set(loadDiary(entries, busy).flatMap((e) => (e.sessions.length === 0 ? [e.day] : [])))
 }
@@ -21,7 +21,7 @@ export function documentedRestDays(entries: StoredDiaryEntry[], busy?: ReadonlyS
  * nicht. Als Beschreibung — «diese Woche war das 1,4-fache deiner letzten
  * vier» — ist er ehrlich und nützlich. Gerechnet wird nur, wenn alle 28 Tage
  * bis zum letzten abgeschlossenen Tag bekannt sind (`closedEnd`,
- * `knownDayLoad`): ein Ruhetag ist ein Eintrag ohne Einheit.
+ * `knownDayLoad`): ein Ruhetag zählt nur, wenn er erklärt ist.
  */
 export const CHRONIC_DAYS = 28
 

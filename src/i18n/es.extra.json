@@ -1974,7 +1974,7 @@
     "sleepRuleMinor": "Regla de KYDON, sin revisión científica: Para esta sola noche, menos de 8 h (hasta los 12 años, menos de 9 h) cuenta como «desfavorable». La agencia estadounidense CDC usa estos límites de horas para el sueño habitual."
   },
   "load": {
-    "gaps": "Faltan datos en {{weeks}} de las últimas 4 semanas (días sin datos: {{days}}; los últimos {{list}}). En el diario marcas un día de descanso con un toque, también después; una entrada sin sesión posterior a la primera sesión también cuenta como 0.",
+    "gaps": "Faltan datos en {{weeks}} de las últimas 4 semanas (días sin datos: {{days}}; los últimos {{list}}). Un día sin sesión solo cuenta como cero si es día de descanso: un toque en el diario, también después. Si hubo entrenamiento o actividad, anota la sesión.",
     "gapsShort": "Faltan datos en {{weeks}} de 4 semanas",
     "spikeUnchecked": "Por eso no se puede descartar una semana alta.",
     "restDays": "Contados como descanso (últimas {{weeks}} semanas): {{list}}",
@@ -2112,9 +2112,9 @@
     },
     "need": {
       "title": "Necesidad según la carga",
-      "level": "Nivel de carga {{level}}: de media {{minutes}} min de entrenamiento por día registrado ({{days}} de 7 días registrados).",
+      "level": "Nivel de carga {{level}}: de media {{minutes}} min de entrenamiento por día documentado (sesión o descanso: {{days}} de 7 días).",
       "noWeight": "Sin masa corporal no hay rango — el peso se registra en el diario.",
-      "noDiary": "Sin entradas en el diario en los últimos siete días, la carga es desconocida.",
+      "noDiary": "Sin sesión ni día de descanso en los últimos siete días, la carga es desconocida.",
       "eaten": "Comido hoy: {{value}} g",
       "source": "Rangos por kg de masa corporal según Thomas, Erdman & Burke (2016, documento de posición del ACSM) y Burke et al. (2011): hidratos de carbono 3–5 / 5–7 / 6–10 / 8–12 g/kg según el nivel. El nivel a partir de los minutos de entrenamiento es una convención de KYDON. Una referencia, no un objetivo — lo que comes lo decides tú.",
       "proteinSource": "Proteína: rango fijado por KYDON, basado en Morton et al. (2018, entrenamiento de fuerza). La Sociedad Internacional de Nutrición Deportiva indica 1,4–2,0 g/kg para la mayoría de las personas que entrenan (Jäger et al. 2017, CC BY 4.0).",
@@ -3138,7 +3138,7 @@
     "load": {
       "title": "Carga",
       "compare": "Media de las cuatro semanas anteriores: {{mean}} UA por semana.",
-      "noBaseline": "Para comparar, esta semana y las cuatro anteriores deben estar completas: un registro por día; sin sesión cuenta como descanso.",
+      "noBaseline": "Para comparar, esta semana y las cuatro anteriores deben estar completas: cada día una sesión o un día de descanso.",
       "note": "Carga de sesión según Foster (duración por esfuerzo). Una descripción, no un corredor."
     },
     "activity": {
@@ -3293,7 +3293,7 @@
     }
   },
   "weeklyReport": {
-    "days": "Días de la semana: entrenamiento {{trained}}, descanso {{rest}}, sin sesión {{noSession}}, nada anotado {{undocumented}}.",
+    "days": "Días de la semana: entrenamiento {{trained}}, descanso {{rest}}, nada anotado {{undocumented}}.",
     "eyebrow": "Informe semanal",
     "title": "Informe semanal",
     "intro": "A partir de los datos de la semana. Lo revisas, añades una frase y lo entregas tú; KYDON no envía nada.",
@@ -7447,7 +7447,7 @@
       "note": "El cálculo en sí es habitual en la literatura de sprint, pero primera frente a última serie se repite mal (Glaister et al. 2004, en sprints); qué caída se considera llamativa se fija aquí y necesita valores de referencia por deporte."
     },
     "load_spike": {
-      "formula": "Carga semanal (sRPE, 7 días) más de un 30 % por encima de la carga semanal media de las semanas anteriores (las últimas cuatro, al menos dos de ellas). Solo se comparan semanas en las que se conocen los siete días (un día de descanso es un registro sin sesión; la falta de registro y las sesiones sin RPE son desconocidas). Si el día actual sigue abierto, la semana termina ayer. Si faltan datos en la semana actual pero las cuatro semanas anteriores están completas, solo se avisa cuando las sesiones registradas por sí solas ya superan en más de un 30 % («al menos»). Un registro sin sesión solo cuenta como descanso a partir de la primera sesión, y nunca en días con entrenamiento o actividad",
+      "formula": "Carga semanal (sRPE, 7 días) más de un 30 % por encima de la carga semanal media de las semanas anteriores (las últimas cuatro, al menos dos de ellas). Solo se comparan semanas en las que se conocen los siete días (un día de descanso solo cuenta si se marca expresamente; la falta de registro y las sesiones sin RPE son desconocidas). Si el día actual sigue abierto, la semana termina ayer. Si faltan datos en la semana actual pero las cuatro semanas anteriores están completas, solo se avisa cuando las sesiones registradas por sí solas ya superan en más de un 30 % («al menos»). Un día sin sesión solo cuenta como día de descanso marcado expresamente, sin entrenamiento ni actividad",
       "note": "La carga de la sesión en sí está publicada (Foster 1998/2001). El umbral del 30 % lo fija esta aplicación para el aviso «revisar la carga»; no es un límite de riesgo de lesión, y no hay ninguno demostrado."
     },
     "durability_retention_pct": {
@@ -7459,17 +7459,17 @@
       "note": "Intervalos de trabajo de la especificación maestra Fuel Management v2.0, trasladados de los documentos de consenso a la disciplina y no comprobados en el texto primario. Cada regla lleva su objeto de evidencia; sin regla, la aplicación no muestra nada."
     },
     "load_monotony": {
-      "formula": "Carga de sesión = duración (min) × RPE de la sesión; monotonía = media de las cargas diarias / desviación típica en 7 días (los siete días, si no, sin valor); strain = carga semanal × monotonía. Un registro sin sesión solo cuenta como descanso a partir de la primera sesión, y nunca en días con entrenamiento o actividad",
-      "note": "El diario necesita los siete días con registro y RPE completo: un día que falta no es un día de descanso, un día de descanso es un registro sin sesión. El análisis de carrera usa la carga basada en el pulso; también ahí un día sin actividad solo es un día de descanso si consta como tal en el diario. Regla de KYDON, sin revisión científica: si los días varían menos del 5 % de la media, no hay valor. Desviación típica con n; la fuente no lo fija. Foster no da límites generales, solo reconocibles de forma individual.",
+      "formula": "Carga de sesión = duración (min) × RPE de la sesión; monotonía = media de las cargas diarias / desviación típica en 7 días (los siete días, si no, sin valor); strain = carga semanal × monotonía. Un día sin sesión solo cuenta como día de descanso marcado expresamente, sin entrenamiento ni actividad",
+      "note": "El diario necesita los siete días con registro y RPE completo: un día que falta no es un día de descanso, un día de descanso solo cuenta si se marca expresamente. El análisis de carrera usa la carga basada en el pulso; también ahí un día sin actividad solo es un día de descanso si consta como tal en el diario. Regla de KYDON, sin revisión científica: si los días varían menos del 5 % de la media, no hay valor. Desviación típica con n; la fuente no lo fija. Foster no da límites generales, solo reconocibles de forma individual.",
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115"
     },
     "acute_chronic_ratio": {
       "reference": "Crítica: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Diario: media de los últimos 7 días / media de los últimos 28 días (acoplado), solo si se conocen los 28 días (un día de descanso es un registro sin sesión; la falta de registro o una sesión sin RPE es desconocida); si el día actual sigue abierto, la ventana termina ayer. Carreras: carga de los últimos 7 días / media semanal de los 28 días anteriores (desacoplado), a partir de 35 días incluida la primera actividad, y solo si se conocen los 35 días (una actividad o un día de descanso anotado en el diario; como máximo el día actual está abierto). Un registro sin sesión solo cuenta como descanso a partir de la primera sesión, y nunca en días con entrenamiento o actividad",
+      "formula": "Diario: media de los últimos 7 días / media de los últimos 28 días (acoplado), solo si se conocen los 28 días (un día de descanso solo cuenta si se marca expresamente; la falta de registro o una sesión sin RPE es desconocida); si el día actual sigue abierto, la ventana termina ayer. Carreras: carga de los últimos 7 días / media semanal de los 28 días anteriores (desacoplado), a partir de 35 días incluida la primera actividad, y solo si se conocen los 35 días (una actividad o un día de descanso anotado en el diario; como máximo el día actual está abierto). Un día sin sesión solo cuenta como día de descanso marcado expresamente, sin entrenamiento ni actividad",
       "note": "Solo descriptivo, sin banda y sin semáforo. Impellizzeri et al. (2020): no hay pruebas de que regular el cociente evite lesiones; la forma acoplada genera correlaciones espurias (Lolli 2019). Las dos versiones del producto no son el mismo número."
     },
     "readiness_band": {
-      "formula": "Último valor frente a la mediana y MAD × 1,4826 de los últimos 28 días; fuera a partir de |z| > 1; a partir de siete valores, el último de 2 días de antigüedad como máximo; la dispersión tiene un límite inferior por magnitud; carga semanal frente a las sumas semanales móviles de los días 7 a 34 hacia atrás. Un registro sin sesión solo cuenta como descanso a partir de la primera sesión, y nunca en días con entrenamiento o actividad. Solo cuentan semanas completamente conocidas; se omite el día en curso aún abierto",
+      "formula": "Último valor frente a la mediana y MAD × 1,4826 de los últimos 28 días; fuera a partir de |z| > 1; a partir de siete valores, el último de 2 días de antigüedad como máximo; la dispersión tiene un límite inferior por magnitud; carga semanal frente a las sumas semanales móviles de los días 7 a 34 hacia atrás. Un día sin sesión solo cuenta como día de descanso marcado expresamente, sin entrenamiento ni actividad. Solo cuentan semanas completamente conocidas; se omite el día en curso aún abierto",
       "note": "La escala robusta es estándar estadístico; |z| > 1 y la longitud de la ventana las fija esta aplicación. Para la VFC la literatura recomienda el RMSSD logarítmico y una media móvil de 7 días en lugar del valor aislado (Plews et al. 2012, 2013); una versión así estaría más cerca de la literatura, pero tampoco estaría validada."
     },
     "critical_speed_m_s": {

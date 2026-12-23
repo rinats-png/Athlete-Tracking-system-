@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { HatchPattern, useHatchId, useMeasuredWidth } from '@/components/charts/marks'
-import { dayLoad, localDay, trainingDayState, window as diaryWindow } from '@/domain/diary'
+import { dayLoad, trainingDayState, window as diaryWindow } from '@/domain/diary'
 import { formatNumber } from '@/lib/format'
 import type { StoredDiaryEntry } from '@/lib/store/localStore'
 import type { AppLocale } from '@/types/domain'
@@ -44,8 +44,10 @@ export function DiaryStrip({
   const H = height
   const PAD = 4
   const list = diaryWindow(entries, endDay, days)
-  const values = list.map(({ entry }) =>
-    entry == null ? null : metric === 'load' ? dayLoad(entry) : (entry[metric] ?? null),
+  // Bei der Last ist nur belegt, was eine Einheit oder einen erklärten Ruhetag trägt.
+  const states = metric === 'load' ? list.map(({ day }) => trainingDayState(entries, day, busy)) : null
+  const values = list.map(({ entry }, i) =>
+    entry == null ? null : metric !== 'load' ? (entry[metric] ?? null) : entry.sessions.length > 0 ? dayLoad(entry) : states![i] === 'rest' ? 0 : null,
   )
   const present = values.filter((v): v is number => v != null)
   const max = present.length ? Math.max(...present) : 1
@@ -75,8 +77,8 @@ export function DiaryStrip({
         {list.map(({ day, entry }, i) => {
           const v = values[i]
           const x0 = PAD + i * slot
-          // Bei der Last steht dabei, warum ein Tag 0 ist: Ruhetag, ohne Einheit oder ungeklärt.
-          const state = metric === 'load' && entry && entry.sessions.length === 0 ? trainingDayState(entries, day, localDay(), busy) : null
+          // Ein Tag ohne Einheit sagt, ob er Ruhetag ist oder ungeklärt.
+          const state = states && entry && entry.sessions.length === 0 ? states[i] : null
           const title = entry
             ? `${day}: ${state ? t(`diary.restDay.state.${state === 'trained' ? 'activity' : state}`) : v == null ? '—' : formatNumber(v, locale, digits)}`
             : `${day}: ${t('diary.strip.gap')}`

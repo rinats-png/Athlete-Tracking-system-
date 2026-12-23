@@ -347,7 +347,7 @@ test.describe('Belastung', () => {
     const r = rng(14)
     for (let run = 0; run < 100; run++) {
       const x = [...Array(7)].map(() => Math.min(int(r, 0, 800), 600))
-      const s = loadSummary(x.map((l, i) => (l === 0 ? entry(add(TODAY, -i), []) : loadEntry(add(TODAY, -i), l))), TODAY)
+      const s = loadSummary(x.map((l, i) => (l === 0 ? entry(add(TODAY, -i), [], { restDay: true }) : loadEntry(add(TODAY, -i), l))), TODAY)
       const m = avg(x)
       const sd = Math.sqrt(avg(x.map((v) => (v - m) ** 2)))
       // Heute ohne Einheit ist der Tag offen; das Fenster endet dann gestern.
@@ -363,7 +363,7 @@ test.describe('Belastung', () => {
     const r = rng(15)
     for (let run = 0; run < 80; run++) {
       const loads = [...Array(28)].map(() => int(r, 0, 600))
-      const diary = loads.map((l, i) => (l ? loadEntry(add(TODAY, -i), l) : entry(add(TODAY, -i))))
+      const diary = loads.map((l, i) => (l ? loadEntry(add(TODAY, -i), l) : entry(add(TODAY, -i), [], { restDay: true })))
       if (sum(loads) === 0 || loads[0] === 0) continue
       near(diaryAcuteChronic(diary, TODAY), sum(loads.slice(0, 7)) / 7 / (sum(loads) / 28), 1e-12)
     }

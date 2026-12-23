@@ -65,7 +65,7 @@ const vorTagen = (n: number) => new Date(Date.parse(`${HEUTE}T12:00:00Z`) - n * 
 const tagebuch = (fehlt: number[] = []) =>
   Array.from({ length: 40 }, (_, i) => i)
     .filter((i) => !fehlt.includes(i))
-    .map((i) => ({ id: `d${i}`, day: vorTagen(i), sessions: i % 7 > 4 ? [] : [{ durationMin: 60, rpe: 5 }] }) as unknown as StoredDiaryEntry)
+    .map((i) => ({ id: `d${i}`, day: vorTagen(i), sessions: i % 7 > 4 ? [] : [{ durationMin: 60, rpe: 5 }], restDay: i % 7 > 4 }) as unknown as StoredDiaryEntry)
 const rueckblick = (diary: StoredDiaryEntry[]) =>
   weekReview({ diary, results: [], reminders: { enabled: false } as never }, new Date(`${HEUTE}T12:00:00`)).load
 
