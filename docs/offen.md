@@ -27,12 +27,18 @@ Stand: 23. Dezember 2026
 | Laufende Einheiten gelöschter Personen endeten zu früh oder ohne Hinweis (B1, B2, B12): behoben auf `cloud/p0-gesamt` | Fremdprüfung |
 | **Bezahlen, Abo verwalten, Tarif wechseln, Konto löschen sind in der ausgelieferten App gestört.** Am 23.12. am gehosteten Dienst gemessen, nur lesend: `delete-account`, `create-checkout`, `billing-portal`, `change-plan` erlauben `apikey` und `x-client-info` nicht; der Browser blockiert die Anfrage. `push` ist in Ordnung, `phrase` ist nicht eingerichtet (404). Behebung: Kopfzeilen ergänzen und die vier Funktionen neu einspielen | **Betreiber: Freigabe zum Einspielen**, sobald die Behebung geprüft ist |
 | Externes Paket «Formelvergleich V2»: lag dem Auftrag vom 23.12. nicht lesbar bei | Betreiber |
-| Freigabe an den Trainer: Bei unklarer Einwilligung endet sie mit dem ersten Abgleich, schon vor der Antwort, und muss erneuert werden. «Endgültig löschen» beendet jede Freigabe aus der alten App. Einverstanden? | Betreiber |
-| Ohne Einstufungen bleiben Netzdiagramm und Rangfolge der Lücken leer. So lassen? | Betreiber (Produkt) |
+| Freigabe an den Trainer bei unklarer Einwilligung: **entschieden 23.12.**, erneute ausdrückliche Zustimmung | mit dem Abgleich |
+| Netzdiagramm, Leistungsprofil, Schwächenanalyse: **entschieden 23.12.**, bleiben und werden weiterentwickelt; fünf getrennte Auswertungsarten für 161 Tests | `cloud/b-bewertung`, `cloud/b-entwicklung`, `cloud/b-profil` |
 | Referenzen, technische Reste: CSV-Import ohne Grenzprüfung; ein alter Versuch bleibt nach einer Korrektur «bester»; Schlüssel `reps` doppelt in 8 Sprachdateien | Sitzung Referenzen |
 | A14-5: Ab dem zweiten Besuch beginnt eine Seite nicht oben, sondern an der alten Rollposition. Behoben auf `cloud/s-design-konto` | Übernahme des Designs |
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
-| Feld «Ruhetag» mit einem Tipp? (Abschnitt unten; braucht eine Migration) | Betreiber |
+| Ruhetag mit einem Tipp: **entschieden 23.12.**, wird gebaut (Schema 55); Ruhetag, fehlender Tag und Belastung null getrennt | `cloud/b-ruhetag` |
+| Ungesendetes beim Abmelden (K-043): **entschieden 23.12.**, geschützt und kontogebunden aufbewahren | `cloud/p0-kontobindung`, nach dem Abgleich |
+| Alte App-Fassungen nach der Auslieferung kontrolliert abweisen: **entschieden 23.12.**, Konzept in Arbeit | Sitzung Supabase |
+| Drei Migrationen mit Rückweg, 90-Tage-Aufbewahrung getrennt bewerten: **entschieden 23.12.** | Sitzung Supabase |
+| Vier Punktwerte ohne Quelle: **entschieden 23.12.**, ausblenden, Alternativen suchen | `cloud/b-punktwerte`, `cloud/b-recherche` |
+| 37 ungeprüfte Trainingsregeln: **entschieden 23.12.**, keine automatische Empfehlung; Methoden bleiben von Hand einstellbar. Die Auslieferung setzt den Vorschauschalter, er allein hält sie nicht zurück | `cloud/b-methoden-regeln` |
+| Echtes iPhone: App installieren, Flugmodus, neu öffnen | externer Prüffall, Betreiber |
 | Hängt die kleine Startdatei `theme-init.js`, startet die App nicht. Abhilfe wäre, sie mit Prüfsumme in die Seite zu schreiben; das ändert die Sicherheitskopfzeile (`public/_headers`) | Betreiber |
 | Vier Punktwerte ohne Quelle (Griff, Laufökonomie, Radschwelle, Schwimmtechnik): behalten oder ausblenden? | Betreiber |
 | Alte App (fcb5f5c8): Dort gelöschte Befunde kehren nach dem Aktualisieren zurück (A1), ebenso nach einem Widerruf (A3) | P0, vor der Auslieferung |
