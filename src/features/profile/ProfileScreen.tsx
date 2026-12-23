@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { Fragment, lazy, Suspense, useState } from 'react'
 import { AthleteContext } from './AthleteContext'
 import { SportsPanel } from './SportsPanel'
 import { GoalPanel } from './GoalPanel'
@@ -55,10 +55,17 @@ export function ProfileScreen() {
   const athleteName = athletes.find((a) => a.id === activeAthleteId)?.name.trim()
 
   const latestWeight = data.biometrics.find((b) => b.bodyWeightKg != null)
-  const [weight, setWeight] = useState<number | null>(latestWeight?.bodyWeightKg ?? null)
-  // Freiwillig und ohne Vorbelegung: ein Körperfettwert gilt für den Tag
-  // seiner Messung, nicht für jedes spätere Wiegen.
-  const [bodyFat, setBodyFat] = useState<number | null>(null)
+  // Eingaben gehören Person und Tag; unberührt zeigen die Felder den Bestand. Ein
+  // Körperfettwert gilt nur für den Tag seiner Messung.
+  const owner = `${activeAthleteId}|${localDay()}`
+  // Das Profil stellt die Person selbst zur Auswahl: Suche und Liste bleiben stehen
+  // (screenKeyFor), was zur Person gehört, beginnt mit ihr neu.
+  const person = activeAthleteId
+  const [weightInput, setWeightInput] = useState<{ owner: string; value: number | null } | null>(null)
+  const [fatInput, setFatInput] = useState<{ owner: string; value: number | null } | null>(null)
+  const todaysFat = data.biometrics.find((b) => b.measuredOn === localDay())?.bodyFatPercent ?? null
+  const weight = weightInput?.owner === owner ? weightInput.value : (latestWeight?.bodyWeightKg ?? null)
+  const bodyFat = fatInput?.owner === owner ? fatInput.value : todaysFat
   const [confirmReset, setConfirmReset] = useState(false)
   const [importError, setImportError] = useState<string | null>(null)
   const [intro, setIntro] = useState(() => introEnabled())
@@ -117,7 +124,7 @@ export function ProfileScreen() {
       {/* grid-cols-1 = minmax(0,1fr): bei großer Systemschrift darf die Karte
           nicht auf die Mindestbreite des Datumsfelds wachsen (R7, 200 % Text). */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Panel>
+        <Panel key={person}>
           <PanelHeader title={t('profile.person')} subtitle={t('profile.personHint')} />
           <div className="space-y-4 px-4 py-4">
             <label className="block">
@@ -196,14 +203,14 @@ export function ProfileScreen() {
         </Panel>
 
         <div className="space-y-4">
-          <Panel>
+          <Panel key={`koerper-${person}`}>
             <PanelHeader title={t('profile.bodyWeight')} note={t('profile.bodyWeightHint')} />
             <div className="space-y-3 px-4 py-4">
               <NumberField
                 label={t('dashboard.bodyWeight')}
                 unit="kg"
                 value={weight}
-                onChange={setWeight}
+                onChange={(value) => setWeightInput({ owner, value })}
                 min={20}
                 max={400}
                 step={0.1}
@@ -215,7 +222,7 @@ export function ProfileScreen() {
                 label={t('profile.bodyFat')}
                 unit="%"
                 value={bodyFat}
-                onChange={setBodyFat}
+                onChange={(value) => setFatInput({ owner, value })}
                 min={0}
                 max={70}
                 step={0.1}
@@ -225,15 +232,17 @@ export function ProfileScreen() {
                 size="md"
                 className="w-full"
                 disabled={weight == null || (bodyFat != null && (bodyFat < 0 || bodyFat > 70))}
-                onClick={() =>
-                  weight != null &&
+                onClick={() => {
+                  if (weight == null) return
+                  const day = localDay()
                   saveBiometric({
-                    measuredOn: localDay(),
+                    measuredOn: day,
                     bodyWeightKg: weight,
-                    bodyFatPercent: bodyFat,
+                    // Über Mitternacht offen: das Feld von gestern gilt nicht für heute.
+                    bodyFatPercent: owner.endsWith(day) ? bodyFat : (data.biometrics.find((b) => b.measuredOn === day)?.bodyFatPercent ?? null),
                     restingHr: data.profile.restingHr,
                   })
-                }
+                }}
               >
                 {t('profile.saveWeight')}
               </Button>
@@ -256,7 +265,7 @@ export function ProfileScreen() {
             </div>
           </Panel>
 
-          <Panel data-testid="competition-settings">
+          <Panel key={`wettkampf-${person}`} data-testid="competition-settings">
             <PanelHeader title={t('profile.competition.title')} note={t('profile.competition.hint')} />
             <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
               <label className="block">
@@ -299,7 +308,7 @@ export function ProfileScreen() {
             )}
           </Panel>
 
-          <Panel data-testid="weekly-target-settings">
+          <Panel key={`wochenziel-${person}`} data-testid="weekly-target-settings">
             <PanelHeader title={t('profile.weeklyTarget.title')} note={t('profile.weeklyTarget.hint')} />
             <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
               <NumberField
@@ -362,7 +371,7 @@ export function ProfileScreen() {
             <div className="space-y-3 px-4 py-4">
               <AnalyticsConsentSetting />
               <AiConsentSetting />
-              <SensitiveConsentSetting />
+              <SensitiveConsentSetting key={person} />
               <p className="flex gap-2 text-[13px] leading-relaxed text-ink-secondary">
                 <ShieldCheck size={16} className="mt-px shrink-0 text-accent-text" aria-hidden />
                 <span>{t('profile.privacy')}</span>
@@ -524,9 +533,10 @@ export function ProfileScreen() {
             </div>
           </Panel>
 
-          <SportsPanel />
-
-          <GoalPanel />
+          <Fragment key={`sport-${person}`}>
+            <SportsPanel />
+            <GoalPanel />
+          </Fragment>
 
           <Panel>
             <PanelHeader title={t('historyHome.reminders')} />
@@ -540,13 +550,12 @@ export function ProfileScreen() {
             </div>
           </Panel>
 
-          <AthleteContext />
-
-          <BodyCompositionPanel locale={locale} />
-
-          <TrainingFocuses locale={locale} />
-
-          <AthleteNotes locale={locale} />
+          <Fragment key={`kontext-${person}`}>
+            <AthleteContext />
+            <BodyCompositionPanel locale={locale} />
+            <TrainingFocuses locale={locale} />
+            <AthleteNotes locale={locale} />
+          </Fragment>
 
           <AccountPanel />
 

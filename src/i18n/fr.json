@@ -263,7 +263,7 @@
     "throwsB": "Projections série B",
     "throwsC": "Projections série C",
     "hrEnd": "FC immédiatement après",
-    "hrAfter1min": "FC après 1 min",
+    "hrAfter1min": "Fréquence cardiaque après 1 min",
     "gripKg": "Force de préhension droite",
     "gripLeftKg": "Force de préhension gauche",
     "repsFirst30": "Dont dans les 30 premières s",
@@ -395,7 +395,6 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Développé 10RM",
     "hrEndBpm": "Fréquence cardiaque à la fin",
-    "hrAfter1min": "Fréquence cardiaque après 1 min",
     "hrAfter60Bpm": "Fréquence cardiaque après 60 s",
     "successfulAttempts": "Essais réussis",
     "posture": "Position du corps",
@@ -403,13 +402,15 @@
     "takeOff": "Appel",
     "punchType": "Type de coup",
     "bodySide": "Côté du corps",
-    "pullGrip": "Prise"
+    "pullGrip": "Prise",
+    "turnLeftS": "Temps, demi-tour sur la jambe gauche",
+    "turnRightS": "Temps, demi-tour sur la jambe droite"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Force relative",
-    "sinclair_points": "Points Sinclair",
+    "sinclair_points": "Estimation Sinclair (un seul mouvement, coefficients 2021–2024)",
     "avg_pace_s_per_500m": "Allure par 500 m",
     "avg_power_w": "Puissance moyenne",
     "watts_per_kg": "Watts par kg",
@@ -493,7 +494,20 @@
     "run_taper_projection": "Projection de forme en affûtage",
     "lactate_threshold_4mmol": "Seuil lactique 4 mmol/l",
     "readiness_band": "Disponibilité par rapport à ta propre plage",
-    "e1rm_block_compare": "Comparaison de blocs e1RM"
+    "e1rm_block_compare": "Comparaison de blocs e1RM",
+    "reps": "Répétitions",
+    "durationSeconds": "Temps",
+    "peakForceN": "Force maximale",
+    "reboundHeightCm": "Hauteur de saut",
+    "hopDistanceCm": "Distance de saut, côté le plus faible (cm)",
+    "limbSymmetryIndex": "Côté le plus faible en % du plus fort",
+    "meanSprintTimeS": "Temps moyen des sprints (s)",
+    "rsaDecrementPercent": "Baisse de performance sur les sprints (%)",
+    "total5RmKg": "Somme des trois 5RM (kg)",
+    "hrDropBpm": "Baisse de la fréquence cardiaque (bpm)",
+    "total3RmKg": "Somme des trois 3RM (kg)",
+    "total10RmKg": "Somme des trois 10RM (kg)",
+    "slowerSideTimeS": "Temps, côté le plus lent (s)"
   },
   "categoriesShort": {
     "endurance": "Endurance",
@@ -515,7 +529,8 @@
     "deviceRequired": "Pour ce test, le résultat dépend de l'appareil. Note lequel a été utilisé — sinon la valeur ne sera pas comparable plus tard.",
     "notANumber": "Nombre non valide ou ambigu – p. ex. {{example}}",
     "date": "Saisis une date valide",
-    "choice": "Veuillez choisir une des options"
+    "choice": "Veuillez choisir une des options",
+    "flightPerJump": "Plus d’1 s de vol par saut est impossible. Vérifie le nombre de sauts et le temps de vol."
   },
   "attempts": {
     "title": "Tentatives",
@@ -540,7 +555,8 @@
       "line_missed": "Invalide : ligne manquée",
       "equipment": "Invalide : matériel",
       "other": "Invalide : autre motif"
-    }
+    },
+    "hintSides": "Chaque ligne est un essai par côté (essai 1, 2, 3). Le meilleur ou la moyenne compte pour chaque côté, et tous les essais sont conservés. Si un seul côté n’est pas valide, laisse son champ vide."
   },
   "quality": {
     "status": {
@@ -615,14 +631,14 @@
   },
   "emphasis": {
     "title": "Priorité",
-    "volume": "{{minSessions}}–{{maxSessions}} séances par semaine, retest après {{minWeeks}}–{{maxWeeks}} semaines",
+    "volume": "Règle KYDON, non vérifiée scientifiquement : nouvelle mesure après {{minWeeks}}–{{maxWeeks}} semaines.",
     "verifyWith": "Vérifier avec : {{tests}}",
     "confidence": {
-      "high": "Bien étayé",
-      "medium": "Partiellement étayé",
-      "low": "Faiblement étayé"
+      "high": "Axe mesuré au moins trois fois",
+      "medium": "Axe mesuré deux fois",
+      "low": "Axe mesuré une fois au plus"
     },
-    "disclaimer": "Une recommandation de performance, pas un avis médical ni un plan d'entraînement. Sont nommées les qualités de l'axe et un volume sous forme de fourchette — pas d'exercices, de séries ni de répétitions. Les fenêtres de temps sont un réglage par défaut de cette app, pas une prescription de la littérature.",
+    "disclaimer": "Une recommandation de performance, pas un avis médical ni un plan d'entraînement. Seules les qualités de l'axe sont nommées, sans volume, exercices, séries ni répétitions.",
     "focus": {
       "explosiveStrength": "Force explosive",
       "jumpTechnique": "Technique de saut",
@@ -833,7 +849,8 @@
     "setMain": "Définir comme sport principal",
     "isMain": "Sport principal",
     "isAdditional": "Sport secondaire",
-    "profileTitle": "Profil de performance {{sport}}"
+    "profileTitle": "Profil de performance {{sport}}",
+    "rationaleNote": "Appréciation de KYDON, non vérifiée scientifiquement."
   },
   "testCard": {
     "lastValue": "Dernier résultat",
@@ -1077,6 +1094,7 @@
     "noDiscipline": "Sans discipline choisie, il n'y a pas d'exigence pour lire le profil. Choisis-en une dans ton profil.",
     "tooFew": "Dès qu'un axe de ta discipline est couvert, ceci montre où le temps est le mieux placé.",
     "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :",
+    "pending": "KYDON n'a pas encore de mesure pour cela :",
     "unweighted": "Axes mesurés sans niveau d'exigence, donc non classés :",
     "where": "L'app dit où le temps est le mieux placé. Ce que tu y fais est ton affaire — avec ton entraîneur.",
     "all": "Classement complet",
@@ -1250,6 +1268,8 @@
       "repeatSet": "Répéter la série",
       "newSet": "Série vide",
       "e1rmUnsure": "(incertain au-delà de 10 rép. + RIR, pas un record)",
+      "rirOver5": "Plus de 5 en réserve : pas d’estimation d’e1RM",
+      "noReserve": "Réserve non indiquée, calculé jusqu’à la limite",
       "duration": "Durée",
       "rpe": "Effort (RPE 1–10)",
       "toDiary": "Entre dans le journal de ce jour comme séance de {{load}} AU.",

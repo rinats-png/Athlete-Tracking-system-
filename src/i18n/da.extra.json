@@ -167,7 +167,7 @@
       "noData": "Der findes ingen måling for denne akse i gruppen.",
       "print": "Udskriv rapport",
       "generated": "Oprettet den {{date}}",
-      "medianHint": "Median frem for gennemsnit: en enkelt outlier flytter gennemsnittet mere, end en træningsblok flytter gruppen."
+      "medianHint": "Median frem for gennemsnit: en enkelt outlier flytter gennemsnittet."
     }
   },
   "testDay": {
@@ -528,7 +528,12 @@
     "soloTitle": "Gruppetesten hører til trænertilstand",
     "soloBody": "I trænertilstand administrerer du flere atleter og kan teste dem ved én station efter tur.",
     "toKiosk": "Registrér i kioskfunktion",
-    "otherMethod": "Anden eller manglende målemetode, ikke medregnet"
+    "otherMethod": "Anden eller manglende målemetode, ikke medregnet",
+    "openFields_one": "Obligatoriske felter, der mangler: {{count}}",
+    "openFields_other": "Obligatoriske felter, der mangler: {{count}}",
+    "otherRounds": "Andet eller manglende antal runder eller andre betingelser, ikke medregnet",
+    "forRounds_one": "for {{count}} runde",
+    "forRounds_other": "for {{count}} runder"
   },
   "coachDash": {
     "title": "Trænerområde",
@@ -565,13 +570,13 @@
       "intro": "Atleter × akser, mod disciplinens krav. Hvor halvdelen af gruppen ligger under kravet, vises det ovenfor som et mønster.",
       "open": "åben",
       "pattern": "Gruppens mønster",
-      "patternBody": "{{open}} af {{covered}} ligger under kravet på “{{axis}}”. Det er ikke {{open}} enkeltfund — det er et udsagn om programmet.",
+      "patternBody": "{{open}} af {{covered}} ligger under kravet på “{{axis}}”.",
       "noPattern": "Intet mønster: ingen akse, hvor mindst {{min}} atleter og halvdelen af de indplacerede ligger under kravet.",
       "noReference": "ingen reference",
       "general": "Ingen disciplin",
       "athletes_one": "{{count}} atlet",
       "athletes_other": "{{count}} atleter",
-      "method": "Åben betyder: disciplinens krav fra {{req}} og percentil under {{score}}. Mønster fra {{min}} atleter og halvdelen af de indplacerede. Nævneren står altid ved siden af. Heatmappet viser mønstret; hvad man gør med det, er trænerens afgørelse.",
+      "method": "Åben betyder: disciplinens krav fra {{req}} og percentil under {{score}}. KYDON-regel, ikke videnskabeligt efterprøvet: Et mønster betyder mindst {{min}} atleter og halvdelen af de indplacerede. Nævneren står altid ved siden af. Heatmappet viser mønstret; hvad man gør med det, er trænerens afgørelse.",
       "empty": "Når to atleter er målt, vises heatmappet her."
     },
     "proof": {
@@ -993,7 +998,7 @@
     },
     "balance": "Balance",
     "balanceHint": "Gab mellem den stærkeste og den svageste målte akse.",
-    "balanceTooFew": "Dette kræver mindst to belagte akser.",
+    "balanceTooFew": "Dette kræver mindst to akser med måleværdier.",
     "strongest": "Stærkeste akse",
     "weakest": "Svageste akse",
     "spread": "Gab",
@@ -1200,7 +1205,7 @@
   },
   "evidence": {
     "title": "Metodeevidens",
-    "hint": "Ikke en referenceværdi. En registerpost dokumenterer, at en metode måles på denne måde i registreret forskning — ikke at der findes en norm for den, og intet om studiets kvalitet eller effekt.",
+    "hint": "Ikke en referenceværdi. En registerpost viser, at et mål registreres i registreret forskning — ikke nødvendigvis med denne fremgangsmåde, ikke at der findes en norm for det, og intet om studiets kvalitet eller effekt.",
     "outcomes": "Registrerede mål",
     "caveat": "Bemærk",
     "open": "Åbn studie",
@@ -1677,9 +1682,9 @@
     "sample_one": "fra {{count}} værdi",
     "sample_other": "fra {{count}} værdier",
     "confidence": {
-      "LOW": "lav konfidens",
-      "MEDIUM": "middel konfidens",
-      "HIGH": "god konfidens"
+      "LOW": "Datamængde: lille",
+      "MEDIUM": "Datamængde: middel",
+      "HIGH": "Datamængde: stor"
     },
     "warning": {
       "insufficient_data": "ingen værdi endnu — datagrundlaget rækker ikke",
@@ -2043,7 +2048,7 @@
       "largestShare": "Største tidsandel: {{station}} — en beskrivelse, endnu ikke et fund.",
       "share": "{{pct}} % af den samlede tid",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Løbefaldet sammenligner løb 7–8 med løb 1–2. Kun simuleringer med samme forudsætninger sammenlignes. KYDON-regel, ikke videnskabeligt gennemgået: En vurdering gives fra seks simuleringer på forskellige dage og kun, hvis de to seneste afviger til samme side fra medianen af de tidligere (uden disse to). Afvigelsen skal være større end din sædvanlige variation, på stationerne mindst 3 %."
+      "method": "Løbefaldet sammenligner løb 7–8 med løb 1–2. Kun simuleringer med samme forudsætninger sammenlignes. KYDON-regel, ikke videnskabeligt efterprøvet: En vurdering gives fra seks simuleringer på forskellige dage og kun, hvis de to seneste afviger til samme side fra medianen af de tidligere (uden disse to). Afvigelsen skal være større end din sædvanlige variation, på stationerne mindst 3 %."
     },
     "combat": {
       "title": "Kampsportsrunder",
@@ -2051,7 +2056,7 @@
       "decay": "Sidste mod første runde: −{{pct}} % · {{date}}",
       "decayUp": "Sidste mod første runde: +{{pct}} % · {{date}}",
       "aria": "Aktioner pr. runde som søjler",
-      "method": "KYDON-regel, ikke videnskabeligt gennemgået: Rundefaldet sammenligner sidste runde med den første, fra tre runder. En vurdering gives fra seks målinger på forskellige dage med samme forudsætninger og kun, hvis de to seneste afviger til samme side, mere end din sædvanlige variation."
+      "method": "KYDON-regel, ikke videnskabeligt efterprøvet: Rundefaldet sammenligner sidste runde med den første, fra tre runder. En vurdering gives fra seks målinger på forskellige dage med samme forudsætninger og kun, hvis de to seneste afviger til samme side, mere end din sædvanlige variation."
     }
   },
   "fueling": {
@@ -2321,15 +2326,15 @@
       "too_short": "For få brugbare slag til en vurdering — mål venligst igen."
     },
     "noContact": "Ingen hudkontakt — ret bæltet til, fugt elektroderne.",
-    "method": "RMSSD efter Task Force (1996), udbredt i træningsstyring (Plews et al. 2013), pålidelig fra ét minut (Esco & Flatt 2014). Artefakter: intervaller uden for 300–2000 ms eller et spring på mere end 20 % i forhold til det forrige slag — en almindelig fastsættelse, ikke en norm.",
+    "method": "RMSSD efter Task Force (1996), udbredt i træningsstyring (Plews et al. 2013). Artefakter: intervaller uden for 300–2000 ms eller et spring på mere end 20 % i forhold til det forrige slag — en almindelig fastsættelse, ikke en norm. KYDON-regel, ikke videnskabeligt efterprøvet: De første 30 sekunder tæller ikke. Der analyseres mindst ét minut.",
     "straps": {
-      "title": "Hvilke bælter virker",
+      "title": "Hvilke bælter der som regel virker",
       "why": "Alle Bluetooth-bælter leverer puls. Til HRV kræves intervallerne mellem hjerteslagene — dem sender kun brystbælter med EKG-elektroder.",
       "hrOnly": "kun puls",
+      "unchecked": "Ikke kontrolleret af KYDON: oplysninger om enheder kan være forældede. Producentens oplysning gælder.",
       "browsers": "Forbindelse via Web Bluetooth: Chrome eller Edge på Android, Windows, macOS, Linux. Ikke i Safari på iPhone og iPad.",
       "hrv": "HRV + puls",
-      "watch": "Sportsure i tilstanden «send puls»",
-      "recommended": "Anbefalet"
+      "watch": "Sportsure i tilstanden «send puls»"
     },
     "cancel": "Annuller",
     "unsupported": {
@@ -2356,7 +2361,7 @@
     "linkTitle": "Mål HRV med brystbælte",
     "connecting": "Vælg dit bælte i browserdialogen …",
     "strapNote": {
-      "budget": "Billigt, leverer som regel slagintervaller; kvaliteten svinger mere.",
+      "budget": "Billigt. Tjek før køb, at bæltet sender slagintervaller.",
       "dualBluetooth": "To Bluetooth-forbindelser samtidig — ur og KYDON sammen.",
       "singleBluetooth": "Kun én Bluetooth-forbindelse: afbryd først forbindelsen til uret.",
       "antPlus": "Sender via ANT+ til uret, Bluetooth forbliver fri til KYDON.",
@@ -2527,7 +2532,8 @@
       "band": "Kunstig prøve",
       "bandText": "{{runs}} kunstige løb med {{fps}} billeder/s og {{noise}} px støj; {{found}} af {{expected}} isæt fundet.",
       "bandConditions": "Efterlignet som i denne video: {{missing}} % manglende billeder, {{uncertain}} % usikkert genkendte ben.",
-      "bandFrontal": "{{runs}} kunstige løb forfra/bagfra med {{fps}} billeder/s og {{noise}} px støj; {{found}} analyseret."
+      "bandFrontal": "{{runs}} kunstige løb forfra/bagfra med {{fps}} billeder/s og {{noise}} px støj; {{found}} analyseret.",
+      "noBand": "KYDON-regel, ikke videnskabeligt efterprøvet: Er billedpunkterne for urolige eller for usikre, eller mangler der for mange billeder, viser vi ingen værdi. Ellers ville fejlmargenen blive for smal."
     },
     "demo": {
       "button": "Eksempel med en kunstig løber",
@@ -2539,7 +2545,7 @@
       "apply": "Analyser igen",
       "captureWhy": "Kun nødvendigt, hvis videoen afspilles i slowmotion, og filen ikke angiver optagehastigheden. Alle tider omregnes så til realtid.",
       "effective": "Effektiv billedhastighed",
-      "effectiveSub": "læste billeder pr. sekund realtid, huller medregnet; median afstand: {{nominal}} billeder/s",
+      "effectiveSub": "læste billeder pr. sekund realtid, huller medregnet; billedafstanden uden huller svarer til {{nominal}} billeder/s",
       "missing": "Manglende billeder",
       "missingSub": "{{missing}} billeder i {{gaps}} huller; uden genkendt person: {{noPerson}}",
       "intervals": "Udsving i billedafstande",
@@ -2649,7 +2655,7 @@
     },
     "pelvic": {
       "title": "Bækkenskævhed, udsving",
-      "sub": "billedvinkel af hoftelinjen, gennemsnitlig bevægelse over {{n}} dobbeltskridt; et skråt kamera forstørrer den op til 19 % – med i fejlen"
+      "sub": "Hoftelinjens billedvinkel, gennemsnitlig bevægelse over {{n}} dobbeltskridt. KYDON-regel, ikke videnskabeligt efterprøvet: Et skråt kamera gør vinklen for stor. Derfor regner vi med op til 39 % fejl."
     },
     "sections": {
       "title": "Start og slut i videoen",
@@ -2781,11 +2787,11 @@
       },
       "week": {
         "title": "Ugevolumen",
-        "sub": "Kilometer pr. uge og hvor ofte du når dit ugemål",
+        "sub": "Kilometer pr. uge og uger med mindst tre løb",
         "noGoal": "Intet ugemål kan udledes endnu",
-        "ringsAlt": "Denne uge {{week}} procent af målet, {{hits}} af 6 uger nået",
+        "ringsAlt": "Denne uge {{week}} procent af kilometermålet, {{hits}} af 6 uger med mindst tre løb",
         "ringWeek": "Denne uge",
-        "ringConsistency": "Seneste 6 uger",
+        "ringConsistency": "Seneste 6 uger med 3+ løb",
         "derived": "Målet er udledt af dine seneste uger, ikke forudindstillet.",
         "w12": "12 uger",
         "w26": "26 uger",
@@ -2903,12 +2909,12 @@
       "progress": {
         "lead": "Dit tempo ved samme puls",
         "accent": "har flyttet sig",
-        "text": "Ved {{lo}} til {{hi}} slag i minuttet er forskellen mellem begyndelsen og det seneste {{delta}} sekunder pr. km."
+        "text": "Ved {{lo}} til {{hi}} slag i minuttet er forskellen mellem begyndelsen og det seneste {{delta}} sekunder pr. km. Om det er mere end dit normale udsving, er ikke undersøgt."
       },
       "steady": {
-        "lead": "Du bliver",
-        "accent": "ved",
-        "text": "Du nåede dit ugemål i {{hits}} af de seneste 6 uger. Intet stikker ud — her er det et godt tegn."
+        "lead": "Lige nu",
+        "accent": "ingen besked",
+        "text": "I {{hits}} af de seneste 6 afsluttede uger løb du mindst tre gange. Ingen besked er ikke en afblæsning."
       },
       "num": {
         "easyAboveZ3": "over zone 2",
@@ -2926,7 +2932,7 @@
         "deltaPace": "forskel",
         "runsInBand": "ture i båndet",
         "vdot": "VDOT",
-        "weeksHit": "uger nået",
+        "weeksHit": "uger med 3+ løb",
         "activeDays": "aktive dage",
         "runs": "ture"
       }
@@ -2946,7 +2952,7 @@
       },
       "consistency": {
         "title": "Jævnhed",
-        "text": "{{hits}} af 6 uger nået."
+        "text": "{{hits}} af 6 uger med mindst tre løb."
       },
       "habit": {
         "title": "Andel tidlige ture",
@@ -3142,6 +3148,7 @@
       "title": "Dimensioner",
       "sub": "Percentil mod referencen, med alderen på seneste måling.",
       "unmeasured": "Endnu ikke målt",
+      "pending": "KYDON måler ikke dette endnu",
       "noReference": "Værdi findes, percentil kan ikke beregnes",
       "reference": "Percentil mod referencen",
       "age_one": "Test for {{count}} dag siden",
@@ -3449,7 +3456,7 @@
       "interval": "{{reps}} × {{work}} min arbejde, {{rec}} min aktiv pause, {{min}}–{{max}} % af maksimalpuls",
       "sprint": "{{sets}} sæt × {{reps}} × {{dist}} m, maksimalt, pause højst {{rec}} s",
       "strength": "{{sets}} sæt ved {{min}}–{{max}} % 1RM. Træneren vælger øvelsen.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, højst {{reps}} gentagelser pr. sæt, maksimal bevægelsesintention. Træneren vælger øvelse og sæt.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maksimal bevægelsesintention. Træneren vælger øvelse, sæt og gentagelser.",
       "jumps": "Træneren vælger springformer og omfang."
     },
     "evidence": {
@@ -3517,7 +3524,7 @@
       },
       "power_30_70": {
         "title": "Power ved 30 til 70 % 1RM",
-        "limit0": "Højst 24 gentagelser pr. sæt, maksimal koncentrisk bevægelsesintention; kilden angiver ingen frekvens.",
+        "limit0": "Maksimal koncentrisk bevægelsesintention. KYDON fastlægger ikke sæt eller gentagelser; kilden angiver ingen frekvens.",
         "limit1": "I kampsport forbedrede styrketræning også specifikke handlinger; kvinder underrepræsenteret."
       },
       "plyo_combat": {
@@ -4539,7 +4546,7 @@
     },
     "useSuggestion": "Se forslag ({{pct}} %)",
     "manual": "Eget ønske",
-    "manualNote": "Procenten er et ønske, ikke en multiplikator: ±10 ændrer anstrengelsen (RPE ±1), ±20 ét sæt, ±30 to sæt – altid inden for reglernes grænser og kun for kommende pas.",
+    "manualNote": "KYDON-regel, ikke videnskabeligt efterprøvet: ±10 ændrer anstrengelsen (RPE ±1), ±20 ét sæt, ±30 to sæt; i udholdenhedsdele ændres varigheden med denne procent. Altid inden for reglernes grænser og kun for kommende pas.",
     "preview": "{{n}} ændringer; {{limit}} poster bliver, fordi de står ved regelgrænsen.",
     "none": "Ingen ændring mulig: alle {{n}} poster står allerede ved deres regelgrænse.",
     "blocked": "Øgning er spærret, fordi der er meldt smerter de seneste 14 dage.",
@@ -4609,9 +4616,9 @@
       "bar": "Stang {{kg}} kg"
     },
     "progression": {
-      "title": "Forhåndsvisning · ikke gennemgået: tid til mere vægt?",
-      "why": "I dine seneste {{n}} træninger lå du i sidste sæt mindst {{over}} gentagelser over målet ({{target}}): {{reps}}. Hvor meget du øger, bestemmer du.",
-      "source": "2-for-2-reglen, NSCA (Haff & Triplett 2016). Endnu ikke fagligt gennemgået."
+      "title": "Forhåndsvisning · ikke gennemgået: 2-for-2-reglen opfyldt",
+      "why": "I dine seneste {{n}} træninger lå du i sidste sæt mindst {{over}} gentagelser over målet ({{target}}): {{reps}}. Det er ingen anbefaling: Om og hvor meget du øger, bestemmer du, og kun med ren teknik.",
+      "source": "2-for-2-reglen, NSCA (Haff & Triplett 2016). Brugt i studier, men dens effekt er ikke afprøvet. Endnu ikke fagligt gennemgået."
     },
     "superset": "Supersæt {{letter}}",
     "gear": "Hvad har du her?",
@@ -4799,7 +4806,9 @@
       "motionEntries": "Bevægelsesanalyser",
       "calibrations": "Kamerakalibreringer",
       "referenceReps": "Egne referencegentagelser"
-    }
+    },
+    "trimmed_one": "Testdage med mere end 250 deltagere er skåret ned til 250: {{count}}.",
+    "trimmed_other": "Testdage med mere end 250 deltagere er skåret ned til 250: {{count}}."
   },
   "sync": {
     "title": "Synkronisering med kontoen",
@@ -5030,9 +5039,10 @@
         "wristsOverhead": "Hænder over hovedet",
         "flight": "Fødder fri af gulvet"
       },
+      "criterionNote": "KYDON-regel, ikke videnskabeligt efterprøvet: Kameraet sammenligner kun ledpunkter. Det er ingen dommerkendelse og kan være for mildt.",
       "criterionTally": "{{criterion}}: nået i {{yes}} af {{of}} gent.",
       "criterion": {
-        "ipf_squat_depth": "Dybde efter IPF-konkurrenceregel"
+        "ipf_squat_depth": "Hoftepunkt under knæpunkt"
       },
       "unreviewed": "Regel ikke gennemgået · forhåndsvisning",
       "say": {
@@ -5040,7 +5050,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Mål nået.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Konkurrencedybde ikke nået."
+          "ipf_squat_depth": "{{count}}. Hoftepunktet ikke under knæpunktet."
         }
       },
       "flip": "Skift kamera",
@@ -5485,6 +5495,7 @@
       },
       "hints": "Hint",
       "noHints": "Ingen hint i dette sæt.",
+      "ruleNote": "KYDON-regel, ikke videnskabeligt efterprøvet: Er optagelsen for usikker, viser KYDON ingen værdi. Tip om bevægelsen kommer for det meste først efter to iøjnefaldende gentagelser.",
       "notCounted": "Ikke talt: {{count}}",
       "maybePartial": "{{count}} gentagelser registreret. {{maybe}} flere muligvis udført (lille bevægelsesudslag). Tilføj med +1, hvis de hører med.",
       "history": "Tidligere træninger",
@@ -5558,12 +5569,12 @@
   },
   "ownAdapt": {
     "mark": "Egne grænser, ingen kontrolleret regel. Trinnene ±10/20/30 er et ændringsønske fra produktkonceptet, ikke en studieregel. Pas fra en regel bliver inden for dens interval; egne pas inden for de grænser, du sætter – ellers højst ±30 % omkring den oprindeligt planlagte værdi (loft uden regel).",
-    "manualNote": "Procenten er et ønske, ikke en multiplikator: ±10 ændrer gentagelser med én, ±20 ét sæt, ±30 to sæt; intervaller ændrer gentagelserne, rene varighedspas minutterne. Kun for kommende datoer.",
+    "manualNote": "KYDON-regel, ikke videnskabeligt efterprøvet: ±10 ændrer gentagelser med én, ±20 ét sæt, ±30 to sæt; intervaller ændrer gentagelserne, rene varighedspas minutterne med denne procent. Kun for kommende datoer.",
     "boundsTitle": "Egne grænser pr. position",
     "boundsNote": "Står feltet tomt, gælder loftet uden regel (±{{pct}} % omkring den oprindelige værdi). Grænserne gemmes sammen med planen.",
     "min": "min.",
     "max": "maks.",
-    "none": "Ingen ændring mulig: {{n}} positioner er ved deres grænse, {{open}} har intet interval i deres regel.",
+    "none": "Ingen ændring mulig. Ved grænsen: {{n}} (uden egen indstilling opad højst 30 % over den oprindelige plan; under »Egne grænser pr. position« kan du tillade mere). Uden interval i reglen: {{open}}.",
     "preview": "{{n}} ændringer; {{limit}} positioner bliver, fordi de er ved deres grænse.",
     "bound": {
       "rule": "interval for reglen »{{rule}}« {{min}}–{{max}}, ikke kontrolleret",
@@ -6838,7 +6849,8 @@
       "same_as_previous": "Med to målinger er det det samme som den seneste måling.",
       "too_few": "Det kræver tre målinger på forskellige dage.",
       "no_sport": "Din sport mangler i profilen.",
-      "no_organisation": "Der er ikke gemt krav fra en organisation for denne test."
+      "no_organisation": "Der er ikke gemt krav fra en organisation for denne test.",
+      "needs_five": "Fra femte måling: sammenligning med gennemsnittet af de fire forrige."
     },
     "otherNote": "Det viser, hvor du står i forhold til gruppen. Det siger intet om din egen udvikling."
   },
@@ -7000,22 +7012,20 @@
   "insights": {
     "findings": "Bemærkelsesværdige akser",
     "findingsHint": "Akser tydeligt over eller under dine øvrige.",
-    "noFindings": "Ingen akse ligger tydeligt over eller under de andre. Dette udsagn kræver mindst tre belagte akser — med to er den ene altid den svageste.",
-    "findingsMethod": "Hver akse sammenlignes med gennemsnittet af de øvrige, ikke med det samlede gennemsnit: ellers trækker en svag akse sin egen reference ned. Den nævnes her fra et gab på 10 point. Umålte akser vises ikke — en manglende måling er ikke en svag præstation.",
+    "noFindings": "Ingen akse ligger tydeligt over eller under de andre. Dette udsagn kræver mindst tre akser med målinger — med to er den ene altid den svageste.",
+    "findingsMethod": "Hver akse sammenlignes med gennemsnittet af de øvrige, ikke med det samlede gennemsnit: ellers trækker en svag akse sin egen reference ned. KYDON-regel, ikke videnskabeligt efterprøvet: En akse nævnes fra et gab på 10 point til de øvrige. Umålte akser vises ikke — en manglende måling er ikke en svag præstation.",
     "limiterGap": "ligger {{gap}} point under dine øvrige akser",
     "strengthGap": "ligger {{gap}} point over dine øvrige akser",
     "basedOn_one": "{{count}} måling",
     "basedOn_other": "{{count}} målinger",
     "evidence": {
-      "strong": "godt belagt",
-      "moderate": "delvist belagt",
-      "weak": "svagt belagt — kun én måling indtil videre"
+      "weak": "kun én måling indtil videre"
     },
     "nextAssessment": "Næste session",
     "nextNone": "Når en testrunde er afsluttet, vises et forslag her.",
     "overdue": "forfalden",
     "nextBasis": {
-      "last_assessment": "{{days}} dage efter din seneste afsluttede testrunde. Intervallet er en standard i denne app, ikke en forskrift fra litteraturen: det er valgt, så en ændring større end målespredningen kan opstå mellem to sessioner.",
+      "last_assessment": "{{days}} dage efter din seneste afsluttede testrunde. Intervallet er en standard i denne app, ikke en forskrift fra litteraturen.",
       "last_result": "{{days}} dage efter din seneste måling — der er ingen afsluttet testrunde endnu.",
       "none": "Intet grundlag for et forslag endnu.",
       "planned": "Fastsat af dig."
@@ -7366,5 +7376,18 @@
       "observedRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Groft skøn med 7700 kcal pr. kg vægtændring. Vand, lav fedtprocent eller manglende måltider kan forskyde det meget.",
       "palRule": "KYDON-regel, ikke videnskabeligt efterprøvet: De fem niveauer er en grov inddeling. Med meget træning kan dit behov være klart højere."
     }
+  },
+  "sides": {
+    "title": "Venstre og højre",
+    "left": "Vending på venstre ben",
+    "right": "Vending på højre ben",
+    "left_slower": "I denne måling var du {{difference}} langsommere på venstre. Det er mere end din normale variation (først påvist over {{limit}}).",
+    "right_slower": "I denne måling var du {{difference}} langsommere på højre. Det er mere end din normale variation (først påvist over {{limit}}).",
+    "within_noise": "Forskel {{difference}}, inden for din normale variation (først påvist over {{limit}}). Det er ikke påvist, at den ene side er langsommere.",
+    "open_one": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent. Efter {{count}} måling mere på en anden dag kan det vurderes.",
+    "open_other": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent. Efter {{count}} målinger mere på forskellige dage kan det vurderes.",
+    "note": "Der sammenlignes kun med dine egne målinger. Testen siger ikke, hvor en forskel kommer fra.",
+    "open_past": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent: Der var for få sammenlignelige målinger før den.",
+    "reversed": "I gennemsnit var det den anden side i dine tidligere målinger."
   }
 }

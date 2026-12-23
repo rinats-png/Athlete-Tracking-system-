@@ -1,3 +1,5 @@
+import type { Localized } from '@/i18n/pick'
+import { ADDITION_REASONS } from './additionReasons'
 import { DISCIPLINES, disciplineById } from './sportProfiles'
 
 /**
@@ -234,9 +236,9 @@ export function provenanceOf(disciplineId: string, slug: string): Provenance {
 }
 
 /** Begründung einer Ergänzung; bei Dokumenttests null. */
-export function additionReason(disciplineId: string, slug: string): string | null {
+export function additionReason(disciplineId: string, slug: string): Localized | null {
   const entry = disciplineById(disciplineId)?.tests.find((t) => t.slug === slug)
-  return entry?.provenance === 'addition' ? (entry.reason ?? null) : null
+  return entry?.provenance === 'addition' && entry.reason ? ADDITION_REASONS[entry.reason] : null
 }
 
 /** Die Bezeichnung in der Quelle, sofern der Test aus Dokument oder Konzept stammt. */

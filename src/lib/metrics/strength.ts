@@ -10,8 +10,9 @@ export type OneRmFormula = 'epley' | 'brzycki' | 'lombardi'
 /**
  * Schätzung des 1RM aus einem Mehrfachwiederholungssatz.
  *
- * Standard ist Epley — im Bereich 1–10 Wiederholungen gut belegt und
- * international am weitesten verbreitet. Die verwendete Formel wird beim
+ * Standard ist Epley (1985). Gültigkeitsgrenze nach Reynolds et al. (2006):
+ * höchstens zehn Wiederholungen; die Streuung wächst mit der Wiederholungszahl
+ * (siehe `formulaRegistry`). Die verwendete Formel wird beim
  * Ergebnis mitgespeichert (result_metrics.formula), damit Werte aus
  * verschiedenen Zeiten vergleichbar bleiben.
  *
@@ -61,10 +62,18 @@ export function relativeStrength(oneRmKg: number, bodyWeightKg: number): number 
  * hinterlegten Werte gehören zum Zyklus 2021–2024 und müssen zu Beginn eines
  * neuen Zyklus aktualisiert werden — deshalb liegen sie als benannte
  * Konstante vor und nicht als Zahl im Rechenweg.
+ *
+ * Zurzeit wird der Wert weder berechnet noch gezeigt
+ * (`domain/retiredMetrics.ts`).
  */
+// Zyklus 2021–2024, nur aus Zweitquellen belegt. Gedacht für den Zweikampf; hier
+// auf ein geschätztes 1RM angewendet. Ersatz oder Entfernen: Betreiberentscheid
+// (docs/offen.md).
 export const SINCLAIR_COEFFICIENTS = {
   cycle: '2021-2024',
   male: { a: 0.722762521, b: 193.609 },
+  // b = 153.655 stammt aus 2017–2020; Tabellen 2021–2024 ergeben 153.757
+  // (Zweitquellen, IWF nicht eingesehen). Wirkung unter 0,1 %.
   female: { a: 0.787004341, b: 153.655 },
 } as const
 

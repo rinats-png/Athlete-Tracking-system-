@@ -395,7 +395,6 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Pres 10RM",
     "hrEndBpm": "Puls ved slut",
-    "hrAfter1min": "Puls efter 1 min",
     "hrAfter60Bpm": "Puls efter 60 s",
     "successfulAttempts": "Vellykkede forsøg",
     "posture": "Kropsstilling",
@@ -403,13 +402,15 @@
     "takeOff": "Afsæt",
     "punchType": "Slagtype",
     "bodySide": "Kropsside",
-    "pullGrip": "Greb"
+    "pullGrip": "Greb",
+    "turnLeftS": "Tid, vending på venstre ben",
+    "turnRightS": "Tid, vending på højre ben"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrke",
-    "sinclair_points": "Sinclair-point",
+    "sinclair_points": "Sinclair-estimat (enkelt løft, faktorer 2021–2024)",
     "avg_pace_s_per_500m": "Pace pr. 500 m",
     "avg_power_w": "Gns. effekt",
     "watts_per_kg": "Watt pr. kg",
@@ -493,7 +494,20 @@
     "run_taper_projection": "Formprognose ved nedtrapning",
     "lactate_threshold_4mmol": "Laktattærskel 4 mmol/l",
     "readiness_band": "Parathed i forhold til dit eget spænd",
-    "e1rm_block_compare": "e1RM-blokammenligning"
+    "e1rm_block_compare": "e1RM-blokammenligning",
+    "reps": "Gentagelser",
+    "durationSeconds": "Tid",
+    "peakForceN": "Spidskraft",
+    "reboundHeightCm": "Springhøjde",
+    "hopDistanceCm": "Hoplængde, svagere side (cm)",
+    "limbSymmetryIndex": "Svagere side i % af den stærkere",
+    "meanSprintTimeS": "Gennemsnitlig sprinttid (s)",
+    "rsaDecrementPercent": "Præstationsfald over sprintene (%)",
+    "total5RmKg": "Sum af de tre 5RM (kg)",
+    "hrDropBpm": "Pulsfald (bpm)",
+    "total3RmKg": "Sum af de tre 3RM (kg)",
+    "total10RmKg": "Sum af de tre 10RM (kg)",
+    "slowerSideTimeS": "Tid, langsommere side (s)"
   },
   "categoriesShort": {
     "endurance": "Udholdenhed",
@@ -515,7 +529,8 @@
     "deviceRequired": "I denne test afhænger resultatet af apparatet. Notér, hvad der blev brugt — ellers er værdien ikke sammenlignelig senere.",
     "notANumber": "Intet entydigt tal – f.eks. {{example}}",
     "date": "Angiv en gyldig dato",
-    "choice": "Vælg en af mulighederne"
+    "choice": "Vælg en af mulighederne",
+    "flightPerJump": "Mere end 1 s svævetid pr. spring er ikke muligt. Tjek antal spring og svævetid."
   },
   "attempts": {
     "title": "Forsøg",
@@ -540,7 +555,8 @@
       "line_missed": "Ugyldigt: linje ikke nået",
       "equipment": "Ugyldigt: udstyr",
       "other": "Ugyldigt: anden årsag"
-    }
+    },
+    "hintSides": "Hver række er ét forsøg pr. side (forsøg 1, 2, 3). For hver side tæller det bedste eller gennemsnittet, og alle forsøg gemmes. Er kun den ene side ugyldig, så lad dens felt stå tomt."
   },
   "quality": {
     "status": {
@@ -615,14 +631,14 @@
   },
   "emphasis": {
     "title": "Fokus",
-    "volume": "{{minSessions}}–{{maxSessions}} pas om ugen, gentest efter {{minWeeks}}–{{maxWeeks}} uger",
+    "volume": "KYDON-regel, ikke videnskabeligt efterprøvet: mål igen efter {{minWeeks}}–{{maxWeeks}} uger.",
     "verifyWith": "Verificér med: {{tests}}",
     "confidence": {
-      "high": "Godt belagt",
-      "medium": "Delvist belagt",
-      "low": "Svagt belagt"
+      "high": "Aksen målt mindst tre gange",
+      "medium": "Aksen målt to gange",
+      "low": "Aksen målt højst én gang"
     },
-    "disclaimer": "En præstationsanbefaling, ikke medicinsk rådgivning eller en træningsplan. Det, der nævnes, er aksens kvaliteter og et volumen som interval — ingen øvelser, sæt eller gentagelser. Tidsvinduerne er en standard i denne app, ikke en forskrift fra litteraturen.",
+    "disclaimer": "En præstationsanbefaling, ikke medicinsk rådgivning eller en træningsplan. Kun aksens kvaliteter nævnes, intet volumen, ingen øvelser, sæt eller gentagelser.",
     "focus": {
       "explosiveStrength": "Eksplosiv styrke",
       "jumpTechnique": "Springteknik",
@@ -833,7 +849,8 @@
     "setMain": "Gør til hovedsport",
     "isMain": "Hovedsport",
     "isAdditional": "Yderligere sport",
-    "profileTitle": "Præstationsprofil {{sport}}"
+    "profileTitle": "Præstationsprofil {{sport}}",
+    "rationaleNote": "KYDONs vurdering, ikke videnskabeligt gennemgået."
   },
   "testCard": {
     "lastValue": "Seneste resultat",
@@ -1077,6 +1094,7 @@
     "noDiscipline": "Uden en valgt disciplin er der intet krav at læse profilen mod. Vælg en i din profil.",
     "tooFew": "Så snart én akse i din disciplin er dækket, viser dette, hvor tiden hører hjemme.",
     "unmeasured": "Ikke målt endnu — det største ubekendte, ikke et fund:",
+    "pending": "KYDON har endnu ingen måleværdi for dette:",
     "unweighted": "Metriske akser uden kravniveau, derfor ikke rangeret:",
     "where": "Appen siger, hvor tiden hører hjemme. Hvad du gør der, er din beslutning — sammen med din træner.",
     "all": "Fuld rangering",
@@ -1250,6 +1268,8 @@
       "repeatSet": "Gentag sæt",
       "newSet": "Tomt sæt",
       "e1rmUnsure": "(usikker over 10 gent. + RIR, ikke en rekord)",
+      "rirOver5": "Mere end 5 i reserve: ingen e1RM-vurdering",
+      "noReserve": "Reserve ikke angivet, beregnet til grænsen",
       "duration": "Varighed",
       "rpe": "Anstrengelse (RPE 1–10)",
       "toDiary": "Indgår i dagens dagbog som pas med {{load}} AU.",
@@ -1268,7 +1288,7 @@
     },
     "best": {
       "title": "Rekorder",
-      "why": "Bedste e1RM pr. øvelse, med forløb. Skønnet efter Epley med RIR — ikke en målt 1RM. KYDON-regel, ikke videnskabeligt gennemgået: reserven (RIR) tæller som gentagelser. De seneste 4 uger sammenlignes med de 4 før, fra fire træningsdage i den tidligere blok og to i den seneste. En forskel tæller først ud over din sædvanlige variation, og mindst cirka 3 % (én gentagelse).",
+      "why": "Bedste e1RM pr. øvelse, med forløb. Skønnet efter Epley med RIR — ikke en målt 1RM. KYDON-regel, ikke videnskabeligt efterprøvet: reserven (RIR) tæller som gentagelser. De seneste 4 uger sammenlignes med de 4 før, fra fire træningsdage i den tidligere blok og to i den seneste. En forskel tæller først ud over din sædvanlige variation, og mindst cirka 3 % (én gentagelse).",
       "empty": "Rekorder opstår med det første pas.",
       "sessions_one": "{{count}} pas",
       "sessions_other": "{{count}} pas",

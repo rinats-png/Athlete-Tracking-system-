@@ -76,15 +76,27 @@ export const FEATURE_RELEASES: readonly FeatureRelease[] = [
 ]
 
 const KEY = (featureId: string, ruleId: string) => `${ruleId}:${featureId}`
+
+/**
+ * Nur im Prüfmodus, ohne gemessene Abweichungszahl: Seitenvergleich am
+ * Ellbogen bei Klimmzug, Latzug und Schulterdrücken. Liegen die Arme nicht in der
+ * Bildebene (beim Drücken: nicht ganz gestreckt, Ellbogen vor dem Körper),
+ * zeigt eine schräge Kamera an symmetrischer Bewegung einen Seitenunterschied
+ * außerhalb u, auch mit Frontkalibrierung (eigene Rechnung mit künstlichen
+ * Körpern, `tests/biomech.spec.ts`).
+ */
+const LOCKED = new Set(['pull_up', 'lat_pulldown', 'shoulder_press'].flatMap((r) => ['elbow_flex_turn_lr', 'elbow_flex_diff'].map((f) => KEY(f, r))))
 const BY_KEY = new Map(FEATURE_RELEASES.map((r) => [KEY(r.featureId, r.ruleId), r]))
 
-/** Freigabe eines Merkmals in einer Übung (Regel); ohne Eintrag `verlaesslich`. */
+/** Gemessene Freigabe eines Merkmals in einer Übung (Regel); ohne Eintrag `null`. */
 export function featureRelease(featureId: string, ruleId: string): FeatureRelease | null {
   return BY_KEY.get(KEY(featureId, ruleId)) ?? null
 }
 
 export function featureStatus(featureId: string, ruleId: string): FeatureStatus {
-  return featureRelease(baseFeatureId(featureId), ruleId)?.status ?? 'verlaesslich'
+  const id = baseFeatureId(featureId)
+  if (LOCKED.has(KEY(id, ruleId))) return 'nurPruefmodus'
+  return featureRelease(id, ruleId)?.status ?? 'verlaesslich'
 }
 
 /** Abgeleitete Werte (`<id>.rel`, `<id>.cal`) folgen dem Grundmerkmal. */

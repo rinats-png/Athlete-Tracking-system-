@@ -188,16 +188,15 @@ test.describe('Kraft', () => {
     const squat = deriveMetrics(getTest('back_squat_1rm')!, { loadKg: 150, reps: 1 }, ctx())
     expect(squat.one_rm_kg).toBe(150)
     expect(squat.sinclair_points).toBeUndefined()
+    // Auch beim Gewichtheben zurzeit kein Wert (domain/retiredMetrics.ts).
     const snatch = deriveMetrics(getTest('snatch_1rm')!, { loadKg: 100, reps: 1 }, ctx())
-    // 80 kg, Männer 2021–2024: 10^(0,722762521 · log10(80/193,609)²) = 1,277863
-    expect(snatch.sinclair_points).toBeCloseTo(127.786, 2)
+    expect(snatch.sinclair_points).toBeUndefined()
+    // Die Rechnung selbst bleibt: 80 kg, Männer 2021–2024
     expect(sinclairCoefficient(80, 'male')).toBeCloseTo(1.277863, 5)
     // Frauen 60 kg: 10^(0,787004341 · log10(60/153,655)²) = 1,352888
     expect(sinclairCoefficient(60, 'female')).toBeCloseTo(1.352888, 5)
     expect(sinclairCoefficient(200, 'male')).toBe(1)
     expect(sinclairCoefficient(0, 'male')).toBeNull()
-    // ohne Geschlecht kein Sinclair
-    expect(deriveMetrics(getTest('snatch_1rm')!, { loadKg: 100, reps: 1 }, ctx({ sex: null })).sinclair_points).toBeUndefined()
   })
 })
 
