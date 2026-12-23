@@ -14,7 +14,7 @@ import { openGuest } from './helpers'
 
 const HOUSE = 'KYDON-Regel, nicht wissenschaftlich geprüft'
 const entry = (d: string) =>
-  ({ id: d, day: d, weightKg: 60, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }) as StoredDiaryEntry
+  ({ id: d, day: d, weightKg: 60, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], restDay: true, note: '', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }) as StoredDiaryEntry
 
 test.describe('Regel', () => {
   test('Nr. 16: Spannen für Kampf- und Teamsport sind als schwach und übertragen geführt', () => {
@@ -63,7 +63,7 @@ async function asAthlete(page: Page, birthDate: string) {
     Object.assign(store.athletes[0].profile, { birthDate: born, disciplineId: 'judo' })
     // Gestern: ein Tag von heute ohne Einheit ist noch offen und zählt nicht.
     const d = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)
-    store.athletes[0].diary = [{ id: 'e', day: d, weightKg: 60, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }]
+    store.athletes[0].diary = [{ id: 'e', day: d, weightKg: 60, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], restDay: true, note: '', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }]
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
   }, birthDate)
 }

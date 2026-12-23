@@ -10,6 +10,18 @@ Stand: 23. Dezember 2026
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
+## Stand 23.12. — Ruhetag auf `cloud/basis-8` nachgeführt (Zweig `cloud/b-ruhetag-2`)
+
+Ruhetag mit einem Fingertipp (Betreiberentscheidung Nr. 5 und Nr. 30): setzen und zurücknehmen, auch rückwirkend und als Sammelbestätigung; «Belastung null» als eigene Angabe (`loadZero`); Summen ohne RPE sind unbekannt. Ein Tagebucheintrag ohne Einheit zählt nur noch als Ruhetag, wenn er als solcher erklärt ist. Übertragen sind nur die Ruhetag-Änderungen von `cloud/b-ruhetag`, ohne die Abgleich-Korrekturen aus `cloud/p0-gesamt`, auf denen jener Zweig steht. **Nicht abgenommen.**
+
+| Was | Wartet auf |
+|---|---|
+| Schema: hier 52→55. Beim Einbau des Abgleichs (52→53) und der Rolle «Beides» (53→54) diese Stufen davorsetzen und die Ruhetag-Stufe auf 54→55 ändern; vorher nichts ausliefern, was schon auf 55 steht | Koordination |
+| `tests/ruhetag-abgleich.spec.ts` lief nur gegen den Abgleich von basis-8; mit den Korrekturen aus `cloud/p0-gesamt` erneut laufen lassen | Koordination |
+| Verbundene Trainer sehen keinen Ruhetag; Entwurf in `docs/entwurf-ruhetag-trainerfreigabe.md` | Betreiber |
+| Ausgelieferte Fassung (`fcb5f5c8`, Schema 42) lässt `restDay` und `loadZero` beim Zurückschreiben weg (`tests/ruhetag-altfassung.spec.ts`, hier nicht erneut gelaufen) | Betreiber, Entscheidung Nr. 3 |
+| Importierte Aktivitäten liegen nur auf dem Gerät, das sie eingelesen hat; anderswo bleibt der Ruhetag dieses Tages stehen | zur Kenntnis |
+
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 
 Umgesetzt und fachlich gegengeprüft ohne Auflage (Stand 62a28368; Barrierefreiheit dort nicht geprüft), nicht abgenommen: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone. Testkarte, Wiederholungsplaner, Testbatterie und Testvorschläge rechnen Alter und Fälligkeit mit denselben Funktionen (`daysSince`, `retestDue`); die Tage bis zum Retest kommen überall aus `daysToRetest`.

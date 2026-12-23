@@ -92,9 +92,9 @@ test('eine ältere Fassung ohne das Feld nimmt den Ruhetag beim Zusammenführen 
   expect((v.local as unknown as StoredDiaryEntry).restDay).toBe(true)
 })
 
-test('Bestand 53 wird auf 55 gehoben, ohne einen Ruhetag zu erfinden', () => {
+test('Bestand 52 wird auf 55 gehoben, ohne einen Ruhetag zu erfinden', () => {
   const data = emptyData()
-  const alt = { ...data, version: 53, athletes: [{ ...data.athletes[0], diary: [eintrag(tag(1), { sleepHours: 7 })] }] }
+  const alt = { ...data, version: 52, athletes: [{ ...data.athletes[0], diary: [eintrag(tag(1), { sleepHours: 7 })] }] }
   const { data: neu } = parseStoredData(JSON.parse(JSON.stringify(alt)))
   expect(CURRENT_SCHEMA_VERSION).toBe(55)
   expect(neu!.version).toBe(55)

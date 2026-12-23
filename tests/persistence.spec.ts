@@ -73,8 +73,9 @@ test.describe("Migration", () => {
     let version = 1;
     for (const step of MIGRATIONS) {
       expect(step.from).toBe(version);
-      // 54 ist für die Rolle «Beides» reserviert; bis sie da ist, springt die Ruhetag-Stufe von 53 auf 55.
-      expect(step.to).toBe(version === 53 ? 55 : version + 1);
+      // 53 (Einwilligungen je Zusage) und 54 (Rolle «Beides») sind vergeben, aber nicht in diesem Stand:
+      // bis sie da sind, springt die Ruhetag-Stufe von 52 auf 55.
+      expect(step.to).toBe(version === 52 ? 55 : version + 1);
       version = step.to;
     }
     expect(version).toBe(CURRENT_SCHEMA_VERSION);
