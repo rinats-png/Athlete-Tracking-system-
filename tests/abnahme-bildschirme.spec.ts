@@ -157,7 +157,7 @@ test('Hinweiszeile zum abweichenden Ablauf auch ohne Netz', async ({ page, conte
 })
 
 /** Jeder Test des Katalogs mit einer und mit fünf Messungen am Ergebnisbildschirm. */
-async function reihe(page: Page, i: 0 | 4, pruefe: (slug: string, text: string, m: { wert: string; vergleich: string; wdh: boolean }) => void) {
+async function reihe(page: Page, i: 0 | 4, pruefe: (slug: string, text: string, m: { wert: string; vergleich: string; wdh: boolean; misst: string }) => void) {
   const slugs = TEST_CATALOG.map((t) => t.slug)
   await lade(page, slugs.flatMap((s) => (i === 0 ? [0] : [0, 1, 2, 3, 4]).map((k) => mess(s, k, 1 + k / 30))))
   await page.goto(`/ergebnis/cooper_12min-${i}`, { waitUntil: 'load' })
@@ -168,6 +168,7 @@ async function reihe(page: Page, i: 0 | 4, pruefe: (slug: string, text: string, 
     await expect(page.locator('main h1')).toHaveText(TEST_BY_SLUG.get(s)!.name.de!)
     const x = await page.locator('main').evaluate((m) => ({
       text: (m as HTMLElement).innerText, vergleich: m.querySelector('[data-testid=result-comparison]')?.textContent ?? '', wert: m.querySelector('p.readout')?.textContent ?? '', wdh: m.querySelector('[data-testid=development-retest]') != null,
+      misst: m.querySelector('[data-testid=result-measures] p')?.textContent?.trim() ?? '',
     }))
     pruefe(s, x.text, x)
   }
@@ -193,30 +194,111 @@ test('B15, B17 bis B20, B22: jeder der 161 Tests beantwortet die Fragen bei erst
   expect(fehlt).toEqual([])
 })
 
-test('B16: zu jedem Test steht am Ergebnis, was der Wert misst', async ({ page }) => {
-  test.fail(true, 'Mangel BW-7: Bei 134 von 161 Tests steht am Ergebnis nicht, was der Wert misst, und auch kein Grund dafür.')
-  test.setTimeout(120_000)
+test('B16: zu jedem Test steht am Ergebnis, was der Wert misst, mit eigenem Satz', async ({ page }) => {
+  test.setTimeout(240_000)
   const ohne: string[] = []
-  await reihe(page, 0, (s, text) => { if (!/Was diese Kennzahl ist/i.test(text)) ohne.push(s) })
-  expect(ohne).toEqual([])
-})
-
-test('B13: fehlt jede Vergleichsgruppe, steht das höchstens zweimal da und ohne leere Stufenskala', async ({ page }) => {
-  test.fail(true, 'Mangel BW-8: Ohne Vergleichsgruppe steht dieselbe Absage bis zu viermal da, dazu eine leere Stufenskala.')
-  test.setTimeout(120_000)
-  const wiederholt: string[] = [], skala: string[] = []
-  await reihe(page, 0, (s, text) => {
-    if ((text.match(/keine belastbare Referenz|keine publizierte Vergleichsgruppe|Keine belastbare Gesellschaftsreferenz/g) ?? []).length > 2) wiederholt.push(s)
-    if (/Schwach\s+Durchschnitt/.test(text) && /Keine zuverlässige Bewertung möglich/.test(text)) skala.push(s)
+  for (const i of [0, 4] as const) await reihe(page, i, (s, text, m) => {
+    if (m.misst.length < 15 || m.misst === TEST_BY_SLUG.get(s)!.name.de || !/Was diese Kennzahl ist/i.test(text)) ohne.push(`${s} ${i + 1}: ${m.misst}`)
   })
-  expect.soft(wiederholt).toEqual([])
-  expect(skala).toEqual([])
+  expect(ohne).toEqual([])
 })
 
-test('B21: auch nach der fünften Messung steht da, wann die nächste sinnvoll ist', async ({ page }) => {
-  test.fail(true, 'Mangel BW-9: Ab der zweiten Messung nennt das Ergebnis keinen Abstand bis zur nächsten.')
-  test.setTimeout(120_000)
-  const ohne: string[] = []
-  await reihe(page, 4, (s, text) => { if (!/nach etwa \d+ Tagen|in etwa \d+ Tagen|alle \d+ Tage/.test(text)) ohne.push(s) })
-  expect(ohne).toEqual([])
+test('B16: der Satz zur Kennzahl steht in allen 8 Sprachen übersetzt am Ergebnis', async ({ page }) => {
+  test.setTimeout(400_000)
+  const je: Record<string, string[]> = {}
+  for (const locale of APP_LOCALES) {
+    await lade(page, TEST_CATALOG.map((t) => mess(t.slug, 0)), {}, { locale })
+    await page.goto('/ergebnis/cooper_12min-0', { waitUntil: 'load' })
+    await expect(page.getByTestId('result-measures')).toBeVisible()
+    for (const t of TEST_CATALOG) {
+      if (test.info().project.name === 'webkit') await page.evaluate(() => new Promise((r) => setTimeout(r, 110)))
+      await page.evaluate((p) => { history.pushState({}, '', p); dispatchEvent(new PopStateEvent('popstate')) }, `/ergebnis/${t.slug}-0`)
+      await expect(page.locator(`main a[href*="test=${t.slug}"]`).first()).toBeAttached()
+      ;(je[t.slug] ??= []).push((await page.getByTestId('result-measures').locator('p').first().innerText()).trim())
+    }
+  }
+  // Gleiche Sätze zweier Sprachen heissen: nicht übersetzt. Dänisch, Schwedisch und Norwegisch dürfen untereinander gleich lauten.
+  const nordisch = ['da', 'sv', 'nb']
+  const gleich = Object.entries(je).flatMap(([s, x]) => APP_LOCALES.filter((l, i) => x[i].length < 8 || APP_LOCALES.some((m, k) => k < i && x[k] === x[i] && !(nordisch.includes(l) && nordisch.includes(m)))).map((l) => `${s} ${l}`))
+  expect(Object.keys(je)).toHaveLength(TEST_CATALOG.length)
+  expect(gleich).toEqual([])
+})
+
+/** Leer ist eine Karte, die ausser ihrer Überschrift nichts oder nur «—» zeigt. */
+const leereKarten = (page: Page) => page.locator('main').evaluate((m) => [...m.querySelectorAll('h2, h3')].filter((h) => {
+  const karte = h.closest('section, [class*="rounded"]')
+  const rest = (karte?.textContent ?? '').replace(h.textContent ?? '', '').replace(/[—\s]/g, '')
+  return karte != null && rest === ''
+}).map((h) => h.textContent))
+
+for (const [i, wort] of [[0, 'ersten'], [4, 'fünften']] as const)
+  test(`B13: fehlt jede Vergleichsgruppe, steht der Grund bei der ${wort} Messung genau einmal da, ohne leere Skala und Karte`, async ({ page }) => {
+    test.setTimeout(150_000)
+    const falsch: string[] = [], skala: string[] = []
+    let gesehen = 0
+    await reihe(page, i, (s, text) => {
+      if (!/keine belastbare Referenz/.test(text)) return
+      gesehen++
+      const n = (text.match(/keine belastbare Referenz|keine publizierte Vergleichsgruppe|Keine belastbare Gesellschaftsreferenz|Keine zuverlässige Bewertung möglich/g) ?? []).length
+      if (n !== 1) falsch.push(`${s} ${n}`)
+      if (/Schwach\s+Durchschnitt/.test(text)) skala.push(s)
+    })
+    expect(gesehen).toBeGreaterThan(60)
+    expect.soft(falsch).toEqual([])
+    expect(skala).toEqual([])
+    await page.goto(`/ergebnis/farmers_carry-${i}`, { waitUntil: 'load' })
+    await expect(page.getByTestId('result-comparison')).toBeVisible()
+    expect(await leereKarten(page)).toEqual([])
+  })
+
+test('B13: ohne Geburtsdatum und Geschlecht nennt die Seite, was fehlt, statt zu schweigen', async ({ page }) => {
+  const r = mess('countermovement_jump', 0, 1, { values: { jumpHeightCm: 35 } })
+  await lade(page, [{ ...r, sex: null, ageYears: null } as unknown as StoredResult], { sex: null, birthDate: null })
+  await page.goto('/ergebnis/countermovement_jump-0', { waitUntil: 'load' })
+  await expect(page.getByTestId('result-comparison')).toContainText(/Geschlecht|Geburtsdatum|Alter/)
+})
+
+/**
+ * Das Kriterium lässt beides zu: einen Abstand, als eigene Regel benannt, oder «kein belegter Abstand».
+ * Für keinen Test ist einer belegt; eine Zahl ohne eigene Festlegung wäre deshalb falsch.
+ */
+test('B21: nach erster und fünfter Messung steht da, wann die nächste sinnvoll ist, oder dass kein Abstand belegt ist', async ({ page }) => {
+  test.setTimeout(240_000)
+  const falsch: string[] = []
+  for (const i of [0, 4] as const) await reihe(page, i, (s, text) => {
+    if (OHNE_WERT.includes(s)) return
+    const teil = text.match(/Wann erneut testen\s*\n+([\s\S]{0,200})/i)?.[1] ?? ''
+    if (!/kein Abstand belegt\. Lege selbst fest/.test(teil) || /\d+ Tage/.test(teil)) falsch.push(`${s} ${i + 1}: ${teil.slice(0, 60)}`)
+  })
+  expect(falsch).toEqual([])
+})
+
+test('B21: ein selbst festgelegter Abstand steht als eigener da', async ({ page }) => {
+  await lade(page, [0, 1].map((i) => mess('farmers_carry', i)), { reminderIntervalDays: { farmers_carry: 40 } })
+  await page.goto('/ergebnis/farmers_carry-1', { waitUntil: 'load' })
+  await expect(page.locator('main')).toContainText('40 Tage nach deiner letzten Messung, dein eigener Abstand.')
+  await expect(page.locator('main')).not.toContainText('kein Abstand belegt')
+})
+
+test('Ergebnis ohne und mit Vergleichsgruppe bei 320 px in 8 Sprachen, hell und dunkel: nichts abgeschnitten, 44 px', async ({ page }) => {
+  test.setTimeout(240_000)
+  await page.setViewportSize({ width: 320, height: 700 })
+  for (const locale of APP_LOCALES) for (const theme of ['light', 'dark'] as const) {
+    await lade(page, [0, 1].flatMap((i) => [mess('farmers_carry', i), mess('countermovement_jump', i, 1, { values: { jumpHeightCm: 35 + i } })]), {}, { locale })
+    await page.evaluate((x) => localStorage.setItem('kydon.theme', x), theme)
+    for (const slug of ['farmers_carry', 'countermovement_jump']) {
+      await page.goto(`/ergebnis/${slug}-1`, { waitUntil: 'load' })
+      await expect(page.getByTestId('outlook-retest')).toBeVisible()
+      const m = await page.evaluate(() => {
+        const teile = [...document.querySelectorAll('[data-testid=result-measures], [data-testid=result-comparison], [data-testid=development-retest], [data-testid=outlook]')]
+        return {
+          breit: document.documentElement.scrollWidth,
+          ueber: teile.flatMap((x) => [x, ...x.querySelectorAll('p, a, h3, button')]).filter((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && (r.right > 320.5 || r.left < -0.5) }).map((x) => x.textContent?.slice(0, 40)),
+          klein: teile.flatMap((x) => [...x.querySelectorAll('a, button')]).filter((x) => x.getBoundingClientRect().height > 0 && x.getBoundingClientRect().height < 43.5).map((x) => `${x.textContent?.slice(0, 40)} ${x.getBoundingClientRect().height}`),
+          roh: teile.map((x) => (x as HTMLElement).innerText).join(' ').match(/\{\{|\b(outlook|development|result|metricMeaning)\.[a-z]/)?.[0] ?? '',
+        }
+      })
+      expect.soft(m, `${locale} ${theme} ${slug}`).toEqual({ breit: 320, ueber: [], klein: [], roh: '' })
+    }
+  }
 })
