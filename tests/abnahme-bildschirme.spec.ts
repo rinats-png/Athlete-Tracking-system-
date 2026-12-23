@@ -140,16 +140,20 @@ test('Abweichender Ablauf: Hinweiszeile in 8 Sprachen übersetzt, bei 320 px gan
     }
     expect(texte.size, slug).toBe(APP_LOCALES.length)
   }
-  // Ohne Netz: Seite war einmal offen, danach ist der Server weg.
+})
+
+test('Hinweiszeile zum abweichenden Ablauf auch ohne Netz', async ({ page, context }) => {
+  // Zuerst den Service Worker fertig einrichten lassen: Wird die Seite mitten darin neu geladen, bleibt er in WebKit
+  // stehen (docs/sprint/ABNAHME-PAKETE.md, Lauf 51268170927). Vorher war WebKit hier ausgenommen.
+  await page.goto('/')
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
   await ladeAbweichend(page, 'pull_up_max_reps')
   await page.goto('/ergebnis/pull_up_max_reps-1', { waitUntil: 'load' })
-  if (test.info().project.name !== 'webkit') {
-    await page.evaluate(() => navigator.serviceWorker?.ready.then(() => new Promise((r) => setTimeout(r, 1500))))
-    await netz(context, false)
-    await page.reload({ waitUntil: 'load' })
-    await expect(page.getByTestId('protocol-deviation').first()).toBeVisible()
-    await netz(context, true)
-  }
+  await expect(page.getByTestId('protocol-deviation').first()).toBeVisible()
+  await netz(context, false)
+  await page.reload({ waitUntil: 'load' })
+  await expect(page.getByTestId('protocol-deviation').first()).toBeVisible()
+  await netz(context, true)
 })
 
 /** Jeder Test des Katalogs mit einer und mit fünf Messungen am Ergebnisbildschirm. */
