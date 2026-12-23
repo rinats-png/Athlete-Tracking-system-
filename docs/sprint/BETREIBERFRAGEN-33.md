@@ -23,16 +23,16 @@ Stände: offen · in Arbeit · gebaut (Zweig) · geprüft · integriert · exter
 | 15 | Aufbewahrungskonzept zur gesonderten Freigabe | Supabase | in Arbeit |
 | 16 | fehlende Migrationen lesend feststellen | Koordination | **erledigt**, siehe unten |
 | 17 | TAAA: Tritte je Intervall, wenn das Original es trägt | Wissenschaft 2 | in Arbeit |
-| 18 | Lizenzanfragen vorbereiten, nicht senden | Referenzdatenbank 2 | in Arbeit |
-| 19 | Handballstudie und Rechte prüfen | Referenzdatenbank 2 | in Arbeit |
+| 18 | Lizenzanfragen vorbereiten, nicht senden | Referenzdatenbank 2 | Briefe fertig (`cloud/b-lueckenquellen`), Absender und Datum trägt der Betreiber ein; nichts versendet |
+| 19 | Handballstudie und Rechte prüfen | Referenzdatenbank 2 | geprüft: laut Verlagsmeldung CC BY 4.0, Artikelseite noch von Hand zu bestätigen; nur Messfehler (n = 18), kein Vergleichswert |
 | 20 | Altwerte bei der Anzeige neu ableiten, Original behalten | Korrekturen | gebaut (Zweig), Nachprüfung |
 | 21 | ohne Last oder Strecke kein regulärer Vergleich, Nachtragen möglich | Korrekturen | in Arbeit |
 | 22 | Beobachtungswerte zur Orientierung | Referenzen | in Arbeit |
 | 23 | Strecke Pflicht bei neuen Messungen | Korrekturen | in Arbeit |
 | 24 | Messfehler nur bei passender Gruppe, Methode, Gerät und Prüfer | Referenzen | in Arbeit |
 | 25 | belegte Protokolle als Zusatzvarianten; vier Vergleiche zurückgewinnen | Wissenschaft 2, Referenzen | in Arbeit |
-| 26 | weitere Anfragen vorbereiten, nicht senden | Referenzdatenbank 2 | in Arbeit |
-| 27 | Houtkamp-Rohdaten nach Lizenzprüfung | Referenzdatenbank 2 | in Arbeit |
+| 26 | weitere Anfragen vorbereiten, nicht senden | Referenzdatenbank 2 | Briefe fertig wie bei 18; nichts versendet |
+| 27 | Houtkamp-Rohdaten nach Lizenzprüfung | Referenzdatenbank 2 | geprüft: keine Lizenz gefunden, deshalb nicht geladen |
 | 28 | Sprungprofil mit Vorbehalt, instabile Ergebnisse nicht deuten | Korrekturen | in Arbeit |
 | 29 | Preistext «Erkenne deine Stärken und Entwicklungsmöglichkeiten.» | Korrekturen | in Arbeit |
 | 30 | vier getrennte Zustände, Ruhetage gesammelt bestätigen | Training | Ruhetag gebaut (Zweig), Rest in Arbeit |
