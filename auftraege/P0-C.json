@@ -12,7 +12,7 @@
  "haengtAb": [
   "P0-S1"
  ],
- "status": "in Arbeit",
+ "status": "",
  "id": "P0-C",
  "titel": "C Kontowechsel und Offline-Daten (zwei Reiter, Kontosicht)",
  "abnahme": "Fälle je Lage grün, Fremdprüfung",
@@ -22,9 +22,9 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-23T18:10Z",
- "verdichtungen": 0,
- "ergebnis": "Zwei Reiter: Verlust reproduziert und behoben, neue Faelle gruen; betroffene Faelle laufen auf dem neuen Bau. Rest: neuerer Reiter schon zu (test.fail).",
+ "aktiv": "2026-12-23T19:18Z",
+ "verdichtungen": 1,
+ "ergebnis": "Zwei Reiter, neuerer schon zu: eigene Zweitschrift je Bestandsfassung, Start führt zusammen; mit echtem SW-Wechsel aus main gemessen (alt rot, neu grün). Nicht abgenommen, F4 am Stapel offen.",
  "gleich": 0,
- "commit": "31562e41"
+ "commit": "b672f1e1"
 }
