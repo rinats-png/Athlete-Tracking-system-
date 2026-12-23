@@ -54,8 +54,8 @@ test.describe('Testmodell', () => {
     // Ein Bezugswert für eine Sportart trägt eine Datenqualität, sagt aber
     // nichts über die Allgemeinbevölkerung. Der Bestand hat derzeit keinen.
     const model = withReference(
-      { testSlug: 'plank_hold', metricKey: 'durationSeconds', method: 'anchor', anchor: 100, disciplineIds: ['military'] },
-      () => describeTest('plank_hold')!,
+      { testSlug: 'rope_climb', metricKey: 'durationSeconds', method: 'anchor', anchor: 100, disciplineIds: ['military'] },
+      () => describeTest('rope_climb')!,
     )
     expect(model.references.length).toBeGreaterThan(0)
     expect(model.evidence.quality).not.toBeNull()

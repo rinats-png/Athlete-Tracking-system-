@@ -918,13 +918,13 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
       ),
     ],
     attempts: bi(
-      'Ein Versuch. Die Zeit läuft bis zum ersten sichtbaren Absinken der Hüfte.',
-      'One attempt. The clock runs until the first visible drop of the hips.',
+      'Ein Versuch. Die Zeit endet nach der gewählten Abbruchregel: beim ersten Absinken der Hüfte oder, wenn eine Korrektur erlaubt ist, beim zweiten.',
+      'One attempt. The clock stops according to the chosen stopping rule: at the first drop of the hips or, if one correction is allowed, at the second.',
     ),
     valid: [
       bi(
-        'Schulter, Hüfte und Knie bleiben in einer Linie; ein Absinken der Hüfte beendet den Versuch.',
-        'Shoulder, hip and knee stay in line; a dropping hip ends the attempt.',
+        'Schulter, Hüfte und Knie bleiben in einer Linie; jedes sichtbare Absinken der Hüfte zählt für die Abbruchregel.',
+        'Shoulder, hip and knee stay in line; every visible drop of the hips counts towards the stopping rule.',
       ),
     ],
     abort: [

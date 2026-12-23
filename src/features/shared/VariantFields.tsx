@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { referencedChoices, type SubjectContext } from '@/domain/referenceSelection'
-import { statedVariants, variantFieldsOf } from '@/domain/testVariants'
+import { askedVariantFields, statedVariants, variantChange, variantFieldsOf } from '@/domain/testVariants'
+import { VARIANT_NOT_SEPARATING } from '@/data/testVariants'
 import type { StoredResult } from '@/lib/store/localStore'
 
 type Measured = Pick<StoredResult, 'testSlug' | 'values'>
@@ -20,7 +21,8 @@ export function VariantFields({
 }: {
   slug: string
   values: Record<string, number | null | undefined>
-  onChange: (key: string, value: number | null) => void
+  /** Die geänderten Angaben; eine Antwort kann andere mit leeren. */
+  onChange: (changed: Record<string, number | null>) => void
   /** Die Messung davor: ein Wechsel wird vor dem Speichern gesagt. */
   last?: Measured | null
   /**
@@ -34,21 +36,21 @@ export function VariantFields({
   const fields = variantFieldsOf(slug)
   if (fields.length === 0) return null
   const before = new Map(last ? statedVariants(last).map((v) => [v.key, v.value]) : [])
-  const differs = last != null && fields.some(({ key }) => values[key] != null && before.get(key) !== values[key])
+  const differs = last != null && fields.some(({ key }) => !VARIANT_NOT_SEPARATING.has(key) && values[key] != null && before.get(key) !== values[key])
   // Nennt die Vormessung gar keine Ausführung, beginnt mit der ersten Angabe eine neue Reihe; das ist ein eigener Grund.
   const changed = differs && before.size > 0
   const firstStated = differs && before.size === 0
 
   return (
     <div className="space-y-3" data-testid="variant-fields">
-      {fields.map(({ key, choices = [] }) => {
+      {askedVariantFields(slug, values).map(({ key, choices = [] }) => {
         const suggested = person ? referencedChoices(slug, key, person) : []
         return (
           <label key={key} className="block">
             <span className="label-tag">{t(`fields.${key}`)}</span>
             <select
               value={values[key] ?? ''}
-              onChange={(e) => onChange(key, e.target.value === '' ? null : Number(e.target.value))}
+              onChange={(e) => onChange(variantChange(slug, values, key, e.target.value === '' ? null : Number(e.target.value)))}
               className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               data-testid={`variant-${key}`}
             >
@@ -92,7 +94,7 @@ export function VariantMark({ result }: { result: Measured }) {
 /** Als ganze Zeile am Ergebnis — hier steht auch, was nicht angegeben ist. */
 export function VariantLine({ result }: { result: Measured }) {
   const { t } = useTranslation()
-  const fields = variantFieldsOf(result.testSlug)
+  const fields = askedVariantFields(result.testSlug, result.values)
   if (fields.length === 0) return null
   const stated = new Map(statedVariants(result).map((v) => [v.key, v.value]))
   return (

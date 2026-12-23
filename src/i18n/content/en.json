@@ -931,9 +931,9 @@
     "en": "Beep Test",
     "de": "Beep-Test"
   },
-  "Incremental 20 m shuttle test to exhaustion. The result is the level reached.": {
-    "en": "Incremental 20 m shuttle test to exhaustion. The result is the level reached.",
-    "de": "Stufentest über 20 m bis zur Ausbelastung. Ergebnis ist die erreichte Stufe."
+  "Incremental 20 m shuttle test to exhaustion. The result is the last level completed in full.": {
+    "en": "Incremental 20 m shuttle test to exhaustion. The result is the last level completed in full.",
+    "de": "Stufentest über 20 m bis zur Ausbelastung. Ergebnis ist die zuletzt ganz gelaufene Stufe."
   },
   "Reach the 20 m line on every beep. The test ends after missing the line twice in a row.": {
     "en": "Reach the 20 m line on every beep. The test ends after missing the line twice in a row.",
@@ -974,10 +974,6 @@
   "Maximal strength. With more than one repetition the 1RM is estimated using Epley.": {
     "en": "Maximal strength. With more than one repetition the 1RM is estimated using Epley.",
     "de": "Maximalkraft. Bei mehr als einer Wiederholung wird das 1RM nach Epley geschätzt."
-  },
-  "After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.": {
-    "en": "After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.",
-    "de": "Nach Aufwärmsätzen in 3–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen."
   },
   "Barbell, rack, plates": {
     "en": "Barbell, rack, plates",
@@ -1231,9 +1227,9 @@
     "en": "Vertical jump from a held squat, without a countermovement. The gap to the CMJ shows how well the stretch-shortening cycle is used.",
     "de": "Vertikalsprung aus gehaltener Hocke, ohne Ausholbewegung. Die Differenz zum CMJ zeigt, wie gut der Dehnungs-Verkürzungs-Zyklus genutzt wird."
   },
-  "Hold a squat position still for two or three seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.": {
-    "en": "Hold a squat position still for two or three seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.",
-    "de": "Hocke einnehmen, zwei oder drei Sekunden ruhig halten, dann ohne Nachfedern maximal nach oben springen. Die Haltezeit immer gleich wählen und angeben. Jeder Ausholimpuls macht den Versuch ungültig."
+  "Hold a squat position still for two, three or four seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.": {
+    "en": "Hold a squat position still for two, three or four seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.",
+    "de": "Hocke einnehmen, zwei, drei oder vier Sekunden ruhig halten, dann ohne Nachfedern maximal nach oben springen. Die Haltezeit immer gleich wählen und angeben. Jeder Ausholimpuls macht den Versuch ungültig."
   },
   "Vertical jump (reach)": {
     "en": "Vertical jump (reach)",
@@ -1375,6 +1371,10 @@
     "en": "Thrusters at 43 kg (men) or 30 kg (women) and pull-ups, 21, 15 and 9 repetitions with no prescribed rest. Only the standard load makes the result comparable — note any deviation.",
     "de": "Thruster mit 43 kg (Männer) bzw. 30 kg (Frauen) und Klimmzüge, je 21, 15 und 9 Wiederholungen ohne vorgeschriebene Pause. Nur mit der Standardlast ist das Ergebnis vergleichbar — eine abweichende Last gehört in die Notiz."
   },
+  "Thrusters at 43 kg (men) or 30 kg (women) and pull-ups, 21, 15 and 9 repetitions with no prescribed rest. Only the standard load makes the result comparable — note any deviation. State under “Workout load” whether you used it.": {
+    "en": "Thrusters at 43 kg (men) or 30 kg (women) and pull-ups, 21, 15 and 9 repetitions with no prescribed rest. Only the standard load makes the result comparable — note any deviation. State under “Workout load” whether you used it.",
+    "de": "Thruster mit 43 kg (Männer) bzw. 30 kg (Frauen) und Klimmzüge, je 21, 15 und 9 Wiederholungen ohne vorgeschriebene Pause. Nur mit der Standardlast ist das Ergebnis vergleichbar — eine abweichende Last gehört in die Notiz. Gib unter «Last des Workouts» an, ob du sie verwendet hast."
+  },
   "Barbell, plates, pull-up bar": {
     "en": "Barbell, plates, pull-up bar",
     "de": "Langhantel, Scheiben, Klimmzugstange"
@@ -1394,6 +1394,10 @@
   "Thirty clean & jerks at 61 kg (men) or 43 kg (women), as fast as possible. A different load makes the value incomparable and belongs in the note.": {
     "en": "Thirty clean & jerks at 61 kg (men) or 43 kg (women), as fast as possible. A different load makes the value incomparable and belongs in the note.",
     "de": "Dreissig Wiederholungen Umsetzen und Ausstossen mit 61 kg (Männer) bzw. 43 kg (Frauen), so schnell wie möglich. Eine abweichende Last macht den Wert nicht vergleichbar und gehört in die Notiz."
+  },
+  "Thirty clean & jerks at 61 kg (men) or 43 kg (women), as fast as possible. A different load makes the value incomparable and belongs in the note. State under “Workout load” whether you used the prescribed one.": {
+    "en": "Thirty clean & jerks at 61 kg (men) or 43 kg (women), as fast as possible. A different load makes the value incomparable and belongs in the note. State under “Workout load” whether you used the prescribed one.",
+    "de": "Dreissig Wiederholungen Umsetzen und Ausstossen mit 61 kg (Männer) bzw. 43 kg (Frauen), so schnell wie möglich. Eine abweichende Last macht den Wert nicht vergleichbar und gehört in die Notiz. Gib unter «Last des Workouts» an, ob du die vorgeschriebene verwendet hast."
   },
   "Barbell, bumper plates, platform": {
     "en": "Barbell, bumper plates, platform",
@@ -1434,10 +1438,6 @@
   "Grip strength (dynamometer)": {
     "en": "Grip strength (dynamometer)",
     "de": "Griffkraft (Handdynamometer)"
-  },
-  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.": {
-    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.",
-    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit 30–60 s Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
   },
   "Dead hang": {
     "en": "Dead hang",
@@ -1507,9 +1507,9 @@
     "en": "Isometric trunk endurance. In combat sports, trail and endurance disciplines the quantity that efficiency over duration depends on.",
     "de": "Isometrische Rumpfausdauer. In Kampfsport, Trail und Ausdauerdisziplinen die Grösse, an der der Wirkungsgrad über die Dauer hängt."
   },
-  "Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure.": {
-    "en": "Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure.",
-    "de": "Unterarme und Fussspitzen, Körper in einer Linie. Gemessen wird bis zum ersten sichtbaren Absinken der Hüfte, nicht bis zum Abbruch."
+  "Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure. If one correction is allowed and the clock stops only at the second drop, state this under “Stopping rule”.": {
+    "en": "Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure. If one correction is allowed and the clock stops only at the second drop, state this under “Stopping rule”.",
+    "de": "Unterarme und Fussspitzen, Körper in einer Linie. Gemessen wird bis zum ersten sichtbaren Absinken der Hüfte, nicht bis zum Abbruch. Wird eine Korrektur erlaubt und erst beim zweiten Absinken gestoppt, gib das unter «Abbruchregel» an."
   },
   "Mat, stopwatch": {
     "en": "Mat, stopwatch",
@@ -1522,10 +1522,6 @@
   "Carry": {
     "en": "Carry",
     "de": "Carry"
-  },
-  "Two equal weights, upright gait, no setting down. Load and distance must match between measurements, otherwise the time is not comparable.": {
-    "en": "Two equal weights, upright gait, no setting down. Load and distance must match between measurements, otherwise the time is not comparable.",
-    "de": "Zwei gleiche Gewichte, aufrechter Gang, keine Ablage. Last und Strecke müssen zwischen zwei Messungen gleich sein, sonst ist die Zeit nicht vergleichbar."
   },
   "Two dumbbells or farmers handles, measured distance": {
     "en": "Two dumbbells or farmers handles, measured distance",
@@ -1751,9 +1747,9 @@
     "en": "A short distance with a high anaerobic share. Separates swimmers of equal aerobic base through start and turn technique.",
     "de": "Kurzdistanz mit hohem anaeroben Anteil. Trennt Schwimmer mit gleicher Grundlagenausdauer über Antritt und Wendetechnik."
   },
-  "From a dive start, maximal effort. Record the pool length — short and long course differ by several seconds.": {
-    "en": "From a dive start, maximal effort. Record the pool length — short and long course differ by several seconds.",
-    "de": "Aus dem Startsprung, maximale Zeit. Bahnlänge in der Notiz festhalten — Kurz- und Langbahn unterscheiden sich um mehrere Sekunden."
+  "Freestyle from a dive start, maximal effort. State the pool length: short and long course are not directly comparable.": {
+    "en": "Freestyle from a dive start, maximal effort. State the pool length: short and long course are not directly comparable.",
+    "de": "Freistil aus dem Startsprung, maximale Zeit. Bahnlänge angeben: Kurz- und Langbahn sind nicht direkt vergleichbar."
   },
   "Pool lane, stopwatch": {
     "en": "Pool lane, stopwatch",
@@ -1767,9 +1763,9 @@
     "en": "400 m",
     "de": "400 m"
   },
-  "Evenly paced, maximal effort. Pool length and whether a wetsuit was worn belong in the note.": {
-    "en": "Evenly paced, maximal effort. Pool length and whether a wetsuit was worn belong in the note.",
-    "de": "Gleichmässig eingeteilt, maximale Zeit. Bahnlänge und ob mit Neoprenanzug geschwommen wurde gehören in die Notiz."
+  "Freestyle, evenly paced, maximal effort. State the pool length; whether a wetsuit was worn belongs in the note.": {
+    "en": "Freestyle, evenly paced, maximal effort. State the pool length; whether a wetsuit was worn belongs in the note.",
+    "de": "Freistil, gleichmässig eingeteilt, maximale Zeit. Bahnlänge angeben; ob mit Neoprenanzug geschwommen wurde, gehört in die Notiz."
   },
   "Incremental swim test": {
     "en": "Incremental swim test",
@@ -2131,9 +2127,9 @@
     "en": "An estimate of threshold pace in the water, computed from two time trials. Needs neither a laboratory nor lactate sampling.",
     "de": "Ein Schätzwert für das Schwellentempo im Wasser, aus zwei Zeitfahren gerechnet. Braucht kein Labor und keine Laktatmessung."
   },
-  "Swim 400 m maximally, recover fully (at least ten easy minutes), then 200 m maximally. Both from a push start, not a dive. The pace per 100 m follows from the difference between the two times divided by two. Record the pool length: short and long course differ by several seconds, and switching between them looks like a change in form.": {
-    "en": "Swim 400 m maximally, recover fully (at least ten easy minutes), then 200 m maximally. Both from a push start, not a dive. The pace per 100 m follows from the difference between the two times divided by two. Record the pool length: short and long course differ by several seconds, and switching between them looks like a change in form.",
-    "de": "400 m maximal schwimmen, ausreichend erholen (mindestens zehn Minuten locker), dann 200 m maximal. Beide vom Abstoss, nicht vom Startsprung. Das Tempo je 100 m ergibt sich aus der Differenz der beiden Zeiten geteilt durch zwei. Bahnlänge festhalten: Kurz- und Langbahn unterscheiden sich um mehrere Sekunden, und ein Wechsel dazwischen sieht aus wie eine Formveränderung."
+  "Swim 400 m maximally, recover fully (at least ten easy minutes), then 200 m maximally. Both from a push start, not a dive. The pace per 100 m follows from the difference between the two times divided by two. Record the pool length: short and long course are not directly comparable, and switching between them looks like a change in form.": {
+    "en": "Swim 400 m maximally, recover fully (at least ten easy minutes), then 200 m maximally. Both from a push start, not a dive. The pace per 100 m follows from the difference between the two times divided by two. Record the pool length: short and long course are not directly comparable, and switching between them looks like a change in form.",
+    "de": "400 m maximal schwimmen, ausreichend erholen (mindestens zehn Minuten locker), dann 200 m maximal. Beide vom Abstoss, nicht vom Startsprung. Das Tempo je 100 m ergibt sich aus der Differenz der beiden Zeiten geteilt durch zwei. Bahnlänge festhalten: Kurz- und Langbahn sind nicht direkt vergleichbar, und ein Wechsel dazwischen sieht aus wie eine Formveränderung."
   },
   "Gi grip endurance": {
     "en": "Gi grip endurance",
@@ -2182,6 +2178,10 @@
   "Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint. The only test in the battery that loads strength and endurance in one run.": {
     "en": "Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint. The only test in the battery that loads strength and endurance in one run.",
     "de": "Fünf Pendelstrecken über je 50 m mit wechselnder Aufgabe: Sprint, Schlittenziehen, seitliches Laufen, Tragen, Sprint. Der einzige Test der Batterie, der Kraft und Ausdauer im selben Durchgang belastet."
+  },
+  "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle without crossing the feet · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.": {
+    "en": "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle without crossing the feet · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.",
+    "de": "Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliche Nachstellschritte, ohne die Füsse zu kreuzen · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden kann sich unterscheiden."
   },
   "25 m lane, sled with 41 kg, two 18 kg kettlebells, stopwatch": {
     "en": "25 m lane, sled with 41 kg, two 18 kg kettlebells, stopwatch",
@@ -3003,13 +3003,13 @@
     "en": "Elbows under the shoulders, feet hip width; fix the position before the start.",
     "de": "Ellenbogen unter den Schultern, Füsse hüftbreit; die Position vor dem Start festlegen."
   },
-  "One attempt. The clock runs until the first visible drop of the hips.": {
-    "en": "One attempt. The clock runs until the first visible drop of the hips.",
-    "de": "Ein Versuch. Die Zeit läuft bis zum ersten sichtbaren Absinken der Hüfte."
+  "One attempt. The clock stops according to the chosen stopping rule: at the first drop of the hips or, if one correction is allowed, at the second.": {
+    "en": "One attempt. The clock stops according to the chosen stopping rule: at the first drop of the hips or, if one correction is allowed, at the second.",
+    "de": "Ein Versuch. Die Zeit endet nach der gewählten Abbruchregel: beim ersten Absinken der Hüfte oder, wenn eine Korrektur erlaubt ist, beim zweiten."
   },
-  "Shoulder, hip and knee stay in line; a dropping hip ends the attempt.": {
-    "en": "Shoulder, hip and knee stay in line; a dropping hip ends the attempt.",
-    "de": "Schulter, Hüfte und Knie bleiben in einer Linie; ein Absinken der Hüfte beendet den Versuch."
+  "Shoulder, hip and knee stay in line; every visible drop of the hips counts towards the stopping rule.": {
+    "en": "Shoulder, hip and knee stay in line; every visible drop of the hips counts towards the stopping rule.",
+    "de": "Schulter, Hüfte und Knie bleiben in einer Linie; jedes sichtbare Absinken der Hüfte zählt für die Abbruchregel."
   },
   "Stop immediately on pain in the lower back.": {
     "en": "Stop immediately on pain in the lower back.",
@@ -3031,17 +3031,9 @@
     "en": "Set the dynamometer grip span to the hand and note the setting.",
     "de": "Griffweite des Dynamometers auf die Hand einstellen und die Einstellung notieren."
   },
-  "Three attempts per hand, alternating, with 30–60 s rest. The highest value per hand counts.": {
-    "en": "Three attempts per hand, alternating, with 30–60 s rest. The highest value per hand counts.",
-    "de": "Drei Versuche je Hand im Wechsel, mit 30–60 s Pause. Gewertet wird der höchste Wert je Hand."
-  },
   "The arm stays in the fixed position; no swinging, no bracing against the body.": {
     "en": "The arm stays in the fixed position; no swinging, no bracing against the body.",
     "de": "Der Arm bleibt in der festgelegten Haltung; kein Schwung, kein Anlehnen an den Körper."
-  },
-  "The squeeze is held for 3–5 s, not applied as a jerk.": {
-    "en": "The squeeze is held for 3–5 s, not applied as a jerk.",
-    "de": "Der Druck wird 3–5 s gehalten, nicht ruckartig gegeben."
   },
   "Stop on pain in hand, wrist or elbow.": {
     "en": "Stop on pain in hand, wrist or elbow.",
@@ -3099,9 +3091,9 @@
     "en": "Adjust the dynamometer to hand size.",
     "de": "Dynamometer auf Handgröße einstellen."
   },
-  "Take the arm position according to app standard: shoulder neutral, elbow 90°, forearm neutral.": {
-    "en": "Take the arm position according to app standard: shoulder neutral, elbow 90°, forearm neutral.",
-    "de": "Armposition gemäß App-Standard einnehmen: Schulter neutral, Ellenbogen 90°, Unterarm neutral."
+  "Shoulder neutral, forearm neutral. Seated and \"Standing\": elbow 90°. \"Standing, arm straight\": arm hangs straight beside the body.": {
+    "en": "Shoulder neutral, forearm neutral. Seated and \"Standing\": elbow 90°. \"Standing, arm straight\": arm hangs straight beside the body.",
+    "de": "Schulter neutral, Unterarm neutral. Sitzend und «Stehend»: Ellenbogen 90°. «Stehend, Arm gestreckt»: Arm hängt gestreckt neben dem Körper."
   },
   "Squeeze maximally for 3–5 s.": {
     "en": "Squeeze maximally for 3–5 s.",
@@ -3167,9 +3159,9 @@
     "en": "Take a squat position of approx. 90°.",
     "de": "Kniebeugeposition ca. 90° einnehmen."
   },
-  "Hold statically for 2 or 3 s; state the hold time.": {
-    "en": "Hold statically for 2 or 3 s; state the hold time.",
-    "de": "2 oder 3 s statisch halten; Haltezeit angeben."
+  "Hold statically for 2, 3 or 4 s; state the hold time.": {
+    "en": "Hold statically for 2, 3 or 4 s; state the hold time.",
+    "de": "2, 3 oder 4 s statisch halten; Haltezeit angeben."
   },
   "Jump maximally without countermovement.": {
     "en": "Jump maximally without countermovement.",
@@ -3179,9 +3171,9 @@
     "en": "Three attempts.",
     "de": "Drei Versuche."
   },
-  "2 or 3 s hold phase, always the same.": {
-    "en": "2 or 3 s hold phase, always the same.",
-    "de": "2 oder 3 s Haltephase, immer gleich."
+  "2, 3 or 4 s hold phase, always the same.": {
+    "en": "2, 3 or 4 s hold phase, always the same.",
+    "de": "2, 3 oder 4 s Haltephase, immer gleich."
   },
   "Linear acceleration performance.": {
     "en": "Linear acceleration performance.",
@@ -5791,9 +5783,9 @@
     "en": "Upper-body muscular endurance.",
     "de": "Oberkörper-Kraftausdauer."
   },
-  "Assume the standardised modified starting position. Lower the chest to a defined depth. Push up fully.": {
-    "en": "Assume the standardised modified starting position. Lower the chest to a defined depth. Push up fully.",
-    "de": "Standardisierte modifizierte Ausgangsposition einnehmen. Brust bis definierte Tiefe absenken. Vollständig hochdrücken."
+  "Choose the form first; only equal forms are comparable. 40-second form: lie prone, touch your hips with both hands, then push up and place one hand on the other at the top. A repetition counts only with straight elbows.": {
+    "en": "Choose the form first; only equal forms are comparable. 40-second form: lie prone, touch your hips with both hands, then push up and place one hand on the other at the top. A repetition counts only with straight elbows.",
+    "de": "Zuerst die Form wählen; nur gleiche Formen sind vergleichbar. 40-Sekunden-Form: Bauchlage, beide Hände berühren die Hüfte, dann hochdrücken und oben eine Hand auf die andere legen. Erst mit gestreckten Ellbogen zählt die Wiederholung."
   },
   "Mat, counter": {
     "en": "Mat, counter",
@@ -6071,17 +6063,17 @@
     "en": "Assume the standardised modified starting position.",
     "de": "Standardisierte modifizierte Ausgangsposition einnehmen."
   },
-  "Lower the chest to the defined depth.": {
-    "en": "Lower the chest to the defined depth.",
-    "de": "Brust bis definierte Tiefe absenken."
+  "40-second form: touch the hips with both hands at the bottom. Untimed: lower the chest to the same depth every time.": {
+    "en": "40-second form: touch the hips with both hands at the bottom. Untimed: lower the chest to the same depth every time.",
+    "de": "40-Sekunden-Form: unten mit beiden Händen die Hüfte berühren. Ohne Zeitgrenze: die Brust jedes Mal gleich tief absenken."
   },
   "Push up fully.": {
     "en": "Push up fully.",
     "de": "Vollständig hochdrücken."
   },
-  "Maximum valid repetitions according to the fixed app standard.": {
-    "en": "Maximum valid repetitions according to the fixed app standard.",
-    "de": "Maximal gültige Wiederholungen nach festem App-Standard."
+  "Count valid repetitions: within 40 seconds, or untimed until you stop, depending on the chosen form.": {
+    "en": "Count valid repetitions: within 40 seconds, or untimed until you stop, depending on the chosen form.",
+    "de": "Gültige Wiederholungen zählen: in 40 Sekunden oder ohne Zeitgrenze bis zum Ende, je nach gewählter Form."
   },
   "Partial ROM/loss of position.": {
     "en": "Partial ROM/loss of position.",
@@ -6091,9 +6083,9 @@
     "en": "Same hand/knee position and ROM.",
     "de": "Gleiche Hand-/Knieposition und ROM."
   },
-  "Reps; source names an outcome without a universal norm.": {
-    "en": "Reps; source names an outcome without a universal norm.",
-    "de": "Reps; Quelle nennt Outcome ohne Universalnorm."
+  "Valid repetitions in the chosen form.": {
+    "en": "Valid repetitions in the chosen form.",
+    "de": "Gültige Wiederholungen in der gewählten Form."
   },
   "Handheld dynamometer or fixed force system.": {
     "en": "Handheld dynamometer or fixed force system.",
@@ -6451,14 +6443,6 @@
     "en": "Reactive jumping ability and repeated explosive performance.",
     "de": "Reaktive Sprungfähigkeit und wiederholte Explosivleistung."
   },
-  "App standard: 10 continuous maximal two-legged jumps. Keep ground contact as short as possible, jump height maximal. Hands on hips.": {
-    "en": "App standard: 10 continuous maximal two-legged jumps. Keep ground contact as short as possible, jump height maximal. Hands on hips.",
-    "de": "App-Standard: 10 kontinuierliche maximale beidbeinige Sprünge. Bodenkontakt möglichst kurz, Sprunghöhe maximal. Hände an Hüften."
-  },
-  "Jump mat or force plate": {
-    "en": "Jump mat or force plate",
-    "de": "Sprungmatte oder Kraftmessplatte"
-  },
   "3-repetition maximum deadlift (AFT MDL)": {
     "en": "3-repetition maximum deadlift (AFT MDL)",
     "de": "Kreuzheben 3RM (AFT-MDL)"
@@ -6595,9 +6579,9 @@
     "en": "Levels approx. 1 min.",
     "de": "Stufen etwa 1 min."
   },
-  "Level/shuttle/distance, optional VO2 estimate.": {
-    "en": "Level/shuttle/distance, optional VO2 estimate.",
-    "de": "Stufe/Shuttle/Distanz, optional VO2-Schätzung."
+  "The last fully completed level counts. Also note shuttles and distance; VO2 estimate optional.": {
+    "en": "The last fully completed level counts. Also note shuttles and distance; VO2 estimate optional.",
+    "de": "Gewertet wird die zuletzt ganz gelaufene Stufe. Shuttles und Distanz zusätzlich notieren, VO2-Schätzung freiwillig."
   },
   "Overall performance in the standardized HYROX race format.": {
     "en": "Overall performance in the standardized HYROX race format.",
@@ -6731,25 +6715,25 @@
     "en": "25-m lane, sled, kettlebells/loads according to AFT.",
     "de": "25-m-Bahn, Schlitten, Kettlebells/Lasten gemäß AFT."
   },
-  "Sprint there/back.": {
-    "en": "Sprint there/back.",
-    "de": "Sprint hin/zurück."
+  "Start lying face down with the head behind the start line, then sprint there and back. Touch the 25 m line with foot and hand.": {
+    "en": "Start lying face down with the head behind the start line, then sprint there and back. Touch the 25 m line with foot and hand.",
+    "de": "Start in Bauchlage, Kopf hinter der Startlinie, dann Sprint hin und zurück. Die 25-m-Linie mit Fuss und Hand berühren."
   },
-  "Drag the sled.": {
-    "en": "Drag the sled.",
-    "de": "Schlitten ziehen."
+  "Drag the sled. Turn once the entire sled is across the 25 m line.": {
+    "en": "Drag the sled. Turn once the entire sled is across the 25 m line.",
+    "de": "Schlitten ziehen. Umkehren, wenn der ganze Schlitten über der 25-m-Linie ist."
   },
-  "Lateral movement.": {
-    "en": "Lateral movement.",
-    "de": "Seitwärtsbewegung."
+  "Lateral shuffle without crossing the feet. Touch the 25 m line with foot and hand, and face the same direction on the way back.": {
+    "en": "Lateral shuffle without crossing the feet. Touch the 25 m line with foot and hand, and face the same direction on the way back.",
+    "de": "Seitliche Nachstellschritte, ohne die Füsse zu kreuzen. Die 25-m-Linie mit Fuss und Hand berühren, auf dem Rückweg in dieselbe Richtung blicken."
   },
-  "Carry the kettlebells.": {
-    "en": "Carry the kettlebells.",
-    "de": "Kettlebells tragen."
+  "Carry the kettlebells. At the 25 m line, step on or over it with one foot.": {
+    "en": "Carry the kettlebells. At the 25 m line, step on or over it with one foot.",
+    "de": "Kettlebells tragen. An der 25-m-Linie mit einem Fuss auf oder über die Linie treten."
   },
-  "final sprint; use the exact current AFT order.": {
-    "en": "final sprint; use the exact current AFT order.",
-    "de": "abschließender Sprint; genaue aktuelle AFT-Reihenfolge verwenden."
+  "Final sprint, again touching the 25 m line with foot and hand. Keep to the current AFT order.": {
+    "en": "Final sprint, again touching the 25 m line with foot and hand. Keep to the current AFT order.",
+    "de": "Abschliessender Sprint, wieder mit Fuss und Hand an der 25-m-Linie. Die aktuelle AFT-Reihenfolge einhalten."
   },
   "25-m lane with several out-and-back sections.": {
     "en": "25-m lane with several out-and-back sections.",
@@ -6859,9 +6843,9 @@
     "en": "Use the official AFT MDL setup.",
     "de": "Offiziellen AFT-MDL-Aufbau verwenden."
   },
-  "Complete three consecutive valid repetitions with the chosen load.": {
-    "en": "Complete three consecutive valid repetitions with the chosen load.",
-    "de": "Drei aufeinanderfolgende gültige Wiederholungen mit gewählter Last absolvieren."
+  "Complete three consecutive valid repetitions with the chosen load. No more than two scored attempts.": {
+    "en": "Complete three consecutive valid repetitions with the chosen load. No more than two scored attempts.",
+    "de": "Drei aufeinanderfolgende gültige Wiederholungen mit gewählter Last absolvieren. Höchstens zwei Wertungsversuche."
   },
   "Invalid repetition or medical abort.": {
     "en": "Invalid repetition or medical abort.",
@@ -7127,10 +7111,6 @@
     "en": "Record measuring height/location, sun/shade and device.",
     "de": "Messhöhe/Ort, Sonne/Schatten und Gerät dokumentieren."
   },
-  "°C WBGT. Local rules take precedence.": {
-    "en": "°C WBGT. Local rules take precedence.",
-    "de": "°C WBGT. Lokale Regeln haben Vorrang."
-  },
   "Local muscle oxygenation at rest and during exercise.": {
     "en": "Local muscle oxygenation at rest and during exercise.",
     "de": "Lokale Muskeloxygenierung während Ruhe/Belastung."
@@ -7314,10 +7294,6 @@
   "HR recovery": {
     "en": "HR recovery",
     "de": "HF-Rückgang"
-  },
-  "After a defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.": {
-    "en": "After a defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.",
-    "de": "Nach definierter Intervallbelastung (z. B. 6 × 10 s hart / 50 s locker am Bike): Herzfrequenz am Ende und nach 60 s Ruhe."
   },
   "Same load, same recovery position (seated or standing). Caffeine, sleep and room temperature affect heart rate – note them.": {
     "en": "Same load, same recovery position (seated or standing). Caffeine, sleep and room temperature affect heart rate – note them.",
@@ -7527,13 +7503,13 @@
     "en": "20 m flying",
     "de": "20 m fliegend"
   },
-  "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.": {
-    "en": "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.",
-    "de": "20 m Messstrecke nach Anlauf. Die Zeit ergibt die mittlere Geschwindigkeit auf diesen 20 m, nicht den höchsten Augenblickswert."
+  "20 m timed zone after a run-up. The result is the average speed over these 20 m, an approximation of maximal sprint speed (MSS). Momentary peak speed can be higher.": {
+    "en": "20 m timed zone after a run-up. The result is the average speed over these 20 m, an approximation of maximal sprint speed (MSS). Momentary peak speed can be higher.",
+    "de": "20 m Messstrecke nach Anlauf. Das Ergebnis ist das Durchschnittstempo auf diesen 20 m, eine Näherung an die maximale Sprintgeschwindigkeit (MSS). Das momentane Spitzentempo kann höher liegen."
   },
-  "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.": {
-    "en": "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.",
-    "de": "Etwa 20–30 m Anlauf, dann mit voller Geschwindigkeit durch die 20-m-Messstrecke. Zeit mit Lichtschranken am Anfang und Ende der Messstrecke. Drei Versuche, volle Pausen."
+  "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest. Record the run-up length and keep it the same every time. You can also run a 40 m sprint from a standing start with gates at 20 m and 40 m and enter both times.": {
+    "en": "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest. Record the run-up length and keep it the same every time. You can also run a 40 m sprint from a standing start with gates at 20 m and 40 m and enter both times.",
+    "de": "Etwa 20–30 m Anlauf, dann mit voller Geschwindigkeit durch die 20-m-Messstrecke. Zeit mit Lichtschranken am Anfang und Ende der Messstrecke. Drei Versuche, volle Pausen. Anlauflänge festhalten und bei jeder Messung gleich lassen. Du kannst auch einen 40-m-Sprint aus dem Stand mit Schranken bei 20 m und 40 m laufen und beide Zeiten eintragen."
   },
   "Timing gates, tape measure, markers": {
     "en": "Timing gates, tape measure, markers",
@@ -7706,10 +7682,6 @@
   "Maximum repetitions at a hip-height bar. Horizontal pulling strength endurance.": {
     "en": "Maximum repetitions at a hip-height bar. Horizontal pulling strength endurance.",
     "de": "Maximale Wiederholungen an einer hüfthohen Stange. Horizontale Zugkraftausdauer."
-  },
-  "Hang under a hip-height bar, body straight, heels on the floor. Pull the chest to the bar and lower fully. Note the bar height and keep it the same when retesting.": {
-    "en": "Hang under a hip-height bar, body straight, heels on the floor. Pull the chest to the bar and lower fully. Note the bar height and keep it the same when retesting.",
-    "de": "Unter einer hüfthohen Stange hängen, Körper gestreckt, Fersen am Boden. Brust zur Stange ziehen und vollständig ablassen. Stangenhöhe notieren und bei Wiederholung gleich lassen."
   },
   "Bar in a rack or rings": {
     "en": "Bar in a rack or rings",
@@ -7991,9 +7963,9 @@
     "en": "Phone, tablet or computer",
     "de": "Telefon, Tablet oder Computer"
   },
-  "UK population, reference age ±2.5 years": {
-    "en": "UK population, reference age ±2.5 years",
-    "de": "Bevölkerung Grossbritannien, Stützstelle ±2,5 Jahre"
+  "UK population, same year of age": {
+    "en": "UK population, same year of age",
+    "de": "Bevölkerung Grossbritannien, gleiches Lebensjahr"
   },
   "International population (69 countries and regions), orientation only": {
     "en": "International population (69 countries and regions), orientation only",
@@ -8003,13 +7975,13 @@
     "en": "Applies to the reference protocol of the source: seated, hydraulic dynamometer, best value of both hands. Measured standing, with another device or with the right hand only, the comparison is limited.",
     "de": "Gilt für das Bezugsprotokoll der Quelle: sitzend, hydraulisches Dynamometer, bester Wert beider Hände. Im Stehen, mit einem anderen Gerät oder nur mit der rechten Hand gemessen, ist der Vergleich eingeschränkt."
   },
-  "Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.": {
-    "en": "Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.",
-    "de": "Die Quelle hat unter 16 Jahren sitzend gemessen und zählt den besten Wert beider Hände; hier steht die rechte Hand."
+  "The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore clearly too favourable, most of all for children; the percentile is for orientation only. Measurements were taken seated and count the best value of both hands; shown here is the right hand.": {
+    "en": "The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore clearly too favourable, most of all for children; the percentile is for orientation only. Measurements were taken seated and count the best value of both hands; shown here is the right hand.",
+    "de": "Die Quelle nennt Werte nur für dieses eine Alter, nicht für die Jahre dazwischen. Kurz vor dem nächsten Geburtstag fällt der Vergleich deshalb deutlich zu günstig aus, bei Kindern am stärksten; das Perzentil dient nur zur Orientierung. Gemessen wurde sitzend, gezählt der beste Wert beider Hände; hier steht die rechte Hand."
   },
-  "At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.": {
-    "en": "At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.",
-    "de": "Die Quelle mischt in diesem Alter sitzend und stehend Gemessenes und verschiedene Geräte. Der Vergleich ist deshalb nur eine Orientierung."
+  "The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore clearly too favourable, most of all for children; the percentile is for orientation only. None of the studies measured at age 15; this value is estimated from the curve of the source. In the years before, measurements were taken seated and count the best value of both hands; shown here is the right hand.": {
+    "en": "The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore clearly too favourable, most of all for children; the percentile is for orientation only. None of the studies measured at age 15; this value is estimated from the curve of the source. In the years before, measurements were taken seated and count the best value of both hands; shown here is the right hand.",
+    "de": "Die Quelle nennt Werte nur für dieses eine Alter, nicht für die Jahre dazwischen. Kurz vor dem nächsten Geburtstag fällt der Vergleich deshalb deutlich zu günstig aus, bei Kindern am stärksten; das Perzentil dient nur zur Orientierung. Mit 15 Jahren hat keine der Studien gemessen; dieser Wert ist aus der Kurve der Quelle geschätzt. In den Jahren davor wurde sitzend gemessen, gezählt der beste Wert beider Hände; hier steht die rechte Hand."
   },
   "Best value per hand in kg.": {
     "en": "Best value per hand in kg.",
@@ -8215,9 +8187,9 @@
     "en": "Léger (1988) version. A different version gives different levels and is a protocol deviation.",
     "de": "Fassung nach Léger (1988). Eine andere Fassung ergibt andere Stufen und ist eine Protokollabweichung."
   },
-  "Ends after two consecutive missed lines; the last fully completed stage counts.": {
-    "en": "Ends after two consecutive missed lines; the last fully completed stage counts.",
-    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Stufe."
+  "Ends after two consecutive missed lines; the last fully completed level counts.": {
+    "en": "Ends after two consecutive missed lines; the last fully completed level counts.",
+    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die zuletzt ganz gelaufene Stufe."
   },
   "Protocol v1.0: a directly tested 1RM is the standard, 3–5 minutes rest between heavy attempts. A 1RM estimated from several repetitions using Epley is a separate method and is labelled as such.": {
     "en": "Protocol v1.0: a directly tested 1RM is the standard, 3–5 minutes rest between heavy attempts. A 1RM estimated from several repetitions using Epley is a separate method and is labelled as such.",
@@ -8495,9 +8467,9 @@
     "en": "The difference to standing reach is the result.",
     "de": "Die Differenz zur Standreichhöhe ist das Ergebnis."
   },
-  "Jump height in cm. The app has no norm for this; compare with your own results.": {
-    "en": "Jump height in cm. The app has no norm for this; compare with your own results.",
-    "de": "Sprunghöhe in cm. Die App hat dafür keine Norm; vergleiche mit deinen eigenen Werten."
+  "Jump height in cm. Comparison values exist only for the jump from standing.": {
+    "en": "Jump height in cm. Comparison values exist only for the jump from standing.",
+    "de": "Sprunghöhe in cm. Vergleichswerte gibt es nur für den Sprung aus dem Stand."
   },
   "Acceleration and sprint performance.": {
     "en": "Acceleration and sprint performance.",
@@ -8519,13 +8491,13 @@
     "en": "Valid repetitions. The app does not calculate AFT points.",
     "de": "Gültige Wiederholungen. AFT-Punkte berechnet die App nicht."
   },
-  "Hold the position until the hips visibly sink.": {
-    "en": "Hold the position until the hips visibly sink.",
-    "de": "Position halten, bis die Hüfte sichtbar absinkt."
+  "Hold the position. If the hips visibly sink, the chosen stopping rule applies.": {
+    "en": "Hold the position. If the hips visibly sink, the chosen stopping rule applies.",
+    "de": "Position halten. Sinkt die Hüfte sichtbar ab, gilt die gewählte Abbruchregel."
   },
-  "Until the hips visibly sink.": {
-    "en": "Until the hips visibly sink.",
-    "de": "Bis die Hüfte sichtbar absinkt."
+  "Until the test ends under the chosen stopping rule.": {
+    "en": "Until the test ends under the chosen stopping rule.",
+    "de": "Bis zum Abbruch nach der gewählten Regel."
   },
   "Time in min:s. The app does not calculate AFT points.": {
     "en": "Time in min:s. The app does not calculate AFT points.",
@@ -8543,45 +8515,493 @@
     "en": "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.",
     "de": "Peak Torque Nm und ggf. Flexor/Extensor-Verhältnis. Die App hat dafür keine Norm."
   },
-  "Straight punches 30 s": {
-    "en": "Straight punches 30 s",
-    "de": "Gerade Schläge 30 s"
+  "Overhand grip, from straight arms, no swing. The source used a beam instead of a bar. Fitter people are over-represented at conscription testing. There, 10 to 20% of the men and 80 to 90% of the women managed no pull-up.": {
+    "en": "Overhand grip, from straight arms, no swing. The source used a beam instead of a bar. Fitter people are over-represented at conscription testing. There, 10 to 20% of the men and 80 to 90% of the women managed no pull-up.",
+    "de": "Obergriff, aus gestreckten Armen, ohne Schwung. In der Quelle an einem gewölbten Balken statt an einer Stange. Bei der Musterung sind Fittere überrepräsentiert. 10 bis 20 % der Männer und 80 bis 90 % der Frauen schafften dort keinen Klimmzug."
   },
-  "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test. There are no comparison values, only your own trend.": {
-    "en": "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test. There are no comparison values, only your own trend.",
-    "de": "Maximale Zahl gerader Schläge in 30 Sekunden. Ein eigener Test, nicht die erste Hälfte des 60-Sekunden-Tests. Vergleichswerte gibt es nicht, nur den eigenen Verlauf."
+  "Jump height from reach height, from standing. The source does not state number of attempts, scoring or arm swing. The groups are small; therefore only the distance to the average.": {
+    "en": "Jump height from reach height, from standing. The source does not state number of attempts, scoring or arm swing. The groups are small; therefore only the distance to the average.",
+    "de": "Sprunghöhe aus Reichhöhe, aus dem Stand. Zahl der Versuche, Wertung und Armschwung nennt die Quelle nicht. Die Gruppen sind klein; deshalb nur der Abstand zum Mittel."
   },
-  "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.": {
-    "en": "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.",
-    "de": "30 Sekunden gerade Schläge am Sandsack, links und rechts im Wechsel, so viele wie möglich bei voller Ausführung. Haken, Aufwärtshaken und halbe Schläge zählen nicht. Sackgewicht und Handschuhe in der Notiz festhalten. Gezählt wird die Zahl, nicht die Härte: Schlagkraft misst dieser Test nicht."
+  "Part of a test battery at school or university; the source does not state track, number of attempts or rest beforehand. The values apply to the named group in China and only to men and boys; therefore only the distance to the average.": {
+    "en": "Part of a test battery at school or university; the source does not state track, number of attempts or rest beforehand. The values apply to the named group in China and only to men and boys; therefore only the distance to the average.",
+    "de": "Teil einer Testreihe in Schule oder Hochschule; Bahn, Zahl der Versuche und Pausen davor nennt die Quelle nicht. Die Werte gelten für die benannte Gruppe in China und nur für Männer und Jungen; deshalb nur der Abstand zum Mittel."
   },
-  "Warm up, then punch loosely on the bag and find your distance.": {
-    "en": "Warm up, then punch loosely on the bag and find your distance.",
-    "de": "Aufwärmen, danach locker am Sack schlagen und die eigene Distanz finden."
+  "Measured on a Concept2. The source does not state damper setting or number of attempts. Licensed rowers from seven clubs, 36 to 55 people per group; therefore only the distance to the average.": {
+    "en": "Measured on a Concept2. The source does not state damper setting or number of attempts. Licensed rowers from seven clubs, 36 to 55 people per group; therefore only the distance to the average.",
+    "de": "Auf dem Concept2 gemessen. Dämpfer und Zahl der Versuche nennt die Quelle nicht. Lizenzierte Ruderer aus sieben Vereinen, 36 bis 55 Personen je Gruppe; deshalb nur der Abstand zum Mittel."
   },
-  "The full 30 seconds were completed and only straight punches that land on the bag were counted.": {
-    "en": "The full 30 seconds were completed and only straight punches that land on the bag were counted.",
-    "de": "Die vollen 30 Sekunden wurden durchgehalten, und gezählt wurden nur gerade Schläge, die den Sack treffen."
+  "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average.": {
+    "en": "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average.",
+    "de": "Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel."
   },
-  "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.": {
-    "en": "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.",
-    "de": "Bei Schmerz in Hand, Handgelenk oder Schulter und bei Schwindel abbrechen. Ein abgebrochener Versuch wird nicht eingetragen."
+  "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting and prior fatigue not stated; the group over 18 was 21.5 years old on average. On another ergometer the comparison does not apply.": {
+    "en": "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting and prior fatigue not stated; the group over 18 was 21.5 years old on average. On another ergometer the comparison does not apply.",
+    "de": "Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel. Gemessen während der Regatta, Dämpfer und Vorermüdung sind nicht angegeben; die Gruppe über 18 Jahre war im Mittel 21,5 Jahre alt. Auf einem anderen Ergometer gilt der Vergleich nicht."
   },
-  "Keep the bag, bag weight, gloves, distance and way of counting the same.": {
-    "en": "Keep the bag, bag weight, gloves, distance and way of counting the same.",
-    "de": "Sack, Sackgewicht, Handschuhe, Distanz und Zählweise gleich halten."
+  "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average.": {
+    "en": "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average.",
+    "de": "Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel."
   },
-  "Let someone else count or film the attempt and count in slow motion.": {
-    "en": "Let someone else count or film the attempt and count in slow motion.",
-    "de": "Eine zweite Person zählen lassen oder den Versuch filmen und in Zeitlupe zählen."
+  "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average. Two attempts in the source, three in the app.": {
+    "en": "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average. Two attempts in the source, three in the app.",
+    "de": "Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei."
   },
-  "Number of straight punches in one short all-out effort.": {
-    "en": "Number of straight punches in one short all-out effort.",
-    "de": "Zahl gerader Schläge in einem kurzen Durchgang mit vollem Einsatz."
+  "The source counts only completed levels; the app rounds your level down for this. Schoolchildren from one region, not a random sample. The percentile is therefore for orientation only.": {
+    "en": "The source counts only completed levels; the app rounds your level down for this. Schoolchildren from one region, not a random sample. The percentile is therefore for orientation only.",
+    "de": "Die Quelle zählt nur ganz gelaufene Stufen; die App rundet deine Stufe dafür ab. Schulkinder aus einer Region, keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung."
   },
-  "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions.": {
-    "en": "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions.",
-    "de": "Gerade Schläge in 30 s; mehr ist besser. Nur mit eigenen Ergebnissen unter gleichen Bedingungen vergleichen."
+  "2 kg ball, seated with the back against the wall, best of two attempts. The source does not state leg position or measuring point. Players from regional selections; the percentile is therefore for orientation only.": {
+    "en": "2 kg ball, seated with the back against the wall, best of two attempts. The source does not state leg position or measuring point. Players from regional selections; the percentile is therefore for orientation only.",
+    "de": "Ball 2 kg, sitzend mit dem Rücken an der Wand, bester von zwei Versuchen. Beinstellung und Messpunkt nennt die Quelle nicht. Spieler aus Regionalauswahlen; das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "2 kg ball, seated with the back against the wall, best of two attempts. The source does not state leg position or measuring point. Players from regional selections; the percentile is therefore for orientation only. The app uses the best of three attempts.": {
+    "en": "2 kg ball, seated with the back against the wall, best of two attempts. The source does not state leg position or measuring point. Players from regional selections; the percentile is therefore for orientation only. The app uses the best of three attempts.",
+    "de": "Ball 2 kg, sitzend mit dem Rücken an der Wand, bester von zwei Versuchen. Beinstellung und Messpunkt nennt die Quelle nicht. Spieler aus Regionalauswahlen; das Perzentil dient deshalb nur zur Orientierung. Die App wertet den besten von drei Versuchen."
+  },
+  "With arm swing, best of two attempts; the app uses the best of three. The source does not state the measuring point. Players from a single academy; the percentile is therefore for orientation only.": {
+    "en": "With arm swing, best of two attempts; the app uses the best of three. The source does not state the measuring point. Players from a single academy; the percentile is therefore for orientation only.",
+    "de": "Mit Armschwung, bester von zwei Versuchen; die App wertet den besten von drei. Den Messpunkt nennt die Quelle nicht. Spieler einer einzigen Akademie; das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average.": {
+    "en": "Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average.",
+    "de": "Selbst eingetragene Bestzeiten aus Online-Profilen, niemand hat sie überprüft. Der Vergleich gilt nur mit der Standardlast der Anleitung. Wie viele Personen je Workout zählen, nennt die Quelle nicht; deshalb nur der Abstand zum Mittel."
+  },
+  "Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average. For Fran the source does not state the type of pull-up.": {
+    "en": "Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average. For Fran the source does not state the type of pull-up.",
+    "de": "Selbst eingetragene Bestzeiten aus Online-Profilen, niemand hat sie überprüft. Der Vergleich gilt nur mit der Standardlast der Anleitung. Wie viele Personen je Workout zählen, nennt die Quelle nicht; deshalb nur der Abstand zum Mittel. Bei Fran nennt die Quelle die Art der Klimmzüge nicht."
+  },
+  "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The groups are small; therefore only the distance to the average. According to the source the values are rather too high. This is the straight-body form. Women who could not do it are not included here.": {
+    "en": "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The groups are small; therefore only the distance to the average. According to the source the values are rather too high. This is the straight-body form. Women who could not do it are not included here.",
+    "de": "Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Gruppen sind klein; deshalb nur der Abstand zum Mittel. Die Werte liegen laut Quelle eher zu hoch. Gewertet ist die Form mit gestrecktem Körper. Frauen, die ihn nicht schafften, sind hier nicht enthalten."
+  },
+  "Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only. The source does not state whether age is counted on race day or by year of birth.": {
+    "en": "Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only. The source does not state whether age is counted on race day or by year of birth.",
+    "de": "Offizielle Wettkampfzeiten auf der 25-m-Bahn, bei 50, 100 und 400 m ohne Lagenangabe Freistil. Verglichen wird mit den Jahresbestzeiten 2003 bis 2019; ein einzelnes Rennen fällt dagegen meist etwas tiefer aus. Das Perzentil dient deshalb nur zur Orientierung. Ob das Alter am Renntag oder nach Jahrgang gezählt ist, nennt die Quelle nicht."
+  },
+  "One correction of posture is allowed; the test ends at the second loss of form. Children from eleven sites, not a random sample; for boys the values do not change evenly with age. The percentile is therefore for orientation only.": {
+    "en": "One correction of posture is allowed; the test ends at the second loss of form. Children from eleven sites, not a random sample; for boys the values do not change evenly with age. The percentile is therefore for orientation only.",
+    "de": "Eine Korrektur der Haltung ist erlaubt, beim zweiten Verlust endet der Test. Kinder aus elf Orten, keine Zufallsauswahl; bei den Jungen verlaufen die Werte nicht gleichmässig mit dem Alter. Das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only.": {
+    "en": "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only.",
+    "de": "Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app uses a flying start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.": {
+    "en": "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app uses a flying start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.",
+    "de": "Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung. Die App startet fliegend und fragt die Bremsart nicht ab; auf einem anders gebremsten Rad gilt der Vergleich nicht."
+  },
+  "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts, in the app three. Not a random sample. The percentile is therefore for orientation only.": {
+    "en": "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts, in the app three. Not a random sample. The percentile is therefore for orientation only.",
+    "de": "Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche, in der App drei. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "Conscription testing in Norway, 17 to 21 years": {
+    "en": "Conscription testing in Norway, 17 to 21 years",
+    "de": "Musterung in Norwegen, 17 bis 21 Jahre"
+  },
+  "Adults in Norway, jump and reach": {
+    "en": "Adults in Norway, jump and reach",
+    "de": "Erwachsene in Norwegen, Sprung mit Reichhöhe"
+  },
+  "Male school students in rural China, 2019": {
+    "en": "Male school students in rural China, 2019",
+    "de": "Schüler im ländlichen China, 2019"
+  },
+  "Male university students in Jiangsu, China, 2021": {
+    "en": "Male university students in Jiangsu, China, 2021",
+    "de": "Studenten in Jiangsu, China, 2021"
+  },
+  "Rowing, clubs in Hungary": {
+    "en": "Rowing, clubs in Hungary",
+    "de": "Rudern, Vereine in Ungarn"
+  },
+  "Men's rowing, national elite from ten countries": {
+    "en": "Men's rowing, national elite from ten countries",
+    "de": "Rudern Männer, nationale Spitze aus zehn Ländern"
+  },
+  "Men's handball, international level: squat jump": {
+    "en": "Men's handball, international level: squat jump",
+    "de": "Handball Männer, internationales Niveau: Squat Jump"
+  },
+  "Men's football, semi-professional: squat jump": {
+    "en": "Men's football, semi-professional: squat jump",
+    "de": "Fussball Männer, halbprofessionell: Squat Jump"
+  },
+  "Schoolchildren in Galicia, Spain": {
+    "en": "Schoolchildren in Galicia, Spain",
+    "de": "Schulkinder in Galicien, Spanien"
+  },
+  "Youth basketball, regional selections in Portugal": {
+    "en": "Youth basketball, regional selections in Portugal",
+    "de": "Basketball-Nachwuchs, Regionalauswahlen in Portugal"
+  },
+  "Youth football, one academy in Poland": {
+    "en": "Youth football, one academy in Poland",
+    "de": "Fussball-Nachwuchs, eine Akademie in Polen"
+  },
+  "CrossFit profiles, self-reported times": {
+    "en": "CrossFit profiles, self-reported times",
+    "de": "CrossFit-Profile, selbst gemeldete Zeiten"
+  },
+  "Adults in Norway, 40 s with straight body": {
+    "en": "Adults in Norway, 40 s with straight body",
+    "de": "Erwachsene in Norwegen, 40 s gestreckt"
+  },
+  "Women in Norway, 40 s on the knees": {
+    "en": "Women in Norway, 40 s on the knees",
+    "de": "Frauen in Norwegen, 40 s auf den Knien"
+  },
+  "Competitive swimming in Europe, 25 m pool": {
+    "en": "Competitive swimming in Europe, 25 m pool",
+    "de": "Wettkampfschwimmen in Europa, 25-m-Bahn"
+  },
+  "Children in Canada, 8 to 12 years": {
+    "en": "Children in Canada, 8 to 12 years",
+    "de": "Kinder in Kanada, 8 bis 12 Jahre"
+  },
+  "Male football players in Greece, 12 to 20 years": {
+    "en": "Male football players in Greece, 12 to 20 years",
+    "de": "Fussballer in Griechenland, 12 bis 20 Jahre"
+  },
+  "Male football players in Greece, 3rd and 4th division, from 22 years": {
+    "en": "Male football players in Greece, 3rd and 4th division, from 22 years",
+    "de": "Fussballer in Griechenland, 3. und 4. Liga, ab 22 Jahren"
+  },
+  "Adults in Ireland, measured standing": {
+    "en": "Adults in Ireland, measured standing",
+    "de": "Erwachsene in Irland, stehend gemessen"
+  },
+  "Part of a test battery at school or university; the source does not state track, number of attempts or rest beforehand. The values apply to the named group in China and only to men and boys; therefore only the distance to the average. The students were 19.4 years old on average.": {
+    "en": "Part of a test battery at school or university; the source does not state track, number of attempts or rest beforehand. The values apply to the named group in China and only to men and boys; therefore only the distance to the average. The students were 19.4 years old on average.",
+    "de": "Teil einer Testreihe in Schule oder Hochschule; Bahn, Zahl der Versuche und Pausen davor nennt die Quelle nicht. Die Werte gelten für die benannte Gruppe in China und nur für Männer und Jungen; deshalb nur der Abstand zum Mittel. Die Studenten waren im Mittel 19,4 Jahre alt."
+  },
+  "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The groups are small; therefore only the distance to the average. According to the source the values are rather too high. Only women who could not do the straight-body push-up were scored on the knees.": {
+    "en": "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The groups are small; therefore only the distance to the average. According to the source the values are rather too high. Only women who could not do the straight-body push-up were scored on the knees.",
+    "de": "Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Gruppen sind klein; deshalb nur der Abstand zum Mittel. Die Werte liegen laut Quelle eher zu hoch. Auf den Knien gewertet wurden nur Frauen, die den gestreckten Liegestütz nicht schafften."
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft"
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Bei 13 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Dopinggeprüft meint die Kategorie, nicht die einzelne Person. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Bei 13 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Dopinggeprüft meint die Kategorie, nicht die einzelne Person. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Konventionell und Sumo sind nicht getrennt. Bei 13 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Dopinggeprüft meint die Kategorie, nicht die einzelne Person. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. Conventional and sumo stance are not separated. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. Conventional and sumo stance are not separated. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Konventionell und Sumo sind nicht getrennt. Bei 13 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Dopinggeprüft meint die Kategorie, nicht die einzelne Person. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Age is missing for 12 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Age is missing for 12 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Bei 12 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Dopinggeprüft meint die Kategorie, nicht die einzelne Person. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Age is missing for 8 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Age is missing for 8 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Bei 8 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Dopinggeprüft meint die Kategorie, nicht die einzelne Person. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 3 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 3 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Konventionell und Sumo sind nicht getrennt. Bei 3 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Dopinggeprüft meint die Kategorie, nicht die einzelne Person. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 4 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 4 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Konventionell und Sumo sind nicht getrennt. Bei 4 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Dopinggeprüft meint die Kategorie, nicht die einzelne Person. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 84 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 84 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 84 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 120 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 120 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 120 kg"
+  },
+  "Competition field powerlifting, full meet, raw, not listed as drug-tested": {
+    "en": "Competition field powerlifting, full meet, raw, not listed as drug-tested",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, nicht als dopinggeprüft vermerkt"
+  },
+  "Competition field, single-lift meet in this lift, raw, drug-tested": {
+    "en": "Competition field, single-lift meet in this lift, raw, drug-tested",
+    "de": "Wettkampffeld Einzelwettkampf in dieser Übung, Raw, dopinggeprüft"
+  },
+  "Competition field, single-lift meet in this lift, raw, not listed as drug-tested": {
+    "en": "Competition field, single-lift meet in this lift, raw, not listed as drug-tested",
+    "de": "Wettkampffeld Einzelwettkampf in dieser Übung, Raw, nicht als dopinggeprüft vermerkt"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 43 up to 47 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 43 up to 47 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 43 bis 47 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 47 up to 52 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 47 up to 52 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 47 bis 52 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 52 up to 57 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 52 up to 57 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 52 bis 57 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 57 up to 63 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 57 up to 63 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 57 bis 63 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 63 up to 69 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 63 up to 69 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 63 bis 69 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 69 up to 76 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 69 up to 76 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 69 bis 76 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 76 up to 84 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 76 up to 84 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 76 bis 84 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 53 up to 59 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 53 up to 59 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 53 bis 59 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 59 up to 66 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 59 up to 66 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 59 bis 66 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 66 up to 74 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 66 up to 74 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 66 bis 74 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 74 up to 83 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 74 up to 83 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 74 bis 83 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 83 up to 93 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 83 up to 93 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 83 bis 93 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 93 up to 105 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 93 up to 105 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 93 bis 105 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 105 up to 120 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 105 up to 120 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 105 bis 120 kg"
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. This class has no upper limit; body weights in it vary widely. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. This class has no upper limit; body weights in it vary widely. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Diese Klasse ist nach oben offen; das Körpergewicht reicht darin weit auseinander. Bei 13 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Dopinggeprüft meint die Kategorie, nicht die einzelne Person. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. This class has no upper limit; body weights in it vary widely. Conventional and sumo stance are not separated. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. This class has no upper limit; body weights in it vary widely. Conventional and sumo stance are not separated. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Diese Klasse ist nach oben offen; das Körpergewicht reicht darin weit auseinander. Konventionell und Sumo sind nicht getrennt. Bei 13 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Dopinggeprüft meint die Kategorie, nicht die einzelne Person. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Age is missing for 5 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Age is missing for 5 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Bei 5 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Age is missing for 7 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Age is missing for 7 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Bei 7 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 5 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 5 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Konventionell und Sumo sind nicht getrennt. Bei 5 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 7 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 7 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Konventionell und Sumo sind nicht getrennt. Bei 7 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Age is missing for 6 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Age is missing for 6 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Bei 6 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 6 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 6 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Konventionell und Sumo sind nicht getrennt. Bei 6 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Sport science students in Spain, men aged 18 to 24": {
+    "en": "Sport science students in Spain, men aged 18 to 24",
+    "de": "Sportstudierende in Spanien, Männer von 18 bis 24 Jahren"
+  },
+  "Taekwondo, regional fighters from Iran": {
+    "en": "Taekwondo, regional fighters from Iran",
+    "de": "Taekwondo, regionale Kämpfer aus dem Iran"
+  },
+  "Brazilian jiu-jitsu, competitors from Poland": {
+    "en": "Brazilian jiu-jitsu, competitors from Poland",
+    "de": "Brasilianisches Jiu-Jitsu, Wettkämpfer aus Polen"
+  },
+  "Students of one university, active at least three times a week, not a population sample. Measured on a contact mat, two attempts instead of three as in the app. For this jump the source does not say explicitly whether the hands were on the hips. Quartiles calculated by KYDON from the individual values.": {
+    "en": "Students of one university, active at least three times a week, not a population sample. Measured on a contact mat, two attempts instead of three as in the app. For this jump the source does not say explicitly whether the hands were on the hips. Quartiles calculated by KYDON from the individual values.",
+    "de": "Studierende einer Universität, mindestens dreimal je Woche aktiv, keine Bevölkerungsstichprobe. Auf der Kontaktmatte gemessen, zwei Versuche statt drei wie in der App. Ob die Hände an der Hüfte lagen, sagt die Quelle für diesen Sprung nicht ausdrücklich. Quartile von KYDON aus den Einzelwerten gerechnet."
+  },
+  "Students of one university, active at least three times a week, not a population sample. Held in the squat for four seconds, hands on hips, measured on a contact mat. Two attempts, three in the app. Quartiles calculated by KYDON from the individual values.": {
+    "en": "Students of one university, active at least three times a week, not a population sample. Held in the squat for four seconds, hands on hips, measured on a contact mat. Two attempts, three in the app. Quartiles calculated by KYDON from the individual values.",
+    "de": "Studierende einer Universität, mindestens dreimal je Woche aktiv, keine Bevölkerungsstichprobe. Vier Sekunden in der Hocke gehalten, Hände an der Hüfte, auf der Kontaktmatte gemessen. Zwei Versuche, in der App drei. Quartile von KYDON aus den Einzelwerten gerechnet."
+  },
+  "Timed by hand, first movement to the left, every marker touched with the hand. The faster of two attempts counts; the app allows two to three. Only men with a red or black belt from one country. Median calculated by KYDON from the individual values.": {
+    "en": "Timed by hand, first movement to the left, every marker touched with the hand. The faster of two attempts counts; the app allows two to three. Only men with a red or black belt from one country. Median calculated by KYDON from the individual values.",
+    "de": "Von Hand gestoppt, zuerst nach links gelaufen, jede Markierung mit der Hand berührt. Der schnellere von zwei Versuchen zählt; die App lässt zwei bis drei zu. Nur Männer mit Rot- oder Schwarzgurt aus einem Land. Median von KYDON aus den Einzelwerten gerechnet."
+  },
+  "Men with a blue to black belt from two clubs, from local to international level. The longer of two jumps counts, of three in the app. Landing was on gym mats. Combined by KYDON from two published subgroups.": {
+    "en": "Men with a blue to black belt from two clubs, from local to international level. The longer of two jumps counts, of three in the app. Landing was on gym mats. Combined by KYDON from two published subgroups.",
+    "de": "Männer mit Blau- bis Schwarzgurt aus zwei Vereinen, von lokalem bis internationalem Niveau. Der weitere von zwei Sprüngen zählt, in der App von dreien. Gelandet wurde auf Turnmatten. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet."
+  },
+  "Men with a blue to black belt from two clubs, from local to international level. The source does not describe whether the bar had to touch the chest and the arms had to be fully extended; the app requires both. Body weight is not taken into account. Combined by KYDON from two published subgroups.": {
+    "en": "Men with a blue to black belt from two clubs, from local to international level. The source does not describe whether the bar had to touch the chest and the arms had to be fully extended; the app requires both. Body weight is not taken into account. Combined by KYDON from two published subgroups.",
+    "de": "Männer mit Blau- bis Schwarzgurt aus zwei Vereinen, von lokalem bis internationalem Niveau. Ob die Stange die Brust berühren und die Arme ganz gestreckt sein mussten, beschreibt die Quelle nicht; in der App ist beides Pflicht. Das Körpergewicht ist nicht berücksichtigt. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet."
+  },
+  "Men with a blue to black belt from two clubs, from local to international level. The source counts a repetition at maximum elbow flexion, the app only when the chin is above the grip height. The source does not state the grip position, the tempo or how partial repetitions are handled. Combined by KYDON from two published subgroups.": {
+    "en": "Men with a blue to black belt from two clubs, from local to international level. The source counts a repetition at maximum elbow flexion, the app only when the chin is above the grip height. The source does not state the grip position, the tempo or how partial repetitions are handled. Combined by KYDON from two published subgroups.",
+    "de": "Männer mit Blau- bis Schwarzgurt aus zwei Vereinen, von lokalem bis internationalem Niveau. Die Quelle zählt eine Wiederholung bei grösster Beugung im Ellbogen, die App erst, wenn das Kinn über der Griffhöhe ist. Griffstelle, Tempo und Umgang mit Teilwiederholungen nennt die Quelle nicht. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet."
+  },
+  "After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.": {
+    "en": "After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.",
+    "de": "Nach Aufwärmsätzen in 3–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen."
+  },
+  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.": {
+    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.",
+    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit 30–60 s Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
+  },
+  "One attempt. The clock runs until the first visible drop of the hips.": {
+    "en": "One attempt. The clock runs until the first visible drop of the hips.",
+    "de": "Ein Versuch. Die Zeit läuft bis zum ersten sichtbaren Absinken der Hüfte."
+  },
+  "Three attempts per hand, alternating, with 30–60 s rest. The highest value per hand counts.": {
+    "en": "Three attempts per hand, alternating, with 30–60 s rest. The highest value per hand counts.",
+    "de": "Drei Versuche je Hand im Wechsel, mit 30–60 s Pause. Gewertet wird der höchste Wert je Hand."
+  },
+  "The squeeze is held for 3–5 s, not applied as a jerk.": {
+    "en": "The squeeze is held for 3–5 s, not applied as a jerk.",
+    "de": "Der Druck wird 3–5 s gehalten, nicht ruckartig gegeben."
+  },
+  "°C WBGT. Local rules take precedence.": {
+    "en": "°C WBGT. Local rules take precedence.",
+    "de": "°C WBGT. Lokale Regeln haben Vorrang."
+  },
+  "After a defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.": {
+    "en": "After a defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.",
+    "de": "Nach definierter Intervallbelastung (z. B. 6 × 10 s hart / 50 s locker am Bike): Herzfrequenz am Ende und nach 60 s Ruhe."
+  },
+  "Ends after two consecutive missed lines; the last fully completed stage counts.": {
+    "en": "Ends after two consecutive missed lines; the last fully completed stage counts.",
+    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Stufe."
+  },
+  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference. For “Standing, arm straight” the arm hangs straight down beside the body.": {
+    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference. For “Standing, arm straight” the arm hangs straight down beside the body.",
+    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit 30–60 s Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus. Bei «Stehend, Arm gestreckt» hängt der Arm gerade neben dem Körper."
+  },
+  "Super Rugby, same position": {
+    "en": "Super Rugby, same position",
+    "de": "Super Rugby, gleiche Position"
+  },
+  "Rugby union professionals, 2015 to 2025. On grass, in rugby boots, foot on the line, after about 20 minutes of warm-up. The source calculated the percentiles from a model. It gives age only as an average (22 to 25 years); 18 to 35 is an assumption by KYDON.": {
+    "en": "Rugby union professionals, 2015 to 2025. On grass, in rugby boots, foot on the line, after about 20 minutes of warm-up. The source calculated the percentiles from a model. It gives age only as an average (22 to 25 years); 18 to 35 is an assumption by KYDON.",
+    "de": "Profis im Rugby Union, 2015 bis 2025. Auf Rasen, in Rugbyschuhen, Fuss auf der Linie, nach rund 20 Minuten Aufwärmen. Die Perzentile hat die Quelle aus einem Modell gerechnet. Das Alter nennt sie nur als Mittel (22 bis 25 Jahre); 18 bis 35 ist eine Annahme von KYDON."
+  },
+  "Schoolchildren in Quebec, same year of age": {
+    "en": "Schoolchildren in Quebec, same year of age",
+    "de": "Schulkinder in Québec, gleiches Lebensjahr"
+  },
+  "Indoors, each line crossed with both feet, the faster of two runs. The source does not state how the time was taken or how the run started.": {
+    "en": "Indoors, each line crossed with both feet, the faster of two runs. The source does not state how the time was taken or how the run started.",
+    "de": "In der Halle, jede Linie mit beiden Füssen überquert, der schnellere von zwei Läufen. Wie die Zeit genommen wurde und wie der Start war, nennt die Quelle nicht."
+  },
+  "Children and adolescents in the USA, same age group": {
+    "en": "Children and adolescents in the USA, same age group",
+    "de": "Kinder und Jugendliche in den USA, gleiche Altersgruppe"
+  },
+  "Nationwide survey from 2012. Overhand grip, heels on the floor; a repetition counts when the chest touches the band 20 cm below the bar. The source does not state pace or stopping rule.": {
+    "en": "Nationwide survey from 2012. Overhand grip, heels on the floor; a repetition counts when the chest touches the band 20 cm below the bar. The source does not state pace or stopping rule.",
+    "de": "Landesweite Erhebung von 2012. Obergriff, Fersen am Boden, gezählt wird, wenn die Brust das Band 20 cm unter der Stange berührt. Tempo und Abbruchregel nennt die Quelle nicht."
+  },
+  "Men at one university at the start of a strength course, with almost four years of experience on average. Applies only to the barbell bench press, not to the test total. Two tables in the source differ by up to two people per group; the smaller number is shown.": {
+    "en": "Men at one university at the start of a strength course, with almost four years of experience on average. Applies only to the barbell bench press, not to the test total. Two tables in the source differ by up to two people per group; the smaller number is shown.",
+    "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses, im Mittel knapp vier Jahre Erfahrung. Gilt nur für das Bankdrücken mit der Langhantel, nicht für die Summe des Tests. Die Personenzahlen weichen in zwei Tabellen der Quelle um bis zu zwei voneinander ab; hier steht die kleinere."
+  },
+  "Recreationally active adults, same sex": {
+    "en": "Recreationally active adults, same sex",
+    "de": "Freizeitaktive Erwachsene, gleiches Geschlecht"
+  },
+  "More than four hours of training a week, 37 years on average. Measured with an optical grid, hands on hips, best of three rounds. The source gives no upper age limit; 60 is an assumption by KYDON.": {
+    "en": "More than four hours of training a week, 37 years on average. Measured with an optical grid, hands on hips, best of three rounds. The source gives no upper age limit; 60 is an assumption by KYDON.",
+    "de": "Mehr als vier Stunden Training je Woche, im Mittel 37 Jahre. Mit einem optischen Gitter gemessen, Hände an der Hüfte, bester von drei Durchgängen. Ohne obere Altersgrenze in der Quelle; 60 ist eine Annahme von KYDON."
+  },
+  "Special police unit in Australia, men": {
+    "en": "Special police unit in Australia, men",
+    "de": "Spezialeinheit der Polizei in Australien, Männer"
+  },
+  "A single unit with supervised strength training. Grip wider than shoulder width, weight on a belt, chin over the bar. The source does not say whether the pull started from straight arms. It does not state age either; 21 to 50 is an assumption by KYDON.": {
+    "en": "A single unit with supervised strength training. Grip wider than shoulder width, weight on a belt, chin over the bar. The source does not say whether the pull started from straight arms. It does not state age either; 21 to 50 is an assumption by KYDON.",
+    "de": "Eine einzige Einheit mit betreutem Krafttraining. Griff weiter als schulterbreit, Gewicht am Gürtel, Kinn über die Stange. Ob aus gestreckten Armen begonnen wurde, sagt die Quelle nicht. Auch das Alter nennt sie nicht; 21 bis 50 ist eine Annahme von KYDON."
+  },
+  "Professional footballers, German third and fourth division": {
+    "en": "Professional footballers, German third and fourth division",
+    "de": "Berufsfussballer, 3. und 4. Liga in Deutschland"
+  },
+  "Youth squad athletes in Germany, various sports": {
+    "en": "Youth squad athletes in Germany, various sports",
+    "de": "Nachwuchskader in Deutschland, verschiedene Sportarten"
+  },
+  "Regional-level footballers, men": {
+    "en": "Regional-level footballers, men",
+    "de": "Fussballer regionaler Vereine, Männer"
+  },
+  "Only the power in watts is compared. The source measures force as brake load, not as force on the pedal. It gives age only as an average; the limits 18 to 35 are an assumption by KYDON.": {
+    "en": "Only the power in watts is compared. The source measures force as brake load, not as force on the pedal. It gives age only as an average; the limits 18 to 35 are an assumption by KYDON.",
+    "de": "Verglichen wird nur die Leistung in Watt. Die Kraft misst die Quelle als Bremslast, nicht als Kraft am Pedal. Das Alter nennt sie nur als Mittel; die Grenzen 18 bis 35 sind eine Annahme von KYDON."
+  },
+  "Recreational runners, marathon, women": {
+    "en": "Recreational runners, marathon, women",
+    "de": "Freizeitläuferinnen, Marathon"
+  },
+  "Only the power in watts is compared. The source measures force as brake load, not as force on the pedal. It gives age only as an average; the limits 22 to 58 are an assumption by KYDON.": {
+    "en": "Only the power in watts is compared. The source measures force as brake load, not as force on the pedal. It gives age only as an average; the limits 22 to 58 are an assumption by KYDON.",
+    "de": "Verglichen wird nur die Leistung in Watt. Die Kraft misst die Quelle als Bremslast, nicht als Kraft am Pedal. Das Alter nennt sie nur als Mittel; die Grenzen 22 bis 58 sind eine Annahme von KYDON."
+  },
+  "Firefighter trainees in California": {
+    "en": "Firefighter trainees in California",
+    "de": "Feuerwehr-Anwärter in Ausbildung, Kalifornien"
+  },
+  "Students in the USA on a strength course, same weight class": {
+    "en": "Students in the USA on a strength course, same weight class",
+    "de": "Studenten in den USA im Kraftkurs, gleiche Gewichtsklasse"
+  },
+  "Last test of a series, outdoors, hand-timed. Two kettlebells picked up from the floor, walking or running, setting down allowed. Age is given only as “over 18”; the limit of 40 is an assumption by KYDON.": {
+    "en": "Last test of a series, outdoors, hand-timed. Two kettlebells picked up from the floor, walking or running, setting down allowed. Age is given only as “over 18”; the limit of 40 is an assumption by KYDON.",
+    "de": "Letzter Test einer Reihe, im Freien, Zeit von Hand. Zwei Kettlebells vom Boden aufnehmen, gehen oder laufen, Absetzen erlaubt. Alter nur als «über 18» genannt; die Grenze 40 ist eine Annahme von KYDON."
+  },
+  "Treadmill without incline, threshold fixed at 4 mmol/l, all positions together including goalkeepers, at the start of pre-season. All over 18, 25 years on average; the upper limit of 35 is an assumption by KYDON.": {
+    "en": "Treadmill without incline, threshold fixed at 4 mmol/l, all positions together including goalkeepers, at the start of pre-season. All over 18, 25 years on average; the upper limit of 35 is an assumption by KYDON.",
+    "de": "Laufband ohne Steigung, Schwelle fest bei 4 mmol/l, alle Positionen mit Torhütern zusammen, zu Beginn der Vorbereitung. Alle über 18, im Mittel 25 Jahre; die obere Grenze 35 ist eine Annahme von KYDON."
+  },
+  "Treadmill at 1% incline, threshold by the modified Dmax method, with the first point where the curve reaches a slope of 1. Only tests to exhaustion, 100 of 248 people. The source does not separate the sports. It gives age only as an average (15 to 16 years); the lower limit of 13 is an assumption by KYDON.": {
+    "en": "Treadmill at 1% incline, threshold by the modified Dmax method, with the first point where the curve reaches a slope of 1. Only tests to exhaustion, 100 of 248 people. The source does not separate the sports. It gives age only as an average (15 to 16 years); the lower limit of 13 is an assumption by KYDON.",
+    "de": "Laufband mit 1 % Steigung, Schwelle nach dem modifizierten Dmax-Verfahren, der erste Punkt liegt dort, wo die Kurve die Steigung 1 erreicht. Nur ausbelastete Tests, 100 von 248 Personen. Die Sportarten stehen in der Quelle nicht getrennt. Das Alter nennt sie nur als Mittel (15 bis 16 Jahre); die Grenze 13 ist eine Annahme von KYDON."
+  },
+  "Two equal weights, upright gait, no setting down unless the chosen load and course allow it. Load and distance must match between measurements, otherwise the time is not comparable.": {
+    "en": "Two equal weights, upright gait, no setting down unless the chosen load and course allow it. Load and distance must match between measurements, otherwise the time is not comparable.",
+    "de": "Zwei gleiche Gewichte, aufrechter Gang, nicht absetzen, ausser die gewählte Angabe zu Last und Strecke erlaubt es. Last und Strecke müssen zwischen zwei Messungen gleich sein, sonst ist die Zeit nicht vergleichbar."
+  },
+  "Hang under a hip-height bar, body straight, heels on the floor. Pull the chest to the bar and lower fully. Note the bar height and keep it the same when retesting. For the modified pull-up, fix a band 20 cm below the bar, use an overhand grip and count only when the chest touches the band.": {
+    "en": "Hang under a hip-height bar, body straight, heels on the floor. Pull the chest to the bar and lower fully. Note the bar height and keep it the same when retesting. For the modified pull-up, fix a band 20 cm below the bar, use an overhand grip and count only when the chest touches the band.",
+    "de": "Unter einer hüfthohen Stange hängen, Körper gestreckt, Fersen am Boden. Brust zur Stange ziehen und vollständig ablassen. Stangenhöhe notieren und bei Wiederholung gleich lassen. Für den modifizierten Klimmzug ein Band 20 cm unter der Stange spannen, im Obergriff ziehen und nur zählen, wenn die Brust das Band berührt."
+  },
+  "App standard: 10 continuous maximal two-legged jumps. Keep ground contact as short as possible, jump height maximal. Hands on hips. Reactive strength index: jump height in metres divided by contact time in seconds, not flight time divided by contact time.": {
+    "en": "App standard: 10 continuous maximal two-legged jumps. Keep ground contact as short as possible, jump height maximal. Hands on hips. Reactive strength index: jump height in metres divided by contact time in seconds, not flight time divided by contact time.",
+    "de": "App-Standard: 10 kontinuierliche maximale beidbeinige Sprünge. Bodenkontakt möglichst kurz, Sprunghöhe maximal. Hände an Hüften. Reaktivkraftindex: Sprunghöhe in Metern geteilt durch Kontaktzeit in Sekunden, nicht Flugzeit durch Kontaktzeit."
+  },
+  "Jump mat, force plate or optical system": {
+    "en": "Jump mat, force plate or optical system",
+    "de": "Sprungmatte, Kraftmessplatte oder optisches Messsystem"
+  },
+  "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.": {
+    "en": "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.",
+    "de": "20 m Messstrecke nach Anlauf. Die Zeit ergibt die mittlere Geschwindigkeit auf diesen 20 m, nicht den höchsten Augenblickswert."
   },
   "Reaction time, reactive agility, single-leg stance, Y-balance, hand-eye and foot-eye coordination, proprioception, handgrip strength and judogi pull-up in 10- to 18-year-olds.": {
     "en": "Reaction time, reactive agility, single-leg stance, Y-balance, hand-eye and foot-eye coordination, proprioception, handgrip strength and judogi pull-up in 10- to 18-year-olds.",
@@ -8866,10 +9286,6 @@
   "Drape two gi lapels over a pull-up bar and hold one in each hand. Pull up until the chin is above the gripping hands: elbows bent, feet off the ground. Time until the position is lost; the attempt ends when the arms extend. Use the same gi weight across sessions: a thicker lapel changes the result.": {
     "en": "Drape two gi lapels over a pull-up bar and hold one in each hand. Pull up until the chin is above the gripping hands: elbows bent, feet off the ground. Time until the position is lost; the attempt ends when the arms extend. Use the same gi weight across sessions: a thicker lapel changes the result.",
     "de": "Zwei Anzugaufschläge über eine Klimmzugstange legen und je einen mit einer Hand fassen. Hochziehen, bis das Kinn über den greifenden Händen ist: Ellenbogen gebeugt, Füsse frei. Zeit, bis die Position nicht mehr gehalten wird; strecken sich die Arme, endet der Versuch. Dieselbe Anzugstärke über die Termine hinweg verwenden: ein dickerer Aufschlag verändert das Ergebnis."
-  },
-  "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.": {
-    "en": "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.",
-    "de": "Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliche Nachstellschritte · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden kann sich unterscheiden."
   },
   "After an easy warm-up, run 3.22 km (two miles) as fast as possible on a level course or track. Record the course and surface and always use the same course — a different elevation profile changes the time.": {
     "en": "After an easy warm-up, run 3.22 km (two miles) as fast as possible on a level course or track. Record the course and surface and always use the same course — a different elevation profile changes the time.",
@@ -9562,6 +9978,46 @@
   "Change of direction measured separately for each leg; the straight sprint does not show turns. Our own assignment, without a norm.": {
     "en": "Change of direction measured separately for each leg; the straight sprint does not show turns. Our own assignment, without a norm.",
     "de": "Richtungswechsel je Bein getrennt gemessen; der Sprint geradeaus zeigt Wenden nicht. Eigene Zuordnung, ohne Norm."
+  },
+  "Straight punches 30 s": {
+    "en": "Straight punches 30 s",
+    "de": "Gerade Schläge 30 s"
+  },
+  "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test. There are no comparison values, only your own trend.": {
+    "en": "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test. There are no comparison values, only your own trend.",
+    "de": "Maximale Zahl gerader Schläge in 30 Sekunden. Ein eigener Test, nicht die erste Hälfte des 60-Sekunden-Tests. Vergleichswerte gibt es nicht, nur den eigenen Verlauf."
+  },
+  "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.": {
+    "en": "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.",
+    "de": "30 Sekunden gerade Schläge am Sandsack, links und rechts im Wechsel, so viele wie möglich bei voller Ausführung. Haken, Aufwärtshaken und halbe Schläge zählen nicht. Sackgewicht und Handschuhe in der Notiz festhalten. Gezählt wird die Zahl, nicht die Härte: Schlagkraft misst dieser Test nicht."
+  },
+  "Warm up, then punch loosely on the bag and find your distance.": {
+    "en": "Warm up, then punch loosely on the bag and find your distance.",
+    "de": "Aufwärmen, danach locker am Sack schlagen und die eigene Distanz finden."
+  },
+  "The full 30 seconds were completed and only straight punches that land on the bag were counted.": {
+    "en": "The full 30 seconds were completed and only straight punches that land on the bag were counted.",
+    "de": "Die vollen 30 Sekunden wurden durchgehalten, und gezählt wurden nur gerade Schläge, die den Sack treffen."
+  },
+  "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.": {
+    "en": "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.",
+    "de": "Bei Schmerz in Hand, Handgelenk oder Schulter und bei Schwindel abbrechen. Ein abgebrochener Versuch wird nicht eingetragen."
+  },
+  "Keep the bag, bag weight, gloves, distance and way of counting the same.": {
+    "en": "Keep the bag, bag weight, gloves, distance and way of counting the same.",
+    "de": "Sack, Sackgewicht, Handschuhe, Distanz und Zählweise gleich halten."
+  },
+  "Let someone else count or film the attempt and count in slow motion.": {
+    "en": "Let someone else count or film the attempt and count in slow motion.",
+    "de": "Eine zweite Person zählen lassen oder den Versuch filmen und in Zeitlupe zählen."
+  },
+  "Number of straight punches in one short all-out effort.": {
+    "en": "Number of straight punches in one short all-out effort.",
+    "de": "Zahl gerader Schläge in einem kurzen Durchgang mit vollem Einsatz."
+  },
+  "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions.": {
+    "en": "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions.",
+    "de": "Gerade Schläge in 30 s; mehr ist besser. Nur mit eigenen Ergebnissen unter gleichen Bedingungen vergleichen."
   },
   "Punch count in one short, all-out bout; no comparison values, only your own progress.": {
     "en": "Punch count in one short, all-out bout; no comparison values, only your own progress.",

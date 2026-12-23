@@ -1,0 +1,67 @@
+quelle_doi,tabelle,test,kennzahl,einheit,geschlecht,alter_von,alter_bis,niveau,n,statistik,wert
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Basketball HL,16,mean,0.35
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Basketball HL,16,sd,0.05
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Basketball ML,12,mean,0.33
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Basketball ML,12,sd,0.03
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Basketball ML,17,mean,0.27
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Basketball ML,17,sd,0.03
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Futsal EL,39,mean,0.36
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Futsal EL,39,sd,0.03
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Futsal HL,10,mean,0.34
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Futsal HL,10,sd,0.03
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Futsal ML,28,mean,0.29
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Futsal ML,28,sd,0.03
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Gymnastics EL,14,mean,0.39
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Gymnastics EL,14,sd,0.04
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Gymnastics EL,12,mean,0.33
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Gymnastics EL,12,sd,0.01
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Handball EL,31,mean,0.35
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Handball EL,31,sd,0.04
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Handball EL,15,mean,0.30
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Handball EL,15,sd,0.02
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Judo HL,10,mean,0.32
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Judo HL,10,sd,0.02
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Judo HL,10,mean,0.25
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Judo HL,10,sd,0.02
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Karate ML,18,mean,0.36
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Karate ML,18,sd,0.03
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Karate ML,14,mean,0.27
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Karate ML,14,sd,0.02
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (Kraftplatte),SJ height,cm,m,,,Rugby EL,21,mean,0.44
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (Kraftplatte),SJ height,cm,m,,,Rugby EL,21,sd,0.05
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (Kraftplatte),SJ height,cm,w,,,Rugby EL,15,mean,0.33
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (Kraftplatte),SJ height,cm,w,,,Rugby EL,15,sd,0.02
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Soccer EL,21,mean,0.38
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Soccer EL,21,sd,0.04
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Soccer HL,18,mean,0.35
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Soccer HL,18,sd,0.04
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Soccer ML,34,mean,0.33
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Soccer ML,34,sd,0.03
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Soccer EL,18,mean,0.33
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Soccer EL,18,sd,0.02
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Soccer ML,20,mean,0.29
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Soccer ML,20,sd,0.02
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (Kraftplatte),SJ height,cm,m,,,Sprint HL,15,mean,0.41
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (Kraftplatte),SJ height,cm,m,,,Sprint HL,15,sd,0.04
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (Kraftplatte),SJ height,cm,w,,,Sprint HL,13,mean,0.35
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (Kraftplatte),SJ height,cm,w,,,Sprint HL,13,sd,0.02
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Taekwondo ML,13,mean,0.35
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Taekwondo ML,13,sd,0.04
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Taekwondo ML,10,mean,0.26
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Taekwondo ML,10,sd,0.02
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Tennis HL,17,mean,0.35
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Tennis HL,17,sd,0.03
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Tennis HL,14,mean,0.32
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Tennis HL,14,sd,0.01
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Sport science students LL,16,mean,0.29
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Sport science students LL,16,sd,0.04
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Sport science students LL,14,mean,0.22
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Sport science students LL,14,sd,0.03
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Volleyball ML,19,mean,0.36
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Volleyball ML,19,sd,0.03
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Volleyball ML,16,mean,0.31
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Volleyball ML,16,sd,0.02
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Weightlifting HL,9,mean,0.43
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,m,,,Weightlifting HL,9,sd,0.04
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Weightlifting HL,8,mean,0.35
+10.7717/peerj.5937,Table 2 (n: Table 1),Squat Jump ohne Zusatzlast (OptoJump),SJ height,cm,w,,,Weightlifting HL,8,sd,0.01

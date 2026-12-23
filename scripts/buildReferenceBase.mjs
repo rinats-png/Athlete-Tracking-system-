@@ -237,14 +237,16 @@ function ringen(e) {
 
   return {
     ...basis,
-    id: `swft-${metricKey}-${e.geschlecht}`,
+    // Die Erstlesung nahm Männer an; der Volltext nennt kein Geschlecht.
+    id: `swft-${metricKey}-all`,
+    anwendungsbereich: 'erwachsene Ringer (Greco+Freistil), Serbien; die Quelle nennt kein Geschlecht',
     metricKey,
     verfahren: {
       ...basis.verfahren,
       protokollhinweis:
         'Gilt nur für das Protokoll der Quelle: Suplex auf eine nach Körpermasse gewählte Puppe, Pausen wie im Messverfahren angegeben. Würfe am Partner oder andere Pausen sind nicht vergleichbar.',
     },
-    gruppe: { id: 'ringen_rs_maenner', bezeichnung: 'Serbische Ringer, Männer', kohorte: 'athlete' },
+    gruppe: { id: 'ringen_rs', bezeichnung: 'Serbische Ringer, Geschlecht nicht genannt', kohorte: 'athlete' },
     alter: {
       art: 'band',
       min: ganz(min[1]),
@@ -252,7 +254,7 @@ function ringen(e) {
       angabeQuelle: e.alter,
       annahme: 'Die Quelle nennt nur Gruppenmittel; die Grenzen sind gesetzt.',
     },
-    geschlecht: e.geschlecht,
+    geschlecht: 'all',
     n: ganz(e.n),
     statistik: stufen(e, index ? g.index : g.throws, index ? g.index_runden : 1, 'sieben'),
     grenzinklusion: 'bis_einschliesslich',

@@ -27,7 +27,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     setup: bi("Kalibriertes Handdynamometer; Sitz oder definierte Standposition.", "Calibrated hand dynamometer; seated or defined standing position."),
     steps: [
       bi("Dynamometer auf Handgröße einstellen.", "Adjust the dynamometer to hand size."),
-      bi("Armposition gemäß App-Standard einnehmen: Schulter neutral, Ellenbogen 90°, Unterarm neutral.", "Take the arm position according to app standard: shoulder neutral, elbow 90°, forearm neutral."),
+      bi("Schulter neutral, Unterarm neutral. Sitzend und «Stehend»: Ellenbogen 90°. «Stehend, Arm gestreckt»: Arm hängt gestreckt neben dem Körper.", "Shoulder neutral, forearm neutral. Seated and \"Standing\": elbow 90°. \"Standing, arm straight\": arm hangs straight beside the body."),
       bi("Maximal 3–5 s zudrücken.", "Squeeze maximally for 3–5 s."),
       bi("30–60 s Pause.", "30–60 s rest."),
       bi("Drei Versuche pro Hand durchführen.", "Perform three attempts per hand."),
@@ -54,11 +54,11 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     steps: [
       bi("Hände an Hüften.", "Hands on hips."),
       bi("Kniebeugeposition ca. 90° einnehmen.", "Take a squat position of approx. 90°."),
-      bi("2 oder 3 s statisch halten; Haltezeit angeben.", "Hold statically for 2 or 3 s; state the hold time."),
+      bi("2, 3 oder 4 s statisch halten; Haltezeit angeben.", "Hold statically for 2, 3 or 4 s; state the hold time."),
       bi("Ohne Gegenbewegung maximal springen.", "Jump maximally without countermovement."),
       bi("Drei Versuche.", "Three attempts."),
     ],
-    timeSpec: bi("2 oder 3 s Haltephase, immer gleich.", "2 or 3 s hold phase, always the same."),
+    timeSpec: bi("2, 3 oder 4 s Haltephase, immer gleich.", "2, 3 or 4 s hold phase, always the same."),
     scoring: bi("Sprunghöhe in cm.", "Jump height in cm."),
   },
   sprint_10m: {
@@ -808,7 +808,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Die Differenz zur Standreichhöhe ist das Ergebnis.", "The difference to standing reach is the result."),
       bi("3 Versuche.", "3 attempts."),
     ],
-    scoring: bi("Sprunghöhe in cm. Die App hat dafür keine Norm; vergleiche mit deinen eigenen Werten.", "Jump height in cm. The app has no norm for this; compare with your own results."),
+    scoring: bi("Sprunghöhe in cm. Vergleichswerte gibt es nur für den Sprung aus dem Stand.", "Jump height in cm. Comparison values exist only for the jump from standing."),
   },
   illinois_agility: {
     goal: bi("Vorgeplante Richtungswechselgeschwindigkeit.", "Pre-planned change-of-direction speed."),
@@ -918,13 +918,13 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     setup: bi("Matte, Timer/Zähler.", "Mat, timer/counter."),
     steps: [
       bi("Standardisierte modifizierte Ausgangsposition einnehmen.", "Assume the standardised modified starting position."),
-      bi("Brust bis definierte Tiefe absenken.", "Lower the chest to the defined depth."),
+      bi("40-Sekunden-Form: unten mit beiden Händen die Hüfte berühren. Ohne Zeitgrenze: die Brust jedes Mal gleich tief absenken.", "40-second form: touch the hips with both hands at the bottom. Untimed: lower the chest to the same depth every time."),
       bi("Vollständig hochdrücken.", "Push up fully."),
-      bi("Maximal gültige Wiederholungen nach festem App-Standard.", "Maximum valid repetitions according to the fixed app standard."),
+      bi("Gültige Wiederholungen zählen: in 40 Sekunden oder ohne Zeitgrenze bis zum Ende, je nach gewählter Form.", "Count valid repetitions: within 40 seconds, or untimed until you stop, depending on the chosen form."),
     ],
     abort: [bi("Teil-ROM/Positionsverlust.", "Partial ROM/loss of position.")],
     standardise: [bi("Gleiche Hand-/Knieposition und ROM.", "Same hand/knee position and ROM.")],
-    scoring: bi("Reps; Quelle nennt Outcome ohne Universalnorm.", "Reps; source names an outcome without a universal norm."),
+    scoring: bi("Gültige Wiederholungen in der gewählten Form.", "Valid repetitions in the chosen form."),
   },
   eccentric_adductor_strength: {
     prepare: [],
@@ -1005,7 +1005,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     timeSpec: bi("Stufen etwa 1 min.", "Levels approx. 1 min."),
     distanceSpec: bi("20 m.", "20 m."),
-    scoring: bi("Stufe/Shuttle/Distanz, optional VO2-Schätzung.", "Level/shuttle/distance, optional VO2 estimate."),
+    scoring: bi("Gewertet wird die zuletzt ganz gelaufene Stufe. Shuttles und Distanz zusätzlich notieren, VO2-Schätzung freiwillig.", "The last fully completed level counts. Also note shuttles and distance; VO2 estimate optional."),
   },
   hyrox_simulation: {
     prepare: [],
@@ -1083,11 +1083,11 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     goal: bi("Anaerobe Arbeitskapazität, Sprint, Zug, Seitbewegung und Lasttransport.", "Anaerobic work capacity, sprint, pull, lateral movement and load carrying."),
     setup: bi("25-m-Bahn, Schlitten, Kettlebells/Lasten gemäß AFT.", "25-m lane, sled, kettlebells/loads according to AFT."),
     steps: [
-      bi("Sprint hin/zurück.", "Sprint there/back."),
-      bi("Schlitten ziehen.", "Drag the sled."),
-      bi("Seitwärtsbewegung.", "Lateral movement."),
-      bi("Kettlebells tragen.", "Carry the kettlebells."),
-      bi("abschließender Sprint; genaue aktuelle AFT-Reihenfolge verwenden.", "final sprint; use the exact current AFT order."),
+      bi("Start in Bauchlage, Kopf hinter der Startlinie, dann Sprint hin und zurück. Die 25-m-Linie mit Fuss und Hand berühren.", "Start lying face down with the head behind the start line, then sprint there and back. Touch the 25 m line with foot and hand."),
+      bi("Schlitten ziehen. Umkehren, wenn der ganze Schlitten über der 25-m-Linie ist.", "Drag the sled. Turn once the entire sled is across the 25 m line."),
+      bi("Seitliche Nachstellschritte, ohne die Füsse zu kreuzen. Die 25-m-Linie mit Fuss und Hand berühren, auf dem Rückweg in dieselbe Richtung blicken.", "Lateral shuffle without crossing the feet. Touch the 25 m line with foot and hand, and face the same direction on the way back."),
+      bi("Kettlebells tragen. An der 25-m-Linie mit einem Fuss auf oder über die Linie treten.", "Carry the kettlebells. At the 25 m line, step on or over it with one foot."),
+      bi("Abschliessender Sprint, wieder mit Fuss und Hand an der 25-m-Linie. Die aktuelle AFT-Reihenfolge einhalten.", "Final sprint, again touching the 25 m line with foot and hand. Keep to the current AFT order."),
     ],
     distanceSpec: bi("25-m-Bahn mit mehreren Hin-/Rückabschnitten.", "25-m lane with several out-and-back sections."),
     abort: [bi("Falsche Reihenfolge/Last/Distanz.", "Wrong order/load/distance.")],
@@ -1100,10 +1100,10 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     steps: [
       bi("Unterarme am Boden.", "Keep the forearms on the floor."),
       bi("Körper von Kopf bis Fersen gerade.", "Keep the body straight from head to heels."),
-      bi("Position halten, bis die Hüfte sichtbar absinkt.", "Hold the position until the hips visibly sink."),
+      bi("Position halten. Sinkt die Hüfte sichtbar ab, gilt die gewählte Abbruchregel.", "Hold the position. If the hips visibly sink, the chosen stopping rule applies."),
       bi("Zeit stoppen bei Abbruch/Regelverletzung.", "Stop the time on abort/rule violation."),
     ],
-    timeSpec: bi("Bis die Hüfte sichtbar absinkt.", "Until the hips visibly sink."),
+    timeSpec: bi("Bis zum Abbruch nach der gewählten Regel.", "Until the test ends under the chosen stopping rule."),
     scoring: bi("Haltezeit in Sekunden.", "Hold time in seconds."),
   },
   run_2_mile: {
@@ -1155,7 +1155,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     setup: bi("Hex/Trap Bar und offizielle Lasten.", "Hex/trap bar and official loads."),
     steps: [
       bi("Offiziellen AFT-MDL-Aufbau verwenden.", "Use the official AFT MDL setup."),
-      bi("Drei aufeinanderfolgende gültige Wiederholungen mit gewählter Last absolvieren.", "Complete three consecutive valid repetitions with the chosen load."),
+      bi("Drei aufeinanderfolgende gültige Wiederholungen mit gewählter Last absolvieren. Höchstens zwei Wertungsversuche.", "Complete three consecutive valid repetitions with the chosen load. No more than two scored attempts."),
     ],
     abort: [bi("Ungültige Wiederholung oder medizinischer Abbruch.", "Invalid repetition or medical abort.")],
     standardise: [bi("Nur aktuelle offizielle AFT-Regeln verwenden.", "Use only current official AFT rules.")],

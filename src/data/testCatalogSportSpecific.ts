@@ -50,12 +50,14 @@ const timeTrial = (
   equipmentEn: string,
   equipmentIds: EquipmentId[][],
   derived: string[] = [],
+  variants: TestField[] = [],
 ): TestBlueprint => ({
   slug,
   primaryMetric: 'durationSeconds',
   primaryUnit: 's',
   fields: [
     { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: minS, max: maxS },
+    ...variants,
     ...HR_RPE,
   ],
   protocol: { mode: 'stopwatch', targetDistanceM: meters },
@@ -125,7 +127,7 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     ],
     protocol: { mode: 'attempts', attempts: 3 },
     requiresBodyWeight: true,
-    derivedMetrics: ['grip_relative', 'grip_asymmetry_percent'],
+    derivedMetrics: ['grip_relative', 'grip_asymmetry_percent', 'grip_mean_kg'],
     derive: (values, ctx, put) => {
       if (ctx.bodyWeightKg && values.gripKg != null) {
         put('grip_relative', values.gripKg / ctx.bodyWeightKg)
@@ -136,6 +138,7 @@ export const COMBAT_TESTS: TestBlueprint[] = [
         const best = Math.max(values.gripKg, values.gripLeftKg)
         const worst = Math.min(values.gripKg, values.gripLeftKg)
         put('grip_asymmetry_percent', fatigueIndexPercent(best, worst))
+        put('grip_mean_kg', (values.gripKg + values.gripLeftKg) / 2)
       }
     },
     deviceBound: 'critical',
@@ -147,8 +150,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
       en: 'Maximal isometric grip strength.',
     },
     instructions: {
-      de: 'Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit 30–60 s Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus.',
-      en: 'Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.',
+      de: 'Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit 30–60 s Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus. Bei «Stehend, Arm gestreckt» hängt der Arm gerade neben dem Körper.',
+      en: 'Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference. For “Standing, arm straight” the arm hangs straight down beside the body.',
     },
     equipmentIds: [['hand_dynamometer']],
     equipment: { de: 'Handdynamometer', en: 'Hand dynamometer' },
@@ -261,6 +264,7 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     primaryUnit: 's',
     fields: [
       { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 5, max: 900 },
+      variantField('stopRule'),
       { key: 'rpe', type: 'rpe', required: false, min: 1, max: 10 },
     ],
     protocol: { mode: 'stopwatch' },
@@ -274,8 +278,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
       en: 'Isometric trunk endurance. In combat sports, trail and endurance disciplines the quantity that efficiency over duration depends on.',
     },
     instructions: {
-      de: 'Unterarme und Fussspitzen, Körper in einer Linie. Gemessen wird bis zum ersten sichtbaren Absinken der Hüfte, nicht bis zum Abbruch.',
-      en: 'Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure.',
+      de: 'Unterarme und Fussspitzen, Körper in einer Linie. Gemessen wird bis zum ersten sichtbaren Absinken der Hüfte, nicht bis zum Abbruch. Wird eine Korrektur erlaubt und erst beim zweiten Absinken gestoppt, gib das unter «Abbruchregel» an.',
+      en: 'Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure. If one correction is allowed and the clock stops only at the second drop, state this under “Stopping rule”.',
     },
     equipmentIds: [['mat'], ['stopwatch']],
     equipment: { de: 'Matte, Stoppuhr', en: 'Mat, stopwatch' },
@@ -302,6 +306,7 @@ const loadedTask = (
   equipmentIds: EquipmentId[][],
   /** Längste übliche Strecke in Metern; Tragen und Ziehen sind kurz, Märsche nicht. */
   maxM = 2000,
+  variants: TestField[] = [],
 ): TestBlueprint => ({
   slug,
   primaryMetric: 'durationSeconds',
@@ -310,6 +315,7 @@ const loadedTask = (
     { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: minS, max: maxS },
     { key: 'loadKg', type: 'number', unit: 'kg', required: true, min: 5, max: 300, step: 2.5 },
     { key: 'distanceM', type: 'number', unit: 'm', required: false, min: 5, max: maxM, step: 1 },
+    ...variants,
     ...HR_RPE,
   ],
   // Ohne Körpergewicht lässt sich die getragene Last nicht einordnen.
@@ -330,11 +336,11 @@ export const LOADED_TESTS: TestBlueprint[] = [
     'farmers_carry', 520, 'Farmers Carry', 'Farmers carry', 'Carry', 5, 900,
     'Tragen unter Last über eine feste Strecke. Zusammengesetzte Aufgabe aus Griff-, Rumpf- und Beinarbeit.',
     'Carrying under load over a set distance. A composite task of grip, trunk and leg work.',
-    'Zwei gleiche Gewichte, aufrechter Gang, keine Ablage. Last und Strecke müssen zwischen zwei Messungen gleich sein, sonst ist die Zeit nicht vergleichbar.',
-    'Two equal weights, upright gait, no setting down. Load and distance must match between measurements, otherwise the time is not comparable.',
+    'Zwei gleiche Gewichte, aufrechter Gang, nicht absetzen, ausser die gewählte Angabe zu Last und Strecke erlaubt es. Last und Strecke müssen zwischen zwei Messungen gleich sein, sonst ist die Zeit nicht vergleichbar.',
+    'Two equal weights, upright gait, no setting down unless the chosen load and course allow it. Load and distance must match between measurements, otherwise the time is not comparable.',
     'Zwei Kurzhanteln oder Farmers-Griffe, vermessene Strecke',
     'Two dumbbells or farmers handles, measured distance',
-      [['dumbbells'], ['measured_course']],
+      [['dumbbells'], ['measured_course']], undefined, [variantField('carryForm')],
   ),
   loadedTask(
     'sled_push', 521, 'Sled Push', 'Sled push', 'Sled Push', 5, 600,
@@ -599,6 +605,7 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
       { key: 'peakPowerW', type: 'number', unit: 'W', required: true, min: 200, max: 2500, step: 1 },
       { key: 'avgPowerW', type: 'number', unit: 'W', required: true, min: 100, max: 1500, step: 1 },
       { key: 'minPowerW', type: 'number', unit: 'W', required: false, min: 50, max: 1200, step: 1 },
+      variantField('brakeLoad'),
       { key: 'rpe', type: 'rpe', required: false, min: 1, max: 10 },
     ],
     protocol: { mode: 'countdown', durationSeconds: 30 },
@@ -632,6 +639,7 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
       { key: 'thresholdHeartRate', type: 'integer', unit: 'bpm', required: false, min: 80, max: 220 },
       { key: 'maxLactate', type: 'number', unit: 'mmol/l', required: false, min: 0.5, max: 25, step: 0.1 },
       { key: 'rpe', type: 'rpe', required: false, min: 1, max: 10 },
+      variantField('lactateForm'),
     ],
     protocol: { mode: 'stages' },
     requiresBodyWeight: false,
@@ -653,22 +661,25 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
   },
 ]
 
+/** Freistil auf Zeit: Wettkampf oder Test, Kurz- oder Langbahn. */
+const SWIM_VARIANTS = [variantField('raceTime'), variantField('poolLengthM')]
+
 export const SWIM_TESTS: TestBlueprint[] = [
   timeTrial(
     'swim_100m', 560, 100, 25, 900, '100 m Schwimmen', '100 m swim', '100 m', 'Kurzdistanz mit hohem anaeroben Anteil. Trennt Schwimmer mit gleicher Grundlagenausdauer über Antritt und Wendetechnik.',
     'A short distance with a high anaerobic share. Separates swimmers of equal aerobic base through start and turn technique.',
-    'Aus dem Startsprung, maximale Zeit. Bahnlänge in der Notiz festhalten — Kurz- und Langbahn unterscheiden sich um mehrere Sekunden.',
-    'From a dive start, maximal effort. Record the pool length — short and long course differ by several seconds.',
+    'Freistil aus dem Startsprung, maximale Zeit. Bahnlänge angeben: Kurz- und Langbahn sind nicht direkt vergleichbar.',
+    'Freestyle from a dive start, maximal effort. State the pool length: short and long course are not directly comparable.',
     'Schwimmbahn, Stoppuhr', 'Pool lane, stopwatch',
-      [['pool'], ['stopwatch']],
+      [['pool'], ['stopwatch']], [], SWIM_VARIANTS,
   ),
   timeTrial(
     'swim_400m', 561, 400, 200, 3600, '400 m Schwimmen', '400 m swim', '400 m', 'Eine Distanz zur Beurteilung der Grundlagenausdauer im Wasser. Lang genug für einen klaren Schwellenanteil, kurz genug für eine regelmässige Wiederholung.',
     'A distance for assessing aerobic base in the water. Long enough for a clear threshold share, short enough to repeat regularly.',
-    'Gleichmässig eingeteilt, maximale Zeit. Bahnlänge und ob mit Neoprenanzug geschwommen wurde gehören in die Notiz.',
-    'Evenly paced, maximal effort. Pool length and whether a wetsuit was worn belong in the note.',
+    'Freistil, gleichmässig eingeteilt, maximale Zeit. Bahnlänge angeben; ob mit Neoprenanzug geschwommen wurde, gehört in die Notiz.',
+    'Freestyle, evenly paced, maximal effort. State the pool length; whether a wetsuit was worn belongs in the note.',
     'Schwimmbahn, Stoppuhr', 'Pool lane, stopwatch',
-      [['pool'], ['stopwatch']],
+      [['pool'], ['stopwatch']], [], SWIM_VARIANTS,
   ),
   {
     slug: 'swim_incremental',
