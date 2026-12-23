@@ -8,11 +8,12 @@ import { API, APP, festhalten, konto } from './stack'
  *
  * K1 geht den ganzen Weg durch die Schnittstelle, die Voranfragen lokal selbst
  * beantwortet. K2 spricht jeden Dienst unmittelbar an: REAL_ABWEISUNG (PostgREST,
- * siehe abweisung.real.ts), REAL_KOPF_AUTH, REAL_KOPF_EDGE und REAL_KOPF_EDGE_ALT
- * (Edge-Runtime mit «delete-account» am geprüften Stand und am Stand davor).
+ * siehe abweisung.real.ts) und REAL_KOPF_AUTH. K3 ebenso die Functions, die die App
+ * ruft: REAL_KOPF_FUNCTIONS, {"neu phrase": "http://127.0.0.1:…", "alt phrase": …},
+ * am geprüften Stand und am Stand davor, mit Platzhaltern statt Schlüsseln und ohne
+ * Weg nach aussen.
  */
-const { REAL_ABWEISUNG: REST = '', REAL_KOPF_AUTH: AUTH = '', REAL_KOPF_EDGE: EDGE = '', REAL_KOPF_EDGE_ALT: EDGE_ALT = '' } = process.env
-test.skip(!AUTH, 'REAL_KOPF_AUTH fehlt')
+const { REAL_ABWEISUNG: REST = '', REAL_KOPF_AUTH: AUTH = '', REAL_KOPF_FUNCTIONS: FUNCTIONS = '' } = process.env
 const KOPF = `kydon-schema/${emptyData().version}`
 
 interface Anfrage { weg: string; kopf: string | null; status?: number; fehler?: string }
@@ -93,6 +94,7 @@ const senden = (page: Page, url: string, method: string, token: string, apikey =
   )
 
 test('K2 ohne die Schnittstelle: jeder Dienst lässt den Kopf in der eigenen Voranfrage zu', async ({ browser }) => {
+  test.skip(!REST || !AUTH, 'REAL_ABWEISUNG oder REAL_KOPF_AUTH fehlt')
   const page = await (await browser.newContext({ baseURL: APP })).newPage()
   await page.goto('/icon-192.png')
   const schluessel = process.env.REAL_ANON_KEY!
@@ -100,13 +102,35 @@ test('K2 ohne die Schnittstelle: jeder Dienst lässt den Kopf in der eigenen Vor
   const stand = {
     daten: await senden(page, `${REST}/accounts?limit=1`, 'GET', schluessel),
     anmeldung: await senden(page, `${AUTH}/token?grant_type=password`, 'POST', schluessel, false), // «apikey» nimmt die Schnittstelle davor, die Anmeldung kennt ihn nicht
-    function: await senden(page, `${EDGE}/delete-account`, 'POST', 'ungueltig'),
-    functionVorher: await senden(page, `${EDGE_ALT}/delete-account`, 'POST', 'ungueltig'),
   }
   festhalten('k2', { ...stand, ankunft: await ankunft })
   expect.soft(await ankunft, 'PostgREST hat die Nummer erhalten').toBe(KOPF)
   expect.soft(stand.daten.status, 'PostgREST antwortet lesbar').toBeGreaterThan(0)
   expect.soft(stand.anmeldung.status, 'die Anmeldung antwortet lesbar').toBeGreaterThan(0)
-  expect.soft(stand.function.status, 'die Function läuft und weist ab').toBe(401)
-  expect.soft(stand.functionVorher.fehler, 'vor der Korrektur kam der Browser nicht einmal hin').toContain('Failed to fetch')
+})
+
+test('K3 jede Function ohne die Schnittstelle: die Voranfrage geht durch, ohne gültige Anmeldung weist sie ab', async ({ browser }) => {
+  test.skip(!FUNCTIONS, 'REAL_KOPF_FUNCTIONS fehlt')
+  const page = await (await browser.newContext({ baseURL: APP })).newPage()
+  await page.goto('/icon-192.png')
+  const adressen = JSON.parse(FUNCTIONS) as Record<string, string>
+  const stand: Record<string, unknown> = {}
+  for (const [name, adresse] of Object.entries(adressen)) {
+    const url = `${adresse}/${name.split(' ')[1]}`
+    // Am Browser vorbei: hier zählt nur, was die Function selbst sagt.
+    const ohne = await page.request.post(url, { data: {}, headers: { origin: APP } })
+    const fremd = await page.request.fetch(url, { method: 'OPTIONS', headers: { origin: 'https://fremd.example' } })
+    stand[name] = {
+      browser: await senden(page, url, 'POST', 'ungueltig'),
+      ohneAnmeldung: [ohne.status(), await ohne.json()],
+      fremdeHerkunft: fremd.headers()['access-control-allow-origin'] ?? null,
+    }
+  }
+  festhalten('k3', stand)
+  for (const name of Object.keys(adressen))
+    expect.soft(stand[name], name).toEqual({
+      browser: name.startsWith('neu') ? { status: 401, fehler: null } : { status: 0, fehler: expect.stringContaining('Failed to fetch') },
+      ohneAnmeldung: [401, { error: 'unauthorized' }],
+      fremdeHerkunft: null,
+    })
 })

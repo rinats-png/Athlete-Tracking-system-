@@ -328,12 +328,16 @@ Befund nicht sendet, lässt sich in ihr nicht mehr ändern.
 | K1 App durch die lokale Schnittstelle: Anmeldung, Daten, `delete-account` | jede Anfrage trägt die Nummer, keine scheitert an der Freigabe |
 | K2 PostgREST unmittelbar | lässt den Kopf zu und hat ihn erhalten |
 | K2 Anmeldedienst unmittelbar | lässt den Kopf zu |
-| K2 `delete-account` unmittelbar, Stand `a2b83a05` | läuft und weist die ungültige Anmeldung ab (401) |
-| K2 `delete-account` unmittelbar, Stand davor | **der Browser bricht ab, ehe die Function läuft** |
+| K3 `delete-account`, `create-checkout`, `billing-portal`, `change-plan`, `phrase` unmittelbar, Stand `a2b83a05` | alle fünf laufen und weisen eine ungültige Anmeldung ab (401) |
+| K3 dieselben fünf, Stand davor | **bei allen fünf bricht der Browser ab, ehe die Function läuft** |
 
-Die lokale Schnittstelle beantwortet Voranfragen selbst und verdeckt den letzten Fall. Reicht der gehostete Dienst
-sie an die Function weiter, scheitert dort heute «Konto löschen»; gemessen ist das nicht. Die vier anderen
-geänderten Functions (`create-checkout`, `billing-portal`, `change-plan`, `phrase`) sind hier nicht gelaufen.
+In beiden Ständen gleich: ganz ohne Anmeldung antwortet jede mit 401, und eine fremde Herkunft erhält keine
+Freigabe. K3 lief in einem Netz ohne Ausgang, mit Platzhaltern statt der Schlüssel für Bezahlen und Texte; was
+die Functions **nach** einer gültigen Anmeldung tun, ist damit nicht geprüft.
+
+Die lokale Schnittstelle beantwortet Voranfragen selbst und verdeckt den Fehler. Reicht der gehostete Dienst sie
+an die Functions weiter, scheitern dort heute «Konto löschen», Bezahlen, Abo verwalten, Tarifwechsel und
+Textvorschläge; gemessen ist das nicht.
 
 ## Alte App-Fassungen: welche Geräte übrig bleiben, und ob der Server sie abweisen kann
 
