@@ -1,0 +1,19 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "supabase/migrations/"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "P0-E",
+ "titel": "E Datenbank und Migrationen: Migration B messen, gemeinsame Fassung der vier Funktionen",
+ "wer": "Supabase",
+ "fehler": "migration-b",
+ "abnahme": "RLS-Prüfung, echte lokale Datenbank",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:55Z",
+ "seit": "2026-12-23T16:55Z",
+ "aktiv": "2026-12-23T16:55Z"
+}
