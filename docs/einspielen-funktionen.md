@@ -3,9 +3,9 @@
 Erst nach deiner Freigabe und nach der unabhängigen Gegenprüfung. Befund: [zahlung-konto.md](zahlung-konto.md).
 Die Befehle sind gegen die Hilfe der CLI 3.8.0 geschrieben, **am gehosteten Projekt aber nicht ausprobiert**.
 
-**Stand zum Einspielen:** Zweig `cloud/b-funktionen-einspielen`, Commit `514f25d9`. Das ist `main` plus
-`delete-account`, `create-checkout`, `billing-portal`, `change-plan`, `stripe-webhook` und `_shared/stripe.ts`
-in den Fassungen des Abgleichs (byte-gleich mit `df2e758e`). Keine App, keine Migration.
+**Stand zum Einspielen:** Zweig `cloud/b-konto-abo`, Commit `e5bd93bd`: die Fassungen des Abgleichs plus die
+Behebung der zwei Löschfälle. Eingespielt werden nur die unten genannten Funktionen (samt `_shared/stripe.ts`),
+keine App, keine Migration.
 
 | Stufe | Was | Wann |
 |---|---|---|
@@ -17,8 +17,8 @@ in den Fassungen des Abgleichs (byte-gleich mit `df2e758e`). Keine App, keine Mi
 ## Vorbereiten (einmal)
 
 ```bash
-git fetch origin cloud/b-funktionen-einspielen
-git worktree add ../kydon-einspielen 514f25d9
+git fetch origin cloud/b-konto-abo
+git worktree add ../kydon-einspielen e5bd93bd
 cd ../kydon-einspielen
 npx supabase@3.8.0 login
 npx supabase@3.8.0 link --project-ref <PROJEKT-REF>
@@ -54,14 +54,14 @@ eingerichtet war.
 
 ### Welche Fassung, und was bei Abos geschieht
 
-Eingespielt wird die Fassung aus `514f25d9`.
+Eingespielt wird die Fassung aus `e5bd93bd`.
 
 | Lage | Fassung des Abgleichs (empfohlen) | `main` mit Kopfzeilen allein |
 |---|---|---|
 | Kein Abo | löscht | löscht |
 | Abo `active`, `trialing`, `past_due` | beendet es sofort, ohne anteilige Erstattung, dann löschen | löscht, **das Abo bucht weiter** |
 | Abo vorhanden, `STRIPE_SECRET_KEY` fehlt | bricht ab, nichts gelöscht | löscht, das Abo bucht weiter |
-| Abo `unpaid`, `paused`, `incomplete` | löscht, das Abo bleibt bei Stripe: von Hand beenden | ebenso |
+| Abo `unpaid`, `paused`, `incomplete` | beendet es, dann löschen; ohne Schlüssel Abbruch | löscht, das Abo bleibt |
 
 Gibt es laut Abfrage Abos, muss vorher `STRIPE_SECRET_KEY` gesetzt sein. Gibt es keine, braucht Stufe 1
 **kein** Geheimnis. Lokal gegen die Datenbank aus den Migrationen von `main` ohne Schlüssel belegt: ohne Abo
@@ -120,8 +120,9 @@ Von den vier Funktionen kann ein Nutzer in der ausgelieferten App heute nur `del
 ## Stufe 2: Bezahlen
 
 Voraussetzungen: Die Migrationen und die App des Abgleichs sind eingespielt (deren Anleitung), Stripe ist
-eingerichtet. Die vier Funktionen selbst brauchen keine neue Migration. Ist der Stand des Abgleichs bis
-dahin weiter als `df2e758e`, zuerst `git diff 514f25d9 <neuer Stand> -- supabase/functions` ansehen.
+eingerichtet, und je Stripe-Modus schickt **nur dieses eine Projekt** Webhooks an das Stripe-Konto (sonst
+beendet der Webhook fremde Abos). Die vier Funktionen selbst brauchen keine neue Migration. Ist der Stand des Abgleichs bis
+dahin weiter als `df2e758e`, zuerst `git diff e5bd93bd <neuer Stand> -- supabase/functions` ansehen.
 
 Secrets (nur Namen): `STRIPE_SECRET_KEY` (auch für den Webhook), `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_…`
 je angebotener Stufe.

@@ -67,8 +67,8 @@ nichts entfernt», und das ist dann falsch. Behoben erst mit der nächsten App-A
 
 | Nr | Punkt | Wer |
 |---|---|---|
-| 1 | Beim Löschen werden nur Abos im Stand `active`, `trialing`, `past_due` beendet. Stripes `unpaid`, `paused`, `incomplete` stehen bei uns als `expired` und bleiben beim Anbieter bestehen (aus dem Quelltext, nicht geprüft) | Entwicklung |
-| 2 | Wer eine offene Kasse erst nach dem Löschen bezahlt, hat ein Abo ohne Konto; der Webhook ignoriert es still (aus dem Quelltext) | Entwicklung |
+| 1 | Abos in `unpaid`, `paused`, `incomplete` blieben beim Löschen bestehen: am lokalen Stapel nachgestellt, behoben auf `cloud/b-konto-abo` (`e5bd93bd`) | Gegenprüfung |
+| 2 | Nach dem Löschen bezahlte Kasse lief als Abo ohne Konto weiter: nachgestellt, behoben ebenda | Gegenprüfung |
 | 3 | Zahlungsausfall nimmt die Stufe sofort weg, ohne Hinweis in der App. So gewollt? | Betreiber |
 | 4 | Löschen beendet das Abo sofort, ohne Erstattung; die Rückfrage sagt das nicht | Betreiber (Rechtstext) |
 | 5 | Teaminhaber: Die Rückfrage sagt nicht, dass das Team endet und die Mitglieder den Teambestand verlieren | Betreiber / Entwicklung |
@@ -88,3 +88,37 @@ und darunter «Deine Stufe: kostenlos».
 
 Vorschlag vor `VITE_BILLING=on`: ein Text für «Zahlung läuft noch» in allen 8 Sprachen. Nicht geändert.
 Betrifft nur, wer Lastschrift bei Stripe zulässt.
+
+## Die zwei Löschfälle (`cloud/b-konto-abo`, `e5bd93bd`)
+
+Am Stapel mit echter Edge Runtime und nachgestelltem Anbieter, vorher und nachher:
+
+| Fall | vorher (`e41335f4`) | nachher |
+|---|---|---|
+| Löschen mit Abo `unpaid`, `paused`, `incomplete` | Abo bleibt | beendet |
+| Löschen, altes unbezahltes Abo ohne eigene Zeile | bleibt | beendet (über den Stripe-Kunden gefunden) |
+| Kasse (Abo) nach dem Löschen bezahlt oder offen | Abo läuft weiter | beendet, festgehalten |
+| Einmalkauf nach dem Löschen bezahlt | 500, Stripe wiederholt tagelang | 200, festgehalten |
+
+Prüffälle: `tests/konto-abo-server.spec.ts` (neun davon ohne die Behebung rot).
+
+**Erstattet wird nichts von selbst.** Der Betreiber findet die Fälle mit
+`select occurred_at, detail from public.security_events where event = 'billing_without_account';`
+(365 Tage aufbewahrt; nur Stripe-Kennungen), dazu der Vermerk bei Stripe.
+
+Gegenargumente, die bleiben:
+
+- Schicken zwei Projekte ihre Webhooks an **dasselbe** Stripe-Konto im selben Modus, sieht das eine die Konten
+  des anderen als gelöscht an und beendet deren Abos. Vor dem Einschalten prüfen: je Stripe-Modus genau ein Projekt.
+- Ist Stripe gestört, lässt sich ein Konto mit Kaufspur so lange nicht löschen (vorher nur bei laufendem Abo).
+- Gegen das echte Stripe ist nichts geprüft, auch nicht der Vermerk `cancellation_details[comment]`.
+
+## Empfehlungen zu den drei Betreiberfragen
+
+Alle drei werden erst wichtig, wenn bezahlt werden kann; entscheiden vor `VITE_BILLING=on`.
+
+| Frage | Empfehlung | Folge |
+|---|---|---|
+| Zahlungsausfall (3) | Nachfrist: `past_due` behält die Stufe, mit Hinweis und Weg ins Kundenportal. In Stripe einstellen, dass nach den Wiederholungen gekündigt wird | Einige Wochen Nutzung ohne Zahlung möglich. Braucht eine Änderung an der Stufenregel und Texte in 8 Sprachen |
+| Löschen beendet das Abo sofort, ohne Erstattung (4) | So lassen und vor dem Löschen klar sagen; anteilig erstattet der Betreiber nur auf Anfrage, von Hand. Die AGB dazu rechtlich prüfen lassen | Ein Satz in 8 Sprachen. Ohne ihn sind Beschwerden und Rückbuchungen wahrscheinlicher |
+| Teaminhaber löscht (5) | Nicht sperren, aber in der Rückfrage sagen, dass das Team endet und wie viele Mitglieder den Teambestand verlieren | Kleine Änderung in der Oberfläche und Texte in 8 Sprachen, keine Migration |
