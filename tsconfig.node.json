@@ -8,9 +8,11 @@
     "allowSyntheticDefaultImports": true,
     "isolatedModules": true,
     "moduleDetection": "force",
+    "allowImportingTsExtensions": true,
+    "paths": { "@/*": ["./src/*"] },
     "noEmit": true,
     "strict": true,
     "types": ["node"]
   },
-  "include": ["vite.config.ts", "scripts/mediapipeGl.ts"]
+  "include": ["vite.config.ts", "scripts/mediapipeGl.ts", "scripts/referenzpaket.ts"]
 }

@@ -40,6 +40,7 @@ import { FIELD_V2_TESTS } from './testCatalogFieldV2'
 import { REACTION_TESTS } from './testCatalogReaction'
 import { vo2maxFromBeepTest, vo2maxFromCooper } from '@/lib/metrics'
 import { deriveRowing } from './testDeriveShared'
+import { variantField } from './testVariants'
 
 export type FieldType = 'number' | 'integer' | 'duration' | 'rpe' | 'stages' | 'choice'
 
@@ -108,6 +109,11 @@ export interface TestDefinition extends TestClassification {
    */
   deviceBound?: 'none' | 'high' | 'critical'
   derivedMetrics: string[]
+  /**
+   * Eingetragene Felder, die neben der Hauptkennzahl eine eigene Referenz
+   * haben können (10RM Drücken allein, nicht die Summe mit der Kniebeuge).
+   */
+  referenceMetrics?: string[]
   /**
    * Der Parametersatz, wenn dieser Test aus einem parametrisierten Protokoll
    * entsteht (Dauer, Zielaktion, Lage). Steht hier, damit erkennbar bleibt,
@@ -216,8 +222,8 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
     name: { de: '20 m Shuttle Run (Beep-Test)', en: '20 m Shuttle Run (Beep Test)' },
     shortName: { de: 'Beep-Test', en: 'Beep Test' },
     summary: {
-      de: 'Stufentest über 20 m bis zur Ausbelastung. Ergebnis ist die erreichte Stufe.',
-      en: 'Incremental 20 m shuttle test to exhaustion. The result is the level reached.',
+      de: 'Stufentest über 20 m bis zur Ausbelastung. Ergebnis ist die zuletzt ganz gelaufene Stufe.',
+      en: 'Incremental 20 m shuttle test to exhaustion. The result is the last level completed in full.',
     },
     instructions: {
       de: 'Bei jedem Signalton die 20-m-Linie erreichen. Test endet, wenn die Linie zweimal in Folge verfehlt wird.',
@@ -232,6 +238,7 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
     primaryUnit: 's',
     fields: [
       { key: 'durationSeconds', type: 'duration', required: true, min: 300, max: 900 },
+      { key: 'dragFactor', type: 'integer', required: false, min: 60, max: 250 },
       ...HR_RPE,
     ],
     protocol: { mode: 'stopwatch', targetDistanceM: 2000 },
@@ -265,6 +272,10 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
     fields: [
       { key: 'loadKg', type: 'number', unit: 'kg', required: true, min: 20, max: maxLoad, step: 2.5 },
       { key: 'reps', type: 'integer', unit: 'Wdh.', required: true, min: 1, max: 10 },
+      // Einzelwettkämpfe gibt es im Vergleichsbestand nur für Bankdrücken und Kreuzheben.
+      variantField('liftEvent', slug === 'back_squat_1rm' ? [1, 3] : [1, 2, 3]),
+      variantField('liftGear'),
+      variantField('dopingTested'),
       ...HR_RPE,
     ],
     protocol: { mode: 'attempts', attempts: 5 },
