@@ -3108,7 +3108,6 @@
       "gap": "Mayor brecha medible",
       "change": "Mayor cambio",
       "next": "Próximo test recomendado",
-      "none": "Aún no determinable.",
       "gapNote": "Percentil {{score}} en el perfil actual",
       "gapNone": "Ningún eje de exigencia alta por debajo de la mitad de la referencia.",
       "changeNone": "Aún sin cambio demostrado."

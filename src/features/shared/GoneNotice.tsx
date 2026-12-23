@@ -1,5 +1,6 @@
-import { Suspense, lazy, useEffect, useSyncExternalStore } from 'react'
+import { lazy, useEffect, useSyncExternalStore } from 'react'
 import { loadExtra } from '@/i18n'
+import { LoadablePart } from './LoadablePart'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useAppData } from '@/lib/store/AppDataProvider'
 
@@ -42,8 +43,8 @@ export function GoneNotice({ onTop = false }: { onTop?: boolean }) {
   }, [onTop])
   if (covered && !onTop) return null
   return (
-    <Suspense fallback={null}>
+    <LoadablePart>
       <Notice />
-    </Suspense>
+    </LoadablePart>
   )
 }

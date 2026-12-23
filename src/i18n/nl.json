@@ -1822,7 +1822,10 @@
       "LOW": "laag",
       "INSUFFICIENT": "onvoldoende"
     },
-    "linksTitle": "Meer"
+    "linksTitle": "Meer",
+    "cards": {
+      "none": "Nog niet te bepalen."
+    }
   },
   "checkin": {
     "eyebrow": "Vandaag",

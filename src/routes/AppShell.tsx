@@ -4,6 +4,7 @@ import { AppHeader } from '@/features/dashboard/AppHeader'
 import { BottomNav, dockItemsFor, dockKeyForPath, headerProfileFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
 import { Fragment, lazy, Suspense, useEffect, useState } from 'react'
 import { loadExtra } from '@/i18n'
+import { nachladen } from '@/lib/nachladen'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useTranslation } from 'react-i18next'
 import { useOverdueNotice } from '@/features/shared/useOverdueNotice'
@@ -42,7 +43,8 @@ const ActiveWorkoutBar = lazy(() => Promise.all([import('@/features/workout/Acti
 const ForgottenNotice = lazy(() => Promise.all([import('@/features/workout/ForgottenNotice'), loadExtra()]).then(([m]) => m))
 
 // Push ging mit dem Abmelden aus: beim Wiederkommen anbieten, nicht von selbst einschalten.
-const PushOffer = lazy(() => Promise.all([import('@/features/push/PushOffer'), loadExtra()]).then(([m]) => m))
+// Kommt es nicht an, fehlt es bis zum nächsten Versuch; dafür fällt kein Bildschirm um.
+const PushOffer = lazy(() => nachladen(() => Promise.all([import('@/features/push/PushOffer'), loadExtra()])).then(([m]) => m))
 
 // Timer für überall: nur nachgeladen, wenn er läuft oder geöffnet wird.
 const QuickTimerPanel = lazy(() => Promise.all([import('@/features/workout/QuickTimerPanel'), loadExtra()]).then(([m]) => m))

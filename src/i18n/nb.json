@@ -1822,7 +1822,10 @@
       "LOW": "lav",
       "INSUFFICIENT": "utilstrekkelig"
     },
-    "linksTitle": "Mer"
+    "linksTitle": "Mer",
+    "cards": {
+      "none": "Kan ikke fastslås ennå."
+    }
   },
   "checkin": {
     "eyebrow": "I dag",

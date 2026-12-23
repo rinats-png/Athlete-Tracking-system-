@@ -1822,7 +1822,10 @@
       "LOW": "low",
       "INSUFFICIENT": "insufficient"
     },
-    "linksTitle": "More"
+    "linksTitle": "More",
+    "cards": {
+      "none": "Cannot be determined yet."
+    }
   },
   "checkin": {
     "eyebrow": "Today",
