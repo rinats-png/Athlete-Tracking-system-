@@ -33,7 +33,7 @@ export interface GoalProgress {
   /** Vergleichbare Messungen, auf denen der Stand beruht. */
   count: number
   /**
-   * 0–100, geklemmt. `null`, wenn es keine Strecke gibt: nur eine Messung oder
+   * 0–100, geklemmt; 100 nur, wenn erreicht. `null`, wenn es keine Strecke gibt: nur eine Messung oder
    * das Ziel war schon bei der ersten erfüllt.
    */
   percent: number | null
@@ -92,7 +92,7 @@ export function goalProgress(
   const metAtStart = before === 0
   // Rückschritt gegenüber dem Start zählt als 0, nicht als negativer Balken.
   const percent =
-    series.length < 2 || metAtStart ? null : reached ? 100 : Math.max(0, Math.min(100, Math.round(((before - now) / before) * 100)))
+    series.length < 2 || metAtStart ? null : reached ? 100 : Math.max(0, Math.min(99, Math.round(((before - now) / before) * 100)))
 
   const range = typeof goal === 'number' ? null : goal
 

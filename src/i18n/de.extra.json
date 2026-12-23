@@ -6638,7 +6638,8 @@
     "count_other": "{{count}} vergleichbare Messungen.",
     "otherProtocol": "Nicht mitgezählt, weil anders gemessen: {{count}}.",
     "first": "Das ist dein Ausgangswert: {{value}} am {{date}}. Damit vergleichst du alles, was du später unter denselben Bedingungen misst.",
-    "retest": "Vorschlag: Miss nach etwa {{days}} Tagen noch einmal. Gleiches Verfahren, gleiches Gerät, ähnliche Tageszeit.",
+    "retest": "Miss später noch einmal: gleiches Verfahren, gleiches Gerät, ähnliche Tageszeit.",
+    "retestOwn": "Dein Abstand: {{days}} Tage. Miss dann noch einmal: gleiches Verfahren, gleiches Gerät, ähnliche Tageszeit.",
     "compareWith": "Vergleichen mit",
     "option": {
       "previous": "Letzte Messung",
@@ -7305,8 +7306,8 @@
       "from": "Ab {{date}}.",
       "due": "Fällig seit {{date}}.",
       "own": "{{days}} Tage nach deiner letzten Messung, dein eigener Abstand.",
-      "preset": "{{days}} Tage nach deiner letzten Messung. Das ist die Voreinstellung der App, kein belegtes Intervall.",
-      "change": "Abstand ändern"
+      "none": "Für diesen Test ist kein Abstand belegt. Lege selbst fest, wann du wieder messen willst.",
+      "change": "Abstand festlegen"
     },
     "training": {
       "title": "Selbst trainieren",

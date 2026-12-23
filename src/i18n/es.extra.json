@@ -6638,7 +6638,8 @@
     "count_other": "{{count}} mediciones comparables.",
     "otherProtocol": "No contadas porque se midieron de otra forma: {{count}}.",
     "first": "Este es tu valor inicial: {{value}} el {{date}}. Con él comparas todo lo que midas después en las mismas condiciones.",
-    "retest": "Sugerencia: vuelve a medir después de unos {{days}} días. Mismo método, mismo aparato, hora parecida.",
+    "retest": "Vuelve a medir más adelante: mismo método, mismo aparato, hora parecida.",
+    "retestOwn": "Tu intervalo: {{days}} días. Entonces vuelve a medir: mismo método, mismo aparato, hora parecida.",
     "compareWith": "Comparar con",
     "option": {
       "previous": "Última medición",
@@ -7305,8 +7306,8 @@
       "from": "A partir del {{date}}.",
       "due": "Pendiente desde el {{date}}.",
       "own": "{{days}} días después de tu última medición, tu propio intervalo.",
-      "preset": "{{days}} días después de tu última medición. Es el ajuste predeterminado de la app, no un intervalo demostrado.",
-      "change": "Cambiar intervalo"
+      "none": "No hay un intervalo demostrado para este test. Decide tú cuándo volver a medir.",
+      "change": "Fijar intervalo"
     },
     "training": {
       "title": "Entrenar por tu cuenta",

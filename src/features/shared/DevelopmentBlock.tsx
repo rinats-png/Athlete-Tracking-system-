@@ -7,10 +7,9 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { getTest } from '@/data/testCatalog'
 import { gapKey } from '@/domain/meaning'
 import { assessPerformance, type ComparisonKey, type ComparisonOption, type PerformanceAssessment } from '@/domain/performanceAssessment'
-import { intervalFor } from '@/domain/reminders'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { DirectionNote } from '@/features/shared/DirectionNote'
-import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
+import { ratingContextOf } from '@/features/shared/profileContext'
 import { useLocale } from '@/features/shared/useLocale'
 import { pick } from '@/i18n/pick'
 import { formatDate } from '@/lib/format'
@@ -56,7 +55,9 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
         <div className="mt-2 space-y-1.5 text-[13px] leading-relaxed">
           <p data-testid="development-baseline">{t('development.first', { value: formatResultValue(result, locale), date: formatDate(result.performedAt, locale) })}</p>
           <p className="text-ink-secondary" data-testid="development-retest">
-            {t('development.retest', { days: intervalFor(slug, reminderSettingsOf(data.profile)) })}{' '}
+            {data.profile.reminderIntervalDays[slug] == null
+              ? t('development.retest')
+              : t('development.retestOwn', { days: data.profile.reminderIntervalDays[slug] })}{' '}
             <Link to={`/verlauf/erinnerungen?test=${slug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">
               {t('result.planRetest')}
             </Link>
