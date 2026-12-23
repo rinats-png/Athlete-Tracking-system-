@@ -60,12 +60,12 @@ Das ist kein Grund gegen Stufe 1: es betrifft nur einen Verbindungsabriss, und d
 - `phrase` bleibt laut Anleitung unberührt und damit im Browser gesperrt; die App nimmt dann ihre festen Texte. Soll `phrase` arbeiten, muss sie
   ebenfalls eingespielt werden.
 
-## Nachtrag: neuer Stand `2ac710b0` (Zweig `cloud/b-konto-abo`)
+## Nachtrag für Stufe 2: `2ac710b0`, dann `e30f779d` (Zweig `cloud/b-konto-abo`)
 
 Geändert sind `delete-account`, `stripe-webhook`, `create-checkout` und `_shared/stripe.ts`. Das Urteil bleibt: **Stufe 1 ja, alle fünf noch
 nicht** (Stripe im Testmodus fehlt). Je 72 Prüfungen, alle wie erwartet: `main` zwei Läufe, bis `20261028100000` einer, alle Migrationen zwei.
-Der Weg im Browser mit der ausgelieferten App wurde wiederholt und zeigt dasselbe wie oben. Die Anleitung nennt noch `e5bd93bd`; diesen Stand
-habe ich nicht geprüft. Er beendet laut der bauenden Sitzung auch fremde Abos und sollte durch `2ac710b0` ersetzt werden.
+Der Weg im Browser mit der ausgelieferten App wurde wiederholt und zeigt dasselbe wie oben. Den Zwischenstand `e5bd93bd`
+habe ich nicht geprüft; er ist ersetzt.
 
 | Zusätzlich geprüft | Ergebnis |
 |---|---|
@@ -78,10 +78,11 @@ habe ich nicht geprüft. Er beendet laut der bauenden Sitzung auch fremde Abos u
 | Konto eines anderen Projekts im selben Stripe-Konto | Abo bleibt, nur vermerkt |
 | Abbruch beim Anmeldeeintrag, danach gekauft | der Kauf gilt und wird nicht beendet |
 
-**Kleine Lücke, erst mit dem Bezahlen von Belang:** `delete-account` hinterlässt einen Löschvermerk, an dem der Webhook das gelöschte Konto
-erkennt. Lässt der sich gerade nicht schreiben, wird trotzdem gelöscht. Wird danach noch eine offene Kasse bezahlt, läuft dieses Abo weiter
-(gemessen); es steht nur ein Vermerk `billing_without_account` im Protokoll. Vorschlag: bei gesetztem Stripe-Schlüssel abbrechen, wenn der Vermerk
-scheitert, oder den Betreiber diese Vermerke regelmässig ansehen lassen.
+**Lücke gefunden und geschlossen (`e30f779d`):** Liess sich der Löschvermerk nicht schreiben, wurde in `2ac710b0` trotzdem gelöscht, und eine danach
+bezahlte Kasse lief weiter. Jetzt bricht das Löschen mit gesetztem Stripe-Schlüssel ab und nichts ist gelöscht; der zweite Anlauf gelingt, und
+die später bezahlte Kasse endet. Ohne Schlüssel wird weiter gelöscht. Je 79 Prüfungen, alle wie erwartet: `main` zwei Läufe, alle Migrationen einer.
+
+**Damit gilt:** Stufe 1 mit `514f25d9`, Stufe 2 mit `e30f779d`, letztere erst nach dem Durchlauf mit Stripe im Testmodus.
 
 **Für die Rechtsprüfung:** Der Löschvermerk entsteht jetzt bei jedem gelöschten Konto. Er enthält einen Fingerabdruck der Kennung, keinen Namen und
 keine Adresse, und bleibt wie das übrige Protokoll 365 Tage.
