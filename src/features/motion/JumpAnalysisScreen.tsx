@@ -333,6 +333,7 @@ function Analysis({
   return (
     <div className="space-y-4" data-testid="jump-done">
       {phase.modelFailed && <p className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]" role="alert" data-testid="jump-model-failed">{t('jump.modelError')}</p>}
+      {read.early && <p className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]" role="alert" data-testid="jump-early">{t('gait.warn.interrupted')}</p>}
       {clip.signalsIssue && <p className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]" data-testid="jump-signals-issue" data-issue={clip.signalsIssue}>{t(`jump.signals.${clip.signalsIssue}`)}</p>}
       {!events && (
         <Panel data-testid="jump-no-events">

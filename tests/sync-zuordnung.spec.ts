@@ -204,6 +204,29 @@ test.describe('Bea ist gewählt und wird auf einem anderen Gerät gelöscht', ()
     test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Bereich nur im Vorschaubau sichtbar (VITE_TRAINING_PLAN=preview)')
     test.setTimeout(180_000)
     const { server, page } = await opened(browser, '/plan/sprung')
+    // Nur zählen, nichts verändern: Welcher Fehler beendet das Lesen?
+    page.on('console', (m) => { if (m.text().startsWith('[video]')) console.log(`${test.info().project.name} ${m.text()}`) })
+    await page.addInitScript(() => {
+      let nr = 0
+      let bilder = 0
+      const { play, requestVideoFrameCallback: melde } = HTMLVideoElement.prototype
+      HTMLVideoElement.prototype.requestVideoFrameCallback = function (cb) {
+        return melde.call(this, (a, b) => { bilder++; cb(a, b) })
+      }
+      HTMLMediaElement.prototype.play = function () {
+        const n = ++nr
+        const echt = play.call(this)
+        echt.catch((e: DOMException) => console.log(`[video] play ${n} abgelehnt nach ${bilder} Bildern: ${e.name}: ${e.message}`))
+        return echt
+      }
+      new MutationObserver(() => {
+        const f = document.querySelector('[data-testid="jump-error"],[data-testid="jump-done"]') as HTMLElement | null
+        if (f && !f.dataset.gemeldet) {
+          f.dataset.gemeldet = '1'
+          console.log(`[video] Ende ${f.dataset.testid}, ${bilder} Bilder, ${nr} play, früh ${!!document.querySelector('[data-testid="jump-early"]')}`)
+        }
+      }).observe(document, { childList: true, subtree: true })
+    })
     await page.route(/\/models\/pose_landmarker_.*\.task$/, (r) => r.abort())
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('jump-setup')).toBeVisible()

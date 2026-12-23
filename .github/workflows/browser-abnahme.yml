@@ -32,6 +32,8 @@ jobs:
           - { browser: webkit }
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -39,14 +41,18 @@ jobs:
       - name: Abhängigkeiten installieren
         run: npm ci
       - name: Prüfbau mit Platzhalter-Server
-        run: bash scripts/cloud/bau.sh /tmp/kydon-bau
+        run: |
+          bash scripts/cloud/bau.sh /tmp/neu
+          # Gegenprobe: dieselben Prüffälle gegen den Stand ohne die Korrektur.
+          git checkout 437e9274 -- src
+          bash scripts/cloud/bau.sh /tmp/alt
+          git checkout HEAD -- src
       - name: Browser und Videowerkzeug bereitstellen
         run: |
           npx playwright install --with-deps ${{ matrix.browser }}
           command -v ffmpeg || sudo apt-get install -y ffmpeg
       - name: Abnahmefälle
         env:
-          KYDON_DIST: /tmp/kydon-bau
           KYDON_PORT: '4173'
           KYDON_ALLE_BROWSER: '1'
           B: ${{ matrix.browser }}
@@ -54,9 +60,12 @@ jobs:
           set +e
           lauf() { timeout -s INT "$1" npx playwright test "${@:2}" --project="$B" --retries=0 --trace off --reporter=list --output="/tmp/erg/$RANDOM"; }
           rot=0
-          # Kommt das erste Bild im echten Browser vor der Bestätigung von play()? Mit Last, wie im Lauf mit dem Fehler.
-          lauf 25m tests/abnahme-video-start -g 'nur gezählt' --repeat-each=30 --workers=4 || rot=1
-          [ "$B" = webkit ] || lauf 15m tests/sync-zuordnung -g 'Video:' --repeat-each=15 --workers=3 || rot=1
+          for bau in alt neu; do
+            echo "######## Bau $bau"
+            export KYDON_DIST=/tmp/$bau
+            if [ "$B" = firefox ]; then lauf 20m tests/sync-zuordnung -g 'Video:' --repeat-each=15 --workers=3 || rot=1; fi
+            if [ "$bau" = neu ]; then lauf 15m tests/abnahme-video-start --repeat-each=5 --workers=2 || rot=1; fi
+          done
           exit $rot
       - name: Seitenzustand der roten Fälle
         if: failure()

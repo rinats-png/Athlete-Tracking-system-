@@ -1,5 +1,6 @@
 import type { GaitPoint } from '@/domain/gait'
 import type { VideoPoseDetector } from '@/lib/pose'
+import { playVideo } from './videoFrames'
 
 /**
  * Ein Video Bild für Bild durch die Posenerkennung (Laufanalyse,
@@ -252,12 +253,12 @@ export async function readVideoPoses(
         watch()
         requestFrame()
         // Im Hintergrund verweigert der Browser das Abspielen: dann warten
-        void video.play().catch(() => (hidden ? undefined : stalled()))
+        playVideo(video, () => (hidden ? undefined : stalled()))
       }
       video.addEventListener('ended', ended)
       watch()
       requestFrame()
-      video.play().catch((e) => {
+      playVideo(video, (e) => {
         cleanup()
         reject(e)
       })
