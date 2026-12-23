@@ -90,11 +90,15 @@ jobs:
           VITE_PLAN_ADVICE=off bash /tmp/basis/scripts/cloud/bau.sh /tmp/alt
           # Der Prüfserver verlangt die Erkennungsdateien; die alte Fassung hatte sie nicht im Bau. Die gemessenen Seiten laden sie nicht.
           cp -rn /tmp/neu/mediapipe /tmp/neu/models /tmp/alt/
+      - name: Platzhalter-Server in der Inhaltsrichtlinie
+        # Der Bau zeigt auf einen Server, den es nicht gibt; die Richtlinie nennt den echten. Ohne diese Zeile meldet
+        # jede Seite einen Verstoss, der nur vom Prüfbau kommt. Alles andere in der Richtlinie bleibt, wie es ausgeliefert wird.
+        run: sed -i -E 's#[a-z]{20}\.supabase\.co#kydon-pruefung-platzhalter.supabase.co#g' /tmp/neu/_headers /tmp/alt/_headers
       - name: Lighthouse
         run: |
           mkdir -p /tmp/lh && (cd /tmp/lh && npm init -y >/dev/null && npm i --ignore-scripts lighthouse@13.9.1 >/dev/null)
           # Das Werkzeug kommt von diesem Zweig, geprüft wird STAND.
-          git checkout -q "$GITHUB_SHA" -- scripts/cloud/lighthouse.mjs scripts/cloud/lighthouse-seiten.json
+          git checkout -q "$GITHUB_SHA" -- scripts/cloud/lighthouse.mjs scripts/cloud/messbestand.mjs scripts/cloud/lighthouse-seiten.json
           LIGHTHOUSE=/tmp/lh SCHEMA_AUS=/tmp/basis node scripts/cloud/lighthouse.mjs /tmp/lighthouse.json /tmp/neu /tmp/alt
       - name: Kopfzeilen, CSP, Service Worker wie im Betrieb
         if: ${{ !cancelled() }}

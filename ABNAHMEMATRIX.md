@@ -39,7 +39,7 @@ Belege: Quelltext und Prüffälle in diesem Repository, Prüfberichte in [docs/a
 |---|---|---|---|---|
 | F1 | Einstieg, Rollen, Login-Rückweg, Zeit/Material | teilweise | integriert (nur Chromium geprüft); Rolle «beides» nur lokal, Einwilligungstext offen | nein |
 | F2 | Navigation Übersicht/Messen/Leistungsprofil/Entwickeln, Sportsuche | teilweise | W3-N integriert, Suche integriert; Doku nachführen (`docs/produktdoktrin.md` §6) | nein |
-| F3 | Testvorbereitung (Zweck, Material, Dauer, Abbruch, Einordnung) | teilweise | A08: Mängel A08-4 (Dauer fehlt) und A08-12 (Eignung nirgends genannt); Kamera nur bei belegter Eignung: offen | nein |
+| F3 | Testvorbereitung (Zweck, Material, Dauer, Abbruch, Einordnung) | teilweise | A08: A08-4 und A08-12 behoben auf `cloud/b-testvorbereitung-2`, noch nicht integriert; Kamera nur bei belegter Eignung: offen | nein |
 | F4 | Ergebnis in Alltagssprache, 4:45 min/km, Eigenvergleich | teilweise | W3-E integriert; Textgegenlesung und Nachlauf offen | nein |
 | F5 | Reiner Diagnostikpfad mit Wiederholung und Bericht | teilweise | W3-D integriert (`planRetest`); Wiederholungskarte (selbst geplanter Retest) offen | nein |
 | F6 | Coach: Kennung, Namen, Testtag, Korrektur, Teams 1 bis 250, Verein/Multisport | teilweise | A13: Zahlen bei 1 bis 251 Personen stimmen; Mängel A13-2 und A13-4; Trainerteam über den Server nicht geprüft | nein |
@@ -93,8 +93,8 @@ zwölf Wochen Verlauf, zwölf KI-Pilotrollen und der Abschlussbericht. Danach st
 | A04 | Richtung und Netzdiagramm | **abnahmefähig** | `3bb37487` | G |
 | A05 | Referenzschema und Auswahl | **abnahmefähig** | `3bb37487` | G |
 | A06 | Prüfung der Bewertungsengine | **abnahmefähig** | `3bb37487` | G. Einschränkung: Die drei Läufe müssen zusammen laufen, 1 von 18 Fehlern bleibt unerkannt |
-| A07 | Kraftdreikampf-Referenzen | **Mangel behoben, Nachweis fehlt** | `6a978527` | Firefox und WebKit auf dem Designstand (Lauf 51356329302), Integration des Designstands (in `3bb37487` steht A07-1 noch), G |
-| A08 | Testanleitungen | **Mangel** | `3bb37487` | A08-4 (Dauer fehlt vor dem Start) und A08-12 (Eignung bei keinem Test genannt) beheben; Firefox und WebKit (Lauf 51356329302); Abgleich mit den Originalquellen; G |
+| A07 | Kraftdreikampf-Referenzen | **abnahmefähig** auf dem Designstand | `6a978527` | Integration des Designstands (in `3bb37487` steht A07-1 noch), G. Firefox und WebKit liegen vor (Lauf 51356329302) |
+| A08 | Testanleitungen | **Mangel behoben, Nachweis fehlt** | `e9ca700a` | A08-4 und A08-12 behoben auf `cloud/b-testvorbereitung-2`, dort VB-1 (gering); Integration; Firefox und WebKit auf diesem Stand; Abgleich mit den Originalquellen; G |
 | A09 | Formvorhersage | **abnahmefähig** | `3bb37487` | G |
 | A10 | Trainingsfehler T1 bis T13 | **abnahmefähig** | `3bb37487` | G |
 | A11 | CSV-Formelschutz | **abnahmefähig** | `3bb37487` | G. Einschränkung: nicht in Excel geöffnet |
@@ -109,8 +109,8 @@ zwölf Wochen Verlauf, zwölf KI-Pilotrollen und der Abschlussbericht. Danach st
 | A20 | Leistungsprofil | **Mangel** | `6a978527` | PR-6 (eigene Gewichte als «Anforderung 90» auf der Perzentilskala) beheben; Entzug der Freigabe über den Server (P10); Firefox und WebKit für das Profil ohne Norm (Lauf 51356329302); Integration; G. PR-1 bis PR-5 in drei Browsern behoben (Lauf 51348443600) |
 | A21 | Zahlung und Konto | **Mangel** | `b22ddac0` | ZK-1 (schwer), ZK-5 (mittel), ZK-2 und ZK-3 beheben; ZK-4 rechtlich klären; Einspielen durch den Betreiber und ein gesehener Durchgang; G. Stufe 1 (`delete-account`) örtlich in Ordnung, Einspielen nicht freigegeben |
 | A22 | Kontogebundene Aufbewahrung | **nicht geprüft** | kein Stand | Bau; bis dahin bleibt K-043-1 schwer offen (auf `3bb37487` erneut belegt); alle Kriterien; G |
-| A23 | Ruhetag | **Mangel** | `a1e85ad9` | RT-1 (Wochensumme «0 AU» ohne bekannte Belastung) beheben; RT-2 (alte Fassung löscht den Ruhetag) entscheiden; Integration; G. Firefox und WebKit liegen vor (Lauf 51332223822) |
+| A23 | Ruhetag | **Mangel** | `c0969fed` | RT-1 behoben auf `cloud/b-ruhetag-2`, dort RT-3 (gering); RT-2 (alte Fassung löscht den Ruhetag) entscheiden; Integration; G. Firefox und WebKit liegen vor (Lauf 51332223822) |
 | A24 | Keine automatischen Empfehlungen | **abnahmefähig** | `c6479ab3` | Integration von `c6479ab3` (MR-1); G. Schalter aus, fehlend und unbekannt geprüft |
 | A25 | Messfehler nur beim passenden Verfahren | **abnahmefähig (nur die Regel)** | `3bb37487` | G. Der neue Zahlenwert für den Vertikalsprung ist ein eigenes, nicht freigegebenes Paket mit MF-1, MF-2, MF-5 |
 
-**Zahlen (25 Pakete):** abgenommen 0; abnahmefähig 12 (A01 bis A06, A09, A10, A11, A18, A24, A25); Mangel behoben, Nachweis fehlt 1 (A07); Mangel 7 (A08, A13, A14, A15, A20, A21, A23); wartet 1 (A19); extern blockiert 2 (A12, A17); nicht geprüft 2 (A16, A22).
+**Zahlen (25 Pakete):** abgenommen 0; abnahmefähig 13 (A01 bis A07, A09, A10, A11, A18, A24, A25); Mangel behoben, Nachweis fehlt 1 (A08); Mangel 6 (A13, A14, A15, A20, A21, A23); wartet 1 (A19); extern blockiert 2 (A12, A17); nicht geprüft 2 (A16, A22).

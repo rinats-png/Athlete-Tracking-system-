@@ -870,3 +870,27 @@ Neu dazu: 320, 360, 375, 390, 412, 430, 768 und 1280 px auf allen Seiten (Athlet
 Firefox und WebKit für den Designstand (A07, A08, A13, A14, Profil ohne Norm), Pflichtangaben und Korrektur 3: Lauf 51356329302 steht aus.
 
 **Nachgeprüft auf `3bb37487`** (Chromium): VA-1 und VA-2 (Videoauswertung) sind in der Integration behoben, 10 von 10. **PW-5** (angefangene Eingabe verschwindet auf einem neuen Gerät) besteht dort weiter.
+
+## Stand 23.12., 16:30 UTC: RS-1, A08-4, A08-12 und RT-1 behoben, A07 in allen Browsern
+
+**RS-1** (`cloud/b-referenzen-3` `fc4fae67`, Fälle `abnahme-referenzstand` und `abnahme-zwoelf-wochen` auf `cloud/s-abnahme-rs1` `29ad3210`): behoben.
+Bei 497 der 575 Referenzen wird mit einer passenden erfundenen Person ein Vergleich gezeigt, jedes Mal ist genau diese Regel gespeichert. Ein neuer Stand der
+Quelle meldet sich nur, wenn sich die eigene Regel geändert hat (2317 gleiche, 32 geänderte Fälle). Alte Ergebnisse ohne Nachweis sagen es an Ergebnis,
+Bericht, Einseiter und Analyse, und das Ansehen trägt nichts nach. Eine bearbeitete alte Messung nennt den heutigen Stand. Eine eingelesene Sicherung behält den alten
+Nachweis. Gegenprobe am Bau davor: drei von vier Bildschirmfällen rot; die Sicherung war schon vorher in Ordnung. Nicht geprüft: `/trainer/vergleich`.
+
+**A08-4, A08-12** (`cloud/b-testvorbereitung-2` `e9ca700a`, Fälle auf `cloud/s-abnahme-vorbereitung` `5125e514`): behoben nach der Regel «Dauer aus dem eigenen
+Protokoll, sonst keine Zeile; Eignung nur, wo sie belegt ist». Der Fall zu A08-4 liest die Anleitungen selbst. Der Schutzhinweis steht auf jeder Startseite genau einmal, ausser bei den
+zwei Reaktionstests. 46 Fälle grün (Chromium), der berichtigte Fall danach einzeln.
+
+**RT-1** (`cloud/b-ruhetag-2` `c0969fed`, Fälle auf `cloud/s-abnahme-ruhetag-2` `92552288`): behoben, «— AU, 7 Einheiten ohne erfasste Anstrengung sind nicht eingerechnet».
+Die Erwartung zu Strain in T3 war falsch (764 aus der gerundeten Monotonie); richtig sind 768.
+
+**A07, A14** Browserlauf 51356329302 auf dem Designstand: Die roten Fälle in Firefox und WebKit waren Fehler der Prüffälle, bis auf drei Breitenmessungen in WebKit
+(`/tests/grip_strength/details`, `/tagebuch`, `/verlauf/test/grip_strength`). Diese sind **offen**, bis sie mit der berichtigten Messung wiederholt sind. Zu A07 fehlt kein Browsernachweis mehr.
+
+| Mangel | Schwere | Was | Nachstellen |
+|---|---|---|---|
+| RS-2 | gering | Verlauf, Testverlauf und Testdetails zeigen das Viertel ohne den Hinweis, dass die Einordnung von damals nicht mehr gilt | Kniebeuge 180 kg mit dem alten Nachweis, `/verlauf` |
+| VB-1 | gering | «Ohne Aufwärmen: Die Anleitung nennt keins.» lässt sich als Aufforderung lesen; betrifft 27 meist maximale Tests | `/tests/special_judo_fitness_test/details` |
+| RT-3 | gering | «Strain = Wochenlast × Monotonie» ergibt mit den gezeigten Zahlen 764 statt 768; dass ungerundet gerechnet wird, steht nirgends | Woche 300, 0, 480, 0, 200, 0, 0 auf `/belastung` |
