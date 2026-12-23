@@ -21,7 +21,7 @@ Stand 23.12.2026, Zweig `cloud/s-abgleich-browser`, App-Stand `b27c19ad` (vor «
 
 | Fall | Art | Ursache | Stand |
 |---|---|---|---|
-| 16 Fälle zum Kontowechsel in `sync-abmelden`, in beiden Browsern gleich | Prüfaufbau | Der echte Prüfserver meldete das zweite Konto als das erste an | behoben, Chromium 36 von 36; WebKit läuft |
+| 16 Fälle zum Kontowechsel in `sync-abmelden`, in beiden Browsern gleich | Prüfaufbau | Der echte Prüfserver meldete das zweite Konto als das erste an | behoben; Chromium `sync-abmelden` 36 von 36, WebKit `sync-abmelden` und `fremdpruefung-einheit` je zweimal, 102 von 102 (Lauf 51409182497) |
 | `fremdpruefung-einheit` B6 | Prüfaufbau | Das Löschen des Kontos beantwortete nur die Umleitung, nicht der echte Server | behoben, WebKit 8 von 8 |
 | `sync-abmelden` «nur am Profil», `sync-konflikte` «Ungesendetes bleibt als eigene Sicherung» | Prüfaufbau | Die Seite «ohne App» lieferte unter dem Service Worker doch die App; ein Dienst je Fall statt je Konto | behoben, WebKit je 8 von 8 |
 | `sync-konflikte` «ohne Netz zählt das Profil», selten | **App** | Fiel das Netz zwischen dem ersten Zeichnen und dem Anmelden des Lauschers aus, blieb der Stand «wartet» statt «ohne Netz» | behoben auf `cloud/b-kontosicht`, eigener Fall; dass genau das in WebKit geschah, ist naheliegend, nicht gemessen |
