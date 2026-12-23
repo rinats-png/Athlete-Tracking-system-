@@ -270,6 +270,34 @@ test.describe('Unlesbares geht an keiner Maske still verloren', () => {
     expect(await saetze(page)).toEqual([[90, 5], [100, 5]])
   })
 
+  test('Trainingslog: im Vollbild berichtigt zählt der Satz; bis dahin hält er den Übungstausch auf', async ({ page }) => {
+    await starte(page)
+    const kg = page.getByTestId('setlog-0-0-weightKg')
+    const haken = page.getByTestId('setlog-tick-0-0')
+    await kg.fill('80')
+    await page.getByTestId('setlog-0-0-reps').fill('5')
+    await haken.click()
+    await kg.fill('90kg')
+    await page.getByTestId('setlog-swap-0').click()
+    await page.locator('[data-testid^="setlog-option-"]').first().click()
+    await expect(kg).toBeFocused()
+    await expect(page.getByTestId('setlog-swapped-0')).toHaveCount(0)
+    await page.getByTestId('setlog-stage-open').click()
+    const gross = page.getByTestId('setlog-focus-weightKg')
+    await expect(gross).toHaveValue('90kg')
+    await gross.fill('90')
+    await page.getByTestId('setlog-stage-close').first().click()
+    await expect(haken).toHaveAttribute('aria-pressed', 'true')
+    // Aus- und wieder einhaken geht mit je einem Tipp.
+    await haken.click()
+    await expect(haken).toHaveAttribute('aria-pressed', 'false')
+    await haken.click()
+    await expect(haken).toHaveAttribute('aria-pressed', 'true')
+    await speichere(page)
+    await expect(page.getByTestId('workout-summary')).toBeVisible()
+    expect(await saetze(page)).toEqual([[90, 5]])
+  })
+
   test('Trainingslog: vergessene Einheit nennt den unlesbaren Satz in der Notiz', async ({ page }) => {
     await starte(page)
     for (const n of [0, 1]) {
@@ -287,6 +315,16 @@ test.describe('Unlesbares geht an keiner Maske still verloren', () => {
       const alt = Date.now() - 4 * 3_600_000
       localStorage.setItem(k, JSON.stringify({ ...w, startedAt: alt, lastActiveAt: alt + 600_000 }))
     })
+    // Kommen die Texte nicht an, wartet das Sichern: sonst stünden Schlüssel in der Notiz.
+    const texte = /\/de\.extra-[^/]*\.js$/
+    let gesperrt = 0
+    await page.context().route(texte, (r) => (gesperrt++, r.abort()))
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect.poll(() => gesperrt).toBeGreaterThan(0)
+    await page.waitForTimeout(1_500)
+    expect((await lies(page)).athletes[0].workouts.find((w) => w.title === 'Probe')?.note ?? '').toBe('')
+    expect(await zwischenstand(page)).toContain('90kg')
+    await page.context().unroute(texte)
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect.poll(async () => (await lies(page)).athletes[0].workouts.find((w) => w.title === 'Probe')?.note ?? '').toMatch(/keine gültige Zahl: .* 1: 90kg/)
     expect(await saetze(page)).toEqual([[80, 5]])

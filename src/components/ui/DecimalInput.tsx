@@ -36,7 +36,7 @@ export function DecimalInput({
   value: number | null | undefined
   /** `invalid`: es steht Text da, der keine eindeutige Zahl ist, auch «+» oder «-» allein (nicht dasselbe wie leer). */
   onValue: (value: number | null, invalid?: boolean, text?: string) => void
-  /** Unlesbarer Text von früher (Zwischenstand): steht beim Öffnen wieder da, solange `value` leer ist. */
+  /** Unlesbarer Text von früher (Zwischenstand): steht wieder da, solange `value` leer ist, auch wenn das Feld zu einem anderen Satz wechselt. */
   draft?: string
   /** Ganze Zahlen erwartet: Zifferntastatur ohne Komma. Geprüft und gemeldet wird in `CheckedNumberInput`. */
   whole?: boolean
@@ -46,13 +46,14 @@ export function DecimalInput({
   const hintId = useId()
   const current = value ?? null
   const [text, setText] = useState(() => (current == null && draft ? draft : formatInputNumber(current, locale)))
-  const [seen, setSeen] = useState<{ value: number | null; locale: string }>({ value: current, locale })
+  const [seen, setSeen] = useState<{ value: number | null; locale: string; draft?: string }>({ value: current, locale, draft })
 
-  if (seen.value !== current || seen.locale !== locale) {
+  if (seen.value !== current || seen.locale !== locale || seen.draft !== draft) {
     // Abgeleiteter Zustand im Render statt Effekt: kein Flackern über einen
     // zweiten Durchlauf. Eigenes Tippen ändert den Text nicht noch einmal.
-    setSeen({ value: current, locale })
-    if (seen.locale !== locale || readInputNumber(text, locale).value !== current) setText(formatInputNumber(current, locale))
+    setSeen({ value: current, locale, draft })
+    if (current == null && seen.draft !== draft) setText(draft ?? '')
+    else if (seen.locale !== locale || readInputNumber(text, locale).value !== current) setText(formatInputNumber(current, locale))
   }
 
   const min = rest.min != null && rest.min !== '' ? Number(rest.min) : undefined
