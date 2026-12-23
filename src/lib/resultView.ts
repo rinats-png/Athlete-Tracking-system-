@@ -11,6 +11,8 @@ import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /** Kurzformen der abgeleiteten Metriken für die Ergebnisliste. */
 const METRIC_UNITS: Record<string, string> = {
+  d_prime_m: 'm',
+  critical_speed_m_s: 'm/s',
   vo2max_ml_kg_min: 'ml/kg/min',
   one_rm_kg: 'kg',
   relative_strength_bw: '× KG',

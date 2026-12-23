@@ -71,3 +71,22 @@ test('H2: ein verworfener Lauf zählt auch nicht für Woche, Höhenmeter und Sta
   const m = computeRunMetrics([lauf('2026-12-01', 5000, 1500), { ...lauf('2026-12-02', 60000, 4980), hour: 4, elevM: 900 }], { now: '2026-12-23' })!
   expect([m.records.biggestWeek!.km, m.records.mostElevation, m.records.earliestHour!.hour]).toEqual([5, null, 9])
 })
+
+const tag = (bis: string, i: number) => new Date(Date.parse(bis) - i * 86_400_000).toISOString().slice(0, 10)
+
+test('I1: Lücken sind kein Ruhetag, belegte Ruhetage zählen', () => {
+  const jeden2 = Array.from({ length: 30 }, (_, i) => lauf(tag('2026-12-23', i * 2), 10000, 3000))
+  const ohne = computeRunMetrics(jeden2, { now: '2026-12-23' })!
+  expect([ohne.acuteChronic, ohne.monotony, ohne.ramp]).toEqual([null, null, null])
+  expect(ohne.loadGap).toBe(17)
+  const ruhe = new Set(Array.from({ length: 30 }, (_, i) => tag('2026-12-23', i * 2 + 1)))
+  expect(computeRunMetrics(jeden2, { now: '2026-12-23', restDays: ruhe })!.acuteChronic).not.toBeNull()
+  // bis heute belegt geruht: gerechnet bis heute
+  const alt = computeRunMetrics(serie('2026-12-18', 60), { now: '2026-12-23', restDays: new Set([0, 1, 2, 3, 4].map((i) => tag('2026-12-23', i))) })!
+  expect(alt.acuteChronic!).toBeLessThan(0.4)
+})
+
+test('I3: kein Umfangssprung und kein Wochenziel aus Wochen ohne Eintrag', () => {
+  const neu = computeRunMetrics(Array.from({ length: 8 }, (_, i) => lauf(tag('2026-12-22', i * 2), 10000, 3000)), { now: '2026-12-23' })!
+  expect([neu.jump, neu.weeklyGoal]).toEqual([null, null])
+})

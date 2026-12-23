@@ -657,6 +657,8 @@ export function shoes(acts: StoredActivity[], today: string): ShoeRow[] {
 export interface RunMetrics {
   today: string
   now: string
+  /** Ungeklärte Tage in den letzten 35; 0 auch bei zu kurzem Verlauf. */
+  loadGap: number
   unrealisticRuns: number
   restHr: number
   restHrAssumed: boolean
@@ -685,7 +687,7 @@ export interface RunMetrics {
 
 /** `restHr` fehlt: 50 und als «angenommen» gekennzeichnet. */
 /** `riegelExponent`: Exponent der Gruppe (`riegel.ts`); fehlt er, die Näherung 1,06. */
-export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number; now?: string } = {}): RunMetrics | null {
+export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number; now?: string; restDays?: ReadonlySet<string> } = {}): RunMetrics | null {
   const today = todayOf(acts)
   if (!today) return null
   // `today` ist der Tag der letzten Einheit (bis dahin reichen die Daten),
@@ -697,6 +699,19 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
   const pred = predictions(acts, now, opts.riegelExponent)
   const marathon = pred?.list.find((p) => p.key === 'marathon')
   const marathonPace = marathon ? marathon.vdotTime / 42.195 : null
+  // Ein Tag ist bekannt, wenn er eine Aktivität trägt oder im Tagebuch als Ruhetag steht; höchstens heute ist offen.
+  const known = new Set<string>([...acts.map((a) => a.day), ...(opts.restDays ?? [])])
+  const end = known.has(now) ? now : shiftDay(now, -1)
+  const unknown = (n: number) => Array.from({ length: n }, (_, i) => shiftDay(end, -i)).filter((d) => !known.has(d)).length
+  const loads = series && dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, end)
+  const first = acts.reduce((m, a) => (a.day < m ? a.day : m), acts[0].day)
+  // Umfang: nur mit Einträgen in allen vier Vergleichswochen; unmögliche Läufe zählen nicht.
+  const valid = weeklyVolume(acts.filter((a) => !isUnrealisticRun(a)), now)
+  const before = valid.filter((w) => w.closed).slice(-5, -1)
+  const comparable = before.length === 4 && first <= before[0].start && before.every((w) => w.runs > 0)
+  const recent = valid.filter((w) => w.closed).slice(-4)
+  const goalKnown = recent.length === 4 && first <= recent[0].start && recent.every((w) => w.runs > 0)
+
   return {
     today,
     now,
@@ -711,13 +726,13 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     form: series && series.days.length >= FORM_MIN_DAYS
       ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
       : null,
-    ramp: series && series.days.length >= FORM_MIN_DAYS && diffDays(now, today) <= 1 ? ramp(series) : null,
-    // Nach dem letzten Lauf ist ungeklärt, ob Ruhetag oder fehlender Import; nur heute darf offen sein.
-    acuteChronic: series && diffDays(now, today) <= 1 ? acuteChronic(series) : null,
-    monotony: series && diffDays(now, today) <= 1 ? monotony(series) : null,
+    ramp: loads && loads.days.length >= FORM_MIN_DAYS && unknown(7) === 0 ? ramp(loads) : null,
+    acuteChronic: loads && unknown(35) === 0 ? acuteChronic(loads) : null,
+    loadGap: loads && loads.days.length >= 35 ? unknown(35) : 0,
+    monotony: loads && unknown(7) === 0 ? monotony(loads) : null,
     weeks: weeklyVolume(acts, now),
-    jump: volumeJump(weeklyVolume(acts, now)),
-    weeklyGoal: derivedWeeklyGoal(weeklyVolume(acts, now)),
+    jump: comparable ? volumeJump(valid) : null,
+    weeklyGoal: goalKnown ? derivedWeeklyGoal(valid) : null,
     consistency: consistency(acts, now),
     predictions: pred,
     easyPace: pred ? { fast: Math.round(paceAtVo2Fraction(pred.vdot.vdot, 0.7)), slow: Math.round(paceAtVo2Fraction(pred.vdot.vdot, 0.62)) } : null,

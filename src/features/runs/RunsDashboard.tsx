@@ -1,3 +1,5 @@
+import { busyDays, documentedRestDays } from '@/domain/diary'
+import { Link } from 'react-router-dom'
 import { useMemo, useRef, useState } from 'react'
 import { localDay } from '@/domain/diary'
 import { useTranslation } from 'react-i18next'
@@ -5,7 +7,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { computeRunMetrics, raceOutlook, diffDays, shiftDay, weekStart, zoneBounds, type RaceKey, type RunMetrics } from '@/domain/runMetrics'
+import { computeRunMetrics, raceOutlook, shiftDay, weekStart, zoneBounds, type RaceKey, type RunMetrics } from '@/domain/runMetrics'
 import { findFinding, findInsights, type Insight } from '@/domain/runFinding'
 import { forecastWindow, msToKmh, type Place, type RaceWeather } from '@/domain/raceWeather'
 import { findPlaces, METEO_ATTRIBUTION, raceDayWeather, raceWeatherEnabled } from '@/lib/openMeteo'
@@ -38,9 +40,10 @@ const monthName = (locale: AppLocale, ym: string) => new Intl.DateTimeFormat(loc
 /** Die Läufe-Auswertung: Form, Jahr, Woche, Prognosen, Tempo bei Puls, Intensität, Gewohnheit, Rekorde, Material. */
 export function RunsDashboard({ activities }: { activities: StoredActivity[] }) {
   const { t } = useTranslation()
-  const { data } = useAppData()
+  const { data, diary, workouts } = useAppData()
+  const restDays = useMemo(() => documentedRestDays(diary, busyDays(activities, workouts)), [diary, activities, workouts])
   const exponent = riegelExponent(riegelGroup(data.profile.sex, ageFromBirthDate(data.profile.birthDate)))
-  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent, now: localDay() }), [activities, data.profile.restingHr, exponent])
+  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent, now: localDay(), restDays }), [activities, data.profile.restingHr, exponent, restDays])
   if (!m) return null
   if (m.totals.runs === 0) return <p className="mb-4 text-[12px] leading-relaxed text-ink-muted" data-testid="runs-too-old">{t('runs.dash.tooOld')}</p>
   return (
@@ -186,7 +189,11 @@ function FormPanel({ m }: { m: RunMetrics }) {
       </div>
       <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">
         {m.now > m.today && <span data-testid="form-as-of">{t('runs.dash.form.asOf', { date: formatDate(`${m.today}T12:00:00Z`, locale) })} </span>}
-        {diffDays(m.now, m.today) > 1 && <span data-testid="form-stale">{t('runs.dash.form.stale', { date: formatDate(`${m.today}T12:00:00Z`, locale) })} </span>}
+        {m.loadGap > 0 && (
+          <span data-testid="form-gap" className="mb-1 block">
+            {t('runs.dash.form.gap', { count: m.loadGap })} <Link to="/tagebuch" className="underline">{t('runs.dash.form.gapLink')}</Link>{' '}
+          </span>
+        )}
         {t('runs.dash.form.note')} {m.estimatedLoadCount > 0 && t('runs.dash.form.estimated', { n: m.estimatedLoadCount })}
       </p>
     </Panel>
@@ -566,6 +573,7 @@ function InsightsGrid({ m }: { m: RunMetrics }) {
             <p className="mt-1 text-[13px] text-ink-secondary">
               {t(`runs.insight.${i.key}.${i.key === 'risk' && i.params.mono == null ? 'textNoMono' : 'text'}`, {
                 ...i.params,
+                ...(i.key === 'risk' ? { ac: formatNumber(Number(i.params.ac), locale, 2), mono: formatNumber(Number(i.params.mono ?? 0), locale, 1) } : {}),
                 low: i.params.low != null ? clock(Number(i.params.low)) : '',
                 high: i.params.high != null ? clock(Number(i.params.high)) : '',
                 weekday: days[Number(i.params.weekday ?? 0)],
