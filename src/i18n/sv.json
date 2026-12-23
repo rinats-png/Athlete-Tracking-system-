@@ -1734,7 +1734,6 @@
     "notifyCoachHint": "Är du ansluten till en tränare får den via push veta ATT du har registrerat något — inte vad. Du kan stänga av det här."
   },
   "athleteToday": {
-    "eyebrow": "Din diagnostik",
     "greeting": {
       "morning": "God morgon{{name}}",
       "day": "God dag{{name}}",
@@ -1743,7 +1742,6 @@
     "confidence": "Datatillförlitlighet: {{level}}",
     "coverage": "{{measured}} av {{total}} kärntester",
     "changes": {
-      "title": "Förändringar",
       "all": "Historik",
       "none": "Från andra mätningen av ett test visas förändringen här.",
       "verdict": {
@@ -1753,7 +1751,6 @@
         "unknown_error": "mätbruset ännu okänt",
         "first": "första mätningen"
       },
-      "unsure": "obelagt",
       "sub_average": "jämfört med genomsnittet av de fyra mätningarna innan",
       "sub_previous": "jämfört med mätningen innan"
     },
@@ -1784,16 +1781,13 @@
       "days_other": "om {{count}} dagar",
       "none": "Ingen tävling inlagd.",
       "set": "Lägg in tävling",
-      "open": "Ändra tävling",
-      "daysShort_one": "{{count}} d",
-      "daysShort_other": "{{count}} d"
+      "open": "Ändra tävling"
     },
     "week": {
       "link": "Se din vecka"
     },
     "confidenceLabel": "Dataunderlag",
     "coverageLabel": "Kärntester",
-    "nextTitle": "Härnäst",
     "hero": {
       "ready": "Din översikt för i dag.",
       "focus": "I fokus i dag",
@@ -1813,8 +1807,6 @@
       },
       "retest": {
         "chip": "Dags för omtest",
-        "sub": "Senast mätt {{date}} · intervall {{days}} dagar",
-        "subDefault": "Senast mätt {{date}} · intervall {{days}} dagar (KYDON:s standardvärde)",
         "go": "Mät igen"
       },
       "state": {
@@ -1823,20 +1815,70 @@
       },
       "first": {
         "chip": "Diagnostik",
-        "title": "Välj ditt första test",
-        "sub": "Efter den första mätningen med ett värde ser du ditt läge här.",
-        "go": "Välj test"
+        "sub": "Efter den första mätningen med ett värde ser du ditt läge här."
       }
     },
     "training": {
-      "title": "Träning"
+      "title": "I träningen"
     },
     "coverageMissing": "Kvar att göra: {{names}}.",
     "coverageComplete": "Alla kärntester är registrerade.",
-    "singles": {
-      "title": "Enskilda tester",
-      "all": "Alla tester"
-    }
+    "start": {
+      "interval": "Intervall {{days}} dagar",
+      "intervalDefault": "Intervall {{days}} dagar (KYDON-standard)",
+      "planned": "Planerat i dag",
+      "daysLeft_one": "dag till tävlingen",
+      "daysLeft_other": "dagar till tävlingen",
+      "baseline": {
+        "chip": "Ditt utgångsvärde",
+        "title": "Din startpunkt är satt.",
+        "note": "Varje ny mätning under samma förhållanden jämförs med den här.",
+        "next": "Mät nästa test",
+        "nextName": "Härnäst: {{name}}",
+        "result": "Visa resultatet"
+      },
+      "competition": {
+        "title_one": "{{count}} dag till tävlingen",
+        "title_other": "{{count}} dagar till tävlingen",
+        "today": "I dag är det tävling.",
+        "go": "Se var du står"
+      },
+      "comeback": {
+        "chip": "Tillbaka igen",
+        "title": "Kul att se dig igen.",
+        "sub": "Senaste mätningen {{date}}",
+        "go": "Mät igen"
+      },
+      "goal": {
+        "chip": "Ditt mål",
+        "sub": "Mål {{goal}} · nu {{current}}"
+      },
+      "first": {
+        "title": "Ta reda på var du står.",
+        "step": "Ditt första test: {{name}}",
+        "go": "Starta första testet",
+        "all": "Alla tester"
+      },
+      "lastValue": "Senast {{value}} den {{date}}"
+    },
+    "development": {
+      "title": "Dina senaste tester",
+      "baseline": "Första mätningen, utgångsvärde",
+      "better": "Bättre, mer än den vanliga variationen",
+      "worse": "Sämre, mer än den vanliga variationen",
+      "within_noise": "Inom den vanliga variationen",
+      "tooFew_one": "Bedömning möjlig efter {{count}} mätning till",
+      "tooFew_other": "Bedömning möjlig efter {{count}} mätningar till",
+      "same_day": "Ingen bedömning än: mätningar från samma dag",
+      "equipment": "Ingen bedömning än: annan eller saknad utrustning",
+      "attempts": "Ingen bedömning än: annat antal försök",
+      "no_scatter": "Ingen bedömning än: alltid samma värde hittills",
+      "open": "Ingen bedömning möjlig än",
+      "line": "Förlopp över {{count}} mätningar",
+      "all": "Alla värden"
+    },
+    "dataTitle": "Dina mätningar hittills",
+    "coverageIn": "Kärntester · {{sport}}"
   },
   "performance": {
     "confidence": "Dataunderlag: {{line}}",
