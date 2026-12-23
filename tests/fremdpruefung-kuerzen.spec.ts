@@ -39,10 +39,15 @@ const adresse = (input: string | { url: string }) => String(typeof input === 'st
 class MitTrainern extends KernServer {
   /** Vor jeder Anfrage; für Rennen. */
   vor: ((method: string, url: string) => Promise<void> | void) | null = null
+  /** Nach jeder beantworteten Anfrage. */
+  nach: (() => void) | null = null
   async request(user: string, input: string | { url: string }, init: RequestInit = {}) {
     await this.vor?.(init.method ?? 'GET', adresse(input))
-    if (adresse(input).includes('envelope_public_of')) return new Response(JSON.stringify(coach.publicKeyB64), { headers: { 'content-type': 'application/json' } })
-    return super.request(user, input, init)
+    const answer = adresse(input).includes('envelope_public_of')
+      ? new Response(JSON.stringify(coach.publicKeyB64), { headers: { 'content-type': 'application/json' } })
+      : await super.request(user, input, init)
+    this.nach?.()
+    return answer
   }
 }
 const eigen = (g: Geraet) => {
@@ -142,13 +147,43 @@ for (const was of ['lost', 'stopAfter', 'offline', 500] as Fehler[]) {
       remove(a, 'l1')
       a.n = 0
       a.plan = (i) => (i === n ? was : undefined)
-      await Promise.race([look(a), warte(700)])
+      // Der nächste Start kommt, wenn der abgebrochene Durchgang zu Ende ist, bei «stopAfter» steht er dann still. Vorher
+      // liefen zwei zugleich; das prüft der nächste Fall.
+      const beantwortet = new Promise<void>((r) => { server.nach = () => { if (a.n > n) r() } })
+      await (was === 'stopAfter' ? Promise.race([look(a), beantwortet]) : look(a))
       a.plan = null
       const b = await wieder(a)
       expect(await look(b), `Anfrage ${n + 1}`).toBe(true)
       for (const [i, t] of [TRAINER, ZWEITER].entries()) expect(await liest(server, t), `Anfrage ${n + 1}, Trainer ${i + 1}`).toEqual({ takenAt: vorher[i]!.takenAt, entries: ['l2=22', 'l3=33'] })
       expect(b.k.nebenwege.endedShares()).toEqual([])
     }
+  })
+}
+
+for (const was of ['lost', 'offline', 500] as Fehler[]) {
+  test(`S3 der nächste Start beginnt, während der abgebrochene Durchgang noch arbeitet (${was}): «erledigt» stimmt, und was offen blieb, holt der nächste nach`, async () => {
+    let offen = 0
+    for (let n = 0; n < 24; n++) {
+      const { server, a, was: vorher } = await geteilt(TRAINER, ZWEITER)
+      const gekuerzt = async (wann: string) => {
+        for (const [i, t] of [TRAINER, ZWEITER].entries()) expect(await liest(server, t), `Abbruch ${n + 1}, ${wann}, Trainer ${i + 1}`).toEqual({ takenAt: vorher[i]!.takenAt, entries: ['l2=22', 'l3=33'] })
+      }
+      remove(a, 'l1')
+      server.vor = () => warte(3)
+      a.n = 0
+      a.plan = (i) => (i === n ? was : undefined)
+      const alter = look(a)
+      await warte((n * 5) % 40)
+      const b = await wieder(a)
+      if (await look(b)) await gekuerzt('erledigt gemeldet')
+      else offen++
+      await alter
+      expect(await look(b), `Abbruch ${n + 1}, zweiter Durchgang`).toBe(true)
+      await gekuerzt('am Ende')
+      expect(b.k.nebenwege.endedShares(), `Abbruch ${n + 1}`).toEqual([])
+    }
+    // Sonst liefen die beiden nie ineinander, und der Fall prüfte nichts.
+    expect(offen).toBeGreaterThan(0)
   })
 }
 
