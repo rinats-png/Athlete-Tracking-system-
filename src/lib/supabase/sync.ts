@@ -1719,9 +1719,10 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
     else put(mine, copyOf(c))
   } else if (choice === 'theirs') {
     // Was hier zurückgehalten wird, hat die dortige Fassung nicht: es bleibt.
-    put(takeTheirs(c, mine))
+    const taken = takeTheirs(c, mine)
+    put(taken)
     if (!c.theirs) mark(true)
-    else if (c.mineGone) mark(false)
+    else if (c.mineGone || (!mine && taken)) mark(false)
     if (!base.documents[c.athleteId]?.sensitive) next = adoptRemote(athlete, next, false)
   } else if (!c.theirs) mark(false)
 

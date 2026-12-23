@@ -1,6 +1,7 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
-import { arrange, entriesOf, fieldsOf, hashOf, listOf, markKey, newerMark, packMarks, signatureOf, twinKey, withList, SERIES_AREAS, type DeletionMark, type Entry, type SeriesArea } from './syncRecords'
-import { GONE, OPEN, decide, isOpen, isShared, learned, sharedOf, standing, takeTheirs, type Conflict, type Shared } from './syncMerge'
+import { arrange, entriesOf, listOf, markKey, newerMark, packMarks, signatureOf, twinKey, withList, SERIES_AREAS, type DeletionMark, type Entry, type SeriesArea } from './syncRecords'
+import { GONE, OPEN, decide, isShared, learned, sharedOf, standing, type Conflict, type Shared } from './syncMerge'
+import { hasCleared, learnedDay, plainShared, reconcileDay } from './syncDay'
 
 /**
  * Tägliche Einträge abgleichen: eine Zeile je Eintrag, dieselben drei Stände
@@ -36,6 +37,8 @@ export interface SeriesPush {
   expected: number | null
   /** Der gemeinsame Stand, sobald das Schreiben gelungen ist; `null` = Eintrag vergessen. */
   shared: Shared | null
+  /** Erst schreiben, wenn diese Zeile («Bereich/Kennung») im selben Lauf bestätigt ist: Vorher stünde dort nicht, was diese hier trägt. */
+  after?: string
   /** Dazu ist eine Frage offen: Gelingt das Schreiben, ist DIES die dortige Fassung, um die es geht. */
   theirs?: Entry
 }
@@ -49,8 +52,10 @@ export interface SeriesPlan {
   pulled: number
   /** Der gemeinsame Stand kennt Zeilen, die hier ohne Löschmarke fehlen, oder ein Tag ist noch nicht fertig zusammengelegt: gleich noch einmal, alles neu gelesen. */
   incomplete: boolean
-  /** Eine weitere Zeile eines Tages wartet, bis ein Mensch die offene Frage dazu beantwortet hat. Bis dahin jedes Mal alles lesen. */
+  /** Ein Tag steht noch unter mehreren Kennungen: Bis er es nicht mehr tut, jedes Mal alles lesen. */
   waiting: boolean
+  /** Zeilen, die in diesem Durchgang niemand verglichen hat. */
+  left: ReadonlySet<string>
 }
 
 export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: SeriesBase, open: Conflict[], options: {
@@ -78,6 +83,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
   let pulled = 0
   let incomplete = false
   let waiting = false
+  const left = new Set<string>()
 
   const stated = new Map(open.filter((c) => c.athleteId === own.id).map((c) => [`${c.area}/${c.id}`, c]))
 
@@ -93,160 +99,126 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
       if (!known?.gone) marks.set(key, { area, id, at, n: (known?.n ?? 0) + 1, gone: true })
     }
     const now = new Date().toISOString()
-    /** Zeilen, die weiterführen, was hier gelöscht wurde: ein anderes Gerät hat den Tag inzwischen unter eine andere Kennung gelegt. */
-    const moved = new Map<string, Shared>()
     // Hier entstanden und gesendet, die Antwort ging verloren, und seither hier gelöscht: kein neuer Eintrag von
     // anderswo. Ohne das käme er still zurück, denn einen gemeinsamen Stand mit dieser Zeile gibt es nicht.
     const recalled = (r: ReadRow) => options.sent?.[`${area}/${r.id}`] !== undefined && marks.get(`${area}/${r.id}`)?.gone === true
 
     /*
-     * Derselbe Eintrag unter zwei Kennungen: ein Tagebuchtag, den zwei Geräte
-     * je für sich angelegt haben (je Tag gibt es genau einen), oder dieselbe
-     * Einheit aus zwei Importen. Es bleibt die kleinste Kennung, auf jedem Gerät
-     * dieselbe; die Inhalte werden zusammengeführt.
-     *
-     * IMMER NUR ZWEI AUFS MAL, und nur, wenn an der hiesigen Zeile nichts offen
-     * ist: keine Frage, und keine dortige Änderung, die hier noch nicht verglichen
-     * ist. Sonst ginge mit der abgelösten Zeile ein Wert, den niemand gesehen hat.
-     * Was warten muss, bleibt im Konto stehen und ist hier noch kein Eintrag.
+     * Dieselbe Einheit aus zwei Importen: Es bleibt die kleinste Kennung, auf jedem Gerät dieselbe. Aus einem
+     * Fremdprogramm Übernommenes erkennt man am Inhalt: der Erfassungszeitpunkt ist der des Imports.
      */
-    if (area === 'diary' || area === 'workouts') {
-      // Aus einem Fremdprogramm übernommene Einheiten erkennt man am Inhalt: der Erfassungszeitpunkt ist der des Imports.
-      const match = (e: Entry) => (area === 'diary' ? String(e.day) : e.origin ? signatureOf(e) : twinKey(e))
-      const groups = <T extends { id: string }>(list: T[], of: (x: T) => Entry) => {
-        const out = new Map<string, T[]>()
-        for (const x of list.sort((p, q) => (p.id < q.id ? -1 : 1))) out.set(match(of(x)), [...(out.get(match(of(x))) ?? []), x])
-        return out
-      }
-      const arriving = groups([...read.values()].filter((r) => r.value && !mine.has(r.id) && base[`${area}/${r.id}`] === undefined && !recalled(r)), (r) => r.value!)
-      const here = groups([...mine].map(([id, value]) => ({ id, value })), (e) => e.value)
-      const later = (rows: ReadRow[]) => {
-        for (const r of rows) done.add(r.id)
-        return rows.length > 0
-      }
-
-      /** Zwei Kennungen werden eine. Gibt zurück, ob nun ein Mensch gefragt ist. `strict`: Auch was hier fehlt, ist strittig. */
-      const join = (id: string, row: ReadRow & { value: Entry }, strict = false): boolean => {
-        const keep = id < row.id ? id : row.id
-        const drop = keep === id ? row.id : id
-        // Ist die hiesige Kennung dort schon abgelöst, hat das andere Gerät
-        // unseren Stand zusammengeführt: verglichen wird mit dem gemeinsamen,
-        // sonst fragte dieses Gerät dasselbe noch einmal. Steht sie noch da,
-        // kennt die fremde Zeile unsere Angaben nicht — was ihr fehlt, ist
-        // dann nicht gelöscht.
-        const entry = mine.get(id)!
-        const had = base[`${area}/${id}`]
-        const replaced = read.has(id) ? read.get(id)!.value === null : options.full && had !== undefined && had[0] <= options.purgedThrough
-        const all = strict ? Object.fromEntries([...fieldsOf('diary', row.value).keys()].map((k) => [k, OPEN])) : undefined
-        const v = area === 'diary' ? decide('diary', entry, row.value, all ?? (replaced ? learned('diary', row.value, had?.[1], options.sent?.[`diary/${id}`]) : undefined)) : { local: entry, server: entry, conflict: null }
-        const fields = v.conflict?.fields ?? []
-        const server = { ...v.server!, id: keep }
+    if (area === 'workouts') {
+      const match = (e: Entry) => (e.origin ? signatureOf(e) : twinKey(e))
+      const arriving = new Map<string, ReadRow[]>()
+      const fresh = [...read.values()].filter((r) => r.value && !mine.has(r.id) && base[`${area}/${r.id}`] === undefined && !recalled(r))
+      for (const r of fresh.sort((p, q) => (p.id < q.id ? -1 : 1))) arriving.set(match(r.value!), [...(arriving.get(match(r.value!)) ?? []), r])
+      for (const [id, entry] of [...mine].sort(([p], [q]) => (p < q ? -1 : 1))) {
+        const row = base[`${area}/${id}`] === undefined ? arriving.get(match(entry))?.shift() : undefined
+        if (!row) continue
+        const [keep, drop] = id < row.id ? [id, row.id] : [row.id, id]
         out.delete(id)
-        out.delete(row.id)
-        out.set(keep, { ...v.local!, id: keep })
+        out.set(keep, { ...entry, id: keep })
         done.add(id).add(row.id)
         forget(drop, now)
         const mark = marks.get(`${area}/${keep}`)
         if (mark?.gone) marks.set(`${area}/${keep}`, { ...mark, n: mark.n + 1, gone: false, at: now })
         pulled += 1
-        const knownAt = (x: string) => (x === row.id ? row.revision : (read.get(x)?.revision ?? base[`${area}/${x}`]?.[0] ?? null))
-        pushes.push({ area, id: keep, value: server, expected: knownAt(keep), shared: sharedOf(area, server, fields), ...(v.conflict ? { theirs: server } : {}) })
+        const server = { ...row.value!, id: keep }
+        const knownAt = (x: string) => (x === row.id ? row.revision : (read.get(x)?.revision ?? null))
+        pushes.push({ area, id: keep, value: server, expected: knownAt(keep), shared: sharedOf(area, server) })
         if (knownAt(drop) != null) pushes.push({ area, id: drop, value: null, expected: knownAt(drop), shared: null })
         // Bricht das Schreiben ab, weiss der nächste Lauf noch, was dort steht — unter beiden Kennungen.
         const kept = keep === id ? read.get(id) : undefined
         if (kept) nextBase[`${area}/${id}`] = [kept.revision, kept.value ? sharedOf(area, kept.value) : GONE]
-        nextBase[`${area}/${row.id}`] = [row.revision, sharedOf(area, row.value, keep === row.id ? fields : [])]
-        if (v.conflict) conflicts.push({ athleteId: own.id, area, id: keep, fields, theirs: { ...row.value, id: keep }, mineGone: false, markN: 0, revision: row.revision })
-        return v.conflict !== null
+        nextBase[`${area}/${row.id}`] = [row.revision, sharedOf(area, row.value!)]
       }
+    }
 
-      if (area === 'workouts') {
-        for (const [key, list] of here) for (const { id } of list) {
-          const row = base[`${area}/${id}`] === undefined ? arriving.get(key)?.shift() : undefined
-          if (row) join(id, row as ReadRow & { value: Entry })
-        }
-      } else {
-        for (const [day, list] of here) {
-          const rows = arriving.get(day) ?? []
-          arriving.delete(day)
-          // Hier gelöscht, dort verändert, und gefragt ist schon; inzwischen steht hier wieder etwas an diesem Tag:
-          // dann geht es nicht mehr ums Löschen, sondern um diese beiden Fassungen. Was dort mehr steht, ist auch gefragt.
-          const asked = [...stated.values()].flatMap((c): ReadRow[] => {
-            if (c.area !== 'diary' || !c.mineGone || !c.theirs || mine.has(c.id) || String(c.theirs.day) !== day) return []
-            const row = read.get(c.id) ?? { area, id: c.id, revision: base[`diary/${c.id}`]?.[0] ?? c.revision ?? 0, value: c.theirs }
-            return row.value ? [row] : []
-          })
-          // Derselbe Tag steht hier zweimal (aus einer älteren Fassung, oder zurückgeholt): die übrigen zählen wie Zeilen von dort.
-          const [{ id }, ...doubles] = list
-          if (rows.length + asked.length + doubles.length === 0) continue
-          const question = (x: string) => stated.has(`diary/${x}`) || isOpen(base[`diary/${x}`]?.[1])
-          // Neu zu lesen heisst: Der gemeinsame Stand kannte womöglich nicht jedes Feld. Verglichen ist die Zeile, sobald er alles kennt.
-          const unread = (x: string) => {
-            const row = read.get(x)
-            const known = base[`diary/${x}`]
-            return row?.value != null && (row.revision !== known?.[0] || (options.reread === true && !isShared('diary', row.value, known[1])))
-          }
-          const settled = ({ id: x, value }: { id: string; value: Entry }) => read.get(x)?.value !== null && isShared('diary', value, base[`diary/${x}`]?.[1])
-          if (list.some((e) => question(e.id))) {
-            if (later(rows)) waiting = true
-          } else if (list.some((e) => unread(e.id)) || !doubles.every(settled) || (doubles.length > 0 && read.get(id)?.value === null)) {
-            if (later(rows) || doubles.length > 0) incomplete = true
-          } else {
-            const [next, ...rest] = [...rows, ...asked, ...doubles.map((e) => ({ area, id: e.id, revision: base[`diary/${e.id}`][0], value: e.value }))].sort((p, q) => (p.id < q.id ? -1 : 1))
-            const stays = later(rest.filter((r) => rows.includes(r))) || rest.length > 0
-            const isAsked = join(id, next as ReadRow & { value: Entry }, asked.includes(next))
-            if (stays && isAsked) waiting = true
-            else if (stays) incomplete = true
+    /*
+     * Ein Tagebuchtag, den zwei Geräte je für sich angelegt haben, steht dort unter mehreren Kennungen: Dafür gilt die
+     * Tagesregel (`syncDay.ts`). Sie braucht alle Zeilen des Tages; war dies kein vollständiges Lesen, bleibt der Tag
+     * diesmal, wie er ist. Ein Tag mit nur einer Kennung geht unten den gewöhnlichen Weg.
+     */
+    if (area === 'diary') {
+      const held = (id: string) => options.held?.has(`diary/${id}`) === true
+      const days = new Map<string, { entries: { id: string; value: Entry }[]; rows: ReadRow[] }>()
+      const at = (day: string) => days.get(day) ?? days.set(day, { entries: [], rows: [] }).get(day)!
+      for (const [id, value] of mine) if (!held(id)) at(String(value.day)).entries.push({ id, value })
+      for (const r of read.values()) {
+        if (held(r.id)) continue
+        const day = mine.has(r.id) ? String(mine.get(r.id)!.day) : r.value ? String(r.value.day) : r.day
+        const matters = r.value || mine.has(r.id) || (base[`diary/${r.id}`] !== undefined && base[`diary/${r.id}`][1] !== GONE)
+        if (day && matters) at(day).rows.push(r)
+      }
+      // Vollständig gelesen, und die Zeile fehlt: ihr Grabstein ist schon abgeräumt.
+      for (const [id, value] of mine) {
+        const known = base[`diary/${id}`]
+        if (options.full && known && known[0] <= options.purgedThrough && !read.has(id) && !held(id)) at(String(value.day)).rows.push({ area, id, revision: known[0], value: null })
+      }
+      // Hier gelöscht, dort noch bekannt, und die Zeile ist diesmal nicht dabei: Ihr Tag ist unbekannt.
+      const deletedUnread = !options.full && Object.keys(base).some((k) => k.startsWith('diary/') && base[k][1] !== GONE && marks.get(k)?.gone && !mine.has(k.slice(6)) && !read.has(k.slice(6)))
+      for (const { entries, rows } of days.values()) {
+        const ids = new Set([...entries.map((e) => e.id), ...rows.map((r) => r.id)])
+        const [first, ...doubles] = entries.sort((p, q) => (p.id < q.id ? -1 : 1))
+        const strange = entries.length === 0 && rows.some((r) => r.value && base[`diary/${r.id}`] === undefined)
+        if (ids.size < 2 && !(strange && deletedUnread) && ![...ids].some((id) => hasCleared(base[`diary/${id}`]?.[1]))) continue
+        const leave = (which: Iterable<string>) => {
+          for (const id of which) {
+            done.add(id)
+            left.add(`diary/${id}`)
+            const c = stated.get(`diary/${id}`)
+            if (c) conflicts.push(c)
           }
         }
-        /*
-         * Zwei Kennungen wurden hier eine, und bevor das oben ankam, hat jemand die abgelöste Zeile gelöscht. Was aus ihr
-         * herüberkam, wäre unter der anderen Kennung still wieder da. Gelöscht wird es hier auch nicht still: Vielleicht hat
-         * es seither jemand selbst eingetragen. Also fragen; im Konto steht es bis zur Antwort nicht.
-         */
-        for (const [id, entry] of mine) {
-          const old = done.has(id) ? undefined : [...read.values()].find((r) => r.value === null && r.day === String(entry.day) && r.id !== id && !mine.has(r.id) && marks.get(`diary/${r.id}`)?.gone && typeof base[`diary/${r.id}`]?.[1] === 'object')
-          const there = read.get(id)
-          const known = there?.value ? sharedOf('diary', there.value) : base[`diary/${id}`]?.[1]
-          if (!old || there?.value === null || typeof known === 'string') continue
-          const from = base[`diary/${old.id}`][1] as Record<string, string>
-          const fields = [...fieldsOf('diary', entry)].flatMap(([k, v]) => (from[k] === hashOf(v) && (known?.[k] !== from[k] || (there?.own && !old.own)) ? [k] : []))
-          if (fields.length === 0) continue
+        if (!options.full) {
+          leave(ids)
+          incomplete = true
+          continue
+        }
+        waiting = true
+        const alive = (r: ReadRow) => r.value !== null || options.revive !== true
+        // Steht der Tag hier zweimal (alte Fassung, zurückgeholt), geht erst jeder Eintrag für sich hinauf; dann wird verglichen.
+        if (doubles.length > 0) {
+          const settled = (e: { id: string; value: Entry }) => {
+            const row = read.get(e.id)
+            const shared = base[`diary/${e.id}`]?.[1]
+            return row?.value != null && shared !== undefined && isShared('diary', e.value, plainShared(shared)) && isShared('diary', row.value, plainShared(shared))
+          }
+          if (!entries.every(settled)) {
+            leave([...ids].filter((id) => !mine.has(id)))
+            if (!entries.some((e) => stated.has(`diary/${e.id}`))) incomplete = true
+            continue
+          }
+        }
+        const knownHere = new Map<string, Shared>()
+        const doubt = new Set<string>()
+        for (const r of rows) {
+          if (doubles.some((e) => e.id === r.id)) continue
+          const key = `diary/${r.id}`
+          const shared = learnedDay(r.value, base[key]?.[1], options.sent?.[key], r.revision !== base[key]?.[0])
+          const gone = marks.get(key)?.gone === true
+          // Bekannt, hier nicht zu sehen und nie gelöscht: Dieses Gerät hat sie verloren. Dann ist sie neu.
+          if (shared !== undefined && (entries.length > 0 || gone)) knownHere.set(r.id, shared)
+          else if (r.value && gone && (options.unsure || options.halfway || recalled(r))) doubt.add(r.id)
+        }
+        const plan = reconcileDay({ mine: first, rows: rows.filter(alive), base: knownHere, doubt, revived: first !== undefined && marks.get(`diary/${first.id}`)?.gone === false, now })
+        for (const id of ids) {
           done.add(id)
-          const ask = (theirs: Entry | null, open: string[], revision: number) => conflicts.push({ athleteId: own.id, area, id, fields: open, theirs, mineGone: false, markN: 1, revision })
-          if (!known) {
-            nextBase[`diary/${id}`] = [old.revision, OPEN]
-            ask(null, [], old.revision)
-          } else if (!there?.value) {
-            // Was unter der bleibenden Kennung dort steht, ist noch zu lesen; bis dahin gilt auch die andere als offen.
-            done.add(old.id)
-            incomplete = true
-          } else {
-            const without = takeTheirs({ athleteId: own.id, area, id, fields, theirs: { id }, mineGone: false, markN: 0, revision: null }, there.value)!
-            const before = learned('diary', there.value, base[`diary/${id}`]?.[1], options.sent?.[`diary/${id}`])
-            const v = decide('diary', entry, without, { ...(typeof before === 'object' ? before : (sharedOf('diary', without) as Record<string, string>)), ...Object.fromEntries(fields.map((k) => [k, OPEN])) })
-            const open = v.conflict?.fields ?? fields
-            out.set(id, v.local!)
-            nextBase[`diary/${id}`] = [there.revision, sharedOf('diary', without, open)]
-            ask(without, open, there.revision)
-            if (!isShared('diary', v.server!, known)) pushes.push({ area, id, value: v.server!, expected: there.revision, shared: sharedOf('diary', v.server!, open), theirs: v.server! })
-          }
+          out.delete(id)
+          delete nextBase[`diary/${id}`]
+          if (id !== plan.local?.id) forget(id, now)
         }
-        // Hier steht an diesem Tag noch nichts, dort gleich zweimal: eine nach der anderen.
-        for (const [day, [first, ...rest]] of arriving) {
-          if (later(rest)) incomplete = true
-          const there = fieldsOf('diary', first.value!)
-          for (const [key, m] of marks) {
-            const shared = m.gone && m.area === 'diary' && !mine.has(m.id) ? base[key]?.[1] : undefined
-            if (typeof shared !== 'object') continue
-            const known = Object.entries(shared)
-            const same = known.filter(([k, hash]) => there.has(k) && hashOf(there.get(k)) === hash).length
-            const old = read.get(m.id)
-            // Der alte Eintrag ist dort weg und war von diesem Tag; oder er steht noch da, und der neue enthält ihn ganz.
-            if (old?.value === null && old.day ? old.day === day && same > 0 : !old && same > 0 && same === known.length) moved.set(first.id, shared)
-          }
-          if (moved.has(first.id)) forget(first.id, now)
+        Object.assign(nextBase, plan.base)
+        const dead = options.revive ? new Map(rows.filter((r) => r.value === null).map((r) => [r.id, r.revision])) : null
+        for (const p of plan.pushes) pushes.push(dead?.has(p.id) ? { ...p, expected: dead.get(p.id)! } : p)
+        if (plan.conflict) conflicts.push({ athleteId: own.id, ...plan.conflict })
+        if (plan.again) incomplete = true
+        if (plan.local) {
+          out.set(plan.local.id, plan.local.value)
+          const mark = marks.get(`diary/${plan.local.id}`)
+          if (mark?.gone) marks.set(`diary/${plan.local.id}`, { ...mark, n: mark.n + 1, gone: false, at: now })
         }
+        if (plan.local?.value !== first?.value || doubles.length > 0) pulled += 1
       }
     }
 
@@ -266,14 +238,15 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
       }
       const was = stated.get(key)
       let row = read.get(id)
-      let shared = before?.[1] ?? moved.get(id)
+      let shared = before && plainShared(before[1])
       // Unverändert seit dem letzten Lesen (auch: die eigene, eben geschriebene Zeile).
       if (row && before && row.revision === before[0] && !options.reread) row = undefined
       // Vollständig gelesen, und die Zeile fehlt: ihr Grabstein ist schon abgeräumt.
       if (!row && !read.has(id) && options.full && before && before[0] <= options.purgedThrough) row = { area, id, revision: before[0], value: null }
 
       // Gesendet, die Antwort ging verloren, und inzwischen hat ein anderes Gerät dieselbe Zeile geändert.
-      if (row) shared = learned(area, row.value ?? undefined, shared, options.sent?.[key], row.revision !== before?.[0])
+      const sent = options.sent?.[key]
+      if (row) shared = learned(area, row.value ?? undefined, shared, sent && plainShared(sent), row.revision !== before?.[0])
       if (row && !before && shared !== undefined) before = [row.revision, shared]
 
       if (!row) {
@@ -354,7 +327,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
   const undone = (m: DeletionMark) => disputed.has(markKey(m)) || m.gone === ((nextBase[markKey(m)]?.[1] ?? GONE) !== GONE)
   const deletions = packMarks(marks.values(), undone, (m) => (SERIES_AREAS as readonly string[]).includes(m.area))
   const sameMarks = deletions.length === own.deletions.length && deletions.every((m, i) => m === own.deletions[i])
-  return { local: { ...local, deletions: sameMarks ? own.deletions : deletions }, base: nextBase, pushes, conflicts, pulled, incomplete, waiting }
+  return { local: { ...local, deletions: sameMarks ? own.deletions : deletions }, base: nextBase, pushes, conflicts, pulled, incomplete, waiting, left }
 }
 
 /**

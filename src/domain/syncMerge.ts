@@ -62,6 +62,8 @@ export interface Conflict {
   markN: number
   /** Revision, auf der `theirs` steht (Zeitreihen und ganze Athleten). */
   revision: number | null
+  /** Ein Tagebuchtag unter mehreren Kennungen: die Zeilen, in denen steht, wonach gefragt wird (`syncDay.ts`). */
+  rows?: string[]
   /** Ganze Athleten: die verschlüsselten Einträge dort, die dieses Gerät nicht kannte, als Fingerabdruck. */
   health?: string
 }
@@ -127,13 +129,13 @@ export function learned(area: RecordArea, theirs: Entry | undefined, base: Share
   if (later) {
     for (const key of new Set([...Object.keys(old), ...Object.keys(sent)])) {
       const now = there.has(key) ? hashOf(there.get(key)) : undefined
-      if (sent[key] === OPEN || old[key] === OPEN || sent[key] === old[key] || now !== old[key]) continue
+      if (sent[key]?.startsWith(OPEN) || old[key]?.startsWith(OPEN) || sent[key] === old[key] || now !== old[key]) continue
       out[key] = OPEN
       changed = true
     }
   }
   for (const [key, hash] of Object.entries(sent)) {
-    if (hash === OPEN || out[key] === OPEN || out[key] === hash || !there.has(key) || hashOf(there.get(key)) !== hash) continue
+    if (hash.startsWith(OPEN) || out[key]?.startsWith(OPEN) || out[key] === hash || !there.has(key) || hashOf(there.get(key)) !== hash) continue
     out[key] = hash
     changed = true
   }
@@ -499,7 +501,7 @@ export function changedInDocument(athlete: StoredAthlete, base: Record<string, S
 }
 
 export function isOpen(base: Shared | undefined): boolean {
-  return base === OPEN || (typeof base === 'object' && Object.values(base).includes(OPEN))
+  return base === OPEN || (typeof base === 'object' && Object.values(base).some((h) => h.startsWith(OPEN)))
 }
 
 // --- Einen Konflikt entscheiden ------------------------------------------------------
@@ -532,8 +534,13 @@ export function copyOf(c: Conflict): Entry {
 /** Die strittigen Felder aus `theirs` in den hiesigen Datensatz übernehmen, oder ihn ganz ersetzen. */
 export function takeTheirs(c: Conflict, mine: Entry | undefined): Entry | undefined {
   if (!c.theirs) return undefined
-  if (!mine || !isFieldArea(c.area) || c.fields.length === 0) return c.theirs
+  if (!isFieldArea(c.area) || c.fields.length === 0 || (!mine && c.area !== 'diary')) return c.theirs
   const theirs = fieldsOf(c.area, c.theirs)
+  if (!mine) {
+    // Der Tag ist seit der Frage gelöscht: Zurück kommt, wonach gefragt war, nicht der ganze Tag.
+    const asked = new Map([...theirs].filter(([f]) => c.fields.includes(f)))
+    return asked.size > 0 ? valueOf(c.area, asked, c.theirs) : undefined
+  }
   const fields = fieldsOf(c.area, mine)
   for (const key of c.fields) {
     if (theirs.has(key)) fields.set(key, theirs.get(key))
@@ -554,7 +561,7 @@ export function standing(area: RecordArea, base: Shared | undefined, theirs: Ent
   if (typeof base !== 'object' || typeof there !== 'object') return there
   const out = { ...base }
   for (const key of Object.keys(base)) {
-    if (base[key] !== OPEN) continue
+    if (!base[key].startsWith(OPEN)) continue
     if (key in there) out[key] = there[key]
     else delete out[key]
   }
