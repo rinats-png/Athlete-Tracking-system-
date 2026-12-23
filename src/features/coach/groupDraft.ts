@@ -11,8 +11,24 @@ type Entries = Record<string, number | null>
 
 const PREFIX = 'kydon.draft.group.'
 
+/** Schlüssel eines Entwurfs; mit Testtag, damit zwei Testtage eines Datums sich nichts teilen. */
+export const draftKeyFor = (slug: string | undefined, day: string | undefined, testDayId?: string | null): string =>
+  testDayId ? `${slug}|${day}|${testDayId}` : `${slug}|${day}`
+
+/** Entwürfe ohne Testtag-Kennung gehen an den ersten Testtag, der sie liest. */
+function claim(key: string, suffix = ''): void {
+  const parts = key.split('|')
+  if (parts.length < 3 || sessionStorage.getItem(PREFIX + key + suffix) != null) return
+  const old = PREFIX + parts.slice(0, 2).join('|') + suffix
+  const value = sessionStorage.getItem(old)
+  if (value == null) return
+  sessionStorage.setItem(PREFIX + key + suffix, value)
+  sessionStorage.removeItem(old)
+}
+
 export function readDraft(key: string): Entries {
   try {
+    claim(key)
     const raw: unknown = JSON.parse(sessionStorage.getItem(PREFIX + key) ?? '{}')
     if (!raw || typeof raw !== 'object') return {}
     return Object.fromEntries(Object.entries(raw).filter((e): e is [string, number] => typeof e[1] === 'number' && Number.isFinite(e[1])))
@@ -47,6 +63,7 @@ export interface DraftMeta {
 
 export function readMeta(key: string): DraftMeta {
   try {
+    claim(key, '#meta')
     const raw = JSON.parse(sessionStorage.getItem(PREFIX + key + '#meta') ?? '{}') as Partial<DraftMeta> | null
     return { method: typeof raw?.method === 'string' ? raw.method : null, variant: raw?.variant && typeof raw.variant === 'object' ? raw.variant : {} }
   } catch {
