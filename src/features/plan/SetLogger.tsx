@@ -8,7 +8,7 @@ import { brokenSet, invalidSetFields, lastSetsAnywhere, MAX_SETS_PER_EXERCISE, M
 import { motionHistory, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import type { LibraryExercise } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
-import { focusUnreadable, UNREAD_SET } from '@/lib/focusUnreadable'
+import { focusUnreadable } from '@/lib/focusUnreadable'
 import { ComplexityDot } from '@/features/library/bits'
 import { blockText } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
@@ -405,10 +405,10 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       [i]: r[i].map((row, k) => (k === n ? withValue(row, countFields(i), f, v === '' ? null : Number(v), raw) : row)),
     }))
   }
-  /** Plus und Minus rechnen nicht mit Unlesbarem («90kg»): erst berichtigen, wie bei den Pfeiltasten. */
+  /** Plus und Minus rechnen nicht mit Ungültigem («90kg», 1500 kg): still gekappt würden aus 1500 abgehakte 1000 kg. */
   const stepFocus = (f: SetField, next: () => string) => {
     if (!focus) return
-    if (Number.isNaN(rows[focus.i]?.[focus.n]?.values[f])) {
+    if (invalidSetFields(rows[focus.i]?.[focus.n]?.values ?? {}).includes(f)) {
       // Das Vollbild hat kein Textfeld: zurück zur Karte, dort steht der Text.
       setStage(false)
       document.querySelector<HTMLInputElement>(`[data-testid="setlog-focus-${f}"]`)?.focus()
@@ -498,6 +498,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   }
   const restoreSet = () => {
     if (!undo) return
+    setPin(null)
     setRows((r) => {
       const list = r[undo.i] ?? []
       if (list.length >= maxRowsFor(r, undo.i)) return r
@@ -514,8 +515,14 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       /* ohne Speicher gilt die Wahl bis zum Neuladen */
     }
   }
-  /** Ein abgehakter Satz mit Ungültigem fiele bei Tausch oder Satzform weg: erst berichtigen. */
-  const heldBack = (i: number) => (rows[i] ?? []).some(brokenSet) && focusUnreadable(UNREAD_SET)
+  /** Ein abgehakter Satz, der gerade nicht zählt (Ungültiges, Wiederholungen leer), fiele bei Tausch oder Satzform samt Gewicht weg: erst berichtigen. */
+  const heldBack = (i: number) => {
+    const n = (rows[i] ?? []).findIndex((r) => r.lapsed)
+    if (n < 0) return false
+    const { values } = rows[i][n]
+    const f = invalidSetFields(values)[0] ?? missingCount(countFields(i), values)[0]
+    return f != null && focusUnreadable(`[data-testid="setlog-${i}-${n}-${f}"]`)
+  }
   const pick = (i: number, p: Part, e: LibraryExercise) => {
     if (p.type !== 'library_exercise' || heldBack(i)) return
     setPin(null)
