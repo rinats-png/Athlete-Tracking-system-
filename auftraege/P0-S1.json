@@ -1,0 +1,24 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "src/lib/supabase/sync.ts",
+  "src/lib/store/AppDataProvider.tsx",
+  "src/lib/store/goneMemory.ts",
+  "src/domain/goneAthletes.ts",
+  "src/routes/",
+  "src/features/coach/"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "P0-S1",
+ "titel": "Abgleich Stufe 1: Umbenennung, Abbruch zwischen Speicherschritten, Restliste",
+ "wer": "P0-Agent",
+ "fehler": "U1",
+ "abnahme": "Fälle grün, Übergabedatei, Fremdprüfung",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:55Z",
+ "seit": "2026-12-23T16:55Z",
+ "aktiv": "2026-12-23T16:55Z"
+}
