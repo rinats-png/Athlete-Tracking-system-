@@ -290,6 +290,34 @@ test('C2 der Bestand geht vom Gerät, während die Frage steht: der Tag des Eint
   expect(await aufServer(server, key, 'weg')).toBe(false)
 })
 
+for (const anderer of [false, true]) {
+  test(`A1 das neue Gerät willigt ein und trägt am gelöschten Eintrag nur die Kennung nach${anderer ? ', ein eigener Befund liegt daneben' : ''}: er kommt nicht still zurück`, async () => {
+    const server = new KernServer()
+    const c = await neu(server)
+    change(c, (h) => grantConsent(h, 'lab', now()))
+    if (anderer) change(c, (h) => ({ ...h, labs: [lab('eigen')] }))
+    await ok(c)
+    const alt = await AltGeraet.neu(server)
+    await altOk(alt)
+    altAdd(alt, 'weg')
+    await altOk(alt)
+    await pause()
+    altDrop(alt, 'weg')
+    await altOk(alt)
+    await pause()
+    const vorher = server.health.map((row) => String(row.updated_at)).sort().at(-1)!
+    await ok(c)
+    // Die Zeile ist jetzt jünger als der letzte Abgleich hier und kam von einem anderen Gerät; der Eintrag ist der von
+    // damals. Vom neuen Befund eines Geräts mit nachgehender Uhr unterscheidet ihn nichts: darum die Frage ohne Kreuz.
+    expect(server.health.filter((row) => String(row.updated_at) > vorher).length).toBe(1)
+    const g = await alt.aktualisiert()
+    await ok(g)
+    expect(labs(g)).toEqual(anderer ? ['eigen'] : [])
+    // Fehlt die Kategorie ganz, kommt zuerst die Frage nach der Einwilligung.
+    expect([fehlt(g), state(g)]).toEqual(anderer ? [['lab:weg'], 'granted'] : [[], 'open'])
+  })
+}
+
 test('A1 was fehlt, steht in keiner Freigabe von diesem Gerät; und löschen kürzt eine von früher', async () => {
   const { server, alt } = await geloescht()
   const g = await alt.aktualisiert()

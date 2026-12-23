@@ -232,3 +232,26 @@ test('B11 (K6 neu gefasst) im verdeckten Fenster des früheren Kontos ist «Kont
   expect(gerufen).toBe(0)
   expect(await ids(page)).toEqual(['ada', 'bea'])
 })
+
+test('B12 der Bestand stammt aus einer neueren Fassung und ist hier nicht lesbar: die laufende Einheit bleibt liegen', async ({ browser }) => {
+  const { page } = await opened(browser, '/plan/uhr')
+  await clock(page)
+  await earlier(page, 300_000)
+  await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('kydon.data.v1')!); localStorage.setItem('kydon.data.v1', JSON.stringify({ ...d, version: 999 })) })
+  await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+  await page.waitForTimeout(9_000)
+  const a = await active(page)
+  console.log(`B12 läuft ${a?.athleteId ?? 'nicht mehr'}; Sicherungen ${JSON.stringify((await copies(page)).map((c) => c.who?.names ?? null))}; Hinweis ${/neueren KYDON-Version/.test(await page.evaluate(() => document.body.innerText))}`)
+  expect(a?.athleteId).toBe('bea')
+})
+
+test('B13 frisches Gerät, ein Wert ist getippt, das Konto hat niemanden: der Wert steht noch da und wird einmal gespeichert', async ({ browser }) => {
+  const server = new FakeServer()
+  const { page } = await device(browser, server, { ...blankStore(), role: 'coach' })
+  await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+  await page.getByLabel(/^Distanz/).fill('3000')
+  await page.waitForTimeout(6_000)
+  await expect(page.getByLabel(/^Distanz/)).toHaveValue('3000')
+  await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+  await expect.poll(async () => (await storeOf(page)).athletes.map((a) => a.results.map((r) => r.score))).toEqual([[3000]])
+})
