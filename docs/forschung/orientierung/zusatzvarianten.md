@@ -166,9 +166,7 @@ ein neuer Zweitleser kam nicht an den Volltext.
 - 10.3390/life16091520 (Ruffier): Ablauf, Pulszeiten und Formel fehlen.
 - 10.3390/data11020034 (Hang): Datensatz ist wegen unglaubwürdiger Körpermasse gesperrt, zudem Beugehang.
 
-**Nicht neu gesucht:** `repeated_sprint_bike`, `critical_power_test`, `crawl_30m`, `sprawl_test_60s`, `punch_test_180s`,
-`kick_test_60s`, `fencing_endurance_test`, `eccentric_adductor_strength`, `isometric_adduction_single_leg`, `five_bound_test`,
-`repeated_jump_15s`, `shuttle_5_10_5`. Dort gilt der bisherige Stand.
+**Zwölf weitere Tests** sind inzwischen gezielt nachgesucht: [zwoelf-tests.md](zwoelf-tests.md).
 
 ## Verlagsarbeiten (Frage 12)
 
