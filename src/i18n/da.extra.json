@@ -1518,7 +1518,9 @@
       "each": "Se og vælg enkeltvis",
       "hint": "»Slet endeligt« sletter de afkrydsede poster på alle enheder, resten kommer tilbage.",
       "uploaded": "uploadet {{date}}",
-      "alike": "{{count}} poster, der ikke kan skelnes fra hinanden her. De er derfor ikke krydset af og kan kun vælges samlet.",
+      "alike": "{{count}} poster ser ens ud her. De er derfor ikke krydset af og kan kun vælges samlet. »Vis indhold« skelner dem fra hinanden.",
+      "show": "Vis indhold",
+      "unread": "Indholdet kan ikke læses lige nu.",
       "restore": "Gendan",
       "drop": "Slet endeligt"
     }

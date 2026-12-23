@@ -33,9 +33,9 @@ export const missingToAsk = (athlete: StoredAthlete): MissingEntry[] =>
 export type MissingChoice = Pick<MissingEntry, 'at'> & { drop: boolean }
 
 /**
- * Was «Endgültig löschen» löscht und was es wiederherstellt. `lines`: was auf dem
- * Bildschirm als eine Zeile steht, mit einem Kreuz. Mehrere Einträge sind es, wenn
- * sie dort gleich aussehen: niemand soll einen davon löschen, ohne zu wissen welchen.
+ * Was «Endgültig löschen» löscht und was es wiederherstellt. `lines`: was nur
+ * zusammen wählbar ist. Mehrere Einträge sind es, wenn sie auf dem Bildschirm
+ * gleich aussehen: niemand soll einen davon löschen, ohne zu wissen welchen.
  *
  * Ohne eigene Wahl ist angekreuzt, was sicher schon hier war und allein steht.
  * Ändert sich eine Zeile, während die Frage steht, kann ihr Kreuz nur verschwinden:

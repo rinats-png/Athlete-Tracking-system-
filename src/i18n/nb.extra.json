@@ -1518,7 +1518,9 @@
       "each": "Se og velg enkeltvis",
       "hint": "«Slett endelig» sletter de avkryssede oppføringene på alle enheter, resten kommer tilbake.",
       "uploaded": "lastet opp {{date}}",
-      "alike": "{{count}} oppføringer som ikke kan skilles fra hverandre her. De er derfor ikke krysset av og kan bare velges samlet.",
+      "alike": "{{count}} oppføringer ser like ut her. De er derfor ikke krysset av og kan bare velges samlet. «Vis innhold» skiller dem fra hverandre.",
+      "show": "Vis innhold",
+      "unread": "Innholdet kan ikke leses akkurat nå.",
       "restore": "Gjenopprett",
       "drop": "Slett endelig"
     }

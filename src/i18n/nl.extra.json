@@ -1518,7 +1518,9 @@
       "each": "Eén voor één bekijken en kiezen",
       "hint": "‘Definitief verwijderen’ verwijdert de aangevinkte gegevens op alle apparaten, de rest komt terug.",
       "uploaded": "geüpload op {{date}}",
-      "alike": "{{count}} gegevens die hier niet van elkaar te onderscheiden zijn. Ze zijn daarom niet aangevinkt en alleen samen te kiezen.",
+      "alike": "{{count}} gegevens zien er hier hetzelfde uit. Ze zijn daarom niet aangevinkt en alleen samen te kiezen. ‘Inhoud tonen’ onderscheidt ze.",
+      "show": "Inhoud tonen",
+      "unread": "De inhoud is nu niet te lezen.",
       "restore": "Herstellen",
       "drop": "Definitief verwijderen"
     }

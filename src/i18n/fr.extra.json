@@ -1518,7 +1518,9 @@
       "each": "Voir et choisir une par une",
       "hint": "« Supprimer définitivement » supprime les entrées cochées sur tous les appareils ; les autres reviennent.",
       "uploaded": "envoyée le {{date}}",
-      "alike": "{{count}} entrées impossibles à distinguer ici. Elles ne sont donc pas cochées et ne peuvent être sélectionnées qu'ensemble.",
+      "alike": "{{count}} entrées se ressemblent ici. Elles ne sont donc pas cochées et ne peuvent être sélectionnées qu'ensemble. « Afficher le contenu » permet de les distinguer.",
+      "show": "Afficher le contenu",
+      "unread": "Le contenu ne peut pas être lu pour le moment.",
       "restore": "Restaurer",
       "drop": "Supprimer définitivement"
     }

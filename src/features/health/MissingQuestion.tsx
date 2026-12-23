@@ -7,19 +7,23 @@ import { formatDate } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { splitMissing, type MissingChoice, type MissingEntry } from '@/lib/supabase/healthMissing'
 import { wantBack } from '@/lib/supabase/healthRun'
+import { readHealthRows } from '@/lib/supabase/healthSync'
 import { entryText, type AnyHealthEntry } from './entryText'
-import { useMissing, useMissingContent } from './useMissing'
+import { useMissing } from './useMissing'
+
+/** So lange wartet «Inhalt zeigen» auf den Server. */
+const READ_MS = 8000
 
 /**
  * «Auf diesem Gerät fehlen n Einträge, die im Konto noch liegen»
- * (`lib/supabase/healthMissing.ts`). Damit klar ist, wonach gefragt wird, holt die
- * Frage den Inhalt vom Server, solange sie zu sehen ist; auf dem Gerät bleibt er
- * nicht. Ohne Netz stehen nur Art und Tag da.
+ * (`lib/supabase/healthMissing.ts`). Gefragt wird nach Zahl, Art und Tag. Den
+ * Inhalt zeigt eine Zeile auf Tippen: er kommt dann vom Server, steht nur auf dem
+ * Bildschirm und bleibt nicht auf dem Gerät.
  *
  * Angekreuzt ist, was sicher schon hier war. Was seither ein anderes Gerät
  * hochgeladen hat, kann neu sein: es steht offen da und wird nur gelöscht, wenn es
- * jemand selbst ankreuzt. Ebenso, was in der Liste gleich aussieht: das steht als
- * eine Zeile da und geht nur zusammen.
+ * jemand selbst ankreuzt. Ebenso, was in der Liste gleich aussieht: das ist nur
+ * zusammen wählbar, bis der Inhalt es unterscheidet.
  *
  * `answered`: die Antwort steht auf dem Gerät und gilt; der Abgleich danach führt
  * sie aus, jetzt oder beim nächsten Mal.
@@ -29,13 +33,25 @@ export function MissingQuestion({ keys, busy, answered }: { keys: HealthKeys; bu
   const locale = useLocale()
   const { activeAthleteId, dropMissingEntries } = useAppData()
   const { ask } = useMissing()
-  const content = useMissingContent(ask, keys)
   const [chosen, setChosen] = useState<ReadonlyMap<string, MissingChoice>>(new Map())
+  /** Angesehener Inhalt je Zeile und zu welcher Fassung. `null`: er war nicht zu lesen. */
+  const [read, setRead] = useState<ReadonlyMap<string, { at: string; data: unknown }>>(new Map())
+  const [reading, setReading] = useState(false)
+  /** Gleich Aussehendes zusammen: einer davon allein verriete nicht, was der andere ist. */
+  const show = async (line: MissingEntry[]) => {
+    setReading(true)
+    const late = new Promise<null>((resolve) => setTimeout(resolve, READ_MS, null))
+    const rows = await Promise.race([readHealthRows(keys, activeAthleteId, line.map((m) => m.row)).catch(() => null), late])
+    const dataOf = ({ row, at }: MissingEntry) => (rows?.get(row)?.at === at ? rows.get(row)!.data : null)
+    setRead((before) => new Map([...before, ...line.map((m) => [m.row, { at: m.at, data: dataOf(m) }] as const)]))
+    setReading(false)
+  }
+  const contentOf = (m: MissingEntry) => (read.get(m.row)?.at === m.at ? read.get(m.row)!.data : undefined)
 
   const nameOf = (category: MissingEntry['category']) => (category ? t(`health.categories.${category}`) : t('peak.title'))
   const headOf = (m: MissingEntry) => [nameOf(m.category), ...(m.day ? [formatDate(m.day, locale)] : []), t('health.missing.uploaded', { date: formatDate(m.at, locale) })].join(' · ')
   const textOf = (m: MissingEntry): string => {
-    const data = content?.get(m.row) as { time?: string | null; name?: string } | undefined
+    const data = contentOf(m) as { time?: string | null; name?: string } | undefined
     if (!data) return ''
     try {
       return [data.time, ...(m.category ? entryText(m.category, data as AnyHealthEntry, t, locale) : [data.name])].filter(Boolean).join(' · ')
@@ -49,8 +65,8 @@ export function MissingQuestion({ keys, busy, answered }: { keys: HealthKeys; bu
     const text = `${headOf(m)}\n${textOf(m)}`
     lines.set(text, [...(lines.get(text) ?? []), m])
   }
-  const alike = content ? [...lines.values()].filter((line) => line.length > 1).flat() : []
-  // Was einmal ohne Kreuz dastand, bekommt keines, nur weil der andere sich ändert.
+  const alike = [...lines.values()].filter((line) => line.length > 1).flat()
+  // Was einmal ohne Kreuz dastand, bekommt keines, nur weil der andere sich ändert oder der Inhalt dazukommt.
   const unnoted = alike.filter((m) => !chosen.has(m.row))
   if (unnoted.length > 0) setChosen(new Map([...chosen, ...unnoted.map((m) => [m.row, { at: m.at, drop: false }] as const)]))
   if (ask.length === 0) return null
@@ -67,34 +83,41 @@ export function MissingQuestion({ keys, busy, answered }: { keys: HealthKeys; bu
       <p className="mt-1">{kinds.join(' · ')}</p>
       <p className="mt-1 max-w-[62ch]">{t('health.missing.why')}</p>
       {unsure > 0 && <p className="mt-1 max-w-[62ch] text-ink">{t('health.missing.unsure', { count: unsure })}</p>}
-      <details className="mt-2" open={unsure > 0 || alike.length > 0}>
+      {alike.length > 0 && <p className="mt-1 max-w-[62ch] text-ink">{t('health.missing.alike', { count: alike.length })}</p>}
+      <details className="mt-2" open={unsure > 0}>
         <summary className="min-h-11 cursor-pointer content-center">{t('health.missing.each')}</summary>
-        <p className="max-w-[62ch]">{content ? t('health.missing.hint') : t('health.key.checking')}</p>
-        {content && (
-          <ul className="mt-1 max-h-72 overflow-y-auto">
-            {[...lines].map(([text, line]) => (
-              <li key={line[0].row}>
-                <label className="flex min-h-11 items-center gap-2 py-1">
-                  <input type="checkbox" className="size-5 shrink-0" checked={drop.includes(line[0])} disabled={busy} onChange={(e) => choose(line, e.target.checked)} />
+        <p className="max-w-[62ch]">{t('health.missing.hint')}</p>
+        <ul className="mt-1 max-h-72 overflow-y-auto">
+          {[...lines.values()].flatMap((line) =>
+            line.map((m) => (
+              <li key={m.row} className="flex flex-wrap items-center gap-x-2">
+                <label className="flex min-h-11 flex-1 basis-56 items-center gap-2 py-1">
+                  <input type="checkbox" className="size-5 shrink-0" checked={drop.includes(m)} disabled={busy} onChange={(e) => choose(line, e.target.checked)} />
                   <span>
-                    {text.split('\n').filter(Boolean).map((part) => (
-                      <span key={part} className="block">
-                        {part}
-                      </span>
-                    ))}
-                    {line.length > 1 && <span className="block text-ink">{t('health.missing.alike', { count: line.length })}</span>}
+                    {headOf(m)}
+                    {textOf(m) && <span className="block text-ink">{textOf(m)}</span>}
                   </span>
                 </label>
+                {contentOf(m) == null && (
+                  <Button type="button" variant="ghost" size="sm" disabled={reading} aria-label={`${t('health.missing.show')}: ${headOf(m)}`} onClick={() => void show(line)}>
+                    {t('health.missing.show')}
+                  </Button>
+                )}
+                {contentOf(m) === null && (
+                  <p role="status" className="basis-full text-ink">
+                    {t('health.missing.unread')}
+                  </p>
+                )}
               </li>
-            ))}
-          </ul>
-        )}
+            )),
+          )}
+        </ul>
       </details>
       <div className="mt-2 flex flex-wrap gap-2">
         <Button type="button" variant="primary" size="sm" disabled={busy} data-testid="health-missing-restore" onClick={() => { restore(ask); answered() }}>
           {t('health.missing.restore')}
         </Button>
-        <Button type="button" variant="outline" size="sm" disabled={busy || !content || drop.length === 0} data-testid="health-missing-drop" onClick={() => { restore(keep); dropMissingEntries(drop); answered() }}>
+        <Button type="button" variant="outline" size="sm" disabled={busy || drop.length === 0} data-testid="health-missing-drop" onClick={() => { restore(keep); dropMissingEntries(drop); answered() }}>
           {t('health.missing.drop')}
         </Button>
       </div>

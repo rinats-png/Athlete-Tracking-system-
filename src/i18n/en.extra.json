@@ -1518,7 +1518,9 @@
       "each": "View and choose individually",
       "hint": "“Delete permanently” deletes the ticked entries on all devices; the others come back.",
       "uploaded": "uploaded on {{date}}",
-      "alike": "{{count}} entries that cannot be told apart here. They are therefore not ticked and can only be selected together.",
+      "alike": "{{count}} entries look the same here. They are therefore not ticked and can only be selected together. “Show content” tells them apart.",
+      "show": "Show content",
+      "unread": "The content cannot be read right now.",
       "restore": "Restore",
       "drop": "Delete permanently"
     }

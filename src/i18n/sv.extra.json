@@ -1518,7 +1518,9 @@
       "each": "Visa och välj en i taget",
       "hint": "”Radera slutgiltigt” raderar de ikryssade posterna på alla enheter, övriga kommer tillbaka.",
       "uploaded": "uppladdad {{date}}",
-      "alike": "{{count}} poster som inte går att skilja åt här. De är därför inte ikryssade och kan bara väljas tillsammans.",
+      "alike": "{{count}} poster ser likadana ut här. De är därför inte ikryssade och kan bara väljas tillsammans. ”Visa innehåll” skiljer dem åt.",
+      "show": "Visa innehåll",
+      "unread": "Innehållet går inte att läsa just nu.",
       "restore": "Återställ",
       "drop": "Radera slutgiltigt"
     }

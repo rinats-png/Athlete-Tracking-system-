@@ -1518,7 +1518,9 @@
       "each": "Einzeln ansehen und auswählen",
       "hint": "Angekreuztes löscht «Endgültig löschen» auf allen Geräten, das Übrige kommt zurück.",
       "uploaded": "hochgeladen am {{date}}",
-      "alike": "{{count}} Einträge, hier nicht voneinander zu unterscheiden. Sie sind darum nicht angekreuzt und nur zusammen wählbar.",
+      "alike": "{{count}} Einträge sehen hier gleich aus. Sie sind darum nicht angekreuzt und nur zusammen wählbar. «Inhalt zeigen» unterscheidet sie.",
+      "show": "Inhalt zeigen",
+      "unread": "Der Inhalt lässt sich gerade nicht lesen.",
       "restore": "Wiederherstellen",
       "drop": "Endgültig löschen"
     }

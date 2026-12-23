@@ -1518,7 +1518,9 @@
       "each": "Ver y elegir una por una",
       "hint": "«Borrar definitivamente» borra las entradas marcadas en todos los dispositivos; las demás vuelven.",
       "uploaded": "subida el {{date}}",
-      "alike": "{{count}} entradas que aquí no se pueden distinguir. Por eso no están marcadas y solo se pueden elegir juntas.",
+      "alike": "{{count}} entradas parecen iguales aquí. Por eso no están marcadas y solo se pueden elegir juntas. «Mostrar contenido» permite distinguirlas.",
+      "show": "Mostrar contenido",
+      "unread": "El contenido no se puede leer en este momento.",
       "restore": "Restaurar",
       "drop": "Borrar definitivamente"
     }
