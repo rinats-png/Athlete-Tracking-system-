@@ -3203,7 +3203,7 @@
     "load": {
       "title": "Load",
       "compare": "Average of the four weeks before: {{mean}} AU per week.",
-      "noBaseline": "Four weeks of diary are missing for a comparison.",
+      "noBaseline": "A comparison needs this week and the four weeks before to be complete: one entry per day, without a session it counts as a rest day.",
       "note": "Session load after Foster (duration times effort). A description, not a corridor."
     },
     "activity": {
@@ -3335,7 +3335,7 @@
     "load": {
       "title": "Load",
       "compare": "This week {{week}} AU, on average {{mean}} AU in the four weeks before.",
-      "noBaseline": "This week {{week}} AU. Four weeks of diary are missing for a comparison.",
+      "noBaseline": "This week {{week}} AU. Diary data is missing for a comparison.",
       "note": "Session load after Foster, a description without a corridor."
     },
     "checkins_one": "Check-in on {{count}} day.",

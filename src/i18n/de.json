@@ -1345,7 +1345,7 @@
       "weight": "Ø Gewicht 7 Tage",
       "load": "Last 7 Tage",
       "vs28": "Ø 28 Tage: {{value}}",
-      "noBase": "noch keine 28-Tage-Basis",
+      "noBase": "kein Vergleich: in den 28 Tagen fehlen Angaben",
       "completeness": "{{pct}} % der letzten 14 Tage erfasst"
     },
     "signals": {

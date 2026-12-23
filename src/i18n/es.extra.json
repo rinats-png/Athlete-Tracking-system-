@@ -3203,7 +3203,7 @@
     "load": {
       "title": "Carga",
       "compare": "Media de las cuatro semanas anteriores: {{mean}} UA por semana.",
-      "noBaseline": "Faltan cuatro semanas de diario para comparar.",
+      "noBaseline": "Para comparar, esta semana y las cuatro anteriores deben estar completas: un registro por día; sin sesión cuenta como descanso.",
       "note": "Carga de sesión según Foster (duración por esfuerzo). Una descripción, no un corredor."
     },
     "activity": {
@@ -3335,7 +3335,7 @@
     "load": {
       "title": "Carga",
       "compare": "Esta semana {{week}} UA, de media {{mean}} UA en las cuatro semanas anteriores.",
-      "noBaseline": "Esta semana {{week}} UA. Faltan cuatro semanas de diario para comparar.",
+      "noBaseline": "Esta semana {{week}} UA. Faltan datos en el diario para comparar.",
       "note": "Carga de sesión según Foster, una descripción sin corredor."
     },
     "checkins_one": "Check-in en {{count}} día.",

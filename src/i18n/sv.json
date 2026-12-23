@@ -1345,7 +1345,7 @@
       "weight": "Medelvikt 7 d",
       "load": "Belastning 7 d",
       "vs28": "Medel 28 d: {{value}}",
-      "noBase": "ingen 28-dagarsbas ännu",
+      "noBase": "ingen jämförelse: uppgifter saknas under de 28 dagarna",
       "completeness": "{{pct}} % av de senaste 14 dagarna registrerade"
     },
     "signals": {

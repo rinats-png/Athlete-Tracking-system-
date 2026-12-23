@@ -1345,7 +1345,7 @@
       "weight": "Avg weight 7 days",
       "load": "Load 7 days",
       "vs28": "Avg 28 days: {{value}}",
-      "noBase": "no 28-day baseline yet",
+      "noBase": "no comparison: data is missing in the 28 days",
       "completeness": "{{pct}} % of the last 14 days recorded"
     },
     "signals": {

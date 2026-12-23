@@ -1345,7 +1345,7 @@
       "weight": "Gem. gewicht 7 d",
       "load": "Belasting 7 d",
       "vs28": "Gem. 28 d: {{value}}",
-      "noBase": "nog geen basis van 28 dagen",
+      "noBase": "geen vergelijking: in de 28 dagen ontbreken gegevens",
       "completeness": "{{pct}} % van de laatste 14 dagen vastgelegd"
     },
     "signals": {

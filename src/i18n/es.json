@@ -1345,7 +1345,7 @@
       "weight": "Peso medio 7 d",
       "load": "Carga 7 d",
       "vs28": "Media 28 d: {{value}}",
-      "noBase": "aún sin base de 28 días",
+      "noBase": "sin comparación: faltan datos en los 28 días",
       "completeness": "{{pct}} % de los últimos 14 días registrados"
     },
     "signals": {

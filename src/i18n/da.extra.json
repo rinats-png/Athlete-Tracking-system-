@@ -3203,7 +3203,7 @@
     "load": {
       "title": "Belastning",
       "compare": "Gennemsnit af de fire uger før: {{mean}} AU pr. uge.",
-      "noBaseline": "Til en sammenligning mangler fire ugers dagbog.",
+      "noBaseline": "En sammenligning kræver, at denne uge og de fire uger før er fuldstændige: en registrering pr. dag, uden pas tæller den som hviledag.",
       "note": "Pasbelastning efter Foster (varighed gange anstrengelse). En beskrivelse, ikke en korridor."
     },
     "activity": {
@@ -3335,7 +3335,7 @@
     "load": {
       "title": "Belastning",
       "compare": "Denne uge {{week}} AU, i gennemsnit {{mean}} AU de fire uger før.",
-      "noBaseline": "Denne uge {{week}} AU. Til en sammenligning mangler fire ugers dagbog.",
+      "noBaseline": "Denne uge {{week}} AU. Der mangler oplysninger i dagbogen til en sammenligning.",
       "note": "Sessionsbelastning efter Foster, en beskrivelse uden korridor."
     },
     "checkins_one": "Check-in på {{count}} dag.",

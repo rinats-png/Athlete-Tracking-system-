@@ -1,6 +1,6 @@
 import { checkinsOf } from '@/domain/checkin'
 import { changeReport, type ChangeReport } from '@/domain/change'
-import { loadSum, localDay } from '@/domain/diary'
+import { busyDays, fullLoadMean, knownDayLoad, loadDiary, loadSum, localDay, window as diaryWindow } from '@/domain/diary'
 import { overdueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
 import type { StoredDiaryEntry, StoredResult } from '@/lib/store/localStore'
 
@@ -30,16 +30,24 @@ const dayOf = (d: Date) => localDay(d)
 const shift = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10)
 
 export function weekReview(
-  input: { diary: StoredDiaryEntry[]; results: StoredResult[]; reminders: ReminderSettings },
+  input: {
+    diary: StoredDiaryEntry[]
+    results: StoredResult[]
+    reminders: ReminderSettings
+    activities?: readonly { day: string }[]
+    workouts?: readonly { day: string }[]
+  },
   asOf: Date = new Date(),
 ): WeekReview {
   const to = dayOf(asOf)
   const from = shift(to, -6)
   const week = loadSum(input.diary, to, 7)
-  // Die vier Wochen davor: nur mit mindestens 21 erfassten Tagen im Tagebuch ein Mittel.
-  const priorEnd = shift(from, -1)
-  const priorDays = input.diary.filter((e) => e.day <= priorEnd && e.day > shift(priorEnd, -28)).length
-  const previousWeeklyMean = priorDays >= 21 ? Math.round((loadSum(input.diary, priorEnd, 28) / 4) * 10) / 10 : null
+  // Mittel nur, wenn die vier Wochen davor ganz bekannt sind und in diesem Fenster
+  // höchstens der noch offene heutige Tag fehlt — ein fehlender Tag ist nicht 0.
+  const trusted = loadDiary(input.diary, busyDays(input.activities, input.workouts))
+  const weekKnown = diaryWindow(trusted, to, 7).every((d) => d.day === to || knownDayLoad(d.entry) != null)
+  const priorMean = weekKnown ? fullLoadMean(trusted, shift(from, -1), 28) : null
+  const previousWeeklyMean = priorMean == null ? null : Math.round(priorMean * 70) / 10
 
   const inWindow = input.results.filter((r) => r.score != null && r.performedAt.slice(0, 10) >= from && r.performedAt.slice(0, 10) <= to)
   const wins = inWindow

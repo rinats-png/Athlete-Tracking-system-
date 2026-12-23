@@ -3203,7 +3203,7 @@
     "load": {
       "title": "Belasting",
       "compare": "Gemiddelde van de vier weken ervoor: {{mean}} AU per week.",
-      "noBaseline": "Voor een vergelijking ontbreken vier weken dagboek.",
+      "noBaseline": "Voor een vergelijking moeten deze week en de vier weken ervoor volledig zijn: per dag een invoer, zonder training telt die als rustdag.",
       "note": "Sessiebelasting volgens Foster (duur maal inspanning). Een beschrijving, geen corridor."
     },
     "activity": {
@@ -3335,7 +3335,7 @@
     "load": {
       "title": "Belasting",
       "compare": "Deze week {{week}} AU, gemiddeld {{mean}} AU in de vier weken ervoor.",
-      "noBaseline": "Deze week {{week}} AU. Voor een vergelijking ontbreken vier weken dagboek.",
+      "noBaseline": "Deze week {{week}} AU. Voor een vergelijking ontbreken gegevens in het dagboek.",
       "note": "Sessiebelasting volgens Foster, een beschrijving zonder corridor."
     },
     "checkins_one": "Check-in op {{count}} dag.",

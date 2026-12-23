@@ -1345,7 +1345,7 @@
       "weight": "Snittvekt 7 d",
       "load": "Belastning 7 d",
       "vs28": "Snitt 28 d: {{value}}",
-      "noBase": "ingen 28-dagersbasis ennå",
+      "noBase": "ingen sammenligning: det mangler opplysninger i de 28 dagene",
       "completeness": "{{pct}} % av de siste 14 dagene registrert"
     },
     "signals": {

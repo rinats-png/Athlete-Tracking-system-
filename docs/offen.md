@@ -18,7 +18,9 @@ Woche nur, wenn er sicher ist («mindestens») und alle vier Vorwochen
 vollständig sind. Eine eigene Ein-Tipp-Eingabe
 «Ruhetag» gibt es im Tagebuch nicht (ein Check-in ohne Einheit nach der
 ersten Einheit zählt als Ruhetag, ausser an Tagen mit Training oder Aktivität).
-Offen: ob ein eigenes Feld gebaut wird (braucht eine Migration).
+Offen: ob ein eigenes Feld gebaut wird (braucht eine Migration). Ebenso
+vergleichen Wochenrückblick, Montagsbrief, Wochenbericht und «Ø 28 Tage» im
+Cockpit nur noch bei vollständigen Angaben.
 
 ## Stand 22.12. — Formelbefunde (zehn Nummern)
 

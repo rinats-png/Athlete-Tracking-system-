@@ -1345,7 +1345,7 @@
       "weight": "Gns. vægt 7 d",
       "load": "Belastning 7 d",
       "vs28": "Gns. 28 d: {{value}}",
-      "noBase": "endnu ingen 28-dages basis",
+      "noBase": "ingen sammenligning: der mangler oplysninger i de 28 dage",
       "completeness": "{{pct}} % af de sidste 14 dage registreret"
     },
     "signals": {

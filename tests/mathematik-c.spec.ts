@@ -1871,14 +1871,16 @@ test.describe('Training', () => {
     const asOf = new Date(2026, 3, 15, 12)
     const r = rng(66)
     for (let k = 0; k < 40; k++) {
-      const loads = [...Array(35)].map(() => (r() < 0.2 ? null : int(r, 1, 600)))
+      const luecken = k % 2 === 0 ? 0.2 : 0 // die Hälfte der Läufe vollständig
+      const loads = [...Array(35)].map(() => (r() < luecken ? null : int(r, 1, 600)))
       const diary = loads.flatMap((l, i) => (l == null ? [] : [entry(add(TODAY, -i), [session(l, 1)], { energy: 3 })]))
       const got = weekReview({ diary, results: [], reminders: { enabled: false } as Any }, asOf)
       expect([got.from, got.to]).toEqual([add(TODAY, -6), TODAY])
       near(got.load.week, sum(loads.slice(0, 7).map((x) => x ?? 0)), 0)
       expect(got.checkinDays).toBe(loads.slice(0, 7).filter((x) => x != null).length)
       const prior = loads.slice(7, 35)
-      if (prior.filter((x) => x != null).length >= 21) near(got.load.previousWeeklyMean, r1(sum(prior.map((x) => x ?? 0)) / 4), 1e-9)
+      // Mittel nur, wenn die Vorwochen und alle Tage bis gestern bekannt sind.
+      if (prior.every((x) => x != null) && loads.slice(1, 7).every((x) => x != null)) near(got.load.previousWeeklyMean, r1(sum(prior.map((x) => x ?? 0)) / 4), 1e-9)
       else expect(got.load.previousWeeklyMean).toBeNull()
     }
   })

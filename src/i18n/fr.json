@@ -1345,7 +1345,7 @@
       "weight": "Poids moyen 7 j",
       "load": "Charge 7 j",
       "vs28": "Moy. 28 j : {{value}}",
-      "noBase": "pas encore de base sur 28 jours",
+      "noBase": "pas de comparaison : des données manquent sur les 28 jours",
       "completeness": "{{pct}} % des 14 derniers jours saisis"
     },
     "signals": {

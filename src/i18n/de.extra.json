@@ -3203,7 +3203,7 @@
     "load": {
       "title": "Belastung",
       "compare": "Im Mittel der vier Wochen davor: {{mean}} AU pro Woche.",
-      "noBaseline": "Für einen Vergleich fehlen vier Wochen Tagebuch.",
+      "noBaseline": "Für einen Vergleich müssen diese Woche und die vier Wochen davor vollständig sein: je Tag ein Eintrag, ohne Einheit zählt er als Ruhetag.",
       "note": "Sitzungslast nach Foster (Dauer mal Anstrengung). Eine Beschreibung, kein Korridor."
     },
     "activity": {
@@ -3335,7 +3335,7 @@
     "load": {
       "title": "Belastung",
       "compare": "Diese Woche {{week}} AU, im Mittel der vier Wochen davor {{mean}} AU.",
-      "noBaseline": "Diese Woche {{week}} AU. Für einen Vergleich fehlen vier Wochen Tagebuch.",
+      "noBaseline": "Diese Woche {{week}} AU. Für einen Vergleich fehlen Angaben im Tagebuch.",
       "note": "Sitzungslast nach Foster, eine Beschreibung ohne Korridor."
     },
     "checkins_one": "Check-in an {{count}} Tag.",

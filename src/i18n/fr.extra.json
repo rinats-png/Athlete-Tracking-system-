@@ -3203,7 +3203,7 @@
     "load": {
       "title": "Charge",
       "compare": "Moyenne des quatre semaines précédentes : {{mean}} UA par semaine.",
-      "noBaseline": "Il manque quatre semaines de journal pour comparer.",
+      "noBaseline": "Une comparaison demande que cette semaine et les quatre précédentes soient complètes : une saisie par jour, sans séance elle compte comme repos.",
       "note": "Charge de séance selon Foster (durée fois effort). Une description, pas un couloir."
     },
     "activity": {
@@ -3335,7 +3335,7 @@
     "load": {
       "title": "Charge",
       "compare": "Cette semaine {{week}} UA, en moyenne {{mean}} UA sur les quatre semaines précédentes.",
-      "noBaseline": "Cette semaine {{week}} UA. Il manque quatre semaines de journal pour comparer.",
+      "noBaseline": "Cette semaine {{week}} UA. Des données manquent dans le journal pour une comparaison.",
       "note": "Charge de séance selon Foster, une description sans corridor."
     },
     "checkins_one": "Check-in sur {{count}} jour.",
