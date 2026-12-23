@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { methodChoicesFor } from '@/data/protocolV1'
+import { methodChoicesFor } from '@/data/protocolTexts'
 import { procedureFor } from '@/data/testProcedure'
 import { statedMethod } from '@/domain/protocolMatch'
 import type { TestDefinition } from '@/data/testCatalog'

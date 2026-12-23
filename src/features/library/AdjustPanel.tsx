@@ -1,13 +1,16 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { applyAdjustment, INTENT_STEPS, proposeAdjustment, reviewFeedback, canRevert, revertLast, type IntentPct, type Proposal } from '@/domain/adaptation'
+import { applyAdjustment, INTENT_STEPS, proposeAdjustment, reviewFeedback, shownReview, canRevert, revertLast, type IntentPct, type Proposal } from '@/domain/adaptation'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
 import { PainUnknownNote, painKnownHere } from '@/features/plan/PainUnknownNote'
 import { useLibrary } from './useLibrary'
-import { localDay } from '@/domain/diary'
+import { localDay, resultDay } from '@/domain/diary'
+import { isMinor } from '@/domain/minor'
+import { adviceMode } from '@/lib/adviceMode'
+import { useLockBlocks } from '@/features/plan/useLockBlocks'
 
 /**
  * «Training anpassen» für Bibliothekspläne: ein Vorschlag aus den
@@ -17,13 +20,15 @@ import { localDay } from '@/domain/diary'
  */
 export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
-  const { trainingBlocks, saveTrainingBlock } = useAppData()
+  const { data, trainingBlocks, saveTrainingBlock } = useAppData()
+  // Für die Sperren: samt noch nicht gespeicherter Beschwerden.
+  const lockBlocks = useLockBlocks()
   const { index } = useLibrary()
   const today = localDay()
-  const review = useMemo(() => reviewFeedback(block, today, painKnownHere(), trainingBlocks), [block, today, trainingBlocks])
+  const review = useMemo(() => shownReview(reviewFeedback(lockBlocks.find((b) => b.id === block.id) ?? block, today, painKnownHere(), lockBlocks, isMinor(data.profile.birthDate, today)), adviceMode()), [block, today, trainingBlocks, lockBlocks, data.profile.birthDate])
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
-  const proposal: Proposal | null = useMemo(() => (pct != null && index ? proposeAdjustment(block, pct, index.methodRules, today, trainingBlocks) : null), [pct, index, block, today, trainingBlocks])
+  const proposal: Proposal | null = useMemo(() => (pct != null && index ? proposeAdjustment(block, pct, index.methodRules, today, lockBlocks) : null), [pct, index, block, today, lockBlocks])
   const name = (sessionId: string, part: number) => {
     const s = block.sessions.find((x) => x.id === sessionId)
     const p = s?.blocks[part]
@@ -46,10 +51,12 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
       <PanelHeader title={t('adapt.title')} subtitle={t('adapt.version', { n: block.planVersion })} />
       <div className="space-y-3 px-4 pb-4">
         <PainUnknownNote />
-        <p className="text-[13px] text-ink-secondary" data-testid="adjust-review">
-          {t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}
-        </p>
-        {review.suggestedPct != null && (
+        {review && (
+          <p className="text-[13px] text-ink-secondary" data-testid="adjust-review">
+            {t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}
+          </p>
+        )}
+        {review?.suggestedPct != null && (
           <button type="button" onClick={() => choose(review.suggestedPct!, 'feedback')} data-testid="adjust-suggested" className="min-h-11 rounded-pill border border-accent px-4 text-[13px] text-accent-text">
             {t('adapt.useSuggestion', { pct: review.suggestedPct > 0 ? `+${review.suggestedPct}` : review.suggestedPct })}
           </button>
@@ -96,7 +103,7 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
             <span className="label-tag">{t('adapt.history')}</span>
             <ul className="mt-1 space-y-1 text-[12px] text-ink-secondary">
               {[...block.adjustments].reverse().slice(0, 5).map((a) => (
-                <li key={a.id}>{t('adapt.historyRow', { from: a.fromVersion, to: a.toVersion, pct: a.intentPct > 0 ? `+${a.intentPct}` : a.intentPct, n: a.changes.length, date: a.at.slice(0, 10) })}</li>
+                <li key={a.id}>{t('adapt.historyRow', { from: a.fromVersion, to: a.toVersion, pct: a.intentPct > 0 ? `+${a.intentPct}` : a.intentPct, n: a.changes.length, date: resultDay(a.at) })}</li>
               ))}
             </ul>
             {canRevert(block) && (

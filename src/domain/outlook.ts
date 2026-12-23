@@ -1,8 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import { FOCUS_OF_DIMENSION, type TrainingFocus } from '@/data/searchFocus'
-import { comparableResults } from '@/domain/change'
-import { localDay } from '@/domain/diary'
-import type { ReminderSettings } from '@/domain/reminders'
+import { dueTests, type ReminderSettings } from '@/domain/reminders'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -16,25 +14,28 @@ import type { StoredResult } from '@/lib/store/localStore'
  */
 
 export interface Retest {
-  /** Lokaler Kalendertag, ab dem wieder gemessen werden soll. */
-  dueDay: string
   intervalDays: number
+  /** Selbst eingestellt; sonst gilt die KYDON-Vorgabe, die nicht belegt ist. */
+  own: boolean
+  /** Lokaler Termin der Erinnerung; null, wenn sie ausgeschaltet ist. */
+  dueDay: string | null
   due: boolean
 }
 
-const DAY = 86_400_000
-
 /**
- * Termin nach der jüngsten vergleichbaren Messung dieser Variante — nur mit
- * selbst gesetztem Abstand. Für keinen Test ist ein Abstand belegt, deshalb
- * wird ohne eigene Angabe keiner genannt.
+ * Genau der Abstand und Termin, mit dem die Erinnerung arbeitet (`dueTests`),
+ * damit Anzeige und Erinnerung übereinstimmen.
  */
 export function retestFor(results: StoredResult[], result: StoredResult, settings: ReminderSettings, asOf: Date = new Date()): Retest | null {
-  const latest = comparableResults(results, result.testSlug, undefined, result).at(-1)
-  const intervalDays = settings.reminderIntervalDays[result.testSlug]
-  if (!latest || intervalDays == null) return null
-  const dueDay = localDay(new Date(new Date(latest.performedAt).getTime() + intervalDays * DAY))
-  return { dueDay, intervalDays, due: dueDay <= localDay(asOf) }
+  const test = dueTests(results, settings, asOf).find((d) => d.slug === result.testSlug)
+  if (!test) return null
+  const on = settings.remindersEnabled
+  return {
+    intervalDays: test.intervalDays,
+    own: settings.reminderIntervalDays[result.testSlug] != null,
+    dueDay: on ? test.dueOn : null,
+    due: on && test.overdueDays >= 0,
+  }
 }
 
 /** Die Trainingsthemen der Suche zu den Fähigkeiten dieses Tests, ohne Doppelte. */

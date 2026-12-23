@@ -79,8 +79,8 @@ test('3: eine fehlende Messung erzeugt nie eine Schwäche', () => {
 })
 
 test('4: ohne Norm steht der Eigenvergleich mit Datum, ohne Perzentil', async ({ page }) => {
-  const before = result('rope_climb', { reps: 4, ropeHeightM: 5 }, { performedAt: '2026-03-01T09:00:00.000Z' })
-  const after = result('rope_climb', { reps: 6, ropeHeightM: 5 })
+  const before = result('rope_climb', { reps: 4, heightM: 5 }, { performedAt: '2026-03-01T09:00:00.000Z' })
+  const after = result('rope_climb', { reps: 6, heightM: 5 })
   await seed(page, [before, after])
   await open(page, after)
   await expect(page.getByTestId('self-comparison')).toContainText('01. März 2026')
@@ -109,20 +109,20 @@ const griff = (gripKg: number, over: Partial<StoredResult> = {}) => result('grip
 const KIND_PROFIL = { birthDate: '2016-01-01' }
 const kind: RatingContext = { sex: 'male', birthDate: KIND_PROFIL.birthDate, disciplineIds: [] }
 
-test('5: Modellperzentil heisst Modell, publiziertes nicht; ausserhalb der Quelle steht keines', async ({ page }) => {
+test('5: aus Mittelwert und Streuung wird kein Platz; publiziert steht der belegte Bereich, ausserhalb der Quelle ein offenes Ende', async ({ page }) => {
   const zurueck = mitStufe('grip-dodds-male-10')
   const pruefeErsatz = await doddsMitStufe(page)
   const model = result('grip_strength', { gripKg: 35 })
   // Im Bestand gibt es keine Gruppe mit Mittelwert und Streuung mehr; hier nachgestellt.
   withReference({ testSlug: 'grip_strength', metricKey: 'gripKg', method: 'mean_sd', mean: 33, sd: 9, disciplineIds: ['fencing'] }, () => {
-    expect(lines(model, 'fencing')[0].key).toBe('percentileModel')
+    expect(lines(model, 'fencing').map((l) => l.key).filter((k) => /percentile|rank/i.test(k))).toEqual([])
   })
   const published = griff(17)
   expect(rateResult(published, kind).comparison?.entry.method).toBe('percentiles')
   const extreme = griff(60, { performedAt: '2026-05-02T09:00:00.000Z' })
   await seed(page, [published, extreme], null, null, KIND_PROFIL)
   await open(page, published)
-  await expect(page.getByTestId('result-standing')).toHaveText(/^Perzentil \d+$/)
+  await expect(page.getByTestId('result-standing')).toHaveText(/Perzentil \d+ und (Perzentil )?\d+|P\d+–P\d+/)
   await expect(page.getByTestId('result-comparison')).not.toContainText('Modellschätzung')
   await open(page, extreme)
   await expect(page.getByTestId('result-comparison')).not.toContainText(/Perzentil (0|100)\b/)

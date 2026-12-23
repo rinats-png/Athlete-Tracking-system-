@@ -1,9 +1,11 @@
+import type { Formerly } from '@/domain/storedRules'
 import { statedMethod } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { lookupCandidate } from '@/domain/benchmark'
+import { rankShort } from '@/domain/rankDisplay'
 import { isModelPercentile, ratingContextOf, subjectOf } from '@/domain/referenceSelection'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
-import { variantExport } from '@/domain/testVariants'
+import { variantExport } from '@/domain/testVariantEntry'
 import { assessQuality } from '@/domain/dataQuality'
 import type { AppLocale } from '@/types/domain'
 import type { AthleteData } from '@/lib/store/localStore'
@@ -49,6 +51,8 @@ const COLUMNS = [
   'abort_reason',
   'invalid_attempts',
   'notes',
+  'quality_reasons',
+  'stored_value',
 ] as const
 
 /**
@@ -111,7 +115,8 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
         result.score ?? '',
         test?.primaryUnit ?? '',
         test?.direction ?? '',
-        reference?.comparison.percentile ?? '',
+        // Belegter Bereich oder Marke, nie ein gerechneter Rang.
+        reference?.comparison.percentile == null ? '' : (rankShort(reference.comparison) ?? ''),
         !reference ? '' : reference.comparison.percentile == null ? 'band' : isModelPercentile(reference.comparison) ? 'model' : 'published',
         pick(reference?.comparison.entry.cohortLabel, locale) ?? '',
         reference?.ruleId ?? '',
@@ -133,6 +138,9 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
         result.protocol?.abortReason ?? '',
         (result.protocol?.invalidAttempts ?? []).map((a) => `${a.index + 1}:${a.reason}`).join(' '),
         result.notes ?? '',
+        quality.reasons.map((r) => r.replace('quality.', '')).join(' '),
+        // Nur gesetzt, wenn die heutige Regel etwas anderes ergibt als gespeichert.
+        'formerly' in result ? ((result.formerly as Formerly).score ?? '') : '',
       ].map(escapeField)
     })
 

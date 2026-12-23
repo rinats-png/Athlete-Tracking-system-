@@ -3,7 +3,7 @@ import { compareToReferences } from '../src/data/references'
 import { getTest } from '../src/data/testCatalog'
 import { coachSummary } from '../src/domain/coach'
 import { workoutFromSets, type SetLogEntry } from '../src/domain/setLog'
-import { validateTestInput } from '../src/domain/validation'
+import { validateTestInput } from '../src/domain/inputValidation'
 import { diaryKindOf } from '../src/features/plan/planText'
 import { emptyData } from '../src/lib/store/schema'
 import { openGuest } from './helpers'
@@ -166,6 +166,7 @@ test('Ablauf: 301 Wiederholungen werden nicht still zu 300', async ({ page }) =>
 
 test('Ablauf: 0 Minuten werden nicht still als 1 Minute gespeichert', async ({ page }) => {
   await freeSession(page)
+  await page.getByTestId('setlog-focus-reps').fill('5')
   await page.getByTestId('setlog-done-set').click()
   await page.getByTestId('setlog-rest-skip').click()
   await page.getByTestId('free-minutes').fill('0')

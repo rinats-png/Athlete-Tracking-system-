@@ -60,6 +60,52 @@ test.describe('Supersatz: Fachlogik', () => {
   })
 })
 
+test.describe('Supersatz: gelöste Mitte und Verbinden nach oben', () => {
+  const at = (b: StoredTrainingBlock) => b.sessions.find((x) => x.id === 's-a')!.blocks
+  const toggle = (b: StoredTrainingBlock, i: number) => (toggleSupersetWithPrevious(b, 's-a', i, NOW) as { block: StoredTrainingBlock }).block
+
+  test('Aufwärmsätze beider Partner kommen vor den Runden dran', () => {
+    const groups = new Map([[0, 'A' as const], [1, 'A' as const]])
+    const kinds: Record<number, boolean[]> = { 0: [true, false, false], 1: [true, false, false] }
+    const did: Record<number, number> = { 0: 0, 1: 0 }
+    const left = () => ({ 0: kinds[0].length, 1: kinds[1].length })
+    const warm = () => ({ 0: kinds[0][0] === true, 1: kinds[1][0] === true })
+    const seen: string[] = []
+    for (let i = nextPart([0, 1], groups, left(), did, warm()); i != null; i = nextPart([0, 1], groups, left(), did, warm())) {
+      const w = kinds[i].shift()
+      if (!w) did[i]++
+      seen.push(`${i}${w ? 'u' : ''}`)
+    }
+    expect(seen).toEqual(['0u', '1u', '0', '1', '0', '1'])
+  })
+
+  test('M-E02: mittlere von drei gelöst, das Paar aussen wird bis zur letzten Runde fertig', () => {
+    const groups = supersetGroups(at(toggle(toggle(toggle(own(), 1), 2), 1)))
+    expect([...groups.keys()]).toEqual([0, 2])
+    const open: Record<number, number> = { 0: 3, 1: 3, 2: 3 }
+    const did: Record<number, number> = { 0: 0, 1: 0, 2: 0 }
+    const seen: string[] = []
+    for (let next = nextPart([0, 1, 2], groups, open, did); next != null; next = nextPart([0, 1, 2], groups, open, did)) {
+      open[next]--
+      did[next]++
+      seen.push(`${next}${restAfter(next, groups, open, did) ? ' Pause' : ''}`)
+    }
+    expect(seen).toEqual(['0', '2 Pause', '0', '2 Pause', '0', '2 Pause', '1 Pause', '1 Pause', '1 Pause'])
+  })
+
+  test('M-E01: Verbinden nach oben nimmt den bestehenden Partner darunter mit', () => {
+    const b = toggle(toggle(own(), 2), 1)
+    expect([...supersetGroups(at(b)).entries()]).toEqual([[0, 'A'], [1, 'A'], [2, 'A']])
+  })
+
+  test('Ein übrig gebliebener einzelner Buchstabe rutscht in keine neue Gruppe', () => {
+    const b = own()
+    const blocks = at(b).map((p, i) => (i === 2 ? { ...p, superset: 'A' } : p)) as ReturnType<typeof at>
+    const lone = { ...b, sessions: b.sessions.map((x) => (x.id === 's-a' ? { ...x, blocks } : x)) }
+    expect([...supersetGroups(at(toggle(lone, 1))).keys()]).toEqual([0, 1])
+  })
+})
+
 test.describe('Rotation: Fachlogik', () => {
   test('Reihe statt Wochentage: nächste Einheit ab heute, nichts verpasst, nichts zu verschieben', () => {
     const b = setRotation(own(), true, NOW)

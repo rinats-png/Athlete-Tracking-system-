@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
 import { assessmentGate, GATE_MAX_AGE_DAYS } from '../src/domain/planGate'
 import type { RequirementGap, RequirementRow } from '../src/domain/requirementGap'
 import type { RadarAxis } from '../src/types/domain'
@@ -7,7 +7,7 @@ import type { RadarAxis } from '../src/types/domain'
 /** Trainingsbereich Etappe 6: Bewertungstor und Leistungsprofil. */
 
 const ASOF = new Date('2026-10-05T00:00:00Z')
-const row = (axisId: string, dimension: RequirementRow['dimension'], requirement: number, measurements: number): RequirementRow => ({ axisId, dimension, requirement, score: measurements ? 40 : null, leverage: measurements ? 30 : null, open: false, measurements, evidence: 'weak' })
+const row = (axisId: string, dimension: RequirementRow['dimension'], requirement: number, measurements: number): RequirementRow => ({ axisId, dimension, requirement, score: measurements ? 40 : null, leverage: measurements ? 30 : null, open: false, measurements, measured: true, evidence: 'weak' })
 const axis = (axisId: string, count: number, daysAgo: number | null): RadarAxis => ({ axisId, dimension: null, score: 40, testCount: count, hasData: count > 0, latestPerformedAt: daysAgo == null ? null : new Date(ASOF.getTime() - daysAgo * 86_400_000).toISOString() })
 const gapOf = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'judo', ranked: rows.filter((r) => r.leverage != null), unmeasured: rows.filter((r) => r.score == null), unweighted: [], openCount: 0 })
 
@@ -46,6 +46,7 @@ test.describe('Bewertungstor: Fachlogik', () => {
 test.describe('Bewertungstor: Bildschirm', () => {
   test('mit einer einzigen Messung gesperrt mit Liste und Weg zu den Tests; Abdeckung als Anzahl', async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -66,6 +67,7 @@ test.describe('Bewertungstor: Bildschirm', () => {
 
   test('das Demo-Profil zeigt je Bereich Status und Zuverlässigkeit', async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)

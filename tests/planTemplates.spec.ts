@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE, EXPERIMENTAL_ON } from './helpers'
 import { PLAN_TEMPLATES } from '../src/data/planTemplates'
 import { TRAINING_RULES } from '../src/data/trainingRules'
 import { eligibleRules } from '../src/domain/trainingRules'
@@ -191,6 +191,8 @@ test.describe('Vorlagen: Bildschirme', () => {
     const block = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks[0])
     expect(block.templateId).toBe('grappling_gpp')
     expect(block.sessions.some((s: { kind: string }) => s.kind === 'open')).toBe(true)
+    // Dosis aus der Regel nur, wo dieser Bau empfiehlt; sonst eigene Einheiten ohne Zahlen.
+    expect(block.sessions.some((s: { kind: string }) => s.kind === 'rule')).toBe(EXPERIMENTAL_ON)
     expect(block.sessions.every((s: { kind: string; ruleId: string | null }) => (s.kind === 'rule') === (s.ruleId != null))).toBe(true)
   })
 

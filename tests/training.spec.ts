@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
 import { emptyData, parseStoredData, CURRENT_SCHEMA_VERSION } from '../src/lib/store/schema'
 import { blockCompare, e1rm, exerciseSummary, setsPerMuscle, workoutVolume } from '../src/domain/training'
-import { EXERCISES, exerciseByKey, searchExercises } from '../src/data/exercises'
+import { EXERCISES, exerciseByKey } from '../src/data/exercises'
+import { searchExercises } from '../src/data/exerciseSearch'
 import type { StoredWorkout } from '../src/lib/store/localStore'
 
 /**
@@ -164,7 +165,7 @@ test.describe('Im Bildschirm', () => {
     await page.getByLabel('Übung hinzufügen').fill('knie')
     await page.getByRole('option', { name: /Kniebeuge \(Langhantel\)/ }).click()
     await page.getByLabel('Satz 1: Gewicht').fill('100')
-    await page.getByLabel('Dauer').fill('75')
+    await page.getByRole('slider', { name: 'Dauer', exact: true }).fill('75')
     await page.getByRole('radio', { name: 'Anstrengung (RPE 1–10): 7' }).click()
     await expect(page.getByText(/525 AU/).first()).toBeVisible()
     await page.getByRole('button', { name: 'Einheit speichern' }).click()

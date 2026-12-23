@@ -41,6 +41,7 @@ import { cn } from '@/lib/utils'
 import { DiaryStrip } from './DiaryStrip'
 import { ReadinessContextPanel } from '@/features/readiness/ReadinessContextPanel'
 import { sessionFueling } from '@/domain/fueling'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 
 const SESSION_KINDS: StoredDiarySession['kind'][] = ['strength', 'endurance', 'sport', 'mobility', 'other']
 
@@ -288,6 +289,8 @@ export function DiaryScreen() {
             )}
           </div>
 
+          <BuiltInMethodNotes ids={['session_load']} testId="diary-method" className="mt-2" />
+
           {(entry?.sessions.length ?? 0) > 0 && (
             <ul className="mt-2 flex flex-wrap gap-2" aria-label={t('diary.sessions.title')}>
               {entry!.sessions.map((s) => (
@@ -301,7 +304,7 @@ export function DiaryScreen() {
                     {s.rpe != null && <span className="readout ml-2 text-ink-muted">{sessionLoad(s)} AU</span>}
                     {s.carbsG != null && (
                       <span className="readout ml-2 text-ink-muted" data-testid="session-carbs">
-                        {t('fueling.chip.carbs', { perHour: formatNumber(sessionFueling(s, day).carbsPerHour, locale, 0) })}
+                        {t('fueling.chip.carbs', { perHour: formatNumber(sessionFueling(s, day).perHourShown, locale, Number.isInteger(sessionFueling(s, day).perHourShown) ? 0 : 1) })}
                       </span>
                     )}
                     {shownNote(s.note) && <span className="block text-[12px] text-ink-secondary [overflow-wrap:anywhere]" data-testid="session-note">{shownNote(s.note)}</span>}

@@ -17,7 +17,8 @@ import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { lookupCandidate } from '@/domain/benchmark'
-import { isModelPercentile, percentileShort, ratingContextOf } from '@/domain/referenceSelection'
+import { isModelPercentile, ratingContextOf } from '@/domain/referenceSelection'
+import { rankShort } from '@/domain/rankDisplay'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
@@ -130,7 +131,7 @@ export function AssessmentSummaryScreen() {
                         <OutdatedMark result={result} />
                       </td>
                       <td className="px-4 py-2.5 tabular-nums text-ink-secondary">
-                        {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
+                        {candidate?.comparison.percentile != null && rankShort(candidate.comparison) ? rankShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
                         {candidate && (
                           <span className="block text-[11px] text-ink-muted">
                             {pick(candidate.comparison.entry.cohortLabel, locale)}

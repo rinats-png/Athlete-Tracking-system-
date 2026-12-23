@@ -20,15 +20,15 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 9 | Kraft | Isometrisch halten oder gegen Widerstand drücken | vorhanden | Haltezeit je Satz, Stoppuhr, Last optional | — |
 | 10 | Kraft | Schwungradtraining | fehlt | Kein Schwungradgerät im Gerätekatalog | nicht geplant |
 | 11 | Schnellkraft | Komplex- und Kontrasttraining | teilweise | Schwere und schnelle Übung als Supersatz im Plan, ohne Pause innerhalb des Paars | **Im freien Training mit der Übung davor abwechseln** |
-| 12 | Schnellkraft | Schlittensprints | teilweise | Übung Schlittensprint mit Last und Strecke; keine Last aus dem Tempoverlust | bleibt |
-| 13 | Schnellkraft | Geplanter und reaktiver Richtungswechsel | teilweise | Übungen für geplante und reaktive Richtungswechsel, Reaktionstest; keine Auswertung Seite gegen Seite | bleibt |
+| 12 | Schnellkraft | Schlittensprints | teilweise | Übung Schlittensprint mit Last und Strecke; keine Last aus dem Tempoverlust | bleibt (Nachtrag 23.12.2026: Rechner gebaut und zurückgenommen, Entscheid offen) |
+| 13 | Schnellkraft | Geplanter und reaktiver Richtungswechsel | teilweise | Übungen für geplante und reaktive Richtungswechsel, Reaktionstest; keine Auswertung Seite gegen Seite | **Test 505 je Bein, ohne Norm; Seitenunterschied nur gegen die eigene Schwankung** (Messverfahren) |
 | 14 | Zielgruppen | Nachwuchs · Technik vor Last | teilweise | Altersgrenzen und Schutzregeln, keine eigene Technikstufe | bleibt |
-| 15 | Zielgruppen | Ältere Einsteiger · Alltagskraft | teilweise | Übungen und Tests vorhanden, kein eigener Einstieg | bleibt |
+| 15 | Zielgruppen | Ältere Einsteiger · Alltagskraft | teilweise | Übungen und Tests vorhanden, kein eigener Einstieg | bleibt: Der gelesene Konsens ([Izquierdo 2021](https://doi.org/10.1007/s12603-021-1665-8), Abstract) verlangt eine einzeln angepasste und überwachte Dosis; eine feste Einstiegseinheit wäre eine Dosierung ohne Beleg |
 | 16 | Zielgruppen | Rollstuhlsport · Belastung der oberen Extremität | fehlt | Keine Übungen und keine Lastzählung für den Rollstuhl | fachlich offen |
-| 17 | Intervalle | 10 × 60 s hart mit 60 s locker | teilweise | Freie Intervalle; Auslaufen zählte nicht als eigene Phase | **Uhr: «10 × 60/60 kontrolliert»** |
+| 17 | Intervalle | 10 × 60 s hart mit 60 s locker | teilweise | Freie Intervalle; Auslaufen zählte nicht als eigene Phase | **Uhr: «10 × 60/60 kontrolliert»** (Nachtrag 23.12.2026: nur mit `VITE_PLAN_ADVICE=preview` wählbar, in der Auslieferung nicht, `clockFormats.ts:46`, `methodSelectable`) |
 | 18 | Intervalle | 10 × 1 min all-out, 1 min Pause | teilweise | Gleiche Zeiten möglich, aber nicht von Nr. 17 zu unterscheiden | **Uhr: «10 × 60/60 so viel wie möglich», ohne Quelle gekennzeichnet** |
 | 19 | Intervalle | Sprintintervalle am Ergometer | teilweise | Nur von Hand einstellbar | **Uhr: «4 × 30 s / 4 min» mit Auslaufen** |
-| 20 | Intervalle | Wiederholte Kurzsprints | fehlt | Kein Startintervall mit Strecke, kein Eintrag, wie viele Sprints fertig sind | **Uhr: «6 × 30 m / 20 s», jeder Sprint wird angetippt** |
+| 20 | Intervalle | Wiederholte Kurzsprints | fehlt | Kein Startintervall mit Strecke, kein Eintrag, wie viele Sprints fertig sind | **Uhr: «6 × 30 m / 20 s», jeder Sprint wird angetippt** (Nachtrag 23.12.2026: nur mit `VITE_PLAN_ADVICE=preview` wählbar, in der Auslieferung nicht, `clockFormats.ts:53`; «angetippt» belegt: `openWork` in `clockFormats.ts`, Knopf `clock-confirm` je Runde in `ClockScreen.tsx`) |
 | 21 | Intervalle | 4 × 4 Minuten | teilweise | Nur von Hand; 4 × 4 auch als Regel im Plan | **Uhr: «4 × 4 min»** |
 | 22 | Intervalle | Rad · 30/15 in Blöcken | fehlt | Keine Serien mit Serienpause | **Uhr: «30/15», Runden und Blöcke frei** |
 | 23 | Intervalle | 20/10 und Tabata | vorhanden | Tabata 8 × 20/10 | — |
@@ -45,7 +45,7 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 34 | Planung | Kraft und Ausdauer kombinieren | vorhanden | Wochenplan mit Grenze für harte Einheiten | — |
 | 35 | Planung | Taper vor Wettkampf | vorhanden | Phase und Vorlagen zum Zuspitzen | — |
 | 36 | Planung | Belastung über Dauer und Empfinden | vorhanden | Dauer × Empfinden, Verlauf der Belastung | — |
-| 37 | Beweglichkeit | Dynamisches Aufwärmen | teilweise | Übungen vorhanden, kein geführtes Aufwärmen | **Aktiv und passiv getrennt, Hinweis je Sportart** |
+| 37 | Beweglichkeit | Dynamisches Aufwärmen | teilweise | Übungen vorhanden, kein geführtes Aufwärmen | **Aktiv und passiv getrennt, Hinweis je Sportart; feste Folge vor dem freien Training (eigene Vorgabe)** |
 | 38 | Beweglichkeit | Kraft im nutzbaren Bewegungsumfang | teilweise | Kraftübungen über den vollen Weg, Bewegungsumfang nicht festgehalten | bleibt |
 | 39 | Beweglichkeit | Knie zur Wand · belastete Dorsalflexion | teilweise | Knie zur Wand als Übung; der Messtest in Zentimetern fehlt | Sitzung Referenzen (Test) |
 | 40 | Beweglichkeit | Foam Rolling als Option | fehlt | Rolle nicht im Übungskatalog | Sitzung Referenzdatenbank 2 |
@@ -65,21 +65,21 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 54 | Reha | Vorderer Knieschmerz | fehlt | — | Entwurf Wiedereinstieg, Fachperson nötig |
 | 55 | Reha | Rückenschmerzen · Aktivität wieder aufnehmen | fehlt | — | Entwurf Wiedereinstieg, Fachperson nötig |
 | 56 | Reha | Kampfsport · Verdacht auf Gehirnerschütterung | fehlt | Kein Hinweis und keine Sperre | Entwurf Wiedereinstieg, ärztlich |
-| 57 | Kampfsport | Boxen · Kurze Serien am Sandsack | fehlt | Runden vorhanden, keine kurzen Serien | **Uhr: «Kurze Schlagserien» 3 × 14 × 3/10** |
+| 57 | Kampfsport | Boxen · Kurze Serien am Sandsack | fehlt | Runden vorhanden, keine kurzen Serien | **Uhr: «Boxen: Kurzserien» 10 × 5/15 s, eigener Startwert** |
 | 58 | Kampfsport | Boxen · Beinarbeit und Führhand | teilweise | Seilspringen als Übung, Runden; Führhand nicht festgehalten | **Auslage je Runde, Aktionen zählen** |
 | 59 | Kampfsport | Judo · Vom ersten Kontakt zum Griff | teilweise | Judotests, Rundenuhr | **Seite, Partner, Aktionen je Runde** |
 | 60 | Kampfsport | Judo · Technikspezifische Wurfeingänge | teilweise | Uchi-komi-Tests vorhanden | **Seite, Puppe mit Masse, Aktionen je Runde** |
 | 61 | Kampfsport | Ringen · Rumpfkontrolle in der Grundstellung | teilweise | Rumpfübungen vorhanden | **Runden mit Partner oder Puppe** |
 | 62 | Kampfsport | Ringen · Stabilität beim Richtungswechsel | teilweise | Übungen für Richtungswechsel | **Runden mit Partner oder Puppe** |
-| 63 | Kampfsport | Taekwondo · Wiederholte Bandal-Chagi | fehlt | Keine Uhr für 10 × 6/10 in Sätzen | **Uhr: «Kurze Trittserien» 3 × 10 × 6/10** |
+| 63 | Kampfsport | Taekwondo · Wiederholte Bandal-Chagi | fehlt | Keine Uhr für 10 × 6/10 in Sätzen | **Uhr: «Kurze Trittserien» 3 × 10 × 6/10** (Nachtrag 23.12.2026: nur mit `VITE_PLAN_ADVICE=preview` wählbar, in der Auslieferung nicht, `clockFormats.ts:68`) |
 | 64 | Kampfsport | Taekwondo · Aktive Hüftbeweglichkeit | teilweise | Beinschwingen, 90/90; aktiv und passiv nicht unterschieden | **Aktiv und passiv getrennt, Hinweis je Sportart** |
 | 65 | Kampfsport | BJJ · Guard halten oder passieren | teilweise | BJJ-Runden | **Position als Seite, Aktionen je Runde** |
 | 66 | Kampfsport | BJJ · Griffwechsel im Gi | teilweise | Runden, Griffkrafttests | **Aktionen je Runde** |
 | 67 | Kampfsport | MMA · Zwischen Stand und Boden wechseln | teilweise | MMA-Runden | **Aktionen je Runde** |
-| 68 | Kampfsport | Muay Thai · Beobachten und entscheiden | teilweise | Runden | **Muay-Thai-Zeiten, Auslage, Aktionen** |
+| 68 | Kampfsport | Muay Thai · Beobachten und entscheiden | teilweise | Runden | **Uhr mit neutraler Vorgabe (3 × 3 min), Auslage, Aktionen** |
 | 69 | Kampfsport | Kickboxen · Kurze Kombination mit Ausstieg | teilweise | Runden | **Kickboxzeiten, Auslage, Aktionen** |
-| 70 | Kampfsport | Karate · Distanzwechsel im Kumite | fehlt | Keine Kampfzeit für Karate | **Karatezeit, Auslage, Aktionen** |
-| 71 | Stabilität | Klettern · Schulterblattkontrolle im Stütz | teilweise | Liegestütz; Ringe fehlen | Sitzung Referenzdatenbank 2 |
+| 70 | Kampfsport | Karate · Distanzwechsel im Kumite | fehlt | Keine Kampfzeit für Karate | **Uhr mit neutraler Vorgabe (3 × 3 min), Auslage, Aktionen** |
+| 71 | Stabilität | Klettern · Schulterblattkontrolle im Stütz | teilweise | Liegestütz; Ringe fehlen | **Übung «Stütz an Ringen halten», ohne Dosis** |
 | 72 | Beweglichkeit | Golf · Rotation der vorderen Hüfte | teilweise | 90/90 Hip Switch, Open Book | **Aktiv und passiv getrennt, Hinweis je Sportart** |
 | 73 | Beweglichkeit | Tennis · Innenrotation der Schlagarmschulter | fehlt | Dehnung der hinteren Schulter fehlt | Sitzung Referenzdatenbank 2, Fachperson |
 | 74 | Stabilität | Schwimmen · Schulterrotation mit Band oder Hantel | fehlt | Innen- und Aussenrotation mit Band fehlen | Sitzung Referenzdatenbank 2 |
@@ -88,11 +88,36 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 77 | Stabilität | Basketball · Landen und Richtungswechsel | teilweise | Drop Landing, Abbremsen; kein Programm | bleibt |
 | 78 | Stabilität | Ski alpin · Beinachse und Rumpf unter einseitiger Last | teilweise | Nordic, Dead Bug; kein Programm | bleibt |
 | 79 | Beweglichkeit | Gerätturnen · Bewegungsweite und Sprungleistung | teilweise | Dehnübungen und Sprünge; aktiv und passiv nicht getrennt | **Aktiv und passiv getrennt, Hinweis je Sportart** |
-| 80 | Stabilität | Fussball · Adduktoren mit stufenweisem Hebel | teilweise | Copenhagen-Adduktion, Stufen nicht benannt | bleibt |
+| 80 | Stabilität | Fussball · Adduktoren mit stufenweisem Hebel | teilweise | Copenhagen-Adduktion, Stufen nicht benannt | **Drei Hebelstufen benannt** (Stufe festhalten fehlt) |
 | 81 | Stabilität | Laufen · Hüfte und Rumpf im Einstieg | teilweise | Einzelübungen | bleibt |
-| 82 | Beweglichkeit | Hürdensprint · Schwungbein und Nachziehbein | teilweise | Beinschwingen, Hürden-Hops | **Aktiv und passiv getrennt, Hinweis je Sportart** |
-| 83 | Beweglichkeit | Tanz und Ballett · Aktive Arabesque | teilweise | Beinschwingen; aktiv und passiv nicht getrennt | **Aktiv und passiv getrennt, Hinweis je Sportart** |
+| 82 | Beweglichkeit | Hürdensprint · Schwungbein und Nachziehbein | teilweise | Beinschwingen, Hürden-Hops | **Übungen Schwungbein und Nachziehbein** |
+| 83 | Beweglichkeit | Tanz und Ballett · Aktive Arabesque | teilweise | Beinschwingen; aktiv und passiv nicht getrennt | **Übung Aktive Arabesque** |
 | 84 | Stabilität | Volleyball · Sprunggelenk und Gleichgewicht | fehlt | Weder Gleichgewichtstest noch Übungen auf dem Brett | Sitzung Referenzdatenbank 2 |
+
+## Was den 16 teilweisen Methoden fehlt
+
+Nachtrag 23.12.2026: Nr. 13, 71, 82 und 83 sind seit `cloud/s-methoden-4` und `-5` gebaut und hier gestrichen.
+
+«Ohne neues Datenfeld» heisst: ohne Änderung am gespeicherten Bestand. Ein neuer Katalogtest oder Übungseintrag zählt nicht als Datenfeld. «Technisch» heisst: baubar, aber ohne Beleg oder Rechte nicht zu bauen.
+
+| Nr. | Was fehlt | Ohne neues Datenfeld | Bemerkung |
+|---|---|---|---|
+| 8 | Tempo je Satz im Training und ein Hinweis beim Tempoverlust | nein | Messwert je Satz ist ein neues Feld; vorher den Messfehler der Kamera klären |
+| 12 | Schlittenlast aus dem eigenen Tempoverlust | ja, nur als Rechner | War gebaut und ist zurückgenommen: Beladene Zeiten sollen nicht mit freien verglichen werden. Entscheid bei Betreiber und Fachperson |
+| 14 | Technikstufe je Übung | nein | Betreiberfrage in `docs/offen.md` |
+| 15 | Eigener Einstieg | bleibt ungebaut | Einzeln angepasste Dosis nötig; Fachperson |
+| 30 | Spielerzahl und Feldgrösse als eigene Angaben | nein | Heute Notiz (höchstens 200 Zeichen) |
+| 38 | Genutzter Bewegungsumfang je Satz | nein | Die gelesenen Teile der Quelle vergleichen voll und teilweise nicht getrennt; Nutzen offen |
+| 39 | Knie zur Wand in Zentimetern, je Seite | ja | Als Winkel in Grad schon eintragbar. In Zentimetern: eigener Katalogtest ohne Norm. Die gelesene Studie nennt rund 1 cm Messfehler, aber für Verletzte unter geschulter Messung: nicht als Schwelle übernehmen |
+| 44 | Zusammengestelltes Fussball-Aufwärmen | ja, technisch | Weg wie bei Nr. 37 vorhanden; wartet auf Rechte am Programm oder eine Folge von einer Fachperson |
+| 46 | Beleg, dass die Trennung nützt | nichts zu bauen | Einheiten sind nach Art getrennt; Nutzen wurde nicht untersucht |
+| 64 | Eigene Folge für aktive Hüftbeweglichkeit | ja, technisch | Kein Beleg: Untersucht wurde Dehnen mit Partner |
+| 72 | Hüftrotation messen | offen | Winkel braucht Messverfahren mit bekanntem Fehler |
+| 77 | Programm Landen und Richtungswechsel | ja, technisch | Beleg gilt dem ganzen Aufwärmprogramm der Studie; Rechte und Fachperson |
+| 78 | Heimprogramm Beinachse und Rumpf | ja, technisch | Wie Nr. 77, Dosis aus dem Volltext nicht geprüft |
+| 79 | Bewegungsweite festhalten | offen | Braucht ein Messverfahren; Studien mit 8 und 18 Turnerinnen |
+| 80 | Die geübte Stufe festhalten | nein | Die drei Stufen sind benannt; die Stufe «Unterschenkel» ist nur biomechanisch abgeleitet |
+| 81 | Programm Hüfte und Rumpf | ja, technisch | Beleg nur mit Anleitung; ohne Anleitung laut Autoren offen |
 
 ## Die zehn Uhren
 
