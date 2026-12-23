@@ -671,3 +671,35 @@ Geprüft auf `cloud/kandidat-abgleich` `181b2814`. AB-2 ist behoben. AB-1 ist f�
 **Ursache:** `emptyLike` in `src/domain/syncRecords.ts` gibt für jeden Text `''` zurück, bevor der Leerwert des Bestands gefragt wird.
 
 Fälle: `cloud/s-abnahme-abgleich` `c422416c`, `tests/abnahme-leeren.spec.ts`. Kein Nachweis für die echte Datenbank.
+
+## Stand 23.12., 10:30 UTC: `cloud/b-bewertung` übernehmbar, A18 noch nicht abnahmefähig, AB-3 behoben
+
+### `cloud/b-bewertung` `60b80f14`: Ja zur Übernahme
+
+Der Zweig enthält die Integration `676b2643` und ändert daneben fünf Dateien in `src` (ohne Sprachtexte). Sichtbar neu ist nur die Hinweiszeile bei fünf Vergleichen mit abweichendem Ablauf. Die gemeinsame Auswertung (`evaluation.ts`) steht noch auf keinem Bildschirm.
+
+| Prüfung | Ergebnis | Beleg |
+|---|---|---|
+| Hinweiszeile bei Klimmzügen, Sprung auf Reichhöhe, Judogi-Klimmzügen, 5×5-m-Shuttle, Medizinballstoss | erfüllt | Auf 26 Seiten je Test gesucht: Wo eine Zahl zur Gruppe steht, steht die Zeile dabei (Ergebnis, Testdetails, Analyse). Bericht und Einseiter nennen nur den Namen der Gruppe, ohne Zahl. 8 Sprachen, 320 px, hell und dunkel, ohne Netz. Ohne die Zeile werden alle Fälle rot |
+| B1, B14 | erfüllt | Die Einstufung «bedingt» ist richtig, mein Fall war zu eng und ist berichtigt: Genau diese fünf müssen «bedingt» sein, alle übrigen «ja» |
+| B12, vier Punktwerte ohne Quelle | erfüllt | Alter Bestand mit allen vier Werten, drei Sportarten, als Athlet und als Trainer, alle Hauptseiten samt Ergebnis und Verlauf; Name und Zahl in 8 Sprachen. Ohne die Sperre rot |
+| B15, B17 bis B20, B22 | erfüllt | Alle 161 Tests bei erster und fünfter Messung: Wert, Entwicklung, Vergleich oder Grund, Weg zum Ziel, nächster Schritt, Zuverlässigkeit. Bei zwei Tests ergaben die erfundenen Eingaben keinen Wert, bei zwei weiteren keine vergleichbare Reihe; dort nur eingeschränkt geprüft |
+| B13, B16, B21 | **Mangel** | BW-7 bis BW-9 |
+
+**Browserlauf 51303160267:** Firefox 87 von 87. WebKit 86 von 87: Der Reihenfall über alle 161 Tests brach ab, weil WebKit nur 100 Seitenwechsel in 10 s zulässt. Das ist ein Fehler des Prüffalls. Aus demselben Grund zählen dort die Fälle zu BW-7 bis BW-9 nicht. Alle vier laufen gedrosselt noch einmal.
+
+Von Hand durchgesehen sind 5 der verlangten 20 Tests. Fälle: `cloud/s-abnahme-bewertung` `5511a47b`, `tests/abnahme-bildschirme.spec.ts`, `tests/abnahme-bewertung.spec.ts`.
+
+**Drei Mängel, die A18 sperren, aber nicht die Übernahme** (der Zweig ändert an diesen Stellen nichts):
+
+- **BW-7, mittel (B16):** Bei 134 von 161 Tests steht am Ergebnis nicht, was der Wert misst, und auch kein Grund dafür. Nachstellen: Ergebnis im Rudern 2000 m öffnen; der Abschnitt «Was diese Kennzahl ist» fehlt.
+- **BW-8, mittel (B13):** Ohne Vergleichsgruppe steht dieselbe Absage bis zu viermal auf einer Seite (Referenzvergleich, Bedeutung, Einordnung, Benchmarking), dazu die leere Skala «Schwach bis Elite» mit «—». Bei 132 Tests steht sie mehr als zweimal da. Nachstellen: erste Messung im Farmer's Carry.
+- **BW-9, gering (B21):** Der Vorschlag, wann erneut gemessen werden soll, steht nur nach der ersten Messung. Ab der zweiten bleibt nur der Knopf «Wiederholung planen».
+
+### AB-3 behoben, `cloud/kandidat-abgleich` `afb7b678`
+
+Alle leerbaren Felder von Profil und Athlet kommen mit dem Leerwert des leeren Bestands an. Über die Bedienung geprüft bei Leistungsniveau, dominanter Seite, Geburtsdatum und Einschränkungen: Beide Geräte gleichen danach weiter ab. Mit der alten Fassung sind 10 dieser Fälle rot. Tagebuch und Körperwerte sind zusätzlich geprüft und nicht betroffen.
+
+Örtlich grün: 40 Fälle zum Leeren, 25 der Abnahme zum Abgleich, 87 aus `sync-besitz`, `sync-merge`, `sync-zufall`, `sync-zuordnung`. Ein Fall in `sync-abmelden` (verdrängte Löschmarke) überschritt unter Last 20 s und bestand einzeln dreimal. Der vollständige Bestand zum Abgleich lief nicht. Das Fangnetz ist noch nicht auf dem Zweig. Alles mit nachgestelltem Server, kein Nachweis für die echte Datenbank.
+
+Fälle: `cloud/s-abnahme-abgleich` `947866f2`.
