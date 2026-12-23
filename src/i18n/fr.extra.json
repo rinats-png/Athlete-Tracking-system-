@@ -7407,6 +7407,55 @@
     "reversed": "En moyenne, lors de tes mesures précédentes, c’était l’autre côté."
   },
   "formulaText": {
+    "vo2max_ml_kg_min": {
+      "formula": "Test de Cooper : (distance en m − 504,9) / 44,73. Navette de 20 m : 31,025 + 3,238·v − 3,248·A + 0,1536·v·A avec v = 8 + 0,5·palier (km/h) et A = âge, fixé à 18 à partir de 18 ans",
+      "note": "Cooper vaut pour la course de 12 minutes sur un parcours plat et mesuré ; le terrain et le vent modifient fortement le résultat, en dessous de 505 m il n’y a pas de valeur. Navette : pas de valeur sans l’âge ou avant 8 ans ; r = 0,71 (enfants) et 0,90 (adultes) par rapport à la VO2max mesurée. L’équation de Cooper provient de données sur 115 hommes de l’US Air Force, la partie adulte de la navette des 18–50 ans."
+    },
+    "peak_power_w": {
+      "formula": "60,7 × hauteur de saut (cm) + 45,3 × masse corporelle (kg) − 2055",
+      "note": "Établie sur des données de squat jump (SEE 355 W) ; pour la hauteur, la source (jump-and-reach) ne décrit aucun élan, le saut avec élan ne reçoit donc pas de valeur ; avec des hauteurs de CMJ, trop élevée de 2,7 % en moyenne. Aucune valeur hors de 15–90 cm — cet intervalle est une limite de plausibilité de cette application, pas de la source."
+    },
+    "sjft_index": {
+      "formula": "(fréquence cardiaque juste après l’effort + après 1 min de repos) / nombre total de projections",
+      "note": "Plus bas est mieux. Comparable uniquement avec le protocole standard (15/30/30 s, deux partenaires).",
+      "reference": "Sterkowicz (1995), d’après Sterkowicz-Przybycień, Fukuda & Franchini (2019), Sports 7(8):194, doi:10.3390/sports7080194"
+    },
+    "swft_index": {
+      "formula": "(fréquence cardiaque juste après l’effort + après 1 min de repos) / nombre total de projections (lutte)",
+      "note": "Plus bas est mieux. Valeurs de référence propres, non interchangeable avec le SJFT.",
+      "reference": "Même structure que le SJFT; protocole: Marković et al. (2022), PMC9465761"
+    },
+    "ftp_watt": {
+      "formula": "95 % de la puissance moyenne sur 20 minutes",
+      "note": "Estimation courante de la FTP, pas une valeur de laboratoire. Borszcz et al. (2018) : en moyenne presque pas d’écart avec le seuil anaérobie individuel, mais des limites d’accord d’environ ±40 à ±60 W — non interchangeables pour une personne donnée. Cela décrit la validité, pas l’erreur de mesure entre jours de test. Le protocole de test de KYDON ne comprend pas la partie maximale de 5 minutes de l’échauffement d’Allen & Coggan.",
+      "reference": "Allen & Coggan — entraînement avec capteur de puissance; vérification: Borszcz et al. (2018), Int J Sports Med 39(10):737–742"
+    },
+    "grip_score": {
+      "formula": "Moyenne de la force de préhension par poids corporel et du temps de suspension, chacun mis à l’échelle 0–100",
+      "note": "À remplacer par une combinaison étayée de force maximale et d’endurance des muscles de la préhension, idéalement avec des valeurs de référence propres aux sports de saisie."
+    },
+    "run_economy_score": {
+      "formula": "Rapport entre l’allure de course et l’allure seuil estimée, mis à l’échelle 0–100",
+      "note": "La véritable économie de course est la consommation d’oxygène à vitesse sous-maximale et exige une spiroergométrie. Cette approximation ne la remplace pas et est signalée comme telle."
+    },
+    "bike_threshold_score": {
+      "formula": "FTP par poids corporel, mise à l’échelle 0–100",
+      "note": "Les W/kg au seuil sont établis ; la mise à l’échelle 0–100 est un choix de cette application et nécessite une population de référence étayée."
+    },
+    "swim_technique_score": {
+      "formula": "Stroke index (amplitude × vitesse), mis à l’échelle 0–100",
+      "note": "Ce produit est publié sous le nom de stroke index (Post et al. 2023) ; la mise à l’échelle 0–100 est un choix de cette application. Il reste à préciser si l’amplitude est saisie par cycle de bras ou par mouvement de bras."
+    },
+    "fuel_carbs_g_per_kg": {
+      "formula": "Glucides par jour selon le niveau de charge : 3–5 / 5–7 / 6–10 / 8–12 g par kg ; protéines 1,6–2,2 g par kg",
+      "note": "Des fourchettes, pas des objectifs. La façon dont le niveau découle des minutes d’entraînement est indiquée comme provisoire sous fuel_load_level. La fourchette de protéines provient de données sur le renforcement musculaire (Morton) ; 2,2 est la borne supérieure de l’intervalle de confiance, pas une recommandation des auteurs. Thomas indique 1,2–2,0 g par kg.",
+      "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) pour les protéines"
+    },
+    "run_vdot": {
+      "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v en m/min) ; fraction = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t) ; VDOT = VO2 / fraction",
+      "note": "VDOT actuel : meilleure course d’au moins 3 km des 150 derniers jours, en temps en mouvement. Le trail est exclu. La valeur vaut pour le niveau de la course d’origine. Choix de cette application : à partir de 3 km, 150 jours, courses d’entraînement comprises. Une course d’entraînement donne plutôt une valeur trop basse, le temps en mouvement sans pauses plutôt une valeur trop haute.",
+      "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; équations reprises dans: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
+    },
     "one_rm_kg": {
       "reference": "Epley (1985); limite de validité: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
       "formula": "Charge × (1 + répétitions / 30) ; une seule répétition est la charge elle-même. Dans le journal d’entraînement, les répétitions plus RIR comptent",

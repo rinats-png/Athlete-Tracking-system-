@@ -7407,6 +7407,55 @@
     "reversed": "I genomsnitt var det den andra sidan i dina tidigare mätningar."
   },
   "formulaText": {
+    "vo2max_ml_kg_min": {
+      "formula": "Cooper-test: (sträcka i m − 504,9) / 44,73. 20 m shuttle run: 31,025 + 3,238·v − 3,248·A + 0,1536·v·A med v = 8 + 0,5·nivå (km/h) och A = ålder, från 18 år fast 18",
+      "note": "Cooper gäller 12-minuterslöpningen på plan, uppmätt bana; terräng och vind ändrar resultatet avsevärt, under 505 m finns inget värde. Shuttle run: inget värde utan ålder eller under 8 år; r = 0,71 (barn) och 0,90 (vuxna) mot uppmätt VO2max. Cooper-ekvationen bygger på data från 115 män i US Air Force, vuxendelen av shuttle run på åldern 18–50 år."
+    },
+    "peak_power_w": {
+      "formula": "60,7 × hopphöjd (cm) + 45,3 × kroppsmassa (kg) − 2055",
+      "note": "Framtagen på squat jump-data (SEE 355 W); för hopphöjden beskriver källan (jump-and-reach) ingen ansats, så ansatshoppet får inget värde; med CMJ-höjder i genomsnitt 2,7 % för högt. Utanför 15–90 cm ges inget värde — intervallet är appens rimlighetsgräns, inte källans."
+    },
+    "sjft_index": {
+      "formula": "(puls direkt efter belastning + puls efter 1 min vila) / totalt antal kast",
+      "note": "Lägre är bättre. Jämförbart endast med standardprotokollet (15/30/30 s, två partner).",
+      "reference": "Sterkowicz (1995), enligt Sterkowicz-Przybycień, Fukuda & Franchini (2019), Sports 7(8):194, doi:10.3390/sports7080194"
+    },
+    "swft_index": {
+      "formula": "(puls direkt efter belastning + puls efter 1 min vila) / totalt antal kast (brottning)",
+      "note": "Lägre är bättre. Egna referensvärden, kan inte bytas mot SJFT.",
+      "reference": "Samma uppbyggnad som SJFT; protokoll: Marković et al. (2022), PMC9465761"
+    },
+    "ftp_watt": {
+      "formula": "95 % av medeleffekten över 20 minuter",
+      "note": "Vanlig uppskattning av FTP, inte ett laboratorievärde. Borszcz et al. (2018): i genomsnitt knappt någon skillnad mot den individuella anaeroba tröskeln, men överensstämmelsegränser på omkring ±40 till ±60 W — inte utbytbara för den enskilde. Det beskriver validiteten, inte mätfelet mellan testdagar. KYDONs testanvisning innehåller inte uppvärmningens 5 minuter maximala del enligt Allen & Coggan.",
+      "reference": "Allen & Coggan — träning med effektmätare; prövning: Borszcz et al. (2018), Int J Sports Med 39(10):737–742"
+    },
+    "grip_score": {
+      "formula": "Medelvärde av greppstyrka per kroppsvikt och hängtid, vardera skalat till 0–100",
+      "note": "Ska ersättas av en belagd kombination av maximalstyrka och uthållighet i greppmuskulaturen, helst med idrottsspecifika referensvärden för kampsporter med grepp."
+    },
+    "run_economy_score": {
+      "formula": "Förhållandet mellan tävlingstempo och uppskattat tröskeltempo, skalat till 0–100",
+      "note": "Verklig löpekonomi är syreförbrukningen vid submaximal hastighet och kräver spiroergometri. Denna uppskattning ersätter den inte och är märkt därefter."
+    },
+    "bike_threshold_score": {
+      "formula": "FTP per kroppsvikt, skalat till 0–100",
+      "note": "W/kg vid tröskeln är etablerat; skalningen till 0–100 är appens fastställande och kräver en belagd referensgrupp."
+    },
+    "swim_technique_score": {
+      "formula": "Stroke index (taglängd × hastighet), skalat till 0–100",
+      "note": "Produkten är publicerad som stroke index (Post et al. 2023); skalningen till 0–100 är appens fastställande. Det är öppet om taglängden registreras per armcykel eller per armtag."
+    },
+    "fuel_carbs_g_per_kg": {
+      "formula": "Kolhydrat per dag efter belastningsnivå: 3–5 / 5–7 / 6–10 / 8–12 g per kg; protein 1,6–2,2 g per kg",
+      "note": "Intervall, inte mål. Hur nivån härleds ur träningsminuterna är fört som preliminärt under fuel_load_level. Proteinintervallet kommer från data om styrketräning (Morton); 2,2 är övre gränsen för konfidensintervallet, inte författarnas rekommendation. Thomas anger 1,2–2,0 g per kg.",
+      "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) för protein"
+    },
+    "run_vdot": {
+      "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v i m/min); andel = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / andel",
+      "note": "Aktuellt VDOT: bästa löppasset på minst 3 km de senaste 150 dagarna, med rörelsetid. Trail är undantaget. Värdet gäller för nivån i det pass det bygger på. Appens fastställanden: från 3 km, 150 dagar, även träningspass. Ett träningspass ger snarare ett för lågt värde, rörelsetid utan pauser snarare ett för högt.",
+      "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; ekvationerna återgivna i: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
+    },
     "one_rm_kg": {
       "reference": "Epley (1985); giltighetsgräns: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
       "formula": "Belastning × (1 + repetitioner / 30); en repetition är belastningen själv. I träningsloggen räknas repetitioner plus RIR",

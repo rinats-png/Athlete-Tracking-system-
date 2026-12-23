@@ -41,28 +41,35 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Cooper-Test: (Distanz in m − 504,9) / 44,73. 20-m-Shuttle-Run: 31,025 + 3,238·v − 3,248·A + 0,1536·v·A mit v = 8 + 0,5·Stufe (km/h) und A = Alter, ab 18 Jahren konstant 18',
     reference: 'Cooper (1968), JAMA 203(3):201–204; Léger, Mercier, Gadoury & Lambert (1988), J Sports Sci 6(2):93–101',
-    note: 'Cooper gilt für den 12-Minuten-Lauf auf ebener, vermessener Strecke; Gelände und Wind verändern das Ergebnis erheblich, unter 505 m gibt es keinen Wert. Shuttle-Run: ohne Alter oder unter 8 Jahren kein Wert; r = 0,71 (Kinder) bzw. 0,90 (Erwachsene) gegen die gemessene VO2max.',
+    note: 'Cooper gilt für den 12-Minuten-Lauf auf ebener, vermessener Strecke; Gelände und Wind verändern das Ergebnis erheblich, unter 505 m gibt es keinen Wert. Shuttle-Run: ohne Alter oder unter 8 Jahren kein Wert; r = 0,71 (Kinder) bzw. 0,90 (Erwachsene) gegen die gemessene VO2max. Die Cooper-Gleichung stammt aus Daten von 115 Männern der US Air Force, der Erwachsenenteil des Shuttle-Runs aus 18–50 Jahren.',
   },
   {
     metricKey: 'peak_power_w',
     source: 'published',
     formula: '60,7 × Sprunghöhe (cm) + 45,3 × Körpermasse (kg) − 2055',
     reference: 'Sayers et al. (1999)',
-    note: 'An Squat-Jump-Daten aufgestellt (SEE 355 W); mit CMJ-Höhen im Mittel 2,7 % zu hoch. Ausserhalb von 15–90 cm wird kein Wert geliefert — diese Spanne ist eine Plausibilitätsgrenze dieser App, nicht aus der Quelle.',
+    note: 'An Squat-Jump-Daten aufgestellt (SEE 355 W); für die Sprunghöhe beschreibt die Quelle (Jump-and-Reach) keinen Anlauf, der Anlaufsprung bekommt deshalb keinen Wert; mit CMJ-Höhen im Mittel 2,7 % zu hoch. Ausserhalb von 15–90 cm wird kein Wert geliefert — diese Spanne ist eine Plausibilitätsgrenze dieser App, nicht aus der Quelle.',
   },
   {
     metricKey: 'sjft_index',
     source: 'published',
     formula: '(HF direkt nach Belastung + HF nach 1 min Pause) / Gesamtzahl der Würfe',
-    reference: 'Sterkowicz — Special Judo Fitness Test',
+    reference: 'Sterkowicz (1995), nach Sterkowicz-Przybycień, Fukuda & Franchini (2019), Sports 7(8):194, doi:10.3390/sports7080194',
     note: 'Kleinerer Wert ist besser. Nur mit dem Standardprotokoll (15/30/30 s, zwei Partner) vergleichbar.',
+  },
+  {
+    metricKey: 'swft_index',
+    source: 'published',
+    formula: '(HF direkt nach Belastung + HF nach 1 min Pause) / Gesamtzahl der Würfe (Ringen)',
+    reference: 'Aufbau wie der SJFT; Protokoll: Marković et al. (2022), PMC9465761',
+    note: 'Kleinerer Wert ist besser. Eigene Referenzwerte, nicht mit dem SJFT austauschbar.',
   },
   {
     metricKey: 'ftp_watt',
     source: 'published',
     formula: '95 % der mittleren Leistung über 20 Minuten',
     reference: 'Allen & Coggan — Trainingsmethodik mit Leistungsmessung; Prüfung: Borszcz et al. (2018), Int J Sports Med 39(10):737–742',
-    note: 'Gebräuchliche Schätzung der FTP, kein Laborwert. Borszcz et al. (2018): im Mittel kaum Abweichung zur individuellen anaeroben Schwelle, aber Übereinstimmungsgrenzen von etwa ±40 bis ±60 W — für den Einzelnen nicht austauschbar. Das beschreibt die Gültigkeit, nicht den Messfehler zwischen Testtagen.',
+    note: 'Gebräuchliche Schätzung der FTP, kein Laborwert. Borszcz et al. (2018): im Mittel kaum Abweichung zur individuellen anaeroben Schwelle, aber Übereinstimmungsgrenzen von etwa ±40 bis ±60 W — für den Einzelnen nicht austauschbar. Das beschreibt die Gültigkeit, nicht den Messfehler zwischen Testtagen. KYDONs Testvorschrift enthält den 5-Minuten-Maximalabschnitt des Aufwärmens nach Allen & Coggan nicht.',
   },
 
   // --- Vorläufig: von dieser App festgelegt, noch zu ersetzen -------------
@@ -97,9 +104,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'swim_technique_score',
     source: 'provisional',
-    formula: 'Aus Zuglänge und Geschwindigkeit gebildeter Wirkungsgrad, auf 0–100 skaliert',
+    formula: 'Stroke Index (Zuglänge × Geschwindigkeit), auf 0–100 skaliert',
     reference: null,
-    note: 'Zu ersetzen durch einen belegten Schwimmwirkungsgrad. Zuglänge und Geschwindigkeit sind Rohwerte, ihre Verrechnung zu einem Technikwert ist hier gesetzt.',
+    note: 'Das Produkt ist als Stroke Index veröffentlicht (Post et al. 2023); die Skalierung auf 0–100 ist eine Festlegung dieser App. Offen ist, ob die Zuglänge je Armzyklus oder je Armzug erfasst wird.',
   },
   {
     metricKey: 'fatigue_index_percent',
@@ -127,7 +134,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Kohlenhydrate je Tag nach Belastungsstufe: 3–5 / 5–7 / 6–10 / 8–12 g je kg; Protein 1,6–2,2 g je kg',
     reference: 'Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) für Protein',
-    note: 'Spannen, keine Ziele. Wie die Stufe aus den Trainingsminuten entsteht, ist unter fuel_load_level als vorläufig geführt.',
+    note: 'Spannen, keine Ziele. Wie die Stufe aus den Trainingsminuten entsteht, ist unter fuel_load_level als vorläufig geführt. Das Proteinband stammt aus Daten zum Krafttraining (Morton); 2,2 ist der obere Rand des Vertrauensbereichs, keine Empfehlung der Autoren. Thomas nennt 1,2–2,0 g je kg.',
   },
   {
     metricKey: 'fuel_sport_carbs_g_per_kg',
@@ -140,8 +147,8 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     metricKey: 'run_vdot',
     source: 'published',
     formula: 'VO2 = −4,60 + 0,182258·v + 0,000104·v² (v in m/min); Anteil = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / Anteil',
-    reference: 'Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels\' Running Formula',
-    note: 'Aktueller VDOT: bester Lauf ab 3 km in den letzten 150 Tagen, mit Bewegungszeit. Trail ist ausgeschlossen. Der Wert gilt für das Niveau des Beleglaufs.',
+    reference: 'Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels\' Running Formula; Wiedergabe der Gleichungen: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028',
+    note: 'Aktueller VDOT: bester Lauf ab 3 km in den letzten 150 Tagen, mit Bewegungszeit. Trail ist ausgeschlossen. Der Wert gilt für das Niveau des Beleglaufs. Festlegungen dieser App: ab 3 km, 150 Tage, auch Trainingsläufe. Ein Trainingslauf ergibt eher einen zu niedrigen Wert, Bewegungszeit ohne Pausen eher einen zu hohen.',
   },
   {
     metricKey: 'run_race_riegel',

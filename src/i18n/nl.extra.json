@@ -7407,6 +7407,55 @@
     "reversed": "Gemiddeld was het in je eerdere metingen de andere kant."
   },
   "formulaText": {
+    "vo2max_ml_kg_min": {
+      "formula": "Coopertest: (afstand in m − 504,9) / 44,73. 20 m shuttle run: 31,025 + 3,238·v − 3,248·A + 0,1536·v·A met v = 8 + 0,5·trap (km/u) en A = leeftijd, vanaf 18 jaar vast 18",
+      "note": "Cooper geldt voor de 12-minutenloop op een vlak, opgemeten parcours; terrein en wind veranderen het resultaat aanzienlijk, onder 505 m is er geen waarde. Shuttle run: geen waarde zonder leeftijd of onder 8 jaar; r = 0,71 (kinderen) en 0,90 (volwassenen) tegenover gemeten VO2max. De Cooper-vergelijking komt uit gegevens van 115 mannen van de US Air Force, het volwassenendeel van de shuttle run uit de leeftijd 18–50 jaar."
+    },
+    "peak_power_w": {
+      "formula": "60,7 × spronghoogte (cm) + 45,3 × lichaamsmassa (kg) − 2055",
+      "note": "Opgesteld op squat-jumpgegevens (SEE 355 W); voor de spronghoogte beschrijft de bron (jump-and-reach) geen aanloop, daarom krijgt de aanloopsprong geen waarde; met CMJ-hoogtes gemiddeld 2,7 % te hoog. Buiten 15–90 cm wordt geen waarde gegeven — dat bereik is een plausibiliteitsgrens van deze app, niet uit de bron."
+    },
+    "sjft_index": {
+      "formula": "(hartslag direct na de belasting + hartslag na 1 min rust) / totaal aantal worpen",
+      "note": "Lager is beter. Alleen vergelijkbaar met het standaardprotocol (15/30/30 s, twee partners).",
+      "reference": "Sterkowicz (1995), volgens Sterkowicz-Przybycień, Fukuda & Franchini (2019), Sports 7(8):194, doi:10.3390/sports7080194"
+    },
+    "swft_index": {
+      "formula": "(hartslag direct na de belasting + hartslag na 1 min rust) / totaal aantal worpen (worstelen)",
+      "note": "Lager is beter. Eigen referentiewaarden, niet uitwisselbaar met de SJFT.",
+      "reference": "Zelfde opbouw als de SJFT; protocol: Marković et al. (2022), PMC9465761"
+    },
+    "ftp_watt": {
+      "formula": "95 % van het gemiddelde vermogen over 20 minuten",
+      "note": "Gebruikelijke schatting van de FTP, geen laboratoriumwaarde. Borszcz et al. (2018): gemiddeld nauwelijks verschil met de individuele anaerobe drempel, maar overeenkomstgrenzen van ongeveer ±40 tot ±60 W — voor het individu niet uitwisselbaar. Dit beschrijft de validiteit, niet de meetfout tussen testdagen. KYDONs testvoorschrift bevat het maximale deel van 5 minuten uit de warming-up van Allen & Coggan niet.",
+      "reference": "Allen & Coggan — trainen met een vermogensmeter; toetsing: Borszcz et al. (2018), Int J Sports Med 39(10):737–742"
+    },
+    "grip_score": {
+      "formula": "Gemiddelde van grijpkracht per lichaamsgewicht en hangtijd, elk geschaald naar 0–100",
+      "note": "Te vervangen door een onderbouwde combinatie van maximale kracht en uithouding van de grijpspieren, liefst met sportspecifieke referentiewaarden voor grijpvechtsporten."
+    },
+    "run_economy_score": {
+      "formula": "Verhouding van wedstrijdtempo tot geschat drempeltempo, geschaald naar 0–100",
+      "note": "Echte loopeconomie is het zuurstofverbruik bij submaximale snelheid en vraagt spiro-ergometrie. Deze benadering vervangt die niet en is als zodanig gemarkeerd."
+    },
+    "bike_threshold_score": {
+      "formula": "FTP per lichaamsgewicht, geschaald naar 0–100",
+      "note": "W/kg op de drempel is gevestigd; de schaling naar 0–100 is een keuze van deze app en heeft een onderbouwde referentiegroep nodig."
+    },
+    "swim_technique_score": {
+      "formula": "Stroke index (slaglengte × snelheid), geschaald naar 0–100",
+      "note": "Het product is gepubliceerd als stroke index (Post et al. 2023); de schaling naar 0–100 is een keuze van deze app. Open is of de slaglengte per armcyclus of per armslag wordt vastgelegd."
+    },
+    "fuel_carbs_g_per_kg": {
+      "formula": "Koolhydraten per dag naar belastingniveau: 3–5 / 5–7 / 6–10 / 8–12 g per kg; eiwit 1,6–2,2 g per kg",
+      "note": "Bandbreedtes, geen doelen. Hoe het niveau uit de trainingsminuten ontstaat, staat als voorlopig vermeld onder fuel_load_level. De eiwitband komt uit gegevens over krachttraining (Morton); 2,2 is de bovengrens van het betrouwbaarheidsinterval, geen aanbeveling van de auteurs. Thomas noemt 1,2–2,0 g per kg.",
+      "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) voor eiwit"
+    },
+    "run_vdot": {
+      "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v in m/min); aandeel = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / aandeel",
+      "note": "Actuele VDOT: beste loop vanaf 3 km in de laatste 150 dagen, met bewegingstijd. Trail is uitgesloten. De waarde geldt voor het niveau van de onderliggende loop. Keuzes van deze app: vanaf 3 km, 150 dagen, ook trainingslopen. Een trainingsloop geeft eerder een te lage waarde, bewegingstijd zonder pauzes eerder een te hoge.",
+      "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; vergelijkingen weergegeven in: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
+    },
     "one_rm_kg": {
       "reference": "Epley (1985); geldigheidsgrens: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
       "formula": "Last × (1 + herhalingen / 30); één herhaling is de last zelf. In het trainingslog tellen herhalingen plus RIR",

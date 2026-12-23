@@ -7407,6 +7407,55 @@
     "reversed": "On average in your earlier measurements it was the other side."
   },
   "formulaText": {
+    "vo2max_ml_kg_min": {
+      "formula": "Cooper test: (distance in m − 504.9) / 44.73. 20 m shuttle run: 31.025 + 3.238·v − 3.248·A + 0.1536·v·A with v = 8 + 0.5·stage (km/h) and A = age, fixed at 18 from 18 years on",
+      "note": "Cooper applies to the 12-minute run on a level, measured course; terrain and wind change the result considerably, below 505 m there is no value. Shuttle run: no value without age or under 8 years; r = 0.71 (children) and 0.90 (adults) against measured VO2max. The Cooper equation comes from data on 115 US Air Force men, the adult part of the shuttle run from ages 18–50."
+    },
+    "peak_power_w": {
+      "formula": "60.7 × jump height (cm) + 45.3 × body mass (kg) − 2055",
+      "note": "Derived from squat jump data (SEE 355 W); for jump height the source (jump-and-reach) describes no approach run, so the approach jump gets no value; with CMJ heights 2.7 % too high on average. No value is given outside 15–90 cm — this range is a plausibility limit of this app, not from the source."
+    },
+    "sjft_index": {
+      "formula": "(heart rate right after exercise + heart rate after 1 min rest) / total number of throws",
+      "note": "Lower is better. Comparable only with the standard protocol (15/30/30 s, two partners).",
+      "reference": "Sterkowicz (1995), as cited by Sterkowicz-Przybycień, Fukuda & Franchini (2019), Sports 7(8):194, doi:10.3390/sports7080194"
+    },
+    "swft_index": {
+      "formula": "(heart rate right after exercise + heart rate after 1 min rest) / total number of throws (wrestling)",
+      "note": "Lower is better. It has its own reference values and is not interchangeable with the SJFT.",
+      "reference": "Same structure as the SJFT; protocol: Marković et al. (2022), PMC9465761"
+    },
+    "ftp_watt": {
+      "formula": "95 % of the mean power over 20 minutes",
+      "note": "A common estimate of FTP, not a laboratory value. Borszcz et al. (2018): on average hardly any difference to the individual anaerobic threshold, but limits of agreement of about ±40 to ±60 W — not interchangeable for the individual. This describes validity, not the measurement error between test days. KYDON’s test instructions do not include the 5-minute maximal section of the Allen & Coggan warm-up.",
+      "reference": "Allen & Coggan — training with a power meter; validation: Borszcz et al. (2018), Int J Sports Med 39(10):737–742"
+    },
+    "grip_score": {
+      "formula": "Mean of grip strength per body weight and hang time, each scaled to 0–100",
+      "note": "To be replaced by an evidence-based combination of maximal strength and endurance of the grip muscles, ideally with sport-specific reference values for grappling sports."
+    },
+    "run_economy_score": {
+      "formula": "Ratio of race pace to estimated threshold pace, scaled to 0–100",
+      "note": "True running economy is oxygen consumption at submaximal speed and requires spiroergometry. This approximation does not replace it and is labelled accordingly."
+    },
+    "bike_threshold_score": {
+      "formula": "FTP per body weight, scaled to 0–100",
+      "note": "W/kg at threshold is established; the scaling to 0–100 is a choice of this app and needs a documented reference population."
+    },
+    "swim_technique_score": {
+      "formula": "Stroke index (stroke length × speed), scaled to 0–100",
+      "note": "The product is published as the stroke index (Post et al. 2023); the scaling to 0–100 is a choice of this app. It is open whether stroke length is recorded per arm cycle or per arm stroke."
+    },
+    "fuel_carbs_g_per_kg": {
+      "formula": "Carbohydrate per day by load level: 3–5 / 5–7 / 6–10 / 8–12 g per kg; protein 1.6–2.2 g per kg",
+      "note": "Ranges, not targets. How the level is derived from training minutes is listed as provisional under fuel_load_level. The protein band comes from strength-training data (Morton); 2.2 is the upper end of the confidence interval, not a recommendation by the authors. Thomas gives 1.2–2.0 g per kg.",
+      "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) for protein"
+    },
+    "run_vdot": {
+      "formula": "VO2 = −4.60 + 0.182258·v + 0.000104·v² (v in m/min); fraction = 0.8 + 0.1894393·e^(−0.012778·t) + 0.2989558·e^(−0.1932605·t); VDOT = VO2 / fraction",
+      "note": "Current VDOT: best run of 3 km or more in the last 150 days, using moving time. Trail runs are excluded. The value applies to the level of the run it comes from. Choices of this app: from 3 km, 150 days, training runs included. A training run tends to give a value that is too low, moving time without pauses one that is too high.",
+      "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; equations reproduced in: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
+    },
     "one_rm_kg": {
       "reference": "Epley (1985); validity limit: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
       "formula": "Load × (1 + repetitions / 30); a single repetition is the load itself. In the training log, repetitions plus RIR count",

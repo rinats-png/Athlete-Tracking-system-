@@ -7407,6 +7407,55 @@
     "reversed": "En promedio, en tus mediciones anteriores fue el otro lado."
   },
   "formulaText": {
+    "vo2max_ml_kg_min": {
+      "formula": "Test de Cooper: (distancia en m − 504,9) / 44,73. Carrera de ida y vuelta de 20 m: 31,025 + 3,238·v − 3,248·A + 0,1536·v·A con v = 8 + 0,5·etapa (km/h) y A = edad, fija en 18 a partir de los 18 años",
+      "note": "Cooper vale para la carrera de 12 minutos en un recorrido llano y medido; el terreno y el viento cambian mucho el resultado, por debajo de 505 m no hay valor. Ida y vuelta: sin edad o con menos de 8 años no hay valor; r = 0,71 (niños) y 0,90 (adultos) frente a la VO2max medida. La ecuación de Cooper procede de datos de 115 hombres de la US Air Force, la parte adulta de la ida y vuelta de los 18–50 años."
+    },
+    "peak_power_w": {
+      "formula": "60,7 × altura de salto (cm) + 45,3 × masa corporal (kg) − 2055",
+      "note": "Obtenida con datos de squat jump (SEE 355 W); para la altura, la fuente (jump-and-reach) no describe carrera previa, por eso el salto con carrera no recibe valor; con alturas de CMJ es de media un 2,7 % demasiado alta. Fuera de 15–90 cm no se da valor: ese margen es un límite de plausibilidad de esta aplicación, no de la fuente."
+    },
+    "sjft_index": {
+      "formula": "(frecuencia cardiaca justo tras el esfuerzo + tras 1 min de descanso) / número total de proyecciones",
+      "note": "Cuanto menor, mejor. Solo comparable con el protocolo estándar (15/30/30 s, dos compañeros).",
+      "reference": "Sterkowicz (1995), según Sterkowicz-Przybycień, Fukuda & Franchini (2019), Sports 7(8):194, doi:10.3390/sports7080194"
+    },
+    "swft_index": {
+      "formula": "(frecuencia cardiaca justo tras el esfuerzo + tras 1 min de descanso) / número total de proyecciones (lucha)",
+      "note": "Cuanto menor, mejor. Tiene sus propios valores de referencia y no es intercambiable con el SJFT.",
+      "reference": "Misma estructura que el SJFT; protocolo: Marković et al. (2022), PMC9465761"
+    },
+    "ftp_watt": {
+      "formula": "95 % de la potencia media durante 20 minutos",
+      "note": "Estimación habitual de la FTP, no un valor de laboratorio. Borszcz et al. (2018): de media casi sin diferencia con el umbral anaeróbico individual, pero límites de acuerdo de unos ±40 a ±60 W; no intercambiables para cada persona. Esto describe la validez, no el error de medida entre días de prueba. El protocolo de KYDON no incluye la parte máxima de 5 minutos del calentamiento de Allen & Coggan.",
+      "reference": "Allen & Coggan — entrenamiento con potenciómetro; comprobación: Borszcz et al. (2018), Int J Sports Med 39(10):737–742"
+    },
+    "grip_score": {
+      "formula": "Media de la fuerza de agarre por peso corporal y del tiempo en suspensión, cada una escalada a 0–100",
+      "note": "Debe sustituirse por una combinación fundamentada de fuerza máxima y resistencia de la musculatura de agarre, idealmente con valores de referencia propios de los deportes de agarre."
+    },
+    "run_economy_score": {
+      "formula": "Relación entre el ritmo de competición y el ritmo umbral estimado, escalada a 0–100",
+      "note": "La verdadera economía de carrera es el consumo de oxígeno a velocidad submáxima y requiere una espiroergometría. Esta aproximación no la sustituye y está marcada como tal."
+    },
+    "bike_threshold_score": {
+      "formula": "FTP por peso corporal, escalada a 0–100",
+      "note": "Los W/kg en el umbral están establecidos; la escala 0–100 es una decisión de esta aplicación y necesita una población de referencia fundamentada."
+    },
+    "swim_technique_score": {
+      "formula": "Stroke index (longitud de brazada × velocidad), escalado a 0–100",
+      "note": "El producto está publicado como stroke index (Post et al. 2023); la escala 0–100 es una decisión de esta aplicación. Queda por precisar si la longitud se registra por ciclo de brazos o por brazada."
+    },
+    "fuel_carbs_g_per_kg": {
+      "formula": "Hidratos de carbono al día según el nivel de carga: 3–5 / 5–7 / 6–10 / 8–12 g por kg; proteína 1,6–2,2 g por kg",
+      "note": "Márgenes, no objetivos. Cómo se obtiene el nivel a partir de los minutos de entrenamiento figura como provisional en fuel_load_level. El margen de proteína procede de datos de entrenamiento de fuerza (Morton); 2,2 es el extremo superior del intervalo de confianza, no una recomendación de los autores. Thomas indica 1,2–2,0 g por kg.",
+      "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) para la proteína"
+    },
+    "run_vdot": {
+      "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v en m/min); fracción = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / fracción",
+      "note": "VDOT actual: la mejor carrera de al menos 3 km de los últimos 150 días, con tiempo en movimiento. El trail queda excluido. El valor vale para el nivel de la carrera de la que procede. Decisiones de esta aplicación: desde 3 km, 150 días, también entrenamientos. Una carrera de entrenamiento tiende a dar un valor demasiado bajo; el tiempo en movimiento sin pausas, uno demasiado alto.",
+      "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; ecuaciones reproducidas en: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
+    },
     "one_rm_kg": {
       "reference": "Epley (1985); límite de validez: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
       "formula": "Carga × (1 + repeticiones / 30); una sola repetición es la carga misma. En el registro de entrenamiento cuentan las repeticiones más RIR",

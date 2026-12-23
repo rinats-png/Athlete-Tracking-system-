@@ -7407,6 +7407,55 @@
     "reversed": "I gennemsnit var det den anden side i dine tidligere målinger."
   },
   "formulaText": {
+    "vo2max_ml_kg_min": {
+      "formula": "Cooper-test: (distance i m − 504,9) / 44,73. 20 m shuttle run: 31,025 + 3,238·v − 3,248·A + 0,1536·v·A med v = 8 + 0,5·trin (km/t) og A = alder, fra 18 år fast 18",
+      "note": "Cooper gælder for 12-minutters løbet på en flad, opmålt strækning; terræn og vind ændrer resultatet betydeligt, under 505 m er der ingen værdi. Shuttle run: ingen værdi uden alder eller under 8 år; r = 0,71 (børn) og 0,90 (voksne) mod målt VO2max. Cooper-ligningen bygger på data fra 115 mænd i US Air Force, voksendelen af shuttle run på alderen 18–50 år."
+    },
+    "peak_power_w": {
+      "formula": "60,7 × springhøjde (cm) + 45,3 × kropsmasse (kg) − 2055",
+      "note": "Opstillet på squat jump-data (SEE 355 W); for springhøjden beskriver kilden (jump-and-reach) intet tilløb, så tilløbsspringet får ingen værdi; med CMJ-højder i gennemsnit 2,7 % for højt. Uden for 15–90 cm gives ingen værdi — intervallet er appens plausibilitetsgrænse, ikke kildens."
+    },
+    "sjft_index": {
+      "formula": "(puls lige efter belastning + puls efter 1 min pause) / samlet antal kast",
+      "note": "Lavere er bedre. Kun sammenlignelig med standardprotokollen (15/30/30 s, to partnere).",
+      "reference": "Sterkowicz (1995), efter Sterkowicz-Przybycień, Fukuda & Franchini (2019), Sports 7(8):194, doi:10.3390/sports7080194"
+    },
+    "swft_index": {
+      "formula": "(puls lige efter belastning + puls efter 1 min pause) / samlet antal kast (brydning)",
+      "note": "Lavere er bedre. Egne referenceværdier, kan ikke byttes ud med SJFT.",
+      "reference": "Samme opbygning som SJFT; protokol: Marković et al. (2022), PMC9465761"
+    },
+    "ftp_watt": {
+      "formula": "95 % af den gennemsnitlige effekt over 20 minutter",
+      "note": "Almindeligt skøn over FTP, ikke en laboratorieværdi. Borszcz et al. (2018): i gennemsnit næsten ingen forskel til den individuelle anaerobe tærskel, men overensstemmelsesgrænser på omkring ±40 til ±60 W — kan ikke erstatte hinanden for den enkelte. Det beskriver validiteten, ikke målefejlen mellem testdage. KYDONs testvejledning indeholder ikke opvarmningens 5 minutters maksimale del efter Allen & Coggan.",
+      "reference": "Allen & Coggan — træning med effektmåler; afprøvning: Borszcz et al. (2018), Int J Sports Med 39(10):737–742"
+    },
+    "grip_score": {
+      "formula": "Gennemsnit af grebsstyrke pr. kropsvægt og hængetid, hver skaleret til 0–100",
+      "note": "Skal erstattes af en dokumenteret kombination af maksimalstyrke og udholdenhed i grebsmuskulaturen, helst med idrætsspecifikke referenceværdier for kampsporter med greb."
+    },
+    "run_economy_score": {
+      "formula": "Forholdet mellem konkurrencetempo og skønnet tærskeltempo, skaleret til 0–100",
+      "note": "Ægte løbeøkonomi er iltforbruget ved submaksimal hastighed og kræver spiroergometri. Denne tilnærmelse erstatter den ikke og er mærket derefter."
+    },
+    "bike_threshold_score": {
+      "formula": "FTP pr. kropsvægt, skaleret til 0–100",
+      "note": "W/kg ved tærsklen er etableret; skaleringen til 0–100 er appens fastsættelse og kræver en dokumenteret referencegruppe."
+    },
+    "swim_technique_score": {
+      "formula": "Stroke index (taglængde × hastighed), skaleret til 0–100",
+      "note": "Produktet er offentliggjort som stroke index (Post et al. 2023); skaleringen til 0–100 er appens fastsættelse. Det er åbent, om taglængden registreres pr. armcyklus eller pr. armtag."
+    },
+    "fuel_carbs_g_per_kg": {
+      "formula": "Kulhydrat pr. dag efter belastningstrin: 3–5 / 5–7 / 6–10 / 8–12 g pr. kg; protein 1,6–2,2 g pr. kg",
+      "note": "Intervaller, ikke mål. Hvordan trinnet udledes af træningsminutterne, er opført som foreløbigt under fuel_load_level. Proteinintervallet stammer fra data om styrketræning (Morton); 2,2 er den øvre grænse af konfidensintervallet, ikke forfatternes anbefaling. Thomas angiver 1,2–2,0 g pr. kg.",
+      "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) for protein"
+    },
+    "run_vdot": {
+      "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v i m/min); andel = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / andel",
+      "note": "Aktuel VDOT: bedste løb på mindst 3 km inden for de sidste 150 dage, med bevægelsestid. Trailløb er udeladt. Værdien gælder for niveauet i det løb, den bygger på. Appens fastsættelser: fra 3 km, 150 dage, også træningsløb. Et træningsløb giver snarere en for lav værdi, bevægelsestid uden pauser snarere en for høj.",
+      "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; ligningerne gengivet i: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
+    },
     "one_rm_kg": {
       "reference": "Epley (1985); gyldighedsgrænse: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
       "formula": "Belastning × (1 + gentagelser / 30); én gentagelse er selve belastningen. I træningsloggen tæller gentagelser plus RIR",
