@@ -6480,6 +6480,7 @@
         "wrongView": "mauvaise vue",
         "romOutlier": "amplitude très différente des autres",
         "tempoOutlier": "durée très différente des autres",
+        "ambiguous": "impossible de savoir quels essais comptent : recommencez",
         "extra": "plus de {{max}} répétitions, inutile"
       },
       "doneTitle": "Référence enregistrée : {{name}}",
@@ -6972,6 +6973,7 @@
     "noSportHint": "KYDON suggère alors exactement les tests mesurés pour ta discipline."
   },
   "historyHome": {
+    "rateRenamed": "La série recommence : pour cet écran, l’application indique désormais {{now}} Hz au lieu de {{before}} Hz. Les mesures précédentes sont conservées, mais ne sont pas comparées aux nouvelles.",
     "eyebrow": "Historique",
     "title": "Évolution",
     "intro": "Chaque test dans le temps — en absolu et, quand c'est pertinent, en pourcentage.",

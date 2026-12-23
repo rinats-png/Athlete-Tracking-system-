@@ -18,6 +18,7 @@ import { timeTrialOf } from '../src/domain/targetPace'
 import { stationState } from '../src/domain/testDay'
 import { blockReport } from '../src/domain/trainingBlock'
 import { buildIcs } from '../src/lib/export/ics'
+import { formatDate } from '../src/lib/format'
 import { bodyWeightAt } from '../src/lib/store/localStore'
 
 /**
@@ -137,6 +138,15 @@ test('Körpergewicht: der Eintrag vom Messtag gilt', () => {
   expect(bodyWeightAt(data, noon())).toBe(80)
 })
 
+test('Tagesangaben erscheinen als dieser Tag, nicht als Folgetag (12 Uhr UTC ist ab UTC+12 morgen)', () => {
+  expect(formatDate(`${DAY}T12:00:00Z`, 'de')).toBe('15. Jan. 2026')
+  expect(formatDate(`${DAY}T12:00:00.000Z`, 'de')).toBe('15. Jan. 2026')
+  // Ein echter Zeitpunkt bleibt beim Ortstag.
+  expect(formatDate(noon(), 'de')).toBe('15. Jan. 2026')
+  process.env.TZ = 'America/New_York'
+  expect(formatDate(DAY, 'de')).toBe('15. Jan. 2026')
+})
+
 test.describe('Bildschirm in Neuseeland', () => {
   test.use({ timezoneId: 'Pacific/Auckland' })
 
@@ -154,5 +164,22 @@ test.describe('Bildschirm in Neuseeland', () => {
     await page.getByRole('button', { name: 'Korrektur speichern' }).click()
     await expect(page.getByText('Gespeichert.')).toBeVisible()
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].results[0].performedAt)).toBe(at)
+  })
+
+  test('Vorschau beim Nachtragen nimmt das Gewicht des Messtags, nicht das vom Folgetag', async ({ page }) => {
+    await openGuest(page)
+    await page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      s.athletes[0].biometrics = [
+        { id: 'w2', measuredOn: '2026-01-16', bodyWeightKg: 100, bodyFatPercent: null, createdAt: '2026-01-16T00:00:00.000Z' },
+        { id: 'w1', measuredOn: '2026-01-10', bodyWeightKg: 80, bodyFatPercent: null, createdAt: '2026-01-10T00:00:00.000Z' },
+      ]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+    })
+    await page.goto('/tests/back_squat_1rm', { waitUntil: 'domcontentloaded' })
+    await page.locator('#messdatum').fill(DAY)
+    await page.getByLabel(/^Gewicht/).fill('120')
+    await page.getByLabel(/^Wiederholungen/).fill('1')
+    await expect(page.locator('li:has(span.readout)', { hasText: 'Relativkraft' })).toContainText('1,50')
   })
 })

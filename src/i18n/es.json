@@ -2214,6 +2214,7 @@
     "close": "Entendido",
     "eyebrow": "Novedades",
     "items": {
+      "reactionRate": "Test de reacción: las pantallas de 50 o 75 Hz ahora se indican correctamente (antes 48 o 72 Hz). En esos dispositivos la serie comparativa empieza de nuevo; las mediciones anteriores se conservan.",
       "account": "Cuenta y sincronización: KYDON ahora se sincroniza solo con tu cuenta. Tus datos están guardados en servidores de la UE y al día en todos tus dispositivos. Puedes desactivarlo en el perfil; antes verás lo que deja de funcionar.",
       "design": "Nuevo diseño: tarjetas de cristal esmerilado con niveles, cifras mono para los valores medidos y transiciones más calmadas — claro y oscuro.",
       "energy": "Diario: nuevo campo «Energía durante la sesión» (1–5) junto a la alimentación y las molestias digestivas.",

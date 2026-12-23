@@ -39,7 +39,7 @@ import { REFERENCE_ALGO, REFERENCE_LIMITS, type ReferenceRepsV1, type ReferenceS
 
 export * from './referenceRecord'
 
-export type ReferenceReject = 'notCounted' | 'untimed' | 'lowQuality' | 'wrongView' | 'romOutlier' | 'tempoOutlier' | 'extra'
+export type ReferenceReject = 'notCounted' | 'untimed' | 'lowQuality' | 'wrongView' | 'romOutlier' | 'tempoOutlier' | 'ambiguous' | 'extra'
 
 export interface ReferenceAttempt {
   /** Laufende Nummer des Versuchs (1, 2, …) in der Reihenfolge der Bewegung. */
@@ -83,6 +83,37 @@ export interface ReferenceEvaluation {
 }
 
 /**
+ * Ausreißer schrittweise: Auffällig ist, wer weiter als `dev` vom Median der übrigen
+ * liegt. Verworfen wird nur der auffällige Versuch, der am weitesten vom Median aller
+ * liegt, dann wird neu gerechnet, solange genug übrig sind. Bei Gleichstand verschiedener
+ * Werte fallen alle Gleichen weg, wenn noch genug einige Versuche bleiben; sonst ist
+ * nicht zu entscheiden, welche gelten (`ambiguous`).
+ */
+function rejectOutliers(attempts: ReferenceAttempt[], reason: 'romOutlier' | 'tempoOutlier', value: (a: ReferenceAttempt) => number, dev: number) {
+  const min = REFERENCE_LIMITS.minReps
+  const same = (a: number, b: number) => Math.abs(a - b) <= 1e-9
+  for (;;) {
+    const cand = attempts.filter((a) => a.ok)
+    if (cand.length < min) return
+    const all = median(cand.map(value))
+    const off = cand.filter((a) => {
+      const others = median(cand.filter((x) => x !== a).map(value))
+      return others > 0 && Math.abs(value(a) - others) > dev * others
+    })
+    if (!off.length) return
+    const far = Math.max(...off.map((a) => Math.abs(value(a) - all)))
+    const worst = off.filter((a) => same(Math.abs(value(a) - all), far))
+    const unclear = worst.some((a) => !same(value(a), value(worst[0]))) && cand.length - worst.length < min
+    // Gleiche Werte einzeln verwerfen (dazwischen wird neu gerechnet), verschiedene gemeinsam.
+    const out = unclear ? cand : worst.every((a) => same(value(a), value(worst[0]))) ? worst.slice(0, 1) : worst
+    for (const a of out) {
+      a.ok = false
+      a.reason = unclear ? 'ambiguous' : reason
+    }
+  }
+}
+
+/**
  * Versuche der Aufnahme bewerten. `reps` und `skipped` stammen aus dem Zähler
  * (`RepState`), `views` aus der Ansichtsschätzung je Bild (optional).
  */
@@ -108,17 +139,8 @@ export function evaluateReference(input: { reps: readonly Rep[]; skipped?: reado
       if (inRep.length && inRep.filter((v) => v.view === input.view).length / inRep.length < L.minViewShare) reject(a, 'wrongView')
     }
   }
-  // Ausreißer gegen den Median der übrigen brauchbaren Versuche, ohne den geprüften (robust bei 3–5 Werten).
-  const cand = attempts.filter((a) => a.ok)
-  if (cand.length >= L.minReps) {
-    for (const a of cand) {
-      const others = cand.filter((x) => x !== a)
-      const romMed = median(others.map((x) => x.romDeg))
-      const totMed = median(others.map((x) => x.totalS as number))
-      if (romMed > 0 && Math.abs(a.romDeg - romMed) > L.romDev * romMed) reject(a, 'romOutlier')
-      else if (totMed > 0 && Math.abs((a.totalS as number) - totMed) > L.timeDev * totMed) reject(a, 'tempoOutlier')
-    }
-  }
+  rejectOutliers(attempts, 'romOutlier', (a) => a.romDeg, L.romDev)
+  rejectOutliers(attempts, 'tempoOutlier', (a) => a.totalS as number, L.timeDev)
   const ok = attempts.filter((a) => a.ok)
   for (const a of ok.slice(L.maxReps)) reject(a, 'extra')
   const usable = ok.slice(0, L.maxReps).map((a) => a.rep as Rep)

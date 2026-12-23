@@ -198,3 +198,19 @@ const norm = (s: string | null | undefined) => (s ?? '').trim().toLowerCase().re
 export function sameDevice(a: string | null | undefined, b: string | null | undefined): boolean {
   return norm(a) !== '' && norm(a) === norm(b)
 }
+
+/** Früher gemeldete Rate bei Bildschirmen, die in Wahrheit 50 oder 75 Hz haben (M-C78). */
+const RENAMED_HZ: Record<number, number> = { 50: 48, 75: 72 }
+
+/**
+ * Beginnt die Reihe neu, nur weil die Bildrate jetzt richtig benannt ist? Ja, wenn eine
+ * andere Messung bis auf 48 statt 50 (72 statt 75) Hz dieselbe Geräteangabe trägt.
+ * Umgedeutet wird nichts: 48 und 72 Hz gibt es auch wirklich.
+ */
+export function rateRenamed(device: string | null | undefined, others: readonly (string | null | undefined)[]): { now: number; before: number } | null {
+  const now = Number(/ · (\d+) Hz · /.exec(device ?? '')?.[1])
+  const before = RENAMED_HZ[now]
+  if (!before) return null
+  const old = device!.replace(` · ${now} Hz · `, ` · ${before} Hz · `)
+  return others.some((o) => sameDevice(o, old)) ? { now, before } : null
+}

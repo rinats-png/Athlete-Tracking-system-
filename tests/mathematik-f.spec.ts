@@ -170,6 +170,26 @@ test.describe('B-53b Auswahl der Referenzwiederholungen', () => {
     expect(why(ev([70, 90, 100].map((romDeg, i) => mkRep(i + 1, { romDeg }))))).toEqual(['romOutlier', null, null])
   })
 
+  const byRom = (roms: number[]) => why(ev(roms.map((romDeg, i) => mkRep(i + 1, { romDeg }))))
+  test('B-53b schwache Versuche verderben die guten nicht: der größte Abweichler zuerst, dann neu rechnen', () => {
+    const O = 'romOutlier'
+    expect(byRom([50, 50, 100, 100, 100])).toEqual([O, O, null, null, null])
+    expect(byRom([50, 100, 100])).toEqual([O, null, null])
+    expect(byRom([55, 58, 95, 100, 102])).toEqual([O, O, null, null, null])
+    expect(byRom([100, 100, 100, 100, 100])).toEqual([null, null, null, null, null])
+    const d = why(ev([0.4, 0.4, 1, 1, 1].map((upS, i) => mkRep(i + 1, { phase1S: upS, upS }))))
+    expect(d).toEqual(['tempoOutlier', 'tempoOutlier', null, null, null])
+  })
+  test('B-53b Gleichstand zweier Lager wird nicht still entschieden', () => {
+    const X = 'ambiguous'
+    for (const roms of [[50, 50, 100, 100], [80, 80, 110, 110], [50, 75, 100], [70, 130, 100, 100]]) {
+      const e = ev(roms.map((romDeg, i) => mkRep(i + 1, { romDeg })))
+      expect([why(e), e.enough], String(roms)).toEqual([roms.map(() => X), false])
+    }
+    // Gleichstand mit mindestens drei einigen Versuchen dazwischen ist eindeutig: beide fallen weg.
+    expect(byRom([100, 100, 100, 74, 126])).toEqual([null, null, null, 'romOutlier', 'romOutlier'])
+  })
+
   test('B-53b Referenz: Mittel, Unsicherheit aus Einzelfehler oder halber Spannweite, Rundung; Vergleich', () => {
     const roms = [88, 92, 97]
     const rs = roms.map((romDeg, i) => mkRep(i + 1, { romDeg, topDeg: 170, bottomDeg: 170 - romDeg, phase1S: 1 + 0.1 * i, upS: 0.8, concentricS: 0.8, eccentricS: 1 + 0.1 * i }))

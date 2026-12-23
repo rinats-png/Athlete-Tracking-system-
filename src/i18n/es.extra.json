@@ -6480,6 +6480,7 @@
         "wrongView": "vista incorrecta",
         "romOutlier": "el rango de movimiento difiere mucho de los demás",
         "tempoOutlier": "la duración difiere mucho de las demás",
+        "ambiguous": "no está claro qué intentos valen: repite la grabación",
         "extra": "más de {{max}} repeticiones, no necesario"
       },
       "doneTitle": "Referencia registrada: {{name}}",
@@ -6972,6 +6973,7 @@
     "noSportHint": "KYDON sugiere entonces exactamente los tests que se miden en tu disciplina."
   },
   "historyHome": {
+    "rateRenamed": "La serie empieza de nuevo: para esta pantalla la app indica ahora {{now}} Hz en lugar de {{before}} Hz. Las mediciones anteriores se conservan, pero no se comparan con las nuevas.",
     "eyebrow": "Historial",
     "title": "Evolución",
     "intro": "Cada test a lo largo del tiempo — en absoluto y, donde tiene sentido, en porcentaje.",

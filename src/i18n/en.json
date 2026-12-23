@@ -2214,6 +2214,7 @@
     "close": "Got it",
     "eyebrow": "What's new",
     "items": {
+      "reactionRate": "Reaction test: screens with 50 or 75 Hz are now named correctly (previously 48 or 72 Hz). On such devices the comparison series starts again; earlier measurements are kept.",
       "account": "Account and sync: KYDON now syncs with your account on its own. Your data is backed up on servers in the EU and up to date on all your devices. You can turn this off in your profile — you will see first what stops working.",
       "design": "New design: frosted-glass cards with layers, mono digits for measured values and calmer transitions — light and dark.",
       "energy": "Diary: new field “Energy during the session” (1–5) next to fuelling and gut symptoms.",
