@@ -213,7 +213,7 @@ export function BottomNav({
             >
               <Icon size={22} strokeWidth={isActive ? 2.2 : 1.8} />
             </span>
-            <span className={cn('max-w-full text-center text-[10px] leading-[1.1] hyphens-manual [overflow-wrap:anywhere] min-[390px]:text-[11px]', isActive ? 'font-semibold text-accent-text' : 'text-ink-muted')}>
+            <span className={cn('max-w-full text-center text-[10px] leading-[1.1] hyphens-auto [overflow-wrap:anywhere] min-[390px]:text-[11px]', isActive ? 'font-semibold text-accent-text' : 'text-ink-muted')}>
               {t(`nav.short.${key}`)}
             </span>
           </button>

@@ -62,7 +62,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
             onChange={(e) => set(k, e.target.value === '' ? null : Number(e.target.value))}
             aria-label={t(`stage.result.${k}`)}
             data-testid={`finish-${k}`}
-            className="readout w-[56px] [appearance:textfield] bg-transparent text-center font-display text-[28px] leading-none font-semibold outline-none [&::-webkit-inner-spin-button]:appearance-none"
+            className="readout h-11 w-[56px] [appearance:textfield] bg-transparent text-center font-display text-[28px] leading-none font-semibold outline-none [&::-webkit-inner-spin-button]:appearance-none"
           />
           <button type="button" aria-label={t('stage.result.more', { field: t(`stage.result.${k}`) })} onClick={() => set(k, Math.min(RESULT_LIMITS[k].max, (v ?? 0) + 1))} data-testid={`finish-plus-${k}`} className="grid size-[44px] shrink-0 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><Plus size={18} aria-hidden /></button>
         </span>

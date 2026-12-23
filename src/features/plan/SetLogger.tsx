@@ -704,7 +704,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             <li key={i} className="rounded-md border border-line p-3" data-testid={`setlog-part-${i}`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="font-display text-[15px] font-semibold" data-testid={`setlog-name-${i}`}>
+                  <p className="hyphens-auto font-display text-[15px] font-semibold" data-testid={`setlog-name-${i}`}>
                     {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 align-middle text-[12px] text-accent-text" data-testid={`setlog-superset-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
                     {c.name}
                   </p>

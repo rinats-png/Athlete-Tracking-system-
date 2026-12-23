@@ -661,7 +661,7 @@ function SessionPlayer() {
           </div>
           <div role="radiogroup" aria-label={t('adapt.feedbackQ')} data-testid="player-feedback">
             <span className="label-tag">{t('adapt.feedbackQ')}</span>
-            <div className="mt-1.5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,2.7em),1fr))] gap-[8px]">
+            <div className="mt-1.5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,2.7em),1fr))] gap-[6px]">
               {[1, 2, 3, 4, 5].map((n) => (
                 <button key={n} type="button" role="radio" aria-checked={feedback === n} data-testid={`player-feedback-${n}`} onClick={() => setFeedback(feedback === n ? null : n)} className={cn('flex min-h-11 min-w-0 flex-col items-center justify-center rounded-md border px-[4px] text-[12px] leading-tight', feedback === n ? 'border-accent bg-accent text-accent-ink' : 'border-line')}>
                   <span className="text-[15px]">{n}</span>

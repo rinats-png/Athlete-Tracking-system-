@@ -42,7 +42,7 @@ export function WorkoutSummaryScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const location = useLocation()
-  const { trainingBlocks } = useAppData()
+  const { trainingBlocks, storageBlocked } = useAppData()
   const s = (location.state as SummaryState | null) ?? null
   if (!s) return <EmptyState title={t('workout.summary.title')} body={t('workout.summary.lost')} action={<Link to="/plan" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('workout.summary.toTraining')}</Link>} />
 
@@ -60,11 +60,13 @@ export function WorkoutSummaryScreen() {
     ...(s.hr ? [{ label: t('workout.summary.hr'), value: `${s.hr.avg}/${s.hr.max}`, testId: 'summary-hr' }] : []),
   ]
 
+  const day = new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' })
   return (
     <div data-testid="workout-summary" className="pb-24">
       {/* Blickfang: gespeicherte Einheit als dunkle Wertkarte; die Werte stehen auf einer Achse. */}
       <div className="deep-card mt-2 p-[22px]">
-        <p className="eyebrow">{t('workout.summary.saved', { date: new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' }) })}</p>
+        <p className="eyebrow">{/* Bei vollem Speicher steht oben «nicht sicher gespeichert»; hier dann nur der Tag. */}
+          {storageBlocked ? day : t('workout.summary.saved', { date: day })}</p>
         <h1 className="mt-1 text-[32px] leading-[1.12] font-bold">{s.title}</h1>
         <div className="mt-4 grid grid-cols-3 gap-x-3 gap-y-4">
           {tiles.slice(0, 6).map((x) => (
