@@ -3,10 +3,9 @@ import { Geraet, KernServer } from './syncKern'
 import { USER, filledStore } from './syncServer'
 
 /**
- * Bekannte Reste von Stufe 1 (docs/sync/RESTE-STUFE1.md): Lagen, in denen heute etwas still verloren geht. Jeder Fall
- * ist die kürzeste gefundene Abfolge aus `sync-zufall`. `test.fail`: Er wird rot, sobald die Regel gilt; dann fällt die
- * Markierung weg. Gemeinsam ist allen: Zwei Geräte legen denselben Tag an, bevor sie voneinander wissen, und dazu
- * kommt eine verlorene Antwort oder ein Abbruch. Gegen den nachgebauten Server: keine Abnahme.
+ * Früher bekannte Reste von Stufe 1 (docs/sync/RESTE-STUFE1.md, «Gelöst»): Zwei Geräte legen denselben Tag an, bevor sie
+ * voneinander wissen, und dazu kommt eine verlorene Antwort oder ein Abbruch. Jeder Fall ist die kürzeste gefundene
+ * Abfolge aus `sync-zufall`. Gegen den nachgebauten Server: keine Abnahme.
  */
 const DAY = '2026-12-05'
 const NOW = `${DAY}T08:00:00.000Z`
@@ -76,7 +75,6 @@ class Lage {
 
 for (const wahl of ['mine', 'theirs'] as const) {
   test(`derselbe Tag zugleich, danach geht eine Antwort verloren (${wahl === 'mine' ? 'hier' : 'dort'}): kein Wert verschwindet still`, async () => {
-    test.fail()
     const lage = await Lage.neu(71, 72)
     await lage.zugleich(0)
     await lage.ohneAntwort(1, 'lost')
@@ -86,7 +84,6 @@ for (const wahl of ['mine', 'theirs'] as const) {
   })
 
   test(`derselbe Tag zugleich, danach schliesst jemand die App vor der Antwort (${wahl === 'mine' ? 'hier' : 'dort'}): kein Wert verschwindet still`, async () => {
-    test.fail()
     const lage = await Lage.neu(72, 71)
     await lage.zugleich(1)
     await lage.ohneAntwort(1, 'stopAfter')

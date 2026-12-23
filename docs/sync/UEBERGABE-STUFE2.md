@@ -40,7 +40,7 @@ Aufträge: P0-D (Punkte 1 und 2), P0-F (Punkt 3). Punkt 1 und 3 berühren `sync.
 - **Zu erweitern:** Gesundheitseinträge; Personenlöschung mit Einträgen, die das Gerät nicht kennt; Widerruf bei offener Frage; unlesbares Dokument; Sicherungen als erlaubter Ort; «Rückgängig»; zwei bis fünf Geräte; verspätete Antworten; Kontowechsel; Wiederherstellung aus einer Sicherung.
 - **Zusicherungen:** Jeder getippte Wert ist aktuell, in Kenntnis davon ersetzt, Teil einer offenen Frage oder in einer Sicherung. Eine Zeile wird nur gelöscht, wenn ihr Inhalt unter der bleibenden Kennung steht oder ein Mensch es auslöste. Kein «abgeglichen» bei Abweichung ohne offene Frage. Ein Gerät ändert: null Fragen.
 - **2000 neue Startwerte** zählen erst danach, mit neuem Zahlenbereich. Benutzt sind: bis 54000, 100000 bis 101000, 7000000 bis 7001000, 8000000 bis 8001000, 9000000 bis 9001000, 9100000 bis 9100500, 9200000 bis 9200400. Saaten sind nur innerhalb einer Fassung des Prüffalls vergleichbar.
-- Solange die Tagesregel fehlt, bleiben Startwerte rot (RESTE-STUFE1, 1 bis 3). Der Wächter darf dafür nicht weicher werden.
+- Solange die Tagesregel fehlt, bleiben Startwerte rot (RESTE-STUFE1, Zeile 3). Der Wächter darf dafür nicht weicher werden.
 
 ## 4. «Nicht mehr in deinem Bestand»
 

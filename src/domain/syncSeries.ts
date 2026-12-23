@@ -205,12 +205,12 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
          * es seither jemand selbst eingetragen. Also fragen; im Konto steht es bis zur Antwort nicht.
          */
         for (const [id, entry] of mine) {
-          const old = done.has(id) ? undefined : [...read.values()].find((r) => r.value === null && r.day === String(entry.day) && r.id !== id && !mine.has(r.id) && marks.get(`diary/${r.id}`)?.gone && typeof base[`diary/${r.id}`]?.[1] === 'object')
+          const old = done.has(id) ? undefined : [...read.values()].find((r) => r.value === null && !r.own && r.day === String(entry.day) && r.id !== id && !mine.has(r.id) && marks.get(`diary/${r.id}`)?.gone && typeof base[`diary/${r.id}`]?.[1] === 'object')
           const there = read.get(id)
           const known = there?.value ? sharedOf('diary', there.value) : base[`diary/${id}`]?.[1]
           if (!old || there?.value === null || typeof known === 'string') continue
           const from = base[`diary/${old.id}`][1] as Record<string, string>
-          const fields = [...fieldsOf('diary', entry)].flatMap(([k, v]) => (from[k] === hashOf(v) && (known?.[k] !== from[k] || (there?.own && !old.own)) ? [k] : []))
+          const fields = [...fieldsOf('diary', entry)].flatMap(([k, v]) => (from[k] === hashOf(v) && (known?.[k] !== from[k] || there?.own) ? [k] : []))
           if (fields.length === 0) continue
           done.add(id)
           const ask = (theirs: Entry | null, open: string[], revision: number) => conflicts.push({ athleteId: own.id, area, id, fields: open, theirs, mineGone: false, markN: 1, revision })

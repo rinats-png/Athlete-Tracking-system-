@@ -145,7 +145,9 @@ export function learned(area: RecordArea, theirs: Entry | undefined, base: Share
   if (later) {
     for (const key of new Set([...Object.keys(old), ...Object.keys(sent)])) {
       const now = there.has(key) ? hashOf(there.get(key)) : undefined
-      if (sent[key] === OPEN || old[key] === OPEN || sent[key] === old[key] || now === sent[key]) continue
+      if (old[key] === OPEN || sent[key] === old[key] || now === sent[key]) continue
+      // Offen gesendet, und dort steht nicht mehr das Alte: Die Frage ist angekommen, also bleibt sie offen.
+      if (sent[key] === OPEN && now === old[key]) continue
       out[key] = OPEN
       changed = true
     }

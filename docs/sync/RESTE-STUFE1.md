@@ -1,12 +1,10 @@
 # Bekannte Reste von Stufe 1
 
-Was der Prüfcommit Stufe 1 bewusst nicht löst. Jede Zeile hat einen Prüffall, bis auf Zeile 9 mit `test.fail`: Er wird rot, sobald die Lage gelöst ist. Alles gegen den nachgebauten Server gemessen, keine Abnahme.
+Was der Prüfcommit Stufe 1 bewusst nicht löst. Zeile 1 und 2 sind gelöst (siehe unten). Jede andere hat einen Prüffall, bis auf Zeile 9 mit `test.fail`: Er wird rot, sobald die Lage gelöst ist. Alles gegen den nachgebauten Server gemessen, keine Abnahme.
 **Still** heisst: Etwas geht verloren oder kommt zurück, ohne dass jemand gefragt wird.
 
 | Nr. | Lage | Was der Nutzer erlebt | Still? | Prüffall |
 |---|---|---|---|---|
-| 1 | Zwei Geräte tragen denselben Tag ein, bevor sie voneinander wissen. Beide senden im selben Augenblick, und danach geht eine Antwort des Servers verloren. | Das zweite Gerät fragt, zeigt aber nur noch einen der zwei Werte oder gar keinen. Je nach Antwort ist einer der Werte weg, oder beide. | **ja** | `bekannte-reste`, «Antwort verloren» (zwei Fälle) |
-| 2 | Wie 1, aber die App wird vor der Antwort geschlossen. | Dasselbe. | **ja** | `bekannte-reste`, «schliesst jemand die App» (zwei Fälle) |
 | 3 | Derselbe Tag auf zwei oder drei Geräten, dazu mehrere Störungen, Änderungen oder Antworten in ungünstiger Reihenfolge. | Je nach Fall: Ein Wert ist weg. Ein geleerter Wert steht wieder da. Ein ganzer Tag fehlt. Es heisst «abgeglichen», obwohl hier ein Eintrag fehlt. Eine Frage hat keinen Inhalt. | **ja** | `sync-zufall`, «bekannter Rest» (sechs Startwerte) |
 | 4 | Derselbe Tag auf zwei Geräten, einer enthält nur Angaben, die unter die Einwilligung fallen, und die Einwilligung wird widerrufen. | Im Konto stehen für den Tag zwei Zeilen. Am Bildschirm fehlt nichts; mit erneuter Einwilligung ist es wieder eine. | nein | `widerruf-tag`, «nur Schlaf» |
 | 5 | Denselben Gesundheitseintrag (zum Beispiel ein Symptom) ändern zwei Geräte. | Die spätere Geräteuhr gewinnt, die andere Fassung ist weg. | **ja** | `datenregeln`, «beide ändern denselben Eintrag» |
@@ -22,9 +20,14 @@ Was der Prüfcommit Stufe 1 bewusst nicht löst. Jede Zeile hat einen Prüffall,
 
 ## Wie oft
 
-Zeilen 1 bis 3 haben dieselbe Wurzel: Jeder Tag bekommt auf jedem Gerät eine eigene Kennung, und zwei Kennungen müssen zusammenfinden. Der Zufallslauf stört viel öfter als ein Mensch. Dort sind von 30 bekannten Startwerten auf `21dcdd1a` 21 rot und 9 grün; in der gezielten Suche mit zwei Geräten, einem Tag und einem Feld waren es 10 von 2731 Abfolgen. Eine Häufigkeit im Alltag folgt daraus nicht.
-Rot sind: 8000520, 8000037, 8000087, 8000717, 52098, 52357, 52463, 52477, 9000028, 9000054, 9000129, 9000217, 9000255, 9000329, 9000477, 9000689, 9000695, 9100009, 9100098, 9100345, 9100453.
+Zeile 3 hat dieselbe Wurzel wie die gelösten Zeilen 1 und 2: Jeder Tag bekommt auf jedem Gerät eine eigene Kennung, und zwei Kennungen müssen zusammenfinden. Der Zufallslauf stört viel öfter als ein Mensch. Dort sind von 30 bekannten Startwerten auf `21dcdd1a` 21 rot und 9 grün; in der gezielten Suche mit zwei Geräten, einem Tag und einem Feld waren es 10 von 2731 Abfolgen. Eine Häufigkeit im Alltag folgt daraus nicht. Mit der Behebung zu 1 und 2 sind es noch 18 rote; auf 1200 frischen Startwerten 16 statt 17, keiner neu.
+Rot sind: 8000520, 8000037, 8000087, 8000717, 52098, 52463, 52477, 9000028, 9000054, 9000129, 9000217, 9000255, 9000329, 9000477, 9000695, 9100009, 9100098, 9100345.
 
-## Spur zu 1 und 2 (nicht verfolgt)
+## Gelöst: Zeile 1 und 2
 
-Das Gerät, dessen Antwort ausblieb, hat seine Zeile schon mit der fremden zusammengelegt und die Frage gestellt. Beim nächsten Abgleich schreibt es über die bleibende Zeile einen **leeren** Wert, während die Frage noch offen ist. Danach zeigt die Frage «leer» statt des Werts des anderen Geräts. Wer hier ansetzt: `separate` und die Zusammenlegung zweier Kennungen in `src/lib/supabase/sync.ts`.
+Zwei Geräte legten denselben Tag an, bevor sie voneinander wussten, sendeten zugleich, und eine Antwort ging verloren oder die App wurde vorher geschlossen. Danach zeigte die Frage nur einen der zwei Werte oder keinen. Zwei Stellen:
+
+- `learned` (`src/domain/syncMerge.ts`): Ein Feld, das als «offen» gesendet war, galt beim nächsten Lauf als geklärt. Steht dort nicht mehr das Alte, ist die Frage angekommen und bleibt offen.
+- `reconcileSeries` (`src/domain/syncSeries.ts`): Die eigene, eben gesendete Löschung der zweiten Zeile wurde für die Löschung eines anderen gehalten und erzeugte eine Frage ohne Wert.
+
+Prüffälle: `bekannte-reste`, vier Fälle ohne Markierung. Gegen den nachgebauten Server, keine Abnahme.

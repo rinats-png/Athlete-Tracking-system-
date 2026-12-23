@@ -655,7 +655,7 @@ for (const vorher of ['beide neu', 'dort ersetzt, hier geändert'] as const) {
  * ist. Rot, sobald er hält: Dann fällt die Zeile weg. Gilt nur, solange `play` dieselben Zufallszahlen gleich verbraucht.
  */
 for (const [saat, art] of [
-  [52357, 'ein eingetragener Wert ist still weg'],
+  [52463, 'ein eingetragener Wert ist still weg'],
   [8000087, 'ein geleerter Wert ist still wieder da'],
   [8000037, 'ein ganzer Tag verschwindet'],
   [8000520, '«abgeglichen», obwohl hier ein Eintrag fehlt'],
