@@ -949,6 +949,36 @@ Vorhandene Fälle der betroffenen Dateien: grün, soweit gelaufen; zwei Läufe e
 **Nicht geprüft:** Team, Gesundheitsangaben, Dateiablage mit echten Dateien, Safari und Firefox, der gehostete Dienst, `ai_consents` auf dem Server
 (bleibt nach dem Entwurf stehen), weitere Ablagen des Browsers nach L1.
 
+## Zweitschrift je Fassung an `b672f1e1`: Nein
+
+Fälle: `tests/fremdpruefung-zweitschrift.spec.ts`.
+
+| Nr. | Schwere | Befund | Nachstellen |
+|---|---|---|---|
+| Z2 | mittel, still, **neu** | Nach dem Aktualisieren bleibt die Zweitschrift unter dem alten Schlüssel `current` liegen und wird nie nachgeführt. Löscht jemand danach eine Person, stehen Name und Angaben dort weiter, ohne dass es jemand erfährt. Auf `e850eea8` war sie überschrieben. Dasselbe gilt für jede spätere Fassung, weil jede ihren eigenen Schlüssel hat (gelesen). Widerruf, Kontolöschung und Gerät leeren räumen alle Schlüssel | Z2, Gegenlauf auf `e850eea8` grün |
+| Z3a | mittel, **still** | Im neueren Reiter gelöscht, danach im älteren noch bearbeitet: Die spätere Eingabe ist weg, ohne Sicherung. Umgekehrt (dort gelöscht, hier später geändert) bleibt sie. Der Kommentar in `joinOlder` nennt es als Absicht («was hier gelöscht ist, bleibt es»), aber kein Prüffall und keine Grenze im Zweig sagt, dass dabei eine Eingabe verloren geht | Z3a |
+| Z1 | leicht | Auf einem anderen Gerät gelöscht, dessen Uhr vor dem Anlegen des Eintrags steht: Beim Zusammenführen kommt eine Messung zurück, und zwar auf allen Geräten. Mit richtiger Uhr nicht, bei Einheiten auch mit falscher nicht | Z1 «geht nach», mit einer Uhr von 2020 |
+
+**Hält:** Ohne Z3a 20 000 Zufallsabfolgen mit neuem und altem Reiter ohne Fund (Tage, Einheiten, Löschungen), geprüft an der reinen Regel. Dass
+eine Löschung ohne Marke zurückkommt, steht im Zweig als bekannte Grenze.
+
+## Nachladen an `60ebbc06`: V5 und V8 behoben, Nein wegen V9
+
+33 von 33 Fällen grün (V1 bis V8, `auslieferung`, `nachladen-vorrat`, `abnahme-ladezeit`). Unsere Fälle sind dort unverändert übernommen.
+
+**V9, mittel:** Fehlte beim ersten Besuch das **Startpaket** selbst (`/assets/index-….js`, 404 ein Jahr haltbar), bleibt die Seite danach weiss,
+auch wenn die Datei längst wieder da ist: zweimal neu geladen und einmal neu geöffnet, dreimal nichts. Das Startpaket holt der Browser, nicht
+`bausteine.ts`; ein Service Worker ist beim ersten Besuch noch nicht da. Beim Stil des Startpakets hilft erst das zweite Neuladen. Ohne die Haltbarkeit
+(`KYDON_FREI=1`) startet beides sofort. Verloren geht nichts, aber der Nutzer hat keine Ansicht und keinen Hinweis, bis eine neue Fassung mit anderem Dateinamen
+kommt. Offen wie bei V5/V8: ob der Auslieferungsdienst die Frist auf ein 404 legt. Nachstellen: `fremdpruefung-nachladen404.spec.ts`, V9.
+
+## Kasse an `97fee6d5`: K6 behoben, von uns kein offener Mangel mehr
+
+Echter lokaler Stapel, `stripe-webhook` aus `97fee6d5` (sonst gleich mit `17b52735`), Anbieter nachgestellt. Geht die Zeile an ein Abo eines
+anderen Kunden über, zieht `stripe_customer_id` mit, und `billing-portal` öffnet diesen Kunden (beides gemessen). Alle Fälle aus
+`scripts/fremdpruefung/kasse-echt.mjs` erfüllt, 56 Prüffälle des Zweigs grün. **Nicht geprüft:** der echte Zahlungsanbieter, auch nicht dessen
+Testmodus. Dafür ist das keine Abnahme.
+
 ## Tagesregel (Entwurf) an `72afc76f`: Regeln tragen, Migration `20261223100000` so nicht einspielen
 
 Echter lokaler Stapel, Migration eingespielt, die heutige App ohne Listen aus demselben Stand. So stünde es zwischen Migration und
@@ -1062,7 +1092,7 @@ beendet mit vertauschten Ereignissen (K8). 113 vorhandene Fälle grün.
 **Nicht geprüft:** der echte Anbieter und sein Testmodus, wie er auf Listen eines gelöschten Kunden antwortet, die Kasse im Browser, Gutscheine der
 Trainerstufen, Erstattungen von Abos. Das Portal selbst habe ich für K6 nicht geöffnet: Belegt ist der falsche Kunde in der Zeile, der Rest ist gelesen.
 
-## V5/V8: noch nicht nachprüfbar
+## V5/V8: noch nicht nachprüfbar (überholt, siehe `60ebbc06`)
 
 `cloud/b-nachladen-klein` steht am 23.12. weiter auf `b27c19ad`; eine Behebung liegt dort nicht vor.
 

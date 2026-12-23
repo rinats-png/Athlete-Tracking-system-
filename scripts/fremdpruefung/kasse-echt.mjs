@@ -1,5 +1,5 @@
-// kasse-echt.mjs <zugang.env> – prüft die Kasse (`17b52735`) am lokalen Stapel, nur 127.0.0.1.
-// Vorher: `scripts/cloud/zahlung/aufbau.sh 17b52735 <ordner>` von `ccae8b3d`; danach dessen Anbieter durch
+// kasse-echt.mjs <zugang.env> – prüft die Kasse (`97fee6d5`) am lokalen Stapel, nur 127.0.0.1.
+// Vorher: `scripts/cloud/zahlung/aufbau.sh 97fee6d5 <ordner>` von `ccae8b3d`; danach dessen Anbieter durch
 // `kasse-anbieter.mjs` ersetzen (gleicher Port), denn jener kennt weder Kunden noch offene Kassen.
 import { execFileSync } from 'node:child_process'
 import { createHmac } from 'node:crypto'
@@ -55,6 +55,7 @@ await subsVon(abo('spaet', k, 'cus_a')); s = await hook('checkout.session.comple
 // Nachprüfung 17b52735: die übergegangene Zeile gehört zum Kunden, an dem das laufende Abo hängt (Portal, Kündigen).
 k = await konto(); await kunde(k, 'cus_1', 'cus_2'); await subsVon(abo('a', k, 'cus_1'), abo('b', k, 'cus_2')); await hook('customer.subscription.updated', abo('a', k, 'cus_1')); await upd(abo('a', k, 'cus_1', 'canceled'))
 pruef('K6 Kunde der übergegangenen Zeile', sql(`select stripe_subscription_id like 'b-%', stripe_customer_id from entitlements where user_id='${k.id}'`), 't|cus_2')
+await fn('billing-portal', k, {}); pruef('K6 das Portal öffnet den Kunden mit dem laufenden Abo', JSON.stringify((await stand()).log.filter((x) => JSON.stringify(x).includes('billing_portal')).at(-1) ?? null).match(/cus_\w+/)?.[0] ?? null, 'cus_2')
 // Erst übergegangen, dann wird das erste wieder bezahlt, dann endet das zweite: der Zugang bleibt.
 k = await konto(); await kunde(k, 'cus_a'); await subsVon(abo('a', k, 'cus_a'), abo('b', k, 'cus_a')); await hook('customer.subscription.updated', abo('a', k, 'cus_a')); await upd(abo('a', k, 'cus_a', 'unpaid')); await upd(abo('a', k, 'cus_a')); const zw = zeilen(k); await upd(abo('b', k, 'cus_a', 'canceled')); pruef('K7 hin und zurück', [zw, zeilen(k)], ['athlete_plus:active:b:-', 'athlete_plus:active:a:-'])
 // Beide enden kurz nacheinander, die Ereignisse kommen vertauscht: kein Zugang ohne Zahlung.

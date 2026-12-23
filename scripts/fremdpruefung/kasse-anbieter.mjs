@@ -6,7 +6,7 @@ http.createServer((req, res) => { let b = ''; req.on('data', (c) => (b += c)); r
   const url = new URL(req.url, 'http://x'), path = url.pathname, m = req.method, cu = url.searchParams.get('customer')
   if (path === '/_set') { const j = JSON.parse(b); if (j.reset) { subs = {}; sessions = {}; customers = {}; idem = {}; fail = {}; log = [] } Object.assign(subs, j.subs || {}); Object.assign(sessions, j.sessions || {}); Object.assign(customers, j.customers || {}); if (j.fail) fail = j.fail; return send(res, 200, {}) }
   if (path === '/_log') return send(res, 200, { subs, sessions, customers, log })
-  const f = Object.fromEntries(new URLSearchParams(b)); log.push(`${m} ${path}`)
+  const f = Object.fromEntries(new URLSearchParams(b)); log.push(`${m} ${path}${path.includes("billing_portal") ? ` ${f.customer}` : ""}`)
   const bad = Object.entries(fail).find(([k]) => `${m} ${path}`.startsWith(k)); if (bad) return send(res, bad[1], { error: { code: 'x' } })
   if (path === '/v1/customers/search') { const u = /user_id'\]:'([^']+)/.exec(url.searchParams.get('query'))?.[1]; return send(res, 200, { data: Object.values(customers).filter((c) => c.user === u) }) }
   if (path === '/v1/customers') { const k = req.headers['idempotency-key']; idem[k] ??= `cus_n${++n}`; customers[idem[k]] = { id: idem[k], user: f['metadata[user_id]'] }; return send(res, 200, customers[idem[k]]) }
