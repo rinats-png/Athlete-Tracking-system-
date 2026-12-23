@@ -29,6 +29,12 @@ Zyklusdaten führt. Zeiten setzt der Server, der Verlauf bleibt stehen. Schreibe
 - **Immer frei:** Lesen, Löschen, als gelöscht vermerken. In der verschlüsselten Schicht darf der Vermerk höchstens 4 KB tragen, die App hält darin Widerrufe fest.
   In Dokument und Tagebuch darf er nichts Gesundheitsnahes **neu** mitbringen, und Wiederbeleben braucht die Zusage für alles darin (Gegenprüfung Nr. 2).
 - **Jeder Widerruf** wird vermerkt, auch ein zweiter ohne offene Zusage. Sonst hebt eine Zusage ohne Netz, die nur den ersten kennt, den zweiten auf (Gegenprüfung Nr. 3).
+- **Person gelöscht:** Ihre Zusage endet mit (`ended_by = person_deleted`), auf jedem Weg und auch, wenn jemand anders im Team löscht. Solange der Löschvermerk
+  steht (90 Tage), antwortet eine Zusage `deleted`. Kommt die Person zurück, wird neu gefragt: Das Gerät muss das Ende nennen, wie bei einem Widerruf.
+  Beim Löschen der Kontodaten verschwinden diese Zeilen, Widerrufe bleiben (Fremdprüfung, G3).
+  Grenze: Gab es beim Löschen keine offene Zusage, steht auch kein Ende da. Nach den 90 Tagen nähme der Server eine uralte Zusage ohne Netz an.
+- **Sperrreihenfolge** überall gleich: Dokument, Zusage, Einträge. Vorher konnte ein Widerruf mit 500 scheitern, wenn gleichzeitig ein vermerkter Eintrag
+  wiederbelebt wurde (Verklemmung). Wird eine Person gerade geändert, bekommt ein Wiederbeleben 409 mit `hint: retry`.
 - **Abweisung statt Weglassen:** 403, `hint: consent_required`, `details: health` oder `sensitive`.
 
 ## 2. Fassungsgrenze
@@ -73,7 +79,9 @@ Lokaler Stapel, 23.12.2026, frisch gebaut. App-Bauten: alte App (Schema 42, `ori
 |---|---|
 | Beide Migrationen je zweimal, mit und ohne B | ohne Fehler |
 | Rückbau wörtlich aus den Dateien | ohne Fehler; danach bleibt nur `health_layer_consents` stehen (Absicht: Nachweis) |
-| `tests/real/srv1/srv1.test.mjs` mit B `990d8d98` | **38 von 38**, keine Verklemmung im Protokoll |
+| `tests/real/srv1/srv1.test.mjs` mit B `990d8d98` | **42 von 42**, viermal auf frischem Stapel, keine Verklemmung im Protokoll |
+| Person löschen (H5, N4) und Wiederbeleben gegen Widerruf (N5) vor der Behebung | je rot: Zusage gilt nach allen drei Löschwegen weiter; Widerruf scheitert an `40P01` |
+| Korrigierte App nach der Behebung, `abgleich` nur die Löschfälle | 6 von 7; rot 20b, wie unten auch ohne SRV-1 |
 | Dasselbe vorab ohne `20261224120000` und mit B `59860090` | 24 grün, **9 rot** wie erwartet: Z1, Z2, Z4 je Tabelle und P1 |
 | Die vier Punkte der Gegenprüfung vor der Behebung | je rot: Z5 (zwei Tabellen), C2, C3, C4; dazu W3 mit zwei Stunden **nachgehender** Uhr an der echten App |
 | Schutz des Widerrufs zusammen mit dem Entwurf «Eingangszeit» (Nr. 6); Rückbau | Z-Fälle 10 von 10; Rückbau ohne Rest |
@@ -96,14 +104,14 @@ Für diesen Lauf in der Arbeitskopie geändert: Säanfragen mit Fassungskopf, be
 **Kosten:** `check_app_version` rund 0,4 ms je Aufruf. Ein Dokument von 2,5 MB mit 9501 Werten kostet beim Schreiben grob 0,1 bis 0,3 s zusätzlich (Auszug je rund 95 ms, neu und alt).
 
 **Nicht gemessen:** gehosteter Dienst; V4 (Teamtrainer) gegen die echte Prüfung; wie sich die App bei 403 `health` verhält (keine App schreibt den Nachweis);
-die Regel `health` mit einer echten App; Last mit vielen Geräten zugleich.
+die Regel `health` mit einer echten App; `einwilligung`, `zusage` und die alte App nach der Behebung von G3 (vorher grün); Last mit vielen Geräten zugleich.
 
 ## 5. Was die App braucht (nur beschrieben, `sync.ts` und `client.ts` nicht angefasst)
 
 1. **Vor der ersten Auslieferung:** Kopf `kydon-schema/<n>` und Hinweis zum Aktualisieren (liegt auf `cloud/umbau-fassungswechsel`). Ohne ihn zählt jedes Gerät als alt.
 2. Einmal am Tag `rpc/note_app_version`, sonst zählt ein Gerät, das nur liest, als alt.
 3. `403` mit `consent_required`: nichts verwerfen, nicht wiederholen, Einwilligung neu erfragen. Heute erschiene nur «Das hat nicht geklappt».
-4. **Nachweis:** vor dem ersten Schreiben je Person `grant_health_consent`, nur nach ausdrücklicher Handlung. Antwort `withdrawn`: Widerruf übernehmen und neu fragen.
+4. **Nachweis:** vor dem ersten Schreiben je Person `grant_health_consent`, nur nach ausdrücklicher Handlung. Antwort `withdrawn`: Widerruf übernehmen und neu fragen; `deleted`: die Person ist gelöscht, nichts schreiben.
 5. **Widerruf der letzten Kategorie:** zuerst wie heute lokal löschen, dann `withdraw_health_consent`. Einzelne Kategorien wie bisher im Chiffrat.
 6. **Andere Geräte:** `health_layer_consents` vor dem Schreiben lesen. Was vor dem letzten Widerruf (`ended_at`) zugesagt war, gilt als widerrufen. Sonst
    schriebe ein zweites Gerät nach einer neuen Zusage Widerrufenes wieder hin; der Server erkennt das nicht.

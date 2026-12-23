@@ -300,6 +300,39 @@ test('H4 neue Textfassung: alte Zusage gilt nicht mehr, neue löst sie ab, Verla
   psql(`select public.set_consent_rule('health', true, '{${VERSION}}')`)
 })
 
+const vermerken = (k, a, kopf) => ruf(k, 'PATCH', `/athlete_documents?owner_id=eq.${k.id}&athlete_id=eq.${a}`, { deleted_at: new Date().toISOString() }, kopf)
+async function personWeg(k, a) {
+  const revision = Number(psql(`select revision from public.athlete_documents where owner_id='${k.id}' and athlete_id='${a}'`))
+  const health = JSON.parse(psql(`select coalesce(json_agg(json_build_object('id', entry_id, 'at', updated_at)), '[]') from public.health_entries where owner_id='${k.id}' and athlete_id='${a}'`))
+  return rpc(k, 'delete_person', { p_owner: k.id, p_athlete_id: a, p_expected: revision, p_seen: 1e9, p_health: health, p_device: 'p' })
+}
+const verlauf = (k, a) => psql(`select string_agg(coalesce(ended_by, 'gilt'), ',' order by id) from public.health_layer_consents where owner_id='${k.id}' and athlete_id='${a}'`)
+const lebend = (k, a) => Number(psql(`select count(*) from public.health_entries where owner_id='${k.id}' and athlete_id='${a}' and deleted_at is null`))
+test('H5 Person gelöscht: ihre Zusage endet auf jedem Weg, die der anderen gilt weiter; eine alte Zusage ohne Netz öffnet sie nicht wieder', async () => {
+  const k = await konto()
+  const wege = { rpc: () => personWeg(k, 'rpc'), vermerk: () => vermerken(k, 'vermerk'), entfernt: () => ruf(k, 'DELETE', `/athlete_documents?owner_id=eq.${k.id}&athlete_id=eq.entfernt`) }
+  for (const a of [...Object.keys(wege), 'bleibt']) { await dok(k, a, { results: [] }); await zusagen(k, a); assert.equal((await gesund(k, a, 'x')).status, 201) }
+  const enden = {}
+  for (const [a, weg] of Object.entries(wege)) { const r = await weg(); assert.equal(r.status, 200, JSON.stringify(r.body)); enden[a] = verlauf(k, a) }
+  assert.deepEqual(enden, { rpc: 'person_deleted', vermerk: 'person_deleted', entfernt: 'person_deleted' })
+  assert.equal(verlauf(k, 'bleibt'), 'gilt')
+  assert.equal((await zusagen(k, 'rpc')).body.status, 'deleted', 'gelöscht: keine neue Zusage')
+  assert.equal((await gesund(k, 'rpc', 'spaet')).status, 403); assert.equal(lebend(k, 'rpc'), 0)
+  // Kommt die Person zurück, wird neu gefragt; das Gerät muss das Ende kennen.
+  assert.equal((await ruf(k, 'PATCH', `/athlete_documents?owner_id=eq.${k.id}&athlete_id=eq.rpc`, { deleted_at: null })).body.length, 1)
+  const z = (await zusagen(k, 'rpc')).body
+  assert.equal(z.status, 'withdrawn'); assert.equal((await zusagen(k, 'rpc', z.withdrawn_at)).body.status, 'ok')
+  assert.equal((await gesund(k, 'rpc', 'x')).status, 200); assert.equal(lebend(k, 'rpc'), 1)
+})
+test('H6 Kontodaten gelöscht: von gelöschten Personen bleibt kein Nachweis, ein Widerruf schon', async () => {
+  const k = await konto()
+  for (const a of ['a', 'b', 'c']) { await dok(k, a, {}); await zusagen(k, a) }
+  await vermerken(k, 'a'); await widerrufen(k, 'c')
+  psql(`select public.begin_account_deletion('${k.id}')`)
+  psql(`delete from public.athlete_documents where owner_id='${k.id}'; delete from public.accounts where id='${k.id}'`)
+  assert.equal(psql(`select string_agg(athlete_id || ':' || coalesce(ended_by, 'gilt'), ',' order by id) from public.health_layer_consents where owner_id='${k.id}'`), 'c:withdrawn')
+})
+
 // --- Gleichzeitigkeit --------------------------------------------------------------------------------------------
 /** Eine Sitzung an der Datenbank, die als dieses Konto schreibt und offen bleibt. */
 function sitzung(k) {
@@ -330,6 +363,38 @@ test('N2 50 Läufe Schreiben gegen Widerruf: nie bleibt etwas, nie eine Verklemm
     assert.equal(r[2].status, 200, JSON.stringify(r[2].body)); assert.equal(zeilen(k, 'a'), 0)
   }))
   assert.deepEqual(Object.keys(stand).filter((s) => !['200', '201', '403'].includes(s)), [], JSON.stringify(stand))
+})
+const verklemmt = () => Number(execFileSync('sh', ['-c', 'docker logs srv1_db 2>&1 | grep -c "deadlock detected" || true'], { encoding: 'utf8' }))
+test('N4 80 Läufe Person löschen gegen Schreiben, Zusage und Widerruf: gelöscht heisst nichts lebt und nichts gilt, nie eine Verklemmung', async () => {
+  const vorher = verklemmt(), stand = {}
+  for (let runde = 0; runde < 8; runde++) await Promise.all(Array.from({ length: 10 }, async (_, i) => {
+    const k = await konto()
+    await dok(k, 'a', {}); await zusagen(k, 'a'); await gesund(k, 'a', 'x'); await gesund(k, 'a', 't', { deleted_at: new Date().toISOString() })
+    const wo = `/health_entries?owner_id=eq.${k.id}`
+    const r = await Promise.all([
+      i % 2 ? personWeg(k, 'a') : vermerken(k, 'a'), gesund(k, 'a', 'x', { payload: 'v1.a' }), gesund(k, 'a', 'neu'), ruf(k, 'PATCH', `${wo}&entry_id=eq.x`, { payload: 'v1.b' }),
+      ruf(k, 'PATCH', `${wo}&entry_id=eq.t`, { deleted_at: null }), zusagen(k, 'a'), ...(i % 3 ? [] : [widerrufen(k, 'a')]),
+    ])
+    const weg = i % 2 ? r[0].body.status : r[0].status
+    stand[weg] = (stand[weg] ?? 0) + 1
+    assert.ok(r.every((x) => x.status < 500), JSON.stringify(r.map((x) => [x.status, x.body?.message])))
+    if (weg === 200 || weg === 'ok') assert.deepEqual([lebend(k, 'a'), verlauf(k, 'a').includes('gilt')], [0, false], JSON.stringify(r.map((x) => x.status)))
+  }))
+  assert.equal(verklemmt() - vorher, 0, 'Verklemmungen'); assert.ok(stand[200] && stand.ok, JSON.stringify(stand))
+})
+test('N5 150 Läufe Wiederbeleben ohne Nutzlast gegen Widerruf: nie eine Verklemmung', async () => {
+  const vorher = verklemmt()
+  await Promise.all(Array.from({ length: 10 }, async () => {
+    const k = await konto()
+    let gesehen = null
+    for (let i = 0; i < 15; i++) {
+      await zusagen(k, 'a', gesehen); await gesund(k, 'a', 'x', { deleted_at: new Date().toISOString() })
+      const [, w] = await Promise.all([ruf(k, 'PATCH', `/health_entries?owner_id=eq.${k.id}`, { deleted_at: null }), widerrufen(k, 'a')])
+      assert.equal(w.status, 200, JSON.stringify(w.body)); gesehen = w.body.withdrawn_at
+      assert.equal(zeilen(k, 'a'), 0)
+    }
+  }))
+  assert.equal(verklemmt() - vorher, 0)
 })
 test('N3 gesundheitsnah: der Widerruf wartet auf den laufenden Schreiber, danach geht nichts mehr', async () => {
   const k = await konto()

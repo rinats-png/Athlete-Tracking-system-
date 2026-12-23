@@ -44,12 +44,12 @@ create table if not exists public.health_layer_consents (
   version    text,
   granted_at timestamptz,
   ended_at   timestamptz,
-  -- 'withdrawn' = Widerruf, 'replaced' = durch die Zusage zu einer neuen Textfassung abgelöst.
+  -- 'withdrawn' = Widerruf, 'replaced' = durch die Zusage zu einer neuen Textfassung abgelöst, 'person_deleted' = Person gelöscht.
   ended_by   text,
   constraint health_layer_consents_athlete_len check (char_length(athlete_id) between 1 and 80),
   constraint health_layer_consents_version_len check (version is null or char_length(version) between 1 and 20),
   constraint health_layer_consents_open check (ended_at is not null or (version is not null and granted_at is not null)),
-  constraint health_layer_consents_ended check ((ended_at is null) = (ended_by is null) and (ended_by is null or ended_by in ('withdrawn', 'replaced')))
+  constraint health_layer_consents_ended check ((ended_at is null) = (ended_by is null) and (ended_by is null or ended_by in ('withdrawn', 'replaced', 'person_deleted')))
 );
 comment on table public.health_layer_consents is
   'Nachweis (Art. 7 Abs. 1 DSGVO): für diese Person darf eine verschlüsselte Zweitschrift der Gesundheitsschicht im Konto liegen. Ohne Kategorie. Zeiten setzt der Server; Verlauf bleibt stehen.';
@@ -63,11 +63,16 @@ create policy health_layer_consents_select_own on public.health_layer_consents
 revoke all on table public.health_layer_consents from public, anon, authenticated;
 grant select on table public.health_layer_consents to authenticated;  -- schreiben nur über die beiden Funktionen unten
 
+-- SPERRREIHENFOLGE, überall dieselbe, sonst verklemmen sich Löschen, Widerruf und Schreiben:
+--   1. Dokument der Person (Löschen: ganz; Zusage, Widerruf und neuer Eintrag: geteilt)   2. Zusage   3. Einträge, Freigaben
+-- `delete_person` sperrt die Einträge, bevor sein Auslöser die Zusage beendet. Darum halten Schreiber die Zusage nur mit
+-- KEY SHARE: Das Beenden wartet nicht auf sie. Der Widerruf nimmt FOR UPDATE und wartet.
+
 -- --- Zusagen und widerrufen -------------------------------------------------------------
 --
--- `p_seen_withdrawal`: der letzte Widerruf (`ended_at`), den das Gerät kennt, sonst leer. So hebt eine Zusage, die ohne
--- Netz gegeben wurde, keinen Widerruf auf, von dem das Gerät nichts weiss.
--- Antwort `status`: ok · same · withdrawn (unbekannter Widerruf, `withdrawn_at` steht dabei) · version · age
+-- `p_seen_withdrawal`: das letzte Ende (`ended_at` eines Widerrufs oder einer Löschung), das das Gerät kennt, sonst leer.
+-- So hebt eine Zusage, die ohne Netz gegeben wurde, nichts auf, von dem das Gerät nichts weiss.
+-- Antwort `status`: ok · same · withdrawn (unbekanntes Ende, `withdrawn_at` steht dabei) · deleted (Person gelöscht) · version · age
 create or replace function public.grant_health_consent(
   p_athlete_id text, p_version text, p_age_confirmed boolean, p_seen_withdrawal timestamptz default null
 ) returns jsonb
@@ -83,9 +88,13 @@ begin
   if not exists (select 1 from public.consent_rules r where r.area = 'health' and p_version = any (r.versions)) then
     return jsonb_build_object('status', 'version');
   end if;
+  perform 1 from public.athlete_documents d where d.owner_id = v_uid and d.athlete_id = p_athlete_id for share;
   perform pg_advisory_xact_lock(hashtextextended('kydon-zusage:' || v_uid::text || ':' || p_athlete_id, 0));
+  if exists (select 1 from public.athlete_documents d where d.owner_id = v_uid and d.athlete_id = p_athlete_id and d.deleted_at is not null) then
+    return jsonb_build_object('status', 'deleted');
+  end if;
   select max(c.ended_at) into v_last from public.health_layer_consents c
-   where c.owner_id = v_uid and c.athlete_id = p_athlete_id and c.ended_by = 'withdrawn';
+   where c.owner_id = v_uid and c.athlete_id = p_athlete_id and c.ended_by in ('withdrawn', 'person_deleted');
   if v_last is distinct from p_seen_withdrawal then
     return jsonb_build_object('status', 'withdrawn', 'withdrawn_at', v_last);
   end if;
@@ -117,7 +126,9 @@ declare
   v_shares integer;
 begin
   if v_uid is null then raise exception 'nicht angemeldet' using errcode = '42501'; end if;
+  perform 1 from public.athlete_documents d where d.owner_id = v_uid and d.athlete_id = p_athlete_id for share;
   perform pg_advisory_xact_lock(hashtextextended('kydon-zusage:' || v_uid::text || ':' || p_athlete_id, 0));
+  perform 1 from public.health_layer_consents c where c.owner_id = v_uid and c.athlete_id = p_athlete_id and c.ended_at is null for update;
   update public.health_layer_consents c set ended_at = clock_timestamp(), ended_by = 'withdrawn'
    where c.owner_id = v_uid and c.athlete_id = p_athlete_id and c.ended_at is null returning c.ended_at into v_at;
   delete from public.health_entries h where h.owner_id = v_uid and h.athlete_id = p_athlete_id;
@@ -135,13 +146,31 @@ $$;
 revoke execute on function public.withdraw_health_consent(text) from public, anon;
 grant execute on function public.withdraw_health_consent(text) to authenticated;
 
+-- Ist eine Person gelöscht, gilt ihre Zusage nicht weiter, gleich auf welchem Weg und wer im Team löscht. Kommt sie zurück,
+-- wird neu gefragt. Den Verlauf hält die Zeile fest: Eine Löschung ist kein Widerruf.
+create or replace function public.end_person_health_consent()
+returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if tg_op <> 'DELETE' and new.deleted_at is null then return null; end if;
+  update public.health_layer_consents c set ended_at = clock_timestamp(), ended_by = 'person_deleted'
+   where c.owner_id = old.owner_id and c.athlete_id = old.athlete_id and c.ended_at is null;
+  return null;
+end;
+$$;
+revoke execute on function public.end_person_health_consent() from public, anon, authenticated;
+drop trigger if exists athlete_documents_end_health_consent on public.athlete_documents;
+create trigger athlete_documents_end_health_consent after update of deleted_at or delete on public.athlete_documents
+  for each row when (old.deleted_at is null) execute function public.end_person_health_consent();
+
 -- Sind die Daten eines Kontos gelöscht, gilt keine Zusage weiter. Widerrufe bleiben bis zum Ende des Anmeldekontos.
 create or replace function public.end_health_consents()
 returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  delete from public.health_layer_consents c where c.owner_id = old.id and c.ended_at is null;
+  delete from public.health_layer_consents c where c.owner_id = old.id and (c.ended_at is null or c.ended_by = 'person_deleted');
   return null;
 end;
 $$;
@@ -189,7 +218,7 @@ language plpgsql security definer set search_path = ''
 as $$
 begin
   if auth.uid() is not null then
-    perform 1 from public.health_layer_consents c where c.owner_id = auth.uid() and c.ended_at is null order by c.id for share;
+    perform 1 from public.health_layer_consents c where c.owner_id = auth.uid() and c.ended_at is null order by c.id for key share;
   end if;
   return null;
 end;
@@ -202,6 +231,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare
   v_new jsonb := to_jsonb(new) - 'payload';
+  v_old jsonb := case when tg_op = 'UPDATE' then to_jsonb(old) - 'payload' end;
   v_gone boolean := v_new ->> 'deleted_at' is not null;  -- health_shares hat die Spalte nicht: immer lebend
 begin
   -- Ohne angemeldeten Nutzer schreibt der Server selbst (Migrationen, Wartung).
@@ -211,10 +241,21 @@ begin
   if tg_op = 'UPDATE' then
     -- Kein neuer Inhalt und nichts wieder zum Leben erweckt.
     if new.payload = old.payload and new.owner_id = old.owner_id and new.athlete_id = old.athlete_id
-       and (v_gone or to_jsonb(old) - 'payload' ->> 'deleted_at' is null) then return new; end if;
+       and (v_gone or v_old ->> 'deleted_at' is null) then return new; end if;
+  end if;
+  -- Neu angelegt wird nur, solange niemand die Person gerade löscht. Danach zählt der Stand nach dem Warten.
+  if tg_op = 'INSERT' then
+    perform 1 from public.athlete_documents d where d.owner_id = new.owner_id and d.athlete_id = new.athlete_id for share;
+  elsif v_old ->> 'deleted_at' is not null or new.athlete_id <> old.athlete_id then
+    -- Wiederbeleben und Umhängen halten den Eintrag schon; auf das Dokument zu warten hiesse Verklemmung. Also nochmals versuchen lassen.
+    begin
+      perform 1 from public.athlete_documents d where d.owner_id = new.owner_id and d.athlete_id = new.athlete_id for share nowait;
+    exception when lock_not_available then
+      raise sqlstate 'PT409' using message = 'Person wird gerade geändert', detail = 'health', hint = 'retry';
+    end;
   end if;
   perform 1 from public.health_layer_consents c join public.consent_rules r on r.area = 'health' and c.version = any (r.versions)
-   where c.owner_id = new.owner_id and c.athlete_id = new.athlete_id and c.ended_at is null for share of c;
+   where c.owner_id = new.owner_id and c.athlete_id = new.athlete_id and c.ended_at is null for key share of c;
   if not found then
     raise sqlstate 'PT403' using message = 'Einwilligung fehlt', detail = 'health', hint = 'consent_required';
   end if;
@@ -225,11 +266,11 @@ revoke execute on function public.require_health_consent() from public, anon, au
 
 -- «b_» im Namen: nach dem Löschschutz («a_»), vor den übrigen.
 drop trigger if exists b_consent_lock on public.health_entries;
-create trigger b_consent_lock before insert or update of payload on public.health_entries for each statement execute function public.lock_health_consents();
+create trigger b_consent_lock before insert or update on public.health_entries for each statement execute function public.lock_health_consents();
 drop trigger if exists b_consent on public.health_entries;
 create trigger b_consent before insert or update on public.health_entries for each row execute function public.require_health_consent();
 drop trigger if exists b_consent_lock on public.health_shares;
-create trigger b_consent_lock before insert or update of payload on public.health_shares for each statement execute function public.lock_health_consents();
+create trigger b_consent_lock before insert or update on public.health_shares for each statement execute function public.lock_health_consents();
 drop trigger if exists b_consent on public.health_shares;
 create trigger b_consent before insert or update on public.health_shares for each row execute function public.require_health_consent();
 
@@ -324,6 +365,7 @@ create trigger b_consent before insert or update on public.athlete_series for ea
 --   drop trigger b_consent on public.health_entries;     drop trigger b_consent_lock on public.health_entries;
 --   drop trigger b_consent on public.health_shares;      drop trigger b_consent_lock on public.health_shares;
 --   drop trigger accounts_end_health_consents on public.accounts;
+--   drop trigger athlete_documents_end_health_consent on public.athlete_documents;  drop function public.end_person_health_consent();
 --   drop function public.require_sensitive_consent(), public.require_health_consent(), public.lock_health_consents(), public.end_health_consents(),
 --                 public.sensitive_in_document(jsonb), public.sensitive_in_diary(jsonb), public.set_consent_rule(text, boolean, text[], integer),
 --                 public.consent_enforced(text), public.withdraw_health_consent(text), public.grant_health_consent(text, text, boolean, timestamptz);
