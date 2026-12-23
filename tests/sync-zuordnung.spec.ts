@@ -247,8 +247,12 @@ test.describe('Bea ist gewählt und wird auf einem anderen Gerät gelöscht', ()
         }
       }).observe(document, { childList: true, subtree: true })
     })
-    await page.route(/\/models\/pose_landmarker_.*\.task$/, (r) => r.abort())
+    page.on('console', (m) => { if (!m.text().startsWith('[video]') && /error|warning/.test(m.type())) console.log(`[konsole ${m.type()}] ${m.text().slice(0, 400)}`) })
+    page.context().on('response', (r) => { if (/\/(models|mediapipe)\//.test(r.url())) console.log(`[netz] ${r.status()} ${new URL(r.url()).pathname} SW ${r.fromServiceWorker()}`) })
+    page.context().on('requestfailed', (r) => { if (/\/(models|mediapipe)\//.test(r.url())) console.log(`[netz] gescheitert ${new URL(r.url()).pathname}`) })
+    await page.route(/\/models\/pose_landmarker_.*\.task$/, (r) => { console.log('[netz] Modell vom Prüffall gesperrt'); return r.abort() })
     await page.reload({ waitUntil: 'domcontentloaded' })
+    console.log(`[seite] vom Service Worker gesteuert: ${await page.evaluate(() => !!navigator.serviceWorker?.controller)}`)
     await expect(page.getByTestId('jump-setup')).toBeVisible()
     await page.evaluate(async () => {
       const c = Object.assign(document.createElement('canvas'), { width: 180, height: 320 })

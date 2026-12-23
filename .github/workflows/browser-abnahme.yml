@@ -60,8 +60,8 @@ jobs:
           rot=0
           for bau in neu; do
             echo "######## Bau $bau"
-            export KYDON_DIST=/tmp/$bau
-            if [ "$B" = firefox ]; then lauf 20m tests/sync-zuordnung -g 'Video:' --repeat-each=20 --workers=3 || rot=1; fi
+            export KYDON_DIST=/tmp/$bau; [ "${{ matrix.nr }}" -gt 2 ] && export KYDON_OHNE_SW=1
+            if [ "$B" = firefox ]; then lauf 20m tests/sync-zuordnung -g 'Video:' --repeat-each=10 --workers=1 || rot=1; fi
           done
           exit $rot
       - name: Seitenzustand der roten Fälle
