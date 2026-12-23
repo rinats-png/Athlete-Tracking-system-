@@ -1,5 +1,9 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { REFERENCES } from '../src/data/references'
+import { protocolDeviationKey } from '../src/domain/protocolDeviation'
+import { selectForResult } from '../src/domain/referenceSelection'
+import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
 
 /**
@@ -248,4 +252,26 @@ test.describe('Profil ohne Fremdvergleich', () => {
       }
     }
   })
+})
+
+/*
+ * Hinweis zum abweichenden Testablauf (`protocolDeviation.ts`): Er gehört neben
+ * den Vergleich. Netzdiagramm und Gruppen-Heatmap zeigen nur Perzentile, und
+ * keiner der betroffenen Vergleiche liefert eines. Wird dieser Fall rot, braucht
+ * beides die Hinweiszeile.
+ */
+test('kein Vergleich mit abweichendem Ablauf erreicht Netz oder Gruppen-Heatmap', () => {
+  const betroffen = REFERENCES.filter((e) => protocolDeviationKey(e))
+  let geprueft = 0
+  for (const e of betroffen) {
+    const age = e.ageMin ?? 25
+    const sex = e.sex === 'female' ? 'female' : 'male'
+    const values = { [e.metricKey]: 10, ...(e.requires?.values ?? {}) }
+    const result = { id: e.id, testSlug: e.testSlug, performedAt: '2026-10-12T10:00:00.000Z', metrics: { [e.metricKey]: 10 }, score: 10, unit: '', sex, ageYears: age, values } as unknown as StoredResult
+    const found = selectForResult(result, { sex, birthDate: `${2026 - age}-01-01`, disciplineIds: e.disciplineIds ?? [] }, [e.metricKey])
+    if (found.all.some((c) => c.comparison.entry.id === e.id)) geprueft++
+    expect(found.percentile ? protocolDeviationKey(found.percentile.comparison.entry) : null, e.id).toBeNull()
+  }
+  expect(betroffen.length).toBeGreaterThan(0)
+  expect(geprueft).toBeGreaterThan(0)
 })
