@@ -999,7 +999,7 @@
     },
     "balance": "Balance",
     "balanceHint": "Gab mellem den stærkeste og den svageste målte akse.",
-    "balanceTooFew": "Dette kræver mindst to belagte akser.",
+    "balanceTooFew": "Dette kræver mindst to akser med måleværdier.",
     "strongest": "Stærkeste akse",
     "weakest": "Svageste akse",
     "spread": "Gab",
@@ -2552,7 +2552,7 @@
       "apply": "Analyser igen",
       "captureWhy": "Kun nødvendigt, hvis videoen afspilles i slowmotion, og filen ikke angiver optagehastigheden. Alle tider omregnes så til realtid.",
       "effective": "Effektiv billedhastighed",
-      "effectiveSub": "læste billeder pr. sekund realtid, huller medregnet; median afstand: {{nominal}} billeder/s",
+      "effectiveSub": "læste billeder pr. sekund realtid, huller medregnet; billedafstanden uden huller svarer til {{nominal}} billeder/s",
       "missing": "Manglende billeder",
       "missingSub": "{{missing}} billeder i {{gaps}} huller; uden genkendt person: {{noPerson}}",
       "intervals": "Udsving i billedafstande",
@@ -4329,8 +4329,8 @@
       "avoid_forced_rom": "Intet tvunget bevægeudsving",
       "cervical_load": "Nakke",
       "partner_contact": "Partner",
-      "pregnancy": "Graviditet",
       "fall_from_height": "Højde",
+      "pregnancy": "Graviditet",
       "head_contact_fall": "Faldrisiko"
     },
     "caution": {
@@ -4346,8 +4346,8 @@
       "high_technical_complexity": "Teknisk krævende: teknik før belastning, helst med træner.",
       "avoid_forced_rom": "Intet tvunget udsving: kun så langt, det går uden smerte.",
       "partner_contact": "Partner: aftal et stopsignal på forhånd, og undgå sammenstød og træffere. Efter en hoved- eller nakkeskade skal du først have en lægelig afklaring.",
-      "pregnancy": "Ved graviditet: tal først med en læge eller jordemoder om øvelser med risiko for fald eller stød og øvelser på ryggen eller maven.",
       "fall_from_height": "Højde: du kan falde fra en kasse, stang eller barre. Tjek, at det står fast, hold landingsområdet frit, og gå ikke højere op, end at du kan komme sikkert ned.",
+      "pregnancy": "Ved graviditet: tal først med en læge eller jordemoder om øvelser med risiko for fald eller stød og øvelser på ryggen eller maven.",
       "head_contact_fall": "Faldrisiko: du kan miste balancen, også med hovedet først. Vælg et frit, skridsikkert underlag uden noget hårdt i faldretningen.",
       "cervical_load": "Nakke: halshvirvelsøjlen kan blive belastet. Slå ikke hovedet, og støt dig ikke på det; stop ved smerter, svimmelhed eller prikken. Efter en hoved- eller nakkeskade skal du først have en lægelig afklaring."
     },
@@ -7402,6 +7402,19 @@
       "observedRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Groft skøn med 7700 kcal pr. kg vægtændring. Vand, lav fedtprocent eller manglende måltider kan forskyde det meget.",
       "palRule": "KYDON-regel, ikke videnskabeligt efterprøvet: De fem niveauer er en grov inddeling. Med meget træning kan dit behov være klart højere."
     }
+  },
+  "sides": {
+    "title": "Venstre og højre",
+    "left": "Vending på venstre ben",
+    "right": "Vending på højre ben",
+    "left_slower": "I denne måling var du {{difference}} langsommere på venstre. Det er mere end din normale variation (først påvist over {{limit}}).",
+    "right_slower": "I denne måling var du {{difference}} langsommere på højre. Det er mere end din normale variation (først påvist over {{limit}}).",
+    "within_noise": "Forskel {{difference}}, inden for din normale variation (først påvist over {{limit}}). Det er ikke påvist, at den ene side er langsommere.",
+    "open_one": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent. Efter {{count}} måling mere på en anden dag kan det vurderes.",
+    "open_other": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent. Efter {{count}} målinger mere på forskellige dage kan det vurderes.",
+    "note": "Der sammenlignes kun med dine egne målinger. Testen siger ikke, hvor en forskel kommer fra.",
+    "open_past": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent: Der var for få sammenlignelige målinger før den.",
+    "reversed": "I gennemsnit var det den anden side i dine tidligere målinger."
   },
   "competition": {
     "houseRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Testdatoerne 12, 6 og 2 uger før konkurrencen er et forslag."

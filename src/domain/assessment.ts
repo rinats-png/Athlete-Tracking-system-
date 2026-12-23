@@ -183,7 +183,10 @@ const RESULT_OVER_SEVERAL_ATTEMPTS = new Set([
 ])
 
 /** Tests mit einem Versuch je Seite und Zeile. */
-const SIDES: Record<string, [string, string]> = { single_leg_hop: ['hopLeftCm', 'hopRightCm'] }
+const SIDES: Record<string, [string, string]> = {
+  single_leg_hop: ['hopLeftCm', 'hopRightCm'],
+  agility_505: ['turnLeftS', 'turnRightS'],
+}
 
 /**
  * Welches Feld trägt EIN Versuch — und gibt es überhaupt eines?

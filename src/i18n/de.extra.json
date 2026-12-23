@@ -999,7 +999,7 @@
     },
     "balance": "Ausgewogenheit",
     "balanceHint": "Abstand zwischen stärkster und schwächster gemessener Achse.",
-    "balanceTooFew": "Dafür braucht es mindestens zwei belegte Achsen.",
+    "balanceTooFew": "Dafür braucht es mindestens zwei Achsen mit Messwerten.",
     "strongest": "Stärkste Achse",
     "weakest": "Schwächste Achse",
     "spread": "Abstand",
@@ -2552,7 +2552,7 @@
       "apply": "Neu auswerten",
       "captureWhy": "Nur nötig, wenn das Video in Zeitlupe abgespielt wird und die Datei die Aufnahmerate nicht nennt. Alle Zeiten werden dann in Echtzeit umgerechnet.",
       "effective": "Wirksame Bildrate",
-      "effectiveSub": "gelesene Bilder je Sekunde Echtzeit, Lücken eingerechnet; Abstand im Median: {{nominal}} Bilder/s",
+      "effectiveSub": "gelesene Bilder je Sekunde Echtzeit, Lücken eingerechnet; Bildabstand ohne Lücken entspricht {{nominal}} Bilder/s",
       "missing": "Fehlende Bilder",
       "missingSub": "{{missing}} Bilder in {{gaps}} Lücken; ohne erkannte Person: {{noPerson}}",
       "intervals": "Schwankung der Bildabstände",
@@ -4329,8 +4329,8 @@
       "avoid_forced_rom": "Kein erzwungener Bewegungsumfang",
       "cervical_load": "Nacken",
       "partner_contact": "Partner",
-      "pregnancy": "Schwangerschaft",
       "fall_from_height": "Höhe",
+      "pregnancy": "Schwangerschaft",
       "head_contact_fall": "Sturzgefahr"
     },
     "caution": {
@@ -4346,8 +4346,8 @@
       "high_technical_complexity": "Technisch anspruchsvoll: Technik vor Last, am besten mit Trainer lernen.",
       "avoid_forced_rom": "Kein erzwungener Bewegungsumfang: nur so weit, wie es ohne Schmerz geht.",
       "partner_contact": "Partner: Vorher ein Zeichen zum Stoppen absprechen, Zusammenstöße und Treffer vermeiden. Nach einer Kopf- oder Halsverletzung erst ärztlich abklären.",
-      "pregnancy": "Bei Schwangerschaft: Übungen mit Sturz- oder Stoßgefahr und Übungen in Rücken- oder Bauchlage vorher ärztlich oder mit der Hebamme abklären.",
       "fall_from_height": "Höhe: Sturz von Kasten, Stange oder Barren möglich. Standfestigkeit prüfen, Landefläche frei halten, nur so hoch wählen, dass du sicher absteigen kannst.",
+      "pregnancy": "Bei Schwangerschaft: Übungen mit Sturz- oder Stoßgefahr und Übungen in Rücken- oder Bauchlage vorher ärztlich oder mit der Hebamme abklären.",
       "head_contact_fall": "Sturzgefahr: Du kannst das Gleichgewicht verlieren, auch mit dem Kopf voran. Freie, rutschfeste Fläche wählen, nichts Hartes in Fallrichtung.",
       "cervical_load": "Nacken: Die Halswirbelsäule kann Last abbekommen. Kopf nicht aufschlagen und nicht darauf abstützen; bei Schmerz, Schwindel oder Kribbeln abbrechen. Nach einer Kopf- oder Halsverletzung erst ärztlich abklären."
     },
@@ -7402,6 +7402,19 @@
       "observedRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Grobe Schätzung mit 7700 kcal je kg Gewichtsänderung. Wasser, wenig Körperfett oder fehlende Mahlzeiten können sie stark verschieben.",
       "palRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die fünf Stufen sind eine grobe Einteilung. Bei viel Training kann dein Bedarf deutlich höher sein."
     }
+  },
+  "sides": {
+    "title": "Links und rechts",
+    "left": "Wende auf dem linken Bein",
+    "right": "Wende auf dem rechten Bein",
+    "left_slower": "In dieser Messung warst du links {{difference}} langsamer. Das ist mehr als deine übliche Schwankung (belegt erst über {{limit}}).",
+    "right_slower": "In dieser Messung warst du rechts {{difference}} langsamer. Das ist mehr als deine übliche Schwankung (belegt erst über {{limit}}).",
+    "within_noise": "Unterschied {{difference}}, innerhalb deiner üblichen Schwankung (belegt erst über {{limit}}). Dass eine Seite langsamer ist, ist nicht belegt.",
+    "open_one": "Unterschied {{difference}}. Ob das mehr ist als Tagesform, ist offen. Nach {{count}} weiteren Messung an einem anderen Tag lässt es sich schätzen.",
+    "open_other": "Unterschied {{difference}}. Ob das mehr ist als Tagesform, ist offen. Nach {{count}} weiteren Messungen an verschiedenen Tagen lässt es sich schätzen.",
+    "note": "Verglichen wird nur mit deinen eigenen Messungen. Woher ein Unterschied kommt, sagt der Test nicht.",
+    "open_past": "Unterschied {{difference}}. Ob das mehr ist als Tagesform, ist offen: Davor gab es zu wenige vergleichbare Messungen.",
+    "reversed": "Im Mittel deiner früheren Messungen war es die andere Seite."
   },
   "competition": {
     "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die Testtermine 12, 6 und 2 Wochen vor dem Wettkampf sind ein Vorschlag."

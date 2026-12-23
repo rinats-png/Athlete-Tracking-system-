@@ -65,10 +65,13 @@ export function flagsFor(result: StoredResult, history: StoredResult[], person?:
 
   const previous = earlier[0] ?? null
 
-  if (isPersonalBest(history, result)) {
+  // «Vorher» ist die beste frühere Messung, nicht die letzte. Eingestellt ist nicht verbessert: dann keine «neue» Bestleistung.
+  const scores = earlier.map((r) => r.score as number)
+  const best = scores.length === 0 ? null : test.direction === 'lower_is_better' ? Math.min(...scores) : Math.max(...scores)
+  if (isPersonalBest(history, result) && best !== result.score) {
     flags.push({
       kind: 'personal_best',
-      values: previous ? { previous: previous.score as number, ...numbers(directedPercent(result.testSlug, previous.score as number, result.score), result.score - (previous.score as number)) } : {},
+      values: best == null ? {} : { previous: best, ...numbers(directedPercent(result.testSlug, best, result.score), result.score - best) },
     })
   }
 

@@ -402,7 +402,9 @@
     "takeOff": "Appel",
     "punchType": "Type de coup",
     "bodySide": "Côté du corps",
-    "pullGrip": "Prise"
+    "pullGrip": "Prise",
+    "turnLeftS": "Temps, demi-tour sur la jambe gauche",
+    "turnRightS": "Temps, demi-tour sur la jambe droite"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -492,7 +494,20 @@
     "run_taper_projection": "Projection de forme en affûtage",
     "lactate_threshold_4mmol": "Seuil lactique 4 mmol/l",
     "readiness_band": "Disponibilité par rapport à ta propre plage",
-    "e1rm_block_compare": "Comparaison de blocs e1RM"
+    "e1rm_block_compare": "Comparaison de blocs e1RM",
+    "reps": "Répétitions",
+    "durationSeconds": "Temps",
+    "peakForceN": "Force maximale",
+    "reboundHeightCm": "Hauteur de saut",
+    "hopDistanceCm": "Distance de saut, côté le plus faible (cm)",
+    "limbSymmetryIndex": "Côté le plus faible en % du plus fort",
+    "meanSprintTimeS": "Temps moyen des sprints (s)",
+    "rsaDecrementPercent": "Baisse de performance sur les sprints (%)",
+    "total5RmKg": "Somme des trois 5RM (kg)",
+    "hrDropBpm": "Baisse de la fréquence cardiaque (bpm)",
+    "total3RmKg": "Somme des trois 3RM (kg)",
+    "total10RmKg": "Somme des trois 10RM (kg)",
+    "slowerSideTimeS": "Temps, côté le plus lent (s)"
   },
   "categoriesShort": {
     "endurance": "Endurance",

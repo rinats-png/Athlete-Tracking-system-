@@ -106,6 +106,7 @@ const PULL_UP = list('Klimmzug|Klimmzüge|pull-up|pullup|chin-up|dominadas|tract
 const PUSH_UP = list('Liegestütz|Liegestütze|push-up|pushup|press-up|armbøjninger|flexiones|pompes|armhevinger|opdrukken|armhävningar')
 
 export const TEST_SYNONYMS: Record<string, string[]> = {
+  agility_505: list('505 test|505-Test|test 505'),
   back_squat_1rm: SQUAT,
   strength_10rm: SQUAT,
   strength_3rm: [...SQUAT, ...DEADLIFT, ...BENCH],

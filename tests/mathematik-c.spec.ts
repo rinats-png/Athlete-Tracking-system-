@@ -2234,14 +2234,14 @@ test.describe('Gangprofil', () => {
     const band = (noiseRel: number, conditions = {}) => errorBandForVideo(60, noiseRel, { runs: 2, probeRuns: 2, conditions } as Any)
     const ruhig = await band(0.01)
     expect(Number.isFinite(ruhig.cadence95)).toBe(true)
-    for (const b of [await band(NaN), await band(0.5), await band(0.01, { dropShare: 0.61 }), await band(0.01, { lowVisShare: 0.61 }), await band(0.01, { jitter: 0.46 })]) {
+    for (const b of [await band(NaN), await band(0.5), await band(0.01, { dropShare: 0.51 }), await band(0.01, { lowVisShare: 0.61 }), await band(0.01, { jitter: 0.46 })]) {
       expect([b.noisePx, b.cadence95, b.strikeMean95, b.strikeStep95, b.contactMean95Ms].every(Number.isNaN)).toBe(true)
       const rep: Any = gaitReport(a, b, { speedMs: 3 })
       expect(['cadence', 'footStrike', 'stepLength'].map((k) => [k, rep[k].shown, rep[k].reason])).toEqual([['cadence', false, 'no_band'], ['footStrike', false, 'no_band'], ['stepLength', false, 'no_band']])
       expect(rep.contactTime.shown).toBe(false)
     }
     // An der Grenze selbst wird noch gerechnet.
-    expect(Number.isFinite((await band(0.01, { dropShare: 0.6 })).noisePx)).toBe(true)
+    expect(Number.isFinite((await band(0.01, { dropShare: 0.5 })).noisePx)).toBe(true)
   })
 
   test('C-74 Perspektiv- und Bildratengrenzen', () => {

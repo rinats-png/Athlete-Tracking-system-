@@ -999,7 +999,7 @@
     },
     "balance": "Balans",
     "balanceHint": "Gap mellan starkaste och svagaste mätta axel.",
-    "balanceTooFew": "Det kräver minst två belagda axlar.",
+    "balanceTooFew": "Det kräver minst två axlar med mätvärden.",
     "strongest": "Starkaste axel",
     "weakest": "Svagaste axel",
     "spread": "Gap",
@@ -2552,7 +2552,7 @@
       "apply": "Analysera igen",
       "captureWhy": "Behövs bara om videon spelas upp i slow motion och filen inte anger inspelningsfrekvensen. Alla tider räknas då om till realtid.",
       "effective": "Effektiv bildfrekvens",
-      "effectiveSub": "lästa bilder per sekund realtid, luckor inräknade; medianavstånd: {{nominal}} bilder/s",
+      "effectiveSub": "lästa bilder per sekund realtid, luckor inräknade; bildavståndet utan luckor motsvarar {{nominal}} bilder/s",
       "missing": "Saknade bilder",
       "missingSub": "{{missing}} bilder i {{gaps}} luckor; utan igenkänd person: {{noPerson}}",
       "intervals": "Variation i bildavstånd",
@@ -4329,8 +4329,8 @@
       "avoid_forced_rom": "Inget forcerat rörelseomfång",
       "cervical_load": "Nacke",
       "partner_contact": "Partner",
-      "pregnancy": "Graviditet",
       "fall_from_height": "Höjd",
+      "pregnancy": "Graviditet",
       "head_contact_fall": "Fallrisk"
     },
     "caution": {
@@ -4346,8 +4346,8 @@
       "high_technical_complexity": "Tekniskt krävande: teknik före belastning, helst med tränare.",
       "avoid_forced_rom": "Inget forcerat rörelseomfång: bara så långt det går utan smärta.",
       "partner_contact": "Partner: kom överens om ett stopptecken i förväg och undvik krockar och träffar. Efter en huvud- eller nackskada, få medicinskt klartecken först.",
-      "pregnancy": "Vid graviditet: stäm först av med läkare eller barnmorska om övningar med fall- eller stötrisk och övningar på rygg eller mage.",
       "fall_from_height": "Höjd: du kan falla från en låda, stång eller barr. Kontrollera att allt står stadigt, håll landningsytan fri och gå inte högre än att du kan ta dig ner säkert.",
+      "pregnancy": "Vid graviditet: stäm först av med läkare eller barnmorska om övningar med fall- eller stötrisk och övningar på rygg eller mage.",
       "head_contact_fall": "Fallrisk: du kan tappa balansen, även med huvudet före. Välj en fri, halkfri yta utan något hårt i fallriktningen.",
       "cervical_load": "Nacke: halsryggen kan belastas. Slå inte i huvudet och stöd dig inte på det; avbryt vid smärta, yrsel eller stickningar. Efter en huvud- eller nackskada, få medicinskt klartecken först."
     },
@@ -7402,6 +7402,19 @@
       "observedRule": "KYDON-regel, inte vetenskapligt granskad: Grov uppskattning med 7700 kcal per kg viktförändring. Vatten, lite kroppsfett eller saknade måltider kan förskjuta den kraftigt.",
       "palRule": "KYDON-regel, inte vetenskapligt granskad: De fem nivåerna är en grov indelning. Vid mycket träning kan ditt behov vara klart högre."
     }
+  },
+  "sides": {
+    "title": "Vänster och höger",
+    "left": "Vändning på vänster ben",
+    "right": "Vändning på höger ben",
+    "left_slower": "I den här mätningen var du {{difference}} långsammare på vänster. Det är mer än din vanliga variation (belagt först över {{limit}}).",
+    "right_slower": "I den här mätningen var du {{difference}} långsammare på höger. Det är mer än din vanliga variation (belagt först över {{limit}}).",
+    "within_noise": "Skillnad {{difference}}, inom din vanliga variation (belagt först över {{limit}}). Det är inte belagt att ena sidan är långsammare.",
+    "open_one": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet. Efter {{count}} mätning till en annan dag går det att uppskatta.",
+    "open_other": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet. Efter {{count}} mätningar till på olika dagar går det att uppskatta.",
+    "note": "Jämförs bara med dina egna mätningar. Testet säger inte varifrån en skillnad kommer.",
+    "open_past": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet: det fanns för få jämförbara mätningar före den.",
+    "reversed": "I genomsnitt var det den andra sidan i dina tidigare mätningar."
   },
   "competition": {
     "houseRule": "KYDON-regel, inte vetenskapligt granskad: Testdatumen 12, 6 och 2 veckor före tävlingen är ett förslag."

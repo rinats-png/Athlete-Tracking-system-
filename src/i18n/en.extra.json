@@ -999,7 +999,7 @@
     },
     "balance": "Balance",
     "balanceHint": "Gap between the strongest and weakest measured axis.",
-    "balanceTooFew": "This needs at least two evidenced axes.",
+    "balanceTooFew": "This needs at least two axes with measured values.",
     "strongest": "Strongest axis",
     "weakest": "Weakest axis",
     "spread": "Gap",
@@ -2552,7 +2552,7 @@
       "apply": "Analyse again",
       "captureWhy": "Only needed if the video plays in slow motion and the file does not state the capture rate. All times are then converted to real time.",
       "effective": "Effective frame rate",
-      "effectiveSub": "frames read per second of real time, gaps included; median spacing: {{nominal}} frames/s",
+      "effectiveSub": "frames read per second of real time, gaps included; frame spacing without gaps corresponds to {{nominal}} frames/s",
       "missing": "Missing frames",
       "missingSub": "{{missing}} frames in {{gaps}} gaps; without a detected person: {{noPerson}}",
       "intervals": "Variation of frame spacing",
@@ -4329,8 +4329,8 @@
       "avoid_forced_rom": "No forced range",
       "cervical_load": "Neck",
       "partner_contact": "Partner",
-      "pregnancy": "Pregnancy",
       "fall_from_height": "Height",
+      "pregnancy": "Pregnancy",
       "head_contact_fall": "Fall risk"
     },
     "caution": {
@@ -4346,8 +4346,8 @@
       "high_technical_complexity": "Technically demanding: technique before load, best learned with a coach.",
       "avoid_forced_rom": "No forced range: only as far as it goes without pain.",
       "partner_contact": "Partner: agree on a stop signal beforehand and avoid collisions and hits. After a head or neck injury, get medical clearance first.",
-      "pregnancy": "During pregnancy: check exercises with a risk of falling or impact, and exercises lying on your back or front, with a doctor or midwife first.",
       "fall_from_height": "Height: a fall from a box, bar or parallel bars is possible. Check that it stands firmly, keep the landing area clear, and only go as high as you can safely get down.",
+      "pregnancy": "During pregnancy: check exercises with a risk of falling or impact, and exercises lying on your back or front, with a doctor or midwife first.",
       "head_contact_fall": "Fall risk: you can lose your balance, also head first. Choose a clear, non-slip area with nothing hard in the direction of a fall.",
       "cervical_load": "Neck: the cervical spine can take load. Do not let your head hit or bear your weight; stop with pain, dizziness or tingling. After a head or neck injury, get medical clearance first."
     },
@@ -7402,6 +7402,19 @@
       "observedRule": "KYDON rule, not scientifically reviewed: A rough estimate using 7,700 kcal per kg of weight change. Water, low body fat or missing meals can shift it considerably.",
       "palRule": "KYDON rule, not scientifically reviewed: The five levels are a rough grouping. With a lot of training your needs can be considerably higher."
     }
+  },
+  "sides": {
+    "title": "Left and right",
+    "left": "Turn on the left leg",
+    "right": "Turn on the right leg",
+    "left_slower": "In this measurement you were {{difference}} slower on the left. That is more than your usual variation (established only above {{limit}}).",
+    "right_slower": "In this measurement you were {{difference}} slower on the right. That is more than your usual variation (established only above {{limit}}).",
+    "within_noise": "Difference {{difference}}, within your usual variation (established only above {{limit}}). It is not established that one side is slower.",
+    "open_one": "Difference {{difference}}. Whether that is more than day-to-day form is open. After {{count}} more measurement on another day it can be estimated.",
+    "open_other": "Difference {{difference}}. Whether that is more than day-to-day form is open. After {{count}} more measurements on different days it can be estimated.",
+    "note": "Compared only with your own measurements. The test does not say where a difference comes from.",
+    "open_past": "Difference {{difference}}. Whether that is more than day-to-day form is open: there were too few comparable measurements before it.",
+    "reversed": "On average in your earlier measurements it was the other side."
   },
   "competition": {
     "houseRule": "KYDON rule, not scientifically reviewed: The test dates 12, 6 and 2 weeks before the competition are a suggestion."

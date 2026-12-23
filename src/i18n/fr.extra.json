@@ -999,7 +999,7 @@
     },
     "balance": "Équilibre",
     "balanceHint": "Écart entre l'axe mesuré le plus fort et le plus faible.",
-    "balanceTooFew": "Cela demande au moins deux axes étayés.",
+    "balanceTooFew": "Cela demande au moins deux axes avec des mesures.",
     "strongest": "Axe le plus fort",
     "weakest": "Axe le plus faible",
     "spread": "Écart",
@@ -2552,7 +2552,7 @@
       "apply": "Analyser à nouveau",
       "captureWhy": "Seulement nécessaire si la vidéo est lue au ralenti et que le fichier n'indique pas la fréquence d'enregistrement. Tous les temps sont alors convertis en temps réel.",
       "effective": "Fréquence d'images effective",
-      "effectiveSub": "images lues par seconde de temps réel, lacunes comprises ; écart médian : {{nominal}} images/s",
+      "effectiveSub": "images lues par seconde de temps réel, lacunes comprises ; l’écart hors lacunes correspond à {{nominal}} images/s",
       "missing": "Images manquantes",
       "missingSub": "{{missing}} images dans {{gaps}} lacunes ; sans personne détectée : {{noPerson}}",
       "intervals": "Variation des écarts entre images",
@@ -4329,8 +4329,8 @@
       "avoid_forced_rom": "Pas d’amplitude forcée",
       "cervical_load": "Nuque",
       "partner_contact": "Partenaire",
-      "pregnancy": "Grossesse",
       "fall_from_height": "Hauteur",
+      "pregnancy": "Grossesse",
       "head_contact_fall": "Risque de chute"
     },
     "caution": {
@@ -4346,8 +4346,8 @@
       "high_technical_complexity": "Techniquement exigeant : la technique avant la charge, idéalement avec un entraîneur.",
       "avoid_forced_rom": "Pas d'amplitude forcée : seulement jusqu'où cela va sans douleur.",
       "partner_contact": "Partenaire : convenez d’abord d’un signal d’arrêt et évitez les chocs et les coups. Après une blessure à la tête ou au cou, demande d’abord un avis médical.",
-      "pregnancy": "En cas de grossesse : demande d’abord l’avis d’un médecin ou d’une sage-femme pour les exercices avec risque de chute ou de choc et ceux sur le dos ou sur le ventre.",
       "fall_from_height": "Hauteur : une chute depuis une box, une barre ou les barres parallèles est possible. Vérifie la stabilité, garde la zone de réception libre et ne monte que si tu peux redescendre en sécurité.",
+      "pregnancy": "En cas de grossesse : demande d’abord l’avis d’un médecin ou d’une sage-femme pour les exercices avec risque de chute ou de choc et ceux sur le dos ou sur le ventre.",
       "head_contact_fall": "Risque de chute : tu peux perdre l’équilibre, y compris tête la première. Choisis une surface dégagée et antidérapante, sans rien de dur dans le sens de la chute.",
       "cervical_load": "Nuque : les cervicales peuvent être sollicitées. Ne heurte pas le sol avec la tête et ne t’appuie pas dessus ; arrête en cas de douleur, de vertige ou de fourmillements. Après une blessure à la tête ou au cou, demande d’abord un avis médical."
     },
@@ -7402,6 +7402,19 @@
       "observedRule": "Règle KYDON, non vérifiée scientifiquement : Estimation grossière avec 7 700 kcal par kg de variation de poids. L’eau, une faible masse grasse ou des repas manquants peuvent la décaler fortement.",
       "palRule": "Règle KYDON, non vérifiée scientifiquement : Les cinq niveaux sont un classement grossier. Avec beaucoup d’entraînement, tes besoins peuvent être nettement plus élevés."
     }
+  },
+  "sides": {
+    "title": "Gauche et droite",
+    "left": "Demi-tour sur la jambe gauche",
+    "right": "Demi-tour sur la jambe droite",
+    "left_slower": "Lors de cette mesure, tu as mis {{difference}} de plus à gauche. C’est plus que ta variation habituelle (établi seulement au-delà de {{limit}}).",
+    "right_slower": "Lors de cette mesure, tu as mis {{difference}} de plus à droite. C’est plus que ta variation habituelle (établi seulement au-delà de {{limit}}).",
+    "within_noise": "Écart de {{difference}}, dans ta variation habituelle (établi seulement au-delà de {{limit}}). Rien n’établit qu’un côté est plus lent.",
+    "open_one": "Écart de {{difference}}. On ne sait pas encore si c’est plus que la forme du jour. Après {{count}} mesure de plus un autre jour, on pourra l’estimer.",
+    "open_other": "Écart de {{difference}}. On ne sait pas encore si c’est plus que la forme du jour. Après {{count}} mesures de plus à des jours différents, on pourra l’estimer.",
+    "note": "Comparaison uniquement avec tes propres mesures. Le test ne dit pas d’où vient un écart.",
+    "open_past": "Écart de {{difference}}. On ne sait pas si c’est plus que la forme du jour : il y avait trop peu de mesures comparables avant.",
+    "reversed": "En moyenne, lors de tes mesures précédentes, c’était l’autre côté."
   },
   "competition": {
     "houseRule": "Règle KYDON, non vérifiée scientifiquement : Les dates de test 12, 6 et 2 semaines avant la compétition sont une proposition."
