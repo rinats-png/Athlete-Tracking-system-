@@ -2823,6 +2823,8 @@
         "ramp": "Anstieg 7 Tage",
         "asOf": "Stand: letzte Einheit am {{date}}. Danach wird nicht weitergerechnet.",
         "tooShort": "Die Form erscheint ab 28 Tagen Verlauf (eigene Grenze von KYDON).",
+        "early": "vorläufig",
+        "earlyNote": "Vorläufig: Der Verlauf beginnt mit einem geschätzten Startwert, der noch nachwirkt. Das ist Tag {{day}}; ab Tag {{end}} fällt dieser Hinweis weg (eigene Grenze von KYDON).",
         "gap_one": "{{count}} Tag der letzten 35 ist ungeklärt: deshalb gibt es keinen Formwert, keine Zunahme und kein Belastungsverhältnis (Monotonie braucht die letzten 7 Tage). Ruhetage trägst du im Tagebuch ein.",
         "gap_other": "{{count}} Tage der letzten 35 sind ungeklärt: deshalb gibt es keinen Formwert, keine Zunahme und kein Belastungsverhältnis (Monotonie braucht die letzten 7 Tage). Ruhetage trägst du im Tagebuch ein.",
         "gapLink": "Zum Tagebuch",

@@ -255,6 +255,12 @@ export interface DailySeries {
 }
 
 const FORM_MIN_DAYS = 28
+/**
+ * Bis zu diesem Tag gilt die Form als vorläufig. Der Startwert (Mittel der ersten 28 Tage) hat keine
+ * Quelle; in der Fitness steckt er nach n Tagen noch zu (41/42)^n: 51 % nach 28, 13 % nach 84 Tagen.
+ * 84 = zwei Zeitkonstanten, eine Festlegung dieser App.
+ */
+export const FORM_SETTLED_DAYS = 84
 
 /** Tageslast, Fitness (42 Tage), Ermüdung (7 Tage). Start: Mittel der ersten 28 Tage. */
 export function dailySeries(acts: StoredActivity[], p: LoadParams, today: string, fill?: ReadonlySet<string>): DailySeries | null {
@@ -741,7 +747,8 @@ export interface RunMetrics {
   /** Einheiten mit geschätzter Belastung: ohne Puls oder mit angenommenem Ruhepuls. */
   estimatedLoadCount: number
   noHrCount: number
-  form: { value: number; word: FormWord; fitness: number; fatigue: number } | null
+  /** `earlyDay`: Tag des Verlaufs, solange der Startwert noch spürbar nachwirkt (bis `FORM_SETTLED_DAYS`), sonst null. */
+  form: { value: number; word: FormWord; fitness: number; fatigue: number; earlyDay: number | null } | null
   ramp: number | null
   acuteChronic: number | null
   monotony: number | null
@@ -805,7 +812,7 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     noHrCount: acts.filter((a) => activityLoad(a, { restHr, thresholdHr: thr?.hr ?? null }).estimated).length,
     // Unter 28 Tagen Verlauf ist der Startwert die Last selbst: keine Form (eigene Grenze).
     form: series && series.days.length >= FORM_MIN_DAYS && loadGap === 0 && !formOld
-      ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
+      ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1], earlyDay: series.days.length <= FORM_SETTLED_DAYS ? series.days.length : null }
       : null,
     // Ein ungeklärter Tag als Ruhe gerechnet verschiebt Form und Zunahme; dann lieber kein Wert.
     ramp: loads && loads.days.length >= FORM_MIN_DAYS && loadGap === 0 && !formOld ? ramp(loads) : null,

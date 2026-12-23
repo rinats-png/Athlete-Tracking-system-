@@ -2823,6 +2823,8 @@
         "ramp": "Variation 7 jours",
         "asOf": "État à ta dernière séance, le {{date}}. Rien n’est calculé au-delà.",
         "tooShort": "La forme apparaît après 28 jours d’historique (limite propre à KYDON).",
+        "early": "provisoire",
+        "earlyNote": "Provisoire : l’historique commence par une valeur de départ estimée qui pèse encore. C’est le jour {{day}} ; dès le jour {{end}}, cette note disparaît (limite propre à KYDON).",
         "gap_one": "{{count}} jour des 35 derniers n’est pas renseigné : il n’y a donc ni valeur de forme, ni hausse, ni rapport de charge (la monotonie demande les 7 derniers jours). Tu saisis les jours de repos dans le journal.",
         "gap_other": "{{count}} jours des 35 derniers ne sont pas renseignés : il n’y a donc ni valeur de forme, ni hausse, ni rapport de charge (la monotonie demande les 7 derniers jours). Tu saisis les jours de repos dans le journal.",
         "gapLink": "Vers le journal",

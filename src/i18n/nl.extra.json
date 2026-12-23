@@ -2823,6 +2823,8 @@
         "ramp": "Verschil 7 dagen",
         "asOf": "Stand bij je laatste training op {{date}}. Daarna wordt niet verder gerekend.",
         "tooShort": "De vorm verschijnt na 28 dagen geschiedenis (eigen grens van KYDON).",
+        "early": "voorlopig",
+        "earlyNote": "Voorlopig: het verloop begint met een geschatte startwaarde die nog doorwerkt. Dit is dag {{day}}; vanaf dag {{end}} verdwijnt deze opmerking (eigen grens van KYDON).",
         "gap_one": "{{count}} dag van de laatste 35 is onbekend: daarom is er geen vormwaarde, geen toename en geen belastingsverhouding (eentonigheid heeft de laatste 7 dagen nodig). Rustdagen voer je in het dagboek in.",
         "gap_other": "{{count}} dagen van de laatste 35 zijn onbekend: daarom is er geen vormwaarde, geen toename en geen belastingsverhouding (eentonigheid heeft de laatste 7 dagen nodig). Rustdagen voer je in het dagboek in.",
         "gapLink": "Naar het dagboek",

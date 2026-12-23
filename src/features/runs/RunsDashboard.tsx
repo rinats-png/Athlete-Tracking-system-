@@ -8,7 +8,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { adviceMode } from '@/lib/adviceMode'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { computeRunMetrics, raceOutlook, shiftDay, weekStart, zoneBounds, type RaceKey, type RunMetrics } from '@/domain/runMetrics'
+import { computeRunMetrics, raceOutlook, FORM_SETTLED_DAYS, shiftDay, weekStart, zoneBounds, type RaceKey, type RunMetrics } from '@/domain/runMetrics'
 import { findFinding, findInsights, type Insight } from '@/domain/runFinding'
 import { forecastWindow, msToKmh, type Place, type RaceWeather } from '@/domain/raceWeather'
 import { findPlaces, METEO_ATTRIBUTION, raceDayWeather, raceWeatherEnabled } from '@/lib/openMeteo'
@@ -104,12 +104,24 @@ function FindingPanel({ m }: { m: RunMetrics }) {
           </div>
         ))}
       </div>
+      {f.kind === 'overload' && <div className="px-4 pb-3"><FormEarly m={m} /></div>}
       <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('runs.dash.findingNote')}</p>
     </Panel>
   )
 }
 
 // --- Form ---------------------------------------------------------------------------
+
+/** Bis Tag 84 wirkt der geschätzte Startwert nach: der Hinweis steht überall, wo die Form steht. */
+function FormEarly({ m }: { m: RunMetrics }) {
+  const { t } = useTranslation()
+  if (m.form?.earlyDay == null) return null
+  return (
+    <p data-testid="form-early" className="mt-2 text-[12px] leading-relaxed text-ink-secondary">
+      {t('runs.dash.form.earlyNote', { day: m.form.earlyDay, end: FORM_SETTLED_DAYS + 1 })}
+    </p>
+  )
+}
 
 function FormPanel({ m }: { m: RunMetrics }) {
   const { t } = useTranslation()
@@ -151,8 +163,9 @@ function FormPanel({ m }: { m: RunMetrics }) {
       <div className="px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <p className="readout text-[44px] font-light leading-none">{sign(m.form.value)}</p>
-          <span className="rounded-pill bg-accent-quiet px-3 py-1 font-display text-[12px] font-semibold text-accent-text">{t(`runs.dash.form.words.${word}`)}</span>
+          <span className="rounded-pill bg-accent-quiet px-3 py-1 font-display text-[12px] font-semibold text-accent-text">{t(`runs.dash.form.words.${word}`)}{m.form.earlyDay != null && <> · {t('runs.dash.form.early')}</>}</span>
         </div>
+        <FormEarly m={m} />
         <div className="relative mt-4" aria-hidden>
           <div className="flex gap-1">
             {[0, 1, 2, 3, 4].map((i) => (

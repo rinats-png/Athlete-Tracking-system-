@@ -2823,6 +2823,8 @@
         "ramp": "Endring 7 dager",
         "asOf": "Status ved siste økt {{date}}. Det regnes ikke videre etter det.",
         "tooShort": "Formen vises etter 28 dager med historikk (KYDONs egen grense).",
+        "early": "foreløpig",
+        "earlyNote": "Foreløpig: forløpet starter med en anslått startverdi som fortsatt virker inn. Dette er dag {{day}}; fra dag {{end}} forsvinner denne merknaden (KYDONs egen grense).",
         "gap_one": "{{count}} dag av de siste 35 er uavklart: derfor finnes det ingen formverdi, ingen økning og ikke noe belastningsforhold (ensformighet krever de siste 7 dagene). Hviledager fører du i dagboken.",
         "gap_other": "{{count}} dager av de siste 35 er uavklarte: derfor finnes det ingen formverdi, ingen økning og ikke noe belastningsforhold (ensformighet krever de siste 7 dagene). Hviledager fører du i dagboken.",
         "gapLink": "Til dagboken",
