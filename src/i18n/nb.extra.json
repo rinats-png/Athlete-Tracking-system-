@@ -7278,7 +7278,7 @@
       "unauthorized": "Økten er utløpt. Logg inn på nytt og prøv igjen.",
       "failed": "Slettingen mislyktes. Kontoen din finnes fortsatt. Prøv igjen.",
       "billing": "Et abonnement kunne ikke avsluttes sikkert, derfor ble ingenting slettet. Kontoen din finnes fortsatt. Prøv igjen senere.",
-      "partial": "Bare delvis slettet: dataene dine på serveren ble fjernet, innloggingskontoen din finnes fortsatt. Det som er synkronisert siden, ligger der igjen. Slett en gang til.","partialSync":"Synkronisering er av på denne enheten. Også på hver ny enhet må du slå den på selv.",
+      "partial": "Bare delvis slettet: dataene dine på serveren ble fjernet, innloggingskontoen din finnes fortsatt. Det som er synkronisert siden, ligger der igjen. Slett en gang til.","partialBilling":"Bare delvis slettet: dataene dine på serveren ble fjernet, innloggingskontoen din finnes fortsatt. Det som er synkronisert siden, ligger der igjen. Slett en gang til. Et abonnement kunne ikke avsluttes sikkert.","partialSync":"Synkronisering er av på denne enheten. Også på hver ny enhet må du slå den på selv.",
       "team": "Du leder et lag med andre medlemmer, så kontoen din kan ikke slettes slik. Fjern først medlemmene eller løs opp laget. Utøverne i lagets data slettes sammen med kontoen din.",
       "uncertain": "Slettingen mislyktes. Det er ikke kjent om et tidligere forsøk allerede har slettet data. Prøv igjen. Synkroniseringen er slått av på denne enheten; du kan slå den på igjen i profilen.",
       "uncertainBilling": "Et abonnement kunne ikke avsluttes på en sikker måte. Det er ikke kjent om et tidligere forsøk allerede har slettet data. Prøv igjen senere. Synkroniseringen er slått av på denne enheten; du kan slå den på igjen i profilen."

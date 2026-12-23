@@ -291,7 +291,7 @@ export async function requestPasswordReset(email: string): Promise<PasswordReset
  */
 export type DeleteAccountOutcome =
   | { ok: true }
-  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'billing' | 'team' | 'partial' | 'unclear' | 'uncertain' | 'uncertainBilling' }
+  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'billing' | 'team' | 'partial' | 'partialBilling' | 'unclear' | 'uncertain' | 'uncertainBilling' }
 /** Antworten, nach denen es das Konto sicher noch gibt (`delete-account`). */
 const NOT_DELETED = new Set(['delete_failed', 'billing_cancel_failed', 'server_misconfigured', 'team_has_members'])
 
@@ -344,7 +344,7 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
       if (user) notePartial(user)
       // Sonst lädt der automatische Abgleich das eben Gelöschte wieder hoch.
       setSyncEnabled(false)
-      return { ok: false, reason: 'partial' }
+      return { ok: false, reason: said === 'billing_cancel_failed' ? 'partialBilling' : 'partial' }
     }
     if (!NOT_DELETED.has(said ?? '') && answer.status >= 500) return unsure()
     // Vor jeder Meldung «nicht gelöscht»: hat ein früherer Versuch (auch von einem anderen Gerät) die Daten gelöscht?
@@ -353,7 +353,7 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
       if (now?.user?.app_metadata?.data_deleted === true) {
         if (user) notePartial(user)
         setSyncEnabled(false)
-        return { ok: false, reason: 'partial' }
+        return { ok: false, reason: said === 'billing_cancel_failed' ? 'partialBilling' : 'partial' }
       }
       if (!now?.user) return unsure(said === 'billing_cancel_failed' ? 'uncertainBilling' : 'uncertain')
     }

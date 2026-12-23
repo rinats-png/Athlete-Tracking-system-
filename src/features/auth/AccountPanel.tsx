@@ -194,7 +194,7 @@ export function AccountPanel() {
                     // Konto noch existiert.
                     setBusy(false)
                     setUnclear(unclearDeletion())
-                    setDeleteError(outcome.reason === 'unclear' ? null : t(`auth.deleteFailed.${outcome.reason}`) + (outcome.reason === 'partial' ? ` ${t('auth.deleteFailed.partialSync')}` : ''))
+                    setDeleteError(outcome.reason === 'unclear' ? null : t(`auth.deleteFailed.${outcome.reason}`) + (outcome.reason.startsWith('partial') ? ` ${t('auth.deleteFailed.partialSync')}` : ''))
                     return
                   }
                   if (user) await wipeAccount(user)

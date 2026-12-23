@@ -7278,7 +7278,7 @@
       "unauthorized": "Sessionen har gått ut. Logga in igen och försök på nytt.",
       "failed": "Raderingen misslyckades. Ditt konto finns kvar. Försök igen.",
       "billing": "En prenumeration kunde inte avslutas säkert, därför raderades ingenting. Ditt konto finns kvar. Försök igen senare.",
-      "partial": "Bara delvis raderat: dina data på servern togs bort, ditt inloggningskonto finns kvar. Det som synkroniserats sedan dess finns där igen. Radera en gång till.","partialSync":"Synkroniseringen är avstängd på den här enheten. Även på varje ny enhet måste du slå på den själv.",
+      "partial": "Bara delvis raderat: dina data på servern togs bort, ditt inloggningskonto finns kvar. Det som synkroniserats sedan dess finns där igen. Radera en gång till.","partialBilling":"Bara delvis raderat: dina data på servern togs bort, ditt inloggningskonto finns kvar. Det som synkroniserats sedan dess finns där igen. Radera en gång till. Ett abonnemang kunde inte säkert avslutas.","partialSync":"Synkroniseringen är avstängd på den här enheten. Även på varje ny enhet måste du slå på den själv.",
       "team": "Du leder ett team med andra medlemmar, så ditt konto kan inte raderas så här. Ta först bort medlemmarna eller upplös teamet. Idrottarna i teamets data raderas tillsammans med ditt konto.",
       "uncertain": "Raderingen misslyckades. Det är inte känt om ett tidigare försök redan har raderat data. Försök igen. Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen.",
       "uncertainBilling": "Ett abonnemang kunde inte avslutas säkert. Det är inte känt om ett tidigare försök redan har raderat data. Försök igen senare. Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen."
