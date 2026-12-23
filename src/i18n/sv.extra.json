@@ -7364,8 +7364,12 @@
         "mixed": "blandat",
         "within_noise": "inom mätfelet",
         "open": "inget omdöme ännu",
-        "missing": "inte mätt"
-      }
+        "missing": "inte mätt",
+        "few": "bara en mätning"
+      },
+      "start": "Ingen mätning ännu. Första testet visar var du står, ett andra likadant visar din utveckling.",
+      "measure": "Mät ett test",
+      "repeat": "Gör om {{test}} på samma sätt"
     },
     "goal": {
       "basis": "Hur långt du kommit från din första mätning mot målet du satt. Vid flera mål på en axel räknas det mest avlägsna.",

@@ -7364,8 +7364,12 @@
         "mixed": "gemengd",
         "within_noise": "binnen de meetfout",
         "open": "nog geen oordeel",
-        "missing": "niet gemeten"
-      }
+        "missing": "niet gemeten",
+        "few": "nog maar één meting"
+      },
+      "start": "Nog geen meting. De eerste test laat zien waar je staat, een tweede gelijke test laat je ontwikkeling zien.",
+      "measure": "Een test meten",
+      "repeat": "{{test}} op dezelfde manier herhalen"
     },
     "goal": {
       "basis": "Hoe ver je van je eerste meting bent richting het doel dat je hebt gesteld. Bij meerdere doelen op een as telt het verste.",

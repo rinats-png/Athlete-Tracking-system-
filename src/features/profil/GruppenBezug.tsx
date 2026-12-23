@@ -13,7 +13,7 @@ import type { StoredAthlete } from '@/lib/store/localStore'
 
 type GroupBasis = 'population' | 'development' | 'goal'
 
-const SIGN: Record<AxisDevelopment, string> = { worse: '−', within_noise: '=', mixed: '±', better: '+', open: '?', missing: '—' }
+const SIGN: Record<AxisDevelopment, string> = { worse: '−', within_noise: '=', mixed: '±', better: '+', open: '?', few: '1', missing: '—' }
 
 /**
  * Die Gruppenansicht mit wählbarer Bezugsgrösse. `children` ist der

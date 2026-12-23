@@ -7364,8 +7364,12 @@
         "mixed": "uneinheitlich",
         "within_noise": "im Messfehler",
         "open": "noch keine Aussage",
-        "missing": "nicht gemessen"
-      }
+        "missing": "nicht gemessen",
+        "few": "erst eine Messung"
+      },
+      "start": "Noch keine Messung. Mit dem ersten Test steht hier dein Stand, ab dem zweiten gleichen Test deine Entwicklung.",
+      "measure": "Einen Test messen",
+      "repeat": "{{test}} noch einmal gleich messen"
     },
     "goal": {
       "basis": "Wie weit du auf dem Weg von deiner ersten Messung zu deinem selbst gesetzten Ziel bist. Bei mehreren Zielen auf einer Achse zählt das fernste.",

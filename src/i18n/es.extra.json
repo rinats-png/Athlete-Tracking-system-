@@ -7364,8 +7364,12 @@
         "mixed": "dispar",
         "within_noise": "dentro del error",
         "open": "aún sin veredicto",
-        "missing": "sin medir"
-      }
+        "missing": "sin medir",
+        "few": "solo una medición"
+      },
+      "start": "Aún no hay mediciones. La primera prueba muestra tu punto de partida; una segunda igual muestra tu evolución.",
+      "measure": "Medir una prueba",
+      "repeat": "Repetir {{test}} de la misma forma"
     },
     "goal": {
       "basis": "Cuánto has avanzado desde tu primera medición hacia el objetivo que fijaste. Con varios objetivos en un eje, cuenta el más lejano.",

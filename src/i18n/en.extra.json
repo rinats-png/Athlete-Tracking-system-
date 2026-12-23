@@ -7364,8 +7364,12 @@
         "mixed": "mixed",
         "within_noise": "within error",
         "open": "no verdict yet",
-        "missing": "not measured"
-      }
+        "missing": "not measured",
+        "few": "one measurement so far"
+      },
+      "start": "No measurement yet. Your first test shows where you stand, a second identical one shows your development.",
+      "measure": "Measure a test",
+      "repeat": "Repeat {{test}} the same way"
     },
     "goal": {
       "basis": "How far you have come from your first measurement towards the goal you set. With several goals on one axis, the furthest one counts.",

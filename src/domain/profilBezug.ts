@@ -60,7 +60,7 @@ const latestOf = (results: StoredResult[], testSlug: string) =>
  * die Zahlen dazu liefert dieselbe Rechnung, `baselineComparisons`.
  */
 export function developmentRows(results: StoredResult[], disciplineId: string | null, context: RatingContext): DevelopmentRow[] {
-  const compared = new Map(baselineComparisons(results).map((c) => [c.testSlug, c]))
+  const compared = new Map(baselineComparisons(results, context).map((c) => [c.testSlug, c]))
   return measuredSlugs(results).map((testSlug) => {
     const latest = latestOf(results, testSlug)
     const development = evaluateResult(results, latest, { context }).development
@@ -121,7 +121,8 @@ export function goalRows(results: StoredResult[], goals: Record<string, number>,
  * Was eine Achse im Entwicklungsnetz sagt. Kein Mittel über Tests: gemittelt
  * wären Prozente verschiedener Grössen. Gibt es beides, steht «uneinheitlich».
  */
-export type AxisDevelopment = 'better' | 'worse' | 'mixed' | 'within_noise' | 'open' | 'missing'
+/** `few`: gemessen, aber noch ohne zweite vergleichbare Messung. `open`: verglichen, der Messfehler ist unbekannt. */
+export type AxisDevelopment = 'better' | 'worse' | 'mixed' | 'within_noise' | 'open' | 'few' | 'missing'
 
 export function axisDevelopment(rows: DevelopmentRow[], axisId: string): { state: AxisDevelopment; rows: DevelopmentRow[] } {
   const own = rows.filter((r) => r.axisIds.includes(axisId))
@@ -131,6 +132,7 @@ export function axisDevelopment(rows: DevelopmentRow[], axisId: string): { state
     : has('worse') ? 'worse'
     : has('better') ? 'better'
     : has('within_noise') ? 'within_noise'
+    : own.every((r) => r.comparison == null) ? 'few'
     : 'open'
   return { state, rows: own }
 }
@@ -208,7 +210,7 @@ export interface GroupCount {
 
 /** Spaltenfuss der Gruppenansicht, Entwicklung: eine Zählung, kein Gruppenwert. */
 export function countWorse(states: AxisDevelopment[]): GroupCount {
-  const judged = states.filter((s) => s !== 'open' && s !== 'missing')
+  const judged = states.filter((s) => s !== 'open' && s !== 'few' && s !== 'missing')
   return { judged: judged.length, hit: judged.filter((s) => s === 'worse' || s === 'mixed').length }
 }
 

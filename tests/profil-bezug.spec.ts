@@ -260,6 +260,31 @@ test.describe('Profil ohne Fremdvergleich', () => {
  * keiner der betroffenen Vergleiche liefert eines. Wird dieser Fall rot, braucht
  * beides die Hinweiszeile.
  */
+test.describe('ohne Norm nie leer', () => {
+  test('keine Messung: Entwicklung mit Einstieg statt leerem Netz', async ({ page }) => {
+    await openGuest(page)
+    await open(page, '/performance')
+    const panel = page.getByTestId('bezugs-profil')
+    await expect(panel.getByTestId('bezug-einstieg')).toBeVisible()
+    await expect(panel.getByRole('link', { name: 'Einen Test messen' })).toHaveAttribute('href', '/diagnostik')
+    await expect(panel.getByRole('radio', { name: 'Ziele' })).toBeVisible()
+  })
+
+  test('eine Messung: Stand, eigener Zustand und nächster Schritt', async ({ page }) => {
+    await seed(page, { goals: false })
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      data.athletes[0].results = data.athletes[0].results.filter((r: { testSlug: string }) => r.testSlug === 'plank_hold')
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    })
+    await open(page, '/performance')
+    const panel = page.getByTestId('bezugs-profil')
+    await expect(panel.getByTestId('bezug-test-plank_hold').first()).toContainText('Eine Messung')
+    await expect(panel.getByText('erst eine Messung').first()).toBeVisible()
+    await expect(panel.locator('a[href="/tests/plank_hold"]').first()).toBeVisible()
+  })
+})
+
 test('kein Vergleich mit abweichendem Ablauf erreicht Netz oder Gruppen-Heatmap', () => {
   const betroffen = REFERENCES.filter((e) => protocolDeviationKey(e))
   let geprueft = 0

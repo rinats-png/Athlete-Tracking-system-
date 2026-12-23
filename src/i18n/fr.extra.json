@@ -7364,8 +7364,12 @@
         "mixed": "mitigé",
         "within_noise": "dans l’erreur de mesure",
         "open": "pas encore d’avis",
-        "missing": "non mesuré"
-      }
+        "missing": "non mesuré",
+        "few": "une seule mesure"
+      },
+      "start": "Aucune mesure pour l’instant. Le premier test montre où tu en es, un second identique montre ton évolution.",
+      "measure": "Mesurer un test",
+      "repeat": "Refaire {{test}} de la même façon"
     },
     "goal": {
       "basis": "Le chemin parcouru entre votre première mesure et l’objectif que vous avez fixé. Avec plusieurs objectifs sur un axe, le plus éloigné compte.",

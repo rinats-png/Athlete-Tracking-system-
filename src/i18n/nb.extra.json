@@ -7364,8 +7364,12 @@
         "mixed": "blandet",
         "within_noise": "innenfor målefeilen",
         "open": "ingen vurdering ennå",
-        "missing": "ikke målt"
-      }
+        "missing": "ikke målt",
+        "few": "bare én måling"
+      },
+      "start": "Ingen måling ennå. Den første testen viser hvor du står, en lik test nummer to viser utviklingen.",
+      "measure": "Mål en test",
+      "repeat": "Gjenta {{test}} på samme måte"
     },
     "goal": {
       "basis": "Hvor langt du har kommet fra din første måling mot målet du har satt. Med flere mål på en akse teller det fjerneste.",
