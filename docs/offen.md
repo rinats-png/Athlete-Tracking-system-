@@ -12,6 +12,8 @@ Stand: 23. Dezember 2026
 - Behoben (M5, M6 der Fremdprüfung), wartet auf deren Nachprüfung: Konnte eine neuere Fassung bei vollem Speicher nur noch in die Zweitschrift schreiben, überschreibt ein Fenster der alten Fassung sie nicht mehr. Es ist gesperrt und bittet um Neuladen. Muss in der ersten Auslieferung stecken: Den Schaden richtet immer die alte Fassung an.
 - Behoben (M9): Bei ganz vollem Speicher hing die Anmeldung. Die App hält jetzt 12 000 Zeichen dafür frei (`kydon.reserve`); fehlen auch die, nennt sie den Grund.
 - Behoben (R1): Weist der Server eine zu alte Fassung auch beim Erneuern der Anmeldung ab, bleibt man angemeldet.
+- Behoben (AB-1 der Abnahme, schwer): Wurde das letzte eigene Ziel, der letzte eigene Testabstand oder die letzte eigene Altersgrenze entfernt, war der Athlet auf dem anderen Gerät unlesbar und der Abgleich stand dort dauerhaft.
+- Behoben (AB-2): Ziele und Abstände für verschiedene Tests, auf zwei Geräten gesetzt, bleiben beide. Bei zwei Fassungen desselben Ziels nennt die Rückfrage das Ziel.
 - Offen: Andere kleine, wichtige Einträge (wartende Widerrufe, Löschungen, Einwilligungen) nutzen den freigehaltenen Platz noch nicht (Bearbeiter des Abgleichs).
 
 ## Stand 23.12. — Wechsel der App-Fassung (Zweig `cloud/umbau-fassungswechsel`)
