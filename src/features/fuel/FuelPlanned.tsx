@@ -5,7 +5,8 @@ import { PanelHeader } from '@/components/ui/Panel'
 import { ImageCard } from '@/components/ui/ImageCard'
 import { sessionImage } from '@/data/visuals'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { planEnabled } from '@/domain/planMode'
+import { planMode } from '@/domain/planMode'
+import { openPlan } from '@/domain/selfMadePlan'
 import { openSessionsOn } from '@/domain/trainingBlock'
 import { sessionName } from '@/features/plan/planText'
 
@@ -18,8 +19,7 @@ import { sessionName } from '@/features/plan/planText'
 export function FuelPlanned({ day }: { day: string }) {
   const { t } = useTranslation()
   const { trainingBlocks } = useAppData()
-  if (!planEnabled()) return null
-  const block = trainingBlocks.find((b) => b.status === 'active')
+  const block = openPlan(trainingBlocks.find((b) => b.status === 'active') ?? null, planMode(import.meta.env?.VITE_TRAINING_PLAN))
   const sessions = block ? openSessionsOn(block, day) : []
   if (sessions.length === 0) return null
   return (

@@ -3,7 +3,7 @@ import { findFinding, findInsights } from '../src/domain/runFinding'
 import { easyPaceVisible } from '../src/domain/planMode'
 import { computeRunMetrics, shiftDay } from '../src/domain/runMetrics'
 import type { StoredActivity } from '../src/lib/store/localStore'
-import { openDemo, readDict } from './helpers'
+import { EXPERIMENTAL_ON, openDemo, readDict } from './helpers'
 
 /**
  * Belastung und Laufen (docs/forschung/schwellen/vorschlaege.md, Abschnitt 2:
@@ -73,6 +73,8 @@ function csv(): string {
 }
 
 test('Nr. 13, 64, 223, 224: die Laufauswertung sagt, was gezählt und angenommen wird', async ({ page }) => {
+  // Heute ist der Tag nach dem letzten Lauf der Datei; Alter und Pausen zählen ab heute.
+  await page.clock.setFixedTime(new Date('2026-09-07T12:00:00'))
   await openDemo(page)
   await page.goto('/analyse/laeufe', { waitUntil: 'domcontentloaded' })
   await page.getByTestId('runs-file').setInputFiles({ name: 'activities.csv', mimeType: 'text/csv', buffer: Buffer.from(csv(), 'utf-8') })
@@ -80,10 +82,11 @@ test('Nr. 13, 64, 223, 224: die Laufauswertung sagt, was gezählt und angenommen
   const week = page.getByTestId('runs-week')
   await expect(week).toContainText('Wochen mit mindestens drei Läufen')
   await expect(week).not.toContainText('Wochenziel erreichst')
-  await expect(page.getByTestId('runs-form')).toContainText('ist keine Freigabe')
+  // Ohne belegte Ruhetage keine Form, sondern der Grund.
+  await expect(page.getByTestId('form-missing')).toBeVisible()
   await expect(page.getByTestId('runs-data')).toContainText('mit 50 Schlägen')
-  // Nr. 224: ungeprüft, also nur in der Vorschau (Regel 11).
-  if (process.env.VITE_TRAINING_PLAN === 'preview') await expect(page.getByTestId('runs-pred')).toContainText(/nicht schneller als \d+:\d\d/)
+  // Nr. 224: ungeprüft, also nur mit dem Empfehlungsschalter (Regel 11).
+  if (EXPERIMENTAL_ON) await expect(page.getByTestId('runs-pred')).toContainText(/nicht schneller als \d+:\d\d/)
   else await expect(page.getByTestId('runs-pred')).not.toContainText('nicht schneller als')
   await expect(page.getByTestId('runs-pred')).not.toContainText('Lockeres Tempo:')
   const shoes = page.getByTestId('runs-shoes')
@@ -112,7 +115,7 @@ test('Nr. 3 der Gegenprüfung: französisch duzt, deutsch schreibt «heißt»', 
 /** Je Woche ab Montag, 1. Juni 2026: Kilometer, verteilt auf drei Läufe; 0 = keine Einheit. */
 function weeks(kms: number[], extra: StoredActivity[] = []): StoredActivity[] {
   const runs = kms.flatMap((k, w) =>
-    k === 0 ? [] : [0, 2, 4].map((d) => ({ ...act(0), id: `w${w}-${d}`, day: shiftDay('2026-06-01', w * 7 + d), distanceM: (k * 1000) / 3 })),
+    k === 0 ? [] : [0, 2, 4].map((d) => ({ ...act(0), id: `w${w}-${d}`, day: shiftDay('2026-06-01', w * 7 + d), distanceM: (k * 1000) / 3, movingS: (k * 360) / 3, elapsedS: (k * 360) / 3 })),
   )
   return [...runs, ...extra]
 }
@@ -168,6 +171,7 @@ test.describe('Kurzer Bestand: Wochen vor der ersten Einheit sind unbekannt, nic
 })
 
 test('Kurzer Bestand auf dem Bildschirm: kein Ziel, kein Sprung', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-06-21T12:00:00'))
   await openDemo(page)
   await page.goto('/analyse/laeufe', { waitUntil: 'domcontentloaded' })
   const head = csv().split('\n')[0]
@@ -175,8 +179,8 @@ test('Kurzer Bestand auf dem Bildschirm: kein Ziel, kein Sprung', async ({ page 
   await page.getByTestId('runs-file').setInputFiles({ name: 'activities.csv', mimeType: 'text/csv', buffer: Buffer.from(rows.join('\n'), 'utf-8') })
   await page.getByTestId('runs-apply').click()
   const week = page.getByTestId('runs-week')
-  await expect(week).toContainText('Noch kein Wochenziel ableitbar')
+  await expect(week).toContainText('Noch kein Schnitt aus vier Wochen')
   await expect(week).toContainText('2/2')
   await expect(week).not.toContainText('/6')
-  await expect(week.locator('svg[aria-label*="Kilometerziel"]')).toHaveCount(0)
+  await expect(week.locator('svg[aria-label*="Schnitts der letzten vier Wochen"]')).toHaveCount(0)
 })

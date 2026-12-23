@@ -270,7 +270,9 @@ test('Alles zusammen: Kennzahlen aus einem Jahr; leer ergibt nichts', () => {
     acts.push(act(day, { km: 8 + (i % 5), min: 48 + (i % 5) * 5, avgHr: 145 + (i % 8), gear: i % 2 ? 'Pegasus' : 'Vomero' }))
   }
   acts.push(act(shiftDay(TODAY, -12), { km: 21.1, min: 100, avgHr: 165, name: 'Halbmarathon Rennen', maxHr: 185 }))
-  const m = computeRunMetrics(acts, { restHr: null })!
+  // Lauffreie Tage sind als Ruhetage belegt; ungeklärt gäbe es keine Form.
+  const restDays = new Set(Array.from({ length: 40 }, (_, i) => shiftDay(TODAY, -i)).filter((d) => !acts.some((a) => a.day === d)))
+  const m = computeRunMetrics(acts, { restHr: null, restDays })!
   expect(m.today).toBe(TODAY)
   expect(m.restHr).toBe(50)
   expect(m.restHrAssumed).toBe(true)
@@ -281,7 +283,8 @@ test('Alles zusammen: Kennzahlen aus einem Jahr; leer ergibt nichts', () => {
   expect(m.weeks).toHaveLength(53)
   expect(m.totals.runs).toBe(acts.filter((a) => new Date(a.day) >= new Date(shiftDay(TODAY, -364))).length)
   expect(m.shoes.map((s) => s.name).sort()).toEqual(['Pegasus', 'Vomero'])
-  expect(m.form!.word).toMatch(/very_loaded|building|balanced|fresh|very_fresh/)
+  // Ältere Tage ohne Angabe wirken noch nach: weder Zahl noch Wort (Registerprüfung M1).
+  expect([m.form, m.formOld]).toEqual([null, true])
   // Ohne Puls bleibt die Rechnung stehen, mit Schätzung gezählt.
   const noHr = computeRunMetrics(acts.map((a) => ({ ...a, avgHr: null, maxHr: null })))!
   expect(noHr.threshold).toBeNull()

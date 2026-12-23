@@ -7,9 +7,8 @@ import { compareToReferences, REFERENCES, roundTo, WITHHELD_REFERENCES } from '.
 import { BASIS_REFERENCES, BINDUNG, PROTOKOLLHINWEIS, referencesFromBase } from '../src/data/referencesBase'
 import { lookupCandidate } from '../src/domain/benchmark'
 import { rateResult } from '../src/domain/rating'
-import {
-  referenceStampOf, referenceStampStatus, ruleById, ruleIdOf, selectReferences, type RatingContext, type SubjectContext,
-} from '../src/domain/referenceSelection'
+import { referenceStampOf, ruleIdOf, selectReferences, type RatingContext, type SubjectContext } from '../src/domain/referenceSelection'
+import { referenceStampStatus, ruleById } from '../src/domain/referenceHistory'
 import { resultsToCsv } from '../src/lib/export/csv'
 import { radarProfile } from '../src/lib/scoring'
 import { emptyData } from '../src/lib/store/schema'

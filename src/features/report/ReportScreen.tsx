@@ -1,5 +1,6 @@
 import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
+import { isApproachWatt } from '@/domain/metricContract'
 import { JudgedLimit } from '@/features/shared/JudgedLimit'
 import { useMemo } from 'react'
 import { MethodLine } from '@/features/shared/MethodMark'
@@ -14,6 +15,7 @@ import { isMetricShown } from '@/domain/retiredMetrics'
 import { resultsForAssessment, coveredDimensions, missingDimensions } from '@/domain/assessment'
 import { baselineComparisons, confidenceScore, testTrend } from '@/domain/analytics'
 import { buildInsights } from '@/domain/insights'
+import { adviceMode } from '@/lib/adviceMode'
 import { assessQuality } from '@/domain/dataQuality'
 import { radarProfile } from '@/lib/scoring'
 import { ageAt } from '@/domain/age'
@@ -42,7 +44,7 @@ import { plannedRetests } from '@/domain/reminders'
 import { athleteNames } from '@/domain/athleteName'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { ratingContextOf } from '@/domain/referenceSelection'
-import { isOutdatedProtocol } from '@/domain/protocolRevision'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 
 /**
  * Diagnostikbericht.
@@ -57,6 +59,9 @@ import { isOutdatedProtocol } from '@/domain/protocolRevision'
  * Der Bericht ist ausdrücklich kein Marketingdokument: er nennt seine
  * Lücken, die Belegstärke jeder Aussage und die Herkunft der Referenzwerte.
  */
+/** Gründe, die erklären, warum eine Zeile keinen oder keinen vergleichbaren Wert hat. */
+const WHY_NO_VALUE = new Set(['quality.noScore', 'quality.storedUnderOldRule', 'quality.unverifiable', 'quality.brickTotal', 'quality.missingCondition'])
+
 export function ReportScreen() {
   const { id } = useParams()
   const { t, i18n } = useTranslation()
@@ -79,7 +84,7 @@ export function ReportScreen() {
     data.profile,
   ])
   const insights = useMemo(
-    () => buildInsights(axes, data.results, data.assessments, data.profile),
+    () => buildInsights(axes, data.results, data.assessments, data.profile, new Date(), adviceMode()),
     [axes, data.results, data.assessments, data.profile],
   )
   const openFocuses = useMemo(() => activeFocuses(focuses), [focuses])
@@ -90,7 +95,8 @@ export function ReportScreen() {
   const missing = missingDimensions(results)
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const usedFormulas = useMemo(() => {
-    const keys = new Set(results.flatMap((r) => Object.keys(r.metrics ?? {})))
+    // Wattwerte, die ein Test nicht (mehr) führt, stehen nirgends; dann auch keine Formel.
+    const keys = new Set(results.flatMap((r) => Object.keys(r.metrics ?? {}).filter((k) => !k.startsWith('peak_power_w') || (!isApproachWatt(r, k) && getTest(r.testSlug)?.derivedMetrics.includes(k)))))
     return FORMULA_REGISTRY.filter((f) => keys.has(f.metricKey) && isMetricShown(f.metricKey))
   }, [results])
 
@@ -390,7 +396,7 @@ export function ReportScreen() {
                   </td>
                   <td className="num">
                     {formatResultValue(result, locale, data.profile.unitSystem)}
-                    {isOutdatedProtocol(result) && <span className="block text-[11px] text-ink-muted">{t('protocol.outdatedShort')}</span>}
+                    <OutdatedMark result={result} />
                   </td>
                   <td className="num" data-rule={reference?.ruleId}>
                     {candidate?.comparison.percentile != null && rankShort(candidate.comparison) ? rankShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
@@ -401,7 +407,10 @@ export function ReportScreen() {
                     </span>
                     <RuleStatusNote result={result} context={ratingContextOf(data.profile)} />
                   </td>
-                  <td>{t(`quality.status.${quality.status}`)}</td>
+                  <td>
+                    {t(`quality.status.${quality.status}`)}
+                    {quality.reasons.filter((r) => WHY_NO_VALUE.has(r)).map((r) => <span key={r} className="block text-[11px] text-ink-muted">{t(r)}</span>)}
+                  </td>
                 </tr>
               )
             })}

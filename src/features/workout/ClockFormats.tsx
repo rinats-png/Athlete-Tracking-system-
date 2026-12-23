@@ -2,31 +2,39 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown } from 'lucide-react'
 import { DecimalInput } from '@/components/ui/DecimalInput'
-import { CLOCK_FORMATS, clockFormat, type ClockFormatGroup } from '@/data/clockFormats'
+import { CLOCK_FORMATS, clockFormat, clockMethod, CLOCK_TIMERS, type ClockFormatGroup, NAMED_PRESETS } from '@/data/clockFormats'
 import { MASS_LIMITS, type FightSetup } from '@/domain/fightLog'
-import { planMode } from '@/domain/planMode'
+import { methodSelectable } from '@/domain/methodClass'
+import { MethodClassInfo } from '@/features/shared/MethodClassInfo'
+import { adviceMode } from '@/lib/adviceMode'
 import { cn } from '@/lib/utils'
 
 const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-4 text-[14px]', on ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface')
+const selectable = (f: { klass: Parameters<typeof methodSelectable>[0] }) => methodSelectable(f.klass, adviceMode())
+/** Obere Reihe: neutrale Zeitgeber und die benannten Voreinstellungen. */
+export const clockPresetIds = (): string[] => [...Object.keys(CLOCK_TIMERS), ...NAMED_PRESETS.filter(selectable).map((f) => f.id)]
+/** Alles, was dieser Bau an der Uhr neu zur Wahl stellt. */
+export const selectableClockIds = (): string[] => [...clockPresetIds(), ...CLOCK_FORMATS.filter(selectable).map((f) => f.id)]
 const GROUPS: ClockFormatGroup[] = ['intervals', 'circuit', 'combat']
 
 /**
- * «Weitere Formate» der Rundenuhr, zugeklappt: sieben Vorlagen genügen den
- * meisten. Unter dem gewählten Format steht in einem Satz, was es ist; die
- * Quelle nur in der Vorschau, solange sie niemand fachlich freigegeben hat.
+ * «Weitere Formate» der Rundenuhr, zugeklappt. Unter der Wahl steht in einem
+ * Satz, was sie ist, und darunter ihre Einordnung. Experimentelle Vorlagen
+ * gibt es nur in der Vorschau neu zur Wahl.
  */
-export function ClockFormats({ preset, onPick }: { preset: string; onPick: (id: string) => void }) {
+export function ClockFormats({ preset, planned, onPick }: { preset: string; /** Zahlen aus der Einheit: dann sind es nicht unsere Startwerte. */ planned: boolean; onPick: (id: string) => void }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const picked = clockFormat(preset)
-  const preview = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview'
+  const formats = CLOCK_FORMATS.filter(selectable)
+  const method = clockMethod(preset)
   return (
     <div className="mt-2">
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} data-testid="clock-more" className="inline-flex min-h-11 items-center gap-1 text-[14px] text-accent-text">
         {t('workout.clock.more')}<ChevronDown size={16} aria-hidden className={cn('transition-transform', open && 'rotate-180')} />
       </button>
       {open && GROUPS.map((g) => {
-        const list = CLOCK_FORMATS.filter((f) => f.group === g)
+        const list = formats.filter((f) => f.group === g)
         return list.length === 0 ? null : (
           <div key={g} className="mb-3">
             <p className="label-tag mb-1.5">{t(`workout.clock.group.${g}`)}</p>
@@ -36,13 +44,13 @@ export function ClockFormats({ preset, onPick }: { preset: string; onPick: (id: 
           </div>
         )
       })}
-      {picked && (
+      {picked ? (
         <p className="text-[13px] text-ink-secondary" data-testid="clock-format-about">
-          {picked.basis === 'rules' ? t('workout.clock.about.rules', { name: picked.source?.label ?? '' }) : picked.basis === 'own' ? t('workout.clock.about.own') : t(`workout.clock.about.${picked.id}`)}
-          {picked.basis === 'practice' && ` ${t('workout.clock.about.practice')}`}
-          {preview && picked.basis === 'study' && picked.source && <> <a href={picked.source.url} target="_blank" rel="noopener noreferrer" className="text-accent-text underline underline-offset-2" data-testid="clock-format-source">{t('workout.clock.source', { name: picked.source.label })}</a></>}
+          {picked.basis === 'rules' ? t(`workout.clock.about.${picked.id}`, { name: picked.sources[0]?.label ?? '' }) : t(`workout.clock.about.${picked.basis === 'own' ? 'own' : picked.id}`)}
+          {picked.basis === 'start' && ` ${t('workout.clock.about.start')}`}
         </p>
-      )}
+      ) : !planned && preset in CLOCK_TIMERS && <p className="text-[13px] text-ink-secondary" data-testid="clock-timer-about">{t('workout.clock.about.timer')}</p>}
+      {method && <MethodClassInfo key={preset} name={t(`workout.clock.preset.${preset}`)} method={method} planned={planned && !picked} testId="clock-class" className="mt-1" />}
     </div>
   )
 }

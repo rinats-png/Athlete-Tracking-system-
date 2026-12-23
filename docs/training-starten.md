@@ -168,6 +168,18 @@ Eine geplante Einheit bleibt offen. Ohne Satz und unter einer Minute wird nur
 beendet. Die Leiste zeigt nie mehr als die erfasste Zeit; ein Hinweis nennt,
 was gesichert wurde.
 
+**Beschwerden und Rückmeldung (23.12.2026).** Sind sie in der begonnenen
+Planeinheit angekreuzt, gehen sie beim automatischen wie beim von Hand
+ausgelösten Sichern mit: Mit gewählter Anstrengung entsteht die
+Planerledigung (bei schon erledigtem Termin eine zusätzliche ohne Sätze).
+Fehlt die Anstrengung, werden die Sätze gesichert, die Angaben auf dem Gerät
+behalten (`kydon.workout.reports.v1`, kein Schemafeld, kein Abgleich) und beim
+Öffnen nachgefragt; bis dahin sperren sie wie eine gespeicherte Meldung
+(`withReports`, `domain/pendingReport.ts`). Gibt es die Planeinheit nicht
+mehr, bleiben sie nur auf dem Gerät. Blockiert wird dadurch nichts.
+Die Meldung gehört dem Konto, das die Einheit begonnen hat, und ihrem
+Athleten: Andere sehen, beantworten und spüren sie nicht.
+
 **Ausnahme lange Einheit (28.10.2026).** Ist eine Einheit länger als drei
 Stunden geplant (`plannedDurationMin`, z. B. Rad drinnen im Zeit-Vollbild,
 bei dem man nichts antippt), greift das automatische Sichern erst nach

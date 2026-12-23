@@ -17,7 +17,7 @@ import type { StoredAthlete } from '@/lib/store/localStore'
  */
 
 export interface BriefInput {
-  athlete: Pick<StoredAthlete, 'profile' | 'results' | 'workouts' | 'diary'>
+  athlete: Pick<StoredAthlete, 'profile' | 'results' | 'workouts' | 'diary'> & Partial<Pick<StoredAthlete, 'activities'>>
   reminders: ReminderSettings
 }
 
@@ -31,7 +31,7 @@ const fact = (key: string, params: Fact['params'] = {}): Fact => ({ key, params 
 
 export function mondayBrief(input: BriefInput, asOf: Date = new Date()): MondayBrief {
   const { athlete, reminders } = input
-  const review = weekReview({ diary: athlete.diary, results: athlete.results, reminders, context: ratingContextOf(athlete.profile) }, asOf)
+  const review = weekReview({ diary: athlete.diary, results: athlete.results, reminders, activities: athlete.activities, workouts: athlete.workouts, context: ratingContextOf(athlete.profile) }, asOf)
   const conf = dataConfidence(athlete.results, asOf, athlete.profile)
   const facts: Fact[] = [fact('form', { level: conf.level, score: Math.round(conf.score) })]
 

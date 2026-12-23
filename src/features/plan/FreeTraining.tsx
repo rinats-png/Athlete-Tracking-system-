@@ -8,7 +8,9 @@ import { Thumb } from '@/components/ui/PhotoCard'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { readActiveWorkout } from '@/lib/activeWorkout'
-import { planMode } from '@/domain/planMode'
+import { planMode, statusVisible } from '@/domain/planMode'
+import { METHOD_NOTES, WARMUP_FLOW } from '@/data/mobility'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { libraryPlanUsable, librarySession } from '@/domain/library'
 import { diaryKindOfSession } from '@/domain/activeWorkout'
 import { canStartCustom, customSession, MAX_FREE_EXERCISES, removePick, wholeRepsInput, type FreePick } from '@/domain/freeSession'
@@ -18,6 +20,7 @@ import { AREA_IMAGES, exerciseThumbImage, goalImage, sessionImage } from '@/data
 import { useLibrary, usePlanWeeks } from '@/features/library/useLibrary'
 import { UnreviewedBanner } from '@/features/library/bits'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
+import { PairMethodNotes } from '@/features/plan/PairMethodNotes'
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
 import type { SummaryState } from '@/features/workout/WorkoutSummaryScreen'
@@ -30,6 +33,9 @@ import { cn } from '@/lib/utils'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { REST_CHOICES, startWithCard } from '@/lib/workoutPrefs'
 import { localDay } from '@/domain/diary'
+import { isMinor } from '@/domain/minor'
+import { MAX_SETS_PER_EXERCISE } from '@/domain/setLog'
+import { useLockBlocks } from '@/features/plan/useLockBlocks'
 import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 
 /**
@@ -54,6 +60,7 @@ import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
  */
 const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]'
 const freeId = () => `free-${Date.now().toString(36)}`
+const WARMUP_NOTE = METHOD_NOTES.find((n) => n.id === 'warmup')!
 const off = () => planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off'
 
 export function FreeCatalogScreen() {
@@ -151,10 +158,19 @@ export function FreeBuildScreen() {
     return exercises.filter((e) => e.name.toLowerCase().includes(q) && !picks.some((p) => p.exerciseId === e.id)).slice(0, 8)
   }, [exercises, query, picks])
 
+  // Bewegtes Aufwärmen steht vorn; schon Gewähltes kommt nicht doppelt.
+  const warmup = useMemo((): FreePick[] => {
+    if (!exercises || !statusVisible(WARMUP_FLOW.status, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return []
+    return WARMUP_FLOW.steps.filter((s) => !picks.some((p) => p.exerciseId === s.exerciseId)).flatMap((s) => {
+      const e = exercises.find((x) => x.id === s.exerciseId)
+      return e ? [{ exerciseId: e.id, name: e.name, sets: 1, reps: s.reps, restS: 0, warmup: true }] : []
+    })
+  }, [exercises, picks])
+
   const update = (i: number, patch: Partial<FreePick>) => setPicks(picks.map((p, j) => (j === i ? { ...p, ...patch } : p)))
   const start = () => {
     if (!canStartCustom(title, picks)) return
-    navigate('/plan/frei', { state: { session: customSession(freeId(), title, picks.map(ownReps)) } })
+    navigate('/plan/frei', { state: { session: customSession(freeId(), title, picks.map(ownReps)), warmParts: picks.flatMap((p, i) => (p.warmup ? [i] : [])) } })
   }
 
   return (
@@ -174,6 +190,18 @@ export function FreeBuildScreen() {
             <button type="button" onClick={() => { setPicks([...picks, { exerciseId: '', name: query.trim().slice(0, 60), sets: 3, reps: null }]); setQuery('') }} data-testid="free-add-own" className="inline-flex min-h-11 items-center gap-2 text-[13px] text-accent-text underline underline-offset-2">
               <Plus size={14} aria-hidden />{t('free.addOwn', { name: query.trim().slice(0, 60) })}
             </button>
+          )}
+          {warmup.length > 0 && picks.length + warmup.length <= MAX_FREE_EXERCISES && (
+            <div data-testid="free-warmup">
+              <button type="button" onClick={() => setPicks([...warmup, ...picks])} data-testid="free-warmup-add" className="inline-flex min-h-11 items-center gap-2 text-[13px] text-accent-text underline underline-offset-2">
+                <Plus size={14} aria-hidden />{t('free.warmupAdd')}
+              </button>
+              <p className="text-[12px] text-ink-secondary">
+                {t('free.warmupAbout')} {t('lib.methodNote.warmup')}{' '}
+                {WARMUP_NOTE.sources.map((x) => <a key={x.url} href={x.url} target="_blank" rel="noopener noreferrer" className="text-accent-text underline underline-offset-2">{t('setlog.format.source', { name: x.label })}</a>)}
+              </p>
+              <BuiltInMethodNotes ids={['warmup']} testId="free-method" />
+            </div>
           )}
           {!exercises && <p className="text-[13px] text-ink-secondary">{t('lib.loading')}</p>}
           {hits.length > 0 && (
@@ -207,8 +235,9 @@ export function FreeBuildScreen() {
                 <span className="flex items-center gap-1" role="group" aria-label={t('free.sets')}>
                   <button type="button" aria-label={t('free.fewer')} onClick={() => update(i, { sets: Math.max(1, p.sets - 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Minus size={14} aria-hidden /></button>
                   <span className="readout w-14 text-center text-[13px]" data-testid={`free-sets-${i}`}>{t('free.setsN', { n: p.sets })}</span>
-                  <button type="button" aria-label={t('free.more')} onClick={() => update(i, { sets: Math.min(20, p.sets + 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Plus size={14} aria-hidden /></button>
+                  <button type="button" aria-label={t('free.more')} onClick={() => update(i, { sets: Math.min(MAX_SETS_PER_EXERCISE, p.sets + 1) })} disabled={p.sets >= MAX_SETS_PER_EXERCISE} className="inline-flex size-11 items-center justify-center rounded-pill border border-line disabled:opacity-45"><Plus size={14} aria-hidden /></button>
                 </span>
+                {p.sets >= MAX_SETS_PER_EXERCISE && <span className="basis-full text-right text-[12px] text-ink-secondary" data-testid={`free-sets-max-${i}`}>{t('setlog.max.exercise', { max: MAX_SETS_PER_EXERCISE })}</span>}
                 <input value={p.reps ?? ''} maxLength={20} inputMode={p.exerciseId ? undefined : 'numeric'} placeholder={t('free.reps')} aria-label={t('free.reps')} onChange={(e) => update(i, { reps: e.target.value || null })} onBlur={() => setPicks((all) => all.map((x, j) => (j === i ? ownReps(x) : x)))} data-testid={`free-reps-${i}`} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
                 {p.exerciseId && (
                   <select value={p.restS ?? ''} aria-label={t('free.rest')} onChange={(e) => update(i, { restS: e.target.value === '' ? null : Number(e.target.value) })} data-testid={`free-rest-${i}`} className="min-h-11 rounded-md border border-line bg-surface px-2 text-[16px]">
@@ -226,6 +255,7 @@ export function FreeBuildScreen() {
               </li>
             ))}
           </ul>
+          {picks.some((p, i) => i > 0 && p.pair) && <PairMethodNotes testId="free-pair-notes" className="mt-2 border-t border-line pt-3" />}
         </div>
       </Panel>
 
@@ -246,21 +276,25 @@ function FreePlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
-  const { trainingBlocks, logFreeSession, workouts, activeAthleteId } = useAppData()
-  const navState = location.state as { session?: StoredPlannedSession; camera?: boolean } | null
+  const { data, logFreeSession, workouts, activeAthleteId } = useAppData()
+  // Für die Sperren: samt noch nicht gespeicherter Beschwerden.
+  const lockBlocks = useLockBlocks()
+  const navState = location.state as { session?: StoredPlannedSession; camera?: boolean; warmParts?: number[] } | null
   const fromNav = navState?.session ?? null
   const [resumed] = useState(() => {
     const raw = readActiveWorkout()
-    const d = raw?.kind === 'free' && (raw.athleteId == null || raw.athleteId === activeAthleteId) ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState } | null) : null
+    const d = raw?.kind === 'free' && (raw.athleteId == null || raw.athleteId === activeAthleteId) ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState; warmParts?: number[] } | null) : null
     return d?.session && Array.isArray(d.session.blocks) && (!fromNav || fromNav.id === d.session.id) ? d : null
   })
   const session = fromNav ?? resumed?.session ?? null
+  // Auch im Zwischenstand: die Leiste «Training läuft» führt ohne Navigationszustand zurück.
+  const warmParts = navState?.warmParts ?? resumed?.warmParts
   const { exercises } = useLibrary(session != null)
   const [log, setLog] = useState<{ sets: SetLogEntry[]; swaps: Swap[] }>({ sets: [], swaps: [] })
   const [minutes, setMinutes] = useState<number | null>(null)
   const [rpe, setRpe] = useState<number | null>(null)
   const [card] = useState(startWithCard)
-  const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, unit: session?.id, data: session ? { session } : undefined })
+  const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, unit: session?.id, data: session ? { session, warmParts } : undefined })
 
   if (!session) return <EmptyState title={t('free.eyebrow')} body={t('free.lost')} action={<Link to="/plan/start" className="inline-flex min-h-11 items-center text-accent-text underline">{t('start.title')}</Link>} />
 
@@ -296,7 +330,7 @@ function FreePlayer() {
         <h1 className="mt-1 font-display text-[36px] leading-none font-semibold">{sessionName(session, t)}</h1>
         <p className="mt-2 text-[12px] text-ink-secondary">{t('free.noSlot')}</p>
       </header>
-      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace({ session })} />}
+      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace({ session, warmParts })} onSaved={() => run.replace({ session, warmParts })} />}
       <Panel className="mb-4">
         <div className="px-4 py-4">
           {session.blocks.map((b, i) => (b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise' ? null : <p key={i} className="text-[14px]">{blockText(b, t)}</p>))}
@@ -305,8 +339,10 @@ function FreePlayer() {
             session={session}
             exercises={exercises}
             planSubs={{}}
-            blocks={trainingBlocks}
+            minor={isMinor(data.profile.birthDate, localDay())}
+            blocks={lockBlocks}
             canKeep={false}
+            warmParts={warmParts}
             workouts={workouts}
             initial={resumed?.logger ?? null}
             autoCamera={navState?.camera === true && !resumed}
@@ -315,7 +351,7 @@ function FreePlayer() {
             onChange={(next) => {
               setLog(next)
               // Sätze mit im Zwischenstand: gesichert, falls die Einheit vergessen wird (A8).
-              if (run.workout) run.setData({ session, logger: next.logger, sets: next.sets })
+              if (run.workout) run.setData({ session, warmParts, logger: next.logger, sets: next.sets })
             }}
           />
         </div>

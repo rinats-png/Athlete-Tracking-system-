@@ -1,3 +1,4 @@
+import { incomparableReason } from '@/domain/protocolMatch'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { getTest } from '@/data/testCatalog'
 import { procedureFor } from '@/data/testProcedure'
@@ -8,7 +9,8 @@ import { nextTests } from '@/domain/nextTest'
 import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
 import type { Rating } from '@/domain/rating'
 import { shownRank } from '@/domain/rankDisplay'
-import { referenceStampStatus, type RatingContext } from '@/domain/referenceSelection'
+import type { RatingContext } from '@/domain/referenceSelection'
+import { referenceStampStatus } from '@/domain/referenceHistory'
 import { formatDuration } from '@/lib/format'
 import { formatChange, formatLimit } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -158,7 +160,8 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   // --- 2. Gegenüber der eigenen Vorgeschichte ------------------------------
   const change = judgedChange(results, result, input.context)
   if (change.verdict === 'first') {
-    lines.push({ key: change.otherProtocol > 0 ? 'changeFirstProtocol' : 'changeFirst' })
+    // Mit nichts vergleichbar: kein «Ausgangspunkt». Der Grund steht unter «Deine Entwicklung» und bei der Datenqualität.
+    if (!incomparableReason(result)) lines.push({ key: change.otherProtocol > 0 ? 'changeFirstProtocol' : 'changeFirst' })
   } else if (change.verdict === 'unknown_error') {
     lines.push(change.points < MIN_POINTS_FOR_VERDICT ? { key: 'changeUnknown', params: { points: change.points } } : { key: 'changeNoBasis' })
   } else {

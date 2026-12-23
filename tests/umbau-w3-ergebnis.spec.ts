@@ -79,8 +79,8 @@ test('3: eine fehlende Messung erzeugt nie eine Schwäche', () => {
 })
 
 test('4: ohne Norm steht der Eigenvergleich mit Datum, ohne Perzentil', async ({ page }) => {
-  const before = result('rope_climb', { reps: 4, ropeHeightM: 5 }, { performedAt: '2026-03-01T09:00:00.000Z' })
-  const after = result('rope_climb', { reps: 6, ropeHeightM: 5 })
+  const before = result('rope_climb', { reps: 4, heightM: 5 }, { performedAt: '2026-03-01T09:00:00.000Z' })
+  const after = result('rope_climb', { reps: 6, heightM: 5 })
   await seed(page, [before, after])
   await open(page, after)
   await expect(page.getByTestId('self-comparison')).toContainText('01. März 2026')

@@ -1,3 +1,4 @@
+import type { Formerly } from '@/domain/storedRules'
 import { statedMethod } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { lookupCandidate } from '@/domain/benchmark'
@@ -50,6 +51,8 @@ const COLUMNS = [
   'abort_reason',
   'invalid_attempts',
   'notes',
+  'quality_reasons',
+  'stored_value',
 ] as const
 
 /**
@@ -135,6 +138,9 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
         result.protocol?.abortReason ?? '',
         (result.protocol?.invalidAttempts ?? []).map((a) => `${a.index + 1}:${a.reason}`).join(' '),
         result.notes ?? '',
+        quality.reasons.map((r) => r.replace('quality.', '')).join(' '),
+        // Nur gesetzt, wenn die heutige Regel etwas anderes ergibt als gespeichert.
+        'formerly' in result ? ((result.formerly as Formerly).score ?? '') : '',
       ].map(escapeField)
     })
 
