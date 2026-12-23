@@ -823,6 +823,7 @@ class Run {
         full,
         purgedThrough,
         visible: this.visible,
+        foreign: this.uid !== this.me,
         strip: this.rule === 'strip',
         revive: options.revive,
         held: read.held,

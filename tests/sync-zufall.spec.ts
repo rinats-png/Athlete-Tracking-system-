@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import type { StoredAthlete } from '../src/lib/store/localStore'
 import { sharedDocument, sharedOf, type Conflict } from '../src/domain/syncMerge'
 import { SERIES_AREAS, entriesOf, fieldsOf, hashOf, type Entry, type RecordArea } from '../src/domain/syncRecords'
-import { dayFields } from '../src/domain/syncDay'
+import { dayFields, type DayLists } from '../src/domain/syncDay'
 import { KIND_OF } from '../src/domain/syncSeries'
 import { athleteWithoutSensitive, showsNothing } from '../src/domain/sensitiveData'
 import { isBlankPlaceholder } from '../src/lib/store/placeholder'
@@ -71,6 +71,16 @@ function offersNothing(d: Geraet, c: Conflict): boolean {
 type Areas = readonly RecordArea[]
 /** Ein geleerter oder gelöschter Tag: Seine Zeile bleibt, damit jedes Gerät weiss, was abgelöst ist. */
 const leererTag = (r: { kind?: unknown; payload?: unknown }) => r.kind === 'diary' && dayFields(r.payload as Entry).size === 0
+/** Was in den Listen der lebenden Tagebuchzeilen steht. */
+const dayLists = (server: KernServer) => server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => ({ id: r.athlete_id, day: r.day, lists: (r.payload as { felder?: DayLists }).felder ?? {} }))
+/** Ob der Wert an diesem Tag im Konto noch gilt, auch neben einem anderen, oder belegt abgelöst ist: Dann hat ihn jemand gesehen und ersetzt. */
+function accounted(before: ReturnType<typeof dayLists>, after: ReturnType<typeof dayLists>, id: string, day: string, field: string, value: unknown) {
+  const of = (rows: ReturnType<typeof dayLists>) => rows.filter((r) => r.id === id && r.day === day).flatMap((r) => r.lists[field] ?? [])
+  const now = of(after)
+  if (now.some((f) => f.live.some((e) => hashOf(e.v) === hashOf(value)))) return true
+  const ids = of(before).flatMap((f) => f.live.filter((e) => hashOf(e.v) === hashOf(value)).map((e) => e.id))
+  return ids.length > 0 && ids.every((x) => now.some((f) => f.over.includes(x)))
+}
 /** Ein Athlet, wie er im Konto steht: Dokument und Zeilen. */
 function inAccount(server: KernServer, id: string): StoredAthlete | null {
   const row = server.documents.find((r) => r.athlete_id === id && !r.deleted_at)
@@ -117,6 +127,7 @@ function waechter(server: KernServer, human: ReadonlySet<string>, sensitive: () 
   server.request = async (user, input, init) => {
     if ((init?.method ?? 'GET') === 'GET') return request(user, input, init)
     const before = new Map([...snapshot()].map(([id, a]) => [id, a && !sensitive() ? athleteWithoutSensitive(a) : a]))
+    const listsBefore = dayLists(server)
     const answer = await request(user, input, init)
     const after = snapshot()
     for (const [id, was] of before) {
@@ -142,6 +153,8 @@ function waechter(server: KernServer, human: ReadonlySet<string>, sensitive: () 
           const held = fieldsOf(area as 'diary', [...entriesOf(d.athlete(id) ?? was, area as 'diary').values()].find((e) => String(e.day ?? e.measuredOn) === day) ?? {})
           for (const [field, value] of fieldsOf(area as 'diary', entry)) {
             if (hashOf(twin.get(field)) === hashOf(value)) continue
+            // Strittig: Im Klartext steht nur einer der Werte, in den Listen des Tages stehen alle.
+            if (area === 'diary' && accounted(listsBefore, dayLists(server), id, day, field, value)) continue
             if (asked.some((c) => c.fields.includes(field)) && hashOf(held.get(field)) === hashOf(value)) continue
             problems.push(`${id}/${area}/${key} (${day}) verschwindet, ${field}=${JSON.stringify(value)} steht nirgends mehr im Konto`)
           }

@@ -235,6 +235,19 @@ test.describe('Geräumt wird je Widerruf, nicht je Gerät (Nr. 4)', () => {
     expect(sleepOf(server)).toEqual([null, 7.5])
   })
 
+  test('was geräumt ist, schickt das Gerät der Trainerin nicht wieder, auch wenn sie am selben Tag etwas anderes eintrug; ihr Eigenes bleibt', async () => {
+    const { server, one, trainer } = await setup()
+    trainer.edit('u-anna', (x) => ({ diary: x.diary.map((e) => ({ ...e, note: 'von ihr', stress: 4, updatedAt: '2026-12-21T10:00:00.000Z' })) }))
+    server.consentOf(USER, false)
+    expect((await one.sync()).ok).toBe(true)
+    for (const d of [trainer, one, trainer]) expect((await d.sync()).ok).toBe(true)
+    const there = server.live('diary')[0].payload as Diary
+    expect([there.sleepHours, there.stress, there.note]).toEqual([null, 4, 'von ihr'])
+    expect(JSON.stringify(there), 'auch nicht in den Listen').not.toContain('sleepHours":{')
+    expect(trainer.athlete('u-anna')!.diary[0]).toMatchObject({ sleepHours: null, stress: 4 })
+    expect(one.athlete('u-anna')!.diary[0], 'beim Inhaber bleibt er auf dem Gerät').toMatchObject({ sleepHours: 6, note: 'von ihr' })
+  })
+
   test('nach neuer Einwilligung räumt der nächste Widerruf wieder', async () => {
     const { server, one, two, trainer } = await setup()
     server.consentOf(USER, false)
@@ -596,11 +609,15 @@ test.describe('Der gemeinsame Stand ist verloren', () => {
 
   test('auch ein älterer Tag im Tagebuch überschreibt dann nichts', async () => {
     const { server, a } = await lost(true)
-    const row = server.live('diary')[0]
-    server.stamp(Object.assign(row, { payload: { ...(row.payload as object), note: 'anderswo neuer', updatedAt: '2026-12-21T10:00:00.000Z' } }))
+    const { felder: _ohne, ...payload } = server.live('diary')[0].payload as Diary & { felder: unknown }
+    // Eine App ohne Listen, über den Weg, auf dem der Auslöser der Datenbank läuft.
+    await server.request(USER, `https://x.supabase.co/rest/v1/athlete_series?owner_id=eq.${USER}&entry_id=eq.${payload.id}`, { method: 'PATCH', body: JSON.stringify({ payload: { ...payload, note: 'anderswo neuer', updatedAt: '2026-12-21T10:00:00.000Z' }, device_id: 'fremd' }) })
     a.edit('athlete-1', (x) => ({ diary: x.diary.map((e) => ({ ...e, note: 'hier' })) }))
     await a.sync()
-    expect((server.live('diary')[0].payload as Diary).note).toBe('anderswo neuer')
+    // Beide Fassungen stehen im Konto, und ein Mensch wird gefragt.
+    const { felder } = server.live('diary')[0].payload as { felder?: Record<string, { live: { v: unknown }[] }> }
+    expect(felder!.note.live.map((e) => e.v)).toEqual(expect.arrayContaining(['anderswo neuer', 'hier']))
+    expect(a.conflicts.filter((c) => c.area === 'diary').map((c) => c.fields)).toEqual([['note']])
   })
 })
 

@@ -1,6 +1,6 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { isDiaryDay } from '@/lib/store/schema'
-import { attempted, dayEntry, dayFields, derivedId, disputed, enter, idsShowing, isSensitiveKey, lift, listsHash, only, rowPayload, shownFields, union, LISTS, type DayLists } from './syncDay'
+import { attempted, dayEntry, dayFields, derivedId, disputed, enter, idsShowing, isSensitiveKey, lift, listsHash, only, rowPayload, shownFields, union, LISTS, type DayField, type DayLists } from './syncDay'
 import { hashOf, markKey, type DeletionMark, type Entry } from './syncRecords'
 import { isShared, learned, type Choice, type Conflict, type Shared } from './syncMerge'
 import type { SeriesBase, SeriesPush } from './syncSeries'
@@ -25,8 +25,9 @@ type Diary = StoredAthlete['diary'][number]
 type SeenDay = Record<string, string[]>
 
 const asEntry = (e: Diary | undefined): Entry | undefined => e as unknown as Entry | undefined
-/** Der gemeinsame Stand einer Zeile. */
-export const dayStamp = (day: string, lists: DayLists): string => `${day}|${listsHash(lists)}`
+/** Der gemeinsame Stand einer Zeile; Gesundheitsnahes noch einmal je Feld, damit ein Räumen danach erkennbar ist (`wasCleared`). */
+export const dayStamp = (day: string, lists: DayLists): string => [day, listsHash(lists), ...Object.keys(lists).filter(isSensitiveKey).sort().map((key) => fieldStamp(key, lists[key]))].join('|')
+const fieldStamp = (key: string, field: DayField): string => `${key}=${listsHash({ [key]: field })}`
 const stampDay = (shared: Shared | undefined): string | null => (typeof shared === 'string' && shared[10] === '|' ? shared.slice(0, 10) : null)
 const PREFIX = 'diary/'
 
@@ -73,6 +74,8 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
   purgedThrough: number
   /** Welche Felder dieses Gerät senden und vergleichen darf. */
   visible: (key: string) => boolean
+  /** Der Bestand gehört jemand anderem (Trainer im Team): Was dort nach einem Widerruf geräumt ist, geht auch hier. */
+  foreign?: boolean
   /** Räumen nach einem Widerruf: Was dort Gesundheitsnahes steht, geht weg und bleibt hier. */
   strip?: boolean
   /** Der Athlet wird ausdrücklich zurückgeholt: seine Grabsteine gelten nicht. */
@@ -140,7 +143,7 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
   const tage: Record<string, DayLists> = {}
 
   for (const day of new Set([...Object.keys(own.tage ?? {}), ...entriesOn.keys(), ...alive.keys(), ...embeddedOn.keys()])) {
-    const was: DayLists | undefined = own.tage?.[day]
+    let was: DayLists | undefined = own.tage?.[day]
     if (options.heldDays?.has(day)) {
       if (was) tage[day] = was
       continue
@@ -166,6 +169,11 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
     const removed = standing.length === 0 && !options.revive ? (gone.get(day) ?? []).slice().sort((a, b) => b.revision - a.revision).find((g) => base[PREFIX + g.id] !== undefined || entries.some((e) => e.id === g.id)) : undefined
     const emptied = removed && derivedId(owner, removed.revision)
 
+    // Ein Feld verschwindet nur durch das Räumen nach einem Widerruf ganz aus einer Zeile; geleert bliebe es darin stehen.
+    // Was dieses Gerät nur kannte, käme sonst mit der nächsten Vereinigung wieder hinauf.
+    const cleared = new Set(options.foreign && was ? Object.keys(was).filter((key) => wasCleared(key, was![key], there)) : [])
+    if (was && cleared.size > 0) was = only(was, (key) => !cleared.has(key))
+
     let lists: DayLists
     if (was) {
       lists = union(was, dort)
@@ -178,6 +186,7 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
       }
       // Was angezeigt wird und in keiner Liste steht, kam an ihnen vorbei: Es gilt, neben dem, was dasteht.
       for (const e of entries) for (const [key, v] of dayFields(asEntry(e)!)) {
+        if (cleared.has(key)) continue
         const f = lists[key]
         if (f?.live.some((x) => hashOf(x.v) === hashOf(v)) || (f && was[key]?.live.some((x) => hashOf(x.v) === hashOf(v)))) continue
         lists = enter(lists, key, v, [], newId())
@@ -270,6 +279,15 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
     plan.deletions = markDays(own.deletions, own.diary, plan.diary, now)
   }
   return plan
+
+  /** Ob das Feld, so wie es hier steht, in einer Zeile stand und seither aus ihr geräumt ist. Hier Geändertes bleibt. */
+  function wasCleared(key: string, field: DayField, there: DayRow[]): boolean {
+    if (!isSensitiveKey(key) || there.some((r) => r.lists[key])) return false
+    return there.some((r) => {
+      const before = base[PREFIX + r.id]
+      return before !== undefined && before[0] !== r.revision && typeof before[1] === 'string' && before[1].split('|').includes(fieldStamp(key, field))
+    })
+  }
 
   /** Was dieses Gerät ohne Listen von der Zeile `id` kannte (`lift`). */
   function knownAt(id: string): Parameters<typeof lift>[2] {
