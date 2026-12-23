@@ -1115,6 +1115,7 @@
     "withdrawn": "La règle de référence d'alors (état des références {{version}}) n'est plus utilisée. Ce qui figure ici suit l'état actuel ({{current}}). Ta valeur mesurée est inchangée.",
     "formerGroup": "Comparé à l'époque avec : {{group}}.",
     "formerRating": "Évaluation à l’époque : {{rating}}.",
+    "stampMissing": "Aucun état antérieur des références n’est enregistré pour cette mesure. La comparaison suit l’état actuel ({{current}}).",
     "targetLineClose": "Pour « {{level}} », cette référence demande {{value}}. L'écart avec ta valeur est plus petit que la précision affichée.",
     "ageRecalculated": "{{metric}} : recalculé avec l’âge à la date de la mesure ({{age}} ans). La valeur enregistrée est {{value}}.",
     "ageAdded": "{{metric}} : calculé avec l’âge à la date de la mesure ({{age}} ans). Aucune valeur n’existait à l’enregistrement.",

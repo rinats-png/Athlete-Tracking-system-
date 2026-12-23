@@ -738,11 +738,11 @@ test('jeder Eintrag: Bewertung, Perzentil, Stempel und Archiv sagen dasselbe wie
       pruefe(rating.level === (sel.primary?.level ?? null) && rating.gap === sel.gap, () => `${wo()}: rateResult weicht ab`)
       pruefe(lookupPercentile(r, kontext) === (sel.primary?.comparison.percentile ?? null), () => `${wo()}: lookupPercentile weicht ab`)
       const stempel = referenceStampOf(r, kontext)
-      pruefe((stempel?.ruleId ?? null) === (sel.primary?.ruleId ?? null), () => `${wo()}: Stempel weicht ab`)
+      pruefe((stempel?.ruleId ?? null) === ((sel.primary ?? sel.all[0])?.ruleId ?? null), () => `${wo()}: Stempel weicht ab`)
       if (stempel) {
         const mit = { ...r, reference: stempel }
         pruefe(referenceStampStatus(mit, kontext) === 'current', () => `${wo()}: Stempel nicht «current»`)
-        pruefe(formerRatingOf(mit)?.level === sel.primary!.level, () => `${wo()}: frühere Einordnung weicht ab`)
+        pruefe((formerRatingOf(mit)?.level ?? null) === (sel.primary?.level ?? null), () => `${wo()}: frühere Einordnung weicht ab`)
       }
     }
   }

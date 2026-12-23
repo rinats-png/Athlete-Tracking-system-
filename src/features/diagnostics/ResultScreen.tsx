@@ -211,16 +211,22 @@ export function ResultScreen() {
               {reclassified === 'withdrawn' && <strong className="block font-semibold">{t('rating.ruleWithdrawn')}</strong>}
               {t(`result.${reclassified}`, { version: formatDate(result.reference?.referenceVersion, locale), current: formatDate(REFERENCE_VERSION, locale) })}
               {former && ` ${t('result.formerGroup', { group: pick(former.comparison.entry.cohortLabel, locale) })}`}
-              {former && (former.level || former.comparison.band) && (
+              {former && (former.level || former.comparison.band || rankShort(former.comparison)) && (
                 <span className="block" data-testid="former-rating">
                   {t('result.formerRating', {
                     rating: [
                       ...(former.level ? [t(`rating.levels.${former.level}`)] : []),
-                      former.comparison.percentile != null ? rankShort(former.comparison) : pick(former.comparison.band?.label, locale),
+                      rankShort(former.comparison) ?? pick(former.comparison.band?.label, locale),
                     ].join(' · '),
                   })}
                 </span>
               )}
+            </p>
+          )}
+          {/* Ohne gespeicherten Nachweis wird nichts nachgetragen, sondern gesagt, dass er fehlt. */}
+          {primary && !result.reference && (
+            <p className="mx-4 mt-3 text-[12px] leading-relaxed text-ink-muted" data-testid="reference-state-missing">
+              {t('result.stampMissing', { current: formatDate(REFERENCE_VERSION, locale) })}
             </p>
           )}
           {primary ? (

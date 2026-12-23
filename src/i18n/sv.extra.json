@@ -1115,6 +1115,7 @@
     "withdrawn": "Den dåvarande referensregeln (referensläge {{version}}) används inte längre. Det som står här följer dagens läge ({{current}}). Ditt mätvärde är oförändrat.",
     "formerGroup": "Då jämfört med: {{group}}.",
     "formerRating": "Dåvarande bedömning: {{rating}}.",
+    "stampMissing": "Inget tidigare referensläge är sparat för den här mätningen. Jämförelsen följer dagens läge ({{current}}).",
     "targetLineClose": "För ”{{level}}” kräver den här referensen {{value}}. Avståndet till ditt värde är mindre än den visade noggrannheten.",
     "ageRecalculated": "{{metric}}: omräknat med åldern på mätdatumet ({{age}} år). Sparat värde är {{value}}.",
     "ageAdded": "{{metric}}: beräknat med åldern på mätdatumet ({{age}} år). Inget värde fanns när det sparades.",

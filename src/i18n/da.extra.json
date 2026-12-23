@@ -1115,6 +1115,7 @@
     "withdrawn": "Den daværende referenceregel (referencestand {{version}}) bruges ikke længere. Det, der står her, følger den aktuelle stand ({{current}}). Din måleværdi er uændret.",
     "formerGroup": "Dengang sammenlignet med: {{group}}.",
     "formerRating": "Vurderingen dengang: {{rating}}.",
+    "stampMissing": "Der er ikke gemt en tidligere referencestand for denne måling. Sammenligningen følger den nuværende stand ({{current}}).",
     "targetLineClose": "For “{{level}}” kræver denne reference {{value}}. Afstanden til din værdi er mindre end den viste nøjagtighed.",
     "ageRecalculated": "{{metric}}: genberegnet med alderen på måledatoen ({{age}} år). Den gemte værdi er {{value}}.",
     "ageAdded": "{{metric}}: beregnet med alderen på måledatoen ({{age}} år). Der fandtes ingen værdi, da det blev gemt.",

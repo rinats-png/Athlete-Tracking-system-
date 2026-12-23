@@ -531,12 +531,17 @@ export function selectForResult(result: StoredResult, context: RatingContext, me
   )
 }
 
-/** Was ein neues Ergebnis als Nachweis seiner Einordnung mitspeichern kann. */
+/**
+ * Der Nachweis zum Vergleich, der am Ergebnis steht (dieselbe Wahl wie in
+ * `rateResult`): auch Orientierung und Gruppenmittel, nicht nur eine Stufe. Die
+ * Art des Vergleichs folgt aus Regel und Stand (`referenceAt`).
+ */
 export function referenceStampOf(
   result: StoredResult,
   context: RatingContext,
 ): { ruleId: string; referenceVersion: string } | null {
-  const rule = selectForResult(result, context).primary
+  const selection = selectForResult(result, context)
+  const rule = selection.primary ?? selection.all[0]
   return rule ? { ruleId: rule.ruleId, referenceVersion: REFERENCE_VERSION } : null
 }
 
