@@ -45,6 +45,8 @@ export interface PlanTemplate {
 const open = (key: string, intent: Intent, o: Partial<Omit<TemplateSlot, 'key' | 'intent' | 'ruleId'>> = {}): TemplateSlot => ({ key, intent, ruleId: null, perWeek: 1, weekFrom: 1, weekTo: null, high: false, needs: null, ...o })
 const rule = (key: string, intent: Intent, ruleId: string, o: Partial<Omit<TemplateSlot, 'key' | 'intent' | 'ruleId'>> = {}): TemplateSlot => ({ key, intent, ruleId, perWeek: 1, weekFrom: 1, weekTo: null, high: ['VO2MAX', 'REPEATED_SPRINT'].includes(intent), needs: null, ...o })
 
+// Blocklängen (Taper 2, Rückkehr 4, sonst 6 bis 8 Wochen), Einstiegswochen und
+// perWeek offener Plätze: Festlegungen von KYDON ohne Studienbeleg.
 const taper = (id: string, family: SportFamily): PlanTemplate => ({
   id,
   family,

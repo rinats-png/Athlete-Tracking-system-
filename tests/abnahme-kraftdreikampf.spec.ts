@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { resetState } from './helpers'
 import { emptyData } from '../src/lib/store/schema'
 import type { AppLocale } from '../src/i18n/locales'
+import { netz } from './ohneNetz'
 
 /**
  * Unabhängige Abnahme A07 (docs/sprint/ABNAHME-PAKETE.md): Kraftdreikampf-Vergleich in der Oberfläche.
@@ -72,7 +73,7 @@ test('ohne Netz nach dem ersten Laden: messen und einordnen', async ({ page, con
   await page.evaluate(async () => { await navigator.serviceWorker.ready })
   await page.reload()
   await page.waitForFunction(() => !!navigator.serviceWorker.controller)
-  await context.setOffline(true)
+  await netz(context, false)
   await page.goto('/tests/back_squat_1rm')
   const felder = page.locator('main input[inputmode="decimal"], main input[inputmode="numeric"], main input[type="number"]')
   await felder.nth(0).fill('180')

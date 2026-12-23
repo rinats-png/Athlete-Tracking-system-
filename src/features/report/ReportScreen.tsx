@@ -544,7 +544,7 @@ export function ReportScreen() {
 
       {assessment?.readiness && (
         <Section no={++sectionNo} title={t('readiness.title')}>
-          <ReadinessBreakdown readiness={assessment.readiness} dense />
+          <ReadinessBreakdown readiness={assessment.readiness} ageYears={age} dense />
           <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
             {t('readiness.disclaimer')}
           </p>
@@ -555,7 +555,7 @@ export function ReportScreen() {
         <Section no={++sectionNo} title={t('insights.recommendations')}>
           <ol className="space-y-2 text-[12px]">
             {insights.recommendations.slice(0, 5).map((recommendation, index) => (
-              <li key={`${recommendation.kind}-${index}`}>
+              <li key={`${recommendation.kind}-${index}`} data-testid="report-recommendation" data-kind={recommendation.kind}>
                 <strong className="font-semibold">
                   {t('report.priority', { rank: index + 1 })}
                 </strong>{' '}
@@ -576,6 +576,10 @@ export function ReportScreen() {
                   </span>
                 )}
                 {recommendation.evidence === 'weak' && <span className="block text-ink-muted">{t('insights.evidence.weak')}</span>}
+                {/* Nur hier zusätzlich die Zahl: die übrigen Empfehlungen nennen sie schon im Satz oder im Kennsatz. */}
+                {recommendation.kind === 'retest_stale' && typeof recommendation.values.measurements === 'number' && (
+                  <span className="block text-ink-muted">{t('insights.basedOn', { count: recommendation.values.measurements })}</span>
+                )}
               </li>
             ))}
           </ol>
