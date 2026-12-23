@@ -672,7 +672,7 @@ Geprüft auf `cloud/kandidat-abgleich` `181b2814`. AB-2 ist behoben. AB-1 ist f�
 
 Fälle: `cloud/s-abnahme-abgleich` `c422416c`, `tests/abnahme-leeren.spec.ts`. Kein Nachweis für die echte Datenbank.
 
-## Stand 23.12., 10:30 UTC: `cloud/b-bewertung` übernehmbar, A18 noch nicht abnahmefähig, AB-3 behoben
+## Stand 23.12., 10:15 UTC: `cloud/b-bewertung` übernehmbar, A18 noch nicht abnahmefähig, AB-3 behoben
 
 ### `cloud/b-bewertung` `60b80f14`: Ja zur Übernahme
 
