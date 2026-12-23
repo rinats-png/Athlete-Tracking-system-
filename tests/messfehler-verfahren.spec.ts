@@ -13,24 +13,24 @@ import type { StoredResult } from '../src/lib/store/localStore'
  */
 
 const entry = (over: Partial<PublishedError> = {}): PublishedError => ({
-  id: 'erfunden', testSlug: 'vertical_jump_reach', sem: 1, review: 'zweitgelesen', expertReviewed: false, sample: 40, minEarlier: 2,
+  id: 'erfunden', testSlug: 'vertical_jump_reach', sem: 1, review: 'zweitgelesen', expertReviewed: false, sample: 40, retestDays: [7, 7], minEarlier: 2,
   procedure: { method: 'reach_height', variant: { takeOff: 1 }, bestOf: 2 },
   group: { sex: 'male', ageMin: 16, ageMax: 18, levels: ['advanced'], disciplineIds: ['rugby'] },
   source: { title: 'Erfundener Eintrag für die Prüfung', doi: '10.0/0', license: 'CC BY 4.0' },
   ...over,
 })
 
-type Over = { method?: string | null; values?: Record<string, number>; deviation?: string; abortReason?: string; attempts?: number; invalid?: number[]; selection?: StoredResult['attemptSelection'] }
+type Over = { equipment?: string; day?: number; method?: string | null; values?: Record<string, number>; deviation?: string; abortReason?: string; attempts?: number; invalid?: number[]; selection?: StoredResult['attemptSelection'] }
 const jump = (score: number, i: number, o: Over = {}): StoredResult =>
   ({
-    id: `j${i}`, testSlug: 'vertical_jump_reach', performedAt: new Date(Date.UTC(2026, 0, 5 + i * 14, 10)).toISOString(),
+    id: `j${i}`, testSlug: 'vertical_jump_reach', performedAt: new Date(Date.UTC(2026, 0, o.day ?? 5 + i * 14, 10)).toISOString(),
     values: { jumpHeightCm: score, ...(o.values ?? { takeOff: 1 }) }, metrics: {}, score, bodyWeightKg: null, ageYears: null, sex: null, assessmentId: null,
     attempts: Array.from({ length: o.attempts ?? 3 }, () => ({ jumpHeightCm: score })), attemptSelection: o.selection === undefined ? 'best' : o.selection,
     protocol: {
       version: null, method: o.method === undefined ? 'reach_height' : o.method, tester: '', deviation: o.deviation ?? '', abortReason: o.abortReason ?? '',
       invalidAttempts: (o.invalid ?? []).map((index) => ({ index, reason: 'other' })),
     },
-    context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }, photo: null, createdAt: '2026-01-01T10:00:00.000Z',
+    context: { surface: '', temperatureC: null, timeOfDay: null, equipment: o.equipment ?? 'Wandskala', trainingStatus: '' }, photo: null, createdAt: '2026-01-01T10:00:00.000Z',
   }) as unknown as StoredResult
 
 const player = (over: Partial<RatingContext> = {}): RatingContext => ({
@@ -67,9 +67,41 @@ test.describe('Messverfahren', () => {
     expect(judge({ attempts: 1 }, { published: single }).verdict).toBe('better')
     expect(judge({ selection: null, attempts: 0 }, { published: single }).verdict).toBe('better')
   })
-  test('gilt auch für die früheren Messungen des Vergleichs', () => {
-    expect(judge({}, { first: { attempts: 1 } })).toMatchObject(none)
+})
+
+test.describe('Gerät', () => {
+  test('unbekannt: kein Urteil', () => expect(judge({ equipment: '' })).toMatchObject(none))
+  test('abweichend: kein Urteil', () => expect(judge({}, { first: { equipment: 'Vertec' } })).toMatchObject(none))
+})
+
+test.describe('Beide Seiten des Vergleichs', () => {
+  const cases: [string, Over][] = [
+    ['Verfahren unbekannt', { method: null }], ['Verfahren abweichend', { method: 'contact_mat' }],
+    ['Variante unbekannt', { values: {} }], ['Variante abweichend', { values: { takeOff: 2 } }],
+    ['nur ein Versuch', { attempts: 1 }], ['Gerät unbekannt', { equipment: '' }],
+  ]
+  for (const [name, first] of cases) test(`frühere Messung, ${name}: kein Urteil`, () => expect(judge({}, { first })).toMatchObject({ verdict: null, literature: null }))
+  test('frühere Messung ausserhalb der Altersgruppe: kein Urteil', () => {
+    // 16. Geburtstag am 10. Januar 2026: die erste Messung liegt davor, die beiden übrigen danach.
+    expect(judge({}, { context: player({ birthDate: '2010-01-10' }) })).toMatchObject(none)
+    expect(judge({}, { context: player({ birthDate: '2010-01-01' }) }).verdict).toBe('better')
   })
+})
+
+test('fehlende Angaben werden benannt, abweichende nicht', () => {
+  const gaps = (all: Over = {}, o: Parameters<typeof judge>[1] = {}) => judge(all, o).literatureMissing
+  expect(gaps()).toEqual([])
+  expect(gaps({ method: null })).toEqual(['method'])
+  expect(gaps({ values: {} })).toEqual(['variant'])
+  expect(gaps({ equipment: '' })).toEqual(['equipment'])
+  expect(gaps({ selection: null, attempts: 0 })).toEqual(['attempts'])
+  expect(gaps({}, { context: player({ birthDate: null }) })).toEqual(['age'])
+  expect(gaps({}, { context: player({ sex: null }) })).toEqual(['sex'])
+  expect(gaps({}, { context: player({ mainSport: undefined }) })).toEqual(['level'])
+  expect(gaps({}, { context: player({ disciplineIds: [] }) })).toEqual(['discipline'])
+  // Passt etwas anderes ohnehin nicht, hülfe auch die Angabe nichts.
+  expect(gaps({ method: null }, { context: player({ sex: 'female' }) })).toEqual([])
+  expect(gaps({ method: null }, { published: [entry({ procedure: { method: 'reach_height', variant: null, bestOf: 2 } })] })).toEqual([])
 })
 
 test.describe('Variante', () => {

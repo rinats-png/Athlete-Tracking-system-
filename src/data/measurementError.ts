@@ -6,7 +6,7 @@ import type { PerformanceLevel, Sex } from '@/types/domain'
  * eigene Schwankung schätzen lässt, also ab der zweiten Messung.
  *
  * Verwendet wird ein Wert nur nach unabhängiger Zweitlesung und nur, wenn
- * Messverfahren, Variante und Gruppe der Messung bekannt sind und zur Quelle
+ * Messverfahren, Variante, Gerät und Gruppe der Messung bekannt sind und zur Quelle
  * passen; ist eines davon unbekannt oder abweichend, gilt er nicht
  * (`publishedErrorFor`, docs/forschung/zweitlesung/reliabilitaet.md). Er steht immer als
  * Literaturwert mit Quelle, Gruppe und Stichprobe da und nur dort, wo dafür
@@ -36,6 +36,8 @@ export interface PublishedError {
   expertReviewed: boolean
   /** Stichprobe der Wiederholung. */
   sample: number
+  /** Abstand zwischen den beiden Terminen der Quelle in Tagen, von bis. */
+  retestDays: [number, number]
   /** Die Quelle misst nach Eingewöhnung: erst ab so vielen früheren Messungen. */
   minEarlier: number
   /** Wie die Quelle gemessen hat. Muss an jeder Messung des Vergleichs ausdrücklich stehen. */
@@ -64,6 +66,7 @@ export const PUBLISHED_ERRORS: PublishedError[] = [
     review: 'zweitgelesen_mit_auflage',
     expertReviewed: false,
     sample: 20,
+    retestDays: [3, 7],
     minEarlier: 2,
     // Ohne Liegestütz und ohne Sprung: so steht es in der Anleitung, am Ergebnis aber nicht.
     procedure: { method: 'rep_count', variant: null, bestOf: 1 },
@@ -78,6 +81,7 @@ export const PUBLISHED_ERRORS: PublishedError[] = [
     review: 'zweitgelesen_mit_auflage',
     expertReviewed: false,
     sample: 20,
+    retestDays: [7, 7],
     minEarlier: 2,
     // Rasen im Freien, Ende nach drei verfehlten Zonen in Folge: beides wird nicht erfasst.
     procedure: { method: 'audio_protocol', variant: null, bestOf: 1 },
@@ -94,6 +98,7 @@ export const PUBLISHED_ERRORS: PublishedError[] = [
     review: 'zweitgelesen_mit_auflage',
     expertReviewed: false,
     sample: 41,
+    retestDays: [7, 7],
     minEarlier: 2,
     procedure: { method: 'reach_height', variant: { takeOff: 1 }, bestOf: 2 },
     group: { sex: 'male', ageMin: 16, ageMax: 18, levels: null, disciplineIds: ['rugby'] },

@@ -159,6 +159,7 @@ test('Literaturwert: ohne Angabe von Verfahren und Ausführung kein Urteil, auch
 test('Literaturwert: mit passendem Verfahren und passender Gruppe samt Quelle, Gruppe und Vorbehalt', async ({ page }) => {
   const rs = series('vertical_jump_reach', [45, 45, 50], (i) => ({
     values: { jumpHeightCm: [45, 45, 50][i], takeOff: 1 }, attempts: [{ jumpHeightCm: 40 }, { jumpHeightCm: [45, 45, 50][i] }], attemptSelection: 'best',
+    context: { surface: '', temperatureC: null, timeOfDay: null, equipment: 'Wandskala', trainingStatus: '' },
     protocol: { version: null, method: 'reach_height', tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
   }))
   const profile = { birthDate: '2008-08-01', disciplineId: 'rugby' }
