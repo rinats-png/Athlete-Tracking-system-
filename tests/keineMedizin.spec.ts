@@ -68,8 +68,18 @@ test('Programmregeln und Testanleitungen ohne Gesundheits- oder Verletzungsaussa
   for (const r of index.methodRules) {
     expect.soft(`${r.notes ?? ''} ${r.quality_cutoff ?? ''}`, String(r.rule_id)).not.toMatch(VERBOTEN.de)
   }
+  expect.soft(JSON.stringify(lies<{ plans: unknown[] }>('programIndex.json').plans)).not.toMatch(VERBOTEN.de)
   for (const datei of ['testProcedure.ts', 'testProcedureLibrary.ts']) {
     const text = readFileSync(new URL(`../src/data/${datei}`, import.meta.url), 'utf8')
     expect.soft(text, datei).not.toMatch(/verletzungsträchtig|Verletzungsprädiktor|where injuries happen|injury predictor/)
+  }
+})
+
+test('Landungstraining bleibt Pflicht vor Depth Jumps: Trainingsvoraussetzung, keine Gesundheitsaussage', () => {
+  const pflicht = { de: /Pflicht-Grundlage/, en: /mandatory foundation/, fr: /base obligatoire/, es: /base obligatoria/, nl: /verplichte basis/, sv: /obligatoriska grunden/, da: /obligatoriske grundlag/, nb: /obligatoriske grunnlaget/ }
+  const [, x] = Object.entries(lies<Record<string, ExerciseText>>('exerciseTexts/PLYO.json')).find(([id]) => id.startsWith('EX_PLYO_065_'))!
+  for (const [lang, regel] of Object.entries(pflicht)) {
+    const text = lang === 'de' ? x.transfer : lies<LibraryTable>(`i18n/${lang}/texts_PLYO.json`)[textKey(x.transfer)]
+    expect.soft(text, lang).toMatch(regel)
   }
 })
