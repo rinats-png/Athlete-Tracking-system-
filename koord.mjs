@@ -65,7 +65,8 @@ function verbrauch() {
       aus += +(/"output_tokens":(\d+)/.exec(z)?.[1] ?? 0); gelesen += +(/"cache_read_input_tokens":(\d+)/.exec(z)?.[1] ?? 0)
     }
   }
-  return { verdichtungen: v, tokenAus: aus, tokenGelesenMio: Math.round(gelesen / 1e6) }
+  console.log(`nur lokal: Ausgabe ${aus} Token, gelesen ${Math.round(gelesen / 1e6)} Mio`)
+  return { verdichtungen: v }  // der Zweig ist öffentlich: Verbrauchszahlen bleiben lokal
 }
 
 /** Fingerabdruck des tatsächlichen Arbeitsbaums (auch Ungesichertes), ohne Doku und Bauordner. */
