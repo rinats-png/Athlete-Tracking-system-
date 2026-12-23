@@ -902,7 +902,7 @@ Zehn Verläufe je in Berlin, New York, Auckland, Kiritimati und UTC, Messungen u
 alle fünf Zonen rot. **Prüffälle in Ortszeit** (`1d7f0a25`): keiner schwächer. Mit dem Fehler «UTC-Tag statt Ortstag» finden alte und neue Fassung in UTC dasselbe, in
 Kiritimati werden nur die neuen verlässlich rot. Die vier Dateien komplett in UTC und Berlin, in den anderen Zonen nur die geänderten Fälle.
 
-**K3-1** (`cloud/b-k3-basis` `9c8113bd`): der gemeldete Fall ist behoben, 8 Sprachen vorhanden. Rest K3-1a.
+**K3-1** (`cloud/b-k3-basis` `9c8113bd`): der gemeldete Fall ist behoben, 8 Sprachen vorhanden. Rest K3-1a (inzwischen behoben, siehe unten).
 
 **Browserlauf 51381045259**: Designstand Teile 2 bis 4 und Testvorbereitung in Firefox und WebKit ohne roten Fall (WebKit 2, Firefox 1 übersprungen). Damit sind auch die drei
 offenen Breitenmessungen in WebKit erledigt, und A08, A14 und das Profil (P1 bis P8, P10) haben ihren Browsernachweis. RS-1 in Firefox: 11 grün, 1 rot
@@ -915,3 +915,21 @@ offenen Breitenmessungen in WebKit erledigt, und A08, A14 und das Profil (P1 bis
 | K3-1a | gering | Eine Messung mit Gesamtwert, aber ohne die Kennzahl der Achse gilt auf `/analyse` als «noch nicht gemessen», in Bericht und Hinweisen nicht | Judo, nur Griffkraft 45 kg ohne Körpergewicht; `tests/abnahme-achse-ohne-wert.spec.ts` auf `cloud/s-abnahme-k3-2`. Ob die Eingabe das zulässt, ist nicht geprüft |
 
 Ladezeit und Probelauf: [ABNAHME-G.md](ABNAHME-G.md).
+
+## Stand 23.12., 17:40 UTC: zurückgehaltene Pläne, Hinweis 60/60, K3-1a
+
+| Auftrag | Ergebnis | Belege |
+|---|---|---|
+| Powerlifting Peaking und HYROX Performance starten nirgends neu, begonnene laufen mit Hinweis weiter (`cloud/b-plaene-zurueckhalten` `86e56c8f`) | **Ja**, mit PZ-1 | `cloud/s-abnahme-pz` `21495331`: 14 Wege zu Bibliothek, Suche, Katalog, Sport und Start; eigene Vorlage aus dem laufenden Plan; pausiert und fortgesetzt; 8 Sprachen bei 320 px, hell und dunkel; axe am Hinweis in de und fr. 6 eigene Fälle wie erwartet (einer davon PZ-1 als erwarteter Fehler), 109 Fälle der Erbauer grün, 1 übersprungen. Ohne die Sperre werden der Wege- und der Vorlagenfall rot. |
+| Warnhinweis zu 60/60 in 8 Sprachen, keine Sperre (`cloud/b-hinweis-60-60` `fe84f5e9`) | **Ja** | `cloud/s-abnahme-hu` `03c0b0f2`: 8 inhaltliche Punkte je Sprache, steht vor dem Startknopf, bei keinem anderen Format, 320 px, hell und dunkel, axe, ohne Netz startbar. 26 Fälle grün mit denen der Erbauer; mit falsch zugeordnetem Hinweis alle 5 eigenen rot. |
+| K3-1a (`cloud/b-texte-pflicht` `9695fae6`) | **behoben** | `cloud/s-abnahme-k3-2` `fd1d6c13`: Prüffall ohne Vorbehalt grün, 245 betroffene grün, 4 übersprungen. |
+
+| Mangel | Schwere | Was | Nachstellen |
+|---|---|---|---|
+| PZ-1 | gering | Einzelseite des zurückgehaltenen Plans ist bei 320 px zu breit (de 5, nb 22, da 23 px); ab 360 px nicht mehr. Nur über alte Verweise oder die Adresse erreichbar. Ursache ist der ungetrennte Titel im Leerzustand | `/plan/programme/PLN_PL_PEAK_8W` bei 320 px, Dänisch |
+
+Nicht im Browser nachgestellt: eine schon verschickte Zuweisung (nur gelesen und durch die Fälle der Erbauer gedeckt).
+
+**RS-1 in WebKit** (Lauf 51381045259): 9 grün, 2 erst im zweiten Anlauf, 1 rot, dazu die als Mangel geführten RS-2-Fälle. Alle drei scheitern daran, dass der Prüffall die Seite wechselt,
+während die Ergebnisseite noch lädt: Mangel des Prüffalls, nicht der App. Beide Dateien warten jetzt (`cloud/s-abnahme-rs1` `026bc8af`, in Chromium 12 grün).
+Die Wiederholung und die drei Punkte oben laufen in Firefox und WebKit als Lauf 51396645001; bis dahin fehlt dieser Nachweis. «Ohne Netz» zu 60/60 ist nur in Chromium belegt.
