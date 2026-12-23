@@ -1,4 +1,4 @@
-import { basisLine } from '@/features/shared/basisLine'
+import { basisLine, thinKey } from '@/features/shared/basisLine'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -227,7 +227,7 @@ function Row({
             {row.attention.map((reason) => (
               <li key={reason} className="flex items-start gap-1.5 text-[12px] text-warning">
                 <TriangleAlert size={12} className="mt-0.5 shrink-0" aria-hidden />
-                {reason === 'thin_data' && row.basis.thinGap ? t(`coachDash.reason.thin.${row.basis.thinGap}`) : t(`coachDash.reason.${reason}`)}
+                {reason === 'thin_data' && row.basis.thinGap ? t(thinKey(row.basis.thinGap, row.basis.sport)) : t(`coachDash.reason.${reason}`)}
               </li>
             ))}
           </ul>

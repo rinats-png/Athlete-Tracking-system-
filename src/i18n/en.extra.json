@@ -586,6 +586,9 @@
         "otherProcedure": "Tests with changing procedure",
         "noRepeat": "Core tests without a repeat",
         "stale": "Measurements too old"
+      },
+      "thinNoSport": {
+        "noRepeat": "Tests without a repeat"
       }
     },
     "method": "The trend column shows in how many tests performance changed by more than the usual fluctuation. KYDON gives no overall direction: with many tests, chance alone produces single changes. “Needs attention” is not a judgement of the person but a pointer to one of the stated reasons.",

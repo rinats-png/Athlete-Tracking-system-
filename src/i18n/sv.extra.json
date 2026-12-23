@@ -586,6 +586,9 @@
         "otherProcedure": "Tester med olika tillvägagångssätt",
         "noRepeat": "Kärntester utan upprepning",
         "stale": "Mätningar för gamla"
+      },
+      "thinNoSport": {
+        "noRepeat": "Tester utan upprepning"
       }
     },
     "method": "Kolumnen visar i hur många tester prestationen har förändrats mer än den vanliga variationen. KYDON anger ingen samlad riktning: med många tester ger slumpen ensam enstaka förändringar. ”Behöver uppmärksamhet” är ingen bedömning av personen utan en hänvisning till ett av de angivna skälen.",

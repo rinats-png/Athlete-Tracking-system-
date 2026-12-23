@@ -50,7 +50,7 @@ test.describe('Trainer: Kader, Rang, Heute, Vergleich', () => {
     await expect(page.getByText('Teamstatus', { exact: true })).toBeVisible()
     await expect(page.getByText('3 Athleten').first()).toBeVisible()
     // Mit einer Messung je Athlet fehlt die Wiederholung oder der Kerntest: «Zu prüfen» statt Urteil.
-    await expect(page.getByText(/^(Kerntests ohne Wiederholung|Kerntests nicht gemessen)$/)).toHaveCount(3)
+    await expect(page.getByText(/^(Tests ohne Wiederholung|Kerntests ohne Wiederholung|Kerntests nicht gemessen)$/)).toHaveCount(3)
     await expect(page.getByText('Die drei Gruppen beschreiben nur die Daten')).toBeVisible()
     await expect(page.getByText('Nachrichtenentwürfe')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Kopieren' })).toHaveCount(3)

@@ -12,6 +12,11 @@ export function basisGaps(t: TFunction, counts: Record<string, number>): string 
   return parts.length ? `${parts.join(', ')}.` : ''
 }
 
+/** Textschlüssel des Trainerhinweises; ohne Sportart gibt es keine «Kerntests». */
+export function thinKey(gap: string, sport: boolean): string {
+  return !sport && gap === 'noRepeat' ? `coachDash.reason.thinNoSport.${gap}` : `coachDash.reason.thin.${gap}`
+}
+
 export function basisMeasured(t: TFunction, b: { sport: boolean | number; measured: number; total: number }): string {
   return b.sport ? t('basis.core', { measured: b.measured, total: b.total, months: COVERAGE_MONTHS }) : t('basis.tests', { count: b.measured })
 }

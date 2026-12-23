@@ -113,3 +113,24 @@ test.describe('Datenlage ohne Mischzahl und ohne Stufe', () => {
     }
   })
 })
+
+test('ohne Sportart nennt der Trainerhinweis «Tests», nicht «Kerntests»', async ({ page }) => {
+  await alsTrainer(page)
+  await page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const [a] = d.athletes
+    a.profile.disciplineId = null
+    a.profile.additionalDisciplineIds = []
+    a.results = a.results.slice(0, 1)
+    // Eine Messung von heute und kein Termin: sonst steht «überfällig» vor dem Datenhinweis.
+    a.assessments = []
+    a.results[0].performedAt = a.results[0].createdAt = new Date().toISOString()
+    d.athletes = [a]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+  })
+  for (const path of ['/trainer', '/']) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('main').getByText('Tests ohne Wiederholung', { exact: true }).first()).toBeVisible()
+    await expect(page.locator('main')).not.toContainText('Kerntests ohne Wiederholung')
+  }
+})

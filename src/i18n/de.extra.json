@@ -586,6 +586,9 @@
         "otherProcedure": "Tests nach wechselndem Verfahren",
         "noRepeat": "Kerntests ohne Wiederholung",
         "stale": "Messungen zu alt"
+      },
+      "thinNoSport": {
+        "noRepeat": "Tests ohne Wiederholung"
       }
     },
     "method": "Beim Verlauf steht, in wie vielen Tests sich die Leistung stärker verändert hat als die übliche Schwankung. Eine Gesamtrichtung nennt KYDON nicht: Bei vielen Tests zeigt schon der Zufall einzelne Veränderungen. «Braucht Aufmerksamkeit» ist keine Bewertung der Person, sondern ein Hinweis auf einen der genannten Gründe.",

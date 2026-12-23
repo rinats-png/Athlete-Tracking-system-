@@ -586,6 +586,9 @@
         "otherProcedure": "Tests au protocole changeant",
         "noRepeat": "Tests principaux sans répétition",
         "stale": "Mesures trop anciennes"
+      },
+      "thinNoSport": {
+        "noRepeat": "Tests sans répétition"
       }
     },
     "method": "La colonne de tendance indique dans combien de tests la performance a changé plus que la fluctuation habituelle. KYDON ne donne pas de direction globale : avec beaucoup de tests, le hasard suffit à produire quelques changements. « Demande de l’attention » n’est pas un jugement sur la personne mais un renvoi à l’une des raisons indiquées.",

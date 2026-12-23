@@ -1,4 +1,5 @@
 import { athleteNames, teamRoster } from '@/domain/athleteName'
+import { thinKey } from '@/features/shared/basisLine'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -263,7 +264,7 @@ function reasonText(p: PriorityAthlete, t: (k: string, o?: Record<string, unknow
     return t('coachToday.reason.declining', { count: p.declining.length, test: test ? pick(test.name, locale) : p.declining[0] })
   }
   if (p.reason === 'overdue' && p.daysOverdue != null && p.daysOverdue > 0) return t('coachToday.reason.overdueDays', { days: p.daysOverdue })
-  if (p.gap) return t(`coachDash.reason.thin.${p.gap}`)
+  if (p.gap) return t(thinKey(p.gap, !p.noSport))
   return t(`coachToday.reason.${p.reason}`)
 }
 

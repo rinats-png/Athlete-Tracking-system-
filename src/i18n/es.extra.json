@@ -586,6 +586,9 @@
         "otherProcedure": "Pruebas con procedimiento cambiante",
         "noRepeat": "Pruebas principales sin repetición",
         "stale": "Mediciones demasiado antiguas"
+      },
+      "thinNoSport": {
+        "noRepeat": "Pruebas sin repetición"
       }
     },
     "method": "La columna de tendencia indica en cuántos tests el rendimiento cambió más que la fluctuación habitual. KYDON no da una dirección general: con muchos tests, el azar por sí solo produce algunos cambios. «Necesita atención» no es un juicio sobre la persona sino una indicación de uno de los motivos citados.",

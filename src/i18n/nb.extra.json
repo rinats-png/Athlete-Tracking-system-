@@ -586,6 +586,9 @@
         "otherProcedure": "Tester med skiftende framgangsmåte",
         "noRepeat": "Kjernetester uten gjentakelse",
         "stale": "Målinger for gamle"
+      },
+      "thinNoSport": {
+        "noRepeat": "Tester uten gjentakelse"
       }
     },
     "method": "Kolonnen viser i hvor mange tester prestasjonen har endret seg mer enn den vanlige variasjonen. KYDON oppgir ingen samlet retning: Med mange tester gir tilfeldigheter alene enkelte endringer. «Trenger oppmerksomhet» er ingen dom over personen, men en peker til én av de oppgitte grunnene.",

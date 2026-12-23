@@ -586,6 +586,9 @@
         "otherProcedure": "Tests met wisselende werkwijze",
         "noRepeat": "Kerntests zonder herhaling",
         "stale": "Metingen te oud"
+      },
+      "thinNoSport": {
+        "noRepeat": "Tests zonder herhaling"
       }
     },
     "method": "Bij de trend staat in hoeveel tests de prestatie sterker is veranderd dan de gebruikelijke schommeling. KYDON noemt geen algemene richting: bij veel tests levert het toeval alleen al enkele veranderingen op. “Aandacht nodig” is geen oordeel over de persoon, maar een verwijzing naar een van de genoemde redenen.",

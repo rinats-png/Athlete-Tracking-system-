@@ -586,6 +586,9 @@
         "otherProcedure": "Test med skiftende fremgangsmåde",
         "noRepeat": "Kernetest uden gentagelse",
         "stale": "Målinger for gamle"
+      },
+      "thinNoSport": {
+        "noRepeat": "Test uden gentagelse"
       }
     },
     "method": "Kolonnen viser, i hvor mange tests præstationen har ændret sig mere end det sædvanlige udsving. KYDON angiver ingen samlet retning: Med mange tests giver tilfældet alene enkelte ændringer. “Kræver opmærksomhed” er ikke en bedømmelse af personen, men en henvisning til en af de nævnte årsager.",
