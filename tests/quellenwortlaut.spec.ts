@@ -82,8 +82,11 @@ test.describe('Wortlaut nicht über der Quelle', () => {
       expect(rule(id).evidence_default, id).toBe('RELATED')
       expect(rule(id).quality_cutoff, id).toContain('KYDON')
     }
-    expect(plan.evidence.TS2).toBe('RELATED')
-    expect(index.plans.filter((p) => p.evidence.TS23 === 'DIRECT')).toEqual([])
+  })
+
+  test('Pläne nennen je Methode dieselbe Stufe wie die Regel', () => {
+    const level = new Map(index.methodRules.map((r) => [r.method_id, r.evidence_default]))
+    for (const p of index.plans) for (const [m, e] of Object.entries(p.evidence)) expect(e, `${p.plan_id} ${m}`).toBe(level.get(m))
   })
 
   test('keine Dosis geändert', () => {
