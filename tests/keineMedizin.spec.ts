@@ -17,14 +17,14 @@ const bereiche = readdirSync(new URL('exerciseTexts/', dir)).map((f) => f.replac
 
 /** «Verletzte» und «Verletztentransport» meinen die Last im Einsatz, nicht die Person, die trainiert. */
 const VERBOTEN = {
-  de: /\breha|rehabilit|präventi|prophyla|vorbeug|verletzung|beschwerde|return.to.sport|rückenschon|gelenkschon|lws-schon|risikoreduk|impingement|gesundheit|therap/i,
-  en: /\brehab|injury.prevent|preventive|prophyla|\binjur(y|ies)\b|complaints|return.to.sport|joint.friendly|back.friendly|impingement|(?<!Sport )\bhealth\b|therap/i,
-  fr: /rééducation|réadaptation|prévention|préventi[fv]|prophyla|blessures?\b(?! à transporter)|douleurs? (de|au|du) dos|conflit sous|\bsanté\b|thérap/i,
-  es: /rehabilit|prevenci|preventiv|profil[aá]|lesi(ón|ones)\b|\bsalud\b|terap/i,
-  nl: /revalid|preventi|blessure|klachten|gewrichtsvriend|gewrichtsspar|gezondheid|therap/i,
-  sv: /\brehab|prevent|förebygg|\bskador\b|skaderisk|besvär|ledskonsam|\w*hälsa\b|terapi/i,
-  da: /genoptræning|\brehab|forebyg|\bskader\b|skadesrisiko|\bgener\b|ledskån|sundhed|terapi/i,
-  nb: /\brehab|opptrening etter|forebygg|\bskader\b|skaderisiko|plager\b|leddskån|\w*helse\b|terapi/i,
+  de: /\breha|rehabilit|präventi|prophyla|vorbeug|verletzung|beschwerde|return.to.sport|rückenschon|gelenkschon|lws-schon|risikoreduk|impingement|gesundheit|therap|\bschützt|schutzstrat|vorgeschichte|kniefreundlich|knie-freundlich|verschleiß|schulter-pflege|gelenkentlast/i,
+  en: /\brehab|injury.prevent|preventive|prophyla|\binjur(y|ies)\b|complaints|return.to.sport|joint.friendly|back.friendly|impingement|(?<!Sport )\bhealth\b|therap|protection strategy|protects? the|history of knee|knee-friendly|movement-related wear|shoulder care|spare the joints/i,
+  fr: /rééducation|réadaptation|prévention|préventi[fv]|prophyla|blessures?\b(?! à transporter)|douleurs? (de|au|du) dos|conflit sous|\bsanté\b|thérap|protéger|protège|antécédents|respectueux du genou|ménage(r)? les|usure/i,
+  es: /rehabilit|prevenci|preventiv|profil[aá]|lesi(ón|ones)\b|\bsalud\b|terap|proteg(?!er el balón)|antecedentes|cuida la|cuidado del hombro|desgaste/i,
+  nl: /revalid|preventi|blessure|klachten|gewrichtsvriend|gewrichtsspar|gezondheid|therap|bescherm|voorgeschiedenis|knievriendelijk|slijtage|schouderonderhoud/i,
+  sv: /\brehab|prevent|förebygg|\bskador\b|skaderisk|besvär|ledskonsam|\w*hälsa\b|terapi|skydda|bakgrunden|knävänlig|slitage|axelvård/i,
+  da: /genoptræning|\brehab|forebyg|\bskader\b|skadesrisiko|\bgener\b|ledskån|sundhed|terapi|beskytte|forhistorien|knævenlig|bevægelsesslid|skulderpleje/i,
+  nb: /\brehab|opptrening etter|forebygg|\bskader\b|skaderisiko|plager\b|leddskån|\w*helse\b|terapi|beskytte|forhistorien|knevennlig|slitasje|skulderpleie/i,
 } as const
 const FELDER = ['abilities', 'sportsNote', 'transfer'] as const
 
@@ -58,7 +58,18 @@ test('Begründungen ergänzter Tests empfehlen nichts bei Beschwerden', () => {
 test('Technikfehler nennen keine Diagnose und kein Vorgehen bei Beschwerden', () => {
   for (const b of bereiche) {
     for (const [id, x] of Object.entries(lies<Record<string, ExerciseText>>(`exerciseTexts/${b}.json`))) {
-      expect.soft([...x.steps, x.cues, x.errors].join(' '), id).not.toMatch(/verdacht|bandscheib|meniskus|bei (knie|rücken|schulter)\w*(beschwerden|problem)|nach verletzung|schonung|schonender/i)
+      expect.soft([...x.steps, x.cues, x.errors].join(' '), id).not.toMatch(/verdacht|impingement|asymmetrie < |bandscheib|meniskus|bei (knie|rücken|schulter)\w*(beschwerden|problem)|nach verletzung|schonung|schonender/i)
     }
+  }
+})
+
+test('Programmregeln und Testanleitungen ohne Gesundheits- oder Verletzungsaussage', () => {
+  const index = lies<{ methodRules: Record<string, unknown>[] }>('programIndex.json')
+  for (const r of index.methodRules) {
+    expect.soft(`${r.notes ?? ''} ${r.quality_cutoff ?? ''}`, String(r.rule_id)).not.toMatch(VERBOTEN.de)
+  }
+  for (const datei of ['testProcedure.ts', 'testProcedureLibrary.ts']) {
+    const text = readFileSync(new URL(`../src/data/${datei}`, import.meta.url), 'utf8')
+    expect.soft(text, datei).not.toMatch(/verletzungsträchtig|Verletzungsprädiktor|where injuries happen|injury predictor/)
   }
 })

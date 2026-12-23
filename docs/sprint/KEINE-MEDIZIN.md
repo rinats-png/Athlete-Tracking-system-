@@ -11,16 +11,17 @@ Technikfehler mit Schmerz oder Überlastung, Hinweise wie «langsam steigern».
 
 ## Geändert
 
-**Sportprofile und Tests (3)**
+**Sportprofile und Tests (4)**
 
 | Stelle | alt | neu |
 |---|---|---|
 | Begründung `enduranceWithoutRunning` | Ausdauer ohne Laufbelastung, für Athleten mit Beschwerden an der unteren Extremität. | Ausdauer ohne Laufbelastung. |
 | Reichweite je Bein, Wertung | klinisch/funktionell, keine Leistungsnorm | keine Leistungsnorm |
 | FMS, Wertung | Nicht als alleinigen Verletzungsprädiktor interpretieren. | Sagt keine Verletzungen voraus. |
+| Sprungtest, Abbruch (`testProcedure.ts`) | Bei rutschendem Untergrund abbrechen — die Landung ist die verletzungsträchtige Stelle. | Bei rutschendem Untergrund abbrechen. |
 
-**Übungstexte (89 Stellen, 85 Texte je Sprache).** Die Rohquelle ist unverändert; die Änderungen stehen in
-`content/library/kydon_exercise_registry_korrekturen.json`. Mit vier Absätzen entfielen auch ihre Quellenangaben
+**Übungstexte (105 Stellen, dazu 5 Sachkorrekturen).** Die Rohquelle ist unverändert; die Änderungen stehen in
+`content/library/kydon_exercise_registry_korrekturen.json`. An vier Übungen entfielen auch Quellenangaben
 (Nordic Curl, Copenhagen, Beinbeuger, Sumo-Kreuzheben).
 
 | Übung | Feld | alt | neu |
@@ -28,9 +29,9 @@ Technikfehler mit Schmerz oder Überlastung, Hinweise wie «langsam steigern».
 | `EX_BW_037_DIPS` | Ausführung | zu tiefe Position bei Schulterproblemen, Schwung | zu tiefe Position, Schwung |
 | `EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL` | Sportarten | Breitensport/Reha-Einstieg | Breitensport |
 | `EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL` | Transfer | und skaliert vom Rehabilitations- bis zum Leistungsniveau über die Körperneigung | und lässt sich über die Körperneigung leichter oder schwerer machen |
-| `EX_BW_042_NORDIC_HAMSTRING_CURL` | Fähigkeiten | Verletzungsprävention (Faserlängen-Adaptation), Sprint-spezifische Robustheit | Kraft bei langen Muskellängen |
+| `EX_BW_042_NORDIC_HAMSTRING_CURL` | Fähigkeiten | Exzentrische Hamstring-Maximalkraft, Verletzungsprävention (Faserlängen-Adaptation), Sprint-spezifische Robustheit | Exzentrische Hamstring-Maximalkraft |
 | `EX_BW_042_NORDIC_HAMSTRING_CURL` | Sportarten | Rugby – Hamstring-Hochrisiko | Rugby |
-| `EX_BW_042_NORDIC_HAMSTRING_CURL` | Transfer | ganzer Absatz: Verletzungsprävention, Risikozahlen oder Return-to-Sport | Die Übung trainiert die Hamstrings exzentrisch und bei langen Muskellängen. In diesem Abschnitt arbeiten sie auch in der späten Schwungphase des Sprints. |
+| `EX_BW_042_NORDIC_HAMSTRING_CURL` | Transfer | ganzer Absatz: Verletzungsprävention, Risikozahlen oder Return-to-Sport | Die Übung trainiert die Hamstrings stark exzentrisch. Exzentrisch arbeiten sie auch in der späten Schwungphase des Sprints. |
 | `EX_BW_046_EINBEINIGE_BECKENHEBUNG` | Sportarten | Leichtathletik, Reha (Läuferknie/ITBS-Prävention), Skisport | Leichtathletik, Skisport |
 | `EX_BW_046_EINBEINIGE_BECKENHEBUNG` | Transfer | Schwache Beckenkontrolle in der Stützphase ist mit Laufverletzungen assoziiert; die Übung ist das Basis-Assessment und der Einstieg | Die Übung ist der Einstieg |
 | `EX_BW_049_SEITSTUTZ` | Sportarten | praktisch alle Sportarten (Präventionsbaustein) | praktisch alle Sportarten |
@@ -47,7 +48,7 @@ Technikfehler mit Schmerz oder Überlastung, Hinweise wie «langsam steigern».
 | `EX_CORE_110_DEAD_BUG` | Transfer | Im Gegensatz zu Sit-ups bleibt die Wirbelsäule in sicherer Position, während die Bauchwand gegen die Hebel der Gliedmaßen arbeitet – die funktionellste und sicherste Anti-Extensions-Form für Anfänger und LWS-sensible Athleten. | Im Gegensatz zu Sit-ups bleibt die Wirbelsäule in ihrer Position, während die Bauchwand gegen die Hebel der Gliedmaßen arbeitet – eine Anti-Extensions-Form, die sich für den Einstieg eignet. |
 | `EX_CORE_111_BIRD_DOG` | Fähigkeiten | LWS-Gesundheit (McGill Big 3-Komponente) | McGill-Big-3-Komponente |
 | `EX_CORE_111_BIRD_DOG` | Sportarten | Kampfsport, Reha (LWS!), Breitensport | Kampfsport, Breitensport |
-| `EX_CORE_111_BIRD_DOG` | Transfer | Bird Dog ist eine der drei McGill-„Big 3“-Übungen zur LWS-Stabilisation: Sie trainiert die kontralaterale Rumpf-Hüft-Kopplung bei minimaler spinaler Belastung – die evidenzbasierte Basis des rückenschonenden Core-Trainings. … | Bird Dog ist eine der drei McGill-„Big 3“-Übungen: Sie trainiert die kontralaterale Rumpf-Hüft-Kopplung ohne Zusatzlast. Das diagonale Muster kommt bei einseitigen Sportbelastungen (Laufen, Werfen, Rudern) vor. |
+| `EX_CORE_111_BIRD_DOG` | Transfer | Bird Dog ist eine der drei McGill-„Big 3“-Übungen zur LWS-Stabilisation: Sie trainiert die kontralaterale Rumpf-Hüft-Kopplung bei minimaler spinaler Belastung – die evidenzbasierte Basis des rückenschonenden Core-Trainings. … | Bird Dog ist eine der drei McGill-„Big 3“-Übungen: Sie trainiert die kontralaterale Rumpf-Hüft-Kopplung ohne Zusatzlast. Das diagonale Muster kommt auch beim Laufen und Werfen vor. |
 | `EX_CORE_112_COPENHAGEN_ADDUKTION` | Fähigkeiten | Leisten-Verletzungsprävention, laterale | laterale |
 | `EX_CORE_112_COPENHAGEN_ADDUKTION` | Sportarten | Fußball (Leisten-Prävention!) | Fußball |
 | `EX_CORE_112_COPENHAGEN_ADDUKTION` | Transfer | ganzer Absatz: Verletzungsprävention, Risikozahlen oder Return-to-Sport | Die Copenhagen-Übung wurde im Fußball populär. Sie belastet die Adduktoren hoch und mit exzentrischer Betonung – Dosis langsam aufbauen. |
@@ -73,8 +74,8 @@ Technikfehler mit Schmerz oder Überlastung, Hinweise wie «langsam steigern».
 | `EX_PLYO_052_BOX_JUMP` | Ausführung | (nicht springen – Achillessehnen-Schonung) | (nicht springen) |
 | `EX_PLYO_052_BOX_JUMP` | Fähigkeiten | Landetechnik (Prävention) | Landetechnik |
 | `EX_PLYO_052_BOX_JUMP` | Transfer | Die Landekomponente schult zudem die Knievalgus-Kontrolle als VKB-Prävention. | Die Landekomponente schult zudem die Knievalgus-Kontrolle. |
-| `EX_PLYO_055_WEITSPRUNG_AUS_DEM_STAND` | Transfer | schult die negative Beschleunigung (Abbremsen), eine verletzungsrelevante Qualität im Teamsport | schult die negative Beschleunigung (Abbremsen) |
-| `EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE` | Ausführung | zu frühe Distanzsteigerung nach Verletzung | zu frühe Distanzsteigerung |
+| `EX_PLYO_055_WEITSPRUNG_AUS_DEM_STAND` | Transfer | die Landefähigkeit nach vorn schult die negative Beschleunigung (Abbremsen), eine verletzungsrelevante Qualität im Teamsport | die Landung nach vorn schult das Abbremsen |
+| `EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE` | Ausführung | Valgus-Kollaps der Landung, Beckenabfall, zu frühe Distanzsteigerung nach Verletzung | Valgus-Kollaps bei der Landung, Beckenabfall, zu frühe Distanzsteigerung |
 | `EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE` | Fähigkeiten | Beinachsen-Kontrolle, Return-to-Sport-Kriterium, Asymmetrie-Abbau | Beinachsen-Kontrolle |
 | `EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE` | Sportarten | Kampfsport, Reha nach VKB-/Sprunggelenkverletzung | Kampfsport |
 | `EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE` | Transfer | ganzer Absatz: Verletzungsprävention, Risikozahlen oder Return-to-Sport | Einbein-Hops trainieren die unilaterale Reaktivkraft: Sportartspezifische Aktionen (Einbeinabdruck Weitsprung, Schneidbewegung, Einbeinlandung nach Kopfbällen) laufen asymmetrisch einbeinig ab. Die Hop-Distanz lässt sich im … |
@@ -91,7 +92,7 @@ Technikfehler mit Schmerz oder Überlastung, Hinweise wie «langsam steigern».
 | `EX_SPD_090_5_10_5_SHUTTLE_RUN` | Transfer | die leistungs- und verletzungsentscheidend ist: COD-Training | die für die Leistung zählt: COD-Training |
 | `EX_SPD_094_ABBREMS_DRILL` | Fähigkeiten | Exzentrische Abbremskraft (verletzungskritisch!) | Exzentrische Abbremskraft |
 | `EX_SPD_094_ABBREMS_DRILL` | Sportarten | Basketball – Verletzungsprävention | Basketball |
-| `EX_SPD_094_ABBREMS_DRILL` | Transfer | im Sport (5–7× Körpergewicht) – und ist der Moment der meisten nichtkontaktbedingten Knieverletzungen | im Sport (5–7× Körpergewicht) |
+| `EX_SPD_094_ABBREMS_DRILL` | Transfer | Abbremsen erzeugt die höchsten exzentrischen Knie-Extensor-Momente im Sport (5–7× Körpergewicht) – und ist der Moment der meisten nichtkontaktbedingten Knieverletzungen | Abbremsen belastet die Kniestrecker stark exzentrisch |
 | `EX_SPD_094_ABBREMS_DRILL` | Transfer | lehrt schonende Strategien (kleine Schritte, tiefer Schwerpunkt); es ist die direkteste Intervention gegen den Mechanismus, nicht nur das Risiko | lehrt dosierte Strategien (kleine Schritte, tiefer Schwerpunkt) |
 | `EX_SPD_095_SEITWARTS_SHUFFLE_CROSSOVER_` | Transfer | die Abduktoren-/Adduktoren-Interaktion der Frontalebene – die Muskelgruppen, deren Dysbalance zu Leisten- und Knieproblemen führt | die Abduktoren-/Adduktoren-Interaktion der Frontalebene |
 | `EX_STR_ACC_018_KURZHANTEL_BANKDRUCKEN` | Transfer | wertvoll zur Korrektur von Links-Rechts-Defiziten, die bei Stoß- und Wurfsportarten verletzungsrelevant sind | Unterschiede zwischen links und rechts werden dabei sichtbar |
@@ -114,12 +115,42 @@ Technikfehler mit Schmerz oder Überlastung, Hinweise wie «langsam steigern».
 | `EX_STR_BAR_006_VORGEBEUGTES_RUDERN` | Transfer | trainiert zugleich die lumbale Ausdauerstabilität – ein protektiver Faktor bei rückenbelastenden Sportarten | trainiert zugleich die lumbale Ausdauerstabilität |
 | `EX_STR_BAR_009_SUMO_KREUZHEBEN` | Transfer | Die Adduktorenbeteiligung ist relevant für Leistenstabilität in Sportarten mit Richtungswechseln (vgl. Adduktoren-Präventionsliteratur: Harøy et al., Br J Sports Med). | gestrichen |
 | `EX_STR_BAR_010_GOOD_MORNING` | Transfer | dient er der Robustheit gegenüber Flexionsmomenten im Lendenbereich | trainiert er die Kraft gegen Flexionsmomente im Lendenbereich |
+| `EX_SPD_087_MAXIMAL_SPRINTS` | Transfer | ; gleichzeitig ist regelmäßige High-Speed-Exposition die wirksamste dokumentierte Hamstring-Schutzstrategie im Teamsport | gestrichen |
+| `EX_MOB_103_PIGEON_POSE_FIGURE_4` | Transfer | denselben Reiz ohne Knie-Rotationsstress – wichtig für Athleten mit Knie-Vorgeschichte | einen ähnlichen Reiz in Rückenlage |
+| `EX_CORE_109_PALLOF_PRESS` | Transfer | und schützt die LWS vor Rotations-Schubkräften. Sie ist die sicherste Eintrittskarte in das | . Sie ist ein Einstieg in das |
+| `EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS` | Transfer | ist die sicherste Form der Wirbelsäulen-Beweglichkeitsarbeit: ohne Last, | ist eine Form der Wirbelsäulen-Beweglichkeitsarbeit ohne Last, |
+| `EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS` | Fähigkeiten | Warm-up/Regeneration, Nerven-Mobilisation (mild) | Warm-up/Regeneration |
+| `EX_CORE_113_LANDMINE_ROTATION` | Transfer | ist die sicherste Form geladenen Rumpfrotations-Trainings | ist eine Form geladenen Rumpfrotations-Trainings |
+| `EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE` | Ausführung | Seitenvergleich messen (Asymmetrie < 10 % Ziel) | Seitenvergleich messen |
+| `EX_STR_ACC_030_BIZEPSCURL_MIT_KURZHANTELN` | Transfer | leistungsrelevant; progressive Bizepsarbeit adaptiert zudem die distale Bizepssehne gegen die hohen exzentrischen Zugkräfte bei Würfen und Armbar-Situationen | leistungsrelevant |
+| `EX_STR_ACC_030_BIZEPSCURL_MIT_KURZHANTELN` | Fähigkeiten | Griffkraft-Unterstützung, Sehnenadaptation | Griffkraft-Unterstützung |
+| `EX_COND_125_SLED_DRAG_RUCKWARTS_SCHLITTE` | Fähigkeiten | aktive Regeneration, Knie-freundliche Beinkraft | aktive Regeneration |
+| `EX_COND_125_SLED_DRAG_RUCKWARTS_SCHLITTE` | Transfer | nahezu frei von Muskelkater und kniefreundlich bei hoher lokaler Belastung | nahezu frei von Muskelkater bei hoher lokaler Belastung |
+| `EX_COND_128_ISOMETRISCHER_MID_THIGH_PULL` | Transfer | Muskelaktivierung ohne Bewegungsverschleiß und erlauben | Muskelaktivierung und erlauben |
+| `EX_PLYO_054_COUNTERMOVEMENT_JUMP` | Transfer | als Test zeigt er Ermüdung und asymmetrische Defizite früh an | als Test zeigt er Veränderungen der Sprungleistung |
+| `EX_MOB_105_BAND_SHOULDER_DISLOCATE` | Fähigkeiten | Front-Rack-/Snatch-Vorbereitung, Schwimm-/Wurf-Schulter-Pflege | Front-Rack-/Snatch-Vorbereitung |
+| `EX_STR_ACC_018_KURZHANTEL_BANKDRUCKEN` | Fähigkeiten | Asymmetrie-Ausgleich, Schulterstabilisation | Schulterstabilisation |
+| `EX_STR_ACC_032_SEITHEBEN_MIT_KURZHANTELN` | Ausführung | Heben über Schulterhöhe mit Impingement-Position | Heben weit über Schulterhöhe |
+
+**Sachkorrekturen aus der Gegenlesung (5)**
+
+| Übung | Feld | alt | neu |
+|---|---|---|---|
+| `EX_STR_ACC_023_BEINBEUGER_LIEGEND` | Transfer | ergänzt Hüftdominante Hamstring-Übungen (RDL, Nordic Curl) | ergänzt hüftdominante Hamstring-Übungen (RDL, Good Morning) |
+| `EX_STR_ACC_028_FACE_PULL` | Transfer | Als Ausgleich zum hohen Druck-/Zugvolumen | Als Ausgleich zum hohen Druckvolumen |
+| `EX_PLYO_060_SEITLICHE_BOUNDS` | Transfer | doch Krafttraining dominieren | doch im Krafttraining dominieren |
+| `EX_PLYO_060_SEITLICHE_BOUNDS` | Transfer | und die Abbremse auf dem Außenbein | und das Abbremsen auf dem Außenbein |
+| `EX_STR_ACC_032_SEITHEBEN_MIT_KURZHANTELN` | Transfer | Armträgheit beim Schwimm-Recovery | Armführung in der Schwimm-Rückholphase |
+
+**Programmregeln (2):** MR_K5 «Modalitätsneutral zur Gelenkentlastung» → «Modalitätsneutral»; MR_H4
+«GPP-Gesundheitsgrundgerüst» → «GPP-Grundgerüst».
 
 ## Bewusst stehen gelassen
 
 - **Abbruchhinweise** im Testkatalog («Bei Schmerz, Schwindel oder Übelkeit abbrechen») und in der Vorbereitung.
 - **Technikfehler mit Warnung:** Bizepssehne bei zu schneller Progression, Handgelenk bei schlechter Handstellung,
   LWS-Schmerz bei zu hoher Amplitude, gestreckte Knie beim Abbremsen, Ziehen hinter den Nacken, Sprinten bei Ermüdung.
+- **Schmerzregel des FMS** im Testkatalog und die **Schmerz-Sperre** der Oberfläche («ärztlich abklären»): Schutzlogik.
 - **Last im Einsatz:** Verletztentransport, Patiententransport.
 
 ## Offen: Entscheidung nötig
@@ -129,3 +160,12 @@ Technikfehler mit Schmerz oder Überlastung, Hinweise wie «langsam steigern».
 | `lib.caution.*` (Übungsdetail) | «Knie: bei Kniebeschwerden Tiefe und Last prüfen oder eine Variante wählen.» und vier ähnliche | Warnung oder Rat bei Beschwerden? Streichen nähme einen Schutzhinweis weg, deshalb nicht geändert. |
 | `lib.methodNote.running` | «Bei Anfängern gab es mit angeleitetem Hüft- und Rumpftraining weniger Beinverletzungen als mit Dehnen.» | Mit Quelle belegt, aber eine Aussage zur Vorbeugung. Behalten? |
 | `runs.finding.volume_jump.text` | «Achte nach so einem Sprung genauer auf Beschwerden.» | Als KYDON-Regel gekennzeichnet. Behalten? |
+| `programIndex.json`, `plans[15].conflict_guard_notes` | «Bei Hand-/Handgelenksbeschwerden: Bankdrücken → Kurzhantel-Neutralgriff.» | Rat bei Beschwerden; wird nirgends angezeigt. Im Programm-Seed streichen? |
+
+## Fachlich zu prüfen (keine Medizinfrage)
+
+- Couch Stretch: «effektivste statische Dehnung», «erzwingt» die Beckenkippung; Pigeon, Couch Stretch und World's Greatest
+  Stretch: «verkürzte» Muskeln als Ursache. Ohne eigene Quelle.
+- Air Bike und Battle Ropes: «minimaler Gelenk-Impact», «niedrige Gelenkbelastung». Beschreibung der Belastung, ohne Quelle.
+- Übersetzungen: In da/nb steht «Rumpf» teils als «overkrop/overkropp» (Oberkörper), teils als «krop/kjerne».
+  Eine muttersprachliche Durchsicht fehlt für alle Sprachen.
