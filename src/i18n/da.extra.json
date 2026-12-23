@@ -2390,7 +2390,7 @@
     },
     "error": {
       "unreadable": "Videoen kunne ikke læses.",
-      "model": "Genkendelsen kunne ikke indlæses.",
+      "model": "Genkendelsen mislykkedes. Prøv igen.",
       "no_person": "Der blev ikke genkendt nogen person i videoen.",
       "too_few_frames": "For få billeder med en genkendt person.",
       "no_motion": "Ingen løbebevægelse genkendt.",
@@ -6164,7 +6164,7 @@
       "model": "Indlæser posemodel …",
       "reading": "Billede for billede: {{percent}} %"
     },
-    "modelError": "Posemodellen kunne ikke indlæses. Du kan sætte afsæt og landing manuelt nedenfor.",
+    "modelError": "Den automatiske genkendelse mislykkedes. Du kan sætte afsæt og landing manuelt nedenfor.",
     "settingsTitle": "Test og slowmotion-faktor",
     "settingsNote": "En ændring regner igen ud fra de samme billeder; dine rettelser starter så forfra.",
     "calib": {

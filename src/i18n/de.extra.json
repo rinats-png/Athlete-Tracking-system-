@@ -2390,7 +2390,7 @@
     },
     "error": {
       "unreadable": "Das Video ließ sich nicht lesen.",
-      "model": "Die Erkennung ließ sich nicht laden.",
+      "model": "Die Erkennung ist ausgefallen. Versuche es noch einmal.",
       "no_person": "Im Video wurde keine Person erkannt.",
       "too_few_frames": "Zu wenige Bilder mit erkannter Person.",
       "no_motion": "Keine Laufbewegung erkannt.",
@@ -6164,7 +6164,7 @@
       "model": "Posenmodell wird geladen …",
       "reading": "Bild für Bild: {{percent}} %"
     },
-    "modelError": "Das Posenmodell ließ sich nicht laden. Absprung und Landung kannst du unten von Hand setzen.",
+    "modelError": "Die automatische Erkennung ist ausgefallen. Absprung und Landung kannst du unten von Hand setzen.",
     "settingsTitle": "Test und Zeitlupenfaktor",
     "settingsNote": "Eine Änderung rechnet aus denselben Bildern neu; deine Korrekturen beginnen dann von vorn.",
     "calib": {

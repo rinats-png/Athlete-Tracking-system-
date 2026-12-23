@@ -2390,7 +2390,7 @@
     },
     "error": {
       "unreadable": "The video could not be read.",
-      "model": "The detection could not be loaded.",
+      "model": "Detection failed. Please try again.",
       "no_person": "No person was detected in the video.",
       "too_few_frames": "Too few frames with a detected person.",
       "no_motion": "No running movement detected.",
@@ -6164,7 +6164,7 @@
       "model": "Loading pose model …",
       "reading": "Frame by frame: {{percent}} %"
     },
-    "modelError": "The pose model could not be loaded. You can set take-off and landing by hand below.",
+    "modelError": "Automatic detection failed. You can set take-off and landing by hand below.",
     "settingsTitle": "Test and slow-motion factor",
     "settingsNote": "A change recalculates from the same frames; your corrections then start over.",
     "calib": {
