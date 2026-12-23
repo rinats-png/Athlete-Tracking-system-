@@ -3,7 +3,7 @@
  "prio": 2,
  "schreibt": [],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "verworfen",
  "id": "T-PROBE",
  "titel": "Probe der atomaren Uebernahme",
  "abnahme": "nur Probe",
@@ -11,5 +11,10 @@
  "wer": "Sitzung B",
  "uebergaben": 0,
  "seit": "2026-12-23T16:54Z",
- "aktiv": "2026-12-23T16:54Z"
+ "aktiv": "2026-12-23T16:54Z",
+ "verdichtungen": 35,
+ "tokenAus": 1908330,
+ "tokenGelesenMio": 614,
+ "ergebnis": "Probe bestanden",
+ "gleich": 0
 }
