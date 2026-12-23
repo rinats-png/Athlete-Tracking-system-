@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { CONDITION_FIELDS, hasTransitions, roundCount, statedMethod } from '@/domain/protocolMatch'
+import { CONDITION_FIELDS, hasTransitions, missingConditions, roundCount, statedMethod } from '@/domain/protocolMatch'
 import { variantKeyOf } from '@/domain/testVariants'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
@@ -55,10 +55,12 @@ export const methodKey = (hit: StoredResult): string =>
 /**
  * Handzeiten und Lichtschranke oder sitzend und stehend an einer Station
  * ergeben keinen gemeinsamen Median. Es zählt das häufigste Verfahren; bei Gleichstand ein angegebenes.
+ * Ergebnisse ohne Pflichtvorgabe zählen nie mit.
  */
 export function leadingMethod(hits: StoredResult[]): StoredResult[] {
   const groups = new Map<string, StoredResult[]>()
   for (const hit of hits) {
+    if (missingConditions(hit).length > 0) continue
     const key = methodKey(hit)
     groups.set(key, [...(groups.get(key) ?? []), hit])
   }

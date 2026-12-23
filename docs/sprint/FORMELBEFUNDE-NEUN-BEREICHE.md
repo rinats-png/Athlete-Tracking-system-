@@ -153,6 +153,7 @@ Kiosk: Er bietet keinen der betroffenen Tests an, weil er nur Tests mit einem ei
 
 ## Was offen bleibt
 
-- **Alte Ergebnisse** behalten ihre gespeicherten Zahlen, etwa ein Lauftempo von 1:00 min je km oder «0 %» bei 0/0. Sie werden als «mit Vorbehalt» gezeigt, soweit der Widerspruch an den Eingaben erkennbar ist; bei 0/0 nicht. Eine Neuberechnung wäre eine Änderung am Bestand und braucht eine Entscheidung.
-- **Alte Gruppenergebnisse ohne Last oder Strecke** bleiben untereinander vergleichbar, weil bei allen dieselbe Angabe fehlt.
+- **Alte Ergebnisse mit falscher Kennzahl** (Lauftempo im Koppeltest, «0 %» bei 0/0): Sie werden beim Lesen neu abgeleitet, der Bestand bleibt unverändert. Das baut die Sitzung Korrekturen auf `cloud/s-korrektur-3`; auf diesem Zweig ist es nicht enthalten.
+- **Alte Gruppenergebnisse ohne Pflichtvorgabe** (Last, Bahnlänge, Radzeit …) gelten als unbekannt (`missingConditions` in `protocolMatch.ts`): sichtbar, aber ohne Vergleich, Bestleistung, Einordnung, Profilachse, Rang und Gruppenmedian. Die Angabe lässt sich unter «Wert korrigieren» nachtragen. Prüffälle: `tests/fehlende-vorgabe.spec.ts`. Vorläufige Fassung bis zur Entscheidung des Betreibers.
+- **Freiwillige Strecke** bei Tragetest, Schlitten, Treppe und Marsch: Das Feld ist kein Pflichtfeld. Zwei Ergebnisse ohne Strecke bleiben vergleichbar, sonst verlören alle, die sie nie eintragen, ihren Verlauf.
 - Die Schranke 0,7 (E-1b) und die Schwelle für den Lasthinweis (E-3a) sind nicht wissenschaftlich belegt.

@@ -6,13 +6,13 @@ Erzeugt mit `node scripts/cloud/zuordnungsmatrix.mjs`. Nicht von Hand ändern.
 
 | Zählweise | Anzahl | Was gezählt wird | Quelle |
 |---|---|---|---|
-| Formelregister | 53 | Kennzahlen, für die das Register Formel und Beleg führt | `src/domain/formulaRegistry.ts` |
+| Formelregister | 54 | Kennzahlen, für die das Register Formel und Beleg führt | `src/domain/formulaRegistry.ts` |
 | Rechenwege | 342 | Stellen im Code, an denen gerechnet, geschwellt oder gerundet wird | `docs/sprint/MATHEMATIK-PRUEFUNG.md` |
 | Externe Kennzahlenschlüssel | 100 (laut Auftrag) | noch nicht gelesen; Spalte leer | externes Paket, nicht im Repository |
 
-Der Auftrag nennt 52 Registereinträge; das ist der Stand von `cloud/integration`. Mit `cloud/s-korrektur-register` kommt `swft_index` dazu.
+Der Auftrag nennt 52 Registereinträge; das ist der Stand von `cloud/integration`. Mit `cloud/s-korrektur-register` kommt `swft_index` dazu, mit diesem Zweig `css_pace_s_100m`.
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
-73 der 342 Rechenwege gehören zu mindestens einem Registereintrag, 269 zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
+74 der 342 Rechenwege gehören zu mindestens einem Registereintrag, 268 zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
 Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (`WEGE` im Skript) und noch nicht gegengeprüft. Alles Übrige liest das Skript.
 Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfstand; heutige Zeilennummern können abweichen.
 
@@ -62,6 +62,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | `critical_speed_m_s` | publiziert | B-28a, B-29, B-35, B-36 | `critical_speed_run`, `run_3min_all_out` | |
 | `d_prime_m` | publiziert | B-28b, B-29 | `critical_speed_run`, `run_3min_all_out` | |
 | `cs_see_m` | publiziert | B-28c | `critical_speed_run` | |
+| `css_pace_s_100m` | publiziert | B-24a | `swim_css_test` | |
 | `mas_kmh` | publiziert | B-30a | `run_5min_mas` | |
 | `vo2max_ift_ml_kg_min` | publiziert | A-72, B-30b | `ift_30_15` | |
 | `ruffier_index` | publiziert | B-31a | `ruffier_dickson_test` | |
@@ -195,7 +196,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | B-23e | Sekunden je Station | `data/testCatalogDocument.ts:333` | geprüft | – |  |
 | B-23f | Herzfrequenzdrift | `lib/metrics/index.ts:178` | geprüft | – |  |
 | B-23g | Effizienz Watt/Schlag und W/kg | `data/testCatalogDocument.ts:484` | geprüft | – |  |
-| B-24a | Critical Swim Speed | `data/testCatalogExtended.ts:38` | geprüft | – |  |
+| B-24a | Critical Swim Speed | `data/testCatalogExtended.ts:38` | geprüft | `css_pace_s_100m` |  |
 | B-24b | Schwimm-Technikwert | `lib/metrics/index.ts:143` | geprüft | `swim_technique_score` |  |
 | B-24c | Züge je 100 m | `data/testDeriveShared.ts:48` | geprüft | – |  |
 | B-25 | CSS bei t400 < 2·t200 | `data/testCatalogExtended.ts:38` | abweichend M-B25 | – |  |
@@ -423,7 +424,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 
 ## C. Kennzahlen im Testkatalog ohne Registereintrag
 
-Hilfsliste für den Abgleich, keine vierte Zählung der Formeln: 75 Haupt- und abgeleitete Kennzahlen des Katalogs, die das Register nicht führt.
+Hilfsliste für den Abgleich, keine vierte Zählung der Formeln: 74 Haupt- und abgeleitete Kennzahlen des Katalogs, die das Register nicht führt.
 
 | Schlüssel | Tests | Externer Schlüssel |
 |---|---|---|
@@ -437,7 +438,6 @@ Hilfsliste für den Abgleich, keine vierte Zählung der Formeln: 75 Haupt- und a
 | `calories_per_minute` | `assault_bike_10min_cal` | |
 | `climb_meters_total` | `rope_climb` | |
 | `criticalPowerW` | `critical_power_test` | |
-| `css_pace_s_100m` | `swim_css_test` | |
 | `css_speed_m_s` | `swim_css_test` | |
 | `distanceM` | `cooper_12min`, `standing_broad_jump`, `threshold_run_30min`, `five_bound_test`, `seated_med_ball_throw` | |
 | `durationSeconds` | `row_2000m`, `illinois_agility`, `sprint_10m`, `sprint_20m`, `sprint_30m`, `sprint_40yd`, `shuttle_5_10_5`, `t_test_agility`, `run_1_5_mile`, `run_5k`, `fran`, `grace`, `murph`, `grip_hang_time`, `plank_hold`, `farmers_carry`, `sled_push`, `sled_drag`, `stair_climb`, `loaded_march`, `wall_balls_75`, `burpee_broad_jump_80m`, `row_1000m`, `run_10k`, `swim_100m`, `swim_400m`, `brick_bike_run`, `ski_erg_1000m`, `crawl_30m`, `obstacle_course_sim`, `uphill_run_test`, `downhill_run_test`, `swim_100m_backstroke`, `swim_100m_breaststroke`, `swim_100m_butterfly`, `gi_grip_hang`, `sprint_drag_carry`, `run_2_mile`, `judogi_chin_up_hold`, `mcgill_flexor_endurance`, `side_plank_endurance`, `trunk_extension_endurance`, `reactive_agility_test`, `ksat_karate`, `fencing_endurance_test`, `shuttle_5x5m`, `lunge_time`, `pencak_silat_agility`, `marathon_finish_time`, `swim_50m`, `triathlon_sprint_time`, `triathlon_olympic_time`, `row_500m`, `run_1000m`, `hyrox_half_sim`, `gpp_circuit`, `bronco_shuttle_1200m`, `flying_sprint_20m`, `wall_sit_hold`, `copenhagen_adductor_hold`, `sandbag_lunges_100m`, `casualty_drag_20m`, `shuttle_4x10m` | |

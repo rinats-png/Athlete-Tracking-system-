@@ -780,6 +780,7 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 |---|---|
 | Gegenprüfung der Behebungen und der Zuordnung Register zu Rechenweg | andere Sitzung |
 | Abgleich mit dem externen Paket (Spalte in der Matrix ist leer) | Paket |
-| Alte Ergebnisse mit falschem Lauftempo (Koppeltest) oder «0 %» bei 0/0: neu berechnen oder stehen lassen? | Betreiber |
-| Alte Gruppenergebnisse ohne Last oder Strecke: weiter untereinander vergleichen oder als «unbekannt» sperren? | Betreiber |
+| Alte Ergebnisse mit falschem Lauftempo (Koppeltest) oder «0 %» bei 0/0: beim Lesen neu ableiten, Bestand bleibt (in Arbeit auf `cloud/s-korrektur-3`) | Sitzung Korrekturen, Bestätigung Betreiber |
+| Alte Gruppenergebnisse ohne Last, Bahnlänge oder Radzeit gelten vorläufig als unbekannt: sichtbar und nachtragbar, aber kein Vergleich, Urteil oder Rang | Bestätigung Betreiber |
+| Strecke bei Tragetest, Schlitten, Treppe und Marsch ist freiwillig; ohne Angabe wird weiter verglichen. Zum Pflichtfeld machen? | Betreiber |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |

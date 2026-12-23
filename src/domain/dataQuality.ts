@@ -1,4 +1,4 @@
-import { isEstimatedMax, sameProtocol } from '@/domain/protocolMatch'
+import { isEstimatedMax, missingConditions, sameProtocol } from '@/domain/protocolMatch'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
@@ -59,6 +59,12 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
     return { status: 'incomplete', reasons: ['quality.noScore', ...hints, ...criticalRunReasons(result)] }
   }
   reasons.push(...hints, ...criticalRunReasons(result))
+
+  // Ältere Gruppentests: Last, Bahnlänge oder Radzeit fehlt. Nachtragbar unter «Wert korrigieren».
+  if (missingConditions(result).length > 0) {
+    reasons.push('quality.missingCondition')
+    status = 'incomplete'
+  }
 
   // Relativkraft ohne Körpergewicht ist schlicht nicht berechenbar.
   if (test.requiresBodyWeight && result.bodyWeightKg == null) {

@@ -6,6 +6,7 @@ import { axisById } from '@/data/profileAxes'
 import type { RadarAxis } from '@/types/domain'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { leadingMethod, methodKey } from '@/domain/groupStats'
+import { missingConditions } from '@/domain/protocolMatch'
 import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -90,7 +91,7 @@ function daysBetween(a: string, b: string): number {
 export function comparableTests(athletes: StoredAthlete[]): string[] {
   const count = new Map<string, number>()
   for (const athlete of athletes) {
-    const slugs = new Set(athlete.results.filter((r) => r.score != null).map((r) => r.testSlug))
+    const slugs = new Set(athlete.results.filter((r) => r.score != null && missingConditions(r).length === 0).map((r) => r.testSlug))
     for (const slug of slugs) count.set(slug, (count.get(slug) ?? 0) + 1)
   }
   return [...count.entries()]
@@ -124,8 +125,12 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[], like?: St
     return result ? [{ athlete, result }] : []
   })
   if (all.length === 0) return null
-  const key = like ? methodKey(like) : methodKey(leadingMethod(all.map((r) => r.result))[0])
-  const raw = all.filter((r) => methodKey(r.result) === key)
+  const known = all.filter((r) => missingConditions(r.result).length === 0)
+  const lead = like ?? leadingMethod(known.map((r) => r.result))[0]
+  // Ohne Pflichtvorgabe (Last, Bahnlänge …) gibt es keinen Rang.
+  if (!lead || missingConditions(lead).length > 0) return null
+  const key = methodKey(lead)
+  const raw = known.filter((r) => methodKey(r.result) === key)
   if (raw.length === 0) return null
 
   const higher = test.direction === 'higher_is_better'

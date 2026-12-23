@@ -1,0 +1,104 @@
+import { expect, test, type Page } from '@playwright/test'
+import { openDemo } from './helpers'
+import { getTest } from '../src/data/testCatalog'
+import { changeReport, comparableResults } from '../src/domain/change'
+import { assessQuality } from '../src/domain/dataQuality'
+import { comparableTests, compareOnTest } from '../src/domain/groupCompare'
+import { groupStats } from '../src/domain/groupStats'
+import { missingConditions } from '../src/domain/protocolMatch'
+import { selectForResult } from '../src/domain/referenceSelection'
+import { isPersonalBest, radarProfile } from '../src/lib/scoring'
+import { deriveMetrics } from '../src/lib/metrics/derive'
+import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
+
+/**
+ * Alte Gruppenergebnisse ohne Pflichtvorgabe (Last, Bahnlänge, Radzeit): sichtbar,
+ * aber kein Vergleich, kein Urteil, kein Rang. Der Bestand bleibt unverändert
+ * (`docs/sprint/FORMELBEFUNDE-NEUN-BEREICHE.md`, Nachtrag).
+ */
+
+type Values = Record<string, number>
+function stored(slug: string, values: Values, day: string): StoredResult {
+  const at = `${day}T10:00:00.000Z`
+  const metrics = deriveMetrics(getTest(slug)!, values, { bodyWeightKg: 80, ageYears: 30, sex: 'male' })
+  return {
+    id: `${slug}-${day}-${JSON.stringify(values).length}-${values.durationSeconds ?? 0}`, testSlug: slug, performedAt: at, values, metrics,
+    score: metrics[getTest(slug)!.primaryMetric] ?? null, bodyWeightKg: 80, ageYears: 30, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
+    context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+    protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] }, photo: null, createdAt: at,
+  } as StoredResult
+}
+const person = (id: string, ...results: StoredResult[]) =>
+  ({ id, name: id, profile: { fullName: id, birthDate: null }, results, biometrics: [], assessments: [] }) as unknown as StoredAthlete
+
+test.describe('Pflichtvorgabe fehlt', () => {
+  const blind = (seconds: number, day: string) => stored('sled_push', { durationSeconds: seconds }, day)
+  const known = (seconds: number, day: string, loadKg = 100) => stored('sled_push', { durationSeconds: seconds, loadKg }, day)
+
+  test('nur Pflichtvorgaben zählen; die Strecke beim Schlitten ist freiwillig', () => {
+    expect(missingConditions(blind(20, '2026-01-10'))).toEqual(['loadKg'])
+    expect(missingConditions(known(20, '2026-01-10'))).toEqual([])
+    expect(missingConditions(stored('swim_100m_butterfly', { durationSeconds: 70 }, '2026-01-10'))).toEqual(['poolLengthM'])
+    expect(missingConditions(stored('sprint_30m', { durationSeconds: 4.5 }, '2026-01-10'))).toEqual([])
+  })
+
+  test('zwei Ergebnisse ohne Last: kein Vergleich, keine Bestleistung, keine Einordnung, keine Achse', () => {
+    const [a, b] = [blind(20, '2026-01-10'), blind(15, '2026-02-10')]
+    expect(comparableResults([a, b], 'sled_push')).toEqual([b])
+    expect(changeReport([a, b], b)).toMatchObject({ changePercent: null, otherProtocol: 1 })
+    expect(isPersonalBest([a, b], b)).toBe(false)
+    expect(isPersonalBest([a], a)).toBe(false)
+    expect(selectForResult(b, { sex: 'male', birthDate: null } as never).gap).toBe('missing_condition')
+    expect(assessQuality(b)).toMatchObject({ status: 'incomplete' })
+    expect(assessQuality(b).reasons).toContain('quality.missingCondition')
+    const axes = radarProfile([a, b], 'personal_best', new Date('2026-03-01T00:00:00Z'))
+    expect(axes.filter((x) => x.score != null && x.score > 0)).toEqual([])
+    expect(b.score, 'der Wert bleibt sichtbar').toBe(15)
+  })
+
+  test('mit Last bleibt alles wie bisher', () => {
+    const [a, b] = [known(20, '2026-01-10'), known(15, '2026-02-10')]
+    expect(comparableResults([a, b], 'sled_push')).toHaveLength(2)
+    expect(isPersonalBest([a, b], b)).toBe(true)
+  })
+
+  test('Gruppe: kein Rang und kein Median aus Ergebnissen ohne Last', () => {
+    const day = '2026-01-10'
+    const blindTeam = [person('a', blind(20, day)), person('b', blind(15, day))]
+    expect(compareOnTest('sled_push', blindTeam)).toBeNull()
+    expect(comparableTests(blindTeam)).toEqual([])
+    expect(groupStats(blindTeam, 'sled_push', day)).toMatchObject({ measured: 0, median: null, otherMethod: 2 })
+
+    const mixed = [...blindTeam, person('c', known(18, day)), person('d', known(22, day))]
+    expect(compareOnTest('sled_push', mixed)).toMatchObject({ covered: 2, otherMethod: 2 })
+    expect(compareOnTest('sled_push', mixed)!.entries.map((e) => e.value)).toEqual([18, 22])
+    expect(compareOnTest('sled_push', mixed, blindTeam[0].results[0])).toBeNull()
+    expect(groupStats(mixed, 'sled_push', day)).toMatchObject({ measured: 2, median: 20, otherMethod: 2 })
+  })
+})
+
+async function seed(page: Page, results: StoredResult[]) {
+  await openDemo(page)
+  await page.evaluate((add) => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const athlete = store.athletes.find((a: any) => a.id === store.activeAthleteId) ?? store.athletes[0]
+    athlete.results.push(...add)
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  }, results)
+}
+const saved = (page: Page, id: string) =>
+  page.evaluate((key) => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    return store.athletes.flatMap((a: any) => a.results).find((r: any) => r.id === key)
+  }, id)
+
+test('Bildschirm: fehlende Last wird genannt und lässt sich nachtragen', async ({ page }) => {
+  await seed(page, [{ ...stored('sled_push', { durationSeconds: 18 }, '2026-01-10'), id: 'alt-schlitten' }])
+  await page.goto('/ergebnis/alt-schlitten', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByText(/Eine Vorgabe fehlt, zum Beispiel Last/)).toBeVisible()
+  await page.getByRole('button', { name: 'Wert korrigieren' }).click()
+  await page.getByLabel(/Last|Gewicht/).first().fill('102')
+  await page.locator('form').getByRole('button', { name: /speichern/i }).click()
+  await expect(page.getByText(/Eine Vorgabe fehlt, zum Beispiel Last/)).toHaveCount(0)
+  expect((await saved(page, 'alt-schlitten')).values.loadKg).toBe(102)
+})

@@ -1,5 +1,5 @@
 import { comparableResults } from '@/domain/change'
-import { protocolKey } from '@/domain/protocolMatch'
+import { missingConditions, protocolKey } from '@/domain/protocolMatch'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import type { AppLocale, PerformanceDimension, TestCategory } from '@/types/domain'
 import type { AthleteData, StoredResult } from '@/lib/store/localStore'
@@ -69,7 +69,7 @@ function relativeToBest(all: StoredResult[]): (result: StoredResult) => number {
   }
   return (result) => {
     const reference = best.get(keys.get(result.id) ?? '')
-    if (!reference || result.score == null) return 0
+    if (!reference || result.score == null || missingConditions(result).length > 0) return 0
     return getTest(result.testSlug)?.direction === 'higher_is_better' ? result.score / reference : reference / result.score
   }
 }

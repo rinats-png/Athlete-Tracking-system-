@@ -1,5 +1,5 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
-import { isEstimatedMax } from '@/domain/protocolMatch'
+import { isEstimatedMax, missingConditions } from '@/domain/protocolMatch'
 import { ageAt } from '@/domain/age'
 import { compareToEntry, REFERENCES, WITHHELD_REFERENCES, withheldFor, type ReferenceComparison } from '@/data/references'
 import { directionOf } from '@/data/metricDirection'
@@ -179,6 +179,7 @@ export type ExclusionReason =
  *   implausible_value   der gespeicherte Wert kann kein Messwert sein
  *   age_open            die Altersgrenze der Quelle ist für dieses Alter ungeklärt
  *   comparison_locked   belegte Norm, Fremdvergleich gesperrt (Protokoll weicht ab)
+ *   missing_condition   eine Pflichtvorgabe fehlt (Last, Bahnlänge …)
  *   old_protocol        nach einer früheren Anleitung gemessen (protocolRevision.ts)
  *   license_pending     belegte Norm, Nutzung nicht geklärt (etwa CC BY-NC)
  *   data_doubt       an den Ausgangsdaten der Quelle besteht ein begründeter Zweifel
@@ -194,7 +195,7 @@ export type ExclusionReason =
 export type RatingGap =
   | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only' | 'mean_only'
   | 'above_range' | 'below_range' | 'range_only' | 'implausible_value' | 'age_open'
-  | 'orientation_only' | 'small_sample' | 'field_only' | 'sample_unproven' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn' | 'data_doubt'
+  | 'orientation_only' | 'small_sample' | 'field_only' | 'sample_unproven' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn' | 'data_doubt' | 'missing_condition'
   | 'no_level' | 'no_position' | 'no_weight_class' | 'no_method' | 'other_method' | 'other_group'
   | 'protocol_deviation' | 'other_setting' | 'no_variant' | 'other_variant'
 
@@ -541,6 +542,7 @@ function isImplausible(result: StoredResult): boolean {
 export function selectForResult(result: StoredResult, context: RatingContext, metricKeys?: string[]): Selection {
   // Anders durchgeführt als die Referenzen: keine Einordnung, kein Perzentil.
   if (isOutdatedProtocol(result)) return { primary: null, percentile: null, all: [], excluded: {}, gap: 'old_protocol' }
+  if (missingConditions(result).length > 0) return { primary: null, percentile: null, all: [], excluded: {}, gap: 'missing_condition' }
   if (isImplausible(result)) return { primary: null, percentile: null, all: [], excluded: {}, gap: 'implausible_value' }
   return selectReferences(
     result.testSlug,

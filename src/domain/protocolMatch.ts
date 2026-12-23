@@ -96,6 +96,19 @@ export const roundCount = ({ testSlug, values }: Pick<StoredResult, 'testSlug' |
 export const hasTransitions = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean =>
   testSlug === 'hyrox_simulation' && Number(values?.roxzoneSeconds) > 0
 
+/**
+ * Pflichtvorgaben, die am Ergebnis fehlen: ältere Gruppentests fragten nur den
+ * Hauptwert ab. Ohne Last oder Bahnlänge ist unbekannt, was gemessen wurde; ein
+ * solches Ergebnis ist mit keinem anderen vergleichbar, auch nicht mit einem
+ * ohne Angabe. Freiwillige Vorgaben (Strecke beim Schlitten) zählen nicht dazu.
+ */
+export function missingConditions({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): string[] {
+  const keys = CONDITION_FIELDS[testSlug]
+  if (!keys) return []
+  const required = new Set(getTest(testSlug)?.fields.filter((f) => f.required).map((f) => f.key))
+  return keys.filter((key) => required.has(key) && values?.[key] == null)
+}
+
 /** Alles ausser dem Gerät. Gleicher Schlüssel = gleiches Protokoll. */
 export function protocolKey(result: StoredResult): string {
   const { protocol } = result
@@ -110,6 +123,8 @@ export function protocolKey(result: StoredResult): string {
     // Andere Vorgaben sind eine andere Messung (Regel wie in change.ts). Bei Runden zählen auch Pause und Rundenzahl.
     roundCount(result),
     hasTransitions(result),
+    // Unbekannte Vorgabe: nur sich selbst gleich.
+    missingConditions(result).length > 0 ? result.id : null,
     ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice' && !VARIANT_NOT_SEPARATING.has(f.key)).map((f) => result.values[f.key] ?? null),
   ])
 }

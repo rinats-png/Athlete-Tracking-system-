@@ -23,6 +23,7 @@ const WEGE = {
   fight_endurance_score: ['B-46'],
   run_economy_score: ['B-47'],
   bike_threshold_score: ['B-26b'],
+  css_pace_s_100m: ['B-24a'],
   swim_technique_score: ['B-24b'],
   fatigue_index_percent: ['B-38a', 'B-38b', 'B-39', 'B-40a', 'B-40b', 'B-40c', 'B-41'],
   load_spike: ['C-03'],
@@ -131,7 +132,7 @@ Erzeugt mit \`node scripts/cloud/zuordnungsmatrix.mjs\`. Nicht von Hand ändern.
 | Rechenwege | ${paths.length} | Stellen im Code, an denen gerechnet, geschwellt oder gerundet wird | \`docs/sprint/MATHEMATIK-PRUEFUNG.md\` |
 | Externe Kennzahlenschlüssel | 100 (laut Auftrag) | noch nicht gelesen; Spalte leer | externes Paket, nicht im Repository |
 
-Der Auftrag nennt 52 Registereinträge; das ist der Stand von \`cloud/integration\`. Mit \`cloud/s-korrektur-register\` kommt \`swft_index\` dazu.
+Der Auftrag nennt 52 Registereinträge; das ist der Stand von \`cloud/integration\`. Mit \`cloud/s-korrektur-register\` kommt \`swft_index\` dazu, mit diesem Zweig \`css_pace_s_100m\`.
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
 ${linked} der ${paths.length} Rechenwege gehören zu mindestens einem Registereintrag, ${paths.length - linked} zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
 Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (\`WEGE\` im Skript) und noch nicht gegengeprüft. Alles Übrige liest das Skript.
