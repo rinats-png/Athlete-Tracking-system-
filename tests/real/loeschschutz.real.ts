@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { abgleichen, anmelden, bestand, entscheiden, konflikte, messen, tagebuch, type Geraet } from './geraet'
 import { bestandSetzen, nachgleichen } from './handgriffe'
 import { befund, einGeraet, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen, serverLabor } from './schicht'
-import { bEin, bWeg, ENTWURF_B, hatB } from './entwurf-b'
+import { bEin, bWeg, ENTWURF_B, hatB, neuLesen } from './entwurf-b'
 import { anfrage, APP, ausfuehren, dokumente, festhalten, konto, reihen, rpc, sql, type Konto } from './stack'
 
 /**
@@ -150,13 +150,16 @@ for (const schonGeraeumt of [false, true])
       await g.page.waitForTimeout(3_000)
       await schichtAbgleichen(g, phrase).catch(() => undefined)
     }
-    const danach = { oben: inhalt(), hier: await hier(g), antworten: antwortenSeit(g, ab) }
+    // Ohne diese Zeile gibt es weder Rolle noch Schlüssel: `accounts` wird von der App nur geändert, nie angelegt.
+    const kontozeilen = { accounts: sql(`select 1 from public.accounts where id = '${k.id}'`).length, profiles: sql(`select 1 from public.profiles where id = '${k.id}'`).length }
+    const danach = { kontozeilen, oben: inhalt(), hier: await hier(g), antworten: antwortenSeit(g, ab) }
     festhalten(`b3-${schonGeraeumt ? 'geraeumt' : 'vermerkt'}`, { fremd, vorher, vermerkt, gesperrt, weiter, danach })
     expect.soft(fremd.status, 'ein Konto kann sich den Vermerk nicht selbst setzen').toBeGreaterThanOrEqual(400)
     expect.soft(vermerkt).toBe(true)
     expect.soft(gesperrt.oben, 'im Konto entsteht nichts').toEqual(vorher)
     expect.soft(Object.values(gesperrt.hier)[0], 'auf dem Gerät bleibt alles').toEqual({ messungen: [3000, 3100], tagebuch: [71], trainings: [], labor: [48, 52, 61] })
     expect.soft(Object.values(danach.hier)[0], 'auf dem Gerät auch danach').toEqual({ messungen: [3000, 3100], tagebuch: [71], trainings: [], labor: [48, 52, 61] })
+    expect.soft(danach.kontozeilen, 'das weiter genutzte Konto ist vollständig').toEqual({ accounts: 1, profiles: 1 })
     expect(danach.oben, 'nach resume_account').toMatchObject({ dokumente: 1, werte: [3000, 3100], reihen: 1, gesund: 4 })
   })
 
@@ -186,10 +189,11 @@ test.describe('B5 delete-account mit dem zusätzlichen Aufruf', () => {
     let abbruch, zwischen
     try {
       abbruch = await anfrage(k.token, 'POST', '/functions/v1/delete-account')
-      const schreiben = await anfrage(k.token, 'POST', '/rest/v1/health_entries', { owner_id: k.id, athlete_id: 'x', entry_id: 'neu', kind: 'lab', payload: 'x' })
+      const schreiben = await anfrage(k.token, 'POST', '/rest/v1/health_entries', { owner_id: k.id, athlete_id: 'x', entry_id: 'neu', payload: 'x', device_id: 'pruefung' })
       zwischen = { ...reste(k.id), konto: gibtEs(k.id), vermerkt: (await rpc(k.token, 'my_account_deletion')).body, schreiben }
     } finally {
       ausfuehren('alter function public.delete_account_data_weg(uuid) rename to delete_account_data')
+      neuLesen()
     }
     const nochmal = await anfrage(k.token, 'POST', '/functions/v1/delete-account')
     const nachher = { ...reste(k.id), konto: gibtEs(k.id) }

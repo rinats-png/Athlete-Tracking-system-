@@ -8,7 +8,7 @@ import { sql } from './stack'
 export const ENTWURF_B = process.env.ENTWURF_B
 const psql = (...args: string[]) => void execFileSync('psql', [process.env.REAL_DB_URL!, '-qAtX', '-v', 'ON_ERROR_STOP=1', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
 export const hatB = () => sql(`select 1 from pg_proc where proname = 'begin_account_deletion'`).length > 0
-const neuLesen = () => {
+export const neuLesen = () => {
   psql('-c', `notify pgrst, 'reload schema'`)
   execFileSync('sleep', ['4'])
 }

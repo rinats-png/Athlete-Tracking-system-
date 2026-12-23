@@ -447,7 +447,9 @@ test.describe('alte App-Fassung daneben', () => {
     await schichtAbgleichen(g, phrase)
     const ende = { server: server(k, ids), neu: await labore(g), alt: await labore(alt), offenBeiAlt: (await konflikte(alt)).length }
     festhalten('p3', { gefragt, wiederDa, vonSelbst, nachSchicht, ende })
-    expect.soft(wiederDa, 'Ausgangslage: die alte App schickt sie wieder hinauf').toBeGreaterThan(0)
+    // Mit dem Entwurf B der Architekturprüfung wird Nachgesendetes sofort zum Löschvermerk.
+    if (sql(`select 1 from pg_proc where proname = 'begin_account_deletion'`).length) expect.soft(wiederDa, 'mit B lebt nichts wieder auf').toBe(0)
+    else expect.soft(wiederDa, 'Ausgangslage: die alte App schickt sie wieder hinauf').toBeGreaterThan(0)
     expect.soft(vonSelbst, 'nach dem nächsten Start des neuen Geräts').toBe(0)
     expect.soft(ende.neu).toEqual({ Ada: [70] })
     expect(ende.server).toEqual({ Ada: 2, Bea: 0 })

@@ -38,8 +38,8 @@ export interface Geraet {
   fremd: string[]
 }
 
-export async function geraet(browser: Browser, name: string, options: { uhrMs?: number } = {}): Promise<Geraet> {
-  const context = await browser.newContext({ baseURL: APP, ignoreHTTPSErrors: true, serviceWorkers: 'block', locale: 'de-DE', timezoneId: 'Europe/Berlin', viewport: { width: 412, height: 915 }, reducedMotion: 'reduce', acceptDownloads: true })
+export async function geraet(browser: Browser, name: string, options: { uhrMs?: number; serviceWorker?: boolean } = {}): Promise<Geraet> {
+  const context = await browser.newContext({ baseURL: APP, ignoreHTTPSErrors: true, serviceWorkers: options.serviceWorker ? 'allow' : 'block', locale: 'de-DE', timezoneId: 'Europe/Berlin', viewport: { width: 412, height: 915 }, reducedMotion: 'reduce', acceptDownloads: true })
   const g: Geraet = { name, context, page: null as unknown as Page, netz: false, stoerungen: [], anfragen: [], fremd: [] }
   await context.route('**/*', async (route) => {
     const req = route.request()
