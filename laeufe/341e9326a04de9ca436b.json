@@ -1,0 +1,12 @@
+{
+ "schluessel": "341e9326a04de9ca436b",
+ "commit": "4b9707f2",
+ "baum": "bef3a365c0de0152",
+ "projekt": "phone",
+ "tests": "tests/abweisung-alte-fassung.spec.ts tests/loeschen-faelle.spec.ts tests/loeschen-haengt.spec.ts tests/loeschen-sperre.spec.ts tests/loeschen-zeitpunkt.spec.ts tests/loeschschutz-app.spec.ts tests/fremdpruefung-loeschschutz.spec.ts tests/fremdpruefung-loeschen.spec.ts tests/fremdpruefung-tor.spec.ts tests/ausgehend.spec.ts tests/sync-sperre.spec.ts tests/sync-zufall.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T18:31Z"
+}
