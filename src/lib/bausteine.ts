@@ -68,8 +68,8 @@ function einmal(adresse: string, holen: () => Promise<void>): Promise<void> {
 const istSkript = (antwort: Response) => /javascript/.test(antwort.headers.get('content-type') ?? '')
 
 /**
- * Die Startseite an Stelle des Skripts bliebe liegen: im Browser ein Jahr (`_headers`),
- * im Vorrat des Service Workers bis zur nächsten Fassung, denn er prüft den Inhalt nicht.
+ * Eine schlechte Antwort bliebe liegen: im Browser ein Jahr (`_headers` gilt auch für das 404),
+ * die Startseite an Stelle des Skripts auch im Vorrat des Service Workers.
  * Darum an beiden vorbei holen und, was stimmt, in den Vorrat zurücklegen.
  */
 async function frisch(adresse: string, signal: AbortSignal): Promise<Response> {
@@ -104,8 +104,8 @@ async function skript(adresse: string, nochmal = true): Promise<void> {
   let falsch = false
   try {
     let antwort = await fetch(adresse, { signal: halt.signal })
-    // Fehlt die Datei nach einer Auslieferung, antwortet der Server mit der Startseite.
-    if (antwort.ok && !istSkript(antwort)) antwort = await frisch(adresse, halt.signal)
+    // Die Datei fehlte einmal, etwa zwischen zwei Auslieferungen: Das hat sich der Browser vielleicht nur gemerkt.
+    if (!antwort.ok || !istSkript(antwort)) antwort = await frisch(adresse, halt.signal)
     falsch = !antwort.ok || !istSkript(antwort)
     if (falsch) throw fehler(adresse)
     const leser = antwort.body?.getReader()
@@ -121,7 +121,7 @@ async function skript(adresse: string, nochmal = true): Promise<void> {
   return skript(adresse, false)
 }
 
-function stil(adresse: string): Promise<void> {
+function stil(adresse: string, nochmal = true): Promise<void> {
   if (document.querySelector(`link[rel="stylesheet"][href="${adresse}"]`)) return Promise.resolve()
   return new Promise((da, weg) => {
     const link = document.createElement('link')
@@ -131,7 +131,10 @@ function stil(adresse: string): Promise<void> {
     link.onload = () => da()
     link.onerror = () => {
       link.remove()
-      weg(new Error(`Unable to preload CSS for ${adresse}`))
+      const aus = () => weg(new Error(`Unable to preload CSS for ${adresse}`))
+      if (!nochmal) return aus()
+      // Auch hier kann ein gemerktes 404 dahinterstecken (`frisch`).
+      fetch(adresse, { cache: 'reload' }).then((r) => (r.ok ? stil(adresse, false).then(da, weg) : aus()), aus)
     }
     document.head.append(link)
   })

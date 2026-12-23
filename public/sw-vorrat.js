@@ -12,12 +12,14 @@ const HTML = /text\/html/i
 const pfadVon = (anfrage) => new URL(typeof anfrage === 'string' ? anfrage : anfrage.url ?? String(anfrage), self.location.href).pathname
 const istTeil = (pfad) => pfad.startsWith('/assets/') || /\.(js|css|svg|png|webp|woff2|webmanifest)$/.test(pfad)
 const istFalsch = (anfrage, antwort) => istTeil(pfadVon(anfrage)) && HTML.test(antwort.headers.get('content-type') ?? '')
+/** Auch «gibt es nicht»: Die Datei kann inzwischen da sein. */
+const istSchlecht = (anfrage, antwort) => istFalsch(anfrage, antwort) || (!antwort.ok && antwort.type !== 'opaqueredirect' && istTeil(pfadVon(anfrage)))
 
 const holen = self.fetch.bind(self)
 self.fetch = async (anfrage, optionen) => {
   const antwort = await holen(anfrage, optionen)
-  if (new URL(antwort.url || self.location.href).origin !== self.location.origin || !istFalsch(anfrage, antwort)) return antwort
-  // Unter /assets/ ist jede Antwort ein Jahr haltbar: Die falsche steckt womöglich im Zwischenspeicher des Browsers.
+  if (new URL(antwort.url || self.location.href).origin !== self.location.origin || !istSchlecht(anfrage, antwort)) return antwort
+  // Unter /assets/ ist jede Antwort ein Jahr haltbar, auch ein 404: Die schlechte steckt womöglich im Zwischenspeicher des Browsers.
   const neu = await holen(anfrage, { ...optionen, cache: 'reload' })
   return istFalsch(anfrage, neu) ? new Response(null, { status: 404, statusText: 'Startseite statt Datei' }) : neu
 }

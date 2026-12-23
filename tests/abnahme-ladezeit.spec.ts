@@ -169,14 +169,15 @@ test.describe('vorab.js', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('main h1').first()).toHaveText(/Aperçu|Vue|ensemble/)
   })
-  test('ist der erste Abruf der Sprachdatei noch unterwegs, wenn die App sie braucht, und bricht dann ab, kommt die Sprache trotzdem', async ({ page }) => {
+  for (const ms of [300, 2_000])
+  test(`ist der erste Abruf der Sprachdatei noch unterwegs, wenn die App sie braucht, und bricht nach ${ms} ms ab, kommt die Sprache trotzdem`, async ({ page }) => {
     await openGuest(page)
     await sprache(page, 'fr')
     const gesehen = new Set<string>()
     await page.route(/\/assets\/fr-[^/]*\.js$/, async (r) => {
       if (gesehen.has(r.request().url())) return r.continue()
       gesehen.add(r.request().url())
-      await new Promise((f) => setTimeout(f, 1500))
+      await new Promise((f) => setTimeout(f, ms))
       await r.abort()
     })
     await page.goto('/', { waitUntil: 'domcontentloaded' })

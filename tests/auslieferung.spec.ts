@@ -185,4 +185,7 @@ test('Fehlende Assets: 404 statt der Startseite', async ({ request }) => {
   const r = await request.get('/assets/gibt-es-nicht-123.js')
   expect(r.status()).toBe(404)
   expect(r.headers()['content-type']).not.toContain('text/html')
+  // `_headers` gilt auch hier: Der Browser darf sich das 404 ein Jahr merken. Darum holen `bausteine.ts` und
+  // `sw-vorrat.js` nach jeder schlechten Antwort einmal daran vorbei.
+  expect(r.headers()['cache-control']).toBe('public, max-age=31536000, immutable')
 })
