@@ -1,5 +1,6 @@
 // Prüffälle zu SRV-1 am echten lokalen Stapel (stapel.sh): Anmeldedienst, PostgREST und Datenbank, keine Nachbauten.
 //   set -a; . <arbeitsordner>/srv1.env; set +a; node --test tests/real/srv1/srv1.test.mjs
+// Braucht B ab 990d8d98 und den geholten Zweig origin/cloud/b-trainerfreigabe (P1).
 // Spielt die Ergänzung zur Löschsperre selbst ein, NACHDEM die Lücke ohne sie gezeigt ist. Für einen zweiten Lauf den Stapel neu bauen.
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
@@ -77,7 +78,11 @@ test('L2 mit der Ergänzung: alles 403, Widerruf und Löschen gehen, der Server 
   psql(`update public.push_due set sent_for = due_at where user_id = '${k.id}'`)
   for (const t of ['push_due', 'push_agenda', 'push_training', 'health_connections']) assert.ok((await ruf(k, 'DELETE', `/${t}?user_id=eq.${k.id}`)).body.length > 0, `${t}: löschen`)
   await rpc(k, 'resume_account')
-  assert.ok(Object.values(await sperrSchreiben(k)).every((s) => s < 300), 'nach «Konto weiter nutzen»')
+  // Über einen Widerruf hinweg gilt nur eine bewusste neue Zusage gegen den gelesenen Stand (Z1 bis Z3).
+  const { ki, nah, ...rest } = await sperrSchreiben(k)
+  assert.deepEqual([ki, nah], [403, 403], 'blind über den Widerruf')
+  for (const t of ['ai_consents', 'sensitive_consents']) assert.equal((await gegen(k, t, zeit(1), psql(`select withdrawn_at from public.${t} where user_id = '${k.id}'`))).body.length, 1, t)
+  assert.ok(Object.values(rest).every((s) => s < 300), 'nach «Konto weiter nutzen»')
 })
 test('L3 Kontodaten löschen: geltende Zusage weg, Widerruf bleibt', async () => {
   const k = await konto()
@@ -336,4 +341,86 @@ test('N3 gesundheitsnah: der Widerruf wartet auf den laufenden Schreiber, danach
   await s.sende('commit;'); s.zu()
   assert.equal((await w).body.length, 1)
   assert.equal((await dok(k, 'b', { profile: { restingHr: 50 } })).status, 403)
+})
+
+// --- Ein Widerruf bleibt stehen (20261224120000) -------------------------------------------------------------
+const zeit = (min) => new Date(Date.now() + min * 60000).toISOString()
+const TAFELN = ['sensitive_consents', 'ai_consents']
+const blind = (k, t, granted_at) => ruf(k, 'POST', `/${t}?on_conflict=user_id`, { user_id: k.id, version: '2026-10-13', granted_at, withdrawn_at: null, age_confirmed: true }, UPSERT)
+const gegen = (k, t, granted_at, wann) => ruf(k, 'PATCH', `/${t}?user_id=eq.${k.id}&withdrawn_at=${wann ? `eq.${encodeURIComponent(wann)}` : 'is.null'}`, { version: '2026-10-13', granted_at, withdrawn_at: null, age_confirmed: true })
+const widerruf = async (k, t, at) => (await ruf(k, 'PATCH', `/${t}?user_id=eq.${k.id}&withdrawn_at=is.null`, { withdrawn_at: at })).body[0].withdrawn_at
+const stand = (k, t) => psql(`select coalesce(withdrawn_at::text, 'gilt') from public.${t} where user_id = '${k.id}'`)
+for (const t of TAFELN) {
+  for (const [was, min] of [['älter als der Widerruf', -60], ['von einem Gerät, dessen Uhr zwei Stunden vorgeht', 120]])
+    test(`Z1 ${t}: blind geschriebene Zusage, ${was}: der Widerruf bleibt`, async () => {
+      const k = await konto()
+      assert.ok((await blind(k, t, zeit(-90))).status < 300)
+      const w = await widerruf(k, t, zeit(0))
+      const r = await blind(k, t, zeit(min))
+      assert.notEqual(stand(k, t), 'gilt')
+      assert.deepEqual([r.status, r.body.hint], [403, 'consent_withdrawn'])
+      assert.equal(psql(`select withdrawn_at = '${w}' from public.${t} where user_id = '${k.id}'`), 't')
+    })
+  test(`Z2 ${t}: auch gegen den gelesenen Stand hebt eine ältere Zusage nichts auf, Leeren allein auch nicht`, async () => {
+    const k = await konto()
+    await blind(k, t, zeit(-90))
+    const w = await widerruf(k, t, zeit(0))
+    assert.equal((await gegen(k, t, zeit(-30), w)).status, 403)
+    assert.equal((await ruf(k, 'PATCH', `/${t}?user_id=eq.${k.id}`, { withdrawn_at: null })).status, 403)
+    assert.notEqual(stand(k, t), 'gilt')
+  })
+  test(`Z3 ${t}: was erlaubt bleibt: anlegen, erneuern, widerrufen, bewusst neu zusagen, auch nach einem Widerruf mit vorgehender Uhr`, async () => {
+    const k = await konto()
+    assert.ok((await blind(k, t, zeit(-90))).status < 300)
+    assert.ok((await blind(k, t, zeit(-80))).status < 300, 'geltende Zusage erneuern')
+    let w = await widerruf(k, t, zeit(-10))
+    assert.equal((await gegen(k, t, zeit(0), w)).body.length, 1)
+    assert.equal(stand(k, t), 'gilt')
+    w = await widerruf(k, t, zeit(120))
+    await warte(50)
+    assert.equal((await gegen(k, t, zeit(0), w)).status, 200, 'Widerruf zwei Stunden in der Zukunft sperrt nicht aus')
+    assert.equal(stand(k, t), 'gilt')
+  })
+  test(`Z4 ${t}: 40 Läufe Widerruf gegen blinde Zusage: am Ende steht immer der Widerruf`, async () => {
+    const k = await konto()
+    for (let i = 0; i < 40; i++) {
+      psql(`delete from public.${t} where user_id = '${k.id}'`)
+      await blind(k, t, zeit(-90))
+      const [a] = await Promise.all([ruf(k, 'PATCH', `/${t}?user_id=eq.${k.id}&withdrawn_at=is.null`, { withdrawn_at: zeit(0) }), blind(k, t, zeit(-1))])
+      assert.equal(a.body.length, 1)
+      assert.notEqual(stand(k, t), 'gilt', `Lauf ${i}`)
+    }
+  })
+}
+
+// --- Trainerfreigabe (TRF-1) während einer Löschsperre ----------------------------------------------------------
+test('P1 Konto des Trainers gesperrt: der Athlet nimmt jede Planfreigabe zurück, der Trainer schreibt nichts', async () => {
+  const datei = 'supabase/migrations/20261223190000_plan_share_consent.sql'
+  psql(execFileSync('git', ['-C', REPO, 'show', `origin/cloud/b-trainerfreigabe:${datei}`], { encoding: 'utf8' }))
+  const t = await konto('coach'), k = await konto()
+  const aid = psql(`select id from public.athletes where user_id = '${k.id}'`)
+  psql(`insert into public.coach_athlete_links (coach_id, athlete_id, status) values ('${t.id}', '${aid}', 'active')`)
+  const bieten = () => rpc(t, 'offer_plan_assignment', { p_athlete_id: aid, p_name: 'x', p_payload: { format: 'kydon-plan' }, p_consent_attested: true })
+  const ids = []
+  for (let i = 0; i < 3; i++) {
+    const id = (await bieten()).body
+    assert.equal((await rpc(k, 'respond_plan_assignment', { p_id: id, p_accept: true, p_share_done: true, p_share_results: true, p_share_hr: true })).body, true)
+    assert.equal((await rpc(k, 'set_plan_assignment_details', { p_id: id, p_on: true })).body, true)
+    ids.push(id)
+  }
+  psql(`select public.begin_account_deletion('${t.id}')`)
+  const antworten = [
+    await rpc(k, 'set_plan_assignment_details', { p_id: ids[0], p_on: false }),
+    await rpc(k, 'set_plan_assignment_share', { p_id: ids[1], p_done: false, p_results: false, p_hr: false }),
+    await rpc(k, 'set_plan_shares', { p_id: ids[2], p_done: false, p_results: false, p_hr: false, p_details: false, p_text: 'pruef' }),
+  ]
+  assert.deepEqual(antworten.map((a) => [a.status, a.body]), Array(3).fill([200, true]))
+  assert.equal(psql(`select string_agg(concat_ws(',', share_done::int, share_results::int, share_hr::int, share_details::int), ' ' order by array_position(array['${ids.join("','")}']::uuid[], id)) from public.plan_assignments where coach_id = '${t.id}'`), '1,1,1,0 0,0,0,0 0,0,0,0')
+  assert.equal(psql(`select share_done::int || coalesce(text_version, '-') from public.plan_share_events where assignment_id = '${ids[2]}' order by id desc limit 1`), '0pruef', 'Nachweis des Widerrufs')
+  assert.equal((await bieten()).status, 403)
+  // Auch wenn das Konto des Athleten selbst gesperrt ist.
+  const id = (psql(`update public.account_deletions set resumed_at = now() where user_id = '${t.id}'`), (await bieten()).body)
+  await rpc(k, 'respond_plan_assignment', { p_id: id, p_accept: true, p_share_done: true, p_share_results: true, p_share_hr: true })
+  psql(`select public.begin_account_deletion('${k.id}')`)
+  assert.equal((await rpc(k, 'set_plan_assignment_share', { p_id: id, p_done: false, p_results: false, p_hr: false })).body, true)
 })

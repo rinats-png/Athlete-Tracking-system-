@@ -20,9 +20,12 @@ Alles Gemessene stammt von einem lokalen Stapel, nicht vom gehosteten Dienst.
 | 10 | Löschsperre für Zusagen, Termine, Freigaben und Quellen ([Entwurf](entwuerfe/loeschsperre-ergaenzung.sql), [SRV-1](SRV-1.md)) | Entwurf, geprüft, Fremdprüfung offen; nach 12 noch einmal | 2 |
 | 11 | Fassungsgrenze `20261224100000_app_gate.sql` ([SRV-1](SRV-1.md)) | lokal geprüft, Fremdprüfung offen; wirkt erst nach dem Einschalten | 1 |
 | 12 | Einwilligung am Server `20261224110000_health_consent.sql` ([SRV-1](SRV-1.md)) | wie 11; Regel `health` erst mit einer App, die den Nachweis schreibt | 11 |
-| – | Schutz des Widerrufs ([Entwurf](entwuerfe/einwilligung-schutz.sql)) | **nicht nötig**, solange nur ausgelieferte Fassungen im Umlauf sind: die heutige App kennt die Tabelle nicht | – |
+| 13 | Widerruf bleibt stehen `20261224120000_consent_keep_withdrawal.sql` ([SRV-1](SRV-1.md)) | lokal geprüft, auch mit Nr. 6; Fremdprüfung offen; wirkt sofort | die Tabellen der ausgelieferten Migrationen |
+| – | Schutz des Widerrufs ([älterer Entwurf](entwuerfe/einwilligung-schutz.sql)), **ersetzt durch 13** | **nicht nötig**, solange nur ausgelieferte Fassungen im Umlauf sind: die heutige App kennt die Tabelle nicht | – |
 
 5 bis 7 hängen nicht voneinander ab. Jede bekommt beim Einbau eine neue Nummer **nach** `20261222150000`.
+
+**B nur ab `990d8d98`:** Ältere Fassungen halten den Widerruf der Planfreigabe auf, solange das Konto des Trainers gesperrt ist (gemessen, SRV-1 P1).
 
 ## Überschneidungen
 
