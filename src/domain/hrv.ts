@@ -141,7 +141,10 @@ export function analyzeHrv(beats: Beat[]): HrvResult {
   const artifactPct = rr.length === 0 ? 0 : Math.round(((rr.length - validRr.length) / rr.length) * 1000) / 10
   const analysisSeconds = Math.round(validRr.reduce((s, x) => s + x, 0) / 1000)
   const value = rmssd(rr, ok)
-  const rejected = analysisSeconds < HRV_MIN_ANALYSIS_S ? 'too_short' : artifactPct > HRV_MAX_ARTIFACT_PCT ? 'too_many_artifacts' : null
+  // Grenzen gegen die ungerundeten Werte: 59,6 s sind keine 60, 5,03 % sind über 5 %.
+  const rawSeconds = validRr.reduce((s, x) => s + x, 0) / 1000
+  const rawPct = rr.length === 0 ? 0 : ((rr.length - validRr.length) / rr.length) * 100
+  const rejected = rawSeconds < HRV_MIN_ANALYSIS_S ? 'too_short' : rawPct > HRV_MAX_ARTIFACT_PCT ? 'too_many_artifacts' : null
   const metric = buildMetric(
     { key: 'hrv_rmssd_ms', algorithm: HRV_ALGORITHM, algorithmVersion: HRV_VERSION, unit: 'ms', minSample: 30, targetSample: 90 },
     {

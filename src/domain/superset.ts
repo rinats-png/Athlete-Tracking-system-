@@ -53,7 +53,9 @@ export function toggleSupersetWithPrevious(block: StoredTrainingBlock, sessionId
     const used = new Set(supersetGroups(s.blocks).values())
     const letter = prevL ?? SUPERSET_LETTERS.find((l) => !used.has(l))
     if (!letter) return { ok: false, error: 'no_letter' }
-    blocks = s.blocks.map((p, i) => (i === index || i === index - 1 ? withLetter(p, letter) : p))
+    // Ein bestehender Supersatz nach unten kommt mit, statt auseinanderzufallen.
+    const own = supersetGroups(s.blocks).get(index)
+    blocks = s.blocks.map((p, i) => (i === index || i === index - 1 || (own != null && letterOf(p) === own) ? withLetter(p, letter) : p))
   }
   return { ok: true, block: { ...block, updatedAt: now, sessions: block.sessions.map((x) => (x.id === sessionId ? { ...x, blocks } : x)) } }
 }
@@ -71,8 +73,16 @@ function withLetter(p: Part, letter: SupersetLetter | undefined): Part {
  * Sätzen (bei Gleichstand die frühere) — so wechseln sie sich ab.
  */
 export function nextPart(order: number[], groups: Map<number, SupersetLetter>, open: Record<number, number>, done: Record<number, number>): number | null {
-  const first = order.find((i) => (open[i] ?? 0) > 0)
+  let first = order.find((i) => (open[i] ?? 0) > 0)
   if (first == null) return null
+  // Eine begonnene Gruppe, die vor dieser Übung anfängt, wird erst fertig: sonst
+  // schiebt sich eine gelöste Übung dazwischen (A, –, A) in die letzte Runde.
+  const at = order.indexOf(first)
+  const started = order.find((i) => {
+    const l = groups.get(i)
+    return (open[i] ?? 0) > 0 && l != null && order.some((j, pos) => pos < at && groups.get(j) === l && (done[j] ?? 0) > 0)
+  })
+  if (started != null) first = started
   const g = groups.get(first)
   if (!g) return first
   const members = order.filter((i) => groups.get(i) === g && (open[i] ?? 0) > 0)

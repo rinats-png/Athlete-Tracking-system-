@@ -1,3 +1,4 @@
+import { studentT975 as tQ } from '../src/domain/studentT'
 import { parseWorkoutExport } from '../src/domain/workoutImport'
 import { e1rmReliable, exerciseSummary } from '../src/domain/training'
 import { CURRENT_SCHEMA_VERSION, MIGRATIONS, emptyData, parseStoredData, workoutSetSchema } from '../src/lib/store/schema'
@@ -500,7 +501,6 @@ test.describe('Erholung', () => {
   })
 
   test('C-10 Mangel: Messung am Morgen zählt östlich von Greenwich zum Vortag', () => {
-    test.fail(true, 'Mangel M-C03: Tag der Beobachtung aus dem UTC-Text statt Ortstag')
     withTz('Pacific/Auckland', () => {
       const observedAt = '2026-04-14T19:00:00.000Z' // 15. April, 07:00 Ortszeit
       expect(localDay(new Date(observedAt))).toBe('2026-04-15')
@@ -544,7 +544,6 @@ test.describe('Erholung', () => {
   })
 
   test('C-11 Mangel: Abstand wird vor dem Vergleich mit 1 Punkt gerundet', () => {
-    test.fail(true, 'Mangel M-C04: 0,96 Punkte zählen als «ab 1 Punkt»')
     const list: Any[] = [0, 1].map((a) => ({ day: add(TODAY, -a), energy: null, soreness: null, stress: 4 }))
     for (let a = 3; a < 31; a++) list.push({ day: add(TODAY, -a), energy: null, soreness: null, stress: a === 3 ? 4 : 3 })
     expect(4 - (27 * 3 + 4) / 28).toBeCloseTo(0.964, 3)
@@ -639,7 +638,6 @@ test.describe('Puls und Messung', () => {
   })
 
   test('C-15 Mangel: 59,6 s und 5,03 % Artefakte gelten als auswertbar (Rundung vor der Grenze)', () => {
-    test.fail(true, 'Mangel M-C05: Grenzen 60 s / 5 % gegen gerundete Werte geprüft')
     const short = analyzeHrv(beats(Array(64).fill(931.25))) // 59,6 s
     const rr = Array(199).fill(1000)
     for (let i = 0; i < 10; i++) rr[10 + 3 * i] = 1500 // 10/199 = 5,025 %
@@ -2188,7 +2186,7 @@ test.describe('Gangprofil', () => {
       const v = int(r, 20, 60) / 10
       const p = profile(analysis(cad, ct, ang), {}, v)
       const c = 1000 * avg(ct)
-      const cBand = Math.max(Math.hypot(4, (1960 * sd1(ct)) / Math.sqrt(n)), 1000 / 240)
+      const cBand = Math.max(Math.hypot(4, (1000 * tQ(n - 1) * sd1(ct)) / Math.sqrt(n)), 1000 / 240)
       near(val(p, 'contactTime').value, c, 1e-9, 'Kontaktzeit')
       near(val(p, 'contactTime').band, cBand, 1e-9, 'Kontaktband')
       near(val(p, 'flightTime').value, 60000 / cad - c, 1e-9, 'Flugzeit')
@@ -2197,7 +2195,7 @@ test.describe('Gangprofil', () => {
       near(val(p, 'stepLength').value, (v * 60) / cad, 1e-9, 'Schrittlänge')
       near(val(p, 'stepLength').band, ((v * 60) / cad) * (3 / cad), 1e-9, 'Schrittlängenband')
       near(val(p, 'footStrike').value, avg(ang), 1e-9)
-      near(val(p, 'footStrike').band, Math.hypot(1.5, (1.96 * sd1(ang)) / Math.sqrt(n)), 1e-9)
+      near(val(p, 'footStrike').band, Math.hypot(1.5, (tQ(n - 1) * sd1(ang)) / Math.sqrt(n)), 1e-9)
     }
     expect(why(profile(analysis(170, [0.2, 0.2, 0.2], [1, 1, 1]), {}, null), 'stepLength')).toBe('no_speed')
     expect(why(profile(analysis(170, [0.2, 0.2], [1, 1])), 'flightTime')).toBe('needs_contact')
@@ -2205,7 +2203,6 @@ test.describe('Gangprofil', () => {
   })
 
   test('C-74b Streuungsanteil bei wenigen Kontakten deckt 95 % ab (M-C15)', () => {
-    test.fail(true, 'Mangel M-C15: gait.ts rechnet mit 1,96 statt mit der t-Verteilung; bei 3 Kontakten deckt das Band rund 82 % ab')
     // Kettenfehler null: übrig bleibt allein die Streuung zwischen den Kontakten. Wahre Kontaktzeit 230 ms, Streuung 12 ms.
     const r = rng(815)
     const gauss = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r())

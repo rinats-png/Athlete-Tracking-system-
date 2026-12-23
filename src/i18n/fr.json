@@ -602,6 +602,7 @@
     "outlier": "Valeur aberrante",
     "unknownTest": "Test absent du catalogue",
     "noScore": "Aucune valeur exploitable",
+    "cssOrder": "Le temps sur 400 m est inférieur au double du temps sur 200 m. L’une des deux distances n’a donc pas été nagée au maximum : pas d’allure seuil.",
     "noBodyWeight": "Pas de poids de corps enregistré — force relative non calculable",
     "noBenchmarkContext": "Sexe ou âge manquant — aucune comparaison par percentile possible",
     "submaximal": "RPE inférieur à 8 : effort non maximal",

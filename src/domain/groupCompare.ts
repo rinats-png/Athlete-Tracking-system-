@@ -240,7 +240,7 @@ export function groupAxisStats(
         ? null
         : values.length % 2 === 1
           ? values[(values.length - 1) / 2]
-          : Math.round((values[values.length / 2 - 1] + values[values.length / 2]) / 2)
+          : (values[values.length / 2 - 1] + values[values.length / 2]) / 2
     return {
       axisId: axis.axisId,
       label: axisById(axis.axisId)?.name ?? null,

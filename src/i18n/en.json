@@ -602,6 +602,7 @@
     "outlier": "Outlier",
     "unknownTest": "Test not in catalogue",
     "noScore": "No usable value",
+    "cssOrder": "The 400 m time is less than twice the 200 m time. One of the two swims was then not maximal, and there is no threshold pace.",
     "noBodyWeight": "No body weight on file — relative strength cannot be computed",
     "noBenchmarkContext": "Sex or age missing — no percentile comparison possible",
     "submaximal": "RPE below 8: not taken to maximum",

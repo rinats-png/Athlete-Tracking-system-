@@ -602,6 +602,7 @@
     "outlier": "Uteligger",
     "unknownTest": "Testen finnes ikke i katalogen",
     "noScore": "Ingen brukbar verdi",
+    "cssOrder": "Tiden på 400 m er under det dobbelte av tiden på 200 m. Da var en av de to distansene ikke maksimal, og det finnes ikke noe terskeltempo.",
     "noBodyWeight": "Ingen kroppsvekt registrert — relativ styrke kan ikke beregnes",
     "noBenchmarkContext": "Kjønn eller alder mangler — ingen persentilsammenligning mulig",
     "submaximal": "RPE under 8: ikke tatt til maksimum",

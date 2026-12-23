@@ -602,6 +602,7 @@
     "outlier": "Uitschieter",
     "unknownTest": "Test niet in catalogus",
     "noScore": "Geen bruikbare waarde",
+    "cssOrder": "De 400 m-tijd is minder dan tweemaal de 200 m-tijd. Dan was een van beide afstanden niet maximaal en is er geen drempeltempo.",
     "noBodyWeight": "Geen lichaamsgewicht bekend — relatieve kracht kan niet worden berekend",
     "noBenchmarkContext": "Geslacht of leeftijd ontbreekt — geen percentielvergelijking mogelijk",
     "submaximal": "RPE onder 8: niet tot het maximum uitgevoerd",

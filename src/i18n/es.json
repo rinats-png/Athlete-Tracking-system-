@@ -602,6 +602,7 @@
     "outlier": "Valor atípico",
     "unknownTest": "Test fuera del catálogo",
     "noScore": "Sin valor utilizable",
+    "cssOrder": "El tiempo de 400 m es menor que el doble del de 200 m. Entonces una de las dos distancias no fue máxima y no hay ritmo umbral.",
     "noBodyWeight": "Sin peso corporal registrado — la fuerza relativa no se puede calcular",
     "noBenchmarkContext": "Falta sexo o edad — no es posible la comparación por percentil",
     "submaximal": "RPE inferior a 8: no llevado al máximo",

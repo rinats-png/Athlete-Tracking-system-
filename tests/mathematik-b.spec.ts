@@ -458,7 +458,6 @@ test.describe('Ausdauer', () => {
   })
 
   test('B-25 CSS verlangt eine 400er-Zeit über dem Doppelten der 200er', () => {
-    test.fail(true, 'Mangel M-B25: Schwellentempo schneller als das 200-m-Tempo wird ausgegeben')
     const m = d('swim_css_test', { time400S: 350, time200S: 200 })
     expect(m.css_pace_s_100m, `App: ${m.css_pace_s_100m} s/100 m, schneller als der 200er (100 s/100 m)`).toBeUndefined()
   })
@@ -782,7 +781,6 @@ test.describe('Sammelwerte und Hilfsrechnungen', () => {
   })
 
   test('B-49 Schwelle bei zehn Probeschlägen (gerade Anzahl)', () => {
-    test.fail(true, 'Mangel M-B49: oberer Mittelwert statt Median')
     const peaks = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
     near(calibrate(peaks, 0), 0.6 * 0.55, 1e-12)
   })
