@@ -336,7 +336,8 @@ export function taperProjection(s: DailySeries, raceDay: string): { taperStart: 
   let f = s.fitness[s.fitness.length - 1]
   let t = s.fatigue[s.fatigue.length - 1]
   const steps = diffDays(raceDay, last)
-  for (let i = 1; i <= steps; i++) {
+  // Nur Lasten bis zum Vortag bestimmen die Form am Renntag (Hellard et al. 2006).
+  for (let i = 1; i < steps; i++) {
     const day = shiftDay(last, i)
     const L = day >= taperStart ? base * 0.55 : base
     f += (L - f) / 42

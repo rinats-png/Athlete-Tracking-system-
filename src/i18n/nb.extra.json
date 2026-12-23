@@ -7470,7 +7470,7 @@
     },
     "run_form_banister": {
       "formula": "Fitness: eksponentielt vektet gjennomsnitt med faktor 1/42; tretthet: med 1/7; form = fitness − tretthet (begge vekter 1); start: gjennomsnittet av de første 28 dagene",
-      "note": "Impuls-respons-modellen er publisert. Denne utgaven setter begge vektene til 1 og tidskonstantene til praksiskonvensjonen 42/7 dager i stedet for å tilpasse dem til hver utøvers prestasjoner — dette er den forenklede formen fra treningspraksis, ikke en individuelt bestemt modell. Hellard et al. (2006) fant selv med tilpassede modeller svært vide konfidensintervaller for parameterne. Ordgrensene for formen (−25, −10, +5, +15) er fastsatt av denne appen. Vises først fra 28 dager med forløp (egen grense). Er en av de siste 35 dagene uavklart, viser appen verken form eller økning. De 35 dagene er appens egen fastsettelse: med en tidskonstant på 42 dager virker et eldre hull fortsatt med rundt 43 %. Kontrollberegning (fastsatt av denne appen): Finnes det dager uten opplysning, regnes det også med snittet av de kjente dagene; gir det en annen vurdering, vises ingen tall.",
+      "note": "Impuls-respons-modellen er publisert. Denne utgaven setter begge vektene til 1 og tidskonstantene til praksiskonvensjonen 42/7 dager i stedet for å tilpasse dem til hver utøvers prestasjoner — dette er den forenklede formen fra treningspraksis, ikke en individuelt bestemt modell. Hellard et al. (2006) fant selv med tilpassede modeller svært vide konfidensintervaller for parameterne. Ordgrensene for formen (−25, −10, +5, +15) er fastsatt av denne appen. Vises først fra 28 dager med forløp (egen grense). Er en av de siste 35 dagene uavklart, viser appen verken form eller økning. De 35 dagene er appens egen fastsettelse: med en tidskonstant på 42 dager virker et eldre hull fortsatt med rundt 43 %. Kontrollberegning (fastsatt av denne appen): Finnes det dager uten opplysning, regnes det også med snittet av de kjente dagene; gir det en annen vurdering, vises ingen tall. Startverdien (gjennomsnittet av de første 28 dagene) er appens egen fastsettelse uten kilde. Fram til dag 84 er formen foreløpig; også den grensen har KYDON valgt selv.",
       "reference": "Banister et al. (1975), A systems model of training for athletic performance; begrensninger: Hellard et al. (2006), J Sports Sci 24(5):509–520"
     },
     "run_load": {
@@ -7520,7 +7520,7 @@
     },
     "typical_error_percent": {
       "formula": "s = √(Σ differanse² / 2(n − 1)) fra påfølgende tidligere målinger, i prosent av gjennomsnittet; mer enn svingning først over t(0,975) · s · √(1 + 1/k) mot gjennomsnittet av k tidligere målinger, minst ett avlesningstrinn",
-      "note": "Hopkins bestemmer den typiske feilen fra gjentatte målinger uten trening imellom. Her kommer den fra forløpet: et enkelt hopp gjør den større, en langsom, jevn økning nesten ikke. Terskelen er fastsatt av appen, ikke av kilden; t-verdien tar høyde for det usikre anslaget fra få målinger. Fra fire tidligere målinger.",
+      "note": "Hopkins bestemmer den typiske feilen fra gjentatte målinger uten trening imellom. Her kommer den fra forløpet: et enkelt hopp gjør den større. Også en jevn økning gjør den større, desto mer jo større stegene er; vurderingen blir da mer forsiktig. For så få målinger av én person er ingen metode belagt. Terskelen er fastsatt av appen, ikke av kilden; t-verdien tar høyde for det usikre anslaget fra få målinger. Fra fire tidligere målinger.",
       "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"
     },
     "run_volume_jump": {
@@ -7529,7 +7529,7 @@
     },
     "run_taper_projection": {
       "formula": "Fra 14 dager før løpet belastning 55 % av gjennomsnittlig dagsbelastning de siste 28 dagene, formmodell som run_form_banister",
-      "note": "Bosquet: to uker, volum redusert med 41–60 %, intensiteten holdt. Å redusere i ett trinn i stedet for eksponentielt er en forenkling i denne appen; tallet er en modellprojeksjon, ikke en føring. Vises for tiden ikke på noen skjerm.",
+      "note": "Bosquet: to uker, volum redusert med 41–60 %, intensiteten holdt. Å redusere i ett trinn i stedet for eksponentielt er en forenkling i denne appen; tallet er en modellprojeksjon, ikke en føring. Vises for tiden ikke på noen skjerm. Det regnes til og med dagen før; belastningen på konkurransedagen teller ikke.",
       "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
     },
     "lactate_threshold_4mmol": {
@@ -7538,7 +7538,7 @@
       "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"
     },
     "e1rm_block_compare": {
-      "formula": "Gjennomsnitt av beste e1RM per treningsdag, 28 dager mot de 28 dagene før; forskjell først over egen påvisningsgrense (den største av to spredninger, høyst fire dager regnet med per blokk), minst én repetisjon",
+      "formula": "Gjennomsnitt av beste e1RM per treningsdag, 28 dager mot de 28 dagene før; forskjell først over egen påvisningsgrense (den største av to spredninger, høyst fire dager regnet med per blokk), minst en trettiendedel av det tidligere blokkgjennomsnittet, litt mer enn én repetisjon",
       "note": "KYDON-regel, ikke vitenskapelig prøvd. Vinduene og minsteantallet treningsdager (fire tidligere, to sist) er fastsatt av appen. Taket på fire dager tar hensyn til at nabodager henger sammen. Henger nabodager sterkt sammen, er falske alarmer likevel hyppigere; taket demper det bare."
     },
     "hrv_artifact_rule": {
@@ -7612,7 +7612,7 @@
     },
     "cs_intensity_domains": {
       "formula": "moderat opp til 82,3 % CS, tung opp til CS, over det svært tung",
-      "note": "Bare disse to grensene er dokumentert. Faste soner i prosent av CS (f.eks. 65/76/87/96/102/112 %) er ikke publisert.",
+      "note": "Bare disse to grensene er belagt. Den første er et anslag fra gruppegjennomsnitt: for den enkelte kan den ligge tydelig annerledes; en test er mer presis. KYDON har ikke funnet noen kilde til finere faste soner i prosent av CS.",
       "reference": "Hunter et al. (2024); Poole et al. (2016)"
     },
     "vo2max_ml_kg_min": {
@@ -7715,6 +7715,7 @@
     "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Testdatoene 12, 6 og 2 uker før konkurransen er et forslag."
   },
   "sportModule": {
+    "eurNoMethod": "CMJ/SJ: målemetoden er ikke oppgitt, derfor ikke noe forhold.",
     "criticalSpeedRuns": "Her teller bare 1,5 mile, 2 miles, 5 km og Cooper. Critical speed-testen og 3-minutterstesten viser sin egen verdi ved testen."
   },
   "caveat": {

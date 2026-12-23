@@ -206,14 +206,14 @@ test.describe('Belastungsmodell: unabhängig nachgerechnet (E8, E9, E11, U3)', (
     // Bosquet et al. 2007 (PMID 17762369): Umfang um 41–60 % senken → Restanteil 0,40–0,59.
     expect(0.55).toBeGreaterThanOrEqual(1 - 0.6)
     expect(0.55).toBeLessThanOrEqual(1 - 0.41)
-    // Gleichgewicht: 28+ Tage konstant L, Fitness = Ermüdung = L. Dann 14 Tage 0,55·L:
-    // Form = 0,45·L·((41/42)^14 − (6/7)^14) = 0,45 · 56,25 · 0,59811 = 15,14
+    // Gleichgewicht: 28+ Tage konstant L, Fitness = Ermüdung = L. Dann 13 Tage 0,55·L (bis zum Vortag):
+    // Form = 0,45·L·((41/42)^13 − (6/7)^13) = 0,45 · 56,25 · 0,59625 = 15,09
     const s = series(Array.from({ length: 35 }, () => L))
     s.fitness = s.load.map(() => L)
     s.fatigue = s.load.map(() => L)
     const t = taperProjection(s, shiftDay(s.days.at(-1)!, 14))!
-    expect(t.formOnRaceDay).toBeCloseTo(0.45 * L * ((41 / 42) ** 14 - (6 / 7) ** 14), 9)
-    expect(t.formOnRaceDay).toBeCloseTo(15.14, 2)
+    expect(t.formOnRaceDay).toBeCloseTo(0.45 * L * ((41 / 42) ** 13 - (6 / 7) ** 13), 9)
+    expect(t.formOnRaceDay).toBeCloseTo(15.09, 2)
   })
 
   test('A:C entkoppelt (Läufe) und gekoppelt (Tagebuch) liefern für dieselben Lasten verschiedene Zahlen (Lolli 2019)', () => {

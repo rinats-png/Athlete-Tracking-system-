@@ -106,7 +106,7 @@ export function cohortContribution(
   const band = ageClass(seen.ageYears)
   if (seen.ageYears == null || !band) return { ok: false, reason: 'age_unknown' }
   if (seen.ageYears < ADULT_AGE) return { ok: false, reason: 'minor' }
-  const year = new Date(result.performedAt).getUTCFullYear()
+  const year = new Date(result.performedAt).getFullYear()
   if (!Number.isFinite(year)) return { ok: false, reason: 'no_value' }
   return {
     ok: true,

@@ -342,7 +342,8 @@ test.describe('Sprung', () => {
   test('B-18 CMJ/SJ-Verhältnis und Speed Reserve', () => {
     for (let i = 0; i < 100; i++) {
       const [c, s] = [num(15, 70), num(15, 70)]
-      const eur = eurReadout([res('countermovement_jump', { jumpHeightCm: c }), res('squat_jump', { jumpHeightCm: s })])
+      const mess = { protocol: { version: '1.0', method: 'force_plate' } } as never
+      const eur = eurReadout([res('countermovement_jump', { jumpHeightCm: c }, mess), res('squat_jump', { jumpHeightCm: s }, mess)])
       near(eur?.ratio, c / s, 1e-12)
       const sprint = num(1.9, 3.2, 2)
       const dist = int(900, 1800)
@@ -1192,7 +1193,8 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
 
     // Taper: 20 Tage bis zum Rennen, ab Tag −14 nur 55 % der mittleren Last der letzten 28 Tage.
     const base = mean(L.slice(-28))
-    for (let i = 1; i <= 20; i++) {
+    // Der Renntag (Tag 20) trägt keine Last mehr ein.
+    for (let i = 1; i < 20; i++) {
       const x = i >= 6 ? 0.55 * base : base
       fit = (fit * 41 + x) / 42
       fat = (fat * 6 + x) / 7
@@ -1295,7 +1297,7 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
     // Drei frühere Tage reichen nicht, ein jüngster auch nicht.
     expect(blockCompare([w(0, 100), w(9, 100), w(18, 100), w(28, 100), w(55, 100)], 'x', day(55)).verdict).toBe('insufficient')
     expect(blockCompare([w(0, 100), w(9, 100), w(18, 100), w(27, 100), w(55, 100)], 'x', day(55)).verdict).toBe('insufficient')
-    expect(text('e1rm_block_compare')).toContain('mindestens eine Wiederholung')
+    expect(text('e1rm_block_compare')).toContain('mindestens ein Dreissigstel')
     expect(text('e1rm_block_compare')).not.toContain('unter 1 %')
   })
 

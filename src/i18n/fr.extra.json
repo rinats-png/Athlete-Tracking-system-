@@ -7470,7 +7470,7 @@
     },
     "run_form_banister": {
       "formula": "Fitness : moyenne pondérée exponentiellement avec un facteur 1/42 ; fatigue : avec 1/7 ; forme = condition − fatigue (les deux poids à 1) ; départ : moyenne des 28 premiers jours",
-      "note": "Le modèle impulsion-réponse est publié. Cette version fixe les deux poids à 1 et les constantes de temps à la convention pratique de 42/7 jours, au lieu de les ajuster aux performances de chaque athlète : c’est la forme simplifiée de la pratique de l’entraînement, pas un modèle déterminé individuellement. Hellard et al. (2006) ont trouvé, même avec des modèles ajustés, des intervalles de confiance très larges pour les paramètres. Les seuils des mots décrivant la forme (−25, −10, +5, +15) sont un choix propre à cette application. Affiché seulement à partir de 28 jours d’historique (limite propre). Si l’un des 35 derniers jours n’est pas renseigné, l’application n’affiche ni forme ni hausse. Les 35 jours sont un choix propre : avec une constante de temps de 42 jours, une lacune plus ancienne pèse encore environ 43 %. Calcul de contrôle (choix propre à cette application) : s’il y a des jours sans indication, on calcule aussi avec la moyenne des jours connus ; si le classement change, aucun chiffre n’est affiché.",
+      "note": "Le modèle impulsion-réponse est publié. Cette version fixe les deux poids à 1 et les constantes de temps à la convention pratique de 42/7 jours, au lieu de les ajuster aux performances de chaque athlète : c’est la forme simplifiée de la pratique de l’entraînement, pas un modèle déterminé individuellement. Hellard et al. (2006) ont trouvé, même avec des modèles ajustés, des intervalles de confiance très larges pour les paramètres. Les seuils des mots décrivant la forme (−25, −10, +5, +15) sont un choix propre à cette application. Affiché seulement à partir de 28 jours d’historique (limite propre). Si l’un des 35 derniers jours n’est pas renseigné, l’application n’affiche ni forme ni hausse. Les 35 jours sont un choix propre : avec une constante de temps de 42 jours, une lacune plus ancienne pèse encore environ 43 %. Calcul de contrôle (choix propre à cette application) : s’il y a des jours sans indication, on calcule aussi avec la moyenne des jours connus ; si le classement change, aucun chiffre n’est affiché. La valeur de départ (moyenne des 28 premiers jours) est un choix de cette application, sans source. Jusqu’au jour 84, la forme est provisoire ; cette limite aussi est un choix de KYDON.",
       "reference": "Banister et al. (1975), A systems model of training for athletic performance ; limites : Hellard et al. (2006), J Sports Sci 24(5):509–520"
     },
     "run_load": {
@@ -7520,7 +7520,7 @@
     },
     "typical_error_percent": {
       "formula": "s = √(Σ différence² / 2(n − 1)) à partir de mesures antérieures consécutives, en pour cent de la moyenne ; plus qu’une fluctuation seulement au-delà de t(0,975) · s · √(1 + 1/k) par rapport à la moyenne de k mesures antérieures, au minimum un pas de lecture",
-      "note": "Hopkins détermine l’erreur type à partir de mesures répétées sans entraînement entre elles. Ici elle vient de l’historique : un bond isolé l’augmente, une progression lente et régulière à peine. Le seuil est un choix de l’application, pas de la source ; la valeur t tient compte de l’estimation incertaine à partir de peu de mesures. À partir de quatre mesures antérieures.",
+      "note": "Hopkins détermine l’erreur type à partir de mesures répétées sans entraînement entre elles. Ici elle vient de l’historique : un bond isolé l’augmente. Une progression régulière l’augmente aussi, d’autant plus que les pas sont grands ; le jugement devient alors plus prudent. Pour si peu de mesures d’une personne, aucune méthode n’est établie. Le seuil est un choix de l’application, pas de la source ; la valeur t tient compte de l’estimation incertaine à partir de peu de mesures. À partir de quatre mesures antérieures.",
       "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"
     },
     "run_volume_jump": {
@@ -7529,7 +7529,7 @@
     },
     "run_taper_projection": {
       "formula": "À partir de 14 jours avant la course, charge de 55 % de la charge quotidienne moyenne des 28 derniers jours, modèle de forme comme run_form_banister",
-      "note": "Bosquet : deux semaines, volume réduit de 41–60 %, intensité maintenue. La réduction en une seule étape au lieu d’une réduction exponentielle est une simplification de cette application ; le chiffre est une projection du modèle, pas une consigne. N’est actuellement affiché sur aucun écran.",
+      "note": "Bosquet : deux semaines, volume réduit de 41–60 %, intensité maintenue. La réduction en une seule étape au lieu d’une réduction exponentielle est une simplification de cette application ; le chiffre est une projection du modèle, pas une consigne. N’est actuellement affiché sur aucun écran. Le calcul va jusqu’à la veille ; la charge du jour de la course ne compte pas.",
       "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
     },
     "lactate_threshold_4mmol": {
@@ -7538,7 +7538,7 @@
       "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"
     },
     "e1rm_block_compare": {
-      "formula": "Moyenne des meilleurs e1RM par jour d’entraînement, 28 jours contre les 28 précédents ; différence seulement au-delà de sa propre limite de détection (la plus grande de deux dispersions, au plus quatre jours comptés par bloc), au minimum une répétition",
+      "formula": "Moyenne des meilleurs e1RM par jour d’entraînement, 28 jours contre les 28 précédents ; différence seulement au-delà de sa propre limite de détection (la plus grande de deux dispersions, au plus quatre jours comptés par bloc), au minimum un trentième de la moyenne du bloc précédent, un peu plus qu’une répétition",
       "note": "Règle KYDON, non validée scientifiquement. Les fenêtres et le nombre minimal de jours d’entraînement (quatre avant, deux récemment) sont des choix de l’application. Le plafond de quatre jours tient compte du fait que des jours voisins sont liés. Si des jours voisins sont fortement liés, les fausses alertes restent plus fréquentes ; le plafond ne fait que l’atténuer."
     },
     "hrv_artifact_rule": {
@@ -7612,7 +7612,7 @@
     },
     "cs_intensity_domains": {
       "formula": "modéré jusqu’à 82,3 % de la CS, lourd jusqu’à la CS, au-delà très lourd",
-      "note": "Seules ces deux limites sont étayées. Des zones fixes en pourcentage de la CS (p. ex. 65/76/87/96/102/112 %) ne sont pas publiées.",
+      "note": "Seules ces deux limites sont étayées. La première est une estimation tirée de moyennes de groupe : pour une personne donnée, elle peut se situer nettement ailleurs ; un test est plus précis. KYDON n’a trouvé aucune source pour des zones fixes plus fines en pourcentage de la CS.",
       "reference": "Hunter et al. (2024); Poole et al. (2016)"
     },
     "vo2max_ml_kg_min": {
@@ -7715,6 +7715,7 @@
     "houseRule": "Règle KYDON, non vérifiée scientifiquement : Les dates de test 12, 6 et 2 semaines avant la compétition sont une proposition."
   },
   "sportModule": {
+    "eurNoMethod": "CMJ/SJ : méthode de mesure non indiquée, donc pas de rapport.",
     "criticalSpeedRuns": "Ici seuls comptent 1,5 mile, 2 miles, 5 km et Cooper. Le test de vitesse critique et le test de 3 minutes affichent leur propre valeur dans le test."
   },
   "caveat": {
