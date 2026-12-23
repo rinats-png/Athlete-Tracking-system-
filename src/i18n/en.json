@@ -743,6 +743,7 @@
       "no_reference": "There is no robust reference for this test. The value stays comparable with yourself.",
       "anchor_only": "The source names only a single anchor, no distribution — that shows a distance, not a level.",
       "median_only": "The source names only the group median, no spread — that shows a distance, not a level.",
+      "source_band": "The source uses its own bands. KYDON does not convert them into a level.",
       "orientation_only": "The source’s protocol or group does not match your measurement exactly. The comparison is therefore shown for orientation only, with a note on the difference — it does not yield a level.",
       "small_sample": "The comparison group has only 30 to 49 people. Only its middle value is therefore shown as a rough orientation; a level or rank would not be reliable with so few people.",
       "field_only": "The comparison is only with people who entered competitions, not with everyone who trains. It therefore shows the comparison with the competition field, but no level.",

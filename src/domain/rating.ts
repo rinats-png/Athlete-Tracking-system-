@@ -44,7 +44,6 @@ export {
   RATING_LEVELS,
   RATING_THRESHOLDS,
   ratingContextOf,
-  ratingFromBand,
   ratingFromPercentile,
 } from '@/domain/referenceSelection'
 export type { RatingContext, RatingGap, RatingLevel } from '@/domain/referenceSelection'

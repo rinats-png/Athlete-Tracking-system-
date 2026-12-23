@@ -121,7 +121,7 @@ test('Klassen einer Quelle erst ab 400 Personen', () => {
   const klassen = { testSlug: CMJ, metricKey: KEY, method: 'bands', bands: [{ upTo: 20, label: { de: 'tief', en: 'low' } }, { upTo: 40, label: { de: 'mittel', en: 'mid' } }, { upTo: null, label: { de: 'hoch', en: 'high' } }] } as const
   const mit = (n: number) => bei({ ...klassen, bands: [...klassen.bands] as ReferenceEntry['bands'], source: quelle(n) }, 45)
   expect(mit(399)).toMatchObject(NICHTS)
-  expect(mit(400)).toMatchObject({ band: 'hoch', stufe: 'elite' })
+  expect(mit(400)).toMatchObject({ band: 'hoch', stufe: null })
 })
 
 test('ein Mittelwert heisst Mittelwert und wird bei keiner Grösse zum Rang', () => {

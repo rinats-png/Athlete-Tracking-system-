@@ -743,6 +743,7 @@
       "no_reference": "Für diesen Test liegt keine belastbare Referenz vor. Der Wert bleibt vergleichbar mit dir selbst.",
       "anchor_only": "Die Quelle nennt nur einen Bezugswert, keine Verteilung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
       "median_only": "Die Quelle nennt nur den Median der Gruppe, keine Streuung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
+      "source_band": "Die Quelle teilt in eigene Bänder ein. KYDON rechnet sie nicht in eine Stufe um.",
       "orientation_only": "Das Protokoll oder die Gruppe der Quelle passt nicht genau zu deiner Messung. Der Vergleich steht deshalb nur zur Orientierung da, mit Hinweis auf den Unterschied — eine Stufe ergibt sich daraus nicht.",
       "small_sample": "Die Vergleichsgruppe hat nur 30 bis 49 Personen. Zu sehen ist deshalb nur ihr mittlerer Wert als grobe Orientierung; eine Stufe oder ein Rang wäre bei so wenigen Personen nicht verlässlich.",
       "field_only": "Verglichen wird nur mit Personen, die bei Wettkämpfen angetreten sind, nicht mit allen Trainierenden. Deshalb steht hier der Vergleich mit dem Wettkampffeld, aber keine Stufe.",
