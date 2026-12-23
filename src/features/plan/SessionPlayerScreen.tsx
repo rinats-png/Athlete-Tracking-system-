@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { InfoNote } from '@/components/ui/InfoNote'
@@ -673,7 +674,7 @@ function SessionPlayer() {
         <div className="space-y-3 px-4 pb-4">
           <label className="block text-[13px]">
             <span className="label-tag">{t('player.minutes')}</span>
-            <input type="number" inputMode="numeric" min={1} max={600} value={minutes ?? ''} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onChange={(e) => setMinutes(e.target.value === '' ? null : Number(e.target.value))} data-testid="player-minutes" aria-invalid={minutesProblem === 'player.minutesInvalid' || undefined} className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
+            <CheckedNumberInput whole report={false} min={1} max={600} value={minutes} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onValue={setMinutes} data-testid="player-minutes" aria-invalid={minutesProblem === 'player.minutesInvalid' || undefined} className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
           </label>
           {minutesProblem && <p role="alert" className="text-[13px] text-warning" data-testid="player-minutes-problem">{t(minutesProblem)}</p>}
           <div role="radiogroup" aria-label={t('player.rpe')}>

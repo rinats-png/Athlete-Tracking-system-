@@ -30,11 +30,14 @@ import { formatInputNumber, readInputNumber, stepInputNumber } from '@/lib/forma
 export function DecimalInput({
   value,
   onValue,
+  whole = false,
   ...rest
 }: {
   value: number | null | undefined
   /** `invalid`: es steht Text da, der keine eindeutige Zahl ist, auch «+» oder «-» allein (nicht dasselbe wie leer). */
   onValue: (value: number | null, invalid?: boolean) => void
+  /** Ganze Zahlen erwartet: Zifferntastatur ohne Komma. Geprüft und gemeldet wird in `CheckedNumberInput`. */
+  whole?: boolean
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange' | 'inputMode'>) {
   const { t, i18n } = useTranslation()
   const locale = toAppLocale(i18n.resolvedLanguage)
@@ -69,7 +72,7 @@ export function DecimalInput({
       <input
         {...rest}
         type="text"
-        inputMode="decimal"
+        inputMode={whole ? 'numeric' : 'decimal'}
         autoComplete="off"
         // Für Bildschirmleser bleibt es ein Zahlenfeld wie vorher mit type="number".
         role="spinbutton"
@@ -80,7 +83,7 @@ export function DecimalInput({
         aria-invalid={invalid || outOfRange || outerInvalid || undefined}
         aria-describedby={describedBy}
         data-number-state={invalid ? 'invalid' : outOfRange ? 'range' : read.state}
-        title={invalid ? t('validation.notANumber', { example: formatInputNumber(92.5, locale) }) : rest.title}
+        title={invalid ? t('validation.notANumber', { example: formatInputNumber(whole ? 10 : 92.5, locale) }) : rest.title}
         value={text}
         onChange={(e) => {
           const raw = e.target.value
@@ -108,7 +111,7 @@ export function DecimalInput({
       />
       {invalid && (
         <span id={hintId} className="sr-only">
-          {t('validation.notANumber', { example: formatInputNumber(92.5, locale) })}
+          {t('validation.notANumber', { example: formatInputNumber(whole ? 10 : 92.5, locale) })}
         </span>
       )}
     </>

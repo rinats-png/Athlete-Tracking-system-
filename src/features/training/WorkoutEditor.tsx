@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Copy, Minus, Plus, Trash2 } from 'lucide-react'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Button } from '@/components/ui/Button'
 import { TapScale } from '@/components/ui/TapScale'
 import { RangeField } from '@/components/ui/RangeField'
@@ -35,6 +36,8 @@ import { MAX_SETS_PER_EXERCISE } from '@/domain/setLog'
  * Was hier NICHT steht: Vorgaben. Kein «3 × 8», kein «nächste Woche +2,5
  * kg». Der Editor hält fest, was war (§81).
  */
+const emptyAsNull = (v: number | null | undefined) => (v === 0 ? null : v)
+
 type SetMode = 'reps' | 'time' | 'distance'
 
 export function WorkoutEditor({
@@ -77,7 +80,10 @@ export function WorkoutEditor({
   const removeSet = (exId: string, setId: string) =>
     updateExercise(exId, (e) => ({ ...e, sets: e.sets.filter((s) => s.id !== setId) }))
 
-  const canSave = workout.exercises.some((e) => e.sets.some((s) => (s.weightKg != null && s.weightKg > 0) || (s.reps ?? 0) > 0 || (s.durationS ?? 0) > 0 || (s.distanceM ?? 0) > 0))
+  // Zeit und Strecke sind ganze Zahlen ab 1; was nicht passt, steht gemeldet im Feld und hält das Speichern auf.
+  const countOk = (v: number | null | undefined, max: number) => v == null || (Number.isInteger(v) && v >= 1 && v <= max)
+  const countsOk = workout.exercises.every((e) => e.sets.every((s) => s.reps != null || (countOk(s.durationS, 36000) && countOk(s.distanceM, 100000))))
+  const canSave = countsOk && workout.exercises.some((e) => e.sets.some((s) => (s.weightKg != null && s.weightKg > 0) || (s.reps ?? 0) > 0 || (s.durationS ?? 0) > 0 || (s.distanceM ?? 0) > 0))
   // Wiederholungen, Zeit oder Strecke: genau eins trägt den Satz.
   const modeOf = (set: StoredWorkoutSet): SetMode => (set.reps != null ? 'reps' : set.durationS != null ? 'time' : 'distance')
   const switchMode = (exId: string, set: StoredWorkoutSet, mode: SetMode) =>
@@ -199,18 +205,16 @@ export function WorkoutEditor({
                         </button>
                       </div>
                       ) : (
-                        <input
-                          type="number"
-                          inputMode="numeric"
+                        <CheckedNumberInput
+                          whole
+                          required
                           min={1}
                           max={modeOf(set) === 'time' ? 36000 : 100000}
                           aria-label={`${t('training.editor.set')} ${i + 1}: ${t(modeOf(set) === 'time' ? 'training.editor.seconds' : 'training.editor.meters')}`}
                           data-testid={`set-${modeOf(set)}`}
-                          value={(modeOf(set) === 'time' ? set.durationS : set.distanceM) ?? ''}
-                          onChange={(e) => {
-                            const v = Math.max(1, Math.round(Number(e.target.value) || 1))
-                            patchSet(ex.id, set.id, modeOf(set) === 'time' ? { durationS: Math.min(36000, v) } : { distanceM: Math.min(100000, v) })
-                          }}
+                          // Leer steht im Entwurf als 0, damit der Satz auf Zeit oder Strecke bleibt; gespeichert wird 0 nicht.
+                          value={emptyAsNull(modeOf(set) === 'time' ? set.durationS : set.distanceM)}
+                          onValue={(v) => patchSet(ex.id, set.id, modeOf(set) === 'time' ? { durationS: Math.min(36000, v ?? 0) } : { distanceM: Math.min(100000, v ?? 0) })}
                           className="readout mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
                         />
                       )}
