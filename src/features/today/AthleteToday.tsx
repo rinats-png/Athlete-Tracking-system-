@@ -21,6 +21,7 @@ import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
 import { testImageUrl, testThumbImage } from '@/data/testImages'
 import { formatDate } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { formatChange, formatResultValue } from '@/lib/resultView'
 import { resultMark } from '@/domain/resultCaveats'
 import { diagnosticFocus } from '@/domain/nextTest'
@@ -261,6 +262,7 @@ function TodayWithData() {
                   }
                 >
                   <p className="text-[14px] text-ink-secondary">{t(`athleteToday.changes.verdict.${v}`)} · {t(`athleteToday.changes.sub_${c.report.comparedTo}`)}</p>
+                  {c.report.held && <p className="mt-1 text-[14px] text-ink-secondary">{heldText(c.slug, c.report.held, t, locale)}</p>}
                   <DirectionNote slug={c.slug} />
                   <Link to="/verlauf" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.changes.all')}</Link>
                 </Disclosure>

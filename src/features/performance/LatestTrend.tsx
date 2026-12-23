@@ -9,6 +9,7 @@ import { comparableResults } from '@/domain/change'
 import { testOf } from '@/data/testCatalog'
 import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { heldText } from '@/features/shared/situationText'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { useLocale } from '@/features/shared/useLocale'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -83,7 +84,10 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
         <span>{month(last.performedAt)}</span>
       </span>
       <span className="mt-3 flex items-end justify-between gap-3 border-t pt-3 text-[13px] leading-snug text-[var(--k-deep-soft)]" style={{ borderColor: 'rgb(255 255 255 / 0.16)' }}>
-        <span>{formatDate(previous.performedAt, locale)} → {formatDate(last.performedAt, locale)} · {t(`athleteToday.changes.verdict.${report.verdict}`)}</span>
+        <span>
+          {formatDate(previous.performedAt, locale)} → {formatDate(last.performedAt, locale)} · {t(`athleteToday.changes.verdict.${report.verdict}`)}
+          {report.held && <span className="mt-1 block" data-testid="perf-trend-held">{heldText(test.slug, report.held, t, locale)}</span>}
+        </span>
         <ChevronRight size={18} aria-hidden className="shrink-0" />
       </span>
     </Link>

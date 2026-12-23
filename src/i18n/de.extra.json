@@ -377,7 +377,8 @@
     "changeNoBasis": "Ob der Unterschied mehr ist als deine übliche Schwankung, lässt sich diesmal nicht sagen. Den Grund findest du unter «Deine Entwicklung».",
     "rankBetween": "In der Gruppe «{{group}}» schneiden zwischen {{from}} und {{to}} von 100 Personen schwächer ab als du.",
     "rankAbove": "In der Gruppe «{{group}}» schneiden mindestens {{from}} von 100 Personen schwächer ab als du. Genauer sagt es die Quelle nicht.",
-    "rankBelow": "In der Gruppe «{{group}}» schneiden höchstens {{to}} von 100 Personen schwächer ab als du. Genauer sagt es die Quelle nicht."
+    "rankBelow": "In der Gruppe «{{group}}» schneiden höchstens {{to}} von 100 Personen schwächer ab als du. Genauer sagt es die Quelle nicht.",
+    "changeNoiseHeld": "{{change}} Unterschied zu deinen Messungen davor. Erst mehr als {{limit}} wäre mehr als deine übliche Schwankung."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Die mittlere Geschwindigkeit über die Strecke. Bei kurzen Sprints aus dem Stand steckt darin auch die Beschleunigungsphase.",
@@ -561,7 +562,14 @@
     "incomparable": "Kein Vergleich möglich – Tests: {{count}}, etwa weil es die erste Messung ist oder die Bedingungen andere waren.",
     "noResult": "Diese Woche keine Messung mit Ergebnis.",
     "repeat": "Eine Wiederholung an einem anderen Tag hilft zu klären, ob er bleibt: Ein einzelner Rückgang kann auch Zufall sein.",
-    "declined": "{{name}}: {{amount}} {{unit}} schlechter, über der Messschwankung (belegt ab {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} schlechter, über der Messschwankung (belegt ab {{limit}} {{unit}}).",
+    "held": {
+      "above": "Vom {{from}} bis {{to}} lag jede vergleichbare Messung (je Tag die letzte) deutlich über dem Mittel der {{n}} Messungen vor dem {{from}}.",
+      "below": "Vom {{from}} bis {{to}} lag jede vergleichbare Messung (je Tag die letzte) deutlich unter dem Mittel der {{n}} Messungen vor dem {{from}}.",
+      "aboveLower": "Vom {{from}} bis {{to}} lag jede vergleichbare Messung (je Tag die letzte) deutlich über dem Mittel der {{n}} Messungen vor dem {{from}}. Bei diesem Test ist weniger besser.",
+      "belowLower": "Vom {{from}} bis {{to}} lag jede vergleichbare Messung (je Tag die letzte) deutlich unter dem Mittel der {{n}} Messungen vor dem {{from}}. Bei diesem Test ist weniger besser."
+    },
+    "otherWithin": "Übrige beurteilte Tests: keine Veränderung über die Messschwankung hinaus ({{count}})."
   },
   "coachDash": {
     "intro": "Eine Zeile je Athlet, sortiert nach Aufmerksamkeitsbedarf. Die Liste soll die Arbeit vorgeben, nicht das Alphabet.",
@@ -3471,7 +3479,8 @@
       "title": "Bericht zum Block",
       "count": "{{done}} von {{planned}} geplanten Einheiten abgeschlossen",
       "noMetrics": "Dieser Block hat keine Messung am Ende.",
-      "note": "Der Bericht stellt Plan und Messung gegenüber. Er sagt nicht, ob der Plan die Ursache einer Veränderung war."
+      "note": "Der Bericht stellt Plan und Messung gegenüber. Er sagt nicht, ob der Plan die Ursache einer Veränderung war.",
+      "noiseHeld": "Änderung um {{change}}, innerhalb der Messschwankung (belegt ab {{limit}})."
     },
     "close": "Block abschließen",
     "next": {
@@ -7957,5 +7966,8 @@
     "repsFirst30": "In den ersten 30 s stehen mehr Wiederholungen als insgesamt. Prüfe beide Zahlen.",
     "fvPair": "Zusatzlast und Sprunghöhe gehören zusammen. Mit nur einer Angabe zählt dieser Sprung nicht.",
     "aborted": "Der Versuch wurde abgebrochen."
+  },
+  "year": {
+    "noGainHeld": "Gegenüber der ersten Messung des Jahres liegt bei keinem beurteilten Test eine Veränderung über deiner üblichen Schwankung."
   }
 }

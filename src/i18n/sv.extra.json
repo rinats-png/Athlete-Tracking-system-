@@ -377,7 +377,8 @@
     "changeNoBasis": "Den här gången går det inte att säga om skillnaden är mer än din vanliga variation. Orsaken står under ”Din utveckling”.",
     "rankBetween": "I gruppen ”{{group}}” presterar mellan {{from}} och {{to}} av 100 personer sämre än du.",
     "rankAbove": "I gruppen ”{{group}}” presterar minst {{from}} av 100 personer sämre än du. Källan är inte mer exakt.",
-    "rankBelow": "I gruppen ”{{group}}” presterar högst {{to}} av 100 personer sämre än du. Källan är inte mer exakt."
+    "rankBelow": "I gruppen ”{{group}}” presterar högst {{to}} av 100 personer sämre än du. Källan är inte mer exakt.",
+    "changeNoiseHeld": "{{change}} skillnad mot dina mätningar innan. Först mer än {{limit}} vore mer än din vanliga variation."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Medelhastighet över distansen. I korta sprinter från stående start innehåller den också accelerationsfasen.",
@@ -561,7 +562,14 @@
     "incomparable": "Ingen jämförelse möjlig – tester: {{count}}, till exempel för att det är den första mätningen eller förhållandena var annorlunda.",
     "noResult": "Ingen mätning med resultat den här veckan.",
     "repeat": "Att upprepa testet en annan dag hjälper till att klargöra om den består: En enstaka nedgång kan också vara slump.",
-    "declined": "{{name}}: {{amount}} {{unit}} sämre, över mätfelet (belagt från {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} sämre, över mätfelet (belagt från {{limit}} {{unit}}).",
+    "held": {
+      "above": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt över medelvärdet av de {{n}} mätningarna före {{from}}.",
+      "below": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt under medelvärdet av de {{n}} mätningarna före {{from}}.",
+      "aboveLower": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt över medelvärdet av de {{n}} mätningarna före {{from}}. I det här testet är lägre bättre.",
+      "belowLower": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt under medelvärdet av de {{n}} mätningarna före {{from}}. I det här testet är lägre bättre."
+    },
+    "otherWithin": "Övriga bedömda tester: ingen förändring utöver mätfelet ({{count}})."
   },
   "coachDash": {
     "intro": "En rad per atlet, sorterad efter vem som behöver uppmärksamhet. Listan ska styra arbetet, inte alfabetet.",
@@ -3471,7 +3479,8 @@
       "title": "Blockrapport",
       "count": "{{done}} av {{planned}} planerade pass avslutade",
       "noMetrics": "Det här blocket har ingen mätning i slutet.",
-      "note": "Rapporten ställer plan och mätning bredvid varandra. Den säger inte om planen orsakade en förändring."
+      "note": "Rapporten ställer plan och mätning bredvid varandra. Den säger inte om planen orsakade en förändring.",
+      "noiseHeld": "Förändring på {{change}}, inom mätfelet (belagd från {{limit}})."
     },
     "close": "Avsluta block",
     "next": {
@@ -7957,5 +7966,8 @@
     "repsFirst30": "Fler repetitioner under de första 30 s än totalt. Kontrollera båda talen.",
     "fvPair": "Extra belastning och hopphöjd hör ihop. Med bara den ena räknas inte hoppet.",
     "aborted": "Försöket avbröts."
+  },
+  "year": {
+    "noGainHeld": "Jämfört med årets första mätning visar inget bedömt test en förändring utöver din vanliga variation."
   }
 }

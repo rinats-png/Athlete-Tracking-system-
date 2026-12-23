@@ -377,7 +377,8 @@
     "changeNoBasis": "Whether the difference is more than your usual variation cannot be said this time. You will find the reason under “Your development”.",
     "rankBetween": "In the group “{{group}}”, between {{from}} and {{to}} out of 100 people perform worse than you.",
     "rankAbove": "In the group “{{group}}”, at least {{from}} out of 100 people perform worse than you. The source is no more precise.",
-    "rankBelow": "In the group “{{group}}”, at most {{to}} out of 100 people perform worse than you. The source is no more precise."
+    "rankBelow": "In the group “{{group}}”, at most {{to}} out of 100 people perform worse than you. The source is no more precise.",
+    "changeNoiseHeld": "{{change}} difference from your measurements before. Only more than {{limit}} would be more than your usual variation."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Mean velocity over the distance. In short sprints from a standing start it also contains the acceleration phase.",
@@ -561,7 +562,14 @@
     "incomparable": "No comparison possible – tests: {{count}}, for example because it is the first measurement or the conditions were different.",
     "noResult": "No measurement with a result this week.",
     "repeat": "Repeating the test on another day helps to clarify whether it lasts: a single drop can also be chance.",
-    "declined": "{{name}}: {{amount}} {{unit}} worse, beyond measurement error (proven from {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} worse, beyond measurement error (proven from {{limit}} {{unit}}).",
+    "held": {
+      "above": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly above the average of the {{n}} measurements before {{from}}.",
+      "below": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly below the average of the {{n}} measurements before {{from}}.",
+      "aboveLower": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly above the average of the {{n}} measurements before {{from}}. In this test, lower is better.",
+      "belowLower": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly below the average of the {{n}} measurements before {{from}}. In this test, lower is better."
+    },
+    "otherWithin": "Other judged tests: no change beyond the measurement error ({{count}})."
   },
   "coachDash": {
     "intro": "One row per athlete, sorted by who needs attention. The list should set the work, not the alphabet.",
@@ -3471,7 +3479,8 @@
       "title": "Block report",
       "count": "{{done}} of {{planned}} planned sessions completed",
       "noMetrics": "This block has no measurement at its end.",
-      "note": "The report sets plan and measurement side by side. It does not say whether the plan caused a change."
+      "note": "The report sets plan and measurement side by side. It does not say whether the plan caused a change.",
+      "noiseHeld": "Change of {{change}}, within measurement error (proven from {{limit}})."
     },
     "close": "Close block",
     "next": {
@@ -7957,5 +7966,8 @@
     "repsFirst30": "More repetitions in the first 30 s than in total. Check both numbers.",
     "fvPair": "Added load and jump height belong together. With only one of them this jump does not count.",
     "aborted": "The attempt was aborted."
+  },
+  "year": {
+    "noGainHeld": "Compared with the first measurement of the year, no judged test shows a change beyond your usual variation."
   }
 }

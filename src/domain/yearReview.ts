@@ -2,7 +2,7 @@ import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedBetween } from '@/domain/performanceAssessment'
 import { incomparableReason, protocolKey } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
-import { comparableResults, underSameConditions } from '@/domain/change'
+import { comparableResults, heldChange, type HeldChange, underSameConditions } from '@/domain/change'
 import type { StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { changeSituation, countSituations, type ChangeSituation, type SituationCounts } from '@/domain/changeSituation'
@@ -50,6 +50,8 @@ export interface YearTestChange {
   /** Grösser als die eigene Streuung? Null, wenn die Streuung unbekannt ist. */
   proven: boolean | null
   situation: ChangeSituation
+  /** Eine Meldung, die bis zur letzten Messung des Jahres anhält. Eigene Angabe, zählt nicht als Veränderung seit Jahresbeginn. */
+  held: HeldChange | null
 }
 
 export interface YearReview {
@@ -121,6 +123,7 @@ export function yearReview(
       up: difference > 0 !== (test.direction === 'lower_is_better'),
       proven: verdict === 'unknown_error' ? null : verdict !== 'within_noise',
       situation,
+      held: heldChange(results, last),
     })
   }
   changes.sort((a, b) => Math.abs(b.changePercent ?? 0) - Math.abs(a.changePercent ?? 0))

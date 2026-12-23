@@ -377,7 +377,8 @@
     "changeNoBasis": "Of het verschil meer is dan je gebruikelijke variatie, is deze keer niet te zeggen. De reden staat onder ‘Jouw ontwikkeling’.",
     "rankBetween": "In de groep “{{group}}” presteren tussen {{from}} en {{to}} van de 100 personen minder dan jij.",
     "rankAbove": "In de groep “{{group}}” presteren minstens {{from}} van de 100 personen minder dan jij. Preciezer is de bron niet.",
-    "rankBelow": "In de groep “{{group}}” presteren hoogstens {{to}} van de 100 personen minder dan jij. Preciezer is de bron niet."
+    "rankBelow": "In de groep “{{group}}” presteren hoogstens {{to}} van de 100 personen minder dan jij. Preciezer is de bron niet.",
+    "changeNoiseHeld": "{{change}} verschil met je metingen ervoor. Pas meer dan {{limit}} zou meer zijn dan je gebruikelijke variatie."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gemiddelde snelheid over de afstand. Bij korte sprints uit stand bevat ze ook de versnellingsfase.",
@@ -561,7 +562,14 @@
     "incomparable": "Geen vergelijking mogelijk – tests: {{count}}, bijvoorbeeld omdat het de eerste meting is of de omstandigheden anders waren.",
     "noResult": "Deze week geen meting met resultaat.",
     "repeat": "De test op een andere dag herhalen helpt om te zien of de daling blijft: één daling kan ook toeval zijn.",
-    "declined": "{{name}}: {{amount}} {{unit}} slechter, boven de meetfout (aangetoond vanaf {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} slechter, boven de meetfout (aangetoond vanaf {{limit}} {{unit}}).",
+    "held": {
+      "above": "Van {{from}} tot en met {{to}} lag elke vergelijkbare meting (per dag de laatste) duidelijk boven het gemiddelde van de {{n}} metingen vóór {{from}}.",
+      "below": "Van {{from}} tot en met {{to}} lag elke vergelijkbare meting (per dag de laatste) duidelijk onder het gemiddelde van de {{n}} metingen vóór {{from}}.",
+      "aboveLower": "Van {{from}} tot en met {{to}} lag elke vergelijkbare meting (per dag de laatste) duidelijk boven het gemiddelde van de {{n}} metingen vóór {{from}}. Bij deze test is lager beter.",
+      "belowLower": "Van {{from}} tot en met {{to}} lag elke vergelijkbare meting (per dag de laatste) duidelijk onder het gemiddelde van de {{n}} metingen vóór {{from}}. Bij deze test is lager beter."
+    },
+    "otherWithin": "Overige beoordeelde tests: geen verandering groter dan de meetfout ({{count}})."
   },
   "coachDash": {
     "intro": "Eén rij per atleet, gesorteerd op wie aandacht nodig heeft. De lijst moet het werk bepalen, niet het alfabet.",
@@ -3471,7 +3479,8 @@
       "title": "Blokrapport",
       "count": "{{done}} van {{planned}} geplande trainingen afgerond",
       "noMetrics": "Dit blok heeft geen meting aan het einde.",
-      "note": "Het rapport zet plan en meting naast elkaar. Het zegt niet of het plan een verandering veroorzaakte."
+      "note": "Het rapport zet plan en meting naast elkaar. Het zegt niet of het plan een verandering veroorzaakte.",
+      "noiseHeld": "Verandering van {{change}}, binnen de meetfout (aangetoond vanaf {{limit}})."
     },
     "close": "Blok afsluiten",
     "next": {
@@ -7957,5 +7966,8 @@
     "repsFirst30": "Meer herhalingen in de eerste 30 s dan in totaal. Controleer beide getallen.",
     "fvPair": "Extra gewicht en spronghoogte horen bij elkaar. Met maar één van beide telt deze sprong niet.",
     "aborted": "De poging is afgebroken."
+  },
+  "year": {
+    "noGainHeld": "Vergeleken met de eerste meting van het jaar laat geen beoordeelde test een verandering zien die groter is dan je gebruikelijke variatie."
   }
 }

@@ -377,7 +377,8 @@
     "changeNoBasis": "Esta vez no se puede decir si la diferencia supera tu variación habitual. El motivo está en «Tu evolución».",
     "rankBetween": "En el grupo «{{group}}», entre {{from}} y {{to}} de cada 100 personas rinden menos que tú.",
     "rankAbove": "En el grupo «{{group}}», al menos {{from}} de cada 100 personas rinden menos que tú. La fuente no precisa más.",
-    "rankBelow": "En el grupo «{{group}}», como máximo {{to}} de cada 100 personas rinden menos que tú. La fuente no precisa más."
+    "rankBelow": "En el grupo «{{group}}», como máximo {{to}} de cada 100 personas rinden menos que tú. La fuente no precisa más.",
+    "changeNoiseHeld": "{{change}} de diferencia con tus mediciones anteriores. Solo más de {{limit}} superaría tu variación habitual."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Velocidad media sobre la distancia. En sprints cortos con salida parada incluye también la fase de aceleración.",
@@ -561,7 +562,14 @@
     "incomparable": "No es posible comparar – tests: {{count}}, por ejemplo porque es la primera medición o las condiciones eran distintas.",
     "noResult": "Esta semana no hay ninguna medición con resultado.",
     "repeat": "Repetir el test otro día ayuda a aclarar si se mantiene: un descenso aislado también puede ser casualidad.",
-    "declined": "{{name}}: {{amount}} {{unit}} peor, por encima del error de medición (demostrado a partir de {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} peor, por encima del error de medición (demostrado a partir de {{limit}} {{unit}}).",
+    "held": {
+      "above": "Del {{from}} al {{to}}, cada medición comparable (la última de cada día) estuvo claramente por encima de la media de las {{n}} mediciones anteriores al {{from}}.",
+      "below": "Del {{from}} al {{to}}, cada medición comparable (la última de cada día) estuvo claramente por debajo de la media de las {{n}} mediciones anteriores al {{from}}.",
+      "aboveLower": "Del {{from}} al {{to}}, cada medición comparable (la última de cada día) estuvo claramente por encima de la media de las {{n}} mediciones anteriores al {{from}}. En este test, un valor más bajo es mejor.",
+      "belowLower": "Del {{from}} al {{to}}, cada medición comparable (la última de cada día) estuvo claramente por debajo de la media de las {{n}} mediciones anteriores al {{from}}. En este test, un valor más bajo es mejor."
+    },
+    "otherWithin": "Otros tests evaluados: ningún cambio por encima del error de medición ({{count}})."
   },
   "coachDash": {
     "intro": "Una fila por atleta, ordenada por quién necesita atención. La lista debe marcar el trabajo, no el alfabeto.",
@@ -3471,7 +3479,8 @@
       "title": "Informe del bloque",
       "count": "{{done}} de {{planned}} sesiones planificadas completadas",
       "noMetrics": "Este bloque no tiene medición al final.",
-      "note": "El informe pone plan y medición lado a lado. No dice si el plan causó un cambio."
+      "note": "El informe pone plan y medición lado a lado. No dice si el plan causó un cambio.",
+      "noiseHeld": "Cambio del {{change}}, dentro del error de medición (demostrado a partir del {{limit}})."
     },
     "close": "Cerrar bloque",
     "next": {
@@ -7957,5 +7966,8 @@
     "repsFirst30": "Hay más repeticiones en los primeros 30 s que en total. Comprueba ambas cifras.",
     "fvPair": "La carga añadida y la altura del salto van juntas. Con solo una, este salto no cuenta.",
     "aborted": "El intento se interrumpió."
+  },
+  "year": {
+    "noGainHeld": "En comparación con la primera medición del año, ningún test evaluado muestra un cambio superior a tu variación habitual."
   }
 }

@@ -100,8 +100,8 @@ export function WeekReviewScreen() {
             ))}
             {proven.length === 0 && <p className="text-[13px] leading-snug text-ink-secondary">{t('week.change.title')}</p>}
             <div data-testid="week-counts" className={cn('space-y-1 leading-snug', proven.length > 0 ? 'text-[12px] text-ink-secondary' : 'mt-2 text-[14px] text-ink')}>
-              {situationFacts(review.situations).map((f) => (
-                <p key={f.key}>{situationText(f, t, locale)}</p>
+              {situationFacts(review.situations, review.held).map((f) => (
+                <p key={`${f.key}-${f.params.slug ?? ''}`}>{situationText(f, t, locale)}</p>
               ))}
             </div>
             {proven.length > 0 && <InfoNote text={t('week.win.note')} />}
