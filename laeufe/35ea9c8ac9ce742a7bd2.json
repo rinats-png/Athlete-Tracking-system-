@@ -7,6 +7,11 @@
  "umwelt": [],
  "node": "v22.24.0",
  "playwright": "1.62.1",
- "status": "läuft",
- "am": "2026-12-23T18:00Z"
+ "status": "fertig",
+ "am": "2026-12-23T18:02Z",
+ "rc": 1,
+ "summe": "1 failed, 67 passed",
+ "rot": [
+  "tests/schutz-beschwerden.spec.ts:208:3"
+ ]
 }
