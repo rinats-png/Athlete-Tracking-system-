@@ -40,10 +40,13 @@ Der Löschschutz aus B für die neuen Tabellen steht am Ende von 5a. Dafür muss
 
 ## Offen an den Entwürfen
 
-**B** (Fassung `3e475c45b` auf `cloud/s-architektur`), am echten Stapel gemessen: alle neun Fälle grün (B2, B3, B5, B6 in `tests/real/loeschschutz.real.ts`)
+**B** (Fassung `598600907` auf `cloud/s-architektur`), am echten Stapel gemessen: alle neun Fälle grün (B2, B3, B5, B6, B7 in `tests/real/loeschschutz.real.ts`)
 - `resume_account` nach geräumten Daten: Konto, Profil und Athlet sind wieder da, die Rolle ist speicherbar, der Widerruf einer Einwilligung bleibt.
 - Zweiter Lauf von B und erneuter Lauf der sechs bei gesperrtem Konto: kein Fehler, die Sperre hält. Rückweg geprüft.
 - Registrierung über den Anmeldedienst (Athlet, Trainer), Konto ganz löschen, Löschen nach einem Abbruch wiederholen: in Ordnung.
+- Nach dem Räumen sind geltende KI-Einwilligung, offene Einladungen ins eigene Team, Kalender-Abo, Gesundheitsquellen und Erinnerungstermine weg. Der Widerruf und die Push-Anmeldung der Geräte bleiben, ein Nachbarkonto verliert nichts (B7).
+- **Kalender-Abo:** Anlegen während der Sperre 403. Die alte Adresse liefert nach dem Räumen noch bis zu einer Minute aus dem Zwischenspeicher der Function, danach 404; ein neues Abo nach dem Weiternutzen geht.
+- **Lücke:** Ein noch angemeldetes Gerät kann während der Sperre weiter `ai_consents`, `push_due`, `push_agenda` und `push_training` schreiben (201). Nach dem Weiternutzen gelten diese Zeilen. Bei der KI-Einwilligung wäre das eine Zusage aus der Zeit der Sperre. Vorschlag: `a_refuse_deleted` auch dort.
 - **Für die App zu wissen:** Nach «Konto weiter nutzen» fehlt der Schlüssel der Gesundheitsangaben am Konto. Die alte Phrase gilt nicht mehr, das Gerät legt eine neue an; danach sind alle Angaben vom Gerät wieder im Konto und auf einem neuen Gerät lesbar. Die App muss das sagen.
 - **Schon heute so, nicht durch B:** Der Server verlangt für `health_entries` keine Einwilligung. Das hält nur die App ein.
 
