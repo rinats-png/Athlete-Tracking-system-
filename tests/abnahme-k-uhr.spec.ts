@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { applyReaction, RETURN_TASKS, taskState, type ReturnPlan } from '../src/domain/returnToTraining'
-import { openGuest, EXPERIMENTAL_ON, querBlickDannHochkant } from './helpers'
+import { openGuest, querBlickDannHochkant, EXPERIMENTAL_ON } from './helpers'
 
 /**
  * Unabhängige Abnahme der K-Fälle, die auf `eebf016d` neu eine Funktion haben: eigene Zahlen,

@@ -1,4 +1,6 @@
+import type { StoredAthlete } from '@/lib/store/localStore'
 import { useAthleteNames } from './useAthleteNames'
+import { isUnratedAxis } from '@/lib/scoring'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -11,7 +13,8 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
-import { compareOnAxes, compareOnTest, comparableTests } from '@/domain/groupCompare'
+import { compareOnAxes, compareOnTest, comparableTests, coverageOnTest } from '@/domain/groupCompare'
+import { ExclusionLines } from '@/features/shared/ExclusionLines'
 import type { TestComparison } from '@/domain/groupCompare'
 import { axisLabel } from '@/data/profileAxes'
 import { formatDate, formatMeasurement } from '@/lib/format'
@@ -142,7 +145,7 @@ export function AthleteCompare() {
                       {axis.scores.map((s) => (
                         <td key={s.athleteId} className="px-3 py-2">
                           {s.score == null ? (
-                            <span className="text-[12px] text-ink-muted">{t('compare.notMeasured')}</span>
+                            <span className="text-[12px] text-ink-muted">{t(s.unused ? 'exclusion.unused' : !s.measured ? 'compare.notMeasured' : isUnratedAxis(axis.axisId) ? 'rating.none' : 'compare.noValue')}</span>
                           ) : (
                             <span className="readout">{s.score}</span>
                           )}
@@ -155,12 +158,14 @@ export function AthleteCompare() {
             </ScrollRegion>
           </Panel>
 
+          <UnusedTests selected={selected} shown={comparisons.map((c) => c.slug)} />
+
           {comparisons.length === 0 ? (
             <EmptyState title={t('compare.tests')} body={t('compare.noCommon')} />
           ) : (
             <div className="space-y-4">
               {comparisons.map((comparison) => (
-                <TestBlock key={comparison.slug} comparison={comparison} locale={locale} />
+                <TestBlock key={comparison.slug} comparison={comparison} coverage={coverageOnTest(comparison.slug, selected)} locale={locale} />
               ))}
             </div>
           )}
@@ -170,7 +175,31 @@ export function AthleteCompare() {
   )
 }
 
-function TestBlock({ comparison, locale }: { comparison: TestComparison; locale: AppLocale }) {
+/** Tests ohne eigenen Vergleichsblock, in denen Ergebnisse nicht einfliessen. */
+function UnusedTests({ selected, shown }: { selected: StoredAthlete[]; shown: string[] }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const slugs = [...new Set(selected.flatMap((a) => a.results.map((r) => r.testSlug)))].filter((slug) => !shown.includes(slug))
+  const rows = slugs
+    .map((slug) => ({ slug, excluded: coverageOnTest(slug, selected).excluded }))
+    .filter(({ excluded }) => excluded.noValue + excluded.incomparable + excluded.outdated > 0)
+  if (rows.length === 0) return null
+  return (
+    <Panel className="mb-4">
+      <PanelHeader title={t('exclusion.title')} />
+      <ul className="space-y-2 px-4 py-3 text-[13px]" data-testid="compare-unused">
+        {rows.map(({ slug, excluded }) => (
+          <li key={slug}>
+            {pick(getTest(slug)?.name, locale) ?? slug}
+            <ExclusionLines excluded={excluded} reasons={['noValue', 'incomparable', 'outdated']} />
+          </li>
+        ))}
+      </ul>
+    </Panel>
+  )
+}
+
+function TestBlock({ comparison, coverage, locale }: { comparison: TestComparison; coverage: ReturnType<typeof coverageOnTest>; locale: AppLocale }) {
   const { t } = useTranslation()
   const test = getTest(comparison.slug)
   const nameOf = useAthleteNames()
@@ -226,6 +255,9 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
           </tbody>
         </table>
       </ScrollRegion>}
+      <div className="px-4 pb-2 empty:hidden">
+        <ExclusionLines excluded={coverage.excluded} older={coverage.older} />
+      </div>
       {comparison.gaps.length > 0 && (
         <div className="border-t border-line px-4 py-3">
           <span className="label-tag">{t('compare.gapsTitle')}</span>

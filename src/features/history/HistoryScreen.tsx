@@ -19,8 +19,9 @@ import { pick } from '@/i18n/pick'
 import { VariantMark } from '@/features/shared/VariantFields'
 import { MethodMark } from '@/features/shared/MethodMark'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
+import { WithoutValueList } from '@/features/shared/WithoutValueList'
 import { useLocale } from '@/features/shared/useLocale'
-import { isOutdatedProtocol } from '@/domain/protocolRevision'
+import { resultMark } from '@/domain/resultCaveats'
 
 export function HistoryScreen() {
   const { t } = useTranslation()
@@ -133,6 +134,7 @@ export function HistoryScreen() {
         <Panel className="lg:col-span-5">
           <PanelHeader title={t('history.allResults')} />
           <RecentTests tests={summaries} locale={locale} />
+          <WithoutValueList results={filtered} profile={data.profile} className="border-t border-line" />
         </Panel>
 
         <Panel className="lg:col-span-5">
@@ -146,7 +148,7 @@ export function HistoryScreen() {
                     <p className="truncate text-[13px]">{pick(test?.name, locale) ?? result.testSlug}</p>
                     <p className="text-[11px] text-ink-muted">
                       {formatDate(result.performedAt, locale)}
-                      {isOutdatedProtocol(result) && ` · ${t('protocol.outdatedShort')}`}
+                      {resultMark(result) && ` · ${t(resultMark(result)!)}`}
                       <MethodMark result={result} />
                       <VariantMark result={result} />
                     </p>

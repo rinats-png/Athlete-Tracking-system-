@@ -91,7 +91,8 @@ export function baselineDeviations(checkins: CheckIn[], asOf: Date = new Date())
     const r = mean(recent)
     const b = mean(base)
     const delta = Math.round((r - b) * 10) / 10
-    const worse = field === 'energy' ? delta <= -DEVIATION_POINTS : delta >= DEVIATION_POINTS
+    // Ungerundet gegen die Grenze (0,96 ist kein Punkt); 1e-9 fängt Rechenreste.
+    const worse = (field === 'energy' ? b - r : r - b) >= DEVIATION_POINTS - 1e-9
     if (worse) out.push({ field, recent: Math.round(r * 10) / 10, baseline: Math.round(b * 10) / 10, delta })
   }
   return out
