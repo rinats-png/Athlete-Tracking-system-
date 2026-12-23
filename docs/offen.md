@@ -833,3 +833,14 @@ Bestand vorher 578 bis 699, jetzt 574 ms. Ursache beim Trainer: Die Teile kommen
 Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
 aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
 für Athleten (643 → 810) liessen sich so nicht nachstellen.
+
+## Mathematikprüfung: die letzten 16 Rechenwege (23.12., Zweig cloud/s-formelrest)
+
+Alle 342 Wege sind jetzt nachgerechnet: 299 stimmen, 43 weichen ab. Von den letzten 16
+stimmen neun, sieben haben eine Abweichung, alle gering und nicht behoben
+([MATHEMATIK-PRUEFUNG.md](sprint/MATHEMATIK-PRUEFUNG.md), «Nachtrag: die letzten 16»).
+
+- **Zu beheben (Koordination verteilt):** M-B53b, M-C78, M-D54, M-D73, M-D75, M-D86, M-D86b, M-D87, M-D87b.
+- **Klären bei M-B53b:** Soll der geprüfte Versuch im Median mitzählen? Kommentar und Code widersprechen sich, je nach Lesart.
+- **Nicht prüfbar ohne Referenzaufnahmen:** wie genau die Bilderkennung an echten Aufnahmen ist (neun Wege).
+- **Nachlesen:** Ablauf des Reaktionstests im Volltext (Deary, Liewald & Nissan 2011).
