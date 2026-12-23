@@ -201,8 +201,10 @@ test('F5 mit Service Worker: neue App, Rückfallfassung, neue App, jeweils wirkl
   await g.page.goto('/', { waitUntil: 'domcontentloaded' })
   await g.page.waitForTimeout(12_000)
   const zurueck = await bis(async () => !(await zeigtMeldung()), 'Neu laden')
-  const ende = zurueck.at(-1) === 'da' ? await wiederNeu(g, k, phrase) : null
-  festhalten('f5', { hin, auch, geaendert, zurueck, ende })
+  // Hilft «Neu laden» nicht: kommt sie wenigstens, wenn die App geschlossen und neu geöffnet wird?
+  const geschlossen = zurueck.at(-1) === 'da' ? [] : await bis(async () => !(await zeigtMeldung()), 'öffnen')
+  const ende = (geschlossen.at(-1) ?? zurueck.at(-1)) === 'da' ? await wiederNeu(g, k, phrase) : null
+  festhalten('f5', { hin, auch, geaendert, zurueck, geschlossen, ende })
   expect.soft(hin.at(-1), 'die Rückfallfassung kommt an').toBe('da')
   expect.soft(geaendert, 'sie schreibt nichts').toEqual([])
   expect.soft(zurueck.at(-1), 'die neue Fassung löst sie über «Neu laden» wieder ab').toBe('da')

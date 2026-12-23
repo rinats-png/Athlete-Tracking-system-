@@ -1,0 +1,48 @@
+# Alle offenen Änderungen an der Datenbank, in einer Reihenfolge
+
+Stand 23.12.2026. **Nichts davon ist eingespielt.** Freigeben kann nur der Betreiber. Einzelheiten zu den sechs: [MIGRATIONEN-EINSPIELEN.md](MIGRATIONEN-EINSPIELEN.md).
+Alles Gemessene stammt von einem lokalen Stapel, nicht vom gehosteten Dienst.
+
+## Reihenfolge
+
+| | Was | Stand | Muss vorher da sein |
+|---|---|---|---|
+| 1 | **Die sechs vom 22.12.**, in ihrer Nummernfolge, danach im Migrationsverzeichnis als erledigt eintragen | geprüft, wartet auf Freigabe | – |
+| 2 | **B: Person löschen, Löschschutz** (`docs/sync/entwurf-migration.sql` auf `cloud/s-architektur`) | Entwurf; mit der ausgelieferten App geprüft, ein Mangel offen (unten) | 1 |
+| 3 | Neue App | – | 1 |
+| 4 | Funktion `delete-account` mit dem Aufruf `begin_account_deletion` | geprüft | 2 und ein Bildschirm «Konto weiter nutzen» |
+| 5 | Athleteneinladung (`cloud/b-einladung-entwurf`) | Entwurf, Fragen offen | – |
+| 6 | Eingangszeit der Einwilligung ([Entwurf](entwuerfe/einwilligung-eingangszeit.sql)) | Entwurf, zweimal ausführbar, 7 Fälle mit der neuen App grün | – |
+| 7 | Schlüssel für versiegelte Reste nach dem Abmelden ([Entwurf 09](ENTWURF-ABMELDEN-VERSCHLUESSELT.md)) | Entwurf, SQL geprüft, App nicht gebaut | – |
+| 8 | Aufbewahrung Stufe 1 ([Konzept](AUFBEWAHRUNG-90-TAGE.md)) | Konzept, Rechtsprüfung offen | 1 |
+| 9 | Rolle «Beides», eigenes Profil (`cloud/s-supabase-rolle`) | Entwurf, Einbau erst nach P0 | 1; mit 5 zusammenführen |
+| – | Schutz des Widerrufs ([Entwurf](entwuerfe/einwilligung-schutz.sql)) | **nicht nötig**, solange nur ausgelieferte Fassungen im Umlauf sind: die heutige App kennt die Tabelle nicht | – |
+
+5 bis 7 hängen nicht voneinander ab. Jede bekommt beim Einbau eine neue Nummer **nach** `20261222150000`.
+
+## Überschneidungen
+
+| Objekt | Wer es anlegt | Was zu tun ist |
+|---|---|---|
+| Nummer `20261222140000` | die fünfte der sechs **und** die Rolle | Die Rolle braucht eine neue Nummer. Das Verzeichnis lässt jede Nummer nur einmal zu |
+| `lock_sync_revision` | die erste der sechs und B | Laufen die sechs nach B noch einmal, fehlt der Schutz vor Verklemmungen (gemessen, ohne Fehlermeldung). B danach erneut, oder den Patch der Architekturprüfung (`entwurf-schutzzeile.patch`) in die erste übernehmen, solange sie nicht eingespielt ist. **Den Patch haben wir nicht nachgemessen** |
+| `handle_new_user` | die zweite und die dritte der sechs | Immer in der Nummernfolge |
+| `push_activity_document`, `push_activity_series` | Einladung und Rolle | Zusammenführen: beide Bedingungen gelten. Sonst nimmt die spätere der früheren still die Wirkung, auch ihr Rückweg |
+| `delete_account_data` | Rolle; die Einladung müsste ergänzen | Eine gemeinsame Fassung |
+| `purge_expired` | Rolle; Aufbewahrung Stufe 1 ergänzt sie | Eine gemeinsame Fassung |
+
+**B und Einladung vertragen sich** (gemessen): in beiden Reihenfolgen gleiches Schema, die Prüfung des Entwurfs je 98 von 98. Beide Rückwege laufen durch. Danach unterscheiden sich nur zwei Rechte an
+`athlete_invitations` für `anon`: vorher trug die Tabelle INSERT und UPDATE, danach nicht mehr, also enger als vorher.
+
+## Offen an den Entwürfen
+
+**B**
+- `resume_account` **nach** schon erfolgtem `delete_account_data`: Die Zeilen in `accounts` und `profiles` sind weg, und niemand legt sie neu an. Messungen und Tagebuch kommen wieder hoch, Gesundheitsangaben nicht, und
+  Rolle sowie Schlüssel lassen sich nicht mehr speichern. Vorschlag: `resume_account` legt sie an wie `handle_new_user`, oder ist dann nicht mehr erlaubt.
+
+**Einladung**
+- Kein zweiter Lauf möglich (`relation "coach_invites" already exists`), keine Transaktion darum.
+- `delete_account_data` ergänzen: `coach_invites` des Kontos und `coach_invite_attempts`.
+- Der Löschschutz aus B deckt Einladungen nicht ab.
+- Wird die Person beim Trainer gelöscht, bleibt die Einladung mit ihrer Kennung stehen, eine angenommene ohne Frist.
+- Konten ohne Zeile in `athletes` bekommen `no_athlete`; die zweite der sechs ergänzt sie.
