@@ -525,12 +525,26 @@
     "forRounds_one": "for {{count}} runde",
     "forRounds_other": "for {{count}} runder"
   },
+  "cockpit": {
+    "effect": {
+      "observed": "før snitt {{before}}, etter snitt {{after}} ({{pct}} % forskjell). Disse verdiene henger sammen fra dag til dag. Det er en observasjon, ikke bevis for en effekt."
+    }
+  },
+  "change": {
+    "counts": "Vurderte tester – bedre: {{better}} av {{count}}, dårligere: {{worse}} av {{count}}."
+  },
   "coachDash": {
     "intro": "Én rad per utøver, sortert etter hvem som trenger oppmerksomhet. Listen skal styre arbeidet, ikke alfabetet.",
     "athletes": "Utøvere",
     "thisMonth": "Testøkter denne måneden",
     "needsAttention": "Trenger oppmerksomhet",
-    "improving": "I framgang",
+    "testsImproving": "Tester forbedret",
+    "trendBetter_one": "{{n}} av {{count}} test bedre",
+    "trendBetter_other": "{{n}} av {{count}} tester bedre",
+    "trendWorse_one": "{{n}} av {{count}} test dårligere",
+    "trendWorse_other": "{{n}} av {{count}} tester dårligere",
+    "trendNone_one": "Ingen klar endring ({{count}} test)",
+    "trendNone_other": "Ingen klar endring ({{count}} tester)",
     "roster": "Utøvere",
     "sortedBy": "Den som trenger oppmerksomhet, kommer først.",
     "filterAttention": "Bare flaggede",
@@ -546,7 +560,7 @@
       "thin_data": "Tynt datagrunnlag",
       "no_assessment": "Ingen måling ennå"
     },
-    "method": "Trenden er en flertallsavgjørelse over testene der en i det hele tatt kan beregnes — bevisst ikke et snitt av stigningstall, fordi prosent per 30 dager ikke kan snittes meningsfullt på tvers av ulike tester. «Trenger oppmerksomhet» er ingen dom over personen, men en peker til én av de oppgitte grunnene. En test teller bare hvis endringen er større enn den egne målefeilen.",
+    "method": "Kolonnen viser i hvor mange tester prestasjonen har endret seg mer enn den vanlige variasjonen. KYDON oppgir ingen samlet retning: Med mange tester gir tilfeldigheter alene enkelte endringer. «Trenger oppmerksomhet» er ingen dom over personen, men en peker til én av de oppgitte grunnene.",
     "soloTitle": "Trenermodus er av",
     "soloBody": "Dette området viser flere utøvere side om side. I solomodus ville det vært en tabell med nøyaktig én rad — dashbordet sier det bedre.",
     "switchMode": "Bytt modus",
@@ -3164,7 +3178,7 @@
       "development": "Hvordan har denne testen utviklet seg?",
       "changed": "Hva har påvisbart endret seg?",
       "overdue": "Hva er forfalt?",
-      "whyUnchanged": "Hvorfor regnes denne testen som uendret?",
+      "whyUnchanged": "Hvorfor kan ingen endring påvises i denne testen?",
       "missing": "Hva mangler ennå?",
       "methods": "Er målingene mine sammenlignbare?",
       "confidence": "Hvor pålitelige er dataene?"
@@ -3188,7 +3202,7 @@
       "errorUnknown": "Målefeilen er ukjent ({{points}} målepunkter), en endring kan ikke vurderes ennå.",
       "change": "Beregnet endring: {{amount}} {{unit}}.",
       "withinNoise": "Endringen på {{amount}} {{unit}} ligger under grensen på {{limit}} {{unit}}. Grensen er anslått ut fra dine egne målinger før ({{points}} målepunkter med denne).",
-      "notUnchanged": "Denne testen regnes ikke som uendret: {{amount}} {{unit}} endring.",
+      "notUnchanged": "En endring kan påvises i denne testen: {{amount}} {{unit}}.",
       "noDiscipline": "Ingen gren er valgt, derfor finnes ingen liste over manglende tester.",
       "coverage": "{{measured}} av {{total}} tester i grenen er målt.",
       "missingTest": "Mangler: {{name}}",
@@ -6396,10 +6410,10 @@
     "notMeasured": "ikke målt",
     "unnamed": "Øvelse uten navn",
     "change": {
-      "higher": "høyere enn forrige sammenlignbare sett: +{{pct}} % (påvisbar fra {{min}} %)",
-      "lower": "lavere enn forrige sammenlignbare sett: −{{pct}} % (påvisbar fra {{min}} %)",
-      "within_noise": "som forrige sammenlignbare sett – innenfor målefeilen (påvisbar fra {{min}} %)",
-      "unknown_error": "En endring kan først vurderes fra fem sammenlignbare sett"
+      "higher": "høyere enn på forrige måledag: +{{pct}} % (påvisbar fra {{min}} %)",
+      "lower": "lavere enn på forrige måledag: −{{pct}} % (påvisbar fra {{min}} %)",
+      "within_noise": "ingen påvisbar forskjell fra forrige måledag (påvisbar fra {{min}} %)",
+      "unknown_error": "En endring kan først vurderes fra fem dager med sammenlignbare sett"
     }
   },
   "calib": {
@@ -6634,6 +6648,16 @@
     "action": "Pauser og anstrengelsesmål kan også mangle. Årsaken var en tidligere feil ved lagring. Ingenting er slettet. Opprett planen på nytt fra biblioteket."
   },
   "development": {
+    "confirmation": {
+      "pending": "Ikke bekreftet ennå. Først neste måling på en annen dag viser om forskjellen holder.",
+      "confirmed": "Bekreftet: Også sammen med neste måling er forskjellen større enn din vanlige variasjon.",
+      "not_confirmed": "Ikke bekreftet: Sammen med neste måling er forskjellen ikke lenger større enn den vanlige variasjonen. Det kan likevel være en liten endring."
+    },
+    "previousConfirmation": {
+      "confirmed": "Forrige måling lå utenfor din vanlige variasjon. Sammen med denne målingen er det bekreftet.",
+      "not_confirmed": "Forrige måling lå utenfor din vanlige variasjon. Sammen med denne målingen er det ikke bekreftet."
+    },
+    "deviceMissing": "Utstyr ikke oppgitt. Et bytte av utstyr ville sett ut som en endring her. Oppgi utstyret ved neste målinger.",
     "literatureMissing": "Det finnes en publisert målefeil for denne testen. Den gjelder ikke her ennå, fordi disse opplysningene mangler: {{list}}. Når det finnes nok egne målinger, teller din egen variasjon.",
     "literatureGap": {
       "method": "målemetode",
@@ -6703,7 +6727,8 @@
       "too_few_one": "Om dette er mer enn dagsform, er åpent. Etter {{count}} måling til kan det anslås.",
       "too_few_other": "Om dette er mer enn dagsform, er åpent. Etter {{count}} målinger til kan det anslås.",
       "same_day": "Flere målinger er fra samme dag. De viser ikke hvor mye verdiene dine varierer fra dag til dag.",
-      "equipment": "Utstyret er et annet enn før. Forskjellen kan skyldes utstyret.",
+      "equipment": "Utstyret er et annet enn før eller bare oppgitt ved den ene målingen. Forskjellen kan skyldes utstyret.",
+      "attempts": "Antallet forsøk er et annet enn før. Flere forsøk gir ofte en bedre bestenotering, også uten framgang.",
       "no_scatter": "Hittil har verdien alltid vært den samme. Det viser ikke hvor mye verdiene dine varierer."
     },
     "bestNote": "Bare avstanden, ingen vurdering: ved siden av en rekord ser selv en vanlig måling svakere ut.",
@@ -6971,7 +6996,7 @@
     "development": "Utvikling",
     "improved": "Framgang",
     "declined": "Tilbakegang",
-    "stable": "Stabil",
+    "stable": "Ingen klar endring",
     "insufficient": "For få målinger ennå",
     "first": "Første",
     "latest": "Siste",
@@ -7034,7 +7059,9 @@
     "efficiency_gain": "{{change}} mer ytelse ved {{rpeDelta}} poeng lavere opplevd anstrengelse",
     "threshold": "En endring nevnes først når den er større enn din egen vanlige variasjon i testen. Det krever minst fem sammenlignbare målinger. Denne terskelen er appens eget valg.",
     "regressionTitle": "Største tilbakegang",
-    "regressionNeutral": "En tilbakegang nevnes her på samme måte som en framgang. Den kan ha mange årsaker — dagsform, sykdom, en treningsblokk med annet fokus."
+    "regressionNeutral": "En tilbakegang nevnes her på samme måte som en framgang. Den kan ha mange årsaker — dagsform, sykdom, en treningsblokk med annet fokus.",
+    "regressionCompared_one": "Sammenlignet: den siste målingen fra {{count}} test.",
+    "regressionCompared_other": "Sammenlignet: den siste målingen fra hver av {{count}} tester."
   },
   "analysisHome": {
     "eyebrow": "Analyse",

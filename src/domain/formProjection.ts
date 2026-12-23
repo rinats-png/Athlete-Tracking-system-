@@ -1,7 +1,7 @@
 import { goalVariantUnclear } from '@/domain/testGoal'
 import { getTest } from '@/data/testCatalog'
 import { MIN_TREND_POINTS } from '@/domain/analytics'
-import { comparableResults, MIN_POINTS_FOR_ERROR, readingStep } from '@/domain/change'
+import { comparableResults, dailyResults, MIN_POINTS_FOR_ERROR, readingStep, underSameConditions } from '@/domain/change'
 import { studentT975 } from '@/domain/studentT'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -155,7 +155,9 @@ export function projectForm(
   asOf: Date = new Date(),
 ): FormProjection {
   const test = getTest(testSlug)
-  const series = comparableResults(results, testSlug)
+  // Wie im Trend: je Tag eine Messung, nur unter den Bedingungen der jüngsten.
+  const daily = dailyResults(comparableResults(results, testSlug))
+  const series = underSameConditions(daily, daily.at(-1))
   const points = series.length
   if (!test) return empty(testSlug, 'too_few', points)
 

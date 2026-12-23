@@ -188,6 +188,11 @@ function OwnComparison({ a, option, result }: { a: PerformanceAssessment; option
                 : t('development.limit.own', { limit, count: a.count - 1 })}
             {(verdict === 'better' || verdict === 'worse') && ` ${t('development.noCause')}`}
           </p>
+          {a.confirmation && key === a.reliable.comparedTo && (
+            <p className="mt-1 text-[13px] leading-relaxed text-ink" data-testid="development-confirmation" data-state={a.confirmation}>
+              {t(`development.confirmation.${a.confirmation}`)}
+            </p>
+          )}
           {literature && (
             <p className="mt-1 text-[12px] leading-relaxed text-ink-muted" data-testid="development-literature">
               {t(`development.literature.${literature.id}`)}{' '}
@@ -237,6 +242,8 @@ function Notes({ a, slug }: { a: PerformanceAssessment; slug: string }) {
   const label = { surface: 'context.surface', equipment: 'context.equipment', timeOfDay: 'context.timeOfDay', trainingStatus: 'context.trainingStatus', temperatureC: 'context.temperature' } as const
   const notes = [
     (a.stage === 'second' || a.stage === 'early') && { id: 'few', text: t('development.few', { count: a.count }) },
+    a.previousConfirmation != null && { id: 'confirmation', text: t(`development.previousConfirmation.${a.previousConfirmation}`) },
+    a.deviceMissing && { id: 'device', text: t('development.deviceMissing') },
     a.longGapDays != null && { id: 'gap', text: t('development.longGap', { days: a.longGapDays }) },
     a.conditions.length > 0 && {
       id: 'conditions',

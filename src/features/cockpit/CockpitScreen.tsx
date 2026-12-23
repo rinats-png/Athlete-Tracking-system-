@@ -199,7 +199,7 @@ export function CockpitScreen() {
                                 before: formatNumber(effect.before!.mean, locale, 1),
                                 after: formatNumber(effect.after!.mean, locale, 1),
                                 pct: formatNumber(Math.abs(effect.changePercent ?? 0), locale, 1),
-                                noise: formatNumber(effect.typicalErrorPercent ?? 0, locale, 1),
+                                noise: formatNumber(effect.detectablePercent ?? 0, locale, 1),
                               })}
                         </p>
                       )}

@@ -14,7 +14,7 @@ import { changeReport, detectionLimit, judgeAgainst, judgeDifference, ownScatter
 import { baselineComparisons, testTrend } from '../src/domain/analytics'
 import { assessPerformance } from '../src/domain/performanceAssessment'
 import { largestRegression } from '../src/domain/flags'
-import { overallTrend } from '../src/domain/coach'
+import { trendCounts } from '../src/domain/coach'
 import { effectReport } from '../src/domain/cockpit'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { projectForm } from '../src/domain/formProjection'
@@ -105,7 +105,7 @@ for (const n of [8, 12, 20, 40]) {
   row(`${n} Messungen`, [p(any, runs), p(trend, runs), p(twice, runs), (best / runs).toFixed(2)])
 }
 
-console.log('\n3. VIELE TESTS: grösster Rückgang im Bestand (largestRegression) | mindestens eine belegte Änderung erste/letzte (Profil, Jahr, Trainer) | nur jüngste Messung je Test schlechter | Gesamtrichtung des Athleten nicht «gleich»')
+console.log('\n3. VIELE TESTS: grösster Rückgang im Bestand (largestRegression) | mindestens eine belegte Änderung erste/letzte (Profil, Jahr, Trainer) | nur jüngste Messung je Test schlechter | mindestens ein Test in der Trainerliste besser oder schlechter')
 const slugs = TEST_CATALOG.filter((x) => x.direction === 'higher_is_better' && (x.deviceBound ?? 'none') === 'none').slice(0, 10).map((x) => x.slug)
 for (const [tests, n] of [[1, 8], [5, 8], [10, 8], [10, 12]]) {
   const runs = Math.ceil(RUNS / 20)
@@ -114,7 +114,8 @@ for (const [tests, n] of [[1, 8], [5, 8], [10, 8], [10, 12]]) {
     const all = slugs.slice(0, tests).flatMap((slug) => normal(n).map((x, k) => measured(x, k * 30, slug)))
     if (largestRegression(all)) reg++
     if (slugs.slice(0, tests).some((slug) => { const own = all.filter((r) => r.testSlug === slug); return changeReport(own, own.at(-1)!).verdict === 'worse' })) last++
-    if (moved(overallTrend({ results: all } as never))) overall++
+    const counts = trendCounts({ results: all } as never)
+    if (counts.improving + counts.declining > 0) overall++
     if (baselineComparisons(all).some((c) => loud(c.judged.verdict))) base++
   }
   row(`${tests} Tests, je ${n} Messungen`, [p(reg, runs), p(base, runs), p(last, runs), p(overall, runs)])

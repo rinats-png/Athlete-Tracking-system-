@@ -525,12 +525,26 @@
     "forRounds_one": "pour {{count}} round",
     "forRounds_other": "pour {{count}} rounds"
   },
+  "cockpit": {
+    "effect": {
+      "observed": "avant moy {{before}}, après moy {{after}} ({{pct}} % d’écart). Ces valeurs sont liées d’un jour à l’autre. C’est une observation, pas la preuve d’un effet."
+    }
+  },
+  "change": {
+    "counts": "Tests évalués – mieux : {{better}} sur {{count}}, moins bien : {{worse}} sur {{count}}."
+  },
   "coachDash": {
     "intro": "Une ligne par athlète, triée par qui demande de l'attention. C'est la liste qui doit organiser le travail, pas l'alphabet.",
     "athletes": "Athlètes",
     "thisMonth": "Bilans ce mois-ci",
     "needsAttention": "Demande de l'attention",
-    "improving": "En progression",
+    "testsImproving": "Tests améliorés",
+    "trendBetter_one": "{{n}} sur {{count}} test : mieux",
+    "trendBetter_other": "{{n}} sur {{count}} tests : mieux",
+    "trendWorse_one": "{{n}} sur {{count}} test : moins bien",
+    "trendWorse_other": "{{n}} sur {{count}} tests : moins bien",
+    "trendNone_one": "Pas de changement clair ({{count}} test)",
+    "trendNone_other": "Pas de changement clair ({{count}} tests)",
     "roster": "Athlètes",
     "sortedBy": "Qui demande de l'attention vient en premier.",
     "filterAttention": "Signalés seulement",
@@ -546,7 +560,7 @@
       "thin_data": "Données minces",
       "no_assessment": "Pas encore de mesure"
     },
-    "method": "La tendance est une décision majoritaire sur les tests pour lesquels on peut en calculer une — volontairement pas une moyenne de pentes, car des pourcents par 30 jours ne se moyennent pas de façon sensée entre tests différents. « Demande de l'attention » n'est pas un jugement sur la personne mais un renvoi à l'une des raisons indiquées. Un test ne compte que si son changement dépasse la propre erreur de mesure.",
+    "method": "La colonne de tendance indique dans combien de tests la performance a changé plus que la fluctuation habituelle. KYDON ne donne pas de direction globale : avec beaucoup de tests, le hasard suffit à produire quelques changements. « Demande de l’attention » n’est pas un jugement sur la personne mais un renvoi à l’une des raisons indiquées.",
     "soloTitle": "Le mode entraîneur est désactivé",
     "soloBody": "Cet espace montre plusieurs athlètes entraînés côte à côte. En mode solo, ce serait un tableau avec exactement une ligne — le tableau de bord le dit mieux.",
     "switchMode": "Changer de mode",
@@ -3164,7 +3178,7 @@
       "development": "Comment ce test a-t-il évolué ?",
       "changed": "Qu'est-ce qui a changé de façon prouvée ?",
       "overdue": "Qu'est-ce qui est en retard ?",
-      "whyUnchanged": "Pourquoi ce test est-il considéré comme inchangé ?",
+      "whyUnchanged": "Pourquoi aucun changement n’est-il détectable pour ce test ?",
       "missing": "Que manque-t-il encore ?",
       "methods": "Mes mesures sont-elles comparables ?",
       "confidence": "Quelle est la fiabilité des données ?"
@@ -3188,7 +3202,7 @@
       "errorUnknown": "L'erreur de mesure est inconnue ({{points}} points de mesure), une variation ne peut pas encore être interprétée.",
       "change": "Variation calculée : {{amount}} {{unit}}.",
       "withinNoise": "La variation de {{amount}} {{unit}} est inférieure à la limite de {{limit}} {{unit}}. La limite est estimée à partir de tes propres mesures précédentes ({{points}} points de mesure avec celle-ci).",
-      "notUnchanged": "Ce test n'est pas considéré comme inchangé : variation de {{amount}} {{unit}}.",
+      "notUnchanged": "Un changement est détectable pour ce test : {{amount}} {{unit}}.",
       "noDiscipline": "Aucune discipline n'est choisie, il n'y a donc pas de liste de tests manquants.",
       "coverage": "{{measured}} tests sur {{total}} de la discipline sont mesurés.",
       "missingTest": "Manque : {{name}}",
@@ -6396,10 +6410,10 @@
     "notMeasured": "non mesuré",
     "unnamed": "Exercice sans nom",
     "change": {
-      "higher": "plus élevé que la série comparable précédente : +{{pct}} % (détectable à partir de {{min}} %)",
-      "lower": "plus bas que la série comparable précédente : −{{pct}} % (détectable à partir de {{min}} %)",
-      "within_noise": "comme la série comparable précédente – dans l’erreur de mesure (détectable à partir de {{min}} %)",
-      "unknown_error": "Un changement ne peut être évalué qu’à partir de cinq séries comparables"
+      "higher": "plus élevé que le jour de mesure précédent : +{{pct}} % (détectable à partir de {{min}} %)",
+      "lower": "plus bas que le jour de mesure précédent : −{{pct}} % (détectable à partir de {{min}} %)",
+      "within_noise": "aucun écart détectable avec le jour de mesure précédent (détectable à partir de {{min}} %)",
+      "unknown_error": "Un changement ne peut être évalué qu’à partir de cinq jours avec des séries comparables"
     }
   },
   "calib": {
@@ -6634,6 +6648,16 @@
     "action": "Les récupérations et les consignes d’effort peuvent aussi manquer. La cause est une ancienne erreur d’enregistrement. Rien n’a été supprimé. Recréez le plan depuis la bibliothèque."
   },
   "development": {
+    "confirmation": {
+      "pending": "Pas encore confirmé. Seule la prochaine mesure, un autre jour, montrera si l’écart se maintient.",
+      "confirmed": "Confirmé : avec la mesure suivante aussi, l’écart est plus grand que ta variation habituelle.",
+      "not_confirmed": "Non confirmé : avec la mesure suivante, l’écart n’est plus plus grand que la variation habituelle. Un petit changement reste possible."
+    },
+    "previousConfirmation": {
+      "confirmed": "La mesure précédente était en dehors de ta variation habituelle. Avec cette mesure, c’est confirmé.",
+      "not_confirmed": "La mesure précédente était en dehors de ta variation habituelle. Avec cette mesure, ce n’est pas confirmé."
+    },
+    "deviceMissing": "Appareil non indiqué. Un changement d’appareil ressemblerait ici à une évolution. Indique l’appareil lors des prochaines mesures.",
     "literatureMissing": "Une erreur de mesure publiée existe pour ce test. Elle ne s'applique pas encore ici, car ces informations manquent : {{list}}. Dès qu'il y a assez de mesures à toi, c'est ta propre variation qui compte.",
     "literatureGap": {
       "method": "méthode de mesure",
@@ -6703,7 +6727,8 @@
       "too_few_one": "On ne sait pas encore si c'est plus que la forme du jour. On pourra l'estimer après {{count}} mesure de plus.",
       "too_few_other": "On ne sait pas encore si c'est plus que la forme du jour. On pourra l'estimer après {{count}} mesures de plus.",
       "same_day": "Plusieurs mesures datent du même jour. Elles ne montrent pas à quel point tes valeurs varient d'un jour à l'autre.",
-      "equipment": "L'appareil n'est pas le même qu'avant. L'écart peut venir de l'appareil.",
+      "equipment": "L’appareil n’est pas le même qu’avant ou n’est indiqué que pour une des mesures. L’écart peut venir de l’appareil.",
+      "attempts": "Le nombre d’essais n’est pas le même qu’avant. Plus d’essais donnent souvent un meilleur résultat, même sans progrès.",
       "no_scatter": "Jusqu'ici, la valeur était toujours la même. Cela ne montre pas à quel point tes valeurs varient."
     },
     "bestNote": "Seulement l'écart, sans jugement : à côté d'un record, même une mesure normale paraît plus faible.",
@@ -6971,7 +6996,7 @@
     "development": "Évolution",
     "improved": "En progression",
     "declined": "En recul",
-    "stable": "Stable",
+    "stable": "Pas de changement net",
     "insufficient": "Encore trop peu de mesures",
     "first": "Première",
     "latest": "Dernière",
@@ -7034,7 +7059,9 @@
     "efficiency_gain": "{{change}} de plus pour un effort perçu inférieur de {{rpeDelta}} points",
     "threshold": "Un changement n'est nommé que s'il dépasse ta propre variation habituelle dans ce test. Il faut pour cela au moins cinq mesures comparables. Ce seuil est un choix de l’app.",
     "regressionTitle": "Plus grand recul",
-    "regressionNeutral": "Un recul est nommé ici au même titre qu'une amélioration. Il peut avoir bien des causes — forme du jour, maladie, bloc d'entraînement avec un autre objectif."
+    "regressionNeutral": "Un recul est nommé ici au même titre qu'une amélioration. Il peut avoir bien des causes — forme du jour, maladie, bloc d'entraînement avec un autre objectif.",
+    "regressionCompared_one": "Comparé : la dernière mesure de {{count}} test.",
+    "regressionCompared_other": "Comparé : la dernière mesure de chacun des {{count}} tests."
   },
   "analysisHome": {
     "eyebrow": "Analyse",

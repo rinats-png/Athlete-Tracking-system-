@@ -108,6 +108,13 @@ export function recentChanges(results: StoredResult[], limit = 3, context?: Rati
   return all.sort((a, b) => rank(a) - rank(b) || b.result.performedAt.localeCompare(a.result.performedAt)).slice(0, limit)
 }
 
+/** In wie vielen Tests die jüngste Messung besser oder schlechter ist, von wie vielen beurteilten. */
+export function changeCounts(changes: RecentChange[]): { better: number; worse: number; count: number } {
+  const of = (verdict: string) => changes.filter((c) => c.report.verdict === verdict).length
+  const [better, worse] = [of('better'), of('worse')]
+  return { better, worse, count: better + worse + of('within_noise') }
+}
+
 export type ReferenceStatus = 'referenced' | 'noReference' | 'unmeasured'
 
 export interface DimensionRow {
@@ -148,6 +155,7 @@ export interface AthleteToday {
   confidence: { level: ConfidenceLevel; score: number }
   coverage: Coverage | null
   changes: RecentChange[]
+  changeCounts: ReturnType<typeof changeCounts>
   /** Größte messbare Lücke im vorhandenen Profil — nur wenn eine Achse offen ist. */
   gap: RequirementRow | null
   /** Gemessene Achsen ohne Einstufung, solange keine Achse eingestuft ist: der Grund für leere Karten. */
@@ -192,11 +200,13 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     },
     asOf,
   )
+  const changes = recentChanges(results, Infinity, ratingContextOf(profile))
   return {
     hasData: scored.length > 0,
     confidence: dataConfidence(results, asOf, profile),
     coverage: assessmentCoverage(profile.disciplineId, results, asOf),
-    changes: recentChanges(results, 3, ratingContextOf(profile)),
+    changes: changes.slice(0, 3),
+    changeCounts: changeCounts(changes),
     gap,
     strongest,
     nextTest: suggestions[0] ?? null,

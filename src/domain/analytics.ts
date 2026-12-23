@@ -7,8 +7,7 @@ import type { RatingContext } from '@/domain/referenceSelection'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { assessQuality, type QualityPerson } from '@/domain/dataQuality'
 import { coveredDimensions } from '@/domain/assessment'
-import { comparableDevice, comparableResults, daysBetween, hasRatioScale, MIN_POINTS_FOR_VERDICT, readingStep, type JudgedComparison } from '@/domain/change'
-import { localDay } from '@/domain/diary'
+import { comparableDevice, comparableResults, dailyResults, daysBetween, hasRatioScale, MIN_POINTS_FOR_VERDICT, readingStep, underSameConditions, type JudgedComparison } from '@/domain/change'
 import { studentT975 } from '@/domain/studentT'
 import { sameDevice } from '@/domain/reactionTime'
 import { axesByBasis } from '@/domain/comparisonBasis'
@@ -112,7 +111,11 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
   const test = getTest(testSlug)
   // Gerätegebundene Tests: nur die Messungen auf einem Gerät (change.ts).
   const device = comparableDevice(results, testSlug)
-  const series = comparableResults(results, testSlug, device)
+  // Je Tag eine Messung: dreimal am selben Tag gemessen ist nicht dreimal belegt.
+  const all = dailyResults(comparableResults(results, testSlug, device))
+  // Reicht die Reihe unter den Bedingungen der jüngsten Messung für ein Urteil, gilt sie allein.
+  const same = underSameConditions(all, all.at(-1))
+  const series = same.length >= MIN_POINTS_FOR_VERDICT ? same : all
 
   if (!test || series.length < MIN_TREND_POINTS) return { ...emptyTrend(series.length), device }
 
@@ -144,9 +147,8 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
   const percentPer30Days = relative ? Math.round(((directed * 30) / spanDays) * 100) / 100 : null
   const changeOverSpanPercent = relative ? Math.round(directed * 10) / 10 : null
 
-  // Fünf Messungen an verschiedenen Tagen, bei stark geräteabhängigen Tests ohne Gerätewechsel.
-  const equipment = new Set(series.map((r) => (r.context?.equipment ?? '').trim().toLowerCase()).filter(Boolean))
-  const judgeable = new Set(series.map((r) => localDay(new Date(r.performedAt)))).size >= MIN_POINTS_FOR_VERDICT && !(test.deviceBound === 'high' && equipment.size > 1)
+  // Fünf Messungen an verschiedenen Tagen, ohne Wechsel des Geräts oder der Zahl der Versuche.
+  const judgeable = same.length >= MIN_POINTS_FOR_VERDICT
   const residual = judgeable ? Math.sqrt(values.reduce((sum, y, i) => sum + (y - meanY - slopePerDay * (days[i] - meanX)) ** 2, 0) / (n - 2)) : null
   const detectable = residual == null ? null : Math.max((studentT975(n - 2) * residual * spanDays) / Math.sqrt(sxx), readingStep(testSlug) ?? 0)
   const label: TrendLabel =

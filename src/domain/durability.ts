@@ -1,6 +1,6 @@
 import { localDay } from '@/domain/diary'
 import { assessQuality } from '@/domain/dataQuality'
-import { comparableResults, judgeDifference, ownScatter } from '@/domain/change'
+import { comparableResults, judgeDifference, ownScatter, underSameConditions } from '@/domain/change'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -124,8 +124,11 @@ function freshPace(r: StoredResult): number | null {
 export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
   // Ein Satz mit niedriger Anstrengung (RPE) ist kein Erhalt unter Ermüdung.
   const sound = results.filter((r) => assessQuality(r).status !== 'questionable')
-  // Je Quelle nur, was unter den Vorgaben der jüngsten Messung entstand.
-  const valid = DURABILITY_SOURCES.flatMap((slug) => comparableResults(sound, slug)).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  // Je Quelle nur, was unter den Vorgaben und auf dem Gerät der jüngsten Messung entstand.
+  const valid = DURABILITY_SOURCES.flatMap((slug) => {
+    const series = comparableResults(sound, slug)
+    return underSameConditions(series, series.at(-1))
+  }).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   // Die frische Pace nicht nach Vorgaben filtern: eine Notiz am jüngsten Lauf nähme sonst alle früheren mit.
   const fives = sound.filter((r) => r.testSlug === 'run_5k' && !r.protocol?.abortReason).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   const out: DurabilityPoint[] = []

@@ -1,4 +1,4 @@
-import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
+import { comparableResults, dailyResults, dayToDayLinked, detectionLimit, lastPerDay, ownScatter, plainScatter, underSameConditions } from '@/domain/change'
 import { acuteChronic, completeness, dayLoad, loadGaps, restDays, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
 import { bestE1rmInWorkout } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
@@ -171,7 +171,13 @@ export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay(), b
 
 // --- Wirkung -----------------------------------------------------------------
 
-export type EffectVerdict = 'above_noise_up' | 'above_noise_down' | 'within_noise' | 'insufficient'
+export type EffectVerdict =
+  | 'above_noise_up'
+  | 'above_noise_down'
+  | 'within_noise'
+  /** Die Tageswerte davor hängen zusammen (etwa das Gewicht): nur die Zahlen, kein Urteil. */
+  | 'observed'
+  | 'insufficient'
 
 export interface EffectReport {
   verdict: EffectVerdict
@@ -181,6 +187,8 @@ export interface EffectReport {
   changePercent: number | null
   /** Die typische Schwankung dieser Grösse bei diesem Menschen, in Prozent. */
   typicalErrorPercent: number | null
+  /** Ab dieser Änderung in Prozent ist sie mehr als Schwankung: die Grenze, an der geurteilt wird. */
+  detectablePercent: number | null
 }
 
 /** Ab so vielen Werten DAVOR lässt sich eine Streuung schätzen; danach reichen zwei. */
@@ -197,20 +205,29 @@ export const EFFECT_WINDOW_DAYS = 28
  * konservativ. Ein Mittel schwankt weniger als ein Einzelwert; wer es
  * gegen die Einzelwertstreuung hält, übersieht eher eine echte Veränderung,
  * als dass er eine erfindet. Das ist die richtige Richtung.
+ *
+ * Das gilt nur, solange die Tage voneinander unabhängig schwanken. Das Gewicht
+ * von heute liegt aber nah an dem von gestern: Folgedifferenzen fallen dann zu
+ * klein aus, und ein langsames Auf und Ab sähe aus wie eine Wirkung. Darum
+ * zählt die grössere von zwei Streuungen, und wo der Zusammenhang belegt ist
+ * ({@link dayToDayLinked}), gibt es kein Urteil
+ * (docs/sprint/ENTWICKLUNG-PRUEFUNG.md, E-3).
  */
 export function effectReport(before: number[], after: number[]): EffectReport {
   if (before.length < EFFECT_MIN_BEFORE || after.length < EFFECT_MIN_AFTER) {
-    return { verdict: 'insufficient', before: summarize(before), after: summarize(after), changePercent: null, typicalErrorPercent: null }
+    return { verdict: 'insufficient', before: summarize(before), after: summarize(after), changePercent: null, typicalErrorPercent: null, detectablePercent: null }
   }
   const b = summarize(before)!
   const a = summarize(after)!
-  if (b.mean === 0) return { verdict: 'insufficient', before: b, after: a, changePercent: null, typicalErrorPercent: null }
-  const scatter = ownScatter(before)!
-  const threshold = detectionLimit(scatter, 1) ?? 0
+  if (b.mean === 0) return { verdict: 'insufficient', before: b, after: a, changePercent: null, typicalErrorPercent: null, detectablePercent: null }
+  const consecutive = ownScatter(before)!
+  const plain = plainScatter(before)
+  const threshold = Math.max(detectionLimit(consecutive, 1) ?? 0, detectionLimit(plain, 1) ?? 0)
+  const scatter = plain.sd > consecutive.sd ? plain : consecutive
   const typical = (scatter.sd / Math.abs(b.mean)) * 100
   const change = ((a.mean - b.mean) / Math.abs(b.mean)) * 100
-  const verdict: EffectVerdict = Math.abs(a.mean - b.mean) <= threshold ? 'within_noise' : change > 0 ? 'above_noise_up' : 'above_noise_down'
-  return { verdict, before: b, after: a, changePercent: change, typicalErrorPercent: Math.round(typical * 100) / 100 }
+  const verdict: EffectVerdict = dayToDayLinked(before) ? 'observed' : Math.abs(a.mean - b.mean) <= threshold ? 'within_noise' : change > 0 ? 'above_noise_up' : 'above_noise_down'
+  return { verdict, before: b, after: a, changePercent: change, typicalErrorPercent: Math.round(typical * 100) / 100, detectablePercent: Math.round((threshold / Math.abs(b.mean)) * 10_000) / 100 }
 }
 
 function summarize(xs: number[]): { mean: number; n: number } | null {
@@ -234,13 +251,15 @@ export function metricSeries(
       .filter((p): p is { day: string; value: number } => p.value != null && (key !== 'load' || p.value > 0))
   }
   if (metric.kind === 'exercise') {
-    return [...workouts]
+    const values = [...workouts]
       .sort((a, b) => a.day.localeCompare(b.day))
       .map((w) => ({ day: w.day, value: bestE1rmInWorkout(w, metric.key) }))
       .filter((p): p is { day: string; value: number } => p.value != null)
+    return lastPerDay(values, (p) => p.day)
   }
-  // Davor gegen danach nur unter einem Protokoll (Verfahren, Last, Strecke …).
-  return comparableResults(results, metric.key).map((r) => ({ day: r.performedAt.slice(0, 10), value: r.score as number }))
+  // Davor gegen danach nur unter einem Protokoll (Verfahren, Last, Strecke …), auf einem Gerät und mit gleich vielen Versuchen.
+  const daily = dailyResults(comparableResults(results, metric.key))
+  return underSameConditions(daily, daily.at(-1)).map((r) => ({ day: r.performedAt.slice(0, 10), value: r.score as number }))
 }
 
 /** Die Wirkung einer Entscheidung: Fenster davor gegen Fenster danach. */

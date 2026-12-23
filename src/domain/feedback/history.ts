@@ -21,7 +21,8 @@
  */
 import type { BiomechView } from '@/domain/biomech/types'
 import type { Rep } from '@/domain/repCounter'
-import { judgeSeries, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
+import { judgeSeries, lastPerDay, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
+import { localDay } from '@/domain/diary'
 import { HISTORY_MIN_REPS, MIN_OBSERVATION_QUALITY } from './catalog'
 import { repQuality } from './observe'
 
@@ -100,9 +101,12 @@ export function compareWithHistory(current: { ruleId: string; unit: 'deg' | 'per
     .filter((s) => s.ruleId === current.ruleId && s.unit === current.unit && (current.view == null || s.view == null || s.view === current.view) && s.date < current.date)
     .sort((a, b) => a.date.localeCompare(b.date))
   const now = currentSetMeans(current.reps)
+  // Je Tag der letzte Satz: Sätze eines Tages liegen näher beieinander, als Tage es tun.
+  const dayOf = (iso: string) => localDay(new Date(iso))
   const lines = (['duration', 'rom', 'speed'] as const).map((metric): HistoryLine => {
     const cur = now[metric]
-    const series = same.map((s) => ({ date: s.date, v: pastMean(s, metric) })).filter((x): x is { date: string; v: number } => x.v != null)
+    const sets = same.map((s) => ({ date: s.date, v: pastMean(s, metric) })).filter((x): x is { date: string; v: number } => x.v != null)
+    const series = lastPerDay(sets, (x) => dayOf(x.date)).filter((x) => dayOf(x.date) !== dayOf(current.date))
     const prev = series.at(-1) ?? null
     const base = { metric, n: cur.n, current: cur.value == null ? null : round1(cur.value), previous: prev ? round1(prev.v) : null, previousDate: prev?.date ?? null }
     const missing = Math.max(0, MIN_POINTS_FOR_VERDICT - (series.length + (cur.value != null ? 1 : 0)))

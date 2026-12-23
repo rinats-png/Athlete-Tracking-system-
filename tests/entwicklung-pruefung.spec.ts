@@ -2,19 +2,20 @@ import { expect, test } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import type { PublishedError } from '../src/data/measurementError'
 import { testTrend } from '../src/domain/analytics'
-import { changeReport, comparableResults } from '../src/domain/change'
-import { overallTrend } from '../src/domain/coach'
+import { changeReport, comparableResults, confirmationOf } from '../src/domain/change'
+import { decliningTests, trendCounts } from '../src/domain/coach'
 import { effectReport } from '../src/domain/cockpit'
+import { largestRegression } from '../src/domain/flags'
 import { projectForm } from '../src/domain/formProjection'
 import { ruleById } from '../src/domain/insightEngine'
 import { comparableKey, motionTrend, type MotionPoint } from '../src/domain/motionRecord'
+import { changeCounts, recentChanges } from '../src/domain/performanceView'
 import { assessPerformance } from '../src/domain/performanceAssessment'
 import type { StoredResult } from '../src/lib/store/localStore'
 
 /**
  * Unabhängige Prüfung der persönlichen Entwicklung (docs/sprint/ENTWICKLUNG-PRUEFUNG.md).
- * `test.fail` hält einen belegten Mangel fest: Der Fall beschreibt das richtige
- * Verhalten und wird nach der Behebung zu einem gewöhnlichen Prüffall.
+ * E-1 bis E-8 waren zuerst mit `test.fail` als Mangel belegt.
  */
 
 const DAY = 86_400_000
@@ -78,20 +79,18 @@ test.describe('Was hält', () => {
   })
 })
 
-test.describe('Mängel', () => {
+test.describe('Behobene Mängel', () => {
   // Fünf Tage ohne klare Richtung; je Tag dreimal fast derselbe Wert ist nicht dreimal so viel Beleg.
   const DAILY = [2500, 2580, 2530, 2610, 2590]
   const once = () => DAILY.map((v, d) => measured(v, d * 30))
   const thrice = () => DAILY.flatMap((v, d) => [0, 1, 2].map((k) => measured(v + (k - 1), d * 30 + k / 48)))
 
   test('E-1: Wiederholungen am selben Tag machen aus einer offenen Reihe keinen Trend', () => {
-    test.fail()
     expect(testTrend(once(), 'cooper_12min').label).toBe('stable')
     expect(testTrend(thrice(), 'cooper_12min').label).toBe('stable')
   })
 
   test('E-1: Wiederholungen am selben Tag machen das Band der Vorhersage nicht enger', () => {
-    test.fail()
     const width = (s: StoredResult[]) => {
       const [low, high] = projectForm(s, 'cooper_12min', '2026-06-05', null, new Date(s.at(-1)!.performedAt)).band!
       return high - low
@@ -100,7 +99,6 @@ test.describe('Mängel', () => {
   })
 
   test('E-2: der erste Kamerasatz eines neuen Tages wird nicht an der Schwankung innerhalb eines Tages gemessen', () => {
-    test.fail()
     const point = (value: number, day: number, set: number) => {
       const at = new Date(T0 + day * DAY + set * 300_000).toISOString()
       return { motion: { at, rule: 'x', unit: 'deg', algo: 'a', n: 5, nt: 5, rom: { mean: value, sd: null } }, day: at.slice(0, 10), kind: 'work' } as unknown as MotionPoint
@@ -126,7 +124,6 @@ test.describe('Mängel', () => {
   })
 
   test('E-3: zusammenhängende Tageswerte ohne Veränderung gelten nicht als Wirkung', () => {
-    test.fail()
     const g = gaussian(3)
     let hits = 0
     for (let i = 0; i < 2000; i++) {
@@ -138,26 +135,22 @@ test.describe('Mängel', () => {
   })
 
   test('E-4: die gezeigte Schwankung ist die Grenze, an der geurteilt wird', () => {
-    test.fail()
     const r = effectReport([100, 103, 98, 102, 99], [106, 106])
     expect(r.verdict).toBe('within_noise')
-    // Behebbar auch, indem der Text die Grenze statt der typischen Abweichung nennt; dann hier das neue Feld prüfen.
-    // Text heute: «+5,6 %, innerhalb der Schwankung (±… %)».
-    expect(r.typicalErrorPercent!).toBeGreaterThanOrEqual(Math.abs(r.changePercent!))
+    // Der Text nennt die Grenze: «+5,6 %, innerhalb der Schwankung (±… %)».
+    expect(r.detectablePercent!).toBeGreaterThanOrEqual(Math.abs(r.changePercent!))
   })
 
   test('E-5: ein einziger Test entscheidet nicht über die Gesamtrichtung von zehn', () => {
-    test.fail()
     const slugs = TEST_CATALOG.filter((x) => x.direction === 'higher_is_better' && (x.deviceBound ?? 'none') === 'none').slice(0, 10).map((x) => x.slug)
     const flat = [100_000, 103_000, 99_000, 102_000, 100_000, 101_000]
     const rising = [100_000, 104_000, 107_000, 112_000, 115_000, 120_000]
     const results = slugs.flatMap((slug, i) => (i === 0 ? rising : flat).map((v, k) => measured(v, k * 30, slug)))
     expect(slugs.map((s) => testTrend(results, s).label).filter((l) => l !== 'stable')).toEqual(['improving'])
-    expect(overallTrend({ results } as never)).toBe('stable')
+    expect(trendCounts({ results } as never)).toEqual({ improving: 1, declining: 0, judged: 10, open: 0 })
   })
 
   test('E-6: ein Versuch gegen den besten aus fünf wird nicht stillschweigend verglichen', () => {
-    test.fail()
     const s = [40, 41, 39.5, 40.5, 40].map((v, k) => measured(v, k * 30, 'countermovement_jump'))
     const now = measured(44, 150, 'countermovement_jump', { attempts: [40, 42, 41, 44, 39].map((x) => ({ jumpHeightCm: x })), attemptSelection: 'best' })
     const a = assessPerformance([...s, now], now)
@@ -165,7 +158,6 @@ test.describe('Mängel', () => {
   })
 
   test('E-7: nach einem Gerätewechsel meldet auch der Hinweis keinen Rückgang', () => {
-    test.fail()
     const slug = TEST_CATALOG.find((x) => x.deviceBound === 'high' && x.direction === 'higher_is_better' && !x.fields.some((f) => f.type === 'choice'))!.slug
     const on = (v: number, day: number, equipment: string) => measured(v, day, slug, { context: { surface: '', temperatureC: null, timeOfDay: null, equipment, trainingStatus: '' }, sex: 'male', ageYears: 25, bodyWeightKg: 75 })
     const s = [...[300, 302, 299, 301, 300].map((v, k) => on(v, k * 30, 'Gerät A')), on(270, 150, 'Gerät B'), on(271, 180, 'Gerät B')]
@@ -176,7 +168,6 @@ test.describe('Mängel', () => {
   })
 
   test('E-8: ein Literaturwert aus wenigen Tagen Abstand urteilt nicht über zehn Monate', () => {
-    test.fail()
     const entry: PublishedError = {
       id: 'probe', testSlug: 'cooper_12min', sem: 50, review: 'zweitgelesen', expertReviewed: false, sample: 20, retestDays: [3, 7], minEarlier: 1,
       procedure: { method: 'gps' as never, variant: {}, bestOf: 1 }, group: { sex: null, ageMin: 18, ageMax: 40, levels: null, disciplineIds: null }, source: { title: '', doi: '', license: '' },
@@ -187,4 +178,82 @@ test.describe('Mängel', () => {
     const far = [at(2500, 0), at(2700, 300)]
     expect(assessPerformance(far, far[1], { published: [entry] }).reliable.basis).toBeNull()
   })
+})
+
+test.describe('Bestätigung durch die nächste Messung', () => {
+  /*
+   * Von Hand: 2500, 2520, 2480, 2500; Mittel 2500. Folgedifferenzen 20, −40, 20:
+   * s = √(2400 / 6) = 20, Freiheitsgrade 2·9/8 = 2,25, t zwischen 3,182 und 4,303.
+   * Einzelne Messung: Grenze t·20·√1,25 = höchstens 96,2; zwei: t·20·√0,75 = 55,1 bis 74,5.
+   */
+  const base = [2500, 2520, 2480, 2500].map((v, k) => measured(v, k * 30))
+  const first = measured(2600, 120)
+  const after = (v: number, day = 150, more: Partial<StoredResult> = {}) => [...base, first, measured(v, day, 'cooper_12min', more)]
+
+  test('offen, bestätigt, nicht bestätigt', () => {
+    expect(changeReport([...base, first], first).verdict).toBe('better')
+    expect(confirmationOf([...base, first], first)).toBe('pending')
+    expect(confirmationOf(after(2580), first), 'Mittel 2590, 90 darüber').toBe('confirmed')
+    expect(confirmationOf(after(2500), first), 'Mittel 2550, 50 darüber').toBe('not_confirmed')
+    expect(confirmationOf(after(2300), first), 'Gegenrichtung').toBe('not_confirmed')
+    expect(confirmationOf(base, base[3]), 'ohne Urteil nichts zu bestätigen').toBeNull()
+  })
+
+  test('genommen wird die nächste Messung an einem anderen Tag, keine spätere und keine unter anderen Bedingungen', () => {
+    const same = measured(2600, 120.1)
+    expect(confirmationOf([...base, first, same], first), 'derselbe Tag').toBe('pending')
+    expect(confirmationOf([...after(2500), measured(2700, 180)], first), 'die spätere hilft nicht').toBe('not_confirmed')
+    const more = { attempts: [2500, 2580].map((x) => ({ distanceM: x })), attemptSelection: 'best' as const }
+    expect(confirmationOf(after(2580, 150, more), first), 'andere Zahl der Versuche').toBe('pending')
+  })
+
+  test('die folgende Messung sagt, was aus der davor geworden ist', () => {
+    const yes = after(2580)
+    expect(assessPerformance(yes, yes[5]).previousConfirmation).toBe('confirmed')
+    const no = after(2500)
+    expect(assessPerformance(no, no[5]).previousConfirmation).toBe('not_confirmed')
+    expect(assessPerformance([...base, first], first)).toMatchObject({ confirmation: 'pending', previousConfirmation: null })
+  })
+
+  test('ohne Veränderung bestätigt sich höchstens etwa ein Prozent der Messungen', () => {
+    const g = gaussian(9)
+    let hits = 0
+    for (let i = 0; i < 4000; i++) {
+      const s = Array.from({ length: 10 }, (_, k) => measured(100_000 + 3000 * g(), k * 30))
+      if (confirmationOf(s, s[8]) === 'confirmed') hits++
+    }
+    expect(hits / 4000).toBeLessThan(0.02)
+  })
+})
+
+test.describe('Gerät nicht angegeben', () => {
+  const slug = TEST_CATALOG.find((x) => x.deviceBound === 'high' && x.direction === 'higher_is_better' && !x.fields.some((f) => f.type === 'choice'))!.slug
+  const on = (equipment: string) => [300, 302, 299, 301, 300, 270, 269].map((v, k) => measured(v, k * 30, slug, { context: { surface: '', temperatureC: null, timeOfDay: null, equipment, trainingStatus: '' }, sex: 'male', ageYears: 25, bodyWeightKg: 75 }))
+  const insight = (results: StoredResult[]) => ruleById('performance_regression')!.evaluate({ results, today: '2026-07-10', profile: { sex: 'male', birthDate: '2001-01-01' } } as never)
+
+  test('am Ergebnis ein Urteil mit Hinweis, in Beratung und Übersicht keines', () => {
+    const s = on('')
+    expect(assessPerformance(s.slice(0, 6), s[5])).toMatchObject({ deviceMissing: true, reliable: { verdict: 'worse' } })
+    expect(insight(s)).toEqual([])
+    expect(largestRegression(s.slice(0, 6))).toBeNull()
+    expect(decliningTests({ results: s } as never)).toEqual([])
+    expect(trendCounts({ results: s } as never)).toMatchObject({ declining: 0, judged: 0, open: 1 })
+  })
+
+  test('mit angegebenem gleichem Gerät überall', () => {
+    const s = on('Gerät A')
+    expect(assessPerformance(s.slice(0, 6), s[5])).toMatchObject({ deviceMissing: false, reliable: { verdict: 'worse' } })
+    expect(insight(s)).toHaveLength(1)
+    expect(largestRegression(s.slice(0, 6))).toMatchObject({ compared: 1 })
+    expect(decliningTests({ results: s } as never)).toEqual([slug])
+  })
+})
+
+test('über viele Tests wird gezählt, von wie vielen beurteilten', () => {
+  const s = [
+    ...[2500, 2510, 2490, 2500, 2800].map((v, k) => measured(v, k * 30)),
+    ...[60, 61, 59, 60, 60].map((v, k) => measured(v, k * 30, 'plank_hold')),
+    ...[60, 61].map((v, k) => measured(v, k * 30, 'farmers_carry', { values: { loadKg: 40, distanceM: 20 } })),
+  ]
+  expect(changeCounts(recentChanges(s, Infinity))).toEqual({ better: 1, worse: 0, count: 2 })
 })

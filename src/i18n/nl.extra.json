@@ -525,12 +525,26 @@
     "forRounds_one": "voor {{count}} ronde",
     "forRounds_other": "voor {{count}} rondes"
   },
+  "cockpit": {
+    "effect": {
+      "observed": "ervoor gem. {{before}}, erna gem. {{after}} ({{pct}} % verschil). Deze waarden hangen van dag tot dag samen. Dit is een waarneming, geen bewijs van een effect."
+    }
+  },
+  "change": {
+    "counts": "Beoordeelde tests – beter: {{better}} van {{count}}, slechter: {{worse}} van {{count}}."
+  },
   "coachDash": {
     "intro": "Eén rij per atleet, gesorteerd op wie aandacht nodig heeft. De lijst moet het werk bepalen, niet het alfabet.",
     "athletes": "Atleten",
     "thisMonth": "Testsessies deze maand",
     "needsAttention": "Aandacht nodig",
-    "improving": "Verbetert",
+    "testsImproving": "Tests beter",
+    "trendBetter_one": "{{n}} van {{count}} test beter",
+    "trendBetter_other": "{{n}} van {{count}} tests beter",
+    "trendWorse_one": "{{n}} van {{count}} test slechter",
+    "trendWorse_other": "{{n}} van {{count}} tests slechter",
+    "trendNone_one": "Geen duidelijke verandering ({{count}} test)",
+    "trendNone_other": "Geen duidelijke verandering ({{count}} tests)",
     "roster": "Atleten",
     "sortedBy": "Wie aandacht nodig heeft, komt eerst.",
     "filterAttention": "Alleen gemarkeerd",
@@ -546,7 +560,7 @@
       "thin_data": "Weinig data",
       "no_assessment": "Nog geen meting"
     },
-    "method": "De trend is een meerderheidsbeslissing over de tests waarvoor er überhaupt een te berekenen is — bewust geen gemiddelde van hellingen, omdat procent per 30 dagen over verschillende tests niet zinvol te middelen is. “Aandacht nodig” is geen oordeel over de persoon, maar een verwijzing naar een van de genoemde redenen. Een test telt alleen mee als de verandering groter is dan de eigen meetfout.",
+    "method": "Bij de trend staat in hoeveel tests de prestatie sterker is veranderd dan de gebruikelijke schommeling. KYDON noemt geen algemene richting: bij veel tests levert het toeval alleen al enkele veranderingen op. “Aandacht nodig” is geen oordeel over de persoon, maar een verwijzing naar een van de genoemde redenen.",
     "soloTitle": "Trainersmodus staat uit",
     "soloBody": "Dit gedeelte toont meerdere getrainde atleten naast elkaar. In de solomodus zou het een tabel met precies één rij zijn — het dashboard zegt dat beter.",
     "switchMode": "Modus wijzigen",
@@ -3164,7 +3178,7 @@
       "development": "Hoe heeft deze test zich ontwikkeld?",
       "changed": "Wat is aantoonbaar veranderd?",
       "overdue": "Wat is te laat?",
-      "whyUnchanged": "Waarom geldt deze test als ongewijzigd?",
+      "whyUnchanged": "Waarom is er bij deze test geen verandering aantoonbaar?",
       "missing": "Wat ontbreekt nog?",
       "methods": "Zijn mijn metingen vergelijkbaar?",
       "confidence": "Hoe betrouwbaar zijn de gegevens?"
@@ -3188,7 +3202,7 @@
       "errorUnknown": "De meetfout is onbekend ({{points}} meetpunten), een verandering is nog niet te duiden.",
       "change": "Berekende verandering: {{amount}} {{unit}}.",
       "withinNoise": "De verandering van {{amount}} {{unit}} ligt onder de grens van {{limit}} {{unit}}. De grens is geschat uit je eigen metingen ervoor ({{points}} meetpunten met deze).",
-      "notUnchanged": "Deze test geldt niet als ongewijzigd: {{amount}} {{unit}} verandering.",
+      "notUnchanged": "Bij deze test is een verandering aantoonbaar: {{amount}} {{unit}}.",
       "noDiscipline": "Er is geen discipline gekozen, dus er is geen lijst met ontbrekende tests.",
       "coverage": "{{measured}} van {{total}} tests van de discipline zijn gemeten.",
       "missingTest": "Ontbreekt: {{name}}",
@@ -6396,10 +6410,10 @@
     "notMeasured": "niet gemeten",
     "unnamed": "Oefening zonder naam",
     "change": {
-      "higher": "hoger dan de vorige vergelijkbare set: +{{pct}} % (aantoonbaar vanaf {{min}} %)",
-      "lower": "lager dan de vorige vergelijkbare set: −{{pct}} % (aantoonbaar vanaf {{min}} %)",
-      "within_noise": "gelijk aan de vorige vergelijkbare set – binnen de meetfout (aantoonbaar vanaf {{min}} %)",
-      "unknown_error": "Een verandering is pas vanaf vijf vergelijkbare sets te beoordelen"
+      "higher": "hoger dan op de vorige meetdag: +{{pct}} % (aantoonbaar vanaf {{min}} %)",
+      "lower": "lager dan op de vorige meetdag: −{{pct}} % (aantoonbaar vanaf {{min}} %)",
+      "within_noise": "geen verschil met de vorige meetdag aantoonbaar (aantoonbaar vanaf {{min}} %)",
+      "unknown_error": "Een verandering is pas vanaf vijf dagen met vergelijkbare sets te beoordelen"
     }
   },
   "calib": {
@@ -6634,6 +6648,16 @@
     "action": "Ook rusttijden en inspanningsdoelen kunnen ontbreken. De oorzaak was een eerdere fout bij het opslaan. Er is niets verwijderd. Maak het plan opnieuw aan vanuit de bibliotheek."
   },
   "development": {
+    "confirmation": {
+      "pending": "Nog niet bevestigd. Pas de volgende meting op een andere dag laat zien of het verschil blijft.",
+      "confirmed": "Bevestigd: ook samen met de volgende meting is het verschil groter dan je gebruikelijke variatie.",
+      "not_confirmed": "Niet bevestigd: samen met de volgende meting is het verschil niet meer groter dan de gebruikelijke variatie. Een kleine verandering kan er toch zijn."
+    },
+    "previousConfirmation": {
+      "confirmed": "De vorige meting lag buiten je gebruikelijke variatie. Samen met deze meting is dat bevestigd.",
+      "not_confirmed": "De vorige meting lag buiten je gebruikelijke variatie. Samen met deze meting is dat niet bevestigd."
+    },
+    "deviceMissing": "Apparaat niet vermeld. Een ander apparaat zou hier op een verandering lijken. Vermeld het apparaat voortaan bij de meting.",
     "literatureMissing": "Voor deze test is een gepubliceerde meetfout bekend. Die geldt hier nog niet, omdat deze gegevens ontbreken: {{list}}. Zodra er genoeg eigen metingen zijn, telt je eigen spreiding.",
     "literatureGap": {
       "method": "meetmethode",
@@ -6703,7 +6727,8 @@
       "too_few_one": "Of dit meer is dan dagvorm, is nog open. Na {{count}} meting meer is het te schatten.",
       "too_few_other": "Of dit meer is dan dagvorm, is nog open. Na {{count}} metingen meer is het te schatten.",
       "same_day": "Meerdere metingen zijn van dezelfde dag. Ze laten niet zien hoe sterk je waarden van dag tot dag variëren.",
-      "equipment": "Het apparaat is een ander dan eerder. Het verschil kan aan het apparaat liggen.",
+      "equipment": "Het apparaat is een ander dan eerder of is maar bij één van de metingen vermeld. Het verschil kan aan het apparaat liggen.",
+      "attempts": "Het aantal pogingen is anders dan eerder. Meer pogingen geven vaak een betere beste waarde, ook zonder vooruitgang.",
       "no_scatter": "Tot nu toe was de waarde altijd dezelfde. Dat laat niet zien hoe sterk je waarden variëren."
     },
     "bestNote": "Alleen de afstand, geen oordeel: naast een record lijkt ook een gewone meting zwakker.",
@@ -6971,7 +6996,7 @@
     "development": "Ontwikkeling",
     "improved": "Verbeterd",
     "declined": "Verslechterd",
-    "stable": "Stabiel",
+    "stable": "Geen duidelijke verandering",
     "insufficient": "Nog te weinig metingen",
     "first": "Eerste",
     "latest": "Laatste",
@@ -7034,7 +7059,9 @@
     "efficiency_gain": "{{change}} meer output bij {{rpeDelta}} punten lagere ervaren inspanning",
     "threshold": "Een verandering wordt pas genoemd als ze groter is dan je eigen gebruikelijke variatie in deze test. Daarvoor zijn minstens vijf vergelijkbare metingen nodig. Deze drempel is een keuze van de app.",
     "regressionTitle": "Grootste achteruitgang",
-    "regressionNeutral": "Een achteruitgang wordt hier net zo benoemd als een verbetering. Ze kan veel oorzaken hebben — dagvorm, ziekte, een trainingsblok met een ander accent."
+    "regressionNeutral": "Een achteruitgang wordt hier net zo benoemd als een verbetering. Ze kan veel oorzaken hebben — dagvorm, ziekte, een trainingsblok met een ander accent.",
+    "regressionCompared_one": "Vergeleken: de laatste meting van {{count}} test.",
+    "regressionCompared_other": "Vergeleken: telkens de laatste meting van {{count}} tests."
   },
   "analysisHome": {
     "eyebrow": "Analyse",

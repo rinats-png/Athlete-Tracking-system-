@@ -185,6 +185,7 @@ export function PerformanceScreen() {
               <>
                 <p className="font-display text-[22px] leading-tight font-semibold">{pick(getTest(change.slug)?.name, locale) ?? change.slug}</p>
                 <p className="text-[12px] text-ink-secondary">{t(`athleteToday.changes.verdict.${change.report.verdict}`)}</p>
+                <p className="text-[12px] text-ink-muted" data-testid="perf-change-counts">{t('change.counts', { ...today.changeCounts })}</p>
                 <Link to={`/verlauf/test/${change.slug}`} className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('performance.links.history')}</Link>
               </>
             ) : (

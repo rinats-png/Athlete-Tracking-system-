@@ -3,8 +3,8 @@ import { PUBLISHED_ERRORS, type PublishedError } from '@/data/measurementError'
 import type { ReferenceComparison } from '@/data/references'
 import { testTrend, type Tendency, type Trend } from '@/domain/analytics'
 import {
-  changeReport, type ChangeReport, comparisonWindow, COMPARISON_WINDOW, earlierComparable, judgeAgainst, MIN_POINTS_FOR_VERDICT, readingStep,
-  type ChangeJudgement, type ComparisonBase, type ErrorBasis, type NoVerdictReason } from '@/domain/change'
+  changeReport, type ChangeReport, type Confirmation, confirmationOf, deviceStated, onePerDay, comparisonWindow, COMPARISON_WINDOW, earlierComparable, judgeAgainst, MIN_POINTS_FOR_VERDICT, readingStep,
+  type ChangeJudgement, type ComparisonBase, type ErrorBasis, type JudgeOptions, type NoVerdictReason } from '@/domain/change'
 import { procedureKeys, statedMethod } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
 import { ratable, selectForResult, subjectOf, type Candidate, type RatingContext, type RatingGap, type RatingLevel } from '@/domain/referenceSelection'
@@ -91,6 +91,12 @@ export interface PerformanceAssessment {
     /** Fehlende Angaben, ohne die ein vorhandener Literaturwert nicht gelten darf; nur ohne Urteil gefüllt. */
     literatureMissing: LiteratureGap[]
   }
+  /** Ob das Urteil dieser Messung der nächsten standhält; null ohne «besser» oder «schlechter». */
+  confirmation: Confirmation | null
+  /** Was diese Messung aus dem Urteil über die davor macht. */
+  previousConfirmation: 'confirmed' | 'not_confirmed' | null
+  /** Ein Urteil bei gerätegebundenem Test ohne Geräteangabe: ein Wechsel fiele nicht auf. */
+  deviceMissing: boolean
   best: { isBest: boolean; value: number; /** Bisher beste, ohne diese Messung. */ before: number; performedAt: string } | null
   comparisons: ComparisonOption[]
   /** Die vergleichbare Reihe bis zu dieser Messung, für die Kurve. */
@@ -228,8 +234,11 @@ export function judgedBetween(results: StoredResult[], result: StoredResult, bas
 
 function personalJudge(results: StoredResult[], result: StoredResult, context: RatingContext, published?: PublishedError[]) {
   const earlier = result.score == null ? [] : earlierComparable(results, result)
-  return { sem: publishedErrorFor(result, context, earlier, published)?.sem ?? null }
+  return literatureJudge(publishedErrorFor(result, context, earlier, published))
 }
+
+/** Der Literaturwert mit seinen Grenzen: Freiheitsgrade der Stichprobe und längster Abstand der Termine. */
+const literatureJudge = (e: PublishedError | null): JudgeOptions => (e ? { sem: e.sem, semDf: e.sample - 1, semMaxDays: e.retestDays[1] } : {})
 
 export function assessPerformance(results: StoredResult[], result: StoredResult, options: AssessmentOptions = {}): PerformanceAssessment {
   const context = options.context ?? NO_PERSON
@@ -239,7 +248,7 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
   const earlier = result.score == null ? [] : earlierComparable(results, result)
   const count = earlier.length + 1
   const literature = publishedErrorFor(result, context, earlier, options.published)
-  const judge = { sem: literature?.sem ?? null }
+  const judge = literatureJudge(literature)
   const report = changeReport(results, result, judge)
   const previous = report.previous
   const series = [...earlier, result]
@@ -270,6 +279,9 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
       literature: report.basis === 'published' ? literature : null,
       literatureMissing: report.reason === 'too_few' ? missingForLiterature(result, context, earlier, options.published) : [],
     },
+    confirmation: confirmationOf(results, result, judge),
+    previousConfirmation: confirmedBefore(),
+    deviceMissing: decided != null && !deviceStated(result),
     best: best && { isBest, value: isBest ? score : (best.score as number), before: best.score as number, performedAt: isBest ? result.performedAt : best.performedAt },
     comparisons: comparisonsFor(),
     series: result.score == null ? [] : series,
@@ -277,6 +289,13 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
     conditions: changedConditions(result, previous),
     longGapDays: previous && (report.daysSincePrevious ?? 0) > resolveMaxAge(slug, options.maxAge ?? EMPTY_MAX_AGE).days ? report.daysSincePrevious : null,
     outlier: outlierIn(window, readingStep(slug)),
+  }
+
+  /** Hat DIESE Messung ein Urteil über die davor bestätigt oder nicht? */
+  function confirmedBefore(): PerformanceAssessment['previousConfirmation'] {
+    const before = onePerDay(earlier, result).at(-1)
+    const state = before && confirmationOf(results, before)
+    return state === 'confirmed' || state === 'not_confirmed' ? state : null
   }
 
   function comparisonsFor(): ComparisonOption[] {

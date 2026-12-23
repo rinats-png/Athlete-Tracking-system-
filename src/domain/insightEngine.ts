@@ -1,7 +1,7 @@
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { getTest } from '@/data/testCatalog'
-import { comparableResults, detectionLimit, directionOf, hasRatioScale, ownScatter, readingStep } from '@/domain/change'
+import { comparableResults, dailyResults, detectionLimit, deviceStated, directionOf, hasRatioScale, ownScatter, readingStep, underSameConditions } from '@/domain/change'
 import { overdueDecisions } from '@/domain/cockpit'
 import { assessQuality } from '@/domain/dataQuality'
 import { completeness, localDay, toDay } from '@/domain/diary'
@@ -302,7 +302,8 @@ const performanceRegression: InsightRule = {
   id: 'performance_regression',
   // 1.1.1: Median bei gerader Anzahl als Mittel der beiden mittleren (vorher der obere).
   // 1.2.0: Schwelle aus change.ts (t statt 1,96, mindestens ein Ableseschritt).
-  version: '1.2.0',
+  // 1.3.0: je Tag eine Messung, nur dasselbe, bei gerätegebundenen Tests angegebene Gerät und dieselbe Zahl der Versuche.
+  version: '1.3.0',
   category: 'performance',
   severity: 'notice',
   cooldownDays: 21,
@@ -310,8 +311,9 @@ const performanceRegression: InsightRule = {
     const hits: RuleHit[] = []
     for (const slug of new Set(ctx.results.map((r) => r.testSlug))) {
       const test = getTest(slug)
-      const series = seriesOf(ctx.results, slug).filter((r) => assessQuality(r, ctx.profile).status === 'valid')
-      if (!test || series.length < 6) continue
+      const valid = dailyResults(seriesOf(ctx.results, slug).filter((r) => assessQuality(r, ctx.profile).status === 'valid'))
+      const series = underSameConditions(valid, valid.at(-1))
+      if (!test || series.length < 6 || !deviceStated(series[0])) continue
       const recent = series.slice(-2)
       // Die Schwankung aus der Zeit DAVOR: ein echter Rückgang soll seine
       // eigene Schwelle nicht anheben.

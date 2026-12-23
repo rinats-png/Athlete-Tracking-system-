@@ -525,12 +525,26 @@
     "forRounds_one": "für {{count}} Runde",
     "forRounds_other": "für {{count}} Runden"
   },
+  "cockpit": {
+    "effect": {
+      "observed": "davor Ø {{before}}, danach Ø {{after}} ({{pct}} % Unterschied). Diese Werte hängen von Tag zu Tag zusammen. Das ist eine Beobachtung, kein Nachweis einer Wirkung."
+    }
+  },
+  "change": {
+    "counts": "Beurteilte Tests – besser: {{better}} von {{count}}, schlechter: {{worse}} von {{count}}."
+  },
   "coachDash": {
     "intro": "Eine Zeile je Athlet, sortiert nach Aufmerksamkeitsbedarf. Die Liste soll die Arbeit vorgeben, nicht das Alphabet.",
     "athletes": "Athleten",
     "thisMonth": "Diagnostiken diesen Monat",
     "needsAttention": "Braucht Aufmerksamkeit",
-    "improving": "Steigend",
+    "testsImproving": "Tests besser",
+    "trendBetter_one": "{{n}} von {{count}} Test besser",
+    "trendBetter_other": "{{n}} von {{count}} Tests besser",
+    "trendWorse_one": "{{n}} von {{count}} Test schlechter",
+    "trendWorse_other": "{{n}} von {{count}} Tests schlechter",
+    "trendNone_one": "Keine klare Veränderung ({{count}} Test)",
+    "trendNone_other": "Keine klare Veränderung ({{count}} Tests)",
     "roster": "Athleten",
     "sortedBy": "Wer Aufmerksamkeit braucht, steht oben.",
     "filterAttention": "Nur markierte",
@@ -546,7 +560,7 @@
       "thin_data": "Datenlage dünn",
       "no_assessment": "Noch keine Messung"
     },
-    "method": "Der Trend ist ein Mehrheitsentscheid über die Tests, für die sich überhaupt einer rechnen lässt — bewusst kein Mittelwert der Steigungen, weil sich Prozent je 30 Tage über verschiedene Tests nicht sinnvoll mitteln lassen. «Braucht Aufmerksamkeit» ist keine Bewertung der Person, sondern ein Hinweis auf einen der genannten Gründe. Ein Test zählt nur, wenn seine Veränderung über dem eigenen Messfehler liegt.",
+    "method": "Beim Verlauf steht, in wie vielen Tests sich die Leistung stärker verändert hat als die übliche Schwankung. Eine Gesamtrichtung nennt KYDON nicht: Bei vielen Tests zeigt schon der Zufall einzelne Veränderungen. «Braucht Aufmerksamkeit» ist keine Bewertung der Person, sondern ein Hinweis auf einen der genannten Gründe.",
     "soloTitle": "Trainermodus nicht aktiv",
     "soloBody": "Dieser Bereich zeigt mehrere betreute Athleten nebeneinander. Im Einzelmodus stünde hier eine Tabelle mit genau einer Zeile — das Dashboard sagt dasselbe besser.",
     "switchMode": "Modus umstellen",
@@ -3164,7 +3178,7 @@
       "development": "Wie hat sich dieser Test entwickelt?",
       "changed": "Was hat sich belegt verändert?",
       "overdue": "Was ist überfällig?",
-      "whyUnchanged": "Warum gilt dieser Test als unverändert?",
+      "whyUnchanged": "Warum ist bei diesem Test keine Veränderung erkennbar?",
       "missing": "Was fehlt noch?",
       "methods": "Sind meine Messungen vergleichbar?",
       "confidence": "Wie sicher ist die Datenlage?"
@@ -3188,7 +3202,7 @@
       "errorUnknown": "Die Messschwankung ist unbekannt ({{points}} Messpunkte), eine Änderung lässt sich noch nicht einordnen.",
       "change": "Rechnerische Änderung: {{amount}} {{unit}}.",
       "withinNoise": "Die Änderung von {{amount}} {{unit}} liegt unter der Grenze von {{limit}} {{unit}}. Die Grenze ist aus deinen eigenen Messungen davor geschätzt ({{points}} Messpunkte mit dieser).",
-      "notUnchanged": "Dieser Test gilt nicht als unverändert: {{amount}} {{unit}} Änderung.",
+      "notUnchanged": "Bei diesem Test ist eine Veränderung erkennbar: {{amount}} {{unit}}.",
       "noDiscipline": "Es ist keine Disziplin gewählt, daher gibt es keine Liste fehlender Tests.",
       "coverage": "{{measured}} von {{total}} Tests der Disziplin sind gemessen.",
       "missingTest": "Fehlt: {{name}}",
@@ -6396,10 +6410,10 @@
     "notMeasured": "nicht gemessen",
     "unnamed": "Übung ohne Namen",
     "change": {
-      "higher": "höher als im vergleichbaren Satz davor: +{{pct}} % (erkennbar ab {{min}} %)",
-      "lower": "niedriger als im vergleichbaren Satz davor: −{{pct}} % (erkennbar ab {{min}} %)",
-      "within_noise": "wie im vergleichbaren Satz davor – im Messfehler (erkennbar ab {{min}} %)",
-      "unknown_error": "Veränderung erst ab fünf vergleichbaren Sätzen einzuordnen"
+      "higher": "höher als am letzten Messtag davor: +{{pct}} % (erkennbar ab {{min}} %)",
+      "lower": "niedriger als am letzten Messtag davor: −{{pct}} % (erkennbar ab {{min}} %)",
+      "within_noise": "kein Unterschied zum letzten Messtag davor erkennbar (erkennbar ab {{min}} %)",
+      "unknown_error": "Veränderung erst ab fünf Tagen mit vergleichbaren Sätzen einzuordnen"
     }
   },
   "calib": {
@@ -6634,6 +6648,16 @@
     "action": "Auch Pausen und Anstrengungsvorgaben können fehlen. Ursache war ein früherer Fehler beim Speichern. Nichts wurde gelöscht. Lege den Plan neu aus der Bibliothek an."
   },
   "development": {
+    "confirmation": {
+      "pending": "Noch nicht bestätigt. Erst die nächste Messung an einem anderen Tag zeigt, ob der Unterschied bleibt.",
+      "confirmed": "Bestätigt: Auch zusammen mit der nächsten Messung ist der Unterschied grösser als deine übliche Schwankung.",
+      "not_confirmed": "Nicht bestätigt: Zusammen mit der nächsten Messung ist der Unterschied nicht mehr grösser als die übliche Schwankung. Eine kleine Veränderung kann es trotzdem geben."
+    },
+    "previousConfirmation": {
+      "confirmed": "Die Messung davor lag ausserhalb deiner üblichen Schwankung. Zusammen mit dieser Messung ist das bestätigt.",
+      "not_confirmed": "Die Messung davor lag ausserhalb deiner üblichen Schwankung. Zusammen mit dieser Messung ist das nicht bestätigt."
+    },
+    "deviceMissing": "Gerät nicht angegeben. Ein Gerätewechsel würde hier wie eine Veränderung aussehen. Gib das Gerät künftig bei der Messung an.",
     "literatureMissing": "Für diesen Test gibt es einen veröffentlichten Messfehler. Er gilt hier noch nicht, weil diese Angaben fehlen: {{list}}. Sobald genug eigene Messungen da sind, zählt deine eigene Schwankung.",
     "literatureGap": {
       "method": "Messverfahren",
@@ -6703,7 +6727,8 @@
       "too_few_one": "Ob das mehr ist als Tagesform, ist offen. Nach {{count}} weiteren Messung lässt es sich schätzen.",
       "too_few_other": "Ob das mehr ist als Tagesform, ist offen. Nach {{count}} weiteren Messungen lässt es sich schätzen.",
       "same_day": "Mehrere Messungen sind vom selben Tag. Wie stark deine Werte von Tag zu Tag schwanken, lässt sich daraus nicht sagen.",
-      "equipment": "Das Gerät ist ein anderes als davor. Der Unterschied kann am Gerät liegen.",
+      "equipment": "Das Gerät ist ein anderes als davor oder nur bei einer Messung angegeben. Der Unterschied kann am Gerät liegen.",
+      "attempts": "Die Zahl der Versuche ist eine andere als davor. Mehr Versuche ergeben oft einen besseren Bestwert, auch ohne Fortschritt.",
       "no_scatter": "Bisher kam immer derselbe Wert heraus. Wie stark deine Werte schwanken, lässt sich daraus nicht sagen."
     },
     "bestNote": "Nur der Abstand, kein Urteil: Neben einem Bestwert sieht auch eine normale Messung schwächer aus.",
@@ -6971,7 +6996,7 @@
     "development": "Entwicklung",
     "improved": "Verbessert",
     "declined": "Verschlechtert",
-    "stable": "Stabil",
+    "stable": "Keine klare Veränderung",
     "insufficient": "Noch zu wenige Messungen",
     "first": "Erste",
     "latest": "Letzte",
@@ -7034,7 +7059,9 @@
     "efficiency_gain": "{{change}} mehr Leistung bei {{rpeDelta}} Punkten weniger empfundener Anstrengung",
     "threshold": "Genannt wird eine Veränderung erst, wenn sie grösser ist als deine eigene übliche Schwankung in diesem Test. Dafür braucht es mindestens fünf vergleichbare Messungen. Diese Schwelle ist eine Festlegung der App.",
     "regressionTitle": "Grösste Verschlechterung",
-    "regressionNeutral": "Eine Verschlechterung wird hier genauso benannt wie eine Verbesserung. Sie kann viele Gründe haben — Tagesform, Krankheit, ein Trainingsblock mit anderem Schwerpunkt."
+    "regressionNeutral": "Eine Verschlechterung wird hier genauso benannt wie eine Verbesserung. Sie kann viele Gründe haben — Tagesform, Krankheit, ein Trainingsblock mit anderem Schwerpunkt.",
+    "regressionCompared_one": "Verglichen: die letzte Messung aus {{count}} Test.",
+    "regressionCompared_other": "Verglichen: jeweils die letzte Messung aus {{count}} Tests."
   },
   "analysisHome": {
     "eyebrow": "Analyse",

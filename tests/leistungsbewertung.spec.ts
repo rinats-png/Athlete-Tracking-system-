@@ -55,8 +55,8 @@ function series(slug: string, values: number[], over: (i: number) => Partial<Sto
 /** Bestandseinträge, als erfasste die App Verfahren und Ausführung: prüft Gruppe und Rechnung für sich. */
 const CAPTURED = PUBLISHED_ERRORS.map((e) => ({ ...e, procedure: { ...e.procedure, variant: {} } }))
 const stated = (method: string) => () => ({ protocol: { version: null, method, tester: '', deviation: '', abortReason: '', invalidAttempts: [] } }) as unknown as Partial<StoredResult>
-const ift = (values: number[]) => series('ift_30_15', values, stated('audio_protocol'))
-const burpee = (values: number[]) => series('burpee_test_3min', values, stated('rep_count'))
+const ift = (values: number[]) => series('ift_30_15', values, stated('audio_protocol'), 7)
+const burpee = (values: number[]) => series('burpee_test_3min', values, stated('rep_count'), 7)
 
 const last = <T,>(xs: T[]): T => xs[xs.length - 1]
 const assess = (rs: StoredResult[], r: StoredResult = last(rs)): PerformanceAssessment => assessPerformance(rs, r)
@@ -209,16 +209,16 @@ test.describe('Belastbar nur mit Grundlage', () => {
 
   test('ein Literaturwert zählt nur zweitgelesen und nur, wenn Alter, Geschlecht und Sportart passen', () => {
     const footballer = person({ sex: 'male', birthDate: '2006-06-01', disciplineIds: ['football'] })
-    const rs = ift([18, 18, 19])
+    const rs = ift([18, 18, 19.5])
     // Die Quelle misst nach Eingewöhnung: erst die dritte Messung bekommt ein Urteil.
     expect(assessPerformance(ift([18, 19]), last(ift([18, 19])), { context: footballer, published: CAPTURED }).reliable).toMatchObject({ verdict: null, literature: null })
     const at = (context: RatingContext, results = rs, published: PublishedError[] = CAPTURED) => assessPerformance(results, last(results), { context, published }).reliable
 
-    // 1,96 · √2 · 0,35 = 0,97 km/h.
+    // t bei 19 Freiheitsgraden (Stichprobe 20): 2,093 · √2 · 0,35 = 1,04 km/h.
     const a = at(footballer)
     expect(a).toMatchObject({ verdict: 'better', basis: 'published', comparedTo: 'previous', literature: { id: 'ift_cheng_2025', sample: 20 } })
-    expect(a.detectable!).toBeCloseTo(0.97, 2)
-    expect(at(footballer, ift([18, 18, 18.5])).verdict).toBe('within_noise')
+    expect(a.detectable!).toBeCloseTo(1.04, 2)
+    expect(at(footballer, ift([18, 18, 19])).verdict).toBe('within_noise')
 
     const none = { verdict: null, reason: 'too_few', literature: null }
     expect(at(person({ ...footballer, sex: 'female' })), 'Frau').toMatchObject(none)
@@ -228,7 +228,7 @@ test.describe('Belastbar nur mit Grundlage', () => {
     expect(at(person({ ...footballer, disciplineIds: ['handball'] })), 'andere Sportart').toMatchObject(none)
     expect(at(footballer, rs, CAPTURED.map((e) => ({ ...e, review: 'einfach_gelesen' as const }))), 'nur einmal gelesen').toMatchObject(none)
     // So, wie die App heute misst, sind Verfahren und Ausführung unbekannt.
-    expect(at(footballer, series('ift_30_15', [18, 18, 19]), PUBLISHED_ERRORS), 'Bestand').toMatchObject(none)
+    expect(at(footballer, series('ift_30_15', [18, 18, 19.5]), PUBLISHED_ERRORS), 'Bestand').toMatchObject(none)
   })
 
   test('Burpee: erst nach Eingewöhnung und nur auf dem Niveau der Quelle', () => {
@@ -238,12 +238,13 @@ test.describe('Belastbar nur mit Grundlage', () => {
         context: person({ sex: 'female', birthDate: '2003-06-01', mainSport: { performanceLevel: level } as RatingContext['mainSport'] }),
       }).reliable
     expect(at([70, 80], 'elite')).toMatchObject({ verdict: null, reason: 'too_few' })
-    expect(at([70, 72, 80], 'elite')).toMatchObject({ verdict: 'better', basis: 'published' })
-    expect(at([70, 72, 79], 'elite').verdict).toBe('within_noise')
-    expect(at([70, 72, 80], 'amateur')).toMatchObject({ verdict: null, reason: 'too_few' })
-    expect(at([70, 72, 80], null).verdict).toBeNull()
+    // 2,093 · √2 · 2,8 = 8,3 Wiederholungen.
+    expect(at([70, 72, 81], 'elite')).toMatchObject({ verdict: 'better', basis: 'published' })
+    expect(at([70, 72, 80], 'elite').verdict).toBe('within_noise')
+    expect(at([70, 72, 81], 'amateur')).toMatchObject({ verdict: null, reason: 'too_few' })
+    expect(at([70, 72, 81], null).verdict).toBeNull()
     // Unter 17 wurde niemand untersucht (Einschluss 17–40 Jahre).
-    const rs16 = burpee([70, 72, 80])
+    const rs16 = burpee([70, 72, 81])
     expect(assessPerformance(rs16, last(rs16), { published: CAPTURED, context: person({ sex: 'female', birthDate: '2010-06-01', mainSport: { performanceLevel: 'elite' } as RatingContext['mainSport'] }) }).reliable.verdict).toBeNull()
   })
 
