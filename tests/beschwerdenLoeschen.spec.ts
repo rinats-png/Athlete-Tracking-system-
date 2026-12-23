@@ -197,3 +197,50 @@ test('P3: Eigener Bestand, zweites Gerät: ändert der Abgleich nur `createdAt` 
   await blocked(page, true)
   await context.close()
 })
+
+test('P4: Ist die gezeigte Meldung inzwischen verdrängt, geht die Frage zur nächsten über, statt nichts zu tun', async ({ page }) => {
+  await seed(page, [block(false)])
+  const me = (await read(page, STORE)).activeAthleteId
+  const list = Array.from({ length: 20 }, (_, i) => report(`r-${i + 1}`, me, '00000000-0000-4000-8000-000000000001', { title: `Einheit ${i + 1}` }))
+  await put(page, REPORTS, list)
+  await page.goto('/')
+  const ask = page.getByTestId('report-ask')
+  await expect(ask).toContainText('Einheit 1')
+  // Ein zweiter Tab merkt die 21.: die älteste fällt weg.
+  const other = await page.context().newPage()
+  await other.goto('/profil')
+  await put(other, REPORTS, [...list.slice(1), report('r-21', me, '00000000-0000-4000-8000-000000000001', { title: 'Einheit 21' })])
+  await expect(ask).toContainText('Einheit 2')
+  await page.getByTestId('report-rpe-6').click()
+  await expect(ask).toContainText('Einheit 3')
+  expect((await ids(page)).length).toBe(19)
+})
+
+test('P4: Auch ohne Meldung über die Änderung tut der Tipp nicht einfach nichts', async ({ page }) => {
+  await seed(page, [block(false)])
+  const me = (await read(page, STORE)).activeAthleteId
+  const list = [1, 2].map((i) => report(`r-${i}`, me, '00000000-0000-4000-8000-000000000001', { title: `Einheit ${i}` }))
+  await put(page, REPORTS, list)
+  await page.goto('/')
+  const ask = page.getByTestId('report-ask')
+  await expect(ask).toContainText('Einheit 1')
+  // Im selben Fenster ohne Ereignis, wie ein Schreiben vor dem Zuhören.
+  await put(page, REPORTS, list.slice(1))
+  await page.getByTestId('report-rpe-6').click()
+  await expect(ask).toContainText('Einheit 2')
+})
+
+test('P5: Zwei Athleten mit gleichem createdAt, beide umbenannt: jede Meldung bleibt bei ihrer Person', async ({ browser }) => {
+  test.setTimeout(90_000)
+  const server = new FakeServer()
+  for (const id of ['athlete-1', 'a-zwei']) server.documents.push({ owner_id: USER, athlete_id: id, schema_version: CURRENT_SCHEMA_VERSION, document: {}, device_id: 'fremd', deleted_at: AT })
+  const store = filledStore()
+  store.athletes.push({ ...structuredClone(store.athletes[0]), id: 'a-zwei', name: 'Zweite Person', isSelf: false })
+  const { context, page } = await device(browser, server, store, { [REPORTS]: JSON.stringify([report('eins', 'athlete-1', USER), report('zwei', 'a-zwei', USER)]), 'kydon.sensitive.consent.v1': CONSENT })
+  await syncRun(page)
+  const athletes = (await read(page, STORE)).athletes
+  const of = (second: boolean) => athletes.find((a: Any) => (a.name === 'Zweite Person') === second).id
+  expect([of(false), of(true)]).not.toContain('athlete-1')
+  expect((await read(page, REPORTS)).map((r: Any) => [r.id, r.athleteId])).toEqual([['eins', of(false)], ['zwei', of(true)]])
+  await context.close()
+})

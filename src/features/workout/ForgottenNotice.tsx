@@ -67,7 +67,9 @@ function PendingAsk() {
   const answer = (rpe: number) => {
     const { athlete, block } = find(open)
     const all = readPendingReports()
-    if (!athlete || !block || !all.some((r) => r.id === open.id)) return
+    // Inzwischen verdrängt oder anderswo beantwortet: die nächste zeigen.
+    if (!all.some((r) => r.id === open.id)) return setList(ownPendingReports())
+    if (!athlete || !block) return
     writePendingReports(all.filter((r) => r.id !== open.id))
     const workout = athlete.workouts.find((w) => w.id === open.workoutId)
     if (workout) saveWorkout({ ...workout, rpe }, { athleteId: athlete.id })

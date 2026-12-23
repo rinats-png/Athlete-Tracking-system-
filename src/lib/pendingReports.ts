@@ -41,20 +41,19 @@ export function writePendingReports(list: PendingReport[]): void {
 }
 
 /**
- * Der Abgleich hat Athleten eine neue Kennung gegeben (`separate` in
- * `lib/supabase/sync.ts`): Meldungen und laufende Einheit ziehen mit. Erkannt
- * an `createdAt`, das dabei bleibt; nur bei eindeutigem Nachfolger.
+ * Der Abgleich hat Athleten eine neue Kennung gegeben (`renamed`: alt → neu aus
+ * `separate` in `lib/supabase/sync.ts`): Meldungen und laufende Einheit ziehen mit.
  *
  * `ownPool`: im eigenen Bestand ist dieselbe Kennung dieselbe Person; gibt der
  * Abgleich ihr ein anderes `createdAt`, zieht auch das nach. Im Team nie — dort
  * ist es jemand anderes. Der Hinweis nach dem Sichern trägt keine Kennung.
  */
-export function followRenamedAthletes(before: Person[], after: Person[], ownPool: boolean): void {
+export function followRenamedAthletes(before: Person[], after: Person[], renamed: ReadonlyMap<string, string>, ownPool: boolean): void {
   const moved: [Person, Person][] = []
   for (const a of before) {
     if (after.some((x) => x.id === a.id && x.createdAt === a.createdAt)) continue
-    const renamed = after.filter((x) => x.createdAt === a.createdAt && !before.some((b) => b.id === x.id))
-    const next = renamed.length === 1 ? renamed[0] : ownPool ? after.find((x) => x.id === a.id) : undefined
+    const id = renamed.get(a.id) ?? (ownPool ? a.id : undefined)
+    const next = after.find((x) => x.id === id)
     if (next) moved.push([a, next])
   }
   const to = (x: Owned) => moved.find(([a]) => samePerson(x, a))?.[1]
@@ -83,7 +82,20 @@ export function forgetReports(athlete?: Person): void {
   if (notice && mine(notice.owner)) writeAutoSaved(null)
 }
 
+/**
+ * Ruft `fn` auch gleich beim Anmelden (ein Schreiben zwischen erstem Zeichnen
+ * und Zuhören ginge sonst verloren) und bei Änderungen aus einem anderen Tab:
+ * sonst zeigt die Frage eine Meldung, die die Obergrenze schon verdrängt hat.
+ */
 export function onPendingReportsChange(fn: () => void): () => void {
+  const storage = (e: StorageEvent) => {
+    if (e.key === KEY) fn()
+  }
   window.addEventListener(EVENT, fn)
-  return () => window.removeEventListener(EVENT, fn)
+  window.addEventListener('storage', storage)
+  fn()
+  return () => {
+    window.removeEventListener(EVENT, fn)
+    window.removeEventListener('storage', storage)
+  }
 }
