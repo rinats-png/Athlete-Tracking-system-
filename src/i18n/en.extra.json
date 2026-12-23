@@ -3512,7 +3512,10 @@
     "startNote": "You come back here afterwards; the session is logged here, once.",
     "goNext": "Next: following block",
     "goOn": "Continue full screen",
-    "switchLocked": "Sets ticked or duration measured: to switch, finish this session first or untick the sets."
+    "switchLocked": "Sets ticked or duration measured: to switch, finish this session first or untick the sets.",
+    "viewedPain": "A complaint is ticked for “{{title}}”, and that session is not saved yet. KYDON does not carry it over to the session shown.",
+    "viewedPainKeep": "Record the complaint anyway",
+    "viewedPainKept": "Recorded without a session, on this device only. Increases are blocked here for 14 days."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4816,7 +4819,8 @@
       "title": "Already running: {{title}}",
       "body": "Carry on there — or discard it and start fresh here.",
       "continue": "Carry on there",
-      "replace": "Discard and start here"
+      "replace": "Discard and start here",
+      "absent": "It belongs to a person who is not available here right now. “Discard and start here” deletes their sets and entries, including a ticked complaint."
     },
     "focus": {
       "exercise": "Exercise {{n}} of {{of}}",
@@ -5044,12 +5048,12 @@
         "combat": "Combat sports"
       },
       "about": {
-        "steady_60_60": "Every round at the same pace. The study was done on a bike.",
+        "steady_60_60": "Experimental, not reviewed by experts. Studied in 12 healthy, active men aged 18 to 28, on a bike and under supervision. It has not been studied for others. Only on a bike or ergometer. Ride easily for about 10 minutes first. Ride hard, but so that you can keep every round the same, and keep pedalling very lightly in the rest. New to this? Start with fewer rounds.",
         "max_60_60": "As much as you can every round. Not the same as 60/60 steady.",
         "four_by_four": "Four long intervals with three easy minutes between. These times appear in studies.",
         "sit_30_240": "Four sprints with long rests. Very hard, warm up well first. These times appear in studies.",
         "blocks_30_15": "Short effort, shorter rest. 30/15 and three minutes between blocks appear in studies. Rounds and blocks are our starting values.",
-        "sprints_30m": "Tap after each sprint, then the rest starts. The maximum time per sprint is our starting value.",
+        "sprints_30m": "Experimental, not reviewed by experts. Studied almost only in trained team-sport athletes. It has not been studied for untrained people. Only if you already train sprints. Warm up thoroughly first, with several runs that get faster. Level ground with good grip and more than 10 metres to slow down after the finish. Start from alternate ends. Put the phone down or let someone else tap: tap after each sprint, then the rest starts. You can make it longer. The maximum time per sprint is our starting value.",
         "for_time": "The clock counts up until every round is tapped.",
         "ladder": "One exercise, the reps go up and back down.",
         "box_bursts": "Five seconds of fast punches on the bag, fifteen seconds easy.",
@@ -5126,7 +5130,23 @@
       "tapRun": "Run done",
       "runMetres": "Run distance per round (m)",
       "openWork": "Work ends with a tap (sprint)",
-      "sprintMetres": "Distance per sprint (m)"
+      "sprintMetres": "Distance per sprint (m)",
+      "guard": {
+        "alsoPain": "Also stop immediately if you feel dizzy or have pain.",
+        "notToday": "Not with a fever, an infection or symptoms. With a heart condition, pregnancy or a medical ban on exercise, get medical clearance first. Everything here applies to the person who is training; KYDON only checks the selected profile.",
+        "ask": "Have you had any symptoms or pain in the last 14 days? Without your consent to health data, KYDON does not know. Your answer is not saved.",
+        "confirm": {
+          "steady": "I am warmed up and have no symptoms or pain.",
+          "sprint": "I am warmed up, have no symptoms or pain, and train sprints regularly."
+        },
+        "block": {
+          "birthDate": "This template only starts if your profile shows an age of 18 or over. Enter your date of birth. KYDON rule, not scientifically reviewed.",
+          "minor": "This template is only available from age 18. KYDON rule, not scientifically reviewed.",
+          "pain": "Locked: there were symptoms or pain in the last 14 days. KYDON rule, not scientifically reviewed. Even afterwards, KYDON does not tell you whether you are fit for load again.",
+          "ask": "Answer the question first.",
+          "confirm": "Confirm first, then you can start."
+        }
+      }
     },
     "punch": {
       "enable": "Count punches (microphone, preview)",
@@ -5233,7 +5253,14 @@
       "noSets": "Ended without ticked sets; the diary shows {{min}} min.",
       "askTitle": "Effort missing: {{title}} on {{day}}",
       "askBody": "You entered a complaint or feedback for this session. With your effort rating they are saved to the plan.",
-      "later": "Later"
+      "later": "Later",
+      "unansweredTitle": "Not answered: {{title}} on {{day}}",
+      "unansweredPain": "You had ticked a complaint. The block on increases applied for 14 days from that day and has ended. If the complaint persists, have it checked by a doctor.",
+      "unansweredNoPain": "No complaint was ticked. That does not mean there was none.",
+      "unansweredBody": "The effort rating has been missing for more than 14 days; KYDON will not ask again. Your entries are not saved in the plan, and the session does not count as complaint-free.",
+      "understood": "Got it",
+      "loose": "A complaint was ticked, but there is no saved session: KYDON does not assign it to any session. It is recorded on this device; increases are blocked here for 14 days.",
+      "looseTitle": "Opened session ended: {{title}}"
     },
     "unitSave": {
       "reportNoted": "You entered a complaint or feedback. This session slot is already done in the plan; so that they are not lost, they are added there. This needs your effort rating.",
@@ -7398,7 +7425,7 @@
       "studied": "This format appears in at least one study we read. That says nothing about whether it works.",
       "practice": "A method from sport or a rule book, or our own compilation; in that case the origin reads “our starting value”. This does not say that it works.",
       "configurable": "A neutral tool with starting values. The app prescribes no method, you set everything yourself.",
-      "experimental": "A template based on a study, not reviewed by experts. The operator therefore holds it back until it has been reviewed."
+      "experimental": "A template based on a study, not reviewed by experts. The operator decides for each one whether you can choose it yourself."
     },
     "origin": {
       "study": "from the source",

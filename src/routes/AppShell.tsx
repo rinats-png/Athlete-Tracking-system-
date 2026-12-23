@@ -49,6 +49,9 @@ const QuickTimerPanel = lazy(() => Promise.all([import('@/features/workout/Quick
  * nicht aus lokalem Zustand: nach einem Reload oder einem Deep Link stimmt er
  * deshalb sofort.
  */
+/** Mit Frage oder Hinweis. Ein bestätigter Hinweis zählt wieder, solange die Meldung frisch ist (Uhr richtiggestellt). */
+const askable = (r: { ask: boolean; noticed?: boolean; day: string }) => r.ask && (!r.noticed || Date.now() - Date.parse(r.day) < 16 * 86_400_000)
+
 export function AppShell() {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -72,8 +75,8 @@ export function AppShell() {
   useForgottenWorkout()
   const [autoSaved, setAutoSaved] = useState(() => readAutoSaved() != null)
   useEffect(() => onAutoSavedChange(() => setAutoSaved(readAutoSaved() != null)), [])
-  const [pendingAsk, setPendingAsk] = useState(() => ownPendingReports().some((r) => r.ask))
-  useEffect(() => onPendingReportsChange(() => setPendingAsk(ownPendingReports().some((r) => r.ask))), [])
+  const [pendingAsk, setPendingAsk] = useState(() => ownPendingReports().some(askable))
+  useEffect(() => onPendingReportsChange(() => setPendingAsk(ownPendingReports().some(askable))), [])
   const timer = useQuickTimer()
   const [timerOpen, setTimerOpen] = useQuickTimerOpen()
   // Auf dem eigenen Bildschirm der Einheit (und in der Zusammenfassung) braucht es die Leiste nicht.

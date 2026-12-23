@@ -51,6 +51,8 @@ export interface ActiveWorkout {
    * Zwischenständen: dann gilt der gerade gewählte Athlet.
    */
   athleteId?: string
+  /** `createdAt` dieses Athleten: `athlete-1` heisst in jedem Bestand so (`samePerson`). */
+  athleteCreatedAt?: string
   /**
    * Das Konto, das sie begonnen hat (`lib/deviceAccount`): was daraus als
    * Beschwerde auf dem Gerät bleibt, gehört nur ihm.
@@ -112,6 +114,7 @@ export function parseActiveWorkout(raw: unknown): ActiveWorkout | null {
     ...(validPlannedMin(o.plannedMin) ? { plannedMin: o.plannedMin } : {}),
     ...(typeof o.athleteId === 'string' && o.athleteId ? { athleteId: o.athleteId.slice(0, 80) } : {}),
     ...(typeof o.user === 'string' && o.user ? { user: o.user.slice(0, 80) } : {}),
+    ...(typeof o.athleteCreatedAt === 'string' && o.athleteCreatedAt ? { athleteCreatedAt: o.athleteCreatedAt.slice(0, 40) } : {}),
     ...parentOf(o.parent),
   }
 }
@@ -123,6 +126,23 @@ function parentOf(raw: unknown): { parent?: ActiveWorkout } {
 }
 
 /** Geplante Dauer in Minuten, 1..24 h. */
+/** Wem eine laufende Einheit oder eine gemerkte Meldung gehört. */
+export type Owned = { athleteId?: string; athleteCreatedAt?: string }
+export type Person = { id: string; createdAt: string }
+
+/**
+ * Dieselbe Person: Kennung UND Anlagezeitpunkt. Die Kennung allein genügt nicht
+ * (jeder frische Bestand heisst `athlete-1`). Ältere Einträge ohne
+ * `athleteCreatedAt` gelten weiter nach der Kennung.
+ */
+export const samePerson = (x: Owned, a: Person): boolean => x.athleteId === a.id && (!x.athleteCreatedAt || x.athleteCreatedAt === a.createdAt)
+
+/** Die Person des Eintrags liegt gerade nicht vor (anderer Bestand): nichts von ihm geht an jemand anderen. */
+export const personAbsent = (x: Owned, athletes: Person[]): boolean => !!x.athleteCreatedAt && !athletes.some((a) => samePerson(x, a))
+
+/** Setzt der gewählte Athlet diese Einheit fort? Ohne Kennung oder mit einer, die es nicht mehr gibt (Abgleich): ja. */
+export const continuedBy = (w: Owned, athleteId: string | null | undefined, athletes: Person[]): boolean => !personAbsent(w, athletes) && (w.athleteId == null || w.athleteId === athleteId || !athletes.some((a) => a.id === w.athleteId))
+
 export const validPlannedMin = (v: unknown): v is number => num(v) && v >= 1 && v <= MAX_PLANNED_MIN
 
 /** Laufzeit in Sekunden ohne Pausen. */

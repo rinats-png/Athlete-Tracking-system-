@@ -9,7 +9,7 @@ import { customSession, type FreePick } from '../src/domain/freeSession'
 import { exportPlan, importPlan, planFileLosses } from '../src/domain/planFile'
 import { saveAsTemplate } from '../src/domain/planLibrary'
 import { addDays, addExercise, addOwnSession, createOwnBlock, mondayOf, moveOccurrence, occurrences, overrideSession, setRotation, weekChecks } from '../src/domain/trainingBlock'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openDemo, PLAN_LIVE, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 
 /**
  * Regressionsfälle zu `docs/sprint/AUDIT-TRAINING.md`, T1–T11: erfasste
@@ -226,6 +226,7 @@ test.describe('T6: Export, Vorlage und Zuweisung verfälschen nichts', () => {
 
   test('Bildschirm: Bibliotheksplan exportieren, aus der Datei und aus der Vorlage wieder laden', async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    test.skip(PLAN_LIVE, 'braucht den Vorschaubau (ungeprüfte Pläne)')
     const p = index.plans.find((x) => x.plan_id === 'PLN_HYROX_BASE_8W')!
     const block = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b-lib', startDay: mondayOf(today()), now: new Date().toISOString(), disciplineId: null })
     const vorgaben = (b: StoredTrainingBlock) => b.sessions.map((x) => ({ day: x.day, week: x.weekFrom, kind: x.kind, title: x.title, minutes: x.plannedDurationMin, blocks: x.blocks }))

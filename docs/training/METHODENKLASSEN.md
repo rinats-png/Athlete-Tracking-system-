@@ -18,7 +18,7 @@ Alle 50 Einträge tragen die Kennzeichnung in der App: 34 im Code (19 Uhrformate
 
 Es zählt, was die App **anbietet**, nicht der Name. Geprüft wird in dieser Reihenfolge; die erste zutreffende Klasse gilt.
 
-1. **Experimentell:** Vorlage nach einer Studie, fachlich nicht geprüft, darum vom Betreiber bis zur Prüfung zurückgehalten. Genau 17, 20 und 63.
+1. **Experimentell:** Vorlage nach einer Studie, fachlich nicht geprüft, der Betreiber entscheidet je Vorlage, ob sie wählbar ist (Merkmal `released`, fehlt es, ist sie zu). Genau 17, 20 und 63. Das Öffnen ändert weder Klasse noch Prüfstatus.
 2. **Konfigurierbar:** neutrales Werkzeug. Die App sagt nur, wie es bedient wird, und nennt keine Methode als Vorgabe. Die Werte sind Startwerte. Das gilt auch, wenn es zu dem Werkzeug Studien gibt.
 3. **Belegt:** Alle fünf Punkte sind erfüllt.
    - Eine gelesene systematische Übersicht oder Metaanalyse kontrollierter Studien stützt die Wirkung, oder mindestens drei unabhängige kontrollierte Studien. Eine Einzelstudie genügt nie.

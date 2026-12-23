@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { lockedUnitPath } from '@/domain/selfMadePlan'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -27,6 +27,11 @@ import { PunchCounter } from './PunchCounter'
 import { ClockFormats, clockPresetIds, FightFields, selectableClockIds } from './ClockFormats'
 import type { SummaryState } from './WorkoutSummaryScreen'
 import { localDay } from '@/domain/diary'
+import { painRecently } from '@/domain/adaptation'
+import { clockStartBlock } from '@/domain/clockGuard'
+import { painKnownHere } from '@/features/plan/PainUnknownNote'
+import { useLockBlocks } from '@/features/plan/useLockBlocks'
+import { ClockGuardPanel, NO_ANSWERS } from './ClockGuardPanel'
 
 /**
  * Rundenuhr (Mockup «Rundenuhr im Querformat lesbar»): ein Motor für Runden,
@@ -88,7 +93,7 @@ export function ClockScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { logFreeSession, trainingBlocks } = useAppData()
+  const { logFreeSession, trainingBlocks, data: profileData } = useAppData()
   // Aus dem Player gestartet: Intervalle der geplanten Einheit, Rückweg, Plantext.
   const [params] = useSearchParams()
   const back = safeBack((readActiveWorkout()?.data as ClockData | undefined)?.back ?? params.get('back'))
@@ -161,7 +166,24 @@ export function ClockScreen() {
   })
 
   const isFight = spec.kind === 'rounds' || clockFormat(preset)?.group === 'combat'
+  // Startsperre einzelner Vorlagen: sitzt hier, weil auch `go=1` und «Einheit ersetzen» direkt starten.
+  const guard = clockFormat(preset)?.guard ?? null
+  const lockBlocks = useLockBlocks()
+  const [answers, setAnswers] = useState(NO_ANSWERS)
+  const guardBox = useRef<HTMLDivElement>(null)
+  const guardId = useId()
+  const startBlock = () => {
+    const today = localDay()
+    return clockStartBlock(guard, { birthDate: profileData.profile.birthDate, today, painRecent: painRecently(lockBlocks, today), painKnown: painKnownHere(), ...answers })
+  }
   const start = () => {
+    if (startBlock()) {
+      guardBox.current?.scrollIntoView({ block: 'center' })
+      guardBox.current?.focus({ preventScroll: true })
+      return
+    }
+    // Vor jedem Start neu bestätigen.
+    setAnswers(NO_ANSWERS)
     unlockCues(locale)
     const steps = isTapped(spec.kind) && stepsText.trim() ? parseSteps(stepsText) : spec.steps
     run.start({ spec: normalizeClock({ ...spec, steps }), preset, taps: 0, confirmed: {}, skipped: [], skipMs: 0, seen: 0, punches: [], ...(isFight && hasFight(fight) ? { fight } : {}), actions: [], back } satisfies ClockData)
@@ -169,6 +191,7 @@ export function ClockScreen() {
   const setField = (k: keyof typeof CLOCK_LIMITS, v: number) => setSpec((s) => ({ ...s, [k]: v }))
   const pick = (p: Preset) => {
     setPreset(p)
+    setAnswers(NO_ANSWERS)
     const next = clockFormat(p)?.spec ?? CLOCK_TIMERS[p] ?? CLOCK_TIMERS.rounds
     setSpec(next)
     setStepsText(next.steps?.join(', ') ?? '')
@@ -259,6 +282,7 @@ export function ClockScreen() {
   if (!run.workout) {
     // Leiter: ohne Stufen und ohne Angabe zur Seite wäre die Summe zweideutig.
     const ready = spec.legs || spec.openWork ? (spec.metres ?? 0) <= 10_000 : spec.kind !== 'ladder' || (spec.sides != null && parseSteps(stepsText).length > 0)
+    const blocked = startBlock()
     const total = clockPhases(spec).reduce((s, p) => s + p.durationS, 0)
     const num = (k: keyof typeof CLOCK_LIMITS, label: string, seconds: boolean) => (
       <label className="block text-[13px]">
@@ -336,8 +360,9 @@ export function ClockScreen() {
           <input type="checkbox" checked={voice} onChange={(e) => { setVoice(e.target.checked); setVoiceEnabled(e.target.checked) }} className="size-5" data-testid="clock-voice" />
           {t('workout.voice')}
         </label>
+        {guard && <ClockGuardPanel ref={guardBox} id={guardId} guard={guard} block={blocked} painKnown={painKnownHere()} value={answers} onChange={setAnswers} />}
         <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mt-6">
-          <button type="button" onClick={start} disabled={!!run.conflict || !ready} data-testid="clock-start" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold disabled:opacity-45">
+          <button type="button" onClick={start} disabled={!!run.conflict || !ready || blocked != null} aria-describedby={guard ? guardId : undefined} data-testid="clock-start" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold disabled:opacity-45">
             <Play size={20} aria-hidden />{t('workout.start')}
           </button>
         </div>
@@ -347,6 +372,7 @@ export function ClockScreen() {
 
   // --- Läuft (Vollbild, Ansatz A) ---------------------------------------------------
   const paused = run.workout.pausedAt != null
+  const resting = state?.phase != null && !state.done && state.phase.kind !== 'work'
   const phaseLabel = !state || state.done ? t('workout.clock.done') : state.phase?.kind === 'prep' ? t('workout.clock.prep') : state.phase?.kind === 'rest' ? t('workout.clock.restPhase') : state.phase?.kind === 'cooldown' ? t('workout.clock.cooldownPhase') : active?.kind === 'amrap' ? t('workout.clock.amrapLabel') : active && isTapped(active.kind) ? run.workout.title : t('workout.clock.round', { n: state.round })
   const total = active ? totalRounds(active) : 0
   const roundsDone = active ? clockRoundsDone(active, state, taps, log) : 0
@@ -380,11 +406,14 @@ export function ClockScreen() {
       <StageBackdrop image={clockImage(data?.preset)} phase={paused ? null : phaseOf(state)} />
       {/* Kopf (A5/A6): ✕, Gesamtzeit oben mittig, Sperre. Ton und Stimme stellt man vor dem Start bzw. unter Mehr → Einstellungen. */}
       <StageHeader onClose="/plan" closeLabel={t('workout.minimize')} elapsedS={elapsed} totalTestId="clock-elapsed" onLock={() => setLocked(true)} />
-      <p className={cn('mt-2 line-clamp-2 text-center text-[14px] leading-snug text-ink-secondary hyphens-auto [overflow-wrap:break-word]', LAND_HIDE)} title={headline}>{headline}</p>
+      <p className={cn('mt-2 line-clamp-2 text-center text-[14px] leading-snug text-ink-secondary hyphens-auto [overflow-wrap:break-word]', clockFormat(data?.preset)?.guard && 'shrink-0', LAND_HIDE)} title={headline}>{headline}</p>
       {/* Einordnung der laufenden Methode: während der Uhr nur der Name (höchstens sechs Bedienelemente), in Pause und am Ende mit Quellen. */}
       {method && (paused || state?.done
         ? <MethodClassInfo name={t(`workout.clock.preset.${data?.preset}`)} method={method} planned={data?.preset === 'intervals' && (fromPlan || !!back)} testId="clock-run-class" className={cn('mt-1 shrink-0 text-center', STAGE_COL, LAND_HIDE)} />
         : <p className={cn('mt-1 shrink-0 text-center text-[12.5px] text-ink-muted', LAND_HIDE)} data-testid="clock-run-class">{t(`method.class.${method.klass}`)}</p>)}
+      {/* Abbruchzeichen bleiben die ganze Uhr über stehen: kein Sprung der Tasten zwischen Runde und Pause.
+          Im niedrigen Querformat ist nur in Pause und Vorlauf Platz dafür. */}
+      {clockFormat(data?.preset)?.guard && !state?.done && <p className={cn('mt-1 shrink-0 text-center text-[12.5px] text-ink-secondary', STAGE_COL, resting || paused ? '[@media(orientation:landscape)_and_(max-height:540px)]:max-w-none' : LAND_HIDE)} data-testid="clock-run-stop">{t('prep.warningSigns')} {t('workout.clock.guard.alsoPain')}</p>}
       {active && !tapped && <Segments className={cn('mt-3', STAGE_COL, LAND_HIDE)} total={total} done={state?.done ? total : Math.max(0, (state?.round ?? 1) - 1)} current={state && state.phase?.kind !== 'prep' && !state.done ? state.round - 1 : null} />}
       {/* Ring: Anteil der verbleibenden Phase (Dauer bekannt), Endpunkt folgt dem Wert; ohne Phase nur die Glasscheibe.
           Bedienung im Ringfeld: +10 s links unten, Pause am Fuß der Scheibe, Weiter rechts unten. */}

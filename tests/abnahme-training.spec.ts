@@ -8,7 +8,10 @@ import { addDays, addExercise, addOwnSession, createOwnBlock, mondayOf, moveOccu
 import { TRAINING_RULES } from '../src/data/trainingRules'
 import { exportPlan } from '../src/domain/planFile'
 import { blocksFor, familyOfDiscipline } from '../src/domain/trainingPlan'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openDemo, PLAN_LIVE, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+
+/** Fälle mit ungeprüften Bibliotheks- oder Regelplänen: bei «Plan an» lehnt die App sie ab (Regel 11). */
+const NUR_VORSCHAU = 'braucht den Vorschaubau (ungeprüfte Pläne)'
 import { netz } from './ohneNetz'
 
 /**
@@ -525,6 +528,7 @@ test.describe('A10 T6', () => {
   test.skip(!PLAN_ON, PLAN_OFF_REASON)
 
   test('alle Bibliothekspläne: Datei aus der Oberfläche liest sich verlustfrei wieder ein, Vorlage und Zuweisung sind frei', async ({ page }) => {
+    test.skip(PLAN_LIVE, NUR_VORSCHAU)
     test.setTimeout(300_000)
     await signedIn(page, { links: [{ athlete_id: 'ath-1', display_name: 'A' }] })
     await seed(page)
@@ -586,6 +590,7 @@ test.describe('A10 T6', () => {
   })
 
   for (const [label, discipline] of [['ohne Sportart', null], ['gleiche Sportart, Trainingsjahre nicht erfasst', 'hyrox']] as const) test(`Zuweisung eines Regelplans (${label}): keine leeren Einheiten`, async ({ page }) => {
+    test.skip(PLAN_LIVE, NUR_VORSCHAU)
     const payload = JSON.parse(exportPlan(ruleBlock()))
     await signedIn(page, { offers: [{ id: AID, athlete_id: 'ath-1', name: 'Vom Trainer', status: 'offered', share_done: false, share_results: false, share_hr: false, created_at: NOW, payload }] })
     await seed(page)
@@ -618,6 +623,7 @@ test.describe('A10 T6', () => {
 
   /* ---------- T11: Regel und Phase beim Import ---------- */
   test('T11: Import über die Oberfläche — jede Regel in jeder Phase und Sportfamilie nur, wo zulässig', async ({ page }) => {
+    test.skip(PLAN_LIVE, NUR_VORSCHAU)
     test.setTimeout(180_000)
     await seed(page)
     let checked = 0
