@@ -28,7 +28,9 @@ import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 /**
  * Planbibliothek, Plan-Detail und «Plan anpassen» (Trainingsbereich Etappe 2).
  *
- * Alle Vorlagen sind ungeprüft und erscheinen nur hinter dem Vorschauschalter.
+ * Alle Vorlagen sind ungeprüft und so gekennzeichnet. Sie erscheinen, sobald der
+ * Trainingsbereich an ist, auch in `on`; Dosis und Auswahl aus ungeprüften Regeln
+ * nur mit dem Empfehlungsschalter (`useRules`).
  * Jede Einheit zeigt, ob ihre Dosis aus einer Regel stammt oder offen ist.
  */
 const GOALS = ['all', 'base', 'strength', 'power', 'event'] as const
