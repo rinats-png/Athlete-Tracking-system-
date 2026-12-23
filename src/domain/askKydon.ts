@@ -1,5 +1,7 @@
+import { ratingContextOf } from '@/domain/rating'
+import { judgedChange } from '@/domain/performanceAssessment'
 import { confidenceScore } from '@/domain/analytics'
-import { changeReport, comparableResults, type ChangeReport } from '@/domain/change'
+import { comparableResults, type ChangeReport } from '@/domain/change'
 import { overdueTests, type ReminderSettings } from '@/domain/reminders'
 import { athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
@@ -94,14 +96,14 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       const facts = [fact('count', { n: s.length, unit })]
       if (s.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) })], `/verlauf/test/${slug}`)
       if (same.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) }), fact('otherProtocol', { n: s.length - 1 })], `/verlauf/test/${slug}`)
-      const rep = changeReport(results, last)
+      const rep = judgedChange(results, last, ratingContextOf(athlete.profile))
       facts.push(fact('firstLast', { first: first.score as number, last: last.score as number, unit, firstDay: day(first.performedAt), lastDay: day(last.performedAt) }))
       facts.push(...verdictFacts(slug, rep))
       if (s.length > same.length) facts.push(fact('otherProtocol', { n: s.length - same.length }))
       return base(facts, `/verlauf/test/${slug}`)
     }
     case 'changed': {
-      const proven = recentChanges(results, 10).filter((c) => c.report.verdict === 'better' || c.report.verdict === 'worse')
+      const proven = recentChanges(results, 10, ratingContextOf(athlete.profile)).filter((c) => c.report.verdict === 'better' || c.report.verdict === 'worse')
       if (proven.length === 0) return base([fact('noneProven')], '/verlauf', true)
       return base(
         proven.map((c) => fact('changed', { slug: c.slug, verdict: c.report.verdict, ...changeNumbers(c.slug, c.report) })),
@@ -118,7 +120,7 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       const s = slug ? series(results, slug) : []
       if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
       const last = latestComparable(s)!
-      const rep = changeReport(results, last)
+      const rep = judgedChange(results, last, ratingContextOf(athlete.profile))
       if (rep.verdict === 'first') return base([rep.otherProtocol > 0 ? fact('otherProtocol', { n: rep.otherProtocol }) : fact('first')], `/verlauf/test/${slug}`)
       if (rep.verdict === 'unknown_error') return base([fact('errorUnknown', { points: rep.points }), fact('change', changeNumbers(slug, rep))], `/verlauf/test/${slug}`)
       if (rep.verdict === 'within_noise') {

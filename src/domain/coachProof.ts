@@ -1,6 +1,9 @@
+import { ratingContextOf } from '@/domain/referenceSelection'
+import type { RatingContext } from '@/domain/referenceSelection'
+import { judgedBetween } from '@/domain/performanceAssessment'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
-import { comparableResults, judgeAgainst, type NoVerdictReason } from '@/domain/change'
+import { comparableResults, type NoVerdictReason } from '@/domain/change'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { incomparableReason } from '@/domain/protocolMatch'
@@ -98,7 +101,7 @@ function median(values: number[]): number | null {
   return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2
 }
 
-function changesFor(results: StoredResult[], from: number, to: number): ProofChange[] {
+function changesFor(results: StoredResult[], from: number, to: number, context?: RatingContext): ProofChange[] {
   const inWindow = comparableByProtocol(results).filter((r) => {
     if (r.score == null || incomparableReason(r)) return false
     const t = new Date(r.performedAt).getTime()
@@ -118,7 +121,7 @@ function changesFor(results: StoredResult[], from: number, to: number): ProofCha
     const [first, last] = [series[0], series[series.length - 1]]
     // Die Streuung aus der GESAMTEN Historie davor, nicht nur dem Fenster: mehr
     // Messungen, bessere Schätzung — und derselbe Wert wie am Ergebnis.
-    const judged = judgeAgainst(results, last, [first])
+    const judged = judgedBetween(results, last, [first], context)
     out.push({
       testSlug: slug,
       first: first.score as number,
@@ -145,7 +148,7 @@ export function coachProof(
 
   const perAthlete: AthleteProof[] = teamRoster(athletes)
     .map((athlete) => {
-      const changes = changesFor(athlete.results, from, to)
+      const changes = changesFor(athlete.results, from, to, ratingContextOf(athlete.profile))
       const results = athlete.results.filter((r) => {
         const t = new Date(r.performedAt).getTime()
         return r.score != null && t >= from && t <= to

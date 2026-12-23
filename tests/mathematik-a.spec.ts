@@ -20,7 +20,7 @@ import { coverageByDimension, lookupCandidate, lookupPercentile } from '../src/d
 import { goalLooksReversed, goalProgress } from '../src/domain/testGoal'
 import { nextLevel, targetForNextLevel } from '../src/domain/targetValue'
 import { compareToEntry, compareToReferences, roundTo, REFERENCES, withheldFor, WITHHELD_REFERENCES, type ReferenceEntry } from '../src/data/references'
-import { percentileShort, ratingFromBand, ratingFromPercentile, selectForResult, selectReferences, exclusionOf, referencedChoices, type SubjectContext } from '../src/domain/referenceSelection'
+import { percentileShort, ratingFromPercentile, selectForResult, selectReferences, exclusionOf, referencedChoices, type SubjectContext } from '../src/domain/referenceSelection'
 import { atMeasurementAge } from '../src/domain/measurementAge'
 import { ageAt } from '../src/domain/age'
 import { ageClass } from '../src/domain/ageClass'
@@ -989,7 +989,10 @@ test.describe('Trend und Analyse', () => {
       close(g.start, start, 0)
       close(g.current, current, 0)
       close(g.remaining, reached ? 0 : Math.abs(goal - current), 0.00501)
-      if (reached) close(g.percent, 100, 0)
+      // Schon am Ausgangswert erfüllt heisst: keine Strecke, also kein Anteil.
+      const metAtStart = lower ? start <= goal : start >= goal
+      if (metAtStart) expect(g.percent).toBeNull()
+      else if (reached) close(g.percent, 100, 0)
       else if (goal === start) expect(g.percent).toBeNull()
       else {
         const share = (current - start) / (goal - start)
@@ -1344,7 +1347,9 @@ test.describe('Referenzen', () => {
       expect(directionOf(e.testSlug, e.metricKey), e.id).toBe(want)
       if (e.direction) expect(e.direction, e.id).toBe(want)
     }
-    expect(new Set(REFERENCES.map((e) => `${e.testSlug}|${e.metricKey}`)).size).toBe(Object.keys(OWN_DIRECTION).length)
+    // Seit dem 23.12.2026 ohne Vergleich, weil Quelle und Anleitung nicht zusammenpassen: genau diese vier.
+    const used = new Set(REFERENCES.map((e) => `${e.testSlug}|${e.metricKey}`))
+    expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual(['farmers_carry|durationSeconds', 'multiple_jump_test|rsi', 'plank_hold|durationSeconds', 'strength_10rm|press10RmKg'])
   })
 
   test('A-60 Perzentil aus Stützstellen, alle Einträge', () => {
@@ -1420,9 +1425,9 @@ test.describe('Referenzen', () => {
     expect(compareToEntry(syn({ method: 'median', median: 0 }), 5, 'higher_is_better').percentFromMedian).toBeNull()
   })
 
-  test('A-63/64 Bänder: Rundung auf das Quellraster und Stufe', () => {
-    const levels = ['weak', 'average', 'good', 'very_good', 'elite']
+  test('A-63/64 Bänder: Rundung auf das Quellraster; ein Band ist keine Stufe', () => {
     // Im Bestand steht keine Klasse mehr (Regel der Gruppengrössen); gerechnet wird mit den archivierten SJFT-Tabellen.
+    // Kommt eine Bandquelle zurück: sechs weitere Bildschirme zeigen den Bandnamen noch nicht (docs/offen.md, «Bänder einer Quelle»).
     expect(REFERENCES.filter((e) => e.method === 'bands')).toEqual([])
     const zurueck = mitSjftKlassen()
     const list = REFERENCES.filter((e) => e.method === 'bands')
@@ -1431,8 +1436,6 @@ test.describe('Referenzen', () => {
     const r = rng(63)
     for (const entry of list) {
       const b = entry.bands!
-      // SJFT: der Index (Herzfrequenz je Wurf) ist kleiner besser, die Zahl der Würfe grösser.
-      const lower = entry.metricKey === 'sjft_index'
       const edges = b.flatMap((x) => (x.upTo == null ? [] : [x.upTo]))
       const probes = [...edges, ...edges.map((e) => e + 0.004), ...edges.map((e) => e + 0.006), ...Array.from({ length: 200 }, () => Math.min(...edges) - 3 + r() * (Math.max(...edges) - Math.min(...edges) + 6))]
       for (const v of probes) {
@@ -1441,8 +1444,7 @@ test.describe('Referenzen', () => {
         const idx = b.findIndex((x) => x.upTo == null || rounded <= x.upTo)
         const got = compareToEntry(entry, v, 'higher_is_better')
         expect(got.band, `${entry.id} ${v}`).toBe(b[idx])
-        const fromBest = lower ? idx : b.length - 1 - idx
-        expect(ratingFromBand(got)).toBe(levels[Math.round((1 - fromBest / (b.length - 1)) * 4)])
+        expect(got.percentile).toBeNull()
       }
     }
     for (let i = 0; i < 300; i++) {

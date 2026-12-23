@@ -391,13 +391,13 @@
     "en": "How far performance drops across repeated actions. Less drop is better.",
     "de": "Wie stark die Leistung über wiederholte Aktionen abfällt. Weniger Abfall ist besser."
   },
-  "Run economy (approximation)": {
-    "en": "Run economy (approximation)",
-    "de": "Laufökonomie (Näherung)"
+  "Run economy": {
+    "en": "Run economy",
+    "de": "Laufökonomie"
   },
-  "How close to threshold pace a race is held. Does not replace spiroergometry.": {
-    "en": "How close to threshold pace a race is held. Does not replace spiroergometry.",
-    "de": "Wie nah an der Schwellenpace ein Rennen gehalten wird. Ersetzt keine Spiroergometrie."
+  "Oxygen uptake at a steady pace. Needs spiroergometry; KYDON does not measure it.": {
+    "en": "Oxygen uptake at a steady pace. Needs spiroergometry; KYDON does not measure it.",
+    "de": "Sauerstoffverbrauch bei gleichbleibendem Tempo. Braucht eine Spiroergometrie; KYDON misst ihn nicht."
   },
   "Durability": {
     "en": "Durability",
@@ -409,11 +409,15 @@
   },
   "Swim technique": {
     "en": "Swim technique",
-    "de": "Technikwert Schwimmen"
+    "de": "Schwimmtechnik"
   },
   "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.": {
     "en": "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.",
     "de": "Zuglänge mal Geschwindigkeit (Stroke Index). Trennt zwei Schwimmer mit gleicher Ausdauer."
+  },
+  "Stroke length and stroke rate at the same pace. KYDON does not score technique.": {
+    "en": "Stroke length and stroke rate at the same pace. KYDON does not score technique.",
+    "de": "Zuglänge und Zugfrequenz bei gleichem Tempo. KYDON bewertet die Technik nicht."
   },
   "Load carriage": {
     "en": "Load carriage",
@@ -1779,9 +1783,9 @@
     "en": "A step test in the water recording stroke rate and length. Swimming performance can only be captured properly in water — no dry-land test replaces it.",
     "de": "Stufentest im Wasser mit Erfassung von Zugfrequenz und Zuglänge. Nur im Wasser lässt sich die Schwimmleistung sauber erfassen — ein Landtest ersetzt ihn nicht."
   },
-  "Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional but are what make the technique measure possible.": {
-    "en": "Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional but are what make the technique measure possible.",
-    "de": "Stufen über je 100 oder 200 m mit fester Steigerung. Erfasst wird die Pace an der Schwelle je 100 m; Zugfrequenz und Zuglänge sind freiwillig, machen aber erst den Technikwert möglich."
+  "Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional.": {
+    "en": "Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional.",
+    "de": "Stufen über je 100 oder 200 m mit fester Steigerung. Erfasst wird die Pace an der Schwelle je 100 m; Zugfrequenz und Zuglänge sind freiwillig."
   },
   "Pool lane, stopwatch, stroke counter": {
     "en": "Pool lane, stopwatch, stroke counter",

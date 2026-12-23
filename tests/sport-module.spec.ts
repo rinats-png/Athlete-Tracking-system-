@@ -57,7 +57,7 @@ test.describe('Die Module', () => {
           const test = bySlug.get(slug)
           expect(test, `${module.category}/${metric.key}: Test «${slug}» gibt es nicht`).toBeTruthy()
           expect(
-            test!.derivedMetrics ?? [],
+            [...(test!.derivedMetrics ?? []), ...test!.fields.map((f) => f.key)],
             `${module.category}/${metric.key}: «${slug}» bildet diese Kennzahl nicht`,
           ).toContain(metric.key)
         }
@@ -95,6 +95,15 @@ test.describe('Die Ablesung', () => {
     // Die Veränderung ist die Differenz — kein Urteil, kein Vorzeichenspiel.
     expect(power.change).toBe(20)
     expect(readout.measured).toBeGreaterThan(0)
+  })
+
+  test('Schwimmen: ein Stufentest zählt mit seinen eingetragenen Werten', () => {
+    const lauf = (at: string, thresholdPaceS100: number, strokeLengthM: number) => result('swim_incremental', at, {}, { thresholdPaceS100, strokeLengthM })
+    const readout = moduleReadout([lauf('2026-03-01T10:00:00.000Z', 92, 2), lauf('2026-06-01T10:00:00.000Z', 90, 2.1)], 'swimming')!
+    expect([readout.measured, readout.metrics.length]).toEqual([2, 4])
+    const wert = (key: string) => readout.metrics.find((m) => m.key === key)!
+    expect([wert('thresholdPaceS100').latest, wert('thresholdPaceS100').change, wert('strokeLengthM').latest]).toEqual([90, -2, 2.1])
+    expect(wert('css_speed_m_s').latest).toBeNull()
   })
 
   test('eine einzelne Messung hat keine Veränderung', () => {

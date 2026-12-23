@@ -1,5 +1,7 @@
+import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { isApproachWatt } from '@/domain/metricContract'
+import { JudgedLimit } from '@/features/shared/JudgedLimit'
 import { useMemo } from 'react'
 import { MethodLine } from '@/features/shared/MethodMark'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
@@ -85,7 +87,7 @@ export function ReportScreen() {
   )
   const openFocuses = useMemo(() => activeFocuses(focuses), [focuses])
   const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
-  const comparisons = useMemo(() => baselineComparisons(data.results), [data.results])
+  const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
 
   const covered = coveredDimensions(results)
   const missing = missingDimensions(results)
@@ -122,6 +124,7 @@ export function ReportScreen() {
     [data, assessment, previousAssessment],
   )
   const showInsights = searchParams.get('hinweise') !== 'aus'
+  const unrated = unratedAxesBlocking(axes, MIN_AXES_FOR_SCORE)
 
   // Derselbe Name wie in den Listen (`domain/athleteName.ts`).
   const athlete = athleteNames(athletes).get(activeAthleteId) || t('report.anonymousAthlete')
@@ -449,6 +452,7 @@ export function ReportScreen() {
                       <span className="block text-[11px] text-ink-muted">
                         {verdictNote(row.judged)} ({t('analysis.overDays', { count: row.daysBetween })})
                       </span>
+                      <JudgedLimit result={row.current} judged={row.judged} />
                     </td>
                     <td>
                       {trend.label === 'insufficient'
@@ -463,6 +467,12 @@ export function ReportScreen() {
             </tbody>
           </table>
           </div>
+        </Section>
+      )}
+
+      {showInsights && insights.limiters.length === 0 && insights.strengths.length === 0 && unrated > 0 && (
+        <Section no={++sectionNo} title={t('insights.findings')}>
+          <p className="text-[13px] text-ink-secondary" data-testid="report-unrated">{t('overview.unrated', { count: unrated })}</p>
         </Section>
       )}
 
@@ -626,7 +636,7 @@ export function ReportScreen() {
             </thead>
             <tbody>
               {openFocuses.map((focus) => {
-                const outcome = focusOutcome(focus, data.results)
+                const outcome = focusOutcome(focus, data.results, ratingContextOf(data.profile))
                 const change = outcome.change
                 const measured =
                   !focus.dimension

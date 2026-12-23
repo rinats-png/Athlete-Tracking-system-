@@ -63,6 +63,23 @@ export interface HeatmapGroup {
 export const PATTERN_MIN_ATHLETES = 4
 export const PATTERN_MIN_SHARE = 0.5
 
+/**
+ * Achsen mit Messung, solange niemand auf irgendeiner Achse eingestuft ist.
+ * Dann ist «kein Muster» keine Aussage, sondern es fehlt die Grundlage.
+ */
+export function unratedColumns(group: HeatmapGroup): number {
+  if (patternKnown(group)) return 0
+  return new Set(group.cells.filter((c) => c.measured).map((c) => c.axisId)).size
+}
+
+/**
+ * Ob sich über ein Muster überhaupt etwas sagen lässt: mindestens eine Achse,
+ * auf der jemand aktuell eingestuft ist. Ohne sie ist «kein Muster» falsch.
+ */
+export function patternKnown(group: HeatmapGroup): boolean {
+  return group.columns.some((c) => c.covered > 0)
+}
+
 export function groupHeatmap(athletes: StoredAthlete[], asOf: Date = new Date()): HeatmapGroup[] {
   const names = athleteNames(athletes)
   const active = teamRoster(athletes)

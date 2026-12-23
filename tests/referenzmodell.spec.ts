@@ -30,7 +30,7 @@ import { mitStufe, withReference } from './referenceFixture'
 
 const PERZENTIL = 'grip-intl-male-25-29'
 const STUFEN = 'sjft-meta-sjft_index-male-junior'
-const GROSS = 'plank-capl-male-10'
+const GROSS = 'klimmzug-aandstad-male-17-21'
 
 const finde = (basis: Referenzbasis, id: string): ReferenzEintrag => basis.eintraege.find((e) => e.id === id)!
 function befunde(beschaedige: (e: ReferenzEintrag, basis: Referenzbasis) => void, id = PERZENTIL): string {
@@ -121,7 +121,7 @@ test.describe('Pflichtfelder', () => {
 
 test.describe('Anbindung', () => {
   const vorlage = (aendern: (e: ReferenzEintrag) => void) => {
-    // Eine Gruppe mit genug Personen (1202), ohne eigene Vorgabe zum Ablauf.
+    // Eine Gruppe mit genug Personen (18847), ohne eigene Vorgabe zum Ablauf.
     const e = structuredClone(finde(REFERENZBASIS, GROSS))
     delete e.verfahren.appVorgaben
     aendern(e)

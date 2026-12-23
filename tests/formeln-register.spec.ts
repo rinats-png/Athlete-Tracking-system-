@@ -51,7 +51,7 @@ test('Paket 1: die belegten Ergänzungen stehen im Register', () => {
   expect(text('sjft_index')).toContain('Sterkowicz-Przybycień')
   expect(text('ftp_watt')).toContain('5-Minuten')
   expect(text('swim_technique_score')).toContain('Stroke Index')
-  expect(text('swim_technique_score')).not.toContain('Wirkungsgrad')
+  expect(text('swim_technique_score')).not.toContain('gebildeter Wirkungsgrad')
   expect(text('fuel_carbs_g_per_kg')).toContain('1,2–2,0')
   expect(text('run_vdot')).toContain('Drake')
   expect(FORMULA_REGISTRY.map((f) => f.metricKey)).toContain('swft_index')
@@ -98,7 +98,7 @@ test('B4, B5, B7, B8: Texte und Profilliste', () => {
   const profil = provisionalFormulas().map((f) => f.metricKey)
   expect(profil).not.toContain('grip_score')
   expect(profil).not.toContain('run_economy_score')
-  expect(PROFILE_AXES.swim_technique.meaning.de).toContain('mal Geschwindigkeit')
+  expect(PROFILE_AXES.swim_technique.meaning.de).toContain('bewertet die Technik nicht')
   expect(note('fuel_carbs_g_per_kg')).not.toContain('keine Empfehlung der Autoren')
 })
 

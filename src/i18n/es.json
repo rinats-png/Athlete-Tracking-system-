@@ -475,6 +475,8 @@
     "run_economy_score": "Economía de carrera (aproximación)",
     "css_speed_m_s": "Velocidad crítica de nado",
     "css_pace_s_100m": "Ritmo CSS por 100 m",
+    "thresholdPaceS100": "Ritmo umbral por 100 m",
+    "strokeLengthM": "Longitud de brazada",
     "total_time_s": "Tiempo total",
     "run_total_s": "Tiempo de carrera total",
     "station_total_s": "Tiempo en estaciones total",
@@ -526,7 +528,6 @@
     "race_station_change": "Cambio mínimo por estación",
     "press10RmKg": "Press 10RM",
     "rsi": "Índice de fuerza reactiva (RSI)",
-    "reps": "Repeticiones",
     "durationSeconds": "Tiempo",
     "peakForceN": "Fuerza máxima",
     "reboundHeightCm": "Altura de salto",
@@ -758,6 +759,7 @@
       "no_reference": "No hay referencia robusta para este test. El valor sigue siendo comparable contigo mismo.",
       "anchor_only": "La fuente indica solo un ancla, sin distribución — eso muestra una distancia, no un nivel.",
       "median_only": "La fuente indica solo la mediana del grupo, sin dispersión — eso muestra una distancia, no un nivel.",
+      "source_band": "La fuente usa sus propias bandas. KYDON no las convierte en un nivel.",
       "orientation_only": "El protocolo o el grupo de la fuente no coincide exactamente con tu medición. Por eso la comparación se muestra solo como orientación, con una nota sobre la diferencia — no da lugar a un nivel.",
       "small_sample": "El grupo de comparación tiene solo entre 30 y 49 personas. Por eso se muestra únicamente su valor central como orientación aproximada; un nivel o un rango no serían fiables con tan pocas personas.",
       "field_only": "La comparación es solo con personas que han participado en competiciones, no con todas las que entrenan. Por eso aparece la comparación con el campo de competición, pero ningún nivel.",
@@ -804,6 +806,7 @@
     "axisNoRatingShort": "sin referencia",
     "axisUnmeasured": "aún sin medir",
     "strengths": "Tus puntos fuertes",
+    "unrated": "Ejes medidos sin nivel: {{count}}. Los valores de comparación disponibles no bastan; cada resultado indica el motivo.",
     "noStrengths": "Los puntos fuertes necesitan al menos tres ejes medidos.",
     "potential": "Mayor potencial",
     "potentialBody": "El diagnóstico hasta ahora muestra aquí el mayor margen de mejora.",
@@ -819,7 +822,7 @@
     "why": "¿Por qué?",
     "reasons": {
       "never_measured": "Este test aún falta en el perfil.",
-      "overdue": "La última medición es más antigua que el intervalo fijado.",
+      "overdue": "La última medición es más antigua que el intervalo: tu ajuste o, si no, el valor predeterminado de KYDON.",
       "feeds_weak_axis": "El test alimenta el eje con mayor necesidad de información.",
       "questionable_last": "El último resultado está con reservas.",
       "reference": "Existe una referencia para ti — el valor se puede valorar.",
@@ -997,6 +1000,7 @@
     "step3Hint": "Solo después de esto se escribe algo.",
     "willImport": "Se importarán {{count}} valores.",
     "willSkip": "Se omitirán {{count}} filas — normalmente falta la fecha o la fila no contiene ningún número.",
+    "outside": "No se importan porque el valor está fuera de los límites del test o la fecha es futura: {{count}}",
     "needDate": "Sin columna de fecha no se puede importar nada: una medición sin momento no tiene historial.",
     "day": "Fecha",
     "value": "Valor",
@@ -1147,8 +1151,9 @@
     "evidence_one": "de {{count}} medición",
     "evidence_other": "de {{count}} mediciones",
     "noDiscipline": "Sin disciplina elegida no hay exigencia contra la que leer el perfil. Elige una en tu perfil.",
+    "unrated": "Medidos, pero sin nivel:",
     "tooFew": "En cuanto un eje de tu disciplina esté cubierto, aquí se muestra dónde va el tiempo.",
-    "unmeasured": "Aún sin medir — la mayor incógnita, no un hallazgo:", "unrated": "Medido, pero sin referencia:",
+    "unmeasured": "Aún sin medir — la mayor incógnita, no un hallazgo:", 
     "pending": "KYDON todavía no tiene una medición para esto:",
     "unweighted": "Ejes métricos sin nivel de exigencia, por eso sin clasificar:",
     "where": "La app dice dónde va el tiempo. Qué hacer ahí es decisión tuya — con tu entrenador.",
@@ -1747,6 +1752,7 @@
       "title": "Mayor brecha medible",
       "body": "En el perfil actual este eje está en el percentil {{score}}, con una exigencia alta de la disciplina. Una brecha medible no es la causa del rendimiento en competición.",
       "none": "En el perfil actual ningún eje de exigencia alta está por debajo de la mitad de la referencia.",
+      "unknown": "Aún no determinable.",
       "open": "Al perfil de rendimiento"
     },
     "session": {
@@ -1798,6 +1804,7 @@
       "retest": {
         "chip": "Toca repetir",
         "sub": "Última medición el {{date}} · intervalo de {{days}} días",
+        "subDefault": "Última medición el {{date}} · intervalo de {{days}} días (valor predeterminado de KYDON)",
         "go": "Repetir la medición"
       },
       "state": {

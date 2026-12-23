@@ -75,7 +75,8 @@ function toMeasurements(results: StoredResult[], axisIds: string[]): Measurement
   const out: Measurement[] = []
   const metricAxes = axisIds
     .map(axisById)
-    .filter((a) => a != null && a.source.kind === 'metric')
+    // Ausgeblendete Kennzahlen tragen keine Achse.
+    .filter((a) => a != null && a.source.kind === 'metric' && isMetricShown(a.source.metricKey))
 
   for (const result of results) {
     const test = getTest(result.testSlug)

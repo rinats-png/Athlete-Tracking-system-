@@ -475,6 +475,8 @@
     "run_economy_score": "Économie de course (approximation)",
     "css_speed_m_s": "Vitesse critique de nage",
     "css_pace_s_100m": "Allure CSS aux 100 m",
+    "thresholdPaceS100": "Allure au seuil par 100 m",
+    "strokeLengthM": "Amplitude de nage",
     "total_time_s": "Temps total",
     "run_total_s": "Temps de course total",
     "station_total_s": "Temps aux stations total",
@@ -526,7 +528,6 @@
     "race_station_change": "Plus petite variation par station",
     "press10RmKg": "Développé 10RM",
     "rsi": "Indice de force réactive (RSI)",
-    "reps": "Répétitions",
     "durationSeconds": "Temps",
     "peakForceN": "Force maximale",
     "reboundHeightCm": "Hauteur de saut",
@@ -758,6 +759,7 @@
       "no_reference": "Il n'existe pas de référence robuste pour ce test. La valeur reste comparable avec toi-même.",
       "anchor_only": "La source ne donne qu'un point d'ancrage, pas de distribution — cela montre une distance, pas un niveau.",
       "median_only": "La source ne donne que la médiane du groupe, pas de dispersion — cela montre une distance, pas un niveau.",
+      "source_band": "La source utilise ses propres bandes. KYDON ne les convertit pas en niveau.",
       "orientation_only": "Le protocole ou le groupe de la source ne correspond pas exactement à ta mesure. La comparaison n'est donc indiquée qu'à titre d'orientation, avec une remarque sur la différence — elle ne donne pas de niveau.",
       "small_sample": "Le groupe de comparaison ne compte que 30 à 49 personnes. Seule sa valeur centrale est donc affichée, à titre indicatif ; un niveau ou un rang ne serait pas fiable avec si peu de personnes.",
       "field_only": "La comparaison porte uniquement sur des personnes ayant participé à des compétitions, pas sur toutes celles qui s’entraînent. Tu vois donc la comparaison avec les concurrents, mais aucun niveau.",
@@ -804,6 +806,7 @@
     "axisNoRatingShort": "sans référence",
     "axisUnmeasured": "pas encore mesuré",
     "strengths": "Tes points forts",
+    "unrated": "Axes mesurés sans niveau : {{count}}. Les valeurs de comparaison disponibles ne suffisent pas ; chaque résultat en indique la raison.",
     "noStrengths": "Les points forts demandent au moins trois axes mesurés.",
     "potential": "Plus grand potentiel",
     "potentialBody": "Le diagnostic réalisé montre ici la plus grande marge de progression.",
@@ -819,7 +822,7 @@
     "why": "Pourquoi ?",
     "reasons": {
       "never_measured": "Ce test manque encore au profil.",
-      "overdue": "La dernière mesure est plus ancienne que l'intervalle fixé.",
+      "overdue": "La dernière mesure est plus ancienne que l'intervalle : ton réglage, sinon le réglage par défaut de KYDON.",
       "feeds_weak_axis": "Le test alimente l'axe où le besoin d'information est le plus grand.",
       "questionable_last": "Le dernier résultat est sous réserve.",
       "reference": "Il existe une référence pour toi — la valeur peut être classée.",
@@ -997,6 +1000,7 @@
     "step3Hint": "Rien n'est écrit avant cette étape.",
     "willImport": "{{count}} valeurs seront importées.",
     "willSkip": "{{count}} lignes seront ignorées — en général la date manque ou la ligne ne contient pas de nombre.",
+    "outside": "Non repris, car la valeur est hors des limites du test ou la date est dans le futur : {{count}}",
     "needDate": "Sans colonne de date, rien ne peut être importé : une mesure sans instant n'a pas d'historique.",
     "day": "Date",
     "value": "Valeur",
@@ -1147,8 +1151,9 @@
     "evidence_one": "d'après {{count}} mesure",
     "evidence_other": "d'après {{count}} mesures",
     "noDiscipline": "Sans discipline choisie, il n'y a pas d'exigence pour lire le profil. Choisis-en une dans ton profil.",
+    "unrated": "Mesurés, mais sans niveau :",
     "tooFew": "Dès qu'un axe de ta discipline est couvert, ceci montre où le temps est le mieux placé.",
-    "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :", "unrated": "Mesuré, mais sans référence :",
+    "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :", 
     "pending": "KYDON n'a pas encore de mesure pour cela :",
     "unweighted": "Axes mesurés sans niveau d'exigence, donc non classés :",
     "where": "L'app dit où le temps est le mieux placé. Ce que tu y fais est ton affaire — avec ton entraîneur.",
@@ -1747,6 +1752,7 @@
       "title": "Plus grand écart mesurable",
       "body": "Dans le profil actuel, cet axe est au centile {{score}}, avec une exigence élevée de la discipline. Un écart mesurable n'est pas la cause de la performance en compétition.",
       "none": "Dans le profil actuel, aucun axe à exigence élevée n'est sous le milieu de la référence.",
+      "unknown": "Pas encore déterminable.",
       "open": "Vers le profil de performance"
     },
     "session": {
@@ -1798,6 +1804,7 @@
       "retest": {
         "chip": "Nouveau test à faire",
         "sub": "Dernière mesure le {{date}} · intervalle de {{days}} jours",
+        "subDefault": "Dernière mesure le {{date}} · intervalle de {{days}} jours (réglage par défaut de KYDON)",
         "go": "Refaire la mesure"
       },
       "state": {

@@ -475,6 +475,8 @@
     "run_economy_score": "Run economy (approximation)",
     "css_speed_m_s": "Critical swim speed",
     "css_pace_s_100m": "CSS pace per 100 m",
+    "thresholdPaceS100": "Threshold pace per 100 m",
+    "strokeLengthM": "Stroke length",
     "total_time_s": "Total time",
     "run_total_s": "Total run time",
     "station_total_s": "Total station time",
@@ -526,7 +528,6 @@
     "race_station_change": "Smallest change per station",
     "press10RmKg": "Press 10RM",
     "rsi": "Reactive strength index (RSI)",
-    "reps": "Repetitions",
     "durationSeconds": "Time",
     "peakForceN": "Peak force",
     "reboundHeightCm": "Jump height",
@@ -758,6 +759,7 @@
       "no_reference": "There is no robust reference for this test. The value stays comparable with yourself.",
       "anchor_only": "The source names only a single anchor, no distribution — that shows a distance, not a level.",
       "median_only": "The source names only the group median, no spread — that shows a distance, not a level.",
+      "source_band": "The source uses its own bands. KYDON does not convert them into a level.",
       "orientation_only": "The source’s protocol or group does not match your measurement exactly. The comparison is therefore shown for orientation only, with a note on the difference — it does not yield a level.",
       "small_sample": "The comparison group has only 30 to 49 people. Only its middle value is therefore shown as a rough orientation; a level or rank would not be reliable with so few people.",
       "field_only": "The comparison is only with people who entered competitions, not with everyone who trains. It therefore shows the comparison with the competition field, but no level.",
@@ -804,6 +806,7 @@
     "axisNoRatingShort": "no reference",
     "axisUnmeasured": "not measured yet",
     "strengths": "Your strengths",
+    "unrated": "Measured axes without a level: {{count}}. The available comparison values are not sufficient for one; each result states the reason.",
     "noStrengths": "Strengths need at least three measured axes.",
     "potential": "Biggest potential",
     "potentialBody": "The diagnostics so far show the largest room for improvement here.",
@@ -819,7 +822,7 @@
     "why": "Why?",
     "reasons": {
       "never_measured": "This test is still missing from the profile.",
-      "overdue": "The last measurement is older than the set interval.",
+      "overdue": "The last measurement is older than the interval: your setting, otherwise the KYDON default.",
       "feeds_weak_axis": "The test feeds the axis with the largest open information need.",
       "questionable_last": "The last result stands with reservations.",
       "reference": "There is a reference for you — the value can be rated.",
@@ -997,6 +1000,7 @@
     "step3Hint": "Only after this is anything written.",
     "willImport": "{{count}} values will be imported.",
     "willSkip": "{{count}} rows will be left out — usually the date is missing or the row holds no number.",
+    "outside": "Not imported because the value is outside the limits of the test or the date is in the future: {{count}}",
     "needDate": "Without a date column nothing can be imported: a measurement without a point in time has no history.",
     "day": "Date",
     "value": "Value",
@@ -1147,8 +1151,9 @@
     "evidence_one": "from {{count}} measurement",
     "evidence_other": "from {{count}} measurements",
     "noDiscipline": "Without a chosen discipline there is no requirement to read the profile against. Choose one in your profile.",
+    "unrated": "Measured, but without a level:",
     "tooFew": "As soon as one axis of your discipline is covered, this shows where the time belongs.",
-    "unmeasured": "Not measured yet — the biggest unknown, not a finding:", "unrated": "Measured, but without a reference:",
+    "unmeasured": "Not measured yet — the biggest unknown, not a finding:", 
     "pending": "KYDON has no measure for this yet:",
     "unweighted": "Metric axes without a requirement level, so not ranked:",
     "where": "The app says where the time belongs. What to do there is your call — with your coach.",
@@ -1747,6 +1752,7 @@
       "title": "Largest measurable gap",
       "body": "In your current profile this axis is at percentile {{score}}, with a high requirement for the discipline. A measurable gap is not a cause of competition performance.",
       "none": "In your current profile no axis with a high requirement is below the reference midpoint.",
+      "unknown": "Cannot be determined yet.",
       "open": "To the performance profile"
     },
     "session": {
@@ -1798,6 +1804,7 @@
       "retest": {
         "chip": "Retest due",
         "sub": "Last measured on {{date}} · interval {{days}} days",
+        "subDefault": "Last measured on {{date}} · interval {{days}} days (KYDON default)",
         "go": "Measure again"
       },
       "state": {
