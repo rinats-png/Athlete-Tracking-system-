@@ -66,6 +66,21 @@ führt sie dann erneut aus; das ist folgenlos, alle sechs sind zweimal ausführb
 | Sammeldatei zweimal | Schema gleich |
 | Rückweg (zweimal), die alte App schreibt, neues Konto, wieder einspielen | läuft durch; Inhalte unverändert; Schema gleich; alle neuen Nummern über dem alten Stand |
 
+**Mit der App (23.12.2026, echter Stapel, zwei Geräte, `tests/real/einspielen-ablauf.real.ts`):** alte App = heute ausgeliefert, neue App = `1295f6b8`. Messen, Tagebuch,
+Gesundheit, zweite Person, löschen, abgleichen.
+
+| Fall | Ergebnis |
+|---|---|
+| Alte App, Datenbank **mit** den sechs Migrationen (ALT1) | gleiches Endergebnis wie ohne sie, Gerät für Gerät und auf dem Server |
+| Eingespielt, während zwei alte Geräte Ungesendetes haben (ALT2) | gleiches Endergebnis |
+| Neue App **vor** der Datenbank, neues Konto (NEU1) | Messen und Speichern gehen, der Abgleich steht: «Noch nie abgeglichen». Nichts verloren; nach dem Einspielen ist alles überall |
+| Neue App vor der Datenbank, Konto lief vorher mit der alten (NEU2) | Abgleich steht, «2 Änderungen warten». Nach dem Einspielen ist alles da; nach einer vorher gelöschten Messung fragt die App |
+| Datenbank zuerst, dann die neue App (NEU3, der vorgesehene Weg) | Abgleich läuft sofort weiter; dieselbe Frage nach der gelöschten Messung, hier auf dem zweiten Gerät |
+| Datenbank zurück und wieder eingespielt, neue App bleibt (R2) | alles überall |
+| **Alte App wieder ausgeliefert (R1)** | **Verlust von Ungesendetem, wenn jemand die Ersteinrichtung durchläuft**, siehe Rückweg |
+
+Eine falsche Reihenfolge kostet also nur Zeit, keine Daten. NEU1 bis NEU3 liefen im jetzigen Prüfstand je ein- bis zweimal, die übrigen je einmal grün.
+
 **Frühere Messungen mit grossen Mengen** («die drei» sind Nummer 4 bis 6, «alle sieben» schliesst die inzwischen eingespielte ein):
 
 | Prüfung | Ergebnis |
@@ -88,9 +103,18 @@ führt sie dann erneut aus; das ist folgenlos, alle sechs sind zweimal ausführb
 
 ## Rückweg
 
-**Zuerst: die alte App wieder ausliefern und die Datenbank lassen, wie sie ist.** Die alte App (Schema 42) lief am Stack mit allen
-Migrationen neben der neuen. Rot bleiben dabei nur ihre bekannten Mängel (E6, E8, S7).
-Dokumente, die die neue App schon geschrieben hat, nimmt die alte nicht an: Bei diesen Konten steht dann der Abgleich, die Daten bleiben auf Gerät und Server.
+**Die heute ausgelieferte App darf nach der neuen nicht wieder ausgeliefert werden.** Hier stand vorher das Gegenteil; das war falsch.
+Gemessen am 23.12.2026 (R1, alte App `fcb5f5c8`, neue `1295f6b8`): Die alte App hält den Bestand der neuen für leer und zeigt die Ersteinrichtung.
+
+- Nur geöffnet: nichts geht verloren, weder auf dem Gerät noch auf dem Server. Kommt die neue App zurück, ist alles wieder da.
+- **Neu eingerichtet und gemessen: Der bisherige Bestand auf dem Gerät ist weg, auch die Zweitschrift.** Was schon abgeglichen war, kommt mit der neuen App vom Server
+  zurück. **Was noch nicht abgeglichen war, ist endgültig verloren.** Das trifft jeden, der ohne Netz gemessen oder den Abgleich ausgeschaltet hat.
+
+Statt dessen, in dieser Reihenfolge:
+
+1. **Vorwärts:** den Fehler in der neuen App beheben und sie noch einmal ausliefern. Die Datenbank bleibt.
+2. **Für den Notfall vorher bereithalten:** eine Fassung der alten App, die einen neueren Bestand weder als leer behandelt noch überschreibt, sondern sagt, dass sie auf die neue
+   App wartet. Sie gibt es noch nicht. Ohne sie gibt es für die App selbst keinen sicheren Rückweg.
 
 Nur wenn eine Migration selbst stört: `supabase/einspielen/rueckweg.sql`, je Migration ein Block, jüngste zuerst, nur so weit wie nötig.
 Danach gleicht das Schema dem ausgelieferten bis auf das, was absichtlich bleibt:
@@ -105,8 +129,8 @@ Danach gleicht das Schema dem ausgelieferten bis auf das, was absichtlich bleibt
 | 1 `…100000` | Die Nummern an den Zeilen. **Nur, wenn die neue App nicht mehr ausgeliefert ist:** ohne sie gleicht sie nicht ab | Der Zähler `sync_revisions` |
 
 **Warum der Zähler bleibt:** Finge er nach einem zweiten Einspielen wieder bei 1 an, hielte ein Gerät fremde Änderungen für schon
-gelesen und überspränge sie. So gehen die Nummern darüber weiter, und jedes Gerät liest einmal alles neu. Das ist an der Datenbank
-geprüft, nicht mit der App.
+gelesen und überspränge sie. So gehen die Nummern darüber weiter, und jedes Gerät liest einmal alles neu. Geprüft an der Datenbank und
+mit der neuen App auf zwei Geräten (R2): kein Stand übersprungen, eine Löschung kommt an, keine Frage.
 
 ## Offen
 

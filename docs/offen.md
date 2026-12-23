@@ -81,6 +81,7 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 
 | Offen | Wartet auf |
 |---|---|
+| **Rückweg der App: Die heutige App darf nach der neuen nicht wieder ausgeliefert werden.** Sie hält den neuen Bestand für leer; wer dann neu einrichtet, verliert Ungesendetes samt Zweitschrift (gemessen, R1). Nötig vor der Auslieferung: eine alte Fassung mit Schutz bereithalten oder den Weg nur vorwärts beschliessen ([Einspielanleitung](sprint/MIGRATIONEN-EINSPIELEN.md), Rückweg) | Koordination, Sitzung Abgleich |
 | Sechs Migrationen einspielen, nichts ist eingespielt; ab dem ausgelieferten Stand samt Rückweg lokal geprüft: [Einspielanleitung](sprint/MIGRATIONEN-EINSPIELEN.md), Dateien auf `cloud/s-supabase-einspielen` | Betreiber gibt frei |
 | Hinweis «Jetzt aktualisieren» bei abgewiesener Fassung ist gebaut (`cloud/umbau-fassungswechsel`), am lokalen Stack geprüft (V8). Muss vor der ersten Auslieferung in den gemeinsamen Stand | Koordination |
 | Gelöschte Gesundheitseinträge kommen nach Ablauf der 90 Tage von einem alten Gerät zurück (R2), auch in `kandidat-abgleich` afb7b678. Behebung auf `cloud/p0-nachtrag` d624be7e (die App fragt, statt neu zu senden): am echten lokalen Stapel in beiden Antworten je zweimal grün (E3 in `tests/real/rueckfrage.real.ts`) | Sitzung Abgleich: einbauen; danach voller echter Lauf auf dem letzten Stand |
