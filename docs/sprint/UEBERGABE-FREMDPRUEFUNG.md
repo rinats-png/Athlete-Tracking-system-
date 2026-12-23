@@ -1,4 +1,4 @@
-# Übergabe Fremdprüfung (23.12., 22:30 UTC)
+# Übergabe Fremdprüfung (23.12., 23:30 UTC)
 
 **Ziel:** Fehler finden, nicht bestätigen. Keine Behebung; Push nur auf `cloud/abnahme-abgleich`. Bericht: `FREMDPRUEFUNG-P0.md`.
 
@@ -14,13 +14,15 @@
 | Kasse | `97fee6d5` | K6 behoben | echter Anbieter ungeprüft (`scripts/fremdpruefung/kasse-echt.mjs`) |
 | Löschschutz | `a1a482ff` | Nein | L1c (`fremdpruefung-loeschen-echt`) |
 | P0-B2 | `a1a482ff` | Nein | L1c auch ohne Migration B (`OHNE_B=1`, E8 und E11) |
-| Rückfrage ohne Besitzer | `5d990683` | Nein | BR-a schwer, BR-b mittel, BR-c leicht (`fremdpruefung-besitzer` F1, F3, F7) |
+| Rückfrage ohne Besitzer, Kontowechsel | `4030ccb5`, `3e44215c` | Ja mit Rest, BR-a bis BR-c behoben | TW-a mittel, alt (`fremdpruefung-teamwechsel` TW6); `freigabe-eintrag:139` rot und bekannt |
 | Kontolöschung KL-1 | `4fb61e28` | Ja mit Rest | KL-g und KL-h (`scripts/fremdpruefung/kl1-echt.mjs` E16, E15), KL-j wackelnder Prüffall |
 | Gesundheit | `8defd0a9` | Nein | H1 (`fremdpruefung-gesundheit-*`) |
 | SRV-1, App-Teil | `b1f53bfb` | Ja mit Rest | SV-a (`fremdpruefung-srv1-app` SA2, SA3), SV-b alt (SA4) |
 | Kennung | `e850eea8` | Ja mit Rest | U1a, U1b (`fremdpruefung-kennung`) |
 
-**Noch offen:** neuer Stand für P0-B2. SRV-1 prüft die Supabase-Sitzung, nicht doppeln.
+**Noch offen:** neue Stände für Tagesregel-Einbau, Zweitschrift (ZN-a, ZN-b), P0-B2, KL-1, Gesundheit, Stufe 1, SRV-1 App-Teil und Kennung; jeder wird von der Koordination gemeldet.
+Diese Sitzung hat fünf Verdichtungen erreicht: Laut Auftrag übernimmt eine Nachfolge. Es läuft nichts mehr, und nichts ist halb geprüft.
+SRV-1 prüft die Supabase-Sitzung, nicht doppeln.
 
 **KL-1 nachstellen:** `aufbau.sh` auf `ccae8b3d` mit Stand `4fb61e28`; dessen `anbieter.mjs` beenden und `kl1-anbieter.mjs` starten (kennt
 Kundensuche und Kassen). Leere Zeilen aus `zugang.env` entfernen. Vor den

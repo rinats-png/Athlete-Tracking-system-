@@ -1427,3 +1427,39 @@ Ansatz: bei SV-b die gelöschten Zeilen zurückgeben lassen; bei SV-a den Hinwei
 
 **Mitgeliefert:** Gesundheit und Freigaben 190 von 190 grün, mit gebauter App. **Nicht geprüft:** echter Server (die 3 von 3 und 8 von 8 im Bericht des Bauenden sind nicht
 wiederholt), das Zusammenführen mit `b-freigaben-seiten`, Safari und Firefox.
+
+## Kontowechsel, Nachprüfung an `4030ccb5` und `3e44215c`: BR-a bis BR-c behoben, sechs geerbte Fälle fünf von sechs grün, insgesamt Ja mit Rest
+
+Bau und Läufe an `3e44215c`. Fälle: `fremdpruefung-besitzer` (unverändert), neu `-besitzer2` (DB1 bis DB3), `-besitzer3` (G1 bis G4), `-teamwechsel` (TW1 bis TW8).
+Nachgestellter Server, nur Chromium.
+
+| Früher | Ergebnis |
+|---|---|
+| BR-a alte Sitzung ohne Konto | behoben: gefragt, B sieht und bekommt nichts (F1); A selbst antwortet «Ja» und hat alles (G3) |
+| BR-b Angaben im Beispielathleten | behoben (F3). Unberührte Beispieldaten der ausgelieferten Fassung lösen keine unnötige Frage aus, auch 40 Tage alte (DB2) |
+| BR-c IndexedDB antwortet nie | behoben: nach rund 6 s kommt der Hinweis (G4). Bis dahin ist die Seite leer, bei jedem Aufruf; wer seinen eigenen Bestand hat, wartet nicht |
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| TW-a | mittel, **alt** (auch an `4030ccb5`) | Der Gesundheitsabgleich kennt nur Konto und Personenkennung, nicht den Bestand. Im Team heisst die erste Person der Trainerin auch `athlete-1`: Dort erscheinen die Befunde des angemeldeten Kontos, und ein für die Trainerin erfasster Befund liegt nach der Rückkehr bei der eigenen Person. In den Bestand der Trainerin gesendet wird nichts. Neu durch `3e44215c` steht dort auch die Frage nach dem Gelöschten; dafür kommt es nicht mehr still zurück | TW6 |
+| TW-b | bekannt, in `docs/offen.md` | `freigabe-eintrag:139` bleibt rot: Nach dem Wechsel ins Team sieht der Trainer einen gelöschten, freigegebenen Befund weiter. Kein Fehler des Prüffalls | mitgeliefert |
+
+**Merkstand beim Wechsel ins Team hält:** dreimal hin und zurück in vier Varianten (TW1), Löschung in der neuen App noch nicht gesendet (TW2), beide Antworten noch nicht
+gesendet (TW3), Löschung durch ein anderes Gerät in der Zwischenzeit (TW4), auf dem Server geräumte Zeile (TW5), neuer Befund eines anderen Geräts kommt ohne
+Frage (TW7), voller Speicher (TW8: der Wechsel scheitert und gelingt danach, vergessen wird nichts).
+
+**Weitere Wege an der Frage vorbei:** keiner gefunden. Aktualisiert mit abgelaufener Sitzung, Abgleich an oder aus (G1), und ohne Netz abgemeldet (G2): As Bestand liegt
+auf As Platz, B sieht und bekommt nichts.
+
+**Angeglichene Prüffälle, gegengelesen:** keine Erwartung unzulässig aufgeweicht.
+
+- `fremdpruefung-loeschen` K1 und K5: Der Aufbau folgt dem Platz je Konto. Die Erwartungen stehen unverändert, dazu kommt «und seinen Bestand».
+- `sync-eingabe` 164: Die alte Erwartung (Wert als Sicherung) galt dem früheren Verhalten. Neu bleibt verdeckt, solange der fremde Bestand liegt, und der Wert kommt an den richtigen Ort. Strenger.
+  Den Platzwechsel ahmt der Fall nach.
+- `security` 179: Ausgenommen ist nur `kydon.reserve`, und geprüft wird, dass darin nur Füllung steht. Zulässig.
+- `sync-besitz` 473: prüft jetzt den Platz, dass nichts offen liegt und dass nach der Rückkehr alles da ist. Strenger.
+
+**Mitgeliefert:** Rückfrage, Löschen, Eingabe, Sicherheit und Besitz 94 von 94 grün (mit F1 bis F8); 22 Nachbardateien (Gesundheit, Freigaben, Zusage, Kontobindung, Zweitschrift, Platz,
+Startpaket) 324 grün, 5 übersprungen, 1 rot (TW-b). Typprüfung ohne Befund. Das Startpaket ist grün, liegt laut `docs/offen.md` aber genau an der Grenze.
+
+**Nicht geprüft:** ZN-a und ZN-b (noch nicht gemeldet), Güte der Prüffälle mit eingebauten Fehlern, Safari und Firefox, echter Supabase-Stapel, `npm run security`.
