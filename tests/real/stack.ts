@@ -60,7 +60,7 @@ export async function anfrage(token: string | null, method: string, path: string
 let nummer = 0
 /** Ein synthetisches Konto über den echten Anmeldedienst. */
 export async function konto(name: string, role: 'athlete' | 'coach' = 'athlete'): Promise<Konto> {
-  const email = `${name}.${Date.now().toString(36)}${nummer++}@pruef.test`
+  const email = `${name}.${Date.now().toString(36)}${process.env.TEST_PARALLEL_INDEX ?? 0}x${nummer++}@pruef.test`
   const passwort = `Pruef-${Math.random().toString(36).slice(2)}-1`
   const res = await anfrage(null, 'POST', '/auth/v1/signup', { email, password: passwort, data: { display_name: name, role, plan_id: '' } })
   const body = res.body as { access_token?: string; user?: { id: string } }
