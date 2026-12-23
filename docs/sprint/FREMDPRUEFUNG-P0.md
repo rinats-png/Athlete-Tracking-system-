@@ -808,6 +808,21 @@ erst mit Migration B, nur auf dem Server).
 - **Nur gelesen:** Team gründen oder beitreten schaltet den Abgleich ohne diese Warnung ein (`TeamPanel.tsx:69`); nach halber
   Löschung dürfte sich das Gerät dabei leeren, mit Sicherung.
 
+## Löschschutz in der App an `bd1799c1` (enthält `cef1adaa` und `02971b1f`): noch nicht
+
+Migration B nur nachgestellt, sie liegt noch nicht vor. Prüffälle: `tests/fremdpruefung-loeschschutz.spec.ts`.
+
+- **D1, mittel, neu:** `delete-account` entfernt jetzt zwischen Datenlöschung und Vermerk `data_deleted` alle Dateien (je
+  Athlet bis zu zwei Anfragen nacheinander). Bricht es dort ab, sind die Daten weg, der Vermerk fehlt, und die App sagt «deine
+  Daten auf dem Server sind noch da». «Konto weiter nutzen» startet den Abgleich gegen den leeren Stand: Das Gerät leert sich.
+  Kontrolle mit vorhandenen Daten grün. Naheliegend: Vermerk unmittelbar nach dem Löschen der Daten setzen, und nach
+  «Konto weiter nutzen» immer den gemeinsamen Stand vergessen, wie beim Wiedereinschalten.
+- **D2, leicht:** Nach «Konto weiter nutzen» steht im Profil weiter «Bitte lösche noch einmal».
+- **Prüffall wackelt:** «Erneut löschen braucht zwei Tipps» liest während des Seitenwechsels.
+- **Gelesen:** Die entfernten Berichte sind genau die der Athleten, die auch die Datenbank löscht.
+
+Nicht geprüft: Kasse (`02971b1f`), echte Migration B, Entfernen der Dateien am echten Speicher.
+
 ## Notiz für den Betreiber: Anfragen an die Produktion am 23.12.2026
 
 Ein Fehler dieser Prüfung. Zwei alte Baue mit der echten Serveradresse liefen in einem eigenen Browsergerüst ohne
