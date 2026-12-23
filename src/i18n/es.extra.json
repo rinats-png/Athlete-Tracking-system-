@@ -5375,7 +5375,10 @@
       "close": "Cerrar aviso",
       "note": "Guardada automáticamente: terminada tras 3 horas sin entradas, tiempo hasta la última entrada.",
       "bodyPlanned": "Planificada para más de 3 horas: finalizada solo tras la duración prevista más 1 hora sin entradas y guardada en el registro de entrenamiento con {{min}} min; el tiempo hasta la duración prevista es supuesto, revísalo. Falta el esfuerzo: añádelo allí y la sesión contará en la carga.",
-      "notePlanned": "Guardada automáticamente: prevista {{min}} min, finalizada tras la duración prevista más 1 hora sin entradas; tiempo hasta la duración prevista supuesto, revísalo."
+      "notePlanned": "Guardada automáticamente: prevista {{min}} min, finalizada tras la duración prevista más 1 hora sin entradas; tiempo hasta la duración prevista supuesto, revísalo.",
+      "emptyTitle": "Sesión terminada: {{title}}",
+      "emptyBody": "Aún no había nada que guardar: ninguna serie y menos de un minuto.",
+      "deleted": "Se ha eliminado a la persona con la que empezó."
     },
     "say": {
       "restOver": "Se acabó el descanso"

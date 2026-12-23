@@ -5375,7 +5375,10 @@
       "close": "Lukk meldingen",
       "note": "Lagret automatisk: avsluttet etter 3 timer uten inndata, tid til siste inndata.",
       "bodyPlanned": "Planlagt for mer enn 3 timer: avsluttet først etter planlagt varighet pluss 1 time uten inntasting og lagret i treningsloggen med {{min}} min – tiden fram til planlagt varighet er antatt, kontroller den. Anstrengelsen mangler – legg den inn der, så teller økten med i belastningen.",
-      "notePlanned": "Lagret automatisk: planlagt {{min}} min, avsluttet etter planlagt varighet pluss 1 time uten inntasting; tid fram til planlagt varighet antatt – kontroller den."
+      "notePlanned": "Lagret automatisk: planlagt {{min}} min, avsluttet etter planlagt varighet pluss 1 time uten inntasting; tid fram til planlagt varighet antatt – kontroller den.",
+      "emptyTitle": "Økt avsluttet: {{title}}",
+      "emptyBody": "Det var ikke noe å lagre ennå: ingen serie og under ett minutt.",
+      "deleted": "Personen økten ble startet for, er slettet."
     },
     "say": {
       "restOver": "Pausen er over"

@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { isForgotten } from '@/domain/activeWorkout'
-import { readActiveWorkout, onActiveWorkoutChange } from '@/lib/activeWorkout'
+import { readActiveWorkout, onActiveWorkoutChange, useActiveWorkout } from '@/lib/activeWorkout'
+import { oneWindow, personShown, useShowsPerson } from '@/lib/personShown'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { isWriteLocked } from '@/lib/store/localStore'
+import { isBlankPlaceholder } from '@/lib/store/placeholder'
 
-const ORPHAN_WAIT_MS = 3_000
+const DELETED_WAIT_MS = 3_000
 
 /**
  * Vergessene Einheit (docs/training-starten.md, A8/F3): liegt die laufende
@@ -14,36 +17,58 @@ const ORPHAN_WAIT_MS = 3_000
  * Änderung der Einheit und einmal je Minute. Das Sichern selbst wird erst
  * nachgeladen, wenn es nötig ist (Startpaket).
  *
- * Ebenso, wenn es die Person nicht mehr gibt, mit der sie begonnen hat, und
- * dieser Reiter sie nicht mehr zeigt: dann bliebe sie sonst bei jemand anderem
- * stehen. Was sie enthält, liegt danach als Sicherung da.
+ * Ebenso, wenn die Person gelöscht wurde, mit der sie begonnen hat, und kein
+ * Fenster sie mehr zeigt: dann bliebe sie sonst bei jemand anderem stehen. Was
+ * sie enthält, liegt danach als Sicherung da.
  *
- * Ob es sie gibt, sagt auch der Bestand selbst: kommt sie eben erst an, gehört
- * ihr die Einheit schon, bevor sie auf dem Bildschirm steht.
+ * Dass die Person im Bestand fehlt, genügt dafür NICHT: sie kommt vielleicht
+ * eben erst an, das Gerät war frisch und weiss noch nicht, für wen begonnen
+ * wurde, oder der Bestand lässt sich gerade nicht lesen. Es braucht ihre
+ * Löschmarke. Im Zweifel bleibt die Einheit liegen.
  */
 export function useForgottenWorkout(): void {
-  const { mode, foreign, saveWorkout, athletes, syncTarget } = useAppData()
+  const { mode, foreign, saveWorkout, athletes, syncTarget, activeAthleteId, gone } = useAppData()
+  useShowsPerson(useActiveWorkout() ? activeAthleteId : null)
   const save = useRef(saveWorkout)
   save.current = saveWorkout
-  const known = useRef<ReadonlySet<string> | null>(null)
-  known.current = mode === 'demo' || foreign ? null : new Set(athletes.map((a) => a.id))
+  const left = useRef(gone.people)
+  left.current = gone.people
+  const own = mode !== 'demo' && !foreign
   const people = athletes.map((a) => a.id).join('|')
+  /** Wen dieses Fenster schon im Bestand hatte. Der leere Platzhalter zählt nicht: seine Kennung kann im Konto einmal jemand anderes getragen haben. */
+  const met = useRef(new Set<string>())
+  useEffect(() => {
+    for (const a of syncTarget.read().athletes) if (!isBlankPlaceholder(a)) met.current.add(a.id)
+  }, [people, syncTarget])
   // Nicht gleich beim Start: die Zweitschrift bringt vielleicht noch einen neueren Bestand.
   const [settled, setSettled] = useState(false)
   useEffect(() => {
     setSettled(false)
-    const id = setTimeout(() => setSettled(true), ORPHAN_WAIT_MS)
+    const id = setTimeout(() => setSettled(true), DELETED_WAIT_MS)
     return () => clearTimeout(id)
   }, [people, foreign, mode])
   useEffect(() => {
     let busy = false
-    const orphan = (id: string | undefined) => settled && id != null && known.current?.has(id) === false && !syncTarget.read().athletes.some((a) => a.id === id)
-    const check = () => {
+    /** Die Sicherung liess sich nicht schreiben: nicht jede Minute von neuem versuchen und melden. */
+    let stuck: number | null = null
+    const here = (id: string | undefined) => id == null || syncTarget.read().athletes.some((a) => a.id === id)
+    const deleted = async (id: string | undefined) => {
+      if (!settled || !own || id == null || here(id)) return false
+      if (!met.current.has(id) && !left.current.some((p) => p.id === id && !isBlankPlaceholder(p))) return false
+      return syncTarget.read().deletions.some((m) => m.area === 'person' && m.id === id && m.gone) && !(await personShown(id))
+    }
+    const look = async () => {
       const w = readActiveWorkout()
-      if (busy || !w || !(isForgotten(w, Date.now()) || orphan(w.athleteId))) return
+      // Aus einer neueren Fassung: gespeichert würde nichts, beendet wird dann auch nichts.
+      if (!w || w.startedAt === stuck || isWriteLocked() || !(isForgotten(w, Date.now()) || (await deleted(w.athleteId)))) return
+      const m = await import('./saveForgotten')
+      if (!(await oneWindow('kydon-forgotten', () => m.saveForgotten(w, (x, opts) => save.current(x, opts), here)))) stuck = w.startedAt
+    }
+    const check = () => {
+      if (busy) return
       busy = true
-      void import('./saveForgotten')
-        .then((m) => m.saveForgotten(w, (x, opts) => save.current(x, opts)))
+      void look()
+        .catch(() => {})
         .finally(() => {
           busy = false
         })
@@ -61,5 +86,5 @@ export function useForgottenWorkout(): void {
       document.removeEventListener('visibilitychange', visible)
       off()
     }
-  }, [settled, syncTarget])
+  }, [settled, own, syncTarget])
 }

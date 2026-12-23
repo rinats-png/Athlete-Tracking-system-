@@ -5375,7 +5375,10 @@
       "close": "Melding sluiten",
       "note": "Automatisch opgeslagen: na 3 uur zonder invoer beëindigd, tijd tot de laatste invoer.",
       "bodyPlanned": "Langer dan 3 uur gepland: pas na de geplande duur plus 1 uur zonder invoer beëindigd en met {{min}} min in het trainingslog opgeslagen – de tijd tot de geplande duur is aangenomen, controleer dit. De inspanning ontbreekt – vul die daar aan, dan telt de training mee in de belasting.",
-      "notePlanned": "Automatisch opgeslagen: gepland {{min}} min, na de geplande duur plus 1 uur zonder invoer beëindigd; tijd tot de geplande duur aangenomen – controleer dit."
+      "notePlanned": "Automatisch opgeslagen: gepland {{min}} min, na de geplande duur plus 1 uur zonder invoer beëindigd; tijd tot de geplande duur aangenomen – controleer dit.",
+      "emptyTitle": "Training beëindigd: {{title}}",
+      "emptyBody": "Er was nog niets om op te slaan: geen set en minder dan een minuut.",
+      "deleted": "De persoon voor wie de training is gestart, is verwijderd."
     },
     "say": {
       "restOver": "Pauze voorbij"

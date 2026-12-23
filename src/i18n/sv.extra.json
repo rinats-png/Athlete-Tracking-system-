@@ -5375,7 +5375,10 @@
       "close": "Stäng meddelandet",
       "note": "Sparat automatiskt: avslutat efter 3 timmar utan inmatning, tid fram till sista inmatningen.",
       "bodyPlanned": "Planerat för mer än 3 timmar: avslutat först efter den planerade tiden plus 1 timme utan inmatning och sparat i träningsloggen med {{min}} min – tiden fram till den planerade längden är antagen, kontrollera den. Ansträngningen saknas – fyll i den där, så räknas passet in i belastningen.",
-      "notePlanned": "Sparat automatiskt: planerat {{min}} min, avslutat efter den planerade tiden plus 1 timme utan inmatning; tid fram till den planerade längden antagen – kontrollera den."
+      "notePlanned": "Sparat automatiskt: planerat {{min}} min, avslutat efter den planerade tiden plus 1 timme utan inmatning; tid fram till den planerade längden antagen – kontrollera den.",
+      "emptyTitle": "Pass avslutat: {{title}}",
+      "emptyBody": "Det fanns inget att spara än: inget set och mindre än en minut.",
+      "deleted": "Personen som passet startades för har raderats."
     },
     "say": {
       "restOver": "Vilan är slut"

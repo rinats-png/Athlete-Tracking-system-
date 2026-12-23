@@ -100,10 +100,10 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
     if (foreign) void loadKeep().catch(() => undefined)
   }, [foreign])
 
-  const running = useRef<Promise<void>>(Promise.resolve())
+  const running = useRef<Promise<Refused>>(Promise.resolve(null))
   // Neu geladen, bevor die letzte Eingabe in ihrer Sicherung lag: jetzt.
   useEffect(() => {
-    if (readEntering().length > 0) running.current = running.current.then(loadKeep).then((m) => m.finishEntered()).catch(() => undefined)
+    if (readEntering().length > 0) running.current = running.current.then(loadKeep).then((m) => m.finishEntered()).then(() => null, () => null)
   }, [])
   const refuse = useCallback(
     (before: StoredData, next: StoredData, reason: RefusedFor = 'foreign') => {
@@ -118,7 +118,10 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
         .then(loadKeep)
         .then((m) => m.keepEntered(noted === undefined ? m.noteEntered(openedBy, owner, before, next, reason) : noted))
         .catch(() => 'lost' as const)
-        .then(say)
+        .then((outcome) => {
+          say(outcome)
+          return outcome
+        })
     },
     [foreignNow, openedBy],
   )

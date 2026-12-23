@@ -5375,7 +5375,10 @@
       "close": "Fermer l’avis",
       "note": "Enregistrée automatiquement : terminée après 3 heures sans saisie, durée jusqu’à la dernière saisie.",
       "bodyPlanned": "Prévue pour plus de 3 heures : terminée seulement après la durée prévue plus 1 heure sans saisie et enregistrée dans le journal d’entraînement avec {{min}} min – le temps jusqu’à la durée prévue est supposé, à vérifier. L’effort manque – ajoute-le là-bas, la séance comptera alors dans la charge.",
-      "notePlanned": "Enregistrée automatiquement : prévue {{min}} min, terminée après la durée prévue plus 1 heure sans saisie ; temps jusqu’à la durée prévue supposé – à vérifier."
+      "notePlanned": "Enregistrée automatiquement : prévue {{min}} min, terminée après la durée prévue plus 1 heure sans saisie ; temps jusqu’à la durée prévue supposé – à vérifier.",
+      "emptyTitle": "Séance terminée : {{title}}",
+      "emptyBody": "Il n’y avait encore rien à enregistrer : aucune série et moins d’une minute.",
+      "deleted": "La personne pour laquelle elle a été commencée a été supprimée."
     },
     "say": {
       "restOver": "Fin du repos"

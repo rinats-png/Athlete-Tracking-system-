@@ -5375,7 +5375,10 @@
       "close": "Hinweis schließen",
       "note": "Automatisch gesichert: nach 3 Stunden ohne Eingabe beendet, Zeit bis zur letzten Eingabe.",
       "bodyPlanned": "Länger als 3 Stunden geplant: erst nach der geplanten Dauer plus 1 Stunde ohne Eingabe beendet und mit {{min}} min ins Trainingslog gesichert – die Zeit bis zur geplanten Dauer ist angenommen, bitte prüfen. Die Anstrengung fehlt – trag sie dort nach, dann zählt die Einheit in die Belastung.",
-      "notePlanned": "Automatisch gesichert: geplant {{min}} min, nach der geplanten Dauer plus 1 Stunde ohne Eingabe beendet; Zeit bis zur geplanten Dauer angenommen – bitte prüfen."
+      "notePlanned": "Automatisch gesichert: geplant {{min}} min, nach der geplanten Dauer plus 1 Stunde ohne Eingabe beendet; Zeit bis zur geplanten Dauer angenommen – bitte prüfen.",
+      "emptyTitle": "Einheit beendet: {{title}}",
+      "emptyBody": "Es gab noch nichts zu sichern: kein Satz und weniger als eine Minute.",
+      "deleted": "Die Person, mit der sie begonnen hat, wurde gelöscht."
     },
     "say": {
       "restOver": "Pause vorbei"

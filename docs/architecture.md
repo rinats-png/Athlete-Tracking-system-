@@ -196,8 +196,12 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   dem Schreiben (`aimed` und `commitStore`), nicht an jedem Weg, auf dem die Person
   wechseln kann: eine Handlung rechnet für die Person, die gezeigt wurde, als sie
   begann. Dass jemand fehlt, übersteht ein Neuladen (`kydon.gone.v1:<Konto>`,
-  höchstens 48 Stunden, nie abgeglichen). Eine laufende Einheit trägt ihre Person;
-  gibt es sie nicht mehr, wird die Einheit gesichert und beendet.
+  höchstens 48 Stunden, nie abgeglichen). Eine laufende Einheit trägt ihre Person.
+  Beendet wird sie nur, wenn deren Löschung bekannt ist (Löschmarke) und kein
+  Fenster sie mehr zeigt (`lib/personShown.ts`). Dass die Person im Bestand fehlt,
+  genügt nicht: Auf einem frischen Gerät kommt sie vielleicht erst an, und ein
+  Bestand aus einer neueren Fassung lässt sich nicht lesen. Im Zweifel bleibt die
+  Einheit liegen, und nie endet sie ohne Sicherung oder Hinweis.
 - **Konto löschen ohne klare Antwort** (`supabase/deletionNote.ts`): Ging die
   Antwort verloren, weiss niemand, ob es das Konto noch gibt. Der Vermerk steht
   vor der Anfrage; das Profil bietet dann an, die Daten dieses Kontos vom Gerät

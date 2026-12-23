@@ -5375,7 +5375,10 @@
       "close": "Close notice",
       "note": "Saved automatically: ended after 3 hours without input, time up to the last input.",
       "bodyPlanned": "Planned for more than 3 hours: ended only after the planned duration plus 1 hour without input and saved to the training log with {{min}} min – the time up to the planned duration is assumed, please check. The effort is missing – add it there and the session counts towards your load.",
-      "notePlanned": "Saved automatically: planned {{min}} min, ended after the planned duration plus 1 hour without input; time up to the planned duration assumed – please check."
+      "notePlanned": "Saved automatically: planned {{min}} min, ended after the planned duration plus 1 hour without input; time up to the planned duration assumed – please check.",
+      "emptyTitle": "Session ended: {{title}}",
+      "emptyBody": "There was nothing to save yet: no set and less than one minute.",
+      "deleted": "The person it was started for has been deleted."
     },
     "say": {
       "restOver": "Rest is over"

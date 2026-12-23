@@ -5375,7 +5375,10 @@
       "close": "Luk besked",
       "note": "Gemt automatisk: afsluttet efter 3 timer uden input, tid til sidste input.",
       "bodyPlanned": "Planlagt til mere end 3 timer: først afsluttet efter den planlagte varighed plus 1 time uden input og gemt i træningsloggen med {{min}} min – tiden op til den planlagte varighed er antaget, tjek den. Anstrengelsen mangler – tilføj den der, så tæller træningen med i belastningen.",
-      "notePlanned": "Gemt automatisk: planlagt {{min}} min, afsluttet efter den planlagte varighed plus 1 time uden input; tid op til den planlagte varighed antaget – tjek den."
+      "notePlanned": "Gemt automatisk: planlagt {{min}} min, afsluttet efter den planlagte varighed plus 1 time uden input; tid op til den planlagte varighed antaget – tjek den.",
+      "emptyTitle": "Træning afsluttet: {{title}}",
+      "emptyBody": "Der var endnu intet at gemme: intet sæt og under et minut.",
+      "deleted": "Personen, som træningen blev startet for, er slettet."
     },
     "say": {
       "restOver": "Pausen er slut"

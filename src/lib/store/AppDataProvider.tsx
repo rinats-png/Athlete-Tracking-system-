@@ -208,7 +208,7 @@ export interface AppDataValue {
    * dieselbe Tagebuch-Einheit.
    */
   workouts: StoredWorkout[]
-  saveWorkout: (workout: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: WorkoutOrigin; athleteId?: string }) => void
+  saveWorkout: (workout: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: WorkoutOrigin; athleteId?: string }) => Promise<Refused>
   /** Trainingsblöcke des aktiven Athleten (Training Engine). */
   trainingBlocks: StoredTrainingBlock[]
   /** Eigene Planvorlagen mit Versionen (Trainingsbereich Etappe 12). */
@@ -1247,6 +1247,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, activities: [] } : a)) })
       },
       saveWorkout: (workout, opts) => {
+        const earlier = refusing.current
         const who = traineeOf(opts?.athleteId ?? opts?.origin?.athleteId)
         const current = aimed()
         const now = new Date().toISOString()
@@ -1283,6 +1284,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
             return { ...a, diary, trainingBlocks, workouts: saved.exercises.some((ex) => ex.sets.some((x) => x.motion)) ? compactWorkoutsMotion([...others, saved]) : [...others, saved] }
           }),
         })
+        return refusing.current === earlier ? Promise.resolve(null) : refusing.current
       },
       trainingBlocks: store.athletes.find((a) => a.id === store.activeAthleteId)?.trainingBlocks ?? [],
       planTemplates: store.athletes.find((a) => a.id === store.activeAthleteId)?.planTemplates ?? [],
