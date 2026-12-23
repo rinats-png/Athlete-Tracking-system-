@@ -212,7 +212,7 @@ test.describe('Schema 49: Gerät und Bildschirm', () => {
     await expect(row).toHaveCount(1)
     await expect(row).toContainText('Kamerasätze: 8')
     await expect(row).toContainText('Umfang: 140 ±')
-    await expect(row).toContainText('höher als im vergleichbaren Satz davor: +16,4 %')
+    await expect(row).toContainText('höher als am letzten Messtag davor: +16,4 %')
     // Die Dauer blieb gleich: kein Ausschlag.
     await expect(row).toContainText('Dauer je Wiederholung: 2,00')
     await expect(row).not.toContainText('niedriger')

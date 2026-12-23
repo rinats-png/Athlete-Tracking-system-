@@ -546,12 +546,27 @@
     "forRounds_one": "para {{count}} ronda",
     "forRounds_other": "para {{count}} rondas"
   },
+  "cockpit": {
+    "effect": {
+      "observed": "antes media {{before}}, después media {{after}} ({{pct}} % de diferencia). Estos valores dependen de un día a otro. Es una observación, no la prueba de un efecto.",
+      "no_scatter": "antes siempre {{before}}, después media {{after}} ({{pct}} % de diferencia). Antes todos los valores eran iguales, así que no se puede calcular tu variación habitual. Queda abierto si es un efecto."
+    }
+  },
+  "change": {
+    "counts": "Tests evaluados – mejor: {{better}} de {{count}}, peor: {{worse}} de {{count}}."
+  },
   "coachDash": {
     "intro": "Una fila por atleta, ordenada por quién necesita atención. La lista debe marcar el trabajo, no el alfabeto.",
     "athletes": "Atletas",
     "thisMonth": "Evaluaciones este mes",
     "needsAttention": "Necesita atención",
-    "improving": "Mejorando",
+    "testsImproving": "Tests mejorados",
+    "trendBetter_one": "{{n}} de {{count}} test mejor",
+    "trendBetter_other": "{{n}} de {{count}} tests mejor",
+    "trendWorse_one": "{{n}} de {{count}} test peor",
+    "trendWorse_other": "{{n}} de {{count}} tests peor",
+    "trendNone_one": "Sin cambio claro ({{count}} test)",
+    "trendNone_other": "Sin cambio claro ({{count}} tests)",
     "roster": "Atletas",
     "sortedBy": "Quien necesita atención va primero.",
     "filterAttention": "Solo marcados",
@@ -567,7 +582,7 @@
       "thin_data": "Datos escasos",
       "no_assessment": "Aún sin medición"
     },
-    "method": "La tendencia es una decisión por mayoría entre los tests para los que puede calcularse — deliberadamente no una media de pendientes, porque el porcentaje por 30 días no se puede promediar con sentido entre tests distintos. «Necesita atención» no es un juicio sobre la persona sino una indicación de uno de los motivos citados. Un test solo cuenta si su cambio supera el propio error de medición.",
+    "method": "La columna de tendencia indica en cuántos tests el rendimiento cambió más que la fluctuación habitual. KYDON no da una dirección general: con muchos tests, el azar por sí solo produce algunos cambios. «Necesita atención» no es un juicio sobre la persona sino una indicación de uno de los motivos citados.",
     "soloTitle": "El modo entrenador está desactivado",
     "soloBody": "Esta área muestra varios atletas entrenados uno junto a otro. En modo individual sería una tabla con exactamente una fila — el panel lo dice mejor.",
     "switchMode": "Cambiar modo",
@@ -1369,6 +1384,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Ingesta media de {{days}} días con comidas",
       "missing": "Faltan la ingesta, la masa magra o el gasto por entrenamiento.",
+      "tooFew": "Muy pocos registros: {{days}} de {{window}} días con comidas; se necesitan {{min}}. El día de hoy aún no cuenta.",
       "ffm": "Masa magra",
       "ffmFrom": "A partir del peso y la medición de grasa corporal",
       "ffmMissing": "Desconocida sin medición de grasa corporal",
@@ -3207,7 +3223,7 @@
       "development": "¿Cómo ha evolucionado esta prueba?",
       "changed": "¿Qué ha cambiado de forma demostrada?",
       "overdue": "¿Qué está atrasado?",
-      "whyUnchanged": "¿Por qué esta prueba cuenta como sin cambios?",
+      "whyUnchanged": "¿Por qué no se detecta ningún cambio en este test?",
       "missing": "¿Qué falta todavía?",
       "methods": "¿Son comparables mis mediciones?",
       "confidence": "¿Qué fiabilidad tienen los datos?"
@@ -3231,7 +3247,7 @@
       "errorUnknown": "El error de medición es desconocido ({{points}} puntos de medición), un cambio aún no se puede interpretar.",
       "change": "Cambio calculado: {{amount}} {{unit}}.",
       "withinNoise": "El cambio de {{amount}} {{unit}} está por debajo del límite de {{limit}} {{unit}}. El límite se estima a partir de tus propias mediciones anteriores ({{points}} puntos de medición con esta).",
-      "notUnchanged": "Esta prueba no cuenta como sin cambios: cambio del {{amount}} {{unit}}.",
+      "notUnchanged": "En este test se detecta un cambio: {{amount}} {{unit}}.",
       "noDiscipline": "No hay disciplina elegida, por eso no hay lista de pruebas pendientes.",
       "coverage": "{{measured}} de {{total}} pruebas de la disciplina están medidas.",
       "missingTest": "Falta: {{name}}",
@@ -6439,10 +6455,10 @@
     "notMeasured": "no medido",
     "unnamed": "Ejercicio sin nombre",
     "change": {
-      "higher": "más alto que la serie comparable anterior: +{{pct}} % (detectable desde {{min}} %)",
-      "lower": "más bajo que la serie comparable anterior: −{{pct}} % (detectable desde {{min}} %)",
-      "within_noise": "igual que la serie comparable anterior – dentro del error de medición (detectable desde {{min}} %)",
-      "unknown_error": "Un cambio se puede valorar a partir de cinco series comparables"
+      "higher": "más alto que en el día de medición anterior: +{{pct}} % (detectable desde {{min}} %)",
+      "lower": "más bajo que en el día de medición anterior: −{{pct}} % (detectable desde {{min}} %)",
+      "within_noise": "sin diferencia detectable respecto al día de medición anterior (detectable desde {{min}} %)",
+      "unknown_error": "Un cambio se puede valorar a partir de cinco días con series comparables"
     }
   },
   "calib": {
@@ -6537,7 +6553,6 @@
     "suitability": "Aptitud",
     "abort": "Cuándo parar",
     "context": "Comparación",
-    "notStored": "no registrado",
     "suitabilityNote": "KYDON no comprueba si este test es adecuado para ti. Aviso general, no es consejo médico.",
     "compare": "Se puede comparar con: {{groups}}",
     "selfNoReference": "Solo comparación contigo: no hay ningún grupo de referencia registrado para este test.",
@@ -6559,7 +6574,49 @@
     "warningSigns": "Regla de KYDON, sin revisión científica: Para de inmediato si sientes dolor en el pecho, falta de aire inusual, palpitaciones o sensación de desmayo. Si hay desmayo o no mejora pronto, llama a emergencias.",
     "groupWarning": "Regla de KYDON, sin revisión científica: Quien tenga fiebre, una infección o molestias no hace hoy un test máximo. Con enfermedad cardíaca, embarazo o prohibición médica de hacer deporte, consultar antes con un médico. Parar de inmediato ante dolor en el pecho, falta de aire, palpitaciones, mareo o dolor; llamar a emergencias si hay desmayo o no mejora pronto.",
     "abortNoHealth": "No anotes datos de salud, como molestias o diagnósticos.",
-    "notToday": "Regla de KYDON, sin revisión científica: No hagas el test con fiebre o una infección. Si tienes una enfermedad cardíaca, estás embarazada o un médico te ha prohibido hacer deporte, consulta antes con un médico."
+    "notToday": "Regla de KYDON, sin revisión científica: No hagas el test con fiebre o una infección. Si tienes una enfermedad cardíaca, estás embarazada o un médico te ha prohibido hacer deporte, consulta antes con un médico.",
+    "time": {
+      "about": "unos {{time}}",
+      "atLeast": "al menos {{time}}",
+      "noWarmup": "Calentamiento no incluido: las instrucciones no mencionan ninguno.",
+      "upTo": "hasta {{time}}",
+      "part": {
+        "warmup": "calentamiento {{time}}",
+        "ease": "suave antes de empezar {{time}}",
+        "test": "test {{time}}",
+        "pause": "pausas durante el test {{time}}",
+        "after": "medición posterior {{time}}"
+      },
+      "own": {
+        "distance": "tu tiempo en la distancia",
+        "workout": "tu tiempo para todo el circuito",
+        "hold": "lo que aguantes en la posición",
+        "holdSides": "lo que aguantes en la posición, por lado",
+        "reps": "una serie hasta que no salga ninguna repetición limpia",
+        "repsSides": "una serie por lado hasta que no salga ninguna repetición limpia",
+        "stages": "etapas hasta que pares",
+        "stageRow": "tantas etapas como necesite el test en tu caso",
+        "rounds": "los asaltos y pausas de tu competición"
+      },
+      "extra": {
+        "warmup": "calentamiento",
+        "tries": "los propios intentos",
+        "rest": "recuperación entre medias",
+        "load": "el esfuerzo previo"
+      },
+      "note": "Dato de KYDON, calculado a partir de las instrucciones de este test. No incluye el montaje."
+    },
+    "fit": {
+      "sports": "Pensado para: {{sports}}",
+      "experienced": "Solo para personas con experiencia, con técnica segura y ayuda.",
+      "teamSport": "Procede de los deportes de equipo.",
+      "lab": "Requiere equipos o personal que normalmente solo hay en un instituto.",
+      "submaximal": "Según sus instrucciones, no llega a tu límite.",
+      "raceWeek": "No en la semana previa a una competición.",
+      "otherMax": "No el mismo día que otros tests máximos.",
+      "otherEndurance": "No el mismo día que otros tests de resistencia.",
+      "hardOrHot": "No después de sesiones duras ni con calor."
+    }
   },
   "retest": {
     "title": "Planificar la repetición",
@@ -6678,6 +6735,21 @@
     "action": "También pueden faltar las pausas y los objetivos de esfuerzo. La causa fue un error anterior al guardar. No se ha borrado nada. Vuelve a crear el plan desde la biblioteca."
   },
   "development": {
+    "confirmation": {
+      "pending": "De momento solo lo muestra esta medición. La próxima, otro día, mostrará si respalda la diferencia.",
+      "confirmed": "La siguiente medición, por sí sola, también queda fuera de tu variación habitual, en la misma dirección. Esto apunta a un cambio, pero no lo demuestra.",
+      "not_confirmed": "La siguiente medición, por sí sola, no queda fuera de tu variación habitual en la misma dirección.",
+      "seeDirection": "La dirección de toda la serie dice más."
+    },
+    "detection": {
+      "title": "¿Qué detecta la evolución y qué no?",
+      "body": "Si tu valor cambia de forma duradera el doble de tu desviación típica de un día a otro, la evolución lo muestra tras seis mediciones más en unos tres de cada cuatro casos. Se suponen ocho mediciones antes del cambio. Los cambios más pequeños a menudo pasan desapercibidos."
+    },
+    "previousConfirmation": {
+      "confirmed": "La medición anterior quedó fuera de tu variación habitual. Esta también queda claramente del mismo lado. Esto apunta a un cambio, pero no lo demuestra.",
+      "not_confirmed": "La medición anterior quedó fuera de tu variación habitual; esta, por sí sola, no lo está en la misma dirección."
+    },
+    "deviceMissing": "Aparato no indicado. Un cambio de aparato parecería aquí un cambio de rendimiento. Indica el aparato en las próximas mediciones.",
     "literatureMissing": "Para este test existe un error de medición publicado. Aquí todavía no se aplica porque faltan estos datos: {{list}}. En cuanto haya suficientes mediciones tuyas, cuenta tu propia variación.",
     "literatureGap": {
       "method": "método de medición",
@@ -6748,7 +6820,8 @@
       "too_few_one": "Aún no se sabe si es más que la forma del día. Se podrá estimar tras {{count}} medición más.",
       "too_few_other": "Aún no se sabe si es más que la forma del día. Se podrá estimar tras {{count}} mediciones más.",
       "same_day": "Varias mediciones son del mismo día. No muestran cuánto varían tus valores de un día a otro.",
-      "equipment": "El aparato es distinto al de antes. La diferencia puede venir del aparato.",
+      "equipment": "El aparato es distinto al de antes o solo consta en una de las mediciones. La diferencia puede venir del aparato.",
+      "attempts": "El número de intentos es distinto al de antes. Con más intentos, el mejor valor suele ser mejor, incluso sin progreso.",
       "no_scatter": "Hasta ahora el valor fue siempre el mismo. Eso no muestra cuánto varían tus valores."
     },
     "bestNote": "Solo la distancia, sin juicio: al lado de una mejor marca, hasta una medición normal parece más floja.",
@@ -7009,7 +7082,7 @@
     "development": "Evolución",
     "improved": "Mejorado",
     "declined": "Empeorado",
-    "stable": "Estable",
+    "stable": "Sin cambio claro",
     "insufficient": "Aún pocas mediciones",
     "first": "Primera",
     "latest": "Última",
@@ -7072,7 +7145,9 @@
     "efficiency_gain": "{{change}} más de rendimiento con {{rpeDelta}} puntos menos de esfuerzo percibido",
     "threshold": "Un cambio solo se menciona cuando supera tu propia variación habitual en este test. Para eso hacen falta al menos cinco mediciones comparables. Este umbral es una decisión de la app.",
     "regressionTitle": "Mayor descenso",
-    "regressionNeutral": "Un descenso se nombra aquí igual que una mejora. Puede tener muchas causas — forma del día, enfermedad, un bloque de entrenamiento con otro enfoque."
+    "regressionNeutral": "Un descenso se nombra aquí igual que una mejora. Puede tener muchas causas — forma del día, enfermedad, un bloque de entrenamiento con otro enfoque.",
+    "regressionCompared_one": "Comparado: la última medición de {{count}} test.",
+    "regressionCompared_other": "Comparado: la última medición de cada uno de {{count}} tests."
   },
   "analysisHome": {
     "eyebrow": "Análisis",
@@ -7199,7 +7274,7 @@
       "missionA": "Diagnóstico para cualquier",
       "missionB": "ambición",
       "systemNote": "Sistemas de medición para atletas modernos.",
-      "missionBody": "Convertimos mediciones brutas en perfiles claros — del protocolo de test al perfil de rendimiento y a la evolución a largo plazo. No afirmamos lo que no se puede demostrar: sin referencia documentada no hay percentil, y por debajo de tu propio error típico no hay cambio."
+      "missionBody": "Convertimos mediciones brutas en perfiles claros — del protocolo de test al perfil de rendimiento y a la evolución a largo plazo. No afirmamos lo que no se puede demostrar: sin referencia documentada no hay percentil, y por debajo de tu propio error típico no se puede demostrar ningún cambio."
     },
     "legalTerms": "Condiciones de uso",
     "legalPrivacy": "Política de privacidad",
