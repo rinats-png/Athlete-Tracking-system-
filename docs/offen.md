@@ -68,6 +68,7 @@ Behoben aus `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`: Nr. 3, 4, 7, 8, 9, 11 und d
 | 20c und 20d am echten Stack nachprüfen (250 Athleten; Widerruf bis nichts mehr im Konto steht) | Echtprüfung |
 | Migration `20261222130000_consent_cleared.sql` einspielen, **bevor** die App ausgeliefert wird; ohne sie räumt jedes Gerät einmal wie bisher | Betreiber |
 | Vor der Auslieferung fünf Edge Functions mit ausliefern: `delete-account`, `create-checkout`, `billing-portal`, `change-plan`, `phrase`. Bis jetzt erlaubten sie im Browser zwei Köpfe nicht, die die App immer mitschickt (`apikey`, `x-client-info`); danach müsste der Browser den Aufruf abbrechen. Ob «Konto löschen» und Bezahlen heute draussen scheitern, ist nicht gemessen; man sieht es an der Antwort auf die Voranfrage (OPTIONS) oder in der Browserkonsole | Betreiber |
+| Alte Fassungen am Server abweisen? Jede Anfrage trägt ab jetzt die Schemanummer (`X-Client-Info`). Abgewiesen wird nichts; Vorschlag und Grenzen in `ABGLEICH-REGRESSION.md` auf `cloud/s-supabase` | Betreiber |
 | Widerruf eines Trainers, der im Team arbeitet: sein eigenes Konto wird erst geräumt, wenn das Gerät wieder mit dem eigenen Bestand arbeitet. Reicht das (mit Hinweis im Profil), oder soll der Server sofort räumen? | Betreiber |
 | Beispielathleten und quittierte Gesundheitshinweise, die früher schon ins Konto gelangt sind, werden nicht von selbst entfernt (Hinweise: nur durch Widerruf) | Betreiber |
 

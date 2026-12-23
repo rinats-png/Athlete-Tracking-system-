@@ -3,12 +3,43 @@ import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
 import { createClient } from '@supabase/supabase-js'
 import { build } from 'vite'
+import { CURRENT_SCHEMA_VERSION } from '../src/lib/store/schema'
+import { CLIENT_INFO } from '../src/lib/supabase/client'
+import { FakeServer, USER, device, filledStore, syncRun } from './syncServer'
 
 /**
- * Ob die Edge Functions die Köpfe annehmen, die die App bei jedem Aufruf
- * mitschickt. Fehlt einer in der Antwort auf die Voranfrage, bricht der Browser
- * den Aufruf ab, bevor die Function läuft.
+ * Der Kopf, an dem der Server die Fassung der App erkennt (`CLIENT_INFO` in
+ * `lib/supabase/client.ts`), und ob die Edge Functions die Köpfe der App
+ * überhaupt annehmen.
  */
+
+const INFO = `kydon-schema/${CURRENT_SCHEMA_VERSION}`
+
+test('die Schemanummer steht auf jeder Anfrage an Daten, Anmeldung und Functions, sonst nichts', async ({ browser }) => {
+  test.setTimeout(90_000)
+  const { page, context } = await device(browser, new FakeServer(), filledStore(), { 'kydon.push.v1': JSON.stringify({ user: USER, endpoint: 'https://push.invalid/1' }) })
+  await context.route('**/functions/v1/**', (route) => route.fulfill({ status: 401, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"error":"unauthorized"}' }))
+  const sent: { what: string; info: string | undefined }[] = []
+  context.on('request', (r) => {
+    const url = new URL(r.url())
+    if (url.hostname.endsWith('.supabase.co') && r.method() !== 'OPTIONS') sent.push({ what: `${r.method()} ${url.pathname}`, info: r.headers()['x-client-info'] })
+  })
+  await syncRun(page)
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('delete-account').click()
+  await page.getByTestId('delete-account-confirm').click()
+  await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
+  await expect(page.getByLabel('E-Mail')).toBeVisible({ timeout: 20_000 })
+  await expect.poll(() => sent.map((s) => s.what)).toContain('POST /auth/v1/logout')
+
+  const seen = sent.map((s) => s.what).join('\n')
+  expect(seen).toMatch(/GET \/rest\/v1\//)
+  expect(seen).toContain('POST /functions/v1/delete-account')
+  expect(seen, 'diese eine geht am Client vorbei').toContain('DELETE /rest/v1/push_subscriptions')
+  expect(sent.filter((s) => s.info !== INFO)).toEqual([])
+})
 
 /** Der Handler einer Function, wie Deno ihn aufriefe: ohne vorgeschaltete Schnittstelle, die Voranfragen selbst beantwortet. */
 async function handler(name: string): Promise<(req: Request) => Promise<Response>> {
@@ -45,7 +76,7 @@ test.describe('Jede Function nimmt die Köpfe an, die die App ihr schickt', () =
     let names: string[] = []
     const client = createClient('https://pruefung.supabase.co', 'schluessel', {
       auth: { persistSession: false, autoRefreshToken: false },
-      global: { fetch: async (_url, init) => { names = [...new Headers(init?.headers).keys()]; return new Response('{}') } },
+      global: { headers: CLIENT_INFO, fetch: async (_url, init) => { names = [...new Headers(init?.headers).keys()]; return new Response('{}') } },
     })
     await client.functions.invoke('irgendeine', { body: { a: 1 } })
     return names.sort()

@@ -141,6 +141,10 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
 | Dokument | `athlete_documents` | ein JSON je Athlet: Profil, Ergebnisse, Pläne, Notizen | Update nur mit `revision = erwartet` |
 | Serie | `athlete_series` | eine Zeile je Eintrag (Tagebuch, Einheit, Entscheidung, Mahlzeit) | `rpc('push_series')`: je Zeile Vergleich-und-Setze gegen die Revision, Löschen als Grabstein |
 
+- **Die Fassung der App steht auf jeder Anfrage:** `X-Client-Info:
+  kydon-schema/<CURRENT_SCHEMA_VERSION>` (`CLIENT_INFO` in `supabase/client.ts`), sonst nichts über
+  Gerät oder Person. Nur daran kann der Server alte Fassungen später erkennen; abgewiesen wird
+  heute keine. Kein eigener Kopf: der könnte an der Freigabe für fremde Herkunft scheitern.
 - **Reihenfolge sagt der Server, nicht die Geräteuhr.** Jeder Schreibvorgang
   bekommt im Trigger die nächste Revision des Bestands (`sync_revisions`,
   Migration `20261222100000`). Geräte lesen «alles über Revision N».

@@ -1,4 +1,4 @@
-import { getSupabase, isSupabaseConfigured, supabaseConfig } from './client'
+import { CLIENT_INFO, getSupabase, isSupabaseConfigured, supabaseConfig } from './client'
 import { meansSignedOut } from './authError'
 import { accountExists, accountSeen, noteDeletion, unclearDeletion } from './deletionNote'
 import { mayLeave } from './outgoing'
@@ -207,7 +207,7 @@ export async function signOut(): Promise<void> {
 function leavePushRow(row: ReturnType<typeof leavePush>): void {
   const config = supabaseConfig()
   if (!row || !config || storedUser()?.id !== row.user) return
-  const headers = { apikey: config.publishableKey, authorization: `Bearer ${storedToken() ?? ''}` }
+  const headers = { ...CLIENT_INFO, apikey: config.publishableKey, authorization: `Bearer ${storedToken() ?? ''}` }
   void fetch(`${config.url}/rest/v1/push_subscriptions?endpoint=eq.${encodeURIComponent(row.endpoint)}`, { method: 'DELETE', headers, keepalive: true })
     .then((answer) => answer.ok && pushRowGone(row.user, row.endpoint))
     .catch(() => undefined)
