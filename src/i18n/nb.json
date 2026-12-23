@@ -807,7 +807,7 @@
     "why": "Hvorfor?",
     "reasons": {
       "never_measured": "Denne testen mangler fortsatt i profilen.",
-      "overdue": "Siste måling er eldre enn det satte intervallet.",
+      "overdue": "Den siste målingen er eldre enn intervallet: din innstilling, ellers KYDONs standardverdi.",
       "feeds_weak_axis": "Testen inngår i aksen med størst udekket informasjonsbehov.",
       "questionable_last": "Siste resultat står med forbehold.",
       "reference": "Det finnes en referanse for deg — verdien kan vurderes.",
@@ -1788,6 +1788,7 @@
       "retest": {
         "chip": "Tid for ny test",
         "sub": "Sist målt {{date}} · intervall {{days}} dager",
+        "subDefault": "Sist målt {{date}} · intervall {{days}} dager (KYDONs standardverdi)",
         "go": "Mål på nytt"
       },
       "state": {

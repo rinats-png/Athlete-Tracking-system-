@@ -193,7 +193,7 @@ const WITHHELD_GAP: Record<WithheldReference['reason'], RatingGap> = {
  * widersprechen, als Grund. Behebbares zuerst: eine fehlende Angabe lässt sich
  * nachtragen.
  */
-const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
+export const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
   ['level_unknown', 'no_level'],
   ['position_unknown', 'no_position'],
   ['weight_class_unknown', 'no_weight_class'],

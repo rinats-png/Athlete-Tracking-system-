@@ -7,6 +7,32 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
+
+Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvariante, getrennt davon die Aussage gegen die Schwankung), Wiederholungstermin, Verweise auf selbst einstellbares Training (keine Empfehlung) und worauf ein Urteil sich stützt. Nutzt `domain/evaluation.ts` aus `cloud/b-bewertung`. Nicht abgenommen.
+
+| Offen | Wartet auf |
+|---|---|
+| Zielbereich: vorerst kein neues Schema (Koordination, 23.12.). Die Fachlogik kann ihn, die Oberfläche bietet ihn nicht an. Alle 161 Tests haben eine Richtung («mehr» oder «weniger ist besser»), keiner verlangt heute fachlich einen Bereich; Bedarf hätte erst ein Wert mit Zielkorridor (etwa ein Körpermass). Vorschlag dann: additives Feld `testGoalRanges {slug: {min, max}}` samt Migration | später, Betreiber |
+| Wiederholungsabstand 42 Tage: keine übernehmbare Quelle, KYDON-Regel (Recherche 23.12.). Am Ergebnis nicht genannt; wo die Oberfläche ihn nutzt, heisst er «KYDON-Vorgabe». Offen: ob der Wert bleibt | Betreiber |
+| Ein Ziel gilt je Test, nicht je Ausführung: liegen nachweislich andere Ausführungen vor, meldet KYDON kein «erreicht» und sagt das am Ziel. Spätere Fassung (Koordination, 23.12.: jetzt nicht bauen), Skizze: additives Feld `profile.testGoalBasis {slug: Messungs-Id}`, gesetzt beim Speichern des Ziels auf die angezeigte Messung; Migration füllt nichts (alte Ziele bleiben ohne Bezug und wie heute); `goalVariantUnclear` entfällt, sobald ein Bezug da ist. Beim Abgleich AB-2 (alle Ziele sind ein Feld) mitdenken | Koordination |
+| Bei doppelter Schrift rollt die Ergebnisseite quer (Kopf- und Fussleiste, 320 px: 33 px) | Oberfläche/Marke |
+| Das Änderungsurteil kommt jetzt überall aus `judgedChange`/`judgedBetween` (mit dem veröffentlichten Messfehler, wo er passt). Ausgenommen: Formprognose und Ausdauer-Stabilität, die nur mit eigener Streuung rechnen. Der Messfehler zur Reichhöhe ist nicht freigegeben und nicht im Bestand; die verbleibenden Einträge gelten derzeit nirgends, weil ihr Verfahren nicht vollständig erfasst wird | Messfehler-Sitzung |
+| Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
+
+## Bewertungsarchitektur (Zweig `cloud/b-bewertung`, [Bericht](BEWERTUNGSARCHITEKTUR.md))
+
+Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der Gruppengrössen gebaut, nicht abgenommen, noch auf keinem Bildschirm.
+
+| Offen | Wartet auf |
+|---|---|
+| 47 bedingte Orientierungen einzeln geprüft: 38 bleiben mit benanntem Bedarf, 9 gestrichen; 12 mit den Akten der Sitzung Referenzen abgeglichen | Gegenprüfung der übrigen 35 |
+| Sollen 54 Studiengruppen ihr Viertel in Worten nennen? 23 davon als empirischer Vergleich statt Orientierung? | Betreiber |
+| Griffkraft (Tomkinson) als erste Norm: simulierte Daten zulässig, zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
+| Rang zwischen den Marken («P62») oder nur der Bereich? `BenchmarkRow.tsx` zeigt heute den Rang. Beide Fassungen liegen bereit (`src/domain/rankDisplay.ts`) | Betreiber |
+| Mängel BW-5 und BW-6 behoben (BW-1 bis BW-4 erledigt) | Nachprüfung Abnahme |
+| Bereich zum Rang anzeigen ([Statistik](forschung/GRUPPENSTATISTIK.md)), Texte in acht Sprachen liegen bereit | Bereich C |
+
 ## Stand 23.12., 07:00 — Nachtlauf ([Bericht](sprint/berichte/2026-12-23_0700.md))
 
 Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen», zehn korrigierte Formeln (sechs unabhängige Prüfrunden, `docs/forschung/formeln/GEGENPRUEFUNG-1.md`). Dazu das Referenzpaket (e6b2735e): 26 statt 9 Tests mit Fremdvergleich (17 Median oder Mittelwert, 9 Orientierung), keiner mit Einstufung. Nichts davon ist abgenommen.
@@ -383,6 +409,10 @@ Umgesetzt nach [entscheidungen/LEISTUNGSBEWERTUNG.md](entscheidungen/LEISTUNGSBE
 | Was | Wartet auf |
 |---|---|
 | Neue Regel im Prüfbogen U1 freigeben | fachliche Abnahme |
+| Die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT) ergeben seit 23.12. kein Urteil mehr: Ein veröffentlichter Messfehler gilt nur bei bekanntem und passendem Messverfahren, bekannter Variante und Gruppe, und die App erfasst bei beiden Tests weder Verfahren noch Ausführung (Zweig `cloud/b-messfehler-verfahren`). Beide bleiben wirkungslos im Bestand (Koordination, 23.12.). Vorschlag, welche Angaben ein Tipp erfassen könnte: [EINBAU-MESSFEHLER.md](forschung/messfehler/EINBAU-MESSFEHLER.md) | Entscheid zum Vorschlag; Regel: Abnahme A25 |
+| Fehlt für ein Urteil mit Literaturwert nur eine Angabe, kennt die Fachlogik sie (`reliable.literatureMissing`); angezeigt wird sie noch nicht (Abnahme A25, M2 und M11) | Koordination: wer baut die Anzeige |
+| Neuer Literaturwert Vertikalsprung (Reichhöhe), männlich, 16 bis 18 Jahre, Rugby: nur maschinell geprüft, nicht menschlich fachgeprüft | Gegenprüfung, dann fachliche Abnahme |
+
 | Die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT) ergeben seit 23.12. kein Urteil mehr: Ein veröffentlichter Messfehler gilt nur bei bekanntem und passendem Messverfahren, bekannter Variante und Gruppe, und die App erfasst bei beiden Tests weder Verfahren noch Ausführung (Zweig `cloud/b-messfehler-regel`). Beide bleiben wirkungslos im Bestand (Koordination, 23.12.). Vorschlag, welche Angaben ein Tipp erfassen könnte: [EINBAU-MESSFEHLER.md](forschung/messfehler/EINBAU-MESSFEHLER.md) | Entscheid zum Vorschlag; Regel: Abnahme A25 |
 | Fehlt für ein Urteil mit Literaturwert nur eine Angabe, kennt die Fachlogik sie (`reliable.literatureMissing`); angezeigt wird sie noch nicht (Abnahme A25, M2 und M11) | Sitzung Entwicklung |
 | Literaturwert Vertikalsprung (Reichhöhe), 0,97 cm, männlich, 16 bis 18 Jahre, Rugby: vorbereitet auf `cloud/b-messfehler-wert`, nicht menschlich fachgeprüft, nicht eingebaut | Freigabe des Betreibers (Frage am 23.12., 13 Uhr) |

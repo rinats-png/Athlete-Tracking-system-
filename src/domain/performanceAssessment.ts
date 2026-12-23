@@ -3,7 +3,7 @@ import { PUBLISHED_ERRORS, type PublishedError } from '@/data/measurementError'
 import type { ReferenceComparison } from '@/data/references'
 import { testTrend, type Tendency, type Trend } from '@/domain/analytics'
 import {
-  changeReport, comparisonWindow, COMPARISON_WINDOW, earlierComparable, judgeAgainst, MIN_POINTS_FOR_VERDICT, readingStep,
+  changeReport, type ChangeReport, comparisonWindow, COMPARISON_WINDOW, earlierComparable, judgeAgainst, MIN_POINTS_FOR_VERDICT, readingStep,
   type ChangeJudgement, type ComparisonBase, type ErrorBasis, type NoVerdictReason } from '@/domain/change'
 import { procedureKeys, statedMethod } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
@@ -211,6 +211,26 @@ function changedConditions(now: StoredResult, before: StoredResult | null): Perf
 const stageOf = (count: number): Stage => (count <= 1 ? 'first' : count === 2 ? 'second' : count < MIN_POINTS_FOR_VERDICT ? 'early' : 'established')
 
 /** `result` muss einen Wert haben und aus `results` stammen. */
+/**
+ * DAS Änderungsurteil der App: gegen die eigene Schwankung, und wo diese noch
+ * fehlt, gegen den veröffentlichten Messfehler, sofern Verfahren, Gruppe und
+ * Abstand geprüft passen. Verlauf, Ergebnis, Bericht und Hinweise urteilen
+ * alle hierüber, damit derselbe Vergleich überall dasselbe heisst.
+ */
+export function judgedChange(results: StoredResult[], result: StoredResult, context: RatingContext = NO_PERSON, published?: PublishedError[]): ChangeReport {
+  return changeReport(results, result, personalJudge(results, result, context, published))
+}
+
+/** Wie {@link judgedChange}, gegen ausgewählte frühere Messungen. */
+export function judgedBetween(results: StoredResult[], result: StoredResult, base: StoredResult[], context: RatingContext = NO_PERSON, published?: PublishedError[]) {
+  return judgeAgainst(results, result, base, personalJudge(results, result, context, published))
+}
+
+function personalJudge(results: StoredResult[], result: StoredResult, context: RatingContext, published?: PublishedError[]) {
+  const earlier = result.score == null ? [] : earlierComparable(results, result)
+  return { sem: publishedErrorFor(result, context, earlier, published)?.sem ?? null }
+}
+
 export function assessPerformance(results: StoredResult[], result: StoredResult, options: AssessmentOptions = {}): PerformanceAssessment {
   const context = options.context ?? NO_PERSON
   const slug = result.testSlug
