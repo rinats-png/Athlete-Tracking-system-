@@ -24,7 +24,7 @@ Stand: 23. Dezember 2026
 | Vergleiche mit abweichendem Ablauf. **Entschieden 23.12. (Koordination):** Er bleibt nur, wenn die App alle Bedingungen der Quelle abfragt. `pull_up_max_reps` bleibt gekennzeichnete Orientierung ohne Viertel, `judogi_chin_up_reps` wird zurückgehalten, `shuttle_5x5m` nur mit bestätigter Halle. Übersicht dazu auf `cloud/b-auswertungsarten` | Sitzung Referenzen |
 | Gegenprüfung `cloud/b-referenzen-2-teil1` (cfd6e5bc): alle fünf Punkte behoben, Ja zur Übernahme: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Koordination |
 | Zusammengeführte Referenzen `cloud/b-referenzen-2` (cf56cab6): Ja zur Übernahme. Offen: Cooper 2011 erscheint nie; gesetzte Altersgrenzen am Vergleich nennen oder einheitlich regeln: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Koordination, Sitzung Referenzen |
-| Gegenprüfung `cloud/b-zufall` (57ed391a): Fehlalarme im versprochenen Rahmen. Vor der Übernahme «Braucht Aufmerksamkeit» und das Wort «Bestätigt» klären: [Bericht](forschung/gegenpruefung-zufall.md) | Sitzung Bewertung A |
+| Gegenprüfung `cloud/b-zufall` (f777d6a2): Rechnungen stimmen. Vor der Übernahme «Braucht Aufmerksamkeit» und das Wort «Bestätigt» klären; klein: 505-Seitenvergleich ohne Geräteangabe, Satz auf der Startseite: [Bericht](forschung/gegenpruefung-zufall.md) | Sitzung Bewertung A |
 | Gi-Griff und Judogi-Klimmzüge: Rechte an 10.12659/AOB.883023 klären | Betreiber (Rechteanfrage) |
 
 ## Stand 23.12., 07:00 — Nachtlauf ([Bericht](sprint/berichte/2026-12-23_0700.md))

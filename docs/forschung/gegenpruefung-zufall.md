@@ -54,3 +54,41 @@ Nicht gesehen: die Trainerübersicht mit mehreren Athleten, dort nur gerechnet u
 Typprüfung und sieben Sprachdateien ohne Befund. Acht betroffene Prüfdateien, darunter `entwicklung-pruefung`: 247 bestanden. Die ganze Suite lief hier nicht.
 
 Skripte: `scripts/forschung/zufallspruefung.mjs` und `zufallspruefung-2.mjs`, Aufruf mit dem Arbeitsbaum als erstem Wert. Ausgaben: `docs/forschung/zufall/`.
+
+# Nachprüfung, Stand f777d6a2
+
+23.12.2026, dieselbe unbeteiligte Sitzung. Skript `scripts/forschung/zufallspruefung-3.mjs`, Ausgaben mit `f777d6a2` im Namen.
+
+**Ergebnis: Die neuen Rechnungen stimmen. Zwei Punkte vom ersten Bericht sind unverändert offen und sollten vor der Übernahme behoben sein, dazu kommen zwei kleine Stellen.**
+
+## Die vier Fragen
+
+**1. Meldungen, wenn sich nichts geändert hat**
+
+| Stelle | Anteil |
+|---|---|
+| Einzelurteil und Verlauf, eine Messung je Tag | 4 bis 5 % |
+| Vorhersageband, 4 bis 15 Messtage, 24 Lagen | wirklicher Wert in 94,1 bis 95,4 % im Band (Soll 95 %) |
+| Cockpit, grobe Skala, 4 bis 20 Werte davor | höchstens 0,2 % (vorher bis 12 %), sonst kein Urteil |
+| Kamerasätze, 5 bis 15 Tage | 2,1 bis 4,5 % |
+| Kamera, zwei Zeiträume | 3,8 bis 4,1 % |
+| Hantel, letzte gegen schnellste Wiederholung, 2 bis 12 Wiederholungen | 3,1 bis 3,7 % |
+
+Der Faktor der Hantel ist mit eigener Verlosung bestätigt (Abweichung unter 0,02). Bei ungleich genauen Wiederholungen bleibt er brauchbar (2,6 bis 3,4 %). Einen echten Verlust von 10 % meldet er in rund zwei Dritteln der Fälle, einen von 20 % praktisch immer (Messfehler 3 %).
+
+**2. Schwelle der Bestätigung.** Die Formel ist richtig: Ohne Vorauswahl überschreitet das Mittel zweier Messungen sie in 3,8 bis 4,8 % der Fälle. Nach einer Meldung ist die erste Messung aber schon auffällig. Darum wird eine Zufallsmeldung in 45 % der Fälle bestätigt, ein einmaliger Ausreisser von 4 SD in 55 %. Das ist Befund 2 oben; der Text ist gleich geblieben.
+
+**3. Gerät nur bei einer Messung angegeben.** Ergebnis, Verlauf, Vorhersage und «Grösste Verschlechterung» urteilen dann nicht (alle drei Gerätestufen gerechnet). Ausnahme: der Seitenvergleich im 505-Test (`src/domain/sideDifference.ts`, `sameEquipment`). Er behandelt eine fehlende Angabe als gleiches Gerät und meldet «links langsamer», obwohl das Ergebnis selbst kein Urteil gibt. Klein, weil beide Seiten immer mit demselben Gerät gemessen sind; nur die Schwankung stammt vom anderen.
+
+**4. «Keine Veränderung».** Eine Stelle bleibt: Startseite, `welcome.halo.missionBody`, «unter dem eigenen Messfehler gibt es keine Veränderung», deutsch und englisch gleich. Richtig wäre: ist keine Veränderung belegt. Die übrigen Treffer nennen die Schwankung oder meinen etwas anderes. Geprüft in Deutsch und Englisch.
+
+## Weiter offen aus dem ersten Bericht
+
+1. **«Braucht Aufmerksamkeit»** (`src/domain/coach.ts:145`): unverändert. Ohne jede Veränderung trifft es bei 5, 10 und 20 Tests 10, 18 und 30 % der Athleten.
+2. **«Bestätigt»**: Regel und Text unverändert.
+
+Hinweis zur Hantel: In der Liste der Wiederholungen steht «≈» nur bei Werten im Messfehler. Bei 8 bis 12 gleich schnellen Wiederholungen fehlt es bei mindestens einer in 21 bis 29 % der Sätze. Das Band gilt für eine Wiederholung, nicht für alle zusammen.
+
+## Prüfläufe
+
+Typprüfung und sieben Sprachdateien ohne Befund. 22 betroffene Prüfdateien: 481 bestanden, darunter zwei bekannte, erwartete Fehlschläge (B-05, B-58). Die ganze Suite, axe und andere Geräteprofile liefen auch hier nicht. Am Bildschirm habe ich diesmal nichts von Hand angesehen.
