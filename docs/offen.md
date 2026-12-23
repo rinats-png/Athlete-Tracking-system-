@@ -9,11 +9,12 @@ Stand: 23. Dezember 2026
 
 ## Stand 23.12. — Leistungsprofil ohne Fremdvergleich (`cloud/b-profil`)
 
-Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppenansicht ([Bestand, Entwurf, acht Fragen](design/PROFIL-BEZUGSGROESSEN.md)). Auf den vorläufigen Designstand `feeb06a4` zusammengeführt. Nicht abgenommen.
+Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppenansicht ([Bestand, Entwurf, acht Fragen](design/PROFIL-BEZUGSGROESSEN.md)). Auf den vorläufigen Designstand zusammengeführt (zuletzt `00c6e863`). Nicht abgenommen.
 
 | Offen | Wartet auf |
 |---|---|
 | Spätere Commits von `cloud/s-design-gesamt` nachziehen | Sitzung Design |
+| Zwei Prüffälle zum Literaturwert rot seit dem neuen Messfehler-Stand | Sitzung Entwicklung und Design |
 | «Wieder zu testen» ohne eigenen Abstand: Profil nennt die KYDON-Vorgabe, Ergebnis keinen Termin | Koordination |
 | Trainerliste, Export, Teilbild und Trainingsschwerpunkte zeigen ohne Einstufung weiter nichts | Koordination |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |

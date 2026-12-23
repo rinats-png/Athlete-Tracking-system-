@@ -107,6 +107,22 @@ Profil, in dunkel für die Gruppe. Bilder vorher und nachher mit
 `PROFIL_BILDER=<Verzeichnis>`. Nicht geprüft: Ausdruck auf Papier,
 Bildschirmleser, echtes Gerät, Muttersprachler.
 
+## Aufnahmen und letzter Prüfstand (23.12.)
+
+Aufnahmen der Einbauten: [`profil-bezug-bilder/`](profil-bezug-bilder/)
+(Profil, Analyse, Übersicht, Bericht, Gruppe; 320 und 390 px; hell und dunkel;
+nur Prüfdaten).
+
+Nach dem Zusammenführen mit `cloud/s-design-gesamt` `00c6e863`,
+`cloud/b-entwicklung` `9f9d0898` und `cloud/b-bewertung` `5656ffe6`: Typprüfung
+und Sprachprüfung grün, 14 Prüfdateien zu Profil, Design, Bericht, Gruppe und
+Mathematik 281 grün, 2 rot, 20 übersprungen. Die ganze Suite lief nicht.
+
+Die zwei roten Fälle (`design-befunde` «Urteil aus Literaturwert»,
+`design-nachpruefung` «Literaturwert nur am einzelnen Ergebnis») erwarten den
+Literaturwert am Ergebnis. Der neue Messfehler-Stand aus `cloud/b-entwicklung`
+verlangt dafür zusätzliche Angaben; die Prüfdaten haben sie nicht.
+
 ## 5. Offen
 
 - Der Designstand ist vorläufig; spätere Commits sind nachzuziehen.
