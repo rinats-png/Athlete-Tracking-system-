@@ -5,7 +5,7 @@ import { isEstimatedMax } from '@/domain/protocolMatch'
 import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
 import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { backupNow, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
+import { backupNow, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, keepMarkRoom, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { buildDemoData, repairDemoTexts } from '@/data/demoSeed'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -597,7 +597,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     // trägt (backup.ts, R11.7). Ein Bestand aus einer neueren Fassung bleibt
     // in jedem Fall unangetastet.
     const newer = !initial.absent && !initial.locked && isBackupNewer()
-    if (!initial.absent && !newer) return
+    if (!initial.absent && !newer) return keepMarkRoom()
     let abgebrochen = false
     void recoverFromBackup().then((recovery) => {
       if (abgebrochen) return
@@ -617,8 +617,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // «Wiederhergestellt» heisst: der Gerätespeicher war geräumt. Bei der
       // vollen Quote war er das nicht — dort steht der Speicherhinweis.
       if (!newer) setRecoveredAt(recovery.savedAt)
-      if (persist(recovery.data)) clearBackupNewer()
-      else if (!isWriteLocked()) setStorageBlocked(true)
+      if (persist(recovery.data)) {
+        clearBackupNewer()
+        keepMarkRoom()
+      } else if (!isWriteLocked()) setStorageBlocked(true)
     })
     return () => {
       abgebrochen = true
@@ -687,6 +689,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // Vergangenheit (R11.6).
       setStorageBlocked(false)
       clearBackupNewer()
+      keepMarkRoom()
       // Die Zweitschrift läuft nebenher: sie darf die Eingabe nicht bremsen,
       // und ihr Scheitern ist kein Fehler der Sitzung. Gedrosselt — Folgen
       // von Änderungen (Tippen in einer Notiz) klonen den Bestand nur einmal

@@ -214,15 +214,30 @@ export function backupNow(data: StoredData): Promise<boolean> {
  * landet nur in IndexedDB. Beim nächsten Start galt der `localStorage` als
  * Wahrheit, die Zweitschrift wurde übergangen — und mit dem nächsten
  * Speichern überschrieben. Jede Eingabe nach Erreichen der Grenze ging so
- * beim Neustart verloren. Die Marke ist wenige Zeichen lang und passt in der
- * Regel noch in den Rest der Quote; sie wird erst gesetzt, wenn die
- * Zweitschrift den neueren Stand sicher hat, und fällt weg, sobald der
- * `localStorage` wieder vollständig schreiben kann.
+ * beim Neustart verloren. Die Marke wird erst gesetzt, wenn die Zweitschrift
+ * den neueren Stand sicher hat, und fällt weg, sobald der `localStorage` wieder
+ * vollständig schreiben kann.
+ *
+ * War er bis aufs letzte Zeichen voll, passte auch sie nicht mehr hinein, und
+ * die Eingabe war nach dem Neustart weg. Deshalb hält `ROOM_KEY` ihren Platz
+ * frei, solange sie fehlt: Eintrag und Marke sind genau gleich lang.
  */
 const NEWER_KEY = 'kydon.data.backupNewer'
+const ROOM_KEY = 'kydon.data.room'
+const ROOM = '-'.repeat(NEWER_KEY.length + new Date(0).toISOString().length - ROOM_KEY.length)
+
+/** Den Platz der Marke freihalten. Nur, solange sie nicht selbst dort steht. */
+export function keepMarkRoom(): void {
+  try {
+    if (localStorage.getItem(ROOM_KEY) == null && localStorage.getItem(NEWER_KEY) == null) localStorage.setItem(ROOM_KEY, ROOM)
+  } catch {
+    /* Passt nicht einmal das hinein, bleibt es wie vorher: die Marke wird trotzdem versucht. */
+  }
+}
 
 export function markBackupNewer(): boolean {
   try {
+    localStorage.removeItem(ROOM_KEY)
     localStorage.setItem(NEWER_KEY, new Date().toISOString())
     return true
   } catch {
@@ -280,6 +295,11 @@ export async function clearBackup(): Promise<void> {
   // Ein noch ausstehender Stand darf das Löschen nicht überleben.
   dropPendingBackup()
   clearBackupNewer()
+  try {
+    localStorage.removeItem(ROOM_KEY)
+  } catch {
+    /* Ohne Speicher gibt es nichts zu räumen. */
+  }
   const db = await openDb()
   if (!db) return
   try {

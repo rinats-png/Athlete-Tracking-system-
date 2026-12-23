@@ -246,6 +246,54 @@ test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
     await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toBeVisible()
   })
 
+  for (const [name, luft] of [['bis aufs letzte Zeichen', 0], ['bis auf 20 Zeichen', 20]] as const)
+    test(`Gerätespeicher ${name} voll: Die Eingabe übersteht zwei Neustarts, und danach steht die Vorsorge wieder`, async ({ page }) => {
+      const { data } = buildPerfData({ workouts: 50 })
+      await openWith(page, data)
+      await page.goto('/tagebuch')
+      await expect(page.getByLabel('Gewicht', { exact: true })).toBeVisible()
+      await page.waitForTimeout(500)
+      // In Schritten auffüllen, bis nichts mehr passt; danach die Luft wieder lassen.
+      const voll = () => page.evaluate((frei) => {
+        let text = localStorage.getItem('r11.filler') ?? ''
+        for (let schritt = 1 << 22; schritt >= 1; schritt = Math.floor(schritt / 2)) {
+          for (;;) {
+            try {
+              localStorage.setItem('r11.filler', text + 'x'.repeat(schritt))
+              text += 'x'.repeat(schritt)
+            } catch {
+              break
+            }
+          }
+        }
+        if (frei) localStorage.setItem('r11.filler', text.slice(frei))
+      }, luft)
+      await voll()
+
+      await page.getByLabel('Gewicht', { exact: true }).fill('77.75')
+      await page.getByLabel('Gewicht', { exact: true }).blur()
+      await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toBeVisible()
+      await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('77.75')
+      await page.waitForTimeout(300)
+      for (let i = 0; i < 2; i += 1) {
+        await page.reload()
+        await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('77,75', { timeout: 20_000 })
+      }
+
+      // Platz da: Der localStorage nimmt den Stand wieder auf. Beim nächsten Mal muss die Marke ebenso passen.
+      await page.evaluate(() => localStorage.removeItem('r11.filler'))
+      await page.reload()
+      await expect.poll(() => page.evaluate(() => (localStorage.getItem('kydon.data.v1') ?? '').includes('77.75')), { timeout: 20_000 }).toBe(true)
+      expect(await page.evaluate(() => localStorage.getItem('kydon.data.backupNewer'))).toBe(null)
+      await voll()
+      await page.getByLabel('Gewicht', { exact: true }).fill('108.25')
+      await page.getByLabel('Gewicht', { exact: true }).blur()
+      await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('108.25')
+      await page.waitForTimeout(300)
+      await page.reload()
+      await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('108,25', { timeout: 20_000 })
+    })
+
   test('ohne Marke bleibt der localStorage die Wahrheit, auch wenn eine Zweitschrift existiert', async ({ page }) => {
     const { data } = buildPerfData({ workouts: 50 })
     await openWith(page, data)

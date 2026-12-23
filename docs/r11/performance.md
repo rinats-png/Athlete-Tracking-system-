@@ -239,6 +239,7 @@ bis kurz unter die Quote, Füllschlüssel, dann ein Gewicht im Tagebuch.
 - Eine Schreibzähler-Generation verhindert, dass ein verspätetes IndexedDB-Ergebnis die Marke nach einem erfolgreichen Schreiben wieder setzt.
 - Ohne Marke bleibt localStorage die Wahrheit (eigener Prüffall).
 - Bestände über der Quote zeigen nach der Wiederherstellung den Hinweis.
+- Nachtrag 23.12.2026: War der localStorage bis aufs letzte Zeichen voll, passte auch die Marke nicht hinein, und die Eingabe war nach dem Neustart weg. Seither hält `kydon.data.room` genau ihren Platz frei. Wer die neue Fassung schon mit weniger als 50 freien Zeichen startet, hat diesen Platz erst nach dem nächsten gelungenen Speichern.
 
 Die App stürzt an der Grenze nicht ab. Bestände über der Quote laufen
 vollständig aus IndexedDB, auch mit 10 000 Einheiten. Jede Eingabe löst
