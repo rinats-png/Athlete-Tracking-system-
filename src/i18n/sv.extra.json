@@ -4920,7 +4920,8 @@
       "unsure": "Det går inte längre att se vem det här var för. Kontrollera vem som är vald, tryck på ”Fortsätt” och skriv in det där igen.",
       "blocked": "Inget ändrat: personen finns inte längre i din data.",
       "next": "Fortsätt med {{name}}",
-      "go": "Fortsätt"
+      "go": "Fortsätt",
+      "unit": "Det pågående passet startade innan uppgifterna från ditt konto hade kommit till den här enheten. Kontrollera vem som är vald och tryck på ”Fortsätt”: då hör det till den personen."
     },
     "unsentStore": "Den {{date}} började ett annat konto på den här enheten. Sedan dess finns din data här som en sparad kopia, poster: {{count}}. Det som redan var synkat kommer tillbaka från ditt konto. För allt annat sparar du kopian som fil och importerar den i profilen.",
     "unsentEntered": "Inmatat den {{date}}, när enheten inte kunde spara något eftersom datan hörde till ett annat konto. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i din egen data.",

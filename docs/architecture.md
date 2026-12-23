@@ -202,6 +202,13 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   genügt nicht: Auf einem frischen Gerät kommt sie vielleicht erst an, und ein
   Bestand aus einer neueren Fassung lässt sich nicht lesen. Im Zweifel bleibt die
   Einheit liegen, und nie endet sie ohne Sicherung oder Hinweis.
+  **Frisches Gerät:** Weicht nur der leere Platzhalter den Personen vom Konto, hat
+  niemand die Person gewechselt. Ein Bildschirm, auf dem schon etwas eingetippt
+  oder angetippt ist, bleibt stehen (`routes/screenKey.ts`); bei jedem echten
+  Wechsel beginnt er neu. Kam eine Person an, gehört ihr, was für den Platzhalter
+  begonnen wurde, auch wenn inzwischen jemand anderes gewählt ist. Kamen mehrere
+  an, wird erst nach «Weiter» gespeichert, für die dann gewählte; eine laufende
+  Einheit trägt bis dahin `undecided` und lässt sich von jeder weiterführen.
 - **Konto löschen ohne klare Antwort** (`supabase/deletionNote.ts`): Ging die
   Antwort verloren, weiss niemand, ob es das Konto noch gibt. Der Vermerk steht
   vor der Anfrage; das Profil bietet dann an, die Daten dieses Kontos vom Gerät

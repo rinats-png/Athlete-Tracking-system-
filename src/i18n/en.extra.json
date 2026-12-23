@@ -4920,7 +4920,8 @@
       "unsure": "It is no longer clear who this entry was for. Check who is selected, tap “Continue” and enter it again there.",
       "blocked": "Not changed: this person is no longer in your records.",
       "next": "Continue with {{name}}",
-      "go": "Continue"
+      "go": "Continue",
+      "unit": "The running session started before your account’s data arrived on this device. Check who is selected and tap “Continue”: it then belongs to that person."
     },
     "unsentStore": "On {{date}} another account started on this device. Your records have been here as a saved copy since then, entries: {{count}}. Whatever was already synced comes back from your account. For everything else, save the copy as a file and import it in your profile.",
     "unsentEntered": "Entered on {{date}}, when this device could not save to the records because they belonged to another account. Entries: {{count}}. They exist only here: save them as a file and import them into your own records.",

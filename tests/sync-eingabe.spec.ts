@@ -377,7 +377,7 @@ test.describe('Rechenregeln (domain/goneAthletes)', () => {
   test('weicht der leere Platzhalter genau einer Person, gehört ihr, was für ihn begonnen wurde', () => {
     const blank = blankStore()
     const one: StoredData = { ...store, athletes: [store.athletes[1]], activeAthleteId: 'bea' }
-    expect(departed(NOBODY, blank, one)).toMatchObject({ yielded: blank.activeAthleteId, unsure: null })
-    expect(departed(NOBODY, { ...blank, role: 'coach' }, store)).toMatchObject({ yielded: null, unsure: blank.activeAthleteId })
+    expect(departed(NOBODY, blank, one)).toMatchObject({ yielded: { from: blank.activeAthleteId, to: one.activeAthleteId }, unsure: null })
+    expect(departed(NOBODY, { ...blank, role: 'coach' }, store)).toMatchObject({ yielded: { from: blank.activeAthleteId, to: null }, unsure: blank.activeAthleteId })
   })
 })

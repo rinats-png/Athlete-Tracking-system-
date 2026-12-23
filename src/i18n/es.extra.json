@@ -4920,7 +4920,8 @@
       "unsure": "Ya no se puede saber para quién era esta entrada. Comprueba quién está seleccionado, toca «Continuar» y vuelve a registrarla.",
       "blocked": "Sin cambios: esta persona ya no está en tus datos.",
       "next": "Continuar con {{name}}",
-      "go": "Continuar"
+      "go": "Continuar",
+      "unit": "La sesión en curso empezó antes de que llegaran a este dispositivo los datos de tu cuenta. Comprueba quién está seleccionado y toca «Continuar»: entonces será de esa persona."
     },
     "unsentStore": "El {{date}} empezó otra cuenta en este dispositivo. Desde entonces tus datos están aquí como copia, entradas: {{count}}. Lo que ya estaba sincronizado vuelve desde tu cuenta. Para lo demás, guarda la copia como archivo e impórtala en tu perfil.",
     "unsentEntered": "Registrado el {{date}}, cuando este dispositivo no podía guardar nada porque los datos pertenecían a otra cuenta. Entradas: {{count}}. Solo están aquí: guárdalas como archivo e impórtalas en tus propios datos.",

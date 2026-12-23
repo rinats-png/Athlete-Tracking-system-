@@ -4920,7 +4920,8 @@
       "unsure": "Det kan ikke længere ses, hvem indtastningen var til. Se efter, hvem der er valgt, tryk på »Fortsæt«, og indtast den igen der.",
       "blocked": "Intet ændret: Personen er ikke længere i dine data.",
       "next": "Fortsæt med {{name}}",
-      "go": "Fortsæt"
+      "go": "Fortsæt",
+      "unit": "Den igangværende træning startede, før dataene fra din konto var kommet til denne enhed. Se efter, hvem der er valgt, og tryk på »Fortsæt«: så hører den til den person."
     },
     "unsentStore": "Den {{date}} begyndte en anden konto på denne enhed. Siden da ligger dine data her som en gemt kopi, poster: {{count}}. Det, der allerede var synkroniseret, kommer tilbage fra din konto. For alt andet skal du gemme kopien som fil og importere den i profilen.",
     "unsentEntered": "Indtastet den {{date}}, da enheden ikke kunne gemme noget, fordi dataene hørte til en anden konto. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i dine egne data.",

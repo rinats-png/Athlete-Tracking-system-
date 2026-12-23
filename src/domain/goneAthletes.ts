@@ -36,8 +36,12 @@ export interface Gone {
   unsure: string | null
   /** Für wen zuletzt eine Eingabe abgewiesen wurde. */
   last: string[]
-  /** Der leere Platzhalter, der genau einer Person gewichen ist: was für ihn begonnen wurde, gehört ihr. */
-  yielded: string | null
+  /**
+   * Wem der leere Platzhalter gewichen ist. Was für ihn begonnen wurde, gehört
+   * `to`, auch wenn inzwischen jemand anderes gewählt ist. `null`: es kamen
+   * mehrere an, und noch hat niemand gesagt, für wen es ist.
+   */
+  yielded: { from: string; to: string | null } | null
   /** Mit dem ganzen Bestand gegangen (anderes Konto, anderes Team): davon hält das Gerät nichts fest. */
   moved: string[]
 }
@@ -63,11 +67,13 @@ export function departed(gone: Gone, before: StoredData, after: StoredData, bare
   const still = (id: string | null) => (id != null && !has(after, id) ? id : null)
   const active = left.find((a) => a.id === before.activeAthleteId)
   const last = gone.last.filter((id) => !has(after, id))
+  // Kommt die Kennung des Platzhalters selbst noch an, ist sie eine Person wie jede andere.
+  const yielded = gone.yielded && !has(after, gone.yielded.from) ? gone.yielded : null
   const moved = bare ? people.map((p) => p.id) : gone.moved.filter((id) => !has(after, id))
-  if (gone.shown != null || !active) return people.length === 0 ? NOBODY : { people, shown: still(gone.shown), unsure: still(gone.unsure), last, yielded: gone.yielded, moved }
-  if (!isBlankPlaceholder(active)) return { people, shown: active.id, unsure: null, last, yielded: gone.yielded, moved }
+  if (gone.shown != null || !active) return people.length === 0 ? NOBODY : { people, shown: still(gone.shown), unsure: still(gone.unsure), last, yielded, moved }
+  if (!isBlankPlaceholder(active)) return { people, shown: active.id, unsure: null, last, yielded, moved }
   const clear = after.athletes.length < 2 || (after.role === 'solo' && ownProfileOf(after.athletes) != null)
-  return { people, shown: null, unsure: clear ? null : active.id, last, yielded: clear ? active.id : gone.yielded, moved }
+  return { people, shown: null, unsure: clear ? null : active.id, last, yielded: { from: active.id, to: clear ? after.activeAthleteId : null }, moved }
 }
 
 /** Was davon ein Neuladen übersteht, je Person mit dem Zeitpunkt ihres Verschwindens. */
@@ -125,6 +131,15 @@ export function aimedStore(store: StoredData, gone: Gone): StoredData {
   if (gone.people.length === 0) return store
   return { ...store, athletes: [...store.athletes, ...gone.people], activeAthleteId: gone.shown ?? gone.unsure ?? store.activeAthleteId }
 }
+
+/** Für wen gilt, was für `id` begonnen wurde. */
+export const heirOf = (gone: Gone, id: string): string => (id === gone.yielded?.from ? (gone.yielded.to ?? id) : id)
+
+/**
+ * «Weiter» nach einer abgewiesenen Eingabe, die für niemanden begonnen war: jemand
+ * hat nachgesehen, wer gewählt ist. Erst damit gehört ihr, was noch offen ist.
+ */
+export const decided = (gone: Gone, chosen: string): Gone => (gone.yielded != null && gone.yielded.to == null && gone.last.includes(gone.yielded.from) ? { ...gone, yielded: { ...gone.yielded, to: chosen } } : gone)
 
 /** Eine Person, von der nur noch die Kennung bekannt ist (laufende Einheit nach dem Neuladen). */
 export const withPerson = (gone: Gone, id: string): Gone => (gone.people.some((p) => p.id === id) ? gone : { ...gone, people: [...gone.people, emptyAthlete(id)] })

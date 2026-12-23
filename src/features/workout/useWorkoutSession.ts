@@ -27,8 +27,9 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
   const { path, unit, parentPath } = input
   // Trainer: derselbe Plan bei zwei Athleten hat dieselbe Adresse — die Einheit gehört nur einem.
   // Gibt es die Person nicht mehr, führt sie niemand anderes weiter: sie wird gesichert (`useForgottenWorkout`).
+  // Auf einem frischen Gerät begonnen, und dann kamen mehrere Personen an: sie läuft weiter, auch wenn noch offen ist, für wen.
   const { activeAthleteId: athleteId } = useAppData()
-  const sameAthlete = useCallback((w: ActiveWorkout) => w.athleteId == null || w.athleteId === athleteId, [athleteId])
+  const sameAthlete = useCallback((w: ActiveWorkout) => w.athleteId == null || w.athleteId === athleteId || w.undecided === true, [athleteId])
   const owns = useCallback((w: ActiveWorkout) => {
     if (path == null || w.path !== path || !sameAthlete(w)) return false
     const other = (w.data as { session?: { id?: unknown } } | null)?.session?.id

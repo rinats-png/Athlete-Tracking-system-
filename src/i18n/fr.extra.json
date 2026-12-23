@@ -4920,7 +4920,8 @@
       "unsure": "Impossible de savoir pour qui était cette saisie. Vérifie qui est sélectionné, touche « Continuer » et saisis-la de nouveau.",
       "blocked": "Aucune modification : cette personne ne fait plus partie de tes données.",
       "next": "Continuer avec {{name}}",
-      "go": "Continuer"
+      "go": "Continuer",
+      "unit": "La séance en cours a commencé avant l’arrivée des données de ton compte sur cet appareil. Vérifie qui est sélectionné et touche « Continuer » : elle appartiendra alors à cette personne."
     },
     "unsentStore": "Le {{date}}, un autre compte a commencé sur cet appareil. Depuis, tes données s’y trouvent dans une copie, entrées : {{count}}. Ce qui était déjà synchronisé revient depuis ton compte. Pour le reste, enregistre la copie dans un fichier et importe-la dans ton profil.",
     "unsentEntered": "Saisi le {{date}}, alors que cet appareil ne pouvait rien enregistrer parce que ses données appartenaient à un autre compte. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans tes propres données.",

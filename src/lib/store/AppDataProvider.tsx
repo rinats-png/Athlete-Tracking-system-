@@ -17,7 +17,7 @@ import { disciplineById } from '@/data/sportProfiles'
 import { athleteAtMeasurementAge } from '@/domain/measurementAge'
 import { ageAt, ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
 import { clearSkipped } from '@/domain/testDay'
-import { diaryKindOf, diaryKindOfSession, planNote, type ActiveWorkout } from '@/domain/activeWorkout'
+import { claimedWorkout, diaryKindOf, diaryKindOfSession, planNote, type ActiveWorkout } from '@/domain/activeWorkout'
 import {
   bodyWeightAt,
   clearData,
@@ -89,7 +89,7 @@ import { storedUser } from '@/lib/supabase/session'
 import { dropUnsent, forgetUnsent, setAside } from './unsent'
 import { handOverActiveWorkout, readActiveWorkout, workoutPerson, writeActiveWorkout } from '@/lib/activeWorkout'
 import { loadKeep, useForeignStore, withoutPrivate, type Foreign, type Refused } from './foreignStore'
-import { NOBODY, aimedStore, begunFor, departed, handedBack, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
+import { NOBODY, aimedStore, begunFor, decided, departed, handedBack, heirOf, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
 import { recallGone, rememberGone } from './goneMemory'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { markEntriesGone, mergeHealth, type IncomingHealth } from '@/lib/health/sync'
@@ -574,18 +574,27 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
   useEffect(() => {
     if (goneRef.current.people.length > 0) void loadKeep().catch(() => undefined)
   }, [])
-  /** Der leere Platzhalter ist genau einer Person gewichen: die laufende Einheit ist ihre. */
-  const followPlaceholder = useCallback((next: StoredData) => {
+  /** Der leere Platzhalter ist jemandem gewichen: die laufende Einheit ist ihre, oder es ist noch offen, wem sie gehört. */
+  const followPlaceholder = useCallback(() => {
     const { yielded } = goneRef.current
-    const run = yielded != null ? readActiveWorkout() : null
-    const theirs = <T extends { athleteId?: string }>(w: T): T => (w.athleteId === yielded ? { ...w, athleteId: next.activeAthleteId } : w)
-    if (run && (run.athleteId === yielded || run.parent?.athleteId === yielded)) writeActiveWorkout({ ...theirs(run), ...(run.parent ? { parent: theirs(run.parent) } : {}) })
+    const run = yielded ? readActiveWorkout() : null
+    const next = run && claimedWorkout(run, yielded!.from, yielded!.to)
+    if (next !== run) writeActiveWorkout(next)
   }, [])
   /** Jemand hat entschieden, für wen es weitergeht. Was noch offen ist, bleibt zuordenbar. */
   const settle = useCallback(() => {
     setRefusedGone(null)
     if (goneRef.current.people.length > 0) setGone({ ...goneRef.current, shown: null, unsure: null, last: [] })
   }, [setGone, setRefusedGone])
+  /** Dasselbe auf «Weiter»: wer gewählt ist, hat dann jemand nachgesehen. */
+  const goOn = useCallback(() => {
+    const chosen = storeRef.current.activeAthleteId
+    setGone(decided(goneRef.current, chosen))
+    const run = readActiveWorkout()
+    const open = run?.undecided ? run : run?.parent?.undecided ? run.parent : null
+    if (run && open?.athleteId) writeActiveWorkout(claimedWorkout(run, open.athleteId, chosen))
+    settle()
+  }, [setGone, settle])
   /** Ein neuer Bildschirm: was dort steht, ist für die Person begonnen, die er zeigt. */
   const screenOpened = useCallback(() => {
     if (goneRef.current.shown == null) settle()
@@ -642,7 +651,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
     const theirs = ownArea.current() ? { ...outcome.data, role: storeRef.current.role } : outcome.data
     const data = theirs.athletes.some((a) => a.id === activeId) ? { ...theirs, activeAthleteId: activeId } : theirs
     setGone(departed(goneRef.current, storeRef.current, data))
-    followPlaceholder(data)
+    followPlaceholder()
     storeRef.current = data
     setStore(data)
   }, [setGone, foreignNow, followPlaceholder])
@@ -673,11 +682,13 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
    */
   const aimed = useCallback(() => {
     const now = everyone()
-    if (begunBy === drawnFor.current || begunBy === now.activeAthleteId || begunBy === goneRef.current.yielded) return now
-    if (now.athletes.some((a) => a.id === begunBy)) return begunFor(now, begunBy)
+    // Was für den leeren Platzhalter begann, gehört der Person, der er gewichen ist.
+    const who = heirOf(goneRef.current, begunBy)
+    if (begunBy === drawnFor.current || who === now.activeAthleteId) return now
+    if (now.athletes.some((a) => a.id === who)) return begunFor(now, who)
     // Hier gelöscht, während es noch lief: es wird eine Sicherung, kein Eintrag bei jemand anderem.
-    setGone(withPerson(goneRef.current, begunBy))
-    return begunFor(everyone(), begunBy)
+    setGone(withPerson(goneRef.current, who))
+    return begunFor(everyone(), who)
   }, [everyone, begunBy, setGone])
   /** Für wen eine laufende Einheit gespeichert wird: für den, mit dem sie begonnen hat. */
   const traineeOf = useCallback((id: string | undefined): string => {
@@ -828,7 +839,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
         const { shown } = goneRef.current
         if (shown != null && next.athletes.some((a) => a.id === shown)) next = { ...next, activeAthleteId: shown }
         setGone(departed(goneRef.current, now, next, options.bare))
-        followPlaceholder(next)
+        followPlaceholder()
       } else {
         // Und in den Bestand kommt niemand über eine Eingabe zurück, der dort
         // gelöscht ist; sie landet aber auch bei niemand anderem.
@@ -1891,7 +1902,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
       refused,
       gone,
       refusedGone,
-      settle,
+      settle: goOn,
       screenOpened,
       beginOwnStore: async () => {
         // Was noch unterwegs ist, zuerst: eine abgewiesene Eingabe, die Wiederherstellung beim Start.
@@ -1998,7 +2009,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
       },
       storageBlocked,
     }),
-    [mode, data, stored, open, store, gone, refusedGone, settle, screenOpened, setGone, everyone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, shownHealth, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
+    [mode, data, stored, open, store, gone, refusedGone, settle, goOn, screenOpened, setGone, everyone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, shownHealth, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

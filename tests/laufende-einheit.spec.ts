@@ -162,4 +162,5 @@ test('das Konto kannte einmal eine gelöschte Person mit der Kennung des Platzha
   await expect.poll(() => ids(page), { timeout: 20_000 }).toEqual(['ada', 'bea'])
   await page.waitForTimeout(6_000)
   expect((await active(page))?.athleteId).toBe('athlete-1')
+  await expect(page.getByTestId('clock-run')).toBeVisible()
 })

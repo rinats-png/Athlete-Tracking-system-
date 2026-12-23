@@ -1,5 +1,5 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { screenKeyFor } from '@/routes/screenKey'
+import { useScreenKey } from '@/routes/useScreenKey'
 import { AppHeader } from '@/features/dashboard/AppHeader'
 import { BottomNav, dockItemsFor, dockKeyForPath, headerProfileFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
 import { Fragment, lazy, Suspense, useEffect, useState } from 'react'
@@ -21,7 +21,7 @@ import { AreaSwitch } from '@/features/dashboard/AreaSwitch'
 import { syncAccountRole } from '@/features/auth/roleSync'
 import { SyncAttentionNotice } from '@/features/shared/SyncAttentionNotice'
 import { ForeignStoreNotice } from '@/features/shared/ForeignStore'
-import { GoneNotice } from '@/features/shared/GoneNotice'
+import { GoneNotice, useGoneNotice } from '@/features/shared/GoneNotice'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
 import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
@@ -74,9 +74,10 @@ export function AppShell() {
     void syncAccountRole()
   }, [])
   usePageTracking(pathname)
-  const { mode, storageBlocked, role, loadReport, foreign, gone, refusedGone, screenOpened, activeAthleteId } = useAppData()
+  const { mode, storageBlocked, role, loadReport, foreign, gone, screenOpened, activeAthleteId } = useAppData()
   useEffect(screenOpened, [pathname, screenOpened])
-  const someoneGone = gone.shown != null || refusedGone != null
+  const screen = useScreenKey(pathname, role, activeAthleteId, gone.yielded?.from ?? null)
+  const someoneGone = useGoneNotice()
   const workout = useActiveWorkout()
   useForgottenWorkout()
   const [autoSaved, setAutoSaved] = useState(() => readAutoSaved() != null)
@@ -130,6 +131,8 @@ export function AppShell() {
 
       <main
         id="main"
+        onInputCapture={screen.touch}
+        onClickCapture={screen.touch}
         className={
           // Die fixierte Leiste nimmt keinen Platz im Fluss ein — hier wird er
           // reserviert, damit der letzte Inhalt nicht darunter liegt.
@@ -166,7 +169,7 @@ export function AppShell() {
           </Suspense>
         )}
         <AreaSwitch show={pathname === '/' || pathname === '/mehr'} />
-        <Fragment key={screenKeyFor(pathname, role, activeAthleteId)}>
+        <Fragment key={screen.key}>
           <Outlet />
         </Fragment>
         {showWorkout && (

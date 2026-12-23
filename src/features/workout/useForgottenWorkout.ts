@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { isForgotten } from '@/domain/activeWorkout'
+import { isForgotten, type ActiveWorkout } from '@/domain/activeWorkout'
 import { readActiveWorkout, onActiveWorkoutChange, useActiveWorkout } from '@/lib/activeWorkout'
 import { oneWindow, personShown, useShowsPerson } from '@/lib/personShown'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { isWriteLocked } from '@/lib/store/localStore'
-import { isBlankPlaceholder } from '@/lib/store/placeholder'
 
 const DELETED_WAIT_MS = 3_000
 
@@ -27,19 +26,12 @@ const DELETED_WAIT_MS = 3_000
  * Löschmarke. Im Zweifel bleibt die Einheit liegen.
  */
 export function useForgottenWorkout(): void {
-  const { mode, foreign, saveWorkout, athletes, syncTarget, activeAthleteId, gone } = useAppData()
+  const { mode, foreign, saveWorkout, athletes, syncTarget, activeAthleteId } = useAppData()
   useShowsPerson(useActiveWorkout() ? activeAthleteId : null)
   const save = useRef(saveWorkout)
   save.current = saveWorkout
-  const left = useRef(gone.people)
-  left.current = gone.people
   const own = mode !== 'demo' && !foreign
   const people = athletes.map((a) => a.id).join('|')
-  /** Wen dieses Fenster schon im Bestand hatte. Der leere Platzhalter zählt nicht: seine Kennung kann im Konto einmal jemand anderes getragen haben. */
-  const met = useRef(new Set<string>())
-  useEffect(() => {
-    for (const a of syncTarget.read().athletes) if (!isBlankPlaceholder(a)) met.current.add(a.id)
-  }, [people, syncTarget])
   // Nicht gleich beim Start: die Zweitschrift bringt vielleicht noch einen neueren Bestand.
   const [settled, setSettled] = useState(false)
   useEffect(() => {
@@ -52,15 +44,15 @@ export function useForgottenWorkout(): void {
     /** Die Sicherung liess sich nicht schreiben: nicht jede Minute von neuem versuchen und melden. */
     let stuck: number | null = null
     const here = (id: string | undefined) => id == null || syncTarget.read().athletes.some((a) => a.id === id)
-    const deleted = async (id: string | undefined) => {
-      if (!settled || !own || id == null || here(id)) return false
-      if (!met.current.has(id) && !left.current.some((p) => p.id === id && !isBlankPlaceholder(p))) return false
+    const deleted = async ({ athleteId: id, undecided }: ActiveWorkout) => {
+      // Offen, wem sie gehört: die Kennung des Platzhalters kann im Konto einmal jemand anderes getragen haben.
+      if (!settled || !own || undecided || id == null || here(id)) return false
       return syncTarget.read().deletions.some((m) => m.area === 'person' && m.id === id && m.gone) && !(await personShown(id))
     }
     const look = async () => {
       const w = readActiveWorkout()
       // Aus einer neueren Fassung: gespeichert würde nichts, beendet wird dann auch nichts.
-      if (!w || w.startedAt === stuck || isWriteLocked() || !(isForgotten(w, Date.now()) || (await deleted(w.athleteId)))) return
+      if (!w || w.startedAt === stuck || isWriteLocked() || !(isForgotten(w, Date.now()) || (await deleted(w)))) return
       const m = await import('./saveForgotten')
       if (!(await oneWindow('kydon-forgotten', () => m.saveForgotten(w, (x, opts) => save.current(x, opts), here)))) stuck = w.startedAt
     }

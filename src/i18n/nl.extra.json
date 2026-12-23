@@ -4920,7 +4920,8 @@
       "unsure": "Het is niet meer te zien voor wie deze invoer was. Kijk wie er gekozen is, tik op ‘Verder’ en voer het daar opnieuw in.",
       "blocked": "Niets gewijzigd: deze persoon staat niet meer in je gegevens.",
       "next": "Verder met {{name}}",
-      "go": "Verder"
+      "go": "Verder",
+      "unit": "De lopende training is begonnen voordat de gegevens van je account op dit apparaat stonden. Kijk wie er gekozen is en tik op ‘Verder’: dan hoort ze bij die persoon."
     },
     "unsentStore": "Op {{date}} is op dit apparaat een ander account begonnen. Sindsdien staan je gegevens hier als kopie, items: {{count}}. Wat al gesynchroniseerd was, komt terug uit je account. Sla de kopie voor al het andere op als bestand en importeer die in je profiel.",
     "unsentEntered": "Ingevoerd op {{date}}, toen dit apparaat niets kon opslaan omdat de gegevens bij een ander account hoorden. Items: {{count}}. Ze staan alleen hier: sla ze op als bestand en importeer ze in je eigen gegevens.",
