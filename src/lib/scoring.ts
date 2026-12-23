@@ -71,6 +71,17 @@ export function touchesAxis(slug: string, axisId: string): boolean {
   return source?.kind === 'metric' && (source.metricKey === test.primaryMetric || test.derivedMetrics.includes(source.metricKey) || test.fields.some((f) => f.key === source.metricKey))
 }
 
+/** Liefert dieses Ergebnis den Wert, an dem die Achse hängt? */
+export function carriesAxis(result: StoredResult, axisId: string): boolean {
+  const test = getTest(result.testSlug)
+  if (!test) return false
+  const axis = axisById(axisId)
+  const metricKey = axis?.source.kind === 'metric' ? axis.source.metricKey : (test.dimensionMetrics as Record<string, string>)[axisId]
+  if (!metricKey || outdatedMetric(result, metricKey)) return false
+  const value = { ...result.values, ...result.metrics }[metricKey]
+  return value != null && Number.isFinite(value)
+}
+
 /**
  * Löst je Ergebnis alle Achsen auf, auf die es einzahlt.
  *

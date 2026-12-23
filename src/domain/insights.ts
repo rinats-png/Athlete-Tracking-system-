@@ -3,7 +3,7 @@ import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { coveredDimensions } from '@/domain/assessment'
 import { assessQuality } from '@/domain/dataQuality'
-import { confidenceScore, testTrend } from '@/domain/analytics'
+import { testTrend } from '@/domain/analytics'
 import { axesByBasis } from '@/domain/comparisonBasis'
 import type { PerformanceDimension, RadarAxis } from '@/types/domain'
 import { suggestsFromFeedback, type PlanMode } from '@/domain/planMode'
@@ -391,7 +391,6 @@ export interface InsightReport {
   strengths: AxisFinding[]
   recommendations: Recommendation[]
   next: NextAssessmentSuggestion
-  confidence: ReturnType<typeof confidenceScore>
 }
 
 export function buildInsights(
@@ -407,6 +406,5 @@ export function buildInsights(
     strengths: strengths(axes, results),
     recommendations: recommendations(axes, results, profile, asOf, mode),
     next: nextAssessment(assessments, results, asOf),
-    confidence: confidenceScore(results, asOf, profile),
   }
 }

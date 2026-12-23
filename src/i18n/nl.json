@@ -631,9 +631,11 @@
   },
   "coverage": {
     "title": "Testdekking",
-    "overall": "{{percent}} % over alle assen",
     "axisLabel": "Testdekking {{axis}}",
-    "explain": "De referentie is het aantal tests in de catalogus dat elke as voedt. Een totaalwaarde van 82 bij 40 % dekking is een andere uitspraak dan dezelfde waarde bij 100 % — ze berust op minder."
+    "explain": "De referentie is het aantal tests in de catalogus dat elke as voedt.",
+    "core": "{{measured}} van {{total}} kerntests van de sport gemeten in de laatste {{months}} maanden",
+    "tests_one": "{{count}} test gemeten",
+    "tests_other": "{{count}} tests gemeten"
   },
   "benchmark": {
     "band": "Prestatieband",
@@ -1004,6 +1006,7 @@
     "willImport": "{{count}} waarden worden geïmporteerd.",
     "willSkip": "{{count}} rijen worden weggelaten — meestal ontbreekt de datum of bevat de rij geen getal.",
     "outside": "Niet overgenomen omdat de waarde buiten de grenzen van de test valt of de datum in de toekomst ligt: {{count}}",
+    "unclear": "Niet overgenomen: {{count}}. De meetwaarde van {{tests}} is opnieuw bepaald en het bestand zegt niet welke bedoeld is. Voer deze waarden met de hand in.",
     "needDate": "Zonder datumkolom kan niets worden geïmporteerd: een meting zonder tijdstip heeft geen historie.",
     "day": "Datum",
     "value": "Waarde",
@@ -1839,13 +1842,7 @@
     }
   },
   "performance": {
-    "confidence": "Betrouwbaarheid van de gegevens: {{level}}",
-    "level": {
-      "HIGH": "hoog",
-      "MODERATE": "gemiddeld",
-      "LOW": "laag",
-      "INSUFFICIENT": "onvoldoende"
-    },
+    "confidence": "Databasis: {{line}}",
     "linksTitle": "Meer"
   },
   "checkin": {
@@ -2331,8 +2328,7 @@
       "declining_other": "Verloop daalt bij {{count}} tests",
       "no_assessment": "Nog geen meting",
       "overdue": "Meting achterstallig",
-      "overdueDays": "Meting {{days}} dagen achterstallig",
-      "thin_data": "Gegevens nog dun"
+      "overdueDays": "Meting {{days}} dagen achterstallig"
     },
     "status": {
       "athletes_one": "{{count}} atleet",
@@ -2368,5 +2364,15 @@
   },
   "testDay": {
     "plural": "Testdagen"
+  },
+  "basis": {
+    "tests_one": "{{count}} test gemeten.",
+    "tests_other": "{{count}} tests gemeten.",
+    "unusable": "{{n}} niet bruikbaar",
+    "otherProcedure": "{{n}} met een andere werkwijze",
+    "noRepeat": "{{n}} zonder herhaling",
+    "stale": "{{n}} te oud",
+    "noScatter": "{{n}} met onbekende schommeling",
+    "noGroup": "{{n}} zonder passende vergelijkingsgroep"
   }
 }

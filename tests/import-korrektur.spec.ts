@@ -41,6 +41,8 @@ test.describe('Tabellenimport: dieselben Grenzen wie das Formular', () => {
     expect(long('taaaScore', 40).rows[0].metric).toBe('taaaScore')
     expect(long('taaa_kicks_mean', 40).rows[0].metric).toBeUndefined()
     expect(long('taaa_kicks_mean', 450).rows).toEqual([])
+    // Ohne Angabe der Kennzahl (breite Tabelle, Langformat ohne Spalte) wird nichts geraten.
+    for (const preview of [read('Datum;TAAA\n05.01.2026;40', 'taaa_test'), long('', 40), long('unbekannt', 40)]) expect([preview.rows.length, preview.unclear.map((r) => r.value)]).toEqual([0, [40]])
   })
 
   test('ein Tag in der Zukunft oder einer, den es nicht gibt', () => {

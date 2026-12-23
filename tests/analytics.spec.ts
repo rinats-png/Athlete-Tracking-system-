@@ -3,7 +3,6 @@ import {
   MIN_TREND_POINTS,
   baselineComparisons,
   compareAssessments,
-  confidenceScore,
   latestComparablePair,
   performanceBalance,
   testTrend,
@@ -244,46 +243,6 @@ test.describe('Terminvergleich', () => {
   })
 })
 
-test.describe('Belastbarkeit', () => {
-  const asOf = new Date('2026-05-01T12:00:00.000Z')
-
-  test('ohne Daten ist die Belastbarkeit null, nicht unbestimmt', () => {
-    const { score, components } = confidenceScore([], asOf)
-    expect(score).toBe(0)
-    expect(components).toHaveLength(4)
-  })
-
-  test('jede Komponente ist mit ihrem Beleg nachvollziehbar', () => {
-    const { components } = confidenceScore(
-      [result('back_squat_1rm', '2026-04-20', 160), result('back_squat_1rm', '2026-04-25', 165)],
-      asOf,
-    )
-    const byKey = Object.fromEntries(components.map((c) => [c.key, c]))
-    // Kniebeuge zahlt auf Maxkraft und Relativkraft ein: 2 von 6 Achsen.
-    expect(byKey.coverage.detail).toEqual({ covered: 2, total: 6 })
-    // Sechs Tage alt — voll aktuell.
-    expect(byKey.recency.value).toBe(1)
-    expect(byKey.recency.detail.days).toBe(6)
-    expect(byKey.depth.detail).toEqual({ deepEnough: 2, total: 6 })
-  })
-
-  test('eine alte Messung senkt die Aktualität, ohne sie zu verwerfen', () => {
-    const alt = confidenceScore([result('back_squat_1rm', '2025-01-01', 160)], asOf)
-    const recency = alt.components.find((c) => c.key === 'recency')!
-    expect(recency.value).toBeGreaterThan(0)
-    expect(recency.value).toBeLessThan(0.5)
-  })
-
-  test('die Gesamtzahl ist das Mittel der offengelegten Anteile', () => {
-    const { score, components } = confidenceScore(
-      [result('back_squat_1rm', '2026-04-25', 165)],
-      asOf,
-    )
-    const mean = components.reduce((sum, c) => sum + c.value, 0) / components.length
-    expect(score).toBe(Math.round(mean * 100))
-  })
-})
-
 test.describe('Ausgewogenheit', () => {
   test('ungemessene Achsen zählen nicht als schwach', () => {
     const report = performanceBalance([
@@ -308,22 +267,18 @@ test.describe('Ausgewogenheit', () => {
 })
 
 test.describe('Analyse-Bildschirm', () => {
-  test('zeigt Belastbarkeit, Ausgewogenheit und Terminvergleich', async ({ page }) => {
+  test('zeigt Datenlage, Ausgewogenheit und Terminvergleich', async ({ page }) => {
     const { openDemo } = await import('./helpers')
     await openDemo(page)
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
 
     await expect(page.getByRole('heading', { level: 1, name: /Wo bin ich stark/ })).toBeVisible()
 
-    // Die Belastbarkeit steht nicht als nackte Zahl da, sondern mit ihren
-    // vier Bestandteilen — sonst müsste man ihr blind glauben.
-    // exact: true — die Testabdeckung je Achse trägt einen Namen, der
-    // «Abdeckung» als Teilzeichenkette enthält.
-    await expect(page.getByRole('meter', { name: 'Abdeckung', exact: true })).toBeVisible()
-    await expect(page.getByRole('meter', { name: 'Aktualität' })).toBeVisible()
-    await expect(page.getByRole('meter', { name: 'Datenqualität' })).toBeVisible()
-    await expect(page.getByRole('meter', { name: 'Messtiefe' })).toBeVisible()
-    await expect(page.getByText(/von 6 Achsen/).first()).toBeVisible()
+    // Datenlage als zählbare Angaben, ohne Gesamtzahl und ohne Messbalken.
+    const panel = page.getByTestId('basis-panel')
+    await expect(panel.getByTestId('basis-line')).toContainText(/gemessen\./)
+    await expect(panel.getByRole('meter')).toHaveCount(0)
+    await expect(panel).not.toContainText(/\/ 100|%/)
 
     // Entwicklung seit der ersten Messung
     await expect(page.getByRole('columnheader', { name: 'Veränderung' }).first()).toBeVisible()

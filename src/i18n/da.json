@@ -631,9 +631,11 @@
   },
   "coverage": {
     "title": "Testdækning",
-    "overall": "{{percent}} % på tværs af alle akser",
     "axisLabel": "Testdækning {{axis}}",
-    "explain": "Referencen er antallet af tests i kataloget, der bidrager til hver akse. En samlet værdi på 82 ved 40 % dækning er et andet udsagn end samme værdi ved 100 % — den hviler på mindre."
+    "explain": "Referencen er antallet af tests i kataloget, der bidrager til hver akse.",
+    "core": "{{measured}} af {{total}} kernetest for sportsgrenen målt i de seneste {{months}} måneder",
+    "tests_one": "{{count}} test målt",
+    "tests_other": "{{count}} test målt"
   },
   "benchmark": {
     "band": "Præstationsbånd",
@@ -1004,6 +1006,7 @@
     "willImport": "{{count}} værdier importeres.",
     "willSkip": "{{count}} rækker udelades — som regel mangler datoen, eller rækken indeholder intet tal.",
     "outside": "Ikke overført, fordi værdien ligger uden for testens grænser, eller datoen ligger i fremtiden: {{count}}",
+    "unclear": "Ikke overført: {{count}}. Målet for {{tests}} er defineret på ny, og filen siger ikke, hvilket der menes. Indtast disse værdier i hånden.",
     "needDate": "Uden datokolonne kan intet importeres: en måling uden tidspunkt har ingen historik.",
     "day": "Dato",
     "value": "Værdi",
@@ -1839,13 +1842,7 @@
     }
   },
   "performance": {
-    "confidence": "Datapålidelighed: {{level}}",
-    "level": {
-      "HIGH": "høj",
-      "MODERATE": "middel",
-      "LOW": "lav",
-      "INSUFFICIENT": "utilstrækkelig"
-    },
+    "confidence": "Datagrundlag: {{line}}",
     "linksTitle": "Mere"
   },
   "checkin": {
@@ -2331,8 +2328,7 @@
       "declining_other": "Forløb falder i {{count}} tests",
       "no_assessment": "Ingen måling endnu",
       "overdue": "Måling overskredet",
-      "overdueDays": "Måling overskredet med {{days}} dage",
-      "thin_data": "Datagrundlaget er stadig tyndt"
+      "overdueDays": "Måling overskredet med {{days}} dage"
     },
     "status": {
       "athletes_one": "{{count}} atlet",
@@ -2368,5 +2364,15 @@
   },
   "testDay": {
     "plural": "Testdage"
+  },
+  "basis": {
+    "tests_one": "{{count}} test målt.",
+    "tests_other": "{{count}} test målt.",
+    "unusable": "{{n}} kan ikke bruges",
+    "otherProcedure": "{{n}} med en anden fremgangsmåde",
+    "noRepeat": "{{n}} uden gentagelse",
+    "stale": "{{n}} for gamle",
+    "noScatter": "{{n}} med ukendt udsving",
+    "noGroup": "{{n}} uden passende sammenligningsgruppe"
   }
 }

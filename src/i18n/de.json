@@ -631,9 +631,11 @@
   },
   "coverage": {
     "title": "Testabdeckung",
-    "overall": "{{percent}} % über alle Achsen",
     "axisLabel": "Testabdeckung {{axis}}",
-    "explain": "Bezugsgrösse ist die Zahl der Tests im Katalog, die auf die jeweilige Achse einzahlen. Ein Gesamtwert von 82 bei 40 % Abdeckung ist eine andere Aussage als derselbe Wert bei 100 % — er beruht auf weniger."
+    "explain": "Bezugsgrösse ist die Zahl der Tests im Katalog, die auf die jeweilige Achse einzahlen.",
+    "core": "{{measured}} von {{total}} Kerntests der Sportart in den letzten {{months}} Monaten gemessen",
+    "tests_one": "{{count}} Test gemessen",
+    "tests_other": "{{count}} Tests gemessen"
   },
   "benchmark": {
     "band": "Leistungsband",
@@ -1004,6 +1006,7 @@
     "willImport": "{{count}} Werte werden übernommen.",
     "willSkip": "{{count}} Zeilen bleiben liegen — meist fehlt das Datum oder es steht keine Zahl in der Zeile.",
     "outside": "Nicht übernommen, weil der Wert ausserhalb der Grenzen des Tests oder das Datum in der Zukunft liegt: {{count}}",
+    "unclear": "Nicht übernommen: {{count}}. Bei {{tests}} wurde die Kennzahl neu bestimmt, und die Datei sagt nicht, welche gemeint ist. Trag diese Werte von Hand ein.",
     "needDate": "Ohne eine Datumsspalte lässt sich nichts übernehmen: ein Messwert ohne Zeitpunkt hat keinen Verlauf.",
     "day": "Datum",
     "value": "Wert",
@@ -1839,13 +1842,7 @@
     }
   },
   "performance": {
-    "confidence": "Datenlage: {{level}}",
-    "level": {
-      "HIGH": "hoch",
-      "MODERATE": "mittel",
-      "LOW": "gering",
-      "INSUFFICIENT": "unzureichend"
-    },
+    "confidence": "Datenlage: {{line}}",
     "linksTitle": "Weiter"
   },
   "checkin": {
@@ -2331,8 +2328,7 @@
       "declining_other": "Verlauf fällt in {{count}} Tests",
       "no_assessment": "Noch keine Messung",
       "overdue": "Messung überfällig",
-      "overdueDays": "Messung seit {{days}} Tagen überfällig",
-      "thin_data": "Datenlage noch dünn"
+      "overdueDays": "Messung seit {{days}} Tagen überfällig"
     },
     "status": {
       "athletes_one": "{{count}} Athlet",
@@ -2368,5 +2364,15 @@
   },
   "testDay": {
     "plural": "Testtage"
+  },
+  "basis": {
+    "tests_one": "{{count}} Test gemessen.",
+    "tests_other": "{{count}} Tests gemessen.",
+    "unusable": "{{n}} nicht verwertbar",
+    "otherProcedure": "{{n}} nach anderem Verfahren",
+    "noRepeat": "{{n}} ohne Wiederholung",
+    "stale": "{{n}} zu alt",
+    "noScatter": "{{n}} mit unbekannter Schwankung",
+    "noGroup": "{{n}} ohne passende Vergleichsgruppe"
   }
 }

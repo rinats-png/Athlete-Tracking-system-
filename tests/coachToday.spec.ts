@@ -116,8 +116,9 @@ test.describe('fallender Verlauf: Aussage und Zahl (TG-1)', () => {
 
   test('fällt kein Test ausserhalb des Messfehlers, gibt es keine solche Aussage', () => {
     const p = first(NOISY_COOPER)
-    expect(p.reason).not.toBe('declining')
-    expect(p.declining).toBeUndefined()
+    // Ohne Datenlage-Mischzahl kann die Vorrangliste hier auch leer sein.
+    expect(p?.reason).not.toBe('declining')
+    expect(p?.declining).toBeUndefined()
   })
 
   for (const [wann, results, text] of [

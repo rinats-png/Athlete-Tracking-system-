@@ -562,6 +562,8 @@ const strokeTimeTrial = (
   nameEn: string,
   summaryDe: string,
   summaryEn: string,
+  /** Nur beim Wechselschlag gibt es zwei Zählweisen; Brust und Schmetterling ziehen beide Arme zugleich. */
+  extra: TestBlueprint['fields'] = [],
 ): TestBlueprint => ({
   slug,
   primaryMetric: 'durationSeconds',
@@ -571,6 +573,7 @@ const strokeTimeTrial = (
     { key: 'strokeCount', type: 'integer', unit: 'Züge', required: false, min: 10, max: 200 },
     { key: 'poolLengthM', type: 'integer', unit: 'm', required: true, min: 20, max: 50 },
     variantField('raceTime'),
+    ...extra,
     RPE,
   ],
   protocol: { mode: 'stopwatch', targetDistanceM: 100 },
@@ -597,6 +600,7 @@ export const DOCUMENT_SWIM_TESTS: TestBlueprint[] = [
     'Backstroke 100 m',
     'Eigene Zeitmessung für die Rückenlage. Woran ein Abstand zur Freistilzeit liegt, sagt der Test nicht.',
     'A timed trial of its own for backstroke. The test does not say what causes a gap to the freestyle time.',
+    [variantField('strokeUnit')],
   ),
   strokeTimeTrial(
     'swim_100m_breaststroke',

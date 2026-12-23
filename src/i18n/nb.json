@@ -631,9 +631,11 @@
   },
   "coverage": {
     "title": "Testdekning",
-    "overall": "{{percent}} % over alle akser",
     "axisLabel": "Testdekning {{axis}}",
-    "explain": "Referansen er antall tester i katalogen som inngår i hver akse. En samlet verdi på 82 ved 40 % dekning er et annet utsagn enn samme verdi ved 100 % — den hviler på mindre."
+    "explain": "Referansen er antall tester i katalogen som inngår i hver akse.",
+    "core": "{{measured}} av {{total}} kjernetester for idretten målt de siste {{months}} månedene",
+    "tests_one": "{{count}} test målt",
+    "tests_other": "{{count}} tester målt"
   },
   "benchmark": {
     "band": "Prestasjonsbånd",
@@ -1004,6 +1006,7 @@
     "willImport": "{{count}} verdier importeres.",
     "willSkip": "{{count}} rader utelates — vanligvis mangler datoen, eller raden inneholder ikke noe tall.",
     "outside": "Ikke overført fordi verdien ligger utenfor testens grenser, eller datoen ligger i fremtiden: {{count}}",
+    "unclear": "Ikke overført: {{count}}. Målet for {{tests}} er definert på nytt, og filen sier ikke hvilket som menes. Legg inn disse verdiene for hånd.",
     "needDate": "Uten datokolonne kan ingenting importeres: en måling uten tidspunkt har ingen historikk.",
     "day": "Dato",
     "value": "Verdi",
@@ -1839,13 +1842,7 @@
     }
   },
   "performance": {
-    "confidence": "Datapålitelighet: {{level}}",
-    "level": {
-      "HIGH": "høy",
-      "MODERATE": "middels",
-      "LOW": "lav",
-      "INSUFFICIENT": "utilstrekkelig"
-    },
+    "confidence": "Datagrunnlag: {{line}}",
     "linksTitle": "Mer"
   },
   "checkin": {
@@ -2331,8 +2328,7 @@
       "declining_other": "Utvikling faller i {{count}} tester",
       "no_assessment": "Ingen måling ennå",
       "overdue": "Måling forfalt",
-      "overdueDays": "Måling forfalt for {{days}} dager siden",
-      "thin_data": "Datagrunnlaget er fortsatt tynt"
+      "overdueDays": "Måling forfalt for {{days}} dager siden"
     },
     "status": {
       "athletes_one": "{{count}} utøver",
@@ -2368,5 +2364,15 @@
   },
   "testDay": {
     "plural": "Testdager"
+  },
+  "basis": {
+    "tests_one": "{{count}} test målt.",
+    "tests_other": "{{count}} tester målt.",
+    "unusable": "{{n}} kan ikke brukes",
+    "otherProcedure": "{{n}} med en annen framgangsmåte",
+    "noRepeat": "{{n}} uten gjentakelse",
+    "stale": "{{n}} for gamle",
+    "noScatter": "{{n}} med ukjent variasjon",
+    "noGroup": "{{n}} uten passende sammenligningsgruppe"
   }
 }

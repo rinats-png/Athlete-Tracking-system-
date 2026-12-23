@@ -514,6 +514,9 @@ const FORMER_DEFINITION: Record<string, Pick<TestDefinition, 'primaryMetric' | '
   },
 }
 
+/** Wurde die Kennzahl dieses Tests neu bestimmt? Dann sagt eine blosse Zahl nicht, was sie zählt. */
+export const hasFormerDefinition = (testSlug: string): boolean => FORMER_DEFINITION[testSlug] != null
+
 /** Nach der früheren Fassung erfasst: der alte Leitwert steht da. */
 export const isFormerMeasure = (testSlug: string, values: Record<string, unknown> | null | undefined): boolean =>
   FORMER_DEFINITION[testSlug] != null && values?.[FORMER_DEFINITION[testSlug].primaryMetric] != null

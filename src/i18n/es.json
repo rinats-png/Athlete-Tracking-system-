@@ -631,9 +631,11 @@
   },
   "coverage": {
     "title": "Cobertura de tests",
-    "overall": "{{percent}} % en todos los ejes",
     "axisLabel": "Cobertura de tests {{axis}}",
-    "explain": "La referencia es el número de tests del catálogo que alimentan cada eje. Un valor global de 82 con 40 % de cobertura es una afirmación distinta del mismo valor con 100 % — se apoya en menos."
+    "explain": "La referencia es el número de tests del catálogo que alimentan cada eje.",
+    "core": "{{measured}} de {{total}} pruebas clave del deporte medidas en los últimos {{months}} meses",
+    "tests_one": "{{count}} prueba medida",
+    "tests_other": "{{count}} pruebas medidas"
   },
   "benchmark": {
     "band": "Banda de rendimiento",
@@ -1004,6 +1006,7 @@
     "willImport": "Se importarán {{count}} valores.",
     "willSkip": "Se omitirán {{count}} filas — normalmente falta la fecha o la fila no contiene ningún número.",
     "outside": "No se importan porque el valor está fuera de los límites del test o la fecha es futura: {{count}}",
+    "unclear": "No se han importado: {{count}}. La magnitud de {{tests}} se ha redefinido y el archivo no indica cuál es. Introduce estos valores a mano.",
     "needDate": "Sin columna de fecha no se puede importar nada: una medición sin momento no tiene historial.",
     "day": "Fecha",
     "value": "Valor",
@@ -1839,13 +1842,7 @@
     }
   },
   "performance": {
-    "confidence": "Fiabilidad de los datos: {{level}}",
-    "level": {
-      "HIGH": "alta",
-      "MODERATE": "media",
-      "LOW": "baja",
-      "INSUFFICIENT": "insuficiente"
-    },
+    "confidence": "Base de datos: {{line}}",
     "linksTitle": "Más"
   },
   "checkin": {
@@ -2331,8 +2328,7 @@
       "declining_other": "Evolución a la baja en {{count}} tests",
       "no_assessment": "Aún sin medición",
       "overdue": "Medición atrasada",
-      "overdueDays": "Medición atrasada {{days}} días",
-      "thin_data": "Datos aún escasos"
+      "overdueDays": "Medición atrasada {{days}} días"
     },
     "status": {
       "athletes_one": "{{count}} atleta",
@@ -2368,5 +2364,15 @@
   },
   "testDay": {
     "plural": "Jornadas de test"
+  },
+  "basis": {
+    "tests_one": "{{count}} prueba medida.",
+    "tests_other": "{{count}} pruebas medidas.",
+    "unusable": "{{n}} no utilizables",
+    "otherProcedure": "{{n}} con otro procedimiento",
+    "noRepeat": "{{n}} sin repetición",
+    "stale": "{{n}} demasiado antiguas",
+    "noScatter": "{{n}} con variación desconocida",
+    "noGroup": "{{n}} sin grupo de comparación adecuado"
   }
 }

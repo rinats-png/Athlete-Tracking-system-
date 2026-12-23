@@ -28,6 +28,7 @@ import { QuickStarts } from '@/features/today/QuickStarts'
 import { TodayFocus } from '@/features/today/TodayHero'
 import { PlanChoice } from './PlanChoice'
 import { PlanLockedNotice } from './PlanLockedNotice'
+import { WithheldPlanNote } from '@/features/plan/WithheldPlanNote'
 import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
 import { localDay } from '@/domain/diary'
 
@@ -158,6 +159,8 @@ export function PlanHubScreen() {
               <ReviewMark state={review} onImage testId="hub-unreviewed" />
             </span>
           </PhotoCard>
+
+          <WithheldPlanNote planId={block.libraryPlanId} className="mb-4" />
 
           {/* Diese Woche: jede Einheit mit Bild und Stand. */}
           <Panel className="mb-4" data-testid="hub-weekcount">

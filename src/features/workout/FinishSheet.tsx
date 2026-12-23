@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Minus, Plus } from 'lucide-react'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { clampResult, EMPTY_RESULT, invalidResultFields, RESULT_LIMITS, type WorkoutResult } from '@/domain/workoutResult'
 import { cn } from '@/lib/utils'
-import { DecimalInput } from '@/components/ui/DecimalInput'
 
 export type ResultField = 'rounds' | 'repsPerRound' | 'extraReps' | 'distanceM'
 
@@ -44,6 +44,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
 
   const stepper = (k: Exclude<ResultField, 'distanceM'>) => {
     const v = result[k]
+    const base = v == null || Number.isNaN(v) ? 0 : v
     return (
       <div key={k} className="flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-surface-raised px-4 py-2" data-testid={`finish-field-${k}`}>
         <span className="text-[15px]">
@@ -51,20 +52,20 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
           {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-accent-text" data-testid={`finish-measured-${k}`}>{t('stage.result.measured')}</span>}
         </span>
         <span className="flex items-center gap-2">
-          <button type="button" aria-label={t('stage.result.less', { field: t(`stage.result.${k}`) })} onClick={() => set(k, Math.max(RESULT_LIMITS[k].min, (v ?? 0) - 1))} data-testid={`finish-minus-${k}`} className="grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><Minus size={18} aria-hidden /></button>
-          <input
-            type="number"
-            inputMode="numeric"
+          <button type="button" aria-label={t('stage.result.less', { field: t(`stage.result.${k}`) })} onClick={() => set(k, Math.max(RESULT_LIMITS[k].min, base - 1))} data-testid={`finish-minus-${k}`} className="grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><Minus size={18} aria-hidden /></button>
+          <CheckedNumberInput
+            whole
+            report={false}
             min={RESULT_LIMITS[k].min}
             max={RESULT_LIMITS[k].max}
-            value={v ?? ''}
+            value={v}
             placeholder="–"
-            onChange={(e) => set(k, e.target.value === '' ? null : Number(e.target.value))}
+            onValue={(x) => set(k, x)}
             aria-label={t(`stage.result.${k}`)}
             data-testid={`finish-${k}`}
             className="readout w-14 [appearance:textfield] bg-transparent text-center font-display text-[28px] leading-none font-semibold outline-none [&::-webkit-inner-spin-button]:appearance-none"
           />
-          <button type="button" aria-label={t('stage.result.more', { field: t(`stage.result.${k}`) })} onClick={() => set(k, Math.min(RESULT_LIMITS[k].max, (v ?? 0) + 1))} data-testid={`finish-plus-${k}`} className="grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><Plus size={18} aria-hidden /></button>
+          <button type="button" aria-label={t('stage.result.more', { field: t(`stage.result.${k}`) })} onClick={() => set(k, Math.min(RESULT_LIMITS[k].max, base + 1))} data-testid={`finish-plus-${k}`} className="grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><Plus size={18} aria-hidden /></button>
         </span>
       </div>
     )
@@ -95,7 +96,8 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
                     {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-accent-text">{t('stage.result.measured')}</span>}
                   </span>
                   <span className="flex items-baseline gap-1">
-                    <DecimalInput
+                    <CheckedNumberInput
+                      report={false}
                       value={result.distanceM != null ? result.distanceM / 1000 : null}
                       placeholder={t('stage.result.optional')}
                       onValue={(x) => set('distanceM', x == null ? null : x * 1000)}

@@ -348,6 +348,12 @@ export function parseActivityExport(text: string, timeZone: string, chosen?: Dec
     if (maxHr != null && (maxHr < 60 || maxHr > 230)) maxHr = null
     let cadence = firstValue(row, 'cadence', num)
     if (cadence != null && cadence > 0 && (sport === 'run' || sport === 'trail') && cadence < 120) cadence *= 2
+    // Dieselben Grenzen wie im Bestand: ein unmöglicher Nebenwert fällt weg, nicht die Einheit.
+    if (cadence != null && cadence > 300) cadence = null
+    let elev = firstValue(row, 'elev', num)
+    if (elev != null && (elev < -500 || elev > 20_000)) elev = null
+    let calories = firstValue(row, 'calories', num)
+    if (calories != null && (calories < 0 || calories > 50_000)) calories = null
     const startedAt = new Date(utc).toISOString()
     const elapsed = firstValue(row, 'elapsed', dur)
     const moving = firstValue(row, 'moving', dur)
@@ -364,9 +370,9 @@ export function parseActivityExport(text: string, timeZone: string, chosen?: Dec
       elapsedS: elapsed != null && elapsed > 0 ? Math.round(elapsed) : null,
       avgHr: hr != null ? Math.round(hr) : null,
       maxHr: maxHr != null ? Math.round(maxHr) : null,
-      elevM: firstValue(row, 'elev', num),
+      elevM: elev,
       gear: (cell(row, firstOf('gear')) ?? '').trim().slice(0, 80) || null,
-      calories: firstValue(row, 'calories', num),
+      calories,
       cadence: cadence != null && cadence > 0 ? Math.round(cadence) : null,
     }
     out.set(a.id, a)

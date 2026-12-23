@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openGuest } from "./helpers";
-import { athleteRows, coachSummary, trendCounts, THIN_DATA_CONFIDENCE } from "../src/domain/coach";
+import { athleteRows, coachSummary, trendCounts } from "../src/domain/coach";
 import { emptyData } from "../src/lib/store/schema";
 import type { StoredAthlete, StoredResult } from "../src/lib/store/localStore";
 
@@ -139,15 +139,13 @@ test.describe("Athletenzeilen", () => {
   });
 
   test("eine dünne Datenlage wird als solche markiert", () => {
-    // Eine einzige frische Messung: Aktualität und Qualität schlagen voll
-    // aus, Abdeckung und Messtiefe nicht — 58 von 100. Für eine Aussage
-    // reicht das nicht.
+    // Eine einzige Messung: kein Test hat eine Wiederholung an einem anderen Tag.
     const [row] = athleteRows(
       [athlete({ results: [result("back_squat_1rm", "2026-04-25", 150)] })],
       asOf,
     );
-    expect(row.confidence).toBe(58);
-    expect(row.confidence).toBeLessThan(THIN_DATA_CONFIDENCE);
+    expect(row.basis.thinGap).not.toBeNull();
+    expect(row).not.toHaveProperty("confidence");
     expect(row.attention).toContain("thin_data");
   });
 

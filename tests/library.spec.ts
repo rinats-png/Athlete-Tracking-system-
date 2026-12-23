@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync, readdirSync } from 'node:fs'
+import { withheldReason } from '../src/domain/withheldPlans'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 
 /**
@@ -330,7 +331,7 @@ test.describe('Programmbibliothek: Übernehmen', () => {
     await page.goto('/plan/programme', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('program-library')).toBeVisible()
     await expect(page.getByTestId('lib-unreviewed')).toBeVisible()
-    await expect(page.getByTestId('prog-count')).toContainText(String(16 + PLAN_TEMPLATES.length))
+    await expect(page.getByTestId('prog-count')).toContainText(String(16 - 2 + PLAN_TEMPLATES.length))
     // Demo-Athlet: Judo → der Grappling-Plan steht oben und «passt».
     const first = page.locator('[data-testid^="prog-fit-"]').first()
     await expect(first).toHaveAttribute('data-fit', 'match')
@@ -364,7 +365,8 @@ test.describe('Programmbibliothek: Übernehmen', () => {
     const { openDemo } = await import('./helpers')
     test.setTimeout(90_000)
     await openDemo(page)
-    for (const p of index.plans) {
+    // Zurückgehaltene Pläne haben keine Seite mit Wiederholungstest (tests/plaeneZurueckgehalten.spec.ts).
+    for (const p of index.plans.filter((x) => !withheldReason(x.plan_id))) {
       await page.goto(`/plan/programme/${p.plan_id}`, { waitUntil: 'domcontentloaded' })
       await page.getByTestId('prog-background').locator('summary').first().click()
       const box = page.getByTestId('prog-retest')

@@ -631,9 +631,11 @@
   },
   "coverage": {
     "title": "Couverture des tests",
-    "overall": "{{percent}} % sur l'ensemble des axes",
     "axisLabel": "Couverture des tests {{axis}}",
-    "explain": "La référence est le nombre de tests du catalogue qui alimentent chaque axe. Une valeur globale de 82 à 40 % de couverture n'est pas la même affirmation qu'à 100 % — elle repose sur moins."
+    "explain": "La référence est le nombre de tests du catalogue qui alimentent chaque axe.",
+    "core": "{{measured}} sur {{total}} tests clés du sport mesurés ces {{months}} derniers mois",
+    "tests_one": "{{count}} test mesuré",
+    "tests_other": "{{count}} tests mesurés"
   },
   "benchmark": {
     "band": "Bande de performance",
@@ -1004,6 +1006,7 @@
     "willImport": "{{count}} valeurs seront importées.",
     "willSkip": "{{count}} lignes seront ignorées — en général la date manque ou la ligne ne contient pas de nombre.",
     "outside": "Non repris, car la valeur est hors des limites du test ou la date est dans le futur : {{count}}",
+    "unclear": "Non repris : {{count}}. La mesure de {{tests}} a été redéfinie et le fichier n'indique pas laquelle est visée. Saisis ces valeurs à la main.",
     "needDate": "Sans colonne de date, rien ne peut être importé : une mesure sans instant n'a pas d'historique.",
     "day": "Date",
     "value": "Valeur",
@@ -1839,13 +1842,7 @@
     }
   },
   "performance": {
-    "confidence": "Fiabilité des données : {{level}}",
-    "level": {
-      "HIGH": "élevée",
-      "MODERATE": "moyenne",
-      "LOW": "faible",
-      "INSUFFICIENT": "insuffisante"
-    },
+    "confidence": "Base de données : {{line}}",
     "linksTitle": "Plus"
   },
   "checkin": {
@@ -2331,8 +2328,7 @@
       "declining_other": "Évolution en baisse sur {{count}} tests",
       "no_assessment": "Pas encore de mesure",
       "overdue": "Mesure en retard",
-      "overdueDays": "Mesure en retard depuis {{days}} jours",
-      "thin_data": "Données encore minces"
+      "overdueDays": "Mesure en retard depuis {{days}} jours"
     },
     "status": {
       "athletes_one": "{{count}} athlète",
@@ -2368,5 +2364,15 @@
   },
   "testDay": {
     "plural": "Journées de tests"
+  },
+  "basis": {
+    "tests_one": "{{count}} test mesuré.",
+    "tests_other": "{{count}} tests mesurés.",
+    "unusable": "{{n}} inexploitables",
+    "otherProcedure": "{{n}} avec un autre protocole",
+    "noRepeat": "{{n}} sans répétition",
+    "stale": "{{n}} trop anciens",
+    "noScatter": "{{n}} à variation inconnue",
+    "noGroup": "{{n}} sans groupe de comparaison adapté"
   }
 }

@@ -342,7 +342,8 @@ export function taperProjection(s: DailySeries, raceDay: string): { taperStart: 
   let f = s.fitness[s.fitness.length - 1]
   let t = s.fatigue[s.fatigue.length - 1]
   const steps = diffDays(raceDay, last)
-  for (let i = 1; i <= steps; i++) {
+  // KYDON-Regel: nur Lasten bis zum Vortag. So liest KYDON die Modellformel bei Hellard et al. (2006); die Kurzfassung sagt dazu nichts.
+  for (let i = 1; i < steps; i++) {
     const day = shiftDay(last, i)
     const L = day >= taperStart ? base * 0.55 : base
     f += (L - f) / 42
