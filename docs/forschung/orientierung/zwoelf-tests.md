@@ -28,6 +28,9 @@ PubMed, Zenodo und Figshare. **Lücke:** OSF verweigerte den Zugriff, das wurde 
 berühren. Lichtschranke. Drei Versuche mit 30 s Pause, die schnellste Zeit zählt. Vorher Jogging und Dehnen, in derselben Testreihe auch Sprünge,
 Sprint und T-Test; zwischen den beiden Agilitätstests 5 min Pause.
 
+**Nicht genannt:** Auslösung, Ort und Höhe der Lichtschranke, Start in der Mitte und Länge des mittleren Stücks (beides folgt nur aus dem Verweis auf
+das NSCA-Protokoll), Schuhe, Umgang mit Fehlversuchen, Reihenfolge der Testreihe. Der Durchgang ohne Knieschoner kam immer zuerst.
+
 **Beobachtungswert:** 5,96 ± 0,35 s (n = 84, ohne Knieschoner). Mit Knieschonern 6,03 ± 0,40 s.
 
 **Bestätigt werden muss:** Lichtschranke, Dreipunktstart, Berührung mit der Hand, drei Versuche mit 30 s Pause. Handzeiten nicht vergleichen.
@@ -37,7 +40,7 @@ Unter 120 Personen, daher nur Mittel und Streuung. Die Vorbelastung durch die Te
 
 **Zweite Gruppe, nachrangig:** 10.3390/sports4030041 (CC BY 4.0), American Football, Receiver und Defensive Backs: 4,554 ± 0,197 s (n = 31, 20,23 ± 1,21 Jahre).
 Andere Zeitauslösung (beim Verlassen des Lichtstrahls), Rasen und Stollenschuhe, vorher 36,58-m-Sprint. Das bräuchte eine eigene Variante. In dieser
-Testreihe fehlten einzelne Spieler; n für genau diesen Test ist nicht gesondert bestätigt.
+Testreihe fehlten einzelne Spieler; das n für genau diesen Test ist nicht genannt. Damit ist nicht gesichert, dass es mindestens 30 waren: vorerst nicht einbauen.
 
 ## Was andere Tests bräuchten
 
@@ -50,5 +53,5 @@ Testreihe fehlten einzelne Spieler; n für genau diesen Test ist nicht gesondert
 ## Wie geprüft wurde
 
 Die Werte beim 5-10-5-Lauf (beide Quellen) und bei beiden Adduktorentests sowie der Ablauf beim Kriechen wurden ein zweites Mal am Volltext nachgesehen; es gab
-keine Abweichung. Dieser zweite Blick kannte die erste Lesung. Alle anderen Angaben sind einmal gelesen. Vor dem Einbau des 5-10-5-Vergleichs braucht es
-deshalb noch einen unabhängigen Auszug.
+keine Abweichung. Dieser zweite Blick kannte die erste Lesung. Für den 5-10-5-Lauf gab es zusätzlich einen unabhängigen Auszug ohne Kenntnis der
+ersten Lesung: alle Werte gleich, dazu die oben genannten Lücken im Ablauf. Alle anderen Angaben sind einmal gelesen.
