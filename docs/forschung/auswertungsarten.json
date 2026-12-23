@@ -1,0 +1,40 @@
+{
+  "zweck": "Fachliche Zuordnungen, die sich aus dem Code nicht ablesen lassen. Alles Übrige rechnet scripts/auswertungsarten.mjs. Jede Angabe stützt sich auf teststatus.json, die Anleitung des Tests oder docs/offen.md.",
+  "empirisch_moeglich": {
+    "swim_50m": "Wettkampfergebnisse vorhanden; die Rechte an der Ergebnisdatenbank sind offen",
+    "swim_100m": "Wettkampfergebnisse vorhanden; die Rechte an der Ergebnisdatenbank sind offen",
+    "swim_400m": "Wettkampfergebnisse vorhanden; die Rechte an der Ergebnisdatenbank sind offen",
+    "swim_100m_backstroke": "Wettkampfergebnisse vorhanden; die Rechte an der Ergebnisdatenbank sind offen",
+    "swim_100m_breaststroke": "Wettkampfergebnisse vorhanden; die Rechte an der Ergebnisdatenbank sind offen",
+    "swim_100m_butterfly": "Wettkampfergebnisse vorhanden; die Rechte an der Ergebnisdatenbank sind offen",
+    "clean_and_jerk_1rm": "WM-Ergebnisse vorhanden; bräuchte die Variante «Wettkampfergebnis», und die Gewichtsklassen der Quelle gelten nicht mehr",
+    "snatch_1rm": "WM-Ergebnisse vorhanden; bräuchte die Variante «Wettkampfergebnis», und die Gewichtsklassen der Quelle gelten nicht mehr",
+    "approach_vertical_jump": "Perzentile aus dem NBA Draft Combine (n = 1048); die Nutzungsbedingungen der Datenquelle sind enger als die Lizenz des Artikels",
+    "hyrox_simulation": "Rennergebnisse vorhanden; bräuchte die Variante «offizielles Rennen», eine Simulation ist eine andere Messung"
+  },
+  "norm_moeglich": {
+    "run_2_mile": "Gemeinfreie Perzentile des US-Heeres (1988); gemessen nach Liegestützen und Sit-ups, daher nur als benannte Variante",
+    "run_5min_mas": "Normarbeit bekannt (Perzentile, Hochschulalter), Volltext nicht abrufbar",
+    "run_3min_all_out": "Zwei Normarbeiten bekannt, nur als Abstract gelesen"
+  },
+  "eigenvergleich_bedingt": {
+    "marathon_finish_time": "Strecke, Höhenprofil und Wetter wechseln von Rennen zu Rennen",
+    "triathlon_sprint_time": "Strecke, Höhenprofil und Wetter wechseln von Rennen zu Rennen",
+    "triathlon_olympic_time": "Strecke, Höhenprofil und Wetter wechseln von Rennen zu Rennen",
+    "hyrox_simulation": "Nur bei gleichem Aufbau und gleichen Lasten; ein Rennen ist keine Wiederholung der Simulation",
+    "hyrox_half_sim": "Nur bei gleichem Aufbau und gleichen Lasten",
+    "combat_rounds": "Nur bei gleicher Aktion; sie ist frei wählbar",
+    "fatigue_circuit_4x30s": "Nur bei gleicher Technik; sie ist frei wählbar",
+    "strength_10rm": "Nur bei gleicher Kniebeuge- und Drückvariante; beide sind frei wählbar",
+    "special_judo_fitness_test": "Nur mit gleichen Wurfpartnern (Anleitung)",
+    "special_wrestling_fitness_test": "Nur mit gleichem Partnergewicht (Anleitung)",
+    "whole_body_isometric_force": "Der Test legt weder Position noch Gelenkwinkel noch Gerät fest",
+    "force_velocity_jump_profile": "Der Test legt weder Laststufen noch Sprungform fest",
+    "pencak_silat_agility": "Der Test beschreibt keinen Parcours; nur auf demselben Aufbau",
+    "ksat_karate": "Der Test nennt weder Schlag- und Trittfolge noch Stufen; nur bei gleichem Ablauf",
+    "opener_simulation": "Nur vier mögliche Werte (0 bis 3): eine Veränderung lässt sich kaum von Zufall trennen"
+  },
+  "eigenvergleich_nein": {
+    "taaa_test": "Der Punktwert hat in der Quelle keine Rechenregel. Zwei Ergebnisse sind nicht nachweislich dieselbe Grösse (Umstellung auf Tritte je Intervall offen, docs/offen.md)"
+  }
+}

@@ -13,7 +13,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
-import { createServer } from 'vite'
+import { ladeModule, passendeMessung } from './passendeMessung.mjs'
 
 const WURZEL = path.resolve(import.meta.dirname, '..')
 const REGISTER = path.join(WURZEL, 'docs/forschung/teststatus.json')
@@ -29,40 +29,13 @@ const STATUS = {
   keine_quelle: 'keine Quelle gefunden',
 }
 
-const server = await createServer({
-  root: WURZEL,
-  configFile: false,
-  logLevel: 'error',
-  appType: 'custom',
-  resolve: { alias: { '@': path.join(WURZEL, 'src') } },
-  server: { middlewareMode: true, hmr: false, ws: false, watch: null },
-  optimizeDeps: { noDiscovery: true, include: [] },
-})
-const [{ TEST_CATALOG }, { REFERENCES }, { selectReferences }, { REFERENCE_VERSION }] = await Promise.all(
-  ['data/testCatalog', 'data/references', 'domain/referenceSelection', 'data/referenceModel'].map((m) => server.ssrLoadModule(`/src/${m}.ts`)),
-)
-
-/** Eine Messung, für die der Eintrag gemacht ist: Mitte der Altersspanne, alle Bedingungen erfüllt. */
-function passendeMessung(e, slug) {
-  const r = e.requires ?? {}
-  const sport = e.disciplineIds?.[0] ?? null
-  const wert = e.mean ?? e.values?.[Math.floor(e.values.length / 2)] ?? e.bands?.find((b) => b.upTo > 0)?.upTo
-  return selectReferences(slug, { ...r.values, [e.metricKey]: wert }, {
-    sex: e.sex === 'all' ? 'female' : e.sex,
-    ageYears: Math.floor((e.ageMin + Math.min(e.ageMax, 100)) / 2),
-    disciplineIds: sport ? [sport] : [],
-    mainSport: { disciplineId: sport, performanceLevel: r.performanceLevels?.[0] ?? null, position: r.position ?? '', weightClass: r.weightClass ?? '' },
-    method: r.methods?.[0] ?? null,
-    protocolVersion: r.protocolVersions?.[0] ?? null,
-    bodyWeightKg: r.bodyWeightKg ? (r.bodyWeightKg.upTo ?? r.bodyWeightKg.above + 1) : null,
-  })
-}
+const [{ TEST_CATALOG }, { REFERENCES }, { selectReferences }, { REFERENCE_VERSION }] = await ladeModule(['data/testCatalog', 'data/references', 'domain/referenceSelection', 'data/referenceModel'])
 
 const nutzung = new Map()
 for (const e of REFERENCES) {
   for (const { slug } of TEST_CATALOG) {
     if (e.testSlug !== '*' && e.testSlug !== slug) continue
-    const wahl = passendeMessung(e, slug)
+    const wahl = passendeMessung(selectReferences, e, slug)
     const n = nutzung.get(slug) ?? { stufe: [], angabe: [], tot: [], rang: false }
     // Gezählt wird der Eintrag selbst, nicht irgendein Vergleich, der auch passt.
     const treffer = wahl.all.find((c) => c.comparison.entry === e)
@@ -73,7 +46,6 @@ for (const e of REFERENCES) {
     nutzung.set(slug, n)
   }
 }
-await server.close()
 
 const register = JSON.parse(readFileSync(REGISTER, 'utf8'))
 const fehler = []
