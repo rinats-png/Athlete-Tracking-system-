@@ -19,7 +19,7 @@ import {
   type RecordArea,
   type SeriesArea,
 } from '@/domain/syncRecords'
-import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isOpen, mergeDocuments, settleShared, sharedDocument, sharedOf, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
+import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isOpen, mergeDocuments, settleShared, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
 import { nextActive } from '@/domain/goneAthletes'
@@ -1545,9 +1545,9 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
   if (isSeries) {
     const series = (base.series[c.athleteId] ??= {})
     const known = series[key]
-    const shared = settleShared(c, known?.[1])
-    // Ohne gemeinsamen Stand steht unter dieser Kennung dort noch nichts (`syncSeries.ts`): sie wird erst noch geschrieben.
-    if (known || !mine || !c.theirs) series[key] = [known?.[0] ?? c.revision ?? 0, shared ?? GONE]
+    // Steht unter dieser Kennung dort nichts, kam die Fassung unter einer anderen (`syncSeries.ts`): geschrieben wird diese erst noch.
+    if (!c.theirs) series[key] = [known?.[0] ?? c.revision ?? 0, GONE]
+    else if (known && known[1] !== GONE) series[key] = [known[0], standing(c.area, known[1], c.theirs)!]
   } else {
     const document = base.documents[c.athleteId]
     if (!document) return false

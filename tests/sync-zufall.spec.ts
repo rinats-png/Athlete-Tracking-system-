@@ -15,7 +15,8 @@ import { USER, filledStore, workout } from './syncServer'
  * durcheinander, setzen und leeren jede Angabe des Profils, dazwischen Abgleiche,
  * die an jeder Stelle abbrechen können. Danach muss gelten: nichts verloren,
  * nichts Gelöschtes zurück, alle Geräte gleich, und irgendwann schreibt niemand
- * mehr. Unterwegs, nach jeder Anfrage und jedem Lauf:
+ * mehr. Mitten in manchen Läufen gleicht das andere Gerät ab oder jemand trägt
+ * etwas ein. Unterwegs, nach jeder Anfrage und jedem Lauf:
  *
  * - Aus dem Konto verschwindet nur, was ein Mensch gelöscht hat oder was unter
  *   der bleibenden Kennung nachweislich dort steht ({@link waechter}).
@@ -185,45 +186,8 @@ async function play(seed: number): Promise<string[]> {
   }
   waechter(server, human, () => sensitive, () => running, problems)
 
-  const run = async (i: number, faulty: boolean) => {
-    const d = (running = devices[i])
-    // Vor, während und nach jeder Anfrage, zwischen zwei Zeilen, und nach jedem Schreiben im Gerätespeicher.
-    const at = Math.floor(next() * 15)
-    const kind = pick(['offline', 'lost', 'stop', 'stopAfter', 500, 'voll', 'gesperrt', 'zeilen', 'schritt', 'schritt'] as const)
-    let closed!: () => void
-    const close = new Promise<'zu'>((r) => (closed = () => r('zu')))
-    d.n = 0
-    d.plan = null
-    if (faulty && kind === 'voll') d.speicher.max = d.speicher.used + at * 1500
-    else if (faulty && kind === 'gesperrt') d.speicher.gesperrt = ['kydon.data.v1', 'kydon.sync.base.v1', 'kydon.sync.v1'][at % 3]
-    else if (faulty && kind === 'zeilen') rows = at % 4
-    else if (faulty && kind === 'schritt') Object.assign(d.seite, { schritte: 1 + at, beiZu: () => setTimeout(closed, 5) })
-    else if (faulty) {
-      // Die Hälfte trifft gezielt ein Schreiben: dort hängt mehr daran als an einem Lesen.
-      const writes = next() < 0.5
-      let nth = 0
-      d.plan = (k, method): Fehler | undefined => {
-        if (writes ? method === 'GET' || nth++ !== at % 4 : k !== at) return undefined
-        if (kind === 'stop') closed()
-        if (kind === 'stopAfter') setTimeout(closed, 5)
-        return kind as Fehler
-      }
-    }
-    const ended = await Promise.race([d.sync(), close])
-    // Mit dem letzten Schreiben geschlossen: was der Lauf noch meldete, hat niemand gesehen.
-    const outcome = d.seite.zu ? 'zu' : ended
-    d.plan = null
-    d.speicher.max = Infinity
-    d.speicher.gesperrt = null
-    d.seite.schritte = rows = Infinity
-    if (outcome !== 'zu' && outcome.ok) for (const w of abweichung(server, d)) problems.push(`meldet «abgeglichen» (${mode}): ${w}`)
-    if (outcome !== 'zu' && outcome.reason === 'unreadable') problems.push(`unlesbar im Konto (${mode})`)
-    if (outcome === 'zu') devices[i] = await d.neuGeladen()
-    for (const c of devices[i].conflicts) if (offersNothing(devices[i], c)) problems.push(`leere Rückfrage (${mode}): ${JSON.stringify(c)}`)
-  }
-
-  for (let step = 0; step < 30; step++) {
-    const d = pick(devices)
+  /** Ein Handgriff eines Menschen an diesem Gerät; `false`: jetzt ist ein Abgleich dran. */
+  const hand = (d: Geraet): boolean => {
     // Meist derselbe Athlet: gestritten wird nur, wo beide Geräte dasselbe anfassen.
     const a = next() < 0.5 ? (d.athlete('athlete-1') ?? pick(d.data.athletes)) : pick(d.data.athletes)
     const what = days && next() < 0.4 ? 0.5 : next()
@@ -257,7 +221,7 @@ async function play(seed: number): Promise<string[]> {
       const small = { bodyFatPercent: 30, sleepHours: 5, stress: 5 }[field as string]
       const value = act < 0.35 ? null : small ? 1 + (++n % small) : 60 + (++n % 40)
       if (value === null) human.add(`${a.id}/${body ? 'biometrics' : 'diary'}/${day}`)
-      const fresh = { id: `d${n}`, day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: now, updatedAt: now }
+      const fresh = { id: `d${++n}`, day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: now, updatedAt: now }
       const empty = { id: `b${n}`, measuredOn: day, bodyWeightKg: null, bodyFatPercent: null, restingHr: null, createdAt: now }
       d.edit(a.id, (x) => {
         const diary = x.diary.filter((e) => e.day !== day)
@@ -281,14 +245,85 @@ async function play(seed: number): Promise<string[]> {
       const base = { id, decidedOn: '2026-12-05', area: 'other' as const, observation: '', rationale: '', expected: '', reviewOn: null, actual: '', status: 'open' as const, metric: null, createdAt: now, reviewedAt: null }
       d.edit(a.id, (x) => ({ decisions: [{ ...base, trigger, decision: `D${++n}`, updatedAt: now }, ...x.decisions.filter((e) => e.id !== id)] }))
     } else if (what < 0.75 && mode === 'wechselt') consent(next() < 0.5)
-    else await run(devices.indexOf(d), next() < 0.6)
+    else return false
+    return true
+  }
+
+  /** Vor der soundsovielten Anfrage geschieht etwas anderes: ein fremder Lauf, oder ein Handgriff an diesem Gerät. */
+  let between: { after: number; what: () => Promise<void> | void } | null = null
+  const guarded = server.request.bind(server)
+  server.request = async (user, input, init) => {
+    if (between && between.after-- === 0) {
+      const { what } = between
+      between = null
+      await what()
+    }
+    return guarded(user, input, init)
+  }
+
+  const run = async (i: number, faulty: boolean, alone = false) => {
+    const d = (running = devices[i])
+    // Vor, während und nach jeder Anfrage, zwischen zwei Zeilen, und nach jedem Schreiben im Gerätespeicher.
+    const at = Math.floor(next() * 15)
+    const kind = pick(['offline', 'lost', 'stop', 'stopAfter', 500, 'voll', 'gesperrt', 'zeilen', 'schritt', 'schritt'] as const)
+    let moved = false
+    if (!alone && next() < 0.35) {
+      const other = devices[(i + 1) % devices.length]
+      const what = async () => {
+        moved = true
+        // Was der volle Speicher oder die geschlossene Seite nicht annimmt, ist nie entstanden.
+        if (next() < 0.4) return void (d.seite.zu || (faulty && (kind === 'voll' || kind === 'gesperrt')) || hand(d))
+        running = other
+        const report = await other.sync()
+        if (report.ok) for (const w of abweichung(server, other)) problems.push(`meldet mittendrin «abgeglichen» (${mode}): ${w}`)
+        running = d
+      }
+      between = { after: Math.floor(next() * 10), what }
+    }
+    let closed!: () => void
+    const close = new Promise<'zu'>((r) => (closed = () => r('zu')))
+    d.n = 0
+    d.plan = null
+    if (faulty && kind === 'voll') d.speicher.max = d.speicher.used + at * 1500
+    else if (faulty && kind === 'gesperrt') d.speicher.gesperrt = ['kydon.data.v1', 'kydon.sync.base.v1', 'kydon.sync.v1'][at % 3]
+    else if (faulty && kind === 'zeilen') rows = at % 4
+    else if (faulty && kind === 'schritt') Object.assign(d.seite, { schritte: 1 + at, beiZu: () => setTimeout(closed, 5) })
+    else if (faulty) {
+      // Die Hälfte trifft gezielt ein Schreiben: dort hängt mehr daran als an einem Lesen.
+      const writes = next() < 0.5
+      let nth = 0
+      d.plan = (k, method): Fehler | undefined => {
+        if (writes ? method === 'GET' || nth++ !== at % 4 : k !== at) return undefined
+        if (kind === 'stop') closed()
+        if (kind === 'stopAfter') setTimeout(closed, 5)
+        return kind as Fehler
+      }
+    }
+    const ended = await Promise.race([d.sync(), close])
+    // Mit dem letzten Schreiben geschlossen: was der Lauf noch meldete, hat niemand gesehen.
+    const outcome = d.seite.zu ? 'zu' : ended
+    d.plan = null
+    d.speicher.max = Infinity
+    d.speicher.gesperrt = null
+    d.seite.schritte = rows = Infinity
+    between = null
+    // Was während des Laufs dazukam, holt oder bringt erst der nächste.
+    if (outcome !== 'zu' && outcome.ok && !moved) for (const w of abweichung(server, d)) problems.push(`meldet «abgeglichen» (${mode}): ${w}`)
+    if (outcome !== 'zu' && outcome.reason === 'unreadable') problems.push(`unlesbar im Konto (${mode})`)
+    if (outcome === 'zu') devices[i] = await d.neuGeladen()
+    for (const c of devices[i].conflicts) if (offersNothing(devices[i], c)) problems.push(`leere Rückfrage (${mode}): ${JSON.stringify(c)}`)
+  }
+
+  for (let step = 0; step < 30; step++) {
+    const d = pick(devices)
+    if (!hand(d)) await run(devices.indexOf(d), next() < 0.6)
   }
   if (mode === 'wechselt') consent(false)
 
   // Alles zur Ruhe kommen lassen; Rückfragen beantwortet der Zufall.
   for (let round = 0; round < 12; round++) {
     for (let i = 0; i < devices.length; i++) {
-      await run(i, false)
+      await run(i, false, true)
       for (const c of devices[i].conflicts) {
         const choice = pick(['mine', 'theirs'] as const)
         const day = c.area === 'diary' ? (c.theirs?.day ?? devices[i].athlete(c.athleteId)?.diary.find((e) => e.id === c.id)?.day) : c.id
@@ -516,38 +551,42 @@ for (const { area, id, add, change, empty } of ROWS) {
 }
 
 /**
- * Saat 172: Zwei Geräte legen denselben Tag an, jedes unter eigener Kennung und
- * mit anderem Gewicht. Das eine führt zusammen, fragt, und das Netz bricht ab,
- * bevor der Tag unter der bleibenden Kennung im Konto steht. Die andere Kennung
- * darf danach nicht gelöscht werden, ohne dass es ihn dort gibt.
+ * Zwei Geräte legen denselben Tag an, jedes unter eigener Kennung und mit anderem
+ * Gewicht (Saat 172), oder eines ersetzt den gemeinsamen Tag durch einen neuen,
+ * während das andere ihn ändert (Saat 100732). Dieses führt zusammen, fragt, und
+ * der Lauf bricht ab, bevor der Tag unter der bleibenden Kennung im Konto steht.
+ * Die andere Kennung darf danach nicht gelöscht werden, ohne dass es ihn dort gibt.
  */
-for (const erst of ['abgeglichen, dann geantwortet', 'geantwortet, dann abgeglichen'] as const) {
-  for (const choice of ['mine', 'theirs'] as const) {
-    test(`derselbe Tag auf zwei Geräten, Gewicht strittig, das Schreiben bricht ab, ${erst} mit «${choice === 'mine' ? 'hier' : 'dort'}»: der Tag steht überall`, async () => {
-      const server = new KernServer()
-      const a = await Geraet.neu(server, start())
-      await a.sync()
-      const b = await Geraet.neu(server)
-      await b.sync()
-      b.edit('athlete-1', () => ({ diary: [dayOf('d2', 87)] }))
-      await b.sync()
-      // Die Kennung hier ist die kleinere und bleibt.
-      a.edit('athlete-1', () => ({ diary: [dayOf('d1', 82)] }))
-      a.plan = (_n, _method, url) => (url.includes('push_series') ? 'offline' : undefined)
-      await a.sync()
-      a.plan = null
-      expect(a.conflicts).toMatchObject([{ area: 'diary', id: 'd1', fields: ['weightKg'] }])
-      if (erst === 'abgeglichen, dann geantwortet') {
+for (const vorher of ['beide neu', 'dort ersetzt, hier geändert'] as const) {
+  for (const erst of ['abgeglichen, dann geantwortet', 'geantwortet, dann abgeglichen'] as const) {
+    for (const choice of ['mine', 'theirs'] as const) {
+      test(`derselbe Tag unter zwei Kennungen (${vorher}), Gewicht strittig, das Schreiben bricht ab, ${erst} mit «${choice === 'mine' ? 'hier' : 'dort'}»: der Tag steht überall`, async () => {
+        const server = new KernServer()
+        const a = await Geraet.neu(server, start())
+        if (vorher === 'dort ersetzt, hier geändert') a.edit('athlete-1', () => ({ diary: [dayOf('d1', 80)] }))
         await a.sync()
-        expect(a.conflicts).toHaveLength(1)
+        const b = await Geraet.neu(server)
         await b.sync()
-        expect(b.athlete('athlete-1')!.diary.map((e) => e.weightKg), 'solange gefragt wird, bleibt dort alles').toEqual([87])
-      }
-      expect(await a.decide(a.conflicts[0], choice)).toBe(true)
-      for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
-      const kg = choice === 'mine' ? 82 : 87
-      for (const d of [a, b]) expect(d.athlete('athlete-1')!.diary.map((e) => [e.id, e.weightKg])).toEqual([['d1', kg]])
-      expect(server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => [r.entry_id, (r.payload as { weightKg: number }).weightKg])).toEqual([['d1', kg]])
-    })
+        b.edit('athlete-1', () => ({ diary: [dayOf('d2', 87)] }))
+        await b.sync()
+        // Die Kennung hier ist die kleinere und bleibt.
+        a.edit('athlete-1', () => ({ diary: [dayOf('d1', 82)] }))
+        a.plan = (_n, _method, url) => (url.includes('push_series') ? 'offline' : undefined)
+        await a.sync()
+        a.plan = null
+        expect(a.conflicts).toMatchObject([{ area: 'diary', id: 'd1', fields: ['weightKg'] }])
+        if (erst === 'abgeglichen, dann geantwortet') {
+          await a.sync()
+          expect(a.conflicts).toHaveLength(1)
+          await b.sync()
+          expect(b.athlete('athlete-1')!.diary.map((e) => e.weightKg), 'solange gefragt wird, bleibt dort alles').toEqual([87])
+        }
+        expect(await a.decide(a.conflicts[0], choice)).toBe(true)
+        for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
+        const kg = choice === 'mine' ? 82 : 87
+        for (const d of [a, b]) expect(d.athlete('athlete-1')!.diary.map((e) => [e.id, e.weightKg])).toEqual([['d1', kg]])
+        expect(server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => [r.entry_id, (r.payload as { weightKg: number }).weightKg])).toEqual([['d1', kg]])
+      })
+    }
   }
 }

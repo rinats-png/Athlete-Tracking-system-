@@ -452,6 +452,23 @@ export function takeTheirs(c: Conflict, mine: Entry | undefined): Entry | undefi
   return value
 }
 
+/**
+ * Was auf dem Server steht, soweit dieses Gerät es weiss: der gemeinsame Stand,
+ * und wo eine Frage offen ist, die Fassung, nach der gefragt wird.
+ */
+export function standing(area: RecordArea, base: Shared | undefined, theirs: Entry | null): Shared | undefined {
+  if (!theirs || !isOpen(base)) return base
+  const there = sharedOf(area, theirs)
+  if (typeof base !== 'object' || typeof there !== 'object') return there
+  const out = { ...base }
+  for (const key of Object.keys(base)) {
+    if (base[key] !== OPEN) continue
+    if (key in there) out[key] = there[key]
+    else delete out[key]
+  }
+  return out
+}
+
 /** Der gemeinsame Stand nach der Entscheidung: der Serverstand ist gesehen, strittig ist nichts mehr. */
 export function settleShared(c: Conflict, base: Shared | undefined): Shared | undefined {
   if (!c.theirs) return undefined

@@ -1,6 +1,6 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { arrange, entriesOf, listOf, markKey, newerMark, packMarks, signatureOf, twinKey, withList, SERIES_AREAS, type DeletionMark, type Entry, type SeriesArea } from './syncRecords'
-import { GONE, OPEN, decide, isOpen, isShared, sharedOf, type Conflict, type Shared } from './syncMerge'
+import { GONE, OPEN, decide, isOpen, isShared, sharedOf, standing, type Conflict, type Shared } from './syncMerge'
 
 /**
  * Tägliche Einträge abgleichen: eine Zeile je Eintrag, dieselben drei Stände
@@ -124,7 +124,9 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
           const knownAt = (x: string) => (x === row.id ? row.revision : (read.get(x)?.revision ?? base[`${area}/${x}`]?.[0] ?? null))
           pushes.push({ area, id: keep, value: server, expected: knownAt(keep), shared: sharedOf(area, server, fields) })
           if (knownAt(drop) != null) pushes.push({ area, id: drop, value: null, expected: knownAt(drop), shared: null })
-          // Bricht das Schreiben ab, weiss der nächste Lauf noch, was dort steht.
+          // Bricht das Schreiben ab, weiss der nächste Lauf noch, was dort steht — unter beiden Kennungen.
+          const kept = keep === id ? read.get(id) : undefined
+          if (kept) nextBase[`${area}/${id}`] = [kept.revision, kept.value ? sharedOf(area, kept.value) : GONE]
           nextBase[`${area}/${row.id}`] = [row.revision, sharedOf(area, row.value, keep === row.id ? fields : [])]
           if (v.conflict) conflicts.push({ athleteId: own.id, area, id: keep, fields, theirs: { ...row.value, id: keep }, mineGone: false, markN: 0, revision: row.revision })
         }
@@ -163,10 +165,9 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
           const v = decide(area, m, was.theirs ?? undefined, shared, mark, was.theirs ? undefined : tombstone(area, id, mark, shared))
           if (v.conflict) {
             conflicts.push({ ...was, fields: v.conflict.fields, theirs: v.conflict.theirs })
-            // Ohne gemeinsamen Stand steht unter dieser Kennung dort noch nichts: der Tag kam beim Zusammenführen
-            // unter die hiesige, und das Schreiben brach ab. Die andere wird gelöscht, also muss es diese geben.
-            const missing = !before && m !== undefined
-            if (v.server && was.theirs && (missing || !isShared(area, v.server, sharedOf(area, was.theirs)))) {
+            // Verglichen wird mit dem, was unter DIESER Kennung dort steht. Nach einem Zusammenführen zweier Kennungen
+            // ist das nicht die Fassung der Frage, und manchmal noch gar nichts: die andere wird gelöscht, also muss es diese geben.
+            if (v.server && was.theirs && !isShared(area, v.server, standing(area, shared, was.theirs))) {
               pushes.push({ area, id, value: v.server, expected: before?.[0] ?? null, shared: sharedOf(area, v.server, v.conflict.fields) })
             }
             continue
