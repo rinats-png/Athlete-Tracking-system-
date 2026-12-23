@@ -138,9 +138,9 @@ for (const added of ADDED) {
     expect((await silentGaps(added)).filter((s) => s.before !== 'PATCH athlete_documents')).toEqual([])
   })
 }
-// Bekannt und offen: Zwischen dem Nachsehen und dem Grabstein liegt eine Anfrage. Schliessen kann das nur die Datenbank,
-// die beim Löschen prüft, ob jemand Zeilen über dem Lesestand geschrieben hat (docs/offen.md).
-test.fail('hier wird ein Athlet gelöscht, dort unmittelbar vor dem Grabstein eine Einheit eingetragen: es wird gefragt', async () => {
+// Zwischen dem Nachsehen und dem Grabstein liegt eine Anfrage: Hier kann das niemand mehr merken. Das Gerät, das den
+// Eintrag hat, sieht am Grabstein, bis wohin hier gelesen war, und fragt.
+test('hier wird ein Athlet gelöscht, dort unmittelbar vor dem Grabstein eine Einheit eingetragen: es wird gefragt', async () => {
   expect(await silentGaps(ADDED[1])).toEqual([])
 })
 

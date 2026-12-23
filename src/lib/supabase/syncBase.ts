@@ -37,9 +37,20 @@ export interface SyncBase {
   documents: Record<string, DocumentBase>
   series: Record<string, SeriesBase>
   conflicts: Conflict[]
+  /**
+   * Was unterwegs ist: je Athlet das Gesendete, dessen Antwort noch aussteht, als
+   * Fingerabdruck. Steht beim nächsten Lesen eine neuere Fassung dort, sagt der
+   * Vergleich damit, was davon angekommen ist (`learned` in `syncMerge.ts`).
+   */
+  sent: Record<string, Sent>
+}
+/** Dokument («Bereich/Kennung») und Zeilen eines Athleten. */
+export interface Sent {
+  document?: Record<string, Shared>
+  series?: Record<string, Shared>
 }
 
-export const emptyBase = (pool: string): SyncBase => ({ pool, schema: CURRENT_SCHEMA_VERSION, cursor: null, documents: {}, series: {}, conflicts: [] })
+export const emptyBase = (pool: string): SyncBase => ({ pool, schema: CURRENT_SCHEMA_VERSION, cursor: null, documents: {}, series: {}, conflicts: [], sent: {} })
 
 export function readSyncBase(): SyncBase | null {
   try {
@@ -55,6 +66,7 @@ export function readSyncBase(): SyncBase | null {
       documents: Object.fromEntries(Object.entries(v.documents).map(([id, d]) => [id, { ...d, sensitive: d.sensitive ?? readSensitiveMode() === 'with' }])),
       series: v.series,
       conflicts: Array.isArray(v.conflicts) ? v.conflicts : [],
+      sent: v.sent && typeof v.sent === 'object' ? v.sent : {},
     }
   } catch {
     return null

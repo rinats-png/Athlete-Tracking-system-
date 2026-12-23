@@ -19,7 +19,7 @@ import {
   type RecordArea,
   type SeriesArea,
 } from '@/domain/syncRecords'
-import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isOpen, mergeDocuments, settleShared, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
+import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isOpen, learnedDocument, mergeDocuments, settleShared, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
 import { nextActive } from '@/domain/goneAthletes'
@@ -169,6 +169,7 @@ interface SeriesRow {
  */
 const PAGE = 500
 const HEAD_COLUMNS = 'athlete_id, schema_version, revision, updated_at, device_id, deleted_at'
+const DOCUMENT_COLUMNS = 'athlete_id, document, schema_version, revision, updated_at, device_id, deleted_at'
 const SERIES_COLUMNS = 'athlete_id, kind, entry_id, payload, device_id, revision, schema_version, updated_at, deleted_at'
 /** Schreibpakete: höchstens so viele Zeilen und so viele Zeichen je Anfrage. */
 const PUSH_ROWS = 200
@@ -451,6 +452,8 @@ class Run {
   unsaved = false
   /** Sicherungen anderswo Gelöschter aus diesem Lauf: Athlet → Zeitpunkt. */
   private readonly kept = new Map<string, string>()
+  /** Bis zu dieser Revision ist in diesem Lauf alles gelesen. */
+  private readTo = Infinity
   private readonly withSensitive: boolean
 
   constructor(
@@ -497,6 +500,15 @@ class Run {
     // Ohne gespeicherten gemeinsamen Stand nicht schreiben: der nächste Lauf
     // hielte die eigenen Zeilen für fremde.
     if (!writeSyncBase(this.base)) throw new StorageFull()
+  }
+
+  /** Was mit dem Gesendeten geschah, ist bekannt; ohne `key`: mit dem Dokument. */
+  private settle(id: string, key?: string): void {
+    const sent = this.base.sent[id]
+    if (!sent) return
+    if (key === undefined) delete sent.document
+    else if (sent.series) delete sent.series[key]
+    if (!sent.document && Object.keys(sent.series ?? {}).length === 0) delete this.base.sent[id]
   }
 
   /** Was dieses Gerät senden und vergleichen darf. */
@@ -549,7 +561,7 @@ class Run {
     for (const group of idGroups(ids, 20)) {
       const { data, error } = await this.supabase
         .from('athlete_documents')
-        .select(`${HEAD_COLUMNS}, document`)
+        .select(DOCUMENT_COLUMNS)
         .eq('owner_id', this.uid)
         .in('athlete_id', group)
       if (error || !data) throw new Interrupted()
@@ -717,6 +729,8 @@ class Run {
     // nicht mehr, darf dieses Gerät ihre gesundheitsnahen Angaben nicht noch einmal ins Konto schreiben.
     const previous = base.conflicts.map((c) => (c.theirs && hides(c.area) ? { ...c, theirs: this.shapeEntry(c.area, c.theirs) } : c))
     let repeat = false
+    /** Nicht alles Gelesene ist eingearbeitet: das nächste Mal wieder von Anfang an lesen. */
+    let partial = false
     let changed = store !== stored
 
     const rowsOf = (id: string) => {
@@ -780,7 +794,9 @@ class Run {
         }
         shaped = { ...shaped, diary: shaped.diary.filter((e) => known[`diary/${e.id}`] || !showsNothing('diary', e)) }
       }
-      const plan = reconcileSeries(shaped, compared, known, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure, halfway: state.halfway })
+      const plan = reconcileSeries(shaped, compared, known, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure, halfway: state.halfway, sent: base.sent[raw.id]?.series })
+      // Dort steht eine neuere Fassung, und sie ist verglichen: ob das Gesendete ankam, ist geklärt.
+      for (const row of read.rows) if (row.revision !== known[`${row.area}/${row.id}`]?.[0]) this.settle(raw.id, `${row.area}/${row.id}`)
       base.series[raw.id] = { ...plan.base, ...resting }
       if (this.rule === 'strip') {
         // Räumen: jede Zeile, an der dort noch etwas Zurückgehaltenes steht — auch, wenn sich sonst nichts geändert hat.
@@ -802,10 +818,8 @@ class Run {
       if (plan.pushes.length > 0) series.set(raw.id, plan.pushes)
       conflicts.push(...plan.conflicts)
       this.seriesPulled += plan.pulled
-      if (plan.incomplete) {
-        base.cursor = null
-        repeat = true
-      }
+      if (plan.incomplete || plan.waiting) partial = true
+      if (plan.incomplete) repeat = true
       if (plan.pulled === 0 && plan.local.deletions === own.deletions) return own
       const merged = adoptRemote(own, plan.local, this.withSensitive)
       return { ...own, diary: merged.diary, workouts: merged.workouts, decisions: merged.decisions, meals: merged.meals, deletions: merged.deletions }
@@ -858,6 +872,9 @@ class Run {
           changed ||= next !== athlete
           continue
         }
+        // Was die löschende Seite noch nicht gelesen hatte, hat dort niemand gesehen: das geht nicht still mit.
+        const upTo = head ? knownAtDeletion(head.device_id) : null
+        const unseen = upTo != null ? Object.values(base.series[id] ?? {}).some(([at, shared]) => shared !== GONE && at > upTo) : head?.deleted_at != null && newestEntry(athlete) > head.deleted_at
         // Verglichen mit derselben Regel, nach der der gemeinsame Stand entstand.
         const mine = known?.sensitive ? athlete : athleteWithoutSensitive(athlete)
         const untouched =
@@ -865,7 +882,7 @@ class Run {
             ? changedInDocument(mine, known.items).length === 0 &&
               reconcileSeries({ ...mine, diary: mine.diary.filter((e) => base.series[id]?.[`diary/${e.id}`] || !showsNothing('diary', e)) }, [], base.series[id] ?? {}, [], { full: false, purgedThrough: 0 }).pushes.length === 0
             : legacy?.base[id] !== undefined && legacy.base[id] === this.legacyPrint(athlete) && !this.legacyChanged(athlete, legacy)
-        if (untouched) {
+        if (untouched && !unseen) {
           // Zurückgehaltenes und was das Gerät nie verlässt, stand dort nie: es geht nicht still mit.
           const rest = onlyHere(store, athlete, mine)
           const print = rest ? fingerprint(athlete) : ''
@@ -931,7 +948,7 @@ class Run {
         if (carriesSeries(content.document)) embedded = theirs
         const remote = this.shape(theirs)
         const mine = this.shape(athlete)
-        let items = known?.items
+        let items: Record<string, Shared> | undefined = known?.items
         const mineBefore = previous.some((c) => c.athleteId === id)
         if (!items && legacy) {
           if (legacy.seen[id] === head.updated_at) items = sharedDocument(remote)
@@ -941,6 +958,9 @@ class Run {
           // Regel kennt dieses Gerät die gesundheitsnahen Angaben dort nicht.
           items = sharedDocument(reread ? athleteWithoutSensitive(remote) : remote)
         }
+        const sent = base.sent[id]?.document
+        if (sent && !mineBefore) items = learnedDocument(remote, items, sent)
+        if (known?.revision !== content.revision) this.settle(id)
         const merged = mergeDocuments(mine, remote, items, { trustAbsence: head.schema_version < 51 && items !== undefined })
         let local = adoptRemote(athlete, merged.local, this.withSensitive)
         if (this.rule === 'strip') local = adoptRemote(withoutMarked(theirs, athlete), local, false)
@@ -1070,8 +1090,17 @@ class Run {
     const written = this.target.read()
 
     base.conflicts = conflicts
-    if (base.cursor != null || !repeat) base.cursor = input.delta.reduce((max, r) => Math.max(max, r.revision), Math.max(input.revision, base.cursor ?? 0))
-    if (!writeSyncBase(base)) {
+    for (const id of Object.keys(base.sent)) if (!base.documents[id] && !kept.some((a) => a.id === id)) delete base.sent[id]
+    for (const d of documents) (base.sent[d.id] ??= {}).document = d.items
+    for (const [id, pushes] of series) {
+      const sent = ((base.sent[id] ??= {}).series ??= {})
+      for (const p of pushes) if (p.value && p.shared != null) sent[`${p.area}/${p.id}`] = p.shared
+    }
+    this.readTo = input.delta.reduce((max, r) => Math.max(max, r.revision), Math.max(input.revision, base.cursor ?? 0))
+    if (partial) base.cursor = null
+    else if (base.cursor != null || !repeat) base.cursor = this.readTo
+    // Reicht der Platz nur ohne den Vermerk, was unterwegs ist, dann ohne: er hilft, nötig ist er nicht.
+    if (!writeSyncBase(base) && !writeSyncBase({ ...base, sent: {} })) {
       // Und umgekehrt: ohne gemeinsamen Stand gälte das Geholte als hier entstanden.
       if (written !== stored) this.target.write(stored)
       throw new StorageFull()
@@ -1119,14 +1148,14 @@ class Run {
     for (const t of plan.tombstones) {
       // Der Grabstein leert auch die Zeilen, und seine Bedingung gilt nur dem Dokument: unmittelbar davor noch einmal
       // nachsehen, ob inzwischen jemand etwas eingetragen hat. Dann fragt der nächste Durchgang.
-      if (base.cursor == null || (await this.rowsAfter(base.cursor, [t.id])).some((r) => !r.deleted_at && r.device_id !== this.device)) {
+      if ((await this.rowsAfter(this.readTo, [t.id])).some((r) => !r.deleted_at && r.device_id !== this.device)) {
         clean = false
         continue
       }
       this.check()
       const { data, error } = await supabase
         .from('athlete_documents')
-        .update({ deleted_at: t.at, device_id: this.device })
+        .update({ deleted_at: t.at, device_id: deletedBy(this.device, this.readTo) })
         .eq('owner_id', uid)
         .eq('athlete_id', t.id)
         .eq('revision', t.expected)
@@ -1165,6 +1194,7 @@ class Run {
       // Ein Doppelschlüssel heisst: ein anderes Gerät war schneller. Jeder
       // andere Fehler (Netz, Server) ist ein Abbruch.
       if (error && (error as { code?: string }).code !== '23505') throw new Interrupted()
+      this.settle(d.id)
       if (error || !data) {
         clean = false
         missed.add(d.id)
@@ -1195,7 +1225,7 @@ class Run {
    *           geschrieben hat.
    */
   async sweep(what: 'all' | 'mine'): Promise<boolean> {
-    const upTo = this.base.cursor ?? Infinity
+    const upTo = this.readTo
     const due = (row: { device_id: string | null; revision: number; deleted_at: string | null }) => !row.deleted_at && (what === 'mine' ? row.device_id === this.device : Number(row.revision) <= upTo)
     let clean = true
     const contents = await this.documents((await this.heads()).filter(due).map((h) => h.athlete_id))
@@ -1256,6 +1286,7 @@ class Run {
       ;(data as { status: string; revision: number | null }[]).forEach((answer, i) => {
         const p = batch[i]
         const key = `${p.area}/${p.id}`
+        this.settle(athleteId, key)
         if (answer.status === 'ok' || answer.status === 'same') {
           if (p.shared == null || answer.revision == null) delete known[key]
           else known[key] = [Number(answer.revision), p.shared]
@@ -1396,6 +1427,24 @@ class Run {
     }
     return out
   }
+}
+
+/*
+ * Ein Grabstein sagt, bis zu welcher Revision die löschende Seite gelesen hatte.
+ * Zwischen ihrem letzten Lesen und dem Grabstein liegt eine Anfrage; trägt ein
+ * anderes Gerät genau dann etwas ein, leert der Server auch das. Jenes Gerät hat
+ * es noch und fragt — wissen kann es das nur von hier. Der Vermerk steht bei der
+ * Gerätekennung, weil der Server das Dokument eines Grabsteins leert.
+ */
+const deletedBy = (device: string, readTo: number): string => (Number.isFinite(readTo) ? `${device}#${readTo}` : device)
+/** `null`: eine ältere App hat gelöscht, sie sagt es nicht. */
+function knownAtDeletion(by: string): number | null {
+  const at = /#(\d+)$/.exec(by)
+  return at ? Number(at[1]) : null
+}
+/** Wann an diesem Athleten zuletzt etwas eingetragen wurde (Geräteuhr); reicht, wo es nichts Genaueres gibt. */
+function newestEntry(athlete: StoredAthlete): string {
+  return SERIES_AREAS.flatMap((area) => listOf(athlete, area).map((e) => String(e.updatedAt ?? e.createdAt ?? ''))).reduce((a, b) => (a > b ? a : b), '')
 }
 
 /** Eine gelesene Zeile; ohne Einwilligung in {@link HIDING} zusätzlich, wie sie wirklich dort steht. */

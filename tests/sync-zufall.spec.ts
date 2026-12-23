@@ -6,6 +6,7 @@ import { KIND_OF } from '../src/domain/syncSeries'
 import { athleteWithoutSensitive, showsNothing } from '../src/domain/sensitiveData'
 import { isBlankPlaceholder } from '../src/lib/store/placeholder'
 import { parseAthlete } from '../src/lib/store/schema'
+import { Getippt, sichtVon } from './getippt'
 import { PROFIL_LEER, PROFIL_WERTE } from './profilFelder'
 import { Geraet, KernServer, person, storeOf, type Fehler } from './syncKern'
 import { USER, filledStore, workout } from './syncServer'
@@ -15,8 +16,15 @@ import { USER, filledStore, workout } from './syncServer'
  * durcheinander, setzen und leeren jede Angabe des Profils, dazwischen Abgleiche,
  * die an jeder Stelle abbrechen können. Danach muss gelten: nichts verloren,
  * nichts Gelöschtes zurück, alle Geräte gleich, und irgendwann schreibt niemand
- * mehr. Mitten in manchen Läufen gleicht das andere Gerät ab oder jemand trägt
- * etwas ein. Unterwegs, nach jeder Anfrage und jedem Lauf:
+ * mehr. In vielen Runden gleichen zwei oder drei Geräte ZUGLEICH ab: Vor jeder
+ * Anfrage entscheidet der Zufall, welches weitermacht, und dazwischen trägt
+ * manchmal jemand etwas ein.
+ *
+ * - Jeder getippte Wert steht am Ende im Konto, oder jemand hat ihn abgelöst, der
+ *   ihn vor sich hatte: durch Tippen oder als Antwort auf eine Rückfrage
+ *   (`getippt.ts`).
+ *
+ * Unterwegs, nach jeder Anfrage und jedem Lauf:
  *
  * - Aus dem Konto verschwindet nur, was ein Mensch gelöscht hat oder was unter
  *   der bleibenden Kennung nachweislich dort steht ({@link waechter}).
@@ -174,20 +182,31 @@ async function play(seed: number): Promise<string[]> {
   const human = new Set<string>()
 
   let running = devices[0]
-  /** So viele Zeilen nimmt der Dienst noch an, dann bricht die Verbindung: wie zwischen zwei Teilsendungen. */
-  let rows = Infinity
+  /** So viele Zeilen nimmt der Dienst von diesem Gerät noch an, dann bricht die Verbindung: wie zwischen zwei Teilsendungen. */
+  const limit = new Map<Geraet, number>()
   const request = server.request.bind(server)
   server.request = async (user, input, init) => {
     const url = typeof input === 'string' ? input : input.url
-    if (rows === Infinity || !url.includes('push_series')) return request(user, input, init)
+    const rows = limit.get(running)
+    if (rows === undefined || !url.includes('push_series')) return request(user, input, init)
     const body = JSON.parse(String(init!.body)) as { p_rows: unknown[] }
     await request(user, input, { ...init, body: JSON.stringify({ ...body, p_rows: body.p_rows.slice(0, rows) }) })
     throw new TypeError('fetch failed')
   }
   waechter(server, human, () => sensitive, () => running, problems)
 
+  const book = new Getippt()
+  const seen = (d: Geraet) => sichtVon(d.data.athletes, mode === 'mit')
+  const account = () => sichtVon(server.documents.flatMap((r) => (r.deleted_at ? [] : (inAccount(server, String(r.athlete_id)) ?? []))), mode === 'mit')
+
   /** Ein Handgriff eines Menschen an diesem Gerät; `false`: jetzt ist ein Abgleich dran. */
-  const hand = (d: Geraet): boolean => {
+  const hand = (i: number): boolean => {
+    const before = seen(devices[i])
+    const did = act(devices[i])
+    book.tippt(i, before, seen(devices[i]))
+    return did
+  }
+  const act = (d: Geraet): boolean => {
     // Meist derselbe Athlet: gestritten wird nur, wo beide Geräte dasselbe anfassen.
     const a = next() < 0.5 ? (d.athlete('athlete-1') ?? pick(d.data.athletes)) : pick(d.data.athletes)
     const what = days && next() < 0.4 ? 0.5 : next()
@@ -216,18 +235,20 @@ async function play(seed: number): Promise<string[]> {
       // Ein Tag im Tagebuch oder ein Körperwert: eintragen, ein Feld leeren, ganz löschen.
       const day = days ? '2026-12-05' : pick(['2026-12-05', '2026-12-06'])
       const body = next() < 0.3
-      const act = next()
-      const field = body ? pick(['bodyWeightKg', 'bodyFatPercent', 'restingHr'] as const) : pick(['weightKg', 'weightKg', 'sleepHours', 'stress'] as const)
-      const small = { bodyFatPercent: 30, sleepHours: 5, stress: 5 }[field as string]
-      const value = act < 0.35 ? null : small ? 1 + (++n % small) : 60 + (++n % 40)
+      const how = next()
+      const today = a.biometrics.find((e) => e.measuredOn === day)
+      // Das Gewicht lässt sich in der App ändern, aber nicht leeren: Ein Körperwert ohne Gewicht wird nicht gespeichert.
+      const field = body ? pick(how < 0.35 ? (['bodyFatPercent', 'restingHr'] as const) : (['bodyWeightKg', 'bodyFatPercent', 'restingHr'] as const)) : pick(['weightKg', 'weightKg', 'sleepHours', 'steps'] as const)
+      // Kein Wert kommt zweimal vor: sonst hielte das Buch einen gleichen von anderswo für gesehen.
+      const value = how < 0.35 ? null : { bodyWeightKg: 60 + ++n / 10, weightKg: 60 + n / 10, bodyFatPercent: 3 + n / 100, restingHr: 20 + n / 10, sleepHours: 1 + n / 100, steps: 5000 + n }[field]
       if (value === null) human.add(`${a.id}/${body ? 'biometrics' : 'diary'}/${day}`)
       const fresh = { id: `d${++n}`, day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: now, updatedAt: now }
-      const empty = { id: `b${n}`, measuredOn: day, bodyWeightKg: null, bodyFatPercent: null, restingHr: null, createdAt: now }
+      const empty = { id: `b${n}`, measuredOn: day, bodyWeightKg: 60 + ++n / 10, bodyFatPercent: null, restingHr: null, createdAt: now }
       d.edit(a.id, (x) => {
         const diary = x.diary.filter((e) => e.day !== day)
         const biometrics = x.biometrics.filter((e) => e.measuredOn !== day)
-        if (act < 0.2) return body ? { biometrics } : { diary }
-        if (body) return { biometrics: [{ ...(x.biometrics.find((e) => e.measuredOn === day) ?? empty), [field]: value }, ...biometrics] }
+        if (how < 0.2) return body ? { biometrics } : { diary }
+        if (body) return { biometrics: [{ ...(today ?? empty), [field]: value }, ...biometrics] }
         return { diary: [...diary, { ...(x.diary.find((e) => e.day === day) ?? fresh), [field]: value, updatedAt: now }] }
       })
     } else if (what < 0.66) {
@@ -249,44 +270,38 @@ async function play(seed: number): Promise<string[]> {
     return true
   }
 
-  /** Vor der soundsovielten Anfrage geschieht etwas anderes: ein fremder Lauf, oder ein Handgriff an diesem Gerät. */
-  let between: { after: number; what: () => Promise<void> | void } | null = null
-  const guarded = server.request.bind(server)
-  server.request = async (user, input, init) => {
-    if (between && between.after-- === 0) {
-      const { what } = between
-      between = null
-      await what()
-    }
-    return guarded(user, input, init)
+  /** Eine Rückfrage beantworten; der Zufall wählt. */
+  const answer = async (i: number, c: Conflict) => {
+    const d = devices[i]
+    const choice = pick(['mine', 'theirs'] as const)
+    const day = String(c.area === 'diary' ? (c.theirs?.day ?? d.athlete(c.athleteId)?.diary.find((e) => e.id === c.id)?.day) : c.id)
+    const [before, there] = [seen(d), account()]
+    if (!(await d.decide(c, choice))) return
+    book.antwortet(i, c, choice === 'mine' ? 'hier' : 'dort', before, seen(d), there, day)
+    if (c.area === 'person') decided.add(`person/${c.athleteId}`)
+    human.add(c.area === 'person' ? c.athleteId : `${c.athleteId}/${c.area}/${day}`)
+    if ((c.mineGone && choice === 'theirs') || (!c.theirs && choice === 'mine')) decided.add(`${c.area}/${c.id}`)
   }
 
-  const run = async (i: number, faulty: boolean, alone = false) => {
-    const d = (running = devices[i])
+  /** Läufe, bei denen ein anderer schrieb oder tippte: dann ist der Bestand am Ende zu Recht nicht der des Kontos. */
+  const disturbed = new Set<number>()
+  /** Hier nimmt der Speicher gerade nichts an: was jemand tippte, wäre nie entstanden. */
+  const full = new Set<number>()
+
+  const run = async (i: number, faulty: boolean) => {
+    const d = devices[i]
+    disturbed.delete(i)
     // Vor, während und nach jeder Anfrage, zwischen zwei Zeilen, und nach jedem Schreiben im Gerätespeicher.
     const at = Math.floor(next() * 15)
     const kind = pick(['offline', 'lost', 'stop', 'stopAfter', 500, 'voll', 'gesperrt', 'zeilen', 'schritt', 'schritt'] as const)
-    let moved = false
-    if (!alone && next() < 0.35) {
-      const other = devices[(i + 1) % devices.length]
-      const what = async () => {
-        moved = true
-        // Was der volle Speicher oder die geschlossene Seite nicht annimmt, ist nie entstanden.
-        if (next() < 0.4) return void (d.seite.zu || (faulty && (kind === 'voll' || kind === 'gesperrt')) || hand(d))
-        running = other
-        const report = await other.sync()
-        if (report.ok) for (const w of abweichung(server, other)) problems.push(`meldet mittendrin «abgeglichen» (${mode}): ${w}`)
-        running = d
-      }
-      between = { after: Math.floor(next() * 10), what }
-    }
     let closed!: () => void
     const close = new Promise<'zu'>((r) => (closed = () => r('zu')))
     d.n = 0
     d.plan = null
+    if (faulty && (kind === 'voll' || kind === 'gesperrt')) full.add(i)
     if (faulty && kind === 'voll') d.speicher.max = d.speicher.used + at * 1500
     else if (faulty && kind === 'gesperrt') d.speicher.gesperrt = ['kydon.data.v1', 'kydon.sync.base.v1', 'kydon.sync.v1'][at % 3]
-    else if (faulty && kind === 'zeilen') rows = at % 4
+    else if (faulty && kind === 'zeilen') limit.set(d, at % 4)
     else if (faulty && kind === 'schritt') Object.assign(d.seite, { schritte: 1 + at, beiZu: () => setTimeout(closed, 5) })
     else if (faulty) {
       // Die Hälfte trifft gezielt ein Schreiben: dort hängt mehr daran als an einem Lesen.
@@ -302,36 +317,53 @@ async function play(seed: number): Promise<string[]> {
     const ended = await Promise.race([d.sync(), close])
     // Mit dem letzten Schreiben geschlossen: was der Lauf noch meldete, hat niemand gesehen.
     const outcome = d.seite.zu ? 'zu' : ended
-    d.plan = null
-    d.speicher.max = Infinity
+    d.vor = d.plan = null
+    d.speicher.max = d.seite.schritte = Infinity
     d.speicher.gesperrt = null
-    d.seite.schritte = rows = Infinity
-    between = null
-    // Was während des Laufs dazukam, holt oder bringt erst der nächste.
-    if (outcome !== 'zu' && outcome.ok && !moved) for (const w of abweichung(server, d)) problems.push(`meldet «abgeglichen» (${mode}): ${w}`)
+    limit.delete(d)
+    full.delete(i)
+    if (outcome !== 'zu' && outcome.ok && !disturbed.has(i)) for (const w of abweichung(server, d)) problems.push(`meldet «abgeglichen» (${mode}): ${w}`)
     if (outcome !== 'zu' && outcome.reason === 'unreadable') problems.push(`unlesbar im Konto (${mode})`)
     if (outcome === 'zu') devices[i] = await d.neuGeladen()
+    book.zeigt(i, seen(devices[i]))
     for (const c of devices[i].conflicts) if (offersNothing(devices[i], c)) problems.push(`leere Rückfrage (${mode}): ${JSON.stringify(c)}`)
   }
 
+  /** Diese Geräte gleichen zugleich ab: Vor jeder Anfrage wartet jedes, bis der Zufall es weiterlässt. */
+  const together = async (list: number[], faulty: () => boolean, busy: boolean) => {
+    const waiting = new Map<number, (() => void)[]>(list.map((i) => [i, []]))
+    let wake = () => {}
+    for (const i of list) devices[i].vor = () => new Promise<void>((go) => (waiting.get(i)!.push(go), wake()))
+    for (const i of list) void run(i, faulty()).then(() => (waiting.delete(i), wake()))
+    let writes = server.writes.length
+    let last = -1
+    while (waiting.size > 0) {
+      while ([...waiting.values()].some((w) => w.length === 0)) await new Promise<void>((r) => (wake = r))
+      if (server.writes.length > writes) for (const i of waiting.keys()) if (i !== last) disturbed.add(i)
+      writes = server.writes.length
+      if (waiting.size === 0) break
+      last = pick([...waiting.keys()])
+      if (busy && next() < 0.1 && !full.has(last) && !devices[last].seite.zu && hand(last)) disturbed.add(last)
+      running = devices[last]
+      waiting.get(last)!.shift()!()
+    }
+  }
+
   for (let step = 0; step < 30; step++) {
-    const d = pick(devices)
-    if (!hand(d)) await run(devices.indexOf(d), next() < 0.6)
+    const i = Math.floor(next() * devices.length)
+    if (devices[i].conflicts.length > 0 && next() < 0.1) await answer(i, pick(devices[i].conflicts))
+    else if (!hand(i)) {
+      const others = devices.map((_, j) => j).filter((j) => j !== i)
+      await together([i, ...others.slice(0, Math.floor(next() * (others.length + 1)))], () => next() < 0.5, true)
+    }
   }
   if (mode === 'wechselt') consent(false)
 
   // Alles zur Ruhe kommen lassen; Rückfragen beantwortet der Zufall.
   for (let round = 0; round < 12; round++) {
     for (let i = 0; i < devices.length; i++) {
-      await run(i, false, true)
-      for (const c of devices[i].conflicts) {
-        const choice = pick(['mine', 'theirs'] as const)
-        const day = c.area === 'diary' ? (c.theirs?.day ?? devices[i].athlete(c.athleteId)?.diary.find((e) => e.id === c.id)?.day) : c.id
-        if (c.area === 'person') decided.add(`person/${c.athleteId}`)
-        human.add(c.area === 'person' ? c.athleteId : `${c.athleteId}/${c.area}/${String(day)}`)
-        if ((c.mineGone && choice === 'theirs') || (!c.theirs && choice === 'mine')) decided.add(`${c.area}/${c.id}`)
-        await devices[i].decide(c, choice)
-      }
+      await together([i], () => false, false)
+      for (const c of devices[i].conflicts) await answer(i, c)
     }
   }
   const quiet = server.writes.length
@@ -341,6 +373,7 @@ async function play(seed: number): Promise<string[]> {
   }
   if (server.writes.length !== quiet) problems.push(`keine Ruhe: ${server.writes.slice(quiet, quiet + 5)}`)
   for (const d of devices) for (const c of d.conflicts) problems.push(`Rückfrage bleibt: ${c.area}/${c.id}`)
+  problems.push(...book.verloren(account()).map((w) => `still verloren (${mode}): ${w}`))
 
   for (const [key, owner] of made) {
     if (buried.has(owner)) continue

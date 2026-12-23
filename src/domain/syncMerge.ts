@@ -76,7 +76,9 @@ export interface Verdict {
 
 /** Der gemeinsame Stand, wenn beide Seiten `value` tragen — strittige Felder ausgenommen. */
 export function sharedOf(area: RecordArea, value: Entry, open: string[] = []): Shared {
-  if (!isFieldArea(area)) return open.length > 0 ? OPEN : hashOf(value)
+  // Steht der ganze Datensatz in Frage, gilt auch kein einzelnes Feld als gemeinsam: sonst überschriebe, wer hier neu
+  // einträgt, was dort steht, ohne dass jemand gefragt wird.
+  if (!isFieldArea(area) || open.includes(OPEN)) return open.length > 0 ? OPEN : hashOf(value)
   const out: Record<string, string> = {}
   for (const [key, v] of fieldsOf(area, value)) out[key] = hashOf(v)
   for (const key of open) out[key] = OPEN
@@ -91,6 +93,49 @@ export function isShared(area: RecordArea, value: Entry, base: Shared | undefine
   const fields = fieldsOf(area, value)
   const keys = Object.keys(base)
   return keys.length === fields.size && keys.every((k) => fields.has(k) && hashOf(fields.get(k)) === base[k])
+}
+
+/**
+ * Was dieses Gerät gesendet hat (`sent`), kennt es, auch wenn die Antwort ausblieb.
+ * Steht es so dort (`theirs`), gehört es zum gemeinsamen Stand — auch dann, wenn
+ * inzwischen ein anderes Gerät an demselben Eintrag etwas anderes geändert hat. Ohne
+ * das käme zurück, was hier danach geleert wurde. Was nicht so dort steht, belegt nichts.
+ */
+export function learned(area: RecordArea, theirs: Entry, base: Shared | undefined, sent: Shared | undefined): Shared | undefined {
+  if (sent === undefined || base === OPEN || base === GONE) return base
+  if (!isFieldArea(area) || typeof sent !== 'object') return isShared(area, theirs, sent) ? sent : base
+  const there = fieldsOf(area, theirs)
+  const out: Record<string, string> = typeof base === 'object' ? { ...base } : {}
+  let changed = false
+  for (const [key, hash] of Object.entries(sent)) {
+    if (hash === OPEN || out[key] === OPEN || out[key] === hash || !there.has(key) || hashOf(there.get(key)) !== hash) continue
+    out[key] = hash
+    changed = true
+  }
+  // Hier geleert und gesendet, und dort steht nichts mehr: auch das ist angekommen.
+  for (const key of Object.keys(out)) {
+    if (key in sent || there.has(key)) continue
+    delete out[key]
+    changed = true
+  }
+  return changed ? out : base
+}
+
+/** Dasselbe für ein ganzes Dokument, je Datensatz («Bereich/Kennung»). */
+export function learnedDocument(remote: StoredAthlete, base: Record<string, Shared> | undefined, sent: Record<string, Shared>): Record<string, Shared> | undefined {
+  const out = { ...base }
+  let changed = false
+  const look = (area: RecordArea, id: string, theirs: Entry) => {
+    const key = `${area}/${id}`
+    const now = learned(area, theirs, base?.[key], sent[key])
+    if (now === undefined || now === base?.[key]) return
+    out[key] = now
+    changed = true
+  }
+  for (const area of DOC_AREAS) for (const [id, entry] of entriesOf(remote, area)) look(area, id, entry)
+  look('profile', '', remote.profile as unknown as Entry)
+  look('athlete', '', remote as unknown as Entry)
+  return changed ? out : base
 }
 
 /** Felder, die kein Mensch entscheiden muss: Einrichtungsstand, Schalterlisten. */

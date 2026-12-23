@@ -530,14 +530,14 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     // Eintrag gibt sich als älter aus. Diese Zeit setzt die Uhr jenes Geräts, sie belegt nichts: der Eintrag kann neu
     // sein. Ein Verdacht reicht zum Fragen, nie zum Löschen.
     const since = seenBefore()
-    const repeats = new Set(opened.flatMap(({ id, at, entryId }) => (since != null && at > since && there.get(id)!.mine === local.get(entryId) ? [heads.get(id)!.device_id] : [])))
+    // Der Kopf wurde früher gelesen als der Inhalt: hat inzwischen jemand anderes die Zeile geschrieben, ist nicht bekannt, wer.
+    const writer = (id: string, at: string): string => (heads.get(id)!.updated_at === at ? heads.get(id)!.device_id : '')
+    const repeats = new Set(opened.flatMap(({ id, at, entryId }) => (since != null && at > since && there.get(id)!.mine === local.get(entryId) ? [writer(id, at)] : [])).filter(Boolean))
     const seen = seenHere(athleteId)
     const wasHere = ({ id, at, entryId, data }: Opened): 'proven' | 'repeated' | 'perhaps' | null => {
       // Eine Peak Week braucht keine Einwilligung und hinterlässt sonst keine Spur.
       if (since == null || last[id] || !(seen || categoryOf(entryId) == null)) return null
-      // Hat inzwischen jemand anderes die Zeile geschrieben, ist nicht bekannt, wer.
-      const head = heads.get(id)!
-      const by = head.updated_at === at ? head.device_id : ''
+      const by = writer(id, at)
       if (at <= since || (by !== '' && by === device)) return 'proven'
       if (repeats.has(by)) return 'repeated'
       return String((data as { updatedAt?: unknown } | null)?.updatedAt ?? '') > since ? null : 'perhaps'
