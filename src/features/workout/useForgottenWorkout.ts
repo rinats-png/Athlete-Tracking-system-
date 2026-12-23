@@ -17,9 +17,12 @@ const ORPHAN_WAIT_MS = 3_000
  * Ebenso, wenn es die Person nicht mehr gibt, mit der sie begonnen hat, und
  * dieser Reiter sie nicht mehr zeigt: dann bliebe sie sonst bei jemand anderem
  * stehen. Was sie enthält, liegt danach als Sicherung da.
+ *
+ * Ob es sie gibt, sagt auch der Bestand selbst: kommt sie eben erst an, gehört
+ * ihr die Einheit schon, bevor sie auf dem Bildschirm steht.
  */
 export function useForgottenWorkout(): void {
-  const { mode, foreign, saveWorkout, athletes } = useAppData()
+  const { mode, foreign, saveWorkout, athletes, syncTarget } = useAppData()
   const save = useRef(saveWorkout)
   save.current = saveWorkout
   const known = useRef<ReadonlySet<string> | null>(null)
@@ -34,7 +37,7 @@ export function useForgottenWorkout(): void {
   }, [people, foreign, mode])
   useEffect(() => {
     let busy = false
-    const orphan = (id: string | undefined) => settled && id != null && known.current?.has(id) === false
+    const orphan = (id: string | undefined) => settled && id != null && known.current?.has(id) === false && !syncTarget.read().athletes.some((a) => a.id === id)
     const check = () => {
       const w = readActiveWorkout()
       if (busy || !w || !(isForgotten(w, Date.now()) || orphan(w.athleteId))) return
@@ -51,11 +54,12 @@ export function useForgottenWorkout(): void {
       if (document.visibilityState === 'visible') check()
     }
     document.addEventListener('visibilitychange', visible)
-    const off = onActiveWorkoutChange(check)
+    // Die Änderung kann mitten im Schreiben des Bestands gemeldet werden: erst danach nachsehen.
+    const off = onActiveWorkoutChange(() => queueMicrotask(check))
     return () => {
       clearInterval(id)
       document.removeEventListener('visibilitychange', visible)
       off()
     }
-  }, [settled])
+  }, [settled, syncTarget])
 }
