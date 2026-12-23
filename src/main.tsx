@@ -29,6 +29,7 @@ import { installErrorCapture } from './lib/errorCapture'
 import { ThemeProvider } from './lib/theme'
 import { finishClearing } from './lib/store/backup'
 import { finishLeaving } from './lib/pushDevice'
+import { finishDeletion } from './lib/supabase/finishDeletion'
 import App from './App'
 
 // Erststart erkennen, bevor irgendetwas Bestand anlegt: wer neu ist, sieht keine «Neuerungen».
@@ -37,6 +38,8 @@ initWhatsNew()
 void finishClearing()
 // Dasselbe für Push, das mit dem Abmelden endet: auch wenn jetzt nur die Anmeldung zu sehen ist.
 void finishLeaving()
+// Und für eine Kontolöschung: vor dem Rendern, sonst zeigte die App noch den alten Bestand.
+const deleted = finishDeletion().catch(() => {})
 // Platz für die nächste Anmeldung, bevor der Bestand ihn belegt.
 holdReserve()
 // Muss vor dem Rendern laufen: die Registrierung soll nicht auf React warten.
@@ -59,7 +62,7 @@ try {
   /* Speicher gesperrt: dann ohne Vorgriff. */
 }
 
-void Promise.all([i18nReady, beispiel, trainer ? ladeCoachStart() : null]).then(() => {
+void Promise.all([i18nReady, deleted, beispiel, trainer ? ladeCoachStart() : null]).then(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <ThemeProvider>

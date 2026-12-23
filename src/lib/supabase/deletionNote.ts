@@ -8,32 +8,72 @@ import { setWithReserve } from './session'
  * behielt alles, und neu anmelden konnte sich dafür niemand. Der Vermerk steht
  * vor der Anfrage und fällt erst, wenn feststeht, ob es das Konto noch gibt.
  * Allein aus einer abgelaufenen Sitzung folgt nichts.
+ *
+ * Nach einer verlorenen Antwort kann die App nie mehr sagen, es sei nichts gelöscht.
+ *
+ * Zwei Befunde stehen fest und bleiben im Vermerk: `partial` (die Daten sind
+ * gelöscht, das Anmeldekonto besteht noch) und `done` (alles gelöscht, das
+ * Gerät ist noch nicht geräumt — ging das Fenster zu, räumt der nächste Start).
  */
 const KEY = 'kydon.account.deleting.v1'
 /** So lange kann eine Anfrage noch in Arbeit sein: dass es das Konto eben noch gab, sagt dann nichts. */
 const UNDERWAY = 5 * 60_000
 
-function read(): { user: string; at: number } | null {
+export interface Deletion {
+  user: string
+  at: number
+  partial?: boolean
+  done?: boolean
+  /** Der Dienst hat das Konto seither gesehen: das Angebot zum Räumen verschwindet, der offene Ausgang bleibt. */
+  seen?: boolean
+  /** Nach der Löschung hat ein Mensch den Abgleich bewusst wieder eingeschaltet: es wird nicht noch einmal gewarnt. */
+  resumed?: boolean
+}
+
+export function readDeletion(): Deletion | null {
   try {
-    const note = JSON.parse(localStorage.getItem(KEY) ?? 'null') as { user?: unknown; at?: unknown } | null
-    return typeof note?.user === 'string' ? { user: note.user, at: Number(note.at) || 0 } : null
+    const note = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<Deletion> | null
+    return typeof note?.user === 'string' ? { user: note.user, at: Number(note.at) || 0, partial: note.partial === true, done: note.done === true, seen: note.seen === true, resumed: note.resumed === true } : null
   } catch {
     return null
   }
 }
-export function noteDeletion(user: string): void {
+
+function write(note: Deletion): void {
   try {
-    setWithReserve(KEY, JSON.stringify({ user, at: Date.now() }))
+    setWithReserve(KEY, JSON.stringify(note))
   } catch {
     /* Kein Platz: dann bleibt nur die Meldung dieses Versuchs. */
   }
 }
-/** Das Konto, von dem niemand weiss, ob es noch besteht. */
-export const unclearDeletion = (): string | null => read()?.user ?? null
 
-/** Es besteht noch: der Dienst hat genau diesen Versuch beantwortet, oder jemand hat sich eben damit angemeldet. */
+/** Vor jeder Anfrage. Was über dieses Konto schon feststeht, bleibt stehen. */
+export function noteDeletion(user: string): void {
+  const before = readDeletion()
+  write({ user, at: Date.now(), partial: before?.user === user && before.partial && !before.resumed })
+}
+export const notePartial = (user: string): void => write({ user, at: Date.now(), partial: true })
+export const noteDeleted = (user: string): void => write({ user, at: Date.now(), done: true })
+
+/** Liegt über dieses Konto eine begonnene Löschung vor, sodass der Serverstand fehlen kann? */
+export const deletionOpen = (user: string | undefined): boolean => {
+  const note = readDeletion()
+  return note != null && note.user === user && !note.done && !note.resumed
+}
+export function noteResumed(user: string): void {
+  const note = readDeletion()
+  write({ ...(note?.user === user ? note : { user, at: Date.now() }), resumed: true })
+}
+
+/** Das Konto, von dem niemand weiss, ob es noch besteht. */
+export const unclearDeletion = (): string | null => {
+  const note = readDeletion()
+  return note && !note.partial && !note.done && !note.seen && !note.resumed ? note.user : null
+}
+
+/** Es besteht noch: der Dienst hat genau diesen Versuch beantwortet. */
 export function accountExists(user: string | undefined): void {
-  if (!user || unclearDeletion() !== user) return
+  if (!user || readDeletion()?.user !== user) return
   try {
     localStorage.removeItem(KEY)
   } catch {
@@ -42,6 +82,8 @@ export function accountExists(user: string | undefined): void {
 }
 /** Der Dienst kennt das Konto. Das zählt erst, wenn kein Versuch mehr unterwegs sein kann. */
 export function accountSeen(user: string): void {
-  const note = read()
-  if (note && Math.abs(Date.now() - note.at) > UNDERWAY) accountExists(user)
+  const note = readDeletion()
+  // Nach einer halben Löschung besteht das Konto ohnehin: der Hinweis soll bleiben.
+  // Dass es das Konto gibt, sagt nicht, dass die Daten noch da sind: der Vermerk bleibt.
+  if (note && note.user === user && !note.partial && !note.done && Math.abs(Date.now() - note.at) > UNDERWAY) write({ ...note, seen: true })
 }

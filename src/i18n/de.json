@@ -1554,6 +1554,9 @@
     }
   },
   "billing": {
+    "paymentFailed": "Deine letzte Zahlung ist gescheitert. Prüfe dein Zahlungsmittel.",
+    "paymentGraceUntil": "Deine Stufe bleibt bis {{date}} erhalten.",
+    "paymentPaused": "Bis die Zahlung gelingt, ruht die betroffene Stufe. Deine Daten bleiben.",
     "partOf": "Teil von {{plan}}",
     "unlock": "Freischalten",
     "allPlans": "Alle Stufen",

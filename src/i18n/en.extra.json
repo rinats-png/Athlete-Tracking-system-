@@ -7231,11 +7231,17 @@
     "deleteConfirmTitle": "Delete account and all data?",
     "deleteConfirmBody": "The account, the server copy and all measurements will be removed. Clients you manage without their own account are deleted too; clients with their own account keep their data. This step cannot be undone.",
     "deleteConfirm": "Delete permanently",
+    "deleteSubscription": "A running subscription ends immediately. Time you have already paid for is not refunded pro rata.",
     "deleteFailed": {
       "not_configured": "No service is configured for this build; there is nothing on a server to delete.",
       "offline": "No connection. Please try again later.",
       "unauthorized": "The session has expired. Please sign in again and retry.",
-      "failed": "Deletion failed. Nothing was removed."
+      "failed": "Deletion failed. Your account still exists. Please try again.",
+      "billing": "We could not make sure with the payment service that no subscription keeps running. So nothing was deleted and your account still exists. Please try again later.",
+      "partial": "Only partly deleted: your data on the server was removed, your sign-in account still exists. Whatever has been synced since is there again. Please delete once more.","partialSync":"Sync is off on this device. On every new device, too, you have to turn it on again by hand.","partialBilling":"Only partly deleted: your data on the server was removed, your sign-in account still exists. Whatever has been synced since is there again. Please delete once more. We could not safely end a subscription.",
+      "team": "You lead a team with other members, so your account cannot be deleted like this. First remove the members or dissolve the team. The athletes in the team’s data are deleted with your account.",
+      "uncertain": "Deletion failed. We do not know whether an earlier attempt has already deleted data. Please try again. Sync is switched off on this device; you can switch it on again in your profile.",
+      "uncertainBilling": "A subscription could not be ended reliably. We do not know whether an earlier attempt has already deleted data. Please try again later. Sync is switched off on this device; you can switch it on again in your profile."
     },
     "signedInAs": "Signed in as {{name}}",
     "planChosen": "Chosen tier: {{plan}}",
@@ -7270,8 +7276,9 @@
       "expired": "This link has expired or has already been used. Request a new one via “Forgot your password?” on the sign-in screen.",
       "samePassword": "The new password must differ from the previous one."
     },
-    "deleteUnclear": {
-      "body": "The app does not know whether your account has already been deleted: the server’s answer did not arrive. Try again or sign in again. If neither works any more, the account probably no longer exists. You can then remove everything that belongs to it from this device.",
+    "deletionPending": {"title": "Deletion not completed", "kept": "Your account still exists. As far as the app can tell, your data is still on the server, but the account does not accept anything new at the moment. Everything on this device stays and you can keep measuring. A subscription ended during deletion stays ended.", "gone": "Your data on the server has been deleted; only the sign-in still exists. What is on this device is still here. Delete again to remove the account completely, or keep using it with nothing on the server.", "syncOff": "Automatic sync is off. After “Keep using account” you can turn it on again yourself in your profile.", "retry": "Delete again", "resume": "Keep using account", "resumeFailed": "That did not work. Check your connection and try again.", "unclear": "No answer arrived. Whether it was deleted is open."},
+    "syncAfterDelete":{"warning": "A deletion was started for this account; your data may be missing on the server. If you turn sync on, what is on this device is uploaded again. Nothing is removed from the device. If you meant to delete everything, leave it off.", "confirm": "Turn on and upload"},"deleteUnclear": {
+      "body": "The app does not know whether your account has already been deleted: the server’s answer did not arrive. Try again or sign in again. If neither works any more, the account probably no longer exists. You can then remove everything that belongs to it from this device.", "syncOff": "Sync is switched off on this device; you can switch it on again in your profile.",
       "wipe": "Remove this account’s data from the device",
       "warning": "Anything stored only on this device is then gone for good. If the account still exists after all, it stays, and you are signed out here."
     }

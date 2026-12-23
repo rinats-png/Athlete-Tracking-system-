@@ -348,8 +348,8 @@ test.describe('M-07: Webhook (Server, ohne Netz)', () => {
     const noRow = s.indexOf("if ((updated?.length ?? 0) === 0 && plan.deleted) return reply({ ok: true, ignored: 'no_row' }, 200)")
     expect(noRow, 'Sonderfall beendetes Abo ohne Zeile').toBeGreaterThan(0)
     expect(noRow, 'vor dem Upsert des Abo-Zweigs').toBeLessThan(s.lastIndexOf(".upsert("))
-    // Nutzer gelöscht (Fremdschlüssel 23503): bestätigt, nicht 500.
-    expect(s).toMatch(/upsertError\?\.code === '23503'\) return reply\(\{ ok: true, ignored: 'unknown_user' \}, 200\)/)
+    // Nutzer gelöscht (Fremdschlüssel 23503): bestätigt, nicht 500 — das Verhalten steht in konto-abo-server.spec.ts.
+    expect(s).toMatch(/upsertError\?\.code === '23503'\) \{[\s\S]*?return reply\(\{ ok: true, ignored: 'unknown_user' \}, 200\)/)
   })
 })
 

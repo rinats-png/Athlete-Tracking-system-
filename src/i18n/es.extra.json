@@ -7231,11 +7231,17 @@
     "deleteConfirmTitle": "¿Eliminar la cuenta y todos los datos?",
     "deleteConfirmBody": "Se eliminarán la cuenta, la copia del servidor y todas las mediciones. Los clientes que gestionas sin cuenta propia también se eliminan; los que tienen cuenta propia conservan sus datos. Este paso no se puede deshacer.",
     "deleteConfirm": "Eliminar definitivamente",
+    "deleteSubscription": "Una suscripción en curso termina de inmediato. El tiempo ya pagado no se reembolsa de forma proporcional.",
     "deleteFailed": {
       "not_configured": "Esta versión no tiene ningún servicio configurado; no hay nada que borrar en un servidor.",
       "offline": "Sin conexión. Inténtalo de nuevo más tarde.",
       "unauthorized": "La sesión ha caducado. Inicia sesión de nuevo e inténtalo otra vez.",
-      "failed": "La eliminación ha fallado. No se ha eliminado nada."
+      "failed": "La eliminación ha fallado. Tu cuenta sigue existiendo. Inténtalo de nuevo.",
+      "billing": "No se pudo garantizar con el servicio de pago que no siga activa ninguna suscripción. Por eso no se ha borrado nada y tu cuenta sigue existiendo. Inténtalo más tarde.",
+      "partial": "Borrado solo en parte: se eliminaron tus datos del servidor, tu cuenta de acceso sigue existiendo. Lo que se haya sincronizado desde entonces vuelve a estar allí. Borra una vez más.","partialSync":"La sincronización está desactivada en este dispositivo. En cada dispositivo nuevo también tendrás que activarla tú.","partialBilling":"Borrado solo en parte: se eliminaron tus datos del servidor, tu cuenta de acceso sigue existiendo. Lo que se haya sincronizado desde entonces vuelve a estar allí. Borra una vez más. No se pudo cancelar con seguridad una suscripción.",
+      "team": "Diriges un equipo con otros miembros, así que tu cuenta no se puede eliminar de este modo. Primero quita a los miembros o disuelve el equipo. Los atletas de los datos del equipo se eliminan con tu cuenta.",
+      "uncertain": "La eliminación ha fallado. No se sabe si un intento anterior ya borró datos. Inténtalo de nuevo. La sincronización está desactivada en este dispositivo; puedes volver a activarla en el perfil.",
+      "uncertainBilling": "No se pudo cancelar una suscripción de forma segura. No se sabe si un intento anterior ya borró datos. Inténtalo más tarde. La sincronización está desactivada en este dispositivo; puedes volver a activarla en el perfil."
     },
     "signedInAs": "Sesión iniciada como {{name}}",
     "planChosen": "Nivel elegido: {{plan}}",
@@ -7270,8 +7276,9 @@
       "expired": "Este enlace ha caducado o ya se ha utilizado. Solicita uno nuevo con «¿Has olvidado la contraseña?» en la pantalla de inicio de sesión.",
       "samePassword": "La nueva contraseña debe ser distinta de la anterior."
     },
-    "deleteUnclear": {
-      "body": "La aplicación no sabe si tu cuenta ya se ha eliminado: la respuesta del servidor no llegó. Inténtalo de nuevo o vuelve a iniciar sesión. Si ya no funciona ninguna de las dos cosas, probablemente la cuenta ya no existe. Entonces puedes quitar de este dispositivo todo lo que le pertenece.",
+    "deletionPending": {"title": "Borrado no completado", "kept": "Tu cuenta sigue existiendo. Hasta donde la aplicación puede comprobar, tus datos siguen en el servidor, pero la cuenta no admite nada nuevo por ahora. En este dispositivo se conserva todo y puedes seguir midiendo. Una suscripción cancelada durante el borrado sigue cancelada.", "gone": "Tus datos en el servidor se han borrado; solo queda el inicio de sesión. Lo que hay en este dispositivo sigue aquí. Borra de nuevo para eliminar la cuenta por completo, o sigue usándola sin datos en el servidor.", "syncOff": "La sincronización automática está desactivada. Después de «Seguir usando la cuenta» puedes volver a activarla tú en el perfil.", "retry": "Borrar de nuevo", "resume": "Seguir usando la cuenta", "resumeFailed": "No ha funcionado. Revisa la conexión e inténtalo otra vez.", "unclear": "No llegó ninguna respuesta. No se sabe si se ha borrado."},
+    "syncAfterDelete":{"warning": "Se inició un borrado de esta cuenta; en el servidor pueden faltar tus datos. Si activas la sincronización, se vuelve a subir lo que hay en este dispositivo. No se elimina nada del dispositivo. Si querías borrarlo todo, déjala desactivada.", "confirm": "Activar y subir"},"deleteUnclear": {
+      "body": "La aplicación no sabe si tu cuenta ya se ha eliminado: la respuesta del servidor no llegó. Inténtalo de nuevo o vuelve a iniciar sesión. Si ya no funciona ninguna de las dos cosas, probablemente la cuenta ya no existe. Entonces puedes quitar de este dispositivo todo lo que le pertenece.", "syncOff": "La sincronización está desactivada en este dispositivo; puedes volver a activarla en el perfil.",
       "wipe": "Quitar del dispositivo los datos de esta cuenta",
       "warning": "Lo que solo está en este dispositivo se pierde definitivamente. Si la cuenta todavía existe, se mantiene y aquí se cierra la sesión."
     }

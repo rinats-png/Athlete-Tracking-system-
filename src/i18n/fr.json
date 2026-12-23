@@ -1554,6 +1554,9 @@
     }
   },
   "billing": {
+    "paymentFailed": "Ton dernier paiement a échoué. Vérifie ton moyen de paiement.",
+    "paymentGraceUntil": "Ta formule reste disponible jusqu’au {{date}}.",
+    "paymentPaused": "La formule concernée est suspendue jusqu’à ce que le paiement aboutisse. Tes données sont conservées.",
     "partOf": "Inclus dans {{plan}}",
     "unlock": "Débloquer",
     "allPlans": "Toutes les formules",

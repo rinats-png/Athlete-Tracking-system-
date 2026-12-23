@@ -7231,11 +7231,17 @@
     "deleteConfirmTitle": "Radera kontot och alla data?",
     "deleteConfirmBody": "Kontot, serverkopian och alla mätvärden tas bort. Adepter du hanterar utan eget konto raderas också; de med eget konto behåller sina data. Steget går inte att ångra.",
     "deleteConfirm": "Radera permanent",
+    "deleteSubscription": "En löpande prenumeration upphör direkt. Tid som du redan har betalat för återbetalas inte proportionellt.",
     "deleteFailed": {
       "not_configured": "Ingen tjänst är konfigurerad för den här versionen; det finns inget att radera på en server.",
       "offline": "Ingen anslutning. Försök igen senare.",
       "unauthorized": "Sessionen har gått ut. Logga in igen och försök på nytt.",
-      "failed": "Raderingen misslyckades. Inget togs bort."
+      "failed": "Raderingen misslyckades. Ditt konto finns kvar. Försök igen.",
+      "billing": "Det gick inte att säkerställa hos betaltjänsten att inget abonnemang fortsätter. Därför har ingenting raderats och ditt konto finns kvar. Försök igen senare.",
+      "partial": "Bara delvis raderat: dina data på servern togs bort, ditt inloggningskonto finns kvar. Det som synkroniserats sedan dess finns där igen. Radera en gång till.","partialSync":"Synkroniseringen är avstängd på den här enheten. Även på varje ny enhet måste du slå på den själv.","partialBilling":"Bara delvis raderat: dina data på servern togs bort, ditt inloggningskonto finns kvar. Det som synkroniserats sedan dess finns där igen. Radera en gång till. Ett abonnemang kunde inte säkert avslutas.",
+      "team": "Du leder ett team med andra medlemmar, så ditt konto kan inte raderas så här. Ta först bort medlemmarna eller upplös teamet. Idrottarna i teamets data raderas tillsammans med ditt konto.",
+      "uncertain": "Raderingen misslyckades. Det är inte känt om ett tidigare försök redan har raderat data. Försök igen. Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen.",
+      "uncertainBilling": "Ett abonnemang kunde inte avslutas säkert. Det är inte känt om ett tidigare försök redan har raderat data. Försök igen senare. Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen."
     },
     "signedInAs": "Inloggad som {{name}}",
     "planChosen": "Vald nivå: {{plan}}",
@@ -7270,8 +7276,9 @@
       "expired": "Länken har gått ut eller har redan använts. Begär en ny via ”Glömt lösenordet?” på inloggningsskärmen.",
       "samePassword": "Det nya lösenordet måste skilja sig från det tidigare."
     },
-    "deleteUnclear": {
-      "body": "Appen vet inte om ditt konto redan är raderat: serverns svar kom inte fram. Försök igen eller logga in på nytt. Om inget av det fungerar längre finns kontot förmodligen inte kvar. Då kan du ta bort allt som hör till det från den här enheten.",
+    "deletionPending": {"title": "Raderingen slutfördes inte", "kept": "Ditt konto finns kvar. Så långt appen kan se finns dina data kvar på servern, men kontot tar för närvarande inte emot något nytt. Allt på den här enheten finns kvar och du kan fortsätta mäta. Ett abonnemang som avslutades vid raderingen förblir avslutat.", "gone": "Dina data på servern är raderade, bara inloggningen finns kvar. Det som finns på den här enheten är kvar. Radera igen för att ta bort kontot helt, eller fortsätt använda det utan data på servern.", "syncOff": "Automatisk synkronisering är avstängd. Efter «Fortsätt använda kontot» kan du själv slå på den igen i profilen.", "retry": "Radera igen", "resume": "Fortsätt använda kontot", "resumeFailed": "Det gick inte. Kontrollera anslutningen och försök igen.", "unclear": "Inget svar kom. Om det raderades är oklart."},
+    "syncAfterDelete":{"warning": "En radering har påbörjats för det här kontot; dina data kan saknas på servern. Slår du på synkroniseringen laddas det som finns på den här enheten upp igen. Inget tas bort från enheten. Om du ville radera allt, låt den vara avstängd.", "confirm": "Slå på och ladda upp"},"deleteUnclear": {
+      "body": "Appen vet inte om ditt konto redan är raderat: serverns svar kom inte fram. Försök igen eller logga in på nytt. Om inget av det fungerar längre finns kontot förmodligen inte kvar. Då kan du ta bort allt som hör till det från den här enheten.", "syncOff": "Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen.",
       "wipe": "Ta bort kontots data från enheten",
       "warning": "Det som bara finns på den här enheten är sedan borta för gott. Om kontot ändå finns kvar behålls det, och du loggas ut här."
     }

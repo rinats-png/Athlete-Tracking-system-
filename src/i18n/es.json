@@ -1554,6 +1554,9 @@
     }
   },
   "billing": {
+    "paymentFailed": "Tu último pago ha fallado. Revisa tu medio de pago.",
+    "paymentGraceUntil": "Tu plan se mantiene hasta el {{date}}.",
+    "paymentPaused": "El plan afectado queda en pausa hasta que el pago se realice. Tus datos se conservan.",
     "partOf": "Parte de {{plan}}",
     "unlock": "Desbloquear",
     "allPlans": "Todos los planes",

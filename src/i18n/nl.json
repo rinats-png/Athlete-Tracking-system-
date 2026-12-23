@@ -1554,6 +1554,9 @@
     }
   },
   "billing": {
+    "paymentFailed": "Je laatste betaling is mislukt. Controleer je betaalmiddel.",
+    "paymentGraceUntil": "Je abonnement blijft beschikbaar tot {{date}}.",
+    "paymentPaused": "Het betreffende abonnement is gepauzeerd tot de betaling lukt. Je gegevens blijven bewaard.",
     "partOf": "Onderdeel van {{plan}}",
     "unlock": "Vrijschakelen",
     "allPlans": "Alle niveaus",

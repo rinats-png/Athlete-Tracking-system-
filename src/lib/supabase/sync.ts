@@ -1,5 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { getSupabase, versionRefusals } from './client'
+import { syncEnabled } from './syncPreference'
+import { deletionStamp, heedServerDeletion } from './serverDeletion'
+import { asRun, getSupabase, runStopped, versionRefusals } from './client'
 import { CURRENT_SCHEMA_VERSION, emptyAthlete, parseAthlete, parseDayLists } from '@/lib/store/schema'
 import { readAthlete } from '@/lib/store/readAthlete'
 import { isWriteLocked, newId, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
@@ -38,7 +40,7 @@ import { deviceId } from './device'
 import { NOTHING, healthAfter, healthSeen, type HealthSeen } from './healthKnown'
 import { clearGonePeople } from './healthPerson'
 import { storedUser } from './session'
-import { claimStore, dropLeftMarks, leaveDeletions, leftMarks, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, takeBackDeletions, writeSyncState, type LegacyState } from './syncState'
+import { claimStore, dropLeftMarks, forgetSharedState, leaveDeletions, leftMarks, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, takeBackDeletions, writeSyncState, type LegacyState } from './syncState'
 
 /**
  * Synchronisierung: der Bestand als Zweitschrift auf dem Server.
@@ -230,25 +232,53 @@ const fail = (reason: SyncReport['reason']): SyncReport => ({ ok: false, pushed:
  * gemeinsamen Stand im Gerätespeicher.
  */
 export async function syncOnce(target: SyncTarget): Promise<SyncReport> {
-  return withSyncLock(async () => {
+  return withSyncLock(() => asRun(async () => {
+    // Wer auf die Sperre gewartet hat, während gelöscht wurde, findet den Abgleich ausgeschaltet vor.
+    if (!syncEnabled()) return fail('unknown')
+    const client = await getSupabase()
     const before = versionRefusals()
-    const report = await syncUnlocked(target)
+    // Auch diese erste Frage kann an einer zu alten Fassung scheitern: dann gehört das gesagt.
+    const seen = client ? await heedServerDeletion(client) : { stamp: null }
+    if (!seen) return fail(versionRefusals() > before ? 'update_required' : 'unknown')
+    const report = await syncUnlocked(target, seen.stamp)
     // Wen das Konto nicht mehr hat, von dem bleiben auch keine Gesundheitszeilen. Misslingt es, dann beim nächsten Mal.
     if (report.reason == null) await clearGonePeople(target.read).catch(() => false)
     // Eine Abweisung sieht an ihrer Stelle aus wie ein Serverfehler oder eine abgelaufene Anmeldung.
     const hidden = report.reason == null || report.reason === 'unknown' || report.reason === 'offline' || report.reason === 'not_signed_in'
     return hidden && versionRefusals() > before ? { ...report, ok: false, reason: 'update_required' } : report
-  })
+  }))
 }
 
 /** Sperre für Abgleich, Entscheidungen und den Beitritt zu einem Team; ohne `navigator.locks` (alte Browser) ungesperrt wie bisher. */
 export function withSyncLock<T>(run: () => Promise<T>): Promise<T> {
-  const locks = typeof navigator !== 'undefined' ? (navigator as Navigator & { locks?: LockManager }).locks : undefined
+  const locks = lockManager()
   if (!locks?.request) return run()
   return locks.request('kydon-sync', () => run()) as Promise<T>
 }
 
-async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncReport> {
+/**
+ * NUR FÜRS LÖSCHEN: höchstens so lange auf die Sperre warten, dann ohne sie. Ein hängender Lauf darf das
+ * Löschen nicht für immer aufhalten; er schreibt danach nichts mehr (Laufmarke, `stopRuns`). Ein Abgleich
+ * geht nie ohne Sperre.
+ */
+export function lockForDeletion<T>(run: () => Promise<T>, waitMs: number): Promise<T> {
+  const locks = lockManager()
+  if (!locks?.request) return run()
+  let entered = false
+  const locked = locks.request('kydon-sync', { signal: AbortSignal.timeout(waitMs) }, () => {
+    entered = true
+    return run()
+  }) as Promise<T>
+  return locked.catch((error: unknown) => {
+    if (entered) throw error
+    return run()
+  })
+}
+
+const lockManager = (): LockManager | undefined => (typeof navigator !== 'undefined' ? (navigator as Navigator & { locks?: LockManager }).locks : undefined)
+
+/** `deletions`: der Stand der Löschungen aus der Antwort VOR diesem Lauf (`heedServerDeletion`); `null`: der Lauf fragt selbst. */
+async function syncUnlocked(target: SyncTarget, deletions: string | null, again = true): Promise<SyncReport> {
   // Liegt auf dem Gerät ein Bestand aus einer neueren Fassung, ist der
   // Bestand dieser Sitzung ein leerer Platzhalter: ihn hochzuladen hiesse,
   // einen Leerathleten auf den Server zu schreiben.
@@ -306,7 +336,7 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
     // Wer seinen Bestand mitnimmt und nie abgeglichen hat, schickt dort nichts hin.
     // Ist die Herkunft unbekannt, geht nichts ins eigene Konto: es kann der Bestand eines Teams sein.
     if (previous === me && !strayed && (!carry || readSyncBase()?.pool === me) && countPending(target.read()) > 0) {
-      const last = await runIn(supabase, target, { me, uid: me, epoch }, consent)
+      const last = await runIn(supabase, target, { me, uid: me, epoch }, consent, deletions)
       // Unlesbares im Konto hält niemanden auf: es bleibt dort liegen, die hiesige Fassung kommt in die Sicherung.
       if (last.reason === 'unknown' || last.reason === 'storage_full') return last
     }
@@ -326,17 +356,17 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
   takeBackDeletions(me, uid, target.read().athletes.map((a) => a.id))
 
   try {
-    const report = await runIn(supabase, target, { me, uid, epoch }, consent)
+    const report = await runIn(supabase, target, { me, uid, epoch }, consent, deletions)
     return { ...report, poolSwitched }
   } catch (error) {
     if (!(error instanceof PoolChanged)) throw error
     // Gleich noch einmal von vorn: dann mit dem Wechsel am Anfang.
-    return again ? syncUnlocked(target, false) : { ...fail('unknown'), poolSwitched }
+    return again ? syncUnlocked(target, deletions, false) : { ...fail('unknown'), poolSwitched }
   }
 }
 
 /** Ein ganzer Lauf gegen einen Bestand. Wechselt der Bestand dabei, wirft er {@link PoolChanged}. */
-async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Binding, consent: ConsentState): Promise<SyncReport> {
+async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Binding, consent: ConsentState, deletions: string | null): Promise<SyncReport> {
   const mine = binding.uid === binding.me
   const rule = sensitiveRule(consent.answer, mine, consent.cleared ?? readSensitiveMode() === 'without')
   // Ab dem ersten Schreibvorgang können dort Angaben von diesem Gerät liegen.
@@ -346,11 +376,11 @@ async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Bind
   // wird nachgesehen: Mit der App, die noch nicht fragte, lud es alles hoch.
   let left: SyncReport['reason'] = null
   if (consent.cleared && mine && readSensitiveMode() !== 'without') {
-    left = await removed(new Run(supabase, target, binding, 'strip'), 'mine')
+    left = await removed(new Run(supabase, target, binding, 'strip', deletions), 'mine')
     if (!holds(binding)) return fail('unknown')
     if (!left) writeSensitiveMode('without')
   }
-  const run = new Run(supabase, target, binding, rule)
+  const run = new Run(supabase, target, binding, rule, deletions)
   let settled = false
   try {
     for (let round = 0; round < ROUNDS && !settled; round++) settled = await run.round()
@@ -475,6 +505,7 @@ class Run {
     private readonly target: SyncTarget,
     private readonly binding: Binding,
     private readonly rule: SensitiveRule,
+    private stamp: string | null = null,
   ) {
     this.me = binding.me
     this.uid = binding.uid
@@ -506,7 +537,7 @@ class Run {
 
   /** Vor jedem Vergleichen und jedem Schreiben: gilt dieser Lauf noch? */
   private check(): void {
-    if (!holds(this.binding)) throw new Superseded()
+    if (!holds(this.binding) || runStopped()) throw new Superseded()
   }
 
   private save(): void {
@@ -634,11 +665,35 @@ class Run {
     return Number(data?.purged_through ?? 0) !== before
   }
 
+  /**
+   * Das eigene Konto ist geleert: Ein Athlet, den es eben noch hatte, fehlt ohne Grabstein. Eine gelöschte Person steht
+   * dort 90 Tage als gelöscht; nur wer länger weg war, trifft auf ihr geräumtes Fehlen. Alles andere ist die Löschung der
+   * Daten oder ein Verlust auf dem Server, und beides leert kein Gerät: Es vergisst den gemeinsamen Stand und behält alles.
+   *
+   * Der Stand der Löschungen (`stampNow`) allein genügt nicht: Ohne Migration B folgt der Vermerk erst NACH dem Löschen.
+   */
+  private wiped(heads: ReadonlyMap<string, unknown>): boolean {
+    if (this.uid !== this.me) return false
+    const last = readSyncState().lastSyncedAt
+    if (last != null && Date.now() - Date.parse(last) >= 80 * 86_400_000) return false
+    // Nach ihr ist gefragt oder sie ist hier schon gelöscht: dann stand sie dort zuletzt als gelöscht.
+    const settled = (id: string) => this.base.documents[id].skipped || this.base.conflicts.some((c) => c.area === 'person' && c.id === id)
+    return this.target.read().athletes.some(({ id }) => this.base.documents[id] !== undefined && !heads.has(id) && !settled(id))
+  }
+
   // --- Ein Durchgang -------------------------------------------------------------------
+
+  private async stampNow(): Promise<string> {
+    const stamp = await deletionStamp(this.supabase)
+    if (stamp == null) throw new Interrupted()
+    return stamp
+  }
 
   /** `true`: Gerät und Server stimmen überein, soweit niemand entscheiden muss. */
   async round(): Promise<boolean> {
     const { base } = this
+    // Vor dem ersten Lesen: was seither gelöscht wurde, zeigt der zweite Blick unten.
+    this.stamp ??= await this.stampNow()
     // Den Zähler ZUERST: jede Revision bis dahin ist sichtbar, wenn danach gelesen wird.
     const { data: counter, error } = await this.supabase.from('sync_revisions').select('revision, purged_through').eq('owner_id', this.uid).maybeSingle()
     if (error) throw new Interrupted()
@@ -672,6 +727,12 @@ class Run {
       const { data: pool, error: unsure } = await this.supabase.rpc('my_pool_owner')
       if (unsure || typeof pool !== 'string') throw new Interrupted()
       if (pool !== this.uid) throw new PoolChanged()
+    }
+    // Ebenso nach einer Löschung der eigenen Daten auf einem anderen Gerät: erst der nächste Lauf vergleicht wieder.
+    if (this.uid === this.me && (await this.stampNow()) !== this.stamp) throw new Interrupted()
+    if (this.wiped(heads)) {
+      forgetSharedState()
+      throw new Superseded()
     }
     // Was seit den Köpfen verschwunden ist, sagt der nächste Durchgang. Sonst gilt je Athlet EINE Antwort.
     if (wanted.some((id) => !contents.has(id)) || (await this.purgedMeanwhile(purgedThrough))) return false
@@ -1726,7 +1787,7 @@ export function mineOf(store: StoredData, c: Conflict): Entry | undefined {
  * Netz möglich.
  */
 export async function resolveConflict(target: SyncTarget, conflict: Pick<Conflict, 'athleteId' | 'area' | 'id'>, choice: Choice): Promise<boolean> {
-  return withSyncLock(async () => decideConflict(target, conflict, choice))
+  return withSyncLock(() => asRun(async () => decideConflict(target, conflict, choice)))
 }
 
 function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 'area' | 'id'>, choice: Choice): boolean {

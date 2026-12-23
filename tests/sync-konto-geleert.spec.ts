@@ -1,0 +1,86 @@
+import { expect, test } from '@playwright/test'
+import { Geraet, KernServer } from './syncKern'
+import { filledStore } from './syncServer'
+
+/**
+ * L1c: Während ein Gerät abgleicht, löscht ein anderes alle Daten des Kontos, und das Anmeldekonto bleibt stehen
+ * (halbe Löschung). Die Löschung steht der Reihe nach vor jeder Anfrage des Laufs. Das Gerät leert sich nie, und
+ * nach «Konto weiter nutzen» bringt es alles zurück.
+ */
+const HOUR = 3_600_000
+
+async function paar(ohneB: boolean) {
+  const server = new KernServer()
+  server.ohneB = ohneB
+  const a = await Geraet.neu(server, filledStore())
+  await a.sync()
+  const b = await Geraet.neu(server)
+  for (const g of [b, a, b]) expect((await g.sync()).ok).toBe(true)
+  return { server, a, b }
+}
+/** Wie `delete_account_data` in einer Transaktion: die Zeilen gehen ohne Grabstein, und der Zähler vermerkt sie als geräumt. */
+const leere = (server: KernServer) => {
+  server.purgedThrough = Math.max(server.revision, server.purgedThrough)
+  server.documents = []
+  server.series = []
+  if (!server.ohneB) server.deletedAt = '2030-01-01T00:00:00Z'
+}
+const bild = (g: Geraet) => g.data.athletes.map((x) => ({ ...x, deletions: [], tage: null }))
+
+for (const ohneB of [false, true])
+  test(`halb gelöscht, während ein Gerät liest (${ohneB ? 'ohne' : 'mit'} Migration B): es behält alles und bringt es zurück`, async () => {
+    const leer: string[] = []
+    let ende = false
+    let traf = 0
+    for (let bei = 0; !ende; bei++) {
+      expect(bei, 'der Lauf endet irgendwann').toBeLessThan(60)
+      const { server, a, b } = await paar(ohneB)
+      const vorher = bild(b)
+      a.edit('athlete-1', (x) => ({ notes: `${x.notes} neu` }))
+      let n = 0
+      let geloescht = false
+      b.vor = () => {
+        if (n++ !== bei) return
+        leere(server)
+        geloescht = true
+      }
+      await b.sync()
+      b.vor = null
+      ende = !geloescht
+      if (ende) break
+      traf += 1
+      if (JSON.stringify(bild(b)) !== JSON.stringify(vorher)) leer.push(`vor Anfrage ${bei}: gleich`)
+      for (let i = 0; i < 3; i++) await b.sync()
+      if (JSON.stringify(bild(b)) !== JSON.stringify(vorher)) leer.push(`vor Anfrage ${bei}: danach`)
+      if (server.documents.filter((d) => !d.deleted_at).length !== 1 || b.conflicts.length > 0) leer.push(`vor Anfrage ${bei}: im Konto ${server.documents.length}, Fragen ${b.conflicts.length}`)
+    }
+    expect(traf).toBeGreaterThan(5)
+    expect(leer).toEqual([])
+  })
+
+test('schon vor dem Lauf geleert, ohne jeden Vermerk: das Gerät behält alles', async () => {
+  const { server, b } = await paar(true)
+  const vorher = bild(b)
+  leere(server)
+  for (let i = 0; i < 3; i++) await b.sync()
+  expect(bild(b)).toEqual(vorher)
+  expect(server.documents).toHaveLength(1)
+})
+
+test('Gegenprobe: 90 Tage weg, die Person ist dort gelöscht und geräumt: sie geht auch hier', async () => {
+  const { server, a, b } = await paar(false)
+  a.act((d) => ({ ...d, athletes: [...d.athletes, { ...structuredClone(d.athletes[0]), id: 'p2', name: 'Bea' }] }))
+  for (const g of [a, b]) await g.sync()
+  expect(b.athlete('p2')).toBeTruthy()
+  a.removeAthlete('p2')
+  await a.sync()
+  server.purgedThrough = server.revision
+  server.documents = server.documents.filter((d) => d.athlete_id !== 'p2')
+  server.series = server.series.filter((r) => r.athlete_id !== 'p2')
+  const stand = JSON.parse(b.speicher.getItem('kydon.sync.v1')!)
+  b.speicher.setItem('kydon.sync.v1', JSON.stringify({ ...stand, lastSyncedAt: new Date(Date.now() - 91 * 24 * HOUR).toISOString() }))
+  await b.sync()
+  await b.sync()
+  expect(b.athlete('p2')).toBeFalsy()
+  expect(server.documents.map((d) => d.athlete_id)).toEqual(['athlete-1'])
+})

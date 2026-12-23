@@ -17,7 +17,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { allowedOrigins, checkoutConflict, corsFor, customerFields, founderCouponFields, priceEnvName, productOf, RUNNING_STATUSES, stripePost } from '../_shared/stripe.ts'
+import { allowedOrigins, APP_MARK, boughtOnce, checkoutConflict, corsFor, customerFields, customerFor, founderCouponFields, listFor, liveSubscriptions, newestSession, planFamily, priceEnvName, productOf, RUNNING_STATUSES, stripePost, type StripeObject } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -49,7 +49,8 @@ Deno.serve(async (req: Request) => {
 
   let body: { plan?: unknown; interval?: unknown } = {}
   try {
-    body = await req.json()
+    // Auch `null` und Zahlen sind gültiges JSON; gelesen wird nur ein Objekt.
+    body = Object(await req.json())
   } catch {
     return json(req, { error: 'bad_request' }, 400)
   }
@@ -95,6 +96,26 @@ Deno.serve(async (req: Request) => {
   const origin = req.headers.get('Origin') ?? ''
   const back = ORIGINS.has(origin) ? origin : 'https://kydon.app'
 
+  // Ein Kunde je Konto (ZK-1): sonst sähe weder diese Funktion noch das Portal ein zweites Abo. Lässt sich
+  // beim Anbieter nicht lesen, gibt es keine Kasse.
+  const account = await customerFor(userId, email, (customers ?? []).map((r: { stripe_customer_id?: unknown }) => r.stripe_customer_id), secretKey)
+  if (!account) return json(req, { error: 'checkout_failed' }, 502)
+  const family = choice.interval === 'once' ? null : planFamily(choice.product)
+  // Bezahlt, aber noch nicht eingetragen: der Anbieter weiss es vor der Datenbank.
+  const running = async (): Promise<'already_owned' | 'use_change_plan' | 'checkout_failed' | null> => {
+    if (!family) {
+      const bought = await boughtOnce(account.all, userId, choice.product, secretKey)
+      return bought === null ? 'checkout_failed' : bought ? 'already_owned' : null
+    }
+    const subs = await listFor('subscriptions?status=all', account.all, secretKey)
+    if (!subs) return 'checkout_failed'
+    const live = liveSubscriptions(subs, userId, family, env)
+    if (live.length === 0) return null
+    return live.some((s) => s.metadata?.product === choice.product) ? 'already_owned' : 'use_change_plan'
+  }
+  const before = await running()
+  if (before) return json(req, { error: before }, before === 'checkout_failed' ? 502 : 409)
+
   const fields: Record<string, string> = {
     mode: choice.interval === 'once' ? 'payment' : 'subscription',
     'line_items[0][price]': price,
@@ -105,15 +126,18 @@ Deno.serve(async (req: Request) => {
     'metadata[user_id]': userId,
     'metadata[product]': choice.product,
     'metadata[interval]': choice.interval,
+    // Woran der Webhook erkennt, dass etwas von uns ist (isOurs).
+    'metadata[app]': APP_MARK,
     // Rechnungen brauchen eine Adresse; Stripe fragt sie an der Kasse ab.
     billing_address_collection: 'required',
     'automatic_tax[enabled]': env('STRIPE_AUTOMATIC_TAX') === 'on' ? 'true' : 'false',
     locale: 'auto',
   }
-  Object.assign(fields, customerFields((customers ?? []).map((r: { stripe_customer_id?: unknown }) => r.stripe_customer_id), email))
+  Object.assign(fields, customerFields(account.all, email))
   if (choice.interval !== 'once') {
     fields['subscription_data[metadata][user_id]'] = userId
     fields['subscription_data[metadata][product]'] = choice.product
+    fields['subscription_data[metadata][app]'] = APP_MARK
   }
 
   // Der Gründerpreis: ein Gutschein bei Stripe, nur für Trainerstufen. Wie oft
@@ -129,5 +153,28 @@ Deno.serve(async (req: Request) => {
     console.error('create-checkout: Stripe', res.status, (res.body as { error?: { message?: string } }).error?.message ?? '')
     return json(req, { error: 'checkout_failed' }, 502)
   }
+  // Je Familie (beim Einmalkauf je Stufe) bleibt genau EINE Kasse offen. Erst anlegen, dann aufräumen: so sehen
+  // zwei gleichzeitige Aufrufe einander, und beide kommen zum selben Ergebnis.
+  const own = String(res.body.id)
+  const expire = (id: string) => stripePost(`checkout/sessions/${encodeURIComponent(id)}/expire`, secretKey, {})
+  const giveUp = async (error: string, status: number) => {
+    await expire(own)
+    return json(req, { error }, status)
+  }
+  const open = await listFor('checkout/sessions?status=open', account.all, secretKey)
+  if (!open) return giveUp('checkout_failed', 502)
+  const sameKind = (list: StripeObject[]) => list.filter((s) => s.metadata?.user_id === userId && (family ? planFamily(s.metadata?.product) === family : s.metadata?.product === choice.product))
+  const same = sameKind(open)
+  if (newestSession(same) && newestSession(same)!.id !== own) return giveUp('checkout_failed', 409)
+  let stuck = false
+  for (const s of same) if (s.id !== own && !(await expire(s.id)).ok) stuck = true
+  // Liess sich eine nicht schliessen (500, 429, Zeitüberschreitung) und ist sie noch offen, gibt es keine neue.
+  if (stuck) {
+    const still = await listFor('checkout/sessions?status=open', account.all, secretKey)
+    if (!still || sameKind(still).some((s) => s.id !== own)) return giveUp('checkout_failed', 409)
+  }
+  // Eine Kasse, die nicht mehr offen ist, ist vielleicht eben bezahlt worden.
+  const after = await running()
+  if (after) return giveUp(after, after === 'checkout_failed' ? 502 : 409)
   return json(req, { url: res.body.url }, 200)
 })

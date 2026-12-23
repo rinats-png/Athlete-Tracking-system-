@@ -41,6 +41,21 @@ export interface Entitlement {
   status: 'active' | 'trialing' | 'past_due' | 'canceled' | 'expired'
   /** null = unbefristet (Einmalkauf). */
   currentPeriodEnd: string | null
+  /** Beginn der laufenden Periode; bei gescheiterter Verlängerung der Tag des Scheiterns. */
+  currentPeriodStart?: string | null
+}
+
+/**
+ * VORSCHLAG, ausgeschaltet: so viele Tage trägt eine Stufe nach gescheiterter
+ * Zahlung weiter. Eingeschaltet wird beim Bau (`lib/billing.ts`); die
+ * serverseitigen Schranken kennen diese Frist nicht.
+ */
+export const PAYMENT_GRACE_DAYS = 7
+
+/** Ende der Frist, oder null: keine Frist, kein Beginn bekannt. */
+export function paymentGraceEnd(e: Entitlement, graceDays: number): Date | null {
+  const start = e.currentPeriodStart ? Date.parse(e.currentPeriodStart) : Number.NaN
+  return e.status === 'past_due' && graceDays > 0 && Number.isFinite(start) ? new Date(start + graceDays * 86_400_000) : null
 }
 
 /**
@@ -68,10 +83,11 @@ export const OFFLINE_GRACE_DAYS = 7
  * bestätigt, und die Frist {@link OFFLINE_GRACE_DAYS} gilt. Ohne `checkedAt`
  * (Prüffälle, Altstand) gibt es keine Frist.
  */
-export function activeProducts(entitlements: readonly Entitlement[], now: Date = new Date(), checkedAt: string | null = null): Set<EntitlementProduct> {
+export function activeProducts(entitlements: readonly Entitlement[], now: Date = new Date(), checkedAt: string | null = null, graceDays = 0): Set<EntitlementProduct> {
   const out = new Set<EntitlementProduct>()
   const checked = checkedAt ? Date.parse(checkedAt) : Number.NaN
   for (const e of entitlements) {
+    if (now.getTime() < (paymentGraceEnd(e, graceDays)?.getTime() ?? 0)) out.add(e.product)
     if (e.status !== 'active' && e.status !== 'trialing') continue
     if (e.currentPeriodEnd) {
       const end = Date.parse(e.currentPeriodEnd)
@@ -155,8 +171,9 @@ export function accessFor(
   now: Date = new Date(),
   teamTier: CoachTierId | null = null,
   checkedAt: string | null = null,
+  graceDays = 0,
 ): Access {
-  const products = activeProducts(entitlements, now, checkedAt)
+  const products = activeProducts(entitlements, now, checkedAt, graceDays)
   return {
     role,
     athletePlan: athletePlanOf(products, coachGrant),

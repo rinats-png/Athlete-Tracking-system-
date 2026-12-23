@@ -53,7 +53,7 @@ test.describe('Bezahlweg: Funkloch am Verlängerungstag (M-05, Regel 8)', () => 
 })
 
 test.describe('Kontolöschung beendet laufende Abos (S-01)', () => {
-  test('laufend, in Probe und in Verzug werden beendet; beendet und Einmalkauf nicht; jedes nur einmal', () => {
+  test('alles ausser «canceled» ist Anwärter — auch «expired» (unpaid, paused, incomplete); jedes nur einmal', () => {
     expect(
       subscriptionsToCancel([
         { status: 'active', stripe_subscription_id: 'sub_a' },
@@ -65,7 +65,7 @@ test.describe('Kontolöschung beendet laufende Abos (S-01)', () => {
         { status: 'active', stripe_subscription_id: null },
         { status: 'active', stripe_subscription_id: '' },
       ]),
-    ).toEqual(['sub_a', 'sub_b', 'sub_c'])
+    ).toEqual(['sub_a', 'sub_b', 'sub_c', 'sub_e'])
   })
 })
 

@@ -55,6 +55,7 @@ export class FakeServer {
   shares: Row[] = []
   private clock = 0
   revision = 0
+  deletedAt: string | null | undefined
   purgedThrough = 0
   /** Schreibvorgänge an Dokumenten und Zeilen, in Reihenfolge. */
   writes: string[] = []
@@ -209,6 +210,8 @@ export class FakeServer {
     if (path.endsWith('/auth/v1/token')) return json(200, stubSession(undefined, user))
     if (path.endsWith('/auth/v1/logout')) return route.fulfill({ status: 204 })
     if (path.endsWith('/auth/v1/user')) return json(200, { id: user, email: 'pruef@baseline.test' })
+    // Migration B fehlt, solange ein Fall keinen Zeitpunkt setzt: wie beim echten Dienst «Funktion unbekannt».
+    if (path.endsWith('/rest/v1/rpc/my_data_deleted_at')) return this.deletedAt === undefined ? json(404, { code: 'PGRST202', message: 'Funktion fehlt' }) : json(200, this.deletedAt)
     if (path.endsWith('/rest/v1/rpc/my_pool_owner')) return json(200, this.pools[user] ?? this.poolOwner)
     this.calls.push(`${method} ${path.split('/').pop()}`)
     this.number()

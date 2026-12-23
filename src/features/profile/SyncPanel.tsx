@@ -11,6 +11,9 @@ import { countPending, onSyncStateChange, readConflicts, readSyncState, resolveC
 import type { Choice, Conflict } from '@/domain/syncMerge'
 import { UnsentCopies } from './UnsentCopies'
 import { ConflictList } from './ConflictList'
+import { SyncAfterDelete } from '@/features/shared/SyncAfterDelete'
+import { deletionOpen } from '@/lib/supabase/deletionNote'
+import { storedUser } from '@/lib/supabase/session'
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } from '@/lib/supabase/syncPreference'
 import { storeIsForeign } from '@/lib/supabase/syncState'
 import { onSensitiveConsentChange, removalOpen } from '@/lib/sensitiveConsent'
@@ -90,6 +93,9 @@ export function SyncPanel() {
     [],
   )
 
+  /** Nach einer begonnenen Löschung: erst sagen, was passiert, dann einschalten. */
+  const [askResume, setAskResume] = useState(false)
+
   useEffect(() => {
     const el = dialog.current
     if (confirming && el && !el.open) el.showModal()
@@ -148,12 +154,14 @@ export function SyncPanel() {
               size="sm"
               variant="primary"
               onClick={() => {
+                if (deletionOpen(storedUser()?.id)) return setAskResume(true)
                 setSyncEnabled(true)
                 setReport(null)
               }}
             >
               {t('sync.enable')}
             </Button>
+            {askResume && <SyncAfterDelete onCancel={() => setAskResume(false)} onDone={() => { setAskResume(false); setReport(null) }} />}
           </>
         ) : foreign ? (
           <p className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-ink-secondary" data-testid="sync-foreign" role="status">

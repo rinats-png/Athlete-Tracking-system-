@@ -166,6 +166,9 @@ async function stockt(answer: Response, signal?: AbortSignal | null): Promise<Re
 }
 
 export class KernServer extends FakeServer {
+  /** Die Datenbank kennt `my_data_deleted_at` noch nicht. */
+  ohneB = false
+
   constructor() {
     super()
     this.pools = { [USER]: USER, [TRAINER]: TRAINER }
@@ -228,6 +231,9 @@ export class Geraet {
     const fetch = async (input: string | { url: string }, init?: RequestInit) => {
       const d = ref.d!
       const url = typeof input === 'string' ? input : input.url
+      // Die Frage «wurde gelöscht?» (Migration B) wird beantwortet, aber nicht mitgezählt: Störungen und die
+      // Startwerte in `sync-zufall` hängen an der Nummer der Anfrage. Die Löschfälle prüft `loeschen-zeitpunkt`.
+      if (url.includes('/rpc/my_data_deleted_at')) return server.ohneB ? new Response('{"code":"PGRST202","message":"x"}', { status: 404, headers: { 'content-type': 'application/json' } }) : new Response(JSON.stringify(server.deletedAt ?? null), { status: 200, headers: { 'content-type': 'application/json' } })
       d.anfragen.push(`${init?.method ?? 'GET'} ${url.replace(/^https?:\/\/[^/]+/, '').slice(0, 160)}`)
       if (d.anfragen.length > d.hoechstens) throw new TypeError('fetch failed')
       if (d.vor && !seite.zu) await d.vor(init?.method ?? 'GET', url)

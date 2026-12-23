@@ -1554,6 +1554,9 @@
     }
   },
   "billing": {
+    "paymentFailed": "Den siste betalingen mislyktes. Kontroller betalingsmåten din.",
+    "paymentGraceUntil": "Nivået ditt beholdes til {{date}}.",
+    "paymentPaused": "Nivået er satt på pause til betalingen går gjennom. Dataene dine beholdes.",
     "partOf": "Del av {{plan}}",
     "unlock": "Lås opp",
     "allPlans": "Alle nivåer",

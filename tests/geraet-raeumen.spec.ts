@@ -124,7 +124,9 @@ test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
     await expect(offer(page)).toHaveCount(0)
     await context.route('**/functions/v1/delete-account', (r) => r.abort())
     await remove(page)
-    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Keine Verbindung')
+    // Abgerissen ist nicht «nichts entfernt» und nicht bloss «keine Verbindung»: die App weiss es nicht.
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Ob dein Konto schon gelöscht ist')
+    await expect(page.getByText('nichts entfernt')).toHaveCount(0)
     await expect(offer(page)).toBeVisible()
     await profile(page)
     await offer(page).getByTestId('delete-unclear-wipe').click()
@@ -172,19 +174,42 @@ test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
     }
   })
 
-  test('unklar, dann ein klares Nein: das Konto besteht, das Angebot geht', async ({ browser }) => {
-    const { page } = await open(browser, TRAINER)
-    await answer(page, 500, 'auth_delete_failed')
+  test('die Antwort ging verloren: der nächste Versuch erkennt das gelöschte Konto und räumt', async ({ browser }) => {
+    const { page, context } = await open(browser, TRAINER)
+    await context.route('**/functions/v1/delete-account', (r) => r.abort())
     await remove(page)
     await expect(offer(page)).toBeVisible()
-    await expect(page.getByText('Es wurde nichts entfernt')).toHaveCount(0)
+    await answer(page, 401, 'unauthorized')
+    await context.route('**/auth/v1/user', (r) => r.fulfill({ status: 403, contentType: 'application/json', headers: cors, body: JSON.stringify({ code: 'user_not_found', error_code: 'user_not_found', msg: 'User from sub claim in JWT does not exist' }) }))
+    await page.getByTestId('delete-account-confirm').click()
+    await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 20_000 })
+    expect(of(await lies(page), ['QBESTAND', '4817'])).toEqual([])
+  })
+
+  test('unklar, dann ein klares Nein: ob schon gelöscht ist, bleibt offen', async ({ browser }) => {
+    const { page } = await open(browser, TRAINER)
+    await answer(page, 500, 'irgendein_fehler')
+    await remove(page)
+    await expect(offer(page)).toBeVisible()
     await answer(page, 401, 'unauthorized')
     await page.getByTestId('delete-account-confirm').click()
     await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()
     await expect(offer(page), 'die abgelaufene Sitzung klärt nichts').toBeVisible()
-    await answer(page, 500, 'delete_failed')
-    await page.getByTestId('delete-account-confirm').click()
+    for (const [error, status] of [['delete_failed', 500], ['billing_cancel_failed', 502]] as const) {
+      await answer(page, status, error)
+      await page.getByTestId('delete-account-confirm').click()
+      await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Ob ein früherer Versuch schon Daten gelöscht hat')
+      await expect(page.getByText(/Dein Konto besteht noch|wurde nicht gelöscht/)).toHaveCount(0)
+      await expect(offer(page), error).toBeVisible()
+    }
+    expect(await page.evaluate(() => localStorage.getItem('kydon.sync.enabled'))).toBe('off')
+    // Auch wenn der Dienst das Konto später wieder sieht, bleibt der offene Ausgang vermerkt.
+    await page.evaluate(() => localStorage.setItem('kydon.account.deleting.v1', localStorage.getItem('kydon.account.deleting.v1')!.replace(/"at":\d+/, `"at":${Date.now() - 600_000}`)))
+    await profile(page)
     await expect(offer(page)).toHaveCount(0)
+    await answer(page, 500, 'delete_failed')
+    await remove(page)
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Ob ein früherer Versuch schon Daten gelöscht hat')
   })
 })
 

@@ -94,7 +94,7 @@ Deno.serve(async (req: Request) => {
 
   let body: { action?: unknown; plan?: unknown } = {}
   try {
-    body = await req.json()
+    body = Object(await req.json())
   } catch {
     return json(req, { error: 'bad_request' }, 400)
   }

@@ -134,12 +134,61 @@ const LIMITED = /\/(rest|auth)\/v1\//
 
 const urlOf = (input: RequestInfo | URL): string => (typeof input === 'string' ? input : input instanceof URL ? input.href : input.url)
 
+/**
+ * LAUFMARKE: Wer auf diesem Gerät löscht, setzt die Marke neu. Ein Abgleich, der vorher begann, hängt
+ * vielleicht noch und bekäme seine Antwort erst danach: er darf nichts mehr schreiben. Die Marke liegt im
+ * Speicher und gilt so auch für andere Fenster; abbrechen lassen sich nur die Anfragen dieses Fensters.
+ * Was beim Server schon unterwegs ist, hält nur eine Regel dort auf.
+ */
+const STOP_KEY = 'kydon.sync.stop'
+const READS = /\/rest\/v1\/rpc\/(my_|resume_account)/
+const active = new Set<AbortController>()
+let stops = 0
+/** Die Marke beim Beginn des laufenden Abgleichs; `null`: keiner läuft. */
+let runMark: string | null = null
+
+function stopMark(): string {
+  try {
+    return `${stops}:${localStorage.getItem(STOP_KEY)}`
+  } catch {
+    return `${stops}:`
+  }
+}
+
+/** Jeder Schreibvorgang von `run` prüft unmittelbar vorher, ob seither gestoppt wurde. */
+export async function asRun<T>(run: () => Promise<T>): Promise<T> {
+  runMark = stopMark()
+  try {
+    return await run()
+  } finally {
+    runMark = null
+  }
+}
+
+/** Wurde seit dem Beginn des laufenden Abgleichs gelöscht? Dann darf er auch am Gerät nichts mehr ändern. */
+export const runStopped = (): boolean => runMark != null && runMark !== stopMark()
+
+export function stopRuns(): void {
+  stops += 1
+  try {
+    localStorage.setItem(STOP_KEY, `${Date.now()}.${Math.random()}`)
+  } catch {
+    /* Ohne Platz gilt die Marke nur in diesem Fenster. */
+  }
+  for (const limit of active) limit.abort()
+}
+
 async function fetchWithin(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
-  if (!LIMITED.test(urlOf(input))) return fetch(input, init)
+  const url = urlOf(input)
+  if (!LIMITED.test(url)) return fetch(input, init)
+  const data = url.includes('/rest/v1/')
+  const writes = data && !['GET', 'HEAD'].includes(init?.method ?? 'GET') && !READS.test(url)
+  if (writes && runMark != null && runMark !== stopMark()) throw new DOMException('gestoppt', 'AbortError')
   const limit = new AbortController()
   const stop = () => limit.abort()
   if (init?.signal?.aborted) stop()
   init?.signal?.addEventListener('abort', stop, { once: true })
+  if (data) active.add(limit)
   let timer: ReturnType<typeof setTimeout> | undefined
   const quiet = (ms = SILENCE_MS) => {
     clearTimeout(timer)
@@ -160,6 +209,7 @@ async function fetchWithin(input: RequestInfo | URL, init?: RequestInit): Promis
     return new Response(new Blob(parts), { status: answer.status, statusText: answer.statusText, headers: answer.headers })
   } finally {
     clearTimeout(timer)
+    active.delete(limit)
     init?.signal?.removeEventListener('abort', stop)
   }
 }

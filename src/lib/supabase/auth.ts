@@ -1,6 +1,8 @@
-import { CLIENT_INFO, getSupabase, isSupabaseConfigured, supabaseConfig } from './client'
+import { serverDeletion } from './serverDeletion'
+import { CLIENT_INFO, getSupabase, isSupabaseConfigured, supabaseConfig, stopRuns } from './client'
 import { meansSignedOut } from './authError'
-import { accountExists, accountSeen, noteDeletion, unclearDeletion } from './deletionNote'
+import { accountExists, accountSeen, noteDeleted, noteDeletion, notePartial, readDeletion } from './deletionNote'
+import { setSyncEnabled } from './syncPreference'
 import { mayLeave } from './outgoing'
 import { leaveSession, storedToken, storedUser } from './session'
 import { noteFailure, noteSuccess, remainingDelayMs } from './throttle'
@@ -174,7 +176,8 @@ export async function signIn(email: string, password: string): Promise<AuthOutco
     return { ok: false, user: null, reason }
   }
   noteSuccess()
-  accountExists(data.user?.id)
+  // Sich anmelden zu können heisst nicht, dass die Daten noch da sind: der Vermerk bleibt.
+  if (data.user) accountSeen(data.user.id)
   trackEvent('login')
   return { ok: true, user: asUser(data.user), reason: null }
 }
@@ -284,14 +287,29 @@ export async function requestPasswordReset(email: string): Promise<PasswordReset
  * dessen Konto noch existiert — und ohne den Export, den er vielleicht noch
  * gebraucht hätte.
  */
-/** `unclear`: der Dienst hat geantwortet, aber nicht, ob es das Konto noch gibt. */
+/**
+ * `unclear`: die Anfrage ging hinaus, aber niemand weiss, ob es das Konto noch gibt.
+ * `partial`: die Daten sind gelöscht, das Anmeldekonto besteht noch.
+ * `billing`: ein Abo liess sich nicht sicher beenden, deshalb wurde nicht gelöscht.
+ * `team`: das Konto leitet ein Team mit weiteren Mitgliedern.
+ * `uncertain…`: dieser Versuch hat nicht gelöscht, ein früherer ohne Antwort vielleicht schon.
+ */
 export type DeleteAccountOutcome =
   | { ok: true }
-  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'unclear' }
+  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'billing' | 'team' | 'partial' | 'partialBilling' | 'unclear' | 'uncertain' | 'uncertainBilling' }
 /** Antworten, nach denen es das Konto sicher noch gibt (`delete-account`). */
-const NOT_DELETED = new Set(['delete_failed', 'billing_cancel_failed', 'server_misconfigured'])
+const NOT_DELETED = new Set(['delete_failed', 'billing_cancel_failed', 'server_misconfigured', 'team_has_members'])
 
+/**
+ * Unter der Sperre des Abgleichs: ein laufender Abgleich dieses Geräts ist vorher fertig, keiner läuft dazwischen.
+ * Hängt er länger als 10 Sekunden, wird trotzdem gelöscht. Andere Geräte hält erst der Server an.
+ */
 export async function deleteAccount(): Promise<DeleteAccountOutcome> {
+  const sync = await import('./sync').catch(() => null)
+  return sync ? sync.lockForDeletion(deleteUnderLock, 10_000) : { ok: false, reason: 'offline' }
+}
+
+async function deleteUnderLock(): Promise<DeleteAccountOutcome> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
   // Dieser Reiter zeigt noch ein anderes Konto: gelöscht würde das inzwischen angemeldete.
   if (!mayLeave('account')) return { ok: false, reason: 'unauthorized' }
@@ -299,27 +317,91 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   if (!supabase || navigator.onLine === false) return { ok: false, reason: 'offline' }
 
   const user = storedUser()?.id
-  const before = unclearDeletion()
+  const before = readDeletion()
+  const earlier = before != null && before.user === user
+  const done = (): DeleteAccountOutcome => {
+    if (user) noteDeleted(user)
+    return { ok: true }
+  }
+  /** Ein früherer Versuch endete ohne Antwort: ob er die Daten gelöscht hat, weiss niemand. */
+  const open = earlier && !before.partial && !before.done
+  // Niemand weiss, was auf dem Server steht: ein Abgleich leerte sonst dieses Gerät oder lüde Gelöschtes wieder hoch.
+  const unsure = (reason: 'unclear' | 'uncertain' | 'uncertainBilling' = 'unclear'): DeleteAccountOutcome => {
+    setSyncEnabled(false)
+    return { ok: false, reason }
+  }
   // Vor der Anfrage: geht das Fenster zu, bevor die Antwort da ist, weiss es sonst niemand mehr.
   if (user) noteDeletion(user)
+  // Was von diesem Gerät noch unterwegs ist (ein hängender Lauf), schreibt ab jetzt nichts mehr.
+  stopRuns()
   try {
-    const { data, error } = await supabase.functions.invoke('delete-account', { method: 'POST' })
-    if (!error && (data as { ok?: boolean } | null)?.ok === true) return { ok: true }
-    // Ohne Netz WIRFT `functions.invoke` nicht, sondern gibt einen `FunctionsFetchError`
-    // zurück (R12.1a, K05). Ob die Anfrage noch ankam, ist damit nicht gesagt: der Vermerk bleibt.
+    // Ohne Grenze bliebe der Knopf bei einer hängenden Antwort für immer gesperrt.
+    const { data, error } = await supabase.functions.invoke('delete-account', { method: 'POST', timeout: 60_000 })
+    if (!error && (data as { ok?: boolean } | null)?.ok === true) return done()
+    // Reisst die Verbindung ab, WIRFT `functions.invoke` nicht, sondern gibt einen `FunctionsFetchError`
+    // zurück (R12.1a, K05). Ob die Anfrage noch ankam, ist damit nicht gesagt: der Vermerk bleibt,
+    // und die Meldung sagt genau das — nicht «keine Verbindung» und nie «nichts entfernt».
     const answer = (error as { context?: unknown } | null)?.context
-    if (!(answer instanceof Response)) return { ok: false, reason: 'offline' }
+    if (!(answer instanceof Response)) return unsure()
     // Ein 401 heisst: die Sitzung trägt nicht mehr. Dieser Versuch hat nichts gelöscht, ein früherer vielleicht schon.
     if (answer.status === 401) {
-      if (user && before !== user) accountExists(user)
+      // Nach einem unklaren Versuch: kennt der Anmeldedienst das Konto nicht mehr, hat jener gelöscht.
+      if (earlier) {
+        const { data: now, error: gone } = await supabase.auth.getUser()
+        if (gone?.code === 'user_not_found') return done()
+        if (!now?.user) return unsure()
+      }
+      if (!earlier) accountExists(user)
       return { ok: false, reason: 'unauthorized' }
     }
     const said = ((await answer.json().catch(() => null)) as { error?: string } | null)?.error
-    if (!NOT_DELETED.has(said ?? '') && answer.status >= 500) return { ok: false, reason: 'unclear' }
-    accountExists(user)
-    return { ok: false, reason: 'failed' }
+    // Was schon feststeht, nimmt ein späteres Nein nicht zurück: die Daten bleiben gelöscht.
+    if (said === 'auth_delete_failed' || (earlier && before.partial && (NOT_DELETED.has(said ?? '') || answer.status < 500))) {
+      if (user) notePartial(user)
+      // Sonst lädt der automatische Abgleich das eben Gelöschte wieder hoch.
+      setSyncEnabled(false)
+      return { ok: false, reason: said === 'billing_cancel_failed' ? 'partialBilling' : 'partial' }
+    }
+    if (!NOT_DELETED.has(said ?? '') && answer.status >= 500) return unsure()
+    // Vor jeder Meldung «nicht gelöscht»: hat ein früherer Versuch (auch von einem anderen Gerät) die Daten gelöscht?
+    if (said !== 'team_has_members') {
+      const { data: now } = await supabase.auth.getUser()
+      const seen = now?.user ? await serverDeletion(supabase, now.user.id) : 'unavailable'
+      if (typeof seen === 'object' ? seen.fresh : now?.user?.app_metadata?.data_deleted === true) {
+        if (user) notePartial(user)
+        setSyncEnabled(false)
+        return { ok: false, reason: said === 'billing_cancel_failed' ? 'partialBilling' : 'partial' }
+      }
+      if (!now?.user) return unsure(said === 'billing_cancel_failed' ? 'uncertainBilling' : 'uncertain')
+    }
+    // Ein Team mit Mitgliedern gibt es nach einer Löschung nicht mehr: diese Meldung behauptet nichts Falsches.
+    if (open && said !== 'team_has_members') return unsure(said === 'billing_cancel_failed' ? 'uncertainBilling' : 'uncertain')
+    if (!open) accountExists(user)
+    return { ok: false, reason: said === 'billing_cancel_failed' ? 'billing' : said === 'team_has_members' ? 'team' : 'failed' }
   } catch {
-    return { ok: false, reason: 'offline' }
+    return user ? unsure() : { ok: false, reason: 'offline' }
+  }
+}
+
+/**
+ * Vor einem automatischen Abgleich: Hat ein anderes Gerät die Daten dieses Kontos gelöscht, ohne dass das
+ * Anmeldekonto fiel? Dann gliche dieses Gerät gegen einen leeren Stand ab: es leerte sich und schriebe Neues
+ * wieder hinauf. Beim ersten Mal geht der Abgleich aus; wer ihn danach selbst wieder einschaltet, darf das.
+ */
+export async function deletedElsewhere(): Promise<boolean> {
+  try {
+    const supabase = await getSupabase()
+    const user = (await supabase?.auth.getUser())?.data.user
+    if (!supabase || user?.app_metadata?.data_deleted !== true) return false
+    // Mit dem Zeitpunkt (Migration B) muss der Abgleich nicht ausgehen: er vergisst den gemeinsamen Stand.
+    if (typeof (await serverDeletion(supabase, user.id)) === 'object') return false
+    const note = readDeletion()
+    if (note?.user === user.id && (note.partial || note.resumed)) return false
+    notePartial(user.id)
+    setSyncEnabled(false)
+    return true
+  } catch {
+    return false
   }
 }
 
