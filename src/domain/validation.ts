@@ -109,6 +109,32 @@ export function valueIssues(test: TestDefinition, fieldKey: string, value: numbe
   return !field || value == null || !Number.isFinite(value) ? [] : checkRange(field, value)
 }
 
+/** Ein gültiger Tag, der nicht in der Zukunft liegt. */
+export const isPastDay = (day: string): boolean => isDay(day) && day <= localDay()
+
+/** Berechnete Kennzahlen, die auch unter null liegen können. */
+const SIGNED_METRICS = new Set(['hr_drift_percent', 'dickson_index', 'hrDropBpm'])
+
+/**
+ * Darf dieser LEISTUNGSWERT gespeichert werden (Tabellenimport)? Hat er ein
+ * eigenes Eingabefeld, gelten dessen Grenzen. Eine berechnete Kennzahl hat
+ * keine: sie darf nicht negativ sein und nicht über dem liegen, was die
+ * Eingabefelder derselben Einheit zusammen hergeben. Das ist mit Absicht weit;
+ * abgelehnt wird nur, was über das Formular nicht entstehen könnte.
+ */
+export function resultValueAllowed(test: TestDefinition, value: number): boolean {
+  if (!Number.isFinite(value)) return false
+  if (test.fields.some((f) => f.key === test.primaryMetric)) return !hasErrors(valueIssues(test, test.primaryMetric, value))
+  if (value < 0 && !SIGNED_METRICS.has(test.primaryMetric)) return false
+  // Zur Zusatzlast kommt das Körpergewicht, das in keinem Feld steht.
+  if (test.primaryMetric === 'total_load_kg') return true
+  const parts = test.fields.filter((f) => f.unit === test.primaryUnit && f.max != null)
+  if (parts.length === 0) return true
+  const reps = test.primaryMetric === 'one_rm_kg' ? (test.fields.find((f) => f.key === 'reps')?.max ?? 1) : 1
+  // Epley wie in `estimate1RM`: aus der höchsten Last mit den meisten Wiederholungen.
+  return value <= parts.reduce((sum, f) => sum + (f.max as number), 0) * (reps > 1 ? 1 + reps / 30 : 1)
+}
+
 /** Regeln über mehrere Felder; gelten im Einzeltest wie im Gruppentest. */
 export function crossIssues(values: Record<string, number | null | undefined>): ValidationIssue[] {
   // Eine Sekunde Flug je Sprung hiesse gut 1,2 m Sprunghöhe im Mittel einer ganzen Serie: Ablesefehler.

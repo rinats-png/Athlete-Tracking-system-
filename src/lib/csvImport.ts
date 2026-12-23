@@ -1,5 +1,6 @@
 import { stripGuards } from '@/lib/export/csv'
 import { parseVariants } from '@/domain/testVariants'
+import { isPastDay, resultValueAllowed } from '@/domain/validation'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { MEASUREMENT_METHODS } from '@/data/protocolV1'
 
@@ -118,13 +119,19 @@ export function parseNumber(raw: string): number | null {
 export function parseDay(raw: string): string | null {
   const text = raw.trim()
   const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(text)
-  if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`
+  if (iso) return realDay(`${iso[1]}-${iso[2]}-${iso[3]}`)
   const dotted = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(text)
   if (dotted) {
     const [, d, m, y] = dotted
-    return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`
+    return realDay(`${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`)
   }
   return null
+}
+
+/** Den 30. Februar gibt es nicht; `Date` machte daraus still den 2. März. */
+function realDay(day: string): string | null {
+  const time = Date.parse(`${day}T12:00:00Z`)
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === day ? day : null
 }
 
 export type ColumnRole =
@@ -191,6 +198,8 @@ export interface CsvPreview {
   rows: ImportRow[]
   /** Zeilen, die nicht übernommen werden, mit Grund. */
   skipped: { line: number; reason: 'no_date' | 'no_value' | 'unknown_test' }[]
+  /** Lesbare Werte, die das Formular auch nicht annähme: Wert ausserhalb der Grenzen, Tag in der Zukunft. */
+  outside: ImportRow[]
 }
 
 /**
@@ -210,6 +219,12 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
   const header = (name: string) => table.headers.indexOf(name)
   const rows: ImportRow[] = []
   const skipped: CsvPreview['skipped'] = []
+  const outside: ImportRow[] = []
+  const take = (row: ImportRow) => {
+    const test = getTest(row.testSlug)
+    const ok = test != null && isPastDay(row.day) && resultValueAllowed(test, row.value)
+    ;(ok ? rows : outside).push(row)
+  }
 
   table.rows.forEach((cells, i) => {
     const line = i + 1
@@ -229,7 +244,7 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
         const method = cells[header('measurement_method')] ?? ''
         const known = (MEASUREMENT_METHODS as readonly string[]).includes(method)
         const variants = parseVariants(testSlug, cells[header('measurement_variant')] ?? '')
-        rows.push({ line, day, testSlug, value, ...extra, ...(known ? { method } : {}), ...(Object.keys(variants).length ? { variants } : {}) })
+        take({ line, day, testSlug, value, ...extra, ...(known ? { method } : {}), ...(Object.keys(variants).length ? { variants } : {}) })
         taken++
       }
     }
@@ -241,7 +256,7 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
       }
       const value = parseNumber(cells[column] ?? '')
       if (value == null) return
-      rows.push({ line, day, testSlug: role.slug, value, ...extra })
+      take({ line, day, testSlug: role.slug, value, ...extra })
       taken++
     })
     if (taken === 0 && !skipped.some((s) => s.line === line)) {
@@ -249,5 +264,5 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
     }
   })
 
-  return { rows, skipped }
+  return { rows, skipped, outside }
 }
