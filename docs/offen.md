@@ -75,7 +75,9 @@ Entscheid K-043: Meldet sich jemand ab, sagt die App, was noch nicht gesendet is
 |---|---|
 | Kontowechsel am selben Gerät mit Ungesendetem am echten Stack nachprüfen (Szenarien 13, 21, 21b, 22) | Echtprüfung |
 | «Geschützt» heisst heute: die App zeigt es keinem anderen Konto. Wer das Gerät selbst auslesen kann, findet es im Klartext, wie jeden Bestand dieser App. Zusätzlich verschlüsseln? | Betreiber |
-| Ein Bestand aus einer sehr alten Fassung nennt kein Konto. Ihn bekommt weiter das erste, das sich anmeldet. Vorher fragen? | Betreiber |
+| **Der Bestand nennt kein Konto, auch der aus der heute ausgelieferten Fassung nicht** (gemessen 23.12.). Wer sich dort abmeldet, bevor die neue App kommt, dessen Bestand bekommt das nächste Konto: zu sehen und ins eigene Konto. Wer angemeldet bleibt, verliert nichts und behält ihn. Vorschlag: vor der Übernahme fragen, bis dahin nichts zeigen und nichts senden (neue Texte in 8 Sprachen). Fall in `tests/kontobindung.spec.ts`, als erwartet rot geführt | Betreiber, **vor der ersten Auslieferung** |
+| Rückfallfassung (`cloud/b-rueckfall`), während ein Bestand beiseite liegt und das angemeldete Konto noch nichts hat: Sie zeigt ihren Einstieg statt «neuerer Datenbestand», weil sie nur nach einem Bestand sucht, nicht nach `kydon.parked.v1:…`. Verloren geht nichts, zurück in der neuen App ist alles da (gemessen) | Entwicklung B |
+| Der Einstieg («Eigenen Bestand anlegen») hat keinen Knopf «Abmelden»: Wer sich im falschen Konto angemeldet hat, muss dort erst etwas beginnen | Koordination |
 | Was für ein Konto wartet, das nie zurückkommt, bleibt auf dem Gerät, bis jemand es leert. Nach einer Frist entfernen? | Betreiber |
 | Ohne Netz abgemeldet: Am Gerät ist die Anmeldung weg, am Server läuft die Sitzung weiter, bis sie abläuft | zur Kenntnis |
 

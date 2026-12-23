@@ -1,4 +1,6 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
+import { existsSync, statSync } from 'node:fs'
+import { join } from 'node:path'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { AT, FakeServer, TRAINER, USER, blankStore, changeHere, device, doc, filledStore, ids, leaveAccount, settled, syncRun, syncState, withResult, workout } from './syncServer'
 
@@ -510,4 +512,155 @@ test('Einstellungen und Nebenstände gehen mit ihrem Konto: Abgleich aus, Abgewi
   expect(server.documents.find((d) => d.athlete_id === 'b2')!.deleted_at ?? null, 'Bea ist jetzt auch im Konto gelöscht').not.toBeNull()
   expect((await storeOf(page))!.athletes.map((a: StoredAthlete) => a.name)).toEqual(['Ada'])
   expect((await syncState(page)).conflicts).toEqual([])
+})
+
+// =============================================================================
+// Aktualisieren und Rückfall: dieselbe Adresse, derselbe Gerätespeicher, zwei Bauten.
+//   KYDON_ALT=<Bau der ausgelieferten Fassung>  KYDON_RUECK=<Bau der Rückfallfassung (cloud/b-rueckfall)>
+// Beide über scripts/cloud/bau.sh; fehlt einer, entfallen seine Fälle. Zurück geht es nur auf die Rückfallfassung.
+// =============================================================================
+
+const ALT = process.env.KYDON_ALT ?? '', RUECK = process.env.KYDON_RUECK ?? ''
+const ohne = (bau: string) => !bau || !existsSync(join(bau, 'index.html'))
+test.describe('Wechsel zwischen einer früheren Fassung und dieser', () => {
+  // Der Service Worker brächte seine eigene Fassung mit; darum geht es hier nicht (`fassungswechsel.spec.ts`).
+  test.use({ serviceWorkers: 'block' })
+
+  /** Ab dem nächsten Laden liefert die Adresse die frühere Fassung (`true`) oder diese. */
+  async function fassungen(context: BrowserContext, baseURL: string, bau: string, alt: boolean) {
+    const lage = { alt }
+    await context.route((url) => url.origin === new URL(baseURL).origin && lage.alt, (route) => {
+      const file = join(bau, decodeURIComponent(new URL(route.request().url()).pathname))
+      return route.fulfill({ path: existsSync(file) && statSync(file).isFile() ? file : join(bau, 'index.html') })
+    })
+    return lage
+  }
+  const istAlt = (page: Page) => page.evaluate(() => [...document.scripts].map((s) => s.src).join())
+  const abmelden = async (page: Page) => {
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
+    await expect(page.getByLabel('E-Mail')).toBeVisible({ timeout: 20_000 })
+  }
+  async function geraet(browser: Browser, baseURL: string, bau: string, alt: boolean) {
+    const server = new FakeServer()
+    server.pools = { [USER]: USER, [TRAINER]: TRAINER }
+    const { page, context } = await device(browser, server, { ...storeOfA(), ...(alt ? { version: 42 as never } : {}) }, { 'kydon.sync.enabled': 'on', 'kydon.mode': 'guest' })
+    const lage = await fassungen(context, baseURL, bau, alt)
+    return { server, page, context, lage }
+  }
+  const alles = (s: StoredData | null) => ({ namen: s?.athletes.map((a) => a.name), einheiten: ids(s?.athletes[0].workouts ?? []), ergebnisse: ids(s?.athletes[0].results ?? []) })
+  const VON_A = { namen: ['Ada', 'Bea'], einheiten: ['w1', 'w3'], ergebnisse: ['r1', 'r77'] }
+
+  test('ein Altgerät verliert beim ersten Start nichts, und nichts wechselt den Platz', async ({ browser, baseURL }) => {
+    test.skip(ohne(ALT), 'KYDON_ALT fehlt')
+    const { server, page, context, lage } = await geraet(browser, baseURL!, ALT, true)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('main')).toContainText('Ada', { timeout: 20_000 })
+    const alt = await istAlt(page)
+    await workOffline(page, context)
+    expect(alles(await storeOf(page)), 'Ausgangslage in der ausgelieferten Fassung').toEqual(VON_A)
+    lage.alt = false
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await settled(page)
+    expect(await istAlt(page), 'es läuft eine andere Fassung').not.toBe(alt)
+    expect(alles(await storeOf(page))).toEqual(VON_A)
+    expect(Object.keys(await slots(page)).filter((k) => k.startsWith('parked:') || k === 'moving')).toEqual([])
+    await dataAgain(context)
+    await syncRun(page)
+    expect(ids(doc(server).results)).toEqual(['r1', 'r77'])
+  })
+
+  test('abgemeldet aktualisiert: das nächste Konto sieht nichts vom Bestand, dessen Besitzer die alte Fassung nicht vermerkt hat', async ({ browser, baseURL }) => {
+    test.skip(ohne(ALT), 'KYDON_ALT fehlt')
+    // B bekommt ihn heute, zu sehen und ins Konto: Nichts auf dem Gerät sagt, wem er gehört. Entscheid des Betreibers offen
+    // (`docs/offen.md`, «nennt kein Konto»). Wird das behoben, meldet sich dieser Fall und die Zeile entfällt.
+    test.fail()
+    const { server, page, context, lage } = await geraet(browser, baseURL!, ALT, true)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await workOffline(page, context)
+    await abmelden(page)
+    expect(alles(await storeOf(page))).toEqual(VON_A)
+    lage.alt = false
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await comeB(page, context, server)
+    await page.waitForTimeout(1_500)
+    expect.soft(await page.locator('body').innerText()).not.toMatch(OF_A)
+    expect.soft(rowsOf(server, TRAINER)).not.toMatch(OF_A)
+  })
+
+  for (const mitBestand of [true, false])
+    test(`Rückfall, während A beiseite liegt und B ${mitBestand ? 'schon etwas' : 'noch nichts'} hat: danach ist alles da`, async ({ browser, baseURL }) => {
+      test.skip(ohne(RUECK), 'KYDON_RUECK fehlt')
+      const { server, page, context, lage } = await geraet(browser, baseURL!, RUECK, false)
+      await syncRun(page)
+      await workOffline(page, context)
+      await leaveAccount(page)
+      await comeB(page, context, server, mitBestand)
+      const platz = (await slots(page))[`parked:${USER}`]
+      expect(platz).toContain('Nur auf dem Gerät')
+      const vorher = await local(page)
+      lage.alt = true
+      await page.goto('/', { waitUntil: 'domcontentloaded' })
+      await page.waitForTimeout(2_500)
+      expect(await page.locator('body').innerText()).not.toMatch(OF_A)
+      // Hat B nichts, zeigt die Rückfallfassung ihren Einstieg: sie sucht nur nach einem Bestand, nicht nach
+      // einem, der beiseite liegt (offen, `docs/offen.md`). Verloren geht dabei nichts.
+      if (mitBestand) {
+        expect.soft(await page.locator('body').innerText()).toContain('neuerer Datenbestand')
+        expect.soft(await local(page), 'die Rückfallfassung schreibt nichts').toEqual(vorher)
+      }
+      expect((await slots(page))[`parked:${USER}`]).toBe(platz)
+      lage.alt = false
+      // Der Einstieg hat keinen Knopf «Abmelden»: B beginnt erst etwas Eigenes.
+      if (!mitBestand) await setKeys(page, { 'kydon.data.v1': JSON.stringify(storeOfB()), 'kydon.mode': 'own' })
+      await page.goto('/', { waitUntil: 'domcontentloaded' })
+      await settled(page)
+      await comeA(page, context, server)
+      await expect.poll(async () => alles(await storeOf(page)), { timeout: 20_000 }).toEqual(VON_A)
+      await syncRun(page)
+      expect(ids(doc(server).results)).toEqual(['r1', 'r77'])
+    })
+
+  test('Rückfall mitten im abgebrochenen Wechsel: der Bestand von A ist danach vollständig', async ({ browser, baseURL }) => {
+    test.skip(ohne(RUECK), 'KYDON_RUECK fehlt')
+    test.setTimeout(400_000)
+    const { server, page, context, lage } = await geraet(browser, baseURL!, RUECK, false)
+    await syncRun(page)
+    await workOffline(page, context)
+    await leaveAccount(page)
+    await context.addInitScript(mortal)
+    await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
+    const start = await world(page)
+    const session = (user: string) => page.evaluate((user) => {
+      localStorage.setItem('kydon.auth', JSON.stringify({ access_token: 'stub', refresh_token: 'stub', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: user, email: 'pruef@baseline.test', aud: 'authenticated', role: 'authenticated' } }))
+      localStorage.setItem('kydon.account.v1', JSON.stringify({ name: 'Prueflauf', email: 'pruef@baseline.test', role: 'athlete', planId: null, createdAt: '2026-01-01T00:00:00.000Z', dpaAcceptedAt: null, dpaVersion: null }))
+    }, user)
+    await dataAgain(context)
+    await serverAs(context, server, TRAINER)
+    await noData(context)
+    let gestorben = 0
+    for (let after = 0; after < 40; after += 3) {
+      await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
+      await page.evaluate(() => sessionStorage.removeItem('tod'))
+      await world(page, start)
+      await session(TRAINER)
+      await page.evaluate((n) => sessionStorage.setItem('tod', String(n)), after)
+      lage.alt = false
+      await page.goto('/', { waitUntil: 'domcontentloaded' })
+      await page.waitForTimeout(1_500)
+      if (await page.evaluate(() => document.documentElement.dataset.tot != null)) gestorben++
+      await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
+      await page.evaluate(() => sessionStorage.removeItem('tod'))
+      lage.alt = true
+      await page.goto('/', { waitUntil: 'domcontentloaded' })
+      await page.waitForTimeout(1_000)
+      lage.alt = false
+      await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
+      await session(USER)
+      await page.goto('/', { waitUntil: 'domcontentloaded' })
+      await settled(page)
+      await expect.poll(async () => alles(await storeOf(page)), { timeout: 15_000, message: `Abbruch nach ${after}` }).toEqual(VON_A)
+    }
+    expect(gestorben, 'mehrere Abbrüche lagen im Wechsel').toBeGreaterThan(3)
+  })
 })

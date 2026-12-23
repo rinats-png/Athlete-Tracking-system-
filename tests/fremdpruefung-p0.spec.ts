@@ -77,6 +77,8 @@ async function handOver(browser: Browser, store: StoredData, answers: Record<str
 
 /** Jetzt geht es: B macht sich Platz. */
 async function begin(page: Page) {
+  // Erst wenn der Versuch beim Start vergeblich war: sonst wechselt der Bestand von selbst, und es gibt nichts zu drücken.
+  await expect(page.getByTestId('foreign-begin')).toBeVisible({ timeout: 20_000 })
   await freimachen(page)
   await page.getByTestId('foreign-begin').click()
   await expect.poll(async () => JSON.stringify(await storeOf(page).catch(() => 'Ada'))).not.toMatch(/Ada|Bea|MARKE-A/)
@@ -111,7 +113,8 @@ test.describe('Fremder Bestand: Nebenwege am Abgleich vorbei', () => {
     // B öffnet den Plankalender; sein Abo besteht schon auf dem Server.
     await page.goto('/plan/kalender', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('foreign-store')).toBeVisible()
-    await expect(page.getByTestId('cal-feed-active')).toBeVisible()
+    // Seit der Bestand von A B nicht mehr gezeigt wird, sieht B hier auch den Plan nicht.
+    await expect(page.locator('main')).toContainText('Es gibt keinen aktiven Block')
     await page.waitForTimeout(19_000)
     expect((await storeOf(page)).athletes[0].trainingBlocks.length, 'A hat einen Plan').toBe(1)
     expect(sent.filter((s) => s.table === 'calendar_feeds').map((s) => `${s.method} ${s.query} ${s.body.includes('BEGIN:VEVENT') ? 'mit Terminen von A' : ''}`)).toEqual([])

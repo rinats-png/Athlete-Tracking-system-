@@ -172,9 +172,21 @@ test.describe('Falsches Konto', () => {
     gate.release()
     await page.waitForTimeout(6_000)
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('sync-attention')).toHaveAttribute('data-kind', 'otherAccount', { timeout: 20_000 })
+    // Der Bestand kommt beiseite (K-043), samt dem, was noch nicht gesendet ist.
+    const beiseite = () => page.evaluate((slot) => new Promise<string[]>((ok) => {
+      const open = indexedDB.open('kydon')
+      open.onsuccess = () => {
+        const get = open.result.transaction('snapshots').objectStore('snapshots').get(slot)
+        get.onsuccess = () => {
+          open.result.close()
+          const text = (get.result as { keys: Record<string, string> } | undefined)?.keys['kydon.data.v1']
+          ok(text ? (JSON.parse(text) as StoredData).athletes[0].workouts.map((w) => w.id).sort() : [])
+        }
+      }
+    }), `parked:${USER}`)
+    await expect.poll(beiseite, { timeout: 20_000, message: 'Ungesendetes bleibt liegen' }).toEqual(['neu', 'w1', 'w2'])
     expect(rowsOf(server, TRAINER)).toEqual([])
-    expect(ids((await athlete(page)).workouts), 'Ungesendetes bleibt liegen').toEqual(['neu', 'w1', 'w2'])
+    expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1') ?? ''), 'B hat nichts davon').not.toContain('"neu"')
   })
 
   test('Athlet gelöscht und gleich danach ab- und wieder angemeldet: er kommt nicht still zurück', async ({ browser }) => {
