@@ -411,7 +411,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
    * nach dem nächsten Rendern in `rows`.
    */
   const tick = (i: number, n: number, p: Part, startRest = false, counted?: number) => {
-    const was = rows[i]?.[n]?.done
+    // In der Liste zählt auch der im Vollbild berichtigte Satz als abgehakt; dort hakt der Knopf ihn ab, nicht aus.
+    const row0 = rows[i]?.[n]
+    const was = row0 != null && (row0.done || (!startRest && countsAsDone(row0)))
     // Unlesbarer Text im Feld (rot markiert) kommt als «leer» an: nicht abhaken, sondern hinspringen.
     const bad = !was && document.querySelector<HTMLInputElement>(`:is([data-testid^="setlog-${i}-${n}-"], [data-testid^="setlog-focus-"])[data-number-state="invalid"]`)
     if (bad) {
@@ -827,7 +829,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                       <td className="py-1 text-right"><span role="img" aria-label={t('setlog.tick', { n: n + 1 })} className="inline-grid min-h-11 min-w-11 place-items-center text-accent-text"><Check size={18} aria-hidden /></span></td>
                     </tr>,
                   ] : [
-                    <tr key={n} className={cn(r.done && 'text-accent-text')}>
+                    <tr key={n} className={cn(countsAsDone(r) && 'text-accent-text')}>
                       <td className="py-1 font-semibold">
                         <button
                           type="button"
@@ -846,8 +848,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                         </td>
                       ))}
                       <td className="py-1 text-right">
-                        <button type="button" onClick={() => tick(i, n, p)} aria-pressed={r.done} aria-label={t('setlog.tick', { n: n + 1 })} data-testid={`setlog-tick-${i}-${n}`} className={cn('grid min-h-11 min-w-11 place-items-center rounded-full border', r.done ? 'border-accent bg-accent text-accent-ink' : 'border-line')}>
-                          {r.done ? <Check size={18} aria-hidden /> : <X size={14} aria-hidden className="opacity-30" />}
+                        <button type="button" onClick={() => tick(i, n, p)} aria-pressed={countsAsDone(r)} aria-label={t('setlog.tick', { n: n + 1 })} data-testid={`setlog-tick-${i}-${n}`} className={cn('grid min-h-11 min-w-11 place-items-center rounded-full border', countsAsDone(r) ? 'border-accent bg-accent text-accent-ink' : 'border-line')}>
+                          {countsAsDone(r) ? <Check size={18} aria-hidden /> : <X size={14} aria-hidden className="opacity-30" />}
                         </button>
                       </td>
                     </tr>,
