@@ -260,3 +260,17 @@ test('Konto gelöscht: auch der Browser ist abgemeldet', async ({ browser }) => 
   await expect.poll(() => inBrowser(page), { timeout: 20_000 }).toBeNull()
   await expect.poll(() => marks(page)).toEqual([])
 })
+
+for (const mode of ['own', 'demo']) {
+  test(mode === 'demo' ? 'in der Demo meldet das Gerät keine Termine: Beispieldaten ersetzen nicht, was der Server kennt' : 'Gegenprobe: im eigenen Bestand meldet es sie', async ({ browser }) => {
+    const { page, context } = await start(browser, USER, { 'kydon.mode': mode, 'kydon.push.v1': JSON.stringify({ user: USER, endpoint: 'https://push.invalid/1' }) }, 'https://push.invalid/1')
+    const sent: string[] = []
+    context.on('request', (r) => { if (r.method() !== 'GET' && r.method() !== 'OPTIONS' && /\/push_(due|agenda|training)/.test(r.url())) sent.push(`${r.method()} ${new URL(r.url()).pathname}`) })
+    await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('[data-state="formed"], main').first()).toBeAttached({ timeout: 20_000 })
+    await page.waitForTimeout(5_000)
+    expect(await page.evaluate(() => localStorage.getItem('kydon.mode'))).toBe(mode)
+    if (mode === 'demo') expect(sent).toEqual([])
+    else expect(sent.length).toBeGreaterThan(0)
+  })
+}

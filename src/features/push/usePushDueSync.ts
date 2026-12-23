@@ -11,10 +11,13 @@ import { localDay } from '@/domain/diary'
  * Wettkampf und Testtermin — und nur diese Daten.
  *
  * Läuft nur, wenn Push auf diesem Gerät eingeschaltet ist. Sind Erinnerungen
- * aus oder ist nichts gemessen, wird das Datum gelöscht.
+ * aus oder ist nichts gemessen, wird das Datum gelöscht. In der Demo bleibt
+ * stehen, was der Server vom eigenen Bestand weiss: Beispieldaten hätten es sonst
+ * ersetzt.
  */
 export function usePushDueSync(): void {
-  const { data } = useAppData()
+  const { data, mode } = useAppData()
+  const demo = mode === 'demo'
   const next = useMemo(() => {
     const settings = reminderSettingsOf(data.profile)
     if (!settings.remindersEnabled) return null
@@ -41,13 +44,13 @@ export function usePushDueSync(): void {
   }, [])
 
   useEffect(() => {
-    if (!pushFlag()) return
+    if (demo || !pushFlag()) return
     void syncPushDue(next).catch(() => undefined)
-  }, [next, epoch])
+  }, [demo, next, epoch])
 
   useEffect(() => {
-    if (!pushFlag()) return
+    if (demo || !pushFlag()) return
     void syncPushAgenda('competition', agenda.competition).catch(() => undefined)
     void syncPushAgenda('assessment', agenda.assessment).catch(() => undefined)
-  }, [agenda.competition, agenda.assessment, epoch])
+  }, [demo, agenda.competition, agenda.assessment, epoch])
 }
