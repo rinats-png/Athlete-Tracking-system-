@@ -207,7 +207,8 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
 
     // --- Was hinausgeht, und wohin ---
     let mine = only(lists, visible)
-    const target = standing[0]?.id ?? entries[0]?.id ?? gone.get(day)?.[0].id ?? newId()
+    // Aus einem alten Dokument mit seiner Kennung: Dasselbe Dokument teilen vielleicht mehrere Geräte auf.
+    const target = standing[0]?.id ?? entries[0]?.id ?? embeddedOn.get(day)?.map((e) => String(e.id)).sort()[0] ?? gone.get(day)?.[0].id ?? newId()
 
     // --- Anzeigen ---
     const before = entries.length > 0 ? dayFields(asEntry(entries[0])!) : new Map<string, unknown>()

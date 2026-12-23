@@ -296,6 +296,9 @@ async function spiele(seed: number): Promise<string[]> {
       schau()
       if (p.g.conflicts.length === vor) { problems.push(`${p.name}: Rückfrage lässt sich nicht beantworten ${JSON.stringify(p.g.conflicts[0]).slice(0, 200)}`); break }
     }
+    // Wie in der App: Nach einer Antwort gleicht sie sofort ab (`SyncPanel.tsx`).
+    await starte(p)
+    await leeren()
   }
   const still = server.writes.length
   for (const p of plaetze) {
@@ -507,7 +510,10 @@ for (const antwort of ['tippt denselben Wert', 'mine', 'theirs'] as const) {
     b.edit('athlete-1', () => ({ diary: [{ ...leer, id: 'd2', sleepHours: 3, stress: 5 }] }))
     await b.sync()
     const imKonto = () => server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => r.payload as { sleepHours: number | null; stress: number | null; weightKg: number | null })
-    expect(imKonto(), 'Stress ist oben, der Schlaf wird gefragt').toMatchObject([{ sleepHours: 2, stress: 5 }])
+    // Im Klartext steht einer der beiden Werte, in den Listen stehen beide.
+    expect(imKonto(), 'Stress ist oben, der Schlaf wird gefragt').toMatchObject([{ stress: 5 }])
+    const schlaf = (server.live('diary')[0].payload as { felder: Record<string, { live: { v: unknown }[] }> }).felder.sleepHours.live.map((e) => e.v)
+    expect(schlaf.sort()).toEqual([2, 3])
     expect(b.conflicts).toMatchObject([{ area: 'diary', fields: ['sleepHours'] }])
     b.edit('athlete-1', (x) => ({ diary: x.diary.map((e) => ({ ...e, weightKg: 95, ...(antwort === 'tippt denselben Wert' ? { sleepHours: 2 } : {}) })) }))
     if (antwort !== 'tippt denselben Wert') await b.decide(b.conflicts[0], antwort)

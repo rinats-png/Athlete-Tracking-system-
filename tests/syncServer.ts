@@ -1,3 +1,4 @@
+import { trackDays } from '../src/domain/trackDays'
 import { expect, test, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredWorkout } from '../src/lib/store/localStore'
@@ -414,8 +415,9 @@ export const withResult = (a: StoredAthlete, id: string): Partial<StoredAthlete>
 
 /** Den Bestand auf dem Gerät ändern, wie es eine Handlung in der App täte. */
 export async function changeHere(page: Page, patch: (a: StoredAthlete) => Partial<StoredAthlete>) {
-  const next = await athlete(page)
-  Object.assign(next, patch(next))
+  const before = await athlete(page)
+  // Wie jede Eingabe in der App: Was sich am Tagebuch ändert, steht je Feld in den Listen.
+  const next = trackDays({ ...emptyData(), athletes: [before] }, { ...emptyData(), athletes: [{ ...before, ...patch(structuredClone(before)) }] }, () => crypto.randomUUID()).athletes[0]
   await page.evaluate((a) => {
     const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
     d.athletes[0] = a
