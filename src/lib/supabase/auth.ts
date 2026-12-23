@@ -285,12 +285,13 @@ export async function requestPasswordReset(email: string): Promise<PasswordReset
  * `unclear`: die Anfrage ging hinaus, aber niemand weiss, ob es das Konto noch gibt.
  * `partial`: die Daten sind gelöscht, das Anmeldekonto besteht noch.
  * `billing`: ein Abo liess sich nicht sicher beenden, deshalb wurde nicht gelöscht.
+ * `team`: das Konto leitet ein Team mit weiteren Mitgliedern.
  */
 export type DeleteAccountOutcome =
   | { ok: true }
-  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'billing' | 'partial' | 'unclear' }
+  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'billing' | 'team' | 'partial' | 'unclear' }
 /** Antworten, nach denen es das Konto sicher noch gibt (`delete-account`). */
-const NOT_DELETED = new Set(['delete_failed', 'billing_cancel_failed', 'server_misconfigured'])
+const NOT_DELETED = new Set(['delete_failed', 'billing_cancel_failed', 'server_misconfigured', 'team_has_members'])
 
 export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
@@ -338,7 +339,7 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
     }
     if (!NOT_DELETED.has(said ?? '') && answer.status >= 500) return { ok: false, reason: 'unclear' }
     accountExists(user)
-    return { ok: false, reason: said === 'billing_cancel_failed' ? 'billing' : 'failed' }
+    return { ok: false, reason: said === 'billing_cancel_failed' ? 'billing' : said === 'team_has_members' ? 'team' : 'failed' }
   } catch {
     return { ok: false, reason: user ? 'unclear' : 'offline' }
   }

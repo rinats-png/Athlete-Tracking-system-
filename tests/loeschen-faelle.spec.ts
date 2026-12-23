@@ -118,3 +118,20 @@ test('zweites Fenster: nach dem Löschen im ersten schreibt es nichts zurück', 
   await page.waitForTimeout(1_000)
   expect(await athletes(page)).toBe(0)
 })
+
+test('Teaminhaber: die Meldung nennt das Team, alles bleibt', async ({ browser }) => {
+  const { page, context } = await setUp(browser)
+  await answer(context, 409, 'team_has_members')
+  await profile(page)
+  await remove(page)
+  await expect(alert(page)).toContainText('Du leitest ein Team')
+  expect(await athletes(page)).toBe(1)
+})
+
+test('vor dem Bestätigen steht, was mit einem Abo geschieht', async ({ browser }) => {
+  const { page, context } = await setUp(browser)
+  await context.addInitScript(() => localStorage.setItem('kydon.billing.mode', 'on'))
+  await profile(page)
+  await page.getByTestId('delete-account').click()
+  await expect(page.getByTestId('delete-subscription')).toContainText('nicht anteilig erstattet')
+})

@@ -7271,13 +7271,15 @@
     "deleteConfirmTitle": "¿Eliminar la cuenta y todos los datos?",
     "deleteConfirmBody": "Se eliminarán la cuenta, la copia del servidor y todas las mediciones. Los clientes que gestionas sin cuenta propia también se eliminan; los que tienen cuenta propia conservan sus datos. Este paso no se puede deshacer.",
     "deleteConfirm": "Eliminar definitivamente",
+    "deleteSubscription": "Una suscripción en curso termina de inmediato. El tiempo ya pagado no se reembolsa de forma proporcional.",
     "deleteFailed": {
       "not_configured": "Esta versión no tiene ningún servicio configurado; no hay nada que borrar en un servidor.",
       "offline": "Sin conexión. Inténtalo de nuevo más tarde.",
       "unauthorized": "La sesión ha caducado. Inicia sesión de nuevo e inténtalo otra vez.",
       "failed": "La eliminación ha fallado. Tu cuenta sigue existiendo. Inténtalo de nuevo.",
       "billing": "No se pudo finalizar una suscripción con seguridad, así que no se ha borrado nada. Tu cuenta sigue existiendo. Inténtalo más tarde.",
-      "partial": "Borrado solo en parte: tus datos en el servidor se han eliminado, pero tu cuenta de acceso sigue existiendo. Vuelve a eliminar. La sincronización está desactivada en este dispositivo."
+      "partial": "Borrado solo en parte: tus datos en el servidor se han eliminado, pero tu cuenta de acceso sigue existiendo. Vuelve a eliminar. La sincronización está desactivada en este dispositivo.",
+      "team": "Diriges un equipo con otros miembros, así que tu cuenta no se puede eliminar de este modo. Primero quita a los miembros o disuelve el equipo. Los atletas de los datos del equipo se eliminan con tu cuenta."
     },
     "signedInAs": "Sesión iniciada como {{name}}",
     "planChosen": "Nivel elegido: {{plan}}",

@@ -7271,13 +7271,15 @@
     "deleteConfirmTitle": "Konto und alle Daten löschen?",
     "deleteConfirmBody": "Das Konto, der Serverstand und alle Messwerte werden entfernt. Von Ihnen betreute Klienten ohne eigenes Konto werden mitgelöscht; Klienten mit eigenem Konto behalten ihre Daten. Dieser Schritt lässt sich nicht rückgängig machen.",
     "deleteConfirm": "Konto endgültig löschen",
+    "deleteSubscription": "Ein laufendes Abo endet dabei sofort. Die schon bezahlte Zeit wird nicht anteilig erstattet.",
     "deleteFailed": {
       "not_configured": "Für diese Ausgabe ist kein Dienst hinterlegt; auf einem Server gibt es nichts zu löschen.",
       "offline": "Keine Verbindung. Bitte später erneut versuchen.",
       "unauthorized": "Die Sitzung ist abgelaufen. Bitte neu anmelden und erneut versuchen.",
       "failed": "Das Löschen ist fehlgeschlagen. Dein Konto besteht noch. Bitte erneut versuchen.",
       "billing": "Ein Abo liess sich nicht sicher beenden, deshalb wurde nicht gelöscht. Dein Konto besteht noch. Versuche es später erneut.",
-      "partial": "Nur zum Teil gelöscht: Deine Daten auf dem Server sind entfernt, dein Anmeldekonto besteht noch. Bitte lösche noch einmal. Der Abgleich ist auf diesem Gerät ausgeschaltet."
+      "partial": "Nur zum Teil gelöscht: Deine Daten auf dem Server sind entfernt, dein Anmeldekonto besteht noch. Bitte lösche noch einmal. Der Abgleich ist auf diesem Gerät ausgeschaltet.",
+      "team": "Du leitest ein Team mit weiteren Mitgliedern; so lässt sich dein Konto nicht löschen. Entferne zuerst die Mitglieder oder löse das Team auf. Die Athleten im Teambestand werden mit deinem Konto gelöscht."
     },
     "signedInAs": "Angemeldet als {{name}}",
     "planChosen": "Gewählte Stufe: {{plan}}",

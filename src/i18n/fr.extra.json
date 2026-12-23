@@ -7271,13 +7271,15 @@
     "deleteConfirmTitle": "Supprimer le compte et toutes les données ?",
     "deleteConfirmBody": "Le compte, la copie sur le serveur et toutes les mesures seront supprimés. Les clients que vous suivez sans compte propre sont supprimés également ; ceux qui ont leur propre compte conservent leurs données. Cette étape est irréversible.",
     "deleteConfirm": "Supprimer définitivement",
+    "deleteSubscription": "Un abonnement en cours prend fin immédiatement. La période déjà payée n’est pas remboursée au prorata.",
     "deleteFailed": {
       "not_configured": "Aucun service n’est configuré pour cette version ; il n’y a rien à supprimer sur un serveur.",
       "offline": "Pas de connexion. Veuillez réessayer plus tard.",
       "unauthorized": "La session a expiré. Reconnectez-vous puis réessayez.",
       "failed": "La suppression a échoué. Ton compte existe toujours. Réessaie.",
       "billing": "Un abonnement n’a pas pu être résilié de façon sûre, rien n’a donc été supprimé. Ton compte existe toujours. Réessaie plus tard.",
-      "partial": "Suppression partielle : tes données sur le serveur sont effacées, mais ton compte de connexion existe encore. Supprime à nouveau. La synchronisation est désactivée sur cet appareil."
+      "partial": "Suppression partielle : tes données sur le serveur sont effacées, mais ton compte de connexion existe encore. Supprime à nouveau. La synchronisation est désactivée sur cet appareil.",
+      "team": "Tu diriges une équipe avec d’autres membres, ton compte ne peut donc pas être supprimé ainsi. Retire d’abord les membres ou dissous l’équipe. Les athlètes des données de l’équipe sont supprimés avec ton compte."
     },
     "signedInAs": "Connecté en tant que {{name}}",
     "planChosen": "Offre choisie : {{plan}}",

@@ -103,6 +103,20 @@ Deno.serve(async (req: Request) => {
 
   const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
 
+  // Ein Team mit weiteren Mitgliedern geht nicht nebenbei mit: sein Bestand
+  // gehört dem Inhaber und wäre für alle weg. Erst auflösen oder leeren.
+  // Vor allem anderen, auch vor den Abos: bei diesem Nein ändert sich nichts.
+  // Ohne die Tabelle (42P01, PGRST205) gibt es keine Teams.
+  const noTeams = (e: { code?: string }) => e.code === '42P01' || e.code === 'PGRST205'
+  const team = await admin.from('teams').select('id').eq('owner_id', userId).maybeSingle()
+  const others = team.data ? await admin.from('team_members').select('user_id').eq('team_id', team.data.id).neq('user_id', userId) : null
+  const teamError = team.error ?? others?.error
+  if (teamError && !noTeams(teamError)) {
+    console.error('delete-account: Team', teamError.message)
+    return json(req, { error: 'delete_failed' }, 500)
+  }
+  if (others?.data?.length) return json(req, { error: 'team_has_members' }, 409)
+
   // Laufende Abos ZUERST beenden (R11.10). Die Freischaltungszeile fällt mit
   // dem Konto, das Abo bei Stripe nicht: es buchte weiter ab, ohne dass der
   // Mensch noch an das Kundenportal käme. Gelingt das Beenden nicht, wird

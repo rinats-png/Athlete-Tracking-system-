@@ -160,6 +160,10 @@ export function AccountPanel() {
           <div className="panel mt-3 space-y-3 border border-critical p-3" role="alertdialog">
             <p className="text-[13px] font-semibold">{t('auth.deleteConfirmTitle')}</p>
             <p className="text-[12px] text-ink-secondary">{t('auth.deleteConfirmBody')}</p>
+            {billing.enabled && <p className="text-[12px] text-ink-secondary" data-testid="delete-subscription">{t('auth.deleteSubscription')}</p>}
+            {billing.coach?.team?.role === 'owner' && billing.coach.team.members.length > 1 && (
+              <p className="text-[12px] font-semibold" data-testid="delete-team">{t('auth.deleteFailed.team')}</p>
+            )}
             {othersHere() && <p className="text-[12px] text-ink-secondary">{t('sync.foreign.accountStays')}</p>}
             {deleteError && (
               <p role="alert" className="text-[12px] text-critical">

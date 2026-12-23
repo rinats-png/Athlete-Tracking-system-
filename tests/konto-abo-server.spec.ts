@@ -35,7 +35,7 @@ async function load(name: string, params: string[]) {
 }
 
 /** Eine Function mit Bestand beim Anbieter und in der Datenbank. */
-async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk', authErrors = 0, authGone = false }) {
+async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk', authErrors = 0, authGone = false, teamOthers = 0, noTeamTable = false }) {
   const stripe = new Map(subs.map((s) => [s.id, { ...s }]))
   const calls: string[] = []
   const logged: Record<string, unknown>[] = []
@@ -65,7 +65,9 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     for (const m of ['update', 'upsert', 'delete']) chain[m] = () => { write = m; return chain }
     chain.maybeSingle = () => { single = true; return chain }
     chain.then = (done: (v: unknown) => unknown) => done(
-      table === 'security_events' ? { data: (name === 'delete-account' ? logged.length > 0 : deletedHere ?? userGone) ? [{ id: 1 }] : [], error: null }
+      table === 'teams' ? (noTeamTable ? { data: null, error: { code: 'PGRST205', message: 'fehlt' } } : { data: teamOthers ? { id: 't1' } : null, error: null })
+        : table === 'team_members' ? { data: Array.from({ length: teamOthers }, (_, i) => ({ user_id: `m${i}` })), error: null }
+        : table === 'security_events' ? { data: (name === 'delete-account' ? logged.length > 0 : deletedHere ?? userGone) ? [{ id: 1 }] : [], error: null }
         : write === 'upsert' ? { error: userGone ? foreignKey : null }
         : write ? { data: [], error: null }
           : { data: single ? null : rows, error: null })
@@ -210,6 +212,19 @@ test.describe('Fremdes im selben Stripe-Konto', () => {
     expect(f.status()).toEqual({ sub_fremd: 'active', sub_alt: 'canceled', sub_neu: 'canceled' })
     expect(f.logged.map((l) => l.p_event)).toEqual(['account_deleted'])
     expect(JSON.stringify(f.logged), 'nur der Fingerabdruck').not.toContain('"u1"')
+  })
+})
+
+test.describe('Teaminhaber', () => {
+  test('mit weiteren Mitgliedern wird nichts angefasst, auch kein Abo', async () => {
+    const f = await run('delete-account', { teamOthers: 1, subs: [sub('sub_1', 'active')], rows: [row('sub_1', 'active')] })
+    const answer = await remove(f.serve)
+    expect([answer.status, await answer.json()]).toEqual([409, { error: 'team_has_members' }])
+    expect([f.state.deleted, f.status()]).toEqual([false, { sub_1: 'active' }])
+  })
+
+  test('ohne Teamtabellen wird wie bisher gelöscht', async () => {
+    expect((await remove((await run('delete-account', { noTeamTable: true })).serve)).status).toBe(200)
   })
 })
 

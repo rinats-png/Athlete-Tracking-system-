@@ -7271,13 +7271,15 @@
     "deleteConfirmTitle": "Delete account and all data?",
     "deleteConfirmBody": "The account, the server copy and all measurements will be removed. Clients you manage without their own account are deleted too; clients with their own account keep their data. This step cannot be undone.",
     "deleteConfirm": "Delete permanently",
+    "deleteSubscription": "A running subscription ends immediately. Time you have already paid for is not refunded pro rata.",
     "deleteFailed": {
       "not_configured": "No service is configured for this build; there is nothing on a server to delete.",
       "offline": "No connection. Please try again later.",
       "unauthorized": "The session has expired. Please sign in again and retry.",
       "failed": "Deletion failed. Your account still exists. Please try again.",
       "billing": "A subscription could not be ended reliably, so nothing was deleted yet. Your account still exists. Please try again later.",
-      "partial": "Only partly deleted: your data on the server has been removed, your sign-in account still exists. Please delete once more. Sync is switched off on this device."
+      "partial": "Only partly deleted: your data on the server has been removed, your sign-in account still exists. Please delete once more. Sync is switched off on this device.",
+      "team": "You lead a team with other members, so your account cannot be deleted like this. First remove the members or dissolve the team. The athletes in the team’s data are deleted with your account."
     },
     "signedInAs": "Signed in as {{name}}",
     "planChosen": "Chosen tier: {{plan}}",
