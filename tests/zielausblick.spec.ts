@@ -163,6 +163,22 @@ test.describe('Zielanzeige: behobene Fehler', () => {
     await expect(page.getByTestId('goal-certainty')).toHaveCount(0)
   })
 
+  test('was gemessen wurde steht am Ergebnis; ohne passende Trainingsinhalte sagt der Abschnitt das', async ({ page }) => {
+    await zeige(page, series('reaction_simple_tap', [250]), { reaction_simple_tap: 200 }, 'reaction_simple_tap-0')
+    await expect(page.getByTestId('result-measures')).not.toBeEmpty()
+    await expect(page.getByTestId('outlook-training')).toContainText('keine Trainingsinhalte')
+    await expect(page.getByTestId('outlook-training').getByRole('link')).toHaveCount(0)
+  })
+
+  test('ohne jede Vergleichsgruppe: Erklärung da, keine leere Stufenskala, Absage höchstens einmal', async ({ page }) => {
+    await zeige(page, series('farmers_carry', [40, 41]), { farmers_carry: 60 }, 'farmers_carry-1')
+    await expect(page.getByTestId('result-measures')).toContainText('Was diese Kennzahl ist', { ignoreCase: true })
+    await expect(page.getByTestId('development-retest')).toBeVisible()
+    const text = await page.locator('main').innerText()
+    expect(text).not.toMatch(/Schwach\s+Durchschnitt/)
+    expect((text.match(/keine belastbare Referenz|keine publizierte Vergleichsgruppe|Keine belastbare Gesellschaftsreferenz/g) ?? []).length).toBeLessThanOrEqual(1)
+  })
+
   test('lange Zeiten stehen als Minuten und Sekunden', async ({ page }) => {
     await zeige(page, series('plank_hold', [90]), { plank_hold: 120 }, 'plank_hold-0')
     await expect(page.getByText(/2:00/)).toBeVisible()

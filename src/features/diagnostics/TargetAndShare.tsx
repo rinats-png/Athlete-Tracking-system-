@@ -62,18 +62,17 @@ export function TargetPanel({
 }
 
 /** Was eine abgeleitete Kennzahl ist — zwei Sätze, keine medizinische Aussage (§82). */
-export function MetricMeaning({ metricKey }: { metricKey: string | null }) {
+export function MetricMeaning({ description, metricKey }: { description: string; metricKey: string | null }) {
   const { t, i18n } = useTranslation()
-  if (!metricKey) return null
+  // Die Testbeschreibung aus dem Katalog steht immer; die Erklärung der
+  // Kennzahl nur, wo eine hinterlegt ist (kein Schlüsselname als Text).
   const key = `metricMeaning.${metricKey}`
-  // Ohne hinterlegte Erklärung bleibt der Abschnitt weg — der Schlüsselname
-  // als Text wäre schlimmer als keine Erklärung.
-  if (!i18n.exists(key)) return null
 
   return (
-    <div className="border-t border-line px-4 py-3">
+    <div className="mt-3" data-testid="result-measures">
       <span className="label-tag">{t('result.metricTitle')}</span>
-      <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary">{t(key)}</p>
+      <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">{description}</p>
+      {metricKey && i18n.exists(key) && <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary">{t(key)}</p>}
     </div>
   )
 }

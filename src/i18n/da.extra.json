@@ -7256,6 +7256,7 @@
     "training": {
       "title": "Træn på egen hånd",
       "hint": "Ingen træningsanbefaling: KYDON udleder hverken øvelser eller belastning af et testresultat. Her finder du indhold om det, testen måler; du vælger og indstiller selv.",
+        "none": "KYDON har intet træningsindhold til det, denne test måler.",
       "search": "Se {{focus}}"
     },
     "reliability": {

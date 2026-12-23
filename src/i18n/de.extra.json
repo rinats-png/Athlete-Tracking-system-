@@ -7256,6 +7256,7 @@
     "training": {
       "title": "Selbst trainieren",
       "hint": "Keine Trainingsempfehlung: Aus einem Testergebnis leitet KYDON weder Übungen noch Belastung ab. Hier findest du Inhalte zu dem, was dieser Test misst; auswählen und einstellen kannst du selbst.",
+        "none": "Zu dem, was dieser Test misst, hat KYDON keine Trainingsinhalte.",
       "search": "{{focus}} ansehen"
     },
     "reliability": {
