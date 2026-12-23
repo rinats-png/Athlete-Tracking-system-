@@ -138,13 +138,13 @@ export function RadarProfile({
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-3 px-4 pt-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-3">
         <span className="label-tag">{axisUnit}</span>
         <Button
           variant="ghost"
           size="sm"
           // Bedienelement: auf Papier hat ein Umschalter nichts verloren.
-          className="no-print"
+          className="no-print h-auto min-h-11 min-w-0 whitespace-normal [overflow-wrap:anywhere]"
           onClick={() => setView(view === 'chart' ? 'table' : 'chart')}
         >
           {view === 'chart' ? <Table2 size={14} aria-hidden /> : <RadarIcon size={14} aria-hidden />}

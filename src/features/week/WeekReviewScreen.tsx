@@ -9,6 +9,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { testThumbImage } from '@/data/testImages'
+import { comparedToText } from '@/features/shared/comparedTo'
 import { useLocale } from '@/features/shared/useLocale'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -74,7 +75,7 @@ export function WeekReviewScreen() {
             {win ? (
               <>
                 <p className="mt-2 text-[19px] leading-tight font-semibold text-ink hyphens-auto [overflow-wrap:anywhere]">{name(win.slug)}</p>
-                <p className="mt-1 text-[13.5px] leading-snug text-ink-secondary">{formatChange(win.slug, win.report, locale)} · {t('week.win.beyond', { limit: formatLimit(win.slug, win.report, locale) })}</p>
+                <p className="mt-1 text-[13.5px] leading-snug text-ink-secondary">{formatChange(win.slug, win.report, locale)} {comparedToText(t, win.report)} · {t('week.win.beyond', { limit: formatLimit(win.slug, win.report, locale) })}</p>
                 <InfoNote text={t('week.win.note')} />
               </>
             ) : (

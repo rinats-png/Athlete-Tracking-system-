@@ -1046,7 +1046,9 @@
       "better": "pour l'instant plutôt mieux",
       "worse": "pour l'instant plutôt moins bien",
       "mixed": "pas encore d'image claire"
-    }
+    },
+    "changeFirstLatest": "Dernière et première",
+    "trendAll": "Tendance, toutes les mesures"
   },
   "result": {
     "modelPercentile": "Estimation par modèle à partir de la moyenne et de l’écart type",
@@ -7119,7 +7121,7 @@
   },
   "flags": {
     "personal_best": "Nouveau record personnel",
-    "personal_best_change": "Nouveau record personnel — auparavant {{previous}}, {{change}}",
+    "personal_best_change": "Nouveau record — ancien record {{previous}}, {{change}} par rapport à lui",
     "significant_improvement": "Amélioration au-delà de ta variation habituelle : {{change}}",
     "significant_regression": "Recul au-delà de ta variation habituelle : {{change}}",
     "insufficient_data": "Première mesure de ce test",

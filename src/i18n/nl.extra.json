@@ -1046,7 +1046,9 @@
       "better": "voorlopig eerder beter",
       "worse": "voorlopig eerder slechter",
       "mixed": "nog geen duidelijk beeld"
-    }
+    },
+    "changeFirstLatest": "Laatste t.o.v. eerste",
+    "trendAll": "Verloop, alle metingen"
   },
   "result": {
     "modelPercentile": "Modelschatting op basis van gemiddelde en spreiding",
@@ -7119,7 +7121,7 @@
   },
   "flags": {
     "personal_best": "Nieuw persoonlijk record",
-    "personal_best_change": "Nieuw persoonlijk record — eerder {{previous}}, {{change}}",
+    "personal_best_change": "Nieuw record — vorig record {{previous}}, {{change}} daartegenover",
     "significant_improvement": "Verbetering boven je gebruikelijke variatie: {{change}}",
     "significant_regression": "Achteruitgang boven je gebruikelijke variatie: {{change}}",
     "insufficient_data": "Eerste meting van deze test",

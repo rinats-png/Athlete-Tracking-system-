@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Printer } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { comparedToText } from '@/features/shared/comparedTo'
 import { useLocale } from '@/features/shared/useLocale'
 import { RuleStatusNote } from '@/features/report/RuleStatusNote'
 import { ratingContextOf } from '@/features/shared/profileContext'
@@ -158,9 +159,9 @@ export function OnePagerScreen() {
             <thead role="rowgroup">
               <tr role="row" className="border-b border-line text-left">
                 <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[22%]">{t('onePager.measured')}</th>
-                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[12%]">{t('onePager.value')}</th>
-                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[40%]">{t('onePager.rating')}</th>
-                <th role="columnheader" className="py-1 !text-right font-semibold">{t('onePager.change')}</th>
+                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[11%]">{t('onePager.value')}</th>
+                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[30%]">{t('onePager.rating')}</th>
+                <th role="columnheader" className="py-1 !text-right font-semibold sm:w-[37%]">{t('onePager.change')}</th>
               </tr>
             </thead>
             <tbody role="rowgroup">
@@ -185,7 +186,7 @@ export function OnePagerScreen() {
                     <td role="cell" data-label={t('onePager.change')} className="py-1 text-right text-ink-secondary max-sm:text-left">
                       {change.verdict === 'first'
                         ? t('onePager.noChange')
-                        : `${formatChange(result.testSlug, change, locale)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
+                        : `${formatChange(result.testSlug, change, locale)} ${comparedToText(t, change)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
                     </td>
                   </tr>
                 )

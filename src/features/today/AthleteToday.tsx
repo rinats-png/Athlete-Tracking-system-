@@ -7,6 +7,7 @@ import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
 import { catchUpOccurrences, occurrences, openOccurrencesOn } from '@/domain/trainingBlock'
 import { sessionThumbImage } from '@/data/visuals'
+import { comparedToText } from '@/features/shared/comparedTo'
 import { useLocale } from '@/features/shared/useLocale'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -239,7 +240,7 @@ function TodayWithData() {
                   key={c.slug}
                   testId={`change-${c.slug}`}
                   title={testName(c.slug)}
-                  sub={<DirectionNote slug={c.slug} short />}
+                  sub={<><DirectionNote slug={c.slug} short /><span className="block" data-testid={`change-base-${c.slug}`}>{comparedToText(t, c.report)}</span></>}
                   value={
                     // Etikett unter der Zahl: bei 320 px bleibt dem Testnamen die Breite.
                     <span className="inline-flex flex-col-reverse items-end gap-1">
