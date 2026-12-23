@@ -1,7 +1,8 @@
 import type { HealthKeys } from '@/lib/health/crypto'
 import { parseStoredData, type LoadReport } from './schema'
-import { STORAGE_KEY, type StoredData } from './localStore'
+import { readRaw, STORAGE_KEY, type StoredData } from './localStore'
 import type { AppliedEntry } from '@/domain/restore'
+import { fingerprint } from '@/domain/fingerprint'
 import { readOwnership, readSyncOwner, type Ownership } from '@/lib/supabase/syncState'
 
 /**
@@ -195,7 +196,7 @@ async function migrateLegacyBackup(): Promise<BackupRecord | null> {
   const record = await readRecord(legacy)
   legacy.close()
   // Umziehen heisst nicht zuordnen: wem dieser Stand gehört, hat ihm niemand mitgegeben.
-  if (record) await writeBackup(record.data, record.ownership)
+  if (record) await writeBackup(record.data, { ownership: record.ownership })
   await deleteDatabase(LEGACY_DB_NAME)
   return record
 }
@@ -231,8 +232,15 @@ function sameStore(): () => boolean {
  * Zweitschrift schreiben. Schlägt sie fehl, ist das kein Fehler der Sitzung:
  * der `localStorage` trägt den Stand weiter. Der Rückgabewert sagt nur, ob es
  * geklappt hat.
+ *
+ * `ownership`: wem der Stand gehört; ohne Angabe dem, dem der Bestand jetzt gehört.
+ * `over`: der Text im `localStorage`, den dieser Stand überholt ({@link OVERTAKEN}).
+ * `known`: der Vermerk, den dieses Fenster kannte, als der Stand entstand.
+ * `yielding`: trägt die Zweitschrift einen neueren Stand als der `localStorage`, bleibt sie.
  */
-export async function writeBackup(data: StoredData, ownership: Ownership | undefined = readOwnership()): Promise<boolean> {
+export async function writeBackup(data: StoredData, how: { ownership?: Ownership; over?: string | null; known?: string; yielding?: true } = {}): Promise<boolean> {
+  const ownership = 'ownership' in how ? how.ownership : readOwnership()
+  const { over, known } = how
   const stillHere = sameStore()
   const db = await openDb()
   if (!db) return false
@@ -240,12 +248,23 @@ export async function writeBackup(data: StoredData, ownership: Ownership | undef
     try {
       const tx = db.transaction(STORE, 'readwrite')
       const record: BackupRecord = { savedAt: new Date().toISOString(), data, ownership }
-      let written = false
       const store = tx.objectStore(STORE)
-      // Erst wenn die Transaktion läuft: räumt gerade ein anderes Fenster, kommt sie nach seiner.
-      store.count(KEY).onsuccess = () => {
-        written = stillHere()
-        if (written) store.put(record, KEY)
+      let written = false
+      const note = store.get(OVERTAKEN)
+      note.onsuccess = () => {
+        // Erst wenn die Transaktion läuft: räumt gerade ein anderes Fenster, kommt sie nach seiner.
+        if (!stillHere()) return
+        if (over !== undefined) store.put({ text: fingerprint(over), id: known! } satisfies Overtaken, OVERTAKEN)
+        else {
+          // Ein zurückgehaltener Stand, den inzwischen ein anderes Fenster überholt hat: der neuere bleibt.
+          // Der Text allein entscheidet das nicht: Wer eine Eingabe zurücknimmt, speichert ihn von neuem. Die
+          // Uhr auch nicht, sie kann zurückgehen. Wer zurücknimmt, kannte den Vermerk; der Zurückgehaltene nicht.
+          const before = note.result as Overtaken | undefined
+          if (before !== undefined && before.text === fingerprint(readRaw()) && (how.yielding || before.id !== known)) return
+          store.delete(OVERTAKEN)
+        }
+        store.put(record, KEY)
+        written = true
       }
       tx.oncomplete = () => {
         db.close()
@@ -284,20 +303,27 @@ export async function writeBackup(data: StoredData, ownership: Ownership | undef
  * der Seite (pagehide, Tab im Hintergrund) sofort nachgeschrieben.
  */
 export const BACKUP_THROTTLE_MS = 1500
-let pendingBackup: StoredData | null = null
+let pendingBackup: { data: StoredData; known: string | undefined } | null = null
 let backupTimer: ReturnType<typeof setTimeout> | null = null
 let lastBackupAt = Number.NEGATIVE_INFINITY
 let flushHooked = false
+/** Die letzte Zweitschrift trägt einen Vermerk ({@link OVERTAKEN}): Der nächste gespeicherte Stand muss ihn sofort löschen. */
+let noted = false
+/** Der letzte Vermerk, den dieses Fenster gesetzt oder gelesen hat. */
+let known: string | undefined
 
 export function scheduleBackup(data: StoredData): void {
   hookFlush()
-  const now = Date.now()
-  if (backupTimer == null && now - lastBackupAt >= BACKUP_THROTTLE_MS) {
+  // Gedrosselt nach vergangener Zeit, nicht nach der Uhr: Geht die zurück, wartete die Zweitschrift sonst bis zu einer Stunde.
+  const now = performance.now()
+  if (noted || (backupTimer == null && now - lastBackupAt >= BACKUP_THROTTLE_MS)) {
+    noted = false
+    dropPendingBackup()
     lastBackupAt = now
-    void writeBackup(data)
+    void writeBackup(data, { known })
     return
   }
-  pendingBackup = data
+  pendingBackup = { data, known }
   if (backupTimer == null) backupTimer = setTimeout(flushBackup, Math.max(0, BACKUP_THROTTLE_MS - (now - lastBackupAt)))
 }
 
@@ -319,7 +345,7 @@ export const backupOwnerStale = (): boolean => pendingBackup == null && ownerKey
 export function backupOwner(data: StoredData): void {
   const key = ownerKey(readOwnership())
   keptOwner = key
-  void writeBackup(data).then((ok) => {
+  void writeBackup(data, { yielding: true }).then((ok) => {
     if (!ok && keptOwner === key) keptOwner = null
   })
 }
@@ -330,11 +356,11 @@ export function flushBackup(): Promise<boolean> {
     clearTimeout(backupTimer)
     backupTimer = null
   }
-  const data = pendingBackup
-  if (!data) return Promise.resolve(false)
+  const held = pendingBackup
+  if (!held) return Promise.resolve(false)
   pendingBackup = null
-  lastBackupAt = Date.now()
-  return writeBackup(data)
+  lastBackupAt = performance.now()
+  return writeBackup(held.data, { known: held.known })
 }
 
 /**
@@ -342,35 +368,39 @@ export function flushBackup(): Promise<boolean> {
  * Stand entfällt. Für den Fall, dass der `localStorage` ihn nicht mehr
  * aufnimmt (Quote voll) — dann ist die Zweitschrift die einzige Ablage.
  */
-export function backupNow(data: StoredData): Promise<boolean> {
-  hookFlush()
-  pendingBackup = data
-  return flushBackup()
+export async function backupNow(data: StoredData): Promise<boolean> {
+  dropPendingBackup()
+  noted = true
+  known = `${Date.now()}-${Math.random()}`
+  lastBackupAt = performance.now()
+  const ok = await writeBackup(data, { over: readRaw(), known })
+  if (ok) openChannel()?.postMessage(null)
+  return ok
 }
 
 /**
- * Marke «die Zweitschrift ist neuer als der localStorage».
+ * Ob die Zweitschrift den neueren Stand trägt.
  *
  * DER FEHLER, DEN DAS BEHEBT (R11.7): Ist die Quote des `localStorage` voll,
  * scheitert jedes Speichern; der alte Stand bleibt dort stehen, der neue
  * landet nur in IndexedDB. Beim nächsten Start galt der `localStorage` als
  * Wahrheit, die Zweitschrift wurde übergangen — und mit dem nächsten
  * Speichern überschrieben. Jede Eingabe nach Erreichen der Grenze ging so
- * beim Neustart verloren. Die Marke ist wenige Zeichen lang und passt in der
- * Regel noch in den Rest der Quote; sie wird erst gesetzt, wenn die
- * Zweitschrift den neueren Stand sicher hat, und fällt weg, sobald der
- * `localStorage` wieder vollständig schreiben kann.
+ * beim Neustart verloren.
+ *
+ * Der Vermerk stand zuerst im `localStorage` und passte dort nicht mehr hinein,
+ * wenn der bis aufs letzte Zeichen voll war. Jetzt liegt er neben der
+ * Zweitschrift, in derselben Transaktion, und nennt den Fingerabdruck des
+ * Textes, den sie überholt hat. Er gilt nur, solange genau der noch dasteht:
+ * Gelingt ein späteres Speichern, ist er hinfällig.
  */
-const NEWER_KEY = 'kydon.data.backupNewer'
-
-export function markBackupNewer(): boolean {
-  try {
-    localStorage.setItem(NEWER_KEY, new Date().toISOString())
-    return true
-  } catch {
-    return false
-  }
+const OVERTAKEN = 'overtaken'
+interface Overtaken {
+  text: string
+  id: string
 }
+/** So stand der Vermerk bis zum 23.12.2026 im `localStorage`. */
+const NEWER_KEY = 'kydon.data.backupNewer'
 
 export function clearBackupNewer(): void {
   try {
@@ -380,12 +410,38 @@ export function clearBackupNewer(): void {
   }
 }
 
-export function isBackupNewer(): boolean {
+/** `raw`: der Text im `localStorage`, bevor beim Laden etwas daran geändert wurde. */
+export async function isBackupNewer(raw: string | null): Promise<boolean> {
   try {
-    return localStorage.getItem(NEWER_KEY) != null
+    if (localStorage.getItem(NEWER_KEY) != null) return true
   } catch {
     return false
   }
+  const over = await readSnapshot<Overtaken>(OVERTAKEN)
+  if (over == null || over.text !== fingerprint(raw)) return false
+  known = over.id
+  noted = true
+  return true
+}
+
+/**
+ * Die anderen Fenster erfahren, dass der neueste Stand nur noch in der
+ * Zweitschrift steht. Am `localStorage` sehen sie es nicht, denn der ändert
+ * sich nicht: Ohne das schriebe das nächste seinen älteren Stand darüber.
+ */
+const CHANNEL = 'kydon.backup'
+let channel: BroadcastChannel | null = null
+const openChannel = () => (channel ??= typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(CHANNEL))
+
+export function onBackupNewer(take: () => void): () => void {
+  const here = openChannel()
+  const heard = () => {
+    // Was dieses Fenster noch zurückhält, ist damit überholt.
+    dropPendingBackup()
+    take()
+  }
+  here?.addEventListener('message', heard)
+  return () => here?.removeEventListener('message', heard)
 }
 
 /**
