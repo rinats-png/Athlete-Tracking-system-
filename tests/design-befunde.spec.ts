@@ -13,7 +13,8 @@ const series = (slug: string, values: number[], over: Record<string, unknown> = 
     context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }, photo: null, createdAt: at(i), ...over,
   }) as unknown as StoredResult)
 const JUMP = 'countermovement_jump'
-const GRIP = { metrics: { gripKg: 52 } }
+// Griffkraft hat erst mit der Haltung (sitzend) eine Vergleichsgruppe.
+const GRIP = { metrics: { gripKg: 52 }, values: { posture: 1 } }
 
 async function open(page: Page, url: string, results: StoredResult[], profile: Record<string, unknown> = {}) {
   await resetState(page)
