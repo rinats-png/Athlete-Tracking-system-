@@ -55,7 +55,9 @@ test.describe('Logik', () => {
     const ids = WHATS_NEW.map((r) => r.id)
     expect(new Set(ids).size).toBe(ids.length)
     for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'sv', 'nb', 'da']) {
-      const items = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf-8')).whatsNew.items as Record<string, string>
+      // Die Texte liegen im Hauptteil (Dialog auf der Startseite), neue dürfen noch im Zusatzteil stehen.
+      const lies = (datei: string) => (JSON.parse(readFileSync(`src/i18n/${datei}.json`, 'utf-8')).whatsNew?.items ?? {}) as Record<string, string>
+      const items = { ...lies(`${lang}.extra`), ...lies(lang) }
       for (const r of WHATS_NEW) for (const k of r.items) expect(items[k], `${lang}.${k}`).toBeTruthy()
     }
   })

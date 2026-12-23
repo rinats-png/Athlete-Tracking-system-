@@ -400,45 +400,6 @@
     "sameAs": "Zoals {{tier}}, met meer atleten en meer trainers in het team.",
     "promiseMeasure": "Meten en evalueren kost niets. Je betaalt voor context, vooruitzicht en de begeleiding van meerdere atleten — niet voor toegang tot je eigen waarden.",
     "promiseHistory": "Als een pakket afloopt, blijft je bestand volledig. Er wordt niets verwijderd, niets geblokkeerd, de export blijft open.",
-    "feature": {
-      "card": "Performance card om te delen",
-      "coachProof": "Effectbewijs — laat zien dat je begeleiding werkt",
-      "csvImport": "Bestaande tabellen inlezen",
-      "errorBand": "Meetfout en het oordeel of een verandering echt is",
-      "export": "Volledige export, altijd en kosteloos",
-      "forecast": "Vormprognose naar een datum, met onzekerheidsband",
-      "groupTest": "Groepstestmodus voor een hele testdag",
-      "heatmap": "Groepsheatmap",
-      "history": "Je eigen verloop, onbeperkt aantal metingen",
-      "measure": "Alle tests met protocol en omstandigheden",
-      "multiAthlete": "Tot drie atleten in één account",
-      "multiCoach": "Meer trainers in het team — hetzelfde bestand, één telling",
-      "ownProfile": "Zes assen tegen je eigen beste prestatie",
-      "percentile": "Percentiel waar een onderbouwde referentie bestaat",
-      "plusForAthletes": "Jouw atleten krijgen Plus zonder zelf te betalen",
-      "reminders": "Hermeetdata en agendabestand",
-      "reportPdf": "Drukklaar rapport",
-      "requirementGap": "Welke as voor jouw discipline het meest oplevert",
-      "seasonPlan": "Controlepunten tot aan de wedstrijd",
-      "sync": "Automatische synchronisatie: back-up en al je apparaten",
-      "targetStandards": "Streefwaarden van de concrete toelatingstest",
-      "unlimitedReports": "Rapporten zonder limiet",
-      "whiteLabel": "Eigen logo op het rapport",
-      "yearReview": "Jaaroverzicht",
-      "diaryLight": "Dagboek light: gewicht, slaap, energie, sessies",
-      "diaryFull": "Volledig dagboek: slaapkwaliteit, stress, spierpijn, stappen, therapietrouw, notitie",
-      "trainingLog": "Trainingslog met sets, e1RM en spiervolume",
-      "loadMonitoring": "Belasting: weekbelasting, verhouding 7:28, blokvergelijking",
-      "nutrition": "Voeding: maaltijden, macro's, referentieverbruik, Open Food Facts",
-      "decisionLog": "Beslissingslog met effectcontrole",
-      "cockpit": "Cockpit met signalen en instelbare drempels",
-      "health": "Gezondheidslaag: laboratoriumverloop, klachten, cyclus, medicatie (art. 9)",
-      "peakWeek": "Peak Week als logboek",
-      "sportModule": "De kerncijfers van je eigen sport op één plek",
-      "durability": "Vermoeidheidsresistentie: fris tegenover vermoeid, uit je tests, in het verloop",
-      "sportAnalysis": "HYROX- en vechtsportanalyse: loopverval, stations, rondes",
-      "runAnalysis": "Hardlopen: import uit Strava of Garmin, vorm, voorspellingen"
-    },
     "coachUpgrade": "Ga je over je niveau heen, dan blijf je gewoon meten: je krijgt veertien dagen respijt, en overstappen kost alleen het naar rato berekende verschil voor de rest van het jaar.",
     "founder": "Oprichtersprijs: {{percent}}% korting op het eerste jaar van elk trainersniveau — voor de eerste {{count}} trainers.",
     "switchTo": "Overstappen naar {{plan}}"
@@ -536,7 +497,6 @@
     "forRounds_other": "voor {{count}} rondes"
   },
   "coachDash": {
-    "title": "Trainersgedeelte",
     "intro": "Eén rij per atleet, gesorteerd op wie aandacht nodig heeft. De lijst moet het werk bepalen, niet het alfabet.",
     "athletes": "Atleten",
     "thisMonth": "Testsessies deze maand",
@@ -627,9 +587,6 @@
       "solo": "Eén dossier voor jou alleen. Geen wisselaar, geen gegevens van anderen.",
       "coach": "Meerdere atleten op dit apparaat, te wisselen vanuit de kop. Elk heeft een eigen dossier, historie en rapporten."
     },
-    "athletes": "Atleten",
-    "addAthlete": "Atleet toevoegen",
-    "unnamed": "Naamloos",
     "nameOf": "Naam van {{name}}",
     "active": "Actief",
     "select": "Wisselen",
@@ -667,13 +624,6 @@
     },
     "importTarget": "Importeren voor",
     "filter": {
-      "search": "Atleten zoeken",
-      "sport": "Sport",
-      "allSports": "Alle sporten",
-      "noSport": "Zonder sport",
-      "shown": "{{shown}} van {{total}} getoond",
-      "none": "Niemand past bij de zoekopdracht.",
-      "more": "Nog {{count}} tonen",
       "onlyShown": "Alleen getoonde kiezen",
       "removeShown": "Getoonde afvinken",
       "showNames": "Namen tonen",
@@ -838,7 +788,6 @@
     "new": "Nieuwe testsessie",
     "newTitle": "Nieuwe testsessie",
     "newIntro": "Kies een sjabloon of stel de tests zelf samen. Rechts zie je welke assen de sessie dekt — een leemte kan later niet worden ingevuld zonder de vergelijking te vertekenen.",
-    "all": "Alle sessies",
     "count_one": "{{count}} sessie",
     "count_other": "{{count}} sessies",
     "back": "Naar diagnostiek",
@@ -1151,10 +1100,7 @@
     "notifyOn": "Systeemmeldingen zijn toegestaan",
     "notifyDenied": "Systeemmeldingen zijn voor deze site geblokkeerd. Alleen de browserinstellingen kunnen dat wijzigen.",
     "notifyUnsupported": "Deze browser heeft geen systeemmeldingen.",
-    "notifyLimit": "Deze systeemmelding verschijnt alleen terwijl de app open is. Voor herinneringen bij een gesloten app schakel je hieronder push in.",
-    "notifyTitle": "Hertest verschuldigd",
-    "notifyBody_one": "{{test}} is toe aan een hertest.",
-    "notifyBody_other": "{{count}} tests zijn toe aan een hertest."
+    "notifyLimit": "Deze systeemmelding verschijnt alleen terwijl de app open is. Voor herinneringen bij een gesloten app schakel je hieronder push in."
   },
   "testInfo": {
     "measures": "Wat wordt gemeten?",
@@ -2383,25 +2329,6 @@
     "eyebrow": "Borstband",
     "measuring": "Meten"
   },
-  "whatsNew": {
-    "eyebrow": "Wat is er nieuw",
-    "title": "Nieuw bij KYDON:",
-    "close": "Begrepen",
-    "items": {
-      "search": "Zoeken: het vergrootglas bovenaan vindt sporten, tests, trainingen, plannen en oefeningen, bijvoorbeeld „Norwegian 4×4”, „Cooper” of „Judo”. Of kies wat je wilt trainen: uithoudingsvermogen, VO2max, kracht, krachtuithoudingsvermogen, grijpkracht en meer. Een gevonden training start je direct.",
-      "sensitive": "Gezondheidsgerelateerde gegevens — slaap, stress, hartslag, vetpercentage, klachten — synchroniseert KYDON alleen nog met je uitdrukkelijke toestemming. Zonder blijven ze op het apparaat. Je beslist in je profiel onder ‘Gegevens’.",
-      "account": "Account en synchronisatie: KYDON synchroniseert nu vanzelf met je account. Je gegevens zijn geback-upt op servers in de EU en actueel op al je apparaten. Uitschakelen kan in je profiel — je ziet eerst wat dan niet meer werkt.",
-      "design": "Nieuw ontwerp: matglazen kaarten met lagen, monocijfers voor meetwaarden en rustigere overgangen — licht en donker.",
-      "tests": "Testbibliotheek volgens protocol 1.0: 126 tests in 29 gebieden, elk met doel, opstelling, stappen en beoordeling.",
-      "images": "Foto’s van de testopstellingen in de beschrijvingen in plaats van schetsen.",
-      "fuel": "Nieuw gebied Fuel in de onderste balk: de regel voor jouw discipline (uithouding, vechtsport, teamsport) met bronnen en bewijsbadges, een plan voor een training en voor wedstrijd, jouw zweetverlies en darmgrens.",
-      "tournament": "Toernooidagplanner voor vechtsport: eten en vocht tussen de gevechten.",
-      "supplements": "Informatiepagina over supplementen met bewijs, bronlinks en antidopingwaarschuwing — zonder dosering en zonder merken.",
-      "energy": "Dagboek: nieuw veld “Energie tijdens de training” (1–5) naast voeding en maag-darmklachten.",
-      "protein": "Eiwitbereik nu 1,6–2,2 g/kg per dag (eerder 1,2–2,0).",
-      "pro": "Voeding en Fuel horen bij Pro."
-    }
-  },
   "fuel": {
     "eyebrow": "Fuel",
     "title": "Fuel",
@@ -3421,44 +3348,6 @@
       "line": "{{day}} · {{intent}}",
       "minutes": "ca. {{count}} min werk en rust, zonder warming-up"
     },
-    "intent": {
-      "VO2MAX": "VO₂max",
-      "REPEATED_SPRINT": "Herhaalde sprints",
-      "MAX_STRENGTH": "Maximale kracht",
-      "POWER": "Power",
-      "PLYOMETRIC": "Plyometrie",
-      "AEROBIC_BASE": "Basisconditie",
-      "COMPROMISED_RUNNING": "Lopen onder vermoeidheid",
-      "HYROX_STATIONS": "Hyrox-stations",
-      "GRIP_ENDURANCE": "Grijpuithoudingsvermogen",
-      "FIGHT_SIMULATION": "Gevechtssimulatie",
-      "RACE_REHEARSAL": "Generale repetitie",
-      "THRESHOLD": "Drempel",
-      "REPEATED_HIGH_INTENSITY": "Herhaalde hoge intensiteit",
-      "LONG_ENDURANCE": "Lange duur",
-      "RECOVERY_AEROBIC": "Actief herstel",
-      "RELATIVE_STRENGTH": "Relatieve kracht",
-      "HYPERTROPHY_SUPPORT": "Spieropbouw",
-      "STRENGTH_ENDURANCE": "Krachtuithouding",
-      "ISOMETRIC_STRENGTH": "Isometrische kracht",
-      "ACCELERATION": "Acceleratie",
-      "MAX_SPEED": "Topsnelheid",
-      "AGILITY_COD": "Behendigheid en richtingsveranderingen",
-      "COMBAT_ROUNDS": "Gevechtsrondes",
-      "TAPER_MAINTENANCE": "Taper en behoud",
-      "GPP": "Algemene basis",
-      "METCON": "Metcon",
-      "MOBILITY": "Beweeglijkheid",
-      "PRIMING": "Priming",
-      "STRENGTH_VOLUME": "Krachtvolume"
-    },
-    "block": {
-      "interval": "{{reps}} × {{work}} min werk, {{rec}} min actieve rust, {{min}}–{{max}} % van de maximale hartslag",
-      "sprint": "{{sets}} sets × {{reps}} × {{dist}} m, maximaal, rust hooguit {{rec}} s",
-      "strength": "{{sets}} sets op {{min}}–{{max}} % 1RM. De trainer kiest de oefening.",
-      "strengthOpen": "{{min}}–{{max}} % 1RM, maximale bewegingsintentie. De trainer kiest oefening, sets en herhalingen.",
-      "jumps": "De trainer kiest sprongvormen en omvang."
-    },
     "evidence": {
       "strength": "Bewijs: {{level}}",
       "specificity": "Specificiteit: {{level}}",
@@ -3478,7 +3367,6 @@
       "EXTRAPOLATED": "geëxtrapoleerd"
     },
     "review": {
-      "unreviewed": "Nog niet vakinhoudelijk gecontroleerd",
       "reviewed": "Gecontroleerd door {{name}} op {{date}}"
     },
     "limits": "Grenzen van het bewijs",
@@ -3502,38 +3390,6 @@
     },
     "budget": "Hoge intensiteit: {{used}} van {{max}} trainingen per week (harde rondes tellen mee).",
     "note": "Dit plan is een voorstel uit opgeslagen regels en geen medisch of therapeutisch advies. De trainer past aan en beslist.",
-    "rules": {
-      "vo2_4x4": {
-        "title": "Intervallen 4 × 4 minuten",
-        "limit0": "De sterkte van het bewijs geldt voor de ontwikkeling van VO₂max, niet voor prestaties in de sport.",
-        "limit1": "Direct bewijs voor hybride en vechtsport voor precies deze vorm is laag.",
-        "limit2": "Andere intervalvormen kunnen gelijkwaardig zijn; 4 × 4 is niet algemeen beter."
-      },
-      "rst_30m": {
-        "title": "Herhaalde sprints, 3 sets × 6 × 30 m",
-        "limit0": "Sprints tot 10 seconden, rust tot 60 seconden; leeftijd 14 tot 35 jaar, 2 tot 12 weken.",
-        "limit1": "Meer frequentie, duur, volume of afstand gaf geen aangetoond extra voordeel.",
-        "limit2": "Alleen overgedragen voor hybride; verwant voor grappling (team- en vechtsport), niet direct onderzocht."
-      },
-      "max_strength_80": {
-        "title": "Maximale kracht vanaf 80 % 1RM",
-        "limit0": "Algemeen is het bewijs hoog, bij vechtsport gemiddeld (vrouwen ondervertegenwoordigd). Hier geldt het voorzichtigere niveau.",
-        "limit1": "De bron legt herhalingen, oefening en volgorde niet vast: de keuze van de oefening blijft bij de trainer.",
-        "limit2": "Periodisering zelf is voor het krachteffect niet aangetoond.",
-        "limit3": "Bij duursporters (wielrennen, laag bewijs) verbeterde zware krachttraining efficiëntie en prestatie zonder verandering van de VO₂max; kracht blijft daarom in hybride plannen."
-      },
-      "power_30_70": {
-        "title": "Power op 30 tot 70 % 1RM",
-        "limit0": "Maximale concentrische bewegingsintentie. KYDON legt sets en herhalingen niet vast; de bron noemt geen frequentie.",
-        "limit1": "Bij vechtsport verbeterde krachttraining ook specifieke acties; vrouwen ondervertegenwoordigd."
-      },
-      "plyo_combat": {
-        "title": "Plyometrie in de vechtsport",
-        "limit0": "De steekproeven waren vooral mannelijk en grotendeels jonger dan 18; geen automatische overdracht naar vrouwen, masters of elite.",
-        "limit1": "Geen effect op lichaams-, vet- of spiermassa.",
-        "limit2": "De bron legt sprongvormen, contacten en opbouw niet vast: de trainer kiest ze."
-      }
-    },
     "hint": {
       "title": "Over het bewijs",
       "concurrent": "Kracht en harde duur liggen op aparte dagen voor zover de week het toelaat. Een vaste volgorde is niet aangetoond. Bij gelijktijdig trainen zagen we een klein nadeel voor beenkracht bij mannen, niet bij vrouwen; daar volgt hier geen regel naar geslacht uit.",
@@ -3546,7 +3402,6 @@
       "toBlock": "Naar het actieve blok",
       "pauses": "Je huidige plan wordt gepauzeerd. Je vindt het onder ‘Gepauzeerde plannen’ en kunt het daar hervatten."
     },
-    "openSession": "Open training: intentie zonder onderbouwde dosis",
     "supervision": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 alleen trainen onder deskundig toezicht en met zuivere techniek. Geen maximale pogingen alleen."
   },
   "block": {
@@ -3584,12 +3439,6 @@
       "title": "Blokrapport",
       "count": "{{done}} van {{planned}} geplande trainingen afgerond",
       "noMetrics": "Dit blok heeft geen meting aan het einde.",
-      "missing": "Geen meting aan het einde van het blok vastgelegd.",
-      "open": "De meting aan het einde van het blok moet nog.",
-      "better": "Verbetering van {{change}}, boven de meetfout (aangetoond vanaf {{limit}}).",
-      "worse": "Verslechtering van {{change}}, boven de meetfout (aangetoond vanaf {{limit}}).",
-      "noise": "Verandering van {{change}}, binnen de meetfout (aangetoond vanaf {{limit}}). Een verandering is niet aangetoond.",
-      "unknown": "De meetfout is nog niet bekend, de verandering is niet te duiden.",
       "note": "Het rapport zet plan en meting naast elkaar. Het zegt niet of het plan een verandering veroorzaakte."
     },
     "close": "Blok afsluiten",
@@ -3910,7 +3759,6 @@
     },
     "evNote": "Naast de trainingen: wedstrijd, testdagen, diagnostische afspraken en hermetingen die aan de beurt zijn.",
     "time": {
-      "at": "{{time}} uur",
       "none": "hele dag",
       "clear": "Zonder tijd",
       "occurrence": "Tijd van deze training",
@@ -3932,10 +3780,7 @@
       "unsupported": "Dit apparaat kan geen meldingen tonen vanuit de browser. Gebruik de export naar de agenda met alarm.",
       "askPermission": "Meldingen toestaan",
       "pushLink": "Push instellen",
-      "icsNote": "“Naar agenda” neemt tijd en herinnering mee. De export is een momentopname: exporteer opnieuw na wijzigingen in KYDON. Wijzigingen in de agenda komen niet terug in KYDON.",
-      "notifyTitle": "Training vandaag",
-      "notifyBody": "Vandaag staat een training gepland.",
-      "notifyBodyAt": "Training om {{time}} uur."
+      "icsNote": "“Naar agenda” neemt tijd en herinnering mee. De export is een momentopname: exporteer opnieuw na wijzigingen in KYDON. Wijzigingen in de agenda komen niet terug in KYDON."
     },
     "sync": {
       "title": "Plan gewijzigd sinds de laatste export",
@@ -3946,7 +3791,6 @@
     }
   },
   "own": {
-    "tag": "Eigen training",
     "title": "Eigen plan maken",
     "intro": "Maak een leeg plan en voeg je trainingen met de hand toe.",
     "note": "Eigen trainingen zijn jouw beslissing. KYDON onderbouwt ze niet en toetst ze niet aan studies.",
@@ -4200,7 +4044,6 @@
     "loading": "Bibliotheek wordt geladen …",
     "notFound": "Niet gevonden",
     "notFoundBody": "Dit item bestaat niet in de bibliotheek.",
-    "unreviewed": "Nog niet vakinhoudelijk gecontroleerd – testfase. Doseringen komen uit regels die nog geen review heeft goedgekeurd. Overleg bij twijfel met een trainer.",
     "filter": {
       "pattern": "Bewegingspatroon",
       "equipment": "Materiaal",
@@ -4365,9 +4208,6 @@
       "time_s": "Tijd (s)",
       "work_s_or_reps": "Werktijd of herhalingen"
     },
-    "restS": "Rust {{s}} s",
-    "minutes": "{{n}} min",
-    "sessionTag": "Bibliotheekplan",
     "why": {
       "plan": "Uit het bibliotheekplan \"{{plan}}\", planversie {{version}}.",
       "rule": "Dosis binnen de grenzen van methoderegel {{rule}}.",
@@ -4668,13 +4508,10 @@
     "filter": "Voor {{sport}}"
   },
   "look": {
-    "info": "Meer info",
     "today": {
       "label": "Vandaag in je plan",
       "go": "Aan de slag",
-      "toPlan": "Naar het plan",
-      "missed": "gemist · inhalen?",
-      "percentile": "Percentiel {{score}}"
+      "toPlan": "Naar het plan"
     },
     "hub": {
       "catchUp": "inhalen",

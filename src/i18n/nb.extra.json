@@ -400,45 +400,6 @@
     "sameAs": "Som {{tier}}, med flere utøvere og flere trenere i teamet.",
     "promiseMeasure": "Å måle og vurdere koster ingenting. Du betaler for sammenheng, framsyn og oppfølging av flere utøvere — ikke for tilgang til dine egne verdier.",
     "promiseHistory": "Når et nivå tar slutt, er dataene dine fortsatt komplette. Ingenting slettes, ingenting låses, eksporten står åpen.",
-    "feature": {
-      "card": "Performance card til deling",
-      "coachProof": "Effektbevis — vis at oppfølgingen din virker",
-      "csvImport": "Les inn eksisterende tabeller",
-      "errorBand": "Måleusikkerhet og vurderingen av om en endring er reell",
-      "export": "Fullstendig eksport, når som helst og gratis",
-      "forecast": "Formprognose til en dato, med usikkerhetsbånd",
-      "groupTest": "Gruppetestmodus for en hel testdag",
-      "heatmap": "Gruppens varmekart",
-      "history": "Din egen historikk, ubegrenset antall målinger",
-      "measure": "Alle tester med protokoll og betingelser",
-      "multiAthlete": "Opptil tre utøvere på én konto",
-      "multiCoach": "Flere trenere i teamet — samme register, én telling",
-      "ownProfile": "Seks akser mot din egen bestenotering",
-      "percentile": "Persentil der det finnes en dokumentert referanse",
-      "plusForAthletes": "Utøverne dine får Plus uten å betale selv",
-      "reminders": "Retestdatoer og kalenderfil",
-      "reportPdf": "Utskriftsklar rapport",
-      "requirementGap": "Hvilken akse som gir din øvelse mest",
-      "seasonPlan": "Kontrollpunkter fram til konkurransen",
-      "sync": "Automatisk synkronisering: sikkerhetskopi og alle enhetene dine",
-      "targetStandards": "Målverdier for det aktuelle opptakstesten",
-      "unlimitedReports": "Rapporter uten tak",
-      "whiteLabel": "Egen logo i rapporten",
-      "yearReview": "Året som gikk",
-      "diaryLight": "Dagbok light: vekt, søvn, energi, økter",
-      "diaryFull": "Full dagbok: søvnkvalitet, stress, stølhet, skritt, etterlevelse, notat",
-      "trainingLog": "Treningslogg med sett, e1RM og muskelvolum",
-      "loadMonitoring": "Belastning: ukesbelastning, forhold 7:28, blokksammenligning",
-      "nutrition": "Ernæring: måltider, makroer, referanseforbruk, Open Food Facts",
-      "decisionLog": "Beslutningslogg med effektsjekk",
-      "cockpit": "Cockpit med signaler og justerbare terskler",
-      "health": "Helsedel: laboratorieforløp, symptomer, syklus, legemidler (art. 9)",
-      "peakWeek": "Peak Week som logg",
-      "sportModule": "Nøkkeltallene i din egen idrett på ett sted",
-      "durability": "Tretthetsresistens: uthvilt mot sliten, fra testene dine, over tid",
-      "sportAnalysis": "HYROX- og kampsportanalyse: tempofall, stasjoner, runder",
-      "runAnalysis": "Løping: import fra Strava eller Garmin, form, prognoser"
-    },
     "coachUpgrade": "Går du over nivået ditt, kan du fortsette å måle: Du får fjorten dagers frist, og byttet koster bare den forholdsmessige differansen for resten av året.",
     "founder": "Grunnleggerpris: {{percent}} % rabatt på det første året av hvert trenernivå — for de første {{count}} trenerne.",
     "switchTo": "Bytt til {{plan}}"
@@ -536,7 +497,6 @@
     "forRounds_other": "for {{count}} runder"
   },
   "coachDash": {
-    "title": "Trenerområde",
     "intro": "Én rad per utøver, sortert etter hvem som trenger oppmerksomhet. Listen skal styre arbeidet, ikke alfabetet.",
     "athletes": "Utøvere",
     "thisMonth": "Testøkter denne måneden",
@@ -627,9 +587,6 @@
       "solo": "Én journal for deg alene. Ingen veksler, ingen andres data.",
       "coach": "Flere utøvere på denne enheten, byttbare fra toppen. Hver har egen journal, historikk og rapporter."
     },
-    "athletes": "Utøvere",
-    "addAthlete": "Legg til utøver",
-    "unnamed": "Uten navn",
     "nameOf": "Navn på {{name}}",
     "active": "Aktiv",
     "select": "Bytt",
@@ -667,13 +624,6 @@
     },
     "importTarget": "Importer for",
     "filter": {
-      "search": "Søk etter utøvere",
-      "sport": "Idrett",
-      "allSports": "Alle idretter",
-      "noSport": "Uten idrett",
-      "shown": "Viser {{shown}} av {{total}}",
-      "none": "Ingen passer til søket.",
-      "more": "Vis {{count}} til",
       "onlyShown": "Velg bare de viste",
       "removeShown": "Fjern de viste",
       "showNames": "Vis navn",
@@ -838,7 +788,6 @@
     "new": "Ny testøkt",
     "newTitle": "Ny testøkt",
     "newIntro": "Velg en mal eller sett sammen testene selv. Til høyre ser du hvilke akser økten dekker — et gap kan ikke fylles senere uten å forvrenge sammenligningen.",
-    "all": "Alle økter",
     "count_one": "{{count}} økt",
     "count_other": "{{count}} økter",
     "back": "Til testøktene",
@@ -1151,10 +1100,7 @@
     "notifyOn": "Systemvarsler er tillatt",
     "notifyDenied": "Systemvarsler er blokkert for dette nettstedet. Bare nettleserinnstillingene kan endre det.",
     "notifyUnsupported": "Denne nettleseren har ingen systemvarsler.",
-    "notifyLimit": "Dette systemvarselet vises bare mens appen er åpen. For påminnelser når appen er lukket, slå på push nedenfor.",
-    "notifyTitle": "Retest forfalt",
-    "notifyBody_one": "{{test}} er klar for retest.",
-    "notifyBody_other": "{{count}} tester er klare for retest."
+    "notifyLimit": "Dette systemvarselet vises bare mens appen er åpen. For påminnelser når appen er lukket, slå på push nedenfor."
   },
   "testInfo": {
     "measures": "Hva måles?",
@@ -2383,25 +2329,6 @@
     "eyebrow": "Pulsbelte",
     "measuring": "Måler"
   },
-  "whatsNew": {
-    "eyebrow": "Hva er nytt",
-    "title": "Nytt i KYDON:",
-    "close": "Forstått",
-    "items": {
-      "search": "Søk: forstørrelsesglasset øverst finner idretter, tester, økter, planer og øvelser, for eksempel «Norwegian 4×4», «Cooper» eller «Judo». Eller velg hva du vil trene: utholdenhet, VO2max, styrke, styrkeutholdenhet, gripestyrke og mer. En økt du har funnet, starter du direkte.",
-      "sensitive": "Helserelaterte opplysninger — søvn, stress, puls, kroppsfett, plager — synkroniserer KYDON nå bare med ditt uttrykkelige samtykke. Uten blir de på enheten. Du bestemmer i profilen under «Data».",
-      "account": "Konto og synkronisering: KYDON synkroniserer nå av seg selv med kontoen din. Dataene dine er sikret på servere i EU og oppdatert på alle enhetene dine. Du kan slå det av i profilen — først ser du hva som da ikke lenger virker.",
-      "design": "Nytt design: kort av frostet glass med nivåer, monotall for måleverdier og roligere overganger — lyst og mørkt.",
-      "tests": "Testbibliotek etter protokoll 1.0: 126 tester i 29 områder, hver med mål, oppsett, trinn og vurdering.",
-      "images": "Bilder av testoppsettene i beskrivelsene i stedet for skisser.",
-      "fuel": "Nytt område Fuel i nedre felt: regelen for grenen din (utholdenhet, kampsport, lagidrett) med kilder og evidensmerker, en plan for en økt og for konkurranse, svetteraten din og magegrensen din.",
-      "tournament": "Konkurransedagsplanlegger for kampsport: mat og væske mellom kampene.",
-      "supplements": "Informasjonsside om kosttilskudd med evidens, kildelenker og antidopingvarsel — uten dosering og uten merker.",
-      "energy": "Dagbok: nytt felt «Energi under økten» (1–5) ved siden av kosthold og magebesvær.",
-      "protein": "Proteinspenn nå 1,6–2,2 g/kg per dag (tidligere 1,2–2,0).",
-      "pro": "Kosthold og Fuel er en del av Pro."
-    }
-  },
   "fuel": {
     "eyebrow": "Fuel",
     "title": "Fuel",
@@ -3421,44 +3348,6 @@
       "line": "{{day}} · {{intent}}",
       "minutes": "ca. {{count}} min arbeid og pause, uten oppvarming"
     },
-    "intent": {
-      "VO2MAX": "VO₂max",
-      "REPEATED_SPRINT": "Gjentatte sprinter",
-      "MAX_STRENGTH": "Maksimal styrke",
-      "POWER": "Power",
-      "PLYOMETRIC": "Pliometri",
-      "AEROBIC_BASE": "Grunnkondisjon",
-      "COMPROMISED_RUNNING": "Løping under tretthet",
-      "HYROX_STATIONS": "Hyrox-stasjoner",
-      "GRIP_ENDURANCE": "Grepsutholdenhet",
-      "FIGHT_SIMULATION": "Kampsimulering",
-      "RACE_REHEARSAL": "Konkurranseprøve",
-      "THRESHOLD": "Terskel",
-      "REPEATED_HIGH_INTENSITY": "Gjentatt høy intensitet",
-      "LONG_ENDURANCE": "Lang utholdenhet",
-      "RECOVERY_AEROBIC": "Aktiv restitusjon",
-      "RELATIVE_STRENGTH": "Relativ styrke",
-      "HYPERTROPHY_SUPPORT": "Muskelbygging",
-      "STRENGTH_ENDURANCE": "Styrkeutholdenhet",
-      "ISOMETRIC_STRENGTH": "Isometrisk styrke",
-      "ACCELERATION": "Akselerasjon",
-      "MAX_SPEED": "Toppfart",
-      "AGILITY_COD": "Smidighet og retningsendringer",
-      "COMBAT_ROUNDS": "Kamprunder",
-      "TAPER_MAINTENANCE": "Nedtrapping og vedlikehold",
-      "GPP": "Generell grunntrening",
-      "METCON": "Metcon",
-      "MOBILITY": "Bevegelighet",
-      "PRIMING": "Priming",
-      "STRENGTH_VOLUME": "Styrkevolum"
-    },
-    "block": {
-      "interval": "{{reps}} × {{work}} min arbeid, {{rec}} min aktiv pause, {{min}}–{{max}} % av makspuls",
-      "sprint": "{{sets}} sett × {{reps}} × {{dist}} m, maksimalt, pause høyst {{rec}} s",
-      "strength": "{{sets}} sett på {{min}}–{{max}} % 1RM. Treneren velger øvelsen.",
-      "strengthOpen": "{{min}}–{{max}} % 1RM, maksimal bevegelsesintensjon. Treneren velger øvelse, sett og repetisjoner.",
-      "jumps": "Treneren velger hoppformer og omfang."
-    },
     "evidence": {
       "strength": "Belegg: {{level}}",
       "specificity": "Spesifisitet: {{level}}",
@@ -3478,7 +3367,6 @@
       "EXTRAPOLATED": "ekstrapolert"
     },
     "review": {
-      "unreviewed": "Ikke faglig kontrollert ennå",
       "reviewed": "Kontrollert av {{name}} den {{date}}"
     },
     "limits": "Beleggets grenser",
@@ -3502,38 +3390,6 @@
     },
     "budget": "Høy intensitet: {{used}} av {{max}} økter per uke (harde runder teller med).",
     "note": "Planen er et forslag fra lagrede regler og ikke medisinsk eller terapeutisk råd. Treneren endrer og bestemmer.",
-    "rules": {
-      "vo2_4x4": {
-        "title": "Intervaller 4 × 4 minutter",
-        "limit0": "Styrken gjelder utviklingen av VO₂max, ikke prestasjon i idretten.",
-        "limit1": "Direkte belegg for hybrid og kampsport for akkurat denne formen er lavt.",
-        "limit2": "Andre intervallformer kan være likeverdige; 4 × 4 er ikke generelt overlegent."
-      },
-      "rst_30m": {
-        "title": "Gjentatte sprinter, 3 sett × 6 × 30 m",
-        "limit0": "Løp opptil 10 sekunder, pause opptil 60 sekunder; alder 14 til 35 år, 2 til 12 uker.",
-        "limit1": "Mer frekvens, varighet, volum eller distanse ga ingen dokumentert ekstra nytte.",
-        "limit2": "Bare overført for hybrid; beslektet for grappling (lag- og kampsport), ikke direkte undersøkt."
-      },
-      "max_strength_80": {
-        "title": "Maksimal styrke fra 80 % 1RM",
-        "limit0": "Generelt er beleggene høye, i kampsport moderate (kvinner underrepresentert). Her gjelder det mer forsiktige nivået.",
-        "limit1": "Kilden fastsetter ikke repetisjoner, øvelse eller rekkefølge: valget av øvelse blir hos treneren.",
-        "limit2": "Periodisering i seg selv er ikke dokumentert for styrkeeffekten.",
-        "limit3": "Hos utholdenhetsutøvere (sykling, lavt belegg) bedret tung styrketrening effektivitet og prestasjon uten å endre VO₂max; styrke blir derfor i hybridplaner."
-      },
-      "power_30_70": {
-        "title": "Power ved 30 til 70 % 1RM",
-        "limit0": "Maksimal konsentrisk bevegelsesintensjon. KYDON fastsetter ikke sett eller repetisjoner; kilden oppgir ingen frekvens.",
-        "limit1": "I kampsport bedret styrketrening også spesifikke handlinger; kvinner underrepresentert."
-      },
-      "plyo_combat": {
-        "title": "Pliometri i kampsport",
-        "limit0": "Utvalgene var for det meste mannlige og for det meste under 18 år; ingen automatisk overføring til kvinner, masters eller elite.",
-        "limit1": "Ingen effekt på kroppsmasse, fett- eller muskelmasse.",
-        "limit2": "Kilden fastsetter ikke hoppformer, kontakter eller oppbygging: treneren velger dem."
-      }
-    },
     "hint": {
       "title": "Om beleggene",
       "concurrent": "Styrke og hard utholdenhet ligger på ulike dager så langt uken tillater. En fast rekkefølge er ikke dokumentert. Ved samtidig trening viste det seg en liten ulempe for benstyrken hos menn, ikke hos kvinner; ingen regel etter kjønn følger av det her.",
@@ -3546,7 +3402,6 @@
       "toBlock": "Til aktiv blokk",
       "pauses": "Den pågående planen din settes på pause. Du finner den under «Planer på pause» og kan fortsette den der."
     },
-    "openSession": "Åpen økt: hensikt uten belagt dose",
     "supervision": "KYDON-regel, ikke vitenskapelig vurdert: Under 18 år bør du bare trene med kyndig tilsyn og ren teknikk. Ingen maksforsøk alene."
   },
   "block": {
@@ -3584,12 +3439,6 @@
       "title": "Blokkrapport",
       "count": "{{done}} av {{planned}} planlagte økter fullført",
       "noMetrics": "Denne blokken har ingen måling til slutt.",
-      "missing": "Ingen måling registrert ved blokkens slutt.",
-      "open": "Målingen ved blokkens slutt står igjen.",
-      "better": "Forbedring på {{change}}, over målefeilen (påvist fra {{limit}}).",
-      "worse": "Forverring på {{change}}, over målefeilen (påvist fra {{limit}}).",
-      "noise": "Endring på {{change}}, innenfor målefeilen (påvist fra {{limit}}). En endring er ikke påvist.",
-      "unknown": "Målefeilen er ikke kjent ennå, endringen kan ikke vurderes.",
       "note": "Rapporten setter plan og måling side om side. Den sier ikke om planen forårsaket en endring."
     },
     "close": "Avslutt blokk",
@@ -3910,7 +3759,6 @@
     },
     "evNote": "Ved siden av øktene: konkurranse, testdager, diagnostikktimer og nye målinger som skal tas.",
     "time": {
-      "at": "kl. {{time}}",
       "none": "hele dagen",
       "clear": "Uten klokkeslett",
       "occurrence": "Tidspunkt for denne økta",
@@ -3932,10 +3780,7 @@
       "unsupported": "Denne enheten kan ikke vise varsler fra nettleseren. Bruk eksporten til kalenderen med alarm.",
       "askPermission": "Tillat varsler",
       "pushLink": "Still inn push",
-      "icsNote": "«Til kalenderen» tar med klokkeslett og påminnelse. Eksporten er et øyeblikksbilde: eksporter på nytt etter endringer i KYDON. Endringer i enhetens kalender kommer ikke tilbake til KYDON.",
-      "notifyTitle": "Trening i dag",
-      "notifyBody": "I dag er det planlagt en treningsøkt.",
-      "notifyBodyAt": "Trening kl. {{time}}."
+      "icsNote": "«Til kalenderen» tar med klokkeslett og påminnelse. Eksporten er et øyeblikksbilde: eksporter på nytt etter endringer i KYDON. Endringer i enhetens kalender kommer ikke tilbake til KYDON."
     },
     "sync": {
       "title": "Planen er endret siden forrige eksport",
@@ -3946,7 +3791,6 @@
     }
   },
   "own": {
-    "tag": "Egen økt",
     "title": "Lag din egen plan",
     "intro": "Lag en tom plan og legg til øktene dine for hånd.",
     "note": "Egne økter er din avgjørelse. KYDON belegger dem ikke og prøver dem ikke mot studier.",
@@ -4200,7 +4044,6 @@
     "loading": "Biblioteket lastes …",
     "notFound": "Ikke funnet",
     "notFoundBody": "Oppføringen finnes ikke i biblioteket.",
-    "unreviewed": "Ikke faglig gjennomgått ennå – testfase. Doseringene kommer fra regler som ingen gjennomgang har godkjent ennå. Avklar med en trener ved tvil.",
     "filter": {
       "pattern": "Bevegelsesmønster",
       "equipment": "Utstyr",
@@ -4365,9 +4208,6 @@
       "time_s": "Tid (s)",
       "work_s_or_reps": "Arbeidstid eller repetisjoner"
     },
-    "restS": "Pause {{s}} s",
-    "minutes": "{{n}} min",
-    "sessionTag": "Bibliotekplan",
     "why": {
       "plan": "Fra bibliotekplanen «{{plan}}», planversjon {{version}}.",
       "rule": "Dose innenfor grensene til metoderegel {{rule}}.",
@@ -4668,13 +4508,10 @@
     "filter": "For {{sport}}"
   },
   "look": {
-    "info": "Mer info",
     "today": {
       "label": "I dag i planen",
       "go": "Kjør",
-      "toPlan": "Til planen",
-      "missed": "gått glipp av · ta igjen?",
-      "percentile": "Persentil {{score}}"
+      "toPlan": "Til planen"
     },
     "hub": {
       "catchUp": "ta igjen",
