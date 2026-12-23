@@ -10,6 +10,9 @@ export HOME="$werk/home"; mkdir -p "$HOME" "$werk/projekt"; cd "$werk/projekt"
 rm -rf supabase/functions supabase/migrations; mkdir -p supabase/functions supabase/migrations
 git -C "$repo" archive "$ref" supabase/functions | tar -x -C .
 git -C "$repo" archive "${3:-$ref}" supabase/migrations | tar -x -C .
+# Die Zeitpläne in den Migrationen rufen fest die Produktionsadresse auf: vor dem Einspielen ins Leere lenken.
+sed -i -E 's#https://[a-z0-9]+\.supabase\.co#http://127.0.0.1:9#g' supabase/migrations/*.sql
+! grep -rqE 'https://[a-z0-9]+\.supabase\.co' supabase/migrations
 # Nur im Prüfordner: Anbieter auf die Nachbildung umlenken; supabase-js mitliefern statt von esm.sh laden.
 sed -i 's#https://api.stripe.com/v1/#http://host.docker.internal:12111/v1/#g' supabase/functions/_shared/stripe.ts
 ! grep -rq 'api\.stripe\.com/v1' supabase/functions
@@ -22,6 +25,8 @@ grep -rl 'https://esm.sh/@supabase/supabase-js@2' supabase/functions | xargs sed
 grep -q '"functions": {"stripe-webhook"' supabase/config.jsonc || sed -i 's#"edge_runtime": {#"functions": {"stripe-webhook":{"verify_jwt":false},"track":{"verify_jwt":false}},\n  "edge_runtime": {#' supabase/config.jsonc
 "$cli" stop --no-backup >/dev/null 2>&1 || true
 "$cli" start -x studio,imgproxy,vector,logflare,realtime,supavisor,postgres-meta,mailpit > "$werk/start.log" 2>&1 || { tail -30 "$werk/start.log"; exit 1; }
+# Zusätzlich die Aufrufe ganz abschalten.
+docker exec -i supabase_db_projekt psql -U postgres -v ON_ERROR_STOP=1 -c "select cron.unschedule(jobid) from cron.job where command like '%http_post%'" >/dev/null
 "$cli" status -o env 2>/dev/null | grep -E '^(ANON_KEY|API_URL)=' | tr -d '"' > "$werk/zugang.env"
 pgrep -f "$repo/scripts/cloud/zahlung/anbieter.mjs" >/dev/null || { nohup node "$repo/scripts/cloud/zahlung/anbieter.mjs" > "$werk/anbieter.log" 2>&1 & echo $! > "$werk/anbieter.pid"; }
 echo "Stapel steht (Funktionen $ref, Datenbank ${3:-$ref})."
