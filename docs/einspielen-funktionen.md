@@ -19,6 +19,8 @@ Steht vollständig in [einspielen-konto-loeschen.md](einspielen-konto-loeschen.m
 
 ## Stufe 2: Bezahlen
 
+**Noch nicht freigegeben:** Laut Gegenprüfung fehlt ein Durchlauf im Stripe-Testmodus.
+
 Voraussetzungen: Die Migrationen und die App des Abgleichs sind eingespielt (deren Anleitung), Stripe ist
 eingerichtet. Die Funktionen selbst brauchen keine neue Migration. Ist der Stand des Abgleichs bis dahin weiter
 als `df2e758e`, zuerst `git diff 2ac710b0 <neuer Stand> -- supabase/functions` ansehen.
