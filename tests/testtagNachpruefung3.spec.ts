@@ -220,6 +220,23 @@ test('N4 die Testtagwahl nimmt nur gemeinsame Personen mit und lässt den Zielta
   await expect(method).toHaveValue('hand_stopwatch')
 })
 
+test('N4 wer nicht im Zieltag steht, behält den Entwurf, und dessen Verfahren bleibt', async ({ page }) => {
+  const sprint = (id: string, athleteIds?: string[]) => ({ ...day(id, athleteIds), testSlugs: ['sprint_30m'] })
+  await open(page, `/trainer/gruppentest?test=sprint_30m&tag=${TODAY}&testtag=d2`, store([sprint('d1'), sprint('d2', ['kader-jonas', 'kader-mira'])]))
+  const method = page.getByTestId('method-field').locator('select')
+  await method.selectOption('light_gate')
+  await page.getByTestId('testday-select').selectOption('d1')
+  await method.selectOption('hand_stopwatch')
+  await page.getByLabel('Tim Berger').fill('4.1')
+  await page.getByLabel('Jonas Weber').fill('5.1')
+  await page.getByTestId('testday-select').selectOption('d2')
+  await expect(page.getByLabel('Jonas Weber')).toHaveValue(/^5[.,]1$/)
+  await expect(method).toHaveValue('light_gate')
+  const draft = (id: string) => page.evaluate((key) => JSON.parse(sessionStorage.getItem(key) ?? '{}') as Record<string, number>, `kydon.draft.group.sprint_30m|${TODAY}|${id}`)
+  expect(await draft('d1')).toMatchObject({ 'kader-tim': 4.1 })
+  expect(await draft('d2')).not.toHaveProperty('kader-tim')
+})
+
 test.describe('Kiosk', () => {
   test('B9 ein vorhandener Wert wird genannt, ein zweiter nur bewusst', async ({ page }) => {
     await open(page, KIOSK, store([day('d1')], 38))
