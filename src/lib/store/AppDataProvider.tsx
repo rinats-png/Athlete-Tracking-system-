@@ -779,7 +779,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
 
   const recordResult = useCallback<AppDataValue['recordResult']>(
     ({ testSlug, performedAt, values, assessmentId = null, attempts = [], attemptSelection = null, measurementContext, protocol, notes }) => {
-      const test = getTest(testSlug)
+      // Ein Wert aus einer früheren Fassung (CSV-Import) wird mit ihr gelesen.
+      const test = testOf(testSlug, values)
       if (!test) return null
 
       const view = viewOf(latest())

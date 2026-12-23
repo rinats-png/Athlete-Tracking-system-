@@ -73,7 +73,7 @@ export function CsvImportScreen() {
       const result = recordResult({
         testSlug: row.testSlug,
         performedAt: new Date(`${row.day}T12:00:00`).toISOString(),
-        values: { ...row.variants, [test.primaryMetric]: row.value },
+        values: { ...row.variants, [row.metric ?? test.primaryMetric]: row.value },
         notes: row.note ?? t('csvImport.noteMarker'),
         // Nach welcher Anleitung die Datei gemessen wurde, ist unbekannt.
         protocol: { version: null, ...(row.method ? { method: row.method } : {}) },
@@ -186,6 +186,11 @@ export function CsvImportScreen() {
             {preview.skipped.length > 0 && (
               <p className="mt-1 text-[13px] text-ink-secondary">
                 {t('csvImport.willSkip', { count: preview.skipped.length })}
+              </p>
+            )}
+            {preview.unclear.length > 0 && (
+              <p className="mt-2 text-[13px] text-warning" data-testid="csv-unclear">
+                {t('csvImport.unclear', { count: preview.unclear.length, tests: [...new Set(preview.unclear.map((row) => pick(getTest(row.testSlug)?.name, locale)))].join(', ') })}
               </p>
             )}
             {preview.outside.length > 0 && (

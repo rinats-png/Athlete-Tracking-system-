@@ -116,9 +116,15 @@ test.describe('Einordnung', () => {
   })
 
   test('ohne Referenz gibt es keine Stufe — und der Grund steht dabei', () => {
-    const rating = rateResult(result('plank_hold', { durationSeconds: 120 }), male())
+    const rating = rateResult(result('wall_sit_hold', { durationSeconds: 120 }), male())
     expect(rating.level).toBeNull()
     expect(rating.gap).toBe('no_reference')
+  })
+
+  test('Unterarmstütze ohne Angabe zur Ausführung: keine Stufe, die Ausführung wird genannt', () => {
+    // Für Erwachsene gilt die Gruppe nur mit einer bestimmten Abbruchregel (`stopRule`).
+    const rating = rateResult(result('plank_hold', { durationSeconds: 120 }), male())
+    expect([rating.level, rating.comparison, rating.gap]).toEqual([null, null, 'no_variant'])
   })
 
   test('ohne Geschlecht keine geschlechtsgebundene Referenz', () => {

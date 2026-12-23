@@ -1000,6 +1000,7 @@
     "willImport": "{{count}} waarden worden geïmporteerd.",
     "willSkip": "{{count}} rijen worden weggelaten — meestal ontbreekt de datum of bevat de rij geen getal.",
     "outside": "Niet overgenomen omdat de waarde buiten de grenzen van de test valt of de datum in de toekomst ligt: {{count}}",
+    "unclear": "Niet overgenomen: {{count}}. De meetwaarde van {{tests}} is opnieuw bepaald en het bestand zegt niet welke bedoeld is. Voer deze waarden met de hand in.",
     "needDate": "Zonder datumkolom kan niets worden geïmporteerd: een meting zonder tijdstip heeft geen historie.",
     "day": "Datum",
     "value": "Waarde",

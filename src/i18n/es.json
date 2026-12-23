@@ -1000,6 +1000,7 @@
     "willImport": "Se importarán {{count}} valores.",
     "willSkip": "Se omitirán {{count}} filas — normalmente falta la fecha o la fila no contiene ningún número.",
     "outside": "No se importan porque el valor está fuera de los límites del test o la fecha es futura: {{count}}",
+    "unclear": "No se han importado: {{count}}. La magnitud de {{tests}} se ha redefinido y el archivo no indica cuál es. Introduce estos valores a mano.",
     "needDate": "Sin columna de fecha no se puede importar nada: una medición sin momento no tiene historial.",
     "day": "Fecha",
     "value": "Valor",

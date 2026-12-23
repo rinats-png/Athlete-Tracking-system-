@@ -1000,6 +1000,7 @@
     "willImport": "{{count}} Werte werden übernommen.",
     "willSkip": "{{count}} Zeilen bleiben liegen — meist fehlt das Datum oder es steht keine Zahl in der Zeile.",
     "outside": "Nicht übernommen, weil der Wert ausserhalb der Grenzen des Tests oder das Datum in der Zukunft liegt: {{count}}",
+    "unclear": "Nicht übernommen: {{count}}. Bei {{tests}} wurde die Kennzahl neu bestimmt, und die Datei sagt nicht, welche gemeint ist. Trag diese Werte von Hand ein.",
     "needDate": "Ohne eine Datumsspalte lässt sich nichts übernehmen: ein Messwert ohne Zeitpunkt hat keinen Verlauf.",
     "day": "Datum",
     "value": "Wert",

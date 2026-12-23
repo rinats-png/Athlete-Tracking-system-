@@ -1000,6 +1000,7 @@
     "willImport": "{{count}} values will be imported.",
     "willSkip": "{{count}} rows will be left out — usually the date is missing or the row holds no number.",
     "outside": "Not imported because the value is outside the limits of the test or the date is in the future: {{count}}",
+    "unclear": "Not imported: {{count}}. The measure for {{tests}} has been redefined, and the file does not say which one is meant. Enter these values by hand.",
     "needDate": "Without a date column nothing can be imported: a measurement without a point in time has no history.",
     "day": "Date",
     "value": "Value",
