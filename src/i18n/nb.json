@@ -1822,10 +1822,7 @@
       "LOW": "lav",
       "INSUFFICIENT": "utilstrekkelig"
     },
-    "linksTitle": "Mer",
-    "cards": {
-      "none": "Kan ikke fastslås ennå."
-    }
+    "linksTitle": "Mer"
   },
   "checkin": {
     "eyebrow": "I dag",
@@ -2297,7 +2294,8 @@
     "pattern": {
       "body": "For {{open}} av {{covered}} utøvere ligger «{{axis}}» under kravet for disiplinen. Det er en observasjon om gruppen, ikke en årsak.",
       "none": "Ingen mønster: ingen akse der minst 4 utøvere og halvparten av de vurderte ligger under kravet.",
-      "title": "Mønster i laget"
+      "title": "Mønster i laget",
+      "unknown": "Kan ikke fastslås ennå."
     },
     "priority": {
       "all": "Alle utøvere",

@@ -15,7 +15,7 @@ import { resultFields, totalReps } from '../src/domain/workoutResult'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
-import { openGuest } from './helpers'
+import { openGuest, querBlickDannHochkant } from './helpers'
 import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, syncRun, withResult } from './syncServer'
 import { netz } from './ohneNetz'
 
@@ -94,6 +94,8 @@ test.describe('K-034 bis K-039 Uhr und Ergebnis', () => {
     await open(page, '/plan/uhr')
     await page.getByTestId('clock-preset-tabata').click()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.clock.runFor(35_000) // 10 Vorlauf + 20 Arbeit + 5 → Pause 1
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', 'rest')
     await page.clock.fastForward(65_000) // 100 s: Runde 4, Arbeit beginnt
@@ -118,6 +120,8 @@ test.describe('K-034 bis K-039 Uhr und Ergebnis', () => {
     await open(page, '/plan/uhr')
     await page.getByTestId('clock-preset-tabata').click()
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-skip').click() // Vorlauf
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', /work|warn/)
     await page.getByTestId('clock-skip').click() // Arbeit Runde 1, keine Sekunde gearbeitet

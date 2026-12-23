@@ -1822,10 +1822,7 @@
       "LOW": "faible",
       "INSUFFICIENT": "insuffisante"
     },
-    "linksTitle": "Plus",
-    "cards": {
-      "none": "Pas encore déterminable."
-    }
+    "linksTitle": "Plus"
   },
   "checkin": {
     "eyebrow": "Aujourd'hui",
@@ -2297,7 +2294,8 @@
     "pattern": {
       "body": "Pour {{open}} athlètes sur {{covered}}, « {{axis}} » est sous l'exigence de la discipline. C'est une observation sur le groupe, pas une cause.",
       "none": "Aucun schéma : aucun axe où au moins 4 athlètes et la moitié des athlètes classés sont sous l'exigence.",
-      "title": "Schéma dans l'équipe"
+      "title": "Schéma dans l'équipe",
+      "unknown": "Pas encore déterminable."
     },
     "priority": {
       "all": "Tous les athlètes",

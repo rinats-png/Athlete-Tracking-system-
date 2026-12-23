@@ -1822,10 +1822,7 @@
       "LOW": "laag",
       "INSUFFICIENT": "onvoldoende"
     },
-    "linksTitle": "Meer",
-    "cards": {
-      "none": "Nog niet te bepalen."
-    }
+    "linksTitle": "Meer"
   },
   "checkin": {
     "eyebrow": "Vandaag",
@@ -2297,7 +2294,8 @@
     "pattern": {
       "body": "Bij {{open}} van {{covered}} atleten ligt «{{axis}}» onder de eis van de discipline. Dat is een waarneming over de groep, geen oorzaak.",
       "none": "Geen patroon: geen as waarop minstens 4 atleten en de helft van de ingedeelden onder de eis liggen.",
-      "title": "Patroon in het team"
+      "title": "Patroon in het team",
+      "unknown": "Nog niet te bepalen."
     },
     "priority": {
       "all": "Alle atleten",

@@ -1822,10 +1822,7 @@
       "LOW": "lav",
       "INSUFFICIENT": "utilstrækkelig"
     },
-    "linksTitle": "Mere",
-    "cards": {
-      "none": "Kan ikke fastslås endnu."
-    }
+    "linksTitle": "Mere"
   },
   "checkin": {
     "eyebrow": "I dag",
@@ -2297,7 +2294,8 @@
     "pattern": {
       "body": "For {{open}} af {{covered}} atleter ligger «{{axis}}» under disciplinens krav. Det er en iagttagelse om gruppen, ikke en årsag.",
       "none": "Intet mønster: ingen akse, hvor mindst 4 atleter og halvdelen af de vurderede ligger under kravet.",
-      "title": "Mønster på holdet"
+      "title": "Mønster på holdet",
+      "unknown": "Kan ikke fastslås endnu."
     },
     "priority": {
       "all": "Alle atleter",
