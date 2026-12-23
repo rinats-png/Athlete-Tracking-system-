@@ -182,6 +182,24 @@ export function GroupTestScreen() {
   const inFilter = new Set(filter.filtered.map((a) => a.id))
   const rows = active.filter((a) => inFilter.has(a.id) || (!locked.has(a.id) && hasErrors(issuesOf(a.id))))
 
+  /** Wer nach dem Eintippen Datum oder Testtag berichtigt, behält die Werte. */
+  const carryDraft = (next: string) => {
+    if (next === draftKey) return
+    if (Object.keys(readDraft(next)).length > 0) {
+      // Das Ziel hat eigene Werte: dann gelten auch dessen Verfahren und Variante.
+      const meta = readMeta(next)
+      setMethodState(meta.method)
+      setVariantState(meta.variant)
+      return
+    }
+    writeMeta(next, { method, variant })
+    if (Object.values(entries).some((v) => v != null)) {
+      writeDraft(next, entries)
+      setDraft({ key: next, values: entries })
+      dropDraft(draftKey)
+    }
+  }
+
   const save = () => {
     if (!test || implausible || !isDay(day)) return
     const chosen = active.filter((a) => again || !measuredValue.has(a.id))
@@ -272,21 +290,7 @@ export function GroupTestScreen() {
                   className={FIELD}
                   value={day}
                   onChange={(e) => {
-                    // Wer nach dem Eintippen das Datum berichtigt, behält die Werte.
-                    const next = keyFor(slug, e.target.value)
-                    if (Object.keys(readDraft(next)).length > 0) {
-                      // Der andere Tag hat eigene Werte: dann gelten auch dessen Verfahren und Variante.
-                      const meta = readMeta(next)
-                      setMethodState(meta.method)
-                      setVariantState(meta.variant)
-                    } else {
-                      writeMeta(next, { method, variant })
-                      if (filled > 0) {
-                        writeDraft(next, entries)
-                        setDraft({ key: next, values: entries })
-                        dropDraft(draftKey)
-                      }
-                    }
+                    carryDraft(keyFor(slug, e.target.value))
                     setDay(e.target.value)
                     setWritten(null)
                   }}
@@ -298,6 +302,7 @@ export function GroupTestScreen() {
                   days={dayPlans}
                   value={dayPlan!.id}
                   onChange={(id) => {
+                    carryDraft(draftKeyFor(slug, day, id))
                     setTestDayId(id)
                     setWritten(null)
                   }}
