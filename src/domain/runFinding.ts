@@ -43,7 +43,7 @@ export function findFinding(m: RunMetrics): Finding {
         { key: 'weekKm', value: Math.round(m.jump.km), unit: 'km' },
         { key: 'ramp', value: Math.round((m.ramp ?? 0) * 10) / 10 },
       ],
-      params: { pct: m.jump.pct, km: Math.round(m.jump.km) },
+      params: { pct: m.jump.pct, km: Math.round(m.jump.km), weeks: m.jump.weeks },
       basis: 'hint',
     }
   }

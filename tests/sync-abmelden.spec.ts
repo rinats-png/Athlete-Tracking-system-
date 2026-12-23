@@ -67,7 +67,8 @@ async function signIn(page: Page) {
   await page.getByLabel('E-Mail').fill('pruef@baseline.test')
   await page.getByLabel('Passwort').fill('einLangesPasswort')
   await page.getByRole('button', { name: 'Anmelden' }).click()
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.auth') != null), { timeout: 20_000 }).toBe(true)
+  // Erst mit der Kontoangabe ist die Anmeldung fertig; ein Seitenwechsel davor führt zurück zur Anmeldung.
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.auth') != null && localStorage.getItem('kydon.account.v1') != null), { timeout: 20_000 }).toBe(true)
   await page.waitForTimeout(500)
 }
 

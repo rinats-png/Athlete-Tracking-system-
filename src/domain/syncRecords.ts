@@ -1,4 +1,5 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
+import { emptyAthlete } from '@/lib/store/schema'
 import { fingerprint } from './fingerprint'
 
 /**
@@ -138,6 +139,8 @@ export const isFieldArea = (area: RecordArea): area is FieldArea => area === 'di
 /** Angaben am Athleten, die es nur einmal gibt. */
 export const ATHLETE_FIELDS = ['name', 'notes', 'isSelf', 'shareCheckins', 'archived', 'consent', 'cockpit', 'nutrition', 'coachMaxAge', 'diaryFields'] as const
 
+/** Je Test eine eigene Angabe: Ziele für zwei verschiedene Tests widersprechen sich nicht. */
+const PER_TEST = ['testGoals', 'reminderIntervalDays'] as const
 const BOOKKEEPING = new Set(['id', 'day', 'measuredOn', 'createdAt', 'updatedAt'])
 type Completion = StoredAthlete['trainingBlocks'][number]['completions'][number]
 type Move = StoredAthlete['trainingBlocks'][number]['moves'][number]
@@ -167,6 +170,10 @@ export function fieldsOf(area: FieldArea, value: Entry): Map<string, unknown> {
   }
   for (const [key, v] of Object.entries(value)) {
     if (area !== 'profile' && BOOKKEEPING.has(key)) continue
+    if (area === 'profile' && PER_TEST.some((k) => k === key)) {
+      for (const [slug, own] of Object.entries((v ?? {}) as Entry)) put(`${key}:${slug}`, own)
+      continue
+    }
     if (area === 'diary' && key === 'sessions') {
       for (const s of v as Entry[]) put(`s:${String(s.id)}`, s)
       continue
@@ -184,22 +191,29 @@ export function valueOf(area: FieldArea, fields: Map<string, unknown>, like: Ent
     return { ...like, ...core, completions: pick('c:'), moves: pick('m:') }
   }
   const out: Entry = { ...like }
+  const blank: Entry | null = area === 'athlete' ? (emptyAthlete() as unknown as Entry) : area === 'profile' ? (emptyAthlete().profile as unknown as Entry) : null
   const keys = area === 'athlete' ? [...ATHLETE_FIELDS] : [...new Set([...Object.keys(like), ...fields.keys()])]
   for (const key of keys) {
     if (key.startsWith('s:') || (area !== 'profile' && area !== 'athlete' && BOOKKEEPING.has(key))) continue
     if (area === 'diary' && key === 'sessions') continue
-    out[key] = fields.has(key) ? fields.get(key) : emptyLike(like[key])
+    if (area === 'profile' && PER_TEST.some((k) => key === k || key.startsWith(`${k}:`))) continue
+    out[key] = fields.has(key) ? fields.get(key) : emptyLike(like[key], blank?.[key])
   }
+  if (area === 'profile') for (const key of PER_TEST) out[key] = Object.fromEntries([...fields].filter(([k]) => k.startsWith(`${key}:`)).map(([k, v]) => [k.slice(key.length + 1), v]))
   if (area === 'diary') out.sessions = pick('s:')
   return out
 }
 
-/** Der Leerwert eines Felds: Text bleibt Text, Liste bleibt Liste, Schalter bleibt Schalter. */
-function emptyLike(value: unknown): unknown {
+/**
+ * Der Leerwert eines Felds: Text bleibt Text, Liste bleibt Liste, Schalter bleibt
+ * Schalter. Für eine Zuordnung gilt `blank`, der Wert eines leeren Bestands: Mit
+ * `null` an ihrer Stelle wäre der ganze Athlet unlesbar, und der Abgleich stünde.
+ */
+function emptyLike(value: unknown, blank: unknown = null): unknown {
   if (typeof value === 'string') return ''
   if (Array.isArray(value)) return []
   if (typeof value === 'boolean') return value
-  return value && typeof value === 'object' && hashOf(value) === '' ? value : null
+  return value && typeof value === 'object' && hashOf(value) === '' ? value : blank
 }
 
 // --- Löschmarken ---------------------------------------------------------------

@@ -7,6 +7,15 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12., vormittags — Voller Gerätespeicher (Zweig `cloud/kandidat-abgleich`)
+
+- Behoben (M5, M6 der Fremdprüfung), wartet auf deren Nachprüfung: Konnte eine neuere Fassung bei vollem Speicher nur noch in die Zweitschrift schreiben, überschreibt ein Fenster der alten Fassung sie nicht mehr. Es ist gesperrt und bittet um Neuladen. Muss in der ersten Auslieferung stecken: Den Schaden richtet immer die alte Fassung an.
+- Behoben (M9): Bei ganz vollem Speicher hing die Anmeldung. Die App hält jetzt 12 000 Zeichen dafür frei (`kydon.reserve`); fehlen auch die, nennt sie den Grund.
+- Behoben (R1): Weist der Server eine zu alte Fassung auch beim Erneuern der Anmeldung ab, bleibt man angemeldet.
+- Behoben (AB-1 der Abnahme, schwer): Wurde das letzte eigene Ziel, der letzte eigene Testabstand oder die letzte eigene Altersgrenze entfernt, war der Athlet auf dem anderen Gerät unlesbar und der Abgleich stand dort dauerhaft.
+- Behoben (AB-2): Ziele und Abstände für verschiedene Tests, auf zwei Geräten gesetzt, bleiben beide. Bei zwei Fassungen desselben Ziels nennt die Rückfrage das Ziel.
+- Offen: Andere kleine, wichtige Einträge (wartende Widerrufe, Löschungen, Einwilligungen) nutzen den freigehaltenen Platz noch nicht (Bearbeiter des Abgleichs).
+
 ## Stand 23.12. — Wechsel der App-Fassung (Zweig `cloud/umbau-fassungswechsel`)
 
 - Behoben, wartet auf die Fremdprüfung: Ein offenes Fenster der heute ausgelieferten App hätte die neue Fassung erst übernommen, wenn alle Fenster geschlossen sind. Jetzt löst die erste neue Fassung die alte sofort ab (`public/sw-uebernahme.js`); danach wartet jede weitere wieder auf den nächsten Bildschirmwechsel. Muss vor der ersten Auslieferung übernommen sein.
@@ -165,7 +174,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Schutzregeln, Reste zu L19/L13: «Rückgängig» hebt nach Schmerz eine übernommene Absenkung wieder auf; «Schmerz bekannt» hängt nur an der Einwilligung dieses Geräts, auch wenn der Abgleich aus ist oder noch nicht lief; ein Trainerplan mit `rst_30m` ist unter 14 oder über 35 nicht annehmbar, der Trainer erfährt den Grund nicht | Sitzung Schutzregeln, Fachperson |
 | Schutzregeln, Reste zu Abschnitt 3 und 4: Kohlenhydrate im Rennen: Regelkarte und Plan nennen jetzt die Dauer (bis 90 g erst über 2,5 h); Quelle nur als KI-Lesung geprüft (Fassung Dietitians of Canada, Korrekturen von 2017 nicht gelesen), Fachfreigabe offen; die Bereitschaft in % rechnet auch für Kinder mit Ziel 8 h. Der Abnahmefall S14 (`abnahme-schutzregeln.spec.ts`) erwartet den mit Nr. 115 entfernten Vorschlag und bleibt rot; die Suche «Laufen» (`umbau-w3-nav.spec.ts`) war schon vor diesem Stand rot | Sitzung Schutzregeln, Abnahme |
 | Schutzregeln, nach der Zusammenführung: das Formelregister führt «Protein 1,6–2,2 g je kg» (mit «unter 18 keine Zahl»); ein Anzeigeweg zu Minderjährigen wurde nicht gefunden (Profil zeigt nur vorläufige Formeln, Bericht und Ergebnis nur Kennzahlen aus Tests). Prüffälle rot: S14 (grün erst mit `cloud/s-abnahme` 63946f98); R12.19e und die Fehlererwartung A14-5 («Expected to fail, but passed») sind auch auf `cloud/integration` so | Koordination, Abnahme |
-| Schutzregeln, Reste zu den Lauf-Befunden: Hinweis unter jedem Befund sagt «was am deutlichsten steht», es gilt aber eine feste Rangfolge; Form −25,3 erscheint als «−25 … unter −25»; bei Überlast entfällt der Satz zum Umfangssprung; Wochen vor der ersten Einheit zählen jetzt nicht mehr als 0 (vorher falscher Sprung schon ab 2 Wochen); die Sprungwarnung gilt ab 2 abgeschlossenen Wochen Bestand (Schnitt der bekannten Vorwochen, höchstens 4), das Wochenziel ab 4 – die Grenze fürs Wochenziel steht nirgends; eine einzelne alte Einheit plus 3 gleiche Wochen ergibt weiter «+300 %» (die Lücke zählt als Pause); die erste, womöglich angebrochene Bestandswoche zählt als volle Vorwoche; die Formkurve rechnet bei kurzem Bestand weiter ohne Vorgeschichte | Sitzung Schutzregeln, Fachperson |
+| Schutzregeln, Reste zu den Lauf-Befunden: Hinweis unter jedem Befund sagt «was am deutlichsten steht», es gilt aber eine feste Rangfolge; Form −25,3 erscheint als «−25 … unter −25»; bei Überlast entfällt der Satz zum Umfangssprung; Wochen vor der ersten Einheit zählen jetzt nicht mehr als 0 (vorher falscher Sprung schon ab 2 Wochen); Sprungwarnung und Wochenziel rechnen nur mit Vorwochen, die eingetragene Läufe oder sieben belegte Tage haben (Registerprüfung Teil M) – die Grenze fürs Wochenziel steht nirgends; fehlen in einer Woche einzelne Läufe, bleibt sie unbemerkt zu niedrig; die Formkurve rechnet bei kurzem Bestand weiter ohne Vorgeschichte | Sitzung Schutzregeln, Fachperson |
 | Schutzregeln, niedrige Befunde zu Abschnitt 1: bei Judo unter einem Jahr Trainingsalter fällt der Grappling-Plan aus der Liste, drei Einsteigerpläne verdrängen ihn (`coachRecommend.ts`); ohne Angabe zum Trainingsalter steht ein Plan «Fortgeschritten (≥ 1 Jahr)» weiter vorn, ohne Warnung; Nr. 78 weicht vom Vorschlag ab (die zwei Studien fehlen, weil ungeprüft, dafür «Wirkung ist hier nicht belegt»); Nr. 18 «Die Dosis legst du oder dein Trainer fest» ist bei Vorlagen mit Regel-Einheiten missverständlich | Sitzung Schutzregeln, Fachperson |
 | Schutzregeln, Hitze: `wall_balls_75`, `fran`, `grace` und `burpee_test_3min` haben keinen Hitzehinweis (`cindy_20min_amrap` hat ihn). Nicht geändert, Entscheidung einer Fachperson | Fachperson |
 | Schutzregeln, Warnhinweise an Übungen (Nacken, Partner, Sturz, Höhe, Schwangerschaft) umgesetzt, KI-Zuordnung in `src/domain/exerciseCaution.ts`, im Zweifel mit Hinweis, keine Fachfreigabe. Für die Fachperson unklar: Nacken nur beim Pike-/Handstand-Liegestütz (Shrugs, Crunches ohne); Medizinball-Brustwurf und reaktive Agilität als Partnerübung; Maximal- und Bergsprints, Sprintstart nur mit Schwangerschaftshinweis; Schwangerschaft bei Hyperextension, brustgestütztem Rudern, Pigeon Pose, Inverted Row, Beinpresse, Hackenschmidt, Russian Twist, Zercher; Sturz bei Laufband, Stepper, einbeinigem RDL, Bulgarian Split Squat, Overhead Squat, Reissen und Stossen. Ohne Hinweis: Kamera- und Sprungbildschirme, Trainingslog, Trainer-Zuweisung, Tests, frei benannte Übungen. Übersetzungen nicht muttersprachlich geprüft | Fachperson, Sitzung Schutzregeln |
@@ -464,7 +473,11 @@ Umgesetzt nach [entscheidungen/LEISTUNGSBEWERTUNG.md](entscheidungen/LEISTUNGSBE
 
 | Was | Wartet auf |
 |---|---|
-| Neue Regel im Prüfbogen U1 und die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT; `src/data/measurementError.ts`) freigeben | fachliche Abnahme |
+| Neue Regel im Prüfbogen U1 freigeben | fachliche Abnahme |
+| Die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT) ergeben seit 23.12. kein Urteil mehr: Ein veröffentlichter Messfehler gilt nur bei bekanntem und passendem Messverfahren, bekannter Variante und Gruppe, und die App erfasst bei beiden Tests weder Verfahren noch Ausführung (Zweig `cloud/b-messfehler-regel`). Beide bleiben wirkungslos im Bestand (Koordination, 23.12.). Vorschlag, welche Angaben ein Tipp erfassen könnte: [EINBAU-MESSFEHLER.md](forschung/messfehler/EINBAU-MESSFEHLER.md) | Entscheid zum Vorschlag; Regel: Abnahme A25 |
+| Fehlt für ein Urteil mit Literaturwert nur eine Angabe, kennt die Fachlogik sie (`reliable.literatureMissing`); angezeigt wird sie noch nicht (Abnahme A25, M2 und M11) | Sitzung Entwicklung |
+| Literaturwert Vertikalsprung (Reichhöhe), 0,97 cm, männlich, 16 bis 18 Jahre, Rugby: vorbereitet auf `cloud/b-messfehler-wert`, nicht menschlich fachgeprüft, nicht eingebaut | Freigabe des Betreibers (Frage am 23.12., 13 Uhr) |
+| Messfehler für Sit-and-Reach, Schulter, Sprunggelenk und Countermovement Jump: nicht übernommen, Felder fehlen ([Liste](forschung/messfehler/EINBAU-MESSFEHLER.md)) | Schemaänderung nach Fassung 55 |
 | Vergleich mit Anforderungen einer Organisation: Der Schalter erscheint erst, wenn welche hinterlegt sind; heute gibt es keine | Betreiber (Festlegung «keine Dienststandards») |
 | Countermovement Jump: Literaturwert gilt für das Mittel der Versuche, die App nimmt den besten. 400 m Schwimmen: Bahnlänge wird nicht erfasst. Beide ohne Literaturgrenze | Entscheid zur Erfassung |
 | Ableseschritt je Test ist der Eingabeschritt, keine geprüfte Ablesegenauigkeit | Nachlesen an der Quelle |
@@ -862,10 +875,20 @@ Trainer «Heute» gleichzeitig mit dem Startpaket an: Englisch 3,65 → 3,23 s, 
 - Französisch (und die übrigen Fremdsprachen): vor dem ersten Bild sind rund 635 KB
   nötig, das sind bei 1,6 Mbit allein 3,2 s. Weg nur über ein kleineres Startpaket oder
   darüber, die Kataloginhalte nach dem ersten Bild nachzutragen (Namen kurz englisch).
-- Trainer: wartet auf das 116-KB-Zusatzwörterbuch. Weg: die rund 90 Schlüssel von «Heute»
-  ins Hauptwörterbuch (6 KiB) und das React-Aufdecken von 0,3 s vermeiden.
-- Startpaket hat rund 12 KiB Luft. Vorschlag: `referenceBase/*.generated.ts` (rund 175 KiB)
-  nachladen, braucht eine asynchrone Bewertung; `demoSeed.ts` (10 KiB) erst im Demo-Modus,
-  braucht einen asynchronen Demo-Start. Beides ist nicht umgesetzt.
+- Vorschlag für mehr Luft im Startpaket, nicht umgesetzt: `referenceBase/*.generated.ts`
+  und `staende` (rund 175 KiB) nachladen. Aufwand etwa ein bis zwei Arbeitstage:
+  `references.ts`, `referencesBase.ts`, `referencesArchive.ts` und alle Bewertungsstellen
+  müssen mit «noch nicht geladen» umgehen, ohne eine Bewertung falsch zu zeigen.
+  Erst nach dem Referenzen-Zweig.
+- `theme-init.js` blockiert bei Hänger den Start (Frage zur Sicherheitskopfzeile liegt beim Betreiber).
+- **Umfangssprung: behoben und unabhängig geprüft** (65a59489): Wochen ohne Eintrag zählen nicht mehr als 0, Fehlwarnungen in der Simulation 5 bis 7 statt 43 %. Restlücke: Fehlen in einer Woche einzelne Läufe, kann weiter falsch gewarnt werden (bei 20 % fehlenden Läufen in 42 % der simulierten Fälle).
 
-- **Umfangssprung (Schutzregel) warnt falsch, seit cc43f39c in der Integration:** Fehlen Wochen, zählt `volumeJump` in `runMetrics.ts` sie als 0; laut Gegenprüfung 42 bis 43 % Fehlwarnungen ohne echten Sprung (`cloud/s-register-pruefung-2`, Teil M). Behebung bei der Sitzung Korrekturen, Übernahme mit dem Formelpaket. Nicht ausgeliefert.
+## Folgebesuch mit Service Worker (23.12.)
+
+Gemessen wie in `docs/sprint/REGRESSION-2212.md` (CPU 4x, 150 ms, neue Seite im selben
+Kontext), hier Median aus 7 bis 15: Trainer vor der Aufteilung 750, 27db9475 792,
+jetzt 709 ms. Athlet (Demo) vorher 685 und 746, jetzt 725 und 769 ms; mit eigenem
+Bestand vorher 578 bis 699, jetzt 574 ms. Ursache beim Trainer: Die Teile kommen in
+Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
+aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
+für Athleten (643 → 810) liessen sich so nicht nachstellen.

@@ -1,5 +1,5 @@
 import type { HealthKeys } from '@/lib/health/crypto'
-import { parseStoredData, type LoadReport } from './schema'
+import { CURRENT_SCHEMA_VERSION, parseStoredData, type LoadReport } from './schema'
 import { readRaw, STORAGE_KEY, type StoredData } from './localStore'
 import type { AppliedEntry } from '@/domain/restore'
 import { fingerprint } from '@/domain/fingerprint'
@@ -254,12 +254,14 @@ export async function writeBackup(data: StoredData, how: { ownership?: Ownership
       note.onsuccess = () => {
         // Erst wenn die Transaktion läuft: räumt gerade ein anderes Fenster, kommt sie nach seiner.
         if (!stillHere()) return
-        if (over !== undefined) store.put({ text: fingerprint(over), id: known! } satisfies Overtaken, OVERTAKEN)
+        const before = note.result as Overtaken | undefined
+        // Die Zweitschrift einer neueren Fassung überschreibt diese nie: Am `localStorage`, der voll ist, sieht man sie nicht.
+        if (isNewer(before)) return newerFound()
+        if (over !== undefined) store.put({ text: fingerprint(over), id: known!, version: CURRENT_SCHEMA_VERSION } satisfies Overtaken, OVERTAKEN)
         else {
           // Ein zurückgehaltener Stand, den inzwischen ein anderes Fenster überholt hat: der neuere bleibt.
           // Der Text allein entscheidet das nicht: Wer eine Eingabe zurücknimmt, speichert ihn von neuem. Die
           // Uhr auch nicht, sie kann zurückgehen. Wer zurücknimmt, kannte den Vermerk; der Zurückgehaltene nicht.
-          const before = note.result as Overtaken | undefined
           if (before !== undefined && before.text === fingerprint(readRaw()) && (how.yielding || before.id !== known)) return
           store.delete(OVERTAKEN)
         }
@@ -398,7 +400,12 @@ const OVERTAKEN = 'overtaken'
 interface Overtaken {
   text: string
   id: string
+  /** Die Bestandsfassung der App, die ihn geschrieben hat. */
+  version: number
 }
+const isNewer = (note: Overtaken | null | undefined): boolean => (note?.version ?? 0) > CURRENT_SCHEMA_VERSION
+/** Hat eine neuere Fassung der App zuletzt nur noch in die Zweitschrift schreiben können? */
+export const isBackupFromNewerVersion = async (): Promise<boolean> => isNewer(await readSnapshot<Overtaken>(OVERTAKEN))
 /** So stand der Vermerk bis zum 23.12.2026 im `localStorage`. */
 const NEWER_KEY = 'kydon.data.backupNewer'
 
@@ -431,6 +438,7 @@ export async function isBackupNewer(raw: string | null): Promise<boolean> {
  */
 const CHANNEL = 'kydon.backup'
 let channel: BroadcastChannel | null = null
+let newerFound = (): void => {}
 const openChannel = () => (channel ??= typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(CHANNEL))
 
 export function onBackupNewer(take: () => void): () => void {
@@ -441,6 +449,8 @@ export function onBackupNewer(take: () => void): () => void {
     take()
   }
   here?.addEventListener('message', heard)
+  // Auch wer die Nachricht nicht bekam, merkt es beim nächsten Schreiben.
+  newerFound = take
   return () => here?.removeEventListener('message', heard)
 }
 

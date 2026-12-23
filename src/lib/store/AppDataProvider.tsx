@@ -5,7 +5,7 @@ import { isEstimatedMax } from '@/domain/protocolMatch'
 import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
 import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, dropSnapshot, isBackupNewer, lastRestorePoint, onBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
+import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, dropSnapshot, isBackupFromNewerVersion, isBackupNewer, lastRestorePoint, onBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { isUntouched } from './placeholder'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -21,6 +21,7 @@ import {
   bodyWeightAt,
   clearData,
   isWriteLocked,
+  lockWrites,
   emptyData,
   exportData,
   loadData,
@@ -674,6 +675,17 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     adoptData(outcome.data)
   }, [setGone, foreignNow, adoptData])
 
+  /** Dieselbe Sperre, wenn die neuere Fassung bei vollem Speicher nur noch die Zweitschrift erreicht hat. */
+  const yieldToNewer = useCallback(async (): Promise<boolean> => {
+    if (!(await isBackupFromNewerVersion())) return false
+    lockWrites()
+    dropPendingBackup()
+    overtakenRef.current = true
+    setOvertaken(true)
+    setLoadReport((report) => ({ ...report, fromNewerVersion: true }))
+    return true
+  }, [])
+
   /**
    * Der Stand, auf dem ein Schreibvorgang aufbaut. Das `storage`-Ereignis
    * kommt nicht in jedem Browser vor der nächsten Eingabe an (WebKit).
@@ -745,6 +757,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     if (!initial.absent && initial.locked) return
     let abgebrochen = false
     recovering.current = (async () => {
+      if (!initial.absent && (await yieldToNewer())) return
       const newer = !initial.absent && (await isBackupNewer(startRaw))
       if (abgebrochen || (!initial.absent && !newer)) return
       const recovery = await recoverFromBackup()
@@ -867,13 +880,14 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     return onBackupNewer(() => {
       const before = latest()
       void (async () => {
+        if (await yieldToNewer()) return
         if (foreignNow() === 'window' || isWriteLocked() || !(await isBackupNewer(readRaw()))) return
         const recovery = await recoverFromBackup()
         // Wurde hier in genau diesem Augenblick selbst etwas eingetragen, gilt das: zusammenführen kann das nur der Abgleich.
         if (recovery && storeRef.current === before) adoptData(recovery.data)
       })()
     })
-  }, [mode, latest, foreignNow, adoptData])
+  }, [mode, latest, foreignNow, adoptData, yieldToNewer])
 
   const commitStore = useCallback(
     (wanted: StoredData, options?: { plain: true; bare?: boolean }): boolean => {

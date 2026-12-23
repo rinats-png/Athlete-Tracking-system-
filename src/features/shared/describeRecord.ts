@@ -106,6 +106,8 @@ export function describeRecord(area: RestoreArea, entry: Entry, t: TFunction, lo
       put('goal', e.goal)
       put('sessionsPerWeek', e.sessionsPerWeek)
       put('competition', e.competition ? join((e.competition as Entry).name, date((e.competition as Entry).on)) : null)
+      for (const [key, label] of [['testGoals', 'goal.title'], ['reminderIntervalDays', 'reminders.interval']] as const)
+        for (const [slug, own] of Object.entries((e[key] ?? {}) as Record<string, number>)) put(`${key}:${slug}`, own, join(t(label), pick(getTest(slug)?.name, locale) ?? slug))
       return { title: areaLabel(area, t), lines }
     case 'athlete':
       put('name', e.name)

@@ -48,6 +48,7 @@ export interface AuthOutcome {
     | 'weak_password'
     | 'needs_confirmation'
     | 'too_many_attempts'
+    | 'storage_full'
     | 'unknown'
   /** Nur bei `too_many_attempts`: wie lange noch. */
   retryInMs?: number
@@ -160,7 +161,10 @@ export async function signIn(email: string, password: string): Promise<AuthOutco
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, user: null, reason: 'offline' }
 
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+  // Der Client legt die Sitzung selbst ab und wirft, wenn sie nicht hineinpasst.
+  const answer = await supabase.auth.signInWithPassword({ email, password }).catch(() => null)
+  if (!answer) return { ok: false, user: null, reason: 'storage_full' }
+  const { data, error } = answer
   if (error) {
     const reason = classify(error.message, error.status)
     // Nur ein abgelehntes Passwort zählt. Ein Funkloch ist kein Fehlversuch,

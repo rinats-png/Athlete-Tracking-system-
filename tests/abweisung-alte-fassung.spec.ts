@@ -67,3 +67,18 @@ test('ein leeres Gerät behält den Hinweis auch ohne eigene Einträge', async (
   await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
   await expect(page.locator('[data-testid="sync-attention"][data-kind="updateRequired"]')).toBeVisible({ timeout: 30_000 })
 })
+
+test('weist der Server auch das Erneuern der Anmeldung ab, bleibt man angemeldet und liest den Hinweis', async ({ browser }) => {
+  const server = new FakeServer()
+  abweisen(server)
+  server.faults.push(...Array.from({ length: 400 }, () => ({ match: (_m: string, url: string) => url.includes('/auth/v1/'), status: 426 })))
+  const { page } = await device(browser, server, filledStore())
+  await page.addInitScript(() => {
+    const auth = JSON.parse(localStorage.getItem('kydon.auth') ?? 'null')
+    if (auth) localStorage.setItem('kydon.auth', JSON.stringify({ ...auth, expires_in: -60, expires_at: Math.floor(Date.now() / 1000) - 60 }))
+  })
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('[data-testid="sync-attention"][data-kind="updateRequired"]')).toBeVisible({ timeout: 40_000 })
+  await expect(page.getByText('Deine Anmeldung ist abgelaufen')).toHaveCount(0)
+  expect(await page.evaluate(() => localStorage.getItem('kydon.auth'))).not.toBeNull()
+})

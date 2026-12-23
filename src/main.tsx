@@ -20,6 +20,10 @@ import './styles/training.css'
 // Druckpalette die Dunkel-Scopes überschreibt (docs/redesign.md R6 Punkt 8).
 import './styles/print.css'
 import { i18nReady } from './i18n'
+import { ladeDemo } from './data/demo'
+import { ladeCoachStart } from './features/coach/coachStart'
+import { readMode } from './lib/store/AppDataProvider'
+import { holdReserve } from './lib/supabase/session'
 import { setupPwaUpdates } from './lib/pwaUpdate'
 import { installErrorCapture } from './lib/errorCapture'
 import { ThemeProvider } from './lib/theme'
@@ -33,6 +37,8 @@ initWhatsNew()
 void finishClearing()
 // Dasselbe für Push, das mit dem Abmelden endet: auch wenn jetzt nur die Anmeldung zu sehen ist.
 void finishLeaving()
+// Platz für die nächste Anmeldung, bevor der Bestand ihn belegt.
+holdReserve()
 // Muss vor dem Rendern laufen: die Registrierung soll nicht auf React warten.
 setupPwaUpdates()
 // Eigene Fehlererfassung — schickt nur mit Einwilligung (lib/errorCapture.ts).
@@ -41,7 +47,19 @@ installErrorCapture()
 // Die Startsprache muss stehen, bevor gerendert wird — sonst sähe ein
 // englischer Start für einen Moment deutschen Text. Deutsch ist bereits da,
 // die Zusage löst dann sofort auf.
-void i18nReady.then(() => {
+// Im Demo-Modus gehört der Beispielsatz zum ersten Bild; kommt er nicht rechtzeitig, wartet App.tsx auf ihn.
+// Hängt die Anfrage, bleibt die Seite trotzdem nicht leer.
+const beispiel = readMode() === 'demo' ? Promise.race([ladeDemo().catch(() => null), new Promise((r) => setTimeout(r, 4000))]) : null
+
+let trainer = false
+try {
+  // Nur ein Hinweis, was zuerst gebraucht wird; die Rolle selbst liest der Bestand.
+  trainer = location.pathname === '/' && !!localStorage.getItem('kydon.data.v1')?.includes('"role":"coach"')
+} catch {
+  /* Speicher gesperrt: dann ohne Vorgriff. */
+}
+
+void Promise.all([i18nReady, beispiel, trainer ? ladeCoachStart() : null]).then(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <ThemeProvider>

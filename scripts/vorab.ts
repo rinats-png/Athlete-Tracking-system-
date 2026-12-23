@@ -36,24 +36,22 @@ export function vorab(): Plugin {
         }
         return [...out]
       }
-      const sprachen = (l: string) => (l === 'de' || l === 'en' ? [l] : ['en', l])
-      // Aus dem Register selbst gelesen, damit ein neues Inhaltsmodul nicht vergessen wird.
+            // Aus dem Register selbst gelesen, damit ein neues Inhaltsmodul nicht vergessen wird.
       const register = readFileSync(new URL('../src/i18n/contentRegistry.ts', import.meta.url), 'utf8')
       const inhalt = [...register.matchAll(/import\('@(\/data\/[\w/]+)'\)/g)].map((m) => `${m[1]}.ts`)
       const start = Object.fromEntries(APP_LOCALES.map((l) => [l,
-        l === 'de' ? [] : teile(...sprachen(l).map((s) => `/i18n/${s}.json`), ...(l === 'en' ? [] : [`/i18n/content/${l}.json`, ...inhalt]))]))
-      const zusatz = Object.fromEntries(APP_LOCALES.map((l) => [l, teile(...sprachen(l).map((s) => `/i18n/${s}.extra.json`))]))
+        l === 'de' ? [] : teile(`/i18n/${l}.json`, ...(l === 'en' ? [] : [`/i18n/content/${l}.json`, ...inhalt]))]))
       const trainer = teile('/features/coach/CoachToday.tsx')
       this.emitFile({
         type: 'asset',
         fileName: 'vorab.js',
         source: `(function(){try{if(location.pathname!=='/')return
-var S=${JSON.stringify(start)},Z=${JSON.stringify(zusatz)},T=${JSON.stringify(trainer)}
+var S=${JSON.stringify(start)},T=${JSON.stringify(trainer)}
 var l=(localStorage.getItem('kydon.locale')||navigator.language||'de').toLowerCase().split(/[-_]/)[0]
 if(l==='no'||l==='nn')l='nb'
 if(!S[l])l='de'
 var u=S[l]
-if((localStorage.getItem('kydon.data.v1')||'').indexOf('"role":"coach"')>=0)u=u.concat(T,Z[l])
+if((localStorage.getItem('kydon.data.v1')||'').indexOf('"role":"coach"')>=0)u=u.concat(T)
 u.forEach(function(f){var e=document.createElement('link');e.rel='modulepreload';e.crossOrigin='';e.href='/'+f;document.head.appendChild(e)})
 }catch(e){}})()
 `,

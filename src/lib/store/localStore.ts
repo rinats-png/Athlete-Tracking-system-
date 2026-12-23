@@ -83,6 +83,11 @@ export function isWriteLocked(): boolean {
   return writeLocked
 }
 
+/** Der neuere Stand einer neueren Fassung steht nur in der Zweitschrift (voller Speicher, backup.ts): dieselbe Sperre. */
+export function lockWrites(): void {
+  writeLocked = true
+}
+
 export type StoredData = ValidatedData
 /**
  * Bestand EINES Athleten. Alle Auswertungen und Screens arbeiten hierauf und

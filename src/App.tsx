@@ -57,13 +57,24 @@ function mitTexten<T>(load: () => Promise<T>): Promise<T> {
 }
 const AuthScreen = lazy(() => mitTexten(() => import('@/features/auth/AuthScreen')).then((m) => ({ default: m.AuthScreen })))
 const RecoveryScreen = lazy(() => mitTexten(() => import('@/features/auth/RecoveryScreen')).then((m) => ({ default: m.RecoveryScreen })))
-/** Die Beispieldaten kommen nur, wenn jemand die Demo öffnet, und dann vor dem ersten Bild. */
-const DemoDataProvider = lazy(() =>
-  import('@/data/demoSeed').then((demo) => ({ default: (props: Pick<AppDataProviderProps, 'areaPerWindow' | 'children'>) => <AppDataProvider mode="demo" demo={demo} {...props} /> })),
-)
+/** Nur falls der Beispielsatz beim Start nicht rechtzeitig ankam (main.tsx, `enter`): dann wartet das erste Bild auf ihn. */
+type DemoProps = Pick<AppDataProviderProps, 'areaPerWindow' | 'children'>
+const DemoDataProvider = lazy(() => ladeDemo().then((satz) => ({ default: (props: DemoProps) => <AppDataProvider mode="demo" demo={satz} {...props} /> })))
+function DemoStart(props: DemoProps) {
+  // Einmal entschieden: Trifft der Satz später ein, darf der Bestand nicht neu beginnen.
+  const [satz] = useState(demo)
+  if (satz) return <AppDataProvider mode="demo" demo={satz} {...props} />
+  return (
+    <ChunkBoundary><Suspense fallback={null}>
+      <DemoDataProvider {...props} />
+    </Suspense></ChunkBoundary>
+  )
+}
 const IntroSequence = lazy(() => mitTexten(() => import('@/features/intro/IntroSequence')).then((m) => ({ default: m.IntroSequence })))
 import { AppDataProvider, readMode, writeMode, useAppData, type AppDataProviderProps, type AppMode } from '@/lib/store/AppDataProvider'
 import i18n, { loadExtra } from '@/i18n'
+import { demo, ladeDemo } from '@/data/demo'
+import { coachStart } from '@/features/coach/coachStart'
 import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
 import { isBoth, readAccount, type Account } from '@/features/auth/account'
@@ -110,11 +121,13 @@ import { Gate } from '@/features/billing/Gate'
 function screen<T extends Record<string, ComponentType>>(
   load: () => Promise<T>,
   name: keyof T & string,
+  /** Nur für Startseiten: alle ihre Texte stehen im Hauptwörterbuch. */
+  texte: () => Promise<void> = loadExtra,
 ) {
   // Der Zusatzteil des Wörterbuchs kommt mit dem ersten nachgeladenen
   // Bildschirm — vor dem Rendern, sonst stünden dort kurz die Schlüssel.
   const Lazy = lazy(() =>
-    Promise.all([load(), loadExtra()]).then(([module]) => ({
+    Promise.all([load(), texte()]).then(([module]) => ({
       default: module[name] as ComponentType,
     })),
   )
@@ -127,7 +140,7 @@ function screen<T extends Record<string, ComponentType>>(
   )
 }
 
-const COACH_TODAY = screen(() => import('@/features/coach/CoachToday'), 'CoachToday')
+const COACH_TODAY = screen(() => import('@/features/coach/CoachToday'), 'CoachToday', () => Promise.resolve())
 
 /**
  * Nach dem ersten Bild, wenn der Browser Luft hat: Zusatzwörterbuch und die
@@ -157,7 +170,9 @@ function HomeRoute() {
     const id = setTimeout(laden, 1500)
     return () => clearTimeout(id)
   }, [role])
-  return role === 'coach' ? COACH_TODAY : <AthleteToday />
+  // Einmal entschieden: ein Wechsel mitten im Betrieb würde den Bildschirm neu aufbauen.
+  const [Heute] = useState(coachStart)
+  return role === 'coach' ? (Heute ? <Heute /> : COACH_TODAY) : <AthleteToday />
 }
 
 const router = createBrowserRouter([
@@ -322,9 +337,18 @@ export default function App() {
   // Rücksprung aus der Mail «Passwort vergessen» — einmal beim Start gelesen.
   const [recovery, setRecovery] = useState<RecoveryLink>(() => (typeof window === 'undefined' ? null : recoveryLinkOf(window.location.hash)))
 
+  // Es gilt die letzte Wahl: der Beispielsatz darf eine spätere nicht überholen.
+  const wahl = useRef(0)
   const enter = useCallback((next: AppMode) => {
-    writeMode(next)
-    setMode(next)
+    const diese = ++wahl.current
+    const weiter = () => {
+      if (diese !== wahl.current) return
+      writeMode(next)
+      setMode(next)
+    }
+    if (next !== 'demo') return weiter()
+    // Kommt der Beispielsatz nicht an, bleibt die Auswahl stehen.
+    void ladeDemo().then(weiter, () => {})
   }, [])
 
   const signedIn = useCallback((next: Account) => {
@@ -403,13 +427,7 @@ export default function App() {
       <WindowCover />
     </BillingProvider>
   )
-  if (mode === 'demo') {
-    return (
-      <ChunkBoundary><Suspense fallback={null}>
-        <DemoDataProvider areaPerWindow={areaPerWindow}>{app}</DemoDataProvider>
-      </Suspense></ChunkBoundary>
-    )
-  }
+  if (mode === 'demo') return <DemoStart areaPerWindow={areaPerWindow}>{app}</DemoStart>
   return <AppDataProvider mode={mode} areaPerWindow={areaPerWindow}>{app}</AppDataProvider>
 }
 
