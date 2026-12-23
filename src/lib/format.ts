@@ -3,6 +3,13 @@ import type { AppLocale } from '@/types/domain'
 
 const KG_PER_LB = 0.45359237
 const M_PER_MILE = 1609.344
+export const M_PER_FOOT = 0.3048
+
+/** So viele Nachkommastellen, wie der Wert hat, höchstens zwei. */
+export function decimals(value: number): number {
+  const hundredths = Math.round(Math.abs(value) * 100)
+  return hundredths % 100 === 0 ? 0 : hundredths % 10 === 0 ? 1 : 2
+}
 
 export type UnitSystem = 'metric' | 'imperial'
 
@@ -120,7 +127,7 @@ export function formatSigned(value: number | null | undefined, locale: AppLocale
     minimumFractionDigits: fractionDigits,
     maximumFractionDigits: fractionDigits,
     signDisplay: 'exceptZero',
-  }).format(value).replace('-', '−')
+  }).format(value)
 }
 
 export function formatDate(iso: string | null | undefined, locale: AppLocale): string {
@@ -147,6 +154,8 @@ export function formatMeasurement(
   unit: string,
   locale: AppLocale,
   units: UnitSystem = 'metric',
+  /** Weite, die auf Zentimeter erfasst wird (Sprung, Wurf): im Zollsystem ab 10 m in Fuss statt in Meilen. */
+  fine = false,
 ): { value: string; unit: string } {
   switch (unit) {
     case 's':
@@ -165,7 +174,7 @@ export function formatMeasurement(
         const fraction = hundredths % 100
         const whole = formatDuration(fraction ? (hundredths - fraction) / 100 : Math.abs(value))
         const separator = formatNumber(0.5, locale, 1).charAt(1)
-        return { value: `${value < 0 ? '−' : ''}${whole}${fraction ? `${separator}${String(fraction).padStart(2, '0')}` : ''}`, unit: '' }
+        return { value: `${value < 0 ? '-' : ''}${whole}${fraction ? `${separator}${String(fraction).padStart(2, '0')}` : ''}`, unit: '' }
       }
     case 'kg':
       return units === 'imperial'
@@ -178,9 +187,11 @@ export function formatMeasurement(
           ? { value: formatNumber(value * 39.3701, locale, 1), unit: 'in' }
           : { value: formatNumber(value * 100, locale, 0), unit: 'cm' }
       }
-      return units === 'imperial'
-        ? { value: formatNumber(value / M_PER_MILE, locale, 2), unit: 'mi' }
-        : { value: formatNumber(value, locale, 0), unit: 'm' }
+      // 12,45 m sind nicht 12 m: Nachkommastellen, wo eine Weite sie hat.
+      if (units === 'metric') return { value: formatNumber(value, locale, value < 100 ? decimals(value) : 0), unit: 'm' }
+      return fine
+        ? { value: formatNumber(value / M_PER_FOOT, locale, decimals(value / M_PER_FOOT)), unit: 'ft' }
+        : { value: formatNumber(value / M_PER_MILE, locale, 2), unit: 'mi' }
     case 'W':
       // Watt ist eine SI-Einheit und wird nicht umgerechnet — «Pferdestärken
       // pro Ruderschlag» braucht niemand.
@@ -209,13 +220,13 @@ export function formatMeasurement(
 }
 
 /** Umrechnung für eine Achse: dieselbe Einheit, die {@link formatMeasurement} für den Wert wählt. */
-export function chartScale(unit: string, units: UnitSystem, near: number): { factor: number; unit: string } {
+export function chartScale(unit: string, units: UnitSystem, near: number, fine = false): { factor: number; unit: string } {
   const imperial = units === 'imperial'
   if (unit === 'kg' && imperial) return { factor: 1 / KG_PER_LB, unit: 'lb' }
   if (unit === 'cm' && imperial) return { factor: 1 / 2.54, unit: 'in' }
   if (unit === 'km' && imperial) return { factor: 1 / 1.609344, unit: 'mi' }
   if (unit === 'm' && near < 10) return imperial ? { factor: 39.3701, unit: 'in' } : { factor: 100, unit: 'cm' }
-  if (unit === 'm' && imperial) return { factor: 1 / M_PER_MILE, unit: 'mi' }
+  if (unit === 'm' && imperial) return fine ? { factor: 1 / M_PER_FOOT, unit: 'ft' } : { factor: 1 / M_PER_MILE, unit: 'mi' }
   return { factor: 1, unit }
 }
 

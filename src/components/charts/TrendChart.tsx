@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HatchPattern, useHatchId, useMeasuredWidth } from './marks'
-import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
+import { decimals, formatDate, formatMeasurement, formatNumber } from '@/lib/format'
 import type { AppLocale, TrendPoint } from '@/types/domain'
 
 /**
@@ -109,7 +109,7 @@ export function TrendChart({
     return { sorted, values, x, y, lo, hi, fit, gaps, spread }
   }, [points, showFit, errorPercent, errorAbsolute, H, W])
 
-  const formatValue = (value: number, digits = value < 10 ? 2 : Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1) => {
+  const formatValue = (value: number, digits = value < 10 ? 2 : value < 100 ? decimals(value) : Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1) => {
     if (unit !== 's') return formatNumber(value, locale, digits)
     const shown = formatMeasurement(value, unit, locale)
     return `${shown.value}${shown.unit ? ` ${shown.unit}` : ''}`
@@ -118,6 +118,8 @@ export function TrendChart({
   if (!view) return null
   const { sorted, x, y, lo, hi, fit, gaps, spread } = view
   const dense = sorted.length > 24
+  // Ab so vielen Punkten liefen die Einzelbalken ineinander: ein Band, markiert nur der letzte Punkt.
+  const band = sorted.length >= 30
 
   // Drei Marken auf der Werteachse: mehr wäre ein Gitter, weniger kein Bezug.
   // Zeitmarken ab einer Minute auf ganze Sekunden: eine gerechnete Marke hat keine Hundertstel.
@@ -175,7 +177,16 @@ export function TrendChart({
           />
         )}
 
-        {(errorPercent != null || errorAbsolute != null) &&
+        {band && (errorPercent != null || errorAbsolute != null) && (
+          <polygon
+            data-testid="error-band"
+            points={[...sorted.map((p, i) => `${x(i)},${y(p.value + spread(p.value))}`), ...sorted.map((p, i) => `${x(i)},${y(p.value - spread(p.value))}`).reverse()].join(' ')}
+            fill="var(--series-1)"
+            opacity={0.22}
+          />
+        )}
+
+        {!band && (errorPercent != null || errorAbsolute != null) &&
           sorted.map((p, i) => (
             <line key={`e${p.performedAt}${i}`} x1={x(i)} x2={x(i)} y1={y(p.value - spread(p.value))} y2={y(p.value + spread(p.value))} stroke="var(--series-1)" strokeOpacity={0.35} strokeWidth={8} strokeLinecap="round" />
           ))}
@@ -203,7 +214,7 @@ export function TrendChart({
         {sorted.map((p, i) => (
           <g key={p.performedAt + i}>
             <title>{`${formatDate(p.performedAt, locale)}: ${formatValue(p.value)} ${unit === 's' ? '' : unit}`}</title>
-            <circle cx={x(i)} cy={y(p.value)} r={dense ? 2.5 : 4.5} fill="var(--series-1)" stroke="var(--surface-raised)" strokeWidth={dense ? 1 : 2} />
+            {(!band || i === last) && <circle cx={x(i)} cy={y(p.value)} r={band ? 4.5 : dense ? 2.5 : 4.5} fill="var(--series-1)" stroke="var(--surface-raised)" strokeWidth={dense && !band ? 1 : 2} />}
             {dated.has(i) && (
               <text
                 x={x(i)}

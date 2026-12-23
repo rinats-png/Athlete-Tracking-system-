@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Star } from 'lucide-react'
 import { formatAmount, formatDate, formatMeasurement, type UnitSystem } from '@/lib/format'
-import { formatChange } from '@/lib/resultView'
+import { formatChange, isFineDistance } from '@/lib/resultView'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import type { AppLocale, TestSummary } from '@/types/domain'
 
 export function RecentTests({
@@ -16,7 +17,7 @@ export function RecentTests({
   const { t } = useTranslation()
 
   return (
-    <div tabIndex={0} className="overflow-x-auto">
+    <ScrollRegion label={t('table.test')}>
       <table className="w-full min-w-[560px] border-collapse text-[13px]">
         <thead>
           <tr className="border-b border-line text-left">
@@ -29,7 +30,7 @@ export function RecentTests({
         </thead>
         <tbody>
           {tests.map((test) => {
-            const measurement = formatMeasurement(test.value, test.unit, locale, units)
+            const measurement = formatMeasurement(test.value, test.unit, locale, units, isFineDistance(test.slug))
             const derived = Object.entries(test.derived)[0]
 
             return (
@@ -81,6 +82,6 @@ export function RecentTests({
           })}
         </tbody>
       </table>
-    </div>
+    </ScrollRegion>
   )
 }
