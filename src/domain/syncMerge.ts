@@ -62,6 +62,8 @@ export interface Conflict {
   markN: number
   /** Revision, auf der `theirs` steht (Zeitreihen und ganze Athleten). */
   revision: number | null
+  /** Ganze Athleten: die verschlüsselten Einträge dort, die dieses Gerät nicht kannte, als Fingerabdruck. */
+  health?: string
 }
 
 export const conflictKey = (c: Pick<Conflict, 'athleteId' | 'area' | 'id'>): string => `${c.athleteId}/${c.area}/${c.id}`
@@ -96,13 +98,22 @@ export function isShared(area: RecordArea, value: Entry, base: Shared | undefine
 }
 
 /**
- * Was dieses Gerät gesendet hat (`sent`), kennt es, auch wenn die Antwort ausblieb.
- * Steht es so dort (`theirs`), gehört es zum gemeinsamen Stand — auch dann, wenn
- * inzwischen ein anderes Gerät an demselben Eintrag etwas anderes geändert hat. Ohne
- * das käme zurück, was hier danach geleert wurde. Was nicht so dort steht, belegt nichts.
+ * DIE EINE REGEL: Ersetzt wird ein Wert nur, wenn belegt ist, dass die Seite, die
+ * ihn ersetzt, ihn kannte. Belegt ist es durch den INHALT: Er steht im gemeinsamen
+ * Stand, oder dieses Gerät hat ihn selbst gesendet (`sent`) und er steht so dort.
+ * Wer die Zeile geschrieben hat, wie hoch ein Zähler steht oder welche Uhr später
+ * geht, belegt nichts: Ein Gerät kann auf einem älteren Stand stehen als sein
+ * eigenes letztes Schreiben. Ohne Beleg wird gefragt.
+ *
+ * Diese Funktion ergänzt den gemeinsamen Stand um das Gesendete, dessen Antwort
+ * ausblieb — auch dann, wenn inzwischen ein anderes Gerät an demselben Eintrag
+ * etwas anderes geändert hat.
  */
-export function learned(area: RecordArea, theirs: Entry, base: Shared | undefined, sent: Shared | undefined): Shared | undefined {
-  if (sent === undefined || base === OPEN || base === GONE) return base
+export function learned(area: RecordArea, theirs: Entry | undefined, base: Shared | undefined, sent: Shared | undefined): Shared | undefined {
+  if (sent === undefined || base === OPEN) return base
+  // Die eigene Löschung ist angekommen: Was hier wieder steht, ist danach zurückgeholt.
+  if (!theirs) return sent === GONE ? GONE : base
+  if (sent === GONE || base === GONE) return base
   if (!isFieldArea(area) || typeof sent !== 'object') return isShared(area, theirs, sent) ? sent : base
   const there = fieldsOf(area, theirs)
   const out: Record<string, string> = typeof base === 'object' ? { ...base } : {}
@@ -132,7 +143,16 @@ export function learnedDocument(remote: StoredAthlete, base: Record<string, Shar
     out[key] = now
     changed = true
   }
-  for (const area of DOC_AREAS) for (const [id, entry] of entriesOf(remote, area)) look(area, id, entry)
+  for (const area of DOC_AREAS) {
+    const there = entriesOf(remote, area)
+    for (const [id, entry] of there) look(area, id, entry)
+    // Hier gelöscht und gesendet, und dort steht es nicht mehr: angekommen.
+    for (const key of Object.keys(out)) {
+      if (!key.startsWith(`${area}/`) || key in sent || there.has(key.slice(area.length + 1))) continue
+      delete out[key]
+      changed = true
+    }
+  }
   look('profile', '', remote.profile as unknown as Entry)
   look('athlete', '', remote as unknown as Entry)
   return changed ? out : base
@@ -248,13 +268,15 @@ export function decide(
     return { local: mine, server: theirs, conflict: { fields: [], theirs, mineGone: false } }
   }
   if (mine) {
-    const goneThere = (tm?.gone === true && (mm == null || mm.gone || tm.n > mm.n)) || (trustAbsence && base !== undefined)
+    // Stand der Eintrag schon gemeinsam da, ist die Löschung dort die jüngere Aussage; was die Zähler sagen, zählt
+    // jedes Gerät für sich. Nur ohne gemeinsamen Stand sagen sie, ob er hier nach der Löschung zurückgeholt wurde.
+    const goneThere = (tm?.gone === true && (mm == null || mm.gone || base !== undefined || tm.n > mm.n)) || (trustAbsence && base !== undefined)
     if (!goneThere) return { local: mine, server: mine, conflict: null }
     if (isShared(area, mine, base) || isEmptyDay(area, mine)) return { local: undefined, server: undefined, conflict: null }
     return { local: mine, server: undefined, conflict: { fields: [], theirs: null, mineGone: false } }
   }
   if (theirs) {
-    const goneHere = mm?.gone === true && mm.n > (tm?.n ?? 0)
+    const goneHere = mm?.gone === true && (base !== undefined || mm.n > (tm?.n ?? 0))
     if (!goneHere) return { local: theirs, server: theirs, conflict: null }
     if (isShared(area, theirs, base) || isEmptyDay(area, theirs)) return { local: undefined, server: undefined, conflict: null }
     return { local: undefined, server: theirs, conflict: { fields: [], theirs, mineGone: true } }
@@ -346,6 +368,15 @@ export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: 
     restore(serverMarks, theirMarks.get(key))
   }
 
+  /** Die Marke sagt danach, was entschieden wurde — auch, wenn die mit dem höheren Zähler es anders sagte. */
+  const agree = (key: string, alive: boolean) => {
+    const top = localMarks.get(key)
+    if (!top || top.gone === !alive) return
+    const mark = { ...top, at: [mineMarks.get(key), theirMarks.get(key)].find((m) => m?.gone === !alive)?.at ?? top.at, n: top.n + 1, gone: !alive }
+    localMarks.set(key, mark)
+    serverMarks.set(key, mark)
+  }
+
   for (const area of DOC_AREAS) {
     const m = entriesOf(own, area)
     const t = entriesOf(remote, area)
@@ -358,6 +389,7 @@ export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: 
       const v = decide(area, m.get(id), theirs, base?.[key], mineMarks.get(key), theirMarks.get(key), trustAbsence)
       if (v.local) localOut.set(id, v.local)
       if (v.server) serverOut.set(id, v.server)
+      if (!v.conflict) agree(key, v.local !== undefined)
       if (theirs) nextBase[key] = sharedOf(area, theirs, v.conflict ? (isFieldArea(area) && v.conflict.fields.length > 0 ? v.conflict.fields : [OPEN]) : [])
       else if (v.conflict) nextBase[key] = OPEN
       report(area, id, v)

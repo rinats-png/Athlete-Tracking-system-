@@ -23,6 +23,8 @@ export interface DocumentBase {
   items: Record<string, Shared>
   /** Löschen trotz fremder Änderungen bestätigt: alle Änderungen bis zu dieser Revision sind gesehen. */
   confirmed?: number
+  /** Dasselbe für die verschlüsselten Einträge, die dieses Gerät nicht kannte (`healthKnown.ts`). */
+  confirmedHealth?: string
   /** Ob die Fingerabdrücke dieses Athleten (auch seiner Zeitreihen) gesundheitsnahe Angaben enthalten. */
   sensitive?: boolean
 }

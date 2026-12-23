@@ -447,14 +447,15 @@ test('jede Angabe des Profils: gesetzt, geändert und geleert kommt sie auf dem 
 })
 
 /**
- * Der eine offene Fall der Gegenprüfung («gelöschtes Ergebnis zurück», Saat 79):
- * kein Fehler, sondern eine Antwort. Gerät A sendet, erfährt davon nichts mehr
- * und löscht; inzwischen hat B dasselbe Dokument weitergeschrieben. A kann nicht
- * wissen, ob das Ergebnis dort von ihm ist — also fragt es, und was gewählt
- * wird, gilt auf beiden Geräten.
+ * Der eine offene Fall der Gegenprüfung («gelöschtes Ergebnis zurück», Saat 79).
+ * Gerät A sendet, erfährt davon nichts mehr und löscht; inzwischen hat B dasselbe
+ * Dokument weitergeschrieben. Früher konnte A nicht wissen, ob das Ergebnis dort
+ * von ihm ist, und fragte. Jetzt hält es fest, was es gesendet hat
+ * (`SyncBase.sent`): Steht genau das dort, ist die Löschung eindeutig. Hat B aber
+ * das Ergebnis selbst geändert, entscheidet ein Mensch.
  */
-for (const choice of ['mine', 'theirs'] as const) {
-  test(`gesendet, Antwort verloren, gelöscht: eine Rückfrage, und «${choice === 'mine' ? 'hier' : 'dort'}» gilt überall`, async () => {
+for (const other of ['unverändert', 'dort geändert, hier', 'dort geändert, dort'] as const) {
+  test(`gesendet, Antwort verloren, gelöscht (${other}): ${other === 'unverändert' ? 'es bleibt gelöscht, ohne Frage' : 'eine Rückfrage, und die Antwort gilt überall'}`, async () => {
     const server = new KernServer()
     let a = await Geraet.neu(server, start())
     await a.sync()
@@ -472,14 +473,16 @@ for (const choice of ['mine', 'theirs'] as const) {
     a = await a.neuGeladen()
     a.edit('athlete-1', (x) => ({ results: x.results.filter((r) => r.id !== 'r102') }))
     await b.sync()
-    b.edit('athlete-1', (x) => ({ results: [...x.results, result('r109', 109)] }))
+    b.edit('athlete-1', (x) => ({ results: [...x.results.map((r) => (r.id === 'r102' && other !== 'unverändert' ? { ...r, score: 3333 } : r)), result('r109', 109)] }))
     await b.sync()
-    expect(await a.sync()).toMatchObject({ ok: false, conflicts: ['athlete-1'] })
-    expect(a.conflicts).toMatchObject([{ area: 'results', id: 'r102', mineGone: true }])
+    await a.sync()
     expect(a.athlete('athlete-1')!.results.map((r) => r.id)).not.toContain('r102')
-    await a.decide(a.conflicts[0], choice)
+    if (other !== 'unverändert') {
+      expect(a.conflicts).toMatchObject([{ area: 'results', id: 'r102', mineGone: true }])
+      await a.decide(a.conflicts[0], other === 'dort geändert, hier' ? 'mine' : 'theirs')
+    }
     for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
-    for (const d of [a, b]) expect(d.athlete('athlete-1')!.results.map((r) => r.id).sort()).toEqual(choice === 'mine' ? ['r1', 'r109'] : ['r1', 'r102', 'r109'])
+    for (const d of [a, b]) expect(d.athlete('athlete-1')!.results.map((r) => r.id).sort()).toEqual(other === 'dort geändert, dort' ? ['r1', 'r102', 'r109'] : ['r1', 'r109'])
   })
 }
 

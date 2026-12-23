@@ -492,6 +492,31 @@ for (const gleichzeitig of [false, true]) {
   })
 }
 
+/** Gefunden mit `KYDON_SAAT=147 tests/sync-zufall.spec.ts` (dort sonst grün). */
+for (const antwort of ['tippt denselben Wert', 'mine', 'theirs'] as const) {
+  test(`Y9 Frage zum Schlaf offen, das eigene Stressfeld ist schon oben; die Antwort (${antwort}) löscht es dort nicht`, async () => {
+    const server = new KernServer()
+    server.consentOf(USER, true)
+    const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich')))
+    await a.sync()
+    const b = await Geraet.neu(server, emptyData())
+    await b.sync()
+    const leer = { id: 'd1', day: '2026-12-05', weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: AT, updatedAt: AT }
+    a.edit('athlete-1', () => ({ diary: [{ ...leer, sleepHours: 2 }] }))
+    await a.sync()
+    b.edit('athlete-1', () => ({ diary: [{ ...leer, id: 'd2', sleepHours: 3, stress: 5 }] }))
+    await b.sync()
+    const imKonto = () => server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => r.payload as { sleepHours: number | null; stress: number | null; weightKg: number | null })
+    expect(imKonto(), 'Stress ist oben, der Schlaf wird gefragt').toMatchObject([{ sleepHours: 2, stress: 5 }])
+    expect(b.conflicts).toMatchObject([{ area: 'diary', fields: ['sleepHours'] }])
+    b.edit('athlete-1', (x) => ({ diary: x.diary.map((e) => ({ ...e, weightKg: 95, ...(antwort === 'tippt denselben Wert' ? { sleepHours: 2 } : {}) })) }))
+    if (antwort !== 'tippt denselben Wert') await b.decide(b.conflicts[0], antwort)
+    const report = await b.sync()
+    expect(report).toMatchObject({ ok: true, conflicts: [] })
+    expect(imKonto(), 'B meldet «abgeglichen»').toMatchObject([{ sleepHours: antwort === 'mine' ? 3 : 2, stress: 5, weightKg: 95 }])
+  })
+}
+
 const TEILE = 4
 for (let teil = 0; teil < TEILE; teil++) {
   test(`Y1 Geräte gleichzeitig, Eingaben während des Abgleichs, zweites Fenster, falsche Uhren: keine Eingabe geht still verloren (${teil + 1}/${TEILE})`, async () => {

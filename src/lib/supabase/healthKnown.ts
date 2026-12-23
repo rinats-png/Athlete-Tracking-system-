@@ -1,0 +1,57 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { hashOf } from '@/domain/syncRecords'
+import { readMemory } from './healthMemory'
+import { readHealthRun } from './healthRun'
+
+/**
+ * Welche Gesundheitszeilen einer Person dieses Gerät kennt.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: wer eine Person löscht, löscht auch ihre
+ * verschlüsselten Einträge. Geprüft war davor nur, ob am Dokument und an den
+ * Trainingszeilen etwas Unbekanntes steht; ein Laborbefund, den ein anderes
+ * Gerät erfasst hatte, ging mit, ohne dass jemand davon wusste.
+ *
+ * DAFÜR BRAUCHT ES WEDER PHRASE NOCH EINWILLIGUNG: verglichen werden nur
+ * Kennung und Zeitpunkt der Zeilen, nie ihr Inhalt.
+ */
+export interface HealthSeen {
+  /** Zeitpunkt der jüngsten lebenden Zeile; `''` = keine. Er kommt vom Server und sagt, was beim Löschen dastand. */
+  upTo: string
+  /** Fingerabdruck der Zeilen, die dieses Gerät nicht oder nicht so kennt; `''` = keine. */
+  unknown: string
+}
+export const NOTHING: HealthSeen = { upTo: '', unknown: '' }
+
+const PAGE = 1000
+
+/** `null`: keine Antwort. */
+export async function healthSeen(supabase: SupabaseClient, uid: string, athleteId: string): Promise<HealthSeen | null> {
+  const known = readHealthRun()[athleteId]
+  const metaId = readMemory(uid)[athleteId]?.key
+  const unknown: string[] = []
+  let upTo = ''
+  let n = 0
+  for (;;) {
+    const { data, error } = await supabase
+      .from('health_entries')
+      .select('entry_id, updated_at')
+      .eq('owner_id', uid)
+      .eq('athlete_id', athleteId)
+      .is('deleted_at', null)
+      .order('entry_id')
+      .range(n, n + PAGE - 1)
+    if (error || !data) return null
+    if (data.length === 0) break
+    n += data.length
+    for (const row of data as { entry_id: string; updated_at: string }[]) {
+      if (row.updated_at > upTo) upTo = row.updated_at
+      // Die Zeile mit den Einwilligungen schreibt jeder Abgleich nach: sie ist keine Angabe, die jemand vermissen wird.
+      if (row.entry_id !== metaId && row.updated_at !== known?.meta?.at && known?.rows[row.entry_id]?.at !== row.updated_at) unknown.push(`${row.entry_id}@${row.updated_at}`)
+    }
+  }
+  // Ein Gerät, das nie abgeglichen hat, erkennt die Zeile mit den Einwilligungen nicht. Steht nur eine da, ist es diese.
+  return { upTo, unknown: unknown.length === 0 || (n === 1 && !metaId) ? '' : hashOf(unknown) }
+}
+
+/** Ob hier Einträge liegen, die nach `upTo` auf den Server kamen: wer damals löschte, hat sie nicht gesehen. */
+export const healthAfter = (athleteId: string, upTo: string): boolean => Object.values(readHealthRun()[athleteId]?.rows ?? {}).some((row) => row.mine !== '' && row.at > upTo)

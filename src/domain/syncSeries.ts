@@ -19,8 +19,6 @@ export interface ReadRow {
   id: string
   revision: number
   value: Entry | null
-  /** Von diesem Gerät geschrieben: die Antwort darauf ging verloren. */
-  own: boolean
 }
 
 /** Revision und gemeinsamer Stand je Zeile, Schlüssel «Bereich/Kennung». */
@@ -34,6 +32,8 @@ export interface SeriesPush {
   expected: number | null
   /** Der gemeinsame Stand, sobald das Schreiben gelungen ist; `null` = Eintrag vergessen. */
   shared: Shared | null
+  /** Dazu ist eine Frage offen: Gelingt das Schreiben, ist DIES die dortige Fassung, um die es geht. */
+  theirs?: Entry
 }
 
 export interface SeriesPlan {
@@ -89,11 +89,9 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
       if (!known?.gone) marks.set(key, { area, id, at, n: (known?.n ?? 0) + 1, gone: true })
     }
     const now = new Date().toISOString()
-    // Von diesem Gerät geschrieben, die Antwort ging verloren, und seither hier gelöscht: die Löschung ist die jüngere
-    // Aussage. Ohne das käme der Eintrag still zurück, denn einen gemeinsamen Stand mit dieser Zeile gibt es nicht.
-    const recalled = (r: ReadRow) => r.own && !options.unsure && base[`${area}/${r.id}`] === undefined && marks.get(`${area}/${r.id}`)?.gone === true
-    // Hier entstanden und gesendet, dort inzwischen von einem anderen Gerät geändert, und hier gelöscht: kein neuer Eintrag.
-    const mineOnce = (r: ReadRow) => options.sent?.[`${area}/${r.id}`] !== undefined && marks.get(`${area}/${r.id}`)?.gone === true
+    // Hier entstanden und gesendet, die Antwort ging verloren, und seither hier gelöscht: kein neuer Eintrag von
+    // anderswo. Ohne das käme er still zurück, denn einen gemeinsamen Stand mit dieser Zeile gibt es nicht.
+    const recalled = (r: ReadRow) => options.sent?.[`${area}/${r.id}`] !== undefined && marks.get(`${area}/${r.id}`)?.gone === true
 
     /*
      * Derselbe Eintrag unter zwei Kennungen: ein Tagebuchtag, den zwei Geräte
@@ -114,7 +112,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
         for (const x of list.sort((p, q) => (p.id < q.id ? -1 : 1))) out.set(match(of(x)), [...(out.get(match(of(x))) ?? []), x])
         return out
       }
-      const arriving = groups([...read.values()].filter((r) => r.value && !mine.has(r.id) && base[`${area}/${r.id}`] === undefined && !recalled(r) && !mineOnce(r)), (r) => r.value!)
+      const arriving = groups([...read.values()].filter((r) => r.value && !mine.has(r.id) && base[`${area}/${r.id}`] === undefined && !recalled(r)), (r) => r.value!)
       const here = groups([...mine].map(([id, value]) => ({ id, value })), (e) => e.value)
       const later = (rows: ReadRow[]) => {
         for (const r of rows) done.add(r.id)
@@ -146,7 +144,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
         if (mark?.gone) marks.set(`${area}/${keep}`, { ...mark, n: mark.n + 1, gone: false, at: now })
         pulled += 1
         const knownAt = (x: string) => (x === row.id ? row.revision : (read.get(x)?.revision ?? base[`${area}/${x}`]?.[0] ?? null))
-        pushes.push({ area, id: keep, value: server, expected: knownAt(keep), shared: sharedOf(area, server, fields) })
+        pushes.push({ area, id: keep, value: server, expected: knownAt(keep), shared: sharedOf(area, server, fields), ...(v.conflict ? { theirs: server } : {}) })
         if (knownAt(drop) != null) pushes.push({ area, id: drop, value: null, expected: knownAt(drop), shared: null })
         // Bricht das Schreiben ab, weiss der nächste Lauf noch, was dort steht — unter beiden Kennungen.
         const kept = keep === id ? read.get(id) : undefined
@@ -169,7 +167,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
           // dann geht es nicht mehr ums Löschen, sondern um diese beiden Fassungen. Was dort mehr steht, ist auch gefragt.
           const asked = [...stated.values()].flatMap((c): ReadRow[] => {
             if (c.area !== 'diary' || !c.mineGone || !c.theirs || mine.has(c.id) || String(c.theirs.day) !== day) return []
-            const row = read.get(c.id) ?? { area, id: c.id, revision: base[`diary/${c.id}`]?.[0] ?? c.revision ?? 0, value: c.theirs, own: false }
+            const row = read.get(c.id) ?? { area, id: c.id, revision: base[`diary/${c.id}`]?.[0] ?? c.revision ?? 0, value: c.theirs }
             return row.value ? [row] : []
           })
           // Derselbe Tag steht hier zweimal (aus einer älteren Fassung, oder zurückgeholt): die übrigen zählen wie Zeilen von dort.
@@ -183,7 +181,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
           } else if (list.some((e) => unread(e.id)) || !doubles.every(settled) || (doubles.length > 0 && read.get(id)?.value === null)) {
             if (later(rows) || doubles.length > 0) incomplete = true
           } else {
-            const [next, ...rest] = [...rows, ...asked, ...doubles.map((e) => ({ area, id: e.id, revision: base[`diary/${e.id}`][0], value: e.value, own: false }))].sort((p, q) => (p.id < q.id ? -1 : 1))
+            const [next, ...rest] = [...rows, ...asked, ...doubles.map((e) => ({ area, id: e.id, revision: base[`diary/${e.id}`][0], value: e.value }))].sort((p, q) => (p.id < q.id ? -1 : 1))
             const stays = later(rest.filter((r) => rows.includes(r))) || rest.length > 0
             const isAsked = join(id, next as ReadRow & { value: Entry }, asked.includes(next))
             if (stays && isAsked) waiting = true
@@ -215,10 +213,10 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
       // Unverändert seit dem letzten Lesen (auch: die eigene, eben geschriebene Zeile).
       if (row && before && row.revision === before[0] && !options.reread) row = undefined
       // Vollständig gelesen, und die Zeile fehlt: ihr Grabstein ist schon abgeräumt.
-      if (!row && !read.has(id) && options.full && before && before[0] <= options.purgedThrough) row = { area, id, revision: before[0], value: null, own: false }
+      if (!row && !read.has(id) && options.full && before && before[0] <= options.purgedThrough) row = { area, id, revision: before[0], value: null }
 
       // Gesendet, die Antwort ging verloren, und inzwischen hat ein anderes Gerät dieselbe Zeile geändert.
-      if (row?.value) shared = learned(area, row.value, shared, options.sent?.[key])
+      if (row) shared = learned(area, row.value ?? undefined, shared, options.sent?.[key])
       if (row && !before && shared !== undefined) before = [row.revision, shared]
 
       if (!row) {
@@ -234,7 +232,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
             // Verglichen wird mit dem, was unter DIESER Kennung dort steht. Nach einem Zusammenführen zweier Kennungen
             // ist das nicht die Fassung der Frage, und manchmal noch gar nichts: die andere wird gelöscht, also muss es diese geben.
             if (v.server && was.theirs && !isShared(area, v.server, standing(area, shared, was.theirs))) {
-              pushes.push({ area, id, value: v.server, expected: before?.[0] ?? null, shared: sharedOf(area, v.server, v.conflict.fields) })
+              pushes.push({ area, id, value: v.server, expected: before?.[0] ?? null, shared: sharedOf(area, v.server, v.conflict.fields), theirs: v.server })
             }
             continue
           }
@@ -263,11 +261,9 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
         if (m) pushes.push({ area, id, value: m, expected: row.revision, shared: sharedOf(area, m) })
         continue
       }
-      // Die Antwort auf das eigene Schreiben ging verloren: das ist der gemeinsame Stand.
-      if (row.value && ((row.own && before && !isOpen(shared) && !options.reread) || recalled(row))) shared = sharedOf(area, row.value)
       // Lebt die Zeile und kennt dieses Gerät sie nicht (mehr), gilt sie, nicht die alte Marke —
       // ausser der gemeinsame Stand fehlt oder ist unvollständig: dann entscheidet ein Mensch.
-      const mm = row.value && !before && !options.unsure && !options.halfway && !recalled(row) && !mineOnce(row) ? undefined : mark
+      const mm = row.value && !before && !options.unsure && !options.halfway && !recalled(row) ? undefined : mark
       const tm = row.value ? undefined : tombstone(area, id, mark, shared)
       const v = decide(area, m, row.value ?? undefined, shared, mm, tm)
       const same = m && v.local && isShared(area, v.local, sharedOf(area, m))
@@ -285,7 +281,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
 
       const wants = v.server
       if (wants && (!row.value || !isShared(area, wants, sharedOf(area, row.value)))) {
-        pushes.push({ area, id, value: wants, expected: row.revision, shared: sharedOf(area, wants, v.conflict?.fields) })
+        pushes.push({ area, id, value: wants, expected: row.revision, shared: sharedOf(area, wants, v.conflict?.fields), ...(v.conflict ? { theirs: wants } : {}) })
       } else if (!wants && row.value) {
         pushes.push({ area, id, value: null, expected: row.revision, shared: null })
       }
