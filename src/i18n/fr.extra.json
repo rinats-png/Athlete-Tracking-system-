@@ -1125,7 +1125,7 @@
     "apply": "Appliquer",
     "noSuggestion": "Une suggestion apparaît à partir de trois mesures.",
     "dueOn": "dû le {{date}}",
-    "default": "Par défaut",
+    "default": "réglage par défaut de KYDON",
     "calendar": "Télécharger le fichier calendrier",
     "calendarHint": "Un événement sur la journée par re-test dû, avec alerte trois jours avant. Fonctionne dans tout calendrier et hors ligne — c’est la voie fiable.",
     "calendarEmpty": "Aucun retest n'est encore dû. Dès qu'un test devra être répété, le fichier sera prêt ici.",
@@ -7078,7 +7078,7 @@
     "startHint": "Crée une session avec ces tests. Chaque test est lancé individuellement ; la progression est conservée.",
     "duration": "Durée estimée : {{minutes}} min",
     "notFound": "Cette batterie n'existe pas.",
-    "doneWithin": "Un résultat des {{days}} derniers jours compte comme mesuré.",
+    "doneWithin": "Un résultat des {{days}} derniers jours compte comme mesuré (réglage par défaut de KYDON).",
     "summary": "À la fin, l'app crée une évaluation de synthèse."
   },
   "calendar": {
@@ -7345,6 +7345,7 @@
       "remaining": "encore {{amount}}",
       "one": "Ta valeur de départ. La progression vers l’objectif apparaît à la prochaine mesure.",
       "close": "L’écart à l’objectif est inférieur à ta variation : une répétition pourrait donner un autre résultat.",
+      "variant": "Tu as mesuré ce test de différentes façons. Ton objectif vaut par test, pas par façon : KYDON ne l'annonce donc pas comme atteint ici.",
       "metAtStart": "Ta première mesure atteignait déjà cet objectif.",
       "since": {
         "better": "L’amélioration depuis ta première mesure dépasse ta variation.",

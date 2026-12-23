@@ -1125,7 +1125,7 @@
     "apply": "Anvend",
     "noSuggestion": "Et forslag vises fra tre målinger.",
     "dueOn": "forfalder den {{date}}",
-    "default": "Standard",
+    "default": "KYDONs standardværdi",
     "calendar": "Download kalenderfil",
     "calendarHint": "Én heldagsbegivenhed pr. forfalden genmåling med alarm tre dage før. Virker i enhver kalender og offline — det er den pålidelige vej.",
     "calendarEmpty": "Ingen gentest forfalder endnu. Så snart en test bør gentages, ligger filen klar her.",
@@ -7078,7 +7078,7 @@
     "startHint": "Opretter en session med disse tests. Hver test startes enkeltvis; fremskridt bevares.",
     "duration": "Anslået varighed: {{minutes}} min",
     "notFound": "Dette batteri findes ikke.",
-    "doneWithin": "Et resultat fra de seneste {{days}} dage regnes som målt.",
+    "doneWithin": "Et resultat fra de seneste {{days}} dage regnes som målt (KYDONs standardværdi).",
     "summary": "Efter gennemførelse opretter appen en samlet evaluering."
   },
   "calendar": {
@@ -7345,6 +7345,7 @@
       "remaining": "{{amount}} tilbage",
       "one": "Din udgangsværdi. Fremskridt mod målet ses ved næste måling.",
       "close": "Afstanden til målet er mindre end din variation: en gentagelse kan falde anderledes ud.",
+      "variant": "Du har målt denne test på forskellige måder. Dit mål gælder pr. test, ikke pr. måde, så KYDON melder det ikke som nået her.",
       "metAtStart": "Allerede din første måling opfyldte målet.",
       "since": {
         "better": "Forbedringen siden din første måling er større end din variation.",

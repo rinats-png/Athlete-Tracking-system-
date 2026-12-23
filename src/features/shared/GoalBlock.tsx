@@ -35,6 +35,9 @@ export function GoalBlock({ result }: { result: StoredResult }) {
   if (!test) return null
   const evaluation = evaluateResult(data.results, result, { context: ratingContextOf(data.profile), goal, maxAge: coachMaxAge }).goal
   const progress = evaluation.available ? evaluation.progress : null
+  // Ziel je Test, Messung je Variante: bei mehreren Varianten kein «erreicht».
+  const unclear = evaluation.available && evaluation.variantUnclear
+  const hideReached = progress?.reached === true && (progress.metAtStart || unclear)
   const shown = (v: number) => formatDifference(testSlug, v, locale, { near: v, signed: false })
   // Zeiten wie beim Erfassen in Minuten und Sekunden.
   const duration = test.fields.find((f) => f.key === test.primaryMetric)?.type === 'duration'
@@ -108,13 +111,13 @@ export function GoalBlock({ result }: { result: StoredResult }) {
       <p className="mt-1 flex items-baseline gap-2 text-[13px]">
         <span className="readout text-[20px] tabular-nums">{shown(goal)}</span>
         {/* Schon beim Ausgangswert erfüllt ist kein Erfolg: dort steht nur der Satz darunter. */}
-        {progress && !(progress.reached && progress.metAtStart) && (
+        {progress && !hideReached && (
           <span className="text-ink-muted" data-testid="goal-state">
             {progress.reached ? t('goal.reached') : t('outlook.goal.remaining', { amount: shown(progress.remaining) })}
           </span>
         )}
       </p>
-      {progress?.percent != null && (
+      {progress?.percent != null && !(unclear && progress.reached) && (
         <>
           <div className="mt-2 h-1.5 overflow-hidden rounded-pill bg-surface-sunken" aria-hidden>
             <div
@@ -127,7 +130,12 @@ export function GoalBlock({ result }: { result: StoredResult }) {
           </p>
         </>
       )}
-      {progress && (
+      {unclear && (
+        <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary" data-testid="goal-variant">
+          {t('outlook.goal.variant')}
+        </p>
+      )}
+      {progress && !(unclear && progress.reached) && (
         <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary" data-testid="goal-certainty">
           {progress.metAtStart && progress.reached
             ? t('outlook.goal.metAtStart')

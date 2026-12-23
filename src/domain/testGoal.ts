@@ -2,6 +2,7 @@ import { comparableResults, judgeAgainst, type ChangeJudgement } from '@/domain/
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { comparableByProtocol } from '@/domain/protocolRevision'
+import { sameProtocol } from '@/domain/protocolMatch'
 
 /**
  * Der selbst gesetzte Zielwert eines Tests.
@@ -109,6 +110,16 @@ export function goalProgress(
     side: !range || reached ? null : current < range.min ? 'below' : 'above',
     sinceStart: series.length < 2 ? null : judgeAgainst(results, latest, [first]).verdict,
   }
+}
+
+/**
+ * Gibt es zu diesem Test Messungen, die mit `result` nicht vergleichbar sind
+ * (andere Seite, Last, Vorgabe)? Das Ziel wird je Test gespeichert, nicht je
+ * Messvariante; dann ist offen, für welche es gesetzt wurde, und «erreicht»
+ * wäre unbelegt.
+ */
+export function goalVariantUnclear(results: StoredResult[], result: StoredResult): boolean {
+  return results.some((r) => r.testSlug === result.testSlug && r.score != null && r.id !== result.id && !sameProtocol(r, result))
 }
 
 /**

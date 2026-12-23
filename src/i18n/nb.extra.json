@@ -1125,7 +1125,7 @@
     "apply": "Bruk",
     "noSuggestion": "Et forslag vises fra tre målinger.",
     "dueOn": "forfaller {{date}}",
-    "default": "Standard",
+    "default": "KYDONs standardverdi",
     "calendar": "Last ned kalenderfil",
     "calendarHint": "Én heldagsavtale per forfalt ny måling, med varsel tre dager før. Fungerer i alle kalendere og uten nett — det er den pålitelige veien.",
     "calendarEmpty": "Ingen retest er forfalt ennå. Så snart en test bør gjentas, ligger filen klar her.",
@@ -7078,7 +7078,7 @@
     "startHint": "Oppretter en økt med disse testene. Hver test startes enkeltvis; framdriften beholdes.",
     "duration": "Estimert varighet: {{minutes}} min",
     "notFound": "Dette batteriet finnes ikke.",
-    "doneWithin": "Et resultat fra de siste {{days}} dagene regnes som målt.",
+    "doneWithin": "Et resultat fra de siste {{days}} dagene regnes som målt (KYDONs standardverdi).",
     "summary": "Etter fullføring lager appen en samlet vurdering."
   },
   "calendar": {
@@ -7345,6 +7345,7 @@
       "remaining": "{{amount}} igjen",
       "one": "Din utgangsverdi. Framgang mot målet vises ved neste måling.",
       "close": "Avstanden til målet er mindre enn din variasjon: en gjentakelse kan gi et annet utfall.",
+      "variant": "Du har målt denne testen på forskjellige måter. Målet ditt gjelder per test, ikke per måte, så KYDON melder det ikke som nådd her.",
       "metAtStart": "Allerede din første måling oppfylte målet.",
       "since": {
         "better": "Forbedringen siden din første måling er større enn din variasjon.",

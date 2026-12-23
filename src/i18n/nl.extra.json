@@ -1125,7 +1125,7 @@
     "apply": "Toepassen",
     "noSuggestion": "Een voorstel verschijnt vanaf drie metingen.",
     "dueOn": "verschuldigd op {{date}}",
-    "default": "Standaard",
+    "default": "KYDON-standaard",
     "calendar": "Kalenderbestand downloaden",
     "calendarHint": "Eén afspraak voor de hele dag per verlopen hertest, met een melding drie dagen vooraf. Werkt in elke agenda en offline — dit is de betrouwbare weg.",
     "calendarEmpty": "Er is nog geen hertest verschuldigd. Zodra een test moet worden herhaald, staat het bestand hier klaar.",
@@ -7078,7 +7078,7 @@
     "startHint": "Maakt een sessie aan met deze tests. Elke test wordt apart gestart; de voortgang blijft bewaard.",
     "duration": "Geschatte duur: {{minutes}} min",
     "notFound": "Deze batterij bestaat niet.",
-    "doneWithin": "Een resultaat uit de laatste {{days}} dagen geldt als gemeten.",
+    "doneWithin": "Een resultaat uit de laatste {{days}} dagen geldt als gemeten (KYDON-standaard).",
     "summary": "Na afronding maakt de app een samenvattende evaluatie."
   },
   "calendar": {
@@ -7345,6 +7345,7 @@
       "remaining": "nog {{amount}}",
       "one": "Je uitgangswaarde. Vooruitgang naar het doel zie je vanaf de volgende meting.",
       "close": "De afstand tot het doel is kleiner dan je variatie: een herhaling kan anders uitvallen.",
+      "variant": "Je hebt deze test op verschillende manieren gemeten. Je doel geldt per test, niet per manier, daarom meldt KYDON het hier niet als behaald.",
       "metAtStart": "Je eerste meting voldeed al aan dit doel.",
       "since": {
         "better": "De verbetering sinds je eerste meting is groter dan je variatie.",

@@ -1125,7 +1125,7 @@
     "apply": "Använd",
     "noSuggestion": "Ett förslag visas från tre mätningar.",
     "dueOn": "aktuellt {{date}}",
-    "default": "Standard",
+    "default": "KYDON:s standardvärde",
     "calendar": "Ladda ner kalenderfil",
     "calendarHint": "En heldagshändelse per förfallen ommätning, med påminnelse tre dagar innan. Fungerar i alla kalendrar och offline — det är den pålitliga vägen.",
     "calendarEmpty": "Inget omtest är aktuellt ännu. Så snart ett test ska upprepas finns filen klar här.",
@@ -7078,7 +7078,7 @@
     "startHint": "Skapar ett tillfälle med dessa tester. Varje test startas för sig; framstegen behålls.",
     "duration": "Uppskattad tid: {{minutes}} min",
     "notFound": "Det här batteriet finns inte.",
-    "doneWithin": "Ett resultat från de senaste {{days}} dagarna räknas som mätt.",
+    "doneWithin": "Ett resultat från de senaste {{days}} dagarna räknas som mätt (KYDON:s standardvärde).",
     "summary": "Efter slutförande skapar appen en sammanfattande utvärdering."
   },
   "calendar": {
@@ -7345,6 +7345,7 @@
       "remaining": "{{amount}} kvar",
       "one": "Ditt utgångsvärde. Framsteg mot målet syns vid nästa mätning.",
       "close": "Avståndet till målet är mindre än din variation: ett omtest kan ge ett annat utfall.",
+      "variant": "Du har mätt det här testet på olika sätt. Ditt mål gäller per test, inte per sätt, så KYDON meddelar det inte som uppnått här.",
       "metAtStart": "Redan din första mätning uppfyllde målet.",
       "since": {
         "better": "Förbättringen sedan din första mätning är större än din variation.",

@@ -1782,6 +1782,7 @@
       "retest": {
         "chip": "Dags för omtest",
         "sub": "Senast mätt {{date}} · intervall {{days}} dagar",
+        "subDefault": "Senast mätt {{date}} · intervall {{days}} dagar (KYDON:s standardvärde)",
         "go": "Mät igen"
       },
       "state": {

@@ -1782,6 +1782,7 @@
       "retest": {
         "chip": "Toca repetir",
         "sub": "Última medición el {{date}} · intervalo de {{days}} días",
+        "subDefault": "Última medición el {{date}} · intervalo de {{days}} días (valor predeterminado de KYDON)",
         "go": "Repetir la medición"
       },
       "state": {

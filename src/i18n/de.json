@@ -1782,6 +1782,7 @@
       "retest": {
         "chip": "Wiederholung fällig",
         "sub": "Zuletzt gemessen am {{date}} · Abstand {{days}} Tage",
+        "subDefault": "Zuletzt gemessen am {{date}} · Abstand {{days}} Tage (KYDON-Vorgabe)",
         "go": "Wiederholung messen"
       },
       "state": {

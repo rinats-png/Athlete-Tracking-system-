@@ -1125,7 +1125,7 @@
     "apply": "Apply",
     "noSuggestion": "A suggestion appears from three measurements on.",
     "dueOn": "due on {{date}}",
-    "default": "Default",
+    "default": "KYDON default",
     "calendar": "Download calendar file",
     "calendarHint": "One all-day event per due re-test, with an alarm three days ahead. Works in any calendar and offline — this is the reliable route.",
     "calendarEmpty": "No re-test is due yet. As soon as a test should be repeated, the file will be ready here.",
@@ -7078,7 +7078,7 @@
     "startHint": "Creates a session with these tests. Each test is started individually; progress is kept.",
     "duration": "Estimated duration: {{minutes}} min",
     "notFound": "This battery does not exist.",
-    "doneWithin": "A result from the last {{days}} days counts as measured.",
+    "doneWithin": "A result from the last {{days}} days counts as measured (KYDON default).",
     "summary": "After completion the app creates a summarised evaluation."
   },
   "calendar": {
@@ -7345,6 +7345,7 @@
       "remaining": "{{amount}} to go",
       "one": "Your starting value. Progress towards the goal shows from the next measurement.",
       "close": "The distance to the goal is smaller than your variation: a repeat could turn out differently.",
+      "variant": "You have measured this test in different ways. Your goal applies per test, not per way, so KYDON does not report it as reached here.",
       "metAtStart": "Your first measurement already met this goal.",
       "since": {
         "better": "The improvement since your first measurement is larger than your variation.",

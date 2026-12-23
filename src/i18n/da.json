@@ -1782,6 +1782,7 @@
       "retest": {
         "chip": "Gentest er forfalden",
         "sub": "Sidst målt {{date}} · interval {{days}} dage",
+        "subDefault": "Sidst målt {{date}} · interval {{days}} dage (KYDONs standardværdi)",
         "go": "Mål igen"
       },
       "state": {

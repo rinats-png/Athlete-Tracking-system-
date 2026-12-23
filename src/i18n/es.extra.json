@@ -1125,7 +1125,7 @@
     "apply": "Aplicar",
     "noSuggestion": "Una sugerencia aparece a partir de tres mediciones.",
     "dueOn": "pendiente el {{date}}",
-    "default": "Predeterminado",
+    "default": "valor predeterminado de KYDON",
     "calendar": "Descargar archivo de calendario",
     "calendarHint": "Un evento de día completo por cada retest pendiente, con aviso tres días antes. Funciona en cualquier calendario y sin conexión: es la vía fiable.",
     "calendarEmpty": "Aún no hay retest pendiente. En cuanto un test deba repetirse, el archivo estará listo aquí.",
@@ -7078,7 +7078,7 @@
     "startHint": "Crea una sesión con estos tests. Cada test se inicia por separado; el progreso se conserva.",
     "duration": "Duración estimada: {{minutes}} min",
     "notFound": "Esta batería no existe.",
-    "doneWithin": "Un resultado de los últimos {{days}} días cuenta como medido.",
+    "doneWithin": "Un resultado de los últimos {{days}} días cuenta como medido (valor predeterminado de KYDON).",
     "summary": "Al completarla, la app crea una valoración resumida."
   },
   "calendar": {
@@ -7345,6 +7345,7 @@
       "remaining": "faltan {{amount}}",
       "one": "Tu valor de partida. El avance hacia el objetivo se verá con la próxima medición.",
       "close": "La distancia al objetivo es menor que tu variación: una repetición podría salir de otra forma.",
+      "variant": "Has medido este test de distintas formas. Tu objetivo vale por test, no por forma: por eso KYDON no lo da aquí por alcanzado.",
       "metAtStart": "Tu primera medición ya cumplía este objetivo.",
       "since": {
         "better": "La mejora desde tu primera medición supera tu variación.",
