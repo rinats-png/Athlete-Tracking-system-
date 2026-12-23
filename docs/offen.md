@@ -26,7 +26,7 @@ Stand: 23. Dezember 2026
 | `cloud/b-texte-pflicht` bcc6760f: falscher Grund beim Sprungprofil, wenn die Gerade nicht fällt; danach auf die aktuelle Basis bringen: [Bericht](forschung/gegenpruefung-pflichttexte.md) | Sitzung Korrekturen |
 | Sprungprofil: Sperre nach Mindestlast (grösste Zusatzlast ab 50 % der Körpermasse) statt 5,8-%-Regel: [Herleitung](forschung/gegenpruefung-pflichttexte.md). Ob 50 % für Jugendliche und Ungeübte vertretbar sind, ist offen | Korrekturen (Einbau), Fachperson |
 | `cloud/b-uebungsnamen` 03bf92b3: sieben Namen eindeutiger machen: [Bericht](forschung/gegenpruefung-uebungsnamen.md) | bauende Sitzung |
-| `cloud/b-referenzen-3` f6857811: Nachweis nach einer Bearbeitung muss auch das Körpergewicht beachten: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Referenzen |
+| `cloud/b-referenzen-3` a58bb14d gegengeprüft und übernehmbar: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Koordination |
 | `cloud/b-referenzen-3` fc4fae67 übernehmbar; Vorschlag: Speichern ohne Änderung soll den alten Referenzstand behalten: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Sitzung Referenzen |
 | Testvorbereitung, klein: «Ohne Aufwärmen» lässt sich als Aufforderung lesen; besser «Aufwärmen nicht eingerechnet»: [Bericht](forschung/gegenpruefung-testvorbereitung.md) | Sitzung Wissenschaft 2 |
 | Gi-Griff und Judogi-Klimmzüge: Rechte an 10.12659/AOB.883023 klären | Betreiber (Rechteanfrage) |

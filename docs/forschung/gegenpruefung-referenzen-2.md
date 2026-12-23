@@ -233,3 +233,7 @@ Nicht geprüft: die ganze Prüfsuite und die sechs übrigen Sprachen am Bildschi
 - **Zwei umgestellte Fälle in `referenzmodell.spec.ts`: richtig.** Der gedachte frühere Stand ist jetzt der erste geprüfte; die Prüfung selbst ist nicht schwächer geworden.
 - **Mangel, nachgestellt:** Der Vergleich vorher/nachher lässt das Körpergewicht aus. Beim Speichern wird es aber neu bestimmt, zum Beispiel nach geändertem Datum. Fall: `strength_10rm`, geführtes Bankdrücken, 60 kg, Mann, 22 Jahre. Von 66 auf 73 kg Körpergewicht wäre `bank10rm-gefuehrt-male-bis165lb` richtig, gespeichert bleibt `bank10rm-gefuehrt-male-bis150lb`. Bitte `bodyWeightKg` aufnehmen, dazu ein Prüffall.
 - **Zur Sicherheit mit aufnehmen:** `protocol.deviation` und `protocol.abortReason`. Beide sperren den Vergleich, der alte Nachweis bliebe aber stehen. Das Korrekturformular ändert sie heute nicht.
+
+## Zuwachs a58bb14d (seit f6857811)
+
+**Ergebnis: Ja, übernehmbar.** Der Nachweis wird jetzt nach jeder Änderung an Wert, Messtag, Alter, Geschlecht, Körpergewicht, Variante, Methode, Abweichung oder Abbruchgrund neu bestimmt. Eine Notiz lässt ihn stehen. Der Hinweis auf den Referenzstand erscheint nun auch im Verlauf, in den Testdetails und in der Sportansicht. 78 Prüffälle aus `umbau-refint` und `referenzmodell` bestanden, Typprüfung ohne Befund. Ganze Suite nicht gelaufen, keine eigene Bildschirmprobe.
