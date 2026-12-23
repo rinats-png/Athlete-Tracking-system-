@@ -27,6 +27,8 @@ export interface DocumentBase {
   confirmedHealth?: string
   /** Ob die Fingerabdrücke dieses Athleten (auch seiner Zeitreihen) gesundheitsnahe Angaben enthalten. */
   sensitive?: boolean
+  /** Dort war der Athlet gelöscht, und hier blieb er stehen (Frage oder Sicherung). Seine Zeilen sind seither nicht eingearbeitet, der Lesestand ging aber weiter. */
+  skipped?: true
 }
 
 export interface SyncBase {

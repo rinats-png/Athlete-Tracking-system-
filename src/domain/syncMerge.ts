@@ -216,7 +216,8 @@ export function isReadable(area: FieldArea, value: Entry): boolean {
   return parseAthlete(area === 'profile' ? { ...blank, profile: value } : area === 'athlete' ? { ...blank, ...onlyFields(value) } : { ...blank, [area]: [value] }) !== null
 }
 
-function mergeFields(area: FieldArea, mine: Entry, theirs: Entry, base: Record<string, string> | undefined): Verdict {
+/** `asked`: Zum ganzen Datensatz steht eine Frage offen. Dann ist auch ein leeres Feld eine Aussage: Es kann hier oder dort bewusst geleert sein. */
+function mergeFields(area: FieldArea, mine: Entry, theirs: Entry, base: Record<string, string> | undefined, asked: boolean): Verdict {
   const m = fieldsOf(area, mine)
   const t = fieldsOf(area, theirs)
   const local = new Map<string, unknown>()
@@ -238,7 +239,7 @@ function mergeFields(area: FieldArea, mine: Entry, theirs: Entry, base: Record<s
     const bh = base?.[key]
     if (mh === th) both(key, mv)
     // Ohne gemeinsamen Stand ist ein leeres Feld kein Widerspruch.
-    else if (!base && (mh === undefined || th === undefined)) both(key, mv ?? tv)
+    else if (!base && !asked && (mh === undefined || th === undefined)) both(key, mv ?? tv)
     else if (base && mh === bh) both(key, tv)
     else if (base && th === bh) both(key, mv)
     else {
@@ -299,7 +300,7 @@ export function decide(
   trustAbsence = false,
 ): Verdict {
   if (mine && theirs) {
-    if (isFieldArea(area)) return mergeFields(area, mine, theirs, typeof base === 'object' ? base : undefined)
+    if (isFieldArea(area)) return mergeFields(area, mine, theirs, typeof base === 'object' ? base : undefined, base === OPEN)
     const mh = hashOf(mine)
     const th = hashOf(theirs)
     if (mh === th) return { local: mine, server: theirs, conflict: null }

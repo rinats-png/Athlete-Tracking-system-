@@ -20,10 +20,10 @@ import {
   type RecordArea,
   type SeriesArea,
 } from '@/domain/syncRecords'
-import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, holdsDisputed, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
+import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, holdsDisputed, isOpen, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
 import { answerDay, dayStamp, hiddenLists, reconcileDays, unsentDays, withHiddenLists } from '@/domain/syncDays'
-import { LISTS, isSensitiveKey, listsHash, listsOfRow, only, union, type DayLists } from '@/domain/syncDay'
+import { LISTS, disputed, isSensitiveKey, listsHash, listsOfRow, only, union, type DayLists } from '@/domain/syncDay'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
 import { nextActive, withIds } from '@/domain/goneAthletes'
 import { dropUnsent, keepUnsent, readUnsent, type UnsentCopy } from '@/lib/store/unsent'
@@ -658,7 +658,7 @@ class Run {
       const own = planned.athletes.find((a) => a.id === id)
       // Hier gelöscht und noch nicht dort: jede Zeile zählt, nicht nur die neuen. Sonst wäre, wonach der letzte Lauf
       // fragte, in diesem schon «gesehen», und der Athlet ginge, ohne dass jemand geantwortet hat.
-      if (!full && (!known || known.confirmed != null || id in waiting || this.rereads(id))) history.push(id)
+      if (!full && (!known || known.skipped || known.confirmed != null || id in waiting || this.rereads(id))) history.push(id)
       if (head.deleted_at || head.schema_version > CURRENT_SCHEMA_VERSION) continue
       const open = base.conflicts.some((c) => c.athleteId === id)
       if (!own || !known || known.revision !== head.revision || open || this.rereads(id) || known.mine !== fingerprint(this.documentOf(own))) wanted.push(id)
@@ -903,6 +903,12 @@ class Run {
         continue
       }
 
+      // Holt ihn ein anderes Gerät zurück, bevor hier jemand antwortet, muss dieses Gerät alle seine Zeilen lesen: Sonst
+      // meldete es «abgeglichen», obwohl hier steht, was dort gelöscht ist.
+      const stay = () => {
+        if (known) base.documents[id] = { ...known, skipped: true }
+        kept.push(athlete)
+      }
       const goneThere = head ? head.deleted_at != null : known !== undefined && purgedThrough >= known.revision
       if (goneThere) {
         const mark = deletions.find((m) => m.area === 'person' && m.id === id)
@@ -933,7 +939,7 @@ class Run {
           const print = rest ? fingerprint(athlete) : ''
           if (rest && !readUnsent(this.me).some((c) => c.deleted?.id === id && c.deleted.print === print)) {
             leaving.push({ deleted: { id, name: athlete.name || athlete.profile.firstName, print }, ...rest })
-            kept.push(athlete)
+            stay()
             continue
           }
           delete base.documents[id]
@@ -944,7 +950,7 @@ class Run {
         }
         // Dort gelöscht, hier geändert: das entscheidet ein Mensch.
         conflicts.push({ athleteId: id, area: 'person', id, fields: [], theirs: null, mineGone: false, markN: 0, revision: head?.revision ?? null })
-        kept.push(athlete)
+        stay()
         continue
       }
 
@@ -1049,16 +1055,19 @@ class Run {
         // Wer es dort geschrieben hat, sagt nichts: gekannt ist, was so im gemeinsamen Stand steht oder von hier gesendet wurde.
         const sent = base.sent[id]
         const document = contents.get(id)
-        const theirs = document && known && head.revision > upTo! ? readRemote(document.document, head.schema_version) : null
+        const theirs = document && known ? readRemote(document.document, head.schema_version) : null
         const seenSoFar = theirs && known ? ((sent?.document && learnedDocument(this.shape(theirs), known.items, sent.document, known.revision !== head.revision)) ?? known.items) : null
-        // Wo eine Frage offen war, steht nirgends, welche Fassung hier zu sehen war: Dann wird im Zweifel noch einmal gefragt.
+        // Eine unbeantwortete Frage heisst: Die dortige Fassung hat hier niemand angenommen. Mit der ganzen Person geht sie nur nach einer Antwort.
         const documentSeen = known
-          ? head.revision <= upTo! || (seenSoFar !== null && changedInDocument(this.shape(theirs!), seenSoFar).length === 0 && !holdsDisputed(this.shape(theirs!), seenSoFar))
+          ? known.confirmed != null && head.revision <= known.confirmed || (seenSoFar !== null ? !holdsDisputed(this.shape(theirs!), seenSoFar) && (head.revision <= upTo! || changedInDocument(this.shape(theirs!), seenSoFar).length === 0) : head.revision <= upTo!)
           : legacy?.seen[id] === head.updated_at
         const read = new Map(this.readRows(id, rows).rows.map((r) => [`${r.area}/${r.id}`, r]))
         const rowsSeen = rows.every((r) => {
           if (known?.confirmed != null) return r.revision <= known.confirmed
           const key = `${AREA_OF[r.kind]}/${r.entry_id}`
+          const now = read.get(key)
+          // Auch hier: offene Fragen, im Tagebuch an den Listen des Tages zu erkennen.
+          if (known && now?.value && (isOpen(base.series[id]?.[key]?.[1]) || disputed(only(now.lists ?? {}, this.visible)).length > 0)) return false
           if (known) return base.series[id]?.[key]?.[0] === r.revision || r.deleted_at != null || (read.get(key)?.value != null && this.isAsSent(read.get(key)!, sent?.series?.[key]))
           return legacy?.seriesSyncedAt != null && r.updated_at <= legacy.seriesSyncedAt
         })

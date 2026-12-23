@@ -211,7 +211,7 @@ async function play(seed: number): Promise<string[]> {
   }
   waechter(server, human, () => sensitive, () => running, problems)
 
-  const book = new Getippt()
+  const book = new Getippt(mode === 'mit')
   const seen = (d: Geraet) => sichtVon(d.data.athletes, mode === 'mit')
   const account = () => sichtVon(server.documents.flatMap((r) => (r.deleted_at ? [] : (inAccount(server, String(r.athlete_id)) ?? []))), mode === 'mit')
 
@@ -670,18 +670,6 @@ for (const vorher of ['beide neu', 'dort ersetzt, hier geändert'] as const) {
   }
 }
 
-/**
- * Bekannte Reste von Stufe 1 (docs/sync/RESTE-STUFE1.md), je Art ein Startwert, für den keine kürzere Abfolge gefunden
- * ist. Rot, sobald er hält: Dann fällt die Zeile weg. Gilt nur, solange `play` dieselben Zufallszahlen gleich verbraucht.
- */
-for (const [saat, art] of [
-  [8000717, 'ein Körpergewicht ist still weg'],
-] as const)
-  test(`bekannter Rest, Startwert ${saat}: ${art}`, async () => {
-    test.fail()
-    expect(await play(saat)).toEqual([])
-  })
-
 /** Behoben, die ersten fünf im Tagebuch mit der Tagesregel (docs/sync/TAGESREGEL.md): bleiben als Regression. */
 for (const [saat, art] of [
   [52463, 'ein eingetragener Wert war still weg'],
@@ -689,7 +677,9 @@ for (const [saat, art] of [
   [8000037, 'ein ganzer Tag verschwand'],
   [8000520, '«abgeglichen», obwohl hier ein Eintrag fehlte'],
   [52477, 'eine Rückfrage ohne Inhalt'],
-  // Kein Tagebuch, sondern S1a (`sync-person-frage.spec.ts`).
+  // Körperwerte (`sync-person-frage.spec.ts`).
+  [8000717, 'ein Körpergewicht war still weg: Person mit offener Frage gelöscht'],
+  [920960, 'ein gelöschter Körperwert war ohne Frage wieder da'],
   [920377, 'ein Körpergewicht war still weg: Person dort gelöscht, während hier die Frage offen war'],
 ] as const)
   test(`behoben, Startwert ${saat}: ${art}`, async () => {

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import type { StoredAthlete } from '../src/lib/store/localStore'
 import { hashOf } from '../src/domain/syncRecords'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
-import { filledStore, workout } from './syncServer'
+import { USER, filledStore, workout } from './syncServer'
 
 /**
  * Eine Person wird anderswo gelöscht, während hier zu ihr noch eine Frage offen ist
@@ -40,9 +40,11 @@ async function lage(hier: () => Partial<StoredAthlete>, dort: () => Partial<Stor
   return { server, a, b }
 }
 const weg = async (b: Geraet) => {
-  // Alles gesehen, dann gelöscht: Die löschende Seite fragt nicht.
   await b.sync()
   b.removeAthlete('b2')
+  await b.sync()
+  // Steht die Frage auch dort, wird dort nachgefragt; sonst hat die löschende Seite alles gesehen.
+  for (const c of b.conflicts) await b.decide(c, 'mine')
   expect((await b.sync()).conflicts).toEqual([])
 }
 const nurWesen = (a: StoredAthlete | undefined, teil: Partial<StoredAthlete>) => Object.keys(teil).map((k) => hashOf(a?.[k as keyof StoredAthlete]))
@@ -105,8 +107,8 @@ test('Körperwert: Frage offen, hier seither gelöscht, Person dort gelöscht: n
 })
 
 /**
- * Der Spiegelfall: Hier steht die Frage, und hier wird gelöscht. Dort trägt inzwischen jemand genau an der strittigen
- * Stelle etwas Neues ein. Das hat hier niemand gesehen, also fragt das Löschen nach.
+ * Der Spiegelfall: Hier steht die Frage, und hier wird gelöscht (Startwert 8000717). Die dortige Fassung hat niemand
+ * angenommen, und vielleicht trägt dort inzwischen jemand an derselben Stelle etwas Neues ein: Das Löschen fragt einmal nach.
  */
 const NEUER: Record<string, () => Partial<StoredAthlete>> = {
   Körperwert: () => koerper('m2', 72.2),
@@ -118,16 +120,67 @@ const NEUER: Record<string, () => Partial<StoredAthlete>> = {
 }
 for (const [art, hier, dort, vorher] of [...FAELLE, TAGEBUCH]) {
   for (const neu of [true, false]) {
-    test(`${art}: Frage offen, Person hier gelöscht, dort ${neu ? 'an derselben Stelle neu eingetragen: es wird gefragt' : 'nichts Neues: sie geht ohne Frage'}`, async () => {
+    test(`${art}: Frage offen, Person hier gelöscht, dort ${neu ? 'an derselben Stelle neu eingetragen' : 'nichts Neues'}: es wird einmal gefragt, dann gilt die Antwort`, async () => {
       const { server, a, b } = await lage(hier, dort, vorher)
       if (neu) {
         b.edit('b2', NEUER[art])
         await b.sync()
       }
       a.removeAthlete('b2')
-      await a.sync()
-      expect(a.conflicts).toMatchObject(neu ? [{ area: 'person', id: 'b2', mineGone: true }] : [])
-      expect(server.documents.find((r) => r.athlete_id === 'b2')!.deleted_at === null).toBe(neu)
+      for (let i = 0; i < 2; i++) {
+        await a.sync()
+        expect(a.conflicts, `Lauf ${i + 1}`).toMatchObject([{ area: 'person', id: 'b2', mineGone: true }])
+        expect(server.documents.find((r) => r.athlete_id === 'b2')!.deleted_at).toBeNull()
+      }
+      await a.decide(a.conflicts[0], 'mine')
+      for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
+      for (const d of [a, b]) expect(d.athlete('b2')).toBeUndefined()
     })
   }
 }
+
+/** Startwert 920960: Hier den ganzen Körperwert gelöscht, dort inzwischen ergänzt, hier neu eingetragen. */
+for (const antwort of ['mine', 'theirs'] as const) {
+  test(`Körperwert hier gelöscht, dort ergänzt, hier neu eingetragen: das Gelöschte kommt nicht ohne Frage zurück («${antwort === 'mine' ? 'hier' : 'dort'}»)`, async () => {
+    const server = new KernServer()
+    server.consentOf(USER, true)
+    const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ada', koerper('m1', 71.2, 4.13))))
+    await a.sync()
+    const b = await Geraet.neu(server)
+    await b.sync()
+    b.edit('athlete-1', (x) => ({ biometrics: x.biometrics.map((e) => ({ ...e, restingHr: 30 })) }))
+    await b.sync()
+    a.edit('athlete-1', () => ({ biometrics: [] }))
+    await a.sync()
+    expect(a.conflicts).toMatchObject([{ area: 'biometrics', mineGone: true }])
+    a.edit('athlete-1', () => koerper('m3', 74.3))
+    await a.sync()
+    expect(a.athlete('athlete-1')!.biometrics).toMatchObject([{ bodyWeightKg: 74.3, bodyFatPercent: null, restingHr: null }])
+    expect(a.conflicts).toMatchObject([{ area: 'biometrics', mineGone: false }])
+    expect([...a.conflicts[0].fields].sort()).toEqual(['bodyFatPercent', 'bodyWeightKg', 'restingHr'])
+    await a.decide(a.conflicts[0], antwort)
+    for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
+    for (const d of [a, b]) expect(d.athlete('athlete-1')!.biometrics).toMatchObject([antwort === 'mine' ? { bodyWeightKg: 74.3, bodyFatPercent: null, restingHr: null } : { bodyWeightKg: 71.2, bodyFatPercent: 4.13, restingHr: 30 }])
+  })
+}
+
+/** Startwerte 910626 und 911499: Während hier die Frage zur gelöschten Person steht, holt ein anderes Gerät sie zurück. */
+test('Einheit dort gelöscht, dann die Person, dann von einem dritten Gerät zurückgeholt: hier steht danach, was im Konto steht', async () => {
+  const server = new KernServer()
+  const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ada'), person('b2', 'Bea', { workouts: [workout('w1', 'Eins'), workout('w2', 'Zwei')] })))
+  await a.sync()
+  const b = await Geraet.neu(server)
+  const c = await Geraet.neu(server)
+  for (const d of [b, c]) await d.sync()
+  c.edit('b2', (x) => ({ workouts: x.workouts.filter((w) => w.id !== 'w1') }))
+  for (const d of [c, b]) await d.sync()
+  a.edit('b2', () => ({ workouts: [workout('w1', 'Eins'), workout('w2', 'Zwei'), workout('w3', 'Von hier')] }))
+  b.edit('b2', () => ({ notes: 'dort noch dazu' }))
+  c.removeAthlete('b2')
+  for (const d of [c, a, b]) await d.sync()
+  for (const d of [a, b]) expect(d.conflicts).toMatchObject([{ area: 'person', id: 'b2', mineGone: false }])
+  await b.decide(b.conflicts[0], 'mine')
+  for (const d of [b, a, b, c]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
+  for (const d of [a, b, c]) expect(d.athlete('b2')!.workouts.map((w) => w.id).sort()).toEqual(['w2', 'w3'])
+  expect(server.series.filter((r) => r.athlete_id === 'b2' && !r.deleted_at).map((r) => r.entry_id).sort()).toEqual(['w2', 'w3'])
+})

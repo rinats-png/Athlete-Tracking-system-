@@ -1,6 +1,7 @@
 import type { StoredAthlete } from '../src/lib/store/localStore'
 import type { Conflict } from '../src/domain/syncMerge'
-import { DOC_AREAS, SERIES_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, type Entry, type FieldArea } from '../src/domain/syncRecords'
+import { DOC_AREAS, SERIES_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, listOf, withList, type Entry, type FieldArea, type ListArea } from '../src/domain/syncRecords'
+import { emptyAthlete } from '../src/lib/store/schema'
 import { athleteWithoutSensitive } from '../src/domain/sensitiveData'
 
 /**
@@ -47,6 +48,8 @@ interface Eintrag {
   geraet: number
   /** Eine Antwort «dort» tippt nichts Neues: Sie gibt das Eigene auf, und was drüben daraus wurde, gilt. */
   antwort: '' | 'hier' | 'dort'
+  /** «Person behalten»: niemand hat diesen Wert dabei eingetragen. Für ihn steht weiter, wer ihn getippt hat. */
+  behalten?: true
   /** Was dieses Gerät bis dahin schon vor sich gehabt hatte. */
   kannte: ReadonlySet<Eintrag>
 }
@@ -54,6 +57,9 @@ interface Eintrag {
 export class Getippt {
   private readonly buch: Eintrag[] = []
   private readonly gesehen = new Map<number, Set<Eintrag>>()
+
+  /** `sensitive`: wie das Buch geführt wird ({@link sichtVon}); eine Rückfrage wird mit demselben Mass gelesen. */
+  constructor(private readonly sensitive = true) {}
 
   private von(geraet: number): Set<Eintrag> {
     const known = this.gesehen.get(geraet) ?? new Set<Eintrag>()
@@ -90,13 +96,23 @@ export class Getippt {
     } else {
       const at = `${c.athleteId}/${c.area}/${tag}/`
       if (isFieldArea(c.area)) for (const [field, value] of c.theirs ? fieldsOf(c.area, c.theirs) : []) theirs.set(at + field, wertVon(value))
-      else if (c.theirs) theirs.set(at, wertVon(c.theirs))
-      if (c.fields.length > 0) for (const field of c.fields) orte.add(at + field)
+      else if (c.theirs) {
+        const shaped = this.sensitive ? c.theirs : listOf(athleteWithoutSensitive(withList(emptyAthlete(), c.area as ListArea, [c.theirs])), c.area as ListArea)[0]
+        if (shaped) theirs.set(at, wertVon(shaped))
+      }
+      // Ist der Eintrag hier inzwischen gelöscht, steht der ganze gegen «hier gelöscht» (`ConflictList.tsx`), nicht nur das eine Feld.
+      const da = [...vorher.keys()].some((ort) => ort.startsWith(at))
+      if (c.fields.length > 0 && da) for (const field of c.fields) orte.add(at + field)
       else for (const ort of [...theirs.keys(), ...vorher.keys(), ...nachher.keys()]) if (ort.startsWith(at)) orte.add(ort)
     }
     for (const e of this.buch) if (orte.has(e.ort) && theirs.get(e.ort) === e.wert) known.add(e)
-    const kannte = new Set(known)
-    for (const ort of orte) this.buch.push({ ort, wert: nachher.get(ort), geraet, antwort, kannte })
+    const behalten = c.area === 'person' && antwort === 'hier'
+    for (const ort of orte) {
+      const wert = nachher.get(ort)
+      // Was behalten wird, löst sich nicht selbst ab: Ginge es danach verloren, muss es auffallen.
+      const kannte = new Set([...known].filter((e) => !behalten || e.ort !== ort || e.wert !== wert))
+      this.buch.push({ ort, wert, geraet, antwort, kannte, ...(behalten ? { behalten } : {}) })
+    }
     this.zeigt(geraet, nachher)
   }
 
@@ -104,7 +120,7 @@ export class Getippt {
   verloren(konto: Sicht): string[] {
     return this.buch.flatMap((e, i) => {
       const now = konto.get(e.ort)
-      if (now === e.wert || e.antwort === 'dort' || this.buch.slice(i + 1).some((later) => later.ort === e.ort && later.kannte.has(e))) return []
+      if (now === e.wert || e.antwort === 'dort' || e.behalten || this.buch.slice(i + 1).some((later) => later.ort === e.ort && later.kannte.has(e))) return []
       // Wer leert oder löscht, meint, was er vor sich hatte. Anderes, das er nie sah, darf dort stehen.
       if (e.wert === undefined && ![...e.kannte].some((x) => x.ort === e.ort && x.wert === now)) return []
       // Die ganze Geschichte dieses Orts: wer wann was tippte, und welche davon er kannte.
