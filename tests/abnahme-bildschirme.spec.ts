@@ -158,6 +158,8 @@ async function reihe(page: Page, i: 0 | 4, pruefe: (slug: string, text: string, 
   await lade(page, slugs.flatMap((s) => (i === 0 ? [0] : [0, 1, 2, 3, 4]).map((k) => mess(s, k, 1 + k / 30))))
   await page.goto(`/ergebnis/cooper_12min-${i}`, { waitUntil: 'load' })
   for (const s of slugs) {
+    // WebKit lässt höchstens 100 Seitenwechsel in 10 s zu.
+    if (test.info().project.name === 'webkit') await page.evaluate(() => new Promise((r) => setTimeout(r, 110)))
     await page.evaluate((p) => { history.pushState({}, '', p); dispatchEvent(new PopStateEvent('popstate')) }, `/ergebnis/${s}-${i}`)
     await expect(page.locator('main h1')).toHaveText(TEST_BY_SLUG.get(s)!.name.de!)
     const x = await page.locator('main').evaluate((m) => ({
