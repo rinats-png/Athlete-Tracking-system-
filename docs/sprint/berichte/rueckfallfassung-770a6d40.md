@@ -13,7 +13,7 @@ Geprüft: `cloud/b-rueckfall` `770a6d407` gegen die neue App `f3713e50`, nur lok
 | F7 Zweitschrift antwortet erst nach fünf Sekunden | grün: die Meldung kommt | rot |
 
 - **F4** betrifft den Wechsel von der alten zur neuen App mit zwei offenen Reitern, nicht nur den Rückfall. Zuständig: Abgleichkern. Verloren geht nur, was noch nicht abgeglichen ist. Mit Service Worker kommt es auf den Wechsel an (berichtigt am 23.12. nach Hinweis von P0-C; aus Code und Bau gelesen, nicht gemessen):
-  - **Ausgelieferte Fassung → neue App:** Der neue Service Worker wartet auf eine Bitte, die der ausgelieferte Code nie schickt. Die neue App übernimmt erst, wenn alle Reiter zu sind.
+  - **Ausgelieferte Fassung → neue App:** Berichtigt am 23.12.: Ab `97a2f5974` übernimmt der neue Service Worker hier sofort (`public/sw-uebernahme.js`). Ein zweites Fenster bleibt auf dem alten Code und speichert weiter mit Fassung 42 (gemessen von P0-C in Chromium, je ein Lauf; hier nicht nachgemessen). Der Fall F4 kann also schon bei der ersten Auslieferung eintreten. Vorher stand hier, die neue App warte, bis alle Reiter zu sind; das galt nur für einen Stand ohne diese Datei.
   - **Neue App → jede spätere Fassung:** Ein Bildschirmwechsel in einem Reiter übernimmt sie für alle. Die anderen laufen mit dem alten Code weiter, bis dort der Bildschirm wechselt. So können zwei Fassungen nebeneinander schreiben.
   - **Neue App → Rückfallfassung:** Deren Service Worker wartet nicht; auch hier kann ein Reiter noch mit dem Code der neuen App laufen (F3).
 - **F5, Hinweg:** Die Rückfallfassung erschien erst, nachdem die App zweimal geschlossen und neu geöffnet war. Bis dahin läuft die neue App weiter.
