@@ -4662,16 +4662,18 @@
         "reverse_pyramid": "Pyramide inversée"
       },
       "about": {
-        "gvt_10x10": "Dix séries à la même charge, 90 s de pause. Note ce que tu fais.",
-        "volume_5x10": "Cinq séries à la même charge, 90 s de pause.",
+        "gvt_10x10": "Dix séries de dix à la même charge, 90 s de pause. Dans deux petites études, dix séries n’ont pas apporté plus que cinq.",
+        "volume_5x10": "Cinq séries de dix à la même charge, 90 s de pause. C’est ainsi que s’entraînait le groupe de comparaison de deux petites études.",
         "cluster": "Trois blocs de 3 × 2, 20 s de pause dans le bloc, puis la pause complète.",
         "rest_pause": "Une série, 20 s de pause, on continue à la même charge, encore une fois. Tu saisis les répétitions.",
         "drop_sets": "Une série, puis plus léger sans pause. La charge est une proposition, adapte-la.",
+        "drop_sets_own": "Une série, puis plus léger sans pause. Tu saisis toi-même la charge des paliers plus légers.",
         "pyramid": "12, 10, 8 répétitions. Tu règles la charge de chaque série.",
         "reverse_pyramid": "8, 10, 12 répétitions. Tu règles la charge de chaque série."
       },
       "own": "Pauses et répartition sont notre point de départ, tout est modifiable.",
-      "tooLong": "{{name}} n’a pas été appliqué, car toutes les séries ne rentrent pas. Séries nécessaires : {{need}}, places libres : {{free}}. Supprimez des séries, choisissez un format plus court ou faites-le dans une nouvelle séance."
+      "tooLong": "{{name}} n’a pas été appliqué, car toutes les séries ne rentrent pas. Séries nécessaires : {{need}}, places libres : {{free}}. Supprimez des séries, choisissez un format plus court ou faites-le dans une nouvelle séance.",
+      "ownPlain": "Tout est modifiable."
     },
     "max": {
       "exercise": "{{max}} séries au maximum par exercice.",
@@ -5181,7 +5183,6 @@
         "ladder": "Un exercice, les répétitions montent puis redescendent.",
         "box_bursts": "Cinq secondes de frappes rapides au sac, quinze secondes tranquilles.",
         "kick_bursts": "Six secondes de coups de pied, dix secondes de pause. L’étude commençait par trois blocs.",
-        "rules": "Durée de combat selon le règlement ({{name}}).",
         "own": "Réglage neutre. Adapte les rounds, la durée et la pause à ton règlement.",
         "run_station": "Course et atelier en alternance, une touche par partie. Le trajet compte dans la partie suivante. Variante maison, non comparable à une compétition.",
         "boxing_olympic": "Durée de combat selon le règlement ({{name}}) pour l’élite et les U19. Les U17 boxent 2 minutes.",
@@ -5190,9 +5191,9 @@
         "boxing": "Douze rounds de trois minutes, une minute de pause entre eux.",
         "mma": "Trois rounds de cinq minutes, une minute de pause entre eux.",
         "grappling": "Cinq rounds de six minutes, une minute de pause entre eux.",
-        "tabata": "Huit rounds de 20 secondes d’effort et 10 secondes de pause. L’étude de 1997 comptait six à sept rounds à vélo."
+        "tabata": "Huit rounds de 20 secondes d’effort et 10 secondes de pause. L’étude d’entraînement de 1996 comptait sept à huit rounds très durs à vélo.",
+        "kickboxing": "Durée de combat selon le règlement ({{name}}) pour le ring. Sur le tatami, des durées plus courtes s’appliquent selon l’âge et le tournoi."
       },
-      "source": "Source : {{name}} · pas encore validée par un expert",
       "cap": "Au maximum (s)",
       "blocks": "Blocs",
       "roundsPerBlock": "Intervalles par bloc",
@@ -5250,7 +5251,8 @@
       },
       "tapRun": "Course terminée",
       "runMetres": "Distance de course par tour (m)",
-      "unreviewed": "Pas encore validé par un expert."
+      "openWork": "L’effort se termine par une touche (sprint)",
+      "sprintMetres": "Distance par sprint (m)"
     },
     "punch": {
       "enable": "Compter les coups (micro, aperçu)",
@@ -7411,6 +7413,47 @@
       "minor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, KYDON n’affiche pas de dépense calorique. Les enfants et les adolescents grandissent encore ; parle des questions d’alimentation avec tes parents et un médecin.",
       "observedRule": "Règle KYDON, non vérifiée scientifiquement : Estimation grossière avec 7 700 kcal par kg de variation de poids. L’eau, une faible masse grasse ou des repas manquants peuvent la décaler fortement.",
       "palRule": "Règle KYDON, non vérifiée scientifiquement : Les cinq niveaux sont un classement grossier. Avec beaucoup d’entraînement, tes besoins peuvent être nettement plus élevés."
+    }
+  },
+  "method": {
+    "class": {
+      "proven": "Scientifiquement établie",
+      "studied": "Scientifiquement étudiée",
+      "practice": "Méthode issue de la pratique",
+      "configurable": "Librement configurable",
+      "experimental": "Expérimentale / non vérifiée par des experts"
+    },
+    "criterion": {
+      "proven": "Une revue ou plusieurs études contrôlées soutiennent l’effet pour un groupe précis. La forme proposée ici correspond à celle étudiée.",
+      "studied": "Cette forme figure dans au moins une étude que nous avons lue. Cela ne dit pas si elle est efficace.",
+      "practice": "Une méthode issue du sport, d’un règlement ou de notre propre composition. Cela ne dit pas qu’elle est efficace.",
+      "configurable": "Un outil neutre avec des valeurs de départ. L’application n’impose aucune méthode, tu règles tout toi-même.",
+      "experimental": "Un modèle tiré d’études, non vérifié par des experts. Il ne peut être choisi à nouveau que dans la préversion."
+    },
+    "origin": {
+      "study": "issus de la source",
+      "partly": "en partie de la source, le reste est notre valeur de départ",
+      "rules": "issus du règlement",
+      "start": "notre valeur de départ",
+      "none": "aucun chiffre imposé",
+      "planned": "issus de ta séance"
+    },
+    "originLabel": "Origine des chiffres : {{origin}}",
+    "source": "Source : {{name}}",
+    "background": "Contexte seulement : {{name}}",
+    "noSource": "Aucune source enregistrée.",
+    "unreviewed": "Pas encore validé par un expert.",
+    "forTemplate": "Le classement vaut pour le modèle, pas pour des valeurs modifiées.",
+    "allClasses": "Les cinq catégories",
+    "pair": {
+      "superset": {
+        "name": "Superset",
+        "about": "Deux exercices en alternance, la pause vient après la paire."
+      },
+      "contrast": {
+        "name": "Contraste",
+        "about": "D’abord un exercice lourd, puis un exercice rapide, en alternance. Tu choisis la charge et la pause."
+      }
     }
   }
 }

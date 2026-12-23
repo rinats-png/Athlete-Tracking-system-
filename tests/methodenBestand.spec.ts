@@ -39,7 +39,6 @@ for (const [name, query, id, field] of CASES) {
 }
 
 test('Nr. 23 Tabata: durchgeführt und im Tagebuch', async ({ page }) => {
-  test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Vorlage «Tabata» ist ungeprüft und nur in der Vorschau da (Regel 11)')
   await openGuest(page)
   await page.goto('/plan/uhr')
   await page.getByTestId('clock-preset-tabata').click()

@@ -4662,16 +4662,18 @@
         "reverse_pyramid": "Omvendt pyramide"
       },
       "about": {
-        "gvt_10x10": "Ti sæt med samme vægt, 90 s pause. Skriv det, du når.",
-        "volume_5x10": "Fem sæt med samme vægt, 90 s pause.",
+        "gvt_10x10": "Ti sæt med ti gentagelser med samme vægt, 90 s pause. I to små studier gav ti sæt ikke mere end fem.",
+        "volume_5x10": "Fem sæt med ti gentagelser med samme vægt, 90 s pause. Sådan trænede sammenligningsgruppen i to små studier.",
         "cluster": "Tre blokke a 3 × 2, 20 s pause i blokken, derefter fuld pause.",
         "rest_pause": "Et sæt, 20 s pause, videre med samme vægt, en gang til. Du skriver gentagelserne.",
         "drop_sets": "Et sæt, så lettere videre uden pause. Vægten er et forslag, tilpas den.",
+        "drop_sets_own": "Et sæt, så lettere videre uden pause. Vægten på de lettere trin skriver du selv ind.",
         "pyramid": "12, 10, 8 gentagelser. Du indstiller vægten for hvert sæt.",
         "reverse_pyramid": "8, 10, 12 gentagelser. Du indstiller vægten for hvert sæt."
       },
       "own": "Pauser og opdeling er vores udgangspunkt, alt kan ændres.",
-      "tooLong": "{{name}} blev ikke brugt, fordi ikke alle sæt kan være der. Sæt der skal bruges: {{need}}, ledige: {{free}}. Slet sæt, vælg en kortere form eller lav den i en ny træning."
+      "tooLong": "{{name}} blev ikke brugt, fordi ikke alle sæt kan være der. Sæt der skal bruges: {{need}}, ledige: {{free}}. Slet sæt, vælg en kortere form eller lav den i en ny træning.",
+      "ownPlain": "Alt kan ændres."
     },
     "max": {
       "exercise": "Højst {{max}} sæt pr. øvelse.",
@@ -5181,7 +5183,6 @@
         "ladder": "Én øvelse, gentagelserne stiger og falder igen.",
         "box_bursts": "Fem sekunders hurtige slag på sækken, femten sekunder roligt.",
         "kick_bursts": "Seks sekunders spark, ti sekunders pause. Studiet begyndte med tre blokke.",
-        "rules": "Kamptid efter reglerne ({{name}}).",
         "own": "Neutral indstilling. Sæt runder, kamptid og pause efter dit regelsæt.",
         "run_station": "Løb og en station på skift, ét tryk pr. del. Vejen imellem tæller med i næste del. Vores egen variant, kan ikke sammenlignes med en konkurrence.",
         "boxing_olympic": "Kamptid efter reglerne ({{name}}) for elite og U19. U17 bokser 2 minutter.",
@@ -5190,9 +5191,9 @@
         "boxing": "Tolv runder à tre minutter med et minuts pause imellem.",
         "mma": "Tre runder à fem minutter med et minuts pause imellem.",
         "grappling": "Fem runder à seks minutter med et minuts pause imellem.",
-        "tabata": "Otte runder med 20 sekunders arbejde og 10 sekunders pause. Studiet fra 1997 havde seks til syv runder på cykel."
+        "tabata": "Otte runder med 20 sekunders arbejde og 10 sekunders pause. I træningsstudiet fra 1996 var det syv til otte meget hårde runder på cykel.",
+        "kickboxing": "Kamptid efter reglerne ({{name}}) for ringen. På måtten gælder kortere tider afhængigt af alder og stævne."
       },
-      "source": "Kilde: {{name}} · endnu ikke fagligt godkendt",
       "cap": "Højst (sek.)",
       "blocks": "Blokke",
       "roundsPerBlock": "Runder pr. blok",
@@ -5250,7 +5251,8 @@
       },
       "tapRun": "Løb færdigt",
       "runMetres": "Løbedistance pr. runde (m)",
-      "unreviewed": "Endnu ikke fagligt godkendt."
+      "openWork": "Arbejdet slutter med et tryk (sprint)",
+      "sprintMetres": "Distance pr. sprint (m)"
     },
     "punch": {
       "enable": "Tæl slag (mikrofon, forhåndsvisning)",
@@ -7411,6 +7413,47 @@
       "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år eller uden fødselsdato i profilen viser KYDON intet kalorieforbrug. Børn og unge vokser stadig; tal med dine forældre og en læge om spørgsmål om mad.",
       "observedRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Groft skøn med 7700 kcal pr. kg vægtændring. Vand, lav fedtprocent eller manglende måltider kan forskyde det meget.",
       "palRule": "KYDON-regel, ikke videnskabeligt efterprøvet: De fem niveauer er en grov inddeling. Med meget træning kan dit behov være klart højere."
+    }
+  },
+  "method": {
+    "class": {
+      "proven": "Videnskabeligt dokumenteret",
+      "studied": "Videnskabeligt undersøgt",
+      "practice": "Praksisbaseret træningsmetode",
+      "configurable": "Frit indstillelig",
+      "experimental": "Eksperimentel / ikke fagligt gennemgået"
+    },
+    "criterion": {
+      "proven": "En oversigt eller flere kontrollerede studier støtter effekten for en navngivet gruppe. Formen her svarer til den undersøgte.",
+      "studied": "Denne form forekommer i mindst ét studie, vi har læst. Det siger intet om, hvorvidt den virker.",
+      "practice": "En metode fra sporten, et regelsæt eller vores egen sammensætning. Dermed er det ikke sagt, at den virker.",
+      "configurable": "Et neutralt værktøj med startværdier. Appen foreskriver ingen metode, du indstiller alt selv.",
+      "experimental": "En skabelon fra studier, der ikke er fagligt gennemgået. Den kan kun vælges på ny i forhåndsvisningen."
+    },
+    "origin": {
+      "study": "fra kilden",
+      "partly": "delvist fra kilden, resten er vores startværdi",
+      "rules": "fra regelsættet",
+      "start": "vores startværdi",
+      "none": "ingen tal angivet",
+      "planned": "fra dit pas"
+    },
+    "originLabel": "Tallenes oprindelse: {{origin}}",
+    "source": "Kilde: {{name}}",
+    "background": "Kun baggrund: {{name}}",
+    "noSource": "Ingen kilde registreret.",
+    "unreviewed": "Endnu ikke fagligt godkendt.",
+    "forTemplate": "Klassificeringen gælder skabelonen, ikke værdier du ændrer.",
+    "allClasses": "Alle fem klasser",
+    "pair": {
+      "superset": {
+        "name": "Supersæt",
+        "about": "To øvelser på skift, pausen kommer efter parret."
+      },
+      "contrast": {
+        "name": "Kontrast",
+        "about": "Først en tung, derefter en hurtig øvelse, på skift. Vægt og pause vælger du selv."
+      }
     }
   }
 }
