@@ -1,5 +1,7 @@
 import { parseCsv, type CsvTable } from '@/lib/csvImport'
 
+export { replacedActivities } from '@/domain/activityReplace'
+
 /**
  * Aktivitäten aus Strava-, Garmin- oder anderen Exporten einlesen
  * (docs/laeufe.md, Stufe 1). Rein: kein Speicher, keine Oberfläche, kein Netz.
@@ -242,41 +244,6 @@ export function isImplausible(a: Pick<ParsedActivity, 'sport' | 'distanceM' | 'm
   if (a.sport !== 'run' && a.sport !== 'trail') return false
   const seconds = a.movingS ?? a.elapsedS
   return seconds != null && (a.distanceM / seconds > 10 || (a.distanceM < 100 && seconds > 600))
-}
-
-/**
- * Was beim erneuten Einlesen derselben Datei gleich bleibt, auch wenn das
- * Trennzeichen anders gelesen wird: alles ausser den Zahlen mit Trennzeichen.
- */
-const rereadKey = (a: ParsedActivity) => [a.source, a.startedAt, a.sport, a.name, a.movingS, a.elapsedS].join('|')
-
-/** `a` ist gespeichert, `b` neu gelesen. */
-const reread = (a: ParsedActivity, b: ParsedActivity) => {
-  // Gerätedateien tragen den Startzeitpunkt auf die Sekunde: gleicher Schlüssel heisst gleiche Datei.
-  if (a.source === 'gpx' || a.source === 'tcx' || a.source === 'fit') return true
-  if (b.distanceM == null) return false
-  // Leer gespeichert wurde, was falsch gelesen über 1000 km lag.
-  if (a.distanceM == null) return b.distanceM >= 1000
-  const [small, big] = [a.distanceM, b.distanceM].sort((x, y) => x - y)
-  return small > 0 && Math.abs(big / 1000 - small) <= 1
-}
-
-/**
- * Gespeicherte Einheiten, die eine neu gelesene ersetzt. Bei Tabellen nur, wenn
- * sich die Strecke wie ein anders gelesenes Trennzeichen unterscheidet (Faktor 1000),
- * nur eindeutig eins zu eins, und nie eine, die selbst wieder in der Datei steht — sonst bleibt
- * alles stehen.
- */
-export function replacedActivities<T extends ParsedActivity>(stored: T[], incoming: ParsedActivity[]): T[] {
-  const incomingIds = new Set(incoming.map((a) => a.id))
-  const storedIds = new Set(stored.map((a) => a.id))
-  const group = <A extends ParsedActivity>(list: A[]) => {
-    const out = new Map<string, A[]>()
-    for (const a of list) out.set(rereadKey(a), [...(out.get(rereadKey(a)) ?? []), a])
-    return out
-  }
-  const fresh = group(incoming.filter((a) => !storedIds.has(a.id)))
-  return [...group(stored.filter((a) => !incomingIds.has(a.id)))].flatMap(([key, old]) => (old.length === 1 && fresh.get(key)?.length === 1 && reread(old[0], fresh.get(key)![0]) ? old : []))
 }
 
 /**

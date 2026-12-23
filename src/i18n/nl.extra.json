@@ -1512,6 +1512,11 @@
       "title_one": "Op dit apparaat ontbreekt {{count}} gegeven dat nog in je account staat.",
       "title_other": "Op dit apparaat ontbreken {{count}} gegevens die nog in je account staan.",
       "why": "Misschien heb je hier iets verwijderd voordat de app werd bijgewerkt: de vorige versie heeft dat niet aan je account doorgegeven. Tot je antwoordt, blijft alles in je account, verschijnt het hier niet en gaat het vanaf dit apparaat naar niemand. ‘Definitief verwijderen’ geldt op alle apparaten. Bij twijfel: herstellen en daarna één voor één verwijderen.",
+      "unsure_one": "{{count}} gegeven is door een ander apparaat geüpload na de laatste synchronisatie hier. Het kan nieuw zijn en is daarom niet aangevinkt.",
+      "unsure_other": "{{count}} gegevens zijn door een ander apparaat geüpload na de laatste synchronisatie hier. Ze kunnen nieuw zijn en zijn daarom niet aangevinkt.",
+      "each": "Eén voor één bekijken en kiezen",
+      "hint": "‘Definitief verwijderen’ verwijdert de aangevinkte gegevens op alle apparaten, de rest komt terug.",
+      "uploaded": "geüpload op {{date}}",
       "restore": "Herstellen",
       "drop": "Definitief verwijderen"
     }

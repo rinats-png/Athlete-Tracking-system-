@@ -30,6 +30,8 @@ test.skip(({ browserName }) => browserName !== 'chromium' || ![ALT, NEU, NAECHST
 test.beforeEach(() => { test.setTimeout(200_000) })
 
 let dir = ''
+/** Der Server ist nicht erreichbar, wie ohne Netz. */
+let tot = false
 let zusatz = ''
 let netz = true
 let server: Server
@@ -41,7 +43,9 @@ let steuerung = ''
 test.beforeEach(async () => {
   zusatz = ''
   netz = true
+  tot = false
   server = createServer((req, res) => {
+    if (tot) return void req.socket.destroy()
     if (!netz) return void req.socket.destroy()
     const name = decodeURIComponent(new URL(req.url!, 'http://x').pathname)
     const file = path.join(dir, name)
@@ -299,3 +303,39 @@ test('L7 zur Kenntnis: nach der neuen Fassung wird die bisherige noch einmal aus
   await warte(3_000)
   console.log(`L7 vorher Version ${vorher}; bisherige App: Version ${await p.version()}, Messungen ${JSON.stringify(await p.distanzen())}, sie zeigt: ${(await p.text()).replace(/\s+/g, ' ').slice(0, 160)}`)
 })
+
+for (const mit of [false, true]) {
+  test(`V7 ohne Netz gestartet, Netz zurück, ${mit ? 'neue Fassung' : 'Kontrolle: keine Auslieferung'}: die Bildschirme gehen im offenen alten Fenster noch auf`, async () => {
+    dir = ALT
+    let p = await Fenster.auf('/')
+    tot = true
+    // Neu gestartet ohne Netz: der Worker liefert die Seite, seine Registrierung kommt nicht durch.
+    const vorige = p
+    p = await Fenster.auf('/', true)
+    await vorige.js('window.close()')
+    await vorige.cdp('Page.close')
+    await p.cdp('Network.enable')
+    await p.cdp('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
+    await p.js('location.reload()')
+    await warte(4_000)
+    expect(await p.js('navigator.onLine'), 'das Gerät kennt sich als offline').toBe(false)
+    expect(await p.kern(), 'ohne Netz startet die alte').toBe(kern(ALT))
+    tot = false
+    if (mit) dir = NEU
+    await p.cdp('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
+    expect(await p.js('navigator.onLine')).toBe(true)
+    await p.nachVorn()
+    await warte(12_000)
+    const spur = [`vorher ${(await p.kern()) === kern(ALT) ? 'alt' : 'neu'}`]
+    const kaputt: string[] = []
+    for (const pfad of ['/tests', '/tests/cooper_12min', '/verlauf', '/datenschutz']) {
+      await p.bildschirm(pfad)
+      await warte(4_000)
+      const text = (await p.text()).replace(/\s+/g, ' ')
+      if (/Unexpected Application Error/.test(text)) kaputt.push(pfad)
+      spur.push(`${pfad}: ${(await p.kern()) === kern(ALT) ? 'alt' : 'neu'}, ${text.length} Zeichen`)
+    }
+    console.log(`V7 ${mit ? 'mit Auslieferung' : 'Kontrolle'} | ${spur.join(' | ')}`)
+    expect(kaputt, 'statt des Bildschirms steht eine Fehlermeldung').toEqual([])
+  })
+}

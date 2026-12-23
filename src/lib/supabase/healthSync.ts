@@ -12,7 +12,7 @@ import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { doubtMissing, doubtUnconfirmed, labelled, mergeConsents, recognised, rewritten, waitsFromFile } from '@/domain/healthConsent'
-import { asStored, categoryOf, deletedEntries, forServer, healthRecords, lacksGrant, mergeHealth, metaData, metaOf, planHealthPush, recordStanding, restoredEntries, sameMeta, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
+import { asStored, categoryOf, dayOf, deletedEntries, forServer, healthRecords, lacksGrant, mergeHealth, metaData, metaOf, planHealthPush, recordStanding, restoredEntries, sameMeta, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
 import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -467,7 +467,7 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     for (const [id, head] of heads) {
       if (id === metaId) continue
       if (head.deleted_at) noteBuried(id, head.updated_at)
-      else if (last[id]?.at === head.updated_at && (here.has(id) || (last[id].held && !wantedAgain.has(id)))) there.set(id, last[id])
+      else if (last[id]?.at === head.updated_at && (here.has(id) || (last[id].held && last[id].day != null && !wantedAgain.has(id)))) there.set(id, last[id])
       else wanted.push(id)
     }
     const opened: Opened[] = []
@@ -500,17 +500,23 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     const back = restoredEntries(now)
     const local = new Map(healthRecords(now).map((record) => [record.entryId, record.updatedAt]))
     const incoming: IncomingHealth[] = []
-    // Beim ersten Lauf nach einer älteren Fassung: was hier schon einmal war (`healthRun.ts`). Eine Zeile zählt dazu,
-    // wenn sie von damals ist oder von diesem Gerät. Eine spätere von einem anderen nur im Zweifel: ihr Eintrag ist
-    // älter, oder das Gerät hat auch hochgeladen, was hier unverändert liegt. Dann schickte es wohl alles noch einmal.
+    // Beim ersten Lauf nach einer älteren Fassung: was hier schon einmal war (`healthRun.ts`). Belegt ist es, wenn die
+    // Zeile von damals ist oder von diesem Gerät; das sagt der Server. Bei einer späteren von einem anderen Gerät bleibt
+    // ein Verdacht: es hat auch hochgeladen, was hier unverändert liegt, schickte also wohl alles noch einmal, oder ihr
+    // Eintrag gibt sich als älter aus. Diese Zeit setzt die Uhr jenes Geräts, sie belegt nichts: der Eintrag kann neu
+    // sein. Ein Verdacht reicht zum Fragen, nie zum Löschen.
     const since = seenBefore()
     const repeats = new Set(opened.flatMap(({ id, at, entryId }) => (since != null && at > since && there.get(id)!.mine === local.get(entryId) ? [heads.get(id)!.device_id] : [])))
     const seen = seenHere(athleteId)
-    const wasHere = ({ id, at, entryId, data }: Opened) => {
+    const wasHere = ({ id, at, entryId, data }: Opened): 'proven' | 'repeated' | 'perhaps' | null => {
       // Eine Peak Week braucht keine Einwilligung und hinterlässt sonst keine Spur.
-      if (since == null || last[id] || !(seen || categoryOf(entryId) == null)) return false
-      const by = heads.get(id)!.device_id
-      return at <= since || by === device || repeats.has(by) || !(String((data as { updatedAt?: unknown } | null)?.updatedAt ?? '') > since)
+      if (since == null || last[id] || !(seen || categoryOf(entryId) == null)) return null
+      // Hat inzwischen jemand anderes die Zeile geschrieben, ist nicht bekannt, wer.
+      const head = heads.get(id)!
+      const by = head.updated_at === at ? head.device_id : ''
+      if (at <= since || (by !== '' && by === device)) return 'proven'
+      if (repeats.has(by)) return 'repeated'
+      return String((data as { updatedAt?: unknown } | null)?.updatedAt ?? '') > since ? null : 'perhaps'
     }
     const left = leftHere(athleteId)
     const missing = new Set<HealthCategory>()
@@ -519,12 +525,15 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     for (const row of opened) {
       const { id, at, entryId, data } = row
       const gone = marks.get(entryId)
+      const was = wasHere(row)
       // Ohne Stand entscheidet der Zeitpunkt der Zeile; im Zweifel bleibt der Eintrag.
-      if (gone && (last[id] ? last[id].mine !== '' : gone > at || wasHere(row))) continue
+      if (gone && (last[id] ? last[id].mine !== '' : gone > at || was === 'proven' || was === 'repeated')) continue
       // Hier fehlt es, und niemand weiss, warum. Unter einem Widerruf räumt es der Schritt unten.
-      if (!local.has(entryId) && !wantedAgain.has(id) && (last[id]?.held || (wasHere(row) && !left.has(entryId)))) {
+      if (!gone && !local.has(entryId) && !wantedAgain.has(id) && (last[id]?.held || (was && !left.has(entryId)))) {
         if (recordStanding(now.health, entryId, data) === 'ended') continue
-        there.set(id, { at, mine: '?', held: entryId })
+        // Hat seit der Frage jemand die Zeile geändert, ist auch sie nicht mehr die von damals.
+        const sure = last[id]?.held ? last[id].sure && last[id].at === at : was === 'proven'
+        there.set(id, { at, mine: '?', held: entryId, day: dayOf(data), ...(sure ? { sure } : {}) })
         const category = categoryOf(entryId)
         if (!last[id] && category) missing.add(category)
         continue

@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { grantConsent, withdrawConsent } from '../src/domain/health'
 import type { HealthCategory } from '../src/lib/store/schema'
 import type { StoredData, StoredLabEntry } from '../src/lib/store/localStore'
-import { TRAINER, FakeServer, USER, device, type Row } from './syncServer'
+import { TRAINER, FakeServer, USER, device, syncRun, type Row } from './syncServer'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
 
 /**
@@ -179,6 +179,26 @@ test('ohne Netz widerrufen: die Freigabe geht, sobald das Netz zurück ist', asy
   expect(server.shares.length).toBe(2)
   offline = false
   await page.evaluate(() => window.dispatchEvent(new Event('online')))
+  await expect.poll(() => server.shares.map((s) => s.category)).toEqual(['symptoms'])
+})
+
+test('das Zurückziehen wird nachgeladen: kommt es beim Start nicht an, geht die Freigabe, sobald die App wieder vorn ist', async ({ browser }) => {
+  const server = new FakeServer()
+  server.shares = [share('lab'), share('symptoms')]
+  const store = start()
+  const { context, page } = await device(browser, server, { ...store, athletes: store.athletes.map((a) => ({ ...a, health: withdrawConsent(a.health, 'lab', '2026-12-03T08:00:00.000Z') })) })
+  let missing = true
+  let asked = 0
+  await context.route(/\/assets\/shareRetraction-[^/]+\.js/, (route) => {
+    asked++
+    return missing ? route.abort() : route.fallback()
+  })
+  await syncRun(page)
+  await expect.poll(() => asked).toBeGreaterThan(0)
+  await page.waitForTimeout(1_500)
+  expect(server.shares.length).toBe(2)
+  missing = false
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
   await expect.poll(() => server.shares.map((s) => s.category)).toEqual(['symptoms'])
 })
 

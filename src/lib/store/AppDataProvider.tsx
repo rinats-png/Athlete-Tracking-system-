@@ -1,4 +1,4 @@
-import { replacedActivities } from '@/domain/activityImport'
+import { replacedActivities } from '@/domain/activityReplace'
 import { DERIVE_VERSION } from '@/domain/metricContract'
 import { carryRetiredMetrics } from '@/domain/retiredMetrics'
 import { isEstimatedMax } from '@/domain/protocolMatch'
@@ -7,7 +7,6 @@ import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, dropSnapshot, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
-import { buildDemoData, repairDemoTexts } from '@/data/demoSeed'
 import { isUntouched } from './placeholder'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
 import { exportAthlete, importAthlete } from '@/lib/store/handover'
@@ -63,7 +62,7 @@ import {
 } from './localStore'
 import { workoutFromSets, correctedSets, type SetLogEntry } from '@/domain/setLog'
 import { keepWithin } from '@/domain/listLimit'
-import { compactWorkoutsMotion, keepCalibrations, keepMotionEntries, withoutMotion } from '@/domain/motionRecord'
+import { compactWorkoutsMotion, keepCalibrations, keepMotionEntries, withoutMotion } from '@/domain/motionLimits'
 import type { CalibrationRecordV1 } from '@/domain/biomech/types'
 import { keepReferences, type ReferenceRepsV1 } from '@/domain/referenceRecord'
 import { completionResultFields } from '@/domain/workoutResult'
@@ -78,12 +77,12 @@ import { changeHealth, withdrawalsOf, withoutHeld } from '@/domain/healthConsent
 import { keepMemory } from '@/lib/supabase/healthMemory'
 import { noteMissingDropped } from '@/lib/supabase/healthMissing'
 import { noteHealthChange } from '@/lib/supabase/retractionQueue'
-import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
+import { cleanBounds, type OwnBounds } from '@/domain/ownBounds'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
-import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/trainingBlock'
+import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/blockDays'
 import { markDeletions } from '@/domain/syncRecords'
-import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
+import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restoreApply'
 import { QUARANTINE_KEY, adoptOwnership, claimStore, forgetQuarantine, forgetSharedState, handOverKey, leaveDeletions, markAthleteDeleted, onSyncStateChange, ownerPrint, readSyncOwner, releaseStore, storeIsForeign, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
 import { dropUnsent, forgetUnsent, setAside } from './unsent'
@@ -95,6 +94,7 @@ import type { SyncTarget } from '@/lib/supabase/sync'
 import { markEntriesGone, mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
 import { withTracking } from './trackedActions'
+import { isWindowOutdated } from '@/lib/pwaUpdate'
 import type {
   AttemptSelection,
   LoadReport,
@@ -434,6 +434,10 @@ export interface AppDataValue {
   undoRestore: () => Promise<{ undone: number; kept: number } | null>
   /** Meldet, ob der letzte Schreibvorgang gescheitert ist. */
   storageBlocked: boolean
+  /** Ein anderes Fenster hat den Bestand mit einer neueren Fassung angehoben: hier wird nichts mehr gespeichert (OutdatedWindow). */
+  overtaken: boolean
+  /** Dasselbe sofort, auch wenn das Speicherereignis noch aussteht. */
+  isOvertaken: () => boolean
   /** Ob und warum eine Sicherung fällig ist (§32). */
   backupDue: BackupReminder
   /** Der Export ist erfolgt — Grundlage der nächsten Erinnerung. */
@@ -524,8 +528,12 @@ export function writeMode(mode: AppMode | null) {
   }
 }
 
+type Demo = Pick<typeof import('@/data/demoSeed'), 'buildDemoData' | 'repairDemoTexts'>
+/** `demo`: die Beispieldaten gehören zur Demo und müssen vor dem ersten Rendern da sein; der eigene Bestand lädt sie nie. */
+export type AppDataProviderProps = { areaPerWindow?: () => boolean; children: React.ReactNode } & ({ mode: 'own'; demo?: undefined } | { mode: 'demo'; demo: Demo })
+
 /** `areaPerWindow`: Trainer- und Athletenbereich wählt jedes Fenster für sich («Beides»), sonst gilt die Rolle auf dem ganzen Gerät. */
-export function AppDataProvider({ mode, areaPerWindow = () => false, children }: { mode: AppMode; areaPerWindow?: () => boolean; children: React.ReactNode }) {
+export function AppDataProvider({ mode, demo, areaPerWindow = () => false, children }: AppDataProviderProps) {
   const ownArea = useRef(areaPerWindow)
   /**
    * Beim ersten Betreten des Demomodus einmalig befüllen — synchron beim
@@ -538,13 +546,15 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
    */
   const [initial] = useState(() => loadData())
   const [seeding] = useState(() => mode === 'demo' && isUntouched(initial.data))
-  const [stored, setStore] = useState<StoredData>(() => (seeding ? buildDemoData() : mode === 'demo' ? repairDemoTexts(initial.data) : initial.data))
+  const [stored, setStore] = useState<StoredData>(() => (!demo ? initial.data : seeding ? demo.buildDemoData() : demo.repairDemoTexts(initial.data)))
   const [storageBlocked, setStorageBlocked] = useState(initial.unavailable)
   /**
    * Bericht des Ladens. Ein zweiter Tab kann ihn ändern: schreibt dort eine
    * neuere Fassung, gilt die Sperre auch hier — und die Meldung dazu (R11.6).
    */
   const [loadReport, setLoadReport] = useState(initial.report)
+  const [overtaken, setOvertaken] = useState(false)
+  const overtakenRef = useRef(false)
   /**
    * Der jeweils letzte geschriebene Stand, synchron.
    *
@@ -640,6 +650,8 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
     // Derselbe Weg wie beim Start: Migration, Prüfung, Quarantäne — und
     // die Schreibsperre, falls der andere Tab eine neuere Fassung ist.
     const outcome = loadData()
+    overtakenRef.current = outcome.locked
+    setOvertaken(outcome.locked)
     if (outcome.locked) {
       setLoadReport(outcome.report)
       return
@@ -666,6 +678,10 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
     return storeRef.current
   }, [adoptExternal])
 
+  const isOvertaken = useCallback(() => {
+    if (isWindowOutdated()) latest()
+    return overtakenRef.current
+  }, [latest])
   /** Der Stand, auf dem eine Handlung rechnet: auch mit denen, die es im Bestand nicht mehr gibt. */
   const everyone = useCallback(() => {
     const now = latest()
@@ -2008,8 +2024,10 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
         return { undone, kept }
       },
       storageBlocked,
+      overtaken,
+      isOvertaken,
     }),
-    [mode, data, stored, open, store, gone, refusedGone, settle, goOn, screenOpened, setGone, everyone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, shownHealth, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
+    [mode, data, stored, open, store, gone, refusedGone, settle, goOn, screenOpened, setGone, everyone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, shownHealth, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, overtaken, isOvertaken, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

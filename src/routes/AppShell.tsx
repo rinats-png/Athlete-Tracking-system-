@@ -11,7 +11,7 @@ import { usePageTracking } from '@/features/shared/usePageTracking'
 import { AnalyticsConsentStrip } from '@/features/shared/AnalyticsConsent'
 import { AdminBar } from '@/features/admin/AdminLink'
 import { usePushDueSync } from '@/features/push/usePushDueSync'
-import { PUSH_CHANGED, pushOffered } from '@/lib/push'
+import { PUSH_CHANGED, pushOffered } from '@/lib/pushDevice'
 import { useTrainingReminders } from '@/features/push/useTrainingReminders'
 import { useCalendarFeedRefresh } from '@/features/plan/useCalendarFeedRefresh'
 import { WhatsNewDialog } from '@/features/whatsNew/WhatsNewDialog'
@@ -27,6 +27,7 @@ import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
 import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
 import { onAutoSavedChange, readAutoSaved } from '@/lib/workoutPrefs'
 import { lokalerMessbetrieb, sitzungsaktualisierungAn } from '@/lib/supabase/client'
+import { LoadablePart } from '@/features/shared/LoadablePart'
 
 // Nur nachgeladen, wenn beim Laden etwas zu melden war — das Startpaket
 // bleibt so unter seiner Grenze (tests/loading.spec.ts).
@@ -74,7 +75,7 @@ export function AppShell() {
     void syncAccountRole()
   }, [])
   usePageTracking(pathname)
-  const { mode, storageBlocked, role, loadReport, foreign, gone, screenOpened, activeAthleteId } = useAppData()
+  const { mode, storageBlocked, overtaken, role, loadReport, foreign, gone, screenOpened, activeAthleteId } = useAppData()
   useEffect(screenOpened, [pathname, screenOpened])
   const screen = useScreenKey(pathname, role, activeAthleteId, gone.yielded?.from ?? null)
   const someoneGone = useGoneNotice()
@@ -149,19 +150,19 @@ export function AppShell() {
             {t('storage.blocked')}
           </p>
         )}
-        {(loadReport.migratedFrom != null || loadReport.fromNewerVersion || loadReport.rejected.length > 0) && (
-          <Suspense fallback={null}>
+        {(loadReport.migratedFrom != null || (loadReport.fromNewerVersion && !overtaken) || loadReport.rejected.length > 0) && (
+          <LoadablePart>
             <DataLoadNotice />
-          </Suspense>
+          </LoadablePart>
         )}
         {foreign === 'store' ? <ForeignStoreNotice /> : <SyncAttentionNotice attention={syncAttention === 'otherAccount' ? null : syncAttention} />}
         {someoneGone && <GoneNotice />}
         <AdminBar />
         <AnalyticsConsentStrip />
         {autoSaved && (
-          <Suspense fallback={null}>
+          <LoadablePart>
             <ForgottenNotice />
-          </Suspense>
+          </LoadablePart>
         )}
         {offerPush && pathname === '/' && (
           <Suspense fallback={null}>
@@ -173,17 +174,17 @@ export function AppShell() {
           <Outlet />
         </Fragment>
         {showWorkout && (
-          <Suspense fallback={null}>
+          <LoadablePart>
             <ActiveWorkoutBar workout={workout} />
-          </Suspense>
+          </LoadablePart>
         )}
       </main>
 
       <WhatsNewDialog />
       {(timer || timerOpen) && (
-        <Suspense fallback={null}>
+        <LoadablePart onDismiss={timerOpen ? () => setTimerOpen(false) : undefined}>
           <QuickTimerPanel timer={timer} open={timerOpen} onOpen={() => setTimerOpen(true)} onClose={() => setTimerOpen(false)} />
-        </Suspense>
+        </LoadablePart>
       )}
       <BottomNav active={dockActive} items={dock} onNavigate={(key) => navigate(pathForNavKey(key))} />
     </div>

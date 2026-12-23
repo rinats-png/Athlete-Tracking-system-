@@ -13,14 +13,9 @@ Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die l
 
 | Was | Wartet auf |
 |---|---|
-| Mittel: Nach dem Aktualisieren löscht «Endgültig löschen» auch einen Befund, den ein drittes Gerät mit nachgehender Uhr inzwischen erfasst hat (C2). Vor der ersten Auslieferung lösen | Entwicklung |
-| Mittel, auf `cloud/umbau-fassungswechsel`: Ein überholtes Fenster räumt eine vergessene Einheit ohne Sicherung weg (H2). Behoben, sobald `cloud/p0-gesamt` eingemischt ist; dann nachprüfen | Entwicklung |
-| Leicht, auf `cloud/umbau-fassungswechsel`: Ist «Neu bei KYDON» offen, reagiert im überholten Fenster kein Knopf mehr (H3) | Entwicklung |
+| Mittel, auf `cloud/p0-uhrzeit`: In der Frage nach fehlenden Einträgen kommt ein weggenommenes Kreuz von selbst zurück, wenn ein anderes Gerät den Eintrag ändert; «Endgültig löschen» löscht ihn dann (C8). C2 ist dort behoben, noch nicht übernommen | Entwicklung |
+| `cloud/umbau-fassungswechsel` (`e4fdc1ad`) vor der ersten Auslieferung übernehmen: V1, V4, L1, L2, H2 und H3 sind dort behoben und nachgeprüft | Entwicklung |
 | Breiter Prüflauf auf dem Schlussstand mit eingemischter Integration | Entwicklung |
-| Mittel: Ein offenes Fenster der bisherigen App übernimmt die neue Fassung nicht, auch nicht nach dem Neuladen; erst wenn alle Fenster zu waren (V1). Vor der ersten Auslieferung lösen. Behoben auf `cloud/umbau-fassungswechsel`, noch nicht übernommen | Entwicklung |
-| Leicht: Übernimmt ein Fenster eine neue Fassung, lädt auch das zweite neu, mitten in der Eingabe (V4). Behoben auf `cloud/umbau-fassungswechsel`, noch nicht übernommen | Entwicklung |
-| Mittel, auf `cloud/umbau-fassungswechsel`: Hat eine spätere Fassung den Bestand in einem Fenster angehoben, geht eine Messung verloren, die jemand im anderen Fenster trotz Hinweis speichert (L1). Dort behoben, noch nicht übernommen | Entwicklung |
-| Leicht, auf `cloud/umbau-fassungswechsel`: Nach der Übernahme verwirft das erste Öffnen des Timers eine getippte Eingabe, auch ohne Netz (L2). Dort behoben, noch nicht übernommen | Entwicklung |
 | Nach der ersten Auslieferung nicht auf die bisherige App zurückrollen: sie zeigt ein leeres Gerät und kennt keine Schreibsperre (L7) | Betreiber |
 | Wechsel der App-Fassung auf einem echten iPhone und mit installierter App prüfen | Echtprüfung |
 | Ein Widerruf in der ausgelieferten älteren App kann verloren gehen, wenn ein anderes Gerät inzwischen eine Einwilligung geändert hat (M3, heute schon so). Soll die erste neue Fassung offene alte Fenster sofort ablösen? Das Fenster lädt dabei neu, auch mitten in einer Eingabe | Betreiber |
@@ -30,6 +25,18 @@ Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die l
 | Das Freitextfeld «Einschränkungen» wird auch ohne Einwilligung in gesundheitsnahe Angaben abgeglichen. Gehört es auf diese Liste? | Betreiber |
 | Die Zyklusphase am Laborbefund fragt die App jetzt nur mit der Einwilligung für den Zyklus ab. So lassen? | Betreiber |
 | Drei Prüffälle nachführen oder klären: `abnahme-a11y:964` (Mangel ist behoben), `schutz-schmerz:69`, `umbau-maengel:240` | Entwicklung |
+
+## Stand 23.12. — Wechsel der App-Fassung (Zweig `cloud/umbau-fassungswechsel`)
+
+- Behoben und nachgeprüft: Ein offenes Fenster der heute ausgelieferten App hätte die neue Fassung erst übernommen, wenn alle Fenster geschlossen sind. Jetzt löst die erste neue Fassung die alte sofort ab (`public/sw-uebernahme.js`); danach wartet jede weitere wieder auf den nächsten Bildschirmwechsel. Muss vor der ersten Auslieferung übernommen sein.
+- Bei dieser einen Ablösung lädt das alte Fenster sofort neu, auch mitten in einer Eingabe, wie heute bei jeder Auslieferung. Das entscheidet die alte App; von der neuen aus lässt es sich nicht verhindern. Auslieferung deshalb in einer ruhigen Stunde.
+- Behoben: Mit zwei offenen Fenstern lud die Übernahme in einem auch das andere neu. Und eine verspätete Übernahme lädt nicht mehr von selbst.
+- Behoben nach der Fremdprüfung (L1, L2) und nachgeprüft: Hebt ein anderes Fenster den Bestand mit einer neueren Fassung an, löst in diesem Fenster kein Knopf mehr etwas aus; die Eingabe bleibt stehen, ein Hinweis sagt, dass sie nicht gespeichert ist (`OutdatedWindow.tsx`). Kommt ein nachgeladener Teil nicht an (Timer, Kamera), bleibt der Bildschirm stehen (`LoadablePart.tsx`).
+- Behoben nach der zweiten Runde (H2, H3) und nachgeprüft: Eine vergessene Einheit bleibt im überholten Fenster liegen; ein offenes Dialogfenster geht mit seinem Knopf zu und gibt «Neu laden» frei.
+- Entschieden 23.12.: Der Server weist alte App-Fassungen nach der Auslieferung kontrolliert ab; Konzept bei der Sitzung Supabase.
+- Zurückrollen auf die bisherige App geht nicht: Sie zeigt den Einstieg wie auf einem leeren Gerät. Fehler nach der Auslieferung deshalb nach vorn beheben.
+- Prüffälle `tests/fassungswechsel.spec.ts`, `tests/ueberholtesFenster.spec.ts`; nicht geprüft: iPhone, installierte App, Firefox.
+- Reihenfolge der Auslieferung: Migration 20261222130000 vor der App, 20261222150000 davor oder danach.
 
 ## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
 
@@ -76,7 +83,7 @@ Behoben: einzeln Gelöschtes und Widerrufenes ist auf dem Server ohne Inhalt und
 | Migration `20261222150000_health_person_tombstone.sql` einspielen? Mit dem Grabstein eines Athleten vermerkt der Server dann seine Gesundheitszeilen als gelöscht, und ihre Frist von 90 Tagen läuft. Entfernt wird dabei nichts: welche Zeile die Widerrufe trägt, kann der Server nicht wissen. Zweite Sicherung, die App setzt sie nicht voraus; darum steht sie nicht in der Sammeldatei. Reihenfolge: vor oder nach der App, beides geht; `20261222130000_consent_cleared.sql` dagegen gehört vor die App | Betreiber |
 | Ist unklar, ob eine Einwilligung noch gilt (Widerruf und neue Zusage auf zwei Geräten ohne Wissen voneinander, jede neue Einwilligung in einer älteren App nach einem Widerruf auf einem neuen Gerät, neue Phrase, Stand aus einer Datei, Einträge ohne jede Einwilligungszeile), hält die App die Einträge zurück und fragt im Gesundheitsprofil. Vorsichtige Fassung; soll in einem dieser Fälle etwas ohne Rückfrage gelten? | Betreiber |
 | Voll greift der Schutz erst, wenn alle Geräte eines Kontos die neue Fassung haben. Eine ältere App zeigt nach Widerruf und neuer Einwilligung «widerrufen»; widerruft sie und willigt vor dem nächsten Abgleich neu ein, erfahren die anderen Geräte von dem Widerruf nichts. Schreibt sie nach einem Widerruf an den Einwilligungen, gehen die laufenden Freigaben der Kategorie. Geht die Uhr der älteren App nach, sendet sie ihren eigenen Widerruf nie: sie hält den Serverstand für neuer und übernimmt ihn. Das lässt sich nur dort beheben, durch die neue Fassung | Auslieferung |
-| Bestandsgeräte beim Aktualisieren: Was in der früheren Fassung gelöscht oder widerrufen wurde und den Server nie erreichte, kommt nicht mehr still zurück. Die App hält es beim ersten Gesundheitsabgleich zurück und fragt einmal: «Auf diesem Gerät fehlen n Einträge, die im Konto noch liegen.» (Wiederherstellen / Endgültig löschen). Fehlt eine Kategorie ganz, fragt sie zuerst, ob deren Einwilligung noch gilt. Das trifft auch, wer nur den letzten Eintrag einer Kategorie gelöscht hat. Wortlaut in Ordnung? | Betreiber; Fälle A1, A3 am echten Stack |
+| Bestandsgeräte beim Aktualisieren: Was in der früheren Fassung gelöscht oder widerrufen wurde und den Server nie erreichte, kommt nicht mehr still zurück. Die App hält es beim ersten Gesundheitsabgleich zurück und fragt einmal: «Auf diesem Gerät fehlen n Einträge, die im Konto noch liegen.» (Wiederherstellen / Endgültig löschen). Jeder Eintrag steht mit Art und Tag da; was seither ein anderes Gerät hochgeladen hat, kann neu sein und ist nicht zum Löschen angekreuzt. Fehlt eine Kategorie ganz, fragt sie zuerst, ob deren Einwilligung noch gilt. Das trifft auch, wer nur den letzten Eintrag einer Kategorie gelöscht hat. Wortlaut in Ordnung? | Betreiber; Fälle A1, A3 am echten Stack |
 | Freigaben von vorher haben keinen Vermerk. Ohne Phrase auf dem Gerät lässt sich nicht nachsehen, ob es einen gibt; sie bleiben, solange dort kein Widerruf bekannt ist | Auslieferung |
 | Gelöschte Personen: die App entfernt ihre Zeilen in `health_entries` jetzt selbst, auch nachträglich; ein Gerät ohne Phrase vermerkt sie nur als gelöscht, dann räumt das nächste mit Phrase oder die Frist von 90 Tagen. Offen bleibt, wer den Grabstein nicht mehr sieht (älter als 90 Tage und auf keinem Gerät vermerkt), wer den Abgleich ausgeschaltet hat und wer die App nicht mehr öffnet | Betreiber |
 | Ein Gerät, das länger als 90 Tage ohne Netz war, bringt Gelöschtes zurück: so lange bleibt der Löschvermerk auf dem Server | Betreiber |

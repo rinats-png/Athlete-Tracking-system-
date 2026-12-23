@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { dueTests } from '@/domain/reminders'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { agendaDates } from '@/domain/pushAgenda'
-import { PUSH_CHANGED, pushFlag, settlePush, syncPushAgenda, syncPushDue } from '@/lib/push'
+import { PUSH_CHANGED, pushFlag, settlePush, syncPushAgenda, syncPushDue } from '@/lib/pushDevice'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { localDay } from '@/domain/diary'
 

@@ -1512,6 +1512,11 @@
       "title_one": "På denne enhed mangler {{count}} post, som stadig ligger i kontoen.",
       "title_other": "På denne enhed mangler {{count}} poster, som stadig ligger i kontoen.",
       "why": "Måske har du slettet noget her, før appen blev opdateret: den tidligere version gav ikke kontoen besked. Indtil du svarer, bliver alt i kontoen, vises ikke her og sendes ikke videre til nogen fra denne enhed. »Slet endeligt« gælder på alle enheder. Er du i tvivl: gendan, og slet derefter posterne én ad gangen.",
+      "unsure_one": "{{count}} post blev uploadet af en anden enhed efter den seneste synkronisering her. Den kan være ny og er derfor ikke krydset af.",
+      "unsure_other": "{{count}} poster blev uploadet af en anden enhed efter den seneste synkronisering her. De kan være nye og er derfor ikke krydset af.",
+      "each": "Se og vælg enkeltvis",
+      "hint": "»Slet endeligt« sletter de afkrydsede poster på alle enheder, resten kommer tilbage.",
+      "uploaded": "uploadet {{date}}",
       "restore": "Gendan",
       "drop": "Slet endeligt"
     }

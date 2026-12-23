@@ -1512,6 +1512,11 @@
       "title_one": "Auf diesem Gerät fehlt {{count}} Eintrag, der im Konto noch liegt.",
       "title_other": "Auf diesem Gerät fehlen {{count}} Einträge, die im Konto noch liegen.",
       "why": "Vielleicht hast du hier etwas gelöscht, bevor die App aktualisiert wurde: Die frühere Fassung hat das dem Konto nicht gemeldet. Bis du antwortest, bleibt alles im Konto, erscheint hier nicht und geht von diesem Gerät aus an niemanden. «Endgültig löschen» gilt auf allen Geräten. Im Zweifel: wiederherstellen und danach einzeln löschen.",
+      "unsure_one": "{{count}} Eintrag hat ein anderes Gerät erst nach dem letzten Abgleich hier hochgeladen. Er kann neu sein und ist darum nicht angekreuzt.",
+      "unsure_other": "{{count}} Einträge hat ein anderes Gerät erst nach dem letzten Abgleich hier hochgeladen. Sie können neu sein und sind darum nicht angekreuzt.",
+      "each": "Einzeln ansehen und auswählen",
+      "hint": "Angekreuztes löscht «Endgültig löschen» auf allen Geräten, das Übrige kommt zurück.",
+      "uploaded": "hochgeladen am {{date}}",
       "restore": "Wiederherstellen",
       "drop": "Endgültig löschen"
     }

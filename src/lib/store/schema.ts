@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
-import { CALIBRATION_KEYS_MAX, CALIBRATION_MAX, MOTION_FEATURE_MAX, MOTION_REP_DETAIL_MAX } from '@/domain/motionRecord'
+import { CALIBRATION_KEYS_MAX, CALIBRATION_MAX, MOTION_FEATURE_MAX, MOTION_REP_DETAIL_MAX } from '@/domain/motionLimits'
 import { REFERENCE_LIMITS, REFERENCE_MAX } from '@/domain/referenceRecord'
 import { mislabelledEnduranceIds } from '@/domain/activeWorkout'
 import { MERGE_ROOM } from '@/domain/listLimit'

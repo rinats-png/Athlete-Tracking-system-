@@ -2,9 +2,9 @@ import { readDict } from "./helpers";
 import { expect, test } from "@playwright/test";
 import {
   REFERENCES,
-  REFERENCE_GAPS,
   compareToReferences,
 } from "../src/data/references";
+import { REFERENCE_GAPS } from "../src/data/referenceGaps";
 import { mitSjftKlassen, withReference } from "./referenceFixture";
 
 /**

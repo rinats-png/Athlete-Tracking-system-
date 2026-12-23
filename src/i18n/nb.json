@@ -4,6 +4,7 @@
     "tagline": "Prestasjonsdiagnostikk",
     "fullName": "KYDON – Performance Diagnostics",
     "routeError": {
+      "part": "Denne delen kunne ikke lastes inn. Det du har skrevet, blir stående. Lagre det først, og last deretter inn på nytt.",
       "title": "Denne delen kan ikke åpnes akkurat nå",
       "chunk": "En del av appen kunne ikke lastes, vanligvis etter en ny versjon. Last inn på nytt løser det. Lagrede data beholdes.",
       "offline": "Denne delen finnes ikke på enheten ennå og trenger tilkobling én gang. Måling og alle deler du allerede har åpnet, fungerer fortsatt.",
@@ -137,6 +138,7 @@
     "percentOfBest": "% av beste"
   },
   "storage": {
+    "overtaken": "En nyere KYDON-versjon kjører allerede i et annet vindu. I dette vinduet lagres ingenting mer. Noter det som fortsatt står åpent her, og last deretter inn på nytt.",
     "reimportRuns": "Avviste løp: importer den opprinnelige filen på nytt under Analyse → Løp. De gamle postene beholdes.",
     "blocked": "Enhetens lagring er full eller utilgjengelig (privat modus). Nye oppføringer er ikke trygt lagret — eksporter dataene dine nå.",
     "migrated": "Dataene dine kommer fra en eldre versjon (versjon {{from}}) og er overført. Ingenting gikk tapt.",

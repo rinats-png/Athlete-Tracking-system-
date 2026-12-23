@@ -3,7 +3,7 @@ import { LEGACY_PREFIX, STORAGE_PREFIX } from './migrateStorage'
 import { ENTERING_KEY, UNSENT_KEY, copiesHere, forgetUnsent, unsentSlot } from './unsent'
 import { readSyncOwner } from '@/lib/supabase/syncState'
 import { AUTH_KEY, storedUser } from '@/lib/supabase/session'
-import { PUSH_LEAVING_KEY, leavePush } from '@/lib/push'
+import { PUSH_LEAVING_KEY, leavePush } from '@/lib/pushDevice'
 
 /**
  * Alles löschen, was diese App auf diesem Gerät abgelegt hat.

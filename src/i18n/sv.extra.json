@@ -1512,6 +1512,11 @@
       "title_one": "På den här enheten saknas {{count}} post som fortfarande finns i kontot.",
       "title_other": "På den här enheten saknas {{count}} poster som fortfarande finns i kontot.",
       "why": "Du kanske raderade något här innan appen uppdaterades: den tidigare versionen meddelade inte kontot. Tills du svarar ligger allt kvar i kontot, visas inte här och skickas inte vidare till någon från den här enheten. ”Radera slutgiltigt” gäller på alla enheter. Om du är osäker: återställ och radera sedan posterna en i taget.",
+      "unsure_one": "{{count}} post laddades upp av en annan enhet efter den senaste synkroniseringen här. Den kan vara ny och är därför inte ikryssad.",
+      "unsure_other": "{{count}} poster laddades upp av en annan enhet efter den senaste synkroniseringen här. De kan vara nya och är därför inte ikryssade.",
+      "each": "Visa och välj en i taget",
+      "hint": "”Radera slutgiltigt” raderar de ikryssade posterna på alla enheter, övriga kommer tillbaka.",
+      "uploaded": "uppladdad {{date}}",
       "restore": "Återställ",
       "drop": "Radera slutgiltigt"
     }

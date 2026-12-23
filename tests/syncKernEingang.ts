@@ -4,7 +4,7 @@ import type { StoredData } from '../src/lib/store/localStore'
 import { parseStoredData, type HealthCategory } from '../src/lib/store/schema'
 import { keepMemory } from '../src/lib/supabase/healthMemory'
 import { noteHealthChange } from '../src/lib/supabase/retractionQueue'
-import { missingToAsk, noteMissingDropped } from '../src/lib/supabase/healthMissing'
+import { missingToAsk, noteMissingDropped, splitMissing } from '../src/lib/supabase/healthMissing'
 import { wantBack } from '../src/lib/supabase/healthRun'
 import { markEntriesGone } from '../src/lib/health/sync'
 
@@ -41,12 +41,14 @@ export function beantworteZusage(athleteId: string, category: HealthCategory, gi
 const bestand = (): StoredData => parseStoredData(JSON.parse(localStorage.getItem('kydon.data.v1')!)).data!
 /** Wonach «Auf diesem Gerät fehlen n Einträge» fragt. */
 export const fehlende = (athleteId: string): string[] => missingToAsk(bestand().athletes.find((a) => a.id === athleteId)!).map((m) => m.entryId).sort()
-/** Die Antwort darauf, wie die Knöpfe in `MissingQuestion.tsx`. */
-export function beantworteFehlende(athleteId: string, holen: boolean): void {
+/** Die Antwort darauf, wie die Knöpfe in `MissingQuestion.tsx`; `umgestellt`: bei diesen Einträgen das Kreuz umgestellt. */
+export function beantworteFehlende(athleteId: string, holen: boolean, umgestellt: string[] = []): void {
   const before = bestand()
   const ask = missingToAsk(before.athletes.find((a) => a.id === athleteId)!)
   if (holen) return wantBack(athleteId, ask.map((m) => m.row))
-  const ids = ask.map((m) => m.entryId)
+  const { drop, keep } = splitMissing(ask, new Set(ask.flatMap((m) => (umgestellt.includes(m.entryId) ? [m.row] : []))))
+  if (keep.length > 0) wantBack(athleteId, keep.map((m) => m.row))
+  const ids = drop.map((m) => m.entryId)
   localStorage.setItem('kydon.data.v1', JSON.stringify({ ...before, athletes: before.athletes.map((a) => (a.id === athleteId ? markEntriesGone(a, ids, new Date().toISOString()) : a)) }))
   noteMissingDropped(athleteId, ids)
 }

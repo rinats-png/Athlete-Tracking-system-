@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { loadExtra } from '@/i18n'
 import { planMode } from '@/domain/planMode'
-import { PUSH_CHANGED, pushFlag, syncPushTraining } from '@/lib/push'
+import { PUSH_CHANGED, pushFlag, syncPushTraining } from '@/lib/pushDevice'
 import { localInstant, localNow, localNotifyState, showLocalNotification } from '@/lib/trainingReminders'
 import { useAppData } from '@/lib/store/AppDataProvider'
 

@@ -1512,6 +1512,11 @@
       "title_one": "På denne enheten mangler {{count}} oppføring som fortsatt ligger i kontoen.",
       "title_other": "På denne enheten mangler {{count}} oppføringer som fortsatt ligger i kontoen.",
       "why": "Kanskje slettet du noe her før appen ble oppdatert: den tidligere versjonen ga ikke kontoen beskjed. Til du svarer, blir alt liggende i kontoen, vises ikke her og sendes ikke videre til noen fra denne enheten. «Slett endelig» gjelder på alle enheter. Er du i tvil: gjenopprett, og slett deretter oppføringene én for én.",
+      "unsure_one": "{{count}} oppføring ble lastet opp av en annen enhet etter den siste synkroniseringen her. Den kan være ny og er derfor ikke krysset av.",
+      "unsure_other": "{{count}} oppføringer ble lastet opp av en annen enhet etter den siste synkroniseringen her. De kan være nye og er derfor ikke krysset av.",
+      "each": "Se og velg enkeltvis",
+      "hint": "«Slett endelig» sletter de avkryssede oppføringene på alle enheter, resten kommer tilbake.",
+      "uploaded": "lastet opp {{date}}",
       "restore": "Gjenopprett",
       "drop": "Slett endelig"
     }

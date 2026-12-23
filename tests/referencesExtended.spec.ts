@@ -1,6 +1,7 @@
 import { selectReferences } from '../src/domain/referenceSelection'
 import { expect, test } from '@playwright/test'
-import { REFERENCES, REFERENCE_GAPS, compareToReferences } from '../src/data/references'
+import { REFERENCES, compareToReferences } from '../src/data/references'
+import { REFERENCE_GAPS } from '../src/data/referenceGaps'
 import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
 import { LIBRARY_PROCEDURES } from '../src/data/testProcedureLibrary'
 import { mitSjftKlassen } from './referenceFixture'

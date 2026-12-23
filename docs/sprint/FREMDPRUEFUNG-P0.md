@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Nachgeprüft an `cloud/p0-uhrzeit` @ `e41335f4` und `cloud/umbau-fassungswechsel` @ `e4fdc1ad`:** C2, H2 und H3 behoben. Ein neuer Fund: C8, mittel. Abschnitt ganz am Ende.
+>
 > **Nachgeprüft an `df2e758e` (Integration eingemischt):** Die vierzehn Funde bleiben behoben, die Gegenproben zu `fb314108` halten. Rot ist nur C2. Abschnitt ganz am Ende.
 >
 > **Zweite Runde, gemessen an `a2b83a05` und am Zweig `cloud/umbau-fassungswechsel` @ `aec35a4d`:** Alle offenen Funde an `cloud/p0-gesamt` sind in ihren Prüffällen behoben (B1, B2, B3, B7, B12, FP5, FP10, T1, T4, T8, W4, W8, N1, N10), am Zweig auch L1 und L2. Drei neue Funde: C2 (mittel), H2 (mittel, verschwindet mit dem Einmischen von P0) und H3 (leicht). Ein breiter Lauf auf `a2b83a05` fehlt. Weiter nicht abgenommen. Einzelheiten ganz am Ende.
@@ -657,3 +659,17 @@ Alle Dateien `tests/fremdpruefung-*` ausser `ueberholt` und den drei Bauten, daz
 - **Einheit in mehreren Fenstern (`fb314108`, `tests/fremdpruefung-einmal.spec.ts`):** Drei Fenster, im ersten scheitert das Speichern (G1): ein anderes sichert, genau einmal. Zwei Einheiten kurz nacheinander (G2): jede genau einmal. Je viermal gemessen.
 - **A3 mit Personenwechsel (C6, C7), je dreimal grün:** Steht die Frage zu Ada offen und wechselt dieses oder ein zweites Fenster zu Bea, trifft «Nein» nur Ada. Wichtig für Prüffälle: Auf dem Server gelöscht wird erst mit dem nächsten Abgleich.
 - **S3 (offline) in `fremdpruefung-kuerzen` war einmal rot (Anfrage 14).** Der Prüffall öffnet das neue Fenster nach 700 ms, auch wenn das alte noch arbeitet. Er erlaubt dem neuen Fenster jetzt in genau diesem Fall einen zweiten Durchgang; verlangt wird weiter, dass danach beide Abschriften gekürzt sind. Danach 16-mal grün mit zusätzlicher Rechenlast. Dass dies die Ursache war, ist nicht bewiesen: Der rote Lauf liess sich nicht noch einmal erzeugen.
+
+## Nachgeprüft an `e41335f4` und `e4fdc1ad`
+
+**Behoben:** C2 (sechsmal grün), H2 und H3 (dreimal), L1 bis L7 mit drei echten Bauten (einmal, L1 zweimal). Den Prüffall S3 hat der Bearbeiter in zwei Fälle zerlegt; gelesen: strenger als unsere Fassung, darum übernommen.
+
+**Zu C2, Entscheid des Prüfers:** Nachfragen ohne Kreuz ist richtig. Der Server kann einen neuen Eintrag mit nachgehender Uhr nicht von einem gelöschten unterscheiden; still zurückkommen darf Gelöschtes nicht. Unser Fall verlangt jetzt: gefragt werden darf nach beiden, gelöscht wird ohne Kreuz nur das alte. Ohne ein einziges Kreuz ist «Endgültig löschen» gesperrt. Schwäche: Zwei Einträge derselben Art vom selben Tag sehen in der Liste gleich aus.
+
+**C8, mittel, sechsmal gleich (`tests/fremdpruefung-aktualisiert.spec.ts`): Ein weggenommenes Kreuz kommt von selbst zurück.** Beide Kreuze weggenommen, ein anderes Gerät ändert einen der Einträge, Abgleich: sein Kreuz steht wieder da, und «Endgültig löschen» löscht den gerade geänderten Eintrag auf dem Server. Ursache: `splitMissing` (`src/lib/supabase/healthMissing.ts`) merkt sich nur «umgestellt»; wird aus «sicher» «unsicher», dreht sich die Wahl um. Vorschlag: die Wahl selbst merken. Ein Kreuz darf von allein höchstens verschwinden.
+
+**V7, verworfen:** Ein ohne Netz gestartetes altes Fenster schien nach der Auslieferung unbrauchbar («Failed to fetch dynamically imported module»). Das zeigt sich nur, wenn Playwright den Service Worker beobachtet. In unbeobachtetem Chrome übernimmt die neue Fassung, und alle vier Bildschirme gehen auf: je dreimal mit nicht erreichbarem Server und mit einem Fenster, das sich als offline kennt. Der Fall steht jetzt in `tests/fremdpruefung-uebernahme.spec.ts`.
+
+**V3, unser Prüffall war untauglich:** In fünf Läufen dreimal rot, auch nach 75 Sekunden. Unbeobachtet übernimmt die weitere Fassung zwölfmal von zwölf beim ersten Bildschirmwechsel. Den Fall deckt `tests/fassungswechsel.spec.ts`; unserer ist gestrichen. V5 verlangte, dass die neue Fassung wartet; das gilt seit der Sofortübernahme nicht mehr, der Fall ist angepasst.
+
+**Nicht geprüft:** der volle Satz auf `e4fdc1ad`, echter Server, Zeilenschutz, Migrationen, iPhone, Safari, Firefox, installierte App; der Sonderfall in `mergeHealth` nicht eigens.

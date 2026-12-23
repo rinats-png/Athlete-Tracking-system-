@@ -90,7 +90,7 @@ for (const zuerst of ['Wiederherstellen', 'Löschen'] as const) {
 }
 
 for (const skew of [-3 * H, 3 * H]) {
-  test(`C2 ein drittes Gerät mit falscher Uhr (${skew / H} h) erfasst inzwischen etwas: es kommt ohne Frage und geht mit «Endgültig löschen» nicht unter`, async () => {
+  test(`C2 ein drittes Gerät mit falscher Uhr (${skew / H} h) erfasst inzwischen etwas: «Endgültig löschen» trifft es nicht, solange es niemand ankreuzt`, async () => {
     const { server, alt } = await geloescht()
     const b = await neu(server)
     await ok(b)
@@ -106,7 +106,9 @@ for (const skew of [-3 * H, 3 * H]) {
     for (let i = 0; i < 3; i++) { await ok(g); await ok(b) }
     console.log(`C2 ${skew / H} h: gefragt nach ${gefragt}; nach «Endgültig löschen» hat B ${labs(b)}, Server ${await aufServer(server, key, 'neu')}`)
     expect([labs(g), labs(b)]).toEqual([['bleibt', 'neu'], ['bleibt', 'neu']])
-    expect(gefragt).toEqual(['lab:weg'])
+    // Gefragt werden darf auch nach dem neuen: der Server kann es von einem gelöschten nicht unterscheiden. Gelöscht wird es ohne Kreuz nicht.
+    expect(gefragt).toContain('lab:weg')
+    expect(await aufServer(server, key, 'weg')).toBe(false)
   })
 }
 
@@ -260,5 +262,45 @@ test.describe('auf dem Bildschirm', () => {
     await sync(page)
     await expect.poll(() => aufServer(server, key, 'eins'), { timeout: 20_000 }).toBe(false)
     expect(await stand(page)).toEqual([['athlete-1', []], ['bea', ['b1']]])
+  })
+
+  test('C8 Kreuz weggenommen, dann ändert ein anderes Gerät den Eintrag: das Kreuz bleibt weg, «Endgültig löschen» trifft ihn nicht', async ({ browser }) => {
+    const server = new KernServer()
+    const alt = await AltGeraet.neu(server)
+    altGrant(alt)
+    for (const id of ['bleibt', 'weg', 'zwei']) altAdd(alt, id)
+    await altOk(alt)
+    altDrop(alt, 'weg')
+    altDrop(alt, 'zwei')
+    await altOk(alt)
+    await pause()
+    const c = await neu(server)
+    await ok(c)
+    const { page } = await geoeffnet(browser, server, alt, () => {})
+    const frage = page.getByTestId('health-missing')
+    await expect(frage).toContainText('Laborwerte: 2')
+    await frage.locator('summary').click()
+    const kreuze = frage.getByRole('checkbox')
+    await expect(kreuze).toHaveCount(2)
+    // Welche Zeile «weg» ist, zeigt erst der Server: beide abwählen, «zwei» kommt unten wieder dazu.
+    await kreuze.nth(0).uncheck()
+    await kreuze.nth(1).uncheck()
+    await expect(page.getByTestId('health-missing-drop')).toBeDisabled()
+    await pause()
+    change(c, (h) => ({ ...h, labs: h.labs.map((l) => (l.id === 'weg' ? { ...l, value: 61, updatedAt: now() } : l)) }))
+    await ok(c)
+    expect(health(c).labs.find((l) => l.id === 'weg')?.value).toBe(61)
+    await expect(async () => {
+      await sync(page)
+      await expect(frage, 'Ausgangslage: die geänderte Zeile gilt nicht mehr als sicher').toContainText('Er kann neu sein', { timeout: 2_000 })
+    }).toPass({ timeout: 25_000 })
+    const stehen = await kreuze.evaluateAll((all) => all.map((x) => (x as HTMLInputElement).checked))
+    const knopf = page.getByTestId('health-missing-drop')
+    const frei = await knopf.isEnabled()
+    if (frei) await knopf.click()
+    await page.waitForTimeout(3_000)
+    console.log(`C8 Kreuze nach der Änderung ${JSON.stringify(stehen)}, «Endgültig löschen» bedienbar ${frei}, «weg» auf dem Server ${await aufServer(server, key, 'weg')}`)
+    expect(stehen).toEqual([false, false])
+    expect(await aufServer(server, key, 'weg')).toBe(true)
   })
 })

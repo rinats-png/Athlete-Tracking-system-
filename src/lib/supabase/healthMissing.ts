@@ -17,11 +17,17 @@ export interface MissingEntry {
   entryId: string
   /** `null`: braucht keine Einwilligung (Peak Week). */
   category: HealthCategory | null
+  /** Er war hier, als dieses Gerät zuletzt alles gesehen hatte. Sonst kann ihn seither ein anderes erfasst haben. */
+  sure: boolean
+  /** Sein Tag, `''` ohne. */
+  day: string
+  /** Wann der Server die Zeile zuletzt bekam. */
+  at: string
 }
 
 export function missingEntries(athlete: StoredAthlete): MissingEntry[] {
   const gone = deletedEntries(athlete)
-  return heldRows(athlete.id).flatMap(({ row, entryId }) => (gone.has(entryId) ? [] : [{ row, entryId, category: categoryOf(entryId) }]))
+  return heldRows(athlete.id).flatMap((held) => (gone.has(held.entryId) ? [] : [{ ...held, category: categoryOf(held.entryId) }]))
 }
 
 /**
@@ -31,6 +37,16 @@ export function missingEntries(athlete: StoredAthlete): MissingEntry[] {
  */
 export const missingToAsk = (athlete: StoredAthlete): MissingEntry[] =>
   missingEntries(athlete).filter(({ category }) => category == null || !['open', 'withdrawn'].includes(consentFor(athlete.health, category).state))
+
+/**
+ * Was «Endgültig löschen» löscht und was es wiederherstellt. Angekreuzt ist
+ * zuerst nur, was sicher schon hier war; `toggled` sind die Zeilen, bei denen der
+ * Mensch das Kreuz umgestellt hat.
+ */
+export function splitMissing(ask: MissingEntry[], toggled: ReadonlySet<string>): { drop: MissingEntry[]; keep: MissingEntry[] } {
+  const checked = (m: MissingEntry) => m.sure !== toggled.has(m.row)
+  return { drop: ask.filter(checked), keep: ask.filter((m) => !checked(m)) }
+}
 
 /** Nach «Endgültig löschen» (`markEntriesGone`): auch in der Abschrift beim Trainer sollen sie nicht stehen bleiben. */
 export function noteMissingDropped(athleteId: string, entryIds: string[]): void {

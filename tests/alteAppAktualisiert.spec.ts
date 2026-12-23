@@ -186,6 +186,138 @@ for (const [was, skew] of [['', 0], [', seine Uhr geht vor', H]] as const) {
   })
 }
 
+// --- C2: «Endgültig löschen» trifft nur, was der Server als alt belegt -------------
+
+for (const [uhr, skew] of [['geht richtig', 0], ['geht drei Stunden vor', 3 * H], ['geht drei Stunden nach', -3 * H]] as const) {
+  test(`C2 ein drittes Gerät erfasst nach dem letzten Abgleich des alten einen Befund, seine Uhr ${uhr}: «Endgültig löschen» trifft ihn nicht`, async () => {
+    const { server, alt } = await geloescht()
+    const c = await neu(server)
+    await ok(c)
+    await pause()
+    change(c, (h) => ({ ...h, labs: [...h.labs, lab('neu', now(skew))] }), skew)
+    await ok(c)
+    const g = await alt.aktualisiert()
+    await ok(g)
+    g.k.beantworteFehlende('athlete-1', false)
+    await ok(g)
+    await ok(c)
+    await ok(g)
+    expect([await aufServer(server, key, 'neu'), await aufServer(server, key, 'weg')]).toEqual([true, false])
+    expect([labs(g), labs(c), fehlt(g)]).toEqual([['bleibt', 'neu'], ['bleibt', 'neu'], []])
+  })
+}
+
+test('C2 ein Gerät schickt alles noch einmal hoch und erfasst dabei Neues: «Endgültig löschen» trifft nur Angekreuztes', async () => {
+  const { server, alt } = await geloescht()
+  const zwei = await AltGeraet.neu(server)
+  zwei.changeAthlete(() => structuredClone(alt.athlete))
+  zwei.change((h) => ({ ...h, labs: [...h.labs, lab('neu')] }))
+  await pause()
+  await altOk(zwei)
+  const g = await alt.aktualisiert()
+  await ok(g)
+  // Beide Zeilen sind jünger als der letzte Abgleich hier; welche davon neu ist, kann niemand sagen.
+  await gehalten(server, g, ['neu', 'weg'], ['bleibt'])
+  g.k.beantworteFehlende('athlete-1', false, ['lab:weg'])
+  await ok(g)
+  expect([await aufServer(server, key, 'neu'), await aufServer(server, key, 'weg')]).toEqual([true, false])
+  expect([labs(g), fehlt(g)]).toEqual([['bleibt', 'neu'], []])
+})
+
+test('C2 von Hand angekreuzt wird auch das Unsichere gelöscht, und das Kreuz weg heisst wiederherstellen', async () => {
+  const { server, alt } = await geloescht()
+  const c = await neu(server)
+  await ok(c)
+  await pause()
+  change(c, (h) => ({ ...h, labs: [...h.labs, lab('neu', now(-3 * H))] }), -3 * H)
+  await ok(c)
+  const g = await alt.aktualisiert()
+  await ok(g)
+  g.k.beantworteFehlende('athlete-1', false, ['lab:neu', 'lab:weg'])
+  await ok(g)
+  expect([await aufServer(server, key, 'neu'), await aufServer(server, key, 'weg')]).toEqual([false, true])
+  expect([labs(g), fehlt(g)]).toEqual([['bleibt', 'weg'], []])
+})
+
+test('C2 ändert ein anderes Gerät den fehlenden Eintrag, während die Frage steht, ist er nicht mehr angekreuzt', async () => {
+  const { server, alt } = await geloescht()
+  const c = await neu(server)
+  await ok(c)
+  const g = await alt.aktualisiert()
+  await ok(g)
+  await pause()
+  change(c, (h) => ({ ...h, labs: h.labs.map((l) => (l.id === 'weg' ? { ...l, value: 61, updatedAt: now() } : l)) }))
+  await ok(c)
+  await ok(g)
+  await gehalten(server, g, ['weg'], ['bleibt'])
+  g.k.beantworteFehlende('athlete-1', false)
+  await ok(g)
+  expect(await aufServer(server, key, 'weg')).toBe(true)
+  expect(health(g).labs.find((l) => l.id === 'weg')?.value).toBe(61)
+})
+
+test('C2 hier in der neuen App gelöscht, danach von einem Gerät mit nachgehender Uhr geändert: im Zweifel bleibt er', async () => {
+  const { server, alt } = await geloescht()
+  const c = await neu(server)
+  await ok(c)
+  const g = await alt.aktualisiert()
+  change(g, (h) => ({ ...h, labs: [] }))
+  await pause()
+  change(c, (h) => ({ ...h, labs: h.labs.map((l) => (l.id === 'bleibt' ? { ...l, value: 61, updatedAt: now(-3 * H) } : l)) }), -3 * H)
+  await ok(c)
+  await ok(g)
+  await ok(g)
+  expect(await aufServer(server, key, 'bleibt')).toBe(true)
+  expect(labs(g)).toEqual(['bleibt'])
+})
+
+test('C2 der Bestand geht vom Gerät, während die Frage steht: der Tag des Eintrags bleibt nicht liegen und kommt mit dem Konto zurück', async () => {
+  const { server, alt } = await geloescht()
+  const g = await alt.aktualisiert()
+  await ok(g)
+  const abgelegt = () => [...Array(g.speicher.length).keys()].map((i) => g.speicher.key(i)!).filter((k) => k.startsWith('kydon.health.sync.v1')).map((k) => g.speicher.getItem(k)!).join()
+  expect(abgelegt()).toContain('2026-12-01')
+  g.beginOwn()
+  expect(abgelegt()).toContain('lab:weg')
+  expect(abgelegt()).not.toContain('2026-12-01')
+  g.act(() => storeOf(person('athlete-1', 'Ada')))
+  g.k.claimStore(USER)
+  await ok(g)
+  expect(abgelegt()).toContain('2026-12-01')
+  // Belegt bleibt belegt: niemand hat die Zeile inzwischen angefasst.
+  g.k.beantworteFehlende('athlete-1', false)
+  await ok(g)
+  expect(await aufServer(server, key, 'weg')).toBe(false)
+})
+
+for (const anderer of [false, true]) {
+  test(`A1 das neue Gerät willigt ein und trägt am gelöschten Eintrag nur die Kennung nach${anderer ? ', ein eigener Befund liegt daneben' : ''}: er kommt nicht still zurück`, async () => {
+    const server = new KernServer()
+    const c = await neu(server)
+    change(c, (h) => grantConsent(h, 'lab', now()))
+    if (anderer) change(c, (h) => ({ ...h, labs: [lab('eigen')] }))
+    await ok(c)
+    const alt = await AltGeraet.neu(server)
+    await altOk(alt)
+    altAdd(alt, 'weg')
+    await altOk(alt)
+    await pause()
+    altDrop(alt, 'weg')
+    await altOk(alt)
+    await pause()
+    const vorher = server.health.map((row) => String(row.updated_at)).sort().at(-1)!
+    await ok(c)
+    // Die Zeile ist jetzt jünger als der letzte Abgleich hier und kam von einem anderen Gerät; der Eintrag ist der von
+    // damals. Vom neuen Befund eines Geräts mit nachgehender Uhr unterscheidet ihn nichts: darum die Frage ohne Kreuz.
+    expect(server.health.filter((row) => String(row.updated_at) > vorher).length).toBe(1)
+    const g = await alt.aktualisiert()
+    await ok(g)
+    expect(labs(g)).toEqual(anderer ? ['eigen'] : [])
+    // Fehlt die Kategorie ganz, kommt zuerst die Frage nach der Einwilligung.
+    expect([fehlt(g), state(g)]).toEqual(anderer ? [['lab:weg'], 'granted'] : [[], 'open'])
+  })
+}
+
 test('A1 was fehlt, steht in keiner Freigabe von diesem Gerät; und löschen kürzt eine von früher', async () => {
   const { server, alt } = await geloescht()
   const g = await alt.aktualisiert()
@@ -389,6 +521,35 @@ test.describe('auf dem Bildschirm', () => {
       await sync(page)
       await expect(frage).toHaveCount(0)
       expect(await da(page)).toEqual(holen ? ['bleibt', 'weg'] : ['bleibt'])
+    })
+  }
+
+  for (const angekreuzt of [false, true]) {
+    test(`C2 was neu sein kann, steht mit Datum da und ist nicht angekreuzt; «Endgültig löschen» ${angekreuzt ? 'trifft es erst mit einem Kreuz von Hand' : 'lässt es und holt es her'}`, async ({ browser }) => {
+      const { server, alt } = await geloescht()
+      const c = await neu(server)
+      await ok(c)
+      await pause()
+      change(c, (h) => ({ ...h, labs: [...h.labs, { ...lab('neu', now(-3 * H)), day: '2026-12-20' }] }), -3 * H)
+      await ok(c)
+      const page = await geoeffnet(browser, server, alt)
+      const frage = page.getByTestId('health-missing')
+      await expect(frage).toContainText('Auf diesem Gerät fehlen 2 Einträge, die im Konto noch liegen.')
+      await expect(frage).toContainText('1 Eintrag hat ein anderes Gerät erst nach dem letzten Abgleich hier hochgeladen. Er kann neu sein und ist darum nicht angekreuzt.')
+      await expect(frage.getByRole('listitem')).toHaveText([/Laborwerte · 20\. Dez\. 2026 · hochgeladen am /, /Laborwerte · 01\. Dez\. 2026 · hochgeladen am /])
+      const [neues, altes] = [frage.getByRole('checkbox').nth(0), frage.getByRole('checkbox').nth(1)]
+      await expect(neues).not.toBeChecked()
+      await expect(altes).toBeChecked()
+      // Ohne ein Kreuz gibt es nichts zu löschen.
+      await altes.uncheck()
+      await expect(frage.getByRole('button', { name: 'Endgültig löschen' })).toBeDisabled()
+      await altes.check()
+      if (angekreuzt) await neues.check()
+      await frage.getByRole('button', { name: 'Endgültig löschen' }).click()
+      await expect(frage).toHaveCount(0)
+      await expect.poll(() => aufServer(server, key, 'weg'), { timeout: 20_000 }).toBe(false)
+      await expect.poll(() => da(page), { timeout: 20_000 }).toEqual(angekreuzt ? ['bleibt'] : ['bleibt', 'neu'])
+      await expect.poll(() => aufServer(server, key, 'neu'), { timeout: 20_000 }).toBe(!angekreuzt)
     })
   }
 

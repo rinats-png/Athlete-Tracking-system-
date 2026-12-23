@@ -16,7 +16,7 @@
  * (Regel 6). Millisekunden am Bildschirm hängen am Gerät — Bildwiederholrate,
  * Touch-Abtastung, Browser —; dieselbe Person misst auf zwei Telefonen
  * verschiedene Zeiten. Verglichen wird darum nur mit eigenen Messungen auf
- * demselben Gerät (`sameDevice`), und «schneller/langsamer» sagt nur
+ * demselben Gerät (`sameDevice.ts`), und «schneller/langsamer» sagt nur
  * `change.ts` gegen den eigenen Messfehler (Regel 7).
  *
  * Rein: keine Uhr, kein Zufall ohne Saat, kein DOM. Die Zeitstempel liefert
@@ -190,11 +190,4 @@ export function parseAgent(ua: string): { platform: string; browser: string } {
   const platform = /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iPod/i.test(ua) ? 'iOS' : /Mac OS X|Macintosh/i.test(ua) ? 'macOS' : /Windows/i.test(ua) ? 'Windows' : /CrOS/i.test(ua) ? 'ChromeOS' : /Linux/i.test(ua) ? 'Linux' : 'Web'
   const browser = /Edg\//.test(ua) ? 'Edge' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /SamsungBrowser/.test(ua) ? 'Samsung' : /Chrome|CriOS|Chromium/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Browser'
   return { platform, browser }
-}
-
-const norm = (s: string | null | undefined) => (s ?? '').trim().toLowerCase().replace(/\s+/g, ' ')
-
-/** Dasselbe Gerät? Nur dann sind zwei Reaktionszeiten vergleichbar. Leere Angaben sind nie gleich. */
-export function sameDevice(a: string | null | undefined, b: string | null | undefined): boolean {
-  return norm(a) !== '' && norm(a) === norm(b)
 }

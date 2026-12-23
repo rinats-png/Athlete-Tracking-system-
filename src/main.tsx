@@ -24,7 +24,7 @@ import { setupPwaUpdates } from './lib/pwaUpdate'
 import { installErrorCapture } from './lib/errorCapture'
 import { ThemeProvider } from './lib/theme'
 import { finishClearing } from './lib/store/backup'
-import { finishLeaving } from './lib/push'
+import { finishLeaving } from './lib/pushDevice'
 import App from './App'
 
 // Erststart erkennen, bevor irgendetwas Bestand anlegt: wer neu ist, sieht keine «Neuerungen».
