@@ -3486,7 +3486,7 @@
     "next": {
       "title": "Nästa block",
       "phase": "”{{phase}}” föreslås som fas för nästa block. Du kan ändra den.",
-      "unproven": "För dessa test är ingen förbättring över mätfelet belagd: {{tests}}.",
+      "unproven": "För dessa test är i det här blocket ingen förbättring över mätfelet belagd: {{tests}}.",
       "missing": "Dessa mätningar vid blockets slut saknas ännu: {{tests}}.",
       "note": "Vilka luckor som är öppna framgår av de nya mätningarna när du planerar. Rapporten föreslår inget träningsinnehåll.",
       "button": "Planera nästa block"

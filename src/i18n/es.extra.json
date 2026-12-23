@@ -3486,7 +3486,7 @@
     "next": {
       "title": "Siguiente bloque",
       "phase": "Se propone «{{phase}}» como fase del siguiente bloque. Puedes cambiarla.",
-      "unproven": "En estas pruebas no está demostrada una mejora por encima del error de medición: {{tests}}.",
+      "unproven": "En estas pruebas no está demostrada una mejora por encima del error de medición en este bloque: {{tests}}.",
       "missing": "Faltan estas mediciones del final del bloque: {{tests}}.",
       "note": "Qué lagunas siguen abiertas resulta de las nuevas mediciones al planificar. El informe no propone contenidos de entrenamiento.",
       "button": "Planificar el siguiente bloque"

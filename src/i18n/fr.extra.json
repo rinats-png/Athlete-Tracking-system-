@@ -3486,7 +3486,7 @@
     "next": {
       "title": "Bloc suivant",
       "phase": "« {{phase}} » est proposée comme phase du prochain bloc. Tu peux la changer.",
-      "unproven": "Pour ces tests, aucune amélioration au-delà de l'erreur de mesure n'est prouvée : {{tests}}.",
+      "unproven": "Pour ces tests, aucune amélioration au-delà de l'erreur de mesure n'est prouvée dans ce bloc : {{tests}}.",
       "missing": "Ces mesures de fin de bloc manquent encore : {{tests}}.",
       "note": "Les lacunes ouvertes ressortent des nouvelles mesures lors de la planification. Le rapport ne propose pas de contenu d'entraînement.",
       "button": "Planifier le bloc suivant"

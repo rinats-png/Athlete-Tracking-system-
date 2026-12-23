@@ -3486,7 +3486,7 @@
     "next": {
       "title": "Neste blokk",
       "phase": "«{{phase}}» foreslås som fase for neste blokk. Du kan endre den.",
-      "unproven": "For disse testene er ingen forbedring over målefeilen påvist: {{tests}}.",
+      "unproven": "For disse testene er ingen forbedring over målefeilen påvist i denne blokken: {{tests}}.",
       "missing": "Disse målingene ved blokkens slutt mangler ennå: {{tests}}.",
       "note": "Hvilke hull som er åpne, går fram av de nye målingene når du planlegger. Rapporten foreslår ikke treningsinnhold.",
       "button": "Planlegg neste blokk"
