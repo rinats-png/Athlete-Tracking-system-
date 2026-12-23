@@ -207,7 +207,7 @@ export function CoachToday() {
               })}
             </p>
           ) : (
-            <p className="mt-1.5 text-[14px] leading-relaxed text-ink-secondary">{t('coachToday.pattern.none')}</p>
+            <p className="mt-1.5 text-[14px] leading-relaxed text-ink-secondary">{today.patternKnown ? t('coachToday.pattern.none') : today.patternUnrated > 0 ? t('overview.unrated', { count: today.patternUnrated }) : t('performance.cards.none')}</p>
           )}
         </Panel>
 

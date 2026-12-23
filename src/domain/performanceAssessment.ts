@@ -7,7 +7,7 @@ import {
   type ChangeJudgement, type ComparisonBase, type ErrorBasis, type NoVerdictReason } from '@/domain/change'
 import { procedureKeys, statedMethod } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
-import { selectForResult, subjectOf, type Candidate, type RatingContext, type RatingGap, type RatingLevel } from '@/domain/referenceSelection'
+import { ratable, selectForResult, subjectOf, type Candidate, type RatingContext, type RatingGap, type RatingLevel } from '@/domain/referenceSelection'
 import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -277,10 +277,12 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
     const isSport = (c: Candidate) => c.reasons.includes('own_discipline')
     const isOrganisation = (c: Candidate) => c.comparison.entry.categories?.includes('T') ?? false
     const others = selection?.all ?? []
+    // Führt ein Vergleich, erklärt sein Grund (`source_band`) nicht, warum eine ANDERE Gruppe fehlt.
+    const gap = selection?.primary ? null : selection?.gap
     const external = (key: ComparisonKey, match: (c: Candidate) => boolean, reason: UnavailableReason): ComparisonOption => {
-      // Zuerst eine Gruppe, die eine Stufe trägt, sonst die erste zur Orientierung.
-      const hit = others.find((c) => match(c) && c.level != null) ?? others.find(match)
-      if (!hit) return empty(key, false, reason, reason === 'no_reference' ? (selection?.gap ?? 'no_reference') : null)
+      // Zuerst eine Gruppe mit Rang (Perzentil oder Band der Quelle), sonst die erste zur Orientierung.
+      const hit = others.find((c) => match(c) && ratable(c.comparison)) ?? others.find(match)
+      if (!hit) return empty(key, false, reason, reason === 'no_reference' ? (gap ?? 'no_reference') : null)
       return { ...empty(key, false, reason), available: true, reason: null, reference: hit.comparison, level: hit.level }
     }
 

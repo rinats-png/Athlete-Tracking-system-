@@ -536,7 +536,9 @@
     "grip_mean_kg": "Fuerza de prensión, media de ambas manos",
     "race_station_change": "Cambio mínimo por estación",
     "press10RmKg": "Press 10RM",
-    "rsi": "Índice de fuerza reactiva (RSI)"
+    "rsi": "Índice de fuerza reactiva (RSI)",
+    "thresholdPaceS100": "Ritmo umbral por 100 m",
+    "strokeLengthM": "Longitud de brazada"
   },
   "categoriesShort": {
     "endurance": "Resistencia",
@@ -777,7 +779,8 @@
       "small_sample": "El grupo de comparación tiene solo entre 30 y 49 personas. Por eso se muestra únicamente su valor central como orientación aproximada; un nivel o un rango no serían fiables con tan pocas personas.",
       "field_only": "La comparación es solo con personas que han participado en competiciones, no con todas las que entrenan. Por eso aparece la comparación con el campo de competición, pero ningún nivel.",
       "sample_unproven": "Hay valores de comparación para esta medición, pero el grupo es demasiado pequeño o la fuente no acredita cuántas personas distintas incluye. Por eso KYDON compara aquí solo con tus propios valores.",
-      "data_doubt": "Existen valores de comparación para este test, pero hay dudas sobre los datos originales de la fuente que no se han podido aclarar. Por eso KYDON compara aquí solo con tus propios valores."
+      "data_doubt": "Existen valores de comparación para este test, pero hay dudas sobre los datos originales de la fuente que no se han podido aclarar. Por eso KYDON compara aquí solo con tus propios valores.",
+      "source_band": "La fuente usa sus propias bandas. KYDON no las convierte en un nivel."
     },
     "basisPercentile": "desde el percentil {{percentile}} frente a {{group}}",
     "basisBand": "desde la banda «{{band}}» de la fuente, frente a {{group}}",
@@ -827,7 +830,8 @@
     "startTests": "Recomendados para empezar",
     "otherSports": "Otros deportes",
     "overdue_one": "{{count}} test pendiente",
-    "overdue_other": "{{count}} tests pendientes"
+    "overdue_other": "{{count}} tests pendientes",
+    "unrated": "Ejes medidos sin nivel: {{count}}. Los valores de comparación disponibles no bastan; cada resultado indica el motivo."
   },
   "diag": {
     "eyebrow": "Diagnóstico",
@@ -997,7 +1001,8 @@
     "andMore": "y {{count}} más",
     "apply": "Importar valores",
     "done": "{{count}} valores importados.",
-    "noteMarker": "importado desde una hoja de cálculo"
+    "noteMarker": "importado desde una hoja de cálculo",
+    "outside": "No se importan porque el valor está fuera de los límites del test o la fecha es futura: {{count}}"
   },
   "year": {
     "title": "Tu {{year}}",
@@ -1143,7 +1148,8 @@
     "unweighted": "Ejes métricos sin nivel de exigencia, por eso sin clasificar:",
     "where": "La app dice dónde va el tiempo. Qué hacer ahí es decisión tuya — con tu entrenador.",
     "all": "Clasificación completa",
-    "method": "Palanca = nivel de exigencia de la disciplina (0–1, valor por defecto de esta app, no un valor de la literatura) × margen (100 − percentil). «Abierto» significa: exigencia desde {{req}} y percentil por debajo de {{score}}."
+    "method": "Palanca = nivel de exigencia de la disciplina (0–1, valor por defecto de esta app, no un valor de la literatura) × margen (100 − percentil). «Abierto» significa: exigencia desde {{req}} y percentil por debajo de {{score}}.",
+    "unrated": "Medidos, pero sin nivel:"
   },
   "competition": {
     "title": "Tu competición",
@@ -1736,7 +1742,8 @@
       "title": "Mayor brecha medible",
       "body": "En el perfil actual este eje está en el percentil {{score}}, con una exigencia alta de la disciplina. Una brecha medible no es la causa del rendimiento en competición.",
       "none": "En el perfil actual ningún eje de exigencia alta está por debajo de la mitad de la referencia.",
-      "open": "Al perfil de rendimiento"
+      "open": "Al perfil de rendimiento",
+      "unknown": "Aún no determinable."
     },
     "session": {
       "title": "Sesión de hoy",

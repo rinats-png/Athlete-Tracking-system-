@@ -536,7 +536,9 @@
     "grip_mean_kg": "Griffkraft, Mittel beider Hände",
     "race_station_change": "Kleinste Veränderung je Station",
     "press10RmKg": "Drücken 10RM",
-    "rsi": "Reaktivkraftindex (RSI)"
+    "rsi": "Reaktivkraftindex (RSI)",
+    "thresholdPaceS100": "Schwellenpace je 100 m",
+    "strokeLengthM": "Zuglänge"
   },
   "categoriesShort": {
     "endurance": "Ausdauer",
@@ -777,7 +779,8 @@
       "small_sample": "Die Vergleichsgruppe hat nur 30 bis 49 Personen. Zu sehen ist deshalb nur ihr mittlerer Wert als grobe Orientierung; eine Stufe oder ein Rang wäre bei so wenigen Personen nicht verlässlich.",
       "field_only": "Verglichen wird nur mit Personen, die bei Wettkämpfen angetreten sind, nicht mit allen Trainierenden. Deshalb steht hier der Vergleich mit dem Wettkampffeld, aber keine Stufe.",
       "sample_unproven": "Für diese Messung gibt es Vergleichswerte, aber die Gruppe ist zu klein oder die Quelle belegt nicht, wie viele verschiedene Personen sie umfasst. Deshalb vergleicht KYDON hier nur mit deinen eigenen Werten.",
-      "data_doubt": "Für diesen Test gibt es Vergleichswerte, aber an den Ausgangsdaten der Quelle bestehen Zweifel, die sich nicht klären liessen. Deshalb vergleicht KYDON hier nur mit deinen eigenen Werten."
+      "data_doubt": "Für diesen Test gibt es Vergleichswerte, aber an den Ausgangsdaten der Quelle bestehen Zweifel, die sich nicht klären liessen. Deshalb vergleicht KYDON hier nur mit deinen eigenen Werten.",
+      "source_band": "Die Quelle teilt in eigene Bänder ein. KYDON rechnet sie nicht in eine Stufe um."
     },
     "basisPercentile": "aus Perzentil {{percentile}} gegenüber {{group}}",
     "basisBand": "aus dem Band «{{band}}» der Quelle, gegenüber {{group}}",
@@ -827,7 +830,8 @@
     "startTests": "Zum Start empfohlen",
     "otherSports": "Weitere Sportarten",
     "overdue_one": "{{count}} Test fällig",
-    "overdue_other": "{{count}} Tests fällig"
+    "overdue_other": "{{count}} Tests fällig",
+    "unrated": "Gemessene Achsen ohne Einstufung: {{count}}. Die vorhandenen Vergleichswerte reichen dafür nicht aus; den Grund nennt das jeweilige Ergebnis."
   },
   "diag": {
     "eyebrow": "Diagnostik",
@@ -997,7 +1001,8 @@
     "andMore": "und {{count}} weitere",
     "apply": "Werte übernehmen",
     "done": "{{count}} Werte übernommen.",
-    "noteMarker": "aus einer Tabelle übernommen"
+    "noteMarker": "aus einer Tabelle übernommen",
+    "outside": "Nicht übernommen, weil der Wert ausserhalb der Grenzen des Tests oder das Datum in der Zukunft liegt: {{count}}"
   },
   "year": {
     "title": "Dein Jahr {{year}}",
@@ -1143,7 +1148,8 @@
     "unweighted": "Kennzahlachsen ohne Anforderungshöhe, deshalb nicht eingereiht:",
     "where": "Die App sagt, wo die Zeit hingehört. Was dort zu tun ist, entscheidest du — mit deinem Trainer.",
     "all": "Ganze Rangfolge",
-    "method": "Hebel = Anforderungshöhe der Disziplin (0–1, eine Voreinstellung dieser App, kein Literaturwert) × Luft nach oben (100 − Perzentil). «Offen» heisst: Anforderung ab {{req}} und Perzentil unter {{score}}."
+    "method": "Hebel = Anforderungshöhe der Disziplin (0–1, eine Voreinstellung dieser App, kein Literaturwert) × Luft nach oben (100 − Perzentil). «Offen» heisst: Anforderung ab {{req}} und Perzentil unter {{score}}.",
+    "unrated": "Gemessen, aber ohne Einstufung:"
   },
   "competition": {
     "title": "Dein Wettkampf",
@@ -1736,7 +1742,8 @@
       "title": "Größte messbare Lücke",
       "body": "Im vorhandenen Profil liegt diese Achse beim Perzentil {{score}}, bei hoher Anforderung der Disziplin. Eine messbare Lücke ist keine Ursache für die Wettkampfleistung.",
       "none": "Im vorhandenen Profil liegt keine Achse mit hoher Anforderung unter der Referenzmitte.",
-      "open": "Zum Leistungsprofil"
+      "open": "Zum Leistungsprofil",
+      "unknown": "Noch nicht ermittelbar."
     },
     "session": {
       "title": "Heutige Einheit",

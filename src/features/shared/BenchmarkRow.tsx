@@ -2,7 +2,7 @@ import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { RatingWord } from './RatingScale'
 import { useLocale } from './useLocale'
-import { ratingFromBand, ratingFromPercentile } from '@/domain/rating'
+import { ratingFromPercentile } from '@/domain/rating'
 import { isModelPercentile } from '@/domain/referenceSelection'
 import { formatNumber, formatSigned } from '@/lib/format'
 import { formatReferenceValue } from '@/lib/resultView'
@@ -94,14 +94,8 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
   const locale = useLocale()
   const { entry } = comparison
   const center = centerLine(comparison, t, locale)
-  // Nur zur Orientierung: Perzentil ja, Stufe nein.
-  const level = entry.orientationOnly
-    ? null
-    : comparison.percentile != null
-      ? ratingFromPercentile(comparison.percentile)
-      : comparison.band
-        ? ratingFromBand(comparison)
-        : null
+  // Nur zur Orientierung: Perzentil ja, Stufe nein. Ein Band der Quelle ist keine Stufe.
+  const level = entry.orientationOnly ? null : ratingFromPercentile(comparison.percentile)
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">
       <span className="min-w-0 [overflow-wrap:anywhere]">

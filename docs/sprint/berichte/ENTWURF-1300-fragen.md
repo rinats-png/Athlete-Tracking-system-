@@ -28,3 +28,6 @@
 26. Weitere versandfertige Anfragen (nichts versendet): 30-15 IFT, Hamstring-Brücke, 1,5 Meilen, PowerKube, Adduktorenkraft; dazu Lizenzanfragen für `dips_max_reps`, `gi_grip_hang`.
 27. Von Hand abrufen: Rohdaten Houtkamp 2026 (10.17605/OSF.IO/RMBQV, Lizenz zuerst ansehen).
 28. Sprungprofil (Kraft-Geschwindigkeits-Profil aus Sprüngen): so lassen (Wert mit Vorbehalt, ohne Veränderung, Bestleistung und Ziel) oder ruhen lassen? Empfehlung: so lassen; eine Plausibilitätsgrenze nur mit Quelle.
+29. Preistext «Welche Achse für deine Disziplin am meisten bringt»: verspricht eine Wirkung, die nicht belegt ist. Vorschlag: «Wo dein Stand unter der Anforderung deiner Disziplin liegt». Freigeben?
+
+Zur Kenntnis, entschieden und jederzeit umkehrbar: In der Schwächenanalyse fallen Rang und «Hebel»-Zahl weg (gerechnet aus eigenen Festlegungen, ohne Quelle). Die Fläche bleibt und zeigt je Achse Anforderung und eigenen Stand mit Vergleichsgruppe nebeneinander.

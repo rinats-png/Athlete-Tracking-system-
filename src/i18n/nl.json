@@ -536,7 +536,9 @@
     "grip_mean_kg": "Knijpkracht, gemiddelde van beide handen",
     "race_station_change": "Kleinste verandering per station",
     "press10RmKg": "Press 10RM",
-    "rsi": "Reactieve krachtindex (RSI)"
+    "rsi": "Reactieve krachtindex (RSI)",
+    "thresholdPaceS100": "Drempeltempo per 100 m",
+    "strokeLengthM": "Slaglengte"
   },
   "categoriesShort": {
     "endurance": "Uithouding",
@@ -777,7 +779,8 @@
       "small_sample": "De vergelijkingsgroep telt maar 30 tot 49 personen. Daarom zie je alleen de middelste waarde als grove oriëntatie; een niveau of rang zou met zo weinig personen niet betrouwbaar zijn.",
       "field_only": "Er wordt alleen vergeleken met mensen die aan wedstrijden hebben meegedaan, niet met iedereen die traint. Daarom staat hier de vergelijking met het wedstrijdveld, maar geen niveau.",
       "sample_unproven": "Voor deze meting zijn er vergelijkingswaarden, maar de groep is te klein of de bron toont niet aan hoeveel verschillende personen erin zitten. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
-      "data_doubt": "Er zijn vergelijkingswaarden voor deze test, maar er bestaat twijfel over de oorspronkelijke gegevens van de bron die niet kon worden weggenomen. Daarom vergelijkt KYDON hier alleen met je eigen waarden."
+      "data_doubt": "Er zijn vergelijkingswaarden voor deze test, maar er bestaat twijfel over de oorspronkelijke gegevens van de bron die niet kon worden weggenomen. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
+      "source_band": "De bron gebruikt eigen banden. KYDON zet die niet om in een niveau."
     },
     "basisPercentile": "uit percentiel {{percentile}} ten opzichte van {{group}}",
     "basisBand": "uit de band \"{{band}}\" van de bron, ten opzichte van {{group}}",
@@ -827,7 +830,8 @@
     "startTests": "Aanbevolen om te beginnen",
     "otherSports": "Verdere sporten",
     "overdue_one": "{{count}} test verschuldigd",
-    "overdue_other": "{{count}} tests verschuldigd"
+    "overdue_other": "{{count}} tests verschuldigd",
+    "unrated": "Gemeten assen zonder niveau: {{count}}. De beschikbare vergelijkingswaarden zijn daarvoor niet voldoende; elk resultaat noemt de reden."
   },
   "diag": {
     "eyebrow": "Diagnostiek",
@@ -997,7 +1001,8 @@
     "andMore": "en {{count}} meer",
     "apply": "Waarden importeren",
     "done": "{{count}} waarden geïmporteerd.",
-    "noteMarker": "geïmporteerd uit een spreadsheet"
+    "noteMarker": "geïmporteerd uit een spreadsheet",
+    "outside": "Niet overgenomen omdat de waarde buiten de grenzen van de test valt of de datum in de toekomst ligt: {{count}}"
   },
   "year": {
     "title": "Jouw {{year}}",
@@ -1143,7 +1148,8 @@
     "unweighted": "Metrische assen zonder eisniveau, dus niet gerangschikt:",
     "where": "De app zegt waar de tijd thuishoort. Wat je daar doet, is jouw beslissing — met je trainer.",
     "all": "Volledige rangschikking",
-    "method": "Hefboom = eisniveau van de discipline (0–1, een standaardwaarde van deze app, geen literatuurwaarde) × ruimte (100 − percentiel). “Open” betekent: eis vanaf {{req}} en percentiel onder {{score}}."
+    "method": "Hefboom = eisniveau van de discipline (0–1, een standaardwaarde van deze app, geen literatuurwaarde) × ruimte (100 − percentiel). “Open” betekent: eis vanaf {{req}} en percentiel onder {{score}}.",
+    "unrated": "Gemeten, maar zonder niveau:"
   },
   "competition": {
     "title": "Je wedstrijd",
@@ -1736,7 +1742,8 @@
       "title": "Grootste meetbare kloof",
       "body": "In het huidige profiel ligt deze as op percentiel {{score}}, bij een hoge eis van de discipline. Een meetbare kloof is geen oorzaak van de wedstrijdprestatie.",
       "none": "In het huidige profiel ligt geen as met een hoge eis onder het midden van de referentie.",
-      "open": "Naar het prestatieprofiel"
+      "open": "Naar het prestatieprofiel",
+      "unknown": "Nog niet te bepalen."
     },
     "session": {
       "title": "Sessie van vandaag",

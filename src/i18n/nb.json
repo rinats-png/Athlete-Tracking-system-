@@ -536,7 +536,9 @@
     "grip_mean_kg": "Gripestyrke, gjennomsnitt av begge hender",
     "race_station_change": "Minste endring per stasjon",
     "press10RmKg": "Press 10RM",
-    "rsi": "Reaktiv styrkeindeks (RSI)"
+    "rsi": "Reaktiv styrkeindeks (RSI)",
+    "thresholdPaceS100": "Terskelfart per 100 m",
+    "strokeLengthM": "Taklengde"
   },
   "categoriesShort": {
     "endurance": "Utholdenhet",
@@ -777,7 +779,8 @@
       "small_sample": "Sammenligningsgruppen har bare 30 til 49 personer. Derfor vises bare gruppens midtverdi som grov orientering; et nivå eller en rangering ville ikke vært pålitelig med så få personer.",
       "field_only": "Det sammenlignes bare med personer som har deltatt i konkurranser, ikke med alle som trener. Derfor står sammenligningen med konkurransefeltet her, men ikke noe nivå.",
       "sample_unproven": "Det finnes sammenligningsverdier for denne målingen, men gruppen er for liten, eller kilden dokumenterer ikke hvor mange ulike personer den omfatter. Derfor sammenligner KYDON her bare med dine egne verdier.",
-      "data_doubt": "Det finnes sammenligningsverdier for denne testen, men det er tvil om de opprinnelige dataene i kilden som ikke lot seg avklare. Derfor sammenligner KYDON her bare med dine egne verdier."
+      "data_doubt": "Det finnes sammenligningsverdier for denne testen, men det er tvil om de opprinnelige dataene i kilden som ikke lot seg avklare. Derfor sammenligner KYDON her bare med dine egne verdier.",
+      "source_band": "Kilden bruker sine egne bånd. KYDON regner dem ikke om til et nivå."
     },
     "basisPercentile": "fra persentil {{percentile}} mot {{group}}",
     "basisBand": "fra kildens bånd «{{band}}», mot {{group}}",
@@ -827,7 +830,8 @@
     "startTests": "Anbefalt å starte med",
     "otherSports": "Flere idretter",
     "overdue_one": "{{count}} test forfalt",
-    "overdue_other": "{{count}} tester forfalt"
+    "overdue_other": "{{count}} tester forfalt",
+    "unrated": "Målte akser uten nivå: {{count}}. De tilgjengelige sammenligningsverdiene er ikke tilstrekkelige; hvert resultat oppgir årsaken."
   },
   "diag": {
     "eyebrow": "Diagnostikk",
@@ -997,7 +1001,8 @@
     "andMore": "og {{count}} til",
     "apply": "Importer verdier",
     "done": "{{count}} verdier importert.",
-    "noteMarker": "importert fra regneark"
+    "noteMarker": "importert fra regneark",
+    "outside": "Ikke overført fordi verdien ligger utenfor testens grenser, eller datoen ligger i fremtiden: {{count}}"
   },
   "year": {
     "title": "Ditt {{year}}",
@@ -1143,7 +1148,8 @@
     "unweighted": "Metriske akser uten kravnivå, derfor ikke rangert:",
     "where": "Appen sier hvor tiden hører hjemme. Hva du gjør der, er ditt valg — sammen med treneren din.",
     "all": "Full rangering",
-    "method": "Hevstang = disiplinens kravnivå (0–1, en standard i denne appen, ikke en litteraturverdi) × handlingsrom (100 − persentil). «Åpent» betyr: krav fra {{req}} og persentil under {{score}}."
+    "method": "Hevstang = disiplinens kravnivå (0–1, en standard i denne appen, ikke en litteraturverdi) × handlingsrom (100 − persentil). «Åpent» betyr: krav fra {{req}} og persentil under {{score}}.",
+    "unrated": "Målt, men uten nivå:"
   },
   "competition": {
     "title": "Din konkurranse",
@@ -1736,7 +1742,8 @@
       "title": "Største målbare gap",
       "body": "I den nåværende profilen ligger denne aksen på persentil {{score}}, ved høyt krav i disiplinen. Et målbart gap er ingen årsak til konkurranseprestasjonen.",
       "none": "I den nåværende profilen ligger ingen akse med høyt krav under referansens midtpunkt.",
-      "open": "Til prestasjonsprofilen"
+      "open": "Til prestasjonsprofilen",
+      "unknown": "Kan ikke fastslås ennå."
     },
     "session": {
       "title": "Dagens økt",

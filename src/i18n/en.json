@@ -536,7 +536,9 @@
     "grip_mean_kg": "Grip strength, average of both hands",
     "race_station_change": "Smallest change per station",
     "press10RmKg": "Press 10RM",
-    "rsi": "Reactive strength index (RSI)"
+    "rsi": "Reactive strength index (RSI)",
+    "thresholdPaceS100": "Threshold pace per 100 m",
+    "strokeLengthM": "Stroke length"
   },
   "categoriesShort": {
     "endurance": "Endurance",
@@ -777,7 +779,8 @@
       "small_sample": "The comparison group has only 30 to 49 people. Only its middle value is therefore shown as a rough orientation; a level or rank would not be reliable with so few people.",
       "field_only": "The comparison is only with people who entered competitions, not with everyone who trains. It therefore shows the comparison with the competition field, but no level.",
       "sample_unproven": "There are comparison values for this measurement, but the group is too small or the source does not prove how many different people it includes. KYDON therefore compares only with your own values here.",
-      "data_doubt": "Comparison values exist for this test, but there are doubts about the underlying data of the source that could not be settled. That is why KYDON compares only with your own values here."
+      "data_doubt": "Comparison values exist for this test, but there are doubts about the underlying data of the source that could not be settled. That is why KYDON compares only with your own values here.",
+      "source_band": "The source uses its own bands. KYDON does not convert them into a level."
     },
     "basisPercentile": "from percentile {{percentile}} against {{group}}",
     "basisBand": "from the source's band \"{{band}}\", against {{group}}",
@@ -827,7 +830,8 @@
     "startTests": "Recommended to start",
     "otherSports": "Further sports",
     "overdue_one": "{{count}} test due",
-    "overdue_other": "{{count}} tests due"
+    "overdue_other": "{{count}} tests due",
+    "unrated": "Measured axes without a level: {{count}}. The available comparison values are not sufficient for one; each result states the reason."
   },
   "diag": {
     "eyebrow": "Diagnostics",
@@ -997,7 +1001,8 @@
     "andMore": "and {{count}} more",
     "apply": "Import values",
     "done": "{{count}} values imported.",
-    "noteMarker": "imported from a spreadsheet"
+    "noteMarker": "imported from a spreadsheet",
+    "outside": "Not imported because the value is outside the limits of the test or the date is in the future: {{count}}"
   },
   "year": {
     "title": "Your {{year}}",
@@ -1143,7 +1148,8 @@
     "unweighted": "Metric axes without a requirement level, so not ranked:",
     "where": "The app says where the time belongs. What to do there is your call — with your coach.",
     "all": "Full ranking",
-    "method": "Leverage = the discipline's requirement level (0–1, a default of this app, not a literature value) × headroom (100 − percentile). “Open” means: requirement from {{req}} and percentile below {{score}}."
+    "method": "Leverage = the discipline's requirement level (0–1, a default of this app, not a literature value) × headroom (100 − percentile). “Open” means: requirement from {{req}} and percentile below {{score}}.",
+    "unrated": "Measured, but without a level:"
   },
   "competition": {
     "title": "Your competition",
@@ -1736,7 +1742,8 @@
       "title": "Largest measurable gap",
       "body": "In your current profile this axis is at percentile {{score}}, with a high requirement for the discipline. A measurable gap is not a cause of competition performance.",
       "none": "In your current profile no axis with a high requirement is below the reference midpoint.",
-      "open": "To the performance profile"
+      "open": "To the performance profile",
+      "unknown": "Cannot be determined yet."
     },
     "session": {
       "title": "Today's session",

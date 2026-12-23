@@ -536,7 +536,9 @@
     "grip_mean_kg": "Greppstyrka, medelvärde av båda händerna",
     "race_station_change": "Minsta förändring per station",
     "press10RmKg": "Press 10RM",
-    "rsi": "Reaktivt styrkeindex (RSI)"
+    "rsi": "Reaktivt styrkeindex (RSI)",
+    "thresholdPaceS100": "Tröskeltempo per 100 m",
+    "strokeLengthM": "Simtagslängd"
   },
   "categoriesShort": {
     "endurance": "Uthållighet",
@@ -777,7 +779,8 @@
       "small_sample": "Jämförelsegruppen har bara 30 till 49 personer. Därför visas bara gruppens mittvärde som grov orientering; en nivå eller en rang vore inte tillförlitlig med så få personer.",
       "field_only": "Jämförelsen gäller bara personer som har deltagit i tävlingar, inte alla som tränar. Därför visas jämförelsen med tävlingsfältet, men ingen nivå.",
       "sample_unproven": "Det finns jämförelsevärden för den här mätningen, men gruppen är för liten eller så styrker källan inte hur många olika personer den omfattar. Därför jämför KYDON här bara med dina egna värden.",
-      "data_doubt": "Det finns jämförelsevärden för det här testet, men det råder tvivel om källans ursprungliga data som inte har gått att reda ut. Därför jämför KYDON här bara med dina egna värden."
+      "data_doubt": "Det finns jämförelsevärden för det här testet, men det råder tvivel om källans ursprungliga data som inte har gått att reda ut. Därför jämför KYDON här bara med dina egna värden.",
+      "source_band": "Källan använder egna band. KYDON räknar inte om dem till en nivå."
     },
     "basisPercentile": "från percentil {{percentile}} mot {{group}}",
     "basisBand": "från källans band \"{{band}}\", mot {{group}}",
@@ -827,7 +830,8 @@
     "startTests": "Rekommenderad start",
     "otherSports": "Fler idrotter",
     "overdue_one": "{{count}} test aktuellt",
-    "overdue_other": "{{count}} tester aktuella"
+    "overdue_other": "{{count}} tester aktuella",
+    "unrated": "Mätta axlar utan nivå: {{count}}. De tillgängliga jämförelsevärdena räcker inte till; varje resultat anger skälet."
   },
   "diag": {
     "eyebrow": "Diagnostik",
@@ -997,7 +1001,8 @@
     "andMore": "och {{count}} till",
     "apply": "Importera värden",
     "done": "{{count}} värden importerade.",
-    "noteMarker": "importerat från ett kalkylblad"
+    "noteMarker": "importerat från ett kalkylblad",
+    "outside": "Överförs inte eftersom värdet ligger utanför testets gränser eller datumet ligger i framtiden: {{count}}"
   },
   "year": {
     "title": "Ditt {{year}}",
@@ -1143,7 +1148,8 @@
     "unweighted": "Mätta axlar utan kravnivå, alltså inte rangordnade:",
     "where": "Appen säger var tiden hör hemma. Vad som ska göras där avgör du — med din tränare.",
     "all": "Hela rangordningen",
-    "method": "Hävstång = disciplinens kravnivå (0–1, ett standardvärde i appen, inget litteraturvärde) × utrymme (100 − percentil). ”Öppet” betyder: krav från {{req}} och percentil under {{score}}."
+    "method": "Hävstång = disciplinens kravnivå (0–1, ett standardvärde i appen, inget litteraturvärde) × utrymme (100 − percentil). ”Öppet” betyder: krav från {{req}} och percentil under {{score}}.",
+    "unrated": "Mätta, men utan nivå:"
   },
   "competition": {
     "title": "Din tävling",
@@ -1736,7 +1742,8 @@
       "title": "Största mätbara lucka",
       "body": "I den nuvarande profilen ligger den här axeln på percentil {{score}}, vid högt krav i disciplinen. En mätbar lucka är ingen orsak till tävlingsprestationen.",
       "none": "I den nuvarande profilen ligger ingen axel med högt krav under referensens mitt.",
-      "open": "Till prestationsprofilen"
+      "open": "Till prestationsprofilen",
+      "unknown": "Kan inte fastställas ännu."
     },
     "session": {
       "title": "Dagens pass",
