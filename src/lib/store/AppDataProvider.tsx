@@ -80,6 +80,7 @@ import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
+import { forgetReports } from '@/lib/pendingReports'
 import { adoptOwnership, forgetSharedState, markAthleteDeleted, ownerPrint, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
@@ -1372,6 +1373,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // Für den Abgleich vormerken — sonst holt er den Athleten vom Server zurück.
         // Sofort, nicht nachgeladen: wird die App jetzt geschlossen, muss die Marke stehen.
         markAthleteDeleted(id)
+        forgetReports(id)
         // Die laufende Einheit der gelöschten Person geht mit ihr.
         const running = readActiveWorkout()
         if (running?.athleteId === id) writeActiveWorkout(running.parent && running.parent.athleteId !== id ? running.parent : null)
@@ -1652,6 +1654,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           label: data.assessments.find((a) => a.id === id)?.title ?? '',
         }),
       resetAll: () => {
+        forgetReports()
         clearData()
         lastRawRef.current = null
         void clearBackup()
