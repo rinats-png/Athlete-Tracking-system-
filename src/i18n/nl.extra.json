@@ -7387,8 +7387,7 @@
   },
   "lever": {
     "requirementOf": "{{value}} van 1",
-    "requirementSource": "Vastgesteld door KYDON, zonder studiebron",
-    "noneRanked": "Geen as van je discipline is ingeschaald, daarom is er geen volgorde."
+    "requirementSource": "Vastgesteld door KYDON, zonder studiebron"
   },
   "formulaText": {
     "one_rm_kg": {

@@ -7387,8 +7387,7 @@
   },
   "lever": {
     "requirementOf": "{{value}} de 1",
-    "requirementSource": "Fijado por KYDON, sin fuente científica",
-    "noneRanked": "Ningún eje de tu disciplina tiene una posición, por eso no hay orden."
+    "requirementSource": "Fijado por KYDON, sin fuente científica"
   },
   "formulaText": {
     "one_rm_kg": {

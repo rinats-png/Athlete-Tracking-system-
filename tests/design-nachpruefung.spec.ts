@@ -173,8 +173,17 @@ test('Ergebnis: Messdatum im Kopf, «Erneut messen» als dritte Karte', async ({
   await expect(page.locator('header').filter({ has: page.locator('h1') })).toContainText('01. Mai 2026')
   const retest = (await page.getByRole('heading', { name: 'Erneut messen' }).boundingBox())!
   const development = (await page.getByTestId('development').boundingBox())!
-  expect(retest.y).toBeGreaterThan((await card(page).boundingBox())!.y)
-  expect(retest.y).toBeLessThan(development.y)
+  // Ohne Vergleichsgruppe nimmt die eigene Entwicklung den zweiten Platz ein.
+  expect(development.y).toBeGreaterThan((await card(page).boundingBox())!.y)
+  expect(retest.y).toBeGreaterThan(development.y)
+})
+
+test('Ergebnis mit Vergleichsgruppe: «Erneut messen» steht direkt nach dem Vergleich', async ({ page }) => {
+  await open(page, '/ergebnis/grip_strength-0', series('grip_strength', [52], { metrics: { gripKg: 52 }, values: { posture: 1 } }))
+  const y = async (l: ReturnType<Page['locator']>) => (await l.boundingBox())!.y
+  const retest = await y(page.getByRole('heading', { name: 'Erneut messen' }))
+  expect(await y(page.getByTestId('result-standing'))).toBeLessThan(retest)
+  expect(retest).toBeLessThan(await y(page.getByTestId('development')))
 })
 
 test('Einseiter passt mit mehreren Tests auf eine A4-Seite', async ({ page }) => {

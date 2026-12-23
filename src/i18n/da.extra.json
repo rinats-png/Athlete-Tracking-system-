@@ -7387,8 +7387,7 @@
   },
   "lever": {
     "requirementOf": "{{value}} af 1",
-    "requirementSource": "Fastsat af KYDON, uden studiekilde",
-    "noneRanked": "Ingen akse i din disciplin er placeret, derfor er der ingen rækkefølge."
+    "requirementSource": "Fastsat af KYDON, uden studiekilde"
   },
   "formulaText": {
     "one_rm_kg": {

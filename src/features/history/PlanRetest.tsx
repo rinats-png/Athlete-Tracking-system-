@@ -18,7 +18,7 @@ const WEEKS = [4, 6, 8, 12]
  * «Wiederholung planen» zu einem Test. Gerechnet wird ab der letzten Messung;
  * ein Abstand, dessen Termin schon vorbei wäre, wird nicht angeboten.
  */
-export function PlanRetest({ slug, className }: { slug: string; className?: string }) {
+export function PlanRetest({ slug, className, embedded = false }: { slug: string; className?: string; /** Als Abschnitt in einer Karte, die den Test schon nennt. */ embedded?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, saveProfile } = useAppData()
@@ -29,10 +29,8 @@ export function PlanRetest({ slug, className }: { slug: string; className?: stri
   const elapsed = Math.floor((Date.now() - new Date(state.lastPerformedAt).getTime()) / 86_400_000)
   const options = WEEKS.filter((w) => w * 7 > elapsed)
 
-  return (
-    <Panel className={className} data-testid="plan-retest">
-      <PanelHeader title={t('retest.title')} subtitle={pick(getTest(slug)?.name, locale)} />
-      <div className="px-4 pb-4">
+  const body = (
+      <>
         <p className="text-[12px] text-ink-secondary">
           {options.length > 0 ? t('retest.since', { date: formatDate(state.lastPerformedAt, locale) }) : t('retest.tooOld', { date: formatDate(state.lastPerformedAt, locale) })}
         </p>
@@ -67,7 +65,19 @@ export function PlanRetest({ slug, className }: { slug: string; className?: stri
         <Link to="/verlauf/erinnerungen" data-testid="retest-manage" className="mt-1 inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
           {t('retest.manage')}
         </Link>
+      </>
+  )
+  if (embedded)
+    return (
+      <div className={className} data-testid="plan-retest">
+        <h3 className="label-tag mb-1">{t('retest.title')}</h3>
+        {body}
       </div>
+    )
+  return (
+    <Panel className={className} data-testid="plan-retest">
+      <PanelHeader title={t('retest.title')} subtitle={pick(getTest(slug)?.name, locale)} />
+      <div className="px-4 pb-4">{body}</div>
     </Panel>
   )
 }

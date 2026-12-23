@@ -7387,8 +7387,7 @@
   },
   "lever": {
     "requirementOf": "{{value}} sur 1",
-    "requirementSource": "Fixé par KYDON, sans source scientifique",
-    "noneRanked": "Aucun axe de ta discipline n’est situé, il n’y a donc pas d’ordre."
+    "requirementSource": "Fixé par KYDON, sans source scientifique"
   },
   "formulaText": {
     "one_rm_kg": {

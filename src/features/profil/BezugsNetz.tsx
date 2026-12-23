@@ -36,7 +36,7 @@ export function BezugsNetz({ spokes, rings, label }: { spokes: Spoke[]; rings: n
       {spokes.map((spoke, i) => {
         const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n
         const end = at(angle, 1)
-        const num = at(angle, 1.2)
+        const num = at(angle, 1.24)
         const a = at(angle - 0.16, 1)
         const b = at(angle + 0.16, 1)
         const point = spoke.kind === 'value' && spoke.level != null ? at(angle, Math.max(0.04, Math.min(1, spoke.level))) : null

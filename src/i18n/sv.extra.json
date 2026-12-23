@@ -7387,8 +7387,7 @@
   },
   "lever": {
     "requirementOf": "{{value}} av 1",
-    "requirementSource": "Fastställt av KYDON, utan studiekälla",
-    "noneRanked": "Ingen axel i din disciplin är placerad, därför finns ingen ordning."
+    "requirementSource": "Fastställt av KYDON, utan studiekälla"
   },
   "formulaText": {
     "one_rm_kg": {

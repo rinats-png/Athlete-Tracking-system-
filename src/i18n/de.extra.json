@@ -7387,8 +7387,7 @@
   },
   "lever": {
     "requirementOf": "{{value}} von 1",
-    "requirementSource": "Festlegung von KYDON, ohne Studienquelle",
-    "noneRanked": "Keine Achse deiner Disziplin ist eingeordnet, deshalb gibt es keine Reihenfolge."
+    "requirementSource": "Festlegung von KYDON, ohne Studienquelle"
   },
   "formulaText": {
     "one_rm_kg": {

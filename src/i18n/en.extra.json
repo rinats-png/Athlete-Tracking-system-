@@ -7387,8 +7387,7 @@
   },
   "lever": {
     "requirementOf": "{{value}} of 1",
-    "requirementSource": "Set by KYDON, no study source",
-    "noneRanked": "No axis of your discipline has a placement, so there is no order."
+    "requirementSource": "Set by KYDON, no study source"
   },
   "formulaText": {
     "one_rm_kg": {

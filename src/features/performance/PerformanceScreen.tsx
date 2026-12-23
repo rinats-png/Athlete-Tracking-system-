@@ -97,7 +97,7 @@ export function PerformanceScreen() {
                   {d.status === 'referenced' ? (
                     <span className="readout text-[18px]">{percentile(d.score, d.basis)}</span>
                   ) : (
-                    <span className="rounded-md bg-surface-raised px-2 py-0.5 text-[12px] text-ink-secondary">
+                    <span className="rounded-pill bg-surface-sunken px-2.5 py-0.5 text-[12px] text-ink-secondary">
                       {t(`performance.status.${d.status}`)}
                     </span>
                   )}

@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { axisLabel, isPendingAxis } from '@/data/profileAxes'
@@ -16,6 +15,8 @@ import { formatDate, type UnitSystem } from '@/lib/format'
 import { formatChange, formatLimit, formatResultValue } from '@/lib/resultView'
 import { axisIdsFor } from '@/lib/scoring'
 import type { StoredResult } from '@/lib/store/localStore'
+import { Disclosure } from '@/components/ui/Row'
+import { AxisHead, TestLink } from './Zeilen'
 import { BezugsNetz, type Spoke } from './BezugsNetz'
 
 /** Drei Ringe: innen schlechter, Mitte im Messfehler, aussen besser. Keine Prozentlänge: Prozente verschiedener Tests sind nicht vergleichbar. */
@@ -67,11 +68,12 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
       )}
       <ol className="mt-2 px-4 pb-3">
         {axes.map((a, i) => (
-          <li key={a.axisId} className="border-t border-line py-2 print:py-1" data-testid={`bezug-achse-${a.axisId}`}>
-            <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px]">
-              <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{i + 1}. {axisLabel(a.axisId, t, locale)}</span>
-              <span className="text-ink-secondary">{isPendingAxis(a.axisId) ? t('performance.dimensions.pending') : t(`profilBezug.development.state.${a.state}`, { better: a.better, worse: a.worse, total: a.total })}</span>
-            </p>
+          <li key={a.axisId} className="border-t border-line py-3 print:py-1" data-testid={`bezug-achse-${a.axisId}`}>
+            <AxisHead
+              index={i + 1}
+              name={axisLabel(a.axisId, t, locale)}
+              state={isPendingAxis(a.axisId) ? t('performance.dimensions.pending') : t(`profilBezug.development.state.${a.state}`, { better: a.better, worse: a.worse, total: a.total })}
+            />
             <Period rows={a.rows} />
             {a.rows.map((row) => <DevelopmentLine key={row.testSlug} row={row} units={units} />)}
             {/* Der nächste Schritt zum ersten Urteil, nur wo noch keines steht. */}
@@ -94,21 +96,18 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
 function FirstMeasurement({ row, settings, open }: { row: DevelopmentRow; settings: ReminderSettings; open: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const [shown, setShown] = useState(open)
   const name = pick(getTest(row.testSlug)?.name, locale) ?? row.testSlug
   return (
-    <details open={shown} onToggle={(e) => setShown(e.currentTarget.open)} data-testid={`bezug-erste-${row.testSlug}`}>
-      <summary className="flex min-h-11 cursor-pointer items-center text-[14px] font-medium [overflow-wrap:anywhere]">{t('profilBezug.first.offer', { test: name })}</summary>
-      {shown && (
-        <div className="pb-2">
-          <GoalBlock result={row.current} />
-          <p className="px-4 pt-2 text-[12px] leading-relaxed text-ink-secondary" data-testid="bezug-abstand">
-            {t(settings.reminderIntervalDays[row.testSlug] == null ? 'profilBezug.first.preset' : 'profilBezug.first.own', { days: intervalFor(row.testSlug, settings) })}
-          </p>
-          <PlanRetest slug={row.testSlug} className="mt-2" />
-        </div>
-      )}
-    </details>
+    <Disclosure title={t('profilBezug.first.offer', { test: name })} defaultOpen={open} testId={`bezug-erste-${row.testSlug}`}>
+      {/* Der Zielblock bringt seinen Rand mit; so stehen alle Angaben auf einer Kante. */}
+      <div className="-mx-4"><GoalBlock result={row.current} /></div>
+      <div className="border-t border-line pt-3">
+        <PlanRetest slug={row.testSlug} embedded />
+        <p className="text-[12px] leading-relaxed text-ink-secondary" data-testid="bezug-abstand">
+          {t(settings.reminderIntervalDays[row.testSlug] == null ? 'profilBezug.first.preset' : 'profilBezug.first.own', { days: intervalFor(row.testSlug, settings) })}
+        </p>
+      </div>
+    </Disclosure>
   )
 }
 
@@ -129,8 +128,8 @@ function DevelopmentLine({ row, units }: { row: DevelopmentRow; units: UnitSyste
   const value = (r: StoredResult) => `${formatResultValue(r, locale, units)} (${formatDate(r.performedAt, locale)})`
   const judged = row.comparison?.judged
   return (
-    <div className="mt-1 text-[12px] leading-relaxed text-ink-secondary" data-testid={`bezug-test-${row.testSlug}`}>
-      <Link to={`/verlauf/test/${row.testSlug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2 print:min-h-0">{name}</Link>
+    <div className="text-[13px] leading-relaxed text-ink-secondary" data-testid={`bezug-test-${row.testSlug}`}>
+      <TestLink slug={row.testSlug} name={name} />
       {judged == null ? (
         <p>{t('profilBezug.development.single', { value: value(row.current) })}</p>
       ) : (

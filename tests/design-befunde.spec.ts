@@ -13,6 +13,7 @@ const series = (slug: string, values: number[], over: Record<string, unknown> = 
     context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }, photo: null, createdAt: at(i), ...over,
   }) as unknown as StoredResult)
 const JUMP = 'countermovement_jump'
+const GRUND = 'Für dieses Ergebnis liegt kein auswertbarer Wert vor.'
 // Griffkraft hat erst mit der Haltung (sitzend) eine Vergleichsgruppe.
 const GRIP = { metrics: { gripKg: 52 }, values: { posture: 1 } }
 
@@ -89,7 +90,7 @@ test('Ein einziger Verlauf am Ergebnis, mit Achsenwerten', async ({ page }) => {
   await expect(card(page).locator('svg text').first()).toBeVisible()
 })
 
-test('Vorbehalte stehen direkt unter der Wertkarte, in jeder Ansicht; die Stufenskala ist offen', async ({ page }) => {
+test('Vorbehalte stehen direkt unter der Wertkarte, in jeder Ansicht; ohne Einstufung steht der Grund genau einmal da', async ({ page }) => {
   await open(page, '/ergebnis/cooper_12min-0', series('cooper_12min', [2800]), { birthDate: null })
   const note = page.getByTestId('result-quality')
   for (const view of ['Mein Verlauf', 'Altersgruppe', 'Sportart']) {
@@ -98,7 +99,10 @@ test('Vorbehalte stehen direkt unter der Wertkarte, in jeder Ansicht; die Stufen
     const [n, dev] = [(await note.boundingBox())!, (await page.getByTestId('development').boundingBox())!]
     expect(n.y).toBeLessThan(dev.y)
   }
-  await expect(page.locator('details:has(summary:has-text("Einordnung"))').first()).toHaveAttribute('open', '')
+  // Ohne Vergleichsgruppe gibt es keine Stufenskala; der Grund ist ohne Aufklappen zu lesen.
+  await page.getByRole('radio', { name: 'Mein Verlauf' }).click()
+  await expect(page.getByTestId('result-views').getByText(GRUND)).toHaveCount(1)
+  await expect(page.locator('main').getByText(GRUND)).toBeVisible()
 })
 
 test('Altersgruppe: die Spanne der Quelle steht da', async ({ page }) => {

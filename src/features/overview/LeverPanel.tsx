@@ -52,7 +52,7 @@ export function LeverPanel({
       {gap.disciplineId == null ? (
         <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{t('lever.noDiscipline')}</p>
       ) : rows.length === 0 ? (
-        <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{t(unrated ? 'lever.noneRanked' : 'lever.tooFew')}</p>
+        <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{unrated.length > 0 ? t('overview.unrated', { count: unrated.length }) : t('lever.tooFew')}</p>
       ) : (
         <ul className="divide-y divide-line">
           {rows.map((row) => (
