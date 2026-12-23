@@ -64,7 +64,7 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 | A10 | **abnahmefähig** (A10-1 bis A10-8 behoben; Firefox und WebKit grün, Läufe 51246609105 und 51249355368, je ein Fall erst im zweiten Versuch) | T1 bis T13 nach den Audit-Schritten behoben; `abnahme-training` |
 | A11 | **abnahmefähig** (A11-1 bis A11-5 behoben; Einschränkung: nicht in Excel geprüft) | Formelschutz hält bei 20 000 Zufallstexten, auch an Semikolon und Tabulator getrennt; negative Zahlen bleiben Zahlen. A11-1 bis A11-4 behoben; `abnahme-csv` |
 | A12 | **nicht prüfbar** (Messung am Telefon fehlt), in Chromium kein Mangel | 20 Laufanalysen je Bau, JS-Objekte: vorher +13,8 ± 0,9 KB je Analyse, nachher +0,5 ± 0,1 KB. Punkte bei 22 von 22 Bildern bitgleich, CPU und GPU. Der gesamte JS-Speicher wächst in beiden Bauten weiter (0,063 und 0,052 MB je Analyse), Ursache nicht geklärt. Im Prüfvideo der Messung wurde keine Person erkannt |
-| A17 | **Nachweis fehlt nur noch für S18 «ohne Netz»** in Firefox und WebKit auf dem neuen Stand (Lauf 51268170886). S14 ist seit der Übernahme von cloud/s-schutz-2 grün: Chromium 78 von 78, Firefox und WebKit alle übrigen Fälle (Lauf 51263183625). A17-1 behoben. Fachprüfung fehlt weiter | Schutzregeln, 19 Kriterien, siehe Abschnitt A17 unten; `abnahme-schutzregeln` |
+| A17 | **Alle 19 Kriterien technisch belegt, Fachprüfung durch einen Menschen fehlt** (von `vorschlaege.md` verlangt). S18 «ohne Netz» in Firefox und WebKit je 3 von 3 grün (Lauf 51268170927), übrige Fälle Lauf 51263183625, Chromium 78 von 78. A17-1 behoben | Schutzregeln, 19 Kriterien, siehe Abschnitt A17 unten; `abnahme-schutzregeln` |
 
 ### Nachprüfung auf `61e7ad20` (mit `cloud/integration` `609b11a`)
 
@@ -403,7 +403,7 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | TF-2 | mittel | Der Wochenbericht vergleicht mit dem Mittel der vier Vorwochen, sobald 21 Tage erfasst sind, und zählt die bis zu 7 fehlenden Tage als 0. Das Mittel kann so bis zu ein Viertel zu tief liegen und eine Steigerung vortäuschen. «Belastung» verweigert denselben Vergleich. Der Bericht ist auch für Eltern und Verband gedacht; `/woche` und der Montagsbrief nutzen dieselbe Rechnung | In jeder Vorwoche einen Tag ohne Eintrag lassen, `/trainer/wochenbericht`: «im Mittel der vier Wochen davor 1.800 AU». `weekReview.ts:42` |
 | PW-5 | mittel | Auf einem neuen Gerät verschwindet eine angefangene Eingabe, sobald der Bestand vom Server eintrifft: Feld leer, kein Hinweis, keine Sicherung. Trifft Trainer und Athleten mit nur einer Person. `AppShell.tsx` setzt den Bildschirm neu auf (`screenKeyFor`), weil sich mit dem Eintreffen die gewählte Person ändert; ohne diesen Schlüssel grün. `abnahme-eingabe-neues-geraet`, Chromium, auf `e630a69b` und `cloud/p0-gesamt` `3e8bc32d`. Im Stand `fcb5f5c8` nicht möglich: dort startet der Abgleich nur von Hand im Profil, und der Schlüssel fehlt (Quelltext, nicht im Browser) | Neues Gerät anmelden, bei langsamem Netz sofort `/tests/cooper_12min` öffnen, Distanz eintippen, Abgleich abwarten |
 | VA-1 | mittel | **Behoben auf cloud/umbau-videostart (`268006c7`), noch nicht in der Integration.** Nur mit nachgestelltem spätem Start belegt; in 60 echten Durchgängen (je 30 in Firefox und WebKit, 51240689845) kam kein abgelehnter Start vor. Videoauswertung (Sprung, Hantelweg): Trifft ein Bild ein, bevor der Browser `play()` bestätigt hat, hält die App an, der Browser lehnt das `play()` ab, und `videoFrames.ts:252` und `:259` werten das als Ende oder Lesefehler. Folge: «Dieses Video lässt sich hier nicht lesen», oder die Auswertung gilt nach 2 bis 10 von rund 88 Bildern als fertig, beim Sprung ohne Hinweis. In Chromium nachgestellt, auf `e630a69b` und `437e9274`; einmal in Firefox passend dazu gescheitert, Ursache dort noch nicht belegt (Lauf 51240689845). Nicht in `fcb5f5c8`. `videoPose.ts:255` und `:260` (Laufanalyse) sind ähnlich gebaut, ungeprüft | `abnahme-video-start`: Bestätigung von `play()` um 50 ms verzögert, Sprungvideo auswerten |
-| VA-2 | mittel | **Behoben auf cloud/umbau-videostart (`3920dc94`), noch nicht in der Integration**; Nachprüfung siehe Morgenbericht. Sprunganalyse: Lädt das Posenmodell, scheitert die Erkennung aber an einem Bild, meldet die App «Dieses Video lässt sich hier nicht lesen» und verwirft alles. Scheitert schon das Laden, bietet sie die Markierung von Hand an; das fehlt hier (`JumpAnalysisScreen.tsx`, `catch` um `readJump`). Bisher in Chromium nachgestellt. Ursache der Abbrüche in Firefox (belegt). Die Laufanalyse gab ebenfalls dem Video die Schuld | `abnahme-video-erkennung` |
+| VA-2 | mittel | **Behoben auf cloud/umbau-videostart (`3920dc94`), noch nicht in der Integration**; Nachprüfung in Chromium, Firefox und WebKit grün (Läufe 51261938312, 51268170927). Sprunganalyse: Lädt das Posenmodell, scheitert die Erkennung aber an einem Bild, meldet die App «Dieses Video lässt sich hier nicht lesen» und verwirft alles. Scheitert schon das Laden, bietet sie die Markierung von Hand an; das fehlt hier (`JumpAnalysisScreen.tsx`, `catch` um `readJump`). Bisher in Chromium nachgestellt. Ursache der Abbrüche in Firefox (belegt). Die Laufanalyse gab ebenfalls dem Video die Schuld | `abnahme-video-erkennung` |
 | K-050-3 | gering | Drei Quellen stehen im Bestand und in der Beobachtungsliste | `test_archive.Beobachtet` |
 | A14-16 | gering | Zehnerskalen (Peak Week gemessen; Körperbild, Libido und RPE nutzen dasselbe Element): Tasten 18,6 px breit bei 22,6 px Abstand statt 24 px (WCAG 2.5.8) | Peak Week, Tag eintragen, 320 px |
 | A17-1 | gering | Der Befund «Tempo bei gleichem Puls hat sich bewegt» trägt ab 10 Läufen «Belegt durch deine Daten»; 10 s/km und 10 Läufe sind eigene Setzungen. `schwellen.md:554` schlägt «Hinweis» vor, in `vorschlaege.md` fehlt der Punkt | `runFinding.ts:85`, 10 Läufe im selben Pulsband, 10 s/km schneller |
@@ -500,3 +500,48 @@ Die beiden roten Tastaturfälle in Firefox brachen im Aufbau ab (`page.reload: N
 - A14-14 soll auf `cloud/s-design-messen` behoben sein, A14-5, A14-6 und A14-7 auf `cloud/s-design-konto`. Die Marken bleiben, bis die Fälle auf der Integration grün sind.
 - S8: Die Abbruchzeichen lagen dort zugeklappt. Sie müssen ohne Antippen sichtbar sein; der Fall bleibt unverändert.
 - Der grosse Messwert stösst bei 320 px auf `cloud/s-design-konto` an den Kartenrand. Zu prüfen ist die neue Ergebnisseite aus `cloud/b-profil`, mit dem längsten Wert und in 8 Sprachen.
+
+## Stand 23.12., 07:25 UTC: Läufe ausgewertet, A25 geprüft
+
+**Lauf 51268170927** (`cloud/browserlauf-2` `cbdeab2e`):
+
+- «Ohne Netz» für S18 und A10 in Firefox und WebKit je 3 von 3 grün. Die roten Fälle davor waren also der Prüfaufbau.
+- VA-2, Ausfall der Erkennung mitten im Sprung: WebKit jetzt 2 von 2 grün. Die Korrektur `3920dc94` hält damit in allen drei Browsern, liegt aber noch nicht in der Integration.
+- **Offline-Einrichtung in WebKit, Auslöser eingegrenzt:** Neuladen mitten in der ersten Einrichtung.
+
+| Paarung | Stehen geblieben (erster Versuch) |
+|---|---|
+| App, einmal geöffnet, nicht neu geladen | **0 von 50** |
+| App, sofort neu geladen (so öffnet sie unser Prüfaufbau) | 13 von 50 |
+| Leere Seite, nicht neu geladen (Lauf 51262389494, beide Läufer) | 0 von 40 mit demselben Service Worker, 0 von 40 mit einem winzigen |
+| Leere Seite mit demselben Service Worker, sofort neu geladen | 15 von 50 |
+
+Der Fehler tritt also auch ohne den Code der Oberfläche auf und braucht das Neuladen. Ein Mensch, der die App öffnet und kurz offen lässt, ist in diesem Browserbau nicht betroffen. Wer sie in den ersten Sekunden neu lädt oder verlässt, kann betroffen sein.
+Steht die Einrichtung einmal, half im selben Browser weder Neuladen noch Schliessen und Öffnen noch Abmelden. Mit Netz läuft die App weiter, ohne Netz startet sie nicht.
+**Nicht belegt:** ob Safari auf einem echten iPhone sich gleich verhält, und ob ein Weggang zur Anmeldung bei einem anderen Anbieter dasselbe auslöst wie Neuladen. Der Prüffall am iPhone bleibt offen.
+
+### A25 Messfehler nur beim passenden Verfahren (`cloud/b-messfehler-verfahren` `51bb8b28`)
+
+**Noch nicht abnahmefähig:** M2 ist nicht erfüllt, M1 und M6 nur teilweise. Eigene Fälle `abnahme-messfehler` auf `cloud/s-abnahme-messfehler` `f3587789`, 63 Fälle, nur Chromium; fünf davon sind Mängelmarken.
+
+| Kriterium | Ergebnis |
+|---|---|
+| M1 | Verfahren, Absprung, Versuche, Auswertung, Alter am Messtag, Geschlecht, Sportart: erfüllt. Gerät und Prüfer nicht (MF-1, MF-2) |
+| M2 | Fachlogik nennt die fehlende Angabe, der Bildschirm nicht (MF-3) |
+| M3 | erfüllt, jede Abweichung an jeder der drei Messungen einzeln und an allen zugleich |
+| M4, M5 | **bestätigt:** alle 161 Tests, 4899 eigene Reihen, vorher `36a733f4` gegen nachher. Ihr Urteil verlieren nur `burpee_test_3min` und `ift_30_15`, bei der 3. und 4. Messung. Neu eines bekommt nur `vertical_jump_reach`. Ab der 5. keine Änderung |
+| M6 | Burpees: «Noch offen», kein falsches Urteil. Bericht und Hinweise passen beim Vertikalsprung nicht zum Ergebnis (MF-4, MF-5) |
+| M7 | erfüllt, Speicher nach dem Öffnen gleich |
+| M8, M10 | **an der Quelle bestätigt** ([10.17159/2078-516X/2021/v33i1a12220](https://doi.org/10.17159/2078-516X/2021/v33i1a12220), Tab. 1 und 3): Standardfehler 0,97 cm, 41 Personen, 7 Tage, zwei Sitzungen zur Eingewöhnung, Alter 15,6 bis 18,9. 1,96 · √2 · 0,97 = 2,69 cm, gedruckt 2,70. 2,6 cm gelten nicht als Veränderung, 2,8 cm schon |
+| M9 | Lizenz frei; eine eigene Freigabe des Betreibers liegt nicht vor |
+| M11 | 8 Sprachen, 320 px, hell und dunkel, ohne Netz grün. Niveau als «Schul-Rugbyspieler (U19)» sichtbar. Die Quelle nennt die höchste Schulliga des Landes; das fehlt im Text. Firefox und WebKit fehlen |
+
+| Mangel | Schwere | Was | Nachstellen |
+|---|---|---|---|
+| MF-1 | gering | «Reichhöhe (Wandmarkierung, Vertec)» ist ein Verfahren. Die Quelle mass mit Kreide an der Wand (Zusatzdatei, nach Lesung der Forschungssitzung, von mir nicht geöffnet). Auch mit dem Gerät «Vertec» gibt es ein Urteil | drei Messungen 48, 48, 53 cm, Gerät «Vertec» |
+| MF-2 | gering | In der Quelle mass immer derselbe Prüfer dieselbe Person. Die App erfasst den Prüfer, wechselt er, bleibt das Urteil | dritte Messung mit Prüfer «B» |
+| MF-3 | mittel | Fehlt nur das Gerät, steht «Noch offen», aber nicht, dass das Gerät fehlt | drei Messungen ohne Gerät |
+| MF-4 | mittel | Ergebnis: «Besser, mehr als die übliche Schwankung» und «Im Bericht steht die Veränderung mit Grenze, Vergleichsgruppe und Herkunft». Im Bericht steht «Messschwankung noch unbekannt». Bestand schon vor dem Paket für Burpees und 30-15 IFT | auf «Im Bericht festhalten» tippen |
+| MF-5 | gering | Dieselbe Ergebnisseite sagt weiter unten: «Ab der fünften lässt sich sagen, ob ein Unterschied mehr ist als deine übliche Schwankung» | wie MF-4 |
+
+Fünf eingebaute Fehler wurden rot (nur neue Messung geprüft, fehlende Angabe übergangen, Abweichung übergangen, ein Versuch genügt, Gerät nicht verglichen).
