@@ -49,7 +49,8 @@
   "tests/fremdpruefung-loeschen.spec.ts",
   "tests/security.spec.ts",
   "tests/sync-eingabe.spec.ts",
-  "tests/syncKernEingang.ts"
+  "tests/syncKernEingang.ts",
+  "src/features/coach/CoachSettings.tsx"
  ],
  "haengtAb": [
   "P0-S1"
@@ -64,7 +65,7 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-23T22:57Z",
+ "aktiv": "2026-12-23T23:07Z",
  "verdichtungen": 5,
  "ergebnis": "BR-a/b/c und die sechs geerbten roten Fälle behoben oder angeglichen; wartet auf Fremdprüfung",
  "gleich": 0,
