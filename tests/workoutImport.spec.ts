@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
-import { EXERCISES, searchExercises } from '../src/data/exercises'
+import { EXERCISES } from '../src/data/exercises'
+import { searchExercises } from '../src/data/exerciseSearch'
 import { EXERCISE_ALIASES } from '../src/data/exerciseAliases'
 import { matchExercise, parseWorkoutExport, readWorkoutTime } from '../src/domain/workoutImport'
 import { e1rm, isWorkSet, setsPerMuscle, workoutSetCount, workoutVolume } from '../src/domain/training'

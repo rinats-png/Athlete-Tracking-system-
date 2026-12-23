@@ -928,3 +928,15 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Strecke bei Tragetest, Schlitten, Treppe und Marsch ist freiwillig; ohne Angabe wird nur untereinander verglichen, mit Hinweis. Zum Pflichtfeld machen? | Betreiber |
 | Ziele: Dieser Zweig lässt unbrauchbare Messungen nicht zählen, `cloud/b-entwicklung` sperrt «erreicht» bei verschiedenen Ausführungen. Beide Regeln gelten zusammen und treffen sich in `testGoal.ts` | Zusammenführung |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |
+
+## Startpaket: Reserve von 80 KB (Zweig `cloud/b-startpaket`)
+
+Gemessen auf Integration `b56366f4` + `cloud/s-formelpaket` `e75a69f4`: Einstiegspaket 1 536 092 → 1 450 522 B (gz 465 888 → 442 001), Grenze 1 536 000 B unverändert. Nicht unabhängig abgenommen.
+
+- Beim Bau draussen: JSON-Schema-Ausgabe von zod (`scripts/zodOhneJsonSchema.ts`), Fundstelle/Befund/alte Regelkennungen zurückgezogener Vergleiche, doppelte Angaben der Referenzbasis (`scripts/referenzpaket.ts`).
+- Erst mit den Bildschirmen: was der Start nie aufruft, steht in eigenen Dateien neben dem Modul (Kopfzeile «den der Start nicht braucht»). Module mit berechneten Konstanten werden **nicht** von der alten Stelle weitergereicht (`protocolTexts`, `pricingOffers`, `inputValidation`, `testVariantEntry`, `referenceHistory`), sonst kommen sie wieder mit dem Start.
+
+| Was | Wartet auf |
+|---|---|
+| Zusammenführung mit dem Abgleich-Zweig: Konflikte in `activeWorkout.ts`, `analytics.ts`, `performanceAssessment.ts`, `reactionTime.ts`, `billing.ts`, `coachStatus.ts` — dessen Änderung an einer verschobenen Funktion gehört in die neue Datei. Dessen Auslagerungen (`motionRecord`, `trainingBlock`, `activityImport` u. a.) sind hier absichtlich nicht nachgebaut und kommen dazu | Koordination |
+| Weitere Reserve ohne Umbau: `KydonFormen` (Design-Zweig), `adaptation`/`setLog` (Methoden-Zweig), `resultView` | nach diesen Paketen |
