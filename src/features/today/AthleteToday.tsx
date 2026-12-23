@@ -31,6 +31,7 @@ import { cn } from '@/lib/utils'
 import { weekMinutes, weekStrip } from '@/domain/weekStrip'
 import { MeasureHero, TodayFocus, TodayWeek } from './TodayHero'
 import { localDay } from '@/domain/diary'
+import { RestDayControl } from '@/features/shared/RestDayControl'
 
 // Das Kennzeichen «fachlich noch nicht geprüft» samt Regelregister wird
 // nachgeladen — «Heute» liegt im Startpaket (Grenze 1100 KB).
@@ -292,6 +293,9 @@ function TodayWithData() {
             <Link to="/performance" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.gap.open')}</Link>
           </Disclosure>
         </RowGroup>
+
+        {/* Der Ruhetag mit einem Tipp, auch wenn schon Messungen da sind. */}
+        <RestDayControl className="panel min-w-0 px-4 py-3 md:col-span-2" />
 
         {/* Ab hier Training: die Einheit des Tages als Fokuskarte. */}
         <div data-testid="today-session" className="md:col-span-2">
