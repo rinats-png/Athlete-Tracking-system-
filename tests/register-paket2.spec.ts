@@ -31,7 +31,9 @@ test('E8: der angefangene Tag zählt nicht als Ruhetag', () => {
 
 test('E4: keine Form aus einer einzigen Einheit', () => {
   expect(computeRunMetrics([lauf('2026-12-20', 10000, 2400)])!.form).toBeNull()
-  expect(computeRunMetrics([lauf('2026-11-01', 10000, 2400), lauf('2026-12-20', 10000, 2400)])!.form).not.toBeNull()
+  // Die Tage dazwischen sind als Ruhetage belegt; ungeklärt gäbe es keine Form.
+  const restDays = new Set(Array.from({ length: 60 }, (_, i) => new Date(Date.parse('2026-12-20') - (i + 1) * 86_400_000).toISOString().slice(0, 10)))
+  expect(computeRunMetrics([lauf('2026-11-01', 10000, 2400), lauf('2026-12-20', 10000, 2400)], { restDays })!.form).not.toBeNull()
 })
 
 test('E9: ein falscher erster Schlag verwirft nicht die ganze Messung', () => {

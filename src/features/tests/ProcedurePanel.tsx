@@ -62,7 +62,15 @@ export function ProcedureDetails({ test }: { test: TestDefinition }) {
 function ProcedureBody({ test }: { test: TestDefinition }) {
   const { procedure } = procedureFor(test)
   const locale = useLocale()
-  return <ProcedureContent procedure={procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
+  const { t } = useTranslation()
+  return (
+    <>
+      <ProcedureContent procedure={procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
+      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted" data-testid="procedure-house-rule">
+        {t('procedure.houseRule')}
+      </p>
+    </>
+  )
 }
 
 /** Der Inhalt einer Vorschrift — für Tests und für Beobachtungswerte gleich. */

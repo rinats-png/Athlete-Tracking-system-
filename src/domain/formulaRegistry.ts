@@ -136,12 +136,12 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Kohlenhydrate je Tag nach Belastungsstufe: 3–5 / 5–7 / 6–10 / 8–12 g je kg; Protein 1,6–2,2 g je kg',
     reference: 'Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) für Protein',
-    note: 'Spannen, keine Ziele. Wie die Stufe aus den Trainingsminuten entsteht, ist unter fuel_load_level als vorläufig geführt. Das Proteinband stammt aus Daten zum Krafttraining (Morton); 2,2 ist die Obergrenze des Vertrauensbereichs; Morton et al. nennen etwa 2,2 g je kg als vorsichtige Empfehlung für maximalen Zuwachs an fettfreier Masse durch Krafttraining. Thomas nennt 1,2–2,0 g je kg.',
+    note: 'Spannen, keine Ziele. Wie die Stufe aus den Trainingsminuten entsteht, ist unter fuel_load_level als vorläufig geführt. Protein: eigene Festlegung, auf alle Sportarten übertragen, unter 18 keine Zahl. Das Proteinband stammt aus Daten zum Krafttraining (Morton); 2,2 ist die Obergrenze des Vertrauensbereichs; Morton et al. nennen etwa 2,2 g je kg als vorsichtige Empfehlung für maximalen Zuwachs an fettfreier Masse durch Krafttraining. Thomas nennt 1,2–2,0 g je kg.',
   },
   {
     metricKey: 'fuel_sport_carbs_g_per_kg',
     source: 'provisional',
-    formula: 'Kohlenhydrate je Tag nach Disziplin. Ausdauer: Lauf 5–10 km 5–8, Marathon/Ultra 6–10, Rad 5–12, Schwimmen 5–8, Triathlon kurz 5–10, lang 6–12, Rudern 5–8 g je kg. Für Kampfsport, Fechten und Mannschaftssport gelten eigene Spannen in den Regeln',
+    formula: 'Kohlenhydrate je Tag nach Disziplin. Ausdauer: Lauf 5–10 km 5–8, Marathon/Ultra 6–10, Rad 5–12, Schwimmen 5–8, Triathlon kurz 5–10, lang 6–12, Rudern 5–8 g je kg. Für Kampfsport, Fechten und Mannschaftssport gelten eigene Spannen in den Regeln (KYDON-Regel, nicht wissenschaftlich geprüft)',
     reference: null,
     note: 'Arbeitsbereiche der Master-Spezifikation Fuel Management v2.0, aus den Konsensuspapieren auf die Disziplin übertragen, nicht am Primärtext geprüft. Jede Regel trägt ihr Evidenzobjekt; ohne Regel zeigt die App nichts.',
   },
@@ -164,7 +164,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Fitness: exponentiell gewichtetes Mittel mit Faktor 1/42; Ermüdung: mit 1/7; Form = Fitness − Ermüdung (beide Gewichte 1); Start: Mittel der ersten 28 Tage',
     reference: 'Banister et al. (1975), A systems model of training for athletic performance; Grenzen: Hellard et al. (2006), J Sports Sci 24(5):509–520',
-    note: 'Das Impuls-Antwort-Modell ist veröffentlicht. Diese Fassung setzt beide Gewichte auf 1 und die Zeitkonstanten auf die Praxiskonvention 42/7 Tage, statt sie je Athlet an Leistungen anzupassen — das ist die vereinfachte Form der Trainingspraxis, kein individuell bestimmtes Modell. Hellard et al. (2006) fanden selbst bei angepassten Modellen sehr weite Vertrauensbereiche der Parameter. Die Wortgrenzen der Form (−25, −10, +5, +15) sind eine Festlegung dieser App. Angezeigt erst ab 28 Tagen Verlauf (eigene Grenze). Ungeklärte Tage rechnet die Reihe als Ruhe.',
+    note: 'Das Impuls-Antwort-Modell ist veröffentlicht. Diese Fassung setzt beide Gewichte auf 1 und die Zeitkonstanten auf die Praxiskonvention 42/7 Tage, statt sie je Athlet an Leistungen anzupassen — das ist die vereinfachte Form der Trainingspraxis, kein individuell bestimmtes Modell. Hellard et al. (2006) fanden selbst bei angepassten Modellen sehr weite Vertrauensbereiche der Parameter. Die Wortgrenzen der Form (−25, −10, +5, +15) sind eine Festlegung dieser App. Angezeigt erst ab 28 Tagen Verlauf (eigene Grenze). Ist einer der letzten 35 Tage ungeklärt, zeigt die App keine Form und keine Zunahme. Die 35 Tage sind eine eigene Festlegung: Bei 42 Tagen Zeitkonstante wirkt eine ältere Lücke noch zu rund 43 % nach.',
   },
   {
     metricKey: 'run_load',
@@ -204,9 +204,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'intra_carbs_g_per_h',
     source: 'published',
-    formula: 'Kohlenhydrate in der Einheit / Stunden; Spanne 30–60 g/h für 75–150 min, darüber bis etwa 90 g/h',
+    formula: 'Kohlenhydrate in der Einheit / Stunden; Spanne 30–60 g/h für 75–150 min, darüber bis etwa 90 g/h (die Untergrenze 30 über 150 min ist eine KYDON-Setzung, die Quelle nennt dort keine)',
     reference: 'Thomas et al. (2016); Jeukendrup (2014)',
-    note: 'Unter 45 min ist keine Zufuhr nötig, 45–75 min kleine Mengen oder Mundspülung. 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus.',
+    note: 'Unter 45 min ist keine Zufuhr nötig, 45–75 min kleine Mengen oder Mundspülung. 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus. Prüfstatus: KI-Lesung der Fassung der Dietitians of Canada von Thomas et al., keine Fachfreigabe.',
   },
   {
     metricKey: 'sweat_rate_l_per_h',

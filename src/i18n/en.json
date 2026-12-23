@@ -604,7 +604,7 @@
     "noScore": "No usable value",
     "noBodyWeight": "No body weight on file — relative strength cannot be computed",
     "noBenchmarkContext": "Sex or age missing — no percentile comparison possible",
-    "submaximal": "RPE below 8: not taken to maximum",
+    "submaximal": "KYDON rule, not scientifically reviewed: With an RPE below 8, the test was possibly not taken to maximum.",
     "estimatedFromManyReps": "1RM estimated from many repetitions — wider spread",
     "runOutside": "A run shorter than 2 or longer than 15 minutes does not count; without three valid runs there is no estimation error."
   },
@@ -1470,7 +1470,7 @@
     },
     "thresholds": {
       "title": "Thresholds",
-      "why": "Starting values come from the coaching system v4. They are parameters, not truths — set them the way they make sense for this person.",
+      "why": "KYDON rule, not scientifically reviewed: All starting values were chosen, not proven; set them to suit this person. No signal does not mean that everything is fine.",
       "sleepDropPct": "Sleep below baseline from",
       "energyDropPct": "Energy below baseline from",
       "stressRisePct": "Stress above baseline from",

@@ -116,7 +116,9 @@ test('Anzeige: Befund, Form, Jahr, Woche, Prognose, Daten und Annahmen erscheine
   await importCsv(page)
   await expect(page.getByTestId('runs-dashboard')).toBeVisible()
   await expect(page.getByTestId('runs-finding')).toBeVisible()
-  for (const id of ['runs-form', 'runs-year', 'runs-week', 'runs-pred', 'runs-insights', 'runs-data']) {
+  // Ohne belegte Ruhetage steht statt der Form der Grund.
+  await expect(page.getByTestId('form-missing').getByTestId('form-gap')).toBeVisible()
+  for (const id of ['runs-year', 'runs-week', 'runs-pred', 'runs-insights', 'runs-data']) {
     await expect(page.getByTestId(id)).toBeVisible()
   }
   // keine Rohschlüssel: jede Übersetzung ist aufgelöst
@@ -162,7 +164,11 @@ test.describe('Befund: Rangfolge und Einstufung', () => {
 
   test('«stark belastet» wird nicht von harten oder lockeren Läufen verdeckt', () => {
     for (const [name, hr, base] of [['Intervalle', 176, 140], ['Lockerer Lauf', 172, 160]] as const) {
-      const m = computeRunMetrics(overloaded(name, hr, base))!
+      const acts = overloaded(name, hr, base)
+      const last = acts.reduce((x, a) => (a.day > x ? a.day : x), '')
+      // Lauffreie Tage sind als Ruhetage belegt; ungeklärt gäbe es keine Form und keinen Befund.
+      const restDays = new Set(Array.from({ length: 40 }, (_, i) => shiftDay(last, -i)).filter((d) => !acts.some((a) => a.day === d)))
+      const m = computeRunMetrics(acts, { restDays })!
       expect(m.form!.value, name).toBeLessThan(-25)
       // Der verdeckende Befund träfe ohne die Reihenfolge ebenfalls zu.
       const i = m.intensity
@@ -191,5 +197,13 @@ test.describe('Befund: Rangfolge und Einstufung', () => {
     expect(de.finding.easy_too_hard.text).not.toContain('Wer locker meint')
     for (const k of ['hard_too_hard', 'volume_jump', 'easy_too_hard', 'overload']) expect(de.finding[k].text, k).toContain('KYDON-Regel')
     expect(de.dash.findingNote).toContain('30 Wochenkilometern')
+    expect(de.dash.findingNote).toContain('zwei abgeschlossene Wochen')
   })
+})
+
+test('der Tempo-Befund bleibt auch ab 10 Läufen ein Hinweis (schwellen.md: ohne Quelle)', () => {
+  const m = computeRunMetrics(steadyBlock())!
+  const f = findFinding({ ...m, jump: null, form: null, intensity: { ...m.intensity, easyRuns12w: [], hardSessions12w: 0 }, paceAtHr: { ...(m.paceAtHr ?? { bandLo: 135, bandHi: 145 }), deltaSPerKm: -20, runsInBand: 12 } as NonNullable<typeof m.paceAtHr> })
+  expect(f.kind).toBe('progress')
+  expect(f.basis).toBe('hint')
 })
