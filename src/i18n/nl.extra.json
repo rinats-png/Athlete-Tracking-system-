@@ -3256,7 +3256,10 @@
       "firstLastComparable": "Eerste vergelijkbare meting {{first}} {{unit}} ({{firstDay}}), laatste vergelijkbare {{last}} {{unit}} ({{lastDay}}).",
       "methodsIncomplete": "{{name}}: zonder vergelijking: {{n}}. {{reason}}",
       "noVerdict_equipment": "Er is met een ander apparaat gemeten, daarom wordt de verandering niet ingedeeld.",
-      "noVerdict_same_day": "De eerdere metingen zijn van dezelfde dag, daarom is de schommeling van dag tot dag nog onbekend.",
+      "noVerdict_same_day": "Metingen van dezelfde dag laten niet zien hoeveel je van dag tot dag schommelt, daarom wordt de verandering nog niet ingedeeld.",
+      "outdated": "Volgens een eerdere instructie gemeten en niet vergeleken: {{n}}.",
+      "methodsOutdated": "{{name}}: volgens een eerdere instructie gemeten en niet vergeleken: {{n}}.",
+      "againstAverage": "Vergeleken wordt met het gemiddelde van de {{n}} vorige metingen.",
       "otherProtocol": "Onder andere omstandigheden gemeten en daarom niet vergeleken: {{n}}."
     },
     "comp": {

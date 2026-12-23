@@ -3256,7 +3256,10 @@
       "firstLastComparable": "Første sammenlignbare måling {{first}} {{unit}} ({{firstDay}}), siste sammenlignbare {{last}} {{unit}} ({{lastDay}}).",
       "methodsIncomplete": "{{name}}: uten sammenligning: {{n}}. {{reason}}",
       "noVerdict_equipment": "Det ble målt med et annet apparat, så endringen vurderes ikke.",
-      "noVerdict_same_day": "De tidligere målingene er fra samme dag, så variasjonen fra dag til dag er ennå ukjent.",
+      "noVerdict_same_day": "Målinger fra samme dag viser ikke hvor mye du varierer fra dag til dag, så endringen vurderes ikke ennå.",
+      "outdated": "Målt etter en tidligere veiledning og ikke sammenlignet: {{n}}.",
+      "methodsOutdated": "{{name}}: målt etter en tidligere veiledning og ikke sammenlignet: {{n}}.",
+      "againstAverage": "Det sammenlignes med gjennomsnittet av de {{n}} foregående målingene.",
       "otherProtocol": "Målt under andre betingelser og derfor ikke sammenlignet: {{n}}."
     },
     "comp": {

@@ -3256,7 +3256,10 @@
       "firstLastComparable": "Première mesure comparable {{first}} {{unit}} ({{firstDay}}), dernière comparable {{last}} {{unit}} ({{lastDay}}).",
       "methodsIncomplete": "{{name}} : sans comparaison : {{n}}. {{reason}}",
       "noVerdict_equipment": "Un autre appareil a été utilisé, la variation n’est donc pas classée.",
-      "noVerdict_same_day": "Les mesures précédentes datent du même jour ; la variation d’un jour à l’autre est donc encore inconnue.",
+      "noVerdict_same_day": "Des mesures du même jour ne montrent pas la variation d’un jour à l’autre ; la variation n’est donc pas encore classée.",
+      "outdated": "Mesurées avec d’anciennes consignes et non comparées : {{n}}.",
+      "methodsOutdated": "{{name}}: mesurées avec d’anciennes consignes et non comparées : {{n}}.",
+      "againstAverage": "La comparaison porte sur la moyenne des {{n}} mesures précédentes.",
       "otherProtocol": "Mesurés dans d’autres conditions et donc non comparés : {{n}}."
     },
     "comp": {

@@ -136,7 +136,9 @@ test.describe('Verlauf nur bei gleichem Protokoll', () => {
     expect(compareAssessments(data, 'x', 'y')[0]).toMatchObject({ otherProtocol: true, otherDevice: false, judged: null })
     expect(yearReview(series, [], 2026).changes).toEqual([])
     const facts = answer('whyUnchanged', { athlete: { results: series }, testSlug: 'sprint_10m' } as unknown as Parameters<typeof answer>[1]).facts
-    expect(facts).toEqual([{ key: 'otherProtocol', params: { n: 5 } }])
+    // «Erst eine Messung» stimmte neben fünf weiteren nicht; die vergleichbare wird als solche genannt.
+    expect(facts.map((f) => f.key)).toEqual(['singleComparable', 'otherProtocol'])
+    expect(facts[1].params).toEqual({ n: 5 })
   })
 
   test('von einer Vormessung mit Wert 0 aus gibt es keine Prozentangabe, aber eine Vormessung', () => {

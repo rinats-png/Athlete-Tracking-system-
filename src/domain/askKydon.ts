@@ -7,6 +7,7 @@ import { overdueTests, type ReminderSettings } from '@/domain/reminders'
 import { athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
+import { sameDevice } from '@/domain/reactionTime'
 import { latestComparable, incomparableReason, protocolKey } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { isPendingAxis } from '@/data/profileAxes'
@@ -86,7 +87,8 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
     case 'development': {
       const s = slug ? series(results, slug) : []
       const without = results.filter((r) => r.testSlug === slug && r.score == null).length
-      const dropped = without > 0 ? [fact('noValue', { n: without })] : []
+      const outdated = slug ? outdatedCount(results, slug, s) : 0
+      const dropped = [...(without > 0 ? [fact('noValue', { n: without })] : []), ...(outdated > 0 ? [fact('outdated', { n: outdated })] : [])]
       if (!slug || s.length === 0) return base(dropped.length ? dropped : [fact('noMeasurements')], '/tests', dropped.length === 0)
       const test = getTest(slug)
       const unit = test?.primaryUnit ?? ''
@@ -94,15 +96,15 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       // Verglichen wird nur unter dem Protokoll der jüngsten Messung.
       const same = comparableResults(results, slug, undefined, last)
       const first = same[0]
-      const facts = [fact('count', { n: s.length, unit }), ...dropped]
+      const facts = [fact('count', { n: s.length + outdated, unit }), ...dropped]
       // Ohne Vergleichbarkeit hilft keine zweite Messung: der Grund steht da.
       const reason = incomparableReason(last)
       if (reason) return base([...facts, fact('notComparable', { value: last.score as number, unit, day: day(last.performedAt), reason })], `/verlauf/test/${slug}`)
       // «Einzige», «erste», «letzte» nur, wenn keine weitere Messung danebensteht.
-      const partial = same.length < s.length || without > 0
+      const partial = same.length < s.length || dropped.length > 0
       const others = otherFacts(s, same.length)
       if (same.length === 1) {
-        const key = s.length > 1 || without > 0 ? 'singleComparable' : 'single'
+        const key = s.length > 1 || dropped.length > 0 ? 'singleComparable' : 'single'
         return base([...facts, fact(key, { value: last.score as number, unit, day: day(last.performedAt) }), ...others], `/verlauf/test/${slug}`)
       }
       const rep = judgedChange(results, last, ratingContextOf(athlete.profile))
@@ -135,7 +137,14 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       if (rep.verdict === 'first') {
         // Nur dieselbe Trennung wie bei der Entwicklung: andere Bedingungen oder fehlende Angabe.
         const same = comparableResults(results, slug, undefined, last).length
-        const others = otherFacts(s, same)
+        // Auch hier: was ohne gültigen Wert oder nach früherer Anleitung daneben steht, wird genannt.
+        const without = results.filter((r) => r.testSlug === slug && r.score == null).length
+        const outdated = outdatedCount(results, slug, s)
+        const others = [
+          ...(without > 0 ? [fact('noValue', { n: without })] : []),
+          ...(outdated > 0 ? [fact('outdated', { n: outdated })] : []),
+          ...otherFacts(s, same),
+        ]
         return base(others.length ? [fact('singleComparable', { value: last.score as number, unit: getTest(slug)?.primaryUnit ?? '', day: day(last.performedAt) }), ...others] : [fact('first')], `/verlauf/test/${slug}`)
       }
       if (rep.verdict === 'unknown_error') return base([...verdictFacts(slug, rep, true), fact('change', changeNumbers(slug, rep))], `/verlauf/test/${slug}`)
@@ -170,17 +179,24 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       let differing = 0
       for (const slugOf of askableTests(results)) {
         const s = series(results, slugOf)
-        if (s.length < 2) continue
+        const outdated = outdatedCount(results, slugOf, s)
+        if (s.length + outdated < 2) continue
         checked++
+        if (outdated > 0) notes.push(fact('methodsOutdated', { slug: slugOf, n: outdated }))
         // Dieselbe Regel wie beim Vergleich selbst; dazu Gerät und Untergrund, soweit erfasst.
         const usable = s.filter((r) => incomparableReason(r) == null)
         const protocols = new Set(usable.map(protocolKey)).size
-        const places = new Set(usable.map((r) => [r.context.surface, r.context.equipment].join('|')).filter((c) => c !== '|')).size
-        const n = Math.max(protocols, places)
+        // Schreibweise zählt nicht, und eine fehlende Angabe ist keine andere Bedingung –
+        // ausser beim Gerät, wo der Vergleich selbst sie trennt (`sameProtocol`).
+        const word = (v: string | null | undefined) => (v ?? '').trim().toLowerCase().replace(/\s+/g, ' ')
+        const surfaces = new Set(usable.map((r) => word(r.context.surface)).filter(Boolean)).size
+        const critical = getTest(slugOf)?.deviceBound === 'critical'
+        const devices = usable.map((r) => word(r.context.equipment)).filter((d) => critical || d !== '')
+        const n = Math.max(protocols, surfaces, devices.filter((d, i) => devices.findIndex((x) => x === d || sameDevice(x, d)) === i).length)
         if (n > 1) notes.push(fact('methodsDiffer', { slug: slugOf, n }))
         const rest = s.filter((r) => incomparableReason(r) != null)
         if (rest.length > 0) notes.push(fact('methodsIncomplete', { slug: slugOf, n: rest.length, reason: incomparableReason(rest.at(-1)!)! }))
-        if (n > 1 || rest.length > 0) differing++
+        if (n > 1 || rest.length > 0 || outdated > 0) differing++
       }
       if (checked === 0) return base([fact('noRepeats')], '/verlauf', true)
       if (differing === 0) return base([fact('allComparable', { count: checked })], '/verlauf')
@@ -213,11 +229,18 @@ function otherFacts(series: StoredResult[], compared: number): Fact[] {
   return [...(other > 0 ? [fact('otherProtocol', { n: other })] : []), ...(unknown > 0 ? [fact('incomparable', { n: unknown })] : [])]
 }
 
+/** Bewertete Messungen nach früherer Anleitung: `series` lässt sie weg, genannt werden sie trotzdem. */
+function outdatedCount(results: StoredResult[], slug: string, series: StoredResult[]): number {
+  return results.filter((r) => r.testSlug === slug && r.score != null).length - series.length
+}
+
 function verdictFacts(slug: string, report: ChangeReport, long = false): Fact[] {
   const { verdict } = report
   const numbers = changeNumbers(slug, report)
-  if (verdict === 'better' || verdict === 'worse') return [fact('verdict', { verdict, ...numbers })]
-  if (verdict === 'within_noise') return [fact('verdictNoise', numbers)]
+  // Gegen das Mittel gerechnet? Dann steht es dabei – sonst läse man «erste gegen letzte».
+  const against = report.comparedTo === 'average' && report.base ? [fact('againstAverage', { n: report.base.count })] : []
+  if (verdict === 'better' || verdict === 'worse') return [fact('verdict', { verdict, ...numbers }), ...against]
+  if (verdict === 'within_noise') return [fact('verdictNoise', numbers), ...against]
   if (verdict === 'unknown_error') {
     // Anderes Gerät oder alles an einem Tag: nicht die Schwankung ist der Grund.
     if (report.reason === 'equipment' || report.reason === 'same_day') return [fact(`noVerdict_${report.reason}`)]

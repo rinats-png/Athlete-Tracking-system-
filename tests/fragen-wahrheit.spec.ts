@@ -68,3 +68,22 @@ test('Bildschirm: Zahl und Datum in der Sprache, Auswahl passt auf 320 px', asyn
   await expect(page.getByTestId('ask-answer')).not.toContainText('2026-02-01')
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
 })
+
+test('neuere Messung ohne Wert: auch «Warum unverändert» sagt nicht «erst eine»', () => {
+  const ohneWert = { ...mit('b', '2026-02-01'), score: null } as unknown as StoredResult
+  const facts = fragen('whyUnchanged', [mit('a', '2026-01-01'), ohneWert])
+  expect(facts.map((f) => f.key)).toEqual(['singleComparable', 'noValue'])
+})
+
+test('Schreibweise von Gerät und Untergrund und eine fehlende Angabe sind keine andere Bedingung', () => {
+  const an = (slug: string, werte: Record<string, number>) => (id: string, day: string, surface: string, equipment: string) => {
+    const r = lauf(id, day, werte, slug, equipment)
+    return { ...r, context: { ...r.context, surface } }
+  }
+  const sprint = an('sprint_10m', { durationSeconds: 1.8 })
+  expect(fragen('methods', [sprint('a', '2026-01-01', 'Bahn', 'Lichtschranke'), sprint('b', '2026-02-01', 'bahn', 'lichtschranke '), sprint('c', '2026-03-01', '', '')]).map((f) => f.key)).toEqual(['allComparable'])
+  const griff = an('grip_strength', { gripKg: 50 })
+  expect(fragen('methods', [griff('a', '2026-01-01', '', 'Jamar'), griff('b', '2026-02-01', '', 'jamar ')]).map((f) => f.key)).toEqual(['allComparable'])
+  // Streng gerätegebunden: hier trennt auch der Vergleich selbst eine fehlende Angabe.
+  expect(fragen('methods', [griff('a', '2026-01-01', '', 'Jamar'), griff('c', '2026-03-01', '', '')]).map((f) => f.key)).toEqual(['methodsDiffer'])
+})

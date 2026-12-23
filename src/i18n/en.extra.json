@@ -3256,7 +3256,10 @@
       "firstLastComparable": "First comparable measurement {{first}} {{unit}} ({{firstDay}}), last comparable one {{last}} {{unit}} ({{lastDay}}).",
       "methodsIncomplete": "{{name}}: without comparison: {{n}}. {{reason}}",
       "noVerdict_equipment": "A different device was used, so the change is not classified.",
-      "noVerdict_same_day": "The earlier measurements are from the same day, so the day-to-day variation is not known yet.",
+      "noVerdict_same_day": "Measurements from the same day do not show how much you vary from day to day, so the change is not classified yet.",
+      "outdated": "Measured with earlier instructions and not compared: {{n}}.",
+      "methodsOutdated": "{{name}}: measured with earlier instructions and not compared: {{n}}.",
+      "againstAverage": "The comparison is with the mean of the {{n}} previous measurements.",
       "otherProtocol": "Measured under different conditions and therefore not compared: {{n}}."
     },
     "comp": {

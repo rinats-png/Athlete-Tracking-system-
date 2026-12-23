@@ -3256,7 +3256,10 @@
       "firstLastComparable": "Erste vergleichbare Messung {{first}} {{unit}} ({{firstDay}}), letzte vergleichbare {{last}} {{unit}} ({{lastDay}}).",
       "methodsIncomplete": "{{name}}: ohne Vergleich: {{n}}. {{reason}}",
       "noVerdict_equipment": "Gemessen wurde mit einem anderen Gerät, deshalb wird die Änderung nicht eingeordnet.",
-      "noVerdict_same_day": "Die früheren Messungen stammen vom selben Tag, deshalb ist die Schwankung von Tag zu Tag noch unbekannt.",
+      "noVerdict_same_day": "Messungen vom selben Tag zeigen nicht, wie stark du von Tag zu Tag schwankst, deshalb wird die Änderung noch nicht eingeordnet.",
+      "outdated": "Nach früherer Anleitung gemessen und nicht verglichen: {{n}}.",
+      "methodsOutdated": "{{name}}: nach früherer Anleitung gemessen und nicht verglichen: {{n}}.",
+      "againstAverage": "Verglichen wird mit dem Mittel der {{n}} vorherigen Messungen.",
       "otherProtocol": "Unter anderen Bedingungen gemessen und deshalb nicht verglichen: {{n}}."
     },
     "comp": {

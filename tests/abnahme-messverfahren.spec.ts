@@ -105,7 +105,7 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
       expect(recentChanges(all)[0]?.report.verdict ?? 'first').toBe('first')
       expect(weekReview({ diary: [], results: all, reminders: { remindersEnabled: false, reminderIntervalDays: {} } as never }, asOf)).toBeTruthy()
       const frage = answer('development', { athlete: person('p', all), reminders: {} as never, testSlug: slug }, asOf)
-      expect(frage.facts.map((f) => f.key)).toEqual(['count', 'single', 'otherProtocol'])
+      expect(frage.facts.map((f) => f.key)).toEqual(['count', 'singleComparable', 'otherProtocol'])
       const lauf = runInsights({ today: '2026-09-12', results: all, profile: person('p', all).profile, diary: [], workouts: [], axes: [], assessments: [], biometrics: [], can: () => true } as never, [])
       expect(lauf.active.filter((i) => i.ruleId === 'performance_pr' || i.ruleId === 'performance_regression')).toEqual([])
       // Eigenvergleich im Netz: die neue Messung ist nur ihr eigener Massstab → keine Zahl.
