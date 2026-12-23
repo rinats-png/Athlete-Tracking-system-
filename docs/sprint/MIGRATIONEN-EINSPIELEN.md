@@ -126,7 +126,7 @@ Statt dessen, in dieser Reihenfolge:
    - **Grün:** neue App mit Ungesendetem und angemeldet, dann die Rückfallfassung, dann wieder die neue: nichts fehlt, weder auf dem Gerät noch im Konto; dazwischen kein Schreibzugriff und keine Anfrage. Ebenso mit geräumtem
      localStorage, mit zwei Reitern und auf einem leeren Gerät am selben Konto.
    - **Behoben:** Ein Druck auf «Neu laden» holt die neue App. Braucht die Datenbank des Browsers länger als drei Sekunden, wartet die Rückfallfassung, statt die Startseite zu zeigen.
-   - **Offen:** Läuft die ältere Fassung in einem zweiten Reiter weiter, kann sie eine noch nicht abgeglichene Messung der neuen App überschreiben (F4). Das betrifft auch die erste Auslieferung der neuen App. Die Fremdprüfung steht aus.
+   - **Offen:** Läuft die ältere Fassung in einem zweiten Reiter weiter, kann sie eine noch nicht abgeglichene Messung der neuen App überschreiben (F4). Ohne Service Worker betrifft das auch die erste Auslieferung der neuen App, mit ihm jede spätere Fassung. Die Fremdprüfung steht aus.
 
 Nur wenn eine Migration selbst stört: `supabase/einspielen/rueckweg.sql`, je Migration ein Block, jüngste zuerst, nur so weit wie nötig.
 Danach gleicht das Schema dem ausgelieferten bis auf das, was absichtlich bleibt:
