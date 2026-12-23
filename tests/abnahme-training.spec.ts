@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { withheldReason } from '../src/domain/withheldPlans'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredTrainingBlock, StoredWorkout } from '../src/lib/store/localStore'
@@ -557,6 +558,12 @@ test.describe('A10 T6', () => {
       })
       await go(page, '/plan/eigen')
       await page.getByTestId('plan-import-input').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: readFileSync(path) })
+      // Zurückgehaltene Pläne: Export und Vorlage bleiben möglich, ein neuer Start nicht (tests/plaeneZurueckgehalten.spec.ts).
+      if (withheldReason(p.plan_id)) {
+        await expect(page.getByTestId('plan-import-error'), p.plan_id).toContainText('zurückgehalten')
+        expect((await athlete(page)).trainingBlocks, p.plan_id).toEqual([])
+        continue
+      }
       await expect.poll(async () => (await athlete(page)).trainingBlocks.length, p.plan_id).toBe(1)
       expect(content((await athlete(page)).trainingBlocks[0]), p.plan_id).toEqual(before)
     }
