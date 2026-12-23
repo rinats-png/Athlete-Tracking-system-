@@ -949,6 +949,45 @@ Vorhandene Fälle der betroffenen Dateien: grün, soweit gelaufen; zwei Läufe e
 **Nicht geprüft:** Team, Gesundheitsangaben, Dateiablage mit echten Dateien, Safari und Firefox, der gehostete Dienst, `ai_consents` auf dem Server
 (bleibt nach dem Entwurf stehen), weitere Ablagen des Browsers nach L1.
 
+## Löschschutz an `a1a482ff`: Nein
+
+Echter lokaler Stapel (Datenbank, Anmeldung, `delete-account` aus `a1a482ff`), Migration B aus dem Entwurf (`990d8d98`), zwei Geräte in
+Chromium. Keine Aufgabe im Zeitplan rief eine fremde Adresse auf. Fälle: `tests/fremdpruefung-loeschen-echt.spec.ts`.
+
+| Nr. | Schwere | Befund | Nachstellen |
+|---|---|---|---|
+| L1c | hoch | **L1 ist nur zum Teil behoben, Gerät 2 leert sich weiter still.** Der Lauf fragt zuerst `heedServerDeletion`, merkt sich den Stand der Löschungen aber erst in `round()`. Dazwischen liegen mehrere Anfragen (Anmeldung, Einwilligung, Bestand). Wird in dieser Zeit halb gelöscht, kennt der Lauf schon den neuen Zeitpunkt als Ausgangsstand, und der zweite Blick sieht keinen Unterschied. **Ohne künstlichen Halt**, 300 ms je Anfrage: Löschung 2,7 bis 3,9 s nach dem Öffnen leert das Gerät in 9 von 10 Läufen, bei 1,2 bis 2,4 s in 0 von 10. Kein Hinweis; in `localStorage` und IndexedDB fand sich keine Kopie der Messung | E8, E11 |
+
+**Naheliegend, nicht erprobt:** den Ausgangsstand aus derselben Antwort nehmen, auf die sich `heedServerDeletion` stützt, und an den Lauf weitergeben.
+
+**Behoben:** L1 an der alten Stelle (E1, 3 von 3), L1b (E7), L2 (E4), L3 (E3), D1 und D2.
+**Hält ausserdem am Stapel:** vollständige Löschung im selben Zeitfenster (E11), Gerät 2 offline, Teaminhaber mit Mitglied (nichts gelöscht,
+nichts gesperrt, klare Meldung), zwei Fenster zugleich, verlorene Antwort samt zweitem Versuch, Einwilligungen von vorher.
+
+Vorhandene Fälle gegen die Nachbildung: 68 grün, 1 rot. Rot ist B3b und betrifft nur den Betrieb **ohne** Migration B: Nach halber Löschung
+und bewusstem Weiternutzen schaltet jedes neue Gerät den Abgleich aus, weil der Vermerk am Konto nie fällt.
+
+**Nicht geprüft:** L1c ohne Migration B, die Laufmarke (T9) über die vorhandenen Fälle hinaus, Dateiablage mit echten Dateien, Safari und Firefox,
+ der gehostete Dienst.
+
+## Gesundheitseinträge an `8defd0a9`: Nein
+
+| Nr. | Schwere | Befund | Nachstellen |
+|---|---|---|---|
+| H1 | hoch | **Nach einem abgebrochenen Lauf geht eine Änderung still verloren.** Ein Gerät schickt einen Eintrag zum ersten Mal, die Antwort kommt nicht an. Danach wird er dort geändert und auf dem anderen Gerät gelöscht: Der geänderte Wert ist überall weg, ohne Sicherung. Das Dokument nennt die Lücke «ohne gemeinsamen Stand» und führt sie auf neue Phrase oder geräumten Merkstand zurück; eine verlorene Antwort genügt | `tests/fremdpruefung-gesundheit-zugleich.spec.ts`, H1 lost |
+| H1b | hoch | Verwandt: Das Gerät hat nach einem Abbruch schon geholt, löscht dann, und eine fremde Änderung, die es nie zeigte, verschwindet aus dem Konto. Gesehen in einem Zufallslauf, als kurzer Fall nicht nachgestellt | `gesundheit-zufall`, Startwert 700019; H1: 700016 |
+| H2 | leicht | Tragen zwei Fassungen dieselbe Millisekunde, hält `knewRow` die fremde für die eigene: Fassung verloren oder Geräte bleiben uneins | `KYDON_GLEICH=1` |
+| H3 | leicht | Die Sicherung nennt nur den Tag, nicht den Wert. Zum Vergleichen muss man eine Datei speichern | gelesen |
+
+2 von 250 frischen Startwerten («alle Geräte ändern») sind rot.
+
+**Hält:** alle 3256 Abfolgen aus vier Schritten zweier Geräte, wenn beide vorher abgeglichen waren. Der Widerruf auf dem anderen Gerät räumt die Sicherung, auch bei
+sofortiger neuer Einwilligung. Ein anderes Konto am selben Gerät sieht die Sicherung nicht und schickt nichts davon. Frühere Fremdprüfungs-
+und Projektfälle grün, vier davon erst im Browser mit eigenem Bau. Auf `e850eea8` verliert schon «beide ändern» einen Wert: Der
+Stand ist also eine klare Verbesserung.
+
+**Nicht geprüft:** echter Stapel, gelöschte Person mit liegender Sicherung, Import der Datei neben dem vorhandenen Eintrag.
+
 ## U1 nachgeprüft an `e850eea8` (Behebung `9f021e4f`): Ja, mit einem Rest
 
 Die ursprüngliche Nachstellung und die 34 Fälle aus `neue-kennung`, `fremdpruefung-umbenennung` und `sync-eingabe` sind grün. Eigene Gegenbeispiele: `tests/fremdpruefung-kennung.spec.ts`, 6 Fälle, 3 grün.
@@ -986,6 +1025,20 @@ geschlossene Kasse. Doppelt zahlen kann damit niemand.
 
 **Nicht geprüft:** der echte Anbieter, auch sein Testmodus (Suchverzug, Zustände, Wiederholungen), die Kasse im Browser, Trainerstufen
 mit Gutschein, Streitfälle und Erstattungen von Abos.
+
+## Kasse an `17b52735`: K1 bis K5 behoben, Abnahme Nein wegen K6
+
+Echter lokaler Stapel mit Funktionen und Datenbank aus `17b52735`, Zahlungsanbieter nachgestellt (`scripts/fremdpruefung/kasse-echt.mjs`).
+
+| Nr. | Schwere | Befund | Nachstellen |
+|---|---|---|---|
+| K6 | mittel | **Neu durch die Behebung von K2:** Geht die Zeile auf das zweite Abo an einem anderen Kunden über, bleibt `stripe_customer_id` beim alten. `billing-portal` öffnet das Portal mit dieser Kennung: Der Mensch zahlt weiter, sieht dort aber das laufende Abo nicht und kann es nicht kündigen. Das Update im Webhook schreibt den Kunden nicht mit (`subscriptionState` liefert ihn neben `patch`) | K6 |
+
+**Hält am Stapel:** K1 bis K5, M1, M2, M3, vier gleichzeitige Aufrufe, Löschen bei 429 und danach, Hin- und Rückweg zwischen zwei Abos (K7), beide
+beendet mit vertauschten Ereignissen (K8). 113 vorhandene Fälle grün.
+
+**Nicht geprüft:** der echte Anbieter und sein Testmodus, wie er auf Listen eines gelöschten Kunden antwortet, die Kasse im Browser, Gutscheine der
+Trainerstufen, Erstattungen von Abos. Das Portal selbst habe ich für K6 nicht geöffnet: Belegt ist der falsche Kunde in der Zeile, der Rest ist gelesen.
 
 ## V5/V8: noch nicht nachprüfbar
 

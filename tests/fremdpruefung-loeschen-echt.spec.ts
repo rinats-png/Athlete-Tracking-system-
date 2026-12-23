@@ -97,14 +97,14 @@ async function zwei(browser: Browser) {
   return { k, a, b }
 }
 /** Das nächste GET auf den Zähler anhalten: der Abgleich hat dann alles davor schon gelesen, auch den Zeitpunkt. */
-async function anhalten(context: BrowserContext) {
+async function anhalten(context: BrowserContext, was = '**/rest/v1/sync_revisions*', methode = 'GET', ab?: () => boolean) {
   let weiter = () => {}
   let da = () => {}
   const angekommen = new Promise<void>((r) => (da = r))
   const frei = new Promise<void>((r) => (weiter = r))
   let einmal = true
-  await context.route('**/rest/v1/sync_revisions*', async (r) => {
-    if (!einmal || r.request().method() !== 'GET') return r.fallback()
+  await context.route(was, async (r) => {
+    if (!einmal || r.request().method() !== methode || (ab && !ab())) return r.fallback()
     einmal = false
     da()
     await frei
@@ -317,4 +317,83 @@ test('E10 Einwilligungen von vor der Löschung gelten nach «weiter nutzen» auf
   log('nachher:', await hier(), 'Server', server(k), 'Einwilligungen auf dem Server', sql(`select count(*) from public.sensitive_consents where user_id='${k.id}'`))
   expect(await hier()).toEqual([null, null])
   expect([await stand(b.page), server(k)]).toEqual([VOLL, '1/2'])
+})
+
+for (const ganz of [false, true]) {
+  test(`E11 Löschung ${ganz ? 'vollständig' : 'halb'}, genau zwischen der Frage nach dem Zeitpunkt und dem ersten Lesen von Gerät 2: es leert sich nicht`, async ({ browser }) => {
+    const { k, b } = await zwei(browser)
+    if (!ganz) sperre(k, true)
+    // `heedServerDeletion` hat gefragt, der Lauf merkt sich den Zeitpunkt aber erst in `round()`.
+    let gefragt = false
+    b.page.on('response', (r) => { if (r.url().includes('/rpc/my_data_deleted_at')) gefragt = true })
+    const halt = await anhalten(b.context, '**/rest/v1/rpc/my_pool_owner*', 'POST', () => gefragt)
+    await b.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await halt.angekommen
+    log('Löschung:', await loesche(k), 'Server', server(k), 'Vermerk', vermerk(k))
+    halt.weiter()
+    await b.page.waitForTimeout(8_000)
+    log('Gerät 2:', await stand(b.page), '|', await sagt(b.page), '| Server', server(k))
+    log('Sicherungen auf Gerät 2:', await sicherungen(b.page))
+    expect(await stand(b.page)).toBe(VOLL)
+  })
+}
+
+const loescheHier = async (page: Page) => {
+  await page.getByTestId('delete-account').click()
+  await page.getByTestId('delete-account-confirm').click()
+}
+const gibtEs = (k: Konto) => sql(`select count(*) from auth.users where id='${k.id}'`)
+
+test('E12 Teaminhaber mit Mitglied: nichts gelöscht, nichts gesperrt; ohne Mitglied geht es', async ({ browser }) => {
+  const k = await konto()
+  const m = await konto()
+  const { page } = await geraet(browser, k)
+  await abgleich(page)
+  sql(`with t as (insert into public.teams(owner_id, name) values ('${k.id}','T') returning id) insert into public.team_members(team_id, user_id, role) select id, '${m.id}', 'coach' from t`)
+  await loescheHier(page)
+  await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible({ timeout: 30_000 })
+  log('Meldung:', await page.getByRole('alertdialog').getByRole('alert').textContent(), '| Server', server(k), 'Vermerk', vermerk(k))
+  expect([server(k), gibtEs(k), vermerk(k), await stand(page)]).toEqual(['1/2', '1', B ? 'keiner' : 'ohne B', VOLL])
+  sql(`delete from public.team_members where user_id='${m.id}'`)
+  log('danach:', await loesche(k))
+  expect([server(k), gibtEs(k), gibtEs(m)]).toEqual(['0/0', '0', '1'])
+})
+
+test('E13 zwei Fenster löschen zugleich: alles gelöscht, beide räumen, keines behauptet das Gegenteil', async ({ browser }) => {
+  const k = await konto()
+  const { page, context } = await geraet(browser, k)
+  await abgleich(page)
+  const zweites = await context.newPage()
+  await zweites.goto('/profil', { waitUntil: 'domcontentloaded' })
+  for (const p of [page, zweites]) await p.getByTestId('delete-account').click()
+  await Promise.all([page, zweites].map((p) => p.getByTestId('delete-account-confirm').click()))
+  await page.waitForTimeout(15_000)
+  const sicht = await Promise.all([page, zweites].map(async (p) => `${new URL(p.url()).pathname} ${(await p.getByRole('alert').allTextContents()).join(' / ').slice(0, 160)}`))
+  log('Fenster:', sicht, '| Server', server(k), 'Konto', gibtEs(k), '| Daten am Gerät', await page.evaluate(() => localStorage.getItem('kydon.data.v1')?.includes('cooper_12min') ?? false))
+  expect([server(k), gibtEs(k)]).toEqual(['0/0', '0'])
+  expect(sicht.join()).not.toMatch(/nicht gelöscht|nichts gelöscht/)
+  expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1')?.includes('cooper_12min') ?? false)).toBe(false)
+})
+
+test('E14 die Antwort der vollständigen Löschung geht verloren: «unklar», beim zweiten Mal ist es erledigt und das Gerät leer', async ({ browser }) => {
+  const k = await konto()
+  const { page, context } = await geraet(browser, k)
+  await abgleich(page)
+  let einmal = true
+  await context.route('**/functions/v1/delete-account', async (r) => {
+    if (!einmal || r.request().method() !== 'POST') return r.fallback()
+    einmal = false
+    log('Dienst:', await loesche(k))
+    return r.abort()
+  })
+  await loescheHier(page)
+  await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible({ timeout: 30_000 })
+  const meldung = (await page.getByRole('alertdialog').getByRole('alert').textContent()) ?? ''
+  log('Meldung:', meldung, '| Gerät', await stand(page), 'Server', server(k))
+  expect(meldung).not.toMatch(/nicht gelöscht|nichts gelöscht/)
+  expect(await stand(page)).toBe(VOLL)
+  const nochmal = page.getByTestId('delete-account-confirm')
+  if (!(await nochmal.isVisible())) await page.getByTestId('delete-account').click()
+  await nochmal.click()
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.data.v1')?.includes('cooper_12min') ?? false).catch(() => true), { timeout: 40_000 }).toBe(false)
 })

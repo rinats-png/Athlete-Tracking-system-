@@ -1,5 +1,5 @@
-// kasse-echt.mjs <zugang.env> – prüft die Kasse (`02971b1f`) am lokalen Stapel, nur 127.0.0.1.
-// Vorher: `scripts/cloud/zahlung/aufbau.sh 02971b1f <ordner>` von `ccae8b3d`; danach dessen Anbieter durch
+// kasse-echt.mjs <zugang.env> – prüft die Kasse (`17b52735`) am lokalen Stapel, nur 127.0.0.1.
+// Vorher: `scripts/cloud/zahlung/aufbau.sh 17b52735 <ordner>` von `ccae8b3d`; danach dessen Anbieter durch
 // `kasse-anbieter.mjs` ersetzen (gleicher Port), denn jener kennt weder Kunden noch offene Kassen.
 import { execFileSync } from 'node:child_process'
 import { createHmac } from 'node:crypto'
@@ -52,4 +52,11 @@ k = await konto(); await kunde(k, 'cus_a'); await upd(abo('a', k, 'cus_a')); awa
 r = await fn('delete-account', k); pruef('D1 Löschen bei 429', [r.s, r.e, sql(`select count(*) from auth.users where id='${k.id}'`), await status('a', k)], [502, 'billing_cancel_failed', '1', 'active'])
 await set({ fail: { nichts: 1 } }); r = await fn('delete-account', k); pruef('D2 zweiter Versuch', [r.s, sql(`select count(*) from auth.users where id='${k.id}'`), await status('a', k), await offen()], [200, '0', 'canceled', 0])
 await subsVon(abo('spaet', k, 'cus_a')); s = await hook('checkout.session.completed', { mode: 'subscription', subscription: `spaet-${k.id.slice(0, 8)}`, customer: 'cus_a', metadata: { user_id: k.id, product: 'athlete_plus' } }); pruef('D3 spät bezahlt nach dem Löschen: Abo endet', [s, await status('spaet', k)], [200, 'canceled'])
+// Nachprüfung 17b52735: die übergegangene Zeile gehört zum Kunden, an dem das laufende Abo hängt (Portal, Kündigen).
+k = await konto(); await kunde(k, 'cus_1', 'cus_2'); await subsVon(abo('a', k, 'cus_1'), abo('b', k, 'cus_2')); await hook('customer.subscription.updated', abo('a', k, 'cus_1')); await upd(abo('a', k, 'cus_1', 'canceled'))
+pruef('K6 Kunde der übergegangenen Zeile', sql(`select stripe_subscription_id like 'b-%', stripe_customer_id from entitlements where user_id='${k.id}'`), 't|cus_2')
+// Erst übergegangen, dann wird das erste wieder bezahlt, dann endet das zweite: der Zugang bleibt.
+k = await konto(); await kunde(k, 'cus_a'); await subsVon(abo('a', k, 'cus_a'), abo('b', k, 'cus_a')); await hook('customer.subscription.updated', abo('a', k, 'cus_a')); await upd(abo('a', k, 'cus_a', 'unpaid')); await upd(abo('a', k, 'cus_a')); const zw = zeilen(k); await upd(abo('b', k, 'cus_a', 'canceled')); pruef('K7 hin und zurück', [zw, zeilen(k)], ['athlete_plus:active:b:-', 'athlete_plus:active:a:-'])
+// Beide enden kurz nacheinander, die Ereignisse kommen vertauscht: kein Zugang ohne Zahlung.
+k = await konto(); await kunde(k, 'cus_a'); await subsVon(abo('a', k, 'cus_a'), abo('b', k, 'cus_a')); await hook('customer.subscription.updated', abo('a', k, 'cus_a')); await subsVon(abo('a', k, 'cus_a', 'canceled'), abo('b', k, 'cus_a', 'canceled')); await hook('customer.subscription.deleted', abo('b', k, 'cus_a', 'canceled')); await hook('customer.subscription.deleted', abo('a', k, 'cus_a', 'canceled')); pruef('K8 beide beendet', zeilen(k).split(':')[1], 'canceled')
 console.log(`${bad} nicht erfüllt`)

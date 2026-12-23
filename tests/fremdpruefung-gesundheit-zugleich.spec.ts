@@ -157,3 +157,47 @@ for (const wieder of [false, true]) test(`Widerruf auf dem anderen Gerät${wiede
   for (const g of [b, a, b, a]) await g.syncHealth(key)
   expect(liegt(a)).toBe(false)
 })
+
+test('ein anderes Konto am selben Gerät sieht die Sicherung nicht und bekommt sie nicht hoch; das eigene hat sie danach noch', async () => {
+  const { server, a } = await mitSicherung()
+  const fremd = await Geraet.neu(server, null, 'user-2', a)
+  expect(fremd.k.readUnsent()).toEqual([])
+  const vorher = server.health.length
+  const bericht = await fremd.syncHealth(key)
+  expect([bericht.kept ?? 0, server.health.filter((r) => r.owner_id === 'user-2').length, server.health.length]).toEqual([0, 0, vorher])
+  const zurueck = await Geraet.neu(server, null, a.user, fremd)
+  expect(await gesichert(zurueck)).toEqual([22])
+})
+
+/**
+ * Bricht ein Lauf ab, nachdem er schon geschickt oder geholt hat, merkt sich das Gerät den gemeinsamen Stand nicht.
+ * Was danach auf beiden Seiten geschieht, entscheidet die alte Regel, ohne Sicherung. Der Abbruch steht der Reihe nach an jeder Anfrage.
+ */
+for (const [fall, art] of [['H1', 'lost'], ['H1', 'offline'], ['H2', 'lost'], ['H2', 'offline']] as const) test(`${fall} ${art}: Abbruch, dann ${fall === 'H1' ? 'hier geändert und dort gelöscht' : 'dort geändert und hier gelöscht'}: der geänderte Wert bleibt oder ist gesichert`, async () => {
+  const rot: string[] = []
+  for (let bei = 0; bei < 20; bei++) {
+    const server = new KernServer()
+    const ada = person(ID, 'Ada')
+    const mit = { ...ada, health: { ...grantConsent(ada.health, 'lab', AT), labs: [befund(START)] } }
+    const a = await Geraet.neu(server, storeOf(fall === 'H1' ? mit : { ...ada, health: { ...grantConsent(ada.health, 'lab', AT), labs: [{ ...befund(5), id: 'eigen' }] } }))
+    const b = await Geraet.neu(server, storeOf(fall === 'H1' ? ada : mit))
+    if (fall === 'H2') await b.syncHealth(key)
+    // A schickt (H1) oder holt (H2, und schickt einen eigenen) den Eintrag zum ersten Mal; dabei reisst die Verbindung.
+    a.n = 0
+    let brach = false
+    a.plan = (k) => (k === bei ? ((brach = true), art) : undefined)
+    const erster = await a.syncHealth(key)
+    a.plan = null
+    if (!brach) break
+    await b.syncHealth(key)
+    if (wert(a) !== START || wert(b) !== START) continue
+    const [aendert, loescht] = fall === 'H1' ? [a, b] : [b, a]
+    const zeit = jetzt()
+    aendere(aendert, (h) => ({ ...h, labs: h.labs.map((l) => ({ ...l, value: 77, updatedAt: zeit })) }))
+    aendere(loescht, (h) => ({ ...h, labs: [] }))
+    for (const g of [b, a, b, a]) await g.syncHealth(key)
+    const da = [await konto(server), wert(a), wert(b), ...(await gesichert(a)), ...(await gesichert(b))]
+    if (!da.includes(77)) rot.push(`Abbruch bei Anfrage ${bei} (${erster.ok ? 'ok' : erster.reason}): ${JSON.stringify(da)}`)
+  }
+  expect(rot).toEqual([])
+})
