@@ -59,3 +59,29 @@ Das ist kein Grund gegen Stufe 1: es betrifft nur einen Verbindungsabriss, und d
   Voranfrage mit `curl`.
 - `phrase` bleibt laut Anleitung unberührt und damit im Browser gesperrt; die App nimmt dann ihre festen Texte. Soll `phrase` arbeiten, muss sie
   ebenfalls eingespielt werden.
+
+## Nachtrag: neuer Stand `2ac710b0` (Zweig `cloud/b-konto-abo`)
+
+Geändert sind `delete-account`, `stripe-webhook`, `create-checkout` und `_shared/stripe.ts`. Das Urteil bleibt: **Stufe 1 ja, alle fünf noch
+nicht** (Stripe im Testmodus fehlt). Je 72 Prüfungen, alle wie erwartet: `main` zwei Läufe, bis `20261028100000` einer, alle Migrationen zwei.
+Der Weg im Browser mit der ausgelieferten App wurde wiederholt und zeigt dasselbe wie oben. Die Anleitung nennt noch `e5bd93bd`; diesen Stand
+habe ich nicht geprüft. Er beendet laut der bauenden Sitzung auch fremde Abos und sollte durch `2ac710b0` ersetzt werden.
+
+| Zusätzlich geprüft | Ergebnis |
+|---|---|
+| Abo `unpaid`, `paused`, `incomplete` | endet vor dem Löschen |
+| Älteres Abo ohne eigene Zeile | wird über den Kunden gefunden und endet |
+| Fremdes Abo am selben Kunden, Abo eines anderen Kontos, Abo ohne Kennzeichnung | bleibt |
+| Störung zwischen zwei Abos | nichts gelöscht, der zweite Anlauf beendet den Rest |
+| Abo-Kasse erst nach dem Löschen bezahlt | Abo endet, für den Betreiber vermerkt; scheitert das Beenden, wiederholt Stripe |
+| Einmalkasse erst nach dem Löschen bezahlt | bei uns und bei Stripe vermerkt, keine Erstattung von selbst |
+| Konto eines anderen Projekts im selben Stripe-Konto | Abo bleibt, nur vermerkt |
+| Abbruch beim Anmeldeeintrag, danach gekauft | der Kauf gilt und wird nicht beendet |
+
+**Kleine Lücke, erst mit dem Bezahlen von Belang:** `delete-account` hinterlässt einen Löschvermerk, an dem der Webhook das gelöschte Konto
+erkennt. Lässt der sich gerade nicht schreiben, wird trotzdem gelöscht. Wird danach noch eine offene Kasse bezahlt, läuft dieses Abo weiter
+(gemessen); es steht nur ein Vermerk `billing_without_account` im Protokoll. Vorschlag: bei gesetztem Stripe-Schlüssel abbrechen, wenn der Vermerk
+scheitert, oder den Betreiber diese Vermerke regelmässig ansehen lassen.
+
+**Für die Rechtsprüfung:** Der Löschvermerk entsteht jetzt bei jedem gelöschten Konto. Er enthält einen Fingerabdruck der Kennung, keinen Namen und
+keine Adresse, und bleibt wie das übrige Protokoll 365 Tage.

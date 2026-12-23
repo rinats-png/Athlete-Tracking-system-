@@ -29,8 +29,14 @@ https.createServer({ key: readFileSync('srv.key'), cert: readFileSync('srv.pem')
 https.createServer({ key: readFileSync('srv.key'), cert: readFileSync('srv.pem') }, async (q, a) => {
   const body = String(await lies(q)); ruf.push(`STRIPE ${q.method} ${q.url} ${body.slice(0, 300)}`)
   if (stoer.stripe) return a.writeHead(stoer.stripe, { 'content-type': 'application/json' }).end('{"error":{"message":"gestoert"}}')
+  // Ein Abo ist ein Status oder ein Gegenstand {status, customer, metadata, preis}.
+  const roh = (x) => (typeof abos[x] === 'string' ? { status: abos[x] } : abos[x]); const zeig = (x) => { const o = roh(x); return { id: x, status: o.status, customer: o.customer ?? 'cus_1', metadata: o.metadata ?? {}, items: { data: [{ id: 'si_1', current_period_start: 1766000000, current_period_end: 1797000000, price: { id: o.preis ?? 'price_x', recurring: { interval: 'year' } } }] } } }
+  const st = Object.entries(stoer).find(([k]) => k.startsWith('stripe ') && `${q.method} ${q.url}`.includes(k.slice(7)))
+  if (st) return a.writeHead(st[1], { 'content-type': 'application/json' }).end('{"error":{"message":"gestoert"}}')
+  const kunde = /subscriptions\?customer=([^&]+)/.exec(q.url)?.[1]
+  if (kunde) { if (stoer.kundeWeg) return a.writeHead(400, { 'content-type': 'application/json' }).end('{"error":{"code":"resource_missing","param":"customer"}}'); return a.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ data: Object.keys(abos).map(zeig).filter((s) => s.customer === kunde) })) }
   const id = /subscriptions\/([^/?]+)/.exec(q.url)?.[1]
   if (id && !abos[id]) return a.writeHead(404, { 'content-type': 'application/json' }).end('{"error":{"code":"resource_missing"}}')
-  if (id && q.method === 'DELETE') abos[id] = 'canceled'
-  a.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(id ? { id, status: abos[id], customer: 'cus_1', items: { data: [{ id: 'si_1', current_period_start: 1766000000, current_period_end: 1797000000, price: { id: 'price_x', recurring: { interval: 'year' } } }] } } : { id: 'cs_1', amount_due: 500, url: 'https://nachgestellt.example/kasse' }))
+  if (id && q.method === 'DELETE') { if (typeof abos[id] === 'string') abos[id] = 'canceled'; else abos[id].status = 'canceled' }
+  a.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(id ? zeig(id) : { id: 'cs_1', amount_due: 500, url: 'https://nachgestellt.example/kasse' }))
 }).listen(443, GW)
