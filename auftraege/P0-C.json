@@ -44,7 +44,8 @@
   "src/lib/store/withdrawnCopies.ts",
   "src/lib/supabase/healthMetaRow.ts",
   "src/lib/supabase/healthPerson.ts",
-  "src/lib/supabase/healthRun.ts"
+  "src/lib/supabase/healthRun.ts",
+  "tests/alteAppAktualisiert.spec.ts"
  ],
  "haengtAb": [
   "P0-S1"
