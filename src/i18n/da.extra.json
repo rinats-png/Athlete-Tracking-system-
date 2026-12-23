@@ -2012,7 +2012,7 @@
       "spikeAtLeast": "Denne uge ligger mindst {{pct}} % over din sædvanlige uge (kun registrerede dage) — mere end de {{threshold}} %, hvorfra KYDON gør opmærksom på det. En anledning til at kigge, ikke et udsagn om risiko.",
       "spike": "Denne uge ligger {{pct}} % over din sædvanlige uge — mere end de {{threshold}} %, hvorfra KYDON gør opmærksom på det. En anledning til at se efter, intet udsagn om risiko.",
       "vsTypical": "Mod din sædvanlige uge: {{pct}} %.",
-      "method": "Monotoni = gennemsnit af dagsbelastningerne / deres spredning (kun når alle syv dage er kendt; under 5 % spredning ingen værdi, KYDON-regel); strain = ugebelastning × monotoni. Rådets tærskel på 30 % er fastsat af KYDON, ikke en grænse fra litteraturen."
+      "method": "Monotoni = gennemsnit af dagsbelastningerne / deres spredning (kun når alle syv dage er kendt; under 5 % spredning ingen værdi, KYDON-regel); strain = ugebelastning × monotoni (beregnet med den uafrundede monotoni). Rådets tærskel på 30 % er fastsat af KYDON, ikke en grænse fra litteraturen."
     }
   },
   "durability": {
@@ -7462,7 +7462,7 @@
       "note": "Arbejdsintervaller fra Master-specifikationen Fuel Management v2.0, overført fra konsensusartiklerne til disciplinen og ikke kontrolleret mod primærteksten. Hver regel har sit evidensobjekt; uden regel viser appen intet."
     },
     "load_monotony": {
-      "formula": "Pasbelastning = varighed (min) × pas-RPE; monotoni = gennemsnit af dagsbelastningerne / standardafvigelse over 7 dage (alle syv dage, ellers ingen værdi); strain = ugebelastning × monotoni. En dag uden pas tæller kun som udtrykkeligt sat hviledag uden træning eller aktivitet",
+      "formula": "Pasbelastning = varighed (min) × pas-RPE; monotoni = gennemsnit af dagsbelastningerne / standardafvigelse over 7 dage (alle syv dage, ellers ingen værdi); strain = ugebelastning × monotoni (beregnet med den uafrundede monotoni). En dag uden pas tæller kun som udtrykkeligt sat hviledag uden træning eller aktivitet",
       "note": "Dagbogen kræver alle syv dage med registrering og fuldstændig RPE: en manglende dag er ikke en hviledag, en hviledag tæller kun, når den er sat udtrykkeligt. Løbeanalysen bruger pulsbaseret belastning; også dér er en dag uden aktivitet kun en hviledag, hvis den står som sådan i dagbogen. KYDON-regel, ikke videnskabeligt efterprøvet: varierer dagene mindre end 5 % af gennemsnittet, er der ingen værdi. Standardafvigelse med n; kilden fastlægger det ikke. Foster angiver ingen generelle grænser, kun individuelt genkendelige.",
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115"
     },
@@ -7758,7 +7758,7 @@
     "done_one": "{{count}} hviledag indført.",
     "done_other": "{{count}} hviledage indført.",
     "undo": "Fortryd",
-    "declared": "Registrerede hviledage",
+    "declared": "Registrerede hviledage fra de seneste 92 dage. Vælg perioden ovenfor for ældre.",
     "remove": "Fjern",
     "removeDay": "Fjern hviledag: {{date}}"
   },

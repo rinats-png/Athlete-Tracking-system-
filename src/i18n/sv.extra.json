@@ -2012,7 +2012,7 @@
       "spikeAtLeast": "Den här veckan ligger minst {{pct}} % över din vanliga vecka (bara registrerade dagar) — mer än de {{threshold}} % då KYDON påpekar det. Ett skäl att titta närmare, inget påstående om risk.",
       "spike": "Den här veckan ligger {{pct}} % över din vanliga vecka — mer än de {{threshold}} % från vilka KYDON flaggar. En anledning att titta närmare, ingen utsaga om risk.",
       "vsTypical": "Mot din vanliga vecka: {{pct}} %.",
-      "method": "Monotoni = medelvärdet av dagsbelastningarna / spridningen (bara när alla sju dagar är kända; under 5 % spridning inget värde, KYDON-regel); strain = veckobelastning × monotoni. Tröskeln 30 % är fastställd av KYDON, inte en gräns ur litteraturen."
+      "method": "Monotoni = medelvärdet av dagsbelastningarna / spridningen (bara när alla sju dagar är kända; under 5 % spridning inget värde, KYDON-regel); strain = veckobelastning × monotoni (beräknat med den oavrundade monotonin). Tröskeln 30 % är fastställd av KYDON, inte en gräns ur litteraturen."
     }
   },
   "durability": {
@@ -7462,7 +7462,7 @@
       "note": "Arbetsintervall från Master-specifikationen Fuel Management v2.0, överförda från konsensusartiklarna till disciplinen och inte kontrollerade mot primärtexten. Varje regel har sitt evidensobjekt; utan regel visar appen ingenting."
     },
     "load_monotony": {
-      "formula": "Passbelastning = tid (min) × pass-RPE; monotoni = medelvärdet av dagsbelastningarna / standardavvikelsen över 7 dagar (alla sju dagar, annars inget värde); strain = veckobelastning × monotoni. En dag utan pass räknas bara som uttryckligen angiven vilodag utan träning eller aktivitet",
+      "formula": "Passbelastning = tid (min) × pass-RPE; monotoni = medelvärdet av dagsbelastningarna / standardavvikelsen över 7 dagar (alla sju dagar, annars inget värde); strain = veckobelastning × monotoni (beräknat med den oavrundade monotonin). En dag utan pass räknas bara som uttryckligen angiven vilodag utan träning eller aktivitet",
       "note": "Dagboken kräver alla sju dagar med post och fullständig RPE: en saknad dag är inte en vilodag, en vilodag räknas bara när den är uttryckligen angiven. Löpanalysen använder pulsbaserad belastning; även där är en dag utan aktivitet en vilodag bara om den står så i dagboken. KYDON-regel, inte vetenskapligt granskad: varierar dagarna mindre än 5 % av medelvärdet finns inget värde. Standardavvikelse med n; källan fastställer inte detta. Foster anger inga allmänna gränser, bara individuellt igenkännbara.",
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115"
     },
@@ -7758,7 +7758,7 @@
     "done_one": "{{count}} vilodag införd.",
     "done_other": "{{count}} vilodagar införda.",
     "undo": "Ångra",
-    "declared": "Registrerade vilodagar",
+    "declared": "Registrerade vilodagar de senaste 92 dagarna. Välj perioden ovan för äldre.",
     "remove": "Ta bort",
     "removeDay": "Ta bort vilodag: {{date}}"
   },

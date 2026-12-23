@@ -2012,7 +2012,7 @@
       "spikeAtLeast": "Esta semana está al menos un {{pct}} % por encima de tu semana habitual (solo días registrados), más del {{threshold}} % a partir del cual KYDON lo señala. Un motivo para mirar, no una afirmación sobre el riesgo.",
       "spike": "Esta semana está un {{pct}} % por encima de tu semana habitual — más que el {{threshold}} % a partir del cual KYDON lo señala. Un motivo para mirar, sin afirmación sobre el riesgo.",
       "vsTypical": "Frente a tu semana habitual: {{pct}} %.",
-      "method": "Monotonía = media de las cargas diarias / su dispersión (solo si se conocen los siete días; por debajo del 5 % de dispersión no hay valor, regla de KYDON); strain = carga semanal × monotonía. El umbral del 30 % lo fija KYDON, no es un límite de la literatura."
+      "method": "Monotonía = media de las cargas diarias / su dispersión (solo si se conocen los siete días; por debajo del 5 % de dispersión no hay valor, regla de KYDON); strain = carga semanal × monotonía (calculado con la monotonía sin redondear). El umbral del 30 % lo fija KYDON, no es un límite de la literatura."
     }
   },
   "durability": {
@@ -7462,7 +7462,7 @@
       "note": "Intervalos de trabajo de la especificación maestra Fuel Management v2.0, trasladados de los documentos de consenso a la disciplina y no comprobados en el texto primario. Cada regla lleva su objeto de evidencia; sin regla, la aplicación no muestra nada."
     },
     "load_monotony": {
-      "formula": "Carga de sesión = duración (min) × RPE de la sesión; monotonía = media de las cargas diarias / desviación típica en 7 días (los siete días, si no, sin valor); strain = carga semanal × monotonía. Un día sin sesión solo cuenta como día de descanso marcado expresamente, sin entrenamiento ni actividad",
+      "formula": "Carga de sesión = duración (min) × RPE de la sesión; monotonía = media de las cargas diarias / desviación típica en 7 días (los siete días, si no, sin valor); strain = carga semanal × monotonía (calculado con la monotonía sin redondear). Un día sin sesión solo cuenta como día de descanso marcado expresamente, sin entrenamiento ni actividad",
       "note": "El diario necesita los siete días con registro y RPE completo: un día que falta no es un día de descanso, un día de descanso solo cuenta si se marca expresamente. El análisis de carrera usa la carga basada en el pulso; también ahí un día sin actividad solo es un día de descanso si consta como tal en el diario. Regla de KYDON, sin revisión científica: si los días varían menos del 5 % de la media, no hay valor. Desviación típica con n; la fuente no lo fija. Foster no da límites generales, solo reconocibles de forma individual.",
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115"
     },
@@ -7758,7 +7758,7 @@
     "done_one": "{{count}} día de descanso anotado.",
     "done_other": "{{count}} días de descanso anotados.",
     "undo": "Deshacer",
-    "declared": "Días de descanso registrados",
+    "declared": "Días de descanso registrados de los últimos 92 días. Para los anteriores, elige el periodo arriba.",
     "remove": "Quitar",
     "removeDay": "Quitar día de descanso: {{date}}"
   },

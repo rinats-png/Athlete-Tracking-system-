@@ -98,7 +98,7 @@ test('N7: Kohlenhydrate je Stunde werden ungerundet gegen die Spanne gestellt', 
 })
 
 test('N8: Strain rechnet mit der ungerundeten Monotonie', () => {
-  const diary = [60, 480, 300, 0, 420, 90, 600].map((au, i) => ({ day: `2026-01-0${i + 1}`, sessions: au ? [{ id: `s${i}`, durationMin: au, rpe: 1 }] : [] })) as never
+  const diary = [60, 480, 300, 0, 420, 90, 600].map((au, i) => ({ day: `2026-01-0${i + 1}`, sessions: au ? [{ id: `s${i}`, durationMin: au, rpe: 1 }] : [], restDay: !au })) as never
   const s = loadSummary(diary, '2026-01-07')
   expect(s.strain.value).toBe(2520)
   expect(s.monotony.value).toBe(1.29)

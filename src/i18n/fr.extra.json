@@ -2012,7 +2012,7 @@
       "spikeAtLeast": "Cette semaine dépasse d’au moins {{pct}} % ta semaine habituelle (jours saisis uniquement) — plus que les {{threshold}} % à partir desquels KYDON le signale. Une raison de regarder, pas un jugement sur le risque.",
       "spike": "Cette semaine est {{pct}} % au-dessus de ta semaine habituelle — plus que les {{threshold}} % à partir desquels KYDON le signale. Une occasion de regarder, aucune affirmation sur un risque.",
       "vsTypical": "Par rapport à ta semaine habituelle : {{pct}} %.",
-      "method": "Monotonie = moyenne des charges quotidiennes / leur dispersion (seulement si les sept jours sont connus ; sous 5 % de dispersion, aucune valeur, règle KYDON) ; strain = charge hebdomadaire × monotonie. Le seuil de 30 % est fixé par KYDON, ce n’est pas une limite issue de la littérature."
+      "method": "Monotonie = moyenne des charges quotidiennes / leur dispersion (seulement si les sept jours sont connus ; sous 5 % de dispersion, aucune valeur, règle KYDON) ; strain = charge hebdomadaire × monotonie (calculé avec la monotonie non arrondie). Le seuil de 30 % est fixé par KYDON, ce n’est pas une limite issue de la littérature."
     }
   },
   "durability": {
@@ -7462,7 +7462,7 @@
       "note": "Plages de travail de la spécification maîtresse Fuel Management v2.0, transposées des textes de consensus à la discipline et non vérifiées sur le texte primaire. Chaque règle porte son objet de preuve ; sans règle, l’application n’affiche rien."
     },
     "load_monotony": {
-      "formula": "Charge de séance = durée (min) × RPE de séance ; monotonie = moyenne des charges quotidiennes / écart type sur 7 jours (les sept jours, sinon aucune valeur) ; strain = charge hebdomadaire × monotonie. Un jour sans séance ne compte que comme jour de repos indiqué expressément, sans entraînement ni activité",
+      "formula": "Charge de séance = durée (min) × RPE de séance ; monotonie = moyenne des charges quotidiennes / écart type sur 7 jours (les sept jours, sinon aucune valeur) ; strain = charge hebdomadaire × monotonie (calculé avec la monotonie non arrondie). Un jour sans séance ne compte que comme jour de repos indiqué expressément, sans entraînement ni activité",
       "note": "Le journal exige les sept jours avec saisie et RPE complet : un jour manquant n’est pas un jour de repos, un jour de repos ne compte que s’il est indiqué expressément. L’analyse de course utilise la charge fondée sur la fréquence cardiaque  ; là aussi, un jour sans activité n’est un jour de repos que s’il figure comme tel dans le journal. Règle KYDON, non vérifiée scientifiquement : si les jours varient de moins de 5 % de la moyenne, il n’y a aucune valeur. Écart type avec n ; la source ne le précise pas. Foster ne donne aucune limite générale, seulement des limites reconnaissables individuellement.",
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115"
     },
@@ -7758,7 +7758,7 @@
     "done_one": "{{count}} jour de repos noté.",
     "done_other": "{{count}} jours de repos notés.",
     "undo": "Annuler",
-    "declared": "Jours de repos enregistrés",
+    "declared": "Jours de repos enregistrés des 92 derniers jours. Pour les plus anciens, choisis la période ci-dessus.",
     "remove": "Retirer",
     "removeDay": "Retirer le jour de repos : {{date}}"
   },

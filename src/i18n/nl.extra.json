@@ -2012,7 +2012,7 @@
       "spikeAtLeast": "Deze week ligt minstens {{pct}} % boven je gebruikelijke week (alleen ingevoerde dagen) — meer dan de {{threshold}} % waarbij KYDON erop wijst. Een reden om te kijken, geen uitspraak over risico.",
       "spike": "Deze week ligt {{pct}} % boven je gebruikelijke week — meer dan de {{threshold}} % vanaf waar KYDON erop wijst. Een aanleiding om te kijken, geen uitspraak over risico.",
       "vsTypical": "T.o.v. je gebruikelijke week: {{pct}} %.",
-      "method": "Monotonie = gemiddelde van de dagbelastingen / de spreiding (alleen als alle zeven dagen bekend zijn; onder 5 % spreiding geen waarde, KYDON-regel); strain = weekbelasting × monotonie. De drempel van 30 % is door KYDON vastgesteld, geen grens uit de literatuur."
+      "method": "Monotonie = gemiddelde van de dagbelastingen / de spreiding (alleen als alle zeven dagen bekend zijn; onder 5 % spreiding geen waarde, KYDON-regel); strain = weekbelasting × monotonie (berekend met de niet-afgeronde monotonie). De drempel van 30 % is door KYDON vastgesteld, geen grens uit de literatuur."
     }
   },
   "durability": {
@@ -7462,7 +7462,7 @@
       "note": "Werkmarges uit de Master-specificatie Fuel Management v2.0, uit de consensusartikelen naar de discipline overgezet en niet aan de primaire tekst getoetst. Elke regel draagt haar bewijsobject; zonder regel toont de app niets."
     },
     "load_monotony": {
-      "formula": "Sessiebelasting = duur (min) × sessie-RPE; monotonie = gemiddelde van de dagbelastingen / standaarddeviatie over 7 dagen (alle zeven dagen, anders geen waarde); strain = weekbelasting × monotonie. Een dag zonder sessie telt alleen als uitdrukkelijk ingestelde rustdag zonder training of activiteit",
+      "formula": "Sessiebelasting = duur (min) × sessie-RPE; monotonie = gemiddelde van de dagbelastingen / standaarddeviatie over 7 dagen (alle zeven dagen, anders geen waarde); strain = weekbelasting × monotonie (berekend met de niet-afgeronde monotonie). Een dag zonder sessie telt alleen als uitdrukkelijk ingestelde rustdag zonder training of activiteit",
       "note": "Het dagboek vraagt alle zeven dagen met invoer en volledige RPE: een ontbrekende dag is geen rustdag, een rustdag telt alleen als die uitdrukkelijk is ingesteld. De loopanalyse gebruikt de op hartslag gebaseerde belasting; ook daar is een dag zonder activiteit alleen een rustdag als die zo in het dagboek staat. KYDON-regel, niet wetenschappelijk getoetst: variëren de dagen minder dan 5 % van het gemiddelde, dan is er geen waarde. Standaarddeviatie met n; de bron legt dat niet vast. Foster noemt geen algemene grenzen, alleen individueel herkenbare.",
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115"
     },
@@ -7758,7 +7758,7 @@
     "done_one": "{{count}} rustdag genoteerd.",
     "done_other": "{{count}} rustdagen genoteerd.",
     "undo": "Ongedaan maken",
-    "declared": "Genoteerde rustdagen",
+    "declared": "Genoteerde rustdagen van de laatste 92 dagen. Kies voor oudere de periode hierboven.",
     "remove": "Intrekken",
     "removeDay": "Rustdag intrekken: {{date}}"
   },

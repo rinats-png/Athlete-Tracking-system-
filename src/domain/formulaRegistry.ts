@@ -246,7 +246,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'load_monotony',
     source: 'published',
-    formula: 'Session-Last = Dauer (min) × Session-RPE; Monotonie = Mittel der Tageslasten / Standardabweichung über 7 Tage (alle sieben Tage, sonst kein Wert); Strain = Wochenlast × Monotonie. Ein Tag ohne Einheit zählt nur als ausdrücklich gesetzter Ruhetag ohne Training oder Aktivität',
+    formula: 'Session-Last = Dauer (min) × Session-RPE; Monotonie = Mittel der Tageslasten / Standardabweichung über 7 Tage (alle sieben Tage, sonst kein Wert); Strain = Wochenlast × Monotonie (mit der ungerundeten Monotonie gerechnet). Ein Tag ohne Einheit zählt nur als ausdrücklich gesetzter Ruhetag ohne Training oder Aktivität',
     reference: 'Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115',
     note: 'Im Tagebuch braucht es alle sieben Tage mit Eintrag und vollständigem RPE: ein fehlender Tag ist kein Ruhetag, ein Ruhetag zählt nur, wenn er ausdrücklich gesetzt ist. Die Lauf-Auswertung nutzt die pulsbasierte Last; auch dort ist ein Tag ohne Aktivität nur dann ein Ruhetag, wenn er im Tagebuch als solcher steht. KYDON-Regel, nicht wissenschaftlich geprüft: streuen die Tage um weniger als 5 % des Mittels, gibt es keinen Wert. Standardabweichung durch n; die Quelle legt das nicht fest. Foster nennt keine allgemeinen Grenzwerte, nur individuell erkennbare.',
   },

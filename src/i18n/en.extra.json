@@ -2012,7 +2012,7 @@
       "spikeAtLeast": "This week is at least {{pct}} % above your usual week (recorded days only) — more than the {{threshold}} % from which KYDON points it out. A reason to take a look, not a statement about risk.",
       "spike": "This week is {{pct}} % above your typical week — more than the {{threshold}} % from which KYDON flags it. A reason to take a look, no statement about risk.",
       "vsTypical": "Against your typical week: {{pct}} %.",
-      "method": "Monotony = mean of daily loads / their scatter (only when all seven days are known; below 5 % scatter no value, KYDON rule); strain = weekly load × monotony. The hint threshold of 30 % is set by KYDON, not a limit from the literature."
+      "method": "Monotony = mean of daily loads / their scatter (only when all seven days are known; below 5 % scatter no value, KYDON rule); strain = weekly load × monotony (calculated with the unrounded monotony). The hint threshold of 30 % is set by KYDON, not a limit from the literature."
     }
   },
   "durability": {
@@ -7462,7 +7462,7 @@
       "note": "Working ranges of the Master Specification Fuel Management v2.0, transferred from the consensus papers to the discipline and not checked against the primary text. Each rule carries its evidence record; without a rule the app shows nothing."
     },
     "load_monotony": {
-      "formula": "Session load = duration (min) × session RPE; monotony = mean of daily loads / standard deviation over 7 days (all seven days, otherwise no value); strain = weekly load × monotony. A day without a session counts only as an explicitly set rest day without training or activity",
+      "formula": "Session load = duration (min) × session RPE; monotony = mean of daily loads / standard deviation over 7 days (all seven days, otherwise no value); strain = weekly load × monotony (calculated with the unrounded monotony). A day without a session counts only as an explicitly set rest day without training or activity",
       "note": "The diary needs all seven days with an entry and complete RPE: a missing day is not a rest day; a rest day counts only when it is set explicitly. The running analysis uses heart-rate based load; there too, a day without activity is a rest day only if the diary records it as one. KYDON rule, not scientifically reviewed: if the days vary by less than 5 % of the mean, there is no value. Standard deviation with n; the source does not specify this. Foster gives no general limits, only individually recognisable ones.",
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115"
     },
@@ -7758,7 +7758,7 @@
     "done_one": "{{count}} rest day entered.",
     "done_other": "{{count}} rest days entered.",
     "undo": "Undo",
-    "declared": "Recorded rest days",
+    "declared": "Recorded rest days of the last 92 days. For older ones, choose the period above.",
     "remove": "Remove",
     "removeDay": "Remove rest day: {{date}}"
   },

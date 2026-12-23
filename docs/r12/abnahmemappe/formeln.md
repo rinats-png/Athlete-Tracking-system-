@@ -314,7 +314,7 @@ Prüfer/in: ______________ Datum: __________
 
 Ausführlich in [messgenauigkeit-belastung.md](messgenauigkeit-belastung.md#m4).
 
-- **Rechnung:** sRPE = Dauer × RPE (Foster et al. 2001, PMID 11708692); Monotonie = Mittel/SD, Strain = Wochenlast × Monotonie (Foster 1998, PMID 9662690); A:C beschreibend ohne Ampel; Lastsprung > 30 % gegen vier Wochen (C).
+- **Rechnung:** sRPE = Dauer × RPE (Foster et al. 2001, PMID 11708692); Monotonie = Mittel/SD, Strain = Wochenlast × Monotonie (mit der ungerundeten Monotonie gerechnet) (Foster 1998, PMID 9662690); A:C beschreibend ohne Ampel; Lastsprung > 30 % gegen vier Wochen (C).
 - **Nachrechnung:** `tests/sportwissenschaft-r12.spec.ts:210`: dieselben Lasten (28 Tage je 10, 7 Tage je 20) ergeben entkoppelt (Läufe, `runMetrics.ts:270`) 2,0 und gekoppelt (Tagebuch, `diary.ts:147`) 1,6. `:220`: Monotonie mit SD durch n; mit n − 1 wäre sie um den Faktor √(6/7) kleiner.
 - **Befund:** zwei verschiedene Zahlen unter demselben Namen; SD-Wahl ist eine Festlegung.
 - **Offene Frage:** eine Definition für beide Stellen (Vorschlag: entkoppelt, weil die gekoppelte Form den Quotienten künstlich Richtung 1 zieht; Lolli 2019)?

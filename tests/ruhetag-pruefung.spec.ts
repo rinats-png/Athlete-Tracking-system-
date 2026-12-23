@@ -59,6 +59,7 @@ test('bestätigte Ruhetage lassen sich einzeln zurücknehmen, auch nach dem Neul
   await page.reload({ waitUntil: 'domcontentloaded' })
   const panel = await sammel(page)
   await expect(panel.getByRole('listitem')).toHaveCount(2)
+  await expect(panel).toContainText('der letzten 92 Tage. Für ältere den Zeitraum oben wählen.')
   const eins = (await tagebuch(page)).find((e) => e.day === iso(1)) as Tag & { id: string }
   for (const n of [3, 1]) await panel.locator(`li[data-day="${iso(n)}"]`).getByRole('button', { name: /Ruhetag zurücknehmen/ }).click()
   await expect(panel.getByRole('listitem')).toHaveCount(0)

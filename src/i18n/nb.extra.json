@@ -2012,7 +2012,7 @@
       "spikeAtLeast": "Denne uken ligger minst {{pct}} % over din vanlige uke (bare registrerte dager) — mer enn de {{threshold}} % der KYDON gjør oppmerksom på det. En grunn til å se nærmere, ikke en påstand om risiko.",
       "spike": "Denne uken ligger {{pct}} % over din vanlige uke — mer enn de {{threshold}} % der KYDON gir en merknad. En anledning til å se nærmere, ingen uttalelse om risiko.",
       "vsTypical": "Mot din vanlige uke: {{pct}} %.",
-      "method": "Monotoni = gjennomsnitt av dagsbelastningene / spredningen (bare når alle sju dager er kjent; under 5 % spredning ingen verdi, KYDON-regel); strain = ukesbelastning × monotoni. Terskelen på 30 % er satt av KYDON, ikke en grense fra litteraturen."
+      "method": "Monotoni = gjennomsnitt av dagsbelastningene / spredningen (bare når alle sju dager er kjent; under 5 % spredning ingen verdi, KYDON-regel); strain = ukesbelastning × monotoni (beregnet med den uavrundede monotonien). Terskelen på 30 % er satt av KYDON, ikke en grense fra litteraturen."
     }
   },
   "durability": {
@@ -7462,7 +7462,7 @@
       "note": "Arbeidsintervaller fra Master-spesifikasjonen Fuel Management v2.0, overført fra konsensusartiklene til disiplinen og ikke kontrollert mot primærteksten. Hver regel har sitt evidensobjekt; uten regel viser appen ingenting."
     },
     "load_monotony": {
-      "formula": "Øktbelastning = varighet (min) × økt-RPE; monotoni = gjennomsnitt av dagsbelastningene / standardavvik over 7 dager (alle sju dager, ellers ingen verdi); strain = ukesbelastning × monotoni. En dag uten økt teller bare som uttrykkelig satt hviledag uten trening eller aktivitet",
+      "formula": "Øktbelastning = varighet (min) × økt-RPE; monotoni = gjennomsnitt av dagsbelastningene / standardavvik over 7 dager (alle sju dager, ellers ingen verdi); strain = ukesbelastning × monotoni (beregnet med den uavrundede monotonien). En dag uten økt teller bare som uttrykkelig satt hviledag uten trening eller aktivitet",
       "note": "Dagboken krever alle sju dager med oppføring og fullstendig RPE: en manglende dag er ikke en hviledag, en hviledag teller bare når den er satt uttrykkelig. Løpsanalysen bruker pulsbasert belastning; også der er en dag uten aktivitet bare en hviledag når den står slik i dagboken. KYDON-regel, ikke vitenskapelig vurdert: varierer dagene med mindre enn 5 % av gjennomsnittet, finnes det ingen verdi. Standardavvik med n; kilden fastsetter ikke dette. Foster oppgir ingen generelle grenser, bare individuelt gjenkjennelige.",
       "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115"
     },
@@ -7758,7 +7758,7 @@
     "done_one": "{{count}} hviledag ført.",
     "done_other": "{{count}} hviledager ført.",
     "undo": "Angre",
-    "declared": "Registrerte hviledager",
+    "declared": "Registrerte hviledager de siste 92 dagene. Velg perioden over for eldre.",
     "remove": "Fjern",
     "removeDay": "Fjern hviledag: {{date}}"
   },
