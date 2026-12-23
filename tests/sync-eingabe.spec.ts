@@ -123,7 +123,7 @@ test.describe('Fenster des früheren Kontos', () => {
   async function door(context: BrowserContext) {
     const page = await context.newPage()
     await page.addInitScript(() => sessionStorage.setItem('geraet', '1'))
-    await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
+    await page.goto('/icon-192.png', { waitUntil: 'domcontentloaded' })
     return page
   }
   const cover = (page: Page) => page.getByTestId('window-cover')

@@ -67,7 +67,7 @@ test('gelöscht und weitergegangen, noch keine Minute und kein Satz: die Einheit
 
 test('drei Stunden vergessen, bevor eine Minute oder ein Satz erfasst war: die Einheit endet mit einem Hinweis', async ({ browser }) => {
   const { page } = await running(browser)
-  await page.goto('/third-party-notices.txt')
+  await page.goto('/icon-192.png')
   await earlier(page, 4 * 3_600_000)
   await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
   await expect.poll(() => active(page), { timeout: 15_000 }).toBeNull()
@@ -111,7 +111,7 @@ test('drei Fenster: erst wenn auch das letzte Bea nicht mehr zeigt, wird ihre Ei
 for (const [was, alt] of [['läuft gerade', 0], ['liegt seit vier Stunden', 4 * 3_600_000]] as const) {
   test(`der Bestand stammt aus einer neueren Fassung, die Einheit ${was}: sie bleibt`, async ({ browser }) => {
     const { page } = await running(browser)
-    await page.goto('/third-party-notices.txt')
+    await page.goto('/icon-192.png')
     if (alt) await earlier(page, alt)
     await page.evaluate(() => localStorage.setItem('kydon.data.v1', JSON.stringify({ ...JSON.parse(localStorage.getItem('kydon.data.v1')!), version: 999 })))
     await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
@@ -123,7 +123,7 @@ for (const [was, alt] of [['läuft gerade', 0], ['liegt seit vier Stunden', 4 * 
 
 test('der Bestand lässt sich nicht lesen: die Einheit bleibt', async ({ browser }) => {
   const { page } = await running(browser)
-  await page.goto('/third-party-notices.txt')
+  await page.goto('/icon-192.png')
   await page.evaluate(() => { localStorage.setItem('kydon.data.v1', '{kaputt'); indexedDB.deleteDatabase('kydon') })
   await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
   await page.waitForTimeout(6_000)
@@ -133,7 +133,7 @@ test('der Bestand lässt sich nicht lesen: die Einheit bleibt', async ({ browser
 test('die Sicherung lässt sich nicht schreiben: die Einheit bleibt liegen', async ({ browser }) => {
   const { server, page } = await running(browser)
   await buried(page, server)
-  await page.goto('/third-party-notices.txt')
+  await page.goto('/icon-192.png')
   await earlier(page, 0)
   await page.evaluate(([key, ms]) => {
     const w = JSON.parse(localStorage.getItem(key)!) as { startedAt: number }

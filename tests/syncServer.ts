@@ -48,6 +48,9 @@ const asStored = (row: Row): Row => Object.fromEntries(Object.entries(row).map((
 const ECHT = process.env.KYDON_ECHTER_SERVER
 let horcht: Server | null = null
 let aktiv: FakeServer | null = null
+/** Zwei Geräte eines Falls können zwei Dienste haben: jedes Konto fragt den, an den es zuletzt gehängt wurde. */
+const dienste = new Map<string, FakeServer>()
+let diensteVon = ''
 
 export class FakeServer {
   documents: Row[] = []
@@ -154,7 +157,7 @@ export class FakeServer {
   }
 
   async attach(context: BrowserContext | Page, user = USER) {
-    if (ECHT) return this.serve()
+    if (ECHT) return this.serve(user)
     await context.route('**/*.supabase.co/**', (route) => this.handle(route, user))
   }
 
@@ -163,8 +166,13 @@ export class FakeServer {
    * Playwright-WebKit fängt nichts mehr ab, sobald der Service Worker die Seite steuert. Nur mit einem Arbeiter und
    * einem Bau gegen `https://127.0.0.1:<port>`; Fälle mit eigenen Regeln für `*.supabase.co` greifen hier nicht.
    */
-  private async serve() {
+  private async serve(user: string) {
     aktiv = this
+    const { testId, repeatEachIndex, retry } = test.info()
+    const fall = [testId, repeatEachIndex, retry].join()
+    if (fall !== diensteVon) dienste.clear()
+    diensteVon = fall
+    dienste.set(user, this)
     if (horcht) return
     // Die App nimmt nur https an; das Zertifikat gilt nur für diesen Lauf (`ignoreHTTPSErrors`).
     const ort = mkdtempSync(join(tmpdir(), 'kydon-zert-'))
@@ -182,7 +190,7 @@ export class FakeServer {
           abort: () => void res.destroy(),
         }
         const konto = /stub-([0-9a-f-]{36})/.exec(req.headers.authorization ?? '')?.[1] ?? USER
-        void aktiv!.handle(route as unknown as Route, konto).catch(() => res.destroy())
+        void (dienste.get(konto) ?? aktiv!).handle(route as unknown as Route, konto).catch(() => res.destroy())
       })
     })
     await new Promise<void>((ok) => horcht!.listen(Number(ECHT), '127.0.0.1', ok))

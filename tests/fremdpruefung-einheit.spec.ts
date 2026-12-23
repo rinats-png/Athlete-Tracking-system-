@@ -185,7 +185,7 @@ test('B8 das Fenster ist verdeckt, die Uhr läuft weiter: nach der Rückkehr geh
   const { page, second } = await opened(browser, '/plan/uhr')
   await clock(page)
   await earlier(page, 300_000)
-  const other = await second('/third-party-notices.txt')
+  const other = await second('/icon-192.png')
   const signedIn = (u: string) => other.evaluate((s) => localStorage.setItem('kydon.auth', s), JSON.stringify(stubSession(undefined, u)))
   await signedIn(TRAINER)
   await expect(page.getByTestId('window-cover')).toBeVisible()
@@ -224,7 +224,7 @@ test('B11 (K6 neu gefasst) im verdeckten Fenster des früheren Kontos ist «Kont
   let gerufen = 0
   await context.route('**/functions/v1/delete-account', (r) => { gerufen += 1; return r.abort() })
   await expect(page.getByTestId('delete-account')).toBeVisible()
-  const other = await second('/third-party-notices.txt')
+  const other = await second('/icon-192.png')
   await other.evaluate((s) => localStorage.setItem('kydon.auth', s), JSON.stringify(stubSession(undefined, TRAINER)))
   await expect(page.getByTestId('window-cover')).toBeVisible()
   await expect(page.getByTestId('delete-account')).toBeHidden()

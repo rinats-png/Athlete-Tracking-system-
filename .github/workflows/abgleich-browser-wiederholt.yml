@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [webkit]
+        browser: [webkit, chromium]
         art: [echt]
     steps:
       - uses: actions/checkout@v4
@@ -25,5 +25,5 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: scripts/cloud/bau.sh "$PWD/dist" ${{ matrix.art == 'echt' && 'https://127.0.0.1:54399' || '' }}
-      - run: npx playwright test --config playwright.browser.config.ts tests/abnahme-p0-sync.spec.ts tests/sync-abmelden.spec.ts tests/sync-konflikte.spec.ts -g "nur am Profil weicht|Ungesendetes bleibt als eigene Sicherung" --project=${{ matrix.browser == 'chromium' && 'phone' || 'webkit' }} --repeat-each=1 --workers=1 --retries=0 --trace off
-        env: { KYDON_SPUR: '1', KYDON_DIST: '${{ github.workspace }}/dist', KYDON_ALLE_BROWSER: '1', KYDON_ECHTER_SERVER: "${{ matrix.art == 'echt' && '54399' || '' }}", KYDON_OHNE_SW: "${{ matrix.art == 'ohne-sw' && '1' || '' }}" }
+      - run: npx playwright test --config playwright.browser.config.ts tests/abnahme-p0-sync.spec.ts tests/sync-abmelden.spec.ts tests/sync-konflikte.spec.ts tests/fremdpruefung-einheit.spec.ts -g "nur am Profil weicht|Ungesendetes bleibt als eigene Sicherung|B6 " --project=${{ matrix.browser == 'chromium' && 'phone' || 'webkit' }} --repeat-each=8 --workers=1 --retries=0 --trace off
+        env: { KYDON_DIST: '${{ github.workspace }}/dist', KYDON_ALLE_BROWSER: '1', KYDON_ECHTER_SERVER: "${{ matrix.art == 'echt' && '54399' || '' }}", KYDON_OHNE_SW: "${{ matrix.art == 'ohne-sw' && '1' || '' }}" }

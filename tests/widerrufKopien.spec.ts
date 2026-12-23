@@ -95,7 +95,7 @@ test('in einer älteren Fassung widerrufen: beim nächsten Start gehen die liege
   await page.goto('/hinweise', { waitUntil: 'domcontentloaded' })
   // Hinlegen, während die App nicht läuft: ihr erster Start räumt sonst schon mit. Ihre Datenbank muss er angelegt haben.
   await expect.poll(() => page.evaluate(async () => (await indexedDB.databases()).some((d) => d.name === 'kydon')), { timeout: 15_000 }).toBe(true)
-  await page.goto('/third-party-notices.txt')
+  await page.goto('/icon-192.png')
   await putCopies(page)
   expect((await where(page))[`restore:${AT}`], 'vorher').toEqual(EVERYTHING)
   await page.goto('/hinweise', { waitUntil: 'domcontentloaded' })

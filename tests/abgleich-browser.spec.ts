@@ -13,7 +13,7 @@ import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
  */
 test.beforeEach(() => { test.setTimeout(120_000) })
 
-const STATIC = '/third-party-notices.txt'
+const STATIC = '/icon-192.png'
 const storeOf = (page: Page): Promise<StoredData | null> => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') ?? 'null'))
 const scores = (d: StoredData | null) => (d?.athletes.flatMap((a) => a.results.map((r) => r.score)) ?? []).sort()
 const onServer = (server: FakeServer) => server.documents.filter((d) => d.owner_id === USER && !d.deleted_at).flatMap((d) => (d.document as StoredAthlete).results.map((r) => r.score)).sort()

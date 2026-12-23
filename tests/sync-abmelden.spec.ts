@@ -104,7 +104,7 @@ const unsentCopies = async (page: Page): Promise<StoredData[]> => {
 /** Der Browser räumt den Gerätespeicher, IndexedDB bleibt; angemeldet ist wieder dasselbe Konto. */
 async function evict(page: Page) {
   // Eine Datei ohne App darin: eine laufende schriebe ihren Stand gleich wieder zurück.
-  await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
+  await page.goto('/icon-192.png', { waitUntil: 'domcontentloaded' })
   await page.evaluate(() => {
     for (const key of Object.keys(localStorage)) {
       if (!['kydon.locale', 'kydon.theme', 'kydon.intro', 'kydon.whatsnew.seen', 'kydon.mode', 'kydon.analytics.consent.v1', 'kydon.account.v1', 'kydon.auth'].includes(key)) localStorage.removeItem(key)
@@ -588,7 +588,7 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
 
   test('eine laufende Einheit von A wartet auf A: sie landet weder in der Sicherung noch im Bestand von B', async ({ browser }) => {
     const { page, context, server } = await handedOver(browser)
-    await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
+    await page.goto('/icon-192.png', { waitUntil: 'domcontentloaded' })
     // Vor vier Stunden liegen geblieben: beim nächsten Start sichert die App sie von selbst.
     const at = Date.now() - 4 * 3600_000
     await setKeys(page, { 'kydon.workout.active.v1': JSON.stringify({ v: 1, kind: 'run', title: 'Lauf von A', path: '/plan/lauf', startedAt: at, pausedMs: 0, pausedAt: null, restEnd: null, data: null, lastActiveAt: at + 1_800_000 }) })
@@ -662,7 +662,7 @@ test.describe('Der Browser hat den Gerätespeicher geräumt', () => {
     const server = new FakeServer()
     server.pools = ownPools()
     const { page } = await device(browser, server, emptyData(), {}, TRAINER)
-    await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
+    await page.goto('/icon-192.png', { waitUntil: 'domcontentloaded' })
     // Wie sie Fassungen vor der Besitzermarke ablegten.
     await putBackup(page, { savedAt: '2026-12-20T10:00:00.000Z', data: twoAthletes() })
     await page.evaluate(() => localStorage.removeItem('kydon.data.v1'))
@@ -722,7 +722,7 @@ test.describe('Der Browser hat den Gerätespeicher geräumt', () => {
     const { context, page } = await device(browser, server, twoAthletes())
     // Der erste Abgleich legt alles im Konto ab; der zweite Start findet nur noch Gleiches vor.
     await syncRun(page)
-    await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
+    await page.goto('/icon-192.png', { waitUntil: 'domcontentloaded' })
     await putBackup(page, { savedAt: '2026-12-20T10:00:00.000Z', data: await storeOf(page) })
     await syncRun(page)
     await expect.poll(async () => (await readBackup(page))?.ownership?.user, { timeout: 10_000 }).toBe(USER)
