@@ -1,0 +1,14 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "SRV-1",
+ "titel": "Server: Einwilligung erzwingen und Versionskontrolle (nur isoliert)",
+ "wer": "Supabase",
+ "abnahme": "echte lokale DB, Fremdprüfung",
+ "angelegt": "2026-12-23T17:52Z",
+ "seit": "2026-12-23T17:52Z",
+ "aktiv": "2026-12-23T17:52Z"
+}
