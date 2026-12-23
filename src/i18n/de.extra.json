@@ -6691,8 +6691,9 @@
   "development": {
     "confirmation": {
       "pending": "Bisher zeigt das nur diese eine Messung. Die nächste an einem anderen Tag zeigt, ob sie den Unterschied stützt.",
-      "confirmed": "Auch die nächste Messung liegt deutlich auf derselben Seite, und zusammen ist der Unterschied grösser als deine übliche Schwankung. Das spricht für eine Veränderung, beweist sie aber nicht.",
-      "not_confirmed": "Die nächste Messung bestätigt den Unterschied nicht. Ob sich etwas verändert hat, ist noch offen."
+      "confirmed": "Auch die nächste Messung liegt für sich allein ausserhalb deiner üblichen Schwankung, in derselben Richtung. Das spricht für eine Veränderung, beweist sie aber nicht.",
+      "not_confirmed": "Die nächste Messung liegt für sich allein nicht ausserhalb deiner üblichen Schwankung.",
+      "seeDirection": "Mehr sagt die Richtung der ganzen Messreihe."
     },
     "detection": {
       "title": "Was erkennt der Verlauf, was nicht?",
@@ -6700,7 +6701,7 @@
     },
     "previousConfirmation": {
       "confirmed": "Die Messung davor lag ausserhalb deiner üblichen Schwankung. Diese Messung liegt ebenfalls deutlich auf derselben Seite. Das spricht für eine Veränderung, beweist sie aber nicht.",
-      "not_confirmed": "Die Messung davor lag ausserhalb deiner üblichen Schwankung. Diese Messung bestätigt den Unterschied nicht. Ob sich etwas verändert hat, ist noch offen."
+      "not_confirmed": "Die Messung davor lag ausserhalb deiner üblichen Schwankung, diese für sich allein nicht."
     },
     "deviceMissing": "Gerät nicht angegeben. Ein Gerätewechsel würde hier wie eine Veränderung aussehen. Gib das Gerät künftig bei der Messung an.",
     "literatureMissing": "Für diesen Test gibt es einen veröffentlichten Messfehler. Er gilt hier noch nicht, weil diese Angaben fehlen: {{list}}. Sobald genug eigene Messungen da sind, zählt deine eigene Schwankung.",

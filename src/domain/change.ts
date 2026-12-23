@@ -541,7 +541,7 @@ export function changeReport(results: StoredResult[], result: StoredResult, opti
  *   Richtung über der ganzen Grenze der ersten Meldung (Regel 7: Aussagen über
  *   eine Veränderung nur gegen den Messfehler).
  * - `not_confirmed`: sie tut es nicht.
- * Auch von den Meldungen aus reinem Zufall erfüllen das 14 bis 20 %: Die Texte
+ * Auch von den Meldungen aus reinem Zufall erfüllen das 13 bis 21 %: Die Texte
  * beschreiben deshalb, wo die nächste Messung liegt, und behaupten keinen Beweis.
  */
 export type Confirmation = 'pending' | 'confirmed' | 'not_confirmed'

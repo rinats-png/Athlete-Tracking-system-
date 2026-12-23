@@ -209,6 +209,8 @@ function OwnComparison({ a, option, result }: { a: PerformanceAssessment; option
           {a.confirmation && key === a.reliable.comparedTo && (
             <p className="mt-1 text-[13px] leading-relaxed text-ink" data-testid="development-confirmation" data-state={a.confirmation}>
               {t(`development.confirmation.${a.confirmation}`)}
+              {/* Nur wo unten eine Richtung steht. */}
+              {a.confirmation === 'not_confirmed' && a.tendency && a.best && ` ${t('development.confirmation.seeDirection')}`}
             </p>
           )}
           {literature && (
@@ -260,7 +262,7 @@ function Notes({ a, slug }: { a: PerformanceAssessment; slug: string }) {
   const label = { surface: 'context.surface', equipment: 'context.equipment', timeOfDay: 'context.timeOfDay', trainingStatus: 'context.trainingStatus', temperatureC: 'context.temperature' } as const
   const notes = [
     (a.stage === 'second' || a.stage === 'early') && { id: 'few', text: t('development.few', { count: a.count }) },
-    a.previousConfirmation != null && { id: 'confirmation', text: t(`development.previousConfirmation.${a.previousConfirmation}`) },
+    a.previousConfirmation != null && { id: 'confirmation', text: [t(`development.previousConfirmation.${a.previousConfirmation}`), a.previousConfirmation === 'not_confirmed' && a.tendency && a.best && t('development.confirmation.seeDirection')].filter(Boolean).join(' ') },
     a.deviceMissing && { id: 'device', text: t('development.deviceMissing') },
     a.longGapDays != null && { id: 'gap', text: t('development.longGap', { days: a.longGapDays }) },
     a.conditions.length > 0 && {
