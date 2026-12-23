@@ -8157,12 +8157,6 @@
     "core": "{{measured}} av {{total}} kjernetester målt de siste {{months}} månedene.",
     "tests_one": "{{count}} test målt.",
     "tests_other": "{{count}} tester målt.",
-    "unusable": "{{n}} kan ikke brukes",
-    "otherProcedure": "{{n}} med en annen framgangsmåte",
-    "noRepeat": "{{n}} uten gjentakelse",
-    "stale": "{{n}} for gamle",
-    "noScatter": "{{n}} med ukjent variasjon",
-    "noGroup": "{{n}} uten passende sammenligningsgruppe",
     "rules": "Grensene (to forskjellige dager, den nyeste målingen høyst 120 dager gammel, kan justeres per test) er KYDON-regler uten vitenskapelig kilde."
   }
 }

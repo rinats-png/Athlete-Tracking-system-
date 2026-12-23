@@ -2406,5 +2406,13 @@
   "result": {
     "vsPrevious": "i forhold til forrige måling",
     "vsAverage": "i forhold til gennemsnittet af de {{count}} før"
+  },
+  "basis": {
+    "unusable": "{{n}} kan ikke bruges",
+    "otherProcedure": "{{n}} med en anden fremgangsmåde",
+    "noRepeat": "{{n}} uden gentagelse",
+    "stale": "{{n}} for gamle",
+    "noScatter": "{{n}} med ukendt udsving",
+    "noGroup": "{{n}} uden passende sammenligningsgruppe"
   }
 }

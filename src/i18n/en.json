@@ -2406,5 +2406,13 @@
   "result": {
     "vsPrevious": "compared with the last test",
     "vsAverage": "compared with the average of the {{count}} before"
+  },
+  "basis": {
+    "unusable": "{{n}} not usable",
+    "otherProcedure": "{{n}} with a different procedure",
+    "noRepeat": "{{n}} without a repeat",
+    "stale": "{{n}} too old",
+    "noScatter": "{{n}} with unknown variation",
+    "noGroup": "{{n}} without a matching comparison group"
   }
 }

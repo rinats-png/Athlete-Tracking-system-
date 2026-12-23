@@ -2406,5 +2406,13 @@
   "result": {
     "vsPrevious": "zur letzten Messung",
     "vsAverage": "zum Mittel der {{count}} davor"
+  },
+  "basis": {
+    "unusable": "{{n}} nicht verwertbar",
+    "otherProcedure": "{{n}} nach anderem Verfahren",
+    "noRepeat": "{{n}} ohne Wiederholung",
+    "stale": "{{n}} zu alt",
+    "noScatter": "{{n}} mit unbekannter Schwankung",
+    "noGroup": "{{n}} ohne passende Vergleichsgruppe"
   }
 }
