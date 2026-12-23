@@ -238,6 +238,8 @@ export interface DailySeries {
   form: number[]
 }
 
+const FORM_MIN_DAYS = 28
+
 /** Tageslast, Fitness (42 Tage), Ermüdung (7 Tage). Start: Mittel der ersten 28 Tage. */
 export function dailySeries(acts: StoredActivity[], p: LoadParams, today: string): DailySeries | null {
   if (acts.length === 0) return null
@@ -503,8 +505,8 @@ export function intensity(acts: StoredActivity[], today: string, thr: number | n
   const within = (a: StoredActivity, days: number) => diffDays(today, a.day) >= 0 && diffDays(today, a.day) < days
   const bounds = thr ? zoneBounds(thr) : null
   const zm: [number, number, number, number, number] = [0, 0, 0, 0, 0]
-  const runs12m = acts.filter((a) => isRunOrTrail(a) && within(a, 365))
-  if (bounds) for (const a of runs12m) if (a.avgHr != null && seconds(a)) zm[zoneOf(a.avgHr, bounds) - 1] += seconds(a)! / 60
+  const runs12w = acts.filter((a) => isRunOrTrail(a) && within(a, 84))
+  if (bounds) for (const a of runs12w) if (a.avgHr != null && seconds(a)) zm[zoneOf(a.avgHr, bounds) - 1] += seconds(a)! / 60
   const total = zm.reduce((x, y) => x + y, 0)
   const races = new Set(raceActivities(acts, today).map((a) => a.id))
   const easy = acts.filter(
@@ -696,10 +698,11 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     zones: thr ? zoneBounds(thr.hr) : null,
     series,
     estimatedLoadCount: acts.filter((a) => activityLoad(a, { restHr, thresholdHr: thr?.hr ?? null }).estimated).length,
-    form: series
+    // Unter 28 Tagen Verlauf ist der Startwert die Last selbst: keine Form (eigene Grenze).
+    form: series && series.days.length >= FORM_MIN_DAYS
       ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
       : null,
-    ramp: series ? ramp(series) : null,
+    ramp: series && series.days.length >= FORM_MIN_DAYS ? ramp(series) : null,
     acuteChronic: series ? acuteChronic(series) : null,
     monotony: series ? monotony(series) : null,
     weeks: weeklyVolume(acts, today),

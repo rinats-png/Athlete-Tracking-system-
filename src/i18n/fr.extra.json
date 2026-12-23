@@ -2758,7 +2758,7 @@
           "safe": "Prudent"
         },
         "outlookText": "Ton objectif {{target}} comparé à la fourchette {{low}} à {{high}}.",
-        "note": "Les temps sont une fourchette, pas une promesse. Ils supposent un parcours plat, un bon jour et un entraînement adapté ; chaleur, terrain et forme du jour les déplacent."
+        "note": "Les temps sont une fourchette, pas une promesse. Ils supposent un parcours plat, un bon jour et un entraînement adapté ; chaleur, terrain et forme du jour les déplacent. Sur marathon, l’estimation est souvent trop rapide d’au moins 10 minutes chez les coureurs amateurs (Vickers & Vertosick 2016). Une borne de la fourchette vient de ta meilleure course, l’autre, selon Riegel, de la plus longue compétition des douze derniers mois."
       },
       "pace": {
         "title": "Allure à fréquence cardiaque égale",
@@ -2766,7 +2766,7 @@
         "text": "Au début {{first}}, récemment {{last}} par km — à fréquence cardiaque égale.",
         "axis": "min/km",
         "alt": "Allure à fréquence cardiaque égale sur {{n}} sorties",
-        "note": "{{n}} sorties avec arrêts, côtes ou valeurs aberrantes sont écartées. Vent, chaleur et sommeil modifient la fréquence cardiaque ; la tendance est un indice."
+        "note": "{{n}} sorties ne sont pas comptées : sans fréquence cardiaque, moins de 6 ou plus de 25 km, compétitions, séances dures, fort dénivelé ou allure très différente. KYDON ne détecte pas les pauses. Vent, chaleur et sommeil modifient la fréquence cardiaque ; l’évolution est un indice."
       },
       "int": {
         "title": "Intensité",
@@ -2894,7 +2894,7 @@
       },
       "race": {
         "title": "Semi-marathon",
-        "text": "Une fourchette de {{low}} à {{high}}, calculée à partir de ta meilleure sortie."
+        "text": "Une fourchette de {{low}} à {{high}}, calculée à partir de tes meilleures courses."
       },
       "consistency": {
         "title": "Régularité",

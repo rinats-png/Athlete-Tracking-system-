@@ -2758,7 +2758,7 @@
           "safe": "Behoudend"
         },
         "outlookText": "Je doel {{target}} ten opzichte van de marge {{low}} tot {{high}}.",
-        "note": "De tijden zijn een marge, geen belofte. Ze gaan uit van een vlak parcours, een goede dag en passende training; hitte, terrein en dagvorm verschuiven ze."
+        "note": "De tijden zijn een marge, geen belofte. Ze gaan uit van een vlak parcours, een goede dag en passende training; hitte, terrein en dagvorm verschuiven ze. Op de marathon is de schatting bij recreatieve lopers vaak minstens 10 minuten te snel (Vickers & Vertosick 2016). Het ene uiteinde van de bandbreedte komt uit je sterkste loop, het andere volgens Riegel uit de langste wedstrijd van de afgelopen twaalf maanden."
       },
       "pace": {
         "title": "Tempo bij gelijke hartslag",
@@ -2766,7 +2766,7 @@
         "text": "Aan het begin {{first}}, recent {{last}} per km — bij gelijke hartslag.",
         "axis": "min/km",
         "alt": "Tempo bij gelijke hartslag over {{n}} loopjes",
-        "note": "{{n}} loopjes met stops, hellingen of uitschieters blijven buiten beschouwing. Wind, hitte en slaap veranderen de hartslag; het verloop is een aanwijzing."
+        "note": "{{n}} lopen tellen niet mee: zonder hartslag, korter dan 6 of langer dan 25 km, wedstrijden, zware trainingen, veel hoogtemeters of een sterk afwijkend tempo. KYDON herkent geen pauzes. Wind, hitte en slaap veranderen de hartslag; het verloop is een aanwijzing."
       },
       "int": {
         "title": "Intensiteit",
@@ -2894,7 +2894,7 @@
       },
       "race": {
         "title": "Halve marathon",
-        "text": "Een marge van {{low}} tot {{high}}, berekend uit je sterkste loop."
+        "text": "Een bandbreedte van {{low}} tot {{high}}, berekend uit je sterkste lopen."
       },
       "consistency": {
         "title": "Regelmaat",

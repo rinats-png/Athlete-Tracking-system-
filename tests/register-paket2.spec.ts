@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { dailyFuelNeed } from '../src/domain/fueling'
+import { validBeats } from '../src/domain/hrv'
 import { computeRunMetrics, thresholdHr } from '../src/domain/runMetrics'
 import type { StoredActivity, StoredDiaryEntry } from '../src/lib/store/localStore'
 
@@ -26,4 +27,14 @@ test('E8: der angefangene Tag zählt nicht als Ruhetag', () => {
   const ohne = dailyFuelNeed(bisGestern, '2026-12-23', 70)!
   const mit = dailyFuelNeed([...bisGestern, tag('2026-12-23', null)], '2026-12-23', 70)!
   expect(mit.carbsG).toEqual(ohne.carbsG)
+})
+
+test('E4: keine Form aus einer einzigen Einheit', () => {
+  expect(computeRunMetrics([lauf('2026-12-20', 10000, 2400)])!.form).toBeNull()
+  expect(computeRunMetrics([lauf('2026-11-01', 10000, 2400), lauf('2026-12-20', 10000, 2400)])!.form).not.toBeNull()
+})
+
+test('E9: ein falscher erster Schlag verwirft nicht die ganze Messung', () => {
+  const rr = [1500, ...Array.from({ length: 110 }, (_, i) => (i % 2 ? 1020 : 980))]
+  expect(validBeats(rr).filter(Boolean)).toHaveLength(110)
 })

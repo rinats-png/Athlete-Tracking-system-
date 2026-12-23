@@ -647,7 +647,6 @@ test.describe('Puls und Messung', () => {
   })
 
   test('C-14 abweichend (bekannt, formeln #36): erster Ausreisser verwirft alles', () => {
-    test.fail(true, 'Mangel M-C06: erster Schlag als Bezug')
     const rr = [500, ...[...Array(90)].map((_, i) => (i % 2 ? 1020 : 980))]
     const h = analyzeHrv(beats(rr))
     expect(h.valid).toBe(90)
@@ -1168,7 +1167,6 @@ test.describe('Lauf', () => {
   })
 
   test('C-32 abweichend (bekannt, formeln #21): Zonenverteilung nimmt 365 Tage, Text sagt 12 Wochen', () => {
-    test.fail(true, 'Mangel M-C09: Anzeigezeitraum falsch beschrieben')
     const i = rm.intensity([act(add(TODAY, -200), { movingS: 600, avgHr: 140 })], TODAY, 170, 280)
     near(sum(i.zoneMinutes), 0, 0)
   })

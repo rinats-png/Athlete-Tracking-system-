@@ -2758,7 +2758,7 @@
           "safe": "Conservative"
         },
         "outlookText": "Your goal {{target}} compared with the range {{low}} to {{high}}.",
-        "note": "The times are a range, not a promise. They assume flat courses, good days and fitting training; heat, terrain and daily form shift them."
+        "note": "The times are a range, not a promise. They assume flat courses, good days and fitting training; heat, terrain and daily form shift them. For the marathon, the estimate is often at least 10 minutes too fast for recreational runners (Vickers & Vertosick 2016). One end of the range comes from your strongest run, the other from your longest race of the last twelve months (Riegel)."
       },
       "pace": {
         "title": "Pace at the same heart rate",
@@ -2766,7 +2766,7 @@
         "text": "At the start {{first}}, lately {{last}} per km — at the same heart rate.",
         "axis": "min/km",
         "alt": "Pace at the same heart rate over {{n}} runs",
-        "note": "{{n}} runs with stops, climbs or outliers are left out. Wind, heat and sleep change heart rate; the trend is a hint."
+        "note": "{{n}} runs are not counted: no heart rate, under 6 or over 25 km, races, hard sessions, much climbing or a very different pace. KYDON does not detect pauses. Wind, heat and sleep change heart rate; the trend is a hint."
       },
       "int": {
         "title": "Intensity",
@@ -2894,7 +2894,7 @@
       },
       "race": {
         "title": "Half marathon",
-        "text": "A range of {{low}} to {{high}}, calculated from your strongest run."
+        "text": "A range from {{low}} to {{high}}, calculated from your strongest runs."
       },
       "consistency": {
         "title": "Consistency",
