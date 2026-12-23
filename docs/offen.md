@@ -13,9 +13,10 @@ Nur gegen den nachgestellten Server, ein lokales Postgres und den lokalen Stapel
 
 - **Wartet auf die Fremdprüfung:** die Tagesregel in der App (Schema 54). Die Migration `20261223100000_series_day_lists.sql` hat sie nachgeprüft, TR1 ist behoben. **Bis dahin nichts ausliefern und nichts einspielen.** Danach die Migration vor der App, nur nach Freigabe des Betreibers.
 - Behoben: Ein Gerät setzte in 91 von 903 Abfolgen einen Tagebuchwert still zurück ([sync/RESTE-STUFE1.md](sync/RESTE-STUFE1.md)).
-- **Offen, hoch, heute möglicher Verlust, noch nicht begonnen:** S1a (Person anderswo gelöscht: Körperwert mit offener Frage still weg), H1 (Gesundheitseintrag nach verlorener Antwort still weg), L1c (halbe Kontolöschung leert das zweite Gerät still).
-- **Offen:** Ein Körperwert kann bei Störungen still verloren gehen (auch schon vor dem Einbau); Körperwerte brauchen die Tagesregel als eigenen Schritt.
-- Offen: «Aus dem Team entfernt» am echten Stapel rot (20b, 21); klären, ob App oder Prüffall.
+- Behoben, wartet auf die Fremdprüfung: S1a, H1, L1c, der Rückweg geräumter Angaben aus dem Team (TD, TE), der Platzbedarf der Tageslisten (TB-a) und gelöschte Personen bei abgewiesener App-Fassung (426). «Aus dem Team entfernt» (20b, 21) und L1c ohne Migration B auch am echten Stapel grün, das Übrige nur im Nachbau. Tabelle: [sync/UEBERGABE-P0-A2.md](sync/UEBERGABE-P0-A2.md).
+- Offen: L1c mit Migration B am echten Stapel (Entwurf nicht eingespielt), KL-d, H3, H1 bei stehender Uhr; danach Zusammenführen mit `cloud/b-kontosicht`.
+- Offen: Körperwerte haben die Tagesregel noch nicht. Die bekannten Startwerte mit stillem Verlust sind grün; ein eigener Schritt bleibt es.
+- **Entscheidung des Betreibers:** Weist der Server eine alte App ab und hat inzwischen ein anderes Gerät etwas geschrieben, wartet die Löschung einer Person bis zum Aktualisieren, statt Ungesehenes mitzulöschen. Soll das so sein?
 - **Entscheidung des Betreibers:** Trägt eine Trainerin nach einem Widerruf neu Schlaf oder Befinden ein, bleibt es im Konto. Soll das so sein?
 
 ## Stand 23.12., mittags — Widerruf und offene Rückfragen im Abgleich (Zweig `cloud/p0-nachtrag`)

@@ -1,4 +1,4 @@
-# Übergabe P0-A2: Tagesregel eingebaut, vier Befunde offen
+# Übergabe P0-A2: Tagesregel und die vier Befunde
 
 Stand: 23. Dezember 2026. Für die nächste Sitzung, die als einzige am Abgleichkern schreibt (`src/domain/sync*.ts`, `src/domain/trackDays.ts`, `src/lib/supabase/sync.ts`). **Keine Abnahme.** Alles hier ist gegen den nachgestellten Server geprüft, die Migration zusätzlich gegen ein lokales Postgres und den lokalen Stapel.
 
@@ -6,6 +6,35 @@ Stand: 23. Dezember 2026. Für die nächste Sitzung, die als einzige am Abgleich
 |---|---|---|
 | `cloud/p0-a2` (`34e9f059`) | Migration ohne den Fund TR1 | von der Fremdprüfung am lokalen Stapel nachgeprüft: TR1 behoben, kein bekannter Mangel der Migration mehr |
 | `cloud/p0-a2-einbau` | darüber die Tagesregel in der App, Schema 54 | eingebaut und geprüft, siehe unten; Fremdprüfung steht aus; **nicht ausliefern** |
+
+## Stand 23.12., nachts: Aufträge 2 bis 5 behoben
+
+Dieser Abschnitt geht den älteren unten vor. **Keine Abnahme.** Jeder Fall war zuerst rot.
+
+| Fall | Zustand | Prüffall |
+|---|---|---|
+| S1a, Person anderswo gelöscht, Körperwert mit offener Frage | behoben, nur im Nachbau | `fremdpruefung-person-frage` |
+| H1, H1b, Gesundheitseintrag nach verlorener Antwort | behoben, nur im Nachbau | `fremdpruefung-gesundheit-zugleich` |
+| L1c, halbe Kontolöschung während eines Laufs | behoben. Nachbau: Löschung vor jeder einzelnen Anfrage, mit und ohne Migration B, auch mit Gesundheitsschicht. Echter Stapel **ohne** B: E1, E6, E8, E9, E11 grün (13 von 13) | `sync-konto-geleert`, `fremdpruefung-loeschen-echt` |
+| «Aus dem Team entfernt» 15, 20b, 21, 21b, 22 | am echten Stapel grün (6 von 6) | `tests/real/abgleich.real.ts` (Zweig `cloud/s-supabase`) |
+| `tag-abbruch` | am Stand vor TB-a am echten Stapel grün (10 von 10). Die Zwischenerwartung musste nachgeführt werden: Solange gefragt wird, gelten beide Werte in den Listen einer Zeile | noch nicht auf `cloud/s-supabase` |
+| TD, TE (Fremdprüfung): Der Inhaber hat widerrufen, ein Gerät im Team bekommt danach die neue App und schickt den geräumten Schlaf still zurück | behoben: bleibt am Gerät, es wird gefragt | `fremdpruefung-tagesregel-team`, `sync-geraeumt-unklar` |
+| TA, TB-b: geleerter Tag stand in der alten App weiter da | behoben: Die Zeile bekommt beim Leeren eine neue Zeit | `fremdpruefung-tagesregel-voll` |
+| TB-a: ein volles Jahr brauchte 471 000 statt 140 000 Zeichen, bei zwölf Personen war der Speicher voll | behoben: 160 000. Im Gerätespeicher stehen die Listen kurz (`src/domain/dayPack.ts`), überall sonst ausgeschrieben | `tage-kurz`, `fremdpruefung-tagesregel-voll` |
+| TB-d: leere Rückfrage | kein Mangel: Eine Eingabe während des Laufs hat sie schon entschieden, der nächste Abgleich nimmt sie weg | `sync-zufall` |
+| 426 (SRV-1, Nr. 10): vorgemerkte Löschung einer Person | behoben: Sie geht hinaus, wenn der lesbare Zähler belegt, dass seit dem letzten Lesen niemand sonst geschrieben hat. Sonst wartet sie bis zum Aktualisieren. Nur im Nachbau | `abweisung-loeschen` |
+| Fehlende Prüffälle J, A, F | vorhanden, je mit Gegenprobe | J, A: `gegenproben-waechter`; F: `sync-halb-gespeichert` |
+| Startwerte 900169, 8000717, 920377, 920492, 920960, 921104, 7300640, 7300115, 23, 910626, 911499, 911563 | alle grün am Stand mit allen Behebungen; 910626 und 911499 heilten vorher nicht von selbst | `sync-zufall` |
+
+### Noch offen
+
+- **Wartet die 426-Löschung zu Recht?** Hat ein anderes Gerät seither irgendetwas im Konto geschrieben, auch an einer anderen Person, bleibt die Löschung bis zum Aktualisieren liegen. Ebenso eine zweite Löschung nach einer ersten auf diesem Weg. Ein stiller Verlust fremder Einträge wäre die Alternative. Entscheidung des Betreibers.
+- **L1c mit Migration B** am echten Stapel: nicht gelaufen, der Entwurf ist nicht eingespielt. Auch nicht gelaufen: die Löschfälle über die Oberfläche (E3, E7, E12 bis E14); die Serverfunktion lief nicht, ihre Datenbankschritte wurden direkt aufgerufen.
+- **KL-d:** Ein hängendes Schreiben landet nach halber Löschung noch am Server. Kein Datenverlust; der zweite Anlauf räumt.
+- **H3:** Die Sicherung eines Gesundheitseintrags nennt nur den Tag. **H1 bei stehender Uhr** (gleicher Zeitstempel) ist nicht geschlossen.
+- **Ausgelieferte App neben der neuen:** Ersetzt jemand in der alten App einen Wert und holt sie vor dem Senden eine jüngere Zeile, überschreibt sie ihr eigenes Ungesendetes (`fremdpruefung-tagesregel-alt`, Startwerte 43, 59, 109; am Stand davor genauso). Von hier nicht zu beheben.
+- **Migration B** kann sich mit `delete_person` verklemmen; nachrangig.
+- Zusammenführen mit `cloud/b-kontosicht` und `cloud/p0-kontowechsel`: nicht begonnen.
 
 ## Erledigt: Auftrag 1, Tagesregel
 
@@ -39,7 +68,7 @@ Stand: 23. Dezember 2026. Für die nächste Sitzung, die als einzige am Abgleich
 - Startwert 920856 ist ein Fehlalarm des Prüfers (nachverfolgt; 921629 zeigt dasselbe Muster, nicht einzeln nachverfolgt): Wer eine gelöschte Person behält, gilt dort als Urheber aller ihrer Angaben.
 - Trägt eine Trainerin nach einem Widerruf neu etwas ein, bleibt es im Konto. Ob das so sein soll, entscheidet der Betreiber.
 
-## Offen: Auftrag 2 bis 5, nichts davon begonnen
+## Auftrag 2 bis 5, wie übernommen (Stand siehe oben)
 
 Quelle: `docs/sprint/FREMDPRUEFUNG-P0.md` auf `cloud/abnahme-abgleich`. Die ersten drei verlieren heute Daten. Jeden Fall erst rot nachstellen.
 
