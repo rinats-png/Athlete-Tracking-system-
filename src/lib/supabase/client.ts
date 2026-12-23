@@ -117,8 +117,11 @@ export const versionRefusals = () => refusals
 
 const watchedFetch: typeof fetch = async (input, init) => {
   const answer = await fetch(input, init)
-  if (answer.status === TOO_OLD) refusals += 1
-  return answer
+  if (answer.status !== TOO_OLD) return answer
+  refusals += 1
+  // Beim Erneuern der Anmeldung hielte der Client die Abweisung für eine ungültige
+  // Anmeldung und meldete den Menschen ab. 503 heisst für ihn: später noch einmal.
+  return answer.url.includes('/auth/v1/') ? new Response(answer.body, { status: 503, headers: answer.headers }) : answer
 }
 
 let client: SupabaseClient | null = null
