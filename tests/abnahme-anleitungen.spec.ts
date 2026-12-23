@@ -76,10 +76,22 @@ test('alle 162 Tests: Zweck, Material, Anleitung und Abbruchhinweise sind gefül
   expect(missing).toEqual([])
 })
 
-test('A08-4: Dauer aus der Anleitung; ohne Zeile nur Tests, deren Anleitung keine Zeit hergibt', () => {
-  // Nachgeführt vom Einbau der Testvorbereitung; das Urteil über den Mangel fällt die Abnahme.
-  const doc = JSON.parse(readFileSync('docs/forschung/testvorbereitung.json', 'utf8')) as { ohneDauer: string[] }
-  expect(TEST_CATALOG.filter((t) => timeNeeded(t.slug) == null).map((t) => t.slug)).toEqual(doc.ohneDauer)
+/** Alle deutschen Texte der Anleitung eines Tests, so wie die Person sie liest. */
+const anleitung = (t: TestDefinition, dazu: unknown[] = []) => JSON.stringify([...dazu, procedureFor(t).procedure, t.instructions, t.protocol], (k, v) => (['en', 'fr', 'es', 'nl', 'da', 'sv', 'nb'].includes(k) ? undefined : v))
+// Auch ausgeschrieben: «zehn Minuten locker», «nach einer Minute».
+const ZEIT = /(\d\s?(s|sek|min|h)\b)|((\d|ein|einer|zwei|drei|vier|fünf|zehn|fünfzehn|zwanzig|dreissig)\s?(Sekunden?|Minuten?|Stunden?)\b)/i
+
+test('A08-4: Wo die Anleitung eine Zeit nennt, steht vor dem Start eine Dauer', () => {
+  // Regel seit dem 23. Dezember: Dauer nur aus dem eigenen Protokoll, sonst keine Zeile. Geprüft an der
+  // Anleitung selbst, nicht an der Liste, aus der die Angabe gebaut ist.
+  const ohne = TEST_CATALOG.filter((t) => !timeNeeded(t.slug) && !procedureFor(t).procedure.timeSpec?.de)
+  expect(ohne.length).toBeGreaterThan(0)
+  expect(ohne.filter((t) => ZEIT.test(anleitung(t))).map((t) => t.slug).sort()).toEqual([
+    'modified_push_up_test', // «in 40 Sekunden oder ohne Zeitgrenze»: keine bestimmte Dauer
+    'peak_punch_force', // nur die Pause zwischen den Schlägen
+  ])
+  // Umgekehrt: Steht nirgends eine Zeit, auch nicht im Namen, darf keine Minutenzahl dastehen.
+  expect(TEST_CATALOG.filter((t) => timeNeeded(t.slug)?.total && !ZEIT.test(anleitung(t, [t.name, t.summary]))).map((t) => t.slug)).toEqual([])
 })
 
 test('Uhr: jede Zeit, mit der die Uhr läuft, steht auch im Text; Phasen ergeben die Gesamtzeit', () => {
@@ -234,7 +246,6 @@ test('Detail- und Durchführungsseite: sieben Angaben bei 18 Tests verschiedener
 })
 
 test('A08-12: Eignung steht da, wo die Beschreibung sie hergibt, sonst keine leere Zeile', async ({ page }) => {
-  // Nachgeführt vom Einbau der Testvorbereitung; das Urteil über den Mangel fällt die Abnahme.
   test.setTimeout(120_000)
   await start(page)
   for (const slug of ['special_judo_fitness_test', 'wingate_30s', 'strength_3rm', 'vt1_talk_test']) {
