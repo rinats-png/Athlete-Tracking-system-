@@ -4701,7 +4701,11 @@
       "referenceReps": "Own reference reps"
     },
     "trimmed_one": "Test days with more than 250 participants were cut to 250: {{count}}.",
-    "trimmed_other": "Test days with more than 250 participants were cut to 250: {{count}}."
+    "trimmed_other": "Test days with more than 250 participants were cut to 250: {{count}}.",
+    "repairedEntry": "{{area}}, {{date}}: not plausible and removed: {{what}}. Everything else is kept.",
+    "repairedDay": "Test day “{{name}}”: the temperature {{value}} °C was not plausible and has been removed. Please enter it again; everything else is kept.",
+    "repairedResults_one": "{{count}} measurement from the test day: the temperature {{value}} °C was not plausible and has been removed. The measurement is kept.",
+    "repairedResults_other": "{{count}} measurements from the test day: the temperature {{value}} °C was not plausible and has been removed. The measurements are kept."
   },
   "sync": {
     "title": "Sync with your account",
@@ -5236,6 +5240,7 @@
       "later": "Later"
     },
     "unitSave": {
+      "unread": "Not included because the entry is not a valid number: {{sets}}.",
       "reportNoted": "You entered a complaint or feedback. This session slot is already done in the plan; so that they are not lost, they are added there. This needs your effort rating.",
       "reportGone": "The planned session no longer exists. Your complaint and feedback entries are not lost, but are kept on this device only; a ticked complaint blocks load increases here for 14 days.",
       "buttonReport": "Save entries and finish",

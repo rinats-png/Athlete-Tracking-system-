@@ -1,5 +1,7 @@
 import { resultDay } from '@/domain/diary'
 import { OFF_NOTICE } from '@/lib/offNotice'
+import { GROUP_DRAFT_PREFIX, TARGETS_KEY } from '@/lib/personKeys'
+import { QUARANTINE_KEY, reviveFromQuarantine } from './reviveQuarantine'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
   CURRENT_SCHEMA_VERSION,
@@ -190,7 +192,10 @@ export function loadData(): LoadResult {
   // Neuere Fassung: nicht «abwesend» — sonst spränge die (ältere)
   // Zweitschrift ein und das nächste Speichern überschriebe den Bestand.
   writeLocked = report.fromNewerVersion
-  if (data && !writeLocked) data = adoptLegacySettings(data)
+  if (data && !writeLocked) {
+    data = adoptLegacySettings(data)
+    data = reviveFromQuarantine(data, report, saveData)
+  }
   return {
     data: data ?? emptyData(),
     report,
@@ -229,7 +234,7 @@ function quarantineLater(entries: QuarantineEntry[]): void {
 }
 
 function emptyReport(): LoadReport {
-  return { migratedFrom: null, fromNewerVersion: false, rejected: [], quarantine: [] }
+  return { migratedFrom: null, fromNewerVersion: false, rejected: [], quarantine: [], repaired: [] }
 }
 
 /** Der gespeicherte Text, wie er jetzt dasteht — zum Erkennen fremder Schreibvorgänge. */
@@ -260,6 +265,11 @@ export function clearData(): void {
   writeLocked = false
   try {
     localStorage.removeItem(STORAGE_KEY)
+    // Auch Abgewiesenes: es sind dieselben Messwerte, und die nächste Person heisst wieder «athlete-1».
+    localStorage.removeItem(QUARANTINE_KEY)
+    // Zielwerte der letzten Einheiten und angefangene Gruppentests hängen ebenfalls an der Person.
+    localStorage.removeItem(TARGETS_KEY)
+    for (const k of Object.keys(sessionStorage)) if (k.startsWith(GROUP_DRAFT_PREFIX)) sessionStorage.removeItem(k)
   } catch {
     /* Der Speicher war ohnehin nicht verfügbar. */
   }

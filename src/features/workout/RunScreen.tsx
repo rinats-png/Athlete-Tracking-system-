@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { planMode } from '@/domain/planMode'
 import { lockedUnitPath } from '@/domain/selfMadePlan'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -20,6 +21,7 @@ import { formatNumber } from '@/lib/format'
 import { LiveHr } from '@/features/plan/LiveHr'
 import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
+import { useTypedNumbers } from './useTypedNumbers'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet } from './FinishSheet'
@@ -95,6 +97,7 @@ export function RunScreen() {
     workM: Number(params.get('workM')) > 0 ? Number(params.get('workM')) : 400,
     restS: Number(params.get('restS')) > 0 ? Number(params.get('restS')) : 90,
   }))
+  const typed = useTypedNumbers((k: keyof RunIntervalSpec, v) => setSpec((s) => ({ ...s, [k]: v })))
   const title = mode === 'intervals' ? t('workout.run.intervalsTitle', { reps: spec.reps, m: spec.workM }) : t('workout.run.freeTitle')
   const run = useWorkoutSession({ kind: 'run', title, path: PATH, autoStart: false, parentPath: back })
   const data = (run.workout?.data as RunData | null) ?? null
@@ -226,7 +229,7 @@ export function RunScreen() {
     const field = (k: keyof RunIntervalSpec, label: string) => (
       <label className="block text-[13px]">
         <span className="label-tag">{label}</span>
-        <input type="number" inputMode="numeric" min={RUN_LIMITS[k].min} max={RUN_LIMITS[k].max} value={spec[k]} onChange={(e) => setSpec((s) => ({ ...s, [k]: Number(e.target.value) }))} data-testid={`run-${k}`} className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
+        <CheckedNumberInput whole required min={RUN_LIMITS[k].min} max={RUN_LIMITS[k].max} value={typed.shown(k, spec[k])} onValue={(v) => typed.type(k, v)} data-testid={`run-${k}`} className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
       </label>
     )
     return (
@@ -256,7 +259,7 @@ export function RunScreen() {
           {t('workout.voice')}
         </label>
         <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mt-6">
-          <button type="button" onClick={start} disabled={!!run.conflict} data-testid="run-start" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold disabled:opacity-45">
+          <button type="button" onClick={start} disabled={!!run.conflict || (mode === 'intervals' && typed.open)} data-testid="run-start" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold disabled:opacity-45">
             <Play size={20} aria-hidden />{t('workout.start')}
           </button>
         </div>

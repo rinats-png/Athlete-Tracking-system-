@@ -7,7 +7,7 @@ import type { AttemptSelection } from '@/lib/store/schema'
 import { INVALID_REASONS } from '@/data/protocolTexts'
 import { cn } from '@/lib/utils'
 import type { AppLocale } from '@/types/domain'
-import { DecimalInput } from '@/components/ui/DecimalInput'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 
 /**
  * Erfassung mehrerer Versuche.
@@ -74,13 +74,14 @@ export function AttemptTable({
                 {(otherKey ? [valueKey, otherKey] : [valueKey]).map((key) => (
                   <label key={key} className="min-w-0">
                     {otherKey && <span className="mb-0.5 block text-[12px] leading-tight text-ink-muted">{t(`fields.${key}`)}</span>}
-                  <DecimalInput
+                  <CheckedNumberInput
+                    strict
                     value={Number.isFinite(attempt[key]) ? attempt[key] : null}
                     aria-label={otherKey ? `${t('attempts.value', { index: index + 1 })}: ${t(`fields.${key}`)}` : t('attempts.value', { index: index + 1 })}
                     onValue={(parsed) => {
                       const next = [...attempts]
                       const row = { ...next[index] }
-                      if (parsed == null || !Number.isFinite(parsed)) delete row[key]
+                      if (parsed == null) delete row[key]
                       else row[key] = parsed
                       next[index] = row
                       onChange(next)

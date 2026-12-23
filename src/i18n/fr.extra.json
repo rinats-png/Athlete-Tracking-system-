@@ -4701,7 +4701,11 @@
       "referenceReps": "Répétitions de référence personnelles"
     },
     "trimmed_one": "Journées de test de plus de 250 participants ramenées à 250 : {{count}}.",
-    "trimmed_other": "Journées de test de plus de 250 participants ramenées à 250 : {{count}}."
+    "trimmed_other": "Journées de test de plus de 250 participants ramenées à 250 : {{count}}.",
+    "repairedEntry": "{{area}}, {{date}} : non plausible et supprimé : {{what}}. Tout le reste est conservé.",
+    "repairedDay": "Journée de test « {{name}} » : la température {{value}} °C n’était pas plausible et a été supprimée. Merci de la ressaisir ; tout le reste est conservé.",
+    "repairedResults_one": "{{count}} mesure de la journée de test : la température {{value}} °C n’était pas plausible et a été supprimée. La mesure est conservée.",
+    "repairedResults_other": "{{count}} mesures de la journée de test : la température {{value}} °C n’était pas plausible et a été supprimée. Les mesures sont conservées."
   },
   "sync": {
     "title": "Synchronisation avec le compte",
@@ -5236,6 +5240,7 @@
       "later": "Plus tard"
     },
     "unitSave": {
+      "unread": "Non repris, car la saisie n’est pas un nombre valable : {{sets}}.",
       "reportNoted": "Tu as saisi une gêne ou un retour. Cette séance est déjà faite dans le plan ; pour ne pas les perdre, ils y sont ajoutés. Il faut pour cela l’effort ressenti.",
       "reportGone": "La séance prévue n’existe plus. Tes indications ne sont pas perdues, mais restent uniquement sur cet appareil ; une gêne cochée y bloque les augmentations de charge pendant 14 jours.",
       "buttonReport": "Enregistrer les indications et terminer",

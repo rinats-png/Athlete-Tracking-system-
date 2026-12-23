@@ -45,7 +45,6 @@ const CASES = [
   ['min', '1,5>', ['1,5', ''], ['1', '30'], 90],
   ['min', '1.5>', ['1.5', ''], ['1', '30'], 90],
   ['min', '2,25>10', ['2,25', '10'], ['2', '25'], 145],
-  ['min', '2e>', ['2', ''], ['2', '0'], 120], // Buchstaben werden nicht angenommen, sichtbar bleibt «2»
 ] as const
 
 test.describe('S-12 Zeitfeld Ziffer für Ziffer', () => {
@@ -151,6 +150,19 @@ test.describe('S-12 Unlesbares wird am Feld gemeldet, nicht verworfen', () => {
       await press(page, '2')
       await expect(page.getByRole('alert').filter({ hasText: NOT_A_NUMBER })).toHaveCount(0)
       await expect(f.save).toBeEnabled()
+    })
+  }
+
+  // Getippt fiel jedes fremde Zeichen still weg: «1'5» wurde 15 min, «1:30» wurde 130 min.
+  for (const typed of ["1'5", '1:30', '2e', '5min']) {
+    test(`Minuten, getippt «${typed}»: bleibt stehen, gemeldet, nicht speicherbar`, async ({ page }) => {
+      const f = await openGoal(page)
+      await f.min.focus()
+      await press(page, typed)
+      await page.getByRole('button', { name: /Abbrechen|Schliessen|Schließen/ }).first().focus()
+      expect(await fields(f)).toEqual([typed, ''])
+      await expect(f.save).toBeDisabled()
+      await expect(page.getByRole('alert').filter({ hasText: NOT_A_NUMBER })).toBeVisible()
     })
   }
 

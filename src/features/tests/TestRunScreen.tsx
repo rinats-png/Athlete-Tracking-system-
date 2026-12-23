@@ -1,3 +1,4 @@
+import { focusUnreadable } from '@/lib/focusUnreadable'
 import { useMemo, useRef, useState } from 'react'
 import { metricLabelKey } from '@/domain/metricLabel'
 import { isMetricShown } from '@/domain/retiredMetrics'
@@ -202,7 +203,7 @@ export function TestRunScreen() {
    */
   const savingRef = useRef(false)
   const save = () => {
-    if (blocked || savingRef.current) return
+    if (blocked || savingRef.current || focusUnreadable()) return
     const performedAt = new Date(`${performedOn}T12:00:00`).toISOString()
     savingRef.current = true
     // Gespeichert werden nur ausgefüllte Versuche; die Markierung der

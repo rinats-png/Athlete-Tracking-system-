@@ -1,3 +1,4 @@
+import { RepairedNotice } from '@/features/dashboard/RepairedNotice'
 import { useAthleteNames } from './useAthleteNames'
 import { useBoth } from '@/features/auth/useBoth'
 import { readAccount } from '@/features/auth/account'
@@ -279,6 +280,11 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                       })
                     : t(`coach.handoverError.${handover.error ?? 'unknown_format'}`)}
                 </p>
+              )}
+              {handover && handover.repaired.length > 0 && (
+                <div role="status" className="mt-2 border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
+                  <RepairedNotice entries={handover.repaired} onConfirm={() => setHandover({ ...handover, repaired: [] })} />
+                </div>
               )}
             </div>
 

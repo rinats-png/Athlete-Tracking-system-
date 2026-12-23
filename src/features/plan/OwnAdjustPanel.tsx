@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { applyAdjustment, INTENT_STEPS, reviewFeedback, shownReview, canRevert, revertLast, SESSION_PART, type IntentPct } from '@/domain/adaptation'
 import { cleanBounds, ownPositions, proposeOwnAdjustment, type OwnBounds, type OwnField } from '@/domain/ownAdaptation'
@@ -13,6 +14,8 @@ import { localDay, resultDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
 import { adviceMode } from '@/lib/adviceMode'
 import { useLockBlocks } from '@/features/plan/useLockBlocks'
+
+const finiteOrNull = (v: number | undefined) => (v != null && Number.isFinite(v) ? v : null)
 
 /**
  * «Training anpassen» für eigene und berechnete Pläne (Bereich 9): dieselbe
@@ -43,10 +46,10 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
     const p = part === SESSION_PART ? null : s.blocks[part]
     return `${sessionName(s, t)}${p ? ` · ${p.type === 'exercise' ? p.name : blockText(p, t)}` : ''}`
   }
-  const setBound = (key: string, field: OwnField, i: 0 | 1, raw: string) => {
+  const setBound = (key: string, field: OwnField, i: 0 | 1, value: number | null) => {
     const next: OwnBounds = { ...bounds, [key]: { ...(bounds[key] ?? {}) } }
     const cur = next[key][field] ?? [Number.NaN, Number.NaN]
-    const v = raw === '' ? Number.NaN : Number(raw)
+    const v = value ?? Number.NaN
     const r: [number, number] = i === 0 ? [v, cur[1]] : [cur[0], v]
     if (Number.isNaN(r[0]) && Number.isNaN(r[1])) delete next[key][field]
     else next[key][field] = r
@@ -95,10 +98,10 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
                     <div key={f.field} className="mt-1 flex flex-wrap items-center gap-2 text-[12px]">
                       <span className="w-28 text-ink-secondary">{t(`adapt.field.${f.field}`)} ({f.value})</span>
                       <label className="flex items-center gap-1">{t('ownAdapt.min')}
-                        <input type="number" inputMode="numeric" min={1} className="min-h-11 w-16 rounded-md border border-line bg-surface px-2 text-[16px]" data-testid={`own-bound-${pos.key}-${f.field}-min`} value={Number.isFinite(bounds[pos.key]?.[f.field]?.[0]) ? String(bounds[pos.key]?.[f.field]?.[0]) : ''} onChange={(e) => setBound(pos.key, f.field, 0, e.target.value)} />
+                        <CheckedNumberInput whole strict min={1} className="min-h-11 w-16 rounded-md border border-line bg-surface px-2 text-[16px]" data-testid={`own-bound-${pos.key}-${f.field}-min`} value={finiteOrNull(bounds[pos.key]?.[f.field]?.[0])} onValue={(v) => setBound(pos.key, f.field, 0, v)} />
                       </label>
                       <label className="flex items-center gap-1">{t('ownAdapt.max')}
-                        <input type="number" inputMode="numeric" min={1} className="min-h-11 w-16 rounded-md border border-line bg-surface px-2 text-[16px]" data-testid={`own-bound-${pos.key}-${f.field}-max`} value={Number.isFinite(bounds[pos.key]?.[f.field]?.[1]) ? String(bounds[pos.key]?.[f.field]?.[1]) : ''} onChange={(e) => setBound(pos.key, f.field, 1, e.target.value)} />
+                        <CheckedNumberInput whole strict min={1} className="min-h-11 w-16 rounded-md border border-line bg-surface px-2 text-[16px]" data-testid={`own-bound-${pos.key}-${f.field}-max`} value={finiteOrNull(bounds[pos.key]?.[f.field]?.[1])} onValue={(v) => setBound(pos.key, f.field, 1, v)} />
                       </label>
                     </div>
                   ))}

@@ -4701,7 +4701,11 @@
       "referenceReps": "Egne referencegentagelser"
     },
     "trimmed_one": "Testdage med mere end 250 deltagere er skåret ned til 250: {{count}}.",
-    "trimmed_other": "Testdage med mere end 250 deltagere er skåret ned til 250: {{count}}."
+    "trimmed_other": "Testdage med mere end 250 deltagere er skåret ned til 250: {{count}}.",
+    "repairedEntry": "{{area}}, {{date}}: ikke plausibelt og fjernet: {{what}}. Alt andet er bevaret.",
+    "repairedDay": "Testdag «{{name}}»: Temperaturen {{value}} °C var ikke plausibel og er fjernet. Indtast den igen; alt andet er bevaret.",
+    "repairedResults_one": "{{count}} måling fra testdagen: Temperaturen {{value}} °C var ikke plausibel og er fjernet. Målingen er bevaret.",
+    "repairedResults_other": "{{count}} målinger fra testdagen: Temperaturen {{value}} °C var ikke plausibel og er fjernet. Målingerne er bevaret."
   },
   "sync": {
     "title": "Synkronisering med kontoen",
@@ -5236,6 +5240,7 @@
       "later": "Senere"
     },
     "unitSave": {
+      "unread": "Ikke medtaget, fordi det ikke er et gyldigt tal: {{sets}}.",
       "reportNoted": "Du har angivet gener eller tilbagemelding. Passet er allerede gennemført i planen; for at det ikke skal gå tabt, føjes det til der. Det kræver din anstrengelse.",
       "reportGone": "Det planlagte pas findes ikke længere. Dine oplysninger går ikke tabt, men gemmes kun på denne enhed; en afkrydset gene spærrer for øgninger her i 14 dage.",
       "buttonReport": "Gem oplysningerne og afslut",
