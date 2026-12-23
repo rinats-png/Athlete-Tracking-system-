@@ -4679,7 +4679,10 @@
       "referenceReps": "Repeticiones de referencia propias"
     },
     "trimmed_one": "Se redujeron a 250 las jornadas de pruebas con más de 250 participantes: {{count}}.",
-    "trimmed_other": "Se redujeron a 250 las jornadas de pruebas con más de 250 participantes: {{count}}."
+    "trimmed_other": "Se redujeron a 250 las jornadas de pruebas con más de 250 participantes: {{count}}.",
+    "repairedDay": "Jornada de pruebas «{{name}}»: la temperatura {{value}} °C no era plausible y se ha eliminado. Vuelve a introducirla; todo lo demás se conserva.",
+    "repairedResults_one": "{{count}} medición de la jornada de pruebas: la temperatura {{value}} °C no era plausible y se ha eliminado. La medición se conserva.",
+    "repairedResults_other": "{{count}} mediciones de la jornada de pruebas: la temperatura {{value}} °C no era plausible y se ha eliminado. Las mediciones se conservan."
   },
   "sync": {
     "title": "Sincronización con la cuenta",

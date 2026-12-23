@@ -15,7 +15,7 @@ dieselben Prüffälle liefen gegen einen unveränderten Bau von `kydon-redesign`
 |---|---|---|---|
 | localStorage | `kydon.data.v1` | der ganze Bestand (alle Athleten, Schema 48) | `saveData` in `lib/store/localStore.ts` |
 | IndexedDB `kydon` / `snapshots` | `current` | Zweitschrift desselben Bestands | `writeBackup` (`lib/store/backup.ts`), nebenher |
-| localStorage | `kydon.quarantine.v1` | abgewiesene Rohdaten je Eintrag | `lib/store/quarantine.ts` |
+| localStorage | `kydon.quarantine.v1` | abgewiesene Rohdaten je Eintrag, dazu ausgebesserte mit ihrem Rohwert | `lib/store/quarantine.ts`, `lib/store/reviveQuarantine.ts` |
 | localStorage | `kydon.workout.active.v1` | Zwischenstand der laufenden Einheit (Sätze, ab R11.6 auch Abschlussangaben) | `lib/activeWorkout.ts` |
 | localStorage | `kydon.sync.v1`, `kydon.sync.user` | Abgleichstand: gesehene Serverzeiten, Konflikte, offene Löschungen | `lib/supabase/syncState.ts` |
 

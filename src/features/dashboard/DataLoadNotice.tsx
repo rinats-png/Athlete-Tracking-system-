@@ -5,7 +5,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { downloadFile } from '@/lib/export/csv'
 import { formatDate } from '@/lib/format'
 import { readBackup } from '@/lib/store/backup'
-import { exportQuarantine } from '@/lib/store/quarantine'
+import { confirmRepaired, exportQuarantine } from '@/lib/store/quarantine'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { localDay } from '@/domain/diary'
 
@@ -25,7 +25,8 @@ const LISTED = 5
 export function DataLoadNotice() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { loadReport } = useAppData()
+  const { loadReport, testDays, athletes } = useAppData()
+  const [confirmed, setConfirmed] = useState(false)
   const [backupAt, setBackupAt] = useState<string | null | undefined>(undefined)
 
   const hasRejects = loadReport.rejected.length > 0
@@ -44,9 +45,27 @@ export function DataLoadNotice() {
     }
   }, [hasRejects])
 
-  if (!loadReport.migratedFrom && !loadReport.fromNewerVersion && !hasRejects) return null
+  /*
+   * Ohne ihre unmögliche Temperatur übernommene Einträge. Ist die Angabe
+   * nachgetragen oder der Eintrag gelöscht, hat sich die Meldung erledigt.
+   */
+  const repaired = confirmed ? [] : loadReport.repaired
+  const idOf = (id: string) => id.slice(id.lastIndexOf('/') + 1)
+  const days = repaired.flatMap((e) => {
+    const day = e.kind === 'testDays' ? testDays.find((d) => d.id === idOf(e.id)) : undefined
+    const value = (e.raw as { conditions?: { temperatureC?: unknown } } | null)?.conditions?.temperatureC
+    return day && day.conditions.temperatureC == null ? [{ day, value: String(value) }] : []
+  })
+  const results = repaired.flatMap((e) => {
+    const owner = e.kind === 'results' ? athletes.find((a) => a.id === e.id.slice(0, e.id.lastIndexOf('/'))) : undefined
+    const value = (e.raw as { context?: { temperatureC?: unknown } } | null)?.context?.temperatureC
+    return owner?.results.some((r) => r.id === idOf(e.id) && r.context.temperatureC == null) ? [String(value)] : []
+  })
+  const hasRepaired = days.length > 0 || results.length > 0
 
-  const critical = loadReport.fromNewerVersion || hasRejects
+  if (!loadReport.migratedFrom && !loadReport.fromNewerVersion && !hasRejects && !hasRepaired) return null
+
+  const critical = loadReport.fromNewerVersion || hasRejects || hasRepaired
   // Der Bereich ist das erste Glied der Art: «health.labs» gehört zu «health».
   const area = (kind: string) => {
     const head = kind.split('.')[0]
@@ -71,6 +90,27 @@ export function DataLoadNotice() {
           <p className="mt-1">{t('storage.newerVersion')}</p>
           <Button className="mt-2" variant="primary" size="sm" onClick={() => window.location.reload()}>
             {t('storage.reload')}
+          </Button>
+        </div>
+      )}
+      {hasRepaired && (
+        <div data-testid="repaired-notice">
+          {days.map(({ day, value }) => (
+            <p key={day.id} className="break-words">
+              {t('storage.repairedDay', { name: day.title || formatDate(day.plannedOn, locale), value })}
+            </p>
+          ))}
+          {results.length > 0 && <p>{t('storage.repairedResults', { count: results.length, value: [...new Set(results)].join(' / ') })}</p>}
+          <Button
+            className="mt-2"
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              confirmRepaired()
+              setConfirmed(true)
+            }}
+          >
+            {t('whatsNew.close')}
           </Button>
         </div>
       )}
