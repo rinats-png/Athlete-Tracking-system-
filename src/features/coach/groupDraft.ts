@@ -70,6 +70,22 @@ export function draftKeys(slug: string): string[] {
   }
 }
 
+/** Alle Entwürfe mit Werten unter diesem Testtag, je Station und Datum. */
+export function draftsOfDay(testDayId: string): { key: string; slug: string; day: string }[] {
+  try {
+    return Object.keys(sessionStorage)
+      .filter((k) => k.startsWith(PREFIX) && k.endsWith(`|${testDayId}`))
+      .sort()
+      .map((k) => {
+        const key = k.slice(PREFIX.length)
+        const [slug, day] = key.split('|')
+        return { key, slug, day }
+      })
+  } catch {
+    return []
+  }
+}
+
 export function writeMeta(key: string, meta: DraftMeta): void {
   try {
     sessionStorage.setItem(PREFIX + key + '#meta', JSON.stringify(meta))
