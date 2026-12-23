@@ -12,7 +12,6 @@ import { blockFonts, stubAuth } from './helpers'
  * kommen — und dass die Sequenz niemanden aufhält.
  */
 
-const context = { sex: null, birthDate: null, disciplineIds: [] }
 const fmt = () => '54 kg'
 
 function result(slug: string, score: number, i: number): StoredResult {
@@ -38,32 +37,31 @@ function result(slug: string, score: number, i: number): StoredResult {
 
 test.describe('Inhalte der Sequenz', () => {
   test('ohne Messungen zeigt sie, WAS gemessen wird — ohne Zahl', () => {
-    const scenes = introScenes([], context, 'de', fmt)
+    const scenes = introScenes([], 'de', fmt)
     expect(scenes.length).toBeGreaterThan(0)
     const callouts = scenes.flatMap((s) => s.callouts)
     for (const callout of callouts) {
       expect(callout.value, 'eine Zahl ohne Messung wäre erfunden').toBeNull()
-      expect(callout.fill, 'und ein gefüllter Balken erst recht').toBeNull()
       expect(callout.label.length).toBeGreaterThan(1)
     }
   })
 
   test('mit Messungen zeigt sie die eigenen Werte', () => {
     const results = [result('grip_strength', 54, 0), result('plank_hold', 120, 1)]
-    const callouts = introScenes(results, context, 'de', fmt).flatMap((s) => s.callouts)
+    const callouts = introScenes(results, 'de', fmt).flatMap((s) => s.callouts)
     expect(callouts.some((c) => c.value === '54 kg')).toBe(true)
   })
 
   test('derselbe Test erscheint nicht zweimal', () => {
     const results = [0, 1, 2, 3].map((i) => result('grip_strength', 50 + i, i))
-    const callouts = introScenes(results, context, 'de', fmt).flatMap((s) => s.callouts)
+    const callouts = introScenes(results, 'de', fmt).flatMap((s) => s.callouts)
     const grip = callouts.filter((c) => c.label.toLowerCase().includes('griff'))
     expect(grip.length, 'sonst stünde viermal derselbe Wert da').toBeLessThanOrEqual(1)
   })
 
   test('sie bleibt kurz — höchstens drei Szenen', () => {
     const results = Array.from({ length: 20 }, (_, i) => result(`t${i}`, 10 + i, i))
-    expect(introScenes(results, context, 'de', fmt).length).toBeLessThanOrEqual(MAX_SCENES)
+    expect(introScenes(results, 'de', fmt).length).toBeLessThanOrEqual(MAX_SCENES)
   })
 })
 

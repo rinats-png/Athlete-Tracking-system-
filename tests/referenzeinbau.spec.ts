@@ -441,7 +441,6 @@ test.describe('Bewegungsdaten (docs/forschung/referenzdb/werte/bw-*)', () => {
     for (const [slug, werte, id, mittel, method] of [
       ['standing_broad_jump', { distanceM: 2.4 }, 'bjj-sprung-male', 2.294, 'tape_measure'],
       ['bench_press_1rm', { one_rm_kg: 100, weightKg: 100, reps: 1 }, 'bjj-bank-male', 88.5, 'direct_1rm'],
-      ['judogi_chin_up_reps', { reps: 15 }, 'bjj-judogi-male', 13.7, null],
     ] as [string, Record<string, number>, string, number, SubjectContext['method']][]) {
       const s = (alter: number, sport = 'bjj', niveau: PerformanceLevel = 'competitive', over: Partial<SubjectContext> = {}) => person(sport, niveau, alter, { method, protocolVersion: '1.0', ...over })
       expect([20, 21, 31, 32].map((a) => erste(slug, werte, s(a))?.ruleId ?? null), slug).toEqual([null, id, id, null])
@@ -455,7 +454,10 @@ test.describe('Bewegungsdaten (docs/forschung/referenzdb/werte/bw-*)', () => {
     }
     expect(erste('bench_press_1rm', { one_rm_kg: 100, weightKg: 90, reps: 4 }, person('bjj', 'competitive', 25, { method: 'estimated_e1rm', protocolVersion: '1.0' }))).toBeUndefined()
     expect(erste('bench_press_1rm', { one_rm_kg: 100, weightKg: 95, reps: 2 }, person('bjj', 'competitive', 25, { method: 'direct_1rm', protocolVersion: '1.0' }))).toBeUndefined()
-    for (const slug of ['grip_strength', 'judogi_chin_up_hold']) expect(REFERENCES.filter((e) => e.testSlug === slug && e.disciplineIds?.includes('bjj')), slug).toEqual([])
+    // Die Quelle zählt nach Ellbogenbeugung, die App mit dem Kinn über der Griffhöhe: kein Vergleich, früher Eingeordnetes bleibt nachrechenbar.
+    expect(selectReferences('judogi_chin_up_reps', { reps: 15 }, person('bjj', 'competitive', 25, { protocolVersion: '1.0' }))).toMatchObject({ all: [], gap: 'comparison_locked' })
+    expect(referenceAt('bjj-judogi-male', '2026-12-23T07:45', REFERENCES)?.mean).toBe(13.7)
+    for (const slug of ['grip_strength', 'judogi_chin_up_hold', 'judogi_chin_up_reps']) expect(REFERENCES.filter((e) => e.testSlug === slug && e.disciplineIds?.includes('bjj')), slug).toEqual([])
   })
 
   test('Beobachtungswerte und die Boxjugend aus Mexiko sind nicht angebunden', () => {
@@ -528,8 +530,8 @@ test.describe('Feste Messvarianten', () => {
       nicht: [['erste Reihe: keine Gruppe', { rugbyPosition: 1 }], ['Mann', {}, { sex: 'male' }]],
     },
     {
-      id: 'shuttle55-quebec-male-10', slug: 'shuttle_5x5m', werte: { durationSeconds: 11, lineRule: 1 }, s: person(null, null, 10), mitte: 10.8, klein: false,
-      nicht: [['nur berühren', { lineRule: 2 }], ['Regel fehlt', { lineRule: undefined }], ['11 Jahre', {}, { ageYears: 11 }], ['Mädchen', {}, { sex: 'female' }]],
+      id: 'shuttle55-quebec-male-10', slug: 'shuttle_5x5m', werte: { durationSeconds: 11, lineRule: 3 }, s: person(null, null, 10), mitte: 10.8, klein: false,
+      nicht: [['Halle nicht bestätigt', { lineRule: 1 }], ['nur berühren', { lineRule: 2 }], ['Regel fehlt', { lineRule: undefined }], ['11 Jahre', {}, { ageYears: 11 }], ['Mädchen', {}, { sex: 'female' }]],
     },
     {
       id: 'klimmzugband-nnyfs-female-12-15', slug: 'inverted_row_max_reps', werte: { reps: 5, rowForm: 2 }, s: person(null, null, 14, { sex: 'female' }), mitte: 3.7, klein: false,

@@ -6,12 +6,9 @@ import { BrandMark } from '@/components/kydon/BrandMark'
 import { ParticleSphere } from '@/components/signature/ParticleSphere'
 import { useLocale } from '@/features/shared/useLocale'
 import { loadData } from '@/lib/store/localStore'
-import { ratingContextOf } from '@/features/shared/profileContext'
 import { introScenes, type IntroCallout } from '@/domain/introScenes'
 import { formatResultValue } from '@/lib/resultView'
-import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import type { AppLocale } from '@/i18n/locales'
 
 /**
  * Die Intro-Sequenz beim Öffnen der App.
@@ -72,7 +69,7 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
   const scenes = useMemo(() => {
     const { data } = loadData()
     const athlete = athleteAtMeasurementAge(data.athletes.find((a) => a.id === data.activeAthleteId) ?? data.athletes[0])
-    return introScenes(athlete.results, ratingContextOf(athlete.profile), locale, (r) =>
+    return introScenes(athlete.results, locale, (r) =>
       formatResultValue(r, locale, athlete.profile.unitSystem),
     )
   }, [locale])
@@ -209,7 +206,6 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
                 side={c === 0 ? 'right' : 'left'}
                 active={index === i && phase !== 'enter'}
                 delay={c * 120}
-                locale={locale}
               />
             ))}
           </div>
@@ -253,13 +249,11 @@ function Callout({
   side,
   active,
   delay,
-  locale,
 }: {
   callout: IntroCallout
   side: 'left' | 'right'
   active: boolean
   delay: number
-  locale: AppLocale
 }) {
   const { t } = useTranslation()
   return (
@@ -289,23 +283,6 @@ function Callout({
         <span className="readout text-[15px] leading-none font-semibold whitespace-nowrap text-accent-text sm:text-[19px]">
           {callout.value ?? (callout.unit ? `— ${callout.unit}` : t('intro.notMeasured'))}
         </span>
-        <span
-          aria-hidden
-          className="h-[2px] w-12 overflow-hidden rounded-pill bg-accent-quiet sm:w-20"
-        >
-          <span
-            className="block h-full rounded-pill bg-accent-glow transition-[width] duration-[800ms] ease-[var(--ease-out)]"
-            style={{
-              width: active && callout.fill != null ? `${Math.round(callout.fill)}%` : '0%',
-              transitionDelay: `${delay + 250}ms`,
-            }}
-          />
-        </span>
-        {callout.fill != null && (
-          <span className="sr-only">
-            {t('result.percentile', { percentile: formatNumber(callout.fill, locale, 0) })}
-          </span>
-        )}
       </span>
     </span>
   )

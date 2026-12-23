@@ -95,6 +95,12 @@ const ABLAUF: ArchivedReference[] = [
   ...frueherAngebunden(['sprung105_freizeit', 'carry_feuerwehr'], 'mittelwert'),
 ].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T07:45', entry }))
 
+/** Seither nur mit bestätigter Halle (`lineRule` 3) oder ganz ohne Vergleich, weil die Quelle anders zählt. */
+const BEDINGUNG: ArchivedReference[] = [
+  ...frueherAngebunden(['shuttle55_quebec']).map((entry) => ({ ...entry, requires: { ...entry.requires, values: { lineRule: 1 } } })),
+  ...frueherAngebunden(['bjj_judogi'], 'mittelwert'),
+].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T13:30', entry }))
+
 /**
  * Frühere Fassungen von Referenzregeln, damit eine gespeicherte Einordnung mit
  * dem Stand nachrechenbar bleibt, nach dem sie entstanden ist.
@@ -113,6 +119,7 @@ const ABLAUF: ArchivedReference[] = [
 export const ARCHIVED_REFERENCES: ArchivedReference[] = [
   ...NACH_GROESSE,
   ...ABLAUF,
+  ...BEDINGUNG,
   ...DODDS_FRUEHER.map(ohneHaltung),
   ...DODDS_FRUEHER.map((entry): ArchivedReference => ({ from: GRIFFKRAFT_HALTUNG, until: GRIFFKRAFT_BIS, entry })),
   ...frueherAngebunden(['international_bevoelkerung']).flatMap(tomkinson),

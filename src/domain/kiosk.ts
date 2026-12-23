@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import { aggregateAttempts, attemptContextFor } from '@/domain/assessment'
 import { getTest } from '@/data/testCatalog'
 import { hasErrors, valueIssues, type ValidationIssue } from '@/domain/validation'
@@ -95,7 +96,7 @@ export function bestInputIndex(testSlug: string, inputs: AttemptInput[]): number
 
 /** Wer an diesem Tag diesen Test schon hat. */
 export function doneOnDay(athletes: StoredAthlete[], testSlug: string, day: string): Set<string> {
-  return new Set(athletes.filter((a) => a.results.some((r) => r.testSlug === testSlug && r.performedAt.slice(0, 10) === day)).map((a) => a.id))
+  return new Set(athletes.filter((a) => a.results.some((r) => r.testSlug === testSlug && resultDay(r.performedAt) === day)).map((a) => a.id))
 }
 
 /**
