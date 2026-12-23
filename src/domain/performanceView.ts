@@ -1,3 +1,4 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { incomparableReason } from '@/domain/protocolMatch'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
@@ -109,7 +110,7 @@ export function recentChanges(results: StoredResult[], limit = 3, context?: Rati
   return all.sort((a, b) => rank(a) - rank(b) || b.result.performedAt.localeCompare(a.result.performedAt)).slice(0, limit)
 }
 
-export type ReferenceStatus = 'referenced' | 'noReference' | 'unmeasured'
+export type ReferenceStatus = 'referenced' | 'noReference' | 'unvalued' | 'unmeasured'
 
 export interface DimensionRow {
   axisId: string
@@ -205,6 +206,8 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     workoutToday: athlete.workouts.find((w) => w.day === today) ?? null,
     unrated: unratedAxesBlocking(axes, 1),
     anyRated: axes.some((a) => a.score != null),
-    dimensions: dimensionRows(axes, [...gapAll.ranked, ...gapAll.unmeasured, ...gapAll.unweighted], asOf, radarProfile(scored, 'personal_best', asOf, profile.disciplineId)),
+    dimensions: dimensionRows(axes, [...gapAll.ranked, ...gapAll.unmeasured, ...gapAll.unweighted], asOf, radarProfile(scored, 'personal_best', asOf, profile.disciplineId)).map((row) =>
+      row.status === 'unmeasured' && unvaluedAxis(athlete.results, row.axisId) ? { ...row, status: 'unvalued' as const } : row,
+    ),
   }
 }

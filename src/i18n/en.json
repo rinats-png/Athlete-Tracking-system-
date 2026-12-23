@@ -836,7 +836,8 @@
     "startTests": "Recommended to start",
     "otherSports": "Further sports",
     "overdue_one": "{{count}} test due",
-    "overdue_other": "{{count}} tests due"
+    "overdue_other": "{{count}} tests due",
+    "potentialUnvalued": "Measured, but without a value. The history shows why."
   },
   "diag": {
     "eyebrow": "Diagnostics",

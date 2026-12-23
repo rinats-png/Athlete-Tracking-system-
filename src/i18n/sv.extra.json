@@ -1023,7 +1023,8 @@
       "better": "hittills snarare bättre",
       "worse": "hittills snarare sämre",
       "mixed": "ingen tydlig bild ännu"
-    }
+    },
+    "unvaluedNote": "Räknas inte in i balansen eftersom värde saknas: {{axes}}."
   },
   "result": {
     "outdatedNote": "Tidigare cirkelvärden för trötthetsindexet räknades annorlunda och räknas inte med.",
@@ -1777,7 +1778,8 @@
       "sessions_below_band": "Minst två pass med uppgift låg under den nedre gränsen.",
       "gi_repeated": "Minst två pass med besvär 2 eller 3 av 3.",
       "two_weeks_below_band": "Två veckor i rad under bandet.",
-      "two_weeks_above_band": "Två veckor i rad över bandet."
+      "two_weeks_above_band": "Två veckor i rad över bandet.",
+      "axis_unmeasured_unvalued": "Den här axeln har en mätning, men inget användbart värde."
     },
     "rule": {
       "version": "Regel {{rule}}, version {{version}}",
@@ -1787,7 +1789,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} är inte mätt ännu",
-        "body": "Utan mätning förblir den här axeln tom i profilen. Saknad betyder inte svag."
+        "body": "Utan mätning förblir den här axeln tom i profilen. Saknad betyder inte svag.",
+        "title_unvalued": "{{subject}}: mätt, men utan värde",
+        "body_unvalued": "Inget värde beräknas eller jämförs från den sparade mätningen. Historiken visar varför."
       },
       "stale_test": {
         "title": "Upprepa {{subject}}",
@@ -3074,7 +3078,8 @@
       "age_one": "Test för {{count}} dag sedan",
       "age_other": "Test för {{count}} dagar sedan",
       "open": "under referensens mitt vid högt krav",
-      "personal": "{{percent}} % av ditt personbästa"
+      "personal": "{{percent}} % av ditt personbästa",
+      "unvalued": "mätt, utan värde"
     },
     "status": {
       "noReference": "ingen referens",
@@ -6930,7 +6935,8 @@
       "retest_stale": "Senaste mätningen är {{days}} dagar gammal. Den beskriver inte nödvändigtvis var du står i dag.",
       "deepen_axis": "{{dimension}} vilar på en enda mätning. Ett andra värde visar om det första var regel eller undantag.",
       "improve_data_quality": "{{count}} av {{total}} mätningar läses bara med förbehåll — oftast saknas kroppsvikt eller så utfördes testet kanske inte till max.",
-      "address_limiter": "{{dimension}} ligger {{gap}} poäng under dina övriga axlar, baserat på {{measurements}} mätningar. KYDON mäter och sätter i sammanhang; vad du drar för slutsatser för träningen avgör du eller din tränare."
+      "address_limiter": "{{dimension}} ligger {{gap}} poäng under dina övriga axlar, baserat på {{measurements}} mätningar. KYDON mäter och sätter i sammanhang; vad du drar för slutsatser för träningen avgör du eller din tränare.",
+      "measure_missing_axis_unvalued": "{{dimension}}: mätt, men utan värde. Historiken visar varför."
     }
   },
   "dashboard": {

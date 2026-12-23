@@ -38,15 +38,13 @@ for (const [name, r, id] of [['entfallen', ENTFALLEN, 'a'], ['ohne Pflichtangabe
     expect(v).toEqual(r.values)
   })
   test(`${name}: kein Bildschirm nennt ihre Fähigkeit «nicht gemessen»`, async ({ page }) => {
-    test.fail(true, 'Mangel K3-1: Übersicht, Analyse, Bericht oder Hinweise sagen «Ausdauer ist noch nicht gemessen» beziehungsweise «Zu dieser Achse gibt es noch keine Messung», obwohl eine Messung gespeichert ist')
     test.setTimeout(90_000)
     await lade(page, [r])
     const treffer: string[] = []
-    for (const p of ['/uebersicht', '/analyse', '/bericht', '/hinweise']) for (const z of (await text(page, p)).split('\n')) if (/Ausdauer ist noch nicht gemessen|[Nn](och n)?icht gemessen[^.]*: [^.]*Ausdauer/.test(z)) treffer.push(`${p}: ${z.slice(0, 120)}`)
+    for (const p of ['/uebersicht', '/analyse', '/bericht', '/hinweise', '/performance']) for (const z of (await text(page, p)).split('\n')) if (/Ausdauer ist noch nicht gemessen|[Nn](och n)?icht gemessen[^.]*: [^.]*Ausdauer/.test(z)) treffer.push(`${p}: ${z.slice(0, 120)}`)
     expect(treffer).toEqual([])
   })
   test(`${name}: der Gruppenbericht behauptet nicht, es liege keine Messung vor`, async ({ page }) => {
-    test.fail(true, 'Mangel K3-1: «Für diese Achse liegt in der Gruppe keine Messung vor» bei gespeicherter Messung ohne Wert oder ohne Vergleich')
     await lade(page, [r], true)
     const zeile = (await text(page, '/trainer/gruppenbericht')).split('\n').find((z) => /^Ausdauer\t/.test(z))!
     expect(zeile).not.toContain('keine Messung')

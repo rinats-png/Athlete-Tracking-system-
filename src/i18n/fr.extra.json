@@ -1023,7 +1023,8 @@
       "better": "pour l'instant plutôt mieux",
       "worse": "pour l'instant plutôt moins bien",
       "mixed": "pas encore d'image claire"
-    }
+    },
+    "unvaluedNote": "Non pris en compte dans l’équilibre, faute de valeur : {{axes}}."
   },
   "result": {
     "outdatedNote": "Les anciennes valeurs de circuit pour l’indice de fatigue étaient calculées autrement et ne sont pas prises en compte.",
@@ -1777,7 +1778,8 @@
       "sessions_below_band": "Au moins deux séances renseignées se situaient sous la limite inférieure.",
       "gi_repeated": "Au moins deux séances avec des troubles de 2 ou 3 sur 3.",
       "two_weeks_below_band": "Deux semaines de suite sous la plage.",
-      "two_weeks_above_band": "Deux semaines de suite au-dessus de la plage."
+      "two_weeks_above_band": "Deux semaines de suite au-dessus de la plage.",
+      "axis_unmeasured_unvalued": "Cet axe a une mesure, mais aucune valeur exploitable."
     },
     "rule": {
       "version": "Règle {{rule}}, version {{version}}",
@@ -1787,7 +1789,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} n'est pas encore mesuré",
-        "body": "Sans mesure, cet axe reste vide dans le profil. Manquant ne veut pas dire faible."
+        "body": "Sans mesure, cet axe reste vide dans le profil. Manquant ne veut pas dire faible.",
+        "title_unvalued": "{{subject}} : mesuré, mais sans valeur",
+        "body_unvalued": "Aucune valeur n’est calculée ni comparée à partir de la mesure enregistrée. L’historique en donne la raison."
       },
       "stale_test": {
         "title": "Répéter {{subject}}",
@@ -3074,7 +3078,8 @@
       "age_one": "Test il y a {{count}} jour",
       "age_other": "Test il y a {{count}} jours",
       "open": "sous le milieu de la référence avec une exigence élevée",
-      "personal": "{{percent}} % de ton record personnel"
+      "personal": "{{percent}} % de ton record personnel",
+      "unvalued": "mesuré, sans valeur"
     },
     "status": {
       "noReference": "pas de référence",
@@ -6930,7 +6935,8 @@
       "retest_stale": "La dernière mesure date de {{days}} jours. Elle ne décrit plus forcément où tu en es aujourd'hui.",
       "deepen_axis": "{{dimension}} repose sur une seule mesure. Une deuxième valeur montre si la première était la règle ou l'exception.",
       "improve_data_quality": "{{count}} mesures sur {{total}} ne se lisent que sous réserve — en général le poids de corps manque ou le test n'a peut-être pas été mené au maximum.",
-      "address_limiter": "{{dimension}} se situe {{gap}} points sous tes autres axes, d'après {{measurements}} mesures. KYDON mesure et situe ; ce que tu en conclus pour ton entraînement t'appartient, à toi ou à ton entraîneur."
+      "address_limiter": "{{dimension}} se situe {{gap}} points sous tes autres axes, d'après {{measurements}} mesures. KYDON mesure et situe ; ce que tu en conclus pour ton entraînement t'appartient, à toi ou à ton entraîneur.",
+      "measure_missing_axis_unvalued": "{{dimension}} : mesuré, mais sans valeur. L’historique en donne la raison."
     }
   },
   "dashboard": {

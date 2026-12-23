@@ -902,3 +902,7 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 
 Behoben auf `cloud/b-k3-rest`: Zeitraumfilter im Verlauf zeigt nicht vergleichbare Messungen statt «keine Messung»; ein Ergebnis ohne Wert deckt keine Fähigkeit ab; Testseite, «Heute» und Analyse sagen nicht mehr «noch keine Messung»; «Deine Entwicklung» zählt Messungen ohne vergleichbaren Wert getrennt; Prüffall B3 schützt jetzt.
 R3-1 und R3-2 liegen bei Entwicklung B, der Ruhetag-Teil aus R3-3 bei Training (Nr. 30).
+
+## Stand 23.12. — Abnahme-Rest K3-1 (`cloud/b-k3-basis`)
+
+Behoben: Eine gespeicherte Messung ohne verwertbaren Wert lässt die Achse nicht mehr als «nicht gemessen» erscheinen (Übersicht, Analyse, Bericht, Hinweise, Leistung, Einseiter, Schwerpunkte, Gruppenbericht, Diagnostik-Auswertung): «gemessen, ohne Wert», 8 Sprachen. Neue Texte ohne muttersprachliche Prüfung. Offen: unabhängige Abnahme.

@@ -142,7 +142,9 @@ export function PerformanceScreen() {
                   </div>
                 )}
                 <p className="mt-1 text-[12px] text-ink-muted">
-                  {d.status === 'unmeasured'
+                  {d.status === 'unvalued'
+                    ? t('performance.dimensions.unvalued')
+                    : d.status === 'unmeasured'
                     ? t(isPendingAxis(d.axisId) ? 'performance.dimensions.pending' : 'performance.dimensions.unmeasured')
                     : [
                         d.status === 'noReference' ? t('performance.dimensions.noReference') : (groupOf(d.basis) ?? t('performance.dimensions.reference')),

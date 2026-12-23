@@ -836,7 +836,8 @@
     "startTests": "Aanbevolen om te beginnen",
     "otherSports": "Verdere sporten",
     "overdue_one": "{{count}} test verschuldigd",
-    "overdue_other": "{{count}} tests verschuldigd"
+    "overdue_other": "{{count}} tests verschuldigd",
+    "potentialUnvalued": "Gemeten, maar zonder waarde. De geschiedenis toont waarom."
   },
   "diag": {
     "eyebrow": "Diagnostiek",

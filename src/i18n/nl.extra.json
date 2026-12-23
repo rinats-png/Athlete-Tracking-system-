@@ -1023,7 +1023,8 @@
       "better": "voorlopig eerder beter",
       "worse": "voorlopig eerder slechter",
       "mixed": "nog geen duidelijk beeld"
-    }
+    },
+    "unvaluedNote": "Niet meegeteld in de balans omdat er geen waarde is: {{axes}}."
   },
   "result": {
     "outdatedNote": "Eerdere circuitwaarden voor de vermoeidheidsindex zijn anders berekend en tellen niet mee.",
@@ -1777,7 +1778,8 @@
       "sessions_below_band": "Minstens twee sessies met opgave lagen onder de ondergrens.",
       "gi_repeated": "Minstens twee sessies met klachten 2 of 3 van 3.",
       "two_weeks_below_band": "Twee weken op rij onder de band.",
-      "two_weeks_above_band": "Twee weken op rij boven de band."
+      "two_weeks_above_band": "Twee weken op rij boven de band.",
+      "axis_unmeasured_unvalued": "Voor deze as is gemeten, maar zonder bruikbare waarde."
     },
     "rule": {
       "version": "Regel {{rule}}, versie {{version}}",
@@ -1787,7 +1789,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} is nog niet gemeten",
-        "body": "Zonder meting blijft deze as in het profiel leeg. Ontbrekend betekent niet zwak."
+        "body": "Zonder meting blijft deze as in het profiel leeg. Ontbrekend betekent niet zwak.",
+        "title_unvalued": "{{subject}}: gemeten, maar zonder waarde",
+        "body_unvalued": "Uit de opgeslagen meting wordt geen waarde berekend of vergeleken. De geschiedenis toont waarom."
       },
       "stale_test": {
         "title": "{{subject}} herhalen",
@@ -3074,7 +3078,8 @@
       "age_one": "Test {{count}} dag geleden",
       "age_other": "Test {{count}} dagen geleden",
       "open": "onder het midden van de referentie bij een hoge eis",
-      "personal": "{{percent}} % van je persoonlijk record"
+      "personal": "{{percent}} % van je persoonlijk record",
+      "unvalued": "gemeten, zonder waarde"
     },
     "status": {
       "noReference": "geen referentie",
@@ -6930,7 +6935,8 @@
       "retest_stale": "De laatste meting is {{days}} dagen oud. Ze beschrijft niet noodzakelijk meer waar je vandaag staat.",
       "deepen_axis": "{{dimension}} berust op één meting. Een tweede waarde laat zien of de eerste de regel was of de uitschieter.",
       "improve_data_quality": "{{count}} van {{total}} metingen zijn alleen met voorbehoud te lezen — meestal ontbreekt het lichaamsgewicht of is de test misschien niet tot het maximum uitgevoerd.",
-      "address_limiter": "{{dimension}} ligt {{gap}} punten onder je andere assen, op basis van {{measurements}} metingen. KYDON meet en plaatst in context; wat je daaruit voor je training concludeert, is aan jou of je trainer."
+      "address_limiter": "{{dimension}} ligt {{gap}} punten onder je andere assen, op basis van {{measurements}} metingen. KYDON meet en plaatst in context; wat je daaruit voor je training concludeert, is aan jou of je trainer.",
+      "measure_missing_axis_unvalued": "{{dimension}}: gemeten, maar zonder waarde. De geschiedenis toont waarom."
     }
   },
   "dashboard": {

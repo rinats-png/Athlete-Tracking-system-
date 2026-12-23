@@ -1023,7 +1023,8 @@
       "better": "foreløbig snarere bedre",
       "worse": "foreløbig snarere dårligere",
       "mixed": "endnu intet klart billede"
-    }
+    },
+    "unvaluedNote": "Ikke regnet med i balancen, fordi der ikke er en værdi: {{axes}}."
   },
   "result": {
     "outdatedNote": "Tidligere cirkelværdier for træthedsindekset er beregnet anderledes og tæller ikke med.",
@@ -1777,7 +1778,8 @@
       "sessions_below_band": "Mindst to pas med angivelse lå under den nedre grænse.",
       "gi_repeated": "Mindst to pas med gener på 2 eller 3 af 3.",
       "two_weeks_below_band": "To uger i træk under båndet.",
-      "two_weeks_above_band": "To uger i træk over båndet."
+      "two_weeks_above_band": "To uger i træk over båndet.",
+      "axis_unmeasured_unvalued": "Denne akse har en måling, men ingen brugbar værdi."
     },
     "rule": {
       "version": "Regel {{rule}}, version {{version}}",
@@ -1787,7 +1789,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} er endnu ikke målt",
-        "body": "Uden måling forbliver denne akse tom i profilen. Manglende betyder ikke svag."
+        "body": "Uden måling forbliver denne akse tom i profilen. Manglende betyder ikke svag.",
+        "title_unvalued": "{{subject}}: målt, men uden værdi",
+        "body_unvalued": "Der beregnes eller sammenlignes ingen værdi ud fra den gemte måling. Historikken viser hvorfor."
       },
       "stale_test": {
         "title": "{{subject}}: gentest",
@@ -3074,7 +3078,8 @@
       "age_one": "Test for {{count}} dag siden",
       "age_other": "Test for {{count}} dage siden",
       "open": "under referencens midte ved højt krav",
-      "personal": "{{percent}} % af din personlige rekord"
+      "personal": "{{percent}} % af din personlige rekord",
+      "unvalued": "målt, uden værdi"
     },
     "status": {
       "noReference": "ingen reference",
@@ -6930,7 +6935,8 @@
       "retest_stale": "Den seneste måling er {{days}} dage gammel. Den beskriver ikke nødvendigvis længere, hvor du står i dag.",
       "deepen_axis": "{{dimension}} hviler på en enkelt måling. En anden værdi viser, om den første var reglen eller undtagelsen.",
       "improve_data_quality": "{{count}} af {{total}} målinger læses kun med forbehold — som regel mangler kropsvægt, eller testen blev måske ikke ført til maksimum.",
-      "address_limiter": "{{dimension}} ligger {{gap}} point under dine øvrige akser, baseret på {{measurements}} målinger. KYDON måler og sætter i kontekst; hvad du udleder til din træning, er op til dig eller din træner."
+      "address_limiter": "{{dimension}} ligger {{gap}} point under dine øvrige akser, baseret på {{measurements}} målinger. KYDON måler og sætter i kontekst; hvad du udleder til din træning, er op til dig eller din træner.",
+      "measure_missing_axis_unvalued": "{{dimension}}: målt, men uden værdi. Historikken viser hvorfor."
     }
   },
   "dashboard": {

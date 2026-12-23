@@ -836,7 +836,8 @@
     "startTests": "Rekommenderad start",
     "otherSports": "Fler idrotter",
     "overdue_one": "{{count}} test aktuellt",
-    "overdue_other": "{{count}} tester aktuella"
+    "overdue_other": "{{count}} tester aktuella",
+    "potentialUnvalued": "Mätt, men utan värde. Historiken visar varför."
   },
   "diag": {
     "eyebrow": "Diagnostik",

@@ -836,7 +836,8 @@
     "startTests": "Anbefalet at starte med",
     "otherSports": "Yderligere sportsgrene",
     "overdue_one": "{{count}} test forfalden",
-    "overdue_other": "{{count}} tests forfaldne"
+    "overdue_other": "{{count}} tests forfaldne",
+    "potentialUnvalued": "Målt, men uden værdi. Historikken viser hvorfor."
   },
   "diag": {
     "eyebrow": "Diagnostik",
