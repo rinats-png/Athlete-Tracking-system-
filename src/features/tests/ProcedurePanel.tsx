@@ -51,7 +51,12 @@ export function ProcedurePanel({ test, bare = false }: { test: TestDefinition; b
  * `part` teilt sie auf der Detailseite: das Dringende (`urgent`) steht vor der
  * Starttaste, der Rest darunter.
  */
-export function SafetyNotice({ test, part }: { test: TestDefinition; part?: 'urgent' | 'rest' }) {
+export function SafetyNotice({ test, part, field = false }: {
+  test: TestDefinition
+  part?: 'urgent' | 'rest'
+  /** Durchführung: der Kasten IST die Angabe «abort» der Vorbereitung. */
+  field?: boolean
+}) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { procedure, source } = procedureFor(test)
@@ -86,20 +91,30 @@ export function SafetyNotice({ test, part }: { test: TestDefinition; part?: 'urg
     )
   }
 
-  return (
-    <div className={frame} data-testid="safety-notice">
-      <h2 className="text-[15px] leading-snug font-bold">
-        {t('prep.abort')}
-        {source === 'generic' && <span className="ml-1.5 text-[12px] font-normal">({t('procedure.genericTag')})</span>}
-      </h2>
-      <ul className="mt-1 space-y-1">
-        {procedure.abort.map((item) => (
-          <li key={item.de}>{pick(item, locale)}</li>
-        ))}
-      </ul>
+  const body = (
+    <>
+      {procedure.abort.length > 0 && (
+        <ul className="mt-1 space-y-1">
+          {procedure.abort.map((item) => (
+            <li key={item.de}>{pick(item, locale)}</li>
+          ))}
+        </ul>
+      )}
       {!part && (gated || hot || spotting.length > 0) && <div className="mt-2">{urgent}</div>}
       {notes.map((item) => <p key={item!.de} className="mt-2">{pick(item!, locale)}</p>)}
       <p className="mt-2">{t('prep.suitabilityNote')}</p>
+    </>
+  )
+
+  return (
+    <div className={frame} data-testid="safety-notice" data-field={field ? 'abort' : undefined}>
+      {(procedure.abort.length > 0 || gated || hot) && (
+        <h2 className="text-[15px] leading-snug font-bold">
+          {t('prep.abort')}
+          {source === 'generic' && <span className="ml-1.5 text-[12px] font-normal">({t('procedure.genericTag')})</span>}
+        </h2>
+      )}
+      {field ? <dl><dd>{body}</dd></dl> : body}
     </div>
   )
 }
@@ -107,7 +122,15 @@ export function SafetyNotice({ test, part }: { test: TestDefinition; part?: 'urg
 function ProcedureBody({ test }: { test: TestDefinition }) {
   const { procedure } = procedureFor(test)
   const locale = useLocale()
-  return <ProcedureContent procedure={procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
+  const { t } = useTranslation()
+  return (
+    <>
+      <ProcedureContent procedure={procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
+      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted" data-testid="procedure-house-rule">
+        {t('procedure.houseRule')}
+      </p>
+    </>
+  )
 }
 
 /** Der Inhalt einer Vorschrift — für Tests und für Beobachtungswerte gleich. */

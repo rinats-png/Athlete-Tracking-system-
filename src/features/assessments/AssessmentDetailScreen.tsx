@@ -5,6 +5,7 @@ import { ArrowLeft, Check, CircleCheck, Circle, Play, Trash2 } from 'lucide-reac
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ReadinessForm } from './ReadinessForm'
 import { readinessScore } from '@/domain/readiness'
+import { ageAt } from '@/domain/age'
 import { ReadinessBreakdown } from './ReadinessBreakdown'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -128,6 +129,7 @@ export function AssessmentDetailScreen() {
       ) : (
         <ReadinessSummary
           readiness={assessment.readiness}
+          ageYears={ageAt(data.profile.birthDate, assessment.performedOn)}
           onOpen={() => setReadinessOpen(true)}
         />
       )}
@@ -288,7 +290,9 @@ export function AssessmentDetailScreen() {
 function ReadinessSummary({
   readiness,
   onOpen,
+  ageYears,
 }: {
+  ageYears: number | null
   readiness: import('@/lib/store/localStore').StoredAssessment['readiness']
   onOpen: () => void
 }) {
@@ -304,7 +308,7 @@ function ReadinessSummary({
           {score.score == null ? t('readiness.record') : t('actions.edit')}
         </Button>
       </div>
-      <ReadinessBreakdown readiness={readiness} className="mt-2" />
+      <ReadinessBreakdown readiness={readiness} ageYears={ageYears} className="mt-2" />
     </div>
   )
 }

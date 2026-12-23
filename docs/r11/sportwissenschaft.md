@@ -370,7 +370,8 @@ richtig.
   51(2):241–247, PMID 2305711): A. 7700 kcal/kg ist eine statische Näherung
   (B). PAL-Stufen: B.
 - **Kohlenhydrate:** 3–5/5–7/6–10/8–12 g/kg, in der Einheit 30–60 bzw.
-  60–90 g/h. Thomas DT et al. (2016) Med Sci Sports Exerc 48(3):543–568,
+  60–90 g/h (Vermerk 23.12.2026: «60–90» ist überholt; über 2,5–3 h nur «bis
+  90», keine publizierte Untergrenze). Thomas DT et al. (2016) Med Sci Sports Exerc 48(3):543–568,
   PMID 26891166; Jeukendrup (2014) Sports Med 44 Suppl 1:S25–S33,
   PMID 24791914: A.
 - **Protein:** 1,6–2,2 g/kg. Morton RW et al. (2018) Br J Sports Med

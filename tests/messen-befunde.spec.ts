@@ -42,7 +42,8 @@ test.describe('Abbruchhinweise und Eignung stehen offen da', () => {
     test(`Anleitung öffnet per Tipp und per Tastatur: ${path}`, async ({ page }) => {
       await open(page, path)
       const summary = page.getByTestId('test-guide').locator('> summary')
-      const body = page.getByTestId('preparation')
+      // Ein Feld aus der Karte: in der Durchführung trägt die Spalte die Kennung.
+      const body = page.locator('[data-testid="preparation"] [data-field="purpose"]')
       await expect(body).toBeHidden()
       await summary.click()
       await expect(body).toBeVisible()

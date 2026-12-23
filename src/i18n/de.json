@@ -604,7 +604,7 @@
     "noScore": "Kein auswertbarer Wert",
     "noBodyWeight": "Kein Körpergewicht hinterlegt — Relativkraft nicht berechenbar",
     "noBenchmarkContext": "Geschlecht oder Alter fehlt — kein Perzentilvergleich möglich",
-    "submaximal": "RPE unter 8: nicht ausbelastet",
+    "submaximal": "KYDON-Regel, nicht wissenschaftlich geprüft: Bei RPE unter 8 war der Test vielleicht nicht ausbelastet.",
     "estimatedFromManyReps": "1RM aus vielen Wiederholungen geschätzt — grössere Streuung",
     "csImplausible": "Aus diesen Läufen entsteht kein plausibler Wert: Mindestens einer war vermutlich nicht maximal (KYDON-Regel, nicht wissenschaftlich geprüft).",
     "runOutside": "Ein Lauf unter 2 oder über 15 Minuten zählt nicht; ohne drei gültige Läufe gibt es keinen Schätzfehler."
@@ -1467,7 +1467,7 @@
     },
     "thresholds": {
       "title": "Schwellen",
-      "why": "Die Startwerte stammen aus dem Coaching-System v4. Sie sind Parameter, keine Wahrheiten — stell sie so, wie sie für diesen Menschen Sinn ergeben.",
+      "why": "KYDON-Regel, nicht wissenschaftlich geprüft: Alle Startwerte sind gewählt, nicht belegt; stell sie passend zu diesem Menschen ein. Kein Signal heißt nicht, dass alles in Ordnung ist.",
       "sleepDropPct": "Schlaf unter Baseline ab",
       "energyDropPct": "Energie unter Baseline ab",
       "stressRisePct": "Stress über Baseline ab",

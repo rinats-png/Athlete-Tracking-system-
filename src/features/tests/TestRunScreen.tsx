@@ -406,9 +406,9 @@ function TestRun() {
       )}
 
       <div className="grid items-start gap-3 lg:grid-cols-5 [&>*]:min-w-0">
-        <div className="space-y-3 lg:col-span-3">
+        <div className="space-y-3 lg:col-span-3" data-testid="preparation">
           <Fold title={t('testDetail.guide')} hint={t('testDetail.guideHint')} open={t('testDetail.guideOpen')} testId="test-guide">
-            <PreparationPanel test={test} measuredOn={performedOn || undefined} />
+            <PreparationPanel test={test} measuredOn={performedOn || undefined} inRun />
             <div className="border-t border-line">
               <ProcedurePanel test={test} bare />
             </div>
@@ -436,7 +436,7 @@ function TestRun() {
 
           {/* Direkt über dem Haken bzw. über Start und Eingabe. */}
           <div className="border-t border-line p-3">
-            <SafetyNotice test={test} />
+            <SafetyNotice test={test} field />
           </div>
 
           {gated && (
