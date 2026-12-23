@@ -370,6 +370,20 @@ brauchen und getrennt laufen.
 Ohne die Spalte aus `20261222130000` läuft die App ebenfalls: Widerrufsfälle 11 von 11, ein Lauf.
 Stripe, die Functions nach gültiger Anmeldung und der gehostete Dienst sind hier nicht geprüft.
 
+### Edge Functions, unabhängig geprüft: `64c4bf0f` und `514f25d9`
+
+Die Kopfzeilen-Behebung stammt aus einer anderen Sitzung. Lokale Edge-Runtime ohne Weg nach aussen, Platzhalter statt Schlüsseln, echter Browser.
+
+| Prüfung | `64c4bf0f` (nur Köpfe) | `514f25d9` (zum Einspielen) |
+|---|---|---|
+| Stand von `main`, fünf Functions | Browser bricht bei allen ab | ebenso |
+| danach | alle fünf antworten mit 401 ohne gültige Anmeldung, je 2 Läufe | ebenso, je 2 Läufe |
+| Fremde Herkunft | bekommt keine Freigabe | ebenso |
+| Prüffall `anfragekopf.spec.ts` | 7 von 7; ohne die Behebung 5 rot | nicht enthalten |
+
+`phrase` bekommt die Behebung nur über `_shared/stripe.ts` und muss deshalb **mit ausgeliefert** werden. Nicht geprüft: Verhalten nach
+gültiger Anmeldung, Stripe, gehosteter Dienst.
+
 ## Alte App-Fassungen: welche Geräte übrig bleiben, und ob der Server sie abweisen kann
 
 Prüfung und Vorschlag, **nichts gebaut**; die Entscheidung liegt beim Betreiber. Anlass: E6, E8 und S7 oben.
