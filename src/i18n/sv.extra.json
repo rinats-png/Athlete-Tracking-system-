@@ -546,12 +546,27 @@
     "forRounds_one": "för {{count}} rond",
     "forRounds_other": "för {{count}} ronder"
   },
+  "cockpit": {
+    "effect": {
+      "observed": "före medel {{before}}, efter medel {{after}} ({{pct}} % skillnad). Dessa värden hänger ihop från dag till dag. Det är en iakttagelse, inget bevis för en effekt.",
+      "no_scatter": "före alltid {{before}}, efter medel {{after}} ({{pct}} % skillnad). Alla värden före var lika, så din vanliga variation går inte att beräkna. Om det är en effekt är oklart."
+    }
+  },
+  "change": {
+    "counts": "Bedömda tester – bättre: {{better}} av {{count}}, sämre: {{worse}} av {{count}}."
+  },
   "coachDash": {
     "intro": "En rad per atlet, sorterad efter vem som behöver uppmärksamhet. Listan ska styra arbetet, inte alfabetet.",
     "athletes": "Atleter",
     "thisMonth": "Testtillfällen denna månad",
     "needsAttention": "Behöver uppmärksamhet",
-    "improving": "Förbättras",
+    "testsImproving": "Tester förbättrade",
+    "trendBetter_one": "{{n}} av {{count}} test bättre",
+    "trendBetter_other": "{{n}} av {{count}} tester bättre",
+    "trendWorse_one": "{{n}} av {{count}} test sämre",
+    "trendWorse_other": "{{n}} av {{count}} tester sämre",
+    "trendNone_one": "Ingen tydlig förändring ({{count}} test)",
+    "trendNone_other": "Ingen tydlig förändring ({{count}} tester)",
     "roster": "Atleter",
     "sortedBy": "Den som behöver uppmärksamhet kommer först.",
     "filterAttention": "Endast flaggade",
@@ -567,7 +582,7 @@
       "thin_data": "Tunna data",
       "no_assessment": "Ingen mätning ännu"
     },
-    "method": "Trenden är ett majoritetsbeslut över de tester för vilka en över huvud taget kan beräknas — medvetet inget medelvärde av lutningar, eftersom procent per 30 dagar inte kan medelvärdesbildas meningsfullt över olika tester. ”Behöver uppmärksamhet” är ingen bedömning av personen utan en hänvisning till ett av de angivna skälen. Ett test räknas bara om förändringen är större än det egna mätfelet.",
+    "method": "Kolumnen visar i hur många tester prestationen har förändrats mer än den vanliga variationen. KYDON anger ingen samlad riktning: med många tester ger slumpen ensam enstaka förändringar. ”Behöver uppmärksamhet” är ingen bedömning av personen utan en hänvisning till ett av de angivna skälen.",
     "soloTitle": "Tränarläget är av",
     "soloBody": "Det här området visar flera tränade atleter sida vid sida. I sololäge vore det en tabell med exakt en rad — översikten säger det bättre.",
     "switchMode": "Byt läge",
@@ -1370,6 +1385,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Genomsnittligt intag från {{days}} dagar med måltider",
       "missing": "Intag, fettfri massa eller träningsförbrukning saknas.",
+      "tooFew": "För få poster: {{days}} av {{window}} dagar med måltider, {{min}} behövs. Dagen i dag räknas inte än.",
       "ffm": "Fettfri massa",
       "ffmFrom": "Ur vikt och kroppsfettmätning",
       "ffmMissing": "Okänd utan kroppsfettmätning",
@@ -3208,7 +3224,7 @@
       "development": "Hur har det här testet utvecklats?",
       "changed": "Vad har påvisbart förändrats?",
       "overdue": "Vad är försenat?",
-      "whyUnchanged": "Varför räknas det här testet som oförändrat?",
+      "whyUnchanged": "Varför kan ingen förändring påvisas i det här testet?",
       "missing": "Vad saknas ännu?",
       "methods": "Är mina mätningar jämförbara?",
       "confidence": "Hur tillförlitliga är uppgifterna?"
@@ -3232,7 +3248,7 @@
       "errorUnknown": "Mätfelet är okänt ({{points}} mätpunkter), en förändring kan ännu inte bedömas.",
       "change": "Beräknad förändring: {{amount}} {{unit}}.",
       "withinNoise": "Förändringen på {{amount}} {{unit}} ligger under gränsen på {{limit}} {{unit}}. Gränsen är uppskattad från dina egna mätningar innan ({{points}} mätpunkter med den här).",
-      "notUnchanged": "Det här testet räknas inte som oförändrat: {{amount}} {{unit}} förändring.",
+      "notUnchanged": "En förändring kan påvisas i det här testet: {{amount}} {{unit}}.",
       "noDiscipline": "Ingen gren är vald, därför finns ingen lista över saknade test.",
       "coverage": "{{measured}} av {{total}} test i grenen är mätta.",
       "missingTest": "Saknas: {{name}}",
@@ -6440,10 +6456,10 @@
     "notMeasured": "inte mätt",
     "unnamed": "Övning utan namn",
     "change": {
-      "higher": "högre än föregående jämförbara set: +{{pct}} % (påvisbar från {{min}} %)",
-      "lower": "lägre än föregående jämförbara set: −{{pct}} % (påvisbar från {{min}} %)",
-      "within_noise": "som föregående jämförbara set – inom mätfelet (påvisbar från {{min}} %)",
-      "unknown_error": "En förändring kan bedömas först från fem jämförbara set"
+      "higher": "högre än på föregående mätdag: +{{pct}} % (påvisbar från {{min}} %)",
+      "lower": "lägre än på föregående mätdag: −{{pct}} % (påvisbar från {{min}} %)",
+      "within_noise": "ingen påvisbar skillnad mot föregående mätdag (påvisbar från {{min}} %)",
+      "unknown_error": "En förändring kan bedömas först från fem dagar med jämförbara set"
     }
   },
   "calib": {
@@ -6538,7 +6554,6 @@
     "suitability": "Lämplighet",
     "abort": "När du ska avbryta",
     "context": "Jämförelse",
-    "notStored": "ej angivet",
     "suitabilityNote": "KYDON kontrollerar inte om testet passar dig. Allmän anmärkning, inget medicinskt råd.",
     "compare": "Kan jämföras med: {{groups}}",
     "selfNoReference": "Endast jämförelse med dig själv: ingen jämförelsegrupp finns för det här testet.",
@@ -6560,7 +6575,49 @@
     "warningSigns": "KYDON-regel, inte vetenskapligt granskad: Avbryt direkt vid bröstsmärta, ovanlig andnöd, hjärtklappning eller svimningskänsla. Ring nödnumret vid svimning eller om det inte går över snabbt.",
     "groupWarning": "KYDON-regel, inte vetenskapligt granskad: Den som har feber, infektion eller besvär gör inget maxtest i dag. Vid hjärtsjukdom, graviditet eller läkares träningsförbud: rådgör med läkare först. Avbryt direkt vid bröstsmärta, andnöd, hjärtklappning, yrsel eller smärta; ring nödnumret vid svimning eller om det inte går över snabbt.",
     "abortNoHealth": "Ange inga hälsouppgifter, till exempel besvär eller diagnoser.",
-    "notToday": "KYDON-regel, inte vetenskapligt granskad: Testa inte med feber eller infektion. Vid hjärtsjukdom, under graviditet eller om en läkare har förbjudit dig att träna: rådgör med läkare först."
+    "notToday": "KYDON-regel, inte vetenskapligt granskad: Testa inte med feber eller infektion. Vid hjärtsjukdom, under graviditet eller om en läkare har förbjudit dig att träna: rådgör med läkare först.",
+    "time": {
+      "about": "cirka {{time}}",
+      "atLeast": "minst {{time}}",
+      "noWarmup": "Uppvärmning ingår inte: instruktionerna nämner ingen.",
+      "upTo": "upp till {{time}}",
+      "part": {
+        "warmup": "uppvärmning {{time}}",
+        "ease": "lugnt före start {{time}}",
+        "test": "test {{time}}",
+        "pause": "vilor under testet {{time}}",
+        "after": "eftermätning {{time}}"
+      },
+      "own": {
+        "distance": "din tid över sträckan",
+        "workout": "din tid för hela passet",
+        "hold": "så länge du håller positionen",
+        "holdSides": "så länge du håller positionen, per sida",
+        "reps": "ett set tills ingen ren repetition längre går",
+        "repsSides": "ett set per sida tills ingen ren repetition längre går",
+        "stages": "steg tills du avbryter",
+        "stageRow": "så många steg som testet kräver för dig",
+        "rounds": "ronderna och vilorna från din tävling"
+      },
+      "extra": {
+        "warmup": "uppvärmning",
+        "tries": "själva försöken",
+        "rest": "återhämtning emellan",
+        "load": "belastningen innan"
+      },
+      "note": "Uppgift från KYDON, beräknad från testets instruktioner. Uppställning ingår inte."
+    },
+    "fit": {
+      "sports": "Avsett för: {{sports}}",
+      "experienced": "Bara för erfarna, med säker teknik och passning.",
+      "teamSport": "Kommer från lagidrott.",
+      "lab": "Kräver utrustning eller personal som oftast bara finns på ett institut.",
+      "submaximal": "Går enligt instruktionerna inte till din gräns.",
+      "raceWeek": "Inte veckan före en tävling.",
+      "otherMax": "Inte samma dag som andra maxtester.",
+      "otherEndurance": "Inte samma dag som andra uthållighetstester.",
+      "hardOrHot": "Inte efter hårda pass och inte i värme."
+    }
   },
   "retest": {
     "title": "Planera omtest",
@@ -6679,6 +6736,21 @@
     "action": "Även vilotider och ansträngningsmål kan saknas. Orsaken var ett tidigare fel vid sparandet. Inget har raderats. Skapa planen på nytt från biblioteket."
   },
   "development": {
+    "confirmation": {
+      "pending": "Hittills visar bara den här mätningen det. Nästa mätning en annan dag visar om den stöder skillnaden.",
+      "confirmed": "Även nästa mätning ligger i sig utanför din vanliga variation, i samma riktning. Det talar för en förändring men bevisar den inte.",
+      "not_confirmed": "Nästa mätning ligger i sig inte utanför din vanliga variation i samma riktning.",
+      "seeDirection": "Hela seriens riktning säger mer."
+    },
+    "detection": {
+      "title": "Vad upptäcker utvecklingen, och vad inte?",
+      "body": "Om ditt värde förändras varaktigt med det dubbla av din typiska avvikelse från dag till dag visar utvecklingen det efter sex mätningar till i ungefär tre av fyra fall. Det förutsätter åtta mätningar före förändringen. Mindre förändringar förblir ofta oupptäckta."
+    },
+    "previousConfirmation": {
+      "confirmed": "Mätningen före låg utanför din vanliga variation. Den här mätningen ligger också tydligt på samma sida. Det talar för en förändring men bevisar den inte.",
+      "not_confirmed": "Mätningen före låg utanför din vanliga variation, den här gör det i sig inte i samma riktning."
+    },
+    "deviceMissing": "Utrustning inte angiven. Ett byte av utrustning skulle här se ut som en förändring. Ange utrustningen vid kommande mätningar.",
     "literatureMissing": "Det finns ett publicerat mätfel för det här testet. Det gäller ännu inte här eftersom följande uppgifter saknas: {{list}}. När det finns tillräckligt många egna mätningar räknas din egen variation.",
     "literatureGap": {
       "method": "mätmetod",
@@ -6749,7 +6821,8 @@
       "too_few_one": "Om det är mer än dagsform är öppet. Efter {{count}} mätning till går det att uppskatta.",
       "too_few_other": "Om det är mer än dagsform är öppet. Efter {{count}} mätningar till går det att uppskatta.",
       "same_day": "Flera mätningar är från samma dag. De visar inte hur mycket dina värden varierar från dag till dag.",
-      "equipment": "Utrustningen är en annan än tidigare. Skillnaden kan bero på utrustningen.",
+      "equipment": "Utrustningen är en annan än tidigare eller bara angiven vid den ena mätningen. Skillnaden kan bero på utrustningen.",
+      "attempts": "Antalet försök är ett annat än tidigare. Fler försök ger ofta ett bättre bästa värde, även utan framsteg.",
       "no_scatter": "Hittills har värdet alltid varit detsamma. Det visar inte hur mycket dina värden varierar."
     },
     "bestNote": "Bara avståndet, ingen bedömning: bredvid ett personbästa ser även en vanlig mätning svagare ut.",
@@ -7018,7 +7091,7 @@
     "development": "Utveckling",
     "improved": "Förbättrad",
     "declined": "Försämrad",
-    "stable": "Stabil",
+    "stable": "Ingen tydlig förändring",
     "insufficient": "För få mätningar ännu",
     "first": "Första",
     "latest": "Senaste",
@@ -7081,7 +7154,9 @@
     "efficiency_gain": "{{change}} mer output vid {{rpeDelta}} poäng lägre upplevd ansträngning",
     "threshold": "En förändring nämns först när den är större än din egen vanliga variation i testet. Det kräver minst fem jämförbara mätningar. Den här tröskeln är appens eget val.",
     "regressionTitle": "Största nedgång",
-    "regressionNeutral": "En nedgång namnges här precis som en förbättring. Den kan ha många orsaker — dagsform, sjukdom, ett träningsblock med annat fokus."
+    "regressionNeutral": "En nedgång namnges här precis som en förbättring. Den kan ha många orsaker — dagsform, sjukdom, ett träningsblock med annat fokus.",
+    "regressionCompared_one": "Jämfört: den senaste mätningen från {{count}} test.",
+    "regressionCompared_other": "Jämfört: den senaste mätningen från vart och ett av {{count}} tester."
   },
   "analysisHome": {
     "eyebrow": "Analys",
@@ -7208,7 +7283,7 @@
       "missionA": "Diagnostik för varje",
       "missionB": "ambition",
       "systemNote": "Mätsystem för moderna atleter.",
-      "missionBody": "Vi gör råa mätvärden till tydliga profiler — från testprotokollet via prestationsprofilen till långsiktig utveckling. Vi påstår inget som inte kan visas: utan dokumenterad referens ingen percentil, och under ditt eget typiska mätfel ingen förändring."
+      "missionBody": "Vi gör råa mätvärden till tydliga profiler — från testprotokollet via prestationsprofilen till långsiktig utveckling. Vi påstår inget som inte kan visas: utan dokumenterad referens ingen percentil, och under ditt eget typiska mätfel går ingen förändring att påvisa."
     },
     "legalTerms": "Användarvillkor",
     "legalPrivacy": "Integritetspolicy",

@@ -2,10 +2,9 @@ import { getTest } from '@/data/testCatalog'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { assessQuality, type QualityPerson } from '@/domain/dataQuality'
 import { coveredDimensions } from '@/domain/assessment'
-import { comparableDevice, comparableResults, hasRatioScale, MIN_POINTS_FOR_VERDICT, readingStep, type JudgedComparison } from '@/domain/change'
-import { localDay } from '@/domain/diary'
-import { studentT975 } from '@/domain/studentT'
-import type { PerformanceDimension } from '@/types/domain'
+import { comparableDevice, comparableResults, dailyResults, hasRatioScale, MIN_POINTS_FOR_VERDICT, readingStep, underSameConditions, type JudgedComparison } from '@/domain/change'
+import { studentT975, studentTTwoSided } from '@/domain/studentT'
+import type { PerformanceDimension, TrendPoint } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -55,7 +54,15 @@ export interface Trend {
   typicalErrorPercent: number | null
   /** Ab dieser Veränderung über den Zeitraum gilt sie als nachweisbar. */
   detectablePercent: number | null
+  /**
+   * Wie wahrscheinlich eine so steile Gerade ohne jede Veränderung ist (zweiseitig);
+   * null ohne Urteil. Für Übersichten über viele Tests: dort muss die Schwelle
+   * mit der Zahl der Tests strenger werden.
+   */
+  chance: number | null
   points: number
+  /** Die Ausgleichsgerade an den Messungen, aus denen sie gerechnet ist: die eine Linie für Diagramm und Urteil. */
+  line: TrendPoint[] | null
   spanDays: number
   firstPerformedAt: string | null
   lastPerformedAt: string | null
@@ -78,7 +85,9 @@ const emptyTrend = (points: number): Trend => ({
   changeOverSpanPercent: null,
   typicalErrorPercent: null,
   detectablePercent: null,
+  chance: null,
   points,
+  line: null,
   spanDays: 0,
   firstPerformedAt: null,
   lastPerformedAt: null,
@@ -105,7 +114,11 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
   const test = getTest(testSlug)
   // Gerätegebundene Tests: nur die Messungen auf einem Gerät (change.ts).
   const device = comparableDevice(results, testSlug)
-  const series = comparableResults(results, testSlug, device)
+  // Je Tag eine Messung: dreimal am selben Tag gemessen ist nicht dreimal belegt.
+  const all = dailyResults(comparableResults(results, testSlug, device))
+  // Reicht die Reihe unter den Bedingungen der jüngsten Messung für ein Urteil, gilt sie allein.
+  const same = underSameConditions(all, all.at(-1))
+  const series = same.length >= MIN_POINTS_FOR_VERDICT ? same : all
 
   if (!test || series.length < MIN_TREND_POINTS) return { ...emptyTrend(series.length), device }
 
@@ -137,9 +150,8 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
   const percentPer30Days = relative ? Math.round(((directed * 30) / spanDays) * 100) / 100 : null
   const changeOverSpanPercent = relative ? Math.round(directed * 10) / 10 : null
 
-  // Fünf Messungen an verschiedenen Tagen, bei stark geräteabhängigen Tests ohne Gerätewechsel.
-  const equipment = new Set(series.map((r) => (r.context?.equipment ?? '').trim().toLowerCase()).filter(Boolean))
-  const judgeable = new Set(series.map((r) => localDay(new Date(r.performedAt)))).size >= MIN_POINTS_FOR_VERDICT && !(test.deviceBound === 'high' && equipment.size > 1)
+  // Fünf Messungen an verschiedenen Tagen, ohne Wechsel des Geräts oder der Zahl der Versuche.
+  const judgeable = same.length >= MIN_POINTS_FOR_VERDICT
   const residual = judgeable ? Math.sqrt(values.reduce((sum, y, i) => sum + (y - meanY - slopePerDay * (days[i] - meanX)) ** 2, 0) / (n - 2)) : null
   const detectable = residual == null ? null : Math.max((studentT975(n - 2) * residual * spanDays) / Math.sqrt(sxx), readingStep(testSlug) ?? 0)
   const label: TrendLabel =
@@ -154,7 +166,9 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
     changeOverSpanPercent,
     typicalErrorPercent: residual == null || !relative ? null : Math.round(percent(residual) * 100) / 100,
     detectablePercent: detectable == null || !relative ? null : Math.round(percent(detectable) * 10) / 10,
+    chance: residual == null ? null : change === 0 ? 1 : residual === 0 ? 0 : studentTTwoSided((slopePerDay * Math.sqrt(sxx)) / residual, n - 2),
     points: n,
+    line: series.map((r, i) => ({ performedAt: r.performedAt, value: meanY + slopePerDay * (days[i] - meanX) })),
     spanDays: Math.round(spanDays),
     firstPerformedAt: series[0].performedAt,
     lastPerformedAt: series[series.length - 1].performedAt,

@@ -72,7 +72,7 @@ export const COMPARISON_LIMITS = [
 export type EvaluationLimit =
   | (typeof COMPARISON_LIMITS)[number]
   // Entwicklung und Ziel
-  | 'too_few' | 'same_day' | 'equipment' | 'no_scatter' | 'provisional_trend' | 'within_noise'
+  | 'too_few' | 'same_day' | 'equipment' | 'attempts' | 'no_scatter' | 'provisional_trend' | 'within_noise'
   | 'long_gap' | 'conditions_changed' | 'outlier' | 'literature_error'
 
 const OWN_GAP_TEXTS = ['no_norm', 'no_dataset', 'first', 'no_goal', 'undefined_measure'] as const
@@ -400,6 +400,7 @@ function goalOf(results: StoredResult[], result: StoredResult, goal: number | un
     scatter: ownScatter(onePerDay(earlier, result).map((r) => r.score as number)),
     lower: getTest(result.testSlug)?.direction === 'lower_is_better',
     step: readingStep(result.testSlug), sem: assessment.reliable.literature?.sem ?? null,
+    semDf: assessment.reliable.literature && assessment.reliable.literature.sample - 1,
   })
   const otherDevice = assessment.reliable.reason === 'equipment'
   const certainty = otherDevice || judged.verdict === 'unknown_error' ? 'unknown' : judged.verdict === 'within_noise' ? 'within_noise' : 'clear'

@@ -39,7 +39,9 @@ Bildrate, Scheibe in px, Maßstabsfehler) erscheinen nur im Vorschaubau
 - Tempoverlust = schnellste gegen letzte Wiederholung (mittlere
   konzentrische Geschwindigkeit; Sánchez-Medina & González-Badillo 2011,
   Volltext nicht geprüft). Liegt er im Messfehler, sagt die App das und
-  nennt keinen Wert. **Keine Empfehlung** daraus (kein «Satz beenden bei x %»):
+  nennt keinen Wert. Weil die schnellste von selbst etwas zu hoch liegt, wächst
+  das Band mit der Zahl der Wiederholungen (Faktor 1,96 bei zwei, 2,44 bei fünf,
+  2,74 bei zwölf; `bestOfZ975`). **Keine Empfehlung** daraus (kein «Satz beenden bei x %»):
   dafür gäbe es keine geprüfte Regel.
 - Kein Vergleich zwischen Tagen: der käme erst über `domain/change.ts`, wenn
   der Messfehler gegen ein Messgerät bekannt ist.

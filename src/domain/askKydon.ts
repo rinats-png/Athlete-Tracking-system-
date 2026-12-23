@@ -4,7 +4,7 @@ import { judgedChange } from '@/domain/performanceAssessment'
 import { confidenceScore } from '@/domain/analytics'
 import { comparableResults, type ChangeReport } from '@/domain/change'
 import { overdueTests, type ReminderSettings } from '@/domain/reminders'
-import { athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
+import { changeCounts, athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { latestComparable } from '@/domain/protocolMatch'
@@ -104,10 +104,11 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       return base(facts, `/verlauf/test/${slug}`)
     }
     case 'changed': {
-      const proven = recentChanges(results, 10, ratingContextOf(athlete.profile)).filter((c) => c.report.verdict === 'better' || c.report.verdict === 'worse')
+      const all = recentChanges(results, Infinity, ratingContextOf(athlete.profile))
+      const proven = all.filter((c) => c.report.verdict === 'better' || c.report.verdict === 'worse').slice(0, 10)
       if (proven.length === 0) return base([fact('noneProven')], '/verlauf', true)
       return base(
-        proven.map((c) => fact('changed', { slug: c.slug, verdict: c.report.verdict, ...changeNumbers(c.slug, c.report) })),
+        [fact('changedOf', changeCounts(all)), ...proven.map((c) => fact('changed', { slug: c.slug, verdict: c.report.verdict, ...changeNumbers(c.slug, c.report) }))],
         '/verlauf',
       )
     }
