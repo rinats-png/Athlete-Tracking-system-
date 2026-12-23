@@ -289,8 +289,18 @@ A2 (nachgehende Uhr) braucht weiter keine Frage: der Widerruf gilt sofort übera
 
 ### Stand `3e8bc32d`: voller Satz
 
-Ohne Migration: Gesundheit und Konten 79 von 79 (W4 eingeschlossen), Regression, Abmelden und Rechte 56 von 56, je
-ein Lauf. Abgleich ohne Migration, alles mit Migration und die alten Fassungen laufen noch.
+Je ein Lauf am echten Stack, «Migration» ist `20261222150000`.
+
+| Teil | ohne Migration | mit Migration |
+|---|---|---|
+| Gesundheit und Konten (mit W4) | 79 von 79 | 79 von 79 |
+| Regression, Abmelden, Rechte | 56 von 56 | 56 von 56 |
+| Abgleich | 39 von 39 | 39 von 39 |
+| alte App Schema 51 daneben | nicht gelaufen | 10 von 10 |
+| alte App Schema 42 daneben | nicht gelaufen | 10 grün, 3 rot: E6, E8, S7 |
+
+E6, E8 und S7 sind bekannt: die alte App (Schema 42) sendet den Widerruf oder die Löschung nicht, also kann keine
+neue App davon wissen. Bei Schema 51 sind alle drei grün. Abhilfe ist die Ablösung der alten App.
 
 ### Stand `a712348c`: neue Einwilligung aus der alten App nach einem Widerruf (N1)
 
