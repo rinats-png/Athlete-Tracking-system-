@@ -268,7 +268,7 @@ test.describe('Belastbar nur mit Grundlage', () => {
       }
     }
     // Geprüft und weggelassen: anderes Verfahren bzw. fehlende Bahnlänge.
-    expect(PUBLISHED_ERRORS.map((e) => e.testSlug).sort()).toEqual(['burpee_test_3min', 'ift_30_15'])
+    expect(PUBLISHED_ERRORS.map((e) => e.testSlug).sort()).toEqual(['burpee_test_3min', 'ift_30_15', 'vertical_jump_reach'])
   })
 
   test('die Rechnung von Hand: 100, 101, 100, 101, dann 106', () => {

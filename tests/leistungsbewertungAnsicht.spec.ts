@@ -156,6 +156,26 @@ test('Literaturwert: ohne Angabe von Verfahren und Ausführung kein Urteil, auch
   await expect(block.getByTestId('development-literature')).toHaveCount(0)
 })
 
+test('Literaturwert: mit passendem Verfahren und passender Gruppe samt Quelle, Gruppe und Vorbehalt', async ({ page }) => {
+  const rs = series('vertical_jump_reach', [45, 45, 50], (i) => ({
+    values: { jumpHeightCm: [45, 45, 50][i], takeOff: 1 }, attempts: [{ jumpHeightCm: 40 }, { jumpHeightCm: [45, 45, 50][i] }], attemptSelection: 'best',
+    context: { surface: '', temperatureC: null, timeOfDay: null, equipment: 'Wandskala', trainingStatus: '' },
+    protocol: { version: null, method: 'reach_height', tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+  }))
+  const profile = { birthDate: '2008-08-01', disciplineId: 'rugby' }
+  const block = await open(page, rs, profile)
+  await expect(block.getByTestId('development-comparison')).toHaveAttribute('data-verdict', 'better')
+  const source = block.getByTestId('development-literature')
+  await expect(source).toContainText('41 männliche Schul-Rugbyspieler')
+  await expect(source).toContainText('Von keiner Fachperson geprüft')
+  await expect(source).toContainText('kleine Gruppe')
+  await expect(source.getByRole('link')).toHaveAttribute('href', 'https://doi.org/10.17159/2078-516x/2021/v33i1a12220')
+
+  const other = await open(page, rs, { ...profile, sex: 'female' })
+  await expect(other.getByTestId('development-comparison')).toHaveAttribute('data-verdict', 'unknown_error')
+  await expect(other.getByTestId('development-literature')).toHaveCount(0)
+})
+
 test('320 px, acht Sprachen: kein Überlauf, kein Schlüssel, jede Stufe übersetzt', async ({ page }) => {
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 320, height: 720 })
