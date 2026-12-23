@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { abgleichen, aktiver, anmelden, befinden, messen, widerrufen, einwilligen, type Geraet } from './geraet'
 import { ausgelaufen, haltestelle, nachgleichen } from './handgriffe'
 import { neu, offen } from './schicht'
-import { APP, dbKurz, festhalten, konto, reihen, sql, type Konto } from './stack'
+import { ausfuehren, APP, dbKurz, festhalten, konto, reihen, sql, type Konto } from './stack'
 
 /**
  * Einwilligung in den Abgleich gesundheitsnaher Angaben auf zwei Geräten. Betreiberregel: Eine Zusage, die ohne
@@ -150,6 +150,7 @@ test('W4 nach überstimmter Zusage stimmt A noch einmal zu, jetzt mit Wissen: da
 
 test.describe('alte App-Fassung daneben', () => {
   test.skip(process.env.REAL_FASSUNGEN !== '1' || !process.env.REAL_ALT_BAUM, 'REAL_FASSUNGEN=1 und REAL_ALT_BAUM fehlen')
+  test.afterEach(() => { if (process.env.REAL_GRENZE === '1') ausfuehren(`select public.set_consent_rule('sensitive', false); select public.set_app_gate('documents', 0), public.set_app_gate('health', 0)`) })
   test('W5 auf dem neuen Gerät widerrufen, das alte gleicht weiter ab: der Widerruf bleibt, und nichts Gesundheitsnahes liegt danach auf dem Server', async ({ browser }) => {
     const { k, a, b } = await zwei(browser, 'w5')
     // B bekommt die neue App, A bleibt alt.
@@ -157,12 +158,18 @@ test.describe('alte App-Fassung daneben', () => {
     await einwilligen(b)
     await widerrufen(b)
     const widerruf = zusage(k)
+    // Die Grenze steigt erst jetzt: Vorher hat die alte App ganz gewöhnlich abgeglichen.
+    if (process.env.REAL_GRENZE === '1') ausfuehren(`select public.set_app_gate('documents', 53, 'Fremdprüfung: Widerruf'), public.set_app_gate('health', 53, 'Fremdprüfung: Widerruf'); select public.set_consent_rule('sensitive', true)`)
     await befinden(a, { schlaf: 7.5 })
-    await abgleichen(a)
+    // Mit Fassungsgrenze (SRV-1) weist der Server die alte App ab: ihr Abgleich wird nie fertig.
+    const alt = process.env.REAL_GRENZE === '1' ? { warten: false } : {}
+    await abgleichen(a, alt)
+    if (process.env.REAL_GRENZE === '1') await a.page.waitForTimeout(3_000)
     const nachAlt = { zeile: zusage(k), oben: oben(k) }
     for (let i = 0; i < 2; i++) await nachgleichen(b)
     const nachNeu = { zeile: zusage(k), oben: oben(k), schlafB: await schlaf(b) }
-    await abgleichen(a)
+    await abgleichen(a, alt)
+    if (process.env.REAL_GRENZE === '1') await a.page.waitForTimeout(3_000)
     const ende = { zeile: zusage(k), oben: oben(k) }
     // Und wenn auch A aktualisiert ist?
     await aktualisieren(a)
