@@ -43,7 +43,9 @@ Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvari
 | Bei doppelter Schrift rollt die Ergebnisseite quer (Kopf- und Fussleiste, 320 px: 33 px) | Oberfläche/Marke |
 | Das Änderungsurteil kommt jetzt überall aus `judgedChange`/`judgedBetween` (mit dem veröffentlichten Messfehler, wo er passt). Ausgenommen: Formprognose und Ausdauer-Stabilität, die nur mit eigener Streuung rechnen. Der Messfehler zur Reichhöhe ist nicht freigegeben und nicht im Bestand; die verbleibenden Einträge gelten derzeit nirgends, weil ihr Verfahren nicht vollständig erfasst wird | Messfehler-Sitzung |
 | BW-9: Das Ergebnis nennt den Abstand der Erinnerung (eigener, sonst 42 Tage KYDON-Vorgabe, als nicht belegt benannt). Die 42 Tage selbst bleiben eine Festlegung ohne Quelle | Wissenschaft, später |
-| BW-7: Am Ergebnis steht die Testbeschreibung aus dem Katalog; ihre Deutungen haben keine eigene Quelle je Test (Liste: `docs/forschung/ergebnis-beschreibungen.md`) | Wissenschaft 1 (Stichprobe) |
+| BW-7: Deutungen in den Testbeschreibungen am Ergebnis gestrichen oder umformuliert, von Wissenschaft 1 bestätigt (Deutsch; Englisch und Französisch durchgesehen, übrige Sprachen nicht) | erledigt |
+| Der 10-km-Satz «Nahe an der Schwelle über die volle Distanz» bleibt in der Sportart-Begründung (`src/data/sportRationale.ts`, frühere Entscheidung) | Fachperson |
+| R3-1/R3-2: Testtagbericht, Gruppentest, Athletenvergleich und Einseiter nennen nicht eingeflossene Ergebnisse mit Grund. Wochenbericht, Wirksamkeitsnachweis und Heatmap nicht geprüft | Wissenschaft 1 |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 
 ## Bewertungsarchitektur (Zweig `cloud/b-bewertung`, [Bericht](BEWERTUNGSARCHITEKTUR.md))
@@ -66,6 +68,7 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 
 | Offen | Wartet auf |
 |---|---|
+| Lauf: dieselbe Einheit aus zwei Quellen (App und Uhr, zwei Portale) wird nicht erkannt und zählt doppelt (Registerprüfung K3) | Koordination |
 | Wechsel der App-Fassung im offenen Fenster: behoben auf `cloud/umbau-fassungswechsel`, muss vor der ersten Auslieferung hinein | Fremdprüfung |
 | Kaltstart: Athlet rund 3,0 s, Englisch 3,1 s, Trainer 4,1 s, Französisch 4,0 s (Ziel 3,2 s); nur rund 12 KiB Luft im Startpaket | Sitzung Training |
 | Firefox und WebKit (GitHub, `cloud/browserlauf`): Die rund 90 roten Abgleichsfälle in WebKit lagen am Prüfwerkzeug: Anfragen einer Seite unter dem Service Worker gehen dort an der Nachbildung des Servers vorbei. Ohne ihn grün, bis auf bekannte Mängel. **Offen:** In 3 von 15 Versuchen richtet sich der Service Worker in WebKit (Linux) nicht zu Ende ein; die App läuft dann, aber nicht ohne Netz. Ob Safari das auch tut, zeigt nur ein echtes iPhone | Betreiber (Gerät), Koordination |
@@ -98,6 +101,8 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 | 37 ungeprüfte Trainingsregeln: **entschieden 23.12.**, keine automatische Empfehlung; Methoden bleiben von Hand einstellbar. Die Auslieferung setzt den Vorschauschalter, er allein hält sie nicht zurück | `cloud/b-methoden-regeln` |
 | Echtes iPhone: App installieren, Flugmodus, neu öffnen | externer Prüffall, Betreiber |
 | Hängt die kleine Startdatei `theme-init.js`, startet die App nicht. Abhilfe wäre, sie mit Prüfsumme in die Seite zu schreiben; das ändert die Sicherheitskopfzeile (`public/_headers`) | Betreiber |
+| Zwei Punktwerte ohne Quelle (Griff, Laufökonomie; derzeit auf keinem Bildschirm) behalten oder streichen? Radschwelle und Schwimmtechnik sind ausgeblendet (Regel 6), gespeicherte Zahlen bleiben. | Betreiber |
+
 | Alte App (fcb5f5c8): Dort gelöschte Befunde kehren nach dem Aktualisieren zurück (A1), ebenso nach einem Widerruf (A3) | P0, vor der Auslieferung |
 ## Zur Kenntnis des Betreibers: Lastvergleiche nur bei vollständigen Angaben
 
@@ -117,6 +122,8 @@ Offen: ob ein eigenes Feld gebaut wird (braucht eine Migration).
 - Nachweis je Nummer: [korrektur-zehn.md](forschung/formeln/korrektur-zehn.md). Unabhängig nachgeprüft und freigegeben (sechs Runden). Es fehlen die fachliche Freigabe durch einen Menschen und eine muttersprachliche Prüfung.
 - Tagebuch: kein Eintrag gilt als unbekannt. Es fehlt eine ausdrückliche Angabe «Ruhetag» in der Oberfläche.
 - Registertexte der zehn in 8 Sprachen; das übrige Register folgt (`cloud/s-korrektur-register`, in Gegenprüfung).
+- Auf demselben Zweig: Wochenrückblick, Montagsbrief, Wochenbericht und «Ø 28 Tage»
+  im Cockpit vergleichen nur noch bei vollständigen Angaben; Proteinspanne nicht unter 18.
 
 ## Stand 22.12. — Trainingslog «mehr als 5 in Reserve»
 
@@ -141,7 +148,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | **Kontowechsel auf einem Gerät:** nach normalem Abmelden bleiben Einwilligung und Bestand liegen. Meldet sich ein anderes Konto an, sieht es den fremden Plan samt Schmerzmeldung, und «Schmerz unbekannt» fehlt (im Prüfbau nachgestellt). Eine nie abgeglichene Einwilligung ohne E-Mail könnte als die des nächsten Kontos hochgehen (nur gelesen). Vorschlag: Einwilligung an die Kontokennung binden. «Abmelden und Gerät räumen» ist sauber. Vor einer Freigabe für geteilte Geräte zu beheben | Bearbeiter Abgleich |
 | Schutzregeln, Reste zu Abschnitt 3 und 4: Kohlenhydrate im Rennen: Regelkarte und Plan nennen jetzt die Dauer (bis 90 g erst über 2,5 h); Quelle nur als KI-Lesung geprüft (Fassung Dietitians of Canada, Korrekturen von 2017 nicht gelesen), Fachfreigabe offen; die Bereitschaft in % rechnet auch für Kinder mit Ziel 8 h. Der Abnahmefall S14 (`abnahme-schutzregeln.spec.ts`) erwartet den mit Nr. 115 entfernten Vorschlag und bleibt rot; die Suche «Laufen» (`umbau-w3-nav.spec.ts`) war schon vor diesem Stand rot | Sitzung Schutzregeln, Abnahme |
 | Schutzregeln, nach der Zusammenführung: das Formelregister führt «Protein 1,6–2,2 g je kg» (mit «unter 18 keine Zahl»); ein Anzeigeweg zu Minderjährigen wurde nicht gefunden (Profil zeigt nur vorläufige Formeln, Bericht und Ergebnis nur Kennzahlen aus Tests). Prüffälle rot: S14 (grün erst mit `cloud/s-abnahme` 63946f98); R12.19e und die Fehlererwartung A14-5 («Expected to fail, but passed») sind auch auf `cloud/integration` so | Koordination, Abnahme |
-| Schutzregeln, Reste zu den Lauf-Befunden: Hinweis unter jedem Befund sagt «was am deutlichsten steht», es gilt aber eine feste Rangfolge; Form −25,3 erscheint als «−25 … unter −25»; bei Überlast entfällt der Satz zum Umfangssprung; Wochen vor der ersten Einheit zählen jetzt nicht mehr als 0 (vorher falscher Sprung schon ab 2 Wochen); Sprungwarnung und Wochenziel rechnen nur mit Vorwochen, die eingetragene Läufe oder sieben belegte Tage haben (Registerprüfung Teil M) – die Grenze fürs Wochenziel steht nirgends; fehlen in einer Woche einzelne Läufe, bleibt sie unbemerkt zu niedrig; die Formkurve rechnet bei kurzem Bestand weiter ohne Vorgeschichte | Sitzung Schutzregeln, Fachperson |
+| Schutzregeln, Reste zu den Lauf-Befunden: Hinweis unter jedem Befund sagt «was am deutlichsten steht», es gilt aber eine feste Rangfolge; Form −25,3 erscheint als «−25 … unter −25»; bei Überlast entfällt der Satz zum Umfangssprung; Wochen vor der ersten Einheit zählen jetzt nicht mehr als 0 (vorher falscher Sprung schon ab 2 Wochen); Sprungwarnung und Wochenziel rechnen nur mit Vorwochen, die eingetragene Läufe oder sieben belegte Tage haben (Registerprüfung Teil M) – die Grenze fürs Wochenziel steht nirgends; fehlen in einer Woche einzelne Läufe, bleibt sie unbemerkt zu niedrig; wer nach einer nicht eingetragenen Pause gleich wieder voll läuft (40/40/40/leer/leer/40), bekommt keine Sprungwarnung; die Formkurve rechnet bei kurzem Bestand weiter ohne Vorgeschichte | Sitzung Schutzregeln, Fachperson |
 | Schutzregeln, niedrige Befunde zu Abschnitt 1: bei Judo unter einem Jahr Trainingsalter fällt der Grappling-Plan aus der Liste, drei Einsteigerpläne verdrängen ihn (`coachRecommend.ts`); ohne Angabe zum Trainingsalter steht ein Plan «Fortgeschritten (≥ 1 Jahr)» weiter vorn, ohne Warnung; Nr. 78 weicht vom Vorschlag ab (die zwei Studien fehlen, weil ungeprüft, dafür «Wirkung ist hier nicht belegt»); Nr. 18 «Die Dosis legst du oder dein Trainer fest» ist bei Vorlagen mit Regel-Einheiten missverständlich | Sitzung Schutzregeln, Fachperson |
 | Schutzregeln, Hitze: `wall_balls_75`, `fran`, `grace` und `burpee_test_3min` haben keinen Hitzehinweis (`cindy_20min_amrap` hat ihn). Nicht geändert, Entscheidung einer Fachperson | Fachperson |
 | Schutzregeln, Warnhinweise an Übungen (Nacken, Partner, Sturz, Höhe, Schwangerschaft) umgesetzt, KI-Zuordnung in `src/domain/exerciseCaution.ts`, im Zweifel mit Hinweis, keine Fachfreigabe. Für die Fachperson unklar: Nacken nur beim Pike-/Handstand-Liegestütz (Shrugs, Crunches ohne); Medizinball-Brustwurf und reaktive Agilität als Partnerübung; Maximal- und Bergsprints, Sprintstart nur mit Schwangerschaftshinweis; Schwangerschaft bei Hyperextension, brustgestütztem Rudern, Pigeon Pose, Inverted Row, Beinpresse, Hackenschmidt, Russian Twist, Zercher; Sturz bei Laufband, Stepper, einbeinigem RDL, Bulgarian Split Squat, Overhead Squat, Reissen und Stossen. Ohne Hinweis: Kamera- und Sprungbildschirme, Trainingslog, Trainer-Zuweisung, Tests, frei benannte Übungen. Übersetzungen nicht muttersprachlich geprüft | Fachperson, Sitzung Schutzregeln |
@@ -898,3 +905,18 @@ E-1 bis E-8, S-1, S-2, S-3, S-6, «Grösste Verschlechterung» und die Bestätig
 - Bestätigung auch in Berichten, Trainernachweis und Jahresrückblick nennen.
 - Das Wort «belegt» für die erste, unbestätigte Meldung: Wortwahl noch nicht entschieden.
 - Die App übersieht viele echte Veränderungen (Tabelle im Bericht); ein festes Vergleichsfenster könnte helfen, ist aber nicht gerechnet.
+
+## Formelabgleich, neun Bereiche (23.12.)
+
+Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NEUN-BEREICHE.md](sprint/FORMELBEFUNDE-NEUN-BEREICHE.md), Zuordnung in [sprint/ZUORDNUNGSMATRIX.md](sprint/ZUORDNUNGSMATRIX.md). **Nicht abgenommen.**
+
+| Offen | Wartet auf |
+|---|---|
+| Gegenprüfung der zweiten Berichtigung (Sprungprofil, Ziel, Tragetest) und Endurteil; dazu die Zuordnung Register zu Rechenweg | Wissenschaft 1 |
+| Sprungprofil: Wert nur mit Vorbehalt, ohne Vergleich, Bestleistung, Ziel und Rang. Soll es dabei bleiben, eine Plausibilitätsgrenze geben oder der Test ruhen? | Betreiber, Quelle zur Messgenauigkeit |
+| Abgleich mit dem externen Paket (Spalte in der Matrix ist leer) | Paket |
+| Alte Ergebnisse mit falschem Lauftempo (Koppeltest) oder «0 %» bei 0/0: beim Lesen neu ableiten, Bestand bleibt (gebaut auf `cloud/s-korrektur-3`, gegengeprüft) | Sitzung Korrekturen, Bestätigung Betreiber |
+| Alte Gruppenergebnisse ohne Last, Bahnlänge oder Radzeit gelten vorläufig als unbekannt: sichtbar und nachtragbar, aber kein Vergleich, Urteil oder Rang | Bestätigung Betreiber |
+| Strecke bei Tragetest, Schlitten, Treppe und Marsch ist freiwillig; ohne Angabe wird nur untereinander verglichen, mit Hinweis. Zum Pflichtfeld machen? | Betreiber |
+| Ziele: Dieser Zweig lässt unbrauchbare Messungen nicht zählen, `cloud/b-entwicklung` sperrt «erreicht» bei verschiedenen Ausführungen. Beide Regeln gelten zusammen und treffen sich in `testGoal.ts` | Zusammenführung |
+| Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |

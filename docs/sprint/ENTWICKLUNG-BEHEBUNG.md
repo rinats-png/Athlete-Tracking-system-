@@ -71,4 +71,5 @@ Der Faktor bei S-6 (1,96 bei zwei, 2,21 bei drei, 2,44 bei fünf, 2,74 bei zwöl
 - Angepasst, weil sie die alte Regel beschrieben: `coach-dashboard`, `leistungsbewertung`, `mathematik-a`, `mathematik-d`, `messfehler-verfahren`, `urteil-einheitlich`, `insightEngine`, `cockpit`, `mathematik-c`, `storeSchema49`.
 - Browserlauf über 69 betroffene Dateien: 1257 bestanden, 35 übersprungen, 2 rot. Der eine (`insightEngine`) beschrieb die alte Geräteregel und ist angepasst; der andere (`langzeit-ui`) bestand allein wiederholt auf diesem und dem Ausgangsstand, er lief unter Last in die Zeitgrenze.
 - Nachtrag: `tests/zufall-nachtrag*.spec.ts`; zweiter Browserlauf über 41 Dateien: 546 bestanden, 51 übersprungen, 2 rot (einmal alter Wortlaut, angepasst; einmal Zeitgrenze unter Last, allein grün).
+- Nach dem Einmischen von `cloud/basis-2`: 511 reine Fälle und 307 Fälle im Browser bestanden.
 - Nicht gelaufen: der vollständige Gesamtlauf, axe über alle Seiten und die anderen Geräteprofile.

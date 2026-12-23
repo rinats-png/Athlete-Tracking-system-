@@ -202,8 +202,14 @@ export function formatMeasurement(
         : // Gemessen wird auf halbe und Zehntelzentimeter: 42,5 cm sind nicht 43 cm.
           { value: formatNumber(value, locale, Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1), unit: 'cm' }
 
+    case 'W/kg':
+    case 'Index':
+      // Eine Stelle auch ab 10: «29 W/kg» neben «29,46» im selben Ergebnis widerspricht sich.
+      return { value: formatNumber(value, locale, value < 10 ? 2 : 1), unit }
+
     default:
-      return { value: formatNumber(value, locale, value < 10 ? 2 : 0), unit }
+      // Gemessene Nachkommastellen bleiben, sonst stünde oben «12» und darunter «12,26».
+      return { value: value < 10 ? formatNumber(value, locale, 2) : formatAmount(value, locale), unit }
   }
 }
 

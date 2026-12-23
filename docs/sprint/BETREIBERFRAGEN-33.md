@@ -6,23 +6,23 @@ Stände: offen · in Arbeit · gebaut (Zweig) · geprüft · integriert · exter
 
 | Nr. | Entscheidung (kurz) | Wer | Stand |
 |---|---|---|---|
-| 01 | Kontolöschung vorrangig vorbereiten, `auth_delete_failed` und verlorene Antworten vollständig prüfen | Zahlung/Konto | in Arbeit |
+| 01 | Kontolöschung vorrangig vorbereiten, `auth_delete_failed` und verlorene Antworten vollständig prüfen | Zahlung/Konto | gebaut (Zweig), Fremdprüfung läuft |
 | 02 | nur belegte Perzentilbereiche | Referenzen | in Arbeit |
 | 03 | Viertel in Worten ab 120 Personen bei echten Quartilen, keine Note | Referenzen, Gegenliste Bewertung | in Arbeit |
 | 04 | Pratt-Gruppen empirischer Vergleich, wenn geeignet | Referenzen | in Arbeit |
 | 05 | simulierte Perzentile als eigene Klasse «modellierte Referenz» | Referenzen | in Arbeit |
-| 06 | sieben Tage Kulanz als einstellbarer Vorschlag, sofortige Nachricht | Zahlung/Konto | in Arbeit |
-| 07 | Folgen der Löschung für das Abo vorab erklären | Zahlung/Konto | in Arbeit |
-| 08 | Teamverlust verhindern, Eigentum übertragen | Zahlung/Konto | in Arbeit |
-| 09 | Ungesendetes verschlüsselt und kontogebunden | Supabase (Entwurf), Bau nach dem Abgleich | in Arbeit |
-| 10 | `kydon.app` technisch vorbereiten, keine DNS-Änderung | Zahlung/Konto | in Arbeit |
+| 06 | sieben Tage Kulanz als einstellbarer Vorschlag, sofortige Nachricht | Zahlung/Konto | gebaut (Zweig), ausgeschaltet; serverseitig erst mit einer Migration |
+| 07 | Folgen der Löschung für das Abo vorab erklären | Zahlung/Konto | gebaut (Zweig), Fremdprüfung läuft |
+| 08 | Teamverlust verhindern, Eigentum übertragen | Zahlung/Konto | Verlust verhindert (Zweig), Übertragung im Entwurf |
+| 09 | Ungesendetes verschlüsselt und kontogebunden | Supabase (Entwurf), Bau nach dem Abgleich | Entwurf fertig, braucht später eine Migration |
+| 10 | `kydon.app` technisch vorbereiten, keine DNS-Änderung | Zahlung/Konto | Anleitung fertig (Zweig), nichts umgestellt |
 | 11 | Formelpaket vergleichen | Formelabgleich | Paket abgerufen, Prüfsumme stimmt; Vergleich in Arbeit |
-| 12 | Verlagsarbeiten weiter suchen | Wissenschaft 2 | in Arbeit |
+| 12 | Verlagsarbeiten weiter suchen | Wissenschaft 2 | geprüft: zum Schwimm-Stufentest nur eine Arbeit (24 Personen, ungeeignet), zum Rumpfdrehmoment keine freie Fassung |
 | 13 | Methoden 17 und 20 nach Sicherheitsprüfung mit Hinweis frei, 63 nicht | Methoden, Prüfung Wissenschaft 1 | in Arbeit |
 | 14 | getroffene Entscheidung umsetzen | Methoden | gebaut (Zweig) |
-| 15 | Aufbewahrungskonzept zur gesonderten Freigabe | Supabase | in Arbeit |
+| 15 | Aufbewahrungskonzept zur gesonderten Freigabe | Supabase | Entwurf fertig, letzte Messung läuft |
 | 16 | fehlende Migrationen lesend feststellen | Koordination | **erledigt**, siehe unten |
-| 17 | TAAA: Tritte je Intervall, wenn das Original es trägt | Wissenschaft 2 | in Arbeit |
+| 17 | TAAA: Tritte je Intervall, wenn das Original es trägt | Wissenschaft 2, Referenzen | geprüft: Original trägt es; Einbau in Arbeit |
 | 18 | Lizenzanfragen vorbereiten, nicht senden | Referenzdatenbank 2 | Briefe fertig (`cloud/b-lueckenquellen`), Absender und Datum trägt der Betreiber ein; nichts versendet |
 | 19 | Handballstudie und Rechte prüfen | Referenzdatenbank 2 | geprüft: laut Verlagsmeldung CC BY 4.0, Artikelseite noch von Hand zu bestätigen; nur Messfehler (n = 18), kein Vergleichswert |
 | 20 | Altwerte bei der Anzeige neu ableiten, Original behalten | Korrekturen | gebaut (Zweig), Nachprüfung |
@@ -30,7 +30,7 @@ Stände: offen · in Arbeit · gebaut (Zweig) · geprüft · integriert · exter
 | 22 | Beobachtungswerte zur Orientierung | Referenzen | in Arbeit |
 | 23 | Strecke Pflicht bei neuen Messungen | Korrekturen | in Arbeit |
 | 24 | Messfehler nur bei passender Gruppe, Methode, Gerät und Prüfer | Referenzen | in Arbeit |
-| 25 | belegte Protokolle als Zusatzvarianten; vier Vergleiche zurückgewinnen | Wissenschaft 2, Referenzen | in Arbeit |
+| 25 | belegte Protokolle als Zusatzvarianten; vier Vergleiche zurückgewinnen | Wissenschaft 2, Referenzen | zweimal gelesen: drei von vier möglich, Farmers Carry nicht; Einbau in Arbeit |
 | 26 | weitere Anfragen vorbereiten, nicht senden | Referenzdatenbank 2 | Briefe fertig wie bei 18; nichts versendet |
 | 27 | Houtkamp-Rohdaten nach Lizenzprüfung | Referenzdatenbank 2 | geprüft: keine Lizenz gefunden, deshalb nicht geladen |
 | 28 | Sprungprofil mit Vorbehalt, instabile Ergebnisse nicht deuten | Korrekturen | in Arbeit |

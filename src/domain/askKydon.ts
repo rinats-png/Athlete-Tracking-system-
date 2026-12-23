@@ -6,6 +6,7 @@ import { overdueTests, type ReminderSettings } from '@/domain/reminders'
 import { changeCounts, athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
+import { latestComparable } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { statedMethod } from '@/domain/protocolMatch'
 import { variantKeyOf } from '@/domain/testVariants'
@@ -88,7 +89,7 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
       const test = getTest(slug)
       const unit = test?.primaryUnit ?? ''
-      const last = s[s.length - 1]
+      const last = latestComparable(s)!
       // Verglichen wird nur unter dem Protokoll der jüngsten Messung.
       const same = comparableResults(results, slug, undefined, last)
       const first = same[0]
@@ -119,7 +120,7 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
     case 'whyUnchanged': {
       const s = slug ? series(results, slug) : []
       if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
-      const last = s[s.length - 1]
+      const last = latestComparable(s)!
       const rep = judgedChange(results, last, ratingContextOf(athlete.profile))
       if (rep.verdict === 'first') return base([rep.otherProtocol > 0 ? fact('otherProtocol', { n: rep.otherProtocol }) : fact('first')], `/verlauf/test/${slug}`)
       if (rep.verdict === 'unknown_error') return base([fact('errorUnknown', { points: rep.points }), fact('change', changeNumbers(slug, rep))], `/verlauf/test/${slug}`)

@@ -7,6 +7,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { getTest } from '@/data/testCatalog'
 import { gapKey } from '@/domain/meaning'
 import { assessPerformance, type ComparisonKey, type ComparisonOption, type PerformanceAssessment } from '@/domain/performanceAssessment'
+import { incomparableReason } from '@/domain/protocolMatch'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { ratingContextOf } from '@/features/shared/profileContext'
@@ -34,6 +35,16 @@ export function DevelopmentBlock({ results, result, chart = true, hideReference 
   const a = useMemo(() => assessPerformance(results, result, { context: ratingContextOf(data.profile), maxAge: coachMaxAge }), [results, result, data.profile, coachMaxAge])
   const [picked, setPicked] = useState<ComparisonKey | null>(null)
   if (result.score == null) return null
+
+  const notComparable = incomparableReason(result)
+  if (notComparable) {
+    return (
+      <section className={className} data-testid="development" data-stage="none" aria-label={t('development.title')}>
+        <h3 className="label-tag">{t('development.title')}</h3>
+        <p className="mt-2 text-[13px] leading-relaxed" data-testid="development-not-comparable">{t(notComparable)}</p>
+      </section>
+    )
+  }
 
   const slug = result.testSlug
   const test = getTest(slug)

@@ -172,16 +172,25 @@ export function buildMetric<T = number>(
 
 // 2026.12.3: Ermüdungszirkel 4 × 30 s erster gegen letzten Satz (vorher bester
 // gegen schwächsten); ältere Ergebnisse behalten ihre gespeicherte Zahl.
-export const DERIVE_VERSION = '2026.12.3'
+// 2026.12.4: kein Wattwert beim Sprung mit Anlauf (Anlaufsprung, Reichhöhe mit
+// Anlaufschritt); gespeicherte Zahlen bleiben stehen. CSS, Koppeltest und
+// Seitenvergleich rechnen anders; alte Stände liest storedRules.ts neu.
+export const DERIVE_VERSION = '2026.12.4'
 
 /** Kennzahlen, deren Formel sich geändert hat: die gespeicherte Zahl zählt erst ab dieser Fassung. */
 const REDEFINED: [testSlug: string, metric: string, since: string][] = [['fatigue_circuit_4x30s', 'fatigue_index_percent', '2026.12.3']]
+
+/** Wattwert aus einem Sprung mit Anlaufschritt: Die Gleichung gilt dafür nicht, er wird nirgends gezeigt. */
+export function isApproachWatt(result: { values?: Record<string, number> }, metric: string): boolean {
+  return result.values?.takeOff === 2 && metric.startsWith('peak_power_w')
+}
 
 /**
  * Nach der alten Formel gespeichert: die Zahl bleibt am Ergebnis stehen, wird
  * aber nie mit einer neuen verrechnet oder an ihrer Stelle gezeigt.
  */
-export function outdatedMetric(result: { testSlug: string; deriveVersion?: string | null }, metric: string): boolean {
+export function outdatedMetric(result: { testSlug: string; deriveVersion?: string | null; values?: Record<string, number> }, metric: string): boolean {
+  if (isApproachWatt(result, metric)) return true
   const since = REDEFINED.find(([slug, key]) => slug === result.testSlug && key === metric)?.[2]
   return !!since && (result.deriveVersion ?? '').localeCompare(since, 'en', { numeric: true }) < 0
 }

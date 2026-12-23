@@ -411,6 +411,10 @@
     "en": "Swim technique",
     "de": "Schwimmtechnik"
   },
+  "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.": {
+    "en": "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.",
+    "de": "Zuglänge mal Geschwindigkeit (Stroke Index). Trennt zwei Schwimmer mit gleicher Ausdauer."
+  },
   "Stroke length and stroke rate at the same pace. KYDON does not score technique.": {
     "en": "Stroke length and stroke rate at the same pace. KYDON does not score technique.",
     "de": "Zuglänge und Zugfrequenz bei gleichem Tempo. KYDON bewertet die Technik nicht."
@@ -1795,9 +1799,9 @@
     "en": "Brick",
     "de": "Brick"
   },
-  "Run time immediately after a defined bike load. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.": {
-    "en": "Run time immediately after a defined bike load. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.",
-    "de": "Laufzeit unmittelbar nach definierter Radbelastung. Misst genau die Grösse, die drei getrennte Bestzeiten nicht zeigen — die Leistung unter Vorermüdung und über den Wechsel hinweg."
+  "A run immediately after a defined bike load. Enter the total time of bike and run; the app works out the running pace from it. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.": {
+    "en": "A run immediately after a defined bike load. Enter the total time of bike and run; the app works out the running pace from it. Measures precisely what three separate personal bests do not show — performance under pre-fatigue and across the transition.",
+    "de": "Lauf unmittelbar nach definierter Radbelastung. Eingetragen wird die Gesamtzeit aus Rad und Lauf; das Lauftempo rechnet die App daraus. Misst genau die Grösse, die drei getrennte Bestzeiten nicht zeigen — die Leistung unter Vorermüdung und über den Wechsel hinweg."
   },
   "A fixed bike load in duration and intensity, then the run without pause. Bike duration, intensity and run distance must match between measurements, otherwise the comparison is worthless.": {
     "en": "A fixed bike load in duration and intensity, then the run without pause. Bike duration, intensity and run distance must match between measurements, otherwise the comparison is worthless.",

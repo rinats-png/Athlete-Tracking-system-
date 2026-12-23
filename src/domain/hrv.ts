@@ -32,7 +32,7 @@ import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
  */
 
 export const HRV_ALGORITHM = 'rmssd_rr_filtered'
-export const HRV_VERSION = '1.0.0'
+export const HRV_VERSION = '1.0.2'
 
 // 30 s und 60 s: Festlegung von KYDON. Esco & Flatt 2014 prüften 60 s bei College-Athleten in Rückenlage mit EKG und nur lnRMSSD; das trägt keine allgemeine Zusage.
 /** Einschwingen, das nicht ausgewertet wird. */
@@ -114,9 +114,15 @@ export interface HrvResult {
 export function validBeats(rr: number[]): boolean[] {
   const ok: boolean[] = []
   let last: number | null = null
-  for (const x of rr) {
-    const inRange = x >= RR_MIN_MS && x <= RR_MAX_MS
-    const jump = last != null && Math.abs(x - last) / last > RR_MAX_JUMP
+  const inside = (x: number) => x >= RR_MIN_MS && x <= RR_MAX_MS
+  const far = (x: number, ref: number) => Math.abs(x - ref) / ref > RR_MAX_JUMP
+  // Erster Bezug: Median der ersten fünf Schläge im Bereich, nicht der erste Schlag allein.
+  const head = rr.filter(inside).slice(0, 5).sort((a, b) => a - b)
+  const start = head[Math.floor(head.length / 2)]
+  for (let i = 0; i < rr.length; i++) {
+    const x = rr[i]
+    const inRange = inside(x)
+    const jump = far(x, last ?? start)
     const good = inRange && !jump
     ok.push(good)
     if (good) last = x
@@ -141,7 +147,10 @@ export function analyzeHrv(beats: Beat[]): HrvResult {
   const artifactPct = rr.length === 0 ? 0 : Math.round(((rr.length - validRr.length) / rr.length) * 1000) / 10
   const analysisSeconds = Math.round(validRr.reduce((s, x) => s + x, 0) / 1000)
   const value = rmssd(rr, ok)
-  const rejected = analysisSeconds < HRV_MIN_ANALYSIS_S ? 'too_short' : artifactPct > HRV_MAX_ARTIFACT_PCT ? 'too_many_artifacts' : null
+  // Grenzen gegen die ungerundeten Werte: 59,6 s sind keine 60, 5,03 % sind über 5 %.
+  const rawSeconds = validRr.reduce((s, x) => s + x, 0) / 1000
+  const rawPct = rr.length === 0 ? 0 : ((rr.length - validRr.length) / rr.length) * 100
+  const rejected = rawSeconds < HRV_MIN_ANALYSIS_S ? 'too_short' : rawPct > HRV_MAX_ARTIFACT_PCT ? 'too_many_artifacts' : null
   const metric = buildMetric(
     { key: 'hrv_rmssd_ms', algorithm: HRV_ALGORITHM, algorithmVersion: HRV_VERSION, unit: 'ms', minSample: 30, targetSample: 90 },
     {
@@ -155,8 +164,9 @@ export function analyzeHrv(beats: Beat[]): HrvResult {
   return {
     beats: rr.length,
     valid: validRr.length,
-    artifactPct,
-    analysisSeconds,
+    // Bei Ablehnung darf die Anzeige nicht die Grenze selbst zeigen («60 s», «5,0 %»).
+    artifactPct: rawPct > HRV_MAX_ARTIFACT_PCT ? Math.ceil(rawPct * 10) / 10 : artifactPct,
+    analysisSeconds: rawSeconds < HRV_MIN_ANALYSIS_S ? Math.floor(rawSeconds) : analysisSeconds,
     rmssd: metric,
     meanHr: meanRr ? Math.round(60000 / meanRr) : null,
     rejected,

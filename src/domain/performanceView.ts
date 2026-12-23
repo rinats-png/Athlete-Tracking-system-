@@ -1,3 +1,4 @@
+import { incomparableReason } from '@/domain/protocolMatch'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
@@ -97,7 +98,7 @@ export interface RecentChange {
 export function recentChanges(results: StoredResult[], limit = 3, context?: RatingContext): RecentChange[] {
   const latest = new Map<string, StoredResult>()
   for (const r of results) {
-    if (r.score == null) continue
+    if (r.score == null || incomparableReason(r)) continue
     const cur = latest.get(r.testSlug)
     if (!cur || r.performedAt > cur.performedAt) latest.set(r.testSlug, r)
   }
