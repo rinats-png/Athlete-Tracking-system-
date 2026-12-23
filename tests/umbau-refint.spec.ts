@@ -364,7 +364,7 @@ test('Ergebnis Griffkraft Erwachsener: Orientierung mit Protokollhinweis, keine 
   await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
   await page.waitForURL('**/ergebnis/**')
 
-  await expect(page.getByText(/· nur Orientierung$/).first()).toBeVisible()
+  await expect(page.getByText(/· modellierte Referenz$/).first()).toBeVisible()
   await expect(page.getByTestId('orientation-note').first()).toContainText('sitzend, hydraulisches Dynamometer')
   await expect(page.getByText(/Vergleich steht deshalb nur zur Orientierung/).first()).toBeVisible()
 })

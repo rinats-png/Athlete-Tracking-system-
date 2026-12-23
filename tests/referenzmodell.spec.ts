@@ -1,3 +1,4 @@
+import { rankShort } from '../src/domain/rankDisplay'
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { pruefeReferenzbasis } from '../src/data/referenceBase/check'
@@ -396,6 +397,7 @@ test('Ergebnisansicht nennt die damalige Einordnung neben der heutigen', async (
   } as StoredResult
   const damals = formerRatingOf(r)!
   expect(damals.level).not.toBeNull()
+  expect(rankShort(damals.comparison)).toMatch(/^P\d+–P\d+$/)
   const data = emptyData()
   Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '2016-01-10' })
   data.athletes[0].results = [r]
@@ -405,5 +407,5 @@ test('Ergebnisansicht nennt die damalige Einordnung neben der heutigen', async (
     localStorage.setItem('kydon.mode', 'guest')
   }, data)
   await page.goto('/ergebnis/r1', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByTestId('former-rating')).toContainText(`P${Math.round(damals.comparison.percentile!)}`)
+  await expect(page.getByTestId('former-rating')).toContainText(rankShort(damals.comparison)!)
 })
