@@ -6,7 +6,7 @@
   "src/data/library/"
  ],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "BEL-1",
  "titel": "Belegzuordnung der Trainingsregeln und Übungsnamen",
  "wer": "Wissenschaft 2",
@@ -16,5 +16,11 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
  "seit": "2026-12-23T16:55Z",
- "aktiv": "2026-12-23T16:55Z"
+ "aktiv": "2026-12-23T17:03Z",
+ "verdichtungen": 25,
+ "tokenAus": 1051937,
+ "tokenGelesenMio": 282,
+ "ergebnis": "b-belegzuordnung 6ccddaa2 und b-uebungsnamen 4c2c8dc3 fertig; offen: Urteil Wissenschaft 1 zu den Stufen, Gegenlesung von sechs neuen Texten in sieben Sprachen",
+ "gleich": 0,
+ "commit": "6ccddaa2"
 }
