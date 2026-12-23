@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Zweig `cloud/umbau-fassungswechsel`, gemessen an `97a2f597`:** V1 und V4 sind dort behoben, die Sofort-Ablösung hält. Zwei neue Funde in Fenstern, in denen nach der Übernahme noch der alte Code läuft (L1 mittel, L2 leicht). L1 vor der ersten Auslieferung beheben. Der Zweig ist nicht übernommen; an `cloud/p0-gesamt` bleiben 17 Funde offen. Weiter nicht abgenommen. Einzelheiten ganz am Ende.
+
 > **«Im Zweifel fragen», gemessen an `aaad00fd`:** U2, U4, U5, M2, S1, S6, K1, K2 und K9 sind in ihren Prüffällen behoben, FP14 und FP15 ebenfalls. Zwei Reste, beide nur bei falsch gehender Uhr neben der älteren App (N1, N10). Zwei bestehende Prüffälle in `abgleich-felder.spec.ts` sind rot. Insgesamt offen: 17, davon zwei schwere (Z2, Z10; für den nächsten Commit angekündigt). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
 
 > **Wechsel der App-Fassung, gemessen an `1a5a718f`:** Ein offenes Fenster der bisherigen App (`fcb5f5c8`) übernimmt die neue Fassung nicht, auch nicht nach dem Neuladen, sondern erst, wenn alle Fenster zu waren (V1). Zwei neue Funde (V1, V4). Insgesamt offen: 26, davon zwei schwere (Z2, Z10). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
@@ -530,3 +532,30 @@ Weiter rot (ein Lauf): FP5, FP10, T1, T4, T8, W4, W8, Z1, Z7, Z8, Z13. V1 und V4
 **Nicht geprüft:** der echte Server mit seinen Zugriffsregeln, die Migrationen in einer Datenbank, iPhone und Safari.
 
 `sync-abmelden.spec.ts`, `r11-konto-daten.spec.ts` und `abnahme-abgleich.spec.ts` (68 Fälle) liefen einmal ganz durch, alle grün. In einem früheren Lauf war ein Fall aus `abnahme-abgleich.spec.ts` rot; damals ging dem Rechner der Speicher aus. Danach war er dreimal grün.
+
+## Wechsel der App-Fassung am Zweig `cloud/umbau-fassungswechsel` (`97a2f597`)
+
+Prüffälle: `tests/fremdpruefung-uebernahme.spec.ts` (L), je dreimal, jedes Mal gleich. Drei echte Bauten, echter Service Worker, Chromium ohne Playwright dazwischen, angemeldet mit eigenem Bestand. Aufruf: `KYDON_ALT=<Bau von fcb5f5c8> KYDON_DIST=<Bau des Zweigs> KYDON_NAECHSTE=<derselbe Stand mit einer Bestandsversion mehr>`; ohne diese Angaben werden sie übersprungen. Die vier mitgelieferten Fälle in `tests/fassungswechsel.spec.ts` liefen einmal, alle grün.
+
+### Neue Funde
+
+| Fund | Schwere | Was geschieht | Ursache |
+|---|---|---|---|
+| L1 | mittel | Zwei Fenster, im zweiten steht eine getippte Messung. Das erste übernimmt eine Fassung, die den Bestand anhebt, und schreibt. Im zweiten erscheint der Hinweis «neuere KYDON-Version». Drückt der Mensch trotzdem «Ergebnis speichern», zeigt die App die Ergebnisseite, lädt neu, und die Messung ist **weg** | Der Bestand ist im alten Fenster schreibgesperrt (`saveData`, richtig so). Der Bildschirm wertet das nicht aus und wechselt weiter; der Wechsel lädt neu (`applyPendingUpdate`) |
+| L2 | leicht | Im überholten Fenster ist eine Messung getippt, und jemand öffnet zum ersten Mal den Timer. **Mit Netz** lädt das Fenster neu, **ohne Netz** ersetzt eine Fehlerseite den Bildschirm. Die Eingabe ist beide Male weg. Es trifft auch ein **einzelnes** Fenster, wenn die Übernahme später als drei Sekunden kommt (L6) | Die alten Teilpakete sind mit der Übernahme gelöscht (`cleanupOutdatedCaches`), der Server hat sie auch nicht mehr. `RouteError` lädt neu und nimmt an, dass gerade der Bildschirm gewechselt wurde. Hier wurde er es nicht |
+
+**Zu L1:** Das alte Fenster führt den Code der **ersten** neuen Fassung aus. Die Behebung muss deshalb schon in dieser stecken; später nachgeliefert, hilft sie beim ersten Wechsel nicht. Kleinste Lösung: Ist der Bestand gesperrt, bleibt der Bildschirm mit der Eingabe stehen und sagt, dass nicht gespeichert wurde.
+
+**Wie oft L2 ein einzelnes Fenster trifft:** Angemeldet schob der Browser die Übernahme in den meisten Läufen auf (12 von 15 Läufen mit einem Fenster), wo gemessen um rund 30 Sekunden. Auf der leeren Startseite kam sie in 8 von 8 Läufen sofort. Die mitgelieferten Prüffälle laufen nur dort. Warum der alte Worker angemeldet länger arbeitet, ist nicht geklärt.
+
+### Zu den drei Fragen der steuernden Sitzung
+
+1. **Kann die Sofort-Ablösung noch einmal auslösen? Ja, aber nicht schlimmer als heute.** Fehlt der Vermerk, übernimmt die nächste Fassung sofort. Kein Fenster lädt dabei neu, die Eingabe bleibt, beide kommen beim nächsten Bildschirmwechsel nach, und danach wird wieder gewartet (L3). Es gilt dann nur L2. Im Code der App löscht nichts den Vermerk. Räumt der Browser unter Speicherdruck, nimmt er nach unserem Wissen den ganzen Speicher der Adresse; das ist nicht gemessen.
+2. **Reicht `RouteError` im zweiten Fenster? Beim Bildschirmwechsel ja, sonst nein.** Das ist L2. Betroffen ist alles, was auf demselben Bildschirm nachlädt, zum Beispiel Timer, Kamerazähler und das Fenster «Wiederherstellen». Gemessen ist der Timer. Schlimmer als heute ist es nicht: Die ausgelieferte App lädt bei jeder neuen Fassung neu.
+3. **Altes Fenster und neue Fassung schreiben nebeneinander:**
+   - **Heutige App neben der ersten neuen:** hält. Alle alten Fenster wechselten, auch eines im Erstbesuch und eines, das im Hintergrund eingefroren war (L4, L5). Keines schrieb danach mit altem Code. Das ist wichtig, denn die heutige App kennt keine Schreibsperre.
+   - **Erste neue Fassung neben der übernächsten:** Der Bestand ist geschützt, die Eingabe im alten Fenster nicht (L1).
+
+**Zur Kenntnis, Zurückrollen (L7):** Wird nach der neuen Fassung die bisherige noch einmal ausgeliefert, zeigt sie den Einstieg, als wäre das Gerät leer. Der Bestand lag im Versuch noch unverändert da. Nach dem Code überschreibt ihn das erste Speichern (`saveData` ohne Sperre); das ist gelesen, nicht gemessen. Nach der ersten Auslieferung also nicht auf die bisherige Fassung zurückgehen, sondern nach vorn beheben.
+
+**Nicht geprüft:** iPhone und Safari, installierte App, Firefox. Safari meldet ein fehlendes Teilpaket womöglich mit anderem Wortlaut, weil der Server dafür `index.html` liefert (`public/_redirects`); dann griffe das Neuladen in `RouteError` nicht. Am echten Gerät prüfen.

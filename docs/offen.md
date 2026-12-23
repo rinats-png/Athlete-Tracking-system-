@@ -16,8 +16,11 @@ Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die l
 | Mittel: Geht die Uhr eines Geräts mit der älteren App vor, übergeht deren Einwilligung einen späteren Widerruf auf einem neuen Gerät, ohne Nachfrage (N1, Rest von U2) | Entwicklung |
 | Leicht: Geht die Uhr eines neuen Geräts vor und reicht die ältere App seinen Eintrag weiter, fragt ein zweites neues Gerät nach und das erste nicht (N10, Rest von M2) | Entwicklung |
 | `tests/abgleich-felder.spec.ts` ist rot: das neue Feld `rirOver5` einordnen, `strength_plateau` aus der erwarteten Liste nehmen | Entwicklung |
-| Mittel: Ein offenes Fenster der bisherigen App übernimmt die neue Fassung nicht, auch nicht nach dem Neuladen; erst wenn alle Fenster zu waren (V1). Vor der ersten Auslieferung lösen | Entwicklung |
-| Leicht: Übernimmt ein Fenster eine neue Fassung, lädt auch das zweite neu, mitten in der Eingabe (V4) | Entwicklung |
+| Mittel: Ein offenes Fenster der bisherigen App übernimmt die neue Fassung nicht, auch nicht nach dem Neuladen; erst wenn alle Fenster zu waren (V1). Vor der ersten Auslieferung lösen. Behoben auf `cloud/umbau-fassungswechsel`, noch nicht übernommen | Entwicklung |
+| Leicht: Übernimmt ein Fenster eine neue Fassung, lädt auch das zweite neu, mitten in der Eingabe (V4). Behoben auf `cloud/umbau-fassungswechsel`, noch nicht übernommen | Entwicklung |
+| Mittel, auf `cloud/umbau-fassungswechsel`: Hat eine spätere Fassung den Bestand in einem Fenster angehoben, geht eine Messung verloren, die jemand im anderen Fenster trotz Hinweis speichert (L1). Muss schon in der ersten neuen Fassung behoben sein | Entwicklung |
+| Leicht, auf `cloud/umbau-fassungswechsel`: Nach der Übernahme verwirft das erste Öffnen des Timers eine getippte Eingabe, auch ohne Netz (L2) | Entwicklung |
+| Nach der ersten Auslieferung nicht auf die bisherige App zurückrollen: sie zeigt ein leeres Gerät und kennt keine Schreibsperre (L7) | Betreiber |
 | Wechsel der App-Fassung auf einem echten iPhone und mit installierter App prüfen | Echtprüfung |
 | Ein Widerruf in der ausgelieferten älteren App kann verloren gehen, wenn ein anderes Gerät inzwischen eine Einwilligung geändert hat (M3, heute schon so). Soll die erste neue Fassung offene alte Fenster sofort ablösen? Das Fenster lädt dabei neu, auch mitten in einer Eingabe | Betreiber |
 | Die Migration `20261222150000_health_person_tombstone.sql` in einer echten Datenbank prüfen, bevor sie eingespielt wird (P10 ist nur am nachgestellten Server behoben) | Echtprüfung |
