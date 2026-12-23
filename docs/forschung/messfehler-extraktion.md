@@ -2,13 +2,13 @@
 
 Stand 23.12.2026, Betreiberentscheid 24. KI-gelesen, nicht menschlich geprüft, nichts eingebaut.
 
-**Ergebnis:** Fünf Lesungen zu drei Tests nennen Gruppe, Methode, Gerät und Prüfer und geben einen Fehler in der Einheit des Tests an. Zwei weitere nennen alle vier Merkmale, aber nur einen Fehler in Prozent. **Keine passt heute ohne Weiteres zur App.** Am nächsten kommen Griffkraft und Counter Movement Jump mit Handy-App.
+**Ergebnis:** Vier Lesungen zu drei Tests nennen Gruppe, Methode, Gerät und Prüfer und geben einen Fehler in der Einheit des Tests an. Zwei weitere nennen alle vier Merkmale, aber nur einen Fehler in Prozent. **Keine passt heute ohne Weiteres zur App.** Am nächsten kommt der Counter Movement Jump mit Handy-App.
 
 ## So wurde gelesen
 
 - Die zehn Tests und die meisten Quellenangaben stammen aus der Testkartei und der ersten Lesung. Zwei Unteragenten lasen die Volltexte neu, ohne die erste Lesung zu öffnen, und suchten je Test nach besseren Arbeiten. Unabhängig sind also die **Werte**, nicht die Auswahl der Quellen.
 - Mit ● markierte Zeilen wurden an den tragenden Stellen ein weiteres Mal am Original nachgelesen.
-- **Übernehmbar** heisst nur: alle vier Merkmale stehen für diesen Test in der Arbeit. Beim Prüfer genügt «derselbe» oder «geschult». Alles andere ist ein Verweis.
+- **Übernehmbar** heisst nur: alle vier Merkmale stehen für diesen Test in der Arbeit. Beim Prüfer muss «derselbe» dastehen; «geschult» genügt nicht (entschieden 23.12.). Alles andere ist ein Verweis.
 - Es zählen nur Wiederholungen an verschiedenen Tagen. SEM = typischer Fehler einer Messung, MDC95 = kleinste sicher erkennbare Änderung, CV = Schwankung in Prozent, ICC = Übereinstimmung.
 
 **Auswahl:** Zuerst nach der Zahl der Disziplinen, die den Test in der Testkartei führen, dann danach, ob freie Arbeiten mit Wiederholung bekannt sind.
@@ -27,7 +27,6 @@ Ausgelassen trotz häufiger Nennung: 1,5-Meilen-Lauf (19), 5 km und Ermüdungszi
 
 | Test, Quelle | Gruppe | Methode | Gerät | Prüfer | Abstand | Fehler | Fundstelle |
 |---|---|---|---|---|---|---|---|
-| **Griffkraft** ● [10.1016/j.jesf.2026.200476](https://doi.org/10.1016/j.jesf.2026.200476), CC BY 4.0 | 85 Australian-Football-Aktive (52 M, 33 F), national und regional | sitzend, Ellbogen 90°, 3 Versuche je Hand; **höchster Wert, egal welche Hand** | VALD DynaMo 1.3.8 | geschult | rund 7 Tage | typischer Fehler 2,6 kg (2,2–3,0) oder 5,4 %; ICC(3,1) 0,96 (0,94–0,98) | Methoden; Ergebnistabelle |
 | **Griffkraft** ● [10.1186/s13728-015-0032-y](https://doi.org/10.1186/s13728-015-0032-y), CC BY 4.0 | 8 gesunde Männer, 25 ± 2 J. | stehend, Arm gestreckt, 3 Versuche je Hand, bester | Takei, mechanisch | dieselben | 7 Tage, drei Termine | SEM rechts 1,96 kg, links 2,50 kg; ICC(3,1) 0,97 und 0,95; rechts verschieben sich die Werte zwischen den Terminen (p = 0,01) | Abschnitt Muskelkraft |
 | **Counter Movement Jump** ● [10.3390/ijerph17103708](https://doi.org/10.3390/ijerph17103708), CC BY 4.0 | 48 Schulkinder, Serbien, 11 bis 14 J. (an anderer Stelle: 10 bis 14) | Hände an der Hüfte, 3 Sprünge, höchster | My Jump 2, iPhone X | derselbe, ohne Berufserfahrung in Videoanalyse | 2 Wochen | typischer Fehler 1,0 cm (0,8–1,3); CV 4,6 %; ICC 0,96 (0,93–0,97) | Abschnitte 2.2–2.7, Tabelle 2 |
 | **Counter Movement Jump** ● [10.3389/fphys.2026.1902583](https://doi.org/10.3389/fphys.2026.1902583), CC BY 4.0 | 11 Volleyballprofis, Männer | Hände an der Hüfte, **Mittel aus 3** | VALD-Kraftmessplatte, Impulsverfahren | derselbe | 12 Tage | SEM 1,01 cm; MDC95 2,79 cm; CV 2,5 %; ICC(2,1) 0,93 (0,77–0,98) | Tabelle 2 |
@@ -39,7 +38,6 @@ Ausgelassen trotz häufiger Nennung: 1,5-Meilen-Lauf (19), 5 km und Ermüdungszi
 
 | Quelle | Was dem Einbau im Weg steht |
 |---|---|
-| Griffkraft, Australian Football | Die App führt die Sportart nicht. Die Quelle nimmt die stärkere Hand, die App führt die Hände getrennt. |
 | Griffkraft, 8 Männer | Haltung ist in der App wählbar. Nur 8 Personen und eine Verschiebung zwischen den Terminen: höchstens Verweis. |
 | Sprung, Schulkinder | Ablauf und Messverfahren (Handy-App) gibt es in der App. **Der beste Kandidat**, aber nur für diese Altersgruppe. Die App hält nicht fest, ob dieselbe Person ausgewertet hat. |
 | Sprung, Volleyball | Mittel aus drei statt bester Sprung; das Rechenverfahren der Platte erfasst die App nicht; nur 11 Personen. |
@@ -52,6 +50,7 @@ Den **Prüfer** erfasst die App bei keinem dieser Tests. Entscheid 24 verlangt a
 
 | Test | Quelle | Fehlt oder stört | Gedruckte Werte |
 |---|---|---|---|
+| Griffkraft ● | [10.1016/j.jesf.2026.200476](https://doi.org/10.1016/j.jesf.2026.200476), CC BY 4.0; 85 Australian-Football-Aktive (52 M, 33 F), rund 7 Tage, sitzend, VALD DynaMo 1.3.8 | Prüfer nur «geschult». Ausserdem führt die App die Sportart nicht, und die Quelle nimmt die stärkere Hand | typischer Fehler 2,6 kg (2,2–3,0) oder 5,4 %; ICC(3,1) 0,96 (0,94–0,98) |
 | Klimmzüge ● | [10.1371/journal.pone.0132185](https://doi.org/10.1371/journal.pone.0132185), CC BY 4.0; 20 Ranger-Soldaten, 7 Tage | Gerät nur «Stange». Prüfer: Tabelle heisst «intra-rater», dieselbe Person steht nicht ausdrücklich da | SEM 1 Wdh. (14,2 %), kleinste erkennbare Änderung 4 Wdh., ICC 0,94 (0,86–0,98) |
 | Unterarmstütz | [10.3390/app15052722](https://doi.org/10.3390/app15052722), CC BY 4.0; 82 Erwachsene, 1 Woche | Prüfer weder als dieselben noch als geschult bezeichnet. Rechenfehler: das «%SEM» ist ein mittlerer Unterschied, MDC90 negativ | ICC 0,99, CV 6,33 %; zweiter Tag 4,07 s länger |
 | Schwimmen 400 m Kraul | [10.5114/jhk/170882](https://doi.org/10.5114/jhk/170882), CC BY 4.0; 10 nationale Aktive, 17 ± 2 J., mindestens 48 h, 25-m-Bahn | Prüfer nicht genannt | typischer Fehler 3,30 s, kleinste erkennbare Änderung 9,14 s, ICC 0,95 (0,85–0,96) |
@@ -74,7 +73,7 @@ Den **Prüfer** erfasst die App bei keinem dieser Tests. Entscheid 24 verlangt a
 
 | Test | Stand |
 |---|---|
-| Griffkraft | vier Merkmale belegt, passt nicht zu Sportart und Hand |
+| Griffkraft | vier Merkmale nur bei 8 Männern belegt, höchstens Verweis |
 | Counter Movement Jump | vier Merkmale belegt; Fehler in cm bei Erwachsenen nur aus 11 Personen, bei Schulkindern aus 48 |
 | Sprint 30 m | vier Merkmale belegt, Wert zweifelhaft |
 | Sprint 10 m | vier Merkmale belegt, nur Prozent |
@@ -84,6 +83,6 @@ Den **Prüfer** erfasst die App bei keinem dieser Tests. Entscheid 24 verlangt a
 ## Grenzen und offene Punkte
 
 - Je Test zwei bis fünf gezielte Suchen, keine systematische Übersicht. Zusatzdateien der Arbeiten wurden nicht gelesen.
-- **Zu entscheiden:** Genügt «geschulte Prüfer», wenn nicht gesagt ist, dass dieselbe Person beide Male mass? Davon hängt die Griffkraft im Australian Football ab.
-- **Zu entscheiden:** Soll die App erfassen, ob dieselbe Person gemessen hat?
+- **Entschieden (Koordination, 23.12.):** «Geschulte Prüfer» genügt nicht als «derselbe Prüfer». Die Griffkraft im Australian Football ist damit nicht übernehmbar.
+- **Entschieden (Koordination, 23.12.):** Kein neues Feld für den Prüfer, solange der Abgleich beider Lesungen offen ist. Danach wieder aufnehmen.
 - Nicht mit der ersten Lesung verglichen; das macht die Koordination.
