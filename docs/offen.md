@@ -7,6 +7,11 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12., nachmittags — Prüffälle unter Last (Zweig `cloud/s-konflikte-last`)
+
+- Wechselnd rote Fälle in `sync-konflikte`: Der Prüffall wartete zu kurz, die App verlor nichts. Beleg und Korrektur in `docs/sync/konflikte-unter-last.md`. Nur gegen den nachgestellten Server: **keine Abnahme**.
+- Offen: Andere Dateien mit `syncRun` haben eigene, knappere Zeitgrenzen und können unter starker Last ebenso abbrechen.
+
 ## Stand 23.12., mittags — Widerruf und offene Rückfragen im Abgleich (Zweig `cloud/p0-nachtrag`)
 
 Nur gegen den nachgestellten Server geprüft: **keine Abnahme**. Fälle: `tests/widerruf-festgehalten.spec.ts`, `tests/sync-fangnetz.spec.ts`, `tests/sync-zufall.spec.ts`; für die echte Datenbank geschrieben, noch nicht gelaufen: `tests/real/widerruf-rueckfrage.real.ts`.
