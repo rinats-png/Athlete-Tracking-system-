@@ -114,7 +114,7 @@ test('Bildschirm: Dauer als «etwa» und als Angabe von KYDON, Eignung nur mit E
   await open(page, 'hr_drift_test')
   await expect(field(page, 'duration')).toContainText('Mindestens 60 min')
   await open(page, 'special_judo_fitness_test')
-  await expect(field(page, 'duration')).toContainText('Ohne Aufwärmen: Die Anleitung nennt keins.')
+  await expect(field(page, 'duration')).toContainText('Aufwärmen nicht eingerechnet: Die Anleitung nennt keins.')
   for (const slug of ['vt1_talk_test', 'hr_drift_test', 'submax_efficiency_bike']) for (const details of [true, false]) {
     await open(page, slug, details)
     await expect(field(page, 'suitability')).toContainText('nicht an die Leistungsgrenze')

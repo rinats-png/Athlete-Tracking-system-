@@ -6563,7 +6563,7 @@
     "time": {
       "about": "ca. {{time}}",
       "atLeast": "minst {{time}}",
-      "noWarmup": "Uten oppvarming: instruksjonene nevner ingen.",
+      "noWarmup": "Oppvarming ikke medregnet: instruksjonene nevner ingen.",
       "upTo": "opptil {{time}}",
       "part": {
         "warmup": "oppvarming {{time}}",
