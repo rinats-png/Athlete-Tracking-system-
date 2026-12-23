@@ -74,7 +74,7 @@ den Stand beim Einspielen.
 
 **Bis Stufe 2 die Teamabfrage wiederholen; liefert sie eine Zeile, Rückweg nach Abschnitt 6 und melden.**
 
-Liefert die zweite nichts, gibt es keine Abos. Sonst muss vorher `STRIPE_SECRET_KEY` als Secret gesetzt sein
+Liefert Abfrage 2 nichts, gibt es keine Abos. Sonst muss vorher `STRIPE_SECRET_KEY` als Secret gesetzt sein
 (`npx supabase@3.8.0 secrets list` zeigt nur Namen). War Stripe je eingerichtet, auch dort nachsehen.
 
 Was diese Fassung mit Abos tut:
