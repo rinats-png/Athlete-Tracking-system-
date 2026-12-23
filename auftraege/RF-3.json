@@ -1,0 +1,20 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "src/domain/referenceStamp.ts",
+  "src/features/tests/PreparationPanel.tsx"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "RF-3",
+ "titel": "Vergleichswerte Teil 2: Lücke Körpergewicht, Vorrangsatz, Verlaufshinweis, ungeprüfte Bereiche",
+ "wer": "Referenzen",
+ "fehler": "referenznachweis",
+ "abnahme": "Kurzprüfung RefDB2, betroffene Fälle",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:55Z",
+ "seit": "2026-12-23T16:55Z",
+ "aktiv": "2026-12-23T16:55Z"
+}
