@@ -93,9 +93,13 @@ test('in einer älteren Fassung widerrufen: beim nächsten Start gehen die liege
   before.athletes[0].health = withdrawConsent(before.athletes[0].health, 'lab', '2026-12-05T08:00:00.000Z')
   const { page } = await device(browser, new FakeServer(), before)
   await page.goto('/hinweise', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('main h1').first()).toBeVisible()
+  // Die App räumt schon bei diesem Start auf. Die Kopien liegen erst da, wenn sie nicht
+  // mehr läuft: ein Bild derselben Herkunft hat denselben Speicher und keine App.
+  await page.goto('/favicon.svg')
   await putCopies(page)
   expect((await where(page))[`restore:${AT}`], 'vorher').toEqual(EVERYTHING)
-  await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.goto('/hinweise', { waitUntil: 'domcontentloaded' })
   await expect.poll(() => where(page), { timeout: 15_000 }).toMatchObject(cleared)
 })
 
