@@ -63,6 +63,16 @@ export function reportedFinish(data: unknown): { pain: boolean; feedback: number
   return pain || feedback != null ? { pain, feedback } : null
 }
 
+/**
+ * Nur angesehen: der Player startet schon beim Öffnen eine Einheit. Ohne Satz,
+ * Anstrengung, Dauer, Rückmeldung, Uhr, Puls und Tausch ist nichts belegt, dass
+ * sie stattfand (Betreiberentscheidung 23.12., D 32).
+ */
+export function viewedOnly(data: unknown): boolean {
+  const d = data as { finish?: { rpe?: unknown; minutes?: unknown; feedback?: unknown }; timer?: unknown; hr?: unknown; logger?: { swaps?: unknown[] } } | null
+  return setsOf(data).length === 0 && d?.finish?.rpe == null && d?.finish?.minutes == null && d?.finish?.feedback == null && !d?.timer && !d?.hr && !d?.logger?.swaps?.length
+}
+
 /** Erfasste Sätze aus dem Zwischenstand (Player und freies Training legen sie unter `sets` ab). */
 export function setsOf(data: unknown): SetLogEntry[] {
   const list = (data as { sets?: unknown } | null)?.sets

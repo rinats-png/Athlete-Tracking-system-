@@ -88,7 +88,6 @@ test.describe('Umbenennung über den nachgebauten Abgleich', () => {
       const want = { eins: of((n) => n !== 'Zwei'), zwei: of((n) => n === 'Zwei') }
       const got = Object.fromEntries((await read(page, REPORTS)).map((r: Any) => [r.id, r.athleteId]))
       note(`Kennungen bleiben im Bestand: ${Object.values(got).every((id) => s.athletes.some((a: Any) => a.id === id))}`)
-      if (both) test.fail(true, 'gleiches createdAt, beide umbenannt: kein eindeutiger Nachfolger, Meldungen bleiben ohne Person')
       expect(got).toEqual(want)
     })
   }

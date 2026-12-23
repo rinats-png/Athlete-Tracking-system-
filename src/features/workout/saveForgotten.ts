@@ -1,6 +1,8 @@
 import i18n from 'i18next'
 import { forgottenAssumedPlanned, forgottenElapsedS, lastActivity, personAbsent, type ActiveWorkout } from '@/domain/activeWorkout'
-import { forgottenWorkout, reportedFinish, setsOf } from '@/domain/forgottenWorkout'
+import { forgottenWorkout, reportedFinish, setsOf, viewedOnly } from '@/domain/forgottenWorkout'
+import { looseReport } from '@/domain/pendingReport'
+import { localDay } from '@/domain/diary'
 import { catalogKeyOf } from '@/domain/catalogKey'
 import { loadExtra } from '@/i18n'
 import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
@@ -53,7 +55,10 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
       notice = { title: unit.title, minutes, sets: sets.length, planned, ...(manual ? { manual: true, rated: true } : {}), report: 'done', ...(sets.length === 0 ? { body: 'noSets' as const } : {}) }
       continue
     }
-    const entry = forgottenWorkout(unit, {
+    // Von selbst gesichert und nur angesehen: nichts hat stattgefunden. Die Beschwerden sperren, gehören aber zu keiner Einheit.
+    const person = app.athletes.find((a) => a.id === unitPlan(app, unit).athleteId)
+    const loose = !manual && !cur.parent && report?.pain === true && person != null && viewedOnly(unit.data)
+    const entry = loose ? null : forgottenWorkout(unit, {
       rpe: chosen,
       minutes: given(finish?.minutes, 600),
       id: newId(),
@@ -65,7 +70,10 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
     })
     if (entry) saveWorkout(entry, { rpeNotRecorded: entry.rpe == null, origin: unit, athleteId: unit.athleteId ?? cur.athleteId })
     let kept: AutoSaved['report'] = outcome === 'noted' ? 'noted' : undefined
-    if (report && !outcome) {
+    if (loose) {
+      writePendingReports([...readPendingReports(), looseReport(newId(), person, owner, localDay(new Date(unit.lastActiveAt ?? unit.startedAt)))])
+      kept = 'loose'
+    } else if (report && !outcome) {
       const { athleteId, block, sessionId, slot, day } = unitPlan(app, unit)
       const { swaps } = unitLog(unit)
       const createdAt = app.athletes.find((a) => a.id === athleteId)?.createdAt

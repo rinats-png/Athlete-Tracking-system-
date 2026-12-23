@@ -82,7 +82,7 @@ import { samePerson } from '@/domain/activeWorkout'
 import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
-import { forgetReports } from '@/lib/pendingReports'
+import { followRenamedAthletes, forgetReports } from '@/lib/pendingReports'
 import { adoptOwnership, forgetSharedState, markAthleteDeleted, ownerPrint, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
@@ -1726,7 +1726,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           return 'changed'
         }
         for (const a of applied) if (a.area === 'person') unmarkAthleteDeleted(a.id)
-        if (commitStore(next)) return 'done'
+        if (commitStore(next)) {
+          // Dieselbe Kennung mit anderem Anlagezeitpunkt: gemerkte Beschwerden ziehen mit, im Zweifel sperrt es.
+          followRenamedAthletes(before.athletes, next.athletes, new Map(), true)
+          return 'done'
+        }
         // Kein Platz: der Stand davor bleibt der gültige.
         commitStore(before, { plain: true })
         await dropRestorePoint(at)
@@ -1739,6 +1743,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const { data: next, undone, kept } = undoRestore(current, point.before, point.applied)
         for (const a of point.applied) if (a.area === 'person' && !next.athletes.some((x) => x.id === a.id) && current.athletes.some((x) => x.id === a.id)) markAthleteDeleted(a.id)
         if (!commitStore(next)) return null
+        followRenamedAthletes(current.athletes, next.athletes, new Map(), true)
         await dropRestorePoint(point.at)
         return { undone, kept }
       },

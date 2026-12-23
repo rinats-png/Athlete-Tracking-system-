@@ -3453,7 +3453,10 @@
     "startNote": "Danach geht es hierher zurück; eingetragen wird die Einheit hier, einmal.",
     "goNext": "Weiter: nächster Block",
     "goOn": "Weiter im Vollbild",
-    "switchLocked": "Sätze abgehakt oder Dauer gemessen: zum Wechseln die Einheit erst abschliessen oder die Haken lösen."
+    "switchLocked": "Sätze abgehakt oder Dauer gemessen: zum Wechseln die Einheit erst abschliessen oder die Haken lösen.",
+    "viewedPain": "Bei «{{title}}» sind Beschwerden angekreuzt. Diese Einheit hast du nur angesehen: KYDON ordnet die Beschwerden keiner Einheit zu und speichert sie nicht von selbst.",
+    "viewedPainKeep": "Beschwerden trotzdem festhalten",
+    "viewedPainKept": "Ohne Einheit festgehalten, nur auf diesem Gerät. Steigerungen sind hier 14 Tage lang gesperrt."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4749,7 +4752,8 @@
       "title": "Es läuft schon: {{title}}",
       "body": "Mach dort weiter — oder verwirf es und starte hier neu.",
       "continue": "Dort weitermachen",
-      "replace": "Verwerfen und hier starten"
+      "replace": "Verwerfen und hier starten",
+      "absent": "Sie gehört zu einer Person, die hier gerade nicht vorliegt. «Verwerfen und hier starten» löscht ihre Sätze und Angaben, auch angekreuzte Beschwerden."
     },
     "focus": {
       "exercise": "Übung {{n}} von {{of}}",
@@ -5163,7 +5167,14 @@
       "noSets": "Beendet ohne abgehakte Sätze; im Tagebuch stehen {{min}} min.",
       "askTitle": "Anstrengung fehlt: {{title}} vom {{day}}",
       "askBody": "Du hast zu dieser Einheit Beschwerden oder eine Rückmeldung eingetragen. Mit der Anstrengung werden sie im Plan gespeichert.",
-      "later": "Später"
+      "later": "Später",
+      "unansweredTitle": "Nicht beantwortet: {{title}} vom {{day}}",
+      "unansweredPain": "Du hattest Beschwerden angekreuzt. Die Sperre für Steigerungen galt 14 Tage ab diesem Tag und ist abgelaufen. Halten die Beschwerden an, lass sie ärztlich abklären.",
+      "unansweredNoPain": "Zu Beschwerden war nichts angekreuzt. Das heisst nicht, dass es keine gab.",
+      "unansweredBody": "Die Anstrengung fehlt seit mehr als 14 Tagen; KYDON fragt nicht mehr danach. Die Angaben sind nicht im Plan gespeichert, und die Einheit zählt nicht als beschwerdefrei.",
+      "understood": "Verstanden",
+      "loose": "Beschwerden angekreuzt, aber die Einheit war nur angesehen: KYDON ordnet sie keiner Einheit zu. Sie sind auf diesem Gerät festgehalten; Steigerungen sind hier 14 Tage lang gesperrt.",
+      "looseTitle": "Geöffnete Einheit beendet: {{title}}"
     },
     "unitSave": {
       "reportNoted": "Du hast Beschwerden oder eine Rückmeldung eingetragen. Der Termin ist im Plan schon erledigt; damit sie nicht verloren gehen, werden sie dort ergänzt. Dafür braucht es die Anstrengung.",

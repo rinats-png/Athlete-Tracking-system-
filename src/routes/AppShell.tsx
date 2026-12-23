@@ -72,8 +72,8 @@ export function AppShell() {
   useForgottenWorkout()
   const [autoSaved, setAutoSaved] = useState(() => readAutoSaved() != null)
   useEffect(() => onAutoSavedChange(() => setAutoSaved(readAutoSaved() != null)), [])
-  const [pendingAsk, setPendingAsk] = useState(() => ownPendingReports().some((r) => r.ask))
-  useEffect(() => onPendingReportsChange(() => setPendingAsk(ownPendingReports().some((r) => r.ask))), [])
+  const [pendingAsk, setPendingAsk] = useState(() => ownPendingReports().some((r) => r.ask && !r.noticed))
+  useEffect(() => onPendingReportsChange(() => setPendingAsk(ownPendingReports().some((r) => r.ask && !r.noticed))), [])
   const timer = useQuickTimer()
   const [timerOpen, setTimerOpen] = useQuickTimerOpen()
   // Auf dem eigenen Bildschirm der Einheit (und in der Zusammenfassung) braucht es die Leiste nicht.

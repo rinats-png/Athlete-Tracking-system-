@@ -1,5 +1,6 @@
 import type { StoredPlanCompletion, StoredTrainingBlock } from '@/lib/store/localStore'
-import type { ActiveWorkout } from './activeWorkout'
+import type { ActiveWorkout, Person } from './activeWorkout'
+import { PAIN_LOCK_DAYS } from './adaptation'
 import { localDay } from './diary'
 import { isRecordedCompletion, planDayFor } from './trainingBlock'
 import type { SetLogEntry } from './setLog'
@@ -10,6 +11,10 @@ import type { SetLogEntry } from './setLog'
  * auf dem Gerät: weil die Anstrengung fehlt (`ask`) oder weil es die geplante
  * Einheit nicht mehr gibt. Bis dahin sperren sie wie eine gespeicherte Meldung
  * (`withReports`).
+ *
+ * Eine Nachfrage bleibt {@link PAIN_LOCK_DAYS} Tage offen. Danach gilt sie als
+ * «nicht beantwortet» (`askState`): ein eigener Zustand, weder Erledigung noch
+ * beschwerdefrei. Die Meldung wird dabei weder gelöscht noch umgeschrieben.
  */
 export interface PendingReport {
   id: string
@@ -32,6 +37,33 @@ export interface PendingReport {
   workoutId: string | null
   /** Die Anstrengung fehlt noch und wird erfragt. */
   ask: boolean
+  /** Der Hinweis «nicht beantwortet» ist bestätigt. */
+  noticed?: boolean
+}
+
+export type AskState = 'open' | 'unanswered' | 'none'
+
+/**
+ * Stand der Nachfrage. Geschlossen wird erst einen Tag, nachdem die Sperre
+ * abgelaufen ist (`painRecently`): durch das Schliessen geht nichts auf.
+ */
+export function askState(r: Pick<PendingReport, 'ask' | 'day'>, today: string): AskState {
+  if (!r.ask) return 'none'
+  return ageDays(r.day, today) > PAIN_LOCK_DAYS ? 'unanswered' : 'open'
+}
+
+/** Kalendertage seit `day` (beides Ortstage, wie `painRecently` sie zählt). */
+export const ageDays = (day: string, today: string): number => (Date.parse(today) - Date.parse(day)) / 86_400_000
+
+/** Was die Sperren lesen: eine nicht beantwortete Meldung wird nie zur gedachten Erledigung. */
+export const lockingReports = (reports: PendingReport[], today: string): PendingReport[] => reports.filter((r) => askState(r, today) !== 'unanswered')
+
+/** Einheiten, die nur angesehen wurden und bei denen Beschwerden angekreuzt sind (nicht die gezeigte). */
+export const viewedPain = (units: Iterable<[string, { finish: { pain: boolean } }]>, shown: string): string[] => [...units].filter(([key, u]) => key !== shown && u.finish.pain).map(([key]) => key)
+
+/** Beschwerden auf ausdrücklichen Wunsch festhalten, ohne sie einer Einheit zuzuordnen: sie sperren, sonst nichts. */
+export function looseReport(id: string, athlete: Person, owner: string | null, day: string): PendingReport {
+  return { id, athleteId: athlete.id, athleteCreatedAt: athlete.createdAt, owner, sessionId: '', blockId: null, slot: day, day, title: '', pain: true, feedback: null, minutes: 0, sets: [], swaps: [], workoutId: null, ask: false }
 }
 
 export type PlanTarget = { sessionId: string; slot: string; day: string; block: StoredTrainingBlock | null; recorded: boolean }

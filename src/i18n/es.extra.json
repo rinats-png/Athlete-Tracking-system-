@@ -3453,7 +3453,10 @@
     "startNote": "Después vuelves aquí; la sesión se registra aquí, una sola vez.",
     "goNext": "Sigue: siguiente bloque",
     "goOn": "Seguir en pantalla completa",
-    "switchLocked": "Hay series marcadas o duración medida: para cambiar, termina antes esta sesión o desmarca las series."
+    "switchLocked": "Hay series marcadas o duración medida: para cambiar, termina antes esta sesión o desmarca las series.",
+    "viewedPain": "Hay dolor marcado en «{{title}}». Solo has mirado esa sesión: KYDON no asigna el dolor a ninguna sesión ni lo guarda por sí solo.",
+    "viewedPainKeep": "Registrar el dolor de todos modos",
+    "viewedPainKept": "Registrado sin sesión, solo en este dispositivo. Los aumentos quedan bloqueados aquí durante 14 días."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4749,7 +4752,8 @@
       "title": "Ya está en curso: {{title}}",
       "body": "Sigue allí — o descártalo y empieza de nuevo aquí.",
       "continue": "Seguir allí",
-      "replace": "Descartar y empezar aquí"
+      "replace": "Descartar y empezar aquí",
+      "absent": "Pertenece a una persona que ahora mismo no está aquí. «Descartar y empezar aquí» borra sus series y datos, también el dolor marcado."
     },
     "focus": {
       "exercise": "Ejercicio {{n}} de {{of}}",
@@ -5163,7 +5167,14 @@
       "noSets": "Finalizada sin series marcadas; en el diario constan {{min}} min.",
       "askTitle": "Falta el esfuerzo: {{title}} del {{day}}",
       "askBody": "Has anotado una molestia o una valoración en esta sesión. Con el esfuerzo percibido se guardan en el plan.",
-      "later": "Más tarde"
+      "later": "Más tarde",
+      "unansweredTitle": "Sin respuesta: {{title}} del {{day}}",
+      "unansweredPain": "Habías marcado dolor. El bloqueo de los aumentos duró 14 días desde ese día y ha terminado. Si el dolor persiste, consúltalo con un médico.",
+      "unansweredNoPain": "No había ningún dolor marcado. Eso no significa que no lo hubiera.",
+      "unansweredBody": "Falta el esfuerzo desde hace más de 14 días; KYDON ya no lo preguntará. Tus datos no están guardados en el plan y la sesión no cuenta como libre de molestias.",
+      "understood": "Entendido",
+      "loose": "Había dolor marcado, pero la sesión solo se había mirado: KYDON no lo asigna a ninguna sesión. Queda registrado en este dispositivo; los aumentos quedan bloqueados aquí durante 14 días.",
+      "looseTitle": "Sesión abierta finalizada: {{title}}"
     },
     "unitSave": {
       "reportNoted": "Has anotado una molestia o una valoración. Esta sesión ya está hecha en el plan; para no perderlas, se añaden allí. Para ello hace falta el esfuerzo percibido.",

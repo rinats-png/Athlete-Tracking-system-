@@ -3453,7 +3453,10 @@
     "startNote": "You come back here afterwards; the session is logged here, once.",
     "goNext": "Next: following block",
     "goOn": "Continue full screen",
-    "switchLocked": "Sets ticked or duration measured: to switch, finish this session first or untick the sets."
+    "switchLocked": "Sets ticked or duration measured: to switch, finish this session first or untick the sets.",
+    "viewedPain": "A complaint is ticked for “{{title}}”. You only viewed that session: KYDON does not assign the complaint to any session and does not save it by itself.",
+    "viewedPainKeep": "Record the complaint anyway",
+    "viewedPainKept": "Recorded without a session, on this device only. Increases are blocked here for 14 days."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4749,7 +4752,8 @@
       "title": "Already running: {{title}}",
       "body": "Carry on there — or discard it and start fresh here.",
       "continue": "Carry on there",
-      "replace": "Discard and start here"
+      "replace": "Discard and start here",
+      "absent": "It belongs to a person who is not available here right now. “Discard and start here” deletes their sets and entries, including a ticked complaint."
     },
     "focus": {
       "exercise": "Exercise {{n}} of {{of}}",
@@ -5163,7 +5167,14 @@
       "noSets": "Ended without ticked sets; the diary shows {{min}} min.",
       "askTitle": "Effort missing: {{title}} on {{day}}",
       "askBody": "You entered a complaint or feedback for this session. With your effort rating they are saved to the plan.",
-      "later": "Later"
+      "later": "Later",
+      "unansweredTitle": "Not answered: {{title}} on {{day}}",
+      "unansweredPain": "You had ticked a complaint. The block on increases applied for 14 days from that day and has ended. If the complaint persists, have it checked by a doctor.",
+      "unansweredNoPain": "No complaint was ticked. That does not mean there was none.",
+      "unansweredBody": "The effort rating has been missing for more than 14 days; KYDON will not ask again. Your entries are not saved in the plan, and the session does not count as complaint-free.",
+      "understood": "Got it",
+      "loose": "A complaint was ticked, but the session was only viewed: KYDON does not assign it to any session. It is recorded on this device; increases are blocked here for 14 days.",
+      "looseTitle": "Opened session ended: {{title}}"
     },
     "unitSave": {
       "reportNoted": "You entered a complaint or feedback. This session slot is already done in the plan; so that they are not lost, they are added there. This needs your effort rating.",

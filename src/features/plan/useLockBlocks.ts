@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { samePerson } from '@/domain/activeWorkout'
-import { withReports } from '@/domain/pendingReport'
+import { localDay } from '@/domain/diary'
+import { lockingReports, withReports } from '@/domain/pendingReport'
 import { onPendingReportsChange, ownPendingReports } from '@/lib/pendingReports'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
@@ -13,7 +14,7 @@ export function useLockBlocks(): StoredTrainingBlock[] {
   useEffect(() => onPendingReportsChange(() => setReports(ownPendingReports())), [])
   return useMemo(
     // Nie auf einen anderen Athleten übertragen, auch wenn der eigene gelöscht ist.
-    () => withReports(trainingBlocks, reports.filter((r) => athlete != null && samePerson(r, athlete))),
+    () => withReports(trainingBlocks, lockingReports(reports.filter((r) => athlete != null && samePerson(r, athlete)), localDay())),
     [trainingBlocks, athlete, reports],
   )
 }
