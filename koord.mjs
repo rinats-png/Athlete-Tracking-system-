@@ -155,6 +155,15 @@ if (befehl === 'neu') {
   const ganz = summe && !/did not run|interrupted/.test(summe)
   if (gestempelt) schreibe('Prüflauf beendet', () => ({ [pfad]: { ...kopf, status: ganz ? 'fertig' : 'abgebrochen', am: jetzt(), rc: r.status ?? 1, summe, rot } }))
   process.exit(r.status ?? 1)
+} else if (befehl === 'log') {
+  // log <datei>  – Kurzfassung eines Prüflaufs: Summen, jeder rote Fall mit erstem Fehlerausschnitt; Rohdatei bleibt
+  const t = readFileSync(a[0], 'utf8').replace(/\x1b\[[0-9;]*m/g, ''), summen = t.match(/^ +\d+ (passed|failed|flaky|skipped|did not run|interrupted).*$/gm)
+  console.log(summen ? summen.map((z) => z.trim()).join(', ') : 'KEINE SUMMENZEILE: Lauf unvollständig oder abgebrochen, Rohdatei lesen')
+  const teile = t.split(/^(?= +\d+\) \[)/m).slice(1), gesehen = new Set()
+  for (const x of teile) {
+    const kopf = x.split('\n')[0].trim().replace(/^\d+\) /, '').replace(/ ─+$/, ''); if (gesehen.has(kopf)) continue; gesehen.add(kopf)
+    console.log(`\n${kopf}\n` + x.split('\n').filter((z) => /Error|Expected|Received|Timeout|^\s+> +\d+ \|/.test(z)).slice(0, 5).map((z) => z.slice(0, 160)).join('\n'))
+  }
 } else if (befehl === 'laeufe') {
   holen(); const l = alle('laeufe'); for (const x of l.sort((p, q) => (p.am < q.am ? 1 : -1)).slice(0, 30)) console.log(`${x.am} | ${x.status} | ${x.commit} | ${x.projekt} | ${x.summe ?? ''} | ${x.tests.slice(0, 80)}${x.wiederverwendet ? ` | ${x.wiederverwendet}x wiederverwendet` : ''}`)
 } else console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((z) => /^\/\/|^  \/\/ \w+ /.test(z)).join('\n') + '\n// nimm <ID> <wer> · liste [alle] · laeufe')
