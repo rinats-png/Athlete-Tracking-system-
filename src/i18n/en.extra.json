@@ -8131,5 +8131,32 @@
       "preset": "Without your own choice the repeat counts as due after {{days}} days. This is the KYDON default, not an evidence-based interval.",
       "own": "Your own interval: {{days}} days."
     }
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} of {{of}} tests measured",
+    "seeTests": "View tests",
+    "entry": "Good places to start",
+    "withWhat": "What can you test with?",
+    "abilities": "By ability",
+    "measuredCount_one": "{{count}} already measured",
+    "measuredCount_other": "{{count}} already measured",
+    "filter": "Filters",
+    "clear": "Reset filters",
+    "apply": "Show tests",
+    "remove": "Remove filter “{{name}}”",
+    "matches": "Matching tests",
+    "none": "No test matches all selected filters.",
+    "showAll": "Show the full catalogue ({{count}} tests)",
+    "quick": {
+      "sport": "For my sport",
+      "due": "Due for a repeat",
+      "done": "Already done",
+      "short": "Under 10 minutes",
+      "noGear": "No equipment",
+      "weights": "Weights and bars",
+      "erg": "Ergometer or treadmill",
+      "track": "Course or track",
+      "partner": "With a partner"
+    }
   }
 }

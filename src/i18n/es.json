@@ -855,23 +855,7 @@
     "eyebrow": "Diagnóstico",
     "title": "¿Qué quieres testar?",
     "intro": "Elige primero, luego la lista. La base de datos contiene {{count}} tests — los relevantes para ti van primero.",
-    "mySport": "Testar mi deporte",
-    "mySportHint": "Tests para {{sport}}.",
     "noSportHint": "Aún no has elegido deporte principal.",
-    "areas": {
-      "strength": "Testar fuerza",
-      "endurance": "Testar resistencia",
-      "power": "Testar explosividad",
-      "speed": "Testar velocidad"
-    },
-    "areaHints": {
-      "strength": "Tests de fuerza relevantes.",
-      "endurance": "Tests de resistencia relevantes.",
-      "power": "Tests de potencia y salto relevantes.",
-      "speed": "Tests de sprint y velocidad relevantes."
-    },
-    "pick": "Elegir un test yo mismo",
-    "pickHint": "La base de datos completa con filtros.",
     "sports": "Tus deportes",
     "addSport": "Añadir otro deporte",
     "batteries": "Baterías de tests",

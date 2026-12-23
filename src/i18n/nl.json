@@ -855,23 +855,7 @@
     "eyebrow": "Diagnostiek",
     "title": "Wat wil je testen?",
     "intro": "Kies eerst, dan de lijst. De database bevat {{count}} tests — de voor jou relevante komen eerst.",
-    "mySport": "Mijn sport testen",
-    "mySportHint": "Tests voor {{sport}}.",
     "noSportHint": "Nog geen hoofdsport gekozen.",
-    "areas": {
-      "strength": "Kracht testen",
-      "endurance": "Uithoudingsvermogen testen",
-      "power": "Explosiviteit testen",
-      "speed": "Snelheid testen"
-    },
-    "areaHints": {
-      "strength": "Relevante krachttests.",
-      "endurance": "Relevante uithoudingstests.",
-      "power": "Relevante power- en sprongtests.",
-      "speed": "Relevante sprint- en snelheidstests."
-    },
-    "pick": "Zelf een test kiezen",
-    "pickHint": "De volledige testdatabase met filters.",
     "sports": "Je sporten",
     "addSport": "Nog een sport toevoegen",
     "batteries": "Testbatterijen",

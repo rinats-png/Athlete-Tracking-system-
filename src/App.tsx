@@ -3,7 +3,6 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
 import { AthleteToday } from '@/features/today/AthleteToday'
-import { DiagnosticsHub } from '@/features/diagnostics/DiagnosticsHub'
 import { ChunkBoundary, RouteError } from '@/routes/RouteError'
 
 /*
@@ -137,7 +136,7 @@ async function ladeLeistenziele(coach: boolean) {
   await Promise.all([loadExtra(), coach ? import('@/features/coach/CoachToday') : null]).catch(still)
   const ziele = coach
     ? [import('@/features/coach/CoachScreen'), import('@/features/coach/TestDayScreen'), import('@/features/coach/TeamHub'), import('@/features/plan/PlanHubScreen')]
-    : [import('@/features/performance/PerformanceScreen'), import('@/features/plan/PlanHubScreen')]
+    : [import('@/features/diagnostics/DiagnosticsHub'), import('@/features/performance/PerformanceScreen'), import('@/features/plan/PlanHubScreen')]
   for (const ziel of ziele) void ziel.catch(still)
 }
 
@@ -171,7 +170,7 @@ const router = createBrowserRouter([
         errorElement: <RouteError />,
         children: [
           { index: true, element: <HomeRoute /> },
-          { path: 'diagnostik', element: <DiagnosticsHub /> },
+          { path: 'diagnostik', element: screen(() => import('@/features/diagnostics/DiagnosticsHub'), 'DiagnosticsHub') },
           { path: 'diagnostik/bereich/:area', element: screen(() => import('@/features/diagnostics/AreaScreen'), 'AreaScreen') },
           { path: 'diagnostik/termine', element: screen(() => import('@/features/assessments/AssessmentListScreen'), 'AssessmentListScreen') },
           { path: 'sport/:id', element: screen(() => import('@/features/diagnostics/SportScreen'), 'SportScreen') },

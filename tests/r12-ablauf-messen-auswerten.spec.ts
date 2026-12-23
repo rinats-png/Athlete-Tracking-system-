@@ -13,6 +13,7 @@ test.describe('Ausrüstungsfilter im Katalog (M24)', () => {
     await openGuest(page)
     await ueberMehr(page, 'Testkatalog')
     await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('Test')
+    await page.getByTestId('catalog-show-all').click()
     const anzahl = async () => {
       const text = await page.getByText(/^\d+ Tests$|^\d+ davon mit deiner Ausrüstung$/).first().innerText()
       return Number(text.match(/\d+/)![0])
@@ -20,6 +21,7 @@ test.describe('Ausrüstungsfilter im Katalog (M24)', () => {
     const alle = await anzahl()
     expect(alle).toBeGreaterThan(20)
 
+    await page.getByTestId('catalog-filter-open').click()
     await page.getByRole('button', { name: 'Ausrüstung wählen' }).click()
     await page.getByRole('checkbox', { name: 'Stoppuhr' }).check()
     await expect(page.getByText('1 von', { exact: false })).toBeVisible()
@@ -32,6 +34,7 @@ test.describe('Ausrüstungsfilter im Katalog (M24)', () => {
     expect(await anzahl()).toBeGreaterThan(mitStoppuhr)
 
     await page.reload({ waitUntil: 'domcontentloaded' })
+    await page.getByTestId('catalog-filter-open').click()
     await page.getByRole('button', { name: 'Ausrüstung wählen' }).click()
     await expect(page.getByRole('checkbox', { name: 'Stoppuhr' })).toBeChecked()
     await expect(page.getByRole('checkbox', { name: 'Langhantel' })).toBeChecked()

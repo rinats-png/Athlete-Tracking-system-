@@ -123,6 +123,8 @@ test.describe('320 px', () => {
   test('Testkatalog: «Was ich habe» bricht nicht buchstabenweise um', async ({ page }) => {
     await openDemo(page)
     await page.goto('/tests', { waitUntil: 'domcontentloaded' })
+    // Die Ausrüstung liegt seit der Filterzeile im Blatt.
+    await page.getByTestId('catalog-filter-open').click()
     const titel = page.getByRole('heading', { name: 'Was ich habe' })
     await titel.scrollIntoViewIfNeeded()
     const box = (await titel.boundingBox())!

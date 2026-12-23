@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Panel } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { Button } from '@/components/ui/Button'
 import { EQUIPMENT, type EquipmentId } from '@/data/equipment'
@@ -63,7 +62,7 @@ export function EquipmentFilter({ owned, onChange, locale }: EquipmentFilterProp
   }
 
   return (
-    <Panel className="mb-4 px-[18px] py-3">
+    <div data-testid="equipment-filter">
       {/* Bei 320 px rückt die Taste unter den Titel, statt ihn auf Buchstabenbreite zu drücken. */}
       <div className="flex flex-wrap items-center justify-between gap-x-3">
         <div className="min-w-0">
@@ -82,7 +81,7 @@ export function EquipmentFilter({ owned, onChange, locale }: EquipmentFilterProp
       <div>
         {open && (
           <>
-            <ul className="mt-3 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-3 grid gap-1 min-[420px]:grid-cols-2 lg:grid-cols-1">
               {EQUIPMENT.map((item) => (
                 <li key={item.id} className="min-w-0">
                   <label className="flex min-h-11 items-center gap-2 text-[13px]">
@@ -105,6 +104,6 @@ export function EquipmentFilter({ owned, onChange, locale }: EquipmentFilterProp
           </>
         )}
       </div>
-    </Panel>
+    </div>
   )
 }

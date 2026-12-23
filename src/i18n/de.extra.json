@@ -8131,5 +8131,32 @@
       "preset": "Ohne eigene Wahl gilt die Wiederholung nach {{days}} Tagen als fällig. Das ist die KYDON-Vorgabe, kein belegter Abstand.",
       "own": "Dein eigener Abstand: {{days}} Tage."
     }
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} von {{of}} Tests gemessen",
+    "seeTests": "Tests ansehen",
+    "entry": "Zum Einstieg",
+    "withWhat": "Womit kannst du testen?",
+    "abilities": "Nach Fähigkeit",
+    "measuredCount_one": "{{count}} schon gemessen",
+    "measuredCount_other": "{{count}} schon gemessen",
+    "filter": "Filter",
+    "clear": "Filter zurücksetzen",
+    "apply": "Tests anzeigen",
+    "remove": "Filter «{{name}}» entfernen",
+    "matches": "Passende Tests",
+    "none": "Kein Test passt zu allen gewählten Filtern.",
+    "showAll": "Ganzen Katalog zeigen ({{count}} Tests)",
+    "quick": {
+      "sport": "Für meine Sportart",
+      "due": "Wiederholung fällig",
+      "done": "Schon gemacht",
+      "short": "Unter 10 Minuten",
+      "noGear": "Ohne Geräte",
+      "weights": "Mit Hantel und Stange",
+      "erg": "Ergometer und Laufband",
+      "track": "Strecke oder Bahn",
+      "partner": "Mit Partner"
+    }
   }
 }

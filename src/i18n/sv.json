@@ -855,23 +855,7 @@
     "eyebrow": "Diagnostik",
     "title": "Vad vill du testa?",
     "intro": "Välj först, sedan listan. Databasen innehåller {{count}} tester — de som är relevanta för dig kommer först.",
-    "mySport": "Testa min idrott",
-    "mySportHint": "Tester för {{sport}}.",
     "noSportHint": "Ingen huvudidrott vald ännu.",
-    "areas": {
-      "strength": "Testa styrka",
-      "endurance": "Testa uthållighet",
-      "power": "Testa explosivitet",
-      "speed": "Testa snabbhet"
-    },
-    "areaHints": {
-      "strength": "Relevanta styrketester.",
-      "endurance": "Relevanta uthållighetstester.",
-      "power": "Relevanta power- och hopptester.",
-      "speed": "Relevanta sprint- och snabbhetstester."
-    },
-    "pick": "Välj ett test själv",
-    "pickHint": "Hela testdatabasen med filter.",
     "sports": "Dina idrotter",
     "addSport": "Lägg till en idrott",
     "batteries": "Testbatterier",

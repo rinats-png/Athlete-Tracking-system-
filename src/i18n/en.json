@@ -855,23 +855,7 @@
     "eyebrow": "Diagnostics",
     "title": "What do you want to test?",
     "intro": "Choose first, then the list. The database holds {{count}} tests — the ones relevant to you come first.",
-    "mySport": "Test my sport",
-    "mySportHint": "Tests for {{sport}}.",
     "noSportHint": "No main sport chosen yet.",
-    "areas": {
-      "strength": "Test strength",
-      "endurance": "Test endurance",
-      "power": "Test explosiveness",
-      "speed": "Test speed"
-    },
-    "areaHints": {
-      "strength": "Relevant strength tests.",
-      "endurance": "Relevant endurance tests.",
-      "power": "Relevant power and jump tests.",
-      "speed": "Relevant sprint and speed tests."
-    },
-    "pick": "Choose a test myself",
-    "pickHint": "The complete test database with filters.",
     "sports": "Your sports",
     "addSport": "Add another sport",
     "batteries": "Test batteries",

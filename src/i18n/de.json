@@ -855,23 +855,7 @@
     "eyebrow": "Diagnostik",
     "title": "Was möchtest du testen?",
     "intro": "Erst die Auswahl, dann die Liste. Die Datenbank hat {{count}} Tests — hier stehen zuerst die, die für dich relevant sind.",
-    "mySport": "Meine Sportart testen",
-    "mySportHint": "Tests für {{sport}}.",
     "noSportHint": "Noch keine Hauptsportart gewählt.",
-    "areas": {
-      "strength": "Kraft testen",
-      "endurance": "Ausdauer testen",
-      "power": "Explosivität testen",
-      "speed": "Schnelligkeit testen"
-    },
-    "areaHints": {
-      "strength": "Relevante Krafttests.",
-      "endurance": "Relevante Ausdauertests.",
-      "power": "Relevante Power- und Sprungtests.",
-      "speed": "Relevante Sprint- und Speedtests."
-    },
-    "pick": "Test selbst auswählen",
-    "pickHint": "Die komplette Testdatenbank mit Filtern.",
     "sports": "Deine Sportarten",
     "addSport": "Weitere Sportart hinzufügen",
     "batteries": "Testbatterien",

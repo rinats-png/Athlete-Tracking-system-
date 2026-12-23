@@ -1,7 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Info } from 'lucide-react'
+import { Info, SlidersHorizontal, X } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { Sheet } from '@/components/ui/Sheet'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { MoreList, TestThumb } from '@/features/shared/TestRows'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
@@ -12,11 +14,18 @@ import { provenanceOf } from '@/data/documentCoverage'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate } from '@/lib/format'
 import { SportSelector } from './SportSelector'
-import { EquipmentFilter, readOwnedEquipment } from './EquipmentFilter'
+import { readOwnedEquipment, writeOwnedEquipment } from './EquipmentFilter'
+import { CatalogFilter } from './CatalogFilter'
+import { QUICK_FILTERS, matchesQuick, type QuickFilter } from '@/domain/testFilter'
+import { UNIVERSAL_TEST_SLUGS } from '@/domain/diagnosticProfile'
+import { dueTests } from '@/domain/reminders'
+import { reminderSettingsOf } from '@/features/shared/profileContext'
+import { durationLabel, equipmentLabel } from '@/features/shared/testMeta'
 import { EQUIPMENT_BY_ID, canPerform, missingFor, type EquipmentId } from '@/data/equipment'
 import type { TestCategory } from '@/types/domain'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
+import { useWide } from '@/features/shared/useWide'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { SearchEntry } from '@/features/search/SearchEntry'
 
@@ -47,7 +56,7 @@ const FILTERS: Filter[] = [
  * Stelle.
  */
 export function TestCatalogScreen() {
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   // Aus einer laufenden Diagnostik heraus geöffnet: der Termin wird an den
   // Test weitergereicht, sonst landet das Ergebnis ausserhalb des Termins.
   const assessmentId = searchParams.get('diagnostik')
@@ -59,6 +68,29 @@ export function TestCatalogScreen() {
   const [filter, setFilter] = useState<Filter>('all')
   const [owned, setOwned] = useState<Set<EquipmentId>>(() => readOwnedEquipment())
   const { data } = useAppData()
+  const wide = useWide()
+  // Das Filtersymbol im Suchfeld der Diagnostik öffnet das Blatt gleich; ab
+  // 1024 px stehen die Filter ohnehin daneben.
+  const [sheet, setSheet] = useState(() => searchParams.has('filtern') && !wide)
+  const [showAll, setShowAll] = useState(false)
+  // Die Kurzfilter stehen in der Adresse: die Kacheln der Diagnostik führen
+  // direkt dorthin, und «Zurück» zeigt dieselbe Auswahl.
+  const param = searchParams.get('filter')
+  const quick = useMemo(() => QUICK_FILTERS.filter((key) => param?.split(',').includes(key)), [param])
+  const setQuick = (next: readonly QuickFilter[]) => {
+    const params = new URLSearchParams(searchParams)
+    if (next.length) params.set('filter', next.join(','))
+    else params.delete('filter')
+    setSearchParams(params, { replace: true })
+  }
+  const toggleQuick = (key: QuickFilter) => setQuick(quick.includes(key) ? quick.filter((k) => k !== key) : [...quick, key])
+  // Gespeichert wird hier: die Auswahl liegt im Blatt, das zugeht.
+  const chooseOwned = (next: Set<EquipmentId>) => {
+    writeOwnedEquipment(next)
+    setOwned(next)
+    // Wer seine Ausrüstung angibt, will sehen, was sie im Katalog ändert.
+    setShowAll(true)
+  }
 
   // Die Leiste mit Suche und Filter bekommt erst einen Grund, wenn sie klebt;
   // vorher liegt sie frei auf dem Seitenhintergrund.
@@ -125,26 +157,56 @@ export function TestCatalogScreen() {
     [filter, disciplineSlugs, owned],
   )
 
+  const context = useMemo(
+    () => ({
+      sportSlugs: disciplineSlugs,
+      doneSlugs: new Set(lastByTest.keys()),
+      dueSlugs: new Set(dueTests(data.results, reminderSettingsOf(data.profile)).filter((d) => d.overdueDays >= 0).map((d) => d.slug)),
+    }),
+    [disciplineSlugs, lastByTest, data.results, data.profile],
+  )
+  const keys = QUICK_FILTERS.filter((key) => key !== 'sport' || discipline)
+  const counts = Object.fromEntries(keys.map((key) => [key, TEST_CATALOG.filter((test) => matchesQuick(test, key, context)).length]))
+  const filtered = quick.length > 0
+  // Mit Kurzfiltern: ein Ergebnis über den ganzen Katalog, die eigenen Tests eingeschlossen.
+  const matches = filtered
+    ? TEST_CATALOG.filter((test) => filter === 'all' || test.category === filter)
+        .filter((test) => quick.every((key) => matchesQuick(test, key, context)))
+        .filter((test) => disciplineSlugs.has(test.slug) || canPerform(test.equipmentIds, owned))
+        .sort((a, b) => a.sortOrder - b.sortOrder)
+    : rest
+  // Wer noch nichts gemessen hat, sieht zuerst eine kurze Auswahl.
+  const beginner = data.results.length === 0
+  const short = beginner && !showAll && !filtered && filter === 'all' && owned.size === 0
+  const starters = UNIVERSAL_TEST_SLUGS.map(getTest).filter((x): x is TestDefinition => x != null)
+
   const row = (test: TestDefinition) => {
     const last = lastByTest.get(test.slug)
     const origin = discipline ? provenanceOf(discipline.id, test.slug) : 'unknown'
     const missing = missingFor(test.equipmentIds, owned)
+    const duration = durationLabel(test.slug, t)
+    const notes = [
+      origin === 'document' && t('assessments.fromDocument'),
+      origin === 'addition' && t('assessments.addedForDiscipline'),
+      test.setting === 'lab' && t('tests.labSetting'),
+    ].filter(Boolean)
     return (
-      <div key={test.slug} className="flex items-center gap-1">
+      <div key={test.slug} className="flex min-w-0 items-center gap-1 border-b border-line">
         <Link
           to={`/tests/${test.slug}${assessmentQuery}`}
-          className="flex min-h-16 min-w-0 flex-1 items-center gap-3 py-3"
+          className="flex min-h-16 min-w-0 flex-1 items-center gap-3 py-3.5"
         >
           <TestThumb slug={test.slug} category={test.category} />
           <span className="min-w-0 flex-1">
             <span className="block text-[16px] leading-snug font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
             <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">
               {t(`dimensions.${test.dimension}`)}
-              {origin === 'document' && ` · ${t('assessments.fromDocument')}`}
-              {origin === 'addition' && ` · ${t('assessments.addedForDiscipline')}`}
-              {test.setting === 'lab' && ` · ${t('tests.labSetting')}`}
-              {last && ` · ${t('tests.lastRun', { date: formatDate(last, locale) })}`}
-              {!last && ` · ${t('tests.neverRun')}`}
+              {duration && ` · ${duration}`}
+              {notes.length > 0 && ` · ${notes.join(' · ')}`}
+            </span>
+            <span className="block text-[13px] leading-snug text-ink-secondary">{equipmentLabel(test, locale)}</span>
+            <span className={`mt-0.5 block text-[12px] leading-snug ${last ? 'font-semibold text-accent-text' : 'text-ink-muted'}`}>
+              {last ? t('tests.lastRun', { date: formatDate(last, locale) }) : t('tests.neverRun')}
             </span>
             {missing.length > 0 && (
               <span className="mt-0.5 block text-[12px] text-ink-muted">
@@ -177,91 +239,147 @@ export function TestCatalogScreen() {
   const measuredCore = core.filter((c) => lastByTest.has(c.slug)).length
   // Nach Fähigkeit gegliedert; mit gewähltem Filter steht die Gruppe ganz da.
   const groups = FILTERS.filter((key): key is TestCategory => key !== 'all')
-    .map((key) => ({ key, tests: rest.filter((test) => test.category === key) }))
+    .map((key) => ({ key, tests: matches.filter((test) => test.category === key) }))
     .filter((group) => group.tests.length > 0)
+
+  const filterProps = { keys, counts, active: quick, onToggle: toggleQuick, onClear: () => setQuick([]), owned, onOwned: chooseOwned, locale }
+  const activeCount = quick.length + (owned.size > 0 ? 1 : 0)
+  const list = (items: TestDefinition[], limit: number) => <MoreList grid items={items} limit={limit} render={row} />
+  const heading = (title: string, hint: string) => (
+    <div className="flex items-baseline justify-between gap-3">
+      <h2 className="section-title">{title}</h2>
+      <InfoNote text={hint} title={title} />
+    </div>
+  )
 
   return (
     <>
       <ScreenHeader eyebrow={t('nav.tests')} title={t('tests.title')} intro={t('tests.intro')} />
 
-      {/* Sportart, Fortschritt und «Ändern» in einer Karte. */}
-      <div className="mb-4">
-        <SportSelector
-          progress={
-            discipline && core.length > 0 ? (
-              <div className="w-full" data-testid="tests-hero">
-                <p className="text-[14px] font-semibold text-accent-text">{t('look.tests.measured', { measured: measuredCore, total: core.length })}</p>
-                <div className="mt-1.5 h-2 overflow-hidden rounded-pill bg-[var(--k-progress-track)]" aria-hidden>
-                  <span className="block h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${(measuredCore / core.length) * 100}%` }} />
-                </div>
-              </div>
-            ) : null
-          }
-        />
-      </div>
-
-      <EquipmentFilter owned={owned} onChange={setOwned} locale={locale} />
-
-      {/* Suche und Fähigkeit bleiben beim Scrollen erreichbar. */}
-      <div ref={mark} aria-hidden className="scroll-mt-[calc(env(safe-area-inset-top)+64px)] lg:scroll-mt-[77px]" />
-      <div data-testid="tests-filterbar" className={`${stuck ? 'bg-plane' : ''} sticky top-[calc(env(safe-area-inset-top)+64px)] z-10 -mx-5 mb-5 space-y-2 px-5 py-2 sm:-mx-6 sm:px-6 lg:top-[77px] [@media(max-height:560px)]:static`}>
-        <SearchEntry testId="tests-search" />
-        <SegmentedControl<Filter>
-          label={t('tests.filter')}
-          value={filter}
-          onChange={chooseFilter}
-          className="rail-fade flex-nowrap overflow-x-auto sm:w-full"
-          options={FILTERS.map((key) => ({
-            value: key,
-            // Kurzform: die volle Kategoriebezeichnung bricht im Chip um.
-            label: key === 'all' ? t('tests.all') : t(`categoriesShort.${key}`),
-          }))}
-        />
-      </div>
-
-      {discipline && filter === 'all' && (
-        <>
-          <MoreList
-            className="mb-7"
-            title={t('tests.coreFor', { sport: pick(discipline.name, locale) })}
-            action={<InfoNote text={rationale(discipline.id)} title={t('tests.coreFor', { sport: pick(discipline.name, locale) })} />}
-            items={core}
-            limit={8}
-            render={row}
-          />
-          {optional.length > 0 && (
-            <MoreList
-              className="mb-7"
-              title={t('tests.optionalFor', { sport: pick(discipline.name, locale) })}
-              action={<InfoNote text={t('tests.optionalHint')} title={t('tests.optionalFor', { sport: pick(discipline.name, locale) })} />}
-              items={optional}
-              limit={4}
-              render={row}
+      <div className="lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start lg:gap-x-10">
+        <aside className="min-w-0">
+          {/* Sportart, Fortschritt und «Ändern» in einer Karte. */}
+          <div className="mb-3">
+            <SportSelector
+              progress={
+                discipline && core.length > 0 ? (
+                  <div className="w-full" data-testid="tests-hero">
+                    <p className="text-[14px] font-semibold text-accent-text">{t('look.tests.measured', { measured: measuredCore, total: core.length })}</p>
+                    <div className="mt-1.5 h-2 overflow-hidden rounded-pill bg-[var(--k-progress-track)]" aria-hidden>
+                      <span className="block h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${(measuredCore / core.length) * 100}%` }} />
+                    </div>
+                  </div>
+                ) : null
+              }
             />
-          )}
-        </>
-      )}
-
-      <section data-testid="catalog-rest">
-        <h2 className="section-title">{discipline ? t('tests.otherTests') : t('tests.catalog')}</h2>
-        <p className="mt-1 mb-4 text-[13px] text-ink-secondary" data-testid="catalog-count">
-          {owned.size > 0
-            ? t('tests.equipmentDoable', { count: rest.filter((test) => canPerform(test.equipmentIds, owned)).length })
-            : t('tests.count', { count: rest.length })}
-        </p>
-        {rest.length === 0 ? (
-          <p className="panel px-[18px] py-5 text-[14px] text-ink-secondary">
-            {t('tests.equipmentNoneDoable')}
-          </p>
-        ) : (
-          groups.map((group) => (
-            <div key={group.key} className="mb-5">
-              <h3 className="eyebrow mb-1">{t(`categories.${group.key}`)}</h3>
-              <MoreList items={group.tests} limit={filter === 'all' ? 3 : group.tests.length} render={row} />
+          </div>
+          {wide && (
+            <div className="mt-5" data-testid="catalog-side">
+              <h2 className="section-title mb-3">{t('shelf.filter')}</h2>
+              <CatalogFilter {...filterProps} />
             </div>
-          ))
-        )}
-      </section>
+          )}
+        </aside>
+
+        <div className="min-w-0">
+          {/* Suche, Filter und Fähigkeit bleiben beim Scrollen erreichbar. */}
+          <div ref={mark} aria-hidden className="scroll-mt-[calc(env(safe-area-inset-top)+64px)] lg:scroll-mt-[77px]" />
+          <div data-testid="tests-filterbar" className={`${stuck ? 'bg-plane' : ''} sticky top-[calc(env(safe-area-inset-top)+64px)] z-10 -mx-5 mb-5 space-y-2 px-5 py-2 sm:-mx-6 sm:px-6 lg:top-[77px] lg:mx-0 lg:px-0 [@media(max-height:560px)]:static`}>
+            <div className="flex items-stretch gap-2">
+              <div className="min-w-0 flex-1"><SearchEntry testId="tests-search" /></div>
+              <Button variant="outline" className="shrink-0 self-center !px-3.5 lg:hidden" data-testid="catalog-filter-open" aria-haspopup="dialog" aria-label={t('shelf.filter')} onClick={() => setSheet(true)}>
+                <SlidersHorizontal size={17} aria-hidden />
+                <span className="max-[479px]:sr-only">{t('shelf.filter')}</span>
+                {activeCount > 0 && <span className="grid size-5 place-items-center rounded-full bg-accent-quiet text-[12px] text-accent-text tabular-nums">{activeCount}</span>}
+              </Button>
+            </div>
+            <SegmentedControl<Filter>
+              label={t('tests.filter')}
+              value={filter}
+              onChange={chooseFilter}
+              className="rail-fade flex-nowrap overflow-x-auto sm:w-full"
+              options={FILTERS.map((key) => ({
+                value: key,
+                // Kurzform: die volle Kategoriebezeichnung bricht im Chip um.
+                label: key === 'all' ? t('tests.all') : t(`categoriesShort.${key}`),
+              }))}
+            />
+          </div>
+
+          {(quick.length > 0 || owned.size > 0) && (
+            <div className="-mt-2 mb-5 flex flex-wrap gap-2 lg:hidden" data-testid="catalog-active">
+              {quick.map((key) => (
+                <button key={key} type="button" onClick={() => toggleQuick(key)} aria-label={t('shelf.remove', { name: t(`shelf.quick.${key}`) })} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill bg-accent-quiet px-4 text-[14px] font-semibold text-accent-text">
+                  {t(`shelf.quick.${key}`)}
+                  <X size={15} aria-hidden />
+                </button>
+              ))}
+              {owned.size > 0 && (
+                <button type="button" onClick={() => setSheet(true)} className="inline-flex min-h-11 items-center rounded-pill bg-accent-quiet px-4 text-[14px] font-semibold text-accent-text">
+                  {t('tests.equipmentFilter')}: {owned.size}
+                </button>
+              )}
+            </div>
+          )}
+
+          {!filtered && filter === 'all' && (
+            <>
+              {discipline ? (
+                <div className="mb-7">
+                  {heading(t('tests.coreFor', { sport: pick(discipline.name, locale) }), rationale(discipline.id))}
+                  {list(core, short ? 4 : 8)}
+                </div>
+              ) : short ? (
+                <div className="mb-7" data-testid="catalog-starters">
+                  <h2 className="section-title">{t('shelf.entry')}</h2>
+                  {list(starters, 4)}
+                </div>
+              ) : null}
+              {discipline && !short && optional.length > 0 && (
+                <div className="mb-7">
+                  {heading(t('tests.optionalFor', { sport: pick(discipline.name, locale) }), t('tests.optionalHint'))}
+                  {list(optional, 4)}
+                </div>
+              )}
+            </>
+          )}
+
+          {short ? (
+            <Button variant="outline" className="w-full" data-testid="catalog-show-all" onClick={() => setShowAll(true)}>
+              {t('shelf.showAll', { count: TEST_CATALOG.length })}
+            </Button>
+          ) : (
+            <section data-testid="catalog-rest">
+              <h2 className="section-title">{filtered ? t('shelf.matches') : discipline ? t('tests.otherTests') : t('tests.catalog')}</h2>
+              <p className="mt-1 mb-4 text-[13px] text-ink-secondary" data-testid="catalog-count">
+                {owned.size > 0
+                  ? t('tests.equipmentDoable', { count: matches.filter((test) => canPerform(test.equipmentIds, owned)).length })
+                  : t('tests.count', { count: matches.length })}
+              </p>
+              {matches.length === 0 ? (
+                <div className="panel px-[18px] py-5 text-[14px] text-ink-secondary">
+                  <p>{filtered ? t('shelf.none') : t('tests.equipmentNoneDoable')}</p>
+                  {filtered && <Button variant="outline" size="sm" className="mt-3" onClick={() => setQuick([])}>{t('shelf.clear')}</Button>}
+                </div>
+              ) : (
+                groups.map((group) => (
+                  <div key={group.key} className="mb-5">
+                    <h3 className="eyebrow mb-1">{t(`categories.${group.key}`)}</h3>
+                    {list(group.tests, filter === 'all' && !filtered ? 3 : filtered ? 6 : group.tests.length)}
+                  </div>
+                ))
+              )}
+            </section>
+          )}
+        </div>
+      </div>
+
+      <Sheet open={sheet} onClose={() => setSheet(false)} title={t('shelf.filter')} testId="catalog-sheet">
+        <CatalogFilter {...filterProps} />
+        <Button className="mt-4 w-full" data-testid="catalog-sheet-apply" onClick={() => setSheet(false)}>
+          {t('shelf.apply')}
+        </Button>
+      </Sheet>
     </>
   )
 }

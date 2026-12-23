@@ -8131,5 +8131,32 @@
       "preset": "Sin una elección propia, la repetición vence a los {{days}} días. Es el valor de KYDON, no un intervalo demostrado.",
       "own": "Tu intervalo: {{days}} días."
     }
+  },
+  "shelf": {
+    "sportMeasured": "{{n}} de {{of}} tests medidos",
+    "seeTests": "Ver los tests",
+    "entry": "Para empezar",
+    "withWhat": "¿Con qué puedes medirte?",
+    "abilities": "Por capacidad",
+    "measuredCount_one": "{{count}} ya medido",
+    "measuredCount_other": "{{count}} ya medidos",
+    "filter": "Filtros",
+    "clear": "Restablecer filtros",
+    "apply": "Ver tests",
+    "remove": "Quitar el filtro «{{name}}»",
+    "matches": "Tests que coinciden",
+    "none": "Ningún test cumple todos los filtros elegidos.",
+    "showAll": "Ver el catálogo completo ({{count}} tests)",
+    "quick": {
+      "sport": "Para mi deporte",
+      "due": "Toca repetir",
+      "done": "Ya hechos",
+      "short": "Menos de 10 minutos",
+      "noGear": "Sin material",
+      "weights": "Pesas y barra",
+      "erg": "Ergómetro o cinta",
+      "track": "Recorrido o pista",
+      "partner": "Con compañero"
+    }
   }
 }
