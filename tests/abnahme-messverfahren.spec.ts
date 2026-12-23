@@ -22,6 +22,7 @@ import { resultsToCsv } from '../src/lib/export/csv'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
 import { openGuest, readDict } from './helpers'
+import { netz } from './ohneNetz'
 
 /**
  * Unabhängige Abnahme A03: Messverfahren getrennt (P10-05, Nachsteuerung Ziffer 2).
@@ -307,7 +308,7 @@ test.describe('A03 Oberfläche', () => {
       await page.waitForFunction(() => !!navigator.serviceWorker.controller)
       // Die nachgeladenen Bildschirme einmal mit Netz öffnen, dann trennen.
       for (const url of ['/ergebnis/s3', '/verlauf/test/sprint_30m', '/tests/sprint_30m']) await page.goto(url, { waitUntil: 'load' })
-      await context.setOffline(true)
+      await netz(context, false)
       await page.goto('/ergebnis/s3', { waitUntil: 'domcontentloaded' })
       await expect(page.getByTestId('result-method')).toBeVisible()
       await noOverflow(page, 'Ergebnis')

@@ -389,7 +389,8 @@ export const TEST_CLASSIFICATION: Record<string, TestClassification> = {
   swim_incremental: {
     category: 'endurance',
     dimension: 'endurance',
-    dimensionMetrics: { endurance: 'thresholdPaceS100', strength_endurance: 'strokeLengthM' },
+    // Die Zuglänge trägt keine Achse: Ohne festes Tempo ist länger nicht besser.
+    dimensionMetrics: { endurance: 'thresholdPaceS100' },
     direction: 'lower_is_better',
   },
   hyrox_simulation: {

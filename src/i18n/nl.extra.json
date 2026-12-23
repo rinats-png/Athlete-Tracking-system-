@@ -160,7 +160,8 @@
     "scoring": "Beoordeling en evaluatie",
     "scoringNote": "De app plaatst een resultaat alleen in context waar een onderbouwde referentie is opgeslagen.",
     "figure": "Schets",
-    "imageAlt": "Illustratie bij de test: {{name}}"
+    "imageAlt": "Illustratie bij de test: {{name}}",
+    "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: Warming-up, opwarmsets, pauzes en herhalingsintervallen legt KYDON vast."
   },
   "compare": {
     "title": "Atletenvergelijking",
@@ -204,7 +205,6 @@
     "presentOf": "{{present}} van {{total}} doen mee",
     "tooMany": "Maximaal {{max}} deelnemers per testdag.",
     "title": "Testdag",
-    "plural": "Testdagen",
     "intro": "Eén sessie, meerdere atleten, meerdere stations. De app verdeelt de groepen en zegt wie wanneer waar is.",
     "new": "Testdag aanmaken",
     "none": "Er is geen testdag gepland.",
@@ -535,7 +535,6 @@
     "sortedBy": "Wie aandacht nodig heeft, komt eerst.",
     "filterAttention": "Alleen gemarkeerd",
     "noneFlagged": "Niemand is op dit moment gemarkeerd.",
-    "name": "Naam",
     "lastAssessment": "Laatste testsessie",
     "attention": "Markering",
     "results_one": "{{count}} meting",
@@ -548,8 +547,6 @@
       "no_assessment": "Nog geen meting"
     },
     "method": "De trend is een meerderheidsbeslissing over de tests waarvoor er überhaupt een te berekenen is — bewust geen gemiddelde van hellingen, omdat procent per 30 dagen over verschillende tests niet zinvol te middelen is. “Aandacht nodig” is geen oordeel over de persoon, maar een verwijzing naar een van de genoemde redenen. Een test telt alleen mee als de verandering groter is dan de eigen meetfout.",
-    "emptyTitle": "Nog geen atleten",
-    "emptyBody": "Tik in het trainersgedeelte op “Atleet toevoegen”. Een naam is genoeg.",
     "soloTitle": "Trainersmodus staat uit",
     "soloBody": "Dit gedeelte toont meerdere getrainde atleten naast elkaar. In de solomodus zou het een tabel met precies één rij zijn — het dashboard zegt dat beter.",
     "switchMode": "Modus wijzigen",
@@ -1228,7 +1225,7 @@
     "age": {
       "title": "Pas vanaf achttien",
       "subtitle": "De gezondheidslaag is vrijgegeven vanaf {{age}} jaar",
-      "tooYoung": "Deze gegevens zijn bijzondere categorieën volgens art. 9 AVG. Bij minderjarigen zouden ouders of voogden toestemming moeten geven — een vraag die deze app liever vermijdt dan half beantwoordt. Vanaf {{age}} jaar staat het onderdeel open.",
+      "tooYoung": "Deze gegevens zijn bijzondere categorieën volgens art. 9 AVG. Bij minderjarigen zouden ouders of voogden toestemming moeten geven — een vraag die deze app liever vermijdt dan half beantwoordt. Vanaf {{age}} jaar staat het onderdeel open. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft de grens van {{age}} jaar vastgesteld.",
       "noBirthDate": "Zonder geboortedatum in je profiel blijft het onderdeel dicht: een onbekende leeftijd is geen bereikte leeftijd."
     },
     "consent": {
@@ -1701,7 +1698,7 @@
     "doneWhy": "Bevestigde aandachtspunten waarvan de bevinding nog bestaat. Na de rustperiode worden ze opnieuw beoordeeld.",
     "suppressed_one": "{{count}} verborgen aandachtspunt rust op dit moment.",
     "suppressed_other": "{{count}} verborgen aandachtspunten rusten op dit moment.",
-    "noAdvice": "Een aandachtspunt is een aanleiding om te kijken, geen instructie en geen diagnose. Of en wat er moet veranderen, beslist een mens.",
+    "noAdvice": "Een aandachtspunt is een aanleiding om te kijken, geen instructie en geen diagnose. Of en wat er moet veranderen, beslist een mens. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft zelf gekozen bij hoeveel waarden en dagen een aandachtspunt verschijnt. Geen aandachtspunt betekent niet dat alles in orde is.",
     "summaryTitle_one": "{{count}} aandachtspunt",
     "summaryTitle_other": "{{count}} aandachtspunten",
     "summaryNew_one": "{{count}} daarvan nieuw",
@@ -1800,7 +1797,7 @@
       },
       "measurement_quality_low": {
         "title": "Metingen met voorbehoud",
-        "body": "{{count}} van {{total}} recente metingen zijn niet volledig geldig, bijvoorbeeld omdat een maximaaltest niet tot uitputting ging. De waarden blijven staan, ze wegen alleen minder zwaar."
+        "body": "{{count}} van {{total}} recente metingen zijn niet volledig geldig, bijvoorbeeld omdat een maximaaltest misschien niet tot uitputting ging. De waarden blijven staan, ze wegen alleen minder zwaar."
       },
       "benchmark_gap": {
         "title": "{{subject}} ligt onder je andere assen",
@@ -1838,7 +1835,7 @@
       },
       "data_incomplete": {
         "title": "Dagboek onvolledig",
-        "body": "{{pct}} % van de laatste 14 dagen is vastgelegd. Onder de helft zijn verlopen nauwelijks te lezen."
+        "body": "KYDON-regel, niet wetenschappelijk getoetst: Onder de helft wijst KYDON op gaten in het dagboek. {{pct}} % van de laatste 14 dagen is vastgelegd."
       },
       "decision_review_due": {
         "title": "Besluit evalueren",
@@ -1866,15 +1863,15 @@
       },
       "fueling_below_plan": {
         "title": "Inname in lange sessies onder het bereik",
-        "body": "{{count}} sessies uit de laatste twee weken lagen onder het gepubliceerde bereik voor hun duur (laatst {{perHour}} g/h). Een aanleiding om de voeding te bekijken — geen bevinding."
+        "body": "{{count}} sessies uit de laatste twee weken lagen onder het bereik voor hun duur (boven 2,5 uur is de ondergrens door KYDON vastgesteld) (laatst {{perHour}} g/h). Een aanleiding om de voeding te bekijken — geen bevinding. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft vastgelegd vanaf wanneer deze melding verschijnt."
       },
       "gi_issue_pattern": {
         "title": "Herhaaldelijk maag-darmklachten",
-        "body": "{{count}} sessies uit de laatste twee weken met duidelijke klachten. Een aanleiding om voeding en tijdstip te bekijken — bij aanhoudende klachten medisch laten beoordelen."
+        "body": "{{count}} sessies uit de laatste twee weken met duidelijke klachten. Een aanleiding om voeding en tijdstip te bekijken — bij aanhoudende klachten medisch laten beoordelen. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft vastgelegd vanaf wanneer deze melding verschijnt."
       },
       "weight_rate_outside_target": {
         "title": "Gewicht twee weken buiten je band",
-        "body": "Deze week {{rate}} %, daarvoor {{previous}} %; je band ligt tussen {{min}} en {{max}} % per week."
+        "body": "Deze week {{rate}} %, daarvoor {{previous}} %; je band ligt tussen {{min}} en {{max}} % per week. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft vastgelegd vanaf wanneer deze melding verschijnt."
       }
     }
   },
@@ -1944,7 +1941,9 @@
     "noAnswers": "Nog geen vraag beantwoord.",
     "save": "Toepassen",
     "skip": "Overslaan",
-    "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Gereedheid is het ongewogen gemiddelde van de beantwoorde vragen — een weging was niet te verantwoorden. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af."
+    "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Gereedheid is het ongewogen gemiddelde van de beantwoorde vragen — een weging was niet te verantwoorden. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af.",
+    "sleepRule": "KYDON-regel, niet wetenschappelijk getoetst: Voor deze ene nacht geldt minder dan 6 uur als «ongunstig», vanaf 7 uur als «gunstig».",
+    "sleepRuleMinor": "KYDON-regel, niet wetenschappelijk getoetst: Voor deze ene nacht geldt minder dan 8 uur (tot en met 12 jaar minder dan 9 uur) als «ongunstig». De Amerikaanse dienst CDC gebruikt deze uurgrenzen voor de gebruikelijke slaap."
   },
   "load": {
     "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens (ontbrekende dagen: {{days}}; laatst {{list}}). Een rustdag is een invoer zonder training met minstens één gegeven; je kunt hem later in het dagboek toevoegen. Dagen vóór je eerste training en dagen met training of activiteit zonder invoer van een training gelden als onbekend. Was er op een dag training of activiteit, voer dan de training in.",
@@ -2089,7 +2088,10 @@
       "noWeight": "Zonder lichaamsmassa geen bereik — voer je gewicht in het dagboek in.",
       "noDiary": "Zonder dagboekinvoer in de laatste zeven dagen is de belasting onbekend.",
       "eaten": "Vandaag gegeten: {{value}} g",
-      "source": "Bereiken per kg lichaamsmassa volgens Thomas, Erdman & Burke (2016, ACSM-standpunt) en Burke et al. (2011); eiwit: Morton et al. (2018): koolhydraten 3–5 / 5–7 / 6–10 / 8–12 g/kg per niveau, eiwit 1,6–2,2 g/kg. Het niveau uit de trainingsminuten is een keuze van KYDON. Een maatstaf, geen doel — wat je eet, bepaal je zelf."
+      "source": "Bereiken per kg lichaamsmassa volgens Thomas, Erdman & Burke (2016, ACSM-standpunt) en Burke et al. (2011): koolhydraten 3–5 / 5–7 / 6–10 / 8–12 g/kg per niveau. Het niveau uit de trainingsminuten is een keuze van KYDON. Een maatstaf, geen doel — wat je eet, bepaal je zelf.",
+      "proteinSource": "Eiwit: bereik van KYDON, aansluitend bij Morton et al. (2018, krachttraining). De International Society of Sports Nutrition noemt voor de meeste sporters 1,4–2,0 g/kg (Jäger et al. 2017, CC BY 4.0).",
+      "proteinRule": "KYDON-regel, niet wetenschappelijk getoetst: Eiwit 1,6–2,2 g/kg geldt hier voor alle sporten gelijk. Het onderzoek erachter gaat over krachttraining bij volwassenen.",
+      "proteinMinor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar of zonder geboortedatum in het profiel toont KYDON geen eiwitbereik. Vraag dit aan een voedingsdeskundige."
     },
     "band": {
       "none": "onder 45 min: geen inname nodig",
@@ -2135,8 +2137,8 @@
       "title": "Regel voor jouw discipline",
       "noDiscipline": "Geen discipline gekozen",
       "noDisciplineBody": "Kies je discipline in het profiel, dan toont KYDON de passende regel.",
-      "none": "Voor deze discipline is er nog geen onderbouwde regel. KYDON leidt er geen af — tot dan geldt het bereik naar belasting.",
-      "scope": "Een maatstaf op basis van consensusdocumenten, geen individueel doel en geen voedingsadvies. Bij gewichtsklassen, gewichtsverlies of tekenen van een energietekort ligt de beslissing bij sportgeneeskunde en voedingsdeskundigen; KYDON rekent hier niets voor uit (IOC-consensus REDs 2023).",
+      "none": "Voor deze discipline is er nog geen regel. KYDON leidt er geen af — tot dan geldt het bereik naar belasting.",
+      "scope": "Een grove maatstaf, geen individueel doel en geen voedingsadvies. Bij gewichtsklassen, gewichtsverlies of tekenen van een energietekort ligt de beslissing bij sportgeneeskunde en voedingsdeskundigen; KYDON rekent hier niets voor uit (IOC-consensus REDs 2023).",
       "carbsHow": "Binnen het bereik volgt de dag de belasting: rustige dagen onderaan, zware dagen en de dagen voor de wedstrijd bovenaan.",
       "hyponatremia": "Drink niet meer dan nodig: lichaamsmassa erbij tijdens een lange training is een waarschuwing, geen doel.",
       "version": "Regelversie {{version}}, herzien op {{date}}",
@@ -2144,7 +2146,7 @@
         "none_in_race": "Tijdens de race zelf meestal niet nodig; wat ervoor komt telt zwaarder.",
         "g30_60": "Tijdens de wedstrijd 30–60 g koolhydraten per uur, afhankelijk van duur en verdraagzaamheid.",
         "g30_90": "Tijdens de wedstrijd 30–60 g per uur, vanaf ongeveer 2,5 uur tot ongeveer 90 g per uur met meerdere soorten koolhydraten.",
-        "g60_90": "Tijdens de wedstrijd tot ongeveer 90 g koolhydraten per uur, met meerdere soorten koolhydraten en vooraf geoefend.",
+        "g60_90": "Tijdens de wedstrijd pas boven 2,5 uur tot ongeveer 90 g koolhydraten per uur, met meerdere soorten koolhydraten en vooraf geoefend; bij 1 tot 2,5 uur 30–60 g.",
         "advanced": "90–120 g per uur alleen na darmtraining en nooit als standaard; het bewijs daarvoor is duidelijk zwakker.",
         "between_bouts": "Meestal niets tijdens het gevecht; tussen de gevechten kleine hoeveelheden makkelijk verteerbare koolhydraten en vocht, voor zover verdragen.",
         "breaks": "In pauzes, time-outs en bij de rust kleine hoeveelheden koolhydraten en vocht, voor zover verdragen."
@@ -2180,7 +2182,8 @@
           "secondary_verified": "Gecontroleerd via een secundaire bron",
           "not_reverified": "Nog niet aan de brontekst gecontroleerd"
         }
-      }
+      },
+      "houseBand": "KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft dit bereik voor jouw sport vastgesteld. Op zware dagen kan meer nodig zijn."
     },
     "plan": {
       "title": "Plan voor een training",
@@ -2208,7 +2211,9 @@
       "proteinMeal": "Eiwit per maaltijd (0,3 g/kg)",
       "rehydrate": "Aanvulling van het gemeten verlies (125–150 %), over meerdere uren",
       "note": "Een bereik uit consensusdocumenten, geen doel. Geen richtlijn voor gewichtsklassen of gewichtsverlies.",
-      "duringBouts": "Tijdens het gevecht zelf meestal geen inname — zie wedstrijddag hieronder."
+      "duringBouts": "Tijdens het gevecht zelf meestal geen inname — zie wedstrijddag hieronder.",
+      "basis": "Bron: Thomas, Erdman & Burke 2016. Toetsstatus: AI-lezing van de versie van Dietitians of Canada, niet goedgekeurd door een vakspecialist.",
+      "kydonFloor": "De ondergrens van 30 g boven 2,5 uur is door KYDON vastgesteld; de bron noemt daar geen ondergrens."
     },
     "profile": {
       "title": "Jouw waarden",
@@ -2220,9 +2225,9 @@
       "gut": "Darmgrens",
       "tolerated": "Verdragen tot {{value}} g/u",
       "trouble": "Klachten vanaf {{value}} g/u",
-      "gutN": "Uit {{n}} trainingen van 45 minuten of langer met inname en klachtenscore.",
+      "gutN": "Uit {{n}} trainingen van 45 minuten of langer met inname en klachtenscore. KYDON-regel, niet wetenschappelijk getoetst: Als verdragen gelden hooguit lichte klachten (0 of 1 van 3).",
       "feel": "Energie naar inname",
-      "feelWithin": "binnen het bereik: {{mean}} van 5 ({{n}} trainingen)",
+      "feelWithin": "binnen het bereik of erboven: {{mean}} van 5 ({{n}} trainingen)",
       "feelBelow": "eronder: {{mean}} van 5 ({{n}} trainingen)",
       "feelNote": "Beschrijvend: twee groepen met een gemiddelde, geen bewijs voor een oorzaak.",
       "source": "Zelfrapportage en metingen uit je dagboek. Zweetverlies volgens Sawka et al. (2007), darmverloop volgens Costa et al. (2017)."
@@ -2297,7 +2302,7 @@
         "small": "Korte pauze (10–29 minuten): kleine hoeveelheden makkelijk verteerbare koolhydraten en vocht.",
         "snack": "Langere pauze (30 minuten of meer): een kleine snack met koolhydraten, weinig vet en vezels, plus vocht."
       },
-      "evidence": "De hoeveelheden zijn overgenomen uit duurstudies (30–60 g per uur, omgerekend naar de pauze) — bewijs laag. De bronnen over vechtsporten zeggen alleen «klein en makkelijk verteerbaar».",
+      "evidence": "De hoeveelheden zijn overgenomen uit duurstudies (30–60 g per uur, omgerekend naar de pauze) — bewijs laag. De bronnen over vechtsporten zeggen alleen «klein en makkelijk verteerbaar». KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft de grenzen van 10 en 30 minuten vastgesteld.",
       "scope": "Alleen eten en vocht tussen de gevechten. Niets over wegen, gewicht of de tijd erna."
     },
     "weightClass": {
@@ -2429,7 +2434,7 @@
     },
     "error": {
       "unreadable": "De video kon niet worden gelezen.",
-      "model": "De herkenning kon niet worden geladen.",
+      "model": "De herkenning is mislukt. Probeer het nog eens.",
       "no_person": "Geen persoon herkend in de video.",
       "too_few_frames": "Te weinig beelden met een herkende persoon.",
       "no_motion": "Geen loopbeweging herkend.",
@@ -2735,7 +2740,7 @@
         "evidenced": "Onderbouwd door je gegevens",
         "hint": "Een aanwijzing, geen diagnose"
       },
-      "findingNote": "Een bevinding beschrijft wat het sterkst opvalt in je gegevens. Ze vervangt noch training noch medisch advies. KYDON-regel, niet wetenschappelijk getoetst: KYDON meldt een sprong in omvang pas vanaf 30 km per week en meer dan 30 % toename. Daaronder is er geen waarschuwing.",
+      "findingNote": "Een bevinding beschrijft wat het sterkst opvalt in je gegevens. Ze vervangt noch training noch medisch advies. KYDON-regel, niet wetenschappelijk getoetst: KYDON meldt een sprong in omvang pas vanaf 30 km per week en meer dan 30 % toename. Daaronder is er geen waarschuwing. Daarvoor zijn ook twee volledige weken met gegevens nodig. Er wordt vergeleken met het gemiddelde van de meegetelde weken uit de vier ervoor (geregistreerde lopen of vastgelegde rust); de week direct ervoor moet meetellen.",
       "period": "Periode",
       "sourceNote": "Alle waarden worden berekend uit je geïmporteerde sessies op dit apparaat.",
       "form": {
@@ -2754,7 +2759,7 @@
         "fitness": "Fitheid",
         "fatigue": "Vermoeidheid",
         "ramp": "Verschil 7 dagen",
-        "note": "Vorm = fitheid min vermoeidheid (Banister, 42 en 7 dagen). Belasting is duur maal hartslagfractie in het kwadraat.",
+        "note": "Vorm = fitheid min vermoeidheid (Banister, 42 en 7 dagen). Belasting is duur maal hartslagfractie in het kwadraat. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft de grenzen van de woorden zelf gekozen. “Fris” betekent alleen minder belasting dan ervoor en is geen vrijgave.",
         "estimated": "Bij {{n}} sessies zonder hartslag is de belasting geschat."
       },
       "year": {
@@ -2770,23 +2775,24 @@
         "title": "Weekomvang",
         "sub": "Kilometers per week en weken met minstens drie loopjes",
         "noGoal": "Nog geen weekdoel af te leiden",
-        "ringsAlt": "Deze week {{week}} procent van het kilometerdoel, {{hits}} van 6 weken met minstens drie loopjes",
+        "ringsAlt": "Deze week {{week}} procent van het kilometerdoel; weken met minstens drie loopjes: {{hits}} van {{weeks}}",
         "ringWeek": "Deze week",
-        "ringConsistency": "Laatste 6 weken met 3+ loopjes",
+        "ringConsistency": "Recente weken met 3+ loopjes",
         "derived": "Het doel is afgeleid van je laatste weken, niet vooraf ingesteld.",
         "w12": "12 weken",
         "w26": "26 weken",
         "w52": "52 weken",
         "barsAlt": "Weekkilometers, deze week {{km}} km",
         "goalLine": "Weekdoel {{km}} km",
-        "active": "Actieve dagen"
+        "active": "Actieve dagen",
+        "ringsAltNoGoal": "Weken met minstens drie loopjes: {{hits}} van {{weeks}}"
       },
       "pred": {
         "title": "Wedstrijdprognose",
         "sub": "Uit je sterkste loop: VDOT {{vdot}} ({{km}} km op {{date}})",
         "half": "Halve marathon",
         "marathon": "Marathon",
-        "easy": "Rustig tempo: {{fast}} tot {{slow}} per km",
+        "easy": "KYDON-regel, niet wetenschappelijk getoetst: rustig betekent hier niet sneller dan {{fast}} per km. Voelt het niet rustig, loop dan langzamer.",
         "target": "Doelafstand",
         "outlook": {
           "ambitious": "Ambitieus",
@@ -2831,7 +2837,7 @@
       },
       "shoes": {
         "title": "Schoenen",
-        "sub": "Kilometers per paar — de streep markeert 700 km"
+        "sub": "Kilometers per paar. KYDON-regel, niet wetenschappelijk getoetst: vanaf 600 km in kleur gemarkeerd."
       },
       "data": {
         "title": "Gegevens en aannames",
@@ -2841,7 +2847,7 @@
         "noHr": "Sessies zonder hartslag",
         "assumed": "aangenomen",
         "none": "niet af te leiden",
-        "formula": "Formules: VDOT volgens Daniels en Gilbert, wedstrijdtijden volgens Riegel, vorm volgens Banister. Drempelhartslag, belasting zonder hartslag en indeling van loopjes zijn eigen, voorlopige aannames."
+        "formula": "Formules: VDOT volgens Daniels en Gilbert, wedstrijdtijden volgens Riegel, vorm volgens Banister. Drempelhartslag, belasting zonder hartslag en indeling van loopjes zijn eigen, voorlopige aannames. KYDON-regel, niet wetenschappelijk getoetst: zonder je eigen rusthartslag in het profiel rekent KYDON met 50 slagen. Dat verandert belasting en vormcurve."
       },
       "weather": {
         "title": "Weer op wedstrijddag (vrijwillig)",
@@ -2875,7 +2881,7 @@
       "volume_jump": {
         "lead": "Je omvang is",
         "accent": "gesprongen",
-        "text": "De laatste week lag {{pct}} procent boven het gemiddelde ervoor: {{km}} km. KYDON-regel, niet wetenschappelijk getoetst: Let na zo’n sprong extra op klachten."
+        "text": "De laatste week lag {{pct}} procent boven het gemiddelde ervoor: {{km}} km. Vergelijkingsweken met geregistreerde lopen of vastgelegde rust: {{weeks}}. KYDON-regel, niet wetenschappelijk getoetst: Let na zo’n sprong extra op klachten."
       },
       "hard_too_hard": {
         "lead": "Zware sessies liggen",
@@ -2895,7 +2901,8 @@
       "steady": {
         "lead": "Nu",
         "accent": "geen melding",
-        "text": "In {{hits}} van de laatste 6 afgesloten weken heb je minstens drie keer gelopen. Geen melding is geen geruststelling."
+        "text": "Afgeronde weken met minstens drie loopjes: {{hits}} van {{weeks}}. Geen aandachtspunt betekent niet dat alles in orde is.",
+        "textNoWeek": "Nog geen volledige week met gegevens. Geen melding betekent niet dat alles in orde is."
       },
       "num": {
         "easyAboveZ3": "boven zone 2",
@@ -2934,7 +2941,7 @@
       },
       "consistency": {
         "title": "Regelmaat",
-        "text": "{{hits}} van 6 weken met minstens drie loopjes."
+        "text": "Weken met minstens drie loopjes: {{hits}} van {{weeks}}."
       },
       "habit": {
         "title": "Aandeel vroege loopjes",
@@ -2942,7 +2949,7 @@
       },
       "gear": {
         "title": "Schoen in gebruik",
-        "text": "{{name}} heeft {{km}} km. Vanaf ongeveer 600 tot 800 km is het verstandig de staat te bekijken."
+        "text": "{{name}} heeft {{km}} geregistreerde km. KYDON-regel, niet wetenschappelijk getoetst: vanaf 600 km loont het de staat te bekijken. Het getal alleen is geen reden voor nieuwe schoenen."
       }
     },
     "fileError": {
@@ -2953,89 +2960,6 @@
       "no_time": "zonder tijdstempels; de duur valt niet te bepalen",
       "out_of_range": "onwaarschijnlijke starttijd (voor 2000 of in de toekomst)",
       "unsafe_xml": "bevat declaraties die om veiligheidsredenen niet worden gelezen"
-    }
-  },
-  "coachToday": {
-    "eyebrow": "Teamoverzicht",
-    "title": "Vandaag",
-    "week": "Week {{from}} tot {{to}}",
-    "status": {
-      "title": "Teamstatus",
-      "athletes_one": "{{count}} atleet",
-      "athletes_other": "{{count}} atleten",
-      "current": "Actueel",
-      "review": "Te bekijken",
-      "overdue": "Achterstallig",
-      "note": "De drie groepen beschrijven alleen de gegevens: wanneer voor het laatst gemeten is en of een verloop of de gegevensbasis bekeken moet worden. Ze zijn geen oordeel over een persoon."
-    },
-    "priority": {
-      "title": "Eerst bekijken",
-      "flagged_one": "{{count}} gemarkeerd",
-      "flagged_other": "{{count}} gemarkeerd",
-      "all": "Alle atleten",
-      "none": "Deze week heeft niemand een controle van de gegevens nodig."
-    },
-    "reason": {
-      "declining": "Verloop daalt over meerdere tests",
-      "overdue": "Meting achterstallig",
-      "overdueDays": "Meting {{days}} dagen achterstallig",
-      "thin_data": "Gegevens nog dun",
-      "no_assessment": "Nog geen meting"
-    },
-    "matrix": {
-      "title": "Team-heatmap",
-      "sub": "Percentiel per as, donkerder betekent hoger",
-      "open": "Heatmap openen",
-      "noData": "geen gegevens"
-    },
-    "testDay": {
-      "title": "Volgende testdag",
-      "body": "{{athletes}} atleten · {{stations}} stations",
-      "open": "Testdag openen",
-      "none": "Geen testdag gepland."
-    },
-    "pattern": {
-      "title": "Patroon in het team",
-      "body": "Bij {{open}} van {{covered}} atleten ligt «{{axis}}» onder de eis van de discipline. Dat is een waarneming over de groep, geen oorzaak.",
-      "none": "Geen patroon: geen as waarop minstens 4 atleten en de helft van de ingedeelden onder de eis liggen."
-    },
-    "actions": {
-      "title": "Snel naar",
-      "testDay": "Testdag plannen",
-      "review": "Atleten bekijken",
-      "report": "Groepsrapport"
-    },
-    "checkins": {
-      "title": "Check-ins deze week",
-      "count": "{{done}} van {{total}} atleten",
-      "none": "Nog geen check-ins deze week.",
-      "noneFlagged": "Niemand wijkt af van de eigen basislijn.",
-      "dev": {
-        "soreness": "Spierpijn hoger dan in de 28 dagen ervoor",
-        "stress": "Stress hoger dan in de 28 dagen ervoor",
-        "energy": "Energie lager dan in de 28 dagen ervoor"
-      },
-      "values": "Gem. {{recent}} in plaats van {{baseline}}",
-      "note": "Beschrijft alleen de afwijking van de eigen basislijn van de atleet (laatste 3 dagen tegen de 28 dagen ervoor). Zelfinschatting, geen meting, geen oorzaak."
-    },
-    "copilot": {
-      "title": "Samenvatting en concepten",
-      "sub": "KYDON schrijft concepten, jij verstuurt ze zelf.",
-      "status": "{{current}} actueel, {{review}} te controleren, {{overdue}} te laat, van {{total}} atleten.",
-      "priority_one": "Eerst naar {{count}} atleet kijken.",
-      "priority_other": "Eerst naar {{count}} atleten kijken.",
-      "testDay": "Volgende testdag: {{title}} op {{on}} met {{athletes}} atleten.",
-      "draftsTitle": "Berichtconcepten",
-      "copy": "Kopiëren",
-      "copied": "Gekopieerd",
-      "none": "Geen concepten nodig.",
-      "noName": "Atleet",
-      "draft": {
-        "overdue": "Hoi {{name}}, je volgende meting is al {{days}} dagen aan de beurt. Past een afspraak deze week?",
-        "declining": "Hoi {{name}}, ik zie een dalend verloop in je laatste metingen. Laten we de gegevens samen bekijken.",
-        "thin_data": "Hoi {{name}}, voor een betrouwbare beoordeling ontbreken nog metingen. Zullen we een sessie plannen?",
-        "no_assessment": "Hoi {{name}}, er is nog geen meting van je. Wanneer past een eerste sessie?"
-      }
     }
   },
   "more": {
@@ -3323,20 +3247,6 @@
       "note": "Het doel stel je zelf in. KYDON vergelijkt alleen en oordeelt niet."
     }
   },
-  "phrase": {
-    "button": "Als tekst formuleren",
-    "note": "Geformuleerd door een taalmodel. Alle cijfers komen uit de feiten en zijn gecontroleerd.",
-    "usage": "{{used}} van {{limit}} keer deze maand.",
-    "reason": {
-      "disabled": "Herformuleren staat niet aan.",
-      "unavailable": "Hiervoor zijn een account en verbinding nodig. Het vaste antwoord blijft.",
-      "not_entitled": "Herformuleren hoort bij Pro. Het vaste antwoord blijft.",
-      "limit_reached": "De 30 herformuleringen van deze maand zijn op. Het vaste antwoord blijft.",
-      "rejected": "De tekst haalde de cijfercontrole niet en wordt niet getoond. Het vaste antwoord blijft.",
-      "failed": "Dat is niet gelukt. Het vaste antwoord blijft.",
-      "no_consent": "Zonder je toestemming wordt niets naar het taalmodel gestuurd. Het vaste antwoord blijft."
-    }
-  },
   "weeklyReport": {
     "eyebrow": "Weekrapport",
     "title": "Weekrapport",
@@ -3443,7 +3353,7 @@
       "text": "Aan het einde van week {{week}} wordt opnieuw gemeten: {{tests}}.",
       "none": "Zonder trainingen is er geen meting aan het einde van het blok."
     },
-    "budget": "Hoge intensiteit: {{used}} van {{max}} trainingen per week (harde rondes tellen mee).",
+    "budget": "KYDON-regel, niet wetenschappelijk getoetst: KYDON plant alleen tot {{max}} zware trainingen per week. Met je harde rondes zijn het er {{used}}.",
     "note": "Dit plan is een voorstel uit opgeslagen regels en geen medisch of therapeutisch advies. De trainer past aan en beslist.",
     "hint": {
       "title": "Over het bewijs",
@@ -3457,7 +3367,12 @@
       "toBlock": "Naar het actieve blok",
       "pauses": "Je huidige plan wordt gepauzeerd. Je vindt het onder ‘Gepauzeerde plannen’ en kunt het daar hervatten."
     },
-    "supervision": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 alleen trainen onder deskundig toezicht en met zuivere techniek. Geen maximale pogingen alleen."
+    "supervision": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 alleen trainen onder deskundig toezicht en met zuivere techniek. Geen maximale pogingen alleen.",
+    "rules": {
+      "vo2_4x4": {
+        "limit3": "KYDON-regel, niet wetenschappelijk getoetst: slechts één training per week en pas na een jaar training. De bewijsgraad geldt voor het programma van de studie, niet voor deze lagere frequentie."
+      }
+    }
   },
   "block": {
     "eyebrow": "Blok",
@@ -3631,7 +3546,7 @@
     "openDose": "Open: geen onderbouwde dosis, de training noemt alleen de intentie",
     "unknown": "Dit sjabloon bestaat niet.",
     "structure": "Opbouw",
-    "structureNote": "Cijfers staan alleen waar een regel uit het register ze noemt. De rest bepaal jij of je trainer.",
+    "structureNote": "KYDON-regel, niet wetenschappelijk getoetst: bloklengte, instapweken en frequentie van open trainingen. De dosis bepaal jij of je coach.",
     "fit": {
       "cta": "Aanpassen en overnemen",
       "title": "Plan aanpassen",
@@ -3693,15 +3608,15 @@
       },
       "grappling_return": {
         "name": "Terugkeer na een pauze grappling",
-        "sum": "Vier weken terug in de training: eerst herstel, dan basis, kracht en gevechtsrondes. Alleen structuur, geen onderbouwde dosis."
+        "sum": "Vier weken terug in de training: eerst herstel, dan basis, kracht en gevechtsrondes. Alleen structuur, geen onderbouwde dosis. Na een blessure of ziekte eerst medisch laten controleren."
       },
       "striking_return": {
         "name": "Terugkeer na een pauze striking",
-        "sum": "Vier weken terug in de training: eerst herstel, dan basis, kracht en gevechtsrondes. Alleen structuur, geen onderbouwde dosis."
+        "sum": "Vier weken terug in de training: eerst herstel, dan basis, kracht en gevechtsrondes. Alleen structuur, geen onderbouwde dosis. Na een blessure of ziekte eerst medisch laten controleren."
       },
       "hybrid_return": {
         "name": "Terugkeer na een pauze hybride",
-        "sum": "Vier weken terug in de training: eerst herstel, dan basis, kracht en gevechtsrondes. Alleen structuur, geen onderbouwde dosis."
+        "sum": "Vier weken terug in de training: eerst herstel, dan basis en kracht. Alleen structuur, geen onderbouwde dosis. Na een blessure of ziekte eerst medisch laten controleren."
       }
     }
   },
@@ -3801,7 +3716,7 @@
     "singleNote": "Geldt alleen voor deze datum; de andere weken blijven zoals ze zijn.",
     "warn": {
       "key_adjacent": "Op de dag ervoor of erna staat al een zware sessie — plan twee zware dagen achter elkaar bewust.",
-      "event_close": "Dicht bij de wedstrijd — zware sessies vlak ervoor kosten frisheid.",
+      "event_close": "Dicht bij de wedstrijd: plan deze training bewust.",
       "crowded": "Op deze dag staan al twee sessies.",
       "outside_block": "De dag ligt buiten het blok; weekcontrole en verslag tellen de sessie toch mee."
     },
@@ -3843,7 +3758,8 @@
       "update": "Agenda bijwerken",
       "done": "Bestand gemaakt. Open het nu zodat je agenda de afspraken overneemt – bij een nieuwe export vervangt hij bestaande afspraken in plaats van ze te verdubbelen.",
       "cancelled": "Als geannuleerd meegeleverd: {{count}}."
-    }
+    },
+    "warnNote": "KYDON-regel, niet wetenschappelijk getoetst: deze meldingen willen je alleen attent maken. Ze blokkeren niets en geven niets vrij."
   },
   "own": {
     "title": "Eigen plan maken",
@@ -3967,7 +3883,7 @@
     "intent": "Intentie: {{intent}}",
     "template": "Uit het sjabloon “{{name}}”.",
     "rule": "De dosis komt uit de regel “{{rule}}” (versie {{version}}). KYDON heeft haar niet aangepast.",
-    "day": "De dag volgt de planningsregels: hoogstens één training per dag, geen training met hoge intensiteit naast harde rondes, hoogstens drie van hoge intensiteit per week. Dit zijn keuzes van de app, geen studiewaarden.",
+    "day": "KYDON-regel, niet wetenschappelijk getoetst: hooguit één training per dag, geen zware prikkel naast harde rondes, hooguit drie zware prikkels per week. Noemt de regel geen frequentie, dan plant KYDON één training per week.",
     "own": "Je hebt deze training zelf gemaakt. Het is jouw beslissing en niet door studies onderbouwd.",
     "open": "Deze training noemt alleen de intentie. Er is geen onderbouwde dosis, daarom staan hier geen cijfers.",
     "retest": "Aan het einde van het blok gemeten: {{test}}",
@@ -4213,7 +4129,12 @@
       "high_velocity": "Hoge snelheid",
       "high_contact_plyometric": "Veel sprongcontacten",
       "high_technical_complexity": "Technisch veeleisend",
-      "avoid_forced_rom": "Geen geforceerde bewegingsuitslag"
+      "avoid_forced_rom": "Geen geforceerde bewegingsuitslag",
+      "head_contact_fall": "Valgevaar",
+      "cervical_load": "Nek",
+      "fall_from_height": "Hoogte",
+      "pregnancy": "Zwangerschap",
+      "partner_contact": "Partner"
     },
     "caution": {
       "knee_load": "Knie: bij knieklachten diepte en belasting nagaan of een variant kiezen.",
@@ -4226,7 +4147,12 @@
       "high_velocity": "Hoge snelheid: alleen uitgerust en met zuivere techniek.",
       "high_contact_plyometric": "Veel sprongcontacten: totaal beperken, landingen zuiver houden.",
       "high_technical_complexity": "Technisch veeleisend: techniek vóór belasting, bij voorkeur met trainer leren.",
-      "avoid_forced_rom": "Geen geforceerde uitslag: alleen zo ver als het pijnvrij gaat."
+      "avoid_forced_rom": "Geen geforceerde uitslag: alleen zo ver als het pijnvrij gaat.",
+      "pregnancy": "Bij zwangerschap: bespreek oefeningen met val- of stootgevaar en oefeningen op je rug of buik eerst met een arts of verloskundige.",
+      "partner_contact": "Partner: spreek vooraf een stopteken af en vermijd botsingen en treffers. Na een hoofd- of nekblessure eerst medisch laten beoordelen.",
+      "head_contact_fall": "Valgevaar: je kunt je evenwicht verliezen. Kies een vrij, stroef oppervlak zonder iets hards in de valrichting.",
+      "cervical_load": "Nek: de halswervelkolom kan belast worden. Stoot je hoofd niet en steun er niet op; stop bij pijn, duizeligheid of tintelingen. Na een hoofd- of nekblessure eerst medisch laten beoordelen.",
+      "fall_from_height": "Hoogte: je kunt van een box, stang of brug vallen. Controleer of alles stevig staat, houd de landingsplek vrij en ga niet hoger dan waar je veilig vanaf komt."
     },
     "param": {
       "added_load_optional": "Extra gewicht (optioneel)",
@@ -4293,7 +4219,9 @@
       "handball": "Handbal: een schouderprogramma in de warming-up hielp topteams iets; een tweede studie bij amateurs vond geen verschil.",
       "wrestling": "Worstelen: bij 20 junioren verbeterde extra romptraining de brug en de bovenhandse worp. De studie is klein.",
       "running": "Hardlopen: beginners hadden minder beenblessures met begeleide heup- en romptraining dan met rekken. Zonder begeleiding is dat onbekend."
-    }
+    },
+    "safetyTitle": "Veiligheidsaanwijzing",
+    "safetyRule": "KYDON-regel, niet wetenschappelijk getoetst."
   },
   "fuelPlan": {
     "title": "Vandaag gepland",
@@ -4434,7 +4362,7 @@
       "too_early": "Een voorstel op basis van je feedback komt op zijn vroegst 3 dagen na de start.",
       "too_few": "Nog te weinig feedback ({{n}} van minstens 2 in de laatste 14 dagen).",
       "fits": "Je feedback ({{n}}) zegt: passend. Geen voorstel nodig.",
-      "too_easy": "Je feedback ({{n}}) zegt: eerder licht. Voorstel: iets zwaarder.",
+      "too_easy": "Je feedback ({{n}}) zegt: eerder licht. Of je iets verandert, bepaal jij of je coach.",
       "too_hard": "Je feedback ({{n}}) zegt: eerder zwaar. Voorstel: iets lichter.",
       "pain": "Je hebt pijn gemeld. Verhogingen zijn geblokkeerd; voorstel: iets lichter. Bij aanhoudende klachten een arts raadplegen.",
       "too_easy_held": "Je terugkoppeling ({{n}}) zegt: eerder licht. KYDON stelt hier geen verhoging voor."
@@ -4513,7 +4441,8 @@
     "progression": {
       "title": "Voorbeeld · ongecontroleerd: 2-voor-2-regel gehaald",
       "why": "In je laatste {{n}} trainingen zat je in de laatste set telkens minstens {{over}} herhalingen boven het doel ({{target}}): {{reps}}. Dit is geen aanbeveling: of en hoeveel je verhoogt, bepaal je zelf, en alleen met een zuivere techniek.",
-      "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). In studies toegepast, maar het effect ervan is niet getoetst. Nog niet inhoudelijk gecontroleerd."
+      "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). In studies toegepast, maar het effect ervan is niet getoetst. Nog niet inhoudelijk gecontroleerd.",
+      "short": "Geen aanbeveling: of je verhoogt, bepaal je zelf, en alleen met een zuivere techniek."
     },
     "superset": "Superset {{letter}}",
     "gear": "Wat heb je hier?",
@@ -4630,31 +4559,6 @@
     "restDefault": "Rust: standaard",
     "restN": "{{s}} s rust",
     "pair": "Afwisselen met de vorige oefening"
-  },
-  "aiConsent": {
-    "title": "Toestemming: teksten laten formuleren door een taalmodel",
-    "point": {
-      "what": "Wat wordt verstuurd: alleen de feiten van dit antwoord – vaste trefwoorden en getallen, zoals „verandering +3,2 %, drempel 2,8 %”. Het taalmodel formuleert er een tekst van. KYDON controleert elk getal en toont anders het vaste antwoord.",
-      "notSent": "Wat niet wordt verstuurd: je naam, je e-mailadres, notities, dagboek- en andere vrije tekst, gegevens uit de gezondheidslaag en kenmerken van je account.",
-      "who": "Ontvanger: Anthropic (taalmodel Claude) als verwerker. De verwerking kan in de Verenigde Staten plaatsvinden; de doorgifte berust op standaardcontractbepalingen. De aanbieder gebruikt de gegevens niet om zijn modellen te trainen. KYDON bewaart geen feiten en geen tekst – alleen hoe vaak je de functie deze maand gebruikte, en deze toestemming.",
-      "label": "Teksten van het taalmodel zijn als zodanig gemarkeerd. Het model herformuleert alleen: het beoordeelt niets, stelt geen diagnose en neemt geen trainingsbeslissing.",
-      "voluntary": "Vrijwillig: zonder toestemming werkt KYDON volledig – de antwoorden verschijnen dan als vaste teksten. De rechtsgrond is je toestemming (art. 6, lid 1, onder a AVG)."
-    },
-    "withdraw": "Je kunt je toestemming altijd intrekken in je profiel onder „Gegevens”, met werking voor de toekomst.",
-    "more": "Meer in de privacyverklaring",
-    "age": "Ik ben minstens 16 jaar oud.",
-    "accept": "Toestemming geven en formuleren",
-    "decline": "Niet nu",
-    "failed": "De toestemming kon niet worden opgeslagen. Daarvoor zijn een verbinding en een account nodig. Er is niets verstuurd.",
-    "settingTitle": "Teksten van het taalmodel",
-    "state": {
-      "granted": "Toestemming gegeven. Op verzoek worden feiten naar Anthropic gestuurd om te formuleren.",
-      "withdrawn": "Ingetrokken. Er wordt niets meer verstuurd.",
-      "unset": "Geen toestemming. Er wordt niets verstuurd."
-    },
-    "withdrawButton": "Toestemming intrekken",
-    "grantButton": "Toestemming geven …",
-    "withdrawnLocal": "Op dit apparaat geldt de intrekking meteen. De server ontvangt haar zodra er verbinding is."
   },
   "storage": {
     "newerTitle": "Nieuwere KYDON-versie gevonden",
@@ -5513,8 +5417,10 @@
       "gate_closed": "KYDON beveelt pas een plan aan als de beoordelingspoort gehaald is.",
       "tests_missing": "Voor een aanbeveling heeft elke verplichte test een meting binnen zijn maximale leeftijd nodig.",
       "no_plan": "De bibliotheek heeft nog geen passend plan voor jouw sport.",
-      "unreviewed_hidden": "Er zijn passende plannen, maar hun regels zijn nog niet gecontroleerd. Ze verschijnen na de controle."
-    }
+      "unreviewed_hidden": "Er zijn passende plannen, maar hun regels zijn nog niet gecontroleerd. Ze verschijnen na de controle.",
+      "only_advanced": "Passende schema’s zijn er alleen voor gevorderden. KYDON beveelt je er geen aan."
+    },
+    "ruleNote": "KYDON-regel, niet wetenschappelijk getoetst: de keuze volgt eigen afspraken, bijvoorbeeld wedstrijdfase vanaf 12 weken voor de datum. Met minder dan een jaar training staat geen plan voor gevorderden bovenaan."
   },
   "coachMaxAge": {
     "title": "Maximale leeftijd van metingen",
@@ -6203,7 +6109,7 @@
       "model": "Posemodel wordt geladen …",
       "reading": "Beeld voor beeld: {{percent}} %"
     },
-    "modelError": "Het posemodel kon niet worden geladen. Afzet en landing kun je hieronder met de hand zetten.",
+    "modelError": "De automatische herkenning is mislukt. Afzet en landing kun je hieronder met de hand zetten.",
     "settingsTitle": "Test en slow-motionfactor",
     "settingsNote": "Een wijziging rekent opnieuw met dezelfde beelden; je correcties beginnen dan opnieuw.",
     "calib": {
@@ -6930,7 +6836,7 @@
       "measure_missing_axis": "{{dimension}} is niet gemeten. Zolang deze as ontbreekt, is het profiel een fragment.",
       "retest_stale": "De laatste meting is {{days}} dagen oud. Ze beschrijft niet noodzakelijk meer waar je vandaag staat.",
       "deepen_axis": "{{dimension}} berust op één meting. Een tweede waarde laat zien of de eerste de regel was of de uitschieter.",
-      "improve_data_quality": "{{count}} van {{total}} metingen zijn alleen met voorbehoud te lezen — meestal ontbreekt het lichaamsgewicht of is de test niet tot het maximum uitgevoerd.",
+      "improve_data_quality": "{{count}} van {{total}} metingen zijn alleen met voorbehoud te lezen — meestal ontbreekt het lichaamsgewicht of is de test misschien niet tot het maximum uitgevoerd.",
       "address_limiter": "{{dimension}} ligt {{gap}} punten onder je andere assen, op basis van {{measurements}} metingen. KYDON meet en plaatst in context; wat je daaruit voor je training concludeert, is aan jou of je trainer."
     }
   },
@@ -7045,7 +6951,7 @@
     "significant_improvement": "Verbetering boven je gebruikelijke variatie: {{change}}",
     "significant_regression": "Achteruitgang boven je gebruikelijke variatie: {{change}}",
     "insufficient_data": "Eerste meting van deze test",
-    "submaximal_effort": "Niet tot het maximum uitgevoerd (RPE {{rpe}})",
+    "submaximal_effort": "KYDON-regel, niet wetenschappelijk getoetst: RPE {{rpe}} is lager dan 8, misschien niet tot het maximum uitgevoerd.",
     "missing_context": "Details onvolledig",
     "outlier": "Ongewone waarde — controleer de meting",
     "efficiency_gain": "{{change}} meer output bij {{rpeDelta}} punten lagere ervaren inspanning",
@@ -7305,7 +7211,7 @@
       "note": "Het quotiënt is gebruikelijk; welke verandering herkenbaar is, volgt uit je eigen spreiding (dezelfde drempel als bij de typische meetfout), nooit kleiner dan één afleesstap van de twee metingen. Een gepubliceerde meetfout per test ontbreekt."
     },
     "fuel_sport_carbs_g_per_kg": {
-      "formula": "Koolhydraten per dag naar discipline. Duursport: lopen 5–10 km 5–8, marathon/ultra 6–10, fietsen 5–12, zwemmen 5–8, triatlon kort 5–10, lang 6–12, roeien 5–8 g per kg. Voor vechtsport, schermen en teamsport gelden eigen marges in de regels",
+      "formula": "Koolhydraten per dag naar discipline. Duursport: lopen 5–10 km 5–8, marathon/ultra 6–10, fietsen 5–12, zwemmen 5–8, triatlon kort 5–10, lang 6–12, roeien 5–8 g per kg. Voor vechtsport, schermen en teamsport gelden eigen marges in de regels (KYDON-regel, niet wetenschappelijk getoetst)",
       "note": "Werkmarges uit de Master-specificatie Fuel Management v2.0, uit de consensusartikelen naar de discipline overgezet en niet aan de primaire tekst getoetst. Elke regel draagt haar bewijsobject; zonder regel toont de app niets."
     },
     "load_monotony": {
@@ -7325,5 +7231,8 @@
       "formula": "Helling van de lijn afstand = CS · tijd + D′ over minstens twee maximale lopen van elk 2–15 min, de recentste per afstand, hoogstens 90 dagen vóór de recentste loop; in de 3-minutentest: gemiddelde snelheid van de laatste 30 s",
       "note": "Geldigheid: schattingsfout tegenover de loopband 0,14 m/s (Galbraith 2014), geen meetfout tussen testdagen. CS ligt gemiddeld ongeveer 8 % boven MLSS (Nixon et al. 2021) en is niet hetzelfde. Lopen onder 2 min of boven 15 min tellen niet, evenmin als niet maximaal herkende lopen. Uit twee lopen is het een benadering; de schattingsfout is niet berekend. Ligt het resultaat onder 70 % van het tempo van de langste loop, dan is er geen waarde (grens door KYDON vastgesteld, voorlopig). D′ is het snijpunt van dezelfde lijn. Herhaalbaarheid volgens Galbraith: CV 0,4 % (10 lopers)."
     }
+  },
+  "competition": {
+    "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: De testmomenten 12, 6 en 2 weken voor de wedstrijd zijn een voorstel."
   }
 }

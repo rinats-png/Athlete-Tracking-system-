@@ -243,7 +243,7 @@ test('SJFT Junior: die Bandregel steht am Ergebnis und im Stempel; Radar und Ber
   const rating = rateResult(r, context)
   expect(ruleIdOf(rating.comparison!.entry)).toBe('sjft-meta-sjft_index-male-junior')
   expect(rating.comparison?.band?.label.en).toBe('Very poor')
-  expect(rating.level).toBe('weak')
+  expect([rating.level, rating.basis, rating.gap]).toEqual([null, 'band', 'source_band'])
   expect(referenceStampOf(r, context)?.ruleId).toBe('sjft-meta-sjft_index-male-junior')
   // Bericht und CSV nennen dieselbe Bandregel wie das Ergebnis, ohne Perzentil (Abnahme M1).
   expect(lookupCandidate(r, context)).toMatchObject({ ruleId: 'sjft-meta-sjft_index-male-junior', comparison: { percentile: null } })

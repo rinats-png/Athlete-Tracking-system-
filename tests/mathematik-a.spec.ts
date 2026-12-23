@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import * as Ch from '../src/domain/change'
 import { studentT975, studentT975At } from '../src/domain/studentT'
 import { assessPerformance, publishedErrorFor } from '../src/domain/performanceAssessment'
+import { PUBLISHED_ERRORS } from '../src/data/measurementError'
 import { bandScale, outwardBand, projectForm, projectableTests } from '../src/domain/formProjection'
 import * as An from '../src/domain/analytics'
 import { groupStats, leadingMethod } from '../src/domain/groupStats'
@@ -19,7 +20,7 @@ import { coverageByDimension, lookupCandidate, lookupPercentile } from '../src/d
 import { goalLooksReversed, goalProgress } from '../src/domain/testGoal'
 import { nextLevel, targetForNextLevel } from '../src/domain/targetValue'
 import { compareToEntry, compareToReferences, roundTo, REFERENCES, withheldFor, WITHHELD_REFERENCES, type ReferenceEntry } from '../src/data/references'
-import { percentileShort, ratingFromBand, ratingFromPercentile, selectForResult, selectReferences, exclusionOf, referencedChoices, type SubjectContext } from '../src/domain/referenceSelection'
+import { percentileShort, ratingFromPercentile, selectForResult, selectReferences, exclusionOf, referencedChoices, type SubjectContext } from '../src/domain/referenceSelection'
 import { atMeasurementAge } from '../src/domain/measurementAge'
 import { ageAt } from '../src/domain/age'
 import { ageClass } from '../src/domain/ageClass'
@@ -182,6 +183,9 @@ function res(testSlug: string, score: number | null, day: number, extra: Partial
     ...extra,
   } as unknown as StoredResult
 }
+/** Literaturwerte, als erfasste die App Verfahren und Ausführung; die Bedingungen selbst prüft messfehler-verfahren.spec.ts. */
+const CAPTURED_ERRORS = PUBLISHED_ERRORS.map((e) => ({ ...e, procedure: { ...e.procedure, variant: {} } }))
+const measuredBy = (method: string) => ({ protocol: { version: null, method, tester: '', deviation: '', abortReason: '', invalidAttempts: [] } }) as unknown as Partial<StoredResult>
 const ctxEq = (equipment: string) => ({ context: { surface: '', temperatureC: null, timeOfDay: null, equipment, trainingStatus: '' } }) as Partial<StoredResult>
 const lowerIsBetter = (slug: string) => TEST_CATALOG.find((x) => x.slug === slug)!.direction === 'lower_is_better'
 /** Reihe mit Raster des Tests. */
@@ -479,9 +483,9 @@ test.describe('Veränderungsregel', () => {
 
 test.describe('Leistungsbewertung', () => {
   test('A-17 passender Literaturwert: Gruppe und Eingewöhnung', () => {
-    const result = res('ift_30_15', 19, 30, { ageYears: null })
+    const result = res('ift_30_15', 19, 30, { ageYears: null, ...measuredBy('audio_protocol') })
     const fits = (age: number, sex: 'male' | 'female', d: string[], earlier: number) =>
-      publishedErrorFor(result, { sex, birthDate: `${2025 - age}-01-01`, disciplineIds: d }, earlier)
+      publishedErrorFor(result, { sex, birthDate: `${2025 - age}-01-01`, disciplineIds: d }, Array.from({ length: earlier }, (_, i) => res('ift_30_15', 18, i * 7, measuredBy('audio_protocol'))), CAPTURED_ERRORS)
     result.sex = null as never
     for (let age = 10; age <= 30; age++) {
       for (const sex of ['male', 'female'] as const) {
@@ -1343,7 +1347,9 @@ test.describe('Referenzen', () => {
       expect(directionOf(e.testSlug, e.metricKey), e.id).toBe(want)
       if (e.direction) expect(e.direction, e.id).toBe(want)
     }
-    expect(new Set(REFERENCES.map((e) => `${e.testSlug}|${e.metricKey}`)).size).toBe(Object.keys(OWN_DIRECTION).length)
+    // Seit dem 23.12.2026 ohne Vergleich, weil Quelle und Anleitung nicht zusammenpassen: genau diese vier.
+    const used = new Set(REFERENCES.map((e) => `${e.testSlug}|${e.metricKey}`))
+    expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual(['farmers_carry|durationSeconds', 'multiple_jump_test|rsi', 'plank_hold|durationSeconds', 'strength_10rm|press10RmKg'])
   })
 
   test('A-60 Perzentil aus Stützstellen, alle Einträge', () => {
@@ -1419,9 +1425,9 @@ test.describe('Referenzen', () => {
     expect(compareToEntry(syn({ method: 'median', median: 0 }), 5, 'higher_is_better').percentFromMedian).toBeNull()
   })
 
-  test('A-63/64 Bänder: Rundung auf das Quellraster und Stufe', () => {
-    const levels = ['weak', 'average', 'good', 'very_good', 'elite']
+  test('A-63/64 Bänder: Rundung auf das Quellraster; ein Band ist keine Stufe', () => {
     // Im Bestand steht keine Klasse mehr (Regel der Gruppengrössen); gerechnet wird mit den archivierten SJFT-Tabellen.
+    // Kommt eine Bandquelle zurück: sechs weitere Bildschirme zeigen den Bandnamen noch nicht (docs/offen.md, «Bänder einer Quelle»).
     expect(REFERENCES.filter((e) => e.method === 'bands')).toEqual([])
     const zurueck = mitSjftKlassen()
     const list = REFERENCES.filter((e) => e.method === 'bands')
@@ -1430,8 +1436,6 @@ test.describe('Referenzen', () => {
     const r = rng(63)
     for (const entry of list) {
       const b = entry.bands!
-      // SJFT: der Index (Herzfrequenz je Wurf) ist kleiner besser, die Zahl der Würfe grösser.
-      const lower = entry.metricKey === 'sjft_index'
       const edges = b.flatMap((x) => (x.upTo == null ? [] : [x.upTo]))
       const probes = [...edges, ...edges.map((e) => e + 0.004), ...edges.map((e) => e + 0.006), ...Array.from({ length: 200 }, () => Math.min(...edges) - 3 + r() * (Math.max(...edges) - Math.min(...edges) + 6))]
       for (const v of probes) {
@@ -1440,8 +1444,7 @@ test.describe('Referenzen', () => {
         const idx = b.findIndex((x) => x.upTo == null || rounded <= x.upTo)
         const got = compareToEntry(entry, v, 'higher_is_better')
         expect(got.band, `${entry.id} ${v}`).toBe(b[idx])
-        const fromBest = lower ? idx : b.length - 1 - idx
-        expect(ratingFromBand(got)).toBe(levels[Math.round((1 - fromBest / (b.length - 1)) * 4)])
+        expect(got.percentile).toBeNull()
       }
     }
     for (let i = 0; i < 300; i++) {
@@ -1876,8 +1879,8 @@ test.describe('Vergleichsliste der Bewertung', () => {
       const k = 1 + Math.floor(r() * 6)
       const step = ift ? 0.5 : 1
       const v = series(r, k + 1, ift ? 19 : 60, ift ? 0.8 : 6, step)
-      const list = v.map((x, d) => res(ift ? 'ift_30_15' : 'burpee_test_3min', x, d * 7, { ageYears: 19 }))
-      const a = assessPerformance(list, list[k], { context: male(['football'], 'elite') })
+      const list = v.map((x, d) => res(ift ? 'ift_30_15' : 'burpee_test_3min', x, d * 7, { ageYears: 19, ...measuredBy(ift ? 'audio_protocol' : 'rep_count') }))
+      const a = assessPerformance(list, list[k], { published: CAPTURED_ERRORS, context: male(['football'], 'elite') })
       const earlier = v.slice(0, -1)
       const base = k >= 4 ? avg(earlier.slice(-4)) : earlier[k - 1]
       const count = k >= 4 ? 4 : 1
