@@ -641,7 +641,7 @@ Fälle: `cloud/s-abnahme-entwicklung` `9ca18ee7`, `tests/abnahme-ziel-abgleich.s
 
 Eigene Zielfälle auf `9f9d0898`, je zweimal: Firefox 48 von 48; WebKit 47 von 48 im ersten Anlauf, einer (8 Sprachen am Bildschirm) erst im zweiten: Im Prüffall unterbrach ein Seitenaufruf den nächsten, keine falsche Anzeige. Damit ist die Anzeige in drei Browsern belegt. Offen vor der Abnahmefähigkeit: der nicht freigegebene Messfehlerwert im Zweig und D10 (AB-1, AB-2).
 
-## Stand 23.12., 09:45 UTC: `cloud/b-entwicklung` übernehmbar, AB-1 nur halb behoben (AB-3)
+## Stand 23.12., 09:25 UTC: `cloud/b-entwicklung` übernehmbar, AB-1 nur halb behoben (AB-3)
 
 ### `cloud/b-entwicklung` `06c13ec5`: Ja zur Übernahme, mit zwei Handgriffen
 
