@@ -1,5 +1,6 @@
-import { healthRecords, type ServerMeta } from '@/lib/health/sync'
+import { categoryOf, healthRecords, type ServerMeta } from '@/lib/health/sync'
 import type { StoredAthlete } from '@/lib/store/localStore'
+import type { HealthCategory } from '@/lib/store/schema'
 
 const STATE_KEY = 'kydon.health.sync.v1'
 const CHANGED = 'kydon-health-run'
@@ -26,6 +27,12 @@ export interface KnownRow {
   sure?: true
   /** Zu `held`: sein Tag, `''` ohne; damit der Mensch weiss, wonach gefragt ist. Fehlt er, liest ihn der nächste Lauf. */
   day?: string
+  /**
+   * Zu `held`, umgekehrt: der Eintrag liegt hier, und seine Zeile fehlt auf dem Server. Sie wurde wohl auf einem anderen
+   * Gerät gelöscht, und auch der Vermerk davon ist dort nach 90 Tagen geräumt (`purge_expired`). DER FEHLER, DEN DAS
+   * BEHEBT: ein so lange abwesendes Gerät hielt den Eintrag für neu und legte ihn wieder an.
+   */
+  lost?: true
 }
 export interface Known {
   meta: ServerMeta | null
@@ -127,13 +134,18 @@ export interface HeldRow {
   day: string
   /** Wann der Server die Zeile zuletzt bekam: ihre Fassung. */
   at: string
+  /** Der Eintrag ist hier, die Zeile fehlt ({@link KnownRow.lost}). */
+  lost: boolean
 }
 /** Was von einer Person zurückgehalten ist und nicht wieder her soll (`healthMissing.ts`). */
 export function heldRows(athleteId: string): HeldRow[] {
   const { athletes, back } = read()
   const wanted = new Set(back?.[athleteId])
-  return Object.entries(athletes[athleteId]?.rows ?? {}).flatMap(([row, { held, sure = false, day = '', at }]) => (held && !wanted.has(row) ? [{ row, entryId: held, sure, day, at }] : []))
+  return Object.entries(athletes[athleteId]?.rows ?? {}).flatMap(([row, { held, sure = false, day = '', at, lost = false }]) => (held && !wanted.has(row) ? [{ row, entryId: held, sure, day, at, lost }] : []))
 }
+/** Einträge dieser Art, die hier liegen und im Konto vielleicht gelöscht sind: sie gehen in keine Abschrift. */
+export const lostEntries = (athleteId: string, category: HealthCategory): ReadonlySet<string> =>
+  new Set(heldRows(athleteId).flatMap(({ entryId, lost }) => (lost && categoryOf(entryId) === category ? [entryId.slice(entryId.indexOf(':') + 1)] : [])))
 export const wantedBack = (athleteId: string): ReadonlySet<string> => new Set(read().back?.[athleteId])
 export function wantBack(athleteId: string, rows: string[]): void {
   const state = read()

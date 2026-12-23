@@ -1,5 +1,5 @@
 import { consentFor } from '@/domain/healthConsent'
-import { categoryOf, deletedEntries } from '@/lib/health/sync'
+import { categoryOf, deletedEntries, healthRecords } from '@/lib/health/sync'
 import type { StoredAthlete } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
 import { changedSinceDrop, dropAsSeen, heldRows, type HeldRow } from './healthRun'
@@ -9,6 +9,9 @@ import { noteRemoval } from './retractionQueue'
  * Einträge, die auf diesem Gerät fehlen und im Konto noch liegen: «wiederherstellen
  * oder endgültig löschen» (`healthRun.ts`). Bis zur Antwort holt sie niemand,
  * löscht sie niemand, und in keine Freigabe von hier kommen sie hinein.
+ *
+ * Und umgekehrt (`lost`): Einträge, die hier liegen und deren Zeile im Konto fehlt.
+ * Bis zur Antwort legt sie niemand wieder an.
  */
 export interface MissingEntry extends HeldRow {
   /** `null`: braucht keine Einwilligung (Peak Week). */
@@ -17,8 +20,10 @@ export interface MissingEntry extends HeldRow {
 
 export function missingEntries(athlete: StoredAthlete): MissingEntry[] {
   const gone = deletedEntries(athlete)
+  const here = new Set(healthRecords(athlete).map((record) => record.entryId))
   const changed = changedSinceDrop(athlete.id)
-  return heldRows(athlete.id).flatMap((held) => (gone.has(held.entryId) && !changed(held.row, held.at) ? [] : [{ ...held, category: categoryOf(held.entryId) }]))
+  const settled = (held: HeldRow) => (held.lost ? !here.has(held.entryId) : gone.has(held.entryId) && !changed(held.row, held.at))
+  return heldRows(athlete.id).flatMap((held) => (settled(held) ? [] : [{ ...held, category: categoryOf(held.entryId) }]))
 }
 
 /**

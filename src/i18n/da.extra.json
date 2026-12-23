@@ -1509,6 +1509,14 @@
       "closed": "Du kan altid se, eksportere og slette dem.",
       "open": "Se og slet enkelte dage."
     },
+    "lost": {
+      "title_one": "{{count}} post ligger på denne enhed, men ikke længere i kontoen.",
+      "title_other": "{{count}} poster ligger på denne enhed, men ikke længere i kontoen.",
+      "why": "Du har sandsynligvis slettet dette på en anden enhed for mere end 90 dage siden; så længe husker kontoen en sletning. Indtil du svarer, bliver alt her og går hverken til kontoen eller ind i en deling.",
+      "hint": "»Slet endeligt« fjerner afkrydsede poster på alle enheder; resten bliver og kommer tilbage til kontoen.",
+      "alike": "{{count}} poster ser ens ud her og kan kun vælges samlet.",
+      "keep": "Behold"
+    },
     "missing": {
       "title_one": "På denne enhed mangler {{count}} post, som stadig ligger i kontoen.",
       "title_other": "På denne enhed mangler {{count}} poster, som stadig ligger i kontoen.",

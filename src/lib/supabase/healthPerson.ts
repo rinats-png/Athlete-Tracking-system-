@@ -26,7 +26,8 @@ import { readEpoch, readSyncState } from './syncState'
  *
  * DIE ZEILEN WERDEN ENTFERNT, nicht als gelöscht vermerkt. Dass eine Zeile
  * fehlt, löscht auf keinem Gerät etwas: wird die Person zurückgeholt, schreibt
- * jedes Gerät, das ihre Angaben noch hat, sie wieder hin. Den Vermerk trägt das
+ * das erste Gerät, das ihre Angaben noch hat, sie wieder hin; ein weiteres fragt
+ * nach denen, die dort dann noch fehlen (`KnownRow.lost`). Den Vermerk trägt das
  * Dokument; ein Gerät, das die Person noch führt, lässt ihre Zeilen in Ruhe.
  *
  * WAS BLEIBT: welche Einwilligungen widerrufen waren, verschlüsselt und ohne

@@ -1509,6 +1509,14 @@
       "closed": "Je kunt die altijd bekijken, exporteren en verwijderen.",
       "open": "Losse dagen bekijken en verwijderen."
     },
+    "lost": {
+      "title_one": "{{count}} gegeven staat op dit apparaat, maar niet meer in het account.",
+      "title_other": "{{count}} gegevens staan op dit apparaat, maar niet meer in het account.",
+      "why": "Waarschijnlijk heb je dit meer dan 90 dagen geleden op een ander apparaat verwijderd; langer onthoudt het account een verwijdering niet. Tot je antwoordt blijft alles hier en gaat het noch naar het account, noch in een deling.",
+      "hint": "‘Definitief verwijderen’ verwijdert aangevinkte gegevens op alle apparaten; de rest blijft en komt terug in het account.",
+      "alike": "{{count}} gegevens zien er hier hetzelfde uit en zijn alleen samen te kiezen.",
+      "keep": "Behouden"
+    },
     "missing": {
       "title_one": "Op dit apparaat ontbreekt {{count}} gegeven dat nog in je account staat.",
       "title_other": "Op dit apparaat ontbreken {{count}} gegevens die nog in je account staan.",

@@ -1509,6 +1509,14 @@
       "closed": "Du kan alltid se, exportera och ta bort dem.",
       "open": "Se och ta bort enskilda dagar."
     },
+    "lost": {
+      "title_one": "{{count}} post finns på den här enheten men inte längre i kontot.",
+      "title_other": "{{count}} poster finns på den här enheten men inte längre i kontot.",
+      "why": "Troligen raderade du detta på en annan enhet för mer än 90 dagar sedan; så länge minns kontot en radering. Tills du svarar stannar allt här och går varken till kontot eller in i en delning.",
+      "hint": "”Radera slutgiltigt” tar bort ikryssade poster på alla enheter; resten stannar och kommer tillbaka till kontot.",
+      "alike": "{{count}} poster ser likadana ut här och kan bara väljas tillsammans.",
+      "keep": "Behåll"
+    },
     "missing": {
       "title_one": "På den här enheten saknas {{count}} post som fortfarande finns i kontot.",
       "title_other": "På den här enheten saknas {{count}} poster som fortfarande finns i kontot.",

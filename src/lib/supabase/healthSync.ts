@@ -340,10 +340,10 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
    * dem alten Schlüssel, also trifft das keine neuen. Nur hier entstehen Zeilen:
    * alles andere ändert solche, die nach dem Wechsel weg sind.
    */
-  const insert = async (athleteId: string, rows: { entry_id: string; payload: string }[]): Promise<Map<string, string> | null> => {
+  const insert = async (athleteId: string, rows: { entry_id: string; payload: string; deleted_at?: string }[]): Promise<Map<string, string> | null> => {
     if (!(await keyHolds()) || !holds()) return null
     const { data, error } = await table()
-      .upsert(rows.map((row) => ({ owner_id: uid, athlete_id: athleteId, ...row, device_id: device, deleted_at: null })), { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true })
+      .upsert(rows.map((row) => ({ owner_id: uid, athlete_id: athleteId, deleted_at: null, ...row, device_id: device })), { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true })
       .select('entry_id, updated_at')
     if (!(await keyHolds())) {
       if (locked && holds()) await table().delete().eq('owner_id', uid).eq('athlete_id', athleteId).in('entry_id', rows.map((row) => row.entry_id))
@@ -379,7 +379,10 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   type Step = 'ok' | 'again' | 'failed'
 
   /** Einwilligungen und Einstellungen eines Athleten: überall derselbe Stand, bevor ein Eintrag gelesen oder geschrieben wird. */
-  const settle = async (athleteId: string, head: Head | undefined): Promise<Step> => {
+  const settle = async (athleteId: string, heads: ReadonlyMap<string, Head>): Promise<Step> => {
+    const head = heads.get(metaId)
+    // Die Person war im Konto geräumt und kommt zurück (`healthPerson.ts`): dass Zeilen fehlen, heisst dann nichts.
+    if ((!head || head.deleted_at) && known[athleteId]) known[athleteId].rows = Object.fromEntries(Object.entries(known[athleteId].rows).filter(([id, row]) => row.mine === '' || heads.has(id)))
     if (head?.deleted_at) {
       // Eine zurückgeholte Person. Was ein Gerät ohne Phrase mit ihr zusammen als gelöscht vermerkt hat, lebt wieder.
       if (!holds()) return 'failed'
@@ -590,12 +593,27 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     }
     let again = false
     let wrote = 0
+    // Was hier liegt und beim letzten Lauf auch dort stand, und jetzt fehlt die Zeile (`healthRun.ts`): das erfragt, wer
+    // antworten kann, statt dass es still wiederkommt.
+    const lost = new Map<string, KnownRow>()
+    for (const { kind, entryId, data } of healthRecords(own)) {
+      const id = kind === 'meta' ? null : await idOf(entryId)
+      const was = id && !heads.has(id) && !there.has(id) ? last[id] : undefined
+      if (id && was && was.mine !== '') lost.set(id, { at: was.at, mine: was.mine, held: entryId, lost: true, day: dayOf(data) })
+    }
+    // Die Seiten der Köpfe können sich beim Lesen verschieben: erst nachsehen, dann fragen.
+    const unasked = [...lost.keys()].filter((id) => !last[id].lost)
+    for (let i = 0; i < unasked.length; i += 100) {
+      const { data, error } = await table().select('entry_id').eq('owner_id', uid).eq('athlete_id', athleteId).in('entry_id', unasked.slice(i, i + 100))
+      if (error || !data) return 'failed'
+      if (data.length > 0) return 'again'
+    }
     const fresh: HealthRecord[] = []
     for (const record of planHealthPush(records, versions)) {
       const id = ids.get(record.entryId)!
       const row = there.get(id)
       if (!row) {
-        fresh.push(record)
+        if (!lost.has(id) || wantedAgain.has(id)) fresh.push(record)
         continue
       }
       const payload = await seal(record.entryId, record.data)
@@ -624,6 +642,23 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       }
       wrote += made.size
     }
+    // Danach gefragt und hier gelöscht: der Vermerk kommt wieder hin, sonst fragte das nächste lange abwesende Gerät auch.
+    const marked = deletedEntries(own)
+    const buriedAgain: { entry_id: string; payload: string; deleted_at: string }[] = []
+    for (const [id, { held, lost: asked }] of Object.entries(last)) {
+      if (!held || !asked || !marked.has(held) || lost.has(id) || heads.has(id)) continue
+      const payload = await seal(held, null)
+      if (!payload) return 'failed'
+      buriedAgain.push({ entry_id: id, payload, deleted_at: new Date().toISOString() })
+    }
+    for (let i = 0; i < buriedAgain.length; i += 100) {
+      const rows = buriedAgain.slice(i, i + 100)
+      const made = await insert(athleteId, rows)
+      if (!made) return 'failed'
+      if (made.size < rows.length) again = true
+      for (const [id, at] of made) there.set(id, { at, mine: '' })
+      wrote += made.size
+    }
     report.pushed += wrote
 
     // --- Widerruf und Löschungen: auf dem Server bleibt kein Inhalt. ---
@@ -649,7 +684,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
 
     // Gemerkt wird, was hier und dort gleich steht oder dort gelöscht ist. Alles andere liest der nächste Lauf wieder.
     const stored = new Set(ids.values())
-    known[athleteId] = { ...known[athleteId], rows: Object.fromEntries([...there].filter(([id, row]) => row.mine === '' || row.held || stored.has(id))) }
+    known[athleteId] = { ...known[athleteId], rows: Object.fromEntries([...lost, ...[...there].filter(([id, row]) => row.mine === '' || row.held || stored.has(id))]) }
     save()
     return again ? 'again' : wrote > 0 ? 'wrote' : 'ok'
   }
@@ -678,7 +713,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     const athletes = here.filter((id) => !gone.has(id))
     let again = false
     for (const id of athletes) {
-      const step = await settle(id, heads.get(id)?.get(metaId))
+      const step = await settle(id, heads.get(id) ?? new Map())
       if (step === 'failed') return step
       again ||= step === 'again'
     }

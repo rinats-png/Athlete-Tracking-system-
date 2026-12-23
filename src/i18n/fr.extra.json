@@ -1509,6 +1509,14 @@
       "closed": "Tu peux toujours les consulter, les exporter et les supprimer.",
       "open": "Consulter et supprimer des jours isolés."
     },
+    "lost": {
+      "title_one": "{{count}} entrée se trouve sur cet appareil, mais plus dans le compte.",
+      "title_other": "{{count}} entrées se trouvent sur cet appareil, mais plus dans le compte.",
+      "why": "Tu as probablement supprimé cela sur un autre appareil il y a plus de 90 jours ; le compte ne garde pas la trace d'une suppression plus longtemps. Tant que tu n'as pas répondu, tout reste ici et ne va ni dans le compte ni dans un partage.",
+      "hint": "« Supprimer définitivement » efface les entrées cochées sur tous les appareils ; les autres restent et reviennent dans le compte.",
+      "alike": "{{count}} entrées se ressemblent ici et ne peuvent être sélectionnées qu'ensemble.",
+      "keep": "Conserver"
+    },
     "missing": {
       "title_one": "Il manque sur cet appareil {{count}} entrée qui se trouve encore dans ton compte.",
       "title_other": "Il manque sur cet appareil {{count}} entrées qui se trouvent encore dans ton compte.",

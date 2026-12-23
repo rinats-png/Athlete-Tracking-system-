@@ -1509,6 +1509,14 @@
       "closed": "You can always view, export and delete them.",
       "open": "View and delete individual days."
     },
+    "lost": {
+      "title_one": "{{count}} entry is on this device but no longer in your account.",
+      "title_other": "{{count}} entries are on this device but no longer in your account.",
+      "why": "You probably deleted this on another device more than 90 days ago; that is how long the account remembers a deletion. Until you answer, everything stays here and goes neither to the account nor into a share.",
+      "hint": "“Delete permanently” removes ticked entries on all devices; the rest stays and goes back to your account.",
+      "alike": "{{count}} entries look the same here and can only be selected together.",
+      "keep": "Keep"
+    },
     "missing": {
       "title_one": "{{count}} entry that is still in your account is missing on this device.",
       "title_other": "{{count}} entries that are still in your account are missing on this device.",

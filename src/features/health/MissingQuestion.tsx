@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
 import type { HealthKeys } from '@/lib/health/crypto'
+import { healthRecords } from '@/lib/health/sync'
 import { formatDate } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { splitMissing, type MissingChoice, type MissingEntry } from '@/lib/supabase/healthMissing'
@@ -25,14 +26,24 @@ const READ_MS = 8000
  * jemand selbst ankreuzt. Ebenso, was in der Liste gleich aussieht: das ist nur
  * zusammen wählbar, bis der Inhalt es unterscheidet.
  *
+ * Umgekehrt (`lost`): «n Einträge liegen auf diesem Gerät, im Konto aber nicht
+ * mehr». Ihr Inhalt ist hier und steht gleich da; angekreuzt ist nichts.
+ *
  * `answered`: die Antwort steht auf dem Gerät und gilt; der Abgleich danach führt
  * sie aus, jetzt oder beim nächsten Mal.
  */
-export function MissingQuestion({ keys, busy, answered }: { keys: HealthKeys; busy: boolean; answered: () => void }) {
+export function MissingQuestion(props: { keys: HealthKeys; busy: boolean; answered: () => void }) {
+  const { ask } = useMissing()
+  return [false, true].map((lost) => <Question key={String(lost)} {...props} lost={lost} ask={ask.filter((m) => m.lost === lost)} />)
+}
+
+function Question({ keys, busy, answered, lost, ask }: { keys: HealthKeys; busy: boolean; answered: () => void; lost: boolean; ask: MissingEntry[] }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { activeAthleteId, dropMissingEntries } = useAppData()
-  const { ask } = useMissing()
+  const { store, activeAthleteId, dropMissingEntries } = useAppData()
+  const athlete = store.athletes.find((a) => a.id === activeAthleteId)
+  const here = new Map(lost && athlete && ask.length > 0 ? healthRecords(athlete).map((record) => [record.entryId, record.data]) : [])
+  const say = lost ? 'health.lost' : 'health.missing'
   const [chosen, setChosen] = useState<ReadonlyMap<string, MissingChoice>>(new Map())
   /** Angesehener Inhalt je Zeile und zu welcher Fassung. `null`: er war nicht zu lesen. */
   const [read, setRead] = useState<ReadonlyMap<string, { at: string; data: unknown }>>(new Map())
@@ -46,7 +57,7 @@ export function MissingQuestion({ keys, busy, answered }: { keys: HealthKeys; bu
     setRead((before) => new Map([...before, ...line.map((m) => [m.row, { at: m.at, data: dataOf(m) }] as const)]))
     setReading(false)
   }
-  const contentOf = (m: MissingEntry) => (read.get(m.row)?.at === m.at ? read.get(m.row)!.data : undefined)
+  const contentOf = (m: MissingEntry) => (lost ? here.get(m.entryId) : read.get(m.row)?.at === m.at ? read.get(m.row)!.data : undefined)
 
   const nameOf = (category: MissingEntry['category']) => (category ? t(`health.categories.${category}`) : t('peak.title'))
   const headOf = (m: MissingEntry) => [nameOf(m.category), ...(m.day ? [formatDate(m.day, locale)] : []), t('health.missing.uploaded', { date: formatDate(m.at, locale) })].join(' · ')
@@ -72,21 +83,21 @@ export function MissingQuestion({ keys, busy, answered }: { keys: HealthKeys; bu
   if (ask.length === 0) return null
 
   const kinds = [...new Set(ask.map((m) => m.category))].map((category) => `${nameOf(category)}: ${ask.filter((m) => m.category === category).length}`)
-  const unsure = ask.filter((m) => !m.sure).length
+  const unsure = lost ? 0 : ask.filter((m) => !m.sure).length
   const { drop, keep } = splitMissing([...lines.values()], chosen)
   const restore = (entries: MissingEntry[]) => entries.length > 0 && wantBack(activeAthleteId, entries.map((m) => m.row))
   const choose = (line: MissingEntry[], checked: boolean) => setChosen((before) => new Map([...before, ...line.map((m) => [m.row, { at: m.at, drop: checked }] as const)]))
 
   return (
-    <div className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed" role="alert" data-testid="health-missing">
-      <p className="max-w-[62ch] text-[13px] text-ink">{t('health.missing.title', { count: ask.length })}</p>
+    <div className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed" role="alert" data-testid={lost ? 'health-lost' : 'health-missing'}>
+      <p className="max-w-[62ch] text-[13px] text-ink">{t(`${say}.title`, { count: ask.length })}</p>
       <p className="mt-1">{kinds.join(' · ')}</p>
-      <p className="mt-1 max-w-[62ch]">{t('health.missing.why')}</p>
+      <p className="mt-1 max-w-[62ch]">{t(`${say}.why`)}</p>
       {unsure > 0 && <p className="mt-1 max-w-[62ch] text-ink">{t('health.missing.unsure', { count: unsure })}</p>}
-      {alike.length > 0 && <p className="mt-1 max-w-[62ch] text-ink">{t('health.missing.alike', { count: alike.length })}</p>}
-      <details className="mt-2" open={unsure > 0}>
+      {alike.length > 0 && <p className="mt-1 max-w-[62ch] text-ink">{t(`${say}.alike`, { count: alike.length })}</p>}
+      <details className="mt-2" open={unsure > 0 || lost}>
         <summary className="min-h-11 cursor-pointer content-center">{t('health.missing.each')}</summary>
-        <p className="max-w-[62ch]">{t('health.missing.hint')}</p>
+        <p className="max-w-[62ch]">{t(`${say}.hint`)}</p>
         <ul className="mt-1 max-h-72 overflow-y-auto">
           {[...lines.values()].flatMap((line) =>
             line.map((m) => (
@@ -114,10 +125,10 @@ export function MissingQuestion({ keys, busy, answered }: { keys: HealthKeys; bu
         </ul>
       </details>
       <div className="mt-2 flex flex-wrap gap-2">
-        <Button type="button" variant="primary" size="sm" disabled={busy} data-testid="health-missing-restore" onClick={() => { restore(ask); answered() }}>
-          {t('health.missing.restore')}
+        <Button type="button" variant="primary" size="sm" disabled={busy} data-testid={lost ? 'health-lost-keep' : 'health-missing-restore'} onClick={() => { restore(ask); answered() }}>
+          {t(lost ? 'health.lost.keep' : 'health.missing.restore')}
         </Button>
-        <Button type="button" variant="outline" size="sm" disabled={busy || drop.length === 0} data-testid="health-missing-drop" onClick={() => { restore(keep); dropMissingEntries(drop); answered() }}>
+        <Button type="button" variant="outline" size="sm" disabled={busy || drop.length === 0} data-testid={lost ? 'health-lost-drop' : 'health-missing-drop'} onClick={() => { restore(keep); dropMissingEntries(drop); answered() }}>
           {t('health.missing.drop')}
         </Button>
       </div>

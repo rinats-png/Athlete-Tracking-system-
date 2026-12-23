@@ -1509,6 +1509,14 @@
       "closed": "Siempre puedes verlos, exportarlos y eliminarlos.",
       "open": "Ver y eliminar días sueltos."
     },
+    "lost": {
+      "title_one": "{{count}} entrada está en este dispositivo, pero ya no en la cuenta.",
+      "title_other": "{{count}} entradas están en este dispositivo, pero ya no en la cuenta.",
+      "why": "Probablemente lo borraste en otro dispositivo hace más de 90 días; la cuenta no recuerda un borrado durante más tiempo. Hasta que respondas, todo se queda aquí y no va ni a la cuenta ni a un acceso compartido.",
+      "hint": "«Borrar definitivamente» elimina lo marcado en todos los dispositivos; lo demás se queda y vuelve a la cuenta.",
+      "alike": "{{count}} entradas parecen iguales aquí y solo se pueden elegir juntas.",
+      "keep": "Conservar"
+    },
     "missing": {
       "title_one": "En este dispositivo falta {{count}} entrada que sigue en tu cuenta.",
       "title_other": "En este dispositivo faltan {{count}} entradas que siguen en tu cuenta.",

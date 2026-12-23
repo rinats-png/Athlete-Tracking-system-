@@ -1509,6 +1509,14 @@
       "closed": "Ansehen, ausgeben und löschen kannst du sie immer.",
       "open": "Einzelne Tage ansehen und löschen."
     },
+    "lost": {
+      "title_one": "{{count}} Eintrag liegt auf diesem Gerät, im Konto aber nicht mehr.",
+      "title_other": "{{count}} Einträge liegen auf diesem Gerät, im Konto aber nicht mehr.",
+      "why": "Wahrscheinlich hast du das vor mehr als 90 Tagen auf einem anderen Gerät gelöscht; so lange merkt sich das Konto eine Löschung. Bis du antwortest, bleibt alles hier und geht weder ins Konto noch in eine Freigabe.",
+      "hint": "Angekreuztes löscht «Endgültig löschen» auf allen Geräten, das Übrige bleibt und kommt wieder ins Konto.",
+      "alike": "{{count}} Einträge sehen hier gleich aus und sind nur zusammen wählbar.",
+      "keep": "Behalten"
+    },
     "missing": {
       "title_one": "Auf diesem Gerät fehlt {{count}} Eintrag, der im Konto noch liegt.",
       "title_other": "Auf diesem Gerät fehlen {{count}} Einträge, die im Konto noch liegen.",

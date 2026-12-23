@@ -1509,6 +1509,14 @@
       "closed": "Du kan alltid se, eksportere og slette dem.",
       "open": "Se og slett enkeltdager."
     },
+    "lost": {
+      "title_one": "{{count}} oppføring ligger på denne enheten, men ikke lenger i kontoen.",
+      "title_other": "{{count}} oppføringer ligger på denne enheten, men ikke lenger i kontoen.",
+      "why": "Du slettet trolig dette på en annen enhet for mer enn 90 dager siden; så lenge husker kontoen en sletting. Til du svarer, blir alt her og går verken til kontoen eller inn i en deling.",
+      "hint": "«Slett endelig» fjerner avkryssede oppføringer på alle enheter; resten blir og kommer tilbake til kontoen.",
+      "alike": "{{count}} oppføringer ser like ut her og kan bare velges samlet.",
+      "keep": "Behold"
+    },
     "missing": {
       "title_one": "På denne enheten mangler {{count}} oppføring som fortsatt ligger i kontoen.",
       "title_other": "På denne enheten mangler {{count}} oppføringer som fortsatt ligger i kontoen.",

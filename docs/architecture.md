@@ -260,6 +260,16 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   gelöscht wird. Fehlt eine Kategorie ganz, gilt auch ihre Einwilligung
   auf diesem Gerät nicht, bis jemand antwortet; diese Frage kommt zuerst. Ohne
   Merkstand (frisches Gerät) wird normal geholt.
+- **Nach mehr als 90 Tagen Abwesenheit** (`KnownRow.lost`): Der Server räumt
+  Löschvermerke nach 90 Tagen (`purge_expired`). Ein Gerät, das einen Eintrag
+  führt und dessen Zeile es beim letzten Lauf auf dem Server kannte, legt sie
+  nicht neu an, wenn sie fehlt, sondern fragt (`health-lost`), nichts ist
+  angekreuzt. Bis zur Antwort geht der Eintrag in keine Freigabe. «Endgültig
+  löschen» schreibt den Löschvermerk ohne Inhalt neu, damit das nächste
+  Gerät nicht auch fragt. Fehlen auch die Einwilligungen der Person oder sind sie
+  als gelöscht vermerkt, war sie als Ganzes geräumt und kommt zurück: Dann schreibt
+  das Gerät alles ohne Frage. Was sich ein Gerät nicht gemerkt hat (Fassung bis
+  Schema 42, beiseitegelegter Bestand, neue Phrase), erkennt es nicht.
 - **Kennung je Zusage** (`domain/healthConsent.ts`, dort steht die Regel ganz):
   Ob eine Einwilligung gilt, entscheidet keine Uhr. Jede Zusage hat eine Kennung;
   Einträge und Freigaben tragen die der Zusage, unter der sie entstanden. Ein
