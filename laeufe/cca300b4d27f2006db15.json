@@ -1,0 +1,12 @@
+{
+ "schluessel": "cca300b4d27f2006db15",
+ "commit": "9a782573",
+ "baum": "fb8dadbbf77c08b0",
+ "projekt": "phone",
+ "tests": "tests/pruefung-beschwerden-b10-b14.spec.ts tests/pruefung-beschwerden-31-32.spec.ts tests/schutz-beschwerden.spec.ts tests/abnahme-p1p2.spec.ts tests/beschwerdenKonto.spec.ts tests/beschwerdenLoeschen.spec.ts tests/r11-konto-daten.spec.ts tests/rename.spec.ts tests/umbau-offline.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T18:33Z"
+}
