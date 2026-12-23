@@ -7,6 +7,14 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12., abends — Restfall der Fremdprüfung und Tagesregel (Zweig `cloud/p0-a2`)
+
+Nur gegen den nachgestellten Server und ein lokales Postgres geprüft: **keine Abnahme**.
+
+- Behoben, wartet auf die Fremdprüfung: Zwei Geräte tragen am selben Tag verschiedene Gewichte ein, bei einem bleibt die Antwort des Servers aus, auf dem anderen wählt jemand «hier». Danach stand der Tag still leer. Suche der Fremdprüfung mit Tiefe 3: 5394 Abfolgen, davon 0 mit diesem Fehler.
+- **Offen, stiller Verlust möglich:** War der Tag schon gemeinsam bekannt, setzt ein Gerät in 91 von 903 Abfolgen einen Wert still zurück ([sync/RESTE-STUFE1.md](sync/RESTE-STUFE1.md)). Das löst erst die Tagesregel.
+- Tagesregel (je Feld: was gilt, was abgelöst ist) **durchgerechnet, noch nicht in die App eingebaut**: [sync/TAGESREGEL.md](sync/TAGESREGEL.md). Die Migration `20261223100000_series_day_lists.sql` ist geschrieben und nur lokal gelaufen. Sie muss vor der App-Fassung eingespielt sein, die sie braucht. **Einspielen nur nach Freigabe.**
+
 ## Stand 23.12., mittags — Widerruf und offene Rückfragen im Abgleich (Zweig `cloud/p0-nachtrag`)
 
 Nur gegen den nachgestellten Server geprüft: **keine Abnahme**. Fälle: `tests/widerruf-festgehalten.spec.ts`, `tests/sync-fangnetz.spec.ts`, `tests/sync-zufall.spec.ts`; für die echte Datenbank geschrieben, noch nicht gelaufen: `tests/real/widerruf-rueckfrage.real.ts`.
