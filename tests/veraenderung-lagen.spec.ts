@@ -166,6 +166,28 @@ test.describe('Bildschirme', () => {
     expect(gezeichnet).not.toMatch(/16,0|Schwankung noch unbekannt/)
   })
 
+  test('nur die erste Messung des Jahres unter anderen Bedingungen: der belegte Rückgang danach steht im Jahr', async ({ page }) => {
+    const versuche = reihe('standing_broad_jump', 'distanceM', [2.0, 2.1, 2.11, 2.09, 2.1, 2.11, 1.8]).map((r, i) => ({ ...r, attempts: Array.from({ length: i === 0 ? 2 : 5 }, () => r.values) }))
+    const geraet = reihe('flying_sprint_20m', 'durationSeconds', [2.4, 2.5, 2.51, 2.49, 2.5, 2.5, 2.9]).map((r, i) => ({ ...r, context: { ...r.context, equipment: i === 0 ? 'Gerät A' : 'Gerät B' } }))
+    for (const [liste, erste] of [[versuche, 2.1], [geraet, 2.5]] as const) {
+      const jahr = yearReview(liste, [], 2026)
+      expect(jahr.situations).toMatchObject({ drop: 1, incomparable: 0, total: 1 })
+      // Verglichen wird ab der zweiten Messung, der ersten unter gleichen Bedingungen.
+      expect(jahr.biggestDrop).toMatchObject({ first: erste, proven: true })
+      const nachweis = coachProof([bestand(liste).athletes[0]], HEUTE)
+      expect(nachweis).toMatchObject({ totalDrops: 1, totalUnknown: 0, totalCompared: 1 })
+    }
+    // Nur die letzte anders: der Test bleibt im Nachweis als «noch kein Urteil».
+    const zuletzt = versuche.map((r, i) => ({ ...r, attempts: Array.from({ length: i === 6 ? 2 : 5 }, () => r.values) }))
+    expect(coachProof([bestand(zuletzt).athletes[0]], HEUTE)).toMatchObject({ totalDrops: 0, totalUnknown: 1, totalCompared: 1 })
+    expect(yearReview(zuletzt, [], 2026).situations).toMatchObject({ incomparable: 1, total: 1 })
+    await gemalt(page)
+    await openStore(page, bestand(versuche))
+    await page.goto('/analyse/jahr')
+    await expect(page.getByTestId('year-development')).not.toContainText(/kein Vergleich/i)
+    await expect(page.getByTestId('year-development')).toContainText('Standweitsprung')
+  })
+
   test('alle Lagen zusammen in einer Woche und auf der Jahreskarte', async ({ page }) => {
     await gemalt(page)
     await openStore(page, bestand([...RUECKGANG(), ...FORTSCHRITT(), ...UNBEKANNT(), ...ERSTE()]))

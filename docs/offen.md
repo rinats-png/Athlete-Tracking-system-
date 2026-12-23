@@ -909,7 +909,8 @@ für Athleten (643 → 810) liessen sich so nicht nachstellen.
 Wochenrückblick, Montagsbrief, Wochenbericht, Jahresrückblick mit Jahreskarte und Trainernachweis verneinten einen belegten Rückgang
 oder nannten Offenes «keine Veränderung» (Regel 7). Gebaut, nicht abgenommen: eine Fachfunktion (`src/domain/changeSituation.ts`) für
 Fortschritt, Rückgang, innerhalb, Schwankung unbekannt und kein Vergleich; die Zahlen gehen überall auf (`tests/veraenderung-lagen.spec.ts`). Offen:
-- Nachprüfung durch die Sitzung Regression: Der Jahresrückblick zeigte nach einem Gerätewechsel eine Zahl und den falschen Grund; behoben, mit Prüffall.
+- Nachprüfung durch die Sitzung Regression: Der Jahresrückblick zeigte nach einem Gerätewechsel eine Zahl und den falschen Grund, und er verschwieg wie der Trainernachweis einen Rückgang, wenn nur die erste Messung unter anderen Bedingungen lief. Beides behoben, mit Prüffällen; die zweite Nachprüfung steht aus.
+- Dieselbe Rechnung (erste gegen letzte Messung) steht noch in Testziel, Ausgangsvergleich und Verlauf. Dort heisst es dann «kein Urteil», obwohl spätere Messungen vergleichbar wären.
 - Der Wochenbericht nennt den belegten Rückgang jedem Empfänger, auch Eltern und Verband. Das ist eine Weitergabe, die der Betreiber kennen soll.
 - Der Text für das Sprachmodell (`supabase/functions/_shared/phrase.ts`) ist geändert, aber nicht ausgeliefert. Bis dahin kann die umformulierte Fassung Offenes noch «innerhalb des Messfehlers» nennen.
 - Die Jahreskarte ist aus 20fe433a übernommen; der übrige Zweig der Gestaltung nicht.

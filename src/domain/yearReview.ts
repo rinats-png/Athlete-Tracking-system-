@@ -2,7 +2,7 @@ import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedBetween } from '@/domain/performanceAssessment'
 import { incomparableReason, protocolKey } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
-import { comparableResults } from '@/domain/change'
+import { comparableResults, underSameConditions } from '@/domain/change'
 import type { StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { changeSituation, countSituations, type ChangeSituation, type SituationCounts } from '@/domain/changeSituation'
@@ -99,7 +99,8 @@ export function yearReview(
     const usable = all.filter((r) => incomparableReason(r) == null)
     if (usable.length < 2) continue
     const latest = usable.reduce((a, b) => (b.performedAt > a.performedAt ? b : a))
-    const list = comparableResults(all, testSlug, undefined, latest)
+    // Auch Gerät und Versuchszahl wie bei der letzten Messung: sonst verdeckt eine abweichende erste den Verlauf danach.
+    const list = underSameConditions(comparableResults(all, testSlug, undefined, latest), latest)
     if (list.length < 2) continue
     const sorted = [...list].sort((a, b) => a.performedAt.localeCompare(b.performedAt))
     const [first, last] = [sorted[0], sorted[sorted.length - 1]]
@@ -109,7 +110,7 @@ export function yearReview(
     // Athleten, keine des Kalenders.
     const { verdict, reason, changePercent, difference } = judgedBetween(results, last, [first], context)
     const situation = changeSituation({ verdict, reason })
-    // Etwa ein Gerätewechsel: die Differenz ist keine Entwicklung. Der Test zählt unten als «kein Vergleich».
+    // Die Differenz ist keine Entwicklung. Der Test zählt unten als «kein Vergleich».
     if (situation === 'incomparable') continue
     changes.push({
       testSlug,

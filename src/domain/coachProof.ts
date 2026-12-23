@@ -3,7 +3,7 @@ import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedBetween } from '@/domain/performanceAssessment'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
-import { comparableResults, type NoVerdictReason } from '@/domain/change'
+import { comparableResults, underSameConditions, type NoVerdictReason } from '@/domain/change'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { changeSituation, countSituations, type ChangeSituation } from '@/domain/changeSituation'
@@ -121,8 +121,12 @@ function changesFor(results: StoredResult[], from: number, to: number, context?:
     if (!test || list.length < 2) continue
     // Erste und letzte Messung nur unter demselben Protokoll (`protocolMatch.ts`).
     const latest = list.reduce((a, b) => (b.performedAt > a.performedAt ? b : a))
-    const series = comparableResults(list, slug, undefined, latest)
-    if (series.length < 2) continue
+    const comparable = comparableResults(list, slug, undefined, latest)
+    if (comparable.length < 2) continue
+    // Auch Gerät und Versuchszahl wie bei der letzten Messung, wie im Jahresrückblick.
+    // Ohne zweite solche bleibt der Test als «noch kein Urteil» sichtbar.
+    const same = underSameConditions(comparable, latest)
+    const series = same.length >= 2 ? same : comparable
     const [first, last] = [series[0], series[series.length - 1]]
     // Die Streuung aus der GESAMTEN Historie davor, nicht nur dem Fenster: mehr
     // Messungen, bessere Schätzung — und derselbe Wert wie am Ergebnis.
