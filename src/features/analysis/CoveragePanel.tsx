@@ -18,7 +18,7 @@ export function CoveragePanel({ coverage, headline }: { coverage: DimensionCover
       <ul className="space-y-3 px-4 py-4">
         {coverage.map((entry) => (
           <li key={entry.dimension}>
-            {/* flex-wrap statt shrink-0: siehe ConfidencePanel — auf schmalen
+            {/* flex-wrap statt shrink-0: auf schmalen
                 Geräten passen Beschriftung und Beleg nicht nebeneinander. */}
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-[13px]">
               <span>{t(`dimensions.${entry.dimension}`)}</span>

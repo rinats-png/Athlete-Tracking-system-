@@ -344,7 +344,7 @@
     "change": "Variation",
     "noChange": "Première mesure — une variation existe à partir de la deuxième.",
     "summary": "En bref",
-    "summaryLine": "{{measured}} axes sur {{planned}} couverts. Confiance du profil : {{confidence}} %.",
+    "summaryLine": "{{measured}} axes sur {{planned}} couverts.",
     "noData": "Aucune mesure n'existe encore pour cet athlète.",
     "disclaimer": "KYDON n'est pas un diagnostic médical. Ce rapport ne pose aucun diagnostic, ne donne aucune recommandation thérapeutique et n'évalue aucun état clinique. Les valeurs de référence sont une base de comparaison, pas une limite physiologique ; là où aucune référence publiée n'existe, la ligne le dit.",
     "generated": "Créé le {{date}} avec KYDON"
@@ -579,8 +579,14 @@
     "reason": {
       "overdue": "Bilan en retard",
       "declining": "Tendance en recul",
-      "thin_data": "Données minces",
-      "no_assessment": "Pas encore de mesure"
+      "no_assessment": "Pas encore de mesure",
+      "thin": {
+        "unmeasured": "Tests principaux non mesurés",
+        "unusable": "Mesures inexploitables",
+        "otherProcedure": "Tests au protocole changeant",
+        "noRepeat": "Tests principaux sans répétition",
+        "stale": "Mesures trop anciennes"
+      }
     },
     "method": "La colonne de tendance indique dans combien de tests la performance a changé plus que la fluctuation habituelle. KYDON ne donne pas de direction globale : avec beaucoup de tests, le hasard suffit à produire quelques changements. « Demande de l’attention » n’est pas un jugement sur la personne mais un renvoi à l’une des raisons indiquées.",
     "soloTitle": "Le mode entraîneur est désactivé",
@@ -957,7 +963,6 @@
     "measurements": "Mesures",
     "date": "Date",
     "method": "Sur la méthode",
-    "methodConfidence": "La confiance se compose à parts égales de la couverture des axes, de l'actualité, de la qualité des données et de la profondeur. Elle est non pondérée parce qu'une pondération ne pourrait pas être justifiée.",
     "methodNorms": "Chaque percentile se rapporte au groupe de comparaison indiqué à côté de la valeur. Des percentiles de groupes différents ne sont pas combinés.",
     "methodDerived": "Valeurs dérivées : 1RM selon Epley, VO2max selon Cooper à partir de la distance de course. Les deux sont des formules d'estimation ; leur dispersion augmente respectivement avec le nombre de répétitions et avec un terrain irrégulier.",
     "branding": "Personnaliser le rapport",
@@ -992,21 +997,6 @@
     "intro": "Ce qui a changé dans le temps — et ce que cette affirmation peut supporter. L'ordre est voulu : un changement de 4 % sur deux mesures à dix jours d'écart, c'est du bruit.",
     "emptyTitle": "Rien à analyser pour l'instant",
     "emptyBody": "Une évolution demande au moins deux mesures du même test. Crée un bilan et répète-le après quelques semaines.",
-    "confidence": "Confiance",
-    "confidenceHint": "Ce profil est-il bien étayé ?",
-    "confidenceFormula": "Quatre parts à poids égal. Volontairement non pondérées : une pondération injustifiable serait une précision inventée.",
-    "component": {
-      "coverage": "Couverture",
-      "recency": "Actualité",
-      "quality": "Qualité des données",
-      "depth": "Profondeur"
-    },
-    "detail": {
-      "coverage": "{{covered}} axes sur {{total}}",
-      "recency": "dernière mesure il y a {{days}} jours",
-      "quality": "{{valid}} sur {{total}} sans réserve",
-      "depth": "{{deepEnough}} axes sur {{total}} mesurés plus d'une fois"
-    },
     "balance": "Équilibre",
     "balanceHint": "Écart entre l'axe mesuré le plus fort et le plus faible.",
     "balanceTooFew": "Cela demande au moins deux axes avec des mesures.",
@@ -3253,15 +3243,7 @@
       "noRepeats": "Aucun test n'a encore de répétition.",
       "methodsDiffer": "{{name}} : {{n}} conditions de mesure différentes, la comparaison est limitée.",
       "allComparable": "Pour {{count}} tests répétés, les conditions enregistrées concordent.",
-      "level": "Fiabilité des données : {{level}}.",
-      "component": "{{name}} : {{value}} %",
       "otherProtocol": "Mesurés dans d’autres conditions et donc non comparés : {{n}}."
-    },
-    "comp": {
-      "coverage": "Couverture",
-      "recency": "Actualité",
-      "quality": "Qualité de mesure",
-      "depth": "Profondeur"
     }
   },
   "brief": {
@@ -3270,7 +3252,7 @@
     "range": "{{from}} au {{to}}",
     "form": {
       "title": "Fiabilité des données",
-      "text": "Fiabilité des données de tes mesures : {{level}}."
+      "text": "Base de données de tes mesures : {{line}}"
     },
     "finding": {
       "title": "L'unique constat",
@@ -7056,7 +7038,6 @@
     "emptyBody": "Réalise ton premier test et ton profil de performance commence à se construire. La force relative et les percentiles demandent aussi le sexe, la date de naissance et le poids de corps dans ton profil.",
     "completeProfile": "Compléter le profil",
     "overall": "Performance globale",
-    "overallNote": "Confiance {{confidence}} %",
     "primaryLimiter": "Facteur limitant principal",
     "noLimiter": "Aucun axe n'est nettement en retrait",
     "biggestChange": "Plus grand changement",
@@ -7153,7 +7134,7 @@
   "analysisHome": {
     "eyebrow": "Analyse",
     "title": "Où suis-je fort — et où est le potentiel ?",
-    "intro": "Points forts, potentiel, prochain test utile et profil de performance par sport. L'évaluation approfondie — confiance, équilibre, comparaison de sessions — se trouve en dessous.",
+    "intro": "Points forts, potentiel, prochain test utile et profil de performance par sport. L'évaluation approfondie — état des données, équilibre, comparaison de sessions — se trouve en dessous.",
     "recommendation": "Recommandation",
     "reasonLabel": "Raison",
     "profiles": "Profil de performance",
@@ -7841,5 +7822,18 @@
     "ageDays_other": "datant de {{count}} jours",
     "ageMonths_one": "datant de {{count}} mois",
     "ageMonths_other": "datant de {{count}} mois"
+  },
+  "basis": {
+    "title": "Base de données",
+    "core": "{{measured}} tests principaux sur {{total}} mesurés ces {{months}} derniers mois.",
+    "tests_one": "{{count}} test mesuré.",
+    "tests_other": "{{count}} tests mesurés.",
+    "unusable": "{{n}} inexploitables",
+    "otherProcedure": "{{n}} avec un autre protocole",
+    "noRepeat": "{{n}} sans répétition",
+    "stale": "{{n}} trop anciens",
+    "noScatter": "{{n}} à variation inconnue",
+    "noGroup": "{{n}} sans groupe de comparaison adapté",
+    "rules": "Les limites (deux jours différents, mesure la plus récente de 120 jours au plus, réglable par test) sont des règles KYDON sans source scientifique."
   }
 }

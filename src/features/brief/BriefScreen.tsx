@@ -1,3 +1,4 @@
+import { basisLineOfFacts } from '@/features/shared/basisLine'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -20,10 +21,10 @@ import { phraseEnabled } from '@/lib/supabase/phrase'
 export function BriefScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, diary, workouts, activities, role } = useAppData()
+  const { data, coachMaxAge, diary, workouts, activities, role } = useAppData()
   const brief = useMemo(
-    () => mondayBrief({ athlete: { profile: data.profile, results: data.results, workouts, diary, activities }, reminders: reminderSettingsOf(data.profile) }),
-    [data.profile, data.results, workouts, diary, activities],
+    () => mondayBrief({ athlete: { profile: data.profile, results: data.results, workouts, diary, activities }, reminders: reminderSettingsOf(data.profile), maxAge: coachMaxAge }),
+    [data.profile, data.results, workouts, diary, activities, coachMaxAge],
   )
   const name = (slug: unknown) => pick(getTest(String(slug))?.name, locale) ?? String(slug)
   const d = (day: string) => formatDate(`${day}T12:00:00Z`, locale)
@@ -44,7 +45,7 @@ export function BriefScreen() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel data-testid="brief-form">
           <PanelHeader title={t('brief.form.title')} />
-          <p className="px-4 pb-4 text-[14px]">{t('brief.form.text', { level: t(`performance.level.${String(form.params.level)}`) })}</p>
+          <p className="px-4 pb-4 text-[14px]">{t('brief.form.text', { line: basisLineOfFacts(t, form.params) })}</p>
         </Panel>
         <Panel data-testid="brief-finding">
           <PanelHeader title={t('brief.finding.title')} />

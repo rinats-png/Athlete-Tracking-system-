@@ -12,7 +12,8 @@ import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { radarProfile } from '@/lib/scoring'
 import { isPendingAxis, axisLabel } from '@/data/profileAxes'
-import { confidenceScore } from '@/domain/analytics'
+import { basisSummary } from '@/domain/performanceView'
+import { basisLine } from '@/features/shared/basisLine'
 import { rateResult } from '@/domain/rating'
 import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
@@ -47,7 +48,7 @@ const MAX_ROWS = 8
 export function OnePagerScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, athletes, activeAthleteId } = useAppData()
+  const { data, coachMaxAge, athletes, activeAthleteId } = useAppData()
 
   const context = ratingContextOf(data.profile)
   const discipline = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : null
@@ -56,7 +57,7 @@ export function OnePagerScreen() {
     () => radarProfile(comparableByProtocol(data.results), 'personal_best', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)),
     [data.results, data.profile],
   )
-  const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
+  const basis = useMemo(() => basisSummary(data.profile.disciplineId, data.results, ratingContextOf(data.profile), new Date(), coachMaxAge), [data.results, data.profile, coachMaxAge])
 
   /** Die jüngste Messung je Test — nicht die beste: der Einseiter ist ein Stand. */
   const latest = useMemo(() => {
@@ -121,8 +122,8 @@ export function OnePagerScreen() {
           {t('onePager.summaryLine', {
             measured: covered,
             planned: axes.length,
-            confidence: confidence.score,
-          })}
+          })}{' '}
+          {basisLine(t, basis)}
         </p>
 
         {/* --- Profil ----------------------------------------------------- */}

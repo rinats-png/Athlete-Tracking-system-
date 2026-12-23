@@ -631,7 +631,7 @@
     "title": "Test coverage",
     "axisLabel": "Test coverage {{axis}}",
     "explain": "The reference is the number of tests in the catalogue that feed each axis.",
-    "core": "{{measured}} of {{total}} core tests of your sport measured",
+    "core": "{{measured}} of {{total}} core tests of your sport measured in the last {{months}} months",
     "tests_one": "{{count}} test measured",
     "tests_other": "{{count}} tests measured"
   },
@@ -1830,13 +1830,7 @@
     }
   },
   "performance": {
-    "confidence": "Data confidence: {{level}}",
-    "level": {
-      "HIGH": "high",
-      "MODERATE": "moderate",
-      "LOW": "low",
-      "INSUFFICIENT": "insufficient"
-    },
+    "confidence": "Data basis: {{line}}",
     "linksTitle": "More"
   },
   "checkin": {
@@ -2320,8 +2314,7 @@
       "declining_other": "Trend falling in {{count}} tests",
       "no_assessment": "No measurement yet",
       "overdue": "Measurement overdue",
-      "overdueDays": "Measurement overdue for {{days}} days",
-      "thin_data": "Data still thin"
+      "overdueDays": "Measurement overdue for {{days}} days"
     },
     "status": {
       "athletes_one": "{{count}} athlete",

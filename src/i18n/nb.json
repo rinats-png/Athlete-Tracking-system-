@@ -631,7 +631,7 @@
     "title": "Testdekning",
     "axisLabel": "Testdekning {{axis}}",
     "explain": "Referansen er antall tester i katalogen som inngår i hver akse.",
-    "core": "{{measured}} av {{total}} kjernetester for idretten målt",
+    "core": "{{measured}} av {{total}} kjernetester for idretten målt de siste {{months}} månedene",
     "tests_one": "{{count}} test målt",
     "tests_other": "{{count}} tester målt"
   },
@@ -1830,13 +1830,7 @@
     }
   },
   "performance": {
-    "confidence": "Datapålitelighet: {{level}}",
-    "level": {
-      "HIGH": "høy",
-      "MODERATE": "middels",
-      "LOW": "lav",
-      "INSUFFICIENT": "utilstrekkelig"
-    },
+    "confidence": "Datagrunnlag: {{line}}",
     "linksTitle": "Mer"
   },
   "checkin": {
@@ -2320,8 +2314,7 @@
       "declining_other": "Utvikling faller i {{count}} tester",
       "no_assessment": "Ingen måling ennå",
       "overdue": "Måling forfalt",
-      "overdueDays": "Måling forfalt for {{days}} dager siden",
-      "thin_data": "Datagrunnlaget er fortsatt tynt"
+      "overdueDays": "Måling forfalt for {{days}} dager siden"
     },
     "status": {
       "athletes_one": "{{count}} utøver",

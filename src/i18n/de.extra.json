@@ -344,7 +344,7 @@
     "change": "Veränderung",
     "noChange": "Erste Messung — eine Veränderung gibt es ab der zweiten.",
     "summary": "Kurz gefasst",
-    "summaryLine": "{{measured}} von {{planned}} Achsen belegt. Belastbarkeit des Profils: {{confidence}} %.",
+    "summaryLine": "{{measured}} von {{planned}} Achsen belegt.",
     "noData": "Für diesen Athleten liegen noch keine Messwerte vor.",
     "disclaimer": "KYDON ist keine medizinische Diagnostik. Dieser Bericht stellt keine Diagnose, gibt keine Therapieempfehlung und bewertet kein Krankheitsbild. Referenzwerte sind eine Vergleichsgrundlage und kein physiologischer Grenzwert; wo keine publizierte Referenz vorliegt, steht das an der Zeile.",
     "generated": "Erstellt am {{date}} mit KYDON"
@@ -579,8 +579,14 @@
     "reason": {
       "overdue": "Termin überfällig",
       "declining": "Trend fallend",
-      "thin_data": "Datenlage dünn",
-      "no_assessment": "Noch keine Messung"
+      "no_assessment": "Noch keine Messung",
+      "thin": {
+        "unmeasured": "Kerntests nicht gemessen",
+        "unusable": "Messungen nicht verwertbar",
+        "otherProcedure": "Tests nach wechselndem Verfahren",
+        "noRepeat": "Kerntests ohne Wiederholung",
+        "stale": "Messungen zu alt"
+      }
     },
     "method": "Beim Verlauf steht, in wie vielen Tests sich die Leistung stärker verändert hat als die übliche Schwankung. Eine Gesamtrichtung nennt KYDON nicht: Bei vielen Tests zeigt schon der Zufall einzelne Veränderungen. «Braucht Aufmerksamkeit» ist keine Bewertung der Person, sondern ein Hinweis auf einen der genannten Gründe.",
     "soloTitle": "Trainermodus nicht aktiv",
@@ -957,7 +963,6 @@
     "measurements": "Messwerte",
     "date": "Datum",
     "method": "Zur Methode",
-    "methodConfidence": "Die Belastbarkeit setzt sich zu gleichen Teilen aus Achsenabdeckung, Aktualität, Datenqualität und Messtiefe zusammen. Sie ist ungewichtet, weil sich eine Gewichtung nicht begründen liesse.",
     "methodNorms": "Jedes Perzentil bezieht sich auf die beim Wert genannte Vergleichsgruppe. Perzentile verschiedener Gruppen werden nicht miteinander verrechnet.",
     "methodDerived": "Abgeleitete Werte: 1RM nach Epley, VO2max nach Cooper aus der Laufdistanz. Beides sind Schätzformeln; die Streuung nimmt mit der Zahl der Wiederholungen bzw. mit unebenem Gelände zu.",
     "branding": "Bericht anpassen",
@@ -992,21 +997,6 @@
     "intro": "Was sich über die Zeit verändert hat — und wie belastbar diese Aussage ist. Die Reihenfolge ist Absicht: eine Veränderung von 4 % bei zwei Messungen im Abstand von zehn Tagen ist Rauschen.",
     "emptyTitle": "Noch nichts auszuwerten",
     "emptyBody": "Für eine Entwicklung braucht es mindestens zwei Messungen desselben Tests. Leg eine Diagnostik an und wiederhole sie nach einigen Wochen.",
-    "confidence": "Belastbarkeit",
-    "confidenceHint": "Wie gut ist dieses Profil belegt?",
-    "confidenceFormula": "Vier Anteile zu gleichen Teilen. Bewusst ungewichtet: eine Gewichtung, die sich nicht begründen lässt, wäre erfundene Genauigkeit.",
-    "component": {
-      "coverage": "Abdeckung",
-      "recency": "Aktualität",
-      "quality": "Datenqualität",
-      "depth": "Messtiefe"
-    },
-    "detail": {
-      "coverage": "{{covered}} von {{total}} Achsen",
-      "recency": "letzte Messung vor {{days}} Tagen",
-      "quality": "{{valid}} von {{total}} ohne Vorbehalt",
-      "depth": "{{deepEnough}} von {{total}} Achsen mehrfach gemessen"
-    },
     "balance": "Ausgewogenheit",
     "balanceHint": "Abstand zwischen stärkster und schwächster gemessener Achse.",
     "balanceTooFew": "Dafür braucht es mindestens zwei Achsen mit Messwerten.",
@@ -3253,15 +3243,7 @@
       "noRepeats": "Es gibt noch keinen Test mit Wiederholung.",
       "methodsDiffer": "{{name}}: {{n}} verschiedene Messbedingungen, der Vergleich ist eingeschränkt.",
       "allComparable": "Bei {{count}} Tests mit Wiederholung stimmen die erfassten Bedingungen überein.",
-      "level": "Datenlage: {{level}}.",
-      "component": "{{name}}: {{value}} %",
       "otherProtocol": "Unter anderen Bedingungen gemessen und deshalb nicht verglichen: {{n}}."
-    },
-    "comp": {
-      "coverage": "Abdeckung",
-      "recency": "Aktualität",
-      "quality": "Messqualität",
-      "depth": "Tiefe"
     }
   },
   "brief": {
@@ -3270,7 +3252,7 @@
     "range": "{{from}} bis {{to}}",
     "form": {
       "title": "Datenlage",
-      "text": "Datenlage deiner Messungen: {{level}}."
+      "text": "Datenlage deiner Messungen: {{line}}"
     },
     "finding": {
       "title": "Der eine Befund",
@@ -7056,7 +7038,6 @@
     "emptyBody": "Absolviere den ersten Test, dann entsteht dein Leistungsprofil. Für Relativkraft und Perzentile brauchst du ausserdem Geschlecht, Geburtsdatum und Körpergewicht im Profil.",
     "completeProfile": "Profil vervollständigen",
     "overall": "Gesamtleistung",
-    "overallNote": "Belastbarkeit {{confidence}} %",
     "primaryLimiter": "Primärer Limiter",
     "noLimiter": "Keine Achse fällt deutlich ab",
     "biggestChange": "Grösste Veränderung",
@@ -7153,7 +7134,7 @@
   "analysisHome": {
     "eyebrow": "Analyse",
     "title": "Wo bin ich stark — und wo ist Potenzial?",
-    "intro": "Stärken, Potenzial, der nächste sinnvolle Test und das Performance-Profil je Sportart. Die vertiefte Auswertung — Belastbarkeit, Ausgewogenheit, Terminvergleich — steht darunter.",
+    "intro": "Stärken, Potenzial, der nächste sinnvolle Test und das Performance-Profil je Sportart. Die vertiefte Auswertung — Datenlage, Ausgewogenheit, Terminvergleich — steht darunter.",
     "recommendation": "Empfehlung",
     "reasonLabel": "Begründung",
     "profiles": "Performance-Profil",
@@ -7841,5 +7822,18 @@
     "ageDays_other": "{{count}} Tage alt",
     "ageMonths_one": "{{count}} Monat alt",
     "ageMonths_other": "{{count}} Monate alt"
+  },
+  "basis": {
+    "title": "Datenlage",
+    "core": "{{measured}} von {{total}} Kerntests in den letzten {{months}} Monaten gemessen.",
+    "tests_one": "{{count}} Test gemessen.",
+    "tests_other": "{{count}} Tests gemessen.",
+    "unusable": "{{n}} nicht verwertbar",
+    "otherProcedure": "{{n}} nach anderem Verfahren",
+    "noRepeat": "{{n}} ohne Wiederholung",
+    "stale": "{{n}} zu alt",
+    "noScatter": "{{n}} mit unbekannter Schwankung",
+    "noGroup": "{{n}} ohne passende Vergleichsgruppe",
+    "rules": "Die Grenzen (zwei verschiedene Tage, die jüngere Messung höchstens 120 Tage alt, je Test anpassbar) sind KYDON-Regeln ohne wissenschaftliche Quelle."
   }
 }

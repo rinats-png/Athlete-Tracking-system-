@@ -1,3 +1,5 @@
+import { basisSummary } from '@/domain/performanceView'
+import { basisLine } from '@/features/shared/basisLine'
 import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { isApproachWatt } from '@/domain/metricContract'
@@ -13,7 +15,7 @@ import { coreSlugs, disciplineById } from '@/data/sportProfiles'
 import { FORMULA_REGISTRY } from '@/domain/formulaRegistry'
 import { isMetricShown } from '@/domain/retiredMetrics'
 import { resultsForAssessment, coveredDimensions, missingDimensions } from '@/domain/assessment'
-import { baselineComparisons, confidenceScore, testTrend } from '@/domain/analytics'
+import { baselineComparisons, testTrend } from '@/domain/analytics'
 import { buildInsights } from '@/domain/insights'
 import { adviceMode } from '@/lib/adviceMode'
 import { assessQuality } from '@/domain/dataQuality'
@@ -68,7 +70,7 @@ export function ReportScreen() {
   const { id } = useParams()
   const { t, i18n } = useTranslation()
   const locale = useLocale()
-  const { data, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
+  const { data, coachMaxAge, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
   const verdictNote = (j: JudgedComparison) => t(`athleteToday.changes.verdict.${j.verdict}`)
   // Anforderungskontur der Disziplin, sofern eine gewählt ist.
   const discipline = disciplineById(data.profile.disciplineId ?? '')
@@ -90,7 +92,7 @@ export function ReportScreen() {
     [axes, data.results, data.assessments, data.profile],
   )
   const openFocuses = useMemo(() => activeFocuses(focuses), [focuses])
-  const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
+  const basis = useMemo(() => basisSummary(data.profile.disciplineId, data.results, ratingContextOf(data.profile), new Date(), coachMaxAge), [data.results, data.profile, coachMaxAge])
   const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
 
   const covered = coveredDimensions(results)
@@ -278,8 +280,8 @@ export function ReportScreen() {
               label={t('report.axesCovered')}
               value={`${covered.length} / ${PERFORMANCE_DIMENSIONS.length}`}
             />
-            <CoverField label={t('analysis.confidence')} value={`${confidence.score} / 100`} />
           </dl>
+          <p className="mt-3 text-[13px]" data-testid="report-basis">{basisLine(t, basis)}</p>
         </div>
       </section>
 
@@ -290,12 +292,12 @@ export function ReportScreen() {
             label={t('report.axesCovered')}
             value={`${covered.length} / ${PERFORMANCE_DIMENSIONS.length}`}
           />
-          <Figure label={t('analysis.confidence')} value={`${confidence.score} / 100`} />
           <Figure
             label={t('insights.nextAssessment')}
             value={nextDate ? formatDate(nextDate, locale) : '—'}
           />
         </dl>
+        <p className="mt-2 text-[13px]">{basisLine(t, basis)}</p>
 
         {missing.length > 0 && (
           <p className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
@@ -692,7 +694,7 @@ export function ReportScreen() {
 
       <Section no={++sectionNo} title={t('report.method')}>
         <ul className="space-y-1 text-[11px] leading-relaxed text-ink-secondary">
-          <li>{t('report.methodConfidence')}</li>
+          <li>{t('basis.rules')}</li>
           <li>{t('report.methodNorms')}</li>
           <li>{t('report.methodDerived')}</li>
         </ul>

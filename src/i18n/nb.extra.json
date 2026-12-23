@@ -344,7 +344,7 @@
     "change": "Endring",
     "noChange": "Første måling — en endring finnes fra den andre.",
     "summary": "Kort sagt",
-    "summaryLine": "{{measured}} av {{planned}} akser dekket. Profilkonfidens: {{confidence}} %.",
+    "summaryLine": "{{measured}} av {{planned}} akser dekket.",
     "noData": "Ingen målinger finnes for denne utøveren ennå.",
     "disclaimer": "KYDON er ingen medisinsk diagnostikk. Denne rapporten stiller ingen diagnose, gir ingen behandlingsanbefaling og vurderer ingen klinisk tilstand. Referanseverdier er et sammenligningsgrunnlag, ikke en fysiologisk grense; der ingen publisert referanse finnes, sier raden det.",
     "generated": "Opprettet {{date}} med KYDON"
@@ -579,8 +579,14 @@
     "reason": {
       "overdue": "Testøkt forfalt",
       "declining": "Fallende trend",
-      "thin_data": "Tynt datagrunnlag",
-      "no_assessment": "Ingen måling ennå"
+      "no_assessment": "Ingen måling ennå",
+      "thin": {
+        "unmeasured": "Kjernetester ikke målt",
+        "unusable": "Målinger kan ikke brukes",
+        "otherProcedure": "Tester med skiftende framgangsmåte",
+        "noRepeat": "Kjernetester uten gjentakelse",
+        "stale": "Målinger for gamle"
+      }
     },
     "method": "Kolonnen viser i hvor mange tester prestasjonen har endret seg mer enn den vanlige variasjonen. KYDON oppgir ingen samlet retning: Med mange tester gir tilfeldigheter alene enkelte endringer. «Trenger oppmerksomhet» er ingen dom over personen, men en peker til én av de oppgitte grunnene.",
     "soloTitle": "Trenermodus er av",
@@ -957,7 +963,6 @@
     "measurements": "Målinger",
     "date": "Dato",
     "method": "Om metoden",
-    "methodConfidence": "Konfidens består i like deler av aksedekning, aktualitet, datakvalitet og dybde. Den er uvektet fordi en vekting ikke lot seg begrunne.",
     "methodNorms": "Hver persentil gjelder sammenligningsgruppen som er nevnt ved verdien. Persentiler fra ulike grupper slås ikke sammen.",
     "methodDerived": "Avledede verdier: 1RM etter Epley, VO2max etter Cooper fra løpsdistanse. Begge er estimeringsformler; spredningen øker med henholdsvis antall repetisjoner og ujevnt terreng.",
     "branding": "Tilpass rapport",
@@ -992,21 +997,6 @@
     "intro": "Hva som endret seg over tid — og hvor mye det utsagnet tåler. Rekkefølgen er bevisst: en endring på 4 % over to målinger med ti dagers mellomrom er støy.",
     "emptyTitle": "Ingenting å analysere ennå",
     "emptyBody": "En utvikling krever minst to målinger av samme test. Opprett en testøkt og gjenta den etter noen uker.",
-    "confidence": "Konfidens",
-    "confidenceHint": "Hvor godt er denne profilen belagt?",
-    "confidenceFormula": "Fire deler med lik vekt. Bevisst uvektet: en vekting som ikke kan begrunnes, ville vært oppdiktet presisjon.",
-    "component": {
-      "coverage": "Dekning",
-      "recency": "Aktualitet",
-      "quality": "Datakvalitet",
-      "depth": "Dybde"
-    },
-    "detail": {
-      "coverage": "{{covered}} av {{total}} akser",
-      "recency": "siste måling for {{days}} dager siden",
-      "quality": "{{valid}} av {{total}} uten forbehold",
-      "depth": "{{deepEnough}} av {{total}} akser målt mer enn én gang"
-    },
     "balance": "Balanse",
     "balanceHint": "Gap mellom sterkeste og svakeste målte akse.",
     "balanceTooFew": "Dette krever minst to akser med måleverdier.",
@@ -3253,15 +3243,7 @@
       "noRepeats": "Ingen test har gjentakelse ennå.",
       "methodsDiffer": "{{name}}: {{n}} ulike målebetingelser, sammenligningen er begrenset.",
       "allComparable": "For {{count}} tester med gjentakelse stemmer de registrerte betingelsene overens.",
-      "level": "Datagrunnlag: {{level}}.",
-      "component": "{{name}}: {{value}} %",
       "otherProtocol": "Målt under andre betingelser og derfor ikke sammenlignet: {{n}}."
-    },
-    "comp": {
-      "coverage": "Dekning",
-      "recency": "Aktualitet",
-      "quality": "Målekvalitet",
-      "depth": "Dybde"
     }
   },
   "brief": {
@@ -3270,7 +3252,7 @@
     "range": "{{from}} til {{to}}",
     "form": {
       "title": "Datagrunnlag",
-      "text": "Datagrunnlaget for målingene dine: {{level}}."
+      "text": "Datagrunnlag for målingene dine: {{line}}"
     },
     "finding": {
       "title": "Det ene funnet",
@@ -7056,7 +7038,6 @@
     "emptyBody": "Fullfør din første test, så begynner prestasjonsprofilen å bygges. Relativ styrke og persentiler trenger i tillegg kjønn, fødselsdato og kroppsvekt i profilen.",
     "completeProfile": "Fullfør profil",
     "overall": "Samlet prestasjon",
-    "overallNote": "Konfidens {{confidence}} %",
     "primaryLimiter": "Primær begrensning",
     "noLimiter": "Ingen akse ligger tydelig bak",
     "biggestChange": "Største endring",
@@ -7153,7 +7134,7 @@
   "analysisHome": {
     "eyebrow": "Analyse",
     "title": "Hvor er jeg sterk — og hvor ligger potensialet?",
-    "intro": "Styrker, potensial, neste fornuftige test og prestasjonsprofilen per idrett. Den dypere vurderingen — konfidens, balanse, øktsammenligning — ligger nedenfor.",
+    "intro": "Styrker, potensial, neste fornuftige test og prestasjonsprofilen per idrett. Den dypere vurderingen — datagrunnlag, balanse, øktsammenligning — ligger nedenfor.",
     "recommendation": "Anbefaling",
     "reasonLabel": "Grunn",
     "profiles": "Prestasjonsprofil",
@@ -7841,5 +7822,18 @@
     "ageDays_other": "{{count}} dager gammel",
     "ageMonths_one": "{{count}} måned gammel",
     "ageMonths_other": "{{count}} måneder gammel"
+  },
+  "basis": {
+    "title": "Datagrunnlag",
+    "core": "{{measured}} av {{total}} kjernetester målt de siste {{months}} månedene.",
+    "tests_one": "{{count}} test målt.",
+    "tests_other": "{{count}} tester målt.",
+    "unusable": "{{n}} kan ikke brukes",
+    "otherProcedure": "{{n}} med en annen framgangsmåte",
+    "noRepeat": "{{n}} uten gjentakelse",
+    "stale": "{{n}} for gamle",
+    "noScatter": "{{n}} med ukjent variasjon",
+    "noGroup": "{{n}} uten passende sammenligningsgruppe",
+    "rules": "Grensene (to forskjellige dager, den nyeste målingen høyst 120 dager gammel, kan justeres per test) er KYDON-regler uten vitenskapelig kilde."
   }
 }

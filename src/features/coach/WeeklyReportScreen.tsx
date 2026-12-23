@@ -1,3 +1,4 @@
+import { basisLineOfFacts } from '@/features/shared/basisLine'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
@@ -49,7 +50,7 @@ export function WeeklyReportScreen() {
     const p = f.params
     switch (f.key) {
       case 'form':
-        return t('brief.form.text', { level: t(`performance.level.${String(p.level)}`) })
+        return t('brief.form.text', { line: basisLineOfFacts(t, p) })
       case 'finding':
         return t('brief.finding.text', { name: name(p.slug), amount: num(p.amount), limit: num(p.limit), unit: p.unit })
       case 'noFinding':

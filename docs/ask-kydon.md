@@ -29,7 +29,7 @@ vergleichbar sind · wie sicher die Datenlage ist. Freitext gibt es nicht.
 | überfällig | `overdueTests` (`domain/reminders.ts`) |
 | fehlt | `athleteToday` → Assessment Coverage als Anzahl |
 | vergleichbar | Protokoll, Untergrund, Gerät je Messung |
-| Datenlage | `dataConfidence`, `confidenceScore` |
+| Datenlage | `basisSummary` (zählbare Angaben, keine Stufe) |
 
 Jede Antwort nennt, woher sie kommt, und verlinkt auf die Details. Leere
 Antworten sagen, was fehlt; sie raten nicht.

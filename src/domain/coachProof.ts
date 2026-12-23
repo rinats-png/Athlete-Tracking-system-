@@ -86,20 +86,11 @@ export interface CoachProof {
   totalDrops: number
   totalWithinNoise: number
   totalUnknown: number
-  /** Median der belegten Verbesserungen in Prozent, null ohne. */
-  medianGainPercent: number | null
   tests: TestProof[]
 }
 
 /** Standardfenster: die zurückliegenden zwölf Monate. */
 export const PROOF_WINDOW_DAYS = 365
-
-function median(values: number[]): number | null {
-  if (values.length === 0) return null
-  const sorted = [...values].sort((a, b) => a - b)
-  const mid = Math.floor(sorted.length / 2)
-  return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2
-}
 
 function changesFor(results: StoredResult[], from: number, to: number, context?: RatingContext): ProofChange[] {
   const inWindow = comparableByProtocol(results).filter((r) => {
@@ -189,8 +180,6 @@ export function coachProof(
     }
   }
 
-  const allGains = perAthlete.flatMap((a) => a.changes.filter((c) => c.verdict === 'gain').map((c) => c.changePercent)).filter((p) => p != null)
-
   return {
     // Ortstage des Geräts (R11.5): «bis heute» ist der Tag vor dem Gerät.
     from: localDay(new Date(from)),
@@ -204,7 +193,6 @@ export function coachProof(
     totalDrops: perAthlete.reduce((s, a) => s + a.drops, 0),
     totalWithinNoise: perAthlete.reduce((s, a) => s + a.withinNoise, 0),
     totalUnknown: perAthlete.reduce((s, a) => s + a.unknown, 0),
-    medianGainPercent: median(allGains) == null ? null : Math.round((median(allGains) as number) * 10) / 10,
     tests: [...byTest.values()].sort((a, b) => b.compared - a.compared || b.gains - a.gains),
   }
 }

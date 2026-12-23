@@ -26,6 +26,17 @@ Stand: 23. Dezember 2026
 | Powerlifting Peaking und HYROX Performance zurückhalten; acht Pläne behaupten mehr, als sie einhalten | Methoden, danach Fachperson |
 | Widerruf bei mehr als 1000 Freigaben wirkt nicht vollständig; Erinnerungen ab 500 vergangenen Terminen | Supabase, `cloud/b-freigaben-seiten`, `cloud/b-push-menge` |
 | 144 von 162 Tests ohne Fremdvergleich, sie zeigen nur Entwicklung und Ziel | Quellenlage |
+## Stand 23.12. — Zusammengefasste Zahlen entfernt (`cloud/b-kunstzahlen`)
+
+Weg: «Belastbarkeit N / 100», Abdeckungsprozent, Prozent der Selbsteinschätzung, Median im Trainernachweis, «Kydon-Index». Datenlage als benannte Lücken je Test; Plantor entsprechend (KYDON-Regel). Nach der Prüfung von 118e364f nachgezogen: Abbrüche zählen nicht, Alter in Kalendertagen, die Zählung der Kerntests nennt ihr Fenster (18 Monate). Nicht abgenommen; K1–K4 warten auf die Nachprüfung.
+
+| Offen | Wartet auf |
+|---|---|
+| Punktwert («Gesamtleistung», «Ausgewogenheit») steht noch | Design-Sitzung |
+| Prüffall `abnahme-trainer-formeln` (Belastung, Wert 8.820) ist schon auf `cloud/integration` (0567e080) rot | Koordination |
+| Die KYDON-Grenzen (zwei Ortstage, 120 Tage, Hälfte der Bereiche, ein freier Kerntest für den Trainerhinweis) sind ohne Quelle | Wissenschaft |
+| Tagebuch-Signal «Vollständigkeit N % der letzten 14 Tage» (Cockpit) nicht geändert | Entscheidung |
+| Ob der Server der Formulierungshilfe die Fakten `basis` annimmt, ist nur gelesen, nicht gegen die Funktion geprüft | später |
 
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 

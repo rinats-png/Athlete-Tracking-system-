@@ -631,7 +631,7 @@
     "title": "Testdekking",
     "axisLabel": "Testdekking {{axis}}",
     "explain": "De referentie is het aantal tests in de catalogus dat elke as voedt.",
-    "core": "{{measured}} van {{total}} kerntests van de sport gemeten",
+    "core": "{{measured}} van {{total}} kerntests van de sport gemeten in de laatste {{months}} maanden",
     "tests_one": "{{count}} test gemeten",
     "tests_other": "{{count}} tests gemeten"
   },
@@ -1830,13 +1830,7 @@
     }
   },
   "performance": {
-    "confidence": "Betrouwbaarheid van de gegevens: {{level}}",
-    "level": {
-      "HIGH": "hoog",
-      "MODERATE": "gemiddeld",
-      "LOW": "laag",
-      "INSUFFICIENT": "onvoldoende"
-    },
+    "confidence": "Databasis: {{line}}",
     "linksTitle": "Meer"
   },
   "checkin": {
@@ -2320,8 +2314,7 @@
       "declining_other": "Verloop daalt bij {{count}} tests",
       "no_assessment": "Nog geen meting",
       "overdue": "Meting achterstallig",
-      "overdueDays": "Meting {{days}} dagen achterstallig",
-      "thin_data": "Gegevens nog dun"
+      "overdueDays": "Meting {{days}} dagen achterstallig"
     },
     "status": {
       "athletes_one": "{{count}} atleet",

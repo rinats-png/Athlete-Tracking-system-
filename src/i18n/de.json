@@ -631,7 +631,7 @@
     "title": "Testabdeckung",
     "axisLabel": "Testabdeckung {{axis}}",
     "explain": "Bezugsgrösse ist die Zahl der Tests im Katalog, die auf die jeweilige Achse einzahlen.",
-    "core": "{{measured}} von {{total}} Kerntests der Sportart gemessen",
+    "core": "{{measured}} von {{total}} Kerntests der Sportart in den letzten {{months}} Monaten gemessen",
     "tests_one": "{{count}} Test gemessen",
     "tests_other": "{{count}} Tests gemessen"
   },
@@ -1830,13 +1830,7 @@
     }
   },
   "performance": {
-    "confidence": "Datenlage: {{level}}",
-    "level": {
-      "HIGH": "hoch",
-      "MODERATE": "mittel",
-      "LOW": "gering",
-      "INSUFFICIENT": "unzureichend"
-    },
+    "confidence": "Datenlage: {{line}}",
     "linksTitle": "Weiter"
   },
   "checkin": {
@@ -2320,8 +2314,7 @@
       "declining_other": "Verlauf fällt in {{count}} Tests",
       "no_assessment": "Noch keine Messung",
       "overdue": "Messung überfällig",
-      "overdueDays": "Messung seit {{days}} Tagen überfällig",
-      "thin_data": "Datenlage noch dünn"
+      "overdueDays": "Messung seit {{days}} Tagen überfällig"
     },
     "status": {
       "athletes_one": "{{count}} Athlet",

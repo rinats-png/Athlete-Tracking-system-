@@ -631,7 +631,7 @@
     "title": "Testdækning",
     "axisLabel": "Testdækning {{axis}}",
     "explain": "Referencen er antallet af tests i kataloget, der bidrager til hver akse.",
-    "core": "{{measured}} af {{total}} kernetest for sportsgrenen målt",
+    "core": "{{measured}} af {{total}} kernetest for sportsgrenen målt i de seneste {{months}} måneder",
     "tests_one": "{{count}} test målt",
     "tests_other": "{{count}} test målt"
   },
@@ -1830,13 +1830,7 @@
     }
   },
   "performance": {
-    "confidence": "Datapålidelighed: {{level}}",
-    "level": {
-      "HIGH": "høj",
-      "MODERATE": "middel",
-      "LOW": "lav",
-      "INSUFFICIENT": "utilstrækkelig"
-    },
+    "confidence": "Datagrundlag: {{line}}",
     "linksTitle": "Mere"
   },
   "checkin": {
@@ -2320,8 +2314,7 @@
       "declining_other": "Forløb falder i {{count}} tests",
       "no_assessment": "Ingen måling endnu",
       "overdue": "Måling overskredet",
-      "overdueDays": "Måling overskredet med {{days}} dage",
-      "thin_data": "Datagrundlaget er stadig tyndt"
+      "overdueDays": "Måling overskredet med {{days}} dage"
     },
     "status": {
       "athletes_one": "{{count}} atlet",

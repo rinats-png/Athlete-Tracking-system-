@@ -631,7 +631,7 @@
     "title": "Testtäckning",
     "axisLabel": "Testtäckning {{axis}}",
     "explain": "Referensen är antalet tester i katalogen som matar varje axel.",
-    "core": "{{measured}} av {{total}} kärntester för sporten mätta",
+    "core": "{{measured}} av {{total}} kärntester för sporten mätta de senaste {{months}} månaderna",
     "tests_one": "{{count}} test mätt",
     "tests_other": "{{count}} tester mätta"
   },
@@ -1830,13 +1830,7 @@
     }
   },
   "performance": {
-    "confidence": "Datatillförlitlighet: {{level}}",
-    "level": {
-      "HIGH": "hög",
-      "MODERATE": "medel",
-      "LOW": "låg",
-      "INSUFFICIENT": "otillräcklig"
-    },
+    "confidence": "Dataunderlag: {{line}}",
     "linksTitle": "Mer"
   },
   "checkin": {
@@ -2320,8 +2314,7 @@
       "declining_other": "Utveckling sjunker i {{count}} tester",
       "no_assessment": "Ingen mätning ännu",
       "overdue": "Mätning försenad",
-      "overdueDays": "Mätning försenad i {{days}} dagar",
-      "thin_data": "Data fortfarande tunna"
+      "overdueDays": "Mätning försenad i {{days}} dagar"
     },
     "status": {
       "athletes_one": "{{count}} atlet",

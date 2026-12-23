@@ -38,8 +38,8 @@ export function CoachToday() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { athletes, testDays, data, switchAthlete } = useAppData()
-  const today = useMemo(() => coachToday(athletes, testDays), [athletes, testDays])
+  const { athletes, coachMaxAge, testDays, data, switchAthlete } = useAppData()
+  const today = useMemo(() => coachToday(athletes, testDays, new Date(), coachMaxAge), [athletes, testDays, coachMaxAge])
   const { status } = today
   const sportName = useSportName()
   // Bei gemischten Gruppen gilt Matrix und Muster nur für eine Sportart — sagen, für welche.
@@ -263,6 +263,7 @@ function reasonText(p: PriorityAthlete, t: (k: string, o?: Record<string, unknow
     return t('coachToday.reason.declining', { count: p.declining.length, test: test ? pick(test.name, locale) : p.declining[0] })
   }
   if (p.reason === 'overdue' && p.daysOverdue != null && p.daysOverdue > 0) return t('coachToday.reason.overdueDays', { days: p.daysOverdue })
+  if (p.gap) return t(`coachDash.reason.thin.${p.gap}`)
   return t(`coachToday.reason.${p.reason}`)
 }
 

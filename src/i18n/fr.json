@@ -631,7 +631,7 @@
     "title": "Couverture des tests",
     "axisLabel": "Couverture des tests {{axis}}",
     "explain": "La référence est le nombre de tests du catalogue qui alimentent chaque axe.",
-    "core": "{{measured}} sur {{total}} tests clés du sport mesurés",
+    "core": "{{measured}} sur {{total}} tests clés du sport mesurés ces {{months}} derniers mois",
     "tests_one": "{{count}} test mesuré",
     "tests_other": "{{count}} tests mesurés"
   },
@@ -1830,13 +1830,7 @@
     }
   },
   "performance": {
-    "confidence": "Fiabilité des données : {{level}}",
-    "level": {
-      "HIGH": "élevée",
-      "MODERATE": "moyenne",
-      "LOW": "faible",
-      "INSUFFICIENT": "insuffisante"
-    },
+    "confidence": "Base de données : {{line}}",
     "linksTitle": "Plus"
   },
   "checkin": {
@@ -2320,8 +2314,7 @@
       "declining_other": "Évolution en baisse sur {{count}} tests",
       "no_assessment": "Pas encore de mesure",
       "overdue": "Mesure en retard",
-      "overdueDays": "Mesure en retard depuis {{days}} jours",
-      "thin_data": "Données encore minces"
+      "overdueDays": "Mesure en retard depuis {{days}} jours"
     },
     "status": {
       "athletes_one": "{{count}} athlète",

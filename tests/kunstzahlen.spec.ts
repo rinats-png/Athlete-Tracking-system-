@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { readdirSync, readFileSync } from 'node:fs'
 import { openDemo, openGuest, readDict } from './helpers'
 import { availabilitySignals } from '../src/domain/availability'
 import { emptyData } from '../src/lib/store/schema'
@@ -26,13 +27,13 @@ test.describe('Testabdeckung ohne Prozent', () => {
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
     const panel = page.getByTestId('coverage-panel')
     await expect(panel).toContainText(/\d+ \/ \d+/)
-    await expect(panel).toContainText(/\d+ von \d+ Kerntests der Sportart gemessen/)
+    await expect(panel).toContainText(/\d+ von \d+ Kerntests der Sportart in den letzten 18 Monaten gemessen/)
     await expect(panel).not.toContainText(/%|Gesamtwert/)
     await page.goto('/bericht', { waitUntil: 'domcontentloaded' })
     const tabelle = page.locator('table').filter({ has: page.getByRole('columnheader', { name: 'Testabdeckung' }) })
     await expect(tabelle).toContainText(/\d+ \/ \d+/)
     await expect(tabelle).not.toContainText('%')
-    await expect(page.locator('main')).toContainText(/\d+ von \d+ Kerntests der Sportart gemessen/)
+    await expect(page.locator('main')).toContainText(/\d+ von \d+ Kerntests der Sportart in den letzten 18 Monaten gemessen/)
     await expect(page.locator('main')).not.toContainText('Gesamtwert von')
   })
 })
@@ -91,4 +92,24 @@ test.describe('Trainernachweis ohne Median über Tests', () => {
 
 test('der tote Text «Kydon-Index» ist in keiner Sprache mehr', () => {
   for (const sprache of SPRACHEN) expect.soft(readDict(sprache).body?.index, sprache).toBeUndefined()
+})
+
+test.describe('Datenlage ohne Mischzahl und ohne Stufe', () => {
+  test('Mischzahl und Schwelle stehen nicht mehr im Quelltext', () => {
+    const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f))
+    const hits = files.filter((f) => /confidenceScore|THIN_DATA_CONFIDENCE|dataConfidence/.test(readFileSync(`src/${f}`, 'utf8')))
+    expect(hits).toEqual([])
+  })
+
+  test('Analyse, Bericht und Einseiter nennen dieselbe zählbare Zeile', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
+    const line = (await page.getByTestId('basis-line').innerText()).trim()
+    expect(line).toMatch(/(\d+ von \d+ Kerntests in den letzten 18 Monaten|\d+ Tests) gemessen\./)
+    for (const path of ['/analyse', '/bericht', '/einseiter', '/performance']) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
+      await expect(page.locator('main')).toContainText(line)
+      await expect(page.locator('main')).not.toContainText(/Belastbarkeit|\/ 100/)
+    }
+  })
 })

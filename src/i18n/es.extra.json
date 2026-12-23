@@ -344,7 +344,7 @@
     "change": "Cambio",
     "noChange": "Primera medición — un cambio existe a partir de la segunda.",
     "summary": "En resumen",
-    "summaryLine": "{{measured}} de {{planned}} ejes cubiertos. Confianza del perfil: {{confidence}} %.",
+    "summaryLine": "{{measured}} de {{planned}} ejes cubiertos.",
     "noData": "Aún no existen mediciones de este atleta.",
     "disclaimer": "KYDON no es diagnóstico médico. Este informe no hace ningún diagnóstico, no da ninguna recomendación terapéutica y no valora ningún estado clínico. Los valores de referencia son una base de comparación, no un límite fisiológico; donde no existe referencia publicada, la fila lo indica.",
     "generated": "Creado el {{date}} con KYDON"
@@ -579,8 +579,14 @@
     "reason": {
       "overdue": "Evaluación vencida",
       "declining": "Tendencia a la baja",
-      "thin_data": "Datos escasos",
-      "no_assessment": "Aún sin medición"
+      "no_assessment": "Aún sin medición",
+      "thin": {
+        "unmeasured": "Pruebas principales sin medir",
+        "unusable": "Mediciones no utilizables",
+        "otherProcedure": "Pruebas con procedimiento cambiante",
+        "noRepeat": "Pruebas principales sin repetición",
+        "stale": "Mediciones demasiado antiguas"
+      }
     },
     "method": "La columna de tendencia indica en cuántos tests el rendimiento cambió más que la fluctuación habitual. KYDON no da una dirección general: con muchos tests, el azar por sí solo produce algunos cambios. «Necesita atención» no es un juicio sobre la persona sino una indicación de uno de los motivos citados.",
     "soloTitle": "El modo entrenador está desactivado",
@@ -957,7 +963,6 @@
     "measurements": "Mediciones",
     "date": "Fecha",
     "method": "Sobre el método",
-    "methodConfidence": "La confianza se compone a partes iguales de cobertura de ejes, actualidad, calidad de datos y profundidad. No está ponderada porque una ponderación no podría justificarse.",
     "methodNorms": "Cada percentil se refiere al grupo de comparación indicado junto al valor. Los percentiles de grupos distintos no se combinan.",
     "methodDerived": "Valores derivados: 1RM según Epley, VO2max según Cooper a partir de la distancia de carrera. Ambas son fórmulas de estimación; su dispersión crece con el número de repeticiones y con el terreno irregular, respectivamente.",
     "branding": "Personalizar informe",
@@ -992,21 +997,6 @@
     "intro": "Qué cambió en el tiempo — y cuánto aguanta esa afirmación. El orden es deliberado: un cambio del 4 % entre dos mediciones separadas diez días es ruido.",
     "emptyTitle": "Aún nada que analizar",
     "emptyBody": "Una evolución necesita al menos dos mediciones del mismo test. Crea una evaluación y repítela tras unas semanas.",
-    "confidence": "Confianza",
-    "confidenceHint": "¿Qué tan bien está fundamentado este perfil?",
-    "confidenceFormula": "Cuatro partes con igual peso. Deliberadamente sin ponderar: una ponderación que no puede justificarse sería precisión inventada.",
-    "component": {
-      "coverage": "Cobertura",
-      "recency": "Actualidad",
-      "quality": "Calidad de datos",
-      "depth": "Profundidad"
-    },
-    "detail": {
-      "coverage": "{{covered}} de {{total}} ejes",
-      "recency": "última medición hace {{days}} días",
-      "quality": "{{valid}} de {{total}} sin reservas",
-      "depth": "{{deepEnough}} de {{total}} ejes medidos más de una vez"
-    },
     "balance": "Equilibrio",
     "balanceHint": "Distancia entre el eje medido más fuerte y el más débil.",
     "balanceTooFew": "Esto necesita al menos dos ejes con datos.",
@@ -3253,15 +3243,7 @@
       "noRepeats": "Ninguna prueba tiene aún repeticiones.",
       "methodsDiffer": "{{name}}: {{n}} condiciones de medición distintas, la comparación es limitada.",
       "allComparable": "En {{count}} pruebas con repeticiones, las condiciones registradas coinciden.",
-      "level": "Fiabilidad de los datos: {{level}}.",
-      "component": "{{name}}: {{value}} %",
       "otherProtocol": "Medidos en otras condiciones y, por tanto, no comparados: {{n}}."
-    },
-    "comp": {
-      "coverage": "Cobertura",
-      "recency": "Actualidad",
-      "quality": "Calidad de medición",
-      "depth": "Profundidad"
     }
   },
   "brief": {
@@ -3270,7 +3252,7 @@
     "range": "Del {{from}} al {{to}}",
     "form": {
       "title": "Fiabilidad de los datos",
-      "text": "Fiabilidad de los datos de tus mediciones: {{level}}."
+      "text": "Base de datos de tus mediciones: {{line}}"
     },
     "finding": {
       "title": "El hallazgo",
@@ -7056,7 +7038,6 @@
     "emptyBody": "Completa tu primer test y tu perfil de rendimiento empieza a formarse. La fuerza relativa y los percentiles necesitan además sexo, fecha de nacimiento y peso corporal en tu perfil.",
     "completeProfile": "Completar perfil",
     "overall": "Rendimiento global",
-    "overallNote": "Confianza {{confidence}} %",
     "primaryLimiter": "Limitante principal",
     "noLimiter": "Ningún eje queda claramente rezagado",
     "biggestChange": "Mayor cambio",
@@ -7153,7 +7134,7 @@
   "analysisHome": {
     "eyebrow": "Análisis",
     "title": "¿Dónde soy fuerte — y dónde hay potencial?",
-    "intro": "Puntos fuertes, potencial, el siguiente test razonable y el perfil de rendimiento por deporte. La evaluación más profunda — confianza, equilibrio, comparación de sesiones — está abajo.",
+    "intro": "Puntos fuertes, potencial, el siguiente test razonable y el perfil de rendimiento por deporte. La evaluación más profunda — base de datos disponible, equilibrio, comparación de sesiones — está abajo.",
     "recommendation": "Recomendación",
     "reasonLabel": "Motivo",
     "profiles": "Perfil de rendimiento",
@@ -7841,5 +7822,18 @@
     "ageDays_other": "de hace {{count}} días",
     "ageMonths_one": "de hace {{count}} mes",
     "ageMonths_other": "de hace {{count}} meses"
+  },
+  "basis": {
+    "title": "Base de datos",
+    "core": "{{measured}} de {{total}} pruebas principales medidas en los últimos {{months}} meses.",
+    "tests_one": "{{count}} prueba medida.",
+    "tests_other": "{{count}} pruebas medidas.",
+    "unusable": "{{n}} no utilizables",
+    "otherProcedure": "{{n}} con otro procedimiento",
+    "noRepeat": "{{n}} sin repetición",
+    "stale": "{{n}} demasiado antiguas",
+    "noScatter": "{{n}} con variación desconocida",
+    "noGroup": "{{n}} sin grupo de comparación adecuado",
+    "rules": "Los límites (dos días distintos, la medición más reciente de 120 días como máximo, ajustable por prueba) son reglas de KYDON sin fuente científica."
   }
 }

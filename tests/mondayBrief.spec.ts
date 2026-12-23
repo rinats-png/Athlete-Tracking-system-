@@ -10,13 +10,13 @@ const asOf = new Date('2026-10-05T08:00:00.000Z')
 const off = { remindersEnabled: false, reminderIntervalDays: {} }
 
 test.describe('Montagsbrief: Fachlogik', () => {
-  test('ohne Daten: unzureichende Datenlage, kein Befund, keine Basislinie, kein nächster Schritt', () => {
+  test('ohne Daten: nichts gemessen, kein Befund, keine Basislinie, kein nächster Schritt', () => {
     const a = emptyData().athletes[0]
     const b = mondayBrief({ athlete: { profile: a.profile, results: [], workouts: [], diary: [] }, reminders: off }, asOf)
     expect(b.to).toBe('2026-10-05')
     expect(b.from).toBe('2026-09-29')
     expect(b.facts.map((f) => f.key)).toEqual(['form', 'noFinding', 'loadNoBaseline', 'checkins', 'nextNone'])
-    expect(b.facts[0].params.level).toBe('INSUFFICIENT')
+    expect(b.facts[0].params).toMatchObject({ measured: 0, total: 0 })
   })
 
   test('der Brief besteht aus Fakten, die der Zahlenwächter kennt', () => {

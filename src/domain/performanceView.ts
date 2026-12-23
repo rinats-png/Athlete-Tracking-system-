@@ -3,9 +3,11 @@ import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
 import { unratedAxesBlocking } from '@/domain/performanceScore'
-import { confidenceScore, RECENCY_FULL_DAYS } from '@/domain/analytics'
+import { RECENCY_FULL_DAYS } from '@/domain/analytics'
+import { blockingGaps, BLOCKING_GAPS, testGaps, type GapKind, type TestGaps } from '@/domain/testGaps'
+import { resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
+import { EMPTY_MAX_AGE } from '@/domain/testMaxAgeEdit'
 import { type ChangeReport } from '@/domain/change'
-import type { QualityPerson } from '@/domain/dataQuality'
 import { nextTests, type NextTestSuggestion } from '@/domain/nextTest'
 import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
 import { radarProfile } from '@/lib/scoring'
@@ -20,30 +22,11 @@ import { ratingContextOf } from '@/domain/referenceSelection'
  *
  * Diese Datei sortiert und beschriftet, was die Rechenstellen schon liefern
  * (`radarProfile`, `requirementGap`, `changeReport`, `nextTests`,
- * `confidenceScore`). Sie rechnet keine neue Leistungszahl und urteilt nicht
+ * `testGaps`). Sie rechnet keine neue Leistungszahl und urteilt nicht
  * über die Person: «Lücke» heißt immer die größte MESSBARE Lücke im
  * vorhandenen Profil, und eine Veränderung ist nur so stark wie der
  * Messfehler es erlaubt.
  */
-
-export type ConfidenceLevel = 'HIGH' | 'MODERATE' | 'LOW' | 'INSUFFICIENT'
-
-/**
- * Wie belastbar sind die Aussagen für diesen Athleten? (Doktrin §10)
- *
- * Grundlage ist `confidenceScore` mit seinen vier offengelegten Anteilen
- * (Abdeckung, Aktualität, Qualität, Tiefe). Die Stufen sind eine Festlegung
- * der App: ab 70 HIGH, ab 40 MODERATE, darunter LOW; ohne eine einzige
- * bewertete Messung INSUFFICIENT. Es ist dieselbe Grenze wie bei
- * `confidenceLabel` in `metricContract.ts`.
- */
-export function dataConfidence(results: StoredResult[], asOf: Date = new Date(), person?: QualityPerson): { level: ConfidenceLevel; score: number } {
-  const scored = results.filter((r) => r.score != null)
-  if (scored.length === 0) return { level: 'INSUFFICIENT', score: 0 }
-  const { score } = confidenceScore(results, asOf, person)
-  const level: ConfidenceLevel = score >= 70 ? 'HIGH' : score >= 40 ? 'MODERATE' : 'LOW'
-  return { level, score }
-}
 
 export interface Coverage {
   /** Kerntests der Hauptsportart, die im Fenster mindestens einmal bewertet gemessen sind. */
@@ -84,6 +67,49 @@ export function assessmentCoverage(disciplineId: string | null | undefined, resu
   }
   return { measured, total: core.length, missing, stale }
 }
+
+export interface BasisSummary {
+  /** `true`: gezählt über die Kerntests der Sportart; sonst über die gemessenen Tests. */
+  sport: boolean
+  measured: number
+  total: number
+  /** Wie viele gemessene Tests die Lücke haben. */
+  counts: Record<Exclude<GapKind, 'unmeasured'>, number>
+  /** Je Test die Lücken; bei einer Sportart auch die ungemessenen Kerntests. */
+  tests: TestGaps[]
+  /** Kein Test ist frei von sperrenden Lücken: die häufigste davon; sonst `null`. */
+  thinGap: GapKind | null
+}
+
+/** Die Datenlage als zählbare Angaben, ohne Stufe und ohne Mischzahl (docs/sprint/BELASTBARKEIT.md). */
+export function basisSummary(
+  disciplineId: string | null | undefined,
+  results: StoredResult[],
+  context: RatingContext,
+  asOf: Date = new Date(),
+  maxAge: MaxAgeSettings = EMPTY_MAX_AGE,
+): BasisSummary {
+  const coverage = assessmentCoverage(disciplineId, results, asOf)
+  const slugs = coverage
+    ? coreSlugs(disciplineById(disciplineId!)!)
+    : [...new Set(results.filter((r) => r.score != null).map((r) => r.testSlug))]
+  const unmeasured = new Set(coverage?.missing ?? [])
+  const tests = slugs.map((slug) => testGaps(unmeasured.has(slug) ? [] : results, slug, context, resolveMaxAge(slug, maxAge).days, asOf))
+  const measured = tests.filter((t) => !t.gaps.includes('unmeasured'))
+  const count = (kind: GapKind) => tests.filter((t) => t.gaps.includes(kind)).length
+  const thin = measured.every((t) => blockingGaps(t).length > 0)
+  return {
+    sport: coverage != null,
+    measured: measured.length,
+    total: slugs.length,
+    counts: { unusable: count('unusable'), otherProcedure: count('otherProcedure'), noRepeat: count('noRepeat'), stale: count('stale'), noScatter: count('noScatter'), noGroup: count('noGroup') },
+    tests,
+    thinGap: thin ? [...BLOCKING_GAPS].sort((a, b) => count(b) - count(a))[0] ?? null : null,
+  }
+}
+
+/** Dieselben Angaben als flache Zahlen für Fakten (Ask KYDON, Montagsbrief). */
+export const basisFacts = (b: BasisSummary) => ({ sport: b.sport ? 1 : 0, measured: b.measured, total: b.total, ...b.counts })
 
 export interface RecentChange {
   slug: string
@@ -154,7 +180,7 @@ export function dimensionRows(axes: RadarAxis[], gapRows: RequirementRow[], asOf
 
 export interface AthleteToday {
   hasData: boolean
-  confidence: { level: ConfidenceLevel; score: number }
+  basis: BasisSummary
   coverage: Coverage | null
   changes: RecentChange[]
   changeCounts: ReturnType<typeof changeCounts>
@@ -177,7 +203,7 @@ const dayOf = (d: Date) => localDay(d)
 
 const dayNumber = (day: string) => Date.parse(`${day}T00:00:00Z`) / 86_400_000
 
-export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' | 'workouts'>, asOf: Date = new Date()): AthleteToday {
+export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' | 'workouts'>, asOf: Date = new Date(), maxAge?: MaxAgeSettings): AthleteToday {
   const { profile, results } = athlete
   const scored = results.filter((r) => r.score != null)
   const axes = radarProfile(scored, 'population', asOf, profile.disciplineId, ratingContextOf(profile))
@@ -205,7 +231,7 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
   const changes = recentChanges(results, Infinity, ratingContextOf(profile))
   return {
     hasData: scored.length > 0,
-    confidence: dataConfidence(results, asOf, profile),
+    basis: basisSummary(profile.disciplineId, results, ratingContextOf(profile), asOf, maxAge),
     coverage: assessmentCoverage(profile.disciplineId, results, asOf),
     changes: changes.slice(0, 3),
     changeCounts: changeCounts(changes),

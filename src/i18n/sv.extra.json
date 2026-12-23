@@ -344,7 +344,7 @@
     "change": "Förändring",
     "noChange": "Första mätningen — en förändring finns från den andra.",
     "summary": "I korthet",
-    "summaryLine": "{{measured}} av {{planned}} axlar täckta. Profilkonfidens: {{confidence}} %.",
+    "summaryLine": "{{measured}} av {{planned}} axlar täckta.",
     "noData": "Inga mätningar finns för den här atleten ännu.",
     "disclaimer": "KYDON är ingen medicinsk diagnostik. Rapporten ställer ingen diagnos, ger ingen terapeutisk rekommendation och bedömer inget kliniskt tillstånd. Referensvärden är en jämförelsegrund, inte en fysiologisk gräns; där ingen publicerad referens finns anger raden det.",
     "generated": "Skapad {{date}} med KYDON"
@@ -579,8 +579,14 @@
     "reason": {
       "overdue": "Testtillfälle försenat",
       "declining": "Trend nedåt",
-      "thin_data": "Tunna data",
-      "no_assessment": "Ingen mätning ännu"
+      "no_assessment": "Ingen mätning ännu",
+      "thin": {
+        "unmeasured": "Kärntester inte mätta",
+        "unusable": "Mätningar kan inte användas",
+        "otherProcedure": "Tester med olika tillvägagångssätt",
+        "noRepeat": "Kärntester utan upprepning",
+        "stale": "Mätningar för gamla"
+      }
     },
     "method": "Kolumnen visar i hur många tester prestationen har förändrats mer än den vanliga variationen. KYDON anger ingen samlad riktning: med många tester ger slumpen ensam enstaka förändringar. ”Behöver uppmärksamhet” är ingen bedömning av personen utan en hänvisning till ett av de angivna skälen.",
     "soloTitle": "Tränarläget är av",
@@ -957,7 +963,6 @@
     "measurements": "Mätningar",
     "date": "Datum",
     "method": "Om metoden",
-    "methodConfidence": "Konfidensen består i lika delar av axeltäckning, aktualitet, datakvalitet och djup. Den är oviktad eftersom en viktning inte gick att motivera.",
     "methodNorms": "Varje percentil avser den jämförelsegrupp som anges vid värdet. Percentiler från olika grupper slås inte ihop.",
     "methodDerived": "Härledda värden: 1RM enligt Epley, VO2max enligt Cooper från löpdistans. Båda är skattningsformler; deras spridning växer med antalet repetitioner respektive med ojämn terräng.",
     "branding": "Anpassa rapport",
@@ -992,21 +997,6 @@
     "intro": "Vad som förändrades över tid — och hur mycket den utsagan bär. Ordningen är avsiktlig: en förändring på 4 % över två mätningar med tio dagars mellanrum är brus.",
     "emptyTitle": "Inget att analysera ännu",
     "emptyBody": "En utveckling kräver minst två mätningar av samma test. Skapa ett testtillfälle och upprepa det efter några veckor.",
-    "confidence": "Konfidens",
-    "confidenceHint": "Hur väl belagd är profilen?",
-    "confidenceFormula": "Fyra delar med lika vikt. Medvetet oviktat: en viktning som inte kan motiveras vore påhittad precision.",
-    "component": {
-      "coverage": "Täckning",
-      "recency": "Aktualitet",
-      "quality": "Datakvalitet",
-      "depth": "Djup"
-    },
-    "detail": {
-      "coverage": "{{covered}} av {{total}} axlar",
-      "recency": "senaste mätningen för {{days}} dagar sedan",
-      "quality": "{{valid}} av {{total}} utan förbehåll",
-      "depth": "{{deepEnough}} av {{total}} axlar mätta mer än en gång"
-    },
     "balance": "Balans",
     "balanceHint": "Gap mellan starkaste och svagaste mätta axel.",
     "balanceTooFew": "Det kräver minst två axlar med mätvärden.",
@@ -3253,15 +3243,7 @@
       "noRepeats": "Inget test har ännu någon upprepning.",
       "methodsDiffer": "{{name}}: {{n}} olika mätförhållanden, jämförelsen är begränsad.",
       "allComparable": "För {{count}} test med upprepning stämmer de registrerade förhållandena överens.",
-      "level": "Datakvalitet: {{level}}.",
-      "component": "{{name}}: {{value}} %",
       "otherProtocol": "Uppmätta under andra förhållanden och därför inte jämförda: {{n}}."
-    },
-    "comp": {
-      "coverage": "Täckning",
-      "recency": "Aktualitet",
-      "quality": "Mätkvalitet",
-      "depth": "Djup"
     }
   },
   "brief": {
@@ -3270,7 +3252,7 @@
     "range": "{{from}} till {{to}}",
     "form": {
       "title": "Datakvalitet",
-      "text": "Datakvalitet för dina mätningar: {{level}}."
+      "text": "Dataunderlag för dina mätningar: {{line}}"
     },
     "finding": {
       "title": "Det enda fyndet",
@@ -7056,7 +7038,6 @@
     "emptyBody": "Genomför ditt första test så börjar prestationsprofilen byggas. Relativ styrka och percentiler kräver dessutom kön, födelsedatum och kroppsvikt i profilen.",
     "completeProfile": "Fyll i profilen",
     "overall": "Samlad prestation",
-    "overallNote": "Konfidens {{confidence}} %",
     "primaryLimiter": "Främsta begränsning",
     "noLimiter": "Ingen axel ligger tydligt efter",
     "biggestChange": "Största förändring",
@@ -7153,7 +7134,7 @@
   "analysisHome": {
     "eyebrow": "Analys",
     "title": "Var är jag stark — och var finns potential?",
-    "intro": "Styrkor, potential, nästa rimliga test och prestationsprofilen per idrott. Den djupare utvärderingen — konfidens, balans, jämförelse av tillfällen — ligger nedan.",
+    "intro": "Styrkor, potential, nästa rimliga test och prestationsprofilen per idrott. Den djupare utvärderingen — dataunderlag, balans, jämförelse av tillfällen — ligger nedan.",
     "recommendation": "Rekommendation",
     "reasonLabel": "Skäl",
     "profiles": "Prestationsprofil",
@@ -7841,5 +7822,18 @@
     "ageDays_other": "{{count}} dagar gammal",
     "ageMonths_one": "{{count}} månad gammal",
     "ageMonths_other": "{{count}} månader gammal"
+  },
+  "basis": {
+    "title": "Dataunderlag",
+    "core": "{{measured}} av {{total}} kärntester mätta de senaste {{months}} månaderna.",
+    "tests_one": "{{count}} test mätt.",
+    "tests_other": "{{count}} tester mätta.",
+    "unusable": "{{n}} kan inte användas",
+    "otherProcedure": "{{n}} med annat tillvägagångssätt",
+    "noRepeat": "{{n}} utan upprepning",
+    "stale": "{{n}} för gamla",
+    "noScatter": "{{n}} med okänd variation",
+    "noGroup": "{{n}} utan passande jämförelsegrupp",
+    "rules": "Gränserna (två olika dagar, senaste mätningen högst 120 dagar gammal, justerbar per test) är KYDON-regler utan vetenskaplig källa."
   }
 }

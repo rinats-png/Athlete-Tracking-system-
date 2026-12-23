@@ -344,7 +344,7 @@
     "change": "Change",
     "noChange": "First measurement — a change exists from the second one.",
     "summary": "In short",
-    "summaryLine": "{{measured}} of {{planned}} axes covered. Profile confidence: {{confidence}} %.",
+    "summaryLine": "{{measured}} of {{planned}} axes covered.",
     "noData": "No measurements exist for this athlete yet.",
     "disclaimer": "KYDON is not medical diagnostics. This report makes no diagnosis, gives no therapeutic recommendation and assesses no clinical condition. Reference values are a basis for comparison, not a physiological limit; where no published reference exists, the row says so.",
     "generated": "Created on {{date}} with KYDON"
@@ -579,8 +579,14 @@
     "reason": {
       "overdue": "Assessment overdue",
       "declining": "Trend declining",
-      "thin_data": "Thin data",
-      "no_assessment": "No measurement yet"
+      "no_assessment": "No measurement yet",
+      "thin": {
+        "unmeasured": "Core tests not measured",
+        "unusable": "Measurements not usable",
+        "otherProcedure": "Tests with changing procedure",
+        "noRepeat": "Core tests without a repeat",
+        "stale": "Measurements too old"
+      }
     },
     "method": "The trend column shows in how many tests performance changed by more than the usual fluctuation. KYDON gives no overall direction: with many tests, chance alone produces single changes. “Needs attention” is not a judgement of the person but a pointer to one of the stated reasons.",
     "soloTitle": "Coach mode is off",
@@ -957,7 +963,6 @@
     "measurements": "Measurements",
     "date": "Date",
     "method": "On the method",
-    "methodConfidence": "Confidence is composed in equal parts of axis coverage, recency, data quality and depth. It is unweighted because a weighting could not be justified.",
     "methodNorms": "Each percentile refers to the comparison group named next to the value. Percentiles from different groups are not combined.",
     "methodDerived": "Derived values: 1RM by Epley, VO2max by Cooper from running distance. Both are estimation formulas; their spread grows with the number of repetitions and with uneven terrain respectively.",
     "branding": "Customise report",
@@ -992,21 +997,6 @@
     "intro": "What changed over time — and how much that statement can bear. The order is deliberate: a 4 % change across two measurements ten days apart is noise.",
     "emptyTitle": "Nothing to analyse yet",
     "emptyBody": "A development needs at least two measurements of the same test. Create an assessment and repeat it after a few weeks.",
-    "confidence": "Confidence",
-    "confidenceHint": "How well is this profile evidenced?",
-    "confidenceFormula": "Four parts in equal weight. Deliberately unweighted: a weighting that cannot be justified would be invented precision.",
-    "component": {
-      "coverage": "Coverage",
-      "recency": "Recency",
-      "quality": "Data quality",
-      "depth": "Depth"
-    },
-    "detail": {
-      "coverage": "{{covered}} of {{total}} axes",
-      "recency": "last measurement {{days}} days ago",
-      "quality": "{{valid}} of {{total}} without caveats",
-      "depth": "{{deepEnough}} of {{total}} axes measured more than once"
-    },
     "balance": "Balance",
     "balanceHint": "Gap between the strongest and weakest measured axis.",
     "balanceTooFew": "This needs at least two axes with measured values.",
@@ -3253,15 +3243,7 @@
       "noRepeats": "No test has a repeat yet.",
       "methodsDiffer": "{{name}}: {{n}} different measurement conditions, the comparison is limited.",
       "allComparable": "For {{count}} tests with repeats, the recorded conditions match.",
-      "level": "Data confidence: {{level}}.",
-      "component": "{{name}}: {{value}} %",
       "otherProtocol": "Measured under different conditions and therefore not compared: {{n}}."
-    },
-    "comp": {
-      "coverage": "Coverage",
-      "recency": "Recency",
-      "quality": "Measurement quality",
-      "depth": "Depth"
     }
   },
   "brief": {
@@ -3270,7 +3252,7 @@
     "range": "{{from}} to {{to}}",
     "form": {
       "title": "Data confidence",
-      "text": "Data confidence of your measurements: {{level}}."
+      "text": "Data basis of your measurements: {{line}}"
     },
     "finding": {
       "title": "The one finding",
@@ -7056,7 +7038,6 @@
     "emptyBody": "Complete your first test and your performance profile starts building. Relative strength and percentiles also need sex, birth date and body weight in your profile.",
     "completeProfile": "Complete profile",
     "overall": "Overall performance",
-    "overallNote": "Confidence {{confidence}} %",
     "primaryLimiter": "Primary limiter",
     "noLimiter": "No axis falls clearly behind",
     "biggestChange": "Largest change",
@@ -7153,7 +7134,7 @@
   "analysisHome": {
     "eyebrow": "Analysis",
     "title": "Where am I strong — and where is potential?",
-    "intro": "Strengths, potential, the next sensible test and the performance profile per sport. The deeper evaluation — confidence, balance, session comparison — sits below.",
+    "intro": "Strengths, potential, the next sensible test and the performance profile per sport. The deeper evaluation — data basis, balance, session comparison — sits below.",
     "recommendation": "Recommendation",
     "reasonLabel": "Reason",
     "profiles": "Performance profile",
@@ -7841,5 +7822,18 @@
     "ageDays_other": "{{count}} days old",
     "ageMonths_one": "{{count}} month old",
     "ageMonths_other": "{{count}} months old"
+  },
+  "basis": {
+    "title": "Data basis",
+    "core": "{{measured}} of {{total}} core tests measured in the last {{months}} months.",
+    "tests_one": "{{count}} test measured.",
+    "tests_other": "{{count}} tests measured.",
+    "unusable": "{{n}} not usable",
+    "otherProcedure": "{{n}} with a different procedure",
+    "noRepeat": "{{n}} without a repeat",
+    "stale": "{{n}} too old",
+    "noScatter": "{{n}} with unknown variation",
+    "noGroup": "{{n}} without a matching comparison group",
+    "rules": "The limits (two different days, the newer measurement at most 120 days old, adjustable per test) are KYDON rules without a scientific source."
   }
 }
