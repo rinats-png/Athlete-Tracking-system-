@@ -325,3 +325,31 @@ test('Ergebnis ohne und mit Vergleichsgruppe bei 320 px in 8 Sprachen, hell und 
     }
   }
 })
+
+/** Aus der Handprüfung von 15 Tests mit realistischen Werten. */
+test('B16: die Laborspiroergometrie nennt ihren gemessenen Wert nicht «geschätzt»', async ({ page }) => {
+  test.fail(true, 'Mangel BW-11: Am Laborwert steht «Die geschätzte Sauerstoffaufnahme … Aus einem Feldtest … nicht gemessen, ein Laborwert wäre ein anderer»')
+  await lade(page, [mess('vo2max_ergospirometry', 0, 1, { values: { vo2max_ml_kg_min: 52 } })])
+  await page.goto('/ergebnis/vo2max_ergospirometry-0', { waitUntil: 'load' })
+  await expect(page.getByTestId('result-measures')).toBeVisible()
+  await expect(page.getByTestId('result-measures')).not.toContainText(/geschätzt|Feldtest/, { timeout: 2000 })
+})
+
+test('B15: abgeleitete Werte stehen mit Einheit da, Anzahlen ohne Nachkommastellen', async ({ page }) => {
+  test.fail(true, 'Mangel BW-12: «Seitenunterschied Griffkraft 10,20», «Spitzenleistung 3.875,60», «Würfe gesamt 27,00»: ohne Einheit, immer zwei Nachkommastellen')
+  await lade(page, [mess('grip_strength', 0, 1, { values: { gripKg: 49, gripLeftKg: 44 } }), mess('countermovement_jump', 0, 1, { values: { jumpHeightCm: 38 } }), mess('special_judo_fitness_test', 0, 1, { values: { throwsA: 6, throwsB: 11, throwsC: 10, hrEnd: 181, hrAfter1min: 150 } })])
+  const wert = async (slug: string, name: string) => {
+    await page.goto(`/ergebnis/${slug}-0`, { waitUntil: 'load' })
+    return (await page.locator('dt', { hasText: name }).first().locator('+ dd').innerText()).trim()
+  }
+  const gelesen = [await wert('grip_strength', 'Seitenunterschied Griffkraft'), await wert('countermovement_jump', 'Spitzenleistung (geschätzt)'), await wert('special_judo_fitness_test', 'Würfe gesamt')]
+  expect(gelesen).toEqual([expect.stringMatching(/%/), expect.stringMatching(/W/), expect.stringMatching(/^27(\D|$)(?!\d)/)])
+})
+
+test('D9: der grosse Messwert ist nicht gröber gerundet als Vergleich und Tabelle darunter', async ({ page }) => {
+  test.fail(true, 'Mangel BW-13: oben «12 Index», darunter «SJFT-Index 12,26», «−1,22 Index» gegenüber «13,5»')
+  await lade(page, [mess('special_judo_fitness_test', 0, 1, { values: { throwsA: 6, throwsB: 11, throwsC: 10, hrEnd: 181, hrAfter1min: 150 } })])
+  await page.goto('/ergebnis/special_judo_fitness_test-0', { waitUntil: 'load' })
+  await expect(page.locator('main p.readout').first()).toContainText(/\d/)
+  await expect(page.locator('main p.readout').first()).toContainText(/12,[23]/, { timeout: 2000 })
+})
