@@ -27,6 +27,16 @@ Beide stimmten; SA2, SA3 und SA4 aus `tests/fremdpruefung-srv1-app.spec.ts` ware
 - **Folge für `alte-app.real.ts` (A3):** Geht die Antwort dort verloren, steht nun der neutrale Satz da; der Fall erwartet den genauen Wortlaut mit Grund und wäre in diesem seltenen Fall rot.
 - Geprüft: Browser 452 von 452; echter Server R1 und R2 je 3 von 3, A3 4 von 4, Serverfälle 44 von 44.
 
+## Nachtrag: gelöscht, dann ins Team gewechselt
+
+Gemeldet von `cloud/p0-kontowechsel` (`3e44215c`): Der Trainer las einen gelöschten Befund weiter, weil im Team unter derselben Kennung ein leerer Anfang ohne Einwilligung steht und die Kürzung für immer offen blieb.
+
+- Jetzt endet die Freigabe ganz, mit Hinweis, wenn die Löschung auf diesem Gerät vorgemerkt ist und hier keine Einwilligung (mehr) steht.
+- Ohne Vormerkung bleibt sie: einem frischen Gerät fehlt die Einwilligung vielleicht nur noch.
+- Folge: Ist der eigene Gesundheitsbestand hier noch nicht wieder angekommen, endet die Freigabe ganz, statt gekürzt zu werden. Der Mensch kann neu freigeben.
+- Geprüft im nachgestellten Server mit Browser: dieser Zweig 465 von 465; örtlich mit `p0-kontowechsel` zusammengeführt (ohne Konflikt) 474 von 474, darunter der gemeldete Fall.
+  Dessen Zeile `toBeUndefined` ist hier angepasst: die Person darf dastehen, aber ohne Befunde. Am echten Server nicht nachgemessen.
+
 ## Prüffall am echten Server
 
 Braucht `schicht.ts` und `handgriffe.ts` aus `cloud/s-supabase`, deshalb hier als Text und nicht unter `tests/real/`.
