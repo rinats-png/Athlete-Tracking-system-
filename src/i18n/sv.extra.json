@@ -7355,17 +7355,18 @@
     "development": {
       "basis": "Din senaste mätning mot din första jämförbara. Ett omdöme ges bara när förändringen är större än mätfelet. Ingen jämförelse med andra.",
       "chart": "Nätdiagram: utveckling per axel mot utgångsvärdet. Värdena står i listan nedanför.",
-      "legend": "Inre: sämre (−) · mitten: inom mätfelet (=) eller blandat (±) · yttre: bättre (+). Streckat fält: inte mätt. Prickat: inget omdöme ännu.",
+      "legend": "Inre: alla tester sämre (−) · mitten: alla inom mätfelet (=) · yttre: alla bättre (+). Skrafferat: inte mätt. Prickat: inget gemensamt omdöme, siffrorna står i listan.",
       "single": "En mätning: {{value}}. Utveckling syns från och med den andra jämförbara mätningen.",
       "fromTo": "{{from}} → {{to}}",
       "state": {
         "better": "bättre",
         "worse": "sämre",
-        "mixed": "blandat",
+        "mixed": "{{worse}} av {{total}} tester sämre",
         "within_noise": "inom mätfelet",
         "open": "inget omdöme ännu",
         "missing": "inte mätt",
-        "few": "bara en mätning"
+        "few": "bara en mätning",
+        "partial": "{{better}} av {{total}} tester bättre"
       },
       "start": "Ingen mätning ännu. Första testet visar var du står, ett andra likadant visar din utveckling.",
       "measure": "Mät ett test",

@@ -7355,17 +7355,18 @@
     "development": {
       "basis": "Din seneste måling mod din første sammenlignelige. Der gives kun en vurdering, når ændringen er større end målefejlen. Ingen sammenligning med andre.",
       "chart": "Netdiagram: udvikling pr. akse mod udgangsværdien. Værdierne står i listen nedenfor.",
-      "legend": "Inderst: dårligere (−) · midten: inden for målefejlen (=) eller blandet (±) · yderst: bedre (+). Skraveret: ikke målt. Prikket: ingen vurdering endnu.",
+      "legend": "Inderst: alle test dårligere (−) · midten: alle inden for målefejlen (=) · yderst: alle bedre (+). Skraveret: ikke målt. Prikket: ingen fælles vurdering, tallene står i listen.",
       "single": "Én måling: {{value}}. Udvikling vises fra den anden sammenlignelige måling.",
       "fromTo": "{{from}} → {{to}}",
       "state": {
         "better": "bedre",
         "worse": "dårligere",
-        "mixed": "blandet",
+        "mixed": "{{worse}} af {{total}} test dårligere",
         "within_noise": "inden for målefejlen",
         "open": "ingen vurdering endnu",
         "missing": "ikke målt",
-        "few": "kun én måling"
+        "few": "kun én måling",
+        "partial": "{{better}} af {{total}} test bedre"
       },
       "start": "Ingen måling endnu. Den første test viser, hvor du står, en anden ens test viser din udvikling.",
       "measure": "Mål en test",

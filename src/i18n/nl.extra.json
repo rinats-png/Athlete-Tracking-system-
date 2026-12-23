@@ -7355,17 +7355,18 @@
     "development": {
       "basis": "Je laatste meting tegenover je eerste vergelijkbare. Een oordeel komt er alleen als de verandering groter is dan de meetfout. Geen vergelijking met anderen.",
       "chart": "Webdiagram: ontwikkeling per as ten opzichte van de beginwaarde. De waarden staan in de lijst eronder.",
-      "legend": "Binnen: slechter (−) · midden: binnen de meetfout (=) of gemengd (±) · buiten: beter (+). Gearceerd: niet gemeten. Gestippeld: nog geen oordeel.",
+      "legend": "Binnen: alle tests slechter (−) · midden: alle binnen de meetfout (=) · buiten: alle beter (+). Gearceerd: niet gemeten. Gestippeld: geen gezamenlijk oordeel, de cijfers staan in de lijst.",
       "single": "Eén meting: {{value}}. Ontwikkeling zie je vanaf de tweede vergelijkbare meting.",
       "fromTo": "{{from}} → {{to}}",
       "state": {
         "better": "beter",
         "worse": "slechter",
-        "mixed": "gemengd",
+        "mixed": "{{worse}} van {{total}} tests slechter",
         "within_noise": "binnen de meetfout",
         "open": "nog geen oordeel",
         "missing": "niet gemeten",
-        "few": "nog maar één meting"
+        "few": "nog maar één meting",
+        "partial": "{{better}} van {{total}} tests beter"
       },
       "start": "Nog geen meting. De eerste test laat zien waar je staat, een tweede gelijke test laat je ontwikkeling zien.",
       "measure": "Een test meten",

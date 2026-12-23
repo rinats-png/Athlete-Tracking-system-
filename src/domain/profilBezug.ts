@@ -118,23 +118,30 @@ export function goalRows(results: StoredResult[], goals: Record<string, number>,
 }
 
 /**
- * Was eine Achse im Entwicklungsnetz sagt. Kein Mittel über Tests: gemittelt
- * wären Prozente verschiedener Grössen. Gibt es beides, steht «uneinheitlich».
+ * Was eine Achse im Entwicklungsnetz sagt. Kein Mittel über Tests und keine
+ * Richtung aus einem Teil davon: «besser» heisst, JEDER Test der Achse ist
+ * besser. Sonst wird gezählt («1 von 3 Tests besser»).
+ * `mixed`: nicht einig, mit mindestens einem Rückschritt. `partial`: nicht
+ * einig, ohne Rückschritt, mit mindestens einem Fortschritt.
+ * `few`: gemessen, aber noch ohne zweite vergleichbare Messung. `open`: verglichen, ohne Urteil.
  */
-/** `few`: gemessen, aber noch ohne zweite vergleichbare Messung. `open`: verglichen, der Messfehler ist unbekannt. */
-export type AxisDevelopment = 'better' | 'worse' | 'mixed' | 'within_noise' | 'open' | 'few' | 'missing'
+export type AxisDevelopment = 'better' | 'worse' | 'mixed' | 'partial' | 'within_noise' | 'open' | 'few' | 'missing'
 
-export function axisDevelopment(rows: DevelopmentRow[], axisId: string): { state: AxisDevelopment; rows: DevelopmentRow[] } {
+export function axisDevelopment(rows: DevelopmentRow[], axisId: string): { state: AxisDevelopment; rows: DevelopmentRow[]; better: number; worse: number; total: number } {
   const own = rows.filter((r) => r.axisIds.includes(axisId))
-  const has = (v: DevelopmentRow['verdict']) => own.some((r) => r.verdict === v)
-  const state: AxisDevelopment = own.length === 0 ? 'missing'
-    : has('better') && has('worse') ? 'mixed'
-    : has('worse') ? 'worse'
-    : has('better') ? 'better'
-    : has('within_noise') ? 'within_noise'
+  const count = (v: DevelopmentRow['verdict']) => own.filter((r) => r.verdict === v).length
+  const better = count('better')
+  const worse = count('worse')
+  const total = own.length
+  const state: AxisDevelopment = total === 0 ? 'missing'
+    : better === total ? 'better'
+    : worse === total ? 'worse'
+    : worse > 0 ? 'mixed'
+    : better > 0 ? 'partial'
+    : count('within_noise') === total ? 'within_noise'
     : own.every((r) => r.comparison == null) ? 'few'
     : 'open'
-  return { state, rows: own }
+  return { state, rows: own, better, worse, total }
 }
 
 /**

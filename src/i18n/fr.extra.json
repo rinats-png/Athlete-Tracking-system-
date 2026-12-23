@@ -7355,17 +7355,18 @@
     "development": {
       "basis": "Votre dernière mesure comparée à votre première mesure comparable. Un avis n’est donné que si l’écart dépasse l’erreur de mesure. Aucune comparaison avec d’autres.",
       "chart": "Toile : évolution par axe par rapport à la valeur de départ. Les valeurs figurent dans la liste ci-dessous.",
-      "legend": "Intérieur : moins bon (−) · milieu : dans l’erreur (=) ou mitigé (±) · extérieur : meilleur (+). Hachuré : non mesuré. Pointillé : pas encore d’avis.",
+      "legend": "Intérieur : tous les tests en baisse (−) · milieu : tous dans l’erreur de mesure (=) · extérieur : tous en hausse (+). Hachuré : non mesuré. Pointillé : pas d’avis commun, les chiffres sont dans la liste.",
       "single": "Une mesure : {{value}}. L’évolution apparaît dès la deuxième mesure comparable.",
       "fromTo": "{{from}} → {{to}}",
       "state": {
         "better": "meilleur",
         "worse": "moins bon",
-        "mixed": "mitigé",
+        "mixed": "{{worse}} test(s) sur {{total}} en baisse",
         "within_noise": "dans l’erreur de mesure",
         "open": "pas encore d’avis",
         "missing": "non mesuré",
-        "few": "une seule mesure"
+        "few": "une seule mesure",
+        "partial": "{{better}} test(s) sur {{total}} en hausse"
       },
       "start": "Aucune mesure pour l’instant. Le premier test montre où tu en es, un second identique montre ton évolution.",
       "measure": "Mesurer un test",

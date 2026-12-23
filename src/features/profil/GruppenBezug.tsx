@@ -13,7 +13,7 @@ import type { StoredAthlete } from '@/lib/store/localStore'
 
 type GroupBasis = 'population' | 'development' | 'goal'
 
-const SIGN: Record<AxisDevelopment, string> = { worse: '−', within_noise: '=', mixed: '±', better: '+', open: '?', few: '1', missing: '—' }
+const SIGN: Record<AxisDevelopment, string> = { worse: '−', within_noise: '=', mixed: '±', partial: '±', better: '+', open: '?', few: '1', missing: '—' }
 
 /**
  * Die Gruppenansicht mit wählbarer Bezugsgrösse. `children` ist der
@@ -63,7 +63,7 @@ function GroupTable({ group, athletes, basis }: { group: HeatmapGroup; athletes:
     return {
       ...member,
       cells: group.columns.map((column) => ({
-        state: basis === 'development' ? axisDevelopment(development, column.axisId).state : null,
+        axis: basis === 'development' ? axisDevelopment(development, column.axisId) : null,
         percent: basis === 'goal' ? axisGoal(goals, column.axisId).percent : null,
       })),
     }
@@ -82,8 +82,8 @@ function GroupTable({ group, athletes, basis }: { group: HeatmapGroup; athletes:
                 <div key={group.columns[i].axisId} className="flex flex-wrap justify-between gap-x-3">
                   <dt className="min-w-0 text-ink-secondary [overflow-wrap:anywhere]">{axisLabel(group.columns[i].axisId, t, locale)}</dt>
                   <dd className="readout tabular-nums">
-                    {cell.state ? (
-                      <><span aria-hidden>{SIGN[cell.state]} </span>{t(`profilBezug.development.state.${cell.state}`)}</>
+                    {cell.axis ? (
+                      <><span aria-hidden>{SIGN[cell.axis.state]} </span>{t(`profilBezug.development.state.${cell.axis.state}`, { better: cell.axis.better, worse: cell.axis.worse, total: cell.axis.total })}</>
                     ) : cell.percent != null ? t('profilBezug.goal.percent', { percent: cell.percent }) : t('profilBezug.goal.noValue')}
                   </dd>
                 </div>
@@ -97,7 +97,7 @@ function GroupTable({ group, athletes, basis }: { group: HeatmapGroup; athletes:
         <dl>
           {group.columns.map((column, i) => {
             const count = basis === 'development'
-              ? countWorse(rows.map((r) => r.cells[i].state!))
+              ? countWorse(rows.map((r) => r.cells[i].axis!.state))
               : countReached(rows.map((r) => r.cells[i].percent))
             return (
               <div key={column.axisId} className="flex flex-wrap justify-between gap-x-3">

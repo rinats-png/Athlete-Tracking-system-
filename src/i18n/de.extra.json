@@ -7355,17 +7355,18 @@
     "development": {
       "basis": "Deine jüngste Messung gegen deine erste vergleichbare. Ein Urteil gibt es nur, wenn die Veränderung grösser ist als der Messfehler. Kein Vergleich mit anderen.",
       "chart": "Netz: Entwicklung je Achse gegen den Ausgangswert. Die Werte stehen in der Liste darunter.",
-      "legend": "Innen: schlechter (−) · Mitte: im Messfehler (=) oder uneinheitlich (±) · aussen: besser (+). Schraffiert: nicht gemessen. Gepunktet: noch keine Aussage.",
+      "legend": "Innen: alle Tests schlechter (−) · Mitte: alle im Messfehler (=) · aussen: alle besser (+). Schraffiert: nicht gemessen. Gepunktet: keine gemeinsame Aussage, die Zahlen stehen in der Liste.",
       "single": "Eine Messung: {{value}}. Ab der zweiten gleichen Messung zeigt sich eine Entwicklung.",
       "fromTo": "{{from}} → {{to}}",
       "state": {
         "better": "besser",
         "worse": "schlechter",
-        "mixed": "uneinheitlich",
+        "mixed": "{{worse}} von {{total}} Tests schlechter",
         "within_noise": "im Messfehler",
         "open": "noch keine Aussage",
         "missing": "nicht gemessen",
-        "few": "erst eine Messung"
+        "few": "erst eine Messung",
+        "partial": "{{better}} von {{total}} Tests besser"
       },
       "start": "Noch keine Messung. Mit dem ersten Test steht hier dein Stand, ab dem zweiten gleichen Test deine Entwicklung.",
       "measure": "Einen Test messen",
