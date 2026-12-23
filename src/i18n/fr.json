@@ -1256,8 +1256,8 @@
       "duration": "Durée",
       "rpe": "Effort (RPE 1–10)",
       "rpeHint": "Quelle a été la difficulté de la séance dans son ensemble ? Choisissez d'abord, puis enregistrez.",
-      "loadPreview": "Charge de séance : {{load}} AU — durée fois effort (Foster, sRPE).",
-      "dayLoad": "Charge du jour {{load}} AU",
+      "loadPreview": "Charge de séance : {{load}} UA — durée fois effort (Foster, sRPE).",
+      "dayLoad": "Charge du jour {{load}} UA",
       "kinds": {
         "strength": "Force",
         "endurance": "Endurance",
@@ -1280,7 +1280,7 @@
       "gap": "pas d'entrée"
     },
     "metrics": {
-      "load": "Charge du jour (AU)",
+      "load": "Charge du jour (UA)",
       "weightKg": "Poids (kg)",
       "sleepHours": "Sommeil (h)",
       "energy": "Énergie (1–5)",
@@ -1344,7 +1344,7 @@
       "noReserve": "Réserve non indiquée, calculé jusqu’à la limite",
       "duration": "Durée",
       "rpe": "Effort (RPE 1–10)",
-      "toDiary": "Entre dans le journal de ce jour comme séance de {{load}} AU.",
+      "toDiary": "Entre dans le journal de ce jour comme séance de {{load}} UA.",
       "toDiaryHint": "Avec durée et effort, la séance apparaît comme charge dans le journal — sans les deux, elle reste ici.",
       "save": "Enregistrer la séance"
     },

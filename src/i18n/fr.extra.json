@@ -1841,8 +1841,8 @@
       },
       "load_spike_review": {
         "title": "Charge nettement au-dessus de ton niveau",
-        "body_atLeast": "Cette semaine au moins {{load}} AU, l’habituel est d’environ {{typical}} AU. Descriptif, aucun jugement sur le risque. Valable s’il ne manque aucune séance dans les semaines précédentes.",
-        "body": "Cette semaine {{load}} AU, habituellement environ {{typical}} AU. Descriptif, aucune affirmation sur un risque. Valable s’il ne manque aucune séance dans les semaines précédentes."
+        "body_atLeast": "Cette semaine au moins {{load}} UA, l’habituel est d’environ {{typical}} UA. Descriptif, aucun jugement sur le risque. Valable s’il ne manque aucune séance dans les semaines précédentes.",
+        "body": "Cette semaine {{load}} UA, habituellement environ {{typical}} UA. Descriptif, aucune affirmation sur un risque. Valable s’il ne manque aucune séance dans les semaines précédentes."
       },
       "load_plus_recovery": {
         "title": "Semaine chargée, récupération notable",
@@ -1996,7 +1996,7 @@
     },
     "weeks": {
       "title": "Douze semaines",
-      "typical": "Semaine habituelle (moyenne des quatre semaines précédentes) : {{value}} AU",
+      "typical": "Semaine habituelle (moyenne des quatre semaines précédentes) : {{value}} UA",
       "noTypical": "Une semaine habituelle demande au moins deux des quatre semaines précédentes, entièrement saisies.",
       "aria": "Charge hebdomadaire des douze dernières semaines en barres",
       "thisWeek": "cette semaine",
