@@ -150,3 +150,37 @@ test('Gesteuerte Seite: Anfragen an eine fremde Herkunft kommen an, mit und ohne
     dienst.close()
   }
 })
+
+/**
+ * Zweimal stand ein Fall in WebKit zwei Minuten lang still, nach dem ersten Laden und vor der gesteuerten
+ * Seite. Hier hat jeder Schritt eine Frist und nennt seinen Zustand: Richtet sich der Service Worker nicht
+ * ein, lädt die Seite nicht neu, oder schliesst nur der Browser nicht?
+ */
+test('Einrichten des Service Workers: jeder Schritt mit Frist', async ({ browser }) => {
+  test.setTimeout(150_000)
+  const name = test.info().project.name
+  const beginn = Date.now()
+  const frist = <T,>(was: Promise<T>, ms: number) => Promise.race([was.then((v) => ({ v }), (e: Error) => ({ fehler: e.message.split('\n')[0] })), new Promise<{ steht: true }>((r) => setTimeout(() => r({ steht: true }), ms))])
+  const sage = (schritt: string, was: unknown) => console.log(`[${name}] ${test.info().repeatEachIndex} ${((Date.now() - beginn) / 1000).toFixed(1)} s ${schritt}: ${JSON.stringify(was)}`)
+  const ctx = await browser.newContext({ serviceWorkers: 'allow', baseURL: test.info().project.use.baseURL, viewport: { width: 390, height: 844 } })
+  const page = await ctx.newPage()
+  const offen = new Set<string>()
+  page.on('request', (r) => offen.add(r.url()))
+  page.on('requestfinished', (r) => offen.delete(r.url()))
+  page.on('requestfailed', (r) => offen.delete(r.url()))
+  const zustand = () => page.evaluate(async () => {
+    const r = await navigator.serviceWorker.getRegistration()
+    return { gesteuert: navigator.serviceWorker.controller != null, installiert: r?.installing?.state ?? null, wartet: r?.waiting?.state ?? null, laeuft: r?.active?.state ?? null, ablagen: await Promise.all((await caches.keys()).map(async (k) => [k, (await (await caches.open(k)).keys()).length])) }
+  })
+  await openDemo(page)
+  const bereit = await frist(page.evaluate(() => navigator.serviceWorker.ready.then(() => true)), 40_000)
+  sage('bereit', bereit)
+  sage('Zustand', await frist(zustand(), 10_000))
+  const neu = await frist(page.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 }).then(() => true), 35_000)
+  sage('neu geladen', neu)
+  sage('Zustand', await frist(zustand(), 10_000))
+  if (offen.size) sage('offene Anfragen', [...offen].slice(0, 10))
+  const zu = await frist(ctx.close().then(() => true), 20_000)
+  sage('geschlossen', zu)
+  expect([bereit, neu]).toEqual([{ v: true }, { v: true }])
+})

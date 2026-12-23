@@ -13,7 +13,8 @@ on:
     branches: ['cloud/browserlauf']
 
 concurrency:
-  group: browser-abnahme
+  # Je Zweig, damit sich Läufe verschiedener Zweige nicht abbrechen.
+  group: browser-abnahme-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -27,7 +28,9 @@ jobs:
       # Ein Teil darf den anderen nicht abbrechen: gesucht ist die vollständige Liste.
       fail-fast: false
       matrix:
-        browser: [firefox, webkit]
+        browser: [webkit]
+        # Ein Läufer allein braucht für diesen Satz über eine Stunde.
+        teil: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -45,14 +48,15 @@ jobs:
           KYDON_DIST: /tmp/kydon-bau
           KYDON_PORT: '4173'
           KYDON_ALLE_BROWSER: '1'
-        # Vierter Lauf: derselbe Stand wie der dritte (P0 aaad00fd), aber ohne Service Worker. Dazu die
-        # Klärung, ob eine gesteuerte Seite einen echten Dienst erreicht.
+        # Fünfter Lauf (P0 aaad00fd): In WebKit laufen Anfragen einer gesteuerten Seite an `route` vorbei
+        # zum echten Dienst (Lauf 51230783596). Der Abgleich gegen den nachgestellten Server ist dort
+        # deshalb nur ohne Service Worker aussagekräftig. Teil 1 sucht zusätzlich den seltenen Stillstand
+        # beim ersten Einrichten des Service Workers.
         run: |
           set +e
-          npx playwright test tests/browserklaerung -g 'Gesteuerte Seite' --project=${{ matrix.browser }} --retries=0 --repeat-each=3 --workers=1 --trace off --reporter=list --output=/tmp/erg-a; a=$?
-          # Firefox hatte im dritten Lauf keinen gemeinsamen Ausfall, nur vier Einzelfälle.
-          [ '${{ matrix.browser }}' = webkit ] || exit $a
-          KYDON_OHNE_SW=1 npx playwright test tests/abnahme-k-faelle tests/abnahme-abgleich tests/abnahme-p0-sync tests/fremdpruefung- tests/sync- tests/gesundheit tests/konto-loeschen --project=${{ matrix.browser }} --retries=0 --workers=2 --trace off --reporter=list --output=/tmp/erg-b; b=$?
+          a=0
+          if [ '${{ matrix.teil }}' = 1 ]; then npx playwright test tests/browserklaerung -g 'Einrichten' --project=${{ matrix.browser }} --retries=0 --repeat-each=15 --workers=1 --trace off --reporter=list --output=/tmp/erg-a; a=$?; fi
+          KYDON_OHNE_SW=1 npx playwright test tests/abnahme-k-faelle tests/abnahme-abgleich tests/abnahme-p0-sync tests/fremdpruefung- tests/sync- tests/gesundheit tests/konto-loeschen --project=${{ matrix.browser }} --shard=${{ matrix.teil }}/4 --retries=0 --workers=2 --trace off --reporter=list --output=/tmp/erg-b; b=$?
           exit $((a + b))
       - name: Seitenzustand der roten Fälle
         if: failure()
