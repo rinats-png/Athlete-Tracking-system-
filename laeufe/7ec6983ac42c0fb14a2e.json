@@ -1,0 +1,12 @@
+{
+ "schluessel": "7ec6983ac42c0fb14a2e",
+ "commit": "82423a80",
+ "baum": "328faf65de6c9952",
+ "projekt": "phone",
+ "tests": "tests/gesundheit-anzeige.spec.ts tests/sync-gesundheit.spec.ts tests/datenregeln.spec.ts tests/loading.spec.ts tests/health.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T18:30Z"
+}
