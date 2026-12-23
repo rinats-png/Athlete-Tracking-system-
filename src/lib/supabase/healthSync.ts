@@ -252,6 +252,8 @@ const HEADS = 1000
 const PAYLOADS = 20
 /** So oft beginnt ein Lauf von vorn, wenn ihm ein anderes Gerät dazwischenschreibt. */
 const PASSES = 6
+/** So lange wartet eine Änderung, wenn der Server die Person gerade festhält, in ms, um bis zur Hälfte gestreut. */
+const BUSY_WAITS = [200, 600, 1500]
 
 /**
  * Einmal abgleichen.
@@ -319,10 +321,24 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   // Nur, was dieser Lauf abgleicht: der Abgleich der Dokumente räumt daneben vielleicht eine gelöschte Person.
   const save = () => holds() && writeHealthRun({ ...readHealthRun(), ...Object.fromEntries(read().athletes.flatMap((a) => (known[a.id] ? [[a.id, known[a.id]]] : []))) })
 
+  /**
+   * 409 mit `hint: retry` heisst: die Person wird gerade von anderswo geändert, geschehen ist nichts. Das dauert
+   * Augenblicke, also still noch einmal. Bleibt es dabei, endet der Lauf wie bei jedem Fehler, und der nächste holt es nach.
+   */
+  const whenFree = async <T extends { status: number; error: { hint?: string | null } | null }>(send: () => PromiseLike<T>): Promise<T> => {
+    for (const wait of BUSY_WAITS) {
+      const answer = await send()
+      if (answer.status !== 409 || answer.error?.hint !== 'retry') return answer
+      await new Promise((resolve) => setTimeout(resolve, wait * (0.5 + Math.random())))
+      // Inzwischen abgemeldet oder fremder Bestand: dann gilt die Absage.
+      if (!holds()) return answer
+    }
+    return send()
+  }
   /** Eine Zeile schreiben, wenn sie noch so dasteht wie gelesen. Gibt ihr neues `updated_at`; `null`: jemand war schneller. */
   const rewrite = async (athleteId: string, id: string, seen: string, change: { payload?: string; deleted_at?: null }): Promise<string | null | 'failed'> => {
     if (!holds()) return 'failed'
-    const { data, error } = await table().update({ ...change, device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id).eq('updated_at', seen).select('updated_at')
+    const { data, error } = await whenFree(() => table().update({ ...change, device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id).eq('updated_at', seen).select('updated_at'))
     return error || !data ? 'failed' : data[0] ? String(data[0].updated_at) : null
   }
   const keyHolds = async (): Promise<boolean> => {
@@ -386,7 +402,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     if (head?.deleted_at) {
       // Eine zurückgeholte Person. Was ein Gerät ohne Phrase mit ihr zusammen als gelöscht vermerkt hat, lebt wieder.
       if (!holds()) return 'failed'
-      const { data, error } = await table().update({ deleted_at: null, device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('deleted_at', head.deleted_at).neq('entry_id', metaId).select('entry_id')
+      const { data, error } = await whenFree(() => table().update({ deleted_at: null, device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('deleted_at', head.deleted_at!).neq('entry_id', metaId).select('entry_id'))
       if (error || !data) return 'failed'
     }
     const last = known[athleteId]?.meta ?? null
