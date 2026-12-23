@@ -20,6 +20,12 @@ type Stoerung = {
   dauernd?: boolean
 }
 
+/**
+ * Arbeitsbaum der alten App, nur zusammen mit REAL_FASSUNGEN=1. Allein gesetzt gilt er nicht: sonst bekäme
+ * auch ein Gerät mit der neuen App den Stand des vorigen hineinkopiert (`zurPersonMitDaten`), und der Fall prüfte nichts.
+ */
+const ALT_BAUM = process.env.REAL_FASSUNGEN === '1' ? process.env.REAL_ALT_BAUM : undefined
+
 export interface Geraet {
   name: string
   context: BrowserContext
@@ -83,7 +89,7 @@ export async function geraet(browser: Browser, name: string, options: { uhrMs?: 
   // Ein eingerichtetes, leeres Gerät ohne Konto; angemeldet wird über die Oberfläche.
   // Mit einer alten App daneben beginnt jedes Gerät mit einem Bestand, den auch sie kennt; die neue hebt ihn an.
   // REAL_ALT_BAUM: Arbeitsbaum der alten App, dann kommt der leere Bestand aus ihrem eigenen Schema.
-  const altBaum = process.env.REAL_FASSUNGEN === '1' ? process.env.REAL_ALT_BAUM : undefined
+  const altBaum = ALT_BAUM
   const leer = altBaum ? ((await import(`${altBaum}/src/lib/store/schema.ts`)) as { emptyData: typeof emptyData }).emptyData() : emptyData()
   const store = { ...leer, ...(process.env.REAL_FASSUNGEN === '1' && !altBaum ? { version: 51 } : {}) }
   store.athletes[0].profile.onboardingCompletedAt = new Date(Date.now() + (options.uhrMs ?? 0)).toISOString()
@@ -145,9 +151,9 @@ export async function abgleichen(g: Geraet, options: { online?: boolean; warten?
   g.netz = true
   await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
   // Die alte Fassung hat an diesem Feld noch keine Kennung.
-  const panel = process.env.REAL_ALT_BAUM ? g.page.locator('main') : g.page.getByTestId('sync-panel')
+  const panel = ALT_BAUM ? g.page.locator('main') : g.page.getByTestId('sync-panel')
   // Die Fassungen vor Schema 43 fragen erst, ob überhaupt abgeglichen werden soll.
-  if (process.env.REAL_ALT_BAUM) {
+  if (ALT_BAUM) {
     const ein = panel.getByRole('button', { name: 'Synchronisierung einschalten' })
     await expect(ein.or(panel.getByRole('button', { name: 'Jetzt abgleichen' })).first()).toBeVisible({ timeout: 20_000 })
     if (await ein.isVisible()) {
@@ -164,7 +170,7 @@ export async function abgleichen(g: Geraet, options: { online?: boolean; warten?
   }
   await ruhe(g, 2_500, options.geduldMs)
   if (!options.online) g.netz = false
-  if (process.env.REAL_ALT_BAUM) await zurPersonMitDaten(g)
+  if (ALT_BAUM) await zurPersonMitDaten(g)
 }
 
 /** Was das letzte abgeglichene Gerät eines Kontos trug, nur für die alte Fassung. */
