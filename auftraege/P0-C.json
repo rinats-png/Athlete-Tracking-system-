@@ -34,7 +34,8 @@
   "tests/geloescht-zweitschriften.spec.ts",
   "tests/fremdpruefung-zweitschrift.spec.ts",
   "src/lib/store/goneCopies.ts",
-  "src/lib/store/demoStore.ts"
+  "src/lib/store/demoStore.ts",
+  "src/domain/goneKey.ts"
  ],
  "haengtAb": [
   "P0-S1"
