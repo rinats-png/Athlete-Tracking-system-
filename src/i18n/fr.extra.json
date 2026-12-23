@@ -20,7 +20,6 @@
     "deviation": {
       "pull_up_max_reps": "Protocole différent : dans la source, les tractions se faisaient à une poutre, pas à une barre.",
       "vertical_jump_reach": "Protocole incomplètement connu : la source n’indique ni le nombre d’essais, ni le calcul du résultat, ni l’élan des bras.",
-      "judogi_chin_up_reps": "Protocole différent : la source compte à la flexion maximale du coude, l’app seulement quand le menton dépasse la hauteur de prise.",
       "shuttle_5x5m": "Protocole incomplètement connu : la source n’indique ni le chronométrage ni le départ.",
       "seated_med_ball_throw": "Protocole incomplètement connu : la source n’indique ni la position des jambes ni le point de mesure."
     },
@@ -7743,6 +7742,9 @@
     },
     "jumpForm": {
       "3": "5 meilleurs sauts, meilleure de 3 séries"
+    },
+    "lineRule": {
+      "3": "Les deux pieds au-delà de la ligne, en salle"
     }
   },
   "variantSteps": {
@@ -7756,6 +7758,9 @@
     },
     "jumpForm": {
       "3": "15 min d’échauffement, puis trois sauts isolés maximaux, 4 min de repos et une série d’essai facile. Ensuite trois séries avec 90 s de repos : un saut de départ qui ne compte pas, puis dix sauts sans pause, mains sur les hanches, genoux et hanches raides. Par série, moyenne des cinq sauts à l’indice le plus élevé ; la meilleure série compte. Charge élevée : seulement reposé et sans douleur."
+    },
+    "lineRule": {
+      "3": "En salle sur 5 m, cinq longueurs. Les deux pieds entièrement au-delà de chaque ligne. La comparaison porte sur le plus rapide de deux passages."
     }
   },
   "fields": {

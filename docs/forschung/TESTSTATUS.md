@@ -4,15 +4,15 @@ Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «ta
 
 | Status | Tests |
 |---|---|
-| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 27 |
+| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 26 |
 | zusätzliche Testvariante möglich | 22 |
 | Quelle gefunden, aber nicht ausreichend geprüft | 21 |
 | Quelle vorhanden, Protokoll abweichend | 59 |
-| Nutzungsstatus ungeklärt | 13 |
+| Nutzungsstatus ungeklärt | 14 |
 | keine Quelle gefunden | 20 |
 | **Summe** | **162** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 9 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 18 nur den Abstand zum Gruppenmittel.
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 9 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 17 nur den Abstand zum Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
@@ -32,7 +32,6 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `plank_hold` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/app15052722, 10.1186/s12889-018-5891-x | Nur Orientierung für m/w 18–62 J.; m+w 8–12 J. | – |
 | `wingate_30s` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.01619 | Nur Orientierung für m 12–39 J. (football) | – |
 | `lactate_step_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-022-05084-1, 10.3389/fphys.2019.00886 | Nur Orientierung für m+w 13–18 J.; m 18–35 J. (football) | – |
-| `judogi_chin_up_reps` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jcm15135176 | Nur Gruppenmittel für m 21–31 J. (bjj) | – |
 | `vo2max_ergospirometry` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-025-05978-w, 10.1371/journal.pone.0064319 | Nur Gruppenmittel für m+w 55–75 J.; m+w 20–90 J. | – |
 | `taaa_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1371/journal.pone.0264910 | Nur Gruppenmittel für m 18–35 J. (taekwondo) | – |
 | `shuttle_5x5m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/ijerph22030417 | Nur Gruppenmittel für m+w 6–12 J. | – |
@@ -151,6 +150,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `swim_100m_breaststroke` | Nutzungsstatus ungeklärt | 10.1038/s41598-022-13837-3 | Zweimal gelesen und eingebaut, aber gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Entscheid des Betreibers. | – |
 | `swim_100m_butterfly` | Nutzungsstatus ungeklärt | 10.1038/s41598-022-13837-3 | Zweimal gelesen und eingebaut, aber gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Entscheid des Betreibers. | – |
 | `gi_grip_hang` | Nutzungsstatus ungeklärt | 10.12965/jer.1836020.010 | Inhaltlich derselbe Versuch wie judogi_chin_up_hold; passende Werte nur für Judo-Nachwuchs unter CC BY-NC, für erwachsene BJJ-Athleten nichts Ausreichendes | – |
+| `judogi_chin_up_reps` | Nutzungsstatus ungeklärt | 10.12965/jer.1836020.010 | Protokoll passt zu Agostinho 2018 (Kadetten/Junioren, n je Gruppe ≥35), Lizenz CC BY-NC; keine freie Alternative mit ausreichendem n | – |
 | `judogi_chin_up_hold` | Nutzungsstatus ungeklärt | 10.12965/jer.1836020.010 | Protokoll passt zu Agostinho 2018 (Ende bei Armstreckung; App: Kinn sinkt), Lizenz CC BY-NC. Freie BJJ-Quelle zu klein und anderes Abbruchkriterium | – |
 | `fencing_endurance_test` | Nutzungsstatus ungeklärt | 10.18725/oparu-4274 | Das Ulmer Stufenprotokoll ist in zwei frei lesbaren Dissertationen beschrieben: 7 m, Start 3 km/h, +1 km/h je 3 min, 30 s Pause, Abbruch bei Erschöpfung oder dreimaligem Verfehlen | – |
 | `swim_50m` | Nutzungsstatus ungeklärt | 10.1038/s41598-022-13837-3 | Zweimal gelesen und eingebaut, aber gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Entscheid des Betreibers. | – |

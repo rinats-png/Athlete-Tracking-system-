@@ -425,3 +425,6 @@ Der Ablauf der Quelle ist je eine eigene Variante. Bestehende Varianten und Altd
 - **TAAA:** Sechs Trittzahlen sind Pflicht, das Ergebnis ist ihr Mittel. Alte Punktwerte behalten Zahl und Einheit, gelten als frühere Anleitung und tragen weder Entwicklung noch Ziel. Es braucht keine Migration: Die früheren Felder stehen in `FORMER_DEFINITION` (`src/data/testCatalog.ts`), gelesen wird über `testOf`. Ein altes Ziel in Punkten bleibt gespeichert.
 - **Klimmzug, Norwegen:** Die Gruppe heisst jetzt «vorausgewählt»; «bis zur Erschöpfung» ist gestrichen, das steht nicht in der Quelle.
 - **Farmers Carry:** kein Fremdvergleich.
+- **Judogi-Klimmzug:** zurückgehalten. Die Quelle zählt bei grösster Ellbogenbeugung, die App mit dem Kinn über der Griffhöhe.
+- **5 × 5 m:** Vergleich nur mit der neuen Variante «beide Füsse über die Linie, in der Halle». Messungen ohne diese Angabe bekommen keinen Vergleich.
+- **Klimmzug an der Stange:** bleibt Orientierung, nur Obergriff; am Vergleich steht, dass die Quelle an einem Balken gemessen hat.

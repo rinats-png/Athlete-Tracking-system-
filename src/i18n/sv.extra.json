@@ -20,7 +20,6 @@
     "deviation": {
       "pull_up_max_reps": "Annat utförande: i källan gjordes chinsen på en balk, inte på en stång.",
       "vertical_jump_reach": "Utförandet är inte helt känt: källan anger inte antal försök, hur resultatet räknades eller armsving.",
-      "judogi_chin_up_reps": "Annat utförande: källan räknar vid största böjning i armbågen, appen först när hakan är över grepphöjden.",
       "shuttle_5x5m": "Utförandet är inte helt känt: källan anger varken tidtagning eller start.",
       "seated_med_ball_throw": "Utförandet är inte helt känt: källan anger varken benställning eller mätpunkt."
     },
@@ -7743,6 +7742,9 @@
     },
     "jumpForm": {
       "3": "5 bästa hopp, bästa av 3 omgångar"
+    },
+    "lineRule": {
+      "3": "Båda fötterna över linjen, inomhus"
     }
   },
   "variantSteps": {
@@ -7756,6 +7758,9 @@
     },
     "jumpForm": {
       "3": "15 min uppvärmning, sedan tre maximala enkelhopp, 4 min vila och en lätt provomgång. Därefter tre omgångar med 90 s vila: ett starthopp som inte räknas, sedan tio hopp utan paus, händerna på höfterna, stela knän och höfter. Per omgång medlet av de fem hoppen med högst index; bästa omgången räknas. Hög belastning: bara utvilad och utan besvär."
+    },
+    "lineRule": {
+      "3": "Inomhus över 5 m, fem längder. Båda fötterna helt över varje linje. Jämförelsen gäller det snabbaste av två lopp."
     }
   },
   "fields": {

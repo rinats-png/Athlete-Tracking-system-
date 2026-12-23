@@ -20,7 +20,6 @@
     "deviation": {
       "pull_up_max_reps": "Different procedure: in the source, people pulled up on a beam, not a bar.",
       "vertical_jump_reach": "Procedure not fully known: the source does not state the number of attempts, the scoring or the arm swing.",
-      "judogi_chin_up_reps": "Different procedure: the source counts at maximum elbow flexion, the app only with the chin above grip height.",
       "shuttle_5x5m": "Procedure not fully known: the source does not state how time was taken or how the run started.",
       "seated_med_ball_throw": "Procedure not fully known: the source states neither the leg position nor the measuring point."
     },
@@ -7743,6 +7742,9 @@
     },
     "jumpForm": {
       "3": "5 best jumps, best of 3 rounds"
+    },
+    "lineRule": {
+      "3": "Both feet over the line, indoors"
     }
   },
   "variantSteps": {
@@ -7756,6 +7758,9 @@
     },
     "jumpForm": {
       "3": "Warm up for 15 min, then three maximal single jumps, 4 min rest and one easy practice round. Then three rounds with 90 s rest: one jump to start, which does not count, then ten jumps without a pause, hands on hips, knees and hips stiff. Per round, the mean of the five jumps with the highest index; the best round counts. High load: only when rested and free of complaints."
+    },
+    "lineRule": {
+      "3": "Indoors over 5 m, five lengths. Both feet fully over each line. The comparison uses the faster of two runs."
     }
   },
   "fields": {

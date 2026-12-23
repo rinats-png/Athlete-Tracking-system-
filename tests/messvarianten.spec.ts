@@ -63,6 +63,7 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['grace', 'durationSeconds', { workoutLoad: 1 }, { workoutLoad: 2 }],
   ['bronco_shuttle_1200m', 'durationSeconds', { broncoForm: 1 }, { broncoForm: 2 }],
   ['shuttle_5x5m', 'durationSeconds', { lineRule: 1 }, { lineRule: 2 }],
+  ['shuttle_5x5m', 'durationSeconds', { lineRule: 1 }, { lineRule: 3 }],
   ['inverted_row_max_reps', 'reps', { rowForm: 1 }, { rowForm: 2 }],
   ['strength_10rm', 'total10RmKg', { pressExercise: 1 }, { pressExercise: 2 }],
   ['farmers_carry', 'durationSeconds', { carryForm: 1 }, { carryForm: 2 }],
@@ -99,7 +100,7 @@ test.describe('Fachlogik', () => {
     for (const [key, codes] of Object.entries(VARIANT_CODES))
       expect([...namen(de.variants, key), ...namen(extra.variants, key)].sort(), key).toEqual(Object.keys(codes).sort())
     // Was nur im Zusatzwörterbuch steht, legt einen ganzen Ablauf fest: Er steht unter der Auswahl.
-    for (const key of ['stopRule', 'pressExercise', 'jumpForm']) expect(namen(extra.variantSteps, key), key).toEqual(namen(extra.variants, key))
+    for (const key of ['stopRule', 'pressExercise', 'jumpForm', 'lineRule']) expect(namen(extra.variantSteps, key), key).toEqual(namen(extra.variants, key))
   })
 
   for (const [slug, metric, a, b] of WECHSEL) {

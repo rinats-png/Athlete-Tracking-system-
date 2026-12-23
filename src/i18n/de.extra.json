@@ -20,7 +20,6 @@
     "deviation": {
       "pull_up_max_reps": "Ablauf weicht ab: In der Quelle wurde an einem Balken gezogen, nicht an einer Stange.",
       "vertical_jump_reach": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Zahl der Versuche noch Wertung und Armschwung.",
-      "judogi_chin_up_reps": "Ablauf weicht ab: Die Quelle zählt bei grösster Beugung im Ellbogen, die App erst mit dem Kinn über der Griffhöhe.",
       "shuttle_5x5m": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Zeitmessung noch Start.",
       "seated_med_ball_throw": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Beinstellung noch Messpunkt."
     },
@@ -7743,6 +7742,9 @@
     },
     "jumpForm": {
       "3": "5 beste Sprünge, bester von 3 Durchgängen"
+    },
+    "lineRule": {
+      "3": "Beide Füsse über die Linie, in der Halle"
     }
   },
   "variantSteps": {
@@ -7756,6 +7758,9 @@
     },
     "jumpForm": {
       "3": "15 min aufwärmen, dann drei maximale Einzelsprünge, 4 min Pause und ein lockerer Probedurchgang. Danach drei Durchgänge mit 90 s Pause: ein Sprung zum Start, der nicht zählt, dann zehn Sprünge ohne Pause, Hände an den Hüften, Knie und Hüfte steif. Je Durchgang das Mittel der fünf Sprünge mit dem höchsten Index; der beste Durchgang zählt. Hohe Belastung: nur ausgeruht und beschwerdefrei."
+    },
+    "lineRule": {
+      "3": "In der Halle auf 5 m, fünf Strecken. An jeder Linie beide Füsse ganz darüber. Verglichen wird mit dem schnelleren von zwei Läufen."
     }
   },
   "fields": {

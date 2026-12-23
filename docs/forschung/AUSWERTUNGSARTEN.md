@@ -21,24 +21,28 @@ Ein Test kann mehrere Arten tragen; die Spalten ergeben zusammen nicht 161.
 |---|---|---|---|---|
 | Norm | 0 | 15 | 142 | 5 |
 | Empirisch | 4 | 10 | 143 | 5 |
-| Orientierung | 15 | 31 | 111 | 5 |
+| Orientierung | 19 | 27 | 111 | 5 |
 | Modelliert | 4 | 0 | 153 | 5 |
 | Entwicklung | 90 | 72 | 0 | 0 |
 | Ziel | 90 | 72 | 0 | 0 |
 
-Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel, kein Fremdvergleich: 142.
+Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel, kein Fremdvergleich: 138.
 
 ## Was für die bedingten Orientierungen fehlt
 
 | Nötig | Anzahl | Tests |
 |---|---|---|
 | Ablauf der App an die Quelle angleichen | 3 | `plank_hold`, `strength_10rm`, `multiple_jump_test` |
-| Entscheid des Betreibers: Genügt ein Hinweis auf die Abweichung? | 6 | `farmers_carry`, `pull_up_max_reps`, `vertical_jump_reach`, `judogi_chin_up_reps`, `shuttle_5x5m`, `seated_med_ball_throw` |
+| Bedingung der Quelle in der App abfragen, bis dahin kein Vergleich | 2 | `farmers_carry`, `judogi_chin_up_reps` |
 | Variante oder Angabe in der App festlegen | 13 | `sprint_10m`, `sprint_20m`, `sprint_30m`, `hand_release_push_up`, `sprint_drag_carry`, `run_2_mile`, `deadlift_3rm_aft`, `side_plank_endurance`, `ckcuest`, `isometric_mid_thigh_pull`, `shuttle_4x10m`, `illinois_agility`, `mcgill_flexor_endurance` |
 | Auskunft: Die Quelle lässt eine nötige Angabe offen | 2 | `shuttle_5_10_5`, `special_judo_fitness_test` |
 | Nutzungsrechte klären | 4 | `gi_grip_hang`, `judogi_chin_up_hold`, `row_500m`, `dips_max_reps` |
 | Volltext beschaffen und lesen | 2 | `trunk_peak_torque`, `bosco_jump_60s` |
 | Rohdaten prüfen | 1 | `run_1000m` |
+
+## Noch sichtbar, obwohl zurückzuhalten
+
+Keine.
 
 ## Übersicht
 
@@ -65,11 +69,11 @@ Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel,
 | T-Test (`t_test_agility`) | nein | nein | ja | nein | ja | ja |
 | Countermovement Jump (`countermovement_jump`) | bedingt | nein | ja | nein | bedingt | bedingt |
 | Squat Jump (`squat_jump`) | bedingt | nein | ja | nein | bedingt | bedingt |
-| Vertikalsprung (Reichhöhe) (`vertical_jump_reach`) | nein | nein | bedingt | nein | bedingt | bedingt |
+| Vertikalsprung (Reichhöhe) (`vertical_jump_reach`) | nein | nein | ja | nein | bedingt | bedingt |
 | Wiederholungssprünge 15 s (`repeated_jump_15s`) | nein | nein | nein | nein | ja | ja |
 | Schulterdrücken (Overhead Press) (`overhead_press_1rm`) | nein | nein | nein | nein | ja | ja |
 | Umsetzen (Clean) (`clean_1rm`) | nein | nein | nein | nein | ja | ja |
-| Klimmzüge maximal (`pull_up_max_reps`) | bedingt | nein | bedingt | nein | ja | ja |
+| Klimmzüge maximal (`pull_up_max_reps`) | bedingt | nein | ja | nein | ja | ja |
 | Klimmzug mit Zusatzgewicht (`weighted_pull_up_1rm`) | nein | nein | ja | nein | ja | ja |
 | 1,5 Meilen Lauf (2414 m) (`run_1_5_mile`) | nein | nein | nein | nein | ja | ja |
 | 5 km Lauf (`run_5k`) | nein | nein | nein | nein | ja | ja |
@@ -145,7 +149,7 @@ Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel,
 | TAIKT (Taekwondo-Kicktest) (`taikt_kick_test`) | nein | nein | nein | nein | ja | ja |
 | TAAA-Test (Taekwondo) (`taaa_test`) | nein | nein | ja | nein | ja | ja |
 | Fencing Endurance Test (FET) (`fencing_endurance_test`) | nein | nein | nein | nein | ja | ja |
-| 5×5-m-Shuttle (`shuttle_5x5m`) | nein | nein | bedingt | nein | bedingt | bedingt |
+| 5×5-m-Shuttle (`shuttle_5x5m`) | nein | nein | ja | nein | bedingt | bedingt |
 | Ausfallzeit (Fechten) (`lunge_time`) | nein | nein | nein | nein | bedingt | bedingt |
 | Agility-Test (Pencak Silat) (`pencak_silat_agility`) | unzulässig | unzulässig | unzulässig | unzulässig | bedingt | bedingt |
 | Marathon-Zielzeit (`marathon_finish_time`) | nein | nein | nein | nein | bedingt | bedingt |
@@ -189,7 +193,7 @@ Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel,
 | Drop Jump (Reaktivkraftindex) (`drop_jump_rsi`) | nein | nein | nein | nein | bedingt | bedingt |
 | Fünfersprung (5-Bound-Test) (`five_bound_test`) | nein | nein | nein | nein | ja | ja |
 | Bosco-Sprungtest (60 s) (`bosco_jump_60s`) | nein | nein | bedingt | nein | bedingt | bedingt |
-| Medizinballstoss im Sitzen (`seated_med_ball_throw`) | nein | nein | bedingt | nein | bedingt | bedingt |
+| Medizinballstoss im Sitzen (`seated_med_ball_throw`) | nein | nein | ja | nein | bedingt | bedingt |
 | Explosive Liegestütze (10 s) (`plyo_push_up_10s`) | nein | nein | nein | nein | ja | ja |
 | Wandsitz (90°) (`wall_sit_hold`) | nein | nein | nein | nein | ja | ja |
 | Einbeinige Kniebeuge (Pistol) (`pistol_squat_test`) | nein | nein | nein | nein | ja | ja |
@@ -234,11 +238,11 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `t_test_agility` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 33 Personen [10.1371/journal.pone.0264910] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `countermovement_jump` | bedingt: Verteilung vorhanden, gesperrt: Personenzahl zu klein oder nicht belegt; Zweifel an den Ausgangsdaten [10.1371/journal.pone.0237423, 10.5281/zenodo.18190244] | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 35 bis 502 Personen je Gruppe [10.1111/sms.70322, 10.1371/journal.pone.0237423] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
 | `squat_jump` | bedingt: Verteilung vorhanden, gesperrt: Zweifel an den Ausgangsdaten [10.5281/zenodo.18190244] | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 31 bis 34 Personen je Gruppe [10.7717/peerj.5937] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
-| `vertical_jump_reach` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Die Quelle nennt weder Versuchszahl noch Wertung. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt [10.1186/s13102-016-0059-4] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
+| `vertical_jump_reach` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 30 bis 84 Personen je Gruppe. Zahl der Versuche, Wertung und Armschwung nennt die Quelle nicht [10.1186/s13102-016-0059-4] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
 | `repeated_jump_15s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Freie Perzentile der Sprunghöhe im 15-s-Test gibt es nur für spanische Skirennkinder von 11 bis 14 Jahren (8 Mädchen, 20 Jungen). Handhaltung und Bildung der Sprunghöhe sind nicht angegeben [10.24310/JPEHMjpehm.v1i2.6394] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `overhead_press_1rm` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Nur Kurzfassung lesbar, keine offene Lizenz [10.1177/17479541211020452] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `clean_1rm` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Für den vollen Clean keine Norm gefunden [10.13189/saj.2025.130125] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
-| `pull_up_max_reps` | bedingt: Verteilung vorhanden, als Orientierung gebunden; für eine Norm müssten Protokoll und Gruppe zur Quelle passen [10.1007/s00421-021-04784-4] | nein: Kein geeigneter Datensatz im Bestand | bedingt: In der Quelle an einem Balken gezogen. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt [10.1007/s00421-021-04784-4] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
+| `pull_up_max_reps` | bedingt: Verteilung vorhanden, als Orientierung gebunden; für eine Norm müssten Protokoll und Gruppe zur Quelle passen [10.1007/s00421-021-04784-4] | nein: Kein geeigneter Datensatz im Bestand | ja: Platz zwischen den Marken der Quelle, ohne Stufe, 11927 bis 18847 Personen je Gruppe [10.1007/s00421-021-04784-4] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `weighted_pull_up_1rm` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 47 Personen [10.1186/s13102-022-00502-5] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `run_1_5_mile` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Kein nutzbarer Fremdvergleich [10.7759/cureus.63391] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `run_5k` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Keine Vergleichswerte zum Zeitlauf der App über 5 km. Die zwei freien Verteilungen beruhen auf Selbstauskunft (Rennzeiten bzw. bestes Tempo) und sind kein Fremdvergleich [10.1186/s13102-016-0052-y] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
@@ -298,7 +302,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `hand_release_push_up` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Freie Werte (CC0) von 83 Kadettinnen und 156 Kadetten. Ausführung wie in der App, aber als dritte Disziplin einer Testbatterie, also vorermüdet. [10.1371/journal.pone.0283566] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `sprint_drag_carry` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Freie Werte (CC0) von 83 Kadettinnen und 156 Kadetten mit gleicher Last und Abfolge, aber als vierte Disziplin einer Batterie. Nur als benannte Variante vergleichbar. [10.1371/journal.pone.0283566] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `run_2_mile` | bedingt: Gemeinfreie Perzentile des US-Heeres (1988); gemessen nach Liegestützen und Sit-ups, daher nur als benannte Variante [10.21236/ada274547] | nein: Kein geeigneter Datensatz im Bestand | bedingt: Neu gefunden: gemeinfreie Perzentile des US-Heeres (Erhebung 1988) nach Geschlecht und Alter. Gemessen wurde der Lauf nach Liegestützen und Sit-ups, daher nur als benannte Variante. [10.21236/ada274547] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
-| `judogi_chin_up_reps` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Die Quelle zählt bei grösster Beugung im Ellbogen, die App mit dem Kinn über der Griffhöhe. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt [10.3390/jcm15135176] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
+| `judogi_chin_up_reps` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Die App fragt nicht ab: Zählung bei grösster Beugung im Ellbogen, nicht mit dem Kinn über der Griffhöhe. Bis dahin kein Vergleich [10.12965/jer.1836020.010] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `judogi_chin_up_hold` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Protokoll passt zu Agostinho 2018 (Ende bei Armstreckung; App: Kinn sinkt), Lizenz CC BY-NC. Freie BJJ-Quelle zu klein und anderes Abbruchkriterium [10.12965/jer.1836020.010] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `chin_up_max_reps` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Keine freie, geprüfte Normquelle für den strikten Klimmzug im Untergriff gefunden (Europe PMC, OpenAlex, Websuche; Nachsuche ohne neuen Treffer) | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `mcgill_flexor_endurance` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: 51 Frauen in den Rohdaten; die Füsse waren laut Abbildung frei, in der App sind sie fixiert. Nur als eigene Variante [10.7717/peerj.14469] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
@@ -314,7 +318,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `taikt_kick_test` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Nur 22 Personen veröffentlicht, gezeigt wird erst ab 30 (BEDARF-98.md, Rang 86) [10.3389/fphys.2026.1825858] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `taaa_test` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 39 Personen [10.1371/journal.pone.0264910] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `fencing_endurance_test` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Für die App-Fassung ohne Stufen passt keine Quelle. Werte deutscher Kaderfechter (Ulmer Fassung) stehen nicht unter freier Lizenz, die polnische Fassung nennt den Signaltakt nicht. Neu prüfen, sobald die App ein Stufenprotokoll festlegt [10.18725/oparu-4274] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
-| `shuttle_5x5m` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Die Quelle beschreibt die Zeitnahme nicht. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt [10.3390/ijerph22030417] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
+| `shuttle_5x5m` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 101 bis 277 Personen je Gruppe [10.3390/ijerph22030417] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
 | `lunge_time` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Keine freie Quelle | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
 | `pencak_silat_agility` | unzulässig: Kein Vergleich mit anderen möglich, solange der Test so offen ist: kein Parcours beschrieben | unzulässig: Kein Vergleich mit anderen möglich, solange der Test so offen ist: kein Parcours beschrieben | unzulässig: Kein Vergleich mit anderen möglich, solange der Test so offen ist: kein Parcours beschrieben | unzulässig: Kein Vergleich mit anderen möglich, solange der Test so offen ist: kein Parcours beschrieben | bedingt: Der Test beschreibt keinen Parcours; nur auf demselben Aufbau. Nur mit demselben Gerät |
 | `marathon_finish_time` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Entschieden: Wettkampfergebnis, kein Testwert (BEDARF-98.md, Rang 62) [10.3390/ijerph16112022] | nein: Keine modellierte Quelle in der App | bedingt: Strecke, Höhenprofil und Wetter wechseln von Rennen zu Rennen |
@@ -358,7 +362,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `drop_jump_rsi` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Für den beidbeinigen Drop Jump aus 30 cm wurde keine freie Vergleichstabelle gefunden; die Lesinski-Werte bleiben gesperrt [10.3390/sports14010015] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät. Nur bei gleicher Vorgabe (Fallhöhe (Box)) |
 | `five_bound_test` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Die Studierendenwerte aus Tunesien sind frei, aber die Tabelle ist in sich unstimmig und der Start weicht ab. Die Jugendwerte (Handball, Basketball) nennen kein n je Zelle. [10.1186/s13102-021-00376-z] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `bosco_jump_60s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Für 60 s mit Händen an den Hüften und etwa 90° Kniebeugung liegt keine freie Normtabelle vor. Die passenden Arbeiten sind nur als Abstract gelesen, die Originalarbeit von 1983 gar nicht [10.3389/fphys.2018.00543] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
-| `seated_med_ball_throw` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Die Quelle beschreibt die Beinhaltung nicht. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt [10.3389/fspor.2021.629453] | nein: Keine modellierte Quelle in der App | bedingt: Nur bei gleicher Vorgabe (Ballgewicht) |
+| `seated_med_ball_throw` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 70 bis 97 Personen je Gruppe. In der Quelle zwei Versuche statt drei, am Vergleich gekennzeichnet; Beinstellung und Messpunkt nennt sie nicht [10.3389/fspor.2021.629453] | nein: Keine modellierte Quelle in der App | bedingt: Nur bei gleicher Vorgabe (Ballgewicht) |
 | `plyo_push_up_10s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Keine frei nutzbare Quelle mit Vergleichswerten gefunden | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `wall_sit_hold` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Kein brauchbarer Vergleich. Die saudische Schülerinnenstudie druckt keine Einheit zum Wandsitz und nennt weder Armhaltung noch Abbruch noch Versuche. [10.7717/peerj.20353] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `pistol_squat_test` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Keine Norm für maximale saubere Wiederholungen einbeinig zur kniehohen Box gefunden. Nur eine kleine NC-Reliabilitätsstudie mit 30-s-Zeitvorgabe (n=20). [10.26603/ijspt20200388] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |

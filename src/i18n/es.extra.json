@@ -20,7 +20,6 @@
     "deviation": {
       "pull_up_max_reps": "Procedimiento distinto: en la fuente se hicieron las dominadas en una viga, no en una barra.",
       "vertical_jump_reach": "Procedimiento no del todo conocido: la fuente no indica el número de intentos, la valoración ni el impulso de brazos.",
-      "judogi_chin_up_reps": "Procedimiento distinto: la fuente cuenta con la máxima flexión del codo; la app, solo con la barbilla por encima del agarre.",
       "shuttle_5x5m": "Procedimiento no del todo conocido: la fuente no indica el cronometraje ni la salida.",
       "seated_med_ball_throw": "Procedimiento no del todo conocido: la fuente no indica la posición de las piernas ni el punto de medición."
     },
@@ -7743,6 +7742,9 @@
     },
     "jumpForm": {
       "3": "5 mejores saltos, mejor de 3 series"
+    },
+    "lineRule": {
+      "3": "Ambos pies tras la línea, en sala"
     }
   },
   "variantSteps": {
@@ -7756,6 +7758,9 @@
     },
     "jumpForm": {
       "3": "15 min de calentamiento, tres saltos máximos sueltos, 4 min de pausa y una serie de prueba suave. Después tres series con 90 s de pausa: un salto inicial que no cuenta y diez saltos sin pausa, manos en la cadera, rodillas y cadera rígidas. Por serie, media de los cinco saltos con el índice más alto; cuenta la mejor serie. Carga alta: solo descansado y sin molestias."
+    },
+    "lineRule": {
+      "3": "En sala sobre 5 m, cinco tramos. Ambos pies por completo tras cada línea. Se compara con la más rápida de dos carreras."
     }
   },
   "fields": {

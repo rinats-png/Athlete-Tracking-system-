@@ -20,7 +20,6 @@
     "deviation": {
       "pull_up_max_reps": "Anden udførelse: i kilden blev der trukket op i en bjælke, ikke i en stang.",
       "vertical_jump_reach": "Udførelsen er ikke fuldt kendt: kilden oplyser ikke antal forsøg, opgørelse eller armsving.",
-      "judogi_chin_up_reps": "Anden udførelse: kilden tæller ved størst bøjning i albuen, appen først når hagen er over grebshøjden.",
       "shuttle_5x5m": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken tidtagning eller start.",
       "seated_med_ball_throw": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken benstilling eller målepunkt."
     },
@@ -7743,6 +7742,9 @@
     },
     "jumpForm": {
       "3": "5 bedste hop, bedste af 3 runder"
+    },
+    "lineRule": {
+      "3": "Begge fødder over linjen, indendørs"
     }
   },
   "variantSteps": {
@@ -7756,6 +7758,9 @@
     },
     "jumpForm": {
       "3": "15 min opvarmning, så tre maksimale enkelthop, 4 min pause og en let prøverunde. Derefter tre runder med 90 s pause: ét starthop, der ikke tæller, så ti hop uden pause, hænder på hofterne, stive knæ og hofter. Pr. runde gennemsnittet af de fem hop med højest indeks; bedste runde tæller. Høj belastning: kun udhvilet og uden gener."
+    },
+    "lineRule": {
+      "3": "Indendørs over 5 m, fem længder. Begge fødder helt over hver linje. Der sammenlignes med det hurtigste af to løb."
     }
   },
   "fields": {

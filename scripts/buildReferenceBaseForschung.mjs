@@ -25,7 +25,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.12'
+const VERSION = 'forschung.13'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -1193,7 +1193,7 @@ function shuttle55() {
     const b = (statistik) => blind(g, alter, statistik)
     return eintrag({
       id: `shuttle55-quebec-${SEX[g]}-${alter}`, gruppe: 'shuttle55_quebec', test: 'shuttle_5x5m', kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better',
-      kohorte: 'population', vorgaben: { lineRule: 1 }, messverfahren: '5 × 5 m, jede Linie mit beiden Füssen überqueren, zwei Versuche, der schnellere; auf 0,1 s',
+      kohorte: 'population', vorgaben: { lineRule: 3 }, messverfahren: 'In der Halle, 5 × 5 m, jede Linie mit beiden Füssen überqueren, zwei Versuche, der schnellere; auf 0,1 s',
       land: 'Kanada', bereich: 'Schulkinder in Québec, 2014 bis 2017', alter: { min: alter, max: alter, angabeQuelle: `${alter} Jahre` }, geschlecht: SEX[g],
       statistik: mittelUndSd(`5×5 m ${g} ${alter}`, (s) => e(s).wert, (s) => b(s).wert),
       n: beide(`5×5 m ${g} ${alter} n`, e('mittel').n, b('mittel').n), nBedeutung: 'Kinder je Lebensjahr', qualitaet: 'C',

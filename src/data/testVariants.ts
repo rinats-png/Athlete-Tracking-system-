@@ -48,8 +48,8 @@ export const VARIANT_CODES = {
   broncoForm: { 1: 'grass_studs_foot_on_line', 2: 'other' },
   /** Positionsgruppe im Rugby Union: nur für den Vergleich, der Ablauf ist derselbe */
   rugbyPosition: { 1: 'front_row', 2: 'second_row', 3: 'back_row', 4: 'half_backs', 5: 'centres', 6: 'back_three' },
-  /** Wende im Pendellauf: beide Füsse über die Linie oder nur berühren */
-  lineRule: { 1: 'both_feet_over', 2: 'touch_only' },
+  /** Wende im Pendellauf: beide Füsse über die Linie oder nur berühren; 3: beide Füsse, in der Halle bestätigt */
+  lineRule: { 1: 'both_feet_over', 2: 'touch_only', 3: 'both_feet_over_indoor' },
   /** Körperrudern an hüfthoher Stange oder modifizierter Klimmzug mit Band 20 cm unter der Stange */
   rowForm: { 1: 'hip_height_bar', 2: 'modified_pull_up' },
   /** Die Drückvariante im 10RM-Test; sie gilt für «Drücken 10RM», nicht für die Summe. 3 und 4: mit dem festgelegten Herantasten von 10.47206/ijsc.v1i1.40 */
