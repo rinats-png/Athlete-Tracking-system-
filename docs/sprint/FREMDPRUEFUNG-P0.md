@@ -960,8 +960,9 @@ neuer App. Fälle: `tests/fremdpruefung-tagesregel-echt.spec.ts`, Gegenlauf mit 
 
 Der Schutz im Auslöser soll verhindern, dass eine alte App nach dem Widerruf Angaben **zurückbringt**. Er unterscheidet das nicht vom Räumen. Im
 eigenen Bestand müssten gesundheitsnahe Angaben beim Schreiben nach einem Widerruf fallen; was für Einträge anderer im Teambestand gilt, ist eine
-eigene Entscheidung. Das Modell und der Vergleich mit Postgres rechnen nur mit dem Gewicht beziehungsweise prüfen Auslöser gegen Gegenstück:
-Beide können diesen Fehler nicht sehen.
+eigene Entscheidung. Der Prüffall des Zweigs («widerrufen: die
+alte App bringt … nichts zurück») beginnt mit einer Zeile ohne solche Angaben; das Räumen einer gefüllten prüft er nicht. Das Gegenstück
+`dayTrigger` hat dieselbe Regel, darum stimmt der Vergleich mit Postgres überein.
 
 **Hält:** zwei Geräte mit demselben Tag, eine schon doppelt gesendete Zeile, danach schreibt niemand weiter (TR2, TR3). Die reinen Regeln in
 eigenem Buch mit vier Feldern zugleich, 20 000 Läufe (`tests/fremdpruefung-tagesregel.spec.ts`); ohne `over` schlägt es an. Die Prüffälle des
