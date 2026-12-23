@@ -93,6 +93,29 @@ test('K1 was nach dem Räumen neu dazukommt, räumt ein zweiter Lauf nicht mit w
   expect(await lies(page)).toContain('QNEU')
 })
 
+test('K3 ein zweites Fenster schreibt gerade seine Zweitschrift, während hier geräumt wird: sie kommt nicht danach', async ({ browser }) => {
+  const { page, context } = await open(browser, TRAINER)
+  const zwei = await context.newPage()
+  // Der langsame Rechner: IndexedDB antwortet diesem Fenster erst nach dem Räumen.
+  await zwei.addInitScript(() => {
+    sessionStorage.setItem('geraet', '1')
+    const open = IDBFactory.prototype.open
+    IDBFactory.prototype.open = function (...args) {
+      const request = open.apply(this, args)
+      Object.defineProperty(request, 'onsuccess', { set: (then: (e: Event) => void) => request.addEventListener('success', (e) => void setTimeout(() => then.call(request, e), 6_000)) })
+      return request
+    }
+  })
+  await zwei.goto('/tagebuch', { waitUntil: 'domcontentloaded' })
+  await expect(zwei.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 20_000 })
+  await page.bringToFront()
+  await page.getByTestId('sign-out-wipe').click()
+  await page.getByTestId('sign-out-wipe-confirm').click()
+  await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 20_000 })
+  await page.waitForTimeout(8_000)
+  expect(of(await lies(page))).toEqual([])
+})
+
 test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
   const offer = (page: Page) => page.getByTestId('delete-unclear')
 
