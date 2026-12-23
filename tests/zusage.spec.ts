@@ -319,6 +319,22 @@ test.describe('Die Kennung an einem Eintrag, den eine ältere App ohne sie zurü
     expect(kennung(b)).toEqual([wahr])
   })
 
+  test('zwei Geräte tragen verschiedene markierte Kennungen: sie werden sich einig und schreiben danach nicht mehr', async () => {
+    const { server, a, b, wahr } = await zweiGeraete()
+    // Derselbe Eintrag in derselben Fassung liegt auf dem zweiten Gerät schon da, mit einer anderen Zusage.
+    const x = healthOf(a).labs[0]
+    change(b, (h) => grantConsent(h, 'lab', after(0)))
+    const andere = consentFor(healthOf(b), 'lab').grantedAt!
+    expect(isMarked(andere)).toBe(true)
+    b.edit('athlete-1', (p) => ({ health: { ...p.health, labs: [{ ...x, grant: andere }] } }))
+    expect([kennung(a), kennung(b)]).toEqual([[wahr], [andere]])
+    for (let i = 0; i < 3; i++) for (const g of [b, a]) await ok(g)
+    expect(kennung(a), 'bei gleicher Fassung gilt die vom Server').toEqual(kennung(b))
+    const stand = server.health.map((r) => [r.updated_at, r.revision, r.payload])
+    for (let i = 0; i < 3; i++) for (const g of [a, b]) await ok(g)
+    expect(server.health.map((r) => [r.updated_at, r.revision, r.payload])).toEqual(stand)
+  })
+
   test('stellt sich so heraus, dass die Zusage widerrufen ist, geht der Eintrag auch hier', async () => {
     const { server, a, b } = await zweiGeraete()
     await ohneKennung(server, 'x')
