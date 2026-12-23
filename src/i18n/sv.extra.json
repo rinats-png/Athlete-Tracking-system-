@@ -4977,12 +4977,12 @@
         "combat": "Kampsport"
       },
       "about": {
-        "steady_60_60": "Alla rundor i samma tempo. Studien gjordes på cykel.",
+        "steady_60_60": "Experimentell, inte fackgranskad. Undersökt på 12 friska, aktiva män mellan 18 och 28 år, på cykel och under uppsikt. Det är inte undersökt för andra. Bara på cykel eller ergometer. Cykla först lugnt i ungefär 10 minuter. Cykla hårt, men så att du klarar alla rundor lika, och fortsätt mycket lätt i vilan. Nytt för dig? Börja med färre rundor.",
         "max_60_60": "Så mycket som möjligt varje runda. Inte samma som 60/60 jämnt.",
         "four_by_four": "Fyra långa intervaller med tre lugna minuter emellan. De här tiderna förekommer i studier.",
         "sit_30_240": "Fyra sprinter med lång vila. Mycket hårt, värm upp väl först. De här tiderna förekommer i studier.",
         "blocks_30_15": "Kort arbete, kortare vila. 30/15 och tre minuter mellan blocken förekommer i studier. Rundor och block är vårt startvärde.",
-        "sprints_30m": "Tryck efter varje sprint, sedan startar vilan. Längsta tiden per sprint är vårt startvärde.",
+        "sprints_30m": "Experimentell, inte fackgranskad. Nästan bara undersökt på tränade lagidrottare. Det är inte undersökt för otränade. Bara om du redan tränar sprint. Värm först upp ordentligt, med flera löpningar som blir snabbare. Jämnt underlag med bra grepp och mer än 10 meter att bromsa på efter målet. Starta växelvis från båda hållen. Lägg undan mobilen eller låt någon annan trycka: Tryck efter varje sprint, sedan startar vilan. Du kan förlänga den. Längsta tiden per sprint är vårt startvärde.",
         "for_time": "Klockan räknar upp tills alla varv är markerade.",
         "ladder": "En övning, repetitionerna ökar och minskar igen.",
         "box_bursts": "Fem sekunder snabba slag på säcken, femton sekunder lugnt.",
@@ -5056,7 +5056,23 @@
       "tapRun": "Löpning klar",
       "runMetres": "Löpsträcka per varv (m)",
       "openWork": "Arbetet avslutas med ett tryck (sprint)",
-      "sprintMetres": "Sträcka per sprint (m)"
+      "sprintMetres": "Sträcka per sprint (m)",
+      "guard": {
+        "alsoPain": "Sluta också direkt vid yrsel eller smärta.",
+        "notToday": "Inte vid feber, infektion eller besvär. Vid hjärtsjukdom, graviditet eller läkares träningsförbud: rådgör med läkare först. Allt här gäller den som tränar; KYDON kontrollerar bara den valda profilen.",
+        "ask": "Har du haft besvär de senaste 14 dagarna? Utan ditt samtycke till hälsouppgifter vet KYDON inte det. Ditt svar sparas inte.",
+        "confirm": {
+          "steady": "Jag är uppvärmd och har inga besvär.",
+          "sprint": "Jag är uppvärmd, har inga besvär och tränar sprint regelbundet."
+        },
+        "block": {
+          "birthDate": "Mallen startar bara om din profil visar en ålder på minst 18 år. Ange ditt födelsedatum. KYDON-regel, inte vetenskapligt granskad.",
+          "minor": "Mallen finns först från 18 år. KYDON-regel, inte vetenskapligt granskad.",
+          "pain": "Spärrat: det har funnits besvär de senaste 14 dagarna. KYDON-regel, inte vetenskapligt granskad. Inte heller efteråt säger KYDON om du tål belastning igen.",
+          "ask": "Svara först på frågan.",
+          "confirm": "Bekräfta först, sedan kan du starta."
+        }
+      }
     },
     "punch": {
       "enable": "Räkna slag (mikrofon, förhandsvisning)",
@@ -7265,7 +7281,7 @@
       "studied": "Det här upplägget förekommer i minst en studie vi har läst. Det säger inget om huruvida det fungerar.",
       "practice": "En metod från idrotten eller ett regelverk, eller vår egen sammanställning; då står det ”vårt startvärde” vid ursprunget. Därmed är inte sagt att den fungerar.",
       "configurable": "Ett neutralt verktyg med startvärden. Appen föreskriver ingen metod, du ställer in allt själv.",
-      "experimental": "En mall efter en studie, inte fackgranskad. Därför håller operatören den tillbaka tills den har granskats."
+      "experimental": "En mall efter en studie, inte fackgranskad. Operatören avgör för varje mall om du själv kan välja den."
     },
     "origin": {
       "study": "från källan",

@@ -4,7 +4,7 @@ import { clockPrefill, clockRoundsDone } from '../src/domain/clockResult'
 import { totalReps } from '../src/domain/workoutResult'
 import { clockFormat, CLOCK_FORMATS } from '../src/data/clockFormats'
 import { countAction, EMPTY_FIGHT, fightNote, parseFight, sideInRound } from '../src/domain/fightLog'
-import { openDemo, openGuest, EXPERIMENTAL_ON, querBlickDannHochkant } from './helpers'
+import { openDemo, openGuest, EXPERIMENTAL_ON, querBlickDannHochkant, uhrBestaetigen } from './helpers'
 
 /**
  * Trainingsformate der Rundenuhr: K-034 bis K-036, K-038 bis K-040 des
@@ -175,6 +175,7 @@ test.describe('Oberfläche', () => {
     await expect(page.getByTestId('clock-total')).toContainText('19:10')
     await page.getByTestId('clock-cooldownS').fill('60')
     await expect(page.getByTestId('clock-total')).toContainText('20:10')
+    await uhrBestaetigen(page)
     await page.getByTestId('clock-start').click()
     await expect(page.getByTestId('clock-run')).toBeVisible()
     await querBlickDannHochkant(page, ['clock-pause'])

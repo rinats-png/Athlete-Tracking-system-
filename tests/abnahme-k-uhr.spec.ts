@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { applyReaction, RETURN_TASKS, taskState, type ReturnPlan } from '../src/domain/returnToTraining'
-import { openGuest, EXPERIMENTAL_ON, querBlickDannHochkant } from './helpers'
+import { openGuest, EXPERIMENTAL_ON, querBlickDannHochkant, uhrBestaetigen, erwachsen } from './helpers'
 
 /**
  * Unabhängige Abnahme der K-Fälle, die auf `eebf016d` neu eine Funktion haben: eigene Zahlen,
@@ -21,6 +21,7 @@ async function away(page: Page, s: number) {
 
 async function setup(page: Page, preset: string, fields: Record<string, string> = {}) {
   await openGuest(page)
+  await erwachsen(page)
   await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('clock-setup')).toBeVisible()
   const button = page.getByTestId(`clock-preset-${preset}`)
@@ -29,6 +30,7 @@ async function setup(page: Page, preset: string, fields: Record<string, string> 
   for (const [k, v] of Object.entries(fields)) await page.getByTestId(`clock-${k}`).fill(v)
 }
 async function start(page: Page) {
+  await uhrBestaetigen(page)
   await page.getByTestId('clock-start').click()
   await expect(page.getByTestId('clock-run')).toBeVisible()
   await querBlickDannHochkant(page, ['clock-pause'])

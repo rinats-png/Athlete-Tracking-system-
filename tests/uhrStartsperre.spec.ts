@@ -1,0 +1,232 @@
+import { readFileSync } from 'node:fs'
+import { expect, test, type Page } from '@playwright/test'
+import { CLOCK_FORMATS, NAMED_PRESETS } from '../src/data/clockFormats'
+import { clockStartBlock, type GuardFacts } from '../src/domain/clockGuard'
+import { methodSelectable } from '../src/domain/methodClass'
+import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
+import { erwachsen, EXPERIMENTAL_ON, openGuest, uhrBestaetigen } from './helpers'
+
+/**
+ * Uhrvorlagen 17 und 20: Hinweis und Startsperre (Betreiberentscheidung 09, Nr. 13;
+ * Bedingungen A1 bis D3 und T1 bis T9 in docs/training/SICHERHEITSPRUEFUNG-17-20.md).
+ */
+const GUARDED = ['steady_60_60', 'sprints_30m']
+/** Wörtlich die Menge, die der Betreiber geöffnet hat; leer, solange die Sicherheitsprüfung aussteht. */
+const RELEASED: string[] = []
+const OPEN = EXPERIMENTAL_ON || RELEASED.length === GUARDED.length
+const LANGS = ['de', 'en', 'fr', 'es', 'nl', 'da', 'sv', 'nb']
+const ACTIVE = 'kydon.workout.active.v1'
+const FORMATS = [...NAMED_PRESETS, ...CLOCK_FORMATS]
+
+const day = (off: number) => {
+  const d = new Date()
+  d.setDate(d.getDate() + off)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+const born = (years: number, off = 0) => {
+  const [y, rest] = [Number(day(off).slice(0, 4)), day(off).slice(4)]
+  return `${y - years}${rest === '-02-29' ? '-03-01' : rest}`
+}
+function ownPlan() {
+  const now = `${day(-40)}T08:00:00.000Z`
+  const r = addOwnSession(createOwnBlock({ id: 'b1', name: 'Eigenplan', family: null, disciplineId: null, phase: 'BUILD', weeks: 8, startDay: day(-40), now }), { id: 's1', day: 1, intent: 'MAX_STRENGTH', title: 'Krafttag', note: '', minutes: 60, weekFrom: 1, weekTo: null, highIntensity: false }, now)
+  if (!r.ok) throw new Error(r.error)
+  return r.block
+}
+const consent = (page: Page) => page.evaluate(() => localStorage.setItem('kydon.sensitive.consent.v1', JSON.stringify({ state: 'granted', kind: 'self', pending: false, ageConfirmed: true, email: null, at: '2026-10-13T09:00:00.000Z', version: '2026-10-13' })))
+const reported = (page: Page, daysAgo: number, pending = false) => page.evaluate(([d, open, own]) => {
+  const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+  const a = s.athletes.find((x: { id: string }) => x.id === s.activeAthleteId)
+  if (open) {
+    localStorage.setItem('kydon.workout.reports.v1', JSON.stringify([{ id: 'r1', athleteId: a.id, owner: null, sessionId: 's1', blockId: null, slot: d, day: d, title: 'Krafttag', pain: true, feedback: null, minutes: 10, sets: [], swaps: [], workoutId: null, ask: true }]))
+    return
+  }
+  a.trainingBlocks = [{ ...own, completions: [{ sessionId: own.sessions[0].id, day: d, durationMin: 30, rpe: 5, diarySessionId: null, avgHr: null, maxHr: null, feedback: null, pain: true, planDay: d, sets: [], swaps: [] }] }]
+  localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+}, [day(-daysAgo), pending, ownPlan()] as const)
+const open = (page: Page, id: string, more = '') => page.goto(`/plan/uhr?format=${id}${more}`, { waitUntil: 'domcontentloaded' })
+const block = (page: Page) => page.getByTestId('clock-guard-block')
+const running = (page: Page) => page.evaluate((k) => localStorage.getItem(k), ACTIVE)
+
+test.describe('Fachlogik', () => {
+  test('geöffnet ist genau die genannte Menge; ohne Merkmal bleibt jede experimentelle Vorlage zu', () => {
+    expect(FORMATS.filter((f) => f.released).map((f) => f.id)).toEqual(RELEASED)
+    expect(FORMATS.filter((f) => f.guard).map((f) => f.id)).toEqual(GUARDED)
+    expect(FORMATS.filter((f) => f.klass === 'experimental').map((f) => f.id)).toEqual([...GUARDED, 'kick_bursts'])
+    for (const f of FORMATS.filter((x) => GUARDED.includes(x.id))) expect([f.klass, f.status, f.evidence], f.id).toEqual(['experimental', 'unreviewed', 'NONE'])
+    expect([methodSelectable('experimental', 'off'), methodSelectable('experimental', 'live'), methodSelectable('experimental', 'off', true)]).toEqual([false, false, true])
+  })
+
+  test('jede Sperre einzeln, das Alter mit dem 18. Geburtstag', () => {
+    const ok: GuardFacts = { birthDate: '2000-06-15', today: '2026-12-23', painRecent: false, painKnown: true, saidPain: null, confirmed: true }
+    for (const g of ['steady', 'sprint'] as const) {
+      const b = (x: Partial<GuardFacts>) => clockStartBlock(g, { ...ok, ...x })
+      expect(b({})).toBeNull()
+      expect([b({ birthDate: null }), b({ birthDate: '' }), b({ birthDate: 'unlesbar' })]).toEqual(['birthDate', 'birthDate', 'birthDate'])
+      expect([b({ birthDate: '2008-12-24' }), b({ birthDate: '2008-12-23' })]).toEqual(['minor', null])
+      expect([b({ painRecent: true }), b({ painRecent: true, painKnown: false, saidPain: false })]).toEqual(['pain', 'pain'])
+      expect([b({ painKnown: false }), b({ painKnown: false, saidPain: true }), b({ painKnown: false, saidPain: false })]).toEqual(['ask', 'pain', null])
+      expect(b({ confirmed: false })).toBe('confirm')
+    }
+    expect(clockStartBlock(undefined, { ...ok, birthDate: null, painRecent: true, confirmed: false })).toBeNull()
+  })
+
+  test('acht Sprachen: Studienlage, Gerät oder Boden, 14 Tage, 18 Jahre, KYDON-Regel; kein Wort zur Wirkung', () => {
+    for (const l of LANGS) {
+      const d = JSON.parse(readFileSync(new URL(`../src/i18n/${l}.extra.json`, import.meta.url), 'utf8'))
+      const { about, guard } = d.workout.clock
+      expect(about.steady_60_60, l).toMatch(/12 .*18 .*28.*10 min/i)
+      expect(about.sprints_30m, l).toMatch(/10 m/i)
+      for (const x of [guard.ask, guard.block.pain]) expect(x, l).toContain('14')
+      for (const x of [guard.block.birthDate, guard.block.minor]) expect(x, l).toContain('18')
+      for (const x of [guard.block.birthDate, guard.block.minor, guard.block.pain]) expect(x, l).toContain('KYDON')
+      const all = [about.steady_60_60, about.sprints_30m, ...Object.values(guard).flatMap((x) => (typeof x === 'string' ? [x] : Object.values(x as object)))].join(' ')
+      expect(all, l).not.toMatch(/\bsicher\b|\bsafe\b|sans danger|\bseguro\b|\bveilig\b|\bsikker\b|\bsäker\b|gelenkschonend|heilt|beugt/i)
+    }
+  })
+})
+
+test.describe('Oberfläche', () => {
+  test.skip(!OPEN, 'Vorlagen 17 und 20 sind in diesem Bau nicht wählbar')
+
+  for (const id of GUARDED) {
+    test(`${id}: Hinweis offen, Start erst nach Antwort und Bestätigung, danach neu`, async ({ page }) => {
+      await openGuest(page)
+      await erwachsen(page)
+      await open(page, id)
+      await expect(page.getByTestId('clock-format-about')).toContainText('Experimentell, fachlich nicht geprüft')
+      await expect(page.getByTestId('clock-format-about')).toContainText(id === 'sprints_30m' ? 'Nur, wenn du Sprints schon trainierst' : 'Nur auf Rad oder Ergometer')
+      await expect(page.getByTestId('clock-guard')).toContainText('Brustschmerz')
+      await expect(page.getByTestId('clock-start')).toBeDisabled()
+      await expect(page.getByTestId('clock-guard-confirm')).not.toBeChecked()
+      if (id === 'sprints_30m') await expect(page.getByTestId('clock-guard')).toContainText('trainiere Sprints regelmässig')
+      // Geänderte Werte heben nichts auf.
+      await page.getByTestId('clock-rounds').fill('4')
+      await page.getByTestId('clock-guard-confirm').check()
+      await expect(block(page)).toContainText('Beantworte zuerst')
+      await expect(page.getByTestId('clock-start')).toBeDisabled()
+      await page.getByTestId('clock-guard-pain-yes').click()
+      await expect(block(page)).toContainText('Gesperrt')
+      await expect(page.getByTestId('clock-start')).toBeDisabled()
+      const before = await page.evaluate(() => JSON.stringify({ ...localStorage }))
+      await page.getByTestId('clock-guard-pain-no').click()
+      expect(await page.evaluate(() => JSON.stringify({ ...localStorage })), 'Antwort nicht gespeichert').toBe(before)
+      await expect(block(page)).toBeEmpty()
+      await page.getByTestId('clock-start').click()
+      await expect(page.getByTestId('clock-run')).toBeVisible()
+      await expect(page.getByTestId('clock-run-stop')).toContainText('Brustschmerz')
+      expect(await running(page)).not.toMatch(/saidPain|confirmed":true/)
+      // Zweiter Start: wieder bestätigen.
+      await page.evaluate((k) => localStorage.removeItem(k), ACTIVE)
+      await open(page, id)
+      await expect(page.getByTestId('clock-start')).toBeDisabled()
+    })
+  }
+
+  test('Alter: ohne Geburtsdatum, mit 17 und am 18. Geburtstag', async ({ page }) => {
+    await openGuest(page)
+    await consent(page)
+    for (const [b, text] of [[null, 'Trag dein Geburtsdatum ein'], [born(18, 1), 'erst ab 18 Jahren'], [born(18), 'Bestätige zuerst']] as const) {
+      await erwachsen(page, b)
+      await open(page, 'sprints_30m')
+      await expect(block(page)).toContainText(text)
+      await expect(page.getByTestId('clock-start')).toBeDisabled()
+      await expect(page.getByTestId('clock-guard-confirm')).toHaveCount(text.startsWith('Best') ? 1 : 0)
+    }
+    await uhrBestaetigen(page)
+    await expect(page.getByTestId('clock-start')).toBeEnabled()
+  })
+
+  test('Beschwerden: vor 14 Tagen gesperrt, vor 15 nicht mehr, offene Meldung sperrt; der freie Zeitgeber bleibt frei', async ({ page }) => {
+    await openGuest(page)
+    await erwachsen(page)
+    await consent(page)
+    for (const [ago, pending, shut] of [[14, false, true], [15, false, false], [2, true, true]] as const) {
+      await reported(page, ago, pending)
+      await open(page, 'steady_60_60')
+      await expect(block(page), `${ago} ${pending}`).toContainText(shut ? 'Gesperrt' : 'Bestätige zuerst')
+      await expect(page.getByTestId('clock-guard-pain-no')).toHaveCount(0)
+    }
+    await expect(page.getByTestId('clock-guard')).toContainText('sagt KYDON nicht, ob du wieder belastbar bist')
+    await page.getByTestId('clock-preset-intervals').click()
+    await expect(page.getByTestId('clock-guard')).toHaveCount(0)
+    for (const k of ['workS', 'restS']) await page.getByTestId(`clock-${k}`).fill('60')
+    await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await expect(page.getByTestId('clock-run-stop')).toHaveCount(0)
+  })
+
+  test('kein Umweg: `go=1` und «Einheit ersetzen» starten nicht ohne Bestätigung und verwerfen nichts', async ({ page }) => {
+    await openGuest(page)
+    await erwachsen(page)
+    await open(page, 'sprints_30m', '&go=1')
+    await expect(page.getByTestId('clock-guard')).toBeVisible()
+    await expect(page.getByTestId('clock-run')).toHaveCount(0)
+    expect(await running(page)).toBeNull()
+    const at = Date.now() - 60_000
+    const other = JSON.stringify({ v: 1, kind: 'free', title: 'Krafttag', path: '/plan/frei/neu', startedAt: at, lastActiveAt: at, pausedAt: null, pausedMs: 0, restEnd: null, data: {} })
+    await page.evaluate(([k, w]) => localStorage.setItem(k, w), [ACTIVE, other])
+    await open(page, 'sprints_30m')
+    await page.getByTestId('workout-conflict-replace').click()
+    await expect(page.getByTestId('clock-guard')).toBeInViewport()
+    await expect(page.getByTestId('clock-run')).toHaveCount(0)
+    expect(JSON.parse((await running(page))!).title).toBe('Krafttag')
+    await uhrBestaetigen(page)
+    await page.getByTestId('workout-conflict-replace').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+  })
+
+  test('ohne Netz: Hinweis und Sperre wirken gleich', async ({ page, context }) => {
+    await openGuest(page)
+    await erwachsen(page)
+    await open(page, 'steady_60_60')
+    await expect(page.getByTestId('clock-guard')).toBeVisible()
+    await context.setOffline(true)
+    await expect(page.getByTestId('clock-start')).toBeDisabled()
+    await uhrBestaetigen(page)
+    await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run-stop')).toBeVisible()
+    await context.setOffline(false)
+  })
+
+  test('320 px, acht Sprachen: kein Querlauf, Startknopf verdeckt den Hinweis nicht, Uhr bleibt bedienbar', async ({ page }) => {
+    test.setTimeout(180_000)
+    await page.setViewportSize({ width: 320, height: 640 })
+    await openGuest(page)
+    await erwachsen(page)
+    for (const l of LANGS) for (const id of GUARDED) {
+      await page.evaluate(([x, k]) => { localStorage.setItem('kydon.locale', x); localStorage.removeItem(k) }, [l, ACTIVE])
+      await open(page, id)
+      await expect(page.getByTestId('clock-guard'), `${l} ${id}`).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${l} ${id}`).toBe(true)
+      await uhrBestaetigen(page)
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+      const [g, s] = [(await page.getByTestId('clock-guard').boundingBox())!, (await page.getByTestId('clock-start').boundingBox())!]
+      expect(g.y + g.height, `${l} ${id}`).toBeLessThanOrEqual(s.y + 1)
+      await page.getByTestId('clock-start').click()
+      await expect(page.getByTestId('clock-run-stop')).toBeVisible()
+      expect((await page.locator('[data-testid=clock-run] > p[title]').boundingBox())!.height, `${l} ${id}`).toBeGreaterThan(15)
+      await expect(page.getByTestId('clock-time')).toBeInViewport()
+      await expect(page.getByTestId('clock-pause')).toBeInViewport()
+    }
+  })
+})
+
+test('eine laufende Uhr mit 17, 20 oder 63 läuft ohne Alter, mit Beschwerden und in jedem Bau weiter', async ({ page }) => {
+  await openGuest(page)
+  await erwachsen(page, null)
+  await consent(page)
+  await reported(page, 1)
+  await page.goto('/plan/uhr')
+  await page.getByTestId('clock-start').click()
+  await expect(page.getByTestId('clock-run')).toBeVisible()
+  const base = JSON.parse((await running(page))!)
+  for (const id of [...GUARDED, 'kick_bursts']) {
+    const f = FORMATS.find((x) => x.id === id)!
+    await page.evaluate(([k, w]) => localStorage.setItem(k, w), [ACTIVE, JSON.stringify({ ...base, title: id, startedAt: Date.now() - 12_000, data: { ...base.data, preset: id, spec: f.spec } })])
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('clock-run')).toContainText(id)
+    await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', /work|warn/)
+    await expect(page.getByTestId('clock-guard')).toHaveCount(0)
+  }
+})
