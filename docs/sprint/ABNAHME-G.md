@@ -59,10 +59,11 @@ Probelauf, je Seite ein Durchgang, Vorgabe von Lighthouse für ein Telefon mit l
 |---|---|---|---|---|---|---|
 | ausgeliefert `fcb5f5c8` | 73 bis 75 | 100 | 96 | 8,0 s | 106 bis 177 ms | 382 KB |
 | Integration `b0422423` | 65 bis 71 | 100 | 100 | 9,5 s | 178 bis 395 ms | 645 KB |
+| `cloud/basis-8` `0027ec56` | 68 bis 73 | 100 | 100 | 9,3 s | 154 bis 302 ms | 634 KB |
 
 Der erste Start ist also langsamer geworden. Der Prüfserver liefert unkomprimiert, die Sekunden sind darum zu hoch; der Vergleich der beiden
-Bauten gilt. Spätere Starts kommen aus dem Service Worker und sind nicht betroffen. `cloud/basis-8` verkleinert das Startpaket und ist hier noch
-nicht gemessen. Ein Soll für diese Werte steht in keinem Auftrag; verlangt ist der Vergleich.
+Bauten gilt. Spätere Starts kommen aus dem Service Worker und sind nicht betroffen. Das kleinere Startpaket in `cloud/basis-8`
+ändert daran wenig. «Start» zählt HTML, JS und CSS, die in den ersten Sekunden nach dem Öffnen ohne Bestand geladen werden. Ein Soll für diese Werte steht in keinem Auftrag; verlangt ist der Vergleich.
 
 ## Pilotrollen
 
