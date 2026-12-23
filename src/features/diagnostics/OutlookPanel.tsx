@@ -55,6 +55,7 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
             {retest.dueDay ? t(retest.due ? 'outlook.retest.due' : 'outlook.retest.from', { date: formatDate(`${retest.dueDay}T12:00:00`, locale) }) : t('outlook.retest.off')}
           </p>
         )}
+        <p className="mt-1 text-[13px] leading-relaxed" data-testid="development-retest">{t('development.retest')}</p>
         <p className="mt-1 text-[13px] leading-relaxed">{t('result.retestBody')}</p>
       </section>
       <Panel className="divide-y divide-line px-[18px] text-[13px] leading-relaxed">

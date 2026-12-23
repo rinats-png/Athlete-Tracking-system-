@@ -7917,6 +7917,13 @@
       "goal": "Each person against their own goals, as a share of the way. Goals are set at different heights.",
       "foot_development": "Setback",
       "foot_goal": "Goal reached"
+    },
+    "first": {
+      "title": "One measurement so far",
+      "intro": "Development shows from the second identical measurement. Possible now: a goal and a date.",
+      "offer": "{{test}}: set a goal, plan the second measurement",
+      "preset": "Without your own choice the repeat counts as due after {{days}} days. This is the KYDON default, not an evidence-based interval.",
+      "own": "Your own interval: {{days}} days."
     }
   }
 }

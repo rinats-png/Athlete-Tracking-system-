@@ -28,7 +28,7 @@ const TONE = { better: 'text-good', worse: 'text-critical', within_noise: 'text-
  * wohin die Reihe zeigt und wo der Wert gegenüber anderen steht — vier
  * getrennte Aussagen.
  */
-export function DevelopmentBlock({ results, result, chart = true, hideReference = false, className }: { results: StoredResult[]; result: StoredResult; /** Kurve ab der dritten Messung; aus, wo schon eine steht. */ chart?: boolean; /** Ohne jede Vergleichsgruppe steht der Grund schon daneben. */ hideReference?: boolean; className?: string }) {
+export function DevelopmentBlock({ results, result, chart = true, hideReference = false, retest = true, className }: { results: StoredResult[]; result: StoredResult; /** Kurve ab der dritten Messung; aus, wo schon eine steht. */ chart?: boolean; /** Ohne jede Vergleichsgruppe steht der Grund schon daneben. */ hideReference?: boolean; /** Der Hinweis zum Wiederholen; aus, wo eine eigene Karte dafür steht. */ retest?: boolean; className?: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, coachMaxAge } = useAppData()
@@ -70,14 +70,16 @@ export function DevelopmentBlock({ results, result, chart = true, hideReference 
       )}
 
       {/* Wann wieder messen gehört zu jeder Messung, nicht nur zur ersten. */}
-      <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="development-retest">
-            {data.profile.reminderIntervalDays[slug] == null
-              ? t('development.retest')
-              : t('development.retestOwn', { days: data.profile.reminderIntervalDays[slug] })}{' '}
-            <Link to={`/verlauf/erinnerungen?test=${slug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">
-              {t('result.planRetest')}
-            </Link>
-          </p>
+      {retest && (
+        <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="development-retest">
+          {data.profile.reminderIntervalDays[slug] == null
+            ? t('development.retest')
+            : t('development.retestOwn', { days: data.profile.reminderIntervalDays[slug] })}{' '}
+          <Link to={`/verlauf/erinnerungen?test=${slug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">
+            {t('result.planRetest')}
+          </Link>
+        </p>
+      )}
 
       {offered.length > 1 && (
         <div className="mt-3">

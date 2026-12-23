@@ -7917,6 +7917,13 @@
       "goal": "Cada persona frente a sus propios objetivos, como parte del camino. Los objetivos tienen distinta exigencia.",
       "foot_development": "Retroceso",
       "foot_goal": "Objetivo alcanzado"
+    },
+    "first": {
+      "title": "Solo una medición",
+      "intro": "La evolución aparece a partir de la segunda medición idéntica. Ya es posible: un objetivo y una fecha.",
+      "offer": "{{test}}: fijar un objetivo y planificar la segunda medición",
+      "preset": "Sin una elección propia, la repetición vence a los {{days}} días. Es el valor de KYDON, no un intervalo demostrado.",
+      "own": "Tu intervalo: {{days}} días."
     }
   }
 }

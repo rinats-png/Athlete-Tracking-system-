@@ -7917,6 +7917,13 @@
       "goal": "Hver person mot sine egne mål, som andel av veien. Målene er satt ulikt høyt.",
       "foot_development": "Tilbakegang",
       "foot_goal": "Målet nådd"
+    },
+    "first": {
+      "title": "Bare én måling",
+      "intro": "Utviklingen vises fra den andre like målingen. Allerede nå kan du sette et mål og en dato.",
+      "offer": "{{test}}: sett et mål, planlegg den andre målingen",
+      "preset": "Uten eget valg regnes gjentakelsen som forfalt etter {{days}} dager. Det er KYDONs standard, ikke et dokumentert intervall.",
+      "own": "Ditt eget intervall: {{days}} dager."
     }
   }
 }
