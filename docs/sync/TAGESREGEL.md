@@ -2,6 +2,8 @@
 
 Stand: 23. Dezember 2026, Zweig `cloud/p0-a2`. **Entwurf mit Rechnung, noch nicht im Abgleich eingebaut, keine Abnahme.** Grundlage sind die Regeln T1 bis T5 der Architekturprüfung (`cloud/s-architektur`).
 
+**So nicht einspielen (Fund TR1 der Fremdprüfung, hoch):** Nach einem Widerruf setzt der Auslöser Schlaf, Stress und Befinden aus der Vorfassung wieder ein, und die App vermerkt das Räumen trotzdem als erledigt. Die reinen Regeln tragen nach der Fremdprüfung. Einzelheiten: [UEBERGABE-P0-A2.md](UEBERGABE-P0-A2.md).
+
 ## Worum es geht
 
 Einen Tag im Tagebuch gibt es genau einmal, aber mehrere Geräte legen ihn an und ändern ihn, bevor sie voneinander wissen. Je Feld (Gewicht, Schlaf, jede Einheit …) führt die App künftig zwei Listen: die geltenden Einträge mit eigener Kennung (`live`, «leer» ist auch ein Wert) und die Kennungen der abgelösten (`over`). Zusammenführen heisst vereinigen. Gelten verschiedene Werte, wird gefragt.
