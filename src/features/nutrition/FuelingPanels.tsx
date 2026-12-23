@@ -11,7 +11,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { FUEL_SOURCES } from '@/data/fuelRules'
 import { ANTI_DOPING_LINKS, SUPPLEMENTS } from '@/data/supplements'
 import { disciplineById } from '@/data/sportProfiles'
-import { fuelRuleFor, shownSpecificity, sportDailyNeed } from '@/domain/fuel'
+import { fuelRuleFor, sportDailyNeed, weakerSpecificity } from '@/domain/fuel'
 import { contextNotes, feelByBand, gutProfile, planFuel, sweatProfile, tournamentPlan, type Conditions, type SessionKind, type Travel } from '@/domain/fuelPlan'
 import { pick } from '@/i18n/pick'
 import { isKnownAdult } from '@/domain/minor'
@@ -153,21 +153,23 @@ function SessionFuelingPanel({ day }: { day: string }) {
                 {f.belowBand && ` · ${t('fueling.sessions.below')}`}
               </p>
               {f.energyFeel != null && <p className="mt-0.5 text-[11px] text-ink-muted">{t('fueling.sessions.feel', { score: f.energyFeel })}</p>}
-              {(f.sweatRateLph != null || f.giScore != null) && (
+              {(f.massLossPct != null || f.giScore != null) && (
                 <p className="mt-0.5 text-[11px] text-ink-muted">
-                  {f.sweatRateLph != null &&
-                    (f.massLossPct != null && f.massLossPct < 0 ? (
+                  {f.massLossPct != null &&
+                    (f.massLossPct < 0 ? (
                       <span className="text-warning">
                         {/* Ohne erfasste Trinkmenge käme eine negative Rate heraus: dann nur die Zunahme. */}
-                        {f.sweatRateLph > 0
+                        {f.sweatRateLph != null && f.sweatRateLph > 0
                           ? t('fueling.sessions.gain', { rate: formatNumber(f.sweatRateLph, locale, 2), gain: formatNumber(-f.massLossPct, locale, 1) })
                           : t('fueling.sessions.gainOnly', { gain: formatNumber(-f.massLossPct, locale, 1) })}
                       </span>
+                    ) : f.sweatRateLph == null ? (
+                      t('fueling.sessions.massLoss', { loss: formatNumber(f.massLossPct, locale, 1) })
                     ) : (
                       t('fueling.sessions.sweat', { rate: formatNumber(f.sweatRateLph, locale, 2), loss: formatNumber(f.massLossPct, locale, 1) })
                     ))}
                   {f.massLossPct != null && f.massLossPct > 2 && ` · ${t('fueling.sessions.lossAbove2')}`}
-                  {f.sweatRateLph != null && f.giScore != null && ' · '}
+                  {f.massLossPct != null && f.giScore != null && ' · '}
                   {f.giScore != null && t('fueling.sessions.gi', { score: f.giScore })}
                 </p>
               )}
@@ -278,9 +280,9 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
     )
   }
   const { rule } = match
-  const specificity = shownSpecificity(match)
   const houseBand = rule.group === 'g6_combat' || rule.group === 'intermittent' || rule.group === 'team'
   const ev = rule.evidence
+  const specificity = weakerSpecificity(match.specificity, ev.specificity)
   const badges = [t(`fueling.rule.evidence.strength.${ev.strength}`), t(`fueling.rule.evidence.type.${ev.type}`), t(`fueling.rule.evidence.specificity.${specificity}`), t(`fueling.rule.evidence.verification.${ev.verification}`)]
 
   return (

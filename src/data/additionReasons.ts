@@ -33,7 +33,7 @@ export const ADDITION_REASONS = {
   strengthEnduranceTwentyMin: { de: 'Kraftausdauer über zwanzig Minuten, nah an der Länge eines Rollens.', en: 'Strength endurance over twenty minutes, close to the length of a roll.' },
   legPowerKickChain: { de: 'Schnellkraft der Beine — Grundlage der Schlagkette von unten.', en: 'Leg power — the basis of the striking chain from the ground up.' },
   footworkCod: { de: 'Beinarbeit mit Richtungswechsel.', en: 'Footwork with change of direction.' },
-  enduranceWithoutRunning: { de: 'Ausdauer ohne Laufbelastung, für Athleten mit Beschwerden an der unteren Extremität.', en: 'Endurance without running load, for athletes with lower-limb complaints.' },
+  enduranceWithoutRunning: { de: 'Ausdauer ohne Laufbelastung.', en: 'Endurance without running load.' },
   horizontalPower: { de: 'Horizontale Schnellkraft neben der vertikalen des CMJ.', en: 'Horizontal power alongside the vertical power of the CMJ.' },
   clinchGrip: { de: 'Clinch-Griff: der Gesamtmaster nennt isometrische Griffarbeit als Clinch-spezifisch.', en: 'Clinch grip: the master table lists isometric grip work as clinch-specific.' },
   aerobicBaseField: { de: 'Feldtest für die aerobe Grundlage (GA-Basis), ohne Labor.', en: 'Field test for the aerobic base (base endurance), without a lab.' },

@@ -407,6 +407,7 @@
     "turnRightS": "Tid, vending på høyre bein"
   },
   "metrics": {
+    "reps": "Repetisjoner",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrke",
@@ -495,7 +496,6 @@
     "lactate_threshold_4mmol": "Laktatterskel 4 mmol/l",
     "readiness_band": "Beredskap mot ditt eget spenn",
     "e1rm_block_compare": "e1RM-blokksammenligning",
-    "reps": "Repetisjoner",
     "durationSeconds": "Tid",
     "peakForceN": "Toppkraft",
     "reboundHeightCm": "Hopphøyde",
@@ -559,6 +559,7 @@
     "hintSides": "Hver rad er ett forsøk per side (forsøk 1, 2, 3). For hver side teller det beste eller gjennomsnittet, og alle forsøk beholdes. Er bare den ene siden ugyldig, la feltet stå tomt."
   },
   "quality": {
+    "csImplausible": "Disse løpene gir ingen plausibel verdi: minst ett var trolig ikke maksimalt (KYDON-regel, ikke vitenskapelig vurdert).",
     "status": {
       "valid": "Pålitelig",
       "questionable": "Med forbehold",
@@ -570,7 +571,8 @@
     "noBodyWeight": "Ingen kroppsvekt registrert — relativ styrke kan ikke beregnes",
     "noBenchmarkContext": "Kjønn eller alder mangler — ingen persentilsammenligning mulig",
     "submaximal": "KYDON-regel, ikke vitenskapelig vurdert: Ved RPE under 8 ble testen kanskje ikke tatt til maksimum.",
-    "estimatedFromManyReps": "1RM estimert fra mange repetisjoner — større spredning"
+    "estimatedFromManyReps": "1RM estimert fra mange repetisjoner — større spredning",
+    "runOutside": "Et løp under 2 eller over 15 minutter teller ikke; uten tre gyldige løp finnes det ingen estimeringsfeil."
   },
   "charts": {
     "unavailable": "Diagrammet kunne ikke lastes. Verdiene er fullt tilgjengelige i tabellvisningen.",
@@ -1229,7 +1231,7 @@
       "trendMeta": "7-dagers snitt mot de 7 før",
       "trendNeeds": "krever 3 veiinger i hver av to uker",
       "ratio": "Belastningsforhold {{ratio}} (7 mot 28 dager)",
-      "ratioNeeds": "forhold fra 14 registrerte dager av 28",
+      "ratioNeeds": "forhold etter fire fullt registrerte uker; en hviledag er en oppføring uten økt",
       "completeness": "{{pct}} % av de siste 14 dagene registrert",
       "noJudgement": "Ingenting her er en anbefaling."
     },
@@ -1547,10 +1549,12 @@
     "noCategory": "Ingen idrett i profilen",
     "noCategoryBody": "En sportmodul trenger en idrett. Skriv den i profilen, så står tallene dine her.",
     "criticalSpeed": "Kritisk hastighet",
-    "criticalSpeedSub": "Fra to maksimale løp med ulik varighet.",
+    "criticalSpeedSub": "Fra maksimale løp med ulik varighet (2 til 15 minutter).",
     "criticalSpeedPace": "{{pace}} per km",
     "reserve": "Distansereserve {{meters}} m",
-    "fromTwoRuns": "Fra {{first}} og {{second}}.",
+    "fromTwoRuns": "Fra {{first}} og {{second}}. Tilnærming: to løp viser ikke hvor godt linjen passer.",
+    "fromRuns": "Fra {{n}} løp.",
+    "runsOutside": "Ikke tatt med fordi de er kortere enn 2 eller lengre enn 15 minutter: {{n}}.",
     "toHistory": "Om en endring overstiger måleusikkerheten, vises i den enkelte testens forløp.",
     "domains": "Moderat opp til {{moderate}} per km, hard opp til {{heavy}} per km, raskere er svært hard.",
     "combined": "Fra to tester",
@@ -1875,5 +1879,202 @@
       "2": "Nøytralt grep",
       "3": "Underhåndsgrep"
     }
+  },
+  "assessments": {
+    "all": "Alle økter"
+  },
+  "block": {
+    "report": {
+      "better": "Forbedring på {{change}}, over målefeilen (påvist fra {{limit}}).",
+      "missing": "Ingen måling registrert ved blokkens slutt.",
+      "noise": "Endring på {{change}}, innenfor målefeilen (påvist fra {{limit}}). En endring er ikke påvist.",
+      "open": "Målingen ved blokkens slutt står igjen.",
+      "unknown": "Målefeilen er ikke kjent ennå, endringen kan ikke vurderes.",
+      "worse": "Forverring på {{change}}, over målefeilen (påvist fra {{limit}})."
+    }
+  },
+  "cal": {
+    "remind": {
+      "notifyBody": "I dag er det planlagt en treningsøkt.",
+      "notifyBodyAt": "Trening kl. {{time}}.",
+      "notifyTitle": "Trening i dag"
+    },
+    "time": {
+      "at": "kl. {{time}}"
+    }
+  },
+  "coach": {
+    "addAthlete": "Legg til utøver",
+    "athletes": "Utøvere",
+    "filter": {
+      "allSports": "Alle idretter",
+      "more": "Vis {{count}} til",
+      "noSport": "Uten idrett",
+      "none": "Ingen passer til søket.",
+      "search": "Søk etter utøvere",
+      "shown": "Viser {{shown}} av {{total}}",
+      "sport": "Idrett"
+    },
+    "unnamed": "Uten navn"
+  },
+  "coachDash": {
+    "title": "Trenerområde"
+  },
+  "lib": {
+    "minutes": "{{n}} min",
+    "restS": "Pause {{s}} s",
+    "sessionTag": "Bibliotekplan",
+    "unreviewed": "Ikke faglig gjennomgått ennå – testfase. Doseringene kommer fra regler som ingen gjennomgang har godkjent ennå. Avklar med en trener ved tvil."
+  },
+  "look": {
+    "info": "Mer info",
+    "today": {
+      "missed": "gått glipp av · ta igjen?",
+      "percentile": "Persentil {{score}}"
+    }
+  },
+  "own": {
+    "tag": "Egen økt"
+  },
+  "plan": {
+    "block": {
+      "interval": "{{reps}} × {{work}} min arbeid, {{rec}} min aktiv pause, {{min}}–{{max}} % av makspuls",
+      "jumps": "Treneren velger hoppformer og omfang.",
+      "sprint": "{{sets}} sett × {{reps}} × {{dist}} m, maksimalt, pause høyst {{rec}} s",
+      "strength": "{{sets}} sett på {{min}}–{{max}} % 1RM. Treneren velger øvelsen.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maksimal bevegelsesintensjon. Treneren velger øvelse, sett og repetisjoner."
+    },
+    "intent": {
+      "ACCELERATION": "Akselerasjon",
+      "AEROBIC_BASE": "Grunnkondisjon",
+      "AGILITY_COD": "Smidighet og retningsendringer",
+      "COMBAT_ROUNDS": "Kamprunder",
+      "COMPROMISED_RUNNING": "Løping under tretthet",
+      "FIGHT_SIMULATION": "Kampsimulering",
+      "GPP": "Generell grunntrening",
+      "GRIP_ENDURANCE": "Grepsutholdenhet",
+      "HYPERTROPHY_SUPPORT": "Muskelbygging",
+      "HYROX_STATIONS": "Hyrox-stasjoner",
+      "ISOMETRIC_STRENGTH": "Isometrisk styrke",
+      "LONG_ENDURANCE": "Lang utholdenhet",
+      "MAX_SPEED": "Toppfart",
+      "MAX_STRENGTH": "Maksimal styrke",
+      "METCON": "Metcon",
+      "MOBILITY": "Bevegelighet",
+      "PLYOMETRIC": "Pliometri",
+      "POWER": "Power",
+      "PRIMING": "Priming",
+      "RACE_REHEARSAL": "Konkurranseprøve",
+      "RECOVERY_AEROBIC": "Aktiv restitusjon",
+      "RELATIVE_STRENGTH": "Relativ styrke",
+      "REPEATED_HIGH_INTENSITY": "Gjentatt høy intensitet",
+      "REPEATED_SPRINT": "Gjentatte sprinter",
+      "STRENGTH_ENDURANCE": "Styrkeutholdenhet",
+      "STRENGTH_VOLUME": "Styrkevolum",
+      "TAPER_MAINTENANCE": "Nedtrapping og vedlikehold",
+      "THRESHOLD": "Terskel",
+      "VO2MAX": "VO₂max"
+    },
+    "openSession": "Åpen økt: hensikt uten belagt dose",
+    "rules": {
+      "max_strength_80": {
+        "limit0": "Generelt er beleggene høye, i kampsport moderate (kvinner underrepresentert). Her gjelder det mer forsiktige nivået.",
+        "limit1": "Kilden fastsetter ikke repetisjoner, øvelse eller rekkefølge: valget av øvelse blir hos treneren.",
+        "limit2": "Periodisering i seg selv er ikke dokumentert for styrkeeffekten.",
+        "limit3": "Hos utholdenhetsutøvere (sykling, lavt belegg) bedret tung styrketrening effektivitet og prestasjon uten å endre VO₂max; styrke blir derfor i hybridplaner.",
+        "title": "Maksimal styrke fra 80 % 1RM"
+      },
+      "plyo_combat": {
+        "limit0": "Utvalgene var for det meste mannlige og for det meste under 18 år; ingen automatisk overføring til kvinner, masters eller elite.",
+        "limit1": "Ingen effekt på kroppsmasse, fett- eller muskelmasse.",
+        "limit2": "Kilden fastsetter ikke hoppformer, kontakter eller oppbygging: treneren velger dem.",
+        "title": "Pliometri i kampsport"
+      },
+      "power_30_70": {
+        "limit0": "Maksimal konsentrisk bevegelsesintensjon. KYDON fastsetter ikke sett eller repetisjoner; kilden oppgir ingen frekvens.",
+        "limit1": "I kampsport bedret styrketrening også spesifikke handlinger; kvinner underrepresentert.",
+        "title": "Power ved 30 til 70 % 1RM"
+      },
+      "rst_30m": {
+        "limit0": "Løp opptil 10 sekunder, pause opptil 60 sekunder; alder 14 til 35 år, 2 til 12 uker.",
+        "limit1": "Mer frekvens, varighet, volum eller distanse ga ingen dokumentert ekstra nytte.",
+        "limit2": "Bare overført for hybrid; beslektet for grappling (lag- og kampsport), ikke direkte undersøkt.",
+        "title": "Gjentatte sprinter, 3 sett × 6 × 30 m"
+      },
+      "vo2_4x4": {
+        "limit0": "Styrken gjelder utviklingen av VO₂max, ikke prestasjon i idretten.",
+        "limit1": "Direkte belegg for hybrid og kampsport for akkurat denne formen er lavt.",
+        "limit2": "Andre intervallformer kan være likeverdige; 4 × 4 er ikke generelt overlegent.",
+        "title": "Intervaller 4 × 4 minutter"
+      }
+    },
+    "review": {
+      "unreviewed": "Ikke faglig kontrollert ennå"
+    }
+  },
+  "pricing": {
+    "feature": {
+      "card": "Performance card til deling",
+      "coachProof": "Effektbevis — vis at oppfølgingen din virker",
+      "cockpit": "Cockpit med signaler og justerbare terskler",
+      "csvImport": "Les inn eksisterende tabeller",
+      "decisionLog": "Beslutningslogg med effektsjekk",
+      "diaryFull": "Full dagbok: søvnkvalitet, stress, stølhet, skritt, etterlevelse, notat",
+      "diaryLight": "Dagbok light: vekt, søvn, energi, økter",
+      "durability": "Tretthetsresistens: uthvilt mot sliten, fra testene dine, over tid",
+      "errorBand": "Måleusikkerhet og vurderingen av om en endring er reell",
+      "export": "Fullstendig eksport, når som helst og gratis",
+      "forecast": "Formprognose til en dato, med usikkerhetsbånd",
+      "groupTest": "Gruppetestmodus for en hel testdag",
+      "health": "Helsedel: laboratorieforløp, symptomer, syklus, legemidler (art. 9)",
+      "heatmap": "Gruppens varmekart",
+      "history": "Din egen historikk, ubegrenset antall målinger",
+      "loadMonitoring": "Belastning: ukesbelastning, forhold 7:28, blokksammenligning",
+      "measure": "Alle tester med protokoll og betingelser",
+      "multiAthlete": "Opptil tre utøvere på én konto",
+      "multiCoach": "Flere trenere i teamet — samme register, én telling",
+      "nutrition": "Ernæring: måltider, makroer, referanseforbruk, Open Food Facts",
+      "ownProfile": "Seks akser mot din egen bestenotering",
+      "peakWeek": "Peak Week som logg",
+      "percentile": "Persentil der det finnes en dokumentert referanse",
+      "plusForAthletes": "Utøverne dine får Plus uten å betale selv",
+      "reminders": "Retestdatoer og kalenderfil",
+      "reportPdf": "Utskriftsklar rapport",
+      "requirementGap": "Hvilken akse som gir din øvelse mest",
+      "runAnalysis": "Løping: import fra Strava eller Garmin, form, prognoser",
+      "seasonPlan": "Kontrollpunkter fram til konkurransen",
+      "sportAnalysis": "HYROX- og kampsportanalyse: tempofall, stasjoner, runder",
+      "sportModule": "Nøkkeltallene i din egen idrett på ett sted",
+      "sync": "Automatisk synkronisering: sikkerhetskopi og alle enhetene dine",
+      "targetStandards": "Målverdier for det aktuelle opptakstesten",
+      "trainingLog": "Treningslogg med sett, e1RM og muskelvolum",
+      "unlimitedReports": "Rapporter uten tak",
+      "whiteLabel": "Egen logo i rapporten",
+      "yearReview": "Året som gikk"
+    }
+  },
+  "reminders": {
+    "notifyBody_one": "{{test}} er klar for retest.",
+    "notifyBody_other": "{{count}} tester er klare for retest.",
+    "notifyTitle": "Retest forfalt"
+  },
+  "whatsNew": {
+    "close": "Forstått",
+    "eyebrow": "Hva er nytt",
+    "items": {
+      "account": "Konto og synkronisering: KYDON synkroniserer nå av seg selv med kontoen din. Dataene dine er sikret på servere i EU og oppdatert på alle enhetene dine. Du kan slå det av i profilen — først ser du hva som da ikke lenger virker.",
+      "design": "Nytt design: kort av frostet glass med nivåer, monotall for måleverdier og roligere overganger — lyst og mørkt.",
+      "energy": "Dagbok: nytt felt «Energi under økten» (1–5) ved siden av kosthold og magebesvær.",
+      "fuel": "Nytt område Fuel i nedre felt: regelen for grenen din (utholdenhet, kampsport, lagidrett) med kilder og evidensmerker, en plan for en økt og for konkurranse, svetteraten din og magegrensen din.",
+      "images": "Bilder av testoppsettene i beskrivelsene i stedet for skisser.",
+      "pro": "Kosthold og Fuel er en del av Pro.",
+      "protein": "Proteinspenn nå 1,6–2,2 g/kg per dag (tidligere 1,2–2,0).",
+      "search": "Søk: forstørrelsesglasset øverst finner idretter, tester, økter, planer og øvelser, for eksempel «Norwegian 4×4», «Cooper» eller «Judo». Eller velg hva du vil trene: utholdenhet, VO2max, styrke, styrkeutholdenhet, gripestyrke og mer. En økt du har funnet, starter du direkte.",
+      "sensitive": "Helserelaterte opplysninger — søvn, stress, puls, kroppsfett, plager — synkroniserer KYDON nå bare med ditt uttrykkelige samtykke. Uten blir de på enheten. Du bestemmer i profilen under «Data».",
+      "supplements": "Informasjonsside om kosttilskudd med evidens, kildelenker og antidopingvarsel — uten dosering og uten merker.",
+      "tests": "Testbibliotek etter protokoll 1.0: 126 tester i 29 områder, hver med mål, oppsett, trinn og vurdering.",
+      "tournament": "Konkurransedagsplanlegger for kampsport: mat og væske mellom kampene."
+    },
+    "title": "Nytt i KYDON:"
   }
 }

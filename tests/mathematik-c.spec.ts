@@ -292,24 +292,22 @@ test.describe('Belastung', () => {
   test('C-02 Veränderung zur Vorwoche in Prozent', () => {
     const r = rng(12)
     for (let run = 0; run < 60; run++) {
-      const nThis = int(r, 3, 7)
-      const nPrev = int(r, 3, 7)
-      const a = [...Array(nThis)].map(() => int(r, 0, 900))
-      const b = [...Array(nPrev)].map(() => int(r, 1, 900))
-      const s = loadSummary([...a.map((l, i) => loadEntry(add(TODAY, -i), Math.max(l, 0) || 1)), ...b.map((l, i) => loadEntry(add(TODAY, -7 - i), l))], TODAY)
-      const t = sum(a.map((l) => Math.max(l, 0) || 1))
-      near(s.weeklyChangePct.value, r1(((t - sum(b)) / sum(b)) * 100), 1e-9, 'pct')
+      const a = [...Array(7)].map(() => int(r, 1, 900))
+      const b = [...Array(7)].map(() => int(r, 1, 900))
+      const s = loadSummary([...a.map((l, i) => loadEntry(add(TODAY, -i), l)), ...b.map((l, i) => loadEntry(add(TODAY, -7 - i), l))], TODAY)
+      near(s.weeklyChangePct.value, r1(((sum(a) - sum(b)) / sum(b)) * 100), 1e-9, 'pct')
     }
-    // zu wenige Vorwochentage oder Vorwochenlast 0: kein Wert
-    expect(loadSummary([0, 1, 2, 7, 8].map((i) => loadEntry(add(TODAY, -i), 100)), TODAY).weeklyChangePct.value).toBeNull()
-    expect(loadSummary([0, 1, 2, 7, 8, 9].map((i) => entry(add(TODAY, -i), [])), TODAY).weeklyChangePct.value).toBeNull()
+    // eine Woche mit Lücke oder Vorwochenlast 0: kein Wert
+    expect(loadSummary([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => loadEntry(add(TODAY, -i), 100)), TODAY).weeklyChangePct.value).toBeNull()
+    expect(loadSummary([...Array(14).keys()].map((i) => entry(add(TODAY, -i), [])), TODAY).weeklyChangePct.value).toBeNull()
   })
 
   test('C-03 typische Woche und Sprung über 30 %', () => {
     const build = (thisWeek: number, prev: number[]) => {
       const diary: Any[] = []
       ;[thisWeek, ...prev].forEach((total, w) => {
-        for (let i = 0; i < 3; i++) diary.push(loadEntry(add(TODAY, -7 * w - i), i === 0 ? total - 2 : 1))
+        // Alle sieben Tage erfasst: unbekannte Tage zählen nicht als 0.
+        for (let i = 0; i < 7; i++) diary.push(loadEntry(add(TODAY, -7 * w - i), i === 0 ? total - 6 : 1))
       })
       return loadSummary(diary, TODAY)
     }
@@ -330,14 +328,13 @@ test.describe('Belastung', () => {
     // nur eine gültige Vorwoche: keine typische Woche
     const s1 = build(5000, [1000])
     expect(s1.typicalWeek).toBeNull()
-    expect(loadSpike(s1)).toEqual({ spike: false, pct: null })
+    expect(loadSpike(s1)).toEqual({ spike: false, pct: null, atLeast: false })
   })
 
   test('C-03 Mangel: Schwelle wird gegen die gerundete typische Woche geprüft', () => {
-    test.fail(true, 'Mangel M-C01: typische Woche vor dem 30-%-Vergleich gerundet')
     const diary: Any[] = []
     ;[1301, 1000, 1001].forEach((total, w) => {
-      for (let i = 0; i < 3; i++) diary.push(loadEntry(add(TODAY, -7 * w - i), i === 0 ? total - 2 : 1))
+      for (let i = 0; i < 7; i++) diary.push(loadEntry(add(TODAY, -7 * w - i), i === 0 ? total - 6 : 1))
     })
     // Mittel 1000,5 → 1301 liegt 30,03 % darüber, also «mehr als 30 %»
     expect((1301 / ((1000 + 1001) / 2) - 1) * 100).toBeGreaterThan(30)
@@ -347,18 +344,17 @@ test.describe('Belastung', () => {
   test('C-04 Monotonie (Mittel/Standardabweichung) und Strain nach Foster', () => {
     const r = rng(14)
     for (let run = 0; run < 100; run++) {
-      const n = int(r, 5, 7)
-      const loads = [...Array(n)].map(() => int(r, 0, 800))
-      if (new Set(loads).size === 1) continue
-      const s = loadSummary(loads.map((l, i) => (l === 0 ? entry(add(TODAY, -i), []) : loadEntry(add(TODAY, -i), Math.min(l, 600)))), TODAY)
-      const x = loads.map((l) => Math.min(l, 600))
+      const x = [...Array(7)].map(() => Math.min(int(r, 0, 800), 600))
+      const s = loadSummary(x.map((l, i) => (l === 0 ? entry(add(TODAY, -i), []) : loadEntry(add(TODAY, -i), l))), TODAY)
       const m = avg(x)
-      const mono = m / Math.sqrt(avg(x.map((v) => (v - m) ** 2)))
-      near(s.monotony.value, r2(mono), 1e-9, 'monotonie')
-      near(s.strain.value, Math.round(sum(x) * r2(mono)), 0, 'strain')
+      const sd = Math.sqrt(avg(x.map((v) => (v - m) ** 2)))
+      // Heute ohne Einheit ist der Tag offen; das Fenster endet dann gestern.
+      if (x[0] === 0 || sd < 0.05 * m) continue
+      near(s.monotony.value, r2(m / sd), 1e-9, 'monotonie')
+      near(s.strain.value, Math.round(sum(x) * r2(m / sd)), 0, 'strain')
     }
-    expect(loadSummary([0, 1, 2, 3].map((i) => loadEntry(add(TODAY, -i), 100 + i)), TODAY).monotony.value).toBeNull()
-    expect(loadSummary([0, 1, 2, 3, 4].map((i) => loadEntry(add(TODAY, -i), 100)), TODAY).monotony.value).toBeNull()
+    expect(loadSummary([0, 1, 2, 3, 4, 5].map((i) => loadEntry(add(TODAY, -i), 100 + i * 20)), TODAY).monotony.value).toBeNull()
+    expect(loadSummary([0, 1, 2, 3, 4, 5, 6].map((i) => loadEntry(add(TODAY, -i), 100)), TODAY).monotony.value).toBeNull()
   })
 
   test('C-05 akut/chronisch im Tagebuch (gekoppelt, voll abgedecktes Fenster)', () => {
@@ -366,7 +362,7 @@ test.describe('Belastung', () => {
     for (let run = 0; run < 80; run++) {
       const loads = [...Array(28)].map(() => int(r, 0, 600))
       const diary = loads.map((l, i) => (l ? loadEntry(add(TODAY, -i), l) : entry(add(TODAY, -i))))
-      if (sum(loads) === 0) continue
+      if (sum(loads) === 0 || loads[0] === 0) continue
       near(diaryAcuteChronic(diary, TODAY), sum(loads.slice(0, 7)) / 7 / (sum(loads) / 28), 1e-12)
     }
     expect(diaryAcuteChronic([], TODAY)).toBeNull()
@@ -374,10 +370,10 @@ test.describe('Belastung', () => {
     expect(diaryAcuteChronic([...Array(20).keys()].map((i) => entry(add(TODAY, -i))), TODAY)).toBeNull()
   })
 
-  test('C-05 abweichend (bekannt, formeln #30): neues Tagebuch zeigt 2,00 bei gleichem Training', () => {
-    test.fail(true, 'Mangel M-C02: nicht abgedecktes 28-Tage-Fenster zählt als Last 0')
+  test('C-05 neues Tagebuch: kein Verhältnis, solange keine vier Wochen abgedeckt sind (formeln #30)', () => {
     const diary = [...Array(14).keys()].map((i) => loadEntry(add(TODAY, -i), 300))
-    near(diaryAcuteChronic(diary, TODAY), 1, 0.05)
+    expect(diaryAcuteChronic(diary, TODAY)).toBeNull()
+    near(diaryAcuteChronic([...Array(28).keys()].map((i) => loadEntry(add(TODAY, -i), 300)), TODAY), 1)
   })
 
   test('C-06 Wochengrenzen und Zeitumstellung (rollende Tage)', () => {
@@ -717,7 +713,7 @@ test.describe('Puls und Messung', () => {
         result('special_judo_fitness_test', TODAY, { throwsA: a, throwsC: b }),
         result('hyrox_simulation', TODAY, { run1Seconds: 250 + a, run2Seconds: 260 + a, run7Seconds: 300 + b, run8Seconds: 310 + b }),
         result('combat_rounds', TODAY, { round1Actions: a, round2Actions: 7, round3Actions: b }),
-      ])
+      ].map((x) => ({ ...x, score: 1 })))
       const get = (s: string) => pts.find((p) => p.source === s)?.retentionPct
       near(get('fatigue_circuit_4x30s'), r1((b / a) * 100), 1e-9)
       near(get('repeated_sprint_bike'), r1((b / a) * 100), 1e-9)
@@ -726,8 +722,8 @@ test.describe('Puls und Messung', () => {
       near(get('combat_rounds'), r1((b / a) * 100), 1e-9)
     }
     // Brick: frische 5-km-Pace höchstens 56 Tage davor
-    const brick = result('brick_bike_run', TODAY, {}, { metrics: { avg_pace_s_per_km: 300 } })
-    const at = (n: number) => durabilityPoints([result('run_5k', add(TODAY, -n), { durationSeconds: 1350 }), brick]).find((p) => p.source === 'brick_bike_run')
+    const brick = result('brick_bike_run', TODAY, { runDistanceM: 5000 }, { metrics: { avg_pace_s_per_km: 300 }, score: 1 })
+    const at = (n: number) => durabilityPoints([result('run_5k', add(TODAY, -n), { durationSeconds: 1350 }, { score: 1 }), brick]).find((p) => p.source === 'brick_bike_run')
     near(at(56)?.retentionPct, 90, 1e-9)
     expect(at(57)).toBeUndefined()
     expect(durabilityPoints([result('fatigue_circuit_4x30s', TODAY, { repsSet1: 0, repsSet4: 3 })])).toEqual([])
@@ -741,7 +737,7 @@ test.describe('Puls und Messung', () => {
       const base = [...Array(n)].map(() => int(r, 780, 860) / 10)
       const shift = int(r, -200, 200) / 10
       const recent = [r1(82 + shift), r1(82 + shift + int(r, -20, 20) / 10)]
-      const pts = [...base, ...recent].map((v, i) => ({ source: 'combat_rounds', resultId: `p${i}`, day: add(TODAY, i), retentionPct: v, fresh: 1, fatigued: 1, unit: 'x' }) as DurabilityPoint)
+      const pts = [...base, ...recent].map((v, i) => ({ source: 'combat_rounds', resultId: `p${i}`, day: add(TODAY, i), retentionPct: v, fresh: 1, fatigued: 1, unit: 'x', stepPp: 3 }) as DurabilityPoint)
       const got = durabilitySeries(pts, 'combat_rounds')
       const limit = Math.max(3, ownLimit(base))
       near(got.baselineMedian, med(base), 1e-9)
@@ -1163,7 +1159,6 @@ test.describe('Lauf', () => {
   })
 
   test('C-33 Mangel (bekannt, formeln #29): «Monotonie 0», wenn kein Wert berechenbar ist', () => {
-    test.fail(true, 'Mangel M-C08: fehlende Monotonie als 0 angezeigt')
     const { acts } = mkRuns(9, 60)
     const old = acts.filter((a) => jdn(TODAY) - jdn(a.day) > 10)
     old.push(act(TODAY, { sport: 'bike', movingS: 0 })) // letzte 7 Tage ohne Last
@@ -1411,7 +1406,6 @@ test.describe('Ernährung', () => {
   })
 
   test('C-41 abweichend (bekannt, formeln #24): Schweissrate ohne Trinkangabe', () => {
-    test.fail(true, 'Mangel M-C10: fehlende Trinkmenge zählt als 0 ml')
     expect(sessionFueling(session(120, 5, { massBeforeKg: 70, massAfterKg: 69, fluidMl: null }), TODAY).sweatRateLph).toBeNull()
   })
 
@@ -1422,11 +1416,10 @@ test.describe('Ernährung', () => {
       else if (m < 75) expect(got).toEqual({ kind: 'small' })
       else expect(got).toEqual({ kind: 'range', lo: 30, hi: 60 })
     }
-    expect(intraSessionBand(151)).toEqual({ kind: 'range', lo: 60, hi: 90 })
+    expect(intraSessionBand(151)).toEqual({ kind: 'range', lo: 30, hi: 90 })
   })
 
   test('C-42 abweichend (bekannt, formeln #23): über 150 min gilt 60 g/h als Untergrenze', () => {
-    test.fail(true, 'Mangel M-C11: 48 g/h bei 151 min «unter der Spanne»')
     expect(sessionFueling(session(150, 5, { carbsG: 120 }), TODAY).belowBand).toBe(false)
     expect(sessionFueling(session(151, 5, { carbsG: 121 }), TODAY).belowBand).toBe(false)
   })
@@ -1455,7 +1448,7 @@ test.describe('Ernährung', () => {
     const gut = planFuel({ ...base, kind: 'training', durationMin: 120, gutTroubleGPerH: 45 })
     expect(gut.during.band).toEqual({ kind: 'range', lo: 30, hi: 45 })
     expect(gut.during.gutCapGPerH).toBe(45)
-    expect(planFuel({ ...base, rule: rule('triathlon_sprint'), durationMin: 170 }).during.band).toEqual({ kind: 'range', lo: 60, hi: 60 })
+    expect(planFuel({ ...base, rule: rule('triathlon_sprint'), durationMin: 170 }).during.band).toEqual({ kind: 'range', lo: 30, hi: 60 })
     expect(planFuel({ ...base, rule: rule('judo') }).during).toMatchObject({ band: { kind: 'none' }, betweenBouts: true })
     expect(planFuel({ ...base, rule: rule('run_5k_discipline'), durationMin: 30 }).before.loadNotNeeded).toBe(true)
   })
@@ -2404,17 +2397,18 @@ test.describe('Hinweisregeln', () => {
     expect(go([98, 99.5, 101], undefined, null)).toHaveLength(0)
   })
 
-  const circuit = (values: number[]) => values.map((v, i) => result('fatigue_circuit_4x30s', add(TODAY, -100 + i), { repsSet1: 1000, repsSet4: v }))
+  const circuit = (values: number[]) => values.map((v, i) => result('fatigue_circuit_4x30s', add(TODAY, -100 + i), { repsSet1: 1000, repsSet4: v }, { score: 1 }))
 
-  test('C-76 Durability: beide jüngsten Werte mehr als 3 Punkte neben dem Median', () => {
+  test('C-76 Durability: beide jüngsten Werte mindestens einen Ableseschritt neben dem Median', () => {
     const base = [800, 800, 800, 800]
     const n = (v: number[], id: string) => hit(ctx({ results: circuit(v) }), id)
-    expect(n([...base, 769, 769], 'durability_worsened')[0].values).toEqual({ latest: 76.9, baseline: 80, detectable: 3 })
-    expect(n([...base, 770, 770], 'durability_worsened')).toHaveLength(0)
+    // Ohne eigene Streuung gilt ein Ableseschritt: 100 / 1000 = 0,1 Punkte.
+    expect(n([...base, 797, 797], 'durability_worsened')[0].values).toEqual({ latest: 79.7, baseline: 80, detectable: 0.1 })
+    expect(n([...base, 800, 800], 'durability_worsened')).toHaveLength(0)
     expect(n([...base, 800, 700], 'durability_worsened')).toHaveLength(0)
     expect(n([800, 800, 800, 700, 700], 'durability_worsened')).toHaveLength(0) // Grundlinie zu kurz
-    expect(n([...base, 831, 831], 'durability_improved')).toHaveLength(1)
-    expect(n([...base, 830, 830], 'durability_improved')).toHaveLength(0)
+    expect(n([...base, 803, 803], 'durability_improved')).toHaveLength(1)
+    expect(n([...base, 800, 800], 'durability_improved')).toHaveLength(0)
     near(n([...base, 700, 700], 'durability_worsened')[0].confidence, 0.6)
     near(n([800, 800, ...base, 700, 700], 'durability_worsened')[0].confidence, 0.8)
     expect(hit(ctx({ results: circuit([...base, 700, 700]), can: (f: string) => f !== 'durability' }), 'durability_worsened')).toHaveLength(0)
@@ -2439,23 +2433,23 @@ test.describe('Hinweisregeln', () => {
     expect(st(3, 250, 250)).toHaveLength(0) // fünf Simulationen reichen nicht
     near(st(5, 207, 207)[0].confidence, 0.6)
     near(st(6, 207, 207)[0].confidence, 0.8)
-    // Erhalt = 300 / Lauf 7+8: 100 % Grundlinie; 310 s → 96,8 % (−3,2), 309 s → 97,1 % (−2,9)
+    // Erhalt = 300 / Lauf 7+8: 100 % Grundlinie; Ableseschritt 1 s = 0,3 Punkte.
     const decay = (run78: number) => hit(ctx({ results: [...sims(3, [300, 200]), sim(10, run78, 200), sim(11, run78, 200)] }), 'hyrox_run_decay')
-    expect(decay(310)[0].values).toEqual({ latest: 96.8, baseline: 100, detectable: 3 })
-    expect(decay(309)).toHaveLength(0)
-    const fight = (last: number) => hit(ctx({ results: [800, 800, 800, 800, last, last].map((v, i) => result('combat_rounds', add(TODAY, -60 + i), { round1Actions: 1000, round2Actions: 900, round3Actions: v })) }), 'combat_round_decay')
-    expect(fight(769)).toHaveLength(1)
-    expect(fight(770)).toHaveLength(0)
+    expect(decay(310)[0].values).toEqual({ latest: 96.8, baseline: 100, detectable: 0.3 })
+    expect(decay(300)).toHaveLength(0)
+    const fight = (last: number) => hit(ctx({ results: [800, 800, 800, 800, last, last].map((v, i) => result('combat_rounds', add(TODAY, -60 + i), { round1Actions: 1000, round2Actions: 900, round3Actions: v }, { score: 1 })) }), 'combat_round_decay')
+    expect(fight(797)).toHaveLength(1)
+    expect(fight(800)).toHaveLength(0)
     expect(hit(ctx({ results: circuit([800, 800, 800, 800, 700, 700]) }), 'combat_round_decay')).toHaveLength(0)
   })
 
-  const weeksLoad = (now: number) => [now, 1000, 1000, 1000, 1000].flatMap((total, w) => [0, 1, 2].map((i) => entry(add(TODAY, -7 * w - i), [session(i === 0 ? total - 2 : 1, 1)])))
+  const weeksLoad = (now: number) => [now, 1000, 1000, 1000, 1000].flatMap((total, w) => [0, 1, 2, 3, 4, 5, 6].map((i) => entry(add(TODAY, -7 * w - i), [session(i === 0 ? total - 6 : 1, 1)])))
 
   test('C-76 Lastsprung und Lastsprung mit Erholungsmarkern', () => {
     expect(hit(ctx({ diary: weeksLoad(1300) }), 'load_spike_review')).toHaveLength(0)
     const got = hit(ctx({ diary: weeksLoad(1301) }), 'load_spike_review')[0]
     expect(got.values).toEqual({ load: 1301, typical: 1000, pct: 30 })
-    near(got.confidence, 3 / 7, 1e-12)
+    near(got.confidence, 1, 1e-12)
     const marked = (fields: Any) => weeksLoad(1600).map((e) => ({ ...e, ...(jdn(TODAY) === jdn(e.day) ? fields : { sleepHours: 8, sleepQuality: 4 }) }))
     expect(hit(ctx({ diary: marked({ sleepHours: 5, sleepQuality: 4 }) }), 'load_plus_recovery')).toHaveLength(0)
     expect(hit(ctx({ diary: marked({ sleepHours: 5, sleepQuality: 1 }) }), 'load_plus_recovery')[0].values).toEqual({ pct: 60, markers: 2 })

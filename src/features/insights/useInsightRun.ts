@@ -17,7 +17,7 @@ import '@/features/insights/registerRules'
  * sammelt nur die Eingaben ein und schreibt Handlungen zurück in den Store.
  */
 export function useInsightRun() {
-  const { data, diary, workouts, decisions, observations, meals, nutrition, insightState, updateInsightState } = useAppData()
+  const { data, diary, activities, workouts, decisions, observations, meals, nutrition, insightState, updateInsightState } = useAppData()
   const billing = useBilling()
   const today = localDay()
 
@@ -36,6 +36,7 @@ export function useInsightRun() {
           assessments: data.assessments,
           profile: { sex: data.profile.sex, birthDate: data.profile.birthDate },
           diary,
+          activities,
           workouts,
           decisions,
           observations,
@@ -45,7 +46,7 @@ export function useInsightRun() {
         },
         insightState,
       ),
-    [today, axes, data.results, data.assessments, data.profile.sex, data.profile.birthDate, diary, workouts, decisions, observations, meals, nutrition, billing, insightState],
+    [today, axes, data.results, data.assessments, data.profile.sex, data.profile.birthDate, diary, activities, workouts, decisions, observations, meals, nutrition, billing, insightState],
   )
 
   const act = useCallback(

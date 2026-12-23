@@ -35,7 +35,8 @@ test('der schützende Teil des Satzes bleibt stehen', () => {
 
 test('jede Neuerungen-Zeile mit Proteinmenge ist Erwachsenen vorbehalten, in 8 Sprachen', () => {
   for (const lang of ['de', 'en', 'es', 'fr', 'nl', 'sv', 'da', 'nb']) {
-    const items = read(`src/i18n/${lang}.extra.json`).whatsNew.items as Record<string, string>
+    const items = { ...read(`src/i18n/${lang}.json`).whatsNew?.items, ...read(`src/i18n/${lang}.extra.json`).whatsNew?.items } as Record<string, string>
+    expect(namesProteinAmount(items.protein ?? ''), `${lang} protein`).toBe(true)
     for (const [key, text] of Object.entries(items)) {
       expect.soft(showsNewsItem(key, null, TODAY), `${lang} ${key}`).toBe(!namesProteinAmount(text))
       expect.soft(showsNewsItem(key, '1995-01-01', TODAY)).toBe(true)

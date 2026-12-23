@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { FUEL_RULES } from '../src/data/fuelRules'
-import { fuelRuleFor, shownSpecificity, sportDailyNeed } from '../src/domain/fuel'
+import { fuelRuleFor, weakerSpecificity, sportDailyNeed } from '../src/domain/fuel'
 import { dailyFuelNeed } from '../src/domain/fueling'
 import { planFuel } from '../src/domain/fuelPlan'
 import type { StoredDiaryEntry } from '../src/lib/store/localStore'
@@ -25,16 +25,18 @@ test.describe('Regel', () => {
   })
 
   test('Nr. 16: das Abzeichen ist nie näher als die Regel selbst', () => {
-    expect(shownSpecificity(fuelRuleFor('marathon')!)).toBe('general_athlete')
-    expect(shownSpecificity(fuelRuleFor('trail_running')!)).toBe('general_athlete')
-    expect(shownSpecificity(fuelRuleFor('judo')!)).toBe('related_sport')
+    const shown = (id: string) => { const m = fuelRuleFor(id)!; return weakerSpecificity(m.specificity, m.rule.evidence.specificity) }
+    expect(shown('marathon')).toBe('general_athlete')
+    expect(shown('trail_running')).toBe('general_athlete')
+    expect(shown('judo')).toBe('related_sport')
   })
 
   test('Nr. 160: im Rennen bis 150 Minuten 30–60 g/h, auch auf der Langdistanz', () => {
     const rule = fuelRuleFor('triathlon_ironman')!.rule
     const during = (durationMin: number) => planFuel({ rule, weightKg: 70, durationMin, kind: 'race', hoursToNext: null, gutTroubleGPerH: null, lossKg: null }).during.band
     expect(during(130)).toEqual({ kind: 'range', lo: 30, hi: 60 })
-    expect(during(180)).toEqual({ kind: 'range', lo: 60, hi: 90 })
+    // Über 150 min «bis etwa 90», ohne untere Grenze von 60 (nicht belegt, Rechenbefunde).
+    expect(during(180)).toEqual({ kind: 'range', lo: 30, hi: 90 })
   })
 
   test('Nr. 162: keine Proteinspanne ohne belegtes Erwachsenenalter', () => {
