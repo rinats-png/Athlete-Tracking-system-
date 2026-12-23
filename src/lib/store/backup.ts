@@ -3,6 +3,7 @@ import { CURRENT_SCHEMA_VERSION, parseStoredData, type LoadReport } from './sche
 import { readRaw, STORAGE_KEY, type StoredData } from './localStore'
 import type { AppliedEntry } from '@/domain/restore'
 import { fingerprint } from '@/domain/fingerprint'
+import { goneKey, withoutGone } from '@/domain/gone'
 import { foreignHere, readEpoch, readOwnership, readSyncOwner, renewEpoch, type Ownership } from '@/lib/supabase/syncState'
 
 /**
@@ -76,6 +77,28 @@ export function carryEpoch(store: IDBObjectStore, before: string | undefined): v
     if (before && isRecord(value.result) && value.result.epoch === before) store.put({ ...value.result, epoch: readEpoch() }, OWN)
   }
 }
+/**
+ * Was hier gelöscht ist, geht auch aus den Zweitschriften der übrigen Fassungen.
+ * Sie selbst bleiben: Ein Fenster mit älterer Fassung braucht seine noch.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: Nach dem Aktualisieren schreibt niemand mehr die
+ * der vorigen Fassung. Wer danach eine Person löschte, deren Name und Angaben
+ * standen dort weiter.
+ */
+function clearGone(store: IDBObjectStore, data: StoredData): void {
+  readSlots(store, (slots) => {
+    for (const [key, record] of slots) {
+      if (key === OWN || !isSlot(key) || !isRecord(record)) continue
+      const left = withoutGone(record.data, data)
+      if (left === record.data) continue
+      if (left) store.put({ ...record, data: left }, key)
+      else if (key === KEY) store.put({}, KEY)
+      else store.delete(key)
+    }
+  })
+}
+/** Für welche Löschungen {@link clearGone} schon lief: Es liest jede Zweitschrift ganz, also nicht bei jedem Buchstaben. */
+let clearedGone = ''
 /** Was für ein Konto wartet, das gerade nicht hier arbeitet; dahinter seine Kennung (`place.ts`). */
 export const PARKED = 'parked:'
 
@@ -351,6 +374,7 @@ function sameStore(): () => boolean {
 export async function writeBackup(data: StoredData, how: { ownership?: Ownership; over?: string | null; known?: string; yielding?: true } = {}): Promise<boolean> {
   const ownership = 'ownership' in how ? how.ownership : readOwnership()
   const { over, known } = how
+  const gone = `${ownerKey(ownership)}/${goneKey(data)}`
   const stillHere = sameStore()
   // Nur, wo ein Bestand mit Besitzer liegt: Auf einem eben geleerten Gerät entsteht nichts Neues.
   const epoch = readEpoch() ?? (readRaw() != null && readSyncOwner() != null ? renewEpoch() : null)
@@ -389,11 +413,15 @@ export async function writeBackup(data: StoredData, how: { ownership?: Ownership
         if (ownership?.user && ownerKey(ownership) !== keptOwner) {
           dropSlots(store, (r, key) => key !== OWN && r.ownership?.user != null && (r.ownership.user !== ownership.user || (r.ownership.pool != null && ownership.pool != null && r.ownership.pool !== ownership.pool)))
         }
+        if (gone !== clearedGone) clearGone(store, data)
         written = true
       }
       tx.oncomplete = () => {
         db.close()
-        if (written) keptOwner = ownerKey(ownership)
+        if (written) {
+          keptOwner = ownerKey(ownership)
+          clearedGone = gone
+        }
         resolve(written)
       }
       tx.onerror = () => {

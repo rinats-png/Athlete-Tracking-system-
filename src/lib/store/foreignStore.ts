@@ -44,12 +44,37 @@ function joinedMarks(mine: DeletionMark[], theirs: DeletionMark[], alive: (m: De
   return [...marks.values()].map((m) => (m.gone && alive(m) ? { ...m, n: m.n + 1, gone: false } : m))
 }
 
-/** Hat der andere Reiter das gelöscht, nachdem es hier zuletzt angefasst wurde? */
-function goneBy(theirs: DeletionMark[], mine: DeletionMark[]): (area: string, id: string, entry: Entry) => boolean {
+/** Jeder neue Eintrag bekommt hier eine neue Kennung, und niemand ändert ihn später. */
+const ONCE = new Set(['person', 'results', 'assessments', 'observations'])
+/**
+ * Wurde der Eintrag angefasst, nachdem er andernorts gelöscht war?
+ *
+ * DER FEHLER, DEN DAS BEHEBT: Ging auf einem anderen Gerät die Uhr nach, lag die
+ * Löschung vor dem Anlegen, und die Messung kam auf allen Geräten zurück. Vor dem
+ * Anlegen löscht niemand; so eine Marke gilt trotzdem. Nur bei {@link ONCE}:
+ * Eine importierte Einheit trägt nach dem zweiten Import dieselbe Kennung.
+ */
+function editedSince(at: string, area: string, entry: Entry): boolean {
+  if (ONCE.has(area) && typeof entry.createdAt === 'string' && entry.createdAt > at) return false
+  return touched(entry) !== '' && touched(entry) >= at
+}
+
+/** Wann der andere Reiter das gelöscht hat; `undefined`: gar nicht, oder hier weiss man es schon. */
+function goneBy(theirs: DeletionMark[], mine: DeletionMark[]): (area: string, id: string) => string | undefined {
   const own = new Map(mine.map((m) => [markKey(m), m.n]))
   const gone = new Map(theirs.filter((m) => m.gone && m.n > (own.get(markKey(m)) ?? 0)).map((m) => [markKey(m), m.at]))
-  return (area, id, entry) => (gone.get(`${area}/${id}`) ?? '') > touched(entry)
+  return (area, id) => gone.get(`${area}/${id}`)
 }
+
+/** Was in eine Sicherung kommt: ein Eintrag und die Person, bei der er stand. `null`: ein Testtag. */
+interface Kept {
+  from: StoredAthlete | null
+  area: string
+  entry: Entry
+}
+/** Die Einträge einer gelöschten Person, die jünger sind als ihre Löschung. */
+const keptOf = (from: StoredAthlete, at: string): Kept[] =>
+  LIST_AREAS.flatMap((area) => listOf(from, area).filter((e) => touched(e) > at && at >= from.createdAt).map((entry) => ({ from, area, entry })))
 
 /**
  * Den Stand eines Reiters mit älterer Fassung (`theirs`) in den hiesigen einarbeiten.
@@ -60,22 +85,31 @@ function goneBy(theirs: DeletionMark[], mine: DeletionMark[]): (area: string, id
  *
  * Was nur er hat, kommt dazu; was er gelöscht hat, geht; was hier gelöscht oder
  * widerrufen ist, bleibt es. Steht derselbe Eintrag in zwei Fassungen da, bleibt
- * die hiesige, und seine kommt in `other` (`null`: gibt es nicht).
+ * die hiesige, und seine kommt in `other` (`null`: gibt es nicht). Dorthin kommt
+ * auch, was einer der beiden nach der Löschung durch den anderen noch eingetragen hat.
  */
 export function joinOlder(mine: StoredData, theirs: StoredData, at: string): { data: StoredData; other: StoredData | null } {
   const there = new Map(theirs.athletes.map((a) => [a.id, a]))
   const left = goneBy(theirs.deletions, mine.deletions)
-  const staying = mine.athletes.filter((a) => !left('person', a.id, { createdAt: a.createdAt }))
   const consents = new Map(mine.athletes.map((a) => [a.id, mergeConsents(a.health.consents, there.get(a.id)?.health.consents ?? [])]))
   const clean = (a: StoredAthlete): StoredAthlete => (consents.has(a.id) ? { ...a, health: withoutWithdrawn({ ...a.health, consents: consents.get(a.id)! }) } : a)
+  const kept: Kept[] = []
+  /** Geht der hiesige Eintrag mit der Löschung dort? */
+  const goes = (at: string | undefined, area: string, entry: Entry): boolean => at !== undefined && !editedSince(at, area, entry)
+  const staying = mine.athletes.filter((a) => {
+    const at = left('person', a.id)
+    if (at === undefined || !goes(at, 'person', { createdAt: a.createdAt })) return true
+    kept.push(...keptOf(clean(a), at))
+    return false
+  })
   const base: StoredData = {
     ...mine,
-    testDays: mine.testDays.filter((d) => !left('testDays', d.id, d as unknown as Entry)),
+    testDays: mine.testDays.filter((d) => !goes(left('testDays', d.id), 'testDays', d as unknown as Entry)),
     athletes: (staying.length > 0 ? staying : theirs.athletes).map((athlete) => {
       const goneThere = goneBy(there.get(athlete.id)?.deletions ?? [], athlete.deletions)
       return LIST_AREAS.reduce((a, area) => {
-        const kept = [...entriesOf(a, area)].filter(([id, e]) => !goneThere(area, id, e)).map(([, e]) => e)
-        return kept.length < listOf(a, area).length ? withList(a, area, kept) : a
+        const stays = [...entriesOf(a, area)].filter(([id, e]) => !goes(goneThere(area, id), area, e)).map(([, e]) => e)
+        return stays.length < listOf(a, area).length ? withList(a, area, stays) : a
       }, clean(athlete))
     }),
   }
@@ -112,16 +146,26 @@ export function joinOlder(mine: StoredData, theirs: StoredData, at: string): { d
     const known = area === 'athlete' || area === 'profile' ? new Set(['consent', 'isSelf', 'onboardingCompletedAt', 'onboardingStep', 'locale']) : new Set<string>()
     return [...fieldsOf(area, i.backup)].some(([k, v]) => !known.has(k) && hashOf(v) !== hashOf(now.get(k)))
   })
-  if (lost.length === 0) return { data, other: null }
+  kept.push(...lost.map((i) => ({ from: i.area === 'testDays' ? null : there.get(i.athleteId)!, area: i.area, entry: i.backup })))
+  // Hier gelöscht und dort danach noch eingetragen: Gelöscht bleibt es, verloren geht es nicht.
+  const at0 = new Map([...mine.deletions, ...mine.athletes.flatMap((a) => a.deletions.map((m) => ({ ...m, id: `${a.id}/${m.id}` })))].filter((m) => m.gone).map((m) => [`${m.area}/${m.id}`, m.at]))
+  for (const i of plan.items.filter((x) => x.state === 'deleted')) {
+    const from = theirsNow.athletes.find((a) => a.id === i.athleteId) ?? null
+    const at = at0.get(i.area === 'person' || i.area === 'testDays' ? `${i.area}/${i.id}` : `${i.area}/${i.athleteId}/${i.id}`)
+    if (at === undefined) continue
+    if (i.area === 'person') kept.push(...keptOf(from!, at))
+    else if (editedSince(at, i.area, i.backup)) kept.push({ from, area: i.area, entry: i.backup })
+  }
+  if (kept.length === 0) return { data, other: null }
   const people = new Map<string, StoredAthlete>()
-  for (const i of lost.filter((x) => x.area !== 'testDays')) {
-    const from = there.get(i.athleteId)!
+  for (const { from, area: name, entry } of kept) {
+    if (!from) continue
     const a = people.get(from.id) ?? { ...emptyAthlete(from.id), name: from.name, isSelf: from.isSelf, createdAt: from.createdAt, health: { ...emptyAthlete(from.id).health, consents: consents.get(from.id) ?? from.health.consents } }
-    const area = LIST_AREAS.find((x) => x === i.area)
-    people.set(from.id, area ? withList(a, area, [...listOf(a, area), i.backup]) : i.area === 'profile' ? { ...a, profile: from.profile } : { ...a, notes: from.notes, cockpit: from.cockpit, nutrition: from.nutrition, coachMaxAge: from.coachMaxAge, diaryFields: from.diaryFields, archived: from.archived })
+    const area = LIST_AREAS.find((x) => x === name)
+    people.set(from.id, area ? withList(a, area, [...listOf(a, area), entry]) : name === 'profile' ? { ...a, profile: from.profile } : { ...a, notes: from.notes, cockpit: from.cockpit, nutrition: from.nutrition, coachMaxAge: from.coachMaxAge, diaryFields: from.diaryFields, archived: from.archived })
   }
   const athletes = people.size > 0 ? [...people.values()] : [emptyAthlete()]
-  return { data, other: { ...theirs, athletes, deletions: [], testDays: lost.filter((i) => i.area === 'testDays').map((i) => i.backup as unknown as StoredData['testDays'][number]), activeAthleteId: athletes[0].id } }
+  return { data, other: { ...theirs, athletes, deletions: [], testDays: kept.filter((k) => !k.from).map((k) => k.entry as unknown as StoredData['testDays'][number]), activeAthleteId: athletes[0].id } }
 }
 
 /** Welche fremden Fassungen dieser Reiter schon gesichert hat: der ältere schreibt sie mit jedem Speichern wieder. */
