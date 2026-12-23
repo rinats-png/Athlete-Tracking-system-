@@ -253,7 +253,7 @@ export interface DailySeries {
 const FORM_MIN_DAYS = 28
 
 /** Tageslast, Fitness (42 Tage), Ermüdung (7 Tage). Start: Mittel der ersten 28 Tage. */
-export function dailySeries(acts: StoredActivity[], p: LoadParams, today: string): DailySeries | null {
+export function dailySeries(acts: StoredActivity[], p: LoadParams, today: string, fill?: ReadonlySet<string>): DailySeries | null {
   if (acts.length === 0) return null
   const first = acts.reduce((m, a) => (a.day < m ? a.day : m), acts[0].day)
   const n = diffDays(today, first) + 1
@@ -262,6 +262,12 @@ export function dailySeries(acts: StoredActivity[], p: LoadParams, today: string
   for (const a of acts) {
     const i = diffDays(a.day, first)
     if (i >= 0 && i < n) load[i] += activityLoad(a, p).load
+  }
+  // Gegenrechnung: offene Tage (nicht in `fill`) mit dem Schnitt der bekannten statt mit 0.
+  if (fill) {
+    const open = load.map((_, i) => !fill.has(shiftDay(first, i)))
+    const typical = mean(load.filter((_, i) => !open[i]))
+    open.forEach((o, i) => { if (o) load[i] = typical })
   }
   const init = mean(load.slice(0, 28))
   let f = init
@@ -344,14 +350,18 @@ export interface WeekRow {
   closed: boolean
   /** Falsch für Wochen vor der ersten Einheit: unbekannt, nicht «0 km». */
   recorded?: boolean
+  /** Falsch, wenn die Woche als Vergleich nicht taugt (weeklyVolume). */
+  counted?: boolean
 }
 
 /**
  * 52 abgeschlossene Wochen (Mo–So) plus die laufende; Läufe = Lauf und Trail.
- * Der Bestand beginnt mit der Woche der ersten Einheit (jede Sportart). Leere
- * Wochen danach sind echte Pausen und zählen als 0.
+ * Der Bestand beginnt mit der Woche der ersten Einheit (jede Sportart).
+ * Als Vergleich zählt eine Woche mit mindestens einem Lauf oder mit sieben
+ * belegten Tagen (`known`: Aktivität oder Ruhetag); eine Lücke ist keine Ruhe.
+ * Die erste Woche zählt nur, wenn der Bestand montags beginnt.
  */
-export function weeklyVolume(acts: StoredActivity[], today: string): WeekRow[] {
+export function weeklyVolume(acts: StoredActivity[], today: string, known: ReadonlySet<string> = new Set()): WeekRow[] {
   const cur = weekStart(today)
   const rows: WeekRow[] = []
   const first = acts.reduce<string | null>((m, a) => (m == null || a.day < m ? a.day : m), null)
@@ -369,14 +379,20 @@ export function weeklyVolume(acts: StoredActivity[], today: string): WeekRow[] {
       rows[i].runs += 1
     }
   }
+  for (const r of rows) {
+    const full = r.recorded && !(r.start === since && first !== since)
+    r.counted = full && (r.runs > 0 || Array.from({ length: 7 }, (_, d) => shiftDay(r.start, d)).every((d) => known.has(d)))
+  }
   return rows
 }
 
+const counts = (w: WeekRow) => w.recorded !== false && w.counted !== false
+
 /**
  * Sprung: jüngste abgeschlossene Woche ab 30 km, mehr als 30 % über dem
- * Schnitt der bekannten Wochen davor (höchstens vier). Schon ab zwei
- * abgeschlossenen Wochen im Bestand, damit eine echte Warnung bei kurzem
- * Bestand nicht verloren geht; das Wochenziel bleibt bei vier.
+ * Schnitt der zählenden unter den vier Wochen davor. Die Woche direkt davor
+ * muss zählen; eine reicht, damit eine echte Warnung bei kurzem Bestand nicht
+ * verloren geht (Festlegung der App). Das Wochenziel braucht vier.
  *
  * Die 30 % stammen aus Nielsen et al. (2014), J Orthop Sports Phys Ther
  * 44(10):739–747, PMID 25155475: Laufanfänger mit mehr als 30 % Steigerung
@@ -386,18 +402,19 @@ export function weeklyVolume(acts: StoredActivity[], today: string): WeekRow[] {
  * Mindestmenge von 30 km sind Festlegungen dieser App. Ein Hinweis zum
  * Hinschauen, kein Grenzwert für Verletzungsrisiko.
  */
-export function volumeJump(weeks: WeekRow[]): { start: string; km: number; pct: number } | null {
+export function volumeJump(weeks: WeekRow[]): { start: string; km: number; pct: number; weeks: number } | null {
   const closed = weeks.filter((w) => w.closed && w.recorded !== false)
-  if (closed.length < 2) return null
+  if (closed.length < 2 || !counts(closed[closed.length - 2])) return null
   const last = closed[closed.length - 1]
-  const avg = mean(closed.slice(-5, -1).map((w) => w.km))
-  return last.km >= 30 && avg > 0 && last.km > avg * 1.3 ? { start: last.start, km: last.km, pct: Math.round((last.km / avg - 1) * 100) } : null
+  const before = closed.slice(-5, -1).filter(counts)
+  const avg = mean(before.map((w) => w.km))
+  return last.km >= 30 && avg > 0 && last.km > avg * 1.3 ? { start: last.start, km: last.km, pct: Math.round((last.km / avg - 1) * 100), weeks: before.length } : null
 }
 
-/** Wochenziel abgeleitet: Schnitt der letzten vier abgeschlossenen Wochen. */
+/** Wochenziel abgeleitet: Schnitt der letzten vier abgeschlossenen Wochen, alle vier zählend. */
 export function derivedWeeklyGoal(weeks: WeekRow[]): number | null {
   const closed = weeks.filter((w) => w.closed && w.recorded !== false).slice(-4)
-  return closed.length === 4 ? mean(closed.map((w) => w.km)) : null
+  return closed.length === 4 && closed.every(counts) ? mean(closed.map((w) => w.km)) : null
 }
 
 export interface Consistency {
@@ -681,6 +698,8 @@ export interface RunMetrics {
   now: string
   /** Ungeklärte Tage in den letzten 35, bei kürzerem Verlauf seit der ersten Aktivität. Über 0: keine Form, keine Zunahme. */
   loadGap: number
+  /** Eine ältere Lücke macht das Formwort mehrdeutig. */
+  formOld: boolean
   /** Davon Tage mit Training nur im Tagebuch. */
   loadGapDiary: number
   unrealisticRuns: number
@@ -691,7 +710,7 @@ export interface RunMetrics {
   zones: [number, number, number, number] | null
   series: DailySeries | null
   estimatedLoadCount: number
-  form: { value: number; word: FormWord; fitness: number; fatigue: number } | null
+  form: { value: number; word: FormWord | null; fitness: number; fatigue: number } | null
   ramp: number | null
   acuteChronic: number | null
   monotony: number | null
@@ -735,7 +754,11 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
   const span = loads ? Array.from({ length: Math.min(35, loads.days.length) }, (_, i) => shiftDay(end, -i)) : []
   const loadGap = span.filter((d) => !known.has(d)).length
   // Umfang: unmögliche Läufe zählen nicht; ab wann ein Sprung zählt, entscheiden volumeJump und derivedWeeklyGoal.
-  const valid = weeklyVolume(acts.filter((a) => !isUnrealisticRun(a)), now)
+  const valid = weeklyVolume(acts.filter((a) => !isUnrealisticRun(a)), now, known)
+
+  // Ältere Lücken wirken nach: das Formwort gilt nur, wenn beide Rechnungen dasselbe sagen.
+  const filled = loads && loadGap === 0 && loads.days.some((d) => !known.has(d)) ? dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, end, known) : null
+  const formOld = !!(filled && series && formWord(filled.form[filled.form.length - 1]) !== formWord(series.form[series.form.length - 1]))
 
   return {
     today,
@@ -749,12 +772,13 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     estimatedLoadCount: acts.filter((a) => activityLoad(a, { restHr, thresholdHr: thr?.hr ?? null }).estimated).length,
     // Unter 28 Tagen Verlauf ist der Startwert die Last selbst: keine Form (eigene Grenze).
     form: series && series.days.length >= FORM_MIN_DAYS && loadGap === 0
-      ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
+      ? { value: series.form[series.form.length - 1], word: formOld ? null : formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
       : null,
     // Ein ungeklärter Tag als Ruhe gerechnet verschiebt Form und Zunahme; dann lieber kein Wert.
     ramp: loads && loads.days.length >= FORM_MIN_DAYS && loadGap === 0 ? ramp(loads) : null,
     acuteChronic: loads && unknown(35) === 0 ? acuteChronic(loads) : null,
     loadGap,
+    formOld,
     loadGapDiary: span.filter((d) => !logged.has(d) && opts.trainedDays?.has(d)).length,
     monotony: loads && unknown(7) === 0 ? monotony(loads) : null,
     weeks: weeklyVolume(acts, now),

@@ -139,7 +139,7 @@ function FormPanel({ m }: { m: RunMetrics }) {
   const Y = (v: number) => 118 - ((v - lo) / Math.max(1e-6, hi - lo)) * 104
   const line = (a: number[]) => a.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ')
   const word = m.form.word
-  const wordIdx = ['very_loaded', 'building', 'balanced', 'fresh', 'very_fresh'].indexOf(word)
+  const wordIdx = ['very_loaded', 'building', 'balanced', 'fresh', 'very_fresh'].indexOf(word ?? '')
   const sign = (n: number) => {
     const r = Math.round(n)
     return `${r > 0 ? '+' : r < 0 ? '−' : ''}${formatNumber(Math.abs(r), locale, 0)}`
@@ -150,19 +150,25 @@ function FormPanel({ m }: { m: RunMetrics }) {
       <div className="px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <p className="readout text-[44px] font-light leading-none">{sign(m.form.value)}</p>
-          <span className="rounded-pill bg-accent-quiet px-3 py-1 font-display text-[12px] font-semibold text-accent-text">{t(`runs.dash.form.words.${word}`)}</span>
+          {word && <span className="rounded-pill bg-accent-quiet px-3 py-1 font-display text-[12px] font-semibold text-accent-text">{t(`runs.dash.form.words.${word}`)}</span>}
         </div>
-        <div className="relative mt-4" aria-hidden>
-          <div className="flex gap-1">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <i key={i} className={`h-2 flex-1 rounded-pill ${i === wordIdx ? 'bg-accent' : 'bg-surface-sunken'}`} />
-            ))}
-          </div>
-        </div>
-        <div className="mt-1 flex justify-between text-[11px] text-ink-muted" aria-hidden>
-          <span>{t('runs.dash.form.loaded')}</span>
-          <span>{t('runs.dash.form.fresh')}</span>
-        </div>
+        {word ? (
+          <>
+            <div className="relative mt-4" aria-hidden>
+              <div className="flex gap-1">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <i key={i} className={`h-2 flex-1 rounded-pill ${i === wordIdx ? 'bg-accent' : 'bg-surface-sunken'}`} />
+                ))}
+              </div>
+            </div>
+            <div className="mt-1 flex justify-between text-[11px] text-ink-muted" aria-hidden>
+              <span>{t('runs.dash.form.loaded')}</span>
+              <span>{t('runs.dash.form.fresh')}</span>
+            </div>
+          </>
+        ) : (
+          <p className="mt-3 text-[12px] leading-relaxed text-ink-muted" data-testid="form-old">{t('runs.dash.form.gapOld')}</p>
+        )}
         <div className="mt-3 flex justify-end">
           <SegmentedControl label={t('runs.dash.period')} value={months} onChange={setMonths} options={[{ value: '3', label: '3M' }, { value: '6', label: '6M' }, { value: '12', label: '12M' }]} />
         </div>
