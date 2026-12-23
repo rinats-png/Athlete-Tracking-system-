@@ -105,3 +105,13 @@ Nur über gemeinsame Bausteine: Community, Jahresrückblick, Teambeitritt, Team,
 Laufanalyse, Plan wählen, Echtgeräte-Prüfmodus, Läufe, Check-in, Kalibrieren, Kamera zählt.
 
 «Gebaut» heißt mit den Prüffällen des Pakets geprüft, nicht abgenommen. Übernommen wird erst nach abgeschlossener Gegenprüfung.
+
+### Nachtrag 23.12., Gesamtstand `cloud/s-design-basis12`
+
+Die Zweige der Tabelle sind hier zusammengeführt. **94 Ansichten: 79 einzeln gebaut, 15 über gemeinsame Bausteine, abgenommen 0; offen ist die unabhängige Gesamtprüfung.**
+
+- Voller Telefonlauf auf `9846bc26`: 8 von 10 Teilen grün, drei Fälle rot (Hantelweg-Video, Strain-Rundung, Sprachdatei-Abbruch).
+- Reflow bei 320, 390, 768 und 1440 px hell und dunkel (feste Adressen): kein seitlicher Überlauf.
+- Abschnittsnummern im Bericht und Ergebnis-Skala jetzt mindestens 12 px. In der Skala steht der eigene Wert unter der Achse, die Gruppenmitte eine Zeile höher.
+- Offen: Lauf im Profil desktop, Ansichten mit Platzhalter-Adresse, die im Alltag nur mit Daten erreichbar sind.
+

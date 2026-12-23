@@ -9,6 +9,15 @@ Stand: 23. Dezember 2026
 
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
+## Stand 23.12. abends — Design gesamt (`cloud/s-design-basis12`)
+
+| Offen | Wartet auf |
+|---|---|
+| 94 Ansichten gebaut, keine abgenommen | unabhängige Gesamtprüfung (Koordination) |
+| `abnahme-trainer-formeln:63` rot: Strain 8.818 (aus ungerundeter Monotonie) statt 8.820 (Prüffall rechnet mit 2,45) | Entscheidung Bewertung/Formeln; Design hat die Rechnung nicht geändert |
+| `abnahme-ladezeit:166` einmal auf CI rot (Englisch statt Französisch), lokal 15 von 15 grün | Beobachten |
+| Voller Lauf im Profil desktop fehlt | Integrationsstand |
+
 ## Stand 23.12. — Leistungsprofil ohne Fremdvergleich (`cloud/b-profil`)
 
 Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppenansicht ([Bestand, Entwurf, acht Fragen](design/PROFIL-BEZUGSGROESSEN.md)). Auf den vorläufigen Designstand zusammengeführt (zuletzt `00c6e863`). Nicht abgenommen.
