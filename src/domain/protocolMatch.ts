@@ -90,6 +90,12 @@ const versionOf = ({ testSlug, protocol }: WithProtocol): string | null =>
 export const roundCount = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): number | null =>
   testSlug === 'combat_rounds' ? [1, 2, 3, 4, 5].filter((n) => values?.[`round${n}Actions`] != null).length : null
 
+const variantKeys = (testSlug: string): string[] =>
+  (getTest(testSlug)?.fields ?? []).filter((f) => f.type === 'choice' && !VARIANT_NOT_SEPARATING.has(f.key)).map((f) => f.key)
+
+/** Alle Angaben in `values`, die die Durchführung eines Tests beschreiben: Vorgaben und Varianten. */
+export const procedureKeys = (testSlug: string): string[] => [...new Set([...(CONDITION_FIELDS[testSlug] ?? []), ...variantKeys(testSlug)])]
+
 /**
  * HYROX-Simulation: enthält die Gesamtzeit die Wechselzeiten? Mit und ohne sind
  * es zwei verschiedene Gesamtzeiten. Fehlt die Angabe (oder steht 0 da), ist
@@ -157,7 +163,7 @@ export function protocolKey(result: StoredResult): string {
     hasTransitions(result),
     // Unbekannte Vorgabe oder unmögliche Zeit: nur sich selbst gleich.
     incomparableReason(result) ? result.id : null,
-    ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice' && !VARIANT_NOT_SEPARATING.has(f.key)).map((f) => result.values[f.key] ?? null),
+    ...variantKeys(result.testSlug).map((key) => result.values[key] ?? null),
   ])
 }
 
