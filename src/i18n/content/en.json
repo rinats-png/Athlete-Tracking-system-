@@ -3067,9 +3067,9 @@
     "en": "Two-footed landing without falling back; measured to the rearmost mark.",
     "de": "Beidbeinige Landung ohne Rückfallen; gemessen wird zur hintersten Spur."
   },
-  "Stop if the surface is slippery — the landing is where injuries happen.": {
-    "en": "Stop if the surface is slippery — the landing is where injuries happen.",
-    "de": "Bei rutschendem Untergrund abbrechen — die Landung ist die verletzungsträchtige Stelle."
+  "Stop if the surface is slippery.": {
+    "en": "Stop if the surface is slippery.",
+    "de": "Bei rutschendem Untergrund abbrechen."
   },
   "Keep surface, footwear and landing area the same; sand and gym floor give different distances.": {
     "en": "Keep surface, footwear and landing area the same; sand and gym floor give different distances.",
@@ -6563,9 +6563,9 @@
     "en": "Same anatomical landmarks and tester.",
     "de": "Gleiche anatomische Landmarken und Tester."
   },
-  "Side difference cm; clinical/functional, no performance norm.": {
-    "en": "Side difference cm; clinical/functional, no performance norm.",
-    "de": "Seitendifferenz cm; klinisch/funktionell, keine Leistungsnorm."
+  "Side difference cm; no performance norm.": {
+    "en": "Side difference cm; no performance norm.",
+    "de": "Seitendifferenz cm; keine Leistungsnorm."
   },
   "Total distance covered in the match.": {
     "en": "Total distance covered in the match.",
@@ -7219,9 +7219,9 @@
     "en": "Only official movement and scoring rules; trained tester.",
     "de": "Nur offizielle Bewegungs- und Scoringregeln; geschulter Tester."
   },
-  "0–3 per test; total 0–21. Do not interpret as a sole injury predictor.": {
-    "en": "0–3 per test; total 0–21. Do not interpret as a sole injury predictor.",
-    "de": "0–3 je Test; Gesamt 0–21. Nicht als alleinigen Verletzungsprädiktor interpretieren."
+  "0–3 per test; total 0–21. Does not predict injuries.": {
+    "en": "0–3 per test; total 0–21. Does not predict injuries.",
+    "de": "0–3 je Test; Gesamt 0–21. Sagt keine Verletzungen voraus."
   },
   "Autonomic recovery/strain metric; not a direct performance test.": {
     "en": "Autonomic recovery/strain metric; not a direct performance test.",
@@ -8971,9 +8971,9 @@
     "en": "Footwork with change of direction.",
     "de": "Beinarbeit mit Richtungswechsel."
   },
-  "Endurance without running load, for athletes with lower-limb complaints.": {
-    "en": "Endurance without running load, for athletes with lower-limb complaints.",
-    "de": "Ausdauer ohne Laufbelastung, für Athleten mit Beschwerden an der unteren Extremität."
+  "Endurance without running load.": {
+    "en": "Endurance without running load.",
+    "de": "Ausdauer ohne Laufbelastung."
   },
   "The test library (protocol 1.0) names “Peak Punch Force” for this discipline.": {
     "en": "The test library (protocol 1.0) names “Peak Punch Force” for this discipline.",

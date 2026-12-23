@@ -89,7 +89,6 @@
 "1kp1a6o": "Récupérations complètes ; jamais épuisé ; arrêt qualité",
 "dhudcx": "Pliométrie/balistique : bonnes preuves générales, transposées aux sports de combat.",
 "ncpon1": "Base aérobie (sports de combat, faible dose)",
-"1nlhvcq": "Modalité libre pour ménager les articulations ; pas de volume d'endurance",
 "1mzcgwk": "Base aérobie bien étayée (Seiler 2010) ; dosage spécifique aux sports de combat transposé → RELATED. Rétrogradé de DIRECT en v4.1.",
 "j67aep": "Entraînement concurrent / intégration des séances",
 "1l82q0m": "La force avant le conditionnement ; ≥6 h d'écart si possible",
@@ -379,5 +378,6 @@
 "191fq9e": "La météo et la forme du jour faussent le résultat (Regel 7).",
 "acjawz": "Forme du jour et technique (Regel 7) ; e1RM uniquement comme aide interne à la progression, pas comme mesure de test.",
 "17v9ruu": "Forme du jour (Regel 7).",
-"1s32ars": "État de fatigue (Regel 7)."
+"1s32ars": "État de fatigue (Regel 7).",
+"arkwrk": "Modalité libre ; pas de volume d'endurance"
 }

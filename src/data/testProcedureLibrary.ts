@@ -1511,7 +1511,7 @@ export const OBSERVATION_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Landmarken nicht sicher palpierbar.", "Landmarks cannot be palpated reliably.")],
     standardise: [bi("Gleiche anatomische Landmarken und Tester.", "Same anatomical landmarks and tester.")],
-    scoring: bi("Seitendifferenz cm; klinisch/funktionell, keine Leistungsnorm.", "Side difference cm; clinical/functional, no performance norm."),
+    scoring: bi("Seitendifferenz cm; keine Leistungsnorm.", "Side difference cm; no performance norm."),
   },
   gps_match_distance_km: {
     prepare: [],
@@ -1592,7 +1592,7 @@ export const OBSERVATION_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Schmerz führt nach FMS-Regel zu entsprechender Bewertung/Abklärung.", "Pain leads to the corresponding score/clarification according to the FMS rule.")],
     standardise: [bi("Nur offizielle Bewegungs- und Scoringregeln; geschulter Tester.", "Only official movement and scoring rules; trained tester.")],
-    scoring: bi("0–3 je Test; Gesamt 0–21. Nicht als alleinigen Verletzungsprädiktor interpretieren.", "0–3 per test; total 0–21. Do not interpret as a sole injury predictor."),
+    scoring: bi("0–3 je Test; Gesamt 0–21. Sagt keine Verletzungen voraus.", "0–3 per test; total 0–21. Does not predict injuries."),
   },
   hrv_rmssd_ms: {
     prepare: [],
