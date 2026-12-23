@@ -52,7 +52,9 @@ test('E1 «Endgültig löschen» trifft die Zeile mit Mikrosekunden im Zeitpunkt
   test.skip(!alt, 'REAL_FASSUNGEN=1 und REAL_ALT_BAUM fehlen')
   const { k, eins, phrase } = await geloeschtDannAktualisiert(browser, 'e1')
   const vorher = { server: server(k), labor: await serverLabor(k, phrase) }
-  await (await frage(eins, 'health-missing')).getByRole('button', { name: 'Inhalt zeigen' }).click()
+  const feld = await frage(eins, 'health-missing')
+  await feld.getByText('Einzeln ansehen und auswählen').click()
+  await feld.getByRole('button', { name: 'Inhalt zeigen' }).click()
   await expect(eins.page.getByTestId('health-missing')).toContainText('48,00')
   const merk = await gemerkt(eins)
   await antwort(eins, 'health-missing', 'health-missing-drop')

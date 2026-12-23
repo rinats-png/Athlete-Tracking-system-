@@ -53,7 +53,7 @@ Stand: 23. Dezember 2026
 |---|---|
 | Migrationen einspielen, nichts ist eingespielt: [Einspielanleitung](sprint/MIGRATIONEN-EINSPIELEN.md). Vollständige Sammeldatei und lesende Abfrage «was fehlt» auf `cloud/s-supabase-einspielen` | Koordination (Übernahme), dann Freigabe des Betreibers |
 | Hinweis «Jetzt aktualisieren» bei abgewiesener Fassung ist gebaut (`cloud/umbau-fassungswechsel`), am lokalen Stack geprüft (V8). Muss vor der ersten Auslieferung in den gemeinsamen Stand | Koordination |
-| Gelöschte Gesundheitseinträge kommen nach Ablauf der 90 Tage von einem alten Gerät zurück (R2). Vorschlag ohne Migration: fragen statt neu senden, siehe [AUFBEWAHRUNG-90-TAGE.md](sprint/AUFBEWAHRUNG-90-TAGE.md) | Sitzung Abgleich |
+| Gelöschte Gesundheitseinträge kommen nach Ablauf der 90 Tage von einem alten Gerät zurück (R2), auch in `kandidat-abgleich` afb7b678. Behebung auf `cloud/p0-nachtrag` d624be7e (die App fragt, statt neu zu senden): am echten lokalen Stapel in beiden Antworten je zweimal grün (E3 in `tests/real/rueckfrage.real.ts`) | Sitzung Abgleich: einbauen; danach voller echter Lauf auf dem letzten Stand |
 | «Konto löschen» und Zahlungsfunktionen: Gegenprüfung sagt Ja für Stufe 1, noch nicht für alle fünf ([Befund](sprint/GEGENPRUEFUNG-FUNKTIONEN.md)) | Betreiber (Freigabe Stufe 1), Bereich G (Stripe im Testmodus) |
 | Alte Fassungen abweisen: [Konzept](sprint/KONZEPT-ALTE-FASSUNGEN.md), Schwelle für den Beginn | Betreiber, nach der Auslieferung |
 | 90 Tage Aufbewahrung: [Bewertung](sprint/AUFBEWAHRUNG-90-TAGE.md). Ein gelöschter Laborbefund kommt vom Gerät zurück, das länger weg war (R2); Messungen und Tagebuch nicht | Rechtsprüfung, danach Umbau |

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { abgleichen, anmelden, bestand, loeschen, messen, tagebuch, werte } from './geraet'
 import { nachgleichen } from './handgriffe'
-import { befundLoeschen, befunde, einGeraet, frist, neu, offen, schichtAbgleichen, serverLabor, zweiGeraete } from './schicht'
+import { befundLoeschen, befunde, einGeraet, neu, offen, schichtAbgleichen, serverLabor } from './schicht'
 import { ausfuehren, dokumente, festhalten, konto, reihen, sql } from './stack'
 
 /**
@@ -47,30 +47,8 @@ test('R1 Messung und Tagebuchtag gelöscht, Vermerke geräumt, dann meldet sich 
   expect(danach).toEqual({ zwei: [3000], tage: 0, reihen: 0, dokument: [[3000]] })
 })
 
-test('R2 Befund gelöscht, Vermerk geräumt, dann meldet sich Gerät 2 mit dem alten Stand', async ({ browser }) => {
-  // Bekannte Lücke: für die Gesundheitszeilen merkt sich niemand, dass geräumt wurde. Wird sie geschlossen, schlägt dieser Vermerk an.
-  test.fail()
-  const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'r2')
-  await befundLoeschen(eins, 48)
-  await schichtAbgleichen(eins, phrase)
-  const vermerkt = await serverLabor(k, phrase)
-  frist(k)
-  // Woran Gerät 2 es erkennen könnte: es weiss von einer lebenden Zeile, die der Server nicht mehr hat.
-  const gemerkt = await zwei.page.evaluate(() => Object.values((JSON.parse(localStorage.getItem('kydon.health.sync.v1') ?? '{}') as { athletes?: Record<string, { rows: Record<string, { mine: string }> }> }).athletes ?? {}).flatMap((a) => Object.entries(a.rows).flatMap(([id, z]) => (z.mine ? [id] : []))))
-  const dort = new Set(sql<{ entry_id: string }>(`select entry_id from public.health_entries where owner_id = '${k.id}'`).map((z) => z.entry_id))
-  const erkennbar = { gemerkt: gemerkt.length, fehltDort: gemerkt.filter((id) => !dort.has(id)).length }
-  await schichtAbgleichen(zwei, phrase)
-  const allein = { zwei: await befunde(zwei), server: (await serverLabor(k, phrase)).lebend }
-  await schichtAbgleichen(eins, phrase)
-  await schichtAbgleichen(zwei, phrase)
-  const danach = { eins: await befunde(eins), zwei: await befunde(zwei), server: (await serverLabor(k, phrase)).lebend }
-  festhalten('r2', { vermerkt, erkennbar, allein, danach })
-  expect(vermerkt, 'im Vermerk steht kein Wert').toEqual({ lebend: [52], vermerkt: [] })
-  expect.soft(allein, 'Gerät 2 allein').toEqual({ zwei: [52], server: [52] })
-  expect(danach, 'nachdem Gerät 1 sich wieder gemeldet hat').toEqual({ eins: [52], zwei: [52], server: [52] })
-})
-
-test('R3 wie R2 ohne Ablauf der Frist: solange der Vermerk steht, kommt nichts zurück', async ({ browser }) => {
+// R2 (Vermerk geräumt, Gerät 2 meldet sich mit dem alten Stand) prüft jetzt E3 in rueckfrage.real.ts: die App fragt, statt neu anzulegen.
+test('R3 Befund gelöscht, Frist nicht abgelaufen, Gerät 2 meldet sich mit dem alten Stand: solange der Vermerk steht, kommt nichts zurück', async ({ browser }) => {
   const { k, eins, phrase } = await einGeraet(browser, 'r3')
   const zwei = await neu(browser, 'Gerät 2')
   await anmelden(zwei, k)
