@@ -109,12 +109,17 @@ test('28: Sprungprofil wird nach der Versuchsanlage gesperrt, nicht nach dem Erg
   expect(at(80, 32, 24)).not.toBeNull()
   expect(keys(80, 20, 28)).toEqual(['quality.fvNarrow'])
   // Ab der Mindestlast gibt es den Wert auch dann, wenn die Ablesung ihn stark verschiebt.
-  expect(at(75, 40, 33.5)).not.toBeNull()
-  expect(keys(75, 40, 33.5)).toEqual([])
+  expect(at(75, 40, 30)).not.toBeNull()
+  expect(keys(75, 40, 30)).toEqual([])
   // Fällt die Gerade nicht, ist das der eigene Grund.
   expect(at(80, 32, 17, 40)).toBeNull()
   expect(keys(80, 32, 17, 40)).toEqual(['quality.fvNoLine'])
   expect(at(75, 40, 24)!.pmaxWPerKg).toBeCloseTo(27.6, 1)
+  // Fast gleiche Höhen trotz schwerer Last ergäben weit über 100 W/kg: das ist kein Wert.
+  for (const heavy of [34, 33.5]) {
+    expect(at(80, 40, heavy), `40 kg, ${heavy} cm`).toBeNull()
+    expect(keys(80, 40, heavy)).toEqual(['quality.fvNoLine'])
+  }
   const old = stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm: 34 }, { pmax_w_per_kg_fv: 226.8, f0_n_per_kg: 30, v0_m_s: 30 }, 226.8)
   const view = atMeasurementAge(old, null)
   expect([view.score, view.metrics.pmax_w_per_kg_fv, view.metrics.v0_m_s]).toEqual([null, undefined, undefined])

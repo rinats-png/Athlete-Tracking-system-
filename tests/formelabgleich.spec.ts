@@ -273,7 +273,8 @@ test('Sprungprofil: unter der Mindestlast kein Wert, darüber ein Wert, der nie 
   const values = (load1Kg: number, sjHeight1Cm: number) => ({ pushOffCm: 35, sjHeight0Cm: 35, load1Kg, sjHeight1Cm })
   const at = (v: Record<string, number>) => deriveMetrics(getTest('fv_profile_jump')!, v, { bodyWeightKg: 80, ageYears: 30, sex: 'male' }).pmax_w_per_kg_fv
   expect(at(values(20, 28))).toBeUndefined()
-  expect(at(values(40, 33.5))).toBeDefined()
+  expect(at(values(40, 33.5))).toBeUndefined()
+  expect(at(values(40, 30))).toBeDefined()
   expect(at(values(40, 28))).toBeCloseTo(36.1, 0)
   for (const v of [values(40, 28), values(40, 25)]) {
     const quality = assessQuality({ testSlug: 'fv_profile_jump', values: v, metrics: {}, score: at(v), bodyWeightKg: 80, ageYears: 30, sex: 'male', performedAt: '2026-01-10T10:00:00.000Z' } as never)

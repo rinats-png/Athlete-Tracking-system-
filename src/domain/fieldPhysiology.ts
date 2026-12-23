@@ -308,6 +308,14 @@ export function samozinoJumpProfile(
   return jumpLoadTooLight(bodyMassKg, points) ? null : jumpProfileLine(bodyMassKg, pushOffM, points)
 }
 
+/**
+ * Über diesem Pmax ist das Ergebnis kein Messwert: fast gleiche Sprunghöhen trotz
+ * Zusatzlast lassen die Rechnung beliebig wachsen. KYDON-Festlegung, weit über
+ * dem, was Menschen leisten; sie schneidet keine echten Werte ab und verzerrt
+ * deshalb nichts.
+ */
+export const JUMP_PMAX_LIMIT_W_PER_KG = 100
+
 /** Die Gerade selbst, ohne die Frage, ob die Lasten sie tragen. */
 export function jumpProfileLine(
   bodyMassKg: number,
@@ -331,6 +339,7 @@ export function jumpProfileLine(
   const f0 = mf - slope * mv
   if (!(slope < 0) || !(f0 > 0)) return null
   const v0 = -f0 / slope
+  if ((f0 * v0) / 4 / bodyMassKg > JUMP_PMAX_LIMIT_W_PER_KG) return null
   return {
     f0NPerKg: f0 / bodyMassKg,
     v0Ms: v0,

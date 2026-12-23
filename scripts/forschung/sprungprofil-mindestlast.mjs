@@ -37,7 +37,7 @@ for (const punkte of [2, 3]) {
       ohne.push((100 * kein) / N)
       weit.push((100 * werte.filter((x) => Math.abs(x / wahr - 1) > 0.1).length) / N)
     }
-    console.log(`Anteil ${anteil.toFixed(2)}: Verzerrung ${Math.min(...bias).toFixed(1)} bis ${Math.max(...bias).toFixed(1)} %, ohne Gerade bis ${Math.max(...ohne).toFixed(1)} %, mehr als 10 % daneben ${Math.min(...weit).toFixed(0)}–${Math.max(...weit).toFixed(0)} %`)
+    console.log(`Anteil ${anteil.toFixed(2)}: Verzerrung ${Math.min(...bias).toFixed(1)} bis ${Math.max(...bias).toFixed(1)} %, ohne Wert bis ${Math.max(...ohne).toFixed(1)} %, mehr als 10 % daneben ${Math.min(...weit).toFixed(0)}–${Math.max(...weit).toFixed(0)} %`)
   }
 }
 process.exit(0)

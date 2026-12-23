@@ -1004,4 +1004,5 @@ Kein Pmax und keine Deutung, wenn die schwerste Zusatzlast unter **40 % der Kör
 - Rechnung: `scripts/forschung/sprungprofil-mindestlast.mjs`, Ausgabe `docs/forschung/formeln/sprungprofil-mindestlast.txt`. Ab 40 % weicht der Median höchstens 3 % vom wahren Wert ab, bei 25 % bis zu 10 %.
 - Die Streuung des Einzelwerts bleibt auch darüber gross (bei manchen Profilen liegen bis zu 70 % der Werte mehr als 10 % daneben). Der Vorbehalt bleibt, verglichen wird nicht.
 - Studien verwendeten Lasten von 0 bis 100 % der Körpermasse; eine geprüfte Untergrenze ist uns nicht bekannt. Frage an die Fachperson: Reichen 40 %?
+- Zusätzlich ergibt ein Pmax über 100 W/kg keinen Wert (fast gleiche Höhen trotz Last; ebenfalls Festlegung).
 - Gespeicherte Werte bleiben unverändert.
