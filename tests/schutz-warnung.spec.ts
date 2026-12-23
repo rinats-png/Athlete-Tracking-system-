@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { openGuest, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 
@@ -97,4 +98,89 @@ test('Freies Training: Hinweis beim Zusammenstellen, im Vollbild und im Satz-Log
   await page.getByTestId('setlog-stage-close').click()
   await expect(page.getByTestId('set-logger').getByTestId('safety-note')).toContainText('KYDON-Regel')
   await expect(page.getByTestId('safety-tags-EX_BW_041_PISTOL_SQUAT')).toContainText('Sturzgefahr')
+})
+
+/* --- Gegenprüfung 23.12.: fehlende Orte und Zuordnungen --------------------- */
+
+test('Zuordnung: im Zweifel Hinweis (Rücken-/Bauchlage, Sturz)', async () => {
+  const { safetyCautions } = await import('../src/domain/exerciseCaution')
+  for (const id of ['hyperextension', 'chest_supported_row', 'EX_MOB_103_PIGEON_POSE_FIGURE_4', 'EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL', 'EX_STR_ACC_022_BEINPRESSE', 'leg_press', 'hack_squat', 'EX_CORE_118_RUSSIAN_TWIST_MIT_MEDIZINBAL', 'russian_twist', 'EX_STR_BAR_012_ZERCHER_KNIEBEUGE']) {
+    expect(safetyCautions(id), id).toContain('pregnancy')
+  }
+  for (const id of ['treadmill', 'stair_climber', 'EX_KB_086_EINBEINIGE_RUMANISCHE_KETTLE', 'EX_BW_043_BULGARISCHE_SPLIT_KNIEBEUGE', 'bulgarian_split_squat', 'EX_OLY_075_OVERHEAD_SQUAT', 'EX_OLY_068_REIEN', 'EX_OLY_069_UMSETZEN_UND_STOEN', 'EX_OLY_071_POWER_SNATCH', 'EX_OLY_074_SPLIT_JERK']) {
+    expect(safetyCautions(id), id).toContain('head_contact_fall')
+  }
+})
+
+test('Sturzgefahr ohne unbelegten Zusatz; Französisch beim Nacken nicht schwächer', () => {
+  const zusatz: Record<string, string> = { de: 'Kopf voran', en: 'head first', es: 'de cabeza', fr: 'tête la première', nl: 'hoofd vooruit', sv: 'huvudet före', da: 'hovedet først', nb: 'hodet først' }
+  const lies = (l: string) => JSON.parse(readFileSync(`src/i18n/${l}.extra.json`, 'utf-8')).lib.caution
+  for (const [l, w] of Object.entries(zusatz)) expect(lies(l).head_contact_fall, l).not.toContain(w)
+  expect(lies('fr').cervical_load).toContain('accord d’un médecin')
+})
+
+/** Eigener Block mit einer Einheit aus zwei Übungen. */
+async function eigenerBlock(page: Page) {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+    const now = new Date()
+    const wd = ((now.getUTCDay() + 6) % 7) + 1
+    const monday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - (wd - 1))).toISOString().slice(0, 10)
+    d.athletes[0].trainingBlocks = [{ id: 'x', name: 'Eigen', family: null, disciplineId: null, phase: 'BUILD', startDay: monday, weeks: 4, retestMetrics: [], templateId: null, assignmentId: null, eventDay: null, completions: [], status: 'active', createdAt: now.toISOString(), updatedAt: now.toISOString(),
+      sessions: [{ id: 's', day: wd, weekFrom: 1, weekTo: null, kind: 'own', title: 'Beintag', note: '', ruleId: null, ruleVersion: null, primaryIntent: 'MAX_STRENGTH', evidenceStrength: null, evidenceSpecificity: null, plannedDurationMin: 45, highIntensity: false, retestMetric: '', coachModified: false, coachModificationReason: null, removed: false,
+        blocks: [{ type: 'exercise', exerciseKey: 'crunch', name: 'Crunches', sets: 3, reps: 10, load: '' }, { type: 'exercise', exerciseKey: 'box_jump', name: 'Box Jumps', sets: 3, reps: 5, load: '' }] }] }]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+  })
+}
+
+async function axeAuf(page: Page, include: string) {
+  const r = await new AxeBuilder({ page }).include(include).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+  expect(r.violations.map((v) => `${v.id} ${v.nodes[0]?.target.join(' ')}`)).toEqual([])
+}
+
+test('Eigener Plan: Hinweis, Schild je Übung und in der Trefferliste', async ({ page }) => {
+  await eigenerBlock(page)
+  await page.goto('/plan/eigen', { waitUntil: 'domcontentloaded' })
+  const einheit = page.getByTestId('own-ex-s')
+  await expect(einheit.getByTestId('safety-note')).toContainText('Bei Schwangerschaft')
+  await expect(einheit.getByTestId('safety-tags-box_jump')).toContainText('Höhe')
+  await page.getByTestId('own-ex-search-s').fill('Laufband')
+  await expect(page.getByTestId('own-ex-hit-treadmill')).toContainText('Sturzgefahr')
+  await axeAuf(page, '[data-testid="own-plan"]')
+})
+
+test('Blockansicht: Hinweis und Schild je Übung', async ({ page }) => {
+  await eigenerBlock(page)
+  await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('block-sessions').getByTestId('safety-note')).toContainText('KYDON-Regel')
+  await expect(page.getByTestId('block-session-s').getByTestId('safety-tags-box_jump')).toContainText('Sturzgefahr')
+  await axeAuf(page, '[data-testid="block-sessions"]')
+})
+
+test('Meine Übungen: Schild an alten Katalogeinträgen', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
+  await page.getByText('Weitere & eigene', { exact: true }).click()
+  await expect(page.getByTestId('exlib-item-treadmill')).toContainText('Sturzgefahr')
+  await expect(page.getByTestId('exlib-item-glute_bridge')).toContainText('Schwangerschaft')
+  await expect(page.getByTestId('exlib-list').getByTestId('safety-note')).toContainText('Bei Schwangerschaft')
+  await axeAuf(page, '[data-testid="exlib-list"]')
+})
+
+test('Trefferliste, Tauschliste und Vollbild im freien Training', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('free-search').fill('Box Jump')
+  await expect(page.getByTestId('free-add-EX_PLYO_052_BOX_JUMP')).toContainText('Höhe')
+  await axeAuf(page, '[data-testid="free-hits"]')
+  await page.getByTestId('free-add-EX_PLYO_052_BOX_JUMP').click()
+  await page.getByTestId('free-build-start').click()
+  const kurz = page.getByRole('complementary', { name: 'Sicherheitshinweis' })
+  await expect(kurz).toContainText('Schwangerschaft')
+  await axeAuf(page, '[data-testid="setlog-stage"]')
+  await page.getByTestId('setlog-stage-close').click()
+  await page.getByTestId('setlog-swap-0').click()
+  await expect(page.locator('[data-testid^="setlog-option-"] [data-testid^="safety-tags-"]').first()).toBeVisible()
+  await axeAuf(page, '[data-testid="setlog-options-0"]')
 })

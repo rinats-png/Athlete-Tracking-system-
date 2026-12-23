@@ -1828,7 +1828,7 @@
       },
       "fueling_below_plan": {
         "title": "Zufuhr in langen Einheiten unter der Spanne",
-        "body": "{{count}} Einheiten der letzten zwei Wochen lagen unter der publizierten Spanne für ihre Dauer (zuletzt {{perHour}} g/h). Ein Anlass, die Verpflegung anzusehen — kein Befund. KYDON-Regel, nicht wissenschaftlich geprüft: Ab wann dieser Hinweis erscheint, hat KYDON festgelegt."
+        "body": "{{count}} Einheiten der letzten zwei Wochen lagen unter der Spanne für ihre Dauer (über 2,5 Stunden ist die Untergrenze eine KYDON-Setzung) (zuletzt {{perHour}} g/h). Ein Anlass, die Verpflegung anzusehen — kein Befund. KYDON-Regel, nicht wissenschaftlich geprüft: Ab wann dieser Hinweis erscheint, hat KYDON festgelegt."
       },
       "gi_issue_pattern": {
         "title": "Wiederholt Magen-Darm-Beschwerden",
@@ -2111,7 +2111,7 @@
         "none_in_race": "Im Rennen selbst meist nicht nötig; vorher zählt mehr.",
         "g30_60": "Im Wettkampf 30–60 g Kohlenhydrate pro Stunde, je nach Dauer und Verträglichkeit.",
         "g30_90": "Im Wettkampf 30–60 g pro Stunde, ab etwa 2,5 Stunden bis etwa 90 g pro Stunde mit mehreren Kohlenhydratarten.",
-        "g60_90": "Im Wettkampf bis etwa 90 g Kohlenhydrate pro Stunde, mit mehreren Kohlenhydratarten und vorher geübt.",
+        "g60_90": "Im Wettkampf erst über 2,5 Stunden bis etwa 90 g Kohlenhydrate pro Stunde, mit mehreren Kohlenhydratarten und vorher geübt; bei 1 bis 2,5 Stunden 30–60 g.",
         "advanced": "90–120 g pro Stunde nur nach Magen-Darm-Training und nie als Standard; die Evidenz dafür ist deutlich schwächer.",
         "between_bouts": "Während des Kampfes meist nichts; zwischen den Kämpfen kleine, leicht verdauliche Kohlenhydrate und Flüssigkeit, soweit verträglich.",
         "breaks": "In Pausen, Auszeiten und Halbzeit kleine Mengen Kohlenhydrate und Flüssigkeit, soweit verträglich."
@@ -2176,7 +2176,9 @@
       "proteinMeal": "Protein je Mahlzeit (0,3 g/kg)",
       "rehydrate": "Ausgleich des gemessenen Verlusts (125–150 %), über mehrere Stunden",
       "note": "Eine Spanne nach Konsensuspapieren, kein Sollwert. Keine Anleitung für Gewichtsklassen oder Gewichtsabnahme.",
-      "duringBouts": "Im Kampf selbst meist keine Zufuhr — siehe Turniertag unten."
+      "duringBouts": "Im Kampf selbst meist keine Zufuhr — siehe Turniertag unten.",
+      "basis": "Quelle: Thomas, Erdman & Burke 2016. Prüfstatus: KI-Lesung der Fassung der Dietitians of Canada, keine Fachfreigabe.",
+      "kydonFloor": "Die Untergrenze 30 g über 2,5 Stunden ist eine KYDON-Setzung; die Quelle nennt dort keine."
     },
     "profile": {
       "title": "Deine Werte",
@@ -2738,7 +2740,7 @@
         "title": "Wochenumfang",
         "sub": "Kilometer je Woche und Wochen mit mindestens drei Läufen",
         "noGoal": "Noch kein Wochenziel ableitbar",
-        "ringsAlt": "Diese Woche {{week}} Prozent des Kilometerziels; wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}",
+        "ringsAlt": "Diese Woche {{week}} Prozent des Kilometerziels; Wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}",
         "ringWeek": "Diese Woche",
         "ringConsistency": "Jüngste Wochen mit 3+ Läufen",
         "derived": "Das Ziel ist aus deinen letzten Wochen abgeleitet, nicht vorgegeben.",
@@ -4210,7 +4212,7 @@
       "avoid_forced_rom": "Kein erzwungener Bewegungsumfang: nur so weit, wie es ohne Schmerz geht.",
       "pregnancy": "Bei Schwangerschaft: Übungen mit Sturz- oder Stoßgefahr und Übungen in Rücken- oder Bauchlage vorher ärztlich oder mit der Hebamme abklären.",
       "partner_contact": "Partner: Vorher ein Zeichen zum Stoppen absprechen, Zusammenstöße und Treffer vermeiden. Nach einer Kopf- oder Halsverletzung erst ärztlich abklären.",
-      "head_contact_fall": "Sturzgefahr: Du kannst das Gleichgewicht verlieren, auch mit dem Kopf voran. Freie, rutschfeste Fläche wählen, nichts Hartes in Fallrichtung.",
+      "head_contact_fall": "Sturzgefahr: Du kannst das Gleichgewicht verlieren. Freie, rutschfeste Fläche wählen, nichts Hartes in Fallrichtung.",
       "cervical_load": "Nacken: Die Halswirbelsäule kann Last abbekommen. Kopf nicht aufschlagen und nicht darauf abstützen; bei Schmerz, Schwindel oder Kribbeln abbrechen. Nach einer Kopf- oder Halsverletzung erst ärztlich abklären.",
       "fall_from_height": "Höhe: Sturz von Kasten, Stange oder Barren möglich. Standfestigkeit prüfen, Landefläche frei halten, nur so hoch wählen, dass du sicher absteigen kannst."
     },

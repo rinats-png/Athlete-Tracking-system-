@@ -1828,7 +1828,7 @@
       },
       "fueling_below_plan": {
         "title": "Indtag i lange pas under spændet",
-        "body": "{{count}} pas fra de sidste to uger lå under det publicerede spænd for deres varighed (senest {{perHour}} g/t). En anledning til at se på forplejningen — ikke et fund. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON har fastlagt, hvornår denne besked vises."
+        "body": "{{count}} pas fra de sidste to uger lå under spændet for deres varighed (over 2,5 timer er den nedre grænse fastsat af KYDON) (senest {{perHour}} g/t). En anledning til at se på forplejningen — ikke et fund. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON har fastlagt, hvornår denne besked vises."
       },
       "gi_issue_pattern": {
         "title": "Gentagne mave-tarm-gener",
@@ -2111,7 +2111,7 @@
         "none_in_race": "Behøves som regel ikke under selve løbet; det, der kommer før, vejer tungere.",
         "g30_60": "Under konkurrence 30–60 g kulhydrat i timen, afhængigt af varighed og tolerance.",
         "g30_90": "Under konkurrence 30–60 g i timen, fra omkring 2,5 timer op til omkring 90 g i timen med flere kulhydrattyper.",
-        "g60_90": "Under konkurrence op til cirka 90 g kulhydrat i timen, med flere kulhydrattyper og øvet på forhånd.",
+        "g60_90": "Under konkurrence først over 2,5 timer op til cirka 90 g kulhydrat i timen, med flere kulhydrattyper og øvet på forhånd; ved 1 til 2,5 timer 30–60 g.",
         "advanced": "90–120 g i timen først efter mavetræning og aldrig som standard; grundlaget for det er tydeligt svagere.",
         "between_bouts": "Som regel intet under kampen; mellem kampene små mængder let fordøjeligt kulhydrat og væske, så vidt det tåles.",
         "breaks": "I pauser, timeouts og ved halvleg små mængder kulhydrat og væske, så vidt det tåles."
@@ -2176,7 +2176,9 @@
       "proteinMeal": "Protein pr. måltid (0,3 g/kg)",
       "rehydrate": "Erstatning af det målte tab (125–150 %), over flere timer",
       "note": "Et spænd fra konsensusdokumenter, ikke et mål. Ingen vejledning til vægtklasser eller vægttab.",
-      "duringBouts": "Under selve kampen som regel intet indtag — se konkurrencedagen nedenfor."
+      "duringBouts": "Under selve kampen som regel intet indtag — se konkurrencedagen nedenfor.",
+      "basis": "Kilde: Thomas, Erdman & Burke 2016. Kontrolstatus: AI-læsning af versionen fra Dietitians of Canada, ikke godkendt af en fagperson.",
+      "kydonFloor": "Den nedre grænse på 30 g over 2,5 timer er fastsat af KYDON; kilden angiver ingen der."
     },
     "profile": {
       "title": "Dine værdier",
@@ -4210,7 +4212,7 @@
       "avoid_forced_rom": "Intet tvunget udsving: kun så langt, det går uden smerte.",
       "pregnancy": "Ved graviditet: tal først med en læge eller jordemoder om øvelser med risiko for fald eller stød og øvelser på ryggen eller maven.",
       "partner_contact": "Partner: aftal et stopsignal på forhånd, og undgå sammenstød og træffere. Efter en hoved- eller nakkeskade skal du først have en lægelig afklaring.",
-      "head_contact_fall": "Faldrisiko: du kan miste balancen, også med hovedet først. Vælg et frit, skridsikkert underlag uden noget hårdt i faldretningen.",
+      "head_contact_fall": "Faldrisiko: du kan miste balancen. Vælg et frit, skridsikkert underlag uden noget hårdt i faldretningen.",
       "cervical_load": "Nakke: halshvirvelsøjlen kan blive belastet. Slå ikke hovedet, og støt dig ikke på det; stop ved smerter, svimmelhed eller prikken. Efter en hoved- eller nakkeskade skal du først have en lægelig afklaring.",
       "fall_from_height": "Højde: du kan falde fra en kasse, stang eller barre. Tjek, at det står fast, hold landingsområdet frit, og gå ikke højere op, end at du kan komme sikkert ned."
     },

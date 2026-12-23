@@ -1,6 +1,6 @@
 import { FUEL_NOTES, type ContextKey, type FuelNote } from '@/data/fuelContext'
 import type { FuelRule } from '@/data/fuelRules'
-import { intraSessionBand, type IntraBand, type SessionFueling } from '@/domain/fueling'
+import { intraBasis, intraSessionBand, type IntraBand, type IntraBasis, type SessionFueling } from '@/domain/fueling'
 import { PROTEIN_BAND } from '@/domain/fueling'
 
 /**
@@ -52,9 +52,11 @@ export interface FuelPlan {
   }
   during: {
     band: IntraBand
+    /** Quelle und Prüfstatus der Spanne; null ohne Zahlen. */
+    basis: IntraBasis | null
     /** Obergrenze wegen früherer Beschwerden abgesenkt; der Wert ist die Grenze. */
     gutCapGPerH: number | null
-    /** Mehrere Kohlenhydratarten und Gewöhnung nötig (ab 60 g/h). */
+    /** Mehrere Kohlenhydratarten und Gewöhnung nötig (Spanne reicht über 60 g/h). */
     needsMixAndPractice: boolean
     /** Wettkampf im Kampfformat: während des Kampfes nichts, zwischen den Kämpfen der Turniertag-Planer. */
     betweenBouts: boolean
@@ -109,7 +111,7 @@ export function planFuel(i: FuelPlanInput): FuelPlan {
       load: loadOk ? { carbsPerKg: loadPerKg, carbsG: g(loadPerKg, kg), hours: [36, 48] } : null,
       loadNotNeeded: race && i.rule.carbLoad === 'not_essential' && i.durationMin <= 90,
     },
-    during: { band, gutCapGPerH, needsMixAndPractice: band.kind === 'range' && band.hi >= 60, betweenBouts },
+    during: { band, basis: intraBasis(i.durationMin, band), gutCapGPerH, needsMixAndPractice: band.kind === 'range' && band.hi > 60, betweenBouts },
     after: {
       rapid: rapidOn ? { carbsPerKgH: rapidPerKgH, hours: 4, carbsG: g(rapidPerKgH, kg) } : null,
       proteinPerMealG: kg && !i.minor ? Math.round(0.3 * kg) : null,

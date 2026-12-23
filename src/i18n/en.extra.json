@@ -1828,7 +1828,7 @@
       },
       "fueling_below_plan": {
         "title": "Intake in long sessions below the range",
-        "body": "{{count}} sessions in the last two weeks were below the published range for their duration (most recently {{perHour}} g/h). A reason to look at fuelling — not a finding. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
+        "body": "{{count}} sessions in the last two weeks were below the range for their duration (above 2.5 hours the lower limit is set by KYDON) (most recently {{perHour}} g/h). A reason to look at fuelling — not a finding. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
       },
       "gi_issue_pattern": {
         "title": "Repeated gastrointestinal symptoms",
@@ -2111,7 +2111,7 @@
         "none_in_race": "Usually not needed during the race itself; what comes before matters more.",
         "g30_60": "During competition 30–60 g carbohydrate per hour, depending on duration and tolerance.",
         "g30_90": "During competition 30–60 g per hour, from about 2.5 hours up to about 90 g per hour with several carbohydrate types.",
-        "g60_90": "During competition up to about 90 g carbohydrate per hour, with several carbohydrate types and rehearsed beforehand.",
+        "g60_90": "During competition, only above 2.5 hours up to about 90 g carbohydrate per hour, with several carbohydrate types and rehearsed beforehand; for 1 to 2.5 hours 30–60 g.",
         "advanced": "90–120 g per hour only after gut training and never as a default; the evidence for it is clearly weaker.",
         "between_bouts": "Usually nothing during the bout; between bouts small, easily digestible carbohydrate and fluid, as tolerated.",
         "breaks": "In breaks, timeouts and at half-time small amounts of carbohydrate and fluid, as tolerated."
@@ -2176,7 +2176,9 @@
       "proteinMeal": "Protein per meal (0.3 g/kg)",
       "rehydrate": "Replacing the measured loss (125–150 %), over several hours",
       "note": "A range from consensus papers, not a target. Not guidance for weight classes or weight loss.",
-      "duringBouts": "No intake during the bout itself, usually — see tournament day below."
+      "duringBouts": "No intake during the bout itself, usually — see tournament day below.",
+      "basis": "Source: Thomas, Erdman & Burke 2016. Check status: AI reading of the Dietitians of Canada version, not approved by a specialist.",
+      "kydonFloor": "The lower limit of 30 g above 2.5 hours is set by KYDON; the source gives none there."
     },
     "profile": {
       "title": "Your values",
@@ -4210,7 +4212,7 @@
       "avoid_forced_rom": "No forced range: only as far as it goes without pain.",
       "pregnancy": "During pregnancy: check exercises with a risk of falling or impact, and exercises lying on your back or front, with a doctor or midwife first.",
       "partner_contact": "Partner: agree on a stop signal beforehand and avoid collisions and hits. After a head or neck injury, get medical clearance first.",
-      "head_contact_fall": "Fall risk: you can lose your balance, also head first. Choose a clear, non-slip area with nothing hard in the direction of a fall.",
+      "head_contact_fall": "Fall risk: you can lose your balance. Choose a clear, non-slip area with nothing hard in the direction of a fall.",
       "cervical_load": "Neck: the cervical spine can take load. Do not let your head hit or bear your weight; stop with pain, dizziness or tingling. After a head or neck injury, get medical clearance first.",
       "fall_from_height": "Height: a fall from a box, bar or parallel bars is possible. Check that it stands firmly, keep the landing area clear, and only go as high as you can safely get down."
     },

@@ -17,7 +17,7 @@ import { pick } from '@/i18n/pick'
 import { isKnownAdult } from '@/domain/minor'
 import { ageAt } from '@/domain/age'
 import { localDay } from '@/domain/diary'
-import { bandPosition, dailyFuelNeed, FAST_LOSS_PCT_WEEK, latestSessionGain, PROTEIN_BAND, recentFueling, weeklyWeightRate, type IntraBand } from '@/domain/fueling'
+import { bandPosition, dailyFuelNeed, FAST_LOSS_PCT_WEEK, latestSessionGain, PROTEIN_BAND, recentFueling, weeklyWeightRate, type IntraBand, type IntraBasis } from '@/domain/fueling'
 import type { Macros } from '@/domain/nutrition'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -128,6 +128,17 @@ function bandText(t: (k: string, o?: Record<string, unknown>) => string, band: I
   return t('fueling.band.range', { lo: band.lo, hi: band.hi })
 }
 
+/** Quelle und Prüfstatus zur Spanne; die Untergrenze über 150 min als KYDON-Setzung. */
+function BandBasis({ basis }: { basis: IntraBasis }) {
+  const { t } = useTranslation()
+  return (
+    <span className="block text-[11px] leading-relaxed text-ink-muted" data-testid="fuel-band-basis">
+      {t('fueling.plan.basis')}
+      {basis.kydonFloor && ` ${t('fueling.plan.kydonFloor')}`}
+    </span>
+  )
+}
+
 function SessionFuelingPanel({ day }: { day: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -179,6 +190,11 @@ function SessionFuelingPanel({ day }: { day: string }) {
       )}
       {gainDay && (
         <p role="note" className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-warning" data-testid="fuel-gain-warning">{t('fueling.sessions.gainWarning', { day: formatDate(`${gainDay}T12:00:00Z`, locale) })}</p>
+      )}
+      {rows.slice(0, 8).some((f) => f.basis) && (
+        <p className="border-t border-line px-4 py-2">
+          <BandBasis basis={{ ...rows.find((f) => f.basis)!.basis!, kydonFloor: rows.slice(0, 8).some((f) => f.basis?.kydonFloor) }} />
+        </p>
       )}
       <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('fueling.sessions.source')}</p>
     </Panel>
@@ -480,6 +496,7 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
           <section className="space-y-1.5 px-4 py-3 text-[13px]" data-testid="fuel-plan-during">
             <span className="label-tag">{t('fueling.plan.during')}</span>
             {during.betweenBouts ? <p data-testid="fuel-plan-bouts-note">{t('fueling.plan.duringBouts')}</p> : <p className="readout">{bandText(t, during.band)}</p>}
+            {during.basis && <BandBasis basis={during.basis} />}
             {during.gutCapGPerH != null && (
               <p className="text-[12px] text-warning" data-testid="fuel-plan-gutcap">
                 {t('fueling.plan.gutCap', { value: during.gutCapGPerH })}

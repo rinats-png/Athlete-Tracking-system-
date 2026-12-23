@@ -1828,7 +1828,7 @@
       },
       "fueling_below_plan": {
         "title": "Intag under långa pass under intervallet",
-        "body": "{{count}} pass de senaste två veckorna låg under det publicerade intervallet för sin längd (senast {{perHour}} g/h). En anledning att se över intaget — inget fynd. KYDON-regel, inte vetenskapligt granskad: KYDON har bestämt när den här notisen visas."
+        "body": "{{count}} pass de senaste två veckorna låg under intervallet för sin längd (över 2,5 timmar är den nedre gränsen satt av KYDON) (senast {{perHour}} g/h). En anledning att se över intaget — inget fynd. KYDON-regel, inte vetenskapligt granskad: KYDON har bestämt när den här notisen visas."
       },
       "gi_issue_pattern": {
         "title": "Upprepade mag-tarmbesvär",
@@ -2111,7 +2111,7 @@
         "none_in_race": "Behövs oftast inte under själva loppet; det som kommer före väger tyngre.",
         "g30_60": "Under tävling 30–60 g kolhydrater per timme, beroende på längd och tolerans.",
         "g30_90": "Under tävling 30–60 g per timme, från cirka 2,5 timmar upp till cirka 90 g per timme med flera kolhydrattyper.",
-        "g60_90": "Under tävling upp till cirka 90 g kolhydrater per timme, med flera kolhydrattyper och övat i förväg.",
+        "g60_90": "Under tävling först över 2,5 timmar upp till cirka 90 g kolhydrater per timme, med flera kolhydrattyper och övat i förväg; vid 1 till 2,5 timmar 30–60 g.",
         "advanced": "90–120 g per timme först efter magträning och aldrig som standard; underlaget för det är tydligt svagare.",
         "between_bouts": "Oftast inget under matchen; mellan matcherna små mängder lättsmält kolhydrat och vätska, om det tolereras.",
         "breaks": "I pauser, timeouts och halvtid små mängder kolhydrat och vätska, om det tolereras."
@@ -2176,7 +2176,9 @@
       "proteinMeal": "Protein per måltid (0,3 g/kg)",
       "rehydrate": "Ersättning av den uppmätta förlusten (125–150 %), över flera timmar",
       "note": "Ett intervall från konsensusdokument, inget mål. Ingen vägledning för viktklasser eller viktnedgång.",
-      "duringBouts": "Under själva matchen oftast inget intag — se tävlingsdagen nedan."
+      "duringBouts": "Under själva matchen oftast inget intag — se tävlingsdagen nedan.",
+      "basis": "Källa: Thomas, Erdman & Burke 2016. Granskningsstatus: AI-läsning av versionen från Dietitians of Canada, inte godkänd av en fackperson.",
+      "kydonFloor": "Den nedre gränsen 30 g över 2,5 timmar är satt av KYDON; källan anger ingen där."
     },
     "profile": {
       "title": "Dina värden",
@@ -4210,7 +4212,7 @@
       "avoid_forced_rom": "Inget forcerat rörelseomfång: bara så långt det går utan smärta.",
       "pregnancy": "Vid graviditet: stäm först av med läkare eller barnmorska om övningar med fall- eller stötrisk och övningar på rygg eller mage.",
       "partner_contact": "Partner: kom överens om ett stopptecken i förväg och undvik krockar och träffar. Efter en huvud- eller nackskada, få medicinskt klartecken först.",
-      "head_contact_fall": "Fallrisk: du kan tappa balansen, även med huvudet före. Välj en fri, halkfri yta utan något hårt i fallriktningen.",
+      "head_contact_fall": "Fallrisk: du kan tappa balansen. Välj en fri, halkfri yta utan något hårt i fallriktningen.",
       "cervical_load": "Nacke: halsryggen kan belastas. Slå inte i huvudet och stöd dig inte på det; avbryt vid smärta, yrsel eller stickningar. Efter en huvud- eller nackskada, få medicinskt klartecken först.",
       "fall_from_height": "Höjd: du kan falla från en låda, stång eller barr. Kontrollera att allt står stadigt, håll landningsytan fri och gå inte högre än att du kan ta dig ner säkert."
     },

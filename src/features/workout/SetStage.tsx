@@ -90,7 +90,7 @@ export function SetStage({ safety = null, name, order, ofParts, setN, setOf, don
             <span>{t('workout.focus.exercise', { n: order, of: ofParts })}</span>
             {elapsedS != null && <><span aria-hidden>·</span><StageTotal seconds={elapsedS} testId="setlog-stage-elapsed" compact /></>}
           </p>
-          {safety && <p className="mt-0.5 text-[12px] leading-tight text-warning" data-testid="setlog-stage-safety">⚠ {safety}</p>}
+          {safety && <aside aria-label={t('lib.safetyTitle')} className="mt-0.5 text-[12px] leading-tight text-warning" data-testid="setlog-stage-safety">⚠ {safety}</aside>}
         </div>
         <LockButton onLock={() => setLocked(true)} />
       </div>

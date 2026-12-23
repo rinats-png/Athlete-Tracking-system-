@@ -25,6 +25,15 @@ const BY_KIND: Record<SafetyKind, readonly string[]> = {
     'EX_COND_127_MEDIZINBALL_BRUSTWURF_AUS_DE',
   ],
   head_contact_fall: [
+    'treadmill',
+    'stair_climber',
+    'EX_BW_043_BULGARISCHE_SPLIT_KNIEBEUGE',
+    'EX_KB_086_EINBEINIGE_RUMANISCHE_KETTLE',
+    'EX_OLY_068_REIEN',
+    'EX_OLY_069_UMSETZEN_UND_STOEN',
+    'EX_OLY_071_POWER_SNATCH',
+    'EX_OLY_074_SPLIT_JERK',
+    'EX_OLY_075_OVERHEAD_SQUAT',
     'EX_BW_040_PIKE_PUSH_UP_HANDSTAND_LIEGE',
     'EX_BW_041_PISTOL_SQUAT',
     'EX_BW_042_NORDIC_HAMSTRING_CURL',
@@ -77,6 +86,15 @@ const BY_KIND: Record<SafetyKind, readonly string[]> = {
     'EX_SPD_088_BERGSPRINTS',
     'EX_CORE_108_AB_WHEEL_ROLLOUT',
     'EX_CORE_110_DEAD_BUG',
+    'EX_STR_BAR_012_ZERCHER_KNIEBEUGE',
+    'EX_STR_ACC_022_BEINPRESSE',
+    'EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL',
+    'EX_CORE_118_RUSSIAN_TWIST_MIT_MEDIZINBAL',
+    'EX_MOB_103_PIGEON_POSE_FIGURE_4',
+    'hack_squat',
+    'russian_twist',
+    'hyperextension',
+    'chest_supported_row',
     'glute_bridge',
     'incline_bench_press',
     'db_incline_press',
@@ -100,4 +118,10 @@ export function safetyCautions(id: string | null | undefined, own: readonly stri
   const mapped = id ? (SAFETY_BY_EXERCISE[LEGACY_TO_REGISTRY[id] ?? id] ?? []) : []
   const all = new Set<string>([...mapped, ...own.filter(isSafetyKind)])
   return SAFETY_KINDS.filter((k) => all.has(k))
+}
+
+/** Kennung einer Planzeile für die Zuordnung; freie oder nicht zugeordnete Übungen: null. */
+export function safetyIdOfBlock(b: { type: string; exerciseId?: string; exerciseKey?: string | null }): string | null {
+  if (b.type === 'library_exercise') return b.exerciseId ?? null
+  return b.type === 'exercise' || b.type === 'strength' ? (b.exerciseKey ?? null) : null
 }

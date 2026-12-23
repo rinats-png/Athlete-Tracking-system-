@@ -1828,7 +1828,7 @@
       },
       "fueling_below_plan": {
         "title": "Inntak i lange økter under spennet",
-        "body": "{{count}} økter de siste to ukene lå under det publiserte spennet for varigheten sin (sist {{perHour}} g/h). En anledning til å se på inntaket — ikke et funn. KYDON-regel, ikke vitenskapelig vurdert: KYDON har fastsatt når denne meldingen vises."
+        "body": "{{count}} økter de siste to ukene lå under spennet for varigheten sin (over 2,5 timer er den nedre grensen satt av KYDON) (sist {{perHour}} g/h). En anledning til å se på inntaket — ikke et funn. KYDON-regel, ikke vitenskapelig vurdert: KYDON har fastsatt når denne meldingen vises."
       },
       "gi_issue_pattern": {
         "title": "Gjentatte mage-tarm-plager",
@@ -2111,7 +2111,7 @@
         "none_in_race": "Trengs som regel ikke under selve løpet; det som kommer før veier tyngre.",
         "g30_60": "Under konkurranse 30–60 g karbohydrater per time, avhengig av varighet og toleranse.",
         "g30_90": "Under konkurranse 30–60 g per time, fra cirka 2,5 timer opptil cirka 90 g per time med flere karbohydrattyper.",
-        "g60_90": "Under konkurranse opptil omtrent 90 g karbohydrater per time, med flere karbohydrattyper og øvd på forhånd.",
+        "g60_90": "Under konkurranse først over 2,5 timer opptil omtrent 90 g karbohydrater per time, med flere karbohydrattyper og øvd på forhånd; ved 1 til 2,5 timer 30–60 g.",
         "advanced": "90–120 g per time først etter magetrening og aldri som standard; grunnlaget for det er tydelig svakere.",
         "between_bouts": "Som regel ingenting under kampen; mellom kampene små mengder lettfordøyelige karbohydrater og væske, så langt det tåles.",
         "breaks": "I pauser, time-outer og til pause små mengder karbohydrater og væske, så langt det tåles."
@@ -2176,7 +2176,9 @@
       "proteinMeal": "Protein per måltid (0,3 g/kg)",
       "rehydrate": "Erstatning av det målte tapet (125–150 %), over flere timer",
       "note": "Et spenn fra konsensusdokumenter, ikke et mål. Ingen veiledning for vektklasser eller vektnedgang.",
-      "duringBouts": "Under selve kampen som regel ikke noe inntak — se konkurransedagen nedenfor."
+      "duringBouts": "Under selve kampen som regel ikke noe inntak — se konkurransedagen nedenfor.",
+      "basis": "Kilde: Thomas, Erdman & Burke 2016. Kontrollstatus: KI-lesning av versjonen fra Dietitians of Canada, ikke godkjent av en fagperson.",
+      "kydonFloor": "Den nedre grensen på 30 g over 2,5 timer er satt av KYDON; kilden oppgir ingen der."
     },
     "profile": {
       "title": "Dine verdier",
@@ -4210,7 +4212,7 @@
       "avoid_forced_rom": "Ikke tvunget utslag: bare så langt det går uten smerte.",
       "pregnancy": "Ved graviditet: avklar først med lege eller jordmor øvelser med fall- eller støtfare og øvelser på rygg eller mage.",
       "partner_contact": "Partner: avtal et stoppsignal på forhånd, og unngå sammenstøt og treff. Etter en hode- eller nakkeskade må du få medisinsk avklaring først.",
-      "head_contact_fall": "Fallfare: du kan miste balansen, også med hodet først. Velg et fritt, sklisikkert underlag uten noe hardt i fallretningen.",
+      "head_contact_fall": "Fallfare: du kan miste balansen. Velg et fritt, sklisikkert underlag uten noe hardt i fallretningen.",
       "cervical_load": "Nakke: nakkevirvlene kan bli belastet. Ikke slå hodet og ikke støtt deg på det; stopp ved smerte, svimmelhet eller prikking. Etter en hode- eller nakkeskade må du få medisinsk avklaring først.",
       "fall_from_height": "Høyde: du kan falle fra en kasse, stang eller skranke. Sjekk at det står støtt, hold landingsområdet fritt, og ikke gå høyere enn at du kommer deg trygt ned."
     },

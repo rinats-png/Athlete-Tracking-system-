@@ -734,7 +734,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                         <li key={e.id}>
                           <button type="button" onClick={() => pick(i, p, e)} data-testid={`setlog-option-${e.id}`} className="flex min-h-11 w-full items-center gap-2 rounded px-1 text-left text-[14px] hover:bg-accent-quiet">
                             <ComplexityDot level={e.complexity} />
-                            <span className="flex-1">{e.name}</span>
+                            <span className="min-w-0 flex-1">{e.name} <SafetyTags id={e.id} /></span>
                             {fromPlan && <span className="rounded-pill border border-line px-2 text-[11px] text-ink-secondary">{t('setlog.fromPlan')}</span>}
                           </button>
                         </li>

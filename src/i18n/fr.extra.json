@@ -1828,7 +1828,7 @@
       },
       "fueling_below_plan": {
         "title": "Apport sous la fourchette lors des longues séances",
-        "body": "{{count}} séances des deux dernières semaines se situaient sous la fourchette publiée pour leur durée (dernièrement {{perHour}} g/h). Une occasion de regarder l'alimentation à l'effort — pas un constat. Règle KYDON, non vérifiée scientifiquement : KYDON a fixé à partir de quand cet avis apparaît."
+        "body": "{{count}} séances des deux dernières semaines se situaient sous la fourchette prévue pour leur durée (au-delà de 2,5 heures, la limite basse est fixée par KYDON) (dernièrement {{perHour}} g/h). Une occasion de regarder l'alimentation à l'effort — pas un constat. Règle KYDON, non vérifiée scientifiquement : KYDON a fixé à partir de quand cet avis apparaît."
       },
       "gi_issue_pattern": {
         "title": "Troubles digestifs répétés",
@@ -2111,7 +2111,7 @@
         "none_in_race": "En général inutile pendant la course elle-même ; ce qui précède compte davantage.",
         "g30_60": "En compétition, 30–60 g de glucides par heure, selon la durée et la tolérance.",
         "g30_90": "En compétition, 30–60 g par heure, à partir d'environ 2,5 heures jusqu'à environ 90 g par heure avec plusieurs types de glucides.",
-        "g60_90": "En compétition, jusqu'à environ 90 g de glucides par heure, avec plusieurs types de glucides et testés à l'avance.",
+        "g60_90": "En compétition, seulement au-delà de 2,5 heures jusqu’à environ 90 g de glucides par heure, avec plusieurs types de glucides et testés à l’avance ; de 1 à 2,5 heures, 30–60 g.",
         "advanced": "90–120 g par heure seulement après un entraînement digestif et jamais par défaut ; les preuves sont nettement plus faibles.",
         "between_bouts": "En général rien pendant le combat ; entre les combats de petites quantités de glucides faciles à digérer et du liquide, selon la tolérance.",
         "breaks": "Pendant les pauses, temps morts et à la mi-temps, de petites quantités de glucides et de liquide, selon la tolérance."
@@ -2176,7 +2176,9 @@
       "proteinMeal": "Protéines par repas (0,3 g/kg)",
       "rehydrate": "Compensation de la perte mesurée (125–150 %), sur plusieurs heures",
       "note": "Une fourchette issue de documents de consensus, pas un objectif. Pas de conseil pour les catégories de poids ou la perte de poids.",
-      "duringBouts": "Pendant le combat lui-même, en général aucun apport — voir la journée de tournoi ci-dessous."
+      "duringBouts": "Pendant le combat lui-même, en général aucun apport — voir la journée de tournoi ci-dessous.",
+      "basis": "Source : Thomas, Erdman & Burke 2016. Statut de vérification : lecture par IA de la version des Dietitians of Canada, sans validation par un spécialiste.",
+      "kydonFloor": "La limite basse de 30 g au-delà de 2,5 heures est fixée par KYDON ; la source n’en donne pas."
     },
     "profile": {
       "title": "Tes valeurs",
@@ -4209,9 +4211,9 @@
       "high_technical_complexity": "Techniquement exigeant : la technique avant la charge, idéalement avec un entraîneur.",
       "avoid_forced_rom": "Pas d'amplitude forcée : seulement jusqu'où cela va sans douleur.",
       "pregnancy": "En cas de grossesse : demande d’abord l’avis d’un médecin ou d’une sage-femme pour les exercices avec risque de chute ou de choc et ceux sur le dos ou sur le ventre.",
-      "partner_contact": "Partenaire : convenez d’abord d’un signal d’arrêt et évitez les chocs et les coups. Après une blessure à la tête ou au cou, demande d’abord un avis médical.",
-      "head_contact_fall": "Risque de chute : tu peux perdre l’équilibre, y compris tête la première. Choisis une surface dégagée et antidérapante, sans rien de dur dans le sens de la chute.",
-      "cervical_load": "Nuque : les cervicales peuvent être sollicitées. Ne heurte pas le sol avec la tête et ne t’appuie pas dessus ; arrête en cas de douleur, de vertige ou de fourmillements. Après une blessure à la tête ou au cou, demande d’abord un avis médical.",
+      "partner_contact": "Partenaire : convenez d’abord d’un signal d’arrêt et évitez les chocs et les coups. Après une blessure à la tête ou au cou, attends d’abord l’accord d’un médecin.",
+      "head_contact_fall": "Risque de chute : tu peux perdre l’équilibre. Choisis une surface dégagée et antidérapante, sans rien de dur dans le sens de la chute.",
+      "cervical_load": "Nuque : les cervicales peuvent recevoir de la charge. Ne heurte pas le sol avec la tête et ne t’appuie pas dessus ; arrête en cas de douleur, de vertige ou de fourmillements. Après une blessure à la tête ou au cou, attends d’abord l’accord d’un médecin.",
       "fall_from_height": "Hauteur : une chute depuis une box, une barre ou les barres parallèles est possible. Vérifie la stabilité, garde la zone de réception libre et ne monte que si tu peux redescendre en sécurité."
     },
     "param": {

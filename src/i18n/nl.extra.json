@@ -1828,7 +1828,7 @@
       },
       "fueling_below_plan": {
         "title": "Inname in lange sessies onder het bereik",
-        "body": "{{count}} sessies uit de laatste twee weken lagen onder het gepubliceerde bereik voor hun duur (laatst {{perHour}} g/h). Een aanleiding om de voeding te bekijken — geen bevinding. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft vastgelegd vanaf wanneer deze melding verschijnt."
+        "body": "{{count}} sessies uit de laatste twee weken lagen onder het bereik voor hun duur (boven 2,5 uur is de ondergrens door KYDON vastgesteld) (laatst {{perHour}} g/h). Een aanleiding om de voeding te bekijken — geen bevinding. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft vastgelegd vanaf wanneer deze melding verschijnt."
       },
       "gi_issue_pattern": {
         "title": "Herhaaldelijk maag-darmklachten",
@@ -2111,7 +2111,7 @@
         "none_in_race": "Tijdens de race zelf meestal niet nodig; wat ervoor komt telt zwaarder.",
         "g30_60": "Tijdens de wedstrijd 30–60 g koolhydraten per uur, afhankelijk van duur en verdraagzaamheid.",
         "g30_90": "Tijdens de wedstrijd 30–60 g per uur, vanaf ongeveer 2,5 uur tot ongeveer 90 g per uur met meerdere soorten koolhydraten.",
-        "g60_90": "Tijdens de wedstrijd tot ongeveer 90 g koolhydraten per uur, met meerdere soorten koolhydraten en vooraf geoefend.",
+        "g60_90": "Tijdens de wedstrijd pas boven 2,5 uur tot ongeveer 90 g koolhydraten per uur, met meerdere soorten koolhydraten en vooraf geoefend; bij 1 tot 2,5 uur 30–60 g.",
         "advanced": "90–120 g per uur alleen na darmtraining en nooit als standaard; het bewijs daarvoor is duidelijk zwakker.",
         "between_bouts": "Meestal niets tijdens het gevecht; tussen de gevechten kleine hoeveelheden makkelijk verteerbare koolhydraten en vocht, voor zover verdragen.",
         "breaks": "In pauzes, time-outs en bij de rust kleine hoeveelheden koolhydraten en vocht, voor zover verdragen."
@@ -2176,7 +2176,9 @@
       "proteinMeal": "Eiwit per maaltijd (0,3 g/kg)",
       "rehydrate": "Aanvulling van het gemeten verlies (125–150 %), over meerdere uren",
       "note": "Een bereik uit consensusdocumenten, geen doel. Geen richtlijn voor gewichtsklassen of gewichtsverlies.",
-      "duringBouts": "Tijdens het gevecht zelf meestal geen inname — zie wedstrijddag hieronder."
+      "duringBouts": "Tijdens het gevecht zelf meestal geen inname — zie wedstrijddag hieronder.",
+      "basis": "Bron: Thomas, Erdman & Burke 2016. Toetsstatus: AI-lezing van de versie van Dietitians of Canada, niet goedgekeurd door een vakspecialist.",
+      "kydonFloor": "De ondergrens van 30 g boven 2,5 uur is door KYDON vastgesteld; de bron noemt daar geen ondergrens."
     },
     "profile": {
       "title": "Jouw waarden",
@@ -4210,7 +4212,7 @@
       "avoid_forced_rom": "Geen geforceerde uitslag: alleen zo ver als het pijnvrij gaat.",
       "pregnancy": "Bij zwangerschap: bespreek oefeningen met val- of stootgevaar en oefeningen op je rug of buik eerst met een arts of verloskundige.",
       "partner_contact": "Partner: spreek vooraf een stopteken af en vermijd botsingen en treffers. Na een hoofd- of nekblessure eerst medisch laten beoordelen.",
-      "head_contact_fall": "Valgevaar: je kunt je evenwicht verliezen, ook met je hoofd vooruit. Kies een vrij, stroef oppervlak zonder iets hards in de valrichting.",
+      "head_contact_fall": "Valgevaar: je kunt je evenwicht verliezen. Kies een vrij, stroef oppervlak zonder iets hards in de valrichting.",
       "cervical_load": "Nek: de halswervelkolom kan belast worden. Stoot je hoofd niet en steun er niet op; stop bij pijn, duizeligheid of tintelingen. Na een hoofd- of nekblessure eerst medisch laten beoordelen.",
       "fall_from_height": "Hoogte: je kunt van een box, stang of brug vallen. Controleer of alles stevig staat, houd de landingsplek vrij en ga niet hoger dan waar je veilig vanaf komt."
     },

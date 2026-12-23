@@ -48,7 +48,7 @@ als Daten in `src/data`. Was es schon gibt und erweitert wird:
   Sollwerte.
 - **Arbeitsbereiche** (Spezifikation §0.2): Tagesbedarf nach Belastung, Aufladen
   bei Ereignissen über 90 min (10–12 g/kg über 36–48 h, ohne Entleerungsphase),
-  vor dem Ereignis 1–4 g/kg, während 30–60 g/h ab etwa 1 h, bis etwa 90 g/h
+  vor dem Ereignis 1–4 g/kg, während 30–60 g/h ab 75 min (45–75 min kleine Mengen), bis etwa 90 g/h
   über 2,5 h, 90–120 g/h nur nach Magen-Darm-Training und nie als Standard,
   schnelle Wiederauffüllung 1,0–1,2 g/kg/h bei unter 8 h Erholung, Vor-
   Flüssigkeit 5–10 ml/kg, Nach-Flüssigkeit 125–150 % des gemessenen Defizits.

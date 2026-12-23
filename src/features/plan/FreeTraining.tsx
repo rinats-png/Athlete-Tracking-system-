@@ -182,7 +182,10 @@ export function FreeBuildScreen() {
                 <li key={e.id}>
                   <button type="button" onClick={() => { setPicks([...picks, { exerciseId: e.id, name: e.name, sets: 3, reps: null }]); setQuery('') }} data-testid={`free-add-${e.id}`} className="flex min-h-12 w-full items-center gap-3 px-3 py-1.5 text-left text-[14px]">
                     <Thumb src={exerciseThumbImage(e.id)} className="size-9" />
-                    <span className="min-w-0 flex-1 truncate">{e.name}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate">{e.name}</span>
+                      <SafetyTags id={e.id} />
+                    </span>
                     <Plus size={16} aria-hidden className="text-accent-text" />
                   </button>
                 </li>
