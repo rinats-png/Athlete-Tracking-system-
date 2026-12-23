@@ -1831,13 +1831,13 @@
       },
       "load_spike_review": {
         "title": "Belasting duidelijk boven je niveau",
-        "body_atLeast": "Deze week minstens {{load}} AU, gebruikelijk is ongeveer {{typical}} AU. Beschrijvend, geen uitspraak over risico.",
-        "body": "Deze week {{load}} AU, gebruikelijk is ongeveer {{typical}} AU. Beschrijvend, geen uitspraak over risico."
+        "body_atLeast": "Deze week minstens {{load}} AU, gebruikelijk is ongeveer {{typical}} AU. Beschrijvend, geen uitspraak over risico. Geldt als er in de voorgaande weken geen training ontbreekt.",
+        "body": "Deze week {{load}} AU, gebruikelijk is ongeveer {{typical}} AU. Beschrijvend, geen uitspraak over risico. Geldt als er in de voorgaande weken geen training ontbreekt."
       },
       "load_plus_recovery": {
         "title": "Zware week, herstel opvallend",
-        "body_atLeast": "Belasting minstens {{pct}} % boven gebruikelijk en {{markers}} herstelmarkers buiten je bandbreedte. Een reden voor een gesprek, geen diagnose.",
-        "body": "Belasting {{pct}} % boven gebruikelijk en {{markers}} herstelmarkers buiten je bandbreedte. Een aanleiding voor een gesprek, geen diagnose."
+        "body_atLeast": "Belasting minstens {{pct}} % boven gebruikelijk en {{markers}} herstelmarkers buiten je bandbreedte. Een reden voor een gesprek, geen diagnose. Geldt als er in de voorgaande weken geen training ontbreekt.",
+        "body": "Belasting {{pct}} % boven gebruikelijk en {{markers}} herstelmarkers buiten je bandbreedte. Een aanleiding voor een gesprek, geen diagnose. Geldt als er in de voorgaande weken geen training ontbreekt."
       },
       "sleep_deviation": {
         "title": "Minder slaap dan gebruikelijk",
@@ -1965,7 +1965,7 @@
     "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens (ontbrekende dagen: {{days}}; laatst {{list}}). Een rustdag is een invoer zonder training met minstens één gegeven; je kunt hem later in het dagboek toevoegen. Dagen vóór je eerste training en dagen met training of activiteit zonder invoer van een training gelden als onbekend. Was er op een dag training of activiteit, voer dan de training in.",
     "gapsShort": "Gegevens ontbreken in {{weeks}} van 4 weken",
     "spikeUnchecked": "Een zware week is daarom niet uit te sluiten.",
-    "restDays": "Als rustdag geteld (laatste 4 weken): {{list}}",
+    "restDays": "Als rustdag geteld (laatste {{weeks}} weken): {{list}}",
     "restCount": "Meegerekende rustdagen: {{n}}",
     "limits": "Beperkingen",
     "evenLoad": "De dagen variëren minder dan 5 % van hun gemiddelde of hebben geen belasting; dan is er geen monotonie (KYDON-regel).",
@@ -1995,6 +1995,7 @@
       "change": "T.o.v. vorige week",
       "monotony": "Monotonie",
       "strain": "Strain",
+      "spikeCondition": "Geldt als er in de voorgaande weken geen training ontbreekt.",
       "spikeAtLeast": "Deze week ligt minstens {{pct}} % boven je gebruikelijke week (alleen ingevoerde dagen) — meer dan de {{threshold}} % waarbij KYDON erop wijst. Een reden om te kijken, geen uitspraak over risico.",
       "spike": "Deze week ligt {{pct}} % boven je gebruikelijke week — meer dan de {{threshold}} % vanaf waar KYDON erop wijst. Een aanleiding om te kijken, geen uitspraak over risico.",
       "vsTypical": "T.o.v. je gebruikelijke week: {{pct}} %.",
@@ -7441,7 +7442,7 @@
       "note": "Alleen beschrijvend, zonder bandbreedte en zonder stoplicht. Impellizzeri et al. (2020): geen bewijs dat sturen op het quotiënt blessures voorkomt; de gekoppelde vorm levert schijncorrelaties op (Lolli 2019). De twee versies in het product zijn niet hetzelfde getal."
     },
     "readiness_band": {
-      "formula": "Laatste waarde tegenover mediaan en MAD × 1,4826 van de laatste 28 dagen; erbuiten vanaf |z| > 1; vanaf zeven waarden, de laatste hoogstens 2 dagen oud; de spreiding heeft per grootheid een ondergrens; weekbelasting tegenover de voortschrijdende weeksommen van dag 7 tot 34 terug. Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit",
+      "formula": "Laatste waarde tegenover mediaan en MAD × 1,4826 van de laatste 28 dagen; erbuiten vanaf |z| > 1; vanaf zeven waarden, de laatste hoogstens 2 dagen oud; de spreiding heeft per grootheid een ondergrens; weekbelasting tegenover de voortschrijdende weeksommen van dag 7 tot 34 terug. Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit. Alleen volledig bekende weken tellen; een lopende dag die nog open is, wordt weggelaten",
       "note": "De robuuste maat is statistische standaard; |z| > 1 en de vensterlengte zijn vaststellingen van deze app. Voor HRV raadt de literatuur het gelogaritmeerde RMSSD en een voortschrijdend 7-daags gemiddelde aan in plaats van de losse waarde (Plews et al. 2012, 2013); een versie daarnaar zou dichter bij de literatuur liggen, maar evenmin gevalideerd zijn."
     },
     "critical_speed_m_s": {

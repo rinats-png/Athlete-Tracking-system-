@@ -79,5 +79,23 @@ for (const seite of ['/belastung', '/tagebuch']) {
     const liste = page.getByTestId('load-rest-days').first()
     await expect(liste).toContainText(`Wochen): ${datum}`)
     await expect(liste).not.toContainText('…')
+    await expect(page.getByTestId('load-rest-days')).toHaveCount(1)
   })
 }
+
+test('H3: die Sprungmeldung nennt ihre Bedingung, und «Belastung» zeigt die Ruhetage aller 35 Tage', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const stand = '2026-10-01T10:00:00.000Z'
+    const tag = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10)
+    // Laufende Woche doppelt so hoch; Tag 33 ist ein Eintrag ohne Einheit, womöglich vergessen.
+    s.athletes[0].diary = Array.from({ length: 40 }, (_, n) => ({ id: `d${n}`, createdAt: stand, updatedAt: stand, day: tag(n), sessions: n === 33 ? [] : [{ id: `s${n}`, durationMin: 60, rpe: n < 7 ? 10 : 5 }], weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' }))
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  })
+  await page.goto('/belastung')
+  await expect(page.getByTestId('load-spike')).toContainText('Gilt, wenn in den Vorwochen keine Einheit fehlt.')
+  const alt = new Intl.DateTimeFormat('de', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(Date.now() - 33 * 86_400_000))
+  await expect(page.getByTestId('load-rest-days')).toContainText(alt)
+  await expect(page.getByTestId('load-rest-days')).toContainText('letzte 5 Wochen')
+})

@@ -1831,13 +1831,13 @@
       },
       "load_spike_review": {
         "title": "Belastning tydligt över din nivå",
-        "body_atLeast": "Den här veckan minst {{load}} AU, vanligt är omkring {{typical}} AU. Beskrivande, inget påstående om risk.",
-        "body": "Den här veckan {{load}} AU, vanligt är ungefär {{typical}} AU. Beskrivande, ingen utsaga om risk."
+        "body_atLeast": "Den här veckan minst {{load}} AU, vanligt är omkring {{typical}} AU. Beskrivande, inget påstående om risk. Gäller om inget pass saknas under de föregående veckorna.",
+        "body": "Den här veckan {{load}} AU, vanligt är ungefär {{typical}} AU. Beskrivande, ingen utsaga om risk. Gäller om inget pass saknas under de föregående veckorna."
       },
       "load_plus_recovery": {
         "title": "Hög vecka, avvikande återhämtning",
-        "body_atLeast": "Belastningen minst {{pct}} % över det vanliga och {{markers}} återhämtningsmarkörer utanför ditt intervall. Ett skäl till ett samtal, ingen diagnos.",
-        "body": "Belastning {{pct}} % över det vanliga och {{markers}} återhämtningsmarkörer utanför ditt vanliga spann. En anledning till ett samtal, ingen diagnos."
+        "body_atLeast": "Belastningen minst {{pct}} % över det vanliga och {{markers}} återhämtningsmarkörer utanför ditt intervall. Ett skäl till ett samtal, ingen diagnos. Gäller om inget pass saknas under de föregående veckorna.",
+        "body": "Belastning {{pct}} % över det vanliga och {{markers}} återhämtningsmarkörer utanför ditt vanliga spann. En anledning till ett samtal, ingen diagnos. Gäller om inget pass saknas under de föregående veckorna."
       },
       "sleep_deviation": {
         "title": "Mindre sömn än vanligt",
@@ -1965,7 +1965,7 @@
     "gaps": "Uppgifter saknas i {{weeks}} av de senaste 4 veckorna (saknade dagar: {{days}}; senast {{list}}). En vilodag är en post utan pass med minst en uppgift; du kan lägga till den i efterhand i dagboken. Dagar före ditt första pass och dagar med träning eller aktivitet utan pass räknas som okända. Var det träning eller aktivitet en dag, lägg in passet.",
     "gapsShort": "Uppgifter saknas i {{weeks}} av 4 veckor",
     "spikeUnchecked": "En hög vecka kan därför inte uteslutas.",
-    "restDays": "Räknade som vilodagar (senaste 4 veckorna): {{list}}",
+    "restDays": "Räknade som vilodagar (senaste {{weeks}} veckorna): {{list}}",
     "restCount": "Medräknade vilodagar: {{n}}",
     "limits": "Begränsningar",
     "evenLoad": "Dagarna varierar mindre än 5 % av medelvärdet eller har ingen belastning; då finns ingen monotoni (KYDON-regel).",
@@ -1995,6 +1995,7 @@
       "change": "Mot föregående vecka",
       "monotony": "Monotoni",
       "strain": "Strain",
+      "spikeCondition": "Gäller om inget pass saknas under de föregående veckorna.",
       "spikeAtLeast": "Den här veckan ligger minst {{pct}} % över din vanliga vecka (bara registrerade dagar) — mer än de {{threshold}} % då KYDON påpekar det. Ett skäl att titta närmare, inget påstående om risk.",
       "spike": "Den här veckan ligger {{pct}} % över din vanliga vecka — mer än de {{threshold}} % från vilka KYDON flaggar. En anledning att titta närmare, ingen utsaga om risk.",
       "vsTypical": "Mot din vanliga vecka: {{pct}} %.",
@@ -7441,12 +7442,12 @@
       "note": "Endast beskrivande, utan korridor och utan trafikljus. Impellizzeri et al. (2020): inga belägg för att styrning av kvoten förebygger skador; den kopplade formen ger skenkorrelationer (Lolli 2019). De två versionerna i produkten är inte samma tal."
     },
     "readiness_band": {
-      "formula": "Senaste värdet mot median och MAD × 1,4826 för de senaste 28 dagarna; utanför från |z| > 1; från sju värden, det senaste högst 2 dagar gammalt; spridningen har en nedre gräns per storhet; veckobelastningen mot de glidande veckosummorna för dag 7 till 34 bakåt. En post utan pass räknas som vilodag först från det första passet och aldrig på dagar med träning eller aktivitet",
+      "formula": "Senaste värdet mot median och MAD × 1,4826 för de senaste 28 dagarna; utanför från |z| > 1; från sju värden, det senaste högst 2 dagar gammalt; spridningen har en nedre gräns per storhet; veckobelastningen mot de glidande veckosummorna för dag 7 till 34 bakåt. En post utan pass räknas som vilodag först från det första passet och aldrig på dagar med träning eller aktivitet. Bara helt kända veckor räknas; en pågående dag som ännu är öppen utelämnas",
       "note": "Den robusta skalan är statistisk standard; |z| > 1 och fönsterlängden är appens egna fastställelser. För HRV rekommenderar litteraturen logaritmerat RMSSD och ett glidande 7-dagarsmedelvärde i stället för enskilt värde (Plews et al. 2012, 2013); en version efter det skulle ligga närmare litteraturen men inte heller vara validerad."
     },
     "critical_speed_m_s": {
-      "formula": "Lutningen på linjen sträcka = CS · tid + D′ över minst två maximala löppass på vardera 2–15 min, det senaste per distans, högst 90 dagar före det senaste loppet; i 3-minuterstestet: medelfarten de sista 30 s",
-      "note": "Giltighet: skattningsfel mot löpbandet 0,14 m/s (Galbraith 2014), inte ett mätfel mellan testdagar. CS ligger i snitt omkring 8 % över MLSS (Nixon et al. 2021) och är inte detsamma. Lopp under 2 min eller över 15 min räknas inte, och inte heller lopp som bedöms som inte maximala. Från två löppass är det en uppskattning; skattningsfelet är inte beräknat. Ligger resultatet under 70 % av farten i det längsta löppasset finns inget värde (gräns satt av KYDON, preliminär). D′ är skärningspunkten för samma linje. Upprepbarhet enligt Galbraith: CV 0,4 % (10 löpare)."
+      "formula": "Lutningen på linjen sträcka = CS · tid + D′ över minst två maximala löppass på vardera 2–15 min, det senaste per distans, högst 90 dagar före det senaste löppasset; i 3-minuterstestet: medelfarten de sista 30 s",
+      "note": "Giltighet: skattningsfel mot löpbandet 0,14 m/s (Galbraith 2014), inte ett mätfel mellan testdagar. CS ligger i snitt omkring 8 % över MLSS (Nixon et al. 2021) och är inte detsamma. Löppass under 2 min eller över 15 min räknas inte, och inte heller lopp som bedöms som inte maximala. Från två löppass är det en uppskattning; skattningsfelet är inte beräknat. Ligger resultatet under 70 % av farten i det längsta löppasset finns inget värde (gräns satt av KYDON, preliminär). D′ är skärningspunkten för samma linje. Upprepbarhet enligt Galbraith: CV 0,4 % (10 löpare)."
     }
   }
 }

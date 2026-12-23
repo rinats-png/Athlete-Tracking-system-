@@ -1831,13 +1831,13 @@
       },
       "load_spike_review": {
         "title": "Belastning markant over dit niveau",
-        "body_atLeast": "Denne uge mindst {{load}} AU, sædvanligt er omkring {{typical}} AU. Beskrivende, intet udsagn om risiko.",
-        "body": "Denne uge {{load}} AU, det sædvanlige er omkring {{typical}} AU. Beskrivende, intet udsagn om risiko."
+        "body_atLeast": "Denne uge mindst {{load}} AU, sædvanligt er omkring {{typical}} AU. Beskrivende, intet udsagn om risiko. Gælder, hvis der ikke mangler noget pas i de foregående uger.",
+        "body": "Denne uge {{load}} AU, det sædvanlige er omkring {{typical}} AU. Beskrivende, intet udsagn om risiko. Gælder, hvis der ikke mangler noget pas i de foregående uger."
       },
       "load_plus_recovery": {
         "title": "Høj uge, påfaldende restitution",
-        "body_atLeast": "Belastning mindst {{pct}} % over det sædvanlige og {{markers}} restitutionsmarkører uden for dit område. En anledning til en samtale, ikke en diagnose.",
-        "body": "Belastning {{pct}} % over det sædvanlige og {{markers}} restitutionsmarkører uden for din variationsbredde. En anledning til en samtale, ikke en diagnose."
+        "body_atLeast": "Belastning mindst {{pct}} % over det sædvanlige og {{markers}} restitutionsmarkører uden for dit område. En anledning til en samtale, ikke en diagnose. Gælder, hvis der ikke mangler noget pas i de foregående uger.",
+        "body": "Belastning {{pct}} % over det sædvanlige og {{markers}} restitutionsmarkører uden for din variationsbredde. En anledning til en samtale, ikke en diagnose. Gælder, hvis der ikke mangler noget pas i de foregående uger."
       },
       "sleep_deviation": {
         "title": "Mindre søvn end sædvanligt",
@@ -1965,7 +1965,7 @@
     "gaps": "Der mangler oplysninger i {{weeks}} af de sidste 4 uger (manglende dage: {{days}}; senest {{list}}). En hviledag er en registrering uden træningspas med mindst én oplysning; du kan tilføje den senere i dagbogen. Dage før dit første pas og dage med træning eller aktivitet uden pas regnes som ukendte. Var der træning eller aktivitet en dag, så indtast passet.",
     "gapsShort": "Oplysninger mangler i {{weeks}} af 4 uger",
     "spikeUnchecked": "En høj uge kan derfor ikke udelukkes.",
-    "restDays": "Regnet som hviledage (sidste 4 uger): {{list}}",
+    "restDays": "Regnet som hviledage (sidste {{weeks}} uger): {{list}}",
     "restCount": "Medregnede hviledage: {{n}}",
     "limits": "Begrænsninger",
     "evenLoad": "Dagene varierer mindre end 5 % af gennemsnittet eller har ingen belastning; så er der ingen monotoni (KYDON-regel).",
@@ -1995,6 +1995,7 @@
       "change": "Mod ugen før",
       "monotony": "Monotoni",
       "strain": "Strain",
+      "spikeCondition": "Gælder, hvis der ikke mangler noget pas i de foregående uger.",
       "spikeAtLeast": "Denne uge ligger mindst {{pct}} % over din sædvanlige uge (kun registrerede dage) — mere end de {{threshold}} %, hvorfra KYDON gør opmærksom på det. En anledning til at kigge, ikke et udsagn om risiko.",
       "spike": "Denne uge ligger {{pct}} % over din sædvanlige uge — mere end de {{threshold}} %, hvorfra KYDON gør opmærksom på det. En anledning til at se efter, intet udsagn om risiko.",
       "vsTypical": "Mod din sædvanlige uge: {{pct}} %.",
@@ -7441,7 +7442,7 @@
       "note": "Kun beskrivende, uden korridor og uden trafiklys. Impellizzeri et al. (2020): intet belæg for, at styring af kvotienten forebygger skader; den koblede form skaber skinkorrelationer (Lolli 2019). De to udgaver i produktet er ikke det samme tal."
     },
     "readiness_band": {
-      "formula": "Seneste værdi mod median og MAD × 1,4826 for de sidste 28 dage; udenfor fra |z| > 1; fra syv værdier, den seneste højst 2 dage gammel; spredningen har en nedre grænse pr. størrelse; ugebelastning mod de glidende ugesummer for dag 7 til 34 tilbage. En registrering uden træningspas tæller først som hviledag fra det første pas og aldrig på dage med træning eller aktivitet",
+      "formula": "Seneste værdi mod median og MAD × 1,4826 for de sidste 28 dage; udenfor fra |z| > 1; fra syv værdier, den seneste højst 2 dage gammel; spredningen har en nedre grænse pr. størrelse; ugebelastning mod de glidende ugesummer for dag 7 til 34 tilbage. En registrering uden træningspas tæller først som hviledag fra det første pas og aldrig på dage med træning eller aktivitet. Kun helt kendte uger tæller; en igangværende dag, der stadig er åben, udelades",
       "note": "Den robuste skala er statistisk standard; |z| > 1 og vindueslængden er appens egne fastsættelser. For HRV anbefaler litteraturen logaritmeret RMSSD og et glidende 7-dages gennemsnit i stedet for enkeltværdien (Plews et al. 2012, 2013); en udgave efter det ville ligge tættere på litteraturen, men heller ikke være valideret."
     },
     "critical_speed_m_s": {

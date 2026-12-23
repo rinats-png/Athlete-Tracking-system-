@@ -272,7 +272,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'readiness_band',
     source: 'provisional',
-    formula: 'Jüngster Wert gegen Median und MAD × 1,4826 der letzten 28 Tage; ausserhalb ab |z| > 1; ab sieben Werten, der jüngste höchstens 2 Tage alt; die Streuung hat je Größe eine Untergrenze; Wochenlast gegen die gleitenden Wochensummen der Tage 7 bis 34 zurück. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität',
+    formula: 'Jüngster Wert gegen Median und MAD × 1,4826 der letzten 28 Tage; ausserhalb ab |z| > 1; ab sieben Werten, der jüngste höchstens 2 Tage alt; die Streuung hat je Größe eine Untergrenze; Wochenlast gegen die gleitenden Wochensummen der Tage 7 bis 34 zurück. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität. Gezählt werden nur ganz bekannte Wochen; ein noch offener laufender Tag wird ausgelassen',
     reference: null,
     note: 'Der robuste Massstab ist Statistik-Standard, |z| > 1 und die Fensterlänge sind Festlegungen dieser App. Für die HRV empfiehlt die Literatur das logarithmierte RMSSD und ein gleitendes 7-Tage-Mittel statt des Einzelwerts (Plews et al. 2012, 2013); eine Fassung danach läge näher an der Literatur, auch sie wäre nicht validiert.',
   },

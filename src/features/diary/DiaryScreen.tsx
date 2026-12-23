@@ -445,7 +445,7 @@ export function DiaryScreen() {
       </Panel>
 
       {/* --- Tageskontext: heute gegen die eigene Bandbreite ---------- */}
-      <ReadinessContextPanel className="mb-4" />
+      <ReadinessContextPanel className="mb-4" hideRestDays />
 
       {/* --- Vierzehn Tage ------------------------------------------- */}
       <Panel className="mb-4">
@@ -499,7 +499,7 @@ export function DiaryScreen() {
         </div>
         {rest > 0 && (
           <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="load-rest-days">
-            {t('load.restDays', { list: restList(restedDays, locale) })}
+            {t('load.restDays', { weeks: 4, list: restList(restedDays, locale) })}
           </p>
         )}
         <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-muted">

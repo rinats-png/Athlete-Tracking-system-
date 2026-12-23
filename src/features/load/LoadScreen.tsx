@@ -53,7 +53,7 @@ export function LoadScreen() {
           }
         />
       ) : (
-        <LoadPanels summary={summary} gaps={loadGaps(diary, today, busy)} rest={restDays(diary, today, busy)} />
+        <LoadPanels summary={summary} gaps={loadGaps(diary, today, busy)} rest={restDays(diary, today, busy, 35)} />
       )}
 
       <Gate feature="durability">
@@ -161,7 +161,7 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
         )}
         {rest.length > 0 && (
           <p className="border-t border-line px-4 py-3 text-[12px] text-ink-secondary" data-testid="load-rest-days">
-            {t('load.restDays', { list: restList(rest, locale) })}
+            {t('load.restDays', { weeks: 5, list: restList(rest, locale) })}
           </p>
         )}
         <details className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">
@@ -171,7 +171,7 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
         </details>
         <div className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary">
           {spike.spike ? (
-            <p data-testid="load-spike">{t(spike.atLeast ? 'load.detail.spikeAtLeast' : 'load.detail.spike', { pct: spike.pct, threshold: LOAD_SPIKE_PCT })}</p>
+            <p data-testid="load-spike">{t(spike.atLeast ? 'load.detail.spikeAtLeast' : 'load.detail.spike', { pct: spike.pct, threshold: LOAD_SPIKE_PCT })} {t('load.detail.spikeCondition')}</p>
           ) : spike.pct != null ? (
             <p>{t('load.detail.vsTypical', { pct: `${spike.pct > 0 ? '+' : ''}${spike.pct}` })}</p>
           ) : null}

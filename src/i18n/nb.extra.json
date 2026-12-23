@@ -1831,13 +1831,13 @@
       },
       "load_spike_review": {
         "title": "Belastning tydelig over ditt nivå",
-        "body_atLeast": "Denne uken minst {{load}} AU, vanlig er omtrent {{typical}} AU. Beskrivende, ingen påstand om risiko.",
-        "body": "Denne uken {{load}} AU, vanlig er rundt {{typical}} AU. Beskrivende, ingen uttalelse om risiko."
+        "body_atLeast": "Denne uken minst {{load}} AU, vanlig er omtrent {{typical}} AU. Beskrivende, ingen påstand om risiko. Gjelder hvis ingen økt mangler i de foregående ukene.",
+        "body": "Denne uken {{load}} AU, vanlig er rundt {{typical}} AU. Beskrivende, ingen uttalelse om risiko. Gjelder hvis ingen økt mangler i de foregående ukene."
       },
       "load_plus_recovery": {
         "title": "Høy uke, påfallende restitusjon",
-        "body_atLeast": "Belastning minst {{pct}} % over det vanlige og {{markers}} restitusjonsmarkører utenfor ditt område. En grunn til en samtale, ikke en diagnose.",
-        "body": "Belastning {{pct}} % over det vanlige og {{markers}} restitusjonsmarkører utenfor variasjonsbredden din. En anledning til en samtale, ingen diagnose."
+        "body_atLeast": "Belastning minst {{pct}} % over det vanlige og {{markers}} restitusjonsmarkører utenfor ditt område. En grunn til en samtale, ikke en diagnose. Gjelder hvis ingen økt mangler i de foregående ukene.",
+        "body": "Belastning {{pct}} % over det vanlige og {{markers}} restitusjonsmarkører utenfor variasjonsbredden din. En anledning til en samtale, ingen diagnose. Gjelder hvis ingen økt mangler i de foregående ukene."
       },
       "sleep_deviation": {
         "title": "Mindre søvn enn vanlig",
@@ -1965,7 +1965,7 @@
     "gaps": "Det mangler opplysninger i {{weeks}} av de siste 4 ukene (manglende dager: {{days}}; sist {{list}}). En hviledag er en oppføring uten økt med minst én opplysning; du kan legge den til senere i dagboken. Dager før din første økt og dager med trening eller aktivitet uten økt regnes som ukjente. Var det trening eller aktivitet en dag, legg inn økten.",
     "gapsShort": "Opplysninger mangler i {{weeks}} av 4 uker",
     "spikeUnchecked": "En høy uke kan derfor ikke utelukkes.",
-    "restDays": "Regnet som hviledager (siste 4 uker): {{list}}",
+    "restDays": "Regnet som hviledager (siste {{weeks}} uker): {{list}}",
     "restCount": "Medregnede hviledager: {{n}}",
     "limits": "Begrensninger",
     "evenLoad": "Dagene varierer med mindre enn 5 % av gjennomsnittet eller har ingen belastning; da finnes det ingen monotoni (KYDON-regel).",
@@ -1995,6 +1995,7 @@
       "change": "Mot forrige uke",
       "monotony": "Monotoni",
       "strain": "Strain",
+      "spikeCondition": "Gjelder hvis ingen økt mangler i de foregående ukene.",
       "spikeAtLeast": "Denne uken ligger minst {{pct}} % over din vanlige uke (bare registrerte dager) — mer enn de {{threshold}} % der KYDON gjør oppmerksom på det. En grunn til å se nærmere, ikke en påstand om risiko.",
       "spike": "Denne uken ligger {{pct}} % over din vanlige uke — mer enn de {{threshold}} % der KYDON gir en merknad. En anledning til å se nærmere, ingen uttalelse om risiko.",
       "vsTypical": "Mot din vanlige uke: {{pct}} %.",
@@ -7441,7 +7442,7 @@
       "note": "Bare beskrivende, uten korridor og uten trafikklys. Impellizzeri et al. (2020): ingen belegg for at styring av forholdstallet forebygger skader; den koblede formen gir skinnkorrelasjoner (Lolli 2019). De to utgavene i produktet er ikke samme tall."
     },
     "readiness_band": {
-      "formula": "Siste verdi mot median og MAD × 1,4826 for de siste 28 dagene; utenfor fra |z| > 1; fra sju verdier, den siste høyst 2 dager gammel; spredningen har en nedre grense per størrelse; ukesbelastning mot de glidende ukessummene for dag 7 til 34 tilbake. En oppføring uten økt teller først som hviledag fra den første økten og aldri på dager med trening eller aktivitet",
+      "formula": "Siste verdi mot median og MAD × 1,4826 for de siste 28 dagene; utenfor fra |z| > 1; fra sju verdier, den siste høyst 2 dager gammel; spredningen har en nedre grense per størrelse; ukesbelastning mot de glidende ukessummene for dag 7 til 34 tilbake. En oppføring uten økt teller først som hviledag fra den første økten og aldri på dager med trening eller aktivitet. Bare helt kjente uker teller; en inneværende dag som fortsatt er åpen, utelates",
       "note": "Den robuste skalaen er statistisk standard; |z| > 1 og vinduslengden er satt av denne appen. For HRV anbefaler litteraturen logaritmert RMSSD og et glidende 7-dagers gjennomsnitt i stedet for enkeltverdien (Plews et al. 2012, 2013); en utgave etter det ville ligge nærmere litteraturen, men heller ikke være validert."
     },
     "critical_speed_m_s": {

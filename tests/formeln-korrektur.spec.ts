@@ -269,3 +269,16 @@ test('H2 und Registertexte: 90 Tage vor dem jüngsten Lauf; Regel zum Ruhetag be
   expect(de.critical_speed_m_s.formula).toContain('höchstens 90 Tage vor dem jüngsten Lauf')
   for (const key of ['load_spike', 'load_monotony', 'acute_chronic_ratio', 'readiness_band']) expect(formulaFor(key)!.formula, key).toContain('erst ab der ersten Einheit')
 })
+
+test('H3: Sprungtexte in acht Sprachen tragen die Bedingung; Strain nennt bei gleicher Last keine fehlende Angabe', () => {
+  for (const lang of ['de', 'en', 'da', 'es', 'fr', 'nb', 'nl', 'sv']) {
+    const d = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8'))
+    const bedingung: string = d.load.detail.spikeCondition
+    expect(bedingung, lang).toBeTruthy()
+    for (const r of ['load_spike_review', 'load_plus_recovery']) for (const k of ['body', 'body_atLeast']) expect(d.hints.rule[r][k], `${lang} ${r}.${k}`).toContain(bedingung)
+  }
+  const gleich = Array.from({ length: 40 }, (_, i) => ({ ...woche(i), sessions: [{ durationMin: 60, rpe: 5 }] }) as unknown as StoredDiaryEntry)
+  const strain = loadSummary(gleich, HEUTE).strain
+  expect(strain.value).toBeNull()
+  expect(strain.warnings).not.toContain('missing_input')
+})

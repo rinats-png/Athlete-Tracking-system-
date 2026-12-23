@@ -144,6 +144,7 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
     },
   )
 
+  if (strain.value == null && dayLoads.length === 7 && week != null) strain.warnings = strain.warnings.filter((w) => w !== 'missing_input')
   return {
     today,
     load7: sum(7, 3),

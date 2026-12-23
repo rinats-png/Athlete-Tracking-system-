@@ -1831,13 +1831,13 @@
       },
       "load_spike_review": {
         "title": "Load well above your level",
-        "body_atLeast": "This week at least {{load}} AU; typical is about {{typical}} AU. Descriptive, no statement about risk.",
-        "body": "This week {{load}} AU; typical is about {{typical}} AU. Descriptive, no statement about risk."
+        "body_atLeast": "This week at least {{load}} AU; typical is about {{typical}} AU. Descriptive, no statement about risk. Holds if no session is missing from the previous weeks.",
+        "body": "This week {{load}} AU; typical is about {{typical}} AU. Descriptive, no statement about risk. Holds if no session is missing from the previous weeks."
       },
       "load_plus_recovery": {
         "title": "High week, recovery notable",
-        "body_atLeast": "Load at least {{pct}} % above typical and {{markers}} recovery markers outside your usual range. A reason for a conversation, not a diagnosis.",
-        "body": "Load {{pct}} % above typical and {{markers}} recovery markers outside your usual range. A reason for a conversation, not a diagnosis."
+        "body_atLeast": "Load at least {{pct}} % above typical and {{markers}} recovery markers outside your usual range. A reason for a conversation, not a diagnosis. Holds if no session is missing from the previous weeks.",
+        "body": "Load {{pct}} % above typical and {{markers}} recovery markers outside your usual range. A reason for a conversation, not a diagnosis. Holds if no session is missing from the previous weeks."
       },
       "sleep_deviation": {
         "title": "Less sleep than usual",
@@ -1965,7 +1965,7 @@
     "gaps": "Data is missing in {{weeks}} of the last 4 weeks (missing days: {{days}}; most recently {{list}}). A rest day is an entry without a session with at least one value; you can add it later in the diary. Days before your first session and days with training or activity but no session count as unknown. If there was training or activity on a day, enter the session.",
     "gapsShort": "Data missing in {{weeks}} of 4 weeks",
     "spikeUnchecked": "So a high week cannot be ruled out.",
-    "restDays": "Counted as rest days (last 4 weeks): {{list}}",
+    "restDays": "Counted as rest days (last {{weeks}} weeks): {{list}}",
     "restCount": "Rest days included: {{n}}",
     "limits": "Limitations",
     "evenLoad": "The days vary by less than 5 % of their mean or carry no load; then there is no monotony (KYDON rule).",
@@ -1995,6 +1995,7 @@
       "change": "Vs previous week",
       "monotony": "Monotony",
       "strain": "Strain",
+      "spikeCondition": "Holds if no session is missing from the previous weeks.",
       "spikeAtLeast": "This week is at least {{pct}} % above your usual week (recorded days only) — more than the {{threshold}} % from which KYDON points it out. A reason to take a look, not a statement about risk.",
       "spike": "This week is {{pct}} % above your typical week — more than the {{threshold}} % from which KYDON flags it. A reason to take a look, no statement about risk.",
       "vsTypical": "Against your typical week: {{pct}} %.",
@@ -7441,7 +7442,7 @@
       "note": "Descriptive only, without a corridor and without a traffic light. Impellizzeri et al. (2020): no evidence that steering the ratio prevents injuries; the coupled form produces spurious correlations (Lolli 2019). The two versions in the product are not the same number."
     },
     "readiness_band": {
-      "formula": "Latest value against median and MAD × 1.4826 of the last 28 days; outside from |z| > 1; from seven values, the latest at most 2 days old; the scatter has a lower limit per measure; weekly load against the rolling weekly sums of days 7 to 34 back. An entry without a session counts as a rest day only from the first session on, and never on days with training or activity",
+      "formula": "Latest value against median and MAD × 1.4826 of the last 28 days; outside from |z| > 1; from seven values, the latest at most 2 days old; the scatter has a lower limit per measure; weekly load against the rolling weekly sums of days 7 to 34 back. An entry without a session counts as a rest day only from the first session on, and never on days with training or activity. Only fully known weeks count; a current day that is still open is left out",
       "note": "The robust scale is standard statistics; |z| > 1 and the window length are set by this app. For HRV the literature recommends log-transformed RMSSD and a rolling 7-day mean instead of the single value (Plews et al. 2012, 2013); a version based on that would be closer to the literature, but it would not be validated either."
     },
     "critical_speed_m_s": {

@@ -25,7 +25,7 @@ import { cn } from '@/lib/utils'
  * Komponenten ohne Bandbreite (zu wenig Vorlauf) stehen unten und sagen,
  * was fehlt — statt zu verschwinden (Spezifikation I2: Empty erklärt).
  */
-export function ReadinessContextPanel({ className, compact = false }: { className?: string; compact?: boolean }) {
+export function ReadinessContextPanel({ className, compact = false, hideRestDays = false }: { className?: string; compact?: boolean; hideRestDays?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { diary, observations, activities, workouts } = useAppData()
@@ -73,8 +73,8 @@ export function ReadinessContextPanel({ className, compact = false }: { classNam
           {t('load.gaps', gapText(gaps, locale))}
         </p>
       )}
-      {rest.length > 0 && assessed.some((c) => c.key === 'load7') && (
-        <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted" data-testid="load-rest-days">{t('load.restDays', { list: restList(rest, locale) })}</p>
+      {!hideRestDays && rest.length > 0 && assessed.some((c) => c.key === 'load7') && (
+        <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted" data-testid="load-rest-days">{t('load.restDays', { weeks: 4, list: restList(rest, locale) })}</p>
       )}
       {!compact && pending.length > 0 && (
         <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">

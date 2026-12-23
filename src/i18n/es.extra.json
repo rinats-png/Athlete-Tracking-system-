@@ -1831,13 +1831,13 @@
       },
       "load_spike_review": {
         "title": "Carga claramente por encima de tu nivel",
-        "body_atLeast": "Esta semana al menos {{load}} AU; lo habitual son unas {{typical}} AU. Descriptivo, sin afirmación sobre el riesgo.",
-        "body": "Esta semana {{load}} AU; lo habitual son unas {{typical}} AU. Descriptivo, sin afirmación sobre el riesgo."
+        "body_atLeast": "Esta semana al menos {{load}} AU; lo habitual son unas {{typical}} AU. Descriptivo, sin afirmación sobre el riesgo. Vale si no falta ninguna sesión en las semanas anteriores.",
+        "body": "Esta semana {{load}} AU; lo habitual son unas {{typical}} AU. Descriptivo, sin afirmación sobre el riesgo. Vale si no falta ninguna sesión en las semanas anteriores."
       },
       "load_plus_recovery": {
         "title": "Semana alta, recuperación llamativa",
-        "body_atLeast": "Carga al menos un {{pct}} % sobre lo habitual y {{markers}} marcadores de recuperación fuera de tu intervalo. Un motivo para conversar, no un diagnóstico.",
-        "body": "Carga un {{pct}} % por encima de lo habitual y {{markers}} marcadores de recuperación fuera de tu rango. Un motivo para una conversación, no un diagnóstico."
+        "body_atLeast": "Carga al menos un {{pct}} % sobre lo habitual y {{markers}} marcadores de recuperación fuera de tu intervalo. Un motivo para conversar, no un diagnóstico. Vale si no falta ninguna sesión en las semanas anteriores.",
+        "body": "Carga un {{pct}} % por encima de lo habitual y {{markers}} marcadores de recuperación fuera de tu rango. Un motivo para una conversación, no un diagnóstico. Vale si no falta ninguna sesión en las semanas anteriores."
       },
       "sleep_deviation": {
         "title": "Menos sueño de lo habitual",
@@ -1965,7 +1965,7 @@
     "gaps": "Faltan datos en {{weeks}} de las últimas 4 semanas (días que faltan: {{days}}; los más recientes {{list}}). Un día de descanso es un registro sin sesión con al menos un dato; puedes añadirlo después en el diario. Los días anteriores a tu primera sesión y los días con entrenamiento o actividad sin sesión cuentan como desconocidos. Si un día hubo entrenamiento o actividad, registra la sesión.",
     "gapsShort": "Faltan datos en {{weeks}} de 4 semanas",
     "spikeUnchecked": "Por eso no se puede descartar una semana alta.",
-    "restDays": "Contados como descanso (últimas 4 semanas): {{list}}",
+    "restDays": "Contados como descanso (últimas {{weeks}} semanas): {{list}}",
     "restCount": "Días de descanso incluidos: {{n}}",
     "limits": "Limitaciones",
     "evenLoad": "Los días varían menos del 5 % de su media o no tienen carga; entonces no hay monotonía (regla de KYDON).",
@@ -1995,6 +1995,7 @@
       "change": "Frente a la semana anterior",
       "monotony": "Monotonía",
       "strain": "Strain",
+      "spikeCondition": "Vale si no falta ninguna sesión en las semanas anteriores.",
       "spikeAtLeast": "Esta semana está al menos un {{pct}} % por encima de tu semana habitual (solo días registrados), más del {{threshold}} % a partir del cual KYDON lo señala. Un motivo para mirar, no una afirmación sobre el riesgo.",
       "spike": "Esta semana está un {{pct}} % por encima de tu semana habitual — más que el {{threshold}} % a partir del cual KYDON lo señala. Un motivo para mirar, sin afirmación sobre el riesgo.",
       "vsTypical": "Frente a tu semana habitual: {{pct}} %.",
@@ -7441,7 +7442,7 @@
       "note": "Solo descriptivo, sin banda y sin semáforo. Impellizzeri et al. (2020): no hay pruebas de que regular el cociente evite lesiones; la forma acoplada genera correlaciones espurias (Lolli 2019). Las dos versiones del producto no son el mismo número."
     },
     "readiness_band": {
-      "formula": "Último valor frente a la mediana y MAD × 1,4826 de los últimos 28 días; fuera a partir de |z| > 1; a partir de siete valores, el último de 2 días de antigüedad como máximo; la dispersión tiene un límite inferior por magnitud; carga semanal frente a las sumas semanales móviles de los días 7 a 34 hacia atrás. Un registro sin sesión solo cuenta como descanso a partir de la primera sesión, y nunca en días con entrenamiento o actividad",
+      "formula": "Último valor frente a la mediana y MAD × 1,4826 de los últimos 28 días; fuera a partir de |z| > 1; a partir de siete valores, el último de 2 días de antigüedad como máximo; la dispersión tiene un límite inferior por magnitud; carga semanal frente a las sumas semanales móviles de los días 7 a 34 hacia atrás. Un registro sin sesión solo cuenta como descanso a partir de la primera sesión, y nunca en días con entrenamiento o actividad. Solo cuentan semanas completamente conocidas; se omite el día en curso aún abierto",
       "note": "La escala robusta es estándar estadístico; |z| > 1 y la longitud de la ventana las fija esta aplicación. Para la VFC la literatura recomienda el RMSSD logarítmico y una media móvil de 7 días en lugar del valor aislado (Plews et al. 2012, 2013); una versión así estaría más cerca de la literatura, pero tampoco estaría validada."
     },
     "critical_speed_m_s": {

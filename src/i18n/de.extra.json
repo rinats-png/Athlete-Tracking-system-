@@ -1831,13 +1831,13 @@
       },
       "load_spike_review": {
         "title": "Belastung deutlich über deinem Niveau",
-        "body_atLeast": "Diese Woche mindestens {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko.",
-        "body": "Diese Woche {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko."
+        "body_atLeast": "Diese Woche mindestens {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko. Gilt, wenn in den Vorwochen keine Einheit fehlt.",
+        "body": "Diese Woche {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko. Gilt, wenn in den Vorwochen keine Einheit fehlt."
       },
       "load_plus_recovery": {
         "title": "Hohe Woche, Erholung auffällig",
-        "body_atLeast": "Belastung mindestens {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose.",
-        "body": "Belastung {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose."
+        "body_atLeast": "Belastung mindestens {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose. Gilt, wenn in den Vorwochen keine Einheit fehlt.",
+        "body": "Belastung {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose. Gilt, wenn in den Vorwochen keine Einheit fehlt."
       },
       "sleep_deviation": {
         "title": "Weniger Schlaf als üblich",
@@ -1964,8 +1964,8 @@
   "load": {
     "gaps": "In {{weeks}} der letzten 4 Wochen fehlen Angaben (fehlende Tage: {{days}}; zuletzt {{list}}). Ein Ruhetag ist ein Eintrag ohne Einheit mit mindestens einer Angabe; du kannst ihn im Tagebuch nachtragen. Tage vor deiner ersten Einheit und Tage mit Training oder Aktivität ohne Einheit gelten als unbekannt. Gab es an einem Tag Training oder Aktivität, trag die Einheit ein.",
     "gapsShort": "In {{weeks}} von 4 Wochen fehlen Angaben",
-    "spikeUnchecked": "Ob die Woche hoch war, lässt sich deshalb nicht ausschliessen.",
-    "restDays": "Als Ruhetag gezählt (letzte 4 Wochen): {{list}}",
+    "spikeUnchecked": "Eine hohe Woche ist deshalb nicht ausgeschlossen.",
+    "restDays": "Als Ruhetag gezählt (letzte {{weeks}} Wochen): {{list}}",
     "restCount": "Ruhetage eingerechnet: {{n}}",
     "limits": "Einschränkungen",
     "evenLoad": "Die Tage streuen um weniger als 5 % ihres Mittels oder haben keine Last; dann gibt es keine Monotonie (Regel von KYDON).",
@@ -1995,6 +1995,7 @@
       "change": "Zur Vorwoche",
       "monotony": "Monotonie",
       "strain": "Strain",
+      "spikeCondition": "Gilt, wenn in den Vorwochen keine Einheit fehlt.",
       "spikeAtLeast": "Diese Woche liegt mindestens {{pct}} % über deiner üblichen Woche (nur die eingetragenen Tage gezählt) — mehr als die {{threshold}} %, ab denen KYDON darauf hinweist. Ein Anlass hinzuschauen, keine Aussage über Risiko.",
       "spike": "Diese Woche liegt {{pct}} % über deiner üblichen Woche — mehr als die {{threshold}} %, ab denen KYDON darauf hinweist. Ein Anlass hinzuschauen, keine Aussage über Risiko.",
       "vsTypical": "Gegen deine übliche Woche: {{pct}} %.",
@@ -7441,7 +7442,7 @@
       "note": "Nur beschreibend, ohne Korridor und ohne Ampel. Impellizzeri et al. (2020): kein Beleg, dass das Steuern des Quotienten Verletzungen verhindert; die gekoppelte Form erzeugt Scheinkorrelationen (Lolli 2019). Die beiden Fassungen im Produkt sind nicht dieselbe Zahl."
     },
     "readiness_band": {
-      "formula": "Jüngster Wert gegen Median und MAD × 1,4826 der letzten 28 Tage; ausserhalb ab |z| > 1; ab sieben Werten, der jüngste höchstens 2 Tage alt; die Streuung hat je Größe eine Untergrenze; Wochenlast gegen die gleitenden Wochensummen der Tage 7 bis 34 zurück. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität",
+      "formula": "Jüngster Wert gegen Median und MAD × 1,4826 der letzten 28 Tage; ausserhalb ab |z| > 1; ab sieben Werten, der jüngste höchstens 2 Tage alt; die Streuung hat je Größe eine Untergrenze; Wochenlast gegen die gleitenden Wochensummen der Tage 7 bis 34 zurück. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität. Gezählt werden nur ganz bekannte Wochen; ein noch offener laufender Tag wird ausgelassen",
       "note": "Der robuste Massstab ist Statistik-Standard, |z| > 1 und die Fensterlänge sind Festlegungen dieser App. Für die HRV empfiehlt die Literatur das logarithmierte RMSSD und ein gleitendes 7-Tage-Mittel statt des Einzelwerts (Plews et al. 2012, 2013); eine Fassung danach läge näher an der Literatur, auch sie wäre nicht validiert."
     },
     "critical_speed_m_s": {

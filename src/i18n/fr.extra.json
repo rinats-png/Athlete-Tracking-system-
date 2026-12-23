@@ -1831,13 +1831,13 @@
       },
       "load_spike_review": {
         "title": "Charge nettement au-dessus de ton niveau",
-        "body_atLeast": "Cette semaine au moins {{load}} AU, l’habituel est d’environ {{typical}} AU. Descriptif, aucun jugement sur le risque.",
-        "body": "Cette semaine {{load}} AU, habituellement environ {{typical}} AU. Descriptif, aucune affirmation sur un risque."
+        "body_atLeast": "Cette semaine au moins {{load}} AU, l’habituel est d’environ {{typical}} AU. Descriptif, aucun jugement sur le risque. Valable s’il ne manque aucune séance dans les semaines précédentes.",
+        "body": "Cette semaine {{load}} AU, habituellement environ {{typical}} AU. Descriptif, aucune affirmation sur un risque. Valable s’il ne manque aucune séance dans les semaines précédentes."
       },
       "load_plus_recovery": {
         "title": "Semaine chargée, récupération notable",
-        "body_atLeast": "Charge au moins {{pct}} % au-dessus de l’habituel et {{markers}} marqueurs de récupération hors de ta plage. Une raison d’en parler, pas un diagnostic.",
-        "body": "Charge {{pct}} % au-dessus de l'habitude et {{markers}} marqueurs de récupération hors de ta plage habituelle. Une occasion d'en parler, pas un diagnostic."
+        "body_atLeast": "Charge au moins {{pct}} % au-dessus de l’habituel et {{markers}} marqueurs de récupération hors de ta plage. Une raison d’en parler, pas un diagnostic. Valable s’il ne manque aucune séance dans les semaines précédentes.",
+        "body": "Charge {{pct}} % au-dessus de l'habitude et {{markers}} marqueurs de récupération hors de ta plage habituelle. Une occasion d'en parler, pas un diagnostic. Valable s’il ne manque aucune séance dans les semaines précédentes."
       },
       "sleep_deviation": {
         "title": "Moins de sommeil que d'habitude",
@@ -1965,7 +1965,7 @@
     "gaps": "Des données manquent dans {{weeks}} des 4 dernières semaines (jours manquants : {{days}} ; dernièrement {{list}}). Un jour de repos est une saisie sans séance avec au moins une donnée ; tu peux l’ajouter après coup dans le journal. Les jours avant ta première séance et les jours avec entraînement ou activité sans séance comptent comme inconnus. S’il y a eu entraînement ou activité un jour, saisis la séance.",
     "gapsShort": "Données manquantes : {{weeks}} semaines sur 4",
     "spikeUnchecked": "Une semaine chargée ne peut donc pas être exclue.",
-    "restDays": "Comptés comme jours de repos (4 dernières semaines) : {{list}}",
+    "restDays": "Comptés comme jours de repos ({{weeks}} dernières semaines) : {{list}}",
     "restCount": "Jours de repos inclus : {{n}}",
     "limits": "Limites",
     "evenLoad": "Les jours varient de moins de 5 % de leur moyenne ou n’ont aucune charge ; il n’y a alors pas de monotonie (règle KYDON).",
@@ -1995,6 +1995,7 @@
       "change": "Vs semaine précédente",
       "monotony": "Monotonie",
       "strain": "Strain",
+      "spikeCondition": "Valable s’il ne manque aucune séance dans les semaines précédentes.",
       "spikeAtLeast": "Cette semaine dépasse d’au moins {{pct}} % ta semaine habituelle (jours saisis uniquement) — plus que les {{threshold}} % à partir desquels KYDON le signale. Une raison de regarder, pas un jugement sur le risque.",
       "spike": "Cette semaine est {{pct}} % au-dessus de ta semaine habituelle — plus que les {{threshold}} % à partir desquels KYDON le signale. Une occasion de regarder, aucune affirmation sur un risque.",
       "vsTypical": "Par rapport à ta semaine habituelle : {{pct}} %.",
@@ -7441,7 +7442,7 @@
       "note": "Seulement descriptif, sans couloir et sans feu tricolore. Impellizzeri et al. (2020) : aucune preuve que piloter le quotient évite des blessures ; la forme couplée produit des corrélations artificielles (Lolli 2019). Les deux versions du produit ne sont pas le même nombre."
     },
     "readiness_band": {
-      "formula": "Dernière valeur contre médiane et MAD × 1,4826 des 28 derniers jours ; en dehors à partir de |z| > 1 ; à partir de sept valeurs, la dernière datant de 2 jours au plus ; la dispersion a une limite inférieure par grandeur ; charge hebdomadaire contre les sommes hebdomadaires glissantes des jours 7 à 34 en arrière. Une saisie sans séance ne compte comme jour de repos qu’à partir de la première séance, et jamais les jours avec entraînement ou activité",
+      "formula": "Dernière valeur contre médiane et MAD × 1,4826 des 28 derniers jours ; en dehors à partir de |z| > 1 ; à partir de sept valeurs, la dernière datant de 2 jours au plus ; la dispersion a une limite inférieure par grandeur ; charge hebdomadaire contre les sommes hebdomadaires glissantes des jours 7 à 34 en arrière. Une saisie sans séance ne compte comme jour de repos qu’à partir de la première séance, et jamais les jours avec entraînement ou activité. Seules les semaines entièrement connues comptent ; le jour en cours encore ouvert est omis",
       "note": "L’échelle robuste est un standard statistique ; |z| > 1 et la longueur de la fenêtre sont fixés par cette application. Pour la VFC, la littérature recommande le RMSSD logarithmé et une moyenne glissante sur 7 jours au lieu de la valeur isolée (Plews et al. 2012, 2013) ; une version ainsi conçue serait plus proche de la littérature, sans être validée non plus."
     },
     "critical_speed_m_s": {
