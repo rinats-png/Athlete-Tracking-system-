@@ -2,7 +2,6 @@
 "1q73dx": "Strength endurance & RSA",
 "17c4qfo": "Stop when technique breaks down",
 "1nh91dv": "Tapering / peaking",
-"i7h9e6": "Last heavy session 7–10 days before competition",
 "1qrspez": "Taper dose from Wang et al. 2023 (PLOS ONE): volume −41–60 %, maintain intensity/frequency, ≤ 21 days; consistent with Bosquet et al. 2007.",
 "1aqzrq1": "maintain",
 "1jlxg61": "Metcon / conditioning",
@@ -383,5 +382,9 @@
 "10pjz3g": "Check HR in minutes 2–4; max. 1–2×/week (set by KYDON)",
 "o7tl95": "Issurin describes the block model in two reviews (2010, 2016); these are not meta-analyses. The 2016 review reports advantages over traditional training mainly for block sequences with several goals, including in strength and power training. KYDON decided that each block has exactly one focus.",
 "agvjoi": "One focus per block (KYDON decision)",
-"18mjtrg": "In the study, 40 moderately trained men in four groups trained three times a week for 8 weeks; 4 × 4 min at 90–95 % of maximal heart rate raised VO2max more than easy running (Helgerud 2007). KYDON plans once or twice a week. The study did not test whether that brings as much."
+"18mjtrg": "In the study, 40 moderately trained men in four groups trained three times a week for 8 weeks; 4 × 4 min at 90–95 % of maximal heart rate raised VO2max more than easy running (Helgerud 2007). KYDON plans once or twice a week. The study did not test whether that brings as much.",
+"xirdne": "The taper was studied in endurance athletes: reduce volume by 41–60 %, maintain intensity and frequency, for at most 21 days (Wang 2023). For powerlifting this is a transfer; loads and the timing of the last heavy session were set by KYDON.",
+"zvlwbs": "In a meta-analysis, more sets per muscle per week went along with more muscle growth (Schoenfeld 2017). Grgic 2018 studied maximal strength, not muscle mass. The upper limit for sets, the repetitions, frequency and effort were set by KYDON.",
+"88kl11": "In a meta-analysis, polarized training improved maximal oxygen uptake slightly more than other distributions. The advantage appeared in studies under 12 weeks and in highly trained athletes; there was no difference in time trials or at the threshold (Silva Oliveira 2024). The shares were set by KYDON.",
+"17puhs7": "Last heavy session 7–10 days before competition (KYDON decision)"
 }
