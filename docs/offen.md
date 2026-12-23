@@ -379,7 +379,11 @@ Umgesetzt nach [entscheidungen/LEISTUNGSBEWERTUNG.md](entscheidungen/LEISTUNGSBE
 
 | Was | Wartet auf |
 |---|---|
-| Neue Regel im Prüfbogen U1 und die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT; `src/data/measurementError.ts`) freigeben | fachliche Abnahme |
+| Neue Regel im Prüfbogen U1 freigeben | fachliche Abnahme |
+| Die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT) ergeben seit 23.12. kein Urteil mehr: Ein veröffentlichter Messfehler gilt nur bei bekanntem und passendem Messverfahren, bekannter Variante und Gruppe, und die App erfasst bei beiden Tests weder Verfahren noch Ausführung (Zweig `cloud/b-messfehler-regel`). Beide bleiben wirkungslos im Bestand (Koordination, 23.12.). Vorschlag, welche Angaben ein Tipp erfassen könnte: [EINBAU-MESSFEHLER.md](forschung/messfehler/EINBAU-MESSFEHLER.md) | Entscheid zum Vorschlag; Regel: Abnahme A25 |
+| Fehlt für ein Urteil mit Literaturwert nur eine Angabe, kennt die Fachlogik sie (`reliable.literatureMissing`); angezeigt wird sie noch nicht (Abnahme A25, M2 und M11) | Sitzung Entwicklung |
+| Literaturwert Vertikalsprung (Reichhöhe), 0,97 cm, männlich, 16 bis 18 Jahre, Rugby: vorbereitet auf `cloud/b-messfehler-wert`, nicht menschlich fachgeprüft, nicht eingebaut | Freigabe des Betreibers (Frage am 23.12., 13 Uhr) |
+| Messfehler für Sit-and-Reach, Schulter, Sprunggelenk und Countermovement Jump: nicht übernommen, Felder fehlen ([Liste](forschung/messfehler/EINBAU-MESSFEHLER.md)) | Schemaänderung nach Fassung 55 |
 | Vergleich mit Anforderungen einer Organisation: Der Schalter erscheint erst, wenn welche hinterlegt sind; heute gibt es keine | Betreiber (Festlegung «keine Dienststandards») |
 | Countermovement Jump: Literaturwert gilt für das Mittel der Versuche, die App nimmt den besten. 400 m Schwimmen: Bahnlänge wird nicht erfasst. Beide ohne Literaturgrenze | Entscheid zur Erfassung |
 | Ableseschritt je Test ist der Eingabeschritt, keine geprüfte Ablesegenauigkeit | Nachlesen an der Quelle |
