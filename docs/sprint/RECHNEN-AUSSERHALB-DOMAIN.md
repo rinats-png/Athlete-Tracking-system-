@@ -63,7 +63,7 @@ Hier gibt es zwei Stellen für dieselbe Regel. Ändert sich eine, laufen sie aus
 | `openFoodFacts.ts:108` | kJ in kcal (4,184), g in mg | gerechnet: 1000 kJ ergeben 239 kcal |
 | `lib/format.ts:147` | Pfund, Meilen, Zoll | gerechnet: 100 kg = 220,5 lb, 10 km = 6,21 mi, 100 cm = 39,4 in |
 | `lib/format.ts:132` | «vor N Tagen» | gerechnet: vor 13 Stunden heisst immer «gestern». Die Funktion hat keinen Aufrufer. |
-| `lib/camera` (`quality`, `noise`, `lag`, `telemetry`, `adaptive`, `energy`) | Bildqualität, Rauschen, Verzögerung, Bildrate, Akku | nicht nachgerechnet; Kamera und Prüfmodus |
+| `lib/camera` (`quality`, `noise`, `lag`, `telemetry`, `adaptive`, `energy`) | Bildqualität, Rauschen, Verzögerung, Bildrate, Akku | nachgerechnet, fünf leichte Befunde: [KAMERA-RECHENWEGE.md](KAMERA-RECHENWEGE.md) |
 
 ## Empfehlung
 

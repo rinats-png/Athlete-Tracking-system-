@@ -42,3 +42,13 @@ Folge: Die Kalibrierung misslingt, und die App nennt bei guten Wiederholungen «
 - Ein eigener Lauf blieb einmal beim Öffnen der Startseite hängen und lief beim zweiten Mal durch; Ursache nicht geklärt.
 - Nicht geprüft: echte Kameraaufnahmen, echte Bildschirme mit 50 oder 75 Hz, kein Volllauf.
 - Die drei vom Bau gemeldeten Reste (Altersklasse nach UTC-Jahr, Wochenbeginn auf dem Server, `compositionChange` ohne Aufrufer) wurden nicht nachgerechnet; dass `compositionChange` keinen Aufrufer hat, stimmt.
+
+## Nachprüfung an `d7553ffa`
+
+Nur G-1 und G-2, 23.12.2026. **Nicht abgenommen.**
+
+- **G-1, Ausreisser: Ja.** 70/90/100 → 90, 100; 50/50/100/100/100 → 100, 100, 100; 55/58/95/100/102 → 95, 100, 102. Dasselbe bei der Dauer. 60/60/100/100 gilt jetzt als nicht eindeutig, mit eigenem Hinweis. 20 000 erzeugte Aufnahmen, in denen die guten Versuche (95 bis 105°) in der Mehrheit sind: kein guter verworfen, kein schlechter behalten. Sind die schwachen Versuche in der Mehrheit (dreimal 50, zweimal 100), gelten sie; das kann die Rechnung nicht erkennen.
+- **G-2, Körpergewicht in der Vorschau: Ja.** Auckland, 120 kg für den 15.01.: Vorschau 1,50 (vorher 1,20). In vier Zeitzonen gilt am 15.01. das Gewicht vom 10.01., ab dem 16.01. das neue.
+- **G-3:** Der Hinweis zur neuen Reihe erscheint nur beim selben Gerät und nur in der Richtung 48 → 50 und 72 → 75 Hz.
+
+Läufe: 95 Prüffälle grün. Nicht geprüft: die Schwelle nach Welch (C-73), sie ist einer anderen Sitzung zugeteilt.

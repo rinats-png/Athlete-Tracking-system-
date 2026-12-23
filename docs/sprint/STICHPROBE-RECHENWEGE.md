@@ -63,3 +63,18 @@ Geprüft ist damit, ob die Rechnung ihrer Beschreibung folgt, nicht ob die eigen
 ## Noch offen
 
 Nicht unabhängig gerechnet: die Muster der Heatmap an echten Gruppen (A-53, am 22.12. geprüft), die Hinweisregeln (C-76), die Bänder der Hantelbahn an echten Aufnahmen und die übrigen Rechenwege ohne Urteil.
+
+## Nachprüfung von S-4, S-5, S-8 und S-11
+
+23.12.2026, `cloud/b-stichprobe` @ `edb3302d` (Rechnung wie `4179f0b6`). An der Behebung war diese Sitzung nicht beteiligt. **Nicht abgenommen.**
+
+| Punkt | Urteil | Eigene Prüfung |
+|---|---|---|
+| S-4 | Ja | Dickson-Index −1/2/8 und Beep-Test 6/12 ohne Anteil, Ränge gleich; Kniebeuge 80/100 kg = 80 %, 5 km 1200/1500 s = 80 %, Sprung 30/40 cm = 75 % |
+| S-5 | Ja | 15 000 zufällige Messungen in zehn Zeitzonen über ein Jahr, fünf Abstände: Termin, überfällige Tage, Alter und Vorschlag immer gleich der eigenen Kalenderrechnung |
+| S-8 | Ja | letzter Blocktag 0, sonst Tage bis dahin, auch über die Umstellung (37) |
+| S-11 | Ja | Oberflächenfall gelesen und gelaufen; im alten Bau rot |
+
+Läufe: 80 Prüffälle grün. Im alten Bau sind die fünf Oberflächenfälle rot. Der Prüffall zur Testkarte war in `4179f0b6` rot, weil der Person Alter und Geschlecht fehlten; in `680f4ddf` ist das berichtigt.
+
+Nebenbei: Fehlen Alter oder Geschlecht, zeigt die Testkarte «Mit Vorbehalt» und nie «Wieder fällig». Das war schon vorher so.

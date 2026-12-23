@@ -32,3 +32,22 @@ Stand 23.12.2026, geprüft an `f5facbee`, mit eigenen Zahlen und im Browser. Die
 - 33: 4/4/5 mmol/l ergibt keine Schwelle, obwohl die Kurve danach steigt.
 
 Läufe: 355 Prüffälle, Typprüfung und acht Sprachdateien grün. Kein Volllauf.
+
+## Nachprüfung an `42eb0418`
+
+23.12.2026, nur die Reste. **Nicht abgenommen.**
+
+| Punkt | Urteil | Eigenes Beispiel |
+|---|---|---|
+| N4 Altwerte | Ja | 200 m mit 750 oder 201 Höhenmetern: keine Steigung und keine Steigleistung mehr; 200 m mit 20: 10 % und 240 m/h bleiben. Abwärts ebenso |
+| T2 Vorschau | Ja | im Browser, links 300 N, rechts 360 N: «Kraft der schwächeren Seite 300,00» |
+| N7 Rundung | Ja | 59 g in 120 min: 29,5; 59,9 g: 29,9; 60 g: 30 und nicht darunter |
+| N9 Verneinungen | Ja | «Pas de seuil», «Lauf ohne jedes Tempo», «Nicht Tempo, locker» nicht hart; «Ohne Tempo, Schwelle 20 min» hart |
+| 33 Plateau | Ja | 4/4/5 ergibt die erste Stufe; 5/4/6, 4/4/4 und 5/4/3 keine |
+| Schlüssel 94 | **offen** | Kniebeugevariante bei der Summe der 10RM ist auf dem Zweig nicht gebaut |
+
+Hinweis zu N9: «Ohne Tempo, Intervalle und Steigerung» gilt neu als hart, weil die Verneinung am Komma endet. Beides zugleich geht mit dieser Regel nicht.
+
+Mitgeprüft, weil neu: Bestzeit und Prognose rechnen mit der Gesamtzeit. 10 km in 2700 s bewegt und 3000 s gesamt: Bestzeit 3000 s, VDOT 40,0 statt 45,3; ohne Gesamtzeit gilt die Bewegungszeit.
+
+Läufe: 156 Prüffälle grün.
