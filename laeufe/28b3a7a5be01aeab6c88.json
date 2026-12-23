@@ -1,0 +1,15 @@
+{
+ "schluessel": "28b3a7a5be01aeab6c88",
+ "commit": "9a782573",
+ "baum": "148c60b9a1fe11dd",
+ "projekt": "phone",
+ "tests": "tests/sync-besitz.spec.ts tests/sync-konflikte.spec.ts",
+ "umwelt": [
+  "VITE_PLAN_ADVICE"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "neuWeil": "unabhaengige Nachpruefung WIS-3",
+ "status": "läuft",
+ "am": "2026-12-23T18:12Z"
+}
