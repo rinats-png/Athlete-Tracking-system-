@@ -356,7 +356,7 @@ export default function App() {
 
   /** Vor dem ersten Lesen des Bestands: gehört er dem, der hier arbeitet (`lib/store/place.ts`)? */
   const [unsettled, setUnsettled] = useState(() => {
-    noteUnowned()
+    noteUnowned(readAccount() != null)
     return placeDue()
   })
   /** Ein Bestand ohne Konto: erst die Antwort, dann der Platz (`lib/store/unowned.ts`). */

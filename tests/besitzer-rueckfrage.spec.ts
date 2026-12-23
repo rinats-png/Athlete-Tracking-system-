@@ -1,4 +1,5 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
+import { buildDemoData } from '../src/data/demoSeed'
 import type { StoredData } from '../src/lib/store/localStore'
 import { CURRENT_SCHEMA_VERSION, emptyData } from '../src/lib/store/schema'
 import { FakeServer, TRAINER, USER, blankStore, device, filledStore, ids, leaveAccount, settled, syncRun, versperren, withResult, workout } from './syncServer'
@@ -279,6 +280,43 @@ test('ein leerer Bestand ist keine Frage wert', async ({ browser }) => {
   await page.waitForTimeout(1_500)
   await expect(frage(page)).toHaveCount(0)
   expect(await page.evaluate(() => localStorage.getItem('kydon.sync.user') ?? '')).not.toMatch(/^f{8}-/)
+})
+
+test('reine Beispieldaten sind keine Frage wert', async ({ browser }) => {
+  const { server, page, context } = await abgemeldet(browser, buildDemoData())
+  await anmelden(page, context, server, TRAINER)
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.sync.user')), { timeout: 20_000 }).toBe(TRAINER)
+  await expect(frage(page)).toHaveCount(0)
+})
+
+test('ohne Netz abgemeldet, die alte Sitzung liegt noch: gefragt wird auch A selbst, und «Ja» lässt alles da', async ({ browser }) => {
+  const server = new FakeServer()
+  server.pools = { [USER]: USER }
+  const { page, context } = await device(browser, server, storeOfA())
+  await context.addInitScript(() => {
+    if (sessionStorage.getItem('abgemeldet')) return
+    sessionStorage.setItem('abgemeldet', '1')
+    localStorage.removeItem('kydon.account.v1')
+  })
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await anmelden(page, context, server, USER)
+  await gefragt(page)
+  await sagen(page, 'yes')
+  await settled(page)
+  expect(await page.evaluate(() => localStorage.getItem('kydon.sync.user'))).toBe(USER)
+  expect(JSON.stringify(await storeOf(page))).toContain('MARKE-A')
+})
+
+test('IndexedDB antwortet nie: keine leere Seite, sondern der Hinweis, und der Bestand bleibt zu', async ({ browser }) => {
+  const { server, page, context } = await abgemeldet(browser)
+  await context.addInitScript(() => { IDBFactory.prototype.open = () => ({}) as IDBOpenDBRequest })
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await anmelden(page, context, server, TRAINER)
+  await expect(page.getByText('liess sich nicht beiseitelegen')).toBeVisible({ timeout: 30_000 })
+  await page.waitForTimeout(3_000)
+  expect(await page.locator('body').innerText()).not.toMatch(OF_A)
+  expect(JSON.stringify(await storeOf(page))).toContain('MARKE-A')
+  expect(rowsOf(server, TRAINER)).toBe('[]')
 })
 
 test('wer über die Aktualisierung hinweg angemeldet bleibt, wird nicht gefragt', async ({ browser }) => {

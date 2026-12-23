@@ -60,10 +60,13 @@ export function noteAsked(user: string, id: string): void {
  * bekam nach der Aktualisierung das nächste Konto, zu sehen und ins eigene
  * Konto. Wer über die Aktualisierung hinweg angemeldet bleibt, wird nicht
  * gefragt: Seinen Bestand hat er vor sich.
+ *
+ * `account`: Steht das Gerätekonto noch? Die Sitzung allein sagt es nicht. Wer
+ * sich dort ohne Netz abmeldete, dessen abgelaufene Sitzung blieb liegen.
  */
-export function noteUnowned(): void {
+export function noteUnowned(account: boolean): void {
   try {
-    if (hasStoredSession() || sessionLost()) return
+    if (account && (hasStoredSession() || sessionLost())) return
     // Eine neue Anmeldung fragt neu: So lässt sich eine falsche Antwort berichtigen.
     localStorage.removeItem(ASKED_KEY)
     if (occupant() == null && localStorage.getItem(MOVING_KEY) == null && !clearingOpen() && (readRaw() != null || localStorage.getItem(WORKOUT_KEY) != null)) noteUnownedAs(newUnowned())

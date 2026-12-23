@@ -1,9 +1,11 @@
 import { carryEpoch, dropPendingBackup, isSlot, readSlots, readSnapshot, recoverFromBackup, withSnapshots, youngest, type BackupRecord } from './backup'
-import { STORAGE_KEY, readRaw } from './localStore'
+import { STORAGE_KEY, readRaw, type StoredData } from './localStore'
 import { STORAGE_PREFIX } from './migrateStorage'
 import { PARKED_KEY, accountOf, allKeys, parkedSlot } from './place'
-import { isDemoOnly, isUntouched } from './placeholder'
+import { isDemoStore } from './demoStore'
+import { DEMO_ATHLETE, isUntouched } from './placeholder'
 import { parseStoredData } from './schema'
+import { ladeDemo } from '@/data/demo'
 import { keepUnsent, setAside } from './unsent'
 import { entriesIn } from '@/domain/unsent'
 import { WORKOUT_KEY } from '@/lib/activeWorkout'
@@ -214,6 +216,14 @@ function keepAsBackup(keys: Record<string, string>): Promise<boolean> {
   }, false)
 }
 
+/** Steht hier etwas, das jemandem gehört? Ein leerer Bestand und reine Beispieldaten nicht. */
+export async function isSomeones(data: StoredData): Promise<boolean> {
+  if (isUntouched(data)) return false
+  if (!data.athletes.every((a) => a.id === DEMO_ATHLETE)) return true
+  // Lassen sich die Beispieldaten nicht laden, zählt er als eigener: lieber einmal zu viel gefragt.
+  return ladeDemo().then((m) => !isDemoStore(data, m.buildDemoData()), () => true)
+}
+
 /**
  * Ein Bestand ohne Besitzer, während für das angemeldete Konto schon einer
  * wartet: Er bekäme ihn auch sonst (`claimStore`), nur gibt es den Platz dafür
@@ -232,6 +242,6 @@ async function keepOrphan(user: string): Promise<boolean> {
     return false
   }
   if (!data) return false
-  if (isUntouched(data) || data.athletes.every(isDemoOnly)) return true
+  if (!(await isSomeones(data))) return true
   return keepUnsent({ at: new Date().toISOString(), count: entriesIn(data), user, owner: printOf(user), kind: 'store' }, data)
 }

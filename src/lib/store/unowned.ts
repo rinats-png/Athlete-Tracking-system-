@@ -1,8 +1,7 @@
 import { PARKED, readSlots, readSnapshot, recoverFromBackup, withSnapshots, youngest, type BackupRecord } from './backup'
 import { STORAGE_KEY, readRaw, type StoredData } from './localStore'
-import { onePlace, resume, settle, type Place } from './parkedStore'
+import { isSomeones, onePlace, resume, settle, type Place } from './parkedStore'
 import { PARKED_KEY, accountOf, allKeys, noteAsked, parkedSlot, wasAsked } from './place'
-import { isDemoOnly, isUntouched } from './placeholder'
 import { parseStoredData } from './schema'
 import { keepUnsent } from './unsent'
 import { entriesIn } from '@/domain/unsent'
@@ -32,13 +31,22 @@ const parse = (raw: string): StoredData | null => {
   }
 }
 
+/**
+ * Antwortet IndexedDB überhaupt? Auch ein Fehler ist eine Antwort.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: Kam nie eine, wartete der Platzwechsel für immer,
+ * und die Seite blieb leer.
+ */
+const backupAnswers = (): Promise<boolean> =>
+  Promise.race([withSnapshots('readonly', (_, done) => done(true), true), new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 6000))])
+
 /** Lohnt die Frage? Nicht bei einem leeren Bestand und nicht bei reinen Beispieldaten. Was sich nicht lesen lässt, zählt. */
 async function worthAsking(): Promise<boolean> {
   if (localStorage.getItem(WORKOUT_KEY) != null || localStorage.getItem(QUARANTINE_KEY) != null) return true
   const raw = readRaw()
   const data = raw == null ? (await recoverFromBackup())?.data : parse(raw)
   if (!data) return raw != null
-  return !isUntouched(data) && !data.athletes.every(isDemoOnly)
+  return isSomeones(data)
 }
 
 /** Der nächste Bestand, nach dem dieses Konto noch nicht gefragt wurde. */
@@ -66,6 +74,8 @@ async function next(user: string): Promise<string | null> {
 /** Vor dem ersten Lesen: `null`, wenn der Bestand hier jetzt dem Konto gehört, das arbeitet; sonst, wonach zu fragen ist. */
 export const arrive = (): Promise<string | null> =>
   onePlace(async () => {
+    // Danach geschieht hier nichts mehr: Die App ist dann schon offen, der fremde Bestand bleibt zu.
+    if (!(await backupAnswers())) return null
     const user = storedUser()?.id
     const ask = user && (await resume()) ? await next(user) : null
     if (!ask) await settle()
@@ -82,6 +92,7 @@ export const answer = (id: string, mine: boolean): Promise<boolean> =>
       noteAsked(user, id)
       return true
     }
+    if (!(await backupAnswers())) return false
     if (occupant() === id) return takeHere(user, id)
     const place = await readSnapshot<Place>(parkedSlot(id))
     // Schon in einem anderen Fenster beantwortet.

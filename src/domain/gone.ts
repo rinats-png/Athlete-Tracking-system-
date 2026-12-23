@@ -3,10 +3,6 @@ import { LIST_AREAS, idOf, listOf, withList, type DeletionMark } from '@/domain/
 
 const idsGone = (marks: DeletionMark[], area: string): Set<string> => new Set(marks.filter((m) => m.gone && String(m.area) === area).map((m) => m.id))
 
-/** Eine Zeile je geltender Löschung: Ändert sie sich, ist etwas dazugekommen. */
-export const goneKey = (data: StoredData): string =>
-  [data.deletions, ...data.athletes.map((a) => a.deletions)].map((marks) => marks.filter((m) => m.gone).map((m) => `${m.area}/${m.id}`).join()).join('|')
-
 /**
  * Eine ältere Abschrift desselben Bestands ohne das, was in `now` gelöscht ist.
  * `copy` selbst: nichts davon steht darin; `null`: danach bliebe niemand übrig.
