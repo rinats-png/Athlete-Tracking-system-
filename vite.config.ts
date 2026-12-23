@@ -8,6 +8,7 @@ import { reuseGlIds } from './scripts/mediapipeGl'
 import { referenzpaket } from './scripts/referenzpaket'
 import { zodOhneJsonSchema } from './scripts/zodOhneJsonSchema'
 import { vorab } from './scripts/vorab'
+import { nachladen } from './scripts/nachladen'
 
 /**
  * Die Laufzeit der Kameraerkennung (MediaPipe, WebAssembly) liegt im Paket
@@ -60,6 +61,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     vorab(),
+    nachladen(),
     VitePWA({
       // `prompt`: die neue Fassung wartet und wird beim nächsten
       // Bildschirmwechsel übernommen, nie mitten in einer Eingabe
@@ -133,7 +135,8 @@ export default defineConfig({
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
         // Empfang und Anzeige von Push-Nachrichten (public/push-sw.js).
-        importScripts: ['push-sw.js'],
+        // Keine HTML-Seite an der Stelle einer Datei, gemerktes 404 umgehen (public/sw-vorrat.js).
+        importScripts: ['sw-vorrat.js', 'push-sw.js'],
       },
     }),
   ],

@@ -7,6 +7,12 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Nachladen auf `cloud/basis-17` (Teilübernahme aus `cloud/b-nachladen-v9`)
+
+| Offen | Wer |
+|---|---|
+| Nicht übernommen: späterer neuer Versuch für Wörterbücher und übriges `nachladen()`, Ablösung alter Service Worker (`sw-uebernahme.js`), 404 statt Startseite unter `/assets/` (`_redirects`, `netlify.toml`) | bei der Zusammenführung mit `cloud/b-nachladen-v9` |
+
 ## Stand 23.12. — Betreiberentscheidungen 20, 21, 23, 28, 29, 33 (`cloud/b-texte-pflicht`)
 
 | Offen | Wer |
