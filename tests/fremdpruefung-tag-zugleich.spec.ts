@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
 import { USER } from './syncServer'
@@ -113,6 +113,8 @@ class Spiel {
 }
 
 function abfolgen(): string[][] {
+  // Nur genannte Abfolgen, eine je Zeile: So lässt sich ein roter Fund am Stand davor nachspielen.
+  if (process.env.KYDON_NUR) return readFileSync(process.env.KYDON_NUR, 'utf8').split('\n').filter(Boolean).map((z) => z.split('; '))
   let alle: string[][] = [[]]
   const out: string[][] = [[]]
   for (let t = 0; t < TIEFE; t++) { alle = alle.flatMap((a) => SCHRITTE.map((s) => [...a, s])); out.push(...alle) }
