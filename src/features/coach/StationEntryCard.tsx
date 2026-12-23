@@ -53,7 +53,7 @@ export function StationEntryCard({
   method: string | null
   onMethod: (method: string | null) => void
   variant: Record<string, number | null>
-  onVariant: (key: string, value: number | null) => void
+  onVariant: (changed: Record<string, number | null>) => void
   onSave: (value: number) => void
   /** Das Feld wurde geleert: ein nicht gesicherter Wert gilt als verworfen. */
   onClear: () => void

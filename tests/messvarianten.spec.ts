@@ -17,6 +17,7 @@ import { isPersonalBest } from '../src/lib/scoring'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { emptyData, parseStoredData } from '../src/lib/store/schema'
 import de from '../src/i18n/de.json' with { type: 'json' }
+import { mitStufe } from './referenceFixture'
 import { openGuest } from './helpers'
 
 /** Messvarianten: Haltung, Haltezeit, Schlagart, Körperseite, Griff. Fiktive Werte. */
@@ -40,6 +41,29 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['powerkube_punch_power', 'punchPowerWkg', { punchType: 3, bodySide: 1 }, { punchType: 3, bodySide: 2 }],
   ['pull_up_max_reps', 'reps', { pullGrip: 1 }, { pullGrip: 2 }],
   ['weighted_pull_up_1rm', 'addedLoadKg', { pullGrip: 1 }, { pullGrip: 3 }],
+  ['modified_push_up_test', 'reps', { pushUpForm: 1 }, { pushUpForm: 3 }],
+  ['plank_hold', 'durationSeconds', { stopRule: 1 }, { stopRule: 2 }],
+  ['wingate_30s', 'avgPowerW', { brakeLoad: 75 }, { brakeLoad: 90 }],
+  ['swim_50m', 'durationSeconds', { raceTime: 1, poolLengthM: 25 }, { raceTime: 2, poolLengthM: 25 }],
+  ['swim_100m', 'durationSeconds', { raceTime: 1, poolLengthM: 25 }, { raceTime: 1, poolLengthM: 50 }],
+  ['swim_400m', 'durationSeconds', { raceTime: 2, poolLengthM: 25 }, { raceTime: 2, poolLengthM: 50 }],
+  ['swim_100m_backstroke', 'durationSeconds', { raceTime: 1 }, { raceTime: 2 }],
+  ['swim_100m_breaststroke', 'durationSeconds', { raceTime: 1 }, { raceTime: 2 }],
+  ['swim_100m_butterfly', 'durationSeconds', { raceTime: 1 }, { raceTime: 2 }],
+  ['back_squat_1rm', 'loadKg', { liftEvent: 1, liftGear: 1 }, { liftEvent: 3 }],
+  ['bench_press_1rm', 'loadKg', { liftEvent: 1, liftGear: 1 }, { liftEvent: 2, liftGear: 1 }],
+  ['deadlift_1rm', 'loadKg', { liftEvent: 1, liftGear: 1 }, { liftEvent: 1, liftGear: 2 }],
+  ['fran', 'durationSeconds', { workoutLoad: 1 }, { workoutLoad: 2 }],
+  ['grace', 'durationSeconds', { workoutLoad: 1 }, { workoutLoad: 2 }],
+  ['bronco_shuttle_1200m', 'durationSeconds', { broncoForm: 1 }, { broncoForm: 2 }],
+  ['shuttle_5x5m', 'durationSeconds', { lineRule: 1 }, { lineRule: 2 }],
+  ['inverted_row_max_reps', 'reps', { rowForm: 1 }, { rowForm: 2 }],
+  ['strength_10rm', 'total10RmKg', { pressExercise: 1 }, { pressExercise: 2 }],
+  ['farmers_carry', 'durationSeconds', { carryForm: 1 }, { carryForm: 2 }],
+  ['multiple_jump_test', 'meanJumpHeightCm', { jumpForm: 1 }, { jumpForm: 2 }],
+  ['fv_profile_ergometer', 'pmaxW', { fvForm: 1 }, { fvForm: 2 }],
+  ['lactate_step_test', 'thresholdSpeed', { lactateForm: 1 }, { lactateForm: 2 }],
+  ['flying_sprint_20m', 'durationSeconds', { flyingRunUp: 1 }, { flyingRunUp: 2 }],
 ]
 
 test.describe('Fachlogik', () => {
@@ -89,6 +113,16 @@ test.describe('Fachlogik', () => {
     expect(variantValues('grip_strength', { posture: null, gripKg: 5 })).toEqual({})
   })
 
+  test('Drag Factor: freiwillige Angabe, trennt keine Messungen', () => {
+    const feld = getTest('row_2000m')!.fields.find((f) => f.key === 'dragFactor')!
+    expect(feld.required).toBe(false)
+    const ohne = result('a', 'row_2000m', '2026-01-01', 450, { durationSeconds: 450 })
+    const mit = result('b', 'row_2000m', '2026-02-01', 445, { durationSeconds: 445, dragFactor: 120 })
+    expect(sameProtocol(ohne, mit)).toBe(true)
+    expect(hasErrors(valueIssues(getTest('row_2000m')!, 'dragFactor', 20))).toBe(true)
+    expect(hasErrors(valueIssues(getTest('row_2000m')!, 'dragFactor', 120))).toBe(false)
+  })
+
   test('Bestand: Variante übersteht Laden ohne Schemaänderung, ältere Messung bleibt unverändert', () => {
     const data = emptyData()
     data.athletes[0].results = [result('n', 'grip_strength', '2026-03-01', 44, { gripKg: 44, posture: 1 }), result('a', 'grip_strength', '2026-01-01', 40, { gripKg: 40 })]
@@ -119,11 +153,18 @@ test.describe('Fachlogik', () => {
     expect(gripScore([grip('a', '2026-01-01', 2, 0.9), sitzend, hang])!.value).toBe(gripScore([sitzend, hang])!.value)
   })
 
-  test('Vorschlag: nur Varianten, deren Vergleichsgruppe zur Person passt', () => {
+  test('Vorschlag: nur Varianten mit Stufe, deren Vergleichsgruppe zur Person passt', () => {
+    // Der Bestand hat für die Griffkraft nur Orientierung.
+    expect(referencedChoices('grip_strength', 'posture')).toEqual([])
+    const zurueck = mitStufe('grip-dodds-male-15')
+    try {
     const s = (ageYears: number | null): SubjectContext => ({ sex: 'male', ageYears, disciplineIds: [] })
     expect(referencedChoices('grip_strength', 'posture', s(15))).toEqual([1])
     expect(referencedChoices('grip_strength', 'posture', s(null))).toEqual([1])
-    expect(referencedChoices('grip_strength', 'posture', s(19))).toEqual([])
+    for (const alter of [12, 16, 19]) expect(referencedChoices('grip_strength', 'posture', s(alter))).toEqual([])
+    } finally {
+      zurueck()
+    }
   })
 
   test('Frage nach den Messverfahren nennt den Wechsel der Variante', () => {
@@ -133,7 +174,7 @@ test.describe('Fachlogik', () => {
   })
 
   test('Referenzauswahl: nur die Variante der Quelle; fehlend und abweichend haben je ihren Grund', () => {
-    const eintrag = { ...REFERENCES.find((e) => e.testSlug === 'grip_strength' && e.values != null && !e.orientationOnly && e.sex === 'male')!, testSlug: 'peak_punch_force', metricKey: 'peakForceN', id: 'pruef-variante', requires: { values: { punchType: 2 } }, ageMin: 0, ageMax: 120 }
+    const eintrag = { ...REFERENCES.find((e) => e.testSlug === 'grip_strength' && e.values != null && e.sex === 'male')!, orientationOnly: false, testSlug: 'peak_punch_force', metricKey: 'peakForceN', id: 'pruef-variante', requires: { values: { punchType: 2 } }, ageMin: 0, ageMax: 120 }
     const s: SubjectContext = { sex: 'male', ageYears: 25, disciplineIds: [] }
     REFERENCES.push(eintrag)
     try {

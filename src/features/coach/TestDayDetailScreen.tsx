@@ -254,7 +254,7 @@ export function TestDayDetailScreen() {
                 method={meta.method}
                 onMethod={(m) => setMeta({ ...meta, method: m })}
                 variant={meta.variant}
-                onVariant={(key, v) => setMeta({ ...meta, variant: { ...meta.variant, [key]: v } })}
+                onVariant={(changed) => setMeta({ ...meta, variant: { ...meta.variant, ...changed } })}
                 onSave={saveValue}
                 onClear={() => discardUnsaved(person.id, current.slug, day.plannedOn)}
                 holdUntil={holdUntil}
