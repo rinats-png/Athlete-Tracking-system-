@@ -3,7 +3,7 @@
  "prio": 1,
  "schreibt": [],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "P0-INT",
  "titel": "P0-Zweig inventarisieren, Abhängigkeiten, Integrationspakete",
  "wer": "Koordination",
@@ -12,5 +12,11 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
  "seit": "2026-12-23T16:55Z",
- "aktiv": "2026-12-23T16:55Z"
+ "aktiv": "2026-12-23T17:03Z",
+ "verdichtungen": 36,
+ "tokenAus": 1942170,
+ "tokenGelesenMio": 620,
+ "ergebnis": "Inventur: drei Zusammenführungen statt Einzelübernahme",
+ "gleich": 0,
+ "commit": "a69c0e08"
 }
