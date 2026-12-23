@@ -143,11 +143,15 @@ Eigene Einheiten nehmen **Übungen** auf: Suche im Katalog (`src/data/exercises.
 
 `/plan/pruefung` (`src/domain/planGate.ts`, `PlanGateScreen`): der Weg «Plan berechnen» führt zuerst hierher.
 
-- **Pflicht** ist jede Fähigkeit, die die Disziplin stark verlangt (Anforderungshöhe ≥ 0,7 wie bei der Anforderungslücke). **Ausreichend** heißt mindestens zwei Messungen, die jüngste höchstens `GATE_MAX_AGE_DAYS` (120) Tage alt. Beides sind Festlegungen der App, keine Literaturwerte, und Teil der fachlichen Prüfung.
-- **Drei Stufen:** Erklären (immer), Analysieren (Datenzuverlässigkeit ≥ MODERATE und mindestens die Hälfte der Pflichtbereiche), Verordnen (alle Pflichtbereiche ausreichend und Zuverlässigkeit ≥ MODERATE). Erst dann führt der Bildschirm zu «Plan berechnen».
-- **Abdeckung als Anzahl**, nie als Prozent («3 von 4 Pflichtbereichen», Doktrin §14, §22). Je Bereich Status (ausreichend, zu wenig, zu alt, nicht gemessen) und Zuverlässigkeit (HIGH ab drei aktuellen Messungen, MODERATE bei zwei, LOW, INSUFFICIENT).
-- Gesperrt: die Liste nennt, was noch fehlt, mit Weg zu den Tests. Hinter dem Vorschauschalter (nur Entwicklung) gibt es einen kleinen Link «trotzdem rechnen»; im Betrieb ohne Schalter fehlt er.
-- Die Planvorschau (`/plan/neu`) bleibt ohne Freigabe erreichbar, wenn man ihre Adresse kennt; ihr eigener Bauer prüft weiter je Lücke Messzahl und Regel (`data_thin`, `no_rule`).
+- **Pflicht** ist jede Fähigkeit, die die Disziplin stark verlangt (Anforderungshöhe ≥ 0,7 wie bei der Anforderungslücke).
+- **Ausreichend** heißt: mindestens EIN Test des Bereichs ist verwertbar an zwei verschiedenen Ortstagen in vergleichbarem Verfahren gemessen, die jüngere Messung höchstens `GATE_MAX_AGE_DAYS` (120) Tage alt. Die Wiederholung hat keine Altersgrenze; ihr Alter steht dabei. Beanstandete Messungen zählen nicht.
+- **Lücken je Test** (`src/domain/testGaps.ts`): nicht gemessen · nicht verwertbar · Verfahren weicht ab · keine Wiederholung · zu alt · Schwankung unbekannt · keine Vergleichsgruppe. Die ersten fünf sperren; die letzten beiden werden nur genannt. Eine Stufe oder Mischzahl für das ganze Profil gibt es nicht.
+- **Drei Stufen:** Erklären (immer), Analysieren (mindestens die Hälfte der Pflichtbereiche), Verordnen (alle Pflichtbereiche).
+- Alle Grenzen sind **KYDON-Regeln** ohne wissenschaftliche Quelle und Teil der fachlichen Prüfung.
+- **Abdeckung als Anzahl**, nie als Prozent («3 von 4 Pflichtbereichen»; KYDON-Festlegung).
+- Gesperrt: die Liste nennt, was noch fehlt, mit Weg zu den Tests. Hinter dem Vorschauschalter gibt es den Link «trotzdem rechnen».
+- `/plan/neu` zählt je Lücke wie das Tor (`data_thin`); ausserhalb der Vorschau führt ein gesperrtes Tor auch über die Adresse zurück zur Prüfung.
+- Das Tor gilt nur für neue Berechnungen: laufende Blöcke, Trainer- und eigene Pläne fragen es nicht.
 
 ## «Warum diese Einheit?» (Trainingsbereich Etappe 7)
 

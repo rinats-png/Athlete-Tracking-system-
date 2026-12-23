@@ -7,6 +7,15 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Nachladen auf `cloud/basis-17` (Teilübernahme aus `cloud/b-nachladen-v9`)
+
+| Offen | Wer |
+|---|---|
+| Nicht übernommen: späterer neuer Versuch für Wörterbücher und übriges `nachladen()`, Ablösung alter Service Worker (`sw-uebernahme.js`), 404 statt Startseite unter `/assets/` (`_redirects`, `netlify.toml`) | bei der Zusammenführung mit `cloud/b-nachladen-v9` |
+## Stand 23.12. — Ziel auf der Testseite (`cloud/b-ziel-testseite`)
+
+Die Testseite zeigt neben der Entwicklung nun auch das eigene Ziel (wie am Ergebnis). Offen: unabhängige Prüfung; Sprungprofil bleibt ohne Ziel (Betreiberentscheidung 28).
+
 ## Stand 23.12. — Betreiberentscheidungen 20, 21, 23, 28, 29, 33 (`cloud/b-texte-pflicht`)
 
 | Offen | Wer |
@@ -38,9 +47,31 @@ Stand: 23. Dezember 2026
 | Rückfallfassung lässt sich nicht sauber ausliefern; alte und neue App in zwei Reitern verlieren Ungesendetes | Entwicklung B; **vor der ersten Auslieferung** |
 | Migration B und neue Fassung der Kontolöschung (Entwurf, nicht freigabereif) | Architektur, Zahlung/Konto |
 | Wochenrückblick und Montagsbrief verneinen einen belegten Rückgang (auch ausgeliefert) | Bewertung A, `cloud/b-veraenderung-lagen` |
-| Powerlifting Peaking und HYROX Performance zurückhalten; acht Pläne behaupten mehr, als sie einhalten | Methoden, danach Fachperson |
+| Powerlifting Peaking und HYROX Performance: gebaut, siehe unten; acht weitere Pläne behaupten mehr, als sie einhalten | unabhängige Prüfung, danach Fachperson |
 | Widerruf bei mehr als 1000 Freigaben wirkt nicht vollständig; Erinnerungen ab 500 vergangenen Terminen | Supabase, `cloud/b-freigaben-seiten`, `cloud/b-push-menge` |
 | 144 von 162 Tests ohne Fremdvergleich, sie zeigen nur Entwicklung und Ziel | Quellenlage |
+## Stand 23.12. — Zusammengefasste Zahlen entfernt (`cloud/b-kunstzahlen`)
+
+Weg: «Belastbarkeit N / 100», Abdeckungsprozent, Prozent der Selbsteinschätzung, Median im Trainernachweis, «Kydon-Index». Datenlage als benannte Lücken je Test; Plantor entsprechend (KYDON-Regel). Nach der Prüfung von 118e364f nachgezogen: Abbrüche zählen nicht, Alter in Kalendertagen, die Zählung der Kerntests nennt ihr Fenster (18 Monate). Nicht abgenommen; K1–K4 sind nachgeprüft (Ja).
+
+| Offen | Wartet auf |
+|---|---|
+| Punktwert («Gesamtleistung», «Ausgewogenheit») steht noch | Design-Sitzung |
+| Prüffall `abnahme-trainer-formeln` (Belastung, Wert 8.820) ist schon auf `cloud/integration` (0567e080) rot | Koordination |
+| Die KYDON-Grenzen (zwei Ortstage, 120 Tage, Hälfte der Bereiche, ein freier Kerntest für den Trainerhinweis) sind ohne Quelle | Wissenschaft |
+| Tagebuch-Signal «Vollständigkeit N % der letzten 14 Tage» (Cockpit) nicht geändert | Entscheidung |
+| Montagsbrief-Fakten: Annahme durch `sanitizeFacts` gegen den Code geprüft, nicht gegen den laufenden Dienst | später |
+
+## Stand 23.12. — Zwei Pläne zurückgehalten (`cloud/b-plaene-zurueckhalten`)
+
+Gebaut, nicht abgenommen. «Powerlifting Peaking» und «HYROX Performance» lassen sich in keinem Bau neu starten oder empfehlen (Bibliothek, Suche, freies Training, Coach, Datei, Vorlage, Zuweisung); die Bibliothek nennt den Grund. Begonnene Pläne laufen mit Hinweis weiter. Liste: `src/domain/withheldPlans.ts`.
+
+| Offen | Wartet auf |
+|---|---|
+| Unabhängige Prüfung des Zurückhaltens | Koordination |
+| Peaking: Ist die letzte schwere Einheit 14 Tage vor dem Wettkampf richtig? HYROX: Entlastung in Woche 4 und 8. Danach Eintrag streichen | Fachperson |
+| Schon verschickte Zuweisungen dieser zwei Pläne lassen sich nicht mehr annehmen; die Trainerliste zeigt das nicht | Koordination (zur Kenntnis) |
+| Für HYROX und Wettkampf in etwa 10 Wochen bleibt als Vorschlag nur der Grundlagenplan | Fachperson |
 
 ## Stand 23.12. — Stärken und Entwicklungsmöglichkeiten (`cloud/b-staerken`, [Vorgabe](sprint/STAERKEN.md))
 
@@ -51,7 +82,9 @@ Stand: 23. Dezember 2026
 
 Nachtrag (zweite Runde): Prüfbefunde 2–6 behoben; nicht abgenommen. Offen:
 - Befund 1 («Veränderung hält an») wartet auf `cloud/b-gestuetzt` in `cloud/integration`.
-- Gegenprüfung: LeverPanel nennt die Vergleichsgruppe; Norm allein gibt keinen Schwerpunkt mehr (beide behoben, nachzuprüfen).
+- Gegenprüfung aa5fa86b: Ja bis auf Befund 1. Integration (formkurve-Stand) erneut eingemischt; Neuzugänge nennen die Vergleichsgruppe, ein offenes Ziel behält den Schwerpunkt neben dem Rückgang.
+- Schon auf `cloud/integration` rot: `profile-context:252`. Unter Last gelegentlich rot: `umbau-w3-nav:178`, `r11Performance:67`.
+- Empfehlung der Prüfung, offen: Die Hebel-Liste nummeriert weiter über verschiedene Vergleichsgruppen.
 
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 
@@ -1020,7 +1053,14 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Ziele: Dieser Zweig lässt unbrauchbare Messungen nicht zählen, `cloud/b-entwicklung` sperrt «erreicht» bei verschiedenen Ausführungen. Beide Regeln gelten zusammen und treffen sich in `testGoal.ts` | Zusammenführung |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |
 | Rechnungen ausserhalb von `src/domain`, S-7, S-9, S-10 (gebaut auf `cloud/b-domainrechnen`): Tempo und Dauer nach dem Lauf aus den gemessenen Sekunden; Dezimalzeichen im CSV-Import aus der ganzen Datei, auch Schweizer Schreibweise (1'234.5); weiter offen: eine unlesbare Zelle neben einer lesbaren wird beim Import nicht gemeldet, und der Aktivitätsimport macht aus «k. A.» eine 0; Energieverfügbarkeit nur aus abgeschlossenen Tagen mit mehr als 0 kcal, unter 4 von 7 Tagen «zu wenig Einträge» | Gegenprüfung Sitzung Regression |
-| S-12 Zeitfeld (`cloud/b-domainrechnen`): dreistellige Sekunden werden beim Tippen nicht mehr umgelegt (600 s waren 60 s, 755 s waren 215 s). Früher so gespeicherte Zeiten lassen sich nicht erkennen und bleiben. «1,5» im Minutenfeld sind 1:30 (kam in Chromium als 15 an), Unlesbares wird am Feld gemeldet; ebenso berichtigt: Temperatur am Testtag und Gramm in der Lebensmittelsuche (21,5 wurde 215). Offen: Die übrigen Zahlenfelder erwarten ganze Zahlen und lassen ein Komma weiter still fallen («7,5» wird 75), etwa Minuten im Player, eigene Pläne, Uhr, Testtag | Gegenprüfung durch eine andere Sitzung |
+| Laufform vorläufig (gebaut auf `cloud/b-laufform-vorlaeufig`): Von Tag 28 bis 84 des Verlaufs steht «vorläufig» an der Form und an jeder Zahl des Befunds, die aus dem Formmodell stammt (auch «Anstieg» beim Umfangssprung), beim Belastungsbefund schon in der Aussage, mit Tag und Grund, weil der geschätzte Startwert noch nachwirkt (13 % am Tag 84). Am Rechenweg ist nichts geändert. Fälle: `tests/laufform-vorlaeufig.spec.ts` | Gegenprüfung durch eine andere Sitzung |
+| S-12 Zeitfeld (`cloud/b-domainrechnen`): dreistellige Sekunden werden beim Tippen nicht mehr umgelegt (600 s waren 60 s, 755 s waren 215 s). Früher so gespeicherte Zeiten lassen sich nicht erkennen und bleiben. «1,5» im Minutenfeld sind 1:30 (kam in Chromium als 15 an), Unlesbares wird am Feld gemeldet; ebenso berichtigt: Temperatur am Testtag und Gramm in der Lebensmittelsuche (21,5 wurde 215). | Gegenprüfung durch eine andere Sitzung |
+| Zahlenfelder (`cloud/b-ganzzahlfelder`): `type="number"` ist überall durch das gemeinsame Feld `CheckedNumberInput` ersetzt. «7,5» bleibt stehen, wird am Feld gemeldet und nicht gespeichert; Einheiten pro Woche nehmen 2,5. Getippte fremde Zeichen («1'5», «1:30», «100kg») fallen nirgends mehr still weg: sie bleiben stehen, werden gemeldet und halten das Speichern von Test, Gruppentest, Kiosk und Trainingslog auf; in freiwilligen Feldern von Profil und Tagebuch gilt die Angabe bis zur Berichtigung als leer. Wächter: `tests/ganzzahlfelder.spec.ts` | Gegenprüfung durch eine andere Sitzung |
+| Minuten mit Nachkommastelle (Player, eigene Pläne, Stationszeit): Der Speicher nimmt nur ganze Minuten, die Datenbank bei der Dauer ebenso. Darum gemeldet statt angenommen. Sollen halbe Minuten gelten, braucht es eine Schemaänderung und eine Migration | Entscheid Koordination oder Betreiber |
+| Verlorene Testtage und Messwerte (`cloud/b-ganzzahlfelder`): Eine Temperatur über 55 °C liess beim Laden den ganzen Testtag wegfallen und mit ihm jedes Gruppen- und Kiosk-Ergebnis dieses Tages, denn sie übernehmen seine Bedingungen. Jetzt wird nur die Temperatur entfernt, mit Meldung; schon Abgewiesenes kommt einmal aus der Quarantäne zurück (`reviveQuarantine.ts`), der Rohwert bleibt dort. Stände ohne Quarantäne (`main`) haben beim Speichern nichts aufgehoben: dort Verlorenes ist auf dem Gerät weg. Ohne Meldung blieb das beim Einlesen einer Datei und bei der Zweitschrift; behoben auf `cloud/b-nebenwerte` (nächste Zeilen) | Gegenprüfung durch eine andere Sitzung |
+| Dieselbe Falle an anderen Stellen (gebaut auf `cloud/b-nebenwerte`, baut auf `cloud/b-ganzzahlfelder` auf): Schritte, Gewicht, Schlaf und Verpflegung im Tagebuch, Gewicht und Posing-Minuten der Wettkampfwoche, Referenzgrenzen im Labor sowie Höhenmeter, Kalorien und Kadenz von Aktivitäten werden am Feld (bzw. beim Einlesen) abgewiesen; beim Laden fällt nur die unmögliche Angabe weg, mit Meldung, und früher Herausgefallenes kommt aus der Quarantäne zurück. Laborwerte kommen nur zurück, wenn die Einwilligung seither ununterbrochen gilt. Beim Einlesen von Aktivitäten wird eine weggelassene Angabe nicht gemeldet. Fälle: `tests/nebenwerte.spec.ts`, auch je Erfassungsweg Test, Gruppe und Kiosk | Gegenprüfung durch eine andere Sitzung |
+| Mängel der Gegenprüfung zur Rettung (behoben auf `cloud/b-nebenwerte`): Abgewiesenes aus einer fremden Athletendatei ging an die eigene «athlete-1», weil jedes Gerät seine erste Person so nennt; jetzt kommt nur sicher Eigenes zurück (einzige Person, oder Eintrag im Änderungsnachweis bzw. am Termin). Import, Übergabe, Abgleich und Zweitschrift melden, was sie leeren, und behalten den alten Wert, auch bei voller Quarantäne und nach gescheitertem Speichern. «90kg», «55kg» oder «-» halten das Speichern auf statt verloren zu gehen. Im Trainingslog behält ein abgehakter Satz mit «90kg» oder 1500 Text und Haken, auch nach dem Neuladen; wird die Einheit von selbst gesichert, nennt die Notiz den Satz; fehlen dabei die Texte (kein Netz), wartet das Sichern, statt Schlüssel zu speichern. Der Haken kehrt in Liste, Fokus und Vollbild gleich zurück (`withValue`), der Fokus hält den bearbeiteten Satz fest. «Alle Daten löschen» leert auch die Quarantäne, die Zielwerte der letzten Einheiten und Entwürfe des Gruppentests. Fälle: `tests/rettung-gegenpruefung.spec.ts`. Grenzen: Unsicheres bleibt ohne Meldung in der Quarantäne liegen; was der Abgleich ausbessert, wird erst beim nächsten Start gemeldet; ein aus der Quarantäne geholter Eintrag, der auf einem anderen Gerät gelöscht wurde, kann hier wieder erscheinen (Sache des Abgleichs) | Gegenprüfung durch eine andere Sitzung |
+| Mögliche Altwerte aus dem Kommafehler: Die Grenzen erkennen sie meist nicht. Trainingsminuten bis 600, Stationszeit bis 120, Gramm bis 5000 und Sekunden je Satz bis 36 000 lassen das Zehnfache durch (7,5 als 75), Einheiten pro Woche bis 21 nur unter 2,2. Im Trainingslog kam ohne Komma dazu: Feld geleert, eine 1 blieb stehen, aus 45 wurde 145. Nichts davon wurde geändert | Entschieden (Koordination): vorerst kein Hinweis |
 | Mindestens 4 von 7 belegten Tagen für die Energieverfügbarkeit ist eine Festlegung von KYDON, ohne Quelle | Fachprüfung |
 | Rechenwege der Kamera, K-1, K-2, K-3, K-5 (gebaut auf `cloud/b-kamerarechnen-2`): im Mittel höchstens 30 Erkennungen/s, und der Takt selbst senkt sie nicht unter 15 (auf langsamen Geräten können es trotzdem weniger sein, weil die Erkennung Bilder blockiert); lange Verluste nur als Teil der gezählten; 720 nur bei wirklich grösserem Bild; keine Verzögerung am Rand des Suchbereichs. Offen: K-5 mit verrauschten Signalen (Mindestwert der Verstärkung); K-1 am Telefon mit wenig Licht (24 Bilder/s) nachmessen | Sitzung Formelabgleich; Gerät |
 

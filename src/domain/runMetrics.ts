@@ -255,6 +255,13 @@ export interface DailySeries {
 }
 
 const FORM_MIN_DAYS = 28
+/**
+ * Bis zu diesem Tag gilt die Form als vorläufig. Der Startwert (Mittel der ersten 28 Tage) hat keine
+ * Quelle; in der Fitness steckt er nach n Tagen noch zu (41/42)^n: 51 % nach 28, 13 % nach 84 Tagen.
+ * 84 = zwei Zeitkonstanten, eine Festlegung dieser App.
+ */
+export const FORM_SETTLED_DAYS = 84
+const earlyDayOf = (s: DailySeries): number | null => (s.days.length <= FORM_SETTLED_DAYS ? s.days.length : null)
 
 /** Tageslast, Fitness (42 Tage), Ermüdung (7 Tage). Start: Mittel der ersten 28 Tage. */
 export function dailySeries(acts: StoredActivity[], p: LoadParams, today: string, fill?: ReadonlySet<string>): DailySeries | null {
@@ -336,7 +343,8 @@ export function taperProjection(s: DailySeries, raceDay: string): { taperStart: 
   let f = s.fitness[s.fitness.length - 1]
   let t = s.fatigue[s.fatigue.length - 1]
   const steps = diffDays(raceDay, last)
-  for (let i = 1; i <= steps; i++) {
+  // KYDON-Regel: nur Lasten bis zum Vortag. So liest KYDON die Modellformel bei Hellard et al. (2006); die Kurzfassung sagt dazu nichts.
+  for (let i = 1; i < steps; i++) {
     const day = shiftDay(last, i)
     const L = day >= taperStart ? base * 0.55 : base
     f += (L - f) / 42
@@ -741,8 +749,11 @@ export interface RunMetrics {
   /** Einheiten mit geschätzter Belastung: ohne Puls oder mit angenommenem Ruhepuls. */
   estimatedLoadCount: number
   noHrCount: number
-  form: { value: number; word: FormWord; fitness: number; fatigue: number } | null
+  /** `earlyDay`: Tag des Verlaufs, solange der Startwert noch spürbar nachwirkt (bis `FORM_SETTLED_DAYS`), sonst null. */
+  form: { value: number; word: FormWord; fitness: number; fatigue: number; earlyDay: number | null } | null
   ramp: number | null
+  /** Wie `form.earlyDay`, aber für die Zunahme: Sie zählt bis zum letzten belegten Tag (auch Ruhe), die Form nur bis zur letzten Einheit. */
+  rampEarlyDay: number | null
   acuteChronic: number | null
   monotony: number | null
   weeks: WeekRow[]
@@ -805,10 +816,11 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     noHrCount: acts.filter((a) => activityLoad(a, { restHr, thresholdHr: thr?.hr ?? null }).estimated).length,
     // Unter 28 Tagen Verlauf ist der Startwert die Last selbst: keine Form (eigene Grenze).
     form: series && series.days.length >= FORM_MIN_DAYS && loadGap === 0 && !formOld
-      ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
+      ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1], earlyDay: earlyDayOf(series) }
       : null,
     // Ein ungeklärter Tag als Ruhe gerechnet verschiebt Form und Zunahme; dann lieber kein Wert.
     ramp: loads && loads.days.length >= FORM_MIN_DAYS && loadGap === 0 && !formOld ? ramp(loads) : null,
+    rampEarlyDay: loads ? earlyDayOf(loads) : null,
     acuteChronic: loads && unknown(35) === 0 ? acuteChronic(loads) : null,
     loadGap,
     formOld,

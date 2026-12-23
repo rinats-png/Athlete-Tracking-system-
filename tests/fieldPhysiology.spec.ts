@@ -139,7 +139,7 @@ test.describe('Weitere Formeln', () => {
 })
 
 const result = (testSlug: string, performedAt: string, values: Record<string, number>, metrics: Record<string, number>) =>
-  ({ id: testSlug + performedAt, testSlug, performedAt, values, metrics }) as unknown as StoredResult
+  ({ id: testSlug + performedAt, testSlug, performedAt, values, metrics, protocol: { version: '1.0', method: 'force_plate' } }) as unknown as StoredResult
 
 test.describe('Kennzahlen aus zwei Tests', () => {
   test('Speed Reserve aus fliegendem Sprint und 5-Minuten-Lauf', () => {

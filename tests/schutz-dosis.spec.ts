@@ -116,7 +116,8 @@ test.describe('Nr. 136: unter einem Jahr Trainingsalter', () => {
     // Wettkampfphase: passt zum Plan für Fortgeschrittene, nicht zum Einsteigerplan.
     competitionDay: '2026-12-29',
   })
-  const advanced = index.plans.find((p) => p.plan_id === 'PLN_HYROX_PERF_12W')!
+  // Der echte Plan ist zurückgehalten; die Stufenregel prüft eine Kopie unter anderer Kennung.
+  const advanced = { ...index.plans.find((p) => p.plan_id === 'PLN_HYROX_PERF_12W')!, plan_id: 'ZZ_FORTGESCHRITTEN' }
   const beginner = { ...advanced, plan_id: 'ZZ_EINSTEIGER', level: 'Einsteiger', phase_applicability: 'GPP' }
 
   test('ein Plan für Fortgeschrittene steht nie an erster Stelle', () => {
@@ -127,7 +128,7 @@ test.describe('Nr. 136: unter einem Jahr Trainingsalter', () => {
     const r = coachRecommendation(input([advanced]))
     expect(r.status).toBe('only_advanced')
     expect(r.best).toBeNull()
-    expect(r.alternatives.map((a) => a.plan.plan_id)).toEqual(['PLN_HYROX_PERF_12W'])
+    expect(r.alternatives.map((a) => a.plan.plan_id)).toEqual(['ZZ_FORTGESCHRITTEN'])
     for (const lang of LANGS) expect(readDict(lang).coachRec.status.only_advanced, lang).toBeTruthy()
   })
 

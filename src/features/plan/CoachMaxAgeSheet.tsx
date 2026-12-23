@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Disclosure, RowGroup } from '@/components/ui/Row'
 import { Sheet, SheetText } from '@/components/ui/Sheet'
 import { DEFAULT_TEST_MAX_AGE_DAYS } from '@/data/coachSettings'
@@ -71,11 +72,13 @@ export function CoachMaxAgeSheet({ open, onClose, settings, onChange, slugs }: {
 /** Tage eingeben: übernommen beim Verlassen des Felds oder mit Enter, auf die Grenzen gesetzt. */
 function DaysEditor({ days, own, onCommit, testId }: { days: number; own: boolean; onCommit: (days: number | null) => void; testId: string }) {
   const { t } = useTranslation()
-  const [draft, setDraft] = useState(String(days))
+  const [draft, setDraft] = useState<number | null>(days)
   const commit = () => {
+    // Unlesbares und Kommazahlen bleiben gemeldet stehen und gelten nicht.
+    if (draft != null && !Number.isInteger(draft)) return
     const v = clampMaxAge(draft)
-    if (v == null) return setDraft(String(days))
-    setDraft(String(v))
+    if (v == null) return setDraft(days)
+    setDraft(v)
     // Nur eine Änderung zählt: Feld antippen und verlassen legt keinen eigenen Wert an.
     if (v !== days) onCommit(v)
   }
@@ -83,15 +86,14 @@ function DaysEditor({ days, own, onCommit, testId }: { days: number; own: boolea
     <div className="flex flex-wrap items-end gap-3">
       <label className="text-[13px] text-ink-secondary">
         <span className="block">{t('coachMaxAge.inputLabel', { min: MAX_AGE_MIN_DAYS, max: MAX_AGE_MAX_DAYS })}</span>
-        <input
-          type="number"
-          inputMode="numeric"
+        <CheckedNumberInput
+          whole
           min={MAX_AGE_MIN_DAYS}
           max={MAX_AGE_MAX_DAYS}
           step={1}
           value={draft}
           data-testid={`${testId}-input`}
-          onChange={(e) => setDraft(e.target.value)}
+          onValue={setDraft}
           onBlur={commit}
           onKeyDown={(e) => {
             if (e.key === 'Enter') commit()

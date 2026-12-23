@@ -120,7 +120,7 @@ test.describe('Wirksamkeitsnachweis mit Kader (C08)', () => {
     await expect(stat('mit belegter Verbesserung')).toContainText('1')
     await expect(stat('belegte Rückgänge')).toContainText('1')
     await expect(stat('innerhalb der Schwankung')).toContainText('1')
-    await expect(stat('Median der Verbesserungen')).toContainText('+24,0 %')
+    await expect(stats).not.toContainText('Median')
 
     const rows = page.getByTestId('proof-row')
     await expect(rows).toHaveCount(5)

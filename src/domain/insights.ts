@@ -4,7 +4,6 @@ import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { coveredDimensions } from '@/domain/assessment'
 import { assessQuality } from '@/domain/dataQuality'
-import { confidenceScore } from '@/domain/analytics'
 import { staerkenProfil } from '@/domain/staerken'
 import type { PerformanceDimension } from '@/types/domain'
 import { suggestsFromFeedback, type PlanMode } from '@/domain/planMode'
@@ -205,6 +204,8 @@ export function recommendations(
   // 6. Erst zuletzt die inhaltliche Beobachtung: eine belegte Entwicklungsmöglichkeit je Test.
   const seen = new Set<string>()
   const profil = staerkenProfil({ profile: profile as StoredAthlete['profile'], results }, asOf, maxAge)
+  // Ein offenes Ziel behält seinen Schwerpunkt, auch wenn für den Test zuerst der Rückgang steht.
+  const offeneZiele = new Set(profil.moeglichkeiten.flatMap((a) => (a.grundlage === 'ziel' ? [a.testSlug] : [])))
   for (const aussage of profil.moeglichkeiten) {
     if (aussage.grundlage === 'anforderung' || seen.has(aussage.testSlug)) continue
     seen.add(aussage.testSlug)
@@ -220,7 +221,7 @@ export function recommendations(
       dimension,
       // Nur hier: der Schwerpunkt gehört zur inhaltlichen Beobachtung, nicht
       // zu den Hinweisen auf die Datenlage.
-      emphasis: aussage.grundlage === 'ziel' && suggestsFromFeedback(mode) && dimension ? emphasisFor(dimension) : null,
+      emphasis: offeneZiele.has(aussage.testSlug) && suggestsFromFeedback(mode) && dimension ? emphasisFor(dimension) : null,
       emphasisConfidence: emphasisConfidence(evidence),
     })
   }
@@ -305,7 +306,6 @@ export type InsightProfile = { sex: string | null; birthDate: string | null } & 
 export interface InsightReport {
   recommendations: Recommendation[]
   next: NextAssessmentSuggestion
-  confidence: ReturnType<typeof confidenceScore>
 }
 
 export function buildInsights(
@@ -319,6 +319,5 @@ export function buildInsights(
   return {
     recommendations: recommendations(results, profile, asOf, mode, maxAge),
     next: nextAssessment(assessments, results, asOf),
-    confidence: confidenceScore(results, asOf, profile),
   }
 }

@@ -1,0 +1,99 @@
+/** Eigene Datei: die Startseite braucht diese Angaben, nicht den Regelhinweis samt Referenzarchiv. */
+import type { TFunction } from 'i18next'
+import { useTranslation } from 'react-i18next'
+import { formatNumber, formatSigned } from '@/lib/format'
+import { formatReferenceValue } from '@/lib/resultView'
+import type { ReferenceComparison } from '@/data/references'
+import type { AppLocale } from '@/i18n/locales'
+import { pick } from '@/i18n/pick'
+import { attemptsDiffer, protocolAssumed, protocolDeviationKey } from '@/domain/protocolDeviation'
+import { shownRank } from '@/domain/rankDisplay'
+import { isModelled, isSimulated } from '@/domain/referenceClass'
+
+/** «Median der Gruppe» oder «Mittel», je nachdem, was die Quelle nennt. */
+export const centerLabel = (kind: 'median' | 'mean', t: TFunction): string =>
+  kind === 'median' ? t('result.groupMedian') : t('result.groupMean', { group: '' }).trim()
+
+/** Wo der Wert in der Gruppe liegt, in einer Angabe: Viertel, belegter Bereich, Band oder Abstand. */
+export function standingText(comparison: ReferenceComparison, t: TFunction, locale: AppLocale): string {
+  const { band, percentFromMedian, percentFromMean, percentOfAnchor, smallSample, nearCenter } = comparison
+  if (smallSample) {
+    const text = t('result.smallSample', {
+      center: centerLabel(smallSample.kind, t),
+      value: centerText(comparison.entry, smallSample.value, t, locale),
+      n: comparison.shown?.persons,
+    })
+    return nearCenter ? `${text} · ${t('result.nearCenter')}` : text
+  }
+  const distance = nearCenter
+    ? t('result.nearCenter')
+    : percentFromMedian != null
+      ? t('result.percentFromMedian', { percent: formatSigned(percentFromMedian, locale, 0) })
+      : percentFromMean != null
+        ? t('result.percentFromMean', { percent: formatSigned(percentFromMean, locale, 0) })
+        : null
+  // Nie ein einzelner Rang: nur Marken der Quelle und die Bereiche dazwischen.
+  const { range, quarters } = shownRank(comparison)
+  const place = !range
+    ? null
+    : range.to == null
+      ? t('result.rangeAbove', { percentile: range.from })
+      : range.from == null
+        ? t('result.rangeBelow', { percentile: range.to })
+        : t('result.rangeBetween', { from: range.from, to: range.to })
+  if (quarters.length) {
+    const words = quarters.length === 2
+      ? t(`result.quarterEdge.${quarters[0]}`, { persons: comparison.shown!.persons })
+      : t(`result.fieldQuarter.${quarters[0]}`)
+    // Bis 199 Personen ist das Viertel selbst der belegte Bereich.
+    return comparison.shown?.tier === 'quartiles' || quarters.length === 2 ? words : `${words} · ${place}`
+  }
+  if (comparison.entry.orientationOnly) {
+    const text = place ?? distance
+    return text == null ? '—' : t(isModelled(comparison.entry) ? 'result.modelledRange' : 'rating.orientationRange', { range: text })
+  }
+  if (place) return place
+  if (band) return pick(band.label, locale)
+  if (distance) return distance
+  if (percentOfAnchor != null) return t('result.percentOfAnchor', { percent: formatNumber(percentOfAnchor, locale, 0) })
+  return '—'
+}
+
+/** Mittelpunkt der Gruppe, mit seinem 95-%-Intervall, wo es bekannt ist. */
+export function centerText(entry: ReferenceComparison['entry'], value: number, t: TFunction, locale: AppLocale): string {
+  const mitte = formatReferenceValue(entry, value, locale)
+  if (!entry.medianCi) return mitte
+  const [from, to] = entry.medianCi.map((x) => formatReferenceValue(entry, x, locale))
+  return t('result.centerRange', { value: mitte, from, to })
+}
+
+/** «Median 141 kg (95-%-Bereich 137 bis 145)»: gehört zum Abstand dazu. `null`, wo ein Rang steht oder die kleine Stichprobe ihn schon nennt. */
+export function centerLine({ entry, shown, smallSample }: ReferenceComparison, t: TFunction, locale: AppLocale): string | null {
+  if (!shown?.center || smallSample || shown.percentiles.length || shown.bands.length) return null
+  return `${centerLabel(shown.center.kind, t)} ${centerText(entry, shown.center.value, t, locale)}`
+}
+
+/** «n = 120», bei einer belegten Untergrenze «mindestens 120 Personen». */
+export const personsText = (entry: ReferenceComparison['entry'], t: TFunction): string =>
+  entry.persons != null
+    ? t('testInfo.nAtLeast', { n: entry.persons })
+    : entry.source.n != null
+      ? t('testInfo.n', { n: entry.source.n })
+      : t('testInfo.nUnknown')
+
+/** Was jeder Vergleich offen sagen muss: Art der Werte, abweichender oder angenommener Ablauf, zugeordnetes Leistungsniveau, andere Zahl an Versuchen. Nie nur im Aufklappteil. */
+export function DeviationNote({ entry }: { entry: ReferenceComparison['entry'] }) {
+  const { t } = useTranslation()
+  const key = protocolDeviationKey(entry)
+  const attempts = attemptsDiffer(entry)
+  const levels = entry.requires?.performanceLevels
+  const kind = isSimulated(entry) ? 'simulated' : isModelled(entry) ? 'modelled' : null
+  return (
+    <>
+      {kind && <span className="mt-1 block text-[12px] text-ink" data-testid="reference-class" data-class={kind}>{t(`evaluation.class.${kind}`)}</span>}
+      {key && <span className="mt-1 block text-[12px] text-ink" data-testid="protocol-deviation">{t(key)}{protocolAssumed(entry) && ` ${t('evaluation.deviationAssumed')}`}</span>}
+      {levels && <span className="mt-1 block text-[12px] text-ink" data-testid="level-assigned">{t('evaluation.levelAssigned', { levels: levels.map((l) => t(`profile.level.${l}`)).join(' / ') })}</span>}
+      {attempts && <span className="mt-1 block text-[12px] text-ink" data-testid="attempts-deviation">{t('evaluation.attempts', attempts)}</span>}
+    </>
+  )
+}

@@ -63,7 +63,7 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
   const incomparable = incomparableReason(result)
   if (incomparable) {
     if (!reasons.includes(incomparable)) reasons.push(incomparable)
-    status = incomparable === 'quality.missingCondition' || incomparable === 'quality.unverifiable' ? 'incomplete' : 'questionable'
+    status = incomparable === 'quality.missingCondition' || incomparable === 'quality.unverifiable' || incomparable === 'quality.exerciseUnknown' ? 'incomplete' : 'questionable'
   }
 
   // Relativkraft ohne Körpergewicht ist schlicht nicht berechenbar.
@@ -113,7 +113,7 @@ function criticalRunReasons(result: StoredResult): string[] {
 }
 
 /** Tests, die per Protokoll bis zur Ausbelastung gehen. */
-function isMaximalTest(slug: string): boolean {
+export function isMaximalTest(slug: string): boolean {
   const test = getTest(slug)
   if (!test || lowEffortIsFine(slug)) return false
   return test.category === 'max_strength' || test.protocol.mode === 'attempts' || test.category === 'endurance'

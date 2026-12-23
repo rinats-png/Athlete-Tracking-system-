@@ -1,3 +1,4 @@
+import { withheldReason } from '@/domain/withheldPlans'
 import { ROM_KIND, type RomKind } from '@/data/mobility'
 import type {
   Autonomy,
@@ -318,9 +319,11 @@ export const heldRules = (plan: PlanHead, rules: MethodRule[]): string[] => plan
  * Regelregister (Produktdoktrin Nachtrag 1, Punkt 4). Aus: keiner.
  * Ein Plan mit zurückgehaltener Regel fehlt in jedem Bau. Ein schon laufender
  * Block bleibt bedienbar: er hängt nicht an dieser Sperre.
+ *
+ * Zurückgehaltene Pläne (`withheldPlans.ts`): in keinem Bau.
  */
 export function libraryPlanUsable(plan: PlanHead, rules: MethodRule[], mode: 'off' | 'preview' | 'live'): boolean {
-  if (mode === 'off' || heldRules(plan, rules).length > 0) return false
+  if (mode === 'off' || heldRules(plan, rules).length > 0 || withheldReason(plan.plan_id)) return false
   return mode === 'preview' || planReviewed(plan, rules)
 }
 

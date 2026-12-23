@@ -1008,7 +1008,7 @@ test.describe('Lauf', () => {
       expect(got.taperStart).toBe(add(TODAY, ahead - 14))
       let f = s.fitness[89]
       let t = s.fatigue[89]
-      for (let i = 1; i <= ahead; i++) {
+      for (let i = 1; i < ahead; i++) {
         const L = i >= ahead - 14 ? base * 0.55 : base
         f = (f * 41 + L) / 42
         t = (t * 6 + L) / 7

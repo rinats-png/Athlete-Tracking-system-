@@ -1165,6 +1165,14 @@ async function hyroxGaps(page: Page, vo2 = 29) {
   await put(page, STORE, s)
 }
 
+/** Im Betrieb (`on`) führt ein gesperrtes Bewertungstor auch über die Adresse zurück zur Prüfung (training-engine.md, Etappe 6). */
+async function gateLocked(page: Page) {
+  await expect(page).toHaveURL(/\/plan\/pruefung$/)
+  await expect(page.getByTestId('gate-closed')).toBeVisible()
+  await expect(page.getByTestId('gate-compute')).toHaveCount(0)
+  await expect(page.locator('[data-testid^="plan-session-"], [data-testid^="plan-method-"]')).toHaveCount(0)
+}
+
 test.describe('19 /plan/neu mit Kraft und Ausdauer zugleich', () => {
   test('Mit freigegebenen Vergleichen: Einheiten für beides und der Hinweis zu Nr. 31 und 34, nur in der Vorschau', async ({ page }) => {
     test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
@@ -1173,14 +1181,10 @@ test.describe('19 /plan/neu mit Kraft und Ausdauer zugleich', () => {
     await hyroxGaps(page)
     await page.goto('/plan/neu')
     if (!PLAN_ON) return void (await expect(page.getByTestId('plan-preview')).toHaveCount(0))
+    if (ON) return void (await gateLocked(page))
     await expect(page.getByTestId('plan-preview')).toBeVisible()
     check()
     test.info().annotations.push({ type: 'Befund', description: (await page.getByTestId('plan-preview').innerText()).slice(0, 1500) })
-    if (ON) {
-      await expect(page.getByTestId('plan-none')).toBeVisible()
-      await expect(page.locator('[data-testid^="plan-method-"]')).toHaveCount(0)
-      return
-    }
     for (const id of ['running_strength', 'concurrent']) {
       await expect(page.getByTestId(`plan-method-${id}`)).toBeVisible()
       await page.getByTestId(`plan-method-${id}-toggle`).click()
@@ -1195,6 +1199,7 @@ test.describe('19 /plan/neu mit Kraft und Ausdauer zugleich', () => {
     await openDemo(page)
     await hyroxGaps(page)
     await page.goto('/plan/neu')
+    if (ON) return void (await gateLocked(page))
     await expect(page.getByTestId('plan-no-gap')).toBeVisible()
     await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
     await expect(page.locator('[data-testid^="plan-method-"]')).toHaveCount(0)

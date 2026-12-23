@@ -357,7 +357,7 @@
     "change": "Veränderung",
     "noChange": "Erste Messung — eine Veränderung gibt es ab der zweiten.",
     "summary": "Kurz gefasst",
-    "summaryLine": "{{measured}} von {{planned}} Achsen belegt. Belastbarkeit des Profils: {{confidence}} %.",
+    "summaryLine": "{{measured}} von {{planned}} Achsen belegt.",
     "noData": "Für diesen Athleten liegen noch keine Messwerte vor.",
     "disclaimer": "KYDON ist keine medizinische Diagnostik. Dieser Bericht stellt keine Diagnose, gibt keine Therapieempfehlung und bewertet kein Krankheitsbild. Referenzwerte sind eine Vergleichsgrundlage und kein physiologischer Grenzwert; wo keine publizierte Referenz vorliegt, steht das an der Zeile.",
     "generated": "Erstellt am {{date}} mit KYDON"
@@ -598,8 +598,17 @@
     "reason": {
       "overdue": "Termin überfällig",
       "declining": "Trend fallend",
-      "thin_data": "Datenlage dünn",
-      "no_assessment": "Noch keine Messung"
+      "no_assessment": "Noch keine Messung",
+      "thin": {
+        "unmeasured": "Kerntests nicht gemessen",
+        "unusable": "Messungen nicht verwertbar",
+        "otherProcedure": "Tests nach wechselndem Verfahren",
+        "noRepeat": "Kerntests ohne Wiederholung",
+        "stale": "Messungen zu alt"
+      },
+      "thinNoSport": {
+        "noRepeat": "Tests ohne Wiederholung"
+      }
     },
     "method": "Beim Verlauf steht, in wie vielen Tests sich die Leistung stärker verändert hat als die übliche Schwankung. Eine Gesamtrichtung nennt KYDON nicht: Bei vielen Tests zeigt schon der Zufall einzelne Veränderungen. «Braucht Aufmerksamkeit» ist keine Bewertung der Person, sondern ein Hinweis auf einen der genannten Gründe.",
     "soloTitle": "Trainermodus nicht aktiv",
@@ -630,7 +639,6 @@
       "drops": "belegte Rückgänge",
       "withinNoise": "innerhalb der Schwankung",
       "unknown": "noch unbekannt",
-      "medianGain": "Median der Verbesserungen",
       "perAthlete": "Je Athlet",
       "perTest": "Je Test",
       "compared": "verglichen",
@@ -642,10 +650,10 @@
     },
     "signals": {
       "availability": "Verfügbarkeit",
-      "availabilityIntro": "Selbsteinschätzung über die Termine. Ein Anlass für ein Gespräch — keine Freigabe, keine Sperre.",
-      "declining": "{{name}}: {{latest}} nach zuvor {{baseline}} — {{drop}} Punkte unter der eigenen Linie, zwei Termine in Folge.",
+      "availabilityIntro": "Selbsteinschätzung über die Termine. Verglichen werden nur Termine mit denselben beantworteten Fragen. Ein Anlass für ein Gespräch — keine Freigabe, keine Sperre.",
+      "declining": "{{name}}: Selbsteinschätzung an zwei Terminen in Folge deutlich unter der eigenen Linie.",
       "steady": "Niemand liegt zurzeit unter seiner eigenen Linie.",
-      "insufficient": "Für einen Trend braucht es drei Selbsteinschätzungen je Athlet.",
+      "insufficient": "Für einen Trend braucht es je Athlet drei Selbsteinschätzungen mit denselben beantworteten Fragen.",
       "newcomers": "Neuzugänge",
       "newcomersIntro": "Nach einem Termin eingeordnet — nicht nach sechs Monaten Hinschauen.",
       "newcomer": "seit {{days}} Tagen · {{results}} Messungen · {{covered}} von {{total}} Achsen belegt",
@@ -977,7 +985,6 @@
     "measurements": "Messwerte",
     "date": "Datum",
     "method": "Zur Methode",
-    "methodConfidence": "Die Belastbarkeit setzt sich zu gleichen Teilen aus Achsenabdeckung, Aktualität, Datenqualität und Messtiefe zusammen. Sie ist ungewichtet, weil sich eine Gewichtung nicht begründen liesse.",
     "methodNorms": "Jedes Perzentil bezieht sich auf die beim Wert genannte Vergleichsgruppe. Perzentile verschiedener Gruppen werden nicht miteinander verrechnet.",
     "methodDerived": "Abgeleitete Werte: 1RM nach Epley, VO2max nach Cooper aus der Laufdistanz. Beides sind Schätzformeln; die Streuung nimmt mit der Zahl der Wiederholungen bzw. mit unebenem Gelände zu.",
     "branding": "Bericht anpassen",
@@ -1012,21 +1019,6 @@
     "intro": "Was sich über die Zeit verändert hat — und wie belastbar diese Aussage ist. Die Reihenfolge ist Absicht: eine Veränderung von 4 % bei zwei Messungen im Abstand von zehn Tagen ist Rauschen.",
     "emptyTitle": "Noch nichts auszuwerten",
     "emptyBody": "Für eine Entwicklung braucht es mindestens zwei Messungen desselben Tests. Leg eine Diagnostik an und wiederhole sie nach einigen Wochen.",
-    "confidence": "Belastbarkeit",
-    "confidenceHint": "Wie gut ist dieses Profil belegt?",
-    "confidenceFormula": "Vier Anteile zu gleichen Teilen. Bewusst ungewichtet: eine Gewichtung, die sich nicht begründen lässt, wäre erfundene Genauigkeit.",
-    "component": {
-      "coverage": "Abdeckung",
-      "recency": "Aktualität",
-      "quality": "Datenqualität",
-      "depth": "Messtiefe"
-    },
-    "detail": {
-      "coverage": "{{covered}} von {{total}} Achsen",
-      "recency": "letzte Messung vor {{days}} Tagen",
-      "quality": "{{valid}} von {{total}} ohne Vorbehalt",
-      "depth": "{{deepEnough}} von {{total}} Achsen mehrfach gemessen"
-    },
     "balance": "Ausgewogenheit",
     "balanceHint": "Abstand zwischen stärkster und schwächster gemessener Achse.",
     "balanceTooFew": "Dafür braucht es mindestens zwei Achsen mit Messwerten.",
@@ -1979,10 +1971,6 @@
     "measureStrap": "HRV mit Brustgurt messen"
   },
   "readiness": {
-    "summary": "Zusammenfassung",
-    "summaryBasis_one": "aus {{count}} Angabe, gleich gewichtet",
-    "summaryBasis_other": "aus {{count}} Angaben, gleich gewichtet",
-    "equalWeights": "gleich gewichtet",
     "lean": {
       "favourable": "günstig",
       "middle": "mittel",
@@ -2007,12 +1995,11 @@
       "soreness": "1 = keiner, 10 = stark",
       "motivation": "1 = keine, 10 = sehr hoch"
     },
-    "score": "Bereitschaft",
     "basis": "{{answered}} von {{total}} Fragen beantwortet",
     "noAnswers": "Noch keine Frage beantwortet.",
     "save": "Übernehmen",
     "skip": "Überspringen",
-    "disclaimer": "Alle Angaben sind Selbsteinschätzungen an einem Tag, keine Messwerte. Die Bereitschaft ist das ungewichtete Mittel der beantworteten Fragen — eine Gewichtung liesse sich nicht begründen. KYDON leitet daraus keine Trainingsfreigabe und keine gesundheitliche Bewertung ab.",
+    "disclaimer": "Alle Angaben sind Selbsteinschätzungen an einem Tag, keine Messwerte. Jede Angabe steht für sich. KYDON leitet daraus keine Trainingsfreigabe und keine gesundheitliche Bewertung ab.",
     "sleepRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Für diese eine Nacht gilt unter 6 h als «ungünstig», ab 7 h als «günstig».",
     "sleepRuleMinor": "KYDON-Regel, nicht wissenschaftlich geprüft: Für diese eine Nacht gilt unter 8 h (bis 12 Jahre unter 9 h) als «ungünstig». Die Stundengrenzen nutzt die US-Behörde CDC für den üblichen Schlaf."
   },
@@ -2844,7 +2831,9 @@
         "gapDiary_one": "Davon {{count}} mit Training nur im Tagebuch: Diese Last fehlt hier und zählt erst, wenn die Einheit als Aktivität importiert ist.",
         "gapDiary_other": "Davon {{count}} mit Training nur im Tagebuch: Diese Last fehlt hier und zählt erst, wenn die Einheit als Aktivität importiert ist.",
         "note": "Form = Fitness minus Ermüdung (Banister, 42 und 7 Tage). Die Belastung ist Dauer mal Pulsanteil zum Quadrat. KYDON-Regel, nicht wissenschaftlich geprüft: Die Grenzen der Wörter hat KYDON selbst gewählt. «Frisch» heißt nur weniger Belastung als zuvor und ist keine Freigabe.",
-        "estimated": "Bei {{n}} Einheiten ohne Puls ist die Belastung geschätzt."
+        "estimated": "Bei {{n}} Einheiten ohne Puls ist die Belastung geschätzt.",
+        "early": "vorläufig",
+        "earlyNote": "Vorläufig: Der Verlauf beginnt mit einem geschätzten Startwert, der noch nachwirkt. Das ist Tag {{day}}; ab Tag {{end}} fällt dieser Hinweis weg (eigene Grenze von KYDON)."
       },
       "year": {
         "title": "Dein Jahr",
@@ -3292,15 +3281,7 @@
       "noRepeats": "Es gibt noch keinen Test mit Wiederholung.",
       "methodsDiffer": "{{name}}: {{n}} verschiedene Messbedingungen, der Vergleich ist eingeschränkt.",
       "allComparable": "Bei {{count}} Tests mit Wiederholung stimmen die erfassten Bedingungen überein.",
-      "level": "Datenlage: {{level}}.",
-      "component": "{{name}}: {{value}} %",
       "otherProtocol": "Unter anderen Bedingungen gemessen und deshalb nicht verglichen: {{n}}."
-    },
-    "comp": {
-      "coverage": "Abdeckung",
-      "recency": "Aktualität",
-      "quality": "Messqualität",
-      "depth": "Tiefe"
     }
   },
   "brief": {
@@ -3309,7 +3290,7 @@
     "range": "{{from}} bis {{to}}",
     "form": {
       "title": "Datenlage",
-      "text": "Datenlage deiner Messungen: {{level}}."
+      "text": "Datenlage deiner Messungen: {{line}}"
     },
     "finding": {
       "title": "Befund der Woche",
@@ -3915,7 +3896,7 @@
       },
       "ANALYZE": {
         "name": "Analysieren",
-        "body": "Stärken, solide Bereiche und Entwicklungspotenzial. Ab guter Datenzuverlässigkeit und der Hälfte der Pflichtbereiche."
+        "body": "Stärken, solide Bereiche und Entwicklungspotenzial. Ab der Hälfte der Pflichtbereiche."
       },
       "PRESCRIBE": {
         "name": "Verordnen",
@@ -3926,20 +3907,18 @@
     "locked": "noch gesperrt",
     "profile": "Leistungsprofil",
     "coverage": "{{ok}} von {{total}} Pflichtbereichen ausreichend gemessen",
-    "reliability": "Datenzuverlässigkeit insgesamt: {{level}}",
     "required": "Pflicht",
     "recommended": "Empfohlen",
     "status": {
-      "ok": "{{n}} Messungen, aktuell",
-      "thin": "{{n}} Messung, mindestens zwei nötig",
-      "stale": "{{n}} Messungen, letzte vor {{days}} Tagen (Grenze {{max}})",
+      "ok": "ausreichend gemessen",
+      "thin": "noch nicht ausreichend",
+      "stale": "zu alt",
       "missing": "nicht gemessen"
     },
-    "note": "Ausreichend heißt: mindestens zwei Messungen, die letzte nicht älter als {{max}} Tage. Pflicht ist, was deine Sportart stark verlangt. Das sind Festlegungen der App, keine Literaturwerte.",
+    "note": "Ausreichend heißt: ein Test des Bereichs ist verwertbar an zwei verschiedenen Tagen im gleichen Verfahren gemessen, die jüngere Messung höchstens {{max}} Tage alt. Pflicht ist, was deine Sportart stark verlangt. Das sind KYDON-Regeln ohne wissenschaftliche Quelle.",
     "open": "Alle Pflichtbereiche sind ausreichend gemessen. Der Plan kann berechnet werden.",
     "compute": "Plan berechnen",
     "closed": "Für einen berechneten Plan fehlt noch:",
-    "reliabilityMissing": "Die Datenzuverlässigkeit insgesamt ist noch zu niedrig.",
     "planTests": "Tests planen",
     "preview": "Entwicklervorschau: trotzdem rechnen",
     "alt": {
@@ -3993,7 +3972,8 @@
       "not_a_plan": "Die Datei ist kein KYDON-Plan.",
       "newer": "Der Plan stammt aus einer neueren App-Fassung. Aktualisiere die App und versuche es erneut.",
       "library": "Der Plan stützt sich auf einen Bibliotheksplan, den diese App-Fassung nicht hat. Aktualisiere die App und versuche es erneut.",
-      "unreviewed": "Der Plan enthält fachlich noch nicht geprüfte oder veränderte Bibliotheksinhalte. Diese App-Fassung übernimmt ihn nicht."
+      "unreviewed": "Der Plan enthält fachlich noch nicht geprüfte oder veränderte Bibliotheksinhalte. Diese App-Fassung übernimmt ihn nicht.",
+      "withheld": "Dieser Plan ist zurückgehalten, bis eine Fachperson ihn geprüft hat."
     },
     "loss": {
       "intro": "Verlustfrei geht das nicht, deshalb wird nichts exportiert, gespeichert oder zugewiesen. Der Plan hat:",
@@ -4439,7 +4419,16 @@
     "background": "Hintergrund: Aufbau, Regeln, Quellen",
     "replaceButton": "Diesen Plan stattdessen starten",
     "replaceConfirm": "Ja, wechseln",
-    "replaceNote": "Dein laufender Plan wird beendet und bleibt zur Ansicht erhalten."
+    "replaceNote": "Dein laufender Plan wird beendet und bleibt zur Ansicht erhalten.",
+    "withheld": {
+      "title": "Zurückgehalten",
+      "body": "Dieser Plan ist zurückgehalten, bis eine Fachperson ihn geprüft hat.",
+      "running": "Du kannst deinen begonnenen Plan behalten. Neu starten lässt er sich nicht, bis eine Fachperson ihn geprüft hat.",
+      "why": {
+        "peaking": "Die letzte schwere Einheit liegt 14 Tage vor dem Wettkampf. Ob dieser Abstand passt, ist nicht geprüft.",
+        "hyroxDeload": "Die Entlastungswochen 4 und 8 enthalten mehr Belastung, als der Plan verspricht."
+      }
+    }
   },
   "adapt": {
     "title": "Training anpassen",
@@ -4726,7 +4715,11 @@
       "referenceReps": "Eigene Referenzwiederholungen"
     },
     "trimmed_one": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}.",
-    "trimmed_other": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}."
+    "trimmed_other": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}.",
+    "repairedEntry": "{{area}}, {{date}}: nicht plausibel und entfernt: {{what}}. Alles andere ist erhalten.",
+    "repairedDay": "Testtag «{{name}}»: Die Temperatur {{value}} °C war nicht plausibel und wurde entfernt. Bitte nachtragen; alles andere ist erhalten.",
+    "repairedResults_one": "{{count}} Messwert vom Testtag: Die Temperatur {{value}} °C war nicht plausibel und wurde entfernt. Der Messwert ist erhalten.",
+    "repairedResults_other": "{{count}} Messwerte vom Testtag: Die Temperatur {{value}} °C war nicht plausibel und wurde entfernt. Die Messwerte sind erhalten."
   },
   "sync": {
     "title": "Abgleich mit dem Konto",
@@ -5270,7 +5263,8 @@
       "done": "Gesichert: {{title}}",
       "body": "Beendet und mit {{min}} min ins Trainingslog gesichert, im Tagebuch mit «RPE nicht erfasst». Trag die Anstrengung im Trainingslog nach, dann zählt die Einheit in die Belastung.",
       "bodyRated": "Beendet und mit {{min}} min ins Trainingslog gesichert, mit deiner Anstrengung.",
-      "note": "Von dir gesichert und beendet."
+      "note": "Von dir gesichert und beendet.",
+      "unread": "Nicht übernommen, weil keine gültige Zahl: {{sets}}."
     }
   },
   "search": {
@@ -7096,7 +7090,6 @@
     "emptyBody": "Absolviere den ersten Test, dann entsteht dein Leistungsprofil. Für Relativkraft und Perzentile brauchst du ausserdem Geschlecht, Geburtsdatum und Körpergewicht im Profil.",
     "completeProfile": "Profil vervollständigen",
     "overall": "Gesamtleistung",
-    "overallNote": "Belastbarkeit {{confidence}} %",
     "biggestChange": "Grösste Veränderung",
     "assessmentStatus": "Laufende Diagnostik",
     "plannedAhead": "vorgeschlagen",
@@ -7192,7 +7185,7 @@
   "analysisHome": {
     "eyebrow": "Analyse",
     "title": "Wo bin ich stark — und wo ist Potenzial?",
-    "intro": "Stärken, Potenzial, der nächste sinnvolle Test und das Performance-Profil je Sportart. Die vertiefte Auswertung — Belastbarkeit, Ausgewogenheit, Terminvergleich — steht darunter.",
+    "intro": "Stärken, Potenzial, der nächste sinnvolle Test und das Performance-Profil je Sportart. Die vertiefte Auswertung — Datenlage, Ausgewogenheit, Terminvergleich — steht darunter.",
     "recommendation": "Empfehlung",
     "reasonLabel": "Begründung",
     "profiles": "Performance-Profil",
@@ -7207,7 +7200,6 @@
   },
   "body": {
     "figureLabel": "Körperdarstellung mit hervorgehobenen Leistungsdimensionen",
-    "index": "Kydon-Index",
     "detail_population_one": "Aus {{count}} Test, verglichen mit trainierten Erwachsenen deines Alters und Geschlechts.",
     "detail_population_other": "Aus {{count}} Tests, verglichen mit trainierten Erwachsenen deines Alters und Geschlechts.",
     "detail_personalBest_one": "Aus {{count}} Test, gemessen an deiner bisherigen Bestleistung.",
@@ -7593,7 +7585,7 @@
     },
     "run_form_banister": {
       "formula": "Fitness: exponentiell gewichtetes Mittel mit Faktor 1/42; Ermüdung: mit 1/7; Form = Fitness − Ermüdung (beide Gewichte 1); Start: Mittel der ersten 28 Tage",
-      "note": "Das Impuls-Antwort-Modell ist veröffentlicht. Diese Fassung setzt beide Gewichte auf 1 und die Zeitkonstanten auf die Praxiskonvention 42/7 Tage, statt sie je Athlet an Leistungen anzupassen — das ist die vereinfachte Form der Trainingspraxis, kein individuell bestimmtes Modell. Hellard et al. (2006) fanden selbst bei angepassten Modellen sehr weite Vertrauensbereiche der Parameter. Die Wortgrenzen der Form (−25, −10, +5, +15) sind eine Festlegung dieser App. Angezeigt erst ab 28 Tagen Verlauf (eigene Grenze). Ist einer der letzten 35 Tage ungeklärt, zeigt die App keine Form und keine Zunahme. Die 35 Tage sind eine eigene Festlegung: Bei 42 Tagen Zeitkonstante wirkt eine ältere Lücke noch zu rund 43 % nach. Gegenrechnung (Festlegung dieser App): Sind Tage ohne Angabe im Verlauf, wird zusätzlich mit dem Schnitt der bekannten Tage gerechnet; ergibt das eine andere Einordnung, werden keine Zahlen gezeigt.",
+      "note": "Das Impuls-Antwort-Modell ist veröffentlicht. Diese Fassung setzt beide Gewichte auf 1 und die Zeitkonstanten auf die Praxiskonvention 42/7 Tage, statt sie je Athlet an Leistungen anzupassen — das ist die vereinfachte Form der Trainingspraxis, kein individuell bestimmtes Modell. Hellard et al. (2006) fanden selbst bei angepassten Modellen sehr weite Vertrauensbereiche der Parameter. Die Wortgrenzen der Form (−25, −10, +5, +15) sind eine Festlegung dieser App. Angezeigt erst ab 28 Tagen Verlauf (eigene Grenze). Ist einer der letzten 35 Tage ungeklärt, zeigt die App keine Form und keine Zunahme. Die 35 Tage sind eine eigene Festlegung: Bei 42 Tagen Zeitkonstante wirkt eine ältere Lücke noch zu rund 43 % nach. Gegenrechnung (Festlegung dieser App): Sind Tage ohne Angabe im Verlauf, wird zusätzlich mit dem Schnitt der bekannten Tage gerechnet; ergibt das eine andere Einordnung, werden keine Zahlen gezeigt. Der Startwert (Mittel der ersten 28 Tage) ist eine Festlegung dieser App, ohne Quelle. Bis Tag 84 ist die Form vorläufig; auch diese Grenze hat KYDON selbst gewählt.",
       "reference": "Banister et al. (1975), A systems model of training for athletic performance; Grenzen: Hellard et al. (2006), J Sports Sci 24(5):509–520"
     },
     "run_load": {
@@ -7643,7 +7635,7 @@
     },
     "typical_error_percent": {
       "formula": "s = √(Σ Differenz² / 2(n − 1)) aus aufeinanderfolgenden früheren Messungen, in Prozent des Mittels; mehr als Schwankung erst über t(0,975) · s · √(1 + 1/k) gegen das Mittel aus k früheren Messungen, mindestens ein Ableseschritt",
-      "note": "Hopkins bestimmt den typischen Fehler aus Wiederholungsmessungen ohne Training dazwischen. Hier stammt er aus dem Verlauf: ein einzelner Sprung vergrössert ihn, ein langsamer gleichmässiger Anstieg kaum. Die Schwelle ist eine Festlegung der App, nicht der Quelle; der t-Wert trägt der unsicheren Schätzung aus wenigen Messungen Rechnung. Ab vier früheren Messungen.",
+      "note": "Hopkins bestimmt den typischen Fehler aus Wiederholungsmessungen ohne Training dazwischen. Hier stammt er aus dem Verlauf: ein einzelner Sprung vergrössert ihn. Auch ein gleichmässiger Anstieg vergrössert ihn, umso mehr, je grösser die Schritte sind; das Urteil fällt dann vorsichtiger aus. Für so wenige Messungen einer Person ist kein Verfahren belegt. Die Schwelle ist eine Festlegung der App, nicht der Quelle; der t-Wert trägt der unsicheren Schätzung aus wenigen Messungen Rechnung. Ab vier früheren Messungen.",
       "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"
     },
     "run_volume_jump": {
@@ -7652,7 +7644,7 @@
     },
     "run_taper_projection": {
       "formula": "Ab 14 Tagen vor dem Rennen Last 55 % der mittleren Tageslast der letzten 28 Tage, Formmodell wie run_form_banister",
-      "note": "Bosquet: zwei Wochen, Umfang um 41–60 % gesenkt, Intensität gehalten. Die Absenkung in einem Schritt statt exponentiell ist eine Vereinfachung dieser App; die Zahl ist eine Modellprojektion, keine Vorgabe. Wird zurzeit auf keinem Bildschirm angezeigt.",
+      "note": "Bosquet: zwei Wochen, Umfang um 41–60 % gesenkt, Intensität gehalten. Die Absenkung in einem Schritt statt exponentiell ist eine Vereinfachung dieser App; die Zahl ist eine Modellprojektion, keine Vorgabe. Wird zurzeit auf keinem Bildschirm angezeigt. KYDON-Regel: Gerechnet wird bis zum Vortag; die Last am Renntag zählt nicht.",
       "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
     },
     "lactate_threshold_4mmol": {
@@ -7661,7 +7653,7 @@
       "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"
     },
     "e1rm_block_compare": {
-      "formula": "Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (grössere von zwei Streuungen, je Block höchstens vier Tage angerechnet), mindestens eine Wiederholung",
+      "formula": "Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (grössere von zwei Streuungen, je Block höchstens vier Tage angerechnet), mindestens ein Dreissigstel des früheren Blockmittels, etwas mehr als eine Wiederholung",
       "note": "KYDON-Regel, nicht wissenschaftlich geprüft. Fenster und Mindestzahl der Trainingstage (vier früher, zwei zuletzt) sind Festlegungen der App. Die Deckelung auf vier Tage berücksichtigt, dass benachbarte Tage zusammenhängen. Hängen benachbarte Tage stark zusammen, sind Fehlalarme trotzdem häufiger; die Deckelung mildert das nur."
     },
     "hrv_artifact_rule": {
@@ -7735,7 +7727,7 @@
     },
     "cs_intensity_domains": {
       "formula": "moderat bis 82,3 % CS, schwer bis CS, darüber sehr schwer",
-      "note": "Belegt sind nur diese zwei Grenzen. Feste Zonen in Prozent der CS (z. B. 65/76/87/96/102/112 %) sind nicht publiziert.",
+      "note": "Belegt sind nur diese zwei Grenzen. Die erste ist eine Schätzung aus Gruppenmitteln: Bei einzelnen Personen kann sie deutlich anders liegen; genauer ist ein Test. Für feinere feste Zonen in Prozent der CS hat KYDON keine Quelle gefunden.",
       "reference": "Hunter et al. (2024); Poole et al. (2016)"
     },
     "vo2max_ml_kg_min": {
@@ -7838,7 +7830,8 @@
     "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die Testtermine 12, 6 und 2 Wochen vor dem Wettkampf sind ein Vorschlag."
   },
   "sportModule": {
-    "criticalSpeedRuns": "Hier zählen nur 1,5 Meilen, 2 Meilen, 5 km und Cooper. Der Critical-Speed-Test und der 3-Minuten-Test zeigen ihren eigenen Wert beim Test."
+    "criticalSpeedRuns": "Hier zählen nur 1,5 Meilen, 2 Meilen, 5 km und Cooper. Der Critical-Speed-Test und der 3-Minuten-Test zeigen ihren eigenen Wert beim Test.",
+    "eurNoMethod": "CMJ/SJ: Messverfahren nicht angegeben, deshalb kein Verhältnis."
   },
   "caveat": {
     "noTransitions": "Ohne Wechselzeit: Die Gesamtzeit enthält nur Läufe und Stationen.",
@@ -7870,6 +7863,20 @@
     "startForm": {
       "1": "Andere Ausführung",
       "2": "Dreipunktstart, 30 s Pause"
+    },
+    "loadBasis": {
+      "1": "Je Hand",
+      "2": "Beide Hände zusammen"
+    },
+    "strokeUnit": {
+      "1": "Jeder Armzug",
+      "2": "Ganzer Zyklus (links und rechts)"
+    },
+    "squatExercise": {
+      "1": "Kniebeuge hinten (Langhantel)",
+      "2": "Frontkniebeuge",
+      "3": "Goblet-Kniebeuge",
+      "4": "Andere Kniebeuge"
     }
   },
   "quality": {
@@ -7880,7 +7887,9 @@
     "climbOverDistance": "Mehr Höhenmeter als Strecke ist nicht möglich. Prüfe beide Angaben; ohne Vergleich.",
     "rsiNoHeight": "Flugzeit oder Sprunghöhe fehlt. Ohne eine der beiden gibt es keinen Reaktivkraftindex.",
     "repsFirst30": "In den ersten 30 s stehen mehr Wiederholungen als insgesamt. Prüfe beide Zahlen.",
-    "fvPair": "Zusatzlast und Sprunghöhe gehören zusammen. Mit nur einer Angabe zählt dieser Sprung nicht."
+    "fvPair": "Zusatzlast und Sprunghöhe gehören zusammen. Mit nur einer Angabe zählt dieser Sprung nicht.",
+    "exerciseUnknown": "Kniebeuge- oder Drückübung nicht angegeben oder «andere»: Die Summe wird mit nichts verglichen.",
+    "aborted": "Der Versuch wurde abgebrochen."
   },
   "metrics": {
     "peakForceWeakerN": "Kraft der schwächeren Seite",
@@ -7963,6 +7972,28 @@
     "taaaKicks5": "Tritte im Intervall 5",
     "taaaKicks6": "Tritte im Intervall 6",
     "runDistance": "Gelaufene Strecke",
-    "startForm": "Start und Pausen"
+    "startForm": "Start und Pausen",
+    "loadBasis": "Zählweise des Gewichts",
+    "strokeUnit": "Zählweise der Züge",
+    "squatExercise": "Kniebeugevariante"
+  },
+  "gaps": {
+    "unmeasured": "{{test}}: noch nicht gemessen.",
+    "unusable": "{{test}}: gemessen, aber nicht verwertbar. {{reason}}",
+    "otherProcedure": "{{test}}: frühere Messungen liefen nach einem anderen Verfahren. Wiederhole den Test im gleichen Verfahren.",
+    "noRepeat": "{{test}}: an einem Tag gemessen. Eine zweite Messung an einem anderen Tag fehlt.",
+    "stale": "{{test}}: letzte Messung vor {{days}} Tagen, Grenze {{max}} Tage.",
+    "noScatter": "{{test}}: wie stark der Wert von Tag zu Tag schwankt, ist noch unbekannt.",
+    "noGroup": "{{test}}: keine passende Vergleichsgruppe.",
+    "repeat": "Wiederholung vom {{date}}, {{age}}.",
+    "ageDays_one": "{{count}} Tag alt",
+    "ageDays_other": "{{count}} Tage alt",
+    "ageMonths_one": "{{count}} Monat alt",
+    "ageMonths_other": "{{count}} Monate alt"
+  },
+  "basis": {
+    "title": "Datenlage",
+    "core": "{{measured}} von {{total}} Kerntests in den letzten {{months}} Monaten gemessen.",
+    "rules": "Die Grenzen (zwei verschiedene Tage, die jüngere Messung höchstens 120 Tage alt, je Test anpassbar) sind KYDON-Regeln ohne wissenschaftliche Quelle."
   }
 }

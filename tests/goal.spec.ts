@@ -118,3 +118,24 @@ test.describe('Zielwerte', () => {
     await expect(page.getByRole('button', { name: 'Ziel setzen' })).toBeVisible()
   })
 })
+
+test('die Testseite zeigt das Ziel neben der Entwicklung und lässt es setzen', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const at = new Date().toISOString()
+    data.athletes[0].results = [{ id: 'z1', testSlug: 'plank_hold', performedAt: at, createdAt: at, values: { durationSeconds: 90 }, metrics: {}, score: 90 }]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.setViewportSize({ width: 320, height: 693 })
+  await page.goto('/tests/plank_hold/details')
+  await expect(page.getByRole('button', { name: 'Ziel setzen' })).toBeVisible()
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    data.athletes[0].profile.testGoals = { plank_hold: 120 }
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.reload()
+  await expect(page.getByTestId('goal-state')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
+})

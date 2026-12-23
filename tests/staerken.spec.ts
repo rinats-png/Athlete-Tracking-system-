@@ -127,7 +127,14 @@ test('eine Norm allein gibt keinen Trainingsschwerpunkt', () => {
     const results = [{ ...r('sprint_30m', '2026-04-20', 4.9), values: { durationSeconds: 4.9 } } as StoredResult]
     const p = staerkenProfil({ profile: profile(), results }, asOf)
     expect(p.moeglichkeiten.map((a) => a.grundlage)).toEqual(['vergleich'])
-    const rec = recommendations(results, { sex: 'male', birthDate: '1996-01-01' }, asOf, 'live').filter((x) => x.kind === 'address_limiter')
+    const rec = recommendations(results, { sex: 'male', birthDate: '1996-01-01' }, asOf, 'preview').filter((x) => x.kind === 'address_limiter')
     expect(rec.map((x) => [x.values.context, x.emphasis])).toEqual([['vergleich', null]])
   })
+})
+
+test('ein offenes Ziel behält den Schwerpunkt, auch wenn der Rückgang zuerst steht', () => {
+  const results = (['01-20', '02-10', '03-01', '03-20', '04-01'] as const).map((d, i) => r('back_squat_1rm', `2026-${d}`, [150, 151, 149, 150, 151][i])).concat(r('back_squat_1rm', '2026-04-20', 120))
+  const rec = recommendations(results, { sex: 'male', birthDate: '1996-01-01', testGoals: { back_squat_1rm: 180 } } as never, asOf, 'preview').filter((x) => x.kind === 'address_limiter')
+  expect(rec.map((x) => x.values.context)).toEqual(['entwicklung'])
+  expect(rec[0].emphasis).not.toBeNull()
 })

@@ -1,10 +1,12 @@
 import { comparableResults, deviceStated } from '@/domain/change'
+import { basisSummary, type BasisSummary } from '@/domain/performanceView'
+import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { activeFocuses } from '@/domain/trainingFocus'
 import { radarProfile } from '@/lib/scoring'
 import { performanceScore } from '@/domain/performanceScore'
-import { confidenceScore, testTrend } from '@/domain/analytics'
+import { testTrend } from '@/domain/analytics'
 import { moeglichkeitTests, type Moeglichkeit } from '@/domain/staerken'
 import { nextAssessment } from '@/domain/insights'
 import type { AthleteData, StoredAthlete } from '@/lib/store/localStore'
@@ -30,8 +32,8 @@ export interface AthleteRow {
   name: string
   /** Gesamtindex über die belegten Achsen. Null ohne Messungen. */
   overall: number | null
-  /** Belastbarkeit des Profils in Prozent. */
-  confidence: number
+  /** Zählbare Datenlage; `thinGap` nennt, warum der Hinweis erscheint. */
+  basis: BasisSummary
   /** Belegte Veränderungen über alle Tests mit Verlauf (Urteil aus change.ts). */
   trend: TrendCounts
   /** Tests, deren Verlauf ausserhalb des Messfehlers fällt. */
@@ -51,18 +53,6 @@ export interface AthleteRow {
   /** Warum diese Person Aufmerksamkeit braucht. Leer = alles im Lot. */
   attention: AttentionReason[]
 }
-
-/**
- * Unterhalb dieser Belastbarkeit ist ein Profil zu dünn für Aussagen.
- *
- * 60 und nicht 40: die Belastbarkeit setzt sich aus vier gleich gewichteten
- * Anteilen zusammen, von denen zwei (Aktualität und Qualität) bei einer
- * einzigen frischen Messung schon voll ausschlagen. Eine einzelne Messung
- * kommt damit auf 58 — ein Wert, der für eine Aussage nicht reicht, aber
- * über einer 40er-Schwelle läge. Die Schwelle sitzt deshalb so, dass
- * mindestens zwei der vier Anteile stimmen müssen.
- */
-export const THIN_DATA_CONFIDENCE = 60
 
 function toView(athlete: StoredAthlete): AthleteData {
   return {
@@ -125,13 +115,14 @@ export function trendCounts(data: AthleteData): TrendCounts {
 export function athleteRows(
   athletes: StoredAthlete[],
   asOf: Date = new Date(),
+  maxAge?: MaxAgeSettings,
 ): AthleteRow[] {
   const names = athleteNames(athletes)
   return teamRoster(athletes)
     .map((athlete): AthleteRow => {
       const data = toView(athlete)
       const axes = radarProfile(data.results, 'population', asOf, data.profile.disciplineId, ratingContextOf(data.profile))
-      const confidence = confidenceScore(data.results, asOf, data.profile).score
+      const basis = basisSummary(data.profile.disciplineId, data.results, ratingContextOf(data.profile), asOf, maxAge)
       const trend = trendCounts(data)
       const declining = decliningTests(data)
       const moeglichkeiten = moeglichkeitTests(athlete, asOf)
@@ -152,14 +143,14 @@ export function athleteRows(
       else {
         if (next.overdue) attention.push('overdue')
         if (declining.length > 0) attention.push('declining')
-        if (confidence < THIN_DATA_CONFIDENCE) attention.push('thin_data')
+        if (basis.thinGap) attention.push('thin_data')
       }
 
       return {
         id: athlete.id,
         name: names.get(athlete.id) ?? '',
         overall: performanceScore(axes).value,
-        confidence,
+        basis,
         trend,
         declining,
         moeglichkeiten,

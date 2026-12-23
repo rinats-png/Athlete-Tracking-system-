@@ -8,8 +8,8 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { adviceMode } from '@/lib/adviceMode'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { computeRunMetrics, raceOutlook, shiftDay, weekStart, zoneBounds, type RaceKey, type RunMetrics } from '@/domain/runMetrics'
-import { findFinding, findInsights, type Insight } from '@/domain/runFinding'
+import { computeRunMetrics, raceOutlook, FORM_SETTLED_DAYS, shiftDay, weekStart, zoneBounds, type RaceKey, type RunMetrics } from '@/domain/runMetrics'
+import { findFinding, findInsights, isFormNumber, type Insight } from '@/domain/runFinding'
 import { forecastWindow, msToKmh, type Place, type RaceWeather } from '@/domain/raceWeather'
 import { findPlaces, METEO_ATTRIBUTION, raceDayWeather, raceWeatherEnabled } from '@/lib/openMeteo'
 import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
@@ -90,7 +90,10 @@ function FindingPanel({ m }: { m: RunMetrics }) {
         </div>
         <h2 className="mt-3 font-display text-[28px] font-semibold leading-[1.02] tracking-[0.02em]">
           {t(`runs.finding.${f.kind}.lead`)} <span className="whitespace-nowrap text-accent-text">{t(`runs.finding.${f.kind}.accent`)}</span>
+          {/* Beruht die Aussage selbst auf der Form, steht der Vorbehalt in der Aussage. */}
+          {f.kind === 'overload' && f.earlyDay != null && <span data-testid="finding-early" className="text-ink-secondary"> · {t('runs.dash.form.early')}</span>}
         </h2>
+        <FormEarly day={f.earlyDay} />
         <p className="mt-2 text-[14px] text-ink-secondary">{t(f.kind === 'steady' && f.params.weeks === 0 ? 'runs.finding.steady.textNoWeek' : `runs.finding.${f.kind}.text`, f.params)}</p>
       </div>
       <div className="mt-3 grid grid-cols-3 gap-2 px-4 pb-4">
@@ -100,7 +103,7 @@ function FindingPanel({ m }: { m: RunMetrics }) {
               {formatNumber(n.value, locale, Number.isInteger(n.value) ? 0 : 1)}
               {n.unit ? <span className="ml-1 text-[11px] text-ink-muted">{n.unit}</span> : null}
             </p>
-            <p className="text-[11px] text-ink-muted">{t(`runs.finding.num.${n.key}`)}</p>
+            <p className="text-[11px] text-ink-muted">{t(`runs.finding.num.${n.key}`)}{f.earlyDay != null && isFormNumber(n.key) && <> · {t('runs.dash.form.early')}</>}</p>
           </div>
         ))}
       </div>
@@ -110,6 +113,17 @@ function FindingPanel({ m }: { m: RunMetrics }) {
 }
 
 // --- Form ---------------------------------------------------------------------------
+
+/** Bis Tag 84 wirkt der geschätzte Startwert nach: der Hinweis steht überall, wo die Form steht. */
+function FormEarly({ day }: { day: number | null }) {
+  const { t } = useTranslation()
+  if (day == null) return null
+  return (
+    <p data-testid="form-early" className="mt-2 text-[12px] leading-relaxed text-ink-secondary">
+      {t('runs.dash.form.earlyNote', { day, end: FORM_SETTLED_DAYS + 1 })}
+    </p>
+  )
+}
 
 function FormPanel({ m }: { m: RunMetrics }) {
   const { t } = useTranslation()
@@ -151,8 +165,9 @@ function FormPanel({ m }: { m: RunMetrics }) {
       <div className="px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <p className="readout text-[44px] font-light leading-none">{sign(m.form.value)}</p>
-          <span className="rounded-pill bg-accent-quiet px-3 py-1 font-display text-[12px] font-semibold text-accent-text">{t(`runs.dash.form.words.${word}`)}</span>
+          <span className="rounded-pill bg-accent-quiet px-3 py-1 font-display text-[12px] font-semibold text-accent-text">{t(`runs.dash.form.words.${word}`)}{m.form.earlyDay != null && <> · {t('runs.dash.form.early')}</>}</span>
         </div>
+        <FormEarly day={m.form.earlyDay} />
         <div className="relative mt-4" aria-hidden>
           <div className="flex gap-1">
             {[0, 1, 2, 3, 4].map((i) => (

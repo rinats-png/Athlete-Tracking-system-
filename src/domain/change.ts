@@ -23,8 +23,9 @@ import { studentT975, studentT975At } from '@/domain/studentT'
  *     t(0,975; df) · s · √(1 + 1/k),  mindestens über einem Ableseschritt.
  *
  *   s   Streuung EINER Messung, aus den Differenzen aufeinanderfolgender
- *       früherer Messungen: √(Σd² / 2(n−1)). Ein langsamer Anstieg über
- *       Monate vergrössert sie kaum, anders als die Streuung um das Mittel.
+ *       früherer Messungen: √(Σd² / 2(n−1)). Ein gleichmässiger Anstieg
+ *       vergrössert sie ebenfalls (je grösser die Schritte, desto mehr), aber
+ *       weniger als die Streuung um das Mittel.
  *   df  Freiheitsgrade dieser Schätzung, 2(n−1)²/(3n−4): benachbarte
  *       Differenzen teilen sich eine Messung und zählen deshalb nicht voll.
  *   t   statt 1,96, weil s selbst nur aus wenigen Werten geschätzt ist.

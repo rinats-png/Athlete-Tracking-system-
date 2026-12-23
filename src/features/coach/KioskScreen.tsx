@@ -1,3 +1,4 @@
+import { focusUnreadable } from '@/lib/focusUnreadable'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
@@ -109,6 +110,7 @@ export function KioskScreen() {
   }
 
   const save = () => {
+    if (focusUnreadable()) return
     if (!test || !selectedAthlete || !preview) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
     const measured = { ...preview, values: { ...preview.values, ...variantValues(slug, variant) } }

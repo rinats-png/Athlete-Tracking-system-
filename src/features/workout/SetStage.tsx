@@ -46,8 +46,9 @@ export function SetStage({ safety = null, name, order, ofParts, setN, setOf, don
   kindLabel: string | null
   /** Bild der aktuellen Übung oder ein neutrales Sportbild — nie eine andere Übung (A7). */
   image: string
-  big: { field: Field; value: number | null }
-  small: { field: Field; value: number | null } | null
+  /** `raw`: Unlesbares wörtlich («90kg»), statt einer Zahl. */
+  big: { field: Field; value: number | null; raw?: string }
+  small: { field: Field; value: number | null; raw?: string } | null
   step: Record<Field, number>
   last: string | null
   nextName: string | null
@@ -72,7 +73,7 @@ export function SetStage({ safety = null, name, order, ofParts, setN, setOf, don
   const dark = resolved === 'dark'
   const smallButton = small && (
     <button type="button" onClick={() => setOnSmall(!onSmall)} aria-pressed={onSmall} aria-label={t('workout.focus.adjust', { field: t(`setlog.f.${small.field}`) })} data-testid={`setlog-stage-${small.field}`} className={cn('readout inline-flex min-h-12 min-w-12 items-baseline justify-center gap-1 rounded-[var(--radius-sm)] px-1.5 text-[22px] leading-none font-semibold tabular-nums text-ink', onSmall ? 'kt-picked' : 'bg-transparent')}>
-      {small.value != null ? num(small.value) : '–'}
+      {small.raw ?? (small.value != null ? num(small.value) : '–')}
       <span className="text-[13px] font-normal text-ink-secondary">{unit(small.field) || t(`setlog.f.${small.field}`)}</span>
     </button>
   )
@@ -109,7 +110,7 @@ export function SetStage({ safety = null, name, order, ofParts, setN, setOf, don
           {kindLabel && <span className={LAND_HIDE}>{` · ${kindLabel}`}</span>}
         </p>
         <p className={cn('k-value mt-1 min-w-[1.2em] text-ink', onSmall && small && 'opacity-55', LAND_BIG)} data-testid={`setlog-stage-${big.field}`}>
-          {big.value != null ? num(big.value) : '–'}
+          {big.raw ?? (big.value != null ? num(big.value) : '–')}
           {unit(big.field) && <span className="ml-1 text-[0.32em] text-ink-secondary">{unit(big.field)}</span>}
         </p>
         <p className="mt-1 text-[15px] font-medium text-ink-secondary">{t(`setlog.f.${big.field}`)}</p>
@@ -138,7 +139,7 @@ export function SetStage({ safety = null, name, order, ofParts, setN, setOf, don
                 <div className={cn('grid min-w-0 flex-1 items-center', small ? 'grid-cols-3' : 'grid-cols-2')}>
                   <div className="kt-stat">
                     <span className="kt-stat-label"><Repeat size={13} aria-hidden />{t(`setlog.f.${big.field}`)}</span>
-                    <span className="kt-stat-value">{target ? target.split(' · ')[0] : big.value != null ? num(big.value) : '–'}</span>
+                    <span className="kt-stat-value">{target ? target.split(' · ')[0] : (big.raw ?? (big.value != null ? num(big.value) : '–'))}</span>
                   </div>
                   {small && (
                     <div className="kt-stat">

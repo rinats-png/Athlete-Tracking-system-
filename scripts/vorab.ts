@@ -9,6 +9,9 @@ import { APP_LOCALES } from '../src/i18n/locales'
  *
  * `async`: sie beschleunigt nur und darf den Start nie aufhalten (Befund LZ-1).
  *
+ * `fetch` statt `modulepreload`: ein gescheitertes merkt sich der Browser bis zum
+ * Neuladen, und die Sprache käme nicht mehr an (`src/lib/bausteine.ts`).
+ *
  * Eine eigene Datei statt Zeilen im HTML: die Inhaltsrichtlinie erlaubt keine
  * Inline-Skripte, und welche Teile gebraucht werden, weiss erst das Gerät.
  */
@@ -52,7 +55,7 @@ if(l==='no'||l==='nn')l='nb'
 if(!S[l])l='de'
 var u=S[l]
 if((localStorage.getItem('kydon.data.v1')||'').indexOf('"role":"coach"')>=0)u=u.concat(T)
-u.forEach(function(f){var e=document.createElement('link');e.rel='modulepreload';e.crossOrigin='';e.href='/'+f;document.head.appendChild(e)})
+u.forEach(function(f){fetch('/'+f).then(function(r){return r.blob()}).catch(function(){})})
 }catch(e){}})()
 `,
       })

@@ -1,6 +1,6 @@
 import type { TestField } from '@/data/testCatalog'
-import { VARIANT_ONLY_WITH, VARIANT_CODES, type VariantKey, VARIANT_NOT_SEPARATING } from '@/data/testVariants'
-import { variantFieldsOf, type Measured } from './testVariants'
+import { VARIANT_ASKED_WHEN, VARIANT_ONLY_WITH, VARIANT_CODES, type VariantKey, VARIANT_NOT_SEPARATING } from '@/data/testVariants'
+import { comparedVariant, variantFieldsOf, type Measured } from './testVariants'
 
 /** Teil von `testVariants.ts`, den der Start nicht braucht. Hier direkt einbinden. */
 
@@ -8,6 +8,7 @@ import { variantFieldsOf, type Measured } from './testVariants'
 export const askedVariantFields = (testSlug: string, values: Record<string, number | null | undefined>): TestField[] =>
   variantFieldsOf(testSlug).filter(({ key }) => {
     const only = VARIANT_ONLY_WITH[key]
+    if (VARIANT_ASKED_WHEN[key]?.(values) === false) return false
     return !only || only.values.includes(values[only.key] ?? NaN)
   })
 
@@ -45,7 +46,7 @@ export function parseVariants(testSlug: string, text: string): Record<string, nu
 
 /** Gleicher Text = gleiche Variante; unbekannt ist nur sich selbst gleich. */
 export const variantKeyOf = (result: Measured): string =>
-  variantFieldsOf(result.testSlug).filter(({ key }) => !VARIANT_NOT_SEPARATING.has(key)).map(({ key }) => result.values?.[key] ?? '').join('/')
+  variantFieldsOf(result.testSlug).filter(({ key }) => !VARIANT_NOT_SEPARATING.has(key)).map(({ key }) => comparedVariant(result.values ?? {}, key) ?? '').join('/')
 
 /** Die Varianten dieses Tests aus einer Wertemenge, für Stationen mit einer Wahl für alle. */
 export const variantValues = (testSlug: string, values: Record<string, number | null>): Record<string, number> =>

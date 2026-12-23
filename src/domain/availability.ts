@@ -1,10 +1,11 @@
 import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
-import { readinessScore } from '@/domain/readiness'
+import { answeredKey, readinessScore } from '@/domain/readiness'
 import { radarProfile } from '@/lib/scoring'
 import { moeglichkeitTests, type Moeglichkeit } from '@/domain/staerken'
 import { requirementGap } from '@/domain/requirementGap'
 import type { StoredAthlete } from '@/lib/store/localStore'
+import type { AxisBasis } from '@/types/domain'
 import { localDay, resultDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
@@ -31,7 +32,7 @@ export interface AvailabilitySignal {
   athleteId: string
   name: string
   status: AvailabilityStatus
-  /** Der jüngste Wert, 0–100. */
+  /** Der jüngste Wert, 0–100. Nur für Reihenfolge und Signal; keine Anzeige. */
   latest: number | null
   /** Median der Werte davor. */
   baseline: number | null
@@ -55,6 +56,8 @@ export interface NewcomerSignal {
   axesUnrated: number
   /** Die Achse mit dem grössten Hebel gegenüber der Anforderung, falls einreihbar. */
   leverAxisId: string | null
+  /** Vergleichsgruppe des Hebels; er wird nie ohne sie genannt. */
+  leverGroup: AxisBasis['label'] | null
   /** Die Achse, die gegenüber den übrigen abfällt, falls auffällig. */
   moeglichkeiten: Moeglichkeit[]
 }
@@ -77,11 +80,13 @@ export function availabilitySignals(athletes: StoredAthlete[]): AvailabilitySign
   const names = athleteNames(athletes)
   return teamRoster(athletes)
     .map((athlete): AvailabilitySignal => {
-      const scored = athlete.assessments
+      const answered = athlete.assessments
         .filter((a) => a.readiness != null)
         .sort((a, b) => a.performedOn.localeCompare(b.performedOn))
-        .map((a) => ({ on: a.performedOn, score: readinessScore(a.readiness).score }))
-        .filter((e): e is { on: string; score: number } => e.score != null)
+        .map((a) => ({ on: a.performedOn, score: readinessScore(a.readiness).score, key: answeredKey(a.readiness) }))
+        .filter((e): e is { on: string; score: number; key: string } => e.score != null)
+      // Nur Termine mit denselben beantworteten Fragen wie der jüngste (KYDON-Regel).
+      const scored = answered.filter((e) => e.key === answered[answered.length - 1].key)
       const name = names.get(athlete.id) ?? ''
       if (scored.length < AVAILABILITY_MIN_POINTS) {
         return {
@@ -166,6 +171,7 @@ export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date
       axesTotal: axes.length,
       axesUnrated: unratedAxesBlocking(axes, 1),
       leverAxisId: gap.ranked[0]?.axisId ?? null,
+      leverGroup: gap.ranked[0]?.basis?.label ?? null,
       moeglichkeiten: moeglichkeitTests(athlete, asOf),
     })
   }
