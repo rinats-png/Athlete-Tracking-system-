@@ -1,5 +1,7 @@
 -- ENTWURF zu docs/sync/KORREKTURVORSCHLAG.md, Teil B. Nicht eingespielt, keine Migration.
 -- Setzt 20261222100000 und 20261222150000 voraus. Zweimal ausführbar.
+-- IMMER ZULETZT: Läuft 20261222100000 danach noch einmal, legt es lock_sync_revision ohne die Schutzzeile neu an.
+-- Dann diese Datei noch einmal ausführen (EINSPIELREIHENFOLGE.md).
 --
 -- B1  delete_person: Löschen einer Person samt Prüfung ihrer Trainings- und Gesundheitszeilen
 -- B2  späte Gesundheits- und Trainingszeilen leben nach der Löschung einer Person nicht wieder auf
