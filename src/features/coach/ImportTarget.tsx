@@ -1,3 +1,4 @@
+import { codeFirst } from './nameCode'
 import { useTranslation } from 'react-i18next'
 import { Panel } from '@/components/ui/Panel'
 import { useBilling } from '@/features/billing/BillingProvider'
@@ -38,7 +39,7 @@ export function ImportTarget() {
           {athletes
             .filter((a) => !a.archived || a.id === active.id)
             .map((a) => (
-              <option key={a.id} value={a.id}>{nameOf(a.id)}</option>
+              <option key={a.id} value={a.id}>{codeFirst(nameOf(a.id))}</option>
             ))}
         </select>
       </label>

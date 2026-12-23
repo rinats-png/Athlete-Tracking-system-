@@ -29,7 +29,7 @@ export function RosterFilter({ filter, className }: { filter: RosterFilterState;
             placeholder={t('coach.filter.search')}
             value={filter.query}
             onChange={(e) => filter.setQuery(e.target.value)}
-            className="min-h-11 min-w-0 flex-[1_1_10rem] border border-line bg-surface px-3 text-[16px]"
+            className="min-h-11 min-w-0 flex-[1_1_10rem] rounded-[14px] border border-line bg-surface px-3 text-[16px]"
             data-testid="roster-search"
           />
         )}
@@ -38,7 +38,7 @@ export function RosterFilter({ filter, className }: { filter: RosterFilterState;
             aria-label={t('coach.filter.sport')}
             value={filter.sport}
             onChange={(e) => filter.setSport(e.target.value)}
-            className="min-h-11 min-w-0 flex-[1_1_10rem] border border-line bg-surface px-2 text-[14px]"
+            className="min-h-11 min-w-0 flex-[1_1_10rem] rounded-[14px] border border-line bg-surface px-2 text-[14px]"
             data-testid="roster-sport"
           >
             <option value="">{t('coach.filter.allSports')}</option>

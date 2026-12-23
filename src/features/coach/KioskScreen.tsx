@@ -1,7 +1,15 @@
+import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
+import { useDraftMeta } from './useDraftMeta'
+import { SyncParams } from './SyncParams'
+import { draftKeyFor, writeDraftEntry } from './groupDraft'
+import { hasUnsaved, savedOnly } from './savedOnly'
+import { toAppLocale } from '@/i18n/locales'
+import { formatResultValue } from '@/lib/resultView'
+import { useDraftGuard } from './draftGuard'
 import { teamRoster } from '@/domain/athleteName'
-import { useMemo, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useBlocker, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Check, ChevronRight, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -13,7 +21,7 @@ import { consentStatus } from '@/domain/consent'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { isDay } from '@/domain/validation'
 import { attemptIssues, bestInputIndex, doneOnDay, kioskResult, kioskSupported, MAX_ATTEMPTS, nextOpen, type AttemptInput } from '@/domain/kiosk'
-import { formatNumber } from '@/lib/format'
+import { formatInputNumber, formatNumber, readInputNumber } from '@/lib/format'
 import { stationState, testDayFor, testDaysFor, withSkipped } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
 import { RosterFilter } from './RosterFilter'
@@ -38,18 +46,14 @@ import { localDay } from '@/domain/diary'
  * zum nächsten. Läuft ohne Netz; alles bleibt auf dem Gerät. Gespeichert wird
  * mit den Rohversuchen, ungültige bleiben stehen (nichts wird gelöscht).
  */
-const parse = (text: string): number | null => {
-  const n = Number(text.trim().replace(',', '.'))
-  return text.trim() !== '' && Number.isFinite(n) ? n : null
-}
-
 const blank = () => Array.from({ length: MAX_ATTEMPTS }, () => ({ text: '', valid: true }))
 
 export function KioskScreen() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { role, athletes, testDays, recordKioskResult, saveTestDay } = useAppData()
+  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked, unsavedResults, unsavedOf, discardUnsaved } = useAppData()
+  const confirmDraftLoss = useDraftGuard()
   const billing = useBilling()
   const [params] = useSearchParams()
   const [slug, setSlug] = useState(() => {
@@ -62,24 +66,61 @@ export function KioskScreen() {
   })
   const [selected, setSelected] = useState<string | null>(null)
   const [fields, setFields] = useState(blank)
-  /** Einmal je Station gewählt, gilt für alle; ohne Wahl bleibt es unbekannt. */
-  const [method, setMethod] = useState<string | null>(null)
-  /** Ebenso die Messvariante. */
-  const [variant, setVariant] = useState<Record<string, number | null>>({})
+  const [testDayId, setTestDayId] = useState(() => params.get('testtag'))
+  /** Einmal je Station gewählt, gilt für alle — auch die Wahl vom Testtag; ohne Wahl unbekannt. */
+  const [{ method, variant }, setMeta] = useDraftMeta(draftKeyFor(slug, day, testDayFor(testDays, day, slug, testDayId)?.id))
+  const setMethod = (next: string | null) => setMeta({ method: next, variant })
   const [flash, setFlash] = useState<string | null>(null)
   const nameOf = useAthleteNames()
 
   const test = slug ? getTest(slug) : undefined
-  const [testDayId, setTestDayId] = useState(() => params.get('testtag'))
   const dayPlans = testDaysFor(testDays, day, slug)
   const dayPlan = testDayFor(testDays, day, slug, testDayId)
   const roster = useMemo(() => {
-    return dayPlan ? athletes.filter((a) => !a.archived && dayPlan.athleteIds.includes(a.id)) : teamRoster(athletes)
+    return dayPlan ? dayPlan.athleteIds.flatMap((id) => athletes.find((a) => a.id === id && !a.archived) ?? []) : teamRoster(athletes)
   }, [athletes, dayPlan])
   const filter = useRosterFilter(roster, nameOf)
-  const done = useMemo(() => doneOnDay(roster, slug, day), [roster, slug, day])
+  const done = useMemo(() => doneOnDay(savedOnly(roster, unsavedResults), slug, day), [roster, slug, day, unsavedResults])
+  const [skipHeld, setSkipHeld] = useState(false)
+  // Zurück-Taste und Neuladen: Angefangenes geht nur nach Rückfrage.
+  const dirty = useRef(false)
+  const leave = useRef(() => {})
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty.current && currentLocation.pathname !== nextLocation.pathname)
+  useEffect(() => {
+    if (blocker.state !== 'blocked') return
+    if (window.confirm(t('kiosk.discard'))) {
+      leave.current()
+      blocker.proceed()
+    } else blocker.reset()
+  }, [blocker, t])
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if (dirty.current) event.preventDefault()
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [])
+  // Ein vorhandener Wert dieser Person (auch aus einem anderen Fenster) wird genannt.
+  const [seen, setSeen] = useState({ id: '', value: '' })
+  const [saveHeld, setSaveHeld] = useState(false)
+  useEffect(() => {
+    if (!saveHeld) return
+    const timer = setTimeout(() => setSaveHeld(false), 800)
+    return () => clearTimeout(timer)
+  }, [saveHeld])
   const order = useMemo(() => roster.map((a) => a.id), [roster])
   const selectedAthlete = roster.find((a) => a.id === selected) ?? null
+  const existing = selectedAthlete
+    ? savedOnly([selectedAthlete], unsavedResults)[0]
+        .results.filter((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
+        .map((r) => formatResultValue(r, locale))
+        .join(' · ')
+    : ''
+  if (seen.id !== (selectedAthlete?.id ?? '') || seen.value !== existing) {
+    // Erscheint er unter den Fingern, ist die Taste kurz gesperrt.
+    if (seen.id === selectedAthlete?.id && !seen.value && existing) setSaveHeld(true)
+    setSeen({ id: selectedAthlete?.id ?? '', value: existing })
+  }
   // Ausgelassene zählen nicht zum Nenner und werden nicht als nächste aufgerufen.
   const skipped = new Set(dayPlan ? roster.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
 
@@ -87,7 +128,24 @@ export function KioskScreen() {
     return <EmptyState title={t('group.soloTitle')} body={t('group.soloBody')} action={<Button asChild variant="primary" size="md"><Link to="/profil">{t('coachDash.switchMode')}</Link></Button>} />
   }
 
-  const inputs: AttemptInput[] = fields.map((f) => ({ value: parse(f.text), valid: f.valid }))
+  // Dieselbe Prüfung wie das Zahlenfeld: nie still umdeuten, nie still weglassen.
+  const locale2 = toAppLocale(i18n.resolvedLanguage)
+  const read = fields.map((f) => readInputNumber(f.text, locale2).value)
+  const unreadable = fields.map((f, i) => f.text.trim() !== '' && read[i] == null)
+  const inputs: AttemptInput[] = fields.map((f, i) => ({ value: read[i], valid: f.valid }))
+  const started = fields.some((f) => f.text.trim() !== '')
+  const discard = () => {
+    if (selectedAthlete) discardUnsaved(selectedAthlete.id, slug, day)
+  }
+  const confirmDiscard = () => {
+    const open = !!selectedAthlete && (started || unsavedOf(selectedAthlete.id, slug, day).length > 0)
+    if (open && !window.confirm(t('kiosk.discard'))) return false
+    discard()
+    dirty.current = false
+    return true
+  }
+  dirty.current = !!selectedAthlete && (started || hasUnsaved(selectedAthlete, slug, day, unsavedResults))
+  leave.current = discard
   const preview = slug ? kioskResult(slug, inputs) : null
   const bestIdx = slug ? bestInputIndex(slug, inputs) : -1
   const blocked = (a: (typeof roster)[number]) => !consentStatus(a).mayRecord || !billing.mayMeasure(a)
@@ -99,6 +157,7 @@ export function KioskScreen() {
   // Wer nach Sportart filtert, arbeitet diese Gruppe ab: «nächste offene» bleibt darin.
   const inSport = new Set(filter.sport ? roster.filter((a) => matchesRoster(a, '', '', filter.sport)).map((a) => a.id) : order)
   const callable = () => order.filter((id) => inSport.has(id) && !blocked(roster.find((a) => a.id === id)!))
+
   const hasNext = callable().some((id) => !done.has(id) && !skipped.has(id))
 
   const pick1 = (id: string) => {
@@ -108,11 +167,13 @@ export function KioskScreen() {
   }
 
   const save = () => {
-    if (!test || !selectedAthlete || !preview) return
+    if (!test || !selectedAthlete || !preview || unreadable.some(Boolean)) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
     const measured = { ...preview, values: { ...preview.values, ...variantValues(slug, variant) } }
     const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, measured, dayPlan?.conditions, method)
     if (!ok) return
+    // Der angefangene Wert aus Testtag oder Gruppentest ist damit überholt.
+    writeDraftEntry(draftKeyFor(slug, day, dayPlan?.id), selectedAthlete.id, null)
     const value = Object.values(preview.values)[0]
     setFlash(t('kiosk.saved', { name: nameOf(selectedAthlete.id), value: formatNumber(value, locale, 2), unit: test.primaryUnit }))
     const nowDone = new Set([...done, ...skipped]).add(selectedAthlete.id)
@@ -126,21 +187,30 @@ export function KioskScreen() {
   const toggleSkip = () => {
     if (!dayPlan || !selectedAthlete) return
     const skip = !skipped.has(selectedAthlete.id)
+    if (skip) {
+      // Einmal fragen: nach Feldern und Ungesichertem zusammen, sonst nach dem Entwurf.
+      const open = started || unsavedOf(selectedAthlete.id, slug, day).length > 0
+      if (open && !window.confirm(t('kiosk.discard'))) return
+      if (!confirmDraftLoss(day, [slug], selectedAthlete.id, dayPlan.id, open)) return
+    }
     saveTestDay(withSkipped(dayPlan, selectedAthlete.id, slug, skip))
+    // Ein Doppeltipp träfe schon die nächste Person oder die umbenannte Taste.
+    setSkipHeld(true)
+    setTimeout(() => setSkipHeld(false), 800)
     if (!skip) return
     setSelected(nextOpen(callable(), new Set([...done, ...skipped]).add(selectedAthlete.id), selectedAthlete.id))
     setFields(blank())
     setFlash(null)
   }
 
-  const exit = () => navigate(dayPlan ? `/trainer/testtag/${dayPlan.id}` : '/trainer/testtag')
+  const exit = () => confirmDiscard() && navigate(dayPlan ? `/trainer/testtag/${dayPlan.id}${slug ? `?station=${slug}` : ''}` : '/trainer/testtag')
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 pb-8 pt-[max(1rem,env(safe-area-inset-top))]" data-testid="kiosk">
       <header className="flex items-center justify-between gap-3 py-3">
         <div className="min-w-0">
-          <p className="label-tag">{t('kiosk.title')}</p>
-          <h1 className="truncate font-display text-[22px] leading-tight font-semibold">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</h1>
+          <p className="eyebrow">{t('kiosk.title')}</p>
+          <h1 className="font-display text-[22px] leading-tight font-bold [overflow-wrap:anywhere] hyphens-auto">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</h1>
         </div>
         <Button variant="outline" size="md" onClick={exit} data-testid="kiosk-exit">
           <X size={16} aria-hidden />
@@ -148,11 +218,18 @@ export function KioskScreen() {
         </Button>
       </header>
 
+      <SyncParams values={{ test: slug || null, tag: isDay(day) ? day : null, testtag: testDayId }} />
+      {storageBlocked && (
+        <p role="alert" data-testid="storage-blocked" className="mb-3 rounded-[14px] bg-critical/10 px-3 py-2 text-[14px]">
+          {t('storage.blocked')}
+        </p>
+      )}
+
       {!test && (
         <div className="space-y-3" data-testid="kiosk-setup">
           <label className="block">
             <span className="label-tag">{t('table.test')}</span>
-            <select className="mt-1 min-h-14 w-full border border-line bg-surface px-3 text-[16px]" value={slug} disabled={!isDay(day)} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
+            <select className="mt-1 h-14 rounded-[14px] border border-line-strong! bg-surface-raised px-3.5 text-[16px] w-full" value={slug} disabled={!isDay(day)} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
               <option value="">{t('group.chooseTest')}</option>
               {TEST_CATALOG.filter((e) => kioskSupported(e.slug)).map((e) => (
                 <option key={e.slug} value={e.slug}>{pick(e.name, locale)}</option>
@@ -161,7 +238,7 @@ export function KioskScreen() {
           </label>
           <label className="block">
             <span className="label-tag">{t('group.day')}</span>
-            <input type="date" className="mt-1 min-h-14 w-full border border-line bg-surface px-3 text-[16px]" value={day} onChange={(e) => setDay(e.target.value)} />
+            <input type="date" className="mt-1 h-14 rounded-[14px] border border-line-strong! bg-surface-raised px-3.5 text-[16px] w-full" value={day} onChange={(e) => setDay(e.target.value)} />
             {!isDay(day) && <span role="alert" className="mt-1 block text-[13px] text-critical">{t('validation.date')}</span>}
           </label>
           <p className="text-[12px] text-ink-muted">{t('kiosk.supportedNote')}</p>
@@ -175,7 +252,7 @@ export function KioskScreen() {
       {test && kioskSupported(slug) && (
         <>
           {/* Das Testbild als Band: erkennbar aus der Distanz, ohne Text. */}
-          <div className="relative mb-3 h-28 overflow-hidden rounded-xl" aria-hidden data-testid="kiosk-photo">
+          <div className="relative mb-3 h-28 overflow-hidden rounded-[24px]" aria-hidden data-testid="kiosk-photo">
             <img src={testImageUrl(slug) ?? AREA_IMAGES.testDay} alt="" decoding="async" className="size-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[color-mix(in_oklab,var(--k-ink)_55%,transparent)] to-transparent" />
           </div>
@@ -200,9 +277,9 @@ export function KioskScreen() {
           {roster.length === 0 && <p className="py-6 text-[15px] text-ink-secondary">{t('group.noAthletes')}</p>}
 
           {!selectedAthlete && roster.length > 0 && settled === roster.length && locked < roster.length && (
-            <div className="rounded-lg border border-line p-6 text-center" data-testid="kiosk-all-done">
+            <div className="deep-card p-6 text-center" data-testid="kiosk-all-done">
               <p className="font-display text-[26px] font-semibold">{t('kiosk.allDone')}</p>
-              <p className="mt-1 text-[14px] text-ink-secondary">{locked > 0 ? t('kiosk.allDoneLocked', { count: locked }) : t('kiosk.allDoneBody')}</p>
+              <p className="mt-1 text-[14px] text-[color:var(--k-deep-soft)]">{locked > 0 ? t('kiosk.allDoneLocked', { count: locked }) : t('kiosk.allDoneBody')}</p>
               <Button asChild variant="primary" size="lg" className="mt-4"><Link to={dayPlan ? `/trainer/gruppenbericht?testtag=${dayPlan.id}` : '/trainer/gruppenbericht'}>{t('kiosk.report')}</Link></Button>
             </div>
           )}
@@ -215,7 +292,7 @@ export function KioskScreen() {
 
           {!selectedAthlete && roster.length > 0 && variantFieldsOf(slug).length > 0 && (
             <div className="my-3">
-              <VariantFields slug={slug} values={variant} onChange={(changed) => setVariant((s) => ({ ...s, ...changed }))} />
+              <VariantFields slug={slug} values={variant} onChange={(changed) => setMeta({ method, variant: { ...variant, ...changed } })} />
             </div>
           )}
 
@@ -240,9 +317,9 @@ export function KioskScreen() {
                         disabled={isBlocked}
                         onClick={() => pick1(a.id)}
                         data-testid={`kiosk-athlete-${a.id}`}
-                        className={cn('flex min-h-16 w-full items-center gap-3 rounded-lg border px-4 text-left text-[17px]', isDone ? 'border-accent bg-accent-quiet' : 'border-line bg-surface', isBlocked && 'opacity-50')}
+                        className={cn('flex min-h-16 w-full items-center gap-3 rounded-[18px] border px-4 text-left text-[17px]', isDone ? 'border-accent bg-accent-quiet' : 'border-line bg-surface', isBlocked && 'opacity-50')}
                       >
-                        <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{nameOf(a.id)}</span>
+                        <span className="min-w-0 flex-1 py-1 [overflow-wrap:anywhere]"><PersonName name={nameOf(a.id)} /></span>
                         {isDone && <Check size={20} aria-hidden className="text-accent-text" />}
                         {isBlocked && <span className="text-[11px] text-ink-muted">{t('kiosk.blocked')}</span>}
                         {skipped.has(a.id) && <span className="text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
@@ -256,7 +333,7 @@ export function KioskScreen() {
 
           {selectedAthlete && (
             <section data-testid="kiosk-entry" aria-label={nameOf(selectedAthlete.id)}>
-              <p className="font-display text-[34px] leading-tight font-semibold [overflow-wrap:anywhere]" data-testid="kiosk-athlete-name">{nameOf(selectedAthlete.id)}</p>
+              <p className="font-display text-[34px] leading-tight font-semibold [overflow-wrap:anywhere]" data-testid="kiosk-athlete-name"><PersonName name={nameOf(selectedAthlete.id)} /></p>
               {methodChoicesFor(slug).length > 0 && (
                 <p className="mt-1 text-[14px] text-ink-secondary" data-testid="kiosk-method">
                   {t('protocol.method')}: {t(method ? `protocol.methods.${method}` : 'protocol.methodUnstated')}
@@ -271,9 +348,11 @@ export function KioskScreen() {
                 {fields.map((f, i) => {
                   const isBest = bestIdx === i
                   const invalid = !f.valid
-                  const issues = attemptIssues(slug, inputs[i])
+                  const issues = unreadable[i]
+                    ? [{ messageKey: 'validation.notANumber', values: { example: formatInputNumber(92.5, locale2) } }]
+                    : attemptIssues(slug, inputs[i])
                   return (
-                    <li key={i} className={cn('rounded-lg border p-3', isBest ? 'border-accent bg-accent-quiet' : 'border-line')} data-testid={`kiosk-attempt-${i + 1}`}>
+                    <li key={i} className={cn('rounded-[20px] border p-3', isBest ? 'border-accent bg-accent-quiet' : 'border-line')} data-testid={`kiosk-attempt-${i + 1}`}>
                       <div className="flex items-center justify-between">
                         <span className="label-tag">{t('kiosk.attempt', { n: i + 1 })}</span>
                         {isBest && <span className="inline-flex items-center gap-1 text-[12px] font-medium text-accent-text" data-testid="kiosk-best"><Check size={14} aria-hidden />{t('kiosk.best')}</span>}
@@ -287,15 +366,20 @@ export function KioskScreen() {
                           value={f.text}
                           aria-invalid={issues.length > 0 || undefined}
                           aria-describedby={issues.length > 0 ? `kiosk-fehler-${i + 1}` : undefined}
-                          onChange={(e) => setFields((cur) => cur.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))}
-                          className={cn('min-h-16 w-full min-w-0 flex-1 border border-line bg-surface px-4 text-[30px] readout', invalid && 'line-through opacity-60')}
+                          onChange={(e) => {
+                            const next = fields.map((x, j) => (j === i ? { ...x, text: e.target.value } : x))
+                            setFields(next)
+                            // Alles geleert: ein nicht gesicherter Wert ist verworfen.
+                            if (next.every((x) => x.text.trim() === '')) discard()
+                          }}
+                          className={cn('min-h-16 w-full min-w-0 flex-1 rounded-[14px] border border-line-strong! bg-surface-raised px-3.5 text-[30px] readout', invalid && 'line-through opacity-60')}
                           data-testid={`kiosk-input-${i + 1}`}
                         />
                         <button
                           type="button"
                           aria-pressed={invalid}
                           onClick={() => setFields((cur) => cur.map((x, j) => (j === i ? { ...x, valid: !x.valid } : x)))}
-                          className={cn('min-h-16 min-w-24 rounded-md border px-3 text-[14px]', invalid ? 'border-ink-secondary bg-surface-sunken' : 'border-line')}
+                          className={cn('min-h-16 min-w-24 rounded-[14px] border px-3 text-[14px]', invalid ? 'border-ink-secondary bg-surface-sunken' : 'border-line')}
                           data-testid={`kiosk-invalid-${i + 1}`}
                         >
                           {t('kiosk.markInvalid')}
@@ -310,16 +394,22 @@ export function KioskScreen() {
                   )
                 })}
               </ul>
+              {hasUnsaved(selectedAthlete, slug, day, unsavedResults) && (
+                <p role="alert" className="mt-3 text-[15px] font-semibold text-critical" data-testid="kiosk-save-failed">{t('testDay.notSaved')}</p>
+              )}
+              {existing && (
+                <p role="status" className="mt-3 text-[15px] font-semibold" data-testid="kiosk-existing">{t('kiosk.existing', { value: existing })}</p>
+              )}
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                <Button variant="primary" size="lg" className="min-h-16 text-[18px]" disabled={!preview} onClick={save} data-testid="kiosk-save">
-                  {t('kiosk.saveNext')}
+                <Button variant="primary" size="lg" className="min-h-16 text-[18px]" disabled={!preview || saveHeld || unreadable.some(Boolean)} onClick={save} data-testid="kiosk-save">
+                  {t(existing ? 'testDay.saveAgain' : 'kiosk.saveNext')}
                 </Button>
-                <Button variant="outline" size="lg" className="min-h-16" onClick={() => setSelected(null)} data-testid="kiosk-back">
+                <Button variant="outline" size="lg" className="min-h-16" onClick={() => confirmDiscard() && setSelected(null)} data-testid="kiosk-back">
                   {t('kiosk.backToList')}
                 </Button>
               </div>
               {dayPlan && !done.has(selectedAthlete.id) && (
-                <Button variant="ghost" size="lg" className="mt-2 min-h-16 w-full" onClick={toggleSkip} data-testid="kiosk-skip">
+                <Button variant="ghost" size="lg" className="mt-2 min-h-16 w-full" onClick={toggleSkip} disabled={skipHeld} data-testid="kiosk-skip">
                   {t(skipped.has(selectedAthlete.id) ? 'testDay.unskip' : 'testDay.skip')}
                 </Button>
               )}

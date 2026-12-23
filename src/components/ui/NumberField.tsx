@@ -64,7 +64,7 @@ export function NumberField({
           aria-describedby={errors.length > 0 ? errorId : undefined}
           onValue={onChange}
           className={cn(
-            'readout h-12 w-full bg-transparent px-3.5 text-[16px] outline-none',
+            'readout h-12 w-full min-w-0 bg-transparent px-3.5 text-[16px] outline-none',
             // 16 px verhindert den Auto-Zoom von iOS Safari beim Fokus.
           )}
         />

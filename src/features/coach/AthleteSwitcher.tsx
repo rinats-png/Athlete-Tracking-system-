@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
@@ -49,7 +50,9 @@ export function AthleteSwitcher() {
         className="flex min-h-11 w-full min-w-11 max-w-[46vw] items-center gap-1.5 rounded-pill border border-line bg-surface px-3 max-[359px]:px-2 text-[13px] transition-colors hover:bg-surface-sunken sm:max-w-none"
       >
         <Users size={14} className="shrink-0 text-ink-muted max-[359px]:hidden" aria-hidden />
-        <span className="min-w-0 truncate">{active ? label(active) : t('coach.unnamed')}</span>
+        <span className="min-w-0 text-left leading-tight">
+          <PersonName name={active ? label(active) : t('coach.unnamed')} clip />
+        </span>
         <ChevronDown size={14} className="shrink-0 text-ink-muted" aria-hidden />
       </button>
 
@@ -89,7 +92,7 @@ export function AthleteSwitcher() {
                       athlete.id === activeAthleteId ? 'text-accent-text' : 'invisible',
                     )}
                   />
-                  <span className="min-w-0 flex-1 truncate">{label(athlete)}</span>
+                  <span className="min-w-0 flex-1 py-1.5 [overflow-wrap:anywhere]"><PersonName name={label(athlete)} /></span>
                   <span className="shrink-0 text-[11px] text-ink-muted tabular-nums">
                     {athlete.results.length}
                   </span>

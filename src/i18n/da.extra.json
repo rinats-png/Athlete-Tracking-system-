@@ -169,7 +169,8 @@
       "print": "Udskriv rapport",
       "generated": "Oprettet den {{date}}",
       "medianHint": "Median frem for gennemsnit: en enkelt outlier flytter gennemsnittet."
-    }
+    },
+    "noVerdict": "Sorteret efter værdi, uden målefejl: en forskel siger ikke, hvem der er bedst."
   },
   "testDay": {
     "attendance": "Deltagelse",
@@ -240,7 +241,39 @@
     "skippedCount": "Sprunget over: {{count}}",
     "report": "Rapport for testdagen",
     "reportIntro": "Deltagelse og resultater pr. station.",
-    "reportHint": "Registreret tælles i forhold til de fremmødte uden dem, der sprang over. Median, bedste og svageste værdi gælder kun de målte."
+    "reportHint": "Registreret tælles i forhold til de fremmødte uden dem, der sprang over. Median, bedste og svageste værdi gælder kun de målte.",
+    "countMeasured_one": "{{count}} målt",
+    "countMeasured_other": "{{count}} målt",
+    "countOpen_one": "{{count}} åben",
+    "countOpen_other": "{{count}} åbne",
+    "countSkipped_one": "{{count}} sprunget over",
+    "countSkipped_other": "{{count}} sprunget over",
+    "countAbsent_one": "{{count}} fraværende",
+    "countAbsent_other": "{{count}} fraværende",
+    "stationN": "Station {{n}}",
+    "switchStation": "Skift station",
+    "entry": "Aktuel indtastning",
+    "valueLabel": "Værdi ({{unit}})",
+    "saveFor": "Gem for {{name}}",
+    "savedFor": "Gemt for {{name}}.",
+    "markAbsent": "Markér som fraværende",
+    "noneOpen": "Ingen mangler længere ved denne station.",
+    "results": "Resultater",
+    "colPerson": "Person",
+    "colValue": "Værdi",
+    "colStatus": "Status",
+    "savedState": "Gemt",
+    "enter": "Indtast",
+    "change": "Ændr",
+    "emptyTitle": "Planlæg din første testdag",
+    "noParticipants": "Ingen er valgt som deltager på denne testdag.",
+    "draftLoss": "Kassér den værdi, der ikke er gemt? {{values}}",
+    "unsavedState": "Ikke gemt",
+    "notSaved": "Ikke gemt: enhedens lager er fuldt. Indtastningen bliver stående, gem igen.",
+    "valueExists": "Der findes nu en værdi: {{value}}",
+    "saveAgain": "Gem som ekstra værdi",
+    "deleteConfirm": "Slet testdagen? Målingerne bliver hos atleterne.",
+    "deleteLoses": "Indtastninger, der ikke er gemt, går tabt: {{values}}"
   },
   "consent": {
     "title": "Samtykke",
@@ -477,7 +510,11 @@
     "noAthletes": "Der findes ingen atleter endnu. Du kan tilføje dem i trænerområdet.",
     "rowHint": "Tomme felter springes over — den, der var fraværende, får ingen værdi.",
     "unnamed": "unavngivet",
-    "save": "Gem {{count}} værdier",
+    "save_one": "Gem {{count}} værdi",
+    "save_other": "Gem {{count}} værdier",
+    "again_one": "{{count}} person har allerede en værdi i dag. Gem som ekstra værdi",
+    "again_other": "{{count}} personer har allerede en værdi i dag. Gem som ekstra værdier",
+    "measuredValue": "Målt: {{value}}",
     "progress": "{{filled}} af {{total}} indtastet",
     "result": "Gruppen ved denne station",
     "resultHint": "Median og spredning, ikke gennemsnittet.",
@@ -500,7 +537,10 @@
     "openFields_other": "Obligatoriske felter, der mangler: {{count}}",
     "otherRounds": "Andet eller manglende antal runder eller andre betingelser, ikke medregnet",
     "forRounds_one": "for {{count}} runde",
-    "forRounds_other": "for {{count}} runder"
+    "forRounds_other": "for {{count}} runder",
+    "againDay_one": "{{count}} person har allerede en værdi denne dag. Gem som ekstra værdi",
+    "againDay_other": "{{count}} personer har allerede en værdi denne dag. Gem som ekstra værdier",
+    "typedValue": "Indtastet: {{value}}"
   },
   "coachDash": {
     "intro": "Én række pr. atlet, sorteret efter hvem der kræver opmærksomhed. Listen skal sætte arbejdet, ikke alfabetet.",
@@ -3106,7 +3146,7 @@
       },
       "compare": {
         "title": "Sammenligning",
-        "body": "Atleter side om side, med målemetode og fejl."
+        "body": "Atleter side om side, hver værdi med dato."
       },
       "report": {
         "title": "Grupperapport",
@@ -3237,7 +3277,9 @@
     "saveNext": "Gem, næste atlet",
     "backToList": "Tilbage til listen",
     "rule": "Det bedste gyldige forsøg tæller. Ugyldige forsøg bliver gemt, men ikke vurderet.",
-    "offline": "Virker uden net. Der gemmes først på denne enhed og synkroniseres, så snart nettet er tilbage."
+    "offline": "Virker uden net. Der gemmes først på denne enhed og synkroniseres, så snart nettet er tilbage.",
+    "discard": "Kassér de indtastede forsøg?",
+    "existing": "Der er allerede en værdi denne dag: {{value}}"
   },
   "ask": {
     "eyebrow": "Spørgsmål",

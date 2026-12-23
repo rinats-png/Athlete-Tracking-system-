@@ -1479,3 +1479,20 @@ input[type='checkbox'] {
     font-size: 12px !important;
   }
 }
+
+/* Breite Tabellen (Audit 16): ein weicher Schatten am Rand zeigt, dass es
+   seitlich weitergeht (gesetzt von ScrollRegion). Ohne Deckfläche in einer
+   Flächenfarbe; die unteren Ecken erben die Kartenrundung. */
+.scroll-hint {
+  --scroll-shade: rgb(var(--shadow-hue) / 0.22);
+  --shade-left: transparent;
+  --shade-right: transparent;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  background:
+    radial-gradient(farthest-side at left, var(--shade-left), transparent) left / 16px 100% no-repeat,
+    radial-gradient(farthest-side at right, var(--shade-right), transparent) right / 16px 100% no-repeat;
+}
+.scroll-hint[data-more-left] { --shade-left: var(--scroll-shade); }
+.scroll-hint[data-more-right] { --shade-right: var(--scroll-shade); }
+@media print { .scroll-hint { background: none; padding-inline: 0; } }

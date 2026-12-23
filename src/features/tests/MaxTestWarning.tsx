@@ -14,7 +14,7 @@ export function MaxTestWarning({ test }: { test: TestDefinition | undefined }) {
   const hot = heatSensitive(test)
   if (!max && !hot) return null
   return (
-    <p role="note" className="mb-3 rounded-[var(--radius-md)] border border-line-strong px-4 py-3 text-[13px] leading-relaxed text-warning" data-testid="group-warning">
+    <p role="note" className="mb-3 rounded-[var(--radius-md)] border border-line-strong px-4 py-3 text-[13px] leading-relaxed text-warning max-[359px]:mb-2 max-[359px]:px-2.5 max-[359px]:py-2" data-testid="group-warning">
       {max && <span className="block">{t('prep.groupWarning')}</span>}
       {hot && <span className="mt-1 block">{t('prep.heat')}</span>}
     </p>

@@ -58,7 +58,7 @@ export function AppHeader({
       data-scrolled={scrolled || undefined}
       className={cn('sticky top-0 z-20 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow] duration-[var(--motion-fast)]', scrolled ? 'bg-[color-mix(in_oklab,var(--plane)_86%,transparent)] shadow-[0_1px_0_var(--line)] backdrop-blur-md' : 'bg-transparent')}
     >
-      <div className="mx-auto flex max-w-6xl items-center gap-3 py-2.5 lg:border-b lg:border-line lg:py-4 max-[359px]:gap-2 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] max-[359px]:pl-[max(0.75rem,env(safe-area-inset-left))] max-[359px]:pr-[max(0.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 lg:flex-nowrap py-2.5 lg:border-b lg:border-line lg:py-4 max-[359px]:gap-2 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] max-[359px]:pl-[max(0.75rem,env(safe-area-inset-left))] max-[359px]:pr-[max(0.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
         {/* Eine Marke für App und Einstieg: src/components/kydon/BrandMark.tsx.
             Beim Trainer weicht der Schriftzug unter 360 px dem Athletenwechsel. */}
         <BrandMark size={30} eng={items.some((i) => i.key === 'coachToday')} />

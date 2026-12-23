@@ -169,7 +169,8 @@
       "print": "Bericht drucken",
       "generated": "Erstellt am {{date}}",
       "medianHint": "Median statt Mittelwert: ein einzelner Ausreißer verschiebt den Mittelwert."
-    }
+    },
+    "noVerdict": "Nach Messwert sortiert, ohne Messfehler: Ein Unterschied sagt nicht, wer besser ist."
   },
   "testDay": {
     "attendance": "Teilnahme",
@@ -240,7 +241,39 @@
     "skippedCount": "Ausgelassen: {{count}}",
     "report": "Bericht zum Testtag",
     "reportIntro": "Teilnahme und Ergebnisse je Station.",
-    "reportHint": "Erfasst zählt gegen die Anwesenden ohne die Ausgelassenen. Median, bester und schwächster Wert gelten nur für die Gemessenen."
+    "reportHint": "Erfasst zählt gegen die Anwesenden ohne die Ausgelassenen. Median, bester und schwächster Wert gelten nur für die Gemessenen.",
+    "countMeasured_one": "{{count}} gemessen",
+    "countMeasured_other": "{{count}} gemessen",
+    "countOpen_one": "{{count}} offen",
+    "countOpen_other": "{{count}} offen",
+    "countSkipped_one": "{{count}} ausgelassen",
+    "countSkipped_other": "{{count}} ausgelassen",
+    "countAbsent_one": "{{count}} abwesend",
+    "countAbsent_other": "{{count}} abwesend",
+    "stationN": "Station {{n}}",
+    "switchStation": "Station wechseln",
+    "entry": "Aktuelle Eingabe",
+    "valueLabel": "Messwert ({{unit}})",
+    "saveFor": "Für {{name}} speichern",
+    "savedFor": "Für {{name}} gespeichert.",
+    "markAbsent": "Als abwesend markieren",
+    "noneOpen": "An dieser Station ist niemand mehr offen.",
+    "results": "Ergebnisse",
+    "colPerson": "Person",
+    "colValue": "Wert",
+    "colStatus": "Status",
+    "savedState": "Gespeichert",
+    "enter": "Erfassen",
+    "change": "Ändern",
+    "emptyTitle": "Plane deinen ersten Testtag",
+    "noParticipants": "Für diesen Testtag ist niemand als teilnehmend gewählt.",
+    "draftLoss": "Nicht gespeicherten Wert verwerfen? {{values}}",
+    "unsavedState": "Nicht gesichert",
+    "notSaved": "Nicht gesichert: Der Gerätespeicher ist voll. Die Eingabe bleibt stehen, bitte erneut speichern.",
+    "valueExists": "Inzwischen liegt ein Wert vor: {{value}}",
+    "saveAgain": "Als weiteren Wert speichern",
+    "deleteConfirm": "Testtag löschen? Die Messwerte bleiben bei den Athleten.",
+    "deleteLoses": "Nicht gespeicherte Eingaben gehen verloren: {{values}}"
   },
   "consent": {
     "title": "Einwilligung",
@@ -477,7 +510,11 @@
     "noAthletes": "Es sind keine Athleten angelegt. Im Trainerbereich lassen sich welche hinzufügen.",
     "rowHint": "Leere Felder werden übersprungen — wer nicht da war, bekommt keinen Wert.",
     "unnamed": "ohne Namen",
-    "save": "{{count}} Werte speichern",
+    "save_one": "{{count}} Wert speichern",
+    "save_other": "{{count}} Werte speichern",
+    "again_one": "{{count}} Person hat heute schon einen Wert. Als weiteren Wert speichern",
+    "again_other": "{{count}} Personen haben heute schon einen Wert. Als weitere Werte speichern",
+    "measuredValue": "Gemessen: {{value}}",
     "progress": "{{filled}} von {{total}} eingetragen",
     "result": "Die Gruppe an dieser Station",
     "resultHint": "Median und Spanne, nicht Mittelwert.",
@@ -500,7 +537,10 @@
     "openFields_other": "Offene Pflichtfelder: {{count}}",
     "otherRounds": "Andere oder fehlende Rundenzahl oder andere Vorgaben, nicht eingerechnet",
     "forRounds_one": "für {{count}} Runde",
-    "forRounds_other": "für {{count}} Runden"
+    "forRounds_other": "für {{count}} Runden",
+    "againDay_one": "{{count}} Person hat an diesem Tag schon einen Wert. Als weiteren Wert speichern",
+    "againDay_other": "{{count}} Personen haben an diesem Tag schon einen Wert. Als weitere Werte speichern",
+    "typedValue": "Eingetippt: {{value}}"
   },
   "coachDash": {
     "intro": "Eine Zeile je Athlet, sortiert nach Aufmerksamkeitsbedarf. Die Liste soll die Arbeit vorgeben, nicht das Alphabet.",
@@ -3106,7 +3146,7 @@
       },
       "compare": {
         "title": "Vergleich",
-        "body": "Athleten nebeneinander, mit Messmethode und Fehler."
+        "body": "Athleten nebeneinander, jeder Wert mit Datum."
       },
       "report": {
         "title": "Gruppenbericht",
@@ -3237,7 +3277,9 @@
     "saveNext": "Speichern, nächster Athlet",
     "backToList": "Zur Liste",
     "rule": "Der beste gültige Versuch zählt. Ungültige Versuche bleiben gespeichert, werden aber nicht gewertet.",
-    "offline": "Läuft ohne Netz. Gespeichert wird zuerst auf diesem Gerät, abgeglichen, sobald wieder Netz da ist."
+    "offline": "Läuft ohne Netz. Gespeichert wird zuerst auf diesem Gerät, abgeglichen, sobald wieder Netz da ist.",
+    "discard": "Eingetragene Versuche verwerfen?",
+    "existing": "An diesem Tag liegt bereits ein Wert vor: {{value}}"
   },
   "ask": {
     "eyebrow": "Fragen",

@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -66,7 +67,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
   return (
     <div className="mb-6" data-testid="heatmap-group">
       {group.patterns.length > 0 ? (
-        <Panel ticked float className="mb-3">
+        <Panel className="mb-3">
           <PanelHeader title={t('coachDash.heatmap.pattern')} />
           <ul className="space-y-2 px-4 py-3">
             {group.patterns.map((column) => (
@@ -112,7 +113,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
               {group.athletes.map((athlete) => (
                 <tr key={athlete.id} className="border-b border-line last:border-b-0">
                   <th scope="row" className="px-3 py-2 text-left font-normal">
-                    {athlete.name || t('coach.unnamed')}
+                    <PersonName name={athlete.name || t('coach.unnamed')} />
                   </th>
                   {group.columns.map((column) => {
                     const c = cell(athlete.id, column.axisId)

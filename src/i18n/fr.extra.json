@@ -169,7 +169,8 @@
       "print": "Imprimer le rapport",
       "generated": "Créé le {{date}}",
       "medianHint": "La médiane plutôt que la moyenne : une seule valeur aberrante déplace la moyenne."
-    }
+    },
+    "noVerdict": "Trié par valeur, sans erreur de mesure : un écart ne dit pas qui est meilleur."
   },
   "testDay": {
     "attendance": "Participation",
@@ -240,7 +241,39 @@
     "skippedCount": "Passés : {{count}}",
     "report": "Rapport de la journée de tests",
     "reportIntro": "Participation et résultats par station.",
-    "reportHint": "Le nombre saisi est rapporté aux personnes présentes, hors stations passées. La médiane, la meilleure et la moins bonne valeur ne portent que sur les personnes mesurées."
+    "reportHint": "Le nombre saisi est rapporté aux personnes présentes, hors stations passées. La médiane, la meilleure et la moins bonne valeur ne portent que sur les personnes mesurées.",
+    "countMeasured_one": "{{count}} mesuré",
+    "countMeasured_other": "{{count}} mesurés",
+    "countOpen_one": "{{count}} en attente",
+    "countOpen_other": "{{count}} en attente",
+    "countSkipped_one": "{{count}} ignoré",
+    "countSkipped_other": "{{count}} ignorés",
+    "countAbsent_one": "{{count}} absent",
+    "countAbsent_other": "{{count}} absents",
+    "stationN": "Station {{n}}",
+    "switchStation": "Changer de station",
+    "entry": "Saisie en cours",
+    "valueLabel": "Valeur ({{unit}})",
+    "saveFor": "Enregistrer pour {{name}}",
+    "savedFor": "Enregistré pour {{name}}.",
+    "markAbsent": "Marquer comme absent",
+    "noneOpen": "Plus personne n’est en attente à cette station.",
+    "results": "Résultats",
+    "colPerson": "Personne",
+    "colValue": "Valeur",
+    "colStatus": "Statut",
+    "savedState": "Enregistré",
+    "enter": "Saisir",
+    "change": "Modifier",
+    "emptyTitle": "Planifiez votre première journée de tests",
+    "noParticipants": "Personne n’est sélectionné comme participant pour cette journée de tests.",
+    "draftLoss": "Abandonner la valeur non enregistrée ? {{values}}",
+    "unsavedState": "Non enregistré",
+    "notSaved": "Non enregistré : la mémoire de l’appareil est pleine. La saisie reste en place, veuillez enregistrer à nouveau.",
+    "valueExists": "Une valeur existe désormais : {{value}}",
+    "saveAgain": "Enregistrer comme valeur supplémentaire",
+    "deleteConfirm": "Supprimer cette journée de test ? Les mesures restent chez les athlètes.",
+    "deleteLoses": "Les saisies non enregistrées seront perdues : {{values}}"
   },
   "consent": {
     "title": "Consentement",
@@ -477,7 +510,11 @@
     "noAthletes": "Aucun athlète pour l'instant. Tu peux en ajouter dans l'espace entraîneur.",
     "rowHint": "Les champs vides sont ignorés — qui était absent n'a pas de valeur.",
     "unnamed": "sans nom",
-    "save": "Enregistrer {{count}} valeurs",
+    "save_one": "Enregistrer {{count}} valeur",
+    "save_other": "Enregistrer {{count}} valeurs",
+    "again_one": "{{count}} personne a déjà une valeur aujourd’hui. Enregistrer comme valeur supplémentaire",
+    "again_other": "{{count}} personnes ont déjà une valeur aujourd’hui. Enregistrer comme valeurs supplémentaires",
+    "measuredValue": "Mesuré : {{value}}",
     "progress": "{{filled}} sur {{total}} saisis",
     "result": "Le groupe à cette station",
     "resultHint": "Médiane et dispersion, pas la moyenne.",
@@ -500,7 +537,10 @@
     "openFields_other": "Champs obligatoires restants : {{count}}",
     "otherRounds": "Nombre de rounds différent ou manquant, ou autres conditions, non pris en compte",
     "forRounds_one": "pour {{count}} round",
-    "forRounds_other": "pour {{count}} rounds"
+    "forRounds_other": "pour {{count}} rounds",
+    "againDay_one": "{{count}} personne a déjà une valeur à cette date. Enregistrer comme valeur supplémentaire",
+    "againDay_other": "{{count}} personnes ont déjà une valeur à cette date. Enregistrer comme valeurs supplémentaires",
+    "typedValue": "Saisi : {{value}}"
   },
   "coachDash": {
     "intro": "Une ligne par athlète, triée par qui demande de l'attention. C'est la liste qui doit organiser le travail, pas l'alphabet.",
@@ -3106,7 +3146,7 @@
       },
       "compare": {
         "title": "Comparaison",
-        "body": "Athlètes côte à côte, avec méthode de mesure et erreur."
+        "body": "Athlètes côte à côte, chaque valeur avec sa date."
       },
       "report": {
         "title": "Rapport de groupe",
@@ -3237,7 +3277,9 @@
     "saveNext": "Enregistrer, athlète suivant",
     "backToList": "Retour à la liste",
     "rule": "Le meilleur essai valide compte. Les essais invalides restent enregistrés mais ne sont pas notés.",
-    "offline": "Fonctionne hors ligne. Tout est d’abord enregistré sur cet appareil, puis synchronisé dès que le réseau revient."
+    "offline": "Fonctionne hors ligne. Tout est d’abord enregistré sur cet appareil, puis synchronisé dès que le réseau revient.",
+    "discard": "Abandonner les essais saisis ?",
+    "existing": "Une valeur existe déjà à cette date : {{value}}"
   },
   "ask": {
     "eyebrow": "Questions",

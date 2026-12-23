@@ -169,7 +169,8 @@
       "print": "Rapport afdrukken",
       "generated": "Aangemaakt op {{date}}",
       "medianHint": "Mediaan in plaats van gemiddelde: één uitschieter verschuift het gemiddelde."
-    }
+    },
+    "noVerdict": "Gesorteerd op meetwaarde, zonder meetfout: een verschil zegt niet wie beter is."
   },
   "testDay": {
     "attendance": "Deelname",
@@ -240,7 +241,39 @@
     "skippedCount": "Overgeslagen: {{count}}",
     "report": "Rapport van de testdag",
     "reportIntro": "Deelname en resultaten per station.",
-    "reportHint": "Vastgelegd wordt geteld tegen de aanwezigen zonder wie overslaat. Mediaan, beste en zwakste waarde gelden alleen voor wie gemeten is."
+    "reportHint": "Vastgelegd wordt geteld tegen de aanwezigen zonder wie overslaat. Mediaan, beste en zwakste waarde gelden alleen voor wie gemeten is.",
+    "countMeasured_one": "{{count}} gemeten",
+    "countMeasured_other": "{{count}} gemeten",
+    "countOpen_one": "{{count}} open",
+    "countOpen_other": "{{count}} open",
+    "countSkipped_one": "{{count}} overgeslagen",
+    "countSkipped_other": "{{count}} overgeslagen",
+    "countAbsent_one": "{{count}} afwezig",
+    "countAbsent_other": "{{count}} afwezig",
+    "stationN": "Station {{n}}",
+    "switchStation": "Station wisselen",
+    "entry": "Huidige invoer",
+    "valueLabel": "Waarde ({{unit}})",
+    "saveFor": "Opslaan voor {{name}}",
+    "savedFor": "Opgeslagen voor {{name}}.",
+    "markAbsent": "Als afwezig markeren",
+    "noneOpen": "Bij dit station staat niemand meer open.",
+    "results": "Resultaten",
+    "colPerson": "Persoon",
+    "colValue": "Waarde",
+    "colStatus": "Status",
+    "savedState": "Opgeslagen",
+    "enter": "Invoeren",
+    "change": "Wijzigen",
+    "emptyTitle": "Plan je eerste testdag",
+    "noParticipants": "Niemand is als deelnemer gekozen voor deze testdag.",
+    "draftLoss": "Niet-opgeslagen waarde verwerpen? {{values}}",
+    "unsavedState": "Niet opgeslagen",
+    "notSaved": "Niet opgeslagen: de opslag van het apparaat is vol. De invoer blijft staan, sla opnieuw op.",
+    "valueExists": "Er is intussen al een waarde: {{value}}",
+    "saveAgain": "Als extra waarde opslaan",
+    "deleteConfirm": "Deze testdag verwijderen? De metingen blijven bij de atleten.",
+    "deleteLoses": "Niet opgeslagen invoer gaat verloren: {{values}}"
   },
   "consent": {
     "title": "Toestemming",
@@ -477,7 +510,11 @@
     "noAthletes": "Er bestaan nog geen atleten. Je kunt ze toevoegen in het trainersgedeelte.",
     "rowHint": "Lege velden worden overgeslagen — wie afwezig was, krijgt geen waarde.",
     "unnamed": "naamloos",
-    "save": "{{count}} waarden opslaan",
+    "save_one": "{{count}} waarde opslaan",
+    "save_other": "{{count}} waarden opslaan",
+    "again_one": "{{count}} persoon heeft vandaag al een waarde. Als extra waarde opslaan",
+    "again_other": "{{count}} personen hebben vandaag al een waarde. Als extra waarden opslaan",
+    "measuredValue": "Gemeten: {{value}}",
     "progress": "{{filled}} van {{total}} ingevoerd",
     "result": "De groep op dit station",
     "resultHint": "Mediaan en spreiding, niet het gemiddelde.",
@@ -500,7 +537,10 @@
     "openFields_other": "Verplichte velden nog open: {{count}}",
     "otherRounds": "Ander of ontbrekend aantal rondes of andere voorwaarden, niet meegerekend",
     "forRounds_one": "voor {{count}} ronde",
-    "forRounds_other": "voor {{count}} rondes"
+    "forRounds_other": "voor {{count}} rondes",
+    "againDay_one": "{{count}} persoon heeft op deze dag al een waarde. Als extra waarde opslaan",
+    "againDay_other": "{{count}} personen hebben op deze dag al een waarde. Als extra waarden opslaan",
+    "typedValue": "Ingevoerd: {{value}}"
   },
   "coachDash": {
     "intro": "Eén rij per atleet, gesorteerd op wie aandacht nodig heeft. De lijst moet het werk bepalen, niet het alfabet.",
@@ -3106,7 +3146,7 @@
       },
       "compare": {
         "title": "Vergelijking",
-        "body": "Atleten naast elkaar, met meetmethode en fout."
+        "body": "Atleten naast elkaar, elke waarde met datum."
       },
       "report": {
         "title": "Groepsrapport",
@@ -3237,7 +3277,9 @@
     "saveNext": "Opslaan, volgende atleet",
     "backToList": "Terug naar lijst",
     "rule": "De beste geldige poging telt. Ongeldige pogingen blijven bewaard maar worden niet gescoord.",
-    "offline": "Werkt zonder netwerk. Er wordt eerst op dit apparaat opgeslagen en gesynchroniseerd zodra er weer netwerk is."
+    "offline": "Werkt zonder netwerk. Er wordt eerst op dit apparaat opgeslagen en gesynchroniseerd zodra er weer netwerk is.",
+    "discard": "Ingevoerde pogingen verwerpen?",
+    "existing": "Op deze dag is er al een waarde: {{value}}"
   },
   "ask": {
     "eyebrow": "Vragen",
