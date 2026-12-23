@@ -10,7 +10,7 @@
   "src/features/coach/"
  ],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "P0-S1",
  "titel": "Abgleich Stufe 1: Umbenennung, Abbruch zwischen Speicherschritten, Restliste",
  "wer": "P0-Agent",
@@ -20,5 +20,9 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
  "seit": "2026-12-23T16:55Z",
- "aktiv": "2026-12-23T16:55Z"
+ "aktiv": "2026-12-23T17:14Z",
+ "verdichtungen": 36,
+ "ergebnis": "Stufe 1 gepusht, Dateien frei. Umbenennung, Abbruch, Restliste (9 Lagen, teils stiller Verlust) und Uebergabe fertig. Betroffene Faelle gruen; der volle eigene Lauf laeuft noch, Prüfcommit erst danach. security:178 bleibt rot, geloest in 3504f6c1 (b-nachladen-klein).",
+ "gleich": 0,
+ "commit": "e850eea8"
 }
