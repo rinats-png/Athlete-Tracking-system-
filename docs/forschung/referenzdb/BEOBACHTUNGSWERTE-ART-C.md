@@ -1,6 +1,6 @@
 # Beobachtungswerte für Auswertungsart C (Orientierung an veröffentlichten Werten)
 
-Stand 23.12.2026. Vorbereitung für `cloud/b-bewertung`, kein Einbau. Grundlage: [Betreiberentscheid vom 23.12.](../../masterauftraege/08-BETREIBERENTSCHEIDUNGEN-2312.md), Abschnitt 2.
+Stand 23.12.2026. Vorbereitung für `cloud/b-bewertung`, kein Einbau. **Nicht freigegeben:** Der [Betreiberentscheid vom 23.12.](../../masterauftraege/08-BETREIBERENTSCHEIDUNGEN-2312.md), Abschnitt 2, spricht nur von den 161 Tests und deckt Beobachtungswerte nicht. Kein Einbau, bis der Betreiber geantwortet hat; die Werte bleiben in `wartend/`.
 Voraussetzung laut Koordination: passende Quelle, passende Gruppe, freie Rechte. Alle Werte sind nur durch KI geprüft.
 
 **Gezeigt würde:** der veröffentlichte Median, die Gruppe, ihre Grösse, die Quelle und der Unterschied im Messablauf. **Nie:** Note, Rang, Perzentil der Person, «besser/schlechter», Ampel, Aussage
@@ -22,9 +22,10 @@ Voraussetzung laut Koordination: passende Quelle, passende Gruppe, freie Rechte.
 Ein Beobachtungswert speichert heute nur Zahl, Datum, Gerät und eine Notiz als freien Text. Seite, Richtung und Ausführung fehlen. Ohne diese Angaben darf die App nicht wählen, mit welcher Gruppe sie vergleicht.
 Ohne Schemaänderung zulässig ist deshalb höchstens der FMS; bei der Y-Balance nur, wenn die Eingabe vorher fragt, ob das Mittel beider Beine beziehungsweise welcher Arm gemeint ist.
 
-## Regeln für den Einbau
+## Regeln für den Einbau, falls er freigegeben wird
 
 1. Gruppe nur zeigen, wenn Geschlecht und Alter (oder das gedruckte mittlere Alter) passen und die Person die übrigen Merkmale bestätigt. Kein Ersatz durch die «nächstliegende» Gruppe.
+   Altersspannen, die wir aus Mittel ± 2 Standardabweichungen bilden, sind sichtbar als Festlegung von KYDON gekennzeichnet (beim FMS die beiden Frauengruppen: 19 bis 24 und 16 bis 28 Jahre).
 2. Die Merkmale stehen immer neben dem Wert, bei der Y-Balance auch «Mittel aus links und rechts».
 3. Gruppen unter 50 Personen tragen den Hinweis auf die kleine Stichprobe.
 4. `beobachtungswert: true` bleibt gesetzt. Es bedeutet ab jetzt: nie Auswertungsart A oder B, höchstens C.
