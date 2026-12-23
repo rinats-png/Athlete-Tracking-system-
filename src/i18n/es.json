@@ -4,6 +4,7 @@
     "tagline": "Diagnóstico del rendimiento",
     "fullName": "KYDON – Performance Diagnostics",
     "routeError": {
+      "part": "No se pudo cargar esta parte. Lo que has escrito sigue en pantalla. Guárdalo primero y luego recarga.",
       "title": "Esta sección no se puede abrir ahora",
       "chunk": "No se pudo cargar una parte de la app, normalmente tras una nueva versión. Recargar lo soluciona. Tus datos guardados se conservan.",
       "offline": "Esta sección aún no está en este dispositivo y necesita conexión una vez. Las mediciones y todas las secciones ya abiertas siguen funcionando.",
@@ -137,6 +138,7 @@
     "percentOfBest": "% de la mejor marca"
   },
   "storage": {
+    "overtaken": "En otra ventana ya hay una versión más reciente de KYDON. En esta ventana ya no se guarda nada. Anota lo que tengas pendiente aquí y recarga.",
     "reimportRuns": "Carreras rechazadas: vuelve a importar el archivo original en Análisis → Carreras. Las entradas antiguas se conservan.",
     "blocked": "El almacenamiento del dispositivo está lleno o no disponible (modo privado). Las nuevas entradas no se guardan de forma segura: exporta tus datos ahora.",
     "migrated": "Tus datos proceden de una versión anterior (versión {{from}}) y se han migrado. No se perdió nada.",
@@ -1867,6 +1869,9 @@
     "plans": "Hay dos planes de entrenamiento en curso a la vez. Se conservan ambos: elige cuál continúa.",
     "openPlans": "Ir a los planes",
     "unsent": "Este dispositivo guarda una copia con entradas que no se sincronizan.",
+    "updateRequired": "Esta versión de KYDON es demasiado antigua para sincronizar. Tus entradas se quedan en este dispositivo y llegarán a tu cuenta después de actualizar. Guarda antes lo que estés introduciendo.",
+    "update": "Actualizar ahora",
+    "updating": "Actualizando …",
     "storageFull": "No hay suficiente memoria en este dispositivo para sincronizar. Aquí no se pierde nada, pero lo nuevo no llega a tu cuenta. Guarda una copia de tus datos en el perfil y libera espacio.",
     "unsentDeleted": "Se eliminó un atleta en otro dispositivo. Los datos que solo estaban aquí están guardados en este dispositivo."
   },

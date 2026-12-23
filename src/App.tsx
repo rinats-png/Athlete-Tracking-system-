@@ -6,6 +6,7 @@ import { ForeignStoreNotice } from '@/features/shared/ForeignStore'
 import { WindowCover } from '@/features/shared/WindowCover'
 import { AthleteToday } from '@/features/today/AthleteToday'
 import { DiagnosticsHub } from '@/features/diagnostics/DiagnosticsHub'
+import { OutdatedWindow } from '@/features/shared/OutdatedWindow'
 import { ChunkBoundary, RouteError } from '@/routes/RouteError'
 
 /*
@@ -56,14 +57,23 @@ function mitTexten<T>(load: () => Promise<T>): Promise<T> {
 }
 const AuthScreen = lazy(() => mitTexten(() => import('@/features/auth/AuthScreen')).then((m) => ({ default: m.AuthScreen })))
 const RecoveryScreen = lazy(() => mitTexten(() => import('@/features/auth/RecoveryScreen')).then((m) => ({ default: m.RecoveryScreen })))
-/** Die Beispieldaten kommen nur, wenn jemand die Demo öffnet, und dann vor dem ersten Bild. */
-const DemoDataProvider = lazy(() =>
-  import('@/data/demoSeed').then((demo) => ({ default: (props: Pick<AppDataProviderProps, 'areaPerWindow' | 'children'>) => <AppDataProvider mode="demo" demo={demo} {...props} /> })),
-)
+/** Nur falls der Beispielsatz beim Start nicht rechtzeitig ankam (main.tsx, `enter`): dann wartet das erste Bild auf ihn. */
+type DemoProps = Pick<AppDataProviderProps, 'areaPerWindow' | 'children'>
+const DemoDataProvider = lazy(() => ladeDemo().then((satz) => ({ default: (props: DemoProps) => <AppDataProvider mode="demo" demo={satz} {...props} /> })))
+function DemoStart(props: DemoProps) {
+  // Einmal entschieden: Trifft der Satz später ein, darf der Bestand nicht neu beginnen.
+  const [satz] = useState(demo)
+  if (satz) return <AppDataProvider mode="demo" demo={satz} {...props} />
+  return (
+    <ChunkBoundary><Suspense fallback={null}>
+      <DemoDataProvider {...props} />
+    </Suspense></ChunkBoundary>
+  )
+}
 const IntroSequence = lazy(() => mitTexten(() => import('@/features/intro/IntroSequence')).then((m) => ({ default: m.IntroSequence })))
 import { AppDataProvider, readMode, writeMode, useAppData, type AppDataProviderProps, type AppMode } from '@/lib/store/AppDataProvider'
 import i18n, { loadExtra } from '@/i18n'
-import { ladeDemo } from '@/data/demo'
+import { demo, ladeDemo } from '@/data/demo'
 import { coachStart } from '@/features/coach/coachStart'
 import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
@@ -417,13 +427,7 @@ export default function App() {
       <WindowCover />
       </BillingProvider>
   )
-  if (mode === 'demo') {
-    return (
-      <ChunkBoundary><Suspense fallback={null}>
-        <DemoDataProvider areaPerWindow={areaPerWindow}>{app}</DemoDataProvider>
-      </Suspense></ChunkBoundary>
-    )
-  }
+  if (mode === 'demo') return <DemoStart areaPerWindow={areaPerWindow}>{app}</DemoStart>
   return <AppDataProvider mode={mode} areaPerWindow={areaPerWindow}>{app}</AppDataProvider>
 }
 
@@ -485,5 +489,10 @@ function OnboardingGate() {
     // gesetzt, bevor der Router übernimmt.
     window.history.replaceState(null, '', target)
   }
-  return <RouterProvider router={router} />
+  return (
+    <>
+      <OutdatedWindow />
+      <RouterProvider router={router} />
+    </>
+  )
 }

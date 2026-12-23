@@ -1,17 +1,21 @@
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
+import { updateNow } from '@/lib/pwaUpdate'
 import type { SyncAttention } from './useAutoSync'
 
 /**
  * Was der automatische Abgleich nicht allein lösen kann — als schmale Zeile
  * über dem Inhalt: abgelaufene Anmeldung, fremder Bestand, zwei Fassungen
  * desselben Eintrags, zwei laufende Pläne, ein voller Gerätespeicher, oder
- * etwas im Konto, das diese App nicht lesen kann. Alles andere (kein Netz, Server kurz weg) holt der
+ * etwas im Konto, das diese App nicht lesen kann, oder eine App-Fassung, die der
+ * Server nicht mehr annimmt. Alles andere (kein Netz, Server kurz weg) holt der
  * Abgleich von selbst nach.
  */
 export function SyncAttentionNotice({ attention }: { attention: SyncAttention }) {
   const { t } = useTranslation()
+  const [updating, setUpdating] = useState(false)
   if (!attention) return null
 
   const signInAgain = async () => {
@@ -36,6 +40,19 @@ export function SyncAttentionNotice({ attention }: { attention: SyncAttention })
       {attention === 'signedOut' ? (
         <Button type="button" size="sm" variant="outline" onClick={() => void signInAgain()}>
           {t('syncAttention.signIn')}
+        </Button>
+      ) : attention === 'updateRequired' ? (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={updating}
+          onClick={() => {
+            setUpdating(true)
+            void updateNow()
+          }}
+        >
+          {t(updating ? 'syncAttention.updating' : 'syncAttention.update')}
         </Button>
       ) : (
         <Link

@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { lazy, Suspense, useState } from 'react'
+import { lazy, useState } from 'react'
 import { AthleteContext } from './AthleteContext'
 import { SportsPanel } from './SportsPanel'
 import { GoalPanel } from './GoalPanel'
@@ -42,6 +42,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { importFileTooBig } from '@/domain/fileLimits'
 import { localDay } from '@/domain/diary'
 import type { ImportOutcome } from '@/lib/store/localStore'
+import { LoadablePart } from '@/features/shared/LoadablePart'
 import { RestoreUndo } from './RestoreUndo'
 
 const RestoreSheet = lazy(() => import('./RestoreSheet').then((m) => ({ default: m.RestoreSheet })))
@@ -589,7 +590,7 @@ export function ProfileScreen() {
                 </label>
               </div>
 
-              <Suspense fallback={null}>
+              <LoadablePart onDismiss={() => setRestoring(null)}>
                 <RestoreUndo version={restored} />
                 {restoring && (
                   <RestoreSheet
@@ -600,7 +601,7 @@ export function ProfileScreen() {
                     }}
                   />
                 )}
-              </Suspense>
+              </LoadablePart>
 
               {importError && (
                 <p role="alert" className="text-[12px] text-critical">

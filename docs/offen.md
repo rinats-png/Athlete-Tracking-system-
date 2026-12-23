@@ -7,6 +7,18 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12. — Wechsel der App-Fassung (Zweig `cloud/umbau-fassungswechsel`)
+
+- Behoben, wartet auf die Fremdprüfung: Ein offenes Fenster der heute ausgelieferten App hätte die neue Fassung erst übernommen, wenn alle Fenster geschlossen sind. Jetzt löst die erste neue Fassung die alte sofort ab (`public/sw-uebernahme.js`); danach wartet jede weitere wieder auf den nächsten Bildschirmwechsel. Muss vor der ersten Auslieferung übernommen sein.
+- Bei dieser einen Ablösung lädt das alte Fenster sofort neu, auch mitten in einer Eingabe, wie heute bei jeder Auslieferung. Das entscheidet die alte App; von der neuen aus lässt es sich nicht verhindern. Auslieferung deshalb in einer ruhigen Stunde.
+- Behoben: Mit zwei offenen Fenstern lud die Übernahme in einem auch das andere neu. Und eine verspätete Übernahme lädt nicht mehr von selbst.
+- Behoben nach der Fremdprüfung (L1, L2), wartet auf deren zweite Runde: Hebt ein anderes Fenster den Bestand mit einer neueren Fassung an, löst in diesem Fenster kein Knopf mehr etwas aus; die Eingabe bleibt stehen, ein Hinweis sagt, dass sie nicht gespeichert ist (`OutdatedWindow.tsx`). Kommt ein nachgeladener Teil nicht an (Timer, Kamera), bleibt der Bildschirm stehen (`LoadablePart.tsx`).
+- Behoben nach der zweiten Runde (H2, H3), wartet auf deren Nachprüfung: Eine vergessene Einheit bleibt im überholten Fenster liegen; ein offenes Dialogfenster geht mit seinem Knopf zu und gibt «Neu laden» frei.
+- Entschieden 23.12.: Der Server weist alte App-Fassungen nach der Auslieferung kontrolliert ab; Konzept bei der Sitzung Supabase.
+- Zurückrollen auf die bisherige App geht nicht: Sie zeigt den Einstieg wie auf einem leeren Gerät. Fehler nach der Auslieferung deshalb nach vorn beheben.
+- Prüffälle `tests/fassungswechsel.spec.ts`, `tests/ueberholtesFenster.spec.ts`; nicht geprüft: iPhone, installierte App, Firefox.
+- Reihenfolge der Auslieferung: Migration 20261222130000 vor der App, 20261222150000 davor oder danach.
+
 ## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
 
 Behoben nach der zweiten Gegenprüfung: Einwilligung und Widerruf gehören dem Konto, das sie gewählt hat; ein Widerruf gilt erst als geräumt, wenn der Vermerk ihn getroffen hat; ein unbekannter gemeinsamer Stand wird nicht mehr als halber gespeichert; Sicherungen verdrängen einander nicht; Beispieldaten ersetzen weder einen Bestand mit Zielen, Schwellen oder Höchstalter noch nach einer Räumung die Zweitschrift. In einen fremden Bestand schreibt niemand mehr (`docs/architecture.md` §5). Fälle: `tests/sync-einwilligung.spec.ts`, `tests/sync-bestand.spec.ts`, `tests/sync-abmelden.spec.ts`. Nur gegen den nachgestellten Server geprüft: **keine Abnahme**.

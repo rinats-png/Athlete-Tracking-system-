@@ -1,6 +1,6 @@
 import { PainUnknownNote } from '@/features/plan/PainUnknownNote'
 import { defaultRestS } from '@/lib/workoutPrefs'
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Umbruch } from '@/components/ui/Umbruch'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
@@ -33,6 +33,7 @@ import { nextPart, restAfter, supersetGroups } from '@/domain/superset'
 import { formatAmount, formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { DecimalInput } from '@/components/ui/DecimalInput'
+import { LoadablePart } from '@/features/shared/LoadablePart'
 
 // Die Kameraerkennung (MediaPipe) wird erst geladen, wenn jemand sie öffnet.
 const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
@@ -672,7 +673,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       })()}
       {restEnd != null && <RestRing leftS={restLeft} totalS={restTotal} next={focus ? `${focus.name} · ${t('workout.focus.set', { n: focus.n + 1, of: focus.of })}${focus.summary ? ` · ${focus.summary}` : ''}` : null} nextImage={focus ? focus.image : null} elapsedS={elapsedS} onAdjust={(d) => setRestEnd((e) => (e == null ? e : Math.max(Date.now() + 1000, e + d * 1000)))} onSkip={() => setRestEnd(null)} />}
       {camera && focus && (
-        <Suspense fallback={null}>
+        <LoadablePart onDismiss={() => setCamera(false)}>
           <CameraCounter
             rule={focus.countable as NonNullable<typeof focus.countable>}
             name={focus.name}
@@ -691,7 +692,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
               tick(focus.i, focus.n, focus.p, true)
             }}
           />
-        </Suspense>
+        </LoadablePart>
       )}
       <ol className="space-y-3">
         {parts.map(({ p, i }) => {

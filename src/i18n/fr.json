@@ -4,6 +4,7 @@
     "tagline": "Diagnostic de performance",
     "fullName": "KYDON – Performance Diagnostics",
     "routeError": {
+      "part": "Cette partie n’a pas pu être chargée. Tes saisies restent affichées. Enregistre-les d’abord, puis recharge.",
       "title": "Cette section ne peut pas s'ouvrir pour le moment",
       "chunk": "Une partie de l'app n'a pas pu être chargée, généralement après une nouvelle version. Recharger résout le problème. Tes données enregistrées sont conservées.",
       "offline": "Cette section n'est pas encore sur cet appareil et a besoin d'une connexion une fois. Les mesures et toutes les sections déjà ouvertes continuent de fonctionner.",
@@ -137,6 +138,7 @@
     "percentOfBest": "% du record"
   },
   "storage": {
+    "overtaken": "Une version plus récente de KYDON est déjà ouverte dans une autre fenêtre. Plus rien n’est enregistré dans celle-ci. Note ce qui est encore en cours ici, puis recharge.",
     "reimportRuns": "Courses rejetées : importez à nouveau le fichier d'origine sous Analyse → Courses. Les anciennes entrées sont conservées.",
     "blocked": "Le stockage de l'appareil est plein ou indisponible (mode privé). Les nouvelles saisies ne sont pas enregistrées de façon sûre — exporte tes données maintenant.",
     "migrated": "Tes données proviennent d'une version antérieure (version {{from}}) et ont été reprises. Rien n'a été perdu.",
@@ -1867,6 +1869,9 @@
     "plans": "Deux plans d’entraînement sont en cours en même temps. Les deux sont conservés — choisis celui qui continue.",
     "openPlans": "Voir les plans",
     "unsent": "Cet appareil contient une copie avec des entrées qui ne sont pas synchronisées.",
+    "updateRequired": "Cette version de KYDON est trop ancienne pour la synchronisation. Tes entrées restent sur cet appareil et rejoindront ton compte après la mise à jour. Enregistre d’abord ce que tu es en train de saisir.",
+    "update": "Mettre à jour",
+    "updating": "Mise à jour …",
     "storageFull": "Il n’y a pas assez de mémoire sur cet appareil pour synchroniser. Rien n’est perdu ici, mais les nouvelles entrées n’arrivent pas dans ton compte. Sauvegarde tes données dans le profil et libère de l’espace.",
     "unsentDeleted": "Un athlète a été supprimé sur un autre appareil. Les données qui n’existaient qu’ici sont enregistrées sur cet appareil."
   },

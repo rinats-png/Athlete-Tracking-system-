@@ -66,7 +66,7 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
       else if (!r.ok && r.reason) say(r.reason)
     })
 
-  const say = (reason: string) => setError(reason === 'other_account' ? t('syncAttention.otherAccount') : t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : 'failed'}`))
+  const say = (reason: string) => setError(reason === 'other_account' ? t('syncAttention.otherAccount') : reason === 'update_required' ? t('syncAttention.updateRequired') : t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : 'failed'}`))
 
   return (
     <Panel ticked data-testid="health-key">

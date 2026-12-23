@@ -44,7 +44,7 @@ installErrorCapture()
 // Die Startsprache muss stehen, bevor gerendert wird — sonst sähe ein
 // englischer Start für einen Moment deutschen Text. Deutsch ist bereits da,
 // die Zusage löst dann sofort auf.
-// Im Demo-Modus gehört der Beispielsatz zum ersten Bild; scheitert er, startet die App ohne ihn.
+// Im Demo-Modus gehört der Beispielsatz zum ersten Bild; kommt er nicht rechtzeitig, wartet App.tsx auf ihn.
 // Hängt die Anfrage, bleibt die Seite trotzdem nicht leer.
 const beispiel = readMode() === 'demo' ? Promise.race([ladeDemo().catch(() => null), new Promise((r) => setTimeout(r, 4000))]) : null
 

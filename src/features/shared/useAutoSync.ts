@@ -25,7 +25,7 @@ import { planMode } from '@/domain/planMode'
  * Zurück kommt, was der Mensch wissen muss — und nur das. Ein fehlendes Netz
  * ist kein Hinweis wert, es ist der Normalfall in der Halle.
  */
-export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount' | 'unreadable' | 'newerVersion' | 'storageFull' | 'plans' | 'unsent' | 'unsentDeleted'
+export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount' | 'unreadable' | 'newerVersion' | 'updateRequired' | 'storageFull' | 'plans' | 'unsent' | 'unsentDeleted'
 
 /** Was zuletzt gesichert wurde: ein gewechselter Bestand oder ein anderswo gelöschter Athlet. */
 function unsentKind(): 'unsent' | 'unsentDeleted' | null {
@@ -95,6 +95,7 @@ export function useAutoSync(): SyncAttention {
       if (report.reason === 'not_signed_in') setAttention('signedOut')
       else if (report.reason === 'other_account') setAttention('otherAccount')
       else if (report.reason === 'newer_version') setAttention('newerVersion')
+      else if (report.reason === 'update_required') setAttention('updateRequired')
       else if (report.reason === 'unreadable') setAttention('unreadable')
       // `ok` ist bei einem Konflikt falsch — der Lauf ist trotzdem durch, und
       // genau dann muss der Hinweis erscheinen.
