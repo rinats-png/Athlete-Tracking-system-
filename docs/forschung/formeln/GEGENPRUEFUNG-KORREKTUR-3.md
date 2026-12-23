@@ -323,3 +323,51 @@ Geprüft wurde nur die Behebung von R3-1 und R3-2, also was die Zusammenführung
 - 28 eigene Bildschirmfälle, danach entfernt.
 
 Nicht geprüft: R3-3, Wochenbericht, Heatmap, Wirksamkeitsnachweis (laut Auftrag nicht enthalten), echter Ausdruck, Muttersprachler, ganze Sammlung.
+
+# Runde 5: cloud/b-entwicklung @ 994dcdb1
+
+23.12.2026, **KI-Prüfung, keine fachliche Freigabe.** Geprüft: R4-1 bis R4-5, cea6cc82, 8a687d04, neue Texte. Eigene Rechnung und eigene Bildschirmfälle mit erfundenen Personen.
+
+**Übernahme: ja, sobald die veraltete Erwartung in `abnahme-messverfahren` angepasst ist (R5-7).** **Auslieferung aus diesen Punkten: nein, bis R5-1 und R5-2 behoben sind.** Rang, Median und Zahlen stimmen; falsch oder unvollständig ist die Begründung in der Ergebnisansicht der Trainer.
+
+## Offen
+
+- **R5-1, falscher Grund in der Ergebnisansicht (Rest von R4-1).** «Vergleich in deiner Gruppe» (`src/features/diagnostics/MeaningPanel.tsx`, `comparison.otherMethod` und `gaps.method`) zählt weiter alle Ausgeschlossenen als «anders gemessen». Am Bildschirm, zwei Personen, der zweiten fehlt nur die Last: «Nicht im Rang, weil mit anderer oder nicht angegebener Messmethode oder Ausführung gemessen: 1.» Ebenso beim Koppeltest mit unmöglicher Gesamtzeit. Beim Schlitten mit einer Person ohne Last und einer mit 50 kg steht «2» statt einmal «Vorgabe fehlt» und einmal «anders gemessen». Erwartet: dieselben Gründe und Zahlen wie im Athletenvergleich.
+- **R5-2, ältere Messung im Rang ohne Hinweis (R4-5).** Dieselbe Ansicht nennt weder, dass bei jemandem eine ältere Messung zählt, noch deren Datum. Beispiel: Die Bestleistung im Rang stammt von 2019, die Messung von heute ist ausgeschlossen; sichtbar ist nur «Zwischen der ältesten und der jüngsten Messung liegen 2711 Tage».
+- **R5-3, Alter fällt nicht immer auf (R4-5).** Es gibt keine Altersgrenze. Im Athletenvergleich steht das Datum je Zeile und «1-mal zählt eine ältere Messung», aber nicht bei welcher Person. Der Hinweis zum Abstand kommt nur, wenn die gezählten Messungen über 180 Tage auseinanderliegen; sind alle gleich alt, fehlt er. Vorschlag: Hinweis an die Zeile der Person. Ob es eine Altersgrenze braucht, entscheidet der Betreiber.
+- **R5-4, /fragen nennt den Grund neben gültigen Messungen nur allgemein.** Schlitten ohne Last und Koppeltest mit unmöglicher Zeit ergeben beide «Mit nichts vergleichbar (Angabe fehlt oder nicht nachprüfbar)». Beim Koppeltest fehlt nichts, dort ist der Text falsch.
+- **R5-5, Prüffall zu R4-1 prüft den Vergleich nicht.** Der Fall «R4-1/R4-3/R4-4: Vergleich nennt jede Person einmal» öffnet nur `/einseiter`. Athletenvergleich und Koppeltest haben keine Prüfung.
+- **R5-6, Einseiter nennt den Grund nicht, wenn die Messung in der Tabelle steht.** Sprungprofil und Koppeltest mit unmöglicher Zeit zeigen dort nur «Mit Vorbehalt, kein Vergleich». Der Grund fehlt ganz, weil sie unter «Nicht eingeflossen» nicht mehr stehen. Vorschlag: den kurzen Grund an die Zeile setzen.
+- **R5-7, sieben rote Prüffälle.** `tests/abnahme-messverfahren.spec.ts:80` erwartet bei /fragen noch `single`, die App liefert seit cea6cc82 `singleComparable` («Einzige vergleichbare Messung»). Der neue Text ist richtig, die Erwartung ist veraltet. Auf b0422423 (basis-6) sind alle sieben grün, auf cea6cc82 und 994dcdb1 rot.
+- **Klein:** Niederländisch «Een verplichte gegeven» muss «Een verplicht gegeven» heissen. Dänisch und Schwedisch setzen auch bei einer Person die Mehrzahl.
+- **Klein, bisher kaum erreichbar:** Bei den drei Tests mit neuer Anleitung heisst der Grund im Vergleich «frühere Anleitung» statt «anders gemessen», wenn noch niemand nach der neuen gemessen hat und die Methode abweicht. Heute lässt sich bei diesen Tests keine Methode wählen.
+- **Klein, schon vorher so:** Hat jemand am selben Tag einen Versuch nach alter und einen nach neuer Anleitung, zählt `groupStats` die Person als «frühere Anleitung», wenn der alte zuerst gespeichert ist.
+
+## Je Punkt
+
+| Punkt | Behoben | Beleg am Bildschirm |
+|---|---|---|
+| R4-1 | Athletenvergleich ja, Ergebnisansicht nein | Schlitten, fünf Personen: «1 nicht vergleichbar: Vorgabe fehlt …» und «… Messmethode oder Ausführung gemessen: 1», jede Person einmal. Rest: R5-1 |
+| R4-2 | Vergleich und Testtag ja, Einseiter teilweise | Vorgabe, Pflichtangabe, Gesamtzeit und Sprungprofil stehen getrennt. Rest: R5-6 |
+| R4-3 | ja | «Erste vergleichbare Messung — eine Veränderung gibt es ab der zweiten vergleichbaren» |
+| R4-4 | ja | Test, Datum und Grund je Messung, Datum in jeder Zeile, keine doppelt |
+| R4-5 | teilweise | Vergleich und Einseiter sichtbar mit Datum, Ergebnisansicht nicht (R5-2, R5-3) |
+
+**Wann zählt die ältere?** Bei fehlender oder nicht nachprüfbarer Angabe, bei unmöglicher Gesamtzeit, bei unmöglichen Eingaben und ohne gültigen Wert. Das ist weiter als «nur fehlende Angabe», aber in sich stimmig. Bei anderem Verfahren springt im Vergleich keine ältere ein. Beim Sprungprofil auch nicht, weil dort keine Messung vergleichbar ist.
+
+**Eigene Rechnung:** 24 000 Zufallsgruppen, sechs Tests, rund 48 000 nicht Einbezogene, rund 16 000 Fälle mit älterer Messung. Rang, Median, Zahl der Einbezogenen und Summe der Gründe ohne Abweichung; niemand verschwindet. Bei den Gründen nur die zwei kleinen Abweichungen oben. Die Ergebnisansicht wurde gesondert verglichen: In rund 1900 von 6000 Gruppen nennt sie eine andere Zahl «anders gemessen» als der Athletenvergleich.
+
+**cea6cc82 und 8a687d04:** Mit `git show --remerge-diff` gelesen, beim Einmischen ging nichts verloren. /fragen nennt beim Sprungprofil und beim Koppeltest den richtigen Grund. Fehlt eine Pflicht- oder Vorgabe, nennt ihn «Sind meine Messungen vergleichbar?»; die Frage nach der Entwicklung sagt es nur allgemein (R5-4).
+
+**Texte:** Acht Sprachen gleicher Sinn. Einseiter und Athletenvergleich bei 320 px ohne Überlauf und ohne rohe Schlüssel. Bei 320 px nicht angesehen: Testtag, Ergebnisansicht, /fragen.
+
+## Läufe
+
+Projekt `phone`, ein Arbeiter, eigener Bau von 994dcdb1:
+
+- Neun betroffene Dateien (`entfallene-auswertung`, `compare`, `onePager`, `ask`, `fragen-wahrheit`, `testDay`, `fehlende-vorgabe`, `messvarianten`, `abnahme-messverfahren`): 118 bestanden, 7 rot (R5-7).
+- Eigene Bildschirmfälle: 4 gelaufen, Ausgaben gelesen; die Fälle prüfen nichts selbsttätig.
+- **Ohne die Behebung** (`src` von cea6cc82): `entfallene-auswertung` 4 bestanden, 3 rot. Rot sind genau die drei neuen Fälle.
+- `checkLocale` für sieben Sprachen und Typprüfung: ohne Befund.
+
+Nicht geprüft: andere Browser, Gruppentest-Eingabe und Druckausgabe am Bildschirm, Übersetzungen durch Muttersprachler. Die Pflichtstrecke liegt auf `cloud/b-texte-pflicht`; hier vergleicht die App Schlitten ohne Strecke weiter untereinander und nennt «Strecke nicht angegeben».
