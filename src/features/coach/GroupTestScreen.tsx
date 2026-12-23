@@ -65,7 +65,7 @@ const FIELD = 'mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface
 export function GroupTestScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { role, athletes, testDays, data, unsavedResults } = useAppData()
+  const { role, athletes, testDays, data, unsavedResults, discardUnsaved } = useAppData()
   const stationSave = useStationSave()
   const sportName = useSportName()
 
@@ -113,13 +113,16 @@ export function GroupTestScreen() {
   const nameOf = useAthleteNames()
   const filter = useRosterFilter(active, nameOf)
   const setEntry = useCallback(
-    (id: string, value: number | null) =>
+    (id: string, value: number | null) => {
+      // Ein geleertes Feld verwirft auch den nicht gesicherten Wert.
+      if (value == null) discardUnsaved(id.split('|')[0], slug, day)
       setDraft((current) => {
         const values = { ...(current.key === draftKey ? current.values : readDraft(draftKey)), [id]: value }
         writeDraft(draftKey, values)
         return { key: draftKey, values }
-      }),
-    [draftKey],
+      })
+    },
+    [draftKey, slug, day, discardUnsaved],
   )
   // Ausgelassene (ohne Wert) gehören nicht in den Nenner der Station.
   const skipped = new Set(dayPlan ? active.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
@@ -182,7 +185,7 @@ export function GroupTestScreen() {
   const inFilter = new Set(filter.filtered.map((a) => a.id))
   const rows = active.filter((a) => inFilter.has(a.id) || (!locked.has(a.id) && hasErrors(issuesOf(a.id))))
 
-  /** Wer nach dem Eintippen Datum oder Testtag berichtigt, behält die Werte. */
+  /** Wer nach dem Eintippen das Datum berichtigt, behält die Werte. */
   const carryDraft = (next: string) => {
     if (next === draftKey) return
     if (Object.keys(readDraft(next)).length > 0) {
@@ -194,10 +197,37 @@ export function GroupTestScreen() {
     }
     writeMeta(next, { method, variant })
     if (Object.values(entries).some((v) => v != null)) {
+      // Nicht Gesichertes gehört zum berichtigten Datum, nicht mehr zum alten.
+      for (const key of Object.keys(entries)) discardUnsaved(key.split('|')[0], slug, day)
       writeDraft(next, entries)
       setDraft({ key: next, values: entries })
       dropDraft(draftKey)
     }
+  }
+
+  /**
+   * Anderer Testtag desselben Datums: nur wer in beiden steht, nimmt den
+   * angefangenen Wert mit, und nur, wo dort noch keiner steht. Was der
+   * Zieltag hat (Werte, Verfahren, Variante), bleibt.
+   */
+  const carryToTestDay = (id: string) => {
+    const next = draftKeyFor(slug, day, id)
+    if (next === draftKey) return
+    const person = (key: string) => key.split('|')[0]
+    const there = dayPlans.find((p) => p.id === id)?.athleteIds ?? []
+    const target = readDraft(next)
+    const taken = new Set(Object.keys(target).map(person))
+    const moving = Object.entries(entries).filter(([key, v]) => v != null && there.includes(person(key)) && dayPlan?.athleteIds.includes(person(key)) && !taken.has(person(key)))
+    const stored = readMeta(next)
+    const unset = stored.method == null && Object.keys(stored.variant).length === 0 && Object.keys(target).length === 0
+    const meta = unset && moving.length > 0 ? { method, variant } : stored
+    if (meta !== stored) writeMeta(next, meta)
+    const merged = { ...target, ...Object.fromEntries(moving) }
+    writeDraft(next, merged)
+    writeDraft(draftKey, Object.fromEntries(Object.entries(entries).filter(([key]) => !moving.some(([m]) => m === key))))
+    setDraft({ key: next, values: merged })
+    setMethodState(meta.method)
+    setVariantState(meta.variant)
   }
 
   const save = () => {
@@ -302,7 +332,7 @@ export function GroupTestScreen() {
                   days={dayPlans}
                   value={dayPlan!.id}
                   onChange={(id) => {
-                    carryDraft(draftKeyFor(slug, day, id))
+                    carryToTestDay(id)
                     setTestDayId(id)
                     setWritten(null)
                   }}
