@@ -1,0 +1,12 @@
+{
+ "schluessel": "da35c4be4de0e26d14d4",
+ "commit": "a23ad62d",
+ "baum": "bb30f7fe0eb490af",
+ "projekt": "phone",
+ "tests": "tests/uhrStartsperre.spec.ts tests/abnahme-training.spec.ts tests/trainingAudit.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T18:37Z"
+}
