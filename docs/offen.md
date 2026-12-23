@@ -18,6 +18,24 @@ Stand: 22. Dezember 2026
 | Firefox: angefangene Einheit fehlt womöglich nach dem Neuladen (2 Fälle), dazu 6 weitere ungeklärte Fälle; Betrieb ohne Netz in Firefox und WebKit nicht nachgewiesen | zweiter Browserlauf |
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Feld «Ruhetag» mit einem Tipp? Ohne Angabe gilt ein Tag als Lücke in der Wochenlast | Betreiber |
+## Zur Kenntnis des Betreibers: Lastvergleiche nur bei vollständigen Angaben
+
+Verhaltensänderung: Lastsprung, Belastungsverhältnis, Monotonie, Strain und die
+Wochenlast in der Bereitschaft erscheinen nur noch, wenn jeder Tag des
+Zeitraums bekannt ist (ein Ruhetag ist ein Eintrag ohne Einheit). Wer nur
+Trainingstage einträgt, sieht diese Werte nicht mehr; an ihrer Stelle steht,
+was fehlt. Der Hinweis auf eine hohe Woche kommt bei Lücken in der laufenden
+Woche nur, wenn er sicher ist («mindestens») und alle vier Vorwochen
+vollständig sind. Eine eigene Ein-Tipp-Eingabe
+«Ruhetag» gibt es im Tagebuch nicht (ein Check-in ohne Einheit nach der
+ersten Einheit zählt als Ruhetag, ausser an Tagen mit Training oder Aktivität).
+Offen: ob ein eigenes Feld gebaut wird (braucht eine Migration).
+
+## Stand 22.12. — Formelbefunde (zehn Nummern)
+
+- Nachweis je Nummer: [korrektur-zehn.md](forschung/formeln/korrektur-zehn.md). Gegenprüfung 1 eingearbeitet, Nachprüfung steht aus.
+- Tagebuch: kein Eintrag gilt als unbekannt. Es fehlt eine ausdrückliche Angabe «Ruhetag» in der Oberfläche.
+- Registertexte nur auf Deutsch.
 
 ## Stand 22.12. — Trainingslog «mehr als 5 in Reserve»
 

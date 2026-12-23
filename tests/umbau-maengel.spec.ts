@@ -154,15 +154,15 @@ const ratingOn = (slug: string, metricKey: string, percentile: number, method: '
 const linesOf = (r: StoredResult, rating: Rating, results = [r], locale: 'de' | 'en' = 'de') =>
   meaningLines({ result: r, rating, results, locale, nextInput: nextInput({ results }) })
 
-async function seed(page: Page, results: StoredResult[], locale = 'de', disciplineId: string | null = null) {
+async function seed(page: Page, results: StoredResult[], locale = 'de', disciplineId: string | null = null, birthDate = '1998-01-01') {
   await openGuest(page)
-  await page.evaluate(({ list, lang, sport }) => {
+  await page.evaluate(({ list, lang, sport, born }) => {
     const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
-    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '1998-01-01', disciplineId: sport })
+    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: born, disciplineId: sport })
     store.athletes[0].results = list
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     localStorage.setItem('kydon.locale', lang)
-  }, { list: results, lang: locale, sport: disciplineId })
+  }, { list: results, lang: locale, sport: disciplineId, born: birthDate })
 }
 const open = async (page: Page, r: StoredResult) => {
   await page.goto(`/ergebnis/${r.id}`, { waitUntil: 'domcontentloaded' })
@@ -238,16 +238,16 @@ test('M7: ein Abstand unter der Anzeigegenauigkeit steht nie als «0 schneller»
 })
 
 test('M7: am Ergebnis steht der knappe Abstand in Worten', async ({ page }) => {
-  // Mit 18 gemessen: die freigegebene Griffkraftreferenz gilt bis 19 Jahre.
-  const context = { sex: 'male' as const, birthDate: '1998-01-01', disciplineIds: [] }
+  // Mit 15 sitzend gemessen: nur dort stuft die Griffkraftreferenz seit der Gegenprüfung noch ein.
+  const context = { sex: 'male' as const, birthDate: '2001-01-01', disciplineIds: [] }
   const at = (gripKg: number) => {
-    const r = result('grip_strength', { gripKg }, { performedAt: '2016-05-01T09:00:00.000Z', ageYears: 18 })
+    const r = result('grip_strength', { gripKg, posture: 1 }, { performedAt: '2016-05-01T09:00:00.000Z', ageYears: 15 })
     const rating = rateResult(r, context)
     return { r, target: targetForNextLevel(rating.comparison, rating.level, r.score, 'higher_is_better') }
   }
   const near = Array.from({ length: 6000 }, (_, i) => at(20 + i / 100)).find((x) => x.target && x.target.distance < 0.04)
   expect(near).toBeTruthy()
-  await seed(page, [near!.r])
+  await seed(page, [near!.r], 'de', null, context.birthDate)
   await open(page, near!.r)
   await expect(page.getByText('Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit.')).toBeVisible()
   await expect(page.locator('main')).not.toContainText('— 0 kg')

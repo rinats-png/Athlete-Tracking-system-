@@ -8,7 +8,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cockpitOverview, cockpitSignals, decisionEffect, GEWICHTSTREND_SIGNAL_AKTIV, overdueDecisions, type Signal } from '@/domain/cockpit'
-import { localDay } from '@/domain/diary'
+import { localDay, busyDays } from '@/domain/diary'
 import { exerciseByKey } from '@/data/exercises'
 import { getTest } from '@/data/testCatalog'
 import type { StoredDecision } from '@/lib/store/localStore'
@@ -35,12 +35,12 @@ import { DecisionForm } from './DecisionForm'
 export function CockpitScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { diary, workouts, decisions, saveDecision, cockpit, saveCockpit, data, role } = useAppData()
+  const { diary, activities, workouts, decisions, saveDecision, cockpit, saveCockpit, data, role } = useAppData()
   const today = localDay()
   const [editing, setEditing] = useState<Partial<StoredDecision> | null>(null)
   const [reviewing, setReviewing] = useState<{ id: string; actual: string } | null>(null)
 
-  const overview = useMemo(() => cockpitOverview(diary, today), [diary, today])
+  const overview = useMemo(() => cockpitOverview(diary, today, busyDays(activities, workouts)), [diary, today, activities, workouts])
   const signals = useMemo(() => cockpitSignals(diary, cockpit, today), [diary, cockpit, today])
   const overdue = useMemo(() => overdueDecisions(decisions, today), [decisions, today])
   const sorted = useMemo(
@@ -96,7 +96,9 @@ export function CockpitScreen() {
         </ul>
         <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">
           {t('cockpit.overview.completeness', { pct: Math.round(overview.completeness * 100) })}
-          {overview.ratio != null && ` · ${t('diary.stats.ratio', { ratio: formatNumber(overview.ratio, locale, 2) })}`}
+          {overview.ratio != null
+            ? ` · ${t('diary.stats.ratio', { ratio: formatNumber(overview.ratio, locale, 2) })}${overview.restDays > 0 ? ` · ${t('load.restCount', { n: overview.restDays })}` : ''}`
+            : overview.loadGaps.days > 0 && ` · ${t('load.gapsShort', overview.loadGaps)}`}
         </p>
       </Panel>
 

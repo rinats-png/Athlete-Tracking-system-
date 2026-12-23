@@ -999,6 +999,8 @@
     }
   },
   "result": {
+    "outdatedNote": "Tidligere sirkelverdier for utmattelsesindeksen er beregnet annerledes og telles ikke med.",
+    "outdatedMetric": "etter en tidligere beregning, kan ikke sammenlignes",
     "modelPercentile": "Modellanslag ut fra gjennomsnitt og spredning",
     "eyebrow": "Vurdering",
     "yourValue": "Din verdi",
@@ -1724,6 +1726,7 @@
       "pr_beyond_noise": "Den nye bestenoteringen ligger utenfor målevariasjonen din.",
       "pr_within_noise": "Den nye bestenoteringen ligger fortsatt innenfor målevariasjonen din.",
       "two_declines_beyond_noise": "De to siste målingene ligger lenger under ditt tidligere nivå enn målevariasjonen din forklarer.",
+      "week_above_own_level_atLeast": "Denne uken ligger minst {{pct}} % over din vanlige uke.",
       "week_above_own_level": "Denne uken ligger {{pct}} % over din vanlige uke.",
       "load_and_markers": "Høy uke og samtidig {{markers}} restitusjonsmarkører utenfor variasjonsbredden din.",
       "several_days_below": "{{days}} av de siste {{of}} dagene med verdi under din egen variasjonsbredde.",
@@ -1774,11 +1777,13 @@
       },
       "load_spike_review": {
         "title": "Belastning tydelig over ditt nivå",
-        "body": "Denne uken {{load}} AU, vanlig er rundt {{typical}} AU. Beskrivende, ingen uttalelse om risiko."
+        "body_atLeast": "Denne uken minst {{load}} AU, vanlig er omtrent {{typical}} AU. Beskrivende, ingen påstand om risiko. Gjelder hvis ingen økt mangler i de foregående ukene.",
+        "body": "Denne uken {{load}} AU, vanlig er rundt {{typical}} AU. Beskrivende, ingen uttalelse om risiko. Gjelder hvis ingen økt mangler i de foregående ukene."
       },
       "load_plus_recovery": {
         "title": "Høy uke, påfallende restitusjon",
-        "body": "Belastning {{pct}} % over det vanlige og {{markers}} restitusjonsmarkører utenfor variasjonsbredden din. En anledning til en samtale, ingen diagnose."
+        "body_atLeast": "Belastning minst {{pct}} % over det vanlige og {{markers}} restitusjonsmarkører utenfor ditt område. En grunn til en samtale, ikke en diagnose. Gjelder hvis ingen økt mangler i de foregående ukene.",
+        "body": "Belastning {{pct}} % over det vanlige og {{markers}} restitusjonsmarkører utenfor variasjonsbredden din. En anledning til en samtale, ingen diagnose. Gjelder hvis ingen økt mangler i de foregående ukene."
       },
       "sleep_deviation": {
         "title": "Mindre søvn enn vanlig",
@@ -1903,6 +1908,13 @@
     "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Dagsform er det uvektede snittet av de besvarte spørsmålene — en vekting lot seg ikke begrunne. KYDON utleder verken treningsklarering eller helsevurdering av dette."
   },
   "load": {
+    "gaps": "Det mangler opplysninger i {{weeks}} av de siste 4 ukene (manglende dager: {{days}}; sist {{list}}). En hviledag er en oppføring uten økt med minst én opplysning; du kan legge den til senere i dagboken. Dager før din første økt og dager med trening eller aktivitet uten økt regnes som ukjente. Var det trening eller aktivitet en dag, legg inn økten.",
+    "gapsShort": "Opplysninger mangler i {{weeks}} av 4 uker",
+    "spikeUnchecked": "En høy uke kan derfor ikke utelukkes.",
+    "restDays": "Regnet som hviledager (siste {{weeks}} uker): {{list}}",
+    "restCount": "Medregnede hviledager: {{n}}",
+    "limits": "Begrensninger",
+    "evenLoad": "Dagene varierer med mindre enn 5 % av gjennomsnittet eller har ingen belastning; da finnes det ingen monotoni (KYDON-regel).",
     "eyebrow": "Belastning",
     "title": "Treningsbelastning og tretthetsresistens",
     "intro": "Belastningen fra dagboken din (varighet × anstrengelse) over dager og uker, og under det hvor mye prestasjon du beholder under tretthet. Alt mot deg selv, ikke mot andre.",
@@ -1918,7 +1930,7 @@
     "weeks": {
       "title": "Tolv uker",
       "typical": "Vanlig uke (snitt av de fire ukene før): {{value}} AU",
-      "noTypical": "En vanlig uke krever minst to av de fire foregående ukene med tre oppføringer hver.",
+      "noTypical": "En vanlig uke krever minst to av de fire foregående ukene, fullstendig registrert.",
       "aria": "Ukebelastning de siste tolv ukene som søyler",
       "thisWeek": "denne uken",
       "legend": "Blek: uke med færre enn tre oppføringer. Strek: uke uten oppføring."
@@ -1929,16 +1941,18 @@
       "change": "Mot forrige uke",
       "monotony": "Monotoni",
       "strain": "Strain",
+      "spikeCondition": "Gjelder hvis ingen økt mangler i de foregående ukene.",
+      "spikeAtLeast": "Denne uken ligger minst {{pct}} % over din vanlige uke (bare registrerte dager) — mer enn de {{threshold}} % der KYDON gjør oppmerksom på det. En grunn til å se nærmere, ikke en påstand om risiko.",
       "spike": "Denne uken ligger {{pct}} % over din vanlige uke — mer enn de {{threshold}} % der KYDON gir en merknad. En anledning til å se nærmere, ingen uttalelse om risiko.",
       "vsTypical": "Mot din vanlige uke: {{pct}} %.",
-      "method": "Monotoni = snittet av dagsbelastningene / deres spredning (fra 5 registrerte dager); strain = ukebelastning × monotoni. Merknadsterskelen på 30 % er en fastsettelse fra KYDON, ingen grenseverdi fra litteraturen."
+      "method": "Monotoni = gjennomsnitt av dagsbelastningene / spredningen (bare når alle sju dager er kjent; under 5 % spredning ingen verdi, KYDON-regel); strain = ukesbelastning × monotoni. Terskelen på 30 % er satt av KYDON, ikke en grense fra litteraturen."
     }
   },
   "durability": {
     "title": "Tretthetsresistens",
     "why": "Hvor mye av den uthvilte prestasjonen din som blir igjen under tretthet — sliten i prosent av uthvilt.",
     "empty": "Tallet kommer fra tester som har både uthvilt og sliten i seg. Én av dem er nok til å begynne med:",
-    "method": "Tretthetssirkel: sett 4 mot sett 1. Gjentatt sprint: siste mot høyeste sprint. SJFT: kastrate i serie C mot serie A. Brick: uthvilt 5 km-tempo (høyst 56 dager før) mot løpstempo etter sykkel. En endring gjelder først når de to siste verdiene avviker mer fra din egen tidligere median enn spredningen din forklarer (minst 3 prosentpoeng — en fastsettelse fra KYDON).",
+    "method": "Tretthetssirkel: sett 4 mot sett 1. Gjentatt sprint: siste mot høyeste sprint. SJFT: kastrate i serie C mot serie A. Brick: uthvilt 5 km-tempo (høyst 56 dager før) mot løpstempo etter sykkel. En endring gjelder først når de to siste verdiene avviker mer fra din egen tidligere median enn spredningen din forklarer (aldri mindre enn ett telletrinn i måleverdiene). Bare målinger med samme forutsetninger sammenlignes, én per dag. For brick teller bare et løp på nøyaktig 5 km, mot et friskt 5 km-løp som ikke ble avbrutt. HYROX: løp 1–2 mot løp 7–8. Kamprunder: siste mot første runde.",
     "detail": {
       "reps": "uthvilt {{fresh}} rep., sliten {{fatigued}} rep.",
       "W": "høyeste sprint {{fresh}} W, siste {{fatigued}} W",
@@ -1948,8 +1962,8 @@
       "actions": "første runde {{fresh}} aksjoner, siste {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} måling — en vurdering krever minst seks.",
-      "unknown_other": "{{count}} målinger — en vurdering krever minst seks.",
+      "unknown_one": "{{count}} måling — en vurdering krever målinger på minst seks forskjellige dager.",
+      "unknown_other": "{{count}} målinger — en vurdering krever målinger på minst seks forskjellige dager.",
       "within_noise": "Innenfor spredningen din: tidligere vanlig {{baseline}} %, en endring kunne påvises fra {{detectable}} prosentpoeng.",
       "improved": "Begge de siste verdiene ligger mer enn {{detectable}} prosentpoeng over din tidligere median ({{baseline}} %).",
       "worsened": "Begge de siste verdiene ligger mer enn {{detectable}} prosentpoeng under din tidligere median ({{baseline}} %)."
@@ -2050,6 +2064,7 @@
       "perHour": "{{value}} g/h",
       "below": "under spennet",
       "sweat": "Svetterate {{rate}} l/h, massetap {{loss}} %",
+      "massLoss": "Massetap {{loss}} %",
       "lossAbove2": "over 2 % av kroppsmassen",
       "gi": "Mage-tarm {{score}} av 3",
       "source": "Spenn etter Thomas et al. (2016) og Jeukendrup (2014); 90 g/h forutsetter glukose-fruktose-blandinger og tilvenning. Svetterate og 2 %-grensen etter Sawka et al. (2007, ACSM). Urin og vann i utåndingsluften er ikke trukket fra.",
@@ -2090,7 +2105,7 @@
         "none_in_race": "Trengs som regel ikke under selve løpet; det som kommer før veier tyngre.",
         "g30_60": "Under konkurranse 30–60 g karbohydrater per time, avhengig av varighet og toleranse.",
         "g30_90": "Under konkurranse 30–60 g per time, fra cirka 2,5 timer opptil cirka 90 g per time med flere karbohydrattyper.",
-        "g60_90": "Under konkurranse vanligvis 60–90 g karbohydrater per time, med flere karbohydrattyper og øvd på forhånd.",
+        "g60_90": "Under konkurranse opptil omtrent 90 g karbohydrater per time, med flere karbohydrattyper og øvd på forhånd.",
         "advanced": "90–120 g per time først etter magetrening og aldri som standard; grunnlaget for det er tydelig svakere.",
         "between_bouts": "Som regel ingenting under kampen; mellom kampene små mengder lettfordøyelige karbohydrater og væske, så langt det tåles.",
         "breaks": "I pauser, time-outer og til pause små mengder karbohydrater og væske, så langt det tåles."
@@ -2737,7 +2752,7 @@
         "outlook": {
           "ambitious": "Ambisiøst",
           "realistic": "Realistisk",
-          "safe": "Trygt"
+          "safe": "Forsiktig"
         },
         "outlookText": "Målet ditt {{target}} sammenlignet med spennet {{low}} til {{high}}.",
         "note": "Tidene er et spenn, ikke et løfte. De forutsetter flat løype, en god dag og passende trening; varme, terreng og dagsform forskyver dem."
@@ -2871,7 +2886,8 @@
       },
       "risk": {
         "title": "Belastningsforhold",
-        "text": "Siste 7 dager mot de 4 ukene før: {{ac}}. Ensformighet {{mono}}. Beskrivende, ikke et trafikklys."
+        "text": "Siste 7 dager mot de 4 ukene før: {{ac}}. Ensformighet {{mono}}. Beskrivende, ikke et trafikklys.",
+        "textNoMono": "Siste 7 dager mot de 4 ukene før: {{ac}}. Beskrivende, ikke et trafikklys."
       },
       "race": {
         "title": "Halvmaraton",
@@ -7226,5 +7242,49 @@
     "note": "Det sammenlignes bare med dine egne målinger. Testen sier ikke hvor en forskjell kommer fra.",
     "open_past": "Forskjell {{difference}}. Om det er mer enn dagsformen, er åpent: Det var for få sammenlignbare målinger før den.",
     "reversed": "I snitt var det den andre siden i dine tidligere målinger."
+  },
+  "formulaText": {
+    "one_rm_kg": {
+      "reference": "Epley (1985); gyldighetsgrense: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
+      "formula": "Belastning × (1 + repetisjoner / 30); én repetisjon er selve belastningen. I treningsloggen teller repetisjoner pluss RIR",
+      "note": "Spredningen øker med antall repetisjoner. Reynolds et al. (2006): høyst ti repetisjoner for lineære ligninger. Testinntastingen tillater høyst ti; i treningsloggen teller ikke sett over ti repetisjoner pluss RIR som bestenotering. Grensen på ti er bare vist for brystpress og beinpress; appen bruker den også på andre øvelser."
+    },
+    "fight_endurance_score": {
+      "formula": "Gjennomsnitt av to delverdier (0–100): laveste SJFT- eller SWFT-indeks og minste fall over gjentatte aksjoner",
+      "note": "Skal erstattes av et validert mål for kampnær utmattelsesmotstand. SJFT-indeksen alene er belagt; sammenregningen med fallet over repetisjoner er det ikke."
+    },
+    "fatigue_index_percent": {
+      "formula": "Sirkel 4 × 30 s: (første − siste sett) / første × 100. Sprint- og effekttester: (beste − dårligste eller siste verdi) / beste × 100. Slag- og repetisjonstester: de første 30 s mot resten per 30 s. Ved økning ingen verdi",
+      "note": "Selve beregningen er vanlig i sprintlitteraturen, men første mot siste sett lar seg dårlig gjenta (Glaister et al. 2004, på sprint); hva som regnes som et påfallende fall, er satt her og krever referanseverdier per idrett."
+    },
+    "load_spike": {
+      "formula": "Ukesbelastning (sRPE, 7 dager) mer enn 30 % over gjennomsnittlig ukesbelastning i ukene før (de siste fire, minst to av dem). Bare uker der alle sju dager er kjent, sammenlignes (en hviledag er en oppføring uten økt; ingen oppføring og økter uten RPE er ukjente). Er dagen i dag fortsatt åpen, slutter uken i går. Mangler det opplysninger i inneværende uke, men alle de fire foregående ukene er fullstendige, varsles det bare når de registrerte øktene alene allerede ligger mer enn 30 % over («minst»). En oppføring uten økt teller først som hviledag fra den første økten og aldri på dager med trening eller aktivitet",
+      "note": "Selve øktbelastningen er publisert (Foster 1998/2001). Terskelen på 30 % er satt av denne appen for hintet «se på belastningen», ikke en grense for skaderisiko — en slik grense er ikke påvist."
+    },
+    "durability_retention_pct": {
+      "formula": "sliten / uthvilt prestasjon × 100 (sett 4 / sett 1, siste / beste sprint, kastfrekvens C / A, uthvilt 5-km-fart / brick-fart, HYROX løp 1–2 / 7–8, kamp siste / første runde)",
+      "note": "Forholdstallet er vanlig; hvilken endring som kan oppdages, kommer fra din egen spredning (samme terskel som ved typisk målefeil), aldri mindre enn ett avlesningstrinn for de to målingene. En publisert målefeil per test mangler."
+    },
+    "fuel_sport_carbs_g_per_kg": {
+      "formula": "Karbohydrat per dag etter disiplin. Utholdenhet: løp 5–10 km 5–8, maraton/ultra 6–10, sykkel 5–12, svømming 5–8, triatlon kort 5–10, lang 6–12, roing 5–8 g per kg. For kampsport, fekting og lagidrett gjelder egne intervaller i reglene",
+      "note": "Arbeidsintervaller fra Master-spesifikasjonen Fuel Management v2.0, overført fra konsensusartiklene til disiplinen og ikke kontrollert mot primærteksten. Hver regel har sitt evidensobjekt; uten regel viser appen ingenting."
+    },
+    "load_monotony": {
+      "formula": "Øktbelastning = varighet (min) × økt-RPE; monotoni = gjennomsnitt av dagsbelastningene / standardavvik over 7 dager (alle sju dager, ellers ingen verdi); strain = ukesbelastning × monotoni. En oppføring uten økt teller først som hviledag fra den første økten og aldri på dager med trening eller aktivitet",
+      "note": "Dagboken krever alle sju dager med oppføring og fullstendig RPE: en manglende dag er ikke en hviledag, en hviledag er en oppføring uten økt. Løpsanalysen bruker pulsbasert belastning og teller dager uten aktivitet som 0. KYDON-regel, ikke vitenskapelig vurdert: varierer dagene med mindre enn 5 % av gjennomsnittet, finnes det ingen verdi. Standardavvik med n; kilden fastsetter ikke dette. Foster oppgir ingen generelle grenser, bare individuelt gjenkjennelige."
+    },
+    "acute_chronic_ratio": {
+      "reference": "Kritikk: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
+      "formula": "Dagbok: gjennomsnitt av de siste 7 dagene / gjennomsnitt av de siste 28 dagene (koblet), bare når alle 28 dager er kjent (en hviledag er en oppføring uten økt; ingen oppføring eller en økt uten RPE er ukjent); er dagen i dag fortsatt åpen, slutter vinduet i går. Løp: belastningen de siste 7 dagene / ukesnittet for de 28 dagene før (frakoblet), fra 35 dager etter første løp. En oppføring uten økt teller først som hviledag fra den første økten og aldri på dager med trening eller aktivitet",
+      "note": "Bare beskrivende, uten korridor og uten trafikklys. Impellizzeri et al. (2020): ingen belegg for at styring av forholdstallet forebygger skader; den koblede formen gir skinnkorrelasjoner (Lolli 2019). De to utgavene i produktet er ikke samme tall."
+    },
+    "readiness_band": {
+      "formula": "Siste verdi mot median og MAD × 1,4826 for de siste 28 dagene; utenfor fra |z| > 1; fra sju verdier, den siste høyst 2 dager gammel; spredningen har en nedre grense per størrelse; ukesbelastning mot de glidende ukessummene for dag 7 til 34 tilbake. En oppføring uten økt teller først som hviledag fra den første økten og aldri på dager med trening eller aktivitet. Bare helt kjente uker teller; en inneværende dag som fortsatt er åpen, utelates",
+      "note": "Den robuste skalaen er statistisk standard; |z| > 1 og vinduslengden er satt av denne appen. For HRV anbefaler litteraturen logaritmert RMSSD og et glidende 7-dagers gjennomsnitt i stedet for enkeltverdien (Plews et al. 2012, 2013); en utgave etter det ville ligge nærmere litteraturen, men heller ikke være validert."
+    },
+    "critical_speed_m_s": {
+      "formula": "Stigningen til linjen distanse = CS · tid + D′ over minst to maksimale løp på 2–15 min hver, den nyeste per distanse, høyst 90 dager før det nyeste løpet; i 3-minutterstesten: gjennomsnittsfarten de siste 30 s",
+      "note": "Gyldighet: estimeringsfeil mot tredemøllen 0,14 m/s (Galbraith 2014), ikke en målefeil mellom testdager. CS ligger i snitt rundt 8 % over MLSS (Nixon et al. 2021) og er ikke det samme. Løp under 2 min eller over 15 min teller ikke, og heller ikke løp som vurderes som ikke maksimale. Ut fra to løp er det en tilnærming; estimeringsfeilen er ikke beregnet. Ligger resultatet under 70 % av farten i det lengste løpet, finnes det ingen verdi (grense satt av KYDON, foreløpig). D′ er skjæringspunktet for samme linje. Gjentakbarhet ifølge Galbraith: CV 0,4 % (10 løpere)."
+    }
   }
 }

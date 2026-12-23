@@ -407,6 +407,7 @@
     "turnRightS": "Time, turn on right leg"
   },
   "metrics": {
+    "reps": "Repetitions",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relative strength",
@@ -559,6 +560,7 @@
     "hintSides": "Each row is one attempt per side (attempt 1, 2, 3). The best or the mean counts for each side, and all attempts are kept. If only one side is invalid, leave its field empty."
   },
   "quality": {
+    "csImplausible": "These runs give no plausible value: at least one was probably not maximal (KYDON rule, not scientifically reviewed).",
     "status": {
       "valid": "Reliable",
       "questionable": "With caveats",
@@ -570,7 +572,8 @@
     "noBodyWeight": "No body weight on file — relative strength cannot be computed",
     "noBenchmarkContext": "Sex or age missing — no percentile comparison possible",
     "submaximal": "RPE below 8: not taken to maximum",
-    "estimatedFromManyReps": "1RM estimated from many repetitions — wider spread"
+    "estimatedFromManyReps": "1RM estimated from many repetitions — wider spread",
+    "runOutside": "A run shorter than 2 or longer than 15 minutes does not count; without three valid runs there is no estimation error."
   },
   "charts": {
     "unavailable": "The chart could not be loaded. The values are fully available in the table view.",
@@ -1229,7 +1232,7 @@
       "trendMeta": "7-day mean vs the 7 before",
       "trendNeeds": "needs 3 weigh-ins in each of two weeks",
       "ratio": "Load ratio {{ratio}} (7 vs 28 days)",
-      "ratioNeeds": "ratio from 14 recorded days of 28",
+      "ratioNeeds": "ratio after four fully recorded weeks; a rest day is an entry without a session",
       "completeness": "{{pct}} % of the last 14 days recorded",
       "noJudgement": "Nothing here is a recommendation."
     },
@@ -1547,10 +1550,12 @@
     "noCategory": "No sport in the profile",
     "noCategoryBody": "A sport module needs a sport. Enter it in the profile and your figures will appear here.",
     "criticalSpeed": "Critical speed",
-    "criticalSpeedSub": "From two maximal runs of different duration.",
+    "criticalSpeedSub": "From maximal runs of different duration (2 to 15 minutes).",
     "criticalSpeedPace": "{{pace}} per km",
     "reserve": "Distance reserve {{meters}} m",
-    "fromTwoRuns": "From {{first}} and {{second}}.",
+    "fromTwoRuns": "From {{first}} and {{second}}. Approximation: two runs do not show how well the line fits.",
+    "fromRuns": "From {{n}} runs.",
+    "runsOutside": "Not used because shorter than 2 or longer than 15 minutes: {{n}}.",
     "toHistory": "Whether a change exceeds the measurement error is shown in each individual test’s history.",
     "domains": "Moderate up to {{moderate}} per km, heavy up to {{heavy}} per km, faster is severe.",
     "combined": "From two tests",

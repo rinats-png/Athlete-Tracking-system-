@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { openDemo, openGuest } from './helpers'
-import { durabilityPoints, durabilitySeries, DURABILITY_MIN_CHANGE_PP } from '../src/domain/durability'
+import { durabilityPoints, durabilitySeries } from '../src/domain/durability'
+import { localDay } from '../src/domain/diary'
 import { runInsights, type InsightContext } from '../src/domain/insightEngine'
 import type { StoredResult } from '../src/lib/store/localStore'
 
@@ -57,6 +58,14 @@ function ctx(results: StoredResult[]): InsightContext {
 }
 
 test.describe('Erhalt je Quelle', () => {
+  test('Kampfrunden: verglichen wird nur bei gleicher Rundenzahl', () => {
+    const rounds = (n: number, offset: number) =>
+      result('combat_rounds', Object.fromEntries(Array.from({ length: n }, (_, i) => [`round${i + 1}Actions`, 40 - i * 3])), offset, {}, 100)
+    const pts = durabilityPoints([rounds(3, -50), rounds(5, -40), rounds(3, -30), rounds(5, -20), rounds(3, -1)])
+    const series = durabilitySeries(pts, 'combat_rounds')
+    expect(series.points.map((p) => p.day)).toEqual([day(-50), day(-30), day(-1)])
+  })
+
   test('Zirkel: Satz 4 in Prozent von Satz 1', () => {
     const [p] = durabilityPoints([circuit(20, 15, -1)])
     expect(p.retentionPct).toBe(75)
@@ -107,13 +116,27 @@ test.describe('Verlauf gegen die eigene Streuung', () => {
     const results = [...base, circuit(20, 12, -20), circuit(20, 11, -5)]
     const s = durabilitySeries(durabilityPoints(results), 'fatigue_circuit_4x30s')
     expect(s.verdict).toBe('worsened')
-    expect(s.detectablePp).toBeGreaterThanOrEqual(DURABILITY_MIN_CHANGE_PP)
+    // Nie kleiner als ein Zählschritt: eine Wiederholung von 20 sind 5 Punkte.
+    expect(s.detectablePp).toBeGreaterThanOrEqual(5)
     const hits = runInsights(ctx(results), []).active.filter((i) => i.ruleId === 'durability_worsened')
     expect(hits).toHaveLength(1)
     expect(hits[0].evidence).toHaveLength(2)
     // Ohne Freischaltung schweigt die Regel.
     expect(runInsights({ ...ctx(results), can: () => false }, []).active.filter((i) => i.ruleId === 'durability_worsened')).toHaveLength(0)
   })
+})
+
+test('eine Wiederholung Unterschied ist auch bei ruhiger Vorgeschichte kein Rückgang', () => {
+  const base = [15, 15, 15, 15].map((s4, i) => circuit(20, s4, -100 + i * 10))
+  const s = durabilitySeries(durabilityPoints([...base, circuit(20, 14, -20), circuit(20, 14, -5)]), 'fatigue_circuit_4x30s')
+  expect(s.verdict).toBe('within_noise')
+  expect(s.detectablePp).toBe(5)
+})
+
+test('andere Vorgaben gehen nicht in die Reihe ein', () => {
+  const rounds = (seconds: number, offset: number) => result('combat_rounds', { roundSeconds: seconds, round1Actions: 40, round2Actions: 36, round3Actions: 30 }, offset, {}, 100)
+  const pts = durabilityPoints([rounds(180, -30), rounds(120, -20), rounds(180, -1)])
+  expect(pts.map((p) => p.day)).toEqual([day(-30), day(-1)])
 })
 
 test.describe('Im Bildschirm', () => {
@@ -134,5 +157,40 @@ test.describe('Im Bildschirm', () => {
     const panel = page.getByTestId('durability')
     await expect(panel).toBeVisible()
     await expect(panel.getByRole('link', { name: /Ermüdungszirkel/ })).toBeVisible()
+  })
+})
+
+test('Wiederholungen am selben Tag sind weder Streuung noch Trend', () => {
+  const at = (third: number, offset: number, i: number) => ({ ...result('combat_rounds', { round1Actions: 40, round2Actions: 36, round3Actions: third / 5 }, offset, {}, 100), id: `same-${i}` })
+  const pts = durabilityPoints([at(180, -30, 1), at(150, -30, 2), at(180, -30, 3), at(150, -30, 4), at(170, -2, 5), at(169, -1, 6)])
+  const series = durabilitySeries(pts, pts[0].source)
+  expect(series.points.map((p) => p.day)).toEqual([day(-30), day(-2), day(-1)])
+  expect(series.verdict).toBe('unknown')
+})
+
+test.describe('Koppeltraining gegen die frische 5-km-Pace', () => {
+  const five = (offset: number, seconds = 1200) => result('run_5k', { durationSeconds: seconds }, offset, { avg_pace_s_per_km: seconds / 5 })
+  const brick = (offset: number, metres: number) => result('brick_bike_run', { durationSeconds: 3600 + 1500, bikeMinutes: 60, runDistanceM: metres }, offset, { avg_pace_s_per_km: 300 })
+
+  test('eine Notiz am jüngsten 5-km-Lauf nimmt die früheren nicht weg', () => {
+    const noted = { ...five(-5), notes: 'Gegenwind', protocol: { method: 'hand_stopwatch', deviation: 'Gegenwind' } } as unknown as StoredResult
+    expect(durabilityPoints([five(-40), brick(-30, 5000), noted])).toHaveLength(1)
+  })
+
+  test('ein abgebrochener 5-km-Lauf ist kein frischer Bezug', () => {
+    const aborted = { ...five(-2, 2000), protocol: { abortReason: 'pain' } } as unknown as StoredResult
+    const [p] = durabilityPoints([five(-10), aborted, brick(-1, 5000)])
+    expect(p.retentionPct).toBe(80)
+  })
+
+  test('nur 5 km werden gegen 5 km gestellt', () => {
+    expect(durabilityPoints([five(-10), brick(-1, 10000)])).toHaveLength(0)
+    expect(durabilityPoints([five(-10), brick(-1, 5000)])).toHaveLength(1)
+  })
+
+  test('der Messtag ist der Ortstag', () => {
+    const late = { ...five(-10), performedAt: '2026-03-01T23:30:00.000Z' } as StoredResult
+    const circuitLate = { ...circuit(20, 15, -1), performedAt: late.performedAt }
+    expect(durabilityPoints([circuitLate])[0].day).toBe(localDay(new Date(late.performedAt)))
   })
 })

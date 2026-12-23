@@ -1,3 +1,4 @@
+import { monotonyFrom } from '@/domain/monotony'
 import { RIEGEL_EXPONENTS } from '@/data/paceRules'
 import type { StoredActivity } from '@/lib/store/localStore'
 import { riegelTime } from './riegel'
@@ -281,7 +282,7 @@ export function monotony(s: DailySeries): number | null {
   if (w.length < 7) return null
   const m = mean(w)
   const sd = Math.sqrt(mean(w.map((x) => (x - m) ** 2)))
-  return sd > 0 ? m / sd : null
+  return monotonyFrom(m, sd)
 }
 
 /**
@@ -399,8 +400,8 @@ export function consistency(acts: StoredActivity[], today: string): Consistency 
 
 // --- Namen: lockere und harte Einheiten ------------------------------------------
 
-const QUALITY = /×|\d\s*x\s*\d|schwelle|tempo|intervall|rennen|wettkampf|steigerung|einlaufen|threshold|interval|race|tempo/i
-const HARD = /×|\d\s*x\s*\d|intervall|schwelle|tempo|threshold|interval/i
+const QUALITY = /×|\d\s*x\s*\d|schwelle|tempo|intervall|rennen|wettkampf|steigerung|einlaufen|threshold|interval|race|umbral|seuil|fraction|drempel|tærskel|terskel|tröskel|wedstrijd|competici|compétition|konkurr|tävling/i
+const HARD = /×|\d\s*x\s*\d|intervall|schwelle|tempo|threshold|interval|umbral|seuil|fraction|drempel|tærskel|terskel|tröskel/i
 export const soundsLikeQuality = (name: string) => QUALITY.test(name)
 export const soundsHard = (name: string) => HARD.test(name)
 
