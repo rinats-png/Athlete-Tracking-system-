@@ -75,6 +75,10 @@ Alle acht Studien mit ihren 54 Gruppen geprüft, anhand der Angaben im Bestand (
 
 Heute erfüllt also keine Quelle die Bedingungen für A. Für 23 Gruppen wäre B vertretbar; das bringt einen treffenderen Namen, aber weiterhin keine Stufe.
 
+**Zweite Sicht (Sitzung Referenzen, sie hat die Bindungen eingebaut):** gleiche Zahlen. Auch dort ist Tomkinson der einzige Kandidat für eine Norm, dagegen sprechen die zusammengefassten
+Länder und umgerechneten Werte. Bei Pratt, Tremblay und Piper hält sie «Orientierung» für richtig (Pratt: zwei Versuche; Tremblay: eine Korrektur erlaubt; Piper: enge Einzelgruppe).
+Der Vorschlag B für diese 23 Gruppen ist also strittig und braucht eine fachliche Entscheidung.
+
 ## Offen
 
 | Punkt | Wartet auf |
