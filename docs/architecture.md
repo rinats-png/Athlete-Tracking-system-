@@ -325,6 +325,10 @@ Projekt `baseline-diagnostics`, Region `eu-central-1` (Frankfurt).
 | `push` | Web Push: fällige Erinnerungen (Cron), Test, Rundruf, Trainer | ja / Cron-Geheimnis |
 | `track` | Analytics-Eingang ohne IP und User-Agent | ja |
 
+Jede Function, die die App über den Client aufruft, erlaubt in ihrer Antwort auf die
+Voranfrage `authorization, x-client-info, apikey, content-type`; fehlt einer, bricht der Browser
+den Aufruf ab, bevor sie läuft (`tests/anfragekopf.spec.ts` ruft die Handler unmittelbar auf).
+
 Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 `_shared/push.ts`, `_shared/analytics.ts`.
 
