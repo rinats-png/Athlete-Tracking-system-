@@ -7,6 +7,16 @@
  "umwelt": [],
  "node": "v22.24.0",
  "playwright": "1.62.1",
- "status": "läuft",
- "am": "2026-12-23T17:22Z"
+ "status": "fertig",
+ "am": "2026-12-23T17:26Z",
+ "rc": 1,
+ "summe": "6 failed, 1 skipped, 222 passed",
+ "rot": [
+  "tests/abnahme-trainer-formeln.spec.ts:63:1",
+  "tests/coachToday.spec.ts:117:3",
+  "tests/kunstzahlen.spec.ts:104:3",
+  "tests/mathematik-f.spec.ts:502:3",
+  "tests/mondayBrief.spec.ts:13:3",
+  "tests/trainerGruppe.spec.ts:110:3"
+ ]
 }
