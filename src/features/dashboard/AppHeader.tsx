@@ -91,7 +91,8 @@ export function AppHeader({
         </div>
         {/* Tasten und Kürzel in px: die Schrift hier ist es auch, und bei doppelter
             Grundschrift (rem) schöbe die Reihe sonst jede Seite über den Rand. */}
-        <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2 max-[359px]:gap-0">
+        {/* Grundbreite in rem: umbrochen wird bei grosser Schrift, nicht wegen eines langen Namens. */}
+        <div className="ml-auto flex min-w-0 flex-1 basis-[10rem] items-center justify-end gap-1 sm:gap-2 max-[359px]:gap-0 lg:flex-none">
           {/* Suche: Sportart, Test, Training oder Ziel — von jedem Bildschirm aus. */}
           <Link
             to="/suche"

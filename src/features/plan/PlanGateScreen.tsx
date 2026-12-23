@@ -72,7 +72,7 @@ export function PlanGateScreen() {
             const reached = order[gate.level] >= order[l]
             const Icon = reached ? LockOpen : Lock
             return (
-              <li key={l} data-testid={`gate-level-${l}`} data-reached={reached} className={cn('flex gap-3 border-t border-line px-4 py-3 first:border-t-0', !reached && 'opacity-70')}>
+              <li key={l} data-testid={`gate-level-${l}`} data-reached={reached} className={cn('flex gap-3 border-t border-line px-4 py-3 first:border-t-0', !reached && 'bg-surface-sunken')}>
                 <Icon size={18} className="mt-0.5 shrink-0" aria-hidden />
                 <div>
                   <p className="font-display text-[15px] font-semibold">{t(`gate.level.${l}.name`)}<span className="ml-2 text-[12px] font-normal text-ink-secondary">{t(reached ? 'gate.reached' : 'gate.locked')}</span></p>

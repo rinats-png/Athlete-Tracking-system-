@@ -16,6 +16,7 @@ export function TestDaySelect({ days, value, onChange }: { days: StoredTestDay[]
         onChange={(e) => onChange(e.target.value)}
         data-testid="testday-select"
       >
+        {!days.some((d) => d.id === value) && <option value={value}>{t('group.withoutDay')}</option>}
         {days.map((d, i) => (
           <option key={d.id} value={d.id}>
             {`${d.title || `${formatDate(`${d.plannedOn}T12:00:00Z`, locale)} (${i + 1})`} · ${t('coach.filter.people', { count: d.athleteIds.length })}`}
