@@ -3,7 +3,7 @@
  "prio": 3,
  "schreibt": [],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "QUE-1",
  "titel": "379 Quellenangaben bilanzieren, 22 nicht gefundene klären",
  "wer": "Wissenschaft 2",
@@ -11,5 +11,11 @@
  "angelegt": "2026-12-23T17:52Z",
  "seit": "2026-12-23T19:42Z",
  "aktiv": "2026-12-23T19:42Z",
- "uebergaben": 1
+ "uebergaben": 1,
+ "verdichtungen": 27,
+ "tokenAus": 1123852,
+ "tokenGelesenMio": 298,
+ "ergebnis": "Bilanz 379 lückenlos: 318 A, 39 B, 3 C, 16 D, 1 E, 2 F; cloud/s-quellenbilanz",
+ "gleich": 0,
+ "commit": "60b5754d"
 }
