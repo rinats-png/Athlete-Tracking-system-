@@ -7,6 +7,9 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+
+**Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
+
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
 Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvariante, getrennt davon die Aussage gegen die Schwankung), Wiederholungstermin, Verweise auf selbst einstellbares Training (keine Empfehlung) und worauf ein Urteil sich stützt. Nutzt `domain/evaluation.ts` aus `cloud/b-bewertung`. Nicht abgenommen.
