@@ -123,9 +123,10 @@ export function formatSigned(value: number | null | undefined, locale: AppLocale
   }).format(value)
 }
 
+/** Ein reiner Tag (`JJJJ-MM-TT`) ist ein Kalendertag und wird nie über die Zeitzone verschoben. */
 export function formatDate(iso: string | null | undefined, locale: AppLocale): string {
   if (!iso) return '—'
-  return dayFormat(locale).format(new Date(iso))
+  return dayFormat(locale).format(new Date(iso.length === 10 ? `${iso}T12:00:00` : iso))
 }
 
 /** "vor 3 Monaten" — im Diagnostikkontext die wichtigere Zeitangabe. */

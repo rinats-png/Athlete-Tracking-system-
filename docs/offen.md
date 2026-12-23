@@ -10,6 +10,13 @@ Stand: 23. Dezember 2026
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
+## Stand 23.12. — Rechenwege S-4 und S-5 (`cloud/b-stichprobe`)
+
+Umgesetzt, Gegenprüfung steht aus: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone.
+
+- [ ] Weitere Stellen lesen den Messtag noch als UTC-Tag (`performedAt.slice(0, 10)`): Gruppentest, Stationen, Kiosk, Testtag, Verlaufsfilter, Rennsimulation, Hinweise, Bearbeiten eines Ergebnisses. Sichtbar wird das ab UTC+13 (Auckland im Sommer): eine heute um 12 Uhr eingetragene Messung zählt dort zum Vortag. Nicht Teil des Auftrags.
+- [ ] Der Ortstag richtet sich nach der Zeitzone des Geräts beim Lesen. Wer nach der Messung weit reist, kann einen Tag Unterschied sehen; die Zone der Messung ist nicht gespeichert.
+
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
 Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvariante, getrennt davon die Aussage gegen die Schwankung), Wiederholungstermin, Verweise auf selbst einstellbares Training (keine Empfehlung) und worauf ein Urteil sich stützt. Nutzt `domain/evaluation.ts` aus `cloud/b-bewertung`. Nicht abgenommen.

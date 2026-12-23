@@ -1,5 +1,5 @@
 import { getTest } from '@/data/testCatalog'
-import { localDay } from '@/domain/diary'
+import { localDay, shiftDay } from '@/domain/diary'
 import { DEFAULT_RETEST_DAYS } from '@/domain/nextTest'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -36,7 +36,11 @@ export function intervalFor(slug: string, settings: ReminderSettings): number {
   return settings.reminderIntervalDays[slug] ?? DEFAULT_RETEST_DAYS
 }
 
-/** Alle gemessenen Tests mit ihrem Fälligkeitstermin, überfällige zuerst. */
+/**
+ * Alle gemessenen Tests mit ihrem Fälligkeitstermin, überfällige zuerst.
+ * Gezählt werden Kalendertage ab dem Ortstag der Messung, nicht Tage zu 24
+ * Stunden: sonst kippt der Termin über eine Zeitumstellung.
+ */
 export function dueTests(
   results: StoredResult[],
   settings: ReminderSettings,
@@ -48,16 +52,17 @@ export function dueTests(
     const current = latest.get(result.testSlug)
     if (!current || result.performedAt > current.performedAt) latest.set(result.testSlug, result)
   }
+  const today = Date.parse(localDay(asOf))
   return [...latest.values()]
     .map((result) => {
       const intervalDays = intervalFor(result.testSlug, settings)
-      const due = new Date(new Date(result.performedAt).getTime() + intervalDays * DAY)
+      const dueOn = shiftDay(localDay(new Date(result.performedAt)), intervalDays)
       return {
         slug: result.testSlug,
         lastPerformedAt: result.performedAt,
         intervalDays,
-        dueOn: localDay(due),
-        overdueDays: Math.floor((asOf.getTime() - due.getTime()) / DAY),
+        dueOn,
+        overdueDays: (today - Date.parse(dueOn)) / DAY,
       }
     })
     .sort((a, b) => b.overdueDays - a.overdueDays)
