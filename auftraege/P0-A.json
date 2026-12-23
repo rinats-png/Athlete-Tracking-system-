@@ -1,0 +1,23 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "src/domain/syncMerge.ts",
+  "src/domain/syncRecords.ts",
+  "src/domain/syncSeries.ts",
+  "src/domain/syncDay.ts",
+  "src/lib/supabase/sync.ts"
+ ],
+ "haengtAb": [
+  "P0-G2",
+  "P0-S1"
+ ],
+ "status": "offen",
+ "id": "P0-A",
+ "titel": "A Gleichzeitige Änderungen und Konflikte (Tagesregel, gemeinsamer Stand)",
+ "fehler": "tagesregel",
+ "abnahme": "Vorschlag geprüft, 2000 neue Läufe ohne Fund, echte lokale Datenbank",
+ "stufe": "A",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:55Z"
+}
