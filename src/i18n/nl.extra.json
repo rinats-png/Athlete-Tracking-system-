@@ -7246,16 +7246,20 @@
   "outlook": {
     "title": "Hoe verder",
     "retest": {
-      "title": "Wanneer opnieuw testen",
-      "from": "Vanaf {{date}}.",
-      "due": "Gepland sinds {{date}}.",
-      "own": "{{days}} dagen na je laatste meting, je eigen interval.",
-      "none": "Voor deze test is geen interval onderbouwd. Bepaal zelf wanneer je opnieuw meet.",
-      "change": "Interval instellen"
-    },
+        "title": "Wanneer opnieuw testen",
+        "from": "Vanaf {{date}}.",
+        "due": "Gepland sinds {{date}}.",
+        "own_one": "Jouw interval: elke {{count}} dag.",
+        "own_other": "Jouw interval: elke {{count}} dagen.",
+        "preset_one": "KYDON-standaard: elke {{count}} dag – niet wetenschappelijk onderbouwd, aanpasbaar.",
+        "preset_other": "KYDON-standaard: elke {{count}} dagen – niet wetenschappelijk onderbouwd, aanpasbaar.",
+        "off": "De herinnering staat uit.",
+        "change": "Interval instellen"
+      },
     "training": {
       "title": "Zelf trainen",
       "hint": "Geen trainingsadvies: KYDON leidt uit een testresultaat geen oefeningen of belasting af. Hier vind je inhoud over wat deze test meet; je kiest en stelt zelf in.",
+        "none": "KYDON heeft geen trainingsinhoud voor wat deze test meet.",
       "search": "{{focus}} bekijken"
     },
     "reliability": {

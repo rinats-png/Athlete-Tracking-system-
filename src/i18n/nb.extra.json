@@ -7246,16 +7246,20 @@
   "outlook": {
     "title": "Slik går du videre",
     "retest": {
-      "title": "Når du bør teste igjen",
-      "from": "Fra {{date}}.",
-      "due": "Forfalt siden {{date}}.",
-      "own": "{{days}} dager etter din siste måling, ditt eget intervall.",
-      "none": "Det finnes ikke noe dokumentert intervall for denne testen. Bestem selv når du vil måle igjen.",
-      "change": "Velg intervall"
-    },
+        "title": "Når du bør teste igjen",
+        "from": "Fra {{date}}.",
+        "due": "Forfalt siden {{date}}.",
+        "own_one": "Ditt intervall: hver {{count}}. dag.",
+        "own_other": "Ditt intervall: hver {{count}}. dag.",
+        "preset_one": "KYDON-standard: hver {{count}}. dag – ikke vitenskapelig belagt, kan endres.",
+        "preset_other": "KYDON-standard: hver {{count}}. dag – ikke vitenskapelig belagt, kan endres.",
+        "off": "Påminnelsen er slått av.",
+        "change": "Velg intervall"
+      },
     "training": {
       "title": "Tren på egen hånd",
       "hint": "Ingen treningsanbefaling: KYDON utleder verken øvelser eller belastning av et testresultat. Her finner du innhold om det testen måler; du velger og stiller inn selv.",
+        "none": "KYDON har ikke treningsinnhold for det denne testen måler.",
       "search": "Vis {{focus}}"
     },
     "reliability": {
