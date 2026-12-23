@@ -1,0 +1,20 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "src/lib/store/unsent.ts",
+  "src/lib/store/foreignStore.ts",
+  "src/lib/store/foreignKeep.ts",
+  "src/lib/store/wipeDevice.ts"
+ ],
+ "haengtAb": [
+  "P0-S1"
+ ],
+ "status": "offen",
+ "id": "P0-C",
+ "titel": "C Kontowechsel und Offline-Daten (zwei Reiter, Kontosicht)",
+ "abnahme": "Fälle je Lage grün, Fremdprüfung",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:55Z"
+}
