@@ -40,6 +40,6 @@ export function stepOnsets(s: OnsetState, t: number, level: number): OnsetState 
 export function calibrate(peaks: number[], noise: number): number | null {
   const p = peaks.filter((x) => Number.isFinite(x) && x > 0).sort((a, b) => a - b)
   if (p.length < 5) return null
-  const median = p[Math.floor(p.length / 2)]
+  const median = (p[Math.floor((p.length - 1) / 2)] + p[Math.floor(p.length / 2)]) / 2
   return Math.max(median * 0.6, noise * 3, 0.02)
 }

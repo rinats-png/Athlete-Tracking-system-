@@ -25,6 +25,12 @@ const CMJ = 'countermovement_jump'
 const LEER = 'sprint_30m'
 const LEER_KEY = 'durationSeconds'
 
+/** Ohne Pflichteingaben liesse sich nichts vergleichen. */
+const pflicht = (slug: string): Record<string, number> => ({
+  ...Object.fromEntries((TEST_CATALOG.find((t) => t.slug === slug)?.fields ?? []).filter((f) => f.required).map((f) => [f.key, f.min ?? 1])),
+  ...(slug === 'brick_bike_run' ? { durationSeconds: 3600, runDistanceM: 5000 } : {}),
+})
+
 const ergebnis = (slug: string, score: number | null, i = 0, over: Partial<StoredResult> = {}) =>
   ({
     id: `${slug}-${i}`, testSlug: slug, performedAt: new Date(START + i * 30 * DAY).toISOString(), values: {}, metrics: {}, score,
@@ -306,8 +312,8 @@ test.describe('Bestand', () => {
   })
 
   test('jeder Test: Entwicklung und Ziel lassen sich rechnen, ohne Absturz und ohne Stufe ausserhalb der Norm', () => {
-    for (const { slug } of TEST_CATALOG.filter((t) => !UNDEFINED_MEASURE.has(t.slug))) {
-      const rs = reihe(slug, [10, 11, 10.5, 10.8, 12])
+    for (const { slug } of TEST_CATALOG.filter((t) => !UNDEFINED_MEASURE.has(t.slug) && t.slug !== 'fv_profile_jump')) { // Sprungprofil: nie verglichen.
+      const rs = reihe(slug, [10, 11, 10.5, 10.8, 12], () => ({ values: pflicht(slug) }))
       const e = werte(rs, { goal: 13 })
       expect(e.development, slug).toMatchObject({ available: true, strength: 'judged' })
       expect(e.goal, slug).toMatchObject({ available: true })

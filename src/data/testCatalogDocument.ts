@@ -148,7 +148,8 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
     primaryUnit: 'Runden',
     fields: [
       { key: 'rounds', type: 'integer', unit: 'Runden', required: true, min: 0, max: 40 },
-      { key: 'partialReps', type: 'integer', unit: 'Wdh.', required: false, min: 0, max: 30 },
+      // Drei Elemente je Runde: mit dem dritten ist die Runde voll.
+      { key: 'partialReps', type: 'integer', unit: 'Wdh.', required: false, min: 0, max: 2 },
       ...HR_AFTER,
       RPE,
     ],

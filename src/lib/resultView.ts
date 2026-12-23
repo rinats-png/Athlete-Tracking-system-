@@ -1,4 +1,5 @@
 import { getTest } from '@/data/testCatalog'
+import { isApproachWatt } from '@/domain/metricContract'
 import { changeReport, readingStep } from '@/domain/change'
 import { isPersonalBest } from '@/lib/scoring'
 import { formatAmount, formatDuration, formatMeasurement, formatNumber, formatSigned, type UnitSystem } from '@/lib/format'
@@ -6,10 +7,10 @@ import type { AppLocale, TestSummary } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
 import { isMetricShown } from '@/domain/retiredMetrics'
-import { isOutdatedProtocol } from '@/domain/protocolRevision'
+import { resultMark } from '@/domain/resultCaveats'
 
 /** Einheit jeder abgeleiteten Metrik; Indizes und Anzahlen haben keine. */
-const METRIC_UNITS: Record<string, string> = {
+export const METRIC_UNITS: Record<string, string> = {
   vo2max_ml_kg_min: 'ml/kg/min',
   vo2max_ift_ml_kg_min: 'ml/kg/min',
   one_rm_kg: 'kg',
@@ -95,7 +96,7 @@ export function toSummaries(results: StoredResult[], locale: AppLocale): TestSum
       // Die aussagekräftigste abgeleitete Metrik als Zusatz unter dem Namen.
       const derived: TestSummary['derived'] = {}
       for (const key of test.derivedMetrics.filter(isMetricShown)) {
-        const value = result.metrics[key]
+        const value = isApproachWatt(result, key) ? null : result.metrics[key]
         if (value != null) derived[key] = { value, unit: METRIC_UNITS[key] ?? null }
       }
 
@@ -111,7 +112,7 @@ export function toSummaries(results: StoredResult[], locale: AppLocale): TestSum
         direction: test.direction,
         delta: changeReport(results, result).sincePrevious,
         isPersonalBest: isPersonalBest(results, result),
-        outdatedProtocol: isOutdatedProtocol(result),
+        mark: resultMark(result),
         // Der Index-Signaturtyp liefert `number`, obwohl der Schlüssel fehlen
         // kann — deshalb hier ausdrücklich auf `number | null` festlegen.
         rpe: (result.values.rpe as number | undefined) ?? null,

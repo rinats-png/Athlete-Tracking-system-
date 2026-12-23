@@ -9,6 +9,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import type { StoredTestDay } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { groupStats } from '@/domain/groupStats'
+import { ExclusionLines } from '@/features/shared/ExclusionLines'
 import { progressOf, stationState } from '@/domain/testDay'
 import { formatDate, formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
@@ -107,12 +108,15 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
                     <td className="px-3 py-2">{open.length === 0 ? '—' : `${open.length}: ${names(open)}`}</td>
                     <td className="readout px-3 py-2">
                       {num(stats.median)}
+                      {stats.measured > 0 && <span className="block font-sans text-[11px] font-normal text-ink-muted">{t('exclusion.used', { count: stats.measured })}</span>}
+                      <ExclusionLines excluded={stats.excluded} reasons={['noValue', 'incomparable', 'outdated']} />
                       {stats.rounds != null && (
                         <span className="block font-sans text-[11px] font-normal text-ink-muted">{t('group.forRounds', { count: stats.rounds })}</span>
                       )}
                       {stats.otherMethod > 0 && (
                         <span className="block font-sans text-[11px] font-normal text-ink-muted">{t(station.slug === 'combat_rounds' ? 'group.otherRounds' : 'group.otherMethod')}: {stats.otherMethod}</span>
                       )}
+                      {stats.noDistance && <span className="block font-sans text-[11px] font-normal text-ink-muted">{t('compare.gaps.no_distance')}</span>}
                     </td>
                     <td className="readout px-3 py-2">{num(stats.best)}</td>
                     <td className="readout px-3 py-2">{num(stats.worst)}</td>

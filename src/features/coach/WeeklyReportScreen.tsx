@@ -35,7 +35,7 @@ export function WeeklyReportScreen() {
   const athlete = active.find((a) => a.id === id) ?? active[0] ?? null
 
   const report = useMemo(
-    () => (athlete ? weeklyReport({ athlete: { profile: athlete.profile, results: athlete.results, workouts: athlete.workouts, diary: athlete.diary }, trainingBlocks: athlete.trainingBlocks, reminders: reminderSettingsOf(athlete.profile) }, recipient) : null),
+    () => (athlete ? weeklyReport({ athlete: { profile: athlete.profile, results: athlete.results, workouts: athlete.workouts, diary: athlete.diary, activities: athlete.activities }, trainingBlocks: athlete.trainingBlocks, reminders: reminderSettingsOf(athlete.profile) }, recipient) : null),
     [athlete, recipient],
   )
   if (!athlete || !report) return <EmptyState title={t('coachDash.emptyTitle')} body={t('coachDash.emptyBody')} />

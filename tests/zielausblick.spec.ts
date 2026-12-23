@@ -190,7 +190,7 @@ test.describe('Zielanzeige: behobene Fehler', () => {
   })
 
   test('ohne jede Vergleichsgruppe: Erklärung da, keine leere Stufenskala, Absage höchstens einmal', async ({ page }) => {
-    await zeige(page, series('farmers_carry', [40, 41]), { farmers_carry: 60 }, 'farmers_carry-1')
+    await zeige(page, [40, 41].map((v, i) => mk('farmers_carry', v, i, { loadKg: 24 })), { farmers_carry: 60 }, 'farmers_carry-1')
     await expect(page.getByTestId('result-measures')).toContainText('Was diese Kennzahl ist', { ignoreCase: true })
     await expect(page.getByTestId('development-retest')).toBeVisible()
     const text = await page.locator('main').innerText()

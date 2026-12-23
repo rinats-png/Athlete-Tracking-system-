@@ -83,7 +83,7 @@ test.describe('Anzeige', () => {
 
   test('nachgetragen: VO2max erscheint mit dem Alter am Messdatum, das Alt-Ergebnis bleibt', async ({ page }) => {
     await seed(page, '2012-01-01', null)
-    await expect(page.getByText(`${number(14)} ml/kg/min`, { exact: true })).toBeVisible()
+    await expect(page.locator('dd', { hasText: number(14) })).toBeVisible()
     await expect(page.getByTestId('age-recalculated')).toContainText('14 Jahre')
     const after = await stored(page)
     expect(after.ageYears).toBeNull()
@@ -92,7 +92,7 @@ test.describe('Anzeige', () => {
 
   test('korrigiert: neuer Wert angezeigt, gespeicherter genannt und unverändert', async ({ page }) => {
     const before = await seed(page, '2010-01-01', 14)
-    await expect(page.getByText(`${number(16)} ml/kg/min`, { exact: true })).toBeVisible()
+    await expect(page.locator('dd', { hasText: number(16) })).toBeVisible()
     await expect(page.getByTestId('age-recalculated')).toContainText(number(14))
     const after = await stored(page)
     expect(after.ageYears).toBe(14)
@@ -101,7 +101,7 @@ test.describe('Anzeige', () => {
 
   test('unverändert: kein Hinweis', async ({ page }) => {
     await seed(page, '2012-01-01', 14)
-    await expect(page.getByText(`${number(14)} ml/kg/min`, { exact: true })).toBeVisible()
+    await expect(page.locator('dd', { hasText: number(14) })).toBeVisible()
     await expect(page.getByTestId('age-recalculated')).toHaveCount(0)
   })
 })

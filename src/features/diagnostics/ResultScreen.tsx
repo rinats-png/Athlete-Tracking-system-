@@ -1,4 +1,6 @@
-import { outdatedMetric } from '@/domain/metricContract'
+import { droppedKeys } from '@/domain/storedRules'
+import { resultCaveats } from '@/domain/resultCaveats'
+import { isApproachWatt, outdatedMetric } from '@/domain/metricContract'
 import { useMemo, useState } from 'react'
 import { isMetricShown } from '@/domain/retiredMetrics'
 import { statedMethod } from '@/domain/protocolMatch'
@@ -121,14 +123,15 @@ export function ResultScreen() {
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%]"><KydonCurve type="exercise" /></div>
             {/* Der Messwert ist der Held der Oberfläche — vor Überschrift,
                 Symbol und Fläche. Deshalb diese Grösse. */}
-            <p className="readout text-[64px] leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px]">
+            {/* Lange Werte («29,5 W/kg») liefen bei 320 px über den Rand. */}
+            <p className={`readout leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px] ${formatResultValue(result, locale).length > 8 ? 'text-[48px]' : 'text-[64px]'}`}>
               {formatResultValue(result, locale)}
             </p>
             {/* Was gemessen wurde: derselbe Satz wie auf der Testseite. */}
             <MetricMeaning
               description={pick(test.summary, locale) ?? ''}
               // Die Erklärung der Sauerstoffaufnahme spricht von einer Schätzung: nicht, wo sie selbst gemessen ist.
-              metricKey={test.fields.some((f) => f.key === 'vo2max_ml_kg_min') ? null : (rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && result.metrics[key] != null) ?? test.primaryMetric)}
+              metricKey={test.fields.some((f) => f.key === 'vo2max_ml_kg_min') ? null : (rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) ?? test.primaryMetric)}
             />
             {pace && (
               <p className="mt-2 text-[16px] font-medium" data-testid="result-pace">
@@ -143,12 +146,13 @@ export function ResultScreen() {
             {quality && quality.reasons.length > 0 && (
               <p className="mt-2 text-[12px] text-warning">
                 {t('result.dataQuality')}: {t(`quality.status.${quality.status}`)} — {quality.reasons.map((r) => t(r)).join(' ')}
+                {droppedKeys(result).length > 0 && ` ${t('quality.droppedValues', { list: droppedKeys(result).map((k) => t(`metrics.${k}`)).join(', ') })}`}
               </p>
             )}
-            {test.derivedMetrics.some((key) => isMetricShown(key) && result.metrics[key] != null) && (
+            {test.derivedMetrics.some((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) && (
               <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3 text-[12px]">
                 {test.derivedMetrics
-                  .filter((key) => isMetricShown(key) && result.metrics[key] != null)
+                  .filter((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null)
                   .map((key) => (
                     <div key={key} className="contents">
                       <dt className="text-ink-muted">
@@ -165,6 +169,11 @@ export function ResultScreen() {
                   ))}
               </dl>
             )}
+            {resultCaveats(result).map((key) => (
+              <p key={key} className="mt-2 text-[12px] leading-relaxed text-ink-muted" data-testid="result-caveat">
+                {t(key)}
+              </p>
+            ))}
             <SideBlock results={data.results} result={result} />
             <AgeNote result={result} />
             {result.notes && <p className="mt-3 text-[12px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
@@ -363,7 +372,7 @@ function Disclosure({
 function RawData({ result }: { result: StoredResult }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const unitOf = (key: string) => getTest(result.testSlug)?.fields.find((f) => f.key === key)?.unit
+  const fieldOf = (key: string) => getTest(result.testSlug)?.fields.find((f) => f.key === key)
   return (
     <details data-testid="result-raw">
       <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-[13px] text-ink-secondary">
@@ -372,12 +381,12 @@ function RawData({ result }: { result: StoredResult }) {
       <dl className="max-w-sm space-y-1 text-[13px]">
         {Object.entries(result.values).map(([key, raw]) => (
           <div key={key} className="flex justify-between gap-3">
-            <dt className="text-ink-muted">{t(`fields.${key}`)}</dt>
+            <dt className="text-ink-muted">{t(`fields.${fieldOf(key)?.labelKey ?? key}`)}</dt>
             <dd className="readout text-right">
               {isVariantKey(result.testSlug, key)
                 ? t(`variants.${key}.${raw}`)
                 : new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(raw)}
-              {unitOf(key) ? `\u00a0${unitOf(key)}` : ''}
+              {fieldOf(key)?.unit ? `\u00a0${fieldOf(key)?.unit}` : ''}
             </dd>
           </div>
         ))}
