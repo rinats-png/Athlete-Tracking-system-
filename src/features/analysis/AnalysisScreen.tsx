@@ -1,4 +1,3 @@
-import { judgedWithSem } from '@/features/shared/publishedSem'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowDown, ArrowRight, ArrowUp, Minus } from 'lucide-react'
@@ -64,7 +63,7 @@ export function AnalysisDeepDive() {
   )
   // Derselbe Messfehler wie am Ergebnis: `baselineComparisons` kennt den veröffentlichten nicht.
   const comparisons = useMemo(
-    () => baselineComparisons(data.results).map((row) => ({ ...row, judged: judgedWithSem(data.results, row.judged, row.current, row.baseline, ratingContextOf(data.profile)) })),
+    () => baselineComparisons(data.results),
     [data.results, data.profile],
   )
   const regression = useMemo(() => largestRegression(data.results), [data.results])
@@ -83,14 +82,14 @@ export function AnalysisDeepDive() {
   const comparisonRows = useMemo(
     () =>
       beforeId && afterId && beforeId !== afterId
-        ? compareAssessments(data, beforeId, afterId).map((row) => (row.judged ? { ...row, judged: judgedWithSem(data.results, row.judged, row.after!, row.before!, ratingContextOf(data.profile)) } : row))
+        ? compareAssessments(data, beforeId, afterId)
         : [],
     [data, beforeId, afterId],
   )
 
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
         <ConfidencePanel confidence={confidence} />
         <CoveragePanel coverage={coverage} />
 
@@ -363,7 +362,6 @@ function JudgedChange({ slug, judged, testId }: { slug: string; judged: JudgedCo
       </span>
       <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={testId}>
         {verdict === 'unknown_error' ? t('analysis.noVerdict') : t(verdict === 'within_noise' ? 'analysis.withinNoise' : 'analysis.beyondNoise', { limit: formatLimit(slug, judged, locale) })}
-        {judged.basis === 'published' && ` · ${t('historyHome.limitPublished')}`}
       </span>
     </>
   )

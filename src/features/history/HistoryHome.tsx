@@ -9,22 +9,21 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { ChangePill } from '@/components/charts/ChangePill'
 import { DeepChart } from '@/components/charts/DeepChart'
-import { scatterLine, scatterOf } from '@/features/shared/scatterLine'
+import { scatterLine } from '@/features/shared/scatterLine'
+import { scatterOf } from '@/domain/scatter'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { comparableDevice, comparableResults, earlierComparable, judgeAgainst } from '@/domain/change'
+import { changeReport, comparableDevice, comparableResults, judgeAgainst } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
-import { ratingContextOf } from '@/features/shared/profileContext'
-import { assessPerformance, publishedErrorFor } from '@/domain/performanceAssessment'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { chartScale, formatDate, formatMeasurement } from '@/lib/format'
-import { formatChange, formatDifference, formatLimit } from '@/lib/resultView'
+import { formatChange, formatDifference, formatLimit, isFineDistance } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
@@ -88,25 +87,23 @@ export function HistoryHome() {
 
   const first = points[0] ?? null
   const last = points[points.length - 1] ?? null
-  // Der Literaturwert gilt, wo die jüngste Messung dazu passt — wie am Ergebnis.
-  const context = ratingContextOf(data.profile)
   const latestShown = shown[shown.length - 1] ?? null
-  const sem = latestShown ? (publishedErrorFor(latestShown, context, earlierComparable(data.results, latestShown).length)?.sem ?? null) : null
   // Erste gegen letzte Messung im Zeitraum, geurteilt nach der einen Regel aus change.ts.
-  const judged = shown.length >= 2 ? judgeAgainst(data.results, latestShown!, [shown[0]], { sem }) : null
-  // Schwankung und Grundlage: dieselbe Quelle wie das Ergebnis der jüngsten Messung.
-  const latestReliable = latestShown ? assessPerformance(data.results, latestShown, { context }).reliable : null
-  const scatter = scatterOf(data.results, latestShown, sem)
+  // Nur die eigene Schwankung: ein Literaturwert gilt allein am einzelnen Ergebnis.
+  const judged = shown.length >= 2 ? judgeAgainst(data.results, latestShown!, [shown[0]]) : null
+  // Schwankung: dieselbe Quelle wie das Urteil über die jüngste Messung.
+  const latestVerdict = latestShown ? changeReport(data.results, latestShown).verdict : null
+  const scatter = scatterOf(data.results, latestShown)
   // Die Achse steht in derselben Einheit wie der Wert darüber (Zollsystem).
-  const scale = test ? chartScale(test.primaryUnit, data.profile.unitSystem, last?.value ?? 0) : { factor: 1, unit: '' }
+  const scale = test ? chartScale(test.primaryUnit, data.profile.unitSystem, last?.value ?? 0, isFineDistance(test.slug)) : { factor: 1, unit: '' }
   // Farbe nur, wenn auch die belastbare Einordnung der jüngsten Messung ein Urteil hat.
-  const coloured = shown.length >= 2 && latestReliable?.verdict != null
-  const change = judged && test ? formatChange(test.slug, judged, locale) : null
+  const coloured = shown.length >= 2 && (latestVerdict === 'better' || latestVerdict === 'worse' || latestVerdict === 'within_noise')
+  const change = judged && test ? formatChange(test.slug, judged, locale, { units: data.profile.unitSystem }) : null
   const improved =
     judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'
   const fmt = (v: number) => {
     if (!test) return String(v)
-    const m = formatMeasurement(v, test.primaryUnit, locale, data.profile.unitSystem)
+    const m = formatMeasurement(v, test.primaryUnit, locale, data.profile.unitSystem, isFineDistance(test.slug))
     return `${m.value}${m.unit ? ` ${m.unit}` : ''}`
   }
 
@@ -201,8 +198,7 @@ export function HistoryHome() {
                 </dd>
                 {improved && (
                   <dd className="text-[11px] text-ink-muted" data-testid="history-error">
-                    {judged?.detectable == null || !test ? t(judged?.reason === 'too_few' ? 'historyHome.errorUnknown' : 'historyHome.noBasis') : t('historyHome.errorBasis', { limit: formatLimit(test.slug, judged, locale) })}
-                    {judged?.basis === 'published' && ` ${t('historyHome.limitPublished')}`}
+                    {judged?.detectable == null || !test ? t(judged?.reason === 'too_few' ? 'historyHome.errorUnknown' : 'historyHome.noBasis') : t('historyHome.errorBasis', { limit: formatLimit(test.slug, judged, locale, data.profile.unitSystem) })}
                   </dd>
                 )}
               </div>

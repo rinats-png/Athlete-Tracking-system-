@@ -311,6 +311,9 @@
     "changeNoise": "{{change}} forskjell fra målingene dine før. Først mer enn {{limit}} ville være mer enn din vanlige variasjon. Forskjellen regnes derfor ikke som en endring.",
     "changeBetter": "{{change}} bedre enn målingene dine før. Det er mer enn din vanlige variasjon: grensen ligger på {{limit}}.",
     "changeWorse": "{{change}} svakere enn målingene dine før. Det er mer enn din vanlige variasjon: grensen ligger på {{limit}}.",
+    "changeNoisePublished": "{{change}} forskjell fra målingene dine før. Først mer enn {{limit}} ville være mer enn målefeilen. Grensen kommer fra en studie (kilde under «Utviklingen din»).",
+    "changeBetterPublished": "{{change}} bedre enn målingene dine før. Det er mer enn målefeilen: grensen på {{limit}} kommer fra en studie (kilde under «Utviklingen din»).",
+    "changeWorsePublished": "{{change}} svakere enn målingene dine før. Det er mer enn målefeilen: grensen på {{limit}} kommer fra en studie (kilde under «Utviklingen din»).",
     "limit": "For at neste måling skal forbli sammenlignbar: {{text}}",
     "limitGeneric": "Ingen egen gjennomføring er lagret for denne testen ennå. Generelt: {{text}}",
     "next": "Fornuftig å måle neste gang: {{test}}. Hva som trenes som følge av det, er trenerens avgjørelse — ikke denne appens.",
@@ -6996,8 +6999,7 @@
     "errorUnknown": "Din vanlige variasjon er kjent fra fem målinger. Fram til da står det verken bedre eller dårligere her.",
     "deviceOnly": "Bare målinger på denne enheten: {{device}}. Andre enheter måler annerledes og sammenlignes ikke.",
     "otherProtocol": "Ikke i kurven fordi det er målt annerledes (metode, utførelse, protokoll eller belastning): {{count}}. Bare målinger under samme betingelser sammenlignes.",
-    "noBasis": "Om dette er mer enn variasjon, kan ikke sies her.",
-    "limitPublished": "Grense fra en litteraturverdi (kilde under «Din utvikling»)."
+    "noBasis": "Om dette er mer enn variasjon, kan ikke sies her."
   },
   "radar": {
     "title": "Prestasjonsprofil",

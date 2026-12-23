@@ -311,6 +311,9 @@
     "changeNoise": "{{change}} difference from your measurements before. Only more than {{limit}} would be more than your usual variation. So the difference does not count as a change.",
     "changeBetter": "{{change}} better than your measurements before. That is more than your usual variation: the limit is {{limit}}.",
     "changeWorse": "{{change}} weaker than your measurements before. That is more than your usual variation: the limit is {{limit}}.",
+    "changeNoisePublished": "{{change}} difference from your measurements before. Only more than {{limit}} would be more than the measurement error. The limit comes from a study (source under “Your development”).",
+    "changeBetterPublished": "{{change}} better than your measurements before. That is more than the measurement error: the limit of {{limit}} comes from a study (source under “Your development”).",
+    "changeWorsePublished": "{{change}} weaker than your measurements before. That is more than the measurement error: the limit of {{limit}} comes from a study (source under “Your development”).",
     "limit": "So the next measurement stays comparable: {{text}}",
     "limitGeneric": "No dedicated procedure is stored for this test yet. In general: {{text}}",
     "next": "Sensible to measure next: {{test}}. What is trained as a result is a coach’s decision — not this app’s.",
@@ -6996,8 +6999,7 @@
     "errorUnknown": "Your usual variation is known from five measurements on. Until then this says neither better nor worse.",
     "deviceOnly": "Only measurements on this device: {{device}}. Other devices measure differently and are not compared.",
     "otherProtocol": "Not in the curve because measured differently (method, execution, protocol or load): {{count}}. Only measurements taken under the same conditions are compared.",
-    "noBasis": "Whether this is more than variation cannot be said here.",
-    "limitPublished": "Limit from a published value (source under «Your development»)."
+    "noBasis": "Whether this is more than variation cannot be said here."
   },
   "radar": {
     "title": "Performance profile",

@@ -26,7 +26,6 @@ import { resultsToCsv, downloadFile } from '@/lib/export/csv'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { SportArt } from '@/components/signature/SportArt'
-import { judgedWithSem } from '@/features/shared/publishedSem'
 import { compareAssessments } from '@/domain/analytics'
 import { coverageByDimension } from '@/domain/benchmark'
 import { ReadinessBreakdown } from '@/features/assessments/ReadinessBreakdown'
@@ -60,7 +59,7 @@ export function ReportScreen() {
   const { t, i18n } = useTranslation()
   const locale = useLocale()
   const { data, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
-  const verdictNote = (j: JudgedComparison) => `${t(`athleteToday.changes.verdict.${j.verdict}`)}${j.basis === 'published' ? ` · ${t('historyHome.limitPublished')}` : ''}`
+  const verdictNote = (j: JudgedComparison) => `${t(`athleteToday.changes.verdict.${j.verdict}`)}`
   // Anforderungskontur der Disziplin, sofern eine gewählt ist.
   const discipline = disciplineById(data.profile.disciplineId ?? '')
   const [searchParams] = useSearchParams()
@@ -84,7 +83,7 @@ export function ReportScreen() {
   const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
   // Derselbe Messfehler wie am Ergebnis: `baselineComparisons` kennt den veröffentlichten nicht.
   const comparisons = useMemo(
-    () => baselineComparisons(data.results).map((row) => ({ ...row, judged: judgedWithSem(data.results, row.judged, row.current, row.baseline, ratingContextOf(data.profile)) })),
+    () => baselineComparisons(data.results),
     [data.results, data.profile],
   )
 
@@ -117,7 +116,7 @@ export function ReportScreen() {
   const comparisonRows = useMemo(
     () =>
       assessment && previousAssessment
-        ? compareAssessments(data, previousAssessment.id, assessment.id).map((row) => (row.judged ? { ...row, judged: judgedWithSem(data.results, row.judged, row.after!, row.before!, ratingContextOf(data.profile)) } : row))
+        ? compareAssessments(data, previousAssessment.id, assessment.id)
         : [],
     [data, assessment, previousAssessment],
   )
@@ -366,7 +365,7 @@ export function ReportScreen() {
               <th scope="col">{t('table.test')}</th>
               <th scope="col">{t('report.date')}</th>
               <th scope="col">{t('table.value')}</th>
-              <th scope="col">{t('report.comparison')}</th>
+              <th scope="col" className="w-[34%]">{t('report.comparison')}</th>
               <th scope="col">{t('table.quality')}</th>
             </tr>
           </thead>

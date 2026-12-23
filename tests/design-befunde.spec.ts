@@ -54,14 +54,14 @@ test('Älteres Ergebnis: die Wertkarte zeigt keine späteren Messungen', async (
   await expect(card(page)).not.toContainText('02. März 2026')
 })
 
-test('Urteil aus Literaturwert: nirgends «noch unbekannt», sondern als Literaturwert genannt', async ({ page }) => {
+test('Urteil aus Literaturwert: am Ergebnis genannt, im Verlauf nur die eigene Schwankung', async ({ page }) => {
   await open(page, '/ergebnis/ift_30_15-2', series('ift_30_15', [18, 18, 19.5]), { birthDate: '2006-06-01', disciplineId: 'football' })
   await expect(card(page)).toContainText('Literaturwert')
   await expect(card(page)).not.toContainText('noch unbekannt')
   await page.goto('/verlauf')
   const deep = page.getByTestId('history-trend').locator('.deep-card')
-  await expect(deep).toContainText('Literaturwert')
-  await expect(deep).not.toContainText('noch unbekannt')
+  await expect(deep).toContainText('noch unbekannt')
+  await expect(deep).not.toContainText('Literaturwert')
 })
 
 test('Etikett nennt seinen Bezug, das Urteil auf /performance den seinen', async ({ page }) => {

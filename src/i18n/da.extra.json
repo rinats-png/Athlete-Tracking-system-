@@ -311,6 +311,9 @@
     "changeNoise": "{{change}} forskel til dine målinger før. Først mere end {{limit}} ville være mere end din sædvanlige variation. Forskellen tæller derfor ikke som en ændring.",
     "changeBetter": "{{change}} bedre end dine målinger før. Det er mere end din sædvanlige variation: grænsen ligger ved {{limit}}.",
     "changeWorse": "{{change}} svagere end dine målinger før. Det er mere end din sædvanlige variation: grænsen ligger ved {{limit}}.",
+    "changeNoisePublished": "{{change}} forskel til dine målinger før. Først mere end {{limit}} ville være mere end målefejlen. Grænsen stammer fra et studie (kilde under »Din udvikling«).",
+    "changeBetterPublished": "{{change}} bedre end dine målinger før. Det er mere end målefejlen: grænsen på {{limit}} stammer fra et studie (kilde under »Din udvikling«).",
+    "changeWorsePublished": "{{change}} svagere end dine målinger før. Det er mere end målefejlen: grænsen på {{limit}} stammer fra et studie (kilde under »Din udvikling«).",
     "limit": "Så den næste måling forbliver sammenlignelig: {{text}}",
     "limitGeneric": "Der er endnu ikke gemt en dedikeret fremgangsmåde for denne test. Generelt: {{text}}",
     "next": "Fornuftigt at måle næste gang: {{test}}. Hvad der trænes som følge heraf, er en træners beslutning — ikke denne apps.",
@@ -6996,8 +6999,7 @@
     "errorUnknown": "Din sædvanlige variation er kendt fra fem målinger. Indtil da står der hverken bedre eller dårligere.",
     "deviceOnly": "Kun målinger på denne enhed: {{device}}. Andre enheder måler anderledes og sammenlignes ikke.",
     "otherProtocol": "Ikke i kurven, fordi der er målt anderledes (metode, udførelse, protokol eller belastning): {{count}}. Kun målinger under samme betingelser sammenlignes.",
-    "noBasis": "Om det er mere end variation, kan ikke siges her.",
-    "limitPublished": "Grænse fra en litteraturværdi (kilde under «Din udvikling»)."
+    "noBasis": "Om det er mere end variation, kan ikke siges her."
   },
   "radar": {
     "title": "Præstationsprofil",

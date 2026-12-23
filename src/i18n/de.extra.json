@@ -311,6 +311,9 @@
     "changeNoise": "{{change}} Unterschied zu deinen Messungen davor. Erst mehr als {{limit}} wäre mehr als deine übliche Schwankung. Der Unterschied zählt deshalb nicht als Veränderung.",
     "changeBetter": "{{change}} besser als deine Messungen davor. Das ist mehr als deine übliche Schwankung: Die Grenze liegt bei {{limit}}.",
     "changeWorse": "{{change}} schwächer als deine Messungen davor. Das ist mehr als deine übliche Schwankung: Die Grenze liegt bei {{limit}}.",
+    "changeNoisePublished": "{{change}} Unterschied zu deinen Messungen davor. Erst mehr als {{limit}} wäre mehr als der Messfehler. Die Grenze stammt aus einer Studie (Quelle unter «Deine Entwicklung»).",
+    "changeBetterPublished": "{{change}} besser als deine Messungen davor. Das ist mehr als der Messfehler: Die Grenze von {{limit}} stammt aus einer Studie (Quelle unter «Deine Entwicklung»).",
+    "changeWorsePublished": "{{change}} schwächer als deine Messungen davor. Das ist mehr als der Messfehler: Die Grenze von {{limit}} stammt aus einer Studie (Quelle unter «Deine Entwicklung»).",
     "limit": "Damit die nächste Messung vergleichbar ist: {{text}}",
     "limitGeneric": "Für diesen Test ist noch keine eigene Vorschrift hinterlegt. Allgemein gilt: {{text}}",
     "next": "Als Nächstes sinnvoll zu messen: {{test}}. Was daraufhin trainiert wird, entscheidet ein Trainer — nicht diese App.",
@@ -6996,8 +6999,7 @@
     "errorUnknown": "Deine übliche Schwankung ist ab fünf Messungen bekannt. Bis dahin steht hier weder besser noch schlechter.",
     "deviceOnly": "Nur Messungen auf diesem Gerät: {{device}}. Andere Geräte messen anders und werden nicht verglichen.",
     "otherProtocol": "Nicht in der Kurve, weil anders gemessen (Methode, Ausführung, Protokoll oder Last): {{count}}. Verglichen wird nur, was unter denselben Bedingungen gemessen wurde.",
-    "noBasis": "Ob das mehr ist als Schwankung, lässt sich hier nicht sagen.",
-    "limitPublished": "Grenze aus einem Literaturwert (Quelle unter «Deine Entwicklung»)."
+    "noBasis": "Ob das mehr ist als Schwankung, lässt sich hier nicht sagen."
   },
   "radar": {
     "title": "Leistungsprofil",

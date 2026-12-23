@@ -13,6 +13,8 @@ const series = (slug: string, values: number[], over: Record<string, unknown> = 
     context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }, photo: null, createdAt: at(i), ...over,
   }) as unknown as StoredResult)
 const JUMP = 'countermovement_jump'
+/** Seitenzahl des Ausdrucks. */
+const pages = async (page: Page) => ((await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true })).toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length
 
 async function open(page: Page, url: string, results: StoredResult[], profile: Record<string, unknown> = {}) {
   await resetState(page)
@@ -59,15 +61,31 @@ test('M1: 19,5 km/h wird nicht zu 20 gerundet', async ({ page }) => {
   await expect(card(page)).toContainText('19,5')
 })
 
-test('M2: Einseiter und Bericht urteilen mit demselben Literaturwert wie das Ergebnis', async ({ page }) => {
-  await open(page, '/einseiter', IFT(), IFT_PROFILE)
-  const sheet = page.locator('.report-sheet')
-  await expect(sheet).toContainText('Literaturwert')
-  await expect(sheet).not.toContainText('noch unbekannt')
-  await page.goto('/bericht')
-  const table = page.locator('.report-table').filter({ hasText: 'Erste' })
-  await expect(table).toContainText('Literaturwert')
-  await expect(table).not.toContainText('noch unbekannt')
+test('Literaturwert nur am einzelnen Ergebnis: überall sonst dasselbe Urteil ohne ihn', async ({ page }) => {
+  await open(page, '/ergebnis/ift_30_15-2', IFT(), IFT_PROFILE)
+  await expect(page.getByTestId('development')).toContainText('Besser')
+  await expect(page.getByTestId('development-literature')).toBeVisible()
+  const meaning = page.locator('main')
+  await expect(meaning).toContainText('stammt aus einer Studie')
+  await expect(meaning).not.toContainText('übliche Schwankung: Die Grenze')
+
+  await page.goto('/performance')
+  const trend = page.getByTestId('perf-trend')
+  await expect(trend).toContainText('noch unbekannt')
+  await expect(trend).not.toContainText(/Besser|Literaturwert|Studie/)
+  await page.goto('/verlauf')
+  const history = page.getByTestId('history-trend')
+  await expect(history.getByTestId('history-verdict')).toHaveAttribute('data-verdict', 'noVerdict')
+  await expect(history).not.toContainText(/Literaturwert|Studie/)
+  for (const url of ['/', '/hinweise', '/fragen', '/einseiter', '/bericht', '/analyse/vergleich']) {
+    await page.goto(url)
+    await expect(page.locator('h1').first()).toBeVisible()
+    await page.waitForLoadState('networkidle')
+    await expect(page.locator('main')).not.toContainText(/Literaturwert|aus einer Studie|Quelle unter «Deine Entwicklung»/)
+    await expect(page.locator('main')).not.toContainText(/· Besser|: Besser|Verbessert/)
+  }
+  await page.goto('/einseiter')
+  await expect(page.locator('.report-sheet')).toContainText('noch unbekannt')
 })
 
 test('M4: im Zollsystem steht die Achse in der Einheit des Werts', async ({ page }) => {
@@ -170,6 +188,76 @@ test('Einseiter passt mit mehreren Tests auf eine A4-Seite', async ({ page }) =>
   await expect(page.locator('.report-sheet')).toBeVisible()
   await page.emulateMedia({ media: 'print' })
   expect(await page.evaluate(() => Math.min(...[...document.querySelectorAll('.report-sheet *')].filter((e) => e.childElementCount === 0 && e.textContent?.trim()).map((e) => parseFloat(getComputedStyle(e).fontSize))))).toBeGreaterThanOrEqual(12)
-  const pdf = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true })
-  expect((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length).toBe(1)
+  expect(await pages(page)).toBe(1)
+})
+
+/** Sechs Tests mit langen Gruppennamen (Fussball, Elite): der Fall der Nachprüfung. */
+const SIX = () => [
+  ...series('grip_strength', [52, 53, 52, 54, 58.5]),
+  ...series('beep_test_20m', [9, 9.5, 9, 9.5, 10.5]),
+  ...series('ift_30_15', [18, 18, 19.5]),
+  ...series('row_2000m', [450, 447, 445, 449, 430]),
+  ...series(JUMP, [40, 40, 40, 40, 42]),
+  ...series('standing_broad_jump', [2.4, 2.42, 2.41, 2.43, 2.55]),
+]
+for (const [url, most] of [['/einseiter', 1], ['/bericht', 5]] as const) {
+  test(`Druck mit sechs Tests: ${url} auf höchstens ${most} Seite(n)`, async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 900 })
+    await open(page, url, SIX(), { birthDate: '2006-06-01', disciplineId: 'football', performanceLevel: 'elite' })
+    await page.waitForLoadState('networkidle')
+    await page.emulateMedia({ media: 'print' })
+    expect(await pages(page)).toBeLessThanOrEqual(most)
+  })
+}
+
+test('Weiten ab 10 m behalten ihre Nachkommastellen', async ({ page }) => {
+  await open(page, '/ergebnis/five_bound_test-1', series('five_bound_test', [12.3, 12.45]))
+  await expect(card(page)).toContainText('12,45')
+  await expect(card(page)).toContainText('+0,15')
+  await open(page, '/ergebnis/five_bound_test-1', series('five_bound_test', [12.3, 12.45]), { unitSystem: 'imperial' })
+  await expect(card(page)).toContainText(/40,85\sft/)
+  await expect(card(page)).toContainText(/\+0,49\sft/)
+  await expect(card(page)).not.toContainText(/\smi\b/)
+})
+
+test('Zollsystem: Ergebnis, Vergleichsblock und /performance einheitlich in lb', async ({ page }) => {
+  await open(page, '/ergebnis/grip_strength-4', series('grip_strength', [52, 53, 52, 54, 58.5]), { unitSystem: 'imperial' })
+  await expect(card(page)).toContainText(/129(,0)?\slb/)
+  for (const id of ['result-value-card', 'development']) await expect(page.getByTestId(id)).not.toContainText(/\bkg\b/)
+  const ticks = (await card(page).locator('svg[role=img] text[text-anchor=end]').allTextContents()).filter((v) => /^\d+([,.]\d+)?$/.test(v))
+  expect(Math.min(...ticks.map((v) => Number(v.replace(',', '.'))))).toBeGreaterThan(100)
+  await page.goto('/performance')
+  await expect(page.getByTestId('perf-trend')).toContainText(/129(,0)?\slb/)
+  await expect(page.getByTestId('perf-trend')).not.toContainText(/\bkg\b/)
+})
+
+test('Ab 30 Messungen ein Band statt Einzelbalken, markiert nur der letzte Punkt', async ({ page }) => {
+  await open(page, `/ergebnis/${JUMP}-39`, series(JUMP, Array.from({ length: 40 }, (_, i) => 40 + (i % 3))).map((r, i) => ({ ...r, performedAt: new Date(Date.UTC(2024, 0, 1 + i * 14, 10)).toISOString() })))
+  const chart = card(page).locator('svg[role=img]')
+  await expect(chart.getByTestId('error-band')).toHaveCount(1)
+  await expect(chart.locator('circle')).toHaveCount(1)
+  await expect(chart.locator('line[stroke-width="8"]')).toHaveCount(0)
+})
+
+for (const [url, width, locale] of [['/verlauf/werte', 390, 'de'], ['/verlauf/werte', 390, 'es'], ['/analyse', 390, 'nl'], ['/verlauf/erinnerungen', 320, 'de'], ['/verlauf', 320, 'fr'], ['/ergebnis/cooper_12min-4', 320, 'nl']] as const) {
+  test(`Text auf 200 %: ${url} ${width} ${locale}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await open(page, url, [...SIX(), ...series('cooper_12min', [2800, 2850, 2900, 2950, 3010])], { birthDate: '2006-06-01', disciplineId: 'football' })
+    await page.evaluate((l) => localStorage.setItem('kydon.locale', l), locale)
+    await page.reload()
+    await expect(page.locator('main h1').first()).toBeVisible()
+    await page.waitForLoadState('networkidle')
+    await doubleText(page)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+    expect((await broken(page)).filter((b) => !b.startsWith('getrennt'))).toEqual([])
+  })
+}
+
+test('Umschaltertasten sind mindestens 44 px breit', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await open(page, '/verlauf', series(JUMP, [40, 41, 42]))
+  await expect(page.getByTestId('history-trend')).toBeVisible()
+  const widths = await page.locator('main [role=radio]').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width))
+  expect(widths.length).toBeGreaterThan(4)
+  expect(Math.min(...widths)).toBeGreaterThanOrEqual(44)
 })

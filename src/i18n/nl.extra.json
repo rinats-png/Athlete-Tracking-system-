@@ -311,6 +311,9 @@
     "changeNoise": "{{change}} verschil met je metingen ervoor. Pas meer dan {{limit}} zou meer zijn dan je gebruikelijke variatie. Het verschil telt daarom niet als verandering.",
     "changeBetter": "{{change}} beter dan je metingen ervoor. Dat is meer dan je gebruikelijke variatie: de grens ligt bij {{limit}}.",
     "changeWorse": "{{change}} zwakker dan je metingen ervoor. Dat is meer dan je gebruikelijke variatie: de grens ligt bij {{limit}}.",
+    "changeNoisePublished": "{{change}} verschil met je metingen ervoor. Pas meer dan {{limit}} zou meer zijn dan de meetfout. De grens komt uit een studie (bron onder „Jouw ontwikkeling”).",
+    "changeBetterPublished": "{{change}} beter dan je metingen ervoor. Dat is meer dan de meetfout: de grens van {{limit}} komt uit een studie (bron onder „Jouw ontwikkeling”).",
+    "changeWorsePublished": "{{change}} zwakker dan je metingen ervoor. Dat is meer dan de meetfout: de grens van {{limit}} komt uit een studie (bron onder „Jouw ontwikkeling”).",
     "limit": "Zodat de volgende meting vergelijkbaar blijft: {{text}}",
     "limitGeneric": "Voor deze test is nog geen eigen uitvoering opgeslagen. In het algemeen: {{text}}",
     "next": "Zinvol om als volgende te meten: {{test}}. Wat daaruit getraind wordt, is een beslissing van de trainer — niet van deze app.",
@@ -6996,8 +6999,7 @@
     "errorUnknown": "Je gebruikelijke variatie is vanaf vijf metingen bekend. Tot dan staat hier geen beter of slechter.",
     "deviceOnly": "Alleen metingen op dit apparaat: {{device}}. Andere apparaten meten anders en worden niet vergeleken.",
     "otherProtocol": "Niet in de curve omdat anders is gemeten (methode, uitvoering, protocol of last): {{count}}. Alleen metingen onder dezelfde omstandigheden worden vergeleken.",
-    "noBasis": "Of dit meer is dan variatie, is hier niet te zeggen.",
-    "limitPublished": "Grens uit een literatuurwaarde (bron onder «Je ontwikkeling»)."
+    "noBasis": "Of dit meer is dan variatie, is hier niet te zeggen."
   },
   "radar": {
     "title": "Prestatieprofiel",

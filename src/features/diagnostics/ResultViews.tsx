@@ -6,7 +6,8 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Disclosure } from '@/components/ui/Row'
 import { ChangePill } from '@/components/charts/ChangePill'
 import { DeepChart } from '@/components/charts/DeepChart'
-import { scatterLine, scatterOf } from '@/features/shared/scatterLine'
+import { scatterLine } from '@/features/shared/scatterLine'
+import { scatterOf } from '@/domain/scatter'
 import { standingText } from '@/features/shared/BenchmarkRow'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
@@ -20,7 +21,9 @@ import type { Rating } from '@/domain/rating'
 import type { ReferenceComparison } from '@/data/references'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
-import { formatResultValue } from '@/lib/resultView'
+import { formatResultValue, isFineDistance } from '@/lib/resultView'
+import { chartScale } from '@/lib/format'
+import { useAppData } from '@/lib/store/AppDataProvider'
 import { pick } from '@/i18n/pick'
 
 type View = 'own' | 'age' | 'sport'
@@ -57,6 +60,7 @@ export function ResultViews({
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
+  const units = useAppData().data.profile.unitSystem
   const test = getTest(result.testSlug)!
   const primary = rating.comparison
   const all = [...(primary ? [primary] : []), ...rating.alternatives]
@@ -78,7 +82,7 @@ export function ResultViews({
     requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus())
   }
   // Die Einheit darf bei grosser Schrift in die nächste Zeile; die Zahl bleibt ganz.
-  const value = formatResultValue(result, locale).replace(/\u00a0/g, ' ')
+  const value = formatResultValue(result, locale, units).replace(/\u00a0/g, ' ')
   const eyebrow = (
     <span className="eyebrow block">
       <span>{t('result.yourValue')}</span> · {pick(test.name, locale)}
@@ -86,6 +90,8 @@ export function ResultViews({
   )
   const big = 'font-display text-[clamp(36px,12vw,52px)] leading-none font-bold tracking-[-0.03em] tabular-nums'
   const previous = a.previous
+  // Die Achse steht in derselben Einheit wie der Wert darüber.
+  const scale = chartScale(test.primaryUnit, units, result.score ?? 0, isFineDistance(test.slug))
   const seconds = test.primaryUnit === 's' && past.some((r) => (r.score as number) >= 60)
   const gap = <p className="rounded-[var(--radius-card)] bg-[var(--k-tone-note)] p-[18px] text-[13px] leading-relaxed text-[var(--k-tone-note-ink)]">{t(gapKey(result.testSlug, rating.gap))}</p>
 
@@ -112,25 +118,25 @@ export function ResultViews({
               <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <p className={`readout ${big}`}>{value}</p>
                 {previous?.score != null && result.score != null && (
-                  <ChangePill slug={result.testSlug} diff={result.score - previous.score} near={previous.score} locale={locale} reference={t('result.refPrevious')} />
+                  <ChangePill slug={result.testSlug} diff={result.score - previous.score} near={previous.score} locale={locale} units={units} reference={t('result.refPrevious')} />
                 )}
               </div>
               {past.length >= 2 && (
                 <>
                   <DeepChart
                     testId="development-chart"
-                    points={past.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol }))}
-                    unit={test.primaryUnit}
+                    points={past.map((r) => ({ performedAt: r.performedAt, value: (r.score as number) * scale.factor, testSlug: r.testSlug, protocol: r.protocol }))}
+                    unit={scale.unit}
                     locale={locale}
                     label={t('development.chart', { test: pick(test.name, locale) })}
                     height={190}
                     showFit={a.stage === 'established'}
                     errorPercent={scatter.percent}
-                    errorAbsolute={scatter.absolute}
+                    errorAbsolute={scatter.absolute == null ? null : scatter.absolute * scale.factor}
                   />
                   <p className="mt-2 text-[12px] leading-snug text-[var(--k-deep-soft)]">
-                    {!seconds && test.primaryUnit && `${test.primaryUnit} · `}
-                    {t(`testDetail.${test.direction}`)} · {scatterLine(t, locale, scatter, result)}
+                    {!seconds && scale.unit && `${scale.unit} · `}
+                    {t(`testDetail.${test.direction}`)} · {scatterLine(t, locale, scatter, result, units)}
                   </p>
                 </>
               )}
@@ -227,7 +233,7 @@ export function ResultViews({
           </Disclosure>
         </div>
       </Panel>
-      <MeaningPanel result={result} rating={rating} />
+      <MeaningPanel result={result} rating={rating} sem={a.reliable.literature?.sem ?? null} />
     </div>
   )
 }

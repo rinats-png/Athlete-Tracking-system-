@@ -12,7 +12,6 @@ import { radarProfile } from '@/lib/scoring'
 import { axisLabel } from '@/data/profileAxes'
 import { confidenceScore } from '@/domain/analytics'
 import { changeReport } from '@/domain/change'
-import { publishedSem } from '@/features/shared/publishedSem'
 import { rateResult } from '@/domain/rating'
 import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
@@ -158,7 +157,7 @@ export function OnePagerScreen() {
           <table role="table" className="report-stack report-table mt-1 w-full border-collapse text-[12px] [&_th]:hyphens-auto [&_th]:[overflow-wrap:anywhere]">
             <thead role="rowgroup">
               <tr role="row" className="border-b border-line text-left">
-                <th role="columnheader" className="py-1 pr-2 font-semibold">{t('onePager.measured')}</th>
+                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[22%]">{t('onePager.measured')}</th>
                 <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[12%]">{t('onePager.value')}</th>
                 <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[40%]">{t('onePager.rating')}</th>
                 <th role="columnheader" className="py-1 !text-right font-semibold">{t('onePager.change')}</th>
@@ -168,11 +167,10 @@ export function OnePagerScreen() {
               {latest.map((result) => {
                 const test = getTest(result.testSlug)
                 const rating = rateResult(result, context)
-                // Derselbe Messfehler wie am Ergebnis, sonst stünde hier «noch unbekannt».
-                const change = changeReport(data.results, result, { sem: publishedSem(data.results, result, context) })
+                const change = changeReport(data.results, result)
                 return (
                   <tr role="row" key={result.id} className="border-b border-line/50">
-                    <td role="cell" className="py-1 pr-2 hyphens-auto [overflow-wrap:anywhere] max-sm:font-semibold">{pick(test?.name, locale) ?? result.testSlug}</td>
+                    <td role="cell" className="py-1 pr-2 hyphens-auto max-sm:font-semibold max-sm:[overflow-wrap:anywhere]">{pick(test?.name, locale) ?? result.testSlug}</td>
                     <td role="cell" data-label={t('onePager.value')} className="readout py-1 pr-2 sm:whitespace-nowrap">
                       {formatResultValue(result, locale, data.profile.unitSystem)}
                       {isOutdatedProtocol(result) && <span className="block text-[11px] text-ink-muted">{t('protocol.outdatedShort')}</span>}
@@ -187,7 +185,7 @@ export function OnePagerScreen() {
                     <td role="cell" data-label={t('onePager.change')} className="py-1 text-right text-ink-secondary max-sm:text-left">
                       {change.verdict === 'first'
                         ? t('onePager.noChange')
-                        : `${formatChange(result.testSlug, change, locale)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}${change.basis === 'published' ? ` · ${t('historyHome.limitPublished')}` : ''}`}
+                        : `${formatChange(result.testSlug, change, locale)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
                     </td>
                   </tr>
                 )

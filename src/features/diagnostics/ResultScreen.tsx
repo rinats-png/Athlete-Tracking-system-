@@ -176,7 +176,7 @@ export function ResultScreen() {
             valueLabel={
               rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null
                 ? `${formatNumber(value(rating.metricKey)!, locale, Math.abs(value(rating.metricKey)!) < 10 ? 2 : 1)} (${t(`metrics.${rating.metricKey}`)})`
-                : formatResultValue(result, locale)
+                : formatResultValue(result, locale, data.profile.unitSystem)
             }
           />
         )}

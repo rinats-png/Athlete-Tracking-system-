@@ -311,6 +311,9 @@
     "changeNoise": "{{change}} d'écart avec tes mesures précédentes. Seul plus de {{limit}} dépasserait ta variation habituelle. L'écart ne compte donc pas comme un changement.",
     "changeBetter": "{{change}} de mieux que tes mesures précédentes. C'est plus que ta variation habituelle : la limite est de {{limit}}.",
     "changeWorse": "{{change}} de moins bien que tes mesures précédentes. C'est plus que ta variation habituelle : la limite est de {{limit}}.",
+    "changeNoisePublished": "{{change}} d'écart avec tes mesures précédentes. Seul plus de {{limit}} dépasserait l'erreur de mesure. La limite vient d'une étude (source sous « Ton évolution »).",
+    "changeBetterPublished": "{{change}} de mieux que tes mesures précédentes. C'est plus que l'erreur de mesure : la limite de {{limit}} vient d'une étude (source sous « Ton évolution »).",
+    "changeWorsePublished": "{{change}} de moins bien que tes mesures précédentes. C'est plus que l'erreur de mesure : la limite de {{limit}} vient d'une étude (source sous « Ton évolution »).",
     "limit": "Pour que la mesure suivante reste comparable : {{text}}",
     "limitGeneric": "Aucune procédure dédiée n'est encore enregistrée pour ce test. En général : {{text}}",
     "next": "Utile à mesurer ensuite : {{test}}. Ce qui est entraîné en conséquence est une décision d'entraîneur — pas de cette app.",
@@ -6996,8 +6999,7 @@
     "errorUnknown": "Ta variation habituelle est connue à partir de cinq mesures. D'ici là, rien n'indique ici mieux ou moins bien.",
     "deviceOnly": "Uniquement les mesures sur cet appareil : {{device}}. Les autres appareils mesurent différemment et ne sont pas comparés.",
     "otherProtocol": "Hors de la courbe, car mesuré autrement (méthode, exécution, protocole ou charge) : {{count}}. Seules les mesures prises dans les mêmes conditions sont comparées.",
-    "noBasis": "On ne peut pas dire ici si c'est plus que la variation.",
-    "limitPublished": "Limite issue d’une valeur publiée (source sous « Ton évolution »)."
+    "noBasis": "On ne peut pas dire ici si c'est plus que la variation."
   },
   "radar": {
     "title": "Profil de performance",

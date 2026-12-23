@@ -311,6 +311,9 @@
     "changeNoise": "{{change}} skillnad mot dina mätningar innan. Först mer än {{limit}} vore mer än din vanliga variation. Skillnaden räknas därför inte som en förändring.",
     "changeBetter": "{{change}} bättre än dina mätningar innan. Det är mer än din vanliga variation: gränsen ligger vid {{limit}}.",
     "changeWorse": "{{change}} svagare än dina mätningar innan. Det är mer än din vanliga variation: gränsen ligger vid {{limit}}.",
+    "changeNoisePublished": "{{change}} skillnad mot dina mätningar innan. Först mer än {{limit}} vore mer än mätfelet. Gränsen kommer från en studie (källa under ”Din utveckling”).",
+    "changeBetterPublished": "{{change}} bättre än dina mätningar innan. Det är mer än mätfelet: gränsen på {{limit}} kommer från en studie (källa under ”Din utveckling”).",
+    "changeWorsePublished": "{{change}} svagare än dina mätningar innan. Det är mer än mätfelet: gränsen på {{limit}} kommer från en studie (källa under ”Din utveckling”).",
     "limit": "Så att nästa mätning förblir jämförbar: {{text}}",
     "limitGeneric": "Inget särskilt genomförande är lagrat för det här testet ännu. Allmänt: {{text}}",
     "next": "Rimligt att mäta härnäst: {{test}}. Vad som tränas till följd av det är tränarens beslut — inte appens.",
@@ -6996,8 +6999,7 @@
     "errorUnknown": "Din vanliga variation är känd från fem mätningar. Till dess står det varken bättre eller sämre här.",
     "deviceOnly": "Endast mätningar på den här enheten: {{device}}. Andra enheter mäter annorlunda och jämförs inte.",
     "otherProtocol": "Inte i kurvan eftersom mätningen gjordes på annat sätt (metod, utförande, protokoll eller belastning): {{count}}. Bara mätningar under samma förhållanden jämförs.",
-    "noBasis": "Om det är mer än variation går inte att säga här.",
-    "limitPublished": "Gräns från ett litteraturvärde (källa under «Din utveckling»)."
+    "noBasis": "Om det är mer än variation går inte att säga här."
   },
   "radar": {
     "title": "Prestationsprofil",
