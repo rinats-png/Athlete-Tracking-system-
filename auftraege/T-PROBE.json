@@ -3,9 +3,13 @@
  "prio": 2,
  "schreibt": [],
  "haengtAb": [],
- "status": "offen",
+ "status": "in Arbeit",
  "id": "T-PROBE",
  "titel": "Probe der atomaren Uebernahme",
  "abnahme": "nur Probe",
- "angelegt": "2026-12-23T16:53Z"
+ "angelegt": "2026-12-23T16:53Z",
+ "wer": "Sitzung B",
+ "uebergaben": 0,
+ "seit": "2026-12-23T16:54Z",
+ "aktiv": "2026-12-23T16:54Z"
 }
