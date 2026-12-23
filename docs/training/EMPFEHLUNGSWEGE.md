@@ -65,3 +65,5 @@ Die Gegenprüfung fand drei Stellen, die unabhängig vom Trainingsbereich etwas 
 ## Nachweis
 
 `tests/empfehlungenAus.spec.ts` und ein Fall in `tests/doppelteProgression.spec.ts`, je im Bau wie die Auslieferung und im Prüfbau. Die Bildschirmfälle waren vor der jeweiligen Änderung rot. Im Security Gate baut ein eigener Auftrag («Bau wie die Auslieferung») mit `VITE_PLAN_ADVICE=off` und fährt diese Fälle; auf den Teilzweigen `cloud/*` läuft er wie die übrigen Browserfälle nicht. Er ist im Ablauf eingetragen, aber noch nie auf GitHub gelaufen.
+
+Stand 23. Dezember, zusammengeführt mit `cloud/integration` (15c16122) und den Korrekturen aus Wissenschaft 1 (79fd6d90): die betroffenen Prüffalldateien sind in den vier Bauarten `off`, `on`, `preview` ohne und mit `VITE_PLAN_ADVICE` grün. Das ist eine Eigenprüfung, keine Abnahme.
