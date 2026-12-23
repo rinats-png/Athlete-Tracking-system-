@@ -79,16 +79,17 @@ function zeile(test) {
     : fachlich.norm_moeglich[slug] ? bedingt(fachlich.norm_moeglich[slug], z?.quelle)
     : nein('Keine geprüfte Norm im Bestand')
 
-  const b = empirisch.length ? ja(`Viertel oder Rang im Wettkampffeld, ${personen(empirisch)}`, quellen(empirisch))
+  const b = empirisch.length ? ja(`Einordnung im Wettkampffeld, so fein wie die Gruppengrösse zulässt, ${personen(empirisch)}`, quellen(empirisch))
     : fachlich.empirisch_moeglich[slug] ? bedingt(fachlich.empirisch_moeglich[slug], z?.quelle)
     : nein('Kein geeigneter Datensatz im Bestand')
 
   // Wettkampfdaten allein sind keine Orientierung: sie gehören zum empirischen Vergleich.
-  const offen = ['variante_moeglich', 'nicht_ausreichend_geprueft', 'nutzung_ungeklaert'].includes(z?.status) && z.quelle && !fachlich.empirisch_moeglich[slug]
-  const c = orientierung.length ? ja(`${orientierung.some((e) => shownOf(e).percentiles.length) ? 'Rang ohne Stufe' : 'Abstand zum Mittelpunkt der Gruppe'}, ${personen(orientierung)}`, quellen(orientierung))
+  const nurWettkampf = empirisch.length > 0 || !!fachlich.empirisch_moeglich[slug]
+  const offen = ['variante_moeglich', 'nicht_ausreichend_geprueft', 'nutzung_ungeklaert'].includes(z?.status) && z.quelle && !nurWettkampf
+  const c = orientierung.length ? ja(`${orientierung.some((e) => shownOf(e).percentiles.length) ? 'Platz zwischen den Marken der Quelle, ohne Stufe' : 'Abstand zum Mittelpunkt der Gruppe'}, ${personen(orientierung)}`, quellen(orientierung))
     : fachlich.orientierung_nein[slug] ? nein(fachlich.orientierung_nein[slug], z?.quelle)
     : offen ? bedingt(z.grund, z.quelle)
-    : nein(z?.status === 'keine_quelle' ? z.grund : fachlich.empirisch_moeglich[slug] ? 'Nur Wettkampfdaten, siehe empirischer Vergleich' : `Quelle misst etwas anderes: ${z?.grund}`, z?.status === 'keine_quelle' ? null : z?.quelle)
+    : nein(z?.status === 'keine_quelle' ? z.grund : nurWettkampf ? 'Nur Wettkampfdaten, siehe empirischer Vergleich' : `Quelle misst etwas anderes: ${z?.grund}`, z?.status === 'keine_quelle' ? null : z?.quelle)
 
   const bedingungen = [
     fachlich.eigenvergleich_bedingt[slug],
