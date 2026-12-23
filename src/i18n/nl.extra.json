@@ -4680,6 +4680,7 @@
     },
     "trimmed_one": "Testdagen met meer dan 250 deelnemers zijn ingekort tot 250: {{count}}.",
     "trimmed_other": "Testdagen met meer dan 250 deelnemers zijn ingekort tot 250: {{count}}.",
+    "repairedEntry": "{{area}}, {{date}}: niet plausibel en verwijderd: {{what}}. Al het andere is behouden.",
     "repairedDay": "Testdag ‘{{name}}’: de temperatuur {{value}} °C was niet plausibel en is verwijderd. Vul haar opnieuw in; al het andere is behouden.",
     "repairedResults_one": "{{count}} meting van de testdag: de temperatuur {{value}} °C was niet plausibel en is verwijderd. De meting is behouden.",
     "repairedResults_other": "{{count}} metingen van de testdag: de temperatuur {{value}} °C was niet plausibel en is verwijderd. De metingen zijn behouden."

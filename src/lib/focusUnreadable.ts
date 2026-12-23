@@ -8,3 +8,10 @@ export function focusUnreadable(): boolean {
   field?.focus()
   return field != null
 }
+
+/** Dasselbe für ein einzelnes Formular, und dort auch für Werte ausserhalb der Grenzen. */
+export function focusInvalid(form: Element | null): boolean {
+  const field = form?.querySelector<HTMLInputElement>('input[aria-invalid="true"]')
+  field?.focus()
+  return field != null
+}
