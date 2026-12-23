@@ -6,6 +6,7 @@ import { auditPolicies } from '../scripts/auditPolicies.mjs'
 // @ts-expect-error — siehe oben.
 import { scanSecrets } from '../scripts/scanSecrets.mjs'
 import { openGuest, readDict, openProfileViaNav } from './helpers'
+import { leaveAnyway } from './syncServer'
 import {
   FREE_ATTEMPTS,
   MAX_DELAY_MS,
@@ -216,6 +217,7 @@ test.describe('Gerät leeren beim Abmelden', () => {
     await openGuest(page)
     await openProfileViaNav(page)
     await page.getByRole('button', { name: readDict('de').auth.signOut, exact: true }).click()
+    await leaveAnyway(page)
     await page.waitForURL('**/')
     expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))).not.toBeNull()
   })

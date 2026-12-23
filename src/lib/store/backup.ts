@@ -3,7 +3,7 @@ import { CURRENT_SCHEMA_VERSION, parseStoredData, type LoadReport } from './sche
 import { readRaw, STORAGE_KEY, type StoredData } from './localStore'
 import type { AppliedEntry } from '@/domain/restore'
 import { fingerprint } from '@/domain/fingerprint'
-import { readOwnership, readSyncOwner, type Ownership } from '@/lib/supabase/syncState'
+import { foreignHere, readOwnership, readSyncOwner, type Ownership } from '@/lib/supabase/syncState'
 
 /**
  * Zweitschrift des Bestands in IndexedDB.
@@ -35,6 +35,8 @@ const STORE = 'snapshots'
  */
 const KEY_STORE = 'healthKeys'
 const KEY = 'current'
+/** Was für ein Konto wartet, das gerade nicht hier arbeitet; dahinter seine Kennung (`place.ts`). */
+export const PARKED = 'parked:'
 
 /**
  * Was hier noch zu räumen ist.
@@ -50,6 +52,8 @@ export interface Clearing {
   only?: string[]
   /** Alle bis auf diese. */
   except?: string[]
+  /** Dabei bleibt, was für andere Konten wartet (`place.ts`): nur der Platz dieses Kontos geht. */
+  places?: string
   /** Dazu die Gesundheitsschlüssel: alle, oder der eines Kontos. */
   keys?: true | string
 }
@@ -98,8 +102,9 @@ async function clearIn(db: IDBDatabase): Promise<boolean> {
       all.onsuccess = () => {
         // Erst hier gelesen: hat ein anderes Fenster schon geräumt, steht vielleicht Neues da.
         list = readClearings()
-        for (const { only, except, keys } of list) {
-          for (const key of all.result) if (only ? only.includes(String(key)) : except && !except.includes(String(key))) store.delete(key)
+        for (const { only, except, places, keys } of list) {
+          const goes = (slot: string) => (only ? only.includes(slot) : except && !except.includes(slot) && !(places != null && slot.startsWith(PARKED) && slot !== PARKED + places))
+          for (const key of all.result) if (goes(String(key))) store.delete(key)
           if (keys === true) tx.objectStore(KEY_STORE).clear()
           else if (keys) tx.objectStore(KEY_STORE).delete(keys)
         }
@@ -225,7 +230,8 @@ function sameStore(): () => boolean {
   }
   const had = here()
   const owner = readSyncOwner()
-  return () => (!had || here()) && (owner == null || readSyncOwner() === owner)
+  // Wechselt hier gerade das Konto, liegt der Bestand schon auf seinem Platz (`parkedStore.ts`).
+  return () => foreignHere() !== 'window' && (!had || here()) && (owner == null || readSyncOwner() === owner)
 }
 
 /**
@@ -484,12 +490,12 @@ export async function readBackup(): Promise<BackupRecord | null> {
   return migrateLegacyBackup()
 }
 
-/** Alles, auch die Sicherungen vor einer Wiederherstellung. */
-export function clearBackup(): Promise<void> {
+/** Alles dieses Kontos, auch die Sicherungen vor einer Wiederherstellung. `except`: die Ablagen anderer. */
+export function clearBackup(user: string | null, except: string[]): Promise<void> {
   // Ein noch ausstehender Stand darf das Löschen nicht überleben.
   dropPendingBackup()
   clearBackupNewer()
-  noteClearing({ except: [] })
+  noteClearing({ except, places: user ?? '' })
   return finishClearing()
 }
 
@@ -507,7 +513,8 @@ export interface RestorePoint {
 const POINT_PREFIX = 'restore:'
 const POINTS_KEEP = 3
 
-async function points<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore, done: (value: T) => void) => void, failed: T): Promise<T> {
+/** `failed`: ohne IndexedDB, oder die Transaktion kam nicht zustande. */
+export async function withSnapshots<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore, done: (value: T) => void) => void, failed: T): Promise<T> {
   const db = await openDb()
   if (!db) return failed
   try {
@@ -529,7 +536,7 @@ async function points<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore,
 const isPoint = (key: IDBValidKey) => String(key).startsWith(POINT_PREFIX)
 
 export function writeRestorePoint(point: RestorePoint): Promise<boolean> {
-  return points('readwrite', (store, done) => {
+  return withSnapshots('readwrite', (store, done) => {
     store.put(point, POINT_PREFIX + point.at)
     const keys = store.getAllKeys()
     keys.onsuccess = () => {
@@ -541,7 +548,7 @@ export function writeRestorePoint(point: RestorePoint): Promise<boolean> {
 
 /** Die jüngste Sicherung vor einer Wiederherstellung. */
 export function lastRestorePoint(): Promise<RestorePoint | null> {
-  return points<RestorePoint | null>('readonly', (store, done) => {
+  return withSnapshots<RestorePoint | null>('readonly', (store, done) => {
     const keys = store.getAllKeys()
     keys.onsuccess = () => {
       const last = keys.result.filter(isPoint).sort().pop()
@@ -553,14 +560,14 @@ export function lastRestorePoint(): Promise<RestorePoint | null> {
 }
 
 export function dropRestorePoint(at: string): Promise<boolean> {
-  return points('readwrite', (store, done) => {
+  return withSnapshots('readwrite', (store, done) => {
     store.delete(POINT_PREFIX + at)
     done(true)
   }, false)
 }
 
 export function clearRestorePoints(): Promise<boolean> {
-  return points('readwrite', (store, done) => {
+  return withSnapshots('readwrite', (store, done) => {
     const keys = store.getAllKeys()
     keys.onsuccess = () => {
       for (const key of keys.result.filter(isPoint)) store.delete(key)
@@ -572,21 +579,21 @@ export function clearRestorePoints(): Promise<boolean> {
 // Einzelne Ablagen unter eigenem Schlüssel (`unsent.ts`). Sie überdauern einen
 // Bestandswechsel und gehen mit «alles löschen» und dem Räumen des Geräts.
 export function writeSnapshot(key: string, value: unknown): Promise<boolean> {
-  return points('readwrite', (store, done) => {
+  return withSnapshots('readwrite', (store, done) => {
     store.put(value, key)
     done(true)
   }, false)
 }
 
 export function readSnapshot<T>(key: string): Promise<T | null> {
-  return points<T | null>('readonly', (store, done) => {
+  return withSnapshots<T | null>('readonly', (store, done) => {
     const value = store.get(key)
     value.onsuccess = () => done((value.result as T | undefined) ?? null)
   }, null)
 }
 
 export function dropSnapshot(key: string): Promise<boolean> {
-  return points('readwrite', (store, done) => {
+  return withSnapshots('readwrite', (store, done) => {
     store.delete(key)
     done(true)
   }, false)
@@ -594,7 +601,7 @@ export function dropSnapshot(key: string): Promise<boolean> {
 
 /** Alle Ablagen neben der laufenden Zweitschrift durchgehen; geschrieben wird, was `change` anders zurückgibt. */
 export function changeSnapshots(change: (value: unknown) => unknown): Promise<boolean> {
-  return points('readwrite', (store, done) => {
+  return withSnapshots('readwrite', (store, done) => {
     const keys = store.getAllKeys()
     keys.onsuccess = () => {
       for (const key of keys.result) {
@@ -612,7 +619,7 @@ export function changeSnapshots(change: (value: unknown) => unknown): Promise<bo
 
 /** Die laufende Zweitschrift entfernen — nur, wenn es noch die mit diesem Zeitpunkt ist. */
 export function dropBackup(savedAt: string): Promise<boolean> {
-  return points('readwrite', (store, done) => {
+  return withSnapshots('readwrite', (store, done) => {
     const value = store.get(KEY)
     value.onsuccess = () => {
       if ((value.result as BackupRecord | undefined)?.savedAt === savedAt) store.delete(KEY)

@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
-import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, ids, seriesRow, syncRun, syncState, workout, type Row } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, ids, leaveAnyway, seriesRow, syncRun, syncState, workout, type Row } from './syncServer'
 
 /**
  * Gegenfälle der unabhängigen Prüfsitzung zum zusammengeführten Abgleich
@@ -44,7 +44,7 @@ async function secondTab(page: Page, path = '/'): Promise<Page> {
 async function signOutKeeping(page: Page) {
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
-  await expect(page.getByLabel('E-Mail')).toBeVisible({ timeout: 20_000 })
+  await leaveAnyway(page)
 }
 
 /** Über die Oberfläche anmelden; wer es ist, sagt der Server. */
@@ -188,7 +188,7 @@ test.describe('Falsches Konto', () => {
     await page.getByRole('button', { name: 'Endgültig löschen', exact: true }).click()
     await expect.poll(async () => (await storeOf(page)).athletes.map((x) => x.id)).toEqual(['athlete-1'])
     await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
-    await expect(page.getByLabel('E-Mail')).toBeVisible({ timeout: 20_000 })
+    await leaveAnyway(page)
     expect(server.documents.find((d) => d.athlete_id === 'b2')!.deleted_at ?? null, 'der Server weiss noch nichts').toBeNull()
     await signIn(page)
     await settle(page)

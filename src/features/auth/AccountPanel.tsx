@@ -12,18 +12,19 @@ import { openBillingPortal } from '@/lib/billing'
 import { athletePlan, coachTier } from '@/data/pricing'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
+import { SignOutStep } from './SignOutStep'
 
 /**
  * Wer angemeldet ist — und der Weg hinaus.
  *
- * Das gewöhnliche Abmelden räumt NUR das Konto. Der Bestand bleibt: die
- * Messwerte gehören dem Gerät und dem Menschen, nicht der Anmeldung (§32).
- * Wer sich abmeldet und wieder anmeldet, findet seine Werte vor.
+ * Das gewöhnliche Abmelden (`SignOutStep.tsx`) räumt NUR das Konto. Der Bestand
+ * bleibt: die Messwerte gehören dem Gerät und dem Menschen, nicht der Anmeldung
+ * (§32). Wer sich abmeldet und wieder anmeldet, findet seine Werte vor; ein
+ * anderes Konto bekommt sie nicht zu sehen (`lib/store/place.ts`).
  *
  * DANEBEN STEHT DER ZWEITE WEG, und er ist kein Zusatz, sondern die Antwort
  * auf ein Gerät, das nicht einem gehört: das Tablet in der Halle, der
- * Rechner im Vereinsheim. Dort ist «der Bestand bleibt» kein Entgegenkommen,
- * sondern eine Weitergabe an den Nächsten, der sich anmeldet.
+ * Rechner im Vereinsheim. Dort soll vielleicht gar nichts liegen bleiben.
  *
  * Die Rückfrage davor ist keine Höflichkeit. Der Weg ist unumkehrbar, und er
  * sieht dem harmlosen Weg zum Verwechseln ähnlich — zwei Knöpfe nebeneinander,
@@ -97,26 +98,7 @@ export function AccountPanel() {
         )}
         <p className="text-[12px] text-ink-muted">{t('auth.signOutKeepsData')}</p>
         <div className="flex flex-wrap gap-2 pt-1">
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={async () => {
-              // Auch die Sitzung beim Dienst beenden, nicht nur die lokale
-              // Marke: sonst wäre man beim nächsten Start wieder angemeldet,
-              // ohne es gewollt zu haben.
-              await signOut()
-              // Der Bestand bleibt liegen, also auch, was der Abgleich über ihn
-              // weiss: woher er stammt, was gemeinsam war, was noch zu löschen
-              // ist (`syncState.ts`).
-              clearAccount()
-              // Neu laden statt den Zustand zu drehen: der Ablauf beginnt beim
-              // Tor, und das ist ein Programmstart, kein Bildschirmwechsel.
-              window.location.assign('/')
-            }}
-          >
-            {t('auth.signOut')}
-          </Button>
+          <SignOutStep />
           <Button
             type="button"
             size="sm"

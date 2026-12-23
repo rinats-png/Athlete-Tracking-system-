@@ -1,8 +1,7 @@
 import { fingerprint } from '@/domain/fingerprint'
 import { LOCAL_AREAS, type DeletionMark } from '@/domain/syncRecords'
 import type { StoredAthlete } from '@/lib/store/localStore'
-import { parkHealthRun } from './healthRun'
-import { setWithReserve, storedUser } from './session'
+import { setWithReserve, signedOut, storedUser } from './session'
 
 /**
  * Abgleichsstand auf dem Gerät (`kydon.sync.v1`). Ohne Netz und ohne
@@ -210,7 +209,7 @@ export function writeSyncOwner(userId: string): void {
  * `true`: er war noch ohne.
  */
 export function claimStore(userId: string | undefined = storedUser()?.id): boolean {
-  if (!userId || readSyncOwner() != null || storedUser()?.id !== userId) return false
+  if (!userId || readSyncOwner() != null || storedUser()?.id !== userId || storeIsForeign()) return false
   writeSyncOwner(userId)
   // Von hier an ist die Herkunft bekannt. Ein Besitzer ohne Bestand heisst: eine
   // ältere Fassung hat sie beim Abmelden vergessen (`sync.ts`).
@@ -219,11 +218,31 @@ export function claimStore(userId: string | undefined = storedUser()?.id): boole
   return true
 }
 
+/** Wer sich die Beispieldaten ansieht: Sie haben sonst keinen Besitzer, und was darin jemand einträgt, liest der Nächste nicht. */
+const DEMO_KEY = 'kydon.demo.user.v1'
+export function noteDemo(): void {
+  const user = storedUser()?.id
+  try {
+    if (user && occupant() == null) setWithReserve(DEMO_KEY, user)
+  } catch {
+    /* Dann gehören die Beispieldaten niemandem und weichen dem nächsten Konto. */
+  }
+}
+
+/** Wem gehört, was gerade im Gerätespeicher liegt? */
+export function occupant(): string | null {
+  try {
+    return readSyncOwner() ?? localStorage.getItem(DEMO_KEY)
+  } catch {
+    return null
+  }
+}
+
 /** Angemeldet ist ein anderes Konto als das, dem der Bestand gehört. */
 export function storeIsForeign(): boolean {
-  const owner = readSyncOwner()
+  const here = occupant()
   const user = storedUser()
-  return owner != null && user != null && owner !== user.id
+  return here != null && user != null && here !== user.id
 }
 
 let openedBy: string | null = null
@@ -236,12 +255,13 @@ export function openTabFor(user: string | null): void {
 
 /**
  * Wem gehört, was dieser Reiter gerade zeigt? `null`: dem angemeldeten Konto
- * (oder noch niemandem). `window`: in einem anderen Reiter hat sich seither
- * jemand anderes angemeldet. `store`: der Bestand gehört einem anderen Konto.
+ * (oder noch niemandem). `window`: in einem anderen Reiter hat sich sein Konto
+ * abgemeldet oder ein anderes angemeldet. Hat nur der Dienst die Sitzung beendet,
+ * arbeitet noch derselbe Mensch hier. `store`: der Bestand gehört einem anderen Konto.
  */
 export function foreignHere(): 'window' | 'store' | null {
   const user = storedUser()?.id
-  if (user && openedBy && user !== openedBy) return 'window'
+  if (openedBy && (user ? user !== openedBy : signedOut())) return 'window'
   return storeIsForeign() ? 'store' : null
 }
 
@@ -293,29 +313,12 @@ export function adoptOldAiConsent(): void {
   }
 }
 
-/**
- * Was neben dem Bestand liegt und zu ihm gehört, steht unter seinem Schlüssel
- * ohne Konto. Macht der Bestand von `owner` dem von `user` Platz, wartet es mit
- * der Kennung am Ende, und was `user` hier schon hat, rückt nach.
- */
-export function handOverKey(key: string, owner: string, user: string | null): void {
-  try {
-    const theirs = localStorage.getItem(key)
-    if (theirs) localStorage.setItem(`${key}:${owner}`, theirs)
-    const mine = user && localStorage.getItem(`${key}:${user}`)
-    if (mine) localStorage.setItem(key, mine)
-    else localStorage.removeItem(key)
-    if (user) localStorage.removeItem(`${key}:${user}`)
-  } catch {
-    /* Kein Platz: es bleibt, wo es ist. */
-  }
-}
 /** Abgewiesene Rohdaten (`store/quarantine.ts`). */
 export const QUARANTINE_KEY = 'kydon.quarantine.v1'
-/** «Alle Daten löschen»: auch, was für andere Konten wartet, wie bei den Sicherungen. */
+/** «Alle Daten löschen». */
 export function forgetQuarantine(): void {
   try {
-    for (const key of Object.keys(localStorage)) if (key.startsWith(QUARANTINE_KEY)) localStorage.removeItem(key)
+    localStorage.removeItem(QUARANTINE_KEY)
   } catch {
     /* Nichts zu löschen. */
   }
@@ -359,7 +362,7 @@ function writeLeft(user: string, left: Left): void {
     /* Kein Platz: dann kommt es zurück und lässt sich noch einmal löschen. */
   }
 }
-/** Der Bestand von `owner` verlässt dieses Gerät, oder es wird geleert. */
+/** Der Bestand von `owner` macht auf diesem Gerät einem anderen Platz («Alle Daten löschen», ein Wechsel ins Team). */
 export function leaveDeletions(owner: string, athletes: StoredAthlete[]): void {
   const state = readSyncState()
   const left = readLeft(owner)
@@ -385,34 +388,6 @@ export function dropLeftMarks(user: string, here: string[]): void {
   const left = readLeft(user)
   const marks = Object.fromEntries(Object.entries(left.marks).filter(([id]) => !here.includes(id)))
   if (Object.keys(marks).length < Object.keys(left.marks).length) writeLeft(user, { ...left, marks })
-}
-
-/** Der Bestand eines anderen Kontos ist von diesem Gerät gelöscht: es gehört keinem mehr. */
-export function releaseStore(athletes: StoredAthlete[]): void {
-  adoptOldConsent()
-  adoptOldAiConsent()
-  const owner = readSyncOwner()
-  if (owner) leaveDeletions(owner, athletes)
-  try {
-    // Mit dem Bestand geht, was das Gerät über die Einwilligung seines Kontos wusste; der Server weiss es auch.
-    // Nur ein Widerruf, den er noch nicht hat, bleibt: er geht hinaus, sobald sich das Konto wieder anmeldet.
-    localStorage.removeItem(SENSITIVE_MODE_KEY)
-    parkHealthRun(owner, athletes)
-    if (owner) {
-      const choice = JSON.parse(localStorage.getItem(consentKey(owner)) ?? 'null') as { state?: unknown; pending?: unknown } | null
-      if (choice?.state !== 'withdrawn' || choice.pending !== true) localStorage.removeItem(consentKey(owner))
-      const ai = JSON.parse(localStorage.getItem(aiConsentKey(owner)) ?? 'null') as { state?: unknown; serverPending?: unknown } | null
-      if (ai?.state !== 'withdrawn' || ai.serverPending !== true) localStorage.removeItem(aiConsentKey(owner))
-    }
-  } catch {
-    /* Unlesbar: der Eintrag gilt ohnehin nur für sein Konto. */
-  }
-  try {
-    localStorage.removeItem(OWNER_KEY)
-  } catch {
-    /* Nichts freizugeben. */
-  }
-  writeSyncState(EMPTY)
 }
 
 /** Wem ein Bestand gehört — reist mit der Zweitschrift, die eine Räumung des Gerätespeichers überlebt. */

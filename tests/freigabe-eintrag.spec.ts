@@ -121,18 +121,31 @@ test('ohne Netz vorgemerkt: unter einem anderen Konto geschieht nichts, danach w
   expect(await read(server)).toEqual({ takenAt: was.takenAt, entries: ['l2=22', 'l3=33'] })
 })
 
+test('dazwischen arbeitet ein anderes Konto am Gerät: der Bestand ist danach wieder da, und die Freigabe wird gekürzt', async () => {
+  const { server, a, was } = await shared()
+  remove(a, 'l1')
+  const other = await a.anmelden(TRAINER)
+  other.act(start)
+  other.k.claimStore(TRAINER)
+  expect(other.speicher.getItem('kydon.sync.user')).toBe(TRAINER)
+  await look(other)
+  expect(await read(server)).toEqual(was)
+  const again = await other.anmelden(USER)
+  expect(await look(again)).toBe(true)
+  expect(await read(server)).toEqual({ takenAt: was.takenAt, entries: ['l2=22', 'l3=33'] })
+  expect(again.k.nebenwege.endedShares()).toEqual([])
+})
+
 test('trägt das Gerät inzwischen einen anderen Bestand, endet die Freigabe, und die App sagt warum', async () => {
   const { server, a } = await shared()
   remove(a, 'l1')
-  a.k.releaseStore([])
-  a.speicher.setItem('kydon.data.v1', JSON.stringify(start()))
-  const other = ownTab(await Geraet.neu(server, null, TRAINER, a))
-  expect(other.speicher.getItem('kydon.sync.user')).toBe(TRAINER)
-  const again = await Geraet.neu(server, null, USER, a)
-  again.k.openTabFor(USER)
-  expect(await look(again)).toBe(true)
+  // Der Bestand des Teams ersetzt den eigenen.
+  server.pools[USER] = TRAINER
+  expect((await a.sync()).poolSwitched).toBe(true)
+  expect(a.athlete('athlete-1')).toBeUndefined()
+  expect(await look(a)).toBe(true)
   expect(server.shares).toEqual([])
-  expect(again.k.nebenwege.endedShares()).toEqual([{ athleteId: 'athlete-1', category: 'lab', coachId: TRAINER, why: 'entry' }])
+  expect(a.k.nebenwege.endedShares()).toEqual([{ athleteId: 'athlete-1', category: 'lab', coachId: TRAINER, why: 'entry' }])
 })
 
 test('auf einem anderen Gerät gelöscht, das die Freigabe nicht erteilt hat', async () => {

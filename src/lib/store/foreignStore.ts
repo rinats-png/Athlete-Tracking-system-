@@ -1,52 +1,32 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
-import type { AppMode } from './AppDataProvider'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { StoredData } from './localStore'
-import { DEMO_ATHLETE } from './placeholder'
 import { readEntering } from './unsent'
 import { foreignHere, onSyncStateChange, openTabFor, readSyncOwner } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
-import { stripHealth } from '@/lib/supabase/series'
-import { athleteWithoutSensitive } from '@/domain/sensitiveData'
 
 /**
  * Der Bestand auf diesem Gerät gehört nicht dem Konto, das hier arbeitet:
- * ansehen ja, schreiben nein.
+ * weder ansehen noch schreiben.
  *
  * DER FEHLER, DEN DAS BEHEBT: meldete sich am selben Gerät ein zweites Konto
  * an, wurde der Bestand des ersten zwar nicht abgeglichen, aber jede Messung
  * landete darin — und ging still in das erste Konto, sobald es sich wieder
  * anmeldete. Beim zweiten fehlte sie.
  *
- * `store`: der Bestand gehört einem anderen Konto. `window`: dieser Reiter wurde
- * unter einem anderen Konto geöffnet; was darin noch steht, gehört jenem.
+ * `window`: dieser Reiter wurde unter einem anderen Konto geöffnet, oder das
+ * hat sich in einem anderen Reiter abgemeldet; was darin noch steht, gehört
+ * jenem. Er wird ganz verdeckt (`features/shared/WindowCover.tsx`): dort steht
+ * vielleicht gerade eine Eingabe offen, die mit dem Bereich verschwände.
+ *
+ * `store`: sonst wechselt mit dem Konto auch der Bestand (`place.ts`). Ging das
+ * nicht, etwa ohne IndexedDB, liegt der des anderen noch da. Dann zeigt die App
+ * einen leeren, nichts von jenem.
  *
  * Gesperrt wird nur der Bestand, nicht die Eingabe: was jemand trotzdem
  * einträgt, liegt danach als Sicherung für das Konto da, unter dem dieser
  * Reiter geöffnet wurde (`foreignKeep.ts`) — auch ohne Netz und mitten am Testtag.
  */
 export type Foreign = null | 'store' | 'window'
-/**
- * Was vor einem fremden Bestand zu sehen ist: Messwerte und Pläne, aber keine
- * Gesundheitsangaben und nichts Gesundheitsnahes (dieselbe Liste wie beim
- * Abgleich ohne Einwilligung, `domain/sensitiveData.ts`). Meldete sich ein
- * anderes Konto an, standen Laborwerte, Körperbilder und Schmerzmeldungen des
- * ersten offen da. Nur die Ansicht: der Bestand selbst bleibt, wie er ist.
- *
- * Das Fenster, das noch das frühere Konto zeigt (`window`), wird stattdessen ganz
- * verdeckt (`features/shared/WindowCover.tsx`): dort steht vielleicht gerade eine
- * Eingabe offen, die mit dem Bereich verschwände.
- *
- * Zwei Dinge gehen hier zusätzlich, die der Abgleich als Trainingsdaten führt:
- * die Einschränkungen in eigenen Worten («Kreuzband links») und der Puls samt den
- * Zonen, die aus ihm entstehen. Wer nicht gemeint ist, soll beides nicht lesen.
- */
-export const withoutPrivate = (data: StoredData): StoredData => ({
-  ...data,
-  athletes: data.athletes.map((athlete) => {
-    const a = stripHealth(athleteWithoutSensitive(athlete))
-    return { ...a, profile: { ...a.profile, constraints: '', maxHr: null }, activities: a.activities.map((x) => ({ ...x, avgHr: null, maxHr: null })) }
-  }),
-})
 
 /** Was aus der letzten abgewiesenen Eingabe wurde: gesichert, nicht gesichert, oder es gab nichts zu sichern. */
 export type Refused = null | 'kept' | 'lost' | 'blocked'
@@ -58,7 +38,7 @@ export const loadKeep = () => import('./foreignKeep').then((m) => (keep = m))
 /** Warum eine Eingabe abgewiesen wurde: fremder Bestand, oder die gemeinte Person gibt es hier nicht mehr (`domain/goneAthletes.ts`). */
 export type RefusedFor = 'foreign' | 'gone'
 
-export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
+export function useForeignStore() {
   // Abmelden lädt die App neu: das Konto dieses Reiters steht beim Start fest.
   const [openedBy] = useState(() => {
     const user = storedUser()?.id ?? readSyncOwner()
@@ -66,19 +46,12 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
     return user
   })
 
-  const foreignNow = useCallback((): Foreign => {
-    // Beispieldaten gehören niemandem. In der Demo kann aber auch ein echter
-    // Bestand liegen: sie ersetzt keinen, in dem schon etwas steht.
-    if (mode === 'demo' && store.current.athletes.some((a) => a.id === DEMO_ATHLETE)) return null
-    return foreignHere()
-  }, [mode, store])
-
-  const [foreign, setForeign] = useState<Foreign>(foreignNow)
+  const [foreign, setForeign] = useState<Foreign>(foreignHere)
   const [refused, setRefused] = useState<Refused>(null)
   const [refusedGone, setRefusedGone] = useState<Refused>(null)
   useEffect(() => {
     const check = () => {
-      const now = foreignNow()
+      const now = foreignHere()
       setForeign(now)
       if (!now) setRefused(null)
     }
@@ -94,7 +67,7 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
       document.removeEventListener('visibilitychange', check)
       off()
     }
-  }, [foreignNow])
+  }, [])
   // Vorab laden: gebraucht wird es vielleicht erst ohne Netz.
   useEffect(() => {
     if (foreign) void loadKeep().catch(() => undefined)
@@ -107,7 +80,7 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
   }, [])
   const refuse = useCallback(
     (before: StoredData, next: StoredData, reason: RefusedFor = 'foreign') => {
-      setForeign(foreignNow())
+      setForeign(foreignHere())
       const owner = readSyncOwner()
       const say = reason === 'gone' ? setRefusedGone : setRefused
       // Jede Abweisung ist eine neue Antwort, auch wenn sie gleich ausfällt.
@@ -123,8 +96,8 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
           return outcome
         })
     },
-    [foreignNow, openedBy],
+    [openedBy],
   )
 
-  return { foreign, foreignNow, refused, refusedGone, setRefusedGone, refuse, refusing: running }
+  return { foreign, refused, refusedGone, setRefusedGone, refuse, refusing: running }
 }

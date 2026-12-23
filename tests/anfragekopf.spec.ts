@@ -5,7 +5,7 @@ import { createClient } from '@supabase/supabase-js'
 import { build } from 'vite'
 import { CURRENT_SCHEMA_VERSION } from '../src/lib/store/schema'
 import { CLIENT_INFO } from '../src/lib/supabase/client'
-import { FakeServer, USER, device, filledStore, syncRun } from './syncServer'
+import { FakeServer, USER, device, filledStore, leaveAnyway, syncRun } from './syncServer'
 
 /**
  * Der Kopf, an dem der Server die Fassung der App erkennt (`CLIENT_INFO` in
@@ -31,7 +31,7 @@ test('die Schemanummer steht auf jeder Anfrage an Daten, Anmeldung und Functions
   await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
-  await expect(page.getByLabel('E-Mail')).toBeVisible({ timeout: 20_000 })
+  await leaveAnyway(page)
   await expect.poll(() => sent.map((s) => s.what)).toContain('POST /auth/v1/logout')
 
   const seen = sent.map((s) => s.what).join('\n')

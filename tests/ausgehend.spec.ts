@@ -167,22 +167,20 @@ test('KI-Einwilligung: je Konto; der wartende Widerruf von A geht erst hinaus, w
   expect(a.k.aiConsentState()).toBe('withdrawn')
   a.plan = null
 
-  const b = await Geraet.neu(server, null, TRAINER, a)
+  let b = await Geraet.neu(server, null, TRAINER, a)
   b.k.openTabFor(TRAINER)
   server.geschrieben = []
   await b.k.retryPendingWithdrawal()
   expect(server.geschrieben).toEqual([])
   expect(b.k.aiConsentState(), 'die Wahl von A ist nicht die von B').toBe('unset')
   expect(await b.k.grantAiConsent(true)).toBe(true)
-  // B beginnt seinen eigenen Bestand; der Widerruf von A bleibt stehen.
-  b.k.releaseStore([])
-  b.k.claimStore(TRAINER)
+  // B bekommt seinen eigenen Platz; der Widerruf von A bleibt stehen.
+  b = await b.anmelden(TRAINER)
   await b.k.retryPendingWithdrawal()
   expect(server.geschrieben.map((r) => [r.method, r.body.includes(TRAINER)])).toEqual([['POST', true]])
   expect(b.k.aiConsentState()).toBe('granted')
 
-  const again = await Geraet.neu(server, null, USER, a)
-  again.k.openTabFor(USER)
+  const again = await a.anmelden(USER)
   expect(again.k.aiConsentState()).toBe('withdrawn')
   server.geschrieben = []
   await again.k.retryPendingWithdrawal()
@@ -196,18 +194,16 @@ test('KI-Einwilligung aus einer älteren Fassung, ohne Konto: sie gehört dem Be
   const { server, a } = await vonA()
   const alt = JSON.stringify({ state: 'withdrawn', version: '2026-10-11', at: '2026-12-01T10:00:00.000Z', serverPending: true })
   a.speicher.setItem('kydon.ai.consent.v1', alt)
-  const b = await Geraet.neu(server, null, TRAINER, a)
+  let b = await Geraet.neu(server, null, TRAINER, a)
   b.k.openTabFor(TRAINER)
   expect(b.k.aiConsentState()).toBe('unset')
   await b.k.retryPendingWithdrawal()
   expect(server.geschrieben).toEqual([])
-  b.k.releaseStore([])
-  b.k.claimStore(TRAINER)
+  b = await b.anmelden(TRAINER)
   expect(b.k.aiConsentState()).toBe('unset')
   await b.k.retryPendingWithdrawal()
   expect(server.geschrieben).toEqual([])
-  const again = await Geraet.neu(server, null, USER, a)
-  again.k.openTabFor(USER)
+  const again = await a.anmelden(USER)
   expect(again.k.aiConsentState()).toBe('withdrawn')
   await again.k.retryPendingWithdrawal()
   expect(server.geschrieben.length).toBe(1)

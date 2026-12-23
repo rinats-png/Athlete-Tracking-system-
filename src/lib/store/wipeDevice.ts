@@ -1,7 +1,8 @@
 import { CLEARING_KEY, clearingOpen, dropPendingBackup, finishClearing, noteClearing, type Clearing } from './backup'
 import { LEGACY_PREFIX, STORAGE_PREFIX } from './migrateStorage'
-import { ENTERING_KEY, UNSENT_KEY, copiesHere, forgetUnsent, unsentSlot } from './unsent'
-import { readSyncOwner } from '@/lib/supabase/syncState'
+import { accountOf, allKeys, parkedForOthers, parkedSlot } from './place'
+import { ENTERING_KEY, UNSENT_KEY, copiesHere, copiesOfOthers, forgetUnsent, slotsOf } from './unsent'
+import { occupant } from '@/lib/supabase/syncState'
 import { AUTH_KEY, storedUser } from '@/lib/supabase/session'
 import { PUSH_LEAVING_KEY, leavePush } from '@/lib/pushDevice'
 
@@ -97,12 +98,11 @@ function clearLocal(keys: string[]): void {
 }
 
 /** Gehört der Bestand auf diesem Gerät einem anderen Konto als diesem? */
-const storeOfOther = (user: string) => (readSyncOwner() ?? user) !== user
-const copiesOfOthers = (user: string) => copiesHere().filter((c) => c.user !== user)
+const storeOfOther = (user: string) => (occupant() ?? user) !== user
 
 /** Liegt auf diesem Gerät etwas, das nicht dem angemeldeten Konto gehört? Dann sagen es die Rückfragen. */
 export function othersHere(user: string | undefined = storedUser()?.id): boolean {
-  return user != null && (storeOfOther(user) || copiesOfOthers(user).length > 0)
+  return user != null && (storeOfOther(user) || parkedForOthers(user) || copiesOfOthers(user).length > 0)
 }
 
 /** Was die Anmeldung und ihre Stufe betrifft, ohne ein Konto zu nennen. */
@@ -126,18 +126,16 @@ export async function wipeAccount(user: string): Promise<void> {
   const others = copiesOfOthers(user)
   const mine = copiesHere().filter((c) => c.user === user)
   const goes = (key: string): boolean => {
-    const account = /:([\da-f]{8}-[\da-f-]{27})$/i.exec(key)?.[1]
+    const account = accountOf(key)
     if (account) return account === user
     if (key === UNSENT_KEY || key === ENTERING_KEY || NOTES.includes(key)) return false
     if (!keepStore || SESSION_KEYS.some((k) => key.startsWith(k))) return true
     // Der Bestand selbst nennt vielleicht das Konto, etwa als Trainer: er bleibt, wie er ist.
     return !key.startsWith(`${STORAGE_PREFIX}data.`) && !key.startsWith(`${STORAGE_PREFIX}sync.`) && (localStorage.getItem(key) ?? '').includes(user)
   }
-  const slots = (list: typeof mine) => list.map((c) => unsentSlot(c.at))
-  await clearAll({ ...(keepStore ? { only: slots(mine) } : { except: slots(others) }), keys: user }, () => {
+  await clearAll({ ...(keepStore ? { only: [...slotsOf(mine), parkedSlot(user)] } : { except: slotsOf(others), places: user }), keys: user }, () => {
     try {
-      const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i) ?? '')
-      for (const key of keys) if ((key.startsWith(STORAGE_PREFIX) || key.startsWith(LEGACY_PREFIX)) && goes(key)) localStorage.removeItem(key)
+      for (const key of allKeys()) if ((key.startsWith(STORAGE_PREFIX) || key.startsWith(LEGACY_PREFIX)) && goes(key)) localStorage.removeItem(key)
     } catch {
       /* Ohne Speicherzugriff gibt es nichts zu räumen. */
     }

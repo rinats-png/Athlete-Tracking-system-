@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { parseActiveWorkout, type ActiveWorkout } from '@/domain/activeWorkout'
-import { handOverKey, readSyncOwner, tabAccount } from '@/lib/supabase/syncState'
+import { foreignHere, readSyncOwner, tabAccount } from '@/lib/supabase/syncState'
 
 /**
  * Zwischenstand der laufenden Einheit auf diesem Gerät (`domain/activeWorkout.ts`).
@@ -11,11 +11,12 @@ import { handOverKey, readSyncOwner, tabAccount } from '@/lib/supabase/syncState
  * Ereignis, andere Tabs über `storage`), damit die Leiste «Training läuft»
  * immer stimmt.
  *
- * Er gehört zum Bestand auf dem Gerät. Arbeitet hier ein anderes Konto, hat es
- * seinen eigenen Zettel daneben: sonst führte es die Einheit des ersten weiter,
- * und die vergessene landete im falschen Bestand.
+ * Er gehört zum Bestand auf dem Gerät und wechselt mit ihm den Platz
+ * (`store/place.ts`). Ein Fenster, dessen Konto hier gerade nicht zu Hause ist,
+ * hat seinen eigenen Zettel daneben: sonst führte es die Einheit eines anderen
+ * weiter, und die vergessene landete im falschen Bestand.
  */
-const KEY = 'kydon.workout.active.v1'
+export const WORKOUT_KEY = 'kydon.workout.active.v1'
 const EVENT = 'kydon:active-workout'
 
 let person: string | null = null
@@ -25,15 +26,10 @@ export function workoutPerson(id: string): void {
 }
 
 function keyNow(): string {
-  const owner = readSyncOwner()
   const account = tabAccount()
-  return account && owner && owner !== account ? `${KEY}:${account}` : KEY
-}
-
-/** Der Bestand von `owner` macht dem von `user` Platz: seine laufende Einheit wartet auf ihn. */
-export function handOverActiveWorkout(owner: string, user: string | null): void {
-  handOverKey(KEY, owner, user)
-  window.dispatchEvent(new Event(EVENT))
+  const owner = readSyncOwner()
+  const elsewhere = owner != null ? owner !== account : foreignHere() != null
+  return account && elsewhere ? `${WORKOUT_KEY}:${account}` : WORKOUT_KEY
 }
 
 export function readActiveWorkout(): ActiveWorkout | null {
@@ -57,7 +53,7 @@ export function writeActiveWorkout(w: ActiveWorkout | null): void {
 
 export function onActiveWorkoutChange(fn: () => void): () => void {
   const storage = (e: StorageEvent) => {
-    if (e.key?.startsWith(KEY)) fn()
+    if (e.key?.startsWith(WORKOUT_KEY)) fn()
   }
   window.addEventListener(EVENT, fn)
   window.addEventListener('storage', storage)

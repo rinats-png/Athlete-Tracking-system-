@@ -9,6 +9,8 @@
 export const AUTH_KEY = 'kydon.auth'
 /** Der Dienst hat die Sitzung beendet, nicht der Mensch. */
 const LOST_KEY = 'kydon.auth.lost'
+/** Der Mensch hat sich abgemeldet, vielleicht in einem anderen Fenster. */
+const LEFT_KEY = 'kydon.auth.left'
 const LOST_EVENT = 'kydon:session-lost'
 
 /**
@@ -87,8 +89,17 @@ export function leaveSession(): void {
   leaving = true
   try {
     localStorage.removeItem(LOST_KEY)
+    setWithReserve(LEFT_KEY, '1')
   } catch {
     /* Ohne Speicher gibt es keine Marke. */
+  }
+}
+
+export function signedOut(): boolean {
+  try {
+    return localStorage.getItem(LEFT_KEY) != null && !hasStoredSession()
+  } catch {
+    return false
   }
 }
 
@@ -118,6 +129,7 @@ export const sessionStorageAdapter = {
     if (key !== AUTH_KEY) return localStorage.setItem(key, value)
     leaving = false
     localStorage.removeItem(LOST_KEY)
+    localStorage.removeItem(LEFT_KEY)
     const session = parse(value)
     const fresh = session != null && session.access_token !== parse(localStorage.getItem(key))?.access_token
     const local = fresh && typeof session.expires_in === 'number' ? JSON.stringify({ ...session, expires_at: Math.floor(Date.now() / 1000) + session.expires_in }) : value

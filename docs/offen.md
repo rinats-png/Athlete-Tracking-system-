@@ -36,8 +36,7 @@ Behoben nach der zweiten Gegenprüfung: Einwilligung und Widerruf gehören dem K
 | Was | Wartet auf |
 |---|---|
 | Kontowechsel am selben Gerät, Einwilligung je Konto und Räumvermerk am echten Stack nachprüfen | Echtprüfung |
-| Kommt das erste Konto zurück, liegt sein beiseitegelegter Bestand als Sicherung im Profil (als Datei speichern, importieren). Soll er sich stattdessen von selbst zurücklegen? | Betreiber |
-| «Alle Daten löschen» entfernt auch die Sicherungen anderer Konten auf diesem Gerät. «Abmelden und Gerät leeren» entfernt zudem einen Widerruf, den der Server noch nicht hat. Vorher warnen? | Betreiber |
+| «Abmelden und Gerät leeren» entfernt auch, was für andere Konten auf diesem Gerät wartet, und einen Widerruf, den der Server noch nicht hat. Vor dem ersten warnt die Rückfrage, vor dem zweiten nicht | Betreiber |
 | Nach dem Leeren eines Geräts läuft der erste Abgleich erst nach dem Einstieg an. Ein Widerruf, dessen Räumen dabei abbrach, bleibt so lange im Konto offen | Entwicklung (nach der Echtprüfung) |
 
 ## Stand 22.12., nachts — Zwei Konten an einem Gerät, Nebenwege (Zweig `cloud/p0-gesamt`)
@@ -50,6 +49,18 @@ Behoben (FP1 bis FP4, FP11 der Fremdprüfung): Meldet sich ein zweites Konto an,
 | Push am echten Browser nachprüfen: abmelden, zweites Konto einschalten, zurück zum ersten. In den Prüffällen sind Browser und Server nachgebildet | Echtprüfung |
 | «Konto löschen»: Scheitert der Dienst erst beim letzten Schritt (`auth_delete_failed`), sind die Daten schon weg, das Konto besteht aber noch. Die App sagt, dass der Ausgang unklar ist, und bietet den zweiten Versuch und das Räumen des Geräts an. Die Edge Function selbst ist im Teststack nie gelaufen | Echtprüfung |
 
+## Stand 23.12. — Jedes Konto hat seinen Platz (Zweig `cloud/p0-kontobindung`)
+
+Entscheid K-043: Meldet sich jemand ab, sagt die App, was noch nicht gesendet ist, und bewahrt es für genau dieses Konto auf. Meldet sich ein anderes an, kommt der ganze Bestand des ersten beiseite (`docs/architecture.md` §5): das zweite sieht, ändert und sendet nichts davon und beginnt mit seinem eigenen. Kommt das erste zurück, ist alles wieder da, auch die laufende Einheit, und das Ungesendete geht hinaus. Fälle: `tests/kontobindung.spec.ts`, `tests/sync-abmelden.spec.ts`. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| Kontowechsel am selben Gerät mit Ungesendetem am echten Stack nachprüfen (Szenarien 13, 21, 21b, 22) | Echtprüfung |
+| «Geschützt» heisst heute: die App zeigt es keinem anderen Konto. Wer das Gerät selbst auslesen kann, findet es im Klartext, wie jeden Bestand dieser App. Zusätzlich verschlüsseln? | Betreiber |
+| Ein Bestand aus einer sehr alten Fassung nennt kein Konto. Ihn bekommt weiter das erste, das sich anmeldet. Vorher fragen? | Betreiber |
+| Was für ein Konto wartet, das nie zurückkommt, bleibt auf dem Gerät, bis jemand es leert. Nach einer Frist entfernen? | Betreiber |
+| Ohne Netz abgemeldet: Am Gerät ist die Anmeldung weg, am Server läuft die Sitzung weiter, bis sie abläuft | zur Kenntnis |
+
 ## Stand 23.12. — Eine Eingabe gehört ihrer Person (Zweig `cloud/p0-gesamt`)
 
 Behoben (Z1, Z2, Z7, Z8, Z10, Z13 der Fremdprüfung und verwandte Wege): Was für jemanden begonnen wurde, wird für diese Person gespeichert oder als Sicherung mit ihrem Namen abgelegt, auch wenn es erst fertig wird, nachdem jemand anderes gewählt ist, auch nach einem Neuladen und auch wenn sie inzwischen gelöscht ist. Mit der Rolle «Beides» stellt ein zweites Fenster das erste nicht mehr um. Ein Fenster, das noch unter dem früheren Konto offen steht, ist verdeckt, sobald sich ein anderes Konto anmeldet; die Eingabe dahinter bleibt. Die Zyklusphase am Laborbefund fragt die App nur mit der Einwilligung für den Zyklus. Aufbau: `docs/architecture.md` §5. Fälle: `tests/sync-eingabe.spec.ts`, `tests/sync-zuordnung.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts`. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
@@ -57,10 +68,9 @@ Behoben (Z1, Z2, Z7, Z8, Z10, Z13 der Fremdprüfung und verwandte Wege): Was fü
 | Was | Wartet auf |
 |---|---|
 | Damit nach einem Neuladen noch dasteht, wer verschwunden ist, merkt sich das Gerät diese Person bis zu 48 Stunden: Name, Geschlecht, Geburtsdatum und Einwilligung, sonst nichts, je Konto. Kürzer? | Betreiber |
-| Meldet sich das frühere Konto ab und niemand anderes an, zeigt ein zweites offenes Fenster seinen Inhalt weiter, bis sich jemand anmeldet | zur Kenntnis |
 | Ohne die Stufe und unter 18 bleiben die eigenen Gesundheitsangaben und das Peak-Week-Protokoll erreichbar: ansehen, ausgeben, löschen, widerrufen, Freigabe zurückziehen, Zweitschrift nachführen oder löschen (`features/health/OwnHealth.tsx`, Fälle `tests/gesundheitStufe.spec.ts`). Erfassen und Auswerten, Preise und Freischaltung sind unverändert | zur Kenntnis |
-| Vor dem Bestand eines anderen Kontos fehlen jetzt auch die Einschränkungen und der Puls von Einheiten samt Zonen (`foreignStore.ts`, `withoutPrivate`). Offen bleibt: beides geht wie bisher ohne die Einwilligung für gesundheitsbezogene Daten in den Abgleich, weil `athleteWithoutSensitive` es nicht führt. Der Einwilligungstext nennt den Puls von Einheiten, die Einschränkungen nicht | Entscheid Betreiber: Texte und Umfang der Einwilligung |
-| Beginnt ein zweites Konto seinen eigenen Bestand, warten noch nicht abgeglichene Löschungen von Personen und Gesundheitseinträgen auf das erste Konto (`kydon.sync.deleted.v1:<Konto>`, nur Kennung und Zeitpunkt). Kommt es an dieses Gerät zurück, fragt der Abgleich bei Personen nach und räumt die Einträge auf dem Server. Kommt es nur an einem anderen Gerät zurück, weiss dort niemand von der Löschung. Messungen, Tagebuch und Training, ohne Netz gelöscht, kommen vom Server wieder | zur Kenntnis |
+| Einschränkungen und Puls von Einheiten gehen wie bisher ohne die Einwilligung für gesundheitsbezogene Daten in den Abgleich, weil `athleteWithoutSensitive` es nicht führt. Der Einwilligungstext nennt den Puls von Einheiten, die Einschränkungen nicht | Entscheid Betreiber: Texte und Umfang der Einwilligung |
+| Was ein Konto ohne Netz gelöscht hat, weiss nur dieses Gerät. Meldet es sich hier wieder an, wird die Löschung nachgeholt; kommt es nur an einem anderen Gerät zurück, weiss dort niemand davon | zur Kenntnis |
 | Schon gespeicherte Zyklusphasen bleiben am Befund, auch ohne Einwilligung für den Zyklus; an den Trainer gehen sie nicht. Löschen? | Betreiber |
 
 ## Stand 22.12., abends — Verschlüsselter Abgleich der Gesundheitsangaben (Zweig `cloud/p0-gesamt`)
@@ -125,7 +135,7 @@ Behoben aus `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`: Nr. 3, 4, 7, 8, 9, 11 und d
 | A14-5: Ab dem zweiten Besuch beginnt eine Seite nicht oben, sondern an der alten Rollposition. Behoben auf `cloud/s-design-konto` | Übernahme des Designs |
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Ruhetag mit einem Tipp: **entschieden 23.12.**, wird gebaut (Schema 55); Ruhetag, fehlender Tag und Belastung null getrennt | `cloud/b-ruhetag` |
-| Ungesendetes beim Abmelden (K-043): **entschieden 23.12.**, geschützt und kontogebunden aufbewahren | `cloud/p0-kontobindung`, nach dem Abgleich |
+| Ungesendetes beim Abmelden (K-043): **entschieden 23.12.**, geschützt und kontogebunden aufbewahren. Gebaut, siehe «Jedes Konto hat seinen Platz» | Fremdprüfung und Echtprüfung |
 | Alte App-Fassungen nach der Auslieferung kontrolliert abweisen: **entschieden 23.12.**, Konzept in Arbeit | Sitzung Supabase |
 | Drei Migrationen mit Rückweg, 90-Tage-Aufbewahrung getrennt bewerten: **entschieden 23.12.** | Sitzung Supabase |
 | Vier Punktwerte ohne Quelle: **entschieden 23.12.**, ausblenden, Alternativen suchen | `cloud/b-punktwerte`, `cloud/b-recherche` |
@@ -439,7 +449,6 @@ Geprüft an `c53d72e` mit nachgestelltem Server. F1 bis F4 sowie Nr. 1, 2, 5, 6 
 | Was | Wartet auf |
 |---|---|
 | Szenarien 21, 21b und 22 gegen echtes Supabase wiederholen | Prüfung |
-| Meldet sich ein anderes Konto an, bleibt der fremde Bestand sichtbar; abgeglichen oder verändert wird er nicht mehr. Ganz sperren oder sichtbar lassen? | Betreiber |
 | Restfall von F1: Wer sich noch mit einer älteren Fassung abgemeldet hat und seither aus dem Team entfernt wurde, bekommt den Teambestand beim nächsten Abgleich weiterhin ins eigene Konto. Das Gerät weiss es nicht mehr, und der Fall sieht aus wie ein gewöhnliches Einzelkonto. Ist das Mitglied noch im Team, bleibt alles als Sicherung und geht nirgendwohin | Betreiber: hinnehmen, oder nach dem Update einmal nachfragen? |
 | Zweitschrift ohne bekannten Besitzer: sie liegt nach einer Räumung als Sicherung bereit («nicht bekannt, zu welchem Konto») und ist dort für das angemeldete Konto sichtbar, auch wenn sie von jemand anderem stammt. So lassen? | Betreiber |
 | Über 5000 noch nicht übertragene Löschungen je Athlet fallen die ältesten heraus (Grenze des Schemas) | nichts |

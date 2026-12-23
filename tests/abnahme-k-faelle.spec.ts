@@ -16,7 +16,7 @@ import { deriveMetrics } from '../src/lib/metrics/derive'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
 import { openGuest } from './helpers'
-import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, syncRun, withResult } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, leaveAnyway, syncRun, withResult } from './syncServer'
 import { netz } from './ohneNetz'
 
 /**
@@ -168,7 +168,6 @@ test.describe('K-041 Doppelrolle', () => {
 
 test.describe('K-043 Kontowechsel mit Ungesendetem', () => {
   test('das zweite Konto sieht die Messung nicht und überträgt sie nicht', async ({ browser }) => {
-    test.fail(true, 'Mangel K-043-1: nach einfachem Abmelden bleibt der Bestand für das nächste Konto lesbar (übertragen wird er nicht)')
     test.setTimeout(120_000)
     const server = new FakeServer()
     server.pools = { [USER]: USER, [TRAINER]: TRAINER }
@@ -181,6 +180,7 @@ test.describe('K-043 Kontowechsel mit Ungesendetem', () => {
     server.faults.push(...Array.from({ length: 40 }, () => ({ match: (m: string) => m !== 'GET', status: 503 as const })))
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
+    await leaveAnyway(page)
     // Die App lädt sich nach dem Abmelden selbst neu.
     await page.waitForURL((u) => u.pathname === '/')
     await page.waitForLoadState('load')

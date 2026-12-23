@@ -42,7 +42,34 @@ const ohneIndexedDb: Plugin = {
          export const onBackupNewer = () => () => {}
          export const getHealthKey = async () => window.__schluessel ?? null
          export const putHealthKey = async () => true
-         export const recoverFromBackup = async () => null`,
+         export const recoverFromBackup = async () => null
+         export const PARKED = 'parked:'
+         export const clearingOpen = () => false
+         export const dropPendingBackup = () => {}
+         // Eine Transaktion: erst am Ende gilt, was darin geschrieben wurde.
+         export const withSnapshots = (mode, work, failed) => new Promise((resolve) => {
+           if (window.__voll && mode === 'readwrite') return resolve(failed)
+           const all = window.__ablage, draft = new Map(all)
+           let open = 0, result = failed
+           const end = () => {
+             if (mode === 'readwrite') { all.clear(); for (const [k, v] of draft) all.set(k, v) }
+             resolve(result)
+           }
+           const answer = (value) => {
+             const request = { result: value }
+             open++
+             queueMicrotask(() => { request.onsuccess?.(); if (--open === 0) end() })
+             return request
+           }
+           work({
+             get: (k) => answer(structuredClone(draft.get(k))),
+             getKey: (k) => answer(draft.has(k) ? k : undefined),
+             getAllKeys: () => answer([...draft.keys()]),
+             put: (v, k) => { draft.set(k, structuredClone(v)); return answer(k) },
+             delete: (k) => { draft.delete(k); return answer(undefined) },
+           }, (value) => { result = value })
+           if (open === 0) end()
+         })`,
 }
 
 type Fabrik = (fenster: unknown, speicher: Storage, sitzung: Storage, navigator: unknown, fetch: unknown, document: undefined) => Kern
@@ -230,11 +257,13 @@ export class Geraet {
     return this.k.syncOnce(this.target)
   }
 
-  /** «Eigenen Bestand beginnen» vor dem Bestand eines anderen Kontos, wie `beginOwnStore`. */
-  beginOwn() {
-    const { athletes } = this.data
-    this.k.releaseStore(athletes)
-    this.put(this.k.emptyData())
+  /** Ein Konto meldet sich an diesem Gerät an, und sein Platz rückt nach, wie beim Start der App (`store/place.ts`). */
+  async anmelden(user: string): Promise<Geraet> {
+    const d = await Geraet.neu(this.server, null, user, this)
+    if (!(await d.k.settlePlace())) throw new Error('Der Platz liess sich nicht einräumen')
+    if (this.speicher.getItem('kydon.data.v1') == null) d.put(d.k.emptyData())
+    d.k.openTabFor(user)
+    return d
   }
 
   /** Der verschlüsselte Abgleich der Gesundheitsschicht, wie ihn das Gesundheitsprofil auslöst. */
