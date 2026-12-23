@@ -1,6 +1,6 @@
 # Stichprobe: Rechenwege ohne externen Schlüssel
 
-Teil 1 und 2, 23.12.2026. 251 von 359 Rechenwegen haben keinen Schlüssel im externen Paket. Zuerst geprüft: Wege mit sichtbarem Urteil, Bereich oder Warnung. Teil 1 gerechnet an `f5facbee`, Teil 2 am eigenen Zweig (Stand `ab55f075`), unabhängig in Python mit eigenem t-Quantil. **Nicht abgenommen.**
+Teil 1 und 2, 23.12.2026. 271 von 379 Rechenwegen haben keinen Schlüssel im externen Paket. Zuerst geprüft: Wege mit sichtbarem Urteil, Bereich oder Warnung. Teil 1 gerechnet an `f5facbee`, Teil 2 am eigenen Zweig (Stand `ab55f075`), unabhängig in Python mit eigenem t-Quantil. **Nicht abgenommen.**
 
 ## Neue Befunde
 
@@ -30,9 +30,11 @@ Soll sind rund 5 %. Das 95-%-Band der Vorhersage trifft bei fünf Tagen mit je e
 
 Beide Stellen können deshalb verschiedene Tage nennen. Vorschlag: an beiden den Ortstag nehmen und Kalendertage zählen (`localDay`, `shiftDay` gibt es schon).
 
+**S-6, Tempoverlust der Hantel gegen die schnellste Wiederholung (leicht; C-67, C-75, `barPath.ts`, `compare`).** Das Band gilt für zwei feste Wiederholungen. Bezug ist aber die schnellste, und das Maximum mehrerer verrauschter Werte liegt von selbst zu hoch. Simulation mit immer gleichem Tempo und 3 % Messfehler, je 20 000 Sätze: Ein Verlust «ausserhalb des Messfehlers» steht bei 3 Wiederholungen in 5 %, bei 5 in 9 %, bei 8 in 13 % und bei 12 in 17 % der Sätze. Bei zwei festen Wiederholungen wären es 2,5 %. Vorschlag: das Band mit der Zahl der Wiederholungen verbreitern.
+
 ## Neue Rechenwege seit der Mathematikprüfung
 
-17 Wege stehen neu in [RECHENWEGE-NACHTRAG.md](RECHENWEGE-NACHTRAG.md): 10 nachgerechnet und richtig, einer abweichend (S-5), 6 noch nicht unabhängig gerechnet.
+37 Wege stehen neu in [RECHENWEGE-NACHTRAG.md](RECHENWEGE-NACHTRAG.md): 31 nachgerechnet und richtig, einer abweichend (S-5), 5 nur gelesen.
 
 ## Bestätigt
 
@@ -50,10 +52,14 @@ Beide Stellen können deshalb verschiedene Tage nennen. Vorschlag: an beiden den
 | D-18 Cockpit: Schlaf, Energie, Stress | 400 | gleich |
 | A-45 Zielfortschritt | 7 Beispiele | richtig: 100 → 110 bei Ziel 120 sind 50 %, Rückschritt 0 %, 119,999 noch nicht erreicht, Zielbereich von beiden Seiten |
 | A-51 Rang | 6 Beispiele | richtig, Anteil siehe S-4 |
+| C-05 Belastungsverhältnis, heutige Regel | 600, davon 444 mit Wert | gleich |
+| C-33 Laufbefunde an ihren Grenzen | 9 | richtig |
+| C-74 Gang: 95-%-Band des Mittels | 6000 | trifft in 95,1 % |
+| C-74 Gang: erste gegen zweite Hälfte | 6000 | Fehlalarm 4,5 %, Soll 5 % |
 | D-48, D-49 Seitenunterschied | 6000 simulierte Sätze | Fehlalarm 4,5 %, Soll 5 % |
 
 Geprüft ist damit, ob die Rechnung ihrer Beschreibung folgt, nicht ob die eigenen Schwellen von KYDON (etwa 15 % beim Schlaf) fachlich richtig sind.
 
 ## Noch offen
 
-Nicht Teil dieser Stichprobe: Heatmap, Laufbefunde, Gang- und Hantelbänder, Hinweisregeln und die übrigen Rechenwege ohne Urteil.
+Nicht unabhängig gerechnet: die Muster der Heatmap an echten Gruppen (A-53, am 22.12. geprüft), die Hinweisregeln (C-76), die Bänder der Hantelbahn an echten Aufnahmen und die übrigen Rechenwege ohne Urteil.

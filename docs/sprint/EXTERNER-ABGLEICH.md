@@ -110,6 +110,6 @@ Nur Entwurf, nicht gebaut.
 ## Grenzen dieses Abgleichs
 
 - Die Literaturangaben der externen Prüfung haben wir nicht einzeln nachgelesen. Wo nur sie eine Aussage tragen, steht das Urteil auf unserer Rechnung oder auf den schon früher gelesenen Quellen (`docs/forschung/formeln`).
-- 251 der 359 Rechenwege (bis 23.12. gezählt: 236 von 342) und der Registereintrag `race_station_change` haben keinen externen Schlüssel. Für sie ist nichts zusätzlich belegt.
+- 271 der 379 Rechenwege (bis 23.12. gezählt: 236 von 342) und der Registereintrag `race_station_change` haben keinen externen Schlüssel. Für sie ist nichts zusätzlich belegt.
 - Der Trainervergleich wurde über den Rang am Ergebnis gelesen, nicht über Gruppenbericht oder Übersicht.
 - Prüfungen im Browser: Deutsch, Telefongrösse. Die Namen in den übrigen Sprachen wurden für die Schlüssel 81, 88, 90 und 91 gelesen.

@@ -177,7 +177,7 @@ Erzeugt mit \`node scripts/cloud/zuordnungsmatrix.mjs\`. Nicht von Hand ändern.
 
 Der Auftrag nennt 52 Registereinträge; das ist der Stand von \`cloud/integration\`. Mit \`cloud/s-korrektur-register\` kommt \`swft_index\` dazu, mit diesem Zweig \`css_pace_s_100m\`.
 Von den ${extern.length} externen Schlüsseln heissen ${anzahl((e) => keys.has(e.key))} wie ein Registereintrag, ${anzahl((e) => !keys.has(e.key))} gibt es nur im Testkatalog. Keinen externen Schlüssel haben im Register ${code(ohneExtern)} und ${paths.length - extPaths} der Rechenwege; für sie sagt der Abgleich nichts.
-Bis zum 23.12. nannte diese Matrix 342 Rechenwege. Dazu kommen ${paths.filter((p) => p.nr.startsWith('F-')).length} aus Dateien, die seit dem Prüfstand neu sind; Änderungen in älteren Dateien sind nicht nachgezählt.
+Bis zum 23.12. nannte diese Matrix 342 Rechenwege. Dazu kommen ${paths.filter((p) => p.nr.startsWith('F-')).length} seit dem Prüfstand neue; Zählregel und Grenzen stehen im Nachtrag.
 Die Nummern 00 bis 99 sind Prüfnummern des Abgleichs, keine Kennungen von KYDON.
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
 ${linked} der ${paths.length} Rechenwege gehören zu mindestens einem Registereintrag, ${paths.length - linked} zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).

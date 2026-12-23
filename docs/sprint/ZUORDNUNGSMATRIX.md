@@ -7,17 +7,17 @@ Erzeugt mit `node scripts/cloud/zuordnungsmatrix.mjs`. Nicht von Hand ändern.
 | Zählweise | Anzahl | Was gezählt wird | Quelle |
 |---|---|---|---|
 | Formelregister | 54 | Kennzahlen, für die das Register Formel und Beleg führt | `src/domain/formulaRegistry.ts` |
-| Rechenwege | 359 | Stellen im Code, an denen gerechnet, geschwellt oder gerundet wird | `docs/sprint/MATHEMATIK-PRUEFUNG.md`, `RECHENWEGE-NACHTRAG.md` |
+| Rechenwege | 379 | Stellen im Code, an denen gerechnet, geschwellt oder gerundet wird | `docs/sprint/MATHEMATIK-PRUEFUNG.md`, `RECHENWEGE-NACHTRAG.md` |
 | Externe Kennzahlenschlüssel | 100 | Schlüssel, die eine externe Prüfung beurteilt hat; hier steht nur unser eigenes Urteil | `docs/sprint/EXTERNER-ABGLEICH.csv` |
 
 Der Auftrag nennt 52 Registereinträge; das ist der Stand von `cloud/integration`. Mit `cloud/s-korrektur-register` kommt `swft_index` dazu, mit diesem Zweig `css_pace_s_100m`.
-Von den 100 externen Schlüsseln heissen 53 wie ein Registereintrag, 47 gibt es nur im Testkatalog. Keinen externen Schlüssel haben im Register `race_station_change` und 251 der Rechenwege; für sie sagt der Abgleich nichts.
-Bis zum 23.12. nannte diese Matrix 342 Rechenwege. Dazu kommen 17 aus Dateien, die seit dem Prüfstand neu sind; Änderungen in älteren Dateien sind nicht nachgezählt.
+Von den 100 externen Schlüsseln heissen 53 wie ein Registereintrag, 47 gibt es nur im Testkatalog. Keinen externen Schlüssel haben im Register `race_station_change` und 271 der Rechenwege; für sie sagt der Abgleich nichts.
+Bis zum 23.12. nannte diese Matrix 342 Rechenwege. Dazu kommen 37 seit dem Prüfstand neue; Zählregel und Grenzen stehen im Nachtrag.
 Die Nummern 00 bis 99 sind Prüfnummern des Abgleichs, keine Kennungen von KYDON.
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
-78 der 359 Rechenwege gehören zu mindestens einem Registereintrag, 281 zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
-Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (`WEGE` im Skript) und in Stichproben gegengeprüft (155 von 359 Wegen); die dort gefundenen Fehler sind berichtigt, die übrigen Zeilen sind ungeprüft. Alles Übrige liest das Skript.
-Stand auf diesem Zweig: 299 geprüft, 33 behoben, 1 entfallen, 4 weiter abweichend, 22 nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12., bei den Nummern F aus dem Nachtrag vom 23.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
+78 der 379 Rechenwege gehören zu mindestens einem Registereintrag, 301 zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
+Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (`WEGE` im Skript) und in Stichproben gegengeprüft (155 von 379 Wegen); die dort gefundenen Fehler sind berichtigt, die übrigen Zeilen sind ungeprüft. Alles Übrige liest das Skript.
+Stand auf diesem Zweig: 320 geprüft, 33 behoben, 1 entfallen, 4 weiter abweichend, 21 nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12., bei den Nummern F aus dem Nachtrag vom 23.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
 Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfstand; heutige Zeilennummern können abweichen.
 
 ## A. Vom Register aus
@@ -431,17 +431,37 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | F-04 | Stufen der Gruppengrösse (30, 50, 120, 200, 400) | `domain/groupSize.ts` | geprüft (22.12.) (23.12.), alle Grenzen | – | – |
 | F-05 | Viertel der Gruppe | `domain/groupSize.ts` | geprüft (22.12.) (23.12.), alle Grenzen | – | – |
 | F-06 | 95-%-Bereich eines Rangs (Wilson) | `domain/rankDisplay.ts` | geprüft (22.12.) (23.12.), 500 Fälle gegen die quadratische Gleichung | – | – |
-| F-07 | Rang nur auf Marken der Quelle, sonst Spanne | `domain/rankDisplay.ts` | offen: Regel gelesen, nicht gerechnet | – | – |
+| F-07 | Rang nur auf Marken der Quelle, sonst Spanne | `domain/rankDisplay.ts` | geprüft (22.12.) (23.12.), Ränge 10 bis 90 gegen fünf Marken | – | – |
 | F-08 | Seitenunterschied beim 505 gegen die eigene Schwankung | `domain/sideDifference.ts` | geprüft (22.12.) (23.12.), Fehlalarm 4,1 % in 6000 Reihen | – | – |
 | F-09 | Termin der nächsten Messung am Ergebnis | `domain/outlook.ts` | offen: abweichend (S-5) | – | – |
-| F-10 | Abstand zum Ziel gegen die Schwankung | `domain/evaluation.ts` | offen: noch nicht unabhängig gerechnet | – | – |
-| F-11 | Grenzen berechneter Werte beim Import | `domain/derivedLimits.ts` | offen: noch nicht unabhängig gerechnet | – | – |
-| F-12 | Vorbehalt «nicht ausbelastet» unter RPE 8 | `domain/testEffort.ts` | offen: Regel gelesen, nicht gerechnet | – | – |
+| F-10 | Abstand zum Ziel gegen die Schwankung | `domain/evaluation.ts` | geprüft (22.12.) (23.12.), Fehlalarm 4,5 % in 2000 Reihen | – | – |
+| F-11 | Grenzen berechneter Werte beim Import | `domain/derivedLimits.ts` | geprüft (22.12.) (23.12.), 39 Tests, 51 682 zufällige gültige Eingaben | – | – |
+| F-12 | Vorbehalt «nicht ausbelastet» unter RPE 8 | `domain/testEffort.ts` | geprüft (22.12.) (23.12.), RPE 7, 7,9 und 8 | – | – |
 | F-13 | Tragetest: Last und Strecke passen zur Durchführung | `domain/variantCheck.ts` | geprüft (22.12.) (23.12.), 5 Fälle | – | – |
 | F-14 | Mehrfachsprung: Index passt zu Höhe und Kontaktzeit | `domain/variantCheck.ts` | geprüft (22.12.) (23.12.), Höhen 5 bis 60 cm | – | – |
-| F-15 | Bosco: mittlere Flugzeit ab 1 s ist ein Eingabefehler | `domain/resultCaveats.ts` | offen: Regel gelesen, nicht gerechnet | – | – |
-| F-16 | Gespeicherte Werte nach heutiger Regel, Toleranz 0,002 | `domain/storedRules.ts` | offen: im Ablauf angesehen, Toleranz nicht gerechnet | – | – |
+| F-15 | Bosco: mittlere Flugzeit ab 1 s ist ein Eingabefehler | `domain/resultCaveats.ts` | geprüft (22.12.) (23.12.), 0,99, 1,00 und 1,01 s | – | – |
+| F-16 | Gespeicherte Werte nach heutiger Regel, Toleranz 0,002 | `domain/storedRules.ts` | geprüft (22.12.) (23.12.), Abweichung 0, 0,0019 und 0,0021 | – | – |
 | F-17 | Gewichtsklassen im Kraftdreikampf, unter 120 Personen nur der Median | `data/referenceBase/openpowerlifting.ts` | geprüft (22.12.) (23.12.), 5 Klassengrenzen; Median-Regel nur gelesen | – | – |
+| F-18 | Bekannte und unbekannte Tageslast, letzter abgeschlossener Tag, Wochenlast | `domain/diary.ts` | geprüft (22.12.) (23.12.), 600 Zufallstagebücher | – | – |
+| F-19 | Fehlende Tage im Lastvergleich | `domain/diary.ts` | geprüft (22.12.) (23.12.), 600 Zufallstagebücher | – | – |
+| F-20 | CS verworfen unter 70 % des Tempos im längsten Lauf | `domain/fieldPhysiology.ts` | geprüft (22.12.) (23.12.), 2000 Laufpaare | – | – |
+| F-21 | Punkte des Sprungprofils, Mindestabstand 0,5 cm | `domain/fieldPhysiology.ts` | geprüft (22.12.) (23.12.), 4 Grenzfälle | – | – |
+| F-22 | Lauf über VDOT 90 gilt als Messfehler | `domain/runMetrics.ts` | geprüft (22.12.) (23.12.), 5 km knapp darüber und darunter | – | – |
+| F-23 | SJFT-Index unter 6,9 gilt als Eingabefehler | `domain/referenceSelection.ts` | geprüft (22.12.) (23.12.), Herleitung ergibt 6,91 | – | – |
+| F-24 | Ersatz falsch gelesener Strecken (Faktor 1000) | `domain/activityImport.ts` | geprüft (22.12.) (23.12.), 2 Fälle | – | – |
+| F-25 | Eingabefehler über 1 s Flugzeit je Sprung | `domain/validation.ts` | geprüft (22.12.) (23.12.), 0,99, 1,00 und 1,01 s | – | – |
+| F-26 | Gemessene Achsen ohne Einstufung verhindern den Gesamtwert | `domain/performanceScore.ts` | geprüft (22.12.) (23.12.), 3 Fälle | – | – |
+| F-27 | Heatmap: gemessene Achsen ohne Einstufung | `domain/groupHeatmap.ts` | geprüft (22.12.) (23.12.), 2 Fälle | – | – |
+| F-28 | Messungen in anderer Ausführung neben dem Ziel | `domain/testGoal.ts` | geprüft (22.12.) (23.12.), 1 Fall | – | – |
+| F-29 | Zahl der erfassten Kampfrunden | `domain/protocolMatch.ts` | geprüft (22.12.) (23.12.), 1 Fall | – | – |
+| F-30 | Untergrenze der Kohlenhydrate über 150 min als eigene Setzung | `domain/fueling.ts` | geprüft (22.12.) (23.12.), 150 und 151 min | – | – |
+| F-31 | Dezimalzeichen einer Datei erkennen | `domain/activityImport.ts` | geprüft (22.12.) (23.12.), 8 Schreibweisen; Erkennung über mehrere Werte nur gelesen | – | – |
+| F-32 | Bildabstand bei Bildausfall | `domain/gaitTimebase.ts` | geprüft (22.12.) (23.12.), 3 Zeitreihen | – | – |
+| F-33 | Rauschen für das Fehlerband beim Gang, Obergrenze 25 px | `domain/gaitSynthetic.ts` | offen: Regel gelesen, nicht gerechnet | – | – |
+| F-34 | Ableseschritt beim Leistungserhalt | `domain/durability.ts` | offen: Regel gelesen, nicht gerechnet | – | – |
+| F-35 | Form erst ab 28 Tagen Verlauf | `domain/runMetrics.ts` | offen: Regel gelesen, nicht gerechnet | – | – |
+| F-36 | Langsamere Seite beim 505 | `data/testCatalog*.ts` | offen: Formel gelesen, nicht gerechnet | – | – |
+| F-37 | Griffkraft als Mittel beider Hände | `data/testCatalog*.ts` | offen: Formel gelesen, nicht gerechnet | – | – |
 
 ## C. Kennzahlen im Testkatalog ohne Registereintrag
 
