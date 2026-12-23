@@ -1,0 +1,114 @@
+# Ansichten nach Designreferenz (Auftrag 14)
+
+Stand 23.12.2026. Verzeichnis der 106 Ansichten mit Umsetzungsstand. Referenzbilder und Archiv liegen privat beim Betreiber und gehören nicht ins Repository.
+
+Stufen: **offen**, **in Arbeit**, **gebaut** (vom Erbauer geprüft), **integriert** (in `cloud/design-stand`), **geprüft** (durch Nichterbauer). «Abgenommen» vergibt nur der Betreiber.
+
+| Nr. | Bereich | Ansicht | Route | Referenzbild | Stand | Abweichung, Prüfung, Aufnahme |
+|---|---|---|---|---|---|---|
+| 001 | Start & profil | Start für Athleten |  | gesehen | in Arbeit | zuerst |
+| 002 | Diagnostik | Testauswahl |  | gesehen | in Arbeit | zuerst |
+| 003 | Diagnostik | Krafttests | `/diagnostik/bereich/:area` | fehlt | offen |  |
+| 004 | Diagnostik | Deine Termine | `/diagnostik/termine` | fehlt | offen |  |
+| 005 | Diagnostik | Sportprofil Judo | `/sport/:id` | fehlt | offen |  |
+| 006 | Diagnostik | Judo Performance Check | `/batterie/:slug` | fehlt | offen |  |
+| 007 | Diagnostik | Ergebnis der Griffkraftmessung |  | fehlt | in Arbeit | zuerst |
+| 008 | Diagnostik | Tests auswählen | `/diagnostik/neu` | fehlt | offen |  |
+| 009 | Diagnostik | Abgeschlossener Testtag | `/diagnostik/:id` | fehlt | offen |  |
+| 010 | Diagnostik | Deine Ergebnisse | `/diagnostik/:id/abschluss` | fehlt | offen |  |
+| 011 | Diagnostik | Testkatalog | `/tests` | fehlt | offen |  |
+| 012 | Diagnostik | Griffkraft messen | `/tests/:slug` | fehlt | offen |  |
+| 013 | Diagnostik | Cooper-Test vorbereiten | `/tests/:slug/details` | fehlt | offen | zuerst |
+| 014 | Ergebnisse | Testverlauf | `/verlauf` | fehlt | offen |  |
+| 015 | Ergebnisse | Verlauf im Cooper-Test | `/verlauf/test/:slug` | fehlt | offen |  |
+| 016 | Ergebnisse | Deine Messwerte | `/verlauf/werte` | fehlt | offen |  |
+| 017 | Ergebnisse | Kalender | `/verlauf/kalender` | fehlt | offen |  |
+| 018 | Ergebnisse | Erinnerungen | `/verlauf/erinnerungen` | fehlt | offen |  |
+| 019 | Ergebnisse | Deine Entwicklung | `/analyse` | fehlt | offen |  |
+| 020 | Kamera & bewegung | Läufe | `/analyse/laeufe` | fehlt | offen |  |
+| 021 | Ergebnisse | Dein Jahr 2026 | `/analyse/jahr` | fehlt | offen |  |
+| 022 | Ergebnisse | Mit anderen vergleichen | `/community` | fehlt | offen |  |
+| 023 | Coach & team | Deine Athleten | `/trainer` | fehlt | offen |  |
+| 024 | Coach & team | Team | `/trainer/team` | fehlt | offen |  |
+| 025 | Ergebnisse | Fragen an KYDON | `/fragen` | fehlt | offen |  |
+| 026 | Ergebnisse | Dein Montagsbrief | `/brief` | fehlt | offen |  |
+| 027 | Training | Training planen | `/plan` | fehlt | offen |  |
+| 028 | Training | Dein Weg zum Plan | `/plan/waehlen` | fehlt | offen |  |
+| 029 | Training | Planbibliothek | `/plan/vorlagen` | fehlt | offen |  |
+| 030 | Training | Grappling: Basis | `/plan/vorlagen/:id` | fehlt | offen |  |
+| 031 | Training | Woche anpassen | `/plan/vorlagen/:id/anpassen` | fehlt | offen |  |
+| 032 | Training | Plankalender | `/plan/kalender` | fehlt | offen |  |
+| 033 | Training | Eigener Plan | `/plan/eigen` | fehlt | offen |  |
+| 034 | Training | Planprüfung |  | fehlt | offen |  |
+| 035 | Coach & team | Plan zuweisen | `/plan/zuweisen` | fehlt | offen |  |
+| 036 | Training | Langzeitentwicklung | `/plan/entwicklung` | fehlt | offen |  |
+| 037 | Training | Übungsbibliothek | `/plan/uebungen` | fehlt | offen |  |
+| 038 | Training | Übungsdetails | `/plan/uebungen/:id` | fehlt | offen |  |
+| 039 | Training | Fertige Pläne | `/plan/programme` | fehlt | offen |  |
+| 040 | Training | Ganzkörper · Basis | `/plan/programme/:id` | fehlt | offen |  |
+| 041 | Training | Neuer Plan |  | fehlt | offen |  |
+| 042 | Training | Trainingsblock | `/plan/block` | fehlt | offen |  |
+| 043 | Training | Heute trainieren | `/plan/heute` | fehlt | offen |  |
+| 044 | Training | Was willst du trainieren? | `/suche` | fehlt | offen |  |
+| 045 | Training | Wie trainierst du heute? | `/plan/start` | fehlt | offen |  |
+| 046 | Training | Freies Training | `/plan/frei` | fehlt | offen |  |
+| 047 | Training | Einheit auswählen | `/plan/frei/katalog` | fehlt | offen |  |
+| 048 | Training | Eigene Einheit | `/plan/frei/neu` | fehlt | offen |  |
+| 049 | Training | Rundentimer einstellen | `/plan/uhr` | fehlt | offen |  |
+| 050 | Training | Lauf aufzeichnen | `/plan/lauf` | fehlt | offen |  |
+| 051 | Kamera & bewegung | Kamera zählt | `/plan/kamera` | fehlt | offen |  |
+| 052 | Kamera & bewegung | Hantelweg | `/plan/hantelweg` | fehlt | offen |  |
+| 053 | Training | Zusammenfassung | `/plan/fertig` | fehlt | offen |  |
+| 054 | Ergebnisse | Deine Woche | `/woche` | fehlt | offen |  |
+| 055 | Tagebuch | Dein Check-in | `/checkin` | fehlt | offen |  |
+| 056 | Ergebnisse | Persönliches Leistungsprofil |  | gesehen | offen | zuerst |
+| 057 | Start & profil | Athletenübersicht | `/uebersicht` | fehlt | offen |  |
+| 058 | Start & profil | Mehr | `/mehr` | fehlt | offen |  |
+| 059 | Coach & team | Gruppentest | `/trainer/gruppentest` | fehlt | offen |  |
+| 060 | Coach & team | Messstation | `/trainer/kiosk` | fehlt | offen |  |
+| 061 | Coach & team | Ersten Testtag planen | `/trainer/testtag` | fehlt | offen |  |
+| 062 | Coach & team | Testtag im Judoteam | `/trainer/testtag/:id` | fehlt | offen |  |
+| 063 | Coach & team | Athletenvergleich |  | fehlt | offen |  |
+| 064 | Coach & team | Wochenbericht | `/trainer/wochenbericht` | fehlt | offen |  |
+| 065 | Coach & team | Gruppenbericht | `/trainer/gruppenbericht` | fehlt | offen |  |
+| 066 | Coach & team | Messabdeckung im Team | `/trainer/heatmap` | fehlt | offen |  |
+| 067 | Coach & team | Entwicklung im Team | `/trainer/nachweis` | fehlt | offen |  |
+| 068 | Ergebnisse | Bericht erstellen | `/bericht` | fehlt | offen |  |
+| 069 | Tagebuch | HRV messen | `/hrv-messung` | fehlt | offen |  |
+| 070 | Tagebuch | Beobachtungswerte | `/beobachtung` | fehlt | offen |  |
+| 071 | Tagebuch | Tagebuch | `/tagebuch` | fehlt | offen |  |
+| 072 | Training | Trainingsverlauf | `/training` | fehlt | offen |  |
+| 073 | Kamera & bewegung | Laufanalyse | `/training/laufanalyse` | fehlt | offen |  |
+| 074 | Tagebuch | Cockpit | `/cockpit` | fehlt | offen |  |
+| 075 | Tagebuch | Ernährung | `/ernaehrung` | fehlt | offen |  |
+| 076 | Tagebuch | Fuel | `/fuel` | fehlt | offen |  |
+| 077 | Tagebuch | Gesundheit | `/gesundheit` | fehlt | offen |  |
+| 078 | Tagebuch | Wettkampfwoche | `/peakweek` | fehlt | offen |  |
+| 079 | Diagnostik | Deine Judowerte | `/sportmodul` | fehlt | offen |  |
+| 080 | Konto & recht | Für mich freigegeben | `/freigaben` | fehlt | offen |  |
+| 081 | Konto & recht | Geschützter Bereich |  | fehlt | offen |  |
+| 082 | Ergebnisse | Leistung auf einer Seite | `/einseiter` | fehlt | offen |  |
+| 083 | Ergebnisse | Testtag im Überblick | `/bericht/:id` | fehlt | offen |  |
+| 084 | Ergebnisse | Sportanalyse | `/sportanalyse` | fehlt | offen |  |
+| 085 | Tagebuch | Trainingslast | `/belastung` | fehlt | offen |  |
+| 086 | Ergebnisse | Deine Hinweise | `/hinweise` | fehlt | offen |  |
+| 087 | Start & profil | Persönliches Profil | `/profil` | fehlt | offen |  |
+| 088 | Coach & team | Team beitreten | `/team/beitreten` | fehlt | offen |  |
+| 089 | Konto & recht | Tarife | `/preise` | fehlt | offen |  |
+| 090 | Konto & recht | CSV importieren | `/profil/import` | fehlt | offen |  |
+| 091 | Konto & recht | Impressum |  | fehlt | offen |  |
+| 092 | Konto & recht | Datenschutz |  | fehlt | offen |  |
+| 093 | Konto & recht | Nutzungsbedingungen |  | fehlt | offen |  |
+| 094 | Konto & recht | Auftragsverarbeitung |  | fehlt | offen |  |
+| 095 | Kamera & bewegung | Kalibrieren | `/plan/kamera/kalibrierung` | fehlt | offen |  |
+| 096 | Kamera & bewegung | Sprung per Kamera | `/plan/sprung` | fehlt | offen |  |
+| 097 | Kamera & bewegung | Geräteprüfung | `/profil/pruefmodus` | fehlt | offen |  |
+| 098 | Coach & team | Start für Coaches |  | gesehen | offen | zuerst |
+| 099 | Start & profil | Anmeldung |  | fehlt | offen |  |
+| 100 | Start & profil | Registrierung |  | fehlt | offen |  |
+| 101 | Start & profil | Ersteinrichtung | `/ (Einrichtung 1/6)` | fehlt | offen |  |
+| 102 | Training | Laufender Rundentimer |  | gesehen | offen | zuerst |
+| 103 | Start & profil | Willkommen | `/ (Willkommen)` | fehlt | offen |  |
+| 104 | Training | Satz erfassen |  | gesehen | offen | zuerst |
+| 105 | Start & profil | Passwort zurücksetzen | `/ (Passwort-Link)` | fehlt | offen |  |
+| 106 | Start & profil | Sportart wählen |  | fehlt | offen |  |
