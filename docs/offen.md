@@ -13,9 +13,10 @@ Ergebnis: gezielte Korrektur, kein Neubau. [Prüfung](sync/ARCHITEKTURPRUEFUNG.m
 
 | Offen | Wartet auf |
 |---|---|
-| Schritte 1 bis 3 übernehmen: Notiz des Gesendeten, Löschen gegen Rückgängig, Tageskennung aus dem Datum. Erprobt am nachgebauten Server | Entwicklung |
-| Zwei Geräte ändern denselben Gesundheitseintrag: Eine Fassung verschwindet still, die Uhr entscheidet. Noch keine erprobte Behebung | Entwicklung |
-| Migration `delete_person`, damit beim Löschen einer Person kein gleichzeitig erfasster Eintrag mitgeht: ja oder nein? | Betreiber |
+| A1 und A2 übernehmen (Gerätekennung nicht mehr als Beleg, Löschen gegen Rückgängig): erprobt auf `cb9d3087`, Patch liegt bei | Entwicklung |
+| 13 rote Zufallssaaten auf `cb9d3087` (8000037 bis 8000993, Liste im Vorschlag) klären: Tageswerte gehen verloren oder kommen zurück; Ursache unbekannt | Entwicklung |
+| A3: Zwei Geräte ändern denselben Gesundheitseintrag, eine Fassung verschwindet still. Noch nicht erprobt | Entwicklung |
+| Eine gemeinsame Migration (Person unteilbar löschen, späte Zeilen, Löschschutz fürs Konto): ja oder nein? Entwurf an lokaler Datenbank gemessen | Betreiber |
 | Gesundheitseinträge: genügt zuerst eine Sicherung mit Meldung, oder gleich die Gegenüberstellung? | Betreiber |
 | `sync-merge.spec.ts` «zwei laufende Pläne» ist auf `1295f6b8` rot. Es liegt an den Prüfdaten (ungültige Phase, Erledigung ohne Dauer und RPE), nicht an der App: Mit gültigen Daten entsteht keine Frage | Entwicklung |
 

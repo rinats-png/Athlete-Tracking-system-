@@ -10,6 +10,12 @@ anderes dasteht, und ist keine Abnahme.
 **Fälle:** `DR` = `tests/datenregeln.spec.ts`. `test.fail` darin markiert eine heute
 verletzte Regel; der Fall wird rot, sobald sie gilt, dann fällt die Markierung weg.
 
+**Nachtrag `cb9d3087`:** Dort halten in `DR` zwei der acht markierten Fälle mehr, Personenlöschung während einer
+Eingabe und derselbe Tag auf drei Geräten; ihre Markierungen `test.fail` sind beim Zusammenführen zu entfernen. Die
+drei genannten Saaten sind grün, dafür sind dort 13 andere rot (Liste im KORREKTURVORSCHLAG); R1 und R6 bleiben
+also verletzt. Sechs Fälle in `DR` bleiben rot. Neu zu prüfen: Niemand schreibt `athlete_documents` per
+`upsert` (Voraussetzung für die Sperrfolge am Server, siehe KORREKTURVORSCHLAG, Teil B).
+
 ## Begriffe für die Messung
 
 - **Eingabe:** jede Fassung eines Eintrags, die ein Mensch gespeichert hat.

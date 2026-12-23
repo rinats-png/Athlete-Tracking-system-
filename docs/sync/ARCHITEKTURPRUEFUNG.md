@@ -133,6 +133,10 @@ geschlossener Seite, zweites Konto am selben Gerät, Widerruf gegen ein Gerät o
 
 # Stufe 2: Abgleich mit den bekannten Fällen
 
+**Nachtrag zum Stand `cb9d3087`:** Der Bearbeiter hat inzwischen U4 am Gerät (Y8) und U7 (Y6, Y7) behoben, mit meinen
+Fällen nachgemessen; auch die drei Saaten unten sind dort grün. U1, U2, U3 und U5 bestehen weiter. Die Tabellen
+unten beschreiben `1295f6b8`.
+
 Gelesen nach dem Commit der Stufe 1: `docs/offen.md`, die Berichte zu Gegenprüfung,
 Browserprüfung und Realprüfung, die Fremdprüfung (`cloud/abnahme-abgleich`), die
 Vorschläge von `cloud/s-supabase` und die Commit-Texte zum Abgleich.
@@ -155,7 +159,8 @@ nicht, weil es für den Server verschiedene Zeilen sind.
   Tag unter zwei Kennungen: 7000497 verliert ein Gewicht, 7000439 und 7000749 melden «abgeglichen», obwohl
   der Tag verschieden ist. Mit der Datumskennung sind alle drei weg. *Ausgeführt.*
 
-U7 gehört nach der Schwere gleich hinter U2: Es trifft den häufigsten Eintrag der App.
+**Einschränkung:** Auf dem späteren Stand `cb9d3087` half die Datumskennung im Vergleich über 1000 Saaten nicht mehr
+erkennbar (13 rote ohne, 11 mit, davon 7 neue). U7 erklärt die Fälle hier, aber nicht alle Verluste an Tageswerten.
 
 ## Zuordnung
 
@@ -177,6 +182,8 @@ U7 gehört nach der Schwere gleich hinter U2: Es trifft den häufigsten Eintrag 
 | W3, E1, E7, E8, U2, N1, N10 der Fremdprüfung: Uhr entscheidet über Einwilligung | behoben, zwei Reste nur neben der alten App | **U1**: zweites Verfahren mit Gerätezeit |
 | C2, C8: «Endgültig löschen» und Zeitstempel | behoben | **U1** |
 | W4: alter Schlüssel nach neuer Phrase | behoben | **U1** mit U4 |
+| P10: Person gelöscht, deren Befund das Gerät nicht kennt (gemessen von `cloud/s-supabase`) | offen | **U4** mit U1 |
+| Nach halber Kontolöschung lädt ein Gerät wieder hoch | offen, Entwurf liegt vor | **U4**: Löschung und Anmeldung in getrennten Schritten |
 | E6, E8, S7, M3: alte App verliert Widerruf oder Löschung | offen, Konzept liegt vor | **U3** |
 
 ## Was meine Ursachen nicht erklären
@@ -210,3 +217,5 @@ Zähler (U5), eine eben erst gestellte Anfrage (U4) oder eine zufällige Kennung
 Fingerabdruck und Revision wirklich vergleicht, hielt sie in allen meinen Fällen. Ein Neubau ist
 deshalb nicht nötig; die Stellvertreter sind zu ersetzen
 ([KORREKTURVORSCHLAG.md](KORREKTURVORSCHLAG.md)).
+
+**Vorbehalt:** 13 Saaten auf `cb9d3087` sind noch ungeklärt. Bis dahin ist nicht belegt, dass diese Liste der Ursachen vollständig ist.

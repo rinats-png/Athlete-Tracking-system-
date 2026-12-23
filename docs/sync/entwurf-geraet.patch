@@ -1,11 +1,11 @@
-Entwurf zu docs/sync/KORREKTURVORSCHLAG.md, Schritte 1 und 2. Nicht übernommen.
-Grundlage: 1295f6b8. Anwenden: git apply docs/sync/entwurf-geraet.patch
+Entwurf zu docs/sync/KORREKTURVORSCHLAG.md, Schritte A1 und A2. Nicht übernommen.
+Grundlage: cb9d3087 (cloud/p0-nachtrag). Anwenden: git apply docs/sync/entwurf-geraet.patch
 
 diff --git a/src/domain/syncMerge.ts b/src/domain/syncMerge.ts
-index 4a3466bd..6cbd036e 100644
+index 1fdd3673..b1d72436 100644
 --- a/src/domain/syncMerge.ts
 +++ b/src/domain/syncMerge.ts
-@@ -280,6 +280,15 @@ export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base:
+@@ -325,6 +325,15 @@ export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base:
  
    const mineMarks = new Map(own.deletions.map((m) => [markKey(m), m]))
    const theirMarks = new Map(remote.deletions.filter(docMark).map((m) => [markKey(m), m]))
@@ -21,131 +21,45 @@ index 4a3466bd..6cbd036e 100644
    const localMarks = new Map(mineMarks)
    const serverMarks = new Map(theirMarks)
    for (const [key, mark] of mineMarks) if (docMark(mark)) serverMarks.set(key, newerMark(mark, theirMarks.get(key))!)
+diff --git a/src/domain/syncSeries.ts b/src/domain/syncSeries.ts
+index 96084d8a..ceb320c5 100644
+--- a/src/domain/syncSeries.ts
++++ b/src/domain/syncSeries.ts
+@@ -264,7 +264,8 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
+         continue
+       }
+       // Die Antwort auf das eigene Schreiben ging verloren: das ist der gemeinsame Stand.
+-      if (row.value && ((row.own && before && !isOpen(shared) && !options.reread) || recalled(row))) shared = sharedOf(area, row.value)
++      if (row.value && !isOpen(shared) && before && !options.reread) shared = learned(area, row.value, shared, options.sent?.[`${area}/${id}`])
++      if (row.value && recalled(row)) shared = sharedOf(area, row.value)
+       // Lebt die Zeile und kennt dieses Gerät sie nicht (mehr), gilt sie, nicht die alte Marke —
+       // ausser der gemeinsame Stand fehlt oder ist unvollständig: dann entscheidet ein Mensch.
+       const mm = row.value && !before && !options.unsure && !options.halfway && !recalled(row) && !mineOnce(row) ? undefined : mark
 diff --git a/src/lib/supabase/sync.ts b/src/lib/supabase/sync.ts
-index 13996296..bbed75a6 100644
+index 3c3ab246..9add7a61 100644
 --- a/src/lib/supabase/sync.ts
 +++ b/src/lib/supabase/sync.ts
-@@ -936,7 +936,7 @@ class Run {
+@@ -953,10 +953,6 @@ class Run {
          if (!items && legacy) {
            if (legacy.seen[id] === head.updated_at) items = sharedDocument(remote)
            else if (legacy.base[id] !== undefined && legacy.base[id] === this.legacyPrint(athlete)) items = sharedDocument(mine)
 -        } else if (items && known!.revision !== content.revision && head.device_id === this.device && !mineBefore) {
-+        } else if (items && known!.revision !== content.revision && head.device_id === this.device && this.awaited(id, content.document) && !mineBefore) {
-           // Selbst geschrieben, nur die Antwort ging verloren. Mit wechselnder
-           // Regel kennt dieses Gerät die gesundheitsnahen Angaben dort nicht.
-           items = sharedDocument(reread ? athleteWithoutSensitive(remote) : remote)
-@@ -984,10 +984,10 @@ class Run {
+-          // Selbst geschrieben, nur die Antwort ging verloren. Mit wechselnder
+-          // Regel kennt dieses Gerät die gesundheitsnahen Angaben dort nicht.
+-          items = sharedDocument(reread ? athleteWithoutSensitive(remote) : remote)
+         }
+         const sent = base.sent[id]?.document
+         if (sent && !mineBefore) items = learnedDocument(remote, items, sent)
+@@ -1004,10 +1000,10 @@ class Run {
          const known = base.documents[id]
          const { rows } = rowsOf(id)
          const upTo = known?.confirmed ?? known?.revision
 -        const documentSeen = known ? head.revision <= upTo! || head.device_id === this.device : legacy?.seen[id] === head.updated_at
-+        const documentSeen = known ? head.revision <= upTo! || (head.device_id === this.device && this.awaited(id, contents.get(id)?.document)) : legacy?.seen[id] === head.updated_at
++        const documentSeen = known ? head.revision <= upTo! || (head.device_id === this.device && base.sent[id]?.document !== undefined) : legacy?.seen[id] === head.updated_at
          const rowsSeen = rows.every((r) => {
            if (known?.confirmed != null) return r.revision <= known.confirmed
 -          if (known) return base.series[id]?.[`${AREA_OF[r.kind]}/${r.entry_id}`]?.[0] === r.revision || r.device_id === this.device || r.deleted_at != null
-+          if (known) return base.series[id]?.[`${AREA_OF[r.kind]}/${r.entry_id}`]?.[0] === r.revision || this.wrote(r) || r.deleted_at != null
++          if (known) return base.series[id]?.[`${AREA_OF[r.kind]}/${r.entry_id}`]?.[0] === r.revision || (r.device_id === this.device && base.sent[id]?.series?.[`${AREA_OF[r.kind]}/${r.entry_id}`] !== undefined) || r.deleted_at != null
            return legacy?.seriesSyncedAt != null && r.updated_at <= legacy.seriesSyncedAt
          })
          if (documentSeen && rowsSeen) tombstones.push({ id, at: pending[id], expected: head.revision })
-@@ -1119,7 +1119,7 @@ class Run {
-     for (const t of plan.tombstones) {
-       // Der Grabstein leert auch die Zeilen, und seine Bedingung gilt nur dem Dokument: unmittelbar davor noch einmal
-       // nachsehen, ob inzwischen jemand etwas eingetragen hat. Dann fragt der nächste Durchgang.
--      if (base.cursor == null || (await this.rowsAfter(base.cursor, [t.id])).some((r) => !r.deleted_at && r.device_id !== this.device)) {
-+      if (base.cursor == null || (await this.rowsAfter(base.cursor, [t.id])).some((r) => !r.deleted_at && !this.wrote(r))) {
-         clean = false
-         continue
-       }
-@@ -1150,6 +1150,7 @@ class Run {
- 
-     for (const d of plan.documents) {
-       this.check()
-+      this.announce([[d.id, d.document]])
-       const payload = { owner_id: uid, athlete_id: d.id, schema_version: CURRENT_SCHEMA_VERSION, document: d.document, device_id: this.device, ...(d.revive ? { deleted_at: null } : {}) }
-       const table = supabase.from('athlete_documents')
-       /*
-@@ -1170,6 +1171,7 @@ class Run {
-         missed.add(d.id)
-         continue
-       }
-+      delete base.sent?.[d.id]
-       base.documents[d.id] = { revision: Number((data as { revision: number }).revision), items: d.items, mine: d.mine, sensitive: this.withSensitive }
-       this.save()
-       this.pushed += 1
-@@ -1239,6 +1241,7 @@ class Run {
-     const known = (base.series[athleteId] ??= {})
-     for (const batch of batches(this.rule === 'hold' ? await this.withHidden(athleteId, pushes, embedded) : pushes)) {
-       this.check()
-+      if (!this.unsure) this.announce(batch.map((p) => [`${athleteId}/${p.area}/${p.id}`, p.value ?? null]))
-       const { data, error } = await supabase.rpc('push_series', {
-         p_owner: uid,
-         p_rows: batch.map((p) => ({
-@@ -1257,6 +1260,7 @@ class Run {
-         const p = batch[i]
-         const key = `${p.area}/${p.id}`
-         if (answer.status === 'ok' || answer.status === 'same') {
-+          delete base.sent?.[`${athleteId}/${key}`]
-           if (p.shared == null || answer.revision == null) delete known[key]
-           else known[key] = [Number(answer.revision), p.shared]
-           if (answer.status === 'ok') this.seriesPushed += 1
-@@ -1320,6 +1324,21 @@ class Run {
- 
-   // --- Zeilen lesen ----------------------------------------------------------------------------
- 
-+  /** Was gleich gesendet wird, vorher festhalten: nur daran ist die eigene Fassung wiederzuerkennen, wenn die Antwort ausbleibt. */
-+  private announce(entries: [string, unknown][]): void {
-+    const sent = (this.base.sent ??= {})
-+    for (const [key, value] of entries) sent[key] = [...(sent[key] ?? []), fingerprint(value ?? null)].slice(-4)
-+    this.save()
-+  }
-+
-+  private awaited(key: string, value: unknown): boolean {
-+    return this.base.sent?.[key]?.includes(fingerprint(value ?? null)) === true
-+  }
-+
-+  private wrote(r: SeriesRow): boolean {
-+    return r.device_id === this.device && this.awaited(`${r.athlete_id}/${AREA_OF[r.kind]}/${r.entry_id}`, r.deleted_at ? null : r.payload)
-+  }
-+
-   /** Zeilen prüfen wie jeden fremden Stand. Was diese Fassung nicht versteht, bleibt liegen. */
-   private readRows(athleteId: string, rows: SeriesRow[]): { rows: RawRow[]; held: Set<string> } {
-     const out: RawRow[] = []
-@@ -1329,7 +1348,7 @@ class Run {
-       const area = AREA_OF[r.kind]
-       if (!area) continue
-       const revision = Number(r.revision)
--      if (r.deleted_at) out.push({ area, id: r.entry_id, revision, value: null, own: r.device_id === this.device })
-+      if (r.deleted_at) out.push({ area, id: r.entry_id, revision, value: null, own: this.wrote(r) })
-       else if (r.schema_version > CURRENT_SCHEMA_VERSION) {
-         held.add(`${area}/${r.entry_id}`)
-         this.newer = true
-@@ -1346,7 +1365,7 @@ class Run {
-       for (const r of group) {
-         const area = AREA_OF[r.kind]
-         const value = athlete && entriesOf(athlete, area).get(r.entry_id)
--        if (value) out.push({ area, id: r.entry_id, revision: Number(r.revision), value: this.shapeEntry(area, value), own: r.device_id === this.device, ...(hides(area) && !this.withSensitive ? { raw: value } : {}) })
-+        if (value) out.push({ area, id: r.entry_id, revision: Number(r.revision), value: this.shapeEntry(area, value), own: this.wrote(r), ...(hides(area) && !this.withSensitive ? { raw: value } : {}) })
-         else {
-           held.add(`${area}/${r.entry_id}`)
-           this.unreadable = true
-diff --git a/src/lib/supabase/syncBase.ts b/src/lib/supabase/syncBase.ts
-index c1645a87..682d73e2 100644
---- a/src/lib/supabase/syncBase.ts
-+++ b/src/lib/supabase/syncBase.ts
-@@ -37,6 +37,8 @@ export interface SyncBase {
-   documents: Record<string, DocumentBase>
-   series: Record<string, SeriesBase>
-   conflicts: Conflict[]
-+  /** Gesendet, noch ohne Antwort: Fingerabdruck je «Athlet» oder «Athlet/Bereich/Kennung». */
-+  sent?: Record<string, string[]>
- }
- 
- export const emptyBase = (pool: string): SyncBase => ({ pool, schema: CURRENT_SCHEMA_VERSION, cursor: null, documents: {}, series: {}, conflicts: [] })
-@@ -55,6 +57,7 @@ export function readSyncBase(): SyncBase | null {
-       documents: Object.fromEntries(Object.entries(v.documents).map(([id, d]) => [id, { ...d, sensitive: d.sensitive ?? readSensitiveMode() === 'with' }])),
-       series: v.series,
-       conflicts: Array.isArray(v.conflicts) ? v.conflicts : [],
-+      sent: v.sent && typeof v.sent === 'object' ? v.sent : {},
-     }
-   } catch {
-     return null

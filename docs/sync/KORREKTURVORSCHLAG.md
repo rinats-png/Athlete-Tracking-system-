@@ -1,151 +1,165 @@
 # Korrekturvorschlag zum Abgleich
 
-Stand: 23.12.2026. Grundlage: [ARCHITEKTURPRUEFUNG.md](ARCHITEKTURPRUEFUNG.md) (U1 bis U7) und
-[DATENREGELN.md](DATENREGELN.md) (R1 bis R10). Nichts davon ist im Produktcode; die Schritte 1
-bis 4 sind in einem Wegwerf-Arbeitsbaum oder an einer lokalen Datenbank erprobt.
+Stand: 23.12.2026. Grundlage: [ARCHITEKTURPRUEFUNG.md](ARCHITEKTURPRUEFUNG.md) (Ursachen U1 bis U7) und
+[DATENREGELN.md](DATENREGELN.md) (R1 bis R10). Bezugsstand für neue Arbeit ist `cb9d3087`
+(`cloud/p0-nachtrag`). Nichts aus diesem Vorschlag ist im Produktcode oder eingespielt.
 
-## Empfehlung
+## Kurz
 
-**Variante A: gezielte Korrektur, kein Neubau.** Das heutige Modell (drei Stände, Revision je
-Bestand, Frage bei Konkurrenz) trägt. Zu ersetzen sind die Stellen, an denen ein Stellvertreter
-statt des Vergleichs entscheidet. Fünf der sieben Ursachen brauchen eine kleine gemeinsame
-Änderung, eine ist schon entschieden (alte Fassungen), und für U6 genügen Einzelbehebungen.
+**Kein Neubau.** Das Modell (drei Stände, Revision je Bestand, Frage bei Konkurrenz) trägt.
 
-## Variante A
+- **A, nur App:** drei Schritte. A1 und A2 sind erprobt, 20 geänderte Zeilen. A3 ist noch nicht erprobt.
+- **Vorher offen:** Auf `cb9d3087` sind 13 von 1000 frischen Zufallssaaten rot, unabhängig von A1 und A2. Diese Reste erklärt mein Vorschlag nicht (siehe «Was an A gemessen ist»).
+- **B, eine Migration:** Person unteilbar löschen, späte Zeilen abfangen, Löschschutz fürs Konto. Entworfen und an allen 52 echten Migrationen gemessen.
+- **C, bewusst später:** alte Fassungen abweisen, Dokument-Revision erzwingen. Eine frühere Fassung aufzubewahren, empfehle ich nicht.
 
-| Schritt | Ursache | Änderung | Grösse | Migration | Erprobt |
-|---|---|---|---|---|---|
-| 1 | U2 | Vor dem Senden den Fingerabdruck festhalten; «von mir» gilt nur, wenn der Inhalt dazu passt | rund 30 Zeilen in `sync.ts`, `syncBase.ts` | nein | ja, beide Fälle halten |
-| 2 | U5 | Löschmarken im Dokument nach dem gemeinsamen Stand werten, wie es `tombstone()` bei den Zeitreihen tut | 9 Zeilen in `syncMerge.ts` | nein | ja, Fall hält |
-| 3 | U7 | Neue Tagebuchtage bekommen eine Kennung aus dem Datum | 4 Stellen in `AppDataProvider.tsx`, eine Hilfsfunktion | nein | ja, an den Kennungen der Prüffälle |
-| 4 | U4 | Person löschen über eine Serverfunktion unter derselben Sperre wie `push_series` | eine Funktion, ein Aufruf in `push` | **ja**, nur Funktion | Funktion ja, App-Aufruf nein |
-| 5 | U1 | Haben beide Seiten denselben Gesundheitseintrag geändert, bleiben beide Fassungen erhalten | mittel, `healthSync.ts`, `health/sync.ts`, Oberfläche | nein | **nein** |
-| 6 | U3 | Alte Fassungen abweisen, wie im Konzept der Sitzung Supabase (Variante B dort) | dort beschrieben | ja, dort | dort gemessen |
-| 7 | U6 | Laufzustand der Gesundheitsschicht und Räumvermerk über die vorhandene Speicherreserve schreiben und Fehler melden | klein | nein | nein |
+«Heute ausgelieferte App» heisst hier: der Stand `origin/main` (Schema 42). Ob genau er ausgeliefert
+ist, habe ich nicht geprüft, Zugriffe auf die Produktion sind untersagt.
 
-Die Probe zu 1 und 2 liegt als [entwurf-geraet.patch](entwurf-geraet.patch) bei, die Funktion zu 4
-als [entwurf-delete-person.sql](entwurf-delete-person.sql).
+## Was auf `cb9d3087` schon behoben ist
 
-### Schritt 1: Notiz des Gesendeten
+Mit meinen Fällen nachgemessen: Personenlöschung während einer Eingabe (U4), derselbe Tag auf drei
+Geräten (U7), Y6 bis Y8 und die drei Saaten 7000439, 7000497, 7000749. **Noch rot:** älterer Gerätespeicher
+(U2, zwei Fälle), Löschen gegen Rückgängig (U5), Gesundheitseinträge (U1, zwei Fälle), alte App (U3).
 
-`SyncBase` bekommt ein Feld `sent`: je Datensatz höchstens vier Fingerabdrücke dessen, was
-ohne Antwort hinausging. Es wird im selben Schreibvorgang wie der gemeinsame Stand gespeichert,
-**bevor** die Anfrage startet, und mit der Antwort gelöscht. Alle sechs Stellen mit
-`device_id === this.device`, die «kenne ich» meinen, fragen danach.
+## A. Nur App
 
-- **Älterer Gerätespeicher:** Die Notiz fehlt, also gilt der gewöhnliche Vergleich: übernehmen oder fragen.
-- **Verlorene Antwort:** Die Notiz passt, also keine Frage an sich selbst.
-- **Risiko:** War beim Wechsel auf die neue Fassung gerade eine Antwort verloren und derselbe Eintrag
-  danach geändert, wird einmal zu viel gefragt. Verloren geht nichts.
-- **Kosten:** ein Schreibvorgang mehr je Paket. Vor der Übernahme mit einem grossen Bestand messen.
-- **Noch zu tun:** Notizen auch dann löschen, wenn ein Lesen sie bestätigt; der Entwurf tut das nur nach der Antwort.
+| Schritt | Ursache | Wird grün | Aufwand | Risiko |
+|---|---|---|---|---|
+| **A1** Die Gerätekennung gilt nicht mehr als Beleg | U2 | `datenregeln`: älterer Gerätespeicher, Zeitreihe und Dokument | 5 Zeilen | gering |
+| **A2** Löschmarken gegen den gemeinsamen Stand werten | U5 | `datenregeln`: Löschen gegen Rückgängig | 9 Zeilen | gering, ändert eine Regel |
+| **A3** Gesundheitseinträge: beide geändert erkennen | U1 | `datenregeln`: beide Gesundheitsfälle; P10 ohne das enge Fenster | mittel | mittel, **nicht erprobt** |
 
-### Schritt 2: Löschen gegen Rückgängig
+**A1.** `cb9d3087` hält das Gesendete schon fest (`sent`, `learned`). Daneben gilt aber weiter
+«`device_id` ist meine, also kenne ich es», und das überstimmt die neue Notiz. Der
+[Entwurf](entwurf-geraet.patch) entfernt diese Abkürzungen. Steht der Gerätespeicher auf einem älteren
+Stand, wird dann gewöhnlich verglichen. Zwei Stellen mit der Gerätekennung bleiben: der Blick vor dem
+Grabstein (ersetzt B1) und das Räumen nach dem Widerruf (dort richtig).
 
-Stand der Eintrag im gemeinsamen Stand, ist eine Löschung seither die jüngere Aussage, gleich wie
-oft die andere Seite gelöscht und zurückgenommen hat. Hat dort jemand den Inhalt geändert, wird
-weiter gefragt. **Folge:** Ein «Rückgängig», das niemand sonst kannte, hält die Löschung eines anderen Geräts nicht mehr auf.
+**A2.** Stand der Eintrag im gemeinsamen Stand, ist eine Löschung seither die jüngere Aussage.
+**Folge:** Ein «Rückgängig», das kein anderes Gerät kannte, hält dessen Löschung nicht mehr auf. Hat jemand den Inhalt geändert, wird weiter gefragt.
 
-### Schritt 3: Kennung aus dem Datum
+**A3.** `healthSync.ts` merkt sich je Zeile die gemeinsame Fassung (`last[id].mine`, `last[id].at`).
+Ist die hiesige ungleich `mine` **und** die dortige ungleich `at`, haben beide geändert. Heute entscheidet dann die Uhr.
 
-- Nur **neue** Tage; bestehende behalten ihre Kennung. Eine Umbenennung des Bestands ist nicht nötig und wäre das grössere Risiko.
-- Das Zusammenlegen zweier Kennungen bleibt für Altbestand und alte Fassungen.
-- **Form:** Beim Zusammenlegen bleibt die kleinere Kennung. Die neue sollte darum vor allen zufälligen
-  sortieren, etwa `0000-2026-12-05`. Dann endet auch ein Tag der alten App unter der Datumskennung.
-  Beide Formen sind erprobt, das Nebeneinander mit der alten App nicht.
-- Geprüft: Tag löschen und neu eintragen, mit und ohne Netz, und gegen eine gleichzeitige Löschung.
-- **Nicht geprüft:** Ob Zyklus- und Symptomtage der Gesundheitsschicht dasselbe brauchen.
+1. Zuerst: Die unterlegene Fassung geht in die vorhandene Ablage des Ungesendeten, mit Meldung.
+2. `bury` prüft immer `updated_at`; passt es nicht, liest der Lauf neu.
+3. Vor dem Löschen einer Person: unbekannte Zeilen führen zur Frage. Verglichen werden nur Kennung und Zeitpunkt, also ohne Phrase.
+4. Widerrufenes kommt in keine Ablage (R2 geht vor R1).
 
-### Schritt 4: `delete_person`
+Die Gegenüberstellung nach N8 wäre der vollständige Weg und kostet mehr Oberfläche.
 
-Die Sitzung Supabase hat unabhängig fast dieselbe Funktion vorgeschlagen
-(`VORSCHLAG-PERSON-LOESCHEN.md`). Ich empfehle sie mit **einer Änderung**: Zeilen mit der eigenen
-Gerätekennung nicht ausnehmen. Die Ausnahme wäre U2 noch einmal auf dem Server. Sie ist auch
-unnötig, weil Löschungen vor dem Senden der Zeilen laufen und der Lesestand alles Eigene enthält.
+**Nicht empfohlen: Kennung aus dem Datum (U7).** Auf `1295f6b8` machte sie Y6, Y7 und drei Saaten grün. Seit `cb9d3087`
+legt die App mehrere Kennungen selbst zusammen, und im Vergleich über dieselben 1000 Saaten bleibt kein klarer Gewinn: 13 rote Saaten ohne,
+11 mit der festen Kennung, davon 7 neue. Körperwerte haben die Tageskennung schon heute und sind ebenfalls betroffen.
 
-- **RLS:** `security invoker`, die bestehenden Regeln gelten. Kein Zugriff für `anon`. Keine Tabelle, keine Daten.
-- **Antwort `conflict`:** Die Löschung bleibt vorgemerkt, die vorhandene Frage zur Person erscheint.
-- **Fehlt die Funktion:** Löschung vorgemerkt lassen, nicht auf den alten Weg ausweichen.
-- **Rückweg:** erst eine App ohne den Aufruf ausliefern, dann `drop function`. Daten sind nicht betroffen.
-- **Gemessen** an lokalem Postgres 16 mit der echten Revisions-Migration und **nachgebauten** Tabellen
-  und Rechten: zweimal einspielbar, neun Fälle und ein Wettlauf zweier Verbindungen wie erwartet.
-  Nicht am vollständigen lokalen Stack.
-- **Freigabe nötig:** Die Migration an der Produktion entscheidet der Betreiber.
+**Alte App neben A:** unverändert. `sent` und die Marken liegen im eigenen Speicher oder werden wie bisher gelesen.
+**Rückweg:** App zurücknehmen; ein älterer Bau übergeht das zusätzliche Feld.
 
-### Schritt 5: Gesundheitseinträge
+## B. Eine gemeinsame Migration
 
-`healthSync.ts` merkt sich schon je Zeile die gemeinsame Fassung (`last[id].mine`, `last[id].at`).
-«Beide geändert» ist damit erkennbar: hiesige Fassung ungleich `mine` **und** Zeile dort ungleich `at`.
-Heute entscheidet dann die Uhr. Zwei Stufen:
+Entwurf: [entwurf-migration.sql](entwurf-migration.sql), zweimal ausführbar. Die drei Teile sind unabhängig, ändern
+keine vorhandenen Daten und brauchen eine Freigabe des Betreibers.
 
-1. **Zuerst:** Die unterlegene Fassung geht in die vorhandene Ablage des Ungesendeten, mit der
-   vorhandenen Meldung. `bury` bekommt immer die Bedingung auf `updated_at`; trifft sie nicht, liest der Lauf neu.
-2. **Danach**, wenn der Betreiber es will: Gegenüberstellung wie bei den übrigen Einträgen (Entscheidung N8).
+| Teil | Ursache | Wirkung | Aufwand | Risiko |
+|---|---|---|---|---|
+| **B1** `delete_person` | U4 | prüft Dokument, Training und Gesundheitszeilen und löscht in einem Zug. Schliesst Y8 und P10 am Server | Funktion und App-Aufruf | gering |
+| **B2** zwei Auslöser | U3, U4 | Was nach der Löschung für diese Person ankommt, wird als gelöscht abgelegt | klein | gering |
+| **B3** Löschschutz | U4 | Nach der Kontolöschung schreibt kein Gerät zurück | Tabelle, 5 Auslöser, 3 Funktionen für die App und den Dienst, Edge Function | mittel: läuft bei jedem Schreiben |
 
-Der Widerruf hat Vorrang: Eine Fassung unter widerrufener Zusage kommt in keine Ablage (R2).
-Stufe 1 widerspricht N8 noch in der Darstellung, verliert aber nichts mehr.
+**RLS:** `account_deletions` hat RLS ohne Regel und ohne Rechte, der Zugriff geht nur über Funktionen fürs eigene Konto.
+`delete_person` läuft mit den Rechten des Aufrufers. `anon` darf nichts davon.
 
-## Variante B: der Server erzwingt alles
+### Unterschiede zu den Entwürfen der anderen Sitzungen
 
-Wie A, zusätzlich: Dokumente nur noch über eine Funktion `push_document` mit erwarteter Revision,
-Gesundheitszeilen mit eigener Revision, direkte Schreibrechte auf die drei Tabellen entzogen.
+- **`delete_person` (`cloud/s-supabase`):** übernommen, auch die Sperrfolge Dokument vor Zähler. Geändert: keine
+  Ausnahme für Zeilen mit eigener Gerätekennung, denn das wäre U2 auf dem Server; Gesundheitszeilen kommen dazu; Serverzeit statt Gerätezeit.
+- **Löschschutz (`cloud/b-zahlung-konto`):** Vermerk und Auslöser statt RLS-Regel übernommen. **Nicht tragfähig ist die Sperre über den Zähler in einer
+  Transaktion.** Ein `UPDATE` hält seine Zeile schon, bevor der Auslöser wartet, und genau diese Zeile will die Löschung entfernen.
+  Der Entwurf hier trennt darum zwei Anfragen: `begin_account_deletion` setzt den Vermerk und wartet laufende Schreiber ab, danach löscht
+  `delete_account_data` unverändert. Folge: **Die Edge Function braucht einen Aufruf mehr**, anders als dort angenommen.
+- **Preis der zwei Schritte:** Bricht es dazwischen ab, sind die Daten noch da, aber das Konto nimmt nichts an. Die App muss dann
+  «erneut löschen» oder «Konto weiter nutzen» anbieten (`my_account_deletion`, `resume_account`).
 
-| | A | B |
+### Gemessen
+
+Lokales Postgres 16 mit **allen 52 Migrationen**; `auth`, `storage` und `cron` sind nachgebaut, PostgREST und Edge Functions fehlen.
+Lastläufe mit acht Verbindungen auf einem Konto, also weit über dem Alltag.
+
+| Messung | Ergebnis |
+|---|---|
+| Einzelfälle zu Prüfung, Rechten, fremdem Konto, unangemeldet | wie gewollt |
+| Wettlauf Löschen gegen Gesundheitszeile, Einfügen und Ändern, beide Reihenfolgen | nie eine lebende Zeile bei gelöschter Person, nie ein verlorener Eintrag |
+| Personen löschen unter Last, 15 s | rund 32 700 Vorgänge, 0 Verklemmungen |
+| Konto löschen unter Last, zwei Schritte | 128 und 105 Läufe, 0 gescheitert, 0 mit Resten |
+| Konto löschen unter Last, Zählersperre in einer Transaktion | 9 Läufe gelungen, **36 gescheitert** |
+| Ohne B: Zeile der alten App nach der Personenlöschung | lebt weiter, Training und Gesundheit |
+| Rückweg nach den Zeilen im Entwurf | Schema danach gleich wie zuvor |
+
+**Bedingung:** Niemand schreibt `athlete_documents` per `upsert`. Das sperrte den Zähler vor dem Dokument und verklemmte
+sich im Test. Heute tut es keine der beiden Apps; das gehört als Prüfung in die Regeln.
+
+### Alte und neue App, alter und neuer Server
+
+| | Server ohne B | Server mit B |
 |---|---|---|
-| Aufwand | klein bis mittel | gross: drei Funktionen, neue Rechte, alle Schreibwege der App |
-| Risiko | gering, je Schritt rücknehmbar | hoch: sperrt jede alte App sofort beim Schreiben. Genau das verlor in den Messungen der Sitzung Supabase einen Widerruf |
-| Gewinn | schliesst die belegten Verluste | schützt zusätzlich vor künftigen Fehlern der App |
+| **Heutige App** | wie heute | arbeitet weiter. Späte Zeilen einer gelöschten Person werden still zum Löschvermerk, statt das Paket scheitern zu lassen. Nach einer Kontolöschung scheitert ihr Abgleich, die Daten bleiben auf dem Gerät. Sie löscht selbst keine Personen am Server |
+| **Neue App** | `delete_person` fehlt: Löschung vorgemerkt lassen, **nicht** auf den alten Weg ausweichen. `my_account_deletion` fehlt: «kein Vermerk» | voller Schutz |
 
-B ist erst sinnvoll, wenn alte Fassungen abgewiesen sind. **Jetzt nicht empfohlen.** Schritt 4 ist
-bereits der Teil von B, den man heute braucht.
+Das Verhalten der heutigen App ist aus ihrem Code und den nachgestellten Anfragen abgeleitet, nicht mit ihr selbst gemessen.
 
-## Was gemessen ist
+**Rückweg:** steht im Entwurf. Zuerst eine App ausliefern, die `delete_person` nicht mehr ruft.
 
-Alles gegen den nachgebauten Server, Chromium in Telefongrösse. **Keine Abnahme.**
+**Grenzen von B1:** Im Team gehören Dokument und Gesundheitszeilen verschiedenen Konten. Die Funktion sieht nur die Zeilen des
+Bestandsinhabers, wie der vorhandene Auslöser auch. Ein Gerät ohne Phrase kennt keine Zeilen und wird immer gefragt.
 
-| Lauf mit der Probe (Schritte 1 und 2) | Ergebnis |
+## C. Bewusst später
+
+| Was | Warum nicht jetzt |
 |---|---|
-| `datenregeln`: älterer Gerätespeicher (zwei Fälle), Löschen gegen Rückgängig | halten jetzt, vorher rot |
-| `sync-konflikte`, `sync-bestand`, `sync`, `abnahme-p0-sync` gegen den Prüfbau | 86 von 86 grün |
-| Acht weitere Abgleichsdateien ohne Bildschirm | grün bis auf `sync-merge` «zwei laufende Pläne»; der Fall ist auch ohne die Probe rot (Prüfdaten ungültig) |
-| Zufallsläufe ZUFALL_PLATZ |  |
-
-Nicht gelaufen: `sync-abmelden`, `sync-besitz`, `sync-eingabe`, `sync-push`, `sync-zuordnung`,
-Tablet und Desktop, echter Stack, grosser Bestand, echtes Gerät.
-
-## Alte App-Fassungen
-
-| Schritt | Verhalten der alten App daneben |
-|---|---|
-| 1, 2, 7 | unverändert; das neue Feld liegt nur auf dem eigenen Gerät |
-| 3 | liest die neue Kennung wie jede andere, vergibt selbst weiter zufällige; das alte Zusammenlegen greift |
-| 4 | löscht weiter auf dem alten Weg, die kleine Lücke bleibt dort |
-| 5 | überschreibt weiter nach Uhrzeit |
-| 6 | schliesst das alles, sobald die Abweisung gilt |
-
-Die alte App überschreibt ein Dokument weiterhin ohne Vergleich (U3). Kein Schritt vor 6 verhindert das.
+| **Dokument-Revision am Server erzwingen** | Die neue App vergleicht schon unteilbar (`update … where revision =`). Es träfe nur die alte App, und die kennt keine Revision: Erzwingen hiesse, sie beim Schreiben abzuweisen. Nur das Schreiben abzuweisen, verlor in den Messungen von `cloud/s-supabase` einen Widerruf (V3) |
+| **Alte Fassungen abweisen** (U3) | bleibt der richtige Weg, nach der Auslieferung und Variante B des dortigen Konzepts. Erst das schliesst den Fall «alte App überschreibt» |
+| **Frühere Fassung aufbewahren** | nicht empfohlen: Sie enthielte auch Widerrufenes und Gelöschtes (R2) und bräuchte eigene Fristen und Regeln. Nach A und B gibt es keinen belegten Fall, den nur sie rettet, ausser der alten App |
+| **Ein gemeinsames Verfahren für Gesundheit und Training** | Neubau. A3 schliesst den belegten Verlust |
+| **U6, gemeinsame Klammer für den Gerätezustand** | Einzelbehebungen genügen: Laufzustand der Gesundheitsschicht über die Speicherreserve schreiben, Fehler beim Räumen melden |
+| **Abmelden verschlüsselt** (`ENTWURF-ABMELDEN-VERSCHLUESSELT.md`) | eigene Aufgabe mit eigener Tabelle; behebt keine der Ursachen hier. Nur gelesen: Das Siegel muss auch `sent` enthalten |
 
 ## Reihenfolge
 
-1. Schritte 1, 2 und 3 zusammen, da sie dieselben Zufallsläufe brauchen.
-2. Schritt 5, Stufe 1, und Schritt 7.
-3. Schritt 4 nach Freigabe: Migration **vor** der App.
-4. Danach die Zufallsläufe auf dem Endstand, echter lokaler Stack, Fremdprüfung, Auslieferung.
-5. Schritt 6 nach der Auslieferung, wie im Konzept.
-
-Die Zufallsläufe erst nach 1 bis 5 zählen: Jeder Schritt ändert, was sie prüfen.
+1. Zuerst die 13 offenen Saaten klären. Dann A1 und A2, dann A3.
+2. B nach Freigabe: Migration, dann Edge Function, dann App. Umgekehrt bliebe jede Personenlöschung liegen.
+3. Zufallsläufe, echter lokaler Stack, Fremdprüfung auf dem Endstand. Frühere Läufe zählen nicht mit.
+4. Auslieferung, zählen, C «alte Fassungen».
 
 ## Abnahmekriterien
 
-- `tests/datenregeln.spec.ts`: Markierungen `test.fail` entfernt, alle Fälle grün. Ausnahme ist der Fall der alten App bis Schritt 6.
-- Y6, Y7 und Y8 der Fremdprüfung grün. Y6 und Y7 vergeben ihre Kennungen selbst und müssen dafür die Kennung der App verwenden, sonst bleiben sie trotz Korrektur rot.
-- Alle vorhandenen Abgleichsfälle grün, kein Fall abgeschwächt.
-- Mindestens 2000 neue Zufallsdurchläufe auf dem Endstand ohne Fund, mit R1, R4, R5 und R7 nach jedem Lauf und den Zutaten «älterer Gerätespeicher» und «drei Geräte gleichzeitig».
-- Für jede Korrektur eine Gegenprobe: Ohne sie wird der Fall rot.
-- Y6 bis Y8 und `delete_person` am echten lokalen Stack, dazu die Rechteprüfung für fremdes Konto, Teammitglied und unangemeldet.
+- `tests/datenregeln.spec.ts` ohne `test.fail` grün, ausgenommen die alte App bis C.
+- Alle vorhandenen Abgleichsfälle grün, keiner abgeschwächt. Zu jeder Korrektur eine Gegenprobe, die ohne sie rot wird.
+- Mindestens 2000 neue Zufallsläufe auf dem Endstand ohne Fund, mit den Zutaten «älterer Gerätespeicher» und «drei Geräte gleichzeitig».
+- B am echten lokalen Stack: Y8, P10, halbe Kontolöschung mit alter und neuer App, Rechteprüfung samt Teammitglied, Rückweg, Dauerlauf.
 - Abnahme durch eine Sitzung, die nicht mitgebaut hat.
+
+## Was an A gemessen ist
+
+Grundlage `cb9d3087` mit dem beiliegenden Entwurf (A1 und A2), nachgebauter Server, Chromium in Telefongrösse. **Keine Abnahme.**
+
+| Lauf | Ergebnis |
+|---|---|
+| `datenregeln` | älterer Gerätespeicher (zwei Fälle) und Löschen gegen Rückgängig halten jetzt |
+| Acht Abgleichsdateien und die Fremdprüfung, ohne Bildschirm | 210 grün, 3 rot. **Alle drei auch ohne den Entwurf rot**, siehe unten |
+| `sync-konflikte`, `sync-bestand`, `sync`, `abnahme-p0-sync` gegen einen Platzhalter-Bau | 86 von 86 grün |
+| 1000 frische Zufallsläufe, Saat ab 8000001 | 13 rote Saaten. **Alle 13 sind auch ohne den Entwurf rot**, einzeln nachgestellt; die übrigen 987 liefen ohne ihn nicht |
+
+- **Zwei rote Fälle** in `sync-zufall` («gesendet, Antwort verloren, gelöscht: eine Rückfrage …»): Der Zwischenstand löscht jetzt ohne
+  Rückfrage, weil er das Gesendete wiedererkennt. Ob das Verhalten oder die Erwartung stimmt, muss der Bearbeiter entscheiden. Der dritte ist «zwei laufende Pläne» mit ungültigen Prüfdaten.
+- **Die 13 Saaten:** 8000037, 8000087, 8000152, 8000326, 8000427, 8000428, 8000454, 8000520, 8000604, 8000717, 8000854, 8000866, 8000993. Meist verschwindet
+  ein Tageswert oder ein geleertes Feld kommt zurück; 8000520 meldet zu Unrecht «abgeglichen». Einzeln nachstellen: `KYDON_SAAT=8000152 KYDON_LAEUFE=1`.
+  Die Ursache habe ich nicht gefunden. Eine kurze systematische Suche mit zwei Geräten (rund 100 bis 340 Abläufe je Art) fand keinen kleineren Ablauf. Die Prüfung wurde mit `cb9d3087` zugleich strenger;
+  einzelne Funde können an ihr liegen.
+
+Nicht gelaufen: `sync-abmelden`, `sync-besitz`, `sync-eingabe`, `sync-push`, `sync-zuordnung`, Tablet und Desktop, echter Stack, grosser Bestand, echtes Gerät.
 
 ## Zu entscheiden (Betreiber)
 
-1. Migration `delete_person` in Schritt 4: ja oder nein?
-2. Schritt 5: genügt zuerst die Ablage mit Meldung, oder soll die Gegenüberstellung gleich kommen?
+1. Migration B: ja oder nein? B1 und B2 gehen auch ohne B3.
+2. A3: genügt zuerst die Ablage mit Meldung, oder gleich die Gegenüberstellung nach N8?
