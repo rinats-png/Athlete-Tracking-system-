@@ -1661,6 +1661,7 @@
     },
     "outdated": "Measured under earlier instructions; how this test is performed has since been corrected. The value is kept but is not compared with newer measurements or reference values.",
     "outdatedShort": "Earlier instructions",
+    "notComparableShort": "With caveat, no comparison",
     "excluded": "Older measurements taken under earlier instructions are left out of this comparison: they are not comparable with the new ones.",
     "methodUnstated": "Not stated",
     "methodHint": "The measurement method changes the value. Only measurements taken the same way are compared; without a method, only with others that have none.",

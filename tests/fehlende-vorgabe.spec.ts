@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, openGuest } from './helpers'
 import { getTest } from '../src/data/testCatalog'
 import { changeReport, comparableResults } from '../src/domain/change'
 import { assessQuality } from '../src/domain/dataQuality'
@@ -218,4 +218,31 @@ test('Bildschirm: Sprungprofil zeigt keine Bestleistung und erreicht kein Ziel',
   await page.goto('/ergebnis/fv-neu', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('development-not-comparable')).toContainText('vergleicht ihn aber nicht')
   await expect(page.getByText(/Bestleistung|704/)).toHaveCount(0)
+})
+
+test('Bildschirm: der Vorbehalt steht auf jeder Seite, die den Wert zeigt', async ({ page }) => {
+  test.setTimeout(90_000)
+  const profile = (sjHeight1Cm: number, day: string) => ({ ...stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm }, day), assessmentId: day === '2026-05-02' ? 't1' : null })
+  await openGuest(page)
+  await page.evaluate((list) => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const athlete = store.athletes[0]
+    Object.assign(athlete.profile, { sex: 'male', birthDate: '1996-01-01', disciplineId: 'football', testGoals: { fv_profile_jump: 40 } })
+    athlete.results = list
+    athlete.assessments = [{ id: 't1', title: 'Mai', performedOn: '2026-05-02', status: 'completed', plannedTestSlugs: ['fv_profile_jump'], createdAt: '2026-05-01T09:00:00.000Z', completedAt: '2026-05-02T09:00:00.000Z' }]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  }, [profile(34, '2026-05-02'), profile(25, '2026-05-01')])
+  const paths = ['/', '/uebersicht', '/performance', '/verlauf', '/verlauf/werte', '/diagnostik/t1', '/diagnostik/t1/abschluss', '/tests/fv_profile_jump/details', '/analyse', '/bericht']
+  for (const path of paths) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    const main = page.locator('main')
+    await expect(main).toBeVisible()
+    await page.waitForLoadState('networkidle')
+    const text = await main.innerText()
+    // Leistung und Analyse zeigen den Wert gar nicht erst.
+    const shown = !['/performance', '/analyse'].includes(path)
+    expect.soft(/226,8/.test(text), `${path}: Wert sichtbar`).toBe(shown)
+    expect.soft(text.includes('Mit Vorbehalt, kein Vergleich'), `${path}: Vorbehalt`).toBe(shown)
+    expect.soft(text, path).not.toContain('704')
+  }
 })

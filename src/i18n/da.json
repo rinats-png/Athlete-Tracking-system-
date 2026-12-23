@@ -1661,6 +1661,7 @@
     },
     "outdated": "Målt efter en tidligere instruktion; udførelsen af denne test er siden blevet rettet. Værdien bevares, men sammenlignes ikke med nyere målinger eller referenceværdier.",
     "outdatedShort": "Tidligere instruktion",
+    "notComparableShort": "Med forbehold, ingen sammenligning",
     "excluded": "Ældre målinger efter en tidligere instruktion mangler i denne sammenligning: de kan ikke sammenlignes med de nye.",
     "methodUnstated": "Ikke angivet",
     "methodHint": "Målemetoden ændrer værdien. Kun det, der er målt på samme måde, sammenlignes; uden angivelse kun med målinger uden angivelse.",

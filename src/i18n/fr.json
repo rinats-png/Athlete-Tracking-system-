@@ -1661,6 +1661,7 @@
     },
     "outdated": "Mesuré selon une consigne antérieure ; la réalisation de ce test a depuis été corrigée. La valeur est conservée, mais elle n’est comparée ni aux mesures plus récentes ni aux valeurs de référence.",
     "outdatedShort": "Ancienne consigne",
+    "notComparableShort": "Avec réserve, sans comparaison",
     "excluded": "Les mesures plus anciennes, faites selon une consigne antérieure, sont absentes de cette comparaison : elles ne sont pas comparables aux nouvelles.",
     "methodUnstated": "Non indiquée",
     "methodHint": "La méthode de mesure modifie la valeur. Seules les mesures faites de la même manière sont comparées ; sans indication, uniquement avec d’autres mesures sans indication.",

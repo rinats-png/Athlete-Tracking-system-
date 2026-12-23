@@ -1661,6 +1661,7 @@
     },
     "outdated": "Uppmätt enligt en tidigare instruktion; utförandet av testet har sedan dess rättats. Värdet sparas men jämförs inte med nyare mätningar eller referensvärden.",
     "outdatedShort": "Tidigare instruktion",
+    "notComparableShort": "Med förbehåll, ingen jämförelse",
     "excluded": "Äldre mätningar enligt en tidigare instruktion saknas i den här jämförelsen: de går inte att jämföra med de nya.",
     "methodUnstated": "Inte angiven",
     "methodHint": "Mätmetoden påverkar värdet. Endast det som mätts på samma sätt jämförs; utan uppgift endast med mätningar utan uppgift.",

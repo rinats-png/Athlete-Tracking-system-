@@ -20,7 +20,8 @@ import { formatDate } from '@/lib/format'
 import { formatChange, formatResultValue } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
-import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
+import { comparableByProtocol } from '@/domain/protocolRevision'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 
 /** So viele Messwerte passen auf eine Seite, ohne dass sie zwei wird. */
 const MAX_ROWS = 8
@@ -171,7 +172,7 @@ export function OnePagerScreen() {
                     <td className="py-1 pr-2">{pick(test?.name, locale) ?? result.testSlug}</td>
                     <td className="readout py-1 pr-2">
                       {formatResultValue(result, locale, data.profile.unitSystem)}
-                      {isOutdatedProtocol(result) && <span className="block text-[11px] text-ink-muted">{t('protocol.outdatedShort')}</span>}
+                      <OutdatedMark result={result} />
                     </td>
                     <td className="py-1 pr-2">
                       {rating.level ? t(`rating.levels.${rating.level}`) : '—'}

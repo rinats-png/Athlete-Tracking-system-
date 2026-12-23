@@ -165,7 +165,7 @@ Zweite Runde, Gegenprüfung von `7f1447cd`:
 
 | Befund | Berichtigung |
 |---|---|
-| Sprungprofil: Der Vorbehalt stand nur auf der Ergebnisseite. 25 cm, danach 34 cm mit 40 kg galten als «+704,4 %», «Neue Bestleistung» und erreichtes Ziel | Das Profil zählt jetzt zu den Ergebnissen, die mit nichts verglichen werden (`incomparableReason`). Der Wert bleibt mit Vorbehalt sichtbar, aber ohne Veränderung, Bestleistung, Ziel, Rang und Urteil |
+| Sprungprofil: Der Vorbehalt stand nur auf der Ergebnisseite. 25 cm, danach 34 cm mit 40 kg galten als «+704,4 %», «Neue Bestleistung» und erreichtes Ziel | Das Profil zählt jetzt zu den Ergebnissen, die mit nichts verglichen werden (`incomparableReason`). Der Wert bleibt mit Vorbehalt sichtbar, aber ohne Veränderung, Bestleistung, Ziel, Rang und Urteil. «Mit Vorbehalt, kein Vergleich» steht überall neben dem Wert, auch bei fehlender Pflichtangabe und unmöglicher Gesamtzeit (`resultMark`) |
 | Ziel: Nur unvergleichbare Messungen meldeten «erreicht» | Ziel und Zielprüfung rechnen nur mit vergleichbaren Messungen |
 | Tragetest nach fester Vorschrift: ohne Last und mit 36 kg galten als zwei Protokolle | Beides ist dieselbe Messung, ebenso 18 kg je Hand und die Strecke. Widersprechende Zahlen bleiben eine andere |
 | Zuordnungsmatrix: Der Stand «abweichend» war bei vielen Wegen veraltet | Das Skript bestimmt ihn jetzt aus den Prüffällen: 32 behoben, 4 weiter abweichend (B-05, B-58, C-14b, C-25) |

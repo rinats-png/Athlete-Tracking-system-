@@ -1661,6 +1661,7 @@
     },
     "outdated": "Gemessen nach einer früheren Anleitung; die Durchführung dieses Tests wurde seither berichtigt. Der Wert bleibt erhalten, wird aber nicht mit neueren Messungen oder Referenzwerten verglichen.",
     "outdatedShort": "Frühere Anleitung",
+    "notComparableShort": "Mit Vorbehalt, kein Vergleich",
     "excluded": "Ältere Messungen nach früherer Anleitung fehlen in diesem Vergleich: Sie sind nicht mit den neuen vergleichbar.",
     "methodUnstated": "Nicht angegeben",
     "methodHint": "Die Messmethode ändert den Wert. Verglichen wird nur, was gleich gemessen wurde; ohne Angabe nur mit Messungen ohne Angabe.",
