@@ -6554,7 +6554,6 @@
     "suitability": "Suitability",
     "abort": "When to stop",
     "context": "Comparison",
-    "notStored": "not recorded here",
     "suitabilityNote": "KYDON does not check whether this test is suitable for you. General note, not medical advice.",
     "compare": "Can be compared with: {{groups}}",
     "selfNoReference": "Self-comparison only: no comparison group is recorded for this test.",
@@ -6576,7 +6575,49 @@
     "warningSigns": "KYDON rule, not scientifically reviewed: Stop immediately if you have chest pain, unusual shortness of breath, palpitations or feel faint. If you pass out or it does not ease quickly, call the emergency services.",
     "groupWarning": "KYDON rule, not scientifically reviewed: Anyone with a fever, an infection or symptoms does no maximal test today. With a heart condition, pregnancy or a medical ban on exercise, get medical clearance first. Stop immediately with chest pain, shortness of breath, palpitations, dizziness or pain; call the emergency services if someone passes out or it does not ease quickly.",
     "abortNoHealth": "Please do not enter health information, such as symptoms or diagnoses.",
-    "notToday": "KYDON rule, not scientifically reviewed: Do not test with a fever or an infection. With a heart condition, during pregnancy or if a doctor has told you not to exercise, get medical clearance first."
+    "notToday": "KYDON rule, not scientifically reviewed: Do not test with a fever or an infection. With a heart condition, during pregnancy or if a doctor has told you not to exercise, get medical clearance first.",
+    "time": {
+      "about": "about {{time}}",
+      "atLeast": "at least {{time}}",
+      "noWarmup": "Without warm-up: the instructions do not mention one.",
+      "upTo": "up to {{time}}",
+      "part": {
+        "warmup": "warm-up {{time}}",
+        "ease": "easy before the start {{time}}",
+        "test": "test {{time}}",
+        "pause": "rests during the test {{time}}",
+        "after": "follow-up measurement {{time}}"
+      },
+      "own": {
+        "distance": "your time over the distance",
+        "workout": "your time for the whole workout",
+        "hold": "as long as you hold the position",
+        "holdSides": "as long as you hold the position, each side",
+        "reps": "one set until no clean repetition is possible",
+        "repsSides": "one set per side until no clean repetition is possible",
+        "stages": "stages until you stop",
+        "stageRow": "as many stages as the test takes for you",
+        "rounds": "the rounds and rests of your competition"
+      },
+      "extra": {
+        "warmup": "warm-up",
+        "tries": "the attempts themselves",
+        "rest": "recovery in between",
+        "load": "the effort beforehand"
+      },
+      "note": "Stated by KYDON, calculated from the instructions of this test. Set-up not included."
+    },
+    "fit": {
+      "sports": "Intended for: {{sports}}",
+      "experienced": "For experienced athletes only, with safe technique and spotting.",
+      "teamSport": "Comes from team sports.",
+      "lab": "Needs equipment or staff usually found only at an institute.",
+      "submaximal": "According to its instructions, it does not go to your limit.",
+      "raceWeek": "Not in the week before a competition.",
+      "otherMax": "Not on the same day as other maximal tests.",
+      "otherEndurance": "Not on the same day as other endurance tests.",
+      "hardOrHot": "Not after hard sessions and not in the heat."
+    }
   },
   "retest": {
     "title": "Plan a retest",

@@ -1,25 +1,27 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 import { methodChoicesFor } from '@/data/protocolTexts'
 import { procedureFor } from '@/data/testProcedure'
 import { statedMethod } from '@/domain/protocolMatch'
 import type { TestDefinition } from '@/data/testCatalog'
 import { describeTest } from '@/domain/testModel'
+import { disciplineById } from '@/data/sportProfiles'
+import { suitabilityOf, timeNeeded, type Suitability, type TimeNeeded, type TimeSpan } from '@/domain/testPreparation'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { formatDate, formatDuration } from '@/lib/format'
+import { formatDate } from '@/lib/format'
 import { localDay } from '@/domain/diary'
 import { pick } from '@/i18n/pick'
 import { heatSensitive, matchingReferences, needsEffortConfirmation, possibleReferences, profileWouldHelp, withheldGap } from './preparation'
 
 /**
- * Was man vor dem Test wissen muss — sieben Angaben, immer alle sieben.
+ * Was man vor dem Test wissen muss — bis zu sieben Angaben.
  *
- * Alles stammt aus Katalog, Vorschrift und Referenztabelle. Wo nichts steht,
- * steht «nicht hinterlegt»: eine Lücke ist eine Auskunft, ein ausgefüllter
- * Platzhalter wäre eine Erfindung. Die Eignung ist heute bei keinem Test
- * hinterlegt.
+ * Alles stammt aus Katalog, Vorschrift und Referenztabelle. Dauer und Eignung
+ * leitet `domain/testPreparation` aus der Anleitung ab; gibt sie nichts her,
+ * entfällt die Zeile. Ein ausgefüllter Platzhalter wäre eine Erfindung.
  */
 export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; measuredOn?: string }) {
   const { t } = useTranslation()
@@ -45,10 +47,10 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
   const asksMethod = methodChoicesFor(test.slug).length > 0
 
   const purpose = pick(procedure.goal ?? test.summary, locale)
-  const duration =
-    test.protocol.durationSeconds != null
-      ? formatDuration(test.protocol.durationSeconds)
-      : pick(procedure.timeSpec, locale)
+  const time = timeNeeded(test.slug)
+  const fit = suitabilityOf(test)
+  // Ohne ableitbare Dauer bleibt die Zeitvorgabe der Vorschrift, zum Beispiel «15 s je Versuch».
+  const timeSpec = time ? null : pick(procedure.timeSpec, locale)
   const material = [pick(test.equipment, locale), pick(procedure.setup, locale)].filter(Boolean)
 
   return (
@@ -62,12 +64,22 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
             </span>
           ))}
         </Field>
-        <Field name="duration">{duration}</Field>
+        {time && (
+          <Field name="duration">
+            <TimeLines time={time} />
+          </Field>
+        )}
+        {timeSpec && <Field name="duration">{timeSpec}</Field>}
         <Field name="instructions">{pick(test.instructions, locale)}</Field>
-        <Field name="suitability">
-          <span className="block">{t('prep.notStored')}</span>
-          <span className="block text-[12px] text-ink-muted">{t('prep.suitabilityNote')}</span>
-        </Field>
+        {fit && (
+          <Field name="suitability">
+            {suitabilityLines(fit, t, locale).map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </Field>
+        )}
         <Field name="abort" tag={source === 'generic' ? t('procedure.genericTag') : undefined}>
           {procedure.abort.map((item) => (
             <span key={item.de} className="block">
@@ -92,6 +104,8 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
           {profileMissing && <span className="block text-[12px] text-ink-muted">{t('prep.profileMissing')}</span>}
         </Field>
       </dl>
+      {/* Gilt für jeden Test, auch ohne Zeile «Eignung». */}
+      <p className="border-t border-line px-4 py-2.5 text-[12px] text-ink-muted" data-testid="preparation-note">{t('prep.suitabilityNote')}</p>
       {last && (
         <p className="border-t border-line px-4 py-3 text-[13px] text-ink-secondary" data-testid="preparation-last">
           {t('prep.lastMeasured', {
@@ -104,6 +118,41 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
   )
 }
 
+const showSpan = ({ lo, hi, unit }: TimeSpan, t: TFunction) =>
+  lo == null ? t('prep.time.upTo', { time: `${hi} ${unit}` }) : `${lo === hi ? hi : `${lo}–${hi}`} ${unit}`
+
+/** «Etwa 10–15 min + deine Zeit über die Strecke», darunter die Teile der Summe. */
+function TimeLines({ time }: { time: TimeNeeded }) {
+  const { t } = useTranslation()
+  const sum = [
+    ...(time.total ? [time.total.lo == null ? showSpan(time.total, t) : t(time.atLeast ? 'prep.time.atLeast' : 'prep.time.about', { time: showSpan(time.total, t) })] : []),
+    ...(time.own ? [t(`prep.time.own.${time.own}`)] : []),
+    ...time.extra.map((key) => t(`prep.time.extra.${key}`)),
+  ].join(' + ')
+  const parts = time.parts.map(({ key, span }) => t(`prep.time.part.${key}`, { time: showSpan(span, t) }))
+  return (
+    <>
+      <span className="block">{sum.charAt(0).toLocaleUpperCase() + sum.slice(1)}</span>
+      {time.noWarmup && <span className="block">{t('prep.time.noWarmup')}</span>}
+      {parts.length > 0 && <span className="block text-[12px]">{parts.join(' · ')}</span>}
+      <span className="block text-[12px] text-ink-muted">{t('prep.time.note')}</span>
+    </>
+  )
+}
+
+/** Für wen der Test gedacht ist, dann, wann er nicht passt. */
+function suitabilityLines(fit: Suitability, t: TFunction, locale: ReturnType<typeof useLocale>): string[] {
+  const sports = (fit.sports ?? []).map((id) => pick(disciplineById(id)?.name, locale)).filter(Boolean)
+  return [
+    ...(sports.length ? [t('prep.fit.sports', { sports: sports.join(', ') })] : []),
+    ...(fit.only ? [t(`prep.fit.${fit.only}`)] : []),
+    ...(fit.lab ? [t('prep.fit.lab')] : []),
+    ...(fit.notWhen ? [t(`prep.fit.${fit.notWhen}`)] : []),
+    // Nie ohne den Schutzhinweis: Der Satz allein läse sich wie eine Entwarnung.
+    ...(fit.submaximal ? [t('prep.fit.submaximal'), t('prep.notToday')] : []),
+  ]
+}
+
 function Field({ name, tag, children }: { name: string; tag?: string; children: ReactNode }) {
   const { t } = useTranslation()
   return (
@@ -113,7 +162,7 @@ function Field({ name, tag, children }: { name: string; tag?: string; children: 
         {tag && <span className="ml-2">({tag})</span>}
       </dt>
       <dd className="mt-1 text-[13px] leading-relaxed break-words text-ink-secondary">
-        {children || t('prep.notStored')}
+        {children}
       </dd>
     </div>
   )

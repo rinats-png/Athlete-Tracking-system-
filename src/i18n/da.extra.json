@@ -6554,7 +6554,6 @@
     "suitability": "Egnethed",
     "abort": "Hvornår du skal stoppe",
     "context": "Sammenligning",
-    "notStored": "ikke angivet",
     "suitabilityNote": "KYDON vurderer ikke, om testen er egnet for dig. Generel bemærkning, ikke lægelig rådgivning.",
     "compare": "Kan sammenlignes med: {{groups}}",
     "selfNoReference": "Kun sammenligning med dig selv: der er ingen sammenligningsgruppe for denne test.",
@@ -6576,7 +6575,49 @@
     "warningSigns": "KYDON-regel, ikke videnskabeligt efterprøvet: Stop straks ved brystsmerter, usædvanlig åndenød, hjertebanken eller følelse af at besvime. Ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager.",
     "groupWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Den, der har feber, infektion eller gener, laver ikke maksimaltest i dag. Ved hjertesygdom, graviditet eller lægeligt sportsforbud skal man først tale med en læge. Stop straks ved brystsmerter, åndenød, hjertebanken, svimmelhed eller smerter; ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager.",
     "abortNoHealth": "Skriv ikke helbredsoplysninger, for eksempel symptomer eller diagnoser.",
-    "notToday": "KYDON-regel, ikke videnskabeligt efterprøvet: Test ikke med feber eller infektion. Ved hjertesygdom, under graviditet eller hvis en læge har forbudt dig at dyrke sport, skal du først tale med en læge."
+    "notToday": "KYDON-regel, ikke videnskabeligt efterprøvet: Test ikke med feber eller infektion. Ved hjertesygdom, under graviditet eller hvis en læge har forbudt dig at dyrke sport, skal du først tale med en læge.",
+    "time": {
+      "about": "ca. {{time}}",
+      "atLeast": "mindst {{time}}",
+      "noWarmup": "Uden opvarmning: vejledningen nævner ingen.",
+      "upTo": "op til {{time}}",
+      "part": {
+        "warmup": "opvarmning {{time}}",
+        "ease": "roligt før start {{time}}",
+        "test": "test {{time}}",
+        "pause": "pauser i testen {{time}}",
+        "after": "eftermåling {{time}}"
+      },
+      "own": {
+        "distance": "din tid over distancen",
+        "workout": "din tid for hele gennemløbet",
+        "hold": "så længe du holder positionen",
+        "holdSides": "så længe du holder positionen, pr. side",
+        "reps": "ét sæt, til der ikke længere lykkes en ren gentagelse",
+        "repsSides": "ét sæt pr. side, til der ikke længere lykkes en ren gentagelse",
+        "stages": "trin, indtil du stopper",
+        "stageRow": "så mange trin, som testen kræver for dig",
+        "rounds": "runderne og pauserne fra din konkurrence"
+      },
+      "extra": {
+        "warmup": "opvarmning",
+        "tries": "selve forsøgene",
+        "rest": "restitution imellem",
+        "load": "belastningen inden"
+      },
+      "note": "Angivet af KYDON, beregnet ud fra testens vejledning. Opstilling er ikke medregnet."
+    },
+    "fit": {
+      "sports": "Beregnet til: {{sports}}",
+      "experienced": "Kun for erfarne, med sikker teknik og sikring.",
+      "teamSport": "Stammer fra holdsport.",
+      "lab": "Kræver udstyr eller personale, som normalt kun findes på et institut.",
+      "submaximal": "Går ifølge vejledningen ikke til din grænse.",
+      "raceWeek": "Ikke i ugen før en konkurrence.",
+      "otherMax": "Ikke samme dag som andre maksimaltests.",
+      "otherEndurance": "Ikke samme dag som andre udholdenhedstests.",
+      "hardOrHot": "Ikke efter hårde træningspas og ikke i varme."
+    }
   },
   "retest": {
     "title": "Planlæg gentest",

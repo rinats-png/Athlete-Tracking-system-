@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { TEST_CATALOG, getTest, type TestDefinition } from '../src/data/testCatalog'
 import { procedureFor } from '../src/data/testProcedure'
+import { suitabilityOf, timeNeeded } from '../src/domain/testPreparation'
 import { openGuest, readDict } from './helpers'
 import { netz } from './ohneNetz'
 
@@ -75,12 +76,10 @@ test('alle 162 Tests: Zweck, Material, Anleitung und Abbruchhinweise sind gefül
   expect(missing).toEqual([])
 })
 
-test('Mangel A08-4: jeder Test nennt vor dem Start eine Dauer', () => {
-  test.fail(true, 'Mangel A08-4: bei 108 von 160 Tests steht unter «Dauer» «nicht hinterlegt»')
-  const without = TEST_CATALOG.filter(
-    (t) => t.protocol.durationSeconds == null && !procedureFor(t).procedure.timeSpec?.de,
-  ).map((t) => t.slug)
-  expect(without).toEqual([])
+test('A08-4: Dauer aus der Anleitung; ohne Zeile nur Tests, deren Anleitung keine Zeit hergibt', () => {
+  // Nachgeführt vom Einbau der Testvorbereitung; das Urteil über den Mangel fällt die Abnahme.
+  const doc = JSON.parse(readFileSync('docs/forschung/testvorbereitung.json', 'utf8')) as { ohneDauer: string[] }
+  expect(TEST_CATALOG.filter((t) => timeNeeded(t.slug) == null).map((t) => t.slug)).toEqual(doc.ohneDauer)
 })
 
 test('Uhr: jede Zeit, mit der die Uhr läuft, steht auch im Text; Phasen ergeben die Gesamtzeit', () => {
@@ -216,6 +215,15 @@ test('Detail- und Durchführungsseite: sieben Angaben bei 18 Tests verschiedener
       await open(page, path)
       for (const field of FIELDS) {
         const value = page.getByTestId('preparation').locator(`[data-field="${field}"] dd`)
+        // Gibt die Anleitung keine Zeit her, fehlt die Zeile (Auftrag vom 23. Dezember).
+        if (field === 'duration' && !timeNeeded(slug) && !procedureFor(getTest(slug)!).procedure.timeSpec) {
+          await expect(value, path).toHaveCount(0)
+          continue
+        }
+        if (field === 'suitability' && !suitabilityOf(getTest(slug)!)) {
+          await expect(value, path).toHaveCount(0)
+          continue
+        }
         await expect(value, `${path} ${field}`).toBeVisible()
         expect((await value.innerText()).trim().length, `${path} ${field}`).toBeGreaterThan(2)
       }
@@ -225,16 +233,18 @@ test('Detail- und Durchführungsseite: sieben Angaben bei 18 Tests verschiedener
   }
 })
 
-test('Eignung: sie steht bei mindestens einem der 18 Tests da', async ({ page }) => {
-  test.fail(true, 'Mangel A08-12: «Eignung» ist bei jedem Test fest «nicht hinterlegt»')
+test('A08-12: Eignung steht da, wo die Beschreibung sie hergibt, sonst keine leere Zeile', async ({ page }) => {
+  // Nachgeführt vom Einbau der Testvorbereitung; das Urteil über den Mangel fällt die Abnahme.
   test.setTimeout(120_000)
   await start(page)
-  const texts: string[] = []
-  for (const slug of SAMPLE.slice(0, 6)) {
+  for (const slug of ['special_judo_fitness_test', 'wingate_30s', 'strength_3rm', 'vt1_talk_test']) {
     await open(page, `/tests/${slug}/details`)
-    texts.push(await page.getByTestId('preparation').locator('[data-field="suitability"] dd').innerText())
+    const value = page.getByTestId('preparation').locator('[data-field="suitability"] dd')
+    await expect(value, slug).toBeVisible()
+    await expect(value, slug).not.toContainText('nicht hinterlegt')
   }
-  expect(texts.filter((t) => !t.startsWith('nicht hinterlegt')).length).toBeGreaterThan(0)
+  await open(page, '/tests/cooper_12min/details')
+  await expect(page.getByTestId('preparation').locator('[data-field="suitability"]')).toHaveCount(0)
 })
 
 test('Maximaltest: Uhr erst nach Bestätigung; vorhandenes Ergebnis mit Datum und Methode erfassbar', async ({ page }) => {

@@ -6554,7 +6554,6 @@
     "suitability": "Aptitud",
     "abort": "Cuándo parar",
     "context": "Comparación",
-    "notStored": "no registrado",
     "suitabilityNote": "KYDON no comprueba si este test es adecuado para ti. Aviso general, no es consejo médico.",
     "compare": "Se puede comparar con: {{groups}}",
     "selfNoReference": "Solo comparación contigo: no hay ningún grupo de referencia registrado para este test.",
@@ -6576,7 +6575,49 @@
     "warningSigns": "Regla de KYDON, sin revisión científica: Para de inmediato si sientes dolor en el pecho, falta de aire inusual, palpitaciones o sensación de desmayo. Si hay desmayo o no mejora pronto, llama a emergencias.",
     "groupWarning": "Regla de KYDON, sin revisión científica: Quien tenga fiebre, una infección o molestias no hace hoy un test máximo. Con enfermedad cardíaca, embarazo o prohibición médica de hacer deporte, consultar antes con un médico. Parar de inmediato ante dolor en el pecho, falta de aire, palpitaciones, mareo o dolor; llamar a emergencias si hay desmayo o no mejora pronto.",
     "abortNoHealth": "No anotes datos de salud, como molestias o diagnósticos.",
-    "notToday": "Regla de KYDON, sin revisión científica: No hagas el test con fiebre o una infección. Si tienes una enfermedad cardíaca, estás embarazada o un médico te ha prohibido hacer deporte, consulta antes con un médico."
+    "notToday": "Regla de KYDON, sin revisión científica: No hagas el test con fiebre o una infección. Si tienes una enfermedad cardíaca, estás embarazada o un médico te ha prohibido hacer deporte, consulta antes con un médico.",
+    "time": {
+      "about": "unos {{time}}",
+      "atLeast": "al menos {{time}}",
+      "noWarmup": "Sin calentamiento: las instrucciones no mencionan ninguno.",
+      "upTo": "hasta {{time}}",
+      "part": {
+        "warmup": "calentamiento {{time}}",
+        "ease": "suave antes de empezar {{time}}",
+        "test": "test {{time}}",
+        "pause": "pausas durante el test {{time}}",
+        "after": "medición posterior {{time}}"
+      },
+      "own": {
+        "distance": "tu tiempo en la distancia",
+        "workout": "tu tiempo para todo el circuito",
+        "hold": "lo que aguantes en la posición",
+        "holdSides": "lo que aguantes en la posición, por lado",
+        "reps": "una serie hasta que no salga ninguna repetición limpia",
+        "repsSides": "una serie por lado hasta que no salga ninguna repetición limpia",
+        "stages": "etapas hasta que pares",
+        "stageRow": "tantas etapas como necesite el test en tu caso",
+        "rounds": "los asaltos y pausas de tu competición"
+      },
+      "extra": {
+        "warmup": "calentamiento",
+        "tries": "los propios intentos",
+        "rest": "recuperación entre medias",
+        "load": "el esfuerzo previo"
+      },
+      "note": "Dato de KYDON, calculado a partir de las instrucciones de este test. No incluye el montaje."
+    },
+    "fit": {
+      "sports": "Pensado para: {{sports}}",
+      "experienced": "Solo para personas con experiencia, con técnica segura y ayuda.",
+      "teamSport": "Procede de los deportes de equipo.",
+      "lab": "Requiere equipos o personal que normalmente solo hay en un instituto.",
+      "submaximal": "Según sus instrucciones, no llega a tu límite.",
+      "raceWeek": "No en la semana previa a una competición.",
+      "otherMax": "No el mismo día que otros tests máximos.",
+      "otherEndurance": "No el mismo día que otros tests de resistencia.",
+      "hardOrHot": "No después de sesiones duras ni con calor."
+    }
   },
   "retest": {
     "title": "Planificar la repetición",
