@@ -649,3 +649,20 @@ for (const vorher of ['beide neu', 'dort ersetzt, hier geändert'] as const) {
     }
   }
 }
+
+/**
+ * Bekannte Reste von Stufe 1 (docs/sync/RESTE-STUFE1.md), je Art ein Startwert, für den keine kürzere Abfolge gefunden
+ * ist. Rot, sobald er hält: Dann fällt die Zeile weg. Gilt nur, solange `play` dieselben Zufallszahlen gleich verbraucht.
+ */
+for (const [saat, art] of [
+  [52357, 'ein eingetragener Wert ist still weg'],
+  [8000087, 'ein geleerter Wert ist still wieder da'],
+  [8000037, 'ein ganzer Tag verschwindet'],
+  [8000520, '«abgeglichen», obwohl hier ein Eintrag fehlt'],
+  [52477, 'eine Rückfrage ohne Inhalt'],
+  [8000717, 'ein Körpergewicht ist still weg'],
+] as const)
+  test(`bekannter Rest, Startwert ${saat}: ${art}`, async () => {
+    test.fail()
+    expect(await play(saat)).toEqual([])
+  })

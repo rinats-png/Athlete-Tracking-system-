@@ -291,3 +291,23 @@ test('ausgeliefert, dort gelöscht, dann aktualisiert: der Eintrag ist wieder da
   await neu.sync()
   expect(neu.athlete('athlete-1')!.workouts.map((w) => w.id).sort()).toEqual(['t-0', 't-1', 't-2'])
 })
+
+/** Bekannter Rest, nur am Server zu lösen: Die alte Fassung schreibt ohne Bedingung über alles, auch über Ungelesenes. */
+test('ausgeliefert, daneben die neue App: die alte überschreibt keine Zeile, deren neue Fassung sie nie geholt hat', async () => {
+  test.fail()
+  const server = new KernServer()
+  server.consentOf(USER, true)
+  const alt = new AltesGeraet(server)
+  alt.edit(() => ({ name: 'Ich', workouts: [workout('x', 'Alt')] }) as never)
+  await alt.sync()
+  const neu = await Geraet.neu(server)
+  await neu.sync()
+  neu.edit('athlete-1', (a) => ({ workouts: a.workouts.map((w) => ({ ...w, title: 'Mit der neuen App geändert', updatedAt: new Date().toISOString() })) }))
+  await neu.sync()
+  expect(imKonto(server, 'x')).toEqual(['Mit der neuen App geändert'])
+  // Ohne Netz im alten Gerät geändert: Es sendet, bevor es die andere Fassung kennt, oder nimmt sie nach der Uhr nicht an.
+  alt.edit((a) => ({ workouts: a.workouts.map((w) => ({ ...w, title: 'Hier geändert', updatedAt: new Date(Date.now() + 60_000).toISOString() })) }))
+  await alt.sync()
+  for (let i = 0; i < 2; i++) await neu.sync()
+  expect(titel(neu.athlete('athlete-1')!, 'x') === 'Mit der neuen App geändert' || neu.conflicts.length > 0, 'die Änderung der neuen App steht noch da oder in einer Frage').toBe(true)
+})
