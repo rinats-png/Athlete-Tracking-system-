@@ -1,5 +1,5 @@
 import { PersonName } from './PersonName'
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronDown } from 'lucide-react'
@@ -35,6 +35,8 @@ export function StationEntryCard({
   onVariant,
   onSave,
   holdUntil,
+  failed,
+  existing,
   groupHref,
   onAbsent,
 }: {
@@ -54,16 +56,31 @@ export function StationEntryCard({
   onSave: (value: number) => void
   /** Bis dahin zählt nur ein selbst getippter Wert (Doppeltipp nach dem Weiterspringen). */
   holdUntil: number
+  /** Der letzte Versuch kam nicht auf das Gerät. */
+  failed: boolean
+  /** Inzwischen vorhandener Wert dieser Person (anderes Fenster), sonst leer. */
+  existing: string
   /** Gesetzt bei errechnetem Leitwert: die Rohwerte erfasst der Gruppentest, nicht diese Karte. */
   groupHref?: string
   onAbsent?: () => void
 }) {
   const { t } = useTranslation()
   const [value, setValue] = useState<number | null>(() => readDraft(draftKey)[athleteId] ?? null)
-  const typed = useRef(false)
+  // Kurz nach dem Personenwechsel (oder wenn plötzlich ein Wert da ist) ist die Taste sichtbar gesperrt.
+  const [held, setHeld] = useState(() => Date.now() < holdUntil)
+  const [seen, setSeen] = useState(existing)
+  if (seen !== existing) {
+    setSeen(existing)
+    if (existing) setHeld(true)
+  }
+  useEffect(() => {
+    if (!held) return
+    const timer = setTimeout(() => setHeld(false), 800)
+    return () => clearTimeout(timer)
+  }, [held])
   const issues = valueIssues(test, test.primaryMetric, value)
   const errors = issues.filter((i) => i.severity === 'error')
-  const ready = value != null && !hasErrors(issues) && !locked
+  const ready = value != null && !hasErrors(issues) && !locked && !held
   const fields = variantFieldsOf(test.slug)
   const stated = statedVariants({ testSlug: test.slug, values: variant as Record<string, number> })
 
@@ -74,7 +91,7 @@ export function StationEntryCard({
       aria-label={t('testDay.entry')}
       onSubmit={(e) => {
         e.preventDefault()
-        if (ready && (typed.current || Date.now() >= holdUntil)) onSave(value)
+        if (ready) onSave(value)
       }}
     >
       <p className="eyebrow">{t('testDay.entry')}</p>
@@ -102,7 +119,7 @@ export function StationEntryCard({
           disabled={!!locked}
           aria-invalid={errors.length > 0 || undefined}
           onValue={(next) => {
-            typed.current = true
+            setHeld(false)
             setValue(next)
             writeDraftEntry(draftKey, athleteId, next)
           }}
@@ -118,6 +135,13 @@ export function StationEntryCard({
         <p role="alert" className="mt-2 text-[13px] font-semibold text-[#FFD9A0]">{errors.map((i) => t(i.messageKey, i.values)).join(' · ')}</p>
       )}
       </>}
+
+      {failed && (
+        <p role="alert" className="mt-3 text-[14px] font-semibold text-[#FFD9A0]" data-testid="station-entry-failed">{t('testDay.notSaved')}</p>
+      )}
+      {existing && (
+        <p role="status" className="mt-3 text-[14px] font-semibold text-[#FFD9A0]" data-testid="station-entry-existing">{t('testDay.valueExists', { value: existing })}</p>
+      )}
 
       {locked ? (
         <div className="mt-4">
@@ -140,14 +164,20 @@ export function StationEntryCard({
         </Button>
       ) : (
         // Schmal nur «Speichern»; wessen Wert, steht gross darüber und im zugänglichen Namen.
-        <Button type="submit" variant="primary" size="lg" className="mt-4 w-full [overflow-wrap:anywhere]" disabled={!ready} aria-label={t('testDay.saveFor', { name })} data-testid="station-entry-save">
-          <span className="sm:hidden">{t('actions.save')}</span>
-          <span className="hidden sm:inline">{t('testDay.saveFor', { name })}</span>
+        <Button type="submit" variant="primary" size="lg" className="mt-4 w-full [overflow-wrap:anywhere]" disabled={!ready} aria-label={existing ? t('testDay.saveAgain') : t('testDay.saveFor', { name })} data-testid="station-entry-save">
+          {existing ? (
+            <span>{t('testDay.saveAgain')}</span>
+          ) : (
+            <>
+              <span className="sm:hidden">{t('actions.save')}</span>
+              <span className="hidden sm:inline">{t('testDay.saveFor', { name })}</span>
+            </>
+          )}
           <ArrowRight size={18} aria-hidden className="shrink-0" />
         </Button>
       )}
       {onAbsent && (
-        <button type="button" onClick={onAbsent} className="mt-2 min-h-11 w-full text-center text-[15px] underline-offset-4 hover:underline" data-testid="station-entry-absent">
+        <button type="button" onClick={onAbsent} disabled={held} className="disabled:opacity-45 mt-2 min-h-11 w-full text-center text-[15px] underline-offset-4 hover:underline" data-testid="station-entry-absent">
           {t('testDay.markAbsent')}
         </button>
       )}

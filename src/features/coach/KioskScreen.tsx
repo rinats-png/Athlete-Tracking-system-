@@ -2,7 +2,9 @@ import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { useDraftMeta } from './useDraftMeta'
 import { SyncParams } from './SyncParams'
-import { writeDraftEntry } from './groupDraft'
+import { draftKeyFor, writeDraftEntry } from './groupDraft'
+import { hasUnsaved, savedOnly } from './savedOnly'
+import { toAppLocale } from '@/i18n/locales'
 import { confirmDraftLoss } from './draftGuard'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
@@ -18,7 +20,7 @@ import { consentStatus } from '@/domain/consent'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { isDay } from '@/domain/validation'
 import { attemptIssues, bestInputIndex, doneOnDay, kioskResult, kioskSupported, MAX_ATTEMPTS, nextOpen, type AttemptInput } from '@/domain/kiosk'
-import { formatNumber } from '@/lib/format'
+import { formatInputNumber, formatNumber, readInputNumber } from '@/lib/format'
 import { stationState, testDayFor, testDaysFor, withSkipped } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
 import { RosterFilter } from './RosterFilter'
@@ -43,18 +45,13 @@ import { localDay } from '@/domain/diary'
  * zum nächsten. Läuft ohne Netz; alles bleibt auf dem Gerät. Gespeichert wird
  * mit den Rohversuchen, ungültige bleiben stehen (nichts wird gelöscht).
  */
-const parse = (text: string): number | null => {
-  const n = Number(text.trim().replace(',', '.'))
-  return text.trim() !== '' && Number.isFinite(n) ? n : null
-}
-
 const blank = () => Array.from({ length: MAX_ATTEMPTS }, () => ({ text: '', valid: true }))
 
 export function KioskScreen() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked } = useAppData()
+  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked, unsavedResults } = useAppData()
   const billing = useBilling()
   const [params] = useSearchParams()
   const [slug, setSlug] = useState(() => {
@@ -67,21 +64,22 @@ export function KioskScreen() {
   })
   const [selected, setSelected] = useState<string | null>(null)
   const [fields, setFields] = useState(blank)
+  const [testDayId, setTestDayId] = useState(() => params.get('testtag'))
   /** Einmal je Station gewählt, gilt für alle — auch die Wahl vom Testtag; ohne Wahl unbekannt. */
-  const [{ method, variant }, setMeta] = useDraftMeta(`${slug}|${day}`)
+  const [{ method, variant }, setMeta] = useDraftMeta(draftKeyFor(slug, day, testDayFor(testDays, day, slug, testDayId)?.id))
   const setMethod = (next: string | null) => setMeta({ method: next, variant })
   const [flash, setFlash] = useState<string | null>(null)
   const nameOf = useAthleteNames()
 
   const test = slug ? getTest(slug) : undefined
-  const [testDayId, setTestDayId] = useState(() => params.get('testtag'))
   const dayPlans = testDaysFor(testDays, day, slug)
   const dayPlan = testDayFor(testDays, day, slug, testDayId)
   const roster = useMemo(() => {
     return dayPlan ? dayPlan.athleteIds.flatMap((id) => athletes.find((a) => a.id === id && !a.archived) ?? []) : teamRoster(athletes)
   }, [athletes, dayPlan])
   const filter = useRosterFilter(roster, nameOf)
-  const done = useMemo(() => doneOnDay(roster, slug, day), [roster, slug, day])
+  const done = useMemo(() => doneOnDay(savedOnly(roster, unsavedResults), slug, day), [roster, slug, day, unsavedResults])
+  const [skipHeld, setSkipHeld] = useState(false)
   const order = useMemo(() => roster.map((a) => a.id), [roster])
   const selectedAthlete = roster.find((a) => a.id === selected) ?? null
   // Ausgelassene zählen nicht zum Nenner und werden nicht als nächste aufgerufen.
@@ -91,7 +89,13 @@ export function KioskScreen() {
     return <EmptyState title={t('group.soloTitle')} body={t('group.soloBody')} action={<Button asChild variant="primary" size="md"><Link to="/profil">{t('coachDash.switchMode')}</Link></Button>} />
   }
 
-  const inputs: AttemptInput[] = fields.map((f) => ({ value: parse(f.text), valid: f.valid }))
+  // Dieselbe Prüfung wie das Zahlenfeld: nie still umdeuten, nie still weglassen.
+  const locale2 = toAppLocale(i18n.resolvedLanguage)
+  const read = fields.map((f) => readInputNumber(f.text, locale2).value)
+  const unreadable = fields.map((f, i) => f.text.trim() !== '' && read[i] == null)
+  const inputs: AttemptInput[] = fields.map((f, i) => ({ value: read[i], valid: f.valid }))
+  const started = fields.some((f) => f.text.trim() !== '')
+  const confirmDiscard = () => !selectedAthlete || !started || window.confirm(t('kiosk.discard'))
   const preview = slug ? kioskResult(slug, inputs) : null
   const bestIdx = slug ? bestInputIndex(slug, inputs) : -1
   const blocked = (a: (typeof roster)[number]) => !consentStatus(a).mayRecord || !billing.mayMeasure(a)
@@ -113,13 +117,13 @@ export function KioskScreen() {
   }
 
   const save = () => {
-    if (!test || !selectedAthlete || !preview) return
+    if (!test || !selectedAthlete || !preview || unreadable.some(Boolean)) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
     const measured = { ...preview, values: { ...preview.values, ...variantValues(slug, variant) } }
     const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, measured, dayPlan?.conditions, method)
     if (!ok) return
     // Der angefangene Wert aus Testtag oder Gruppentest ist damit überholt.
-    writeDraftEntry(`${slug}|${day}`, selectedAthlete.id, null)
+    writeDraftEntry(draftKeyFor(slug, day, dayPlan?.id), selectedAthlete.id, null)
     const value = Object.values(preview.values)[0]
     setFlash(t('kiosk.saved', { name: nameOf(selectedAthlete.id), value: formatNumber(value, locale, 2), unit: test.primaryUnit }))
     const nowDone = new Set([...done, ...skipped]).add(selectedAthlete.id)
@@ -133,15 +137,18 @@ export function KioskScreen() {
   const toggleSkip = () => {
     if (!dayPlan || !selectedAthlete) return
     const skip = !skipped.has(selectedAthlete.id)
-    if (skip && !confirmDraftLoss(t, locale, day, [slug], selectedAthlete.id)) return
+    if (skip && (!confirmDiscard() || !confirmDraftLoss(t, locale, day, [slug], selectedAthlete.id, dayPlan.id))) return
     saveTestDay(withSkipped(dayPlan, selectedAthlete.id, slug, skip))
     if (!skip) return
+    // Ein Doppeltipp träfe schon die nächste Person.
+    setSkipHeld(true)
+    setTimeout(() => setSkipHeld(false), 800)
     setSelected(nextOpen(callable(), new Set([...done, ...skipped]).add(selectedAthlete.id), selectedAthlete.id))
     setFields(blank())
     setFlash(null)
   }
 
-  const exit = () => navigate(dayPlan ? `/trainer/testtag/${dayPlan.id}${slug ? `?station=${slug}` : ''}` : '/trainer/testtag')
+  const exit = () => confirmDiscard() && navigate(dayPlan ? `/trainer/testtag/${dayPlan.id}${slug ? `?station=${slug}` : ''}` : '/trainer/testtag')
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 pb-8 pt-[max(1rem,env(safe-area-inset-top))]" data-testid="kiosk">
@@ -286,7 +293,9 @@ export function KioskScreen() {
                 {fields.map((f, i) => {
                   const isBest = bestIdx === i
                   const invalid = !f.valid
-                  const issues = attemptIssues(slug, inputs[i])
+                  const issues = unreadable[i]
+                    ? [{ messageKey: 'validation.notANumber', values: { example: formatInputNumber(92.5, locale2) } }]
+                    : attemptIssues(slug, inputs[i])
                   return (
                     <li key={i} className={cn('rounded-[20px] border p-3', isBest ? 'border-accent bg-accent-quiet' : 'border-line')} data-testid={`kiosk-attempt-${i + 1}`}>
                       <div className="flex items-center justify-between">
@@ -325,16 +334,19 @@ export function KioskScreen() {
                   )
                 })}
               </ul>
+              {hasUnsaved(selectedAthlete, slug, day, unsavedResults) && (
+                <p role="alert" className="mt-3 text-[15px] font-semibold text-critical" data-testid="kiosk-save-failed">{t('testDay.notSaved')}</p>
+              )}
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                <Button variant="primary" size="lg" className="min-h-16 text-[18px]" disabled={!preview} onClick={save} data-testid="kiosk-save">
+                <Button variant="primary" size="lg" className="min-h-16 text-[18px]" disabled={!preview || unreadable.some(Boolean)} onClick={save} data-testid="kiosk-save">
                   {t('kiosk.saveNext')}
                 </Button>
-                <Button variant="outline" size="lg" className="min-h-16" onClick={() => setSelected(null)} data-testid="kiosk-back">
+                <Button variant="outline" size="lg" className="min-h-16" onClick={() => confirmDiscard() && setSelected(null)} data-testid="kiosk-back">
                   {t('kiosk.backToList')}
                 </Button>
               </div>
               {dayPlan && !done.has(selectedAthlete.id) && (
-                <Button variant="ghost" size="lg" className="mt-2 min-h-16 w-full" onClick={toggleSkip} data-testid="kiosk-skip">
+                <Button variant="ghost" size="lg" className="mt-2 min-h-16 w-full" onClick={toggleSkip} disabled={skipHeld} data-testid="kiosk-skip">
                   {t(skipped.has(selectedAthlete.id) ? 'testDay.unskip' : 'testDay.skip')}
                 </Button>
               )}

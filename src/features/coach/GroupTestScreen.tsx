@@ -14,7 +14,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { consentStatus, type ConsentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
-import { dropDraft, readDraft, readMeta, writeDraft, writeMeta } from './groupDraft'
+import { dropDraft, readDraft, readMeta, writeDraft, writeMeta, draftKeyFor } from './groupDraft'
 import { VariantFields } from '@/features/shared/VariantFields'
 import { variantFieldsOf } from '@/domain/testVariants'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
@@ -23,6 +23,7 @@ import { methodChoicesFor } from '@/data/protocolV1'
 import { hasErrors, isDay, valueIssues } from '@/domain/validation'
 import { DurationField } from '@/components/ui/DurationField'
 import { rawFieldsOf, rawIssues } from './rawFields'
+import { hasUnsaved, savedOnly } from './savedOnly'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
 import { kioskSupported } from '@/domain/kiosk'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
@@ -64,7 +65,7 @@ const FIELD = 'mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface
 export function GroupTestScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { role, athletes, testDays, data } = useAppData()
+  const { role, athletes, testDays, data, unsavedResults } = useAppData()
   const stationSave = useStationSave()
   const sportName = useSportName()
 
@@ -80,13 +81,16 @@ export function GroupTestScreen() {
     () => params.get('tag') ?? localDay(),
   )
   // Angefangene Werte überstehen Weg-und-zurück und Neuladen (./groupDraft.ts).
-  const [draft, setDraft] = useState(() => ({ key: `${slug}|${day}`, values: readDraft(`${slug}|${day}`) }))
-  const draftKey = `${slug}|${day}`
+  // Gehört die Station zu einem Testtag, gilt sein Entwurf (./groupDraft.ts).
+  const [testDayId, setTestDayId] = useState(() => params.get('testtag'))
+  const keyFor = (s: string, d: string) => draftKeyFor(s, d, testDayFor(testDays, d, s, testDayId)?.id)
+  const draftKey = keyFor(slug, day)
+  const [draft, setDraft] = useState(() => ({ key: draftKey, values: readDraft(draftKey) }))
   const entries = draft.key === draftKey ? draft.values : readDraft(draftKey)
   /** Ein Messverfahren für die ganze Station; ohne Wahl bleibt es unbekannt. */
-  const [method, setMethodState] = useState<string | null>(() => readMeta(`${slug}|${day}`).method)
+  const [method, setMethodState] = useState<string | null>(() => readMeta(draftKey).method)
   /** Eine Messvariante für die ganze Station; ohne Wahl bleibt sie unbekannt. */
-  const [variant, setVariantState] = useState<Record<string, number | null>>(() => readMeta(`${slug}|${day}`).variant)
+  const [variant, setVariantState] = useState<Record<string, number | null>>(() => readMeta(draftKey).variant)
   const setMethod = (next: string | null) => {
     setMethodState(next)
     writeMeta(draftKey, { method: next, variant })
@@ -101,7 +105,6 @@ export function GroupTestScreen() {
   const test = slug ? getTest(slug) : undefined
   // Gehört die Station zu einem Testtag, stehen nur dessen Teilnehmende in
   // der Liste (abwesende nicht); sonst das Team ohne Archivierte und Eigenprofil.
-  const [testDayId, setTestDayId] = useState(() => params.get('testtag'))
   const dayPlans = testDaysFor(testDays, day, slug)
   const dayPlan = testDayFor(testDays, day, slug, testDayId)
   const active = useMemo(() => {
@@ -120,7 +123,9 @@ export function GroupTestScreen() {
   )
   // Ausgelassene (ohne Wert) gehören nicht in den Nenner der Station.
   const skipped = new Set(dayPlan ? active.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
-  const stats = written != null && slug ? groupStats(active.filter((a) => !skipped.has(a.id)), slug, day) : null
+  // Am vollen Speicher Gescheitertes zählt nicht als gemessen.
+  const stored = savedOnly(active, unsavedResults)
+  const stats = written != null && slug ? groupStats(stored.filter((a) => !skipped.has(a.id)), slug, day) : null
   const recorded = slug && active.some((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day))
 
   // Ohne Einwilligung oder über der Stufe wird nicht geschrieben. Dann darf es
@@ -132,11 +137,9 @@ export function GroupTestScreen() {
 
   // Wer an diesem Tag schon einen Wert hat: ein zweiter entsteht nur bewusst.
   const [again, setAgain] = useState(false)
-  // Am vollen Speicher gescheitert: das zählt nicht als gemessen.
-  const [unsaved, setUnsaved] = useState<string[]>([])
+  const saveFailed = active.some((a) => hasUnsaved(a, slug, day, unsavedResults))
   const measuredValue = new Map(
-    active.flatMap((a) => {
-      if (unsaved.includes(`${slug}|${day}|${a.id}`)) return []
+    stored.flatMap((a) => {
       const results = a.results.filter((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
       return results.length ? [[a.id, results.map((r) => formatResultValue(r, locale)).join(' · ')] as const] : []
     }),
@@ -185,7 +188,6 @@ export function GroupTestScreen() {
     const ready = chosen.filter((a) => entryOf(a.id) != null && !locked.has(a.id))
     const count = stationSave.save(ready, test, day, Object.fromEntries(ready.map((a) => [a.id, entryOf(a.id)])), dayPlan, method, variant)
     // Nichts geschrieben (Speicher voll): Felder und Entwurf bleiben.
-    setUnsaved(count === 0 ? ready.map((a) => `${slug}|${day}|${a.id}`) : [])
     if (count === 0) return
     setWritten(count)
     setAgain(false)
@@ -201,8 +203,8 @@ export function GroupTestScreen() {
   // Kennung als Brotkrumen: Organisation (falls gesetzt), gemeinsame Sportart, Termin.
   const sports = new Set(active.map((a) => a.profile.disciplineId).filter(Boolean))
   const crumbs = [data.branding.organisation, sports.size === 1 ? sportName([...sports][0]!) : '', isDay(day) ? formatDate(`${day}T12:00:00Z`, locale) : ''].filter(Boolean).join(' / ')
-  const measured = test ? active.filter((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)).length : 0
-  const openCount = active.filter((a) => !skipped.has(a.id) && !a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)).length
+  const measured = test ? stored.filter((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)).length : 0
+  const openCount = stored.filter((a) => !skipped.has(a.id) && !a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)).length
   const entering = test && active.length > 0 && written == null
 
   return (
@@ -249,7 +251,7 @@ export function GroupTestScreen() {
                   value={slug}
                   onChange={(e) => {
                     setSlug(e.target.value)
-                    const meta = readMeta(`${e.target.value}|${day}`)
+                    const meta = readMeta(keyFor(e.target.value, day))
                     setMethodState(meta.method)
                     setVariantState(meta.variant)
                     setWritten(null)
@@ -271,7 +273,7 @@ export function GroupTestScreen() {
                   value={day}
                   onChange={(e) => {
                     // Wer nach dem Eintippen das Datum berichtigt, behält die Werte.
-                    const next = `${slug}|${e.target.value}`
+                    const next = keyFor(slug, e.target.value)
                     if (Object.keys(readDraft(next)).length > 0) {
                       // Der andere Tag hat eigene Werte: dann gelten auch dessen Verfahren und Variante.
                       const meta = readMeta(next)
@@ -389,7 +391,7 @@ export function GroupTestScreen() {
               </Button>
               {showValues && (
                 <div className="mt-2">
-                  <StationResults athletes={active} testSlug={slug} day={day} testDay={dayPlan} onDiscard={(id) => setEntry(id, null)} />
+                  <StationResults athletes={active} testSlug={slug} day={day} testDay={dayPlan} onDiscard={() => setDraft({ key: draftKey, values: readDraft(draftKey) })} />
                 </div>
               )}
             </Panel>
@@ -407,8 +409,11 @@ export function GroupTestScreen() {
             {repeats > 0 && (
               <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-[13px] leading-snug">
                 <input type="checkbox" className="size-5 shrink-0" checked={again} onChange={(e) => setAgain(e.target.checked)} data-testid="group-again" />
-                {t('group.again', { count: repeats })}
+                {t(day === localDay() ? 'group.again' : 'group.againDay', { count: repeats })}
               </label>
+            )}
+            {saveFailed && (
+              <p role="alert" className="mt-3 text-[14px] font-semibold text-critical" data-testid="group-save-failed">{t('testDay.notSaved')}</p>
             )}
             <Button variant="primary" size="lg" className="mt-4 w-full" onClick={save} disabled={toSave === 0 || implausible || !isDay(day)}>
               <Check size={16} aria-hidden />

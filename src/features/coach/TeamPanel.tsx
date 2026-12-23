@@ -168,12 +168,12 @@ export function JoinTeam({ initialCode = '' }: { initialCode?: string }) {
       {own > 0 && (
         <fieldset className="space-y-1.5">
           <legend className="mb-1 text-ink-secondary">{t('team.carryQuestion', { count: own })}</legend>
-          <label className="flex items-start gap-2">
-            <input type="radio" name="carry" className="mt-1" checked={carry === 'carry'} onChange={() => setCarry('carry')} />
+          <label className="flex min-h-11 items-center gap-2">
+            <input type="radio" name="carry" className="size-5 shrink-0" checked={carry === 'carry'} onChange={() => setCarry('carry')} />
             <span>{t('team.carryYes')}</span>
           </label>
-          <label className="flex items-start gap-2">
-            <input type="radio" name="carry" className="mt-1" checked={carry === 'keep'} onChange={() => setCarry('keep')} />
+          <label className="flex min-h-11 items-center gap-2">
+            <input type="radio" name="carry" className="size-5 shrink-0" checked={carry === 'keep'} onChange={() => setCarry('keep')} />
             <span>{t('team.carryNo')}</span>
           </label>
         </fieldset>

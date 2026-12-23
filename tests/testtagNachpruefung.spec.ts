@@ -179,7 +179,7 @@ test('6 voller Speicher: nichts wird «gespeichert» genannt, der Entwurf bleibt
         return original.call(this, k, v)
       }
     })
-  const draft = () => page.evaluate((d) => sessionStorage.getItem(`kydon.draft.group.grip_strength|${d}`), TODAY)
+  const draft = () => page.evaluate((d) => sessionStorage.getItem(`kydon.draft.group.grip_strength|${d}|d1`), TODAY)
   await full()
   await page.getByTestId('station-entry-save').click()
   await expect(page.getByTestId('storage-blocked')).toBeVisible()
