@@ -1,4 +1,25 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "Voor deze test is er geen gecontroleerde norm.",
+      "no_dataset": "Voor deze test is er geen geschikte dataset.",
+      "first": "Dit is je eerste vergelijkbare meting. Je ontwikkeling wordt zichtbaar vanaf de volgende.",
+      "no_goal": "Je hebt voor deze test geen doel ingesteld.",
+      "undefined_measure": "Deze test legt niet vast wat de waarde telt. Twee resultaten zijn daarom niet betrouwbaar te vergelijken."
+    },
+    "limit": {
+      "protocol_differs": "Het protocol of de groep van de bron wijkt af van jouw meting.",
+      "small_sample": "Kleine groep van slechts 30 tot 49 personen.",
+      "center_only": "De bron staat alleen de afstand tot het midden van de groep toe, geen rang.",
+      "coarse_rank": "Bij deze groepsgrootte is alleen het kwart onderbouwd, geen exacte rang.",
+      "outside_range": "Je waarde ligt buiten de gedocumenteerde waarden. Een exacte rang is niet onderbouwd.",
+      "competition_field": "Er wordt alleen vergeleken met personen die aan wedstrijden hebben deelgenomen.",
+      "low_source_quality": "De bron is maar beperkt betrouwbaar voor een vergelijking.",
+      "machine_read": "De waarden zijn automatisch uit de bron gelezen en nog niet door een mens gecontroleerd."
+    },
+    "rank": "Rang ongeveer {{rank}} van 100, mogelijk is {{from}} tot {{to}}",
+    "rankNote": "Het bereik houdt alleen rekening met het aantal personen in de groep, niet met de schommeling van je meting."
+  },
   "observation": {
     "title": "Observaties",
     "intro": "Getallen die geen prestatie zijn: herstel, omgeving, sensoren, lichaam, screening. Ze worden vastgelegd en in de tijd getoond — maar nooit beoordeeld en nooit meegeteld in het prestatieprofiel.",

@@ -13,10 +13,12 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 
 | Offen | Wartet auf |
 |---|---|
-| Darf eine Orientierung einen Rang zeigen? Kriterium B4 sagt nein, die App tut es heute | Abnahme, Koordination |
+| 47 bedingte Orientierungen einzeln geprüft: 40 bleiben mit benanntem Bedarf, 7 gestrichen | Gegenprüfung Sitzung Referenzen |
 | Sollen 54 Studiengruppen ihr Viertel in Worten nennen? 23 davon als empirischer Vergleich statt Orientierung? | Betreiber |
 | Griffkraft (Tomkinson) als erste Norm: simulierte Daten zulässig, zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
-| Bereich zum Rang anzeigen ([Statistik](forschung/GRUPPENSTATISTIK.md)), Texte in acht Sprachen | Bereiche B und C |
+| Rang zwischen den Marken («P62») oder nur der Bereich? `BenchmarkRow.tsx` zeigt heute den Rang | Betreiber |
+| Mängel BW-1 bis BW-3 behoben | Nachprüfung Abnahme |
+| Bereich zum Rang anzeigen ([Statistik](forschung/GRUPPENSTATISTIK.md)), Texte in acht Sprachen liegen bereit | Bereich C |
 
 ## Stand 23.12., 07:00 — Nachtlauf ([Bericht](sprint/berichte/2026-12-23_0700.md))
 

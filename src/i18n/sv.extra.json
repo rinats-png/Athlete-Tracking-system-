@@ -1,4 +1,25 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "Det finns ingen granskad norm för det här testet.",
+      "no_dataset": "Det finns ingen lämplig datamängd för det här testet.",
+      "first": "Det här är din första jämförbara mätning. Utvecklingen syns från och med nästa.",
+      "no_goal": "Du har inte satt något mål för det här testet.",
+      "undefined_measure": "Testet anger inte vad värdet räknar. Två resultat kan därför inte jämföras säkert."
+    },
+    "limit": {
+      "protocol_differs": "Källans protokoll eller grupp skiljer sig från din mätning.",
+      "small_sample": "Liten grupp med bara 30 till 49 personer.",
+      "center_only": "Källan medger bara avståndet till gruppens mitt, ingen rang.",
+      "coarse_rank": "Vid den här gruppstorleken är bara fjärdedelen belagd, ingen exakt rang.",
+      "outside_range": "Ditt värde ligger utanför de belagda värdena. Ingen exakt rang är belagd.",
+      "competition_field": "Jämförelsen gäller bara personer som har deltagit i tävlingar.",
+      "low_source_quality": "Källan är bara begränsat tillförlitlig för en jämförelse.",
+      "machine_read": "Värdena har lästs maskinellt ur källan och har ännu inte kontrollerats av en människa."
+    },
+    "rank": "Rang ungefär {{rank}} av 100, möjligt är {{from}} till {{to}}",
+    "rankNote": "Intervallet tar bara hänsyn till antalet personer i gruppen, inte till variationen i din mätning."
+  },
   "observation": {
     "title": "Observationer",
     "intro": "Siffror som inte är prestation: återhämtning, miljö, sensorer, kropp, screening. De registreras och visas över tid — men bedöms aldrig och räknas aldrig in i prestationsprofilen.",

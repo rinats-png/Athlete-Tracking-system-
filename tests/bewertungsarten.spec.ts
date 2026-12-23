@@ -1,9 +1,10 @@
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { REFERENCES } from '../src/data/references'
 import type { ReferenceEntry } from '../src/data/referenceModel'
-import { comparisonKindsOf, evaluateResult, kindOfEntry, rankInterval, UNDEFINED_MEASURE, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
+import { COMPARISON_LIMITS, comparisonKindsOf, comparisonLimitKey, evaluateResult, evaluationGapKey, kindOfEntry, rankInterval, UNDEFINED_MEASURE, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { withReference } from './referenceFixture'
@@ -47,7 +48,7 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
   test('geprüfte Verteilung bei passendem Protokoll ist eine Norm, mit Stufe', () => {
     const e = mit({})
     const n = erste(e.norm)
-    expect(n.place.percentile).toBeCloseTo(62.5, 5)
+    expect(n.place).toMatchObject({ percentile: null, percentileInterval: null, range: { from: 50, to: 75 } })
     expect(n.level).toBe('good')
     expect(n.limits).toEqual([])
     expect(e.empirical).toEqual({ kind: 'empirical', available: false, reason: 'no_dataset' })
@@ -73,10 +74,10 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
     expect(Array.isArray(e.norm)).toBe(false)
   })
 
-  test('abweichendes Protokoll: Orientierung mit Rang, ohne Stufe', () => {
+  test('abweichendes Protokoll: Orientierung zwischen zwei Marken, ohne Stufe', () => {
     const e = mit({ orientationOnly: true })
     const o = erste(e.orientation)
-    expect(o.place.percentile).toBeCloseTo(62.5, 5)
+    expect(o.place).toMatchObject({ percentile: null, range: { from: 50, to: 75 } })
     expect(o).toMatchObject({ level: null, limits: ['protocol_differs'] })
     expect(e.norm).toMatchObject({ available: false, reason: 'orientation_only' })
   })
@@ -90,17 +91,40 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
     }
   })
 
-  test('Gruppengrössen: 29 nichts, 30 Mittelpunkt, 50 Abstand, 120 Viertel, 200 Rang', () => {
+  test('Gruppengrössen: 29 nichts, 30 Mittelpunkt, 50 Abstand, 120 Viertel, 200 zwischen den Marken', () => {
     expect(mit({ source: quelle(29) }).norm).toMatchObject({ available: false })
-    expect(mit({ source: quelle(null) }).orientation).toMatchObject({ available: false })
-    expect(erste(mit({ source: quelle(30) }).orientation)).toMatchObject({ limits: ['small_sample', 'center_only'], place: { percentFromCenter: null } })
-    expect(erste(mit({ source: quelle(50) }).orientation).place.percentFromCenter).toBeCloseTo(((4.6 - 4.5) / 4.6) * 100, 6)
+    expect(mit({ source: quelle(null) }).norm).toMatchObject({ available: false })
+    expect(erste(mit({ source: quelle(30) }).norm)).toMatchObject({ limits: ['small_sample', 'center_only'], place: { percentFromCenter: null } })
+    expect(erste(mit({ source: quelle(50) }).norm).place.percentFromCenter).toBeCloseTo(((4.6 - 4.5) / 4.6) * 100, 6)
     expect(erste(mit({ source: quelle(120) }).norm)).toMatchObject({ place: { percentile: null, range: { from: 50, to: 75 } }, level: null, limits: ['coarse_rank'] })
-    expect(erste(mit({ source: quelle(200) }).norm).place.percentile).toBeCloseTo(62.5, 5)
+    expect(erste(mit({ source: quelle(200) }, 4.3).norm)).toMatchObject({ place: { percentile: null, range: { from: 75, to: 90 } }, limits: [] })
+    // Genau auf einer Marke steht die Marke der Quelle, mit ihrem Bereich.
+    const marke = erste(mit({ source: quelle(200) }, 4.6).norm).place
+    expect(marke).toMatchObject({ percentile: 50, range: null })
+    expect(marke.percentileInterval![0]).toBeLessThan(50)
   })
 
   test('ausserhalb der belegten Reihe: Bereich, kein Rang', () => {
     expect(erste(mit({}, 3.9).norm)).toMatchObject({ place: { percentile: null, range: { from: 95, to: null } }, level: null, limits: ['outside_range'] })
+  })
+
+  test('die Art hängt an der Quelle, nie an der Zahl der Personen', () => {
+    for (const [e, art] of [[{}, 'norm'], [{ normative: undefined }, 'empirical'], [{ fieldRanking: true, orientationOnly: true }, 'empirical'], [{ orientationOnly: true }, 'orientation']] as const) {
+      for (const n of [30, 60, 150, 250, 5000]) expect(kindOfEntry({ ...VERTEILUNG, quality: 'A', ...e, source: quelle(n) } as ReferenceEntry), `${art} ${n}`).toBe(art)
+    }
+  })
+
+  test('Schlüssel: andere Studie, anderes Geschlecht, Alter, Gewicht oder andere Sorte Zahl heisst anderer Schlüssel', () => {
+    const o = { orientationOnly: true } as const
+    const key = (e: Partial<ReferenceEntry>) => erste(mit({ ...o, ...e }, 4.5, { ...PERSON }).orientation).basisKey
+    const alle = [
+      key({}), key({ source: { ...quelle(500), study: 'Andere Studie' } }), key({ sex: 'all' }), key({ ageMin: 20, ageMax: 29 }),
+      key({ method: 'median', values: undefined, percentileAnchors: undefined, median: 4.6 }), key({ method: 'mean', values: undefined, percentileAnchors: undefined, mean: 4.6 }),
+      key({ source: quelle(60) }), key({ source: quelle(40) }),
+    ]
+    // Der reine Median und die Verteilung unter 120 Personen zeigen dieselbe Sorte Zahl: Abstand zum Median.
+    expect(alle[6]).toBe(alle[4])
+    expect(new Set(alle).size).toBe(alle.length - 1)
   })
 
   test('zwei Gruppen verschiedener Art stehen nebeneinander und teilen keinen Schlüssel', () => {
@@ -171,6 +195,19 @@ test.describe('Persönliche Entwicklung', () => {
     expect(besser).toMatchObject({ strength: 'judged', assessment: { reliable: { verdict: 'better' } } })
   })
 
+  test('Netz: Urteil gegen den Ausgangswert mit Zeitraum, ein Schlüssel für alle Tests, keine Einheit', () => {
+    const d = stand([4.5, 4.52, 4.49, 4.51, 4.2])
+    if (!d.available) throw new Error(d.reason)
+    expect(d.net).toEqual({ key: 'development|own_baseline', verdict: 'better', from: new Date(START).toISOString(), to: new Date(START + 120 * DAY).toISOString(), days: 120 })
+    const cmj = werte(reihe(CMJ, [40, 40.5, 39.8, 40.2, 46])).development
+    if (!cmj.available) throw new Error(cmj.reason)
+    expect(cmj.net!.key).toBe(d.net!.key)
+    expect(cmj.basisKey).not.toBe(d.basisKey)
+    // Zwei Messungen: noch kein Messfehler, also offen statt besser.
+    const zwei = stand([4.5, 4.2])
+    expect(zwei.available && zwei.net!.verdict).toBe('unknown_error')
+  })
+
   test('ohne Wert keine Entwicklung und kein Ziel', () => {
     expect(werte([ergebnis(LEER, null)], { goal: 4 })).toMatchObject({ development: { reason: 'no_value' }, goal: { reason: 'no_value' } })
   })
@@ -203,6 +240,17 @@ test.describe('Individuelle Zielerreichung', () => {
     expect(ziel([...vorher, 4.5], 4)).toMatchObject({ progress: { reached: false }, certainty: 'clear' })
   })
 
+  test('Netz: Anteil des eigenen Wegs, 100 nur wenn erreicht, null ohne Weg', () => {
+    const netz = (zeiten: number[], goal: number, slug = LEER) => { const g = ziel(zeiten, goal, slug); return g.available ? g.net : g.reason }
+    expect(netz([5, 4.75], 4.5)).toEqual({ key: 'goal|own_path_share', percent: 50 })
+    expect(netz([20, 30], 40, CMJ)).toEqual({ key: 'goal|own_path_share', percent: 50 })
+    expect(netz([5, 5.2], 4.5)).toMatchObject({ percent: 0 })
+    expect(netz([5, 4.4], 4.5)).toMatchObject({ percent: 100 })
+    expect(netz([5000, 4001], 4000)).toMatchObject({ percent: 99 })
+    expect(netz([5], 4.5)).toBeNull()
+    expect(netz([4.4, 4.3], 4.5)).toBeNull()
+  })
+
   test('mehr ist besser: dieselbe Regel in die andere Richtung', () => {
     expect(ziel([40, 40.5, 39.8, 40.2, 46], 42, CMJ)).toMatchObject({ progress: { reached: true, percent: 100 }, certainty: 'clear' })
     expect(ziel([40, 40.5, 39.8, 40.2, 40], 46, CMJ)).toMatchObject({ progress: { reached: false }, certainty: 'clear' })
@@ -215,6 +263,7 @@ test.describe('Bestand', () => {
       const kind = kindOfEntry(e)
       if (kind === 'norm') expect(e.orientationOnly, e.id).toBeFalsy()
       if (kind !== 'orientation') expect(['percentiles', 'bands'], e.id).toContain(e.method)
+      if (e.fieldRanking && kind) expect(kind, e.id).toBe('empirical')
       if (kind === 'empirical' && e.orientationOnly) expect(e.fieldRanking, e.id).toBe(true)
     }
   })
@@ -231,6 +280,22 @@ test.describe('Bestand', () => {
       }
       expect(comparisonKindsOf(slug).length).toBeLessThanOrEqual(3)
     }
+  })
+
+  test('Gründe und Einschränkungen des Fremdvergleichs haben Texte in allen 8 Sprachen', () => {
+    for (const lang of ['de', 'en', 'fr', 'es', 'sv', 'da', 'nb', 'nl']) {
+      const lesen = (datei: string) => JSON.parse(readFileSync(`src/i18n/${datei}.json`, 'utf8'))
+      const [kern, extra] = [lesen(lang), lesen(`${lang}.extra`)]
+      const text = (key: string) => key.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], key.startsWith('evaluation.') ? extra : kern)
+      const keys = [
+        ...COMPARISON_LIMITS.map((l) => comparisonLimitKey(l)!),
+        ...(['no_norm', 'no_dataset', 'first', 'no_goal', 'undefined_measure', 'no_reference', 'license_pending'] as const).map((g) => evaluationGapKey(LEER, g)),
+        'evaluation.rank', 'evaluation.rankNote',
+      ]
+      for (const k of keys) expect(typeof text(k), `${lang}: ${k}`).toBe('string')
+      for (const v of ['{{rank}}', '{{from}}', '{{to}}']) expect(text('evaluation.rank'), lang).toContain(v)
+    }
+    expect(comparisonLimitKey('within_noise')).toBeNull()
   })
 
   test('die Übersicht je Test passt zum Code (npm run status:auswertungen -- --stand)', () => {
