@@ -4,7 +4,7 @@ Stand: 23. Dezember 2026. Für die nächste Sitzung, die als einzige am Abgleich
 
 | Zweig | Inhalt | Zustand |
 |---|---|---|
-| `cloud/p0-a2` (`34e9f059`) | Migration ohne den Fund TR1 | Nachprüfung durch die Fremdprüfung steht aus |
+| `cloud/p0-a2` (`34e9f059`) | Migration ohne den Fund TR1 | von der Fremdprüfung am lokalen Stapel nachgeprüft: TR1 behoben, kein bekannter Mangel der Migration mehr |
 | `cloud/p0-a2-einbau` | darüber die Tagesregel in der App, Schema 54 | eingebaut und geprüft, siehe unten; Fremdprüfung steht aus; **nicht ausliefern** |
 
 ## Erledigt: Auftrag 1, Tagesregel
@@ -53,9 +53,22 @@ Quelle: `docs/sprint/FREMDPRUEFUNG-P0.md` auf `cloud/abnahme-abgleich`. Die erst
 
 Danach: der Einbau am echten Stapel mit zwei Geräten, und das Zusammenführen mit `cloud/b-kontosicht` (Textkonflikte in `sync.ts` und `AppDataProvider.tsx`).
 
+### Von der Koordination nachgereicht
+
+Reihenfolge der Koordination: L1c, S1a, H1/H1b, danach `tag-abbruch` und Team 20b/21.
+
+- **L1c:** Gerät 2 leert sich auch ohne Migration B still (E8, 2 von 2). Dazu KL-d: Ein hängendes Schreiben landet nach halber Löschung noch am Server.
+- **`tag-abbruch`** («nach dem Ankommen, erst geantwortet, local, Kennung A»): auf `e850eea8` 5 von 5 rot, also kein Zufall.
+- **Drei fehlende Prüffälle** (eingebaute Fehler, die keiner bemerkt): J, alte Gesundheitsangaben aus einer offenen Frage dürfen nach einem Widerruf wieder ins Konto (am wichtigsten); A, ein Eintrag ohne Löschmarke wird im Konto gelöscht; F, die Behandlung halb gesendeter Läufe entfällt.
+- **426 beim Lesen** (SRV-1, Nr. 10): Eine vorgemerkte Löschung muss trotzdem gesendet werden.
+- **Migration B** (`990d8d98`): Ein PATCH über mehrere Gesundheitseinträge kann sich mit `delete_person` verklemmen. Nachrangig.
+- **`stapel.sh`:** zusätzlich eine Firewall-Regel, die das Stapelnetz nach aussen sperrt (ein `--internal`-Netz veröffentlicht keine Ports).
+- **`cloud/p0-kontowechsel` (`8298126d`):** `this.check()` nach dem zweiten gescheiterten `put()` passt zu diesem Stand; nur gelesen, nicht zusammen gelaufen.
+- Startwerte 9400115 und 9400290 (Tagebuchtag verschwindet) sind mit dem Einbau grün.
+
 ## Einspielen
 
-Die Migration `20261223100000_series_day_lists.sql` kommt **vor** der App-Fassung, die sie braucht, erst nach der Nachprüfung und nur nach Freigabe des Betreibers.
+Die Migration `20261223100000_series_day_lists.sql` kommt **vor** der App-Fassung, die sie braucht, erst nach der Nachprüfung des Einbaus und nur nach Freigabe des Betreibers. Von der Fremdprüfung noch verlangt: ein echter Teambestand mit Widerruf und die ausgelieferte Fassung am Stapel.
 
 ## Vorsicht am lokalen Stapel
 

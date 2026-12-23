@@ -11,7 +11,7 @@ Stand: 23. Dezember 2026
 
 Nur gegen den nachgestellten Server, ein lokales Postgres und den lokalen Stapel geprüft: **keine Abnahme**. Übergabe mit allen Zahlen: [sync/UEBERGABE-P0-A2.md](sync/UEBERGABE-P0-A2.md).
 
-- **Wartet auf die Fremdprüfung:** die Tagesregel in der App (Schema 54) und die Migration `20261223100000_series_day_lists.sql` samt Behebung von TR1. **Bis dahin nichts ausliefern und nichts einspielen.** Danach die Migration vor der App, nur nach Freigabe des Betreibers.
+- **Wartet auf die Fremdprüfung:** die Tagesregel in der App (Schema 54). Die Migration `20261223100000_series_day_lists.sql` hat sie nachgeprüft, TR1 ist behoben. **Bis dahin nichts ausliefern und nichts einspielen.** Danach die Migration vor der App, nur nach Freigabe des Betreibers.
 - Behoben: Ein Gerät setzte in 91 von 903 Abfolgen einen Tagebuchwert still zurück ([sync/RESTE-STUFE1.md](sync/RESTE-STUFE1.md)).
 - **Offen, hoch, heute möglicher Verlust, noch nicht begonnen:** S1a (Person anderswo gelöscht: Körperwert mit offener Frage still weg), H1 (Gesundheitseintrag nach verlorener Antwort still weg), L1c (halbe Kontolöschung leert das zweite Gerät still).
 - **Offen:** Ein Körperwert kann bei Störungen still verloren gehen (auch schon vor dem Einbau); Körperwerte brauchen die Tagesregel als eigenen Schritt.
