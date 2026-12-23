@@ -200,7 +200,6 @@ test('E-06 Reihenfolge und Pause im Supersatz gegen eigenen Rundenlauf', () => {
 })
 
 test('E-22 Supersatz nach dem Lösen der mittleren Übung (M-E02)', () => {
-  test.fail(true, 'Mangel M-E02: getrennter Supersatz schiebt die Zwischenübung ohne Pause in die letzte Runde')
   // drei verbundene Übungen, die mittlere gelöst: 0 und 2 bleiben ein Paar (A, –, A), je 3 Sätze
   const res = toggleSupersetWithPrevious(blockOf(['A', 'A', 'A']), 's', 1, 'now')
   expect(res.ok).toBe(true)
@@ -236,7 +235,6 @@ test('E-07 Verbinden und Lösen', () => {
 })
 
 test('E-08 Verbinden nach oben behält den Partner darunter (M-E01)', () => {
-  test.fail(true, 'Mangel M-E01: Verbinden löst den bestehenden Supersatz mit der Übung darunter')
   // Übungen 1 und 2 sind verbunden; Übung 1 wird zusätzlich mit Übung 0 verbunden
   const res = toggleSupersetWithPrevious(blockOf([undefined, 'A', 'A']), 's', 1, 'now')
   expect(res.ok).toBe(true)

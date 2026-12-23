@@ -132,6 +132,8 @@ export function radarProfile(
   const axisIds = axisIdsFor(disciplineId)
   const cutoff = new Date(asOf)
   cutoff.setMonth(cutoff.getMonth() - RADAR_WINDOW_MONTHS)
+  // Gibt es den Tag im Zielmonat nicht (31. August → Februar), gilt dessen letzter Tag.
+  if (cutoff.getDate() !== asOf.getDate()) cutoff.setDate(0)
 
   const all = toMeasurements(results, axisIds).filter((m) => new Date(m.performedAt) <= asOf)
 

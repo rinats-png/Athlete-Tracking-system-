@@ -602,6 +602,7 @@
     "outlier": "Avvikare",
     "unknownTest": "Testet finns inte i katalogen",
     "noScore": "Inget användbart värde",
+    "cssOrder": "Tiden på 400 m är mindre än dubbla tiden på 200 m. Då var en av de två sträckorna inte maximal, och det finns inget tröskeltempo.",
     "noBodyWeight": "Ingen kroppsvikt registrerad — relativ styrka kan inte beräknas",
     "noBenchmarkContext": "Kön eller ålder saknas — ingen percentiljämförelse möjlig",
     "submaximal": "RPE under 8: inte utfört till max",

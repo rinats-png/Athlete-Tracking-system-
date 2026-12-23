@@ -58,7 +58,7 @@ export const EXTENDED_TESTS: TestBlueprint[] = [
       // Eine 400er-Zeit unter dem Doppelten der 200er-Zeit ist physikalisch
       // möglich (Wende, Start), aber dann misst der Test nichts: die
       // Rechnung setzt voraus, dass die längere Strecke langsamer war.
-      if (pace <= 0) return
+      if (pace <= 0 || t400 < 2 * t200) return
       put('css_pace_s_100m', pace)
       put('css_speed_m_s', 100 / pace)
     },

@@ -84,6 +84,8 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
 
 /** Critical-Speed-Test: warum ein Lauf nicht zählt oder kein Wert entsteht. */
 function criticalRunReasons(result: StoredResult): string[] {
+  const { time200S, time400S } = result.values
+  if (result.testSlug === 'swim_css_test' && time400S < 2 * time200S) return ['quality.cssOrder']
   if (result.testSlug !== 'critical_speed_run') return []
   const runs = [1, 2, 3].flatMap((i) => {
     const meters = result.values[`run${i}DistanceM`]

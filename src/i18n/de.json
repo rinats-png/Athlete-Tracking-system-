@@ -602,6 +602,7 @@
     "outlier": "Ausreisser",
     "unknownTest": "Test nicht im Katalog",
     "noScore": "Kein auswertbarer Wert",
+    "cssOrder": "Die 400-m-Zeit liegt unter dem Doppelten der 200-m-Zeit. Dann war eine der beiden Strecken nicht maximal, und es gibt kein Schwellentempo.",
     "noBodyWeight": "Kein Körpergewicht hinterlegt — Relativkraft nicht berechenbar",
     "noBenchmarkContext": "Geschlecht oder Alter fehlt — kein Perzentilvergleich möglich",
     "submaximal": "RPE unter 8: nicht ausbelastet",
