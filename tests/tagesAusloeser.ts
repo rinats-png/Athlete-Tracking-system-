@@ -2,8 +2,8 @@ import { FOREIGN, LISTS, dayFields, derivedId, isSensitiveKey, listsOfRow, type 
 import type { Entry } from '../src/domain/syncRecords'
 
 /**
- * Der Auslöser `athlete_series_day_lists`, nachgebaut für Modell und Prüfserver. Massgeblich ist die Migration;
- * `tests/tagesAusloeser.spec.ts` vergleicht beide an einem lokalen Postgres mit Zufallseingaben.
+ * Der Auslöser `athlete_series_tagesregel`, nachgebaut für Modell und Prüfserver. Massgeblich ist die Migration;
+ * `tests/tagesregel-postgres.spec.ts` vergleicht beide an einem lokalen Postgres mit Zufallseingaben.
  */
 export interface SeriesVersion { payload: Entry; deleted: boolean; device: string; revision: number }
 

@@ -14,6 +14,7 @@ Nur gegen den nachgestellten Server und ein lokales Postgres geprüft: **keine A
 - Behoben, wartet auf die Fremdprüfung: Zwei Geräte tragen am selben Tag verschiedene Gewichte ein, bei einem bleibt die Antwort des Servers aus, auf dem anderen wählt jemand «hier». Danach stand der Tag still leer. Suche der Fremdprüfung mit Tiefe 3: 5394 Abfolgen, davon 0 mit diesem Fehler.
 - **Offen, stiller Verlust möglich:** War der Tag schon gemeinsam bekannt, setzt ein Gerät in 91 von 903 Abfolgen einen Wert still zurück ([sync/RESTE-STUFE1.md](sync/RESTE-STUFE1.md)). Das löst erst die Tagesregel.
 - Tagesregel (je Feld: was gilt, was abgelöst ist) **durchgerechnet, noch nicht in die App eingebaut**: [sync/TAGESREGEL.md](sync/TAGESREGEL.md). Die Migration `20261223100000_series_day_lists.sql` ist geschrieben und nur lokal gelaufen. Sie muss vor der App-Fassung eingespielt sein, die sie braucht. **Einspielen nur nach Freigabe.**
+- Einbau in die App: angefangen auf `cloud/p0-a2-einbau`, an nichts angeschlossen und ungeprüft; **nicht ausliefern**. Die Sitzung ist übergeben, eine Nachfolge führt weiter: [sync/UEBERGABE-P0-A2.md](sync/UEBERGABE-P0-A2.md).
 
 ## Stand 23.12., mittags — Widerruf und offene Rückfragen im Abgleich (Zweig `cloud/p0-nachtrag`)
 
