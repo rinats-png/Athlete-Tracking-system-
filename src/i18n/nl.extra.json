@@ -7305,12 +7305,10 @@
     "option": {
       "population": "Vergelijking",
       "development": "Ontwikkeling",
-      "goal": "Doelen",
-      "personal_best": "Record"
+      "goal": "Doelen"
     },
     "against": {
       "population": "Ten opzichte van een onderbouwde vergelijkingsgroep",
-      "personal_best": "Ten opzichte van je eigen record",
       "development": "Ten opzichte van je eigen beginwaarde",
       "goal": "Ten opzichte van je eigen doelen"
     },

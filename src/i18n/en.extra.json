@@ -7305,12 +7305,10 @@
     "option": {
       "population": "Comparison",
       "development": "Progress",
-      "goal": "Goals",
-      "personal_best": "Best"
+      "goal": "Goals"
     },
     "against": {
       "population": "Against a documented comparison group",
-      "personal_best": "Against your own best",
       "development": "Against your own starting value",
       "goal": "Against your own goals"
     },

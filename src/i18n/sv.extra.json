@@ -7305,12 +7305,10 @@
     "option": {
       "population": "Jämförelse",
       "development": "Utveckling",
-      "goal": "Mål",
-      "personal_best": "Bästa"
+      "goal": "Mål"
     },
     "against": {
       "population": "Mot en dokumenterad jämförelsegrupp",
-      "personal_best": "Mot ditt eget personbästa",
       "development": "Mot ditt eget utgångsvärde",
       "goal": "Mot dina egna mål"
     },

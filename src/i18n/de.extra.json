@@ -7305,12 +7305,10 @@
     "option": {
       "population": "Vergleich",
       "development": "Entwicklung",
-      "goal": "Ziele",
-      "personal_best": "Bestwert"
+      "goal": "Ziele"
     },
     "against": {
       "population": "Gegen eine belegte Vergleichsgruppe",
-      "personal_best": "Gegen deine eigene Bestleistung",
       "development": "Gegen deinen eigenen Ausgangswert",
       "goal": "Gegen deine eigenen Ziele"
     },

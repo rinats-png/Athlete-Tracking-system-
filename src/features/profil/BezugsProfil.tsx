@@ -30,7 +30,7 @@ export function BezugsProfil({ className }: { className?: string }) {
 
   return (
     <Panel className={className} data-testid="bezugs-profil">
-      <PanelHeader title={t('profilBezug.title')} subtitle={t(`profilBezug.against.${bezug}`)} />
+      <PanelHeader title={t('profilBezug.title')} subtitle={bezug === 'personal_best' ? t('radar.modePersonalBest') : t(`profilBezug.against.${bezug}`)} />
       <div className="px-4 pt-3">
         <SegmentedControl<Bezug>
           label={t('profilBezug.choose')}
@@ -40,7 +40,7 @@ export function BezugsProfil({ className }: { className?: string }) {
             { value: 'population', label: t('profilBezug.option.population') },
             { value: 'development', label: t('profilBezug.option.development') },
             { value: 'goal', label: t('profilBezug.option.goal') },
-            { value: 'personal_best', label: t('profilBezug.option.personal_best') },
+            { value: 'personal_best', label: t('radar.personalBest') },
           ]}
         />
       </div>

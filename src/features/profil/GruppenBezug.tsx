@@ -23,9 +23,8 @@ const SIGN: Record<AxisDevelopment, string> = { worse: '−', within_noise: '=',
 export function GruppenBezug({ athletes, children }: { athletes: StoredAthlete[]; children: ReactNode }) {
   const { t } = useTranslation()
   const groups = groupHeatmap(athletes)
-  const compares = groups.some((g) => g.cells.some((c) => c.score != null))
-  const [chosen, setChosen] = useState<GroupBasis | null>(null)
-  const basis = chosen ?? (compares ? 'population' : 'development')
+  // Vorgewählt bleibt die Vergleichstabelle: Namenssuche, CSV und Nachweis hängen an ihr.
+  const [basis, setBasis] = useState<GroupBasis>('population')
 
   return (
     <div data-testid="gruppen-bezug">
@@ -33,7 +32,7 @@ export function GruppenBezug({ athletes, children }: { athletes: StoredAthlete[]
         className="mb-3"
         label={t('profilBezug.choose')}
         value={basis}
-        onChange={setChosen}
+        onChange={setBasis}
         options={[
           { value: 'population', label: t('profilBezug.option.population') },
           { value: 'development', label: t('profilBezug.option.development') },

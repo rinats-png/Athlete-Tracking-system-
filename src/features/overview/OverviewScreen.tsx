@@ -225,11 +225,9 @@ export function OverviewScreen() {
        * Rahmen). Beides sagt nicht, WAS zu tun ist — §81.
        */}
       <div className="mb-4 grid gap-4 md:grid-cols-2 md:items-start">
-        {gap.ranked.length > 0 ? (
-          <LeverPanel gap={gap} compact className="rise" style={{ ['--rise-delay' as string]: '520ms' }} />
-        ) : (
-          <Suspense fallback={null}><Schwerpunkte compact /></Suspense>
-        )}
+        <LeverPanel gap={gap} compact className="rise" style={{ ['--rise-delay' as string]: '520ms' }} />
+        {/* Kann der Fremdvergleich nichts reihen, stehen die eigenen Schwerpunkte dabei. */}
+        {gap.ranked.length === 0 && <Suspense fallback={null}><Schwerpunkte compact /></Suspense>}
         <Suspense fallback={null}>
           <CompetitionPanel data={data} className="rise" style={{ ['--rise-delay' as string]: '600ms' }} />
         </Suspense>

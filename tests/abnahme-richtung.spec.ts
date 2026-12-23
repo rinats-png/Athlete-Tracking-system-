@@ -202,6 +202,8 @@ test.describe('A04 Oberfläche', () => {
         await expect(main.locator('svg[role=img][aria-label^="Leistungsprofil"]')).toHaveCount(0)
         return
       }
+      // Ohne Fremdvergleich beginnt das Profil bei der Entwicklung; die Aussage zur Bevölkerung steht unter «Vergleich».
+      await main.getByRole('radio', { name: 'Vergleich' }).click()
       await expect(main.getByTestId('radar-none').first()).toBeVisible()
       await expect(main).toContainText('0 von 6 Achsen belegt')
       await main.getByRole('radio', { name: 'Bestleistung' }).or(main.getByRole('button', { name: 'Bestleistung', exact: true })).first().click()

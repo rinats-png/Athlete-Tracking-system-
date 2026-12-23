@@ -14,7 +14,7 @@ Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppe
 | Offen | Wartet auf |
 |---|---|
 | Einbau (`831f2a03`) mit dem gemeinsamen Zweig des neuen Erscheinungsbilds zusammenführen | Sitzung Design (Zweig und Commit) |
-| Übersicht: die Kugel zeichnet ohne jede Referenz eine gefüllte Fläche | Sitzung Design, Koordination |
+| Übersicht: die Kugel zeichnet ohne Referenz eine Fläche; entfällt mit dem neuen Erscheinungsbild, sonst vorher beheben | Koordination |
 | Trainerliste, Export, Teilbild und Trainingsschwerpunkte zeigen ohne Einstufung weiter nichts | Koordination |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 

@@ -29,7 +29,8 @@ dem Code gelesen, nicht am Bildschirm nachgeprüft.
 
 **Eine Ansicht, eine Bezugsgrösse.** Der Mensch wählt: Vergleich, Entwicklung,
 Ziele, Bestwert. Die gewählte Grösse steht als Satz über der Grafik. Ohne
-Fremdvergleich ist «Entwicklung» vorausgewählt.
+Fremdvergleich ist im Profil «Entwicklung» vorausgewählt; die Gruppenansicht
+beginnt beim Vergleich, weil Namenssuche, CSV und Nachweis an ihrer Tabelle hängen.
 
 **Netz ohne Fläche.** Jede Achse ist eine eigene Speiche. Entwicklung und Ziele
 verbinden die Achsen nicht, weil jede aus anderen Tests stammt. Nicht gemessen
@@ -57,12 +58,12 @@ als eine andere oder als bei anderen Menschen.
 **Gruppe.** Jede Person gegen ihren Ausgangswert und ihre Ziele. Die Fusszeile
 zählt Rückschritte und erreichte Ziele mit Nenner. Kein Vergleich untereinander.
 
-**Schnittstellen.** Fremdvergleich und Zielstand kommen aus den vorhandenen
-Modulen; die Einschätzung «Abstand zum Ziel kleiner als die Schwankung» aus
-`domain/evaluation.ts`. `evaluation.ts` beurteilt Entwicklung gegen die vorige
-Messung, diese Ansicht gegen den Ausgangswert (`baselineComparisons`). Beides
-ist richtig, beantwortet aber verschiedene Fragen; die Ansicht nennt ihre.
-`domain/profilBezug.ts` ordnet nur, sie rechnet nicht selbst.
+**Schnittstellen.** Das Urteil gegen den Ausgangswert und die Einschätzung
+«Abstand zum Ziel kleiner als die Schwankung» kommen aus `domain/evaluation.ts`,
+der Zielstand aus `goalProgress`. `domain/profilBezug.ts` ordnet nur den Achsen
+zu, es rechnet nicht selbst. Jede Achse nennt ihren Zeitraum, weil jede einen
+anderen Ausgangstag haben kann. Ein Ziel, das schon die erste Messung erfüllte,
+heisst nicht «erreicht».
 
 ## 3. Einbau in die Bildschirme
 
@@ -74,7 +75,7 @@ umgebaut werden: Beim Zusammenführen sind dort Konflikte zu erwarten.
 |---|---|
 | `PerformanceScreen` | `<BezugsProfil />` ersetzt Netz und Umschalter; `<Schwerpunkte />` nach den vier Karten |
 | `AnalysisHome` | `<Schwerpunkte />` nach «analysis-potential» |
-| `OverviewScreen` | `<Schwerpunkte kompakt />` am Platz des Hebels, nur wenn der Fremdvergleich nichts reiht |
+| `OverviewScreen` | `<Schwerpunkte kompakt />` unter dem Hebel, nur wenn der Fremdvergleich nichts reiht |
 | `ReportScreen` | `<BezugsBericht />` nach dem Netz, nur ohne Einstufung |
 | `GroupHeatmapScreen` | `<GruppenBezug athletes={athletes}>` um die Tabellen |
 
@@ -84,18 +85,21 @@ Die neuen Texte stehen nur in den `*.extra.json`, nicht im Startpaket.
 
 `tests/profil-bezug.spec.ts`: Entwicklung, Ziele,
 Tastatur, Schwerpunkte, Bericht, Gruppe, 320 px in allen Sprachen für das
-Profil und auf Deutsch für Analyse, Übersicht, Bericht und Gruppe, axe in hell
-und dunkel für Profil und Gruppe. Bilder vorher und nachher mit
+Profil und auf Deutsch für Analyse, Übersicht, Bericht und Gruppe, doppelte
+Schrift bei 320 px für Profil und Gruppe, axe in hell und dunkel für das
+Profil, in dunkel für die Gruppe. Bilder vorher und nachher mit
 `PROFIL_BILDER=<Verzeichnis>`. Nicht geprüft: Ausdruck auf Papier,
 Bildschirmleser, echtes Gerät, Muttersprachler.
 
 ## 5. Offen
 
-- **Übersicht, Kugel:** Ohne jede Referenz zeichnet `PerformanceOrb` eine
-  gefüllte Fläche durch Achsen ohne Wert. Das sieht wie ein gleichmässiges
-  Profil aus und widerspricht «fehlende Achsen sichtbar fehlend, keine Fläche».
-  Die offenen Knoten allein tragen das nicht. Vorschlag: ohne eingestufte Achse
-  keinen Weg zeichnen. Gehört mit dem neuen Erscheinungsbild abgestimmt.
+- **Übersicht, Kugel:** `PerformanceOrb` zeichnet ohne jede Referenz eine
+  gefüllte Fläche. Im neuen Erscheinungsbild (`cloud/s-design-konto`) ist die
+  Datei gelöscht, deshalb hier nicht geändert. Wird `cloud/integration` vorher
+  allein ausgeliefert, muss es dort behoben werden.
+- Zusammenführung: zuerst das neue Erscheinungsbild, dann `b-bewertung`,
+  `b-entwicklung` und dieser Zweig. Der Einbau ist auf den neuen Bildschirmen
+  von Hand nachzuziehen, vor allem Übersicht und Hebel.
 - Trainerliste, Export, Teilbild, Trainingsschwerpunkte: siehe Tabelle 1.
 - Im Bericht tragen die zwei neuen Abschnitte keine Nummer wie die übrigen.
 - `profilBezug`-Texte sind nicht muttersprachlich geprüft.

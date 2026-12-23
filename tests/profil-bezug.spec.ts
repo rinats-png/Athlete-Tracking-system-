@@ -156,6 +156,7 @@ test.describe('Profil ohne Fremdvergleich', () => {
     await seed(page, { coach: true })
     await open(page, '/trainer/heatmap')
     const view = page.getByTestId('gruppen-bezug')
+    await expect(view.getByRole('radio', { name: 'Vergleich' })).toHaveAttribute('aria-checked', 'true')
     await view.getByRole('radio', { name: 'Entwicklung' }).click()
     await expect(view.getByTestId('bezug-basis')).toContainText('eigenen Ausgangswert')
     await expect(view.getByTestId('gruppe-fuss')).toContainText('/ 2')

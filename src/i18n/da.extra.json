@@ -7305,12 +7305,10 @@
     "option": {
       "population": "Sammenligning",
       "development": "Udvikling",
-      "goal": "Mål",
-      "personal_best": "Bedste"
+      "goal": "Mål"
     },
     "against": {
       "population": "Mod en dokumenteret sammenligningsgruppe",
-      "personal_best": "Mod din egen bedste præstation",
       "development": "Mod din egen udgangsværdi",
       "goal": "Mod dine egne mål"
     },
