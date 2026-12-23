@@ -63,6 +63,23 @@ export function departed(gone: Gone, before: StoredData, after: StoredData, bare
   return { people, shown: null, unsure: clear ? null : active.id, last }
 }
 
+/** Trägt den Bestand, auf dem eine verspätete Eingabe rechnet, und wen er wirklich zeigt. */
+const SHOWN = Symbol('gezeigt')
+type Borrowed = StoredData & { [SHOWN]?: string }
+
+/**
+ * Eine Eingabe, die für `id` begonnen hat und erst fertig wird, nachdem der
+ * Bildschirm schon jemand anderen zeigt (eine Datei wird noch gelesen, eine
+ * Antwort steht noch aus). Sie gehört weiter `id`; die Anzeige bleibt, wo sie ist.
+ */
+export const begunFor = (store: StoredData, id: string): StoredData => ({ ...store, activeAthleteId: id, [SHOWN]: store.activeAthleteId }) as Borrowed
+
+/** Vor dem Schreiben: wieder die Person wählen, die der Reiter zeigt. */
+export function handedBack(next: StoredData): StoredData {
+  const { [SHOWN]: shown, ...rest } = next as Borrowed
+  return shown === undefined ? next : { ...rest, activeAthleteId: shown }
+}
+
 /** Der Bestand, wie ihn dieser Reiter zeigt: mit der Person, die er noch zeigt. */
 export function shownStore(store: StoredData, gone: Gone): StoredData {
   const person = gone.people.find((p) => p.id === gone.shown)

@@ -88,7 +88,7 @@ import { storedUser } from '@/lib/supabase/session'
 import { dropUnsent, forgetUnsent, setAside } from './unsent'
 import { handOverActiveWorkout, readActiveWorkout, workoutPerson, writeActiveWorkout } from '@/lib/activeWorkout'
 import { loadKeep, useForeignStore, withoutPrivate, type Foreign, type Refused } from './foreignStore'
-import { NOBODY, aimedStore, departed, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
+import { NOBODY, aimedStore, begunFor, departed, handedBack, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
@@ -637,11 +637,28 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
     return storeRef.current
   }, [adoptExternal])
 
-  /** Der Stand, auf dem eine Eingabe rechnet: auch mit denen, die es im Bestand nicht mehr gibt. */
-  const aimed = useCallback(() => {
+  /** Der Stand, auf dem eine Handlung rechnet: auch mit denen, die es im Bestand nicht mehr gibt. */
+  const everyone = useCallback(() => {
     const now = latest()
     return aimedStore(now, goneRef.current)
   }, [latest])
+  /** Wen dieser Reiter gerade zeigt, und wen er zeigte, als eine Handlung ihre Aktionen bekam. */
+  const drawnFor = useRef('')
+  const begunBy = shownStore(open, gone).activeAthleteId
+  /**
+   * Dasselbe für eine Eingabe in die gewählte Person. Wird eine Handlung erst
+   * fertig, nachdem der Reiter schon jemand anderen zeigt, rechnet sie weiter
+   * für die Person, für die sie begonnen hat. Hier, an der einen Stelle vor dem
+   * Schreiben, und nicht an jedem Weg, auf dem die Person wechseln kann.
+   */
+  const aimed = useCallback(() => {
+    const now = everyone()
+    if (begunBy === drawnFor.current || begunBy === now.activeAthleteId) return now
+    if (now.athletes.some((a) => a.id === begunBy)) return begunFor(now, begunBy)
+    // Hier gelöscht, während es noch lief: es wird eine Sicherung, kein Eintrag bei jemand anderem.
+    setGone(withPerson(goneRef.current, begunBy))
+    return begunFor(everyone(), begunBy)
+  }, [everyone, begunBy, setGone])
   /** Für wen eine laufende Einheit gespeichert wird: für den, mit dem sie begonnen hat. */
   const traineeOf = useCallback((id: string | undefined): string => {
     if (!id) return aimed().activeAthleteId
@@ -769,7 +786,8 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
   /** Zählt Schreibvorgänge, damit ein spät fertiger Rückfall keine veraltete Marke setzt. */
   const writeGen = useRef(0)
   const commitStore = useCallback(
-    (next: StoredData, options?: { plain: true; bare?: boolean }): boolean => {
+    (wanted: StoredData, options?: { plain: true; bare?: boolean }): boolean => {
+      let next = handedBack(wanted)
       // Die eine Stelle, an der jeder Schreibweg vorbeikommt: in den Bestand
       // eines anderen Kontos schreibt niemand (`foreignStore.ts`). Der Abgleich
       // prüft selbst, für wen er läuft, und hat nichts zu sichern.
@@ -867,6 +885,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
   const shownHealth = useMemo(() => ownHealth && withoutHeld(ownHealth), [ownHealth])
   // Beim Zeichnen, nicht danach: ein Bildschirm kann sofort beim Öffnen eine Einheit beginnen.
   workoutPerson(active.id)
+  drawnFor.current = begunBy
 
   const data: AthleteData = useMemo(
     () => ({
@@ -1031,13 +1050,13 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
       mode,
       data,
       role: store.role,
-      setRole: (role) => commitStore({ ...aimed(), role }),
+      setRole: (role) => commitStore({ ...everyone(), role }),
       athletes: athletesView,
       activeAthleteId: active.id,
       switchAthlete: (id) => {
         if (stored.athletes.some((a) => a.id === id)) {
           settle()
-          commitStore({ ...aimed(), activeAthleteId: id })
+          commitStore({ ...everyone(), activeAthleteId: id })
         }
       },
       switchArea: (area) => {
@@ -1066,7 +1085,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
         // Der jeweils letzte geschriebene Stand, nicht der zuletzt
         // gerenderte: zwei Athleten kurz hintereinander angelegt, und der
         // erste wäre sonst wieder weg.
-        const source = aimed()
+        const source = everyone()
         const athlete = coachedAthlete(name)
         if (activate) settle()
         // Ein neu angelegter Athlet wird sofort der aktive: alles andere wäre
@@ -1081,14 +1100,14 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
       // Mehrfachaufnahme: EIN Schreibvorgang, der aktive Athlet bleibt.
       addAthletes: (names, disciplineId) => {
         if (names.length === 0) return 0
-        const source = aimed()
+        const source = everyone()
         commitStore({ ...source, athletes: [...source.athletes, ...names.map((name) => coachedAthlete(name, disciplineId))] })
         return names.length
       },
       renameAthlete: (id, name) =>
         commitStore({
-          ...aimed(),
-          athletes: aimed().athletes.map((a) =>
+          ...everyone(),
+          athletes: everyone().athletes.map((a) =>
             a.id === id ? { ...a, name: name.slice(0, 120) } : a,
           ),
         }),
@@ -1492,14 +1511,14 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
       },
       setConsent: (id, consent) =>
         commitStore({
-          ...aimed(),
-          athletes: aimed().athletes.map((a) => (a.id === id ? { ...a, consent } : a)),
+          ...everyone(),
+          athletes: everyone().athletes.map((a) => (a.id === id ? { ...a, consent } : a)),
         }),
       archiveAthlete: (id, archived) => {
         const remaining = store.athletes.filter((a) => a.id !== id && !a.archived)
         commitStore({
-          ...aimed(),
-          athletes: aimed().athletes.map((a) => (a.id === id ? { ...a, archived } : a)),
+          ...everyone(),
+          athletes: everyone().athletes.map((a) => (a.id === id ? { ...a, archived } : a)),
           // Wer den aktiven Athleten archiviert, soll nicht auf einem
           // ausgeblendeten Bestand stehen bleiben.
           activeAthleteId:
@@ -1780,7 +1799,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
         commitStore({ ...current, testDays: current.testDays.filter((d) => d.id !== id) })
       },
       // Vor einem fremden Bestand nur, was dort zu sehen ist; gefragt wird im Augenblick des Ausgebens.
-      exportAthleteJson: (athleteId) => exportAthlete(foreignNow() ? withoutPrivate(aimed()) : aimed(), athleteId),
+      exportAthleteJson: (athleteId) => exportAthlete(foreignNow() ? withoutPrivate(everyone()) : everyone(), athleteId),
       importAthleteJson: (json) => {
         const outcome = importAthlete(json, latest())
         if (outcome.quarantine.length > 0) void import('./quarantine').then((m) => m.keepInQuarantine(outcome.quarantine))
@@ -1887,15 +1906,15 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
       athleteNotes: active.notes,
       saveAthleteNotes: (notes) =>
         commitStore({
-          ...aimed(),
-          athletes: aimed().athletes.map((a) =>
+          ...everyone(),
+          athletes: everyone().athletes.map((a) =>
             a.id === active.id ? { ...a, notes: notes.slice(0, 4000) } : a,
           ),
         }),
       audit: active.audit,
       exportJson: () => exportData(foreignNow() ? withoutPrivate(stored) : stored, undefined, ownerPrint()),
       backupDue: backupReminder(stored),
-      markExported: () => commitStore({ ...aimed(), lastExportAt: new Date().toISOString() }),
+      markExported: () => commitStore({ ...everyone(), lastExportAt: new Date().toISOString() }),
       recoveredAt,
       restoreBackup: async (backup, plan, selected) => {
         const at = new Date().toISOString()
@@ -1934,7 +1953,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
       },
       storageBlocked,
     }),
-    [mode, data, stored, open, store, gone, refusedGone, settle, screenOpened, setGone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, shownHealth, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
+    [mode, data, stored, open, store, gone, refusedGone, settle, screenOpened, setGone, everyone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, shownHealth, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe
