@@ -27,7 +27,7 @@ import { ageClass } from '../src/domain/ageClass'
 import { clampMaxAge, resolveMaxAge } from '../src/domain/testMaxAge'
 import { taperProjection, type DailySeries } from '../src/domain/runMetrics'
 import { directionOf } from '../src/data/metricDirection'
-import { protocolSpecFor } from '../src/data/protocolV1'
+import { protocolSpecFor } from '../src/data/protocolTexts'
 import { cohortKeyOf } from '../src/domain/communityCohort'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { disciplineById, DISCIPLINES } from '../src/data/sportProfiles'
@@ -1842,13 +1842,21 @@ test.describe('Vergleichsliste der Bewertung', () => {
       const avgLimit = myLimit(earlier, 4, 0.01)!
       const avgDiff = v[5] - avg(earlier.slice(-4))
       if (!nearLimit(avgDiff, avgLimit)) expect([same.reliable.comparedTo, same.reliable.verdict]).toEqual(['average', myVerdict(avgDiff, avgLimit, true)])
-      // fremdes Gerät nur im Mittel: Urteil gegen die letzte Messung
+      // fremdes Gerät weiter hinten: vier Messungen auf dem eigenen genügen, sie allein bilden Mittel und Streuung
       const older = run(['a', 'b', 'a', 'a', 'a', 'a'])
-      const one = myLimit(earlier, 1, 0.01)!
-      if (!nearLimit(v[5] - v[4], one)) {
+      const own = [v[0], v[2], v[3], v[4]]
+      const ownLimit = myLimit(own, 4, 0.01)!
+      if (!nearLimit(v[5] - avg(own), ownLimit)) {
         fallback++
-        expect([older.reliable.comparedTo, older.reliable.verdict]).toEqual(['previous', myVerdict(v[5] - v[4], one, true)])
+        expect([older.reliable.comparedTo, older.reliable.verdict]).toEqual(['average', myVerdict(v[5] - avg(own), ownLimit, true)])
       }
+      // zu wenige auf dem eigenen Gerät: Urteil gegen die letzte Messung, Streuung aus allen
+      const few = run(['a', 'b', 'b', 'a', 'a', 'a'])
+      const one = myLimit(earlier, 1, 0.01)!
+      if (!nearLimit(v[5] - v[4], one)) expect([few.reliable.comparedTo, few.reliable.verdict]).toEqual(['previous', myVerdict(v[5] - v[4], one, true)])
+      // Gerät nur bei einer Seite angegeben: kein «gleiches Gerät»
+      expect(run(['', '', '', '', '', 'a']).reliable.reason).toBe('equipment')
+      expect(run(['', '', '', '', '', '']).reliable.reason).toBeNull()
     }
     expect(fallback).toBeGreaterThan(200)
   })
@@ -1884,7 +1892,7 @@ test.describe('Vergleichsliste der Bewertung', () => {
       const base = k >= 4 ? avg(earlier.slice(-4)) : earlier[k - 1]
       const count = k >= 4 ? 4 : 1
       const published = k >= 4 ? false : k >= 2
-      const limit = k >= 4 ? myLimit(earlier, 4, step) : published ? Math.max(1.96 * (ift ? 0.35 : 2.8) * Math.sqrt(1 + 1 / count), step) : null
+      const limit = k >= 4 ? myLimit(earlier, 4, step) : published ? Math.max(2.093 * (ift ? 0.35 : 2.8) * Math.sqrt(1 + 1 / count), step) : null
       const diff = v[k] - base
       if (limit != null && k >= 4 && nearLimit(diff, limit)) continue
       expect(a.reliable.verdict, `k=${k} ${v}`).toBe(limit == null ? null : myVerdict(diff, limit, false))

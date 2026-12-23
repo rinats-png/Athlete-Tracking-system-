@@ -16,7 +16,7 @@ import { absoluteVisible } from '@/domain/barPath'
 import { JUMP_VALIDATION } from '@/data/jumpValidation'
 import { planAssignEnabled } from '@/lib/planAssign'
 import { PlanOffersPanel } from '@/features/plan/PlanOffersPanel'
-import { addDays, blockEndDay, blockWeek, mondayOf, occurrences, openSessionsOn, sessionInWeek, shownBlock, weekChecks } from '@/domain/trainingBlock'
+import { addDays, blockWeek, daysToRetest, mondayOf, occurrences, openSessionsOn, sessionInWeek, shownBlock, weekChecks } from '@/domain/trainingBlock'
 import { PhotoCard, Segments } from '@/components/ui/PhotoCard'
 import { HUB_IMAGES, intentImage, sessionImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
@@ -70,7 +70,7 @@ export function PlanHubScreen() {
     const week7 = occurrences(block, today).filter((o) => o.date >= monday && o.date <= sunday).sort((a, b) => a.date.localeCompare(b.date))
     const first = block.sessions.find((s) => !s.removed)
     const image = first ? sessionImage(first) : intentImage(null)
-    return { week, current, open, intents, strengths, week7, image, endsIn: daysTo(blockEndDay(block), new Date()) }
+    return { week, current, open, intents, strengths, week7, image, endsIn: daysToRetest(block, today) }
   }, [block, today])
 
   const competition = data.profile.competition

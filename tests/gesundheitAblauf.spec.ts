@@ -180,9 +180,24 @@ test.describe('Energieverfügbarkeit aus echten Eingaben (G07)', () => {
     // Noch ohne Trainingsumsatz: keine Zahl, kein Schätzwert.
     await expect(panel).toContainText('Es fehlt Zufuhr, fettfreie Masse oder der Trainingsumsatz.')
 
-    // (1860 − 300) ÷ 68 = 22,9 → «23».
+    // Nur der laufende Tag: keine Zahl (S-10, der Tag ist noch nicht fertig erfasst).
     await panel.getByLabel('Geschätzter Trainingsumsatz je Tag').fill('300')
-    await expect(panel).toContainText('Ø Zufuhr aus 1 Tagen mit Mahlzeiten')
+    await expect(panel).toContainText('Zu wenig Einträge: 0 von 7 Tagen')
+    await expect(panel.locator('.readout').first()).toHaveText(/^—/)
+
+    // Dieselbe Mahlzeit an vier abgeschlossenen Tagen: (1860 − 300) ÷ 68 = 22,9 → «23».
+    await page.evaluate(() => {
+      const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const a = store.athletes[0]
+      const p = (n: number) => String(n).padStart(2, '0')
+      a.meals = [1, 2, 3, 4].map((o) => {
+        const d = new Date(Date.now() - o * 86_400_000)
+        return { ...a.meals[0], id: `m-${o}`, day: `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}` }
+      })
+      localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    })
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(panel).toContainText('Ø Zufuhr aus 4 Tagen mit Mahlzeiten')
     await expect(panel.locator('.readout').first()).toHaveText(/^23\s*kcal\/kg FFM$/)
     await expect(panel).toContainText('(Zufuhr − Trainingsumsatz) ÷ fettfreie Masse')
     // Ohne Schwelle und ohne Einteilung.

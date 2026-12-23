@@ -19,7 +19,7 @@ import type { PerformanceDimension, TestCategory } from '@/types/domain'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { isDay } from '@/domain/validation'
+import { isDay } from '@/domain/inputValidation'
 import { localDay } from '@/domain/diary'
 
 type Filter = TestCategory | 'all'

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { PUBLISHED_ERRORS, type PublishedError } from '../src/data/measurementError'
-import { methodChoicesFor } from '../src/data/protocolV1'
+import { methodChoicesFor } from '../src/data/protocolTexts'
 import { assessPerformance } from '../src/domain/performanceAssessment'
 import { procedureKeys } from '../src/domain/protocolMatch'
 import type { RatingContext } from '../src/domain/referenceSelection'
@@ -23,7 +23,7 @@ const entry = (over: Partial<PublishedError> = {}): PublishedError => ({
 type Over = { equipment?: string; tester?: string; day?: number; method?: string | null; values?: Record<string, number>; deviation?: string; abortReason?: string; attempts?: number; invalid?: number[]; selection?: StoredResult['attemptSelection'] }
 const jump = (score: number, i: number, o: Over = {}): StoredResult =>
   ({
-    id: `j${i}`, testSlug: 'vertical_jump_reach', performedAt: new Date(Date.UTC(2026, 0, o.day ?? 5 + i * 14, 10)).toISOString(),
+    id: `j${i}`, testSlug: 'vertical_jump_reach', performedAt: new Date(Date.UTC(2026, 0, o.day ?? 5 + i * 7, 10)).toISOString(),
     values: { jumpHeightCm: score, ...(o.values ?? { takeOff: 1 }) }, metrics: {}, score, bodyWeightKg: null, ageYears: null, sex: null, assessmentId: null,
     attempts: Array.from({ length: o.attempts ?? 3 }, () => ({ jumpHeightCm: score })), attemptSelection: o.selection === undefined ? 'best' : o.selection,
     protocol: {
@@ -43,10 +43,11 @@ const judge = (all: Over = {}, { context = player(), published = [entry()], firs
 }
 const none = { verdict: null, basis: null, reason: 'too_few', literature: null }
 
-test('alles bekannt und passend: Urteil mit Grenze 1,96 · √2 · Messfehler', () => {
+test('alles bekannt und passend: Urteil mit Grenze t · √2 · Messfehler', () => {
   const a = judge()
   expect(a).toMatchObject({ verdict: 'better', basis: 'published', literature: { id: 'erfunden' } })
-  expect(a.detectable!).toBeCloseTo(2.77, 2)
+  // t bei 39 Freiheitsgraden (Stichprobe 40): 2,023 · √2.
+  expect(a.detectable!).toBeCloseTo(2.86, 2)
 })
 
 test.describe('Messverfahren', () => {

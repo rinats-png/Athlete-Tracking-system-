@@ -1,4 +1,5 @@
-import { MEASUREMENT_METHODS, protocolSpecFor, type MeasurementMethod } from '@/data/protocolV1'
+import { MEASUREMENT_METHODS, type MeasurementMethod } from '@/data/protocolV1'
+import { protocolSpecFor } from '@/data/protocolTexts'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { ScoringDirection } from '@/types/domain'
 import { ageClass, type AgeClass } from './ageClass'

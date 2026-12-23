@@ -13,7 +13,7 @@ import { powerAtLactateThreshold } from '../src/lib/metrics'
 import { loadSummary } from '../src/domain/load'
 import { incomparableReason, sameProtocol } from '../src/domain/protocolMatch'
 import { activityLoad, computeRunMetrics, predictions, records, soundsHard, soundsLikeQuality } from '../src/domain/runMetrics'
-import { validateTestInput } from '../src/domain/validation'
+import { validateTestInput } from '../src/domain/inputValidation'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import type { StoredActivity, StoredResult } from '../src/lib/store/localStore'
 

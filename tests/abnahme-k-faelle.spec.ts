@@ -9,7 +9,7 @@ import { formerRatingOf, referenceStampStatus } from '../src/domain/referenceHis
 import { selectReferences } from '../src/domain/referenceSelection'
 import { summarizeSession } from '../src/domain/workoutSummary'
 import { aggregateAttempts, attemptContextFor } from '../src/domain/assessment'
-import { validateTestInput } from '../src/domain/validation'
+import { validateTestInput } from '../src/domain/inputValidation'
 import { clockAt, clockCues, clockPhases, clockTotalS, type ClockSpec } from '../src/domain/workoutClock'
 import { clockRoundsDone } from '../src/domain/clockResult'
 import { resultFields, totalReps } from '../src/domain/workoutResult'
