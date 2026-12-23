@@ -567,8 +567,8 @@ for (const { area, id, add, change, empty } of ROWS) {
       for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
       expect(server.series.filter((r) => r.entry_id === id && !r.deleted_at), `nach ${after} mal Speichern`).toEqual([])
     }
-    // Der Fall kam vor: der Bestand war gespeichert, der gemeinsame Stand noch nicht.
-    expect(asked).toBeGreaterThan(0)
+    // Auch nicht, wenn der Bestand gespeichert war und der gemeinsame Stand noch nicht: Er ist vorgemerkt.
+    expect(asked).toBe(0)
   })
 
   test(`${area}: gelöscht und angekommen, auf dem anderen Gerät zurückgeholt: er ist ohne Frage wieder da`, async () => {

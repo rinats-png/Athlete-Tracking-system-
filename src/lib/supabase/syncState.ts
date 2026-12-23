@@ -1,3 +1,4 @@
+import { NEXT_KEY } from '@/lib/store/nextSyncBase'
 import { fingerprint } from '@/domain/fingerprint'
 import { LOCAL_AREAS, type DeletionMark } from '@/domain/syncRecords'
 import type { StoredAthlete } from '@/lib/store/localStore'
@@ -120,6 +121,7 @@ export function forgetSharedState(): void {
   renewEpoch()
   try {
     localStorage.removeItem(BASE_KEY)
+    localStorage.removeItem(NEXT_KEY)
   } catch {
     /* Ohne Speicher gibt es nichts zu vergessen. */
   }
