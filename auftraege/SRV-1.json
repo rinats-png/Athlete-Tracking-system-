@@ -10,10 +10,10 @@
  "abnahme": "echte lokale DB, Fremdprüfung",
  "angelegt": "2026-12-23T17:52Z",
  "seit": "2026-12-23T18:01Z",
- "aktiv": "2026-12-23T19:25Z",
+ "aktiv": "2026-12-23T20:30Z",
  "uebergaben": 0,
- "verdichtungen": 1,
- "ergebnis": "Vier Punkte der Gegenprüfung rot nachgestellt und behoben; 38/38 lokal, korrigierte App 15/15 und abgleich 37/39 (2 rot auch ohne SRV-1). Gegenprüfung offen.",
+ "verdichtungen": 2,
+ "ergebnis": "G3 rot nachgestellt und behoben, dazu Verklemmung beim Widerruf; 42/42 lokal. Gegenprüfung offen.",
  "gleich": 0,
- "commit": "a0cf25db"
+ "commit": "234205ea"
 }
