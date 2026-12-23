@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import { APP_LOCALES } from '../src/i18n/locales'
 
@@ -34,7 +35,9 @@ export function vorab(): Plugin {
         return [...out]
       }
       const sprachen = (l: string) => (l === 'de' || l === 'en' ? [l] : ['en', l])
-      const inhalt = ['/data/sportRationale.ts', '/data/testProcedure.ts', '/data/testProcedureLibrary.ts']
+      // Aus dem Register selbst gelesen, damit ein neues Inhaltsmodul nicht vergessen wird.
+      const register = readFileSync(new URL('../src/i18n/contentRegistry.ts', import.meta.url), 'utf8')
+      const inhalt = [...register.matchAll(/import\('@(\/data\/[\w/]+)'\)/g)].map((m) => `${m[1]}.ts`)
       const start = Object.fromEntries(APP_LOCALES.map((l) => [l,
         l === 'de' ? [] : teile(...sprachen(l).map((s) => `/i18n/${s}.json`), ...(l === 'en' ? [] : [`/i18n/content/${l}.json`, ...inhalt]))]))
       const zusatz = Object.fromEntries(APP_LOCALES.map((l) => [l, teile(...sprachen(l).map((s) => `/i18n/${s}.extra.json`))]))

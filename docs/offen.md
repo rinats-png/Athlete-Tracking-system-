@@ -697,6 +697,6 @@ Trainer «Heute» gleichzeitig mit dem Startpaket an: Englisch 3,65 → 3,23 s, 
   darüber, die Kataloginhalte nach dem ersten Bild nachzutragen (Namen kurz englisch).
 - Trainer: wartet auf das 116-KB-Zusatzwörterbuch. Weg: die rund 90 Schlüssel von «Heute»
   ins Hauptwörterbuch (6 KiB) und das React-Aufdecken von 0,3 s vermeiden.
-- Startpaket hat rund 12 KiB Luft. Vorschlag: `referenceBase/*.generated.ts` (rund 130 KiB)
+- Startpaket hat rund 12 KiB Luft. Vorschlag: `referenceBase/*.generated.ts` (rund 175 KiB)
   nachladen, braucht eine asynchrone Bewertung; `demoSeed.ts` (10 KiB) erst im Demo-Modus,
   braucht einen asynchronen Demo-Start. Beides ist nicht umgesetzt.
