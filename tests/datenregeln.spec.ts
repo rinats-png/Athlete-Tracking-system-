@@ -169,6 +169,41 @@ test('Beide ändern dieselbe Einheit: es wird gefragt, keine Fassung fehlt', asy
   expect([...trainings(b), ...amServer(server)].sort()).toEqual(['von A', 'von B'])
 })
 
+/**
+ * Drei Geräte legen denselben Tag an, zwei davon gleichzeitig. Heute bekommt jeder
+ * Tag eine zufällige Kennung: ein Tag wird zu zwei Zeilen, und das Zusammenlegen
+ * verliert einen Wert. Die Gegenprobe gibt dem Tag überall dieselbe Kennung.
+ */
+for (const [fall, kennung] of [
+  ['zufällige Kennung je Gerät', (g: string) => `tag-${g}`],
+  ['Gegenprobe: eine Kennung aus dem Datum', () => 'tag-2026-12-05'],
+] as const) {
+  test(`Derselbe Tag auf drei Geräten, ${fall}: kein Wert verschwindet still`, async () => {
+    if (!fall.startsWith('Gegenprobe')) test.fail()
+    const [server, a, b] = await paar()
+    server.consentOf(USER, true)
+    const c = await Geraet.neu(server)
+    await c.sync()
+    const leer = { sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: AT, updatedAt: AT }
+    for (const [g, name, weightKg] of [[a, '1', 71], [b, '2', 72], [c, '3', 73]] as const) g.edit(ID, () => ({ diary: [{ id: kennung(name), day: '2026-12-05', weightKg, ...leer }] }))
+    // A und B gleichen ab, nachdem C gelesen und bevor C geschrieben hat.
+    let einmal = true
+    c.vor = async (_method, url) => {
+      if (!einmal || !url.includes('push_series')) return
+      einmal = false
+      await a.sync()
+      await b.sync()
+    }
+    await c.sync()
+    expect(einmal, 'der Augenblick wurde getroffen').toBe(false)
+    for (let i = 0; i < 3; i++) for (const g of [b, a, c]) await g.sync()
+    // Niemand hat geantwortet: jeder der drei Werte steht noch irgendwo da oder in einer Frage.
+    const zuSehen = new Set([a, b, c].flatMap((g) => [...g.athlete(ID)!.diary.map((e) => e.weightKg), ...g.conflicts.map((x) => x.theirs?.weightKg)]))
+    expect([71, 72, 73].filter((w) => !zuSehen.has(w))).toEqual([])
+    for (const g of [a, b, c]) expect(g.athlete(ID)!.diary, 'ein Eintrag je Tag').toHaveLength(1)
+  })
+}
+
 test('Fünf Geräte tragen gleichzeitig ein: alles kommt überall an, nichts doppelt', async () => {
   const [server, a, b] = await paar()
   const alle = [a, b, ...(await Promise.all([1, 2, 3].map(() => Geraet.neu(server))))]

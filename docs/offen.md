@@ -7,6 +7,18 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12. — Architekturprüfung des Abgleichs (`cloud/s-architektur`)
+
+Ergebnis: gezielte Korrektur, kein Neubau. [Prüfung](sync/ARCHITEKTURPRUEFUNG.md), [Datenregeln](sync/DATENREGELN.md), [Vorschlag](sync/KORREKTURVORSCHLAG.md). Nichts davon ist im Produktcode.
+
+| Offen | Wartet auf |
+|---|---|
+| Schritte 1 bis 3 übernehmen: Notiz des Gesendeten, Löschen gegen Rückgängig, Tageskennung aus dem Datum. Erprobt am nachgebauten Server | Entwicklung |
+| Zwei Geräte ändern denselben Gesundheitseintrag: Eine Fassung verschwindet still, die Uhr entscheidet. Noch keine erprobte Behebung | Entwicklung |
+| Migration `delete_person`, damit beim Löschen einer Person kein gleichzeitig erfasster Eintrag mitgeht: ja oder nein? | Betreiber |
+| Gesundheitseinträge: genügt zuerst eine Sicherung mit Meldung, oder gleich die Gegenüberstellung? | Betreiber |
+| `sync-merge.spec.ts` «zwei laufende Pläne» ist auf `1295f6b8` rot. Es liegt an den Prüfdaten (ungültige Phase, Erledigung ohne Dauer und RPE), nicht an der App: Mit gültigen Daten entsteht keine Frage | Entwicklung |
+
 ## Stand 23.12., mittags — Widerruf und offene Rückfragen im Abgleich (Zweig `cloud/p0-nachtrag`)
 
 Nur gegen den nachgestellten Server geprüft: **keine Abnahme**. Fälle: `tests/widerruf-festgehalten.spec.ts`, `tests/sync-fangnetz.spec.ts`, `tests/sync-zufall.spec.ts`; für die echte Datenbank geschrieben, noch nicht gelaufen: `tests/real/widerruf-rueckfrage.real.ts`.
