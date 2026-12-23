@@ -13,7 +13,7 @@ import { ShowMore } from './RosterFilter'
  * Zwei Signale neben der Athletenliste: wer fällt, wer neu ist.
  *
  * Beide sind Hinweise, keine Urteile. Das steht in jeder Fläche noch einmal,
- * damit es beim Lesen nicht verloren geht: ein fallender Bereitschaftswert
+ * damit es beim Lesen nicht verloren geht: eine fallende Selbsteinschätzung
  * ist ein Anlass für ein Gespräch, kein Trainingsverbot (§82).
  */
 export function CoachSignals() {
@@ -38,12 +38,7 @@ export function CoachSignals() {
                 <button type="button" onClick={() => switchAthlete(s.athleteId)} className="flex items-start gap-2 text-left text-[13px] leading-relaxed">
                   <TriangleAlert size={14} className="mt-1 shrink-0 text-warning" aria-hidden />
                   <span>
-                    {t('coachDash.signals.declining', {
-                      name: s.name || t('coach.unnamed'),
-                      latest: s.latest,
-                      baseline: s.baseline,
-                      drop: s.drop,
-                    })}
+                    {t('coachDash.signals.declining', { name: s.name || t('coach.unnamed') })}
                     <span className="block text-[11px] text-ink-muted">{formatDate(s.latestOn, locale)}</span>
                   </span>
                 </button>

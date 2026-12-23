@@ -116,16 +116,16 @@ test.describe("Bereitschaft im Ablauf", () => {
     await page.getByLabel("Motivation").fill("9");
     await page.getByRole("button", { name: "Übernehmen" }).click();
 
-    // Zuerst die einzelnen Angaben, die Zusammenfassung darunter — mit der
-    // Zahl der Angaben, aus denen sie besteht.
+    // Die einzelnen Angaben, darunter nur die Zahl der beantworteten Fragen —
+    // keine zusammengefasste Prozentzahl.
     const summary = page.getByTestId("readiness-summary");
     await expect(summary.locator('[data-part="sleepMinutes"]')).toContainText("7:30 h");
     await expect(summary.locator('[data-part="motivation"]')).toContainText("9/10");
-    await expect(summary.getByText(/aus 2 Angaben, gleich gewichtet/)).toBeVisible();
+    await expect(summary.getByText(/2 von 6 Fragen beantwortet/)).toBeVisible();
 
     // Und überlebt einen Reload.
     await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(page.getByTestId("readiness-summary").getByText(/aus 2 Angaben/)).toBeVisible();
+    await expect(page.getByTestId("readiness-summary").getByText(/2 von 6 Fragen beantwortet/)).toBeVisible();
   });
 
   test("im Tagebuch steht der Tageskontext gegen die eigene Bandbreite", async ({ page }) => {

@@ -16,7 +16,7 @@ const index = JSON.parse(readFileSync(new URL('../src/data/library/programIndex.
 const ASOF = new Date('2026-10-27T00:00:00Z')
 const daysAgo = (n: number) => new Date(ASOF.getTime() - n * 86_400_000).toISOString()
 const result = (slug: string, age: number): StoredResult => ({ id: `${slug}-${age}`, testSlug: slug, performedAt: daysAgo(age), score: 10, values: {}, metrics: {} }) as unknown as StoredResult
-const gate = (open: boolean): GateResult => ({ rows: [], requiredTotal: 2, requiredOk: open ? 2 : 1, missing: [], overall: 'MODERATE', level: open ? 'PRESCRIBE' : 'ANALYZE', open })
+const gate = (open: boolean): GateResult => ({ rows: [], requiredTotal: 2, requiredOk: open ? 2 : 1, missing: [], level: open ? 'PRESCRIBE' : 'ANALYZE', open })
 const row = (dimension: RequirementRow['dimension'], leverage: number, open = true, measurements = 2): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 40, leverage, open, measurements, measured: true, evidence: 'weak' })
 const gap = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'hyrox', ranked: rows, unmeasured: [], unweighted: [], openCount: rows.length })
 

@@ -1,3 +1,4 @@
+import { assessQuality } from '../src/domain/dataQuality'
 import { expect, test } from '@playwright/test'
 import * as Ch from '../src/domain/change'
 import { studentT975, studentT975At } from '../src/domain/studentT'
@@ -798,33 +799,10 @@ test.describe('Trend und Analyse', () => {
     expect(rows[2].onlyIn).toBe('before')
   })
 
-  test('A-24 Belastbarkeit des Profils', () => {
-    const r = rng(24)
-    const slugs = ['plank_hold', 'sprint_10m', 'back_squat_1rm', 'row_2000m', 'cooper_12min', 'grip_strength']
-    for (let i = 0; i < 300; i++) {
-      const list = Array.from({ length: 1 + Math.floor(r() * 10) }, () => res(slugs[Math.floor(r() * slugs.length)], 50, Math.floor(r() * 600), r() < 0.3 ? { sex: null as never } : {}))
-      const asOf = new Date(iso(600 + Math.floor(r() * 200)))
-      const dims = new Map<string, number>()
-      for (const x of list) for (const d of Object.keys(TEST_CATALOG.find((t) => t.slug === x.testSlug)!.dimensionMetrics)) dims.set(d, (dims.get(d) ?? 0) + 1)
-      const age = (asOf.getTime() - Math.max(...list.map((x) => Date.parse(x.performedAt)))) / DAY
-      const parts = [
-        dims.size / 6,
-        Math.min(1, Math.max(0, (540 - age) / 450)),
-        list.filter((x) => x.sex != null).length / list.length,
-        [...dims.values()].filter((c) => c >= 2).length / 6,
-      ]
-      const got = An.confidenceScore(list, asOf)
-      close(got.score, Math.round(avg(parts) * 100), 0)
-      got.components.forEach((c, k) => close(c.value, parts[k], 1e-9, c.key))
-    }
-    close(An.confidenceScore([]).score, 0, 0)
-  })
-
   test('A-24b Viele Wiederholungen eines Wiederholungstests sind kein geschätztes 1RM (M-A04)', () => {
     // 25 Klimmzüge, 60 Burpees: die Wiederholungen SIND das Messergebnis
     for (const [slug, reps] of [['pull_up_max_reps', 25], ['burpee_test_3min', 60]] as const) {
-      const got = An.confidenceScore([res(slug, reps, 1)], new Date(iso(2))).components.find((c) => c.key === 'quality')!
-      close(got.value, 1, 0, slug)
+      expect(assessQuality(res(slug, reps, 1)).reasons, slug).not.toContain('quality.estimatedFromManyReps')
     }
   })
 
@@ -1231,10 +1209,7 @@ test.describe('Gruppe und Team', () => {
       close(p.athletesMeasured, want.measured, 0)
       close(p.athletesWithGain, want.withGain, 0)
       close(p.athletes.length, team.length, 0)
-      if (percents.length) {
-        gains++
-        close(p.medianGainPercent, percentileInc(percents, 0.5), 0.0501)
-      } else expect(p.medianGainPercent).toBeNull()
+      if (percents.length) gains++
     }
     expect(safe).toBeGreaterThan(100)
     expect(gains).toBeGreaterThan(30)

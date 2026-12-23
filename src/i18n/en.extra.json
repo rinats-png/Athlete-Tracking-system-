@@ -346,7 +346,7 @@
     "change": "Change",
     "noChange": "First measurement — a change exists from the second one.",
     "summary": "In short",
-    "summaryLine": "{{measured}} of {{planned}} axes covered. Profile confidence: {{confidence}} %.",
+    "summaryLine": "{{measured}} of {{planned}} axes covered.",
     "noData": "No measurements exist for this athlete yet.",
     "disclaimer": "KYDON is not medical diagnostics. This report makes no diagnosis, gives no therapeutic recommendation and assesses no clinical condition. Reference values are a basis for comparison, not a physiological limit; where no published reference exists, the row says so.",
     "generated": "Created on {{date}} with KYDON"
@@ -587,8 +587,17 @@
     "reason": {
       "overdue": "Assessment overdue",
       "declining": "Trend declining",
-      "thin_data": "Thin data",
-      "no_assessment": "No measurement yet"
+      "no_assessment": "No measurement yet",
+      "thin": {
+        "unmeasured": "Core tests not measured",
+        "unusable": "Measurements not usable",
+        "otherProcedure": "Tests with changing procedure",
+        "noRepeat": "Core tests without a repeat",
+        "stale": "Measurements too old"
+      },
+      "thinNoSport": {
+        "noRepeat": "Tests without a repeat"
+      }
     },
     "method": "The trend column shows in how many tests performance changed by more than the usual fluctuation. KYDON gives no overall direction: with many tests, chance alone produces single changes. “Needs attention” is not a judgement of the person but a pointer to one of the stated reasons.",
     "soloTitle": "Coach mode is off",
@@ -619,7 +628,6 @@
       "drops": "proven drops",
       "withinNoise": "within variation",
       "unknown": "still unknown",
-      "medianGain": "median of gains",
       "perAthlete": "Per athlete",
       "perTest": "Per test",
       "compared": "compared",
@@ -631,10 +639,10 @@
     },
     "signals": {
       "availability": "Availability",
-      "availabilityIntro": "Self-assessment across sessions. A reason for a conversation — not a clearance, not a ban.",
-      "declining": "{{name}}: {{latest}} after {{baseline}} before — {{drop}} points below their own line, two sessions in a row.",
+      "availabilityIntro": "Self-assessment across sessions. Only sessions with the same questions answered are compared. A reason for a conversation — not a clearance, not a ban.",
+      "declining": "{{name}}: self-assessment clearly below their own line at two sessions in a row.",
       "steady": "Nobody currently sits below their own line.",
-      "insufficient": "A trend needs three self-assessments per athlete.",
+      "insufficient": "A trend needs three self-assessments per athlete with the same questions answered.",
       "newcomers": "Newcomers",
       "newcomersIntro": "Placed after one session — not after six months of watching.",
       "newcomer": "for {{days}} days · {{results}} measurements · {{covered}} of {{total}} axes covered",
@@ -967,7 +975,6 @@
     "measurements": "Measurements",
     "date": "Date",
     "method": "On the method",
-    "methodConfidence": "Confidence is composed in equal parts of axis coverage, recency, data quality and depth. It is unweighted because a weighting could not be justified.",
     "methodNorms": "Each percentile refers to the comparison group named next to the value. Percentiles from different groups are not combined.",
     "methodDerived": "Derived values: 1RM by Epley, VO2max by Cooper from running distance. Both are estimation formulas; their spread grows with the number of repetitions and with uneven terrain respectively.",
     "branding": "Customise report",
@@ -1002,21 +1009,6 @@
     "intro": "What changed over time — and how much that statement can bear. The order is deliberate: a 4 % change across two measurements ten days apart is noise.",
     "emptyTitle": "Nothing to analyse yet",
     "emptyBody": "A development needs at least two measurements of the same test. Create an assessment and repeat it after a few weeks.",
-    "confidence": "Confidence",
-    "confidenceHint": "How well is this profile evidenced?",
-    "confidenceFormula": "Four parts in equal weight. Deliberately unweighted: a weighting that cannot be justified would be invented precision.",
-    "component": {
-      "coverage": "Coverage",
-      "recency": "Recency",
-      "quality": "Data quality",
-      "depth": "Depth"
-    },
-    "detail": {
-      "coverage": "{{covered}} of {{total}} axes",
-      "recency": "last measurement {{days}} days ago",
-      "quality": "{{valid}} of {{total}} without caveats",
-      "depth": "{{deepEnough}} of {{total}} axes measured more than once"
-    },
     "balance": "Balance",
     "balanceHint": "Gap between the strongest and weakest measured axis.",
     "balanceTooFew": "This needs at least two axes with measured values.",
@@ -1967,10 +1959,6 @@
     "measureStrap": "Measure HRV with a chest strap"
   },
   "readiness": {
-    "summary": "Summary",
-    "summaryBasis_one": "from {{count}} entry, equally weighted",
-    "summaryBasis_other": "from {{count}} entries, equally weighted",
-    "equalWeights": "equally weighted",
     "lean": {
       "favourable": "favourable",
       "middle": "middle",
@@ -1995,12 +1983,11 @@
       "soreness": "1 = none, 10 = severe",
       "motivation": "1 = none, 10 = very high"
     },
-    "score": "Readiness",
     "basis": "{{answered}} of {{total}} questions answered",
     "noAnswers": "No question answered yet.",
     "save": "Apply",
     "skip": "Skip",
-    "disclaimer": "All entries are self-assessments on one day, not measurements. Readiness is the unweighted mean of the questions answered — a weighting could not be justified. KYDON derives no training clearance and no health assessment from this.",
+    "disclaimer": "All entries are self-assessments on one day, not measurements. Each entry stands on its own. KYDON derives no training clearance and no health assessment from this.",
     "sleepRule": "KYDON rule, not scientifically reviewed: For this single night, under 6 h counts as “unfavourable”, 7 h or more as “favourable”.",
     "sleepRuleMinor": "KYDON rule, not scientifically reviewed: For this single night, under 8 h (up to age 12, under 9 h) counts as “unfavourable”. The US agency CDC uses these hour limits for usual sleep."
   },
@@ -3280,15 +3267,7 @@
       "noRepeats": "No test has a repeat yet.",
       "methodsDiffer": "{{name}}: {{n}} different measurement conditions, the comparison is limited.",
       "allComparable": "For {{count}} tests with repeats, the recorded conditions match.",
-      "level": "Data confidence: {{level}}.",
-      "component": "{{name}}: {{value}} %",
       "otherProtocol": "Measured under different conditions and therefore not compared: {{n}}."
-    },
-    "comp": {
-      "coverage": "Coverage",
-      "recency": "Recency",
-      "quality": "Measurement quality",
-      "depth": "Depth"
     }
   },
   "brief": {
@@ -3297,7 +3276,7 @@
     "range": "{{from}} to {{to}}",
     "form": {
       "title": "Data confidence",
-      "text": "Data confidence of your measurements: {{level}}."
+      "text": "Data basis of your measurements: {{line}}"
     },
     "finding": {
       "title": "Finding of the week",
@@ -3903,7 +3882,7 @@
       },
       "ANALYZE": {
         "name": "Analyze",
-        "body": "Strengths, solid areas and room to develop. With good data reliability and half of the required areas."
+        "body": "Strengths, solid areas and development potential. From half of the required areas."
       },
       "PRESCRIBE": {
         "name": "Prescribe",
@@ -3914,20 +3893,18 @@
     "locked": "still locked",
     "profile": "Performance profile",
     "coverage": "{{ok}} of {{total}} required areas measured sufficiently",
-    "reliability": "Overall data reliability: {{level}}",
     "required": "Required",
     "recommended": "Recommended",
     "status": {
-      "ok": "{{n}} measurements, current",
-      "thin": "{{n}} measurement, at least two needed",
-      "stale": "{{n}} measurements, last {{days}} days ago (limit {{max}})",
+      "ok": "sufficiently measured",
+      "thin": "not yet sufficient",
+      "stale": "too old",
       "missing": "not measured"
     },
-    "note": "Sufficient means: at least two measurements, the latest no older than {{max}} days. Required is what your sport demands strongly. These are the app’s rules, not literature values.",
+    "note": "Sufficient means: one test of the area has been measured usably on two different days with the same procedure, the newer measurement at most {{max}} days old. Required is what your sport demands strongly. These are KYDON rules without a scientific source.",
     "open": "All required areas are measured sufficiently. The plan can be calculated.",
     "compute": "Calculate plan",
     "closed": "A calculated plan still lacks:",
-    "reliabilityMissing": "Overall data reliability is still too low.",
     "planTests": "Plan tests",
     "preview": "Developer preview: calculate anyway",
     "alt": {
@@ -7099,7 +7076,6 @@
     "emptyBody": "Complete your first test and your performance profile starts building. Relative strength and percentiles also need sex, birth date and body weight in your profile.",
     "completeProfile": "Complete profile",
     "overall": "Overall performance",
-    "overallNote": "Confidence {{confidence}} %",
     "primaryLimiter": "Primary limiter",
     "noLimiter": "No axis falls clearly behind",
     "biggestChange": "Largest change",
@@ -7197,7 +7173,7 @@
   "analysisHome": {
     "eyebrow": "Analysis",
     "title": "Where am I strong — and where is potential?",
-    "intro": "Strengths, potential, the next sensible test and the performance profile per sport. The deeper evaluation — confidence, balance, session comparison — sits below.",
+    "intro": "Strengths, potential, the next sensible test and the performance profile per sport. The deeper evaluation — data basis, balance, session comparison — sits below.",
     "recommendation": "Recommendation",
     "reasonLabel": "Reason",
     "profiles": "Performance profile",
@@ -7212,7 +7188,6 @@
   },
   "body": {
     "figureLabel": "Body view with highlighted performance dimensions",
-    "index": "Kydon index",
     "detail_population_one": "From {{count}} test, compared with trained adults of your age and sex.",
     "detail_population_other": "From {{count}} tests, compared with trained adults of your age and sex.",
     "detail_personalBest_one": "From {{count}} test, measured against your personal best.",
@@ -7934,6 +7909,33 @@
     "taaa_fatigue_percent": "Fatigue index (%)",
     "peakForceWeakerN": "Force of the weaker side"
   },
+  "gaps": {
+    "unmeasured": "{{test}}: not measured yet.",
+    "unusable": "{{test}}: measured, but not usable. {{reason}}",
+    "otherProcedure": "{{test}}: earlier measurements used a different procedure. Repeat the test with the same procedure.",
+    "noRepeat": "{{test}}: measured on one day only. A second measurement on another day is missing.",
+    "stale": "{{test}}: last measurement {{days}} days ago, limit {{max}} days.",
+    "noScatter": "{{test}}: how much the value varies from day to day is still unknown.",
+    "noGroup": "{{test}}: no matching comparison group.",
+    "repeat": "Repeat from {{date}}, {{age}}.",
+    "ageDays_one": "{{count}} day old",
+    "ageDays_other": "{{count}} days old",
+    "ageMonths_one": "{{count}} month old",
+    "ageMonths_other": "{{count}} months old"
+  },
+  "basis": {
+    "title": "Data basis",
+    "core": "{{measured}} of {{total}} core tests measured in the last {{months}} months.",
+    "tests_one": "{{count}} test measured.",
+    "tests_other": "{{count}} tests measured.",
+    "unusable": "{{n}} not usable",
+    "otherProcedure": "{{n}} with a different procedure",
+    "noRepeat": "{{n}} without a repeat",
+    "stale": "{{n}} too old",
+    "noScatter": "{{n}} with unknown variation",
+    "noGroup": "{{n}} without a matching comparison group",
+    "rules": "The limits (two different days, the newer measurement at most 120 days old, adjustable per test) are KYDON rules without a scientific source."
+  },
   "exclusion": {
     "used_one": "From {{count}} value",
     "used_other": "From {{count}} values",
@@ -7954,6 +7956,7 @@
     "climbOverDistance": "More elevation than distance is not possible. Check both entries; no comparison.",
     "rsiNoHeight": "Flight time or jump height is missing. Without one of them there is no reactive strength index.",
     "repsFirst30": "More repetitions in the first 30 s than in total. Check both numbers.",
-    "fvPair": "Added load and jump height belong together. With only one of them this jump does not count."
+    "fvPair": "Added load and jump height belong together. With only one of them this jump does not count.",
+    "aborted": "The attempt was aborted."
   }
 }

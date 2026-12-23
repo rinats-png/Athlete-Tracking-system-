@@ -151,7 +151,7 @@ test.describe('Abnahme 2: keine Kampfsportvorlage für Kraftdreikampf', () => {
     const results = coreSlugs(powerlifting).map((slug) => ({ id: slug, testSlug: slug, performedAt: new Date(Date.now() - 10 * DAY).toISOString(), score: 100, values: {}, metrics: {} }) as unknown as StoredResult)
     const input: CoachInput = {
       discipline: powerlifting,
-      gate: { rows: [], requiredTotal: 2, requiredOk: 2, missing: [], overall: 'MODERATE', level: 'PRESCRIBE', open: true },
+      gate: { rows: [], requiredTotal: 2, requiredOk: 2, missing: [], level: 'PRESCRIBE', open: true },
       gap: { disciplineId: 'powerlifting', ranked: [], unmeasured: [], unweighted: [], openCount: 0 },
       results, plans: index.plans, rules: index.methodRules, mode: 'preview', asOf: new Date(),
     }

@@ -11,6 +11,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { radarProfile } from '@/lib/scoring'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { requirementGap } from '@/domain/requirementGap'
+import { assessmentGate } from '@/domain/planGate'
 import { blockText } from '@/features/plan/planText'
 import { DayChips } from '@/features/plan/DayChips'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
@@ -57,6 +58,8 @@ export function PlanPreviewScreen() {
 
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
+  // Dieselbe Zählung wie das Bewertungstor: die Adresse ist kein Weg daran vorbei.
+  const gate = useMemo(() => assessmentGate(gap, data.results, ratingContextOf(profile)), [gap, data.results, profile])
   const plan = useMemo(
     () =>
       family
@@ -70,15 +73,18 @@ export function PlanPreviewScreen() {
             fixedSessions: hard.map((day) => ({ day, kind: 'hard_rounds' as const })),
             maxSessionMinutes: null,
             gaps: gap.ranked,
+            readyAxes: new Set(gate.rows.filter((r) => r.status === 'ok').map((r) => r.axisId)),
             hrMaxPlausible: profile.maxHr != null,
             mode,
           })
         : null,
-    [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gap, mode],
+    [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gap, gate, mode],
   )
 
   if (mode === 'off' && trainingPlanMode() !== 'off') return <Navigate to="/plan/waehlen" replace />
   if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
+  // Ausserhalb der Entwicklervorschau bleibt ein gesperrtes Tor auch über die Adresse gesperrt.
+  if (mode !== 'preview' && family && !gate.open) return <Navigate to="/plan/pruefung" replace />
   const discipline = disciplineById(profile.disciplineId)
   if (!family || !plan) return <EmptyState title={t('plan.title')} body={discipline ? t('plan.unsupported') : t('plan.noDiscipline')} />
 

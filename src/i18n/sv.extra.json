@@ -346,7 +346,7 @@
     "change": "Förändring",
     "noChange": "Första mätningen — en förändring finns från den andra.",
     "summary": "I korthet",
-    "summaryLine": "{{measured}} av {{planned}} axlar täckta. Profilkonfidens: {{confidence}} %.",
+    "summaryLine": "{{measured}} av {{planned}} axlar täckta.",
     "noData": "Inga mätningar finns för den här atleten ännu.",
     "disclaimer": "KYDON är ingen medicinsk diagnostik. Rapporten ställer ingen diagnos, ger ingen terapeutisk rekommendation och bedömer inget kliniskt tillstånd. Referensvärden är en jämförelsegrund, inte en fysiologisk gräns; där ingen publicerad referens finns anger raden det.",
     "generated": "Skapad {{date}} med KYDON"
@@ -587,8 +587,17 @@
     "reason": {
       "overdue": "Testtillfälle försenat",
       "declining": "Trend nedåt",
-      "thin_data": "Tunna data",
-      "no_assessment": "Ingen mätning ännu"
+      "no_assessment": "Ingen mätning ännu",
+      "thin": {
+        "unmeasured": "Kärntester inte mätta",
+        "unusable": "Mätningar kan inte användas",
+        "otherProcedure": "Tester med olika tillvägagångssätt",
+        "noRepeat": "Kärntester utan upprepning",
+        "stale": "Mätningar för gamla"
+      },
+      "thinNoSport": {
+        "noRepeat": "Tester utan upprepning"
+      }
     },
     "method": "Kolumnen visar i hur många tester prestationen har förändrats mer än den vanliga variationen. KYDON anger ingen samlad riktning: med många tester ger slumpen ensam enstaka förändringar. ”Behöver uppmärksamhet” är ingen bedömning av personen utan en hänvisning till ett av de angivna skälen.",
     "soloTitle": "Tränarläget är av",
@@ -619,7 +628,6 @@
       "drops": "belagda nedgångar",
       "withinNoise": "inom variationen",
       "unknown": "ännu okänd",
-      "medianGain": "median av förbättringarna",
       "perAthlete": "Per atlet",
       "perTest": "Per test",
       "compared": "jämförda",
@@ -631,10 +639,10 @@
     },
     "signals": {
       "availability": "Tillgänglighet",
-      "availabilityIntro": "Självskattning över flera tillfällen. Ett skäl till samtal — inget klartecken, inget förbud.",
-      "declining": "{{name}}: {{latest}} efter {{baseline}} tidigare — {{drop}} poäng under sin egen linje, två tillfällen i rad.",
+      "availabilityIntro": "Självskattning över flera tillfällen. Bara tillfällen med samma besvarade frågor jämförs. Ett skäl till samtal — inget klartecken, inget förbud.",
+      "declining": "{{name}}: självskattningen ligger tydligt under den egna linjen vid två tillfällen i rad.",
       "steady": "Ingen ligger just nu under sin egen linje.",
-      "insufficient": "En trend kräver tre självskattningar per atlet.",
+      "insufficient": "En trend kräver tre självskattningar per atlet med samma besvarade frågor.",
       "newcomers": "Nykomlingar",
       "newcomersIntro": "Placerade efter ett tillfälle — inte efter sex månaders observation.",
       "newcomer": "sedan {{days}} dagar · {{results}} mätningar · {{covered}} av {{total}} axlar täckta",
@@ -967,7 +975,6 @@
     "measurements": "Mätningar",
     "date": "Datum",
     "method": "Om metoden",
-    "methodConfidence": "Konfidensen består i lika delar av axeltäckning, aktualitet, datakvalitet och djup. Den är oviktad eftersom en viktning inte gick att motivera.",
     "methodNorms": "Varje percentil avser den jämförelsegrupp som anges vid värdet. Percentiler från olika grupper slås inte ihop.",
     "methodDerived": "Härledda värden: 1RM enligt Epley, VO2max enligt Cooper från löpdistans. Båda är skattningsformler; deras spridning växer med antalet repetitioner respektive med ojämn terräng.",
     "branding": "Anpassa rapport",
@@ -1002,21 +1009,6 @@
     "intro": "Vad som förändrades över tid — och hur mycket den utsagan bär. Ordningen är avsiktlig: en förändring på 4 % över två mätningar med tio dagars mellanrum är brus.",
     "emptyTitle": "Inget att analysera ännu",
     "emptyBody": "En utveckling kräver minst två mätningar av samma test. Skapa ett testtillfälle och upprepa det efter några veckor.",
-    "confidence": "Konfidens",
-    "confidenceHint": "Hur väl belagd är profilen?",
-    "confidenceFormula": "Fyra delar med lika vikt. Medvetet oviktat: en viktning som inte kan motiveras vore påhittad precision.",
-    "component": {
-      "coverage": "Täckning",
-      "recency": "Aktualitet",
-      "quality": "Datakvalitet",
-      "depth": "Djup"
-    },
-    "detail": {
-      "coverage": "{{covered}} av {{total}} axlar",
-      "recency": "senaste mätningen för {{days}} dagar sedan",
-      "quality": "{{valid}} av {{total}} utan förbehåll",
-      "depth": "{{deepEnough}} av {{total}} axlar mätta mer än en gång"
-    },
     "balance": "Balans",
     "balanceHint": "Gap mellan starkaste och svagaste mätta axel.",
     "balanceTooFew": "Det kräver minst två axlar med mätvärden.",
@@ -1967,10 +1959,6 @@
     "measureStrap": "Mät HRV med pulsband"
   },
   "readiness": {
-    "summary": "Sammanfattning",
-    "summaryBasis_one": "från {{count}} uppgift, lika viktad",
-    "summaryBasis_other": "från {{count}} uppgifter, lika viktade",
-    "equalWeights": "lika viktade",
     "lean": {
       "favourable": "gynnsamt",
       "middle": "medel",
@@ -1995,12 +1983,11 @@
       "soreness": "1 = ingen, 10 = svår",
       "motivation": "1 = ingen, 10 = mycket hög"
     },
-    "score": "Readiness",
     "basis": "{{answered}} av {{total}} frågor besvarade",
     "noAnswers": "Ingen fråga besvarad ännu.",
     "save": "Använd",
     "skip": "Hoppa över",
-    "disclaimer": "Alla poster är självskattningar en viss dag, inte mätningar. Readiness är det oviktade medelvärdet av de besvarade frågorna — en viktning gick inte att motivera. KYDON härleder varken träningsklartecken eller hälsobedömning ur detta.",
+    "disclaimer": "Alla poster är självskattningar en viss dag, inte mätningar. Varje svar står för sig. KYDON härleder varken träningsklartecken eller hälsobedömning ur detta.",
     "sleepRule": "KYDON-regel, inte vetenskapligt granskad: För den här enda natten räknas under 6 h som ”ogynnsamt” och från 7 h som ”gynnsamt”.",
     "sleepRuleMinor": "KYDON-regel, inte vetenskapligt granskad: För den här enda natten räknas under 8 h (upp till 12 år under 9 h) som ”ogynnsamt”. Den amerikanska myndigheten CDC använder dessa timgränser för vanlig sömn."
   },
@@ -3280,15 +3267,7 @@
       "noRepeats": "Inget test har ännu någon upprepning.",
       "methodsDiffer": "{{name}}: {{n}} olika mätförhållanden, jämförelsen är begränsad.",
       "allComparable": "För {{count}} test med upprepning stämmer de registrerade förhållandena överens.",
-      "level": "Datakvalitet: {{level}}.",
-      "component": "{{name}}: {{value}} %",
       "otherProtocol": "Uppmätta under andra förhållanden och därför inte jämförda: {{n}}."
-    },
-    "comp": {
-      "coverage": "Täckning",
-      "recency": "Aktualitet",
-      "quality": "Mätkvalitet",
-      "depth": "Djup"
     }
   },
   "brief": {
@@ -3297,7 +3276,7 @@
     "range": "{{from}} till {{to}}",
     "form": {
       "title": "Datakvalitet",
-      "text": "Datakvalitet för dina mätningar: {{level}}."
+      "text": "Dataunderlag för dina mätningar: {{line}}"
     },
     "finding": {
       "title": "Veckans fynd",
@@ -3903,7 +3882,7 @@
       },
       "ANALYZE": {
         "name": "Analysera",
-        "body": "Styrkor, stabila områden och utvecklingspotential. Vid god datatillförlitlighet och hälften av de obligatoriska områdena."
+        "body": "Styrkor, stabila områden och utvecklingspotential. Från hälften av de obligatoriska områdena."
       },
       "PRESCRIBE": {
         "name": "Ordinera",
@@ -3914,20 +3893,18 @@
     "locked": "ännu låst",
     "profile": "Prestationsprofil",
     "coverage": "{{ok}} av {{total}} obligatoriska områden tillräckligt mätta",
-    "reliability": "Total datatillförlitlighet: {{level}}",
     "required": "Obligatoriskt",
     "recommended": "Rekommenderat",
     "status": {
-      "ok": "{{n}} mätningar, aktuella",
-      "thin": "{{n}} mätning, minst två behövs",
-      "stale": "{{n}} mätningar, senaste för {{days}} dagar sedan (gräns {{max}})",
+      "ok": "tillräckligt mätt",
+      "thin": "ännu inte tillräckligt",
+      "stale": "för gammalt",
       "missing": "inte mätt"
     },
-    "note": "Tillräckligt betyder: minst två mätningar, den senaste inte äldre än {{max}} dagar. Obligatoriskt är det din idrott kräver starkt. Det är appens val, inte litteraturvärden.",
+    "note": "Tillräckligt betyder: ett test i området har mätts användbart två olika dagar på samma sätt, och den senaste mätningen är högst {{max}} dagar gammal. Obligatoriskt är det din idrott kräver mycket av. Det här är KYDON-regler utan vetenskaplig källa.",
     "open": "Alla obligatoriska områden är tillräckligt mätta. Planen kan beräknas.",
     "compute": "Beräkna plan",
     "closed": "För en beräknad plan saknas fortfarande:",
-    "reliabilityMissing": "Den totala datatillförlitligheten är fortfarande för låg.",
     "planTests": "Planera tester",
     "preview": "Utvecklarförhandsvisning: beräkna ändå",
     "alt": {
@@ -7099,7 +7076,6 @@
     "emptyBody": "Genomför ditt första test så börjar prestationsprofilen byggas. Relativ styrka och percentiler kräver dessutom kön, födelsedatum och kroppsvikt i profilen.",
     "completeProfile": "Fyll i profilen",
     "overall": "Samlad prestation",
-    "overallNote": "Konfidens {{confidence}} %",
     "primaryLimiter": "Främsta begränsning",
     "noLimiter": "Ingen axel ligger tydligt efter",
     "biggestChange": "Största förändring",
@@ -7197,7 +7173,7 @@
   "analysisHome": {
     "eyebrow": "Analys",
     "title": "Var är jag stark — och var finns potential?",
-    "intro": "Styrkor, potential, nästa rimliga test och prestationsprofilen per idrott. Den djupare utvärderingen — konfidens, balans, jämförelse av tillfällen — ligger nedan.",
+    "intro": "Styrkor, potential, nästa rimliga test och prestationsprofilen per idrott. Den djupare utvärderingen — dataunderlag, balans, jämförelse av tillfällen — ligger nedan.",
     "recommendation": "Rekommendation",
     "reasonLabel": "Skäl",
     "profiles": "Prestationsprofil",
@@ -7212,7 +7188,6 @@
   },
   "body": {
     "figureLabel": "Kroppsvy med markerade prestationsdimensioner",
-    "index": "Kydon-index",
     "detail_population_one": "Från {{count}} test, jämfört med tränade vuxna i din ålder och av ditt kön.",
     "detail_population_other": "Från {{count}} tester, jämfört med tränade vuxna i din ålder och av ditt kön.",
     "detail_personalBest_one": "Från {{count}} test, mätt mot ditt personbästa.",
@@ -7934,6 +7909,33 @@
     "taaa_fatigue_percent": "Trötthetsindex (%)",
     "peakForceWeakerN": "Kraft på den svagare sidan"
   },
+  "gaps": {
+    "unmeasured": "{{test}}: inte mätt än.",
+    "unusable": "{{test}}: mätt, men kan inte användas. {{reason}}",
+    "otherProcedure": "{{test}}: tidigare mätningar följde ett annat tillvägagångssätt. Upprepa testet på samma sätt.",
+    "noRepeat": "{{test}}: mätt en enda dag. En andra mätning en annan dag saknas.",
+    "stale": "{{test}}: senaste mätningen för {{days}} dagar sedan, gräns {{max}} dagar.",
+    "noScatter": "{{test}}: hur mycket värdet varierar från dag till dag är ännu okänt.",
+    "noGroup": "{{test}}: ingen passande jämförelsegrupp.",
+    "repeat": "Upprepning från {{date}}, {{age}}.",
+    "ageDays_one": "{{count}} dag gammal",
+    "ageDays_other": "{{count}} dagar gammal",
+    "ageMonths_one": "{{count}} månad gammal",
+    "ageMonths_other": "{{count}} månader gammal"
+  },
+  "basis": {
+    "title": "Dataunderlag",
+    "core": "{{measured}} av {{total}} kärntester mätta de senaste {{months}} månaderna.",
+    "tests_one": "{{count}} test mätt.",
+    "tests_other": "{{count}} tester mätta.",
+    "unusable": "{{n}} kan inte användas",
+    "otherProcedure": "{{n}} med annat tillvägagångssätt",
+    "noRepeat": "{{n}} utan upprepning",
+    "stale": "{{n}} för gamla",
+    "noScatter": "{{n}} med okänd variation",
+    "noGroup": "{{n}} utan passande jämförelsegrupp",
+    "rules": "Gränserna (två olika dagar, senaste mätningen högst 120 dagar gammal, justerbar per test) är KYDON-regler utan vetenskaplig källa."
+  },
   "exclusion": {
     "used_one": "Av {{count}} värde",
     "used_other": "Av {{count}} värden",
@@ -7954,6 +7956,7 @@
     "climbOverDistance": "Fler höjdmeter än sträcka är inte möjligt. Kontrollera båda uppgifterna; ingen jämförelse.",
     "rsiNoHeight": "Flygtid eller hopphöjd saknas. Utan någon av dem finns inget reaktivt styrkeindex.",
     "repsFirst30": "Fler repetitioner under de första 30 s än totalt. Kontrollera båda talen.",
-    "fvPair": "Extra belastning och hopphöjd hör ihop. Med bara den ena räknas inte hoppet."
+    "fvPair": "Extra belastning och hopphöjd hör ihop. Med bara den ena räknas inte hoppet.",
+    "aborted": "Försöket avbröts."
   }
 }

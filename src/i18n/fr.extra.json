@@ -346,7 +346,7 @@
     "change": "Variation",
     "noChange": "Première mesure — une variation existe à partir de la deuxième.",
     "summary": "En bref",
-    "summaryLine": "{{measured}} axes sur {{planned}} couverts. Confiance du profil : {{confidence}} %.",
+    "summaryLine": "{{measured}} axes sur {{planned}} couverts.",
     "noData": "Aucune mesure n'existe encore pour cet athlète.",
     "disclaimer": "KYDON n'est pas un diagnostic médical. Ce rapport ne pose aucun diagnostic, ne donne aucune recommandation thérapeutique et n'évalue aucun état clinique. Les valeurs de référence sont une base de comparaison, pas une limite physiologique ; là où aucune référence publiée n'existe, la ligne le dit.",
     "generated": "Créé le {{date}} avec KYDON"
@@ -587,8 +587,17 @@
     "reason": {
       "overdue": "Bilan en retard",
       "declining": "Tendance en recul",
-      "thin_data": "Données minces",
-      "no_assessment": "Pas encore de mesure"
+      "no_assessment": "Pas encore de mesure",
+      "thin": {
+        "unmeasured": "Tests principaux non mesurés",
+        "unusable": "Mesures inexploitables",
+        "otherProcedure": "Tests au protocole changeant",
+        "noRepeat": "Tests principaux sans répétition",
+        "stale": "Mesures trop anciennes"
+      },
+      "thinNoSport": {
+        "noRepeat": "Tests sans répétition"
+      }
     },
     "method": "La colonne de tendance indique dans combien de tests la performance a changé plus que la fluctuation habituelle. KYDON ne donne pas de direction globale : avec beaucoup de tests, le hasard suffit à produire quelques changements. « Demande de l’attention » n’est pas un jugement sur la personne mais un renvoi à l’une des raisons indiquées.",
     "soloTitle": "Le mode entraîneur est désactivé",
@@ -619,7 +628,6 @@
       "drops": "reculs établis",
       "withinNoise": "dans la variation",
       "unknown": "encore inconnu",
-      "medianGain": "médiane des gains",
       "perAthlete": "Par athlète",
       "perTest": "Par test",
       "compared": "comparés",
@@ -631,10 +639,10 @@
     },
     "signals": {
       "availability": "Disponibilité",
-      "availabilityIntro": "Auto-évaluation au fil des sessions. Un motif de discussion — pas un feu vert, pas une interdiction.",
-      "declining": "{{name}} : {{latest}} après {{baseline}} auparavant — {{drop}} points sous sa propre ligne, deux sessions de suite.",
+      "availabilityIntro": "Auto-évaluation au fil des sessions. Seules les sessions avec les mêmes questions répondues sont comparées. Un motif de discussion — pas un feu vert, pas une interdiction.",
+      "declining": "{{name}} : auto-évaluation nettement sous sa propre ligne lors de deux sessions de suite.",
       "steady": "Personne ne se situe actuellement sous sa propre ligne.",
-      "insufficient": "Une tendance demande trois auto-évaluations par athlète.",
+      "insufficient": "Une tendance demande trois auto-évaluations par athlète avec les mêmes questions répondues.",
       "newcomers": "Nouveaux",
       "newcomersIntro": "Situés après une session — pas après six mois d'observation.",
       "newcomer": "depuis {{days}} jours · {{results}} mesures · {{covered}} axes sur {{total}} couverts",
@@ -967,7 +975,6 @@
     "measurements": "Mesures",
     "date": "Date",
     "method": "Sur la méthode",
-    "methodConfidence": "La confiance se compose à parts égales de la couverture des axes, de l'actualité, de la qualité des données et de la profondeur. Elle est non pondérée parce qu'une pondération ne pourrait pas être justifiée.",
     "methodNorms": "Chaque percentile se rapporte au groupe de comparaison indiqué à côté de la valeur. Des percentiles de groupes différents ne sont pas combinés.",
     "methodDerived": "Valeurs dérivées : 1RM selon Epley, VO2max selon Cooper à partir de la distance de course. Les deux sont des formules d'estimation ; leur dispersion augmente respectivement avec le nombre de répétitions et avec un terrain irrégulier.",
     "branding": "Personnaliser le rapport",
@@ -1002,21 +1009,6 @@
     "intro": "Ce qui a changé dans le temps — et ce que cette affirmation peut supporter. L'ordre est voulu : un changement de 4 % sur deux mesures à dix jours d'écart, c'est du bruit.",
     "emptyTitle": "Rien à analyser pour l'instant",
     "emptyBody": "Une évolution demande au moins deux mesures du même test. Crée un bilan et répète-le après quelques semaines.",
-    "confidence": "Confiance",
-    "confidenceHint": "Ce profil est-il bien étayé ?",
-    "confidenceFormula": "Quatre parts à poids égal. Volontairement non pondérées : une pondération injustifiable serait une précision inventée.",
-    "component": {
-      "coverage": "Couverture",
-      "recency": "Actualité",
-      "quality": "Qualité des données",
-      "depth": "Profondeur"
-    },
-    "detail": {
-      "coverage": "{{covered}} axes sur {{total}}",
-      "recency": "dernière mesure il y a {{days}} jours",
-      "quality": "{{valid}} sur {{total}} sans réserve",
-      "depth": "{{deepEnough}} axes sur {{total}} mesurés plus d'une fois"
-    },
     "balance": "Équilibre",
     "balanceHint": "Écart entre l'axe mesuré le plus fort et le plus faible.",
     "balanceTooFew": "Cela demande au moins deux axes avec des mesures.",
@@ -1967,10 +1959,6 @@
     "measureStrap": "Mesurer la VFC avec une ceinture thoracique"
   },
   "readiness": {
-    "summary": "Synthèse",
-    "summaryBasis_one": "sur {{count}} donnée, pondération égale",
-    "summaryBasis_other": "sur {{count}} données, pondération égale",
-    "equalWeights": "pondération égale",
     "lean": {
       "favourable": "favorable",
       "middle": "moyen",
@@ -1995,12 +1983,11 @@
       "soreness": "1 = aucune, 10 = sévères",
       "motivation": "1 = aucune, 10 = très élevée"
     },
-    "score": "Disponibilité",
     "basis": "{{answered}} questions sur {{total}} répondues",
     "noAnswers": "Aucune question répondue pour l'instant.",
     "save": "Appliquer",
     "skip": "Passer",
-    "disclaimer": "Toutes les entrées sont des auto-évaluations d'un jour donné, pas des mesures. La disponibilité est la moyenne non pondérée des questions répondues — une pondération ne pourrait pas être justifiée. KYDON n'en tire ni feu vert pour l'entraînement ni évaluation de santé.",
+    "disclaimer": "Toutes les entrées sont des auto-évaluations d'un jour donné, pas des mesures. Chaque réponse compte pour elle-même. KYDON n'en tire ni feu vert pour l'entraînement ni évaluation de santé.",
     "sleepRule": "Règle KYDON, non vérifiée scientifiquement : Pour cette seule nuit, moins de 6 h compte comme « défavorable », à partir de 7 h comme « favorable ».",
     "sleepRuleMinor": "Règle KYDON, non vérifiée scientifiquement : Pour cette seule nuit, moins de 8 h (jusqu’à 12 ans, moins de 9 h) compte comme « défavorable ». L’agence américaine CDC utilise ces limites d’heures pour le sommeil habituel."
   },
@@ -3280,15 +3267,7 @@
       "noRepeats": "Aucun test n'a encore de répétition.",
       "methodsDiffer": "{{name}} : {{n}} conditions de mesure différentes, la comparaison est limitée.",
       "allComparable": "Pour {{count}} tests répétés, les conditions enregistrées concordent.",
-      "level": "Fiabilité des données : {{level}}.",
-      "component": "{{name}} : {{value}} %",
       "otherProtocol": "Mesurés dans d’autres conditions et donc non comparés : {{n}}."
-    },
-    "comp": {
-      "coverage": "Couverture",
-      "recency": "Actualité",
-      "quality": "Qualité de mesure",
-      "depth": "Profondeur"
     }
   },
   "brief": {
@@ -3297,7 +3276,7 @@
     "range": "{{from}} au {{to}}",
     "form": {
       "title": "Fiabilité des données",
-      "text": "Fiabilité des données de tes mesures : {{level}}."
+      "text": "Base de données de tes mesures : {{line}}"
     },
     "finding": {
       "title": "Constat de la semaine",
@@ -3903,7 +3882,7 @@
       },
       "ANALYZE": {
         "name": "Analyser",
-        "body": "Forces, zones solides et potentiel de progression. Avec une bonne fiabilité des données et la moitié des zones obligatoires."
+        "body": "Points forts, domaines solides et potentiel de progrès. À partir de la moitié des domaines obligatoires."
       },
       "PRESCRIBE": {
         "name": "Prescrire",
@@ -3914,20 +3893,18 @@
     "locked": "encore verrouillé",
     "profile": "Profil de performance",
     "coverage": "{{ok}} zones obligatoires sur {{total}} suffisamment mesurées",
-    "reliability": "Fiabilité globale des données : {{level}}",
     "required": "Obligatoire",
     "recommended": "Recommandé",
     "status": {
-      "ok": "{{n}} mesures, récentes",
-      "thin": "{{n}} mesure, au moins deux nécessaires",
-      "stale": "{{n}} mesures, dernière il y a {{days}} jours (limite {{max}})",
+      "ok": "suffisamment mesuré",
+      "thin": "pas encore suffisant",
+      "stale": "trop ancien",
       "missing": "non mesuré"
     },
-    "note": "Suffisant signifie : au moins deux mesures, la dernière pas plus ancienne que {{max}} jours. Obligatoire = ce que ton sport exige fortement. Ce sont des choix de l’app, pas des valeurs de la littérature.",
+    "note": "Suffisant signifie : un test du domaine a été mesuré de façon exploitable deux jours différents avec le même protocole, la mesure la plus récente datant de {{max}} jours au plus. Est obligatoire ce que ton sport exige fortement. Ce sont des règles KYDON sans source scientifique.",
     "open": "Toutes les zones obligatoires sont suffisamment mesurées. Le plan peut être calculé.",
     "compute": "Calculer le plan",
     "closed": "Pour un plan calculé, il manque encore :",
-    "reliabilityMissing": "La fiabilité globale des données est encore trop basse.",
     "planTests": "Planifier des tests",
     "preview": "Aperçu développeur : calculer quand même",
     "alt": {
@@ -7099,7 +7076,6 @@
     "emptyBody": "Réalise ton premier test et ton profil de performance commence à se construire. La force relative et les percentiles demandent aussi le sexe, la date de naissance et le poids de corps dans ton profil.",
     "completeProfile": "Compléter le profil",
     "overall": "Performance globale",
-    "overallNote": "Confiance {{confidence}} %",
     "primaryLimiter": "Facteur limitant principal",
     "noLimiter": "Aucun axe n'est nettement en retrait",
     "biggestChange": "Plus grand changement",
@@ -7197,7 +7173,7 @@
   "analysisHome": {
     "eyebrow": "Analyse",
     "title": "Où suis-je fort — et où est le potentiel ?",
-    "intro": "Points forts, potentiel, prochain test utile et profil de performance par sport. L'évaluation approfondie — confiance, équilibre, comparaison de sessions — se trouve en dessous.",
+    "intro": "Points forts, potentiel, prochain test utile et profil de performance par sport. L'évaluation approfondie — état des données, équilibre, comparaison de sessions — se trouve en dessous.",
     "recommendation": "Recommandation",
     "reasonLabel": "Raison",
     "profiles": "Profil de performance",
@@ -7212,7 +7188,6 @@
   },
   "body": {
     "figureLabel": "Vue du corps avec les dimensions de performance mises en évidence",
-    "index": "Indice Kydon",
     "detail_population_one": "D'après {{count}} test, comparé à des adultes entraînés de ton âge et de ton sexe.",
     "detail_population_other": "D'après {{count}} tests, comparé à des adultes entraînés de ton âge et de ton sexe.",
     "detail_personalBest_one": "D'après {{count}} test, rapporté à ton record personnel.",
@@ -7934,6 +7909,33 @@
     "taaa_fatigue_percent": "Indice de fatigue (%)",
     "peakForceWeakerN": "Force du côté le plus faible"
   },
+  "gaps": {
+    "unmeasured": "{{test}} : pas encore mesuré.",
+    "unusable": "{{test}} : mesuré, mais inexploitable. {{reason}}",
+    "otherProcedure": "{{test}} : les mesures précédentes suivaient un autre protocole. Refais le test avec le même protocole.",
+    "noRepeat": "{{test}} : mesuré un seul jour. Il manque une deuxième mesure un autre jour.",
+    "stale": "{{test}} : dernière mesure il y a {{days}} jours, limite {{max}} jours.",
+    "noScatter": "{{test}} : on ne sait pas encore de combien la valeur varie d’un jour à l’autre.",
+    "noGroup": "{{test}} : aucun groupe de comparaison adapté.",
+    "repeat": "Répétition du {{date}}, {{age}}.",
+    "ageDays_one": "datant de {{count}} jour",
+    "ageDays_other": "datant de {{count}} jours",
+    "ageMonths_one": "datant de {{count}} mois",
+    "ageMonths_other": "datant de {{count}} mois"
+  },
+  "basis": {
+    "title": "Base de données",
+    "core": "{{measured}} tests principaux sur {{total}} mesurés ces {{months}} derniers mois.",
+    "tests_one": "{{count}} test mesuré.",
+    "tests_other": "{{count}} tests mesurés.",
+    "unusable": "{{n}} inexploitables",
+    "otherProcedure": "{{n}} avec un autre protocole",
+    "noRepeat": "{{n}} sans répétition",
+    "stale": "{{n}} trop anciens",
+    "noScatter": "{{n}} à variation inconnue",
+    "noGroup": "{{n}} sans groupe de comparaison adapté",
+    "rules": "Les limites (deux jours différents, mesure la plus récente de 120 jours au plus, réglable par test) sont des règles KYDON sans source scientifique."
+  },
   "exclusion": {
     "used_one": "À partir de {{count}} valeur",
     "used_other": "À partir de {{count}} valeurs",
@@ -7954,6 +7956,7 @@
     "climbOverDistance": "Plus de dénivelé que de distance, c’est impossible. Vérifie les deux valeurs ; aucune comparaison.",
     "rsiNoHeight": "Il manque le temps de vol ou la hauteur du saut. Sans l’un des deux, pas d’indice de force réactive.",
     "repsFirst30": "Plus de répétitions dans les 30 premières secondes qu’au total. Vérifie les deux nombres.",
-    "fvPair": "Charge ajoutée et hauteur de saut vont ensemble. Avec une seule des deux, ce saut ne compte pas."
+    "fvPair": "Charge ajoutée et hauteur de saut vont ensemble. Avec une seule des deux, ce saut ne compte pas.",
+    "aborted": "L’essai a été interrompu."
   }
 }

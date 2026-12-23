@@ -346,7 +346,7 @@
     "change": "Verandering",
     "noChange": "Eerste meting — een verandering bestaat vanaf de tweede.",
     "summary": "In het kort",
-    "summaryLine": "{{measured}} van {{planned}} assen gedekt. Profielbetrouwbaarheid: {{confidence}} %.",
+    "summaryLine": "{{measured}} van {{planned}} assen gedekt.",
     "noData": "Voor deze atleet bestaan nog geen metingen.",
     "disclaimer": "KYDON is geen medische diagnostiek. Dit rapport stelt geen diagnose, geeft geen therapeutisch advies en beoordeelt geen klinische toestand. Referentiewaarden zijn een vergelijkingsbasis, geen fysiologische grens; waar geen gepubliceerde referentie bestaat, zegt de rij dat.",
     "generated": "Aangemaakt op {{date}} met KYDON"
@@ -587,8 +587,17 @@
     "reason": {
       "overdue": "Testsessie achterstallig",
       "declining": "Dalende trend",
-      "thin_data": "Weinig data",
-      "no_assessment": "Nog geen meting"
+      "no_assessment": "Nog geen meting",
+      "thin": {
+        "unmeasured": "Kerntests niet gemeten",
+        "unusable": "Metingen niet bruikbaar",
+        "otherProcedure": "Tests met wisselende werkwijze",
+        "noRepeat": "Kerntests zonder herhaling",
+        "stale": "Metingen te oud"
+      },
+      "thinNoSport": {
+        "noRepeat": "Tests zonder herhaling"
+      }
     },
     "method": "Bij de trend staat in hoeveel tests de prestatie sterker is veranderd dan de gebruikelijke schommeling. KYDON noemt geen algemene richting: bij veel tests levert het toeval alleen al enkele veranderingen op. “Aandacht nodig” is geen oordeel over de persoon, maar een verwijzing naar een van de genoemde redenen.",
     "soloTitle": "Trainersmodus staat uit",
@@ -619,7 +628,6 @@
       "drops": "aangetoonde dalingen",
       "withinNoise": "binnen variatie",
       "unknown": "nog onbekend",
-      "medianGain": "mediaan van de winsten",
       "perAthlete": "Per atleet",
       "perTest": "Per test",
       "compared": "vergeleken",
@@ -631,10 +639,10 @@
     },
     "signals": {
       "availability": "Beschikbaarheid",
-      "availabilityIntro": "Zelfbeoordeling over sessies heen. Een aanleiding voor een gesprek — geen vrijgave, geen verbod.",
-      "declining": "{{name}}: {{latest}} na eerder {{baseline}} — {{drop}} punten onder de eigen lijn, twee sessies op rij.",
+      "availabilityIntro": "Zelfbeoordeling over sessies heen. Alleen sessies met dezelfde beantwoorde vragen worden vergeleken. Een aanleiding voor een gesprek — geen vrijgave, geen verbod.",
+      "declining": "{{name}}: zelfbeoordeling twee sessies op rij duidelijk onder de eigen lijn.",
       "steady": "Niemand zit momenteel onder de eigen lijn.",
-      "insufficient": "Een trend vereist drie zelfbeoordelingen per atleet.",
+      "insufficient": "Een trend vereist per atleet drie zelfbeoordelingen met dezelfde beantwoorde vragen.",
       "newcomers": "Nieuwkomers",
       "newcomersIntro": "Geplaatst na één sessie — niet na zes maanden kijken.",
       "newcomer": "sinds {{days}} dagen · {{results}} metingen · {{covered}} van {{total}} assen gedekt",
@@ -967,7 +975,6 @@
     "measurements": "Metingen",
     "date": "Datum",
     "method": "Over de methode",
-    "methodConfidence": "Betrouwbaarheid is in gelijke delen samengesteld uit asdekking, actualiteit, datakwaliteit en diepte. Ze is ongewogen omdat een weging niet te verantwoorden was.",
     "methodNorms": "Elk percentiel hoort bij de vergelijkingsgroep die bij de waarde staat. Percentielen van verschillende groepen worden niet samengevoegd.",
     "methodDerived": "Afgeleide waarden: 1RM volgens Epley, VO2max volgens Cooper uit de loopafstand. Beide zijn schattingsformules; hun spreiding groeit met het aantal herhalingen respectievelijk met oneffen terrein.",
     "branding": "Rapport aanpassen",
@@ -1002,21 +1009,6 @@
     "intro": "Wat in de tijd veranderde — en hoeveel die uitspraak kan dragen. De volgorde is bewust: een verandering van 4 % over twee metingen tien dagen uit elkaar is ruis.",
     "emptyTitle": "Nog niets te analyseren",
     "emptyBody": "Een ontwikkeling vereist minstens twee metingen van dezelfde test. Maak een testsessie aan en herhaal die na een paar weken.",
-    "confidence": "Betrouwbaarheid",
-    "confidenceHint": "Hoe goed is dit profiel onderbouwd?",
-    "confidenceFormula": "Vier delen met gelijk gewicht. Bewust ongewogen: een weging die niet te verantwoorden is, zou verzonnen precisie zijn.",
-    "component": {
-      "coverage": "Dekking",
-      "recency": "Actualiteit",
-      "quality": "Datakwaliteit",
-      "depth": "Diepte"
-    },
-    "detail": {
-      "coverage": "{{covered}} van {{total}} assen",
-      "recency": "laatste meting {{days}} dagen geleden",
-      "quality": "{{valid}} van {{total}} zonder voorbehoud",
-      "depth": "{{deepEnough}} van {{total}} assen meer dan één keer gemeten"
-    },
     "balance": "Balans",
     "balanceHint": "Verschil tussen de sterkste en de zwakste gemeten as.",
     "balanceTooFew": "Hiervoor zijn minstens twee assen met meetwaarden nodig.",
@@ -1967,10 +1959,6 @@
     "measureStrap": "HRV meten met borstband"
   },
   "readiness": {
-    "summary": "Samenvatting",
-    "summaryBasis_one": "uit {{count}} gegeven, gelijk gewogen",
-    "summaryBasis_other": "uit {{count}} gegevens, gelijk gewogen",
-    "equalWeights": "gelijk gewogen",
     "lean": {
       "favourable": "gunstig",
       "middle": "gemiddeld",
@@ -1995,12 +1983,11 @@
       "soreness": "1 = geen, 10 = ernstig",
       "motivation": "1 = geen, 10 = zeer hoog"
     },
-    "score": "Gereedheid",
     "basis": "{{answered}} van {{total}} vragen beantwoord",
     "noAnswers": "Nog geen vraag beantwoord.",
     "save": "Toepassen",
     "skip": "Overslaan",
-    "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Gereedheid is het ongewogen gemiddelde van de beantwoorde vragen — een weging was niet te verantwoorden. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af.",
+    "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Elk antwoord staat op zichzelf. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af.",
     "sleepRule": "KYDON-regel, niet wetenschappelijk getoetst: Voor deze ene nacht geldt minder dan 6 uur als «ongunstig», vanaf 7 uur als «gunstig».",
     "sleepRuleMinor": "KYDON-regel, niet wetenschappelijk getoetst: Voor deze ene nacht geldt minder dan 8 uur (tot en met 12 jaar minder dan 9 uur) als «ongunstig». De Amerikaanse dienst CDC gebruikt deze uurgrenzen voor de gebruikelijke slaap."
   },
@@ -3280,15 +3267,7 @@
       "noRepeats": "Nog geen test heeft een herhaling.",
       "methodsDiffer": "{{name}}: {{n}} verschillende meetomstandigheden, de vergelijking is beperkt.",
       "allComparable": "Bij {{count}} tests met herhaling komen de vastgelegde omstandigheden overeen.",
-      "level": "Betrouwbaarheid van de gegevens: {{level}}.",
-      "component": "{{name}}: {{value}} %",
       "otherProtocol": "Onder andere omstandigheden gemeten en daarom niet vergeleken: {{n}}."
-    },
-    "comp": {
-      "coverage": "Dekking",
-      "recency": "Actualiteit",
-      "quality": "Meetkwaliteit",
-      "depth": "Diepte"
     }
   },
   "brief": {
@@ -3297,7 +3276,7 @@
     "range": "{{from}} tot {{to}}",
     "form": {
       "title": "Betrouwbaarheid van gegevens",
-      "text": "Betrouwbaarheid van je metingen: {{level}}."
+      "text": "Databasis van je metingen: {{line}}"
     },
     "finding": {
       "title": "Bevinding van de week",
@@ -3903,7 +3882,7 @@
       },
       "ANALYZE": {
         "name": "Analyseren",
-        "body": "Sterke punten, solide gebieden en ontwikkelruimte. Bij goede betrouwbaarheid van de gegevens en de helft van de verplichte gebieden."
+        "body": "Sterke punten, solide gebieden en ontwikkelpotentieel. Vanaf de helft van de verplichte gebieden."
       },
       "PRESCRIBE": {
         "name": "Voorschrijven",
@@ -3914,20 +3893,18 @@
     "locked": "nog vergrendeld",
     "profile": "Prestatieprofiel",
     "coverage": "{{ok}} van {{total}} verplichte gebieden voldoende gemeten",
-    "reliability": "Algemene betrouwbaarheid van de gegevens: {{level}}",
     "required": "Verplicht",
     "recommended": "Aanbevolen",
     "status": {
-      "ok": "{{n}} metingen, actueel",
-      "thin": "{{n}} meting, minstens twee nodig",
-      "stale": "{{n}} metingen, laatste {{days}} dagen geleden (grens {{max}})",
+      "ok": "voldoende gemeten",
+      "thin": "nog niet voldoende",
+      "stale": "te oud",
       "missing": "niet gemeten"
     },
-    "note": "Voldoende betekent: minstens twee metingen, de laatste niet ouder dan {{max}} dagen. Verplicht is wat jouw sport sterk vraagt. Dit zijn keuzes van de app, geen literatuurwaarden.",
+    "note": "Voldoende betekent: één test van het gebied is op twee verschillende dagen op dezelfde manier bruikbaar gemeten, de recentste meting hoogstens {{max}} dagen oud. Verplicht is wat je sport sterk vraagt. Dit zijn KYDON-regels zonder wetenschappelijke bron.",
     "open": "Alle verplichte gebieden zijn voldoende gemeten. Het plan kan worden berekend.",
     "compute": "Plan berekenen",
     "closed": "Voor een berekend plan ontbreekt nog:",
-    "reliabilityMissing": "De algemene betrouwbaarheid van de gegevens is nog te laag.",
     "planTests": "Tests plannen",
     "preview": "Ontwikkelaarsvoorbeeld: toch berekenen",
     "alt": {
@@ -7099,7 +7076,6 @@
     "emptyBody": "Voer je eerste test uit en je prestatieprofiel begint zich op te bouwen. Relatieve kracht en percentielen hebben ook geslacht, geboortedatum en lichaamsgewicht in je profiel nodig.",
     "completeProfile": "Profiel aanvullen",
     "overall": "Totaalprestatie",
-    "overallNote": "Betrouwbaarheid {{confidence}} %",
     "primaryLimiter": "Belangrijkste beperking",
     "noLimiter": "Geen as blijft duidelijk achter",
     "biggestChange": "Grootste verandering",
@@ -7197,7 +7173,7 @@
   "analysisHome": {
     "eyebrow": "Analyse",
     "title": "Waar ben ik sterk — en waar zit potentieel?",
-    "intro": "Sterke punten, potentieel, de volgende zinvolle test en het prestatieprofiel per sport. De diepere evaluatie — betrouwbaarheid, balans, sessievergelijking — staat hieronder.",
+    "intro": "Sterke punten, potentieel, de volgende zinvolle test en het prestatieprofiel per sport. De diepere evaluatie — gegevensbasis, balans, sessievergelijking — staat hieronder.",
     "recommendation": "Aanbeveling",
     "reasonLabel": "Reden",
     "profiles": "Prestatieprofiel",
@@ -7212,7 +7188,6 @@
   },
   "body": {
     "figureLabel": "Lichaamsweergave met gemarkeerde prestatiedimensies",
-    "index": "Kydon-index",
     "detail_population_one": "Uit {{count}} test, vergeleken met getrainde volwassenen van jouw leeftijd en geslacht.",
     "detail_population_other": "Uit {{count}} tests, vergeleken met getrainde volwassenen van jouw leeftijd en geslacht.",
     "detail_personalBest_one": "Uit {{count}} test, afgezet tegen je persoonlijk record.",
@@ -7934,6 +7909,33 @@
     "taaa_fatigue_percent": "Vermoeidheidsindex (%)",
     "peakForceWeakerN": "Kracht van de zwakste zijde"
   },
+  "gaps": {
+    "unmeasured": "{{test}}: nog niet gemeten.",
+    "unusable": "{{test}}: gemeten, maar niet bruikbaar. {{reason}}",
+    "otherProcedure": "{{test}}: eerdere metingen volgden een andere werkwijze. Herhaal de test op dezelfde manier.",
+    "noRepeat": "{{test}}: op één dag gemeten. Een tweede meting op een andere dag ontbreekt.",
+    "stale": "{{test}}: laatste meting {{days}} dagen geleden, grens {{max}} dagen.",
+    "noScatter": "{{test}}: hoeveel de waarde van dag tot dag schommelt, is nog onbekend.",
+    "noGroup": "{{test}}: geen passende vergelijkingsgroep.",
+    "repeat": "Herhaling van {{date}}, {{age}}.",
+    "ageDays_one": "{{count}} dag oud",
+    "ageDays_other": "{{count}} dagen oud",
+    "ageMonths_one": "{{count}} maand oud",
+    "ageMonths_other": "{{count}} maanden oud"
+  },
+  "basis": {
+    "title": "Databasis",
+    "core": "{{measured}} van {{total}} kerntests gemeten in de laatste {{months}} maanden.",
+    "tests_one": "{{count}} test gemeten.",
+    "tests_other": "{{count}} tests gemeten.",
+    "unusable": "{{n}} niet bruikbaar",
+    "otherProcedure": "{{n}} met een andere werkwijze",
+    "noRepeat": "{{n}} zonder herhaling",
+    "stale": "{{n}} te oud",
+    "noScatter": "{{n}} met onbekende schommeling",
+    "noGroup": "{{n}} zonder passende vergelijkingsgroep",
+    "rules": "De grenzen (twee verschillende dagen, de recentste meting hoogstens 120 dagen oud, per test aanpasbaar) zijn KYDON-regels zonder wetenschappelijke bron."
+  },
   "exclusion": {
     "used_one": "Uit {{count}} waarde",
     "used_other": "Uit {{count}} waarden",
@@ -7954,6 +7956,7 @@
     "climbOverDistance": "Meer hoogtemeters dan afstand kan niet. Controleer beide waarden; geen vergelijking.",
     "rsiNoHeight": "Vluchttijd of spronghoogte ontbreekt. Zonder een van beide is er geen reactieve-krachtindex.",
     "repsFirst30": "Meer herhalingen in de eerste 30 s dan in totaal. Controleer beide getallen.",
-    "fvPair": "Extra gewicht en spronghoogte horen bij elkaar. Met maar één van beide telt deze sprong niet."
+    "fvPair": "Extra gewicht en spronghoogte horen bij elkaar. Met maar één van beide telt deze sprong niet.",
+    "aborted": "De poging is afgebroken."
   }
 }

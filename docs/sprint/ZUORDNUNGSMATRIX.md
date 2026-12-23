@@ -14,7 +14,7 @@ Der Auftrag nennt 52 Registereinträge; das ist der Stand von `cloud/integration
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
 74 der 342 Rechenwege gehören zu mindestens einem Registereintrag, 268 zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
 Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (`WEGE` im Skript) und noch nicht gegengeprüft. Alles Übrige liest das Skript.
-Stand auf diesem Zweig: 299 geprüft, 40 behoben, 3 weiter abweichend, 0 nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
+Stand auf diesem Zweig: 298 geprüft, 40 behoben, 3 weiter abweichend, 0 nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
 Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfstand; heutige Zeilennummern können abweichen.
 
 ## A. Vom Register aus
@@ -100,7 +100,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | A-21 | Trend: Gerade, Änderung, %, Urteil | `domain/analytics.ts:109` | geprüft | – |  |
 | A-22 | vorläufige Richtung | `domain/analytics.ts:171` | geprüft | – |  |
 | A-23 | erste gegen letzte Messung; Terminvergleich | `domain/analytics.ts:207` | geprüft | – |  |
-| A-24 | Belastbarkeit des Profils | `domain/analytics.ts:342` | geprüft | – |  |
+| A-24 | Datenlage: benannte Lücken je Test (ersetzt «Belastbarkeit» N/100) | `domain/testGaps.ts` | ersetzt am 23.12.; neue Zählung nicht unabhängig nachgeprüft | – |  |
 | A-24b | Qualitätsurteil «1RM aus vielen Wiederholungen» | `domain/dataQuality.ts:73` | behoben (M-A04), Prüffall verlangt den richtigen Wert | – |  |
 | A-25 | Balance über die Achsen | `domain/analytics.ts:428` | geprüft | – |  |
 | A-26 | Formvorhersage: Gerade | `domain/formProjection.ts:149` | geprüft | – |  |
@@ -133,7 +133,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | A-54c | Zahl hinter «aus N Messungen» bei der Anforderungslücke | `domain/requirementGap.ts:95` | behoben (M-A05), Prüffall verlangt den richtigen Wert | – |  |
 | A-55 | Community-Perzentil zwischen Stützpunkten | `domain/communityCohort.ts:162` | geprüft | – |  |
 | A-55b | Ausschlussgründe und Kohortenschlüssel | `domain/communityCohort.ts:85` | geprüft | – |  |
-| A-56 | Wirksamkeitsnachweis: Zähler, Nenner, Median | `domain/coachProof.ts:136` | geprüft | – |  |
+| A-56 | Wirksamkeitsnachweis: Zähler, Nenner, Median — Median der Verbesserungen entfernt (23.12.) | `domain/coachProof.ts:136` | geprüft | – |  |
 | A-57 | Rückmeldung an den Trainer: Deckel und Gruppierung | `domain/assignmentReport.ts:38` | geprüft | – |  |
 | A-60 | Perzentil aus Stützstellen | `data/references.ts:441` | geprüft | – |  |
 | A-60b | Richtung je Kennzahl | `data/metricDirection.ts:30` | geprüft | – |  |
@@ -263,7 +263,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | C-04 | Monotonie und Strain | `domain/load.ts:51` | geprüft | `load_monotony` |  |
 | C-05 | Akut/chronisch im Tagebuch | `domain/diary.ts:147` | behoben (M-C02), Prüffall verlangt den richtigen Wert | `acute_chronic_ratio` |  |
 | C-06 | Wochengrenzen, Sommerzeit, Ortstag | `domain/diary.ts:80` | geprüft | – |  |
-| C-07 | Bereitschaftswert und Einstufung | `domain/readiness.ts:40` | geprüft | – |  |
+| C-07 | Bereitschaftswert und Einstufung — Prozentzahl nicht mehr angezeigt (23.12.), Einstufung intern | `domain/readiness.ts:40` | geprüft | – |  |
 | C-08 | Schlafdauer lesen/schreiben | `domain/readiness.ts:77` | geprüft | – |  |
 | C-09 | Median, MAD×1,4826, z gegen Grundlinie | `domain/readinessContext.ts:120/224` | geprüft | `readiness_band` |  |
 | C-10 | Wochenlast/HRV-Vergleich, Tage ausserhalb, Beobachtungstag | `domain/readinessContext.ts:147/224` | behoben (M-C03), Prüffall verlangt den richtigen Wert | – |  |
@@ -358,7 +358,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | D-19 | Übersicht, Wirkungsbericht, Entscheidungsfenster | `domain/cockpit.ts:208` | geprüft | – |  |
 | D-20 | Montagsbericht: Countdown, nächste Messung, leer | `domain/mondayBrief.ts:31` | geprüft | – |  |
 | D-21 | Wochenziel: vier Fenster und Abweichung | `domain/weeklyPlan.ts:35` | geprüft | – |  |
-| D-22 | Verfügbarkeit und Neuzugänge | `domain/availability.ts:73` | geprüft | – |  |
+| D-22 | Verfügbarkeit und Neuzugänge — vergleicht seit 23.12. nur Bögen mit denselben beantworteten Fragen | `domain/availability.ts:73` | geprüft | – |  |
 | D-23 | Abdeckung, Dimensionszeilen, Veränderungen, Stufen | `domain/performanceView.ts:61` | geprüft | – |  |
 | D-24 | Tempo je 100 m/km und Perzentil «von 100» | `domain/meaning.ts:89` | geprüft | – |  |
 | D-25 | Begrenzer, Stärken, nächster Termin, Empfehlungen | `domain/insights.ts:88` | geprüft | – |  |
@@ -425,7 +425,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 
 ## C. Kennzahlen im Testkatalog ohne Registereintrag
 
-Hilfsliste für den Abgleich, keine vierte Zählung der Formeln: 74 Haupt- und abgeleitete Kennzahlen des Katalogs, die das Register nicht führt.
+Hilfsliste für den Abgleich, keine vierte Zählung der Formeln: 77 Haupt- und abgeleitete Kennzahlen des Katalogs, die das Register nicht führt.
 
 | Schlüssel | Tests | Externer Schlüssel |
 |---|---|---|
@@ -484,7 +484,10 @@ Hilfsliste für den Abgleich, keine vierte Zählung der Formeln: 74 Haupt- und a
 | `station_total_s` | `hyrox_simulation` | |
 | `strokes_per_100m` | `swim_100m_backstroke`, `swim_100m_breaststroke`, `swim_100m_butterfly` | |
 | `successfulAttempts` | `opener_simulation` | |
-| `taaaScore` | `taaa_test` | |
+| `taaa_fatigue_percent` | `taaa_test` | |
+| `taaa_kicks_max` | `taaa_test` | |
+| `taaa_kicks_mean` | `taaa_test` | |
+| `taaa_kicks_min` | `taaa_test` | |
 | `thresholdPaceS100` | `swim_incremental` | |
 | `thresholdSpeed` | `lactate_step_test`, `vt1_talk_test` | |
 | `total_actions` | `combat_rounds` | |

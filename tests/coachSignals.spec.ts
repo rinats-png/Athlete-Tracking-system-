@@ -161,7 +161,6 @@ test.describe('Wirksamkeitsnachweis', () => {
   test('ohne zwei Messungen desselben Tests gibt es nichts zu vergleichen', () => {
     const proof = coachProof([athlete('a', { results: [result('grip_strength', '2026-04-01', 50)] })], asOf)
     expect(proof.athletes[0].testsCompared).toBe(0)
-    expect(proof.medianGainPercent).toBeNull()
   })
 
   test('die Testtabelle zählt Athleten je Test', () => {
