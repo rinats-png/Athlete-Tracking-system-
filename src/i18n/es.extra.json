@@ -3961,7 +3961,8 @@
       "not_a_plan": "El archivo no es un plan KYDON.",
       "newer": "El plan viene de una versión más reciente de la app. Actualiza la app e inténtalo de nuevo.",
       "library": "El plan se basa en un plan de la biblioteca que esta versión de la app no tiene. Actualiza la app e inténtalo de nuevo.",
-      "unreviewed": "El plan contiene contenido de la biblioteca aún sin revisar o modificado. Esta versión de la app no lo adopta."
+      "unreviewed": "El plan contiene contenido de la biblioteca aún sin revisar o modificado. Esta versión de la app no lo adopta.",
+      "withheld": "Este plan está retenido hasta que un especialista lo haya revisado."
     },
     "loss": {
       "intro": "No se puede hacer sin pérdidas, así que no se exporta, guarda ni asigna nada. El plan contiene:",
@@ -4327,6 +4328,15 @@
     }
   },
   "prog": {
+    "withheld": {
+      "title": "Retenidos",
+      "body": "Este plan está retenido hasta que un especialista lo haya revisado.",
+      "running": "Puedes conservar el plan que ya empezaste. No se puede volver a iniciar hasta que un especialista lo haya revisado.",
+      "why": {
+        "peaking": "La última sesión pesada es 14 días antes de la competición. No se ha revisado si ese intervalo es adecuado.",
+        "hyroxDeload": "Las semanas de descarga 4 y 8 contienen más carga de la que promete el plan."
+      }
+    },
     "link": "Biblioteca de programas",
     "title": "Planes listos",
     "intro": "Planes completos, semana a semana. Cada dosis está bajo una regla de método con límites; lo que adoptes podrás ajustarlo después.",

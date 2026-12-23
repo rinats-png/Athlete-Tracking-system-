@@ -24,7 +24,7 @@ export function MyTemplates() {
     if (!tpl) return
     const version = tpl.versions.find((v) => v.version === (picked[id] ?? latestVersion(tpl).version)) ?? latestVersion(tpl)
     const r = await read(version.content)
-    if (!r.ok) return setMessage(['newer', 'library', 'unreviewed'].includes(r.error) ? t(`file.err.${r.error}`) : t('lib.unreadable'))
+    if (!r.ok) return setMessage(['newer', 'library', 'unreviewed', 'withheld'].includes(r.error) ? t(`file.err.${r.error}`) : t('lib.unreadable'))
     saveTrainingBlock({ ...r.block, name: tpl.name })
     navigate('/plan/block')
   }

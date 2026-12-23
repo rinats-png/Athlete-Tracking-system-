@@ -3961,7 +3961,8 @@
       "not_a_plan": "Filen är inte en KYDON-plan.",
       "newer": "Planen kommer från en nyare version av appen. Uppdatera appen och försök igen.",
       "library": "Planen bygger på en biblioteksplan som den här versionen av appen inte har. Uppdatera appen och försök igen.",
-      "unreviewed": "Planen innehåller biblioteksinnehåll som inte är fackgranskat än eller har ändrats. Den här versionen av appen tar inte över den."
+      "unreviewed": "Planen innehåller biblioteksinnehåll som inte är fackgranskat än eller har ändrats. Den här versionen av appen tar inte över den.",
+      "withheld": "Den här planen hålls tillbaka tills en fackperson har granskat den."
     },
     "loss": {
       "intro": "Det går inte utan förluster, så inget exporteras, sparas eller tilldelas. Planen innehåller:",
@@ -4327,6 +4328,15 @@
     }
   },
   "prog": {
+    "withheld": {
+      "title": "Tillbakahållna",
+      "body": "Den här planen hålls tillbaka tills en fackperson har granskat den.",
+      "running": "Du kan behålla planen du har påbörjat. Den kan inte startas på nytt förrän en fackperson har granskat den.",
+      "why": {
+        "peaking": "Det sista tunga passet ligger 14 dagar före tävlingen. Om det avståndet passar är inte granskat.",
+        "hyroxDeload": "Avlastningsveckorna 4 och 8 innehåller mer belastning än planen lovar."
+      }
+    },
     "link": "Programbibliotek",
     "title": "Färdiga planer",
     "intro": "Färdiga planer vecka för vecka. Varje dos ligger under en metodregel med gränser; det du tar över kan du justera senare.",

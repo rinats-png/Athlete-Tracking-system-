@@ -1,3 +1,4 @@
+import { withheldReason } from '@/domain/withheldPlans'
 import { ROM_KIND, type RomKind } from '@/data/mobility'
 import type {
   Autonomy,
@@ -313,9 +314,10 @@ export function libraryBlockReviewed(plan: PlanHead, libraryVersion: string | nu
  * Vorschau: jeder (als ungeprüft gekennzeichnet). Ohne Vorschauschalter
  * (`live`): nur geprüfte Pläne — dieselbe Regel wie `ruleUsable` für das
  * Regelregister (Produktdoktrin Nachtrag 1, Punkt 4). Aus: keiner.
+ * Zurückgehaltene Pläne (`withheldPlans.ts`): in keinem Bau.
  */
 export function libraryPlanUsable(plan: PlanHead, rules: MethodRule[], mode: 'off' | 'preview' | 'live'): boolean {
-  if (mode === 'off') return false
+  if (mode === 'off' || withheldReason(plan.plan_id)) return false
   return mode === 'preview' || planReviewed(plan, rules)
 }
 

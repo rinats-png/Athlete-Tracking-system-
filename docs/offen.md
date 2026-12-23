@@ -10,6 +10,17 @@ Stand: 23. Dezember 2026
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
+## Stand 23.12. — Zwei Pläne zurückgehalten (`cloud/b-plaene-zurueckhalten`)
+
+Gebaut, nicht abgenommen. «Powerlifting Peaking» und «HYROX Performance» lassen sich in keinem Bau neu starten oder empfehlen (Bibliothek, Suche, freies Training, Coach, Datei, Vorlage, Zuweisung); die Bibliothek nennt den Grund. Begonnene Pläne laufen mit Hinweis weiter. Liste: `src/domain/withheldPlans.ts`.
+
+| Offen | Wartet auf |
+|---|---|
+| Unabhängige Prüfung des Zurückhaltens | Koordination |
+| Peaking: Ist die letzte schwere Einheit 14 Tage vor dem Wettkampf richtig? HYROX: Entlastung in Woche 4 und 8. Danach Eintrag streichen | Fachperson |
+| Schon verschickte Zuweisungen dieser zwei Pläne lassen sich nicht mehr annehmen; die Trainerliste zeigt das nicht | Koordination (zur Kenntnis) |
+| Für HYROX und Wettkampf in etwa 10 Wochen bleibt als Vorschlag nur der Grundlagenplan | Fachperson |
+
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 
 Umgesetzt und fachlich gegengeprüft ohne Auflage (Stand 62a28368; Barrierefreiheit dort nicht geprüft), nicht abgenommen: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone. Testkarte, Wiederholungsplaner, Testbatterie und Testvorschläge rechnen Alter und Fälligkeit mit denselben Funktionen (`daysSince`, `retestDue`); die Tage bis zum Retest kommen überall aus `daysToRetest`.
