@@ -1,0 +1,21 @@
+{
+ "art": "bau",
+ "prio": 2,
+ "schreibt": [
+  "src/lib/supabase/shareRetraction.ts",
+  "src/lib/supabase/healthShare.ts",
+  "supabase/functions/"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "P0-D2",
+ "titel": "D Widerruf über 1000 Freigaben (seitenweise), Push-Grenzen",
+ "wer": "Supabase",
+ "fehler": "freigaben-seiten",
+ "abnahme": "echte lokale Datenbank",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:55Z",
+ "seit": "2026-12-23T16:55Z",
+ "aktiv": "2026-12-23T16:55Z"
+}
