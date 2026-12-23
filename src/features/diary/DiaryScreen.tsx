@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { restList } from '@/features/shared/loadGapText'
 import { useTranslation } from 'react-i18next'
 import { GateNotice } from '@/features/billing/Gate'
 import { useBilling } from '@/features/billing/BillingProvider'
@@ -21,6 +22,9 @@ import type { StoredDiarySession } from '@/lib/store/localStore'
 import { shownNote } from '@/domain/activeWorkout'
 import {
   acuteChronic,
+  loadGaps,
+  busyDays,
+  restDays,
   completeness,
   dayLoad,
   entryOn,
@@ -68,7 +72,7 @@ function shift(day: string, delta: number): string {
 export function DiaryScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { diary, saveDiaryEntry, diaryFields, setDiaryFields, role } = useAppData()
+  const { diary, activities, workouts, saveDiaryEntry, diaryFields, setDiaryFields, role } = useAppData()
   const billing = useBilling()
   const today = localDay()
   const [day, setDay] = useState(today)
@@ -132,7 +136,11 @@ export function DiaryScreen() {
   const sleep7 = rollingMean(diary, 'sleepHours', today, 7)
   const load7 = loadSum(diary, today, 7)
   const trend = weightTrend(diary, today)
-  const ratio = acuteChronic(diary, today)
+  const busy = busyDays(activities, workouts)
+  const ratio = acuteChronic(diary, today, busy)
+  const gaps = loadGaps(diary, today, busy)
+  const restedDays = restDays(diary, today, busy)
+  const rest = restedDays.length
   const full = completeness(diary, today, 14)
 
   return (
@@ -435,7 +443,7 @@ export function DiaryScreen() {
       </Panel>
 
       {/* --- Tageskontext: heute gegen die eigene Bandbreite ---------- */}
-      <ReadinessContextPanel className="mb-4" />
+      <ReadinessContextPanel className="mb-4" hideRestDays />
 
       {/* --- Vierzehn Tage ------------------------------------------- */}
       <Panel className="mb-4">
@@ -482,11 +490,16 @@ export function DiaryScreen() {
             unit="AU"
             meta={
               ratio == null
-                ? t('diary.stats.ratioNeeds')
-                : t('diary.stats.ratio', { ratio: formatNumber(ratio, locale, 2) })
+                ? gaps.days > 0 ? t('load.gapsShort', gaps) : t('diary.stats.ratioNeeds')
+                : `${t('diary.stats.ratio', { ratio: formatNumber(ratio, locale, 2) })}${rest > 0 ? ` · ${t('load.restCount', { n: rest })}` : ''}`
             }
           />
         </div>
+        {rest > 0 && (
+          <p className="border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-secondary" data-testid="load-rest-days">
+            {t('load.restDays', { weeks: 4, list: restList(restedDays, locale) })}
+          </p>
+        )}
         <p className="border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-muted">
           {t('diary.stats.completeness', { pct: Math.round(full * 100) })} · {t('diary.stats.noJudgement')}
         </p>

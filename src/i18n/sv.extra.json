@@ -400,45 +400,6 @@
     "sameAs": "Som {{tier}}, med fler idrottare och fler tränare i teamet.",
     "promiseMeasure": "Att mäta och utvärdera kostar ingenting. Du betalar för sammanhang, framförhållning och uppföljning av flera adepter — inte för åtkomst till dina egna värden.",
     "promiseHistory": "När en nivå tar slut är dina data fortfarande kompletta. Inget raderas, inget låses, exporten står öppen.",
-    "feature": {
-      "card": "Performance card att dela",
-      "coachProof": "Effektbevis — visa att din coachning fungerar",
-      "csvImport": "Läs in befintliga tabeller",
-      "errorBand": "Mätfel och bedömningen av om en förändring är verklig",
-      "export": "Fullständig export, när som helst och gratis",
-      "forecast": "Formprognos till ett datum, med osäkerhetsband",
-      "groupTest": "Grupptestläge för en hel testdag",
-      "heatmap": "Gruppens värmekarta",
-      "history": "Din egen historik, obegränsat antal mätningar",
-      "measure": "Alla tester med protokoll och villkor",
-      "multiAthlete": "Upp till tre adepter på ett konto",
-      "multiCoach": "Fler tränare i teamet — samma register, en räkning",
-      "ownProfile": "Sex axlar mot ditt eget bästa",
-      "percentile": "Percentil där en belagd referens finns",
-      "plusForAthletes": "Dina adepter får Plus utan att betala själva",
-      "reminders": "Omtestdatum och kalenderfil",
-      "reportPdf": "Utskriftsfärdig rapport",
-      "requirementGap": "Vilken axel som ger din gren mest",
-      "seasonPlan": "Kontrollpunkter fram till tävlingen",
-      "sync": "Automatisk synkning: säkerhetskopia och alla dina enheter",
-      "targetStandards": "Målvärden för det aktuella antagningstestet",
-      "unlimitedReports": "Rapporter utan tak",
-      "whiteLabel": "Egen logotyp i rapporten",
-      "yearReview": "Årssammanfattning",
-      "diaryLight": "Dagbok light: vikt, sömn, energi, pass",
-      "diaryFull": "Full dagbok: sömnkvalitet, stress, träningsvärk, steg, följsamhet, anteckning",
-      "trainingLog": "Träningslogg med set, e1RM och muskelvolym",
-      "loadMonitoring": "Belastning: veckobelastning, kvot 7:28, blockjämförelse",
-      "nutrition": "Kost: måltider, makron, referensförbrukning, Open Food Facts",
-      "decisionLog": "Beslutslogg med effektkontroll",
-      "cockpit": "Cockpit med signaler och justerbara trösklar",
-      "health": "Hälsodel: labbförlopp, symtom, cykel, medicinering (art. 9)",
-      "peakWeek": "Peak Week som logg",
-      "sportModule": "Nyckeltalen i din egen sport på ett ställe",
-      "durability": "Trötthetsresistens: utvilad mot trött, från dina tester, över tid",
-      "sportAnalysis": "HYROX- och kampsportsanalys: tempotapp, stationer, ronder",
-      "runAnalysis": "Löpning: import från Strava eller Garmin, form, prognoser"
-    },
     "coachUpgrade": "Går du över din nivå kan du fortsätta mäta: du får fjorton dagars frist, och bytet kostar bara den proportionella mellanskillnaden för resten av året.",
     "founder": "Grundarpris: {{percent}} % rabatt på första året av varje tränarnivå — för de första {{count}} tränarna.",
     "switchTo": "Byt till {{plan}}"
@@ -536,7 +497,6 @@
     "forRounds_other": "för {{count}} ronder"
   },
   "coachDash": {
-    "title": "Tränarområde",
     "intro": "En rad per atlet, sorterad efter vem som behöver uppmärksamhet. Listan ska styra arbetet, inte alfabetet.",
     "athletes": "Atleter",
     "thisMonth": "Testtillfällen denna månad",
@@ -627,9 +587,6 @@
       "solo": "Ett register för dig ensam. Ingen växlare, ingen annans data.",
       "coach": "Flera atleter på den här enheten, växlingsbara från sidhuvudet. Var och en har eget register, egen historik och egna rapporter."
     },
-    "athletes": "Atleter",
-    "addAthlete": "Lägg till atlet",
-    "unnamed": "Namnlös",
     "nameOf": "Namn på {{name}}",
     "active": "Aktiv",
     "select": "Växla",
@@ -667,13 +624,6 @@
     },
     "importTarget": "Importera för",
     "filter": {
-      "search": "Sök idrottare",
-      "sport": "Idrott",
-      "allSports": "Alla idrotter",
-      "noSport": "Utan idrott",
-      "shown": "Visar {{shown}} av {{total}}",
-      "none": "Ingen matchar sökningen.",
-      "more": "Visa {{count}} till",
       "onlyShown": "Välj bara de visade",
       "removeShown": "Avmarkera de visade",
       "showNames": "Visa namn",
@@ -839,7 +789,6 @@
     "new": "Nytt testtillfälle",
     "newTitle": "Nytt testtillfälle",
     "newIntro": "Välj en mall eller sätt samman testerna själv. Till höger ser du vilka axlar tillfället täcker — ett gap kan inte fyllas i efterhand utan att förvränga jämförelsen.",
-    "all": "Alla tillfällen",
     "count_one": "{{count}} tillfälle",
     "count_other": "{{count}} tillfällen",
     "back": "Till testtillfällen",
@@ -1051,6 +1000,8 @@
     }
   },
   "result": {
+    "outdatedNote": "Tidigare cirkelvärden för trötthetsindexet räknades annorlunda och räknas inte med.",
+    "outdatedMetric": "enligt en tidigare beräkning, inte jämförbart",
     "modelPercentile": "Modellskattning utifrån medelvärde och spridning",
     "eyebrow": "Utvärdering",
     "yourValue": "Ditt värde",
@@ -1152,10 +1103,7 @@
     "notifyOn": "Systemnotiser är tillåtna",
     "notifyDenied": "Systemnotiser är blockerade för den här webbplatsen. Bara webbläsarinställningarna kan ändra det.",
     "notifyUnsupported": "Den här webbläsaren har inga systemnotiser.",
-    "notifyLimit": "Den här systemnotisen visas bara medan appen är öppen. För påminnelser när appen är stängd, slå på push nedan.",
-    "notifyTitle": "Omtest aktuellt",
-    "notifyBody_one": "{{test}} är aktuellt för omtest.",
-    "notifyBody_other": "{{count}} tester är aktuella för omtest."
+    "notifyLimit": "Den här systemnotisen visas bara medan appen är öppen. För påminnelser när appen är stängd, slå på push nedan."
   },
   "testInfo": {
     "measures": "Vad mäts?",
@@ -1780,6 +1728,7 @@
       "pr_beyond_noise": "Det nya personbästat ligger utanför din mätspridning.",
       "pr_within_noise": "Det nya personbästat ligger fortfarande inom din mätspridning.",
       "two_declines_beyond_noise": "De två senaste mätningarna ligger längre under din tidigare nivå än din mätspridning förklarar.",
+      "week_above_own_level_atLeast": "Den här veckan ligger minst {{pct}} % över din vanliga vecka.",
       "week_above_own_level": "Den här veckan ligger {{pct}} % över din vanliga vecka.",
       "load_and_markers": "Hög vecka och samtidigt {{markers}} återhämtningsmarkörer utanför ditt vanliga spann.",
       "several_days_below": "{{days}} av de senaste {{of}} dagarna med värde under ditt eget spann.",
@@ -1830,11 +1779,13 @@
       },
       "load_spike_review": {
         "title": "Belastning tydligt över din nivå",
-        "body": "Den här veckan {{load}} AU, vanligt är ungefär {{typical}} AU. Beskrivande, ingen utsaga om risk."
+        "body_atLeast": "Den här veckan minst {{load}} AU, vanligt är omkring {{typical}} AU. Beskrivande, inget påstående om risk. Gäller om inget pass saknas under de föregående veckorna.",
+        "body": "Den här veckan {{load}} AU, vanligt är ungefär {{typical}} AU. Beskrivande, ingen utsaga om risk. Gäller om inget pass saknas under de föregående veckorna."
       },
       "load_plus_recovery": {
         "title": "Hög vecka, avvikande återhämtning",
-        "body": "Belastning {{pct}} % över det vanliga och {{markers}} återhämtningsmarkörer utanför ditt vanliga spann. En anledning till ett samtal, ingen diagnos."
+        "body_atLeast": "Belastningen minst {{pct}} % över det vanliga och {{markers}} återhämtningsmarkörer utanför ditt intervall. Ett skäl till ett samtal, ingen diagnos. Gäller om inget pass saknas under de föregående veckorna.",
+        "body": "Belastning {{pct}} % över det vanliga och {{markers}} återhämtningsmarkörer utanför ditt vanliga spann. En anledning till ett samtal, ingen diagnos. Gäller om inget pass saknas under de föregående veckorna."
       },
       "sleep_deviation": {
         "title": "Mindre sömn än vanligt",
@@ -1959,6 +1910,13 @@
     "disclaimer": "Alla poster är självskattningar en viss dag, inte mätningar. Readiness är det oviktade medelvärdet av de besvarade frågorna — en viktning gick inte att motivera. KYDON härleder varken träningsklartecken eller hälsobedömning ur detta."
   },
   "load": {
+    "gaps": "Uppgifter saknas i {{weeks}} av de senaste 4 veckorna (saknade dagar: {{days}}; senast {{list}}). En vilodag är en post utan pass med minst en uppgift; du kan lägga till den i efterhand i dagboken. Dagar före ditt första pass och dagar med träning eller aktivitet utan pass räknas som okända. Var det träning eller aktivitet en dag, lägg in passet.",
+    "gapsShort": "Uppgifter saknas i {{weeks}} av 4 veckor",
+    "spikeUnchecked": "En hög vecka kan därför inte uteslutas.",
+    "restDays": "Räknade som vilodagar (senaste {{weeks}} veckorna): {{list}}",
+    "restCount": "Medräknade vilodagar: {{n}}",
+    "limits": "Begränsningar",
+    "evenLoad": "Dagarna varierar mindre än 5 % av medelvärdet eller har ingen belastning; då finns ingen monotoni (KYDON-regel).",
     "eyebrow": "Belastning",
     "title": "Träningsbelastning och trötthetsresistens",
     "intro": "Belastningen från din dagbok (längd × ansträngning) över dagar och veckor, och därunder hur mycket prestation du behåller under trötthet. Allt mot dig själv, inte mot andra.",
@@ -1974,7 +1932,7 @@
     "weeks": {
       "title": "Tolv veckor",
       "typical": "Vanlig vecka (medel av de fyra veckorna innan): {{value}} AU",
-      "noTypical": "En vanlig vecka kräver minst två av de fyra föregående veckorna med tre anteckningar vardera.",
+      "noTypical": "En vanlig vecka kräver minst två av de fyra föregående veckorna, fullständigt registrerade.",
       "aria": "Veckobelastning de senaste tolv veckorna som staplar",
       "thisWeek": "den här veckan",
       "legend": "Blek: vecka med färre än tre anteckningar. Streck: vecka utan anteckning."
@@ -1985,16 +1943,18 @@
       "change": "Mot föregående vecka",
       "monotony": "Monotoni",
       "strain": "Strain",
+      "spikeCondition": "Gäller om inget pass saknas under de föregående veckorna.",
+      "spikeAtLeast": "Den här veckan ligger minst {{pct}} % över din vanliga vecka (bara registrerade dagar) — mer än de {{threshold}} % då KYDON påpekar det. Ett skäl att titta närmare, inget påstående om risk.",
       "spike": "Den här veckan ligger {{pct}} % över din vanliga vecka — mer än de {{threshold}} % från vilka KYDON flaggar. En anledning att titta närmare, ingen utsaga om risk.",
       "vsTypical": "Mot din vanliga vecka: {{pct}} %.",
-      "method": "Monotoni = medel av dagsbelastningarna / deras spridning (från 5 registrerade dagar); strain = veckobelastning × monotoni. Flaggtröskeln på 30 % är ett val av KYDON, inget gränsvärde från litteraturen."
+      "method": "Monotoni = medelvärdet av dagsbelastningarna / spridningen (bara när alla sju dagar är kända; under 5 % spridning inget värde, KYDON-regel); strain = veckobelastning × monotoni. Tröskeln 30 % är fastställd av KYDON, inte en gräns ur litteraturen."
     }
   },
   "durability": {
     "title": "Trötthetsresistens",
     "why": "Hur mycket av din utvilade prestation som finns kvar under trötthet — trött i procent av utvilad.",
     "empty": "Siffran kommer från tester som innehåller både utvilat och trött läge. Ett av dem räcker till en början:",
-    "method": "Trötthetscirkel: set 4 mot set 1. Upprepad sprint: sista mot högsta sprinten. SJFT: kastfrekvens i serie C mot serie A. Brick: utvilat 5 km-tempo (högst 56 dagar innan) mot löptempo efter cykeln. En förändring gäller först när de två senaste värdena avviker mer från den egna tidigare medianen än din spridning förklarar (minst 3 procentenheter — ett val av KYDON).",
+    "method": "Trötthetscirkel: set 4 mot set 1. Upprepad sprint: sista mot högsta sprinten. SJFT: kastfrekvens i serie C mot serie A. Brick: utvilat 5 km-tempo (högst 56 dagar innan) mot löptempo efter cykeln. En förändring gäller först när de två senaste värdena avviker mer från den egna tidigare medianen än din spridning förklarar (aldrig mindre än ett räknesteg i mätvärdena). Endast mätningar med samma förutsättningar jämförs, en per dag. För brick räknas bara en löpning på exakt 5 km, mot en utvilad 5 km som inte avbrutits. HYROX: lopp 1–2 mot lopp 7–8. Kamprondor: sista mot första ronden.",
     "detail": {
       "reps": "utvilad {{fresh}} rep., trött {{fatigued}} rep.",
       "W": "högsta sprint {{fresh}} W, sista {{fatigued}} W",
@@ -2004,8 +1964,8 @@
       "actions": "första ronden {{fresh}} aktioner, sista {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} mätning — en bedömning kräver minst sex.",
-      "unknown_other": "{{count}} mätningar — en bedömning kräver minst sex.",
+      "unknown_one": "{{count}} mätning — en bedömning kräver mätningar på minst sex olika dagar.",
+      "unknown_other": "{{count}} mätningar — en bedömning kräver mätningar på minst sex olika dagar.",
       "within_noise": "Inom din spridning: tidigare vanligt {{baseline}} %, en förändring vore urskiljbar från {{detectable}} procentenheter.",
       "improved": "Båda de senaste värdena ligger mer än {{detectable}} procentenheter över din tidigare median ({{baseline}} %).",
       "worsened": "Båda de senaste värdena ligger mer än {{detectable}} procentenheter under din tidigare median ({{baseline}} %)."
@@ -2106,6 +2066,7 @@
       "perHour": "{{value}} g/h",
       "below": "under intervallet",
       "sweat": "Svetthastighet {{rate}} l/h, viktförlust {{loss}} %",
+      "massLoss": "Viktförlust {{loss}} %",
       "lossAbove2": "över 2 % av kroppsvikten",
       "gi": "Mag-tarm {{score}} av 3",
       "source": "Intervall enligt Thomas et al. (2016) och Jeukendrup (2014); 90 g/h förutsätter glukos-fruktosblandningar och tillvänjning. Svetthastighet och 2 %-gränsen enligt Sawka et al. (2007, ACSM). Urin och vatten i utandningsluften är inte fråndragna.",
@@ -2146,7 +2107,7 @@
         "none_in_race": "Behövs oftast inte under själva loppet; det som kommer före väger tyngre.",
         "g30_60": "Under tävling 30–60 g kolhydrater per timme, beroende på längd och tolerans.",
         "g30_90": "Under tävling 30–60 g per timme, från cirka 2,5 timmar upp till cirka 90 g per timme med flera kolhydrattyper.",
-        "g60_90": "Under tävling vanligen 60–90 g kolhydrater per timme, med flera kolhydrattyper och övat i förväg.",
+        "g60_90": "Under tävling upp till cirka 90 g kolhydrater per timme, med flera kolhydrattyper och övat i förväg.",
         "advanced": "90–120 g per timme först efter magträning och aldrig som standard; underlaget för det är tydligt svagare.",
         "between_bouts": "Oftast inget under matchen; mellan matcherna små mängder lättsmält kolhydrat och vätska, om det tolereras.",
         "breaks": "I pauser, timeouts och halvtid små mängder kolhydrat och vätska, om det tolereras."
@@ -2384,25 +2345,6 @@
     "savedNote": "Pulsband, {{seconds}} s analyserat, {{artifacts}} % artefakter",
     "eyebrow": "Pulsband",
     "measuring": "Mäter"
-  },
-  "whatsNew": {
-    "eyebrow": "Nyheter",
-    "title": "Nytt i KYDON:",
-    "close": "Uppfattat",
-    "items": {
-      "search": "Sök: förstoringsglaset överst hittar idrotter, tester, pass, planer och övningar, till exempel ”Norwegian 4×4”, ”Cooper” eller ”Judo”. Eller välj vad du vill träna: uthållighet, VO2max, styrka, styrkeuthållighet, greppstyrka med mera. Ett pass du hittat startar du direkt.",
-      "sensitive": "Hälsorelaterade uppgifter — sömn, stress, puls, kroppsfett, besvär — synkar KYDON nu bara med ditt uttryckliga samtycke. Utan det stannar de på enheten. Du bestämmer i profilen under ”Data”.",
-      "account": "Konto och synkning: KYDON synkar nu av sig själv med ditt konto. Dina data är säkrade på servrar i EU och aktuella på alla dina enheter. Du kan stänga av det i profilen — först ser du vad som då slutar fungera.",
-      "design": "Ny design: kort av frostat glas med nivåer, monosiffror för mätvärden och lugnare övergångar — ljust och mörkt.",
-      "tests": "Testbibliotek enligt protokoll 1.0: 126 tester i 29 områden, vart och ett med mål, uppställning, steg och bedömning.",
-      "images": "Foton av testuppställningarna i beskrivningarna i stället för skisser.",
-      "fuel": "Nytt område Fuel i nedre fältet: regeln för din gren (uthållighet, kampsport, lagsport) med källor och evidensmärken, en plan för ett pass och för tävling, din svettmängd och magens gräns.",
-      "tournament": "Tävlingsdagsplanerare för kampsport: mat och vätska mellan matcherna.",
-      "supplements": "Informationssida om kosttillskott med evidens, källänkar och antidopingvarning — utan dosering och utan märken.",
-      "energy": "Dagbok: nytt fält ”Energi under passet” (1–5) bredvid kost och magbesvär.",
-      "protein": "Proteinintervall nu 1,6–2,2 g/kg och dag (tidigare 1,2–2,0).",
-      "pro": "Kost och Fuel ingår i Pro."
-    }
   },
   "fuel": {
     "eyebrow": "Fuel",
@@ -2812,7 +2754,7 @@
         "outlook": {
           "ambitious": "Ambitiöst",
           "realistic": "Realistiskt",
-          "safe": "Säkert"
+          "safe": "Försiktigt"
         },
         "outlookText": "Ditt mål {{target}} jämfört med spannet {{low}} till {{high}}.",
         "note": "Tiderna är ett spann, inget löfte. De förutsätter platt bana, en bra dag och lämplig träning; värme, terräng och dagsform förskjuter dem."
@@ -2946,7 +2888,8 @@
       },
       "risk": {
         "title": "Belastningskvot",
-        "text": "Senaste 7 dagarna mot de 4 veckorna före: {{ac}}. Enformighet {{mono}}. Beskrivande, inget trafikljus."
+        "text": "Senaste 7 dagarna mot de 4 veckorna före: {{ac}}. Enformighet {{mono}}. Beskrivande, inget trafikljus.",
+        "textNoMono": "De senaste 7 dagarna mot de 4 veckorna före: {{ac}}. Beskrivande, inget trafikljus."
       },
       "race": {
         "title": "Halvmaraton",
@@ -3423,44 +3366,6 @@
       "line": "{{day}} · {{intent}}",
       "minutes": "ca {{count}} min arbete och vila, utan uppvärmning"
     },
-    "intent": {
-      "VO2MAX": "VO₂max",
-      "REPEATED_SPRINT": "Upprepade sprinter",
-      "MAX_STRENGTH": "Maximal styrka",
-      "POWER": "Power",
-      "PLYOMETRIC": "Plyometri",
-      "AEROBIC_BASE": "Grundkondition",
-      "COMPROMISED_RUNNING": "Löpning under trötthet",
-      "HYROX_STATIONS": "Hyrox-stationer",
-      "GRIP_ENDURANCE": "Grepputhållighet",
-      "FIGHT_SIMULATION": "Matchsimulering",
-      "RACE_REHEARSAL": "Tävlingsrepetition",
-      "THRESHOLD": "Tröskel",
-      "REPEATED_HIGH_INTENSITY": "Upprepad hög intensitet",
-      "LONG_ENDURANCE": "Lång uthållighet",
-      "RECOVERY_AEROBIC": "Aktiv återhämtning",
-      "RELATIVE_STRENGTH": "Relativ styrka",
-      "HYPERTROPHY_SUPPORT": "Muskelbyggande",
-      "STRENGTH_ENDURANCE": "Styrkeuthållighet",
-      "ISOMETRIC_STRENGTH": "Isometrisk styrka",
-      "ACCELERATION": "Acceleration",
-      "MAX_SPEED": "Maxfart",
-      "AGILITY_COD": "Smidighet och riktningsändringar",
-      "COMBAT_ROUNDS": "Kampronder",
-      "TAPER_MAINTENANCE": "Taper och bibehållande",
-      "GPP": "Allmän grund",
-      "METCON": "Metcon",
-      "MOBILITY": "Rörlighet",
-      "PRIMING": "Priming",
-      "STRENGTH_VOLUME": "Styrkevolym"
-    },
-    "block": {
-      "interval": "{{reps}} × {{work}} min arbete, {{rec}} min aktiv vila, {{min}}–{{max}} % av maxpulsen",
-      "sprint": "{{sets}} set × {{reps}} × {{dist}} m, maximalt, vila högst {{rec}} s",
-      "strength": "{{sets}} set vid {{min}}–{{max}} % 1RM. Tränaren väljer övningen.",
-      "strengthOpen": "{{min}}–{{max}} % 1RM, maximal rörelseintention. Tränaren väljer övning, set och repetitioner.",
-      "jumps": "Tränaren väljer hoppformer och omfattning."
-    },
     "evidence": {
       "strength": "Belägg: {{level}}",
       "specificity": "Specificitet: {{level}}",
@@ -3480,7 +3385,6 @@
       "EXTRAPOLATED": "extrapolerad"
     },
     "review": {
-      "unreviewed": "Ännu inte fackgranskat",
       "reviewed": "Granskad av {{name}} den {{date}}"
     },
     "limits": "Beläggens gränser",
@@ -3504,38 +3408,6 @@
     },
     "budget": "Hög intensitet: {{used}} av {{max}} pass per vecka (hårda ronder räknas med).",
     "note": "Planen är ett förslag från lagrade regler och inget medicinskt eller terapeutiskt råd. Tränaren ändrar och bestämmer.",
-    "rules": {
-      "vo2_4x4": {
-        "title": "Intervaller 4 × 4 minuter",
-        "limit0": "Styrkan gäller utvecklingen av VO₂max, inte prestationen i idrotten.",
-        "limit1": "Direkta belägg för hybrid och kampsport för just den här formen är låga.",
-        "limit2": "Andra intervallformer kan vara likvärdiga; 4 × 4 är inte generellt överlägset."
-      },
-      "rst_30m": {
-        "title": "Upprepade sprinter, 3 set × 6 × 30 m",
-        "limit0": "Löpningar upp till 10 sekunder, vila upp till 60 sekunder; ålder 14 till 35 år, 2 till 12 veckor.",
-        "limit1": "Mer frekvens, längd, volym eller distans gav ingen belagd extra nytta.",
-        "limit2": "Bara överfört för hybrid; besläktat för grappling (lag- och kampsport), inte direkt undersökt."
-      },
-      "max_strength_80": {
-        "title": "Maximal styrka från 80 % 1RM",
-        "limit0": "Allmänt är beläggen höga, i kampsport måttliga (kvinnor underrepresenterade). Här gäller den försiktigare nivån.",
-        "limit1": "Källan fastställer inte repetitioner, övning eller ordning: valet av övning ligger hos tränaren.",
-        "limit2": "Periodisering i sig är inte belagd för styrkeeffekten.",
-        "limit3": "Hos uthållighetsidrottare (cykling, låga belägg) förbättrade tung styrketräning effektivitet och prestation utan att ändra VO₂max; styrka finns därför kvar i hybridplaner."
-      },
-      "power_30_70": {
-        "title": "Power vid 30 till 70 % 1RM",
-        "limit0": "Maximal koncentrisk rörelseintention. KYDON bestämmer inte set eller repetitioner; källan anger ingen frekvens.",
-        "limit1": "I kampsport förbättrade styrketräning också specifika handlingar; kvinnor underrepresenterade."
-      },
-      "plyo_combat": {
-        "title": "Plyometri i kampsport",
-        "limit0": "Urvalen var mest manliga och mestadels under 18 år; ingen automatisk överföring till kvinnor, masters eller elit.",
-        "limit1": "Ingen effekt på kropps-, fett- eller muskelmassa.",
-        "limit2": "Källan fastställer inte hoppformer, kontakter eller uppbyggnad: tränaren väljer dem."
-      }
-    },
     "hint": {
       "title": "Om beläggen",
       "concurrent": "Styrka och hård uthållighet ligger på skilda dagar så långt veckan tillåter. En fast ordning är inte belagd. Vid samtidig träning syntes en liten nackdel för benstyrkan hos män, inte hos kvinnor; någon regel efter kön följer inte av det här.",
@@ -3548,7 +3420,6 @@
       "toBlock": "Till aktivt block",
       "pauses": "Din pågående plan pausas. Du hittar den under ”Pausade planer” och kan återuppta den där."
     },
-    "openSession": "Öppet pass: avsikt utan belagd dos",
     "supervision": "KYDON-regel, inte vetenskapligt granskad: Under 18 år ska du bara träna med kunnig tillsyn och ren teknik. Inga maxförsök på egen hand."
   },
   "block": {
@@ -3586,12 +3457,6 @@
       "title": "Blockrapport",
       "count": "{{done}} av {{planned}} planerade pass avslutade",
       "noMetrics": "Det här blocket har ingen mätning i slutet.",
-      "missing": "Ingen mätning registrerad vid blockets slut.",
-      "open": "Mätningen vid blockets slut återstår.",
-      "better": "Förbättring med {{change}}, över mätfelet (belagd från {{limit}}).",
-      "worse": "Försämring med {{change}}, över mätfelet (belagd från {{limit}}).",
-      "noise": "Förändring på {{change}}, inom mätfelet (belagd från {{limit}}). En förändring är inte belagd.",
-      "unknown": "Mätfelet är ännu inte känt, förändringen kan inte bedömas.",
       "note": "Rapporten ställer plan och mätning bredvid varandra. Den säger inte om planen orsakade en förändring."
     },
     "close": "Avsluta block",
@@ -3912,7 +3777,6 @@
     },
     "evNote": "Vid sidan av passen: tävling, testdagar, diagnostiktillfällen och ommätningar som ska göras.",
     "time": {
-      "at": "kl. {{time}}",
       "none": "heldag",
       "clear": "Utan klockslag",
       "occurrence": "Tid för detta pass",
@@ -3934,10 +3798,7 @@
       "unsupported": "Den här enheten kan inte visa aviseringar från webbläsaren. Använd exporten till kalendern med alarm.",
       "askPermission": "Tillåt aviseringar",
       "pushLink": "Ställ in push",
-      "icsNote": "”Till kalendern” tar med tid och påminnelse. Exporten är en ögonblicksbild: exportera igen efter ändringar i KYDON. Ändringar i enhetens kalender kommer inte tillbaka till KYDON.",
-      "notifyTitle": "Träning i dag",
-      "notifyBody": "I dag är ett träningspass planerat.",
-      "notifyBodyAt": "Träning kl. {{time}}."
+      "icsNote": "”Till kalendern” tar med tid och påminnelse. Exporten är en ögonblicksbild: exportera igen efter ändringar i KYDON. Ändringar i enhetens kalender kommer inte tillbaka till KYDON."
     },
     "sync": {
       "title": "Planen har ändrats sedan senaste exporten",
@@ -3948,7 +3809,6 @@
     }
   },
   "own": {
-    "tag": "Eget pass",
     "title": "Skapa en egen plan",
     "intro": "Skapa en tom plan och lägg till dina pass för hand.",
     "note": "Egna pass är ditt beslut. KYDON belägger dem inte och prövar dem inte mot studier.",
@@ -4202,7 +4062,6 @@
     "loading": "Biblioteket laddas …",
     "notFound": "Hittades inte",
     "notFoundBody": "Posten finns inte i biblioteket.",
-    "unreviewed": "Ännu inte fackgranskat – testfas. Doseringar kommer från regler som ingen granskning har godkänt ännu. Stäm av med en tränare om du är osäker.",
     "filter": {
       "pattern": "Rörelsemönster",
       "equipment": "Utrustning",
@@ -4367,9 +4226,6 @@
       "time_s": "Tid (s)",
       "work_s_or_reps": "Arbetstid eller repetitioner"
     },
-    "restS": "Vila {{s}} s",
-    "minutes": "{{n}} min",
-    "sessionTag": "Biblioteksplan",
     "why": {
       "plan": "Från biblioteksplanen \"{{plan}}\", planversion {{version}}.",
       "rule": "Dos inom gränserna för metodregel {{rule}}.",
@@ -4670,13 +4526,10 @@
     "filter": "För {{sport}}"
   },
   "look": {
-    "info": "Mer info",
     "today": {
       "label": "Idag i planen",
       "go": "Kör",
-      "toPlan": "Till planen",
-      "missed": "missad · ta igen?",
-      "percentile": "Percentil {{score}}"
+      "toPlan": "Till planen"
     },
     "hub": {
       "catchUp": "ta igen",
@@ -7391,5 +7244,49 @@
     "note": "Jämförs bara med dina egna mätningar. Testet säger inte varifrån en skillnad kommer.",
     "open_past": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet: det fanns för få jämförbara mätningar före den.",
     "reversed": "I genomsnitt var det den andra sidan i dina tidigare mätningar."
+  },
+  "formulaText": {
+    "one_rm_kg": {
+      "reference": "Epley (1985); giltighetsgräns: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
+      "formula": "Belastning × (1 + repetitioner / 30); en repetition är belastningen själv. I träningsloggen räknas repetitioner plus RIR",
+      "note": "Spridningen växer med antalet repetitioner. Reynolds et al. (2006): högst tio repetitioner för linjära ekvationer. Testinmatningen tillåter högst tio; i träningsloggen räknas set över tio repetitioner plus RIR inte som bästa värde. Gränsen tio har bara visats för bröstpress och benpress; appen tillämpar den även på andra övningar."
+    },
+    "fight_endurance_score": {
+      "formula": "Medelvärde av två delvärden (0–100): lägsta SJFT- eller SWFT-index och minsta fall över upprepade aktioner",
+      "note": "Ska ersättas av ett validerat mått på kampnära uttröttningsmotstånd. SJFT-indexet ensamt är belagt; sammanvägningen med fallet över repetitionerna är det inte."
+    },
+    "fatigue_index_percent": {
+      "formula": "Cirkel 4 × 30 s: (första − sista setet) / första × 100. Sprint- och effekttester: (bästa − sämsta eller sista värdet) / bästa × 100. Slag- och repetitionstester: de första 30 s mot resten per 30 s. Vid ökning inget värde",
+      "note": "Själva beräkningen är vanlig i sprintlitteraturen, men första mot sista setet går dåligt att upprepa (Glaister et al. 2004, på sprint); vad som räknas som ett påtagligt fall är fastställt här och kräver referensvärden per idrott."
+    },
+    "load_spike": {
+      "formula": "Veckobelastning (sRPE, 7 dagar) mer än 30 % över den genomsnittliga veckobelastningen under veckorna före (de senaste fyra, minst två av dem). Bara veckor där alla sju dagar är kända jämförs (en vilodag är en post utan pass; ingen post och pass utan RPE är okända). Är den aktuella dagen fortfarande öppen slutar veckan i går. Saknas uppgifter i den aktuella veckan men alla fyra föregående veckor är fullständiga, meddelas det bara när de registrerade passen ensamma redan ligger mer än 30 % över («minst»). En post utan pass räknas som vilodag först från det första passet och aldrig på dagar med träning eller aktivitet",
+      "note": "Själva passbelastningen är publicerad (Foster 1998/2001). Tröskeln 30 % är appens egen fastställelse för tipset «se över belastningen», inte en gräns för skaderisk — en sådan är inte belagd."
+    },
+    "durability_retention_pct": {
+      "formula": "trött / utvilad prestation × 100 (set 4 / set 1, sista / bästa sprint, kastfrekvens C / A, utvilat 5-km-tempo / brick-tempo, HYROX lopp 1–2 / 7–8, match sista / första ronden)",
+      "note": "Kvoten är vanlig; vilken förändring som kan upptäckas kommer från din egen spridning (samma tröskel som för det typiska mätfelet), aldrig mindre än ett avläsningssteg för de två mätningarna. Ett publicerat mätfel per test saknas."
+    },
+    "fuel_sport_carbs_g_per_kg": {
+      "formula": "Kolhydrat per dag efter disciplin. Uthållighet: löpning 5–10 km 5–8, maraton/ultra 6–10, cykel 5–12, simning 5–8, triathlon kort 5–10, lång 6–12, rodd 5–8 g per kg. För kampsport, fäktning och lagsport gäller egna intervall i reglerna",
+      "note": "Arbetsintervall från Master-specifikationen Fuel Management v2.0, överförda från konsensusartiklarna till disciplinen och inte kontrollerade mot primärtexten. Varje regel har sitt evidensobjekt; utan regel visar appen ingenting."
+    },
+    "load_monotony": {
+      "formula": "Passbelastning = tid (min) × pass-RPE; monotoni = medelvärdet av dagsbelastningarna / standardavvikelsen över 7 dagar (alla sju dagar, annars inget värde); strain = veckobelastning × monotoni. En post utan pass räknas som vilodag först från det första passet och aldrig på dagar med träning eller aktivitet",
+      "note": "Dagboken kräver alla sju dagar med post och fullständig RPE: en saknad dag är inte en vilodag, en vilodag är en post utan pass. Löpanalysen använder pulsbaserad belastning och räknar dagar utan aktivitet som 0. KYDON-regel, inte vetenskapligt granskad: varierar dagarna mindre än 5 % av medelvärdet finns inget värde. Standardavvikelse med n; källan fastställer inte detta. Foster anger inga allmänna gränser, bara individuellt igenkännbara."
+    },
+    "acute_chronic_ratio": {
+      "reference": "Kritik mot metoden: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
+      "formula": "Dagbok: medelvärdet av de senaste 7 dagarna / medelvärdet av de senaste 28 dagarna (kopplat), bara när alla 28 dagar är kända (en vilodag är en post utan pass; ingen post eller ett pass utan RPE är okänt); är den aktuella dagen fortfarande öppen slutar fönstret i går. Löpning: belastningen de senaste 7 dagarna / veckosnittet för de 28 dagarna före (frikopplat), från 35 dagar efter det första löppasset. En post utan pass räknas som vilodag först från det första passet och aldrig på dagar med träning eller aktivitet",
+      "note": "Endast beskrivande, utan korridor och utan trafikljus. Impellizzeri et al. (2020): inga belägg för att styrning av kvoten förebygger skador; den kopplade formen ger skenkorrelationer (Lolli 2019). De två versionerna i produkten är inte samma tal."
+    },
+    "readiness_band": {
+      "formula": "Senaste värdet mot median och MAD × 1,4826 för de senaste 28 dagarna; utanför från |z| > 1; från sju värden, det senaste högst 2 dagar gammalt; spridningen har en nedre gräns per storhet; veckobelastningen mot de glidande veckosummorna för dag 7 till 34 bakåt. En post utan pass räknas som vilodag först från det första passet och aldrig på dagar med träning eller aktivitet. Bara helt kända veckor räknas; en pågående dag som ännu är öppen utelämnas",
+      "note": "Den robusta skalan är statistisk standard; |z| > 1 och fönsterlängden är appens egna fastställelser. För HRV rekommenderar litteraturen logaritmerat RMSSD och ett glidande 7-dagarsmedelvärde i stället för enskilt värde (Plews et al. 2012, 2013); en version efter det skulle ligga närmare litteraturen men inte heller vara validerad."
+    },
+    "critical_speed_m_s": {
+      "formula": "Lutningen på linjen sträcka = CS · tid + D′ över minst två maximala löppass på vardera 2–15 min, det senaste per distans, högst 90 dagar före det senaste löppasset; i 3-minuterstestet: medelfarten de sista 30 s",
+      "note": "Giltighet: skattningsfel mot löpbandet 0,14 m/s (Galbraith 2014), inte ett mätfel mellan testdagar. CS ligger i snitt omkring 8 % över MLSS (Nixon et al. 2021) och är inte detsamma. Löppass under 2 min eller över 15 min räknas inte, och inte heller lopp som bedöms som inte maximala. Från två löppass är det en uppskattning; skattningsfelet är inte beräknat. Ligger resultatet under 70 % av farten i det längsta löppasset finns inget värde (gräns satt av KYDON, preliminär). D′ är skärningspunkten för samma linje. Upprepbarhet enligt Galbraith: CV 0,4 % (10 löpare)."
+    }
   }
 }

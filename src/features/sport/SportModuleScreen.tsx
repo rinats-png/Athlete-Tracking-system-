@@ -6,12 +6,12 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { CRITICAL_SPEED_FORMULA, CRITICAL_SPEED_SOURCE, criticalSpeed, moduleReadout, type MetricReadout } from '@/domain/sportModule'
+import { CRITICAL_SPEED_SOURCE, criticalSpeed, criticalSpeedIssue, moduleReadout, type MetricReadout } from '@/domain/sportModule'
 import { getTest } from '@/data/testCatalog'
-import { pick } from '@/i18n/pick'
 import type { SportCategoryId } from '@/data/sportProfiles'
 import { eurReadout, speedReserveReadout } from '@/domain/combinedMetrics'
 import { csIntensityDomains } from '@/domain/fieldPhysiology'
@@ -50,6 +50,7 @@ export function SportModuleScreen() {
     () => (category === 'running' || category === 'triathlon' ? criticalSpeed(data.results) : null),
     [data.results, category],
   )
+  const csIssue = category === 'running' || category === 'triathlon' ? criticalSpeedIssue(data.results) : null
   const reserve = useMemo(() => speedReserveReadout(data.results), [data.results])
   const eur = useMemo(() => eurReadout(data.results), [data.results])
   const domains = cs ? csIntensityDomains(cs.speed) : null
@@ -107,10 +108,13 @@ export function SportModuleScreen() {
               {t('sportModule.reserve', { meters: formatNumber(cs.reserve, locale, 0) })}
             </p>
             <p className="mt-2 text-[12px] text-ink-muted">
-              {t('sportModule.fromTwoRuns', {
-                first: testName(cs.from[0].testSlug, locale),
-                second: testName(cs.from[1].testSlug, locale),
-              })}
+              {cs.from.length === 2
+                ? t('sportModule.fromTwoRuns', {
+                    first: testName(cs.from[0].testSlug, locale),
+                    second: testName(cs.from[1].testSlug, locale),
+                  })
+                : t('sportModule.fromRuns', { n: cs.from.length })}
+              {cs.outside > 0 && <> {t('sportModule.runsOutside', { n: cs.outside })}</>}
             </p>
             {domains && (
               <p className="mt-2 text-ink-secondary" data-testid="cs-domains">
@@ -121,10 +125,20 @@ export function SportModuleScreen() {
               </p>
             )}
             <p className="mt-2 max-w-[62ch] text-[13px] leading-snug text-ink-muted">
-              {CRITICAL_SPEED_FORMULA} — {CRITICAL_SPEED_SOURCE}
+              {t('formulaText.critical_speed_m_s.formula')} — {CRITICAL_SPEED_SOURCE}. {t('formulaText.critical_speed_m_s.note')}
               {domains && <> · {formulaFor('cs_intensity_domains')?.reference}</>}
             </p>
           </div>
+        </Panel>
+      )}
+
+      {!cs && csIssue && (csIssue.outside > 0 || csIssue.implausible) && (
+        <Panel className="mt-4" data-testid="critical-speed-issue">
+          <PanelHeader title={t('sportModule.criticalSpeed')} />
+          <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">
+            {csIssue.outside > 0 && <>{t('sportModule.runsOutside', { n: csIssue.outside })} </>}
+            {csIssue.implausible && t('quality.csImplausible')}
+          </p>
         </Panel>
       )}
 
@@ -196,7 +210,7 @@ export function SportModuleScreen() {
           <span className="min-w-0 basis-48">{name}</span>
           {/* Nicht gemessen ist nicht schwach — und keine Null. */}
           <span className="text-[13px] text-ink-muted" data-testid={`unmeasured-${metric.key}`}>
-            {t('sportModule.notMeasured')}
+            {t(metric.outdated ? 'result.outdatedMetric' : 'sportModule.notMeasured')}
           </span>
           <Button asChild variant="ghost" size="sm" className="-ml-3">
             <Link to="/diagnostik">{t('sportModule.measureIt')}</Link>

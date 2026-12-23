@@ -122,6 +122,13 @@ test.describe('Datenqualität', () => {
   test('ein unbekannter Test wird nicht bewertet', () => {
     expect(assessQuality(result({ testSlug: 'gibt_es_nicht' })).status).toBe('incomplete')
   })
+
+  test('«1RM geschätzt» nur, wo ein 1RM geschätzt wird, nicht bei Wiederholungstests', () => {
+    const reps = assessQuality(result({ testSlug: 'pull_up_max_reps', values: { reps: 18 }, metrics: { reps: 18 } }))
+    expect(reps.reasons).not.toContain('quality.estimatedFromManyReps')
+    const lift = assessQuality(result({ values: { loadKg: 100, reps: 12 }, metrics: { one_rm_kg: 140 } }))
+    expect(lift.reasons).toContain('quality.estimatedFromManyReps')
+  })
 })
 
 test.describe('Ausreisser', () => {

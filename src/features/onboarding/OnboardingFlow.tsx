@@ -246,7 +246,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         <h1 ref={heading} tabIndex={-1} className="mt-2 font-display text-[32px] leading-[1.12] font-bold break-words text-ink sm:text-[40px]">
           {t(`onboarding.${step}.title`)}
         </h1>
-        <p className="mt-2.5 max-w-[56ch] text-[15px] leading-relaxed text-ink-secondary">
+        <p className="mt-2.5 max-w-[56ch] text-[15px] leading-relaxed text-ink">
           {t(`onboarding.${step}.body`)}
         </p>
       </header>
