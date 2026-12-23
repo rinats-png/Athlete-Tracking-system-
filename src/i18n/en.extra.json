@@ -1962,7 +1962,7 @@
     "disclaimer": "All entries are self-assessments on one day, not measurements. Readiness is the unweighted mean of the questions answered — a weighting could not be justified. KYDON derives no training clearance and no health assessment from this."
   },
   "load": {
-    "gaps": "Data is missing in {{weeks}} of the last 4 weeks ({{days}} days, most recently {{list}}). A rest day is an entry without a session with at least one value; you can add it later in the diary. Days before your first session and days with training or activity but no session count as unknown.",
+    "gaps": "Data is missing in {{weeks}} of the last 4 weeks (missing days: {{days}}; most recently {{list}}). A rest day is an entry without a session with at least one value; you can add it later in the diary. Days before your first session and days with training or activity but no session count as unknown. If there was training or activity on a day, enter the session.",
     "gapsShort": "Data missing in {{weeks}} of 4 weeks",
     "spikeUnchecked": "So a high week cannot be ruled out.",
     "restDays": "Counted as rest days (last 4 weeks): {{list}}",
@@ -7420,7 +7420,7 @@
       "note": "The calculation itself is common in the sprint literature, but first against last set repeats poorly (Glaister et al. 2004, on sprints); what counts as a notable drop is set here and needs reference values per sport."
     },
     "load_spike": {
-      "formula": "Weekly load (sRPE, 7 days) more than 30 % above the mean weekly load of the preceding weeks (last four, at least two of them). Only weeks in which all seven days are known are compared (a rest day is an entry without a session; no entry and sessions without RPE are unknown). If the current day is still open, the week ends yesterday. If data is missing in the current week but all four preceding weeks are complete, it is only reported when the recorded sessions alone are already more than 30 % above («at least»)",
+      "formula": "Weekly load (sRPE, 7 days) more than 30 % above the mean weekly load of the preceding weeks (last four, at least two of them). Only weeks in which all seven days are known are compared (a rest day is an entry without a session; no entry and sessions without RPE are unknown). If the current day is still open, the week ends yesterday. If data is missing in the current week but all four preceding weeks are complete, it is only reported when the recorded sessions alone are already more than 30 % above («at least»). An entry without a session counts as a rest day only from the first session on, and never on days with training or activity",
       "note": "Session load itself is published (Foster 1998/2001). The threshold of 30 % is set by this app for the «check your load» hint; it is not a limit for injury risk, and no such limit is established."
     },
     "durability_retention_pct": {
@@ -7432,20 +7432,20 @@
       "note": "Working ranges of the Master Specification Fuel Management v2.0, transferred from the consensus papers to the discipline and not checked against the primary text. Each rule carries its evidence record; without a rule the app shows nothing."
     },
     "load_monotony": {
-      "formula": "Session load = duration (min) × session RPE; monotony = mean of daily loads / standard deviation over 7 days (all seven days, otherwise no value); strain = weekly load × monotony",
+      "formula": "Session load = duration (min) × session RPE; monotony = mean of daily loads / standard deviation over 7 days (all seven days, otherwise no value); strain = weekly load × monotony. An entry without a session counts as a rest day only from the first session on, and never on days with training or activity",
       "note": "The diary needs all seven days with an entry and complete RPE: a missing day is not a rest day; a rest day is an entry without a session. The running analysis uses heart-rate based load and counts days without activity as 0. KYDON rule, not scientifically reviewed: if the days vary by less than 5 % of the mean, there is no value. Standard deviation with n; the source does not specify this. Foster gives no general limits, only individually recognisable ones."
     },
     "acute_chronic_ratio": {
       "reference": "Criticism: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Diary: mean of the last 7 days / mean of the last 28 days (coupled), only when all 28 days are known (a rest day is an entry without a session; no entry or a session without RPE is unknown); if the current day is still open, the window ends yesterday. Runs: load of the last 7 days / weekly average of the 28 days before (uncoupled), from 35 days after the first run",
+      "formula": "Diary: mean of the last 7 days / mean of the last 28 days (coupled), only when all 28 days are known (a rest day is an entry without a session; no entry or a session without RPE is unknown); if the current day is still open, the window ends yesterday. Runs: load of the last 7 days / weekly average of the 28 days before (uncoupled), from 35 days after the first run. An entry without a session counts as a rest day only from the first session on, and never on days with training or activity",
       "note": "Descriptive only, without a corridor and without a traffic light. Impellizzeri et al. (2020): no evidence that steering the ratio prevents injuries; the coupled form produces spurious correlations (Lolli 2019). The two versions in the product are not the same number."
     },
     "readiness_band": {
-      "formula": "Latest value against median and MAD × 1.4826 of the last 28 days; outside from |z| > 1; from seven values, the latest at most 2 days old; the scatter has a lower limit per measure; weekly load against the rolling weekly sums of days 7 to 34 back",
+      "formula": "Latest value against median and MAD × 1.4826 of the last 28 days; outside from |z| > 1; from seven values, the latest at most 2 days old; the scatter has a lower limit per measure; weekly load against the rolling weekly sums of days 7 to 34 back. An entry without a session counts as a rest day only from the first session on, and never on days with training or activity",
       "note": "The robust scale is standard statistics; |z| > 1 and the window length are set by this app. For HRV the literature recommends log-transformed RMSSD and a rolling 7-day mean instead of the single value (Plews et al. 2012, 2013); a version based on that would be closer to the literature, but it would not be validated either."
     },
     "critical_speed_m_s": {
-      "formula": "Slope of the line distance = CS · time + D′ over at least two maximal runs of 2–15 min each, the most recent per distance, at most 90 days old; in the 3-minute test: mean speed of the last 30 s",
+      "formula": "Slope of the line distance = CS · time + D′ over at least two maximal runs of 2–15 min each, the most recent per distance, at most 90 days before the newest run; in the 3-minute test: mean speed of the last 30 s",
       "note": "Validity: estimation error against the treadmill 0.14 m/s (Galbraith 2014), not a measurement error between test days. On average CS lies about 8 % above MLSS (Nixon et al. 2021) and is not the same. Runs under 2 min or over 15 min do not count, nor do runs recognised as not maximal. From two runs it is an approximation; the estimation error is not calculated. If the result is below 70 % of the pace of the longest run, there is no value (limit set by KYDON, provisional). D′ is the intercept of the same line. Repeatability according to Galbraith: CV 0.4 % (10 runners)."
     }
   }

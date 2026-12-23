@@ -12,7 +12,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { Gate } from '@/features/billing/Gate'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { busyDays, loadGaps, localDay, restDays } from '@/domain/diary'
-import { dayList, gapText } from '@/features/shared/loadGapText'
+import { gapText, restList } from '@/features/shared/loadGapText'
 import { LOAD_SPIKE_PCT, loadSpike, loadSummary, type LoadSummary } from '@/domain/load'
 import type { DerivedMetric } from '@/domain/metricContract'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
@@ -161,7 +161,7 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
         )}
         {rest.length > 0 && (
           <p className="border-t border-line px-4 py-3 text-[12px] text-ink-secondary" data-testid="load-rest-days">
-            {t('load.restDays', { list: dayList(rest, locale) })}
+            {t('load.restDays', { list: restList(rest, locale) })}
           </p>
         )}
         <details className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">

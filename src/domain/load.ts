@@ -132,6 +132,8 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
     { ...monoSpec, key: 'load_monotony', unit: '' },
     { value: monotonyValue, sampleSize: dayLoads.length, period: { from: shift(end, -6), to: end }, warnings: ['self_report'] },
   )
+  // Sieben bekannte Tage ohne Wert heisst: fast gleiche Last, nicht fehlende Angabe.
+  if (monotony.value == null && dayLoads.length === 7) monotony.warnings = monotony.warnings.filter((w) => w !== 'missing_input')
   const strain = buildMetric(
     { ...monoSpec, key: 'load_strain', unit: 'AU' },
     {

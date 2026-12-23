@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { restList } from '@/features/shared/loadGapText'
 import { useTranslation } from 'react-i18next'
 import { GateNotice } from '@/features/billing/Gate'
 import { useBilling } from '@/features/billing/BillingProvider'
@@ -139,7 +140,8 @@ export function DiaryScreen() {
   const busy = busyDays(activities, workouts)
   const ratio = acuteChronic(diary, today, busy)
   const gaps = loadGaps(diary, today, busy)
-  const rest = restDays(diary, today, busy).length
+  const restedDays = restDays(diary, today, busy)
+  const rest = restedDays.length
   const full = completeness(diary, today, 14)
 
   return (
@@ -495,6 +497,11 @@ export function DiaryScreen() {
             }
           />
         </div>
+        {rest > 0 && (
+          <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="load-rest-days">
+            {t('load.restDays', { list: restList(restedDays, locale) })}
+          </p>
+        )}
         <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-muted">
           {t('diary.stats.completeness', { pct: Math.round(full * 100) })} · {t('diary.stats.noJudgement')}
         </p>

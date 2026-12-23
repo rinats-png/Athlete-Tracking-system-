@@ -56,3 +56,28 @@ test('Sprung trotz Lücke: «Belastung» sagt «mindestens» und gibt keine Entw
   await expect(page.getByTestId('load-spike')).toContainText('mindestens 60 %')
   await expect(page.getByTestId('load-needs-full-weeks')).not.toContainText('ausschliessen')
 })
+
+const gestern = () => new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)
+
+/** 37 Tage, an fünf von sieben eine Einheit; `gestern` ist ein Eintrag ohne Einheit (womöglich vergessen). */
+async function mitRuhetagen(page: Page) {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const stand = '2026-10-01T10:00:00.000Z'
+    const tag = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10)
+    s.athletes[0].diary = Array.from({ length: 37 }, (_, n) => ({ id: `d${n}`, createdAt: stand, updatedAt: stand, day: tag(n), sessions: n % 7 === 1 || n % 7 === 5 ? [] : [{ id: `s${n}`, durationMin: 60, rpe: 5 }], weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' }))
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  })
+}
+
+for (const seite of ['/belastung', '/tagebuch']) {
+  test(`H1: ${seite} nennt alle als Ruhetag gezählten Tage, gestern zuerst`, async ({ page }) => {
+    await mitRuhetagen(page)
+    await page.goto(seite)
+    const datum = new Intl.DateTimeFormat('de', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(`${gestern()}T12:00:00`))
+    const liste = page.getByTestId('load-rest-days').first()
+    await expect(liste).toContainText(`Wochen): ${datum}`)
+    await expect(liste).not.toContainText('…')
+  })
+}

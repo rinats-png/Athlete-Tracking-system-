@@ -1962,7 +1962,7 @@
     "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Gereedheid is het ongewogen gemiddelde van de beantwoorde vragen — een weging was niet te verantwoorden. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af."
   },
   "load": {
-    "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens ({{days}} dagen, laatst {{list}}). Een rustdag is een invoer zonder training met minstens één gegeven; je kunt hem later in het dagboek toevoegen. Dagen vóór je eerste training en dagen met training of activiteit zonder invoer van een training gelden als onbekend.",
+    "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens (ontbrekende dagen: {{days}}; laatst {{list}}). Een rustdag is een invoer zonder training met minstens één gegeven; je kunt hem later in het dagboek toevoegen. Dagen vóór je eerste training en dagen met training of activiteit zonder invoer van een training gelden als onbekend. Was er op een dag training of activiteit, voer dan de training in.",
     "gapsShort": "Gegevens ontbreken in {{weeks}} van 4 weken",
     "spikeUnchecked": "Een zware week is daarom niet uit te sluiten.",
     "restDays": "Als rustdag geteld (laatste 4 weken): {{list}}",
@@ -7420,7 +7420,7 @@
       "note": "De berekening zelf is gebruikelijk in de sprintliteratuur, maar eerste tegenover laatste set is slecht herhaalbaar (Glaister et al. 2004, bij sprints); wat als opvallende terugval geldt, is hier vastgesteld en vraagt referentiewaarden per sport."
     },
     "load_spike": {
-      "formula": "Weekbelasting (sRPE, 7 dagen) meer dan 30 % boven de gemiddelde weekbelasting van de weken ervoor (laatste vier, minstens twee daarvan). Alleen weken waarin alle zeven dagen bekend zijn, worden vergeleken (een rustdag is een invoer zonder training; geen invoer en trainingen zonder RPE zijn onbekend). Is de huidige dag nog open, dan eindigt de week gisteren. Ontbreken er gegevens in de huidige week maar zijn alle vier de weken ervoor volledig, dan wordt het alleen gemeld als de ingevoerde trainingen op zich al meer dan 30 % hoger liggen («minstens»)",
+      "formula": "Weekbelasting (sRPE, 7 dagen) meer dan 30 % boven de gemiddelde weekbelasting van de weken ervoor (laatste vier, minstens twee daarvan). Alleen weken waarin alle zeven dagen bekend zijn, worden vergeleken (een rustdag is een invoer zonder training; geen invoer en trainingen zonder RPE zijn onbekend). Is de huidige dag nog open, dan eindigt de week gisteren. Ontbreken er gegevens in de huidige week maar zijn alle vier de weken ervoor volledig, dan wordt het alleen gemeld als de ingevoerde trainingen op zich al meer dan 30 % hoger liggen («minstens»). Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit",
       "note": "De sessiebelasting zelf is gepubliceerd (Foster 1998/2001). De drempel van 30 % is een vaststelling van deze app voor de hint «bekijk je belasting», geen grens voor blessurerisico — zo’n grens is niet aangetoond."
     },
     "durability_retention_pct": {
@@ -7432,20 +7432,20 @@
       "note": "Werkmarges uit de Master-specificatie Fuel Management v2.0, uit de consensusartikelen naar de discipline overgezet en niet aan de primaire tekst getoetst. Elke regel draagt haar bewijsobject; zonder regel toont de app niets."
     },
     "load_monotony": {
-      "formula": "Sessiebelasting = duur (min) × sessie-RPE; monotonie = gemiddelde van de dagbelastingen / standaarddeviatie over 7 dagen (alle zeven dagen, anders geen waarde); strain = weekbelasting × monotonie",
+      "formula": "Sessiebelasting = duur (min) × sessie-RPE; monotonie = gemiddelde van de dagbelastingen / standaarddeviatie over 7 dagen (alle zeven dagen, anders geen waarde); strain = weekbelasting × monotonie. Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit",
       "note": "Het dagboek vraagt alle zeven dagen met invoer en volledige RPE: een ontbrekende dag is geen rustdag, een rustdag is een invoer zonder training. De loopanalyse gebruikt de op hartslag gebaseerde belasting en telt dagen zonder activiteit als 0. KYDON-regel, niet wetenschappelijk getoetst: variëren de dagen minder dan 5 % van het gemiddelde, dan is er geen waarde. Standaarddeviatie met n; de bron legt dat niet vast. Foster noemt geen algemene grenzen, alleen individueel herkenbare."
     },
     "acute_chronic_ratio": {
       "reference": "Kritiek: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Dagboek: gemiddelde van de laatste 7 dagen / gemiddelde van de laatste 28 dagen (gekoppeld), alleen als alle 28 dagen bekend zijn (een rustdag is een invoer zonder training; geen invoer of een training zonder RPE is onbekend); is de huidige dag nog open, dan eindigt het venster gisteren. Lopen: belasting van de laatste 7 dagen / weekgemiddelde van de 28 dagen ervoor (ontkoppeld), vanaf 35 dagen na de eerste loop",
+      "formula": "Dagboek: gemiddelde van de laatste 7 dagen / gemiddelde van de laatste 28 dagen (gekoppeld), alleen als alle 28 dagen bekend zijn (een rustdag is een invoer zonder training; geen invoer of een training zonder RPE is onbekend); is de huidige dag nog open, dan eindigt het venster gisteren. Lopen: belasting van de laatste 7 dagen / weekgemiddelde van de 28 dagen ervoor (ontkoppeld), vanaf 35 dagen na de eerste loop. Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit",
       "note": "Alleen beschrijvend, zonder bandbreedte en zonder stoplicht. Impellizzeri et al. (2020): geen bewijs dat sturen op het quotiënt blessures voorkomt; de gekoppelde vorm levert schijncorrelaties op (Lolli 2019). De twee versies in het product zijn niet hetzelfde getal."
     },
     "readiness_band": {
-      "formula": "Laatste waarde tegenover mediaan en MAD × 1,4826 van de laatste 28 dagen; erbuiten vanaf |z| > 1; vanaf zeven waarden, de laatste hoogstens 2 dagen oud; de spreiding heeft per grootheid een ondergrens; weekbelasting tegenover de voortschrijdende weeksommen van dag 7 tot 34 terug",
+      "formula": "Laatste waarde tegenover mediaan en MAD × 1,4826 van de laatste 28 dagen; erbuiten vanaf |z| > 1; vanaf zeven waarden, de laatste hoogstens 2 dagen oud; de spreiding heeft per grootheid een ondergrens; weekbelasting tegenover de voortschrijdende weeksommen van dag 7 tot 34 terug. Een invoer zonder training telt pas vanaf de eerste training als rustdag en nooit op dagen met training of activiteit",
       "note": "De robuuste maat is statistische standaard; |z| > 1 en de vensterlengte zijn vaststellingen van deze app. Voor HRV raadt de literatuur het gelogaritmeerde RMSSD en een voortschrijdend 7-daags gemiddelde aan in plaats van de losse waarde (Plews et al. 2012, 2013); een versie daarnaar zou dichter bij de literatuur liggen, maar evenmin gevalideerd zijn."
     },
     "critical_speed_m_s": {
-      "formula": "Helling van de lijn afstand = CS · tijd + D′ over minstens twee maximale lopen van elk 2–15 min, de recentste per afstand, hoogstens 90 dagen oud; in de 3-minutentest: gemiddelde snelheid van de laatste 30 s",
+      "formula": "Helling van de lijn afstand = CS · tijd + D′ over minstens twee maximale lopen van elk 2–15 min, de recentste per afstand, hoogstens 90 dagen vóór de recentste loop; in de 3-minutentest: gemiddelde snelheid van de laatste 30 s",
       "note": "Geldigheid: schattingsfout tegenover de loopband 0,14 m/s (Galbraith 2014), geen meetfout tussen testdagen. CS ligt gemiddeld ongeveer 8 % boven MLSS (Nixon et al. 2021) en is niet hetzelfde. Lopen onder 2 min of boven 15 min tellen niet, evenmin als niet maximaal herkende lopen. Uit twee lopen is het een benadering; de schattingsfout is niet berekend. Ligt het resultaat onder 70 % van het tempo van de langste loop, dan is er geen waarde (grens door KYDON vastgesteld, voorlopig). D′ is het snijpunt van dezelfde lijn. Herhaalbaarheid volgens Galbraith: CV 0,4 % (10 lopers)."
     }
   }

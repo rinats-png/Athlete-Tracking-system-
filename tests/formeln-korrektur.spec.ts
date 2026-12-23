@@ -263,3 +263,9 @@ test('Sprung: Lücke im Vergleichszeitraum allein ändert die Rechnung der volle
 test('Sprung: Lücke in beiden Zeiträumen meldet nichts', () => {
   expect(sprung(10, [1, 10])).toEqual({ spike: false, pct: null, atLeast: false })
 })
+
+test('H2 und Registertexte: 90 Tage vor dem jüngsten Lauf; Regel zum Ruhetag bei Nr. 11, 29, 30, 34', () => {
+  const de = JSON.parse(readFileSync('src/i18n/de.extra.json', 'utf8')).formulaText
+  expect(de.critical_speed_m_s.formula).toContain('höchstens 90 Tage vor dem jüngsten Lauf')
+  for (const key of ['load_spike', 'load_monotony', 'acute_chronic_ratio', 'readiness_band']) expect(formulaFor(key)!.formula, key).toContain('erst ab der ersten Einheit')
+})

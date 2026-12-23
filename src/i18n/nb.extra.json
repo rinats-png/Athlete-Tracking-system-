@@ -1962,7 +1962,7 @@
     "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Dagsform er det uvektede snittet av de besvarte spørsmålene — en vekting lot seg ikke begrunne. KYDON utleder verken treningsklarering eller helsevurdering av dette."
   },
   "load": {
-    "gaps": "Det mangler opplysninger i {{weeks}} av de siste 4 ukene ({{days}} dager, sist {{list}}). En hviledag er en oppføring uten økt med minst én opplysning; du kan legge den til senere i dagboken. Dager før din første økt og dager med trening eller aktivitet uten økt regnes som ukjente.",
+    "gaps": "Det mangler opplysninger i {{weeks}} av de siste 4 ukene (manglende dager: {{days}}; sist {{list}}). En hviledag er en oppføring uten økt med minst én opplysning; du kan legge den til senere i dagboken. Dager før din første økt og dager med trening eller aktivitet uten økt regnes som ukjente. Var det trening eller aktivitet en dag, legg inn økten.",
     "gapsShort": "Opplysninger mangler i {{weeks}} av 4 uker",
     "spikeUnchecked": "En høy uke kan derfor ikke utelukkes.",
     "restDays": "Regnet som hviledager (siste 4 uker): {{list}}",
@@ -7420,7 +7420,7 @@
       "note": "Selve beregningen er vanlig i sprintlitteraturen, men første mot siste sett lar seg dårlig gjenta (Glaister et al. 2004, på sprint); hva som regnes som et påfallende fall, er satt her og krever referanseverdier per idrett."
     },
     "load_spike": {
-      "formula": "Ukesbelastning (sRPE, 7 dager) mer enn 30 % over gjennomsnittlig ukesbelastning i ukene før (de siste fire, minst to av dem). Bare uker der alle sju dager er kjent, sammenlignes (en hviledag er en oppføring uten økt; ingen oppføring og økter uten RPE er ukjente). Er dagen i dag fortsatt åpen, slutter uken i går. Mangler det opplysninger i inneværende uke, men alle de fire foregående ukene er fullstendige, varsles det bare når de registrerte øktene alene allerede ligger mer enn 30 % over («minst»)",
+      "formula": "Ukesbelastning (sRPE, 7 dager) mer enn 30 % over gjennomsnittlig ukesbelastning i ukene før (de siste fire, minst to av dem). Bare uker der alle sju dager er kjent, sammenlignes (en hviledag er en oppføring uten økt; ingen oppføring og økter uten RPE er ukjente). Er dagen i dag fortsatt åpen, slutter uken i går. Mangler det opplysninger i inneværende uke, men alle de fire foregående ukene er fullstendige, varsles det bare når de registrerte øktene alene allerede ligger mer enn 30 % over («minst»). En oppføring uten økt teller først som hviledag fra den første økten og aldri på dager med trening eller aktivitet",
       "note": "Selve øktbelastningen er publisert (Foster 1998/2001). Terskelen på 30 % er satt av denne appen for hintet «se på belastningen», ikke en grense for skaderisiko — en slik grense er ikke påvist."
     },
     "durability_retention_pct": {
@@ -7432,20 +7432,20 @@
       "note": "Arbeidsintervaller fra Master-spesifikasjonen Fuel Management v2.0, overført fra konsensusartiklene til disiplinen og ikke kontrollert mot primærteksten. Hver regel har sitt evidensobjekt; uten regel viser appen ingenting."
     },
     "load_monotony": {
-      "formula": "Øktbelastning = varighet (min) × økt-RPE; monotoni = gjennomsnitt av dagsbelastningene / standardavvik over 7 dager (alle sju dager, ellers ingen verdi); strain = ukesbelastning × monotoni",
+      "formula": "Øktbelastning = varighet (min) × økt-RPE; monotoni = gjennomsnitt av dagsbelastningene / standardavvik over 7 dager (alle sju dager, ellers ingen verdi); strain = ukesbelastning × monotoni. En oppføring uten økt teller først som hviledag fra den første økten og aldri på dager med trening eller aktivitet",
       "note": "Dagboken krever alle sju dager med oppføring og fullstendig RPE: en manglende dag er ikke en hviledag, en hviledag er en oppføring uten økt. Løpsanalysen bruker pulsbasert belastning og teller dager uten aktivitet som 0. KYDON-regel, ikke vitenskapelig vurdert: varierer dagene med mindre enn 5 % av gjennomsnittet, finnes det ingen verdi. Standardavvik med n; kilden fastsetter ikke dette. Foster oppgir ingen generelle grenser, bare individuelt gjenkjennelige."
     },
     "acute_chronic_ratio": {
       "reference": "Kritikk: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Dagbok: gjennomsnitt av de siste 7 dagene / gjennomsnitt av de siste 28 dagene (koblet), bare når alle 28 dager er kjent (en hviledag er en oppføring uten økt; ingen oppføring eller en økt uten RPE er ukjent); er dagen i dag fortsatt åpen, slutter vinduet i går. Løp: belastningen de siste 7 dagene / ukesnittet for de 28 dagene før (frakoblet), fra 35 dager etter første løp",
+      "formula": "Dagbok: gjennomsnitt av de siste 7 dagene / gjennomsnitt av de siste 28 dagene (koblet), bare når alle 28 dager er kjent (en hviledag er en oppføring uten økt; ingen oppføring eller en økt uten RPE er ukjent); er dagen i dag fortsatt åpen, slutter vinduet i går. Løp: belastningen de siste 7 dagene / ukesnittet for de 28 dagene før (frakoblet), fra 35 dager etter første løp. En oppføring uten økt teller først som hviledag fra den første økten og aldri på dager med trening eller aktivitet",
       "note": "Bare beskrivende, uten korridor og uten trafikklys. Impellizzeri et al. (2020): ingen belegg for at styring av forholdstallet forebygger skader; den koblede formen gir skinnkorrelasjoner (Lolli 2019). De to utgavene i produktet er ikke samme tall."
     },
     "readiness_band": {
-      "formula": "Siste verdi mot median og MAD × 1,4826 for de siste 28 dagene; utenfor fra |z| > 1; fra sju verdier, den siste høyst 2 dager gammel; spredningen har en nedre grense per størrelse; ukesbelastning mot de glidende ukessummene for dag 7 til 34 tilbake",
+      "formula": "Siste verdi mot median og MAD × 1,4826 for de siste 28 dagene; utenfor fra |z| > 1; fra sju verdier, den siste høyst 2 dager gammel; spredningen har en nedre grense per størrelse; ukesbelastning mot de glidende ukessummene for dag 7 til 34 tilbake. En oppføring uten økt teller først som hviledag fra den første økten og aldri på dager med trening eller aktivitet",
       "note": "Den robuste skalaen er statistisk standard; |z| > 1 og vinduslengden er satt av denne appen. For HRV anbefaler litteraturen logaritmert RMSSD og et glidende 7-dagers gjennomsnitt i stedet for enkeltverdien (Plews et al. 2012, 2013); en utgave etter det ville ligge nærmere litteraturen, men heller ikke være validert."
     },
     "critical_speed_m_s": {
-      "formula": "Stigningen til linjen distanse = CS · tid + D′ over minst to maksimale løp på 2–15 min hver, den nyeste per distanse, høyst 90 dager gammel; i 3-minutterstesten: gjennomsnittsfarten de siste 30 s",
+      "formula": "Stigningen til linjen distanse = CS · tid + D′ over minst to maksimale løp på 2–15 min hver, den nyeste per distanse, høyst 90 dager før det nyeste løpet; i 3-minutterstesten: gjennomsnittsfarten de siste 30 s",
       "note": "Gyldighet: estimeringsfeil mot tredemøllen 0,14 m/s (Galbraith 2014), ikke en målefeil mellom testdager. CS ligger i snitt rundt 8 % over MLSS (Nixon et al. 2021) og er ikke det samme. Løp under 2 min eller over 15 min teller ikke, og heller ikke løp som vurderes som ikke maksimale. Ut fra to løp er det en tilnærming; estimeringsfeilen er ikke beregnet. Ligger resultatet under 70 % av farten i det lengste løpet, finnes det ingen verdi (grense satt av KYDON, foreløpig). D′ er skjæringspunktet for samme linje. Gjentakbarhet ifølge Galbraith: CV 0,4 % (10 løpere)."
     }
   }
