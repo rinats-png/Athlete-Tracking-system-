@@ -124,7 +124,9 @@ test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
     await expect(offer(page)).toHaveCount(0)
     await context.route('**/functions/v1/delete-account', (r) => r.abort())
     await remove(page)
-    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Keine Verbindung')
+    // Abgerissen ist nicht «nichts entfernt» und nicht bloss «keine Verbindung»: die App weiss es nicht.
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Ob dein Konto schon gelöscht ist')
+    await expect(page.getByText('nichts entfernt')).toHaveCount(0)
     await expect(offer(page)).toBeVisible()
     await profile(page)
     await offer(page).getByTestId('delete-unclear-wipe').click()
@@ -170,6 +172,18 @@ test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
       await profile(page)
       await expect(offer(page), error).toHaveCount(0)
     }
+  })
+
+  test('die Antwort ging verloren: der nächste Versuch erkennt das gelöschte Konto und räumt', async ({ browser }) => {
+    const { page, context } = await open(browser, TRAINER)
+    await context.route('**/functions/v1/delete-account', (r) => r.abort())
+    await remove(page)
+    await expect(offer(page)).toBeVisible()
+    await answer(page, 401, 'unauthorized')
+    await context.route('**/auth/v1/user', (r) => r.fulfill({ status: 403, contentType: 'application/json', headers: cors, body: JSON.stringify({ code: 'user_not_found', error_code: 'user_not_found', msg: 'User from sub claim in JWT does not exist' }) }))
+    await page.getByTestId('delete-account-confirm').click()
+    await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 20_000 })
+    expect(of(await lies(page), ['QBESTAND', '4817'])).toEqual([])
   })
 
   test('unklar, dann ein klares Nein: das Konto besteht, das Angebot geht', async ({ browser }) => {

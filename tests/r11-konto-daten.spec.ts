@@ -113,14 +113,12 @@ test.describe('Konto löschen über die Oberfläche (K05)', () => {
     expect(calls).toBe(2)
   })
 
-  test('ohne Verbindung sagt die Meldung «Keine Verbindung», und nichts wird entfernt (R12.1a, K05)', async ({ page }) => {
+  test('ohne Netz geht keine Anfrage hinaus: «Keine Verbindung», nichts wird entfernt (R12.1a, K05)', async ({ page, context }) => {
     await openGuest(page)
     await nameAthlete(page, 'Netzprobe')
-    // Ein abgebrochener Abruf: `functions.invoke` wirft dann nicht, sondern
-    // liefert einen FunctionsFetchError zurück.
-    await page.route('**/functions/v1/delete-account', (route) => route.abort('internetdisconnected'))
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('delete-account').click()
+    await context.setOffline(true)
     await page.getByTestId('delete-account-confirm').click()
     await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Keine Verbindung')
     expect(await storedName(page)).toBe('Netzprobe')

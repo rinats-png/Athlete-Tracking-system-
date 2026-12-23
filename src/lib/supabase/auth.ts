@@ -280,7 +280,7 @@ export async function requestPasswordReset(email: string): Promise<PasswordReset
  * dessen Konto noch existiert — und ohne den Export, den er vielleicht noch
  * gebraucht hätte.
  */
-/** `unclear`: der Dienst hat geantwortet, aber nicht, ob es das Konto noch gibt. */
+/** `unclear`: die Anfrage ging hinaus, aber niemand weiss, ob es das Konto noch gibt. */
 export type DeleteAccountOutcome =
   | { ok: true }
   | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'unclear' }
@@ -301,12 +301,19 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   try {
     const { data, error } = await supabase.functions.invoke('delete-account', { method: 'POST' })
     if (!error && (data as { ok?: boolean } | null)?.ok === true) return { ok: true }
-    // Ohne Netz WIRFT `functions.invoke` nicht, sondern gibt einen `FunctionsFetchError`
-    // zurück (R12.1a, K05). Ob die Anfrage noch ankam, ist damit nicht gesagt: der Vermerk bleibt.
+    // Reisst die Verbindung ab, WIRFT `functions.invoke` nicht, sondern gibt einen `FunctionsFetchError`
+    // zurück (R12.1a, K05). Ob die Anfrage noch ankam, ist damit nicht gesagt: der Vermerk bleibt,
+    // und die Meldung sagt genau das — nicht «keine Verbindung» und nie «nichts entfernt».
     const answer = (error as { context?: unknown } | null)?.context
-    if (!(answer instanceof Response)) return { ok: false, reason: 'offline' }
+    if (!(answer instanceof Response)) return { ok: false, reason: 'unclear' }
     // Ein 401 heisst: die Sitzung trägt nicht mehr. Dieser Versuch hat nichts gelöscht, ein früherer vielleicht schon.
     if (answer.status === 401) {
+      // Nach einem unklaren Versuch: kennt der Anmeldedienst das Konto nicht mehr, hat jener gelöscht.
+      if (user && before === user) {
+        const { data: now, error: gone } = await supabase.auth.getUser()
+        if (gone?.code === 'user_not_found') return { ok: true }
+        if (!now?.user) return { ok: false, reason: 'unclear' }
+      }
       if (user && before !== user) accountExists(user)
       return { ok: false, reason: 'unauthorized' }
     }
@@ -315,7 +322,7 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
     accountExists(user)
     return { ok: false, reason: 'failed' }
   } catch {
-    return { ok: false, reason: 'offline' }
+    return { ok: false, reason: user ? 'unclear' : 'offline' }
   }
 }
 
