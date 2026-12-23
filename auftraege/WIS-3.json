@@ -3,7 +3,7 @@
  "prio": 1,
  "schreibt": [],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "WIS-3",
  "titel": "Offene Fachprüfungen: Nachprüfung B10/B11, MR_L7, MR_TS8, Taperwoche, danach zwei Pläne",
  "wer": "Wissenschaft 3",
@@ -12,9 +12,9 @@
  "ausgang": "3d3ff24c",
  "angelegt": "2026-12-23T17:56Z",
  "seit": "2026-12-23T17:56Z",
- "aktiv": "2026-12-23T18:38Z",
+ "aktiv": "2026-12-23T18:43Z",
  "verdichtungen": 1,
- "ergebnis": "Alle Teile geprueft. Plaene 2.1: uebernehmen ja, Sperre bleibt. Beschwerden: Uebernahme nein wegen B15. Offen: Nachpruefung B15",
+ "ergebnis": "B15 behoben (59dd37a1), Uebernahme technisch ja, Auslieferung nein. Plaene 2.1 geprueft, Sperre bleibt. Nichts mehr offen bei WIS-3",
  "gleich": 0,
- "commit": "5cef2ff5"
+ "commit": "bfab54ac"
 }
