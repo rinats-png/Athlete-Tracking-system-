@@ -43,7 +43,8 @@
   "src/lib/store/healthKeyStore.ts",
   "src/lib/store/withdrawnCopies.ts",
   "src/lib/supabase/healthMetaRow.ts",
-  "src/lib/supabase/healthPerson.ts"
+  "src/lib/supabase/healthPerson.ts",
+  "src/lib/supabase/healthRun.ts"
  ],
  "haengtAb": [
   "P0-S1"
