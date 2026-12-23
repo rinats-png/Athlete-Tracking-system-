@@ -122,10 +122,32 @@ test('Ohne Netz: Testtagbericht und Wochenbericht trennen genauso', async ({ pag
   await netz(context, true)
 })
 
-test('TG-1: «Verlauf fällt über mehrere Tests» steht nur, wenn es mehrere sind', async ({ page }) => {
-  test.fail(true, 'Mangel TG-1: overallTrend zählt auch einen einzigen Test, der Text behauptet mehrere')
-  await openStore(page, bestand([null, [4.9, 'light_gate'], null, null, null]))
-  await page.goto('/')
-  await expect(page.getByText('Jonas Weber').first()).toBeVisible()
-  await expect(page.locator('main').first()).not.toContainText('Verlauf fällt über mehrere Tests', { timeout: 2000 })
+/** Fallende Läufe: 5 Messungen ruhig, dann klar langsamer. Das Verfahren wechselt nicht. */
+const fallend = (slug: string, feld: string, werte: number[], id: string) => werte.map((w, k) => {
+  const r = messung(slug, { [feld]: w }, [180, 150, 120, 90, 0][k], `${id}-${slug}-${k}`)
+  r.protocol = { ...r.protocol, method: 'light_gate' } as never
+  return r
 })
+const KURZ = { de: /^Verlauf fällt: 30 m Sprint$/, en: /^Trend falling: / } as Partial<Record<string, RegExp>>
+for (const locale of APP_LOCALES) {
+  test(`TG-1 (${locale}): ein fallender Test wird genannt, zwei werden gezählt, 320 px`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 })
+    const saetze: string[] = []
+    for (const slugs of [['sprint_30m'], ['sprint_30m', 'sprint_10m']]) {
+      const s = bestand([null, null, null, null, null])
+      const jonas = s.athletes.find((a) => a.name === 'Jonas Weber')!
+      jonas.results = slugs.flatMap((x) => fallend(x, 'durationSeconds', (x === 'sprint_30m' ? [4.6, 4.62, 4.6, 4.62, 4.9] : [1.8, 1.81, 1.8, 1.81, 2.1]), jonas.id))
+      await openStore(page, s)
+      await page.evaluate((l) => localStorage.setItem('kydon.locale', l), locale)
+      await page.goto('/')
+      const knopf = page.getByTestId('today-priority').getByRole('button').filter({ hasText: 'Jonas Weber' }).first()
+      await expect(knopf).toBeVisible()
+      saetze.push(((await knopf.innerText()).split('\n').map((x) => x.trim()).filter(Boolean).pop()) ?? '')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+    }
+    expect(saetze[0]).toMatch(KURZ[locale] ?? /: .*30 m|: .*30/)
+    expect(saetze[0]).not.toMatch(/\{\{|coachToday|\b2\b/)
+    expect(saetze[1]).toMatch(/\b2\b/)
+    expect(saetze[1]).not.toMatch(/\{\{|coachToday|30/)
+  })
+}
