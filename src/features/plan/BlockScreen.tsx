@@ -1,3 +1,4 @@
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -45,7 +46,7 @@ export function BlockScreen() {
   const [error, setError] = useState<string | null>(null)
 
   const checks = useMemo(() => (block ? weekChecks(block, today) : []), [block, today])
-  const report = useMemo(() => (block ? blockReport(block, data.results, today) : null), [block, data.results, today])
+  const report = useMemo(() => (block ? blockReport(block, data.results, today, ratingContextOf(data.profile)) : null), [block, data.results, today, data.profile])
 
   if (trainingPlanMode() === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   if (!block || !report) return <EmptyState title={t('block.title')} body={t('block.none')} action={<Link to="/plan/waehlen" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('block.toPlan')}</Link>} />

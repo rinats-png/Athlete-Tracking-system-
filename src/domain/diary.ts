@@ -157,6 +157,11 @@ export function busyDays(...lists: (readonly { day: string }[] | undefined)[]): 
   return new Set(lists.flatMap((l) => (l ?? []).map((x) => x.day)))
 }
 
+/** Alle belegten Ruhetage: Eintrag ohne Einheit nach den Regeln von `loadDiary`. */
+export function documentedRestDays(entries: StoredDiaryEntry[], busy?: ReadonlySet<string>): Set<string> {
+  return new Set(loadDiary(entries, busy).flatMap((e) => (e.sessions.length === 0 ? [e.day] : [])))
+}
+
 /** Ruhetage der letzten vier Wochen, die in die Lastwerte eingehen. */
 export function restDays(entries: StoredDiaryEntry[], today: string, busy?: ReadonlySet<string>, days = 28): string[] {
   const trusted = loadDiary(entries, busy)

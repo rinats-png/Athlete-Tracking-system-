@@ -41,7 +41,9 @@ export function LeverPanel({
   const locale = useLocale()
   const billing = useBilling()
   const rows = gap.ranked
-  const unrated = gap.unmeasured.some((r) => !isPendingAxis(r.axisId) && r.measurements > 0)
+  // Gemessen, aber ohne Einstufung, ist nicht «noch nicht gemessen».
+  const unrated = gap.unmeasured.filter((r) => !isPendingAxis(r.axisId) && r.measurements > 0)
+  const open = gap.unmeasured.filter((r) => r.measurements === 0)
   if (!billing.can('requirementGap')) return <GateNotice feature="requirementGap" />
 
   return (
@@ -50,7 +52,7 @@ export function LeverPanel({
       {gap.disciplineId == null ? (
         <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{t('lever.noDiscipline')}</p>
       ) : rows.length === 0 ? (
-        <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{t(unrated ? 'lever.noneRanked' : 'lever.tooFew')}</p>
+        <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{unrated.length > 0 ? t('overview.unrated', { count: unrated.length }) : t('lever.tooFew')}</p>
       ) : (
         <ul className="divide-y divide-line">
           {rows.map((row) => (
@@ -59,15 +61,15 @@ export function LeverPanel({
         </ul>
       )}
 
-      {/* Nicht eingereiht, mit Grund: nie gemessen, ohne Messwert in KYDON, gemessen aber ohne Vergleich. */}
+      {/* Nicht eingereiht, mit Grund: gemessen ohne Vergleich, nie gemessen, ohne Messwert in KYDON. */}
       {([
-          ['unmeasured', gap.unmeasured.filter((r) => !isPendingAxis(r.axisId) && r.measurements === 0)],
-          ['pending', gap.unmeasured.filter((r) => isPendingAxis(r.axisId))],
-          ['noReference', gap.unmeasured.filter((r) => !isPendingAxis(r.axisId) && r.measurements > 0)],
+          ['lever.unrated', unrated],
+          ['lever.unmeasured', open.filter((r) => !isPendingAxis(r.axisId))],
+          ['lever.pending', open.filter((r) => isPendingAxis(r.axisId))],
         ] as const).map(([key, list]) =>
           list.length === 0 ? null : (
-            <p key={key} className="border-t border-line px-4 py-2.5 text-[13px] leading-snug text-ink-muted" data-testid={`lever-${key}`}>
-              {t(`lever.${key}`)} {list.map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
+            <p key={key} data-testid={key.replace('.', '-')} className="border-t border-line px-4 py-2.5 text-[13px] leading-snug text-ink-muted">
+              {t(key)} {list.map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
             </p>
           ),
         )}

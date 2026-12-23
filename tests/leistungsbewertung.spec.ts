@@ -7,9 +7,12 @@ import { assessPerformance, type ComparisonKey, type PerformanceAssessment } fro
 import type { RatingContext } from '../src/domain/referenceSelection'
 import { yearReview } from '../src/domain/yearReview'
 import { PUBLISHED_ERRORS, type PublishedError } from '../src/data/measurementError'
+import { REFERENCES, type ReferenceEntry } from '../src/data/references'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { formatMeasurement } from '../src/lib/format'
 import { formatDifference } from '../src/lib/resultView'
+import { revisedVersionOf } from '../src/domain/protocolRevision'
+import { mitSjftKlassen } from './referenceFixture'
 
 /**
  * Gestufte persönliche Leistungsbewertung
@@ -268,7 +271,7 @@ test.describe('Belastbar nur mit Grundlage', () => {
       }
     }
     // Geprüft und weggelassen: anderes Verfahren bzw. fehlende Bahnlänge.
-    expect(PUBLISHED_ERRORS.map((e) => e.testSlug).sort()).toEqual(['burpee_test_3min', 'ift_30_15', 'vertical_jump_reach'])
+    expect(PUBLISHED_ERRORS.map((e) => e.testSlug).sort()).toEqual(['burpee_test_3min', 'ift_30_15'])
   })
 
   test('die Rechnung von Hand: 100, 101, 100, 101, dann 106', () => {
@@ -358,4 +361,22 @@ test.describe('Zahlen, wie sie dastehen', () => {
     expect(formatMeasurement(42.5, 'cm', 'de')).toEqual({ value: '42,5', unit: 'cm' })
     expect(formatMeasurement(42, 'cm', 'de')).toEqual({ value: '42', unit: 'cm' })
   })
+})
+
+test('ein Band der Sportgruppe erklärt nicht die fehlende allgemeine Gruppe und weicht keiner schwächeren', () => {
+  const zurueck = mitSjftKlassen()
+  try {
+    const rs = series('special_judo_fitness_test', [13], () => ({ metrics: { sjft_index: 13 }, ageYears: 26, sex: 'male', protocol: { version: revisedVersionOf('special_judo_fitness_test'), invalidAttempts: [] } as unknown as StoredResult['protocol'] }))
+    const context = person({ sex: 'male', disciplineIds: ['judo'] })
+    const ohne = assessPerformance(rs, rs[0], { context })
+    expect(option(ohne, 'reference')).toMatchObject({ available: false, reason: 'no_reference', gap: 'no_reference' })
+    expect(option(ohne, 'sport')).toMatchObject({ available: true, level: null, reference: { band: { label: { en: 'Regular' } } } })
+    // Daneben eine erfundene, schwächer belegte Perzentilgruppe derselben Sportart: es führt weiter das Band.
+    const band = REFERENCES.find((e) => e.id === 'sjft-meta-sjft_index-male-senior')!
+    const schwach: ReferenceEntry = { ...band, id: 'erfunden-sjft', method: 'percentiles', values: [18, 14, 10], percentileAnchors: [5, 50, 95], bands: undefined, quality: 'D' }
+    REFERENCES.push(schwach)
+    const mit = assessPerformance(rs, rs[0], { context })
+    REFERENCES.splice(REFERENCES.indexOf(schwach), 1)
+    expect(option(mit, 'sport').reference?.band?.label.en).toBe('Regular')
+  } finally { zurueck() }
 })

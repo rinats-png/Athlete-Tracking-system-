@@ -1,4 +1,6 @@
 import { useMemo } from 'react'
+import { judgedChange } from '@/domain/performanceAssessment'
+import { JudgedLimit } from '@/features/shared/JudgedLimit'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Printer } from 'lucide-react'
@@ -9,9 +11,8 @@ import { RuleStatusNote } from '@/features/report/RuleStatusNote'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { radarProfile } from '@/lib/scoring'
-import { axisLabel } from '@/data/profileAxes'
+import { isPendingAxis, axisLabel } from '@/data/profileAxes'
 import { confidenceScore } from '@/domain/analytics'
-import { changeReport } from '@/domain/change'
 import { rateResult } from '@/domain/rating'
 import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
@@ -130,7 +131,7 @@ export function OnePagerScreen() {
               {axes.map((axis) => (
                 <tr role="row" key={axis.axisId} className="border-b border-line/50">
                   <td role="cell" className="py-1 pr-2">{axisLabel(axis.axisId, t, locale)}</td>
-                  <td role="cell" data-label={t('onePager.valueOfBest')} className="readout py-1 pr-2">{axis.hasData ? (axis.score != null ? `${formatNumber(axis.score, locale, 0)} %` : '—') : t('performance.status.unmeasured')}</td>
+                  <td role="cell" data-label={t('onePager.valueOfBest')} className="readout py-1 pr-2">{axis.hasData ? (axis.score != null ? `${formatNumber(axis.score, locale, 0)} %` : '—') : t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : 'performance.status.unmeasured')}</td>
                   <td role="cell" data-label={t('onePager.coverage')} className="py-1">
                     <span
                       className="coverage-bar align-middle"
@@ -167,7 +168,7 @@ export function OnePagerScreen() {
               {latest.map((result) => {
                 const test = getTest(result.testSlug)
                 const rating = rateResult(result, context)
-                const change = changeReport(data.results, result)
+                const change = judgedChange(data.results, result, context)
                 return (
                   <tr role="row" key={result.id} className="border-b border-line/50">
                     <td role="cell" className="py-1 pr-2 hyphens-auto max-sm:font-semibold max-sm:[overflow-wrap:anywhere]">{pick(test?.name, locale) ?? result.testSlug}</td>
@@ -186,6 +187,7 @@ export function OnePagerScreen() {
                       {change.verdict === 'first'
                         ? t('onePager.noChange')
                         : `${formatChange(result.testSlug, change, locale)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
+                      {change.verdict !== 'first' && <JudgedLimit result={result} judged={change} />}
                     </td>
                   </tr>
                 )

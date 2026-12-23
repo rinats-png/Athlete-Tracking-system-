@@ -1,3 +1,4 @@
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -28,7 +29,7 @@ export function WeekReviewScreen() {
   const locale = useLocale()
   const { data, diary } = useAppData()
   const review = useMemo(
-    () => weekReview({ diary, results: data.results, reminders: reminderSettingsOf(data.profile) }),
+    () => weekReview({ diary, results: data.results, reminders: reminderSettingsOf(data.profile), context: ratingContextOf(data.profile) }),
     [diary, data.results, data.profile],
   )
   const d = (day: string) => formatDate(`${day}T12:00:00Z`, locale)

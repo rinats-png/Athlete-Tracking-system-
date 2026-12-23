@@ -110,7 +110,8 @@ export const BINDUNG: Record<string, Bindung> = {
   // Nach der Klärung genügt hier 'orientierung' (Jahresbestzeiten; eine einzelne Wettkampfzeit ist etwas anderes).
   schwimmen_kurzbahn: 'rechte_offen',
   // Tremblay et al. 2018 (CAPL): eine Korrektur erlaubt; Jungen nicht über das Alter geglättet.
-  plank_kanada: 'orientierung',
+  // Ausgeblendet am 23.12.2026: Die Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte (docs/offen.md).
+  plank_kanada: 'gesperrt', // vorher 'orientierung'
   // Nikolaidis et al. 2018: 7,5 % Bremslast; Start und Haltung offen.
   wingate_fussball_jung: 'orientierung',
   wingate_fussball_erw: 'orientierung',
@@ -133,9 +134,12 @@ export const BINDUNG: Record<string, Bindung> = {
   // NCHS Data Brief 139, gemeinfrei: nur Mittelwert, die Quelle nennt den Standardfehler statt der Streuung.
   klimmzugband_usa: 'mittelwert',
   // Piper et al. 2021: Studenten einer Hochschule in einem Kraftkurs, je Klasse des Körpergewichts.
-  bank10rm_studenten: 'orientierung',
-  carry_feuerwehr: 'mittelwert',
-  sprung105_freizeit: 'mittelwert',
+  // Ausgeblendet am 23.12.2026: Die App legt nicht fest, wie man sich an das Gewicht herantastet (docs/offen.md).
+  bank10rm_studenten: 'gesperrt', // vorher 'orientierung'
+  // Ausgeblendet am 23.12.2026: In der Quelle letzter von acht Tests, in der App ein einzelner Test (docs/offen.md).
+  carry_feuerwehr: 'gesperrt', // vorher 'mittelwert'
+  // Ausgeblendet am 23.12.2026: Bester von drei Sätzen in der Quelle, ein Satz in der App (docs/offen.md).
+  sprung105_freizeit: 'gesperrt', // vorher 'mittelwert'
   // Talaber et al. 2022: eine einzige Einheit, Alter nicht genannt.
   klimmzug1rm_polizei: 'mittelwert',
   // Schwesig et al. 2019: Laufband, 4 mmol/l, dritte und vierte Liga.

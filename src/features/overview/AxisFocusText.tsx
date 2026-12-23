@@ -10,10 +10,10 @@ export function axisFocusTitle(focus: AxisFocus) {
 }
 
 /** Inhalt der Karte: Achse samt Vergleichsgruppe, oder die ungemessenen Achsen. */
-export function AxisFocusText({ focus, size, meaning = false }: { focus: AxisFocus; size: string; meaning?: boolean }) {
+export function AxisFocusText({ focus, size, meaning = false, unrated = 0 }: { focus: AxisFocus; size: string; meaning?: boolean; unrated?: number }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  if (!focus) return <p className="mt-1.5 text-[13px] text-ink-secondary">{t('overview.potentialNone')}</p>
+  if (!focus) return <p className="mt-1.5 text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('overview.potentialNone')}</p>
   const ids = focus.kind === 'lowest' ? [focus.axis.axisId] : focus.axisIds
   const text = meaning && ids.length === 1 ? axisById(ids[0])?.meaning : null
   return (

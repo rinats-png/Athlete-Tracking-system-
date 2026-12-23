@@ -1,3 +1,4 @@
+import { changeReport } from '@/domain/change'
 import { AxisFocusText, axisFocusTitle } from '@/features/overview/AxisFocusText'
 import { axisFocus, shownStrengths as strengthsToShow } from '@/domain/insights'
 import { lazy, Suspense, useMemo } from 'react'
@@ -30,8 +31,7 @@ import { cn } from '@/lib/utils'
 import { ScoreSummary } from '@/features/shared/ScoreSummary'
 import { ValueCard } from '@/components/signature/ValueCard'
 import { NextTestCard } from '@/components/signature/NextTestCard'
-import { changeReport } from '@/domain/change'
-import { performanceScore } from '@/domain/performanceScore'
+import { performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
 import { requirementGap } from '@/domain/requirementGap'
 import { LeverPanel } from './LeverPanel'
 import { BetweenTestsPanel } from './BetweenTestsPanel'
@@ -101,6 +101,7 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
   /** Wertkarten: nur belegte Achsen, in Profilreihenfolge. Eigene Werte ohne Vergleich stehen unter «Letzte Ergebnisse». */
   // Feste Reihenfolge des Profils: Perzentile verschiedener Gruppen werden nicht nach Höhe gereiht.
   const ratedAxes = useMemo(() => axes.flatMap((a) => (a.score == null ? [] : [{ axisId: a.axisId, score: a.score }])), [axes])
+  const unrated = unratedAxesBlocking(axes, 1)
   const latestResults = data.results.filter((r) => r.score != null).slice(0, 5)
   const name = profile.firstName || (pick(discipline?.name, locale) ?? t('overview.noSport'))
 
@@ -268,10 +269,10 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="grid gap-4">
-          <Panel>
+          <Panel data-testid="overview-strengths">
             <PanelHeader title={t('overview.strengths')} />
             {shownStrengths.length === 0 ? (
-              <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('overview.noStrengths')}</p>
+              <p className="px-4 py-3 text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('overview.noStrengths')}</p>
             ) : (
               <ul className="divide-y divide-line">
                 {shownStrengths.map((finding) => (
@@ -287,7 +288,7 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
           <Panel>
             <PanelHeader title={t(axisFocusTitle(focus))} />
             <div className="px-4 py-3">
-              <AxisFocusText focus={focus} size="text-[22px] leading-tight" meaning />
+              <AxisFocusText focus={focus} unrated={unrated} size="text-[22px] leading-tight" meaning />
               <Button asChild variant="outline" size="sm" className="mt-3">
                 <Link to="/analyse">
                   {t('overview.openAnalysis')}

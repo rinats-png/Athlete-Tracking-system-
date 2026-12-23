@@ -1,3 +1,4 @@
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -35,6 +36,7 @@ export function MeaningPanel({ result, rating, sem = null }: { result: StoredRes
         locale,
         sem,
         units: profile.unitSystem,
+        context: ratingContextOf(profile),
         nextInput: {
           disciplineId: profile.disciplineId,
           additionalDisciplineIds: profile.additionalDisciplineIds,

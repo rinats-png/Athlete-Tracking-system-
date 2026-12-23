@@ -1,6 +1,6 @@
 # Einbau der veröffentlichten Messfehler
 
-Stand 23.12.2026, Zweig `cloud/b-messfehler-verfahren`. Alle Werte sind nur maschinell gelesen und geprüft, **nicht menschlich fachgeprüft**, und nicht unabhängig abgenommen.
+Stand 23.12.2026, Zweig `cloud/b-messfehler-regel`. Alle Werte sind nur maschinell gelesen und geprüft, **nicht menschlich fachgeprüft**, und nicht unabhängig abgenommen.
 Lesungen und Endurteil: `welle3-bewegung.md` auf `cloud/b-messfehler`.
 
 ## Regel
@@ -15,18 +15,18 @@ Sobald die eigene Schwankung bekannt ist (vier frühere Messungen), geht sie unv
 
 | Eintrag | Messfehler | Gruppe | Lizenz | Ergibt heute ein Urteil? |
 |---|---|---|---|---|
-| `reach_chiwaridzo_2021`, Vertikalsprung (Reichhöhe) | 0,97 cm, Grenze 2,7 cm | männlich, 16 bis 18 Jahre, Rugby, Schulliga U19, 41 Personen | CC BY 4.0 | ja: Verfahren Reichhöhe, Absprung aus dem Stand, Gerät angegeben und gleich, mindestens zwei gültige Versuche, ab der dritten Messung |
 | `burpee_tai_2022`, Burpees 3 min | 2,8 Wdh. | 17 bis 30 Jahre, Elite, 20 Personen | CC BY 4.0 | **nein, seit der Regel.** Die App fragt das Verfahren nicht ab und hält nicht fest, ob ohne Liegestütz und Sprung gearbeitet wurde |
 | `ift_cheng_2025`, 30-15 IFT | 0,35 km/h | männlich, 17 bis 22 Jahre, Fussball, 20 Personen | CC BY 4.0 | **nein, seit der Regel.** Die App fragt weder das Verfahren noch Untergrund und Abbruchregel ab |
 
-Beim Reichhöhensprung steht das Niveau der Quelle nur im Text: Keine Stufe der App entspricht einer Schulliga.
+**Wartet auf den Betreiber:** Vertikalsprung (Reichhöhe), 0,97 cm, männlich, 16 bis 18 Jahre, Rugby, Schulliga U19, 41 Personen (10.17159/2078-516x/2021/v33i1a12220, CC BY 4.0). Vorbereitet auf `cloud/b-messfehler-wert`, hier nicht enthalten.
+Das Niveau der Quelle entspräche keiner Stufe der App und stünde nur im Text.
 
 ## Vorher und nachher
 
 Alle 161 Tests mit fünf Personen, jedem Messverfahren, mit und ohne volle Angaben, je eine bis acht Messungen (erfundene Reihen), durch die Fachlogik der Integration (`36a733f4`) und dieses Zweigs gerechnet:
 
 - Ihr Urteil verlieren nur Burpees 3 min und 30-15 IFT, und nur bei der dritten und vierten Messung.
-- Neu ein Urteil bekommt nur der Vertikalsprung (Reichhöhe) in der Gruppe der Quelle, ebenfalls bei der dritten und vierten Messung.
+- Neu ein Urteil bekommt kein Test. Mit dem wartenden Wert wäre es nur der Vertikalsprung (Reichhöhe) in der Gruppe der Quelle.
 - Ab der fünften Messung ändert sich nichts, ebenso kein Urteil aus der eigenen Schwankung.
 
 **Wie das Urteil zurückkommt:** mit der fünften Messung aus der eigenen Schwankung, oder früher, wenn die App bei Burpees Zählweise und Ausführung und beim 30-15 IFT Verfahren, Untergrund und Abbruchregel erfasst.

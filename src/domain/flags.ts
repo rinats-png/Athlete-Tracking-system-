@@ -1,5 +1,7 @@
+import type { RatingContext } from '@/domain/referenceSelection'
+import { judgedChange } from '@/domain/performanceAssessment'
 import { getTest } from '@/data/testCatalog'
-import { changeReport, directedPercent, type ChangeReport } from '@/domain/change'
+import { directedPercent, type ChangeReport } from '@/domain/change'
 import { sameProtocol } from '@/domain/protocolMatch'
 import { assessQuality, isOutlier, type QualityPerson } from '@/domain/dataQuality'
 import { isPersonalBest } from '@/lib/scoring'
@@ -47,7 +49,7 @@ export interface Flag {
  * als «deutliche Verschlechterung» erscheinen.
  */
 
-export function flagsFor(result: StoredResult, history: StoredResult[], person?: QualityPerson): Flag[] {
+export function flagsFor(result: StoredResult, history: StoredResult[], person?: QualityPerson, context?: RatingContext): Flag[] {
   const test = getTest(result.testSlug)
   const flags: Flag[] = []
   if (!test || result.score == null) return flags
@@ -76,7 +78,7 @@ export function flagsFor(result: StoredResult, history: StoredResult[], person?:
   }
 
   if (previous) {
-    const report = changeReport(history, result)
+    const report = judgedChange(history, result, context)
     const values = numbers(report.changePercent, report.difference ?? 0)
     if (report.verdict === 'better') flags.push({ kind: 'significant_improvement', values })
     else if (report.verdict === 'worse') flags.push({ kind: 'significant_regression', values })
@@ -127,7 +129,7 @@ export interface RegressionNotice {
   report: ChangeReport
 }
 
-export function largestRegression(results: StoredResult[]): RegressionNotice | null {
+export function largestRegression(results: StoredResult[], context?: RatingContext): RegressionNotice | null {
   let worst: RegressionNotice | null = null
   // Über Tests hinweg lässt sich nur Prozent vergleichen; ein Test ohne Prozentangabe steht zurück.
   const size = (n: RegressionNotice) => n.report.changePercent ?? 0
@@ -136,7 +138,7 @@ export function largestRegression(results: StoredResult[]): RegressionNotice | n
     if (result.score == null || !getTest(result.testSlug)) continue
     // Nur was über der eigenen Schwankung liegt, ist eine Verschlechterung
     // (Regel 7, `change.ts`) — eine Tagesschwankung gehört nicht hierher.
-    const report = changeReport(results, result)
+    const report = judgedChange(results, result, context)
     if (report.verdict !== 'worse') continue
     if (!worst || size({ result, report }) < size(worst)) worst = { result, report }
   }

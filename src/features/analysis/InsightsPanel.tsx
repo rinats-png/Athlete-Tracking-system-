@@ -18,21 +18,24 @@ import { pick } from '@/i18n/pick'
  */
 export function InsightsPanel({
   report,
+  unrated,
   locale,
 }: {
   report: InsightReport
+  /** Gemessene Achsen ohne Einstufung, die einen Befund verhindern. */
+  unrated: number
   locale: AppLocale
 }) {
   const { t } = useTranslation()
 
   return (
     <div className="grid gap-4 md:grid-cols-2 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
-      <Panel>
+      <Panel data-testid="insights-findings">
         <PanelHeader title={t('insights.findings')} note={t('insights.findingsHint')} />
         <div className="px-4 py-4">
           {report.limiters.length === 0 && report.strengths.length === 0 ? (
             <p className="text-[13px] leading-relaxed text-ink-secondary">
-              {t('insights.noFindings')}
+              {unrated > 0 ? t('overview.unrated', { count: unrated }) : t('insights.noFindings')}
             </p>
           ) : (
             <ul className="space-y-3">

@@ -1,10 +1,12 @@
+import { ratingContextOf } from '@/domain/referenceSelection'
+import { judgedChange } from '@/domain/performanceAssessment'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronRight } from 'lucide-react'
 import { ChangePill } from '@/components/charts/ChangePill'
 import { DeepTrend } from '@/components/charts/DeepTrend'
-import { changeReport, comparableResults } from '@/domain/change'
+import { comparableResults } from '@/domain/change'
 import { scatterOf } from '@/domain/scatter'
 import { scatterLine } from '@/features/shared/scatterLine'
 import { getTest } from '@/data/testCatalog'
@@ -26,7 +28,9 @@ import { pick } from '@/i18n/pick'
 export function LatestTrend({ results }: { results: StoredResult[] }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const units = useAppData().data.profile.unitSystem
+  const { data } = useAppData()
+  const profile = data.profile
+  const units = profile.unitSystem
   const view = useMemo(() => {
     const newest = [...results].filter((r) => r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt))
     for (const candidate of newest) {
@@ -35,13 +39,12 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
       const last = series[series.length - 1]
       const test = getTest(last.testSlug)
       if (!test) continue
-      // Nur die eigene Schwankung: ein Literaturwert gilt allein am einzelnen Ergebnis.
-      const report = changeReport(results, last)
+      const report = judgedChange(results, last, ratingContextOf(profile))
       const scatter = scatterOf(results, last)
       return { test, last, previous: series[series.length - 2], series: series.slice(-6), report, scatter }
     }
     return null
-  }, [results])
+  }, [results, profile])
   if (!view) return null
   const { test, last, previous, series, report, scatter } = view
   const verdict = report.verdict === 'better' || report.verdict === 'worse' || report.verdict === 'within_noise' ? report.verdict : null

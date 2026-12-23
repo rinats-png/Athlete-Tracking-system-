@@ -7,7 +7,7 @@ import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { backupNow, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
-import { buildDemoData, repairDemoTexts } from '@/data/demoSeed'
+import { demo, ladeDemo } from '@/data/demo'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
 import { exportAthlete, importAthlete } from '@/lib/store/handover'
 import type { HandoverOutcome } from '@/lib/store/handover'
@@ -69,6 +69,7 @@ import { completionResultFields } from '@/domain/workoutResult'
 import { applySubstitution } from '@/domain/adaptation'
 import { catalogKeyOf } from '@/domain/catalogKey'
 import { diarySessionAfterSave } from '@/domain/workoutDiary'
+import { attemptsAfterEdit } from '@/domain/assessment'
 import { crossIssues, hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
@@ -520,7 +521,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    */
   const [initial] = useState(() => loadData())
   const [store, setStore] = useState<StoredData>(() =>
-    mode === 'demo' ? (countResults(initial.data) === 0 ? buildDemoData() : repairDemoTexts(initial.data)) : initial.data,
+    mode === 'demo' && demo() ? (countResults(initial.data) === 0 ? demo()!.buildDemoData() : demo()!.repairDemoTexts(initial.data)) : initial.data,
   )
   const [storageBlocked, setStorageBlocked] = useState(initial.unavailable)
   /**
@@ -1652,6 +1653,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const metrics = deriveMetrics(test, values, context)
         const next: StoredResult = {
           ...previous,
+          ...attemptsAfterEdit(previous, values),
           performedAt,
           values,
           metrics,
@@ -1735,7 +1737,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         setStore(fresh)
         setStorageBlocked(false)
       },
-      loadDemo: () => void commitStore(buildDemoData(), { plain: true }),
+      loadDemo: () => {
+        const vorher = storeRef.current
+        // Wurde inzwischen etwas eingetragen, ersetzt der Beispielsatz es nicht.
+        void ladeDemo().then(
+          (d) => void (storeRef.current === vorher && commitStore(d.buildDemoData(), { plain: true })),
+          () => {},
+        )
+      },
       store,
       currentStore: () => storeRef.current,
       syncTarget,
