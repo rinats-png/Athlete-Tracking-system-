@@ -1370,6 +1370,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Ingesta media de {{days}} días con comidas",
       "missing": "Faltan la ingesta, la masa magra o el gasto por entrenamiento.",
+      "tooFew": "Muy pocos registros: {{days}} de {{window}} días con comidas; se necesitan {{min}}. El día de hoy aún no cuenta.",
       "ffm": "Masa magra",
       "ffmFrom": "A partir del peso y la medición de grasa corporal",
       "ffmMissing": "Desconocida sin medición de grasa corporal",

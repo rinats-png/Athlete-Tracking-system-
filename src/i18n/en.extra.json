@@ -1370,6 +1370,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Mean intake from {{days}} days with meals",
       "missing": "Intake, fat-free mass or training expenditure is missing.",
+      "tooFew": "Too few entries: {{days}} of {{window}} days with meals, {{min}} are needed. Today does not count yet.",
       "ffm": "Fat-free mass",
       "ffmFrom": "From weight and body fat measurement",
       "ffmMissing": "Unknown without a body fat measurement",

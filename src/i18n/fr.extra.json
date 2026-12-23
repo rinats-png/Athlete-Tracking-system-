@@ -1370,6 +1370,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Apport moyen sur {{days}} jours avec repas",
       "missing": "Il manque l'apport, la masse maigre ou la dépense à l'entraînement.",
+      "tooFew": "Trop peu de saisies : {{days}} jours avec repas sur {{window}}, il en faut {{min}}. Aujourd'hui ne compte pas encore.",
       "ffm": "Masse maigre",
       "ffmFrom": "À partir du poids et de la mesure de la masse grasse",
       "ffmMissing": "Inconnue sans mesure de la masse grasse",

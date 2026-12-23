@@ -1,16 +1,9 @@
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { joinDuration, splitDuration, type DurationParts } from '@/domain/durationInput'
 import type { ValidationIssue } from '@/domain/validation'
 import { DecimalInput } from './DecimalInput'
 import { FieldHints } from './FieldHints'
-
-/** Sekunden auf die Felder verteilen. Erst runden, dann teilen: 119,999 s sind 2:00, nie 1:60. */
-function split(value: number | null): { value: number | null; minutes: string; seconds: number | null; badSeconds: boolean } {
-  if (value == null) return { value, minutes: '', seconds: null, badSeconds: false }
-  const rounded = Math.round(value * 100) / 100
-  const m = Math.floor(rounded / 60)
-  return { value, minutes: String(m), seconds: Math.round((rounded - m * 60) * 100) / 100, badSeconds: false }
-}
 
 /**
  * Zeiteingabe in Minuten und Sekunden.
@@ -18,6 +11,9 @@ function split(value: number | null): { value: number | null; minutes: string; s
  * Ein einzelnes Sekundenfeld wäre für eine 2000-m-Zeit unbrauchbar — niemand
  * denkt in 402 Sekunden, sondern in 6:42. Nach aussen bleibt der Wert
  * Sekunden, damit Speicher und Rechnung eine Einheit haben.
+ *
+ * Während des Tippens bleiben beide Felder, wie getippt; erst wenn der Fokus
+ * das ganze Zeitfeld verlässt, werden 75 Sekunden zu 1:15 (gleicher Wert).
  */
 export function DurationField({
   label,
@@ -36,21 +32,16 @@ export function DurationField({
   const { t } = useTranslation()
   const errors = issues.filter((issue) => issue.severity === 'error')
   const hints = issues.filter((issue) => issue.severity === 'warning')
-  const [state, setState] = useState(() => split(value))
+  const [state, setState] = useState({ value, ...splitDuration(value), unclear: false })
 
   // Von aussen gesetzte Werte (z. B. Zurücksetzen) in die Felder spiegeln.
-  if (state.value !== value) setState(split(value))
+  if (state.value !== value) setState({ value, ...splitDuration(value), unclear: false })
   const { minutes, seconds } = state
 
-  /*
-   * Ungültiges (negativ, keine eindeutige Zahl) ergibt keinen Wert – auch
-   * nicht aus dem anderen Feld allein. Getipptes bleibt dann stehen.
-   */
-  const push = (m: string, s: number | null, badSeconds: boolean) => {
-    const bad = badSeconds || Number(m) < 0 || (s != null && s < 0)
-    const sum = (Number(m) || 0) * 60 + (s ?? 0)
-    const total = !bad && Number.isFinite(sum) && sum > 0 ? sum : null
-    setState(total == null ? { value: null, minutes: m, seconds: s, badSeconds } : split(total))
+  // Unklare Sekunden («1.234») ergeben keinen Wert, auch nicht aus den Minuten allein.
+  const push = (parts: DurationParts, unclear: boolean) => {
+    const total = unclear ? null : joinDuration(parts)
+    setState({ value: total, ...parts, unclear })
     onChange(total)
   }
 
@@ -60,7 +51,12 @@ export function DurationField({
         {label}
         {required && <span aria-hidden> *</span>}
       </label>
-      <div className="mt-1.5 flex items-center gap-2">
+      <div
+        className="mt-1.5 flex items-center gap-2"
+        onBlur={(e) => {
+          if (value != null && !e.currentTarget.contains(e.relatedTarget)) setState({ value, ...splitDuration(value), unclear: false })
+        }}
+      >
         <input
           id={id}
           type="number"
@@ -70,14 +66,14 @@ export function DurationField({
           value={minutes}
           min={0}
           aria-invalid={Number(minutes) < 0 || undefined}
-          onChange={(e) => push(e.target.value, seconds, state.badSeconds)}
+          onChange={(e) => push({ minutes: e.target.value, seconds }, state.unclear)}
           className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
         />
         <span className="readout text-ink-muted">:</span>
         <DecimalInput
           placeholder="sek"
           value={seconds}
-          onValue={(s, invalid) => push(minutes, s, invalid === true)}
+          onValue={(s, invalid) => push({ minutes, seconds: s }, invalid === true)}
           className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
         />
       </div>

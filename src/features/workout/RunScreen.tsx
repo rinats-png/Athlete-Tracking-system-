@@ -206,7 +206,7 @@ export function RunScreen() {
       navigate(home, { state: { fromWorkout: { durationMin, rpe, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, note: extra?.note.trim(), hr } } })
       return
     }
-    const s: SummaryState = { title: run.workout.title, kind: 'run', durationMin, rpe, hr: hr ? { avg: hr.avg, max: hr.max } : null, summary: null, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, splits: data.run.splits, back: '/plan' }
+    const s: SummaryState = { title: run.workout.title, kind: 'run', durationMin, movingS: moving, rpe, hr: hr ? { avg: hr.avg, max: hr.max } : null, summary: null, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, splits: data.run.splits, back: '/plan' }
     navigate('/plan/fertig', { state: s })
   }
 

@@ -1370,6 +1370,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Gennemsnitligt indtag fra {{days}} dage med måltider",
       "missing": "Der mangler indtag, fedtfri masse eller træningsforbrug.",
+      "tooFew": "For få registreringer: {{days}} af {{window}} dage med måltider, der kræves {{min}}. I dag tæller endnu ikke med.",
       "ffm": "Fedtfri masse",
       "ffmFrom": "Ud fra vægt og fedtprocentmåling",
       "ffmMissing": "Ukendt uden fedtprocentmåling",
