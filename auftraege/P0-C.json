@@ -14,7 +14,8 @@
   "src/lib/supabase/syncState.ts",
   "src/App.tsx",
   "src/features/auth/OwnerQuestion.tsx",
-  "src/i18n/de.extra.json"
+  "src/i18n/de.extra.json",
+  "src/i18n/en.extra.json"
  ],
  "haengtAb": [
   "P0-S1"
@@ -29,7 +30,7 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-23T19:44Z",
+ "aktiv": "2026-12-23T19:45Z",
  "verdichtungen": 1,
  "ergebnis": "Zwei Reiter, neuerer schon zu: eigene Zweitschrift je Bestandsfassung, Start führt zusammen; mit echtem SW-Wechsel aus main gemessen (alt rot, neu grün). Nicht abgenommen, F4 am Stapel offen.",
  "gleich": 0,
