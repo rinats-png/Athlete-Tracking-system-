@@ -8,7 +8,7 @@ Stand 23.12.2026. Die [Mathematikprüfung](MATHEMATIK-PRUEFUNG.md) vom 22.12. f�
 - F-18 bis F-35: ältere Dateien
 - F-36, F-37: Testdefinitionen
 
-Nicht gezählt sind Rechnungen, die nur umgezogen sind (Brick-Tempo B-23b, Schwimmzeiten B-25, Monotonie C-04 und C-28, CS im Sportmodul B-35 und B-36), und Regeln, die unter alter Nummer strenger wurden, zum Beispiel C-05: Das Belastungsverhältnis verlangt heute 28 bekannte Tage. **Grenze der Zählung:** Eine neue Rechnung mitten in einer schon vorhandenen Funktion fällt so nicht auf. Rechnungen in den Bildschirmen (`src/features`) sind nicht erfasst.
+Nicht gezählt sind Rechnungen, die nur umgezogen sind (Brick-Tempo B-23b, Schwimmzeiten B-25, Monotonie C-04 und C-28, CS im Sportmodul B-35 und B-36), und Regeln, die unter alter Nummer strenger wurden, zum Beispiel C-05: Das Belastungsverhältnis verlangt heute 28 bekannte Tage. **Grenze der Zählung:** Eine neue Rechnung mitten in einer schon vorhandenen Funktion fällt so nicht auf. Rechnungen in Bildschirmen, Bausteinen und `src/lib` zählen nicht mit; sie stehen in [RECHNEN-AUSSERHALB-DOMAIN.md](RECHNEN-AUSSERHALB-DOMAIN.md).
 
 | Nr. | Rechenweg | Datei | Ergebnis |
 |---|---|---|---|
