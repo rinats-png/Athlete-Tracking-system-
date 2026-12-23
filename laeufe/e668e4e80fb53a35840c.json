@@ -1,0 +1,12 @@
+{
+ "schluessel": "e668e4e80fb53a35840c",
+ "commit": "0567e080",
+ "baum": "40f4680c48e59856",
+ "projekt": "phone",
+ "tests": "tests/formelNamen.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T16:58Z"
+}
