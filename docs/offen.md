@@ -10,6 +10,23 @@ Stand: 23. Dezember 2026
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
+## Stand 23.12., 19:00 — was offen ist ([Bericht](sprint/berichte/2026-12-23_1900.md))
+
+| Offen | Wartet auf |
+|---|---|
+| «Konto löschen», einfache Serverfunktion einspielen | Betreiber (Bericht, Abschnitt I, Nr. 1) |
+| Methoden 17 und 20: genügt eine KI-Prüfung? | Betreiber (Nr. 2) |
+| Rechtstext Trainerpläne, Freigabe (4) nicht vorauswählen | Betreiber (Nr. 3), danach Rechtsprüfung |
+| Alte App-Fassungen vom Abgleich abweisen | Betreiber (Nr. 4) |
+| Abgleich, Prüfcommit Stufe 1 und Stufe 2, dann 2000 Zufallsläufe und echte lokale Datenbank auf dem Endstand | Sitzung Abgleich, Fremdprüfung, Supabase |
+| Tagesregel (gleichzeitige Änderungen am selben Tag): zurückgestellt, Vorschlag mit Serverteil | Architektur |
+| Rückfallfassung lässt sich nicht sauber ausliefern; alte und neue App in zwei Reitern verlieren Ungesendetes | Entwicklung B; **vor der ersten Auslieferung** |
+| Migration B und neue Fassung der Kontolöschung (Entwurf, nicht freigabereif) | Architektur, Zahlung/Konto |
+| Wochenrückblick und Montagsbrief verneinen einen belegten Rückgang (auch ausgeliefert) | Bewertung A, `cloud/b-veraenderung-lagen` |
+| Powerlifting Peaking und HYROX Performance: gebaut, siehe unten; acht weitere Pläne behaupten mehr, als sie einhalten | unabhängige Prüfung, danach Fachperson |
+| Widerruf bei mehr als 1000 Freigaben wirkt nicht vollständig; Erinnerungen ab 500 vergangenen Terminen | Supabase, `cloud/b-freigaben-seiten`, `cloud/b-push-menge` |
+| 144 von 162 Tests ohne Fremdvergleich, sie zeigen nur Entwicklung und Ziel | Quellenlage |
+
 ## Stand 23.12. — Zwei Pläne zurückgehalten (`cloud/b-plaene-zurueckhalten`)
 
 Gebaut, nicht abgenommen. «Powerlifting Peaking» und «HYROX Performance» lassen sich in keinem Bau neu starten oder empfehlen (Bibliothek, Suche, freies Training, Coach, Datei, Vorlage, Zuweisung); die Bibliothek nennt den Grund. Begonnene Pläne laufen mit Hinweis weiter. Liste: `src/domain/withheldPlans.ts`.
