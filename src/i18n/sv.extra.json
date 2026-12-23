@@ -6623,7 +6623,6 @@
     "literature": {
       "burpee_tai_2022": "Värde från litteraturen: 20 kvinnor och män på nationell nivå, i genomsnitt 23 år, efter tillvänjning.",
       "ift_cheng_2025": "Värde från litteraturen: 20 manliga universitetsfotbollsspelare, i genomsnitt 19,5 år (pilotstudie).",
-      "reach_chiwaridzo_2021": "Värde från litteraturen: 41 manliga skolrugbyspelare (U19), i genomsnitt 17,5 år, efter tillvänjning. Inte granskat av någon fackperson.",
       "caution": "En liten grupp: för dig kan gränsen vara en annan."
     },
     "noCause": "Mätningen säger inte varför värdet har ändrats.",
@@ -7264,7 +7263,7 @@
       "remaining": "{{amount}} kvar",
       "one": "Ditt utgångsvärde. Framsteg mot målet syns vid nästa mätning.",
       "close": "Avståndet till målet är mindre än din variation: ett omtest kan ge ett annat utfall.",
-      "variant": "Du har mätt det här testet på olika sätt. Ditt mål gäller per test, inte per sätt, så KYDON meddelar det inte som uppnått här.",
+      "variant": "Du har utfört det här testet på olika sätt, till exempel med annan belastning, sträcka eller mätmetod. Målet gäller testet som helhet, så KYDON markerar det inte som uppnått.",
       "almost": "nätt och jämnt inte uppnått",
       "other_one": "{{count}} mätning av det här testet som registrerats annorlunda räknas inte här.",
       "other_other": "{{count}} mätningar av det här testet som registrerats annorlunda räknas inte här.",

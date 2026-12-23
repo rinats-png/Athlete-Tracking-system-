@@ -6623,7 +6623,6 @@
     "literature": {
       "burpee_tai_2022": "Valeur issue de la littérature : 20 athlètes, femmes et hommes, de niveau national, 23 ans en moyenne, après familiarisation.",
       "ift_cheng_2025": "Valeur issue de la littérature : 20 footballeurs universitaires masculins, 19,5 ans en moyenne (étude pilote).",
-      "reach_chiwaridzo_2021": "Valeur issue de la littérature : 41 joueurs de rugby scolaire masculins (U19), 17,5 ans en moyenne, après familiarisation. Non vérifiée par un spécialiste.",
       "caution": "Un petit groupe : chez toi, la limite peut être différente."
     },
     "noCause": "La mesure ne dit pas pourquoi la valeur a changé.",
@@ -7264,7 +7263,7 @@
       "remaining": "encore {{amount}}",
       "one": "Ta valeur de départ. La progression vers l’objectif apparaît à la prochaine mesure.",
       "close": "L’écart à l’objectif est inférieur à ta variation : une répétition pourrait donner un autre résultat.",
-      "variant": "Tu as mesuré ce test de différentes façons. Ton objectif vaut par test, pas par façon : KYDON ne l'annonce donc pas comme atteint ici.",
+      "variant": "Tu as réalisé ce test de différentes manières, par exemple avec une autre charge, distance ou méthode de mesure. Ton objectif vaut pour le test entier : KYDON ne l’indique donc pas comme atteint.",
       "almost": "pas tout à fait atteint",
       "other_one": "{{count}} mesure de ce test saisie autrement ne compte pas ici.",
       "other_other": "{{count}} mesures de ce test saisies autrement ne comptent pas ici.",

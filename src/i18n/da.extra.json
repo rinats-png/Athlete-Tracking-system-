@@ -6623,7 +6623,6 @@
     "literature": {
       "burpee_tai_2022": "Værdi fra litteraturen: 20 kvinder og mænd på nationalt niveau, i gennemsnit 23 år, efter tilvænning.",
       "ift_cheng_2025": "Værdi fra litteraturen: 20 mandlige universitetsfodboldspillere, i gennemsnit 19,5 år (pilotstudie).",
-      "reach_chiwaridzo_2021": "Værdi fra litteraturen: 41 mandlige skolerugbyspillere (U19), i gennemsnit 17,5 år, efter tilvænning. Ikke gennemgået af en fagperson.",
       "caution": "En lille gruppe: hos dig kan grænsen være en anden."
     },
     "noCause": "Målingen siger ikke, hvorfor værdien har ændret sig.",
@@ -7264,7 +7263,7 @@
       "remaining": "{{amount}} tilbage",
       "one": "Din udgangsværdi. Fremskridt mod målet ses ved næste måling.",
       "close": "Afstanden til målet er mindre end din variation: en gentagelse kan falde anderledes ud.",
-      "variant": "Du har målt denne test på forskellige måder. Dit mål gælder pr. test, ikke pr. måde, så KYDON melder det ikke som nået her.",
+      "variant": "Du har udført denne test på forskellige måder, for eksempel med anden belastning, distance eller målemetode. Målet gælder testen som helhed, så KYDON markerer det ikke som nået.",
       "almost": "lige netop ikke nået",
       "other_one": "{{count}} måling af denne test, der er registreret anderledes, tæller ikke her.",
       "other_other": "{{count}} målinger af denne test, der er registreret anderledes, tæller ikke her.",

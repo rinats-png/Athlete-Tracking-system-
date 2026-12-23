@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
+import { PUBLISHED_ERRORS, type PublishedError } from '../src/data/measurementError'
 import { runInsights } from '../src/domain/insightEngine'
+import { assessPerformance, judgedChange } from '../src/domain/performanceAssessment'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
 import { resetState } from './helpers'
@@ -27,17 +29,36 @@ async function oeffnen(page: Page, pfad: string, rs: StoredResult[]) {
   await page.goto(pfad, { waitUntil: 'domcontentloaded' })
 }
 
+/** Ein Eintrag, wie ihn eine freigegebene Quelle hätte; nur für diese Prüfung, nicht im Bestand. */
+const EINTRAG: PublishedError = {
+  id: 'pruefwert', testSlug: 'vertical_jump_reach', sem: 0.97, review: 'zweitgelesen_mit_auflage', expertReviewed: false, sample: 41, retestDays: [7, 7], minEarlier: 2,
+  procedure: { method: 'reach_height', variant: { takeOff: 1 }, bestOf: 2 },
+  group: { sex: 'male', ageMin: 16, ageMax: 18, levels: null, disciplineIds: ['rugby'] },
+  source: { title: 'Prüfquelle', doi: '10.0000/pruefung', license: 'CC BY 4.0' },
+}
+
+test('der nicht freigegebene Messfehler zur Reichhöhe steht nicht im Bestand', () => {
+  expect(PUBLISHED_ERRORS.filter((e) => e.testSlug === 'vertical_jump_reach')).toEqual([])
+})
+
+test('das gemeinsame Urteil ist dasselbe wie am Ergebnis, mit und ohne Literaturwert', () => {
+  const rs = reihe([48, 48, 53])
+  const context = { sex: 'male' as const, birthDate: '2009-03-01', disciplineIds: ['rugby'] }
+  for (const [published, urteil] of [[[EINTRAG], 'better'], [[], 'unknown_error']] as const) {
+    expect(judgedChange(rs, rs[2], context, [...published]).verdict).toBe(urteil)
+    expect(assessPerformance(rs, rs[2], { context, published: [...published] }).reliable.verdict ?? 'unknown_error').toBe(urteil)
+  }
+})
+
 test('Verlauf: Liste und Karte urteilen über denselben Vergleich gleich', async ({ page }) => {
-  await oeffnen(page, '/verlauf', reihe([48, 48, 53]))
+  await oeffnen(page, '/verlauf', reihe([48, 49, 48, 49, 56]))
   await expect(page.getByTestId('history-verdict')).toHaveAttribute('data-verdict', 'improved')
   await expect(page.getByTestId('development-comparison').first()).toHaveAttribute('data-verdict', 'better')
 })
 
-test('Bericht: trägt Urteil, Grenze und Herkunft wie das Ergebnis', async ({ page }) => {
-  await oeffnen(page, '/bericht', reihe([48, 48, 53]))
-  const grenze = page.getByTestId('judged-limit').first()
-  await expect(grenze).toContainText(/5,6\s?%/)
-  await expect(grenze.getByRole('link')).toHaveAttribute('href', /v33i1a12220/)
+test('Bericht: trägt zum Urteil die Grenze wie das Ergebnis', async ({ page }) => {
+  await oeffnen(page, '/bericht', reihe([48, 49, 48, 49, 56]))
+  await expect(page.getByTestId('judged-limit').first()).toContainText(/\d\s?%/)
   await expect(page.locator('main')).not.toContainText('Messschwankung noch unbekannt')
 })
 

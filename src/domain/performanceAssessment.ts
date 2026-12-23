@@ -217,18 +217,18 @@ const stageOf = (count: number): Stage => (count <= 1 ? 'first' : count === 2 ? 
  * Abstand geprüft passen. Verlauf, Ergebnis, Bericht und Hinweise urteilen
  * alle hierüber, damit derselbe Vergleich überall dasselbe heisst.
  */
-export function judgedChange(results: StoredResult[], result: StoredResult, context: RatingContext = NO_PERSON): ChangeReport {
-  return changeReport(results, result, personalJudge(results, result, context))
+export function judgedChange(results: StoredResult[], result: StoredResult, context: RatingContext = NO_PERSON, published?: PublishedError[]): ChangeReport {
+  return changeReport(results, result, personalJudge(results, result, context, published))
 }
 
 /** Wie {@link judgedChange}, gegen ausgewählte frühere Messungen. */
-export function judgedBetween(results: StoredResult[], result: StoredResult, base: StoredResult[], context: RatingContext = NO_PERSON) {
-  return judgeAgainst(results, result, base, personalJudge(results, result, context))
+export function judgedBetween(results: StoredResult[], result: StoredResult, base: StoredResult[], context: RatingContext = NO_PERSON, published?: PublishedError[]) {
+  return judgeAgainst(results, result, base, personalJudge(results, result, context, published))
 }
 
-function personalJudge(results: StoredResult[], result: StoredResult, context: RatingContext) {
+function personalJudge(results: StoredResult[], result: StoredResult, context: RatingContext, published?: PublishedError[]) {
   const earlier = result.score == null ? [] : earlierComparable(results, result)
-  return { sem: publishedErrorFor(result, context, earlier)?.sem ?? null }
+  return { sem: publishedErrorFor(result, context, earlier, published)?.sem ?? null }
 }
 
 export function assessPerformance(results: StoredResult[], result: StoredResult, options: AssessmentOptions = {}): PerformanceAssessment {

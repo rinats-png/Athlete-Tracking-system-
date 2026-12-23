@@ -6623,7 +6623,6 @@
     "literature": {
       "burpee_tai_2022": "Waarde uit de literatuur: 20 vrouwen en mannen op nationaal niveau, gemiddeld 23 jaar, na gewenning.",
       "ift_cheng_2025": "Waarde uit de literatuur: 20 mannelijke universiteitsvoetballers, gemiddeld 19,5 jaar (pilotstudie).",
-      "reach_chiwaridzo_2021": "Waarde uit de literatuur: 41 mannelijke schoolrugbyspelers (U19), gemiddeld 17,5 jaar, na gewenning. Niet door een vakdeskundige beoordeeld.",
       "caution": "Een kleine groep: bij jou kan de grens anders liggen."
     },
     "noCause": "De meting zegt niet waarom de waarde is veranderd.",
@@ -7264,7 +7263,7 @@
       "remaining": "nog {{amount}}",
       "one": "Je uitgangswaarde. Vooruitgang naar het doel zie je vanaf de volgende meting.",
       "close": "De afstand tot het doel is kleiner dan je variatie: een herhaling kan anders uitvallen.",
-      "variant": "Je hebt deze test op verschillende manieren gemeten. Je doel geldt per test, niet per manier, daarom meldt KYDON het hier niet als behaald.",
+      "variant": "Je hebt deze test op verschillende manieren uitgevoerd, bijvoorbeeld met een andere last, afstand of meetmethode. Je doel geldt voor de test als geheel, dus KYDON meldt het hier niet als behaald.",
       "almost": "net niet behaald",
       "other_one": "{{count}} anders vastgelegde meting van deze test telt hier niet mee.",
       "other_other": "{{count}} anders vastgelegde metingen van deze test tellen hier niet mee.",

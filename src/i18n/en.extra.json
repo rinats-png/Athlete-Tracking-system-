@@ -6623,7 +6623,6 @@
     "literature": {
       "burpee_tai_2022": "Value from the literature: 20 women and men competing at national level, 23 years old on average, after familiarisation.",
       "ift_cheng_2025": "Value from the literature: 20 male university football players, 19.5 years old on average (pilot study).",
-      "reach_chiwaridzo_2021": "Value from the literature: 41 male school rugby players (U19), 17.5 years old on average, after familiarisation. Not reviewed by a human expert.",
       "caution": "A small group: your limit may differ."
     },
     "noCause": "The measurement does not say why the value changed.",
@@ -7264,7 +7263,7 @@
       "remaining": "{{amount}} to go",
       "one": "Your starting value. Progress towards the goal shows from the next measurement.",
       "close": "The distance to the goal is smaller than your variation: a repeat could turn out differently.",
-      "variant": "You have measured this test in different ways. Your goal applies per test, not per way, so KYDON does not report it as reached here.",
+      "variant": "You performed this test in different ways, for example with another load, distance or measuring method. Your goal applies to the test as a whole, so KYDON does not check it off here.",
       "almost": "just short",
       "other_one": "{{count}} measurement of this test recorded differently does not count here.",
       "other_other": "{{count}} measurements of this test recorded differently do not count here.",

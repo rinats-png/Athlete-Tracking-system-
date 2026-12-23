@@ -125,19 +125,6 @@ test.describe('Gruppe', () => {
   for (const [name, over] of cases) test(`${name}: kein Urteil`, () => expect(judge({}, { context: player(over) })).toMatchObject(none))
 })
 
-test('Reichhöhe im Bestand: gilt für die Gruppe der Quelle, sonst für niemanden', () => {
-  const at = (all: Over = {}, context = player()) => judge(all, { context, published: PUBLISHED_ERRORS })
-  // 1,96 · √2 · 0,97 = 2,69 cm; 45 auf 50 cm liegt darüber.
-  expect(at()).toMatchObject({ verdict: 'better', literature: { id: 'reach_chiwaridzo_2021', sample: 41 } })
-  expect(at().detectable!).toBeCloseTo(2.69, 2)
-  expect(at({ method: 'contact_mat' }), 'Matte').toMatchObject(none)
-  expect(at({ values: { takeOff: 2 } }), 'Anlaufschritt').toMatchObject(none)
-  expect(at({}, player({ sex: 'female' })), 'Frau').toMatchObject(none)
-  expect(at({}, player({ birthDate: '2011-06-01' })), '14 Jahre').toMatchObject(none)
-  expect(at({}, player({ birthDate: '2000-06-01' })), '25 Jahre').toMatchObject(none)
-  expect(at({}, player({ disciplineIds: ['football'] })), 'Fussball').toMatchObject(none)
-})
-
 test('Bestand: jeder Eintrag kann greifen oder ist ausdrücklich als nicht erfassbar geführt', () => {
   for (const { id, testSlug, procedure } of PUBLISHED_ERRORS) {
     if (procedure.variant == null) continue
