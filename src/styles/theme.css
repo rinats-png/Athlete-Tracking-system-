@@ -517,6 +517,8 @@ body {
 
 /* Ein Wort, das breiter ist als seine Karte (doppelte Schriftgrösse, 320 px), bricht, statt die Seite zu verschieben. */
 main { overflow-wrap: break-word; }
+/* Messwerte nie: «180,0 k|g» liest sich als anderer Wert. */
+.readout, .k-value { overflow-wrap: normal; }
 
 :focus-visible {
   outline: 2px solid var(--focus);
