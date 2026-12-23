@@ -40,9 +40,12 @@ Der Löschschutz aus B für die neuen Tabellen steht am Ende von 5a. Dafür muss
 
 ## Offen an den Entwürfen
 
-**B**
-- `resume_account` **nach** schon erfolgtem `delete_account_data`: Die Zeilen in `accounts` und `profiles` sind weg, und niemand legt sie neu an. Messungen und Tagebuch kommen wieder hoch, Gesundheitsangaben nicht, und
-  Rolle sowie Schlüssel lassen sich nicht mehr speichern. Vorschlag: `resume_account` legt sie an wie `handle_new_user`, oder ist dann nicht mehr erlaubt.
+**B** (Fassung `3e475c45b` auf `cloud/s-architektur`), am echten Stapel gemessen: alle neun Fälle grün (B2, B3, B5, B6 in `tests/real/loeschschutz.real.ts`)
+- `resume_account` nach geräumten Daten: Konto, Profil und Athlet sind wieder da, die Rolle ist speicherbar, der Widerruf einer Einwilligung bleibt.
+- Zweiter Lauf von B und erneuter Lauf der sechs bei gesperrtem Konto: kein Fehler, die Sperre hält. Rückweg geprüft.
+- Registrierung über den Anmeldedienst (Athlet, Trainer), Konto ganz löschen, Löschen nach einem Abbruch wiederholen: in Ordnung.
+- **Für die App zu wissen:** Nach «Konto weiter nutzen» fehlt der Schlüssel der Gesundheitsangaben am Konto. Die alte Phrase gilt nicht mehr, das Gerät legt eine neue an; danach sind alle Angaben vom Gerät wieder im Konto und auf einem neuen Gerät lesbar. Die App muss das sagen.
+- **Schon heute so, nicht durch B:** Der Server verlangt für `health_entries` keine Einwilligung. Das hält nur die App ein.
 
 **Einladung**
 - Kein zweiter Lauf möglich (`relation "coach_invites" already exists`), keine Transaktion darum.

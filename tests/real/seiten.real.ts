@@ -188,6 +188,34 @@ for (const mit of [false, true])
     expect(echte(), 'nach dem Widerruf liest der Trainer nichts mehr').toBe(0)
   })
 
+test('L8 widerrufen, und das Lesen bricht auf der zweiten Seite ab: nichts gilt als erledigt, der nächste Start holt es nach', async ({ browser }) => {
+  test.setTimeout(400_000)
+  const { k, eins } = await einGeraet(browser, 'l8')
+  const { trainer } = await trainerMitSchluessel(browser, 'l8t')
+  await verknuepfen(trainer, k)
+  viele(k, trainer)
+  eins.netz = true
+  await eins.page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+  await eins.page.getByTestId('share-row-lab').getByRole('button', { name: 'Freigeben' }).click({ timeout: 20_000 })
+  const echte = () => sql(`select 1 from public.health_shares where owner_id = '${k.id}' and athlete_id not like 'a-%'`).length
+  await expect.poll(echte, { timeout: 20_000 }).toBe(1)
+  let abgebrochen = 0
+  const folgeseite = (u: URL) => u.pathname.endsWith('/rest/v1/health_shares') && u.searchParams.has('or')
+  await eins.page.route(folgeseite, (r) => (abgebrochen++, r.fulfill({ status: 500, contentType: 'application/json', body: '{"message":"Prüflauf"}' })))
+  await laborWiderrufen(eins)
+  await eins.page.waitForTimeout(8_000)
+  const gleich = echte()
+  const vorgemerkt = await eins.page.evaluate(() => Object.keys(localStorage).filter((x) => /retract/i.test(x) && (localStorage.getItem(x) ?? '').includes('lab')).length)
+  await eins.page.unroute(folgeseite)
+  await eins.page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+  await expect.poll(echte, { timeout: 30_000 }).toBe(0).catch(() => undefined)
+  festhalten('l8', { abgebrochen, gleich, vorgemerkt, ende: echte(), fremde: abschriften(k) })
+  expect(abgebrochen, 'die Folgeseite wurde gelesen').toBeGreaterThan(0)
+  expect(gleich, 'ungelesen ist nicht zurückgezogen').toBe(1)
+  expect(echte(), 'der nächste Start holt es nach').toBe(0)
+  expect(abschriften(k), 'die anderen bleiben').toBe(1200)
+})
+
 test('L6 mehr als 1000 Gesundheitseinträge: zwischen zwei Seiten entfernt der Dienst einen alten Löschvermerk; kein anderer Eintrag fällt aus', async ({ browser }) => {
   test.setTimeout(900_000)
   const { k, eins, phrase } = await einGeraet(browser, 'l6')
@@ -240,6 +268,21 @@ test('L7 der Trainer liest die geteilten Check-ins von 40 Athleten über 35 Tage
     insert into public.shared_checkins (owner_id, day, energy) select u.id, current_date - d, 3 from auth.users u, generate_series(0, 34) d where u.email like 'l7-${n}-%'`)
   const rows = (await anfrage(trainer.token, 'POST', '/rest/v1/rpc/coach_shared_checkins', { p_since: '2020-01-01' })).body as { athlete_id: string }[]
   const athleten = new Set(rows.map((r) => r.athlete_id)).size
-  festhalten('l7', { zeilen: rows.length, athleten })
+  // Vorschlag ohne Migration: PostgREST ordnet und begrenzt auch das Ergebnis einer Funktion, also in Seiten ab der letzten Zeile.
+  const inSeiten: { athlete_id: string; day: string }[] = []
+  let anfragen = 0
+  for (;;) {
+    const z = inSeiten.at(-1)
+    const ab = z ? `&or=(and(athlete_id.gt.${z.athlete_id}),and(athlete_id.eq.${z.athlete_id},day.gt.${z.day}))` : ''
+    const r = await anfrage(trainer.token, 'POST', `/rest/v1/rpc/coach_shared_checkins?order=athlete_id,day&limit=500${ab}`, { p_since: '2020-01-01' })
+    anfragen++
+    if (r.status !== 200) throw new Error(JSON.stringify(r))
+    const seite = r.body as typeof inSeiten
+    if (seite.length === 0) break
+    inSeiten.push(...seite)
+  }
+  const vorschlag = { zeilen: inSeiten.length, einmalig: new Set(inSeiten.map((r) => `${r.athlete_id} ${r.day}`)).size, athleten: new Set(inSeiten.map((r) => r.athlete_id)).size, anfragen }
+  festhalten('l7', { zeilen: rows.length, athleten, vorschlag })
+  expect(vorschlag, 'in Seiten').toMatchObject({ zeilen: 1400, einmalig: 1400, athleten: 40 })
   expect({ zeilen: rows.length, athleten }).toEqual({ zeilen: 1400, athleten: 40 })
 })

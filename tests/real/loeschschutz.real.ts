@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { abgleichen, anmelden, bestand, entscheiden, konflikte, messen, tagebuch, type Geraet } from './geraet'
 import { bestandSetzen, nachgleichen } from './handgriffe'
-import { befund, einGeraet, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen, serverLabor } from './schicht'
-import { bEin, bWeg, ENTWURF_B, hatB, neuLesen } from './entwurf-b'
+import { befund, einGeraet, gesundheit, neu, neuesGeraet, offen, schichtAbgleichen, schluesselAnlegen, serverLabor } from './schicht'
+import { bEin, bWeg, ENTWURF_B, hatB, neuLesen, sechsNochmal } from './entwurf-b'
 import { anfrage, APP, ausfuehren, dokumente, festhalten, konto, reihen, rpc, sql, type Konto } from './stack'
 
 /**
@@ -152,7 +152,21 @@ for (const schonGeraeumt of [false, true])
     }
     // Ohne diese Zeile gibt es weder Rolle noch Schlüssel: `accounts` wird von der App nur geändert, nie angelegt.
     const kontozeilen = { accounts: sql(`select 1 from public.accounts where id = '${k.id}'`).length, profiles: sql(`select 1 from public.profiles where id = '${k.id}'`).length }
-    const danach = { kontozeilen, oben: inhalt(), hier: await hier(g), antworten: antwortenSeit(g, ab) }
+    // Mit den Daten fällt die Einwilligung am Konto: die Gesundheitsangaben warten, bis die Person neu zusagt.
+    const ohneZusage = inhalt().gesund
+    if (schonGeraeumt) {
+      const zusage = await anfrage(k.token, 'POST', '/rest/v1/sensitive_consents', { user_id: k.id, version: '2026-09-22' })
+      expect.soft(zusage.status, 'neu zusagen geht').toBe(201)
+      // Salz und Probe standen am Konto: die alte Phrase gibt es nicht mehr, das Gerät legt eine neue an.
+      const neuePhrase = await schluesselAnlegen(g).catch(async (e: Error) => { festhalten('b3-phrase', { fehler: e.message.slice(0, 300), sagt: (await g.page.locator('main').innerText()).slice(0, 2500) }); return null })
+      if (neuePhrase) {
+        await schichtAbgleichen(g, neuePhrase)
+        const drittes = await neuesGeraet(browser, k, neuePhrase)
+        festhalten('b3-phrase', { drittes })
+        expect.soft(drittes.befunde, 'ein neues Gerät liest alles mit der neuen Phrase').toEqual([48, 52, 61])
+      }
+    }
+    const danach = { kontozeilen, ohneZusage, oben: inhalt(), hier: await hier(g), antworten: antwortenSeit(g, ab) }
     festhalten(`b3-${schonGeraeumt ? 'geraeumt' : 'vermerkt'}`, { fremd, vorher, vermerkt, gesperrt, weiter, danach })
     expect.soft(fremd.status, 'ein Konto kann sich den Vermerk nicht selbst setzen').toBeGreaterThanOrEqual(400)
     expect.soft(vermerkt).toBe(true)
@@ -160,8 +174,68 @@ for (const schonGeraeumt of [false, true])
     expect.soft(Object.values(gesperrt.hier)[0], 'auf dem Gerät bleibt alles').toEqual({ messungen: [3000, 3100], tagebuch: [71], trainings: [], labor: [48, 52, 61] })
     expect.soft(Object.values(danach.hier)[0], 'auf dem Gerät auch danach').toEqual({ messungen: [3000, 3100], tagebuch: [71], trainings: [], labor: [48, 52, 61] })
     expect.soft(danach.kontozeilen, 'das weiter genutzte Konto ist vollständig').toEqual({ accounts: 1, profiles: 1 })
+    if (schonGeraeumt) expect.soft(ohneZusage, 'ohne neue Zusage liegt keine Gesundheitsangabe im Konto').toBe(0)
     expect(danach.oben, 'nach resume_account').toMatchObject({ dokumente: 1, werte: [3000, 3100], reihen: 1, gesund: 4 })
   })
+
+test('B6 mit B: Registrierung, Sperre und Weiternutzen über den echten Dienst, auch nach einem erneuten Lauf der sechs', async () => {
+  test.setTimeout(300_000)
+  stelle(true)
+  const zeilen = (id: string) => sql(`select a.role, a.self_testing, p.is_coach, (select count(*)::int from public.athletes t where t.user_id = a.id) as athleten from public.accounts a join public.profiles p on p.id = a.id where a.id = '${id}'`)
+  const runde = async (name: string) => {
+    const athlet = await konto(`b6a${name}`)
+    const trainer = await konto(`b6t${name}`, 'coach')
+    const schreiben = async (k: Konto, id: string) => ({
+      dokument: (await anfrage(k.token, 'POST', '/rest/v1/athlete_documents', { owner_id: k.id, athlete_id: id, schema_version: 52, document: { results: [] } })).status,
+      tagebuch: (await rpc(k.token, 'push_series', { p_owner: k.id, p_rows: [{ athlete_id: id, kind: 'diary', entry_id: id, day: '2026-12-01', payload: {}, device_id: 'p', schema_version: 52, expected: 0, deleted: false }] })).status,
+      gesund: (await anfrage(k.token, 'POST', '/rest/v1/health_entries', { owner_id: k.id, athlete_id: id, entry_id: id, payload: 'v1.x', device_id: 'p' })).status,
+    })
+    const zusage = (k: Konto, mehr = {}) => anfrage(k.token, 'POST', '/rest/v1/sensitive_consents', { user_id: k.id, version: '2026-09-22', ...mehr })
+    const angemeldet = { athlet: zeilen(athlet.id), trainer: zeilen(trainer.id) }
+    await zusage(athlet)
+    await zusage(trainer, { withdrawn_at: new Date().toISOString() })
+    const offen = await schreiben(athlet, 'vor')
+    ausfuehren(`select public.begin_account_deletion('${athlet.id}'); select public.begin_account_deletion('${trainer.id}')`)
+    const gesperrt = await schreiben(athlet, 'gesperrt')
+    // Ohne angemeldeten Nutzer gilt die Sperre am Zähler nicht, sonst bräche ein erneuter Lauf der Migrationen ab.
+    sechsNochmal()
+    neuLesen()
+    const nachSechs = await schreiben(athlet, 'nach-sechs')
+    ausfuehren(`select public.delete_account_data('${athlet.id}'); select public.delete_account_data('${trainer.id}')`)
+    const geraeumt = { zeilen: zeilen(athlet.id), seit: (await rpc(athlet.token, 'my_data_deleted_at')).body, gesperrt: (await rpc(athlet.token, 'my_account_deletion')).body }
+    const weiter = [(await rpc(athlet.token, 'resume_account')).status, (await rpc(trainer.token, 'resume_account')).status, (await rpc(athlet.token, 'resume_account')).status]
+    const speichern = await anfrage(athlet.token, 'PATCH', `/rest/v1/accounts?id=eq.${athlet.id}`, { health_salt: 's'.repeat(24), health_verifier: 'v1.probe' })
+    const rolle = await anfrage(athlet.token, 'PATCH', `/rest/v1/accounts?id=eq.${athlet.id}`, { role: 'coach' })
+    const ohneZusage = await schreiben(athlet, 'weiter')
+    await zusage(athlet)
+    const mitZusage = await anfrage(athlet.token, 'POST', '/rest/v1/health_entries', { owner_id: athlet.id, athlete_id: 'weiter', entry_id: 'mit-zusage', payload: 'v1.x', device_id: 'p' })
+    const danach = { athlet: zeilen(athlet.id), trainer: zeilen(trainer.id), widerruf: sql(`select 1 from public.sensitive_consents where user_id = '${trainer.id}' and withdrawn_at is not null`).length, seit: (await rpc(athlet.token, 'my_data_deleted_at')).body }
+    const nochmalLoeschen = await anfrage(athlet.token, 'POST', '/functions/v1/delete-account')
+    return { angemeldet, offen, gesperrt, nachSechs, geraeumt, weiter, speichern: [speichern.status, (speichern.body as unknown[]).length], rolle: [rolle.status, rolle.body], ohneZusage, mitZusage: mitZusage.status, danach, ganzWeg: [nochmalLoeschen.status, gibtEs(athlet.id), sql(`select 1 from public.account_deletions where user_id = '${athlet.id}'`).length] }
+  }
+  const eins = await runde('1')
+  // Zweiter Lauf der Datei, dann noch einmal alles.
+  bEin()
+  const zwei = await runde('2')
+  festhalten('b6', { eins, zwei })
+  for (const r of [eins, zwei]) {
+    const neu = { athlet: [{ role: 'athlete', self_testing: false, is_coach: false, athleten: 1 }], trainer: [{ role: 'coach', self_testing: false, is_coach: true, athleten: 1 }] }
+    expect.soft(r.angemeldet).toEqual(neu)
+    expect.soft(r.offen).toEqual({ dokument: 201, tagebuch: 200, gesund: 201 })
+    expect.soft(r.gesperrt).toEqual({ dokument: 403, tagebuch: 403, gesund: 403 })
+    expect.soft(r.nachSechs).toEqual({ dokument: 403, tagebuch: 403, gesund: 403 })
+    expect.soft(r.geraeumt).toEqual({ zeilen: [], seit: expect.any(String), gesperrt: true })
+    expect.soft(r.weiter).toEqual([204, 204, 204])
+    expect.soft(r.speichern).toEqual([200, 1])
+    // Eine Einwilligung verlangt der Server für Gesundheitszeilen nirgends, mit und ohne B: das hält nur die App ein.
+    expect.soft(r.ohneZusage).toEqual({ dokument: 201, tagebuch: 200, gesund: 201 })
+    expect.soft(r.mitZusage).toBe(201)
+    expect.soft(r.danach.trainer, 'die Rolle der Registrierung').toEqual(neu.trainer)
+    expect.soft(r.danach.widerruf, 'der Widerruf bleibt').toBe(1)
+    expect.soft(r.danach.seit).toBe(r.geraeumt.seit)
+    expect.soft(r.ganzWeg).toEqual([200, false, 0])
+  }
+})
 
 test.describe('B5 delete-account mit dem zusätzlichen Aufruf', () => {
   test.skip(process.env.REAL_EDGE_B !== '1', 'REAL_EDGE_B=1 fehlt: die geänderte Edge Function muss laufen')

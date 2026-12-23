@@ -16,15 +16,17 @@ export function bEin() {
   psql('-f', ENTWURF_B!)
   neuLesen()
 }
-/** Der Rückweg, wie er im Kopf des Entwurfs steht. */
+export const sechsNochmal = () => psql('-f', `${process.env.EINSPIEL_DIR}/offene_migrationen.sql`)
+/** Der Rückweg, wie er am Ende des Entwurfs steht. */
 export function bWeg() {
   if (!hatB()) return
+  psql('-c', [
+    ...['athlete_documents', 'athlete_series', 'health_entries', 'shared_checkins', 'plan_assignments', 'sync_revisions'].map((t) => `drop trigger a_refuse_deleted on public.${t};`),
+    'drop trigger accounts_data_deleted on public.accounts; drop trigger profiles_data_deleted on public.profiles;',
+  ].join(' '))
+  sechsNochmal()
   psql('-c', `
-    drop trigger a_refuse_deleted on public.athlete_documents; drop trigger a_refuse_deleted on public.athlete_series;
-    drop trigger a_refuse_deleted on public.health_entries; drop trigger a_refuse_deleted on public.shared_checkins;
-    drop trigger a_refuse_deleted on public.plan_assignments`)
-  psql('-f', `${process.env.EINSPIEL_DIR}/offene_migrationen.sql`)
-  psql('-c', `
+    drop function public.ensure_account_rows(uuid, jsonb), public.note_data_deleted(), public.my_data_deleted_at();
     drop function public.begin_account_deletion(uuid), public.my_account_deletion(), public.resume_account(), public.refuse_deleted_account(), public.refuse_if_deleted(uuid);
     drop table public.account_deletions;
     drop trigger health_entries_after_person on public.health_entries; drop function public.health_after_person();
