@@ -52,7 +52,6 @@ Zufallszahlen, Normalverteilung, 4000 Reihen je Zeile, eigene Streuung, Messunge
 
 Lesart: Selbst eine sehr grosse Änderung nennt die App bei der dritten Messung nur noch in 12 % der Fälle; mit der Angabe wären es rund 88 %. Ohne echte Änderung käme in weniger als 1 % der Reihen eine falsche Angabe dazu. Nicht gerechnet: allmähliche Änderungen, abhängige Messungen, Tests mit veröffentlichtem Messfehler.
 
-## Zu entscheiden
+## Entscheid
 
-- Regel wie vorgeschlagen, oder nur der zweite Messwert (`previousConfirmation`, kleiner, aber ab der dritten Messung wieder still).
-- Wer baut. `change.ts` und `performanceAssess.ts` haben viele Verwender; die Fälle in `tests/gestuetzte-veraenderung.spec.ts` sind bis dahin absichtlich rot und dürfen nicht vorher übernommen werden.
+Laut Koordination am 23.12. vom Betreiber entschieden: Die Angabe «Veränderung hält an» wird gebaut, aber erst nach der statistischen Gegenprüfung (VER-3). Die Bewertungslogik bleibt sonst unverändert, Verbesserungen werden mituntersucht. Gebaut wird auf diesem Zweig, geprüft in einer anderen Sitzung. Bis dahin sind die Fälle in `tests/gestuetzte-veraenderung.spec.ts` absichtlich rot und dürfen nicht übernommen werden.
