@@ -12,6 +12,9 @@ Stand: 23. Dezember 2026
 | Offen | Wer |
 |---|---|
 | Nicht übernommen: späterer neuer Versuch für Wörterbücher und übriges `nachladen()`, Ablösung alter Service Worker (`sw-uebernahme.js`), 404 statt Startseite unter `/assets/` (`_redirects`, `netlify.toml`) | bei der Zusammenführung mit `cloud/b-nachladen-v9` |
+## Stand 23.12. — Ziel auf der Testseite (`cloud/b-ziel-testseite`)
+
+Die Testseite zeigt neben der Entwicklung nun auch das eigene Ziel (wie am Ergebnis). Offen: unabhängige Prüfung; Sprungprofil bleibt ohne Ziel (Betreiberentscheidung 28).
 
 ## Stand 23.12. — Betreiberentscheidungen 20, 21, 23, 28, 29, 33 (`cloud/b-texte-pflicht`)
 
