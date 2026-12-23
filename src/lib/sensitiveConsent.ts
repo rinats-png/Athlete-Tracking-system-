@@ -16,7 +16,7 @@
  *
  * Ohne Supabase-Import: die Registrierung liegt im Startpaket.
  */
-import { storedUser } from '@/lib/supabase/session'
+import { setWithReserve, storedUser } from '@/lib/supabase/session'
 import { CONSENT_KEY, SENSITIVE_MODE_KEY, adoptOldConsent, consentKey, readSyncOwner, readSyncState, storeIsForeign } from '@/lib/supabase/syncState'
 
 /** Fassung des Einwilligungstexts. Eine neue Fassung gilt als «nicht gefragt». */
@@ -65,7 +65,7 @@ function adoptRegistration({ id, email }: Account): void {
   const raw = localStorage.getItem(CONSENT_KEY)
   const choice = parse(raw)
   if (!raw || !choice.email || !email) return
-  if (choice.email === email.trim().toLowerCase() && localStorage.getItem(consentKey(id)) == null) localStorage.setItem(consentKey(id), raw)
+  if (choice.email === email.trim().toLowerCase() && localStorage.getItem(consentKey(id)) == null) setWithReserve(consentKey(id), raw)
   localStorage.removeItem(CONSENT_KEY)
 }
 
@@ -85,8 +85,9 @@ export function readSensitiveConsent(account: Account | null = storedUser()): Se
 export function writeSensitiveConsent(record: SensitiveConsentRecord, userId: string | null): void {
   const key = userId ? consentKey(userId) : CONSENT_KEY
   try {
-    if (record.state === 'unset') localStorage.removeItem(key)
-    else localStorage.setItem(key, JSON.stringify({ ...record, version: SENSITIVE_CONSENT_VERSION }))
+    // Zuerst weg: Passt der Widerruf nicht mehr hinein, darf die Einwilligung davor nicht stehen bleiben.
+    if (record.state !== 'granted') localStorage.removeItem(key)
+    if (record.state !== 'unset') setWithReserve(key, JSON.stringify({ ...record, version: SENSITIVE_CONSENT_VERSION }))
   } catch {
     /* Ohne Speicher gilt die Wahl nicht — ohne Einwilligung bleibt alles Sensible auf dem Gerät. */
   }
@@ -149,7 +150,7 @@ export function readSensitiveMode(): 'with' | 'without' | null {
 export function writeSensitiveMode(mode: 'with' | 'without'): void {
   const before = readSensitiveMode()
   try {
-    localStorage.setItem(SENSITIVE_MODE_KEY, mode)
+    setWithReserve(SENSITIVE_MODE_KEY, mode)
   } catch {
     /* Dann räumt der nächste Abgleich eben noch einmal. */
   }

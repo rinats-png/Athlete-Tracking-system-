@@ -1,3 +1,5 @@
+import { setWithReserve } from './session'
+
 /**
  * «Konto löschen» ist unterwegs oder kam ohne klare Antwort zurück.
  *
@@ -21,7 +23,7 @@ function read(): { user: string; at: number } | null {
 }
 export function noteDeletion(user: string): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ user, at: Date.now() }))
+    setWithReserve(KEY, JSON.stringify({ user, at: Date.now() }))
   } catch {
     /* Kein Platz: dann bleibt nur die Meldung dieses Versuchs. */
   }

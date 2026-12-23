@@ -1,5 +1,5 @@
 import { outgoing } from '@/lib/supabase/outgoing'
-import { storedUser } from '@/lib/supabase/session'
+import { setWithReserve, storedUser } from '@/lib/supabase/session'
 import { AI_CONSENT_KEY, adoptOldAiConsent, aiConsentKey, readSyncOwner, tabAccount } from '@/lib/supabase/syncState'
 import { AI_CONSENT_VERSION } from '../../supabase/functions/_shared/phrase'
 
@@ -56,8 +56,9 @@ function remember(user: string | null, state: AiConsentState, serverPending = fa
   try {
     adoptOldAiConsent()
     const key = user == null ? AI_CONSENT_KEY : aiConsentKey(user)
-    if (state === 'unset') localStorage.removeItem(key)
-    else localStorage.setItem(key, JSON.stringify({ state, version: AI_CONSENT_VERSION, at: new Date().toISOString(), serverPending }))
+    // Zuerst weg: Passt der Widerruf nicht mehr hinein, darf die Einwilligung davor nicht stehen bleiben.
+    if (state !== 'granted') localStorage.removeItem(key)
+    if (state !== 'unset') setWithReserve(key, JSON.stringify({ state, version: AI_CONSENT_VERSION, at: new Date().toISOString(), serverPending }))
   } catch {
     /* ohne Speicher wird beim nächsten Mal wieder gefragt */
   }

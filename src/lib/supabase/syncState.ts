@@ -2,7 +2,7 @@ import { fingerprint } from '@/domain/fingerprint'
 import { LOCAL_AREAS, type DeletionMark } from '@/domain/syncRecords'
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { parkHealthRun } from './healthRun'
-import { storedUser } from './session'
+import { setWithReserve, storedUser } from './session'
 
 /**
  * Abgleichsstand auf dem Gerät (`kydon.sync.v1`). Ohne Netz und ohne
@@ -80,7 +80,7 @@ export function readSyncState(): SyncState {
 
 export function writeSyncState(state: SyncState): void {
   try {
-    localStorage.setItem(STATE_KEY, JSON.stringify(state))
+    setWithReserve(STATE_KEY, JSON.stringify(state))
   } catch {
     /* Ohne Speicher gilt der Stand für diese Sitzung. */
   }
@@ -138,7 +138,7 @@ export function readEpoch(): string | null {
 
 export function renewEpoch(): string | null {
   try {
-    localStorage.setItem(EPOCH_KEY, Math.random().toString(36).slice(2, 12))
+    setWithReserve(EPOCH_KEY, Math.random().toString(36).slice(2, 12))
   } catch {
     /* Kein Platz: dann trägt die Besitzermarke allein. */
   }
@@ -198,7 +198,7 @@ export const printOf = (userId: string): string => fingerprint(`kydon-owner:${us
 
 export function writeSyncOwner(userId: string): void {
   try {
-    localStorage.setItem(OWNER_KEY, userId)
+    setWithReserve(OWNER_KEY, userId)
   } catch {
     /* Ohne Speicher gilt die Marke für diese Sitzung. */
   }
@@ -269,7 +269,7 @@ export function adoptOldConsent(): void {
     const raw = localStorage.getItem(CONSENT_KEY)
     const old = JSON.parse(raw ?? 'null') as { state?: unknown; pending?: unknown; email?: unknown } | null
     if (!owner || !raw || !old || old.email) return
-    if (localStorage.getItem(consentKey(owner)) == null && !(old.state === 'granted' && old.pending === true)) localStorage.setItem(consentKey(owner), raw)
+    if (localStorage.getItem(consentKey(owner)) == null && !(old.state === 'granted' && old.pending === true)) setWithReserve(consentKey(owner), raw)
     localStorage.removeItem(CONSENT_KEY)
   } catch {
     /* Unlesbar oder kein Platz: der Eintrag bleibt liegen und gilt für niemanden. */
@@ -286,7 +286,7 @@ export function adoptOldAiConsent(): void {
   try {
     const raw = localStorage.getItem(AI_CONSENT_KEY)
     if (!owner || raw == null) return
-    if (localStorage.getItem(aiConsentKey(owner)) == null) localStorage.setItem(aiConsentKey(owner), raw)
+    if (localStorage.getItem(aiConsentKey(owner)) == null) setWithReserve(aiConsentKey(owner), raw)
     localStorage.removeItem(AI_CONSENT_KEY)
   } catch {
     /* Kein Platz: der Eintrag bleibt liegen und gilt weiter nur für ihn. */
@@ -354,7 +354,7 @@ function writeLeft(user: string, left: Left): void {
   const key = `${LEFT_KEY}:${user}`
   try {
     if (Object.keys(left.deleted).length + Object.keys(left.marks).length === 0) localStorage.removeItem(key)
-    else localStorage.setItem(key, JSON.stringify(left))
+    else setWithReserve(key, JSON.stringify(left))
   } catch {
     /* Kein Platz: dann kommt es zurück und lässt sich noch einmal löschen. */
   }

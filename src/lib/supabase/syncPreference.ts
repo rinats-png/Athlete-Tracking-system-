@@ -10,6 +10,8 @@
  * Start, und das Startpaket soll den Client nicht tragen.
  */
 
+import { setWithReserve } from './session'
+
 const ENABLED_KEY = 'kydon.sync.enabled'
 const PAUSED_KEY = 'kydon.sync.pausedAt'
 const EVENT = 'kydon:sync-preference'
@@ -38,8 +40,8 @@ export function setSyncEnabled(on: boolean, at: string = new Date().toISOString(
       localStorage.setItem(ENABLED_KEY, 'on')
       localStorage.removeItem(PAUSED_KEY)
     } else {
-      localStorage.setItem(ENABLED_KEY, 'off')
-      localStorage.setItem(PAUSED_KEY, at)
+      setWithReserve(ENABLED_KEY, 'off')
+      setWithReserve(PAUSED_KEY, at)
     }
   } catch {
     /* Ohne Speicher gilt die Wahl für diese Sitzung. */
