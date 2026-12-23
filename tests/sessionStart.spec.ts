@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { openDemo } from './helpers'
+import { openDemo, querBlickDannHochkant } from './helpers'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { materializePlan } from '../src/domain/library'
 import { occurrences } from '../src/domain/trainingBlock'
@@ -89,6 +89,7 @@ test.describe('Start: Bildschirm', () => {
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/run-setup.png` })
     await page.getByTestId('run-start').click()
     await expect(page.getByTestId('run-active')).toBeVisible()
+    await querBlickDannHochkant(page, ['run-pause'])
     await page.getByTestId('run-pause').click()
     await page.getByTestId('run-finish').click()
     await page.getByTestId('finish-rpe-7').click()
@@ -125,6 +126,7 @@ test.describe('Start: Bildschirm', () => {
     await expect(page.getByTestId('start-sheet-reps')).toHaveValue(/^[1-9][0-9]?$/)
     await page.getByTestId('start-sheet-go').click()
     await expect(page.getByTestId('run-active')).toBeVisible()
+    await querBlickDannHochkant(page, ['run-pause'])
     await expect(page.getByTestId('run-phase')).toContainText('1')
     await expect(page.getByTestId('run-time')).toBeVisible()
   })
