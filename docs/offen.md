@@ -15,6 +15,7 @@ Ergebnis: gezielte Korrektur, kein Neubau. [Prüfung](sync/ARCHITEKTURPRUEFUNG.m
 |---|---|
 | **Abgleich hängt dauerhaft** auf `ac5393c4`: ein Tag unter zwei Kennungen, danach Widerruf der Einwilligung (`tests/widerruf-tag.spec.ts`) | Entwicklung |
 | Bewusst Zurückgestelltes wird nach einer verlorenen Antwort still überschrieben (`tests/inhaltsbeleg.spec.ts`, Entwurf liegt bei) | Entwicklung |
+| Tagesregel (`cloud/p0-tagesregel`): trägt mit vier Bedingungen, vor dem Bau aufnehmen: [Beurteilung](sync/BEURTEILUNG-TAGESREGEL.md) | Entwicklung |
 | Seite schliesst zwischen Daten und gemeinsamem Stand: Geleertes kommt zurück (Saat 8000428) | Entwicklung |
 | Rote Saaten 8000087, 8000454, 8000520 auf `ac5393c4` klären; Ursache unbekannt | Entwicklung |
 | A3: Zwei Geräte ändern denselben Gesundheitseintrag, eine Fassung verschwindet still. Noch nicht erprobt | Entwicklung |
