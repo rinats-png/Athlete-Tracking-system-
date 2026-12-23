@@ -31,7 +31,8 @@
   "tests/raeumen-zweites-fenster.spec.ts",
   "tests/zwei-reiter-start.spec.ts",
   "src/domain/gone.ts",
-  "tests/geloescht-zweitschriften.spec.ts"
+  "tests/geloescht-zweitschriften.spec.ts",
+  "tests/fremdpruefung-zweitschrift.spec.ts"
  ],
  "haengtAb": [
   "P0-S1"
