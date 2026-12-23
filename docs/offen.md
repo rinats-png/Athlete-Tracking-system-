@@ -890,3 +890,5 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Strecke bei Tragetest, Schlitten, Treppe und Marsch ist freiwillig; ohne Angabe wird nur untereinander verglichen, mit Hinweis. Zum Pflichtfeld machen? | Betreiber |
 | Ziele: Dieser Zweig lässt unbrauchbare Messungen nicht zählen, `cloud/b-entwicklung` sperrt «erreicht» bei verschiedenen Ausführungen. Beide Regeln gelten zusammen und treffen sich in `testGoal.ts` | Zusammenführung |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |
+| Rechnungen ausserhalb von `src/domain`, S-7, S-9, S-10 (gebaut auf `cloud/b-domainrechnen`): Tempo und Dauer nach dem Lauf aus den gemessenen Sekunden; Dezimalzeichen im CSV-Import aus der ganzen Datei; Energieverfügbarkeit nur aus abgeschlossenen Tagen mit mehr als 0 kcal, unter 4 von 7 Tagen «zu wenig Einträge» | Gegenprüfung Sitzung Regression |
+| Mindestens 4 von 7 belegten Tagen für die Energieverfügbarkeit ist eine Festlegung von KYDON, ohne Quelle | Fachprüfung |

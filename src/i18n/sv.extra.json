@@ -1356,6 +1356,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Genomsnittligt intag från {{days}} dagar med måltider",
       "missing": "Intag, fettfri massa eller träningsförbrukning saknas.",
+      "tooFew": "För få poster: {{days}} av {{window}} dagar med måltider, {{min}} behövs. Dagen i dag räknas inte än.",
       "ffm": "Fettfri massa",
       "ffmFrom": "Ur vikt och kroppsfettmätning",
       "ffmMissing": "Okänd utan kroppsfettmätning",

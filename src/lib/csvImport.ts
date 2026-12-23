@@ -2,6 +2,7 @@ import { stripGuards } from '@/lib/export/csv'
 import { parseVariants } from '@/domain/testVariants'
 import { resultValueAllowed } from '@/domain/derivedLimits'
 import { isPastDay } from '@/domain/validation'
+import { decimalOfCells, readCell } from '@/domain/numberText'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { MEASUREMENT_METHODS } from '@/data/protocolV1'
 
@@ -96,22 +97,8 @@ export function parseCsv(text: string): CsvTable | null {
   return { headers, rows, delimiter }
 }
 
-/**
- * Eine Zahl aus einer Tabellenzelle.
- *
- * «12,5» und «12.5» sind beide gültig — deutsche und englische Schreibweise
- * kommen in denselben Exporten vor. Ein Tausenderpunkt in «1.234,5» wird
- * daran erkannt, dass ein Komma folgt.
- */
-export function parseNumber(raw: string): number | null {
-  const text = raw.trim().replace(/\s/g, '')
-  if (text === '') return null
-  const normalised = text.includes(',')
-    ? text.replace(/\./g, '').replace(',', '.')
-    : text
-  const value = Number(normalised)
-  return Number.isFinite(value) ? value : null
-}
+/** Eine Zahl aus einer Tabellenzelle, deutsch oder englisch geschrieben (`domain/numberText.ts`). */
+export { readCell as parseNumber }
 
 /**
  * Ein Datum aus einer Tabellenzelle. Akzeptiert ISO und die im DACH-Raum
@@ -221,6 +208,8 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
   const rows: ImportRow[] = []
   const skipped: CsvPreview['skipped'] = []
   const outside: ImportRow[] = []
+  const numeric = roles.flatMap((r, i) => (r.kind === 'test' || r.kind === 'value' ? [i] : []))
+  const decimal = decimalOfCells(table.rows.flatMap((cells) => numeric.map((i) => cells[i] ?? '')), table.delimiter)
   const take = (row: ImportRow) => {
     const test = getTest(row.testSlug)
     const ok = test != null && isPastDay(row.day) && resultValueAllowed(test, row.value)
@@ -239,7 +228,7 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
     const extra = note ? { note } : {}
     if (long) {
       const testSlug = (cells[slugIndex] ?? '').trim()
-      const value = parseNumber(cells[valueIndex] ?? '')
+      const value = readCell(cells[valueIndex] ?? '', decimal)
       if (!getTest(testSlug)) skipped.push({ line, reason: 'unknown_test' })
       else if (value != null) {
         const method = cells[header('measurement_method')] ?? ''
@@ -255,7 +244,7 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
         skipped.push({ line, reason: 'unknown_test' })
         return
       }
-      const value = parseNumber(cells[column] ?? '')
+      const value = readCell(cells[column] ?? '', decimal)
       if (value == null) return
       take({ line, day, testSlug: role.slug, value, ...extra })
       taken++
