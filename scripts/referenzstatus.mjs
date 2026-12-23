@@ -29,7 +29,7 @@ const STATUS = {
   keine_quelle: 'keine Quelle gefunden',
 }
 
-const [{ TEST_CATALOG }, { REFERENCES }, { selectReferences }, { REFERENCE_VERSION }, { isEmpirical, isModelled }, { attemptsDiffer }, { shownRank }] = await ladeModule(['data/testCatalog', 'data/references', 'domain/referenceSelection', 'data/referenceModel', 'domain/referenceClass', 'domain/protocolDeviation', 'domain/rankDisplay'])
+const [{ TEST_CATALOG }, { REFERENCES }, { selectReferences }, { REFERENCE_VERSION }, { isModelled }, { attemptsDiffer }, { shownRank }] = await ladeModule(['data/testCatalog', 'data/references', 'domain/referenceSelection', 'data/referenceModel', 'domain/referenceClass', 'domain/protocolDeviation', 'domain/rankDisplay'])
 
 const nutzung = new Map()
 for (const e of REFERENCES) {
@@ -45,7 +45,7 @@ for (const e of REFERENCES) {
     if (treffer && (treffer.comparison.orientationPercentile != null || treffer.comparison.percentileRange != null)) n.rang = true
     if (treffer) {
       if (shownRank(treffer.comparison).quarters.length) n.viertel = true
-      if (e.fieldRanking || isEmpirical(e)) n.empirisch = true
+      if (e.fieldRanking) n.empirisch = true
       if (isModelled(e)) n.modelliert = true
       if (attemptsDiffer(e)) n.versuche = true
     }

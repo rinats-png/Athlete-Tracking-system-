@@ -1,18 +1,18 @@
 # Status je Test: wissenschaftlicher Fremdvergleich
 
-Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-23T15:00.
+Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-23T15:30.
 
 | Status | Tests |
 |---|---|
-| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 27 |
-| zusätzliche Testvariante möglich | 22 |
+| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 28 |
+| zusätzliche Testvariante möglich | 21 |
 | Quelle gefunden, aber nicht ausreichend geprüft | 21 |
 | Quelle vorhanden, Protokoll abweichend | 58 |
 | Nutzungsstatus ungeklärt | 14 |
 | keine Quelle gefunden | 20 |
 | **Summe** | **162** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 11 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 16 nur den Abstand zum Gruppenmittel.
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 11 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 17 nur den Abstand zum Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `deadlift_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | openpowerlifting.org | Nur Orientierung für m+w 20–79 J. (powerlifting) | – |
 | `bench_press_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jcm15135176, openpowerlifting.org | Nur Orientierung für m 21–31 J. (bjj); m+w 20–79 J. (powerlifting) | – |
 | `standing_broad_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jcm15135176, 10.3390/jfmk11030250, 10.3389/fphys.2024.1502694 | Nur Gruppenmittel für m 21–31 J. (bjj); m+w 9–14 J. (handball); m 12–16 J. (football) | – |
+| `shuttle_5_10_5` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/children8090748 | Nur Gruppenmittel für w 12–20 J. (volleyball) | – |
 | `t_test_agility` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1371/journal.pone.0264910 | Nur Gruppenmittel für m 18–35 J. (taekwondo) | – |
 | `countermovement_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1111/sms.70322, 10.1371/journal.pone.0237423 | Nur Gruppenmittel für m+w 21–55 J.; m+w 12–15 J. | – |
 | `squat_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.7717/peerj.5937 | Nur Gruppenmittel für m 16–34 J. (football); m 16–34 J. (handball) | – |
@@ -46,7 +47,6 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `clean_and_jerk_1rm` | zusätzliche Testvariante möglich | 10.47206/ijsc.v4i1.252 | WM-Ergebnisse je Lift nach Gewichtsklasse; bräuchte die Variante «Wettkampfergebnis», und die Klassen der Quelle (2018–2023) gelten nicht mehr | – |
 | `snatch_1rm` | zusätzliche Testvariante möglich | 10.47206/ijsc.v4i1.252 | WM-Ergebnisse je Lift nach Gewichtsklasse; bräuchte die Variante «Wettkampfergebnis», und die Klassen der Quelle (2018–2023) gelten nicht mehr | – |
 | `illinois_agility` | zusätzliche Testvariante möglich | 10.3390/su14116548 | Feld, Laufweg und Bauchlage der US-Feuerwehranwärter-Tabelle (CC BY) stimmen mit der App überein. Die Zeit läuft dort aber ab der ersten Bewegung, nicht ab dem Kommando; die App legt den Zeitstart nicht fest. Höchstens Orientierung: Männer und Frauen in gemeinsamen Zeitbändern, Personenzahl ungeklärt, nur Handzeit. | – |
-| `shuttle_5_10_5` | zusätzliche Testvariante möglich | 10.3390/ijerph19158952 | Eishockey-Jugend Québec (CC BY, m n = 80, w n = 107, Lichtschranke) wäre als enge Zusatzvariante brauchbar. Es fehlt eine Angabe: Keine der beiden Arbeiten nennt den Linienabstand. | – |
 | `hyrox_simulation` | zusätzliche Testvariante möglich | 10.3390/app162110832 | Zwei freie Arbeiten (CC BY) liefern Mittel und SD aus offiziellen Rennen: 11 592 PRO-Männer mit allen 16 Teilzeiten und Roxzone sowie die 100 schnellsten PRO-Ergebnisse je Geschlecht der Saison 2024/25. Beides sind Wettkampfwerte, keine Werte einer Studio-Simulation; Perzentile gibt es nur als Abbildung | – |
 | `special_wrestling_fitness_test` | zusätzliche Testvariante möglich | 10.2478/hukin-2022-0069 | Die am besten belegte Fassung wirft eine gewichtsangepasste Puppe (Suplex, 3×30 s, 20 s Pause) statt eines Partners; Zeitstruktur und Indexformel gleichen der App | – |
 | `jjapt` | zusätzliche Testvariante möglich | 10.64898/2026.06.24.26356347 | Der publizierte JJAPT (nach Villar) sind fünf 1-min-Durchgänge Butterfly-Lifts mit 45 s Pause, nicht 180 s am Stück | – |

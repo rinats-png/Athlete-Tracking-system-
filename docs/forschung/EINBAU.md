@@ -409,6 +409,14 @@ auf dem Ergometer, 10RM, Marathon u. a.) stehen je Test in [TESTSTATUS.md](TESTS
 - `tests/umbau-sperren.spec.ts` und `tests/bewertungsengine.spec.ts` erfassen neue Einträge selbst; nicht abschwächen.
 - Kiosk und Gruppenaufnahme speichern keine Protokollfassung. Vergleiche, die eine Fassung verlangen, erscheinen dort nicht.
 
+## Mängel der Gegenprüfung, 23.12.2026 (`docs/forschung/gegenpruefung-referenzen-2.md` auf `cloud/b-lueckenquellen`)
+
+- **Judogi-Klimmzug:** zurückgehalten. Die Quelle zählt bei grösster Ellbogenbeugung, die App mit dem Kinn über der Griffhöhe.
+- **5 × 5 m:** Vergleich nur mit der neuen Variante «beide Füsse über die Linie, in der Halle». Messungen ohne diese Angabe bekommen keinen Vergleich.
+- **Griffkraft stehend (Pratt):** ohne Viertelwort, wieder Orientierung mit belegtem Bereich. Der Methodenteil nennt das LMS-Modell für die Kurven und sagt nicht, wie Tabelle 2 entstand.
+- **FMS:** Vergleichswerte für Frauen entfernt, beide Quellen nennen keine Altersspanne.
+- **Tomkinson:** Am Vergleich steht jetzt, dass die Einzelwerte simuliert sind.
+
 ## Zusatzvarianten, 23.12. (Entscheide 17, 22 und 25 des Betreibers)
 
 Der Ablauf der Quelle ist je eine eigene Variante. Bestehende Varianten und Altdaten bleiben, wie sie sind, und werden nie umgeordnet. Jeder Wert steht in zwei getrennten Lesungen (`welle2/`, `blindlesung/varianten.csv`). Nirgends eine Stufe, eine Note oder ein Viertelwort.
@@ -427,9 +435,8 @@ Der Ablauf der Quelle ist je eine eigene Variante. Bestehende Varianten und Altd
 - **TAAA:** Sechs Trittzahlen sind Pflicht, das Ergebnis ist ihr Mittel. Alte Punktwerte behalten Zahl und Einheit, gelten als frühere Anleitung und tragen weder Entwicklung noch Ziel. Es braucht keine Migration: Die früheren Felder stehen in `FORMER_DEFINITION` (`src/data/testCatalog.ts`), gelesen wird über `testOf`. Ein altes Ziel in Punkten bleibt gespeichert.
 - **Klimmzug, Norwegen:** Die Gruppe heisst jetzt «vorausgewählt»; «bis zur Erschöpfung» ist gestrichen, das steht nicht in der Quelle.
 - **Farmers Carry:** kein Fremdvergleich.
-- **Judogi-Klimmzug:** zurückgehalten. Die Quelle zählt bei grösster Ellbogenbeugung, die App mit dem Kinn über der Griffhöhe.
-- **5 × 5 m:** Vergleich nur mit der neuen Variante «beide Füsse über die Linie, in der Halle». Messungen ohne diese Angabe bekommen keinen Vergleich.
 - **Klimmzug an der Stange:** bleibt Orientierung, nur Obergriff; am Vergleich steht, dass die Quelle an einem Balken gemessen hat.
+- **5-10-5:** eigene Variante mit Dreipunktstart, zuerst nach rechts, 30 s Pause und Lichtschranke (10.3390/children8090748, Tabelle 2, ohne Knieschoner; Volleyballerinnen, 12 bis 20 Jahre, n = 84, 5,96 ± 0,35 s). Nur Mittel und Streuung, keine Handzeiten.
 - **2,4 km:** nie aus 2414 m umgerechnet und umgekehrt. Pace und Laufmodell rechnen bei dieser Variante mit 2400 m. Die Quelle nennt für den Lauf keine Altersgrenzen (Mittel 20,7, SD 1,8); 18–24 Jahre ist eine Annahme von KYDON.
 - **Cooper Finnland 2011:** Die Prozente sind aus den gedruckten Personenzahlen gerechnet (20,6 / 80,5 / 97,0 %) und auf ganze gerundet. Die dritte Grenze (3100 m) steht im Bestand, erscheint aber nicht: Gezeigt wird höchstens bis P95. Die Wertungen der Quelle («poor» bis «excellent») sind nicht übernommen. Das Alter 18–21 folgt aus den Jahrgängen.
 - Beide Tabellen wurden ein zweites Mal am Original gelesen (PubMed Central), aber nicht blind: Die Werte der ersten Lesung waren bekannt.

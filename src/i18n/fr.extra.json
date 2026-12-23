@@ -25,7 +25,7 @@
     },
     "class": {
       "modelled": "Référence modélisée : la source a calculé ces valeurs avec un modèle statistique, sans les compter directement sur les personnes mesurées. Ce n’est pas une norme.",
-      "empirical": "Comparaison empirique : répartition des personnes réellement mesurées dans ce groupe. Ni norme ni note."
+      "simulated": "Référence modélisée : la source a simulé des valeurs individuelles à partir des moyennes et dispersions d’autres études, puis en a tiré un modèle. Ce n’est pas une norme."
     },
     "attempts": "Nombre d’essais différent : {{source}} dans la source, {{app}} dans l’app. En moyenne, plus d’essais améliorent légèrement la meilleure valeur."
   },
@@ -147,9 +147,7 @@
       "median": "Médiane {{median}} sur {{max}} points, {{n}} personnes",
       "note": "Simple observation de ces groupes : ni norme, ni note, ni seuil, et aucune indication sur les blessures.",
       "source": "Source : {{source}}",
-      "fms_iran": "Participantes à une olympiade universitaire nationale en Iran, 22 ans en moyenne. Après 5 minutes d’échauffement.",
-      "fms_hockey": "Joueurs professionnels de hockey sur glace en Pologne, hommes de 18 à 38 ans. Avant l’échauffement, la douleur compte 0 point.",
-      "fms_students": "Étudiantes en sport en Pologne, 22 ans en moyenne. Sans échauffement ; la source n’indique pas le nombre d’essais."
+      "fms_hockey": "Joueurs professionnels de hockey sur glace en Pologne, hommes de 18 à 38 ans. Avant l’échauffement, la douleur compte 0 point."
     }
   },
   "procedure": {
@@ -878,7 +876,7 @@
     "summaryGaps": "Non mesurés : {{axes}}. Ces axes manquent au profil de cette session.",
     "stillOpen": "Encore ouverts : {{tests}}",
     "partOf": "Fait partie du bilan « {{title}} »",
-    "disclaimer": "KYDON n'est pas un diagnostic médical. Les valeurs décrivent une performance sportive et ne sont ni un diagnostic ni une recommandation de traitement. Les valeurs de référence enregistrées sont des repères provisoires et n'ont pas encore été confrontées à un échantillon normatif publié.",
+    "disclaimer": "KYDON n'est pas un diagnostic médical. Les valeurs décrivent une performance sportive et ne sont ni un diagnostic ni une recommandation de traitement. Les valeurs de référence proviennent de sources ou de jeux de données publiés. Elles ne valent que pour le groupe et le protocole de test étudiés et constituent une base de comparaison, non une limite physiologique. En l'absence de source adaptée, aucune comparaison à une norme n'est faite.",
     "status": {
       "planned": "Planifié",
       "in_progress": "En cours",
@@ -935,7 +933,7 @@
     "date": "Date",
     "method": "Sur la méthode",
     "methodConfidence": "La confiance se compose à parts égales de la couverture des axes, de l'actualité, de la qualité des données et de la profondeur. Elle est non pondérée parce qu'une pondération ne pourrait pas être justifiée.",
-    "methodNorms": "Chaque percentile se rapporte au groupe de comparaison indiqué à côté de la valeur. Les percentiles marqués ≈ sont estimés à partir de la moyenne et de la dispersion de la source. Des percentiles de groupes différents ne sont pas combinés.",
+    "methodNorms": "Chaque percentile se rapporte au groupe de comparaison indiqué à côté de la valeur. Des percentiles de groupes différents ne sont pas combinés.",
     "methodDerived": "Valeurs dérivées : 1RM selon Epley, VO2max selon Cooper à partir de la distance de course. Les deux sont des formules d'estimation ; leur dispersion augmente respectivement avec le nombre de répétitions et avec un terrain irrégulier.",
     "branding": "Personnaliser le rapport",
     "brandingHint": "Nom et logo pour les rapports imprimés.",
@@ -961,6 +959,7 @@
     "comparison": "Comparaison",
     "selfOnly": "pas de groupe de comparaison, uniquement tes propres valeurs",
     "anchorOnly": "valeur repère sans niveau",
+    "modelledOnly": "référence modélisée sans niveau",
     "notMeasured": "Non mesuré : {{names}}. Un test manquant n’est pas évalué."
   },
   "analysis": {
@@ -1121,12 +1120,6 @@
       "4": "Quart supérieur au sein des concurrents en compétition"
     },
     "readByAi": "Valeurs lues ou calculées deux fois à partir de la source par une IA, pas encore vérifiées par un spécialiste.",
-    "quarter": {
-      "1": "Dans le quart inférieur de ce groupe",
-      "2": "Dans le deuxième quart en partant du bas de ce groupe",
-      "3": "Dans le deuxième quart en partant du haut de ce groupe",
-      "4": "Dans le quart supérieur de ce groupe"
-    },
     "modelledRange": "{{range}} · référence modélisée",
     "quarterEdge": {
       "1": "Entre le quart inférieur et le deuxième quart en partant du bas. Avec {{persons}} personnes, on ne peut pas être plus précis.",
@@ -7732,6 +7725,9 @@
     "boscoFlight": "Le temps de vol moyen par saut est d’une longueur irréaliste. Vérifie le temps de vol et le nombre de sauts."
   },
   "variants": {
+    "lineRule": {
+      "3": "Les deux pieds au-delà de la ligne, en salle"
+    },
     "stopRule": {
       "3": "Avec bande, un avertissement",
       "4": "Chaque faute de posture compte, une correction"
@@ -7742,9 +7738,6 @@
     },
     "jumpForm": {
       "3": "5 meilleurs sauts, meilleure de 3 séries"
-    },
-    "lineRule": {
-      "3": "Les deux pieds au-delà de la ligne, en salle"
     },
     "runDistance": {
       "1": "1,5 mile (2414 m)",

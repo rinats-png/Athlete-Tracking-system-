@@ -98,7 +98,7 @@ const ABLAUF: ArchivedReference[] = [
 /** Klimmzug (Aandstad 2021): bis dahin nannte der Name die Auswahl vor dem Test nicht. Die Werte sind dieselben. */
 const KLIMMZUG_NAME: ArchivedReference[] = frueherAngebunden(['klimmzug_norwegen']).map((entry) => ({
   from: '2026-12-22T23:30',
-  until: '2026-12-23T14:00',
+  until: '2026-12-23T15:30',
   entry: { ...entry, cohortLabel: { de: 'Musterung in Norwegen, 17 bis 21 Jahre', en: 'Conscription testing in Norway, 17 to 21 years' } },
 }))
 
@@ -106,7 +106,7 @@ const KLIMMZUG_NAME: ArchivedReference[] = frueherAngebunden(['klimmzug_norwegen
 const BEDINGUNG: ArchivedReference[] = [
   ...frueherAngebunden(['shuttle55_quebec']).map((entry) => ({ ...entry, requires: { ...entry.requires, values: { lineRule: 1 } } })),
   ...frueherAngebunden(['bjj_judogi'], 'mittelwert'),
-].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T14:00', entry }))
+].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T13:30', entry }))
 
 /**
  * Frühere Fassungen von Referenzregeln, damit eine gespeicherte Einordnung mit

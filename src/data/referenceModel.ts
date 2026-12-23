@@ -304,11 +304,12 @@ export interface WithdrawnReference {
  *   2026-12-23T07:45  Unterarmstütz, Bankdrücken 10RM, 10/5-Sprungtest und Farmer’s Carry ohne Fremdvergleich: der Ablauf der
  *                     Quelle weicht ab, bis zur Entscheidung des Betreibers. T07:30 war ein Zwischenstand auf
  *                     einem Arbeitszweig und wurde nie ausgeliefert.
- *   2026-12-23T14:00  Zusatzvarianten mit dem Ablauf der Quelle (Unterarmstütz, 10RM, 10/5-Sprungtest), TAAA-Test je
+ *   2026-12-23T13:30  Judogi-Klimmzug ohne Fremdvergleich (die Quelle zählt anders); 5 × 5 m nur mit bestätigter Halle.
+ *   2026-12-23T15:30  Zusatzvarianten mit dem Ablauf der Quelle (Unterarmstütz, 10RM, 10/5-Sprungtest, 5-10-5, 2,4 km), TAAA-Test je
  *                     Intervall, Cooper-Test; Klimmzug: Gruppe als vorausgewählt benannt (docs/forschung/EINBAU.md).
- *   2026-12-23T15:00  2,4 km als Variante des 1,5-Meilen-Laufs (Singapur); Cooper-Test: gezählte Anteile (Finnland 2011).
+ *                     T14:00 und T15:00 waren Zwischenstände auf einem Arbeitszweig und wurden nie ausgeliefert.
  */
-export const REFERENCE_VERSION = '2026-12-23T15:00'
+export const REFERENCE_VERSION = '2026-12-23T15:30'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

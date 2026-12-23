@@ -33,7 +33,8 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 |---|---|
 | 47 bedingte Orientierungen einzeln geprüft: 23 bleiben mit benanntem Bedarf, 24 gestrichen; bis auf `bosco_jump_60s` gegengelesen oder abgeglichen, alles KI-Lesung | Fachliche Prüfung |
 | Neun Vergleiche mit offener Frage zum Ablauf. Bis zur Antwort gesperrt: `plank_hold`, `strength_10rm`, `multiple_jump_test` (Anleitung angleichen?), `farmers_carry`. Weiter gezeigt: `pull_up_max_reps`, `vertical_jump_reach`, `judogi_chin_up_reps`, `shuttle_5x5m`, `seated_med_ball_throw`, mit eigener Hinweiszeile (genügt sie?). Sechs gebündelte Fragen in `gegenpruefung.md` auf `cloud/b-recherche` | Betreiber |
-| Sollen 43 Studiengruppen ihr Viertel in Worten nennen? 12 davon (Pratt) als empirischer Vergleich statt Orientierung? | Betreiber |
+| Griffkraft stehend (Pratt): Viertelworte sind nach der Gegenprüfung zurückgenommen, weil die Arbeit nicht sagt, wie ihre Tabelle entstand. Zurück kämen sie nur mit einem Beleg, etwa einer Auskunft der Autoren (Anfrage erst nach Freigabe) | Referenzen |
+| FMS bei Frauen: ohne Vergleichswerte, bis eine Quelle ihre Altersspanne nennt | Referenzen |
 | Griffkraft (Tomkinson) als erste Norm: simulierte Daten zulässig, zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
 | Rang zwischen den Marken («P62») oder nur der Bereich? `BenchmarkRow.tsx` zeigt heute den Rang. Beide Fassungen liegen bereit (`src/domain/rankDisplay.ts`) | Betreiber |
 | Mängel BW-5 und BW-6 behoben (BW-1 bis BW-4 erledigt) | Nachprüfung Abnahme |
@@ -68,7 +69,7 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 | Netzdiagramm, Leistungsprofil, Schwächenanalyse: **entschieden 23.12.**, bleiben und werden weiterentwickelt; fünf getrennte Auswertungsarten für 161 Tests | `cloud/b-bewertung`, `cloud/b-entwicklung`, `cloud/b-profil` |
 | Athletenvergleich und Gruppenbericht schreiben «nicht gemessen», wenn nur die zweite Messung fehlt (`AthleteCompare.tsx`, `GroupReportScreen.tsx`). Bestand schon vor dem Referenzpaket; beide Dateien überarbeitet das Design | `cloud/b-profil` oder Referenzen |
 | `plank_hold`, `strength_10rm`, `multiple_jump_test`: Vergleich nur in den neuen Varianten mit dem Ablauf der Quelle; `farmers_carry` ohne Fremdvergleich. Fachliche Prüfung steht aus | Wissenschaft 1, Zahlen Referenzdatenbank 2 |
-| `run_1_5_mile` (Variante 2,4 km, Singapur) und `cooper_12min` (gezählte Anteile, Finnland 2011): eingebaut am 23.12., Zweitlesung am Original, aber nicht blind. Zahlen und fachliche Eignung sind noch unabhängig zu prüfen, auch das angenommene Alter 18–24 beim 2,4-km-Lauf | Referenzdatenbank 2, Wissenschaft 1 |
+| `shuttle_5_10_5` (Variante mit Dreipunktstart, Volleyballerinnen), `run_1_5_mile` (Variante 2,4 km, Singapur) und `cooper_12min` (gezählte Anteile, Finnland 2011): eingebaut am 23.12., Zweitlesung am Original, aber nicht blind. Zahlen und fachliche Eignung sind noch unabhängig zu prüfen, auch das angenommene Alter 18–24 beim 2,4-km-Lauf | Referenzdatenbank 2, Wissenschaft 1 |
 | A14-5: Ab dem zweiten Besuch beginnt eine Seite nicht oben, sondern an der alten Rollposition. Behoben auf `cloud/s-design-konto` | Übernahme des Designs |
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Ruhetag mit einem Tipp: **entschieden 23.12.**, wird gebaut (Schema 55); Ruhetag, fehlender Tag und Belastung null getrennt | `cloud/b-ruhetag` |

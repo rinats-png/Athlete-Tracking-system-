@@ -84,6 +84,9 @@ export const KENNZAHLEN: Record<
   fv_profile_ergometer: {
     pmaxW: { einheit: 'W', richtung: 'higher_is_better', min: 100, max: 3000 },
   },
+  shuttle_5_10_5: {
+    durationSeconds: { einheit: 's', richtung: 'lower_is_better', min: 3, max: 15 },
+  },
   t_test_agility: {
     durationSeconds: { einheit: 's', richtung: 'lower_is_better', min: 6, max: 25 },
   },

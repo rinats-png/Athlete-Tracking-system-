@@ -1,6 +1,5 @@
 import type { ReferenceComparison } from '@/data/references'
 import { quarterOf, type Quarter, type ShownReference } from '@/domain/groupSize'
-import { isEmpirical } from '@/domain/referenceClass'
 
 /**
  * Wie genau ein Platz in einer Gruppe gezeigt wird: DIE EINE STELLE für alle
@@ -11,7 +10,7 @@ import { isEmpirical } from '@/domain/referenceClass'
  * 23.12.2026). Auch eine Marke ist nur so genau, wie die Zahl der Personen
  * trägt: Liegt der Wert in ihrem 95-%-Bereich, reicht der gezeigte Bereich
  * über sie hinweg. Das ist keine Schwelle von KYDON, es folgt aus der
- * Gruppengrösse (docs/forschung/QUARTILPRUEFUNG.md).
+ * Gruppengrösse (QUARTILPRUEFUNG.md auf cloud/s-quartile).
  *
  * Ändert nichts an Stufen und nichts daran, was die Gruppengrösse erlaubt:
  * unter 120 Personen kein Platz, bis 199 nur Quartile (`groupSize.ts`).
@@ -22,7 +21,7 @@ export interface ShownRank {
   range: { from: number | null; to: number | null } | null
   /**
    * Viertel in Worten (Entscheidung 03): eines, an einer Grenze zwei. Leer, wo
-   * die Gruppe es nicht trägt: nur Wettkampffeld und abgezählte Quartile.
+   * die Gruppe es nicht trägt: nur im Wettkampffeld, dort ist abgezählt.
    */
   quarters: Quarter[]
 }
@@ -45,7 +44,7 @@ export function rankInterval(percentile: number, persons: number): [number, numb
  * Messwert an einem Rang. Zwischen zwei Marken geradlinig, jenseits der letzten
  * entlang einer logistischen Kurve: Geradlinig fortgesetzt wären die äusseren
  * Bereiche rund ein Sechstel zu schmal (verglichen mit den abgezählten
- * Bereichen in docs/forschung/quartilpruefung.json). Dient nur der Randzone,
+ * Bereichen in quartilpruefung.json auf cloud/s-quartile). Dient nur der Randzone,
  * die Zahl steht nirgends.
  */
 function valueAt(marks: ShownReference['percentiles'], rank: number): number {
@@ -77,7 +76,7 @@ export function shownRank({ entry, shown, value }: ReferenceComparison): ShownRa
   if (from == null && to == null) return { range: null, quarters: [] }
 
   const range = { from, to }
-  const allowed = (entry.fieldRanking || isEmpirical(entry)) && [25, 50, 75].every((q) => marks.some(({ p }) => p === q))
+  const allowed = entry.fieldRanking && [25, 50, 75].every((q) => marks.some(({ p }) => p === q))
   const [low, high] = [from == null ? 1 : quarterOf(from), to == null ? 4 : (Math.ceil(to / 25) as Quarter)]
   return { range, quarters: !allowed || high - low > 1 ? [] : high === low ? [low] : [low, high] }
 }

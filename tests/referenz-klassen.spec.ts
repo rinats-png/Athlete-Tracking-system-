@@ -10,7 +10,7 @@ import { kindOfEntry } from '../src/domain/evaluation'
 import { shownOf } from '../src/domain/groupSize'
 import { attemptsDiffer } from '../src/domain/protocolDeviation'
 import { rankShort, shownRank } from '../src/domain/rankDisplay'
-import { cites, isEmpirical, isModelled } from '../src/domain/referenceClass'
+import { cites, isModelled, isSimulated } from '../src/domain/referenceClass'
 import { standingText } from '../src/features/shared/BenchmarkRow'
 import { openGuest } from './helpers'
 
@@ -52,7 +52,7 @@ test('02: kein Text nennt einen Rang, den die Quelle nicht als Marke hat', () =>
   }
 })
 
-test('03: Viertel nur bei Wettkampffeld und abgezählten Quartilen ab 120 Personen, nie das falsche, an der Grenze beide', () => {
+test('03: Viertel nur im Wettkampffeld ab 120 Personen, nie das falsche, an der Grenze beide', () => {
   const mitWort = new Set<string>()
   for (const e of REFERENCES) {
     const s = shownOf(e)!
@@ -69,8 +69,7 @@ test('03: Viertel nur bei Wettkampffeld und abgezählten Quartilen ab 120 Person
     // Genau auf einer Grenze steht nie ein einzelnes Viertel.
     if (s.percentiles.length) for (const p of [25, 50, 75]) expect(shownRank(compareToEntry(e, quartil(p), richtung(e))).quarters.length, `${e.id} P${p}`).not.toBe(1)
   }
-  expect([...mitWort].sort()).toEqual(['feld', 'griff_stehend_irland'])
-  expect(standingText(compareToEntry(von('griff_stehend_irland')[0], 9999, 'higher_is_better'), t, 'de')).toContain('Im oberen Viertel dieser Gruppe')
+  expect([...mitWort].sort()).toEqual(['feld'])
 })
 
 test('03: die Grenzzonen passen zu den unabhängig gerechneten Bereichen', () => {
@@ -83,7 +82,8 @@ test('03: die Grenzzonen passen zu den unabhängig gerechneten Bereichen', () =>
   }
   for (const [id, zonen] of Object.entries(soll)) {
     const e = REFERENCES.find((x) => x.id === id)!
-    const viertel = (kg: number) => shownRank(compareToEntry(e, kg, 'higher_is_better')).quarters
+    // Die Zone selbst hängt nicht an den Viertelworten; nur fürs Zählen gilt die Gruppe hier als Feld.
+    const viertel = (kg: number) => shownRank(compareToEntry({ ...e, fieldRanking: true }, kg, 'higher_is_better')).quarters
     zonen.forEach(([a, b], i) => {
       // 0,02 kg Spielraum für das Runden dort.
       for (const kg of [a + 0.02, b - 0.02]) expect(viertel(kg), `${id} ${kg}`).toEqual([i + 1, i + 2])
@@ -94,26 +94,27 @@ test('03: die Grenzzonen passen zu den unabhängig gerechneten Bereichen', () =>
 })
 
 test('03: der Text an der Grenze nennt beide Viertel und die Personenzahl', () => {
-  const e = von('griff_stehend_irland').find((x) => shownOf(x)!.persons === 120)!
+  const e = REFERENCES.find((x) => x.fieldRanking && shownOf(x)?.tier === 'quartiles')!
   const p75 = e.values![e.percentileAnchors!.indexOf(75)]
-  expect(standingText(compareToEntry(e, p75, 'higher_is_better'), t, 'de')).toBe('Zwischen zweitem Viertel von oben und oberstem Viertel. Mit 120 Personen lässt sich das nicht genauer sagen.')
+  expect(standingText(compareToEntry(e, p75, richtung(e)), t, 'de')).toBe(`Zwischen zweitem Viertel von oben und oberstem Viertel. Mit ${shownOf(e)!.persons} Personen lässt sich das nicht genauer sagen.`)
 })
 
-test('04: die zwölf Gruppen von Pratt sind ein empirischer Vergleich, ohne Stufe', () => {
+test('04: Pratt ist Orientierung mit belegtem Bereich, ohne Viertelwort: Die Quelle sagt nicht, wie ihre Tabelle entstand', () => {
   const pratt = von('griff_stehend_irland')
   expect(pratt).toHaveLength(12)
   for (const e of pratt) {
-    expect(isEmpirical(e)).toBe(true)
-    expect(kindOfEntry(e)).toBe('empirical')
-    expect(e.orientationOnly && !e.normative, e.id).toBe(true)
-    expect(compareToEntry(e, 40, 'higher_is_better').percentile, e.id).toBeNull()
-    expect(shownOf(e)!.percentiles.filter(({ p }) => p % 25 === 0), e.id).toHaveLength(3)
+    expect(kindOfEntry(e), e.id).toBe('orientation')
+    for (const wert of probe(e)) {
+      const c = compareToEntry(e, wert, 'higher_is_better')
+      expect(c.percentile, e.id).toBeNull()
+      expect(shownRank(c).quarters, e.id).toEqual([])
+      expect(standingText(c, t, 'de'), e.id).toMatch(/Perzentil .*Orientierung/)
+    }
   }
-  expect(REFERENCES.filter((e) => isEmpirical(e))).toHaveLength(12)
 })
 
 test('05: modellierte Werte sind eine eigene Art, nie Norm, nie empirisch, nie mit Viertel', () => {
-  const gruppen = ['gb_bevoelkerung', 'international_bevoelkerung', 'vo2_fahrrad', 'bronco_super_rugby']
+  const gruppen = ['gb_bevoelkerung', 'international_bevoelkerung', 'vo2_fahrrad', 'bronco_super_rugby', 'plank_formfehler']
   for (const g of gruppen) for (const e of von(g)) {
     expect(kindOfEntry(e), e.id).toBe('modelled')
     // Auch ein Kennzeichen «Norm» der Quelle ändert daran nichts.
@@ -123,6 +124,8 @@ test('05: modellierte Werte sind eine eigene Art, nie Norm, nie empirisch, nie m
   }
   const sichtbar = new Set(REFERENCES.filter((e) => isModelled(e)).map((e) => gruppeVon.get(e.id!)))
   expect([...sichtbar].sort()).toEqual([...gruppen].sort())
+  // Tomkinson hat die Einzelwerte simuliert; das steht am Vergleich.
+  expect([...new Set(REFERENCES.filter((e) => isSimulated(e)).map((e) => gruppeVon.get(e.id!)))]).toEqual(['international_bevoelkerung'])
   // Jede Gruppe der Basis, deren Beschreibung ein Modell nennt, ist erfasst.
   for (const e of REFERENZBASIS.eintraege) {
     const s = e.statistik
@@ -153,8 +156,8 @@ const griff = (posture: number, kg: number) => ({
 })
 
 for (const { name, posture, kg, klasse, platz } of [
-  { name: 'stehend: empirisch, Viertel in Worten, zwei statt drei Versuche', posture: 3, kg: 60, klasse: 'empirical', platz: /Viertel dieser Gruppe · zwischen Perzentil 75 und 90/ },
-  { name: 'sitzend: modellierte Referenz, sichtbar getrennt', posture: 1, kg: 49, klasse: 'modelled', platz: /zwischen Perzentil \d+ und \d+ · modellierte Referenz/ },
+  { name: 'stehend: Orientierung mit Bereich, zwei statt drei Versuche', posture: 3, kg: 60, klasse: null, platz: /^zwischen Perzentil 75 und 90 · .*Orientierung/ },
+  { name: 'sitzend: modellierte Referenz, sichtbar getrennt', posture: 1, kg: 49, klasse: 'simulated', platz: /zwischen Perzentil \d+ und \d+ · modellierte Referenz/ },
 ]) {
   test(`Oberfläche ${name}`, async ({ page }) => {
     await openGuest(page)
@@ -168,11 +171,37 @@ for (const { name, posture, kg, klasse, platz } of [
     await page.goto('/ergebnis/griff')
     const vergleich = page.getByTestId('result-comparison')
     await expect(vergleich.getByTestId('result-standing')).toHaveText(platz)
-    await expect(vergleich.getByTestId('reference-class')).toHaveAttribute('data-class', klasse)
-    await expect(vergleich.getByTestId('reference-class')).toBeVisible()
+    if (klasse) {
+      await expect(vergleich.getByTestId('reference-class')).toHaveAttribute('data-class', klasse)
+      await expect(vergleich.getByTestId('reference-class')).toBeVisible()
+    } else await expect(vergleich.getByTestId('reference-class')).toHaveCount(0)
     await expect(vergleich.getByTestId('attempts-deviation')).toHaveCount(posture === 3 ? 1 : 0)
     // Keine Note: weder Stufe noch einzelner Rang.
     await expect(page.locator('main')).not.toContainText(/P\d+(?![\d–])\b.*Orientierung|≈ ?P/)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   })
 }
+
+test('Bericht: modellierte Werte sind gekennzeichnet, keine veralteten Sätze zu «≈» und Platzhaltern', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate((r) => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '1991-01-01' })
+    store.athletes[0].results = [r]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  }, griff(1, 49))
+  await page.goto('/bericht')
+  await expect(page.getByTestId('report-group-grip_strength')).toContainText('Modellierte Referenz ohne Stufe')
+  const seite = page.locator('main')
+  await expect(seite).toContainText('Die Referenzwerte stammen aus veröffentlichten Quellen oder Datenbeständen.')
+  await expect(seite).not.toContainText(/Mit ≈ gekennzeichnete|vorläufige Platzhalter/)
+})
+
+test('die veralteten Sätze fehlen in allen 8 Sprachen', () => {
+  for (const lang of ['de', 'en', 'fr', 'es', 'sv', 'da', 'nb', 'nl']) {
+    const x = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8'))
+    expect(x.report.methodNorms, lang).not.toContain('≈')
+    expect(x.assessments.disclaimer, lang).not.toMatch(/latzhalter|laceholder|rovisoir|rovisional|oorlopig|oreløbig|reliminär/)
+    expect(typeof x.report.modelledOnly, lang).toBe('string')
+  }
+})

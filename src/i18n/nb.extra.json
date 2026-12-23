@@ -25,7 +25,7 @@
     },
     "class": {
       "modelled": "Modellert referanse: kilden har beregnet verdiene med en statistisk modell og ikke talt dem direkte blant de målte personene. De er ikke en norm.",
-      "empirical": "Empirisk sammenligning: fordelingen av personene som faktisk er målt i gruppen. Verken norm eller karakter."
+      "simulated": "Modellert referanse: kilden har simulert enkeltverdier ut fra andre studiers gjennomsnitt og spredning og beregnet en modell på dem. De er ikke en norm."
     },
     "attempts": "Annet antall forsøk: {{source}} i kilden, {{app}} i appen. Flere forsøk forbedrer i snitt den beste verdien litt."
   },
@@ -147,9 +147,7 @@
       "median": "Median {{median}} av {{max}} poeng, {{n}} personer",
       "note": "Kun en observasjon av disse gruppene: ingen norm, ingen karakter, ingen grenseverdi og ingen utsagn om skader.",
       "source": "Kilde: {{source}}",
-      "fms_iran": "Kvinnelige deltakere i en nasjonal universitetsolympiade i Iran, i snitt 22 år. Etter 5 minutters oppvarming.",
-      "fms_hockey": "Profesjonelle ishockeyspillere i Polen, menn fra 18 til 38 år. Før oppvarming, smerte gir 0 poeng.",
-      "fms_students": "Kvinnelige idrettsstudenter i Polen, i snitt 22 år. Uten oppvarming; kilden oppgir ikke antall forsøk."
+      "fms_hockey": "Profesjonelle ishockeyspillere i Polen, menn fra 18 til 38 år. Før oppvarming, smerte gir 0 poeng."
     }
   },
   "procedure": {
@@ -878,7 +876,7 @@
     "summaryGaps": "Ikke målt: {{axes}}. Disse aksene mangler i profilen for denne økten.",
     "stillOpen": "Fortsatt åpent: {{tests}}",
     "partOf": "Del av testøkten «{{title}}»",
-    "disclaimer": "KYDON er ingen medisinsk diagnostikk. Verdiene beskriver idrettslig prestasjon og er verken en diagnose eller en behandlingsanbefaling. De lagrede referanseverdiene er foreløpige plassholdere og er ennå ikke avstemt mot et publisert normutvalg.",
+    "disclaimer": "KYDON er ingen medisinsk diagnostikk. Verdiene beskriver idrettslig prestasjon og er verken en diagnose eller en behandlingsanbefaling. Referanseverdiene kommer fra publiserte kilder eller datasett. De gjelder bare for gruppen og testgjennomføringen som ble undersøkt der, og er et sammenligningsgrunnlag, ikke en fysiologisk grenseverdi. Der det ikke finnes en passende kilde, gjøres det ingen normsammenligning.",
     "status": {
       "planned": "Planlagt",
       "in_progress": "Pågår",
@@ -935,7 +933,7 @@
     "date": "Dato",
     "method": "Om metoden",
     "methodConfidence": "Konfidens består i like deler av aksedekning, aktualitet, datakvalitet og dybde. Den er uvektet fordi en vekting ikke lot seg begrunne.",
-    "methodNorms": "Hver persentil gjelder sammenligningsgruppen som er nevnt ved verdien. Persentiler merket med ≈ er anslått fra kildens gjennomsnitt og spredning. Persentiler fra ulike grupper slås ikke sammen.",
+    "methodNorms": "Hver persentil gjelder sammenligningsgruppen som er nevnt ved verdien. Persentiler fra ulike grupper slås ikke sammen.",
     "methodDerived": "Avledede verdier: 1RM etter Epley, VO2max etter Cooper fra løpsdistanse. Begge er estimeringsformler; spredningen øker med henholdsvis antall repetisjoner og ujevnt terreng.",
     "branding": "Tilpass rapport",
     "brandingHint": "Navn og logo for utskrevne rapporter.",
@@ -961,6 +959,7 @@
     "comparison": "Sammenligning",
     "selfOnly": "ingen sammenligningsgruppe, bare egne verdier",
     "anchorOnly": "referanseverdi uten nivå",
+    "modelledOnly": "modellert referanse uten nivå",
     "notMeasured": "Ikke målt: {{names}}. En manglende test vurderes ikke."
   },
   "analysis": {
@@ -1121,12 +1120,6 @@
       "4": "Øverste fjerdedel innenfor konkurransefeltet"
     },
     "readByAi": "Verdiene er lest eller beregnet to ganger fra kilden av en KI, ennå ikke kontrollert av en fagperson.",
-    "quarter": {
-      "1": "I den nederste fjerdedelen av denne gruppen",
-      "2": "I den andre fjerdedelen nedenfra i denne gruppen",
-      "3": "I den andre fjerdedelen ovenfra i denne gruppen",
-      "4": "I den øverste fjerdedelen av denne gruppen"
-    },
     "modelledRange": "{{range}} · modellert referanse",
     "quarterEdge": {
       "1": "Mellom den nederste fjerdedelen og den andre fjerdedelen nedenfra. Med {{persons}} personer kan det ikke sies mer presist.",
@@ -7732,6 +7725,9 @@
     "boscoFlight": "Gjennomsnittlig flytid per hopp er urealistisk lang. Sjekk flytiden og antall hopp."
   },
   "variants": {
+    "lineRule": {
+      "3": "Begge føttene over linjen, innendørs"
+    },
     "stopRule": {
       "3": "Med bånd, én advarsel",
       "4": "Hver holdningsfeil teller, én korreksjon"
@@ -7742,9 +7738,6 @@
     },
     "jumpForm": {
       "3": "5 beste hopp, beste av 3 runder"
-    },
-    "lineRule": {
-      "3": "Begge føttene over linjen, innendørs"
     },
     "runDistance": {
       "1": "1,5 miles (2414 m)",

@@ -1,6 +1,6 @@
 # Auswertungsarten je Test
 
-Erzeugt mit `npm run status:auswertungen -- --stand`. Nicht von Hand ändern. Referenzstand 2026-12-23T15:00. Bedeutung und Regeln: `docs/BEWERTUNGSARCHITEKTUR.md`.
+Erzeugt mit `npm run status:auswertungen -- --stand`. Nicht von Hand ändern. Referenzstand 2026-12-23T15:30. Bedeutung und Regeln: `docs/BEWERTUNGSARCHITEKTUR.md`.
 
 - **ja**: Die App kann die Auswertung heute für mindestens eine passende Person zeigen. Es heisst nicht, dass jede Person sie bekommt.
 - **bedingt**: Quelle oder Nutzen vorhanden, eine benannte Bedingung ist offen. Bei Entwicklung und Ziel heisst es: nur aussagekräftig, wenn die Bedingung bei jeder Messung gleich ist.
@@ -20,13 +20,13 @@ Ein Test kann mehrere Arten tragen; die Spalten ergeben zusammen nicht 161.
 | Auswertungsart | ja | bedingt | nein | unzulässig |
 |---|---|---|---|---|
 | Norm | 0 | 17 | 140 | 5 |
-| Empirisch | 4 | 10 | 143 | 5 |
-| Orientierung | 20 | 27 | 110 | 5 |
+| Empirisch | 3 | 10 | 144 | 5 |
+| Orientierung | 22 | 26 | 109 | 5 |
 | Modelliert | 4 | 0 | 153 | 5 |
 | Entwicklung | 90 | 72 | 0 | 0 |
 | Ziel | 90 | 72 | 0 | 0 |
 
-Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel, kein Fremdvergleich: 137.
+Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel, kein Fremdvergleich: 136.
 
 ## Was für die bedingten Orientierungen fehlt
 
@@ -35,7 +35,7 @@ Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel,
 | Ablauf der App an die Quelle angleichen | 3 | `plank_hold`, `strength_10rm`, `multiple_jump_test` |
 | Bedingung der Quelle in der App abfragen, bis dahin kein Vergleich | 2 | `farmers_carry`, `judogi_chin_up_reps` |
 | Variante oder Angabe in der App festlegen | 13 | `sprint_10m`, `sprint_20m`, `sprint_30m`, `hand_release_push_up`, `sprint_drag_carry`, `run_2_mile`, `deadlift_3rm_aft`, `side_plank_endurance`, `ckcuest`, `isometric_mid_thigh_pull`, `shuttle_4x10m`, `illinois_agility`, `mcgill_flexor_endurance` |
-| Auskunft: Die Quelle lässt eine nötige Angabe offen | 2 | `shuttle_5_10_5`, `special_judo_fitness_test` |
+| Auskunft: Die Quelle lässt eine nötige Angabe offen | 1 | `special_judo_fitness_test` |
 | Nutzungsrechte klären | 4 | `gi_grip_hang`, `judogi_chin_up_hold`, `row_500m`, `dips_max_reps` |
 | Volltext beschaffen und lesen | 2 | `trunk_peak_torque`, `bosco_jump_60s` |
 | Rohdaten prüfen | 1 | `run_1000m` |
@@ -65,7 +65,7 @@ Keine.
 | 20 m Sprint (`sprint_20m`) | nein | nein | bedingt | nein | bedingt | bedingt |
 | 30 m Sprint (`sprint_30m`) | nein | nein | bedingt | nein | bedingt | bedingt |
 | 40 Yards Sprint (`sprint_40yd`) | nein | nein | nein | nein | bedingt | bedingt |
-| 5-10-5 Shuttle (Pro Agility) (`shuttle_5_10_5`) | nein | nein | bedingt | nein | ja | ja |
+| 5-10-5 Shuttle (Pro Agility) (`shuttle_5_10_5`) | nein | nein | ja | nein | ja | ja |
 | T-Test (`t_test_agility`) | nein | nein | ja | nein | ja | ja |
 | Countermovement Jump (`countermovement_jump`) | bedingt | nein | ja | nein | bedingt | bedingt |
 | Squat Jump (`squat_jump`) | bedingt | nein | ja | nein | bedingt | bedingt |
@@ -81,7 +81,7 @@ Keine.
 | Grace (30 Clean & Jerks) (`grace`) | nein | nein | nein | nein | ja | ja |
 | Murph (`murph`) | nein | nein | nein | nein | ja | ja |
 | Special Judo Fitness Test (`special_judo_fitness_test`) | bedingt | nein | bedingt | nein | bedingt | bedingt |
-| Griffkraft (Handdynamometer) (`grip_strength`) | bedingt | ja | nein | ja | bedingt | bedingt |
+| Griffkraft (Handdynamometer) (`grip_strength`) | bedingt | nein | ja | ja | bedingt | bedingt |
 | Hang am gestreckten Arm (`grip_hang_time`) | nein | nein | nein | nein | ja | ja |
 | Wiederholte Würfe 30 s (`repeated_throws_30s`) | nein | nein | nein | nein | ja | ja |
 | Gerade Schläge 30 s (`straight_punches_30s`) | nein | nein | nein | nein | ja | ja |
@@ -234,7 +234,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `sprint_20m` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Vorlauf 0,5 m wie App; Gruppen nach Reife (APHV), nicht Alter [10.3389/fphys.2023.1285952] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
 | `sprint_30m` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Vorlauf 0,5 m wie App; Gruppen nach Reife (APHV), nicht Alter [10.3389/fphys.2023.1285952] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
 | `sprint_40yd` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Freie Werte zum 36,58-m-Sprint stammen aus dem Football mit Drei-Punkt-Start; die App verlangt den Start aus dem Stand. Eine freie Norm mit stehendem Start wurde auch in der Gegensuche nicht gefunden. [10.3390/sports4030041] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
-| `shuttle_5_10_5` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Nutzbar wären nur 80 Jungen aus dem Eishockey; der Frauenwert gehört zu einer Teilgruppe und bleibt draussen. Den Linienabstand schreibt die Quelle nicht aus [10.3390/ijerph19158952] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
+| `shuttle_5_10_5` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 84 Personen [10.3390/children8090748] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `t_test_agility` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 33 Personen [10.1371/journal.pone.0264910] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `countermovement_jump` | bedingt: Verteilung vorhanden, gesperrt: Personenzahl zu klein oder nicht belegt; Zweifel an den Ausgangsdaten [10.1371/journal.pone.0237423, 10.5281/zenodo.18190244] | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 35 bis 502 Personen je Gruppe [10.1111/sms.70322, 10.1371/journal.pone.0237423] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
 | `squat_jump` | bedingt: Verteilung vorhanden, gesperrt: Zweifel an den Ausgangsdaten [10.5281/zenodo.18190244] | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 31 bis 34 Personen je Gruppe [10.7717/peerj.5937] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
@@ -250,7 +250,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `grace` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Selbst gemeldete Zeiten, Personenzahl je Workout fehlt [10.1186/s40798-018-0156-x] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `murph` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Die Westenfrage ist geklärt: In Carreker und Grosicki (2020, CC BY, Volltext) lief der Murph ohne Weste [10.3390/sports8070092] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `special_judo_fitness_test` | bedingt: Verteilung vorhanden, gesperrt: Personenzahl zu klein oder nicht belegt [10.3390/sports7080194] | nein: Kein geeigneter Datensatz im Bestand | bedingt: Metaanalyse geprüft; Personen können mehrfach zählen, deshalb kein Vergleich [10.3390/sports7080194] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit gleichen Wurfpartnern (Anleitung) |
-| `grip_strength` | bedingt: Verteilung vorhanden, gesperrt: Personenzahl zu klein oder nicht belegt [10.1016/j.jshs.2024.101014] | ja: Viertel und belegter Bereich in der gemessenen Gruppe, so fein wie die Gruppengrösse zulässt, 120 bis 1353 Personen je Gruppe [10.1007/s11357-021-00410-5] | nein: Nur modellierte Werte, siehe modellierte Referenz | ja: Platz zwischen den Marken eines Modells, ohne Stufe und nie als Norm, 139 bis 3339 Personen je Gruppe [10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014] | bedingt: Nur mit demselben Gerät |
+| `grip_strength` | bedingt: Verteilung vorhanden, als Orientierung gebunden; für eine Norm müssten Protokoll und Gruppe zur Quelle passen [10.1007/s11357-021-00410-5] | nein: Kein geeigneter Datensatz im Bestand | ja: Platz zwischen den Marken der Quelle, ohne Stufe, 120 bis 1353 Personen je Gruppe [10.1007/s11357-021-00410-5] | ja: Platz zwischen den Marken eines Modells, ohne Stufe und nie als Norm, 139 bis 3339 Personen je Gruppe [10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014] | bedingt: Nur mit demselben Gerät |
 | `grip_hang_time` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Keine Streckhang-Normen für Erwachsene. Vorhandenes ist gedeckelt und geschlechtsgemischt, klein oder in Wahrheit ein Beugehang [10.3390/jfmk11040400] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `repeated_throws_30s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Keine Vergleichswerte für 30 s Partnerwürfe gefunden. Gleiche Dauer nur an der Wurfpuppe: DT30 (Bai u. a. 2024, CC BY, 28 Elite-Ringerinnen) [10.5114/jhk/187855] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `straight_punches_30s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Nur zwölf Personen veröffentlicht, gezeigt wird erst ab 30; dazu eigene Vorgaben für Sack und Handschuhe [10.3390/sports12090231] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |

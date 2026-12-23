@@ -19,6 +19,7 @@ import { adviceMode } from '@/lib/adviceMode'
 import { assessQuality } from '@/domain/dataQuality'
 import { radarProfile } from '@/lib/scoring'
 import { ageAt } from '@/domain/age'
+import { isModelled } from '@/domain/referenceClass'
 import { isModelPercentile, selectForResult } from '@/domain/referenceSelection'
 import { rankShort } from '@/domain/rankDisplay'
 import { getTest } from '@/data/testCatalog'
@@ -402,7 +403,7 @@ export function ReportScreen() {
                     {candidate?.comparison.percentile != null && rankShort(candidate.comparison) ? rankShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
                     <span className="block text-[11px] text-ink-muted" data-testid={`report-group-${result.testSlug}`}>
                       {reference ? pick(reference.comparison.entry.cohortLabel, locale) : t('report.selfOnly')}
-                      {reference && !candidate && ` · ${t('report.anchorOnly')}`}
+                      {reference && !candidate && ` · ${t(isModelled(reference.comparison.entry) ? 'report.modelledOnly' : 'report.anchorOnly')}`}
                       {candidate && isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
                     </span>
                     <RuleStatusNote result={result} context={ratingContextOf(data.profile)} />

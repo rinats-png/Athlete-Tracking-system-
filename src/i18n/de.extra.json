@@ -25,7 +25,7 @@
     },
     "class": {
       "modelled": "Modellierte Referenz: Die Quelle hat diese Werte mit einem statistischen Modell berechnet, nicht direkt an den Gemessenen abgezählt. Sie sind keine Norm.",
-      "empirical": "Empirischer Vergleich: Verteilung der tatsächlich gemessenen Personen dieser Gruppe. Keine Norm und keine Note."
+      "simulated": "Modellierte Referenz: Die Quelle hat Einzelwerte aus Mittelwert und Streuung anderer Studien simuliert und daraus ein Modell gerechnet. Sie sind keine Norm."
     },
     "attempts": "Abweichende Versuchszahl: {{source}} Versuche in der Quelle, {{app}} in der App. Mehr Versuche heben den besten Wert im Schnitt leicht an."
   },
@@ -147,9 +147,7 @@
       "median": "Median {{median}} von {{max}} Punkten, {{n}} Personen",
       "note": "Reine Beobachtung dieser Gruppen: keine Norm, keine Note, kein Grenzwert und keine Aussage über Verletzungen.",
       "source": "Quelle: {{source}}",
-      "fms_iran": "Teilnehmerinnen einer nationalen Universitäts-Olympiade in Iran, im Mittel 22 Jahre. Nach 5 Minuten Aufwärmen.",
-      "fms_hockey": "Eishockeyprofis in Polen, Männer von 18 bis 38 Jahren. Vor dem Aufwärmen, Schmerz zählt 0 Punkte.",
-      "fms_students": "Sportstudentinnen in Polen, im Mittel 22 Jahre. Ohne Aufwärmen; die Quelle nennt die Zahl der Versuche nicht."
+      "fms_hockey": "Eishockeyprofis in Polen, Männer von 18 bis 38 Jahren. Vor dem Aufwärmen, Schmerz zählt 0 Punkte."
     }
   },
   "procedure": {
@@ -878,7 +876,7 @@
     "summaryGaps": "Nicht gemessen: {{axes}}. Diese Achsen fehlen im Profil dieses Termins.",
     "stillOpen": "Noch offen: {{tests}}",
     "partOf": "Teil der Diagnostik „{{title}}“",
-    "disclaimer": "KYDON ist keine medizinische Diagnostik. Die Werte beschreiben sportliche Leistung und sind weder eine Diagnose noch eine Therapieempfehlung. Die hinterlegten Referenzwerte sind vorläufige Platzhalter und noch nicht gegen eine publizierte Normstichprobe abgeglichen.",
+    "disclaimer": "KYDON ist keine medizinische Diagnostik. Die Werte beschreiben sportliche Leistung und sind weder eine Diagnose noch eine Therapieempfehlung. Die Referenzwerte stammen aus veröffentlichten Quellen oder Datenbeständen. Sie gelten nur für die dort untersuchte Gruppe und Testdurchführung und sind eine Vergleichsgrundlage, kein Grenzwert. Ohne passende Quelle gibt es keinen Normvergleich.",
     "status": {
       "planned": "Geplant",
       "in_progress": "Laufend",
@@ -935,7 +933,7 @@
     "date": "Datum",
     "method": "Zur Methode",
     "methodConfidence": "Die Belastbarkeit setzt sich zu gleichen Teilen aus Achsenabdeckung, Aktualität, Datenqualität und Messtiefe zusammen. Sie ist ungewichtet, weil sich eine Gewichtung nicht begründen liesse.",
-    "methodNorms": "Jedes Perzentil bezieht sich auf die beim Wert genannte Vergleichsgruppe. Mit ≈ gekennzeichnete Perzentile sind aus Mittelwert und Streuung der Quelle geschätzt. Perzentile verschiedener Gruppen werden nicht miteinander verrechnet.",
+    "methodNorms": "Jedes Perzentil bezieht sich auf die beim Wert genannte Vergleichsgruppe. Perzentile verschiedener Gruppen werden nicht miteinander verrechnet.",
     "methodDerived": "Abgeleitete Werte: 1RM nach Epley, VO2max nach Cooper aus der Laufdistanz. Beides sind Schätzformeln; die Streuung nimmt mit der Zahl der Wiederholungen bzw. mit unebenem Gelände zu.",
     "branding": "Bericht anpassen",
     "brandingHint": "Name und Logo für ausgedruckte Berichte.",
@@ -961,6 +959,7 @@
     "comparison": "Vergleich",
     "selfOnly": "keine Vergleichsgruppe, nur Eigenvergleich",
     "anchorOnly": "Bezugswert ohne Stufe",
+    "modelledOnly": "Modellierte Referenz ohne Stufe",
     "notMeasured": "Nicht gemessen: {{names}}. Ein fehlender Test wird nicht bewertet."
   },
   "analysis": {
@@ -1121,12 +1120,6 @@
       "4": "Oberstes Viertel innerhalb des Wettkampffelds"
     },
     "readByAi": "Werte zweimal von einer KI aus der Quelle gelesen oder gerechnet, noch nicht von einer Fachperson geprüft.",
-    "quarter": {
-      "1": "Im unteren Viertel dieser Gruppe",
-      "2": "Im zweiten Viertel von unten in dieser Gruppe",
-      "3": "Im zweiten Viertel von oben in dieser Gruppe",
-      "4": "Im oberen Viertel dieser Gruppe"
-    },
     "modelledRange": "{{range}} · modellierte Referenz",
     "quarterEdge": {
       "1": "Zwischen unterstem Viertel und zweitem Viertel von unten. Mit {{persons}} Personen lässt sich das nicht genauer sagen.",
@@ -7732,6 +7725,9 @@
     "boscoFlight": "Die mittlere Flugzeit je Sprung ist unrealistisch lang. Bitte Flugzeit und Zahl der Sprünge prüfen."
   },
   "variants": {
+    "lineRule": {
+      "3": "Beide Füsse über die Linie, in der Halle"
+    },
     "stopRule": {
       "3": "Mit Band, eine Verwarnung",
       "4": "Jeder Formfehler zählt, eine Korrektur"
@@ -7742,9 +7738,6 @@
     },
     "jumpForm": {
       "3": "5 beste Sprünge, bester von 3 Durchgängen"
-    },
-    "lineRule": {
-      "3": "Beide Füsse über die Linie, in der Halle"
     },
     "runDistance": {
       "1": "1,5 Meilen (2414 m)",
