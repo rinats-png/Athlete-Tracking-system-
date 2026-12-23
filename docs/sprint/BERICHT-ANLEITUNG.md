@@ -32,3 +32,8 @@ Ab den Betreiberentscheidungen vom 22.12. (docs/masterauftraege/06-BETREIBERENTS
 Mindestgruppengrössen; Anzahl zusätzlich nutzbarer Vergleichsgruppen; Anzahl zusätzlich auswertbarer Tests; Anzahl der tatsächlich
 eingebauten Trainingsmethoden; Stand der mathematischen Gesamtprüfung; Stand der unabhängigen Abnahmen; verbleibende P0-Fehler;
 aktualisierte Fertigstellungsprognose. Neu heisst auch strenger: verlorene Einstufungen ebenso nennen wie gewonnene.
+
+Ab den Betreiberentscheidungen vom 23.12. (docs/masterauftraege/08-BETREIBERENTSCHEIDUNGEN-2312.md) zusätzlich: Anzahl Tests mit
+wissenschaftlicher Normierung, empirischem Vergleich, Orientierungsvergleich, persönlicher Entwicklung, Zielerreichung und ohne sinnvolle
+Auswertung; Ergebnis des externen Formelvergleichs mit neuen und übereinstimmenden Befunden; tatsächlich integrierte Korrekturen; Status der
+Zahlungs- und Kontofunktionen; Fortschritt der Bewertungsarchitektur. Ein Test kann mehrere Auswertungsarten haben, die Zahlen nicht addieren.
