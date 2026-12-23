@@ -112,7 +112,8 @@ export function TestDayDetailScreen() {
   const [holdUntil, setHoldUntil] = useState(0)
   const [shownOpen, setShownOpen] = useState('')
   const [saved, setSaved] = useState('')
-  const [, redraw] = useState(0)
+  /** Zählt Erledigtes und das Verlassen des Wertfelds: beides prüft und zeichnet neu. */
+  const [checks, redraw] = useState(0)
   const navigate = useNavigate()
   const { switchAthlete } = useAppData()
   const wide = useWide()
@@ -131,11 +132,12 @@ export function TestDayDetailScreen() {
   const known = plan?.stations.find((x) => x.slug === chosenStation)
   const [meta, setMeta] = useDraftMeta(draftKeyFor(known?.slug, day?.plannedOn, day?.id))
 
-  // Gleicht der Entwurf dem, was (inzwischen) gesichert ist, ist er erledigt. Nur
-  // bei geändertem Bestand geprüft, nie mitten im Tippen.
+  // Gleicht der Entwurf dem, was (inzwischen) gesichert ist, ist er erledigt. Solange
+  // das Wertfeld den Fokus hat, bleibt alles stehen: «40» kann der Weg zu «40,5» sein.
   useEffect(() => {
     const test = chosenStation ? getTest(chosenStation) : undefined
     if (!day || !test) return
+    if (document.activeElement?.matches('[data-testid="station-entry"] input')) return
     const key = draftKeyFor(test.slug, day.plannedOn, day.id)
     for (const athlete of savedOnly(athletes, unsavedResults)) {
       const value = readDraft(key)[athlete.id]
@@ -144,11 +146,13 @@ export function TestDayDetailScreen() {
       if (athlete.id === chosenPerson) {
         setPerson(null)
         setShownOpen('')
+        // Die Karte wechselt: ein schon begonnener Tipp darf nicht die nächste Person treffen.
+        setHoldUntil(Date.now() + HOLD_MS)
       }
       redraw((n) => n + 1)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [athletes, unsavedResults, chosenStation])
+  }, [athletes, unsavedResults, chosenStation, checks])
 
   if (role !== 'coach' || !day || !plan) {
     return (
@@ -267,36 +271,44 @@ export function TestDayDetailScreen() {
             {/* Sicherheitshinweis offen vor der Eingabe, wie in Gruppentest und Kiosk. */}
             <MaxTestWarning test={test} />
             {person ? (
-              <StationEntryCard
-                key={`${current.slug}-${person.id}`}
-                draftKey={draftKey}
-                athleteId={person.id}
-                name={nameOf(person.id)}
-                stationLabel={`${t('testDay.stationN', { n: current.number })} · ${label(current.slug)}`}
-                test={test}
-                locked={stationSave.blocked(person) ? consentStatus(person) : null}
-                onGrant={() => {
-                  switchAthlete(person.id)
-                  navigate('/profil')
+              <div
+                className="contents"
+                onBlur={(e) => {
+                  // Wer die Karte mit dem Wertfeld verlässt, hat fertig getippt.
+                  if (e.target instanceof HTMLInputElement && !e.currentTarget.contains(e.relatedTarget)) redraw((n) => n + 1)
                 }}
-                method={meta.method}
-                onMethod={(m) => setMeta({ ...meta, method: m })}
-                variant={meta.variant}
-                onVariant={(changed) => setMeta({ ...meta, variant: { ...meta.variant, ...changed } })}
-                onSave={saveValue}
-                onClear={() => discardUnsaved(person.id, current.slug, day.plannedOn)}
-                holdUntil={holdUntil}
-                failed={hasUnsaved(person, current.slug, day.plannedOn, unsavedResults)}
-                existing={existing}
-                groupHref={rawFieldsOf(test) ? `/trainer/gruppentest?test=${current.slug}&tag=${day.plannedOn}&testtag=${day.id}` : undefined}
-                onAbsent={savedOnly([person], unsavedResults)[0].results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => {
-                  if (Date.now() < holdUntil || !confirmDraftLoss(day.plannedOn, day.testSlugs, person.id, day.id)) return
-                  setPerson(nextAfter(person.id))
-                  setHoldUntil(Date.now() + HOLD_MS)
-                  saveTestDay(withAttendance(day, person.id, 'absent'))
-                  requestAnimationFrame(focusEntry)
-                }}
-              />
+              >
+                <StationEntryCard
+                  key={`${current.slug}-${person.id}`}
+                  draftKey={draftKey}
+                  athleteId={person.id}
+                  name={nameOf(person.id)}
+                  stationLabel={`${t('testDay.stationN', { n: current.number })} · ${label(current.slug)}`}
+                  test={test}
+                  locked={stationSave.blocked(person) ? consentStatus(person) : null}
+                  onGrant={() => {
+                    switchAthlete(person.id)
+                    navigate('/profil')
+                  }}
+                  method={meta.method}
+                  onMethod={(m) => setMeta({ ...meta, method: m })}
+                  variant={meta.variant}
+                  onVariant={(changed) => setMeta({ ...meta, variant: { ...meta.variant, ...changed } })}
+                  onSave={saveValue}
+                  onClear={() => discardUnsaved(person.id, current.slug, day.plannedOn)}
+                  holdUntil={holdUntil}
+                  failed={hasUnsaved(person, current.slug, day.plannedOn, unsavedResults)}
+                  existing={existing}
+                  groupHref={rawFieldsOf(test) ? `/trainer/gruppentest?test=${current.slug}&tag=${day.plannedOn}&testtag=${day.id}` : undefined}
+                  onAbsent={savedOnly([person], unsavedResults)[0].results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => {
+                    if (Date.now() < holdUntil || !confirmDraftLoss(day.plannedOn, day.testSlugs, person.id, day.id)) return
+                    setPerson(nextAfter(person.id))
+                    setHoldUntil(Date.now() + HOLD_MS)
+                    saveTestDay(withAttendance(day, person.id, 'absent'))
+                    requestAnimationFrame(focusEntry)
+                  }}
+                />
+              </div>
             ) : (
               <div className="deep-card scroll-mt-24 p-5 sm:p-6" tabIndex={-1} data-testid="station-entry-done">
                 <p className="eyebrow">{t('testDay.stationN', { n: current.number })}</p>

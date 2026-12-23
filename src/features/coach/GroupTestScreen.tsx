@@ -1,7 +1,7 @@
 import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
-import { memo, useCallback, useMemo, useState, useRef } from 'react'
+import { memo, useCallback, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
@@ -14,7 +14,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { consentStatus, type ConsentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
-import { dropDraft, readDraft, readMeta, writeDraft, writeMeta, draftKeyFor } from './groupDraft'
+import { readDraft, readMeta, writeDraft, writeMeta, draftKeyFor } from './groupDraft'
 import { VariantFields } from '@/features/shared/VariantFields'
 import { variantFieldsOf } from '@/domain/testVariants'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
@@ -39,7 +39,7 @@ import { StationProgress } from './StationProgress'
 import { SyncParams } from './SyncParams'
 import { NumberHint } from './NumberHint'
 import { formatResultValue } from '@/lib/resultView'
-import type { StoredResult } from '@/lib/store/localStore'
+import type { StoredResult, StoredTestDay } from '@/lib/store/localStore'
 import { useStationSave } from './useStationSave'
 import { useSportName } from './RosterFilter'
 import { formatDate } from '@/lib/format'
@@ -113,15 +113,10 @@ export function GroupTestScreen() {
   }, [athletes, dayPlan])
   const nameOf = useAthleteNames()
   const filter = useRosterFilter(active, nameOf)
-  /** Seit dem Öffnen hier Getipptes (Schlüssel und Eintrag): nur das wandert zum anderen Testtag. */
-  const typedRef = useRef(new Set<string>())
   const setEntry = useCallback(
     (id: string, value: number | null) => {
       // Ein geleertes Feld verwirft auch den nicht gesicherten Wert.
-      if (value == null) {
-        discardUnsaved(id.split('|')[0], slug, day)
-        typedRef.current.delete(`${draftKey} ${id}`)
-      } else typedRef.current.add(`${draftKey} ${id}`)
+      if (value == null) discardUnsaved(id.split('|')[0], slug, day)
       setDraft((current) => {
         const values = { ...(current.key === draftKey ? current.values : readDraft(draftKey)), [id]: value }
         writeDraft(draftKey, values)
@@ -191,53 +186,35 @@ export function GroupTestScreen() {
   const inFilter = new Set(filter.filtered.map((a) => a.id))
   const rows = active.filter((a) => inFilter.has(a.id) || (!locked.has(a.id) && hasErrors(issuesOf(a.id))))
 
-  /** Wer nach dem Eintippen das Datum berichtigt, behält die Werte. */
-  const carryDraft = (next: string) => {
-    if (next === draftKey) return
-    if (Object.keys(readDraft(next)).length > 0) {
-      // Das Ziel hat eigene Werte: dann gelten auch dessen Verfahren und Variante.
-      const meta = readMeta(next)
-      setMethodState(meta.method)
-      setVariantState(meta.variant)
-      return
-    }
-    writeMeta(next, { method, variant })
-    if (Object.values(entries).some((v) => v != null)) {
-      // Nicht Gesichertes gehört zum berichtigten Datum, nicht mehr zum alten.
-      for (const key of Object.keys(entries)) discardUnsaved(key.split('|')[0], slug, day)
-      writeDraft(next, entries)
-      setDraft({ key: next, values: entries })
-      dropDraft(draftKey)
-    }
+  /** Entwurf, Verfahren und Variante eines Schlüssels zeigen, unverändert. */
+  const openDraft = (key: string) => {
+    setDraft({ key, values: readDraft(key) })
+    const meta = readMeta(key)
+    setMethodState(meta.method)
+    setVariantState(meta.variant)
   }
 
   /**
-   * Anderer Testtag desselben Datums: mitgenommen wird nur, was hier getippt
-   * wurde, nur bei Personen beider Tage und nur, wo dort noch keiner steht. Was der
-   * Zieltag hat (Werte, Verfahren, Variante), bleibt.
+   * Wer nach dem Eintippen das Datum berichtigt, behält die Werte. Ein Entwurf
+   * eines Testtags bleibt aber bei seinem Testtag. Mitgehen darf nur, was ohne
+   * Testtag getippt wurde: je Person als Ganzes, nur zu einem Datum ohne eigenen
+   * Entwurf und nur zusammen mit Verfahren und Variante.
    */
-  const carryToTestDay = (id: string) => {
-    const next = draftKeyFor(slug, day, id)
+  const carryDraft = (next: string, target: StoredTestDay | undefined) => {
     if (next === draftKey) return
-    const person = (key: string) => key.split('|')[0]
-    const there = dayPlans.find((p) => p.id === id)?.athleteIds ?? []
-    const target = readDraft(next)
-    const taken = new Set(Object.keys(target).map(person))
-    const moving = Object.entries(entries).filter(([key, v]) => v != null && typedRef.current.has(`${draftKey} ${key}`) && there.includes(person(key)) && dayPlan?.athleteIds.includes(person(key)) && !taken.has(person(key)))
-    const stored = readMeta(next)
-    const unset = stored.method == null && Object.keys(stored.variant).length === 0 && Object.keys(target).length === 0
-    const meta = unset && moving.length > 0 ? { method, variant } : stored
-    if (meta !== stored) writeMeta(next, meta)
-    const merged = { ...target, ...Object.fromEntries(moving) }
-    for (const [key] of moving) {
-      typedRef.current.delete(`${draftKey} ${key}`)
-      typedRef.current.add(`${next} ${key}`)
-    }
-    writeDraft(next, merged)
-    writeDraft(draftKey, Object.fromEntries(Object.entries(entries).filter(([key]) => !moving.some(([m]) => m === key))))
-    setDraft({ key: next, values: merged })
-    setMethodState(meta.method)
-    setVariantState(meta.variant)
+    if (dayPlan || Object.keys(readDraft(next)).length > 0) return openDraft(next)
+    const own = readMeta(next)
+    const chosen = own.method != null || Object.values(own.variant).some((v) => v != null)
+    const same = own.method === method && Object.keys({ ...own.variant, ...variant }).every((k) => (own.variant[k] ?? null) === (variant[k] ?? null))
+    if (target && chosen && !same) return openDraft(next)
+    writeMeta(next, { method, variant })
+    const goes = ([key, v]: [string, number | null]) => v != null && (!target || target.athleteIds.includes(key.split('|')[0]))
+    const moving = Object.fromEntries(Object.entries(entries).filter(goes))
+    // Nicht Gesichertes gehört zum berichtigten Datum, nicht mehr zum alten.
+    for (const key of Object.keys(moving)) discardUnsaved(key.split('|')[0], slug, day)
+    writeDraft(next, moving)
+    writeDraft(draftKey, Object.fromEntries(Object.entries(entries).filter(([key]) => !(key in moving))))
+    setDraft({ key: next, values: moving })
   }
 
   const save = () => {
@@ -330,7 +307,7 @@ export function GroupTestScreen() {
                   className={FIELD}
                   value={day}
                   onChange={(e) => {
-                    carryDraft(keyFor(slug, e.target.value))
+                    carryDraft(keyFor(slug, e.target.value), testDayFor(testDays, e.target.value, slug, testDayId))
                     setDay(e.target.value)
                     setWritten(null)
                   }}
@@ -342,7 +319,9 @@ export function GroupTestScreen() {
                   days={dayPlans}
                   value={dayPlan!.id}
                   onChange={(id) => {
-                    carryToTestDay(id)
+                    // Zwischen zwei Testtagen wandert nichts.
+                    openDraft(draftKeyFor(slug, day, id))
+                    setAgain(false)
                     setTestDayId(id)
                     setWritten(null)
                   }}
