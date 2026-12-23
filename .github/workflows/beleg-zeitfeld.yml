@@ -10,7 +10,7 @@ jobs:
   zeitfeld:
     name: Zeitfeld ${{ matrix.browser }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -24,7 +24,19 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: scripts/cloud/bau.sh "$PWD/dist"
-      - run: npx playwright test tests/zeitfeld.spec.ts tests/ganzzahlfelder.spec.ts tests/decimal.spec.ts tests/testtag-rettung.spec.ts --project=${{ matrix.browser }} --workers=2 --retries=0 --trace off --reporter=list
+      - run: npx playwright test tests/zeitfeld.spec.ts tests/ganzzahlfelder.spec.ts tests/decimal.spec.ts tests/testtag-rettung.spec.ts tests/nebenwerte.spec.ts --project=${{ matrix.browser }} --workers=2 --retries=0 --trace off --reporter=list
+        env:
+          KYDON_DIST: ${{ github.workspace }}/dist
+          KYDON_ALLE_BROWSER: '1'
+      # Blieb der Abgleich nach dem Neuladen einmal aus: die Rettung mehrfach, daneben als
+      # Kontrolle fremde Abgleichsfälle ohne Quarantäne.
+      - if: always()
+        run: npx playwright test tests/testtag-rettung.spec.ts -g "Abgleich" --repeat-each=8 --project=${{ matrix.browser }} --workers=2 --retries=0 --trace off --reporter=list
+        env:
+          KYDON_DIST: ${{ github.workspace }}/dist
+          KYDON_ALLE_BROWSER: '1'
+      - if: always()
+        run: npx playwright test tests/sync-besitz.spec.ts tests/sync-konflikte.spec.ts --project=${{ matrix.browser }} --workers=2 --retries=0 --trace off --reporter=list
         env:
           KYDON_DIST: ${{ github.workspace }}/dist
           KYDON_ALLE_BROWSER: '1'
