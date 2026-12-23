@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { abgleichen, anmelden, bestand, geraet, konflikte, messen, tagebuch, type Geraet } from './geraet'
 import { bestandSetzen, nachgleichen, speicher } from './handgriffe'
-import { befund, befunde, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen } from './schicht'
+import { befund, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen } from './schicht'
 import { APP, dokumente, festhalten, konto, reihen, sql, type Konto } from './stack'
 
 /**
