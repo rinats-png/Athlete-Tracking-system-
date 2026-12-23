@@ -128,8 +128,8 @@ test('Freies Training: alle Satzformen in jedem Bau; eine gespeicherte bleibt le
 
 test('Übungstexte: berichtigte Aussagen, Zahlen als eigene Vorgabe gekennzeichnet', async ({ page }) => {
   const read = (c: string) => readFileSync(new URL(`../src/data/library/exerciseTexts/${c}.json`, import.meta.url), 'utf8')
-  expect(read('BW')).toContain('Programme mit Nordic Curls senkten das Risiko in Metaanalysen um rund 51 %')
-  expect(read('BW')).not.toContain('49–51')
+  // Keine Verletzungszahlen an der Übung, auch nicht mit Studie (docs/sprint/KEINE-MEDIZIN.md).
+  expect(read('BW')).not.toMatch(/51 %|Risiko in Metaanalysen/)
   expect(read('MOB')).not.toMatch(/30 s bringen wenig|2–3 Wochen tägliche|günstigste/)
   const core = JSON.parse(read('CORE')) as Record<string, { transfer: string }>
   for (const id of ['EX_CORE_109_PALLOF_PRESS', 'EX_CORE_110_DEAD_BUG', 'EX_CORE_111_BIRD_DOG', 'EX_CORE_115_SUITCASE_CARRY']) expect(core[id].transfer, id).not.toMatch(/sicherste|einzige Übung/)

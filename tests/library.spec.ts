@@ -204,7 +204,7 @@ test.describe('Übungsdatenbank: Bildschirm', () => {
     await openDemo(page)
     const off = page.getByText('Der Trainingsplan ist in dieser Fassung nicht eingeschaltet.')
     await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('exdb-list')).toContainText('128')
+    await expect(page.getByTestId('exdb-list')).toContainText('132')
     await expect(off).toHaveCount(0)
     await page.goto('/plan/programme', { waitUntil: 'domcontentloaded' })
     await expect(off).toBeVisible()
