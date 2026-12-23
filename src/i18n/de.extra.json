@@ -30,7 +30,8 @@
       "wingate_30s": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Start noch Sitzhaltung.",
       "inverted_row_max_reps": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Tempo noch Abbruchregel.",
       "bench_press_1rm": "Ablauf nicht vollständig bekannt: Die Quelle nennt nicht, ob die Stange die Brust berühren und die Arme gestreckt sein mussten.",
-      "taaa_test": "Ablauf nicht vollständig bekannt: Die Quelle nennt nicht, ob ein Tritt beim Schlusssignal zählt."
+      "taaa_test": "Ablauf nicht vollständig bekannt: Die Quelle nennt nicht, ob ein Tritt beim Schlusssignal zählt.",
+      "squat_jump": "Ablauf nicht vollständig bekannt: Die Quelle nennt nicht, ob der beste oder der mittlere Versuch zählt."
     },
     "class": {
       "modelled": "Modellierte Referenz: Die Quelle hat diese Werte mit einem statistischen Modell berechnet, nicht direkt an den Gemessenen abgezählt. Sie sind keine Norm.",

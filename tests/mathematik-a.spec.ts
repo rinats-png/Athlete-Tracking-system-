@@ -1350,11 +1350,11 @@ test.describe('Referenzen', () => {
       expect(directionOf(e.testSlug, e.metricKey), e.id).toBe(want)
       if (e.direction) expect(e.direction, e.id).toBe(want)
     }
-    // Seit dem 23.12.2026 ohne Vergleich, weil der Ablauf nicht passt oder die Quelle eine Altersgrenze nicht nennt: genau diese neun.
+    // Seit dem 23.12.2026 ohne Vergleich, weil der Ablauf nicht passt oder die Quelle eine Altersgrenze nicht nennt: genau diese acht.
     const used = new Set(REFERENCES.map((e) => `${e.testSlug}|${e.metricKey}`))
     expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual([
       'bronco_shuttle_1200m|durationSeconds', 'farmers_carry|durationSeconds', 'fv_profile_ergometer|pmaxW', 'judogi_chin_up_reps|reps', 'lactate_step_test|thresholdSpeed',
-      'multiple_jump_test|rsi', 'squat_jump|jumpHeightCm', 'weighted_pull_up_1rm|total_load_bw', 'weighted_pull_up_1rm|total_load_kg',
+      'multiple_jump_test|rsi', 'weighted_pull_up_1rm|total_load_bw', 'weighted_pull_up_1rm|total_load_kg',
     ])
   })
 

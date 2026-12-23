@@ -52,8 +52,8 @@ const H_RUDERN_WATT = {
   en: 'Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer\'s formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting and prior fatigue not stated; the group over 18 was 21.5 years old on average. On another ergometer the comparison does not apply.',
 }
 const H_SJ = {
-  de: 'Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei.',
-  en: 'Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average. Two attempts in the source, three in the app.',
+  de: 'Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe. Das Alter (16 bis 34 Jahre) nennt die Quelle nur für alle Sportarten zusammen, verglichen wird ab 18; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei.',
+  en: 'Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, the source gives the age (16 to 34 years) only for all sports together, compared from 18; therefore only the distance to the average. Two attempts in the source, three in the app.',
 }
 const H_BEEP = {
   de: 'Die Quelle zählt nur ganz gelaufene Stufen; die App rundet deine Stufe dafür ab. Schulkinder aus einer Region, keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung.',
@@ -194,11 +194,11 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
     hinweis: H_RUDERN_WATT,
   },
   sj2_handball: {
-    name: { de: 'Handball Männer, internationales Niveau: Squat Jump', en: 'Men\'s handball, international level: squat jump' },
+    name: { de: 'Handball Männer, internationales Niveau: Squat Jump (Alter: Spanne aller Sportarten)', en: 'Men\'s handball, international level: squat jump (age: range across all sports)' },
     hinweis: H_SJ,
   },
   sj2_fussball: {
-    name: { de: 'Fussball Männer, halbprofessionell: Squat Jump', en: 'Men\'s football, semi-professional: squat jump' },
+    name: { de: 'Fussball Männer, halbprofessionell: Squat Jump (Alter: Spanne aller Sportarten)', en: 'Men\'s football, semi-professional: squat jump (age: range across all sports)' },
     hinweis: H_SJ,
   },
   beep_galicien: {

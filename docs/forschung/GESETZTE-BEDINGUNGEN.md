@@ -7,7 +7,7 @@ Geprüft sind alle 135 Gruppen des Bestands, 753 Einträge. Der Wortlaut der Que
 ## A. Altersgrenze gesetzt, Quelle nennt sie nicht
 
 Seit Commit 34b93e03 ohne Vergleich. **Entschieden am 23.12.2026 (Urteil Wissenschaft 1, Weitergabe durch die Koordination): Gruppe A bleibt gesperrt.** Die Regel «Mittel ± 2 SD» trägt nicht.
-`sj2_handball` und `sj2_fussball` gelten als abgeleitet («Spanne aller Sportarten»: Die Quelle nennt 16 bis 34 für alle Männer zusammen) und bleiben ebenfalls ohne Vergleich.
+`sj2_handball` und `sj2_fussball` gehören nach dem Urteil zu Teil B und vergleichen seit T18:30 wieder.
 
 | Test | Gruppe | Quelle | Die Quelle nennt | KYDON hat gesetzt | Vergleiche | Danach am Test noch |
 |---|---|---|---|---|---|---|
@@ -21,10 +21,8 @@ Seit Commit 34b93e03 ohne Vergleich. **Entschieden am 23.12.2026 (Urteil Wissens
 | `multiple_jump_test` | `sprung105_drei_durchgaenge` | 10.3390/sports14110482 | ab 18 Jahren, im Mittel 37 Jahre, SD 8 bis 11 | bis 60 | 2 | keiner |
 | `wingate_30s` | `wingate_fussball_erw` | 10.3389/fphys.2018.01619 | ≥ 22 Jahre | bis 39 | 1 | 9 |
 | `row_2000m` | `rudern_regatta` | 10.3390/jfmk11010039 | über 18 Jahre | bis 39 (nur Gruppe ab 19) | 1 | 4 |
-| `squat_jump` | `sj2_handball` | 10.7717/peerj.5937 | 23,5 ± 5,2 Jahre (16–34), alle Sportarten zusammen | 16–34 auf diese Sportart übertragen | 1 | keiner |
-| `squat_jump` | `sj2_fussball` | 10.7717/peerj.5937 | 23,5 ± 5,2 Jahre (16–34), alle Sportarten zusammen | 16–34 auf diese Sportart übertragen | 1 | keiner |
 
-Zusammen 21 Vergleiche. Sieben Tests verlieren damit ihren einzigen Fremdvergleich; nutzbar sind 21 statt 28 Tests. Wird nur der 2,4-km-Lauf zurückgezogen, bleiben 27.
+Zusammen waren es 21 Vergleiche; Squat Jump (2) ist seit T18:30 wieder frei. Sechs Tests bleiben ohne ihren einzigen Fremdvergleich.
 
 **Berichtigung `wingate_fussball_erw`:** Die Obergrenze 39 ist nicht von KYDON gesetzt. Zusammenfassung und Schlussfolgerung der Quelle nennen «a single adult age group (22–39 years old)», nur die Tabelle schreibt «≥ 22». Unsere erste Lesung hatte das übersehen. Die Gruppe gehört damit nicht unter A. Sie bleibt gesperrt, bis jemand anderes die Stelle gegengelesen hat.
 
@@ -38,6 +36,7 @@ Zulässige Ableitungen stehen im Bestand unter `alter.abgeleitet`, weder als ged
 | `vo2max_ergospirometry` | `vo2_laufband_70` | 10.1371/journal.pone.0064319 | 70+; Stichprobe 20 bis 90 Jahre | 70–90 | bleibt, abgeleitet; Hinweis zur Altersverteilung (2 Vergleiche) |
 | `cooper_12min` | `cooper_finnland_anteile` | 10.1007/s10266-022-00717-5 | Jahrgänge 1990 bis 1992, gemessen 2011 | 18–21 | bleibt, abgeleitet (1) |
 | `cooper_12min` | `cooper_finnland` | 10.3389/fpubh.2017.00206 | 17,5 bis 24,8 Jahre | ab 18 statt 17,5; bis 24 | bleibt; engere Spanne innerhalb der gedruckten (1) |
+| `squat_jump` | `sj2_handball`, `sj2_fussball` | 10.7717/peerj.5937 | 23,5 ± 5,2 Jahre (16–34), alle Sportarten zusammen | 18–34, im Namen «Spanne aller Sportarten» | nur Orientierung, nur Erwachsene (2) |
 | `standing_broad_jump` | `sprung_handball` | 10.3390/jfmk11030250 | U11, U13, U15 ohne Stichtag | 9–10, 11–12, 13–14 | **ruht seit T18:00** (6 Vergleiche) |
 
 ## C. Alter gesetzt, aber schon aus anderem Grund ohne Vergleich
@@ -61,6 +60,7 @@ Entscheidung der Koordination vom 23.12.2026: Die Vergleiche bleiben, nur als Or
 
 | Test | Gruppe | Nicht genannt | Vergleiche |
 |---|---|---|---|
+| `squat_jump` | `sj2_handball`, `sj2_fussball` | ob der beste oder der mittlere Versuch zählt | 2 |
 | `cooper_12min` | `cooper_finnland` | Ablauf und Ort des Laufs kaum beschrieben | 1 |
 | `cooper_12min` | `cooper_finnland_anteile` | Ablauf und Ort des Laufs kaum beschrieben | 1 |
 | `vertical_jump_reach` | `reichhoehe_norwegen` | Zahl der Versuche, Wertung, Armschwung | 8 |

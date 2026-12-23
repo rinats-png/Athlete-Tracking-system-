@@ -25,7 +25,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.18'
+const VERSION = 'forschung.19'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -726,7 +726,8 @@ function squatJump() {
       methoden: ['optical_system'], vorgaben: { holdSeconds: 2 },
       messverfahren: 'Squat Jump aus etwa 90° Kniebeugung, etwa 2 s gehalten, Hände an den Hüften, ohne Zusatzlast', geraet: 'Optische Messung (OptoJump Next)',
       bereich: 'Sportler verschiedener Sportarten und Niveaus',
-      alter: { min: 16, max: 34, angabeQuelle: '23,5 ± 5,2 Jahre (16–34), alle Sportarten zusammen', annahme: 'Die Altersspanne gilt für alle Männer der Studie, nicht für die einzelne Sportart.' },
+      // Nur Erwachsene (Urteil Wissenschaft 1, 23.12.2026): Wie viele der 16- und 17-Jährigen aus dieser Sportart kommen, ist offen.
+      alter: { min: 18, max: 34, angabeQuelle: '23,5 ± 5,2 Jahre (16–34), alle Sportarten zusammen', abgeleitet: 'Spanne aller Sportarten der Studie, nicht der einzelnen; verglichen wird erst ab 18 Jahren.' },
       geschlecht: 'male',
       statistik: mittelSd('Mittelwert und Standardabweichung, Meter in Zentimeter umgerechnet', inCm('mean'), inCm('sd')),
       n: beide(`Jiménez ${kurz} n`, e('mean').n, b('mean').n), nBedeutung: 'Personen der Sportart und des Niveaus', qualitaet: 'C',

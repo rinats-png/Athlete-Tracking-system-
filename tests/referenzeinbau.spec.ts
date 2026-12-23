@@ -323,13 +323,20 @@ test.describe('Gruppe C: Sprung und Wurf', () => {
     ])
   })
 
-  test('Squat Jump: Altersspanne je Sportart nicht genannt, deshalb kein Vergleich; die alte Fassung bleibt nachrechenbar', () => {
+  test('Squat Jump: nur Erwachsene, nur Orientierung; im Namen steht, dass die Altersspanne für alle Sportarten gilt', () => {
     const optisch = { method: 'optical_system', protocolVersion: '1.0' } as const
     for (const [sportart, niveau] of [['handball', 'elite'], ['football', 'competitive']] as const) {
-      const sel = selectReferences('squat_jump', { jumpHeightCm: 38.5, holdSeconds: 2 }, person(sportart, niveau, 24, optisch))
-      expect([sel.all, sel.gap], sportart).toEqual([[], 'age_open'])
+      const bei = (alter: number) => selectReferences('squat_jump', { jumpHeightCm: 38.5, holdSeconds: 2 }, person(sportart, niveau, alter, optisch))
+      for (const alter of [18, 24, 34]) {
+        const sel = bei(alter)
+        expect([sel.all.map((c) => c.ruleId), sel.primary, sel.gap], `${sportart} ${alter}`).toEqual([[`sj2-jimenez-${sportart}-male`], null, sel.gap])
+        expect(sel.all[0].comparison.entry).toMatchObject({ orientationOnly: true, method: 'mean' })
+        expect(sel.all[0].comparison.entry.cohortLabel.de).toContain('Spanne aller Sportarten')
+      }
+      for (const alter of [16, 17, 35]) expect(bei(alter).all, `${sportart} ${alter}`).toEqual([])
+      expect(REFERENZBASIS.eintraege.find((e) => e.id === `sj2-jimenez-${sportart}-male`)!.alter).toMatchObject({ annahme: null, abgeleitet: expect.stringContaining('aller Sportarten') })
     }
-    expect(referenceAt('sj2-jimenez-handball-male', '2026-12-23T16:00', REFERENCES)?.mean).toBe(35)
+    expect(referenceAt('sj2-jimenez-handball-male', '2026-12-23T16:00', REFERENCES)).toMatchObject({ mean: 35, ageMin: 16 })
   })
 
   test('Medizinballwurf: 2 kg, Basketball 13 bis 15', () => {

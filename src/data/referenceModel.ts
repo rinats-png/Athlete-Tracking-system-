@@ -315,8 +315,9 @@ export interface WithdrawnReference {
  *   2026-12-23T18:00  Handball-Sprung U11 bis U15 ohne Fremdvergleich (kein Stichtag); Name und Hinweise bei 5-10-5, 10RM und VO2max 70+.
  *                     Reihenfolge aus T17:00 gilt nur noch beim Cooper-Test; T17:00 und T17:30 waren Zwischenstände auf einem
  *                     Arbeitszweig und wurden nie ausgeliefert.
+ *   2026-12-23T18:30  Squat Jump (Handball, Fussball) wieder als Orientierung, nur 18 bis 34 Jahre, als «Spanne aller Sportarten» benannt.
  */
-export const REFERENCE_VERSION = '2026-12-23T18:00'
+export const REFERENCE_VERSION = '2026-12-23T18:30'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

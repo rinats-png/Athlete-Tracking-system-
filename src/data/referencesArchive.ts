@@ -134,12 +134,26 @@ const HINWEISE: ArchivedReference[] = [
   })),
 ].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T16:00', entry }))
 
+/** Squat Jump: bis T16:30 ab 16 Jahren und ohne den Vermerk, dass die Spanne für alle Sportarten gilt. */
+function squatJumpVorher(entry: ReferenceEntry): ReferenceEntry {
+  return {
+    ...entry,
+    ageMin: 16,
+    cohortLabel: { de: entry.cohortLabel.de.replace(' (Alter: Spanne aller Sportarten)', ''), en: entry.cohortLabel.en.replace(' (age: range across all sports)', '') },
+    protocolNote: {
+      de: entry.protocolNote!.de.replace('Kleine Gruppe. Das Alter (16 bis 34 Jahre) nennt die Quelle nur für alle Sportarten zusammen, verglichen wird ab 18;', 'Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren;'),
+      en: entry.protocolNote!.en.replace('the source gives the age (16 to 34 years) only for all sports together, compared from 18;', 'age given only as a range of 16 to 34 years;'),
+    },
+  }
+}
+
 /** Seither ohne Fremdvergleich, weil die Quelle eine Altersgrenze nicht nennt (`alterAngenommen`). */
 const ALTER_OFFEN: ArchivedReference[] = [
   ...frueherAngebunden(['wingate_fussball_erw']).map((entry) => ({ from: '2026-12-23T16:00', entry })),
   ...frueherAngebunden(['lauf24_singapur', 'sprung105_drei_durchgaenge']).map((entry) => ({ from: '2026-12-23T15:30', entry })),
   ...[
-    ...frueherAngebunden(['fv_ergometer_marathon', 'fv_ergometer_fussball', 'laktat_dmax_kader', 'laktat4_fussball', 'klimmzug1rm_polizei', 'bronco_super_rugby', 'sj2_fussball', 'sj2_handball']),
+    ...frueherAngebunden(['fv_ergometer_marathon', 'fv_ergometer_fussball', 'laktat_dmax_kader', 'laktat4_fussball', 'klimmzug1rm_polizei', 'bronco_super_rugby']),
+    ...frueherAngebunden(['sj2_fussball', 'sj2_handball'], 'mittelwert').map(squatJumpVorher),
     ...frueherAngebunden(['rudern_regatta'], 'mittelwert').filter((entry) => entry.ageMin === 19),
   ].map((entry) => ({ from: '2026-12-22T23:30', entry })),
 ].map((x) => ({ ...x, until: '2026-12-23T16:30' }))

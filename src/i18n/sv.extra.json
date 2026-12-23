@@ -30,7 +30,8 @@
       "wingate_30s": "Utförandet är inte helt känt: källan anger varken start eller sittställning.",
       "inverted_row_max_reps": "Utförandet är inte helt känt: källan anger varken tempo eller stoppregel.",
       "bench_press_1rm": "Utförandet är inte helt känt: källan anger inte om stången skulle röra bröstet och armarna vara raka.",
-      "taaa_test": "Utförandet är inte helt känt: källan anger inte om en spark vid slutsignalen räknas."
+      "taaa_test": "Utförandet är inte helt känt: källan anger inte om en spark vid slutsignalen räknas.",
+      "squat_jump": "Utförandet är inte helt känt: Källan anger inte om det bästa eller det genomsnittliga försöket räknas."
     },
     "class": {
       "modelled": "Modellerad referens: källan har beräknat värdena med en statistisk modell och inte räknat dem direkt bland de uppmätta personerna. De är ingen norm.",

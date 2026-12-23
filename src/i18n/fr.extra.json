@@ -30,7 +30,8 @@
       "wingate_30s": "Protocole incomplètement connu : la source n’indique ni le départ ni la position assise.",
       "inverted_row_max_reps": "Protocole incomplètement connu : la source n’indique ni le rythme ni la règle d’arrêt.",
       "bench_press_1rm": "Protocole incomplètement connu : la source n’indique pas si la barre devait toucher la poitrine et les bras être tendus.",
-      "taaa_test": "Protocole incomplètement connu : la source n’indique pas si un coup de pied au signal final compte."
+      "taaa_test": "Protocole incomplètement connu : la source n’indique pas si un coup de pied au signal final compte.",
+      "squat_jump": "Protocole incomplètement connu : La source n’indique pas si le meilleur essai ou la moyenne compte."
     },
     "class": {
       "modelled": "Référence modélisée : la source a calculé ces valeurs avec un modèle statistique, sans les compter directement sur les personnes mesurées. Ce n’est pas une norme.",

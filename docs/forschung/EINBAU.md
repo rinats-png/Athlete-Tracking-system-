@@ -459,7 +459,7 @@ Nennt die Quelle eine Altersgrenze nicht, vergleicht die App nicht. Messung, Var
 | `klimmzug1rm_polizei` | gesetzt | kein Alter |
 | `sprung105_drei_durchgaenge` | bis 60 | ab 18 |
 | `bronco_super_rugby` | 18–35 | Mittel je Position |
-| `sj2_fussball`, `sj2_handball` | 16–34 | Spanne nur für alle Männer der Studie, nicht je Sportart |
+| `sj2_fussball`, `sj2_handball` | 16–34 | Spanne nur für alle Männer der Studie, nicht je Sportart (seit T18:30 wieder als Orientierung, 18–34) |
 | `wingate_fussball_erw` | 22–39 | keine obere Grenze |
 | `rudern_regatta`, nur Männer ab 19 | 19–39 | keine obere Grenze |
 

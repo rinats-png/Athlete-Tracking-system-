@@ -344,7 +344,8 @@ test.describe('Bestand', () => {
     }
     // Schweigt die Quelle laut Hinweis zum Ablauf, steht der Satz auch sichtbar da (Ausnahmen: anderes Thema des Hinweises).
     const offen = REFERENCES.filter((e) => /(nennt|sagt|beschreibt) die Quelle (nicht|kaum)/.test(e.protocolNote?.de ?? '') && !protocolDeviationKey(e))
-    expect([...new Set(offen.map((e) => e.testSlug))]).toEqual([])
+    // VO₂max ab 70: Der Satz betrifft die Altersverteilung, nicht den Ablauf.
+    expect([...new Set(offen.map((e) => e.id))].sort()).toEqual(['vo2max-hunt3-female-70plus', 'vo2max-hunt3-male-70plus'])
   })
 
   test('zugeordnetes Leistungsniveau: nur zur Orientierung', () => {

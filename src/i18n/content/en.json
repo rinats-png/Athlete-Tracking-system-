@@ -8507,6 +8507,10 @@
     "en": "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average. Two attempts in the source, three in the app.",
     "de": "Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei."
   },
+  "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, the source gives the age (16 to 34 years) only for all sports together, compared from 18; therefore only the distance to the average. Two attempts in the source, three in the app.": {
+    "en": "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, the source gives the age (16 to 34 years) only for all sports together, compared from 18; therefore only the distance to the average. Two attempts in the source, three in the app.",
+    "de": "Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe. Das Alter (16 bis 34 Jahre) nennt die Quelle nur für alle Sportarten zusammen, verglichen wird ab 18; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei."
+  },
   "The source counts only completed levels; the app rounds your level down for this. Schoolchildren from one region, not a random sample. The percentile is therefore for orientation only.": {
     "en": "The source counts only completed levels; the app rounds your level down for this. Schoolchildren from one region, not a random sample. The percentile is therefore for orientation only.",
     "de": "Die Quelle zählt nur ganz gelaufene Stufen; die App rundet deine Stufe dafür ab. Schulkinder aus einer Region, keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung."
@@ -8583,9 +8587,17 @@
     "en": "Men's handball, international level: squat jump",
     "de": "Handball Männer, internationales Niveau: Squat Jump"
   },
+  "Men's handball, international level: squat jump (age: range across all sports)": {
+    "en": "Men's handball, international level: squat jump (age: range across all sports)",
+    "de": "Handball Männer, internationales Niveau: Squat Jump (Alter: Spanne aller Sportarten)"
+  },
   "Men's football, semi-professional: squat jump": {
     "en": "Men's football, semi-professional: squat jump",
     "de": "Fussball Männer, halbprofessionell: Squat Jump"
+  },
+  "Men's football, semi-professional: squat jump (age: range across all sports)": {
+    "en": "Men's football, semi-professional: squat jump (age: range across all sports)",
+    "de": "Fussball Männer, halbprofessionell: Squat Jump (Alter: Spanne aller Sportarten)"
   },
   "Schoolchildren in Galicia, Spain": {
     "en": "Schoolchildren in Galicia, Spain",

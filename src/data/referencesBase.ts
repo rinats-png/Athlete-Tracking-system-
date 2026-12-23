@@ -98,8 +98,8 @@ export const BINDUNG: Record<string, Bindung> = {
   rudern_ungarn: 'mittel_orientierung',
   rudern_regatta: 'mittel_orientierung',
   // Jiménez-Reyes et al. 2018: 2 s Haltezeit, optisch; nur Mittelwert und Streuung.
-  sj2_handball: 'mittelwert',
-  sj2_fussball: 'mittelwert',
+  sj2_handball: 'mittel_orientierung',
+  sj2_fussball: 'mittel_orientierung',
   // Iglesias-Soler et al. 2021 (DAFIS): keine Zufallsauswahl.
   beep_galicien: 'orientierung',
   // Ramos et al. 2021 und Nowak et al. 2024: zwei statt drei Versuche, Messpunkt offen.

@@ -30,7 +30,8 @@
       "wingate_30s": "Procedimiento no del todo conocido: la fuente no indica la salida ni la posición en el sillín.",
       "inverted_row_max_reps": "Procedimiento no del todo conocido: la fuente no indica el ritmo ni la regla de parada.",
       "bench_press_1rm": "Procedimiento no del todo conocido: la fuente no indica si la barra debía tocar el pecho y los brazos quedar extendidos.",
-      "taaa_test": "Procedimiento no del todo conocido: la fuente no indica si cuenta una patada en la señal final."
+      "taaa_test": "Procedimiento no del todo conocido: la fuente no indica si cuenta una patada en la señal final.",
+      "squat_jump": "Procedimiento no del todo conocido: La fuente no indica si cuenta el mejor intento o la media."
     },
     "class": {
       "modelled": "Referencia modelada: la fuente calculó estos valores con un modelo estadístico, no los contó directamente en las personas medidas. No son una norma.",

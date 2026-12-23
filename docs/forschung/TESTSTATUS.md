@@ -1,18 +1,18 @@
 # Status je Test: wissenschaftlicher Fremdvergleich
 
-Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-23T18:00.
+Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-23T18:30.
 
 | Status | Tests |
 |---|---|
-| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 21 |
-| zusätzliche Testvariante möglich | 27 |
+| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 22 |
+| zusätzliche Testvariante möglich | 26 |
 | Quelle gefunden, aber nicht ausreichend geprüft | 21 |
 | Quelle vorhanden, Protokoll abweichend | 59 |
 | Nutzungsstatus ungeklärt | 14 |
 | keine Quelle gefunden | 20 |
 | **Summe** | **162** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 9 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 12 nur den Abstand zum Gruppenmittel.
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 9 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 13 nur den Abstand zum Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
@@ -25,6 +25,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `shuttle_5_10_5` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/children8090748 | Nur Gruppenmittel für w 12–20 J. (volleyball) | – |
 | `t_test_agility` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1371/journal.pone.0264910 | Nur Gruppenmittel für m 18–35 J. (taekwondo) | – |
 | `countermovement_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1111/sms.70322, 10.1371/journal.pone.0237423 | Nur Gruppenmittel für m+w 21–55 J.; m+w 12–15 J. | – |
+| `squat_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.7717/peerj.5937 | Nur Gruppenmittel für m 18–34 J. (football); m 18–34 J. (handball) | – |
 | `vertical_jump_reach` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Gruppenmittel für m+w 30–64 J. | – |
 | `pull_up_max_reps` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-021-04784-4 | Nur Orientierung für m+w 17–21 J. | – |
 | `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s11357-021-00410-5, 10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014 | Nur Orientierung für m+w 18–79 J.; m+w genau 5, 10, 15 J.; m+w 25–79 J. | – |
@@ -40,7 +41,6 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `clean_and_jerk_1rm` | zusätzliche Testvariante möglich | 10.47206/ijsc.v4i1.252 | WM-Ergebnisse je Lift nach Gewichtsklasse; bräuchte die Variante «Wettkampfergebnis», und die Klassen der Quelle (2018–2023) gelten nicht mehr | – |
 | `snatch_1rm` | zusätzliche Testvariante möglich | 10.47206/ijsc.v4i1.252 | WM-Ergebnisse je Lift nach Gewichtsklasse; bräuchte die Variante «Wettkampfergebnis», und die Klassen der Quelle (2018–2023) gelten nicht mehr | – |
 | `illinois_agility` | zusätzliche Testvariante möglich | 10.3390/su14116548 | Feld, Laufweg und Bauchlage der US-Feuerwehranwärter-Tabelle (CC BY) stimmen mit der App überein. Die Zeit läuft dort aber ab der ersten Bewegung, nicht ab dem Kommando; die App legt den Zeitstart nicht fest. Höchstens Orientierung: Männer und Frauen in gemeinsamen Zeitbändern, Personenzahl ungeklärt, nur Handzeit. | – |
-| `squat_jump` | zusätzliche Testvariante möglich | 10.7717/peerj.5937 | Fussball und Handball: Die Quelle nennt die Altersspanne nur für alle Männer zusammen, nicht je Sportart. Messung und eigener Verlauf bleiben, der Fremdvergleich ruht | – |
 | `weighted_pull_up_1rm` | zusätzliche Testvariante möglich | 10.1186/s13102-022-00502-5 | Spezialpolizei (47 Männer): Die Quelle nennt kein Alter. Messung und eigener Verlauf bleiben, der Fremdvergleich ruht | – |
 | `run_1_5_mile` | zusätzliche Testvariante möglich | 10.3389/fpubh.2023.1076065 | Variante 2,4 km (Singapur): Die Quelle nennt für den Lauf keine Altersgrenzen. Messung und eigener Verlauf bleiben, der Fremdvergleich ruht | – |
 | `lactate_step_test` | zusätzliche Testvariante möglich | 10.3389/fphys.2019.00886 | Fussball ohne obere, Nachwuchskader ohne untere Altersgrenze in der Quelle. Messung und eigener Verlauf bleiben, der Fremdvergleich ruht | – |

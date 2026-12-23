@@ -30,7 +30,8 @@
       "wingate_30s": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken start eller siddestilling.",
       "inverted_row_max_reps": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken tempo eller stopregel.",
       "bench_press_1rm": "Udførelsen er ikke fuldt kendt: kilden oplyser ikke, om stangen skulle røre brystet og armene være strakte.",
-      "taaa_test": "Udførelsen er ikke fuldt kendt: kilden oplyser ikke, om et spark ved slutsignalet tæller."
+      "taaa_test": "Udførelsen er ikke fuldt kendt: kilden oplyser ikke, om et spark ved slutsignalet tæller.",
+      "squat_jump": "Udførelsen er ikke fuldt kendt: Kilden angiver ikke, om det bedste eller det gennemsnitlige forsøg tæller."
     },
     "class": {
       "modelled": "Modelleret reference: kilden har beregnet værdierne med en statistisk model og ikke talt dem direkte blandt de målte personer. De er ikke en norm.",

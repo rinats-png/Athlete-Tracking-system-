@@ -30,7 +30,8 @@
       "wingate_30s": "Procedure not fully known: the source does not state the start or the riding position.",
       "inverted_row_max_reps": "Procedure not fully known: the source does not state the pace or the stopping rule.",
       "bench_press_1rm": "Procedure not fully known: the source does not state whether the bar had to touch the chest and the arms had to be straight.",
-      "taaa_test": "Procedure not fully known: the source does not state whether a kick at the final signal counts."
+      "taaa_test": "Procedure not fully known: the source does not state whether a kick at the final signal counts.",
+      "squat_jump": "Procedure not fully known: The source does not state whether the best or the average attempt counts."
     },
     "class": {
       "modelled": "Modelled reference: the source calculated these values with a statistical model and did not count them directly from the people measured. They are not a norm.",

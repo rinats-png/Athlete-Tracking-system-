@@ -30,7 +30,8 @@
       "wingate_30s": "Uitvoering niet volledig bekend: de bron vermeldt geen startwijze en geen zithouding.",
       "inverted_row_max_reps": "Uitvoering niet volledig bekend: de bron vermeldt geen tempo en geen stopregel.",
       "bench_press_1rm": "Uitvoering niet volledig bekend: de bron vermeldt niet of de stang de borst moest raken en de armen gestrekt moesten zijn.",
-      "taaa_test": "Uitvoering niet volledig bekend: de bron vermeldt niet of een trap bij het eindsignaal telt."
+      "taaa_test": "Uitvoering niet volledig bekend: de bron vermeldt niet of een trap bij het eindsignaal telt.",
+      "squat_jump": "Uitvoering niet volledig bekend: De bron noemt niet of de beste of de gemiddelde poging telt."
     },
     "class": {
       "modelled": "Gemodelleerde referentie: de bron heeft deze waarden met een statistisch model berekend en niet rechtstreeks geteld bij de gemeten personen. Het is geen norm.",

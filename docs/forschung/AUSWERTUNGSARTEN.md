@@ -1,6 +1,6 @@
 # Auswertungsarten je Test
 
-Erzeugt mit `npm run status:auswertungen -- --stand`. Nicht von Hand ändern. Referenzstand 2026-12-23T18:00. Bedeutung und Regeln: `docs/BEWERTUNGSARCHITEKTUR.md`.
+Erzeugt mit `npm run status:auswertungen -- --stand`. Nicht von Hand ändern. Referenzstand 2026-12-23T18:30. Bedeutung und Regeln: `docs/BEWERTUNGSARCHITEKTUR.md`.
 
 - **ja**: Die App kann die Auswertung heute für mindestens eine passende Person zeigen. Es heisst nicht, dass jede Person sie bekommt.
 - **bedingt**: Quelle oder Nutzen vorhanden, eine benannte Bedingung ist offen. Bei Entwicklung und Ziel heisst es: nur aussagekräftig, wenn die Bedingung bei jeder Messung gleich ist.
@@ -21,12 +21,12 @@ Ein Test kann mehrere Arten tragen; die Spalten ergeben zusammen nicht 161.
 |---|---|---|---|---|
 | Norm | 0 | 18 | 139 | 5 |
 | Empirisch | 3 | 10 | 144 | 5 |
-| Orientierung | 17 | 32 | 108 | 5 |
+| Orientierung | 18 | 31 | 108 | 5 |
 | Modelliert | 3 | 0 | 154 | 5 |
 | Entwicklung | 90 | 72 | 0 | 0 |
 | Ziel | 90 | 72 | 0 | 0 |
 
-Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel, kein Fremdvergleich: 142.
+Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel, kein Fremdvergleich: 141.
 
 ## Was für die bedingten Orientierungen fehlt
 
@@ -35,7 +35,7 @@ Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel,
 | Ablauf der App an die Quelle angleichen | 3 | `plank_hold`, `strength_10rm`, `multiple_jump_test` |
 | Bedingung der Quelle in der App abfragen, bis dahin kein Vergleich | 2 | `farmers_carry`, `judogi_chin_up_reps` |
 | Variante oder Angabe in der App festlegen | 13 | `sprint_10m`, `sprint_20m`, `sprint_30m`, `hand_release_push_up`, `sprint_drag_carry`, `run_2_mile`, `deadlift_3rm_aft`, `side_plank_endurance`, `ckcuest`, `isometric_mid_thigh_pull`, `shuttle_4x10m`, `illinois_agility`, `mcgill_flexor_endurance` |
-| Auskunft: Die Quelle lässt eine nötige Angabe offen | 7 | `run_1_5_mile`, `squat_jump`, `weighted_pull_up_1rm`, `lactate_step_test`, `fv_profile_ergometer`, `bronco_shuttle_1200m`, `special_judo_fitness_test` |
+| Auskunft: Die Quelle lässt eine nötige Angabe offen | 6 | `run_1_5_mile`, `weighted_pull_up_1rm`, `lactate_step_test`, `fv_profile_ergometer`, `bronco_shuttle_1200m`, `special_judo_fitness_test` |
 | Nutzungsrechte klären | 4 | `gi_grip_hang`, `judogi_chin_up_hold`, `row_500m`, `dips_max_reps` |
 | Volltext beschaffen und lesen | 2 | `trunk_peak_torque`, `bosco_jump_60s` |
 | Rohdaten prüfen | 1 | `run_1000m` |
@@ -68,7 +68,7 @@ Keine.
 | 5-10-5 Shuttle (Pro Agility) (`shuttle_5_10_5`) | nein | nein | ja | nein | ja | ja |
 | T-Test (`t_test_agility`) | nein | nein | ja | nein | ja | ja |
 | Countermovement Jump (`countermovement_jump`) | bedingt | nein | ja | nein | bedingt | bedingt |
-| Squat Jump (`squat_jump`) | bedingt | nein | bedingt | nein | bedingt | bedingt |
+| Squat Jump (`squat_jump`) | bedingt | nein | ja | nein | bedingt | bedingt |
 | Vertikalsprung (Reichhöhe) (`vertical_jump_reach`) | nein | nein | ja | nein | bedingt | bedingt |
 | Wiederholungssprünge 15 s (`repeated_jump_15s`) | nein | nein | nein | nein | ja | ja |
 | Schulterdrücken (Overhead Press) (`overhead_press_1rm`) | nein | nein | nein | nein | ja | ja |
@@ -237,7 +237,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `shuttle_5_10_5` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 84 Personen [10.3390/children8090748] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `t_test_agility` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 33 Personen [10.1371/journal.pone.0264910] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `countermovement_jump` | bedingt: Verteilung vorhanden, gesperrt: Personenzahl zu klein oder nicht belegt; Zweifel an den Ausgangsdaten [10.1371/journal.pone.0237423, 10.5281/zenodo.18190244] | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 35 bis 502 Personen je Gruppe [10.1111/sms.70322, 10.1371/journal.pone.0237423] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
-| `squat_jump` | bedingt: Verteilung vorhanden, gesperrt: Zweifel an den Ausgangsdaten [10.5281/zenodo.18190244] | nein: Kein geeigneter Datensatz im Bestand | bedingt: Fussball und Handball: Die Quelle nennt die Altersspanne nur für alle Männer zusammen, nicht je Sportart. Messung und eigener Verlauf bleiben, der Fremdvergleich ruht [10.7717/peerj.5937] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
+| `squat_jump` | bedingt: Verteilung vorhanden, gesperrt: Zweifel an den Ausgangsdaten [10.5281/zenodo.18190244] | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 31 bis 34 Personen je Gruppe [10.7717/peerj.5937] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
 | `vertical_jump_reach` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 30 bis 84 Personen je Gruppe. Zahl der Versuche, Wertung und Armschwung nennt die Quelle nicht [10.1186/s13102-016-0059-4] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
 | `repeated_jump_15s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Freie Perzentile der Sprunghöhe im 15-s-Test gibt es nur für spanische Skirennkinder von 11 bis 14 Jahren (8 Mädchen, 20 Jungen). Handhaltung und Bildung der Sprunghöhe sind nicht angegeben [10.24310/JPEHMjpehm.v1i2.6394] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `overhead_press_1rm` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Nur Kurzfassung lesbar, keine offene Lizenz [10.1177/17479541211020452] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |

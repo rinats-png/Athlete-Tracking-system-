@@ -25,6 +25,7 @@ export const PROTOCOL_DEVIATIONS: readonly { test: string; source: string; key: 
   { test: 'wingate_30s', source: '10.3389/fphys.2018.01619', key: 'wingate_30s', assumed: true },
   { test: 'inverted_row_max_reps', source: 'NCHS Data Brief', key: 'inverted_row_max_reps', assumed: true },
   { test: 'bench_press_1rm', source: '10.3390/jcm15135176', key: 'bench_press_1rm', assumed: true },
+  { test: 'squat_jump', source: '10.7717/peerj.5937', key: 'squat_jump', assumed: true },
   { test: 'taaa_test', source: '10.1371/journal.pone.0264910', key: 'taaa_test', assumed: true },
 ]
 
