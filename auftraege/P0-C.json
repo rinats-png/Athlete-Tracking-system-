@@ -40,7 +40,8 @@
   "tests/sync-besitz.spec.ts",
   "tests/fremdpruefung-besitzer.spec.ts",
   "docs/offen.md",
-  "src/lib/store/healthKeyStore.ts"
+  "src/lib/store/healthKeyStore.ts",
+  "src/lib/store/withdrawnCopies.ts"
  ],
  "haengtAb": [
   "P0-S1"
