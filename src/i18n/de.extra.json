@@ -550,7 +550,14 @@
     "lostDiscardAsk": "Die offenen Eingaben dieses Testtags verwerfen?",
     "withoutDay": "Ohne Testtag",
     "openElsewhereMore_one": "Dazu {{count}} weiterer Entwurf.",
-    "openElsewhereMore_other": "Dazu {{count}} weitere Entwürfe."
+    "openElsewhereMore_other": "Dazu {{count}} weitere Entwürfe.",
+    "deletedDay": "gelöschter Testtag",
+    "labelled": "{{label}}: {{value}}",
+    "takeHere": "Hierher übernehmen",
+    "takeHereAsk": "Hierher übernehmen: {{values}}.\nGerät: {{device}}.\nBelag: {{surface}}.",
+    "surfaceUnstated": "ohne Angabe",
+    "notInDay": "Nicht mehr in diesem Testtag",
+    "notInTeam": "Nicht mehr im Team"
   },
   "coachDash": {
     "intro": "Eine Zeile je Athlet, sortiert nach Aufmerksamkeitsbedarf. Die Liste soll die Arbeit vorgeben, nicht das Alphabet.",

@@ -14,9 +14,10 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { consentStatus, type ConsentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
-import { draftKeyFor, draftKeys, peekDraft, peekMeta, readDraft, readMeta, writeDraft, writeMeta } from './groupDraft'
+import { draftKeyFor, draftKeys, readDraft, readMeta, writeDraft, writeMeta } from './groupDraft'
 import { NO_DAY, useStationDay } from './useStationDay'
 import { LostDay } from './LostDay'
+import { useDeviceText } from './useDeviceText'
 import { VariantFields } from '@/features/shared/VariantFields'
 import { variantFieldsOf } from '@/domain/testVariants'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
@@ -41,7 +42,7 @@ import { StationProgress } from './StationProgress'
 import { SyncParams } from './SyncParams'
 import { NumberHint } from './NumberHint'
 import { formatResultValue } from '@/lib/resultView'
-import type { StoredResult, StoredTestDay } from '@/lib/store/localStore'
+import type { StoredResult } from '@/lib/store/localStore'
 import { useStationSave } from './useStationSave'
 import { useSportName } from './RosterFilter'
 import { formatDate } from '@/lib/format'
@@ -67,14 +68,14 @@ const FIELD = 'mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface
  */
 /** Werte, Verfahren und Variante gehören zusammen und zu EINEM Schlüssel: nie einzeln halten. */
 type Station = { key: string; values: ReturnType<typeof readDraft> } & ReturnType<typeof readMeta>
-/** `peek`: der Testtag ist weg — nichts an seinen Schlüssel ziehen. */
-const load = (key: string, peek: boolean): Station => ({ key, values: (peek ? peekDraft : readDraft)(key), ...(peek ? peekMeta : readMeta)(key) })
+const load = (key: string): Station => ({ key, values: readDraft(key), ...readMeta(key) })
 
 export function GroupTestScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { role, athletes, testDays, data, unsavedResults, discardUnsaved } = useAppData()
   const stationSave = useStationSave()
+  const deviceText = useDeviceText()
   const sportName = useSportName()
 
   // Aus dem Testtag heraus stehen Station und Termin schon fest. Wer an der
@@ -91,15 +92,15 @@ export function GroupTestScreen() {
   // Angefangene Werte überstehen Weg-und-zurück und Neuladen (./groupDraft.ts).
   // Gehört die Station zu einem Testtag, gilt sein Entwurf (./useStationDay.ts).
   const { home, setHome, follow, dayPlan, dayPlans, lost, draftKey } = useStationDay(testDays, slug, day, params.get('testtag'))
-  const [held, setStation] = useState(() => load(draftKey, lost))
+  const [held, setStation] = useState(() => load(draftKey))
   // Am Schlüssel geprüft: wechselt er, auf welchem Weg auch immer, wird alles neu gelesen.
-  const station = held.key === draftKey ? held : load(draftKey, lost)
+  const station = held.key === draftKey ? held : load(draftKey)
   if (station !== held) setStation(station)
   const { values: entries, method, variant } = station
   const change = useCallback(
     (patch: (base: Station) => Partial<Station>) =>
       setStation((current) => {
-        const base = current.key === draftKey ? current : load(draftKey, false)
+        const base = current.key === draftKey ? current : load(draftKey)
         const next = { ...base, ...patch(base) }
         if (next.values !== base.values) writeDraft(draftKey, next.values)
         if (next.method !== base.method || next.variant !== base.variant) writeMeta(draftKey, { method: next.method, variant: next.variant })
@@ -125,9 +126,17 @@ export function GroupTestScreen() {
   const test = slug ? getTest(slug) : undefined
   // Gehört die Station zu einem Testtag, stehen nur dessen Teilnehmende in
   // der Liste (abwesende nicht); sonst das Team ohne Archivierte und Eigenprofil.
-  const active = useMemo(() => {
+  const team = useMemo(() => {
     return dayPlan ? dayPlan.athleteIds.flatMap((id) => athletes.find((a) => a.id === id && !a.archived) ?? []) : teamRoster(athletes)
   }, [athletes, dayPlan])
+  // Wer aus dem Testtag (oder Team) genommen wurde, behält die Zeile, solange etwas eingetippt ist.
+  const typedFor = Object.keys(entries).map((key) => key.split('|')[0]).join()
+  const active = useMemo(() => {
+    const typed = new Set(lost ? [] : typedFor.split(','))
+    const strays = athletes.filter((a) => typed.has(a.id) && !team.includes(a))
+    return strays.length ? [...team, ...strays] : team
+  }, [athletes, team, typedFor, lost])
+  const inTeam = new Set(team.map((a) => a.id))
   const nameOf = useAthleteNames()
   const filter = useRosterFilter(active, nameOf)
   const setEntry = useCallback(
@@ -197,28 +206,7 @@ export function GroupTestScreen() {
   const implausible = active.some((a) => !locked.has(a.id) && hasErrors(issuesOf(a.id)))
   // Ein Feld mit Fehler sperrt das Speichern — dann darf der Filter es nicht verstecken.
   const inFilter = new Set(filter.filtered.map((a) => a.id))
-  const rows = active.filter((a) => inFilter.has(a.id) || (!locked.has(a.id) && hasErrors(issuesOf(a.id))))
-
-  /**
-   * Wer nach dem Eintippen das Datum berichtigt, behält die Werte. Ein Entwurf
-   * eines Testtags bleibt aber bei seinem Testtag. Mitgehen darf nur, was ohne
-   * Testtag getippt wurde: je Person als Ganzes, nur zu einem Datum ohne eigenen
-   * Entwurf und nur zusammen mit Verfahren und Variante.
-   */
-  const carryDraft = (next: string, target: StoredTestDay | undefined) => {
-    if (next === draftKey || dayPlan || lost || Object.keys(readDraft(next)).length > 0) return
-    const own = readMeta(next)
-    const chosen = own.method != null || Object.values(own.variant).some((v) => v != null)
-    if (target && chosen && !sameMeta(own, station)) return
-    writeMeta(next, { method, variant })
-    const goes = ([key, v]: [string, number | null]) => v != null && (!target || target.athleteIds.includes(key.split('|')[0]))
-    const moving = Object.fromEntries(Object.entries(entries).filter(goes))
-    // Nicht Gesichertes gehört zum berichtigten Datum, nicht mehr zum alten.
-    for (const key of Object.keys(moving)) discardUnsaved(key.split('|')[0], slug, day)
-    writeDraft(next, moving)
-    writeDraft(draftKey, Object.fromEntries(Object.entries(entries).filter(([key]) => !(key in moving))))
-    setStation({ key: next, values: moving, method, variant })
-  }
+  const rows = active.filter((a) => inFilter.has(a.id) || !inTeam.has(a.id) || (!locked.has(a.id) && hasErrors(issuesOf(a.id))))
 
   const switchTestDay = (id: string) => {
     // Zwischen zwei Testtagen wandert nichts.
@@ -234,16 +222,15 @@ export function GroupTestScreen() {
       if (key === draftKey) return []
       const [, on, id] = key.split('|')
       const plan = testDays.find((d) => d.id === id)
-      // Steht der Testtag noch dort, zeigt er nur seine Teilnehmenden.
-      const stands = plan && plan.plannedOn === on && plan.testSlugs.includes(slug)
-      const people = new Set(Object.keys(peekDraft(key)).map((entry) => entry.split('|')[0]))
-      const count = [...people].filter((person) => (!stands || plan.athleteIds.includes(person)) && athletes.some((a) => a.id === person && !a.archived)).length
+      const people = new Set(Object.keys(readDraft(key)).map((entry) => entry.split('|')[0]))
+      const count = [...people].filter((person) => athletes.some((a) => a.id === person)).length
       if (count === 0) return []
       const nth = testDays.filter((d) => d.plannedOn === on && d.testSlugs.includes(slug)).findIndex((d) => d.id === id) + 1
-      const name = plan ? plan.title || `${date(on)} (${nth || 1})` : id ? date(on) : t('group.withoutDay')
+      const name = plan ? plan.title || `${date(on)} (${nth || 1})` : id ? t('group.deletedDay') : t('group.withoutDay')
       return [{ key, on, id: id ?? NO_DAY, count, title: on === day || name.includes(date(on)) ? name : `${name}, ${date(on)}` }]
     })
-    .sort((a, b) => b.on.localeCompare(a.on))
+    // Erst was an diesem Datum liegt, dann das jüngste.
+    .sort((a, b) => Number(b.on === day) - Number(a.on === day) || b.on.localeCompare(a.on))
   const newest = lost ? undefined : elsewhere[0]
   const goTo = (other: { on: string; id: string }) => {
     setDay(other.on)
@@ -251,20 +238,53 @@ export function GroupTestScreen() {
     setJumped((n) => n + 1)
   }
 
+  /** Offene Werte je Person als Text. */
+  const openText = (values: Station['values']) =>
+    !test ? [] : athletes.flatMap((a) => {
+      const mine = Object.entries(values).filter(([key, v]) => v != null && key.split('|')[0] === a.id)
+      const text = mine.map(([key, v]) => {
+        const field = key.split('|')[1]
+        const unit = field ? (test.fields.find((f) => f.key === field)?.unit ?? '') : test.primaryUnit
+        const value = `${formatNumber(v!, locale, 2)} ${unit}`.trim()
+        return field ? t('group.labelled', { label: t(`fields.${field}`), value, interpolation: { escapeValue: false } }) : value
+      }).join(', ')
+      return mine.length ? [{ id: a.id, name: nameOf(a.id), text }] : []
+    })
+
+  // «Hierher übernehmen»: nur Personen dieser Liste, nur in freie Felder, nie zu einem anderen Gerät.
+  const source = newest && !lost && test && written == null ? { values: readDraft(newest.key), meta: readMeta(newest.key) } : null
+  const unset = (m: typeof variant, chosen: string | null) => chosen == null && Object.values(m).every((v) => v == null)
+  const movable =
+    source && (sameMeta(station, source.meta) || (unset(variant, method) && Object.values(entries).every((v) => v == null)))
+      ? Object.entries(source.values).filter(([key, v]) => v != null && inTeam.has(key.split('|')[0]))
+      : []
+  const clash = movable.some(([key]) => Object.keys(entries).some((own) => entries[own] != null && own.split('|')[0] === key.split('|')[0]))
+  const takeHere = () => {
+    if (!source || !newest) return
+    const moving = Object.fromEntries(movable)
+    const ask = t('group.takeHereAsk', {
+      values: openText(moving).map((row) => `${row.name} ${row.text}`).join('; '),
+      device: deviceText(slug, source.meta) || t('protocol.methodUnstated'),
+      surface: dayPlan?.conditions.surface || t('group.surfaceUnstated'),
+      interpolation: { escapeValue: false },
+    })
+    if (!window.confirm(ask)) return
+    // Nicht Gesichertes gehört zum neuen Platz, nicht mehr zum alten.
+    for (const key of Object.keys(moving)) discardUnsaved(key.split('|')[0], slug, newest.on)
+    const values = { ...entries, ...moving }
+    writeMeta(draftKey, source.meta)
+    writeDraft(draftKey, values)
+    writeDraft(newest.key, Object.fromEntries(Object.entries(source.values).filter(([key]) => !(key in moving))))
+    setStation({ key: draftKey, values, ...source.meta })
+    setJumped((n) => n + 1)
+  }
+
   // Der Testtag ist weg: was offen ist, je Person.
-  const openRows = !lost || !test ? [] : athletes.flatMap((a) => {
-    const mine = Object.entries(entries).filter(([key, v]) => v != null && key.split('|')[0] === a.id)
-    const text = mine.map(([key, v]) => {
-      const field = key.split('|')[1]
-      const unit = field ? (test.fields.find((f) => f.key === field)?.unit ?? '') : test.primaryUnit
-      return `${field ? `${t(`fields.${field}`)}: ` : ''}${formatNumber(v!, locale, 2)} ${unit}`.trim()
-    }).join(', ')
-    return mine.length ? [{ id: a.id, name: nameOf(a.id), text }] : []
-  })
+  const openRows = lost ? openText(entries) : []
   const plainKey = draftKeyFor(slug, day)
   // Ohne Testtag übernehmen nur in einen freien Platz: nichts überschreiben, kein anderes Gerät.
-  const plainMeta = lost ? peekMeta(plainKey) : null
-  const canMove = !!plainMeta && Object.keys(peekDraft(plainKey)).length === 0 && ((plainMeta.method == null && Object.values(plainMeta.variant).every((v) => v == null)) || sameMeta(plainMeta, station))
+  const plainMeta = lost ? readMeta(plainKey) : null
+  const canMove = !!plainMeta && Object.keys(readDraft(plainKey)).length === 0 && ((plainMeta.method == null && Object.values(plainMeta.variant).every((v) => v == null)) || sameMeta(plainMeta, station))
   const keep = () => {
     if (canMove && openRows.length > 0) {
       writeMeta(plainKey, { method, variant })
@@ -273,6 +293,7 @@ export function GroupTestScreen() {
       setStation({ key: plainKey, values: entries, method, variant })
     }
     switchTestDay(NO_DAY)
+    setJumped((n) => n + 1)
   }
   const discardLost = () => {
     if (!window.confirm(t('group.lostDiscardAsk'))) return
@@ -280,6 +301,7 @@ export function GroupTestScreen() {
     writeDraft(draftKey, {})
     setStation({ ...station, values: {} })
     setHome(null)
+    setJumped((n) => n + 1)
   }
 
   const save = () => {
@@ -369,10 +391,11 @@ export function GroupTestScreen() {
                   className={FIELD}
                   value={day}
                   onChange={(e) => {
-                    const { plan, key } = follow(slug, e.target.value)
-                    carryDraft(key, plan)
+                    // Die Werte bleiben, wo sie getippt wurden; die Hinweiszeile bietet sie an.
+                    follow(slug, e.target.value)
                     setDay(e.target.value)
                     setWritten(null)
+                    setAgain(false)
                   }}
                 />
                 {!isDay(day) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
@@ -389,6 +412,11 @@ export function GroupTestScreen() {
                   <Button variant="outline" size="sm" className="min-h-11 max-w-full whitespace-normal [overflow-wrap:anywhere]" onClick={() => goTo(newest)}>
                     {t('group.openElsewhereGo', { day: newest.title })}
                   </Button>
+                  {movable.length > 0 && !clash && (
+                    <Button variant="outline" size="sm" className="min-h-11 max-w-full whitespace-normal" onClick={takeHere} data-testid="group-take-here">
+                      {t('group.takeHere')}
+                    </Button>
+                  )}
                 </div>
               )}
             </div>
@@ -406,7 +434,10 @@ export function GroupTestScreen() {
               open={openRows}
               meta={station}
               others={dayPlans}
-              onChoose={switchTestDay}
+              onChoose={(id) => {
+                switchTestDay(id)
+                setJumped((n) => n + 1)
+              }}
               keepLabel={t(openRows.length === 0 ? 'group.lostGo' : canMove ? 'group.lostKeep' : 'group.lostOpen')}
               onKeep={keep}
               onDiscard={openRows.length > 0 ? discardLost : undefined}
@@ -444,6 +475,7 @@ export function GroupTestScreen() {
                     value={entries[athlete.id] ?? null}
                     raw={rawFields ? JSON.stringify(rawFields.map((f) => entries[`${athlete.id}|${f.key}`] ?? null)) : undefined}
                     skipped={skipped.has(athlete.id)}
+                    note={inTeam.has(athlete.id) ? null : t(dayPlan ? 'group.notInDay' : 'group.notInTeam')}
                     locked={locked.has(athlete.id) ? consentStatus(athlete) : null}
                     measured={measuredValue.get(athlete.id) ?? null}
                     onChange={setEntry}
@@ -493,7 +525,7 @@ export function GroupTestScreen() {
               </Button>
               {showValues && (
                 <div className="mt-2">
-                  <StationResults athletes={active} testSlug={slug} day={day} testDay={dayPlan} onDiscard={() => setStation(load(draftKey, false))} />
+                  <StationResults athletes={active} testSlug={slug} day={day} testDay={dayPlan} onDiscard={() => setStation(load(draftKey))} />
                 </div>
               )}
             </Panel>
@@ -551,10 +583,12 @@ const EntryRow = memo(function EntryRow({
   value,
   raw,
   skipped,
+  note,
   locked,
   measured,
   onChange,
 }: {
+  note: string | null
   id: string
   name: string
   test: TestDefinition
@@ -639,6 +673,7 @@ const EntryRow = memo(function EntryRow({
       <span className="w-2/5 min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]">
         <PersonName name={name} />
  {skipped && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
+        {note && <span className="block text-[12px] font-semibold text-ink-secondary" data-testid="group-stray">{note}</span>}
         {measured && <span className="block text-[12px] font-normal text-ink-secondary">{t('group.measuredValue', { value: measured })}</span>}
         {measured && value != null && !measured.split(' · ').includes(formatResultValue({ testSlug: test.slug, score: value } as StoredResult, locale)) && (
           <span className="block text-[12px] font-normal">{t('group.typedValue', { value: formatResultValue({ testSlug: test.slug, score: value } as StoredResult, locale) })}</span>
