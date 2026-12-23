@@ -7,10 +7,11 @@ import { statusVisible } from '../src/domain/planMode'
 import { openGuest } from './helpers'
 
 /**
- * Regel 11: ungeprüfte Uhrformate und Satzformen nur hinter dem Vorschauschalter,
- * dort mit Herkunft und Prüfstatus. Ohne Schalter bleiben neutrale Uhr, freies
- * Training und Gespeichertes benutzbar. Läuft in beiden Bauarten:
- * `VITE_TRAINING_PLAN=off scripts/cloud/bau.sh <ausgabe>` und ohne Vorsatz (Vorschau).
+ * Regel 11 bei Werkzeugen (Betreiberentscheidung 07): hinter dem Vorschauschalter
+ * stehen nur die Vorlagen 17, 20 und 63. Alle anderen Uhrformate und alle
+ * Satzformen sind in jedem Bau wählbar und tragen Einordnung, Quellen und
+ * Prüfstatus. Läuft in allen drei Bauarten:
+ * `VITE_TRAINING_PLAN=off|on|preview scripts/cloud/bau.sh <ausgabe>`.
  */
 const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
 const KEY = 'kydon.workout.active.v1'
@@ -27,27 +28,29 @@ test('Schalter: Ungeprüftes nur in der Vorschau, Geprüftes auch im Betrieb', (
   expect([...CLOCK_FORMATS, ...NAMED_PRESETS, ...SET_FORMATS].every((f) => f.status === 'unreviewed')).toBe(true)
 })
 
-test('Uhr: ohne Schalter nur neutrale Zeitgeber, mit Schalter jedes Format mit Herkunft und Prüfstatus', async ({ page }) => {
+/** Genau diese Formate sind wählbar; die drei experimentellen nur in der Vorschau. */
+const HIDDEN = ['steady_60_60', 'sprints_30m', 'kick_bursts']
+const SELECTABLE = [
+  'boxing', 'mma', 'grappling', 'tabata', 'max_60_60', 'four_by_four', 'sit_30_240', 'blocks_30_15', 'for_time', 'run_station', 'ladder',
+  'boxing_olympic', 'wrestling', 'judo', 'bjj', 'taekwondo', 'karate', 'muay_thai', 'kickboxing', 'box_bursts', ...(PREVIEW ? HIDDEN : []),
+]
+
+test('Uhr: je Bau genau diese Formate, jedes mit Prüfstatus und Herkunft', async ({ page }) => {
   await openGuest(page)
   await page.goto('/plan/uhr')
   const ids = () => page.locator('[data-testid^="clock-preset-"]').evaluateAll((xs) => xs.map((x) => (x as HTMLElement).dataset.testid!.replace('clock-preset-', '')))
   await expect(page.getByTestId('clock-preset-rounds')).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByTestId('clock-timer-about')).toContainText('keine Trainingsvorgabe')
-  if (!PREVIEW) {
-    expect(await ids()).toEqual(Object.keys(CLOCK_TIMERS))
-    await expect(page.getByTestId('clock-more')).toHaveCount(0)
-    await expect(page.locator('#main')).not.toContainText(/Tabata|Studie|12 × 3/)
-    return
-  }
   await page.getByTestId('clock-more').click()
-  const named = [...NAMED_PRESETS, ...CLOCK_FORMATS].map((f) => f.id)
-  expect((await ids()).sort()).toEqual([...Object.keys(CLOCK_TIMERS), ...named].sort())
-  for (const id of named) {
+  expect((await ids()).sort()).toEqual([...Object.keys(CLOCK_TIMERS), ...SELECTABLE].sort())
+  expect([...NAMED_PRESETS, ...CLOCK_FORMATS].map((f) => f.id).sort()).toEqual([...new Set([...SELECTABLE, ...HIDDEN])].sort())
+  for (const id of SELECTABLE) {
     await page.getByTestId(`clock-preset-${id}`).click()
-    const about = page.getByTestId('clock-format-about')
-    await expect(about, id).toContainText(/[Ff]achlich noch nicht freigegeben/)
-    await expect(about, id).toContainText(/Startwert|Studie|Regelwerk|Quelle/)
-    await expect(about, id).not.toContainText('Übliches Praxisformat')
+    await page.getByTestId('clock-class-toggle').click()
+    const about = page.getByTestId('clock-class')
+    await expect(about, id).toContainText('Fachlich noch nicht freigegeben')
+    await expect(about, id).toContainText(/Herkunft der Zahlen/)
+    await expect(page.locator('#main'), id).not.toContainText('Übliches Praxisformat')
   }
   // Zeiten, die in Studien vorkommen, heissen nicht mehr «nicht aus einer Studie».
   for (const id of ['sit_30_240', 'four_by_four', 'blocks_30_15']) {
@@ -55,6 +58,11 @@ test('Uhr: ohne Schalter nur neutrale Zeitgeber, mit Schalter jedes Format mit H
     await expect(page.getByTestId('clock-format-about'), id).toContainText('kommen in Studien vor')
     await expect(page.getByTestId('clock-format-about'), id).not.toContainText('nicht aus einer Studie')
   }
+  await page.getByTestId('clock-preset-tabata').click()
+  await expect(page.getByTestId('clock-format-about')).toContainText('1996')
+  await expect(page.getByTestId('clock-format-about')).not.toContainText('nicht aus einer Studie')
+  await page.getByTestId('clock-preset-kickboxing').click()
+  await expect(page.getByTestId('clock-format-about')).toContainText('Auf der Matte')
   await page.getByTestId('clock-preset-boxing_olympic').click()
   await expect(page.getByTestId('clock-format-about')).toContainText('U17 boxt 2 Minuten')
 })
@@ -90,7 +98,7 @@ test('Uhr: ein schon laufendes benanntes Format läuft in jedem Bau weiter', asy
   await expect(page.getByTestId('clock-chip-round')).toContainText('/8')
 })
 
-test('Freies Training: Satzformen nur mit Schalter; eine gespeicherte bleibt lesbar und aufhebbar', async ({ page }) => {
+test('Freies Training: alle Satzformen in jedem Bau; eine gespeicherte bleibt lesbar und aufhebbar', async ({ page }) => {
   await openGuest(page)
   await page.goto('/plan/frei/neu')
   await page.getByTestId('free-search').fill('goblet')
@@ -98,15 +106,9 @@ test('Freies Training: Satzformen nur mit Schalter; eine gespeicherte bleibt les
   await page.getByTestId('free-build-start').click()
   await page.getByTestId('setlog-stage-close').click()
   await expect(page.getByTestId('setlog-tick-0-0')).toBeVisible()
-  if (PREVIEW) {
-    await page.getByTestId('setfmt-open-0').click()
-    for (const f of SET_FORMATS) await expect(page.getByTestId(`setfmt-0-${f.id}`)).toBeVisible()
-    await page.getByTestId('setfmt-0-cluster').click()
-    await expect(page.getByTestId('setfmt-source-0')).toContainText('fachlich ungeprüft')
-    return
-  }
-  await expect(page.getByTestId('setfmt-open-0')).toHaveCount(0)
-  // Zwischenstand aus einem Vorschaubau: offene Sätze tragen eine Satzform.
+  await page.getByTestId('setfmt-open-0').click()
+  for (const f of SET_FORMATS) await expect(page.getByTestId(`setfmt-0-${f.id}`)).toBeVisible()
+  // Zwischenstand: offene Sätze tragen eine Satzform.
   await page.getByTestId('setlog-0-0-reps').fill('8')
   await page.waitForFunction((k) => !!JSON.parse(localStorage.getItem(k) ?? '{}').data?.logger?.rows, KEY)
   await page.evaluate((k) => {
@@ -116,11 +118,11 @@ test('Freies Training: Satzformen nur mit Schalter; eine gespeicherte bleibt les
   }, KEY)
   await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('setfmt-open-0')).toContainText('Cluster')
-  await expect(page.getByTestId('setfmt-about-0')).toHaveCount(0)
+  await expect(page.getByTestId('setfmt-about-0')).toBeVisible()
+  await expect(page.getByTestId('setfmt-class-0-toggle')).toHaveText('Wissenschaftlich untersucht')
   await page.getByTestId('setfmt-open-0').click()
-  await expect(page.locator('[data-testid^="setfmt-0-"]')).toHaveCount(1)
   await page.getByTestId('setfmt-0-none').click()
-  await expect(page.getByTestId('setfmt-open-0')).toHaveCount(0)
+  await expect(page.getByTestId('setfmt-about-0')).toHaveCount(0)
   await expect(page.getByTestId('setlog-0-0-reps')).toHaveValue('8')
 })
 

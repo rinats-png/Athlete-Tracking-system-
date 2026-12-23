@@ -2545,7 +2545,7 @@
       "apply": "Analizar de nuevo",
       "captureWhy": "Solo hace falta si el vídeo se reproduce a cámara lenta y el archivo no indica la frecuencia de grabación. Entonces todos los tiempos se convierten a tiempo real.",
       "effective": "Frecuencia de imagen efectiva",
-      "effectiveSub": "imágenes leídas por segundo de tiempo real, huecos incluidos; separación mediana: {{nominal}} imágenes/s",
+      "effectiveSub": "imágenes leídas por segundo de tiempo real, huecos incluidos; la separación sin huecos equivale a {{nominal}} imágenes/s",
       "missing": "Imágenes que faltan",
       "missingSub": "{{missing}} imágenes en {{gaps}} huecos; sin persona detectada: {{noPerson}}",
       "intervals": "Variación de la separación entre imágenes",
@@ -4667,16 +4667,18 @@
         "reverse_pyramid": "Pirámide inversa"
       },
       "about": {
-        "gvt_10x10": "Diez series con la misma carga, 90 s de descanso. Anota lo que logres.",
-        "volume_5x10": "Cinco series con la misma carga, 90 s de descanso.",
+        "gvt_10x10": "Diez series de diez con la misma carga, 90 s de descanso. En dos estudios pequeños, diez series no aportaron más que cinco.",
+        "volume_5x10": "Cinco series de diez con la misma carga, 90 s de descanso. Así entrenó el grupo de comparación en dos estudios pequeños.",
         "cluster": "Tres bloques de 3 × 2, 20 s de descanso dentro del bloque y luego el descanso completo.",
         "rest_pause": "Una serie, 20 s de descanso, sigues con la misma carga, y otra vez. Tú anotas las repeticiones.",
         "drop_sets": "Una serie y luego más ligero sin descanso. La carga es una propuesta, ajústala.",
+        "drop_sets_own": "Una serie y luego más ligero sin descanso. La carga de los escalones más ligeros la anotas tú.",
         "pyramid": "12, 10, 8 repeticiones. Tú ajustas la carga de cada serie.",
         "reverse_pyramid": "8, 10, 12 repeticiones. Tú ajustas la carga de cada serie."
       },
       "own": "Los descansos y el reparto son nuestro punto de partida, todo se puede cambiar.",
-      "tooLong": "{{name}} no se ha aplicado porque no caben todas las series. Series necesarias: {{need}}, libres: {{free}}. Borra series, elige un formato más corto o hazlo en un entrenamiento nuevo."
+      "tooLong": "{{name}} no se ha aplicado porque no caben todas las series. Series necesarias: {{need}}, libres: {{free}}. Borra series, elige un formato más corto o hazlo en un entrenamiento nuevo.",
+      "ownPlain": "Todo se puede cambiar."
     },
     "max": {
       "exercise": "Como máximo {{max}} series por ejercicio.",
@@ -5186,7 +5188,6 @@
         "ladder": "Un ejercicio, las repeticiones suben y bajan.",
         "box_bursts": "Cinco segundos de golpes rápidos al saco, quince segundos suaves.",
         "kick_bursts": "Seis segundos de patadas, diez de descanso. El estudio empezó con tres bloques.",
-        "rules": "Tiempo de combate según el reglamento ({{name}}).",
         "own": "Ajuste neutro. Pon los asaltos, la duración y el descanso según tu reglamento.",
         "run_station": "Carrera y estación en alternancia, un toque por tramo. El trayecto cuenta para el tramo siguiente. Variante propia, no comparable con una competición.",
         "boxing_olympic": "Tiempo de combate según el reglamento ({{name}}) para élite y U19. U17 boxea 2 minutos.",
@@ -5195,9 +5196,9 @@
         "boxing": "Doce asaltos de tres minutos con un minuto de pausa entre ellos.",
         "mma": "Tres asaltos de cinco minutos con un minuto de pausa entre ellos.",
         "grappling": "Cinco asaltos de seis minutos con un minuto de pausa entre ellos.",
-        "tabata": "Ocho rondas de 20 segundos de trabajo y 10 segundos de pausa. El estudio de 1997 tenía de seis a siete rondas en bicicleta."
+        "tabata": "Ocho rondas de 20 segundos de trabajo y 10 segundos de pausa. El estudio de entrenamiento de 1996 tenía de siete a ocho rondas muy duras en bicicleta.",
+        "kickboxing": "Tiempo de combate según el reglamento ({{name}}) para el ring. En el tatami se aplican tiempos más cortos según la edad y el torneo."
       },
-      "source": "Fuente: {{name}} · aún sin validar por un experto",
       "cap": "Como máximo (s)",
       "blocks": "Bloques",
       "roundsPerBlock": "Rondas por bloque",
@@ -5255,7 +5256,8 @@
       },
       "tapRun": "Carrera terminada",
       "runMetres": "Distancia de carrera por ronda (m)",
-      "unreviewed": "Aún sin validar por un experto."
+      "openWork": "El esfuerzo termina con un toque (sprint)",
+      "sprintMetres": "Distancia por sprint (m)"
     },
     "punch": {
       "enable": "Contar golpes (micrófono, vista previa)",
@@ -7414,6 +7416,47 @@
       "minor": "Regla de KYDON, sin revisión científica: Con menos de 18 años, o sin fecha de nacimiento en el perfil, KYDON no muestra el gasto calórico. Los niños y adolescentes aún están creciendo; habla de la alimentación con tus padres y con un médico.",
       "observedRule": "Regla de KYDON, sin revisión científica: Estimación aproximada con 7700 kcal por kg de cambio de peso. El agua, poca grasa corporal o comidas sin registrar pueden desviarla mucho.",
       "palRule": "Regla de KYDON, sin revisión científica: Los cinco niveles son una clasificación aproximada. Si entrenas mucho, tus necesidades pueden ser bastante mayores."
+    }
+  },
+  "method": {
+    "class": {
+      "proven": "Respaldado científicamente",
+      "studied": "Estudiado científicamente",
+      "practice": "Método basado en la práctica",
+      "configurable": "Configurable a tu gusto",
+      "experimental": "Experimental / sin revisión experta"
+    },
+    "criterion": {
+      "proven": "Una revisión o varios estudios controlados respaldan el efecto en un grupo concreto. La forma que ves aquí coincide con la estudiada.",
+      "studied": "Esta forma aparece en al menos un estudio que hemos leído. Eso no dice si funciona.",
+      "practice": "Un método del deporte, de un reglamento o de composición propia. Con ello no se afirma que funcione.",
+      "configurable": "Una herramienta neutra con valores iniciales. La aplicación no impone ningún método, tú lo ajustas todo.",
+      "experimental": "Una plantilla tomada de estudios, sin revisión experta. Solo se puede elegir de nuevo en la vista previa."
+    },
+    "origin": {
+      "study": "de la fuente",
+      "partly": "en parte de la fuente, el resto es nuestro valor inicial",
+      "rules": "del reglamento",
+      "start": "nuestro valor inicial",
+      "none": "no se indican cifras",
+      "planned": "de tu sesión"
+    },
+    "originLabel": "Origen de las cifras: {{origin}}",
+    "source": "Fuente: {{name}}",
+    "background": "Solo contexto: {{name}}",
+    "noSource": "No hay ninguna fuente registrada.",
+    "unreviewed": "Aún sin validar por un experto.",
+    "forTemplate": "La clasificación vale para la plantilla, no para los valores que cambies.",
+    "allClasses": "Las cinco categorías",
+    "pair": {
+      "superset": {
+        "name": "Superserie",
+        "about": "Dos ejercicios alternados, la pausa llega después de la pareja."
+      },
+      "contrast": {
+        "name": "Contraste",
+        "about": "Primero un ejercicio pesado y luego uno rápido, alternados. La carga y la pausa las eliges tú."
+      }
     }
   },
   "sides": {

@@ -998,7 +998,7 @@
     },
     "balance": "Balans",
     "balanceHint": "Verschil tussen de sterkste en de zwakste gemeten as.",
-    "balanceTooFew": "Hiervoor zijn minstens twee onderbouwde assen nodig.",
+    "balanceTooFew": "Hiervoor zijn minstens twee assen met meetwaarden nodig.",
     "strongest": "Sterkste as",
     "weakest": "Zwakste as",
     "spread": "Verschil",
@@ -2545,7 +2545,7 @@
       "apply": "Opnieuw analyseren",
       "captureWhy": "Alleen nodig als de video in slowmotion wordt afgespeeld en het bestand de opnamesnelheid niet vermeldt. Alle tijden worden dan omgerekend naar echte tijd.",
       "effective": "Effectieve beeldsnelheid",
-      "effectiveSub": "gelezen beelden per seconde echte tijd, gaten meegerekend; mediane afstand: {{nominal}} beelden/s",
+      "effectiveSub": "gelezen beelden per seconde echte tijd, gaten meegerekend; de beeldafstand zonder gaten komt overeen met {{nominal}} beelden/s",
       "missing": "Ontbrekende beelden",
       "missingSub": "{{missing}} beelden in {{gaps}} gaten; zonder herkende persoon: {{noPerson}}",
       "intervals": "Schommeling van de beeldafstanden",
@@ -4667,16 +4667,18 @@
         "reverse_pyramid": "Omgekeerde piramide"
       },
       "about": {
-        "gvt_10x10": "Tien sets met hetzelfde gewicht, 90 s rust. Noteer wat je haalt.",
-        "volume_5x10": "Vijf sets met hetzelfde gewicht, 90 s rust.",
+        "gvt_10x10": "Tien sets van tien met hetzelfde gewicht, 90 s rust. In twee kleine studies leverden tien sets niet meer op dan vijf.",
+        "volume_5x10": "Vijf sets van tien met hetzelfde gewicht, 90 s rust. Zo trainde de vergelijkingsgroep in twee kleine studies.",
         "cluster": "Drie blokken van 3 × 2, 20 s rust binnen het blok, daarna de volledige rust.",
         "rest_pause": "Eén set, 20 s rust, verder met hetzelfde gewicht, nog een keer. Jij vult de herhalingen in.",
         "drop_sets": "Eén set, dan lichter verder zonder rust. Het gewicht is een voorstel, pas het aan.",
+        "drop_sets_own": "Eén set, dan lichter verder zonder rust. Het gewicht van de lichtere stappen vul je zelf in.",
         "pyramid": "12, 10, 8 herhalingen. Jij stelt het gewicht per set in.",
         "reverse_pyramid": "8, 10, 12 herhalingen. Jij stelt het gewicht per set in."
       },
       "own": "Rust en verdeling zijn ons startpunt, alles is aan te passen.",
-      "tooLong": "{{name}} is niet toegepast omdat niet alle sets passen. Benodigde sets: {{need}}, nog vrij: {{free}}. Verwijder sets, kies een kortere vorm of doe die in een nieuwe training."
+      "tooLong": "{{name}} is niet toegepast omdat niet alle sets passen. Benodigde sets: {{need}}, nog vrij: {{free}}. Verwijder sets, kies een kortere vorm of doe die in een nieuwe training.",
+      "ownPlain": "Alles is aan te passen."
     },
     "max": {
       "exercise": "Maximaal {{max}} sets per oefening.",
@@ -5186,7 +5188,6 @@
         "ladder": "Eén oefening, de herhalingen lopen op en weer af.",
         "box_bursts": "Vijf seconden snelle stoten op de zak, vijftien seconden rustig.",
         "kick_bursts": "Zes seconden trappen, tien seconden rust. Het onderzoek begon met drie blokken.",
-        "rules": "Partijduur volgens het reglement ({{name}}).",
         "own": "Neutrale voorinstelling. Stel rondes, wedstrijdtijd en rust in volgens jouw reglement.",
         "run_station": "Lopen en een station afwisselend, één tik per deel. De weg ertussen telt bij het volgende deel. Eigen variant, niet te vergelijken met een wedstrijd.",
         "boxing_olympic": "Partijduur volgens het reglement ({{name}}) voor elite en U19. U17 bokst 2 minuten.",
@@ -5195,9 +5196,9 @@
         "boxing": "Twaalf rondes van drie minuten, met een minuut rust ertussen.",
         "mma": "Drie rondes van vijf minuten, met een minuut rust ertussen.",
         "grappling": "Vijf rondes van zes minuten, met een minuut rust ertussen.",
-        "tabata": "Acht rondes met 20 seconden arbeid en 10 seconden rust. De studie uit 1997 had zes tot zeven rondes op de fiets."
+        "tabata": "Acht rondes met 20 seconden arbeid en 10 seconden rust. In de trainingsstudie uit 1996 waren het zeven tot acht zeer zware rondes op de fiets.",
+        "kickboxing": "Partijduur volgens het reglement ({{name}}) voor de ring. Op de mat gelden, afhankelijk van leeftijd en toernooi, kortere tijden."
       },
-      "source": "Bron: {{name}} · nog niet door een deskundige goedgekeurd",
       "cap": "Hoogstens (sec)",
       "blocks": "Blokken",
       "roundsPerBlock": "Rondes per blok",
@@ -5255,7 +5256,8 @@
       },
       "tapRun": "Loop klaar",
       "runMetres": "Loopafstand per ronde (m)",
-      "unreviewed": "Nog niet door een deskundige goedgekeurd."
+      "openWork": "Arbeid eindigt met een tik (sprint)",
+      "sprintMetres": "Afstand per sprint (m)"
     },
     "punch": {
       "enable": "Stoten tellen (microfoon, preview)",
@@ -7414,6 +7416,47 @@
       "minor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar of zonder geboortedatum in het profiel toont KYDON geen calorieverbruik. Kinderen en jongeren groeien nog; bespreek vragen over eten met je ouders en een arts.",
       "observedRule": "KYDON-regel, niet wetenschappelijk getoetst: Grove schatting met 7700 kcal per kg gewichtsverandering. Water, weinig lichaamsvet of ontbrekende maaltijden kunnen die sterk verschuiven.",
       "palRule": "KYDON-regel, niet wetenschappelijk getoetst: De vijf niveaus zijn een grove indeling. Bij veel training kan je behoefte duidelijk hoger zijn."
+    }
+  },
+  "method": {
+    "class": {
+      "proven": "Wetenschappelijk onderbouwd",
+      "studied": "Wetenschappelijk onderzocht",
+      "practice": "Trainingsmethode uit de praktijk",
+      "configurable": "Zelf in te stellen",
+      "experimental": "Experimenteel / niet door deskundigen beoordeeld"
+    },
+    "criterion": {
+      "proven": "Een overzichtsstudie of meerdere gecontroleerde studies ondersteunen het effect voor een genoemde groep. De vorm hier komt overeen met de onderzochte.",
+      "studied": "Deze vorm komt voor in minstens één studie die we hebben gelezen. Dat zegt niets over de vraag of ze werkt.",
+      "practice": "Een methode uit de sport, een reglement of een eigen samenstelling. Daarmee is niet gezegd dat ze werkt.",
+      "configurable": "Een neutraal hulpmiddel met startwaarden. De app schrijft geen methode voor, je stelt alles zelf in.",
+      "experimental": "Een sjabloon uit onderzoek dat niet door deskundigen is beoordeeld. Nieuw kiezen kan alleen in de preview."
+    },
+    "origin": {
+      "study": "uit de bron",
+      "partly": "deels uit de bron, de rest is onze startwaarde",
+      "rules": "uit het reglement",
+      "start": "onze startwaarde",
+      "none": "geen getallen opgegeven",
+      "planned": "uit je training"
+    },
+    "originLabel": "Herkomst van de getallen: {{origin}}",
+    "source": "Bron: {{name}}",
+    "background": "Alleen achtergrond: {{name}}",
+    "noSource": "Geen bron vastgelegd.",
+    "unreviewed": "Nog niet door een deskundige goedgekeurd.",
+    "forTemplate": "De indeling geldt voor het sjabloon, niet voor gewijzigde waarden.",
+    "allClasses": "Alle vijf klassen",
+    "pair": {
+      "superset": {
+        "name": "Superset",
+        "about": "Twee oefeningen afwisselend, de rust komt na het paar."
+      },
+      "contrast": {
+        "name": "Contrast",
+        "about": "Eerst een zware, dan een snelle oefening, afwisselend. Gewicht en rust kies je zelf."
+      }
     }
   },
   "sides": {

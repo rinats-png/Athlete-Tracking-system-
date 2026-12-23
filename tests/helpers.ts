@@ -368,14 +368,7 @@ export const PLAN_ON = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN
 export const PLAN_LIVE = process.env.VITE_TRAINING_PLAN === 'on'
 export const PLAN_OFF_REASON = 'Trainingsbereich in diesem Bau aus'
 
-/**
- * Uhr mit 8 × 20 s Arbeit und 10 s Pause stellen. In der Vorschau über die Vorlage
- * «Tabata»; sonst gibt es sie nicht (Regel 11), dann trägt der Fall dieselben Zahlen
- * im neutralen Zeitgeber «Intervalle» ein. So läuft der Ablauf in jedem Bau.
- */
+/** Uhr mit 8 × 20 s Arbeit und 10 s Pause stellen: die Vorlage «Tabata», in jedem Bau da. */
 export async function uhr20zu10(page: Page): Promise<void> {
-  if (process.env.VITE_TRAINING_PLAN === 'preview') return page.getByTestId('clock-preset-tabata').click()
-  await expect(page.getByTestId('clock-preset-tabata')).toHaveCount(0)
-  await page.getByTestId('clock-preset-intervals').click()
-  for (const [k, v] of [['rounds', 8], ['workS', 20], ['restS', 10]] as const) await page.getByTestId(`clock-${k}`).fill(String(v))
+  await page.getByTestId('clock-preset-tabata').click()
 }

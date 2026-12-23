@@ -156,6 +156,9 @@ TE-1, TE-2, TE-3, A13-3, A13-5 und A14-13 **behoben**: eigene Fälle grün, auf 
 geändertes Gewicht zählt für heute, Körperfett und Ruhepuls von heute bleiben. A14-16 besteht weiter. Gelaufen sind nur die betroffenen Fälle,
 nicht die ganze Abnahme. Tageseinträge: kein offener Mangel mehr bekannt, Nachweis fehlt: Firefox, WebKit.
 
+Barrierefreiheit vollständig auf diesem Stand: 99 von 99 wie erwartet, in einem Lauf ohne Abbruch. 14 Fälle davon belegen weiter
+offene Mängel (A14-1 bis A14-10, A14-12, A14-14, A14-16). Nur Chromium; Firefox, WebKit und Bildschirmleser fehlen.
+
 Zweite Runde, gezielt zum Personenwechsel (`tests/abnahme-personenwechsel.spec.ts`):
 
 | Gegenstand | Ergebnis |
@@ -167,6 +170,32 @@ Zweite Runde, gezielt zum Personenwechsel (`tests/abnahme-personenwechsel.spec.t
 | In `ef1ed154` auf Modulebene gehobene Formulare | Symptome, Peak Week und Profilgewicht sind an die Person gebunden, kein Fund |
 | Übrige Bildschirme mit angefangener Eingabe | **neu PW-1, PW-2, PW-3**; alle drei schon auf `7e108656`, also kein Rückschritt |
 | K-041-1 | **zurückgenommen als schwerer Mangel**: Mein Fall gab dem eigenen Profil einen Namen; ein benanntes führt die App bewusst als Athleten (`isOwnProfile`). Ohne Namen, wie die App es anlegt, fehlt es in allen zehn Traineransichten und zählt nicht mit. Offen als Frage an den Betreiber, ob das auch für ein benanntes gelten soll (N3: «nie als Athlet») |
+
+### Nachprüfung auf `990fa669` (cloud/integration, 22.12., nachts)
+
+Eigene Fälle: `tests/abnahme-personenwechsel.spec.ts`, `tests/abnahme-rir.spec.ts`; zusammen mit `eingabeGehoertPerson` und `abnahme-tageseintraege` in einem Lauf 60 wie erwartet, davon einer als offener Mangel PW-4.
+
+| Teil | Ergebnis | Beleg |
+|---|---|---|
+| PW-1, PW-2, PW-3 | **behoben** | Die neun Einzelfälle und 23 Bildschirme (Tests, Tagebuch, Ernährung, Gesundheit, Cockpit, HRV, Hantelweg, Sprung, Laufanalyse, eigener Plan, freie Einheit, Uhr, Lauf, Kamera, Profil und weitere): nach dem Wechsel steht kein altes Eingabefeld und kein alter Knopf mehr. Gegenprobe auf `7b8d885e`: 28 der Fälle rot |
+| Laufende Uhr | in Ordnung | Sie gehört nach dem Wechsel weiter der ersten Person und erscheint nicht bei der zweiten. Das Beenden und Speichern danach ist nicht durchgespielt |
+| CSV-Import nach Wechsel im Kopf | in Ordnung | Zielperson wechselt sichtbar mit, der Wert liegt nur bei ihr |
+| Entwürfe auf der Trainer-Startseite | nur gelesen | Entwürfe liegen je Kennung der Person (`CoachToday.tsx`); nicht im Browser geprüft |
+| Check-in | nicht im Browser geprüft | Das Blatt verdeckt die Kopfzeile, ein Wechsel ist dort nicht möglich |
+| Athletenliste im Profil | **neu PW-4** (gering) | siehe Mängel; Rückschritt durch die Korrektur, auf `7b8d885e` grün |
+| «Mehr als 5 in Reserve», Bestand 51 → 52 | in Ordnung | Jede RPE-Stufe, kein e1RM in Bestwert, Übungsliste und Vergleich, Marke übersteht Lesen, Speichern, zweiten Import und Neuladen. Sätze, die vor dieser Fassung eingelesen wurden, bekommen die Marke auch bei erneutem Import nicht: Die Einheit gilt als schon vorhanden |
+| Zweiter Lauf am selben Tag | in Ordnung | andere Uhrzeit, gleiche Dauer, nur Datum: keiner ersetzt den anderen |
+| 53 Textstreichungen | Stichprobe in Ordnung | Maschinell alle geänderten Texte (46 der Oberfläche, 78 Inhalte): vorhanden in 8 Sprachen, gleiche Zahlen, gleiche Platzhalter. Gelesen: 13 Inhalte in 8 Sprachen, die meisten Oberflächentexte in 5 Sprachen (ohne da, nb, sv) |
+
+Firefox und WebKit fehlen weiterhin für alle Zeilen mit Oberfläche. Der Lauf 51169434950 steht noch in der Warteschlange.
+
+### Schutzregeln auf `bffee9b0` (cloud/s-schutz-2, noch nicht in cloud/integration)
+
+`abnahme-schutzregeln`: 40 von 40 grün im Browser, nur Chromium. A17-1 dort **behoben**. S14 angepasst: Der automatische Vorschlag «etwas schwerer»
+ist entfernt, das deckt CLAUDE.md, Regel 11 (keine Steigerung ohne Quelle); die Betreiberfrage dazu bleibt offen. Der Fall verlangt jetzt für alle
+Rückmeldungen, mit und ohne Schmerz und Einwilligung, nie einen Vorschlag nach oben und weiter die Rücknahme. A17-1 verlangt jetzt ausdrücklich,
+dass der Befund erscheint; vorher wäre er ohne Befund still grün geworden. Beide Fälle sind auf cloud/integration `754a089a` rot, bis
+cloud/s-schutz-2 eingemischt ist. Die übrigen Änderungen des Zweigs sind nicht geprüft.
 
 ### A17 Schutzregeln
 
@@ -285,9 +314,10 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | TE-1 | mittel bis schwer | **Behoben** (`7b8d885e`). «Einstieg erneut durchlaufen» löscht Körperfett und Ruhepuls von heute und speichert ein altes Gewicht als Messung von heute; der Hinweis verspricht, dass Messwerte bleiben (`OnboardingFlow.tsx:149`) | Profil, Schritt zur Person ohne Änderung weiter |
 | TE-2 | mittel | **Behoben** (`7b8d885e`). Labor- und Medikamentenformular verlieren Getipptes, sobald sich im Gesundheitsbereich etwas ändert (`LabForm`, `MedForm` in der Elternkomponente) | Wert tippen, dann Zyklusphase antippen |
 | TE-3 | mittel | **Behoben** (`7b8d885e`). Rückschritt aus `ef1ed154`: ein angefangener Peak-Week-Wettkampf geht beim Personenwechsel mit und wird bei der anderen Person gespeichert | «Neuer Wettkampf», Name, Person wechseln, «Speichern» |
-| PW-1 | schwer | Nach dem Personenwechsel in der Kopfzeile bleibt die angefangene Eingabe stehen; «Speichern» legt sie bei der anderen Person ab. Nachgestellt: Testergebnis (5RM), Tagebucheinheit, Beobachtungswert, Trainingseinheit, Entscheidung im Cockpit. Eingaben bleiben auch in «Eigener Plan» und Laufanalyse stehen, Speichern dort nicht geprüft; HRV-Messung, Hantelweg und Sprunganalyse nur im Code gesehen: kein Schlüssel je Person | Trainer, zwei Personen, Test öffnen, Werte tippen, Person wechseln, «Ergebnis speichern» |
-| PW-2 | mittel | Offene Rückfrage zum Widerruf der Gesundheitseinwilligung bleibt beim Wechsel offen und gilt dann für die andere Person | Gesundheit, Labor «Widerrufen», Person wechseln |
-| PW-3 | mittel | Fotoformular verliert Notiz und Bildauswahl bei jeder Änderung im Gesundheitsbestand (Muster TE-2; Komponente liegt in `PhotoPanel`) | Foto öffnen, Notiz tippen, Zyklustag antippen |
+| PW-1 | schwer | **Behoben** (`990fa669`). Nach dem Personenwechsel in der Kopfzeile bleibt die angefangene Eingabe stehen; «Speichern» legt sie bei der anderen Person ab. Nachgestellt: Testergebnis (5RM), Tagebucheinheit, Beobachtungswert, Trainingseinheit, Entscheidung im Cockpit. Eingaben bleiben auch in «Eigener Plan» und Laufanalyse stehen, Speichern dort nicht geprüft; HRV-Messung, Hantelweg und Sprunganalyse nur im Code gesehen: kein Schlüssel je Person | Trainer, zwei Personen, Test öffnen, Werte tippen, Person wechseln, «Ergebnis speichern» |
+| PW-2 | mittel | **Behoben** (`990fa669`). Offene Rückfrage zum Widerruf der Gesundheitseinwilligung bleibt beim Wechsel offen und gilt dann für die andere Person | Gesundheit, Labor «Widerrufen», Person wechseln |
+| PW-3 | mittel | **Behoben** (`990fa669`). Fotoformular verliert Notiz und Bildauswahl bei jeder Änderung im Gesundheitsbestand (Muster TE-2; Komponente liegt in `PhotoPanel`) | Foto öffnen, Notiz tippen, Zyklustag antippen |
+| PW-4 | gering | «Auswählen» in der Athletenliste leert das Suchfeld, die Liste zeigt wieder alle | Profil, 42 Athleten, «Testperson 3» suchen, Testperson 37 wählen |
 | A14-16 | gering | Zehnerskalen (Peak Week gemessen; Körperbild, Libido und RPE nutzen dasselbe Element): Tasten 18,6 px breit bei 22,6 px Abstand statt 24 px (WCAG 2.5.8) | Peak Week, Tag eintragen, 320 px |
 | A17-1 | gering | Der Befund «Tempo bei gleichem Puls hat sich bewegt» trägt ab 10 Läufen «Belegt durch deine Daten»; 10 s/km und 10 Läufe sind eigene Setzungen. `schwellen.md:554` schlägt «Hinweis» vor, in `vorschlaege.md` fehlt der Punkt | `runFinding.ts:85`, 10 Läufe im selben Pulsband, 10 s/km schneller |
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |

@@ -115,6 +115,8 @@ export interface Row {
   goal?: number | null
   restS?: number
   share?: number
+  /** Satzform nach dem Erledigen gelöst (nur Zwischenstand, nie im Bestand). */
+  released?: boolean
 }
 
 /** Werte des Einstellungsblatts je Position (nur für diese Einheit). */
@@ -440,7 +442,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     const list = r[i] ?? []
     if (list.length >= maxRowsFor(r, i)) return r
     const last = list[list.length - 1]
-    return { ...r, [i]: [...list, { done: false, values: { ...(last?.values ?? {}) }, ...(warmParts?.includes(i) ? { kind: 'warmup' as const } : {}) }] }
+    // Aufwärmsatz nur im Aufwärmteil, und nur, wenn davor keiner auf Arbeitssatz gestellt ist: sonst fehlte er still im Volumen.
+    const warm = warmParts?.includes(i) && (!last || last.kind === 'warmup')
+    return { ...r, [i]: [...list, { done: false, values: { ...(last?.values ?? {}) }, ...(warm ? { kind: 'warmup' as const } : {}) }] }
   })
   const setKind = (i: number, n: number, kind: Row['kind']) =>
     setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, kind } : row)) }))

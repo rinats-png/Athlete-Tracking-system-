@@ -11,6 +11,7 @@ import { familyOfDiscipline } from '@/domain/trainingPlan'
 import { INTENTS, type Phase } from '@/domain/trainingTypes'
 import { addExercise, addOwnSession, copyWeek, createOwnBlock, deleteOwnSession, duplicateSession, removeExercise, setRotation, type EditResult, type ExerciseResult } from '@/domain/trainingBlock'
 import { supersetGroups, toggleSupersetWithPrevious, type SupersetResult } from '@/domain/superset'
+import { PairMethodNotes } from '@/features/plan/PairMethodNotes'
 import { blockText, sessionName, sessionSource } from '@/features/plan/planText'
 import { searchLibrary } from '@/domain/exerciseLibrary'
 import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
@@ -64,6 +65,7 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
           </span>
         </div>
       ))}
+      {groups.size > 0 && <PairMethodNotes testId={`own-pair-notes-${session.id}`} className="mb-3" />}
       <label className="block text-[13px]">
         <span className="label-tag">{t('own.ex.search')}</span>
         <input value={picked ? picked.name : query} onChange={(e) => { setPicked(null); setQuery(e.target.value) }} data-testid={`own-ex-search-${session.id}`} className={field} />

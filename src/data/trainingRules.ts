@@ -62,7 +62,8 @@ export const TRAINING_RULES: EvidenceRule[] = [
       blockDurationWeeks: [6, 8],
     },
     evidence: {
-      strength: 'HIGH',
+      // Eine einzige Studie (Helgerud 2007): nicht höher als «niedrig», wie bei der Uhr.
+      strength: 'LOW',
       specificity: { hybrid: 'EXTRAPOLATED', combat_striking: 'EXTRAPOLATED', combat_grappling: 'EXTRAPOLATED' },
       evidenceTypes: ['rct'],
       sourceIds: ['helgerud_2007'],
