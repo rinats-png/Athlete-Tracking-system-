@@ -13,7 +13,7 @@ on:
     branches: ['cloud/browserlauf-2']
 
 concurrency:
-  group: browser-abnahme-einrichten-2
+  group: browser-abnahme-messfehler
   cancel-in-progress: true
 
 permissions:
@@ -28,11 +28,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { browser: webkit, teil: einrichten, nr: 1 }
-          - { browser: webkit, teil: einrichten, nr: 2 }
-          - { browser: webkit, teil: netz, nr: 1 }
-          - { browser: firefox, teil: netz, nr: 1 }
-          - { browser: webkit, teil: ausfall, nr: 1 }
+          - { browser: webkit, teil: messfehler, nr: 1 }
+          - { browser: firefox, teil: messfehler, nr: 1 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,12 +42,8 @@ jobs:
         run: npm ci
       - name: Prüfbau mit Platzhalter-Server
         run: |
-          # Der Ausfallfall prüft die Behebung zu VA-2, die noch nicht in der Integration ist.
-          if [ "${{ matrix.teil }}" = ausfall ]; then
-            cp tests/abnahme-video-ausfall.spec.ts /tmp/fall.ts
-            git checkout -q --detach 3920dc94
-            sed "/test.fail(true, 'Mangel VA-2/d" /tmp/fall.ts > tests/abnahme-video-ausfall.spec.ts
-          fi
+          # Geprüft wird der Stand der Messfehlerregel, der noch nicht in der Integration ist.
+          git checkout -q --detach origin/cloud/s-abnahme-messfehler-2
           bash scripts/cloud/bau.sh /tmp/neu
       - name: Browser und Videowerkzeug bereitstellen
         run: |
@@ -66,12 +59,10 @@ jobs:
           lauf() { timeout -s INT "$1" npx playwright test "${@:2}" --project="$B" --retries=1 --trace off --reporter=list --output="/tmp/erg/$RANDOM"; }
           export KYDON_DIST=/tmp/neu
           case "${{ matrix.teil }}" in
-            einrichten) lauf 50m tests/abnahme-einrichten.spec -g 'App, echter|App ohne|sofort neu' --repeat-each=25 --retries=0 --workers=1 ;;
-            netz)
+            messfehler)
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
-              lauf 30m tests/abnahme-{training,schutzregeln}.spec.ts --grep "[Oo]hne Netz[: ]|S18" --workers=1 --repeat-each=3 ;;
-            ausfall) lauf 45m tests/abnahme-video-ausfall -g 'Sprung,' --workers=1 --retries=0 ;;
+              lauf 30m tests/abnahme-messfehler.spec.ts -g 'M6, M7|M11' --workers=1 --repeat-each=2 ;;
           esac
           rot=$?
           exit $rot
