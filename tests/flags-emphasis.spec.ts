@@ -10,8 +10,8 @@ import type { StoredResult } from "../src/lib/store/localStore";
 /**
  * Markierungen (§70–§72), RPE-Analyse (§26) und Trainingsschwerpunkte (§30).
  *
- * Die Grenze, die hier bewacht wird: ein Schwerpunkt darf Qualitäten und
- * einen Umfang nennen, aber keinen Trainingsplan. Der Datentyp hat kein Feld
+ * Die Grenze, die hier bewacht wird: ein Schwerpunkt darf Qualitäten und ein
+ * Zeitfenster zum Nachmessen nennen, aber keinen Umfang und keinen Trainingsplan. Der Datentyp hat kein Feld
  * für Übungen, Sätze oder Wiederholungen — und ein Test hält das fest.
  */
 
@@ -66,6 +66,20 @@ test.describe("Markierungen", () => {
     // Information, keine Leistung.
     expect(kinds).toContain("personal_best");
     expect(kinds).not.toContain("significant_improvement");
+  });
+
+  test("neue Bestleistung: «vorher» ist die beste frühere Messung, nicht die letzte", () => {
+    const best = (slug: string, scores: number[]) => {
+      const history = series(slug, scores);
+      return flagsFor(history[scores.length - 1], history).find((f) => f.kind === "personal_best");
+    };
+    // 5 km: 21:40, 21:30, 21:45, 21:35, dann 19:10. Gegen 21:30: 140 s von 1290 s.
+    const run = best("run_5k", [1300, 1290, 1305, 1295, 1150]);
+    expect(run?.values).toMatchObject({ previous: 1290, difference: -140, changePercent: 10.9 });
+    const squat = best("back_squat_1rm", [150, 160, 155, 168]);
+    expect(squat?.values).toMatchObject({ previous: 160, difference: 8, changePercent: 5 });
+    // Eingestellt ist nicht verbessert.
+    expect(best("back_squat_1rm", [150, 160, 155, 160])).toBeUndefined();
   });
 
   test("eine deutliche Verbesserung wird mit ihrem Beleg genannt", () => {
@@ -186,13 +200,11 @@ test.describe("Grösste Verschlechterung", () => {
 });
 
 test.describe("Trainingsschwerpunkte", () => {
-  test("jede Achse hat einen Schwerpunkt mit Fokus, Umfang und Nachweis", () => {
+  test("jede Achse hat einen Schwerpunkt mit Fokus, Zeitfenster und Nachweis", () => {
     const all = allEmphasis();
     expect(all).toHaveLength(PERFORMANCE_DIMENSIONS.length);
     for (const e of all) {
       expect(e.focusKeys.length, e.dimension).toBeGreaterThan(0);
-      expect(e.sessionsPerWeek[0], e.dimension).toBeGreaterThan(0);
-      expect(e.sessionsPerWeek[1], e.dimension).toBeGreaterThanOrEqual(e.sessionsPerWeek[0]);
       expect(e.weeksToRetest[1], e.dimension).toBeGreaterThanOrEqual(e.weeksToRetest[0]);
       // Der Nachweis muss wirklich auf diese Achse einzahlen.
       expect(e.verifyWith.length, e.dimension).toBeGreaterThan(0);
@@ -202,11 +214,10 @@ test.describe("Trainingsschwerpunkte", () => {
     }
   });
 
-  test("der Umfang ist eine Bandbreite, keine Punktzahl", () => {
+  test("das Zeitfenster zum Nachmessen ist eine Bandbreite, keine Punktzahl", () => {
     for (const e of allEmphasis()) {
-      // Eine Punktzahl («3,5 Einheiten pro Woche») würde eine Genauigkeit
-      // vortäuschen, die niemand belegen kann.
-      expect(e.sessionsPerWeek[1], e.dimension).toBeGreaterThan(e.sessionsPerWeek[0]);
+      // Eine einzelne Wochenzahl würde eine Genauigkeit vortäuschen, die
+      // niemand belegen kann.
       expect(e.weeksToRetest[1], e.dimension).toBeGreaterThan(e.weeksToRetest[0]);
     }
   });
@@ -216,7 +227,7 @@ test.describe("Trainingsschwerpunkte", () => {
     // Wiederholungen. Bricht dieser Test, wurde die Grenze verschoben.
     for (const e of allEmphasis()) {
       expect(Object.keys(e).sort()).toEqual(
-        ["dimension", "focusKeys", "sessionsPerWeek", "verifyWith", "weeksToRetest"].sort(),
+        ["dimension", "focusKeys", "verifyWith", "weeksToRetest"].sort(),
       );
     }
   });

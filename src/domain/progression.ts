@@ -9,8 +9,8 @@ import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/loca
  * Wann spricht eine Progressionsregel (`data/progressionRules.ts`) für eine
  * höhere Last? Rein: kein React, kein Speicher.
  *
- * Gezählt wird je Einheit der LETZTE Arbeitssatz der Übung (Aufwärmsätze
- * zählen nicht). Ziel ist die obere Zahl der geplanten Wiederholungen
+ * Gezählt wird je Einheit der LETZTE Arbeitssatz der Übung (Aufwärm- und
+ * Drop-Sätze zählen nicht: ein Drop-Satz hat weniger Last). Ziel ist die obere Zahl der geplanten Wiederholungen
  * («6–8» → 8): Wer am oberen Ende zwei darüber liegt, liegt über der Spanne.
  */
 

@@ -59,7 +59,7 @@ test.describe('Dokumentabdeckung', () => {
     for (const entry of allTests.filter((e) => e.provenance === 'addition')) {
       const reason = additionReason(entry.discipline, entry.slug)
       expect(reason, `${entry.discipline} → ${entry.slug}`).toBeTruthy()
-      expect(reason!.length, `${entry.discipline} → ${entry.slug}: Begründung zu knapp`).toBeGreaterThan(25)
+      expect(reason!.de.length, `${entry.discipline} → ${entry.slug}: Begründung zu knapp`).toBeGreaterThan(25)
     }
   })
 

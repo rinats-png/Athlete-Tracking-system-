@@ -103,8 +103,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Special Judo Fitness Test', en: 'Special judo fitness test' },
     shortName: { de: 'SJFT', en: 'SJFT' },
     summary: {
-      de: 'Der etablierteste sportartspezifische Test im Kampfsport. Bildet die Wettkampfstruktur unmittelbar ab: wiederholte maximale Würfe mit unvollständiger Erholung.',
-      en: 'The most established sport-specific test in combat sports. It mirrors the competition structure directly: repeated maximal throws with incomplete recovery.',
+      de: 'Sportartspezifischer Test im Kampfsport. Bildet die Wettkampfstruktur unmittelbar ab: wiederholte maximale Würfe mit unvollständiger Erholung.',
+      en: 'A sport-specific test in combat sports. It mirrors the competition structure directly: repeated maximal throws with incomplete recovery.',
     },
     instructions: {
       de: 'Drei Serien Ippon-seoi-nage auf zwei Partner: 15 s, 30 s, 30 s, dazwischen jeweils 10 s Pause. Herzfrequenz direkt nach der letzten Serie und nach einer Minute Pause erfassen. Der Index ist die Summe beider Herzfrequenzen geteilt durch die Zahl aller Würfe — je kleiner, desto besser.',
@@ -143,8 +143,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Griffkraft (Handdynamometer)', en: 'Grip strength (dynamometer)' },
     shortName: { de: 'Griffkraft', en: 'Grip' },
     summary: {
-      de: 'Maximale isometrische Griffkraft. In allen Griffkampfsportarten regelmässig leistungsbegrenzend und in keiner Wettkampfleistung enthalten.',
-      en: 'Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.',
+      de: 'Maximale isometrische Griffkraft.',
+      en: 'Maximal isometric grip strength.',
     },
     instructions: {
       de: 'Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit 30–60 s Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus.',
@@ -168,8 +168,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Hang am gestreckten Arm', en: 'Dead hang' },
     shortName: { de: 'Hang', en: 'Hang' },
     summary: {
-      de: 'Griffausdauer unter dem eigenen Körpergewicht. Die Grösse, die im Griffkampf über die letzten Minuten entscheidet.',
-      en: 'Grip endurance under body weight. The quantity that decides the last minutes of a gripping contest.',
+      de: 'Griffausdauer unter dem eigenen Körpergewicht.',
+      en: 'Grip endurance under body weight.',
     },
     instructions: {
       de: 'Aus dem vollständigen Hang, Arme gestreckt, ohne Hilfsmittel. Gemessen wird bis zum Loslassen. Kein Wechsel des Griffs während der Messung.',
@@ -193,8 +193,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Wiederholte Würfe 30 s', en: 'Repeated throws 30 s' },
     shortName: { de: 'Würfe 30 s', en: 'Throws 30 s' },
     summary: {
-      de: 'Maximale Wurfzahl in 30 Sekunden. Bildet den entscheidenden Abschnitt eines Kampfes ab, in dem trotz Ermüdung weiter angegriffen werden muss.',
-      en: 'Maximum number of throws in 30 seconds. Represents the decisive passage of a bout where attacking must continue despite fatigue.',
+      de: 'Maximale Wurfzahl in 30 Sekunden. Wiederholtes Angreifen unter Ermüdung.',
+      en: 'Maximum number of throws in 30 seconds. Repeated attacking under fatigue.',
     },
     instructions: {
       de: 'Ein Partner, eine Wurftechnik, 30 Sekunden maximale Wiederholungszahl. Nur vollständig durchgeführte Würfe zählen. Technik und Partnergewicht in der Notiz festhalten, sonst sind zwei Messungen nicht vergleichbar.',
@@ -238,8 +238,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Schlagtest 60 s', en: 'Punch test 60 s' },
     shortName: { de: 'Schläge 60 s', en: 'Punches 60 s' },
     summary: {
-      de: 'Maximale Schlagzahl in einer Minute. Wird die erste halbe Minute mit erfasst, zeigt die App den Abfall — die aussagekräftigere Zahl als die Gesamtsumme.',
-      en: 'Maximum punches in one minute. If the first half minute is recorded too, the app shows the drop-off — a more informative number than the total.',
+      de: 'Maximale Schlagzahl in einer Minute. Wird die erste halbe Minute mit erfasst, zeigt die App zusätzlich den Abfall.',
+      en: 'Maximum punches in one minute. If the first half minute is recorded too, the app also shows the drop-off.',
     },
   }),
   strikeTest({
@@ -328,8 +328,8 @@ const loadedTask = (
 export const LOADED_TESTS: TestBlueprint[] = [
   loadedTask(
     'farmers_carry', 520, 'Farmers Carry', 'Farmers carry', 'Carry', 5, 900,
-    'Tragen unter Last über eine feste Strecke. Zusammengesetzte Aufgabe aus Griff-, Rumpf- und Beinarbeit — in Hybrid und Einsatzdienst regelmässig die begrenzende Grösse.',
-    'Carrying under load over a set distance. A composite task of grip, trunk and leg work — regularly the limiting quantity in hybrid and duty contexts.',
+    'Tragen unter Last über eine feste Strecke. Zusammengesetzte Aufgabe aus Griff-, Rumpf- und Beinarbeit.',
+    'Carrying under load over a set distance. A composite task of grip, trunk and leg work.',
     'Zwei gleiche Gewichte, aufrechter Gang, keine Ablage. Last und Strecke müssen zwischen zwei Messungen gleich sein, sonst ist die Zeit nicht vergleichbar.',
     'Two equal weights, upright gait, no setting down. Load and distance must match between measurements, otherwise the time is not comparable.',
     'Zwei Kurzhanteln oder Farmers-Griffe, vermessene Strecke',
@@ -340,16 +340,16 @@ export const LOADED_TESTS: TestBlueprint[] = [
     'sled_push', 521, 'Sled Push', 'Sled push', 'Sled Push', 5, 600,
     'Schieben eines beladenen Schlittens. Reine konzentrische Beinarbeit ohne exzentrischen Anteil, dadurch wenig muskelkatererzeugend und häufig testbar.',
     'Pushing a loaded sled. Purely concentric leg work with no eccentric component, hence little soreness and frequently testable.',
-    'Schlitten mit fester Zuladung über eine vermessene Strecke schieben. Untergrund in der Notiz festhalten — Kunstrasen und Beton unterscheiden sich erheblich.',
-    'Push a sled with fixed load over a measured distance. Record the surface in the note — turf and concrete differ considerably.',
+    'Schlitten mit fester Zuladung über eine vermessene Strecke schieben. Untergrund in der Notiz festhalten — Kunstrasen und Beton können sich unterscheiden.',
+    'Push a sled with fixed load over a measured distance. Record the surface in the note — turf and concrete can differ.',
     'Schlitten, Gewichtsscheiben, vermessene Strecke',
     'Sled, plates, measured distance',
       [['sled'], ['added_load'], ['measured_course']],
   ),
   loadedTask(
     'sled_drag', 522, 'Sled Drag / Ziehen', 'Sled drag', 'Sled Drag', 5, 600,
-    'Ziehen einer Last, rückwärts oder am Gurt. Bildet die Rettungs- und Bergebewegung im Einsatzdienst am direktesten ab.',
-    'Dragging a load, backwards or on a harness. The closest representation of a rescue or extraction movement in duty contexts.',
+    'Ziehen einer Last, rückwärts oder am Gurt. Bildet die Rettungs- und Bergebewegung im Einsatzdienst ab.',
+    'Dragging a load, backwards or on a harness. It represents a rescue or extraction movement in duty contexts.',
     'Last über eine vermessene Strecke ziehen, ohne abzusetzen. Zugrichtung und Untergrund gehören in die Notiz.',
     'Drag the load over a measured distance without stopping. Direction of pull and surface belong in the note.',
     'Schlitten oder Gurtsystem, Gewichte, vermessene Strecke',
@@ -358,8 +358,8 @@ export const LOADED_TESTS: TestBlueprint[] = [
   ),
   loadedTask(
     'stair_climb', 523, 'Treppensteigen unter Last', 'Loaded stair climb', 'Treppe', 10, 1200,
-    'Steigen unter Zusatzlast. Für Feuerwehr und Rettungsdienst die tätigkeitsnächste Belastung überhaupt.',
-    'Climbing under added load. For firefighting and EMS the closest load to the actual task.',
+    'Steigen unter Zusatzlast.',
+    'Climbing under added load.',
     'Feste Stockwerkszahl mit fester Zuladung, ohne Pause. Stockwerke, Last und ob mit Atemschutz getragen wurde in der Notiz festhalten.',
     'A fixed number of floors with fixed load, without pause. Record floors, load and whether breathing apparatus was worn.',
     'Treppenhaus, Gewichtsweste oder Ausrüstung',
@@ -400,8 +400,8 @@ export const HYBRID_TESTS: TestBlueprint[] = [
       en: '75 repetitions for time. In the HYROX 26/27 rulebook the wall ball station is longer (100 repetitions). Whole-body strength endurance under high respiratory load.',
     },
     instructions: {
-      de: '75 Wiederholungen auf Zeit, volle Hocke und Zielhöhe erreichen. Ballgewicht und Zielhöhe festhalten — beides verändert die Zeit erheblich.',
-      en: '75 repetitions for time, full squat and target height reached. Record ball weight and target height — both change the time considerably.',
+      de: '75 Wiederholungen auf Zeit, volle Hocke und Zielhöhe erreichen. Ballgewicht und Zielhöhe festhalten — beides kann die Zeit verändern.',
+      en: '75 repetitions for time, full squat and target height reached. Record ball weight and target height — both can change the time.',
     },
     equipmentIds: [['wall_ball'], ['cones']],
     equipment: { de: 'Wall Ball, Zielmarkierung', en: 'Wall ball, target mark' },
@@ -421,8 +421,8 @@ export const HYBRID_TESTS: TestBlueprint[] = [
     name: { de: 'Burpee Broad Jump 80 m', en: 'Burpee broad jump 80 m' },
     shortName: { de: 'Burpee Jump', en: 'Burpee jump' },
     summary: {
-      de: 'Verbindet Schnellkraft mit Kraftausdauer unter hoher Atemlast. Die Station, die im Hybridformat am stärksten auf beide Achsen gleichzeitig zieht.',
-      en: 'Combines power with strength endurance under high respiratory load. The station that draws on both axes simultaneously more than any other.',
+      de: 'Verbindet Schnellkraft mit Kraftausdauer unter hoher Atemlast.',
+      en: 'Combines power with strength endurance under high respiratory load.',
     },
     instructions: {
       de: '80 m im Wechsel aus Burpee und Weitsprung aus dem Stand, auf Zeit. Brust und Oberschenkel müssen den Boden berühren.',
@@ -447,8 +447,8 @@ export const HYBRID_TESTS: TestBlueprint[] = [
     name: { de: '1000 m Rudern', en: '1000 m row' },
     shortName: { de: '1000 m Rudern', en: '1000 m row' },
     summary: {
-      de: 'Kürzeres Zeitfenster als die 2000 m und dadurch stärker anaerob geprägt. Im HYROX-Format die einzige Station mit direkter Leistungsmessung.',
-      en: 'A shorter time domain than the 2000 m and therefore more anaerobic. In the HYROX format the only station with direct power measurement.',
+      de: 'Kürzeres Zeitfenster als die 2000 m und dadurch stärker anaerob geprägt.',
+      en: 'A shorter time domain than the 2000 m and therefore more anaerobic.',
     },
     instructions: {
       de: 'Widerstand auf einen festen Wert einstellen und festhalten. 1000 m so schnell wie möglich, gleichmässig eingeteilt.',
@@ -463,8 +463,8 @@ export const HYBRID_TESTS: TestBlueprint[] = [
 
 export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
   timeTrial(
-    'run_10k', 540, 10000, 1500, 14400, '10 km Lauf', '10 km run', '10 km', 'Nahe an der Schwelle über die volle Distanz. Wer hier nachlässt, hat meist ein Schwellenproblem und kein Problem der maximalen Sauerstoffaufnahme.',
-    'Close to threshold over the whole distance. Whoever fades here usually has a threshold problem, not a maximal-oxygen-uptake problem.',
+    'run_10k', 540, 10000, 1500, 14400, '10 km Lauf', '10 km run', '10 km', 'Nahe an der Schwelle über die volle Distanz.',
+    'Close to threshold over the whole distance.',
     'Vermessene flache Strecke oder Bahn, gleichmässig eingeteilt. An einem anderen Tag als andere Ausdauertests durchführen.',
     'Measured flat route or track, evenly paced. Perform on a different day from other endurance tests.',
     'Vermessene Strecke, Stoppuhr', 'Measured route, stopwatch', [['measured_course'], ['stopwatch']], ['avg_pace_s_per_km'],
@@ -495,8 +495,8 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
     name: { de: '30-Minuten-Schwellentest', en: '30-minute threshold test' },
     shortName: { de: 'Schwelle 30 min', en: 'Threshold 30 min' },
     summary: {
-      de: 'Maximale Distanz in 30 Minuten. Über Stunden ist die Schwelle der bessere Prädiktor als die maximale Sauerstoffaufnahme — und dieser Test kommt ohne Labor an sie heran.',
-      en: 'Maximum distance in 30 minutes. Over hours, threshold predicts better than maximal oxygen uptake — and this test approaches it without a lab.',
+      de: 'Maximale Distanz in 30 Minuten, ohne Labor. Die App bildet daraus die mittlere Pace.',
+      en: 'Maximum distance in 30 minutes, without a lab. The app derives the average pace from it.',
     },
     instructions: {
       de: 'Nach Aufwärmen 30 Minuten maximal gleichmässig laufen. Die mittlere Herzfrequenz der letzten 20 Minuten ist die gebräuchliche Schätzung der Schwellenherzfrequenz.',
@@ -528,8 +528,8 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
     name: { de: 'FTP-Test (20 Minuten)', en: 'FTP test (20 minutes)' },
     shortName: { de: 'FTP 20 min', en: 'FTP 20 min' },
     summary: {
-      de: 'Die etablierte Feldschätzung der Schwellenleistung: 95 % der mittleren Leistung über 20 Minuten. Kein Laborwert.',
-      en: 'The established field estimate of threshold power: 95 % of mean power over 20 minutes. Not a lab value.',
+      de: 'Gebräuchliche Schätzung der FTP: 95 % der mittleren Leistung über 20 Minuten. Kein Laborwert, keine gemessene Schwelle.',
+      en: 'Common estimate of FTP: 95 % of mean power over 20 minutes. Not a lab value, not a measured threshold.',
     },
     instructions: {
       de: 'Nach gründlichem Aufwärmen 20 Minuten maximal gleichmässig fahren. Die App rechnet 95 % daraus als FTP. Gleiches Rad und gleiche Position wie beim Vergleichswert.',
@@ -555,12 +555,12 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
     name: { de: 'Rampentest (Rad)', en: 'Ramp test (bike)' },
     shortName: { de: 'Rampentest', en: 'Ramp test' },
     summary: {
-      de: 'Stufenweise Steigerung bis zur Ausbelastung. Kürzer und weniger belastend als ein 20-Minuten-Test, dafür stärker von der anaeroben Kapazität beeinflusst.',
-      en: 'Stepwise increase to exhaustion. Shorter and less taxing than a 20-minute test, but more influenced by anaerobic capacity.',
+      de: 'Steigerung in Stufen von einer Minute bis zur Ausbelastung.',
+      en: 'Increase in one-minute steps to exhaustion.',
     },
     instructions: {
-      de: 'Stufen von einer Minute mit fester Steigerung bis zum Abbruch. Stufenhöhe in der Notiz festhalten — sie verändert das Ergebnis erheblich.',
-      en: 'One-minute steps with a fixed increment until failure. Record the increment in the note — it changes the result considerably.',
+      de: 'Stufen von einer Minute mit fester Steigerung bis zum Abbruch. Stufenhöhe in der Notiz festhalten — sie kann das Ergebnis verändern.',
+      en: 'One-minute steps with a fixed increment until failure. Record the increment in the note — it can change the result.',
     },
     equipmentIds: [['bike_erg']],
     equipment: { de: 'Smart-Trainer oder Ergometer', en: 'Smart trainer or ergometer' },
@@ -581,8 +581,8 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
     name: { de: 'Spitzenleistung 5 s', en: 'Peak power 5 s' },
     shortName: { de: 'Peak Power', en: 'Peak power' },
     summary: {
-      de: 'Maximale Leistung über fünf Sekunden aus dem Rollen. Im Bahnradsport die zentrale Grösse, auf der Strasse entscheidend für den Zielsprint.',
-      en: 'Maximal power over five seconds from a rolling start. The central quantity in track cycling and decisive for the finish sprint on the road.',
+      de: 'Maximale Leistung über fünf Sekunden aus dem Rollen.',
+      en: 'Maximal power over five seconds from a rolling start.',
     },
     instructions: {
       de: 'Drei Versuche mit vollständiger Erholung dazwischen. Aus dem Rollen antreten, nicht aus dem Stand — sonst misst man die Anfahrt statt der Spitzenleistung.',
@@ -663,8 +663,8 @@ export const SWIM_TESTS: TestBlueprint[] = [
       [['pool'], ['stopwatch']],
   ),
   timeTrial(
-    'swim_400m', 561, 400, 200, 3600, '400 m Schwimmen', '400 m swim', '400 m', 'Die gebräuchlichste Distanz zur Beurteilung der Grundlagenausdauer im Wasser. Lang genug für einen klaren Schwellenanteil, kurz genug für eine regelmässige Wiederholung.',
-    'The most common distance for assessing aerobic base in the water. Long enough for a clear threshold share, short enough to repeat regularly.',
+    'swim_400m', 561, 400, 200, 3600, '400 m Schwimmen', '400 m swim', '400 m', 'Eine Distanz zur Beurteilung der Grundlagenausdauer im Wasser. Lang genug für einen klaren Schwellenanteil, kurz genug für eine regelmässige Wiederholung.',
+    'A distance for assessing aerobic base in the water. Long enough for a clear threshold share, short enough to repeat regularly.',
     'Gleichmässig eingeteilt, maximale Zeit. Bahnlänge und ob mit Neoprenanzug geschwommen wurde gehören in die Notiz.',
     'Evenly paced, maximal effort. Pool length and whether a wetsuit was worn belong in the note.',
     'Schwimmbahn, Stoppuhr', 'Pool lane, stopwatch',

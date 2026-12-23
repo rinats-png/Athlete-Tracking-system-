@@ -54,8 +54,8 @@ const sprint = (
     en: `Acceleration over ${meters} m from a standing start. Short distances measure the first step, longer ones top speed.`,
   },
   instructions: {
-    de: 'Gründlich aufwärmen, inklusive Steigerungsläufe. Start aus dem Stand ohne Anlauf. Bei Handzeit beginnt die Zeit mit der ersten Bewegung, bei Lichtschranken mit dem Durchlaufen der ersten Schranke. Drei Versuche mit voller Pause dazwischen — ohne Pause misst man Ermüdung statt Schnelligkeit.',
-    en: 'Warm up thoroughly, including build-ups. Standing start with no run-up. With hand timing the clock starts on first movement, with light gates when the first gate is crossed. Three attempts with full recovery between them — without it you measure fatigue, not speed.',
+    de: 'Gründlich aufwärmen, inklusive Steigerungsläufe. Start aus dem Stand ohne Anlauf. Bei Handzeit beginnt die Zeit mit der ersten Bewegung, bei Lichtschranken mit dem Durchlaufen der ersten Schranke. Drei Versuche mit voller Pause dazwischen.',
+    en: 'Warm up thoroughly, including build-ups. Standing start with no run-up. With hand timing the clock starts on first movement, with light gates when the first gate is crossed. Three attempts with full recovery between them.',
   },
   equipmentIds: [['measured_course'], ['cones'], ['stopwatch']],
   equipment: {
@@ -388,12 +388,12 @@ export const ENDURANCE_TESTS: TestBlueprint[] = [
     name: { de: '1,5 Meilen Lauf (2414 m)', en: '1.5 mile run' },
     shortName: { de: '1,5 Meilen', en: '1.5 mile' },
     summary: {
-      de: 'Zeitlauf über 2414 m. Verbreiteter Behörden- und Militärstandard.',
-      en: 'Timed run over 2414 m. A common standard in tactical and military testing.',
+      de: 'Zeitlauf über 2414 m (1,5 Meilen).',
+      en: 'Timed run over 2414 m (1.5 miles).',
     },
     instructions: {
-      de: 'Nach Aufwärmen die Strecke so schnell wie möglich laufen, gleichmässig einteilen. Bahn oder vermessene flache Strecke; Gelände und Wind verändern das Ergebnis deutlich.',
-      en: 'After warming up, cover the distance as fast as possible, pacing evenly. Use a track or a measured flat route; terrain and wind change the result markedly.',
+      de: 'Nach Aufwärmen die Strecke so schnell wie möglich laufen, gleichmässig einteilen. Bahn oder vermessene flache Strecke; Gelände und Wind können das Ergebnis verändern.',
+      en: 'After warming up, cover the distance as fast as possible, pacing evenly. Use a track or a measured flat route; terrain and wind can change the result.',
     },
     equipmentIds: [['track', 'measured_course'], ['stopwatch']],
     equipment: { de: 'Laufbahn oder vermessene Strecke, Stoppuhr', en: 'Track or measured route, stopwatch' },
@@ -413,8 +413,8 @@ export const ENDURANCE_TESTS: TestBlueprint[] = [
     name: { de: '5 km Lauf', en: '5 km run' },
     shortName: { de: '5 km', en: '5 km' },
     summary: {
-      de: 'Zeitlauf über 5 km. Längeres Zeitfenster als der Cooper-Test und dadurch stärker von der aeroben Schwelle geprägt.',
-      en: 'Timed 5 km run. A longer time domain than the Cooper test and therefore more shaped by the aerobic threshold.',
+      de: 'Zeitlauf über 5 km auf vermessener, flacher Strecke.',
+      en: 'Timed 5 km run on a measured, flat route.',
     },
     instructions: {
       de: 'Vermessene flache Strecke oder Bahn, gleichmässige Einteilung. An einem anderen Tag als andere Ausdauertests durchführen.',

@@ -395,7 +395,6 @@
     "squat10RmKg": "Knebøy 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Puls ved slutt",
-    "hrAfter1min": "Puls etter 1 min",
     "hrAfter60Bpm": "Puls etter 60 s",
     "successfulAttempts": "Vellykkede forsøk",
     "posture": "Kroppsstilling",
@@ -403,7 +402,9 @@
     "takeOff": "Fraspark",
     "punchType": "Slagtype",
     "bodySide": "Kroppsside",
-    "pullGrip": "Grep"
+    "pullGrip": "Grep",
+    "turnLeftS": "Tid, vending på venstre bein",
+    "turnRightS": "Tid, vending på høyre bein"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -493,7 +494,20 @@
     "run_taper_projection": "Formprognose ved nedtrapping",
     "lactate_threshold_4mmol": "Laktatterskel 4 mmol/l",
     "readiness_band": "Beredskap mot ditt eget spenn",
-    "e1rm_block_compare": "e1RM-blokksammenligning"
+    "e1rm_block_compare": "e1RM-blokksammenligning",
+    "reps": "Repetisjoner",
+    "durationSeconds": "Tid",
+    "peakForceN": "Toppkraft",
+    "reboundHeightCm": "Hopphøyde",
+    "hopDistanceCm": "Hopplengde, svakere side (cm)",
+    "limbSymmetryIndex": "Svakere side i % av den sterkere",
+    "meanSprintTimeS": "Gjennomsnittlig sprinttid (s)",
+    "rsaDecrementPercent": "Prestasjonsfall over sprintene (%)",
+    "total5RmKg": "Sum av de tre 5RM (kg)",
+    "hrDropBpm": "Pulsfall (bpm)",
+    "total3RmKg": "Sum av de tre 3RM (kg)",
+    "total10RmKg": "Sum av de tre 10RM (kg)",
+    "slowerSideTimeS": "Tid, tregere side (s)"
   },
   "categoriesShort": {
     "endurance": "Utholdenhet",
@@ -617,14 +631,14 @@
   },
   "emphasis": {
     "title": "Vektlegging",
-    "volume": "{{minSessions}}–{{maxSessions}} økter per uke, retest etter {{minWeeks}}–{{maxWeeks}} uker",
+    "volume": "KYDON-regel, ikke vitenskapelig vurdert: mål på nytt etter {{minWeeks}}–{{maxWeeks}} uker.",
     "verifyWith": "Kontroller med: {{tests}}",
     "confidence": {
-      "high": "Godt belagt",
-      "medium": "Delvis belagt",
-      "low": "Svakt belagt"
+      "high": "Aksen målt minst tre ganger",
+      "medium": "Aksen målt to ganger",
+      "low": "Aksen målt høyst én gang"
     },
-    "disclaimer": "En prestasjonsanbefaling, ikke medisinsk råd eller treningsplan. Det som nevnes, er aksens egenskaper og et volum som spenn — ingen øvelser, sett eller repetisjoner. Tidsvinduene er en standard i denne appen, ikke en anvisning fra litteraturen.",
+    "disclaimer": "En prestasjonsanbefaling, ikke medisinsk råd eller treningsplan. Bare aksens egenskaper nevnes, ingen mengde, øvelser, sett eller repetisjoner.",
     "focus": {
       "explosiveStrength": "Eksplosiv styrke",
       "jumpTechnique": "Hoppteknikk",
@@ -835,7 +849,8 @@
     "setMain": "Gjør til hovedidrett",
     "isMain": "Hovedidrett",
     "isAdditional": "Tilleggsidrett",
-    "profileTitle": "Prestasjonsprofil {{sport}}"
+    "profileTitle": "Prestasjonsprofil {{sport}}",
+    "rationaleNote": "KYDONs vurdering, ikke vitenskapelig vurdert."
   },
   "testCard": {
     "lastValue": "Siste resultat",
@@ -1079,6 +1094,7 @@
     "noDiscipline": "Uten valgt disiplin finnes det ikke noe krav å lese profilen mot. Velg én i profilen din.",
     "tooFew": "Så snart én akse i disiplinen din er dekket, viser dette hvor tiden hører hjemme.",
     "unmeasured": "Ikke målt ennå — den største ukjente, ikke et funn:",
+    "pending": "KYDON har ennå ingen måleverdi for dette:",
     "unweighted": "Metriske akser uten kravnivå, derfor ikke rangert:",
     "where": "Appen sier hvor tiden hører hjemme. Hva du gjør der, er ditt valg — sammen med treneren din.",
     "all": "Full rangering",
@@ -1252,6 +1268,8 @@
       "repeatSet": "Gjenta sett",
       "newSet": "Tomt sett",
       "e1rmUnsure": "(usikker over 10 rep + RIR, ikke en rekord)",
+      "rirOver5": "Mer enn 5 i reserve: ingen e1RM-anslag",
+      "noReserve": "Reserve ikke oppgitt, beregnet til grensen",
       "duration": "Varighet",
       "rpe": "Anstrengelse (RPE 1–10)",
       "toDiary": "Går inn i dagens dagbok som økt med {{load}} AU.",

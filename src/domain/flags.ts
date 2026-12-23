@@ -4,6 +4,7 @@ import { sameProtocol } from '@/domain/protocolMatch'
 import { assessQuality, isOutlier, type QualityPerson } from '@/domain/dataQuality'
 import { isPersonalBest } from '@/lib/scoring'
 import type { StoredResult } from '@/lib/store/localStore'
+import { lowEffortIsFine } from '@/domain/testEffort'
 
 /**
  * Automatische Markierungen je Ergebnis (§70, §71, §72).
@@ -67,10 +68,13 @@ export function flagsFor(result: StoredResult, history: StoredResult[], person?:
 
   const previous = earlier[0] ?? null
 
-  if (isPersonalBest(history, result)) {
+  // «Vorher» ist die beste frühere Messung, nicht die letzte. Eingestellt ist nicht verbessert: dann keine «neue» Bestleistung.
+  const scores = earlier.map((r) => r.score as number)
+  const best = scores.length === 0 ? null : test.direction === 'lower_is_better' ? Math.min(...scores) : Math.max(...scores)
+  if (isPersonalBest(history, result) && best !== result.score) {
     flags.push({
       kind: 'personal_best',
-      values: previous ? { previous: previous.score as number, ...numbers(directedPercent(result.testSlug, previous.score as number, result.score), result.score - (previous.score as number)) } : {},
+      values: best == null ? {} : { previous: best, ...numbers(directedPercent(result.testSlug, best, result.score), result.score - best) },
     })
   }
 
@@ -96,7 +100,7 @@ export function flagsFor(result: StoredResult, history: StoredResult[], person?:
   }
 
   const rpe = result.values.rpe
-  if (typeof rpe === 'number' && rpe < SUBMAXIMAL_RPE) {
+  if (typeof rpe === 'number' && rpe < SUBMAXIMAL_RPE && !lowEffortIsFine(result.testSlug)) {
     flags.push({ kind: 'submaximal_effort', values: { rpe } })
   }
 

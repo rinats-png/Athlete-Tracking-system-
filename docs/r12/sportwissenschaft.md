@@ -46,7 +46,6 @@ Sortiert nach Schwere. Jede Zeile hat einen Prüfbogen.
 | niedrig | `src/data/testCatalogFieldV2.ts:702` | Burpee-Test «CV unter 3 %» ohne Quelle (8 Sprachen). | [M2](abnahmemappe/messgenauigkeit-belastung.md#m2) |
 | niedrig | `src/domain/load.ts:104` | Monotonie nur über Tage mit Eintrag; nach Foster zählen Ruhetage mit 0. | [M5](abnahmemappe/messgenauigkeit-belastung.md#m5) |
 | niedrig | `src/i18n/de.extra.json:2610` (`runs.finding.volume_jump`) | Zweiter Satz deutet Überlastung an und spricht ohne Quelle über «viele Läufer». | [E10](abnahmemappe/formeln.md#e10) |
-| niedrig | `src/lib/metrics/endurance.ts:147` | `TRAINING_ZONES` unbelegt und unbenutzt (R11 V7). | [E12](abnahmemappe/formeln.md#e12) |
 
 Weitere Befunde je Regel und Formel (Population, Gültigkeit, offene
 Fragen) stehen in den Bögen.
@@ -79,7 +78,7 @@ Einzelheiten: [abnahmemappe/messgenauigkeit-belastung.md](abnahmemappe/messgenau
 | V4 Erhaltungsdosis als Regel | Quelle (Spiering 2021) jetzt an MR_TS26; Regel ungeprüft |
 | V5 Gültigkeitsgruppe bei Cooper/Shuttle-Run | offen (nicht Teil dieses Pakets) |
 | V6 Laktatschwelle in Stufenfolge | **behoben** |
-| V7 `TRAINING_ZONES` entfernen | offen, Bogen E12 (fremde Datei, ohne Wirkung) |
+| V7 `TRAINING_ZONES` entfernen | erledigt (Schwellenvorschlag 244) |
 | V8 Seitenunterschied 0/0, 1RM null statt 0 | offen, Bogen D4 |
 | V9 Volltextabgleich der 68 Referenzwerte | offen, Bogen D6; braucht Volltexte |
 | V10 Hinweis bei 4 Messungen oder Leave-one-out | offen, Bogen U1 |

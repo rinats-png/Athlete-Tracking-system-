@@ -23,6 +23,7 @@ export async function loadContentRoots(): Promise<unknown[]> {
   // Belege gehören nicht ins Startpaket — sie kommen erst mit der Sprache,
   // die sie braucht, oder mit dem Bildschirm, der sie zeigt.
   return Promise.all([
+    import('@/data/additionReasons'),
     import('@/data/equipment'),
     import('@/data/equipmentPresets'),
     import('@/data/methodEvidence'),
