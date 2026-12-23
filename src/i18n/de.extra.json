@@ -7818,7 +7818,7 @@
   "caveat": {
     "noTransitions": "Ohne Wechselzeit: Die Gesamtzeit enthält nur Läufe und Stationen.",
     "vo2maxIft": "VO2max ist hier eine Schätzung aus Daten von Spielern um 16 Jahre. Schon mit 19,5 Jahren lag sie im Mittel rund 4 ml/kg/min zu hoch; für andere Altersgruppen ist sie nicht geprüft.",
-    "pmax": "Pmax kommt aus der Verlängerung einer Geraden. Liegen die Sprunghöhen mit und ohne Zusatzlast nahe beieinander, wird sie stark überschätzt: Wähle Lasten, die die Höhe deutlich senken.",
+    "pmax": "Der Messfehler ist gross. Pmax ist aus einer Geraden durch zwei oder drei Sprünge gerechnet; KYDON deutet den Wert nicht.",
     "ruffierOrder": "Der Puls nach der Belastung liegt unter dem Ruhepuls. Bitte die Eingaben prüfen.",
     "dropHeight": "Die Sprunghöhe ist aus der Flugzeit gerechnet; die eingetragene Höhe zählt nicht.",
     "boscoFlight": "Die mittlere Flugzeit je Sprung ist unrealistisch lang. Bitte Flugzeit und Zahl der Sprünge prüfen."

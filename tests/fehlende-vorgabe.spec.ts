@@ -189,7 +189,7 @@ test('Bildschirm: Sprungprofil zeigt keine Bestleistung und erreicht kein Ziel',
   const profile = (sjHeight1Cm: number, day: string, id: string) => ({ ...stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm }, day), id })
   await seed(page, [profile(25, '2026-01-10', 'fv-alt'), profile(28, '2026-02-10', 'fv-neu')])
   await page.goto('/ergebnis/fv-neu', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByTestId('development-not-comparable')).toContainText('vergleicht ihn aber nicht')
+  await expect(page.getByTestId('development-not-comparable')).toContainText('deutet und vergleicht es nicht')
   await expect(page.getByText(/Bestleistung|704/)).toHaveCount(0)
 })
 

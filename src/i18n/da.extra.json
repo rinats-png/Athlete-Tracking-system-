@@ -7818,7 +7818,7 @@
   "caveat": {
     "noTransitions": "Uden skiftetid: Den samlede tid indeholder kun løb og stationer.",
     "vo2maxIft": "VO2max er her et skøn ud fra data fra spillere på omkring 16 år. Allerede ved 19,5 år lå det i gennemsnit omkring 4 ml/kg/min for højt; for andre aldersgrupper er det ikke afprøvet.",
-    "pmax": "Pmax kommer fra forlængelsen af en ret linje. Ligger springhøjderne med og uden ekstra belastning tæt på hinanden, overvurderes den kraftigt: Vælg belastninger, der sænker højden tydeligt.",
+    "pmax": "Målefejlen er stor. Pmax er beregnet ud fra en ret linje gennem to eller tre spring; KYDON tolker ikke værdien.",
     "ruffierOrder": "Pulsen efter belastningen ligger under hvilepulsen. Tjek venligst indtastningerne.",
     "dropHeight": "Springhøjden er beregnet ud fra flyvetiden; den indtastede højde tæller ikke.",
     "boscoFlight": "Den gennemsnitlige flyvetid pr. spring er urealistisk lang. Tjek venligst flyvetid og antal spring."

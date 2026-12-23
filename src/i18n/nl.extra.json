@@ -7818,7 +7818,7 @@
   "caveat": {
     "noTransitions": "Zonder wisseltijd: de totaaltijd bevat alleen loopstukken en stations.",
     "vo2maxIft": "VO2max is hier een schatting uit gegevens van spelers van rond de 16 jaar. Al bij 19,5 jaar lag die gemiddeld ongeveer 4 ml/kg/min te hoog; voor andere leeftijdsgroepen is die niet getoetst.",
-    "pmax": "Pmax komt uit de verlenging van een rechte lijn. Liggen de spronghoogtes met en zonder extra last dicht bij elkaar, dan wordt ze sterk overschat: kies lasten die de hoogte duidelijk verlagen.",
+    "pmax": "De meetfout is groot. Pmax is berekend uit een rechte lijn door twee of drie sprongen; KYDON duidt de waarde niet.",
     "ruffierOrder": "De hartslag na de belasting ligt onder de rusthartslag. Controleer je invoer.",
     "dropHeight": "De spronghoogte is berekend uit de vluchttijd; de ingevoerde hoogte telt niet.",
     "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen."

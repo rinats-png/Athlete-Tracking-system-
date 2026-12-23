@@ -7818,7 +7818,7 @@
   "caveat": {
     "noTransitions": "Uten byttetid: Totaltiden inneholder bare løp og stasjoner.",
     "vo2maxIft": "VO2max er her et anslag fra data om spillere rundt 16 år. Allerede ved 19,5 år lå det i snitt rundt 4 ml/kg/min for høyt; for andre aldersgrupper er det ikke prøvd.",
-    "pmax": "Pmax kommer fra forlengelsen av en rett linje. Ligger hopphøydene med og uten tilleggslast nær hverandre, blir den kraftig overvurdert: Velg laster som senker høyden tydelig.",
+    "pmax": "Målefeilen er stor. Pmax er beregnet fra en rett linje gjennom to eller tre hopp; KYDON tolker ikke verdien.",
     "ruffierOrder": "Pulsen etter belastningen ligger under hvilepulsen. Sjekk inntastingene.",
     "dropHeight": "Hopphøyden er beregnet fra flytiden; den oppgitte høyden teller ikke.",
     "boscoFlight": "Gjennomsnittlig flytid per hopp er urealistisk lang. Sjekk flytiden og antall hopp."

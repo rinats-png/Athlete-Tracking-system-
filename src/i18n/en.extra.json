@@ -7818,7 +7818,7 @@
   "caveat": {
     "noTransitions": "No transition time: the total contains only runs and stations.",
     "vo2maxIft": "VO2max here is an estimate from data on players around 16 years old. Already at 19.5 years it was on average about 4 ml/kg/min too high; it has not been tested for other age groups.",
-    "pmax": "Pmax comes from extending a straight line. If the jump heights with and without added load are close together, it is strongly overestimated: choose loads that clearly lower the height.",
+    "pmax": "The measurement error is large. Pmax is calculated from a straight line through two or three jumps; KYDON does not interpret the value.",
     "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.",
     "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.",
     "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."

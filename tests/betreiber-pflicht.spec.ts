@@ -5,6 +5,8 @@ import { getTest } from '../src/data/testCatalog'
 import { comparableResults } from '../src/domain/change'
 import { lastDistance } from '../src/domain/distancePrefill'
 import { entryHints } from '../src/domain/entryHints'
+import { goalProgress } from '../src/domain/testGoal'
+import { isPersonalBest } from '../src/lib/scoring'
 import { samozinoJumpProfile } from '../src/domain/fieldPhysiology'
 import { atMeasurementAge } from '../src/domain/measurementAge'
 import { missingConditions } from '../src/domain/protocolMatch'
@@ -103,17 +105,18 @@ test('23: im Gruppentest steht die letzte Strecke, sobald die Zeile begonnen ist
 test('28: Sprungprofil wird nach der Versuchsanlage gesperrt, nicht nach dem Ergebnis', () => {
   const at = (bw: number, load: number, heavy: number, h0 = 35) => samozinoJumpProfile(bw, 0.35, [{ addedKg: 0, jumpHeightCm: h0 }, { addedKg: load, jumpHeightCm: heavy }])
   const keys = (bw: number, load: number, heavy: number, h0 = 35) => entryHints('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: h0, load1Kg: load, sjHeight1Cm: heavy }, bw).map((h) => h.messageKey)
-  // Unter 40 % der Körpermasse kein Wert, wie steil die Gerade auch ausfällt (80 kg: 31,5 kg reichen nicht, 32 kg schon).
+  // Unter der halben Körpermasse minus 2,5 kg kein Wert, wie steil die Gerade auch ausfällt.
   for (const heavy of [33.5, 28, 22]) expect(at(80, 20, heavy), `20 kg, ${heavy} cm`).toBeNull()
-  expect(at(80, 31, 24)).toBeNull()
-  expect(at(80, 32, 24)).not.toBeNull()
+  expect(at(80, 37, 24)).toBeNull()
+  expect(at(80, 37.5, 24)).not.toBeNull()
+  expect(at(81, 40, 24)).not.toBeNull()
   expect(keys(80, 20, 28)).toEqual(['quality.fvNarrow'])
   // Ab der Mindestlast gibt es den Wert auch dann, wenn die Ablesung ihn stark verschiebt.
   expect(at(75, 40, 30)).not.toBeNull()
   expect(keys(75, 40, 30)).toEqual([])
   // Fällt die Gerade nicht, ist das der eigene Grund.
-  expect(at(80, 32, 17, 40)).toBeNull()
-  expect(keys(80, 32, 17, 40)).toEqual(['quality.fvNoLine'])
+  expect(at(80, 40, 15, 40)).toBeNull()
+  expect(keys(80, 40, 15, 40)).toEqual(['quality.fvNoLine'])
   expect(at(75, 40, 24)!.pmaxWPerKg).toBeCloseTo(27.6, 1)
   // Fast gleiche Höhen trotz schwerer Last ergäben weit über 100 W/kg: das ist kein Wert.
   for (const heavy of [34, 33.5]) {
@@ -124,6 +127,18 @@ test('28: Sprungprofil wird nach der Versuchsanlage gesperrt, nicht nach dem Erg
   const view = atMeasurementAge(old, null)
   expect([view.score, view.metrics.pmax_w_per_kg_fv, view.metrics.v0_m_s]).toEqual([null, undefined, undefined])
   expect([old.score, old.metrics.pmax_w_per_kg_fv], 'Bestand unverändert').toEqual([226.8, 226.8])
+})
+
+test('28: Sprungprofil ohne Aufforderung zu einer Last, ohne Bestleistung und Ziel', () => {
+  for (const lang of ['de', 'en', 'es', 'fr', 'nl', 'nb', 'sv', 'da']) {
+    const read = (file: string) => JSON.parse(readFileSync(`src/i18n/${file}.json`, 'utf8'))
+    const texts = [read(lang).quality.fvNarrow, read(lang).quality.fvUncertain, read(`${lang}.extra`).caveat.pmax] as string[]
+    for (const text of texts) expect(text, `${lang}: keine Zahl, keine Last als Ziel`).not.toMatch(/\d|%|\bkg\b/)
+  }
+  expect(readFileSync('src/i18n/de.extra.json', 'utf8')).not.toContain('Wähle Lasten')
+  const r = stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm: 24 }, { pmax_w_per_kg_fv: 27.6 }, 27.6)
+  expect(isPersonalBest([r], r)).toBe(false)
+  expect(goalProgress([r], 'fv_profile_jump', 40)).toBeNull()
 })
 
 test('20: altes Lauftempo aus unmöglicher Gesamtzeit steht weder im Bericht noch in der CSV', async ({ page }) => {

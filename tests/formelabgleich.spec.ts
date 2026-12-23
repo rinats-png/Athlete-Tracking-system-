@@ -104,7 +104,7 @@ test.describe('E-3 Kraft-Geschwindigkeits-Profil', () => {
     expect(derive('fv_profile_jump', values).pmax_w_per_kg_fv).toBeUndefined()
     expect(hints('fv_profile_jump', values)).toEqual(['warning:load1Kg:quality.fvNarrow'])
     expect(assessQuality(stored('fv_profile_jump', values, '2026-10-01')).reasons).toContain('quality.fvNarrow')
-    expect(hints('fv_profile_jump', jump({ load1Kg: 40, sjHeight1Cm: 22 })), 'ab 40 % der Körpermasse').toEqual([])
+    expect(hints('fv_profile_jump', jump({ load1Kg: 40, sjHeight1Cm: 22 })), 'ab der halben Körpermasse').toEqual([])
   })
 })
 

@@ -32,7 +32,8 @@ export function GoalBlock({ result }: { result: StoredResult }) {
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState<number | null>(goal ?? null)
 
-  if (!test) return null
+  // Sprungprofil: nie verglichen, also auch kein Ziel (Betreiberentscheidung 28).
+  if (!test || testSlug === 'fv_profile_jump') return null
   const evaluation = evaluateResult(data.results, result, { context: ratingContextOf(data.profile), goal, maxAge: coachMaxAge }).goal
   const progress = evaluation.available ? evaluation.progress : null
   // Ziel je Test, Messung je Variante: bei mehreren Varianten kein «erreicht».

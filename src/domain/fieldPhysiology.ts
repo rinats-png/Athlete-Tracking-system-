@@ -286,18 +286,19 @@ export function jumpProfilePoints<T extends { addedKg: number; jumpHeightCm: num
 }
 
 /**
- * Kleinster Anteil der Körpermasse, den die schwerste Zusatzlast haben muss.
- * KYDON-Festlegung ohne Quelle, aus eigener Rechnung mit den Tagesfehlern der
- * Sprunghöhe nach Lindberg 2021: ab 40 % liegt der mittlere Pmax höchstens 3 %
- * neben dem wahren, bei 25 % bis zu 10 %
+ * Kleinste schwerste Zusatzlast für ein Profil: die halbe Körpermasse, mit
+ * 2,5 kg Spielraum für übliche Scheiben. KYDON-Festlegung, hergeleitet aus
+ * einer eigenen Rechnung mit den Fehlern der Sprunghöhe nach Lindberg 2021
  * (docs/forschung/formeln/sprungprofil-mindestlast.txt). Gesperrt wird nach der
  * Versuchsanlage, nicht nach dem Ergebnis: eine Sperre nach dem Ergebnis lässt
- * bevorzugt zu niedrige Werte durch.
+ * bevorzugt zu niedrige Werte durch. Die Zahl steht in keinem Oberflächentext —
+ * niemand soll zu einer Last aufgefordert werden.
  */
-export const JUMP_MIN_LOAD_PERCENT = 40
+export const JUMP_MIN_LOAD_SHARE = 0.5
+export const JUMP_LOAD_SLACK_KG = 2.5
 
 export function jumpLoadTooLight(bodyMassKg: number, points: { addedKg: number }[]): boolean {
-  return Math.round((Math.max(0, ...points.map((p) => p.addedKg)) / bodyMassKg) * 100) < JUMP_MIN_LOAD_PERCENT
+  return Math.max(0, ...points.map((p) => p.addedKg)) < JUMP_MIN_LOAD_SHARE * bodyMassKg - JUMP_LOAD_SLACK_KG
 }
 
 export function samozinoJumpProfile(

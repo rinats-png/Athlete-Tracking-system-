@@ -297,8 +297,8 @@ test.describe('Sprung', () => {
       }
       const { f0, v0, pmax } = fit([h0, h1, h2])
       if (pmax == null) continue
-      // KYDON-Festlegungen: schwerste Zusatzlast mindestens 40 % der Körpermasse, Pmax höchstens 100 W/kg.
-      const enough = Math.round((l2 / bw) * 100) >= 40
+      // KYDON-Festlegungen: schwerste Zusatzlast mindestens halbe Körpermasse minus 2,5 kg, Pmax höchstens 100 W/kg.
+      const enough = l2 >= bw / 2 - 2.5
       const m = d('fv_profile_jump', { pushOffCm: po, sjHeight0Cm: h0, load1Kg: l1, sjHeight1Cm: h1, load2Kg: l2, sjHeight2Cm: h2 }, { bodyWeightKg: bw })
       if (!enough || pmax / bw > 100) {
         expect('pmax_w_per_kg_fv' in m).toBe(false)
