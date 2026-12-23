@@ -5,6 +5,7 @@ import type { EvidenceRule } from '@/domain/trainingTypes'
 import { blockReviewState, sessionReviewState, type ReviewState } from '@/domain/planReview'
 import type { ProgramIndex } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
+import { nachladen } from '@/lib/nachladen'
 import { cn } from '@/lib/utils'
 
 /**
@@ -23,11 +24,14 @@ export function useReviewState(
   useEffect(() => {
     if (!block) return
     let live = true
-    void Promise.all([
-      import('@/data/trainingRules'),
-      import('@/domain/library'),
-      needsIndex ? import('@/data/library').then((m) => m.loadProgramIndex()) : Promise.resolve(null),
-    ]).then(([r, l, index]) => {
+    // Fehlt ein Teil, fehlte sonst still der Hinweis «noch nicht geprüft» (Regel 11).
+    void nachladen(() =>
+      Promise.all([
+        import('@/data/trainingRules'),
+        import('@/domain/library'),
+        needsIndex ? import('@/data/library').then((m) => m.loadProgramIndex()) : Promise.resolve(null),
+      ]),
+    ).then(([r, l, index]) => {
       if (live) setDeps({ rules: r.TRAINING_RULES, libraryBlockReviewed: l.libraryBlockReviewed, index })
     })
     return () => {
