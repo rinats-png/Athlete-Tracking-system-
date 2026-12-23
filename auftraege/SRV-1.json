@@ -3,13 +3,17 @@
  "prio": 1,
  "schreibt": [],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "SRV-1",
  "titel": "Server: Einwilligung erzwingen und Versionskontrolle (nur isoliert)",
  "wer": "Supabase",
  "abnahme": "echte lokale DB, Fremdprüfung",
  "angelegt": "2026-12-23T17:52Z",
  "seit": "2026-12-23T18:01Z",
- "aktiv": "2026-12-23T18:01Z",
- "uebergaben": 0
+ "aktiv": "2026-12-23T18:43Z",
+ "uebergaben": 0,
+ "verdichtungen": 1,
+ "ergebnis": "Zwei Migrationen und Ergänzung der Löschsperre entworfen, 22/22 am lokalen Stapel, neue App 45/54 grün (8 rot geklärt, keiner durch SRV-1). Fremdprüfung offen. docs/sprint/SRV-1.md",
+ "gleich": 0,
+ "commit": "f021d4ea"
 }
