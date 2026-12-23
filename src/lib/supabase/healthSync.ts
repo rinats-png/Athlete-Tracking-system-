@@ -12,8 +12,10 @@ import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { doubtMissing, doubtUnconfirmed, labelled, mergeConsents, recognised, rewritten, waitsFromFile } from '@/domain/healthConsent'
-import { asStored, categoryOf, dayOf, deletedEntries, forServer, healthRecords, lacksGrant, mergeHealth, metaData, metaOf, planHealthPush, recordStanding, restoredEntries, sameMeta, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
+import { asStored, categoryOf, dayOf, deletedEntries, forServer, healthRecords, lacksGrant, mergeHealth, metaData, metaOf, planHealthPush, recordStanding, restoredEntries, sameContent, sameMeta, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
 import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
+import { changedBy, holdsVersion, isVersionCopy, knewRow, versionsAside, withoutRevoked, type SentRow, type VersionCopy } from '@/lib/health/bothVersions'
+import { copiesHere, dropUnsent, keepUnsent, readUnsent, unsentData } from '@/lib/store/unsent'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
@@ -221,6 +223,8 @@ export interface HealthSyncReport {
   pulled: number
   /** Zeilen, die sich nicht entschlüsseln liessen — fremder Schlüssel oder beschädigt. */
   unreadable: number
+  /** Sicherungen mit der anderen Fassung eines Eintrags, die noch niemand gespeichert oder verworfen hat: so lange ist nicht alles abgeglichen. */
+  kept: number
   /**
    * `other_account`: der Bestand auf diesem Gerät gehört zu einem anderen Konto — wie beim Abgleich (`sync.ts`).
    * `locked`: am Konto gilt inzwischen ein anderer Schlüssel oder keiner.
@@ -229,7 +233,8 @@ export interface HealthSyncReport {
   reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed' | 'other_account' | 'update_required'
 }
 
-const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, reason })
+const keptHere = (): number => readUnsent().filter(isVersionCopy).length
+const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, kept: keptHere(), reason })
 
 /** Eine Zeile ohne ihren Inhalt. */
 interface Head {
@@ -267,8 +272,13 @@ const PASSES = 6
  * Was unter eine unklare Zusage fällt, bleibt, wo es ist (`domain/healthConsent.ts`).
  *
  * GELÖSCHTES gilt, bis der Server es weiss: bis dahin holt keine Zeile den
- * Eintrag zurück, auch keine, die ein anderes Gerät inzwischen geändert hat.
+ * Eintrag zurück, die so dasteht, wie dieses Gerät sie kannte.
  * Danach heisst eine lebende Zeile, dass ihn jemand zurückgeholt hat.
+ *
+ * BEIDE GEÄNDERT: keine Fassung geht verloren (`health/bothVersions.ts`). Die hiesige
+ * bleibt, die andere wird erst gesichert und dann überschrieben. Eine Löschung gilt
+ * der Fassung, die der Löschende kannte; hat jemand den Eintrag inzwischen geändert,
+ * bleibt er. Nicht zu sichern oder unter unklarer Zusage: dann bleibt alles, wie es ist.
  *
  * GELÖSCHTE PERSONEN gleicht der Lauf nicht mehr ab, auch wenn dieses Gerät sie
  * noch führt; ihre Zeilen räumt er am Ende (`healthPerson.ts`).
@@ -307,6 +317,8 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   const unreadable = new Set<string>()
   /** Während des Laufs hat ein anderes Gerät den Schlüssel gewechselt oder gelöscht. */
   let locked = false
+  /** Eine andere Fassung liess sich nicht sichern. Überschrieben ist nichts, abgeglichen aber auch nicht. */
+  let stuck = false
 
   const scope = scopeOf(supabase, uid, read, holds)
   const table = () => supabase.from('health_entries')
@@ -374,6 +386,32 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     const versions = new Map(healthRecords(now).map((record) => [record.entryId, record.updatedAt]))
     const wanted = healthRecords(expected).filter((record) => record.kind !== 'meta')
     return versions.size === wanted.length + 1 && wanted.every((record) => versions.get(record.entryId) === record.updatedAt)
+  }
+
+  const versionCopies = () => readUnsent(uid).filter(isVersionCopy)
+  /** Was inzwischen widerrufen ist, geht auch aus diesen Sicherungen, und leere bleiben nicht liegen. */
+  const tidyCopies = async () => {
+    for (const copy of versionCopies()) {
+      const data = await unsentData(copy.at)
+      if (!data) continue
+      const left = withoutRevoked(data, read().athletes)
+      if (left.count === 0) await dropUnsent(copy.at)
+      else if (left.data !== data) await keepUnsent({ ...copy, count: left.count }, left.data)
+    }
+  }
+  /** Die fremden Fassungen auf diesem Gerät sichern, jede einmal. `false`: es ging nicht. */
+  const keepVersions = async (owner: StoredAthlete, rows: Opened[]): Promise<boolean> => {
+    const kept = (await Promise.all(versionCopies().map((copy) => unsentData(copy.at)))).filter((data) => data != null)
+    const fresh = rows.filter((row) => !kept.some((data) => holdsVersion(data, owner.id, row)))
+    const aside = fresh.length > 0 ? versionsAside(owner, fresh) : null
+    if (!aside) return fresh.length === 0
+    let time = Date.now()
+    while (copiesHere().some((copy) => copy.at === new Date(time).toISOString())) time += 1
+    const copy: VersionCopy = { at: new Date(time).toISOString(), count: aside.count, user: uid, owner: '', health: true }
+    const saved = await keepUnsent(copy, aside.data)
+    // Halb Gesichertes bleibt nicht liegen, und nichts, wenn inzwischen jemand abgemeldet oder alles gelöscht hat.
+    if (!saved || !holds()) await dropUnsent(copy.at)
+    return saved && holds()
   }
 
   type Step = 'ok' | 'again' | 'failed'
@@ -461,7 +499,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
 
   /** Die Einträge eines Athleten. `wrote`: hier wurde etwas geschrieben, das ein Widerruf von anderswo treffen könnte. */
   const exchange = async (athleteId: string, heads: Map<string, Head>): Promise<Step | 'wrote'> => {
-    const last = known[athleteId]?.rows ?? {}
+    const last: Record<string, SentRow> = known[athleteId]?.rows ?? {}
     const wantedAgain = wantedBack(athleteId)
     const ids = new Map<string, string>()
     const idOf = async (entryId: string) => {
@@ -481,11 +519,11 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     // --- Holen: was neu ist oder hier fehlt. Eine gelöschte Zeile braucht dafür nicht geöffnet zu werden. ---
     /** Welche Fassung jede Zeile auf dem Server trägt. */
     const there = new Map<string, KnownRow>()
-    const buried: { entryId: string; at: string }[] = []
+    const buried: { id: string; entryId: string; at: string }[] = []
     const wanted: string[] = []
     const noteBuried = (id: string, at: string) => {
       there.set(id, { at, mine: '' })
-      if (last[id]?.at !== at && here.has(id)) buried.push({ entryId: here.get(id)!, at })
+      if (last[id]?.at !== at && here.has(id)) buried.push({ id, entryId: here.get(id)!, at })
     }
     for (const [id, head] of heads) {
       if (id === metaId) continue
@@ -515,6 +553,20 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       }
     }
 
+    // --- Sichern: was hier UND dort geändert wurde. Vor dem Einarbeiten, denn das darf nicht warten. ---
+    const ready = athlete(athleteId)
+    if (!ready) return 'ok'
+    /** Ob dieser Eintrag hier und dort verschieden geändert ist. */
+    const clash = (owner: StoredAthlete, { id, at, entryId, data }: Opened): boolean => {
+      const own = healthRecords(owner).find((record) => record.entryId === entryId)
+      return own != null && changedBy(last[id], own.updatedAt, at, there.get(id)!.mine) === 'both' && !sameContent(own.data, data)
+    }
+    const valid = (owner: StoredAthlete, entryId: string, data: unknown) => recordStanding(owner.health, entryId, data) === 'valid'
+    const aside = opened.filter((row) => clash(ready, row) && valid(ready, row.entryId, row.data))
+    const saved = new Set((await keepVersions(ready, aside)) ? aside : [])
+    // Während des Sicherns widerrufen: dann bleibt es auch dort nicht.
+    if (aside.length > 0) await tidyCopies()
+
     // --- Einarbeiten: ab hier ohne Warten, gegen den Bestand, wie er jetzt ist. ---
     const now = athlete(athleteId)
     if (!now) return 'ok'
@@ -523,6 +575,9 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     const back = restoredEntries(now)
     const otherVersion = changedSinceDrop(athleteId)
     const local = new Map(healthRecords(now).map((record) => [record.entryId, record.updatedAt]))
+    /** Zeilen, an denen dieser Lauf nichts ändert: es ist noch nicht entschieden, oder die andere Fassung ist nicht gesichert. */
+    const waiting = new Set<string>()
+    let late = false
     const incoming: IncomingHealth[] = []
     // Beim ersten Lauf nach einer älteren Fassung: was hier schon einmal war (`healthRun.ts`). Belegt ist es, wenn die
     // Zeile von damals ist oder von diesem Gerät; das sagt der Server. Bei einer späteren von einem anderen Gerät bleibt
@@ -545,14 +600,29 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     const left = leftHere(athleteId)
     const missing = new Set<HealthCategory>()
     // Gelöscht dort, und hier danach ausdrücklich zurückgeholt: dann gilt das.
-    for (const { entryId, at } of buried) if (!((back.get(entryId) ?? '') > at)) incoming.push({ entryId, deleted: true, data: null })
+    // Ebenso, wenn er hier seit dem gemeinsamen Stand geändert wurde: wer dort löschte, kannte diese Fassung nicht.
+    for (const { id, entryId, at } of buried) {
+      const was = last[id]
+      const changedHere = was != null && !was.held && was.mine !== '' && was.mine !== '?' && was.mine !== local.get(entryId)
+      if (!changedHere && !((back.get(entryId) ?? '') > at)) incoming.push({ entryId, deleted: true, data: null })
+    }
     for (const row of opened) {
       const { id, at, entryId, data } = row
       // Hat jemand die Zeile geändert, seit hier «Endgültig löschen» gesagt wurde, galt das nicht ihr.
       const gone = otherVersion(id, at) ? undefined : marks.get(entryId)
       const was = wasHere(row)
       // Ohne Stand entscheidet der Zeitpunkt der Zeile; im Zweifel bleibt der Eintrag.
-      if (gone && (last[id] ? last[id].mine !== '' : gone > at || was === 'proven' || was === 'repeated')) continue
+      const version = there.get(id)!.mine
+      // Dort geändert, seit dieses Gerät die Zeile kannte: gelöscht wurde hier eine andere Fassung.
+      const unseen = last[id] != null && !last[id].held && !knewRow(last[id], at, version)
+      if (gone && unseen) {
+        const standing = recordStanding(now.health, entryId, data)
+        // Unter einem Widerruf räumt ihn der Schritt unten; ist die Zusage unklar, bleibt er dort, bis der Mensch antwortet.
+        if (standing === 'open') waiting.add(id)
+        if (standing === 'valid') incoming.push({ entryId, deleted: false, data })
+        continue
+      }
+      if (gone && (last[id] ? last[id].mine !== '' || last[id].sent === version : gone > at || was === 'proven' || was === 'repeated')) continue
       // Hier fehlt es, und niemand weiss, warum. Unter einem Widerruf räumt es der Schritt unten.
       if (!gone && !local.has(entryId) && !wantedAgain.has(id) && (last[id]?.held || (was && !left.has(entryId)))) {
         if (recordStanding(now.health, entryId, data) === 'ended') continue
@@ -563,7 +633,26 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
         if (!last[id] && category) missing.add(category)
         continue
       }
-      incoming.push({ entryId, deleted: false, data, wins: last[id] != null && last[id].mine === local.get(entryId) })
+      if (clash(now, row)) {
+        const own = healthRecords(now).find((record) => record.entryId === entryId)!
+        const standing = recordStanding(now.health, entryId, data)
+        if (standing === 'open' || !valid(now, entryId, own.data)) {
+          waiting.add(id)
+          continue
+        }
+        if (standing === 'valid' && !saved.has(row)) {
+          waiting.add(id)
+          // Erst während des Sicherns hier geändert: der nächste Durchgang sichert es.
+          if (aside.includes(row)) stuck = true
+          else late = true
+          continue
+        }
+        // Die hiesige geht gleich hinaus, auch wenn beide dieselbe Zeit tragen.
+        there.set(id, { at, mine: '?' })
+      }
+      const by = local.has(entryId) ? changedBy(last[id], local.get(entryId) ?? null, at, version) : 'there'
+      const same = by === 'both' && !clash(now, row)
+      incoming.push({ entryId, deleted: false, data, ...(same ? {} : { wins: by === 'there' }) })
     }
     // Fehlt eine Kategorie ganz, war es vielleicht ein Widerruf, den die ältere Fassung wieder verlor: ihre Einwilligung
     // ist hier unklar. Wer sie erst seither leer gemacht hat, Eintrag für Eintrag, hat nicht widerrufen.
@@ -591,7 +680,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       if (!id) return 'failed'
       if (there.has(id)) versions.set(entryId, there.get(id)!.mine)
     }
-    let again = false
+    let again = late
     let wrote = 0
     // Was hier liegt und beim letzten Lauf auch dort stand, und jetzt fehlt die Zeile (`healthRun.ts`): das erfragt, wer
     // antworten kann, statt dass es still wiederkommt.
@@ -609,7 +698,17 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       if (data.length > 0) return 'again'
     }
     const fresh: HealthRecord[] = []
-    for (const record of planHealthPush(records, versions)) {
+    const plan = planHealthPush(records, versions).filter((record) => !waiting.has(ids.get(record.entryId)!))
+    // Vor dem Schreiben gemerkt: geht die Antwort verloren, erkennt der nächste Lauf dort die eigene Fassung.
+    const sending = plan.flatMap((record): [string, SentRow][] => {
+      const id = ids.get(record.entryId)!
+      return record.updatedAt && !lost.has(id) ? [[id, { ...(last[id] ?? { at: '', mine: '' }), sent: record.updatedAt }]] : []
+    })
+    if (sending.length > 0) {
+      known[athleteId] = { ...known[athleteId], rows: { ...known[athleteId]?.rows, ...Object.fromEntries(sending) } }
+      save()
+    }
+    for (const record of plan) {
       const id = ids.get(record.entryId)!
       const row = there.get(id)
       if (!row) {
@@ -665,18 +764,18 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     const rows: HealthTable = {
       liveIds: async () => [...there].filter(([, row]) => row.mine !== '').map(([id]) => id),
       payloads: open,
-      bury: async (_, id, payload) => {
+      bury: async (_, id, payload, seenOnly) => {
         if (!holds()) return false
         const row = there.get(id)
         const change = table().update({ payload, deleted_at: new Date().toISOString(), device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id)
-        // Wer nach einem fehlenden Eintrag gefragt wurde, löscht die Fassung, nach der gefragt war: der Server vergleicht.
-        const { data, error } = await (row?.held && !changedSinceDrop(athleteId)(id, row.at) ? change.eq('updated_at', row.at) : change).select('updated_at')
+        // Gelöscht wird die Fassung, die dieses Gerät gelesen hat oder nach der gefragt war: der Server vergleicht.
+        const { data, error } = await (row && (seenOnly || (row.held && !changedSinceDrop(athleteId)(id, row.at))) ? change.eq('updated_at', row.at) : change).select('updated_at')
         if (error || !data) return false
         if (data[0]) there.set(id, { at: String(data[0].updated_at), mine: '' })
         else again = true
         return true
       },
-      spared: (id) => changedSinceDrop(athleteId)(id, there.get(id)?.at),
+      spared: (id) => waiting.has(id) || changedSinceDrop(athleteId)(id, there.get(id)?.at),
     }
     const swept = await purgeWithdrawn(athlete(athleteId) ?? own, key, rows)
     if (swept == null) return 'failed'
@@ -684,6 +783,11 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
 
     // Gemerkt wird, was hier und dort gleich steht oder dort gelöscht ist. Alles andere liest der nächste Lauf wieder.
     const stored = new Set(ids.values())
+    // Was noch wartet, hat dieses Gerät nicht zur Kenntnis genommen: es gilt weiter der Stand von vorher.
+    for (const id of waiting) {
+      if (last[id]) there.set(id, last[id])
+      else there.delete(id)
+    }
     known[athleteId] = { ...known[athleteId], rows: Object.fromEntries([...lost, ...[...there].filter(([id, row]) => row.mine === '' || row.held || stored.has(id))]) }
     save()
     return again ? 'again' : wrote > 0 ? 'wrote' : 'ok'
@@ -733,10 +837,15 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   }
 
   for (let i = 0; i < PASSES; i++) {
+    stuck = false
     const step = await run()
     if (step === 'failed') break
-    if (step === 'ok' && holds()) endSeenBefore()
-    if (step === 'ok') return { ok: true, ...report, unreadable: unreadable.size, reason: null }
+    if (step === 'ok' && holds()) {
+      endSeenBefore()
+      await tidyCopies()
+    }
+    if (step === 'ok' && stuck) break
+    if (step === 'ok') return { ok: true, ...report, unreadable: unreadable.size, kept: keptHere(), reason: null }
   }
-  return { ok: false, ...report, unreadable: unreadable.size, reason: locked ? 'locked' : 'failed' }
+  return { ok: false, ...report, unreadable: unreadable.size, kept: keptHere(), reason: locked ? 'locked' : 'failed' }
 }

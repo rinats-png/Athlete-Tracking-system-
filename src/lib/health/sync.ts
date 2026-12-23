@@ -1,6 +1,6 @@
 import type { StoredAthlete, StoredCycleEntry, StoredLabEntry, StoredMedEntry, StoredPeakWeek, StoredPhotoEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
 import { healthConsentSchema, type HealthCategory } from '@/lib/store/schema'
-import { remark, type RecordArea } from '@/domain/syncRecords'
+import { hashOf, remark, type RecordArea } from '@/domain/syncRecords'
 import { entryStanding, grantLabel, isMarked, labelled, mergeConsents, sameConsents, sharedConsents, spelledOut, wasEverWithdrawn, withoutWithdrawn, type Standing } from '@/domain/healthConsent'
 import { isShareNote, mergeNotes, sameNotes, type ShareNote } from './shareNotes'
 
@@ -116,7 +116,10 @@ export interface IncomingHealth {
   entryId: string
   deleted: boolean
   data: unknown
-  /** Hier seit dem letzten Abgleich unverändert: die Zeile gilt, auch wenn die Uhr des anderen Geräts nachgeht. */
+  /**
+   * Wer seit dem gemeinsamen Stand geändert hat (`bothVersions.ts`). `true`: nur das andere Gerät, seine Zeile gilt.
+   * `false`: dieses hier, seine Fassung bleibt. Beides gleich, was die Uhren sagen. Fehlt es, gilt die jüngere.
+   */
   wins?: boolean
 }
 
@@ -208,8 +211,14 @@ export function settleMeta(mine: HealthMeta & { updatedAt?: string | null }, kno
 /** Ob der Server schon alles so stehen hat. */
 export const asStored = (next: HealthMeta, theirs: ServerMeta): boolean => sameMeta(next, theirs) && sameNotes(next.shares, theirs.shares)
 
-/** Ob die fremde Fassung die hiesige ablöst. */
-const newer = (theirs: { updatedAt?: string | null }, mine: { updatedAt?: string | null }, wins?: boolean) => (wins ? theirs.updatedAt !== mine.updatedAt : (theirs.updatedAt ?? '') > (mine.updatedAt ?? ''))
+/** Derselbe Inhalt. Wann er geschrieben wurde und unter welcher Zusage, macht keine zweite Fassung. */
+export function sameContent(a: unknown, b: unknown): boolean {
+  const bare = (data: unknown) => hashOf({ ...(data as object), grant: undefined })
+  return bare(a) === bare(b)
+}
+
+/** Ob die fremde Fassung die hiesige ablöst. Die Zeit allein sagt nicht, dass es dieselbe ist: zwei Geräte können im selben Augenblick schreiben. */
+const newer = (theirs: { updatedAt?: string | null }, mine: { updatedAt?: string | null }, wins?: boolean) => (wins ? theirs.updatedAt !== mine.updatedAt || !sameContent(theirs, mine) : wins == null && (theirs.updatedAt ?? '') > (mine.updatedAt ?? ''))
 
 type AnyEntry = StoredLabEntry | StoredSymptomEntry | StoredCycleEntry | StoredSelfImageEntry | StoredMedEntry | StoredPhotoEntry
 
@@ -218,8 +227,8 @@ type AnyEntry = StoredLabEntry | StoredSymptomEntry | StoredCycleEntry | StoredS
  *
  *   Grabstein            → der Eintrag verschwindet lokal
  *   unbekannter Eintrag  → kommt dazu
- *   bekannter Eintrag    → ist er hier unverändert (`wins`), gilt der fremde;
- *                          sonst der jüngere, bei Gleichstand der lokale. Die
+ *   bekannter Eintrag    → wer ihn geändert hat, sagt `wins`; sonst gilt der
+ *                          jüngere, bei Gleichstand der lokale. Die
  *                          Zusage, unter der er entstand, geht dabei nie verloren
  *
  *   Einwilligung         → vereinigt. Was unter eine widerrufene Zusage fällt,
