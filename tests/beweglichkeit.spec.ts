@@ -37,7 +37,7 @@ test('Übungsdatenbank: Beweglichkeit getrennt nach bewegt und gehalten', async 
   await expect(page.locator('[data-testid^="exdb-item-"]')).toHaveCount(3)
   await expect(page.getByTestId('exdb-item-EX_MOB_102_COUCH_STRETCH')).toContainText('Gehalten')
   await page.getByTestId('exdb-rom-active').click()
-  await expect(page.locator('[data-testid^="exdb-item-"]')).toHaveCount(7)
+  await expect(page.locator('[data-testid^="exdb-item-"]')).toHaveCount(10)
   await expect(page.getByTestId('exdb-note-warmup')).toContainText('ungeprüft')
   // Anderes Muster: die Trennung gilt dort nicht weiter.
   await page.getByTestId('exdb-pattern-HORIZONTAL_PUSH').click()

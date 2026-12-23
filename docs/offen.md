@@ -7,6 +7,39 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 23.12., 03:00 — Nachtlauf
+
+Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen», zehn korrigierte Formeln (sechs unabhängige Prüfrunden, `docs/forschung/formeln/GEGENPRUEFUNG-1.md`). Nichts davon ist abgenommen.
+
+| Offen | Wartet auf |
+|---|---|
+| Wechsel der App-Fassung im offenen Fenster: behoben auf `cloud/umbau-fassungswechsel`, muss vor der ersten Auslieferung hinein | Fremdprüfung |
+| Kaltstart: Athlet rund 3,0 s, Englisch 3,1 s, Trainer 4,1 s, Französisch 4,0 s (Ziel 3,2 s); nur rund 12 KiB Luft im Startpaket | Sitzung Training |
+| Firefox und WebKit, zweiter Lauf (51217908758): Die angefangene Einheit übersteht das Neuladen, die App startet ohne Server (Firefox 3 von 3, WebKit 2 von 3, der dritte hing im Prüffall). Offen: Tab-Reihenfolge in Firefox, Abgleich nach einem Widerruf in WebKit | Sitzung Abnahme, P0 |
+| Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
+| Feld «Ruhetag» mit einem Tipp? (Abschnitt unten; braucht eine Migration) | Betreiber |
+| Hängt die kleine Startdatei `theme-init.js`, startet die App nicht. Abhilfe wäre, sie mit Prüfsumme in die Seite zu schreiben; das ändert die Sicherheitskopfzeile (`public/_headers`) | Betreiber |
+| Vier Punktwerte ohne Quelle (Griff, Laufökonomie, Radschwelle, Schwimmtechnik): behalten oder ausblenden? | Betreiber |
+| Alte App (fcb5f5c8): Dort gelöschte Befunde kehren nach dem Aktualisieren zurück (A1), ebenso nach einem Widerruf (A3) | P0, vor der Auslieferung |
+## Zur Kenntnis des Betreibers: Lastvergleiche nur bei vollständigen Angaben
+
+Verhaltensänderung: Lastsprung, Belastungsverhältnis, Monotonie, Strain und die
+Wochenlast in der Bereitschaft erscheinen nur noch, wenn jeder Tag des
+Zeitraums bekannt ist (ein Ruhetag ist ein Eintrag ohne Einheit). Wer nur
+Trainingstage einträgt, sieht diese Werte nicht mehr; an ihrer Stelle steht,
+was fehlt. Der Hinweis auf eine hohe Woche kommt bei Lücken in der laufenden
+Woche nur, wenn er sicher ist («mindestens») und alle vier Vorwochen
+vollständig sind. Eine eigene Ein-Tipp-Eingabe
+«Ruhetag» gibt es im Tagebuch nicht (ein Check-in ohne Einheit nach der
+ersten Einheit zählt als Ruhetag, ausser an Tagen mit Training oder Aktivität).
+Offen: ob ein eigenes Feld gebaut wird (braucht eine Migration).
+
+## Stand 22.12. — Formelbefunde (zehn Nummern)
+
+- Nachweis je Nummer: [korrektur-zehn.md](forschung/formeln/korrektur-zehn.md). Unabhängig nachgeprüft und freigegeben (sechs Runden). Es fehlen die fachliche Freigabe durch einen Menschen und eine muttersprachliche Prüfung.
+- Tagebuch: kein Eintrag gilt als unbekannt. Es fehlt eine ausdrückliche Angabe «Ruhetag» in der Oberfläche.
+- Registertexte der zehn in 8 Sprachen; das übrige Register folgt (`cloud/s-korrektur-register`, in Gegenprüfung).
+
 ## Stand 22.12. — Trainingslog «mehr als 5 in Reserve»
 
 - Grenze: Eine ältere App-Fassung behält den Satz, schreibt das Feld `rirOver5` beim Speichern aber nicht zurück. Der Satz zählt dann wieder wie ohne Angabe.
@@ -81,6 +114,10 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 |---|---|
 | Nr. 13, neuer Test `agility_505` (505 je Bein): ohne Norm, Verlauf nur gegen eigene Messungen, Seitenunterschied nur gegen die eigene Schwankung. Eigene Festlegungen, nicht aus der Studie: die langsamere Seite zählt als Gesamtwert, Versuch ohne Berühren der Linie ist ungültig | Fachperson |
 | 505 benutzt vorerst Motiv 41 mit; eigenes Bild ist in `docs/bildauftrag.md` vermerkt | Betreiber (Bild) |
+| Zweig `cloud/s-methoden-5` (über `cloud/s-methoden-klassen`): Nr. 71, 82, 83 als vier Übungen, Nr. 80 Hebelstufen berichtigt. Klassen im [Nachtrag](training/METHODENKLASSEN-NACHTRAG.md); METHODENSTAND, ABGLEICH und Summen noch nachführen | Sitzung Wissenschaft 1; Fachperson (Texte) |
+| Nr. 12: Schlittenrechner zurückgenommen, weil die Quellenprüfung den Vergleich beladener mit freien Zeiten untersagt ([Nachtrag](training/METHODENKLASSEN-NACHTRAG.md)). Wieder einbauen? | Betreiber, Fachperson |
+| Nr. 80: Hinweis «Knie» bei der Copenhagen-Adduktion ergänzt; Stufe «Unterschenkel» ist nur biomechanisch abgeleitet | Fachperson |
+| Vier Übungen ohne Bild, sie zeigen das neutrale Bild; Motive in [bildauftrag.md](bildauftrag.md) §8 beschrieben | Betreiber (Bild) |
 | Nr. 39, Knie zur Wand: heute Winkel in Grad als Beobachtungswert. Vorschlag Abstand Zehe–Wand in Zentimetern je Seite; die beiden Werte lassen sich nicht umrechnen | Betreiber (Einheit) |
 
 ## Stand Sitzung Methoden (übernommen mit f10a3a7a, Fortsetzung auf `cloud/s-methoden-2`)
@@ -694,3 +731,26 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 - Gegengelesen, nicht abgenommen; die letzte Drop-Jump-Korrektur im Gruppentest ist noch nicht gegengelesen.
 - Gruppentest mit sehr vielen Feldern (Hyrox, 16 je Person): bei 250 Personen 39–209 ms je Eingabe, auf dem Telefon nicht gemessen; «Pflichtfeld» erscheint sofort an allen übrigen Feldern.
 - Eigene Pläne: bei 3 Sätzen gibt es keinen ganzen Satz mehr dazu (wäre +33 %).
+
+## Ladezeit nach der Teilung des Startpakets (22.12.)
+
+Startseite und Diagnostik liegen wieder im Startpaket, ihre Texte im Hauptwörterbuch;
+Wörterbücher anderer Sprachen werden gleichzeitig geholt, Leistenziele im Leerlauf.
+Gemessen (CPU 4x, 150 ms, 1,6 Mbit, ohne Service Worker, Median aus 5), Kaltstart
+vor der Teilung / jetzt: Deutsch 3,12 / 3,12 s, Englisch 3,61 / 3,65 s,
+Französisch 5,16 / 4,67 s. /plan jetzt rund 0,37 s (vor der Teilung 1,0 s),
+/diagnostik 0,11 bis 0,16 s.
+
+Danach: `vorab.js` (beim Bau erzeugt, `scripts/vorab.ts`) fordert Wörterbücher und beim
+Trainer «Heute» gleichzeitig mit dem Startpaket an: Englisch 3,65 → 3,23 s, Trainer
+4,6 → 4,2 s, Französisch unverändert 4,64 s.
+
+**Offen, Ziel 3,2 s verfehlt:**
+- Französisch (und die übrigen Fremdsprachen): vor dem ersten Bild sind rund 635 KB
+  nötig, das sind bei 1,6 Mbit allein 3,2 s. Weg nur über ein kleineres Startpaket oder
+  darüber, die Kataloginhalte nach dem ersten Bild nachzutragen (Namen kurz englisch).
+- Trainer: wartet auf das 116-KB-Zusatzwörterbuch. Weg: die rund 90 Schlüssel von «Heute»
+  ins Hauptwörterbuch (6 KiB) und das React-Aufdecken von 0,3 s vermeiden.
+- Startpaket hat rund 12 KiB Luft. Vorschlag: `referenceBase/*.generated.ts` (rund 175 KiB)
+  nachladen, braucht eine asynchrone Bewertung; `demoSeed.ts` (10 KiB) erst im Demo-Modus,
+  braucht einen asynchronen Demo-Start. Beides ist nicht umgesetzt.

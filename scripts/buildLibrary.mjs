@@ -6,7 +6,7 @@
  *   node scripts/buildLibrary.mjs
  *
  * Ausgabe in `src/data/library/`:
- *   exerciseRegistry.json  — 128 Übungen (Liste: Muster, Gerät, Komplexität …)
+ *   exerciseRegistry.json  — 132 Übungen (128 geliefert, 4 eigene) (Liste: Muster, Gerät, Komplexität …)
  *   exerciseTexts/<KAT>.json — Ausführung in Schritten, Muskeln, Transfer,
  *                            Quellen aus dem Fließtext als Liste
  *   programIndex.json      — Regeln, Vorlagen, Intents, Tests, Planköpfe
@@ -23,7 +23,11 @@ const root = new URL('..', import.meta.url).pathname
 const src = join(root, 'content/library')
 const out = join(root, 'src/data/library')
 
-const registry = JSON.parse(readFileSync(join(src, 'kydon_exercise_registry_128_v1_1.json'), 'utf8'))
+const registry = [
+  ...JSON.parse(readFileSync(join(src, 'kydon_exercise_registry_128_v1_1.json'), 'utf8')),
+  // Eigene Übungen, die in der Lieferung fehlen; die Rohquelle bleibt unverändert.
+  ...JSON.parse(readFileSync(join(src, 'kydon_exercise_registry_ergaenzungen.json'), 'utf8')).exercises,
+]
 const seed = JSON.parse(readFileSync(join(src, 'kydon_program_seed_v4_1.json'), 'utf8'))
 
 /**
@@ -60,12 +64,14 @@ for (const c of corrections) {
 const seedCorrections = JSON.parse(readFileSync(join(src, 'kydon_program_seed_korrekturen.json'), 'utf8')).corrections
 for (const c of seedCorrections) {
   // Ziel: eine Methodenregel (`rule_id`) oder ein Test des Katalogs (`test_id`,
-  // R12.15 M1). Für Tests sind nur die Messfehlerangaben änderbar.
+  // R12.15 M1) oder ein Plan (`plan_id`). Für Tests sind nur die
+  // Messfehlerangaben änderbar, für Pläne nur die Hinweise zu Konflikten.
   const isTest = c.test_id != null
-  const r = isTest ? seed.test_catalog.find((x) => x.test_id === c.test_id) : seed.method_rules.find((x) => x.rule_id === c.rule_id)
-  const id = isTest ? c.test_id : c.rule_id
-  if (!r) throw new Error(`Seed-Korrektur ${c.nr}: ${isTest ? 'Test' : 'Regel'} ${id} fehlt`)
-  const allowed = isTest ? ['typical_error', 'measurement_error_note'].includes(c.field) : !['rule_id', 'method_id', 'review_status'].includes(c.field)
+  const isPlan = c.plan_id != null
+  const r = isPlan ? seed.plans.find((x) => x.plan_id === c.plan_id) : isTest ? seed.test_catalog.find((x) => x.test_id === c.test_id) : seed.method_rules.find((x) => x.rule_id === c.rule_id)
+  const id = c.plan_id ?? c.test_id ?? c.rule_id
+  if (!r) throw new Error(`Seed-Korrektur ${c.nr}: ${isPlan ? 'Plan' : isTest ? 'Test' : 'Regel'} ${id} fehlt`)
+  const allowed = isPlan ? c.field === 'conflict_guard_notes' : isTest ? ['typical_error', 'measurement_error_note'].includes(c.field) : !['rule_id', 'method_id', 'review_status'].includes(c.field)
   if (!allowed || !(c.field in r)) throw new Error(`Seed-Korrektur ${c.nr}: Feld ${c.field} unzulässig`)
   if (JSON.stringify(r[c.field]) !== JSON.stringify(c.from)) throw new Error(`Seed-Korrektur ${c.nr} ${id}.${c.field}: alter Wert passt nicht`)
   r[c.field] = c.to

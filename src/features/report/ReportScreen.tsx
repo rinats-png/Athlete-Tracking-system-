@@ -1,3 +1,4 @@
+import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo } from 'react'
 import { MethodLine } from '@/features/shared/MethodMark'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
@@ -55,7 +56,7 @@ import { isOutdatedProtocol } from '@/domain/protocolRevision'
  */
 export function ReportScreen() {
   const { id } = useParams()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const locale = useLocale()
   const { data, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
   const verdictNote = (j: JudgedComparison) => t(`athleteToday.changes.verdict.${j.verdict}`)
@@ -311,6 +312,7 @@ export function ReportScreen() {
             disciplineLabel={pick(discipline?.name, locale)}
           />
         </div>
+        <OutdatedNote results={data.results} />
       </Section>
 
       <Section no={++sectionNo} title={t('coverage.title')}>
@@ -682,10 +684,11 @@ export function ReportScreen() {
             {usedFormulas.map((f) => (
               <li key={f.metricKey}>
                 <span className="font-semibold text-ink">{t(`metrics.${f.metricKey}`)}</span>{' '}
-                — {f.formula}.{' '}
+                — {t(`formulaText.${f.metricKey}.formula`, { defaultValue: f.formula })}.{' '}
                 {f.reference
-                  ? t('report.formulaSource', { source: f.reference })
+                  ? t('report.formulaSource', { source: t(`formulaText.${f.metricKey}.reference`, { defaultValue: f.reference }) })
                   : t('report.formulaProvisional')}
+                {i18n.exists(`formulaText.${f.metricKey}.note`) && <span className="block text-ink-muted">{t(`formulaText.${f.metricKey}.note`)}</span>}
               </li>
             ))}
           </ul>

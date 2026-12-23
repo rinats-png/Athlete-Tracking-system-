@@ -23,7 +23,7 @@ import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet, type ResultField } from './FinishSheet'
 import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, STAGE_COL, StageBackdrop, type StagePhase, StageChip, StageHeader, StagePortal, StageRing } from './Stage'
 import { PunchCounter } from './PunchCounter'
-import { ClockFormats, clockPresetIds, FightFields } from './ClockFormats'
+import { ClockFormats, clockPresetIds, FightFields, selectableClockIds } from './ClockFormats'
 import type { SummaryState } from './WorkoutSummaryScreen'
 import { localDay } from '@/domain/diary'
 
@@ -93,14 +93,17 @@ export function ClockScreen() {
   const back = safeBack((readActiveWorkout()?.data as ClockData | undefined)?.back ?? params.get('back'))
   const planText = params.get('plan')?.slice(0, 200) ?? null
   const fromPlan = Number(params.get('rounds')) > 0 && Number(params.get('workS')) > 0
-  const [preset, setPreset] = useState<Preset>(fromPlan ? 'intervals' : 'rounds')
+  // Aus der Suche: ein Format vorwählen, aber nur eines, das dieser Bau zur Wahl stellt.
+  const wanted = params.get('format') ?? ''
+  const first: Preset = fromPlan ? 'intervals' : selectableClockIds().includes(wanted) ? (wanted as Preset) : 'rounds'
+  const [preset, setPreset] = useState<Preset>(first)
   const [spec, setSpec] = useState<ClockSpec>(() =>
     fromPlan
       ? normalizeClock({ ...CLOCK_TIMERS.intervals, rounds: Number(params.get('rounds')), workS: Number(params.get('workS')), restS: Math.max(0, Number(params.get('restS')) || 0) })
-      : CLOCK_TIMERS.rounds,
+      : clockFormat(first)?.spec ?? CLOCK_TIMERS[first] ?? CLOCK_TIMERS.rounds,
   )
   const title = t(`workout.clock.preset.${preset}`)
-  const [stepsText, setStepsText] = useState('')
+  const [stepsText, setStepsText] = useState(() => spec.steps?.join(', ') ?? '')
   const [fight, setFight] = useState<FightSetup>(EMPTY_FIGHT)
   const run = useWorkoutSession({ kind: 'clock', title, path: PATH, autoStart: false, parentPath: back })
   const data = (run.workout?.data as ClockData | null) ?? null

@@ -344,8 +344,8 @@ export function ProfileScreen() {
               {provisionalFormulas().map((f) => (
                 <li key={f.metricKey} className="text-[13px] leading-relaxed">
                   <span className="font-semibold">{t(`metrics.${f.metricKey}`)}</span>
-                  <span className="block text-ink-secondary">{f.formula}.</span>
-                  <span className="block text-[12px] text-ink-muted">{f.note}</span>
+                  <span className="block text-ink-secondary">{t(`formulaText.${f.metricKey}.formula`, { defaultValue: f.formula })}.</span>
+                  <span className="block text-[12px] text-ink-muted">{t(`formulaText.${f.metricKey}.note`, { defaultValue: f.note })}</span>
                 </li>
               ))}
               <li className="border-t border-line pt-2.5 text-[12px] leading-relaxed text-ink-muted">

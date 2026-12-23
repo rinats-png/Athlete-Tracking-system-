@@ -14,7 +14,7 @@ import { ExerciseDatabase } from '@/features/library/ExerciseDatabase'
 import { useLibrary } from '@/features/library/useLibrary'
 
 /**
- * Übungsbibliothek: die kuratierte Übungsdatenbank (128, v1.1) als erster
+ * Übungsbibliothek: die Übungsdatenbank (132) als erster
  * Reiter; der zweite zeigt, was nur der alte Katalog kennt, und die eigenen
  * Übungen. Alte Einträge, die einer Datenbank-Übung entsprechen
  * (`legacyExerciseMap`), stehen nur noch einmal — in der Datenbank. Logs mit
@@ -52,7 +52,7 @@ export function ExerciseLibraryScreen() {
         value={tab}
         onChange={setTab}
         options={[
-          { value: 'db', label: t('lib.tabDb', { n: exercises?.length ?? 128 }) },
+          { value: 'db', label: t('lib.tabDb', { n: exercises?.length ?? 132 }) },
           { value: 'mine', label: t('lib.tabMine') },
         ]}
       />

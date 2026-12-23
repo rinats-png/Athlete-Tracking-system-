@@ -154,3 +154,43 @@ Demobestand angepasst wird oder die Demo diese Fläche ohne Rangfolge zeigt. Der
 
 Der Speicherfall in `r12Performance` misst 200 Hantelweg-Einträge (unter einem Zehntel der Quote). Zulässig sind nach dem
 Zusammenführen 600; das wäre rechnerisch rund das Dreifache und ist nicht eigens geprüft.
+
+## Ladezeit vor und nach der Aufteilung des Startpakets
+
+Gemessen direkt um die Zusammenführung `c14adfb7` (vorher `94cd7fa1`), gegengeprüft mit `e1700171` und `754a089a`
+(gleiche Werte). Chromium, Telefonformat, CPU 4-fach gedrosselt, Netz 150 ms Verzögerung und 1,6 Mbit/s, Service Worker
+gesperrt, Browser-Cache vor jeder Runde geleert (also erster Besuch), Demobestand, Median aus 5 Runden.
+Zeit bis die Überschrift des Bildschirms steht.
+
+| Weg | vorher | nachher | Unterschied |
+|---|---|---|---|
+| Kaltstart `/` | 3063 ms | 4896 ms | **+1833 ms** |
+| Wechsel `/diagnostik` | 48 ms | 376 ms | **+328 ms** |
+| Wechsel `/plan` | 719 ms | 842 ms | +123 ms |
+| Wechsel `/profil` | 1137 ms | 1205 ms | +68 ms (auf `754a089a`: 1141 ms) |
+| Wechsel `/tests/grip_strength/details` | 776 ms | 839 ms | +63 ms |
+| Wechsel `/suche`, `/verlauf`, `/team` | 545 / 747 / 101 ms | 577 / 770 / 106 ms | +5 bis +32 ms |
+
+Das Startpaket ist nur von 445 auf 405 KB (gzip) geschrumpft. Die Startseite wird seither selbst nachgeladen; die
+Verzögerung beim Start kommt vermutlich daher, dass dieses Teilpaket und der Zusatzteil des Wörterbuchs erst nach dem
+Startpaket angefordert werden. Diese Ursache ist nicht einzeln nachgemessen. Nicht gemessen: Folgebesuche mit aktivem
+Service Worker, dort liegen die Teilpakete im Cache und der Netzanteil entfällt. Nichts umgebaut.
+
+## Lauf 4, Desktop (Stand 990fa669)
+
+Vollständiger Durchlauf `desktop`, 2 Worker, 1,8 h: **4996 bestanden, 9 rot, 63 ausgelassen**.
+
+| Fall | Einordnung | Stand |
+|---|---|---|
+| `abnahme-a11y` «axe vor dem Tor» (dark) | Produktfehler: Fliesstext im Einstieg liegt ab breiten Fenstern über dem Bergfoto, gemessen 4,27:1 statt 4,5:1 | behoben (`text-ink` statt `text-ink-secondary` in `OnboardingFlow.tsx`) |
+| `abnahme-a11y:977` und `:987` (A14-6, A14-7) | Prüffallfehler: die erwarteten Fehlschläge treten nur auf schmalen Bildschirmen auf | behoben (Erwartung an Breite unter 700 px gebunden) |
+| `abnahme-schutzregeln:148` (A17-1) | überholter Vermerk, der Mangel ist im Produkt behoben (auch auf `phone`) | Vermerk entfernt, Erwartung unverändert |
+| `mobile-tablet:47` | Prüffallfehler: misst, bevor der nachgeladene Startbildschirm steht | behoben (wartet auf das Raster) |
+| `abnahme-personenwechsel:153` | Prüffallfehler, in f0f6dc7a bereits behoben | grün mit dem neuen Prüffall |
+| `sync-konflikte:427` | Last: einzeln grün | keine Änderung |
+| `r12BandWorker:96` | Umgebung: Platzhalteradresse gegen die Auslieferungs-CSP | unverändert |
+| `umbau-maengel:240` (M7) | bekannt (Referenzen) | offen |
+
+Gegenprüfung nach den Korrekturen (Stand cloud/integration 6f391d64, neuer Prüfbau): die fünf betroffenen
+Prüfdateien bzw. Fälle auf `desktop` und `tablet` je 42 bestanden, auf `phone` 41 bestanden und 1 ausgelassen,
+0 rot. Kein Gesamtlauf auf diesem Stand; `tablet` und `phone-landscape` sind als Gesamtlauf nicht gelaufen.

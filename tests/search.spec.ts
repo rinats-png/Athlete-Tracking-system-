@@ -136,9 +136,36 @@ test.describe('Suche: Fachlogik', () => {
  */
 const PLAN_ON = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
 
+/** Einheiten aus ungeprüften Plänen zeigt nur die Vorschau (Regel 11), der Bau `on` nicht. */
+const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
+
 test.describe('Suche: Bildschirm', () => {
+  test('Uhrformate stehen in jedem Bau in der Suche und öffnen die Uhr mit diesem Format', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/suche?q=4x4', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('search-clock-four_by_four').click()
+    await expect(page).toHaveURL(/\/plan\/uhr\?format=four_by_four/)
+    await expect(page.getByTestId('clock-format-about')).toBeVisible()
+    await expect(page.getByTestId('clock-class')).toBeVisible()
+    await page.goto('/suche?q=EMOM', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('search-clock-emom')).toBeVisible()
+    if (!PREVIEW) await expect(page.getByTestId('search-group-session')).toHaveCount(0)
+  })
+
+  test('verborgene Studienvorlagen: ausserhalb der Vorschau weder in der Suche noch über die Adresse', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/suche?q=60%2F60', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('search-clock-max_60_60')).toBeVisible()
+    await expect(page.getByTestId('search-clock-steady_60_60')).toHaveCount(PREVIEW ? 1 : 0)
+    for (const id of ['steady_60_60', 'sprints_30m', 'kick_bursts']) {
+      await page.goto(`/plan/uhr?format=${id}`, { waitUntil: 'domcontentloaded' })
+      await expect(page.getByTestId('clock-class')).toBeVisible()
+      await expect(page.getByTestId('clock-format-about')).toHaveCount(PREVIEW ? 1 : 0)
+    }
+  })
+
   test('Lupe in der Kopfzeile → «norwegian 4x4» → Training starten', async ({ page }) => {
-    test.skip(!PLAN_ON, 'Trainingsbereich in diesem Bau aus')
+    test.skip(!PREVIEW, 'Katalogeinheiten sind ungeprüft und nur in der Vorschau startbar')
     await openDemo(page)
     await page.getByTestId('header-search').click()
     await expect(page).toHaveURL(/\/suche/)
@@ -157,7 +184,7 @@ test.describe('Suche: Bildschirm', () => {
     await page.getByTestId('search-focus-vo2max').click()
     await expect(page).toHaveURL(/ziel=vo2max/)
     await expect(page.getByTestId('search-focus-vo2max')).toHaveAttribute('aria-pressed', 'true')
-    if (PLAN_ON) await expect(page.getByTestId('search-group-session')).toContainText('Norwegian 4×4')
+    if (PREVIEW) await expect(page.getByTestId('search-group-session')).toContainText('Norwegian 4×4')
     else await expect(page.getByTestId('search-group-session')).toHaveCount(0)
     await expect(page.getByTestId('search-test-vo2max_ergospirometry')).toBeVisible()
     await expect(page.getByTestId('search-test-back_squat_1rm')).toHaveCount(0)

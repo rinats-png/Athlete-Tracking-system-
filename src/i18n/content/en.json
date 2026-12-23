@@ -2771,9 +2771,9 @@
     "en": "Two-footed landing without falling back; measured to the rearmost mark.",
     "de": "Beidbeinige Landung ohne Rückfallen; gemessen wird zur hintersten Spur."
   },
-  "Stop if the surface is slippery — the landing is where injuries happen.": {
-    "en": "Stop if the surface is slippery — the landing is where injuries happen.",
-    "de": "Bei rutschendem Untergrund abbrechen — die Landung ist die verletzungsträchtige Stelle."
+  "Stop if the surface is slippery.": {
+    "en": "Stop if the surface is slippery.",
+    "de": "Bei rutschendem Untergrund abbrechen."
   },
   "Keep surface, footwear and landing area the same; sand and gym floor give different distances.": {
     "en": "Keep surface, footwear and landing area the same; sand and gym floor give different distances.",
@@ -6259,9 +6259,9 @@
     "en": "Same anatomical landmarks and tester.",
     "de": "Gleiche anatomische Landmarken und Tester."
   },
-  "Side difference cm; clinical/functional, no performance norm.": {
-    "en": "Side difference cm; clinical/functional, no performance norm.",
-    "de": "Seitendifferenz cm; klinisch/funktionell, keine Leistungsnorm."
+  "Side difference cm; no performance norm.": {
+    "en": "Side difference cm; no performance norm.",
+    "de": "Seitendifferenz cm; keine Leistungsnorm."
   },
   "Total distance covered in the match.": {
     "en": "Total distance covered in the match.",
@@ -6915,9 +6915,9 @@
     "en": "Only official movement and scoring rules; trained tester.",
     "de": "Nur offizielle Bewegungs- und Scoringregeln; geschulter Tester."
   },
-  "0–3 per test; total 0–21. Do not interpret as a sole injury predictor.": {
-    "en": "0–3 per test; total 0–21. Do not interpret as a sole injury predictor.",
-    "de": "0–3 je Test; Gesamt 0–21. Nicht als alleinigen Verletzungsprädiktor interpretieren."
+  "0–3 per test; total 0–21. Does not predict injuries.": {
+    "en": "0–3 per test; total 0–21. Does not predict injuries.",
+    "de": "0–3 je Test; Gesamt 0–21. Sagt keine Verletzungen voraus."
   },
   "Autonomic recovery/strain metric; not a direct performance test.": {
     "en": "Autonomic recovery/strain metric; not a direct performance test.",
@@ -8543,16 +8543,46 @@
     "en": "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.",
     "de": "Peak Torque Nm und ggf. Flexor/Extensor-Verhältnis. Die App hat dafür keine Norm."
   },
-  "Straight punches 30 s": "Straight punches 30 s",
-  "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test. There are no comparison values, only your own trend.": "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test. There are no comparison values, only your own trend.",
-  "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.": "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.",
-  "Warm up, then punch loosely on the bag and find your distance.": "Warm up, then punch loosely on the bag and find your distance.",
-  "The full 30 seconds were completed and only straight punches that land on the bag were counted.": "The full 30 seconds were completed and only straight punches that land on the bag were counted.",
-  "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.": "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.",
-  "Keep the bag, bag weight, gloves, distance and way of counting the same.": "Keep the bag, bag weight, gloves, distance and way of counting the same.",
-  "Let someone else count or film the attempt and count in slow motion.": "Let someone else count or film the attempt and count in slow motion.",
-  "Number of straight punches in one short all-out effort.": "Number of straight punches in one short all-out effort.",
-  "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions.": "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions.",
+  "Straight punches 30 s": {
+    "en": "Straight punches 30 s",
+    "de": "Gerade Schläge 30 s"
+  },
+  "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test. There are no comparison values, only your own trend.": {
+    "en": "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test. There are no comparison values, only your own trend.",
+    "de": "Maximale Zahl gerader Schläge in 30 Sekunden. Ein eigener Test, nicht die erste Hälfte des 60-Sekunden-Tests. Vergleichswerte gibt es nicht, nur den eigenen Verlauf."
+  },
+  "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.": {
+    "en": "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.",
+    "de": "30 Sekunden gerade Schläge am Sandsack, links und rechts im Wechsel, so viele wie möglich bei voller Ausführung. Haken, Aufwärtshaken und halbe Schläge zählen nicht. Sackgewicht und Handschuhe in der Notiz festhalten. Gezählt wird die Zahl, nicht die Härte: Schlagkraft misst dieser Test nicht."
+  },
+  "Warm up, then punch loosely on the bag and find your distance.": {
+    "en": "Warm up, then punch loosely on the bag and find your distance.",
+    "de": "Aufwärmen, danach locker am Sack schlagen und die eigene Distanz finden."
+  },
+  "The full 30 seconds were completed and only straight punches that land on the bag were counted.": {
+    "en": "The full 30 seconds were completed and only straight punches that land on the bag were counted.",
+    "de": "Die vollen 30 Sekunden wurden durchgehalten, und gezählt wurden nur gerade Schläge, die den Sack treffen."
+  },
+  "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.": {
+    "en": "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.",
+    "de": "Bei Schmerz in Hand, Handgelenk oder Schulter und bei Schwindel abbrechen. Ein abgebrochener Versuch wird nicht eingetragen."
+  },
+  "Keep the bag, bag weight, gloves, distance and way of counting the same.": {
+    "en": "Keep the bag, bag weight, gloves, distance and way of counting the same.",
+    "de": "Sack, Sackgewicht, Handschuhe, Distanz und Zählweise gleich halten."
+  },
+  "Let someone else count or film the attempt and count in slow motion.": {
+    "en": "Let someone else count or film the attempt and count in slow motion.",
+    "de": "Eine zweite Person zählen lassen oder den Versuch filmen und in Zeitlupe zählen."
+  },
+  "Number of straight punches in one short all-out effort.": {
+    "en": "Number of straight punches in one short all-out effort.",
+    "de": "Zahl gerader Schläge in einem kurzen Durchgang mit vollem Einsatz."
+  },
+  "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions.": {
+    "en": "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions.",
+    "de": "Gerade Schläge in 30 s; mehr ist besser. Nur mit eigenen Ergebnissen unter gleichen Bedingungen vergleichen."
+  },
   "Reaction time, reactive agility, single-leg stance, Y-balance, hand-eye and foot-eye coordination, proprioception, handgrip strength and judogi pull-up in 10- to 18-year-olds.": {
     "en": "Reaction time, reactive agility, single-leg stance, Y-balance, hand-eye and foot-eye coordination, proprioception, handgrip strength and judogi pull-up in 10- to 18-year-olds.",
     "de": "Reaktionszeit, reaktive Agilität, Einbeinstand, Y-Balance, Hand-Auge- und Fuss-Auge-Koordination, Propriozeption, Handkraft und Judogi-Klimmzug bei 10- bis 18-Jährigen."
@@ -8981,9 +9011,9 @@
     "en": "Footwork with change of direction.",
     "de": "Beinarbeit mit Richtungswechsel."
   },
-  "Endurance without running load, for athletes with lower-limb complaints.": {
-    "en": "Endurance without running load, for athletes with lower-limb complaints.",
-    "de": "Ausdauer ohne Laufbelastung, für Athleten mit Beschwerden an der unteren Extremität."
+  "Endurance without running load.": {
+    "en": "Endurance without running load.",
+    "de": "Ausdauer ohne Laufbelastung."
   },
   "The test library (protocol 1.0) names “Peak Punch Force” for this discipline.": {
     "en": "The test library (protocol 1.0) names “Peak Punch Force” for this discipline.",

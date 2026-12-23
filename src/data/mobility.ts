@@ -20,6 +20,9 @@ export const ROM_KIND: Readonly<Record<string, RomKind>> = {
   EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS: 'active',
   EX_MOB_105_BAND_SHOULDER_DISLOCATE: 'active',
   EX_MOB_106_AKTIVE_BEINSCHWINGEN: 'active',
+  EX_MOB_130_HURDEN_SCHWUNGBEIN: 'active',
+  EX_MOB_131_HURDEN_NACHZIEHBEIN: 'active',
+  EX_MOB_132_AKTIVE_ARABESQUE: 'active',
 }
 
 export interface MethodNote {
