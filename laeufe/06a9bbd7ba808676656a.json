@@ -1,0 +1,12 @@
+{
+ "schluessel": "06a9bbd7ba808676656a",
+ "commit": "95811e65",
+ "baum": "f9cfbe7e2194cee3",
+ "projekt": "phone",
+ "tests": "tests/gestuetzte-veraenderung.spec.ts tests/entwicklung-pruefung.spec.ts tests/zufall-nachtrag.spec.ts tests/leistungsbewertungAnsicht.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T18:26Z"
+}
