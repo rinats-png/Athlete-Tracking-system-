@@ -39,6 +39,55 @@ Offen: ob ein eigenes Feld gebaut wird (braucht eine Migration).
 - Nachweis je Nummer: [korrektur-zehn.md](forschung/formeln/korrektur-zehn.md). Unabhängig nachgeprüft und freigegeben (sechs Runden). Es fehlen die fachliche Freigabe durch einen Menschen und eine muttersprachliche Prüfung.
 - Tagebuch: kein Eintrag gilt als unbekannt. Es fehlt eine ausdrückliche Angabe «Ruhetag» in der Oberfläche.
 - Registertexte der zehn in 8 Sprachen; das übrige Register folgt (`cloud/s-korrektur-register`, in Gegenprüfung).
+## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
+
+Behoben nach der zweiten Gegenprüfung: Einwilligung und Widerruf gehören dem Konto, das sie gewählt hat; ein Widerruf gilt erst als geräumt, wenn der Vermerk ihn getroffen hat; ein unbekannter gemeinsamer Stand wird nicht mehr als halber gespeichert; Sicherungen verdrängen einander nicht; Beispieldaten ersetzen weder einen Bestand mit Zielen, Schwellen oder Höchstalter noch nach einer Räumung die Zweitschrift. In einen fremden Bestand schreibt niemand mehr (`docs/architecture.md` §5). Fälle: `tests/sync-einwilligung.spec.ts`, `tests/sync-bestand.spec.ts`, `tests/sync-abmelden.spec.ts`. Nur gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| Kontowechsel am selben Gerät, Einwilligung je Konto und Räumvermerk am echten Stack nachprüfen | Echtprüfung |
+| Kommt das erste Konto zurück, liegt sein beiseitegelegter Bestand als Sicherung im Profil (als Datei speichern, importieren). Soll er sich stattdessen von selbst zurücklegen? | Betreiber |
+| «Alle Daten löschen» entfernt auch die Sicherungen anderer Konten auf diesem Gerät. «Abmelden und Gerät leeren» entfernt zudem einen Widerruf, den der Server noch nicht hat. Vorher warnen? | Betreiber |
+| Nach dem Leeren eines Geräts läuft der erste Abgleich erst nach dem Einstieg an. Ein Widerruf, dessen Räumen dabei abbrach, bleibt so lange im Konto offen | Entwicklung (nach der Echtprüfung) |
+
+## Stand 22.12., nachts — Zwei Konten an einem Gerät, Nebenwege (Zweig `cloud/p0-gesamt`)
+
+Behoben (FP1 bis FP4, FP11 der Fremdprüfung): Meldet sich ein zweites Konto an, geht aus dem Bestand des ersten nichts mehr unter dem Namen des zweiten hinaus, weder ins Kalender-Abo noch als Push-Termin, KI-Text, Planzusage oder Freigabe. Die KI-Einwilligung gilt je Konto, ein wartender Widerruf trifft nur das Konto, das ihn erteilt hat. Gesundheitsangaben des ersten Kontos sind nicht mehr zu sehen. Aufbau: `docs/architecture.md` §5. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| Push am geteilten Gerät: nach dem Abmelden bleibt das Gerät beim ersten Konto angemeldet, dessen Meldungen kommen weiter an, und das zweite Konto kann Push dort nicht einschalten. Beim Abmelden abbestellen? | Betreiber |
+| «Konto löschen»: Scheitert der Dienst erst beim letzten Schritt (`auth_delete_failed`), sind die Daten schon weg, das Konto besteht aber noch. Die App sagt, dass der Ausgang unklar ist, und bietet den zweiten Versuch und das Räumen des Geräts an. Die Edge Function selbst ist im Teststack nie gelaufen | Echtprüfung |
+| Ein Fenster, das noch unter dem früheren Konto offen steht, zeigt dessen Gesundheitsangaben bis zum Neuladen. Sofort ausblenden hiesse, eine offene Eingabe zu verwerfen | Betreiber |
+
+## Stand 22.12., abends — Verschlüsselter Abgleich der Gesundheitsangaben (Zweig `cloud/p0-gesamt`)
+
+Behoben: einzeln Gelöschtes und Widerrufenes ist auf dem Server ohne Inhalt und kommt von keinem Gerät zurück; geschrieben wird nur, was noch so dasteht wie gelesen; die Geräteuhr entscheidet nur noch, wenn zwei Geräte denselben Eintrag geändert haben. Ob eine Einwilligung gilt, entscheidet keine Uhr mehr: jede Zusage hat eine Kennung, ein Widerruf trifft die Zusagen, die das Gerät kannte (W1 bis W3, E1 bis E9, G1 bis G11, P2, P3, P10 der Fremdprüfung; lokaler Bestand Version 54, vorläufig). Aufbau: `docs/architecture.md` §5. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| Fälle G1–G8 am echten Stack nachprüfen (`tests/real/gesundheit.real.ts`) | Echtprüfung |
+| Migration `20261222140000_health_entries_touch_insert.sql` einspielen? Beim Anlegen setzt dann der Server den Zeitpunkt. Die App setzt sie nicht voraus | Betreiber |
+| Migration `20261222150000_health_person_tombstone.sql` einspielen? Mit dem Grabstein eines Athleten vermerkt der Server dann seine Gesundheitszeilen als gelöscht, und ihre Frist von 90 Tagen läuft. Entfernt wird dabei nichts: welche Zeile die Widerrufe trägt, kann der Server nicht wissen. Zweite Sicherung, die App setzt sie nicht voraus; darum steht sie nicht in der Sammeldatei. Reihenfolge: vor oder nach der App, beides geht; `20261222130000_consent_cleared.sql` dagegen gehört vor die App | Betreiber |
+| Ist unklar, ob eine Einwilligung noch gilt (Widerruf und neue Zusage auf zwei Geräten ohne Wissen voneinander, neue Phrase, Stand aus einer Datei, Einträge ohne jede Einwilligungszeile), hält die App die Einträge zurück und fragt im Gesundheitsprofil. Vorsichtige Fassung; soll in einem dieser Fälle etwas ohne Rückfrage gelten? | Betreiber |
+| Voll greift der Schutz erst, wenn alle Geräte eines Kontos die neue Fassung haben. Eine ältere App zeigt nach Widerruf und neuer Einwilligung «widerrufen»; widerruft sie und willigt vor dem nächsten Abgleich neu ein, erfahren die anderen Geräte von dem Widerruf nichts. Schreibt sie nach einem Widerruf an den Einwilligungen, gehen die laufenden Freigaben der Kategorie. Geht die Uhr der älteren App nach, sendet sie ihren eigenen Widerruf nie: sie hält den Serverstand für neuer und übernimmt ihn. Das lässt sich nur dort beheben, durch die neue Fassung | Auslieferung |
+| Freigaben von vorher haben keinen Vermerk. Ohne Phrase auf dem Gerät lässt sich nicht nachsehen, ob es einen gibt; sie bleiben, solange dort kein Widerruf bekannt ist | Auslieferung |
+| Gelöschte Personen: die App entfernt ihre Zeilen in `health_entries` jetzt selbst, auch nachträglich; ein Gerät ohne Phrase vermerkt sie nur als gelöscht, dann räumt das nächste mit Phrase oder die Frist von 90 Tagen. Offen bleibt, wer den Grabstein nicht mehr sieht (älter als 90 Tage und auf keinem Gerät vermerkt), wer den Abgleich ausgeschaltet hat und wer die App nicht mehr öffnet | Betreiber |
+| Ein Gerät, das länger als 90 Tage ohne Netz war, bringt Gelöschtes zurück: so lange bleibt der Löschvermerk auf dem Server | Betreiber |
+| Wird ein Eintrag gelöscht, verschwindet er auch aus der Abschrift beim Trainer. Hat der Mensch andere Einträge seit der Freigabe geändert, fehlen auch diese, bis er auffrischt (die alte Fassung hat die App nicht mehr); der Bildschirm sagt, dass sich etwas geändert hat. Freigaben von vorher lassen sich nicht kürzen, sie enden mit der ersten Löschung | zur Kenntnis |
+| Das Gesundheitsprofil liegt hinter der Stufe Elite. Nach einem Wechsel auf eine kleinere Stufe sind Widerruf und Entzug von Freigaben dort nicht mehr erreichbar | Betreiber |
+| Die Zyklusphase am Laborbefund geht nicht mehr mit der Laborfreigabe mit. Freigaben von vorher enthalten sie, bis sie aufgefrischt oder entzogen werden. Gehört sie unter die Einwilligung «Laborwerte» oder «Zyklus»? | Betreiber |
+
+## Stand 22.12. — Abgleich: Bestand und Widerruf (Zweig `cloud/p0-bestand`)
+
+Behoben aus `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`: Nr. 3, 4, 7, 8, 9, 11 und die Adresslänge bei vielen Athleten (Echtprüfung 20c, 20d). Nur gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| 20c und 20d am echten Stack nachprüfen (250 Athleten; Widerruf bis nichts mehr im Konto steht) | Echtprüfung |
+| Migration `20261222130000_consent_cleared.sql` einspielen, **bevor** die App ausgeliefert wird; ohne sie räumt jedes Gerät einmal wie bisher | Betreiber |
+| Widerruf eines Trainers, der im Team arbeitet: sein eigenes Konto wird erst geräumt, wenn das Gerät wieder mit dem eigenen Bestand arbeitet. Reicht das (mit Hinweis im Profil), oder soll der Server sofort räumen? | Betreiber |
+| Beispielathleten und quittierte Gesundheitshinweise, die früher schon ins Konto gelangt sind, werden nicht von selbst entfernt (Hinweise: nur durch Widerruf) | Betreiber |
 
 ## Stand 22.12. — Trainingslog «mehr als 5 in Reserve»
 
@@ -57,11 +106,10 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Schwimmen und HYROX: **entschieden**, vorerst keine Nutzung der ungeklärten Tabellen. Offen: freie Alternativen suchen, Lizenzanfragen versandfertig vorbereiten (nicht versenden) | Sitzung Leistungsdaten |
 | Mindestgrösse einer Vergleichsgruppe: **entschieden** (abgestuft ab 30, 50, 120, 200, 400 Personen, jede Person einmal), Wortlaut in [06-BETREIBERENTSCHEIDUNGEN-1900.md](masterauftraege/06-BETREIBERENTSCHEIDUNGEN-1900.md). Umsetzung in `src/domain`; Kraftdreikampf-Einträge zählen Personen mehrfach und verlieren die Einstufung bis zum Ersatz | Sitzung Referenzen |
 | Kiosk-Prüffall `tests/umbau-coach-reste.spec.ts:86` rot: Die Haltung (stehend oder sitzend) ist im Kiosk wählbar, der Fall wählt sie nicht | Sitzung Korrekturen |
-| **P0, Gesundheitsangaben:** (1) einzeln gelöschte Einträge bleiben auf dem Server; (2) widerruft ein Gerät, während ein zweites abgleicht, kann das zweite die Einwilligung wieder auf «erteilt» setzen; (3) Widerruf und neue Einwilligung vor dem nächsten Abgleich lassen alte Befunde auf dem Server; (4) nachgehende Geräteuhr: Zeilen leer, Einwilligung bleibt «erteilt». Quelle: Gegenprüfung der Trainingsmethoden, gegen den Stand des Abgleichs noch zu bestätigen | Abgleich, vor dem Einbau |
+| Gesundheitsangaben auf dem Server und mehrere Konten an einem Gerät: auf `cloud/p0-gesamt` behoben, siehe die ersten vier Abschnitte. **Keine Abnahme**, solange die Prüfung am echten Stack nicht steht | Echtprüfung |
 | **Schutzregeln** ([vorschlaege.md](forschung/schwellen/vorschlaege.md) Abschnitt 5): L1–L13, L19 sowie Nr. 11 und 12 umgesetzt auf `cloud/s-schutz` (KI-Lesung, keine Fachfreigabe). Zur Entscheidung: ein gespeichertes Gewichtsband ist unter 18 weder sicht- noch löschbar; ein selbst eingetragener Ruheumsatz aus dem Labor hat keine Altersprüfung; die Sperren sitzen in den Bildschirmen, nicht beim Speichern. Offen: restliche Risikogruppe (Abschnitte 1–4) | Sitzung Schutzregeln |
 | Schutzregeln, Reste aus der Gegenprüfung: `/plan/sprung` (Vorschau) und die Maximaltest-Einheit in `PLN_PL_PEAK_8W` ohne Sicherheitshinweis; «Koffein» bleibt als Messhinweis in zwei Kampfsportplänen und bei `hr_recovery_60s` stehen (keine Wirkungsaussage); Massezunahme warnt schon ab 0,1 kg; die 1-%-Warnung hängt nur am eingestellten Band; L19 greift nicht, wenn nur das meldende Gerät keine Einwilligung hat | Fachperson, Sitzung Schutzregeln |
 | Schutzregeln, Reste zu L19/L13: «Rückgängig» hebt nach Schmerz eine übernommene Absenkung wieder auf; «Schmerz bekannt» hängt nur an der Einwilligung dieses Geräts, auch wenn der Abgleich aus ist oder noch nicht lief; ein Trainerplan mit `rst_30m` ist unter 14 oder über 35 nicht annehmbar, der Trainer erfährt den Grund nicht | Sitzung Schutzregeln, Fachperson |
-| **Kontowechsel auf einem Gerät:** nach normalem Abmelden bleiben Einwilligung und Bestand liegen. Meldet sich ein anderes Konto an, sieht es den fremden Plan samt Schmerzmeldung, und «Schmerz unbekannt» fehlt (im Prüfbau nachgestellt). Eine nie abgeglichene Einwilligung ohne E-Mail könnte als die des nächsten Kontos hochgehen (nur gelesen). Vorschlag: Einwilligung an die Kontokennung binden. «Abmelden und Gerät räumen» ist sauber. Vor einer Freigabe für geteilte Geräte zu beheben | Bearbeiter Abgleich |
 | Schutzregeln, Reste zu den Lauf-Befunden: Hinweis unter jedem Befund sagt «was am deutlichsten steht», es gilt aber eine feste Rangfolge; Form −25,3 erscheint als «−25 … unter −25»; bei Überlast entfällt der Satz zum Umfangssprung; unter 5 abgeschlossenen Wochen gibt es nie eine Sprungwarnung, das steht nirgends | Sitzung Schutzregeln, Fachperson |
 | Prüffall `tests/fuelNav.spec.ts:28` rot, auch ohne die Änderungen der Schutzregeln: die Leiste hat 4 Knöpfe, erwartet werden 5 | Koordination |
 | 19 Fragen zu Schwellen (Mindestalter, Protein-Spanne, Wort «Frisch», Schmerzsperre auf dem zweiten Gerät …), gesammelt am Anfang von [vorschlaege.md](forschung/schwellen/vorschlaege.md). Bis dahin gilt der vorsichtigere Vorschlag | Betreiber, Recht, Fachperson |
@@ -70,8 +118,6 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Kampfzeiten der Verbände: starten neutral mit 3×3:00, weil die Seiten das Auslesen untersagen oder ungeprüft sind. Von Hand nachtragen? | Betreiber |
 | Neuer Trainingsplan: pausiert heute sofort den laufenden (auf dem Trainingszweig jetzt mit Hinweis). Oder erst ab dem Startdatum des neuen? | Betreiber |
 | `cloud/r-daten-leistung`: Löschung genehmigt, Sicherung zweifach geprüft ([SICHERUNG.md](forschung/referenzdb/SICHERUNG.md)). Die Cloud-Umgebung darf Zweige nicht löschen (Zugriff verweigert), deshalb von Hand auf GitHub. Danach bleiben Inhalte über Prüfsummen und in älteren Ständen anderer Arbeitszweige erreichbar; Einzelheiten nur im Chat | **Betreiber, eine Minute** |
-| Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
-| Schwer, am echten Stack gefunden (cloud/p0-abmelden, 2 von 2): Misst Konto B auf einem Gerät mit dem Bestand von Konto A, geht die Messung in den Bestand von A | Entwicklung (läuft) |
 | Messfehler aller 160 Tests geprüft (`docs/forschung/messfehler/`): 9 Werte für 7 Tests könnten ein Urteil vor der 5. Messung tragen, nur mit Auflagen; für 77 Tests keine passende Quelle. Vorher muss die App das Messverfahren beim Messfehler prüfen | Sitzung Korrekturen, dann Einbau |
 | Datensatz Dublin-Stufentests: Archiv nennt CC BY, die Beschreibung nur Forschung und Lehre. Ausgeschlossen; auch die neuere Fassung trägt denselben Widerspruch. Autoren anfragen? | Betreiber |
 | Startpaket 1496 von 1500 KiB | Sitzung Training |
@@ -79,7 +125,6 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Korrekturhinweise zu zwei Quellen der Gruppe B: `ramp_test_bike` (falscher Faktor in Gleichung 2, in der App nicht verwendet), `reaction_choice_tap` (Inhalt der Korrektur unbekannt, bis dahin keine Werte) | Sitzung Wissenschaft 2 |
 | Erwachsene bekommen aus der Griffkraft keine Lücke mehr für den berechneten Plan, weil der Vergleich ab 18 nur Orientierung ist (gewollt). Der Hinweis «keine Einheit» nennt den Grund nicht | Sitzung Training |
 | Fremden Bestand nach einem Kontowechsel sperren oder sichtbar lassen? Geräte, die sich noch mit der alten Fassung abgemeldet haben: hinnehmen oder einmal nachfragen? Zweitschrift ohne bekannten Besitzer anzeigen? | Betreiber |
-| Nie abgeglichene Symptome oder Schlafwerte, wenn der Athlet auf einem anderen Gerät gelöscht wird: heute gesichert und angezeigt | Betreiber (Grundsatz) |
 | Schwellen (245 Einträge, 15 dringlich), Formeln (51 von 51, 11 dringlich) und Testdauern (108 von 108) auf Quellen geprüft (`docs/forschung/schwellen`, `formeln`, `dauer`). Darunter: Belastungsverhältnis zeigt bei gleicher Last an Tag 14 den Wert 2,0; Schweissrate rechnet fehlende Trinkmenge als 0; 4 × 30 s; Kampfrunden 3 gegen 5; 1-%-Regel | Sitzung Korrekturen |
 | Alle 200 Schwellen haben einen Vorschlag: 6 mit freier Quelle, 136 als gekennzeichnete Hausregel, 53 streichen, 5 schon erledigt. Umsetzung beginnt mit den Meldungen, die ohne echte Veränderung erscheinen (Blockvergleich, Plateau, HYROX-Station) | Cloud (`cloud/s-schwellen-bau`), Fachperson |
 | Produktentscheide aus der Prüfung: Meldung «e1RM unverändert» (Plateau) abschalten? HYROX-Stationsurteil erst nach zwei Simulationen? VO2max aus dem 30-15-Test: Altersgrenze oder Hinweis (die Formel steigt mit dem Alter)? Sinclair 2025–2028 übernehmen (nur aus zweiter Hand belegt, ändert gespeicherte Werte)? Judogi-Hang und gehaltener Klimmzug zusammenlegen? Seitenvergleich per Kamera ohne Frontkalibrierung sperren? | Betreiber |
@@ -98,7 +143,6 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Haftungstext (`disclaimer`, Auswertung und Bericht) endet mit «Die hinterlegten Referenzwerte sind vorläufige Platzhalter und noch nicht gegen eine publizierte Normstichprobe abgeglichen.» Das ist überholt: alle aktiven Einträge haben eine Studie. Vorschlag: «Referenzwerte sind eine Vergleichsgrundlage und kein physiologischer Grenzwert; wo keine publizierte Referenz vorliegt, steht das an der Zeile.» | Betreiber (Rechtstext) |
 | Formelregister (rund 100 Texte in Profil, Bericht, Sportmodul) ist nur deutsch. Übersetzung in 7 Sprachen als eigenes Paket, sobald die Referenzen übernommen sind | Entwicklung |
 | Website: Der Abschnitt Brustgurte nennt den Polar H10 noch «Empfohlen». Die App tut das nicht mehr, weil KYDON keinen Gurt geprüft hat. Fertiger Text in 8 Sprachen liegt auf `cloud/s-schwellen-bau-4` (Ordner `landing/`). Übernehmen? | Betreiber (Website) |
-| Einwilligung auf einem Gerät, Widerruf auf einem anderen ohne Netz, Reihenfolge nicht feststellbar: Gebaut wird die vorsichtige Fassung (nichts löschen, nichts senden, einmal nachfragen). Einverstanden? | Betreiber |
 | Auslieferung mit `preview` oder `off` (`netlify.toml`)? Werkzeuge sind entschieden (22.12.): Uhr- und Satzformen in jedem Bau, nur 17, 20 und 63 hinter dem Schalter. Offen bleiben nur Pläne und Regeln, die selbst eine Belastung vorschlagen (37 Regeln, fachlich ungeprüft). Empfehlung: `off`, bis eine Fachperson geprüft hat | Betreiber |
 | Technikstufe je Übung (Methode Nr. 14) braucht ein neues Datenfeld. Aufnehmen? | Betreiber |
 | Ohne Geburtsdatum zeigt die App jetzt auch Erwachsenen weder Kalorienumsatz noch Gewichtsband, mit Verweis aufs Profil (Schutz unter 18) | Betreiber (zur Kenntnis) |
@@ -309,6 +353,18 @@ T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `test
 | Import: eine für den Empfänger nicht zulässige Regel wird weiterhin eine eigene Einheit ohne Übungen (im Bericht gezählt) | Produktentscheidung |
 | Aus dem Audit offen: F2 (Vorgabe in Zeit oder Strecke im eigenen Plan; braucht Schemaänderung), F4 (Übung für Kraftteile der Ableitung wählen), F5 (Uhr für Sprintwiederholungen und Sprünge). Pause je Übung im eigenen Plan ebenfalls nur mit Schemaänderung (heute Geräte-Vorgabe im Profil) | Entwicklung |
 
+## Stand 22.12. — Browserprüfung des Abgleichs (`docs/sprint/ABNAHME-ABGLEICH-BROWSER.md`)
+
+Geprüft an `c53d72e` mit nachgestelltem Server. F1 bis F4 sowie Nr. 1, 2, 5, 6 und 10 der Gegenprüfung (`docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`) sind auf `cloud/p0-abmelden` behoben: Abmelden behält Herkunft, gemeinsamen Stand und Vormerkungen; ein Lauf gilt nur für das Konto, den Bestand und den Räumungsstand, mit denen er begann (`docs/architecture.md` §5). Fälle: `tests/abnahme-abgleich.spec.ts`, `tests/sync-abmelden.spec.ts`. Nicht abgenommen: alle Fälle laufen gegen den nachgestellten Server. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Szenarien 21, 21b und 22 gegen echtes Supabase wiederholen | Prüfung |
+| Meldet sich ein anderes Konto an, bleibt der fremde Bestand sichtbar; abgeglichen oder verändert wird er nicht mehr. Ganz sperren oder sichtbar lassen? | Betreiber |
+| Restfall von F1: Wer sich noch mit einer älteren Fassung abgemeldet hat und seither aus dem Team entfernt wurde, bekommt den Teambestand beim nächsten Abgleich weiterhin ins eigene Konto. Das Gerät weiss es nicht mehr, und der Fall sieht aus wie ein gewöhnliches Einzelkonto. Ist das Mitglied noch im Team, bleibt alles als Sicherung und geht nirgendwohin | Betreiber: hinnehmen, oder nach dem Update einmal nachfragen? |
+| Zweitschrift ohne bekannten Besitzer: sie liegt nach einer Räumung als Sicherung bereit («nicht bekannt, zu welchem Konto») und ist dort für das angemeldete Konto sichtbar, auch wenn sie von jemand anderem stammt. So lassen? | Betreiber |
+| Über 5000 noch nicht übertragene Löschungen je Athlet fallen die ältesten heraus (Grenze des Schemas) | nichts |
+
 ## Stand 22.12. 13:35 — Cloud-Sprint (Bericht: `docs/sprint/berichte/2026-12-22_1300.md`)
 
 | Was | Wartet auf |
@@ -410,13 +466,12 @@ Gebaut: serverseitige Revisionen, Zusammenführen je Datensatz, Gegenüberstellu
 | Migration `20261222100000_sync_revisions.sql` VOR der App einspielen; ohne sie gleicht die neue App nicht ab (sie schreibt dann nichts) | Betreiber |
 | Prüfung gegen eine echte Datenbank mit mehreren Geräten; die Prüffälle im Repo laufen gegen einen nachgebildeten Server | Prüfung |
 | Geräte mit einer älteren App rühren ein Dokument ab Bestand 51 nicht mehr an, bis sie aktualisiert sind | Auslieferung |
-| Verschlüsselte Gesundheitsschicht (`health_entries`) gleicht weiter nach Gerätezeit ab | eigener Auftrag |
 
 Nachgebessert nach der unabhängigen Gegenprüfung (Einwilligung im Team, Wechsel des Bestands, Zurückspielen, Obergrenzen, derselbe Tagebuchtag unter zwei Kennungen; Fälle in `tests/sync-besitz.spec.ts`, `tests/sync-merge.spec.ts` und `tests/sync-konflikte.spec.ts`). Nicht abgenommen — auch diese Fälle laufen gegen den nachgebildeten Server. Offen:
 
 | Was | Wartet auf |
 |---|---|
-| Zweitschriften aus der Zeit vor dieser Fassung kennen ihren Besitzer nicht: räumt der Browser den Gerätespeicher und meldet sich dann ein anderes Konto an, bekommt es sie wie bisher. Mit dem ersten Speichern in der neuen Fassung ist es behoben | nichts; läuft aus |
+| Zweitschriften aus der Zeit vor dieser Fassung kennen ihren Besitzer nicht: nach einer Räumung werden sie nicht übernommen, sondern als Sicherung beiseitegelegt. Der Besitzer wird beim nächsten Start nachgetragen, auch wenn sich am Bestand nichts ändert | nichts; läuft aus |
 | Fehlt der gemeinsame Stand beim Verlassen eines Teams, zählt als ungesendet nur, was nach dem letzten Abgleich entstand; Einträge ohne Zeitstempel und ältere, nie übertragene Änderungen gelten dann als Teambestand und bleiben nicht zurück | Betreiber, falls anders gewünscht |
 | Widerruft ein Trainer im Team, behält sein Gerät die bis dahin erhaltenen gesundheitsnahen Angaben (`docs/datenschutz-art9-abgleich.md`, Grenzen) | Betreiber (rechtliche Bewertung) |
 

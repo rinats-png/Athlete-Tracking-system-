@@ -660,7 +660,6 @@
     "export": "Eksportér",
     "import": "Importér",
     "importFailed": "Filen kunne ikke læses.",
-    "loadDemo": "Indlæs demodata",
     "reset": "Slet alle data",
     "resetConfirm": "Vil du virkelig slette alt?",
     "resetYes": "Ja, slet",
@@ -1204,7 +1203,16 @@
       "withdraw": "Tilbagekald",
       "confirm": "Dermed slettes {{count}} poster i denne kategori endeligt. Eksporten forinden er din eneste kopi.",
       "confirmYes": "Tilbagekald og slet",
-      "local": "Disse data bliver på din enhed. De når kun frem til andenkopien totalsikret krypteret med din frase — uden frasen forlader intet af det denne enhed. Din eksport indeholder dem fuldstændigt."
+      "local": "Disse data bliver på din enhed. De når kun frem til andenkopien totalsikret krypteret med din frase — uden frasen forlader intet af det denne enhed. Din eksport indeholder dem fuldstændigt.",
+      "open": {
+        "state": "Uklart, om det stadig gælder",
+        "question": "Appen ved ikke, om samtykket stadig gælder: der har været en tilbagekaldelse på en anden enhed, en ny frase eller data fra en fil. Indtil du siger til, bliver intet af det vist, overført eller delt.",
+        "count": "{{category}}, berørte poster på denne enhed: {{count}}. »Nej« sletter dem endeligt.",
+        "none": "Der ligger ingen poster om det på denne enhed.",
+        "keep": "Ja, det gælder",
+        "drop": "Nej, slet",
+        "no": "Nej"
+      }
     },
     "categories": {
       "lab": "Laboratorieværdier",
@@ -1439,7 +1447,7 @@
     "share": {
       "title": "Deling med en træner",
       "subtitle": "Per kategori, én ad gangen, kan trækkes tilbage når som helst.",
-      "intro": "En deling er en afskrift af dagens stand, krypteret til netop den træner. Nye poster når først frem, når du opfrisker den.",
+      "intro": "En deling er en afskrift af dagens stand, krypteret til netop den træner. Nye poster når først frem, når du opfrisker den. Sletter du en post, forsvinder den også fra afskriften.",
       "checking": "Kontrollerer …",
       "locked": "Indtast din frase først. Uden den kan appen ikke kryptere noget, en anden kan åbne.",
       "noCoach": "Ingen trænerkonto forbundet. En deling går kun til nogen, du er forbundet med.",
@@ -1459,8 +1467,14 @@
         "not_signed_in": "Ikke logget ind.",
         "no_envelope": "Dit nøglepar kunne ikke oprettes.",
         "no_coach_key": "Denne træners nøgle kan ikke nås.",
-        "failed": "Det virkede ikke."
-      }
+        "failed": "Det virkede ikke.",
+        "changed": "Samtykket til denne kategori er ændret, måske på en anden enhed. Intet blev delt."
+      },
+      "ended": "{{category}} til {{coach}}: appen har trukket delingen tilbage, fordi det er uklart, om samtykket bag den stadig gælder. Du kan dele igen.",
+      "endedEntry": "{{category}} til {{coach}}: du har slettet en post. Appen kunne ikke fjerne den enkeltvis fra afskriften og har derfor trukket hele delingen tilbage. Du kan dele igen.",
+      "endedSeen": "Forstået",
+      "elsewhere": "Andre delinger fra denne konto",
+      "unknownPerson": "Personen findes ikke på denne enhed"
     },
     "shared": {
       "eyebrow": "Trænerområde",
@@ -4711,7 +4725,8 @@
       "offline_one": "Offline: én ændring venter på denne enhed",
       "offline_other": "Offline: {{count}} ændringer venter på denne enhed",
       "conflicts_one": "Én post kræver din beslutning",
-      "conflicts_other": "{{count}} poster kræver din beslutning"
+      "conflicts_other": "{{count}} poster kræver din beslutning",
+      "removal": "Din tilbagetrækning er endnu ikke helt gennemført"
     },
     "unsent_one": "Den {{date}} skiftede denne enhed til andre data. Én post var endnu ikke synkroniseret. Den findes kun her: Gem den som fil, så kan den importeres i de tidligere data.",
     "unsent_other": "Den {{date}} skiftede denne enhed til andre data. {{count}} poster var endnu ikke synkroniseret. De findes kun her: Gem dem som fil, så kan de importeres i de tidligere data.",
@@ -4719,7 +4734,39 @@
     "unsentDrop": "Kassér",
     "unsentAsk": "Vil du virkelig kassere? Det kan ikke fortrydes.",
     "unsentDropNow": "Kassér endeligt",
-    "unsentFailed": "Den gemte kopi kunne ikke læses."
+    "unsentFailed": "Den gemte kopi kunne ikke læses.",
+    "unsentUnknown_one": "På denne enhed lå en gemt kopi fra {{date}} med én post. Det vides ikke, hvilken konto den hører til. Den er derfor ikke overtaget og synkroniseres ikke. Er den din, så gem den som fil og importér den i din profil.",
+    "unsentUnknown_other": "På denne enhed lå en gemt kopi fra {{date}} med {{count}} poster. Det vides ikke, hvilken konto den hører til. Den er derfor ikke overtaget og synkroniseres ikke. Er den din, så gem den som fil og importér den i din profil.",
+    "foreign": {
+      "window": "Dette vindue er stadig åbent for den tidligere konto, men nu er en anden konto logget ind. Her gemmes der ikke mere i dataene. Sørg for din indtastning med »Gem«, og genindlæs derefter vinduet.",
+      "hidden": "Appen viser kun helbredsoplysninger og oplysninger om velbefindende i disse data til den konto, de tilhører.",
+      "begin": "Begynd dine egne data",
+      "beginHint": "De nuværende data bliver på enheden som en gemt kopi til deres konto.",
+      "copies": "Til dine gemte kopier",
+      "reload": "Genindlæs",
+      "kept": "Ikke gemt i disse data. Din indtastning ligger som en gemt kopi på denne enhed. Du finder den i profilen under synkronisering.",
+      "lost": "Ikke gemt, heller ikke som kopi. Lad siden være åben, og skriv værdien ned.",
+      "blocked": "Intet ændret: Disse data hører til en anden konto.",
+      "failed": "De nuværende data kunne ikke sikres. Intet er ændret. Frigør plads på enheden, og prøv igen.",
+      "accountStays": "På enheden ligger der også data fra en anden konto. De bliver her uændret.",
+      "wipeTakes": "På enheden ligger der også data fra en anden konto. De slettes også, selv det, der endnu ikke er synkroniseret."
+    },
+    "gone": {
+      "shown": "»{{name}}« er ikke længere i dine data, for eksempel fordi personen er slettet på en anden enhed. Det, du indtaster her, havner ikke hos en anden. Det bliver på enheden som en gemt kopi.",
+      "unnamed": "Denne person",
+      "absent": "Indtastningen for {{names}} hører ikke længere til nogen i dine data.",
+      "unsure": "Det kan ikke længere ses, hvem indtastningen var til. Se efter, hvem der er valgt, tryk på »Fortsæt«, og indtast den igen der.",
+      "blocked": "Intet ændret: Personen er ikke længere i dine data.",
+      "next": "Fortsæt med {{name}}",
+      "go": "Fortsæt"
+    },
+    "unsentStore": "Den {{date}} begyndte en anden konto på denne enhed. Siden da ligger dine data her som en gemt kopi, poster: {{count}}. Det, der allerede var synkroniseret, kommer tilbage fra din konto. For alt andet skal du gemme kopien som fil og importere den i profilen.",
+    "unsentEntered": "Indtastet den {{date}}, da enheden ikke kunne gemme noget, fordi dataene hørte til en anden konto. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i dine egne data.",
+    "unsentGone": "Indtastet den {{date}} for en person, der ikke længere var i dine data. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i profilen, hvis du vil beholde dem.",
+    "removalOpen": "Der kan stadig ligge helbredsrelaterede oplysninger i din konto. KYDON fjerner dem ved næste synkronisering og prøver igen, indtil serveren bekræfter det.",
+    "removalTeam": "Der kan stadig ligge helbredsrelaterede oplysninger i din egen konto. KYDON fjerner dem, så snart denne enhed igen arbejder med dine egne data i stedet for holdets.",
+    "unsentDeleted_one": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. Én post fandtes kun på denne enhed. Gem den som fil, hvis du vil beholde den.",
+    "unsentDeleted_other": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. {{count}} poster fandtes kun på denne enhed. Gem dem som fil, hvis du vil beholde dem."
   },
   "sensitiveConsent": {
     "title": "Synkronisér helbredsrelaterede oplysninger",
@@ -7221,6 +7268,11 @@
       "save": "Gem adgangskode",
       "expired": "Linket er udløbet eller allerede brugt. Bed om et nyt via »Glemt adgangskode?« på login-skærmen.",
       "samePassword": "Den nye adgangskode skal være forskellig fra den tidligere."
+    },
+    "deleteUnclear": {
+      "body": "Appen ved ikke, om din konto allerede er slettet: serverens svar nåede ikke frem. Prøv igen, eller log ind på ny. Hvis ingen af delene virker længere, findes kontoen sandsynligvis ikke mere. Så kan du fjerne alt, der hører til den, fra denne enhed.",
+      "wipe": "Fjern kontoens data fra enheden",
+      "warning": "Det, der kun ligger på denne enhed, er derefter væk for altid. Findes kontoen alligevel endnu, bliver den bevaret, og du logges ud her."
     }
   },
   "nutrition": {

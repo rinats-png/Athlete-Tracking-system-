@@ -1816,7 +1816,7 @@
   },
   "syncAttention": {
     "signedOut": "Tu sesión ha caducado. Sigues midiendo en este dispositivo; la sincronización se reanuda al iniciar sesión de nuevo.",
-    "otherAccount": "Los datos de este dispositivo pertenecen a otra cuenta y por eso no se sincronizan. Inicia sesión con esa cuenta o vacía el dispositivo en el perfil.",
+    "otherAccount": "Los datos de este dispositivo pertenecen a otra cuenta. Puedes verlos, pero no guardar nada en ellos. No se sincronizan.",
     "conflict": "Una entrada se modificó de forma distinta en dos dispositivos. Se conservan ambas versiones: decide en el perfil.",
     "signIn": "Iniciar sesión de nuevo",
     "open": "Ir a la sincronización",
@@ -1824,7 +1824,9 @@
     "newerVersion": "Tu cuenta contiene datos de una versión más nueva de KYDON. Quedan intactos. Actualiza la app para verlos aquí.",
     "plans": "Hay dos planes de entrenamiento en curso a la vez. Se conservan ambos: elige cuál continúa.",
     "openPlans": "Ir a los planes",
-    "unsent": "Al cambiar los datos había entradas sin sincronizar. Están guardadas en este dispositivo."
+    "unsent": "Este dispositivo guarda una copia con entradas que no se sincronizan.",
+    "storageFull": "No hay suficiente memoria en este dispositivo para sincronizar. Aquí no se pierde nada, pero lo nuevo no llega a tu cuenta. Guarda una copia de tus datos en el perfil y libera espacio.",
+    "unsentDeleted": "Se eliminó un atleta en otro dispositivo. Los datos que solo estaban aquí están guardados en este dispositivo."
   },
   "quickStart": {
     "title": "Empieza ya — sin plan",

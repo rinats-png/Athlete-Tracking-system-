@@ -1,0 +1,259 @@
+import { expect, test } from '@playwright/test'
+import { Geraet, KernServer, person, storeOf } from './syncKern'
+import { TRAINER, USER } from './syncServer'
+
+/**
+ * Wessen Einwilligung und wessen Widerruf es ist, wenn mehrere Konten dasselbe
+ * Gerät benutzen, und wann ein Widerruf als erledigt gilt
+ * (docs/datenschutz-art9-abgleich.md).
+ *
+ * Ohne Browser (`syncKern.ts`), gegen eine NACHBILDUNG des Servers: belegt die
+ * Entscheidungen der App, nicht das Verhalten der Datenbank. Nur synthetische Daten.
+ */
+
+test.beforeEach(() => test.setTimeout(120_000))
+
+const health = { profile: { ...person('athlete-1', 'Ich').profile, restingHr: 51 } }
+const store = () => storeOf(person('athlete-1', 'Ich', health))
+const consentOf = (server: KernServer, user: string) => server.consent.find((c) => c.user_id === user)
+const heartOf = (server: KernServer, user: string) => (server.documents.find((d) => d.owner_id === user)?.document as { profile?: { restingHr: number | null } } | undefined)?.profile?.restingHr
+
+/** Ein Gerät, auf dem das erste Konto eingewilligt und abgeglichen hat. */
+async function first(granted = true) {
+  const server = new KernServer()
+  if (granted) server.consentOf(USER, true)
+  const a = await Geraet.neu(server, store())
+  expect((await a.sync()).ok).toBe(true)
+  return { server, a }
+}
+/** Abgemeldet, und am selben Gerät meldet sich ein anderes Konto an. */
+const signIn = (d: Geraet, user: string) => Geraet.neu(d.server, null, user, d)
+
+test('ein offener Widerruf wird dem nächsten Konto nicht als seiner gezeigt', async () => {
+  const { server, a } = await first()
+  server.consentOf(USER, false)
+  a.plan = (_n, method) => (method === 'GET' ? undefined : 'offline')
+  expect((await a.sync()).ok).toBe(false)
+  expect(a.k.removalOpen()).toBe('own')
+  const b = await signIn(a, TRAINER)
+  expect(b.k.removalOpen()).toBeNull()
+  // Auch der eigene nicht: hier liegt nichts, was ein Abgleich dieses Kontos entfernen könnte.
+  await b.k.setSensitiveConsent(false, 'self', false)
+  expect(b.k.removalOpen()).toBeNull()
+  expect((await signIn(b, USER)).k.removalOpen()).toBe('own')
+})
+
+test.describe('Jede Wahl gehört dem Konto, das sie getroffen hat', () => {
+  /** Ohne Netz gewählt: die Wahl liegt nur auf dem Gerät. */
+  async function offline(d: Geraet, granted: boolean) {
+    d.plan = () => 'offline'
+    await d.k.setSensitiveConsent(granted, 'self', granted)
+    d.plan = null
+    expect(d.k.readSensitiveConsent()).toMatchObject({ state: granted ? 'granted' : 'withdrawn', pending: true })
+  }
+  /** «Alle Daten löschen», wenn der Bestand einem anderen gehört. */
+  function clear(d: Geraet) {
+    d.k.releaseStore()
+    d.speicher.setItem('kydon.data.v1', JSON.stringify(store()))
+  }
+  const OLD = 'kydon.sensitive.consent.v1'
+  const old = (extra: Record<string, unknown>) => JSON.stringify({ kind: 'self', pending: true, ageConfirmed: true, email: null, at: '2026-12-20T10:00:00.000Z', version: '2026-10-13', ...extra })
+  /** Wie ihn die Fassung bis zum 22.12.2026 hinterliess: ohne Konto. */
+  function leaveOld(d: Geraet, extra: Record<string, unknown>) {
+    for (let i = d.speicher.length - 1; i >= 0; i--) if (d.speicher.key(i)!.startsWith(OLD)) d.speicher.removeItem(d.speicher.key(i)!)
+    d.speicher.setItem(OLD, old(extra))
+  }
+
+  test('eine Einwilligung ohne Netz geht nie in das Konto des Nächsten', async () => {
+    const { server, a } = await first(false)
+    await offline(a, true)
+    const b = await signIn(a, TRAINER)
+    expect(b.k.readSensitiveConsent().state).toBe('unset')
+    expect(await b.sync()).toMatchObject({ reason: 'other_account' })
+    clear(b)
+    expect((await b.sync()).ok).toBe(true)
+    expect(server.consent).toEqual([])
+    expect(heartOf(server, TRAINER)).toBeNull()
+    expect(b.k.readSensitiveConsent().state).toBe('unset')
+  })
+
+  test('ein Widerruf ohne Netz auch nicht — und er wartet, bis sich sein Konto wieder anmeldet', async () => {
+    const { server, a } = await first()
+    server.consentOf(TRAINER, true)
+    expect(heartOf(server, USER)).toBe(51)
+    await offline(a, false)
+    const b = await signIn(a, TRAINER)
+    clear(b)
+    expect((await b.sync()).ok).toBe(true)
+    // Eine eigene Wahl des zweiten Kontos verdrängt den Widerruf des ersten nicht.
+    await b.k.setSensitiveConsent(false, 'self', false)
+    await b.k.setSensitiveConsent(true, 'self', true)
+    expect(consentOf(server, TRAINER)).toMatchObject({ withdrawn_at: null })
+    expect(consentOf(server, USER)).toMatchObject({ withdrawn_at: null })
+    // Das Gerät gehört inzwischen dem zweiten Konto: der Widerruf geht trotzdem hinaus, sonst nichts.
+    const back = await signIn(b, USER)
+    expect(back.k.readSensitiveConsent()).toMatchObject({ state: 'withdrawn', pending: true })
+    expect(await back.sync()).toMatchObject({ reason: 'other_account' })
+    expect(consentOf(server, USER)!.withdrawn_at).not.toBeNull()
+    expect(consentOf(server, TRAINER)!.withdrawn_at).toBeNull()
+    expect(back.k.readSensitiveConsent()).toMatchObject({ state: 'withdrawn', pending: false })
+    // Geräumt wird am nächsten eigenen Gerät.
+    expect((await (await Geraet.neu(server)).sync()).ok).toBe(true)
+    expect(heartOf(server, USER)).toBeNull()
+    expect(heartOf(server, TRAINER)).toBe(51)
+  })
+
+  test('wird der Bestand frei, bleibt von der Einwilligung des ersten Kontos nur ein offener Widerruf', async () => {
+    const { server, a } = await first()
+    expect(a.k.readSensitiveMode()).toBe('with')
+    const b = await signIn(a, TRAINER)
+    clear(b)
+    expect(b.k.readSensitiveMode()).toBeNull()
+    expect(Array.from({ length: b.speicher.length }, (_, i) => b.speicher.key(i)!).filter((k) => k.includes('consent'))).toEqual([])
+    // Fragt der Server nichts zurück, hält das den Abgleich des zweiten Kontos nicht auf.
+    server.faults.push({ match: (_m, url) => url.includes('sensitive_consents'), status: 500 })
+    expect((await b.sync()).ok).toBe(true)
+  })
+
+  test('hat das erste Konto schon geräumt, räumt der Widerruf des zweiten trotzdem', async () => {
+    const { server, a } = await first()
+    server.consentOf(USER, false)
+    for (const row of server.consent) delete row.cleared_withdrawal
+    expect((await a.sync()).ok).toBe(true)
+    expect(a.k.readSensitiveMode()).toBe('without')
+    server.consentOf(TRAINER, true)
+    expect((await (await Geraet.neu(server, store(), TRAINER)).sync()).ok).toBe(true)
+    server.consentOf(TRAINER, false)
+    for (const row of server.consent) delete row.cleared_withdrawal
+    const b = await signIn(a, TRAINER)
+    clear(b)
+    b.speicher.setItem('kydon.data.v1', JSON.stringify(b.k.emptyData()))
+    expect((await b.sync()).ok).toBe(true)
+    expect(heartOf(server, TRAINER)).toBeNull()
+  })
+
+  test('ein alter Eintrag ohne Konto: der Widerruf gehört dem Besitzer des Bestands, eine Einwilligung niemandem', async () => {
+    const { server, a } = await first()
+    server.consentOf(TRAINER, true)
+    leaveOld(a, { state: 'withdrawn' })
+    const b = await signIn(a, TRAINER)
+    expect(b.k.readSensitiveConsent().state).toBe('unset')
+    clear(b)
+    expect((await b.sync()).ok).toBe(true)
+    expect(consentOf(server, TRAINER)!.withdrawn_at).toBeNull()
+    await (await signIn(b, USER)).sync()
+    expect(consentOf(server, USER)!.withdrawn_at).not.toBeNull()
+
+    const other = await first(false)
+    leaveOld(other.a, { state: 'granted' })
+    expect((await other.a.sync()).ok).toBe(true)
+    expect(other.server.consent).toEqual([])
+    expect(other.a.k.readSensitiveConsent()).toMatchObject({ state: 'unset', pending: false })
+  })
+
+  test('ein alter Widerruf ohne Konto kommt beim Besitzer an', async () => {
+    const { server, a } = await first()
+    leaveOld(a, { state: 'withdrawn' })
+    const again = await a.neuGeladen()
+    expect(again.k.removalOpen()).toBe('own')
+    expect((await again.sync()).ok).toBe(true)
+    expect(consentOf(server, USER)!.withdrawn_at).not.toBeNull()
+    expect(heartOf(server, USER)).toBeNull()
+  })
+
+  test('eine Wahl aus der Registrierung geht nur an ihre Adresse und verdrängt keinen offenen Widerruf', async () => {
+    const { server, a } = await first()
+    await offline(a, false)
+    a.k.chooseSensitiveConsent({ granted: true, kind: 'self', ageConfirmed: true, email: 'Neu@Example.org' })
+    expect(a.k.readSensitiveConsent()).toMatchObject({ state: 'withdrawn', pending: true })
+    expect((await a.sync()).ok).toBe(true)
+    expect(consentOf(server, USER)!.withdrawn_at).not.toBeNull()
+
+    const other = await first(false)
+    other.a.k.chooseSensitiveConsent({ granted: true, kind: 'self', ageConfirmed: true, email: 'pruef@baseline.test' })
+    expect((await other.a.sync()).ok).toBe(true)
+    expect(consentOf(other.server, USER)).toMatchObject({ withdrawn_at: null, age_confirmed: true })
+  })
+
+  test('widerrufen, während die Einwilligung noch unterwegs ist: der Widerruf gilt', async () => {
+    const { server, a } = await first(false)
+    await offline(a, true)
+    const request = server.request.bind(server)
+    let chosen = false
+    server.request = async (user, input, init) => {
+      const answer = await request(user, input, init)
+      if (!chosen && init?.method === 'POST' && String(typeof input === 'string' ? input : input.url).includes('sensitive_consents')) {
+        chosen = true
+        a.k.chooseSensitiveConsent({ granted: false, kind: 'self', ageConfirmed: false })
+      }
+      return answer
+    }
+    await a.sync()
+    expect(chosen).toBe(true)
+    expect(a.k.readSensitiveConsent().state).toBe('withdrawn')
+    expect((await a.sync()).ok).toBe(true)
+    expect(consentOf(server, USER)!.withdrawn_at).not.toBeNull()
+    expect(heartOf(server, USER)).toBeNull()
+  })
+})
+
+test('trifft der Vermerk «geräumt» nichts, ist der Widerruf nicht erledigt', async () => {
+  const { server, a } = await first()
+  server.consentOf(USER, false)
+  const request = server.request.bind(server)
+  let again = false
+  server.request = (user, input, init) => {
+    // Kurz vorher auf einem anderen Gerät noch einmal eingewilligt und widerrufen: der Vermerk gälte dem falschen.
+    if (!again && String(init?.body ?? '').includes('cleared_withdrawal')) {
+      again = true
+      consentOf(server, USER)!.withdrawn_at = server.now()
+    }
+    return request(user, input, init)
+  }
+  expect((await a.sync()).ok).toBe(false)
+  expect(again).toBe(true)
+  expect(consentOf(server, USER)!.cleared_withdrawal).toBeNull()
+  expect(a.k.removalOpen()).toBe('own')
+  expect((await a.sync()).ok).toBe(true)
+  expect(consentOf(server, USER)!.cleared_withdrawal).toBe(consentOf(server, USER)!.withdrawn_at)
+  expect(a.k.removalOpen()).toBeNull()
+})
+
+for (const column of [true, false]) {
+  test(`widerrufen und das Gerät geleert, während geräumt wird, Server ${column ? 'mit' : 'ohne'} Räumvermerk: nach der nächsten Anmeldung ist das Konto geräumt`, async () => {
+    /** Ein Räumlauf, bei dem das Gerät vor oder nach der n-ten Anfrage geleert wird. Zurück kommt, wie viele es waren. */
+    async function run(n: number, after: boolean) {
+      const server = new KernServer()
+      server.consentOf(USER, true)
+      if (!column) delete server.consent[0].cleared_withdrawal
+      const a = await Geraet.neu(server, store())
+      expect((await a.sync()).ok).toBe(true)
+      expect(heartOf(server, USER)).toBe(51)
+      server.consentOf(USER, false)
+      const request = server.request.bind(server)
+      let asked = 0
+      server.request = async (user, input, init) => {
+        const now = asked++ === n
+        const wipe = () => { a.speicher.clear(); a.ablage.clear() }
+        if (now && !after) wipe()
+        const answer = await request(user, input, init)
+        if (now && after) wipe()
+        return answer
+      }
+      await a.sync().catch(() => undefined)
+      server.request = request
+      if (n >= 0) {
+        const next = await Geraet.neu(server, null, USER, a)
+        next.speicher.setItem('kydon.data.v1', JSON.stringify(next.k.emptyData()))
+        for (let i = 0; i < 3 && !(await next.sync()).ok; i++) { /* der nächste Lauf holt nach */ }
+        const where = `Anfrage ${n}, ${after ? 'danach' : 'davor'}`
+        expect.soft(heartOf(server, USER), where).toBeNull()
+        expect.soft(next.k.removalOpen(), where).toBeNull()
+      }
+      return asked
+    }
+    const all = await run(-1, false)
+    expect(all).toBeGreaterThan(4)
+    for (let n = 0; n < all; n++) for (const after of [false, true]) await run(n, after)
+  })
+}

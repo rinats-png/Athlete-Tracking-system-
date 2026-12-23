@@ -45,12 +45,11 @@ jobs:
           KYDON_DIST: /tmp/kydon-bau
           KYDON_PORT: '4173'
           KYDON_ALLE_BROWSER: '1'
-        # Zweiter Lauf: nur die ungeklärten Fälle des ersten (docs/sprint/ABNAHME-PAKETE.md, Abschnitt 4).
+        # Dritter Lauf: der umgebaute Abgleich (cloud/p0-gesamt aaad00fd) in beiden Browsern.
         run: |
           set +e
-          npx playwright test tests/browserklaerung --project=${{ matrix.browser }} --retries=0 --repeat-each=3 --workers=2 --trace off --reporter=list --output=/tmp/erg-a; a=$?
-          npx playwright test tests/abnahme-a11y tests/abnahme-training tests/abnahme-k-faelle --project=${{ matrix.browser }} --retries=0 --workers=2 --trace off --reporter=list --output=/tmp/erg-b \
-            -g 'Tab-Lauf über alle Routen|Ablauf nur mit Tastatur|Neuladen, Fortsetzen|K-046|absichtlich blasse Schrift'; b=$?
+          npx playwright test tests/browserklaerung -g 'Ohne Netz' --project=${{ matrix.browser }} --retries=0 --repeat-each=5 --workers=1 --trace off --reporter=list --output=/tmp/erg-a; a=$?
+          npx playwright test tests/abnahme-k-faelle tests/abnahme-abgleich tests/abnahme-p0-sync tests/fremdpruefung- tests/sync- tests/gesundheit tests/konto-loeschen --project=${{ matrix.browser }} --retries=0 --workers=2 --trace off --reporter=list --output=/tmp/erg-b; b=$?
           exit $((a + b))
       - name: Seitenzustand der roten Fälle
         if: failure()

@@ -660,7 +660,6 @@
     "export": "Exportera",
     "import": "Importera",
     "importFailed": "Filen kunde inte läsas.",
-    "loadDemo": "Ladda demodata",
     "reset": "Radera alla data",
     "resetConfirm": "Verkligen radera allt?",
     "resetYes": "Ja, radera",
@@ -1204,7 +1203,16 @@
       "withdraw": "Återkalla",
       "confirm": "Därmed raderas {{count}} poster i den här kategorin slutgiltigt. Exporten dessförinnan är din enda kopia.",
       "confirmYes": "Återkalla och radera",
-      "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt."
+      "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt.",
+      "open": {
+        "state": "Oklart om det fortfarande gäller",
+        "question": "Appen vet inte om samtycket fortfarande gäller: det har skett en återkallelse på en annan enhet, en ny fras eller uppgifter från en fil. Tills du säger till visas, överförs och delas inget av det.",
+        "count": "{{category}}, berörda poster på den här enheten: {{count}}. ”Nej” raderar dem slutgiltigt.",
+        "none": "På den här enheten finns inga sådana poster.",
+        "keep": "Ja, det gäller",
+        "drop": "Nej, radera",
+        "no": "Nej"
+      }
     },
     "categories": {
       "lab": "Labbvärden",
@@ -1439,7 +1447,7 @@
     "share": {
       "title": "Dela med en tränare",
       "subtitle": "Per kategori, en i taget, går att dra tillbaka när som helst.",
-      "intro": "En delning är en avskrift av dagens läge, krypterad för just den tränaren. Nya poster når hen först när du uppdaterar den.",
+      "intro": "En delning är en avskrift av dagens läge, krypterad för just den tränaren. Nya poster når hen först när du uppdaterar den. Raderar du en post försvinner den även ur avskriften.",
       "checking": "Kontrollerar …",
       "locked": "Skriv in din fras först. Utan den kan appen inte kryptera något som någon annan kan öppna.",
       "noCoach": "Inget tränarkonto kopplat. En delning går bara till någon du är kopplad till.",
@@ -1459,8 +1467,14 @@
         "not_signed_in": "Inte inloggad.",
         "no_envelope": "Ditt nyckelpar kunde inte skapas.",
         "no_coach_key": "Den här tränarens nyckel går inte att nå.",
-        "failed": "Det gick inte."
-      }
+        "failed": "Det gick inte.",
+        "changed": "Samtycket för den här kategorin har ändrats, kanske på en annan enhet. Inget har delats."
+      },
+      "ended": "{{category}} till {{coach}}: appen har dragit tillbaka delningen eftersom det är oklart om samtycket bakom den fortfarande gäller. Du kan dela på nytt.",
+      "endedEntry": "{{category}} till {{coach}}: du har raderat en post. Appen kunde inte ta bort den enskilt ur avskriften och har därför dragit tillbaka hela delningen. Du kan dela på nytt.",
+      "endedSeen": "Uppfattat",
+      "elsewhere": "Andra delningar från det här kontot",
+      "unknownPerson": "Personen finns inte på den här enheten"
     },
     "shared": {
       "eyebrow": "Tränarområde",
@@ -4711,7 +4725,8 @@
       "offline_one": "Offline: en ändring väntar på den här enheten",
       "offline_other": "Offline: {{count}} ändringar väntar på den här enheten",
       "conflicts_one": "En post behöver ditt beslut",
-      "conflicts_other": "{{count}} poster behöver ditt beslut"
+      "conflicts_other": "{{count}} poster behöver ditt beslut",
+      "removal": "Ditt återkallande är inte helt genomfört än"
     },
     "unsent_one": "Den {{date}} bytte den här enheten till andra data. En post var ännu inte synkroniserad. Den finns bara här: spara den som fil, så kan den importeras i de tidigare uppgifterna.",
     "unsent_other": "Den {{date}} bytte den här enheten till andra data. {{count}} poster var ännu inte synkroniserade. De finns bara här: spara dem som fil, så kan de importeras i de tidigare uppgifterna.",
@@ -4719,7 +4734,39 @@
     "unsentDrop": "Kasta",
     "unsentAsk": "Vill du verkligen kasta? Det går inte att ångra.",
     "unsentDropNow": "Kasta för gott",
-    "unsentFailed": "Den sparade kopian gick inte att läsa."
+    "unsentFailed": "Den sparade kopian gick inte att läsa.",
+    "unsentUnknown_one": "På den här enheten fanns en sparad kopia från {{date}} med en post. Det är inte känt vilket konto den hör till. Den har därför inte tagits över och synkroniseras inte. Är den din, spara den som fil och importera den i din profil.",
+    "unsentUnknown_other": "På den här enheten fanns en sparad kopia från {{date}} med {{count}} poster. Det är inte känt vilket konto den hör till. Den har därför inte tagits över och synkroniseras inte. Är den din, spara den som fil och importera den i din profil.",
+    "foreign": {
+      "window": "Det här fönstret är fortfarande öppet för det tidigare kontot, men nu är ett annat konto inloggat. Här sparas inget mer i datan. Säkra det du har skrivit in med ”Spara” och ladda sedan om fönstret.",
+      "hidden": "Appen visar hälsouppgifter och uppgifter om mående i den här datan bara för kontot som den tillhör.",
+      "begin": "Börja med egen data",
+      "beginHint": "Den nuvarande datan blir kvar på enheten som en sparad kopia för sitt konto.",
+      "copies": "Till dina sparade kopior",
+      "reload": "Ladda om",
+      "kept": "Inte sparat i den här datan. Det du skrev in finns som en sparad kopia på enheten. Du hittar den i profilen under synkronisering.",
+      "lost": "Inte sparat, inte heller som kopia. Låt sidan vara öppen och skriv upp värdet.",
+      "blocked": "Inget ändrat: datan hör till ett annat konto.",
+      "failed": "Den nuvarande datan gick inte att säkerhetskopiera. Inget har ändrats. Frigör utrymme på enheten och försök igen.",
+      "accountStays": "På enheten finns också data från ett annat konto. Den blir kvar här oförändrad.",
+      "wipeTakes": "På enheten finns också data från ett annat konto. Den tas också bort, även det som inte har synkats än."
+    },
+    "gone": {
+      "shown": "”{{name}}” finns inte längre i din data, till exempel för att personen har raderats på en annan enhet. Det du skriver in här hamnar inte hos någon annan. Det blir kvar som en sparad kopia på enheten.",
+      "unnamed": "Den här personen",
+      "absent": "Det du skrev in för {{names}} hör inte längre till någon i din data.",
+      "unsure": "Det går inte längre att se vem det här var för. Kontrollera vem som är vald, tryck på ”Fortsätt” och skriv in det där igen.",
+      "blocked": "Inget ändrat: personen finns inte längre i din data.",
+      "next": "Fortsätt med {{name}}",
+      "go": "Fortsätt"
+    },
+    "unsentStore": "Den {{date}} började ett annat konto på den här enheten. Sedan dess finns din data här som en sparad kopia, poster: {{count}}. Det som redan var synkat kommer tillbaka från ditt konto. För allt annat sparar du kopian som fil och importerar den i profilen.",
+    "unsentEntered": "Inmatat den {{date}}, när enheten inte kunde spara något eftersom datan hörde till ett annat konto. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i din egen data.",
+    "unsentGone": "Inmatat den {{date}} för en person som inte längre fanns i din data. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i profilen om du vill behålla dem.",
+    "removalOpen": "I ditt konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem vid nästa synkronisering och försöker igen tills servern bekräftar det.",
+    "removalTeam": "I ditt eget konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem så snart den här enheten arbetar med dina egna data igen i stället för teamets.",
+    "unsentDeleted_one": "{{name}} togs bort på en annan enhet och även här den {{date}}. En post fanns bara på den här enheten. Spara den som fil om du vill behålla den.",
+    "unsentDeleted_other": "{{name}} togs bort på en annan enhet och även här den {{date}}. {{count}} poster fanns bara på den här enheten. Spara dem som fil om du vill behålla dem."
   },
   "sensitiveConsent": {
     "title": "Synka hälsorelaterade uppgifter",
@@ -7221,6 +7268,11 @@
       "save": "Spara lösenord",
       "expired": "Länken har gått ut eller har redan använts. Begär en ny via ”Glömt lösenordet?” på inloggningsskärmen.",
       "samePassword": "Det nya lösenordet måste skilja sig från det tidigare."
+    },
+    "deleteUnclear": {
+      "body": "Appen vet inte om ditt konto redan är raderat: serverns svar kom inte fram. Försök igen eller logga in på nytt. Om inget av det fungerar längre finns kontot förmodligen inte kvar. Då kan du ta bort allt som hör till det från den här enheten.",
+      "wipe": "Ta bort kontots data från enheten",
+      "warning": "Det som bara finns på den här enheten är sedan borta för gott. Om kontot ändå finns kvar behålls det, och du loggas ut här."
     }
   },
   "nutrition": {

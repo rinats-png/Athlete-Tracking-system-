@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { generatePhrase, isCompletePhrase, normalizePhrase } from '@/lib/health/crypto'
 import { createHealthKey, dropHealthOnServer, keyState, resetHealthKey, syncHealthOnce, unlockHealthKey, type HealthSyncReport, type KeyState } from '@/lib/supabase/healthSync'
+import { retractShares } from '@/lib/supabase/shareRetraction'
 import { cn } from '@/lib/utils'
 
 /**
@@ -27,7 +28,7 @@ import { cn } from '@/lib/utils'
  */
 export function KeyPanel() {
   const { t } = useTranslation()
-  const { store, mergeHealthRecords } = useAppData()
+  const { syncTarget, mergeHealthRecords } = useAppData()
   const [state, setState] = useState<KeyState | null>(null)
   const [phrase, setPhrase] = useState<string | null>(null)
   const [noted, setNoted] = useState(false)
@@ -49,7 +50,7 @@ export function KeyPanel() {
     setBusy(false)
   }
 
-  const say = (reason: string) => setError(t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : 'failed'}`))
+  const say = (reason: string) => setError(reason === 'other_account' ? t('syncAttention.otherAccount') : t(`health.key.${reason === 'wrong_phrase' ? 'wrongPhrase' : reason === 'not_signed_in' ? 'signedOut' : reason === 'unavailable' ? 'unavailable' : 'failed'}`))
 
   return (
     <Panel ticked data-testid="health-key">
@@ -154,9 +155,12 @@ export function KeyPanel() {
                 disabled={busy}
                 onClick={() =>
                   run(async () => {
-                    const r = await syncHealthOnce(store, state.key, mergeHealthRecords)
+                    const r = await syncHealthOnce(syncTarget.read, state.key, mergeHealthRecords)
                     setReport(r)
-                    if (!r.ok && r.reason) say(r.reason)
+                    // Was der Abgleich an Freigaben beanstandet, geht gleich mit.
+                    void retractShares(syncTarget.read)
+                    if (r.reason === 'locked') refresh()
+                    else if (!r.ok && r.reason) say(r.reason)
                   })
                 }
               >

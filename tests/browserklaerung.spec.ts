@@ -77,8 +77,9 @@ test('Ohne Netz: Der Server ist abgeschaltet, die App startet neu und behält de
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller != null), { timeout: 20_000 }).toBe(true)
     const vorher = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes.length)
+    // Erst nichts Neues annehmen, dann trennen: umgekehrt verbindet sich der Browser dazwischen neu.
+    server.close()
     server.closeAllConnections()
-    await new Promise((r) => server.close(r))
     for (const pfad of ['/', '/tests', '/diagnostik', '/verlauf']) {
       await page.goto(pfad, { waitUntil: 'domcontentloaded' })
       await expect(page.locator('#main h1, #main h2').first(), pfad).toBeVisible({ timeout: 15_000 })

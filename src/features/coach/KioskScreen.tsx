@@ -49,7 +49,7 @@ export function KioskScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { role, athletes, testDays, recordKioskResult, saveTestDay } = useAppData()
+  const { role, athletes, testDays, recordKioskResult, saveTestDay, gone } = useAppData()
   const billing = useBilling()
   const [params] = useSearchParams()
   const [slug, setSlug] = useState(() => {
@@ -79,7 +79,10 @@ export function KioskScreen() {
   const filter = useRosterFilter(roster, nameOf)
   const done = useMemo(() => doneOnDay(roster, slug, day), [roster, slug, day])
   const order = useMemo(() => roster.map((a) => a.id), [roster])
-  const selectedAthlete = roster.find((a) => a.id === selected) ?? null
+  // Auf einem anderen Gerät gelöscht, während sie hier an der Reihe ist: die
+  // Versuche bleiben stehen, bis jemand weitergeht (`domain/goneAthletes.ts`).
+  const stray = gone.people.find((p) => p.id === selected && !order.includes(p.id))
+  const selectedAthlete = roster.find((a) => a.id === selected) ?? stray ?? null
   // Ausgelassene zählen nicht zum Nenner und werden nicht als nächste aufgerufen.
   const skipped = new Set(dayPlan ? roster.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
 
@@ -318,7 +321,7 @@ export function KioskScreen() {
                   {t('kiosk.backToList')}
                 </Button>
               </div>
-              {dayPlan && !done.has(selectedAthlete.id) && (
+              {dayPlan && !stray && !done.has(selectedAthlete.id) && (
                 <Button variant="ghost" size="lg" className="mt-2 min-h-16 w-full" onClick={toggleSkip} data-testid="kiosk-skip">
                   {t(skipped.has(selectedAthlete.id) ? 'testDay.unskip' : 'testDay.skip')}
                 </Button>

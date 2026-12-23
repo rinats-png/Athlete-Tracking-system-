@@ -5,10 +5,10 @@ import { workoutFromSets } from '../src/domain/setLog'
 import { parseWorkoutExport } from '../src/domain/workoutImport'
 import { summarizeSession } from '../src/domain/workoutSummary'
 import { parseActivityExport, replacedActivities } from '../src/domain/activityImport'
-import { parseStoredData } from '../src/lib/store/schema'
+import { CURRENT_SCHEMA_VERSION, parseStoredData } from '../src/lib/store/schema'
 import { emptyData } from '../src/lib/store/localStore'
 
-/** Unabhängige Abnahme: Reserve (RIR), «mehr als 5 in Reserve», Bestand 51 → 52, zweiter Lauf am selben Tag. */
+/** Unabhängige Abnahme: Reserve (RIR), «mehr als 5 in Reserve», Bestand ab 51, zweiter Lauf am selben Tag. */
 type Any = any // eslint-disable-line @typescript-eslint/no-explicit-any
 
 const KOPF = '"Date","Workout Name","Duration","Exercise Name","Set Order","Weight","Reps","Distance","Seconds","Notes","Workout Notes","RPE"'
@@ -39,12 +39,12 @@ test('Geführte Einheit: Reserve 6 bis 10 wird «mehr als 5», 5 bleibt 5, leer 
   expect(w.exercises.flatMap((e: Any) => e.sets).map((s: Any) => [s.rir, s.rirOver5 ?? false])).toEqual([[null, false], [0, false], [5, false], [null, true], [null, true]])
 })
 
-test('Bestand 51 → 52: nichts geht verloren, die Marke übersteht Speichern und erneutes Lesen', () => {
+test('Bestand ab 51: nichts geht verloren, die Marke übersteht Speichern und erneutes Lesen', () => {
   const alt: Any = { ...emptyData(), version: 51 }
   const satz = (id: string, extra: Any) => ({ id, weightKg: 100, reps: 5, rir: null, ...extra })
   alt.athletes[0].workouts = [{ id: 'w', day: '2026-12-01', title: 'A', exercises: [{ id: 'e', exerciseKey: 'back_squat', customName: '', sets: [satz('a', { rir: 0 }), satz('b', { rir: 5 }), satz('c', {}), satz('d', { rirOver5: true }), satz('e', { rirOver5: 'ja' })] }], durationMin: 40, rpe: 6, diarySessionId: null, note: 'n', createdAt: '2026-12-01T10:00:00.000Z', updatedAt: '2026-12-01T10:00:00.000Z' }]
   const neu: Any = parseStoredData(alt)
-  expect(neu.data.version).toBe(52)
+  expect(neu.data.version).toBe(CURRENT_SCHEMA_VERSION)
   const lies = (d: Any) => d.athletes[0].workouts[0].exercises[0].sets.map((s: Any) => [s.id, s.rir, s.rirOver5 ?? null])
   const soll = [['a', 0, null], ['b', 5, null], ['c', null, null], ['d', null, true], ['e', null, null]]
   expect(lies(neu.data)).toEqual(soll)
