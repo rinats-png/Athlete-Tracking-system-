@@ -9,9 +9,10 @@ import { API, APP, anfrage, ausfuehren, festhalten, konto, sql } from './stack'
  * Zwei Konten auf einem Gerät: was B ausgibt (T3) und was geht, wenn B sein
  * Konto löscht (T5).
  *
- * Die Edge Function `delete-account` läuft im lokalen Stack nicht. Ihre Schritte
- * macht hier der Prüffall an der echten Datenbank: Kennung aus dem geprüften
- * Schlüssel, `delete_account_data`, dann das Anmeldekonto.
+ * REAL_EDGE=1: die echte Edge Function `delete-account` läuft im lokalen Stack
+ * (ohne Stripe-Schlüssel). Sonst macht der Prüffall ihre Schritte an der echten
+ * Datenbank: Kennung aus dem geprüften Schlüssel, `delete_account_data`, dann das
+ * Anmeldekonto.
  */
 
 test.afterEach(async () => {
@@ -19,7 +20,9 @@ test.afterEach(async () => {
 })
 
 const gibtEs = (id: string) => sql(`select 1 from auth.users where id = '${id}'`).length > 0
+const ECHT = process.env.REAL_EDGE === '1'
 async function loeschdienst(g: Geraet) {
+  if (ECHT) return
   await g.context.route(`${API}/functions/v1/delete-account`, async (route) => {
     const cors = { 'access-control-allow-origin': APP, 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, OPTIONS' }
     const req = route.request()
@@ -138,4 +141,72 @@ test('T3 B gibt vor dem Bestand von A Dateien aus: keine trägt Gesundheitsangab
   expect.soft(vonA.Exportieren, 'Gegenprobe: As eigene Datei ist vollständig').toEqual({ angeboten: true, laborwerte: true, messwert: true })
   expect(Object.values(vonB).filter((x) => x.laborwerte)).toEqual([])
   expect(Object.values(vonB).map((x) => x.angeboten), 'beides wurde ausgegeben').toEqual([true, true])
+})
+
+test.describe('echte Edge Function', () => {
+  test.skip(!ECHT, 'REAL_EDGE=1 fehlt: die Edge Function `delete-account` muss im lokalen Stack laufen')
+
+  /** Wo in `public` die Kennung noch in einer uuid-Spalte steht. Das Sicherheitsprotokoll bleibt mit Absicht (365 Tage, docs/sicherheit.md). */
+  const spuren = (id: string) =>
+    sql<{ t: string; c: string }>(`select table_name t, column_name c from information_schema.columns join information_schema.tables using (table_schema, table_name) where table_schema = 'public' and table_type = 'BASE TABLE' and data_type = 'uuid' and table_name <> 'security_events'`)
+      .filter(({ t, c }) => sql(`select 1 from public."${t}" where "${c}" = '${id}' limit 1`).length > 0)
+      .map(({ t, c }) => `${t}.${c}`)
+
+  test('D1 gelöscht wird nur, wem der Schlüssel gehört: eine fremde Kennung im Anfragekörper bewirkt nichts, und vom Konto bleibt keine Zeile', async ({ browser }) => {
+    const { k } = await einGeraet(browser, 'd1')
+    const fremd = await konto('d1b')
+    const vorher = spuren(k.id)
+    const ohne = await anfrage(null, 'POST', '/functions/v1/delete-account', { user_id: fremd.id })
+    const mit = await anfrage(k.token, 'POST', '/functions/v1/delete-account', { user_id: fremd.id })
+    const nochmal = await anfrage(k.token, 'POST', '/functions/v1/delete-account')
+    festhalten('d1', { ohne, mit, nochmal, vorher, reste: spuren(k.id), konten: { k: gibtEs(k.id), fremd: gibtEs(fremd.id) } })
+    expect(vorher, 'Ausgangslage: das Konto hat Zeilen').toContain('health_entries.owner_id')
+    expect([ohne.status, mit.status, nochmal.status]).toEqual([401, 200, 401])
+    expect({ k: gibtEs(k.id), fremd: gibtEs(fremd.id) }).toEqual({ k: false, fremd: true })
+    expect(spuren(k.id)).toEqual([])
+  })
+
+  test('D2 ein laufendes Abo lässt sich nicht beenden: nichts wird gelöscht, weder im Konto noch auf dem Gerät, und die App sagt es', async ({ browser }) => {
+    const { k, eins: g } = await einGeraet(browser, 'd2')
+    // Freischaltungen schreibt nur der Server; hier gesät. Ohne Stripe-Schlüssel scheitert das Beenden.
+    ausfuehren(`insert into public.entitlements (user_id, product, status, stripe_subscription_id) values ('${k.id}', 'athlete_pro', 'active', 'sub_pruef')`)
+    const vorher = { server: dbWerte(k.id), zeilen: lebende(k) }
+    g.netz = true
+    await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await g.page.getByTestId('delete-account').click()
+    await g.page.getByTestId('delete-account-confirm').click()
+    await expect(g.page.getByRole('alert').filter({ hasText: 'Es wurde nichts entfernt' })).toBeVisible({ timeout: 20_000 })
+    const nachher = { server: dbWerte(k.id), zeilen: lebende(k) }
+    festhalten('d2', { vorher, nachher, geraet: { werte: await werte(g), befunde: await befunde(g) }, konto: gibtEs(k.id) })
+    expect(nachher).toEqual(vorher)
+    expect(gibtEs(k.id)).toBe(true)
+    expect({ werte: await werte(g), befunde: await befunde(g) }).toEqual({ werte: [3000], befunde: [48, 52] })
+  })
+
+  test('D3 gelöscht, aber die Antwort geht verloren: die App behauptet kein Scheitern, und ein zweiter Versuch lässt niemanden fest hängen', async ({ browser }) => {
+    const { k, eins: g } = await einGeraet(browser, 'd3')
+    let verloren = false
+    await g.context.route(`${API}/functions/v1/delete-account`, async (route) => {
+      if (route.request().method() === 'OPTIONS' || verloren) return route.fallback()
+      verloren = true
+      await route.fetch()
+      return route.abort('connectionreset')
+    })
+    g.netz = true
+    await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await g.page.getByTestId('delete-account').click()
+    await g.page.getByTestId('delete-account-confirm').click()
+    await expect.poll(() => gibtEs(k.id), { timeout: 20_000 }).toBe(false)
+    await g.page.waitForTimeout(3_000)
+    const text = await g.page.locator('main').innerText()
+    festhalten('d3', { spuren: spuren(k.id), text: text.slice(-3_000), werte: await werte(g) })
+    expect(text).not.toContain('Es wurde nichts entfernt')
+    expect(spuren(k.id)).toEqual([])
+    // Neu laden: der Mensch muss weiterkommen, zur Anmeldung oder zu einer Erklärung.
+    await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await g.page.waitForTimeout(3_000)
+    const danach = await g.page.locator('body').innerText()
+    festhalten('d3-danach', { text: danach.slice(0, 3_000), knoepfe: await g.page.getByRole('button').allInnerTexts() })
+    expect(await g.page.getByRole('button').count()).toBeGreaterThan(0)
+  })
 })

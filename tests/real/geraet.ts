@@ -82,19 +82,22 @@ export async function geraet(browser: Browser, name: string, options: { uhrMs?: 
   g.page = await context.newPage()
   // Ein eingerichtetes, leeres Gerät ohne Konto; angemeldet wird über die Oberfläche.
   // Mit einer alten App daneben beginnt jedes Gerät mit einem Bestand, den auch sie kennt; die neue hebt ihn an.
-  const store = { ...emptyData(), ...(process.env.REAL_FASSUNGEN === '1' ? { version: Number(process.env.REAL_BESTAND_ALT ?? 51) } : {}) }
+  // REAL_ALT_BAUM: Arbeitsbaum der alten App, dann kommt der leere Bestand aus ihrem eigenen Schema.
+  const altBaum = process.env.REAL_FASSUNGEN === '1' ? process.env.REAL_ALT_BAUM : undefined
+  const leer = altBaum ? ((await import(`${altBaum}/src/lib/store/schema.ts`)) as { emptyData: typeof emptyData }).emptyData() : emptyData()
+  const store = { ...leer, ...(process.env.REAL_FASSUNGEN === '1' && !altBaum ? { version: 51 } : {}) }
   store.athletes[0].profile.onboardingCompletedAt = new Date(Date.now() + (options.uhrMs ?? 0)).toISOString()
   await g.page.goto('/icon-192.png')
-  await g.page.evaluate(({ store, uhr }) => {
+  await g.page.evaluate(({ store, uhr, modus }) => {
     localStorage.setItem('pruef.uhr', String(uhr))
     localStorage.setItem('kydon.theme', 'dark')
     localStorage.setItem('kydon.locale', 'de')
     localStorage.setItem('kydon.intro', 'off')
     localStorage.setItem('kydon.whatsnew.seen', '9999-12-31')
-    localStorage.setItem('kydon.mode', 'own')
+    localStorage.setItem('kydon.mode', modus)
     localStorage.setItem('kydon.analytics.consent.v1', JSON.stringify({ state: 'denied', at: '2026-01-01T00:00:00.000Z' }))
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
-  }, { store, uhr: options.uhrMs ?? 0 })
+  }, { store, uhr: options.uhrMs ?? 0, modus: altBaum ? 'guest' : 'own' })
   return g
 }
 
@@ -141,7 +144,18 @@ export const syncStand = (g: Geraet): Promise<SyncStand> =>
 export async function abgleichen(g: Geraet, options: { online?: boolean; warten?: boolean; geduldMs?: number } = {}): Promise<void> {
   g.netz = true
   await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
-  const panel = g.page.getByTestId('sync-panel')
+  // Die alte Fassung hat an diesem Feld noch keine Kennung.
+  const panel = process.env.REAL_ALT_BAUM ? g.page.locator('main') : g.page.getByTestId('sync-panel')
+  // Die Fassungen vor Schema 43 fragen erst, ob überhaupt abgeglichen werden soll.
+  if (process.env.REAL_ALT_BAUM) {
+    const ein = panel.getByRole('button', { name: 'Synchronisierung einschalten' })
+    await expect(ein.or(panel.getByRole('button', { name: 'Jetzt abgleichen' })).first()).toBeVisible({ timeout: 20_000 })
+    if (await ein.isVisible()) {
+      await ein.click()
+      await expect(panel.getByRole('button', { name: 'Jetzt abgleichen' })).toBeEnabled({ timeout: 30_000 })
+      await ruhe(g)
+    }
+  }
   const vorher = (await syncStand(g)).lastSyncedAt
   await panel.getByRole('button', { name: 'Jetzt abgleichen' }).click()
   if (options.warten !== false) {
@@ -150,6 +164,30 @@ export async function abgleichen(g: Geraet, options: { online?: boolean; warten?
   }
   await ruhe(g, 2_500, options.geduldMs)
   if (!options.online) g.netz = false
+  if (process.env.REAL_ALT_BAUM) await zurPersonMitDaten(g)
+}
+
+/** Was das letzte abgeglichene Gerät eines Kontos trug, nur für die alte Fassung. */
+const abschriften = new Map<string, { data: string; sync: string }>()
+/**
+ * Ein zweites Gerät mit der alten Fassung holt den Kontostand nicht: seine leere erste Person hat dieselbe
+ * Kennung wie die im Konto, also meldet es einen abweichenden Stand. Damit beide alten Geräte denselben Stand
+ * tragen, bekommt das zweite hier Bestand und Merkstand des ersten in den Speicher. Die neue App (höheres
+ * Schema) bekommt das nie, sie muss den Stand selbst holen.
+ */
+async function zurPersonMitDaten(g: Geraet): Promise<void> {
+  const d = await bestand(g)
+  const leer = d.athletes.every((x) => x.results.length + x.health.labs.length === 0)
+  const [sync, konto] = await g.page.evaluate(() => [localStorage.getItem('kydon.sync.v1'), (JSON.parse(localStorage.getItem('kydon.auth') ?? '{}') as { user?: { id?: string } }).user?.id])
+  if (!konto || !sync) return
+  if (!leer) return void abschriften.set(konto, { data: JSON.stringify(d), sync })
+  const von = abschriften.get(konto)
+  if (!von || (JSON.parse(von.data) as StoredData).version !== d.version) return
+  await g.page.goto('/icon-192.png')
+  await g.page.evaluate((v) => {
+    localStorage.setItem('kydon.data.v1', v.data)
+    localStorage.setItem('kydon.sync.v1', v.sync)
+  }, von)
 }
 
 // --- Stand auf dem Gerät --------------------------------------------------------------

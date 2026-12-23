@@ -157,6 +157,47 @@ Regression 50 grün, Nr. 4 «Widerruf des Inhabers» 2 mal rot wie erwartet; 01 
 - **W7 rot:** Nach dem Widerruf bleibt die Abschrift in `health_shares`, der Trainer liest den Befund weiter, und beim Athleten fehlt
   die Zeile zum Zurückziehen. Geprüft mit zwei Konten und echter Freigabe.
 
+### Stand `aaad00fd` (Schema 53): Zwischenergebnis
+
+Der volle Satz läuft noch. Fertig ist der erste Teil ohne Migration `20261222150000`, je ein Lauf:
+Gesundheit, Zusage, Freigabe, Abschrift, Kontolöschung 78 grün, 1 rot (W4, bekannt offen); alte App mit
+Schema 51 9 von 9 grün. **G15 ist hier grün**, auf `69ebc18d` und `1a5a718f` war er rot.
+Typprüfung und `npm run security` ohne Fehler.
+
+Nachtrag zu `1a5a718f` ohne Migration: 58 grün, rot nur G15 und W4; alte App mit Schema 51 7 von 7 grün.
+
+**Kontolöschung mit der echten Edge Function `delete-account`** (lokal gestartet, `REAL_EDGE=1`):
+T3, T5, T5b, T5c, D1, D2, D3 grün. D1: gelöscht wird nur, wem der Anmeldeschlüssel gehört; eine fremde
+Kennung in der Anfrage wirkt nicht. D2: lässt sich ein laufendes Abo nicht beenden, wird nichts gelöscht.
+D3: geht die Antwort verloren, behauptet die App nichts Falsches. Im Sicherheitsprotokoll bleibt die
+Kennung mit Absicht 365 Tage (`docs/sicherheit.md`). Ungeprüft: das Beenden eines Abos bei Stripe
+(kein Schlüssel im lokalen Stack).
+
+**Alte App `fcb5f5c8` (Schema 42)** statt Schema 51, Aufruf mit `REAL_ALT_BAUM`:
+
+| Fall | Ergebnis | Bedeutung |
+|---|---|---|
+| E7, G14, G14b | grün (1 Lauf) | das neue Gerät verliert nichts und schickt nichts ungefragt |
+| E6, E8, S7 | rot (1 Lauf) | die alte App schickt den Widerruf oder die Löschung nie; das neue Gerät kann es nicht wissen |
+| A2 | grün (2 Läufe) | Widerruf mit nachgehender Uhr, dann aktualisiert: er gilt, auch auf dem Server |
+| **A1** | **rot (2 von 2)** | Befund in der alten App gelöscht, dann aktualisiert: **er kommt zurück** |
+| **A3** | **rot (2 von 2)** | in der alten App widerrufen, während ein neues Gerät freigab, dann aktualisiert: **Befunde und Einwilligung kommen zurück**, die Freigabe bleibt |
+| P3, P4 | nicht prüfbar | der Aufbau findet «Athlet hinzufügen» in der alten Fassung nicht |
+
+Ursache in der alten Fassung, an den entschlüsselten Serverzeilen nachgesehen: ihr Abgleich holt nur, was
+seit dem letzten Lauf neu ist, und sucht nur darin nach Gelöschtem. Eine einzeln gelöschte Zeile findet er
+so nie, meldet aber «fertig». Einen Widerruf überschreibt er mit der Einwilligungszeile eines anderen Geräts.
+Die neue App verwirft beim ersten Lauf den alten Merkstand (`healthRun.ts`) und holt alles, was hier fehlt.
+
+Ansatz, nicht gebaut: der alte Merkstand trägt den Zeitpunkt des letzten Laufs (`at`). Zeilen, die davor
+geschrieben wurden und hier fehlen, sind wahrscheinlich hier gelöscht. Sicher ist das nicht (nicht lesbare
+Zeilen; Zeilen, die ein anderes Gerät während des letzten Laufs schrieb). Deshalb zurückhalten und einmal
+fragen, nicht still löschen.
+
+Grenze des Aufbaus: ein zweites Gerät mit der alten Fassung übernimmt den Kontostand nicht, weil jede
+erste Person dort dieselbe Kennung trägt. Der Prüfstand überträgt ihm deshalb Bestand und Merkstand des
+ersten Geräts. Bei A1 und A2 ist nur ein Gerät beteiligt, dort gilt die Einschränkung nicht.
+
 ## Stand vor den Korrekturen
 
 Aufruf (Umgebung siehe `ABGLEICH-REAL.md`):
