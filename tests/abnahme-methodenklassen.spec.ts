@@ -26,6 +26,8 @@ import { openDemo, openGuest, PLAN_ON } from './helpers'
  * Zwischenstand im selben Bau aus denselben Daten.
  */
 const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
+/** Automatische, auf die Person bezogene Vorschläge: in der Vorschau nur mit eigenem Schalter. */
+const ADVICE = PREVIEW && process.env.VITE_PLAN_ADVICE !== 'off'
 const STAND = process.env.ABNAHME_STAND
 const ACTIVE = 'kydon.workout.active.v1'
 const STORE = 'kydon.data.v1'
@@ -1238,7 +1240,7 @@ test('21 Trainingsschwerpunkt je Achse: was Analyse und Bericht von sich aus nen
   }
   check()
   test.info().annotations.push({ type: 'Befund', description: JSON.stringify(seen) })
-  // Die Empfehlung zum Schwerpunkt nur in der Vorschau, die Diagnose in jedem Bau.
-  expect(Object.values(seen)).toEqual(PREVIEW ? [true, true] : [false, false])
+  // Die Empfehlung zum Schwerpunkt nur in der Vorschau mit Vorschlags-Schalter, die Diagnose in jedem Bau.
+  expect(Object.values(seen)).toEqual(ADVICE ? [true, true] : [false, false])
   await expect(page.locator('main')).toContainText(/Griffkraft|Kraft|Ausdauer/)
 })

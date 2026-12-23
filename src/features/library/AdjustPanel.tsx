@@ -9,7 +9,7 @@ import { PainUnknownNote, painKnownHere } from '@/features/plan/PainUnknownNote'
 import { useLibrary } from './useLibrary'
 import { localDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
-import { planMode } from '@/domain/planMode'
+import { adviceMode } from '@/lib/adviceMode'
 import { useLockBlocks } from '@/features/plan/useLockBlocks'
 
 /**
@@ -25,7 +25,7 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const lockBlocks = useLockBlocks()
   const { index } = useLibrary()
   const today = localDay()
-  const review = useMemo(() => shownReview(reviewFeedback(lockBlocks.find((b) => b.id === block.id) ?? block, today, painKnownHere(), lockBlocks, isMinor(data.profile.birthDate, today)), planMode(import.meta.env?.VITE_TRAINING_PLAN)), [block, today, trainingBlocks, lockBlocks, data.profile.birthDate])
+  const review = useMemo(() => shownReview(reviewFeedback(lockBlocks.find((b) => b.id === block.id) ?? block, today, painKnownHere(), lockBlocks, isMinor(data.profile.birthDate, today)), adviceMode()), [block, today, trainingBlocks, lockBlocks, data.profile.birthDate])
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
   const proposal: Proposal | null = useMemo(() => (pct != null && index ? proposeAdjustment(block, pct, index.methodRules, today, lockBlocks) : null), [pct, index, block, today, lockBlocks])

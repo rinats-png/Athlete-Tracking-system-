@@ -28,7 +28,7 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 17 | Intervalle | 10 × 60 s hart mit 60 s locker | teilweise | Freie Intervalle; Auslaufen zählte nicht als eigene Phase | **Uhr: «10 × 60/60 kontrolliert»** (Nachtrag 23.12.2026: nur in der Vorschau wählbar, `clockFormats.ts:46`, `methodSelectable`) |
 | 18 | Intervalle | 10 × 1 min all-out, 1 min Pause | teilweise | Gleiche Zeiten möglich, aber nicht von Nr. 17 zu unterscheiden | **Uhr: «10 × 60/60 so viel wie möglich», ohne Quelle gekennzeichnet** |
 | 19 | Intervalle | Sprintintervalle am Ergometer | teilweise | Nur von Hand einstellbar | **Uhr: «4 × 30 s / 4 min» mit Auslaufen** |
-| 20 | Intervalle | Wiederholte Kurzsprints | fehlt | Kein Startintervall mit Strecke, kein Eintrag, wie viele Sprints fertig sind | **Uhr: «6 × 30 m / 20 s», jeder Sprint wird angetippt** (Nachtrag 23.12.2026: nur in der Vorschau wählbar, `clockFormats.ts:53`; «angetippt» ist im Code nicht belegt, siehe Meldung) |
+| 20 | Intervalle | Wiederholte Kurzsprints | fehlt | Kein Startintervall mit Strecke, kein Eintrag, wie viele Sprints fertig sind | **Uhr: «6 × 30 m / 20 s», jeder Sprint wird angetippt** (Nachtrag 23.12.2026: nur in der Vorschau wählbar, `clockFormats.ts:53`; «angetippt» belegt: `openWork` in `clockFormats.ts`, Knopf `clock-confirm` je Runde in `ClockScreen.tsx`) |
 | 21 | Intervalle | 4 × 4 Minuten | teilweise | Nur von Hand; 4 × 4 auch als Regel im Plan | **Uhr: «4 × 4 min»** |
 | 22 | Intervalle | Rad · 30/15 in Blöcken | fehlt | Keine Serien mit Serienpause | **Uhr: «30/15», Runden und Blöcke frei** |
 | 23 | Intervalle | 20/10 und Tabata | vorhanden | Tabata 8 × 20/10 | — |
