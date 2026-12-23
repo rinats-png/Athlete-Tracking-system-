@@ -2,7 +2,7 @@ import { consentFor } from '@/domain/healthConsent'
 import { categoryOf, deletedEntries } from '@/lib/health/sync'
 import type { StoredAthlete } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
-import { heldRows } from './healthRun'
+import { changedSinceDrop, dropAsSeen, heldRows, type HeldRow } from './healthRun'
 import { noteRemoval } from './retractionQueue'
 
 /**
@@ -10,24 +10,15 @@ import { noteRemoval } from './retractionQueue'
  * oder endgültig löschen» (`healthRun.ts`). Bis zur Antwort holt sie niemand,
  * löscht sie niemand, und in keine Freigabe von hier kommen sie hinein.
  */
-export interface MissingEntry {
-  /** Kennung der Zeile. */
-  row: string
-  /** Kennung des Eintrags, mit seiner Art. */
-  entryId: string
+export interface MissingEntry extends HeldRow {
   /** `null`: braucht keine Einwilligung (Peak Week). */
   category: HealthCategory | null
-  /** Er war hier, als dieses Gerät zuletzt alles gesehen hatte. Sonst kann ihn seither ein anderes erfasst haben. */
-  sure: boolean
-  /** Sein Tag, `''` ohne. */
-  day: string
-  /** Wann der Server die Zeile zuletzt bekam. */
-  at: string
 }
 
 export function missingEntries(athlete: StoredAthlete): MissingEntry[] {
   const gone = deletedEntries(athlete)
-  return heldRows(athlete.id).flatMap((held) => (gone.has(held.entryId) ? [] : [{ ...held, category: categoryOf(held.entryId) }]))
+  const changed = changedSinceDrop(athlete.id)
+  return heldRows(athlete.id).flatMap((held) => (gone.has(held.entryId) && !changed(held.row, held.at) ? [] : [{ ...held, category: categoryOf(held.entryId) }]))
 }
 
 /**
@@ -38,20 +29,31 @@ export function missingEntries(athlete: StoredAthlete): MissingEntry[] {
 export const missingToAsk = (athlete: StoredAthlete): MissingEntry[] =>
   missingEntries(athlete).filter(({ category }) => category == null || !['open', 'withdrawn'].includes(consentFor(athlete.health, category).state))
 
+/** Was der Mensch bei einer Zeile gewählt hat, und zu welcher Fassung. */
+export type MissingChoice = Pick<MissingEntry, 'at'> & { drop: boolean }
+
 /**
- * Was «Endgültig löschen» löscht und was es wiederherstellt. Angekreuzt ist
- * zuerst nur, was sicher schon hier war; `toggled` sind die Zeilen, bei denen der
- * Mensch das Kreuz umgestellt hat.
+ * Was «Endgültig löschen» löscht und was es wiederherstellt. Ohne eigene Wahl ist
+ * angekreuzt, was sicher schon hier war. Ändert sich eine Zeile, während die Frage
+ * steht, kann ihr Kreuz nur verschwinden: ein gesetztes galt der Fassung von vorher.
  */
-export function splitMissing(ask: MissingEntry[], toggled: ReadonlySet<string>): { drop: MissingEntry[]; keep: MissingEntry[] } {
-  const checked = (m: MissingEntry) => m.sure !== toggled.has(m.row)
+export function splitMissing(ask: MissingEntry[], chosen: ReadonlyMap<string, MissingChoice>): { drop: MissingEntry[]; keep: MissingEntry[] } {
+  const checked = (m: MissingEntry) => {
+    const choice = chosen.get(m.row)
+    return choice ? choice.drop && choice.at === m.at : m.sure
+  }
   return { drop: ask.filter(checked), keep: ask.filter((m) => !checked(m)) }
 }
 
-/** Nach «Endgültig löschen» (`markEntriesGone`): auch in der Abschrift beim Trainer sollen sie nicht stehen bleiben. */
-export function noteMissingDropped(athleteId: string, entryIds: string[]): void {
+/**
+ * Zu «Endgültig löschen», vor der Löschmarke (`markEntriesGone`): gelöscht wird nur
+ * die Fassung, die der Mensch vor sich hatte, und auch in der Abschrift beim Trainer
+ * soll sie nicht stehen bleiben.
+ */
+export function noteMissingDropped(athleteId: string, entries: MissingEntry[]): void {
+  dropAsSeen(athleteId, entries)
   const by = new Map<HealthCategory, string[]>()
-  for (const entryId of entryIds) {
+  for (const { entryId } of entries) {
     const category = categoryOf(entryId)
     if (category) by.set(category, [...(by.get(category) ?? []), entryId.slice(entryId.indexOf(':') + 1)])
   }

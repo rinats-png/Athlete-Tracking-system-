@@ -24,7 +24,7 @@ export interface KnownRow {
    * löschen» trifft ihn nur, wenn der Mensch ihn einzeln ankreuzt.
    */
   sure?: true
-  /** Zu `held`: sein Tag, `''` ohne; damit der Mensch weiss, wonach gefragt ist. Fehlt er, liest ihn der nächste Lauf. */
+  /** Zu `held`: sein Tag, dahinter die Uhrzeit, `''` ohne; damit der Mensch weiss, wonach gefragt ist. Fehlt er, liest ihn der nächste Lauf. */
   day?: string
 }
 export interface Known {
@@ -52,6 +52,11 @@ interface HealthState {
   since?: string
   /** Je Person die Zeilen, die der Mensch wiederhaben will: der nächste Lauf holt sie. */
   back?: Record<string, string[]>
+  /**
+   * Je Person die Zeilen, die er endgültig löschen will, mit der Fassung (`at`), die er vor sich hatte. Steht dort
+   * inzwischen eine andere, trifft die Antwort sie nicht: sie wird noch einmal erfragt.
+   */
+  drop?: Record<string, Record<string, string>>
   /** Solange `since` gilt: von wem hier damals Gesundheitsangaben lagen. Wer erst seither kam, dem fehlt nichts. */
   seen?: string[]
   /** Solange `since` gilt, je Person, was hier lag, als ihr Bestand das Gerät verliess: das fehlt nicht. */
@@ -80,13 +85,18 @@ function write(state: HealthState | null, key = STATE_KEY): void {
 export const readHealthRun = (): HealthRun => read().athletes
 export function writeHealthRun(run: HealthRun | null): void {
   if (run == null) return write(null)
-  const { back = {}, ...state } = read()
-  // Was inzwischen da ist oder dort gelöscht wurde, ist nicht mehr zu holen.
+  const { back = {}, drop = {}, ...state } = read()
+  // Was inzwischen da ist oder dort gelöscht wurde, ist weder zu holen noch zu löschen.
+  const held = (id: string, row: string) => run[id]?.rows[row]?.held != null
   const open = Object.entries(back).flatMap(([id, rows]) => {
-    const left = rows.filter((row) => run[id]?.rows[row]?.held)
+    const left = rows.filter((row) => held(id, row))
     return left.length > 0 ? [[id, left] as const] : []
   })
-  write({ ...state, athletes: run, ...(open.length > 0 ? { back: Object.fromEntries(open) } : {}) })
+  const going = Object.entries(drop).flatMap(([id, rows]) => {
+    const left = Object.entries(rows).filter(([row]) => held(id, row))
+    return left.length > 0 ? [[id, Object.fromEntries(left)] as const] : []
+  })
+  write({ ...state, athletes: run, ...(open.length > 0 ? { back: Object.fromEntries(open) } : {}), ...(going.length > 0 ? { drop: Object.fromEntries(going) } : {}) })
 }
 
 /** Bis wann eine ältere Fassung hier alles gesehen hatte. `null`: es gab keine, oder der erste Lauf ist durch. */
@@ -106,8 +116,20 @@ export function endSeenBefore(): void {
 
 // --- Was hier fehlt ------------------------------------------------------------
 
-/** Was von einer Person zurückgehalten ist und noch keine Antwort hat (`healthMissing.ts`). */
-export function heldRows(athleteId: string): { row: string; entryId: string; sure: boolean; day: string; at: string }[] {
+export interface HeldRow {
+  /** Kennung der Zeile. */
+  row: string
+  /** Kennung des Eintrags, mit seiner Art. */
+  entryId: string
+  /** Er war hier, als dieses Gerät zuletzt alles gesehen hatte. Sonst kann ihn seither ein anderes erfasst haben. */
+  sure: boolean
+  /** Sein Tag, dahinter die Uhrzeit, `''` ohne. */
+  day: string
+  /** Wann der Server die Zeile zuletzt bekam: ihre Fassung. */
+  at: string
+}
+/** Was von einer Person zurückgehalten ist und nicht wieder her soll (`healthMissing.ts`). */
+export function heldRows(athleteId: string): HeldRow[] {
   const { athletes, back } = read()
   const wanted = new Set(back?.[athleteId])
   return Object.entries(athletes[athleteId]?.rows ?? {}).flatMap(([row, { held, sure = false, day = '', at }]) => (held && !wanted.has(row) ? [{ row, entryId: held, sure, day, at }] : []))
@@ -116,6 +138,16 @@ export const wantedBack = (athleteId: string): ReadonlySet<string> => new Set(re
 export function wantBack(athleteId: string, rows: string[]): void {
   const state = read()
   write({ ...state, back: { ...state.back, [athleteId]: [...new Set([...(state.back?.[athleteId] ?? []), ...rows])] } })
+}
+/** Vor der Löschmarke zu rufen: eine Marke ohne die Fassung dazu träfe jede. */
+export function dropAsSeen(athleteId: string, rows: Pick<HeldRow, 'row' | 'at'>[]): void {
+  const state = read()
+  write({ ...state, drop: { ...state.drop, [athleteId]: { ...state.drop?.[athleteId], ...Object.fromEntries(rows.map(({ row, at }) => [row, at])) } } })
+}
+/** Ob die Zeile in dieser Fassung (`at`) eine andere ist als die, zu der «Endgültig löschen» gesagt wurde. */
+export function changedSinceDrop(athleteId: string): (row: string, at: string | undefined) => boolean {
+  const seen = read().drop?.[athleteId] ?? {}
+  return (row, at) => seen[row] != null && seen[row] !== at
 }
 /** Für `useSyncExternalStore`: der Merkstand als Text, und wann er sich ändert. */
 export const healthRunText = (): string | null => {
@@ -147,13 +179,13 @@ const both = (a: Record<string, string[]> = {}, b: Record<string, string[]> = {}
 export function parkHealthRun(owner: string | null, leaving: StoredAthlete[]): void {
   if (owner) unparkHealthRun(owner)
   notePeople(leaving)
-  const { athletes, since, seen, back, had } = read()
+  const { athletes, since, seen, back, drop, had } = read()
   const held = Object.entries(athletes).flatMap(([id, { rows }]) => {
     const open = Object.entries(rows).flatMap(([row, { day: _, ...known }]) => (known.held ? [[row, known] as const] : []))
     return open.length > 0 ? [[id, { meta: null, rows: Object.fromEntries(open) }] as const] : []
   })
   const here = Object.fromEntries(leaving.map((a) => [a.id, healthRecords(a).flatMap((record) => (record.kind === 'meta' ? [] : [record.entryId]))]))
-  if (owner && (since != null || held.length > 0)) write({ athletes: Object.fromEntries(held), ...(since != null ? { since, seen, had: both(had, here) } : {}), ...(back ? { back } : {}) }, `${STATE_KEY}:${owner}`)
+  if (owner && (since != null || held.length > 0)) write({ athletes: Object.fromEntries(held), ...(since != null ? { since, seen, had: both(had, here) } : {}), ...(back ? { back } : {}), ...(drop ? { drop } : {}) }, `${STATE_KEY}:${owner}`)
   write(null)
 }
 /** Das Konto ist zurück: seine offenen Fragen gelten wieder. */
@@ -166,6 +198,6 @@ export function unparkHealthRun(user: string): void {
   for (const [id, { rows }] of Object.entries(parked.athletes)) athletes[id] = { ...(athletes[id] ?? { meta: null }), rows: { ...rows, ...athletes[id]?.rows } }
   const since = now.since ?? parked.since
   const seen = parked.seen && [...new Set([...parked.seen, ...(now.seen ?? [])])]
-  write({ ...now, athletes, ...(since != null ? { since, ...(seen ? { seen } : {}), had: both(parked.had, now.had) } : {}), back: both(parked.back, now.back) })
+  write({ ...now, athletes, ...(since != null ? { since, ...(seen ? { seen } : {}), had: both(parked.had, now.had) } : {}), back: both(parked.back, now.back), drop: { ...parked.drop, ...now.drop } })
   write(null, key)
 }

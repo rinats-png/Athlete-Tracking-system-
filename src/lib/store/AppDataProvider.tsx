@@ -75,7 +75,7 @@ import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
 import { changeHealth, withdrawalsOf, withoutHeld } from '@/domain/healthConsent'
 import { keepMemory } from '@/lib/supabase/healthMemory'
-import { noteMissingDropped } from '@/lib/supabase/healthMissing'
+import { noteMissingDropped, type MissingEntry } from '@/lib/supabase/healthMissing'
 import { noteHealthChange } from '@/lib/supabase/retractionQueue'
 import { cleanBounds, type OwnBounds } from '@/domain/ownBounds'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
@@ -295,7 +295,7 @@ export interface AppDataValue {
   /** Verschluesselte Datensaetze vom Server einarbeiten (S5). Gibt zurueck, wie viele wirkten. */
   mergeHealthRecords: (athleteId: string, incoming: IncomingHealth[]) => number
   /** Was hier fehlt und im Konto noch liegt, endgültig löschen (`supabase/healthMissing.ts`). */
-  dropMissingEntries: (entryIds: string[]) => void
+  dropMissingEntries: (entries: MissingEntry[]) => void
   /** Einwilligung eines Athleten setzen. */
   setConsent: (id: string, consent: StoredAthlete['consent']) => void
   /** Archiviert statt gelöscht — Messwerte gehen nie verloren. */
@@ -1501,12 +1501,12 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
           ),
         })
       },
-      dropMissingEntries: (entryIds) => {
+      dropMissingEntries: (entries) => {
         const current = aimed()
         const before = current.athletes.find((a) => a.id === current.activeAthleteId)
         if (!before) return
-        commitStore({ ...current, athletes: current.athletes.map((a) => (a === before ? markEntriesGone(a, entryIds, new Date().toISOString()) : a)) })
-        if (mode !== 'demo' && accepts(before.id)) noteMissingDropped(before.id, entryIds)
+        if (mode !== 'demo' && accepts(before.id)) noteMissingDropped(before.id, entries)
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a === before ? markEntriesGone(a, entries.map((m) => m.entryId), new Date().toISOString()) : a)) })
       },
       mergeHealthRecords: (athleteId, incoming) => {
         const current = latest()
