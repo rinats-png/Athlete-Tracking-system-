@@ -182,7 +182,11 @@ function bestShift(pts: readonly Pt[], truth: (t: number) => number): { d: numbe
   return best
 }
 
-/** Verschiebung, Verstärkung und Rest in einem Zeitfenster; ein Durchgang ohne grobe Ausreißer. */
+/**
+ * Verschiebung, Verstärkung und Rest in einem Zeitfenster; ein Durchgang ohne grobe Ausreißer.
+ * `null` auch dann, wenn das beste δ am Rand des Suchbereichs liegt oder kein Ausschlag da ist
+ * (Verstärkung 0): Dann ist die wahre Verschiebung unbekannt, nicht gleich dem Rand.
+ */
 export function fitShift(real: readonly number[], y: readonly (number | null)[], truth: (t: number) => number, from: number, to: number, peak: number): ShiftFit | null {
   let pts: Pt[] = []
   real.forEach((t, i) => {
@@ -198,6 +202,8 @@ export function fitShift(real: readonly number[], y: readonly (number | null)[],
     pts = keep
     fit = bestShift(pts, truth) ?? fit
   }
+  const margin = SHIFT_SEARCH.step / 2
+  if (fit.d < SHIFT_SEARCH.from + margin || fit.d > SHIFT_SEARCH.to - margin || fit.a < 0.0005) return null
   return {
     shiftMs: Math.round(fit.d * 10000) / 10,
     gain: Math.round(fit.a * 1000) / 1000,

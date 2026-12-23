@@ -10,11 +10,48 @@ Stand: 23. Dezember 2026
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
+## Stand 23.12., 19:00 — was offen ist ([Bericht](sprint/berichte/2026-12-23_1900.md))
+
+| Offen | Wartet auf |
+|---|---|
+| «Konto löschen», einfache Serverfunktion einspielen | Betreiber (Bericht, Abschnitt I, Nr. 1) |
+| Methoden 17 und 20: genügt eine KI-Prüfung? | Betreiber (Nr. 2) |
+| Rechtstext Trainerpläne, Freigabe (4) nicht vorauswählen | Betreiber (Nr. 3), danach Rechtsprüfung |
+| Alte App-Fassungen vom Abgleich abweisen | Betreiber (Nr. 4) |
+| Abgleich, Prüfcommit Stufe 1 und Stufe 2, dann 2000 Zufallsläufe und echte lokale Datenbank auf dem Endstand | Sitzung Abgleich, Fremdprüfung, Supabase |
+| Tagesregel (gleichzeitige Änderungen am selben Tag): zurückgestellt, Vorschlag mit Serverteil | Architektur |
+| Rückfallfassung lässt sich nicht sauber ausliefern; alte und neue App in zwei Reitern verlieren Ungesendetes | Entwicklung B; **vor der ersten Auslieferung** |
+| Migration B und neue Fassung der Kontolöschung (Entwurf, nicht freigabereif) | Architektur, Zahlung/Konto |
+| Wochenrückblick und Montagsbrief verneinen einen belegten Rückgang (auch ausgeliefert) | Bewertung A, `cloud/b-veraenderung-lagen` |
+| Powerlifting Peaking und HYROX Performance zurückhalten; acht Pläne behaupten mehr, als sie einhalten | Methoden, danach Fachperson |
+| Widerruf bei mehr als 1000 Freigaben wirkt nicht vollständig; Erinnerungen ab 500 vergangenen Terminen | Supabase, `cloud/b-freigaben-seiten`, `cloud/b-push-menge` |
+| 144 von 162 Tests ohne Fremdvergleich, sie zeigen nur Entwicklung und Ziel | Quellenlage |
+
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 
 Umgesetzt und fachlich gegengeprüft ohne Auflage (Stand 62a28368; Barrierefreiheit dort nicht geprüft), nicht abgenommen: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone. Testkarte, Wiederholungsplaner, Testbatterie und Testvorschläge rechnen Alter und Fälligkeit mit denselben Funktionen (`daysSince`, `retestDue`); die Tage bis zum Retest kommen überall aus `daysToRetest`.
 
 - [ ] Der Ortstag richtet sich nach der Zeitzone des Geräts beim Lesen. Wer nach der Messung weit reist, kann einen Tag Unterschied sehen; die Zone der Messung ist nicht gespeichert.
+## Persönliche Entwicklung, unabhängige Prüfung (Zweig `cloud/s-quartile`, [Bericht](sprint/ENTWICKLUNG-PRUEFUNG.md))
+
+Das einzelne Urteil hält höchstens 5 % Fehlalarm. Acht Mängel daneben sind mit Prüffällen belegt (`tests/entwicklung-pruefung.spec.ts`), nichts behoben.
+
+| Offen | Wartet auf |
+|---|---|
+| E-1, E-2, E-3, E-5, E-7 (hoch): mehrere Messungen am Tag, Kamerasätze, Wirkung im Cockpit, Gesamtrichtung beim Trainer, Hinweis nach Gerätewechsel | Koordination, Zuweisung |
+| E-4, E-6, E-8: angezeigte Schwankung, Zahl der Versuche, Abstand beim Literaturwert | Koordination, Zuweisung |
+| «Grösste Verschlechterung», «belegt» über viele Tests, «bestätigt» nach zwei Messungen in Folge | Koordination |
+
+## Viertel in Worten, unabhängige Prüfung (Zweig `cloud/s-quartile`, [Bericht](forschung/QUARTILPRUEFUNG.md))
+
+Alle 426 Gruppen ab 120 Personen am Original geprüft, nicht abgenommen, kein Produktcode geändert: 364 zulässig, 4 nur Median, 28 modellierte Referenz, 30 nicht zulässig.
+
+| Offen | Wartet auf |
+|---|---|
+| Abgleich mit der parallel gebauten Einordnung im Code | Koordination |
+| An der Grenze zweier Viertel beide nennen; Bereiche je Gruppe liegen in `quartilpruefung.json` | Koordination, danach Referenzen und Texte in acht Sprachen |
+| Klimmzüge Männer: gedruckte Quartile 3 und 10 (Aandstad, Tab. 1) fehlen im Bestand | Referenzen |
+| Wingate: Startart steht im Hinweis am Vergleich, aber nicht in der Anleitung; Bremsart und Stufenablauf des Laktattests werden nicht abgefragt | Referenzen |
 
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
@@ -884,6 +921,17 @@ Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
 aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
 für Athleten (643 → 810) liessen sich so nicht nachstellen.
 
+## Veränderungen gegen den Zufall (Zweig cloud/b-zufall, 23.12.)
+
+E-1 bis E-8, S-1, S-2, S-3, S-6, «Grösste Verschlechterung» und die Bestätigung durch die nächste Messung sind gebaut
+(`docs/sprint/ENTWICKLUNG-BEHEBUNG.md`). Offen:
+- Nachprüfung der zwei Punkte aus der Gegenprüfung (Regel und Worte zur nächsten Messung, Hinweis «Verlauf fallend»).
+- Die nächste Messung stützt eine Veränderung erst über der ganzen Grenze. Auch echte Veränderungen um 2 Schwankungsbreiten verfehlen das rund jedes zweite Mal; dann steht dort nur, dass die nächste Messung für sich allein nicht in derselben Richtung ausserhalb der üblichen Schwankung liegt, dazu der Verweis auf die Richtung der Messreihe.
+- Klein, aus der Gegenprüfung: Jahresrückblick sagt «keine Veränderung» auch über einem genannten Rückgang.
+- Bestätigung auch in Berichten, Trainernachweis und Jahresrückblick nennen.
+- Das Wort «belegt» für die erste, unbestätigte Meldung: Wortwahl noch nicht entschieden.
+- Die App übersieht viele echte Veränderungen (Tabelle im Bericht); ein festes Vergleichsfenster könnte helfen, ist aber nicht gerechnet.
+
 ## Mathematikprüfung: die letzten 16 Rechenwege (23.12., Zweig cloud/s-formelrest)
 
 Alle 342 Wege sind jetzt nachgerechnet: 299 stimmen, 43 weichen ab. Von den letzten 16
@@ -903,8 +951,6 @@ Prüffälle in `tests/ortstag.spec.ts`. Nicht abgenommen.
 
 - **M-B53b:** Median der übrigen Versuche; verworfen wird je Durchgang nur der grösste Abweichler,
   dann neu gerechnet. Gleichstand zweier Lager: «nicht eindeutig, bitte wiederholen».
-- **Rot seit dem Einmischen von basis-formel, nicht berichtigt:** `mathematik-f.spec.ts` C-73
-  (erwartet noch 1,96 statt Welch).
 - **Offen, andere Sitzung (cloud/b-domainrechnen):** `DurationField` verteilt dreistellige Sekunden
   schon beim Tippen (600 → 60 s).
 - **M-C78:** Geräte mit 50 oder 75 Hz melden jetzt diese Rate; ältere Messungen tragen 48 oder 72.
@@ -927,6 +973,10 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Strecke bei Tragetest, Schlitten, Treppe und Marsch ist freiwillig; ohne Angabe wird nur untereinander verglichen, mit Hinweis. Zum Pflichtfeld machen? | Betreiber |
 | Ziele: Dieser Zweig lässt unbrauchbare Messungen nicht zählen, `cloud/b-entwicklung` sperrt «erreicht» bei verschiedenen Ausführungen. Beide Regeln gelten zusammen und treffen sich in `testGoal.ts` | Zusammenführung |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |
+| Rechnungen ausserhalb von `src/domain`, S-7, S-9, S-10 (gebaut auf `cloud/b-domainrechnen`): Tempo und Dauer nach dem Lauf aus den gemessenen Sekunden; Dezimalzeichen im CSV-Import aus der ganzen Datei, auch Schweizer Schreibweise (1'234.5); weiter offen: eine unlesbare Zelle neben einer lesbaren wird beim Import nicht gemeldet, und der Aktivitätsimport macht aus «k. A.» eine 0; Energieverfügbarkeit nur aus abgeschlossenen Tagen mit mehr als 0 kcal, unter 4 von 7 Tagen «zu wenig Einträge» | Gegenprüfung Sitzung Regression |
+| S-12 Zeitfeld (`cloud/b-domainrechnen`): dreistellige Sekunden werden beim Tippen nicht mehr umgelegt (600 s waren 60 s, 755 s waren 215 s). Früher so gespeicherte Zeiten lassen sich nicht erkennen und bleiben. «1,5» im Minutenfeld sind 1:30 (kam in Chromium als 15 an), Unlesbares wird am Feld gemeldet; ebenso berichtigt: Temperatur am Testtag und Gramm in der Lebensmittelsuche (21,5 wurde 215). Offen: Die übrigen Zahlenfelder erwarten ganze Zahlen und lassen ein Komma weiter still fallen («7,5» wird 75), etwa Minuten im Player, eigene Pläne, Uhr, Testtag | Gegenprüfung durch eine andere Sitzung |
+| Mindestens 4 von 7 belegten Tagen für die Energieverfügbarkeit ist eine Festlegung von KYDON, ohne Quelle | Fachprüfung |
+| Rechenwege der Kamera, K-1, K-2, K-3, K-5 (gebaut auf `cloud/b-kamerarechnen-2`): im Mittel höchstens 30 Erkennungen/s, und der Takt selbst senkt sie nicht unter 15 (auf langsamen Geräten können es trotzdem weniger sein, weil die Erkennung Bilder blockiert); lange Verluste nur als Teil der gezählten; 720 nur bei wirklich grösserem Bild; keine Verzögerung am Rand des Suchbereichs. Offen: K-5 mit verrauschten Signalen (Mindestwert der Verstärkung); K-1 am Telefon mit wenig Licht (24 Bilder/s) nachmessen | Sitzung Formelabgleich; Gerät |
 
 ## Startpaket: Reserve von 80 KB (Zweig `cloud/b-startpaket`)
 

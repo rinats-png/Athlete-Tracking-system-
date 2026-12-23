@@ -23,7 +23,7 @@
  *
  * Rein: kein React, kein Speicher, keine Uhr.
  */
-import { judgeSeries, type ChangeJudgement } from '@/domain/change'
+import { judgeSeries, lastPerDay, type ChangeJudgement } from '@/domain/change'
 import { bestWithoutReserve, e1rm, e1rmReliable, isWorkSet } from '@/domain/training'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredWorkout } from '@/lib/store/localStore'
@@ -93,13 +93,15 @@ export function summarizeSession(sets: SetLogEntry[], history: StoredWorkout[], 
   for (const [key, { name, list }] of groups) {
     const now = valueOf(list)
     if (!now) continue
-    const series: { day: string; value: number }[] = []
+    const units: { day: string; value: number }[] = []
     for (const w of ordered) {
       const ex = w.exercises.filter((e) => workoutKey(e) === key)
       if (ex.length === 0) continue
       const v = valueOf(ex.flatMap((e) => e.sets.filter(isWorkSet).map((x) => ({ weightKg: x.weightKg, reps: x.reps, rir: x.rir, rirOver5: x.rirOver5 }))))
-      if (v && v.metric === now.metric) series.push({ day: w.day, value: v.value })
+      if (v && v.metric === now.metric) units.push({ day: w.day, value: v.value })
     }
+    // Je Tag eine Einheit: zwei am selben Tag liegen näher beieinander, als Tage es tun.
+    const series = lastPerDay(units, (u) => u.day)
     const previous = series.at(-1) ?? null
     const judged = previous ? judgeSeries([...series.map((p) => p.value), now.value], { step: now.metric === 'reps' ? 1 : null }) : null
     exercises.push({

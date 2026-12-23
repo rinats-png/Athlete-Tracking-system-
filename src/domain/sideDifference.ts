@@ -16,8 +16,8 @@ import type { StoredResult } from '@/lib/store/localStore'
  * Eine feste Prozentgrenze gibt es nicht. In Studien wechselte die langsamere
  * Seite beim 505 zwischen zwei Terminen oft (Kappa 0,18, Bishop et al. 2022,
  * 10.1519/JSC.0000000000003567); eine einzelne Messung sagt darüber wenig.
- * Eine andere Zeitnahme-Ausrüstung zählt wie beim Verlauf nicht mit, sofern
- * beide Messungen ein Gerät nennen.
+ * Eine andere Zeitnahme-Ausrüstung zählt nicht mit; ein angegebenes gegen ein
+ * nicht angegebenes Gerät ist kein gleiches Gerät (wie in `conditionConflict`).
  * Über Ursache, Verletzung oder Risiko sagt der Unterschied nichts.
  */
 
@@ -52,7 +52,7 @@ export function sideDifference(results: StoredResult[], result: StoredResult): S
   if (own == null) return null
   const step = getTest(result.testSlug)?.fields.find((f) => f.key === keys[0])?.step ?? null
   const device = (r: StoredResult) => (r.context?.equipment ?? '').trim()
-  const sameEquipment = (r: StoredResult) => !device(r) || !device(result) || sameDevice(device(r), device(result))
+  const sameEquipment = (r: StoredResult) => device(r) === device(result) || sameDevice(device(r), device(result))
   const earlier = onePerDay(earlierComparable(results, result).filter(sameEquipment), result).flatMap((r) => signed(r) ?? [])
   const limit = detectionLimit(ownScatter(earlier), Infinity, step)
   const verdict = limit == null ? 'open' : !beyond(own, limit) ? 'within_noise' : own > 0 ? 'left_slower' : 'right_slower'

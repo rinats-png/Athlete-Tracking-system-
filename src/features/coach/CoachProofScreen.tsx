@@ -29,6 +29,8 @@ export function CoachProofScreen() {
   const locale = useLocale()
   const { athletes, role, store } = useAppData()
   const proof = useMemo(() => coachProof(athletes), [athletes])
+  // Jede Zahl steht neben den beurteilten Vergleichen: Bei vielen zeigt schon der Zufall einzelne.
+  const judged = proof.totalGains + proof.totalDrops + proof.totalWithinNoise
   const nothing = proof.athletes.every((a) => a.testsCompared === 0)
 
   return (
@@ -60,9 +62,9 @@ export function CoachProofScreen() {
           <div className="mb-4 grid gap-px bg-line sm:grid-cols-3 lg:grid-cols-5" data-testid="proof-stats">
             <Stat label={t('coachDash.proof.measured')} value={String(proof.athletesMeasured)} />
             <Stat label={t('coachDash.proof.withGain')} value={String(proof.athletesWithGain)} tone="good" />
-            <Stat label={t('coachDash.proof.gains')} value={String(proof.totalGains)} tone="good" />
-            <Stat label={t('coachDash.proof.drops')} value={String(proof.totalDrops)} tone={proof.totalDrops > 0 ? 'warn' : 'neutral'} />
-            <Stat label={t('coachDash.proof.withinNoise')} value={String(proof.totalWithinNoise)} />
+            <Stat label={t('coachDash.proof.gains')} value={`${proof.totalGains} / ${judged}`} tone="good" />
+            <Stat label={t('coachDash.proof.drops')} value={`${proof.totalDrops} / ${judged}`} tone={proof.totalDrops > 0 ? 'warn' : 'neutral'} />
+            <Stat label={t('coachDash.proof.withinNoise')} value={`${proof.totalWithinNoise} / ${judged}`} />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
