@@ -111,6 +111,8 @@ export function OverviewScreen() {
   const topAxes = useMemo(
     () =>
       [...axes]
+        // Achsen ohne Messwert in KYDON fehlen hier; «keine Referenz» wäre für sie falsch.
+        .filter((a) => !isPendingAxis(a.axisId))
         .sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
         .slice(0, 3),
     [axes],

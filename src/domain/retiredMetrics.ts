@@ -14,7 +14,8 @@
  * gehen in keine Achse und keinen Gesamtwert ein. Die Messwerte dahinter
  * (Zuglänge, Leistung, Haltezeit, Laufzeit) bleiben sichtbar.
  *
- * Gespeicherte Werte bleiben unverändert im Bestand und im Datenexport. Sie
+ * Gespeicherte Werte bleiben unverändert im Bestand und in der Datensicherung,
+ * nicht im CSV-Export. Sie
  * werden nur nicht mehr als Ergebnis, Verlauf, Vergleich oder im Bericht
  * gezeigt.
  *
@@ -37,7 +38,8 @@ export function isMetricShown(key: string): boolean {
  * Beim erneuten Speichern eines Ergebnisses: Ein abgeschalteter, schon
  * gespeicherter Wert wird nicht neu gerechnet und darum mitgenommen. Haben sich
  * Last, Wiederholungen, Körpergewicht oder Geschlecht geändert, gehört der alte
- * Wert nicht mehr zur Messung und entfällt.
+ * Wert nicht mehr zur Messung und entfällt. Die Punktwerte ohne Quelle rechnet
+ * `deriveMetrics` weiter; für sie gilt nur die neue Rechnung.
  */
 export function carryRetiredMetrics(
   previous: MetricBasis & { metrics: Record<string, number> },
@@ -49,8 +51,7 @@ export function carryRetiredMetrics(
     previous.bodyWeightKg === next.bodyWeightKg &&
     previous.sex === next.sex
   if (!same) return next.metrics
-  const kept = Object.entries(previous.metrics).filter(([key]) => !isMetricShown(key))
-  // Neu Gerechnetes geht vor: nur mitnehmen, was nicht mehr gerechnet wird.
+  const kept = Object.entries(previous.metrics).filter(([key]) => !isMetricShown(key) && !UNSOURCED_SCORES.includes(key))
   return { ...Object.fromEntries(kept), ...next.metrics }
 }
 

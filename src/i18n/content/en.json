@@ -391,13 +391,13 @@
     "en": "How far performance drops across repeated actions. Less drop is better.",
     "de": "Wie stark die Leistung über wiederholte Aktionen abfällt. Weniger Abfall ist besser."
   },
-  "Run economy (approximation)": {
-    "en": "Run economy (approximation)",
-    "de": "Laufökonomie (Näherung)"
+  "Run economy": {
+    "en": "Run economy",
+    "de": "Laufökonomie"
   },
-  "How close to threshold pace a race is held. Does not replace spiroergometry.": {
-    "en": "How close to threshold pace a race is held. Does not replace spiroergometry.",
-    "de": "Wie nah an der Schwellenpace ein Rennen gehalten wird. Ersetzt keine Spiroergometrie."
+  "Oxygen uptake at a steady pace. Needs spiroergometry; KYDON does not measure it.": {
+    "en": "Oxygen uptake at a steady pace. Needs spiroergometry; KYDON does not measure it.",
+    "de": "Sauerstoffverbrauch bei gleichbleibendem Tempo. Braucht eine Spiroergometrie; KYDON misst ihn nicht."
   },
   "Durability": {
     "en": "Durability",
@@ -411,9 +411,9 @@
     "en": "Swim technique",
     "de": "Schwimmtechnik"
   },
-  "Stroke length relative to speed. Separates two swimmers with equal endurance.": {
-    "en": "Stroke length relative to speed. Separates two swimmers with equal endurance.",
-    "de": "Zuglänge im Verhältnis zur Geschwindigkeit. Trennt zwei Schwimmer mit gleicher Ausdauer."
+  "Stroke length and stroke rate at the same pace. KYDON does not score technique.": {
+    "en": "Stroke length and stroke rate at the same pace. KYDON does not score technique.",
+    "de": "Zuglänge und Zugfrequenz bei gleichem Tempo. KYDON bewertet die Technik nicht."
   },
   "Load carriage": {
     "en": "Load carriage",

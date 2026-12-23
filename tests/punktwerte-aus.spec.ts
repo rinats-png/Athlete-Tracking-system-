@@ -1,8 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
 import { TEST_BY_SLUG } from '../src/data/testCatalog'
-import { isPendingAxis } from '../src/data/profileAxes'
+import { axisById, isPendingAxis } from '../src/data/profileAxes'
+import { REFERENCES } from '../src/data/references'
+import { metricKeysFor } from '../src/domain/referenceSelection'
 import { carryRetiredMetrics, isMetricShown } from '../src/domain/retiredMetrics'
-import { provisionalFormulas } from '../src/domain/formulaRegistry'
+import { formulaFor, provisionalFormulas } from '../src/domain/formulaRegistry'
 import { moduleReadout } from '../src/domain/sportModule'
 import { resultsToCsv } from '../src/lib/export/csv'
 import { deriveMetrics } from '../src/lib/metrics/derive'
@@ -70,13 +72,38 @@ test('Sportmodul, Verlaufsliste und CSV-Export führen keinen der vier Werte', (
 test('erneutes Speichern nimmt den neu gerechneten Wert, nicht den alten', () => {
   const neu = swim('a', 40, 1.5)
   expect(carryRetiredMetrics(swim('a', 40, 2), neu)).toEqual(neu.metrics)
+  // Zuglänge entfernt: Der alte Punktwert gehört nicht mehr zur Messung.
+  const ohne = measured('a', 'swim_incremental', { thresholdPaceS100: 90 }, 40)
+  expect(carryRetiredMetrics(swim('a', 40, 2), ohne)).not.toHaveProperty('swim_technique_score')
 })
 
-async function open(page: Page, disciplineId: string, path: string) {
+test('Zuglänge: Rohwert ohne Richtung, sie trägt keine Achse, keinen Vergleich und kein Ziel', () => {
+  // Ohne festes Tempo ist länger nicht besser (docs/forschung/punktwerte).
+  const def = TEST_BY_SLUG.get('swim_incremental')!
+  expect(def.fields.map((f) => f.key)).toContain('strokeLengthM')
+  expect(metricKeysFor(def)).not.toContain('strokeLengthM')
+  expect(REFERENCES.filter((r) => r.metricKey === 'strokeLengthM')).toEqual([])
+  const axis = radarProfile([swim('s1', 40, 2), swim('s2', 5, 1.5)], 'personal_best', new Date(), 'butterfly').find((a) => a.axisId === 'strength_endurance')
+  expect([axis?.score, axis?.hasData]).toEqual([null, false])
+})
+
+test('Formelregister und Achsentexte versprechen keinen Ersatz und keinen Wirkungsgrad', () => {
+  for (const key of SCORES) {
+    const f = formulaFor(key)!
+    expect.soft(`${f.formula} ${f.note}`, key).not.toMatch(/Zu ersetzen|gebildeter Wirkungsgrad|Näherung/)
+    expect.soft(f.note, key).toContain('Ausgeblendet')
+  }
+  expect(axisById('run_economy')!.name.de).toBe('Laufökonomie')
+  expect(axisById('swim_technique')!.meaning.de).not.toContain('Verhältnis')
+})
+
+async function open(page: Page, disciplineId: string, path: string, over: (d: ReturnType<typeof emptyData>) => void = () => {}) {
   await resetState(page)
   const data = emptyData()
   Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1996-01-01', disciplineId })
-  data.athletes[0].results = all()
+  // Alle vier Werte untergeschoben: Auch Griff und Laufökonomie dürfen nie erscheinen.
+  data.athletes[0].results = all().map((r) => ({ ...r, metrics: { ...r.metrics, ...Object.fromEntries(SCORES.map((k) => [k, 77.7])) } }))
+  over(data)
   await page.evaluate((store) => {
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     localStorage.setItem('kydon.mode', 'guest')
@@ -96,23 +123,43 @@ test('Ergebnis Rad: Leistung und Watt je Kilogramm stehen da, der Punktwert nich
   await expect(page.locator('main')).not.toContainText(NAMES)
 })
 
+test('Sportmodul Schwimmen: der Punktwert fehlt', async ({ page }) => {
+  await open(page, 'freestyle', '/sportmodul', (d) => { d.athletes[0].profile.sportCategoryId = 'swimming' })
+  await expect(page.locator('main')).not.toContainText('Keine Sportart im Profil')
+  await expect(page.locator('main')).toContainText('Kritische Schwimmgeschwindigkeit')
+  await expect(page.locator('main')).not.toContainText(NAMES)
+  await expect(page.locator('main')).not.toContainText('77,7')
+})
+
 test('Testeingabe: die Vorschau nennt den Punktwert nicht', async ({ page }) => {
   await open(page, 'freestyle', '/tests/swim_incremental')
   await expect(page.locator('main')).toBeVisible()
   await page.locator('#strokeLengthM, [name="strokeLengthM"]').or(page.getByLabel(/Zuglänge/)).first().fill('2')
+  await page.getByLabel(/Schwelle|Pace/).first().fill('90')
+  await expect(page.getByText('Wird daraus berechnet')).toHaveCount(0)
   await expect(page.locator('main')).not.toContainText(NAMES)
 })
 
-for (const path of ['/verlauf', '/verlauf/werte', '/verlauf/test/swim_incremental', '/verlauf/test/ftp_20min', '/bericht', '/einseiter', '/profil', '/uebersicht', '/analyse', '/performance', '/sportmodul', '/sport/freestyle', '/tests/swim_incremental/details'])
+for (const path of ['/verlauf', '/verlauf/werte', '/verlauf/test/swim_incremental', '/verlauf/test/ftp_20min', '/bericht', '/einseiter', '/profil', '/uebersicht', '/analyse', '/performance', '/sport/freestyle', '/tests/swim_incremental/details'])
   test(`${path}: keiner der vier Punktwerte`, async ({ page }) => {
     await open(page, 'freestyle', path)
     await expect(page.locator('main')).toContainText(/\S{4,}/)
     await page.waitForTimeout(700)
     // Auch Zugeklapptes zählt: textContent liest es mit.
     await expect(page.locator('main')).not.toContainText(NAMES)
+    await expect(page.locator('main')).not.toContainText('77,7')
   })
 
-test('Analyse und Übersicht nennen eine nicht messbare Achse nicht als grösstes Potenzial', async ({ page }) => {
+test('Marathon: Übersicht und Einseiter nennen die Achse, nicht den Punktwert', async ({ page }) => {
+  await open(page, 'marathon', '/uebersicht')
+  await expect(page.locator('main')).toContainText(/\S{4,}/)
+  await expect(page.locator('main')).not.toContainText(NAMES)
+  await page.goto('/einseiter')
+  await expect(page.locator('main')).toContainText('KYDON misst das noch nicht')
+  await expect(page.locator('main')).not.toContainText(NAMES)
+})
+
+test('Analyse nennt eine nicht messbare Achse nicht als grösstes Potenzial', async ({ page }) => {
   await open(page, 'freestyle', '/analyse')
   await expect(page.getByTestId('analysis-potential')).not.toContainText('Schwimmtechnik')
 })

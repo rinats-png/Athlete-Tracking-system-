@@ -33,7 +33,6 @@ test('1: Richtung je Kennzahl', () => {
   expect(directionOf(SJFT, 'totalThrows')).toBe('higher_is_better')
   expect(directionOf(SJFT, 'sjft_index')).toBe('lower_is_better')
   expect(directionOf('farmers_carry', 'load_relative')).toBe('higher_is_better')
-  expect(directionOf('swim_incremental', 'strokeLengthM')).toBe('higher_is_better')
   expect(directionOf('wingate_30s', 'fatigue_index_percent')).toBe('lower_is_better')
   expect(directionOf('cooper_12min', 'vo2max_ml_kg_min')).toBe('higher_is_better')
   expect(directionOf('row_2000m', 'avg_power_w')).toBe('higher_is_better')

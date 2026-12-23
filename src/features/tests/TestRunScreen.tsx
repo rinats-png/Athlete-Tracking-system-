@@ -457,7 +457,7 @@ export function TestRunScreen() {
               </p>
             )}
 
-            {Object.keys(preview).length > 0 && (
+            {test.derivedMetrics.some((key) => isMetricShown(key) && preview[key] != null) && (
               <div className="border-t border-line pt-3">
                 <span className="label-tag">{t('tests.derived')}</span>
                 <ul className="mt-2 space-y-1">
