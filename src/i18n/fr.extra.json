@@ -17,6 +17,13 @@
       "low_source_quality": "La source n'est que partiellement fiable pour une comparaison.",
       "machine_read": "Les valeurs ont été lues automatiquement dans la source et n'ont pas encore été vérifiées par une personne."
     },
+    "deviation": {
+      "pull_up_max_reps": "Protocole différent : dans la source, les tractions se faisaient à une poutre, pas à une barre.",
+      "vertical_jump_reach": "Protocole incomplètement connu : la source n’indique ni le nombre d’essais, ni le calcul du résultat, ni l’élan des bras.",
+      "judogi_chin_up_reps": "Protocole différent : la source compte à la flexion maximale du coude, l’app seulement quand le menton dépasse la hauteur de prise.",
+      "shuttle_5x5m": "Protocole incomplètement connu : la source n’indique ni le chronométrage ni le départ.",
+      "seated_med_ball_throw": "Protocole différent : la source retient le meilleur de deux essais, l’app le meilleur de trois. Elle n’indique ni la position des jambes ni le point de mesure."
+    },
     "rank": "Rang d'environ {{rank}} sur 100, plage possible de {{from}} à {{to}}",
     "rankNote": "La plage tient compte uniquement du nombre de personnes dans le groupe, pas de la variation de ta mesure."
   },
