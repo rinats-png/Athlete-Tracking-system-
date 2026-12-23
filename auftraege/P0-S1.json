@@ -20,9 +20,9 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
  "seit": "2026-12-23T16:55Z",
- "aktiv": "2026-12-23T17:14Z",
- "verdichtungen": 36,
- "ergebnis": "Stufe 1 gepusht, Dateien frei. Umbenennung, Abbruch, Restliste (9 Lagen, teils stiller Verlust) und Uebergabe fertig. Betroffene Faelle gruen; der volle eigene Lauf laeuft noch, Prüfcommit erst danach. security:178 bleibt rot, geloest in 3504f6c1 (b-nachladen-klein).",
+ "aktiv": "2026-12-23T18:11Z",
+ "verdichtungen": 37,
+ "ergebnis": "Prüfcommit Stufe 1: e850eea8. 107 Dateien, 1859 bestanden, 3 rot, 1 uebersprungen, 0 abgebrochen, 0 nicht gelaufen. Rot: security:178 (bekannt); fremdpruefung-loeschen K3 und K7 (Zeitgrenze), einzeln 18 von 18 gruen.",
  "gleich": 0,
  "commit": "e850eea8"
 }
