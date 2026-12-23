@@ -25,6 +25,7 @@ import { radarProfile } from '@/lib/scoring'
 import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { formatDate, formatNumber } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { formatChange, formatLimit, formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
@@ -216,6 +217,7 @@ export function AnalysisDeepDive() {
                             wenn die Veränderung über dem Messfehler liegt;
                             ohne bekannten Messfehler «keine Aussage» (Regel 7). */}
                         <JudgedChange slug={row.testSlug} judged={row.judged} testId={`analysis-noise-${row.testSlug}`} />
+                        {row.held && <span className="mt-0.5 block text-[11px] text-ink-secondary" data-testid={`analysis-held-${row.testSlug}`}>{heldText(row.testSlug, row.held, t, locale)}</span>}
                         {row.device && <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={`analysis-device-${row.testSlug}`}>{t('analysis.deviceOnly', { device: row.device })}</span>}
                       </td>
                       <td className="px-4 py-2.5">

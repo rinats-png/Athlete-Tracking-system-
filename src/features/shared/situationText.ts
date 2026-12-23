@@ -1,9 +1,14 @@
 import type { TFunction } from 'i18next'
 import type { Fact } from '@/domain/askKydon'
 import { getTest } from '@/data/testCatalog'
-import { formatNumber } from '@/lib/format'
+import { formatDate, formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import type { AppLocale } from '@/i18n/locales'
+import { heldKey, type HeldChange } from '@/domain/change'
+
+/** «Veränderung hält an», mit dem Datum der Meldung. */
+export const heldText = (slug: string, held: Pick<HeldChange, 'above' | 'since'>, t: TFunction, locale: AppLocale): string =>
+  t(heldKey(slug, held), { date: formatDate(held.since, locale) })
 
 /** Fakten zur Veränderung in Worten; null, wenn der Fakt von etwas anderem handelt. */
 export function situationText(f: Fact, t: TFunction, locale: AppLocale): string | null {
@@ -19,6 +24,11 @@ export function situationText(f: Fact, t: TFunction, locale: AppLocale): string 
       return t('change.counts', p)
     case 'allWithin':
       return t('change.within', p)
+    case 'otherWithin':
+      return t('change.otherWithin', p)
+    case 'heldAbove':
+    case 'heldBelow':
+      return `${change().name}: ${heldText(String(p.slug), { above: f.key === 'heldAbove', since: String(p.day) }, t, locale)}`
     case 'variationUnknown':
       return t('change.unknown', p)
     case 'noComparison':

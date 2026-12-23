@@ -559,7 +559,14 @@
     "incomparable": "Aucune comparaison possible – tests : {{count}}, par exemple parce que c'est la première mesure ou que les conditions étaient différentes.",
     "noResult": "Aucune mesure avec résultat cette semaine.",
     "repeat": "Répéter le test un autre jour aide à savoir s'il persiste : un recul isolé peut aussi être dû au hasard.",
-    "declined": "{{name}} : {{amount}} {{unit}} moins bien, au-delà de l'erreur de mesure (prouvé à partir de {{limit}} {{unit}})."
+    "declined": "{{name}} : {{amount}} {{unit}} moins bien, au-delà de l'erreur de mesure (prouvé à partir de {{limit}} {{unit}}).",
+    "held": {
+      "above": "Depuis le {{date}}, toutes les mesures sont nettement au-dessus de la valeur antérieure.",
+      "below": "Depuis le {{date}}, toutes les mesures sont nettement en dessous de la valeur antérieure.",
+      "aboveLower": "Depuis le {{date}}, toutes les mesures sont nettement au-dessus de la valeur antérieure. Pour ce test, une valeur plus basse est meilleure.",
+      "belowLower": "Depuis le {{date}}, toutes les mesures sont nettement en dessous de la valeur antérieure. Pour ce test, une valeur plus basse est meilleure."
+    },
+    "otherWithin": "Autres tests évalués : aucun changement au-delà de l'erreur de mesure ({{count}})."
   },
   "coachDash": {
     "intro": "Une ligne par athlète, triée par qui demande de l'attention. C'est la liste qui doit organiser le travail, pas l'alphabet.",

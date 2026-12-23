@@ -1,7 +1,7 @@
 import type { StoredResult, AthleteData, StoredAssessment } from '@/lib/store/localStore'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { getTest } from '@/data/testCatalog'
-import { comparableDevice, comparableResults, daysBetween } from '@/domain/change'
+import { comparableDevice, comparableResults, daysBetween, heldChange } from '@/domain/change'
 import { judgedBetween } from '@/domain/performanceAssessment'
 import { sameDevice } from '@/domain/reactionTime'
 import { protocolKey } from '@/domain/protocolMatch'
@@ -47,6 +47,7 @@ export function baselineComparisons(results: StoredResult[], context?: RatingCon
       current,
       changePercent: judged.changePercent,
       judged,
+      held: heldChange(results, current),
       daysBetween: daysBetween(baseline.performedAt, current.performedAt),
       device,
     })

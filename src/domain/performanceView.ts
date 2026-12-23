@@ -1,10 +1,9 @@
 import { incomparableReason } from '@/domain/protocolMatch'
 import type { RatingContext } from '@/domain/referenceSelection'
-import { judgedChange } from '@/domain/performanceAssessment'
+import { judgedChange, type JudgedChange } from '@/domain/performanceAssessment'
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
 import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { confidenceScore, RECENCY_FULL_DAYS } from '@/domain/analytics'
-import { type ChangeReport } from '@/domain/change'
 import type { QualityPerson } from '@/domain/dataQuality'
 import { nextTests, type NextTestSuggestion } from '@/domain/nextTest'
 import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
@@ -87,7 +86,7 @@ export function assessmentCoverage(disciplineId: string | null | undefined, resu
 export interface RecentChange {
   slug: string
   result: StoredResult
-  report: ChangeReport
+  report: JudgedChange
 }
 
 /**

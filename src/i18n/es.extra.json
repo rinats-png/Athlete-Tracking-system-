@@ -559,7 +559,14 @@
     "incomparable": "No es posible comparar – tests: {{count}}, por ejemplo porque es la primera medición o las condiciones eran distintas.",
     "noResult": "Esta semana no hay ninguna medición con resultado.",
     "repeat": "Repetir el test otro día ayuda a aclarar si se mantiene: un descenso aislado también puede ser casualidad.",
-    "declined": "{{name}}: {{amount}} {{unit}} peor, por encima del error de medición (demostrado a partir de {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} peor, por encima del error de medición (demostrado a partir de {{limit}} {{unit}}).",
+    "held": {
+      "above": "Desde el {{date}}, todas las mediciones están claramente por encima del valor anterior.",
+      "below": "Desde el {{date}}, todas las mediciones están claramente por debajo del valor anterior.",
+      "aboveLower": "Desde el {{date}}, todas las mediciones están claramente por encima del valor anterior. En este test, un valor más bajo es mejor.",
+      "belowLower": "Desde el {{date}}, todas las mediciones están claramente por debajo del valor anterior. En este test, un valor más bajo es mejor."
+    },
+    "otherWithin": "Otros tests evaluados: ningún cambio por encima del error de medición ({{count}})."
   },
   "coachDash": {
     "intro": "Una fila por atleta, ordenada por quién necesita atención. La lista debe marcar el trabajo, no el alfabeto.",

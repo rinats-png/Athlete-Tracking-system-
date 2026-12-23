@@ -559,7 +559,14 @@
     "incomparable": "Ingen sammenligning mulig – tests: {{count}}, for eksempel fordi det er den første måling, eller forholdene var anderledes.",
     "noResult": "Ingen måling med resultat i denne uge.",
     "repeat": "At gentage testen en anden dag hjælper med at afklare, om den varer ved: En enkelt tilbagegang kan også være tilfældig.",
-    "declined": "{{name}}: {{amount}} {{unit}} dårligere, over målefejlen (påvist fra {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} dårligere, over målefejlen (påvist fra {{limit}} {{unit}}).",
+    "held": {
+      "above": "Siden {{date}} ligger alle målinger tydeligt over den tidligere værdi.",
+      "below": "Siden {{date}} ligger alle målinger tydeligt under den tidligere værdi.",
+      "aboveLower": "Siden {{date}} ligger alle målinger tydeligt over den tidligere værdi. I denne test er lavere bedre.",
+      "belowLower": "Siden {{date}} ligger alle målinger tydeligt under den tidligere værdi. I denne test er lavere bedre."
+    },
+    "otherWithin": "Øvrige vurderede tests: ingen ændring ud over målefejlen ({{count}})."
   },
   "coachDash": {
     "intro": "Én række pr. atlet, sorteret efter hvem der kræver opmærksomhed. Listen skal sætte arbejdet, ikke alfabetet.",

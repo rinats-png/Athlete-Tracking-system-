@@ -904,10 +904,12 @@ Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
 aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
 für Athleten (643 → 810) liessen sich so nicht nachstellen.
 
-## Gestützte Veränderung verschwindet (Zweig `cloud/b-gestuetzt`, nur Befund)
+## Veränderung hält an (Zweig `cloud/b-gestuetzt`, 23.12.)
 
-- Nach einem belegten Rückgang oder Fortschritt meldet die App bei der bestätigenden Messung «innerhalb der Schwankung». Befund, Vorschlag und Zahlen: `docs/sprint/GESTUETZTE-VERAENDERUNG.md`. Entschieden: «Veränderung hält an» wird gebaut, sobald die statistische Gegenprüfung (VER-3) vorliegt.
-- Die Fälle in `tests/gestuetzte-veraenderung.spec.ts` sind bis dahin absichtlich rot; den Zweig vorher nicht übernehmen.
+- Gebaut nach der Regel der Gegenprüfung VER-3: Bestätigt die Wiederholung einen Rückgang oder Fortschritt, sagt die App das mit Datum, statt nur «innerhalb der Schwankung». Urteile und Zählungen unverändert. Umfang: `docs/sprint/GESTUETZTE-VERAENDERUNG.md`.
+- Offen: unabhängige Prüfung durch eine andere Sitzung, Gesamtlauf, Durchsicht der Übersetzungen.
+- Trainernachweis und Testziel zeigen die Angabe nicht. Stärken und Entwicklungsmöglichkeiten (`cloud/b-staerken`) können `heldChange` nach der Übernahme lesen.
+- Die Regel ist eine KYDON-Regel ohne wissenschaftliche Quelle.
 
 ## Lagen einer Veränderung (Zweig `cloud/b-veraenderung-lagen`, 23.12.)
 

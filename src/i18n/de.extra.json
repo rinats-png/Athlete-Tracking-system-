@@ -559,7 +559,14 @@
     "incomparable": "Kein Vergleich möglich – Tests: {{count}}, etwa weil es die erste Messung ist oder die Bedingungen andere waren.",
     "noResult": "Diese Woche keine Messung mit Ergebnis.",
     "repeat": "Eine Wiederholung an einem anderen Tag hilft zu klären, ob er bleibt: Ein einzelner Rückgang kann auch Zufall sein.",
-    "declined": "{{name}}: {{amount}} {{unit}} schlechter, über der Messschwankung (belegt ab {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} schlechter, über der Messschwankung (belegt ab {{limit}} {{unit}}).",
+    "held": {
+      "above": "Seit {{date}} liegen alle Messungen deutlich über dem früheren Wert.",
+      "below": "Seit {{date}} liegen alle Messungen deutlich unter dem früheren Wert.",
+      "aboveLower": "Seit {{date}} liegen alle Messungen deutlich über dem früheren Wert. Bei diesem Test ist weniger besser.",
+      "belowLower": "Seit {{date}} liegen alle Messungen deutlich unter dem früheren Wert. Bei diesem Test ist weniger besser."
+    },
+    "otherWithin": "Übrige beurteilte Tests: keine Veränderung über die Messschwankung hinaus ({{count}})."
   },
   "coachDash": {
     "intro": "Eine Zeile je Athlet, sortiert nach Aufmerksamkeitsbedarf. Die Liste soll die Arbeit vorgeben, nicht das Alphabet.",

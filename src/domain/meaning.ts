@@ -3,7 +3,7 @@ import { judgedChange } from '@/domain/performanceAssessment'
 import { getTest } from '@/data/testCatalog'
 import { procedureFor } from '@/data/testProcedure'
 import { disciplineById } from '@/data/sportProfiles'
-import { MIN_POINTS_FOR_VERDICT } from '@/domain/change'
+import { heldKey, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
 import { referencesForTest } from '@/domain/testModel'
 import { nextTests } from '@/domain/nextTest'
 import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
@@ -11,7 +11,7 @@ import type { Rating } from '@/domain/rating'
 import { shownRank } from '@/domain/rankDisplay'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { referenceStampStatus } from '@/domain/referenceHistory'
-import { formatDuration } from '@/lib/format'
+import { formatDate, formatDuration } from '@/lib/format'
 import { formatChange, formatLimit } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
@@ -173,6 +173,7 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
         limit: formatLimit(result.testSlug, change, locale),
       },
     })
+    if (change.held) lines.push({ key: 'held', fullKey: heldKey(result.testSlug, change.held), params: { date: formatDate(change.held.since, locale) } })
   }
 
   // --- 3. Was der Wert nicht sagt -----------------------------------------

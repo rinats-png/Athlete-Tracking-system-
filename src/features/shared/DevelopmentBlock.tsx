@@ -14,6 +14,7 @@ import { ratingContextOf } from '@/features/shared/profileContext'
 import { useLocale } from '@/features/shared/useLocale'
 import { pick } from '@/i18n/pick'
 import { formatDate } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { formatChange, formatDifference, formatLimit, formatResultValue } from '@/lib/resultView'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -222,7 +223,13 @@ function OwnComparison({ a, option, result }: { a: PerformanceAssessment; option
               . {t('development.literature.caution')}
             </p>
           )}
-          {verdict === 'within_noise' && (
+          {a.held && (
+            <p className="mt-1 text-[13px] leading-relaxed text-ink" data-testid="development-held">
+              {heldText(slug, a.held, t, locale)}
+            </p>
+          )}
+          {/* «Eine Zahl, die morgen anders aussieht» stimmt nicht, wenn die Veränderung anhält. */}
+          {verdict === 'within_noise' && !a.held && (
             <p className="mt-1 text-[12px] leading-relaxed text-ink-muted" data-testid="noise-advantage">
               {t('change.noiseAdvantage')}
             </p>
@@ -262,7 +269,8 @@ function Notes({ a, slug }: { a: PerformanceAssessment; slug: string }) {
   const label = { surface: 'context.surface', equipment: 'context.equipment', timeOfDay: 'context.timeOfDay', trainingStatus: 'context.trainingStatus', temperatureC: 'context.temperature' } as const
   const notes = [
     (a.stage === 'second' || a.stage === 'early') && { id: 'few', text: t('development.few', { count: a.count }) },
-    a.previousConfirmation != null && { id: 'confirmation', text: [t(`development.previousConfirmation.${a.previousConfirmation}`), a.previousConfirmation === 'not_confirmed' && a.tendency && a.best && t('development.confirmation.seeDirection')].filter(Boolean).join(' ') },
+    // «Hält an» steht oben beim Urteil und sagt dasselbe mit Datum.
+    a.previousConfirmation != null && !(a.held && a.previousConfirmation === 'confirmed') && { id: 'confirmation', text: [t(`development.previousConfirmation.${a.previousConfirmation}`), a.previousConfirmation === 'not_confirmed' && a.tendency && a.best && t('development.confirmation.seeDirection')].filter(Boolean).join(' ') },
     a.deviceMissing && { id: 'device', text: t('development.deviceMissing') },
     a.longGapDays != null && { id: 'gap', text: t('development.longGap', { days: a.longGapDays }) },
     a.conditions.length > 0 && {
