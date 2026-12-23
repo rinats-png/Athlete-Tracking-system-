@@ -10,10 +10,10 @@
  "abnahme": "echte lokale DB, Fremdprüfung",
  "angelegt": "2026-12-23T17:52Z",
  "seit": "2026-12-23T18:01Z",
- "aktiv": "2026-12-23T20:44Z",
+ "aktiv": "2026-12-23T22:03Z",
  "uebergaben": 0,
- "verdichtungen": 2,
- "ergebnis": "G3, G4, G7, G11 behoben, G6 und G9 in der App-Anleitung; 44/44 lokal. Nachprüfung offen.",
+ "verdichtungen": 3,
+ "ergebnis": "App-Teil: 409 still wiederholt, Hinweis nach Abbruch bleibt; Zweig cloud/srv-1-app, Fremdprüfung offen",
  "gleich": 0,
- "commit": "3a553ead"
+ "commit": "b1f53bfb"
 }
