@@ -10,7 +10,7 @@ import { anfrage, ausfuehren, festhalten, konto, rpc as rufen, sql, type Konto, 
  * Jeder Fall beschreibt, was gelten SOLL. Rot heisst: Lücke.
  */
 test.skip(process.env.SRV1 !== '1', 'SRV1=1 fehlt')
-test.describe.configure({ mode: 'serial' })
+// Mit einem Arbeiter laufen lassen: die Regeln gelten für den ganzen Stapel.
 
 const NEU = { 'x-client-info': 'kydon-schema/60' }
 const ALT = { 'x-client-info': 'supabase-js-web/2.45.0' }
