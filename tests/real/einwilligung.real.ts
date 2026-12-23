@@ -107,7 +107,7 @@ for (const zeileDa of [false, true])
     expect(ende.a).toEqual({ schlaf: [7.5], stand: 'withdrawn', fragtNeu: true, hinweis: true })
   })
 
-for (const [nr, uhrMs] of [['0', 0], ['2', 2 * 3_600_000]] as const)
+for (const [nr, uhrMs] of [['0', 0], ['2', 2 * 3_600_000], ['-2', -2 * 3_600_000]] as const)
   test(`W3 A kennt den Widerruf und stimmt danach bewusst neu zu, ohne Netz (Uhr von A ${nr} h voraus): die neue Zusage gilt überall`, async ({ browser }) => {
     const { k, a, b } = await zwei(browser, `w3-${nr}`, uhrMs)
     await einwilligen(b)
