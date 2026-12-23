@@ -6,7 +6,7 @@
   "src/lib/activeWorkout.ts"
  ],
  "haengtAb": [],
- "status": "Übergabe",
+ "status": "in Arbeit",
  "id": "SCH-1",
  "titel": "Schutzregeln und Widerrufsdialog (kandidat-abgleich-2): Lauf abschliessen, auf Stufe 1 nachführen",
  "wer": "Schutzregeln",
@@ -15,11 +15,11 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T17:00Z",
  "seit": "2026-12-23T17:00Z",
- "aktiv": "2026-12-23T17:00Z",
+ "aktiv": "2026-12-23T18:03Z",
  "verdichtungen": 4,
- "tokenAus": 262662,
- "tokenGelesenMio": 123,
- "ergebnis": "kandidat-abgleich-2 a14aa9d9: Zusammenführung, Widerrufsdialog und drei Fremdprüfpunkte gepusht; Grosslauf (d9d4e53d) fertig, rot nur aus dem Abgleich (sync-adressen, T9, Umbenennung, security:178). Wartet auf P0-S1.",
+ "tokenAus": 270869,
+ "tokenGelesenMio": 132,
+ "ergebnis": "kandidat-abgleich-2 f41ccfd6: Stufe 1 (e850eea8) eingemischt, lint/security grün, Startpaket 1478483. Rot: security:178, abbruch-stand:38 unstet. Offen: Fremdprüfung, voller Lauf, echte Datenbank.",
  "gleich": 0,
- "commit": "a14aa9d9"
+ "commit": "f41ccfd6"
 }
