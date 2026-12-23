@@ -202,6 +202,19 @@ export async function dropHealthOnServer(): Promise<boolean> {
   return true
 }
 
+/** Der Inhalt einzelner Zeilen, nur zum Anzeigen: nichts davon kommt auf das Gerät. `null`: der Server hat nicht geantwortet. */
+export async function readHealthRows(key: HealthKeys, athleteId: string, ids: string[]): Promise<Map<string, { at: string; data: unknown }> | null> {
+  const out = await outgoing('store')
+  if (!out.ok) return null
+  const found = new Map<string, { at: string; data: unknown }>()
+  for (let i = 0; i < ids.length; i += PAYLOADS) {
+    const { data, error } = await out.supabase.from('health_entries').select('entry_id, payload, updated_at').eq('owner_id', out.userId).eq('athlete_id', athleteId).in('entry_id', ids.slice(i, i + PAYLOADS))
+    if (error || !data) return null
+    for (const row of data) found.set(String(row.entry_id), { at: String(row.updated_at), data: ((await decryptJson(key, String(row.payload))) as { d?: unknown } | null)?.d })
+  }
+  return found
+}
+
 export interface HealthSyncReport {
   ok: boolean
   pushed: number

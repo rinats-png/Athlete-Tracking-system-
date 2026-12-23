@@ -19,7 +19,7 @@ const H = 3_600_000
 type Health = StoredAthlete['health']
 const now = (skew = 0) => new Date(Date.now() + skew).toISOString()
 const pause = () => new Promise((r) => setTimeout(r, 5))
-const lab = (id: string, at = now()): StoredLabEntry => ({ id, day: '2026-12-01', marker: 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: id === 'weg2' ? '18:05' : '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: inhalt(id), createdAt: at, updatedAt: at })
+const lab = (id: string, at = now()): StoredLabEntry => ({ id, day: '2026-12-01', marker: id === 'weg2' ? 'tsh' : 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: inhalt(id), createdAt: at, updatedAt: at })
 const week = (id: string): StoredPeakWeek => ({ id, name: 'Kantonale', eventDate: '2026-12-12', note: inhalt(id), createdAt: now(), updatedAt: now(), days: [] }) as StoredPeakWeek
 
 const PHRASE = 'K7M2-9XQR-ABCD-EFGH-JKMN-NPQR'
@@ -638,8 +638,6 @@ test.describe('auf dem Bildschirm', () => {
     const loeschen = frage.getByRole('button', { name: 'Endgültig löschen' })
     await frage.locator('summary').click()
     await expect(kreuze).toHaveCount(2)
-    // Beide vom selben Tag: unterscheidbar an der Uhrzeit.
-    await expect(frage.getByRole('listitem')).toHaveText([/Laborwerte · 01\. Dez\. 2026, 18:05 · /, /Laborwerte · 01\. Dez\. 2026, 07:40 · /])
     for (const i of [0, 1]) { await expect(kreuze.nth(i)).toBeChecked(); await kreuze.nth(i).uncheck() }
     await expect(loeschen).toBeDisabled()
     const aendern = async (value: number) => {
@@ -663,6 +661,62 @@ test.describe('auf dem Bildschirm', () => {
     await expect.poll(() => da(page), { timeout: 20_000 }).toEqual(['bleibt', 'weg'])
     await expect.poll(() => aufServer(server, key, 'weg2'), { timeout: 20_000 }).toBe(false)
     expect(await aufServer(server, key, 'weg')).toBe(true)
+  })
+
+  const kreuzeVon = (page: Page) => page.getByTestId('health-missing').getByRole('checkbox')
+  const zeilenVon = (page: Page) => page.getByTestId('health-missing').getByRole('listitem')
+  /** Den Inhalt einzelner Zeilen, den nur die Frage zum Anzeigen holt, nicht herausgeben. */
+  const ohneInhalt = (page: Page) => page.route((url) => url.pathname.endsWith('/health_entries') && url.searchParams.get('select') === 'entry_id,payload,updated_at', (route) => route.abort())
+
+  test('C8 zwei Laborwerte derselben Abnahme stehen mit Namen und Wert da, und nichts davon liegt danach auf dem Gerät', async ({ browser }) => {
+    const { server, alt } = await geloescht(0, ['weg2'])
+    const page = await geoeffnet(browser, server, alt)
+    const frage = page.getByTestId('health-missing')
+    await frage.locator('summary').click()
+    const [tsh, ferritin] = [/^Laborwerte · 01\. Dez\. 2026 · hochgeladen am .*07:40 · TSH · 48,00 µg\/l · Labor$/, /^Laborwerte · 01\. Dez\. 2026 · hochgeladen am .*07:40 · Ferritin · 48,00 µg\/l · Labor$/]
+    await expect(zeilenVon(page).filter({ hasText: tsh })).toHaveCount(1)
+    await expect(zeilenVon(page).filter({ hasText: ferritin })).toHaveCount(1)
+    for (const i of [0, 1]) await expect(kreuzeVon(page).nth(i)).toBeChecked()
+    const abgelegt = await page.evaluate(() => Object.entries(localStorage).filter(([k]) => k !== 'kydon.data.v1').map(([, v]) => v).join())
+    expect(abgelegt, 'Ausgangslage: gefragt wird aus dem Merkstand').toContain('lab:weg2')
+    for (const inhaltlich of ['tsh', 'ferritin', '07:40']) expect(abgelegt).not.toContain(inhaltlich)
+    await zeilenVon(page).filter({ hasText: ferritin }).getByRole('checkbox').uncheck()
+    await frage.getByRole('button', { name: 'Endgültig löschen' }).click()
+    await expect.poll(() => da(page), { timeout: 20_000 }).toEqual(['bleibt', 'weg'])
+    await expect.poll(() => aufServer(server, key, 'weg2'), { timeout: 20_000 }).toBe(false)
+  })
+
+  test('C8 ohne Antwort vom Server sehen beide gleich aus: eine Zeile, kein Kreuz, und gelöscht wird nur zusammen', async ({ browser }) => {
+    const { server, alt } = await geloescht(0, ['weg2'])
+    const page = await geoeffnet(browser, server, alt)
+    await ohneInhalt(page)
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    const frage = page.getByTestId('health-missing')
+    const loeschen = frage.getByRole('button', { name: 'Endgültig löschen' })
+    await expect(zeilenVon(page)).toHaveText([/^Laborwerte · 01\. Dez\. 2026 · hochgeladen am .*2 Einträge, hier nicht voneinander zu unterscheiden/], { timeout: 20_000 })
+    await expect(kreuzeVon(page)).not.toBeChecked()
+    await expect(loeschen).toBeDisabled()
+    await kreuzeVon(page).check()
+    await loeschen.click()
+    await expect(frage).toHaveCount(0)
+    for (const id of ['weg', 'weg2']) await expect.poll(() => aufServer(server, key, id), { timeout: 20_000 }).toBe(false)
+    expect(await da(page)).toEqual(['bleibt'])
+  })
+
+  test('C8 zwei wirklich gleiche Einträge: eine Zeile ohne Kreuz; ändert ein anderes Gerät einen, bekommt der andere trotzdem keines', async ({ browser }) => {
+    const { server, alt } = await geloescht(0, ['gleich'])
+    const c = await neu(server)
+    await ok(c)
+    const page = await geoeffnet(browser, server, alt)
+    await expect(zeilenVon(page)).toHaveText([/Ferritin · 48,00 µg\/l · Labor2 Einträge, hier nicht voneinander zu unterscheiden/])
+    await expect(kreuzeVon(page)).not.toBeChecked()
+    await pause()
+    change(c, (h) => ({ ...h, labs: h.labs.map((l) => (l.id === 'weg' ? { ...l, value: 61, updatedAt: now() } : l)) }))
+    await ok(c)
+    await sync(page)
+    await expect(zeilenVon(page)).toHaveText([/Ferritin · 61,00 µg\/l/, /Ferritin · 48,00 µg\/l/])
+    for (const i of [0, 1]) await expect(kreuzeVon(page).nth(i)).not.toBeChecked()
+    await expect(page.getByTestId('health-missing-drop')).toBeDisabled()
   })
 
   test('A3 zuerst steht nur die Frage nach der Einwilligung da und nennt, was im Konto liegt; «Nein» löscht es', async ({ browser }) => {

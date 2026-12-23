@@ -49,7 +49,7 @@ export const gefragt = (athleteId: string): MissingEntry[] => missingToAsk(besta
  */
 export function beantworteFehlende(athleteId: string, holen: boolean, umgestellt: string[] = [], ask = gefragt(athleteId)): void {
   if (holen) return wantBack(athleteId, ask.map((m) => m.row))
-  const { drop, keep } = splitMissing(ask, new Map(ask.flatMap((m) => (umgestellt.includes(m.entryId) ? [[m.row, { at: m.at, drop: !m.sure }]] : []))))
+  const { drop, keep } = splitMissing(ask.map((m) => [m]), new Map(ask.flatMap((m) => (umgestellt.includes(m.entryId) ? [[m.row, { at: m.at, drop: !m.sure }]] : []))))
   if (keep.length > 0) wantBack(athleteId, keep.map((m) => m.row))
   noteMissingDropped(athleteId, drop)
   const before = bestand()

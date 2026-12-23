@@ -33,16 +33,21 @@ export const missingToAsk = (athlete: StoredAthlete): MissingEntry[] =>
 export type MissingChoice = Pick<MissingEntry, 'at'> & { drop: boolean }
 
 /**
- * Was «Endgültig löschen» löscht und was es wiederherstellt. Ohne eigene Wahl ist
- * angekreuzt, was sicher schon hier war. Ändert sich eine Zeile, während die Frage
- * steht, kann ihr Kreuz nur verschwinden: ein gesetztes galt der Fassung von vorher.
+ * Was «Endgültig löschen» löscht und was es wiederherstellt. `lines`: was auf dem
+ * Bildschirm als eine Zeile steht, mit einem Kreuz. Mehrere Einträge sind es, wenn
+ * sie dort gleich aussehen: niemand soll einen davon löschen, ohne zu wissen welchen.
+ *
+ * Ohne eigene Wahl ist angekreuzt, was sicher schon hier war und allein steht.
+ * Ändert sich eine Zeile, während die Frage steht, kann ihr Kreuz nur verschwinden:
+ * ein gesetztes galt der Fassung von vorher.
  */
-export function splitMissing(ask: MissingEntry[], chosen: ReadonlyMap<string, MissingChoice>): { drop: MissingEntry[]; keep: MissingEntry[] } {
-  const checked = (m: MissingEntry) => {
-    const choice = chosen.get(m.row)
-    return choice ? choice.drop && choice.at === m.at : m.sure
-  }
-  return { drop: ask.filter(checked), keep: ask.filter((m) => !checked(m)) }
+export function splitMissing(lines: MissingEntry[][], chosen: ReadonlyMap<string, MissingChoice>): { drop: MissingEntry[]; keep: MissingEntry[] } {
+  const checked = (line: MissingEntry[]) =>
+    line.every((m) => {
+      const choice = chosen.get(m.row)
+      return choice ? choice.drop && choice.at === m.at : m.sure && line.length === 1
+    })
+  return { drop: lines.filter(checked).flat(), keep: lines.filter((line) => !checked(line)).flat() }
 }
 
 /**

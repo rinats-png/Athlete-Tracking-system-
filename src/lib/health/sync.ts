@@ -97,14 +97,11 @@ export function restoredEntries(athlete: StoredAthlete): Map<string, string> {
   return marksOf(athlete, false)
 }
 
-/** Der Tag eines Eintrags, wie er in der Liste steht, und dahinter seine Uhrzeit, sonst die der Eingabe. `''`: keiner. */
+/** Der Tag eines Eintrags, wie er in der Liste steht. `''`: keiner. */
 export function dayOf(data: unknown): string {
-  const { day, from, eventDate, time, createdAt } = (data ?? {}) as Record<string, unknown>
+  const { day, from, eventDate } = (data ?? {}) as Record<string, unknown>
   const found = day ?? from ?? eventDate
-  if (typeof found !== 'string') return ''
-  const noted = new Date(typeof createdAt === 'string' ? createdAt : NaN)
-  const clock = typeof time === 'string' && time ? time : Number.isNaN(noted.getTime()) ? '' : [noted.getHours(), noted.getMinutes()].map((n) => String(n).padStart(2, '0')).join(':')
-  return [found, clock].filter(Boolean).join(' ')
+  return typeof found === 'string' ? found : ''
 }
 
 /** Diese Einträge sind gelöscht, auch wenn sie nicht in diesem Bestand liegen: der nächste Abgleich leert ihre Zeilen. */
