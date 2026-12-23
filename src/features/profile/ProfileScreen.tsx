@@ -43,7 +43,9 @@ import { importFileTooBig } from '@/domain/fileLimits'
 import { localDay } from '@/domain/diary'
 import type { ImportOutcome } from '@/lib/store/localStore'
 import { RestoreUndo } from './RestoreUndo'
+import type { QuarantineEntry } from '@/lib/store/schema'
 
+const RepairedNotice = lazy(() => import('@/features/dashboard/RepairedNotice').then((m) => ({ default: m.RepairedNotice })))
 const RestoreSheet = lazy(() => import('./RestoreSheet').then((m) => ({ default: m.RestoreSheet })))
 
 export function ProfileScreen() {
@@ -75,6 +77,7 @@ export function ProfileScreen() {
 
   const [restoring, setRestoring] = useState<ImportOutcome | null>(null)
   const [restored, setRestored] = useState(0)
+  const [repaired, setRepaired] = useState<QuarantineEntry[]>([])
 
   const download = () => {
     downloadFile(
@@ -489,11 +492,18 @@ export function ProfileScreen() {
                 {restoring && (
                   <RestoreSheet
                     file={restoring}
-                    onClose={(done) => {
+                    onClose={(done, changed = []) => {
                       setRestoring(null)
-                      if (done) setRestored((n) => n + 1)
+                      if (!done) return
+                      setRestored((n) => n + 1)
+                      setRepaired(changed)
                     }}
                   />
+                )}
+                {repaired.length > 0 && (
+                  <div role="status" className="border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
+                    <RepairedNotice entries={repaired} onConfirm={() => setRepaired([])} />
+                  </div>
                 )}
               </Suspense>
 

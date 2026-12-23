@@ -1,4 +1,4 @@
-import { QUARANTINE_KEY, QUARANTINE_MAX_CHARS } from './reviveQuarantine'
+import { QUARANTINE_KEY, QUARANTINE_MAX_CHARS, repairKey, writeHeld } from './reviveQuarantine'
 import { CURRENT_SCHEMA_VERSION, type QuarantineEntry } from './schema'
 
 export interface StoredQuarantineEntry extends QuarantineEntry {
@@ -46,6 +46,25 @@ export function keepInQuarantine(entries: QuarantineEntry[], now = new Date()): 
   } catch {
     return 0
   }
+}
+
+/**
+ * Ausgebessertes aus Import, Athletendatei, Zweitschrift und Serverdokument
+ * festhalten: Rohwert und Meldung wie beim eigenen Bestand
+ * (`reviveFromQuarantine`). Die Meldung steht spätestens beim nächsten Start.
+ */
+export function keepRepaired(entries: QuarantineEntry[], now = new Date()): void {
+  const existing = readQuarantine()
+  const seen = new Set(existing.map(repairKey))
+  const at = now.toISOString()
+  const added: StoredQuarantineEntry[] = []
+  for (const entry of entries) {
+    const key = repairKey(entry)
+    if (seen.has(key)) continue
+    seen.add(key)
+    added.push({ ...entry, savedAt: at, schemaVersion: CURRENT_SCHEMA_VERSION, settledAt: at, repaired: true })
+  }
+  if (added.length > 0) writeHeld(existing, added)
 }
 
 export function readQuarantine(): StoredQuarantineEntry[] {

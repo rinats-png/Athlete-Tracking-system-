@@ -82,7 +82,7 @@ export function WorkoutEditor({
   // Zeit und Strecke sind ganze Zahlen ab 1; was nicht passt, steht gemeldet im Feld und hält das Speichern auf.
   const countOk = (v: number | null | undefined, max: number) => v == null || (Number.isInteger(v) && v >= 1 && v <= max)
   const countsOk = workout.exercises.every((e) => e.sets.every((s) => s.reps != null || (countOk(s.durationS, 36000) && countOk(s.distanceM, 100000))))
-  const weightsOk = workout.exercises.every((e) => e.sets.every((s) => !Number.isNaN(s.weightKg)))
+  const weightsOk = workout.exercises.every((e) => e.sets.every((s) => s.weightKg == null || (s.weightKg >= 0 && s.weightKg <= 1000)))
   const canSave = countsOk && weightsOk && workout.exercises.some((e) => e.sets.some((s) => (s.weightKg != null && s.weightKg > 0) || (s.reps ?? 0) > 0 || (s.durationS ?? 0) > 0 || (s.distanceM ?? 0) > 0))
   // Wiederholungen, Zeit oder Strecke: genau eins trägt den Satz.
   const modeOf = (set: StoredWorkoutSet): SetMode => (set.reps != null ? 'reps' : set.durationS != null ? 'time' : 'distance')
@@ -169,8 +169,12 @@ export function WorkoutEditor({
                       <span className="label-tag">kg</span>
                       <CheckedNumberInput
                         aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.weight')}`}
+                        limits
+                        min={0}
+                        max={1000}
+                        unit="kg"
                         value={set.weightKg}
-                        onValue={(x) => patchSet(ex.id, set.id, { weightKg: x == null ? null : Math.min(1000, Math.max(0, x)) })}
+                        onValue={(x) => patchSet(ex.id, set.id, { weightKg: x })}
                         className="readout mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
                       />
                     </label>
@@ -208,13 +212,14 @@ export function WorkoutEditor({
                         <CheckedNumberInput
                           whole
                           required
+                          limits
                           min={1}
                           max={modeOf(set) === 'time' ? 36000 : 100000}
                           aria-label={`${t('training.editor.set')} ${i + 1}: ${t(modeOf(set) === 'time' ? 'training.editor.seconds' : 'training.editor.meters')}`}
                           data-testid={`set-${modeOf(set)}`}
                           // Leer steht im Entwurf als 0, damit der Satz auf Zeit oder Strecke bleibt; gespeichert wird 0 nicht.
                           value={emptyAsNull(modeOf(set) === 'time' ? set.durationS : set.distanceM)}
-                          onValue={(v) => patchSet(ex.id, set.id, modeOf(set) === 'time' ? { durationS: Math.min(36000, v ?? 0) } : { distanceM: Math.min(100000, v ?? 0) })}
+                          onValue={(v) => patchSet(ex.id, set.id, modeOf(set) === 'time' ? { durationS: v ?? 0 } : { distanceM: v ?? 0 })}
                           className="readout mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
                         />
                       )}

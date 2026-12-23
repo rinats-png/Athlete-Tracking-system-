@@ -81,6 +81,8 @@ export function DecimalInput({
         aria-valuemax={max}
         aria-invalid={invalid || outOfRange || outerInvalid || undefined}
         aria-describedby={describedBy}
+        // Auch «-» allein: kein Fehler beim Tippen, aber noch keine Zahl.
+        data-unreadable={(read.value == null && read.state !== 'empty') || undefined}
         data-number-state={invalid ? 'invalid' : outOfRange ? 'range' : read.state}
         title={invalid ? t('validation.notANumber', { example: formatInputNumber(whole ? 10 : 92.5, locale) }) : rest.title}
         value={text}

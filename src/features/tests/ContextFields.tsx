@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown } from 'lucide-react'
+import { focusInvalid } from '@/lib/focusUnreadable'
 import { cn } from '@/lib/utils'
 import type { ValidatedContext } from '@/lib/store/schema'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
@@ -24,6 +25,7 @@ export function ContextFields({
 }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
+  const panel = useRef<HTMLDivElement>(null)
 
   const filled = [
     value.surface,
@@ -37,7 +39,8 @@ export function ContextFields({
     <div className="border-t border-line pt-3">
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        // Mit einem abgewiesenen Wert bleibt es offen: eingeklappt wäre er still weg.
+        onClick={() => { if (!open || !focusInvalid(panel.current)) setOpen(!open) }}
         aria-expanded={open}
         className="flex min-h-11 w-full items-center justify-between gap-2 text-left"
       >
@@ -55,7 +58,7 @@ export function ContextFields({
       {!open && <p className="text-[12px] leading-snug text-ink-muted">{t('context.hint')}</p>}
 
       {open && (
-        <div className="mt-2 space-y-3">
+        <div ref={panel} className="mt-2 space-y-3">
           <label className="block">
             <span className="label-tag">{t('context.surface')}</span>
             <input

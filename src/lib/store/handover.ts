@@ -59,6 +59,8 @@ export interface HandoverOutcome {
   results: number
   /** Was sich nicht lesen liess, mit Rohwert — gehört in die Quarantäne, nicht in den Papierkorb. */
   quarantine: QuarantineEntry[]
+  /** Übernommen, aber ohne einen unmöglichen Nebenwert. */
+  repaired: QuarantineEntry[]
   error: HandoverError
 }
 
@@ -78,6 +80,7 @@ export function importAthlete(json: string, store: StoredData): HandoverOutcome 
     athleteId: null,
     results: 0,
     quarantine: [],
+    repaired: [],
     error,
   })
 
@@ -100,7 +103,7 @@ export function importAthlete(json: string, store: StoredData): HandoverOutcome 
 
   // Derselbe Weg wie der eigene Bestand: ältere Fassungen anheben, alles prüfen.
   // Ungeprüft übernommen fehlten einer alten Datei ganze Bereiche.
-  const { athlete: incoming, quarantine } = readAthlete(envelope.athlete, envelope.schemaVersion)
+  const { athlete: incoming, quarantine, repaired } = readAthlete(envelope.athlete, envelope.schemaVersion, false)
   if (!incoming) return fail('no_athlete')
   // Auch eine gelöschte Kennung ist vergeben: unter ihr löschte der Abgleich
   // den Aufgenommenen gleich wieder.
@@ -113,12 +116,18 @@ export function importAthlete(json: string, store: StoredData): HandoverOutcome 
     archived: false,
   }
 
+  // Unter der Kennung, die der Aufgenommene hier trägt: «athlete-1» aus der
+  // Datei ist nicht die eigene «athlete-1».
+  const here = (e: QuarantineEntry): QuarantineEntry =>
+    e.id === incoming.id || e.id.startsWith(`${incoming.id}/`) ? { ...e, id: athlete.id + e.id.slice(incoming.id.length) } : e
+
   return {
     ok: true,
     data: { ...store, athletes: [...store.athletes, athlete] },
     athleteId: athlete.id,
     results: athlete.results?.length ?? 0,
-    quarantine,
+    quarantine: quarantine.map(here),
+    repaired: repaired.map(here),
     error: null,
   }
 }

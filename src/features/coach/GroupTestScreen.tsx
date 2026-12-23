@@ -1,7 +1,7 @@
 import { focusUnreadable } from '@/lib/focusUnreadable'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
-import { memo, useCallback, useMemo, useState } from 'react'
+import { memo, useCallback, useMemo, useState, type FocusEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
@@ -86,6 +86,9 @@ export function GroupTestScreen() {
     setVariantState(next)
     writeMeta(draftKey, { method, variant: next })
   }
+  /** Personen mit unlesbarem Text im Feld («55kg»): nach aussen gilt es als leer, ausgefiltert wäre der Text still weg. */
+  const [unread, setUnread] = useState<ReadonlySet<string>>(new Set())
+  const markUnread = useCallback((id: string, on: boolean) => setUnread((s) => (s.has(id) === on ? s : new Set(on ? [...s, id] : [...s].filter((x) => x !== id)))), [])
   const [written, setWritten] = useState<number | null>(null)
   const [showValues, setShowValues] = useState(false)
 
@@ -151,7 +154,7 @@ export function GroupTestScreen() {
   const implausible = active.some((a) => !locked.has(a.id) && hasErrors(issuesOf(a.id)))
   // Ein Feld mit Fehler sperrt das Speichern — dann darf der Filter es nicht verstecken.
   const inFilter = new Set(filter.filtered.map((a) => a.id))
-  const rows = active.filter((a) => inFilter.has(a.id) || (!locked.has(a.id) && hasErrors(issuesOf(a.id))))
+  const rows = active.filter((a) => inFilter.has(a.id) || (!locked.has(a.id) && (unread.has(a.id) || hasErrors(issuesOf(a.id)))))
 
   const save = () => {
     if (focusUnreadable()) return
@@ -299,6 +302,7 @@ export function GroupTestScreen() {
                 skipped={skipped.has(athlete.id)}
                 locked={locked.has(athlete.id) ? consentStatus(athlete) : null}
                 onChange={setEntry}
+                onUnread={markUnread}
               />
             ))}
           </ul>
@@ -381,6 +385,7 @@ const EntryRow = memo(function EntryRow({
   skipped,
   locked,
   onChange,
+  onUnread,
 }: {
   id: string
   name: string
@@ -392,10 +397,13 @@ const EntryRow = memo(function EntryRow({
   /** Gesperrt (Einwilligung oder Stufe): statt des Felds der Grund und der Weg. */
   locked: ConsentStatus | null
   onChange: (id: string, value: number | null) => void
+  /** Beim Verlassen eines Felds: steht in der Zeile noch Unlesbares? */
+  onUnread: (id: string, on: boolean) => void
 }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { switchAthlete } = useAppData()
+  const left = (e: FocusEvent<HTMLLIElement>) => onUnread(id, e.currentTarget.querySelector('[data-unreadable]') != null)
   if (locked) {
     return (
       <li className="flex items-center gap-3 px-4 py-2" data-testid={`group-locked-${id}`}>
@@ -429,7 +437,7 @@ const EntryRow = memo(function EntryRow({
     const missing = all.filter((x) => x.messageKey === 'validation.required').length
     const issues = all.filter((x) => x.messageKey !== 'validation.required')
     return (
-      <li className="px-4 py-2 [contain-intrinsic-size:auto_160px] [content-visibility:auto]" data-testid={`group-row-${id}`}>
+      <li onBlur={left} className="px-4 py-2 [contain-intrinsic-size:auto_160px] [content-visibility:auto]" data-testid={`group-row-${id}`}>
         <span className="block [overflow-wrap:anywhere] text-[14px]">
           {name}
           {skipped && <span className="ml-2 text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
@@ -457,7 +465,7 @@ const EntryRow = memo(function EntryRow({
   }
   return (
     // Zeilen ausserhalb des Bildschirms rechnet der Browser nicht bei jedem Tastendruck neu aus.
-    <li className="flex items-center gap-3 px-4 py-2 [contain-intrinsic-size:auto_92px] [content-visibility:auto]">
+    <li onBlur={left} className="flex items-center gap-3 px-4 py-2 [contain-intrinsic-size:auto_92px] [content-visibility:auto]">
       <span className="w-2/5 min-w-0 [overflow-wrap:anywhere] text-[14px]">
         {name}
         {skipped && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
