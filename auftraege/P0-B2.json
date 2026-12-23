@@ -1,0 +1,18 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "src/lib/supabase/sync.ts",
+  "src/lib/supabase/client.ts"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "P0-B2",
+ "titel": "Laufender Abgleich schreibt nach Löschung nicht zurück (sync.ts, client.ts)",
+ "wer": "Zahlung/Konto",
+ "abnahme": "loeschen-haengt grün, Fremdprüfung 2",
+ "ausgang": "e850eea8",
+ "angelegt": "2026-12-23T17:14Z",
+ "seit": "2026-12-23T17:14Z",
+ "aktiv": "2026-12-23T17:14Z"
+}
