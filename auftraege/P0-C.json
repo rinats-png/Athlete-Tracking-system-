@@ -48,7 +48,8 @@
   "tests/alteAppAktualisiert.spec.ts",
   "tests/fremdpruefung-loeschen.spec.ts",
   "tests/security.spec.ts",
-  "tests/sync-eingabe.spec.ts"
+  "tests/sync-eingabe.spec.ts",
+  "tests/syncKernEingang.ts"
  ],
  "haengtAb": [
   "P0-S1"
