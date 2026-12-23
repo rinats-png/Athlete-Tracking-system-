@@ -200,6 +200,7 @@ function UnusedTests({ selected, shown }: { selected: StoredAthlete[]; shown: st
 }
 
 function TestBlock({ comparison, coverage, locale }: { comparison: TestComparison; coverage: ReturnType<typeof coverageOnTest>; locale: AppLocale }) {
+  const gaps = comparison.gaps.filter((gap) => gap !== 'method' || coverage.excluded.method > 0)
   const { t } = useTranslation()
   const test = getTest(comparison.slug)
   const nameOf = useAthleteNames()
@@ -256,14 +257,15 @@ function TestBlock({ comparison, coverage, locale }: { comparison: TestCompariso
         </table>
       </ScrollRegion>}
       <div className="px-4 pb-2 empty:hidden">
-        <ExclusionLines excluded={coverage.excluded} older={coverage.older} />
+        {/* «anders gemessen» erklärt der Satz darunter; doppelt stünde dieselbe Person zweimal da. */}
+        <ExclusionLines excluded={coverage.excluded} older={coverage.older} reasons={['noValue', 'incomparable', 'outdated']} />
       </div>
-      {comparison.gaps.length > 0 && (
+      {gaps.length > 0 && (
         <div className="border-t border-line px-4 py-3">
           <span className="label-tag">{t('compare.gapsTitle')}</span>
           <ul className="mt-1 space-y-1 text-[12px] text-ink-secondary">
-            {comparison.gaps.map((gap) => (
-              <li key={gap}>{t(`compare.gaps.${gap}`, { days: comparison.spreadDays, count: comparison.otherMethod })}</li>
+            {gaps.map((gap) => (
+              <li key={gap}>{t(`compare.gaps.${gap}`, { days: comparison.spreadDays, count: coverage.excluded.method })}</li>
             ))}
           </ul>
         </div>

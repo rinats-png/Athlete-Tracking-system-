@@ -26,7 +26,7 @@ import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { ExclusionLines } from '@/features/shared/ExclusionLines'
 import { WithoutValueList } from '@/features/shared/WithoutValueList'
 import { latestComparable } from '@/domain/protocolMatch'
-import { nothingExcluded, unusableReason } from '@/domain/resultCoverage'
+import { exclude, incomparableKind, nothingExcluded, unusableReason } from '@/domain/resultCoverage'
 
 /** So viele Messwerte passen auf eine Seite, ohne dass sie zwei wird. */
 const MAX_ROWS = 8
@@ -72,11 +72,11 @@ export function OnePagerScreen() {
       .slice(0, MAX_ROWS)
   }, [data.results])
 
+  // Was mit Wert in der Tabelle steht, wird nicht noch einmal als «nicht eingeflossen» geführt.
+  const shown = new Set(latest.map((r) => r.id))
+  const left = data.results.filter((r) => !shown.has(r.id) && unusableReason(r) != null)
   const excluded = nothingExcluded()
-  for (const result of data.results) {
-    const reason = unusableReason(result)
-    if (reason) excluded[reason]++
-  }
+  for (const result of left) exclude(excluded, unusableReason(result)!, result)
 
   if (data.results.length === 0) {
     return (
@@ -180,9 +180,15 @@ export function OnePagerScreen() {
                 const rating = rateResult(result, context)
                 const change = judgedChange(data.results, result, context)
                 const unusable = unusableReason(result) != null
+                const same = data.results.filter((r) => r.testSlug === result.testSlug)
+                const newer = same.some((r) => r.performedAt > result.performedAt)
                 return (
                   <tr key={result.id} className="border-b border-line/50">
-                    <td className="py-1 pr-2">{pick(test?.name, locale) ?? result.testSlug}</td>
+                    <td className="py-1 pr-2">
+                      {pick(test?.name, locale) ?? result.testSlug}
+                      <span className="block text-[11px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
+                      {newer && <span className="block text-[11px] text-ink-muted" data-testid={`onepager-older-${result.testSlug}`}>{t('exclusion.shownOlder')}</span>}
+                    </td>
                     <td className="readout py-1 pr-2">
                       {formatResultValue(result, locale, data.profile.unitSystem)}
                       <OutdatedMark result={result} />
@@ -198,7 +204,7 @@ export function OnePagerScreen() {
                       {unusable
                         ? t('protocol.notComparableShort')
                         : change.verdict === 'first'
-                        ? t('onePager.noChange')
+                        ? t(same.length > 1 ? 'exclusion.firstComparable' : 'onePager.noChange')
                         : `${formatChange(result.testSlug, change, locale)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
                       {!unusable && change.verdict !== 'first' && <JudgedLimit result={result} judged={change} />}
                     </td>
@@ -214,6 +220,13 @@ export function OnePagerScreen() {
           <section className="mt-4" data-testid="onepager-excluded">
             <h2 className="label-tag">{t('exclusion.title')}</h2>
             <ExclusionLines excluded={excluded} />
+            <ul className="divide-y divide-line" data-testid="onepager-incomparable">
+              {left.filter((r) => r.score != null).map((r) => (
+                <li key={r.id} className="px-4 py-2 text-[12px]">
+                  {pick(getTest(r.testSlug)?.name, locale) ?? r.testSlug} · {formatDate(r.performedAt, locale)} · {t(`exclusion.why.${incomparableKind(r)}`)}
+                </li>
+              ))}
+            </ul>
             <WithoutValueList results={data.results} profile={data.profile} />
           </section>
         )}

@@ -8,7 +8,7 @@ import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { leadingMethod, methodKey } from '@/domain/groupStats'
 import { distanceNotStated, incomparableReason } from '@/domain/protocolMatch'
 import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
-import { nothingExcluded, unusableReason, type Excluded } from '@/domain/resultCoverage'
+import { exclude, nothingExcluded, unusableReason, type Excluded } from '@/domain/resultCoverage'
 
 /**
  * Athleten nebeneinander (§37, §38).
@@ -77,7 +77,8 @@ function latestFor(results: StoredResult[], slug: string): StoredResult | null {
   const forTest = results
     .filter((r) => r.testSlug === slug && r.score != null)
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
-  return forTest[0] ?? null
+  // Fehlt der jüngsten eine Pflichtangabe, zählt die jüngste gültige ältere – wie bei ganz entfallenen.
+  return forTest.find((r) => incomparableReason(r) == null) ?? forTest[0] ?? null
 }
 
 function daysBetween(a: string, b: string): number {
@@ -201,7 +202,7 @@ export function coverageOnTest(slug: string, athletes: StoredAthlete[]): { exclu
       if (latest.performedAt > since && (reason != null || isOutdatedProtocol(latest))) older++
       continue
     }
-    excluded[reason ?? (isOutdatedProtocol(latest) ? 'outdated' : 'method')]++
+    exclude(excluded, reason ?? (isOutdatedProtocol(latest) ? 'outdated' : 'method'), latest)
   }
   return { excluded, older }
 }

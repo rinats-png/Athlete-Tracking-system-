@@ -8,6 +8,10 @@
     "method": "{{count}} mesuré(s) autrement",
     "older": "{{count}} fois une mesure plus ancienne compte, la plus récente est écartée",
     "unused": "Mesuré, non pris en compte",
+    "incomparableBecause": "{{count}} non comparable(s) : {{reason}}",
+    "why": {"missingCondition": "Une consigne manque (charge, distance, etc.) ; elle peut être ajoutée", "unverifiable": "Une indication obligatoire manque, vérification impossible", "brickTotal": "Le temps total et le temps à vélo ne concordent pas", "fvUncertain": "Profil de saut : aucune erreur de mesure adaptée connue", "impossible": "Saisie impossible"},
+    "shownOlder": "Mesure plus ancienne ; une plus récente n’est pas prise en compte",
+    "firstComparable": "Première mesure comparable — une évolution apparaît à partir de la deuxième comparable.",
     "title": "Non pris en compte"
   },
   "evaluation": {

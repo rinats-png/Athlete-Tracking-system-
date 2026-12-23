@@ -4,7 +4,7 @@ import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { conditionValues, distanceNotStated, hasTransitions, incomparableReason, roundCount, statedMethod } from '@/domain/protocolMatch'
 import { variantKeyOf } from '@/domain/testVariants'
 import { comparableByProtocol } from '@/domain/protocolRevision'
-import { nothingExcluded, unusableReason, type Excluded } from '@/domain/resultCoverage'
+import { exclude, nothingExcluded, unusableReason, type Excluded } from '@/domain/resultCoverage'
 
 /**
  * Was eine Gruppe an einer Station gemessen hat.
@@ -96,9 +96,9 @@ export function groupStats(
   const excluded: Excluded = {
     ...nothingExcluded(),
     noValue,
-    incomparable: sameInstruction.filter((r) => incomparableReason(r) != null).length,
     outdated: hits.length - sameInstruction.length,
   }
+  for (const r of sameInstruction.filter((x) => incomparableReason(x) != null)) exclude(excluded, 'incomparable', r)
   excluded.method = sameInstruction.length - values.length - excluded.incomparable
 
   const empty: GroupStats = {

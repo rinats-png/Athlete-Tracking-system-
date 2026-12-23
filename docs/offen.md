@@ -24,7 +24,7 @@ Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvari
 | BW-9: Das Ergebnis nennt den Abstand der Erinnerung (eigener, sonst 42 Tage KYDON-Vorgabe, als nicht belegt benannt). Die 42 Tage selbst bleiben eine Festlegung ohne Quelle | Wissenschaft, später |
 | BW-7: Deutungen in den Testbeschreibungen am Ergebnis gestrichen oder umformuliert, von Wissenschaft 1 bestätigt (Deutsch; Englisch und Französisch durchgesehen, übrige Sprachen nicht) | erledigt |
 | Der 10-km-Satz «Nahe an der Schwelle über die volle Distanz» bleibt in der Sportart-Begründung (`src/data/sportRationale.ts`, frühere Entscheidung) | Fachperson |
-| R3-1/R3-2 und /fragen (Grund bei Sprungprofil und fehlender Angabe) behoben; Wochenbericht, Wirksamkeitsnachweis und Heatmap auf entfallene Ergebnisse nicht geprüft | Wissenschaft 1 |
+| R3-1/R3-2, R4-1 bis R4-5 und /fragen behoben, Gegenprüfung offen; Wochenbericht, Wirksamkeitsnachweis und Heatmap auf entfallene Ergebnisse nicht geprüft | Wissenschaft 1, Bewertung |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 
 ## Bewertungsarchitektur (Zweig `cloud/b-bewertung`, [Bericht](BEWERTUNGSARCHITEKTUR.md))

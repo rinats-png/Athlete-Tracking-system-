@@ -8,6 +8,10 @@
     "method": "{{count}} mätta på annat sätt",
     "older": "{{count}} gång(er) räknas en äldre mätning, den senaste tas inte med",
     "unused": "Mätt, tas inte med",
+    "incomparableBecause": "{{count}} ej jämförbara: {{reason}}",
+    "why": {"missingCondition": "En förutsättning saknas (belastning, sträcka e.d.); du kan lägga till den", "unverifiable": "En obligatorisk uppgift saknas och kan inte kontrolleras", "brickTotal": "Totaltiden och cykeltiden stämmer inte överens", "fvUncertain": "Hoppprofil: inget passande mätfel är känt", "impossible": "Inmatningen är inte möjlig"},
+    "shownOlder": "Äldre mätning; en nyare räknas inte med",
+    "firstComparable": "Första jämförbara mätningen — en förändring syns från den andra jämförbara.",
     "title": "Inte medräknade"
   },
   "evaluation": {

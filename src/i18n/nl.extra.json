@@ -8,6 +8,10 @@
     "method": "{{count}} anders gemeten",
     "older": "{{count}} keer telt een oudere meting; de nieuwste telt niet mee",
     "unused": "Gemeten, telt niet mee",
+    "incomparableBecause": "{{count}} niet vergelijkbaar: {{reason}}",
+    "why": {"missingCondition": "Een voorwaarde ontbreekt (last, afstand of iets dergelijks); je kunt die aanvullen", "unverifiable": "Een verplichte gegeven ontbreekt, niet te controleren", "brickTotal": "Totale tijd en fietstijd passen niet bij elkaar", "fvUncertain": "Sprongprofiel: geen passende meetfout bekend", "impossible": "Deze invoer kan niet"},
+    "shownOlder": "Oudere meting; een nieuwere telt niet mee",
+    "firstComparable": "Eerste vergelijkbare meting — een verandering is er vanaf de tweede vergelijkbare.",
     "title": "Niet meegeteld"
   },
   "evaluation": {

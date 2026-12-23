@@ -8,6 +8,10 @@
     "method": "{{count}} anders gemessen",
     "older": "{{count}}-mal zählt eine ältere Messung, die jüngste fliesst nicht ein",
     "unused": "Gemessen, fliesst nicht ein",
+    "incomparableBecause": "{{count}} nicht vergleichbar: {{reason}}",
+    "why": {"missingCondition": "Vorgabe fehlt (Last, Strecke o. Ä.), nachtragbar", "unverifiable": "Pflichtangabe fehlt, nicht nachprüfbar", "brickTotal": "Gesamtzeit und Radzeit passen nicht zusammen", "fvUncertain": "Sprungprofil: kein passender Messfehler bekannt", "impossible": "Eingabe nicht möglich"},
+    "shownOlder": "Ältere Messung; eine neuere fliesst nicht ein",
+    "firstComparable": "Erste vergleichbare Messung — eine Veränderung gibt es ab der zweiten vergleichbaren.",
     "title": "Nicht eingeflossen"
   },
   "evaluation": {

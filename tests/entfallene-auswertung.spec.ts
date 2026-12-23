@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
-import { compareOnAxes, coverageOnTest } from '../src/domain/groupCompare'
+import { compareOnAxes, compareOnTest, coverageOnTest } from '../src/domain/groupCompare'
 import { groupStats } from '../src/domain/groupStats'
 import { answer } from '../src/domain/askKydon'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
@@ -63,4 +63,40 @@ test('/fragen nennt beim Sprungprofil und bei fehlender Angabe den richtigen Gru
       }
     }
   }
+})
+
+// R4: je Grund sein Name, keine doppelte Zählung, «erste vergleichbare» und eine Regel für ältere Messungen.
+const sled = (id: string, day: string, values: Record<string, number>, score = values.durationSeconds) =>
+  ({ ...css(id, day, values, score), testSlug: 'sled_push', metrics: {} }) as StoredResult
+
+test('R4-2: fehlende Vorgabe, Sprungprofil und Koppeltest nennen je ihren Grund', () => {
+  const day = '2026-12-01'
+  const profil = (id: string) => ({ ...css(id, day, { pushOffCm: 40, sjHeight0Cm: 40, load1Kg: 20, sjHeight1Cm: 30 }, 26), testSlug: 'fv_profile_jump' }) as StoredResult
+  expect(groupStats([person('a', sled('a', day, { durationSeconds: 20 }))], 'sled_push', day).excluded.why).toEqual({ missingCondition: 1 })
+  expect(groupStats([person('b', profil('b'))], 'fv_profile_jump', day).excluded.why).toEqual({ fvUncertain: 1 })
+})
+
+test('R4-5: fehlt der jüngsten Messung eine Angabe, zählt die gültige ältere mit Hinweis', () => {
+  const team = [
+    person('a', sled('a1', '2026-10-01', { durationSeconds: 20, loadKg: 100 }), sled('a2', '2026-12-01', { durationSeconds: 18 })),
+    person('b', sled('b1', '2026-10-02', { durationSeconds: 21, loadKg: 100 })),
+  ]
+  expect(compareOnTest('sled_push', team)?.entries.map((e) => e.value)).toEqual([20, 21])
+  expect(coverageOnTest('sled_push', team)).toMatchObject({ older: 1, excluded: { incomparable: 0 } })
+})
+
+test('R4-1/R4-3/R4-4: Vergleich nennt jede Person einmal, der Einseiter «erste vergleichbare» mit Datum', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate((list) => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    s.athletes[0].results = list
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  }, [sled('o', '2026-10-01', { durationSeconds: 20, loadKg: 100 }), sled('n', '2026-12-01', { durationSeconds: 18 })])
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.goto('/einseiter', { waitUntil: 'domcontentloaded' })
+  const blatt = page.locator('article')
+  await expect(blatt).toContainText('Erste vergleichbare Messung')
+  await expect(page.getByTestId('onepager-older-sled_push')).toBeVisible()
+  await expect(page.getByTestId('onepager-incomparable')).toContainText(/Vorgabe fehlt/)
+  await expect(page.getByTestId('onepager-incomparable')).toContainText(/2026/)
 })

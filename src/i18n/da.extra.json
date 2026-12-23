@@ -8,6 +8,10 @@
     "method": "{{count}} målt på anden måde",
     "older": "{{count}} gang(e) tæller en ældre måling, den nyeste udelades",
     "unused": "Målt, tæller ikke med",
+    "incomparableBecause": "{{count}} ikke sammenlignelige: {{reason}}",
+    "why": {"missingCondition": "En forudsætning mangler (belastning, distance o.l.); du kan tilføje den", "unverifiable": "En obligatorisk oplysning mangler og kan ikke efterprøves", "brickTotal": "Totaltid og cykeltid passer ikke sammen", "fvUncertain": "Springprofil: ingen passende målefejl kendt", "impossible": "Indtastningen er ikke mulig"},
+    "shownOlder": "Ældre måling; en nyere tæller ikke med",
+    "firstComparable": "Første sammenlignelige måling — en ændring ses fra den anden sammenlignelige.",
     "title": "Ikke medregnet"
   },
   "evaluation": {

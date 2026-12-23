@@ -8,6 +8,10 @@
     "method": "{{count}} measured differently",
     "older": "{{count}} time(s) an older measurement counts, the latest is left out",
     "unused": "Measured, not included",
+    "incomparableBecause": "{{count}} not comparable: {{reason}}",
+    "why": {"missingCondition": "A setting is missing (load, distance or similar); you can add it", "unverifiable": "Required information is missing, cannot be checked", "brickTotal": "Total time and bike time do not fit together", "fvUncertain": "Jump profile: no suitable measurement error known", "impossible": "Entry not possible"},
+    "shownOlder": "Older measurement; a newer one is not included",
+    "firstComparable": "First comparable measurement — a change appears from the second comparable one.",
     "title": "Not included"
   },
   "evaluation": {
