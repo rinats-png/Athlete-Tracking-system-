@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp, ChevronRight, Clock, Flag, Gauge, Target, TrendingU
 import { Disclosure, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
-import { catchUpOccurrences, occurrences, openOccurrencesOn } from '@/domain/trainingBlock'
+import { catchUpOccurrences, occurrences, openOccurrencesOn } from '@/domain/blockDays'
 import { sessionThumbImage } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { DirectionNote } from '@/features/shared/DirectionNote'

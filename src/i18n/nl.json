@@ -1858,7 +1858,7 @@
   },
   "syncAttention": {
     "signedOut": "Je aanmelding is verlopen. Meten gaat door op dit apparaat; synchroniseren pas na opnieuw inloggen.",
-    "otherAccount": "De gegevens op dit apparaat horen bij een ander account en worden daarom niet gesynchroniseerd. Log in met dat account of leeg het apparaat in je profiel.",
+    "otherAccount": "De gegevens op dit apparaat horen bij een ander account. Je kunt ze bekijken, maar er niets in opslaan. Ze worden niet gesynchroniseerd.",
     "conflict": "Een item is op twee apparaten verschillend gewijzigd. Beide versies zijn bewaard — beslis in je profiel.",
     "signIn": "Opnieuw inloggen",
     "open": "Naar synchronisatie",
@@ -1866,7 +1866,9 @@
     "newerVersion": "In je account staan gegevens uit een nieuwere KYDON-versie. Die blijven onaangeroerd. Werk de app bij om ze hier te zien.",
     "plans": "Er lopen twee trainingsplannen tegelijk. Beide zijn bewaard — kies welk plan doorloopt.",
     "openPlans": "Naar de plannen",
-    "unsent": "Bij het wisselen van gegevens waren er items nog niet gesynchroniseerd. Ze zijn op dit apparaat bewaard."
+    "unsent": "Op dit apparaat staat een kopie met items die niet worden gesynchroniseerd.",
+    "storageFull": "Er is te weinig opslagruimte op dit apparaat om te synchroniseren. Hier gaat niets verloren, maar nieuwe items komen niet in je account. Maak in je profiel een back-up van je gegevens en maak ruimte vrij.",
+    "unsentDeleted": "Een atleet is op een ander apparaat verwijderd. Gegevens die alleen hier stonden, zijn op dit apparaat bewaard."
   },
   "quickStart": {
     "title": "Meteen beginnen — zonder plan",

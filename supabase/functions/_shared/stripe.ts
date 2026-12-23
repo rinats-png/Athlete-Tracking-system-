@@ -460,7 +460,7 @@ export function allowedOrigins(extra: string): Set<string> {
 export function corsFor(req: Request, origins: Set<string>): Record<string, string> {
   const origin = req.headers.get('Origin') ?? ''
   const headers: Record<string, string> = {
-    'Access-Control-Allow-Headers': 'authorization, content-type',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     Vary: 'Origin',
   }

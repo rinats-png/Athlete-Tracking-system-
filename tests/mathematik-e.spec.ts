@@ -13,7 +13,7 @@ import { METHOD_NOTES, notesFor, ROM_KIND } from '../src/data/mobility'
 import { customSession, removePick, type FreePick } from '../src/domain/freeSession'
 import { mislabelledEnduranceIds, parseActiveWorkout, planNote, shownNote, startWorkout } from '../src/domain/activeWorkout'
 import { catchUpOccurrences, putBlock } from '../src/domain/trainingBlock'
-import { LIST_OF, withdrawnLists } from '../src/domain/healthLists'
+import { LIST_OF, withdrawnLists } from '../src/domain/healthConsent'
 import { withAttendance } from '../src/domain/testDay'
 import { rowsWithFields } from '../src/domain/setLog'
 

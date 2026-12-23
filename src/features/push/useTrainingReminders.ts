@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { loadExtra } from '@/i18n'
 import { planMode } from '@/domain/planMode'
-import { PUSH_CHANGED, pushFlag, syncPushTraining } from '@/lib/push'
+import { PUSH_CHANGED, pushFlag, syncPushTraining } from '@/lib/pushDevice'
 import { localInstant, localNow, localNotifyState, showLocalNotification } from '@/lib/trainingReminders'
 import { useAppData } from '@/lib/store/AppDataProvider'
 
@@ -25,7 +25,9 @@ const LOCAL_WINDOW_MS = 24 * 3_600_000
  */
 export function useTrainingReminders(): void {
   const { t } = useTranslation()
-  const { trainingBlocks } = useAppData()
+  const { trainingBlocks, mode } = useAppData()
+  // Die Beispieldaten erinnern niemanden und ersetzen nicht, was der Server vom eigenen Plan weiss.
+  const demo = mode === 'demo'
   const block = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' ? null : trainingBlocks.find((b) => b.status === 'active') ?? null
   // Alle fünf Minuten neu rechnen: eine verstrichene Erinnerung fällt heraus, die nächste rückt nach.
   const [tick, setTick] = useState(() => localNow())
@@ -41,6 +43,7 @@ export function useTrainingReminders(): void {
 
   const sent = useRef<string | null>(null)
   useEffect(() => {
+    if (demo) return
     const push = pushFlag()
     if (!block?.reminder) {
       // Erinnerung aus oder kein Block: was beim Server lag, wird gelöscht (einmal).
@@ -81,5 +84,5 @@ export function useTrainingReminders(): void {
       alive = false
       timers.forEach((id) => window.clearTimeout(id))
     }
-  }, [block, tick, t])
+  }, [demo, block, tick, t])
 }

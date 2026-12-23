@@ -710,7 +710,6 @@
     "export": "Exporteren",
     "import": "Importeren",
     "importFailed": "Het bestand kon niet worden gelezen.",
-    "loadDemo": "Demodata laden",
     "reset": "Alle gegevens verwijderen",
     "resetWhat": "Metingen, profielen en instellingen verdwijnen van dit apparaat. Bewaar eerst wat je wilt houden.",
     "resetConfirm": "Werkelijk alles verwijderen?",
@@ -1290,7 +1289,18 @@
       "withdraw": "Intrekken",
       "confirm": "Daarmee worden {{count}} gegevens van deze categorie definitief verwijderd. De export vooraf is je enige kopie.",
       "confirmYes": "Intrekken en verwijderen",
-      "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw zin — zonder die zin verlaat er niets dit apparaat. Je export bevat ze volledig."
+      "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw zin — zonder die zin verlaat er niets dit apparaat. Je export bevat ze volledig.",
+      "open": {
+        "state": "Onduidelijk of ze nog geldt",
+        "question": "De app weet niet of deze toestemming nog geldt: er was een intrekking op een ander apparaat, een nieuwe zin, een stand uit een bestand, of de gegevens ontbreken op dit apparaat. Tot jij het zegt, wordt er niets van getoond, overgedragen of gedeeld.",
+        "count": "{{category}}, betrokken gegevens op dit apparaat: {{count}}. ‘Nee’ verwijdert ze definitief.",
+        "none": "Op dit apparaat staan daarover geen gegevens.",
+        "keep": "Ja, ze geldt",
+        "drop": "Nee, verwijderen",
+        "no": "Nee",
+        "missing_one": "In je account staat hierover nog {{count}} gegeven dat hier ontbreekt. ‘Nee’ verwijdert het definitief.",
+        "missing_other": "In je account staan hierover nog {{count}} gegevens die hier ontbreken. ‘Nee’ verwijdert ze definitief."
+      }
     },
     "categories": {
       "lab": "Laboratoriumwaarden",
@@ -1526,7 +1536,7 @@
     "share": {
       "title": "Delen met een trainer",
       "subtitle": "Per categorie, één voor één, altijd in te trekken.",
-      "intro": "Delen is een afschrift van de stand van vandaag, versleuteld voor precies die trainer. Nieuwe items bereiken hem pas als je het ververst.",
+      "intro": "Delen is een afschrift van de stand van vandaag, versleuteld voor precies die trainer. Nieuwe items bereiken hem pas als je het ververst. Verwijder je een item, dan verdwijnt het ook uit het afschrift.",
       "checking": "Wordt gecontroleerd …",
       "locked": "Voer eerst je zin in. Zonder die zin kan de app niets versleutelen dat een ander kan openen.",
       "noCoach": "Geen trainersaccount gekoppeld. Delen gaat alleen naar iemand met wie je gekoppeld bent.",
@@ -1546,8 +1556,16 @@
         "not_signed_in": "Niet ingelogd.",
         "no_envelope": "Je sleutelpaar kon niet worden aangemaakt.",
         "no_coach_key": "De sleutel van deze trainer is niet bereikbaar.",
-        "failed": "Dat is niet gelukt."
-      }
+        "failed": "Dat is niet gelukt.",
+        "changed": "De toestemming voor deze categorie is gewijzigd, misschien op een ander apparaat. Er is niets gedeeld."
+      },
+      "someCoach": "een trainersaccount",
+      "ended": "{{category}} aan {{coach}}: de app heeft dit delen ingetrokken, omdat onduidelijk is of de toestemming erachter nog geldt.",
+      "endedEntry": "{{category}} aan {{coach}}: je hebt een item verwijderd. De app kon het niet afzonderlijk uit het afschrift halen en heeft daarom het hele delen ingetrokken.",
+      "endedAgain": "Je kunt opnieuw delen.",
+      "endedSeen": "Begrepen",
+      "elsewhere": "Ander gedeeld materiaal van dit account",
+      "unknownPerson": "Persoon niet op dit apparaat"
     },
     "shared": {
       "eyebrow": "Trainersgedeelte",
@@ -1560,6 +1578,24 @@
       "unreadable": "Deze deling hoort bij een eerder sleutelpaar en kan niet meer worden geopend. De sporter moet hem opnieuw geven.",
       "takenAt": "Afschrift van {{date}}",
       "reload": "Opnieuw laden"
+    },
+    "entries": {
+      "title": "Jouw invoer",
+      "closed": "Je kunt die altijd bekijken, exporteren en verwijderen.",
+      "open": "Losse dagen bekijken en verwijderen."
+    },
+    "missing": {
+      "title_one": "Op dit apparaat ontbreekt {{count}} gegeven dat nog in je account staat.",
+      "title_other": "Op dit apparaat ontbreken {{count}} gegevens die nog in je account staan.",
+      "why": "Misschien heb je hier iets verwijderd voordat de app werd bijgewerkt: de vorige versie heeft dat niet aan je account doorgegeven. Tot je antwoordt, blijft alles in je account, verschijnt het hier niet en gaat het vanaf dit apparaat naar niemand. ‘Definitief verwijderen’ geldt op alle apparaten. Bij twijfel: herstellen en daarna één voor één verwijderen.",
+      "unsure_one": "{{count}} gegeven is door een ander apparaat geüpload na de laatste synchronisatie hier. Het kan nieuw zijn en is daarom niet aangevinkt.",
+      "unsure_other": "{{count}} gegevens zijn door een ander apparaat geüpload na de laatste synchronisatie hier. Ze kunnen nieuw zijn en zijn daarom niet aangevinkt.",
+      "each": "Eén voor één bekijken en kiezen",
+      "hint": "‘Definitief verwijderen’ verwijdert de aangevinkte gegevens op alle apparaten, de rest komt terug.",
+      "uploaded": "geüpload op {{date}}",
+      "alike": "{{count}} gegevens die hier niet van elkaar te onderscheiden zijn. Ze zijn daarom niet aangevinkt en alleen samen te kiezen.",
+      "restore": "Herstellen",
+      "drop": "Definitief verwijderen"
     }
   },
   "peak": {
@@ -3011,7 +3047,8 @@
       "no_time": "zonder tijdstempels; de duur valt niet te bepalen",
       "out_of_range": "onwaarschijnlijke starttijd (voor 2000 of in de toekomst)",
       "unsafe_xml": "bevat declaraties die om veiligheidsredenen niet worden gelezen"
-    }
+    },
+    "notTaken": "Niet overgenomen. De melding op deze pagina zegt wat ermee is gebeurd."
   },
   "coachToday": {
     "eyebrow": "Teamoverzicht",
@@ -4829,7 +4866,8 @@
       "offline_one": "Offline: één wijziging wacht op dit apparaat",
       "offline_other": "Offline: {{count}} wijzigingen wachten op dit apparaat",
       "conflicts_one": "Eén item vraagt om je beslissing",
-      "conflicts_other": "{{count}} items vragen om je beslissing"
+      "conflicts_other": "{{count}} items vragen om je beslissing",
+      "removal": "Je intrekking is nog niet helemaal verwerkt"
     },
     "unsent_one": "Op {{date}} is dit apparaat overgegaan op andere gegevens. Eén item was nog niet gesynchroniseerd. Het staat alleen hier: sla het op als bestand, dan kan het in de vorige gegevens worden geïmporteerd.",
     "unsent_other": "Op {{date}} is dit apparaat overgegaan op andere gegevens. {{count}} items waren nog niet gesynchroniseerd. Ze staan alleen hier: sla ze op als bestand, dan kunnen ze in de vorige gegevens worden geïmporteerd.",
@@ -4837,7 +4875,43 @@
     "unsentDrop": "Verwijderen",
     "unsentAsk": "Echt verwijderen? Dit kan niet ongedaan worden gemaakt.",
     "unsentDropNow": "Definitief verwijderen",
-    "unsentFailed": "De opgeslagen kopie kon niet worden gelezen."
+    "unsentFailed": "De opgeslagen kopie kon niet worden gelezen.",
+    "unsentUnknown_one": "Op dit apparaat stond een kopie van {{date}} met één item. Het is niet bekend bij welk account die hoort. Daarom is de kopie niet overgenomen en wordt die niet gesynchroniseerd. Is die van jou, sla de kopie dan op als bestand en importeer die in je profiel.",
+    "unsentUnknown_other": "Op dit apparaat stond een kopie van {{date}} met {{count}} items. Het is niet bekend bij welk account die hoort. Daarom is de kopie niet overgenomen en wordt die niet gesynchroniseerd. Is die van jou, sla de kopie dan op als bestand en importeer die in je profiel.",
+    "foreign": {
+      "window": "Dit venster staat nog open voor het vorige account, maar inmiddels is een ander account ingelogd. Daarom is de inhoud afgedekt. Een begonnen invoer staat er nog achter en komt terug zodra het vorige account inlogt. Die gaat verloren als je op ‘Opnieuw laden’ tikt.",
+      "hidden": "Gezondheidsgegevens en gegevens over welbevinden in dit bestand toont de app alleen aan het account waar het bij hoort.",
+      "begin": "Eigen gegevens beginnen",
+      "beginHint": "De huidige gegevens blijven als kopie voor hun account op dit apparaat staan.",
+      "copies": "Naar je kopieën",
+      "reload": "Opnieuw laden",
+      "kept": "Niet in deze gegevens opgeslagen. Je invoer staat als kopie op dit apparaat. Je vindt die in je profiel bij de synchronisatie.",
+      "lost": "Niet opgeslagen, ook niet als kopie. Laat deze pagina open en noteer de waarde.",
+      "blocked": "Niets gewijzigd: deze gegevens horen bij een ander account.",
+      "failed": "Van de huidige gegevens kon geen kopie worden gemaakt. Er is niets gewijzigd. Maak ruimte vrij op het apparaat en probeer het opnieuw.",
+      "accountStays": "Op dit apparaat staan ook gegevens van een ander account. Die blijven hier ongewijzigd.",
+      "wipeTakes": "Op dit apparaat staan ook gegevens van een ander account. Die worden ook verwijderd, ook wat nog niet is gesynchroniseerd."
+    },
+    "gone": {
+      "shown": "‘{{name}}’ staat niet meer in je gegevens, bijvoorbeeld omdat deze persoon op een ander apparaat is verwijderd. Wat je hier nog invoert, komt bij niemand anders terecht. Het blijft als kopie op dit apparaat staan.",
+      "unnamed": "Deze persoon",
+      "absent": "De invoer voor {{names}} hoort bij niemand meer in je gegevens.",
+      "unsure": "Het is niet meer te zien voor wie deze invoer was. Kijk wie er gekozen is, tik op ‘Verder’ en voer het daar opnieuw in.",
+      "blocked": "Niets gewijzigd: deze persoon staat niet meer in je gegevens.",
+      "next": "Verder met {{name}}",
+      "go": "Verder",
+      "unit": "De lopende training is begonnen voordat de gegevens van je account op dit apparaat stonden. Kijk wie er gekozen is en tik op ‘Verder’: dan hoort ze bij die persoon."
+    },
+    "unsentStore": "Op {{date}} is op dit apparaat een ander account begonnen. Sindsdien staan je gegevens hier als kopie, items: {{count}}. Wat al gesynchroniseerd was, komt terug uit je account. Sla de kopie voor al het andere op als bestand en importeer die in je profiel.",
+    "unsentEntered": "Ingevoerd op {{date}}, toen dit apparaat niets kon opslaan omdat de gegevens bij een ander account hoorden. Items: {{count}}. Ze staan alleen hier: sla ze op als bestand en importeer ze in je eigen gegevens.",
+    "unsentGone": "Ingevoerd op {{date}} voor een persoon die niet meer in je gegevens stond. Items: {{count}}. Ze staan alleen hier: sla ze op als bestand en importeer ze in je profiel als je ze wilt bewaren.",
+    "removalOpen": "In je account kunnen nog gezondheidsgerelateerde gegevens staan. KYDON verwijdert ze bij de volgende synchronisatie en blijft het proberen tot de server het bevestigt.",
+    "removalTeam": "In je eigen account kunnen nog gezondheidsgerelateerde gegevens staan. KYDON verwijdert ze zodra dit apparaat weer met je eigen gegevens werkt in plaats van die van je team.",
+    "unsentDeleted_one": "{{name}} is op een ander apparaat verwijderd en op {{date}} ook hier. Eén item stond alleen op dit apparaat. Sla het op als bestand als je het wilt bewaren.",
+    "unsentDeleted_other": "{{name}} is op een ander apparaat verwijderd en op {{date}} ook hier. {{count}} items stonden alleen op dit apparaat. Sla ze op als bestand als je ze wilt bewaren.",
+    "unsentFor": "Voor: {{names}}",
+    "unsentForMore_one": "Voor: {{names}} en nog één persoon",
+    "unsentForMore_other": "Voor: {{names}} en nog {{count}} personen"
   },
   "sensitiveConsent": {
     "title": "Gezondheidsgerelateerde gegevens synchroniseren",
@@ -5281,7 +5355,10 @@
       "close": "Melding sluiten",
       "note": "Automatisch opgeslagen: na 3 uur zonder invoer beëindigd, tijd tot de laatste invoer.",
       "bodyPlanned": "Langer dan 3 uur gepland: pas na de geplande duur plus 1 uur zonder invoer beëindigd en met {{min}} min in het trainingslog opgeslagen – de tijd tot de geplande duur is aangenomen, controleer dit. De inspanning ontbreekt – vul die daar aan, dan telt de training mee in de belasting.",
-      "notePlanned": "Automatisch opgeslagen: gepland {{min}} min, na de geplande duur plus 1 uur zonder invoer beëindigd; tijd tot de geplande duur aangenomen – controleer dit."
+      "notePlanned": "Automatisch opgeslagen: gepland {{min}} min, na de geplande duur plus 1 uur zonder invoer beëindigd; tijd tot de geplande duur aangenomen – controleer dit.",
+      "emptyTitle": "Training beëindigd: {{title}}",
+      "emptyBody": "Er was nog niets om op te slaan: geen set en minder dan een minuut.",
+      "deleted": "De persoon voor wie de training is gestart, is verwijderd."
     },
     "say": {
       "restOver": "Pauze voorbij"
@@ -7341,6 +7418,11 @@
       "save": "Wachtwoord opslaan",
       "expired": "Deze link is verlopen of al gebruikt. Vraag via ‘Wachtwoord vergeten?’ op het inlogscherm een nieuwe aan.",
       "samePassword": "Het nieuwe wachtwoord moet verschillen van het vorige."
+    },
+    "deleteUnclear": {
+      "body": "De app weet niet of je account al is verwijderd: het antwoord van de server kwam niet aan. Probeer het opnieuw of meld je opnieuw aan. Lukt geen van beide meer, dan bestaat het account waarschijnlijk niet meer. Dan kun je alles wat erbij hoort van dit apparaat verwijderen.",
+      "wipe": "Gegevens van dit account van het apparaat verwijderen",
+      "warning": "Wat alleen op dit apparaat staat, is daarna definitief weg. Bestaat het account toch nog, dan blijft het bestaan en word je hier afgemeld."
     }
   },
   "nutrition": {
@@ -7432,5 +7514,9 @@
   },
   "tests": {
     "fromAttempts": "Berekend uit de pogingen."
+  },
+  "push": {
+    "offer": "Push staat uit op dit apparaat sinds je je hier hebt afgemeld. Je kunt het later ook inschakelen onder „Herinneringen”.",
+    "offerLater": "Niet nu"
   }
 }

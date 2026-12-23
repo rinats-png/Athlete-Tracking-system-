@@ -710,7 +710,6 @@
     "export": "Exportar",
     "import": "Importar",
     "importFailed": "El archivo no pudo leerse.",
-    "loadDemo": "Cargar datos de demo",
     "reset": "Borrar todos los datos",
     "resetWhat": "Las mediciones, los perfiles y los ajustes desaparecen de este dispositivo. Guarda antes lo que quieras conservar.",
     "resetConfirm": "¿Borrar todo de verdad?",
@@ -1290,7 +1289,18 @@
       "withdraw": "Retirar",
       "confirm": "Con esto se borran definitivamente {{count}} entradas de esta categoría. Exportar antes es tu única copia.",
       "confirmYes": "Retirar y borrar",
-      "local": "Estos datos se quedan en tu dispositivo. Solo llegan a la copia de seguridad cifrados de extremo a extremo con tu frase: sin la frase nada sale de este dispositivo. Tu exportación los contiene por completo."
+      "local": "Estos datos se quedan en tu dispositivo. Solo llegan a la copia de seguridad cifrados de extremo a extremo con tu frase: sin la frase nada sale de este dispositivo. Tu exportación los contiene por completo.",
+      "open": {
+        "state": "No está claro si sigue vigente",
+        "question": "La aplicación no sabe si este consentimiento sigue vigente: hubo una retirada en otro dispositivo, una frase nueva, datos de un archivo, o sus entradas faltan en este dispositivo. Hasta que lo digas, nada de ello se muestra, se transfiere ni se comparte.",
+        "count": "{{category}}, entradas afectadas en este dispositivo: {{count}}. «No» las borra definitivamente.",
+        "none": "En este dispositivo no hay entradas al respecto.",
+        "keep": "Sí, sigue vigente",
+        "drop": "No, borrar",
+        "no": "No",
+        "missing_one": "En tu cuenta queda {{count}} entrada al respecto que falta aquí. «No» la borra definitivamente.",
+        "missing_other": "En tu cuenta quedan {{count}} entradas al respecto que faltan aquí. «No» las borra definitivamente."
+      }
     },
     "categories": {
       "lab": "Valores de laboratorio",
@@ -1526,7 +1536,7 @@
     "share": {
       "title": "Compartir con un entrenador",
       "subtitle": "Por categoría, una a una, revocable en cualquier momento.",
-      "intro": "Compartir es una copia del estado de hoy, cifrada para ese entrenador concreto. Las entradas nuevas le llegan solo cuando la actualizas.",
+      "intro": "Compartir es una copia del estado de hoy, cifrada para ese entrenador concreto. Las entradas nuevas le llegan solo cuando la actualizas. Si borras una entrada, también desaparece de la copia.",
       "checking": "Comprobando …",
       "locked": "Introduce primero tu frase. Sin ella la app no puede cifrar nada que otra persona pueda abrir.",
       "noCoach": "No hay ninguna cuenta de entrenador vinculada. Solo se comparte con alguien con quien estás vinculado.",
@@ -1546,8 +1556,16 @@
         "not_signed_in": "No has iniciado sesión.",
         "no_envelope": "No se pudo crear tu par de claves.",
         "no_coach_key": "La clave de este entrenador no está disponible.",
-        "failed": "No ha funcionado."
-      }
+        "failed": "No ha funcionado.",
+        "changed": "El consentimiento para esta categoría ha cambiado, quizá en otro dispositivo. No se ha compartido nada."
+      },
+      "someCoach": "una cuenta de entrenador",
+      "ended": "{{category}} a {{coach}}: la aplicación ha retirado esta copia compartida porque no está claro si el consentimiento correspondiente sigue vigente.",
+      "endedEntry": "{{category}} a {{coach}}: has borrado una entrada. La aplicación no pudo quitarla por separado de la copia y por eso ha retirado toda la copia compartida.",
+      "endedAgain": "Puedes volver a compartirla.",
+      "endedSeen": "Entendido",
+      "elsewhere": "Otras copias compartidas desde esta cuenta",
+      "unknownPerson": "La persona no está en este dispositivo"
     },
     "shared": {
       "eyebrow": "Área de entrenador",
@@ -1560,6 +1578,24 @@
       "unreadable": "Este compartido pertenece a un par de claves anterior y ya no se puede abrir. El atleta tiene que concederlo de nuevo.",
       "takenAt": "Copia del {{date}}",
       "reload": "Recargar"
+    },
+    "entries": {
+      "title": "Tus registros",
+      "closed": "Siempre puedes verlos, exportarlos y eliminarlos.",
+      "open": "Ver y eliminar días sueltos."
+    },
+    "missing": {
+      "title_one": "En este dispositivo falta {{count}} entrada que sigue en tu cuenta.",
+      "title_other": "En este dispositivo faltan {{count}} entradas que siguen en tu cuenta.",
+      "why": "Quizá borraste algo aquí antes de que se actualizara la aplicación: la versión anterior no se lo comunicó a tu cuenta. Hasta que respondas, todo permanece en tu cuenta, no aparece aquí y no se envía a nadie desde este dispositivo. «Borrar definitivamente» vale para todos los dispositivos. En caso de duda: restaura y luego borra las entradas una por una.",
+      "unsure_one": "Otro dispositivo subió {{count}} entrada después de la última sincronización aquí. Puede ser nueva y por eso no está marcada.",
+      "unsure_other": "Otro dispositivo subió {{count}} entradas después de la última sincronización aquí. Pueden ser nuevas y por eso no están marcadas.",
+      "each": "Ver y elegir una por una",
+      "hint": "«Borrar definitivamente» borra las entradas marcadas en todos los dispositivos; las demás vuelven.",
+      "uploaded": "subida el {{date}}",
+      "alike": "{{count}} entradas que aquí no se pueden distinguir. Por eso no están marcadas y solo se pueden elegir juntas.",
+      "restore": "Restaurar",
+      "drop": "Borrar definitivamente"
     }
   },
   "peak": {
@@ -3011,7 +3047,8 @@
       "no_time": "sin marcas de tiempo; no se puede determinar la duración",
       "out_of_range": "hora de inicio inverosímil (antes de 2000 o en el futuro)",
       "unsafe_xml": "contiene declaraciones que no se leen por motivos de seguridad"
-    }
+    },
+    "notTaken": "No importado. El aviso de esta página indica qué ha pasado con los datos."
   },
   "coachToday": {
     "eyebrow": "Resumen del equipo",
@@ -4829,7 +4866,8 @@
       "offline_one": "Sin conexión: un cambio espera en este dispositivo",
       "offline_other": "Sin conexión: {{count}} cambios esperan en este dispositivo",
       "conflicts_one": "Una entrada necesita tu decisión",
-      "conflicts_other": "{{count}} entradas necesitan tu decisión"
+      "conflicts_other": "{{count}} entradas necesitan tu decisión",
+      "removal": "Tu revocación aún no se ha aplicado del todo"
     },
     "unsent_one": "El {{date}} este dispositivo cambió a otros datos. Una entrada aún no se había sincronizado. Solo está aquí: guárdala como archivo para poder importarla en los datos anteriores.",
     "unsent_other": "El {{date}} este dispositivo cambió a otros datos. {{count}} entradas aún no se habían sincronizado. Solo están aquí: guárdalas como archivo para poder importarlas en los datos anteriores.",
@@ -4837,7 +4875,43 @@
     "unsentDrop": "Descartar",
     "unsentAsk": "¿Descartar de verdad? No se puede deshacer.",
     "unsentDropNow": "Descartar definitivamente",
-    "unsentFailed": "No se pudo leer la copia guardada."
+    "unsentFailed": "No se pudo leer la copia guardada.",
+    "unsentUnknown_one": "Este dispositivo tenía una copia del {{date}} con una entrada. No se sabe a qué cuenta pertenece, así que no se ha usado ni se sincroniza. Si es tuya, guárdala como archivo e impórtala en tu perfil.",
+    "unsentUnknown_other": "Este dispositivo tenía una copia del {{date}} con {{count}} entradas. No se sabe a qué cuenta pertenece, así que no se ha usado ni se sincroniza. Si es tuya, guárdala como archivo e impórtala en tu perfil.",
+    "foreign": {
+      "window": "Esta ventana sigue abierta con la cuenta anterior, pero ahora hay otra cuenta con la sesión iniciada. Por eso su contenido está tapado. Una entrada empezada sigue detrás y vuelve a aparecer en cuanto la cuenta anterior inicie sesión. Se pierde si tocas «Volver a cargar».",
+      "hidden": "La app muestra los datos de salud y bienestar de estos registros solo a la cuenta a la que pertenecen.",
+      "begin": "Empezar tus propios datos",
+      "beginHint": "Los datos actuales se quedan en este dispositivo como copia para su cuenta.",
+      "copies": "Ver tus copias",
+      "reload": "Volver a cargar",
+      "kept": "No se ha guardado en estos datos. Tu entrada está en una copia en este dispositivo. La encontrarás en tu perfil, en la sección de sincronización.",
+      "lost": "No se ha guardado, tampoco como copia. Deja esta página abierta y anota el valor.",
+      "blocked": "Sin cambios: estos datos pertenecen a otra cuenta.",
+      "failed": "No se ha podido hacer una copia de los datos actuales. No se ha cambiado nada. Libera espacio en el dispositivo e inténtalo de nuevo.",
+      "accountStays": "En este dispositivo también hay datos de otra cuenta. Se quedan aquí sin cambios.",
+      "wipeTakes": "En este dispositivo también hay datos de otra cuenta. También se eliminan, incluso lo que aún no se ha sincronizado."
+    },
+    "gone": {
+      "shown": "«{{name}}» ya no está en tus datos, por ejemplo porque se eliminó en otro dispositivo. Lo que registres aquí no se asigna a nadie más. Se queda en una copia en este dispositivo.",
+      "unnamed": "Esta persona",
+      "absent": "La entrada de {{names}} ya no corresponde a nadie en tus datos.",
+      "unsure": "Ya no se puede saber para quién era esta entrada. Comprueba quién está seleccionado, toca «Continuar» y vuelve a registrarla.",
+      "blocked": "Sin cambios: esta persona ya no está en tus datos.",
+      "next": "Continuar con {{name}}",
+      "go": "Continuar",
+      "unit": "La sesión en curso empezó antes de que llegaran a este dispositivo los datos de tu cuenta. Comprueba quién está seleccionado y toca «Continuar»: entonces será de esa persona."
+    },
+    "unsentStore": "El {{date}} empezó otra cuenta en este dispositivo. Desde entonces tus datos están aquí como copia, entradas: {{count}}. Lo que ya estaba sincronizado vuelve desde tu cuenta. Para lo demás, guarda la copia como archivo e impórtala en tu perfil.",
+    "unsentEntered": "Registrado el {{date}}, cuando este dispositivo no podía guardar nada porque los datos pertenecían a otra cuenta. Entradas: {{count}}. Solo están aquí: guárdalas como archivo e impórtalas en tus propios datos.",
+    "unsentGone": "Registrado el {{date}} para una persona que ya no estaba en tus datos. Entradas: {{count}}. Solo están aquí: guárdalas como archivo e impórtalas en tu perfil si quieres conservarlas.",
+    "removalOpen": "En tu cuenta puede haber todavía datos relacionados con la salud. KYDON los elimina en la próxima sincronización y sigue intentándolo hasta que el servidor lo confirme.",
+    "removalTeam": "En tu propia cuenta puede haber todavía datos relacionados con la salud. KYDON los elimina en cuanto este dispositivo vuelva a trabajar con tus propios datos y no con los de tu equipo.",
+    "unsentDeleted_one": "{{name}} se eliminó en otro dispositivo y se quitó de aquí el {{date}}. Una entrada solo estaba en este dispositivo. Guárdala como archivo si quieres conservarla.",
+    "unsentDeleted_other": "{{name}} se eliminó en otro dispositivo y se quitó de aquí el {{date}}. {{count}} entradas solo estaban en este dispositivo. Guárdalas como archivo si quieres conservarlas.",
+    "unsentFor": "Para: {{names}}",
+    "unsentForMore_one": "Para: {{names}} y una persona más",
+    "unsentForMore_other": "Para: {{names}} y {{count}} personas más"
   },
   "sensitiveConsent": {
     "title": "Sincronizar datos relacionados con la salud",
@@ -5281,7 +5355,10 @@
       "close": "Cerrar aviso",
       "note": "Guardada automáticamente: terminada tras 3 horas sin entradas, tiempo hasta la última entrada.",
       "bodyPlanned": "Planificada para más de 3 horas: finalizada solo tras la duración prevista más 1 hora sin entradas y guardada en el registro de entrenamiento con {{min}} min; el tiempo hasta la duración prevista es supuesto, revísalo. Falta el esfuerzo: añádelo allí y la sesión contará en la carga.",
-      "notePlanned": "Guardada automáticamente: prevista {{min}} min, finalizada tras la duración prevista más 1 hora sin entradas; tiempo hasta la duración prevista supuesto, revísalo."
+      "notePlanned": "Guardada automáticamente: prevista {{min}} min, finalizada tras la duración prevista más 1 hora sin entradas; tiempo hasta la duración prevista supuesto, revísalo.",
+      "emptyTitle": "Sesión terminada: {{title}}",
+      "emptyBody": "Aún no había nada que guardar: ninguna serie y menos de un minuto.",
+      "deleted": "Se ha eliminado a la persona con la que empezó."
     },
     "say": {
       "restOver": "Se acabó el descanso"
@@ -7341,6 +7418,11 @@
       "save": "Guardar contraseña",
       "expired": "Este enlace ha caducado o ya se ha utilizado. Solicita uno nuevo con «¿Has olvidado la contraseña?» en la pantalla de inicio de sesión.",
       "samePassword": "La nueva contraseña debe ser distinta de la anterior."
+    },
+    "deleteUnclear": {
+      "body": "La aplicación no sabe si tu cuenta ya se ha eliminado: la respuesta del servidor no llegó. Inténtalo de nuevo o vuelve a iniciar sesión. Si ya no funciona ninguna de las dos cosas, probablemente la cuenta ya no existe. Entonces puedes quitar de este dispositivo todo lo que le pertenece.",
+      "wipe": "Quitar del dispositivo los datos de esta cuenta",
+      "warning": "Lo que solo está en este dispositivo se pierde definitivamente. Si la cuenta todavía existe, se mantiene y aquí se cierra la sesión."
     }
   },
   "nutrition": {
@@ -7432,5 +7514,9 @@
   },
   "tests": {
     "fromAttempts": "Calculado a partir de los intentos."
+  },
+  "push": {
+    "offer": "El push está desactivado en este dispositivo desde que cerraste la sesión aquí. También puedes activarlo más tarde en «Recordatorios».",
+    "offerLater": "Ahora no"
   }
 }

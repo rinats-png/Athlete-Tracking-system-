@@ -1,10 +1,13 @@
-import { getSupabase, isSupabaseConfigured } from './client'
+import { CLIENT_INFO, getSupabase, isSupabaseConfigured, supabaseConfig } from './client'
 import { meansSignedOut } from './authError'
-import { leaveSession, storedUser } from './session'
+import { accountExists, accountSeen, noteDeletion, unclearDeletion } from './deletionNote'
+import { mayLeave } from './outgoing'
+import { leaveSession, storedToken, storedUser } from './session'
 import { noteFailure, noteSuccess, remainingDelayMs } from './throttle'
 import { trackEvent } from '@/lib/analytics'
 import { clearBillingState } from '@/lib/billing'
 import { clearCoachStatus } from '@/lib/coachStatus'
+import { leavePush, pushRowGone } from '@/lib/pushDevice'
 
 /**
  * Anmeldung gegen das Projekt.
@@ -167,6 +170,7 @@ export async function signIn(email: string, password: string): Promise<AuthOutco
     return { ok: false, user: null, reason }
   }
   noteSuccess()
+  accountExists(data.user?.id)
   trackEvent('login')
   return { ok: true, user: asUser(data.user), reason: null }
 }
@@ -180,14 +184,33 @@ export async function signIn(email: string, password: string): Promise<AuthOutco
  * kommt — und schlüge dieser erste Abruf fehl, bliebe es dabei. Der Bestand
  * (Messwerte) bleibt dagegen liegen; das regelt die Besitzermarke des
  * Abgleichs (`kydon.sync.user`), nicht diese Funktion.
+ *
+ * Push endet mit: sonst läse der Nächste an diesem Gerät die Nachrichten des
+ * vorigen Kontos. Darauf gewartet wird nicht (`lib/push.ts`).
  */
 export async function signOut(): Promise<void> {
   trackEvent('logout')
+  leavePushRow(leavePush())
   clearBillingState()
   clearCoachStatus()
   leaveSession()
   const supabase = await getSupabase()
   await supabase?.auth.signOut()
+}
+
+/**
+ * Die Push-Adresse dieses Geräts am Server löschen, nebenher und mit der
+ * Sitzung, die gerade endet: über den Client ginge es nicht mehr, der hat sie
+ * dann schon abgelegt. `keepalive` lässt die Anfrage das Neuladen überstehen.
+ * Kommt sie nicht an, holt es die nächste Anmeldung dieses Kontos nach.
+ */
+function leavePushRow(row: ReturnType<typeof leavePush>): void {
+  const config = supabaseConfig()
+  if (!row || !config || storedUser()?.id !== row.user) return
+  const headers = { ...CLIENT_INFO, apikey: config.publishableKey, authorization: `Bearer ${storedToken() ?? ''}` }
+  void fetch(`${config.url}/rest/v1/push_subscriptions?endpoint=eq.${encodeURIComponent(row.endpoint)}`, { method: 'DELETE', headers, keepalive: true })
+    .then((answer) => answer.ok && pushRowGone(row.user, row.endpoint))
+    .catch(() => undefined)
 }
 
 /**
@@ -199,6 +222,7 @@ export async function currentUser(): Promise<AuthUser | null> {
     const supabase = await getSupabase()
     if (!supabase) return null
     const { data, error } = await supabase.auth.getUser()
+    if (data.user) accountSeen(data.user.id)
     if (data.user || meansSignedOut(error)) return asUser(data.user)
     return storedUser()
   } catch {
@@ -256,31 +280,40 @@ export async function requestPasswordReset(email: string): Promise<PasswordReset
  * dessen Konto noch existiert — und ohne den Export, den er vielleicht noch
  * gebraucht hätte.
  */
+/** `unclear`: der Dienst hat geantwortet, aber nicht, ob es das Konto noch gibt. */
 export type DeleteAccountOutcome =
   | { ok: true }
-  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' }
+  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'unclear' }
+/** Antworten, nach denen es das Konto sicher noch gibt (`delete-account`). */
+const NOT_DELETED = new Set(['delete_failed', 'billing_cancel_failed', 'server_misconfigured'])
 
 export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
+  // Dieser Reiter zeigt noch ein anderes Konto: gelöscht würde das inzwischen angemeldete.
+  if (!mayLeave('account')) return { ok: false, reason: 'unauthorized' }
   const supabase = await getSupabase()
-  if (!supabase) return { ok: false, reason: 'offline' }
+  if (!supabase || navigator.onLine === false) return { ok: false, reason: 'offline' }
 
+  const user = storedUser()?.id
+  const before = unclearDeletion()
+  // Vor der Anfrage: geht das Fenster zu, bevor die Antwort da ist, weiss es sonst niemand mehr.
+  if (user) noteDeletion(user)
   try {
     const { data, error } = await supabase.functions.invoke('delete-account', { method: 'POST' })
-    if (error) {
-      // Ohne Netz WIRFT `functions.invoke` nicht, sondern gibt einen
-      // `FunctionsFetchError` zurück (wie bei der Kasse, lib/billing.ts) —
-      // das ist «keine Verbindung», nicht «fehlgeschlagen» (R12.1a, K05).
-      if ((error as { name?: string }).name === 'FunctionsFetchError') return { ok: false, reason: 'offline' }
-      // Ein 401 heisst: die Sitzung trägt nicht mehr. Das ist etwas anderes
-      // als ein Fehler auf dem Server, und der Bildschirm sagt etwas anderes
-      // dazu — anmelden statt es später versuchen.
-      const status = (error as { context?: { status?: number } }).context?.status
-      return { ok: false, reason: status === 401 ? 'unauthorized' : 'failed' }
+    if (!error && (data as { ok?: boolean } | null)?.ok === true) return { ok: true }
+    // Ohne Netz WIRFT `functions.invoke` nicht, sondern gibt einen `FunctionsFetchError`
+    // zurück (R12.1a, K05). Ob die Anfrage noch ankam, ist damit nicht gesagt: der Vermerk bleibt.
+    const answer = (error as { context?: unknown } | null)?.context
+    if (!(answer instanceof Response)) return { ok: false, reason: 'offline' }
+    // Ein 401 heisst: die Sitzung trägt nicht mehr. Dieser Versuch hat nichts gelöscht, ein früherer vielleicht schon.
+    if (answer.status === 401) {
+      if (user && before !== user) accountExists(user)
+      return { ok: false, reason: 'unauthorized' }
     }
-    return (data as { ok?: boolean } | null)?.ok === true
-      ? { ok: true }
-      : { ok: false, reason: 'failed' }
+    const said = ((await answer.json().catch(() => null)) as { error?: string } | null)?.error
+    if (!NOT_DELETED.has(said ?? '') && answer.status >= 500) return { ok: false, reason: 'unclear' }
+    accountExists(user)
+    return { ok: false, reason: 'failed' }
   } catch {
     return { ok: false, reason: 'offline' }
   }

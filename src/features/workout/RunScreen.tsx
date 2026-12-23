@@ -196,7 +196,7 @@ export function RunScreen() {
     const distanceM = extra?.result.distanceM != null ? (extra.result.distanceM >= 10 ? extra.result.distanceM : null) : measuredM
     const result = extra ? { ...extra.result, distanceM } : null
     // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
-    if (!back) logFreeSession({ day, title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : distanceM != null ? { distanceM } : undefined, note: extra?.note })
+    if (!back && !logFreeSession({ day, title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : distanceM != null ? { distanceM } : undefined, note: extra?.note })) return
     if (distanceM != null) {
       importActivities([{ id: `kydon-run-${run.workout.startedAt}`, source: 'other', startedAt, day, hour: new Date(run.workout.startedAt).getHours(), sport: 'run', name: run.workout.title, distanceM, movingS: moving, elapsedS: Math.round((now - run.workout.startedAt) / 1000), avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, elevM: null, gear: null, calories: null, cadence: null }])
     }

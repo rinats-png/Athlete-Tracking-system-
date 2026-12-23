@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { openDemo, openDetails } from './helpers'
-import { REFERENCE_GAPS, gapsForTest } from '../src/data/references'
+import { REFERENCE_GAPS, gapsForTest } from '../src/data/referenceGaps'
 import { getTest } from '../src/data/testCatalog'
 
 /**
@@ -77,7 +77,7 @@ test.describe('Am Test sichtbar', () => {
 
 test.describe('Entfernte Handbuch- und Praxiswerte', () => {
   test('der SWFT ist gesperrt — und die Sperre steht mit Grund als Lücke', async () => {
-    const { REFERENCES, REFERENCE_GAPS, WITHHELD_REFERENCES } = await import('../src/data/references')
+    const { REFERENCES, WITHHELD_REFERENCES } = await import('../src/data/references')
 
     // Handbuch-Index und PMC-Würfe sind entfernt; die zweitgelesene Quelle
     // (Marković et al. 2022) wirft auf eine Puppe, die App am Partner.

@@ -710,7 +710,6 @@
     "export": "Eksporter",
     "import": "Importer",
     "importFailed": "Filen kunne ikke leses.",
-    "loadDemo": "Last inn demodata",
     "reset": "Slett alle data",
     "resetWhat": "Målinger, profiler og innstillinger forsvinner fra denne enheten. Lagre først det du vil beholde.",
     "resetConfirm": "Virkelig slette alt?",
@@ -1290,7 +1289,18 @@
       "withdraw": "Trekk tilbake",
       "confirm": "Dermed slettes {{count}} oppføringer i denne kategorien endelig. Eksporten på forhånd er din eneste kopi.",
       "confirmYes": "Trekk tilbake og slett",
-      "local": "Disse dataene blir på enheten din. De når andrekopien bare ende-til-ende-kryptert med frasen din — uten frasen forlater ingenting av det denne enheten. Eksporten din inneholder dem fullstendig."
+      "local": "Disse dataene blir på enheten din. De når andrekopien bare ende-til-ende-kryptert med frasen din — uten frasen forlater ingenting av det denne enheten. Eksporten din inneholder dem fullstendig.",
+      "open": {
+        "state": "Uklart om det fortsatt gjelder",
+        "question": "Appen vet ikke om samtykket fortsatt gjelder: det har vært en tilbaketrekking på en annen enhet, en ny frase, data fra en fil, eller oppføringene mangler på denne enheten. Til du sier ifra, blir ingenting av det vist, overført eller delt.",
+        "count": "{{category}}, berørte oppføringer på denne enheten: {{count}}. «Nei» sletter dem endelig.",
+        "none": "Det ligger ingen oppføringer om det på denne enheten.",
+        "keep": "Ja, det gjelder",
+        "drop": "Nei, slett",
+        "no": "Nei",
+        "missing_one": "I kontoen ligger det fortsatt {{count}} oppføring om det som mangler her. «Nei» sletter den endelig.",
+        "missing_other": "I kontoen ligger det fortsatt {{count}} oppføringer om det som mangler her. «Nei» sletter dem endelig."
+      }
     },
     "categories": {
       "lab": "Laboratorieverdier",
@@ -1526,7 +1536,7 @@
     "share": {
       "title": "Deling med en trener",
       "subtitle": "Per kategori, én om gangen, kan trekkes tilbake når som helst.",
-      "intro": "En deling er en avskrift av dagens stand, kryptert for nettopp den treneren. Nye oppføringer når først fram når du frisker den opp.",
+      "intro": "En deling er en avskrift av dagens stand, kryptert for nettopp den treneren. Nye oppføringer når først fram når du frisker den opp. Sletter du en oppføring, forsvinner den også fra avskriften.",
       "checking": "Kontrollerer …",
       "locked": "Skriv inn frasen din først. Uten den kan appen ikke kryptere noe en annen kan åpne.",
       "noCoach": "Ingen trenerkonto koblet. En deling går bare til noen du er koblet til.",
@@ -1546,8 +1556,16 @@
         "not_signed_in": "Ikke innlogget.",
         "no_envelope": "Nøkkelparet ditt kunne ikke opprettes.",
         "no_coach_key": "Nøkkelen til denne treneren er ikke tilgjengelig.",
-        "failed": "Det gikk ikke."
-      }
+        "failed": "Det gikk ikke.",
+        "changed": "Samtykket for denne kategorien er endret, kanskje på en annen enhet. Ingenting ble delt."
+      },
+      "someCoach": "en trenerkonto",
+      "ended": "{{category}} til {{coach}}: appen har trukket delingen tilbake fordi det er uklart om samtykket bak den fortsatt gjelder.",
+      "endedEntry": "{{category}} til {{coach}}: du har slettet en oppføring. Appen kunne ikke fjerne den enkeltvis fra avskriften og har derfor trukket tilbake hele delingen.",
+      "endedAgain": "Du kan dele på nytt.",
+      "endedSeen": "Forstått",
+      "elsewhere": "Andre delinger fra denne kontoen",
+      "unknownPerson": "Personen finnes ikke på denne enheten"
     },
     "shared": {
       "eyebrow": "Trenerområde",
@@ -1560,6 +1578,24 @@
       "unreadable": "Denne delingen hører til et tidligere nøkkelpar og kan ikke lenger åpnes. Utøveren må gi den på nytt.",
       "takenAt": "Avskrift fra {{date}}",
       "reload": "Last inn på nytt"
+    },
+    "entries": {
+      "title": "Dine registreringer",
+      "closed": "Du kan alltid se, eksportere og slette dem.",
+      "open": "Se og slett enkeltdager."
+    },
+    "missing": {
+      "title_one": "På denne enheten mangler {{count}} oppføring som fortsatt ligger i kontoen.",
+      "title_other": "På denne enheten mangler {{count}} oppføringer som fortsatt ligger i kontoen.",
+      "why": "Kanskje slettet du noe her før appen ble oppdatert: den tidligere versjonen ga ikke kontoen beskjed. Til du svarer, blir alt liggende i kontoen, vises ikke her og sendes ikke videre til noen fra denne enheten. «Slett endelig» gjelder på alle enheter. Er du i tvil: gjenopprett, og slett deretter oppføringene én for én.",
+      "unsure_one": "{{count}} oppføring ble lastet opp av en annen enhet etter den siste synkroniseringen her. Den kan være ny og er derfor ikke krysset av.",
+      "unsure_other": "{{count}} oppføringer ble lastet opp av en annen enhet etter den siste synkroniseringen her. De kan være nye og er derfor ikke krysset av.",
+      "each": "Se og velg enkeltvis",
+      "hint": "«Slett endelig» sletter de avkryssede oppføringene på alle enheter, resten kommer tilbake.",
+      "uploaded": "lastet opp {{date}}",
+      "alike": "{{count}} oppføringer som ikke kan skilles fra hverandre her. De er derfor ikke krysset av og kan bare velges samlet.",
+      "restore": "Gjenopprett",
+      "drop": "Slett endelig"
     }
   },
   "peak": {
@@ -3011,7 +3047,8 @@
       "no_time": "uten tidsstempler, varigheten kan ikke bestemmes",
       "out_of_range": "usannsynlig starttid (før 2000 eller i fremtiden)",
       "unsafe_xml": "inneholder deklarasjoner som av sikkerhetshensyn ikke leses"
-    }
+    },
+    "notTaken": "Ikke importert. Meldingen på denne siden sier hva som skjedde med det."
   },
   "coachToday": {
     "eyebrow": "Lagoversikt",
@@ -4829,7 +4866,8 @@
       "offline_one": "Frakoblet: én endring venter på denne enheten",
       "offline_other": "Frakoblet: {{count}} endringer venter på denne enheten",
       "conflicts_one": "Én oppføring trenger din avgjørelse",
-      "conflicts_other": "{{count}} oppføringer trenger din avgjørelse"
+      "conflicts_other": "{{count}} oppføringer trenger din avgjørelse",
+      "removal": "Tilbaketrekkingen din er ikke helt gjennomført ennå"
     },
     "unsent_one": "{{date}} byttet denne enheten til andre data. Én oppføring var ennå ikke synkronisert. Den finnes bare her: Lagre den som fil, så kan den importeres i de tidligere dataene.",
     "unsent_other": "{{date}} byttet denne enheten til andre data. {{count}} oppføringer var ennå ikke synkronisert. De finnes bare her: Lagre dem som fil, så kan de importeres i de tidligere dataene.",
@@ -4837,7 +4875,43 @@
     "unsentDrop": "Forkast",
     "unsentAsk": "Vil du virkelig forkaste? Det kan ikke angres.",
     "unsentDropNow": "Forkast for godt",
-    "unsentFailed": "Den lagrede kopien kunne ikke leses."
+    "unsentFailed": "Den lagrede kopien kunne ikke leses.",
+    "unsentUnknown_one": "På denne enheten lå en lagret kopi fra {{date}} med én oppføring. Det er ikke kjent hvilken konto den hører til. Den er derfor ikke tatt i bruk og synkroniseres ikke. Er den din, lagre den som fil og importer den i profilen din.",
+    "unsentUnknown_other": "På denne enheten lå en lagret kopi fra {{date}} med {{count}} oppføringer. Det er ikke kjent hvilken konto den hører til. Den er derfor ikke tatt i bruk og synkroniseres ikke. Er den din, lagre den som fil og importer den i profilen din.",
+    "foreign": {
+      "window": "Dette vinduet er fortsatt åpent for den forrige kontoen, men nå er en annen konto logget inn. Derfor er innholdet dekket til. Noe du har begynt å skrive inn, ligger fortsatt bak og kommer tilbake så snart den forrige kontoen logger inn. Det går tapt hvis du trykker på «Last inn på nytt».",
+      "hidden": "Appen viser helseopplysninger og opplysninger om velvære i disse dataene bare til kontoen de tilhører.",
+      "begin": "Start med egne data",
+      "beginHint": "De nåværende dataene blir liggende på enheten som en lagret kopi for sin konto.",
+      "copies": "Til dine lagrede kopier",
+      "reload": "Last inn på nytt",
+      "kept": "Ikke lagret i disse dataene. Det du skrev inn, ligger som en lagret kopi på enheten. Du finner den i profilen under synkronisering.",
+      "lost": "Ikke lagret, heller ikke som kopi. La siden stå åpen, og noter verdien.",
+      "blocked": "Ingenting endret: Disse dataene tilhører en annen konto.",
+      "failed": "De nåværende dataene kunne ikke sikkerhetskopieres. Ingenting er endret. Frigjør plass på enheten og prøv igjen.",
+      "accountStays": "På enheten ligger det også data fra en annen konto. De blir værende her uendret.",
+      "wipeTakes": "På enheten ligger det også data fra en annen konto. De slettes også, selv det som ikke er synkronisert ennå."
+    },
+    "gone": {
+      "shown": "«{{name}}» er ikke lenger i dataene dine, for eksempel fordi personen er slettet på en annen enhet. Det du skriver inn her, havner ikke hos noen andre. Det blir liggende som en lagret kopi på enheten.",
+      "unnamed": "Denne personen",
+      "absent": "Det du skrev inn for {{names}}, hører ikke lenger til noen i dataene dine.",
+      "unsure": "Det går ikke lenger an å se hvem dette var for. Sjekk hvem som er valgt, trykk på «Fortsett», og skriv det inn der på nytt.",
+      "blocked": "Ingenting endret: Personen er ikke lenger i dataene dine.",
+      "next": "Fortsett med {{name}}",
+      "go": "Fortsett",
+      "unit": "Den pågående økten startet før dataene fra kontoen din var kommet til denne enheten. Sjekk hvem som er valgt, og trykk på «Fortsett»: Da hører den til den personen."
+    },
+    "unsentStore": "{{date}} begynte en annen konto på denne enheten. Siden da ligger dataene dine her som en lagret kopi, oppføringer: {{count}}. Det som allerede var synkronisert, kommer tilbake fra kontoen din. For alt annet lagrer du kopien som fil og importerer den i profilen.",
+    "unsentEntered": "Skrevet inn {{date}}, da enheten ikke kunne lagre noe fordi dataene tilhørte en annen konto. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i dine egne data.",
+    "unsentGone": "Skrevet inn {{date}} for en person som ikke lenger var i dataene dine. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i profilen hvis du vil beholde dem.",
+    "removalOpen": "Det kan fortsatt ligge helserelaterte opplysninger i kontoen din. KYDON fjerner dem ved neste synkronisering og prøver igjen til serveren bekrefter det.",
+    "removalTeam": "Det kan fortsatt ligge helserelaterte opplysninger i din egen konto. KYDON fjerner dem så snart denne enheten igjen arbeider med dine egne data i stedet for teamets.",
+    "unsentDeleted_one": "{{name}} ble slettet på en annen enhet og fjernet her {{date}}. Én oppføring fantes bare på denne enheten. Lagre den som fil hvis du vil beholde den.",
+    "unsentDeleted_other": "{{name}} ble slettet på en annen enhet og fjernet her {{date}}. {{count}} oppføringer fantes bare på denne enheten. Lagre dem som fil hvis du vil beholde dem.",
+    "unsentFor": "For: {{names}}",
+    "unsentForMore_one": "For: {{names}} og én person til",
+    "unsentForMore_other": "For: {{names}} og {{count}} personer til"
   },
   "sensitiveConsent": {
     "title": "Synkroniser helserelaterte opplysninger",
@@ -5281,7 +5355,10 @@
       "close": "Lukk meldingen",
       "note": "Lagret automatisk: avsluttet etter 3 timer uten inndata, tid til siste inndata.",
       "bodyPlanned": "Planlagt for mer enn 3 timer: avsluttet først etter planlagt varighet pluss 1 time uten inntasting og lagret i treningsloggen med {{min}} min – tiden fram til planlagt varighet er antatt, kontroller den. Anstrengelsen mangler – legg den inn der, så teller økten med i belastningen.",
-      "notePlanned": "Lagret automatisk: planlagt {{min}} min, avsluttet etter planlagt varighet pluss 1 time uten inntasting; tid fram til planlagt varighet antatt – kontroller den."
+      "notePlanned": "Lagret automatisk: planlagt {{min}} min, avsluttet etter planlagt varighet pluss 1 time uten inntasting; tid fram til planlagt varighet antatt – kontroller den.",
+      "emptyTitle": "Økt avsluttet: {{title}}",
+      "emptyBody": "Det var ikke noe å lagre ennå: ingen serie og under ett minutt.",
+      "deleted": "Personen økten ble startet for, er slettet."
     },
     "say": {
       "restOver": "Pausen er over"
@@ -7341,6 +7418,11 @@
       "save": "Lagre passord",
       "expired": "Lenken er utløpt eller allerede brukt. Be om en ny via «Glemt passordet?» på innloggingsskjermen.",
       "samePassword": "Det nye passordet må være forskjellig fra det forrige."
+    },
+    "deleteUnclear": {
+      "body": "Appen vet ikke om kontoen din allerede er slettet: svaret fra serveren kom ikke fram. Prøv igjen eller logg inn på nytt. Hvis ingen av delene virker lenger, finnes kontoen sannsynligvis ikke mer. Da kan du fjerne alt som hører til den, fra denne enheten.",
+      "wipe": "Fjern kontoens data fra enheten",
+      "warning": "Det som bare ligger på denne enheten, er deretter borte for godt. Finnes kontoen likevel fortsatt, beholdes den, og du logges ut her."
     }
   },
   "nutrition": {
@@ -7432,5 +7514,9 @@
   },
   "tests": {
     "fromAttempts": "Beregnet ut fra forsøkene."
+  },
+  "push": {
+    "offer": "Push har vært av på denne enheten siden du logget ut her. Du kan også slå det på senere under «Påminnelser».",
+    "offerLater": "Ikke nå"
   }
 }

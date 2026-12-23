@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { outgoing } from './outgoing'
 import { writeDpaAcceptance } from '@/features/auth/account'
 
 /**
@@ -37,12 +38,10 @@ export type AcceptOutcome = { ok: true; acceptedAt: string } | { ok: false; reas
 /** Annehmen: erst der Server, dann die Gerätekopie — nie umgekehrt. */
 export async function acceptDpa(version: string): Promise<AcceptOutcome> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
-  const supabase = await getSupabase()
-  if (!supabase) return { ok: false, reason: 'offline' }
-  const { data: auth } = await supabase.auth.getUser()
-  if (!auth.user) return { ok: false, reason: 'not_signed_in' }
+  const out = await outgoing('account')
+  if (!out.ok) return { ok: false, reason: out.reason === 'unavailable' ? 'offline' : out.reason === 'foreign' ? 'failed' : out.reason }
   const acceptedAt = new Date().toISOString()
-  const { error } = await supabase.from('accounts').update({ dpa_accepted_at: acceptedAt, dpa_version: version }).eq('id', auth.user.id)
+  const { error } = await out.send((supabase) => supabase.from('accounts').update({ dpa_accepted_at: acceptedAt, dpa_version: version }).eq('id', out.userId))
   if (error) return { ok: false, reason: 'failed' }
   writeDpaAcceptance(acceptedAt, version)
   return { ok: true, acceptedAt }

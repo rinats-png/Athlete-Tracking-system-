@@ -1,4 +1,4 @@
-import type { StoredAthlete, StoredDiaryEntry } from '@/lib/store/localStore'
+import type { StoredAthlete, StoredDecision, StoredDiaryEntry } from '@/lib/store/localStore'
 import { fieldsOf, type Entry } from './syncRecords'
 
 /**
@@ -43,6 +43,19 @@ export const SENSITIVE_OBSERVATION_KEYS: readonly string[] = [
   'rmr_kcal_day',
 ]
 
+/** Tagesangaben, die gesundheitsnah sind (Felder eines Tagebucheintrags). */
+export const SENSITIVE_DIARY_FIELDS = ['sleepHours', 'sleepQuality', 'energy', 'stress', 'soreness'] as const
+
+/**
+ * Hinweise, deren Auslöser gesundheitsnah ist (`INSIGHT_RULES`): dass «Schlaf
+ * weicht ab» an diesem Tag galt, verrät dasselbe wie der Schlafwert. Geführt
+ * wird im Bestand nur der Merkstand (gesehen, verworfen) — auch der bleibt hier.
+ */
+export const SENSITIVE_INSIGHT_RULES: readonly string[] = ['sleep_deviation', 'hrv_deviation', 'rhr_deviation', 'load_plus_recovery', 'gi_issue_pattern']
+
+/** Anlässe einer Entscheidung, die eine gesundheitsnahe Aussage sind (`DECISION_TRIGGERS`). */
+export const SENSITIVE_DECISION_TRIGGERS: readonly string[] = ['sleep_below_baseline', 'energy_below_baseline', 'stress_above_baseline']
+
 /** Für Texte und Prüffälle: die Bereiche, in einer festen Reihenfolge. */
 export const SENSITIVE_CATEGORIES = ['wellbeing', 'heart', 'body', 'complaints'] as const
 export type SensitiveCategory = (typeof SENSITIVE_CATEGORIES)[number]
@@ -51,13 +64,19 @@ export type SensitiveCategory = (typeof SENSITIVE_CATEGORIES)[number]
 export function diaryWithoutSensitive(entry: StoredDiaryEntry): StoredDiaryEntry {
   return {
     ...entry,
-    sleepHours: null,
-    sleepQuality: null,
-    energy: null,
-    stress: null,
-    soreness: null,
+    ...(Object.fromEntries(SENSITIVE_DIARY_FIELDS.map((key) => [key, null])) as Record<(typeof SENSITIVE_DIARY_FIELDS)[number], null>),
     sessions: entry.sessions.map((s) => ({ ...s, giScore: null, energyFeel: null })),
   }
+}
+
+export const sensitiveInsight = (state: { ruleId: string }): boolean => SENSITIVE_INSIGHT_RULES.includes(state.ruleId)
+export const sensitiveMetric = (metric: StoredDecision['metric']): boolean => metric?.kind === 'diary' && (SENSITIVE_DIARY_FIELDS as readonly string[]).includes(metric.key)
+
+/** Eine Entscheidung ohne gesundheitsnahen Anlass und ohne die Tagesangabe, an der sie sich misst. */
+export function decisionWithoutSensitive(d: StoredDecision): StoredDecision {
+  const trigger = SENSITIVE_DECISION_TRIGGERS.includes(d.trigger)
+  const metric = sensitiveMetric(d.metric)
+  return trigger || metric ? { ...d, ...(trigger ? { trigger: 'other' as const } : {}), ...(metric ? { metric: null } : {}) } : d
 }
 
 /** Ob an einem Tagebuchtag oder Körperwert nach dem Filtern noch etwas steht. */
@@ -78,6 +97,8 @@ export function athleteWithoutSensitive(athlete: StoredAthlete): StoredAthlete {
     assessments: athlete.assessments.map((a) => ({ ...a, readiness: null })),
     observations: athlete.observations.filter((o) => !sensitive.has(o.key)),
     diary: athlete.diary.map(diaryWithoutSensitive),
+    decisions: athlete.decisions.map(decisionWithoutSensitive),
+    insightState: athlete.insightState.filter((s) => !sensitiveInsight(s)),
     trainingBlocks: athlete.trainingBlocks.map((b) => ({
       ...b,
       completions: b.completions.map((c) => ({ ...c, avgHr: null, maxHr: null, pain: false })),
@@ -102,8 +123,9 @@ export type SensitiveConsentAnswer = 'granted' | 'withdrawn' | 'none' | null
  * andere Fassung, keine Auskunft oder ein fremder Bestand heisst deshalb
  * `hold` — eine fehlende Einwilligung ist kein Auftrag zu löschen, und im Team
  * hängen an demselben Bestand auch Angaben, für die ein anderer eingewilligt
- * hat. Geräumt wird je Gerät einmal (`cleaned`): was danach dort steht, hat
- * jemand mit gültiger Einwilligung geschrieben.
+ * hat. Geräumt wird je WIDERRUF einmal (`cleaned`), egal von welchem Gerät: was
+ * danach dort steht, hat jemand mit gültiger Einwilligung geschrieben — ein
+ * zweites Gerät des Inhabers darf es nicht löschen.
  */
 export type SensitiveRule = 'with' | 'hold' | 'strip'
 

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
-import { CALIBRATION_KEYS_MAX, CALIBRATION_MAX, MOTION_FEATURE_MAX, MOTION_REP_DETAIL_MAX } from '@/domain/motionRecord'
+import { CALIBRATION_KEYS_MAX, CALIBRATION_MAX, MOTION_FEATURE_MAX, MOTION_REP_DETAIL_MAX } from '@/domain/motionLimits'
 import { REFERENCE_LIMITS, REFERENCE_MAX } from '@/domain/referenceRecord'
 import { mislabelledEnduranceIds } from '@/domain/activeWorkout'
 import { MERGE_ROOM } from '@/domain/listLimit'
@@ -22,7 +22,7 @@ import { MERGE_ROOM } from '@/domain/listLimit'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 52
+export const CURRENT_SCHEMA_VERSION = 53
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -1295,7 +1295,7 @@ export const HEALTH_CONSENT_VERSION = '2026-09-22'
 /** Ab diesem Alter ist die Gesundheitsschicht freigeschaltet. */
 export const HEALTH_MIN_AGE = 18
 
-const healthConsentSchema = z.object({
+export const healthConsentSchema = z.object({
   category: z.enum(HEALTH_CATEGORIES),
   /** Null = nie erteilt. */
   grantedAt: isoDate.nullable().default(null),
@@ -1303,7 +1303,19 @@ const healthConsentSchema = z.object({
   withdrawnAt: isoDate.nullable().default(null),
   /** Welche Fassung des Textes angenommen wurde. */
   version: z.string().max(20).default(''),
+  /**
+   * Jede Zusage und jeder Widerruf, den dieses Gerät kennt, mit Kennung
+   * (`domain/healthConsent.ts`). `knew`: Widerrufe, von denen die Zusage wusste.
+   * `doubts`: warum sonst unklar ist, ob sie gilt. Die Felder oben sagen
+   * dasselbe für ältere Fassungen; fehlen die Listen, gilt, was dort steht.
+   */
+  grants: z
+    .array(z.object({ at: isoDate, version: z.string().max(20).default(''), knew: z.array(z.string()).default([]), doubts: z.array(z.string()).default([]) }))
+    .optional(),
+  withdrawals: z.array(z.object({ at: isoDate, grants: z.array(z.string()).default([]) })).optional(),
 })
+/** Unter welcher Zusage ein Eintrag entstand: die Kennung aus `consents[].grants`. Fehlt sie, stammt er aus einer älteren Fassung. */
+const underGrant = z.string().max(40).optional().catch(undefined)
 
 /** Phase des Zyklus — Selbstangabe, nie berechnet und nie vorhergesagt. */
 export const CYCLE_PHASES = ['menstruation', 'follicular', 'ovulation', 'luteal', 'unknown'] as const
@@ -1333,6 +1345,7 @@ const labEntrySchema = z.object({
   cyclePhase: z.enum(CYCLE_PHASES).nullable().default(null),
   infection: z.boolean().nullable().default(null),
   note: z.string().max(400).default(''),
+  grant: underGrant,
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1360,6 +1373,7 @@ const symptomEntrySchema = z.object({
     .max(SYMPTOM_KEYS.length)
     .default([]),
   note: z.string().max(400).default(''),
+  grant: underGrant,
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1371,6 +1385,7 @@ const cycleEntrySchema = z.object({
   /** Blutungsstaerke 0–3, Selbstangabe. */
   bleeding: z.number().int().min(0).max(3).nullable().default(null),
   note: z.string().max(400).default(''),
+  grant: underGrant,
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1387,6 +1402,7 @@ const selfImageEntrySchema = z.object({
   bodyImage: z.number().int().min(1).max(10).nullable().default(null),
   libido: z.number().int().min(1).max(10).nullable().default(null),
   note: z.string().max(400).default(''),
+  grant: underGrant,
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1404,6 +1420,7 @@ const medEntrySchema = z.object({
   from: dayString,
   to: dayString.nullable().default(null),
   note: z.string().max(400).default(''),
+  grant: underGrant,
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1451,6 +1468,7 @@ const photoEntrySchema = z.object({
   pose: z.enum(PHOTO_POSES).default('frontRelaxed'),
   dataUrl: z.string().min(1).max(MAX_HEALTH_PHOTO_CHARS),
   note: z.string().max(400).default(''),
+  grant: underGrant,
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -2695,7 +2713,31 @@ export const MIGRATIONS: Migration[] = [
     // Das Feld ist optional; bestehende Sätze bleiben, wie sie sind.
     run: (data: any) => ({ ...data, version: 52 }),
   },
+  {
+    from: 52,
+    to: 53,
+    describe: 'Einwilligungen der Gesundheitsschicht mit Kennung je Zusage: die Listen entstehen aus den bisherigen zwei Zeitpunkten (domain/healthConsent.ts)',
+    run: (data: any) => ({
+      ...data,
+      version: 53,
+      athletes: (data.athletes ?? []).map((athlete: any) => (Array.isArray(athlete?.health?.consents) ? { ...athlete, health: { ...athlete.health, consents: athlete.health.consents.map((c: any) => regranted(athlete.health, c)) } } : athlete)),
+    }),
+  },
 ]
+
+/**
+ * Stand der Widerruf VOR der Einwilligung und gibt es Einträge, dann galt sie:
+ * das Löschen beim Widerruf hatte die Liste geleert, erfasst wurde danach. Ab
+ * 53 sagt das die Schreibweise von `withdrawnAt`. Ohne Einträge bleibt offen, ob
+ * nur die Uhr nachging: das ist dann unklar, und es wird gefragt.
+ */
+function regranted(health: any, c: any): unknown {
+  const list = health[({ lab: 'labs', symptoms: 'symptoms', cycle: 'cycle', selfImage: 'selfImage', meds: 'meds', photos: 'photos' } as Record<string, string>)[c?.category] ?? '']
+  // Mehr als drei Stellen schrieb schon die neue Fassung: dort steht es richtig.
+  const ms = (at: unknown) => (typeof at === 'string' ? Date.parse(at.replace(/(\.\d{3})\d+Z$/, '$1Z')) : NaN)
+  const again = !/\.\d{4,}Z$/.test(String(c?.withdrawnAt)) && ms(c?.grantedAt) > ms(c?.withdrawnAt)
+  return again && Array.isArray(list) && list.length > 0 ? { ...c, withdrawnAt: new Date(ms(c.withdrawnAt)).toISOString().replace('Z', '000000Z') } : c
+}
 
 /** Was der Änderungsnachweis als gelöscht führt und was nicht wieder da ist. */
 function deletionsFromAudit(athlete: any): unknown[] {
@@ -2856,10 +2898,17 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // weder dessen übrige Historie noch die der anderen Kunden kosten.
   const rawAthletes: unknown[] = Array.isArray(source.athletes) ? source.athletes : []
   const athletes: ValidatedAthlete[] = []
+  /** Personen, deren Kennung nicht zu lesen war und die eine neue bekommen. */
+  const renamed: string[] = []
 
   for (const [index, raw] of rawAthletes.entries()) {
     const entry: Record<string, unknown> = isPlainObject(raw) ? raw : {}
-    const id = typeof entry.id === 'string' && entry.id ? entry.id : `athlete-${index + 1}`
+    const readable = typeof entry.id === 'string' && entry.id !== ''
+    const id = readable ? (entry.id as string) : `athlete-${index + 1}`
+    if (!readable) {
+      renamed.push(id)
+      reject(report, 'athlete', id, 'id_unreadable', { id: entry.id ?? null })
+    }
     const fields: Record<string, unknown> = { id }
     for (const [key, field] of Object.entries(athleteSchema.shape) as [string, z.ZodTypeAny][]) {
       if (key === 'id' || !(key in entry)) continue
@@ -2885,10 +2934,14 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // Athlet als eine App, die auf einer weissen Seite stehen bleibt.
   if (athletes.length === 0) athletes.push(emptyAthlete())
 
+  // Passt die gewählte Kennung zu niemandem und war genau eine unlesbar, dann war es
+  // diese Person. Sonst stünde still die erste der Liste da.
   const activeId =
     typeof source.activeAthleteId === 'string' && athletes.some((a) => a.id === source.activeAthleteId)
       ? source.activeAthleteId
-      : athletes[0].id
+      : renamed.length === 1
+        ? renamed[0]
+        : athletes[0].id
 
   // Die übrigen Felder des Bestands (Testtage, Branding, Rolle, Exportdatum)
   // auf dieselbe Weise; fällt eines ganz aus, gilt seine Vorgabe.

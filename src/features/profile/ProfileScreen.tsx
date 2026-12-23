@@ -126,7 +126,7 @@ function BirthDateField({ value, onSave }: { value: string | null; onSave: (v: s
 export function ProfileScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, saveProfile, saveBiometric, resetAll, loadDemo, exportJson, mode, backupDue, markExported, recoveredAt, athletes, activeAthleteId } =
+  const { data, saveProfile, saveBiometric, resetAll, exportJson, backupDue, markExported, recoveredAt, athletes, activeAthleteId } =
     useAppData()
   // Beim Trainer steht der Name auch dann im Kopf, wenn nur die Athletenliste ihn kennt.
   const athleteName = athletes.find((a) => a.id === activeAthleteId)?.name.trim()
@@ -587,12 +587,6 @@ export function ProfileScreen() {
                     {t('profile.import')}
                   </span>
                 </label>
-
-                {mode === 'own' && data.results.length === 0 && (
-                  <Button variant="ghost" size="sm" onClick={loadDemo}>
-                    {t('profile.loadDemo')}
-                  </Button>
-                )}
               </div>
 
               <Suspense fallback={null}>

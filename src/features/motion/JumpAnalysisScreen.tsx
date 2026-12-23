@@ -267,7 +267,7 @@ export function JumpAnalysisScreen() {
           onKeepSide={(side, v) => setSides((m) => ({ ...m, [side]: v }))}
           onSave={(report, drop) => {
             const entry = jumpEntry(report, { id: newId(), now: new Date().toISOString(), dropHeightCm: drop })
-            if (entry) saveMotionEntry(entry)
+            return entry != null && saveMotionEntry(entry)
           }}
           onAgain={reset}
         />
@@ -307,7 +307,7 @@ function Analysis({
   dropHeightCm: number | null
   sides: Partial<Record<Side, Banded>>
   onKeepSide: (side: Side, v: Banded) => void
-  onSave: (report: JumpReport, dropHeightCm: number | null) => void
+  onSave: (report: JumpReport, dropHeightCm: number | null) => boolean
   onAgain: () => void
 }) {
   const { t } = useTranslation()
@@ -371,8 +371,7 @@ function Analysis({
             saved={savedFor?.report === report && savedFor.drop === dropHeightCm}
             testId="jump-save"
             onSave={() => {
-              onSave(report, dropHeightCm)
-              setSavedFor({ report, drop: dropHeightCm })
+              if (onSave(report, dropHeightCm)) setSavedFor({ report, drop: dropHeightCm })
             }}
           />
           <p className="text-[12px] text-ink-muted">{t('jump.saveScope')}</p>

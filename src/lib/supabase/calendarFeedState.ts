@@ -1,7 +1,9 @@
+import { storedUser } from './session'
+
 /**
  * Kalender-Abo: was das Gerät sich merkt (`kydon.calendarFeed.v1`).
  *
- * Bewusst klein und ohne Abhängigkeiten: die App-Hülle liest hier beim Start,
+ * Bewusst klein: die App-Hülle liest hier beim Start,
  * ob überhaupt ein Abo nachzuführen ist — der Kalendertext und das Netz
  * werden erst danach nachgeladen.
  *
@@ -42,7 +44,7 @@ export function readFeedLocal(): FeedLocal {
     const titles: FeedTitles = p?.titles === 'named' ? 'named' : 'neutral'
     const a = p?.active
     const active: FeedActive | null =
-      a && typeof a.userId === 'string'
+      a && typeof a.userId === 'string' && a.userId === storedUser()?.id
         ? { userId: a.userId, token: typeof a.token === 'string' ? a.token : null, fingerprint: typeof a.fingerprint === 'string' ? a.fingerprint : null, uploadedAt: typeof a.uploadedAt === 'number' ? a.uploadedAt : 0 }
         : null
     return { titles, active }
@@ -70,7 +72,7 @@ export function updateFeedLocal(change: (prev: FeedLocal) => FeedLocal): FeedLoc
   return next
 }
 
-/** Ist auf diesem Gerät ein Abo nachzuführen? */
+/** Ist auf diesem Gerät ein Abo des angemeldeten Kontos nachzuführen? */
 export function feedActiveHere(): boolean {
   return readFeedLocal().active != null
 }

@@ -14,7 +14,8 @@ import { localDay } from '@/domain/diary'
  * `rpeNotRecorded`). Wer die RPE im Trainingslog nachträgt, bekommt an
  * derselben Stelle die Einheit samt Last. Eine geplante Einheit bleibt offen.
  *
- * Kein Satz und weniger als eine Minute: nichts zu sichern, nur beenden.
+ * Kein Satz und weniger als eine Minute: nichts zu sichern (`null`). Beendet wird
+ * trotzdem, und der Hinweis sagt es (`saveForgotten.ts`).
  *
  * Lange geplante Einheit (über drei Stunden, `activeWorkout.ts`): gesichert
  * erst nach geplanter Dauer + Puffer, mit der Zeit bis zur geplanten Dauer,

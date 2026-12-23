@@ -52,7 +52,7 @@ export function KioskScreen() {
   const { t, i18n } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked, unsavedResults, unsavedOf, discardUnsaved } = useAppData()
+  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked, unsavedResults, unsavedOf, discardUnsaved, gone } = useAppData()
   const confirmDraftLoss = useDraftGuard()
   const billing = useBilling()
   const [params] = useSearchParams()
@@ -109,7 +109,10 @@ export function KioskScreen() {
     return () => clearTimeout(timer)
   }, [saveHeld])
   const order = useMemo(() => roster.map((a) => a.id), [roster])
-  const selectedAthlete = roster.find((a) => a.id === selected) ?? null
+  // Auf einem anderen Gerät gelöscht, während sie hier an der Reihe ist: die
+  // Versuche bleiben stehen, bis jemand weitergeht (`domain/goneAthletes.ts`).
+  const stray = gone.people.find((p) => p.id === selected && !order.includes(p.id))
+  const selectedAthlete = roster.find((a) => a.id === selected) ?? stray ?? null
   const existing = selectedAthlete
     ? savedOnly([selectedAthlete], unsavedResults)[0]
         .results.filter((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
@@ -408,7 +411,7 @@ export function KioskScreen() {
                   {t('kiosk.backToList')}
                 </Button>
               </div>
-              {dayPlan && !done.has(selectedAthlete.id) && (
+              {dayPlan && !stray && !done.has(selectedAthlete.id) && (
                 <Button variant="ghost" size="lg" className="mt-2 min-h-16 w-full" onClick={toggleSkip} disabled={skipHeld} data-testid="kiosk-skip">
                   {t(skipped.has(selectedAthlete.id) ? 'testDay.unskip' : 'testDay.skip')}
                 </Button>

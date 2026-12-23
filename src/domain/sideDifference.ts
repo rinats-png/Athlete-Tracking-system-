@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import { beyond, detectionLimit, earlierComparable, MIN_POINTS_FOR_ERROR, onePerDay, ownScatter } from '@/domain/change'
-import { sameDevice } from '@/domain/reactionTime'
+import { sameDevice } from '@/domain/sameDevice'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**

@@ -13,7 +13,8 @@ export function BulkAddAthletes() {
   const { athletes, addAthletes } = useAppData()
   const [open, setOpen] = useState(false)
   const [text, setText] = useState('')
-  const [added, setAdded] = useState<number | null>(null)
+  /** Wie viele angelegt sind. `null`: der Bestand hat sie nicht angenommen. */
+  const [added, setAdded] = useState<number | null | undefined>()
   // Eine Gruppe bekommt ihre Sportart gleich mit; sonst wäre sie je Person nachzutragen.
   const [discipline, setDiscipline] = useState('')
   const locale = useLocale()
@@ -27,8 +28,9 @@ export function BulkAddAthletes() {
   }).length
 
   const add = () => {
-    setAdded(addAthletes(names, discipline || null))
-    setText('')
+    const count = addAthletes(names, discipline || null)
+    setAdded(count)
+    if (count != null) setText('')
   }
 
   return (
@@ -45,7 +47,7 @@ export function BulkAddAthletes() {
               value={text}
               onChange={(e) => {
                 setText(e.target.value)
-                setAdded(null)
+                setAdded(undefined)
               }}
               className="mt-1 w-full border border-line bg-surface-sunken px-2.5 py-2 text-[16px]"
             />
@@ -81,9 +83,9 @@ export function BulkAddAthletes() {
           <Button variant="outline" size="sm" className="mt-2" disabled={names.length === 0} onClick={add}>
             {t('coach.bulk.add', { count: names.length })}
           </Button>
-          {added != null && (
+          {added !== undefined && (
             <p role="status" className="mt-2 text-[12px] text-good">
-              {t('coach.bulk.done', { count: added })}
+              {added == null ? t('runs.notTaken') : t('coach.bulk.done', { count: added })}
             </p>
           )}
         </div>

@@ -164,8 +164,9 @@ Schema 48 entsteht zusätzlich eine Tagebuch-Einheit mit RPE «nicht erfasst»
 (`rpe: null` plus `rpeNotRecorded: true`, nie 0) und darum ohne Last
 (`sessionLoad` = 0, Anzeige «RPE nicht erfasst»). Wird die RPE im
 Trainingslog nachgetragen, ersetzt dieselbe Tagebuch-Einheit sie samt Last.
-Eine geplante Einheit bleibt offen. Ohne Satz und unter einer Minute wird nur
-beendet. Die Leiste zeigt nie mehr als die erfasste Zeit; ein Hinweis nennt,
+Eine geplante Einheit bleibt offen. Ohne Satz und unter einer Minute gibt es
+nichts zu sichern; der Hinweis sagt dann, dass sie beendet wurde. Lässt sich die
+Sicherung nicht schreiben, bleibt die Einheit liegen. Die Leiste zeigt nie mehr als die erfasste Zeit; ein Hinweis nennt,
 was gesichert wurde.
 
 **Ausnahme lange Einheit (28.10.2026).** Ist eine Einheit länger als drei

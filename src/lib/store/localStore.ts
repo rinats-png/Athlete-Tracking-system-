@@ -1,3 +1,4 @@
+import { heldEntries, type HeldEntries } from '@/domain/healthConsent'
 import { OFF_NOTICE } from '@/lib/offNotice'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
@@ -282,16 +283,20 @@ export interface ExportEnvelope {
   createdAt: string
   /** Fingerabdruck der Kontokennung: beim Einlesen in ein anderes Konto wird gewarnt. */
   owner?: string
+  /** Die eigene Sicherung enthält auch, was die App zurückhält. Hier steht, was das ist; der Import fragt selbst nach. */
+  consentUnclear?: ({ note: 'Einwilligung ungeklärt'; athleteId: string } & HeldEntries)[]
   data: StoredData
 }
 
 export function exportData(data: StoredData, appVersion = __APP_VERSION__, owner: string | null = null): string {
+  const unclear = data.athletes.flatMap((a) => heldEntries(a.health).map((held) => ({ note: 'Einwilligung ungeklärt' as const, athleteId: a.id, ...held })))
   const envelope: ExportEnvelope = {
     format: EXPORT_FORMAT,
     schemaVersion: CURRENT_SCHEMA_VERSION,
     appVersion,
     createdAt: new Date().toISOString(),
     ...(owner ? { owner } : {}),
+    ...(unclear.length > 0 ? { consentUnclear: unclear } : {}),
     data,
   }
   // Namensnennung nach ODbL §4.3, sobald eine Mahlzeit einen Wert aus Open

@@ -23,12 +23,18 @@ import { trackEvent } from '@/lib/analytics'
  * bleibt im Bestand und im Export — eine Schranke hält Merkmale zurück,
  * nie Daten (§32).
  *
- * Ohne Bezahlweg (enabled === false) rendert sie nur die Kinder.
+ * Ohne Bezahlweg (enabled === false) rendert sie nur die Kinder. `own`: was auch
+ * vor der Schranke gilt, etwa eine Einwilligung widerrufen.
  */
-export function Gate({ feature, children, compact = false }: { feature: PlanFeature; children: ReactNode; compact?: boolean }) {
+export function Gate({ feature, children, compact = false, own }: { feature: PlanFeature; children: ReactNode; compact?: boolean; own?: ReactNode }) {
   const billing = useBilling()
   if (billing.can(feature)) return <>{children}</>
-  return <GateNotice feature={feature} compact={compact} />
+  return (
+    <>
+      <GateNotice feature={feature} compact={compact} />
+      {own}
+    </>
+  )
 }
 
 export function GateNotice({ feature, compact = false }: { feature: PlanFeature; compact?: boolean }) {

@@ -1,4 +1,5 @@
 import { getSupabase } from './client'
+import { mayLeave } from './outgoing'
 
 /**
  * Die Rolle in der Kontozeile (`accounts.role`, `accounts.self_testing`).
@@ -50,7 +51,10 @@ export async function writeServerRole(role: ServerRole['role'], selfTesting: boo
   try {
     const now = await session()
     if (!now) return false
+    // Ein Reiter, der noch ein anderes Konto zeigt, ändert die Rolle des angemeldeten nicht.
+    const may = () => mayLeave('account', now.user.id)
     const write = async (values: Record<string, unknown>) => {
+      if (!may()) return false
       const { data, error } = await now.supabase.from('accounts').update(values).eq('id', now.user.id).select('id').abortSignal(AbortSignal.timeout(TIMEOUT_MS)).maybeSingle()
       return !error && data != null
     }
@@ -59,7 +63,7 @@ export async function writeServerRole(role: ServerRole['role'], selfTesting: boo
     const written = complete || (await write({ role }))
     if (!selfTesting) complete = written
     // Die Trainer-Verknüpfung prüft `profiles.is_coach` (Selbstauskunft, wie bei der Registrierung).
-    if (written) await now.supabase.from('profiles').update({ is_coach: role === 'coach' }).eq('id', now.user.id)
+    if (written && may()) await now.supabase.from('profiles').update({ is_coach: role === 'coach' }).eq('id', now.user.id)
     return complete
   } catch {
     return false

@@ -25,7 +25,9 @@ const LISTED = 5
 export function DataLoadNotice() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { loadReport } = useAppData()
+  const { loadReport: report, foreign } = useAppData()
+  // Was am Bestand eines anderen Kontos nicht zu lesen war, geht nur dieses an.
+  const loadReport = foreign === 'store' ? { ...report, rejected: [] } : report
   const [backupAt, setBackupAt] = useState<string | null | undefined>(undefined)
 
   const hasRejects = loadReport.rejected.length > 0
