@@ -425,6 +425,73 @@ for (const wahl of ['mine', 'theirs'] as const) {
   })
 }
 
+/** Der Server, wie ihn ein Gerät sieht, dem vor seiner ersten passenden Anfrage etwas dazwischenkommt. */
+const mitZwischenfall = (server: KernServer, passt: (url: string, method: string) => boolean, dann: () => Promise<unknown>) => {
+  const zustand = { da: false }
+  const blick = Object.assign(Object.create(server) as KernServer, {
+    request: async (user: string, input: string | { url: string }, init?: RequestInit) => {
+      if (!zustand.da && passt(typeof input === 'string' ? input : input.url, init?.method ?? 'GET')) {
+        zustand.da = true
+        await dann()
+      }
+      return server.request(user, input, init)
+    },
+  })
+  return { blick, zustand }
+}
+
+test('Y7 eine Frage zum Tag ist offen, da kommt ein dritter Wert: der erste wird nicht still überschrieben', async () => {
+  const server = new KernServer()
+  server.consentOf(USER, true)
+  const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich')))
+  await a.sync()
+  const b = await Geraet.neu(server, emptyData())
+  await b.sync()
+  const c0 = await Geraet.neu(server, emptyData())
+  await c0.sync()
+  const tag = (g: Geraet, id: string, weightKg: number) => g.edit('athlete-1', () => ({ diary: [{ id, day: '2026-12-05', weightKg, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: AT, updatedAt: AT }] }))
+  tag(a, 'd1', 71)
+  tag(b, 'd2', 72)
+  tag(c0, 'd3', 73)
+  const { blick, zustand } = mitZwischenfall(server, (url) => url.includes('push_series'), async () => {
+    await a.sync()
+    await b.sync()
+    expect(b.conflicts.map((x) => x.theirs?.weightKg), 'B wird nach 71 gefragt').toEqual([71])
+  })
+  const c = await Geraet.neu(blick, null, USER, c0)
+  await c.sync()
+  expect(zustand.da).toBe(true)
+  // Alle gleichen weiter ab, noch hat niemand geantwortet. Sehen oder gefragt werden muss man nach jedem der drei Werte.
+  const geraete = [['B', b], ['A', a], ['C', c]] as const
+  for (let i = 0; i < 3; i++) for (const [, g] of geraete) await g.sync()
+  const stand = geraete.map(([name, g]) => `${name} ${g.athlete('athlete-1')!.diary.map((e) => e.weightKg)} Fragen ${g.conflicts.map((x) => x.theirs?.weightKg ?? 'dort gelöscht')}`)
+  const zuSehen = new Set(geraete.flatMap(([, g]) => [...g.athlete('athlete-1')!.diary.map((e) => e.weightKg), ...g.conflicts.map((x) => x.theirs?.weightKg)]))
+  expect([71, 72, 73].filter((w) => !zuSehen.has(w)), stand.join(' | ')).toEqual([])
+})
+
+for (const gleichzeitig of [false, true]) {
+  test(`Y8 Person hier gelöscht, dort inzwischen ein Training erfasst${gleichzeitig ? ', während die Löschung hochgeht' : ' (nacheinander)'}: jemand wird gefragt`, async () => {
+    const server = new KernServer()
+    const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich'), person('p2', 'Zweite', { workouts: [workout('w1', 'Alt')] })))
+    await a.sync()
+    const b0 = await Geraet.neu(server, emptyData())
+    await b0.sync()
+    b0.removeAthlete('p2')
+    const erfasst = async () => {
+      a.edit('p2', (x) => ({ workouts: [...x.workouts, workout('w2', 'Neu')] }))
+      expect((await a.sync()).ok).toBe(true)
+    }
+    if (!gleichzeitig) await erfasst()
+    const { blick, zustand } = mitZwischenfall(server, (url, method) => method === 'PATCH' && url.includes('athlete_documents'), gleichzeitig ? erfasst : async () => {})
+    const b = await Geraet.neu(blick, null, USER, b0)
+    await b.sync()
+    if (gleichzeitig) expect(zustand.da, 'A schrieb, bevor die Löschung ankam').toBe(true)
+    await a.sync()
+    const da = a.athlete('p2')?.workouts.map((w) => w.title) ?? []
+    expect(da.includes('Neu') || a.conflicts.length + b.conflicts.length > 0, `A zeigt ${JSON.stringify(da)}, Fragen A ${a.conflicts.length}, B ${b.conflicts.length}`).toBe(true)
+  })
+}
+
 const TEILE = 4
 for (let teil = 0; teil < TEILE; teil++) {
   test(`Y1 Geräte gleichzeitig, Eingaben während des Abgleichs, zweites Fenster, falsche Uhren: keine Eingabe geht still verloren (${teil + 1}/${TEILE})`, async () => {
