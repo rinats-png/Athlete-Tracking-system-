@@ -15,7 +15,8 @@
   "src/App.tsx",
   "src/features/auth/OwnerQuestion.tsx",
   "src/i18n/de.extra.json",
-  "src/i18n/en.extra.json"
+  "src/i18n/en.extra.json",
+  "src/i18n/fr.extra.json"
  ],
  "haengtAb": [
   "P0-S1"
