@@ -24,7 +24,8 @@
   "src/i18n/nl.extra.json",
   "tests/besitzer-rueckfrage.spec.ts",
   "tests/kontobindung.spec.ts",
-  "tests/konto-loeschen.spec.ts"
+  "tests/konto-loeschen.spec.ts",
+  "tests/syncKern.ts"
  ],
  "haengtAb": [
   "P0-S1"
