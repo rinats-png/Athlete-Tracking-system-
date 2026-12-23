@@ -212,6 +212,30 @@ test.describe('Oberfläche', () => {
   })
 })
 
+test('niedriges Querformat: Abbruchzeichen in der Pause ganz lesbar, die Zeit bleibt im Bild, in der Arbeit steht nur die Zahl', async ({ page }) => {
+  test.setTimeout(180_000)
+  await openGuest(page)
+  await page.goto('/plan/uhr')
+  await page.getByTestId('clock-start').click()
+  await expect(page.getByTestId('clock-run')).toBeVisible()
+  const base = JSON.parse((await running(page))!)
+  const f = FORMATS.find((x) => x.id === 'steady_60_60')!
+  for (const size of [{ width: 568, height: 320 }, { width: 844, height: 390 }]) for (const l of LANGS) for (const rest of [true, false]) {
+    const where = `${l} ${size.width} ${rest ? 'Pause' : 'Arbeit'}`
+    await page.setViewportSize(size)
+    await page.evaluate(([k, w, x]) => { localStorage.setItem(k, w); localStorage.setItem('kydon.locale', x) }, [ACTIVE, JSON.stringify({ ...base, startedAt: Date.now() - (rest ? 80_000 : 20_000), data: { ...base.data, preset: f.id, spec: f.spec } }), l])
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('clock-run'), where).toHaveAttribute('data-phase', rest ? 'rest' : 'work')
+    if (rest) await expect(page.getByTestId('clock-run-stop'), where).toBeInViewport({ ratio: 1 })
+    else await expect(page.getByTestId('clock-run-stop'), where).toBeHidden()
+    await expect(page.getByTestId('clock-time'), where).toBeInViewport({ ratio: 0.95 })
+    await expect(page.getByTestId('clock-phase'), where).toBeInViewport({ ratio: 1 })
+    const [a, b] = [(await page.getByTestId('clock-run-stop').boundingBox()), (await page.getByTestId('clock-phase').boundingBox())!]
+    if (a) expect(a.y + a.height, where).toBeLessThanOrEqual(b.y + 1)
+    if (l === 'de') await page.screenshot({ path: test.info().outputPath(`quer-${size.width}-${rest}.png`) })
+  }
+})
+
 test('eine laufende Uhr mit 17, 20 oder 63 läuft ohne Alter, mit Beschwerden und in jedem Bau weiter', async ({ page }) => {
   await openGuest(page)
   await erwachsen(page, null)

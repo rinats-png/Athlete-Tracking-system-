@@ -372,6 +372,7 @@ export function ClockScreen() {
 
   // --- Läuft (Vollbild, Ansatz A) ---------------------------------------------------
   const paused = run.workout.pausedAt != null
+  const resting = state?.phase != null && !state.done && state.phase.kind !== 'work'
   const phaseLabel = !state || state.done ? t('workout.clock.done') : state.phase?.kind === 'prep' ? t('workout.clock.prep') : state.phase?.kind === 'rest' ? t('workout.clock.restPhase') : state.phase?.kind === 'cooldown' ? t('workout.clock.cooldownPhase') : active?.kind === 'amrap' ? t('workout.clock.amrapLabel') : active && isTapped(active.kind) ? run.workout.title : t('workout.clock.round', { n: state.round })
   const total = active ? totalRounds(active) : 0
   const roundsDone = active ? clockRoundsDone(active, state, taps, log) : 0
@@ -410,8 +411,9 @@ export function ClockScreen() {
       {method && (paused || state?.done
         ? <MethodClassInfo name={t(`workout.clock.preset.${data?.preset}`)} method={method} planned={data?.preset === 'intervals' && (fromPlan || !!back)} testId="clock-run-class" className={cn('mt-1 shrink-0 text-center', STAGE_COL, LAND_HIDE)} />
         : <p className={cn('mt-1 shrink-0 text-center text-[12.5px] text-ink-muted', LAND_HIDE)} data-testid="clock-run-class">{t(`method.class.${method.klass}`)}</p>)}
-      {/* Abbruchzeichen bleiben die ganze Uhr über stehen: kein Sprung der Tasten zwischen Runde und Pause. */}
-      {clockFormat(data?.preset)?.guard && !state?.done && <p className={cn('mt-1 shrink-0 text-center text-[12.5px] text-ink-secondary', STAGE_COL, LAND_HIDE)} data-testid="clock-run-stop">{t('prep.warningSigns')} {t('workout.clock.guard.alsoPain')}</p>}
+      {/* Abbruchzeichen bleiben die ganze Uhr über stehen: kein Sprung der Tasten zwischen Runde und Pause.
+          Im niedrigen Querformat ist nur in Pause und Vorlauf Platz dafür. */}
+      {clockFormat(data?.preset)?.guard && !state?.done && <p className={cn('mt-1 shrink-0 text-center text-[12.5px] text-ink-secondary', STAGE_COL, resting || paused ? '[@media(orientation:landscape)_and_(max-height:540px)]:max-w-none' : LAND_HIDE)} data-testid="clock-run-stop">{t('prep.warningSigns')} {t('workout.clock.guard.alsoPain')}</p>}
       {active && !tapped && <Segments className={cn('mt-3', STAGE_COL, LAND_HIDE)} total={total} done={state?.done ? total : Math.max(0, (state?.round ?? 1) - 1)} current={state && state.phase?.kind !== 'prep' && !state.done ? state.round - 1 : null} />}
       {/* Ring: Anteil der verbleibenden Phase (Dauer bekannt), Endpunkt folgt dem Wert; ohne Phase nur die Glasscheibe.
           Bedienung im Ringfeld: +10 s links unten, Pause am Fuß der Scheibe, Weiter rechts unten. */}
