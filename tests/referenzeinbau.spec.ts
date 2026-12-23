@@ -536,11 +536,6 @@ test.describe('Feste Messvarianten', () => {
       nicht: [['hüfthohe Stange', { rowForm: 1 }], ['Ausführung fehlt', { rowForm: undefined }], ['11 Jahre', {}, { ageYears: 11 }], ['16 Jahre', {}, { ageYears: 16 }], ['Junge', {}, { sex: 'male' }]],
     },
     {
-      id: 'carry-lockie-male', slug: 'farmers_carry', werte: { durationSeconds: 28, loadKg: 36, carryForm: 1 }, s: sport('firefighter', null, 25), mitte: 28.46, klein: false,
-      nicht: [['andere Last', { carryForm: 2 }], ['Angabe fehlt', { carryForm: undefined }], ['10 kg trotz Angabe 18 kg', { loadKg: 10 }], ['20 m trotz Angabe 91 m', { distanceM: 20 }], ['keine Feuerwehr', {}, haupt(null, null)], ['17 Jahre', {}, { ageYears: 17 }], ['41 Jahre', {}, { ageYears: 41 }]],
-    },
-    { id: 'carry-lockie-female', slug: 'farmers_carry', werte: { durationSeconds: 33, loadKg: 36, carryForm: 1 }, s: sport('firefighter', null, 25, { sex: 'female' }), mitte: 32.67, klein: true, nicht: [] },
-    {
       id: 'klimmzug1rm-polizei-male-gesamt', slug: 'weighted_pull_up_1rm', werte: { total_load_kg: 125, total_load_bw: 1.4, reps: 1, pullGrip: 1 }, s: sport('special_forces', null, 35), mitte: 121.43, klein: true,
       nicht: [['2 Wiederholungen', { reps: 2 }], ['anderer Griff', { pullGrip: 2 }], ['Griff fehlt', { pullGrip: undefined }], ['andere Sportart', {}, haupt('judo', null)], ['Frau', {}, { sex: 'female' }], ['20 Jahre', {}, { ageYears: 20 }], ['51 Jahre', {}, { ageYears: 51 }]],
     },
@@ -623,11 +618,13 @@ test.describe('Feste Messvarianten', () => {
 })
 
 // Der Ablauf der Quelle weicht ab (docs/forschung/orientierung/gegenpruefung.md); bis zur Entscheidung des Betreibers kein Fremdvergleich.
-test('Unterarmstütz, 10RM und 10/5-Sprungtest: kein Fremdvergleich, der Grund steht da, die alte Fassung bleibt nachrechenbar', () => {
+test('Unterarmstütz, 10RM, 10/5-Sprungtest und Farmer’s Carry: kein Fremdvergleich, der Grund steht da, die alte Fassung bleibt nachrechenbar', () => {
   const faelle: [string, string, Record<string, number>, SubjectContext][] = [
     ['plank-capl-male-10', 'plank_hold', { durationSeconds: 60, stopRule: 2 }, person(null, null, 10)],
     ['bank10rm-piper-male-bis150lb', 'strength_10rm', { squat10RmKg: 80, press10RmKg: 55, total10RmKg: 135, pressExercise: 1 }, person(null, null, 20, { bodyWeightKg: 65 })],
     ['sprung105-freizeit-male', 'multiple_jump_test', { meanJumpHeightCm: 30, meanContactTimeMs: 200, rsi: 1.3, jumpForm: 2 }, person(null, null, 30, { method: 'optical_system' })],
+    ['carry-lockie-male', 'farmers_carry', { durationSeconds: 28, loadKg: 36, carryForm: 1 }, person('firefighter', null, 25)],
+    ['carry-lockie-female', 'farmers_carry', { durationSeconds: 33, loadKg: 36, carryForm: 1 }, person('firefighter', null, 25, { sex: 'female' })],
   ]
   for (const [id, slug, werte, s] of faelle) {
     const sel = selectReferences(slug, werte, s)

@@ -358,6 +358,7 @@ Nach der Gegenprüfung an den Originalarbeiten weicht der Ablauf ab. Die Daten b
 | `plank_hold` | 10.1186/s12889-018-5891-x | Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte |
 | `strength_10rm` | 10.47206/ijsc.v1i1.40 | die App legt nicht fest, wie man sich an das Gewicht herantastet; Quelle nur Bankdrücken |
 | `multiple_jump_test` | 10.3390/sports14110482 | Quelle wertet den besten von drei Sätzen, die App einen Satz |
+| `farmers_carry` | 10.3390/ijerph192113918 | Quelle misst ihn als letzten von acht Tests, die App einzeln |
 
 ## Nicht eingebaut
 

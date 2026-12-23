@@ -136,7 +136,8 @@ export const BINDUNG: Record<string, Bindung> = {
   // Piper et al. 2021: Studenten einer Hochschule in einem Kraftkurs, je Klasse des Körpergewichts.
   // Ausgeblendet am 23.12.2026: Die App legt nicht fest, wie man sich an das Gewicht herantastet (docs/offen.md).
   bank10rm_studenten: 'gesperrt', // vorher 'orientierung'
-  carry_feuerwehr: 'mittelwert',
+  // Ausgeblendet am 23.12.2026: In der Quelle letzter von acht Tests, in der App ein einzelner Test (docs/offen.md).
+  carry_feuerwehr: 'gesperrt', // vorher 'mittelwert'
   // Ausgeblendet am 23.12.2026: Bester von drei Sätzen in der Quelle, ein Satz in der App (docs/offen.md).
   sprung105_freizeit: 'gesperrt', // vorher 'mittelwert'
   // Talaber et al. 2022: eine einzige Einheit, Alter nicht genannt.

@@ -92,8 +92,8 @@ const NACH_GROESSE: ArchivedReference[] = (
 /** Seither ohne Fremdvergleich, weil der Ablauf der Quelle abweicht (`BINDUNG`: 'gesperrt'). */
 const ABLAUF: ArchivedReference[] = [
   ...frueherAngebunden(['plank_kanada', 'bank10rm_studenten'], 'orientierung'),
-  ...frueherAngebunden(['sprung105_freizeit'], 'mittelwert'),
-].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T07:30', entry }))
+  ...frueherAngebunden(['sprung105_freizeit', 'carry_feuerwehr'], 'mittelwert'),
+].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T07:45', entry }))
 
 /**
  * Frühere Fassungen von Referenzregeln, damit eine gespeicherte Einordnung mit

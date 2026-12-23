@@ -1549,7 +1549,7 @@ export const REFERENZSTAENDE: Referenzstand[] = [
     }
   },
   {
-    "version": "2026-12-23T07:30",
+    "version": "2026-12-23T07:45",
     "regeln": {
       "bjj-bank-male": "55668bb8330bb7f5",
       "bjj-judogi-male": "3fef4270d983f7ea",
@@ -1561,8 +1561,6 @@ export const REFERENZSTAENDE: Referenzstand[] = [
       "bronco-weakley-male-centre": "57ca8913218448a1",
       "bronco-weakley-male-front-row": "18ea3fb7bed133be",
       "bronco-weakley-male-halves": "11c542cb79f75cb1",
-      "carry-lockie-female": "5c43fcec1cf7b4b0",
-      "carry-lockie-male": "c1113cc78dd7cb81",
       "cmj-koivunen-female-21-25": "21034d641567cd32",
       "cmj-koivunen-female-26-30": "4980ed9f2bd0bdf4",
       "cmj-koivunen-female-31-35": "4cd6c82dfff05fa3",
