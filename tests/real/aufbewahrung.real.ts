@@ -55,12 +55,16 @@ test('R2 Befund gelöscht, Vermerk geräumt, dann meldet sich Gerät 2 mit dem a
   await schichtAbgleichen(eins, phrase)
   const vermerkt = await serverLabor(k, phrase)
   frist(k)
+  // Woran Gerät 2 es erkennen könnte: es weiss von einer lebenden Zeile, die der Server nicht mehr hat.
+  const gemerkt = await zwei.page.evaluate(() => Object.values((JSON.parse(localStorage.getItem('kydon.health.sync.v1') ?? '{}') as { athletes?: Record<string, { rows: Record<string, { mine: string }> }> }).athletes ?? {}).flatMap((a) => Object.entries(a.rows).flatMap(([id, z]) => (z.mine ? [id] : []))))
+  const dort = new Set(sql<{ entry_id: string }>(`select entry_id from public.health_entries where owner_id = '${k.id}'`).map((z) => z.entry_id))
+  const erkennbar = { gemerkt: gemerkt.length, fehltDort: gemerkt.filter((id) => !dort.has(id)).length }
   await schichtAbgleichen(zwei, phrase)
   const allein = { zwei: await befunde(zwei), server: (await serverLabor(k, phrase)).lebend }
   await schichtAbgleichen(eins, phrase)
   await schichtAbgleichen(zwei, phrase)
   const danach = { eins: await befunde(eins), zwei: await befunde(zwei), server: (await serverLabor(k, phrase)).lebend }
-  festhalten('r2', { vermerkt, allein, danach })
+  festhalten('r2', { vermerkt, erkennbar, allein, danach })
   expect(vermerkt, 'im Vermerk steht kein Wert').toEqual({ lebend: [52], vermerkt: [] })
   expect.soft(allein, 'Gerät 2 allein').toEqual({ zwei: [52], server: [52] })
   expect(danach, 'nachdem Gerät 1 sich wieder gemeldet hat').toEqual({ eins: [52], zwei: [52], server: [52] })

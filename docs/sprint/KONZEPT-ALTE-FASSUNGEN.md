@@ -6,9 +6,9 @@ Auslieferung. Keine Migration gebaut. Gemessen am lokalen Stack mit einer zweite
 
 ## Empfehlung
 
-1. **Vor der ersten Auslieferung:** Die neue App versteht die Abweisung und fordert zum Aktualisieren auf. Heute meldet
-   sie «Der Abgleich wurde abgebrochen (Verbindung oder Server)» (V8, offen). Nachrüsten lässt sich das auf einem
-   Gerät, das alt bleibt, nicht mehr.
+1. **Vor der ersten Auslieferung:** Die neue App versteht die Abweisung und fordert zum Aktualisieren auf.
+   Gebaut auf `cloud/umbau-fassungswechsel` (`b264f7dd`), dort V7 und V8 je dreimal grün am Stack. Noch nicht im gemeinsamen
+   Stand. Nachrüsten lässt sich das auf einem Gerät, das alt bleibt, nicht mehr.
 2. **Ausliefern und zählen**, wie viele Anfragen noch ohne Kennung kommen.
 3. **Abweisen nach Variante B**, wenn es nur noch wenige sind. Vorschlag für die Schwelle: 14 Tage nach der Auslieferung und
    unter 2 % der Konten der letzten 7 Tage. Beide Zahlen sind eine Setzung, keine Messung.
@@ -33,7 +33,8 @@ Bibliothek. Keine oder eine kleinere Nummer heisst alt.
 | E | alles abweisen | **nicht zulässig**: ohne Antwort auf `my_pool_owner` leert die alte App das Gerät eines Teamtrainers (V4) |
 
 Zu B: betroffen sind `athlete_documents`, `athlete_series`, `health_entries` und `push_series`. **Nie** Anmeldung,
-`my_pool_owner`, `sensitive_consents`, `health_shares`, `accounts`, Kontolöschung. Supabase dokumentiert die Einrichtung für
+`my_pool_owner`, `sensitive_consents`, `health_shares`, `accounts`, Kontolöschung. Die Anmeldung ist ein eigener Dienst, den die
+Prüfung gar nicht erreicht; auch die Edge Functions laufen an ihr vorbei, ihr Dienstschlüssel ist ausgenommen (gemessen: 200). Supabase dokumentiert die Einrichtung für
 gehostete Projekte; sie gilt nur für die Datenschnittstelle, nicht für Dateiablage oder Echtzeit. Ob der Kopf dort bis zur
 Datenbank durchkommt, ist ungeprüft (lokal ja).
 
@@ -46,7 +47,8 @@ Datenbank durchkommt, ist ungeprüft (lokal ja).
 | Zweitschrift der Gesundheitsangaben löschen | gemessen: geht aus der alten App, das Gerät behält alles (V5) |
 | Freigabe an den Trainer zurückziehen | gemessen: geht (V6) |
 | Einwilligung je Kategorie widerrufen | gilt sofort auf dem Gerät, auf dem Server **erst nach dem Aktualisieren** (V3). Ohne Abweisung kann er ganz verloren gehen. Eine bestehende Freigabe endet dadurch nicht; dafür ist V6 der Weg |
-| Konto löschen | nicht betroffen: läuft über eine Edge Function. Mit Abweisung nicht eigens gemessen; der Fehler mit den Kopfzeilen dort muss vorher behoben sein |
+| Gesundheitsnahe Angaben widerrufen (neue App, selbst abgewiesen) | gemessen: der Server kennt den Widerruf sofort; die Angabe im Dokument (Ruhepuls) räumt er **erst nach dem Aktualisieren** (V11) |
+| Konto löschen | nicht betroffen: läuft über eine Edge Function. Der ganze Weg mit Abweisung ist nicht eigens gemessen; der Fehler mit den Kopfzeilen dort muss vorher behoben sein |
 | Einzelnen Eintrag löschen | bleibt offen: kommt erst nach dem Aktualisieren und einer Rückfrage an (V2). Ohne Abweisung kommt er gar nicht an (S7) |
 | Hinweis zum Aktualisieren | **in der alten App nicht möglich**, siehe unten |
 
@@ -60,6 +62,13 @@ nichts mehr ändern. Was bleibt:
 2. **Hinweis ausserhalb der App**, sobald die Abweisung gilt: eine kurze Hilfeseite («App ganz schliessen, mit Netz neu
    öffnen; die Daten auf dem Gerät bleiben. Nicht den Browserspeicher leeren und die App nicht entfernen, solange etwas nicht
    abgeglichen ist.»). Mitteilung per Push oder E-Mail wäre möglich, braucht aber Text und Freigabe des Betreibers.
+
+## Was der Browser von der Abweisung sieht
+
+- PostgREST schickt die Freigabe für den Browser auch bei 426 mit; Lesen, Schreiben und `push_series` sind als 426 lesbar (V10).
+- Fehlt sie, meldet der Browser nur einen Netzfehler (V10). Die neue App zeigt dann keinen Hinweis zum Aktualisieren, die Daten
+  bleiben (V9). Abweisen darf darum nur die Datenbank, nicht eine vorgeschaltete Stelle ohne diese Freigabe.
+- Ob die Schnittstelle des Hosters sie bei 426 durchreicht, ist vor dem Scharfschalten an einem Testprojekt nachzusehen.
 
 ## Ablauf und Rücknahme
 
@@ -77,7 +86,7 @@ eine andere Sitzung.
 
 | Frage | Wer | Vorschlag |
 |---|---|---|
-| Kommt der Hinweis «Bitte aktualisieren» noch in die erste Fassung? | Koordination | ja |
+| Hinweis «Jetzt aktualisieren» in den gemeinsamen Stand übernehmen | Koordination | ja, vor der ersten Auslieferung |
 | Schwelle für den Beginn | Betreiber | 14 Tage und unter 2 % |
 | Nutzer alter Fassungen anschreiben? | Betreiber | Hilfeseite ja, Nachricht nur bei vielen Betroffenen |
 | Künftig auch spätere Fassungen abweisen? | Koordination | nur, wenn eine Fassung Daten beschädigen kann |

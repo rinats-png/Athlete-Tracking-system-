@@ -69,3 +69,14 @@ Sofort leeren kann der Server die Zeilen einer Person nicht: er erkennt nicht, w
 2. Gilt für das verschlüsselte Vollbild einer gelöschten Person dasselbe, oder muss es unverzüglich weg?
 3. Darf der Vermerk eines Widerrufs länger bleiben als der übrige, weil er den Widerruf erst durchsetzt?
 4. Die Datenschutzerklärung sagt unter «Aufbewahrung» nichts zu diesen Vermerken. Muss sie das?
+
+## Nachtrag 23.12.2026: R2 ohne Migration schliessen
+
+Es genügt das Muster, das der Abgleich für fehlende Einträge schon hat (C2): fragen statt neu senden. Gemessen in R2: Gerät 2 hat zwei
+lebende Zeilen gemerkt, eine davon gibt es auf dem Server nicht mehr. Genau sie legt es heute neu an. Vorschlag für die Abgleich-Sitzung:
+
+- Fehlt eine **gemerkte** Zeile auf dem Server, wird sie nicht neu angelegt, sondern erfragt: «behalten oder endgültig löschen».
+  Nach einer neuen Phrase greift das nicht fälschlich: die Kennungen der Zeilen hängen am Schlüssel und sind dann andere.
+- Ohne gemerkten Stand (erster Lauf nach Schema 42) ist «geräumt» nicht von «nie gesendet» zu unterscheiden. Dort hilft die alte Zeitmarke `since`:
+  was älter ist und auf dem Server fehlt, ebenfalls erfragen. Das kann zu viele Fragen geben; Prüffall nötig.
+- Variante D aus der Tabelle oben braucht es dann nicht. Das ist aus dem Code und einer Messung abgeleitet, nicht gebaut.

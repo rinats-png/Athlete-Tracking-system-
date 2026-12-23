@@ -1,5 +1,7 @@
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { expect, test } from '@playwright/test'
-import { abgleichen, anmelden, bestand, messen, ruhe, syncStand, werte, type Geraet } from './geraet'
+import { abgleichen, anmelden, bestand, einwilligen, koerper, messen, ruhe, syncStand, werte, widerrufen, type Geraet } from './geraet'
 import { bestandSetzen } from './handgriffe'
 import { befund, befunde, befundLoeschen, einGeraet, gesundheit, laborErlaubt, laborWiderrufen, neu, offen, schichtAbgleichen, schichtAnstossen, serverLabor, trainerMitSchluessel, verknuepfen, zweiGeraete } from './schicht'
 import { API, APP, ausfuehren, dokumente, festhalten, konto, rpc, sql } from './stack'
@@ -21,7 +23,7 @@ test.afterEach(async () => {
 
 type Modus = 'empfohlen' | 'schreiben' | 'alles'
 /** Ab jetzt spricht das Gerät mit der abweisenden Schnittstelle. Zurück kommt, was abgewiesen wurde. */
-async function abweisen(g: Geraet, modus: Modus, ab = 53) {
+async function abweisen(g: Geraet, modus: Modus, ab = 53, ohneFreigabe = false) {
   const abgewiesen: string[] = []
   await g.context.route(`${API}/rest/v1/**`, async (route) => {
     if (!g.netz) return route.fallback()
@@ -29,6 +31,8 @@ async function abweisen(g: Geraet, modus: Modus, ab = 53) {
     const pfad = u.pathname.replace('/rest/v1', '')
     const r = await route.fetch({ url: `${PROBE}${pfad}${u.search}`, headers: { ...route.request().headers(), 'x-probe-modus': modus, 'x-probe-ab': String(ab) } })
     if (r.status() === 426) abgewiesen.push(`${route.request().method()} ${pfad}`)
+    // Eine Antwort ohne Freigabe verwirft der Browser; `fulfill` setzte sie von selbst. Dass er es tut, zeigt V10.
+    if (ohneFreigabe && r.status() === 426) return route.abort('failed')
     await route.fulfill({ response: r })
   })
   return abgewiesen
@@ -176,27 +180,79 @@ test('V6 alte App zieht die Freigabe an den Trainer zurück, während sie abgewi
 })
 
 /** Die neue App, nachdem der Server die Grenze auf 54 gehoben hat. Zurück kommt, was dasteht und was wo liegt. */
-async function spaetereGrenze(browser: Parameters<typeof neu>[0], nr: string) {
+async function spaetereGrenze(browser: Parameters<typeof neu>[0], nr: string, ohneFreigabe = false) {
   const k = await konto(nr)
   const g = await neu(browser, 'neue App')
   await g.context.route(`${APP}/**`, (route) => route.continue({ headers: { ...route.request().headers(), 'x-fassung': 'neu' } }))
   await anmelden(g, k)
   await messen(g, 3000)
   await abgleichen(g)
-  const abgewiesen = await abweisen(g, 'empfohlen', 54)
+  const abgewiesen = await abweisen(g, 'empfohlen', 54, ohneFreigabe)
   await messen(g, 3111)
   await abgleichen(g, { warten: false, online: true })
   await ruhe(g)
-  const text = (await g.page.locator('main').innerText()).split('\n').filter((zeile) => /abgebrochen|aktualisier|neuere/i.test(zeile))
+  const text = [...new Set((await g.page.locator('body').innerText()).split('\n').filter((zeile) => /abgebrochen|aktualisier|neuere|Fassung nicht/i.test(zeile)))]
   const danach = { werte: await werte(g), server: dokumente(k.id).map((d) => (d.document.results ?? []).map((r) => r.score)) }
   festhalten(nr, { abgewiesen: [...new Set(abgewiesen)], text, danach })
-  return { text, danach }
+  return { k, g, text, danach }
 }
-test('V7 die neue App wird später selbst abgewiesen (Grenze 54): ihre Daten bleiben', async ({ browser }) => {
-  expect((await spaetereGrenze(browser, 'v7')).danach).toEqual({ werte: [3000, 3111], server: [[3000]] })
+test('V7 die neue App wird später selbst abgewiesen (Grenze 54): ihre Daten bleiben, nach dem Ende der Abweisung kommt alles an', async ({ browser }) => {
+  const { k, g, danach } = await spaetereGrenze(browser, 'v7')
+  expect(danach).toEqual({ werte: [3000, 3111], server: [[3000]] })
+  await g.context.unroute(`${API}/rest/v1/**`)
+  await abgleichen(g)
+  expect(dokumente(k.id).map((d) => (d.document.results ?? []).map((r) => r.score))).toEqual([[3000, 3111]])
 })
-test('V8 dasselbe: die neue App sagt, dass sie aktualisiert werden muss', async ({ browser }) => {
-  // Offen: sie meldet «Verbindung oder Server». Versteht sie die Abweisung, schlägt dieser Vermerk an.
-  test.fail()
-  expect((await spaetereGrenze(browser, 'v8')).text.join(' ')).toMatch(/aktualisier|neuere/i)
+test('V8 dasselbe: die neue App sagt, dass sie aktualisiert werden muss, und bietet es an', async ({ browser }) => {
+  const { g, text } = await spaetereGrenze(browser, 'v8')
+  expect(text.join(' ')).toMatch(/aktualisier/i)
+  await expect(g.page.getByRole('button', { name: 'Jetzt aktualisieren' }).first()).toBeVisible()
+})
+test('V9 fehlt der Abweisung die Freigabe für den Browser, bleiben die Daten; der Grund ist dann nicht erkennbar', async ({ browser }) => {
+  const { text, danach } = await spaetereGrenze(browser, 'v9', true)
+  expect(danach).toEqual({ werte: [3000, 3111], server: [[3000]] })
+  expect(text.join(' ')).not.toMatch(/Jetzt aktualisieren/)
+})
+test('V10 der Browser kann die Abweisung lesen: Lesen und Schreiben, unmittelbar gegen PostgREST', async ({ browser }) => {
+  const g = await neu(browser, 'Gerät')
+  const page = await g.context.browser()!.newContext({ baseURL: APP }).then((c) => c.newPage())
+  await page.goto('/icon-192.png')
+  // Lässt die Voranfrage zu, die Abweisung selbst trägt keine Freigabe.
+  const stumm = createServer((q, a) => (q.method === 'OPTIONS' ? a.writeHead(200, { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }) : a.writeHead(426)).end())
+  await new Promise<void>((fertig) => stumm.listen(0, '127.0.0.1', fertig))
+  const stand = await page.evaluate(async ({ url, key, ohne }) => {
+    const h = { apikey: key, authorization: `Bearer ${key}`, 'x-client-info': 'supabase-js-web/2', 'content-type': 'application/json' }
+    const aus: Record<string, unknown> = {}
+    for (const [m, pfad] of [['GET', 'athlete_documents'], ['POST', 'health_entries'], ['POST', 'rpc/push_series'], ['DELETE', 'health_entries?owner_id=is.null'], ['GET', 'sensitive_consents'], ['GET', 'accounts'], ['POST', 'rpc/my_pool_owner']])
+      aus[`${m} ${pfad}`] = await fetch(`${url}/${pfad}`, { method: m, headers: h, ...(m === 'POST' ? { body: pfad === 'rpc/push_series' ? '{"p_owner":"00000000-0000-0000-0000-000000000000","p_rows":[]}' : '{}' } : {}) }).then((r) => r.status === 426 ? 426 : 'nicht 426', () => 'nicht lesbar')
+    aus['dieselbe Antwort ohne Freigabe'] = await fetch(ohne, { headers: { 'x-client-info': 'supabase-js-web/2' } }).then((r) => r.status, () => 'nicht lesbar')
+    return aus
+  }, { url: PROBE, key: process.env.REAL_ANON_KEY!, ohne: `http://127.0.0.1:${(stumm.address() as AddressInfo).port}/athlete_documents` })
+  await page.context().close()
+  stumm.close()
+  festhalten('v10', stand)
+  expect(stand).toEqual({ 'GET athlete_documents': 426, 'POST health_entries': 426, 'POST rpc/push_series': 426, 'DELETE health_entries?owner_id=is.null': 'nicht 426', 'GET sensitive_consents': 'nicht 426', 'GET accounts': 'nicht 426', 'POST rpc/my_pool_owner': 'nicht 426', 'dieselbe Antwort ohne Freigabe': 'nicht lesbar' })
+})
+test('V11 Widerruf der gesundheitsnahen Angaben in der abgewiesenen neuen App: der Server kennt ihn sofort, geräumt wird nach dem Aktualisieren', async ({ browser }) => {
+  const k = await konto('v11')
+  const g = await neu(browser, 'neue App')
+  await g.context.route(`${APP}/**`, (route) => route.continue({ headers: { ...route.request().headers(), 'x-fassung': 'neu' } }))
+  await anmelden(g, k)
+  await einwilligen(g)
+  await messen(g, 3000)
+  await koerper(g, { ruhepuls: 48 })
+  await abgleichen(g)
+  const puls = () => dokumente(k.id).map((d) => d.document.profile?.restingHr ?? null)
+  const gilt = () => sql<{ gilt: boolean }>(`select withdrawn_at is null as gilt from public.sensitive_consents where user_id = '${k.id}'`).map((z) => z.gilt)
+  expect([puls(), gilt()], 'Ausgangslage').toEqual([[48], [true]])
+  const abgewiesen = await abweisen(g, 'empfohlen', 54)
+  await widerrufen(g)
+  await ruhe(g)
+  const waehrend = { gilt: gilt(), puls: puls(), abgewiesen: [...new Set(abgewiesen)] }
+  await g.context.unroute(`${API}/rest/v1/**`)
+  await abgleichen(g)
+  const danach = { gilt: gilt(), puls: puls() }
+  festhalten('v11', { waehrend, danach })
+  expect.soft(waehrend.gilt, 'der Widerruf selbst').toEqual([false])
+  expect(danach).toEqual({ gilt: [false], puls: [null] })
 })
