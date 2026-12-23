@@ -17,7 +17,9 @@ Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppe
 | Zwei Prüffälle zum Literaturwert rot seit dem neuen Messfehler-Stand | Sitzung Entwicklung und Design |
 | P9 umgesetzt: keine Rangziffer, keine «Hebel»-Zahl, feste Profilreihenfolge in Karte, Trainerübersicht, «Heute», Leistungsprofil, Planvorschlag und Empfehlung: Bestätigung | Abnahme |
 | Preistext zur Anforderungslücke («am meisten bringt») verspricht eine Rangfolge, die es nicht mehr gibt | Betreiber |
-| Planvorschlag und Empfehlung nehmen offene Achsen jetzt in Profilreihenfolge statt nach Grösse der Lücke: fachlich bestätigen | Koordination |
+| Schwerpunktwahl bei mehreren offenen Achsen (Planvorschlag, Empfehlung): am Bildschirm ungeprüft, weil zurzeit keine zwei Achsen eine Einstufung haben | Abnahme |
+| `cloud/b-methoden-regeln` nicht eingemischt (22 Konflikte); beim Zusammenführen muss die Wahl hinter `adviceMode()` bleiben | Integration |
+| 31 rote Prüffälle (Abnahme, Literaturwert, Speicher voll) waren schon vor P9 rot | Integration und Design |
 | `design-system` «Demobestand: Netz oder Grund» zählt vor dem nachgeladenen Netz und ist gelegentlich rot | Sitzung Design |
 | «Wieder zu testen» ohne eigenen Abstand: Profil nennt die KYDON-Vorgabe, Ergebnis keinen Termin | Koordination |
 | Trainerliste, Export, Teilbild und Trainingsschwerpunkte zeigen ohne Einstufung weiter nichts | Koordination |
