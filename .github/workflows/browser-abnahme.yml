@@ -28,8 +28,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { browser: webkit, teil: profil, nr: 1 }
-          - { browser: firefox, teil: profil, nr: 1 }
+          - { browser: webkit, teil: verfahren, nr: 1 }
+          - { browser: firefox, teil: verfahren, nr: 1 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,9 +42,8 @@ jobs:
         run: npm ci
       - name: Prüfbau mit Platzhalter-Server
         run: |
-          # Geprüft wird der Stand Leistungsprofil (P9), mit untergeschobenen Achsenwerten.
-          git checkout -q --detach origin/cloud/s-abnahme-profil
-          git apply tests/abnahme-hilfen/achsen-einschub.patch
+          # Geprüft wird der Stand der Integration mit den Fällen zu gemischten Messverfahren (A03).
+          git checkout -q --detach origin/cloud/s-abnahme-verfahren
           bash scripts/cloud/bau.sh /tmp/neu
       - name: Browser und Videowerkzeug bereitstellen
         run: |
@@ -58,12 +57,12 @@ jobs:
         run: |
           set +e
           lauf() { timeout -s INT "$1" npx playwright test "${@:2}" --project="$B" --retries=1 --trace off --reporter=list --output="/tmp/erg/$RANDOM"; }
-          export KYDON_DIST=/tmp/neu KYDON_ACHSENBAU=1
+          export KYDON_DIST=/tmp/neu
           case "${{ matrix.teil }}" in
-            profil)
+            verfahren)
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
-              lauf 30m tests/abnahme-profil-p9.spec.ts --workers=1 ;;
+              lauf 30m tests/abnahme-verfahren-trainer.spec.ts --workers=1 ;;
           esac
           rot=$?
           exit $rot
