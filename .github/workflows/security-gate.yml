@@ -138,8 +138,30 @@ jobs:
       - name: Browser bereitstellen
         run: npx playwright install --with-deps chromium
 
+      # Der Paketbau des schnellen Tors kennt weder Serveradresse noch Vorschauschalter.
+      # Darin ist der Abgleich nicht eingerichtet, und Fälle mit Konto, Abgleich oder
+      # Trainingsbereich scheitern oder entfallen. Deshalb hier der Prüfbau mit
+      # Platzhalterwerten; er wird nie ausgeliefert und braucht keine Geheimnisse.
+      - name: Prüfbau mit Platzhalter-Server und Vorschau
+        run: scripts/cloud/bau.sh dist
+
       - name: Tests
+        env:
+          KYDON_DIST: dist
         run: npx playwright test ${{ needs.tor.outputs.projekte }} --shard=${{ matrix.teil }}/10
+
+      # Einige Prüffälle prüfen gerade den Bau OHNE Trainingsbereich. Sie laufen einmal
+      # zusätzlich gegen den Bau mit Vorgabeschaltern (Platzhalter-Server), damit der
+      # Prüfumfang nicht kleiner wird.
+      - name: Fälle ohne Trainingsbereich
+        if: ${{ !cancelled() && matrix.teil == 6 }}
+        env:
+          VITE_SUPABASE_URL: https://kydon-pruefung-platzhalter.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: platzhalter
+        run: >-
+          npx playwright test ${{ needs.tor.outputs.projekte }} --output=test-results/ohne-vorschau
+          tests/search.spec.ts tests/athleteToday.spec.ts tests/design-system.spec.ts
+          tests/umbau-w3-nav.spec.ts tests/umbau-w3-diagnostikpfad.spec.ts
 
       - name: Prüfbericht bei Fehlschlag sichern
         if: failure()
