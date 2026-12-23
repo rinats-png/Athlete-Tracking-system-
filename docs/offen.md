@@ -19,7 +19,7 @@ Stand: 22. Dezember 2026
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Feld «Ruhetag» mit einem Tipp? (Abschnitt unten; braucht eine Migration) | Betreiber |
 | Hängt die kleine Startdatei `theme-init.js`, startet die App nicht. Abhilfe wäre, sie mit Prüfsumme in die Seite zu schreiben; das ändert die Sicherheitskopfzeile (`public/_headers`) | Betreiber |
-| Vier Punktwerte ohne Quelle (Griff, Laufökonomie, Radschwelle, Schwimmtechnik): behalten oder ausblenden? | Betreiber |
+| Zwei Punktwerte ohne Quelle (Griff, Laufökonomie; derzeit auf keinem Bildschirm) behalten oder streichen? Radschwelle und Schwimmtechnik sind ausgeblendet (Regel 6), gespeicherte Zahlen bleiben. | Betreiber |
 | Alte App (fcb5f5c8): Dort gelöschte Befunde kehren nach dem Aktualisieren zurück (A1), ebenso nach einem Widerruf (A3) | P0, vor der Auslieferung |
 ## Zur Kenntnis des Betreibers: Lastvergleiche nur bei vollständigen Angaben
 
