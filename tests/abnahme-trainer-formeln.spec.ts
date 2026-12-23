@@ -25,7 +25,7 @@ async function team(page: Page, sprache = 'de') {
     const at = '2026-01-01T00:00:00.000Z'
     const p = (n: number) => String(n).padStart(2, '0')
     const tag = (n: number) => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}` }
-    const e = (n: number, min: number | null) => ({ id: `d${n}`, createdAt: at, updatedAt: at, day: tag(n), sessions: min == null ? [] : [{ id: `s${n}`, durationMin: min, rpe: 5 }], weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' })
+    const e = (n: number, min: number | null) => ({ id: `d${n}`, createdAt: at, updatedAt: at, day: tag(n), sessions: min == null ? [] : [{ id: `s${n}`, durationMin: min, rpe: 5 }], restDay: min == null, weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' })
     const r = (id: string, testSlug: string, vor: number, values: Any, metrics: Any, score: number, deriveVersion = '2026.12.3') => ({ id, createdAt: at, testSlug, performedAt: `${tag(vor)}T10:00:00.000Z`, values, metrics, score, deriveVersion, bodyWeightKg: 80, sex: 'male', ageYears: 30, note: '' })
     s.role = 'coach'
     const a = s.athletes[0]
