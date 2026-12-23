@@ -44,8 +44,8 @@ async function geraet(browser: Browser, k: Konto, anders: object = {}): Promise<
     if (u.hostname !== PLATZHALTER || netz.aus) return r.abort()
     if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 200, headers: cors })
     if (netz.ms) await new Promise((w) => setTimeout(w, netz.ms))
-    const headers = { ...r.request().headers(), apikey: KEY }
-    delete (headers as Record<string, string>).host
+    const headers: Record<string, string> = { ...r.request().headers(), apikey: KEY }
+    delete headers.host
     if (headers.authorization === 'Bearer platzhalter') headers.authorization = `Bearer ${KEY}`
     try {
       const a = await fetch(`${API}${u.pathname}${u.search}`, { method: r.request().method(), headers, body: r.request().postData() ?? undefined })
@@ -65,7 +65,7 @@ async function geraet(browser: Browser, k: Konto, anders: object = {}): Promise<
     w('kydon.account.v1', { name: 'P', email: session.user.email, role: 'athlete', planId: null, createdAt: '2026-01-01T00:00:00.000Z', dpaAcceptedAt: null, dpaVersion: null })
     w('kydon.auth', session)
     if (store) w('kydon.data.v1', store)
-  }, { store: mitTag(anders), session: k.session as never })
+  }, { store: mitTag(anders), session: k.session as unknown as { user: { email: string } } })
   return { context, netz, page: await context.newPage() }
 }
 const zuletzt = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{}').lastSyncedAt ?? null)
@@ -134,12 +134,15 @@ test('TR3 im Konto stehen schon zwei Zeilen desselben Tages (zugleich gesendet):
   expect(tage).toContain('80,9000')
 })
 
-const gewicht = (page: Page, kg: number) => page.evaluate(([v, day]) => {
-  const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
-  const e = d.athletes[0].diary.find((x: { day: string }) => x.day === day)
-  Object.assign(e, { weightKg: v, updatedAt: new Date().toISOString() })
-  localStorage.setItem('kydon.data.v1', JSON.stringify(d))
-}, [kg, TAG] as const)
+/** Wie die Eingabe in der App: Kennt sie Listen, steht die Änderung auch dort (`trackDays`). */
+async function gewicht(page: Page, kg: number) {
+  const vor = JSON.parse(await page.evaluate(() => localStorage.getItem('kydon.data.v1')!))
+  const nach = structuredClone(vor)
+  Object.assign(nach.athletes[0].diary.find((x: { day: string }) => x.day === TAG), { weightKg: kg, updatedAt: new Date().toISOString() })
+  const pfad = '../src/domain/trackDays'
+  const neu = 'tage' in vor.athletes[0] ? (await import(pfad)).trackDays(vor, nach, () => crypto.randomUUID()) : nach
+  await page.evaluate((d) => localStorage.setItem('kydon.data.v1', d), JSON.stringify(neu))
+}
 
 test('TR4 nach dem Räumen trägt jemand mit eigener Einwilligung Schlaf ein: Der Inhaber ändert danach das Gewicht, und der Schlaf bleibt', async ({ browser }) => {
   const k = await konto()

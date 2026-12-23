@@ -15,6 +15,8 @@ import { USER } from './syncServer'
  */
 const TIEFE = Number(process.env.KYDON_TIEFE ?? 2)
 const TEILE = 8
+const ENDE = process.env.KYDON_ENDE ?? 'sofort'
+const WAHL = (process.env.KYDON_WAHL ?? 'mine') as 'mine' | 'theirs' | 'gemischt'
 const DAY = '2026-12-05'
 const NOW = `${DAY}T08:00:00.000Z`
 type Inhalt = { weightKg?: number | null; steps?: number | null }
@@ -104,7 +106,16 @@ class Spiel {
     }
     for (const g of this.g) { const c = this.frage(g); if (c && c.theirs && !c.mineGone && c.fields.length > 0 && c.fields.every((f) => (this.eintrag(g) as never)?.[f] === (c.theirs as never)[f])) return `Frage ohne Unterschied. ${lage()}` }
     // Danach beantwortet jemand alles; beide müssen dasselbe zeigen.
-    for (let r = 0; r < 6; r++) for (const g of this.g) { await g.sync(); const c = this.frage(g); if (c) await g.decide(c, 'mine') }
+    // Die App gleicht nach jeder Antwort sofort ab (`SyncPanel.resolve`). ENDE: `sofort`; `verloren`: dieser Abgleich bekommt beim ersten Mal keine
+    // Antwort; `offline`: beide antworten einmal ohne Netz, erst danach wie die App; `nie`: wie vor dem Einbau, niemand gleicht nach der Antwort ab.
+    for (let r = 0; r < 6; r++) for (const [i, g] of this.g.entries()) {
+      await g.sync()
+      const c = this.frage(g); if (!c) continue
+      await g.decide(c, WAHL === 'gemischt' ? (i ? 'theirs' : 'mine') : WAHL)
+      if (ENDE === 'nie' || (ENDE === 'offline' && r === 0)) continue
+      if (ENDE === 'verloren' && r === 0) { let einmal = true; g.plan = (_n, _m, url) => (url.includes('push_series') && einmal ? ((einmal = false), 'lost') : undefined) }
+      await g.sync(); g.plan = null
+    }
     for (const g of this.g) await g.sync()
     if (this.g.some((g) => this.frage(g))) return `nach sechs Runden Antworten noch eine Frage. ${lage()}`
     if (this.kg(this.g[0]) !== this.kg(this.g[1]) || this.st(this.g[0]) !== this.st(this.g[1])) return `«abgeglichen», aber verschieden. ${lage()}`

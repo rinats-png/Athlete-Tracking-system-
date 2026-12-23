@@ -1374,3 +1374,36 @@ Fund ZN-c. Mitgeliefert: `geloescht-zweitschriften` grün, `zwei-reiter-regel` 9
 
 **Nicht geprüft:** ein echtes Fenster der ausgelieferten Fassung (hier nachgeahmt durch ihr Schreiben), Safari und Firefox, eine Zweitschrift ohne Besitzer neben
 einem Bestand mit derselben Anfangskennung `athlete-1`, echter Supabase-Stapel.
+
+## Tagesregel, Einbau in den Abgleich, Prüfung an `36aaefb6` (Migration `34e9f059`): Nein
+
+**Geänderte Hilfsfunktion (Abgleich gleich nach jeder Antwort): zulässig.** Die App tut genau das: `SyncPanel.resolve` ist der einzige Antwortweg und gleicht nach
+jeder angenommenen Antwort ab. Gegenprobe: Scheitert dieser Abgleich (ohne Netz oder Antwort verloren), bleiben alle Abfolgen grün. Fällt er ganz weg, wird
+391 von 552 Mal nach sechs Runden noch gefragt; verloren geht auch dann nichts.
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| TD | schwer, **still**, neu | Team: Der Inhaber widerruft und räumt. Danach bekommt ein Gerät der Trainerin, das noch die ausgelieferte App hatte, die neue: Beim ersten Abgleich steht sein Schlaf wieder im Konto, ohne Frage, und bleibt. Am Stand davor (`60b13f3a`) wurde gefragt, und im Konto stand nichts. Ursache: `cleared` in `syncDays.ts` verlangt eigene Listen (`was`); nach dem Umstieg gibt es keine | `fremdpruefung-tagesregel-alt` TD |
+| TB-a | mittel bis schwer, neu | Platz: Ein voll geführtes Jahr wächst auf dem Gerät von 140 000 auf 471 000 Zeichen. Zwölf Personen mit einem Jahr oder 25 mit einem halben: Jeder Abgleich endet mit «Speicher voll», nichts kommt ins Konto. Am Stand davor gehen beide durch. Auf dem Gerät geht nichts verloren, die App meldet es | `fremdpruefung-tagesregel-voll` |
+| TB-b | leicht bis mittel, nur Übergangszeit | Löscht die neue App einen Tag, zeigt ihn die ausgelieferte weiter (`updatedAt` der leeren Zeile bleibt gleich). Nach ihrer Aktualisierung kommt der gelöschte Wert als Frage auf alle Geräte | `fremdpruefung-tagesregel-alt` TA |
+| TE | mittel, schon vorher da | Wie TD, wenn das Gerät der Trainerin seinen gemeinsamen Stand verloren hat. Auch an `60b13f3a` rot | `fremdpruefung-tagesregel-team`, «gemeinsamer Stand verloren» |
+| TB-d | leicht | Löscht jemand den Tag, während abgeglichen wird, bleibt eine Rückfrage ohne Inhalt stehen, vermutlich bis zum nächsten Abgleich | `sync-zufall` ab 7300387 und 7300596 |
+| TB-c | Schönheit | Die ausgelieferte App führt geleerte Tage als leere Einträge | |
+
+**Hält (nachgebauter Server mit Auslöser):** alle Abfolgen zweier Geräte am selben Tag bis Tiefe 2 (je 552; Antworten «hier», «dort», gemischt; Netz da, weg, Antwort
+verloren) und bis Tiefe 3 mit «hier» (6408): 0 rot. Zwei neue Geräte neben der ausgelieferten App: 450 Zufallsläufe, dazu 600 mit Umstieg mitten im Lauf: kein stiller
+Verlust, keine Uneinigkeit. Gemeldet wurden dabei nur alte Eigenheiten der ausgelieferten App (sie überschreibt eigenes Ungesendetes, ihre Löschungen erreichen das Konto
+nicht). 18 von 20 Widerrufslagen im Team grün, rot nur TE. `fremdpruefung-zufall` 250 Läufe grün.
+
+**`sync-zufall`, 700 neue Läufe, 5 Meldungen:** zweimal TB-d; zweimal Körperwerte (7300640, 7300115), auch am Stand davor rot, nicht Teil der Tagesregel; einmal
+Fehlalarm (7300568: ganze Person gelöscht, die Werte standen dort schon in der offenen Frage). 920377 ist rot und war davor grün, betrifft aber ebenfalls Körperwerte.
+
+**Echter Postgres (lokaler Stapel, Netz nach aussen gesperrt, Zeitpläne auf eine tote Adresse):** gebaute App mit einem Konto, TR1 bis TR6 grün. Die Migration lässt sich ein
+zweites Mal einspielen.
+
+S1a (Körperwert, Person gelöscht) ist weiter rot, wie gemeldet.
+
+**Mitgelieferte Abgleichfälle:** 705 ausgewählt, beim Schreiben dieses Berichts 157 gelaufen, alle grün; der Rest läuft noch.
+
+**Nicht geprüft:** TD und TB-a auf echtem Stapel, Teambestand dort überhaupt, Sicherung und Import mit den Listen, Tiefe 3 mit gemischten Antworten, Safari und Firefox,
+eine gezielte Gegenprobe der mitgelieferten Fälle mit eingebauten Fehlern.
