@@ -34,6 +34,8 @@ const allMetrics = (testDef: TestDefinition): Record<string, number> => {
     delete values.run3DistanceM
     delete values.run3Seconds
   }
+  // Sprungprofil: Mit mehr Last wird der Sprung niedriger, sonst gibt es keins.
+  if (values.sjHeight0Cm != null) Object.assign(values, { sjHeight0Cm: 35, load1Kg: 20, sjHeight1Cm: 28, load2Kg: 40, sjHeight2Cm: 22 })
   return deriveMetrics(testDef, values, { bodyWeightKg: 78, ageYears: 28, sex: 'male' })
 }
 
