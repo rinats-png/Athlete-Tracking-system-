@@ -474,6 +474,8 @@
     "run_economy_score": "Løpsøkonomi (tilnærming)",
     "css_speed_m_s": "Kritisk svømmehastighet",
     "css_pace_s_100m": "CSS-tempo per 100 m",
+    "thresholdPaceS100": "Terskelfart per 100 m",
+    "strokeLengthM": "Taklengde",
     "total_time_s": "Total tid",
     "run_total_s": "Total løpstid",
     "station_total_s": "Total stasjonstid",
@@ -525,7 +527,6 @@
     "race_station_change": "Minste endring per stasjon",
     "press10RmKg": "Press 10RM",
     "rsi": "Reaktiv styrkeindeks (RSI)",
-    "reps": "Repetisjoner",
     "durationSeconds": "Tid",
     "peakForceN": "Toppkraft",
     "reboundHeightCm": "Hopphøyde",
@@ -746,6 +747,7 @@
       "no_reference": "Det finnes ingen robust referanse for denne testen. Verdien forblir sammenlignbar med deg selv.",
       "anchor_only": "Kilden oppgir bare ett ankerpunkt, ingen fordeling — det viser en avstand, ikke et nivå.",
       "median_only": "Kilden oppgir bare gruppens median, ingen spredning — det viser en avstand, ikke et nivå.",
+      "source_band": "Kilden bruker sine egne bånd. KYDON regner dem ikke om til et nivå.",
       "orientation_only": "Kildens protokoll eller gruppe passer ikke helt til målingen din. Sammenligningen vises derfor bare til orientering, med en merknad om forskjellen — den gir ikke et nivå.",
       "small_sample": "Sammenligningsgruppen har bare 30 til 49 personer. Derfor vises bare gruppens midtverdi som grov orientering; et nivå eller en rangering ville ikke vært pålitelig med så få personer.",
       "field_only": "Det sammenlignes bare med personer som har deltatt i konkurranser, ikke med alle som trener. Derfor står sammenligningen med konkurransefeltet her, men ikke noe nivå.",
@@ -791,6 +793,7 @@
     "axisNoRatingShort": "ingen referanse",
     "axisUnmeasured": "ikke målt ennå",
     "strengths": "Dine styrker",
+    "unrated": "Målte akser uten nivå: {{count}}. De tilgjengelige sammenligningsverdiene er ikke tilstrekkelige; hvert resultat oppgir årsaken.",
     "noStrengths": "Styrker krever minst tre målte akser.",
     "potential": "Største potensial",
     "potentialBody": "Diagnostikken så langt viser størst rom for forbedring her.",
@@ -806,7 +809,7 @@
     "why": "Hvorfor?",
     "reasons": {
       "never_measured": "Denne testen mangler fortsatt i profilen.",
-      "overdue": "Siste måling er eldre enn det satte intervallet.",
+      "overdue": "Den siste målingen er eldre enn intervallet: din innstilling, ellers KYDONs standardverdi.",
       "feeds_weak_axis": "Testen inngår i aksen med størst udekket informasjonsbehov.",
       "questionable_last": "Siste resultat står med forbehold.",
       "reference": "Det finnes en referanse for deg — verdien kan vurderes.",
@@ -984,6 +987,7 @@
     "step3Hint": "Først etter dette skrives noe.",
     "willImport": "{{count}} verdier importeres.",
     "willSkip": "{{count}} rader utelates — vanligvis mangler datoen, eller raden inneholder ikke noe tall.",
+    "outside": "Ikke overført fordi verdien ligger utenfor testens grenser, eller datoen ligger i fremtiden: {{count}}",
     "needDate": "Uten datokolonne kan ingenting importeres: en måling uten tidspunkt har ingen historikk.",
     "day": "Dato",
     "value": "Verdi",
@@ -1134,6 +1138,7 @@
     "evidence_one": "fra {{count}} måling",
     "evidence_other": "fra {{count}} målinger",
     "noDiscipline": "Uten valgt disiplin finnes det ikke noe krav å lese profilen mot. Velg én i profilen din.",
+    "unrated": "Målt, men uten nivå:",
     "tooFew": "Så snart én akse i disiplinen din er dekket, viser dette hvor tiden hører hjemme.",
     "unmeasured": "Ikke målt ennå — den største ukjente, ikke et funn:",
     "pending": "KYDON har ennå ingen måleverdi for dette:",
@@ -1733,6 +1738,7 @@
       "title": "Største målbare gap",
       "body": "I den nåværende profilen ligger denne aksen på persentil {{score}}, ved høyt krav i disiplinen. Et målbart gap er ingen årsak til konkurranseprestasjonen.",
       "none": "I den nåværende profilen ligger ingen akse med høyt krav under referansens midtpunkt.",
+      "unknown": "Kan ikke fastslås ennå.",
       "open": "Til prestasjonsprofilen"
     },
     "session": {
@@ -1784,6 +1790,7 @@
       "retest": {
         "chip": "Tid for ny test",
         "sub": "Sist målt {{date}} · intervall {{days}} dager",
+        "subDefault": "Sist målt {{date}} · intervall {{days}} dager (KYDONs standardverdi)",
         "go": "Mål på nytt"
       },
       "state": {

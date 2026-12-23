@@ -193,6 +193,19 @@ export function CsvImportScreen() {
                 {t('csvImport.willSkip', { count: preview.skipped.length })}
               </p>
             )}
+            {preview.outside.length > 0 && (
+              <div className="mt-2 text-[13px] text-warning" data-testid="csv-outside">
+                <p>{t('csvImport.outside', { count: preview.outside.length })}</p>
+                <ul className="mt-1 text-ink-secondary">
+                  {preview.outside.slice(0, 8).map((row, i) => (
+                    <li key={`${row.line}-${row.testSlug}-${i}`}>
+                      {row.day} · {pick(getTest(row.testSlug)?.name, locale)} · {row.value}
+                    </li>
+                  ))}
+                </ul>
+                {preview.outside.length > 8 && <p>{t('csvImport.andMore', { count: preview.outside.length - 8 })}</p>}
+              </div>
+            )}
             {!roles.some((r) => r.kind === 'date') && (
               <p className="mt-2 text-[13px] text-warning">{t('csvImport.needDate')}</p>
             )}
