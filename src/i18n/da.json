@@ -813,7 +813,7 @@
     "why": "Hvorfor?",
     "reasons": {
       "never_measured": "Denne test mangler stadig i profilen.",
-      "overdue": "Den seneste måling er ældre end det fastsatte interval.",
+      "overdue": "Den seneste måling er ældre end intervallet: din indstilling, ellers KYDONs standardværdi.",
       "feeds_weak_axis": "Testen bidrager til den akse med det største åbne informationsbehov.",
       "questionable_last": "Det seneste resultat står med forbehold.",
       "reference": "Der findes en reference for dig — værdien kan indplaceres.",

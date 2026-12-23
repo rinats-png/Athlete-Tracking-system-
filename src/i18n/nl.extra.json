@@ -1,4 +1,25 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "Voor deze test is er geen gecontroleerde norm.",
+      "no_dataset": "Voor deze test is er geen geschikte dataset.",
+      "first": "Dit is je eerste vergelijkbare meting. Je ontwikkeling wordt zichtbaar vanaf de volgende.",
+      "no_goal": "Je hebt voor deze test geen doel ingesteld.",
+      "undefined_measure": "Deze test legt niet vast wat de waarde telt. Twee resultaten zijn daarom niet betrouwbaar te vergelijken."
+    },
+    "limit": {
+      "protocol_differs": "Het protocol of de groep van de bron wijkt af van jouw meting.",
+      "small_sample": "Kleine groep van slechts 30 tot 49 personen. Het midden dient alleen ter oriëntatie, zonder afstand en zonder rang.",
+      "center_only": "Voor deze groep is alleen de afstand tot het midden onderbouwd, geen rang.",
+      "coarse_rank": "Bij deze groepsgrootte is alleen het kwart onderbouwd, geen exacte rang.",
+      "outside_range": "Je waarde ligt buiten de gedocumenteerde waarden. Een exacte rang is niet onderbouwd.",
+      "competition_field": "Er wordt alleen vergeleken met personen die aan wedstrijden hebben deelgenomen.",
+      "low_source_quality": "De bron is maar beperkt betrouwbaar voor een vergelijking.",
+      "machine_read": "De waarden zijn automatisch uit de bron gelezen en nog niet door een mens gecontroleerd."
+    },
+    "rank": "Rang ongeveer {{rank}} van 100, mogelijk is {{from}} tot {{to}}",
+    "rankNote": "Het bereik houdt alleen rekening met het aantal personen in de groep, niet met de schommeling van je meting."
+  },
   "observation": {
     "title": "Observaties",
     "intro": "Getallen die geen prestatie zijn: herstel, omgeving, sensoren, lichaam, screening. Ze worden vastgelegd en in de tijd getoond — maar nooit beoordeeld en nooit meegeteld in het prestatieprofiel.",
@@ -903,7 +924,7 @@
     },
     "nextDate": "Volgende sessie",
     "nextFixed": "Door jou vastgelegd. Dit overschrijft het voorstel van de app overal waar de volgende sessie wordt getoond.",
-    "nextSuggested": "Het voorstel van de app op basis van het gebruikelijke interval. Zodra je een datum kiest, geldt jouw keuze.",
+    "nextSuggested": "Het voorstel van de app volgens de KYDON-standaard. Zodra je een datum kiest, geldt jouw keuze.",
     "suggested": "Voorgesteld",
     "fromDocument": "uit de bronnenlijst",
     "addedForDiscipline": "toegevoegd",
@@ -1170,7 +1191,7 @@
     "overdueEmpty": "Niets is verschuldigd.",
     "overdueLine": "{{test}} is al {{weeks}} weken niet getest.",
     "intervals": "Herhaalintervallen",
-    "intervalsHint": "Interval in dagen per test. Zonder waarde geldt de standaard van {{days}} dagen.",
+    "intervalsHint": "Interval in dagen per test. Zonder opgave geldt de KYDON-standaard van {{days}} dagen.",
     "interval": "Interval",
     "suggest": "Voorstel uit je historie: {{days}} dagen",
     "apply": "Toepassen",
@@ -6997,7 +7018,7 @@
     "overdue": "achterstallig",
     "nextBasis": {
       "last_assessment": "{{days}} dagen na je laatste afgeronde testsessie. Het interval is een standaardwaarde van deze app, geen voorschrift uit de literatuur.",
-      "last_result": "{{days}} dagen na je laatste meting — er is nog geen afgeronde testsessie.",
+      "last_result": "{{days}} dagen na je laatste meting — er is nog geen afgeronde testsessie. Het interval is de KYDON-standaard.",
       "none": "Nog geen basis voor een voorstel.",
       "planned": "Door jou vastgelegd."
     },
@@ -7016,7 +7037,6 @@
   "dashboard": {
     "greeting": "Prestatieprofiel",
     "lastAssessment": "Laatste testsessie",
-    "nextDue": "Volgende testsessie gepland",
     "testsLogged": "Tests vastgelegd",
     "strongest": "Sterkste as",
     "weakest": "Grootste achterstand",
@@ -7033,7 +7053,6 @@
     "demoNotice": "Demodata — nog geen sessie gekoppeld.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
-    "retestHint": "Aanbevolen interval: 4 maanden",
     "keyData": "Kerngegevens",
     "strongestIs": "Sterkste as: {{dimension}}",
     "anonymousAthlete": "Atleet",

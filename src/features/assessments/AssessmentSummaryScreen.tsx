@@ -192,7 +192,7 @@ export function AssessmentSummaryScreen() {
             />
           </label>
           <p className="max-w-[46ch] flex-1 text-[12px] leading-relaxed text-ink-muted">
-            {assessment.nextAssessmentOn
+            {assessment.nextAssessmentOn || nextAssessment(data.assessments, data.results).basis === 'planned'
               ? t('assessments.nextFixed')
               : t('assessments.nextSuggested')}
           </p>

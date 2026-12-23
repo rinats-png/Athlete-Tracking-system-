@@ -1,4 +1,25 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "There is no verified norm for this test.",
+      "no_dataset": "There is no suitable dataset for this test.",
+      "first": "This is your first comparable measurement. Your development will show from the next one.",
+      "no_goal": "You have not set a goal for this test.",
+      "undefined_measure": "This test does not define what its value counts, so two results cannot be compared reliably."
+    },
+    "limit": {
+      "protocol_differs": "The protocol or group in the source differs from your measurement.",
+      "small_sample": "Small group of only 30 to 49 people. Its middle is for orientation only, with no distance and no rank.",
+      "center_only": "For this group only the distance to the middle is supported, not a rank.",
+      "coarse_rank": "At this group size only the quarter is supported, not an exact rank.",
+      "outside_range": "Your value lies outside the documented values. An exact rank is not documented.",
+      "competition_field": "You are compared only with people who took part in competitions.",
+      "low_source_quality": "The source is only of limited reliability for a comparison.",
+      "machine_read": "The values were read from the source by machine and have not yet been checked by a person."
+    },
+    "rank": "Rank about {{rank}} of 100, possible range {{from}} to {{to}}",
+    "rankNote": "The range reflects only the number of people in the group, not the variation of your own measurement."
+  },
   "observation": {
     "title": "Observations",
     "intro": "Numbers that are not performance: recovery, environment, sensors, body, screening. They are recorded and shown over time — but never rated and never counted into the performance profile.",
@@ -903,7 +924,7 @@
     },
     "nextDate": "Next session",
     "nextFixed": "Set by you. This overrides the app's suggestion everywhere the next session is shown.",
-    "nextSuggested": "The app's suggestion based on the usual interval. As soon as you pick a date, your choice applies.",
+    "nextSuggested": "The app's suggestion following the KYDON default. As soon as you pick a date, your choice applies.",
     "suggested": "Suggested",
     "fromDocument": "from the source list",
     "addedForDiscipline": "added",
@@ -1170,7 +1191,7 @@
     "overdueEmpty": "Nothing is due.",
     "overdueLine": "{{test}} has not been tested for {{weeks}} weeks.",
     "intervals": "Repeat intervals",
-    "intervalsHint": "Interval in days per test. Without a value the default of {{days}} days applies.",
+    "intervalsHint": "Interval in days per test. Without an entry, the KYDON default of {{days}} days applies.",
     "interval": "Interval",
     "suggest": "Suggestion from your history: {{days}} days",
     "apply": "Apply",
@@ -6997,7 +7018,7 @@
     "overdue": "overdue",
     "nextBasis": {
       "last_assessment": "{{days}} days after your last completed assessment. The interval is a default of this app, not a prescription from the literature.",
-      "last_result": "{{days}} days after your last measurement — there is no completed assessment yet.",
+      "last_result": "{{days}} days after your last measurement — there is no completed assessment yet. The interval is the KYDON default.",
       "none": "No basis for a suggestion yet.",
       "planned": "Set by you."
     },
@@ -7016,7 +7037,6 @@
   "dashboard": {
     "greeting": "Performance profile",
     "lastAssessment": "Last assessment",
-    "nextDue": "Next assessment due",
     "testsLogged": "Tests recorded",
     "strongest": "Strongest axis",
     "weakest": "Biggest gap",
@@ -7033,7 +7053,6 @@
     "demoNotice": "Demo data — no session connected yet.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
-    "retestHint": "Recommended interval: 4 months",
     "keyData": "Key data",
     "strongestIs": "Strongest axis: {{dimension}}",
     "anonymousAthlete": "Athlete",

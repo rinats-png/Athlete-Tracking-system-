@@ -1,4 +1,25 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "Det finnes ingen kontrollert norm for denne testen.",
+      "no_dataset": "Det finnes ikke noe egnet datasett for denne testen.",
+      "first": "Dette er din første sammenlignbare måling. Utviklingen vises fra og med neste.",
+      "no_goal": "Du har ikke satt et mål for denne testen.",
+      "undefined_measure": "Testen fastsetter ikke hva verdien teller. To resultater kan derfor ikke sammenlignes sikkert."
+    },
+    "limit": {
+      "protocol_differs": "Protokollen eller gruppen i kilden avviker fra målingen din.",
+      "small_sample": "Liten gruppe med bare 30 til 49 personer. Midten av gruppen er bare til orientering, uten avstand og uten rang.",
+      "center_only": "For denne gruppen er bare avstanden til midten dokumentert, ikke en rang.",
+      "coarse_rank": "Ved denne gruppestørrelsen er bare fjerdedelen dokumentert, ikke en nøyaktig rang.",
+      "outside_range": "Verdien din ligger utenfor de dokumenterte verdiene. En nøyaktig rang er ikke dokumentert.",
+      "competition_field": "Det sammenlignes bare med personer som har deltatt i konkurranser.",
+      "low_source_quality": "Kilden er bare begrenset pålitelig for en sammenligning.",
+      "machine_read": "Verdiene er lest maskinelt fra kilden og er ennå ikke kontrollert av et menneske."
+    },
+    "rank": "Rang omtrent {{rank}} av 100, mulig er {{from}} til {{to}}",
+    "rankNote": "Intervallet tar bare hensyn til antall personer i gruppen, ikke til variasjonen i målingen din."
+  },
   "observation": {
     "title": "Observasjoner",
     "intro": "Tall som ikke er prestasjon: restitusjon, miljø, sensorer, kropp, screening. De registreres og vises over tid — men vurderes aldri og telles aldri inn i prestasjonsprofilen.",
@@ -903,7 +924,7 @@
     },
     "nextDate": "Neste økt",
     "nextFixed": "Satt av deg. Dette overstyrer appens forslag overalt der neste økt vises.",
-    "nextSuggested": "Appens forslag basert på vanlig intervall. Så snart du velger en dato, gjelder ditt valg.",
+    "nextSuggested": "Appens forslag etter KYDONs standardverdi. Så snart du velger en dato, gjelder ditt valg.",
     "suggested": "Foreslått",
     "fromDocument": "fra kildelisten",
     "addedForDiscipline": "lagt til",
@@ -1170,7 +1191,7 @@
     "overdueEmpty": "Ingenting er forfalt.",
     "overdueLine": "{{test}} er ikke testet på {{weeks}} uker.",
     "intervals": "Retestintervaller",
-    "intervalsHint": "Intervall i dager per test. Uten verdi gjelder standarden på {{days}} dager.",
+    "intervalsHint": "Intervall i dager per test. Uten angivelse gjelder KYDONs standardverdi på {{days}} dager.",
     "interval": "Intervall",
     "suggest": "Forslag fra historikken din: {{days}} dager",
     "apply": "Bruk",
@@ -6997,7 +7018,7 @@
     "overdue": "forfalt",
     "nextBasis": {
       "last_assessment": "{{days}} dager etter din siste fullførte testøkt. Intervallet er en standard i denne appen, ikke en anvisning fra litteraturen.",
-      "last_result": "{{days}} dager etter din siste måling — det finnes ingen fullført testøkt ennå.",
+      "last_result": "{{days}} dager etter din siste måling — det finnes ingen fullført testøkt ennå. Intervallet er KYDONs standardverdi.",
       "none": "Ikke noe grunnlag for et forslag ennå.",
       "planned": "Satt av deg."
     },
@@ -7016,7 +7037,6 @@
   "dashboard": {
     "greeting": "Prestasjonsprofil",
     "lastAssessment": "Siste testøkt",
-    "nextDue": "Neste testøkt anbefalt",
     "testsLogged": "Registrerte tester",
     "strongest": "Sterkeste akse",
     "weakest": "Største gap",
@@ -7033,7 +7053,6 @@
     "demoNotice": "Demodata — ingen økt tilkoblet ennå.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tester",
-    "retestHint": "Anbefalt intervall: 4 måneder",
     "keyData": "Nøkkeltall",
     "strongestIs": "Sterkeste akse: {{dimension}}",
     "anonymousAthlete": "Utøver",
