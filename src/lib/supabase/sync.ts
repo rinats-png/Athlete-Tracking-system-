@@ -156,6 +156,8 @@ interface SeriesRow {
   athlete_id: string
   kind: string
   entry_id: string
+  /** Bleibt auch an einer gelöschten Zeile stehen. */
+  day: string | null
   payload: unknown
   device_id: string
   revision: number
@@ -172,7 +174,7 @@ interface SeriesRow {
 const PAGE = 500
 const HEAD_COLUMNS = 'athlete_id, schema_version, revision, updated_at, device_id, deleted_at'
 const DOCUMENT_COLUMNS = 'athlete_id, document, schema_version, revision, updated_at, device_id, deleted_at'
-const SERIES_COLUMNS = 'athlete_id, kind, entry_id, payload, device_id, revision, schema_version, updated_at, deleted_at'
+const SERIES_COLUMNS = 'athlete_id, kind, entry_id, day, payload, device_id, revision, schema_version, updated_at, deleted_at'
 /** Schreibpakete: höchstens so viele Zeilen und so viele Zeichen je Anfrage. */
 const PUSH_ROWS = 200
 const PUSH_CHARS = 1_500_000
@@ -1311,7 +1313,11 @@ class Run {
         const key = `${p.area}/${p.id}`
         this.settle(athleteId, key)
         if (answer.status === 'ok' || answer.status === 'same') {
-          if (p.shared == null || answer.revision == null) delete known[key]
+          // Schon gelöscht, aber nicht in der Fassung, die hier bekannt war: das war jemand anders. Noch einmal lesen und vergleichen.
+          if (!p.value && answer.status === 'same' && answer.revision != null && answer.revision !== p.expected) {
+            clean = false
+            base.cursor = null
+          } else if (p.shared == null || answer.revision == null) delete known[key]
           else known[key] = [Number(answer.revision), p.shared]
           // Eine offene Frage hält fest, was dort steht. Das ist ab jetzt dies: Verglichen mit der Fassung von vorher, fehlte
           // darin, was eben dazukam — und mit der Antwort ginge es dort wieder weg, als hätte es jemand geleert.
@@ -1387,7 +1393,7 @@ class Run {
       const area = AREA_OF[r.kind]
       if (!area) continue
       const revision = Number(r.revision)
-      if (r.deleted_at) out.push({ area, id: r.entry_id, revision, value: null })
+      if (r.deleted_at) out.push({ area, id: r.entry_id, revision, value: null, ...(r.day ? { day: r.day } : {}), own: r.device_id === this.device })
       else if (r.schema_version > CURRENT_SCHEMA_VERSION) {
         held.add(`${area}/${r.entry_id}`)
         this.newer = true
@@ -1404,7 +1410,7 @@ class Run {
       for (const r of group) {
         const area = AREA_OF[r.kind]
         const value = athlete && entriesOf(athlete, area).get(r.entry_id)
-        if (value) out.push({ area, id: r.entry_id, revision: Number(r.revision), value: this.shapeEntry(area, value), ...(hides(area) && !this.withSensitive ? { raw: value } : {}) })
+        if (value) out.push({ area, id: r.entry_id, revision: Number(r.revision), value: this.shapeEntry(area, value), own: r.device_id === this.device, ...(hides(area) && !this.withSensitive ? { raw: value } : {}) })
         else {
           held.add(`${area}/${r.entry_id}`)
           this.unreadable = true

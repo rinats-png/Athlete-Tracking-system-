@@ -1,6 +1,6 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
-import { arrange, entriesOf, fieldsOf, listOf, markKey, newerMark, packMarks, signatureOf, twinKey, withList, SERIES_AREAS, type DeletionMark, type Entry, type SeriesArea } from './syncRecords'
-import { GONE, OPEN, decide, isOpen, isShared, learned, sharedOf, standing, type Conflict, type Shared } from './syncMerge'
+import { arrange, entriesOf, fieldsOf, hashOf, listOf, markKey, newerMark, packMarks, signatureOf, twinKey, withList, SERIES_AREAS, type DeletionMark, type Entry, type SeriesArea } from './syncRecords'
+import { GONE, OPEN, decide, isOpen, isShared, learned, sharedOf, standing, takeTheirs, type Conflict, type Shared } from './syncMerge'
 
 /**
  * Tägliche Einträge abgleichen: eine Zeile je Eintrag, dieselben drei Stände
@@ -19,6 +19,10 @@ export interface ReadRow {
   id: string
   revision: number
   value: Entry | null
+  /** Zu einer gelöschten Zeile: ihr Tag. Der Inhalt ist dort geleert, der Tag nicht. */
+  day?: string
+  /** Von diesem Gerät zuletzt geschrieben oder gelöscht. Das belegt NICHT, dass es den Inhalt kennt, nur, wessen Schreiben ankam. */
+  own?: boolean
 }
 
 /** Revision und gemeinsamer Stand je Zeile, Schlüssel «Bereich/Kennung». */
@@ -89,6 +93,8 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
       if (!known?.gone) marks.set(key, { area, id, at, n: (known?.n ?? 0) + 1, gone: true })
     }
     const now = new Date().toISOString()
+    /** Zeilen, die weiterführen, was hier gelöscht wurde: ein anderes Gerät hat den Tag inzwischen unter eine andere Kennung gelegt. */
+    const moved = new Map<string, Shared>()
     // Hier entstanden und gesendet, die Antwort ging verloren, und seither hier gelöscht: kein neuer Eintrag von
     // anderswo. Ohne das käme er still zurück, denn einen gemeinsamen Stand mit dieser Zeile gibt es nicht.
     const recalled = (r: ReadRow) => options.sent?.[`${area}/${r.id}`] !== undefined && marks.get(`${area}/${r.id}`)?.gone === true
@@ -188,8 +194,54 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
             else if (stays) incomplete = true
           }
         }
+        /*
+         * Zwei Kennungen wurden hier eine, und bevor das oben ankam, hat jemand die abgelöste Zeile gelöscht. Was aus ihr
+         * herüberkam, wäre unter der anderen Kennung still wieder da. Gelöscht wird es hier auch nicht still: Vielleicht hat
+         * es seither jemand selbst eingetragen. Also fragen; im Konto steht es bis zur Antwort nicht.
+         */
+        for (const [id, entry] of mine) {
+          const old = done.has(id) ? undefined : [...read.values()].find((r) => r.value === null && r.day === String(entry.day) && r.id !== id && !mine.has(r.id) && marks.get(`diary/${r.id}`)?.gone && typeof base[`diary/${r.id}`]?.[1] === 'object')
+          const there = read.get(id)
+          const known = there?.value ? sharedOf('diary', there.value) : base[`diary/${id}`]?.[1]
+          if (!old || there?.value === null || typeof known === 'string') continue
+          const from = base[`diary/${old.id}`][1] as Record<string, string>
+          const fields = [...fieldsOf('diary', entry)].flatMap(([k, v]) => (from[k] === hashOf(v) && (known?.[k] !== from[k] || (there?.own && !old.own)) ? [k] : []))
+          if (fields.length === 0) continue
+          done.add(id)
+          const ask = (theirs: Entry | null, open: string[], revision: number) => conflicts.push({ athleteId: own.id, area, id, fields: open, theirs, mineGone: false, markN: 1, revision })
+          if (!known) {
+            nextBase[`diary/${id}`] = [old.revision, OPEN]
+            ask(null, [], old.revision)
+          } else if (!there?.value) {
+            // Was unter der bleibenden Kennung dort steht, ist noch zu lesen; bis dahin gilt auch die andere als offen.
+            done.add(old.id)
+            incomplete = true
+          } else {
+            const without = takeTheirs({ athleteId: own.id, area, id, fields, theirs: { id }, mineGone: false, markN: 0, revision: null }, there.value)!
+            const before = learned('diary', there.value, base[`diary/${id}`]?.[1], options.sent?.[`diary/${id}`])
+            const v = decide('diary', entry, without, { ...(typeof before === 'object' ? before : (sharedOf('diary', without) as Record<string, string>)), ...Object.fromEntries(fields.map((k) => [k, OPEN])) })
+            const open = v.conflict?.fields ?? fields
+            out.set(id, v.local!)
+            nextBase[`diary/${id}`] = [there.revision, sharedOf('diary', without, open)]
+            ask(without, open, there.revision)
+            if (!isShared('diary', v.server!, known)) pushes.push({ area, id, value: v.server!, expected: there.revision, shared: sharedOf('diary', v.server!, open), theirs: v.server! })
+          }
+        }
         // Hier steht an diesem Tag noch nichts, dort gleich zweimal: eine nach der anderen.
-        for (const [, ...rest] of arriving.values()) if (later(rest)) incomplete = true
+        for (const [day, [first, ...rest]] of arriving) {
+          if (later(rest)) incomplete = true
+          const there = fieldsOf('diary', first.value!)
+          for (const [key, m] of marks) {
+            const shared = m.gone && m.area === 'diary' && !mine.has(m.id) ? base[key]?.[1] : undefined
+            if (typeof shared !== 'object') continue
+            const known = Object.entries(shared)
+            const same = known.filter(([k, hash]) => there.has(k) && hashOf(there.get(k)) === hash).length
+            const old = read.get(m.id)
+            // Der alte Eintrag ist dort weg und war von diesem Tag; oder er steht noch da, und der neue enthält ihn ganz.
+            if (old?.value === null && old.day ? old.day === day && same > 0 : !old && same > 0 && same === known.length) moved.set(first.id, shared)
+          }
+          if (moved.has(first.id)) forget(first.id, now)
+        }
       }
     }
 
@@ -209,7 +261,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
       }
       const was = stated.get(key)
       let row = read.get(id)
-      let shared = before?.[1]
+      let shared = before?.[1] ?? moved.get(id)
       // Unverändert seit dem letzten Lesen (auch: die eigene, eben geschriebene Zeile).
       if (row && before && row.revision === before[0] && !options.reread) row = undefined
       // Vollständig gelesen, und die Zeile fehlt: ihr Grabstein ist schon abgeräumt.

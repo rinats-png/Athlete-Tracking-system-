@@ -270,7 +270,8 @@ export function decide(
   if (mine) {
     // Stand der Eintrag schon gemeinsam da, ist die Löschung dort die jüngere Aussage; was die Zähler sagen, zählt
     // jedes Gerät für sich. Nur ohne gemeinsamen Stand sagen sie, ob er hier nach der Löschung zurückgeholt wurde.
-    const goneThere = (tm?.gone === true && (mm == null || mm.gone || base !== undefined || tm.n > mm.n)) || (trustAbsence && base !== undefined)
+    // War die Löschung selbst der gemeinsame Stand, steht der Eintrag hier, WEIL ihn danach jemand zurückgeholt hat.
+    const goneThere = (tm?.gone === true && (mm == null || mm.gone || (base !== undefined && base !== GONE) || tm.n > mm.n)) || (trustAbsence && base !== undefined)
     if (!goneThere) return { local: mine, server: mine, conflict: null }
     if (isShared(area, mine, base) || isEmptyDay(area, mine)) return { local: undefined, server: undefined, conflict: null }
     return { local: mine, server: undefined, conflict: { fields: [], theirs: null, mineGone: false } }
