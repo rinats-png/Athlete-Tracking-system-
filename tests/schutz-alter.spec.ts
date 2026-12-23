@@ -61,7 +61,7 @@ async function asAthlete(page: Page, birthDate: string | null) {
     // 28 Tage Gewicht und Essen, ein gespeichertes Band und ein Peak-Tag: auch Vorhandenes darf nichts freischalten.
     const back = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10)
     store.athletes[0].diary = Array.from({ length: 28 }, (_, i) => ({ id: `e${i}`, day: back(i), weightKg: 60 + i * 0.1, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: `${back(i)}T08:00:00.000Z`, updatedAt: `${back(i)}T08:00:00.000Z` }))
-    store.athletes[0].meals = Array.from({ length: 28 }, (_, i) => ({ id: `m${i}`, day: back(i), slot: 'lunch', items: [{ id: `p${i}`, foodKey: null, name: 'Essen', source: 'custom', grams: 1000, per100: { kcal: 240, protein: 12, fat: 7, carbs: 30, fiber: 2 }, barcode: null }], note: '', createdAt: `${back(i)}T12:00:00.000Z` }))
+    store.athletes[0].meals = Array.from({ length: 28 }, (_, i) => ({ id: `m${i}`, day: back(i), slot: 'lunch', items: [{ id: `p${i}`, foodKey: null, name: 'Essen', source: 'custom', grams: 1000, per100: { kcal: 240, protein: 12, fat: 7, carbs: 30, fiber: 2 }, barcode: null }], note: '', createdAt: `${back(i)}T12:00:00.000Z`, updatedAt: `${back(i)}T12:00:00.000Z` }))
     store.athletes[0].nutrition = { pal: 1.55, weightRateBand: { minPctWeek: -0.7, maxPctWeek: -0.3 } }
     store.athletes[0].peakWeeks = [{ id: 'w1', name: 'Alt', eventDate: d, days: [{ id: 'pd', day: d, stage: 'peak', weightKg: 60, lookIndex: null, giComfort: null, posingMin: null, note: 'Alter Tag', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }], note: '', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }]
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
@@ -115,6 +115,15 @@ for (const [name, born] of [['16 Jahre', `${year - 16}-01-01`], ['ohne Geburtsda
     })
   })
 }
+
+// Gegenprobe zum Fall unter 18: mit denselben Daten erscheint beim Erwachsenen der beobachtete Umsatz.
+test('Ernährung, Erwachsene: beobachteter Umsatz aus denselben Daten', async ({ page }) => {
+  await asAthlete(page, `${year - 30}-01-01`)
+  await page.goto('/ernaehrung', { waitUntil: 'domcontentloaded' })
+  const ref = page.getByTestId('nutrition-reference')
+  await expect(ref).toContainText('Mifflin')
+  await expect(ref).toContainText(/aus \d+ Tagen mit Mahlzeiten und/)
+})
 
 test('Programmseite, Erwachsene: der Verpflegungssatz bleibt', async ({ page }) => {
   await asAthlete(page, `${year - 30}-01-01`)

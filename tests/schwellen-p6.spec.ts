@@ -188,5 +188,6 @@ test('Vorschlag 13: die Lauftexte zählen Wochen mit drei Läufen, kein «Wochen
     for (const key of ['finding.steady.text', 'finding.num.weeksHit', 'dash.week.sub', 'dash.week.ringsAlt', 'dash.week.ringConsistency', 'insight.consistency.text'])
       expect(text(lang, `runs.${key}`), `${lang} ${key}`).toMatch(/3\+|drei|dreimal|three|tres|trois|drie|tre |tre gånger|tre gange|tre ganger/)
   }
-  expect(text('de', 'runs.finding.steady.text')).toBe('In {{hits}} der letzten 6 abgeschlossenen Wochen bist du mindestens dreimal gelaufen. Kein Hinweis ist keine Entwarnung.')
+  // Bei kurzem Bestand sind es weniger als sechs Wochen; unbekannte Wochen zählen nicht (schutz-lauf).
+  expect(text('de', 'runs.finding.steady.text')).toBe('Abgeschlossene Wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}. Kein Hinweis ist keine Entwarnung.')
 })

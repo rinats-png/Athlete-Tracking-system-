@@ -6,6 +6,7 @@ import { CATEGORY_SYNONYMS, DISCIPLINE_SYNONYMS } from '../src/data/searchSynony
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { normalizeSearch, searchAll, searchSports, sportDocs, testDocs } from '../src/domain/search'
 import type { Localized } from '../src/i18n/pick'
+import { netz } from './ohneNetz'
 
 /** Unabhängige Abnahme Paket A01 Sportsuche (Auftrag F.2, §12 «SPORTSUCHE»). */
 
@@ -322,7 +323,7 @@ test.describe('A01 Oberfläche', () => {
     await page.reload({ waitUntil: 'load' })
     await page.getByTestId('search-input').fill('Judo')
     await expect(page.getByTestId('search-sport-judo')).toBeVisible()
-    await context.setOffline(true)
+    await netz(context, false)
     await page.reload({ waitUntil: 'domcontentloaded' })
     await page.getByTestId('search-input').fill('Freistilringen')
     await expect(page.getByTestId('search-sport-wrestling')).toBeVisible()

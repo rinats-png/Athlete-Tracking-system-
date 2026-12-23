@@ -214,3 +214,24 @@ Trainer: Bestand `trainerDemo()`. Folgebesuch: Service Worker zugelassen, neue S
 Befunde: Der Kaltstart der Athleten ist behoben. Der Kaltstart der Trainer ist es nicht; `COACH_TODAY`
 wird in `src/App.tsx` weiter nachgeladen (naheliegende Ursache, nicht einzeln belegt). Folgebesuche sind
 noch langsamer als vor der Aufteilung.
+
+## Gesamtlauf «phone» auf e630a69b
+
+5205 Fälle. Der Lauf erreichte die Zeitgrenze (7150 s); die 14 offenen Fälle
+wurden in einem zweiten Lauf über die drei betroffenen Dateien nachgeholt
+(16 bestanden, 0 rot).
+
+| | Anzahl |
+|---|---|
+| bestanden (einschliesslich erwarteter Fehlschläge) | 5182 |
+| rot | 4 |
+| ausgelassen | 19 |
+
+| Prüffall | Einordnung |
+|---|---|
+| `quickTimer.spec.ts:34` | Prüffallfehler: «quick-timer» trägt Feld und Kachel; grün, solange das Feld später kam. Prüft jetzt den Dialog |
+| `abnahme-a11y.spec.ts:964` (Rollposition, Mangel A14-5) | Mangel besteht weiter; nur beim ersten Besuch setzt die Ladeanzeige die Position zurück (nachgemessen: 0, dann 1226 und 1226 px). Prüffall besucht die Seite jetzt zweimal |
+| `r12BandWorker.spec.ts:96` | Umgebung: CSP mit Platzhalteradresse, wie zuvor |
+| `sync-konflikte.spec.ts:427` | Last: einzeln 3 von 3 grün |
+
+Neuere Stände von `cloud/integration` sind mit diesem Lauf nicht abgedeckt.

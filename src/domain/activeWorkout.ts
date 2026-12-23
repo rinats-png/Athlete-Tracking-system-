@@ -79,15 +79,10 @@ export const FORGOTTEN_HOURS = 3
  * {@link FORGOTTEN_HOURS} Stunden geplant, z. B. Radtraining drinnen im
  * Zeit-Vollbild, bei dem man nichts antippt).
  *
- * WARUM 60 MINUTEN: Eine lange Ausdauereinheit überzieht ihre geplante
- * Dauer üblicherweise um Ein- und Ausfahren, Verpflegungs- und Toiletten-
- * pausen und einen Start, der nach dem Tipp auf «Start» erst später
- * wirklich beginnt — das liegt im Bereich von Minuten bis etwa einer halben
- * Stunde. Eine volle Stunde darüber ohne einen einzigen Tipp ist eher
- * vergessen als trainiert. Zugleich bleibt sie unter den drei Stunden der
- * Grundregel: eine vergessene lange Einheit läuft so nie länger nach als
- * eine vergessene kurze. Eine Produktfestlegung, keine Trainingsregel und
- * keine Studie (docs/training-starten.md, A8).
+ * WARUM 60 MINUTEN: eigene Festlegung der Bedienung, keine Trainingsregel,
+ * keine Studie (docs/training-starten.md, A8). Der Puffer bleibt unter der
+ * 3-h-Grundregel, damit eine vergessene lange Einheit nicht länger nachläuft
+ * als eine kurze.
  */
 export const LONG_SESSION_BUFFER_MIN = 60
 

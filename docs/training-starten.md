@@ -174,10 +174,7 @@ Stunden geplant (`plannedDurationMin`, z. B. Rad drinnen im Zeit-Vollbild,
 bei dem man nichts antippt), greift das automatische Sichern erst nach
 geplanter Dauer + 60 min Puffer seit dem Start (`LONG_SESSION_BUFFER_MIN`,
 `forgottenAfterMs` in `src/domain/activeWorkout.ts`); die 3 h ohne Aktivität
-gelten zusätzlich weiter. Puffer: Ein-/Ausfahren, Verpflegungs- und
-Toilettenpausen, später Beginn nach «Start» liegen im Bereich von Minuten bis
-etwa einer halben Stunde; eine volle Stunde darüber ohne Tipp ist eher
-vergessen als trainiert — Produktfestlegung, keine Studie. Gesichert wird
+gelten zusätzlich weiter. Der Puffer ist eine eigene Festlegung, keine Studie. Gesichert wird
 dann die Zeit bis zur letzten Aktivität, mindestens aber die Laufzeit bis zur
 geplanten Dauer (nie darüber, Pausen abgezogen) — sonst verschwände genau die
 Einheit ohne Tipp mit null Minuten. Eintrag und Hinweis nennen die Zeit
