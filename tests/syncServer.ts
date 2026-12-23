@@ -1,4 +1,4 @@
-import { expect, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test'
+import { expect, test, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredWorkout } from '../src/lib/store/localStore'
 import { canonicalJson } from '../src/domain/fingerprint'
@@ -26,6 +26,19 @@ export type Row = Record<string, unknown>
 /** `jsonb` ordnet Schlüssel um — wie der echte Server. */
 const reorder = (v: unknown): unknown =>
   Array.isArray(v) ? v.map(reorder) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().reverse().map((k) => [k, reorder((v as Row)[k])])) : v
+
+/**
+ * `timestamptz` rechnet in Mikrosekunden und kommt als «…:00.123456+00:00»
+ * heraus, ohne Nullen am Ende. Wer einen solchen Zeitpunkt durch ein `Date`
+ * schickt, kürzt ihn und trifft die Zeile nicht mehr.
+ */
+const micros = (at: string): number => Date.parse(at) * 1000 + Number((/\.(\d+)/.exec(at)?.[1] ?? '').padEnd(6, '0').slice(3, 6))
+const timestamptz = (us: number): string => {
+  const fraction = String(us % 1_000_000).padStart(6, '0').replace(/0+$/, '')
+  return `${new Date(Math.floor(us / 1000)).toISOString().slice(0, 19)}${fraction && `.${fraction}`}+00:00`
+}
+const isTime = (key: string, value: unknown): value is string => /(_at|_withdrawal)$/.test(key) && typeof value === 'string' && !Number.isNaN(Date.parse(value))
+const asStored = (row: Row): Row => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, isTime(key, value) ? timestamptz(micros(value)) : value]))
 
 export class FakeServer {
   documents: Row[] = []
@@ -62,8 +75,9 @@ export class FakeServer {
   time: () => number = Date.now
 
   now(): string {
-    this.clock = Math.max(this.time(), this.clock + 1)
-    return new Date(this.clock).toISOString()
+    // Bruchteile, die kein `Date` kennt. Zwei Schreibvorgänge fallen oft in dieselbe Millisekunde.
+    this.clock = Math.max(this.time() * 1000 + 457, this.clock + 1)
+    return timestamptz(this.clock)
   }
 
   /** Die nächste passende Anfrage anhalten. `reached` meldet ihr Eintreffen, `release` lässt sie durch. */
@@ -173,6 +187,11 @@ export class FakeServer {
       filters.every(([key, value]) => {
         const [op, ...rest] = value.split('.')
         const arg = rest.join('.')
+        const there = row[key]
+        if (isTime(key, there) && ['eq', 'neq', 'gt'].includes(op)) {
+          const apart = micros(there) - micros(arg)
+          return op === 'eq' ? apart === 0 : op === 'neq' ? apart !== 0 : apart > 0
+        }
         if (op === 'eq') return String(row[key]) === arg
         if (op === 'gt') return typeof row[key] === 'number' ? row[key] > Number(arg) : String(row[key]) > arg
         if (op === 'neq') return String(row[key]) !== arg
@@ -183,7 +202,7 @@ export class FakeServer {
     const single = (req.headers()['accept'] ?? '').includes('pgrst.object')
     const answer = (rows: Row[]) => {
       if (fault === 'lost') return route.abort('connectionreset')
-      rows = rows.map(reorder) as Row[]
+      rows = rows.map((row) => reorder(asStored(row))) as Row[]
       if (!single) return json(200, rows)
       return rows.length === 1 ? json(200, rows[0]) : json(406, { code: 'PGRST116', details: 'The result contains 0 rows', message: 'no rows' })
     }
@@ -194,7 +213,8 @@ export class FakeServer {
       if (order.length) {
         rows = [...rows].sort((a, b) => {
           for (const [key, dir] of order) {
-            const c = typeof a[key] === 'number' ? a[key] - Number(b[key]) : String(a[key]).localeCompare(String(b[key]))
+            const [x, y] = [a[key], b[key]]
+            const c = typeof x === 'number' ? x - Number(y) : isTime(key, x) && isTime(key, y) ? micros(x) - micros(y) : String(a[key]).localeCompare(String(b[key]))
             if (c) return dir === 'desc' ? -c : c
           }
           return 0
@@ -278,8 +298,23 @@ export function filledStore(): StoredData {
 
 // --- Geräte -------------------------------------------------------------------
 
+/**
+ * Geräte des vorigen Falls. Playwright schliesst nur Fenster, die es selbst
+ * geöffnet hat; bliebe jedes Gerät offen, hielte der Browser nach hundert Fällen
+ * den ganzen Speicher.
+ */
+let used: { test: string; contexts: BrowserContext[] } = { test: '', contexts: [] }
+
 export async function device(browser: Browser, server: FakeServer, store: StoredData, extra: Record<string, string> = {}, user = USER): Promise<{ context: BrowserContext; page: Page }> {
+  const { testId, repeatEachIndex, retry } = test.info()
+  const now = [testId, repeatEachIndex, retry].join()
+  if (used.test !== now) {
+    const before = used.contexts
+    used = { test: now, contexts: [] }
+    await Promise.all(before.map((c) => c.close().catch(() => undefined)))
+  }
   const context = await browser.newContext()
+  used.contexts.push(context)
   await context.route('**/fonts.g**', (route) => route.abort())
   await server.attach(context, user)
   await context.addInitScript(({ store, session, extra }) => {
