@@ -24,3 +24,5 @@ Alle sechs Vorschläge sind richtig übernommen (acht Stellen in fünf Sprachen)
 ## Zuwachs bis c678f41e
 
 Gelesen: K8, TS21, TS2, K5, TS1 und der 2-%-Satz in sieben Sprachen. Zahlen, Quellen und Einschränkungen stimmen mit dem Deutschen überein. **Übersetzungen übernehmbar.** Den deutschen Inhalt habe ich nicht geprüft.
+
+K8 ist davon ausgenommen: Der Satz zur Sauerstoffaufnahme wird noch geändert und dann neu gelesen.

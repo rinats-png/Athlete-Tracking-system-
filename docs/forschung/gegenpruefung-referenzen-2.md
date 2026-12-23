@@ -224,3 +224,12 @@ Nicht geprüft: die ganze Prüfsuite und die sechs übrigen Sprachen am Bildschi
 **Frage: Reicht «Einordnung nach Referenzstand vom …» nach einer Bearbeitung?** Ja, damit niemand glaubt, der alte Stand gelte noch. Aber: Schon «Speichern» ohne jede Änderung ersetzt den alten Nachweis, und «Damals verglichen mit …» verschwindet dauerhaft. Vorschlag, kein Hindernis: Den alten Nachweis behalten, wenn Wert, Tag, Variante und Methode gleich bleiben.
 
 **Klein:** Für Stände vor dem 22.12.2026 fehlt ein Archiv. `referenceAt` liefert dann die heutige Fassung, und am Ergebnis steht sie als «Damalige Einordnung». Das ist geraten. Vorschlag: vor `REFERENCES_CHECKED_SINCE` keine damalige Einordnung nennen. Auf `main` speichert die App noch keinen Referenzstand, betroffen sind also höchstens Testbestände.
+
+## Zuwachs f6857811 (seit fc4fae67)
+
+**Ergebnis: Nein, erst das Körpergewicht in `referenceStampAfterEdit` aufnehmen.** 77 Prüffälle aus `referenzmodell` und `umbau-refint` bestanden, Typprüfung ohne Befund.
+
+- **Regel «vor dem ersten geprüften Stand keine damalige Einordnung»: richtig.** Die heutige Fassung gilt nur zwischen dem ersten geprüften und dem aktuellen Stand als damalige. Eine archivierte Fassung gilt weiter in ihrem eigenen Zeitraum.
+- **Zwei umgestellte Fälle in `referenzmodell.spec.ts`: richtig.** Der gedachte frühere Stand ist jetzt der erste geprüfte; die Prüfung selbst ist nicht schwächer geworden.
+- **Mangel, nachgestellt:** Der Vergleich vorher/nachher lässt das Körpergewicht aus. Beim Speichern wird es aber neu bestimmt, zum Beispiel nach geändertem Datum. Fall: `strength_10rm`, geführtes Bankdrücken, 60 kg, Mann, 22 Jahre. Von 66 auf 73 kg Körpergewicht wäre `bank10rm-gefuehrt-male-bis165lb` richtig, gespeichert bleibt `bank10rm-gefuehrt-male-bis150lb`. Bitte `bodyWeightKg` aufnehmen, dazu ein Prüffall.
+- **Zur Sicherheit mit aufnehmen:** `protocol.deviation` und `protocol.abortReason`. Beide sperren den Vergleich, der alte Nachweis bliebe aber stehen. Das Korrekturformular ändert sie heute nicht.
