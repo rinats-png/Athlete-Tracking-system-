@@ -7771,7 +7771,8 @@
     "schritt": {
       "messen": "Miss zuerst einen Test.",
       "wiederholen": "Wiederhole einen Test: Erst dann zeigt sich eine Veränderung.",
-      "ziel": "Setze bei einem Test ein Ziel."
+      "ziel": "Setze bei einem Test ein Ziel.",
+      "veraltet": "Deine Messungen sind zu alt. Wiederhole einen Test."
     },
     "keine": "Hier gibt es zurzeit nichts Belegtes.",
     "weitere": "Noch {{count}} weitere in der Analyse",

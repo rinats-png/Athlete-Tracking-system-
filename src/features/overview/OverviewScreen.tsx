@@ -227,7 +227,14 @@ export function OverviewScreen() {
 
           <Panel>
             <PanelHeader title={t('staerken.moeglichkeiten')} />
-            <AussagenListe aussagen={[...profil.moeglichkeiten, ...profil.offen]} limit={3} leer={leerText(profil, t)} />
+            <AussagenListe aussagen={profil.moeglichkeiten} limit={3} leer={t('staerken.keine')} />
+            {/* Eigene Überschrift: eine fehlende Messung ist keine Schwäche. */}
+            {profil.offen.length > 0 && (
+              <>
+                <h3 className="label-tag border-t border-line px-4 pt-3">{t('staerken.offen')}</h3>
+                <AussagenListe aussagen={profil.offen} limit={3} />
+              </>
+            )}
             <div className="px-4 pb-3">
               <Button asChild variant="outline" size="sm" className="mt-3">
                 <Link to="/analyse">

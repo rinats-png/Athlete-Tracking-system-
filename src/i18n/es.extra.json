@@ -7771,7 +7771,8 @@
     "schritt": {
       "messen": "Mide primero una prueba.",
       "wiederholen": "Repite una prueba: solo entonces se ve un cambio.",
-      "ziel": "Fija un objetivo en una prueba."
+      "ziel": "Fija un objetivo en una prueba.",
+      "veraltet": "Tus mediciones son demasiado antiguas. Repite una prueba."
     },
     "keine": "Ahora mismo no hay nada demostrado aquí.",
     "weitere": "{{count}} más en el análisis",

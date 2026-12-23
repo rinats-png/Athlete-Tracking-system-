@@ -7771,7 +7771,8 @@
     "schritt": {
       "messen": "Mesure d’abord un test.",
       "wiederholen": "Répète un test : un changement n’apparaît qu’ensuite.",
-      "ziel": "Fixe un objectif sur un test."
+      "ziel": "Fixe un objectif sur un test.",
+      "veraltet": "Tes mesures sont trop anciennes. Répète un test."
     },
     "keine": "Rien d’établi ici pour le moment.",
     "weitere": "{{count}} de plus dans l’analyse",

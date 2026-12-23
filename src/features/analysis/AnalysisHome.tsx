@@ -113,7 +113,7 @@ export function AnalysisHome() {
       <div className="grid gap-3 md:grid-cols-2 md:items-start md:gap-4">
         <Panel>
           <PanelHeader title={t('overview.strengths')} />
-          <AussagenListe aussagen={profil.staerken} leer={leerText(profil, t)} />
+          <AussagenListe aussagen={profil.staerken} leer={t('staerken.keine')} />
         </Panel>
         <Panel float>
           <PanelHeader title={t('analysisHome.recommendation')} />

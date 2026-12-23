@@ -7771,7 +7771,8 @@
     "schritt": {
       "messen": "Mät ett test först.",
       "wiederholen": "Upprepa ett test: först då syns en förändring.",
-      "ziel": "Sätt ett mål för ett test."
+      "ziel": "Sätt ett mål för ett test.",
+      "veraltet": "Dina mätningar är för gamla. Upprepa ett test."
     },
     "keine": "Inget belagt här just nu.",
     "weitere": "{{count}} till i analysen",

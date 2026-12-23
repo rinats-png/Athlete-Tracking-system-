@@ -44,6 +44,7 @@ test('Fehlende oder zu alte Messung ist keine Schwäche', () => {
   expect(leer.naechsterSchritt).toBe('messen')
   const alt = staerkenProfil({ profile: profile({ disciplineId: 'judo', testGoals: { back_squat_1rm: 200 } }), results: [r('back_squat_1rm', '2023-01-10', 100)] }, asOf)
   expect([...alt.staerken, ...alt.moeglichkeiten]).toEqual([])
+  expect(alt.naechsterSchritt).toBe('veraltet')
   expect(alt.offen.some((a) => a.grundlage === 'anforderung' && a.grund === 'veraltet')).toBe(true)
   expect(staerkenProfil({ profile: profile(), results: [r('plank_hold', '2026-04-20', 90)] }, asOf).naechsterSchritt).toBe('wiederholen')
 })

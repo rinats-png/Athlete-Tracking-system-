@@ -7771,7 +7771,8 @@
     "schritt": {
       "messen": "Mål først en test.",
       "wiederholen": "Gentag en test: først da viser en ændring sig.",
-      "ziel": "Sæt et mål for en test."
+      "ziel": "Sæt et mål for en test.",
+      "veraltet": "Dine målinger er for gamle. Gentag en test."
     },
     "keine": "Intet dokumenteret her lige nu.",
     "weitere": "{{count}} mere i analysen",

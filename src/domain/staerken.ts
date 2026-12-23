@@ -38,7 +38,7 @@ export interface StaerkenProfil {
   lagen: Aussage[]
   offen: Aussage[]
   /** Nur ohne Stärke und Möglichkeit: was als Nächstes dazu führt. */
-  naechsterSchritt: 'messen' | 'wiederholen' | 'ziel' | null
+  naechsterSchritt: 'messen' | 'veraltet' | 'wiederholen' | 'ziel' | null
 }
 
 /**
@@ -141,7 +141,7 @@ export function staerkenProfil(
     offen: out.filter((a) => a.art === 'offen'),
     naechsterSchritt:
       staerken.length || moeglichkeiten.length ? null
-        : frisch.size === 0 ? 'messen'
+        : frisch.size === 0 ? (alt.size ? 'veraltet' : 'messen')
           : [...frisch].some((slug) => (counts.get(slug) ?? 0) < 2) ? 'wiederholen' : 'ziel',
   }
 }

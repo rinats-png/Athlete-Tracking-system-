@@ -7771,7 +7771,8 @@
     "schritt": {
       "messen": "Meet eerst een test.",
       "wiederholen": "Herhaal een test: pas dan zie je een verandering.",
-      "ziel": "Stel bij een test een doel in."
+      "ziel": "Stel bij een test een doel in.",
+      "veraltet": "Je metingen zijn te oud. Herhaal een test."
     },
     "keine": "Hier is nu niets onderbouwd.",
     "weitere": "Nog {{count}} in de analyse",
