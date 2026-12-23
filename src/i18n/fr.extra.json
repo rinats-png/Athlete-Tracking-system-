@@ -1258,12 +1258,14 @@
       "local": "Ces données restent sur ton appareil. Elles ne rejoignent la copie de sécurité que chiffrées de bout en bout avec ta phrase — sans la phrase, rien ne quitte cet appareil. Ton export les contient intégralement.",
       "open": {
         "state": "On ne sait pas s’il est encore valable",
-        "question": "L’application ne sait pas si ce consentement est encore valable : il y a eu un retrait sur un autre appareil, une nouvelle phrase ou des données venant d’un fichier. Tant que tu ne l’as pas dit, rien n’est affiché, transmis ni partagé.",
+        "question": "L’application ne sait pas si ce consentement est encore valable : il y a eu un retrait sur un autre appareil, une nouvelle phrase, des données venant d’un fichier, ou ses entrées manquent sur cet appareil. Tant que tu ne l’as pas dit, rien n’est affiché, transmis ni partagé.",
         "count": "{{category}}, entrées concernées sur cet appareil : {{count}}. « Non » les supprime définitivement.",
         "none": "Il n’y a pas d’entrées correspondantes sur cet appareil.",
         "keep": "Oui, il est valable",
         "drop": "Non, supprimer",
-        "no": "Non"
+        "no": "Non",
+        "missing_one": "Ton compte contient encore {{count}} entrée correspondante qui manque ici. « Non » la supprime définitivement.",
+        "missing_other": "Ton compte contient encore {{count}} entrées correspondantes qui manquent ici. « Non » les supprime définitivement."
       }
     },
     "categories": {
@@ -1544,6 +1546,13 @@
       "title": "Tes saisies",
       "closed": "Tu peux toujours les consulter, les exporter et les supprimer.",
       "open": "Consulter et supprimer des jours isolés."
+    },
+    "missing": {
+      "title_one": "Il manque sur cet appareil {{count}} entrée qui se trouve encore dans ton compte.",
+      "title_other": "Il manque sur cet appareil {{count}} entrées qui se trouvent encore dans ton compte.",
+      "why": "Tu as peut-être supprimé quelque chose ici avant la mise à jour de l’application : la version précédente ne l’a pas signalé à ton compte. Tant que tu n’as pas répondu, tout reste dans ton compte, n’apparaît pas ici et n’est transmis à personne depuis cet appareil. « Supprimer définitivement » vaut pour tous les appareils. En cas de doute : restaure, puis supprime les entrées une par une.",
+      "restore": "Restaurer",
+      "drop": "Supprimer définitivement"
     }
   },
   "peak": {

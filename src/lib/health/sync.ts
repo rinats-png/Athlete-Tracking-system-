@@ -1,6 +1,7 @@
 import type { StoredAthlete, StoredCycleEntry, StoredLabEntry, StoredMedEntry, StoredPeakWeek, StoredPhotoEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
 import { healthConsentSchema, type HealthCategory } from '@/lib/store/schema'
-import { entryStanding, labelled, mergeConsents, sameConsents, spelledOut, wasEverWithdrawn, withoutWithdrawn, type Standing } from '@/domain/healthConsent'
+import { remark, type RecordArea } from '@/domain/syncRecords'
+import { entryStanding, labelled, mergeConsents, sameConsents, sharedConsents, spelledOut, wasEverWithdrawn, withoutWithdrawn, type Standing } from '@/domain/healthConsent'
 import { isShareNote, mergeNotes, sameNotes, type ShareNote } from './shareNotes'
 
 /**
@@ -96,6 +97,12 @@ export function restoredEntries(athlete: StoredAthlete): Map<string, string> {
   return marksOf(athlete, false)
 }
 
+/** Diese Einträge sind gelöscht, auch wenn sie nicht in diesem Bestand liegen: der nächste Abgleich leert ihre Zeilen. */
+export function markEntriesGone(athlete: StoredAthlete, entryIds: string[], at: string): StoredAthlete {
+  const deletions = [...KIND_OF].reduce((marks, [area, kind]) => remark(marks, area as RecordArea, entryIds.flatMap((id) => (id.startsWith(`${kind}:`) ? [id.slice(kind.length + 1)] : [])), [], at), athlete.deletions)
+  return deletions === athlete.deletions ? athlete : { ...athlete, deletions }
+}
+
 /** Ein entschlüsselter Datensatz vom Server, mitsamt seiner Zeile. */
 export interface IncomingHealth {
   entryId: string
@@ -133,6 +140,12 @@ const CATEGORY_OF: Record<Exclude<HealthKind, 'meta' | 'peak'>, HealthCategory> 
   photo: 'photos',
 }
 
+/** Zu welcher Einwilligung ein Datensatz gehört. `null`: zu keiner. */
+export function categoryOf(entryId: string): HealthCategory | null {
+  const p = parts(entryId)
+  return !p || p.kind === 'meta' || p.kind === 'peak' ? null : CATEGORY_OF[p.kind]
+}
+
 /** Wie es um einen Datensatz steht: gilt er, ist er unklar, oder fällt er unter einen Widerruf (`domain/healthConsent.ts`). */
 export function recordStanding(health: StoredAthlete['health'], entryId: string, data: unknown): Standing {
   const p = parts(entryId)
@@ -162,6 +175,9 @@ export function metaOf(data: unknown): HealthMeta | null {
 }
 /** So steht es im Datensatz: mit ausgeschriebenen Listen, damit ihr Fehlen eine ältere App verrät. */
 export const metaData = ({ consents, trainingKcalPerDay, shares }: HealthMeta) => ({ consents: spelledOut(consents), trainingKcalPerDay, ...(shares?.length ? { shares } : {}) })
+
+/** Was davon auf den Server gehört. */
+export const forServer = (meta: HealthMeta): HealthMeta => ({ ...meta, consents: sharedConsents(meta.consents) })
 
 /** Was von einer gelöschten Person bleibt: welche Einwilligungen widerrufen waren, sonst nichts. `null`: keine. */
 export function withdrawalsOnly(...known: (HealthMeta | null | undefined)[]): HealthMeta | null {

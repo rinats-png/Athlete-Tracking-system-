@@ -1258,12 +1258,14 @@
       "local": "Disse data bliver på din enhed. De når kun frem til andenkopien totalsikret krypteret med din frase — uden frasen forlader intet af det denne enhed. Din eksport indeholder dem fuldstændigt.",
       "open": {
         "state": "Uklart, om det stadig gælder",
-        "question": "Appen ved ikke, om samtykket stadig gælder: der har været en tilbagekaldelse på en anden enhed, en ny frase eller data fra en fil. Indtil du siger til, bliver intet af det vist, overført eller delt.",
+        "question": "Appen ved ikke, om samtykket stadig gælder: der har været en tilbagekaldelse på en anden enhed, en ny frase, data fra en fil, eller posterne mangler på denne enhed. Indtil du siger til, bliver intet af det vist, overført eller delt.",
         "count": "{{category}}, berørte poster på denne enhed: {{count}}. »Nej« sletter dem endeligt.",
         "none": "Der ligger ingen poster om det på denne enhed.",
         "keep": "Ja, det gælder",
         "drop": "Nej, slet",
-        "no": "Nej"
+        "no": "Nej",
+        "missing_one": "Der ligger stadig {{count}} post om det i kontoen, som mangler her. »Nej« sletter den endeligt.",
+        "missing_other": "Der ligger stadig {{count}} poster om det i kontoen, som mangler her. »Nej« sletter dem endeligt."
       }
     },
     "categories": {
@@ -1544,6 +1546,13 @@
       "title": "Dine registreringer",
       "closed": "Du kan altid se, eksportere og slette dem.",
       "open": "Se og slet enkelte dage."
+    },
+    "missing": {
+      "title_one": "På denne enhed mangler {{count}} post, som stadig ligger i kontoen.",
+      "title_other": "På denne enhed mangler {{count}} poster, som stadig ligger i kontoen.",
+      "why": "Måske har du slettet noget her, før appen blev opdateret: den tidligere version gav ikke kontoen besked. Indtil du svarer, bliver alt i kontoen, vises ikke her og sendes ikke videre til nogen fra denne enhed. »Slet endeligt« gælder på alle enheder. Er du i tvivl: gendan, og slet derefter posterne én ad gangen.",
+      "restore": "Gendan",
+      "drop": "Slet endeligt"
     }
   },
   "peak": {

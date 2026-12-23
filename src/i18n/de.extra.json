@@ -1258,12 +1258,14 @@
       "local": "Diese Daten bleiben auf deinem Gerät. In die Zweitschrift gehen sie nur Ende-zu-Ende-verschlüsselt mit deiner Phrase — ohne Phrase verlässt nichts davon dieses Gerät. Dein Export enthält sie vollständig.",
       "open": {
         "state": "Unklar, ob sie noch gilt",
-        "question": "Ob diese Einwilligung noch gilt, weiss die App nicht: Es gab einen Widerruf auf einem anderen Gerät, eine neue Phrase oder einen Stand aus einer Datei. Bis du es sagst, wird nichts davon angezeigt, übertragen oder freigegeben.",
+        "question": "Ob diese Einwilligung noch gilt, weiss die App nicht: Es gab einen Widerruf auf einem anderen Gerät, eine neue Phrase, einen Stand aus einer Datei, oder ihre Einträge fehlen auf diesem Gerät. Bis du es sagst, wird nichts davon angezeigt, übertragen oder freigegeben.",
         "count": "{{category}}, betroffene Einträge auf diesem Gerät: {{count}}. «Nein» löscht sie endgültig.",
         "none": "Auf diesem Gerät liegen dazu keine Einträge.",
         "keep": "Ja, sie gilt",
         "drop": "Nein, löschen",
-        "no": "Nein"
+        "no": "Nein",
+        "missing_one": "Im Konto liegt dazu noch {{count}} Eintrag, der hier fehlt. «Nein» löscht ihn endgültig.",
+        "missing_other": "Im Konto liegen dazu noch {{count}} Einträge, die hier fehlen. «Nein» löscht sie endgültig."
       }
     },
     "categories": {
@@ -1544,6 +1546,13 @@
       "title": "Deine Einträge",
       "closed": "Ansehen, ausgeben und löschen kannst du sie immer.",
       "open": "Einzelne Tage ansehen und löschen."
+    },
+    "missing": {
+      "title_one": "Auf diesem Gerät fehlt {{count}} Eintrag, der im Konto noch liegt.",
+      "title_other": "Auf diesem Gerät fehlen {{count}} Einträge, die im Konto noch liegen.",
+      "why": "Vielleicht hast du hier etwas gelöscht, bevor die App aktualisiert wurde: Die frühere Fassung hat das dem Konto nicht gemeldet. Bis du antwortest, bleibt alles im Konto, erscheint hier nicht und geht von diesem Gerät aus an niemanden. «Endgültig löschen» gilt auf allen Geräten. Im Zweifel: wiederherstellen und danach einzeln löschen.",
+      "restore": "Wiederherstellen",
+      "drop": "Endgültig löschen"
     }
   },
   "peak": {

@@ -1258,12 +1258,14 @@
       "local": "This data stays on your device. It only reaches the second copy end-to-end encrypted with your phrase — without the phrase none of it leaves this device. Your export contains it in full.",
       "open": {
         "state": "Unclear whether it still applies",
-        "question": "The app does not know whether this consent still applies: there was a withdrawal on another device, a new phrase or data from a file. Until you say so, none of it is shown, transferred or shared.",
+        "question": "The app does not know whether this consent still applies: there was a withdrawal on another device, a new phrase, data from a file, or its entries are missing on this device. Until you say so, none of it is shown, transferred or shared.",
         "count": "{{category}}, entries affected on this device: {{count}}. “No” deletes them permanently.",
         "none": "There are no entries for it on this device.",
         "keep": "Yes, it applies",
         "drop": "No, delete",
-        "no": "No"
+        "no": "No",
+        "missing_one": "Your account still holds {{count}} entry for it that is missing here. “No” deletes it permanently.",
+        "missing_other": "Your account still holds {{count}} entries for it that are missing here. “No” deletes them permanently."
       }
     },
     "categories": {
@@ -1544,6 +1546,13 @@
       "title": "Your entries",
       "closed": "You can always view, export and delete them.",
       "open": "View and delete individual days."
+    },
+    "missing": {
+      "title_one": "{{count}} entry that is still in your account is missing on this device.",
+      "title_other": "{{count}} entries that are still in your account are missing on this device.",
+      "why": "Perhaps you deleted something here before the app was updated: the earlier version did not tell your account. Until you answer, everything stays in your account, is not shown here and is not passed on to anyone from this device. “Delete permanently” applies on all devices. If in doubt: restore, then delete entries one by one.",
+      "restore": "Restore",
+      "drop": "Delete permanently"
     }
   },
   "peak": {

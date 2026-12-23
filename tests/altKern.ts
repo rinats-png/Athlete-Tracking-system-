@@ -6,7 +6,7 @@ import { build, type Plugin } from 'vite'
 import type { HealthKeys } from '../src/lib/health/crypto'
 import type { StoredAthlete } from '../src/lib/store/localStore'
 import { stubSession } from './helpers'
-import { Speicher, type KernServer } from './syncKern'
+import { Geraet, Speicher, type KernServer } from './syncKern'
 import { USER } from './syncServer'
 
 /**
@@ -74,7 +74,7 @@ export { emptyData, parseStoredData } from './src/lib/store/schema'`)
 }
 
 export class AltGeraet {
-  private constructor(readonly k: AltKern, private data: { athletes: StoredAthlete[]; activeAthleteId: string }, readonly id: string) {}
+  private constructor(readonly k: AltKern, private data: { athletes: StoredAthlete[]; activeAthleteId: string }, readonly id: string, private readonly server: KernServer, readonly speicher: Speicher) {}
 
   static async neu(server: KernServer, id = 'athlete-1', commit = AUSGELIEFERT): Promise<AltGeraet> {
     const speicher = new Speicher()
@@ -85,9 +85,30 @@ export class AltGeraet {
     const k = new Function('window', 'localStorage', 'sessionStorage', 'navigator', 'fetch', 'document', `${await bundle(commit)}\n;return KERN`)(fenster, speicher, new Speicher(), { onLine: true, language: 'de' }, fetch, { visibilityState: 'visible', addEventListener: () => {} }) as AltKern
     const data = k.emptyData()
     data.athletes[0].id = id
-    return new AltGeraet(k, { ...data, activeAthleteId: id }, id)
+    return new AltGeraet(k, { ...data, activeAthleteId: id }, id, server, speicher)
   }
 
+  /** Dieses Gerät bekommt die neue Fassung: derselbe Gerätespeicher, der Bestand noch in der alten Form. */
+  async aktualisiert(): Promise<Geraet> {
+    this.speicher.setItem('kydon.data.v1', JSON.stringify(this.data))
+    const g = await Geraet.neu(this.server, null, USER, { user: USER, speicher: this.speicher, ablage: new Map(), fenster: {} } as unknown as Geraet)
+    g.k.openTabFor(USER)
+    g.k.claimStore(USER)
+    return g
+  }
+
+  /** Der Gerätespeicher, wie ihn die neue Fassung im Browser vorfindet. */
+  get ablage(): { store: unknown; extra: Record<string, string> } {
+    const keys = ['kydon.device', 'kydon.health.sync.v1']
+    return { store: structuredClone(this.data), extra: Object.fromEntries(keys.flatMap((k) => (this.speicher.getItem(k) == null ? [] : [[k, this.speicher.getItem(k)!]]))) }
+  }
+
+  get athlete(): StoredAthlete {
+    return this.data.athletes[0]
+  }
+  changeAthlete(fn: (a: StoredAthlete) => StoredAthlete) {
+    this.put(fn(this.data.athletes[0]))
+  }
   get health(): Health {
     return this.data.athletes[0].health
   }

@@ -1258,12 +1258,14 @@
       "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw zin — zonder die zin verlaat er niets dit apparaat. Je export bevat ze volledig.",
       "open": {
         "state": "Onduidelijk of ze nog geldt",
-        "question": "De app weet niet of deze toestemming nog geldt: er was een intrekking op een ander apparaat, een nieuwe zin of een stand uit een bestand. Tot jij het zegt, wordt er niets van getoond, overgedragen of gedeeld.",
+        "question": "De app weet niet of deze toestemming nog geldt: er was een intrekking op een ander apparaat, een nieuwe zin, een stand uit een bestand, of de gegevens ontbreken op dit apparaat. Tot jij het zegt, wordt er niets van getoond, overgedragen of gedeeld.",
         "count": "{{category}}, betrokken gegevens op dit apparaat: {{count}}. ‘Nee’ verwijdert ze definitief.",
         "none": "Op dit apparaat staan daarover geen gegevens.",
         "keep": "Ja, ze geldt",
         "drop": "Nee, verwijderen",
-        "no": "Nee"
+        "no": "Nee",
+        "missing_one": "In je account staat hierover nog {{count}} gegeven dat hier ontbreekt. ‘Nee’ verwijdert het definitief.",
+        "missing_other": "In je account staan hierover nog {{count}} gegevens die hier ontbreken. ‘Nee’ verwijdert ze definitief."
       }
     },
     "categories": {
@@ -1544,6 +1546,13 @@
       "title": "Jouw invoer",
       "closed": "Je kunt die altijd bekijken, exporteren en verwijderen.",
       "open": "Losse dagen bekijken en verwijderen."
+    },
+    "missing": {
+      "title_one": "Op dit apparaat ontbreekt {{count}} gegeven dat nog in je account staat.",
+      "title_other": "Op dit apparaat ontbreken {{count}} gegevens die nog in je account staan.",
+      "why": "Misschien heb je hier iets verwijderd voordat de app werd bijgewerkt: de vorige versie heeft dat niet aan je account doorgegeven. Tot je antwoordt, blijft alles in je account, verschijnt het hier niet en gaat het vanaf dit apparaat naar niemand. ‘Definitief verwijderen’ geldt op alle apparaten. Bij twijfel: herstellen en daarna één voor één verwijderen.",
+      "restore": "Herstellen",
+      "drop": "Definitief verwijderen"
     }
   },
   "peak": {

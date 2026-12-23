@@ -1258,12 +1258,14 @@
       "local": "Estos datos se quedan en tu dispositivo. Solo llegan a la copia de seguridad cifrados de extremo a extremo con tu frase: sin la frase nada sale de este dispositivo. Tu exportación los contiene por completo.",
       "open": {
         "state": "No está claro si sigue vigente",
-        "question": "La aplicación no sabe si este consentimiento sigue vigente: hubo una retirada en otro dispositivo, una frase nueva o datos de un archivo. Hasta que lo digas, nada de ello se muestra, se transfiere ni se comparte.",
+        "question": "La aplicación no sabe si este consentimiento sigue vigente: hubo una retirada en otro dispositivo, una frase nueva, datos de un archivo, o sus entradas faltan en este dispositivo. Hasta que lo digas, nada de ello se muestra, se transfiere ni se comparte.",
         "count": "{{category}}, entradas afectadas en este dispositivo: {{count}}. «No» las borra definitivamente.",
         "none": "En este dispositivo no hay entradas al respecto.",
         "keep": "Sí, sigue vigente",
         "drop": "No, borrar",
-        "no": "No"
+        "no": "No",
+        "missing_one": "En tu cuenta queda {{count}} entrada al respecto que falta aquí. «No» la borra definitivamente.",
+        "missing_other": "En tu cuenta quedan {{count}} entradas al respecto que faltan aquí. «No» las borra definitivamente."
       }
     },
     "categories": {
@@ -1544,6 +1546,13 @@
       "title": "Tus registros",
       "closed": "Siempre puedes verlos, exportarlos y eliminarlos.",
       "open": "Ver y eliminar días sueltos."
+    },
+    "missing": {
+      "title_one": "En este dispositivo falta {{count}} entrada que sigue en tu cuenta.",
+      "title_other": "En este dispositivo faltan {{count}} entradas que siguen en tu cuenta.",
+      "why": "Quizá borraste algo aquí antes de que se actualizara la aplicación: la versión anterior no se lo comunicó a tu cuenta. Hasta que respondas, todo permanece en tu cuenta, no aparece aquí y no se envía a nadie desde este dispositivo. «Borrar definitivamente» vale para todos los dispositivos. En caso de duda: restaura y luego borra las entradas una por una.",
+      "restore": "Restaurar",
+      "drop": "Borrar definitivamente"
     }
   },
   "peak": {

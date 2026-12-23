@@ -226,6 +226,16 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   Einwilligungen werden vor den Einträgen geklärt und danach nachgesehen
   (`settleMeta`). Löschen heisst: Inhalt überschreiben und als gelöscht
   vermerken.
+- **Nach dem Aktualisieren von einer Fassung bis Schema 42** (`healthRun.ts`,
+  `healthMissing.ts`): Jene Fassung meldete dem Server weder das Löschen eines
+  einzelnen Eintrags noch jeden Widerruf. Ihr Merkstand, ein Zeitpunkt des
+  Servers, gilt darum noch für den ersten vollständigen Lauf. Was der Server
+  davor schon hatte und hier fehlt, wird nicht geholt, nicht gelöscht und nicht
+  freigegeben, sondern einmal erfragt (`health-missing`). Verglichen werden nur
+  Zeiten des Servers; sagen sie nichts, weil ein anderes Gerät alles noch einmal
+  hochlud, wird gefragt. Fehlt eine Kategorie ganz, gilt auch ihre Einwilligung
+  auf diesem Gerät nicht, bis jemand antwortet; diese Frage kommt zuerst. Ohne
+  Merkstand (frisches Gerät) wird normal geholt.
 - **Kennung je Zusage** (`domain/healthConsent.ts`, dort steht die Regel ganz):
   Ob eine Einwilligung gilt, entscheidet keine Uhr. Jede Zusage hat eine Kennung;
   Einträge und Freigaben tragen die der Zusage, unter der sie entstanden. Ein

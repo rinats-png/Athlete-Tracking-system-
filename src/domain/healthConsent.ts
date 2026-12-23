@@ -99,6 +99,12 @@ const unclear = (at: string) => `alt:${at}`
  * einem Widerruf. Für eine Kopie unter anderer Kennung gilt das nicht (`recognised`).
  */
 const fromAFile = (at: string) => `datei:${at}`
+/**
+ * Der Zweifel, weil auf diesem Gerät alles fehlt, was es zu der Zusage schon
+ * einmal hatte (`doubtMissing`). Er gilt nur hier: auf den Server geht er nicht.
+ */
+const missingHere = (since: string) => `fehlt:${since}`
+const onlyHere = (doubt: string): boolean => doubt.startsWith('fehlt:')
 
 // --- Listen --------------------------------------------------------------------
 
@@ -503,6 +509,32 @@ export function doubtUnconfirmed(consents: HealthConsent[], confirmed: HealthCon
     return rowFrom(c.category, { ...lists, grants })
   })
 }
+
+/**
+ * Von diesen Kategorien ist hier nichts mehr da, obwohl das Gerät schon etwas
+ * davon hatte. Vielleicht war es ein Widerruf: die Fassungen bis Schema 42
+ * verloren ihn wieder, wenn ein anderes Gerät inzwischen die Einwilligungen neu
+ * geschrieben hatte. Bis jemand antwortet, gelten sie auf diesem Gerät nicht.
+ */
+export function doubtMissing(health: StoredHealth, categories: HealthCategory[], since: string): StoredHealth {
+  const doubt = missingHere(since)
+  let next = health
+  for (const category of categories) {
+    const lists = listsOf(rowOf(health, category))
+    // Schon gefragt, vielleicht auch schon beantwortet.
+    if (lists.grants.some((g) => g.doubts.includes(doubt) || g.knew.includes(doubt))) continue
+    if (!lists.grants.some((g) => standing(lists, g.at) === 'valid')) continue
+    next = replaceRow(next, rowFrom(category, { ...lists, grants: lists.grants.map((g) => (standing(lists, g.at) === 'valid' ? { ...g, doubts: union(g.doubts, [doubt]) } : g)) }))
+  }
+  return next
+}
+/** Was andere Geräte davon wissen sollen: ohne den Zweifel, der nur hier gilt. */
+export const sharedConsents = (consents: HealthConsent[]): HealthConsent[] =>
+  consents.map((c) => {
+    const lists = listsOf(c)
+    if (!lists.grants.some((g) => g.doubts.some(onlyHere))) return c
+    return rowFrom(c.category, { ...lists, grants: lists.grants.map((g) => ({ ...g, doubts: g.doubts.filter((d) => !onlyHere(d)) })) })
+  })
 
 /** Das Gegenstück auf dem Gerät, das den Schlüssel wechselt: was hier gilt, gilt danach ohne Rückfrage. */
 export const confirmGrants = (consents: HealthConsent[], doubt: string): HealthConsent[] =>

@@ -1258,12 +1258,14 @@
       "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt.",
       "open": {
         "state": "Oklart om det fortfarande gäller",
-        "question": "Appen vet inte om samtycket fortfarande gäller: det har skett en återkallelse på en annan enhet, en ny fras eller uppgifter från en fil. Tills du säger till visas, överförs och delas inget av det.",
+        "question": "Appen vet inte om samtycket fortfarande gäller: det har skett en återkallelse på en annan enhet, en ny fras, uppgifter från en fil, eller så saknas dess poster på den här enheten. Tills du säger till visas, överförs och delas inget av det.",
         "count": "{{category}}, berörda poster på den här enheten: {{count}}. ”Nej” raderar dem slutgiltigt.",
         "none": "På den här enheten finns inga sådana poster.",
         "keep": "Ja, det gäller",
         "drop": "Nej, radera",
-        "no": "Nej"
+        "no": "Nej",
+        "missing_one": "I kontot finns fortfarande {{count}} sådan post som saknas här. ”Nej” raderar den slutgiltigt.",
+        "missing_other": "I kontot finns fortfarande {{count}} sådana poster som saknas här. ”Nej” raderar dem slutgiltigt."
       }
     },
     "categories": {
@@ -1544,6 +1546,13 @@
       "title": "Dina poster",
       "closed": "Du kan alltid se, exportera och ta bort dem.",
       "open": "Se och ta bort enskilda dagar."
+    },
+    "missing": {
+      "title_one": "På den här enheten saknas {{count}} post som fortfarande finns i kontot.",
+      "title_other": "På den här enheten saknas {{count}} poster som fortfarande finns i kontot.",
+      "why": "Du kanske raderade något här innan appen uppdaterades: den tidigare versionen meddelade inte kontot. Tills du svarar ligger allt kvar i kontot, visas inte här och skickas inte vidare till någon från den här enheten. ”Radera slutgiltigt” gäller på alla enheter. Om du är osäker: återställ och radera sedan posterna en i taget.",
+      "restore": "Återställ",
+      "drop": "Radera slutgiltigt"
     }
   },
   "peak": {

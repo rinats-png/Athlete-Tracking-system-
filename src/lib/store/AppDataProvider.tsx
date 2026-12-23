@@ -76,6 +76,7 @@ import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
 import { changeHealth, withdrawalsOf, withoutHeld } from '@/domain/healthConsent'
 import { keepMemory } from '@/lib/supabase/healthMemory'
+import { noteMissingDropped } from '@/lib/supabase/healthMissing'
 import { noteHealthChange } from '@/lib/supabase/retractionQueue'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
@@ -91,7 +92,7 @@ import { loadKeep, useForeignStore, withoutPrivate, type Foreign, type Refused }
 import { NOBODY, aimedStore, begunFor, departed, handedBack, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
 import { recallGone, rememberGone } from './goneMemory'
 import type { SyncTarget } from '@/lib/supabase/sync'
-import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
+import { markEntriesGone, mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
 import { withTracking } from './trackedActions'
 import type {
@@ -294,6 +295,8 @@ export interface AppDataValue {
   deletePeakWeek: (id: string) => void
   /** Verschluesselte Datensaetze vom Server einarbeiten (S5). Gibt zurueck, wie viele wirkten. */
   mergeHealthRecords: (athleteId: string, incoming: IncomingHealth[]) => number
+  /** Was hier fehlt und im Konto noch liegt, endgültig löschen (`supabase/healthMissing.ts`). */
+  dropMissingEntries: (entryIds: string[]) => void
   /** Einwilligung eines Athleten setzen. */
   setConsent: (id: string, consent: StoredAthlete['consent']) => void
   /** Archiviert statt gelöscht — Messwerte gehen nie verloren. */
@@ -1481,6 +1484,13 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
             a.id === current.activeAthleteId ? { ...a, peakWeeks: [...a.peakWeeks.filter((w) => w.id !== week.id), week] } : a,
           ),
         })
+      },
+      dropMissingEntries: (entryIds) => {
+        const current = aimed()
+        const before = current.athletes.find((a) => a.id === current.activeAthleteId)
+        if (!before) return
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a === before ? markEntriesGone(a, entryIds, new Date().toISOString()) : a)) })
+        if (mode !== 'demo' && accepts(before.id)) noteMissingDropped(before.id, entryIds)
       },
       mergeHealthRecords: (athleteId, incoming) => {
         const current = latest()
