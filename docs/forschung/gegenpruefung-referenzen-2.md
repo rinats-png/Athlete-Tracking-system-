@@ -146,3 +146,33 @@ Kein Hindernis, aber zu klären:
 
 1. **Cooper-Test 2011 erscheint nie.** Für 18 bis 21 Jahre steht der Eintrag in der Auswahl an zweiter Stelle, der Bildschirm zeigt nur die erste: Jahrgang 1981, 1629 Männer, ohne die Langsamsten. Die Gruppe von 2011 ist neuer, grösser und schliesst die Langsamsten ein. Vorschlag: Reihenfolge tauschen.
 2. **Altersgrenzen als Annahme.** Beim 2,4-km-Lauf ist «18 bis 24» eine Annahme von KYDON. Am Bildschirm steht das nicht, nur das mittlere Alter. Bei FMS führte eine fehlende Altersspanne zum Wegfall. Mehrere ältere Einträge haben ebenfalls gesetzte Grenzen. Vorschlag: eine Regel für alle, mindestens ein Satz am Vergleich.
+
+# Stände 34b93e03 und d5c196b6
+
+23.12.2026, dieselbe unbeteiligte Sitzung.
+
+**Ergebnis: 34b93e03 stimmt. d5c196b6 so nicht übernehmen: Die neue Reihenfolge verändert auch Vergleiche bei Kraftwerten, und drei Prüffälle sind rot.**
+
+## 34b93e03, angenommene Altersgrenzen
+
+- Kein Zahlenwert geändert. 599 auf 578 Einträge: Die 21 fehlenden sind genau die in EINBAU.md genannten zwölf Gruppen.
+- 2,4 km am Bildschirm, deutsch und englisch: «die Quelle nennt nicht, für welches Alter genau sie gelten … nur mit deinen eigenen Werten».
+- BMI-Ausschluss bei Cooper Finnland, Hinweis beim Unterarmstütz und «Vergleichswerte» statt «Norm» sind berichtigt. Der Bereich beim 10RM mit 66 kg ist begründet.
+- Sieben Tests verlieren damit laut Liste ihren einzigen Fremdvergleich. Ob die Regel so streng sein soll, entscheidet die Koordination.
+
+## d5c196b6, Reihenfolge
+
+Beim Cooper-Test richtig: Mit 18 bis 21 Jahren steht Finnland 2011 zuerst, «zwischen Perzentil 21 und 80 · nur Orientierung».
+
+Die Änderung in `rank` (`src/domain/referenceSelection.ts`) gilt aber für alle Tests. «Sonst ändert sich nichts» trifft nicht zu: Bei Bankdrücken, Kniebeuge und Kreuzheben rückt die Relativkraft über alle Gewichtsklassen vor die Last in der eigenen Klasse, wenn diese Klasse klein ist (31 bis 48 Personen). Das betrifft 75 von 6255 gerechneten Lagen.
+
+Beispiel: Frau, 73 Jahre, 80 kg, Bankdrücken 70 kg. Vorher stand dort die eigene Klasse mit 42 Personen und dem Hinweis «kleine Stichprobe». Jetzt steht «Oberstes Viertel innerhalb des Wettkampffelds · über Perzentil 75», 344 Personen. Dass das die Relativkraft ist, steht im Abschnitt «Referenzvergleich» nicht; daneben steht nur «70,0 kg».
+
+Vorschlag: Bereiche nur gegen Einträge derselben Kennzahl gleichstellen, die Reihenfolge zwischen Kennzahlen lassen. Unabhängig davon sollte am Vergleich stehen, welche Kennzahl er meint.
+
+Rot auf d5c196b6, grün auf 34b93e03:
+- `gruppengroesse.spec.ts:201`, 42 Personen, ausserhalb (hell und dunkel): der Fall oben.
+- `mathematik-a.spec.ts:1519` (A-67): rechnet die alte Reihenfolge nach und muss der neuen Regel folgen.
+
+29 betroffene Prüfdateien: 691 bestanden, 3 rot. Typprüfung und sieben Sprachdateien ohne Befund. Die ganze Suite lief nicht.
+Skript `scripts/forschung/reihenfolge-kraft.mjs`.

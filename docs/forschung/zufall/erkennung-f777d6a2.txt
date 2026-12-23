@@ -1,0 +1,49 @@
+Spalten: bei der 1., 2., 4., 6., 10. neuen Messung. Richtig = in Richtung der Veränderung; bei 0 SD jede Meldung.
+ 4 davor, 0 SD, Einzelurteil genau         3 %   4 %   5 %   5 %   6 %
+ 4 davor, 0 SD, Einzelurteil spätestens    3 %   7 %  15 %  22 %  34 %
+ 4 davor, 0 SD, Verlauf genau              5 %   5 %   5 %   5 %   5 %
+ 4 davor, 0 SD, Verlauf spätestens         5 %   8 %  13 %  17 %  23 %
+ 4 davor, 1 SD, Einzelurteil genau         7 %   5 %   3 %   2 %   3 %
+ 4 davor, 1 SD, Einzelurteil spätestens    7 %  12 %  18 %  22 %  28 %
+ 4 davor, 1 SD, Verlauf genau              6 %  11 %  17 %  20 %  21 %
+ 4 davor, 1 SD, Verlauf spätestens         6 %  13 %  27 %  38 %  51 %
+ 4 davor, 2 SD, Einzelurteil genau        19 %   8 %   3 %   2 %   2 %
+ 4 davor, 2 SD, Einzelurteil spätestens   19 %  26 %  30 %  33 %  37 %
+ 4 davor, 2 SD, Verlauf genau              9 %  21 %  44 %  54 %  56 %
+ 4 davor, 2 SD, Verlauf spätestens         9 %  23 %  53 %  71 %  84 %
+ 4 davor, 3 SD, Einzelurteil genau        35 %   7 %   2 %   1 %   1 %
+ 4 davor, 3 SD, Einzelurteil spätestens   35 %  40 %  43 %  44 %  46 %
+ 4 davor, 3 SD, Verlauf genau              9 %  28 %  69 %  80 %  82 %
+ 4 davor, 3 SD, Verlauf spätestens         9 %  29 %  74 %  90 %  97 %
+ 8 davor, 0 SD, Einzelurteil genau         4 %   5 %   5 %   5 %   5 %
+ 8 davor, 0 SD, Einzelurteil spätestens    4 %   8 %  16 %  23 %  36 %
+ 8 davor, 0 SD, Verlauf genau              5 %   5 %   5 %   5 %   6 %
+ 8 davor, 0 SD, Verlauf spätestens         5 %   7 %  11 %  14 %  20 %
+ 8 davor, 1 SD, Einzelurteil genau        11 %   6 %   3 %   2 %   3 %
+ 8 davor, 1 SD, Einzelurteil spätestens   11 %  16 %  23 %  26 %  32 %
+ 8 davor, 1 SD, Verlauf genau              5 %  11 %  20 %  29 %  37 %
+ 8 davor, 1 SD, Verlauf spätestens         5 %  12 %  25 %  39 %  56 %
+ 8 davor, 2 SD, Einzelurteil genau        30 %  13 %   4 %   2 %   2 %
+ 8 davor, 2 SD, Einzelurteil spätestens   30 %  40 %  46 %  48 %  51 %
+ 8 davor, 2 SD, Verlauf genau              9 %  23 %  55 %  76 %  88 %
+ 8 davor, 2 SD, Verlauf spätestens         9 %  23 %  58 %  81 %  95 %
+ 8 davor, 3 SD, Einzelurteil genau        57 %  22 %   4 %   1 %   1 %
+ 8 davor, 3 SD, Einzelurteil spätestens   57 %  67 %  71 %  72 %  73 %
+ 8 davor, 3 SD, Verlauf genau             12 %  34 %  83 %  96 % 100 %
+ 8 davor, 3 SD, Verlauf spätestens        12 %  34 %  84 %  97 % 100 %
+12 davor, 0 SD, Einzelurteil genau         5 %   5 %   5 %   5 %   5 %
+12 davor, 0 SD, Einzelurteil spätestens    5 %  10 %  18 %  26 %  39 %
+12 davor, 0 SD, Verlauf genau              5 %   6 %   5 %   5 %   5 %
+12 davor, 0 SD, Verlauf spätestens         5 %   8 %  11 %  14 %  18 %
+12 davor, 1 SD, Einzelurteil genau        12 %   8 %   3 %   3 %   2 %
+12 davor, 1 SD, Einzelurteil spätestens   12 %  19 %  26 %  30 %  35 %
+12 davor, 1 SD, Verlauf genau              5 %   9 %  20 %  32 %  47 %
+12 davor, 1 SD, Verlauf spätestens         5 %  10 %  24 %  39 %  60 %
+12 davor, 2 SD, Einzelurteil genau        33 %  17 %   5 %   2 %   2 %
+12 davor, 2 SD, Einzelurteil spätestens   33 %  44 %  52 %  54 %  57 %
+12 davor, 2 SD, Verlauf genau              9 %  20 %  54 %  78 %  95 %
+12 davor, 2 SD, Verlauf spätestens         9 %  20 %  56 %  81 %  97 %
+12 davor, 3 SD, Einzelurteil genau        65 %  31 %   5 %   1 %   1 %
+12 davor, 3 SD, Einzelurteil spätestens   65 %  76 %  81 %  81 %  82 %
+12 davor, 3 SD, Verlauf genau             11 %  33 %  83 %  97 % 100 %
+12 davor, 3 SD, Verlauf spätestens        11 %  33 %  83 %  98 % 100 %

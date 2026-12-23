@@ -92,3 +92,21 @@ Hinweis zur Hantel: In der Liste der Wiederholungen steht «≈» nur bei Werten
 ## Prüfläufe
 
 Typprüfung und sieben Sprachdateien ohne Befund. 22 betroffene Prüfdateien: 481 bestanden, darunter zwei bekannte, erwartete Fehlschläge (B-05, B-58). Die ganze Suite, axe und andere Geräteprofile liefen auch hier nicht. Am Bildschirm habe ich diesmal nichts von Hand angesehen.
+
+# Wie viel erkennt KYDON? Eine Zahl
+
+Die 81 % aus dem ersten Bericht und «rund die Hälfte» der Sitzung Bewertung A widersprechen sich nicht. Sie messen Verschiedenes:
+
+| 8 Messungen davor, dann bleibend 2 SD anders | bei der 6. neuen Messung | irgendwann bis zur 6. |
+|---|---|---|
+| Urteil am einzelnen Ergebnis («besser als die vier davor») | 2 % | 48 % (Bewertung A: 49 %) |
+| Trendwort im Verlauf | **76 %** | 81 % |
+
+Das Einzelurteil verstummt, weil die neuen Messungen selbst zu den Vergleichswerten werden. An der Fassung liegt der Unterschied nicht: Die 81 % ergeben sich bei 57ed391a und f777d6a2 gleich.
+
+**Zu verwenden: 76 %, also rund drei von vier.** Annahmen: Trendwort im Verlauf, 8 Messungen vor und 6 nach der Veränderung, eine je Tag, alle in gleichem Abstand, die Veränderung kommt auf einmal und bleibt. SD ist die Streuung einer einzelnen Messung derselben Person von Tag zu Tag, nicht die Streuung zwischen Personen. Messungen unabhängig und normalverteilt. Ohne Veränderung steht dort zu 5 % ein falsches Trendwort. 3000 Läufe, Ungenauigkeit rund 1,5 Punkte.
+Mit nur 4 Messungen davor sind es 54 %. Bei 1 SD sind es mit 8 davor 29 %.
+
+Vorschlag für den Text der App: «Verändert sich dein Wert auf Dauer um das Doppelte deiner typischen Abweichung, zeigt der Verlauf das nach sechs weiteren Messungen in rund drei von vier Fällen. Vorausgesetzt sind acht Messungen davor. Kleinere Veränderungen bleiben oft unerkannt.»
+
+Skript `scripts/forschung/zufall-erkennung.mjs`, Ausgabe `zufall/erkennung-f777d6a2.txt`.
