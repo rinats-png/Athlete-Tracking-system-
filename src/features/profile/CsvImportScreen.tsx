@@ -188,6 +188,11 @@ export function CsvImportScreen() {
                 {t('csvImport.willSkip', { count: preview.skipped.length })}
               </p>
             )}
+            {preview.unclear.length > 0 && (
+              <p className="mt-2 text-[13px] text-warning" data-testid="csv-unclear">
+                {t('csvImport.unclear', { count: preview.unclear.length, tests: [...new Set(preview.unclear.map((row) => pick(getTest(row.testSlug)?.name, locale)))].join(', ') })}
+              </p>
+            )}
             {preview.outside.length > 0 && (
               <div className="mt-2 text-[13px] text-warning" data-testid="csv-outside">
                 <p>{t('csvImport.outside', { count: preview.outside.length })}</p>

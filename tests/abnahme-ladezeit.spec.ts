@@ -167,7 +167,18 @@ test.describe('vorab.js', () => {
     await openGuest(page)
     await sprache(page, 'fr')
     let n = 0
-    await page.route(/\/assets\/fr-[^/]*\.js$/, (r) => (n++ === 0 ? r.abort() : r.continue()))
+    let abgebrochen = () => {}
+    const vorgezogen = new Promise<void>((r) => (abgebrochen = r))
+    await page.route(/\/assets\/fr-[^/]*\.js$/, async (r) => {
+      if (n++ > 0) return r.continue()
+      await r.abort()
+      abgebrochen()
+    })
+    // `vorab.js` läuft `async`: ohne das Warten träfe der Abbruch je nach Takt den Aufruf der App selbst statt das Vorgezogene.
+    await page.route(/\/assets\/index-[^/]*\.js$/, async (r) => {
+      await vorgezogen
+      await r.continue()
+    })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('main h1').first()).toHaveText(/Aperçu|Vue|ensemble/)
   })

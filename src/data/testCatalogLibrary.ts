@@ -316,7 +316,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     ],
     protocol: { mode: 'attempts', attempts: 1 },
     requiresBodyWeight: false,
-    derivedMetrics: ['taaa_kicks_max', 'taaa_kicks_min', 'taaa_fatigue_percent'],
+    derivedMetrics: ['taaa_kicks_mean', 'taaa_kicks_max', 'taaa_kicks_min', 'taaa_fatigue_percent'],
     // Nur mit allen sechs Intervallen: Ein fehlendes ist nicht null Tritte.
     derive: (values, _ctx, put) => {
       const kicks = [1, 2, 3, 4, 5, 6].map((n) => values[`taaaKicks${n}`])
