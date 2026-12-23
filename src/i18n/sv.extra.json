@@ -1844,7 +1844,9 @@
       },
       "benchmark_gap": {
         "title": "{{subject}}: utvecklingsområde",
-        "body": "Grund: $t(staerken.grundlage.{{grundlage}}). Ett fynd från dina mätningar, inte en träningsplan."
+        "body": "Grund: $t(staerken.grundlage.{{grundlage}}). Ett fynd från dina mätningar, inte en träningsplan.",
+        "title_entwicklung": "{{test}}: Mät igen.",
+        "body_entwicklung": "Av en enda mätning följer bara: mät igen."
       },
       "performance_pr": {
         "title": "Nytt personbästa: {{subject}}",
@@ -7028,7 +7030,8 @@
       "retest_stale": "Senaste mätningen är {{days}} dagar gammal. Den beskriver inte nödvändigtvis var du står i dag.",
       "deepen_axis": "{{dimension}} vilar på en enda mätning. Ett andra värde visar om det första var regel eller undantag.",
       "improve_data_quality": "{{count}} av {{total}} mätningar läses bara med förbehåll — oftast saknas kroppsvikt eller så utfördes testet kanske inte till max.",
-      "address_limiter": "{{test}}: utvecklingsområde. Grund: $t(staerken.grundlage.{{grundlage}}). KYDON mäter och placerar; vad det betyder för träningen avgör du eller din tränare."
+      "address_limiter": "{{test}}: utvecklingsområde. Grund: $t(staerken.grundlage.{{grundlage}}). KYDON mäter och placerar; vad det betyder för träningen avgör du eller din tränare.",
+      "address_limiter_entwicklung": "{{test}}: lägre än tidigare mätningar. Upprepa mätningen innan du drar slutsatser."
     }
   },
   "dashboard": {
@@ -7836,12 +7839,12 @@
     },
     "gestiegen": "Ökat mer än mätfelet.",
     "gesunken": "Minskat mer än mätfelet.",
-    "zielErreicht": "Målet {{goal}} nått (senast {{current}}).",
+    "zielErreicht": "Eget mål {{goal}} uppnått (senast {{current}}).",
     "zielOffen": "{{rest}} kvar till målet {{goal}}.",
     "knapp": "Knappt: inom mätvariationen.",
     "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
     "nicht_gemessen": "Kan inte bedömas än: inte mätt.",
-    "veraltet": "Kan inte bedömas än: mätningen är för gammal.",
+    "veraltet": "Kan inte bedömas ännu: senast mätt {{datum}}, det är för gammalt.",
     "leer": "Ännu kan varken en styrka eller ett utvecklingsområde beläggas.",
     "schritt": {
       "messen": "Mät ett test först.",
@@ -7857,6 +7860,17 @@
     "offen": "Kan inte bedömas än",
     "methode": "Varje påstående anger sin grund. Grunderna slås inte ihop och rangordnas inte mot varandra. En placering i en grupp blir bara en styrka eller ett utvecklingsområde med en granskad norm.",
     "titel": "Styrkor och utvecklingsområden",
-    "trainer": "Utvecklingsområde: {{tests}}"
+    "trainer": "Utvecklingsområde: {{tests}}",
+    "nochmal": "Mät igen.",
+    "unveraendert": "Ingen förändring kan påvisas: skillnaden ligger inom den vanliga variationen.",
+    "ohneUrteil": "Förändringen kan inte bedömas ännu.",
+    "nichtVergleichbar": "Den senaste mätningen går inte att jämföra.",
+    "verlauf": "Förlopp utan fynd",
+    "ohneDisziplin": "Utan vald disciplin kontrollerar KYDON inga krav.",
+    "kurz": {
+      "entwicklung": "sjunkit",
+      "ziel": "mål öppet",
+      "vergleich": "placering"
+    }
   }
 }

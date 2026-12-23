@@ -1,3 +1,4 @@
+import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { coveredDimensions } from '@/domain/assessment'
@@ -110,6 +111,8 @@ export function recommendations(
   asOf: Date = new Date(),
   /** Der Schwerpunkt ist eine ungeprüfte Trainingsempfehlung: nur in der Vorschau (Regel 11). */
   mode: PlanMode = 'off',
+  /** Eingestelltes Höchstalter; ohne gilt die Vorgabe. */
+  maxAge?: MaxAgeSettings,
 ): Recommendation[] {
   const out: Recommendation[] = []
   const scored = results.filter((r) => r.score != null)
@@ -200,7 +203,7 @@ export function recommendations(
 
   // 6. Erst zuletzt die inhaltliche Beobachtung: eine belegte Entwicklungsmöglichkeit je Test.
   const seen = new Set<string>()
-  const profil = staerkenProfil({ profile: profile as StoredAthlete['profile'], results: scored }, asOf)
+  const profil = staerkenProfil({ profile: profile as StoredAthlete['profile'], results: scored }, asOf, maxAge)
   for (const aussage of profil.moeglichkeiten) {
     if (aussage.grundlage === 'anforderung' || seen.has(aussage.testSlug)) continue
     seen.add(aussage.testSlug)
@@ -210,12 +213,13 @@ export function recommendations(
       kind: 'address_limiter',
       priority: 5,
       evidence,
-      values: { grundlage: aussage.grundlage },
+      // `context` wählt den Wortlaut: aus einer Messung folgt nur Wiederholen.
+      values: { grundlage: aussage.grundlage, context: aussage.grundlage },
       suggestedTestSlugs: [aussage.testSlug],
       dimension,
       // Nur hier: der Schwerpunkt gehört zur inhaltlichen Beobachtung, nicht
       // zu den Hinweisen auf die Datenlage.
-      emphasis: suggestsFromFeedback(mode) && dimension ? emphasisFor(dimension) : null,
+      emphasis: aussage.grundlage !== 'entwicklung' && suggestsFromFeedback(mode) && dimension ? emphasisFor(dimension) : null,
       emphasisConfidence: emphasisConfidence(evidence),
     })
   }
@@ -295,7 +299,7 @@ export function nextAssessment(
 
 // --- Gesamtbild --------------------------------------------------------------
 
-type InsightProfile = { sex: string | null; birthDate: string | null } & Partial<Omit<StoredAthlete['profile'], 'sex' | 'birthDate'>>
+export type InsightProfile = { sex: string | null; birthDate: string | null } & Partial<Omit<StoredAthlete['profile'], 'sex' | 'birthDate'>>
 
 export interface InsightReport {
   recommendations: Recommendation[]
@@ -309,9 +313,10 @@ export function buildInsights(
   profile: InsightProfile,
   asOf: Date = new Date(),
   mode: PlanMode = 'off',
+  maxAge?: MaxAgeSettings,
 ): InsightReport {
   return {
-    recommendations: recommendations(results, profile, asOf, mode),
+    recommendations: recommendations(results, profile, asOf, mode, maxAge),
     next: nextAssessment(assessments, results, asOf),
     confidence: confidenceScore(results, asOf, profile),
   }

@@ -1844,7 +1844,9 @@
       },
       "benchmark_gap": {
         "title": "{{subject}}: area to develop",
-        "body": "Basis: $t(staerken.grundlage.{{grundlage}}). A finding from your measurements, not a training plan."
+        "body": "Basis: $t(staerken.grundlage.{{grundlage}}). A finding from your measurements, not a training plan.",
+        "title_entwicklung": "{{test}}: Measure again.",
+        "body_entwicklung": "A single measurement only tells you to measure again."
       },
       "performance_pr": {
         "title": "New personal best: {{subject}}",
@@ -7028,7 +7030,8 @@
       "retest_stale": "The last measurement is {{days}} days old. It no longer necessarily describes where you stand today.",
       "deepen_axis": "{{dimension}} rests on a single measurement. A second value shows whether the first was the rule or the outlier.",
       "improve_data_quality": "{{count}} of {{total}} measurements read only with caveats — usually body weight is missing or the test was possibly not taken to maximum.",
-      "address_limiter": "{{test}}: area to develop. Basis: $t(staerken.grundlage.{{grundlage}}). KYDON measures and classifies; what you make of it in training is up to you or your coach."
+      "address_limiter": "{{test}}: area to develop. Basis: $t(staerken.grundlage.{{grundlage}}). KYDON measures and classifies; what you make of it in training is up to you or your coach.",
+      "address_limiter_entwicklung": "{{test}}: lower than earlier measurements. Repeat the measurement before drawing conclusions."
     }
   },
   "dashboard": {
@@ -7836,12 +7839,12 @@
     },
     "gestiegen": "Up by more than the measurement error.",
     "gesunken": "Down by more than the measurement error.",
-    "zielErreicht": "Goal {{goal}} reached (latest {{current}}).",
+    "zielErreicht": "Own goal {{goal}} reached (latest {{current}}).",
     "zielOffen": "{{rest}} left to the goal of {{goal}}.",
     "knapp": "Close: within measurement variation.",
     "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
     "nicht_gemessen": "Cannot be judged yet: not measured.",
-    "veraltet": "Cannot be judged yet: the measurement is too old.",
+    "veraltet": "Cannot be judged yet: last measured on {{datum}}, which is too old.",
     "leer": "No strength or area to develop can be shown yet.",
     "schritt": {
       "messen": "Measure a test first.",
@@ -7857,6 +7860,17 @@
     "offen": "Cannot be judged yet",
     "methode": "Every statement names its basis. The bases are neither combined nor ranked against each other. A position in a group only becomes a strength or area to develop when the norm has been verified.",
     "titel": "Strengths and areas to develop",
-    "trainer": "Area to develop: {{tests}}"
+    "trainer": "Area to develop: {{tests}}",
+    "nochmal": "Measure again.",
+    "unveraendert": "No change detectable: the difference is within the usual variation.",
+    "ohneUrteil": "Change cannot be judged yet.",
+    "nichtVergleichbar": "The latest measurement is not comparable.",
+    "verlauf": "Trend without a finding",
+    "ohneDisziplin": "Without a chosen discipline KYDON checks no requirements.",
+    "kurz": {
+      "entwicklung": "down",
+      "ziel": "goal open",
+      "vergleich": "standing"
+    }
   }
 }

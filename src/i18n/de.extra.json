@@ -1844,7 +1844,9 @@
       },
       "benchmark_gap": {
         "title": "{{subject}}: Entwicklungsmöglichkeit",
-        "body": "Grundlage: $t(staerken.grundlage.{{grundlage}}). Ein Befund aus deinen Messungen, kein Trainingsplan."
+        "body": "Grundlage: $t(staerken.grundlage.{{grundlage}}). Ein Befund aus deinen Messungen, kein Trainingsplan.",
+        "title_entwicklung": "{{test}}: Miss noch einmal.",
+        "body_entwicklung": "Aus einer einzelnen Messung folgt nur: noch einmal messen."
       },
       "performance_pr": {
         "title": "Neue Bestleistung: {{subject}}",
@@ -7028,7 +7030,8 @@
       "retest_stale": "Die letzte Messung liegt {{days}} Tage zurück. Sie beschreibt nicht mehr zwingend deinen heutigen Stand.",
       "deepen_axis": "{{dimension}} beruht auf einer einzigen Messung. Ein zweiter Wert zeigt, ob der erste die Regel oder der Ausreisser war.",
       "improve_data_quality": "{{count}} von {{total}} Messungen sind nur mit Vorbehalt lesbar — meist fehlt Körpergewicht oder der Test war vielleicht nicht ausbelastet.",
-      "address_limiter": "{{test}}: Entwicklungsmöglichkeit. Grundlage: $t(staerken.grundlage.{{grundlage}}). KYDON misst und ordnet ein; welche Schlüsse du fürs Training ziehst, entscheidest du oder dein Trainer."
+      "address_limiter": "{{test}}: Entwicklungsmöglichkeit. Grundlage: $t(staerken.grundlage.{{grundlage}}). KYDON misst und ordnet ein; welche Schlüsse du fürs Training ziehst, entscheidest du oder dein Trainer.",
+      "address_limiter_entwicklung": "{{test}}: gesunken gegenüber früheren Messungen. Wiederhole die Messung, bevor du etwas daraus ableitest."
     }
   },
   "dashboard": {
@@ -7836,12 +7839,12 @@
     },
     "gestiegen": "Gestiegen, mehr als der Messfehler.",
     "gesunken": "Gesunken, mehr als der Messfehler.",
-    "zielErreicht": "Ziel {{goal}} erreicht (zuletzt {{current}}).",
+    "zielErreicht": "Eigenes Ziel {{goal}} erreicht (zuletzt {{current}}).",
     "zielOffen": "Noch {{rest}} bis zum Ziel {{goal}}.",
     "knapp": "Knapp: innerhalb der Messschwankung.",
     "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
     "nicht_gemessen": "Noch nicht beurteilbar: nicht gemessen.",
-    "veraltet": "Noch nicht beurteilbar: die Messung ist zu alt.",
+    "veraltet": "Noch nicht beurteilbar: zuletzt am {{datum}} gemessen, das ist zu alt.",
     "leer": "Noch lässt sich keine Stärke und keine Entwicklungsmöglichkeit belegen.",
     "schritt": {
       "messen": "Miss zuerst einen Test.",
@@ -7857,6 +7860,17 @@
     "offen": "Noch nicht beurteilbar",
     "methode": "Jede Aussage nennt ihre Grundlage. Die Grundlagen werden nicht verrechnet und nicht gegeneinander gereiht. Aus der Lage in einer Gruppe folgt nur bei einer geprüften Norm eine Stärke oder Entwicklungsmöglichkeit.",
     "titel": "Stärken und Entwicklungsmöglichkeiten",
-    "trainer": "Entwicklungsmöglichkeit: {{tests}}"
+    "trainer": "Entwicklungsmöglichkeit: {{tests}}",
+    "nochmal": "Miss noch einmal.",
+    "unveraendert": "Keine Veränderung nachweisbar: der Unterschied liegt in der üblichen Schwankung.",
+    "ohneUrteil": "Veränderung noch nicht beurteilbar.",
+    "nichtVergleichbar": "Die neueste Messung ist nicht vergleichbar.",
+    "verlauf": "Verlauf ohne Befund",
+    "ohneDisziplin": "Ohne gewählte Disziplin prüft KYDON keine Anforderungen.",
+    "kurz": {
+      "entwicklung": "gesunken",
+      "ziel": "Ziel offen",
+      "vergleich": "Lage"
+    }
   }
 }

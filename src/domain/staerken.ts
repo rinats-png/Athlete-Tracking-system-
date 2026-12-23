@@ -3,6 +3,7 @@ import { disciplineById } from '@/data/sportProfiles'
 import { axisById } from '@/data/profileAxes'
 import { axisIdsFor } from '@/lib/scoring'
 import { daysSince } from '@/domain/diary'
+import type { Confirmation } from '@/domain/change'
 import { evaluateResult, type ComparisonEvaluation, type ResultEvaluation } from '@/domain/evaluation'
 import { incomparableReason } from '@/domain/protocolMatch'
 import { ratingContextOf } from '@/domain/referenceSelection'
@@ -26,16 +27,21 @@ import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 export type Etikett = 'staerke' | 'moeglichkeit'
 
 export type Aussage =
-  | { grundlage: 'entwicklung'; art: 'moeglichkeit' | 'fortschritt'; testSlug: string; performedAt: string }
+  | { grundlage: 'entwicklung'; art: 'moeglichkeit' | 'fortschritt'; testSlug: string; performedAt: string; bestaetigung: Confirmation | null }
+  /** Kein Befund, aber gesagt: sonst liest sich Schweigen als «keine Veränderung». */
+  | { grundlage: 'entwicklung'; art: 'unveraendert' | 'ohne_urteil'; testSlug: string; performedAt: string }
+  | { grundlage: 'entwicklung'; art: 'nicht_vergleichbar'; testSlug: string; performedAt: string; hinweis: ReturnType<typeof incomparableReason> }
   | { grundlage: 'ziel'; art: Etikett; testSlug: string; performedAt: string; progress: GoalProgress; knapp: boolean }
   | { grundlage: 'vergleich'; art: Etikett | 'lage'; testSlug: string; performedAt: string; vergleich: ComparisonEvaluation }
-  | { grundlage: 'anforderung'; art: 'offen'; axisId: string; grund: 'nicht_gemessen' | 'veraltet'; testSlugs: string[] }
+  | { grundlage: 'anforderung'; art: 'offen'; axisId: string; grund: 'nicht_gemessen' | 'veraltet'; zuletzt: string | null; testSlugs: string[] }
 
 export interface StaerkenProfil {
   staerken: Aussage[]
   moeglichkeiten: Aussage[]
   fortschritte: Aussage[]
   lagen: Aussage[]
+  /** Unverändert, noch nicht beurteilbar oder nicht vergleichbar. */
+  verlauf: Aussage[]
   offen: Aussage[]
   /** Nur ohne Stärke und Möglichkeit: was als Nächstes dazu führt. */
   naechsterSchritt: 'messen' | 'veraltet' | 'wiederholen' | 'ziel' | null
@@ -62,11 +68,14 @@ function erster(evaluation: ResultEvaluation): ComparisonEvaluation | null {
   return null
 }
 
-/** Die neueste vergleichbare Messung je Test, in Katalogreihenfolge. */
+/**
+ * Die neueste Messung je Test, neueste zuerst. Hat sie keinen Wert oder ist sie
+ * nicht vergleichbar, springt NICHT still eine ältere ein.
+ */
 function neueste(results: StoredResult[]): StoredResult[] {
   const latest = new Map<string, StoredResult>()
   for (const r of results) {
-    if (r.score == null || incomparableReason(r) || !getTest(r.testSlug)) continue
+    if (!getTest(r.testSlug)) continue
     const current = latest.get(r.testSlug)
     if (!current || r.performedAt > current.performedAt) latest.set(r.testSlug, r)
   }
@@ -82,21 +91,34 @@ export function staerkenProfil(
   const context = ratingContextOf(profile)
   const out: Aussage[] = []
   const frisch = new Set<string>()
-  const alt = new Set<string>()
+  const alt = new Map<string, string>()
+  const unbrauchbar = new Set<string>()
 
   for (const result of neueste(results)) {
     const { testSlug, performedAt } = result
     // Zu alt gemessen: weder Stärke noch Möglichkeit, die Anforderung unten nennt es.
     if (daysSince(performedAt, asOf) > resolveMaxAge(testSlug, maxAge).days) {
-      alt.add(testSlug)
+      alt.set(testSlug, performedAt)
+      continue
+    }
+    const hinweis = incomparableReason(result)
+    // Abgebrochen: die Zahl gibt weder Ziel- noch Entwicklungsbefund.
+    if (result.score == null || hinweis || result.protocol?.abortReason?.trim()) {
+      unbrauchbar.add(testSlug)
+      out.push({ grundlage: 'entwicklung', art: 'nicht_vergleichbar', testSlug, performedAt, hinweis })
       continue
     }
     frisch.add(testSlug)
     const evaluation = evaluateResult(results, result, { context, goal: profile.testGoals?.[testSlug], maxAge })
     const { development, goal } = evaluation
-    const verdict = development.available ? development.assessment.reliable.verdict : null
-    if (verdict === 'worse') out.push({ grundlage: 'entwicklung', art: 'moeglichkeit', testSlug, performedAt })
-    if (verdict === 'better') out.push({ grundlage: 'entwicklung', art: 'fortschritt', testSlug, performedAt })
+    if (development.available) {
+      const { reliable, confirmation } = development.assessment
+      if (reliable.verdict === 'worse' || reliable.verdict === 'better') {
+        out.push({ grundlage: 'entwicklung', art: reliable.verdict === 'worse' ? 'moeglichkeit' : 'fortschritt', testSlug, performedAt, bestaetigung: confirmation })
+      } else if (reliable.reason !== 'first') {
+        out.push({ grundlage: 'entwicklung', art: reliable.verdict === 'within_noise' ? 'unveraendert' : 'ohne_urteil', testSlug, performedAt })
+      }
+    }
     if (goal.available && !goal.variantUnclear) {
       out.push({
         grundlage: 'ziel', art: goal.progress.reached ? 'staerke' : 'moeglichkeit', testSlug, performedAt,
@@ -116,11 +138,13 @@ export function staerkenProfil(
       if (source?.kind !== 'dimension') continue
       if ((discipline.dimensionWeights[source.dimension] ?? 0) < OPEN_AXIS_MIN_REQUIREMENT) continue
       const tests = TEST_CATALOG.filter((t) => source.dimension in t.dimensionMetrics).sort((a, b) => a.sortOrder - b.sortOrder).map((t) => t.slug)
-      if (tests.some((slug) => frisch.has(slug))) continue
+      // Nicht vergleichbar steht schon unter dem Verlauf, mit Grund.
+      if (tests.some((slug) => frisch.has(slug) || unbrauchbar.has(slug))) continue
       const veraltet = tests.filter((slug) => alt.has(slug))
       out.push({
         grundlage: 'anforderung', art: 'offen', axisId,
         grund: veraltet.length ? 'veraltet' : 'nicht_gemessen',
+        zuletzt: veraltet.map((slug) => alt.get(slug)!).sort().at(-1) ?? null,
         testSlugs: (veraltet.length ? veraltet : tests).slice(0, 2),
       })
     }
@@ -138,6 +162,7 @@ export function staerkenProfil(
     moeglichkeiten,
     fortschritte: out.filter((a) => a.art === 'fortschritt'),
     lagen: out.filter((a) => a.art === 'lage'),
+    verlauf: out.filter((a) => a.art === 'unveraendert' || a.art === 'ohne_urteil' || a.art === 'nicht_vergleichbar'),
     offen: out.filter((a) => a.art === 'offen'),
     naechsterSchritt:
       staerken.length || moeglichkeiten.length ? null
@@ -146,8 +171,13 @@ export function staerkenProfil(
   }
 }
 
-/** Für Listen mit mehreren Athleten: die Tests mit einer Entwicklungsmöglichkeit. */
-export function moeglichkeitTests(athlete: Pick<StoredAthlete, 'profile' | 'results' | 'coachMaxAge'>, asOf: Date = new Date()): string[] {
+export interface Moeglichkeit {
+  testSlug: string
+  grundlage: 'entwicklung' | 'ziel' | 'vergleich'
+}
+
+/** Für Listen mit mehreren Athleten: Test und Grundlage, nie zusammengeworfen. */
+export function moeglichkeitTests(athlete: Pick<StoredAthlete, 'profile' | 'results' | 'coachMaxAge'>, asOf: Date = new Date()): Moeglichkeit[] {
   const { moeglichkeiten } = staerkenProfil(athlete, asOf, cleanMaxAgeSettings(athlete.coachMaxAge ?? null))
-  return [...new Set(moeglichkeiten.flatMap((a) => (a.grundlage === 'anforderung' ? [] : [a.testSlug])))]
+  return moeglichkeiten.flatMap((a) => (a.grundlage === 'anforderung' ? [] : [{ testSlug: a.testSlug, grundlage: a.grundlage }]))
 }

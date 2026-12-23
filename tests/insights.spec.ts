@@ -177,7 +177,7 @@ test.describe('Hinweise im Bildschirm', () => {
     await openDemo(page)
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
 
-    await expect(page.getByTestId('staerken-alle')).toContainText(/grundlage|Ziel|Messung|belegen/i)
+    await expect(page.getByTestId('insights-findings')).toContainText(/Befund|Messung/i)
     await expect(page.getByText(/\d+ Messung(en)?/).first()).toBeVisible()
     // An der Empfehlung steht die Zahl der Messungen, nie eine Belegstärke.
     await expect(page.getByText(/gut belegt|eingeschränkt belegt|schwach belegt/i)).toHaveCount(0)

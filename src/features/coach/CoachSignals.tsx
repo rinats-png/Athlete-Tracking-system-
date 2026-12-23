@@ -86,7 +86,7 @@ export function CoachSignals() {
                     )}
                     {n.moeglichkeiten.length > 0 && (
                       <span className="block text-[12px] text-ink-secondary">
-                        {t('staerken.trainer', { tests: n.moeglichkeiten.map((slug) => pick(getTest(slug)?.name, locale)).join(', ') })}
+                        {t('staerken.trainer', { tests: n.moeglichkeiten.map((m) => `${pick(getTest(m.testSlug)?.name, locale)} (${t(`staerken.kurz.${m.grundlage}`)})`).join(', ') })}
                       </span>
                     )}
                   </span>

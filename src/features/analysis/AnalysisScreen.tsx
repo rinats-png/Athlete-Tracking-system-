@@ -50,7 +50,7 @@ import { ratingContextOf } from '@/domain/referenceSelection'
 export function AnalysisDeepDive() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data } = useAppData()
+  const { coachMaxAge, data } = useAppData()
 
   const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)), [
@@ -60,8 +60,8 @@ export function AnalysisDeepDive() {
   const balance = useMemo(() => performanceBalance(axes), [axes])
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const insights = useMemo(
-    () => buildInsights(data.results, data.assessments, data.profile, new Date(), adviceMode()),
-    [axes, data.results, data.assessments, data.profile],
+    () => buildInsights(data.results, data.assessments, data.profile, new Date(), adviceMode(), coachMaxAge),
+    [axes, data.results, data.assessments, data.profile, coachMaxAge],
   )
   // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
   const unmeasured = balance.unmeasured.filter((id) => !isPendingAxis(id))

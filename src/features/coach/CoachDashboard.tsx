@@ -204,7 +204,7 @@ function Row({
         </div>
       </td>
       <td className="px-4 py-2.5">
-        {row.moeglichkeiten.map((slug) => pick(getTest(slug)?.name, locale)).join(', ') || '—'}
+        {row.moeglichkeiten.map((m) => `${pick(getTest(m.testSlug)?.name, locale)} (${t(`staerken.kurz.${m.grundlage}`)})`).join(', ') || '—'}
       </td>
       <td className="px-4 py-2.5 tabular-nums">
         {row.lastAssessmentOn ? formatDate(row.lastAssessmentOn, locale) : '—'}

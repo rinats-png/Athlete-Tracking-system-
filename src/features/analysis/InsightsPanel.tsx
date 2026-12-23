@@ -6,7 +6,8 @@ import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { InsightReport, Recommendation } from '@/domain/insights'
-import { StaerkenAlle, useStaerken } from '@/features/shared/StaerkenListe'
+import { AussagenListe, useStaerken } from '@/features/shared/StaerkenListe'
+import { useAppData } from '@/lib/store/AppDataProvider'
 import type { AppLocale } from '@/types/domain'
 import { pick } from '@/i18n/pick'
 
@@ -29,13 +30,16 @@ export function InsightsPanel({
 }) {
   const { t } = useTranslation()
   const profil = useStaerken()
+  const { data } = useAppData()
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <Panel data-testid="insights-findings">
-        <PanelHeader title={t('staerken.titel')} />
+        <PanelHeader title={t('staerken.verlauf')} />
         <div>
-          <StaerkenAlle profil={profil} />
+          {/* Stärken, Möglichkeiten und Lagen stehen oben; hier nur, was dort fehlt. */}
+          <AussagenListe aussagen={profil.verlauf} leer={t('staerken.keine')} />
+          {!data.profile.disciplineId && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('staerken.ohneDisziplin')}</p>}
           {profil.naechsterSchritt && unrated > 0 && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('overview.unrated', { count: unrated })}</p>}
         </div>
       </Panel>

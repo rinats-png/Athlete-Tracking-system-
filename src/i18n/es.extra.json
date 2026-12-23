@@ -1844,7 +1844,9 @@
       },
       "benchmark_gap": {
         "title": "{{subject}}: área de mejora",
-        "body": "Base: $t(staerken.grundlage.{{grundlage}}). Un resultado de tus mediciones, no un plan de entrenamiento."
+        "body": "Base: $t(staerken.grundlage.{{grundlage}}). Un resultado de tus mediciones, no un plan de entrenamiento.",
+        "title_entwicklung": "{{test}}: Vuelve a medir.",
+        "body_entwicklung": "De una sola medición solo se deduce: medir de nuevo."
       },
       "performance_pr": {
         "title": "Nueva mejor marca: {{subject}}",
@@ -7028,7 +7030,8 @@
       "retest_stale": "La última medición tiene {{days}} días. Ya no describe necesariamente dónde estás hoy.",
       "deepen_axis": "{{dimension}} se apoya en una sola medición. Un segundo valor muestra si el primero fue la regla o la excepción.",
       "improve_data_quality": "{{count}} de {{total}} mediciones se leen solo con reservas — normalmente falta el peso corporal o el test quizá no se llevó al máximo.",
-      "address_limiter": "{{test}}: área de mejora. Base: $t(staerken.grundlage.{{grundlage}}). KYDON mide y clasifica; las conclusiones para el entrenamiento las sacas tú o tu entrenador."
+      "address_limiter": "{{test}}: área de mejora. Base: $t(staerken.grundlage.{{grundlage}}). KYDON mide y clasifica; las conclusiones para el entrenamiento las sacas tú o tu entrenador.",
+      "address_limiter_entwicklung": "{{test}}: por debajo de mediciones anteriores. Repite la medición antes de sacar conclusiones."
     }
   },
   "dashboard": {
@@ -7836,12 +7839,12 @@
     },
     "gestiegen": "Ha subido más que el error de medición.",
     "gesunken": "Ha bajado más que el error de medición.",
-    "zielErreicht": "Objetivo {{goal}} alcanzado (último {{current}}).",
+    "zielErreicht": "Objetivo propio {{goal}} alcanzado (último {{current}}).",
     "zielOffen": "Faltan {{rest}} para el objetivo {{goal}}.",
     "knapp": "Por poco: dentro de la variación de la medición.",
     "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
     "nicht_gemessen": "Aún no se puede valorar: sin medir.",
-    "veraltet": "Aún no se puede valorar: la medición es demasiado antigua.",
+    "veraltet": "Aún no se puede valorar: se midió por última vez el {{datum}}, es demasiado antiguo.",
     "leer": "Todavía no se puede demostrar ni un punto fuerte ni un área de mejora.",
     "schritt": {
       "messen": "Mide primero una prueba.",
@@ -7857,6 +7860,17 @@
     "offen": "Aún no se puede valorar",
     "methode": "Cada afirmación indica su base. Las bases no se combinan ni se ordenan entre sí. La posición en un grupo solo da un punto fuerte o un área de mejora cuando la norma está verificada.",
     "titel": "Puntos fuertes y áreas de mejora",
-    "trainer": "Área de mejora: {{tests}}"
+    "trainer": "Área de mejora: {{tests}}",
+    "nochmal": "Vuelve a medir.",
+    "unveraendert": "No se detecta ningún cambio: la diferencia está dentro de la variación habitual.",
+    "ohneUrteil": "El cambio aún no se puede valorar.",
+    "nichtVergleichbar": "La última medición no es comparable.",
+    "verlauf": "Evolución sin hallazgos",
+    "ohneDisziplin": "Sin una disciplina elegida, KYDON no comprueba requisitos.",
+    "kurz": {
+      "entwicklung": "ha bajado",
+      "ziel": "objetivo pendiente",
+      "vergleich": "posición"
+    }
   }
 }

@@ -1844,7 +1844,9 @@
       },
       "benchmark_gap": {
         "title": "{{subject}}: ontwikkelpunt",
-        "body": "Basis: $t(staerken.grundlage.{{grundlage}}). Een bevinding uit je metingen, geen trainingsplan."
+        "body": "Basis: $t(staerken.grundlage.{{grundlage}}). Een bevinding uit je metingen, geen trainingsplan.",
+        "title_entwicklung": "{{test}}: Meet opnieuw.",
+        "body_entwicklung": "Uit één enkele meting volgt alleen: opnieuw meten."
       },
       "performance_pr": {
         "title": "Nieuw persoonlijk record: {{subject}}",
@@ -7028,7 +7030,8 @@
       "retest_stale": "De laatste meting is {{days}} dagen oud. Ze beschrijft niet noodzakelijk meer waar je vandaag staat.",
       "deepen_axis": "{{dimension}} berust op één meting. Een tweede waarde laat zien of de eerste de regel was of de uitschieter.",
       "improve_data_quality": "{{count}} van {{total}} metingen zijn alleen met voorbehoud te lezen — meestal ontbreekt het lichaamsgewicht of is de test misschien niet tot het maximum uitgevoerd.",
-      "address_limiter": "{{test}}: ontwikkelpunt. Basis: $t(staerken.grundlage.{{grundlage}}). KYDON meet en plaatst; welke conclusies je voor de training trekt, bepaal jij of je trainer."
+      "address_limiter": "{{test}}: ontwikkelpunt. Basis: $t(staerken.grundlage.{{grundlage}}). KYDON meet en plaatst; welke conclusies je voor de training trekt, bepaal jij of je trainer.",
+      "address_limiter_entwicklung": "{{test}}: lager dan eerdere metingen. Herhaal de meting voordat je er iets uit afleidt."
     }
   },
   "dashboard": {
@@ -7836,12 +7839,12 @@
     },
     "gestiegen": "Gestegen, meer dan de meetfout.",
     "gesunken": "Gedaald, meer dan de meetfout.",
-    "zielErreicht": "Doel {{goal}} bereikt (laatst {{current}}).",
+    "zielErreicht": "Eigen doel {{goal}} bereikt (laatst {{current}}).",
     "zielOffen": "Nog {{rest}} tot het doel {{goal}}.",
     "knapp": "Krap: binnen de meetvariatie.",
     "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
     "nicht_gemessen": "Nog niet te beoordelen: niet gemeten.",
-    "veraltet": "Nog niet te beoordelen: de meting is te oud.",
+    "veraltet": "Nog niet te beoordelen: voor het laatst gemeten op {{datum}}, dat is te oud.",
     "leer": "Er is nog geen sterk punt of ontwikkelpunt aan te tonen.",
     "schritt": {
       "messen": "Meet eerst een test.",
@@ -7857,6 +7860,17 @@
     "offen": "Nog niet te beoordelen",
     "methode": "Elke uitspraak noemt haar basis. De bases worden niet gecombineerd en niet tegen elkaar gerangschikt. Een positie in een groep wordt alleen bij een gecontroleerde norm een sterk punt of ontwikkelpunt.",
     "titel": "Sterke punten en ontwikkelpunten",
-    "trainer": "Ontwikkelpunt: {{tests}}"
+    "trainer": "Ontwikkelpunt: {{tests}}",
+    "nochmal": "Meet opnieuw.",
+    "unveraendert": "Geen verandering aantoonbaar: het verschil ligt binnen de gebruikelijke schommeling.",
+    "ohneUrteil": "Verandering nog niet te beoordelen.",
+    "nichtVergleichbar": "De nieuwste meting is niet vergelijkbaar.",
+    "verlauf": "Verloop zonder bevinding",
+    "ohneDisziplin": "Zonder gekozen discipline controleert KYDON geen eisen.",
+    "kurz": {
+      "entwicklung": "gedaald",
+      "ziel": "doel open",
+      "vergleich": "positie"
+    }
   }
 }

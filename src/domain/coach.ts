@@ -5,7 +5,7 @@ import { activeFocuses } from '@/domain/trainingFocus'
 import { radarProfile } from '@/lib/scoring'
 import { performanceScore } from '@/domain/performanceScore'
 import { confidenceScore, testTrend } from '@/domain/analytics'
-import { moeglichkeitTests } from '@/domain/staerken'
+import { moeglichkeitTests, type Moeglichkeit } from '@/domain/staerken'
 import { nextAssessment } from '@/domain/insights'
 import type { AthleteData, StoredAthlete } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
@@ -37,7 +37,7 @@ export interface AthleteRow {
   /** Tests, deren Verlauf ausserhalb des Messfehlers fällt. */
   declining: string[]
   /** Tests mit belegter Entwicklungsmöglichkeit (`staerken.ts`), ohne Rangfolge. */
-  moeglichkeiten: string[]
+  moeglichkeiten: Moeglichkeit[]
   lastAssessmentOn: string | null
   nextAssessmentOn: string | null
   resultCount: number

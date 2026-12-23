@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
-import { etikettAusVergleich, staerkenProfil } from '../src/domain/staerken'
+import { recommendations } from '../src/domain/insights'
+import { etikettAusVergleich, moeglichkeitTests, staerkenProfil } from '../src/domain/staerken'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 
 /** docs/sprint/STAERKEN.md: vier Grundlagen, nie verrechnet; Etikett aus der Gruppe nur bei geprüfter Norm. */
@@ -32,6 +33,9 @@ test('Ziel und Entwicklung tragen ihre Grundlage, derselbe Test darf zweimal ste
   expect(p.staerken.map((a) => [a.grundlage, a.grundlage !== 'anforderung' && a.testSlug])).toEqual([['ziel', 'back_squat_1rm']])
   expect(p.moeglichkeiten.map((a) => [a.grundlage, a.grundlage !== 'anforderung' && a.testSlug])).toEqual([['entwicklung', 'back_squat_1rm'], ['ziel', 'pull_up_max_reps']])
   expect(p.naechsterSchritt).toBeNull()
+  // Aus einer Messung folgt kein Trainingsschwerpunkt, nur Wiederholen.
+  const rec = recommendations(results, { sex: 'male', birthDate: '1996-01-01' }, asOf, 'live').filter((x) => x.kind === 'address_limiter')
+  expect(rec.map((x) => [x.values.context, x.emphasis])).toEqual([['entwicklung', null]])
   // Heute ist kein Eintrag eine Norm: aus keiner Gruppe folgt ein Etikett.
   for (const a of p.lagen) expect(a.grundlage).toBe('vergleich')
   expect([...p.staerken, ...p.moeglichkeiten].filter((a) => a.grundlage === 'vergleich')).toEqual([])
@@ -46,6 +50,13 @@ test('Fehlende oder zu alte Messung ist keine Schwäche', () => {
   expect([...alt.staerken, ...alt.moeglichkeiten]).toEqual([])
   expect(alt.naechsterSchritt).toBe('veraltet')
   expect(alt.offen.some((a) => a.grundlage === 'anforderung' && a.grund === 'veraltet')).toBe(true)
+  const zwei = staerkenProfil({ profile: profile(), results: [r('back_squat_1rm', '2026-04-01', 100), r('back_squat_1rm', '2026-04-20', 90)] }, asOf)
+  expect(zwei.verlauf.map((a) => a.art)).toEqual(['ohne_urteil'])
+  expect([...zwei.staerken, ...zwei.moeglichkeiten]).toEqual([])
+  const ohneWert = { ...r('plank_hold', '2026-04-25', 0), score: null }
+  const nv = staerkenProfil({ profile: profile({ testGoals: { plank_hold: 60 } }), results: [r('plank_hold', '2026-04-20', 90), ohneWert] }, asOf)
+  expect(nv.verlauf.map((a) => a.art)).toEqual(['nicht_vergleichbar'])
+  expect(nv.staerken).toEqual([])
   expect(staerkenProfil({ profile: profile(), results: [r('plank_hold', '2026-04-20', 90)] }, asOf).naechsterSchritt).toBe('wiederholen')
 })
 
@@ -67,4 +78,18 @@ test('Übersicht und Analyse zeigen Befund und Grundlage, bei 320 px ohne Querro
     await expect(page.locator('main')).not.toContainText(/staerken\.|Punkte (über|unter) deinen/)
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0)
   }
+})
+
+test('Trainerliste, Höchstalter und Abbruch', () => {
+  const results = [r('back_squat_1rm', '2026-03-20', 145), r('pull_up_max_reps', '2026-04-20', 14)]
+  const goals = { back_squat_1rm: 160, pull_up_max_reps: 18 }
+  const athlete = { profile: profile({ testGoals: goals }), results, coachMaxAge: { defaultDays: 14, perTest: {} } }
+  expect(moeglichkeitTests(athlete, asOf)).toEqual([{ testSlug: 'pull_up_max_reps', grundlage: 'ziel' }])
+  // Die Empfehlungen rechnen mit demselben Höchstalter wie die Liste darüber.
+  const rec = recommendations(results, { sex: 'male', birthDate: '1996-01-01', testGoals: goals }, asOf, 'off', athlete.coachMaxAge)
+  expect(rec.filter((x) => x.kind === 'address_limiter').map((x) => x.suggestedTestSlugs[0])).toEqual(['pull_up_max_reps'])
+  const abbruch = { ...r('back_squat_1rm', '2026-04-25', 100), protocol: { abortReason: 'Schmerz' } } as unknown as StoredResult
+  const p = staerkenProfil({ profile: profile({ testGoals: { back_squat_1rm: 140 } }), results: [r('back_squat_1rm', '2026-04-01', 145), abbruch] }, asOf)
+  expect([...p.staerken, ...p.moeglichkeiten]).toEqual([])
+  expect(p.verlauf.map((a) => a.art)).toEqual(['nicht_vergleichbar'])
 })

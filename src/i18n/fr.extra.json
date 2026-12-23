@@ -1844,7 +1844,9 @@
       },
       "benchmark_gap": {
         "title": "{{subject}} : axe de progrès",
-        "body": "Base : $t(staerken.grundlage.{{grundlage}}). Un constat tiré de tes mesures, pas un plan d’entraînement."
+        "body": "Base : $t(staerken.grundlage.{{grundlage}}). Un constat tiré de tes mesures, pas un plan d’entraînement.",
+        "title_entwicklung": "{{test}}: Mesure à nouveau.",
+        "body_entwicklung": "D’une seule mesure il ne découle qu’une chose : mesurer à nouveau."
       },
       "performance_pr": {
         "title": "Nouveau record personnel : {{subject}}",
@@ -7028,7 +7030,8 @@
       "retest_stale": "La dernière mesure date de {{days}} jours. Elle ne décrit plus forcément où tu en es aujourd'hui.",
       "deepen_axis": "{{dimension}} repose sur une seule mesure. Une deuxième valeur montre si la première était la règle ou l'exception.",
       "improve_data_quality": "{{count}} mesures sur {{total}} ne se lisent que sous réserve — en général le poids de corps manque ou le test n'a peut-être pas été mené au maximum.",
-      "address_limiter": "{{test}} : axe de progrès. Base : $t(staerken.grundlage.{{grundlage}}). KYDON mesure et situe ; les conclusions pour l’entraînement reviennent à toi ou à ton entraîneur."
+      "address_limiter": "{{test}} : axe de progrès. Base : $t(staerken.grundlage.{{grundlage}}). KYDON mesure et situe ; les conclusions pour l’entraînement reviennent à toi ou à ton entraîneur.",
+      "address_limiter_entwicklung": "{{test}} : inférieur aux mesures précédentes. Refais la mesure avant d’en tirer des conclusions."
     }
   },
   "dashboard": {
@@ -7836,12 +7839,12 @@
     },
     "gestiegen": "En hausse, au-delà de l’erreur de mesure.",
     "gesunken": "En baisse, au-delà de l’erreur de mesure.",
-    "zielErreicht": "Objectif {{goal}} atteint (dernier {{current}}).",
+    "zielErreicht": "Objectif personnel {{goal}} atteint (dernier {{current}}).",
     "zielOffen": "Il reste {{rest}} jusqu’à l’objectif {{goal}}.",
     "knapp": "De justesse : dans la variation de mesure.",
     "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
     "nicht_gemessen": "Pas encore évaluable : non mesuré.",
-    "veraltet": "Pas encore évaluable : la mesure est trop ancienne.",
+    "veraltet": "Pas encore évaluable : dernière mesure le {{datum}}, trop ancienne.",
     "leer": "Aucun point fort ni axe de progrès ne peut encore être établi.",
     "schritt": {
       "messen": "Mesure d’abord un test.",
@@ -7857,6 +7860,17 @@
     "offen": "Pas encore évaluable",
     "methode": "Chaque affirmation indique sa base. Les bases ne sont ni combinées ni classées entre elles. Une position dans un groupe ne devient un point fort ou un axe de progrès que si la norme est vérifiée.",
     "titel": "Points forts et axes de progrès",
-    "trainer": "Axe de progrès : {{tests}}"
+    "trainer": "Axe de progrès : {{tests}}",
+    "nochmal": "Mesure à nouveau.",
+    "unveraendert": "Aucun changement décelable : l’écart reste dans la variation habituelle.",
+    "ohneUrteil": "Le changement n’est pas encore évaluable.",
+    "nichtVergleichbar": "La dernière mesure n’est pas comparable.",
+    "verlauf": "Évolution sans constat",
+    "ohneDisziplin": "Sans discipline choisie, KYDON ne vérifie aucune exigence.",
+    "kurz": {
+      "entwicklung": "en baisse",
+      "ziel": "objectif ouvert",
+      "vergleich": "position"
+    }
   }
 }

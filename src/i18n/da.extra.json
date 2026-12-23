@@ -1844,7 +1844,9 @@
       },
       "benchmark_gap": {
         "title": "{{subject}}: udviklingsområde",
-        "body": "Grundlag: $t(staerken.grundlage.{{grundlage}}). Et fund fra dine målinger, ikke en træningsplan."
+        "body": "Grundlag: $t(staerken.grundlage.{{grundlage}}). Et fund fra dine målinger, ikke en træningsplan.",
+        "title_entwicklung": "{{test}}: Mål igen.",
+        "body_entwicklung": "Af en enkelt måling følger kun: mål igen."
       },
       "performance_pr": {
         "title": "Ny personlig rekord: {{subject}}",
@@ -7028,7 +7030,8 @@
       "retest_stale": "Den seneste måling er {{days}} dage gammel. Den beskriver ikke nødvendigvis længere, hvor du står i dag.",
       "deepen_axis": "{{dimension}} hviler på en enkelt måling. En anden værdi viser, om den første var reglen eller undtagelsen.",
       "improve_data_quality": "{{count}} af {{total}} målinger læses kun med forbehold — som regel mangler kropsvægt, eller testen blev måske ikke ført til maksimum.",
-      "address_limiter": "{{test}}: udviklingsområde. Grundlag: $t(staerken.grundlage.{{grundlage}}). KYDON måler og indplacerer; hvad det betyder for træningen, bestemmer du eller din træner."
+      "address_limiter": "{{test}}: udviklingsområde. Grundlag: $t(staerken.grundlage.{{grundlage}}). KYDON måler og indplacerer; hvad det betyder for træningen, bestemmer du eller din træner.",
+      "address_limiter_entwicklung": "{{test}}: lavere end tidligere målinger. Gentag målingen, før du drager konklusioner."
     }
   },
   "dashboard": {
@@ -7836,12 +7839,12 @@
     },
     "gestiegen": "Steget mere end målefejlen.",
     "gesunken": "Faldet mere end målefejlen.",
-    "zielErreicht": "Målet {{goal}} er nået (senest {{current}}).",
+    "zielErreicht": "Eget mål {{goal}} nået (senest {{current}}).",
     "zielOffen": "Der mangler {{rest}} til målet {{goal}}.",
     "knapp": "Knebent: inden for måleusikkerheden.",
     "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
     "nicht_gemessen": "Kan ikke vurderes endnu: ikke målt.",
-    "veraltet": "Kan ikke vurderes endnu: målingen er for gammel.",
+    "veraltet": "Kan ikke vurderes endnu: sidst målt {{datum}}, det er for gammelt.",
     "leer": "Endnu kan hverken en styrke eller et udviklingsområde dokumenteres.",
     "schritt": {
       "messen": "Mål først en test.",
@@ -7857,6 +7860,17 @@
     "offen": "Kan ikke vurderes endnu",
     "methode": "Hvert udsagn nævner sit grundlag. Grundlagene blandes ikke og rangordnes ikke mod hinanden. En placering i en gruppe bliver kun til en styrke eller et udviklingsområde ved en kontrolleret norm.",
     "titel": "Styrker og udviklingsområder",
-    "trainer": "Udviklingsområde: {{tests}}"
+    "trainer": "Udviklingsområde: {{tests}}",
+    "nochmal": "Mål igen.",
+    "unveraendert": "Ingen påviselig ændring: forskellen ligger inden for den sædvanlige variation.",
+    "ohneUrteil": "Ændringen kan ikke vurderes endnu.",
+    "nichtVergleichbar": "Den nyeste måling kan ikke sammenlignes.",
+    "verlauf": "Forløb uden fund",
+    "ohneDisziplin": "Uden en valgt disciplin tjekker KYDON ingen krav.",
+    "kurz": {
+      "entwicklung": "faldet",
+      "ziel": "mål åbent",
+      "vergleich": "placering"
+    }
   }
 }

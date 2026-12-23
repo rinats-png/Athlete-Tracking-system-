@@ -2,7 +2,7 @@ import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { readinessScore } from '@/domain/readiness'
 import { radarProfile } from '@/lib/scoring'
-import { moeglichkeitTests } from '@/domain/staerken'
+import { moeglichkeitTests, type Moeglichkeit } from '@/domain/staerken'
 import { requirementGap } from '@/domain/requirementGap'
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { localDay, resultDay } from '@/domain/diary'
@@ -56,7 +56,7 @@ export interface NewcomerSignal {
   /** Die Achse mit dem grössten Hebel gegenüber der Anforderung, falls einreihbar. */
   leverAxisId: string | null
   /** Die Achse, die gegenüber den übrigen abfällt, falls auffällig. */
-  moeglichkeiten: string[]
+  moeglichkeiten: Moeglichkeit[]
 }
 
 /** Ab wie vielen Selbsteinschätzungen ein Trend überhaupt lesbar ist. */

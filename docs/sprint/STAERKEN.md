@@ -45,3 +45,11 @@ Nur «noch nicht beurteilbar» für die hoch verlangten Fähigkeiten und «Miss 
    Von 162 Tests hat heute **keiner** einen Eintrag der Art `norm`: Grundlage 3 ergibt also noch nie ein Etikett.
 2. Das Viertel als Grenze bei `norm` ist eine Festlegung ohne Quelle. Oder stattdessen die Stufen `level`?
 3. Soll «gestiegen» als Stärke zählen? Der Auftrag verneint es; der Entwurf nennt es «Fortschritt».
+
+## Nachtrag zur ersten Prüfung
+
+- Trainerliste nennt je Test die Grundlage; Hinweise und Empfehlungen rechnen mit dem eingestellten Höchstalter.
+- Neueste Messung abgebrochen, ohne Wert oder nicht vergleichbar: kein Befund, keine ältere rückt nach.
+- «Gesunken» schlägt nur die Wiederholung vor. «Unverändert» und «noch nicht beurteilbar» stehen als eigene Sätze da.
+- Beispiel A: zwei Cooper-Läufe (2900, 2650 m) sind für das Modul kein belegter Rückgang («noch nicht beurteilbar»).
+- Die Viertelgrenze bei einer Norm ist eine Festlegung von KYDON ohne Studienquelle. Heute gibt es keine Norm, sie wirkt nirgends.

@@ -68,7 +68,7 @@ export function ReportScreen() {
   const { id } = useParams()
   const { t, i18n } = useTranslation()
   const locale = useLocale()
-  const { data, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
+  const { coachMaxAge, data, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
   const verdictNote = (j: JudgedComparison) => t(`athleteToday.changes.verdict.${j.verdict}`)
   // Anforderungskontur der Disziplin, sofern eine gewählt ist.
   const discipline = disciplineById(data.profile.disciplineId ?? '')
@@ -86,8 +86,8 @@ export function ReportScreen() {
     data.profile,
   ])
   const insights = useMemo(
-    () => buildInsights(data.results, data.assessments, data.profile, new Date(), adviceMode()),
-    [axes, data.results, data.assessments, data.profile],
+    () => buildInsights(data.results, data.assessments, data.profile, new Date(), adviceMode(), coachMaxAge),
+    [axes, data.results, data.assessments, data.profile, coachMaxAge],
   )
   const profil = useStaerken()
   const openFocuses = useMemo(() => activeFocuses(focuses), [focuses])
@@ -554,7 +554,7 @@ export function ReportScreen() {
                   dimension: recommendation.dimension
                     ? t(`dimensions.${recommendation.dimension}`)
                     : '',
-                  test: '',
+                  test: pick(getTest(recommendation.suggestedTestSlugs[0])?.name, locale) ?? '',
                 })}
                 {recommendation.emphasis && (
                   <span className="block text-ink-secondary">

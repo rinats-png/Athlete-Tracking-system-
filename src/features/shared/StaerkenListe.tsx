@@ -53,13 +53,24 @@ export function AussageZeile({ aussage }: { aussage: Aussage }) {
 }
 
 function befund(a: Aussage, t: TFunction, locale: ReturnType<typeof useLocale>): string {
-  if (a.grundlage === 'entwicklung') return t(a.art === 'fortschritt' ? 'staerken.gestiegen' : 'staerken.gesunken')
-  if (a.grundlage === 'anforderung') return t(`staerken.${a.grund}`)
+  if (a.grundlage === 'entwicklung') {
+    if (a.art === 'unveraendert') return t('staerken.unveraendert')
+    if (a.art === 'ohne_urteil') return t('staerken.ohneUrteil')
+    if (a.art === 'nicht_vergleichbar') return [t('staerken.nichtVergleichbar'), a.hinweis && t(a.hinweis)].filter(Boolean).join(' ')
+    // Eine einzelne Messung: nächster Schritt ist die Wiederholung, nicht Training.
+    return [
+      t(a.art === 'fortschritt' ? 'staerken.gestiegen' : 'staerken.gesunken'),
+      'bestaetigung' in a && a.bestaetigung && t(`development.confirmation.${a.bestaetigung}`),
+      a.art === 'moeglichkeit' && t('staerken.nochmal'),
+    ].filter(Boolean).join(' ')
+  }
+  if (a.grundlage === 'anforderung') return t(`staerken.${a.grund}`, { datum: a.zuletzt ? formatDate(a.zuletzt, locale) : '' })
   if (a.grundlage === 'ziel') {
     const { goal, remaining, reached, current } = a.progress
     const value = (v: number) => formatGoalValue(a.testSlug, v, goal, locale)
     const text = reached ? t('staerken.zielErreicht', { goal: value(goal), current: value(current) }) : t('staerken.zielOffen', { rest: formatGoalValue(a.testSlug, remaining, remaining, locale), goal: value(goal) })
-    return a.knapp ? `${text} ${t('staerken.knapp')}` : text
+    // Einheiten wie «Wdh.» enden selbst auf einen Punkt.
+    return (a.knapp ? `${text} ${t('staerken.knapp')}` : text).replaceAll('..', '.')
   }
   return t('staerken.inGruppe', { lage: standingText(a.vergleich.comparison, t, locale), group: pick(a.vergleich.group.label, locale), n: a.vergleich.group.persons })
 }
@@ -92,11 +103,13 @@ export function leerText(profil: StaerkenProfil, t: TFunction): string {
 /** Alle Gruppen untereinander, jede mit Überschrift; leere entfallen. */
 export function StaerkenAlle({ profil }: { profil: StaerkenProfil }) {
   const { t } = useTranslation()
+  const { data } = useAppData()
   const groups = [
     ['overview.strengths', profil.staerken],
     ['staerken.moeglichkeiten', profil.moeglichkeiten],
     ['staerken.fortschritte', profil.fortschritte],
     ['staerken.lagen', profil.lagen],
+    ['staerken.verlauf', profil.verlauf],
     ['staerken.offen', profil.offen],
   ] as const
   return (
@@ -110,6 +123,7 @@ export function StaerkenAlle({ profil }: { profil: StaerkenProfil }) {
           </section>
         ) : null,
       )}
+      {!data.profile.disciplineId && <p className="px-4 py-2 text-[13px] text-ink-secondary print:px-0">{t('staerken.ohneDisziplin')}</p>}
       <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-muted print:px-0">{t('staerken.methode')}</p>
     </div>
   )
