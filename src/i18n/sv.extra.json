@@ -1062,14 +1062,7 @@
       "quality": "{{valid}} av {{total}} utan förbehåll",
       "depth": "{{deepEnough}} av {{total}} axlar mätta mer än en gång"
     },
-    "balance": "Balans",
-    "balanceHint": "Gap mellan starkaste och svagaste mätta axel.",
-    "balanceTooFew": "Det kräver minst två axlar med mätvärden.",
-    "strongest": "Starkaste axel",
-    "weakest": "Svagaste axel",
-    "spread": "Gap",
-    "points": "poäng",
-    "unmeasuredNote": "Räknas inte in i balansen eftersom de inte mätts: {{axes}}. Omätt är inte detsamma som svag.",
+    "unmeasuredNote": "Inte mätt: {{axes}}. Omätt är inte detsamma som svag.",
     "sinceKydon": "Sedan första mätningen",
     "sinceKydonHint": "Första mot senaste mätning per test, med tidsspannet bredvid — 4 % på åtta veckor och 4 % på två år är inte samma utsaga.",
     "needTwoPerTest": "Inget test har mätts två gånger ännu.",
@@ -1115,8 +1108,7 @@
       "mixed": "ingen tydlig bild ännu"
     },
     "changeFirstLatest": "Senaste mot första",
-    "trendAll": "Trend, alla mätningar",
-    "ownCalculation": "Beräkning från KYDON"
+    "trendAll": "Trend, alla mätningar"
   },
   "result": {
     "modelPercentile": "Modellskattning utifrån medelvärde och spridning",
@@ -7097,8 +7089,6 @@
     "emptyTitle": "Inga mätningar ännu",
     "emptyBody": "Genomför ditt första test så börjar prestationsprofilen byggas. Relativ styrka och percentiler kräver dessutom kön, födelsedatum och kroppsvikt i profilen.",
     "completeProfile": "Fyll i profilen",
-    "overall": "Samlad prestation",
-    "overallNote": "Konfidens {{confidence}} %",
     "primaryLimiter": "Främsta begränsning",
     "noLimiter": "Ingen axel ligger tydligt efter",
     "biggestChange": "Största förändring",
@@ -7174,7 +7164,8 @@
     "noneRated": "Ingen axel har någon referens ännu, därför visas inget radardiagram.",
     "noneRatedPersonal": "Ingen axel har mätts två gånger ännu, därför visas inget radardiagram.",
     "measuredUnrated": "Mätta men utan referens: {{count}}",
-    "measuredOnce": "Mätta bara en gång: {{count}}"
+    "measuredOnce": "Mätta bara en gång: {{count}}",
+    "measured": "{{count}} av {{total}} axlar mätta"
   },
   "flags": {
     "personal_best": "Nytt personbästa",
@@ -7193,7 +7184,7 @@
   "analysisHome": {
     "eyebrow": "Analys",
     "title": "Var är jag stark — och var finns potential?",
-    "intro": "Styrkor, potential, nästa rimliga test och prestationsprofilen per idrott. Den djupare utvärderingen — konfidens, balans, jämförelse av tillfällen — ligger nedan.",
+    "intro": "Styrkor, potential, nästa rimliga test och prestationsprofilen per idrott. Den djupare utvärderingen — konfidens, täckning, jämförelse av tillfällen — ligger nedan.",
     "recommendation": "Rekommendation",
     "reasonLabel": "Skäl",
     "profiles": "Prestationsprofil",

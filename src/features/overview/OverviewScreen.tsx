@@ -28,11 +28,10 @@ import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { cn } from '@/lib/utils'
-import { ScoreSummary } from '@/features/shared/ScoreSummary'
 import { ValueCard } from '@/components/signature/ValueCard'
 import { NextTestCard } from '@/components/signature/NextTestCard'
 import { changeReport } from '@/domain/change'
-import { performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
+import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { requirementGap } from '@/domain/requirementGap'
 import { LeverPanel } from './LeverPanel'
 import { BetweenTestsPanel } from './BetweenTestsPanel'
@@ -98,7 +97,6 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
   // Niedrigster Stand und Stärken nur innerhalb einer Vergleichsgruppe.
   const focus = axisFocus(axes, data.results)
   const shownStrengths = strengthsToShow(axes, data.results)
-  const score = useMemo(() => performanceScore(axes), [axes])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
   /** Wertkarten: nur belegte Achsen, in Profilreihenfolge. Eigene Werte ohne Vergleich stehen unter «Letzte Ergebnisse». */
   // Feste Reihenfolge des Profils: Perzentile verschiedener Gruppen werden nicht nach Höhe gereiht.
@@ -222,7 +220,6 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
         <Suspense fallback={<div aria-hidden className={ratedAxes.length > 0 ? 'min-h-80' : 'min-h-28'} />}>
           <RadarProfile axes={axes} mode="population" locale={locale} />
         </Suspense>
-        <div className="border-t border-line"><ScoreSummary score={score} axes={axes} /></div>
       </Panel>
       {ratedAxes.length > 0 && (
         <ul className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2 sm:gap-3">

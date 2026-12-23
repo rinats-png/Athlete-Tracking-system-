@@ -11,8 +11,7 @@ import { comparableDevice, comparableResults, daysBetween, hasRatioScale, MIN_PO
 import { localDay } from '@/domain/diary'
 import { studentT975 } from '@/domain/studentT'
 import { sameDevice } from '@/domain/reactionTime'
-import { axesByBasis } from '@/domain/comparisonBasis'
-import type { AxisBasis, PerformanceDimension } from '@/types/domain'
+import type { PerformanceDimension } from '@/types/domain'
 import type { StoredAssessment, AthleteData, StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -404,54 +403,6 @@ export function confidenceScore(
     (components.reduce((sum, c) => sum + c.value, 0) / components.length) * 100,
   )
   return { score, components }
-}
-
-// --- Ausgewogenheit ----------------------------------------------------------
-
-export interface BalanceReport {
-  /** 0–100. 100 = alle belegten Achsen gleich stark. */
-  balance: number | null
-  strongest: { axisId: string; score: number } | null
-  weakest: { axisId: string; score: number } | null
-  /** Abstand zwischen stärkster und schwächster Achse in Punkten. */
-  spread: number | null
-  /** Achsen ohne Daten — sie gehen NICHT in die Balance ein. */
-  unmeasured: string[]
-}
-
-/**
- * Ausgewogenheit über die belegten Achsen.
- *
- * Ungemessene Achsen zählen ausdrücklich nicht als „schwach“. Wer nur Kraft
- * getestet hat, ist nicht unausgewogen — über seine Ausdauer ist schlicht
- * nichts bekannt, und diese beiden Aussagen dürfen nicht dieselbe Zahl
- * ergeben.
- */
-export function performanceBalance(
-  axes: { axisId: string; score: number | null; hasData?: boolean; basis?: AxisBasis | null }[],
-): BalanceReport {
-  // Ein Abstand zwischen zwei Perzentilen sagt nur innerhalb derselben Gruppe etwas.
-  const scored = axesByBasis(axes)[0] ?? []
-  // Gemessen ohne Referenz ist nicht «nicht gemessen».
-  const unmeasured = axes.filter((a) => a.score == null && !a.hasData).map((a) => a.axisId)
-
-  if (scored.length < 2) {
-    return { balance: null, strongest: null, weakest: null, spread: null, unmeasured }
-  }
-
-  const sorted = [...scored].sort((a, b) => b.score - a.score)
-  const strongest = sorted[0]
-  const weakest = sorted[sorted.length - 1]
-  const spread = Math.round((strongest.score - weakest.score) * 10) / 10
-
-  // Die Skala ist 0–100, ein Abstand von 100 ist das Maximum an Unwucht.
-  return {
-    balance: Math.round(Math.max(0, 100 - spread) * 10) / 10,
-    strongest,
-    weakest,
-    spread,
-    unmeasured,
-  }
 }
 
 // --- Perzentilverlauf --------------------------------------------------------

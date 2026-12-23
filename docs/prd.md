@@ -88,7 +88,7 @@ Norwegisch (Bokmål), Niederländisch. Primärmarkt DACH, dann Nord- und Westeur
    mit Timer/Zähler durchführen, Wert speichern.
 3. Ergebnis sehen: Einordnung gegen Referenz, Veränderung gegen eigenen
    Messfehler, „Was bedeutet das?“.
-4. Übersicht: Radar-Profil, Performance Score (ab 3 Achsen mit Referenz),
+4. Übersicht: Radar-Profil, Achsen einzeln (kein Gesamtwert),
    nächster sinnvoller Test.
 
 ### J2 — Testtag
@@ -132,7 +132,7 @@ Status: ✅ gebaut · 🟡 teilweise / hinter Schalter · ⬜ offen.
 | E-1 | Referenzwerte mit Quelle (Studie, n), Methode, Qualitätsstufe A–D | ✅ |
 | E-2 | Lücken ohne belastbare Referenz werden benannt, nicht gefüllt | ✅ |
 | E-3 | Radar-Profil: persönliche Bestleistung oder Population (Perzentil), Fenster 18 Monate | ✅ |
-| E-4 | Performance Score nur ab 3 Achsen mit Referenz | ✅ |
+| E-4 | Kein Performance Score: Achsen stehen einzeln (Betreiberentscheide 02, 03) | ✅ |
 | E-5 | Entwicklung ab der 2. Messung; Urteil gegen die eigene Streuung ab der 5. (Mittel der vier davor) | ✅ |
 | E-6 | Anforderungslücke zur Sportart, Formprognose, Saisonplan | ✅ (Plus) |
 | E-7 | Community-Kohortenvergleich | ⬜ Bildschirm vorhanden, Daten fehlen |

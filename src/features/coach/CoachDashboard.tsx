@@ -100,7 +100,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
             <thead>
               <tr className="border-b border-line text-left text-ink-muted">
                 <th scope="col" className="px-4 py-2 font-medium">{t('coachDash.name')}</th>
-                <th scope="col" className="px-4 py-2 font-medium">{t('dashboard.overall')}</th>
+                <th scope="col" className="px-4 py-2 font-medium">{t('analysis.confidence')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('analysis.trend')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('dashboard.primaryLimiter')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('coachDash.lastAssessment')}</th>
@@ -174,12 +174,7 @@ function Row({
         </span>
       </th>
       <td className="px-4 py-2.5">
-        <span className="readout tabular-nums">
-          {row.overall == null ? '—' : Math.round(row.overall)}
-        </span>
-        <span className="block text-[12px] text-ink-muted">
-          {t('dashboard.overallNote', { confidence: row.confidence })}
-        </span>
+        <span className="readout tabular-nums">{row.confidence} %</span>
       </td>
       <td className="px-4 py-2.5">
         {/* Richtung über Symbol UND Text — nie über Farbe allein. */}

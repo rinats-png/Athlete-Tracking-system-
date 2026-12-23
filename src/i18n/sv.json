@@ -968,15 +968,6 @@
     },
     "firstToLast": "Första mot senaste mätningen"
   },
-  "score": {
-    "title": "Sammanfattning",
-    "coverage": "från {{rated}} av {{total}} axlar med källbelagd referens",
-    "tooFew": "En sammanfattning kräver ännu {{count}} axlar till med källbelagd referens. Från en eller två axlar vore det ingen sammanfattning, bara de axlarna under ett annat namn.",
-    "measuredWithoutReference": "Du har mätt {{count}} axlar till, men det finns ingen källbelagd referens för dem. De ingår inte i siffran — räknade som noll skulle de få dig att se sämre ut än du mättes.",
-    "caveat": "Beräkning från KYDON. Medelvärdet av percentilerna för dina axlar mot samma jämförelsegrupp. Inget konditionsvärde, ingen bedömning av dig som person och inte jämförbart mellan idrotter.",
-    "provisional": "preliminär",
-    "otherBasis": "Axlar som jämförs med andra grupper: {{count}} (jämförelsegrunder totalt: {{groups}}). Percentiler från olika grupper slås inte ihop till ett tal."
-  },
   "goal": {
     "title": "Ditt mål",
     "none": "Du har inte satt något mål för det här testet.",
@@ -1042,7 +1033,7 @@
     "cardAlt": "Ditt prestationskort som bild",
     "cardDownload": "Ladda ner kort",
     "cardFooter": "{{results}} mätningar under {{year}}",
-    "cardCaveat": "Medelvärdet av percentilerna för de källbelagda axlarna. Inget medicinskt utlåtande och inte jämförbart mellan idrotter.",
+    "cardCaveat": "Endast bedömda axlar har en längd. Inget medicinskt utlåtande och inte jämförbart mellan idrotter.",
     "cardPrivacy": "Bilden skapas på din enhet och laddas inte upp någonstans. Vad du gör med den avgör du.",
     "cardSentenceGain": "{{test}}: {{change}} — bortom din egen variation.",
     "cardSentenceNone": "Ingen förändring bortom din egen variation. Och ingen påhittad.",

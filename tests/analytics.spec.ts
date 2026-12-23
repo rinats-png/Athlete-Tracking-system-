@@ -5,7 +5,6 @@ import {
   compareAssessments,
   confidenceScore,
   latestComparablePair,
-  performanceBalance,
   testTrend,
 } from '../src/domain/analytics'
 import type { AthleteData, StoredResult } from '../src/lib/store/localStore'
@@ -281,29 +280,6 @@ test.describe('Belastbarkeit', () => {
     )
     const mean = components.reduce((sum, c) => sum + c.value, 0) / components.length
     expect(score).toBe(Math.round(mean * 100))
-  })
-})
-
-test.describe('Ausgewogenheit', () => {
-  test('ungemessene Achsen zählen nicht als schwach', () => {
-    const report = performanceBalance([
-      { axisId: 'max_strength', score: 80 },
-      { axisId: 'endurance', score: 70 },
-      { axisId: 'power', score: null },
-    ])
-    expect(report.spread).toBe(10)
-    expect(report.balance).toBe(90)
-    expect(report.weakest?.axisId).toBe('endurance')
-    expect(report.unmeasured).toEqual(['power'])
-  })
-
-  test('unter zwei belegten Achsen gibt es keine Ausgewogenheit', () => {
-    const report = performanceBalance([
-      { axisId: 'max_strength', score: 80 },
-      { axisId: 'endurance', score: null },
-    ])
-    expect(report.balance).toBeNull()
-    expect(report.unmeasured).toEqual(['endurance'])
   })
 })
 

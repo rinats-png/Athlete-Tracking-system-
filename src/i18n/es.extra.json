@@ -1062,14 +1062,7 @@
       "quality": "{{valid}} de {{total}} sin reservas",
       "depth": "{{deepEnough}} de {{total}} ejes medidos más de una vez"
     },
-    "balance": "Equilibrio",
-    "balanceHint": "Distancia entre el eje medido más fuerte y el más débil.",
-    "balanceTooFew": "Esto necesita al menos dos ejes con datos.",
-    "strongest": "Eje más fuerte",
-    "weakest": "Eje más débil",
-    "spread": "Distancia",
-    "points": "puntos",
-    "unmeasuredNote": "No cuentan para el equilibrio por no estar medidos: {{axes}}. Sin medir no es lo mismo que débil.",
+    "unmeasuredNote": "Sin medir: {{axes}}. Sin medir no es lo mismo que débil.",
     "sinceKydon": "Desde la primera medición",
     "sinceKydonHint": "Primera frente a última medición por test, con el intervalo al lado — un 4 % en ocho semanas y un 4 % en dos años no son la misma afirmación.",
     "needTwoPerTest": "Aún no se ha medido ningún test dos veces.",
@@ -1115,8 +1108,7 @@
       "mixed": "aún sin una imagen clara"
     },
     "changeFirstLatest": "Última y primera",
-    "trendAll": "Tendencia, todas las mediciones",
-    "ownCalculation": "Cálculo de KYDON"
+    "trendAll": "Tendencia, todas las mediciones"
   },
   "result": {
     "modelPercentile": "Estimación por modelo a partir de media y desviación estándar",
@@ -7097,8 +7089,6 @@
     "emptyTitle": "Aún sin mediciones",
     "emptyBody": "Completa tu primer test y tu perfil de rendimiento empieza a formarse. La fuerza relativa y los percentiles necesitan además sexo, fecha de nacimiento y peso corporal en tu perfil.",
     "completeProfile": "Completar perfil",
-    "overall": "Rendimiento global",
-    "overallNote": "Confianza {{confidence}} %",
     "primaryLimiter": "Limitante principal",
     "noLimiter": "Ningún eje queda claramente rezagado",
     "biggestChange": "Mayor cambio",
@@ -7174,7 +7164,8 @@
     "noneRated": "Todavía ningún eje tiene referencia, por eso no hay diagrama radial.",
     "noneRatedPersonal": "Todavía ningún eje se ha medido dos veces, por eso no hay diagrama radial.",
     "measuredUnrated": "Medidos, pero sin referencia: {{count}}",
-    "measuredOnce": "Medidos solo una vez: {{count}}"
+    "measuredOnce": "Medidos solo una vez: {{count}}",
+    "measured": "{{count}} de {{total}} ejes medidos"
   },
   "flags": {
     "personal_best": "Nueva mejor marca",
@@ -7193,7 +7184,7 @@
   "analysisHome": {
     "eyebrow": "Análisis",
     "title": "¿Dónde soy fuerte — y dónde hay potencial?",
-    "intro": "Puntos fuertes, potencial, el siguiente test razonable y el perfil de rendimiento por deporte. La evaluación más profunda — confianza, equilibrio, comparación de sesiones — está abajo.",
+    "intro": "Puntos fuertes, potencial, el siguiente test razonable y el perfil de rendimiento por deporte. La evaluación más profunda — confianza, cobertura, comparación de sesiones — está abajo.",
     "recommendation": "Recomendación",
     "reasonLabel": "Motivo",
     "profiles": "Perfil de rendimiento",

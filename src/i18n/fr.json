@@ -968,15 +968,6 @@
     },
     "firstToLast": "Première contre dernière mesure"
   },
-  "score": {
-    "title": "Synthèse",
-    "coverage": "d'après {{rated}} axes sur {{total}} avec référence sourcée",
-    "tooFew": "Une synthèse demande encore {{count}} axes de plus avec référence sourcée. À partir d'un ou deux axes, ce ne serait pas une synthèse, juste ces axes sous un autre nom.",
-    "measuredWithoutReference": "Tu as mesuré {{count}} axes de plus, mais ils n'ont pas de référence sourcée. Ils n'entrent pas dans le chiffre — comptés à zéro, ils te feraient paraître plus faible que mesuré.",
-    "caveat": "Calcul de KYDON. La moyenne des percentiles de tes axes par rapport au même groupe de comparaison. Ni un score de forme, ni un jugement sur ta personne, et non comparable entre sports.",
-    "provisional": "provisoire",
-    "otherBasis": "Axes situés par rapport à d'autres groupes : {{count}} (bases de comparaison au total : {{groups}}). Des percentiles de groupes différents ne sont pas réunis en un seul chiffre."
-  },
   "goal": {
     "title": "Ton objectif",
     "none": "Tu n'as pas fixé d'objectif pour ce test.",
@@ -1042,7 +1033,7 @@
     "cardAlt": "Ta carte de performance en image",
     "cardDownload": "Télécharger la carte",
     "cardFooter": "{{results}} mesures en {{year}}",
-    "cardCaveat": "Moyenne des percentiles des axes sourcés. Pas un avis médical et pas comparable entre sports.",
+    "cardCaveat": "Seuls les axes classés ont une longueur. Pas un avis médical et pas comparable entre sports.",
     "cardPrivacy": "L'image est produite sur ton appareil et n'est envoyée nulle part. Ce que tu en fais t'appartient.",
     "cardSentenceGain": "{{test}} : {{change}} — au-delà de ta propre variation.",
     "cardSentenceNone": "Aucun changement au-delà de ta propre variation. Et aucun d'inventé.",

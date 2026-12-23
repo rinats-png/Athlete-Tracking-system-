@@ -968,15 +968,6 @@
     },
     "firstToLast": "Første mot siste måling"
   },
-  "score": {
-    "title": "Sammendrag",
-    "coverage": "fra {{rated}} av {{total}} akser med kildebelagt referanse",
-    "tooFew": "Et sammendrag trenger fortsatt {{count}} akser til med kildebelagt referanse. Fra én eller to akser ville det ikke vært et sammendrag, bare de aksene under et annet navn.",
-    "measuredWithoutReference": "Du har målt {{count}} akser til, men det finnes ingen kildebelagt referanse for dem. De inngår ikke i tallet — talt som null ville de fått deg til å se svakere ut enn du ble målt.",
-    "caveat": "Beregning fra KYDON. Gjennomsnittet av persentilene for aksene dine mot den samme sammenligningsgruppen. Ikke et formtall, ikke en vurdering av deg som person og ikke sammenlignbart mellom idretter.",
-    "provisional": "foreløpig",
-    "otherBasis": "Akser vurdert mot andre sammenligningsgrupper: {{count}} (sammenligningsgrunnlag totalt: {{groups}}). Persentiler fra ulike grupper slås ikke sammen til ett tall."
-  },
   "goal": {
     "title": "Målet ditt",
     "none": "Du har ikke satt noe mål for denne testen.",
@@ -1042,7 +1033,7 @@
     "cardAlt": "Prestasjonskortet ditt som bilde",
     "cardDownload": "Last ned kort",
     "cardFooter": "{{results}} målinger i {{year}}",
-    "cardCaveat": "Snitt av persentilene for de kildebelagte aksene. Ingen medisinsk uttalelse og ikke sammenlignbart på tvers av idretter.",
+    "cardCaveat": "Bare vurderte akser har en lengde. Ingen medisinsk uttalelse og ikke sammenlignbart på tvers av idretter.",
     "cardPrivacy": "Bildet lages på enheten din og lastes ikke opp noe sted. Hva du gjør med det, er opp til deg.",
     "cardSentenceGain": "{{test}}: {{change}} — utover din egen variasjon.",
     "cardSentenceNone": "Ingen endring utover din egen variasjon. Og ingen oppdiktet.",

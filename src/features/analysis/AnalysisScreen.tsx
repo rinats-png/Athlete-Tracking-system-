@@ -1,11 +1,10 @@
-import { levelText } from '@/features/shared/levelText'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowDown, ArrowRight, ArrowUp, Minus } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ConfidencePanel } from './ConfidencePanel'
 import { CoveragePanel } from './CoveragePanel'
-import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
+import { MIN_AXES_FOR_FINDINGS, unratedAxesBlocking } from '@/domain/performanceScore'
 import { InsightsPanel } from './InsightsPanel'
 import { FlagList } from './FlagList'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -14,7 +13,6 @@ import {
   compareAssessments,
   confidenceScore,
   latestComparablePair,
-  performanceBalance,
   testTrend,
   type Trend,
 } from '@/domain/analytics'
@@ -59,15 +57,13 @@ export function AnalysisDeepDive() {
     data.results,
     data.profile,
   ])
-  const balance = useMemo(() => performanceBalance(axes), [axes])
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const insights = useMemo(
     () => buildInsights(axes, data.results, data.assessments, data.profile, new Date(), adviceMode()),
     [axes, data.results, data.assessments, data.profile],
   )
   // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
-  const unmeasured = balance.unmeasured.filter((id) => !isPendingAxis(id))
-  const balanceUnrated = unratedAxesBlocking(axes, 2)
+  const unmeasured = axes.filter((a) => a.score == null && !a.hasData && !isPendingAxis(a.axisId)).map((a) => a.axisId)
   const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
   const regression = useMemo(() => largestRegression(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
 
@@ -92,60 +88,15 @@ export function AnalysisDeepDive() {
 
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
+      <div className="grid gap-4 md:grid-cols-2 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
         <ConfidencePanel confidence={confidence} />
         <CoveragePanel coverage={coverage} />
-
-        <Panel>
-          <PanelHeader title={t('analysis.balance')} note={t('analysis.balanceHint')} />
-          <div className="px-4 py-4">
-            {balance.balance == null ? (
-              <p className="text-[13px] text-ink-secondary" data-testid="balance-empty">{balanceUnrated > 0 ? t('overview.unrated', { count: balanceUnrated }) : t('analysis.balanceTooFew')}</p>
-            ) : (
-              <>
-                <div className="flex items-baseline gap-2">
-                  <span className="readout font-display text-[40px] leading-none font-semibold tabular-nums">
-                    {Math.round(balance.balance)}
-                  </span>
-                  <span className="text-[13px] text-ink-muted">/ 100</span>
-                </div>
-                <p className="mt-1 text-[12px] text-ink-muted">{t('analysis.ownCalculation')}</p>
-                <dl className="mt-4 space-y-2 text-[13px]">
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-ink-secondary">{t('analysis.strongest')}</dt>
-                    <dd className="text-right">
-                      {axisLabel(balance.strongest!.axisId, t, locale)}{' '}
-                      <span className="font-semibold">
-                        {levelText(balance.strongest!.score, t)}
-                      </span>
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-ink-secondary">{t('analysis.weakest')}</dt>
-                    <dd className="text-right">
-                      {axisLabel(balance.weakest!.axisId, t, locale)}{' '}
-                      <span className="font-semibold">
-                        {levelText(balance.weakest!.score, t)}
-                      </span>
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-ink-secondary">{t('analysis.spread')}</dt>
-                    <dd className="readout tabular-nums">{balance.spread} {t('analysis.points')}</dd>
-                  </div>
-                </dl>
-              </>
-            )}
-            {unmeasured.length > 0 && (
-              <p className="mt-4 border-t border-line pt-3 text-[12px] leading-relaxed text-ink-muted">
-                {t('analysis.unmeasuredNote', {
-                  axes: unmeasured.map((d) => axisLabel(d, t, locale)).join(', '),
-                })}
-              </p>
-            )}
-          </div>
-        </Panel>
       </div>
+      {unmeasured.length > 0 && (
+        <p className="mt-3 text-[13px] leading-relaxed text-ink-secondary" data-testid="axes-unmeasured">
+          {t('analysis.unmeasuredNote', { axes: unmeasured.map((d) => axisLabel(d, t, locale)).join(', ') })}
+        </p>
+      )}
 
       {/* §71: Regression wird genauso prominent behandelt wie Fortschritt.
           Eine App, die nur Verbesserungen zeigt, ist ein Motivationswerkzeug
@@ -170,7 +121,7 @@ export function AnalysisDeepDive() {
       )}
 
       <div className="mt-4">
-        <InsightsPanel report={insights} unrated={unratedAxesBlocking(axes, MIN_AXES_FOR_SCORE)} locale={locale} />
+        <InsightsPanel report={insights} unrated={unratedAxesBlocking(axes, MIN_AXES_FOR_FINDINGS)} locale={locale} />
       </div>
 
       <Panel className="mt-4">

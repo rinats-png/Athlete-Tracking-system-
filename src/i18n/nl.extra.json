@@ -1062,14 +1062,7 @@
       "quality": "{{valid}} van {{total}} zonder voorbehoud",
       "depth": "{{deepEnough}} van {{total}} assen meer dan één keer gemeten"
     },
-    "balance": "Balans",
-    "balanceHint": "Verschil tussen de sterkste en de zwakste gemeten as.",
-    "balanceTooFew": "Hiervoor zijn minstens twee assen met meetwaarden nodig.",
-    "strongest": "Sterkste as",
-    "weakest": "Zwakste as",
-    "spread": "Verschil",
-    "points": "punten",
-    "unmeasuredNote": "Niet meegeteld in de balans omdat niet gemeten: {{axes}}. Ongemeten is niet hetzelfde als zwak.",
+    "unmeasuredNote": "Niet gemeten: {{axes}}. Ongemeten is niet hetzelfde als zwak.",
     "sinceKydon": "Sinds de eerste meting",
     "sinceKydonHint": "Eerste tegenover laatste meting per test, met de tijdspanne ernaast — 4 % in acht weken en 4 % in twee jaar zijn niet dezelfde uitspraak.",
     "needTwoPerTest": "Nog geen test is twee keer gemeten.",
@@ -1115,8 +1108,7 @@
       "mixed": "nog geen duidelijk beeld"
     },
     "changeFirstLatest": "Laatste t.o.v. eerste",
-    "trendAll": "Verloop, alle metingen",
-    "ownCalculation": "Berekening van KYDON"
+    "trendAll": "Verloop, alle metingen"
   },
   "result": {
     "modelPercentile": "Modelschatting op basis van gemiddelde en spreiding",
@@ -7097,8 +7089,6 @@
     "emptyTitle": "Nog geen metingen",
     "emptyBody": "Voer je eerste test uit en je prestatieprofiel begint zich op te bouwen. Relatieve kracht en percentielen hebben ook geslacht, geboortedatum en lichaamsgewicht in je profiel nodig.",
     "completeProfile": "Profiel aanvullen",
-    "overall": "Totaalprestatie",
-    "overallNote": "Betrouwbaarheid {{confidence}} %",
     "primaryLimiter": "Belangrijkste beperking",
     "noLimiter": "Geen as blijft duidelijk achter",
     "biggestChange": "Grootste verandering",
@@ -7174,7 +7164,8 @@
     "noneRated": "Nog geen enkele as heeft een referentie, daarom is er geen radardiagram.",
     "noneRatedPersonal": "Nog geen enkele as is twee keer gemeten, daarom is er geen radardiagram.",
     "measuredUnrated": "Gemeten, maar zonder referentie: {{count}}",
-    "measuredOnce": "Pas één keer gemeten: {{count}}"
+    "measuredOnce": "Pas één keer gemeten: {{count}}",
+    "measured": "{{count}} van {{total}} assen gemeten"
   },
   "flags": {
     "personal_best": "Nieuw persoonlijk record",
@@ -7193,7 +7184,7 @@
   "analysisHome": {
     "eyebrow": "Analyse",
     "title": "Waar ben ik sterk — en waar zit potentieel?",
-    "intro": "Sterke punten, potentieel, de volgende zinvolle test en het prestatieprofiel per sport. De diepere evaluatie — betrouwbaarheid, balans, sessievergelijking — staat hieronder.",
+    "intro": "Sterke punten, potentieel, de volgende zinvolle test en het prestatieprofiel per sport. De diepere evaluatie — betrouwbaarheid, dekking, sessievergelijking — staat hieronder.",
     "recommendation": "Aanbeveling",
     "reasonLabel": "Reden",
     "profiles": "Prestatieprofiel",

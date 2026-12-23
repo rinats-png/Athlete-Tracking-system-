@@ -1062,14 +1062,7 @@
       "quality": "{{valid}} sur {{total}} sans réserve",
       "depth": "{{deepEnough}} axes sur {{total}} mesurés plus d'une fois"
     },
-    "balance": "Équilibre",
-    "balanceHint": "Écart entre l'axe mesuré le plus fort et le plus faible.",
-    "balanceTooFew": "Cela demande au moins deux axes avec des mesures.",
-    "strongest": "Axe le plus fort",
-    "weakest": "Axe le plus faible",
-    "spread": "Écart",
-    "points": "points",
-    "unmeasuredNote": "Non comptés dans l'équilibre car non mesurés : {{axes}}. Non mesuré n'est pas faible.",
+    "unmeasuredNote": "Non mesurés : {{axes}}. Non mesuré n'est pas faible.",
     "sinceKydon": "Depuis la première mesure",
     "sinceKydonHint": "Première contre dernière mesure par test, avec la durée à côté — 4 % en huit semaines et 4 % en deux ans ne sont pas la même affirmation.",
     "needTwoPerTest": "Aucun test n'a encore été mesuré deux fois.",
@@ -1115,8 +1108,7 @@
       "mixed": "pas encore d'image claire"
     },
     "changeFirstLatest": "Dernière et première",
-    "trendAll": "Tendance, toutes les mesures",
-    "ownCalculation": "Calcul de KYDON"
+    "trendAll": "Tendance, toutes les mesures"
   },
   "result": {
     "modelPercentile": "Estimation par modèle à partir de la moyenne et de l’écart type",
@@ -7097,8 +7089,6 @@
     "emptyTitle": "Pas encore de mesure",
     "emptyBody": "Réalise ton premier test et ton profil de performance commence à se construire. La force relative et les percentiles demandent aussi le sexe, la date de naissance et le poids de corps dans ton profil.",
     "completeProfile": "Compléter le profil",
-    "overall": "Performance globale",
-    "overallNote": "Confiance {{confidence}} %",
     "primaryLimiter": "Facteur limitant principal",
     "noLimiter": "Aucun axe n'est nettement en retrait",
     "biggestChange": "Plus grand changement",
@@ -7174,7 +7164,8 @@
     "noneRated": "Aucun axe n’a encore de référence : pas de diagramme radar.",
     "noneRatedPersonal": "Aucun axe n’a encore été mesuré deux fois : pas de diagramme radar.",
     "measuredUnrated": "Mesurés, mais sans référence : {{count}}",
-    "measuredOnce": "Mesurés une seule fois : {{count}}"
+    "measuredOnce": "Mesurés une seule fois : {{count}}",
+    "measured": "{{count}} axes sur {{total}} mesurés"
   },
   "flags": {
     "personal_best": "Nouveau record personnel",
@@ -7193,7 +7184,7 @@
   "analysisHome": {
     "eyebrow": "Analyse",
     "title": "Où suis-je fort — et où est le potentiel ?",
-    "intro": "Points forts, potentiel, prochain test utile et profil de performance par sport. L'évaluation approfondie — confiance, équilibre, comparaison de sessions — se trouve en dessous.",
+    "intro": "Points forts, potentiel, prochain test utile et profil de performance par sport. L'évaluation approfondie — confiance, couverture, comparaison de sessions — se trouve en dessous.",
     "recommendation": "Recommandation",
     "reasonLabel": "Raison",
     "profiles": "Profil de performance",

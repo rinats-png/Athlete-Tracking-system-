@@ -12,8 +12,7 @@ import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { RatingWord } from '@/features/shared/RatingScale'
-import { ScoreSummary } from '@/features/shared/ScoreSummary'
-import { performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
+import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, disciplineIdsOf } from '@/features/shared/profileContext'
@@ -221,7 +220,6 @@ function SportProfilePanel({ sportId, name }: { sportId: string; name: string })
   return (
     <Panel>
       <PanelHeader title={`${t('analysisHome.profiles')} · ${name}`} subtitle={t('analysisHome.profileNote')} />
-      <ScoreSummary score={performanceScore(axes)} axes={axes} />
       {/* So viele Spalten, wie Name UND Wert ungekürzt nebeneinander Platz haben. */}
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-x-4 gap-y-1 px-4 py-3 text-[13px]">
         {axes.map((axis) => (

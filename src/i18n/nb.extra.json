@@ -1062,14 +1062,7 @@
       "quality": "{{valid}} av {{total}} uten forbehold",
       "depth": "{{deepEnough}} av {{total}} akser målt mer enn én gang"
     },
-    "balance": "Balanse",
-    "balanceHint": "Gap mellom sterkeste og svakeste målte akse.",
-    "balanceTooFew": "Dette krever minst to akser med måleverdier.",
-    "strongest": "Sterkeste akse",
-    "weakest": "Svakeste akse",
-    "spread": "Gap",
-    "points": "poeng",
-    "unmeasuredNote": "Ikke tatt med i balansen fordi ikke målt: {{axes}}. Umålt er ikke det samme som svak.",
+    "unmeasuredNote": "Ikke målt: {{axes}}. Umålt er ikke det samme som svak.",
     "sinceKydon": "Siden første måling",
     "sinceKydonHint": "Første mot siste måling per test, med tidsspennet ved siden av — 4 % på åtte uker og 4 % på to år er ikke samme utsagn.",
     "needTwoPerTest": "Ingen test er målt to ganger ennå.",
@@ -1115,8 +1108,7 @@
       "mixed": "ikke noe klart bilde ennå"
     },
     "changeFirstLatest": "Siste mot første",
-    "trendAll": "Trend, alle målinger",
-    "ownCalculation": "Beregning fra KYDON"
+    "trendAll": "Trend, alle målinger"
   },
   "result": {
     "modelPercentile": "Modellanslag ut fra gjennomsnitt og spredning",
@@ -7097,8 +7089,6 @@
     "emptyTitle": "Ingen målinger ennå",
     "emptyBody": "Fullfør din første test, så begynner prestasjonsprofilen å bygges. Relativ styrke og persentiler trenger i tillegg kjønn, fødselsdato og kroppsvekt i profilen.",
     "completeProfile": "Fullfør profil",
-    "overall": "Samlet prestasjon",
-    "overallNote": "Konfidens {{confidence}} %",
     "primaryLimiter": "Primær begrensning",
     "noLimiter": "Ingen akse ligger tydelig bak",
     "biggestChange": "Største endring",
@@ -7174,7 +7164,8 @@
     "noneRated": "Ingen akse har en referanse ennå, derfor vises det ikke noe radardiagram.",
     "noneRatedPersonal": "Ingen akse er målt to ganger ennå, derfor vises det ikke noe radardiagram.",
     "measuredUnrated": "Målt, men uten referanse: {{count}}",
-    "measuredOnce": "Målt bare én gang: {{count}}"
+    "measuredOnce": "Målt bare én gang: {{count}}",
+    "measured": "{{count}} av {{total}} akser målt"
   },
   "flags": {
     "personal_best": "Ny personlig rekord",
@@ -7193,7 +7184,7 @@
   "analysisHome": {
     "eyebrow": "Analyse",
     "title": "Hvor er jeg sterk — og hvor ligger potensialet?",
-    "intro": "Styrker, potensial, neste fornuftige test og prestasjonsprofilen per idrett. Den dypere vurderingen — konfidens, balanse, øktsammenligning — ligger nedenfor.",
+    "intro": "Styrker, potensial, neste fornuftige test og prestasjonsprofilen per idrett. Den dypere vurderingen — konfidens, dekning, øktsammenligning — ligger nedenfor.",
     "recommendation": "Anbefaling",
     "reasonLabel": "Grunn",
     "profiles": "Prestasjonsprofil",

@@ -1,4 +1,4 @@
-import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
+import { MIN_AXES_FOR_FINDINGS, unratedAxesBlocking } from '@/domain/performanceScore'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { isApproachWatt } from '@/domain/metricContract'
 import { JudgedLimit } from '@/features/shared/JudgedLimit'
@@ -128,7 +128,7 @@ export function ReportScreen() {
     [data, assessment, previousAssessment],
   )
   const showInsights = searchParams.get('hinweise') !== 'aus'
-  const unrated = unratedAxesBlocking(axes, MIN_AXES_FOR_SCORE)
+  const unrated = unratedAxesBlocking(axes, MIN_AXES_FOR_FINDINGS)
 
   // Derselbe Name wie in den Listen (`domain/athleteName.ts`).
   const athlete = athleteNames(athletes).get(activeAthleteId) || t('report.anonymousAthlete')

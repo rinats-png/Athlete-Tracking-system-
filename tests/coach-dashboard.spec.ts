@@ -49,7 +49,7 @@ const athlete = (over: Partial<StoredAthlete> = {}): StoredAthlete => ({
 test.describe("Athletenzeilen", () => {
   test("ohne Messung wird das als Grund genannt, nicht als schlechte Leistung", () => {
     const [row] = athleteRows([athlete()], asOf);
-    expect(row.overall).toBeNull();
+    expect(row).not.toHaveProperty('overall');
     expect(row.attention).toEqual(["no_assessment"]);
     // Ausdrücklich NICHT als überfällig oder fallend markiert — über
     // jemanden ohne Messung ist schlicht nichts bekannt.

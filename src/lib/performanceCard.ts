@@ -44,7 +44,7 @@ export interface CardContent {
   title: string
   /** Kleine Zeile unter dem Titel — meist das Jahr. */
   subtitle: string
-  score: number | null
+  /** Wie viele Achsen gemessen sind. Kein Gesamtwert: Achsen stehen einzeln. */
   coverage: string
   axes: CardAxis[]
   changes: CardChange[]
@@ -113,28 +113,19 @@ export function drawPerformanceCard(canvas: HTMLCanvasElement, content: CardCont
   ctx.font = `700 64px ${DISPLAY}`
   ctx.fillText(fit(ctx, content.title, w - 2 * m), m, m + 96)
 
-  // Die Zahl — und direkt daneben, aus wie vielen Achsen sie stammt.
-  const scoreTop = m + 150
-  if (content.score == null) {
-    ctx.fillStyle = MUTED
-    ctx.font = `400 24px ${BODY}`
-    wrap(ctx, content.coverage, m, scoreTop + 40, w / 2 - m, 30)
-  } else {
-    ctx.fillStyle = ACCENT
-    ctx.font = `700 168px ${MONO}`
-    ctx.fillText(String(content.score), m - 6, scoreTop + 150)
-    ctx.fillStyle = MUTED
-    ctx.font = `400 22px ${BODY}`
-    wrap(ctx, content.coverage, m, scoreTop + 190, w / 2 - m, 28)
-  }
+  // Links die Abdeckung in Worten, rechts die Achsen. Keine Gesamtzahl.
+  const profileTop = m + 150
+  ctx.fillStyle = INK
+  ctx.font = `600 38px ${DISPLAY}`
+  wrap(ctx, content.coverage, m, profileTop + 110, w / 2 - m, 50)
 
-  // Radar rechts vom Score.
+  // Radar rechts daneben.
   // Weit genug von der rechten Kante, dass auch eine lange Achsenbeschriftung
   // rechts davon noch in den Rahmen passt.
-  drawRadar(ctx, { cx: w - m - 250, cy: scoreTop + 120, r: 150 }, content.axes)
+  drawRadar(ctx, { cx: w - m - 250, cy: profileTop + 120, r: 150 }, content.axes)
 
   // Trennlinie.
-  const changesTop = scoreTop + 330
+  const changesTop = profileTop + 330
   ctx.strokeStyle = LINE
   ctx.lineWidth = 1
   ctx.beginPath()
@@ -192,8 +183,6 @@ export function drawPerformanceCard(canvas: HTMLCanvasElement, content: CardCont
   roundRect(ctx, m, boxTop, w - 2 * m, boxH, 16)
   ctx.fill()
   ctx.stroke()
-  ctx.fillStyle = ACCENT
-  ctx.fillRect(m, boxTop + 16, 3, boxH - 32)
   ctx.fillStyle = INK
   ctx.font = `500 30px ${BODY}`
   wrap(ctx, content.sentence, m + 32, boxTop + 58, w - 2 * m - 64, 40, 3)

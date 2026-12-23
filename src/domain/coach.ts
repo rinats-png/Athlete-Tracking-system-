@@ -2,7 +2,6 @@ import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { activeFocuses } from '@/domain/trainingFocus'
 import { radarProfile } from '@/lib/scoring'
-import { performanceScore } from '@/domain/performanceScore'
 import { confidenceScore, testTrend } from '@/domain/analytics'
 import { limiters } from '@/domain/insights'
 import { nextAssessment } from '@/domain/insights'
@@ -28,8 +27,6 @@ export type AttentionReason =
 export interface AthleteRow {
   id: string
   name: string
-  /** Gesamtindex über die belegten Achsen. Null ohne Messungen. */
-  overall: number | null
   /** Belastbarkeit des Profils in Prozent. */
   confidence: number
   /** Richtung über alle Tests mit ausreichender Historie (Urteil aus change.ts). */
@@ -146,7 +143,6 @@ export function athleteRows(
       return {
         id: athlete.id,
         name: names.get(athlete.id) ?? '',
-        overall: performanceScore(axes).value,
         confidence,
         trend,
         declining: decliningTests(data),

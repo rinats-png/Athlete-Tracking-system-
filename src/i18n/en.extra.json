@@ -1062,14 +1062,7 @@
       "quality": "{{valid}} of {{total}} without caveats",
       "depth": "{{deepEnough}} of {{total}} axes measured more than once"
     },
-    "balance": "Balance",
-    "balanceHint": "Gap between the strongest and weakest measured axis.",
-    "balanceTooFew": "This needs at least two axes with measured values.",
-    "strongest": "Strongest axis",
-    "weakest": "Weakest axis",
-    "spread": "Gap",
-    "points": "points",
-    "unmeasuredNote": "Not counted towards balance because not measured: {{axes}}. Unmeasured is not the same as weak.",
+    "unmeasuredNote": "Not measured: {{axes}}. Unmeasured is not the same as weak.",
     "sinceKydon": "Since the first measurement",
     "sinceKydonHint": "First against latest measurement per test, with the time span alongside — 4 % in eight weeks and 4 % in two years are not the same statement.",
     "needTwoPerTest": "No test has been measured twice yet.",
@@ -1115,8 +1108,7 @@
       "mixed": "no clear picture yet"
     },
     "changeFirstLatest": "Latest vs first",
-    "trendAll": "Trend, all results",
-    "ownCalculation": "Calculated by KYDON"
+    "trendAll": "Trend, all results"
   },
   "result": {
     "modelPercentile": "Model estimate from mean and standard deviation",
@@ -7097,8 +7089,6 @@
     "emptyTitle": "No measurements yet",
     "emptyBody": "Complete your first test and your performance profile starts building. Relative strength and percentiles also need sex, birth date and body weight in your profile.",
     "completeProfile": "Complete profile",
-    "overall": "Overall performance",
-    "overallNote": "Confidence {{confidence}} %",
     "primaryLimiter": "Primary limiter",
     "noLimiter": "No axis falls clearly behind",
     "biggestChange": "Largest change",
@@ -7174,7 +7164,8 @@
     "noneRated": "No axis has a reference yet, so there is no radar chart.",
     "noneRatedPersonal": "No axis has been measured twice yet, so there is no radar chart.",
     "measuredUnrated": "Measured but without a reference: {{count}}",
-    "measuredOnce": "Measured only once so far: {{count}}"
+    "measuredOnce": "Measured only once so far: {{count}}",
+    "measured": "{{count}} of {{total}} axes measured"
   },
   "flags": {
     "personal_best": "New personal best",
@@ -7193,7 +7184,7 @@
   "analysisHome": {
     "eyebrow": "Analysis",
     "title": "Where am I strong — and where is potential?",
-    "intro": "Strengths, potential, the next sensible test and the performance profile per sport. The deeper evaluation — confidence, balance, session comparison — sits below.",
+    "intro": "Strengths, potential, the next sensible test and the performance profile per sport. The deeper evaluation — confidence, coverage, session comparison — sits below.",
     "recommendation": "Recommendation",
     "reasonLabel": "Reason",
     "profiles": "Performance profile",

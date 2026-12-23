@@ -968,15 +968,6 @@
     },
     "firstToLast": "First against latest measurement"
   },
-  "score": {
-    "title": "Summary",
-    "coverage": "from {{rated}} of {{total}} axes with a sourced reference",
-    "tooFew": "A summary still needs {{count}} more axes with a sourced reference. From one or two axes it would not be a summary, just those axes under another name.",
-    "measuredWithoutReference": "You measured {{count}} further axes, but there is no sourced reference for them. They do not enter the number — counted as zero they would make you look worse than you were measured.",
-    "caveat": "Calculated by KYDON. The mean of the percentiles of your axes against the same comparison group. Not a fitness score, not a judgement of you, and not comparable between sports.",
-    "provisional": "provisional",
-    "otherBasis": "Axes rated against other comparison groups: {{count}} (comparison bases in total: {{groups}}). Percentiles from different groups are not combined into one number."
-  },
   "goal": {
     "title": "Your goal",
     "none": "You have not set a goal for this test.",
@@ -1042,7 +1033,7 @@
     "cardAlt": "Your performance card as an image",
     "cardDownload": "Download card",
     "cardFooter": "{{results}} measurements in {{year}}",
-    "cardCaveat": "Mean of the percentiles of the sourced axes. Not a medical statement and not comparable across sports.",
+    "cardCaveat": "Only rated axes have a length. Not a medical statement and not comparable across sports.",
     "cardPrivacy": "The image is made on your device and uploaded nowhere. What you do with it is up to you.",
     "cardSentenceGain": "{{test}}: {{change}} — beyond your own variation.",
     "cardSentenceNone": "No change beyond your own variation. And none invented.",

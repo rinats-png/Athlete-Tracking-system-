@@ -1062,14 +1062,7 @@
       "quality": "{{valid}} von {{total}} ohne Vorbehalt",
       "depth": "{{deepEnough}} von {{total}} Achsen mehrfach gemessen"
     },
-    "balance": "Ausgewogenheit",
-    "balanceHint": "Abstand zwischen stärkster und schwächster gemessener Achse.",
-    "balanceTooFew": "Dafür braucht es mindestens zwei Achsen mit Messwerten.",
-    "strongest": "Stärkste Achse",
-    "weakest": "Schwächste Achse",
-    "spread": "Abstand",
-    "points": "Punkte",
-    "unmeasuredNote": "Nicht in die Ausgewogenheit eingerechnet, weil nicht gemessen: {{axes}}. Ungemessen ist nicht dasselbe wie schwach.",
+    "unmeasuredNote": "Nicht gemessen: {{axes}}. Ungemessen ist nicht dasselbe wie schwach.",
     "sinceKydon": "Seit der ersten Messung",
     "sinceKydonHint": "Erste gegen letzte Messung je Test, mit dem Zeitraum daneben — 4 % in acht Wochen und 4 % in zwei Jahren sind nicht dieselbe Aussage.",
     "needTwoPerTest": "Noch kein Test wurde zweimal gemessen.",
@@ -1115,8 +1108,7 @@
       "mixed": "noch kein klares Bild"
     },
     "changeFirstLatest": "Letzte gegen erste",
-    "trendAll": "Verlauf aller Messungen",
-    "ownCalculation": "Berechnung von KYDON"
+    "trendAll": "Verlauf aller Messungen"
   },
   "result": {
     "modelPercentile": "Modellschätzung aus Mittelwert und Streuung",
@@ -7097,8 +7089,6 @@
     "emptyTitle": "Noch keine Messung",
     "emptyBody": "Absolviere den ersten Test, dann entsteht dein Leistungsprofil. Für Relativkraft und Perzentile brauchst du ausserdem Geschlecht, Geburtsdatum und Körpergewicht im Profil.",
     "completeProfile": "Profil vervollständigen",
-    "overall": "Gesamtleistung",
-    "overallNote": "Belastbarkeit {{confidence}} %",
     "primaryLimiter": "Primärer Limiter",
     "noLimiter": "Keine Achse fällt deutlich ab",
     "biggestChange": "Grösste Veränderung",
@@ -7174,7 +7164,8 @@
     "noneRated": "Noch hat keine Achse eine Referenz – darum gibt es kein Netzdiagramm.",
     "noneRatedPersonal": "Noch ist keine Achse zweimal gemessen – darum gibt es kein Netzdiagramm.",
     "measuredUnrated": "Gemessen, aber ohne Referenz: {{count}}",
-    "measuredOnce": "Gemessen, aber erst einmal: {{count}}"
+    "measuredOnce": "Gemessen, aber erst einmal: {{count}}",
+    "measured": "{{count}} von {{total}} Achsen gemessen"
   },
   "flags": {
     "personal_best": "Neue Bestleistung",
@@ -7193,7 +7184,7 @@
   "analysisHome": {
     "eyebrow": "Analyse",
     "title": "Wo bin ich stark — und wo ist Potenzial?",
-    "intro": "Stärken, Potenzial, der nächste sinnvolle Test und das Performance-Profil je Sportart. Die vertiefte Auswertung — Belastbarkeit, Ausgewogenheit, Terminvergleich — steht darunter.",
+    "intro": "Stärken, Potenzial, der nächste sinnvolle Test und das Performance-Profil je Sportart. Die vertiefte Auswertung — Belastbarkeit, Abdeckung, Terminvergleich — steht darunter.",
     "recommendation": "Empfehlung",
     "reasonLabel": "Begründung",
     "profiles": "Performance-Profil",

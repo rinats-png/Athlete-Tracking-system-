@@ -968,15 +968,6 @@
     },
     "firstToLast": "Eerste tegenover laatste meting"
   },
-  "score": {
-    "title": "Samenvatting",
-    "coverage": "uit {{rated}} van {{total}} assen met een gedocumenteerde referentie",
-    "tooFew": "Een samenvatting vereist nog {{count}} assen meer met een gedocumenteerde referentie. Uit één of twee assen zou het geen samenvatting zijn, alleen die assen onder een andere naam.",
-    "measuredWithoutReference": "Je hebt {{count}} verdere assen gemeten, maar daarvoor bestaat geen gedocumenteerde referentie. Ze gaan niet in het getal — als nul geteld zou je er slechter uitzien dan je bent gemeten.",
-    "caveat": "Berekening van KYDON. Het gemiddelde van de percentielen van je assen tegenover dezelfde vergelijkingsgroep. Geen fitheidsscore, geen oordeel over jou, en niet vergelijkbaar tussen sporten.",
-    "provisional": "voorlopig",
-    "otherBasis": "Assen tegenover andere vergelijkingsgroepen: {{count}} (vergelijkingsgrondslagen in totaal: {{groups}}). Percentielen van verschillende groepen worden niet tot één getal samengevoegd."
-  },
   "goal": {
     "title": "Je doel",
     "none": "Je hebt voor deze test geen doel gesteld.",
@@ -1042,7 +1033,7 @@
     "cardAlt": "Je prestatiekaart als afbeelding",
     "cardDownload": "Kaart downloaden",
     "cardFooter": "{{results}} metingen in {{year}}",
-    "cardCaveat": "Gemiddelde van de percentielen van de gedocumenteerde assen. Geen medische uitspraak en niet vergelijkbaar tussen sporten.",
+    "cardCaveat": "Alleen ingedeelde assen hebben een lengte. Geen medische uitspraak en niet vergelijkbaar tussen sporten.",
     "cardPrivacy": "De afbeelding wordt op je apparaat gemaakt en nergens geüpload. Wat je ermee doet, is aan jou.",
     "cardSentenceGain": "{{test}}: {{change}} — boven je eigen variatie.",
     "cardSentenceNone": "Geen verandering boven je eigen variatie. En geen verzonnen.",

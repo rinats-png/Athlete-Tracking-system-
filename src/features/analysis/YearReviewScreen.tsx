@@ -12,7 +12,6 @@ import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { axisLabel } from '@/data/profileAxes'
 import { radarProfile } from '@/lib/scoring'
-import { performanceScore } from '@/domain/performanceScore'
 import { yearOf, yearReview } from '@/domain/yearReview'
 import { CARD_HEIGHT, CARD_WIDTH, drawPerformanceCard } from '@/lib/performanceCard'
 import { formatChange } from '@/lib/resultView'
@@ -51,7 +50,6 @@ export function YearReviewScreen() {
     () => radarProfile(data.results, 'population', new Date(`${year}-12-31T23:59:59Z`), data.profile.disciplineId, ratingContextOf(data.profile)),
     [data.results, year, data.profile],
   )
-  const score = performanceScore(axes)
   const sport = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : null
 
   /**
@@ -74,8 +72,7 @@ export function YearReviewScreen() {
       locale,
       title: pick(sport?.name, locale) ?? t('year.generalProfile'),
       subtitle: String(review.year),
-      score: score.value,
-      coverage: `${t('score.coverage', { rated: score.ratedAxes, total: score.totalAxes })}${score.provisional ? ` · ${t('score.provisional')}` : ''}`,
+      coverage: t('radar.measured', { count: axes.filter((a) => a.hasData).length, total: axes.length }),
       axes: axes.map((axis) => ({ label: axisLabel(axis.axisId, t, locale), score: axis.score })),
       changes: review.changes.slice(0, 6).map((change) => ({
         label: pick(getTest(change.testSlug)?.shortName, locale) ?? change.testSlug,
@@ -95,7 +92,7 @@ export function YearReviewScreen() {
       },
     })
     return true
-  }, [axes, locale, review, score, sport, t])
+  }, [axes, locale, review, sport, t])
 
   useEffect(() => {
     paint()

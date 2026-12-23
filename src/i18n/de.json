@@ -968,15 +968,6 @@
     },
     "firstToLast": "Erste gegen letzte Messung"
   },
-  "score": {
-    "title": "Zusammenfassung",
-    "coverage": "aus {{rated}} von {{total}} Achsen mit belegter Referenz",
-    "tooFew": "Für eine Zusammenfassung fehlen noch {{count}} Achsen mit belegter Referenz. Aus ein oder zwei Achsen wäre es keine Zusammenfassung, sondern diese Achsen unter anderem Namen.",
-    "measuredWithoutReference": "{{count}} weitere Achsen hast du gemessen, für sie gibt es aber keine belegte Referenz. Sie gehen nicht in die Zahl ein — als Null gezählt würden sie dich schlechter aussehen lassen, als du gemessen wurdest.",
-    "caveat": "Berechnung von KYDON. Das Mittel der Perzentile deiner Achsen gegen dieselbe Vergleichsgruppe. Kein Fitnesswert, keine Bewertung deiner Person, und zwischen Sportarten nicht vergleichbar.",
-    "provisional": "vorläufig",
-    "otherBasis": "Eingeordnete Achsen gegen andere Vergleichsgruppen: {{count}} (Vergleichsgrundlagen insgesamt: {{groups}}). Perzentile verschiedener Gruppen werden nicht zu einer Zahl verrechnet."
-  },
   "goal": {
     "title": "Dein Ziel",
     "none": "Für diesen Test hast du kein Ziel gesetzt.",
@@ -1042,7 +1033,7 @@
     "cardAlt": "Deine Leistungskarte als Bild",
     "cardDownload": "Karte herunterladen",
     "cardFooter": "{{results}} Messungen im Jahr {{year}}",
-    "cardCaveat": "Mittel der Perzentile der belegten Achsen. Keine medizinische Aussage und zwischen Sportarten nicht vergleichbar.",
+    "cardCaveat": "Nur eingestufte Achsen haben eine Länge. Keine medizinische Aussage und zwischen Sportarten nicht vergleichbar.",
     "cardPrivacy": "Das Bild entsteht auf deinem Gerät und wird nirgends hochgeladen. Was du damit machst, entscheidest du.",
     "cardSentenceGain": "{{test}}: {{change}} — über die eigene Schwankung hinaus.",
     "cardSentenceNone": "Keine Veränderung über der eigenen Schwankung. Und keine erfunden.",
