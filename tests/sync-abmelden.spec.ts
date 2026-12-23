@@ -781,7 +781,10 @@ test.describe('Der Browser hat den Gerätespeicher geräumt', () => {
     // Die Zweitschrift mit diesem Stand, wie ihn das nächste Speichern ablegt.
     const { pool, lastSyncedAt } = (await syncState(page)) as { pool?: string; lastSyncedAt: string | null }
     await putBackup(page, { savedAt: new Date().toISOString(), data: await storeOf(page), ownership: { user: USER, pool: pool ?? null, lastSyncedAt } })
+    const zweit = async () => ((await readBackup(page)) as { data?: StoredData } | null)?.data?.athletes[0].profile.heightCm
+    const gleich = await zweit()
     await evict(page)
+    console.log(`ZWEITSCHRIFT ${test.info().project.name} gleich nach dem Ablegen ${gleich}, nach dem Räumen ${await zweit()}`)
     await settle(page)
     const here = height(await athlete(page))
     expect(here === 190 || (await syncState(page)).conflicts.includes('athlete-1'), `hier steht ${here}, ohne Rückfrage`).toBe(true)

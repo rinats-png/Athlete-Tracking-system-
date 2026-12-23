@@ -1,0 +1,29 @@
+# Nur auf dem Prüfzweig. Fälle, die nur in WebKit und nur in einem Aufbau rot waren: wiederholt, mit Chromium als Gegenprobe.
+name: Abgleich Browser, wiederholt
+on:
+  push:
+    branches: ['cloud/s-abgleich-browser']
+    paths: ['.github/workflows/abgleich-browser-wiederholt.yml']
+permissions:
+  contents: read
+jobs:
+  faelle:
+    name: ${{ matrix.browser }} ${{ matrix.art }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, chromium]
+        art: [echt, ohne-sw]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: scripts/cloud/bau.sh "$PWD/dist" ${{ matrix.art == 'echt' && 'https://127.0.0.1:54399' || '' }}
+      - run: npx playwright test --config playwright.browser.config.ts tests/abnahme-p0-sync.spec.ts tests/sync-abmelden.spec.ts tests/sync-konflikte.spec.ts -g "G9 Knopf server|nur am Profil weicht|Ungesendetes bleibt als eigene Sicherung|ohne Netz zählt das Profil" --project=${{ matrix.browser == 'chromium' && 'phone' || 'webkit' }} --repeat-each=8 --workers=1 --retries=0 --trace off
+        env: { KYDON_DIST: '${{ github.workspace }}/dist', KYDON_ALLE_BROWSER: '1', KYDON_ECHTER_SERVER: "${{ matrix.art == 'echt' && '54399' || '' }}", KYDON_OHNE_SW: "${{ matrix.art == 'ohne-sw' && '1' || '' }}" }
