@@ -308,7 +308,9 @@ test.describe('Unlesbares geht an keiner Maske still verloren', () => {
     await page.getByTestId('setlog-0-0-weightKg').fill('90kg')
     await expect.poll(() => zwischenstand(page)).toContain('90kg')
     // Vier Stunden ohne Aktivität. Beim Verlassen schreibt die Seite noch einmal: darum erst danach ändern.
-    await page.goto('/heute', { waitUntil: 'domcontentloaded' })
+    // Ganz laden lassen: Firefox bricht ein Neuladen ab, solange die vorige Seite noch lädt.
+    await page.goto('/heute')
+    await page.locator('h1').first().waitFor()
     await page.evaluate(() => {
       const k = 'kydon.workout.active.v1'
       const w = JSON.parse(localStorage.getItem(k)!)
@@ -325,6 +327,7 @@ test.describe('Unlesbares geht an keiner Maske still verloren', () => {
     expect((await lies(page)).athletes[0].workouts.find((w) => w.title === 'Probe')?.note ?? '').toBe('')
     expect(await zwischenstand(page)).toContain('90kg')
     await page.context().unroute(texte)
+    await page.waitForLoadState('load')
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect.poll(async () => (await lies(page)).athletes[0].workouts.find((w) => w.title === 'Probe')?.note ?? '').toMatch(/keine gültige Zahl: .* 1: 90kg/)
     expect(await saetze(page)).toEqual([[80, 5]])
