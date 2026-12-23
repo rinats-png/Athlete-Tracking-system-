@@ -4680,6 +4680,7 @@
     },
     "trimmed_one": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}.",
     "trimmed_other": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}.",
+    "repairedEntry": "{{area}}, {{date}}: nicht plausibel und entfernt: {{what}}. Alles andere ist erhalten.",
     "repairedDay": "Testtag «{{name}}»: Die Temperatur {{value}} °C war nicht plausibel und wurde entfernt. Bitte nachtragen; alles andere ist erhalten.",
     "repairedResults_one": "{{count}} Messwert vom Testtag: Die Temperatur {{value}} °C war nicht plausibel und wurde entfernt. Der Messwert ist erhalten.",
     "repairedResults_other": "{{count}} Messwerte vom Testtag: Die Temperatur {{value}} °C war nicht plausibel und wurde entfernt. Die Messwerte sind erhalten."

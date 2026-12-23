@@ -2727,7 +2727,7 @@ export interface LoadReport {
    */
   quarantine: QuarantineEntry[]
   /**
-   * Übernommen, aber ohne einen unmöglichen Nebenwert (`repairTemperatures`),
+   * Übernommen, aber ohne einen unmöglichen Nebenwert (`repairSideValues`),
    * mit dem ursprünglichen Rohwert. Der Eintrag selbst ist vollständig lesbar
    * und zählt deshalb nicht als abgewiesen.
    */
@@ -2735,13 +2735,15 @@ export interface LoadReport {
 }
 
 /** Begründung ausgebesserter Einträge. */
-export const REPAIRED_TEMPERATURE = 'temperature_removed'
+export const REPAIRED = 'side_value_removed'
 
 export interface QuarantineEntry {
   kind: string
   id: string
   reason: string
   raw: unknown
+  /** Nur bei Ausgebessertem: die geleerten Angaben, etwa `sessions.0.fluidMl`. */
+  removed?: string[]
 }
 
 export interface ParseOutcome {
@@ -2851,10 +2853,15 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // allein weg, statt das ganze Training mitzunehmen.
   working = quarantineSetMotion(working, report)
   quarantineOverfullDays(working, report)
-  working = repairTemperatures(working, report)
-
   // Erst das Ganze versuchen; scheitert es, Datensatz für Datensatz retten.
-  const whole = storedDataSchema.safeParse(working)
+  let whole = storedDataSchema.safeParse(working)
+  if (!whole.success) {
+    const repaired = repairSideValues(working, report)
+    if (repaired !== working) {
+      working = repaired
+      whole = storedDataSchema.safeParse(working)
+    }
+  }
   if (whole.success) return { data: whole.data, report }
 
   // Ab hier: Bereich für Bereich retten. Jedes Feld des Bestands und jedes
@@ -2940,40 +2947,75 @@ function quarantineOverfullDays(working: any, report: LoadReport): void {
 }
 
 /**
- * Eine unmögliche Temperatur kostet nicht mehr den ganzen Eintrag.
- *
- * Das frühere Zahlenfeld las «21.5» je nach Browser als 215. Damit fielen beim
- * nächsten Laden der Testtag weg und mit ihm jedes Ergebnis, das seine
- * Bedingungen übernommen hatte, samt Messwert. Die Angabe wird hier leer; der
- * Rohwert steht im Bericht. Nur, wenn der Eintrag sonst gültig ist.
+ * Freiwillige Nebenwerte je Liste, die ein Eintrag entbehren kann. Alles andere
+ * (Messwert, Dauer, Datum) wird nicht geleert: ein halbes Ergebnis wäre
+ * schlimmer als ein fehlendes (siehe `salvage`).
  */
-function repairTemperatures(working: any, report: LoadReport): any {
+const SIDE_VALUES: Record<string, { schema: z.ZodTypeAny; paths: readonly string[] }> = {
+  testDays: { schema: testDaySchema, paths: ['conditions.temperatureC'] },
+  results: { schema: resultSchema, paths: ['context.temperatureC'] },
+  diary: { schema: diaryEntrySchema, paths: ['weightKg', 'sleepHours', 'steps', 'sessions.*.carbsG', 'sessions.*.fluidMl', 'sessions.*.massBeforeKg', 'sessions.*.massAfterKg'] },
+  peakWeeks: { schema: peakWeekSchema, paths: ['days.*.weightKg', 'days.*.posingMin'] },
+  'health.labs': { schema: labEntrySchema, paths: ['refLow', 'refHigh'] },
+  activities: { schema: activitySchema, paths: ['elevM', 'calories', 'cadence'] },
+}
+
+export const isSideValue = (kind: string, path: string): boolean => SIDE_VALUES[kind]?.paths.includes(path.replace(/\.\d+\./g, '.*.')) ?? false
+
+/** Kopie mit `null` an der Stelle `path`. */
+function cleared(value: unknown, path: readonly PropertyKey[]): unknown {
+  if (path.length === 0) return null
+  const [key, ...rest] = path
+  if (Array.isArray(value)) return value.map((v, i) => (i === key ? cleared(v, rest) : v))
+  return isPlainObject(value) ? { ...value, [key]: cleared(value[String(key)], rest) } : value
+}
+
+/**
+ * Ein unmöglicher Nebenwert kostet nicht mehr den ganzen Eintrag.
+ *
+ * Das frühere Zahlenfeld las «21.5» je nach Browser als 215. Mit 215 °C fielen
+ * beim nächsten Laden der Testtag weg und jedes Ergebnis, das seine Bedingungen
+ * übernommen hatte, samt Messwert; mit zwei Millionen Schritten der ganze
+ * Tagebuchtag. Die Angabe wird hier leer, der Rohwert steht im Bericht. Nur,
+ * wenn der Eintrag sonst gültig ist.
+ */
+function repairSideValues(working: any, report: LoadReport): any {
   if (!isPlainObject(working)) return working
-  const repair = (list: unknown, schema: z.ZodTypeAny, part: 'conditions' | 'context', kind: string, owner: string): unknown => {
+  const repair = (list: unknown, kind: string, owner: string): unknown => {
     if (!Array.isArray(list)) return list
+    const { schema } = SIDE_VALUES[kind]
     let hit = false
     const next = list.map((entry: unknown, index) => {
-      const holder = isPlainObject(entry) ? entry[part] : undefined
-      if (!isPlainObject(entry) || !isPlainObject(holder) || holder.temperatureC == null || temperatureSchema.safeParse(holder.temperatureC).success) return entry
-      const fixed = { ...entry, [part]: { ...holder, temperatureC: null } }
+      const parsed = schema.safeParse(entry)
+      if (parsed.success) return entry
+      const paths = parsed.error.issues.map((issue) => issue.path)
+      if (!paths.every((path) => isSideValue(kind, path.join('.')))) return entry
+      const fixed = paths.reduce((e: unknown, path) => cleared(e, path), entry)
       if (!schema.safeParse(fixed).success) return entry
       hit = true
-      report.repaired.push({ kind, id: `${owner}/${entryId(entry, index)}`, reason: REPAIRED_TEMPERATURE, raw: entry })
+      report.repaired.push({ kind, id: `${owner}/${entryId(entry, index)}`, reason: REPAIRED, raw: entry, removed: paths.map((path) => path.join('.')) })
       return fixed
     })
     return hit ? next : list
   }
-  const testDays = repair(working.testDays, testDaySchema, 'conditions', 'testDays', '-')
+  const testDays = repair(working.testDays, 'testDays', '-')
   let touched = testDays !== working.testDays
   const athletes = !Array.isArray(working.athletes)
     ? working.athletes
     : working.athletes.map((athlete: unknown, index) => {
         if (!isPlainObject(athlete)) return athlete
         const owner = typeof athlete.id === 'string' && athlete.id ? athlete.id : `athlete-${index + 1}`
-        const results = repair(athlete.results, resultSchema, 'context', 'results', owner)
-        if (results === athlete.results) return athlete
-        touched = true
-        return { ...athlete, results }
+        let next = athlete
+        for (const kind of ['results', 'diary', 'peakWeeks', 'activities']) {
+          const list = repair(athlete[kind], kind, owner)
+          if (list !== athlete[kind]) next = { ...next, [kind]: list }
+        }
+        if (isPlainObject(athlete.health)) {
+          const labs = repair(athlete.health.labs, 'health.labs', owner)
+          if (labs !== athlete.health.labs) next = { ...next, health: { ...athlete.health, labs } }
+        }
+        if (next !== athlete) touched = true
+        return next
       })
   return touched ? { ...working, testDays, athletes } : working
 }

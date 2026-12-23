@@ -4680,6 +4680,7 @@
     },
     "trimmed_one": "Journées de test de plus de 250 participants ramenées à 250 : {{count}}.",
     "trimmed_other": "Journées de test de plus de 250 participants ramenées à 250 : {{count}}.",
+    "repairedEntry": "{{area}}, {{date}} : non plausible et supprimé : {{what}}. Tout le reste est conservé.",
     "repairedDay": "Journée de test « {{name}} » : la température {{value}} °C n’était pas plausible et a été supprimée. Merci de la ressaisir ; tout le reste est conservé.",
     "repairedResults_one": "{{count}} mesure de la journée de test : la température {{value}} °C n’était pas plausible et a été supprimée. La mesure est conservée.",
     "repairedResults_other": "{{count}} mesures de la journée de test : la température {{value}} °C n’était pas plausible et a été supprimée. Les mesures sont conservées."
