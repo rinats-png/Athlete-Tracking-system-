@@ -17,6 +17,13 @@
       "low_source_quality": "The source is only of limited reliability for a comparison.",
       "machine_read": "The values were read from the source by machine and have not yet been checked by a person."
     },
+    "deviation": {
+      "pull_up_max_reps": "Different procedure: in the source, people pulled up on a beam, not a bar.",
+      "vertical_jump_reach": "Procedure not fully known: the source does not state the number of attempts, the scoring or the arm swing.",
+      "judogi_chin_up_reps": "Different procedure: the source counts at maximum elbow flexion, the app only with the chin above grip height.",
+      "shuttle_5x5m": "Procedure not fully known: the source does not state how time was taken or how the run started.",
+      "seated_med_ball_throw": "Different procedure: the source uses the best of two attempts, the app the best of three. It does not state leg position or measuring point."
+    },
     "rank": "Rank about {{rank}} of 100, possible range {{from}} to {{to}}",
     "rankNote": "The range reflects only the number of people in the group, not the variation of your own measurement."
   },
