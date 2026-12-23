@@ -1,0 +1,21 @@
+{
+ "art": "bau",
+ "prio": 2,
+ "schreibt": [
+  "src/features/plan/useLockBlocks.ts",
+  "src/features/workout/ClockScreen.tsx",
+  "src/data/clockFormats.ts",
+  "tests/uhrStartsperre.spec.ts"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "MET-1",
+ "titel": "Methoden 17/20: Schmerz-Haken je Athlet sofort ablegen, Startsperre liest nur diese Stelle",
+ "fehler": "sperre-17-20-haken",
+ "ausgang": "39fec7d6",
+ "abnahme": "beide Abläufe zuerst rot, dann grün; neues Urteil Wissenschaft 1",
+ "wer": "Methoden",
+ "angelegt": "2026-12-23T17:46Z",
+ "seit": "2026-12-23T17:46Z",
+ "aktiv": "2026-12-23T17:46Z"
+}
