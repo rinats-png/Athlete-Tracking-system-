@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "From {{count}} value",
+    "used_other": "From {{count}} values",
+    "noValue": "{{count}} without a valid value",
+    "incomparable": "{{count}} not comparable (missing or unverifiable detail)",
+    "outdated": "{{count}} under an earlier instruction",
+    "method": "{{count}} measured differently",
+    "older": "{{count}} time(s) an older measurement counts, the latest is left out",
+    "unused": "Measured, not included",
+    "title": "Not included"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "There is no verified norm for this test.",

@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "Uit {{count}} waarde",
+    "used_other": "Uit {{count}} waarden",
+    "noValue": "{{count}} zonder geldige waarde",
+    "incomparable": "{{count}} niet vergelijkbaar (gegeven ontbreekt of is niet te controleren)",
+    "outdated": "{{count}} volgens een eerdere instructie",
+    "method": "{{count}} anders gemeten",
+    "older": "{{count}} keer telt een oudere meting; de nieuwste telt niet mee",
+    "unused": "Gemeten, telt niet mee",
+    "title": "Niet meegeteld"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "Voor deze test is er geen gecontroleerde norm.",

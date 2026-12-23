@@ -28,6 +28,7 @@ import { DurationField } from '@/components/ui/DurationField'
 import { rawFieldsOf, rawIssues } from './rawFields'
 import { hasUnsaved, savedOnly } from './savedOnly'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
+import { ExclusionLines } from '@/features/shared/ExclusionLines'
 import { kioskSupported } from '@/domain/kiosk'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { formatNumber } from '@/lib/format'
@@ -509,9 +510,12 @@ export function GroupTestScreen() {
                   value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
                 />
                 {stats.otherMethod > 0 && <Row label={t(slug === 'combat_rounds' ? 'group.otherRounds' : 'group.otherMethod')} value={String(stats.otherMethod)} />}
-              {stats.noDistance && <p className="text-[11px] text-ink-muted" data-testid="group-no-distance">{t('caveat.noDistance')}</p>}
                 {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
               </dl>
+              <div className="mt-2 empty:hidden">
+                <ExclusionLines excluded={stats.excluded} reasons={['noValue', 'incomparable', 'outdated']} />
+                {stats.noDistance && <p className="text-[12px] text-ink-muted" data-testid="group-no-distance">{t('caveat.noDistance')}</p>}
+              </div>
               <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>
               {/* Ein Doppeltipp auf «Speichern» trifft quer diesen Knopf: der zweite Tipp zählt nicht. */}
               <Button variant="primary" size="md" className="mt-3 w-full sm:w-auto" onClick={(e) => { if (e.detail < 2) setWritten(null) }}>

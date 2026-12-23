@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "A partir de {{count}} valor",
+    "used_other": "A partir de {{count}} valores",
+    "noValue": "{{count}} sin valor válido",
+    "incomparable": "{{count}} no comparable(s) (falta un dato o no es verificable)",
+    "outdated": "{{count}} según una instrucción anterior",
+    "method": "{{count}} medido(s) de otra forma",
+    "older": "{{count}} vez/veces cuenta una medición anterior; la más reciente no se incluye",
+    "unused": "Medido, no incluido",
+    "title": "No incluidos"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "No hay ninguna norma verificada para este test.",

@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "Av {{count}} verdi",
+    "used_other": "Av {{count}} verdier",
+    "noValue": "{{count}} uten gyldig verdi",
+    "incomparable": "{{count}} ikke sammenlignbare (opplysning mangler eller kan ikke kontrolleres)",
+    "outdated": "{{count}} etter en tidligere veiledning",
+    "method": "{{count}} målt på annen måte",
+    "older": "{{count}} gang(er) teller en eldre måling, den nyeste utelates",
+    "unused": "Målt, teller ikke med",
+    "title": "Ikke medregnet"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "Det finnes ingen kontrollert norm for denne testen.",

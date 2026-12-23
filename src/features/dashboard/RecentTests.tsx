@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Star } from 'lucide-react'
-import { formatAmount, formatDate, formatMeasurement, type UnitSystem } from '@/lib/format'
-import { formatChange, isFineDistance } from '@/lib/resultView'
+import { formatDate, formatMeasurement, type UnitSystem } from '@/lib/format'
+import { formatChange, formatDerived, isFineDistance } from '@/lib/resultView'
 import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import type { AppLocale, TestSummary } from '@/types/domain'
 
@@ -55,7 +55,7 @@ export function RecentTests({
                       <>
                         {' · '}
                         <span className="readout">
-                          {formatAmount(derived[1].value, locale)} {derived[1].unit}
+                          {formatDerived(derived[0], derived[1].value, locale)}
                         </span>
                       </>
                     )}
