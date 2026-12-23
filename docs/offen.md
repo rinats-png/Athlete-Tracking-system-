@@ -13,6 +13,7 @@ Stand: 22. Dezember 2026
 
 | Offen | Wartet auf |
 |---|---|
+| Lauf: dieselbe Einheit aus zwei Quellen (App und Uhr, zwei Portale) wird nicht erkannt und zählt doppelt (Registerprüfung K3) | Koordination |
 | Wechsel der App-Fassung im offenen Fenster: behoben auf `cloud/umbau-fassungswechsel`, muss vor der ersten Auslieferung hinein | Fremdprüfung |
 | Kaltstart: Athlet rund 3,0 s, Englisch 3,1 s, Trainer 4,1 s, Französisch 4,0 s (Ziel 3,2 s); nur rund 12 KiB Luft im Startpaket | Sitzung Training |
 | Firefox und WebKit (GitHub, `cloud/browserlauf`): Die rund 90 roten Abgleichsfälle in WebKit lagen am Prüfwerkzeug: Anfragen einer Seite unter dem Service Worker gehen dort an der Nachbildung des Servers vorbei. Ohne ihn grün, bis auf bekannte Mängel. **Offen:** In 3 von 15 Versuchen richtet sich der Service Worker in WebKit (Linux) nicht zu Ende ein; die App läuft dann, aber nicht ohne Netz. Ob Safari das auch tut, zeigt nur ein echtes iPhone | Betreiber (Gerät), Koordination |

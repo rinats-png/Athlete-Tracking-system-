@@ -659,6 +659,8 @@ export interface RunMetrics {
   now: string
   /** Ungeklärte Tage in den letzten 35; 0 auch bei zu kurzem Verlauf. */
   loadGap: number
+  /** Davon Tage mit Training nur im Tagebuch. */
+  loadGapDiary: number
   unrealisticRuns: number
   restHr: number
   restHrAssumed: boolean
@@ -687,7 +689,7 @@ export interface RunMetrics {
 
 /** `restHr` fehlt: 50 und als «angenommen» gekennzeichnet. */
 /** `riegelExponent`: Exponent der Gruppe (`riegel.ts`); fehlt er, die Näherung 1,06. */
-export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number; now?: string; /** Tagebuchtage mit Einheit: bekannt, für die Lauflast 0. */ trainedDays?: ReadonlySet<string>; restDays?: ReadonlySet<string> } = {}): RunMetrics | null {
+export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number; now?: string; /** Tagebuchtage mit Einheit. Ohne Aktivität fehlt ihre Last hier: ungeklärt. */ trainedDays?: ReadonlySet<string>; restDays?: ReadonlySet<string> } = {}): RunMetrics | null {
   const today = todayOf(acts)
   if (!today) return null
   // `today` ist der Tag der letzten Einheit (bis dahin reichen die Daten),
@@ -702,7 +704,8 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
   // Ein Tag ist bekannt, wenn er eine Aktivität trägt oder im Tagebuch als Ruhetag steht; höchstens heute ist offen.
   // Heute gilt wie im Tagebuch: ohne Einheit und ohne Aktivität noch offen.
   const active = new Set<string>([...acts.map((a) => a.day), ...(opts.trainedDays ?? [])])
-  const known = new Set<string>([...active, ...(opts.restDays ?? [])])
+  const logged = new Set<string>(acts.map((a) => a.day))
+  const known = new Set<string>([...logged, ...[...(opts.restDays ?? [])].filter((d) => !opts.trainedDays?.has(d))])
   const end = active.has(now) ? now : shiftDay(now, -1)
   const unknown = (n: number) => Array.from({ length: n }, (_, i) => shiftDay(end, -i)).filter((d) => !known.has(d)).length
   const loads = series && dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, end)
@@ -728,9 +731,11 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     form: series && series.days.length >= FORM_MIN_DAYS
       ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
       : null,
-    ramp: loads && loads.days.length >= FORM_MIN_DAYS && unknown(7) === 0 ? ramp(loads) : null,
+    // Die Zunahme vergleicht geglättete Reihen; eine Lücke steckt auch im Ausgangswert.
+    ramp: loads && loads.days.length >= FORM_MIN_DAYS && unknown(35) === 0 ? ramp(loads) : null,
     acuteChronic: loads && unknown(35) === 0 ? acuteChronic(loads) : null,
     loadGap: loads && loads.days.length >= 35 ? unknown(35) : 0,
+    loadGapDiary: loads && loads.days.length >= 35 ? Array.from({ length: 35 }, (_, i) => shiftDay(end, -i)).filter((d) => !logged.has(d) && opts.trainedDays?.has(d)).length : 0,
     monotony: loads && unknown(7) === 0 ? monotony(loads) : null,
     weeks: weeklyVolume(acts, now),
     jump: comparable ? volumeJump(valid) : null,

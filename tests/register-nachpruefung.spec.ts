@@ -94,10 +94,20 @@ test('I3: kein Umfangssprung und kein Wochenziel aus Wochen ohne Eintrag', () =>
   expect([neu.jump, neu.weeklyGoal]).toEqual([null, null])
 })
 
-test('I1: ein Tagebuchtag mit Training ohne Lauf ist bekannt', () => {
+test('K1: ein Tagebuchtag mit Training ohne Aktivität ist ungeklärt', () => {
+  // Seine Last fehlt in der Laufreihe; als 0 gezählt stünde «0,00», während das Cockpit 1,00 zeigt.
   const jeden2 = Array.from({ length: 30 }, (_, i) => lauf(tag('2026-12-23', i * 2), 10000, 3000))
   const kraft = new Set(Array.from({ length: 30 }, (_, i) => tag('2026-12-23', i * 2 + 1)))
-  expect(computeRunMetrics(jeden2, { now: '2026-12-23', trainedDays: kraft })!.acuteChronic).not.toBeNull()
+  const m = computeRunMetrics(jeden2, { now: '2026-12-23', trainedDays: kraft })!
+  expect(m.acuteChronic).toBeNull()
+  expect(m.monotony).toBeNull()
+  expect(m.loadGap).toBeGreaterThan(0)
+  expect(m.loadGapDiary).toBe(m.loadGap)
+})
+
+test('K2: nach langer Lücke keine Zunahme aus sieben Tagen', () => {
+  const acts = [...Array.from({ length: 7 }, (_, i) => lauf(tag('2026-12-23', i), 10000, 3000)), lauf(tag('2026-12-23', 37), 10000, 3000)]
+  expect(computeRunMetrics(acts, { now: '2026-12-23' })!.ramp).toBeNull()
 })
 
 test('J5: ein abgebrochener Lauf trägt keine Tempo-Reserve', () => {

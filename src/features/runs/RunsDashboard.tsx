@@ -132,7 +132,6 @@ function FormPanel({ m }: { m: RunMetrics }) {
   const X = (i: number) => 8 + (i * 344) / Math.max(1, take - 1)
   const Y = (v: number) => 118 - ((v - lo) / Math.max(1e-6, hi - lo)) * 104
   const line = (a: number[]) => a.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ')
-  const scalePos = Math.max(0, Math.min(1, (m.form.value + 40) / 70))
   const word = m.form.word
   const wordIdx = ['very_loaded', 'building', 'balanced', 'fresh', 'very_fresh'].indexOf(word)
   const sign = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${formatNumber(Math.abs(Math.round(n)), locale, 0)}`
@@ -155,7 +154,6 @@ function FormPanel({ m }: { m: RunMetrics }) {
           <span>{t('runs.dash.form.loaded')}</span>
           <span>{t('runs.dash.form.fresh')}</span>
         </div>
-        <span className="sr-only">{scalePos}</span>
         <div className="mt-3 flex justify-end">
           <SegmentedControl label={t('runs.dash.period')} value={months} onChange={setMonths} options={[{ value: '3', label: '3M' }, { value: '6', label: '6M' }, { value: '12', label: '12M' }]} />
         </div>
@@ -192,7 +190,7 @@ function FormPanel({ m }: { m: RunMetrics }) {
         {m.now > m.today && <span data-testid="form-as-of">{t('runs.dash.form.asOf', { date: formatDate(`${m.today}T12:00:00Z`, locale) })} </span>}
         {m.loadGap > 0 && (
           <span data-testid="form-gap" className="mb-1 block">
-            {t('runs.dash.form.gap', { count: m.loadGap })} <Link to="/tagebuch" className="underline">{t('runs.dash.form.gapLink')}</Link>{' '}
+            {t('runs.dash.form.gap', { count: m.loadGap })} {m.loadGapDiary > 0 && <>{t('runs.dash.form.gapDiary', { count: m.loadGapDiary })} </>}<Link to="/tagebuch" className="underline">{t('runs.dash.form.gapLink')}</Link>{' '}
           </span>
         )}
         {t('runs.dash.form.note')} {m.estimatedLoadCount > 0 && t('runs.dash.form.estimated', { n: m.estimatedLoadCount })}
