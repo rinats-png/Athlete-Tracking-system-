@@ -189,16 +189,21 @@ let pendingBackup: { data: StoredData; at: number } | null = null
 let backupTimer: ReturnType<typeof setTimeout> | null = null
 let lastBackupAt = Number.NEGATIVE_INFINITY
 let flushHooked = false
+/** Die letzte Zweitschrift trägt einen Vermerk ({@link OVERTAKEN}): Der nächste gespeicherte Stand muss ihn sofort löschen. */
+let noted = false
 
 export function scheduleBackup(data: StoredData): void {
   hookFlush()
-  const now = Date.now()
-  if (backupTimer == null && now - lastBackupAt >= BACKUP_THROTTLE_MS) {
+  // Gedrosselt nach vergangener Zeit, nicht nach der Uhr: Geht die zurück, wartete die Zweitschrift sonst bis zu einer Stunde.
+  const now = performance.now()
+  if (noted || (backupTimer == null && now - lastBackupAt >= BACKUP_THROTTLE_MS)) {
+    noted = false
+    dropPendingBackup()
     lastBackupAt = now
-    void writeBackup(data, undefined, now)
+    void writeBackup(data)
     return
   }
-  pendingBackup = { data, at: now }
+  pendingBackup = { data, at: Date.now() }
   if (backupTimer == null) backupTimer = setTimeout(flushBackup, Math.max(0, BACKUP_THROTTLE_MS - (now - lastBackupAt)))
 }
 
@@ -211,7 +216,7 @@ export function flushBackup(): Promise<boolean> {
   const held = pendingBackup
   if (!held) return Promise.resolve(false)
   pendingBackup = null
-  lastBackupAt = Date.now()
+  lastBackupAt = performance.now()
   return writeBackup(held.data, undefined, held.at)
 }
 
@@ -222,7 +227,8 @@ export function flushBackup(): Promise<boolean> {
  */
 export async function backupNow(data: StoredData): Promise<boolean> {
   dropPendingBackup()
-  lastBackupAt = Date.now()
+  noted = true
+  lastBackupAt = performance.now()
   const ok = await writeBackup(data, readRaw())
   if (ok) openChannel()?.postMessage(null)
   return ok
@@ -282,8 +288,13 @@ const openChannel = () => (channel ??= typeof BroadcastChannel === 'undefined' ?
 
 export function onBackupNewer(take: () => void): () => void {
   const here = openChannel()
-  here?.addEventListener('message', take)
-  return () => here?.removeEventListener('message', take)
+  const heard = () => {
+    // Was dieses Fenster noch zurückhält, ist damit überholt. Der Zeitpunkt allein sagt das nicht, wenn die Uhr dazwischen zurückging.
+    dropPendingBackup()
+    take()
+  }
+  here?.addEventListener('message', heard)
+  return () => here?.removeEventListener('message', heard)
 }
 
 /**

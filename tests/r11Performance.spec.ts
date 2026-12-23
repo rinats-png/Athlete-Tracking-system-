@@ -338,11 +338,38 @@ test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
     await feld.click()
     await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toHaveCount(0)
     expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1')), 'sonst prüft der Fall nichts').toBe(vorher)
-    await page.waitForTimeout(2500)
+    // Nicht erst nach der Drosselung (1,5 s): Neu geladen wird oft gleich danach.
+    await page.waitForTimeout(300)
     await page.reload()
     await expect(feld).toHaveAttribute('aria-pressed', 'false')
     await page.waitForTimeout(1500)
     await expect(feld).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  test('Gerätespeicher voll, zwei Fenster, die Uhr geht eine Stunde zurück: Der zurückgehaltene Stand des einen überschreibt die Eingabe im anderen nicht', async ({ page }) => {
+    const { data } = buildPerfData({ workouts: 50 })
+    await openWith(page, data)
+    await page.goto('/tagebuch')
+    await expect(page.getByLabel('Gewicht', { exact: true })).toBeVisible()
+    const zwei = await page.context().newPage()
+    await zwei.goto('/tagebuch')
+    const feld = zwei.getByRole('button', { name: 'Notiz', exact: true })
+    await expect(feld).toBeVisible()
+    await zwei.waitForTimeout(2000)
+    // Der zweite Klick fällt in die Drosselung: Diesen Stand hält das Fenster zurück.
+    await feld.click()
+    await feld.click()
+    await page.evaluate(auffuellen, 0)
+    await page.evaluate(() => {
+      const echt = Date.now
+      Date.now = () => echt() - 3_600_000
+    })
+    await page.getByLabel('Gewicht', { exact: true }).fill('77.75')
+    await page.getByLabel('Gewicht', { exact: true }).blur()
+    await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toBeVisible()
+    await page.waitForTimeout(2500)
+    await page.reload()
+    await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('77,75', { timeout: 20_000 })
   })
 
   test('ein Vermerk der bisherigen Fassung im localStorage gilt weiter', async ({ page }) => {
