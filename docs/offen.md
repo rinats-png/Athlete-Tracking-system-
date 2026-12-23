@@ -38,7 +38,7 @@ Stand: 23. Dezember 2026
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Ruhetag mit einem Tipp: **entschieden 23.12.**, wird gebaut (Schema 55); Ruhetag, fehlender Tag und Belastung null getrennt | `cloud/b-ruhetag` |
 | Ungesendetes beim Abmelden (K-043): **entschieden 23.12.**, geschützt und kontogebunden aufbewahren | `cloud/p0-kontobindung`, nach dem Abgleich |
-| Alte App-Fassungen nach der Auslieferung kontrolliert abweisen: **entschieden 23.12.**, Konzept in Arbeit | Sitzung Supabase |
+| Alte App-Fassungen nach der Auslieferung kontrolliert abweisen: **entschieden 23.12.**, [Konzept](sprint/KONZEPT-ALTE-FASSUNGEN.md) liegt vor | Sitzung Supabase |
 | Drei Migrationen mit Rückweg, 90-Tage-Aufbewahrung getrennt bewerten: **entschieden 23.12.** | Sitzung Supabase |
 | Vier Punktwerte ohne Quelle: **entschieden 23.12.**, ausblenden, Alternativen suchen | `cloud/b-punktwerte`, `cloud/b-recherche` |
 | 37 ungeprüfte Trainingsregeln: **entschieden 23.12.**, keine automatische Empfehlung; Methoden bleiben von Hand einstellbar. Die Auslieferung setzt den Vorschauschalter, er allein hält sie nicht zurück | `cloud/b-methoden-regeln` |
@@ -51,8 +51,10 @@ Stand: 23. Dezember 2026
 
 | Offen | Wartet auf |
 |---|---|
-| Migrationen einspielen, nichts ist eingespielt: [Einspielanleitung](sprint/MIGRATIONEN-EINSPIELEN.md). `…140000` und `…150000` fehlen noch in der Sammeldatei | Koordination (Sammeldatei), dann Freigabe des Betreibers |
-| Neue App meldet eine Abweisung wegen alter Fassung als «Verbindung oder Server» (V8). Muss vor der ersten Auslieferung hinein | Koordination |
+| Migrationen einspielen, nichts ist eingespielt: [Einspielanleitung](sprint/MIGRATIONEN-EINSPIELEN.md). Vollständige Sammeldatei und lesende Abfrage «was fehlt» auf `cloud/s-supabase-einspielen` | Koordination (Übernahme), dann Freigabe des Betreibers |
+| Hinweis «Jetzt aktualisieren» bei abgewiesener Fassung ist gebaut (`cloud/umbau-fassungswechsel`), am lokalen Stack geprüft (V8). Muss vor der ersten Auslieferung in den gemeinsamen Stand | Koordination |
+| Gelöschte Gesundheitseinträge kommen nach Ablauf der 90 Tage von einem alten Gerät zurück (R2). Vorschlag ohne Migration: fragen statt neu senden, siehe [AUFBEWAHRUNG-90-TAGE.md](sprint/AUFBEWAHRUNG-90-TAGE.md) | Sitzung Abgleich |
+| «Konto löschen» und Zahlungsfunktionen: Gegenprüfung sagt Ja für Stufe 1, noch nicht für alle fünf ([Befund](sprint/GEGENPRUEFUNG-FUNKTIONEN.md)) | Betreiber (Freigabe Stufe 1), Bereich G (Stripe im Testmodus) |
 | Alte Fassungen abweisen: [Konzept](sprint/KONZEPT-ALTE-FASSUNGEN.md), Schwelle für den Beginn | Betreiber, nach der Auslieferung |
 | 90 Tage Aufbewahrung: [Bewertung](sprint/AUFBEWAHRUNG-90-TAGE.md). Ein gelöschter Laborbefund kommt vom Gerät zurück, das länger weg war (R2); Messungen und Tagebuch nicht | Rechtsprüfung, danach Umbau |
 | Migrationen rufen fest die Produktionsadresse auf (fünf Zeitpläne): in jedem Zweitprojekt abschalten, später aus der Einstellung lesen | Entwicklung |

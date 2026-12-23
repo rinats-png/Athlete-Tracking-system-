@@ -15,34 +15,37 @@ Nach dem Stand im Repository fehlen in Produktion auch `20261013110000`, `202612
 `20261222120000`. Nachgesehen haben wir dort nicht. Die Abfrage unten zeigt es für die meisten.
 
 - `20261222100000_sync_revisions` ist die einzige, die **dauert**: sie nummeriert jede Zeile in `athlete_documents` und
-  `athlete_series`. Gemessen: 86 Sekunden für 2 Millionen Zeitreihenzeilen, etwa 4 Sekunden je 100 000. Solange
-  steht der Abgleich aller Nutzer. Bei wenigen tausend Zeilen rechnerisch unter einer Sekunde.
-- `supabase/einspielen/offene_migrationen.sql` auf `cloud/p0-gesamt` enthält die vier und `…130000`, aber **nicht**
-  `…140000` und `…150000`. Vor der Freigabe ergänzen (zwei Zeilen in `scripts/buildSqlBundle.mjs`, dann
-  `npm run sql:bundle`).
+  `athlete_series`. Solange steht der Abgleich aller Nutzer; das Messen läuft weiter.
+- Sammeldatei und Abfrage liegen fertig auf `cloud/s-supabase-einspielen`: `offene_migrationen.sql` mit allen sieben samt Wartegrenze und
+  `was_fehlt.sql`. Beide geprüft an drei Ständen (`main`, bis `20261028100000`, danach); die Sammeldatei zweimal hintereinander.
+
+### Wie lange steht der Abgleich?
+
+| Zeilen in `athlete_series` | Dauer von `…100000` |
+|---|---|
+| 1 000 | 0,2 s |
+| 10 000 | 0,6 s |
+| 100 000 | 3,7 s |
+| 300 000 | 12,6 s |
+| 2 000 000 | 86 s (frühere Messung) |
+
+Die heutige Menge kennen wir nicht; `was_fehlt.sql` zeigt sie. **Bis 200 000 Zeilen genügt eine ruhige Stunde**, erwartet sind unter
+zehn Sekunden. Wer in dieser Zeit abgleicht, wartet oder bekommt einen Fehler; die App versucht es später noch einmal.
+
+**In Teilen geht es auch**, falls es einmal viel mehr sind: erst Spalten, Zähler und Auslöser anlegen (0,1 s), dann Konto für Konto nummerieren,
+zuletzt den Index ohne Sperre bauen. Gemessen mit 300 000 Zeilen und 1 000 Konten, während ein altes Gerät weiter schrieb: längste Wartezeit
+0,15 s, kein Fehler, keine doppelte oder fehlende Nummer, `updated_at` unverändert. Bedingungen: die neue App darf noch nicht ausgeliefert sein, und
+es braucht eine direkte Datenbankverbindung statt des SQL-Editors (jedes Konto ist eine eigene Transaktion). Der Entwurf liegt in
+`tests/real/einspielen/`; er ist **nicht** Teil der Auslieferung und am gehosteten Dienst nicht erprobt.
 
 ## Ablauf
 
 1. **Sicherung.** Im Supabase-Dashboard prüfen, dass eine aktuelle Sicherung da ist.
-2. **Nachsehen** (nur lesend):
-
-```sql
-select
-  exists (select 1 from information_schema.columns where table_schema='public' and table_name='athlete_documents' and column_name='deleted_at') as "Vorbedingung 20261011100000",
-  exists (select 1 from information_schema.columns where table_schema='public' and table_name='athlete_documents' and column_name='revision') as "20261222100000",
-  exists (select 1 from information_schema.columns where table_schema='public' and table_name='accounts' and column_name='self_testing') as "20261222120000",
-  exists (select 1 from information_schema.columns where table_schema='public' and table_name='sensitive_consents' and column_name='cleared_withdrawal') as "20261222130000",
-  coalesce((select (tgtype & 4) <> 0 from pg_trigger where tgname='health_entries_touch' and tgrelid='public.health_entries'::regclass), false) as "20261222140000",
-  exists (select 1 from pg_trigger where tgname='athlete_documents_health_tombstone' and tgrelid='public.athlete_documents'::regclass) as "20261222150000";
-select relname, n_live_tup from pg_stat_user_tables
- where schemaname = 'public' and relname in ('athlete_documents','athlete_series','health_entries','sensitive_consents');
-```
-
-   Die Vorbedingung muss `true` sein, sonst anhalten. Über 200 000 Zeilen in `athlete_series`: eine ruhige Stunde wählen.
-3. **Einspielen**, im SQL-Editor, **eine** Transaktion: die ergänzte Sammeldatei. Direkt nach `begin;`
-   einfügen: `set local lock_timeout = '3s'; set local statement_timeout = '15min';`. Kommt `canceling statement due to lock timeout`, ist nichts geändert: kurz warten, noch
+2. **Nachsehen** (nur lesend): `supabase/einspielen/was_fehlt.sql` im SQL-Editor ausführen.
+   Zeile 0 (Vorbedingung) muss «vorhanden» sein, sonst anhalten. Über 200 000 Zeilen in `athlete_series`: eine ruhige Stunde wählen.
+3. **Einspielen**, im SQL-Editor, **eine** Transaktion: die Sammeldatei, sie enthält die Wartegrenze schon. Kommt `canceling statement due to lock timeout`, ist nichts geändert: kurz warten, noch
    einmal ausführen.
-4. **Noch einmal nachsehen** mit derselben Abfrage: alles `true`.
+4. **Noch einmal nachsehen** mit derselben Abfrage: Zeilen 0 bis 7 «vorhanden».
 5. **Danach die App ausliefern.** Die Datenbank kommt zuerst. Zwingend ist das für `20261222100000`. Die drei neuen
    setzt die App nicht voraus: geprüft ohne `…130000` (Widerrufsfälle 11 von 11) und ohne `…150000` (voller Satz), für
    `…140000` nur aus dem Code gelesen.
