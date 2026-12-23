@@ -235,7 +235,7 @@ bis kurz unter die Quote, Füllschlüssel, dann ein Gewicht im Tagebuch.
 
 - Scheitert `saveData`, wird die Zweitschrift *sofort* geschrieben (`backupNow`). In derselben Transaktion steht daneben der Vermerk, welchen Text im localStorage sie überholt hat (Fingerabdruck).
 - Beim Start gewinnt die Zweitschrift, wenn genau dieser Text noch im localStorage steht.
-- Gelingt ein späteres Schreiben, passt der Fingerabdruck nicht mehr, und der Vermerk ist hinfällig.
+- Gelingt ein späteres Schreiben, passt der Fingerabdruck nicht mehr, und der Vermerk ist hinfällig. Nimmt man eine Eingabe zurück, passt er zufällig wieder; darum trägt der Vermerk auch seinen Zeitpunkt, und ein später entstandener Stand löscht ihn.
 - Andere offene Fenster übernehmen den Stand über einen `BroadcastChannel`; am localStorage sähen sie nichts.
 - Ohne Vermerk bleibt localStorage die Wahrheit (eigener Prüffall).
 - Bestände über der Quote zeigen nach der Wiederherstellung den Hinweis.

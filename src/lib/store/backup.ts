@@ -123,8 +123,9 @@ export interface BackupRecord {
  * geklappt hat.
  *
  * `over`: der Text im `localStorage`, den dieser Stand überholt ({@link OVERTAKEN}).
+ * `at`: wann der Stand entstand; ein zurückgehaltener ist älter als sein Schreiben.
  */
-export async function writeBackup(data: StoredData, over?: string | null): Promise<boolean> {
+export async function writeBackup(data: StoredData, over?: string | null, at = Date.now()): Promise<boolean> {
   const db = await openDb()
   if (!db) return false
   return new Promise((resolve) => {
@@ -135,12 +136,14 @@ export async function writeBackup(data: StoredData, over?: string | null): Promi
       let written = true
       if (over !== undefined) {
         store.put(record, KEY)
-        store.put(fingerprint(over), OVERTAKEN)
+        store.put({ text: fingerprint(over), at } satisfies Overtaken, OVERTAKEN)
       } else {
         const note = store.get(OVERTAKEN)
         note.onsuccess = () => {
           // Ein zurückgehaltener Stand, den inzwischen ein anderes Fenster überholt hat: der neuere bleibt.
-          written = note.result === undefined || note.result !== fingerprint(readRaw())
+          // Der Text allein entscheidet das nicht: Wer eine Eingabe zurücknimmt, speichert ihn von neuem.
+          const over = note.result as Overtaken | undefined
+          written = over === undefined || over.at < at || over.text !== fingerprint(readRaw())
           if (!written) return
           store.put(record, KEY)
           store.delete(OVERTAKEN)
@@ -182,7 +185,7 @@ export async function writeBackup(data: StoredData, over?: string | null): Promi
  * der Seite (pagehide, Tab im Hintergrund) sofort nachgeschrieben.
  */
 export const BACKUP_THROTTLE_MS = 1500
-let pendingBackup: StoredData | null = null
+let pendingBackup: { data: StoredData; at: number } | null = null
 let backupTimer: ReturnType<typeof setTimeout> | null = null
 let lastBackupAt = Number.NEGATIVE_INFINITY
 let flushHooked = false
@@ -192,10 +195,10 @@ export function scheduleBackup(data: StoredData): void {
   const now = Date.now()
   if (backupTimer == null && now - lastBackupAt >= BACKUP_THROTTLE_MS) {
     lastBackupAt = now
-    void writeBackup(data)
+    void writeBackup(data, undefined, now)
     return
   }
-  pendingBackup = data
+  pendingBackup = { data, at: now }
   if (backupTimer == null) backupTimer = setTimeout(flushBackup, Math.max(0, BACKUP_THROTTLE_MS - (now - lastBackupAt)))
 }
 
@@ -205,11 +208,11 @@ export function flushBackup(): Promise<boolean> {
     clearTimeout(backupTimer)
     backupTimer = null
   }
-  const data = pendingBackup
-  if (!data) return Promise.resolve(false)
+  const held = pendingBackup
+  if (!held) return Promise.resolve(false)
   pendingBackup = null
   lastBackupAt = Date.now()
-  return writeBackup(data)
+  return writeBackup(held.data, undefined, held.at)
 }
 
 /**
@@ -239,9 +242,13 @@ export async function backupNow(data: StoredData): Promise<boolean> {
  * wenn der bis aufs letzte Zeichen voll war. Jetzt liegt er neben der
  * Zweitschrift, in derselben Transaktion, und nennt den Fingerabdruck des
  * Textes, den sie überholt hat. Er gilt nur, solange genau der noch dasteht:
- * Gelingt ein späteres Speichern, ist er von selbst hinfällig.
+ * Gelingt ein späteres Speichern, ist er hinfällig.
  */
 const OVERTAKEN = 'overtaken'
+interface Overtaken {
+  text: string
+  at: number
+}
 /** So stand der Vermerk bis zum 23.12.2026 im `localStorage`. */
 const NEWER_KEY = 'kydon.data.backupNewer'
 
@@ -260,8 +267,8 @@ export async function isBackupNewer(raw: string | null): Promise<boolean> {
   } catch {
     return false
   }
-  const over = await readSnapshot<string>(OVERTAKEN)
-  return over != null && over === fingerprint(raw)
+  const over = await readSnapshot<Overtaken>(OVERTAKEN)
+  return over != null && over.text === fingerprint(raw)
 }
 
 /**

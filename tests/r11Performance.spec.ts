@@ -317,6 +317,34 @@ test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
     await expect(page.getByLabel('Schlaf', { exact: true })).toHaveValue('6,35')
   })
 
+  test('Gerätespeicher voll: Eine Auswahl, die man gleich zurücknimmt, bleibt auch nach dem Neustart zurückgenommen', async ({ page }) => {
+    const { data } = buildPerfData({ workouts: 50 })
+    data.athletes[0].diaryFields = ['stress']
+    await openWith(page, data)
+    await page.goto('/tagebuch')
+    const feld = page.getByRole('button', { name: 'Notiz', exact: true })
+    // Einmal hin und zurück: Danach steht im localStorage der Text, wie ihn die App selbst schreibt.
+    await feld.click()
+    await feld.click()
+    await page.waitForTimeout(2000)
+    await page.evaluate(auffuellen, 0)
+    await page.reload()
+    const vorher = await page.evaluate(() => localStorage.getItem('kydon.data.v1'))
+    await feld.click()
+    await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toBeVisible()
+    await expect(page.getByLabel('Notiz', { exact: true })).toBeVisible()
+    await expect.poll(async () => JSON.parse(await readBackupText(page)).data.athletes[0].diaryFields).toContain('note')
+    // Zurück: Der Text im localStorage gleicht jetzt wieder dem überholten.
+    await feld.click()
+    await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toHaveCount(0)
+    expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1')), 'sonst prüft der Fall nichts').toBe(vorher)
+    await page.waitForTimeout(2500)
+    await page.reload()
+    await expect(feld).toHaveAttribute('aria-pressed', 'false')
+    await page.waitForTimeout(1500)
+    await expect(feld).toHaveAttribute('aria-pressed', 'false')
+  })
+
   test('ein Vermerk der bisherigen Fassung im localStorage gilt weiter', async ({ page }) => {
     const { data } = buildPerfData({ workouts: 50 })
     await openWith(page, data)
