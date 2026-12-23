@@ -6,7 +6,7 @@
   "src/features/tests/PreparationPanel.tsx"
  ],
  "haengtAb": [],
- "status": "fertig",
+ "status": "geprüft",
  "id": "RF-3",
  "titel": "Vergleichswerte Teil 2: Lücke Körpergewicht, Vorrangsatz, Verlaufshinweis, ungeprüfte Bereiche",
  "wer": "Referenzen",
@@ -16,9 +16,9 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
  "seit": "2026-12-23T16:55Z",
- "aktiv": "2026-12-23T17:18Z",
+ "aktiv": "2026-12-23T17:22Z",
  "verdichtungen": 36,
- "ergebnis": "b-referenzen-3 1c1c590e bereit zur Kurzprüfung (Zuwachs seit fc4fae67)",
+ "ergebnis": "1c1c590e: Kurzprüfung Ja, integrierbar; voller Lauf offen",
  "gleich": 0,
  "commit": "1c1c590e"
 }
