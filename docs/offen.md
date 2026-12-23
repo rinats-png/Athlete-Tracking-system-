@@ -16,8 +16,8 @@ Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die l
 | Kontolöschung Stufe 1 (`b22ddac0`) einspielen? Fremdprüfung: Ja, Anleitung `5da234dd` ist vollständig; vorher nach Teams mit Mitgliedern sehen; heute kann niemand sein Konto in der App löschen | Betreiber |
 | Fehlt das Startpaket auf dem Server, während der Service Worker eine neue Fassung holt, bleibt die App leer, auch nach dem Neuladen; **schon in der ausgelieferten Fassung** (V3). Fehlendes unter `/assets/` mit 404 beantworten; die Startseite darf nie als Skript in den Vorrat | Entwicklung |
 | Rund 16 lesende Anfragen mit ungültigem Token an die Produktion durch einen Prüffehler (23.12., 13:59 bis etwa 14:05 UTC); Notiz am Ende von `FREMDPRUEFUNG-P0.md` | Betreiber, zur Kenntnis |
-| Neue App sagt nach halber Löschung mit verlorener Antwort «wurde nicht gelöscht» (B1): an `71b79bab` nur teilweise behoben, nach neuer Anmeldung weiter falsch (L3); vor der Auslieferung beheben | Entwicklung |
-| Vermerk `data_deleted` fällt nie: Wer das Konto weiter nutzt, bekommt auf jedem neuen Gerät keinen Abgleich (B3b). Festlegen, wann der Server ihn entfernt | Entwicklung |
+| Kontolöschung in der neuen App: B1 (L3) an `cef1adaa` behoben und am lokalen Stapel nachgeprüft. Leicht offen: zweimal einschalten nötig, Hinweis «ausgeschaltet» bleibt stehen, Teambeitritt schaltet ohne Warnung ein | Entwicklung |
+| Vermerk `data_deleted` fällt erst mit Migration B («Konto weiter nutzen», nur auf dem Server); bis dahin auf jedem neuen Gerät Abgleich von Hand einschalten (B3b) | Entwicklung |
 | Abgleich: Y2, Y4, Y5, Y7, Y8, Y9 und fünf unbemerkte Fehlerarten: Nachprüfung am genannten Endstand steht aus. Nachladen: N1, N5 an `ce0cedd7` behoben | Entwicklung |
 | Mittel, vor der ersten Auslieferung: Ist der Gerätespeicher voll und im anderen Fenster läuft schon die neue Fassung, überschreibt das alte Fenster deren letzte Eingabe still (M5) | Entwicklung |
 | Mittel: Ist der Gerätespeicher ganz voll, bleibt die Anmeldung ohne Grund bei «Einen Moment …» stehen (M9) | Entwicklung |

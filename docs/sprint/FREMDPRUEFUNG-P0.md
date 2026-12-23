@@ -791,6 +791,23 @@ Der umgeschriebene Fall in `geraet-raeumen.spec.ts` ist zu Recht geändert: Der 
 die Zeile «unklar, dann 401: das Angebot bleibt». 53 vorhandene Fälle grün. Nur gelesen: Scheitert das Schreiben oder
 Lesen von `data_deleted`, gleicht das zweite Gerät ab wie früher. Anleitung Stufe 1 (`5da234dd`): Ja.
 
+## Kontolöschung an `cef1adaa`: Ja für den Zweig, B3b bleibt bewusst offen
+
+Am echten lokalen Stapel mit zwei Geräten im Browser, dazu 57 Fälle grün, rot nur B3b (Entscheidung: `data_deleted` fällt
+erst mit Migration B, nur auf dem Server).
+
+- **B1/L3 behoben:** Halb gelöscht, Antwort verloren, neu angemeldet, Abo gestört: Die App sagt, dass die Daten auf dem
+  Server entfernt wurden, und nennt auch das Abo.
+- **B7 behoben:** Vor dem Wiedereinschalten kommt eine Warnung; danach wird hochgeladen, das Gerät behält alles.
+- **B3b gemildert:** Ein neues Gerät sagt, was zu tun ist; nach dem Einschalten kommt der Stand an.
+- **Eigenes Gegenbeispiel:** Die Löschanfrage kam nie an, ein zweites Gerät löscht inzwischen eine Messung und eine
+  Einheit und ändert die Notiz. Beim Einschalten kommt nichts still zurück; die App stellt drei Fragen.
+- **Reste, leicht:** Nach unklarem Ausgang muss man zweimal einschalten (beim ersten Mal geht der Abgleich trotz «Einschalten
+  und hochladen» gleich wieder aus). Der Hinweis nach unklarem Ausgang sagt weiter «Der Abgleich ist ausgeschaltet», auch
+  wenn er wieder läuft.
+- **Nur gelesen:** Team gründen oder beitreten schaltet den Abgleich ohne diese Warnung ein (`TeamPanel.tsx:69`); nach halber
+  Löschung dürfte sich das Gerät dabei leeren, mit Sicherung.
+
 ## Notiz für den Betreiber: Anfragen an die Produktion am 23.12.2026
 
 Ein Fehler dieser Prüfung. Zwei alte Baue mit der echten Serveradresse liefen in einem eigenen Browsergerüst ohne
