@@ -1,6 +1,6 @@
 import { outdatedMetric } from '@/domain/metricContract'
 import { useMemo, useState } from 'react'
-import { isMetricShown } from '@/domain/retiredMetrics'
+import { hasUnsourcedScore, isMetricShown } from '@/domain/retiredMetrics'
 import { statedMethod } from '@/domain/protocolMatch'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -136,6 +136,11 @@ export function ResultScreen() {
             {quality && quality.reasons.length > 0 && (
               <p className="mt-2 text-[12px] text-warning">
                 {t('result.dataQuality')}: {t(`quality.status.${quality.status}`)} — {quality.reasons.map((r) => t(r)).join(' ')}
+              </p>
+            )}
+            {hasUnsourcedScore(result.metrics) && (
+              <p className="mt-2 text-[12px] text-ink-secondary" data-testid="score-unsourced">
+                {t(`metrics.${hasUnsourcedScore(result.metrics)}`)}: {t('rating.none')}
               </p>
             )}
             {test.derivedMetrics.some((key) => isMetricShown(key) && result.metrics[key] != null) && (
