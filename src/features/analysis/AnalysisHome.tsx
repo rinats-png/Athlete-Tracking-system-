@@ -22,6 +22,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
 import { axisLabel } from '@/data/profileAxes'
+import { Schwerpunkte } from '@/features/profil/Schwerpunkte'
 import { radarProfile } from '@/lib/scoring'
 import { requirementGap } from '@/domain/requirementGap'
 
@@ -102,6 +103,8 @@ export function AnalysisHome() {
         <h2 className="eyebrow">{t(axisFocusTitle(focus))}</h2>
         <AxisFocusText focus={focus} unrated={unrated} size="mt-1.5 text-[27px] leading-[1.15] tracking-[-0.02em] text-ink" />
       </section>
+
+      <Schwerpunkte className="mb-3" />
 
       <div className="grid gap-3 md:grid-cols-2 md:items-start md:gap-4">
         <Panel>

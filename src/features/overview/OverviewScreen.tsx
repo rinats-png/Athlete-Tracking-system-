@@ -45,6 +45,8 @@ import { pick } from '@/i18n/pick'
 // Das Netz ist Zeichnung, kein erster Text: es kommt nach, sein Platz bleibt frei.
 const RadarProfile = lazy(() => import('@/components/charts/RadarProfile').then((m) => ({ default: m.RadarProfile })))
 
+const Schwerpunkte = lazy(() => import('@/features/profil/Schwerpunkte').then((m) => ({ default: m.Schwerpunkte })))
+
 // Die Wettkampfkarte steht weit unten und erscheint verzögert (rise 600 ms) —
 // sie wird nachgeladen, damit das Startpaket unter 1100 KB bleibt.
 const CompetitionPanel = lazy(() => import('./CompetitionPanel').then((m) => ({ default: m.CompetitionPanel })))
@@ -258,6 +260,8 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
        */}
       <div className="mb-4 grid gap-4 md:grid-cols-2 md:items-start">
         <LeverPanel gap={gap} compact className="rise" style={{ ['--rise-delay' as string]: '520ms' }} />
+        {/* Kann der Fremdvergleich nichts reihen, stehen die eigenen Schwerpunkte dabei. */}
+        {gap.ranked.length === 0 && <Suspense fallback={null}><Schwerpunkte compact /></Suspense>}
         <Suspense fallback={null}>
           <CompetitionPanel data={data} className="rise" style={{ ['--rise-delay' as string]: '600ms' }} />
         </Suspense>

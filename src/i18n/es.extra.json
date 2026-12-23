@@ -7386,7 +7386,6 @@
     "reversed": "En promedio, en tus mediciones anteriores fue el otro lado."
   },
   "lever": {
-    "noReference": "Medido, pero sin grupo de comparación adecuado:",
     "requirementOf": "{{value}} de 1",
     "requirementSource": "Fijado por KYDON, sin fuente científica",
     "noneRanked": "Ningún eje de tu disciplina tiene una posición, por eso no hay orden."
@@ -7655,7 +7654,9 @@
       "own_other": "Tu intervalo: cada {{count}} días.",
       "preset_one": "Valor de KYDON: cada {{count}} día; sin base científica, se puede cambiar.",
       "preset_other": "Valor de KYDON: cada {{count}} días; sin base científica, se puede cambiar.",
-      "off": "El recordatorio está desactivado."
+      "off": "El recordatorio está desactivado.",
+      "own": "{{days}} días después de tu última medición, tu propio intervalo.",
+      "none": "No hay un intervalo demostrado para este test. Decide tú cuándo volver a medir."
     },
     "training": {
       "title": "Entrenar por tu cuenta",
@@ -7849,5 +7850,73 @@
     "ruffierOrder": "El pulso tras el esfuerzo está por debajo del pulso en reposo. Revisa los datos introducidos.",
     "dropHeight": "La altura de salto se calcula a partir del tiempo de vuelo; la altura introducida no cuenta.",
     "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos."
+  },
+  "profilBezug": {
+    "title": "Perfil de rendimiento",
+    "choose": "Referencia",
+    "option": {
+      "population": "Comparación",
+      "development": "Evolución",
+      "goal": "Objetivos"
+    },
+    "against": {
+      "population": "Frente a un grupo de comparación documentado",
+      "development": "Frente a tu valor de partida",
+      "goal": "Frente a tus propios objetivos"
+    },
+    "noAxis": "Sin eje de perfil",
+    "development": {
+      "basis": "Tu última medición frente a la primera comparable. Solo hay veredicto si el cambio supera el error de medición. Sin comparación con otras personas.",
+      "chart": "Gráfico de red: evolución por eje frente al valor de partida. Los valores figuran en la lista de abajo.",
+      "legend": "Interior: todas las pruebas peor (−) · centro: todas dentro del error de medida (=) · exterior: todas mejor (+). Rayado: sin medir. Punteado: sin valoración conjunta, las cifras están en la lista.",
+      "single": "Una medición: {{value}}. La evolución aparece a partir de la segunda medición comparable.",
+      "fromTo": "{{from}} → {{to}}",
+      "state": {
+        "better": "mejor",
+        "worse": "peor",
+        "mixed": "{{worse}} de {{total}} pruebas peor",
+        "within_noise": "dentro del error",
+        "open": "aún sin veredicto",
+        "missing": "sin medir",
+        "few": "solo una medición",
+        "partial": "{{better}} de {{total}} pruebas mejor"
+      },
+      "start": "Aún no hay mediciones. La primera prueba muestra tu punto de partida; una segunda igual muestra tu evolución.",
+      "measure": "Medir una prueba",
+      "repeat": "Repetir {{test}} de la misma forma"
+    },
+    "goal": {
+      "basis": "Cuánto has avanzado desde tu primera medición hacia el objetivo que fijaste. Con varios objetivos en un eje, cuenta el más lejano.",
+      "chart": "Gráfico de red: parte del camino hacia tu objetivo por eje. Los valores figuran en la lista de abajo.",
+      "legend": "Anillo exterior: objetivo alcanzado · anillo interior: mitad del camino. Rayado: sin objetivo. Punteado: objetivo sin porcentaje.",
+      "none": "Aún no has fijado ningún objetivo. Puedes fijarlo en la página de una prueba.",
+      "percent": "{{percent}} % del camino",
+      "noValue": "aún sin porcentaje",
+      "noGoal": "sin objetivo",
+      "unmeasured": "Objetivo {{goal}}: aún sin medir.",
+      "line": "Ahora {{current}} · objetivo {{goal}} · inicio {{start}}"
+    },
+    "focus": {
+      "title": "En qué puedes trabajar",
+      "sub": "Sin compararte con otras personas",
+      "regression": "Retroceso superior al error de medición",
+      "regressionNone": "Ningún retroceso demostrado.",
+      "goals": "Objetivos propios pendientes",
+      "goalsNone": "No hay objetivos pendientes.",
+      "due": "Para volver a medir",
+      "dueNone": "No toca medir nada.",
+      "dueLine": "Última vez el {{date}}, intervalo de {{days}} días.",
+      "limits": "Las tres listas no se pueden ordenar entre sí. No dicen si una capacidad es más débil que otra o que la de otras personas.",
+      "all": "Todo sobre el rendimiento",
+      "more_one": "y {{count}} más",
+      "more_other": "y {{count}} más",
+      "dueLinePreset": "Última vez el {{date}}. {{days}} días es el valor predeterminado de KYDON, no un intervalo demostrado."
+    },
+    "group": {
+      "development": "Cada persona frente a su propio valor de partida. Aquí no se compara a nadie con los demás.",
+      "goal": "Cada persona frente a sus propios objetivos, como parte del camino. Los objetivos tienen distinta exigencia.",
+      "foot_development": "Retroceso",
+      "foot_goal": "Objetivo alcanzado"
+    }
   }
 }

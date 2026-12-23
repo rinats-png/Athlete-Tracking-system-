@@ -7386,7 +7386,6 @@
     "reversed": "I snitt var det den andre siden i dine tidligere målinger."
   },
   "lever": {
-    "noReference": "Målt, men uten passende sammenligningsgruppe:",
     "requirementOf": "{{value}} av 1",
     "requirementSource": "Fastsatt av KYDON, uten studiekilde",
     "noneRanked": "Ingen akse i disiplinen din er plassert, derfor finnes det ingen rekkefølge."
@@ -7655,7 +7654,9 @@
       "own_other": "Ditt intervall: hver {{count}}. dag.",
       "preset_one": "KYDON-standard: hver {{count}}. dag – ikke vitenskapelig belagt, kan endres.",
       "preset_other": "KYDON-standard: hver {{count}}. dag – ikke vitenskapelig belagt, kan endres.",
-      "off": "Påminnelsen er slått av."
+      "off": "Påminnelsen er slått av.",
+      "own": "{{days}} dager etter din siste måling, ditt eget intervall.",
+      "none": "Det finnes ikke noe dokumentert intervall for denne testen. Bestem selv når du vil måle igjen."
     },
     "training": {
       "title": "Tren på egen hånd",
@@ -7849,5 +7850,73 @@
     "ruffierOrder": "Pulsen etter belastningen ligger under hvilepulsen. Sjekk inntastingene.",
     "dropHeight": "Hopphøyden er beregnet fra flytiden; den oppgitte høyden teller ikke.",
     "boscoFlight": "Gjennomsnittlig flytid per hopp er urealistisk lang. Sjekk flytiden og antall hopp."
+  },
+  "profilBezug": {
+    "title": "Prestasjonsprofil",
+    "choose": "Referanse",
+    "option": {
+      "population": "Sammenligning",
+      "development": "Utvikling",
+      "goal": "Mål"
+    },
+    "against": {
+      "population": "Mot en dokumentert sammenligningsgruppe",
+      "development": "Mot din egen utgangsverdi",
+      "goal": "Mot dine egne mål"
+    },
+    "noAxis": "Uten profilakse",
+    "development": {
+      "basis": "Din siste måling mot din første sammenlignbare. Det gis bare en vurdering når endringen er større enn målefeilen. Ingen sammenligning med andre.",
+      "chart": "Nettdiagram: utvikling per akse mot utgangsverdien. Verdiene står i listen nedenfor.",
+      "legend": "Innerst: alle tester dårligere (−) · midten: alle innenfor målefeilen (=) · ytterst: alle bedre (+). Skravert: ikke målt. Prikket: ingen felles vurdering, tallene står i listen.",
+      "single": "Én måling: {{value}}. Utvikling vises fra den andre sammenlignbare målingen.",
+      "fromTo": "{{from}} → {{to}}",
+      "state": {
+        "better": "bedre",
+        "worse": "dårligere",
+        "mixed": "{{worse}} av {{total}} tester dårligere",
+        "within_noise": "innenfor målefeilen",
+        "open": "ingen vurdering ennå",
+        "missing": "ikke målt",
+        "few": "bare én måling",
+        "partial": "{{better}} av {{total}} tester bedre"
+      },
+      "start": "Ingen måling ennå. Den første testen viser hvor du står, en lik test nummer to viser utviklingen.",
+      "measure": "Mål en test",
+      "repeat": "Gjenta {{test}} på samme måte"
+    },
+    "goal": {
+      "basis": "Hvor langt du har kommet fra din første måling mot målet du har satt. Med flere mål på en akse teller det fjerneste.",
+      "chart": "Nettdiagram: andel av veien til ditt eget mål per akse. Verdiene står i listen nedenfor.",
+      "legend": "Ytterste ring: målet nådd · innerste ring: halvveis. Skravert: ingen mål. Prikket: mål uten andel.",
+      "none": "Du har ikke satt noe mål ennå. Det gjør du på siden til en test.",
+      "percent": "{{percent}} % av veien",
+      "noValue": "ingen andel ennå",
+      "noGoal": "ingen mål",
+      "unmeasured": "Mål {{goal}} – ikke målt ennå.",
+      "line": "Nå {{current}} · mål {{goal}} · start {{start}}"
+    },
+    "focus": {
+      "title": "Dette kan du jobbe med",
+      "sub": "Uten sammenligning med andre",
+      "regression": "Tilbakegang større enn målefeilen",
+      "regressionNone": "Ingen dokumentert tilbakegang.",
+      "goals": "Egne mål som gjenstår",
+      "goalsNone": "Ingen åpne mål.",
+      "due": "Bør testes igjen",
+      "dueNone": "Ingenting må testes.",
+      "dueLine": "Sist {{date}}, intervall {{days}} dager.",
+      "limits": "De tre listene kan ikke rangeres mot hverandre. De sier ikke om en ferdighet er svakere enn en annen eller enn andres.",
+      "all": "Alt om prestasjonen",
+      "more_one": "og {{count}} til",
+      "more_other": "og {{count}} til",
+      "dueLinePreset": "Sist {{date}}. {{days}} dager er KYDONs standard, ikke et dokumentert intervall."
+    },
+    "group": {
+      "development": "Hver person mot sin egen utgangsverdi. Ingen sammenlignes her med andre.",
+      "goal": "Hver person mot sine egne mål, som andel av veien. Målene er satt ulikt høyt.",
+      "foot_development": "Tilbakegang",
+      "foot_goal": "Målet nådd"
+    }
   }
 }

@@ -1,27 +1,24 @@
-import { OutdatedNote } from '@/features/shared/OutdatedNote'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { Row as UiRow, RowGroup } from '@/components/ui/Row'
-import { SegmentedControl } from '@/components/ui/SegmentedControl'
-import { RadarProfile } from '@/components/charts/RadarProfile'
+import { BezugsProfil } from '@/features/profil/BezugsProfil'
+import { Schwerpunkte } from '@/features/profil/Schwerpunkte'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { LatestTrend } from './LatestTrend'
 import { useLocale } from '@/features/shared/useLocale'
 import { confidenceTone } from '@/features/today/AthleteToday'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { athleteToday } from '@/domain/performanceView'
-import { radarProfile } from '@/lib/scoring'
 import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
-import type { AxisBasis, ScoreMode } from '@/types/domain'
-import { ratingContextOf } from '@/domain/referenceSelection'
+import type { AxisBasis } from '@/types/domain'
 import { formatNumber } from '@/lib/format'
 
 /**
@@ -38,8 +35,6 @@ export function PerformanceScreen() {
   const { data, workouts } = useAppData()
   const { profile, results } = data
   const today = useMemo(() => athleteToday({ profile, results, workouts }), [profile, results, workouts])
-  const [mode, setMode] = useState<ScoreMode>('population')
-  const axes = useMemo(() => radarProfile(results.filter((r) => r.score != null), mode, new Date(), profile.disciplineId, ratingContextOf(profile)), [results, profile, mode])
   const percentile = (score: number | null, basis: AxisBasis | null) => `${basis?.evidence === 'model' ? '≈' : ''}P${Math.round(score ?? 0)}`
   const groupOf = (basis: AxisBasis | null) => (basis ? pick(basis.label, locale) : null)
   const gapBasis = today.dimensions.find((d) => d.axisId === today.gap?.axisId)?.basis ?? null
@@ -90,29 +85,7 @@ export function PerformanceScreen() {
           <InfoNote text={t('performance.basis.noTotal')} className="px-4" />
         </Panel>
 
-        <Panel>
-          <PanelHeader title={mode === 'population' ? t('performance.radar.title') : t('radar.title')} subtitle={mode === 'population' ? undefined : t('radar.modePersonalBest')} />
-          <div className="px-4 pt-3">
-            {/* Ohne Normen trägt der Vergleich mit der eigenen Bestleistung das Profil. */}
-            <SegmentedControl<ScoreMode>
-              label={t('performance.view')}
-              value={mode}
-              onChange={setMode}
-              options={[
-                { value: 'population', label: t('radar.population') },
-                { value: 'personal_best', label: t('radar.personalBest') },
-              ]}
-            />
-          </div>
-          <div className="px-2 pb-2">
-            {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
-            <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
-              <RadarProfile axes={axes} mode={mode} locale={locale} />
-            </div>
-          </div>
-          <p className="px-4 pb-3 text-center text-[12px] text-ink-muted">{t('performance.radar.note')}</p>
-          <OutdatedNote results={data.results} />
-        </Panel>
+        <BezugsProfil />
 
         <Panel className="lg:col-span-2" data-testid="perf-dimensions">
           <PanelHeader title={t('performance.dimensions.title')} note={t('performance.dimensions.sub')} />
@@ -202,6 +175,8 @@ export function PerformanceScreen() {
             )}
           </Card>
         </Panel>
+
+        <Schwerpunkte className="lg:col-span-2" />
 
         <RowGroup className="lg:col-span-2" title={t('performance.linksTitle')}>
           {(

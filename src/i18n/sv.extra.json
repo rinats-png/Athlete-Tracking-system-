@@ -7386,7 +7386,6 @@
     "reversed": "I genomsnitt var det den andra sidan i dina tidigare mätningar."
   },
   "lever": {
-    "noReference": "Uppmätt, men utan passande jämförelsegrupp:",
     "requirementOf": "{{value}} av 1",
     "requirementSource": "Fastställt av KYDON, utan studiekälla",
     "noneRanked": "Ingen axel i din disciplin är placerad, därför finns ingen ordning."
@@ -7655,7 +7654,9 @@
       "own_other": "Ditt intervall: var {{count}}:e dag.",
       "preset_one": "KYDON-förval: var {{count}}:e dag – inte vetenskapligt belagt, kan ändras.",
       "preset_other": "KYDON-förval: var {{count}}:e dag – inte vetenskapligt belagt, kan ändras.",
-      "off": "Påminnelsen är avstängd."
+      "off": "Påminnelsen är avstängd.",
+      "own": "{{days}} dagar efter din senaste mätning, ditt eget intervall.",
+      "none": "Inget intervall är belagt för det här testet. Bestäm själv när du ska mäta igen."
     },
     "training": {
       "title": "Träna på egen hand",
@@ -7849,5 +7850,73 @@
     "ruffierOrder": "Pulsen efter belastningen ligger under vilopulsen. Kontrollera uppgifterna.",
     "dropHeight": "Hopphöjden är beräknad från flygtiden; den inmatade höjden räknas inte.",
     "boscoFlight": "Den genomsnittliga flygtiden per hopp är orealistiskt lång. Kontrollera flygtiden och antalet hopp."
+  },
+  "profilBezug": {
+    "title": "Prestationsprofil",
+    "choose": "Referens",
+    "option": {
+      "population": "Jämförelse",
+      "development": "Utveckling",
+      "goal": "Mål"
+    },
+    "against": {
+      "population": "Mot en dokumenterad jämförelsegrupp",
+      "development": "Mot ditt eget utgångsvärde",
+      "goal": "Mot dina egna mål"
+    },
+    "noAxis": "Utan profilaxel",
+    "development": {
+      "basis": "Din senaste mätning mot din första jämförbara. Ett omdöme ges bara när förändringen är större än mätfelet. Ingen jämförelse med andra.",
+      "chart": "Nätdiagram: utveckling per axel mot utgångsvärdet. Värdena står i listan nedanför.",
+      "legend": "Inre: alla tester sämre (−) · mitten: alla inom mätfelet (=) · yttre: alla bättre (+). Skrafferat: inte mätt. Prickat: inget gemensamt omdöme, siffrorna står i listan.",
+      "single": "En mätning: {{value}}. Utveckling syns från och med den andra jämförbara mätningen.",
+      "fromTo": "{{from}} → {{to}}",
+      "state": {
+        "better": "bättre",
+        "worse": "sämre",
+        "mixed": "{{worse}} av {{total}} tester sämre",
+        "within_noise": "inom mätfelet",
+        "open": "inget omdöme ännu",
+        "missing": "inte mätt",
+        "few": "bara en mätning",
+        "partial": "{{better}} av {{total}} tester bättre"
+      },
+      "start": "Ingen mätning ännu. Första testet visar var du står, ett andra likadant visar din utveckling.",
+      "measure": "Mät ett test",
+      "repeat": "Gör om {{test}} på samma sätt"
+    },
+    "goal": {
+      "basis": "Hur långt du kommit från din första mätning mot målet du satt. Vid flera mål på en axel räknas det mest avlägsna.",
+      "chart": "Nätdiagram: andel av vägen till ditt eget mål per axel. Värdena står i listan nedanför.",
+      "legend": "Yttre ringen: målet nått · inre ringen: halvvägs. Streckat fält: inget mål. Prickat: mål utan andel.",
+      "none": "Du har inte satt något mål ännu. Det gör du på sidan för ett test.",
+      "percent": "{{percent}} % av vägen",
+      "noValue": "ingen andel ännu",
+      "noGoal": "inget mål",
+      "unmeasured": "Mål {{goal}} – inte mätt ännu.",
+      "line": "Nu {{current}} · mål {{goal}} · start {{start}}"
+    },
+    "focus": {
+      "title": "Det här kan du arbeta med",
+      "sub": "Utan jämförelse med andra",
+      "regression": "Tillbakagång större än mätfelet",
+      "regressionNone": "Ingen belagd tillbakagång.",
+      "goals": "Egna mål som återstår",
+      "goalsNone": "Inga mål återstår.",
+      "due": "Dags att testa igen",
+      "dueNone": "Inget behöver testas.",
+      "dueLine": "Senast {{date}}, intervall {{days}} dagar.",
+      "limits": "De tre listorna kan inte rangordnas mot varandra. De säger inte om en förmåga är svagare än en annan eller än andras.",
+      "all": "Allt om prestationen",
+      "more_one": "och {{count}} till",
+      "more_other": "och {{count}} till",
+      "dueLinePreset": "Senast {{date}}. {{days}} dagar är KYDONs förval, inte ett belagt intervall."
+    },
+    "group": {
+      "development": "Varje person mot sitt eget utgångsvärde. Ingen jämförs här med någon annan.",
+      "goal": "Varje person mot sina egna mål, som andel av vägen. Målen är olika högt satta.",
+      "foot_development": "Tillbakagång",
+      "foot_goal": "Målet nått"
+    }
   }
 }

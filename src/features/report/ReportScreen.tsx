@@ -17,6 +17,7 @@ import { baselineComparisons, confidenceScore, testTrend } from '@/domain/analyt
 import { buildInsights } from '@/domain/insights'
 import { adviceMode } from '@/lib/adviceMode'
 import { assessQuality } from '@/domain/dataQuality'
+import { BezugsBericht } from '@/features/profil/BezugsBericht'
 import { radarProfile } from '@/lib/scoring'
 import { ageAt } from '@/domain/age'
 import { isModelPercentile, percentileShort, selectForResult } from '@/domain/referenceSelection'
@@ -323,6 +324,8 @@ export function ReportScreen() {
         </div>
         <OutdatedNote results={data.results} />
       </Section>
+
+      {!assessment && <BezugsBericht />}
 
       <Section no={++sectionNo} title={t('coverage.title')}>
         <div tabIndex={0} className="overflow-x-auto print:overflow-visible">

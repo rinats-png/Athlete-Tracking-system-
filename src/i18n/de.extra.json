@@ -7386,7 +7386,6 @@
     "reversed": "Im Mittel deiner früheren Messungen war es die andere Seite."
   },
   "lever": {
-    "noReference": "Gemessen, aber ohne passende Vergleichsgruppe:",
     "requirementOf": "{{value}} von 1",
     "requirementSource": "Festlegung von KYDON, ohne Studienquelle",
     "noneRanked": "Keine Achse deiner Disziplin ist eingeordnet, deshalb gibt es keine Reihenfolge."
@@ -7655,7 +7654,9 @@
       "own_other": "Dein Abstand: alle {{count}} Tage.",
       "preset_one": "KYDON-Vorgabe: alle {{count}} Tag – nicht wissenschaftlich belegt, änderbar.",
       "preset_other": "KYDON-Vorgabe: alle {{count}} Tage – nicht wissenschaftlich belegt, änderbar.",
-      "off": "Die Erinnerung ist ausgeschaltet."
+      "off": "Die Erinnerung ist ausgeschaltet.",
+      "own": "{{days}} Tage nach deiner letzten Messung, dein eigener Abstand.",
+      "none": "Für diesen Test ist kein Abstand belegt. Lege selbst fest, wann du wieder messen willst."
     },
     "training": {
       "title": "Selbst trainieren",
@@ -7849,5 +7850,73 @@
     "ruffierOrder": "Der Puls nach der Belastung liegt unter dem Ruhepuls. Bitte die Eingaben prüfen.",
     "dropHeight": "Die Sprunghöhe ist aus der Flugzeit gerechnet; die eingetragene Höhe zählt nicht.",
     "boscoFlight": "Die mittlere Flugzeit je Sprung ist unrealistisch lang. Bitte Flugzeit und Zahl der Sprünge prüfen."
+  },
+  "profilBezug": {
+    "title": "Leistungsprofil",
+    "choose": "Bezugsgrösse",
+    "option": {
+      "population": "Vergleich",
+      "development": "Entwicklung",
+      "goal": "Ziele"
+    },
+    "against": {
+      "population": "Gegen eine belegte Vergleichsgruppe",
+      "development": "Gegen deinen eigenen Ausgangswert",
+      "goal": "Gegen deine eigenen Ziele"
+    },
+    "noAxis": "Ohne Profilachse",
+    "development": {
+      "basis": "Deine jüngste Messung gegen deine erste vergleichbare. Ein Urteil gibt es nur, wenn die Veränderung grösser ist als der Messfehler. Kein Vergleich mit anderen.",
+      "chart": "Netz: Entwicklung je Achse gegen den Ausgangswert. Die Werte stehen in der Liste darunter.",
+      "legend": "Innen: alle Tests schlechter (−) · Mitte: alle im Messfehler (=) · aussen: alle besser (+). Schraffiert: nicht gemessen. Gepunktet: keine gemeinsame Aussage, die Zahlen stehen in der Liste.",
+      "single": "Eine Messung: {{value}}. Ab der zweiten gleichen Messung zeigt sich eine Entwicklung.",
+      "fromTo": "{{from}} → {{to}}",
+      "state": {
+        "better": "besser",
+        "worse": "schlechter",
+        "mixed": "{{worse}} von {{total}} Tests schlechter",
+        "within_noise": "im Messfehler",
+        "open": "noch keine Aussage",
+        "missing": "nicht gemessen",
+        "few": "erst eine Messung",
+        "partial": "{{better}} von {{total}} Tests besser"
+      },
+      "start": "Noch keine Messung. Mit dem ersten Test steht hier dein Stand, ab dem zweiten gleichen Test deine Entwicklung.",
+      "measure": "Einen Test messen",
+      "repeat": "{{test}} noch einmal gleich messen"
+    },
+    "goal": {
+      "basis": "Wie weit du auf dem Weg von deiner ersten Messung zu deinem selbst gesetzten Ziel bist. Bei mehreren Zielen auf einer Achse zählt das fernste.",
+      "chart": "Netz: Anteil des Wegs zum eigenen Ziel je Achse. Die Werte stehen in der Liste darunter.",
+      "legend": "Aussenring: Ziel erreicht · Innenring: halber Weg. Schraffiert: kein Ziel. Gepunktet: Ziel ohne Anteil.",
+      "none": "Du hast noch kein Ziel gesetzt. Ein Ziel setzt du auf der Seite eines Tests.",
+      "percent": "{{percent}} % des Wegs",
+      "noValue": "noch kein Anteil",
+      "noGoal": "kein Ziel",
+      "unmeasured": "Ziel {{goal}} – noch keine Messung.",
+      "line": "Stand {{current}} · Ziel {{goal}} · Start {{start}}"
+    },
+    "focus": {
+      "title": "Woran du arbeiten kannst",
+      "sub": "Ohne Vergleich mit anderen",
+      "regression": "Rückschritt über dem Messfehler",
+      "regressionNone": "Kein belegter Rückschritt.",
+      "goals": "Offene eigene Ziele",
+      "goalsNone": "Keine offenen Ziele.",
+      "due": "Wieder zu testen",
+      "dueNone": "Nichts ist fällig.",
+      "dueLine": "Zuletzt am {{date}}, Abstand {{days}} Tage.",
+      "limits": "Die drei Listen lassen sich nicht gegeneinander reihen. Ob eine Fähigkeit schwächer ist als eine andere oder als bei anderen Menschen, sagen sie nicht.",
+      "all": "Alles zur Leistung",
+      "more_one": "und {{count}} weiterer",
+      "more_other": "und {{count}} weitere",
+      "dueLinePreset": "Zuletzt am {{date}}. {{days}} Tage sind die KYDON-Vorgabe, kein belegter Abstand."
+    },
+    "group": {
+      "development": "Jede Person gegen ihren eigenen Ausgangswert. Niemand wird hier mit anderen verglichen.",
+      "goal": "Jede Person gegen ihre eigenen Ziele, als Anteil des Wegs. Die Ziele sind verschieden hoch gesetzt.",
+      "foot_development": "Rückschritt",
+      "foot_goal": "Ziel erreicht"
+    }
   }
 }

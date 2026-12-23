@@ -7386,7 +7386,6 @@
     "reversed": "Gemiddeld was het in je eerdere metingen de andere kant."
   },
   "lever": {
-    "noReference": "Gemeten, maar zonder passende vergelijkingsgroep:",
     "requirementOf": "{{value}} van 1",
     "requirementSource": "Vastgesteld door KYDON, zonder studiebron",
     "noneRanked": "Geen as van je discipline is ingeschaald, daarom is er geen volgorde."
@@ -7655,7 +7654,9 @@
       "own_other": "Jouw interval: elke {{count}} dagen.",
       "preset_one": "KYDON-standaard: elke {{count}} dag – niet wetenschappelijk onderbouwd, aanpasbaar.",
       "preset_other": "KYDON-standaard: elke {{count}} dagen – niet wetenschappelijk onderbouwd, aanpasbaar.",
-      "off": "De herinnering staat uit."
+      "off": "De herinnering staat uit.",
+      "own": "{{days}} dagen na je laatste meting, je eigen interval.",
+      "none": "Voor deze test is geen interval onderbouwd. Bepaal zelf wanneer je opnieuw meet."
     },
     "training": {
       "title": "Zelf trainen",
@@ -7849,5 +7850,73 @@
     "ruffierOrder": "De hartslag na de belasting ligt onder de rusthartslag. Controleer je invoer.",
     "dropHeight": "De spronghoogte is berekend uit de vluchttijd; de ingevoerde hoogte telt niet.",
     "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen."
+  },
+  "profilBezug": {
+    "title": "Prestatieprofiel",
+    "choose": "Referentie",
+    "option": {
+      "population": "Vergelijking",
+      "development": "Ontwikkeling",
+      "goal": "Doelen"
+    },
+    "against": {
+      "population": "Ten opzichte van een onderbouwde vergelijkingsgroep",
+      "development": "Ten opzichte van je eigen beginwaarde",
+      "goal": "Ten opzichte van je eigen doelen"
+    },
+    "noAxis": "Zonder profielas",
+    "development": {
+      "basis": "Je laatste meting tegenover je eerste vergelijkbare. Een oordeel komt er alleen als de verandering groter is dan de meetfout. Geen vergelijking met anderen.",
+      "chart": "Webdiagram: ontwikkeling per as ten opzichte van de beginwaarde. De waarden staan in de lijst eronder.",
+      "legend": "Binnen: alle tests slechter (−) · midden: alle binnen de meetfout (=) · buiten: alle beter (+). Gearceerd: niet gemeten. Gestippeld: geen gezamenlijk oordeel, de cijfers staan in de lijst.",
+      "single": "Eén meting: {{value}}. Ontwikkeling zie je vanaf de tweede vergelijkbare meting.",
+      "fromTo": "{{from}} → {{to}}",
+      "state": {
+        "better": "beter",
+        "worse": "slechter",
+        "mixed": "{{worse}} van {{total}} tests slechter",
+        "within_noise": "binnen de meetfout",
+        "open": "nog geen oordeel",
+        "missing": "niet gemeten",
+        "few": "nog maar één meting",
+        "partial": "{{better}} van {{total}} tests beter"
+      },
+      "start": "Nog geen meting. De eerste test laat zien waar je staat, een tweede gelijke test laat je ontwikkeling zien.",
+      "measure": "Een test meten",
+      "repeat": "{{test}} op dezelfde manier herhalen"
+    },
+    "goal": {
+      "basis": "Hoe ver je van je eerste meting bent richting het doel dat je hebt gesteld. Bij meerdere doelen op een as telt het verste.",
+      "chart": "Webdiagram: deel van de weg naar je eigen doel per as. De waarden staan in de lijst eronder.",
+      "legend": "Buitenring: doel bereikt · binnenring: halverwege. Gearceerd: geen doel. Gestippeld: doel zonder aandeel.",
+      "none": "Je hebt nog geen doel gesteld. Dat doe je op de pagina van een test.",
+      "percent": "{{percent}} % van de weg",
+      "noValue": "nog geen aandeel",
+      "noGoal": "geen doel",
+      "unmeasured": "Doel {{goal}} – nog niet gemeten.",
+      "line": "Nu {{current}} · doel {{goal}} · start {{start}}"
+    },
+    "focus": {
+      "title": "Waar je aan kunt werken",
+      "sub": "Zonder vergelijking met anderen",
+      "regression": "Achteruitgang groter dan de meetfout",
+      "regressionNone": "Geen aantoonbare achteruitgang.",
+      "goals": "Open eigen doelen",
+      "goalsNone": "Geen open doelen.",
+      "due": "Opnieuw testen",
+      "dueNone": "Niets is aan de beurt.",
+      "dueLine": "Laatst op {{date}}, interval {{days}} dagen.",
+      "limits": "De drie lijsten kun je niet tegen elkaar rangschikken. Ze zeggen niet of een vaardigheid zwakker is dan een andere of dan die van anderen.",
+      "all": "Alles over de prestatie",
+      "more_one": "en nog {{count}}",
+      "more_other": "en nog {{count}}",
+      "dueLinePreset": "Laatst op {{date}}. {{days}} dagen is de standaard van KYDON, geen onderbouwd interval."
+    },
+    "group": {
+      "development": "Elke persoon ten opzichte van de eigen beginwaarde. Niemand wordt hier met anderen vergeleken.",
+      "goal": "Elke persoon ten opzichte van de eigen doelen, als deel van de weg. De doelen liggen niet even hoog.",
+      "foot_development": "Achteruitgang",
+      "foot_goal": "Doel bereikt"
+    }
   }
 }
