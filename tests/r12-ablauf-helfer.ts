@@ -143,7 +143,7 @@ export async function tagebuchEintrag(
   if (e.einheit) {
     await page.getByRole('button', { name: 'Einheit hinzufügen' }).click()
     await page.getByRole('radio', { name: e.einheit.art, exact: true }).click()
-    await page.getByLabel('Dauer').fill(e.einheit.dauer)
+    await page.getByRole('slider', { name: 'Dauer', exact: true }).fill(e.einheit.dauer)
     await page.getByRole('radio', { name: `Anstrengung (RPE 1–10): ${e.einheit.rpe}` }).click()
     await page.getByRole('button', { name: 'Einheit eintragen' }).click()
   }
