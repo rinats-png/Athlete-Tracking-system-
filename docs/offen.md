@@ -7,17 +7,20 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
-## Stand 23.12., 01:30 — Nachtlauf
+## Stand 23.12., 03:00 — Nachtlauf
 
-Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen». Nichts davon ist abgenommen.
+Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen», zehn korrigierte Formeln (sechs unabhängige Prüfrunden, `docs/forschung/formeln/GEGENPRUEFUNG-1.md`). Nichts davon ist abgenommen.
 
 | Offen | Wartet auf |
 |---|---|
 | Wechsel der App-Fassung im offenen Fenster: behoben auf `cloud/umbau-fassungswechsel`, muss vor der ersten Auslieferung hinein | Fremdprüfung |
-| Trainer-Start 4,6 s, Französisch 4,7 s, Englisch 3,7 s (Ziel 3,2 s); nur rund 12 KiB Luft im Startpaket | Sitzung Training |
-| Firefox: angefangene Einheit fehlt womöglich nach dem Neuladen (2 Fälle), dazu 6 weitere ungeklärte Fälle; Betrieb ohne Netz in Firefox und WebKit nicht nachgewiesen | zweiter Browserlauf |
+| Kaltstart: Athlet rund 3,0 s, Englisch 3,1 s, Trainer 4,1 s, Französisch 4,0 s (Ziel 3,2 s); nur rund 12 KiB Luft im Startpaket | Sitzung Training |
+| Firefox und WebKit, zweiter Lauf (51217908758): Die angefangene Einheit übersteht das Neuladen, die App startet ohne Server (Firefox 3 von 3, WebKit 2 von 3, der dritte hing im Prüffall). Offen: Tab-Reihenfolge in Firefox, Abgleich nach einem Widerruf in WebKit | Sitzung Abnahme, P0 |
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
-| Feld «Ruhetag» mit einem Tipp? Ohne Angabe gilt ein Tag als Lücke in der Wochenlast | Betreiber |
+| Feld «Ruhetag» mit einem Tipp? (Abschnitt unten; braucht eine Migration) | Betreiber |
+| Hängt die kleine Startdatei `theme-init.js`, startet die App nicht. Abhilfe wäre, sie mit Prüfsumme in die Seite zu schreiben; das ändert die Sicherheitskopfzeile (`public/_headers`) | Betreiber |
+| Vier Punktwerte ohne Quelle (Griff, Laufökonomie, Radschwelle, Schwimmtechnik): behalten oder ausblenden? | Betreiber |
+| Alte App (fcb5f5c8): Dort gelöschte Befunde kehren nach dem Aktualisieren zurück (A1), ebenso nach einem Widerruf (A3) | P0, vor der Auslieferung |
 ## Zur Kenntnis des Betreibers: Lastvergleiche nur bei vollständigen Angaben
 
 Verhaltensänderung: Lastsprung, Belastungsverhältnis, Monotonie, Strain und die
@@ -33,9 +36,9 @@ Offen: ob ein eigenes Feld gebaut wird (braucht eine Migration).
 
 ## Stand 22.12. — Formelbefunde (zehn Nummern)
 
-- Nachweis je Nummer: [korrektur-zehn.md](forschung/formeln/korrektur-zehn.md). Gegenprüfung 1 eingearbeitet, Nachprüfung steht aus.
+- Nachweis je Nummer: [korrektur-zehn.md](forschung/formeln/korrektur-zehn.md). Unabhängig nachgeprüft und freigegeben (sechs Runden). Es fehlen die fachliche Freigabe durch einen Menschen und eine muttersprachliche Prüfung.
 - Tagebuch: kein Eintrag gilt als unbekannt. Es fehlt eine ausdrückliche Angabe «Ruhetag» in der Oberfläche.
-- Registertexte nur auf Deutsch.
+- Registertexte der zehn in 8 Sprachen; das übrige Register folgt (`cloud/s-korrektur-register`, in Gegenprüfung).
 
 ## Stand 22.12. — Trainingslog «mehr als 5 in Reserve»
 
