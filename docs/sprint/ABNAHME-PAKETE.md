@@ -52,19 +52,19 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 
 | Nr. | Ergebnis | Belege und Mängel |
 |---|---|---|
-| A01 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A01-1 bis A01-4 behoben) | Reihenfolge bei «Freistil», ß/ss, Verwechslungen, Tastatur, ohne Netz und Kaltstart in 8 Sprachen halten; `abnahme-sportsuche` |
-| A02 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A02-1 behoben) | Altersregel selbst hält: eigene Rechnung gleich `ageAt` über drei Zeitzonen, 29. Februar, Zukunftsdatum, Bereichsenden, Nachtrag und Korrektur; Rohbestand unverändert; `abnahme-messalter`. Zeitzonen im Browser nicht geprüft |
-| A03 | **nicht abnahmefähig** (A03-1 bis A03-5 behoben; Nachweis fehlt: Firefox, WebKit und die Oberflächen am Zeilenende) | Bestwert, Verlauf und Jahresrückblick trennen in 7 Verfahrenspaaren richtig; `abnahme-messverfahren`. Mit gemischten Verfahren nicht in der Oberfläche geprüft: Kiosk, Testtag-, Gruppen- und Wochenbericht |
-| A04 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A04-1 bis A04-3 und A04-5 behoben) | Ohne Messung keine Schwäche, kein Gesamtwert über gemischte Gruppen; `abnahme-richtung` |
-| A05 | **nicht abnahmefähig** (Mängel A05-1, A05-4) | A05-2 behoben, A05-1 und A05-4 offen (auch auf `6d0e397b`; A05-4 trifft dort auch neue Vergleiche wie den Yo-Yo-Test); `abnahme-referenzauswahl` |
+| A01 | **abnahmefähig** (A01-1 bis A01-4 behoben; Firefox und WebKit grün, Lauf 51246609105) | Reihenfolge bei «Freistil», ß/ss, Verwechslungen, Tastatur, ohne Netz und Kaltstart in 8 Sprachen halten; `abnahme-sportsuche` |
+| A02 | **abnahmefähig** (Einschränkung: Zeitzonen nur gerechnet; A02-1 behoben; Firefox und WebKit grün, Lauf 51246609105) | Altersregel selbst hält: eigene Rechnung gleich `ageAt` über drei Zeitzonen, 29. Februar, Zukunftsdatum, Bereichsenden, Nachtrag und Korrektur; Rohbestand unverändert; `abnahme-messalter`. Zeitzonen im Browser nicht geprüft |
+| A03 | **nicht abnahmefähig** (A03-1 bis A03-5 behoben; Firefox und WebKit grün, Lauf 51246609105; Nachweis fehlt: die Oberflächen am Zeilenende) | Bestwert, Verlauf und Jahresrückblick trennen in 7 Verfahrenspaaren richtig; `abnahme-messverfahren`. Mit gemischten Verfahren nicht in der Oberfläche geprüft: Kiosk, Testtag-, Gruppen- und Wochenbericht |
+| A04 | **abnahmefähig** (A04-1 bis A04-3 und A04-5 behoben; Firefox und WebKit grün, Lauf 51246609105, ein Fall in WebKit erst im zweiten Versuch) | Ohne Messung keine Schwäche, kein Gesamtwert über gemischte Gruppen; `abnahme-richtung` |
+| A05 | **abnahmefähig** (A05-1 bis A05-4 behoben; Firefox und WebKit grün, Lauf 51246609105) | A05-1 und A05-4 auf `38b479b1` ohne Mangelmarke grün: Griffkraft nach Dodds nur im genannten Lebensjahr, Abweichung sperrt jeden Vergleich, mit Gegenprobe ohne Abweichung; `abnahme-referenzauswahl` |
 | A06 | **abnahmefähig** (Einschränkung) | 18 absichtliche Fehler in getrenntem Arbeitsbaum: `check:engine` allein findet 12, zusammen mit `check:refbase` und den übrigen Referenzfällen 17. Unerkannt: Vergleich «nur zur Orientierung» trägt eine Stufe (`candidateOf`), auch in 45 Oberflächenfällen. Für die Abnahme müssen die drei Läufe zusammen laufen, `check:engine` allein genügt nicht |
 | A07 | **nicht abnahmefähig** (geringer Mangel A07-1) | 159 von 159 Zahlen stimmen mit Table 3 und 4 im Verlags-PDF (UniSC Research Bank) überein; die drei fehlenden sind dort verdruckt. 8 Sprachen, 320 px, hell/dunkel, ohne Netz, fünf Wiederholungen und fehlendes Gewicht geprüft; `abnahme-kraftdreikampf` |
 | A08 | **nicht abnahmefähig** (Mängel A08-4, A08-12; Nachweis fehlt: Firefox, WebKit) | A08-1 bis A08-3, A08-5 bis A08-11 und A08-13 behoben (Nachprüfung unten). Kein Abgleich der Anleitungen mit den Originalquellen; `abnahme-anleitungen` |
-| A09 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A09-1 bis A09-4 behoben) | Band sonst mit eigener Rechnung gleich (400 Reihen), Abdeckung eines einzelnen Tests 95 %; 8 Sprachen und 320 px in Ordnung; `abnahme-formvorhersage` |
-| A10 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A10-1 bis A10-8 behoben) | T1 bis T13 nach den Audit-Schritten behoben; `abnahme-training` |
-| A11 | **nicht abnahmefähig** (geringer Mangel A11-5) | Formelschutz hält bei 20 000 Zufallstexten, auch an Semikolon und Tabulator getrennt; negative Zahlen bleiben Zahlen. A11-1 bis A11-4 behoben. Nicht in Excel geprüft; `abnahme-csv` |
+| A09 | **abnahmefähig** (A09-1 bis A09-4 behoben; Firefox und WebKit grün, Lauf 51246609105) | Band sonst mit eigener Rechnung gleich (400 Reihen), Abdeckung eines einzelnen Tests 95 %; 8 Sprachen und 320 px in Ordnung; `abnahme-formvorhersage` |
+| A10 | **abnahmefähig** (A10-1 bis A10-8 behoben; Firefox und WebKit grün, Läufe 51246609105 und 51249355368, je ein Fall erst im zweiten Versuch) | T1 bis T13 nach den Audit-Schritten behoben; `abnahme-training` |
+| A11 | **abnahmefähig** (A11-1 bis A11-5 behoben; Einschränkung: nicht in Excel geprüft) | Formelschutz hält bei 20 000 Zufallstexten, auch an Semikolon und Tabulator getrennt; negative Zahlen bleiben Zahlen. A11-1 bis A11-4 behoben; `abnahme-csv` |
 | A12 | **nicht prüfbar** (Messung am Telefon fehlt), in Chromium kein Mangel | 20 Laufanalysen je Bau, JS-Objekte: vorher +13,8 ± 0,9 KB je Analyse, nachher +0,5 ± 0,1 KB. Punkte bei 22 von 22 Bildern bitgleich, CPU und GPU. Der gesamte JS-Speicher wächst in beiden Bauten weiter (0,063 und 0,052 MB je Analyse), Ursache nicht geklärt. Im Prüfvideo der Messung wurde keine Person erkannt |
-| A17 | **nicht abnahmefähig** (A17-1 inzwischen behoben; Nachweis fehlt: Firefox, WebKit) | Schutzregeln, 19 Kriterien, siehe Abschnitt A17 unten; `abnahme-schutzregeln` |
+| A17 | **nicht abnahmefähig** (S14 rot, bis cloud/s-schutz-2 übernommen ist; A17-1 behoben; alle übrigen Fälle in Firefox und WebKit grün, Lauf 51246609105) | Schutzregeln, 19 Kriterien, siehe Abschnitt A17 unten; `abnahme-schutzregeln` |
 
 ### Nachprüfung auf `61e7ad20` (mit `cloud/integration` `609b11a`)
 
@@ -213,6 +213,30 @@ Eigene Fälle: `tests/abnahme-trainer-formeln.spec.ts` (21; davon 2 als offene M
 
 Nicht geprüft: 1RM und Kohlenhydrate je Disziplin mit eigenen Zahlen, Bericht mit allen zehn Formeln, Erholungsband der Bereitschaft mit eigenen Zahlen, Firefox und WebKit.
 
+### Stand für den Morgenbericht auf `38b479b1` (cloud/integration, 23.12., 05 Uhr UTC)
+
+| Gegenstand | Ergebnis |
+|---|---|
+| Bestanden | A01, A02, A04, A05, A09, A10, A11, A06 (Einschränkungen in der Tabelle oben) |
+| Nur ein Nachweis fehlt | A03 (vier Trainerseiten mit gemischten Verfahren), A12 (Messung am Telefon) |
+| Mängel offen | A07, A08, A13, A14, A17 |
+| Chromium | 304 grün, 1 rot (S14), dazu 186 grün aus dem zweiten Teil. Barrierefreiheit und Schutzregeln sind danach vollständig gelaufen (mehrere Teilläufe): keine neuen Mängel, rot nur S14 |
+| S14 | **Kein Rückschritt.** Die Integration schlägt nach leichten Einheiten weiter «+10 %» vor (CLAUDE.md, Regel 11). Die Korrektur liegt auf cloud/s-schutz-2 und ist noch nicht übernommen |
+| K-010-1, K-015-1, K-025-1, K-027-1, K-032-1 | **behoben**, eigene Fälle ohne Marke grün. Von den K-Fällen ist nur K-043-1 offen |
+| K-050-1 | behoben. Neuer geringer Rest **K-050-3**: drei Quellen stehen zugleich im Bestand und in der Beobachtungsliste, der eigene Test des Monatslaufs ist rot (62 von 63) |
+
+**Paketlauf 51246609105** auf `5d2030c0`, zwei Wiederholungen erlaubt. Rot in beiden Browsern: S14 (siehe oben) und «Namen unterscheidbar». Letzteres war ein **Fehler
+des Prüffalls**: Zeilen ausserhalb des Bildes überspringt der Browser (`content-visibility`), ihr sichtbarer Text ist dort leer. Er liest jetzt den Textinhalt;
+in Firefox und WebKit grün (51249355368). Nur in Firefox rot: zwei Fälle Kraftdreikampf (Abbruch im Aufbau) und «ohne Netz: Einheit ganz erfassen»
+(Abbruch beim Neuladen während des Seitenwechsels). Der Aufbau wiederholt einen abgebrochenen Aufruf jetzt; im Fall selbst bleibt ein Abbruch ein Befund.
+
+**VA-1, Prüfung der Korrektur `268006c7`:** Der verspätete Start ist behoben: Code gelesen, vier eigene Fälle in Chromium und WebKit (5 von 5 Durchgängen) grün. In Firefox
+wurde nie ein Start abgelehnt; die dort roten Fälle verfehlten nur meine Mindestzahl an Bildern (73 bis 75 statt mehr als 75).
+**Der Fehler in Firefox bleibt und ist nicht VA-1 (neu: VA-2):** «Dieses Video lässt sich hier nicht lesen» nach genau einem Bild, ohne abgelehnten Start, alter Bau 4 von 15,
+neuer Bau 11 von 15 (51245264669), später je Läufer 0 von 15 bis 16 von 20 (51249125527, 51250495923). Weder das Video noch das Auslesen des Bildes meldet dabei einen Fehler.
+**Mangel der App in Chromium belegt:** siehe VA-2 in der Mangeltabelle. **Vermutung für Firefox:** Der Service Worker liefert das Modell trotz der Sperre im Prüffall, und die
+Erkennung scheitert auf dem Läufer ohne Grafikkarte. Der nächste Lauf auf cloud/browserlauf-2 misst das mit und ohne Service Worker.
+
 ### Schutzregeln auf `bffee9b0` (cloud/s-schutz-2, noch nicht in cloud/integration)
 
 `abnahme-schutzregeln`: 40 von 40 grün im Browser, nur Chromium. A17-1 dort **behoben**. S14 angepasst: Der automatische Vorschlag «etwas schwerer»
@@ -347,7 +371,9 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | TF-1 | gering | Sportmodul zeigt unter der Zahl die Kennung des Tests («fatigue_circuit_4x30s», «special_judo_fitness_test») statt seines Namens, in allen Sprachen; dem Ermüdungsindex fehlt das Prozentzeichen | Judo-Profil mit Zirkel, `/sportmodul`. `SportModuleScreen.tsx`: `tests.<slug>.name` gibt es nicht, `testName` steht in derselben Datei |
 | TF-2 | mittel | Der Wochenbericht vergleicht mit dem Mittel der vier Vorwochen, sobald 21 Tage erfasst sind, und zählt die bis zu 7 fehlenden Tage als 0. Das Mittel kann so bis zu ein Viertel zu tief liegen und eine Steigerung vortäuschen. «Belastung» verweigert denselben Vergleich. Der Bericht ist auch für Eltern und Verband gedacht; `/woche` und der Montagsbrief nutzen dieselbe Rechnung | In jeder Vorwoche einen Tag ohne Eintrag lassen, `/trainer/wochenbericht`: «im Mittel der vier Wochen davor 1.800 AU». `weekReview.ts:42` |
 | PW-5 | mittel | Auf einem neuen Gerät verschwindet eine angefangene Eingabe, sobald der Bestand vom Server eintrifft: Feld leer, kein Hinweis, keine Sicherung. Trifft Trainer und Athleten mit nur einer Person. `AppShell.tsx` setzt den Bildschirm neu auf (`screenKeyFor`), weil sich mit dem Eintreffen die gewählte Person ändert; ohne diesen Schlüssel grün. `abnahme-eingabe-neues-geraet`, Chromium, auf `e630a69b` und `cloud/p0-gesamt` `3e8bc32d`. Im Stand `fcb5f5c8` nicht möglich: dort startet der Abgleich nur von Hand im Profil, und der Schlüssel fehlt (Quelltext, nicht im Browser) | Neues Gerät anmelden, bei langsamem Netz sofort `/tests/cooper_12min` öffnen, Distanz eintippen, Abgleich abwarten |
-| VA-1 | mittel, vorläufig | Videoauswertung (Sprung, Hantelweg): Trifft ein Bild ein, bevor der Browser `play()` bestätigt hat, hält die App an, der Browser lehnt das `play()` ab, und `videoFrames.ts:252` und `:259` werten das als Ende oder Lesefehler. Folge: «Dieses Video lässt sich hier nicht lesen», oder die Auswertung gilt nach 2 bis 10 von rund 88 Bildern als fertig, beim Sprung ohne Hinweis. In Chromium nachgestellt, auf `e630a69b` und `437e9274`; einmal in Firefox passend dazu gescheitert, Ursache dort noch nicht belegt (Lauf 51240689845). Nicht in `fcb5f5c8`. `videoPose.ts:255` und `:260` (Laufanalyse) sind ähnlich gebaut, ungeprüft | `abnahme-video-start`: Bestätigung von `play()` um 50 ms verzögert, Sprungvideo auswerten |
+| VA-1 | mittel | **Behoben auf cloud/umbau-videostart (`268006c7`), noch nicht in der Integration.** Nur mit nachgestelltem spätem Start belegt; in 60 echten Durchgängen (je 30 in Firefox und WebKit, 51240689845) kam kein abgelehnter Start vor. Videoauswertung (Sprung, Hantelweg): Trifft ein Bild ein, bevor der Browser `play()` bestätigt hat, hält die App an, der Browser lehnt das `play()` ab, und `videoFrames.ts:252` und `:259` werten das als Ende oder Lesefehler. Folge: «Dieses Video lässt sich hier nicht lesen», oder die Auswertung gilt nach 2 bis 10 von rund 88 Bildern als fertig, beim Sprung ohne Hinweis. In Chromium nachgestellt, auf `e630a69b` und `437e9274`; einmal in Firefox passend dazu gescheitert, Ursache dort noch nicht belegt (Lauf 51240689845). Nicht in `fcb5f5c8`. `videoPose.ts:255` und `:260` (Laufanalyse) sind ähnlich gebaut, ungeprüft | `abnahme-video-start`: Bestätigung von `play()` um 50 ms verzögert, Sprungvideo auswerten |
+| VA-2 | mittel | Sprunganalyse: Lädt das Posenmodell, scheitert die Erkennung aber an einem Bild, meldet die App «Dieses Video lässt sich hier nicht lesen» und verwirft alles. Scheitert schon das Laden, bietet sie die Markierung von Hand an; das fehlt hier (`JumpAnalysisScreen.tsx`, `catch` um `readJump`). Bisher in Chromium nachgestellt. Passt zu den Abbrüchen in Firefox; der Beleg dort steht aus. Laufanalyse nicht geprüft | `abnahme-video-erkennung` |
+| K-050-3 | gering | Drei Quellen stehen im Bestand und in der Beobachtungsliste | `test_archive.Beobachtet` |
 | A14-16 | gering | Zehnerskalen (Peak Week gemessen; Körperbild, Libido und RPE nutzen dasselbe Element): Tasten 18,6 px breit bei 22,6 px Abstand statt 24 px (WCAG 2.5.8) | Peak Week, Tag eintragen, 320 px |
 | A17-1 | gering | Der Befund «Tempo bei gleichem Puls hat sich bewegt» trägt ab 10 Läufen «Belegt durch deine Daten»; 10 s/km und 10 Läufe sind eigene Setzungen. `schwellen.md:554` schlägt «Hinweis» vor, in `vorschlaege.md` fehlt der Punkt | `runFinding.ts:85`, 10 Läufe im selben Pulsband, 10 s/km schneller |
 | A17-1, Nachprüfung auf `e630a69b` | **behoben** | Der Befund trägt jetzt immer «Hinweis» (`runFinding.ts`), je dreimal grün auf Telefon und Desktop | `abnahme-schutzregeln` |

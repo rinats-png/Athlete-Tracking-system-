@@ -13,6 +13,22 @@ export async function blockFonts(page: Page) {
 }
 
 /**
+ * Seitenaufruf im Aufbau eines Falls. Firefox bricht ihn gelegentlich ab, wenn der vorige
+ * noch lädt (`NS_BINDING_ABORTED`, `NS_ERROR_FAILURE`); dann wird er wiederholt. Nur für
+ * den Aufbau: Im Fall selbst wäre ein abgebrochener Aufruf ein Befund.
+ */
+async function imAufbau(aufruf: () => Promise<unknown>) {
+  for (let versuch = 1; ; versuch++) {
+    try {
+      return await aufruf()
+    } catch (e) {
+      if (versuch === 4 || !/NS_BINDING_ABORTED|NS_ERROR_FAILURE/.test(String(e))) throw e
+      await new Promise((weiter) => setTimeout(weiter, 500))
+    }
+  }
+}
+
+/**
  * Sauberer Ausgangszustand.
  *
  * Bewusst NICHT über `addInitScript`: das läuft vor jeder Navigation erneut
@@ -22,7 +38,7 @@ export async function blockFonts(page: Page) {
 export async function resetState(page: Page) {
   await blockFonts(page)
   await offlineServer(page)
-  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await imAufbau(() => page.goto('/', { waitUntil: 'domcontentloaded' }))
   // Ein eingerichteter, aber leerer Bestand: der Einstieg (Konzept §3) gilt
   // als durchlaufen, damit nicht jeder Fall zuerst sechs Schritte
   // beantworten muss. Die Fälle, die den Einstieg selbst prüfen, benutzen
@@ -56,7 +72,7 @@ export async function resetState(page: Page) {
     localStorage.setItem('kydon.whatsnew.seen', '9999-12-31')
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
   }, { store: seeded, account: SEEDED_ACCOUNT, session: stubSession() })
-  await page.reload({ waitUntil: 'domcontentloaded' })
+  await imAufbau(() => page.reload({ waitUntil: 'domcontentloaded' }))
 }
 
 /**
@@ -104,7 +120,7 @@ const SEEDED_ACCOUNT = {
 export async function openColdStart(page: Page) {
   await blockFonts(page)
   await offlineServer(page)
-  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await imAufbau(() => page.goto('/', { waitUntil: 'domcontentloaded' }))
   await page.evaluate(() => {
     localStorage.clear()
     localStorage.setItem('kydon.theme', 'dark')
@@ -115,7 +131,7 @@ export async function openColdStart(page: Page) {
     // kein Prüflauf je ein Ereignis ab. Der eigene Fall prüft die Frage.
     localStorage.setItem('kydon.analytics.consent.v1', JSON.stringify({ state: 'denied', at: '2026-01-01T00:00:00.000Z' }))
   })
-  await page.reload({ waitUntil: 'domcontentloaded' })
+  await imAufbau(() => page.reload({ waitUntil: 'domcontentloaded' }))
 }
 
 /** Startet die App mit dem eigenen, leeren Bestand. */
@@ -132,7 +148,7 @@ export async function openGuest(page: Page) {
 export async function openFirstRun(page: Page) {
   await blockFonts(page)
   await offlineServer(page)
-  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await imAufbau(() => page.goto('/', { waitUntil: 'domcontentloaded' }))
   await page.evaluate((session) => {
     localStorage.clear()
     localStorage.setItem('kydon.theme', 'dark')
@@ -160,7 +176,7 @@ export async function openFirstRun(page: Page) {
     localStorage.setItem('kydon.auth', JSON.stringify(session))
     localStorage.setItem('kydon.sync.enabled', 'off')
   }, stubSession())
-  await page.reload({ waitUntil: 'domcontentloaded' })
+  await imAufbau(() => page.reload({ waitUntil: 'domcontentloaded' }))
   await page.getByRole('button', { name: /Eigenen Bestand anlegen/ }).click()
   await page.getByRole('heading', { level: 1 }).first().waitFor()
 }
