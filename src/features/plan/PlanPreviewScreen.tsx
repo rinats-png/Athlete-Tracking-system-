@@ -1,3 +1,5 @@
+import { openDimensions } from '@/domain/coachRecommend'
+import { FocusChips } from '@/features/plan/FocusChips'
 import { ageAt } from '@/domain/age'
 import { SupervisionNote } from '@/features/plan/SupervisionNote'
 import { useMemo, useState } from 'react'
@@ -53,6 +55,14 @@ export function PlanPreviewScreen() {
 
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
+  // Bei mehreren offenen Achsen wählt der Mensch; die Reihenfolge seiner Wahl gilt im Block.
+  const [chosen, setChosen] = useState<PerformanceDimension[]>([])
+  const open = useMemo(() => openDimensions(gap), [gap])
+  const gaps = useMemo(() => {
+    if (open.length <= 1) return gap.ranked
+    const picked = chosen.flatMap((d) => gap.ranked.filter((r) => r.open && r.dimension === d))
+    return [...picked, ...gap.ranked.filter((r) => !r.open)]
+  }, [gap, open, chosen])
   const plan = useMemo(
     () =>
       family
@@ -65,12 +75,12 @@ export function PlanPreviewScreen() {
             availableDays: available,
             fixedSessions: hard.map((day) => ({ day, kind: 'hard_rounds' as const })),
             maxSessionMinutes: null,
-            gaps: gap.ranked,
+            gaps,
             hrMaxPlausible: profile.maxHr != null,
             mode,
           })
         : null,
-    [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gap, mode],
+    [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gaps, mode],
   )
 
   if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
@@ -105,6 +115,12 @@ export function PlanPreviewScreen() {
           <p className="text-[12px] text-ink-secondary">{profile.maxHr != null ? t('plan.hr.known') : t('plan.hr.unknown')}</p>
         </div>
       </Panel>
+
+      {open.length > 1 && (
+        <Panel className="mb-4 px-4 py-4">
+          <FocusChips options={open} value={chosen} onToggle={(d) => setChosen((c) => (c.includes(d) ? c.filter((x) => x !== d) : [...c, d]))} />
+        </Panel>
+      )}
 
       <Panel className="mb-4" data-testid="plan-sessions">
         <PanelHeader title={t('plan.sessions.title')} subtitle={t('plan.budget', { used: plan.highIntensityUsed, max: HIGH_INTENSITY_BUDGET })} />

@@ -3561,6 +3561,10 @@
       "vo2_4x4": {
         "limit3": "KYDON-regel, ikke vitenskapelig vurdert: bare én økt per uke og først etter ett års trening. Evidensgraden gjelder studiens program, ikke denne lavere hyppigheten."
       }
+    },
+    "focus": {
+      "title": "Velg fokus",
+      "hint": "Flere akser er åpne. KYDON velger ingen av dem, det gjør du."
     }
   },
   "block": {
@@ -7588,5 +7592,14 @@
   },
   "tests": {
     "fromAttempts": "Beregnet ut fra forsøkene."
+  },
+  "athleteToday": {
+    "gap": {
+      "several": "Åpne: {{axes}}. Du velger fokus."
+    }
+  },
+  "overview": {
+    "unmeasuredTitle": "Ikke målt ennå",
+    "potentialNone": "Dette krever minst to akser med samme sammenligningsgruppe."
   }
 }

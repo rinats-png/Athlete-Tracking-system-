@@ -89,6 +89,29 @@ export function strengths(axes: RadarAxis[], results: StoredResult[]): AxisFindi
     .sort((a, b) => b.gapToMean - a.gapToMean)
 }
 
+/**
+ * «Niedrigster Stand» und «höchste Stände» gibt es nur innerhalb einer
+ * Vergleichsgruppe: genommen wird die grösste, mit mindestens zwei Achsen.
+ */
+export function comparableAxes(axes: RadarAxis[]): (RadarAxis & { score: number })[] {
+  const group = axesByBasis(axes)[0] ?? []
+  return group.length >= 2 ? [...group].sort((a, b) => b.score - a.score) : []
+}
+
+export type AxisFocus = { kind: 'lowest'; axis: RadarAxis } | { kind: 'unmeasured'; axisIds: string[] } | null
+
+/** Was die Karte über dem Profil nennt: auffällig niedrig, sonst ungemessen, sonst der niedrigste Stand der Gruppe. */
+export function axisFocus(axes: RadarAxis[], results: StoredResult[]): AxisFocus {
+  const group = comparableAxes(axes)
+  const weak = limiters(axes, results)[0]
+  const byId = weak ? axes.find((a) => a.axisId === weak.axisId) : null
+  if (byId) return { kind: 'lowest', axis: byId }
+  const unmeasured = axes.filter((a) => !a.hasData).map((a) => a.axisId)
+  if (unmeasured.length > 0) return { kind: 'unmeasured', axisIds: unmeasured }
+  const lowest = group.at(-1)
+  return lowest ? { kind: 'lowest', axis: lowest } : null
+}
+
 function axisFindings(axes: RadarAxis[], results: StoredResult[]): AxisFinding[] {
   // «Über» und «unter dem Rest» gibt es nur innerhalb derselben Vergleichsgruppe
   // und Belegart: P40 gegen eine Elitekohorte ist nicht schwächer als P60 gegen

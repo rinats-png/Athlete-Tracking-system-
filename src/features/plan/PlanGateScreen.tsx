@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils'
 import { GOALS_OF_DISCIPLINE } from '@/domain/library'
 import { CoachRecommendation } from '@/features/plan/CoachRecommendation'
 import { PlanAlternatives } from '@/features/plan/PlanAlternatives'
-import { largestGap } from '@/domain/coachRecommend'
+import { focusDimension } from '@/domain/coachRecommend'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
@@ -58,7 +58,7 @@ export function PlanGateScreen() {
   if (!discipline || (!supported && !hasLibrary)) return (
     <>
       <EmptyState title={t('gate.title')} body={discipline ? t('gate.alt.noPlan', { sport }) : t('plan.noDiscipline')} />
-      <PlanAlternatives mode={mode} gap={largestGap(gap)} />
+      <PlanAlternatives mode={mode} gap={focusDimension(gap)} />
     </>
   )
 
@@ -129,7 +129,7 @@ export function PlanGateScreen() {
 
       <CoachRecommendation discipline={discipline} gate={gate} gap={gap} mode={mode} />
 
-      <PlanAlternatives mode={mode} gap={largestGap(gap)} />
+      <PlanAlternatives mode={mode} gap={focusDimension(gap)} />
     </div>
   )
 }

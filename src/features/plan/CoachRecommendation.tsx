@@ -1,8 +1,10 @@
+import { FocusChips } from '@/features/plan/FocusChips'
+import type { PerformanceDimension } from '@/types/domain'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { coachRecommendation, shownWarnings, type PlanRecommendation, type Reason } from '@/domain/coachRecommend'
+import { coachRecommendation, openDimensions, shownWarnings, type PlanRecommendation, type Reason } from '@/domain/coachRecommend'
 import type { GateResult } from '@/domain/planGate'
 import type { RequirementGap } from '@/domain/requirementGap'
 import type { PlanMode } from '@/domain/planMode'
@@ -31,6 +33,9 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
   // Höchstalter je Athlet im Bestand (ab Schema 48; vorher `kydon.coachMaxAge.v1`).
   const [maxAgeOpen, setMaxAgeOpen] = useState(false)
   const changeMaxAge = (next: MaxAgeSettings) => saveCoachMaxAge(next)
+  // Bei mehreren offenen Achsen wählt der Mensch; die Wahl gilt nur auf diesem Bildschirm.
+  const [focus, setFocus] = useState<PerformanceDimension | null>(null)
+  const open = useMemo(() => openDimensions(gap), [gap])
 
   const result = useMemo(() => {
     if (!index) return null
@@ -38,6 +43,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
       discipline,
       gate,
       gap,
+      focus,
       results: data.results,
       plans: index.plans,
       rules: index.methodRules,
@@ -51,7 +57,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
       exercises,
       maxAge,
     })
-  }, [index, discipline, gate, gap, data.results, data.profile, mode, gear, planWeeks, exercises, maxAge])
+  }, [index, discipline, gate, gap, focus, data.results, data.profile, mode, gear, planWeeks, exercises, maxAge])
 
   if (!result) return null
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
@@ -106,6 +112,11 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
         </button>
         <CoachMaxAgeSheet open={maxAgeOpen} onClose={() => setMaxAgeOpen(false)} settings={maxAge} onChange={changeMaxAge} slugs={result.tests.map((r) => r.slug)} />
       </div>
+      {open.length > 1 && (
+        <div className="border-t border-line px-4 py-3">
+          <FocusChips options={open} value={focus ? [focus] : []} onToggle={(d) => setFocus(focus === d ? null : d)} />
+        </div>
+      )}
       {result.status === 'ready' && result.best ? (
         <>
           {card(result.best, true)}

@@ -1,3 +1,5 @@
+import { AxisFocusText, axisFocusTitle } from '@/features/overview/AxisFocusText'
+import { axisFocus, comparableAxes, strengths } from '@/domain/insights'
 import { lazy, Suspense, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -14,10 +16,9 @@ import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
-import { axisLabel, axisById } from '@/data/profileAxes'
+import { axisLabel } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { radarProfile } from '@/lib/scoring'
-import { limiters, strengths } from '@/domain/insights'
 import { nextTests } from '@/domain/nextTest'
 import { overdueTests } from '@/domain/reminders'
 import { ratingFromPercentile } from '@/domain/rating'
@@ -76,7 +77,6 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
     [data.results, profile],
   )
   const strong = useMemo(() => strengths(axes, data.results), [axes, data.results])
-  const weak = useMemo(() => limiters(axes, data.results), [axes, data.results])
   const suggestions = useMemo(
     () =>
       nextTests({
@@ -94,18 +94,9 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
   const next = suggestions[0] ?? null
   const nextTest = next ? getTest(next.slug) : null
 
-  // Grösstes Potenzial: eine auffällig schwache Achse, sonst eine leere,
-  // sonst die niedrigste. Stärken: die auffälligen, sonst die zwei besten.
-  const lowest = [...axes].filter((a) => a.score != null).sort((a, b) => (a.score ?? 0) - (b.score ?? 0))[0] ?? null
-  const potential = weak[0] ?? axes.find((a) => !a.hasData) ?? lowest
-  const shownStrengths =
-    strong.length > 0
-      ? strong.slice(0, 3)
-      : [...axes]
-          .filter((a) => a.score != null)
-          .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
-          .slice(0, 2)
-          .map((a) => ({ axisId: a.axisId, score: a.score as number }))
+  // Niedrigster Stand und Stärken nur innerhalb einer Vergleichsgruppe.
+  const focus = axisFocus(axes, data.results)
+  const shownStrengths = strong.length > 0 ? strong.slice(0, 3) : comparableAxes(axes).slice(0, 2)
   const score = useMemo(() => performanceScore(axes), [axes])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
   /** Wertkarten: nur belegte Achsen, stärkste zuerst. Eigene Werte ohne Vergleich stehen unter «Letzte Ergebnisse». */
@@ -297,23 +288,9 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
           </Panel>
 
           <Panel>
-            <PanelHeader title={t('overview.potential')} />
+            <PanelHeader title={t(axisFocusTitle(focus))} />
             <div className="px-4 py-3">
-              {potential ? (
-                <>
-                  <p className="font-display text-[22px] leading-tight font-semibold hyphens-auto [overflow-wrap:anywhere]">
-                    {axisLabel(potential.axisId, t, locale)}
-                  </p>
-                  <p className="mt-1.5 text-[13px] text-ink-secondary">
-                    {'hasData' in potential && !potential.hasData ? t('overview.potentialUnmeasured') : t('overview.potentialBody')}
-                  </p>
-                  {axisById(potential.axisId) && (
-                    <p className="mt-1 text-[12px] text-ink-muted">{pick(axisById(potential.axisId)!.meaning, locale)}</p>
-                  )}
-                </>
-              ) : (
-                <p className="text-[13px] text-ink-secondary">{t('overview.axisUnmeasured')}</p>
-              )}
+              <AxisFocusText focus={focus} size="text-[22px] leading-tight" meaning />
               <Button asChild variant="outline" size="sm" className="mt-3">
                 <Link to="/analyse">
                   {t('overview.openAnalysis')}

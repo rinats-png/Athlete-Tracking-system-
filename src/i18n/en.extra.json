@@ -3561,6 +3561,10 @@
       "vo2_4x4": {
         "limit3": "KYDON rule, not scientifically reviewed: only one session per week and only after one year of training. The evidence rating applies to the study programme, not to this lower frequency."
       }
+    },
+    "focus": {
+      "title": "Choose a focus",
+      "hint": "Several axes are open. KYDON does not pick one of them, you decide."
     }
   },
   "block": {
@@ -7588,5 +7592,14 @@
   },
   "tests": {
     "fromAttempts": "Calculated from the attempts."
+  },
+  "athleteToday": {
+    "gap": {
+      "several": "Open: {{axes}}. You choose the focus."
+    }
+  },
+  "overview": {
+    "unmeasuredTitle": "Not measured yet",
+    "potentialNone": "This needs at least two axes with the same comparison group."
   }
 }

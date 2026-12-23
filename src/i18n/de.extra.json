@@ -3561,6 +3561,10 @@
       "vo2_4x4": {
         "limit3": "KYDON-Regel, nicht wissenschaftlich geprüft: nur eine Einheit je Woche und erst ab einem Jahr Training. Die Evidenzangabe gilt für das Programm der Studie, nicht für diese geringere Häufigkeit."
       }
+    },
+    "focus": {
+      "title": "Schwerpunkt wählen",
+      "hint": "Mehrere Achsen sind offen. KYDON wählt keine davon aus, das entscheidest du."
     }
   },
   "block": {
@@ -7588,5 +7592,14 @@
   },
   "tests": {
     "fromAttempts": "Aus den Versuchen berechnet."
+  },
+  "athleteToday": {
+    "gap": {
+      "several": "Offen sind: {{axes}}. Den Schwerpunkt wählst du."
+    }
+  },
+  "overview": {
+    "unmeasuredTitle": "Noch nicht gemessen",
+    "potentialNone": "Dafür braucht es mindestens zwei Achsen mit derselben Vergleichsgruppe."
   }
 }

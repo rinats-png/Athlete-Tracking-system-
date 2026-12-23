@@ -149,7 +149,7 @@ export function PerformanceScreen() {
                 {groupOf(gapBasis) && <p className="text-[12px] text-ink-muted">{groupOf(gapBasis)}</p>}
               </>
             ) : (
-              <p className="text-[13px] text-ink-secondary">{t('performance.cards.gapNone')}</p>
+              <p className="text-[13px] text-ink-secondary">{today.openGaps.length > 1 ? t('athleteToday.gap.several', { axes: today.openGaps.map((g) => axisLabel(g.axisId, t, locale)).join(', ') }) : t('performance.cards.gapNone')}</p>
             )}
           </Card>
           <Card title={t('performance.cards.change')} testId="perf-change">

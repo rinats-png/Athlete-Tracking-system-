@@ -3561,6 +3561,10 @@
       "vo2_4x4": {
         "limit3": "Règle KYDON, non vérifiée scientifiquement : une seule séance par semaine et seulement après un an d’entraînement. Le niveau de preuve vaut pour le programme de l’étude, pas pour cette fréquence plus faible."
       }
+    },
+    "focus": {
+      "title": "Choisir une priorité",
+      "hint": "Plusieurs axes sont ouverts. KYDON n’en choisit aucun, c’est toi qui décides."
     }
   },
   "block": {
@@ -7588,5 +7592,14 @@
   },
   "tests": {
     "fromAttempts": "Calculé à partir des essais."
+  },
+  "athleteToday": {
+    "gap": {
+      "several": "Ouverts : {{axes}}. C’est toi qui choisis la priorité."
+    }
+  },
+  "overview": {
+    "unmeasuredTitle": "Pas encore mesuré",
+    "potentialNone": "Il faut au moins deux axes avec le même groupe de comparaison."
   }
 }
