@@ -728,7 +728,16 @@ vor der Teilung / jetzt: Deutsch 3,12 / 3,12 s, Englisch 3,61 / 3,65 s,
 Französisch 5,16 / 4,67 s. /plan jetzt rund 0,37 s (vor der Teilung 1,0 s),
 /diagnostik 0,11 bis 0,16 s.
 
-**Offen:** Trainerstart 4,6 s (Stand vor dieser Änderung ebenso): «Heute» und das
-Zusatzwörterbuch werden erst nach dem Startpaket angefordert. Englisch und
-Französisch liegen über 3,2 s. Das Startpaket hat nur noch rund 12 KiB Luft bis
-1500 KiB. Nicht auf einem echten Telefon gemessen.
+Danach: `vorab.js` (beim Bau erzeugt, `scripts/vorab.ts`) fordert Wörterbücher und beim
+Trainer «Heute» gleichzeitig mit dem Startpaket an: Englisch 3,65 → 3,23 s, Trainer
+4,6 → 4,2 s, Französisch unverändert 4,64 s.
+
+**Offen, Ziel 3,2 s verfehlt:**
+- Französisch (und die übrigen Fremdsprachen): vor dem ersten Bild sind rund 635 KB
+  nötig, das sind bei 1,6 Mbit allein 3,2 s. Weg nur über ein kleineres Startpaket oder
+  darüber, die Kataloginhalte nach dem ersten Bild nachzutragen (Namen kurz englisch).
+- Trainer: wartet auf das 116-KB-Zusatzwörterbuch. Weg: die rund 90 Schlüssel von «Heute»
+  ins Hauptwörterbuch (6 KiB) und das React-Aufdecken von 0,3 s vermeiden.
+- Startpaket hat rund 12 KiB Luft. Vorschlag: `referenceBase/*.generated.ts` (rund 175 KiB)
+  nachladen, braucht eine asynchrone Bewertung; `demoSeed.ts` (10 KiB) erst im Demo-Modus,
+  braucht einen asynchronen Demo-Start. Beides ist nicht umgesetzt.
