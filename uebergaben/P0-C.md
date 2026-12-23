@@ -19,3 +19,7 @@ Verworfen: zweite Update-Logik neben pwaUpdate.updateNow.
 Nächster Schritt: /fragen-Reste (klein), dann P0-C.
 Bekannt rot: abnahme-trainer-formeln:63 auch auf basis-5.
 Rest im Container: /dist-nb (Löschen abgelehnt).
+
+Nachtrag:
+- P0-C-Auftrag: Basis cloud/p0-nachtrag e850eea8; schreiben nur unsent.ts, foreignStore.ts, foreignKeep.ts, wipeDevice.ts und neue Tests; sync.ts/client.ts nur roter Fall. Lagen: docs/sync/RESTE-STUFE1.md.
+- Wissenschaft 1, Runde 5 (cloud/s-k3-pruefung d574510a2): R4 Übernahme ja; R5-7 ist seit ca8a27ab erledigt. Vor Auslieferung R5-1 (MeaningPanel: falscher Grund) und R5-2 (ältere Messung samt Datum nennen); weiter R5-3..6 und Sprachkleinigkeiten nl/da/sv.
