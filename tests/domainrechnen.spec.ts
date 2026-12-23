@@ -35,6 +35,17 @@ test.describe('S-9: Dezimalzeichen im CSV-Import', () => {
     expect(werte('Datum;grip_strength\n2026-01-05;1.234')).toEqual([1.234])
   })
 
+  test('Schweizer Schreibweise: Apostroph trennt Tausender, nur in Dreiergruppen', () => {
+    for (const x of ["1'234.5", '1’234.5', "1'234,5"]) expect(parseNumber(x), x).toBe(1234.5)
+    expect(parseNumber("1'234")).toBe(1234)
+    expect(parseNumber("-1'234'567.25")).toBe(-1234567.25)
+    // Nach dem Apostroph ist das andere Zeichen immer das Dezimalzeichen.
+    expect(parseNumber("1'234.567")).toBe(1234.567)
+    expect(parseNumber('−3,5')).toBe(-3.5)
+    for (const x of ["5'30", "12'34.5", "1'2345", "'123", "1234'567", "1'234.5.6"]) expect(parseNumber(x), x).toBeNull()
+    expect(werte("Datum;run_5k;back_squat_1rm\n2025-03-01;1'234.5;104.5")).toEqual([1234.5, 104.5])
+  })
+
   test('was keine Zahl ist, wird weiterhin nicht zu einer', () => {
     for (const x of ['', 'k. A.', '..', ',', '10:30', '48 kg', '05.01.2026', '12.34,5', '1,234.567,8']) expect(parseNumber(x), x).toBeNull()
     // «k. A.» ist auch kein Hinweis auf das Dezimalzeichen.
