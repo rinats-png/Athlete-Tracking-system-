@@ -143,7 +143,7 @@ export function JumpAnalysisScreen() {
       })
       if (!read) setPhase({ kind: 'ready', handle, still, sw, sh })
       else if (read.t.length < 2) setPhase({ kind: 'error', reason: 'empty' })
-      else setPhase({ kind: 'done', handle, read, still, sw, sh, modelFailed })
+      else setPhase({ kind: 'done', handle, read, still, sw, sh, modelFailed: modelFailed || read.poseFailed })
     } catch {
       setPhase({ kind: 'error', reason: 'unreadable' })
     }
@@ -333,6 +333,7 @@ function Analysis({
   return (
     <div className="space-y-4" data-testid="jump-done">
       {phase.modelFailed && <p className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px]" role="alert" data-testid="jump-model-failed">{t('jump.modelError')}</p>}
+      {read.early && <p className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px]" role="alert" data-testid="jump-early">{t('gait.warn.interrupted')}</p>}
       {clip.signalsIssue && <p className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px]" data-testid="jump-signals-issue" data-issue={clip.signalsIssue}>{t(`jump.signals.${clip.signalsIssue}`)}</p>}
       {!events && (
         <Panel data-testid="jump-no-events">

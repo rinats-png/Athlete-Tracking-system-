@@ -1,3 +1,4 @@
+import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { readinessScore } from '@/domain/readiness'
 import { radarProfile } from '@/lib/scoring'
@@ -49,6 +50,8 @@ export interface NewcomerSignal {
   /** Achsen der Disziplin, die schon belegt sind, und wie viele es gibt. */
   axesCovered: number
   axesTotal: number
+  /** Gemessene Achsen ohne Einstufung, solange keine eingestuft ist. */
+  axesUnrated: number
   /** Die Achse mit dem grössten Hebel gegenüber der Anforderung, falls einreihbar. */
   /** Achsen mit belastbarem Vergleich, in Profilreihenfolge. */
   comparedAxisIds: string[]
@@ -162,6 +165,7 @@ export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date
       axesCovered: axes.filter((a) => a.score != null).length,
       axesTotal: axes.length,
       comparedAxisIds: axes.filter((a) => a.score != null).map((a) => a.axisId),
+      axesUnrated: unratedAxesBlocking(axes, 1),
       limiterAxisId: limiter?.axisId ?? null,
     })
   }

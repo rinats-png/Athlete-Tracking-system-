@@ -207,7 +207,6 @@
     "presentOf": "{{present}} van {{total}} doen mee",
     "tooMany": "Maximaal {{max}} deelnemers per testdag.",
     "title": "Testdag",
-    "plural": "Testdagen",
     "intro": "Eén sessie, meerdere atleten, meerdere stations. De app verdeelt de groepen en zegt wie wanneer waar is.",
     "new": "Testdag aanmaken",
     "none": "Er is geen testdag gepland.",
@@ -595,7 +594,6 @@
     "sortedBy": "Wie aandacht nodig heeft, komt eerst.",
     "filterAttention": "Alleen gemarkeerd",
     "noneFlagged": "Niemand is op dit moment gemarkeerd.",
-    "name": "Naam",
     "lastAssessment": "Laatste testsessie",
     "attention": "Markering",
     "results_one": "{{count}} meting",
@@ -608,8 +606,6 @@
       "no_assessment": "Nog geen meting"
     },
     "method": "De trend is een meerderheidsbeslissing over de tests waarvoor er überhaupt een te berekenen is — bewust geen gemiddelde van hellingen, omdat procent per 30 dagen over verschillende tests niet zinvol te middelen is. “Aandacht nodig” is geen oordeel over de persoon, maar een verwijzing naar een van de genoemde redenen. Een test telt alleen mee als de verandering groter is dan de eigen meetfout.",
-    "emptyTitle": "Nog geen atleten",
-    "emptyBody": "Tik in het trainersgedeelte op “Atleet toevoegen”. Een naam is genoeg.",
     "soloTitle": "Trainersmodus staat uit",
     "soloBody": "Dit gedeelte toont meerdere getrainde atleten naast elkaar. In de solomodus zou het een tabel met precies één rij zijn — het dashboard zegt dat beter.",
     "switchMode": "Modus wijzigen",
@@ -1865,7 +1861,8 @@
       "sessions_below_band": "Minstens twee sessies met opgave lagen onder de ondergrens.",
       "gi_repeated": "Minstens twee sessies met klachten 2 of 3 van 3.",
       "two_weeks_below_band": "Twee weken op rij onder de band.",
-      "two_weeks_above_band": "Twee weken op rij boven de band."
+      "two_weeks_above_band": "Twee weken op rij boven de band.",
+      "pr_noise_unknown": "Of het nieuwe persoonlijk record buiten de meetvariatie ligt, is nog niet bekend."
     },
     "rule": {
       "version": "Regel {{rule}}, versie {{version}}",
@@ -2524,7 +2521,7 @@
     },
     "error": {
       "unreadable": "De video kon niet worden gelezen.",
-      "model": "De herkenning kon niet worden geladen.",
+      "model": "De herkenning is mislukt. Probeer het nog eens.",
       "no_person": "Geen persoon herkend in de video.",
       "too_few_frames": "Te weinig beelden met een herkende persoon.",
       "no_motion": "Geen loopbeweging herkend.",
@@ -2830,7 +2827,7 @@
         "evidenced": "Onderbouwd door je gegevens",
         "hint": "Een aanwijzing, geen diagnose"
       },
-      "findingNote": "Een bevinding beschrijft wat het sterkst opvalt in je gegevens. Ze vervangt noch training noch medisch advies. KYDON-regel, niet wetenschappelijk getoetst: KYDON meldt een sprong in omvang pas vanaf 30 km per week en meer dan 30 % toename. Daaronder is er geen waarschuwing. Daarvoor zijn ook twee volledige weken met gegevens nodig; er wordt vergeleken met het gemiddelde van maximaal vier weken daarvoor.",
+      "findingNote": "Een bevinding beschrijft wat het sterkst opvalt in je gegevens. Ze vervangt noch training noch medisch advies. KYDON-regel, niet wetenschappelijk getoetst: KYDON meldt een sprong in omvang pas vanaf 30 km per week en meer dan 30 % toename. Daaronder is er geen waarschuwing. Daarvoor zijn ook twee volledige weken met gegevens nodig. Er wordt vergeleken met het gemiddelde van de meegetelde weken uit de vier ervoor (geregistreerde lopen of vastgelegde rust); de week direct ervoor moet meetellen.",
       "period": "Periode",
       "sourceNote": "Alle waarden worden berekend uit je geïmporteerde sessies op dit apparaat.",
       "form": {
@@ -2971,7 +2968,7 @@
       "volume_jump": {
         "lead": "Je omvang is",
         "accent": "gesprongen",
-        "text": "De laatste week lag {{pct}} procent boven het gemiddelde ervoor: {{km}} km. KYDON-regel, niet wetenschappelijk getoetst: Let na zo’n sprong extra op klachten."
+        "text": "De laatste week lag {{pct}} procent boven het gemiddelde ervoor: {{km}} km. Vergelijkingsweken met geregistreerde lopen of vastgelegde rust: {{weeks}}. KYDON-regel, niet wetenschappelijk getoetst: Let na zo’n sprong extra op klachten."
       },
       "hard_too_hard": {
         "lead": "Zware sessies liggen",
@@ -3050,89 +3047,6 @@
       "no_time": "zonder tijdstempels; de duur valt niet te bepalen",
       "out_of_range": "onwaarschijnlijke starttijd (voor 2000 of in de toekomst)",
       "unsafe_xml": "bevat declaraties die om veiligheidsredenen niet worden gelezen"
-    }
-  },
-  "coachToday": {
-    "eyebrow": "Teamoverzicht",
-    "title": "Vandaag",
-    "week": "Week {{from}} tot {{to}}",
-    "status": {
-      "title": "Teamstatus",
-      "athletes_one": "{{count}} atleet",
-      "athletes_other": "{{count}} atleten",
-      "current": "Actueel",
-      "review": "Te bekijken",
-      "overdue": "Achterstallig",
-      "note": "De drie groepen beschrijven alleen de gegevens: wanneer voor het laatst gemeten is en of een verloop of de gegevensbasis bekeken moet worden. Ze zijn geen oordeel over een persoon."
-    },
-    "priority": {
-      "title": "Eerst bekijken",
-      "flagged_one": "{{count}} gemarkeerd",
-      "flagged_other": "{{count}} gemarkeerd",
-      "all": "Alle atleten",
-      "none": "Deze week heeft niemand een controle van de gegevens nodig."
-    },
-    "reason": {
-      "declining": "Verloop daalt over meerdere tests",
-      "overdue": "Meting achterstallig",
-      "overdueDays": "Meting {{days}} dagen achterstallig",
-      "thin_data": "Gegevens nog dun",
-      "no_assessment": "Nog geen meting"
-    },
-    "matrix": {
-      "title": "Team-heatmap",
-      "sub": "Percentiel per as, donkerder betekent hoger",
-      "open": "Heatmap openen",
-      "noData": "geen gegevens"
-    },
-    "testDay": {
-      "title": "Volgende testdag",
-      "body": "{{athletes}} atleten · {{stations}} stations",
-      "open": "Testdag openen",
-      "none": "Geen testdag gepland."
-    },
-    "pattern": {
-      "title": "Patroon in het team",
-      "body": "Bij {{open}} van {{covered}} atleten ligt «{{axis}}» onder de eis van de discipline. Dat is een waarneming over de groep, geen oorzaak.",
-      "none": "Geen patroon: geen as waarop minstens 4 atleten en de helft van de ingedeelden onder de eis liggen."
-    },
-    "actions": {
-      "title": "Snel naar",
-      "testDay": "Testdag plannen",
-      "review": "Atleten bekijken",
-      "report": "Groepsrapport"
-    },
-    "checkins": {
-      "title": "Check-ins deze week",
-      "count": "{{done}} van {{total}} atleten",
-      "none": "Nog geen check-ins deze week.",
-      "noneFlagged": "Niemand wijkt af van de eigen basislijn.",
-      "dev": {
-        "soreness": "Spierpijn hoger dan in de 28 dagen ervoor",
-        "stress": "Stress hoger dan in de 28 dagen ervoor",
-        "energy": "Energie lager dan in de 28 dagen ervoor"
-      },
-      "values": "Gem. {{recent}} in plaats van {{baseline}}",
-      "note": "Beschrijft alleen de afwijking van de eigen basislijn van de atleet (laatste 3 dagen tegen de 28 dagen ervoor). Zelfinschatting, geen meting, geen oorzaak."
-    },
-    "copilot": {
-      "title": "Samenvatting en concepten",
-      "sub": "KYDON schrijft concepten, jij verstuurt ze zelf.",
-      "status": "{{current}} actueel, {{review}} te controleren, {{overdue}} te laat, van {{total}} atleten.",
-      "priority_one": "Eerst naar {{count}} atleet kijken.",
-      "priority_other": "Eerst naar {{count}} atleten kijken.",
-      "testDay": "Volgende testdag: {{title}} op {{on}} met {{athletes}} atleten.",
-      "draftsTitle": "Berichtconcepten",
-      "copy": "Kopiëren",
-      "copied": "Gekopieerd",
-      "none": "Geen concepten nodig.",
-      "noName": "Atleet",
-      "draft": {
-        "overdue": "Hoi {{name}}, je volgende meting is al {{days}} dagen aan de beurt. Past een afspraak deze week?",
-        "declining": "Hoi {{name}}, ik zie een dalend verloop in je laatste metingen. Laten we de gegevens samen bekijken.",
-        "thin_data": "Hoi {{name}}, voor een betrouwbare beoordeling ontbreken nog metingen. Zullen we een sessie plannen?",
-        "no_assessment": "Hoi {{name}}, er is nog geen meting van je. Wanneer past een eerste sessie?"
-      }
     }
   },
   "more": {
@@ -3422,20 +3336,6 @@
       "note": "Het doel stel je zelf in. KYDON vergelijkt alleen en oordeelt niet."
     }
   },
-  "phrase": {
-    "button": "Als tekst formuleren",
-    "note": "Geformuleerd door een taalmodel. Alle cijfers komen uit de feiten en zijn gecontroleerd.",
-    "usage": "{{used}} van {{limit}} keer deze maand.",
-    "reason": {
-      "disabled": "Herformuleren staat niet aan.",
-      "unavailable": "Hiervoor zijn een account en verbinding nodig. Het vaste antwoord blijft.",
-      "not_entitled": "Herformuleren hoort bij Pro. Het vaste antwoord blijft.",
-      "limit_reached": "De 30 herformuleringen van deze maand zijn op. Het vaste antwoord blijft.",
-      "rejected": "De tekst haalde de cijfercontrole niet en wordt niet getoond. Het vaste antwoord blijft.",
-      "failed": "Dat is niet gelukt. Het vaste antwoord blijft.",
-      "no_consent": "Zonder je toestemming wordt niets naar het taalmodel gestuurd. Het vaste antwoord blijft."
-    }
-  },
   "weeklyReport": {
     "eyebrow": "Weekrapport",
     "title": "Weekrapport",
@@ -3564,7 +3464,8 @@
     },
     "focus": {
       "title": "Kies een focus",
-      "hint": "Meerdere assen zijn open. KYDON kiest er geen, dat doe jij."
+      "hint": "Meerdere assen zijn open. KYDON kiest er geen, dat doe jij.",
+      "first": "Kies eerst een focus, dan wordt het voorstel gemaakt."
     }
   },
   "block": {
@@ -4058,7 +3959,8 @@
       "block": {
         "name": "Ontwikkelblok",
         "why": "Een tijdelijk blok uit de bibliotheek, daarna opnieuw meten. Er is nog geen tekort aangetoond; controleer of het plan bij je sport past.",
-        "whyGap": "Een blok voor beperkte tijd omdat er een aangetoond gat is bij {{dimension}}. Controleer of het plan bij je sport past en meet daarna opnieuw."
+        "whyGap": "Een blok voor beperkte tijd omdat er een aangetoond gat is bij {{dimension}}. Controleer of het plan bij je sport past en meet daarna opnieuw.",
+        "whySeveral": "Een blok voor beperkte tijd, meet daarna opnieuw. Meerdere assen zijn open: controleer of het plan bij je focus past."
       },
       "external": {
         "name": "Externe begeleiding",
@@ -4752,31 +4654,6 @@
     "restDefault": "Rust: standaard",
     "restN": "{{s}} s rust",
     "pair": "Afwisselen met de vorige oefening"
-  },
-  "aiConsent": {
-    "title": "Toestemming: teksten laten formuleren door een taalmodel",
-    "point": {
-      "what": "Wat wordt verstuurd: alleen de feiten van dit antwoord – vaste trefwoorden en getallen, zoals „verandering +3,2 %, drempel 2,8 %”. Het taalmodel formuleert er een tekst van. KYDON controleert elk getal en toont anders het vaste antwoord.",
-      "notSent": "Wat niet wordt verstuurd: je naam, je e-mailadres, notities, dagboek- en andere vrije tekst, gegevens uit de gezondheidslaag en kenmerken van je account.",
-      "who": "Ontvanger: Anthropic (taalmodel Claude) als verwerker. De verwerking kan in de Verenigde Staten plaatsvinden; de doorgifte berust op standaardcontractbepalingen. De aanbieder gebruikt de gegevens niet om zijn modellen te trainen. KYDON bewaart geen feiten en geen tekst – alleen hoe vaak je de functie deze maand gebruikte, en deze toestemming.",
-      "label": "Teksten van het taalmodel zijn als zodanig gemarkeerd. Het model herformuleert alleen: het beoordeelt niets, stelt geen diagnose en neemt geen trainingsbeslissing.",
-      "voluntary": "Vrijwillig: zonder toestemming werkt KYDON volledig – de antwoorden verschijnen dan als vaste teksten. De rechtsgrond is je toestemming (art. 6, lid 1, onder a AVG)."
-    },
-    "withdraw": "Je kunt je toestemming altijd intrekken in je profiel onder „Gegevens”, met werking voor de toekomst.",
-    "more": "Meer in de privacyverklaring",
-    "age": "Ik ben minstens 16 jaar oud.",
-    "accept": "Toestemming geven en formuleren",
-    "decline": "Niet nu",
-    "failed": "De toestemming kon niet worden opgeslagen. Daarvoor zijn een verbinding en een account nodig. Er is niets verstuurd.",
-    "settingTitle": "Teksten van het taalmodel",
-    "state": {
-      "granted": "Toestemming gegeven. Op verzoek worden feiten naar Anthropic gestuurd om te formuleren.",
-      "withdrawn": "Ingetrokken. Er wordt niets meer verstuurd.",
-      "unset": "Geen toestemming. Er wordt niets verstuurd."
-    },
-    "withdrawButton": "Toestemming intrekken",
-    "grantButton": "Toestemming geven …",
-    "withdrawnLocal": "Op dit apparaat geldt de intrekking meteen. De server ontvangt haar zodra er verbinding is."
   },
   "storage": {
     "newerTitle": "Nieuwere KYDON-versie gevonden",
@@ -5638,7 +5515,8 @@
       "unreviewed_hidden": "Er zijn passende plannen, maar hun regels zijn nog niet gecontroleerd. Ze verschijnen na de controle.",
       "only_advanced": "Passende schema’s zijn er alleen voor gevorderden. KYDON beveelt je er geen aan."
     },
-    "ruleNote": "KYDON-regel, niet wetenschappelijk getoetst: de keuze volgt eigen afspraken, bijvoorbeeld wedstrijdfase vanaf 12 weken voor de datum. Met minder dan een jaar training staat geen plan voor gevorderden bovenaan."
+    "ruleNote": "KYDON-regel, niet wetenschappelijk getoetst: de keuze volgt eigen afspraken, bijvoorbeeld wedstrijdfase vanaf 12 weken voor de datum. Met minder dan een jaar training staat geen plan voor gevorderden bovenaan.",
+    "focusMissed": "Je koos {{dimension}}. ‘{{plan}}’ traint deze as niet gericht."
   },
   "coachMaxAge": {
     "title": "Maximale leeftijd van metingen",
@@ -6327,7 +6205,7 @@
       "model": "Posemodel wordt geladen …",
       "reading": "Beeld voor beeld: {{percent}} %"
     },
-    "modelError": "Het posemodel kon niet worden geladen. Afzet en landing kun je hieronder met de hand zetten.",
+    "modelError": "De automatische herkenning is mislukt. Afzet en landing kun je hieronder met de hand zetten.",
     "settingsTitle": "Test en slow-motionfactor",
     "settingsNote": "Een wijziging rekent opnieuw met dezelfde beelden; je correcties beginnen dan opnieuw.",
     "calib": {
@@ -6836,8 +6714,7 @@
     "literature": {
       "burpee_tai_2022": "Waarde uit de literatuur: 20 vrouwen en mannen op nationaal niveau, gemiddeld 23 jaar, na gewenning.",
       "ift_cheng_2025": "Waarde uit de literatuur: 20 mannelijke universiteitsvoetballers, gemiddeld 19,5 jaar (pilotstudie).",
-      "caution": "Een kleine groep: bij jou kan de grens anders liggen.",
-      "reach_chiwaridzo_2021": "Waarde uit de literatuur: 41 mannelijke schoolrugbyspelers (U19), gemiddeld 17,5 jaar, na gewenning. Niet door een vakdeskundige beoordeeld."
+      "caution": "Een kleine groep: bij jou kan de grens anders liggen."
     },
     "noCause": "De meting zegt niet waarom de waarde is veranderd.",
     "unknown": {
@@ -7478,17 +7355,22 @@
     "development": {
       "basis": "Je laatste meting tegenover je eerste vergelijkbare. Een oordeel komt er alleen als de verandering groter is dan de meetfout. Geen vergelijking met anderen.",
       "chart": "Webdiagram: ontwikkeling per as ten opzichte van de beginwaarde. De waarden staan in de lijst eronder.",
-      "legend": "Binnen: slechter (−) · midden: binnen de meetfout (=) of gemengd (±) · buiten: beter (+). Gearceerd: niet gemeten. Gestippeld: nog geen oordeel.",
+      "legend": "Binnen: alle tests slechter (−) · midden: alle binnen de meetfout (=) · buiten: alle beter (+). Gearceerd: niet gemeten. Gestippeld: geen gezamenlijk oordeel, de cijfers staan in de lijst.",
       "single": "Eén meting: {{value}}. Ontwikkeling zie je vanaf de tweede vergelijkbare meting.",
       "fromTo": "{{from}} → {{to}}",
       "state": {
         "better": "beter",
         "worse": "slechter",
-        "mixed": "gemengd",
+        "mixed": "{{worse}} van {{total}} tests slechter",
         "within_noise": "binnen de meetfout",
         "open": "nog geen oordeel",
-        "missing": "niet gemeten"
-      }
+        "missing": "niet gemeten",
+        "few": "nog maar één meting",
+        "partial": "{{better}} van {{total}} tests beter"
+      },
+      "start": "Nog geen meting. De eerste test laat zien waar je staat, een tweede gelijke test laat je ontwikkeling zien.",
+      "measure": "Een test meten",
+      "repeat": "{{test}} op dezelfde manier herhalen"
     },
     "goal": {
       "basis": "Hoe ver je van je eerste meting bent richting het doel dat je hebt gesteld. Bij meerdere doelen op een as telt het verste.",
@@ -7558,17 +7440,15 @@
         "within_noise": "De verandering sinds je eerste meting ligt nog binnen de variatie.",
         "unknown_error": "Of de verandering sinds je eerste meting meer is dan variatie, valt nog niet te zeggen."
       },
-      "variant": "Je hebt deze test op verschillende manieren gemeten. Je doel geldt per test, niet per manier, daarom meldt KYDON het hier niet als behaald.",
+      "variant": "Je hebt deze test op verschillende manieren uitgevoerd, bijvoorbeeld met een andere last, afstand of meetmethode. Je doel geldt voor de test als geheel, dus KYDON meldt het hier niet als behaald.",
       "almost": "net niet behaald",
       "other_one": "{{count}} anders vastgelegde meting van deze test telt hier niet mee.",
       "other_other": "{{count}} anders vastgelegde metingen van deze test tellen hier niet mee."
     }
   },
   "lever": {
-    "noReference": "Gemeten, maar zonder passende vergelijkingsgroep:",
     "requirementOf": "{{value}} van 1",
-    "requirementSource": "Vastgesteld door KYDON, zonder studiebron",
-    "noneRanked": "Geen as van je discipline is ingeschaald, daarom is er geen volgorde."
+    "requirementSource": "Vastgesteld door KYDON, zonder studiebron"
   },
   "competition": {
     "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: De testmomenten 12, 6 en 2 weken voor de wedstrijd zijn een voorstel."

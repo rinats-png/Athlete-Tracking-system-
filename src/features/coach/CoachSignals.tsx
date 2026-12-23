@@ -74,6 +74,9 @@ export function CoachSignals() {
                     <span className="block text-[12px] text-ink-secondary">
                       {t('coachDash.signals.newcomer', { days: n.daysSinceFirst, results: n.results, covered: n.axesCovered, total: n.axesTotal })}
                     </span>
+                    {n.axesUnrated > 0 && (
+                      <span className="block text-[12px] text-ink-secondary">{t('overview.unrated', { count: n.axesUnrated })}</span>
+                    )}
                     {n.comparedAxisIds.length > 0 && (
                       <span className="block text-[12px] text-ink-secondary">
                         {t('coachDash.signals.compared', { axes: n.comparedAxisIds.map((id) => axisLabel(id, t, locale)).join(', ') })}

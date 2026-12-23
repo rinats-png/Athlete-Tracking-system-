@@ -2,7 +2,7 @@ import type { GaitPoint } from '@/domain/gait'
 import { JUMP_MAX_FRAMES } from '@/domain/jump'
 import type { VideoPoseDetector } from '@/lib/pose'
 import { eachFrame, frameAt, type VideoHandle } from '@/lib/videoFrames'
-import { detectOrDiscard, detectorClock } from '@/lib/videoPose'
+import { DetectionFailed, detectOrDiscard, detectorClock } from '@/lib/videoPose'
 
 /**
  * Ablauf der Sprungauswertung (R12.12): jedes Bild des Videos lesen
@@ -27,6 +27,10 @@ export interface JumpRead {
   dropped: number
   /** Nach `JUMP_MAX_FRAMES` Bildern abgebrochen. */
   truncated: boolean
+  /** Das Lesen endete vor dem Ende des Videos. */
+  early: boolean
+  /** Die Erkennung fiel unterwegs aus: alle Körperpunkte sind verworfen, die Bilder bleiben für die Handmarkierung. */
+  poseFailed: boolean
   width: number
   height: number
 }
@@ -37,7 +41,7 @@ export async function readJump(
   detector: VideoPoseDetector | null,
   opts: { signal?: AbortSignal; onProgress?: (fraction: number) => void } = {},
 ): Promise<JumpRead | null> {
-  const out: JumpRead = { t: [], frames: [], timing: 'frame', dropped: 0, truncated: false, width: h.width, height: h.height }
+  const out: JumpRead = { t: [], frames: [], timing: 'frame', dropped: 0, truncated: false, early: false, poseFailed: false, width: h.width, height: h.height }
   const stop = new AbortController()
   // Abbruch von außen weiterreichen — und den Horcher danach wieder abmelden: das Signal
   // lebt länger als dieses Lesen und hielte sonst Video und Ergebnis fest (R12.16 V7).
@@ -57,7 +61,17 @@ export async function readJump(
         const ms = t * 1000
         if (!(ms > lastMs)) return
         lastMs = ms
-        const pts = detector && clock ? detectOrDiscard(detector, h.video, clock(ms)) : null
+        let pts: ReturnType<VideoPoseDetector['detect']> = null
+        if (detector && clock && !out.poseFailed) {
+          try {
+            pts = detectOrDiscard(detector, h.video, clock(ms))
+          } catch (e) {
+            if (!(e instanceof DetectionFailed)) throw e
+            // Ein Sprung bis zur Hälfte erkannt wäre ein falscher: ganz oder gar nicht.
+            out.poseFailed = true
+            out.frames.fill(null)
+          }
+        }
         out.t.push(t)
         out.frames.push(pts ? pts.map((p) => ({ x: p.x * h.width, y: p.y * h.height, v: p.visibility })) : null)
         if (out.t.length >= JUMP_MAX_FRAMES) {
@@ -70,6 +84,7 @@ export async function readJump(
     if (opts.signal?.aborted) return null
     out.timing = read.method === 'seek' ? 'seek' : 'frame'
     out.dropped = read.dropped
+    out.early = read.early
     return out
   } finally {
     opts.signal?.removeEventListener('abort', forward)

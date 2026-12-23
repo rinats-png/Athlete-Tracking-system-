@@ -10,6 +10,8 @@
  * Es ist die Buchführung über die eigene Beleglage.
  */
 
+import { isMetricShown } from '@/domain/retiredMetrics'
+
 export type FormulaSource = 'published' | 'provisional'
 
 export interface FormulaEntry {
@@ -71,7 +73,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'provisional',
     formula: 'Mittel aus Griffkraft je Körpergewicht und Haltezeit, je auf 0–100 skaliert',
     reference: null,
-    note: 'Zu ersetzen durch eine belegte Kombination aus Maximalkraft und Ausdauer der Griffmuskulatur, idealerweise mit sportartspezifischen Referenzwerten für Griffkampfsportarten.',
+    note: 'Ausgeblendet: Die Streckung auf 0–100 hat keine Quelle. Einen veröffentlichten Ersatz gibt es nicht; Griffkraft und Haltezeit stehen getrennt da (docs/forschung/punktwerte).',
   },
   {
     metricKey: 'fight_endurance_score',
@@ -85,21 +87,21 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'provisional',
     formula: 'Verhältnis der Wettkampfpace zur geschätzten Schwellenpace, auf 0–100 skaliert',
     reference: null,
-    note: 'Echte Laufökonomie ist der Sauerstoffverbrauch bei submaximaler Geschwindigkeit und braucht eine Spiroergometrie. Diese Näherung ersetzt sie nicht und ist entsprechend gekennzeichnet.',
+    note: 'Echte Laufökonomie ist der Sauerstoffverbrauch bei submaximaler Geschwindigkeit und braucht eine Spiroergometrie. Ausgeblendet: Dieses Verhältnis misst sie nicht, und die Streckung auf 0–100 hat keine Quelle.',
   },
   {
     metricKey: 'bike_threshold_score',
     source: 'provisional',
     formula: 'FTP je Körpergewicht, auf 0–100 skaliert',
     reference: null,
-    note: 'W/kg an der Schwelle ist etabliert; die Skalierung auf 0–100 ist eine Festlegung dieser App und braucht ein belegtes Referenzkollektiv.',
+    note: 'W/kg an der Schwelle ist etabliert; die Skalierung auf 0–100 ist eine Festlegung dieser App ohne Quelle. Ausgeblendet; Watt und Watt je Kilogramm bleiben sichtbar.',
   },
   {
     metricKey: 'swim_technique_score',
     source: 'provisional',
-    formula: 'Aus Zuglänge und Geschwindigkeit gebildeter Wirkungsgrad, auf 0–100 skaliert',
+    formula: 'Zuglänge × Geschwindigkeit (Stroke Index), auf 0–100 skaliert',
     reference: null,
-    note: 'Zu ersetzen durch einen belegten Schwimmwirkungsgrad. Zuglänge und Geschwindigkeit sind Rohwerte, ihre Verrechnung zu einem Technikwert ist hier gesetzt.',
+    note: 'Ausgeblendet: Die Skalierung hat keine Quelle, und das Produkt steigt schon mit dem Tempo. Kein Wirkungsgrad und kein Urteil über die Technik.',
   },
   {
     metricKey: 'fatigue_index_percent',
@@ -251,9 +253,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'run_volume_jump',
     source: 'provisional',
-    formula: 'Jüngste abgeschlossene Woche ab 30 km mehr als 30 % über dem Schnitt der vier Wochen davor',
+    formula: 'Jüngste abgeschlossene Woche ab 30 km mehr als 30 % über dem Schnitt der gezählten unter den vier Wochen davor',
     reference: null,
-    note: 'Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747. Explorative Kohorte mit Laufanfängern: über 30 % Steigerung ging mit mehr umfangsbedingten Verletzungen einher (HR 1,59; 95-%-KI 0,96–2,66, nicht signifikant). Vergleichsbasis vier Wochen und die 30-km-Untergrenze sind Festlegungen dieser App. Hinweis, kein Risikowert.',
+    note: 'Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747. Explorative Kohorte mit Laufanfängern: über 30 % Steigerung ging mit mehr umfangsbedingten Verletzungen einher (HR 1,59; 95-%-KI 0,96–2,66, nicht signifikant). Eine Vorwoche zählt mit mindestens einem eingetragenen Lauf oder mit sieben belegten Tagen, die erste Woche nur bei Beginn am Montag, und die Woche direkt davor muss zählen. Diese Vergleichsregeln und die 30-km-Untergrenze sind Festlegungen dieser App. Hinweis, kein Risikowert.',
   },
   {
     metricKey: 'run_taper_projection',
@@ -400,9 +402,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
 
 export const FORMULA_BY_METRIC = new Map(FORMULA_REGISTRY.map((f) => [f.metricKey, f]))
 
-/** Alle Kennzahlen, deren Formel noch durch eine belegte zu ersetzen ist. */
+/** Alle gezeigten Kennzahlen, deren Formel noch durch eine belegte zu ersetzen ist. */
 export function provisionalFormulas(): FormulaEntry[] {
-  return FORMULA_REGISTRY.filter((f) => f.source === 'provisional')
+  return FORMULA_REGISTRY.filter((f) => f.source === 'provisional' && isMetricShown(f.metricKey))
 }
 
 export function formulaFor(metricKey: string): FormulaEntry | undefined {

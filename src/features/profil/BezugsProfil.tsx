@@ -26,7 +26,7 @@ export function BezugsProfil({ className }: { className?: string }) {
   const results = data.results.filter((r) => r.score != null)
   const compare = radarProfile(results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile))
   const [chosen, setChosen] = useState<Bezug | null>(null)
-  const bezug = chosen ?? (compare.some((a) => a.score != null) || results.length === 0 ? 'population' : 'development')
+  const bezug = chosen ?? (compare.some((a) => a.score != null) ? 'population' : 'development')
 
   return (
     <Panel className={className} data-testid="bezugs-profil">

@@ -207,7 +207,6 @@
     "presentOf": "{{present}} of {{total}} taking part",
     "tooMany": "At most {{max}} participants per test day.",
     "title": "Test day",
-    "plural": "Test days",
     "intro": "One session, several athletes, several stations. The app splits the groups and says who is where, when.",
     "new": "Create test day",
     "none": "No test day is planned.",
@@ -595,7 +594,6 @@
     "sortedBy": "Whoever needs attention comes first.",
     "filterAttention": "Flagged only",
     "noneFlagged": "Nobody is flagged right now.",
-    "name": "Name",
     "lastAssessment": "Last assessment",
     "attention": "Flag",
     "results_one": "{{count}} measurement",
@@ -608,8 +606,6 @@
       "no_assessment": "No measurement yet"
     },
     "method": "The trend is a majority decision across the tests for which one can be computed at all — deliberately not a mean of slopes, because percent per 30 days cannot be meaningfully averaged across different tests. “Needs attention” is not a judgement of the person but a pointer to one of the stated reasons. A test only counts if its change exceeds the athlete’s own measurement error.",
-    "emptyTitle": "No athletes yet",
-    "emptyBody": "Tap “Add athlete” in the coach area. A name is enough.",
     "soloTitle": "Coach mode is off",
     "soloBody": "This area shows several coached athletes side by side. In solo mode it would be a table with exactly one row — the dashboard says that better.",
     "switchMode": "Change mode",
@@ -1865,7 +1861,8 @@
       "sessions_below_band": "At least two sessions with an entry were below the lower limit.",
       "gi_repeated": "At least two sessions with symptoms of 2 or 3 out of 3.",
       "two_weeks_below_band": "Two weeks in a row below the band.",
-      "two_weeks_above_band": "Two weeks in a row above the band."
+      "two_weeks_above_band": "Two weeks in a row above the band.",
+      "pr_noise_unknown": "Whether the new personal best exceeds the measurement variation is not yet known."
     },
     "rule": {
       "version": "Rule {{rule}}, version {{version}}",
@@ -2524,7 +2521,7 @@
     },
     "error": {
       "unreadable": "The video could not be read.",
-      "model": "The detection could not be loaded.",
+      "model": "Detection failed. Please try again.",
       "no_person": "No person was detected in the video.",
       "too_few_frames": "Too few frames with a detected person.",
       "no_motion": "No running movement detected.",
@@ -2830,7 +2827,7 @@
         "evidenced": "Backed by your data",
         "hint": "A hint, not a diagnosis"
       },
-      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning. It also needs two completed weeks of data; the comparison is with the average of up to four weeks before.",
+      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning. It also needs two completed weeks of data. The comparison is with the average of the counted weeks among the four before (logged runs or recorded rest); the week directly before must count.",
       "period": "Period",
       "sourceNote": "All values are calculated from your imported sessions on this device.",
       "form": {
@@ -2971,7 +2968,7 @@
       "volume_jump": {
         "lead": "Your volume",
         "accent": "jumped",
-        "text": "Last week was {{pct}} percent above the average before it: {{km}} km. KYDON rule, not scientifically reviewed: After a jump like this, watch more closely for complaints."
+        "text": "Last week was {{pct}} percent above the average before it: {{km}} km. Comparison weeks with logged runs or recorded rest: {{weeks}}. KYDON rule, not scientifically reviewed: After a jump like this, watch more closely for complaints."
       },
       "hard_too_hard": {
         "lead": "Hard sessions sit",
@@ -3050,89 +3047,6 @@
       "no_time": "no timestamps, so the duration cannot be determined",
       "out_of_range": "implausible start time (before 2000 or in the future)",
       "unsafe_xml": "contains declarations that are not read for security reasons"
-    }
-  },
-  "coachToday": {
-    "eyebrow": "Team overview",
-    "title": "Today",
-    "week": "Week {{from}} to {{to}}",
-    "status": {
-      "title": "Team status",
-      "athletes_one": "{{count}} athlete",
-      "athletes_other": "{{count}} athletes",
-      "current": "Up to date",
-      "review": "To review",
-      "overdue": "Overdue",
-      "note": "The three groups only describe the data: when someone was last measured and whether a trend or the data basis should be reviewed. They are not a judgement of a person."
-    },
-    "priority": {
-      "title": "Look at first",
-      "flagged_one": "{{count}} flagged",
-      "flagged_other": "{{count}} flagged",
-      "all": "All athletes",
-      "none": "Nobody needs a data review this week."
-    },
-    "reason": {
-      "declining": "Trend falling across several tests",
-      "overdue": "Measurement overdue",
-      "overdueDays": "Measurement overdue for {{days}} days",
-      "thin_data": "Data still thin",
-      "no_assessment": "No measurement yet"
-    },
-    "matrix": {
-      "title": "Team heatmap",
-      "sub": "Percentile per axis, darker means higher",
-      "open": "Open heatmap",
-      "noData": "no data"
-    },
-    "testDay": {
-      "title": "Next test day",
-      "body": "{{athletes}} athletes · {{stations}} stations",
-      "open": "Open test day",
-      "none": "No test day planned."
-    },
-    "pattern": {
-      "title": "Pattern in the team",
-      "body": "For {{open}} of {{covered}} athletes, “{{axis}}” is below the discipline's requirement. That is an observation about the group, not a cause.",
-      "none": "No pattern: no axis where at least 4 athletes and half of those rated are below the requirement."
-    },
-    "actions": {
-      "title": "Quick access",
-      "testDay": "Plan test day",
-      "review": "Review athletes",
-      "report": "Group report"
-    },
-    "checkins": {
-      "title": "Check-ins this week",
-      "count": "{{done}} of {{total}} athletes",
-      "none": "No check-ins this week yet.",
-      "noneFlagged": "Nobody deviates from their own baseline.",
-      "dev": {
-        "soreness": "Soreness higher than in the 28 days before",
-        "stress": "Stress higher than in the 28 days before",
-        "energy": "Energy lower than in the 28 days before"
-      },
-      "values": "Avg {{recent}} instead of {{baseline}}",
-      "note": "Describes only the deviation from the athlete's own baseline (last 3 days against the 28 days before). Self-assessment, not a measurement, no cause."
-    },
-    "copilot": {
-      "title": "Summary and drafts",
-      "sub": "KYDON writes drafts, you send them yourself.",
-      "status": "{{current}} current, {{review}} to review, {{overdue}} overdue, out of {{total}} athletes.",
-      "priority_one": "Look at {{count}} athlete first.",
-      "priority_other": "Look at {{count}} athletes first.",
-      "testDay": "Next test day: {{title}} on {{on}} with {{athletes}} athletes.",
-      "draftsTitle": "Message drafts",
-      "copy": "Copy",
-      "copied": "Copied",
-      "none": "No drafts needed.",
-      "noName": "Athlete",
-      "draft": {
-        "overdue": "Hi {{name}}, your next measurement has been due for {{days}} days. Does an appointment this week suit you?",
-        "declining": "Hi {{name}}, I see a declining trend in your latest measurements. Let's look at the data together.",
-        "thin_data": "Hi {{name}}, a reliable assessment still needs more measurements. Shall we plan a session?",
-        "no_assessment": "Hi {{name}}, there is no measurement of you yet. When would a first session suit you?"
-      }
     }
   },
   "more": {
@@ -3422,20 +3336,6 @@
       "note": "You set the target yourself. KYDON only compares and does not judge."
     }
   },
-  "phrase": {
-    "button": "Phrase as text",
-    "note": "Phrased by a language model. All numbers come from the facts and were checked.",
-    "usage": "{{used}} of {{limit}} calls this month.",
-    "reason": {
-      "disabled": "Rephrasing is not switched on.",
-      "unavailable": "This needs an account and a connection. The fixed answer stays.",
-      "not_entitled": "Rephrasing is part of Pro. The fixed answer stays.",
-      "limit_reached": "The 30 rephrasings of this month are used up. The fixed answer stays.",
-      "rejected": "The text failed the number check and is not shown. The fixed answer stays.",
-      "failed": "That did not work. The fixed answer stays.",
-      "no_consent": "Without your consent nothing is sent to the language model. The fixed answer stays."
-    }
-  },
   "weeklyReport": {
     "eyebrow": "Weekly report",
     "title": "Weekly report",
@@ -3564,7 +3464,8 @@
     },
     "focus": {
       "title": "Choose a focus",
-      "hint": "Several axes are open. KYDON does not pick one of them, you decide."
+      "hint": "Several axes are open. KYDON does not pick one of them, you decide.",
+      "first": "Choose a focus first, then the suggestion is built."
     }
   },
   "block": {
@@ -4058,7 +3959,8 @@
       "block": {
         "name": "Development block",
         "why": "A time-limited block from the library, then measure again. No gap is established yet; check that the plan fits your sport.",
-        "whyGap": "A time-limited block because there is an evidenced gap in {{dimension}}. Check whether the plan suits your sport, then measure again."
+        "whyGap": "A time-limited block because there is an evidenced gap in {{dimension}}. Check whether the plan suits your sport, then measure again.",
+        "whySeveral": "A time-limited block, then measure again. Several axes are open: check whether the plan matches your focus."
       },
       "external": {
         "name": "Outside coaching",
@@ -4752,31 +4654,6 @@
     "restDefault": "Rest: default",
     "restN": "{{s}} s rest",
     "pair": "Alternate with the exercise before"
-  },
-  "aiConsent": {
-    "title": "Consent: have texts phrased by a language model",
-    "point": {
-      "what": "What is sent: only the facts of this answer – fixed keywords and numbers, such as “change +3.2 %, threshold 2.8 %”. The language model phrases a text from them. KYDON checks every number in it and otherwise shows the fixed answer.",
-      "notSent": "What is not sent: your name, your email address, notes, diary and other free text, data from the health layer and identifiers of your account.",
-      "who": "Recipient: Anthropic (language model Claude) as processor. Processing may take place in the United States; the transfer relies on standard contractual clauses. The provider does not use the data to train its models. KYDON stores neither facts nor text – only how often you used the feature this month, and this consent.",
-      "label": "Texts from the language model are labelled as such. The model only rephrases: it evaluates nothing, makes no diagnosis and takes no training decision.",
-      "voluntary": "Voluntary: without consent KYDON works in full – answers then appear as fixed texts. The legal basis is your consent (Art. 6(1)(a) GDPR)."
-    },
-    "withdraw": "You can withdraw your consent at any time in your profile under “Data”, with effect for the future.",
-    "more": "More in the privacy policy",
-    "age": "I am at least 16 years old.",
-    "accept": "Consent and phrase",
-    "decline": "Not now",
-    "failed": "Your consent could not be saved. This needs a connection and an account. Nothing was sent.",
-    "settingTitle": "Texts from the language model",
-    "state": {
-      "granted": "Consent given. On tap, facts are sent to Anthropic to be phrased.",
-      "withdrawn": "Withdrawn. Nothing is sent any more.",
-      "unset": "No consent. Nothing is sent."
-    },
-    "withdrawButton": "Withdraw consent",
-    "grantButton": "Give consent …",
-    "withdrawnLocal": "On this device the withdrawal applies at once. The server receives it as soon as there is a connection."
   },
   "storage": {
     "newerTitle": "Newer KYDON version detected",
@@ -5638,7 +5515,8 @@
       "unreviewed_hidden": "Matching plans exist, but their rules have not been reviewed yet. They will appear after review.",
       "only_advanced": "The matching plans are for advanced athletes only. KYDON does not recommend any of them to you."
     },
-    "ruleNote": "KYDON rule, not scientifically reviewed: the selection follows our own settings, for example competition phase from 12 weeks before the date. With less than one year of training, no advanced plan is ranked first."
+    "ruleNote": "KYDON rule, not scientifically reviewed: the selection follows our own settings, for example competition phase from 12 weeks before the date. With less than one year of training, no advanced plan is ranked first.",
+    "focusMissed": "You chose {{dimension}}. “{{plan}}” does not train this axis specifically."
   },
   "coachMaxAge": {
     "title": "Maximum age of measurements",
@@ -6327,7 +6205,7 @@
       "model": "Loading pose model …",
       "reading": "Frame by frame: {{percent}} %"
     },
-    "modelError": "The pose model could not be loaded. You can set take-off and landing by hand below.",
+    "modelError": "Automatic detection failed. You can set take-off and landing by hand below.",
     "settingsTitle": "Test and slow-motion factor",
     "settingsNote": "A change recalculates from the same frames; your corrections then start over.",
     "calib": {
@@ -6836,8 +6714,7 @@
     "literature": {
       "burpee_tai_2022": "Value from the literature: 20 women and men competing at national level, 23 years old on average, after familiarisation.",
       "ift_cheng_2025": "Value from the literature: 20 male university football players, 19.5 years old on average (pilot study).",
-      "caution": "A small group: your limit may differ.",
-      "reach_chiwaridzo_2021": "Value from the literature: 41 male school rugby players (U19), 17.5 years old on average, after familiarisation. Not reviewed by a human expert."
+      "caution": "A small group: your limit may differ."
     },
     "noCause": "The measurement does not say why the value changed.",
     "unknown": {
@@ -7478,17 +7355,22 @@
     "development": {
       "basis": "Your latest measurement against your first comparable one. A verdict is given only when the change is larger than the measurement error. No comparison with others.",
       "chart": "Web chart: progress per axis against the starting value. Values are listed below.",
-      "legend": "Inner: worse (−) · middle: within error (=) or mixed (±) · outer: better (+). Hatched: not measured. Dotted: no verdict yet.",
+      "legend": "Inner: all tests worse (−) · middle: all within measurement error (=) · outer: all better (+). Hatched: not measured. Dotted: no joint statement, the list gives the figures.",
       "single": "One measurement: {{value}}. Progress shows from the second comparable measurement.",
       "fromTo": "{{from}} → {{to}}",
       "state": {
         "better": "better",
         "worse": "worse",
-        "mixed": "mixed",
+        "mixed": "{{worse}} of {{total}} tests worse",
         "within_noise": "within error",
         "open": "no verdict yet",
-        "missing": "not measured"
-      }
+        "missing": "not measured",
+        "few": "one measurement so far",
+        "partial": "{{better}} of {{total}} tests better"
+      },
+      "start": "No measurement yet. Your first test shows where you stand, a second identical one shows your development.",
+      "measure": "Measure a test",
+      "repeat": "Repeat {{test}} the same way"
     },
     "goal": {
       "basis": "How far you have come from your first measurement towards the goal you set. With several goals on one axis, the furthest one counts.",
@@ -7558,17 +7440,15 @@
         "within_noise": "The change since your first measurement is still within the variation.",
         "unknown_error": "It cannot be said yet whether the change since your first measurement is more than variation."
       },
-      "variant": "You have measured this test in different ways. Your goal applies per test, not per way, so KYDON does not report it as reached here.",
+      "variant": "You performed this test in different ways, for example with another load, distance or measuring method. Your goal applies to the test as a whole, so KYDON does not check it off here.",
       "almost": "just short",
       "other_one": "{{count}} measurement of this test recorded differently does not count here.",
       "other_other": "{{count}} measurements of this test recorded differently do not count here."
     }
   },
   "lever": {
-    "noReference": "Measured, but without a matching comparison group:",
     "requirementOf": "{{value}} of 1",
-    "requirementSource": "Set by KYDON, no study source",
-    "noneRanked": "No axis of your discipline has a placement, so there is no order."
+    "requirementSource": "Set by KYDON, no study source"
   },
   "competition": {
     "houseRule": "KYDON rule, not scientifically reviewed: The test dates 12, 6 and 2 weeks before the competition are a suggestion."

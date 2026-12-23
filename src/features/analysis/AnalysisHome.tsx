@@ -1,5 +1,6 @@
+import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { AxisFocusText, axisFocusTitle } from '@/features/overview/AxisFocusText'
-import { axisFocus, comparableAxes, strengths } from '@/domain/insights'
+import { axisFocus, shownStrengths as strengthsToShow } from '@/domain/insights'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -12,7 +13,7 @@ import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { RatingWord } from '@/features/shared/RatingScale'
 import { ScoreSummary } from '@/features/shared/ScoreSummary'
-import { performanceScore } from '@/domain/performanceScore'
+import { performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, disciplineIdsOf } from '@/features/shared/profileContext'
@@ -49,7 +50,6 @@ export function AnalysisHome() {
   const sports = disciplineIdsOf(profile).map((id) => disciplineById(id)).filter((d): d is NonNullable<typeof d> => d != null)
 
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
-  const strong = useMemo(() => strengths(axes, data.results), [axes, data.results])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
   const suggestion = useMemo(
     () =>
@@ -90,18 +90,27 @@ export function AnalysisHome() {
     )
   }
 
+  const unrated = unratedAxesBlocking(axes, 1)
   const focus = axisFocus(axes, data.results)
-  const shownStrengths = strong.length > 0 ? strong.slice(0, 3) : comparableAxes(axes).slice(0, 2)
+  const shownStrengths = strengthsToShow(axes, data.results)
 
   return (
     <>
       <ScreenHeader eyebrow={t('analysisHome.eyebrow')} title={t('analysisHome.title')} intro={t('analysisHome.intro')} />
       <AnalysisTabs active="profile" />
 
-      {/* Ein Blickfang: der niedrigste Stand. Darunter Stärken und Empfehlung. */}
-      <section className="panel mb-3 p-[18px]" data-testid="analysis-potential">
-        <h2 className="eyebrow">{t(axisFocusTitle(focus))}</h2>
-        <AxisFocusText focus={focus} size="mt-1.5 text-[27px] leading-[1.15] tracking-[-0.02em] text-ink" />
+      {/*
+       * Analyse-Muster der Vorlage (63461, kleines Bild «Analyse»): genau ein
+       * Blickfang — das grösste Potenzial als breite Glasfläche mit ruhiger
+       * Welle am Fuss (Dekoration, keine Zeitreihe). Darunter Stärken und
+       * Empfehlung als ruhige Flächen mit geraden Leselinien.
+       */}
+      <section className="k-glass relative mb-3 overflow-hidden px-5 pt-4 pb-12" data-testid="analysis-potential">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%]"><KydonCurve type="week" /></div>
+        <h2 className="relative text-[14px] font-medium text-ink-secondary">{t(axisFocusTitle(focus))}</h2>
+        <div className="relative">
+          <AxisFocusText focus={focus} unrated={unrated} size="mt-1.5 text-[27px] leading-[1.15] tracking-[-0.02em] text-ink" />
+        </div>
       </section>
 
       <Schwerpunkte className="mb-3" />
@@ -116,7 +125,7 @@ export function AnalysisHome() {
                 <RatingWord level={ratingFromPercentile(f.score)} />
               </li>
             ))}
-            {shownStrengths.length === 0 && <li className="px-4 py-3 text-[13px] text-ink-secondary">{t('overview.noStrengths')}</li>}
+            {shownStrengths.length === 0 && <li className="px-4 py-3 text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('overview.noStrengths')}</li>}
           </ul>
         </Panel>
         <Panel float>

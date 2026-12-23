@@ -323,14 +323,18 @@ export interface WeekRow {
   closed: boolean
   /** Falsch für Wochen vor der ersten Einheit: unbekannt, nicht «0 km». */
   recorded?: boolean
+  /** Falsch, wenn die Woche als Vergleich nicht taugt (weeklyVolume). */
+  counted?: boolean
 }
 
 /**
  * 52 abgeschlossene Wochen (Mo–So) plus die laufende; Läufe = Lauf und Trail.
- * Der Bestand beginnt mit der Woche der ersten Einheit (jede Sportart). Leere
- * Wochen danach sind echte Pausen und zählen als 0.
+ * Der Bestand beginnt mit der Woche der ersten Einheit (jede Sportart).
+ * Als Vergleich zählt eine Woche mit mindestens einem Lauf oder mit sieben
+ * belegten Tagen (`known`: Aktivität oder Ruhetag); eine Lücke ist keine Ruhe.
+ * Die erste Woche zählt nur, wenn der Bestand montags beginnt.
  */
-export function weeklyVolume(acts: StoredActivity[], today: string): WeekRow[] {
+export function weeklyVolume(acts: StoredActivity[], today: string, known: ReadonlySet<string> = new Set()): WeekRow[] {
   const cur = weekStart(today)
   const rows: WeekRow[] = []
   const first = acts.reduce<string | null>((m, a) => (m == null || a.day < m ? a.day : m), null)
@@ -348,14 +352,20 @@ export function weeklyVolume(acts: StoredActivity[], today: string): WeekRow[] {
       rows[i].runs += 1
     }
   }
+  for (const r of rows) {
+    const full = r.recorded && !(r.start === since && first !== since)
+    r.counted = full && (r.runs > 0 || Array.from({ length: 7 }, (_, d) => shiftDay(r.start, d)).every((d) => known.has(d)))
+  }
   return rows
 }
 
+const counts = (w: WeekRow) => w.recorded !== false && w.counted !== false
+
 /**
  * Sprung: jüngste abgeschlossene Woche ab 30 km, mehr als 30 % über dem
- * Schnitt der bekannten Wochen davor (höchstens vier). Schon ab zwei
- * abgeschlossenen Wochen im Bestand, damit eine echte Warnung bei kurzem
- * Bestand nicht verloren geht; das Wochenziel bleibt bei vier.
+ * Schnitt der zählenden unter den vier Wochen davor. Die Woche direkt davor
+ * muss zählen; eine reicht, damit eine echte Warnung bei kurzem Bestand nicht
+ * verloren geht (Festlegung der App). Das Wochenziel braucht vier.
  *
  * Die 30 % stammen aus Nielsen et al. (2014), J Orthop Sports Phys Ther
  * 44(10):739–747, PMID 25155475: Laufanfänger mit mehr als 30 % Steigerung
@@ -365,18 +375,19 @@ export function weeklyVolume(acts: StoredActivity[], today: string): WeekRow[] {
  * Mindestmenge von 30 km sind Festlegungen dieser App. Ein Hinweis zum
  * Hinschauen, kein Grenzwert für Verletzungsrisiko.
  */
-export function volumeJump(weeks: WeekRow[]): { start: string; km: number; pct: number } | null {
+export function volumeJump(weeks: WeekRow[]): { start: string; km: number; pct: number; weeks: number } | null {
   const closed = weeks.filter((w) => w.closed && w.recorded !== false)
-  if (closed.length < 2) return null
+  if (closed.length < 2 || !counts(closed[closed.length - 2])) return null
   const last = closed[closed.length - 1]
-  const avg = mean(closed.slice(-5, -1).map((w) => w.km))
-  return last.km >= 30 && avg > 0 && last.km > avg * 1.3 ? { start: last.start, km: last.km, pct: Math.round((last.km / avg - 1) * 100) } : null
+  const before = closed.slice(-5, -1).filter(counts)
+  const avg = mean(before.map((w) => w.km))
+  return last.km >= 30 && avg > 0 && last.km > avg * 1.3 ? { start: last.start, km: last.km, pct: Math.round((last.km / avg - 1) * 100), weeks: before.length } : null
 }
 
-/** Wochenziel abgeleitet: Schnitt der letzten vier abgeschlossenen Wochen. */
+/** Wochenziel abgeleitet: Schnitt der letzten vier abgeschlossenen Wochen, alle vier zählend. */
 export function derivedWeeklyGoal(weeks: WeekRow[]): number | null {
   const closed = weeks.filter((w) => w.closed && w.recorded !== false).slice(-4)
-  return closed.length === 4 ? mean(closed.map((w) => w.km)) : null
+  return closed.length === 4 && closed.every(counts) ? mean(closed.map((w) => w.km)) : null
 }
 
 export interface Consistency {
@@ -683,7 +694,7 @@ export interface RunMetrics {
 
 /** `restHr` fehlt: 50 und als «angenommen» gekennzeichnet. */
 /** `riegelExponent`: Exponent der Gruppe (`riegel.ts`); fehlt er, die Näherung 1,06. */
-export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number } = {}): RunMetrics | null {
+export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number; /** Belegte Ruhetage aus dem Tagebuch. */ restDays?: ReadonlySet<string> } = {}): RunMetrics | null {
   const today = todayOf(acts)
   if (!today) return null
   // 50 = KYDON-Annahme ohne Profilwert; sie geht in Belastung, Form und den Befund `overload` ein.
@@ -693,6 +704,8 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
   const pred = predictions(acts, today, opts.riegelExponent)
   const marathon = pred?.list.find((p) => p.key === 'marathon')
   const marathonPace = marathon ? marathon.vdotTime / 42.195 : null
+  // Belegt ist ein Tag mit Aktivität oder dokumentierter Ruhe.
+  const volume = weeklyVolume(acts, today, new Set([...acts.map((a) => a.day), ...(opts.restDays ?? [])]))
   return {
     today,
     restHr,
@@ -709,8 +722,8 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     acuteChronic: series ? acuteChronic(series) : null,
     monotony: series ? monotony(series) : null,
     weeks: weeklyVolume(acts, today),
-    jump: volumeJump(weeklyVolume(acts, today)),
-    weeklyGoal: derivedWeeklyGoal(weeklyVolume(acts, today)),
+    jump: volumeJump(volume),
+    weeklyGoal: derivedWeeklyGoal(volume),
     consistency: consistency(acts, today),
     predictions: pred,
     // KYDON-Regel: angezeigt wird nur `fast` (70 % des VDOT) als Obergrenze für lockere Läufe; angelehnt an

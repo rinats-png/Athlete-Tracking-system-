@@ -88,20 +88,4 @@ export const PUBLISHED_ERRORS: PublishedError[] = [
     group: { sex: 'male', ageMin: 17, ageMax: 22, levels: null, disciplineIds: ['football'] },
     source: { title: 'Cheng et al. 2025, Front Physiol', doi: '10.3389/fphys.2025.1668250', license: 'CC BY 4.0' },
   },
-  {
-    // SEM 0,97 cm, gedruckt; 17,5 ± 0,9 Jahre, Abstand 7 Tage, gleicher Prüfer, zwei Sitzungen zur Eingewöhnung.
-    // Schulliga U19 in Simbabwe: keine Stufe der App entspricht dem, deshalb steht das Niveau im Text statt in `levels`.
-    // Quelle: bester von zwei Versuchen, App: von drei. Das Mehr an Versuchen macht die Grenze eher zu weit als zu eng.
-    id: 'reach_chiwaridzo_2021',
-    testSlug: 'vertical_jump_reach',
-    sem: 0.97,
-    review: 'zweitgelesen_mit_auflage',
-    expertReviewed: false,
-    sample: 41,
-    retestDays: [7, 7],
-    minEarlier: 2,
-    procedure: { method: 'reach_height', variant: { takeOff: 1 }, bestOf: 2 },
-    group: { sex: 'male', ageMin: 16, ageMax: 18, levels: null, disciplineIds: ['rugby'] },
-    source: { title: 'Chiwaridzo et al. 2021, S Afr J Sports Med', doi: '10.17159/2078-516x/2021/v33i1a12220', license: 'CC BY 4.0' },
-  },
 ]

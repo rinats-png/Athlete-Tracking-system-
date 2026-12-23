@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { openDemo } from './helpers'
 import { bucketOf, coachToday, weekOf } from '../src/domain/coachToday'
@@ -15,6 +16,17 @@ const athlete = (id: string, over: Partial<StoredAthlete> = {}): StoredAthlete =
 }
 
 test.describe('Fachlogik', () => {
+  // «Heute» des Trainers lädt ohne Zusatzwörterbuch: Fehlt ein Text im Hauptwörterbuch, steht sein Schlüssel am Bildschirm.
+  test('jeder Text der Trainer-Startseite steht im Hauptwörterbuch, 8 Sprachen', () => {
+    const keys = [...readFileSync('src/features/coach/CoachToday.tsx', 'utf8').matchAll(/\bt\('([\w.]+)'/g)].map((m) => m[1])
+    expect(keys.length).toBeGreaterThan(20)
+    for (const l of ['de', 'da', 'en', 'es', 'fr', 'nb', 'nl', 'sv']) {
+      const d = JSON.parse(readFileSync(`src/i18n/${l}.json`, 'utf8'))
+      const has = (k: string) => k.split('.').reduce<unknown>((o, p) => (o as Record<string, unknown> | undefined)?.[p], d) !== undefined
+      expect(keys.filter((k) => ![k, `${k}_one`, `${k}_other`].some(has)), l).toEqual([])
+    }
+  })
+
   test('Woche läuft von Montag bis Sonntag', () => {
     expect(weekOf(asOf)).toEqual({ from: '2026-10-05', to: '2026-10-11' })
     expect(weekOf(new Date('2026-10-11T08:00:00.000Z'))).toEqual({ from: '2026-10-05', to: '2026-10-11' })

@@ -28,9 +28,8 @@ import type { StoredResult } from '@/lib/store/localStore'
  *   Normalverteilung. Sie sind GESETZT, nicht aus den Daten abgeleitet, und
  *   die Oberfläche sagt das.
  *
- *   Publizierte Bänder (etwa der SJFT-Index): das Band der Quelle wird nach
- *   seinem Rang unter den Bändern auf die fünf Stufen abgebildet. Der Name
- *   des Bandes aus der Quelle bleibt daneben stehen.
+ *   Publizierte Bänder (etwa der SJFT-Index): KEINE Stufe, die Quelle trennt
+ *   an anderen Grenzen. Gezeigt wird der Bandname der Quelle.
  *
  *   Ankerwert (ein einzelner Bezugswert): KEINE Stufe. Der Abstand zum
  *   Anker wird gezeigt, mehr gibt die Quelle nicht her.
@@ -44,7 +43,6 @@ export {
   RATING_LEVELS,
   RATING_THRESHOLDS,
   ratingContextOf,
-  ratingFromBand,
   ratingFromPercentile,
 } from '@/domain/referenceSelection'
 export type { RatingContext, RatingGap, RatingLevel } from '@/domain/referenceSelection'
@@ -54,7 +52,7 @@ export type RatingBasis = 'percentile' | 'band' | 'none'
 export interface Rating {
   level: RatingLevel | null
   basis: RatingBasis
-  /** Der Vergleich, aus dem die Stufe entstanden ist. */
+  /** Der führende Vergleich: aus seinem Perzentil entsteht die Stufe, ein Band der Quelle steht ohne Stufe da. */
   comparison: ReferenceComparison | null
   /** Alle weiteren passenden Vergleiche — für Benchmark und Gesellschaftsvergleich. */
   alternatives: ReferenceComparison[]

@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { REFERENCES } from '../src/data/references'
+import { axisDevelopment } from '../src/domain/profilBezug'
 import { protocolDeviationKey } from '../src/domain/protocolDeviation'
 import { selectForResult } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
@@ -260,6 +261,40 @@ test.describe('Profil ohne Fremdvergleich', () => {
  * keiner der betroffenen Vergleiche liefert eines. Wird dieser Fall rot, braucht
  * beides die Hinweiszeile.
  */
+test.describe('ohne Norm nie leer', () => {
+  test('keine Messung: Entwicklung mit Einstieg statt leerem Netz', async ({ page }) => {
+    await openGuest(page)
+    await open(page, '/performance')
+    const panel = page.getByTestId('bezugs-profil')
+    await expect(panel.getByTestId('bezug-einstieg')).toBeVisible()
+    await expect(panel.getByRole('link', { name: 'Einen Test messen' })).toHaveAttribute('href', '/diagnostik')
+    await expect(panel.getByRole('radio', { name: 'Ziele' })).toBeVisible()
+  })
+
+  test('eine Messung: Stand, eigener Zustand und nächster Schritt', async ({ page }) => {
+    await seed(page, { goals: false })
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      data.athletes[0].results = data.athletes[0].results.filter((r: { testSlug: string }) => r.testSlug === 'plank_hold')
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    })
+    await open(page, '/performance')
+    const panel = page.getByTestId('bezugs-profil')
+    await expect(panel.getByTestId('bezug-test-plank_hold').first()).toContainText('Eine Messung')
+    await expect(panel.getByText('erst eine Messung').first()).toBeVisible()
+    await expect(panel.locator('a[href="/tests/plank_hold"]').first()).toBeVisible()
+  })
+})
+
+test('eine Achse hat nur dann eine Richtung, wenn alle ihre Tests sie haben', () => {
+  const rows = (...v: string[]) => v.map((verdict, i) => ({ testSlug: `t${i}`, axisIds: ['a'], verdict, comparison: verdict === 'first' ? null : {} })) as never
+  expect(axisDevelopment(rows('better', 'better'), 'a').state).toBe('better')
+  expect(axisDevelopment(rows('better', 'within_noise', 'first'), 'a')).toMatchObject({ state: 'partial', better: 1, total: 3 })
+  expect(axisDevelopment(rows('better', 'worse'), 'a').state).toBe('mixed')
+  expect(axisDevelopment(rows('within_noise', 'unknown_error'), 'a').state).toBe('open')
+  expect(axisDevelopment(rows('first'), 'a').state).toBe('few')
+})
+
 test('kein Vergleich mit abweichendem Ablauf erreicht Netz oder Gruppen-Heatmap', () => {
   const betroffen = REFERENCES.filter((e) => protocolDeviationKey(e))
   let geprueft = 0

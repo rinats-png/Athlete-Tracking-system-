@@ -13,8 +13,8 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { BezugsNetz, type Spoke } from './BezugsNetz'
 
 /** Drei Ringe: innen schlechter, Mitte im Messfehler, aussen besser. Keine Prozentlänge: Prozente verschiedener Tests sind nicht vergleichbar. */
-const LEVEL: Record<AxisDevelopment, number | null> = { worse: 1 / 3, within_noise: 2 / 3, mixed: 2 / 3, better: 1, open: null, missing: null }
-const MARK: Record<AxisDevelopment, string | undefined> = { worse: '−', within_noise: '=', mixed: '±', better: '+', open: undefined, missing: undefined }
+const LEVEL: Record<AxisDevelopment, number | null> = { worse: 1 / 3, within_noise: 2 / 3, mixed: null, partial: null, better: 1, open: null, few: null, missing: null }
+const MARK: Record<AxisDevelopment, string | undefined> = { worse: '−', within_noise: '=', mixed: '±', partial: '±', better: '+', open: undefined, few: undefined, missing: undefined }
 
 /** Das Profil gegen den eigenen Ausgangswert. */
 export function EntwicklungsAnsicht({ results, disciplineId, units, context }: { results: StoredResult[]; disciplineId: string | null; units: UnitSystem; context: RatingContext }) {
@@ -27,8 +27,18 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
     id: a.axisId,
     level: LEVEL[a.state],
     mark: MARK[a.state],
-    kind: a.state === 'missing' ? 'missing' : a.state === 'open' ? 'open' : 'value',
+    kind: a.state === 'missing' ? 'missing' : LEVEL[a.state] == null ? 'open' : 'value',
   }))
+
+  // Ohne eine einzige Messung wäre das Netz leer: statt dessen der Einstieg.
+  if (results.length === 0) {
+    return (
+      <div className="px-4 py-4" data-testid="bezug-entwicklung">
+        <p className="text-[13px] leading-relaxed text-ink-secondary" data-testid="bezug-einstieg">{t('profilBezug.development.start')}</p>
+        <NextStep to="/diagnostik" label={t('profilBezug.development.measure')} />
+      </div>
+    )
+  }
 
   return (
     <div data-testid="bezug-entwicklung">
@@ -43,10 +53,13 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
           <li key={a.axisId} className="border-t border-line py-2 print:py-1" data-testid={`bezug-achse-${a.axisId}`}>
             <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px]">
               <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{i + 1}. {axisLabel(a.axisId, t, locale)}</span>
-              <span className="text-ink-secondary">{isPendingAxis(a.axisId) ? t('performance.dimensions.pending') : t(`profilBezug.development.state.${a.state}`)}</span>
+              <span className="text-ink-secondary">{isPendingAxis(a.axisId) ? t('performance.dimensions.pending') : t(`profilBezug.development.state.${a.state}`, { better: a.better, worse: a.worse, total: a.total })}</span>
             </p>
             <Period rows={a.rows} />
             {a.rows.map((row) => <DevelopmentLine key={row.testSlug} row={row} units={units} />)}
+            {/* Der nächste Schritt zum ersten Urteil, nur wo noch keines steht. */}
+            {(a.state === 'few' || a.state === 'open') && <NextStep to={`/tests/${a.rows[0].testSlug}`} label={t('profilBezug.development.repeat', { test: pick(getTest(a.rows[0].testSlug)?.name, locale) ?? a.rows[0].testSlug })} />}
+            {a.state === 'missing' && !isPendingAxis(a.axisId) && <NextStep to="/diagnostik" label={t('profilBezug.development.measure')} />}
           </li>
         ))}
       </ol>
@@ -58,6 +71,10 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
       )}
     </div>
   )
+}
+
+function NextStep({ to, label }: { to: string; label: string }) {
+  return <Link to={to} className="flex min-h-11 items-center text-[13px] font-medium text-accent-text underline underline-offset-2 [overflow-wrap:anywhere] print:hidden">{label}</Link>
 }
 
 function Period({ rows }: { rows: DevelopmentRow[] }) {

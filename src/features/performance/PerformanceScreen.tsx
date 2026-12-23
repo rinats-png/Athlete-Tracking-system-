@@ -39,6 +39,7 @@ export function PerformanceScreen() {
   const groupOf = (basis: AxisBasis | null) => (basis ? pick(basis.label, locale) : null)
   const gapBasis = today.dimensions.find((d) => d.axisId === today.gap?.axisId)?.basis ?? null
   const discipline = disciplineById(profile.disciplineId)
+  const unrated = today.unrated
   const covered = today.dimensions.filter((d) => d.status === 'referenced').length
   const oldest = today.dimensions.reduce<number | null>((acc, d) => (d.ageDays != null && (acc == null || d.ageDays > acc) ? d.ageDays : acc), null)
   const names = (slugs: string[]) => slugs.map((s) => pick(getTest(s)?.name, locale) ?? s).join(', ')
@@ -138,7 +139,7 @@ export function PerformanceScreen() {
                 <p className="text-[12px] text-ink-secondary">{[percentile(best.score, best.basis), groupOf(best.basis)].filter(Boolean).join(' · ')}</p>
               </>
             ) : (
-              <p className="text-[13px] text-ink-secondary">{t('performance.cards.none')}</p>
+              <p className="text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('performance.cards.none')}</p>
             )}
           </Card>
           <Card title={t('performance.cards.gap')} testId="perf-gap">
@@ -149,7 +150,7 @@ export function PerformanceScreen() {
                 {groupOf(gapBasis) && <p className="text-[12px] text-ink-muted">{groupOf(gapBasis)}</p>}
               </>
             ) : (
-              <p className="text-[13px] text-ink-secondary">{today.openGaps.length > 1 ? t('athleteToday.gap.several', { axes: today.openGaps.map((g) => axisLabel(g.axisId, t, locale)).join(', ') }) : t('performance.cards.gapNone')}</p>
+              <p className="text-[13px] text-ink-secondary">{today.openGaps.length > 1 ? t('athleteToday.gap.several', { axes: today.openGaps.map((g) => axisLabel(g.axisId, t, locale)).join(', ') }) : today.anyRated ? t('performance.cards.gapNone') : unrated > 0 ? t('overview.unrated', { count: unrated }) : t('performance.cards.none')}</p>
             )}
           </Card>
           <Card title={t('performance.cards.change')} testId="perf-change">

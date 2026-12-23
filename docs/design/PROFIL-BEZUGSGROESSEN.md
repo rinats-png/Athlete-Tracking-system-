@@ -140,3 +140,16 @@ Leistungsprofil und Trainerübersicht (dort jetzt «Achsen mit Vergleich»).
 - Trainerliste, Export, Teilbild, Trainingsschwerpunkte: siehe Tabelle 1.
 - Im Bericht tragen die zwei neuen Abschnitte keine Nummer wie die übrigen.
 - `profilBezug`-Texte sind nicht muttersprachlich geprüft.
+
+## Nie leer ohne Norm (Betreibervorgabe 23.12., 13:00)
+
+- Ohne Einstufung beginnt das Profil bei «Entwicklung», auch ohne jede Messung:
+  dann steht statt des Netzes der Einstieg mit Verweis zum Messen.
+- Neuer Achsenzustand «erst eine Messung», getrennt von «noch keine Aussage»
+  (verglichen, Messfehler unbekannt). Darunter der nächste Schritt: denselben
+  Test wiederholen bzw. einen passenden Test messen.
+- Der Vergleich gegen den Ausgangswert bekommt die Angaben zur Person mit
+  (`baselineComparisons(results, context)`), wie die Analyse.
+- Bilder: `profil-bezug-bilder/profil-0-messungen-*`, `profil-1-messungen-*`.
+- Die externe Einordnung bleibt der Reiter «Vergleich»; Quartile ab 120
+  Personen sind nicht eingebaut und würden dort hinzukommen.

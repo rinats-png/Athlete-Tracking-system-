@@ -1,3 +1,4 @@
+import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { PersonName } from './PersonName'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { useEffect, useMemo, useState } from 'react'
@@ -195,21 +196,24 @@ export function CoachToday() {
           </Panel>
         )}
 
-        <Panel data-testid="today-pattern" className="p-[18px]">
-          <h2 className="text-[17px] font-bold tracking-[-0.015em]">{t('coachToday.pattern.title')}</h2>
-          {today.pattern && mixed && <p className="mt-1 text-[12px] text-ink-secondary">{sportName(today.pattern.disciplineId)}</p>}
-          {today.pattern ? (
-            <p className="mt-1.5 text-[14px] leading-relaxed">
-              {t('coachToday.pattern.body', {
-                open: today.pattern.openCount,
-                covered: today.pattern.covered,
-                axis: axisLabel(today.pattern.axisId, t, locale),
-              })}
-            </p>
-          ) : (
-            <p className="mt-1.5 text-[14px] leading-relaxed text-ink-secondary">{t('coachToday.pattern.none')}</p>
-          )}
-        </Panel>
+        <section data-testid="today-pattern" className="k-glass relative overflow-hidden">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%]"><KydonCurve type="exercise" /></div>
+          <div className="relative px-5 pt-4 pb-10">
+            <p className="text-[14px] font-medium text-ink-secondary">{t('coachToday.pattern.title')}</p>
+            {today.pattern && mixed && <p className="mt-1 text-[12px] text-ink-secondary">{sportName(today.pattern.disciplineId)}</p>}
+            {today.pattern ? (
+              <p className="mt-1 text-[14px] leading-relaxed">
+                {t('coachToday.pattern.body', {
+                  open: today.pattern.openCount,
+                  covered: today.pattern.covered,
+                  axis: axisLabel(today.pattern.axisId, t, locale),
+                })}
+              </p>
+            ) : (
+              <p className="mt-1 text-[14px] leading-relaxed text-ink-secondary">{today.patternKnown ? t('coachToday.pattern.none') : today.patternUnrated > 0 ? t('overview.unrated', { count: today.patternUnrated }) : t('coachToday.pattern.unknown')}</p>
+            )}
+          </div>
+        </section>
 
         <CheckinsCard />
 
