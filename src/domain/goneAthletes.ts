@@ -1,4 +1,4 @@
-import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
+import type { StoredAthlete, StoredData, StoredTestDay } from '@/lib/store/localStore'
 import { emptyAthlete } from '@/lib/store/schema'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { ownProfileOf } from './accountAreas'
@@ -44,9 +44,14 @@ export interface Gone {
   yielded: { from: string; to: string | null } | null
   /** Mit dem ganzen Bestand gegangen (anderes Konto, anderes Team): davon hält das Gerät nichts fest. */
   moved: string[]
+  /**
+   * Wem der Abgleich eine neue Kennung gab (`separate`, `lib/supabase/sync.ts`): die alte und die neue. Diese Person ist
+   * nicht verschwunden. Was noch unter der alten begonnen wurde, gehört ihr.
+   */
+  renamed: Record<string, string>
 }
 
-export const NOBODY: Gone = { people: [], shown: null, unsure: null, last: [], yielded: null, moved: [] }
+export const NOBODY: Gone = { people: [], shown: null, unsure: null, last: [], yielded: null, moved: [], renamed: {} }
 
 const has = (store: StoredData, id: string) => store.athletes.some((a) => a.id === id)
 
@@ -60,9 +65,26 @@ const bareOf = (a: StoredAthlete): StoredAthlete => {
 /** Wer die Stelle der gewählten Person einnimmt, wenn es sie nicht mehr gibt: im eigenen Bereich das eigene Profil. */
 export const nextActive = (athletes: StoredAthlete[], role: StoredData['role']): string => ((role === 'solo' ? ownProfileOf(athletes) : null) ?? athletes.find((a) => !a.archived) ?? athletes[0]).id
 
+/**
+ * Alte und neue Kennungen nach einem Schreibvorgang. Dieselbe Person ist, wer im selben Augenblick angelegt wurde und
+ * gleich heisst, und nur, wenn das auf keiner Seite auf eine zweite passt. Sonst gilt sie als verschwunden, und die App fragt.
+ */
+function renamedSince(gone: Gone, before: StoredData, after: StoredData): Record<string, string> {
+  const same = (a: StoredAthlete) => (b: StoredAthlete) => a.createdAt === b.createdAt && a.name === b.name
+  const now: Record<string, string> = {}
+  for (const a of before.athletes) {
+    if (has(after, a.id) || isBlankPlaceholder(a) || before.athletes.filter(same(a)).length > 1) continue
+    const heirs = after.athletes.filter(same(a))
+    if (heirs.length === 1 && !has(before, heirs[0].id)) now[a.id] = heirs[0].id
+  }
+  const known = Object.entries(gone.renamed).filter(([from]) => !has(after, from)).map(([from, to]) => [from, now[to] ?? to])
+  return { ...Object.fromEntries(known), ...now }
+}
+
 /** Nach einem Schreibvorgang, den hier niemand ausgelöst hat. `bare`: der ganze Bestand hat das Gerät verlassen. */
 export function departed(gone: Gone, before: StoredData, after: StoredData, bare = false): Gone {
-  const left = before.athletes.filter((a) => !has(after, a.id))
+  const renamed = renamedSince(gone, before, after)
+  const left = before.athletes.filter((a) => !has(after, a.id) && !renamed[a.id])
   const people = [...gone.people.filter((p) => !has(after, p.id) && !left.some((a) => a.id === p.id)), ...left].map((a) => (bare ? bareOf(a) : a))
   const still = (id: string | null) => (id != null && !has(after, id) ? id : null)
   const active = left.find((a) => a.id === before.activeAthleteId)
@@ -70,16 +92,21 @@ export function departed(gone: Gone, before: StoredData, after: StoredData, bare
   // Kommt die Kennung des Platzhalters selbst noch an, ist sie eine Person wie jede andere.
   const yielded = gone.yielded && !has(after, gone.yielded.from) ? gone.yielded : null
   const moved = bare ? people.map((p) => p.id) : gone.moved.filter((id) => !has(after, id))
-  if (gone.shown != null || !active) return people.length === 0 ? NOBODY : { people, shown: still(gone.shown), unsure: still(gone.unsure), last, yielded, moved }
-  if (!isBlankPlaceholder(active)) return { people, shown: active.id, unsure: null, last, yielded, moved }
+  if (gone.shown != null || !active) {
+    if (people.length === 0) return Object.keys(renamed).length === 0 ? NOBODY : { ...NOBODY, renamed }
+    return { people, shown: still(gone.shown), unsure: still(gone.unsure), last, yielded, moved, renamed }
+  }
+  if (!isBlankPlaceholder(active)) return { people, shown: active.id, unsure: null, last, yielded, moved, renamed }
   const clear = after.athletes.length < 2 || (after.role === 'solo' && ownProfileOf(after.athletes) != null)
-  return { people, shown: null, unsure: clear ? null : active.id, last, yielded: { from: active.id, to: clear ? after.activeAthleteId : null }, moved }
+  return { people, shown: null, unsure: clear ? null : active.id, last, yielded: { from: active.id, to: clear ? after.activeAthleteId : null }, moved, renamed }
 }
 
 /** Was davon ein Neuladen übersteht, je Person mit dem Zeitpunkt ihres Verschwindens. */
 export interface GoneNote {
   shown: string | null
   people: { since: string; person: StoredAthlete }[]
+  /** Neue Kennungen: ein angefangener Wert und die laufende Einheit nennen noch die alte. */
+  renamed: { since: string; from: string; to: string }[]
 }
 /** So lange gilt der Vermerk: über den Testtag und die Nacht danach, nicht länger. */
 export const GONE_NOTE_HOURS = 48
@@ -93,14 +120,18 @@ export function noteGone(note: GoneNote, before: Gone, after: Gone, now: string)
   const known = new Map(note.people.map((p) => [p.person.id, p]))
   for (const p of after.people) if (!known.has(p.id) && !after.moved.includes(p.id) && !isBlankPlaceholder(p)) known.set(p.id, { since: now, person: bareOf(p) })
   const mine = after.shown != null && known.has(after.shown) ? after.shown : null
-  return { shown: mine ?? (note.shown != null && note.shown === before.shown ? null : note.shown), people: [...known.values()] }
+  const renamed = new Map(note.renamed.map((r) => [r.from, r]))
+  for (const [from, to] of Object.entries(after.renamed)) if (renamed.get(from)?.to !== to) renamed.set(from, { since: now, from, to })
+  return { shown: mine ?? (note.shown != null && note.shown === before.shown ? null : note.shown), people: [...known.values()], renamed: [...renamed.values()] }
 }
 
 /** Beim Start: wer noch immer fehlt und noch nicht zu lange. */
 export function recalledGone(note: GoneNote, store: StoredData, now: string): Gone {
   const fresh = (since: string) => Date.parse(now) - Date.parse(since) < GONE_NOTE_HOURS * 3_600_000
   const people = note.people.filter((p) => fresh(p.since) && !has(store, p.person.id)).map((p) => bareOf(p.person))
-  return people.length === 0 ? NOBODY : { ...NOBODY, people, shown: people.some((p) => p.id === note.shown) ? note.shown : null }
+  const renamed = Object.fromEntries(note.renamed.filter((r) => fresh(r.since) && !has(store, r.from) && has(store, r.to)).map((r) => [r.from, r.to]))
+  if (people.length === 0 && Object.keys(renamed).length === 0) return NOBODY
+  return { ...NOBODY, people, shown: people.some((p) => p.id === note.shown) ? note.shown : null, renamed }
 }
 
 /** Trägt den Bestand, auf dem eine verspätete Eingabe rechnet, und wen er wirklich zeigt. */
@@ -133,7 +164,26 @@ export function aimedStore(store: StoredData, gone: Gone): StoredData {
 }
 
 /** Für wen gilt, was für `id` begonnen wurde. */
-export const heirOf = (gone: Gone, id: string): string => (id === gone.yielded?.from ? (gone.yielded.to ?? id) : id)
+export function heirOf(gone: Gone, id: string): string {
+  const who = id === gone.yielded?.from ? (gone.yielded.to ?? id) : id
+  return gone.renamed[who] ?? who
+}
+
+/** Ein Testtag, auf dem jede Person unter der Kennung steht, die `of` ihr gibt. */
+export const withIds = (day: StoredTestDay, of: (id: string) => string): StoredTestDay => ({ ...day, athleteIds: day.athleteIds.map(of), absentIds: day.absentIds.map(of), skipped: day.skipped.map((x) => ({ ...x, athleteId: of(x.athleteId) })) })
+
+/** Werte mehrerer Personen, je Kennung (`Kennung` oder `Kennung|Feld`): unter der, die jetzt gilt. Was dort schon steht, bleibt. */
+export function ownValues<T>(gone: Gone, values: Record<string, T>): Record<string, T> {
+  const old = Object.keys(values).filter((key) => gone.renamed[key.split('|')[0]])
+  if (old.length === 0) return values
+  const out = Object.fromEntries(Object.entries(values).filter(([key]) => !old.includes(key)))
+  for (const key of old) {
+    const [id, ...field] = key.split('|')
+    const now = [gone.renamed[id], ...field].join('|')
+    out[now] ??= values[key]
+  }
+  return out
+}
 
 /**
  * «Weiter» nach einer abgewiesenen Eingabe, die für niemanden begonnen war: jemand
