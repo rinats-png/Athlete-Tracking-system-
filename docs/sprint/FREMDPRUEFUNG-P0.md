@@ -949,6 +949,27 @@ Vorhandene Fälle der betroffenen Dateien: grün, soweit gelaufen; zwei Läufe e
 **Nicht geprüft:** Team, Gesundheitsangaben, Dateiablage mit echten Dateien, Safari und Firefox, der gehostete Dienst, `ai_consents` auf dem Server
 (bleibt nach dem Entwurf stehen), weitere Ablagen des Browsers nach L1.
 
+## Tagesregel (Entwurf) an `72afc76f`: Regeln tragen, Migration `20261223100000` so nicht einspielen
+
+Echter lokaler Stapel, Migration eingespielt, die heutige App ohne Listen aus demselben Stand. So stünde es zwischen Migration und
+neuer App. Fälle: `tests/fremdpruefung-tagesregel-echt.spec.ts`, Gegenlauf mit `OHNE_AUSLOESER=1`.
+
+| Nr. | Schwere | Befund | Nachstellen |
+|---|---|---|---|
+| TR1 | hoch | **Der Widerruf räumt das Konto nicht mehr.** Nach einem Widerruf schreibt die heutige App ihre Tage ohne Schlaf und Stress. Der Auslöser setzt beides aus der vorigen Fassung wieder ein, im Klartext und in `felder`. Danach vermerkt die App das Räumen als erledigt (`cleared_withdrawal`): Kein Gerät versucht es noch einmal, und niemand erfährt davon. Ohne den Auslöser ist die Zeile geräumt | TR1 |
+
+Der Schutz im Auslöser soll verhindern, dass eine alte App nach dem Widerruf Angaben **zurückbringt**. Er unterscheidet das nicht vom Räumen. Im
+eigenen Bestand müssten gesundheitsnahe Angaben beim Schreiben nach einem Widerruf fallen; was für Einträge anderer im Teambestand gilt, ist eine
+eigene Entscheidung. Das Modell und der Vergleich mit Postgres rechnen nur mit dem Gewicht beziehungsweise prüfen Auslöser gegen Gegenstück:
+Beide können diesen Fehler nicht sehen.
+
+**Hält:** zwei Geräte mit demselben Tag, eine schon doppelt gesendete Zeile, danach schreibt niemand weiter (TR2, TR3). Die reinen Regeln in
+eigenem Buch mit vier Feldern zugleich, 20 000 Läufe (`tests/fremdpruefung-tagesregel.spec.ts`); ohne `over` schlägt es an. Die Prüffälle des
+Zweigs sind grün. **S1a ist weiter offen** (`fremdpruefung-person-frage`, 1 rot).
+
+**Nicht geprüft:** der Einbau in den Abgleich (gibt es noch nicht), Teambestand mit Widerruf, ausgelieferte ältere Fassungen am Stapel. Die Suche zum
+Restfall 71/72 (`e0bb0b35`) läuft noch.
+
 ## Löschschutz an `a1a482ff`: Nein
 
 Echter lokaler Stapel (Datenbank, Anmeldung, `delete-account` aus `a1a482ff`), Migration B aus dem Entwurf (`990d8d98`), zwei Geräte in
