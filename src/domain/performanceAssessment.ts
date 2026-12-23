@@ -5,6 +5,8 @@ import { testTrend, type Tendency, type Trend } from '@/domain/analytics'
 import {
   changeReport, comparisonWindow, COMPARISON_WINDOW, earlierComparable, judgeAgainst, MIN_POINTS_FOR_VERDICT, readingStep,
   type ChangeJudgement, type ComparisonBase, type ErrorBasis, type NoVerdictReason } from '@/domain/change'
+import { procedureKeys, statedMethod } from '@/domain/protocolMatch'
+import { sameDevice } from '@/domain/reactionTime'
 import { selectForResult, subjectOf, type Candidate, type RatingContext, type RatingGap, type RatingLevel } from '@/domain/referenceSelection'
 import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -86,6 +88,8 @@ export interface PerformanceAssessment {
     changePercent: number | null
     detectable: number | null
     literature: PublishedError | null
+    /** Fehlende Angaben, ohne die ein vorhandener Literaturwert nicht gelten darf; nur ohne Urteil gefüllt. */
+    literatureMissing: LiteratureGap[]
   }
   best: { isBest: boolean; value: number; /** Bisher beste, ohne diese Messung. */ before: number; performedAt: string } | null
   comparisons: ComparisonOption[]
@@ -109,19 +113,64 @@ export interface AssessmentOptions {
 
 const NO_PERSON: RatingContext = { sex: null, birthDate: null, disciplineIds: [] }
 
-/** Der Literaturwert, der zu Test, Person und Eingewöhnung passt; fehlt eine Angabe, keiner. */
-export function publishedErrorFor(result: StoredResult, context: RatingContext, earlier: number, entries: PublishedError[] = PUBLISHED_ERRORS): PublishedError | null {
-  const person = subjectOf(result, context)
-  const level = context.mainSport?.performanceLevel ?? null
-  return (
-    entries.find(({ testSlug, review, minEarlier, group }) => {
-      if (testSlug !== result.testSlug || review === 'einfach_gelesen' || earlier < minEarlier) return false
-      if (person.ageYears == null || person.ageYears < group.ageMin || person.ageYears > group.ageMax) return false
-      if (group.sex && person.sex !== group.sex) return false
-      if (group.levels && (!level || !group.levels.includes(level))) return false
-      return !group.disciplineIds || (person.disciplineIds[0] != null && group.disciplineIds.includes(person.disciplineIds[0]))
-    }) ?? null
-  )
+/** Was an Messung oder Profil fehlt, damit ein veröffentlichter Messfehler geprüft werden kann. */
+export type LiteratureGap = 'method' | 'variant' | 'attempts' | 'equipment' | 'age' | 'sex' | 'level' | 'discipline'
+
+/**
+ * Passt der Eintrag zu diesen Messungen? null: etwas weicht ab. Sonst die
+ * fehlenden Angaben; leer heisst, alles ist bekannt und entspricht der Quelle.
+ */
+function literatureGaps({ procedure, group }: PublishedError, measured: StoredResult[], context: RatingContext): LiteratureGap[] | null {
+  const { method, variant, bestOf } = procedure
+  if (variant == null) return null
+  const missing = new Set<LiteratureGap>()
+  /** false: weicht ab. Unbekanntes wird vermerkt, nie angenommen. */
+  const fits = <T,>(gap: LiteratureGap, value: T | null | undefined, ok: (v: T) => boolean): boolean => {
+    if (value != null) return ok(value)
+    missing.add(gap)
+    return true
+  }
+  const device = (r: StoredResult) => (r.context?.equipment ?? '').trim() || null
+  const deviceBound = (getTest(measured[0].testSlug)?.deviceBound ?? 'none') !== 'none'
+  const level = context.mainSport?.performanceLevel
+  const matches = measured.every((r) => {
+    const person = subjectOf(r, context)
+    // Eine Angabe, die der Test führt und die Quelle nicht nennt, passt nicht.
+    if (person.protocolDeviated || procedureKeys(r.testSlug).some((key) => variant[key] == null)) return false
+    const invalid = new Set((r.protocol?.invalidAttempts ?? []).map((a) => a.index))
+    const valid = r.attemptSelection == null && r.attempts.length === 0 ? null : r.attempts.filter((_, i) => !invalid.has(i)).length
+    return (
+      fits('method', statedMethod(r), (v) => v === method) &&
+      Object.keys(variant).every((key) => fits('variant', r.values[key], (v) => v === variant[key])) &&
+      (bestOf > 1 ? fits('attempts', valid, (v) => r.attemptSelection === 'best' && v >= bestOf) : valid == null || valid === 1) &&
+      // Das Gerät steht als freier Text da: verlangt ist, dass es bekannt und überall dasselbe ist.
+      (!deviceBound || fits('equipment', device(r), (v) => device(measured[0]) == null || sameDevice(v, device(measured[0])))) &&
+      fits('age', person.ageYears, (v) => v >= group.ageMin && v <= group.ageMax) &&
+      (!group.sex || fits('sex', person.sex, (v) => v === group.sex)) &&
+      (!group.levels || fits('level', level, (v) => group.levels!.includes(v))) &&
+      (!group.disciplineIds || fits('discipline', person.disciplineIds[0], (v) => group.disciplineIds!.includes(v)))
+    )
+  })
+  return matches ? [...missing] : null
+}
+
+/** Einträge, die für diesen Test nach Prüfstatus und Eingewöhnung in Frage kommen. */
+const eligible = (result: StoredResult, earlier: StoredResult[], entries: PublishedError[]) =>
+  entries.filter((e) => e.testSlug === result.testSlug && e.review !== 'einfach_gelesen' && earlier.length >= e.minEarlier)
+
+/**
+ * Der veröffentlichte Messfehler, der zu dieser Messung passt, oder keiner.
+ * Messverfahren, Variante, Gerät und Gruppe müssen bekannt sein und der
+ * Quelle entsprechen, auch bei jeder früheren Messung des Vergleichs.
+ */
+export function publishedErrorFor(result: StoredResult, context: RatingContext, earlier: StoredResult[], entries: PublishedError[] = PUBLISHED_ERRORS): PublishedError | null {
+  return eligible(result, earlier, entries).find((e) => literatureGaps(e, [result, ...earlier], context)?.length === 0) ?? null
+}
+
+/** Welche Angaben für ein Urteil mit Literaturwert noch fehlen; leer, wenn keiner in Frage kommt oder einer schon gilt. */
+export function missingForLiterature(result: StoredResult, context: RatingContext, earlier: StoredResult[], entries: PublishedError[] = PUBLISHED_ERRORS): LiteratureGap[] {
+  const gaps = eligible(result, earlier, entries).flatMap((e) => [literatureGaps(e, [result, ...earlier], context) ?? []]).filter((g) => g.length > 0)
+  return publishedErrorFor(result, context, earlier, entries) ? [] : (gaps.sort((a, b) => a.length - b.length)[0] ?? [])
 }
 
 /**
@@ -169,7 +218,7 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
   const score = result.score as number
   const earlier = result.score == null ? [] : earlierComparable(results, result)
   const count = earlier.length + 1
-  const literature = publishedErrorFor(result, context, earlier.length, options.published)
+  const literature = publishedErrorFor(result, context, earlier, options.published)
   const judge = { sem: literature?.sem ?? null }
   const report = changeReport(results, result, judge)
   const previous = report.previous
@@ -199,6 +248,7 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
       changePercent: report.changePercent,
       detectable: report.detectable,
       literature: report.basis === 'published' ? literature : null,
+      literatureMissing: report.reason === 'too_few' ? missingForLiterature(result, context, earlier, options.published) : [],
     },
     best: best && { isBest, value: isBest ? score : (best.score as number), before: best.score as number, performedAt: isBest ? result.performedAt : best.performedAt },
     comparisons: comparisonsFor(),

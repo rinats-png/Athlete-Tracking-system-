@@ -49,6 +49,12 @@ function series(slug: string, values: number[], over: (i: number) => Partial<Sto
   )
 }
 
+/** Bestandseinträge, als erfasste die App Verfahren und Ausführung: prüft Gruppe und Rechnung für sich. */
+const CAPTURED = PUBLISHED_ERRORS.map((e) => ({ ...e, procedure: { ...e.procedure, variant: {} } }))
+const stated = (method: string) => () => ({ protocol: { version: null, method, tester: '', deviation: '', abortReason: '', invalidAttempts: [] } }) as unknown as Partial<StoredResult>
+const ift = (values: number[]) => series('ift_30_15', values, stated('audio_protocol'))
+const burpee = (values: number[]) => series('burpee_test_3min', values, stated('rep_count'))
+
 const last = <T,>(xs: T[]): T => xs[xs.length - 1]
 const assess = (rs: StoredResult[], r: StoredResult = last(rs)): PerformanceAssessment => assessPerformance(rs, r)
 /** Person ohne Angaben; einzelne Felder überschreibbar. */
@@ -200,16 +206,16 @@ test.describe('Belastbar nur mit Grundlage', () => {
 
   test('ein Literaturwert zählt nur zweitgelesen und nur, wenn Alter, Geschlecht und Sportart passen', () => {
     const footballer = person({ sex: 'male', birthDate: '2006-06-01', disciplineIds: ['football'] })
-    const rs = series('ift_30_15', [18, 18, 19])
+    const rs = ift([18, 18, 19])
     // Die Quelle misst nach Eingewöhnung: erst die dritte Messung bekommt ein Urteil.
-    expect(assessPerformance(series('ift_30_15', [18, 19]), last(series('ift_30_15', [18, 19])), { context: footballer }).reliable).toMatchObject({ verdict: null, literature: null })
-    const at = (context: RatingContext, results = rs, published?: PublishedError[]) => assessPerformance(results, last(results), { context, published }).reliable
+    expect(assessPerformance(ift([18, 19]), last(ift([18, 19])), { context: footballer, published: CAPTURED }).reliable).toMatchObject({ verdict: null, literature: null })
+    const at = (context: RatingContext, results = rs, published: PublishedError[] = CAPTURED) => assessPerformance(results, last(results), { context, published }).reliable
 
     // 1,96 · √2 · 0,35 = 0,97 km/h.
     const a = at(footballer)
     expect(a).toMatchObject({ verdict: 'better', basis: 'published', comparedTo: 'previous', literature: { id: 'ift_cheng_2025', sample: 20 } })
     expect(a.detectable!).toBeCloseTo(0.97, 2)
-    expect(at(footballer, series('ift_30_15', [18, 18, 18.5])).verdict).toBe('within_noise')
+    expect(at(footballer, ift([18, 18, 18.5])).verdict).toBe('within_noise')
 
     const none = { verdict: null, reason: 'too_few', literature: null }
     expect(at(person({ ...footballer, sex: 'female' })), 'Frau').toMatchObject(none)
@@ -217,12 +223,15 @@ test.describe('Belastbar nur mit Grundlage', () => {
     expect(at(person({ ...footballer, birthDate: '1990-06-01' })), 'zu alt').toMatchObject(none)
     expect(at(person({ ...footballer, birthDate: null })), 'ohne Alter').toMatchObject(none)
     expect(at(person({ ...footballer, disciplineIds: ['handball'] })), 'andere Sportart').toMatchObject(none)
-    expect(at(footballer, rs, PUBLISHED_ERRORS.map((e) => ({ ...e, review: 'einfach_gelesen' as const }))), 'nur einmal gelesen').toMatchObject(none)
+    expect(at(footballer, rs, CAPTURED.map((e) => ({ ...e, review: 'einfach_gelesen' as const }))), 'nur einmal gelesen').toMatchObject(none)
+    // So, wie die App heute misst, sind Verfahren und Ausführung unbekannt.
+    expect(at(footballer, series('ift_30_15', [18, 18, 19]), PUBLISHED_ERRORS), 'Bestand').toMatchObject(none)
   })
 
   test('Burpee: erst nach Eingewöhnung und nur auf dem Niveau der Quelle', () => {
     const at = (values: number[], level: string | null) =>
-      assessPerformance(series('burpee_test_3min', values), last(series('burpee_test_3min', values)), {
+      assessPerformance(burpee(values), last(burpee(values)), {
+        published: CAPTURED,
         context: person({ sex: 'female', birthDate: '2003-06-01', mainSport: { performanceLevel: level } as RatingContext['mainSport'] }),
       }).reliable
     expect(at([70, 80], 'elite')).toMatchObject({ verdict: null, reason: 'too_few' })
@@ -231,13 +240,13 @@ test.describe('Belastbar nur mit Grundlage', () => {
     expect(at([70, 72, 80], 'amateur')).toMatchObject({ verdict: null, reason: 'too_few' })
     expect(at([70, 72, 80], null).verdict).toBeNull()
     // Unter 17 wurde niemand untersucht (Einschluss 17–40 Jahre).
-    const rs16 = series('burpee_test_3min', [70, 72, 80])
-    expect(assessPerformance(rs16, last(rs16), { context: person({ sex: 'female', birthDate: '2010-06-01', mainSport: { performanceLevel: 'elite' } as RatingContext['mainSport'] }) }).reliable.verdict).toBeNull()
+    const rs16 = burpee([70, 72, 80])
+    expect(assessPerformance(rs16, last(rs16), { published: CAPTURED, context: person({ sex: 'female', birthDate: '2010-06-01', mainSport: { performanceLevel: 'elite' } as RatingContext['mainSport'] }) }).reliable.verdict).toBeNull()
   })
 
   test('die eigene Schwankung geht vor, sobald sie bekannt ist', () => {
-    const rs = series('ift_30_15', [18, 18.5, 18, 18.5, 20.5])
-    const a = assessPerformance(rs, last(rs), { context: person({ sex: 'male', birthDate: '2006-06-01', disciplineIds: ['football'] }) })
+    const rs = ift([18, 18.5, 18, 18.5, 20.5])
+    const a = assessPerformance(rs, last(rs), { published: CAPTURED, context: person({ sex: 'male', birthDate: '2006-06-01', disciplineIds: ['football'] }) })
     expect(a.reliable).toMatchObject({ basis: 'own', literature: null, comparedTo: 'average' })
   })
 
@@ -252,6 +261,7 @@ test.describe('Belastbar nur mit Grundlage', () => {
       expect(e.source.doi, e.id).toMatch(/^10\./)
       expect(e.source.license, e.id).toBe('CC BY 4.0')
       expect(e.sample, e.id).toBeGreaterThan(0)
+      expect(e.expertReviewed, e.id).toBe(false)
       for (const lang of ['de', 'en', 'fr', 'es', 'sv', 'da', 'nb', 'nl']) {
         const texts = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8')) as { development: { literature: Record<string, string> } }
         expect(texts.development.literature[e.id], `${lang} ${e.id}`).toContain(String(e.sample))

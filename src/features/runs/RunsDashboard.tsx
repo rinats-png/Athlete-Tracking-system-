@@ -4,6 +4,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { adviceMode } from '@/lib/adviceMode'
 import { useLocale } from '@/features/shared/useLocale'
+import { busyDays, documentedRestDays } from '@/domain/diary'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { computeRunMetrics, raceOutlook, shiftDay, weekStart, zoneBounds, type RaceKey, type RunMetrics } from '@/domain/runMetrics'
 import { findFinding, findInsights, type Insight } from '@/domain/runFinding'
@@ -39,9 +40,10 @@ const monthName = (locale: AppLocale, ym: string) => new Intl.DateTimeFormat(loc
 /** Die Läufe-Auswertung: Form, Jahr, Woche, Prognosen, Tempo bei Puls, Intensität, Gewohnheit, Rekorde, Material. */
 export function RunsDashboard({ activities }: { activities: StoredActivity[] }) {
   const { t } = useTranslation()
-  const { data } = useAppData()
+  const { data, diary, workouts } = useAppData()
+  const restDays = useMemo(() => documentedRestDays(diary, busyDays(activities, workouts)), [diary, activities, workouts])
   const exponent = riegelExponent(riegelGroup(data.profile.sex, ageFromBirthDate(data.profile.birthDate)))
-  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent }), [activities, data.profile.restingHr, exponent])
+  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent, restDays }), [activities, data.profile.restingHr, exponent, restDays])
   if (!m || m.totals.runs === 0) return null
   return (
     <div data-testid="runs-dashboard">

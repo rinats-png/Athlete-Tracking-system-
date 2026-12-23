@@ -112,7 +112,7 @@ test('Nr. 3 der Gegenprüfung: französisch duzt, deutsch schreibt «heißt»', 
 /** Je Woche ab Montag, 1. Juni 2026: Kilometer, verteilt auf drei Läufe; 0 = keine Einheit. */
 function weeks(kms: number[], extra: StoredActivity[] = []): StoredActivity[] {
   const runs = kms.flatMap((k, w) =>
-    k === 0 ? [] : [1, 3, 5].map((d) => ({ ...act(0), id: `w${w}-${d}`, day: shiftDay('2026-06-01', w * 7 + d), distanceM: (k * 1000) / 3 })),
+    k === 0 ? [] : [0, 2, 4].map((d) => ({ ...act(0), id: `w${w}-${d}`, day: shiftDay('2026-06-01', w * 7 + d), distanceM: (k * 1000) / 3 })),
   )
   return [...runs, ...extra]
 }
@@ -146,16 +146,22 @@ test.describe('Kurzer Bestand: Wochen vor der ersten Einheit sind unbekannt, nic
     expect(f.numbers.map((n) => n.key)).not.toContain('weeksHit')
   })
 
-  test('echte leere Wochen mitten im Verlauf zählen weiter als 0: die Pause lässt die Warnung stehen', () => {
-    const m = computeRunMetrics(weeks([30, 30, 0, 0, 40, 3]))!
+  test('belegte Ruhewochen zählen als 0 und die Warnung bleibt; unbelegte sind kein Vergleich', () => {
+    // Registerprüfung Teil M: eine Lücke ist keine Ruhe.
+    const acts = weeks([30, 30, 0, 0, 40, 3])
+    const ruhe = new Set(Array.from({ length: 14 }, (_, d) => shiftDay('2026-06-15', d)))
+    const m = computeRunMetrics(acts, { restDays: ruhe })!
     expect(m.jump).toMatchObject({ km: expect.closeTo(40, 6), pct: 167 })
     expect(m.weeklyGoal).toBeCloseTo(17.5, 6)
     expect(m.consistency.weeksLastSix).toBe(5)
+    const offen = computeRunMetrics(acts)!
+    expect([offen.jump, offen.weeklyGoal]).toEqual([null, null])
   })
 
   test('der Bestand beginnt mit der ersten Einheit jeder Sportart', () => {
     const bike = { ...act(0), id: 'bike', sport: 'bike', day: '2026-06-02', gear: null } as StoredActivity
-    const m = computeRunMetrics(weeks([0, 0, 30, 0, 40, 3], [bike]))!
+    const ruhe = new Set([7, 21].flatMap((ab) => Array.from({ length: 7 }, (_, d) => shiftDay('2026-06-01', ab + d))))
+    const m = computeRunMetrics(weeks([0, 0, 30, 0, 40, 3], [bike]), { restDays: ruhe })!
     expect(m.jump).not.toBeNull()
     expect(m.weeklyGoal).not.toBeNull()
   })
