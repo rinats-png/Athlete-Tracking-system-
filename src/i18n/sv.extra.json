@@ -7240,9 +7240,13 @@
   },
   "entryDraft": {
     "restored": "Din påbörjade inmatning har återställts.",
-    "discard": "Kasta"
+    "discard": "Kasta",
+    "discardQuestion": "Vill du kasta den påbörjade inmatningen?"
   },
   "diag": {
     "areaNotFound": "Det här området finns inte."
+  },
+  "tests": {
+    "fromAttempts": "Beräknat från försöken."
   }
 }

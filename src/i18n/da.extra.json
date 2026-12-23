@@ -7240,9 +7240,13 @@
   },
   "entryDraft": {
     "restored": "Din påbegyndte indtastning er gendannet.",
-    "discard": "Kassér"
+    "discard": "Kassér",
+    "discardQuestion": "Vil du kassere den påbegyndte indtastning?"
   },
   "diag": {
     "areaNotFound": "Dette område findes ikke."
+  },
+  "tests": {
+    "fromAttempts": "Beregnet ud fra forsøgene."
   }
 }

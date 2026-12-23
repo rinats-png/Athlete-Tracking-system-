@@ -7240,9 +7240,13 @@
   },
   "entryDraft": {
     "restored": "Den påbegynte registreringen din er gjenopprettet.",
-    "discard": "Forkast"
+    "discard": "Forkast",
+    "discardQuestion": "Vil du forkaste inntastingen du har begynt på?"
   },
   "diag": {
     "areaNotFound": "Dette området finnes ikke."
+  },
+  "tests": {
+    "fromAttempts": "Beregnet ut fra forsøkene."
   }
 }

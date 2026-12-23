@@ -357,6 +357,7 @@ ein zweiter gebaut.
 | Bewegungsdaten je Kamerasatz (Zusammenfassung aus dem Zähler, Grenzen im Gerätespeicher, Verlauf, Vergleich bei gleicher Last, Zeiträume) | `src/domain/motionRecord.ts` (`fromCounterSummary`, `compactWorkoutsMotion`, `motionTrend`, `comparePhases`, `motionOverview`, frühere Sätze für das Feedback `toPastSets`); gespeichert am Trainingssatz (`workoutSetSchema.motion`); Ansicht `src/features/training/MotionTrendPanel.tsx` (docs/r12/bewegungsdaten.md) |
 | Kalibrierungen der Kamera (R12.7) | Store `calibrations` am Athleten, `saveCalibration`/`deleteCalibration`; Grenzen `keepCalibrations` in `src/domain/motionRecord.ts` |
 | Kamera-Zählregeln je Übung (Winkel, Ansicht, Bedingungen, Technikurteile mit Quelle) | `src/data/cameraExercises.ts`; Zählwerk `src/domain/repCounter.ts`; Glättung von Messreihen `src/domain/smoothing.ts` |
+| Begonnene Erfassung eines Einzeltests (Entwurf im Sitzungsspeicher, je Konto, Person, Test und genanntem Termin; geht mit dem Speichern, mit «Verwerfen» und beim Abmelden) | `src/features/tests/runDraft.ts` |
 
 ## 17. Grenzen: was darf was berühren
 

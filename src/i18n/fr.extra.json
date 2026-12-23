@@ -7240,9 +7240,13 @@
   },
   "entryDraft": {
     "restored": "Ta saisie commencée a été restaurée.",
-    "discard": "Effacer"
+    "discard": "Effacer",
+    "discardQuestion": "Abandonner la saisie commencée ?"
   },
   "diag": {
     "areaNotFound": "Ce domaine n’existe pas."
+  },
+  "tests": {
+    "fromAttempts": "Calculé à partir des essais."
   }
 }

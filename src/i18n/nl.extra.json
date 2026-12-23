@@ -7240,9 +7240,13 @@
   },
   "entryDraft": {
     "restored": "Je begonnen invoer is hersteld.",
-    "discard": "Wissen"
+    "discard": "Wissen",
+    "discardQuestion": "De begonnen invoer verwijderen?"
   },
   "diag": {
     "areaNotFound": "Dit gebied bestaat niet."
+  },
+  "tests": {
+    "fromAttempts": "Berekend uit de pogingen."
   }
 }

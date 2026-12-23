@@ -7240,9 +7240,13 @@
   },
   "entryDraft": {
     "restored": "Deine begonnene Eingabe wurde wiederhergestellt.",
-    "discard": "Verwerfen"
+    "discard": "Verwerfen",
+    "discardQuestion": "Die begonnene Eingabe wirklich verwerfen?"
   },
   "diag": {
     "areaNotFound": "Diesen Bereich gibt es nicht."
+  },
+  "tests": {
+    "fromAttempts": "Aus den Versuchen berechnet."
   }
 }

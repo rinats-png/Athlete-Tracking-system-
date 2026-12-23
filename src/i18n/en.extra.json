@@ -7240,9 +7240,13 @@
   },
   "entryDraft": {
     "restored": "Your unfinished entry has been restored.",
-    "discard": "Discard"
+    "discard": "Discard",
+    "discardQuestion": "Discard the entry you started?"
   },
   "diag": {
     "areaNotFound": "This area does not exist."
+  },
+  "tests": {
+    "fromAttempts": "Calculated from the attempts."
   }
 }

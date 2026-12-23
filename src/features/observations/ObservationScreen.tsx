@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown, HeartPulse, Plus, Trash2 } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -75,8 +75,15 @@ export function ObservationScreen() {
     numeric >= definition.min &&
     numeric <= definition.max
 
+  // Sperrt sofort: zwei Auslösungen vor dem nächsten Rendern legten den Wert
+  // zweimal an. Frei wird sie, sobald das Feld sich ändert.
+  const saving = useRef(false)
+  useEffect(() => {
+    saving.current = false
+  }, [value, key])
   const save = () => {
-    if (!valid || !definition) return
+    if (!valid || !definition || saving.current) return
+    saving.current = true
     addObservation({
       key,
       observedAt: new Date(`${observedAt}T12:00:00`).toISOString(),

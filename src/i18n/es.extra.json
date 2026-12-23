@@ -7240,9 +7240,13 @@
   },
   "entryDraft": {
     "restored": "Se ha recuperado la entrada que habías empezado.",
-    "discard": "Descartar"
+    "discard": "Descartar",
+    "discardQuestion": "¿Descartar la entrada que has empezado?"
   },
   "diag": {
     "areaNotFound": "Esta área no existe."
+  },
+  "tests": {
+    "fromAttempts": "Calculado a partir de los intentos."
   }
 }

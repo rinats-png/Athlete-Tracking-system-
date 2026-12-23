@@ -27,7 +27,7 @@ import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { deriveMetrics } from '@/lib/metrics/derive'
 import { formatMetric } from '@/features/shared/metricUnit'
-import { readRunDraft, runDraftKey, writeRunDraft } from './runDraft'
+import { clearRunDrafts, readRunDraft, runDraftKey, writeRunDraft } from './runDraft'
 import { ageAt } from '@/domain/age'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { formulaFor } from '@/domain/formulaRegistry'
@@ -41,6 +41,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { Fold } from './Fold'
+import { Sheet } from '@/components/ui/Sheet'
 import { ReactionRunner } from './ReactionRunner'
 import { localDay } from '@/domain/diary'
 
@@ -66,7 +67,7 @@ function TestRun() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { data, recordResult, bodyWeightAt, role, athletes, activeAthleteId } = useAppData()
+  const { data, recordResult, bodyWeightAt, role, athletes, activeAthleteId, storageBlocked } = useAppData()
   const [searchParams] = useSearchParams()
 
   // Läuft dieser Test innerhalb einer Diagnostik? Dann gehört das Ergebnis
@@ -92,12 +93,13 @@ function TestRun() {
           (a) => a.status === 'in_progress' && a.plannedTestSlugs.includes(slug),
         ) ?? null)
       : null
-  const [useOpen, setUseOpen] = useState(true)
+  // Der Entwurf hängt am Termin aus der Adresse, nie am vorgeschlagenen (runDraft.ts).
+  const draftKey = runDraftKey(activeAthleteId, slug, namedAssessment?.id ?? null)
+  const [draft] = useState(() => readRunDraft(draftKey))
+  const [useOpen, setUseOpen] = useState(draft?.useOpen ?? true)
   const assessment = namedAssessment ?? (useOpen ? openAssessment : null)
 
   const test = getTest(slug)
-  const draftKey = runDraftKey(activeAthleteId, slug, namedAssessment?.id ?? openAssessment?.id ?? null)
-  const [draft] = useState(() => readRunDraft(draftKey))
   const [restored, setRestored] = useState(draft != null)
   const [defaultDay] = useState(() => (assessment ? assessment.performedOn : localDay()))
   const [values, setValues] = useState<Record<string, number | null>>(draft?.values ?? {})
@@ -106,7 +108,9 @@ function TestRun() {
   const [selection, setSelection] = useState<AttemptSelection>(() => draft?.selection ?? defaultSelectionFor(slug))
   const [notes, setNotes] = useState(draft?.notes ?? '')
   const [measurementContext, setMeasurementContext] = useState<Partial<ValidatedContext>>(draft?.measurementContext ?? {})
-  const [saved, setSaved] = useState(false)
+  /** Aufgezeichnet: wohin danach, und zu welchem Termin. */
+  const [saved, setSaved] = useState<{ to: string; assessmentId: string } | null>(null)
+  const [askDiscard, setAskDiscard] = useState(false)
   /** Bestätigung vor einem Maximaltest: je Test und Person, nie gespeichert. */
   const [confirmedFor, setConfirmedFor] = useState<string | null>(null)
   const protocolSpec = protocolSpecFor(slug)
@@ -127,13 +131,31 @@ function TestRun() {
     Object.values(measurementContext).some(Boolean) ||
     Object.values(protocol).some(Boolean)
   useEffect(() => {
+    // Nach dem Speichern räumt der Effekt darunter auf.
+    if (saved) return
     writeRunDraft(
       draftKey,
-      touched && !saved
-        ? { values, attempts, invalid, selection, notes, performedOn, measurementContext, protocol }
-        : null,
+      touched ? { values, attempts, invalid, selection, notes, performedOn, measurementContext, protocol, useOpen } : null,
     )
-  }, [draftKey, touched, saved, values, attempts, invalid, selection, notes, performedOn, measurementContext, protocol])
+  }, [draftKey, touched, saved, values, attempts, invalid, selection, notes, performedOn, measurementContext, protocol, useOpen])
+
+  // Erst weiter, wenn der Bestand wirklich geschrieben ist: `recordResult`
+  // liefert auch bei vollem Speicher ein Ergebnis. Dann bleibt der Entwurf,
+  // und der Bildschirm sagt es. Wer in der Zwischenzeit selbst weggeht, wird
+  // nicht zurückgeholt (Abbau löscht den Zeitgeber).
+  useEffect(() => {
+    if (!saved || storageBlocked) return
+    const open = new Set(data.assessments.filter((a) => a.status === 'in_progress').map((a) => a.id))
+    const entry = (d: { values?: Record<string, number | null>; attempts?: Record<string, number>[] }) =>
+      JSON.stringify([Object.entries(d.values ?? {}).filter(([, v]) => v != null).sort(), d.attempts ?? []])
+    const mine = entry({ values, attempts })
+    clearRunDrafts(activeAthleteId, slug, (other, d) =>
+      other !== '' && other !== saved.assessmentId && open.has(other) && entry(d) !== mine)
+    // Kurz die Bestätigung zeigen, dann weiter.
+    const timer = window.setTimeout(() => navigate(saved.to), 700)
+    return () => window.clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [saved, storageBlocked])
 
   const discard = () => {
     setValues({})
@@ -144,7 +166,14 @@ function TestRun() {
     setPerformedOn(defaultDay)
     setMeasurementContext({})
     setProtocol({})
+    setUseOpen(true)
     setRestored(false)
+  }
+  const confirmDiscard = () => {
+    setAskDiscard(false)
+    discard()
+    // Die Taste «Verwerfen» gibt es danach nicht mehr.
+    requestAnimationFrame(() => document.getElementById('messdatum')?.focus())
   }
 
   const attemptContext = attemptContextFor(slug)
@@ -283,13 +312,12 @@ function TestRun() {
     })
     if (!result) savingRef.current = false
     if (result) {
-      writeRunDraft(draftKey, null)
-      setSaved(true)
-      // Kurz die Bestätigung zeigen, dann weiter: innerhalb eines Termins
-      // zurück zum Termin, sonst direkt in die Auswertung (Konzept §14:
-      // «Speichern & auswerten»).
-      const target = assessment ? `/diagnostik/${assessment.id}` : `/ergebnis/${result.id}`
-      window.setTimeout(() => navigate(target), 700)
+      // Innerhalb eines Termins zurück zum Termin, sonst direkt in die
+      // Auswertung (Konzept §14: «Speichern & auswerten»).
+      setSaved({
+        to: assessment ? `/diagnostik/${assessment.id}` : `/ergebnis/${result.id}`,
+        assessmentId: assessment?.id ?? '',
+      })
     }
   }
 
@@ -418,7 +446,12 @@ function TestRun() {
               max={stageField.max ?? 99}
               label={t(`fields.${stageField.key}`)}
               locked={locked}
-              onChange={(next) => setValues((current) => ({ ...current, [stageField.key]: next }))}
+              // «Zurücksetzen» (null) nimmt auch das Shuttle mit.
+              onChange={(next) => setValues((current) => ({
+                ...current,
+                [stageField.key]: next,
+                ...(next == null && test.fields.some((f) => f.key === 'shuttle') ? { shuttle: null } : {}),
+              }))}
             />
           )}
           </Panel>
@@ -430,7 +463,7 @@ function TestRun() {
             {restored && (
               <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-[14px] bg-[var(--k-tone-note)] px-3 py-1 text-[13px] text-[color:var(--k-tone-note-ink)]">
                 <span role="status" className="py-1.5">{t('entryDraft.restored')}</span>
-                <button type="button" className="min-h-11 font-semibold underline underline-offset-2" onClick={discard}>
+                <button type="button" className="min-h-11 font-semibold underline underline-offset-2" onClick={() => setAskDiscard(true)}>
                   {t('entryDraft.discard')}
                 </button>
               </div>
@@ -467,7 +500,10 @@ function TestRun() {
                 <DurationField
                   key={field.key}
                   label={t(`fields.${field.key}`)}
-                  value={values[field.key] ?? null}
+                  // Aus Versuchen berechnet: angezeigt wird, was gespeichert wird.
+                  value={aggregated?.[field.key] ?? values[field.key] ?? null}
+                  readOnly={aggregated?.[field.key] != null}
+                  note={aggregated?.[field.key] != null ? t('tests.fromAttempts') : undefined}
                   onChange={(v) => setValues((s) => ({ ...s, [field.key]: v }))}
                   required={field.required}
                   issues={issuesFor(issues, field.key)}
@@ -477,7 +513,9 @@ function TestRun() {
                   key={field.key}
                   label={t(`fields.${field.key}`)}
                   unit={field.unit}
-                  value={values[field.key] ?? null}
+                  value={aggregated?.[field.key] ?? values[field.key] ?? null}
+                  readOnly={aggregated?.[field.key] != null}
+                  note={aggregated?.[field.key] != null ? t('tests.fromAttempts') : undefined}
                   onChange={(v) => setValues((s) => ({ ...s, [field.key]: v }))}
                   min={field.min}
                   max={field.max}
@@ -530,7 +568,7 @@ function TestRun() {
                   {test.derivedMetrics
                     .filter((key) => preview[key] != null)
                     .map((key) => (
-                      <li key={key} className="flex justify-between gap-3 text-[13px]">
+                      <li key={key} className="flex flex-wrap justify-between gap-x-3 text-[13px]">
                         <span className="text-ink-secondary">
                           {t([`metrics.${key}`, `fields.${key}`])}
                           {/* Kennzeichnet Werte, deren Formel diese App
@@ -616,12 +654,17 @@ function TestRun() {
               variant="primary"
               size="lg"
               className="min-h-[52px] w-full"
-              disabled={blocked || saved}
+              disabled={blocked || saved != null}
               onClick={save}
             >
               <Check size={15} strokeWidth={2.5} aria-hidden />
-              {saved ? t('tests.saved') : t('tests.save')}
+              {saved && !storageBlocked ? t('tests.saved') : t('tests.save')}
             </Button>
+            {saved && storageBlocked && (
+              <p role="alert" data-testid="entry-unsaved" className="border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
+                {t('storage.blocked')}
+              </p>
+            )}
             {blocked && (
               <p className="text-center text-[12px] text-ink-muted" role="status">
                 {t('tests.fixErrors')}
@@ -630,6 +673,14 @@ function TestRun() {
           </div>
         </Panel>
       </div>
+
+      <Sheet open={askDiscard} onClose={() => setAskDiscard(false)} title={t('entryDraft.discard')}>
+        <p className="text-[14px] leading-relaxed">{t('entryDraft.discardQuestion')}</p>
+        <div className="mt-4 flex flex-wrap justify-end gap-2">
+          <Button variant="ghost" onClick={() => setAskDiscard(false)}>{t('actions.cancel')}</Button>
+          <Button variant="primary" onClick={confirmDiscard}>{t('entryDraft.discard')}</Button>
+        </div>
+      </Sheet>
     </>
   )
 }

@@ -22,6 +22,8 @@ export function NumberField({
   required = false,
   issues = [],
   className,
+  readOnly = false,
+  note,
 }: {
   label: string
   unit?: string
@@ -35,6 +37,9 @@ export function NumberField({
   /** Meldungen zu genau diesem Feld. */
   issues?: ValidationIssue[]
   className?: string
+  readOnly?: boolean
+  /** Ein Satz unter dem Feld, etwa woher der Wert kommt. */
+  note?: string
 }) {
   const id = useId()
   const { t } = useTranslation()
@@ -65,6 +70,7 @@ export function NumberField({
           aria-invalid={errors.length > 0 || undefined}
           aria-describedby={errors.length > 0 ? errorId : undefined}
           onValue={onChange}
+          readOnly={readOnly}
           className={cn(
             'readout h-11 w-full min-w-0 bg-transparent px-3 text-[16px] outline-none!',
             // 16 px verhindert den Auto-Zoom von iOS Safari beim Fokus.
@@ -85,6 +91,7 @@ export function NumberField({
           </p>
         )
       )}
+      {note && <p className="mt-1 text-[11px] text-ink-muted">{note}</p>}
     </div>
   )
 }

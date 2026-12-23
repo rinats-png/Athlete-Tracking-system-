@@ -8,8 +8,10 @@ import type { AttemptSelection, ProtocolInfo, ValidatedContext } from '@/lib/sto
  * nahm die Eingabe ohne Warnung mit. Der Entwurf liegt wie beim Gruppentest
  * (features/coach/groupDraft.ts) im Sitzungsspeicher dieses Tabs und geht mit
  * «Gerät leeren» (lib/store/wipeDevice.ts). Der Schlüssel bindet ihn an
- * Konto, Person, Test und Termin: Werte wandern nie zu jemand anderem. In den
- * Bestand kommt nichts davon ohne «Speichern».
+ * Konto, Person, Test und den in der Adresse genannten Termin: Werte wandern
+ * nie zu jemand anderem. Der bloss vorgeschlagene laufende Termin gehört NICHT
+ * in den Schlüssel — er kann sich während der Eingabe ändern, der Entwurf muss
+ * derselbe bleiben. In den Bestand kommt nichts davon ohne «Speichern».
  */
 export interface RunDraft {
   values: Record<string, number | null>
@@ -20,10 +22,14 @@ export interface RunDraft {
   performedOn: string
   measurementContext: Partial<ValidatedContext>
   protocol: Partial<ProtocolInfo>
+  /** Haken «Zum laufenden Termin zählen». */
+  useOpen: boolean
 }
 
+const PREFIX = 'kydon.draft.test.'
+
 export const runDraftKey = (athleteId: string, slug: string, assessmentId: string | null) =>
-  `kydon.draft.test.${[storedUser()?.id ?? '', athleteId, slug, assessmentId ?? ''].join('|')}`
+  `${PREFIX}${[storedUser()?.id ?? '', athleteId, slug, assessmentId ?? ''].join('|')}`
 
 export function readRunDraft(key: string): Partial<RunDraft> | null {
   try {
@@ -41,5 +47,36 @@ export function writeRunDraft(key: string, draft: RunDraft | null): void {
     else sessionStorage.removeItem(key)
   } catch {
     // Ohne Sitzungsspeicher gilt das bisherige Verhalten: nur im Bildschirm.
+  }
+}
+
+/**
+ * Nach dem Speichern: die Entwürfe dieses Kontos, dieser Person und dieses
+ * Tests gehen. `keep` rettet, was zu etwas anderem gehört (ein anderer, noch
+ * offener Termin mit anderem Wert).
+ */
+export function clearRunDrafts(
+  athleteId: string,
+  slug: string,
+  keep: (assessmentId: string, draft: Partial<RunDraft>) => boolean,
+): void {
+  const own = runDraftKey(athleteId, slug, null)
+  try {
+    for (const key of Object.keys(sessionStorage)) {
+      if (!key.startsWith(own)) continue
+      const draft = readRunDraft(key)
+      if (!draft || !keep(key.slice(own.length), draft)) sessionStorage.removeItem(key)
+    }
+  } catch {
+    // Ohne Sitzungsspeicher gibt es keine Entwürfe.
+  }
+}
+
+/** Beim Abmelden: keine begonnene Eingabe bleibt liegen. */
+export function clearAllRunDrafts(): void {
+  try {
+    for (const key of Object.keys(sessionStorage)) if (key.startsWith(PREFIX)) sessionStorage.removeItem(key)
+  } catch {
+    // Ohne Sitzungsspeicher gibt es keine Entwürfe.
   }
 }

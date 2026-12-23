@@ -146,8 +146,14 @@ export function HrvMeasureScreen() {
     setPhase('idle')
   }
 
+  // Sperrt sofort gegen die Doppelauslösung; frei nach einer neuen Messung.
+  const saving = useRef(false)
+  useEffect(() => {
+    if (!saved) saving.current = false
+  }, [saved, result])
   const save = () => {
-    if (!result || result.rejected || result.rmssd.value == null) return
+    if (!result || result.rejected || result.rmssd.value == null || saving.current) return
+    saving.current = true
     const observedAt = new Date().toISOString()
     const note = t('hrv.savedNote', { seconds: result.analysisSeconds, artifacts: formatNumber(result.artifactPct, locale, 1) })
     addObservation({ key: 'hrv_rmssd_ms', observedAt, value: Math.round(result.rmssd.value), device, note })
