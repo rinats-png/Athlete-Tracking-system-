@@ -3,7 +3,7 @@ import { unpackAthletes } from '../src/domain/dayPack'
 import type { StoredAthlete } from '../src/lib/store/localStore'
 import { sharedDocument, sharedOf, type Conflict } from '../src/domain/syncMerge'
 import { SERIES_AREAS, entriesOf, fieldsOf, hashOf, type Entry, type RecordArea } from '../src/domain/syncRecords'
-import { dayFields, type DayLists } from '../src/domain/syncDay'
+import { dayFields, disputed, type DayLists } from '../src/domain/syncDay'
 import { KIND_OF } from '../src/domain/syncSeries'
 import { athleteWithoutSensitive, showsNothing } from '../src/domain/sensitiveData'
 import { isBlankPlaceholder } from '../src/lib/store/placeholder'
@@ -59,12 +59,17 @@ const profileOf = (a: StoredAthlete, sensitive: boolean) => [...fieldsOf('profil
 /** Roh, wie es auf dem Gerät oder im Konto liegt: ein unlesbarer Athlet fehlte sonst einfach. */
 const unreadable = (server: KernServer, devices: Geraet[]) => [...server.documents.filter((r) => !r.deleted_at).map((r) => r.document), ...devices.flatMap((d) => (unpackAthletes((JSON.parse(d.speicher.getItem('kydon.data.v1')!) as { athletes: unknown[] }).athletes) as unknown[]))].filter((a) => !parseAthlete(a)).length
 
-/** Eine Rückfrage zu einem Tag, an dem auf keiner Seite etwas steht, das dieses Gerät gerade abgleicht. */
+/**
+ * Eine Rückfrage zu einem Tag, an dem auf keiner Seite etwas steht, das dieses Gerät gerade abgleicht. Hat jemand den Tag
+ * während des Laufs geleert, ist sie in den Listen schon entschieden; sie geht mit dem nächsten Abgleich, der auf jede
+ * Eingabe folgt (TB-d). Bliebe sie, meldete es der ruhige Schluss.
+ */
 function offersNothing(d: Geraet, c: Conflict): boolean {
   const area = c.area
   if (area !== 'diary' && area !== 'biometrics') return false
   const raw = d.athlete(c.athleteId)
   if (!raw) return false
+  if (area === 'diary' && c.day && !disputed(raw.tage?.[c.day] ?? {}).some((f) => c.fields.includes(f))) return false
   const mine = entriesOf(d.k.readSyncBase()?.documents[c.athleteId]?.sensitive ? raw : athleteWithoutSensitive(raw), area).get(c.id)
   return [mine, c.theirs].every((e) => !e || fieldsOf(area, e).size === 0)
 }
