@@ -313,6 +313,102 @@ test.describe('Angekreuzt, aber noch nicht gespeichert', () => {
   })
 })
 
+/** Neutrale Uhr (freier Zeitgeber) läuft: die Plan-Einheit bekommt den Platz nicht. */
+const neutraleUhr = async (page: Page) => {
+  // Das Öffnen der Einheit hat sie gestartet: den Platz frei machen, damit die Uhr zuerst läuft.
+  await page.goto('/plan')
+  await page.evaluate((k) => localStorage.removeItem(k), ACTIVE)
+  await page.goto('/plan/uhr')
+  await page.getByTestId('clock-start').click()
+  await expect(page.getByTestId('clock-run')).toBeVisible()
+}
+const uhrVerwerfen = async (page: Page) => {
+  await page.goto('/plan/uhr')
+  await page.getByTestId('clock-pause').click()
+  await page.getByTestId('clock-finish').click()
+  await page.getByTestId('finish-discard').click()
+  await page.getByTestId('finish-discard-confirm').click()
+  await expect.poll(() => running(page)).toBeNull()
+}
+const einheit = async (page: Page) => {
+  await page.goto(`/plan/heute?s=s1&d=${day(0)}`)
+  await expect(page.getByTestId('player-pain')).toBeVisible()
+}
+const wechsle = (page: Page, id: string) => page.evaluate((x) => {
+  const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+  if (!s.athletes.some((a: { id: string }) => a.id === 'a-zwei')) s.athletes.push({ ...structuredClone(s.athletes[0]), id: 'a-zwei', name: 'Zweite Person', isSelf: false, trainingBlocks: [] })
+  s.activeAthleteId = x || s.athletes[0].id
+  localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+}, id)
+
+test.describe('Haken, während eine andere Uhr läuft', () => {
+  test('der Haken bleibt nach Verlassen und Rückkehr stehen; abgewählt bleibt er weg', async ({ page }) => {
+    await heute(page)
+    await neutraleUhr(page)
+    await einheit(page)
+    await page.getByTestId('player-pain').check()
+    await page.goto('/plan')
+    await einheit(page)
+    await expect(page.getByTestId('player-pain')).toBeChecked()
+    await expect(page.getByTestId('report-ask')).toHaveCount(0)
+    await page.getByTestId('player-pain').uncheck()
+    await page.goto('/plan')
+    await einheit(page)
+    await expect(page.getByTestId('player-pain')).not.toBeChecked()
+  })
+
+  for (const id of GUARDED) {
+    for (const tab of ['selben', 'zweiten']) {
+      test(`${id}: Haken im ${tab} Tab, Uhr verworfen: gesperrt`, async ({ page }) => {
+        await heute(page)
+        await neutraleUhr(page)
+        const hier = tab === 'selben' ? page : await page.context().newPage()
+        await einheit(hier)
+        await hier.getByTestId('player-pain').check()
+        await uhrVerwerfen(page)
+        await open(page, id)
+        await expect(block(page)).toContainText('Gesperrt')
+        await expect(page.getByTestId('clock-start')).toBeDisabled()
+        await einheit(page)
+        await expect(page.getByTestId('player-pain')).toBeChecked()
+      })
+    }
+
+    test(`${id}: ruhende Einheit mit Haken von A unter der Uhr von B: A gesperrt, B nicht`, async ({ page }) => {
+      await heute(page)
+      await page.getByTestId('player-pain').check()
+      await page.getByTestId('player-start-clock').click()
+      await page.getByTestId('clock-start').click()
+      await expect(page.getByTestId('clock-run')).toBeVisible()
+      await wechsle(page, 'a-zwei')
+      await open(page, id)
+      await expect(block(page)).toContainText('Bestätige zuerst')
+      await uhrBestaetigen(page)
+      await page.getByTestId('workout-conflict-replace').click()
+      await expect(page.getByTestId('clock-run')).toBeVisible()
+      await wechsle(page, '')
+      await open(page, id)
+      await expect(block(page)).toContainText('Gesperrt')
+      await expect(page.getByTestId('clock-start')).toBeDisabled()
+    })
+  }
+
+  test('gespeichert trägt die Erledigung die Angabe, der Haken liegt nicht doppelt im Gerät', async ({ page }) => {
+    await heute(page)
+    await neutraleUhr(page)
+    await einheit(page)
+    await page.getByTestId('player-pain').check()
+    await uhrVerwerfen(page)
+    await einheit(page)
+    await page.getByTestId('player-rpe-5').click()
+    await page.getByTestId('player-minutes').fill('30')
+    await page.getByTestId('player-done').click()
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.workout.reports.v1'))).toBeNull()
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Gesperrt')
+  })
+})
+
 test('niedriges Querformat: Abbruchzeichen in der Pause ganz lesbar, die Zeit bleibt im Bild, in der Arbeit steht nur die Zahl', async ({ page }) => {
   test.setTimeout(180_000)
   await openGuest(page)
