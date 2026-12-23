@@ -5,6 +5,7 @@ import { codeFirst } from '../src/features/coach/nameCode'
 import { emptyAthlete, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredTestDay } from '../src/lib/store/localStore'
 import { messung, openStore } from './trainerDemo'
+import { netz } from './ohneNetz'
 
 /**
  * Unabhängige Abnahme A13: Gruppen bis 250 (Auftrag F.6, §12 COACHES).
@@ -330,7 +331,11 @@ test('Gleiche und fast gleiche Namen sind in jeder Liste unterscheidbar', async 
   await openStore(page, basis)
   const befund: Record<string, unknown> = {}
   for (const f of FLAECHEN) {
-    const namen = (await f.namen(page)).map(gelesen).filter((s) => /max/i.test(s))
+    let namen: string[] = []
+    // Die Liste kann beim Lesen noch laden (Firefox, WebKit); fehlen danach Namen, bleibt der Fall rot.
+    await expect
+      .poll(async () => (namen = (await f.namen(page)).map(gelesen).filter((s) => /max/i.test(s))).length, { timeout: 15_000, message: f.wo })
+      .toBeGreaterThanOrEqual(12)
     befund[f.wo] = { zahl: namen.length, doppelt: doppelte(namen), ohneUnterscheidung: doppelte(namen.map((n) => n.toLocaleLowerCase())), namen }
   }
   merke('namen', befund)
@@ -573,7 +578,7 @@ test('Ohne Netz: Gruppentest und Kiosk speichern bei 250 Personen', async ({ pag
   await page.reload()
   await page.waitForFunction(() => !!navigator.serviceWorker.controller)
   await page.waitForTimeout(4000)
-  await context.setOffline(true)
+  await netz(context, false)
   await geh(page, '/trainer/gruppentest?test=grip_strength')
   const inputs = page.locator('main ul li input[inputmode="decimal"]')
   await inputs.nth(249).fill('47')

@@ -656,6 +656,7 @@ function StationSheet({
         {needsEffortConfirmation(test) && <dd className="mt-1 font-semibold">{t('prep.groupWarning')}</dd>}
         {heatSensitive(test) && <dd className="font-semibold">{t('prep.heat')}</dd>}
       </dl>
+      <p className="mt-1 text-[10px]">{t('procedure.houseRule')}</p>
 
       <table className="mt-4 w-full border-collapse text-[12px]">
         <thead>
