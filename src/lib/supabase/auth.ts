@@ -286,10 +286,11 @@ export async function requestPasswordReset(email: string): Promise<PasswordReset
  * `partial`: die Daten sind gelöscht, das Anmeldekonto besteht noch.
  * `billing`: ein Abo liess sich nicht sicher beenden, deshalb wurde nicht gelöscht.
  * `team`: das Konto leitet ein Team mit weiteren Mitgliedern.
+ * `uncertain…`: dieser Versuch hat nicht gelöscht, ein früherer ohne Antwort vielleicht schon.
  */
 export type DeleteAccountOutcome =
   | { ok: true }
-  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'billing' | 'team' | 'partial' | 'unclear' }
+  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'billing' | 'team' | 'partial' | 'unclear' | 'uncertain' | 'uncertainBilling' }
 /** Antworten, nach denen es das Konto sicher noch gibt (`delete-account`). */
 const NOT_DELETED = new Set(['delete_failed', 'billing_cancel_failed', 'server_misconfigured', 'team_has_members'])
 
@@ -307,6 +308,13 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
     if (user) noteDeleted(user)
     return { ok: true }
   }
+  /** Ein früherer Versuch endete ohne Antwort: ob er die Daten gelöscht hat, weiss niemand. */
+  const open = earlier && !before.partial && !before.done
+  // Niemand weiss, was auf dem Server steht: ein Abgleich leerte sonst dieses Gerät oder lüde Gelöschtes wieder hoch.
+  const unsure = (reason: 'unclear' | 'uncertain' | 'uncertainBilling' = 'unclear'): DeleteAccountOutcome => {
+    setSyncEnabled(false)
+    return { ok: false, reason }
+  }
   // Vor der Anfrage: geht das Fenster zu, bevor die Antwort da ist, weiss es sonst niemand mehr.
   if (user) noteDeletion(user)
   try {
@@ -317,14 +325,14 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
     // zurück (R12.1a, K05). Ob die Anfrage noch ankam, ist damit nicht gesagt: der Vermerk bleibt,
     // und die Meldung sagt genau das — nicht «keine Verbindung» und nie «nichts entfernt».
     const answer = (error as { context?: unknown } | null)?.context
-    if (!(answer instanceof Response)) return { ok: false, reason: 'unclear' }
+    if (!(answer instanceof Response)) return unsure()
     // Ein 401 heisst: die Sitzung trägt nicht mehr. Dieser Versuch hat nichts gelöscht, ein früherer vielleicht schon.
     if (answer.status === 401) {
       // Nach einem unklaren Versuch: kennt der Anmeldedienst das Konto nicht mehr, hat jener gelöscht.
       if (earlier) {
         const { data: now, error: gone } = await supabase.auth.getUser()
         if (gone?.code === 'user_not_found') return done()
-        if (!now?.user) return { ok: false, reason: 'unclear' }
+        if (!now?.user) return unsure()
       }
       if (!earlier) accountExists(user)
       return { ok: false, reason: 'unauthorized' }
@@ -337,11 +345,13 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
       setSyncEnabled(false)
       return { ok: false, reason: 'partial' }
     }
-    if (!NOT_DELETED.has(said ?? '') && answer.status >= 500) return { ok: false, reason: 'unclear' }
-    accountExists(user)
+    if (!NOT_DELETED.has(said ?? '') && answer.status >= 500) return unsure()
+    // Ein Team mit Mitgliedern gibt es nach einer Löschung nicht mehr: diese Meldung behauptet nichts Falsches.
+    if (open && said !== 'team_has_members') return unsure(said === 'billing_cancel_failed' ? 'uncertainBilling' : 'uncertain')
+    if (!open) accountExists(user)
     return { ok: false, reason: said === 'billing_cancel_failed' ? 'billing' : said === 'team_has_members' ? 'team' : 'failed' }
   } catch {
-    return { ok: false, reason: user ? 'unclear' : 'offline' }
+    return user ? unsure() : { ok: false, reason: 'offline' }
   }
 }
 

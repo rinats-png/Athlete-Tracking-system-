@@ -186,19 +186,26 @@ test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
     expect(of(await lies(page), ['QBESTAND', '4817'])).toEqual([])
   })
 
-  test('unklar, dann ein klares Nein: das Konto besteht, das Angebot geht', async ({ browser }) => {
+  test('unklar, dann ein klares Nein: ob schon gelöscht ist, bleibt offen', async ({ browser }) => {
     const { page } = await open(browser, TRAINER)
     await answer(page, 500, 'irgendein_fehler')
     await remove(page)
     await expect(offer(page)).toBeVisible()
-    await expect(page.getByText('Dein Konto besteht noch')).toHaveCount(0)
-    await answer(page, 401, 'unauthorized')
-    await page.getByTestId('delete-account-confirm').click()
-    await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()
-    await expect(offer(page), 'die abgelaufene Sitzung klärt nichts').toBeVisible()
-    await answer(page, 500, 'delete_failed')
-    await page.getByTestId('delete-account-confirm').click()
+    for (const [error, status] of [['delete_failed', 500], ['billing_cancel_failed', 502]] as const) {
+      await answer(page, status, error)
+      await page.getByTestId('delete-account-confirm').click()
+      await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Ob ein früherer Versuch schon Daten gelöscht hat')
+      await expect(page.getByText(/Dein Konto besteht noch|wurde nicht gelöscht/)).toHaveCount(0)
+      await expect(offer(page), error).toBeVisible()
+    }
+    expect(await page.evaluate(() => localStorage.getItem('kydon.sync.enabled'))).toBe('off')
+    // Auch wenn der Dienst das Konto später wieder sieht, bleibt der offene Ausgang vermerkt.
+    await page.evaluate(() => localStorage.setItem('kydon.account.deleting.v1', localStorage.getItem('kydon.account.deleting.v1')!.replace(/"at":\d+/, `"at":${Date.now() - 600_000}`)))
+    await profile(page)
     await expect(offer(page)).toHaveCount(0)
+    await answer(page, 500, 'delete_failed')
+    await remove(page)
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Ob ein früherer Versuch schon Daten gelöscht hat')
   })
 })
 

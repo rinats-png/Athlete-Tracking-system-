@@ -7279,7 +7279,9 @@
       "failed": "Slettingen mislyktes. Kontoen din finnes fortsatt. Prøv igjen.",
       "billing": "Et abonnement kunne ikke avsluttes sikkert, derfor ble ingenting slettet. Kontoen din finnes fortsatt. Prøv igjen senere.",
       "partial": "Bare delvis slettet: dataene dine på serveren er fjernet, men innloggingskontoen finnes fortsatt. Slett en gang til. Synkroniseringen er slått av på denne enheten.",
-      "team": "Du leder et lag med andre medlemmer, så kontoen din kan ikke slettes slik. Fjern først medlemmene eller løs opp laget. Utøverne i lagets data slettes sammen med kontoen din."
+      "team": "Du leder et lag med andre medlemmer, så kontoen din kan ikke slettes slik. Fjern først medlemmene eller løs opp laget. Utøverne i lagets data slettes sammen med kontoen din.",
+      "uncertain": "Slettingen mislyktes. Det er ikke kjent om et tidligere forsøk allerede har slettet data. Prøv igjen. Synkroniseringen er slått av på denne enheten; du kan slå den på igjen i profilen.",
+      "uncertainBilling": "Et abonnement kunne ikke avsluttes på en sikker måte. Det er ikke kjent om et tidligere forsøk allerede har slettet data. Prøv igjen senere. Synkroniseringen er slått av på denne enheten; du kan slå den på igjen i profilen."
     },
     "signedInAs": "Logget inn som {{name}}",
     "planChosen": "Valgt nivå: {{plan}}",
@@ -7314,7 +7316,7 @@
       "samePassword": "Det nye passordet må være forskjellig fra det forrige."
     },
     "deleteUnclear": {
-      "body": "Appen vet ikke om kontoen din allerede er slettet: svaret fra serveren kom ikke fram. Prøv igjen eller logg inn på nytt. Hvis ingen av delene virker lenger, finnes kontoen sannsynligvis ikke mer. Da kan du fjerne alt som hører til den, fra denne enheten.",
+      "body": "Appen vet ikke om kontoen din allerede er slettet: svaret fra serveren kom ikke fram. Prøv igjen eller logg inn på nytt. Hvis ingen av delene virker lenger, finnes kontoen sannsynligvis ikke mer. Da kan du fjerne alt som hører til den, fra denne enheten. Synkroniseringen er slått av på denne enheten; du kan slå den på igjen i profilen.",
       "wipe": "Fjern kontoens data fra enheten",
       "warning": "Det som bare ligger på denne enheten, er deretter borte for godt. Finnes kontoen likevel fortsatt, beholdes den, og du logges ut her."
     }

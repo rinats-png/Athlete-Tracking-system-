@@ -7279,7 +7279,9 @@
       "failed": "Deletion failed. Your account still exists. Please try again.",
       "billing": "A subscription could not be ended reliably, so nothing was deleted yet. Your account still exists. Please try again later.",
       "partial": "Only partly deleted: your data on the server has been removed, your sign-in account still exists. Please delete once more. Sync is switched off on this device.",
-      "team": "You lead a team with other members, so your account cannot be deleted like this. First remove the members or dissolve the team. The athletes in the team’s data are deleted with your account."
+      "team": "You lead a team with other members, so your account cannot be deleted like this. First remove the members or dissolve the team. The athletes in the team’s data are deleted with your account.",
+      "uncertain": "Deletion failed. We do not know whether an earlier attempt has already deleted data. Please try again. Sync is switched off on this device; you can switch it on again in your profile.",
+      "uncertainBilling": "A subscription could not be ended reliably. We do not know whether an earlier attempt has already deleted data. Please try again later. Sync is switched off on this device; you can switch it on again in your profile."
     },
     "signedInAs": "Signed in as {{name}}",
     "planChosen": "Chosen tier: {{plan}}",
@@ -7314,7 +7316,7 @@
       "samePassword": "The new password must differ from the previous one."
     },
     "deleteUnclear": {
-      "body": "The app does not know whether your account has already been deleted: the server’s answer did not arrive. Try again or sign in again. If neither works any more, the account probably no longer exists. You can then remove everything that belongs to it from this device.",
+      "body": "The app does not know whether your account has already been deleted: the server’s answer did not arrive. Try again or sign in again. If neither works any more, the account probably no longer exists. You can then remove everything that belongs to it from this device. Sync is switched off on this device; you can switch it on again in your profile.",
       "wipe": "Remove this account’s data from the device",
       "warning": "Anything stored only on this device is then gone for good. If the account still exists after all, it stays, and you are signed out here."
     }

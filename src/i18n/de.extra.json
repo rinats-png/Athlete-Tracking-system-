@@ -7279,7 +7279,9 @@
       "failed": "Das Löschen ist fehlgeschlagen. Dein Konto besteht noch. Bitte erneut versuchen.",
       "billing": "Ein Abo liess sich nicht sicher beenden, deshalb wurde nicht gelöscht. Dein Konto besteht noch. Versuche es später erneut.",
       "partial": "Nur zum Teil gelöscht: Deine Daten auf dem Server sind entfernt, dein Anmeldekonto besteht noch. Bitte lösche noch einmal. Der Abgleich ist auf diesem Gerät ausgeschaltet.",
-      "team": "Du leitest ein Team mit weiteren Mitgliedern; so lässt sich dein Konto nicht löschen. Entferne zuerst die Mitglieder oder löse das Team auf. Die Athleten im Teambestand werden mit deinem Konto gelöscht."
+      "team": "Du leitest ein Team mit weiteren Mitgliedern; so lässt sich dein Konto nicht löschen. Entferne zuerst die Mitglieder oder löse das Team auf. Die Athleten im Teambestand werden mit deinem Konto gelöscht.",
+      "uncertain": "Das Löschen ist fehlgeschlagen. Ob ein früherer Versuch schon Daten gelöscht hat, ist nicht bekannt. Bitte erneut versuchen. Der Abgleich ist auf diesem Gerät ausgeschaltet; im Profil lässt er sich wieder einschalten.",
+      "uncertainBilling": "Ein Abo liess sich nicht sicher beenden. Ob ein früherer Versuch schon Daten gelöscht hat, ist nicht bekannt. Versuche es später erneut. Der Abgleich ist auf diesem Gerät ausgeschaltet; im Profil lässt er sich wieder einschalten."
     },
     "signedInAs": "Angemeldet als {{name}}",
     "planChosen": "Gewählte Stufe: {{plan}}",
@@ -7314,7 +7316,7 @@
       "samePassword": "Das neue Passwort muss sich vom bisherigen unterscheiden."
     },
     "deleteUnclear": {
-      "body": "Ob dein Konto schon gelöscht ist, weiss die App nicht: Die Antwort des Servers kam nicht an. Versuche es noch einmal oder melde dich neu an. Geht beides nicht mehr, gibt es das Konto wahrscheinlich nicht mehr. Dann kannst du hier alles, was zu ihm gehört, von diesem Gerät entfernen.",
+      "body": "Ob dein Konto schon gelöscht ist, weiss die App nicht: Die Antwort des Servers kam nicht an. Versuche es noch einmal oder melde dich neu an. Geht beides nicht mehr, gibt es das Konto wahrscheinlich nicht mehr. Dann kannst du hier alles, was zu ihm gehört, von diesem Gerät entfernen. Der Abgleich ist auf diesem Gerät ausgeschaltet; im Profil lässt er sich wieder einschalten.",
       "wipe": "Daten dieses Kontos vom Gerät entfernen",
       "warning": "Was nur auf diesem Gerät liegt, ist danach endgültig weg. Besteht das Konto doch noch, bleibt es bestehen, und du wirst hier abgemeldet."
     }

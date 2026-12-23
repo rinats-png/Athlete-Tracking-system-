@@ -7,6 +7,8 @@
  * vor der Anfrage und fällt erst, wenn feststeht, ob es das Konto noch gibt.
  * Allein aus einer abgelaufenen Sitzung folgt nichts.
  *
+ * Nach einer verlorenen Antwort kann die App nie mehr sagen, es sei nichts gelöscht.
+ *
  * Zwei Befunde stehen fest und bleiben im Vermerk: `partial` (die Daten sind
  * gelöscht, das Anmeldekonto besteht noch) und `done` (alles gelöscht, das
  * Gerät ist noch nicht geräumt — ging das Fenster zu, räumt der nächste Start).
@@ -20,12 +22,14 @@ export interface Deletion {
   at: number
   partial?: boolean
   done?: boolean
+  /** Der Dienst hat das Konto seither gesehen: das Angebot zum Räumen verschwindet, der offene Ausgang bleibt. */
+  seen?: boolean
 }
 
 export function readDeletion(): Deletion | null {
   try {
     const note = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<Deletion> | null
-    return typeof note?.user === 'string' ? { user: note.user, at: Number(note.at) || 0, partial: note.partial === true, done: note.done === true } : null
+    return typeof note?.user === 'string' ? { user: note.user, at: Number(note.at) || 0, partial: note.partial === true, done: note.done === true, seen: note.seen === true } : null
   } catch {
     return null
   }
@@ -50,7 +54,7 @@ export const noteDeleted = (user: string): void => write({ user, at: Date.now(),
 /** Das Konto, von dem niemand weiss, ob es noch besteht. */
 export const unclearDeletion = (): string | null => {
   const note = readDeletion()
-  return note && !note.partial && !note.done ? note.user : null
+  return note && !note.partial && !note.done && !note.seen ? note.user : null
 }
 
 /** Es besteht noch: der Dienst hat genau diesen Versuch beantwortet, oder jemand hat sich eben damit angemeldet. */
@@ -66,5 +70,6 @@ export function accountExists(user: string | undefined): void {
 export function accountSeen(user: string): void {
   const note = readDeletion()
   // Nach einer halben Löschung besteht das Konto ohnehin: der Hinweis soll bleiben.
-  if (note && !note.partial && Math.abs(Date.now() - note.at) > UNDERWAY) accountExists(user)
+  // Dass es das Konto gibt, sagt nicht, dass die Daten noch da sind: der Vermerk bleibt.
+  if (note && note.user === user && !note.partial && !note.done && Math.abs(Date.now() - note.at) > UNDERWAY) write({ ...note, seen: true })
 }

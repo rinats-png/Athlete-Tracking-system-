@@ -7279,7 +7279,9 @@
       "failed": "La eliminación ha fallado. Tu cuenta sigue existiendo. Inténtalo de nuevo.",
       "billing": "No se pudo finalizar una suscripción con seguridad, así que no se ha borrado nada. Tu cuenta sigue existiendo. Inténtalo más tarde.",
       "partial": "Borrado solo en parte: tus datos en el servidor se han eliminado, pero tu cuenta de acceso sigue existiendo. Vuelve a eliminar. La sincronización está desactivada en este dispositivo.",
-      "team": "Diriges un equipo con otros miembros, así que tu cuenta no se puede eliminar de este modo. Primero quita a los miembros o disuelve el equipo. Los atletas de los datos del equipo se eliminan con tu cuenta."
+      "team": "Diriges un equipo con otros miembros, así que tu cuenta no se puede eliminar de este modo. Primero quita a los miembros o disuelve el equipo. Los atletas de los datos del equipo se eliminan con tu cuenta.",
+      "uncertain": "La eliminación ha fallado. No se sabe si un intento anterior ya borró datos. Inténtalo de nuevo. La sincronización está desactivada en este dispositivo; puedes volver a activarla en el perfil.",
+      "uncertainBilling": "No se pudo cancelar una suscripción de forma segura. No se sabe si un intento anterior ya borró datos. Inténtalo más tarde. La sincronización está desactivada en este dispositivo; puedes volver a activarla en el perfil."
     },
     "signedInAs": "Sesión iniciada como {{name}}",
     "planChosen": "Nivel elegido: {{plan}}",
@@ -7314,7 +7316,7 @@
       "samePassword": "La nueva contraseña debe ser distinta de la anterior."
     },
     "deleteUnclear": {
-      "body": "La aplicación no sabe si tu cuenta ya se ha eliminado: la respuesta del servidor no llegó. Inténtalo de nuevo o vuelve a iniciar sesión. Si ya no funciona ninguna de las dos cosas, probablemente la cuenta ya no existe. Entonces puedes quitar de este dispositivo todo lo que le pertenece.",
+      "body": "La aplicación no sabe si tu cuenta ya se ha eliminado: la respuesta del servidor no llegó. Inténtalo de nuevo o vuelve a iniciar sesión. Si ya no funciona ninguna de las dos cosas, probablemente la cuenta ya no existe. Entonces puedes quitar de este dispositivo todo lo que le pertenece. La sincronización está desactivada en este dispositivo; puedes volver a activarla en el perfil.",
       "wipe": "Quitar del dispositivo los datos de esta cuenta",
       "warning": "Lo que solo está en este dispositivo se pierde definitivamente. Si la cuenta todavía existe, se mantiene y aquí se cierra la sesión."
     }

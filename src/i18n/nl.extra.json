@@ -7279,7 +7279,9 @@
       "failed": "Verwijderen is mislukt. Je account bestaat nog. Probeer het opnieuw.",
       "billing": "Een abonnement kon niet betrouwbaar worden beëindigd, daarom is er niets verwijderd. Je account bestaat nog. Probeer het later opnieuw.",
       "partial": "Slechts gedeeltelijk verwijderd: je gegevens op de server zijn gewist, je aanmeldaccount bestaat nog. Verwijder nog een keer. Synchroniseren staat op dit apparaat uit.",
-      "team": "Je leidt een team met andere leden, dus zo kan je account niet worden verwijderd. Verwijder eerst de leden of hef het team op. De atleten in de teamgegevens worden met je account verwijderd."
+      "team": "Je leidt een team met andere leden, dus zo kan je account niet worden verwijderd. Verwijder eerst de leden of hef het team op. De atleten in de teamgegevens worden met je account verwijderd.",
+      "uncertain": "Het verwijderen is mislukt. Het is niet bekend of een eerdere poging al gegevens heeft gewist. Probeer het opnieuw. Synchroniseren staat uit op dit apparaat; in je profiel kun je het weer aanzetten.",
+      "uncertainBilling": "Een abonnement kon niet betrouwbaar worden beëindigd. Het is niet bekend of een eerdere poging al gegevens heeft gewist. Probeer het later opnieuw. Synchroniseren staat uit op dit apparaat; in je profiel kun je het weer aanzetten."
     },
     "signedInAs": "Aangemeld als {{name}}",
     "planChosen": "Gekozen niveau: {{plan}}",
@@ -7314,7 +7316,7 @@
       "samePassword": "Het nieuwe wachtwoord moet verschillen van het vorige."
     },
     "deleteUnclear": {
-      "body": "De app weet niet of je account al is verwijderd: het antwoord van de server kwam niet aan. Probeer het opnieuw of meld je opnieuw aan. Lukt geen van beide meer, dan bestaat het account waarschijnlijk niet meer. Dan kun je alles wat erbij hoort van dit apparaat verwijderen.",
+      "body": "De app weet niet of je account al is verwijderd: het antwoord van de server kwam niet aan. Probeer het opnieuw of meld je opnieuw aan. Lukt geen van beide meer, dan bestaat het account waarschijnlijk niet meer. Dan kun je alles wat erbij hoort van dit apparaat verwijderen. Synchroniseren staat uit op dit apparaat; in je profiel kun je het weer aanzetten.",
       "wipe": "Gegevens van dit account van het apparaat verwijderen",
       "warning": "Wat alleen op dit apparaat staat, is daarna definitief weg. Bestaat het account toch nog, dan blijft het bestaan en word je hier afgemeld."
     }

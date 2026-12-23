@@ -7279,7 +7279,9 @@
       "failed": "Raderingen misslyckades. Ditt konto finns kvar. Försök igen.",
       "billing": "En prenumeration kunde inte avslutas säkert, därför raderades ingenting. Ditt konto finns kvar. Försök igen senare.",
       "partial": "Bara delvis raderat: dina uppgifter på servern är borttagna, men ditt inloggningskonto finns kvar. Radera en gång till. Synkroniseringen är avstängd på den här enheten.",
-      "team": "Du leder ett team med andra medlemmar, så ditt konto kan inte raderas så här. Ta först bort medlemmarna eller upplös teamet. Idrottarna i teamets data raderas tillsammans med ditt konto."
+      "team": "Du leder ett team med andra medlemmar, så ditt konto kan inte raderas så här. Ta först bort medlemmarna eller upplös teamet. Idrottarna i teamets data raderas tillsammans med ditt konto.",
+      "uncertain": "Raderingen misslyckades. Det är inte känt om ett tidigare försök redan har raderat data. Försök igen. Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen.",
+      "uncertainBilling": "Ett abonnemang kunde inte avslutas säkert. Det är inte känt om ett tidigare försök redan har raderat data. Försök igen senare. Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen."
     },
     "signedInAs": "Inloggad som {{name}}",
     "planChosen": "Vald nivå: {{plan}}",
@@ -7314,7 +7316,7 @@
       "samePassword": "Det nya lösenordet måste skilja sig från det tidigare."
     },
     "deleteUnclear": {
-      "body": "Appen vet inte om ditt konto redan är raderat: serverns svar kom inte fram. Försök igen eller logga in på nytt. Om inget av det fungerar längre finns kontot förmodligen inte kvar. Då kan du ta bort allt som hör till det från den här enheten.",
+      "body": "Appen vet inte om ditt konto redan är raderat: serverns svar kom inte fram. Försök igen eller logga in på nytt. Om inget av det fungerar längre finns kontot förmodligen inte kvar. Då kan du ta bort allt som hör till det från den här enheten. Synkroniseringen är avstängd på den här enheten; du kan slå på den igen i profilen.",
       "wipe": "Ta bort kontots data från enheten",
       "warning": "Det som bara finns på den här enheten är sedan borta för gott. Om kontot ändå finns kvar behålls det, och du loggas ut här."
     }
