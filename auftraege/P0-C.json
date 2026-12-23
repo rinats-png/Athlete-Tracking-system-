@@ -51,7 +51,8 @@
   "tests/sync-eingabe.spec.ts",
   "tests/syncKernEingang.ts",
   "src/features/coach/CoachSettings.tsx",
-  "src/domain/unsent.ts"
+  "src/domain/unsent.ts",
+  "src/lib/store/restorePoints.ts"
  ],
  "haengtAb": [
   "P0-S1"
