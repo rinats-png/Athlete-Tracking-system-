@@ -28,7 +28,8 @@
   "tests/syncKern.ts",
   "tests/fremdpruefung-p0.spec.ts",
   "tests/sync-abmelden.spec.ts",
-  "tests/raeumen-zweites-fenster.spec.ts"
+  "tests/raeumen-zweites-fenster.spec.ts",
+  "tests/zwei-reiter-start.spec.ts"
  ],
  "haengtAb": [
   "P0-S1"
