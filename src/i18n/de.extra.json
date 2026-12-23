@@ -3486,7 +3486,7 @@
     "next": {
       "title": "Nächster Block",
       "phase": "Als Phase für den nächsten Block ist «{{phase}}» vorgeschlagen. Du kannst sie ändern.",
-      "unproven": "Bei diesen Tests ist keine Verbesserung über der Messschwankung belegt: {{tests}}.",
+      "unproven": "Bei diesen Tests ist in diesem Block keine Verbesserung über der Messschwankung belegt: {{tests}}.",
       "missing": "Diese Messungen am Blockende fehlen noch: {{tests}}.",
       "note": "Welche Lücken offen sind, ergibt sich beim Planen aus den neuen Messungen. Der Bericht schlägt keine Trainingsinhalte vor.",
       "button": "Nächsten Block planen"

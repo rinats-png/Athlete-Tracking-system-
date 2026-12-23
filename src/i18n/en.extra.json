@@ -3486,7 +3486,7 @@
     "next": {
       "title": "Next block",
       "phase": "\"{{phase}}\" is suggested as the phase for the next block. You can change it.",
-      "unproven": "For these tests no improvement beyond the measurement error is proven: {{tests}}.",
+      "unproven": "For these tests no improvement beyond the measurement error is proven in this block: {{tests}}.",
       "missing": "These measurements at the end of the block are still missing: {{tests}}.",
       "note": "Which gaps are open follows from the new measurements when you plan. The report does not suggest training content.",
       "button": "Plan next block"

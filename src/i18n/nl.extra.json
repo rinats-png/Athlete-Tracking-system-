@@ -3486,7 +3486,7 @@
     "next": {
       "title": "Volgend blok",
       "phase": "«{{phase}}» wordt voorgesteld als fase van het volgende blok. Je kunt dit wijzigen.",
-      "unproven": "Bij deze tests is geen verbetering boven de meetfout aangetoond: {{tests}}.",
+      "unproven": "Bij deze tests is in dit blok geen verbetering boven de meetfout aangetoond: {{tests}}.",
       "missing": "Deze metingen aan het einde van het blok ontbreken nog: {{tests}}.",
       "note": "Welke hiaten open zijn, volgt bij het plannen uit de nieuwe metingen. Het rapport stelt geen trainingsinhoud voor.",
       "button": "Volgend blok plannen"

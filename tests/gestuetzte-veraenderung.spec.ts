@@ -14,7 +14,7 @@ import { changeReport, heldChange, heldKey } from '../src/domain/change'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredData, StoredResult } from '../src/lib/store/localStore'
 import { sanitizeFacts } from '../supabase/functions/_shared/phrase'
-import { PLAN_OFF_REASON, PLAN_ON } from './helpers'
+import { ADVICE_OFF_REASON, PLAN_OFF_REASON, PLAN_ON, SKIP_ADVICE } from './helpers'
 import { messung, openStore } from './trainerDemo'
 
 /**
@@ -252,4 +252,17 @@ test('Nächster Block: eine anhaltende Verbesserung zählt nur, wenn sie im Bloc
   // Die Verbesserung kam am 4. Juni: vor dem Block ab 8. Juni, im Block ab 1. Juni.
   expect(offen(block('2026-06-08', 1))).toEqual(['cooper_12min'])
   expect(offen(block('2026-06-01', 2))).toEqual([])
+})
+
+test('Nächster Block: Verbesserung von vor dem Block, der Hinweis spricht nur von diesem Block', async ({ page }) => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
+  test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
+  await page.clock.setFixedTime(HEUTE)
+  const d = bestand(reihe([...VORHER, 3200, 3210]))
+  const at = '2026-06-08T08:00:00.000Z'
+  d.athletes[0].trainingBlocks = [{ id: 'b1', family: 'combat_grappling', disciplineId: 'judo', phase: 'BUILD', startDay: '2026-06-08', weeks: 1, retestMetrics: ['cooper_12min'], sessions: [], completions: [], status: 'active', createdAt: at, updatedAt: at }] as never
+  await openStore(page, d)
+  await page.goto('/plan/block')
+  await expect(page.getByTestId('block-metric-cooper_12min')).toContainText('deutlich über dem Mittel')
+  await expect(page.getByTestId('block-next-unproven')).toContainText('in diesem Block keine Verbesserung')
 })
