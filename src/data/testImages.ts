@@ -23,6 +23,8 @@ export const TEST_IMAGE_NUMBER: Record<string, number> = {
   special_judo_fitness_test: 1,
   special_wrestling_fitness_test: 9,
   punch_test_180s: 20,
+  // Dieselbe Szene: Boxer am Sandsack.
+  straight_punches_30s: 20,
   judogi_chin_up_reps: 2,
   judogi_chin_up_hold: 3,
   // Dieselbe Haltung: Anzug über der Stange, Ellenbogen gebeugt, Füsse frei.

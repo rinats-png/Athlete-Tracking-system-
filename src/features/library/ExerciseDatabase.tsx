@@ -11,6 +11,8 @@ import { planMode } from '@/domain/planMode'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cn } from '@/lib/utils'
 import { ComplexityDot, CoachPill } from './bits'
+import { builtInMethod } from '@/domain/builtInMethods'
+import { MethodClassInfo } from '@/features/shared/MethodClassInfo'
 import { SafetyTags } from './SafetyNote'
 import { isSafetyKind } from '@/domain/exerciseCaution'
 
@@ -20,7 +22,7 @@ const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-sur
 const QUICK_PATTERNS = ['SQUAT_KNEE_DOMINANT', 'HINGE_HIP_EXTENSION', 'HORIZONTAL_PUSH', 'VERTICAL_PULL', 'JUMP_PLYOMETRIC', 'ANTI_EXTENSION_STABILITY', 'MOBILITY_ROM', 'CONDITIONING_CYCLIC_MIXED']
 
 /**
- * Übungsdatenbank (128 kuratierte Übungen, v1.1): Suche und kontrollierte
+ * Übungsdatenbank (132 Übungen: 128 geliefert, v1.1, dazu 4 eigene): Suche und kontrollierte
  * Filter. Mobil (R10.4): Suche oben, Schnellmuster in einer scrollbaren
  * Zeile, erweiterte Filter in einem zuklappbaren Glasfeld; aktive Filter als
  * entfernbare Marken mit «Alle zurücksetzen». Die Filter entsprechen den Feldern der Datenbank — keine freie
@@ -33,7 +35,10 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
   // «Bewegt/gehalten» gilt nur innerhalb der Beweglichkeit.
   const set = (patch: Partial<ExerciseFilter>) => setF((x) => ({ ...x, ...('pattern' in patch ? { rom: null } : {}), ...patch }))
   const { data } = useAppData()
-  const notes = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview' ? notesFor(f.pattern, data.profile.disciplineId) : []
+  // Der Aufwärm-Hinweis ordnet nur ein, was eine Studie fand, und steht in jedem Bau. Die übrigen
+  // legen ein Zusatzprogramm nahe (Schulter, Rumpf, Hüfte) und bleiben ungeprüft in der Vorschau.
+  const preview = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview'
+  const notes = notesFor(f.pattern, data.profile.disciplineId).filter((n) => preview || n.id === 'warmup')
   const patterns = useMemo(() => [...new Set(exercises.flatMap((e) => e.patterns))].sort(), [exercises])
   const equipment = useMemo(() => [...new Set(exercises.flatMap((e) => e.equipment))].sort(), [exercises])
   const categories = useMemo(() => [...new Set(exercises.map((e) => e.category))], [exercises])
@@ -81,10 +86,13 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
         </div>
       )}
       {notes.map((n) => (
-        <p key={n.id} className="mb-2 text-[13px] text-ink-secondary" data-testid={`exdb-note-${n.id}`}>
+        <div key={n.id} className="mb-2">
+        <p className="text-[13px] text-ink-secondary" data-testid={`exdb-note-${n.id}`}>
           {t(`lib.methodNote.${n.id}`)}{' '}
-          <a href={n.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-accent-text underline underline-offset-2">{t('setlog.format.source', { name: n.source.label })}<ExternalLink size={12} aria-hidden /></a>
+          {n.sources.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className="mr-2 inline-flex min-h-11 items-center gap-1 text-accent-text underline underline-offset-2">{t('setlog.format.source', { name: s.label })}<ExternalLink size={12} aria-hidden /></a>)}
         </p>
+        {n.id === 'warmup' && <MethodClassInfo name={t('method.builtIn.warmup.name')} method={builtInMethod('warmup')} testId="exdb-method-warmup" template={false} note={t('method.builtIn.warmup.note')} />}
+        </div>
       ))}
       {active.length > 0 && (
         <div className="mb-2 flex flex-wrap items-center gap-1.5" data-testid="exdb-active" aria-label={t('lib.filter.active')} role="group">

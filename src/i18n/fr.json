@@ -1128,7 +1128,7 @@
   },
   "lever": {
     "title": "Écart à l'exigence",
-    "intro": "Là où huit semaines rapportent le plus : l'exigence de ta discipline face à ton profil mesuré, axe par axe.",
+    "intro": "L'exigence de ta discipline face à ton profil mesuré, axe par axe.",
     "requirement": "Exigence",
     "yours": "Toi",
     "open": "ouvert",
@@ -1137,11 +1137,11 @@
     "evidence_other": "d'après {{count}} mesures",
     "noDiscipline": "Sans discipline choisie, il n'y a pas d'exigence pour lire le profil. Choisis-en une dans ton profil.",
     "unrated": "Mesurés, mais sans niveau :",
-    "tooFew": "Dès qu'un axe de ta discipline est couvert, ceci montre où le temps est le mieux placé.",
+    "tooFew": "Dès qu'un axe de ta discipline est couvert, la comparaison s'affiche ici.",
     "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :",
     "pending": "KYDON n'a pas encore de mesure pour cela :",
     "unweighted": "Axes mesurés sans niveau d'exigence, donc non classés :",
-    "where": "L'app dit où le temps est le mieux placé. Ce que tu y fais est ton affaire — avec ton entraîneur.",
+    "where": "Ce que tu en tires est ton affaire — avec ton entraîneur.",
     "all": "Classement complet",
     "method": "Levier = niveau d'exigence de la discipline (0–1, un réglage par défaut de cette app, pas une valeur de la littérature) × marge (100 − percentile). « Ouvert » signifie : exigence à partir de {{req}} et percentile sous {{score}}."
   },
@@ -2298,7 +2298,8 @@
       "title": "À voir en premier"
     },
     "reason": {
-      "declining": "Évolution en baisse sur plusieurs tests",
+      "declining_one": "Évolution en baisse : {{test}}",
+      "declining_other": "Évolution en baisse sur {{count}} tests",
       "no_assessment": "Pas encore de mesure",
       "overdue": "Mesure en retard",
       "overdueDays": "Mesure en retard depuis {{days}} jours",

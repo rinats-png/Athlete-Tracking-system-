@@ -266,6 +266,13 @@ export const TEST_CLASSIFICATION: Record<string, TestClassification> = {
     dimensionMetrics: { strength_endurance: 'reps', power: 'reps' },
     direction: 'higher_is_better',
   },
+  straight_punches_30s: {
+    category: 'conditioning',
+    dimension: 'strength_endurance',
+    // Nur Ausdauer: Die Zahl der Schläge sagt nichts über ihre Kraft.
+    dimensionMetrics: { strength_endurance: 'reps' },
+    direction: 'higher_is_better',
+  },
   punch_test_60s: {
     category: 'conditioning',
     dimension: 'strength_endurance',

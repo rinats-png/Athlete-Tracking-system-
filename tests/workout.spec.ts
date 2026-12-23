@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openDemo, querBlickDannHochkant } from './helpers'
+import { openDemo, querBlickDannHochkant, uhr20zu10 } from './helpers'
 
 /**
  * Training starten und Zähler (Entscheidung 13.10.2026, Mockups A und C):
@@ -254,7 +254,7 @@ test.describe('Bildschirme', () => {
   test('Rundenuhr: Vorlage, Vorlauf, Pause, Beenden mit RPE → Zusammenfassung mit Runden', async ({ page }) => {
     await openDemo(page)
     await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
-    await page.getByTestId('clock-preset-tabata').click()
+    await uhr20zu10(page)
     await expect(page.getByTestId('clock-rounds')).toHaveValue('8')
     await page.getByTestId('clock-start').click()
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', 'prep')

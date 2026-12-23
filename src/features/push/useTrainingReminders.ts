@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { loadExtra } from '@/i18n'
 import { planMode } from '@/domain/planMode'
+import { openPlan } from '@/domain/selfMadePlan'
 import { PUSH_CHANGED, pushFlag, syncPushTraining } from '@/lib/push'
 import { localInstant, localNow, localNotifyState, showLocalNotification } from '@/lib/trainingReminders'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -26,7 +27,8 @@ const LOCAL_WINDOW_MS = 24 * 3_600_000
 export function useTrainingReminders(): void {
   const { t } = useTranslation()
   const { trainingBlocks } = useAppData()
-  const block = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' ? null : trainingBlocks.find((b) => b.status === 'active') ?? null
+  // Ohne Plan-Schalter zählen nur selbst erstellte Pläne (`domain/selfMadePlan.ts`).
+  const block = openPlan(trainingBlocks.find((b) => b.status === 'active') ?? null, planMode(import.meta.env?.VITE_TRAINING_PLAN))
   // Alle fünf Minuten neu rechnen: eine verstrichene Erinnerung fällt heraus, die nächste rückt nach.
   const [tick, setTick] = useState(() => localNow())
   useEffect(() => {

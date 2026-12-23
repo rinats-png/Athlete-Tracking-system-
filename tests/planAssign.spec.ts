@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { openDemo, profileEntry } from './helpers'
+import { openDemo, PLAN_LIVE, PLAN_OFF_REASON, PLAN_ON, profileEntry } from './helpers'
 import { assignedSessionId, exportPlan, importPlan } from '../src/domain/planFile'
 import { createOwnBlock, addOwnSession } from '../src/domain/trainingBlock'
 import { isMinor } from '../src/domain/minor'
@@ -111,6 +111,7 @@ const noBlock = (page: Page) =>
   })
 
 test.describe('Zuweisung: Athlet', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
 
   test('Angebot: alle Freigaben aus, Puls und Dauer nur mit «erledigt»; Annehmen legt den Block mit Zuweisung an und meldet die Wahl', async ({ page }) => {
     const calls = await signedIn(page, { offers: [offerRow()] })
@@ -186,6 +187,7 @@ test.describe('Zuweisung: Athlet', () => {
 })
 
 test.describe('Zuweisung: Trainer', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
   test('Plan an verbundenen Athleten mit Konto senden; die Nutzlast ist die Struktur, ohne Evidenz', async ({ page }) => {
     const calls = await signedIn(page, { links: [{ athlete_id: 'ath-1', athletes: { first_name: 'Liam', last_name: 'K', user_id: 'u1' } }, { athlete_id: 'ath-2', athletes: { first_name: 'Ohne', last_name: 'Konto', user_id: null } }] })
     await openDemo(page)
@@ -244,6 +246,13 @@ test.describe('Zuweisung: Trainer', () => {
     await noBlock(page)
     await page.goto('/plan', { waitUntil: 'domcontentloaded' })
     await page.getByTestId(`offer-open-${AID}`).click()
+    if (PLAN_LIVE) {
+      // Regel 11: ohne Vorschau ist der ungeprüfte Bibliotheksplan nicht annehmbar, das Angebot bleibt stehen.
+      await page.getByTestId(`offer-accept-${AID}`).click()
+      await expect(page.getByTestId(`offer-${AID}`)).toBeVisible()
+      expect(await stored()).toEqual([])
+      return
+    }
     // Regel 11: vor der Annahme steht da, dass der Plan fachlich ungeprüft ist.
     await expect(page.getByTestId('offer-unreviewed')).toBeVisible()
     await page.getByTestId(`offer-accept-${AID}`).click()
@@ -271,6 +280,7 @@ test.describe('Zuweisung: Trainer', () => {
 })
 
 test.describe('Trainer: Plan-Tab', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
   test('mit Trainingsbereich erreicht der Trainer den Plan über Profil → Mehr, und der Hub verlinkt auf das Zuweisen', async ({ page }) => {
     test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'der Weg Profil → Mehr gehört zur Leiste; ab lg steht Training direkt in der Kopfzeile')
     await signedIn(page, {})
@@ -322,6 +332,7 @@ test.describe('Zuweisung: Minderjährige und Vertrag', () => {
     expect(isMinor('kaputt', '2026-10-05')).toBe(false)
   })
   test('Athlet unter 18: Puls nicht freigebbar, Hinweis auf die Zustimmung der Eltern', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await signedIn(page, { offers: [offerRow()] })
     await openDemo(page)
     await page.evaluate(() => {

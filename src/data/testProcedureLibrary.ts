@@ -135,6 +135,15 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     standardise: [bi("Nur identische SWFT/SWPT-Variante vergleichen; gleiche Partnergewichte, Wurftechnik, Fläche und Zeitstruktur.", "Compare only identical SWFT/SWPT variants; same partner weights, throwing technique, area and time structure.")],
     scoring: bi("Würfe und Index.", "Throws and index."),
   },
+  straight_punches_30s: {
+    goal: { de: "Zahl gerader Schläge in einem kurzen Durchgang mit vollem Einsatz.", en: "Number of straight punches in one short all-out effort." },
+    scoring: { de: "Gerade Schläge in 30 s; mehr ist besser. Nur mit eigenen Ergebnissen unter gleichen Bedingungen vergleichen.", en: "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions." },
+    prepare: [{ de: "Aufwärmen, danach locker am Sack schlagen und die eigene Distanz finden.", en: "Warm up, then punch loosely on the bag and find your distance." }],
+    valid: [{ de: "Die vollen 30 Sekunden wurden durchgehalten, und gezählt wurden nur gerade Schläge, die den Sack treffen.", en: "The full 30 seconds were completed and only straight punches that land on the bag were counted." }],
+    steps: [{ de: "Eine zweite Person zählen lassen oder den Versuch filmen und in Zeitlupe zählen.", en: "Let someone else count or film the attempt and count in slow motion." }],
+    abort: [{ de: "Bei Schmerz in Hand, Handgelenk oder Schulter und bei Schwindel abbrechen. Ein abgebrochener Versuch wird nicht eingetragen.", en: "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded." }],
+    standardise: [{ de: "Sack, Sackgewicht, Handschuhe, Distanz und Zählweise gleich halten.", en: "Keep the bag, bag weight, gloves, distance and way of counting the same." }],
+  },
   punch_test_180s: {
     prepare: [],
     valid: [],

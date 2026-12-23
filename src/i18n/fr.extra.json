@@ -2775,16 +2775,16 @@
       "week": {
         "title": "Volume hebdomadaire",
         "sub": "Kilomètres par semaine et semaines avec au moins trois courses",
-        "noGoal": "Aucun objectif hebdomadaire déductible pour l'instant",
-        "ringsAlt": "Cette semaine {{week}} pour cent de l’objectif kilométrique; semaines avec au moins trois sorties : {{hits}} sur {{weeks}}",
+        "noGoal": "Pas encore de moyenne sur quatre semaines",
+        "ringsAlt": "Cette semaine {{week}} pour cent de la moyenne des quatre dernières semaines; semaines avec au moins trois sorties : {{hits}} sur {{weeks}}",
         "ringWeek": "Cette semaine",
         "ringConsistency": "Dernières semaines à 3+ sorties",
-        "derived": "L'objectif est déduit de tes dernières semaines, pas imposé.",
+        "derived": "La valeur de comparaison est la moyenne de tes quatre dernières semaines terminées, pas un objectif.",
         "w12": "12 semaines",
         "w26": "26 semaines",
         "w52": "52 semaines",
         "barsAlt": "Kilomètres par semaine, cette semaine {{km}} km",
-        "goalLine": "Objectif hebdomadaire {{km}} km",
+        "goalLine": "Moyenne des quatre dernières semaines : {{km}} km",
         "active": "Jours actifs",
         "ringsAltNoGoal": "Semaines avec au moins trois sorties : {{hits}} sur {{weeks}}"
       },
@@ -4105,7 +4105,8 @@
       "eq_sled": "Traîneau",
       "eq_smith_machine": "Smith machine",
       "eq_stability_ball": "Ballon de stabilité",
-      "eq_track": "Piste"
+      "eq_track": "Piste",
+      "eq_rings": "Anneaux de gymnastique"
     },
     "cat": {
       "STR_BAR": "Force à la barre",
@@ -4218,9 +4219,10 @@
     "methodNote": {
       "warmup": "Les étirements en mouvement juste avant l’effort étaient associés en moyenne à un petit gain de performance de courte durée.",
       "handball": "Handball : un programme d’épaule à l’échauffement a un peu aidé des équipes d’élite ; une deuxième étude chez des amateurs n’a trouvé aucune différence.",
-      "wrestling": "Lutte : chez 20 juniors, un travail du tronc en plus a amélioré le pont et le lancer au-dessus de la tête. L’étude est petite.",
+      "wrestling": "Lutte : chez 20 juniors, un travail du tronc en plus a amélioré le pont et le lancer de médecine-ball au-dessus de la tête. L’étude est petite.",
       "running": "Course : chez des débutants, moins de blessures aux jambes avec un travail encadré des hanches et du tronc qu’avec des étirements. Sans encadrement, on ne sait pas."
     },
+    "doseNote": "Les durées, distances et répétitions de la description sont notre propre proposition, pas une dose démontrée. Pas encore vérifié par un expert.",
     "safetyTitle": "Consigne de sécurité",
     "safetyRule": "Règle KYDON, non vérifiée scientifiquement."
   },
@@ -4366,7 +4368,10 @@
       "too_easy": "Tes retours ({{n}}) disent : plutôt facile. C’est toi ou ton entraîneur qui décidez de changer quelque chose.",
       "too_hard": "Tes retours ({{n}}) disent : plutôt dur. Proposition : un peu plus facile.",
       "pain": "Tu as signalé une douleur. Les augmentations sont bloquées ; proposition : un peu plus facile. Si la gêne persiste, consulte un médecin.",
-      "too_easy_held": "Tes retours ({{n}}) disent : plutôt facile. KYDON ne propose pas d’augmentation ici."
+      "easy_minor": "Tes retours ({{n}}) disent : plutôt facile. Avant 18 ans, l’app ne propose pas d’augmentation. Parles-en avec le professionnel qui encadre ton entraînement.",
+      "too_easy_held": "Tes retours ({{n}}) disent : plutôt facile. KYDON ne propose pas d’augmentation ici.",
+      "pain_held": "Tu as signalé des douleurs. Les augmentations sont bloquées. Si cela persiste, consulte un médecin.",
+      "too_hard_held": "Tes retours ({{n}}) disent : plutôt difficile. KYDON n’en tire ici aucune proposition."
     },
     "useSuggestion": "Voir la proposition ({{pct}} %)",
     "manual": "Ton souhait",
@@ -4393,6 +4398,7 @@
   },
   "setlog": {
     "invalid": "{{field}} : uniquement de {{min}} à {{max}}. Rien n’a été modifié, la série reste ouverte.",
+    "missing": "Il manque une donnée ({{field}}). La série reste ouverte et ne compte qu’avec elle.",
     "title": "Journal des séries",
     "count": "Séries saisies : {{n}}",
     "note": "Cochez une série une fois réalisée. Les valeurs préremplies ne comptent qu’une fois cochées.",
@@ -4445,6 +4451,19 @@
       "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Appliquée dans des études, mais son effet n’a pas été testé. Pas encore vérifiée par un expert.",
       "short": "Ce n’est pas une recommandation : c’est toi qui décides d’augmenter, et seulement avec une technique propre."
     },
+    "double": {
+      "title": "Aperçu · non vérifié : d’abord les répétitions, puis la charge",
+      "raise": "La dernière fois {{reps}} avec {{kg}} kg : chaque série en haut de la fourchette ({{target}}), avec au moins {{rir}} répétitions en réserve. Si ta technique était propre, une petite hausse de charge est envisageable. C’est toi qui décides de combien.",
+      "hold": "La dernière fois {{reps}} avec {{kg}} kg. Garde cette charge jusqu’à ce que toutes les séries prévues atteignent {{target}} répétitions.",
+      "close": "La dernière fois {{reps}} avec {{kg}} kg : haut de la fourchette atteint, mais avec moins de {{rir}} répétitions en réserve. Garde encore cette charge.",
+      "reserve": "La dernière fois {{reps}} avec {{kg}} kg : haut de la fourchette atteint. Aujourd’hui, note sous RIR combien de répétitions auraient encore été possibles à chaque série. C’est seulement ainsi que l’étape suivante peut être évaluée. Ce nombre est une estimation.",
+      "source": "Règle pratique maison : aucune source ne l’a testée, la vérification par un expert reste à faire. Travaux proches : Larsen et al. 2021, Plotkin et al. 2022."
+    },
+    "youth": {
+      "title": "D’abord la technique, puis plus de charge",
+      "why": "Les enfants et les adolescents ne font de la musculation que sous la surveillance d’un professionnel adulte qualifié. La charge n’augmente que lorsque ce professionnel juge ta technique sûre, jamais seulement d’après des chiffres ou l’âge.",
+      "source": "Aperçu, pas encore vérifié par un spécialiste. Voir aussi : Chaabene et al. 2025."
+    },
     "superset": "Superset {{letter}}",
     "gear": "Qu'as-tu ici ?",
     "gearNone": "Rien de choisi : tous les exercices de remplacement.",
@@ -4475,15 +4494,23 @@
         "reverse_pyramid": "Pyramide inversée"
       },
       "about": {
-        "gvt_10x10": "Dix séries à la même charge, 90 s de pause. Note ce que tu fais.",
-        "volume_5x10": "Cinq séries à la même charge, 90 s de pause.",
+        "gvt_10x10": "Dix séries de dix à la même charge, 90 s de pause. Dans deux petites études, dix séries n’ont pas apporté plus que cinq.",
+        "volume_5x10": "Cinq séries de dix à la même charge, 90 s de pause. C’est ainsi que s’entraînait le groupe de comparaison de deux petites études.",
         "cluster": "Trois blocs de 3 × 2, 20 s de pause dans le bloc, puis la pause complète.",
         "rest_pause": "Une série, 20 s de pause, on continue à la même charge, encore une fois. Tu saisis les répétitions.",
         "drop_sets": "Une série, puis plus léger sans pause. La charge est une proposition, adapte-la.",
+        "drop_sets_own": "Une série, puis plus léger sans pause. Tu saisis toi-même la charge des paliers plus légers.",
         "pyramid": "12, 10, 8 répétitions. Tu règles la charge de chaque série.",
         "reverse_pyramid": "8, 10, 12 répétitions. Tu règles la charge de chaque série."
       },
-      "own": "Pauses et répartition sont notre point de départ, tout est modifiable."
+      "own": "Pauses et répartition sont notre point de départ, tout est modifiable.",
+      "tooLong": "{{name}} n’a pas été appliqué, car toutes les séries ne rentrent pas. Séries nécessaires : {{need}}, places libres : {{free}}. Supprime des séries, choisis un format plus court ou fais-le dans une nouvelle séance.",
+      "ownPlain": "Tout est modifiable."
+    },
+    "max": {
+      "exercise": "{{max}} séries au maximum par exercice.",
+      "delete": "Pour ajouter une série, supprime-en une d’abord.",
+      "session": "{{max}} séries au maximum par séance. Commence une nouvelle séance pour les séries suivantes."
     }
   },
   "fit": {
@@ -4559,7 +4586,9 @@
     "rest": "Repos après la série",
     "restDefault": "Repos : par défaut",
     "restN": "{{s}} s de repos",
-    "pair": "Alterner avec l’exercice précédent"
+    "pair": "Alterner avec l’exercice précédent",
+    "warmupAdd": "Commencer par un échauffement en mouvement",
+    "warmupAbout": "Exercices en mouvement, une série chacun sans pause, par côté pour les exercices unilatéraux. Ils comptent comme échauffement, pas comme séries de travail. Le choix et les répétitions sont notre propre proposition."
   },
   "storage": {
     "newerTitle": "Version plus récente de KYDON détectée",
@@ -4887,15 +4916,15 @@
     },
     "clock": {
       "title": "Rounds et intervalles",
-      "intro": "Un chrono pour les rounds de sports de combat, Tabata, EMOM, AMRAP et intervalles. Son, vibration et annonce — l’écran reste allumé.",
+      "intro": "Un chrono pour les rounds, le travail à la minute et les intervalles. Son, vibration et annonce — l’écran reste allumé.",
       "presets": "Modèles",
       "preset": {
         "boxing": "Boxe 12 × 3:00",
         "mma": "MMA 3 × 5:00",
         "grappling": "Grappling 5 × 6:00",
         "tabata": "Tabata",
-        "emom": "EMOM",
-        "amrap": "AMRAP",
+        "emom": "Chaque minute (EMOM)",
+        "amrap": "Compter les tours (AMRAP)",
         "intervals": "Intervalles",
         "steady_60_60": "60/60 régulier",
         "max_60_60": "60/60 à fond",
@@ -4903,7 +4932,7 @@
         "sit_30_240": "Sprint 30 s / 4 min",
         "blocks_30_15": "30/15",
         "sprints_30m": "Sprints de 30 m",
-        "for_time": "Contre la montre",
+        "for_time": "For time",
         "ladder": "Échelle",
         "wrestling": "Lutte",
         "judo": "Judo",
@@ -4914,7 +4943,9 @@
         "box_bursts": "Boxe : séries courtes",
         "kick_bursts": "Coups de pied : séries courtes",
         "boxing_olympic": "Boxe olympique",
-        "bjj": "BJJ"
+        "bjj": "BJJ",
+        "run_station": "Course + atelier",
+        "rounds": "Rounds"
       },
       "work": "Effort (s)",
       "total": "Durée totale (s)",
@@ -4948,19 +4979,25 @@
       "about": {
         "steady_60_60": "Tous les intervalles à la même allure. L’étude s’est faite à vélo.",
         "max_60_60": "Le plus possible à chaque intervalle. Différent du 60/60 régulier.",
-        "four_by_four": "Quatre longs intervalles, trois minutes faciles entre eux.",
-        "sit_30_240": "Quatre sprints avec longues pauses. Très dur, bien s’échauffer avant.",
-        "blocks_30_15": "Effort court, pause plus courte. Tu règles toi-même les répétitions et les blocs.",
-        "sprints_30m": "Touche l’écran après chaque sprint, puis la pause démarre.",
+        "four_by_four": "Quatre longs intervalles, trois minutes faciles entre eux. Ces durées figurent dans des études.",
+        "sit_30_240": "Quatre sprints avec longues pauses. Très dur, bien s’échauffer avant. Ces durées figurent dans des études.",
+        "blocks_30_15": "Effort court, pause plus courte. 30/15 et trois minutes entre les blocs figurent dans des études. Les rounds et les blocs sont nos valeurs de départ.",
+        "sprints_30m": "Touche après chaque sprint, puis la pause démarre. La durée maximale par sprint est notre valeur de départ.",
         "for_time": "Le chrono tourne jusqu’à ce que tous les tours soient cochés.",
         "ladder": "Un exercice, les répétitions montent puis redescendent.",
         "box_bursts": "Cinq secondes de frappes rapides au sac, quinze secondes tranquilles.",
         "kick_bursts": "Six secondes de coups de pied, dix secondes de pause. L’étude commençait par trois blocs.",
-        "rules": "Durée de combat selon le règlement ({{name}}).",
         "own": "Réglage neutre. Adapte les rounds, la durée et la pause à ton règlement.",
-        "practice": "Format de terrain courant, non issu d’une étude."
+        "run_station": "Course et atelier en alternance, une touche par partie. Le trajet compte dans la partie suivante. Variante maison, non comparable à une compétition.",
+        "boxing_olympic": "Durée de combat selon le règlement ({{name}}) pour l’élite et les U19. Les U17 boxent 2 minutes.",
+        "start": "Notre valeur de départ, non issue d’une étude. Tout est modifiable.",
+        "timer": "Un minuteur avec nos valeurs de départ, pas une consigne d’entraînement. Tout est modifiable.",
+        "boxing": "Douze rounds de trois minutes, une minute de pause entre eux.",
+        "mma": "Trois rounds de cinq minutes, une minute de pause entre eux.",
+        "grappling": "Cinq rounds de six minutes, une minute de pause entre eux.",
+        "tabata": "Huit rounds de 20 secondes d’effort et 10 secondes de pause. L’étude d’entraînement de 1996 comptait sept à huit rounds très durs à vélo.",
+        "kickboxing": "Durée de combat selon le règlement ({{name}}) pour le ring. Sur le tatami, des durées plus courtes s’appliquent selon l’âge et le tournoi."
       },
-      "source": "Source : {{name}} · pas encore validée par un expert",
       "cap": "Au maximum (s)",
       "blocks": "Blocs",
       "roundsPerBlock": "Intervalles par bloc",
@@ -4993,7 +5030,9 @@
       "note": {
         "steps": "Suite {{steps}}",
         "stepsEach": "Suite {{steps}} par côté",
-        "time": "Temps {{time}}"
+        "time": "Temps {{time}}",
+        "run": "Course {{times}}",
+        "station": "Atelier {{times}}"
       },
       "fight": {
         "title": "Côté, partenaire, actions",
@@ -5013,7 +5052,11 @@
         "less": "Une action de moins",
         "total": "Actions : {{n}}",
         "count": "Compter les actions valides"
-      }
+      },
+      "tapRun": "Course terminée",
+      "runMetres": "Distance de course par tour (m)",
+      "openWork": "L’effort se termine par une touche (sprint)",
+      "sprintMetres": "Distance par sprint (m)"
     },
     "punch": {
       "enable": "Compter les coups (micro, aperçu)",
@@ -5111,6 +5154,28 @@
     },
     "say": {
       "restOver": "Fin du repos"
+    },
+    "report": {
+      "done": "Tes indications de gêne et ton retour sont enregistrés avec la séance ; elle compte comme faite dans le plan.",
+      "noted": "Tes indications de gêne et ton retour ont été ajoutés à la séance déjà faite.",
+      "ask": "Tes indications de gêne et ton retour sont gardés sur cet appareil. Ils ne sont enregistrés dans le plan qu’avec l’effort ressenti. Une gêne cochée bloque déjà les augmentations de charge.",
+      "gone": "La séance prévue n’existe plus. Tes indications restent gardées uniquement sur cet appareil ; une gêne cochée y bloque les augmentations de charge pendant 14 jours.",
+      "noSets": "Terminée sans série cochée ; le journal indique {{min}} min.",
+      "askTitle": "Effort manquant : {{title}} du {{day}}",
+      "askBody": "Tu as saisi une gêne ou un retour pour cette séance. Avec l’effort ressenti, ils sont enregistrés dans le plan.",
+      "later": "Plus tard"
+    },
+    "unitSave": {
+      "reportNoted": "Tu as saisi une gêne ou un retour. Cette séance est déjà faite dans le plan ; pour ne pas les perdre, ils y sont ajoutés. Il faut pour cela l’effort ressenti.",
+      "reportGone": "La séance prévue n’existe plus. Tes indications ne sont pas perdues, mais restent uniquement sur cet appareil ; une gêne cochée y bloque les augmentations de charge pendant 14 jours.",
+      "buttonReport": "Enregistrer les indications et terminer",
+      "report": "Tu as saisi une gêne ou un retour. Pour ne pas les perdre, la séance est enregistrée comme à la clôture et compte comme faite dans le plan. Il faut pour cela l’effort ressenti.",
+      "button": "Enregistrer les séries et terminer",
+      "why": "Tu peux l’enregistrer ici. Les séries vont dans le journal d’entraînement, la séance prévue reste ouverte dans le plan.",
+      "done": "Enregistré : {{title}}",
+      "body": "Terminée et enregistrée dans le journal d’entraînement avec {{min}} min, dans l’agenda avec « RPE non saisi ». Ajoute l’effort dans le journal d’entraînement pour que la séance compte dans la charge.",
+      "bodyRated": "Terminée et enregistrée dans le journal d’entraînement avec {{min}} min, avec ton effort.",
+      "note": "Enregistrée et terminée par toi."
     }
   },
   "search": {
@@ -5133,7 +5198,8 @@
       "test": "Tests",
       "sport": "Sports",
       "plan": "Plans",
-      "exercise": "Exercices"
+      "exercise": "Exercices",
+      "clock": "Minuteurs"
     },
     "focus": {
       "endurance": "Endurance",
@@ -5215,7 +5281,7 @@
     "pause": "Pause",
     "resume": "Reprendre",
     "stop": "Arrêter le minuteur",
-    "toClock": "Minuteur de rounds : rounds, Tabata, EMOM, AMRAP, intervalles"
+    "toClock": "Minuteur de rounds : rounds, chaque minute, compter les tours, intervalles"
   },
   "feedback": {
     "hint": {
@@ -7186,6 +7252,110 @@
       "palRule": "Règle KYDON, non vérifiée scientifiquement : Les cinq niveaux sont un classement grossier. Avec beaucoup d’entraînement, tes besoins peuvent être nettement plus élevés."
     }
   },
+  "method": {
+    "class": {
+      "proven": "Scientifiquement établie",
+      "studied": "Scientifiquement étudiée",
+      "practice": "Méthode issue de la pratique",
+      "configurable": "Librement configurable",
+      "experimental": "Expérimentale / non vérifiée par des experts"
+    },
+    "criterion": {
+      "proven": "Une revue ou plusieurs études contrôlées soutiennent l’effet pour un groupe précis, par rapport à un entraînement sans la méthode et sans résultats contradictoires. La forme proposée ici correspond à celle étudiée.",
+      "studied": "Cette forme figure dans au moins une étude que nous avons lue. Cela ne dit pas si elle est efficace.",
+      "practice": "Une méthode issue du sport ou d’un règlement, ou notre propre composition ; l’origine indique alors « notre valeur de départ ». Cela ne dit pas qu’elle est efficace.",
+      "configurable": "Un outil neutre avec des valeurs de départ. L’application n’impose aucune méthode, tu règles tout toi-même.",
+      "experimental": "Un modèle tiré d’une étude, non vérifié par des experts. L’exploitant le retient donc jusqu’à sa vérification."
+    },
+    "origin": {
+      "study": "issus de la source",
+      "partly": "en partie de la source, le reste est notre valeur de départ",
+      "rules": "issus du règlement",
+      "start": "notre valeur de départ",
+      "none": "aucun chiffre imposé",
+      "planned": "issus de ta séance"
+    },
+    "originLabel": "Origine des chiffres : {{origin}}",
+    "source": "Source : {{name}}",
+    "background": "Contexte seulement : {{name}}",
+    "noSource": "Aucune source enregistrée.",
+    "unreviewed": "Pas encore validé par un expert.",
+    "forTemplate": "Le classement vaut pour le modèle, pas pour des valeurs modifiées.",
+    "allClasses": "Les cinq catégories",
+    "pair": {
+      "superset": {
+        "name": "Superset",
+        "about": "Deux exercices en alternance, la pause vient après la paire."
+      },
+      "contrast": {
+        "name": "Contraste",
+        "about": "D’abord un exercice lourd, puis un exercice rapide, en alternance. Tu choisis la charge et la pause."
+      }
+    },
+    "measure": "Méthode de mesure",
+    "builtIn": {
+      "ring_support": {
+        "name": "Appui aux anneaux",
+        "note": "Un exercice sans dose fixée. La source n’a testé qu’un programme mixte, pas cet exercice."
+      },
+      "adductor_levers": {
+        "name": "Adducteurs, paliers de levier",
+        "note": "Trois paliers du levier court au levier long, avec nos propres mots. Les paliers des études ne sont pas repris."
+      },
+      "hurdle_legs": {
+        "name": "Jambe d’attaque et jambe de retour",
+        "note": "Deux exercices sans dose fixée."
+      },
+      "arabesque": {
+        "name": "Arabesque active",
+        "note": "Un exercice sans dose fixée. Aucune étude sur son entraînement n’est enregistrée."
+      },
+      "double_progression": {
+        "name": "Double progression",
+        "note": "D’abord les répétitions jusqu’au haut de la fourchette, puis plus de charge. La règle elle-même n’a été testée par aucune source."
+      },
+      "isometric": {
+        "name": "Maintien isométrique",
+        "note": "Revue de 26 travaux. La durée de maintien et les séries d’ici n’en sont pas tirées."
+      },
+      "running_strength": {
+        "name": "Course avec force",
+        "note": "L’effet dépend de charges lourdes ou de combinaisons ; le plan de la semaine ne les fixe pas."
+      },
+      "concurrent": {
+        "name": "Force et endurance",
+        "note": "43 études sur la compatibilité des deux, pas sur ce plan de semaine."
+      },
+      "taper": {
+        "name": "Affûtage",
+        "note": "Étudié chez des athlètes d’endurance, pas en sports de combat. Aucun chiffre de volume n’est enregistré."
+      },
+      "session_load": {
+        "name": "Durée × ressenti",
+        "note": "Une méthode de mesure de la charge, pas une forme d’entraînement."
+      },
+      "warmup": {
+        "name": "Échauffement dynamique",
+        "note": "L’étirement dynamique a donné environ 1,3 % de performance immédiate en plus, sans effet net quand d’autres exercices suivaient. Cet enchaînement n’a pas été étudié."
+      },
+      "anti_rotation": {
+        "name": "Gainage anti-rotation",
+        "note": "La source traite du gainage en général ; le Pallof press n’y figure pas."
+      },
+      "nordic": {
+        "name": "Nordic curl",
+        "note": "Les études ont porté sur des programmes incluant cet exercice. Notre dose est une valeur de départ qui nous est propre."
+      },
+      "split_sessions": {
+        "name": "Séparer les séances",
+        "note": "Une répartition dans ton propre plan, sans source."
+      },
+      "ankle_squat": {
+        "name": "Squat profond, genou au mur",
+        "note": "La source traite des étirements en général, pas de ces deux exercices."
+      }
+    }
+  },
   "sides": {
     "title": "Gauche et droite",
     "left": "Demi-tour sur la jambe gauche",
@@ -7198,6 +7368,21 @@
     "note": "Comparaison uniquement avec tes propres mesures. Le test ne dit pas d’où vient un écart.",
     "open_past": "Écart de {{difference}}. On ne sait pas si c’est plus que la forme du jour : il y avait trop peu de mesures comparables avant.",
     "reversed": "En moyenne, lors de tes mesures précédentes, c’était l’autre côté."
+  },
+  "planOff": {
+    "title": "Plan enregistré",
+    "locked": "Ton plan est enregistré, mais n’est pas activé dans cette version.",
+    "kept": "Il reste inchangé, avec toutes ses séances.",
+    "pauseWhy": "Pour créer ici ton propre plan, mets d’abord celui-ci en pause. Tu peux le reprendre à tout moment.",
+    "build": "Créer mon plan",
+    "noPlan": "Il n’y a pas encore de plan. Tu peux en créer un.",
+    "noneRunning": "Aucun plan n’est en cours. Tes plans enregistrés se trouvent dans la vue du bloc.",
+    "assignLocked": "L’attribution de plans n’est pas activée dans cette version.",
+    "programLocked": "Ce programme n’est pas activé dans cette version.",
+    "programsHidden": "D’autres programmes ne sont pas activés dans cette version : leur vérification par des spécialistes est encore en attente.",
+    "emptyBody": "Crée ton propre plan ou entraîne-toi librement.",
+    "why": "Ce bloc vise : {{intents}}. Les séances ont été créées à la main.",
+    "overrideNote": "C’est toi qui décides. Chaque modification du plan reste visible avec son motif."
   },
   "formulaText": {
     "one_rm_kg": {
