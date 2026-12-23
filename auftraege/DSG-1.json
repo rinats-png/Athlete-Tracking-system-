@@ -6,21 +6,22 @@
   "src/components/"
  ],
  "haengtAb": [],
- "status": "Übergabe",
+ "status": "in Arbeit",
  "id": "DSG-1",
  "titel": "Design auf basis-12: betroffene Fälle, danach voller Lauf",
- "wer": "Design",
+ "wer": "Design 2",
  "fehler": "design-basis12",
  "abnahme": "2099 Fälle, voller Lauf, Reflow",
  "stufe": "B",
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:56Z",
- "seit": "2026-12-23T16:56Z",
- "aktiv": "2026-12-23T17:33Z",
+ "seit": "2026-12-23T17:34Z",
+ "aktiv": "2026-12-23T17:34Z",
  "verdichtungen": 21,
  "tokenAus": 780781,
  "tokenGelesenMio": 274,
  "ergebnis": "9846bc26: betroffene Fälle geklärt (8 rot, 7 behoben oder nachgeführt, 2 lastbedingte Fälle einzeln grün); Eignungssatz stand nach dem Mischen dreifach, behoben; voller Telefonlauf 51395676866 gestartet",
  "gleich": 0,
- "commit": "9846bc26"
+ "commit": "9846bc26",
+ "uebergaben": 1
 }
