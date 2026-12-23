@@ -163,6 +163,18 @@ test.describe('Zielanzeige: behobene Fehler', () => {
     await expect(page.getByTestId('goal-certainty')).toHaveCount(0)
   })
 
+  test('veröffentlichter Messfehler: die fehlenden Angaben werden genannt', async ({ page }) => {
+    const results = [45, 45, 50].map((v, i) => ({
+      ...mk('vertical_jump_reach', v, i, { jumpHeightCm: v, takeOff: 1 }), attempts: [{ jumpHeightCm: v }, { jumpHeightCm: v }], attemptSelection: 'best' as const,
+      protocol: { version: null, method: 'reach_height', tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+    }))
+    await zeige(page, results as StoredResult[], { vertical_jump_reach: 60 }, 'vertical_jump_reach-2')
+    const hinweis = page.getByTestId('literature-missing').first()
+    await expect(hinweis).toContainText('Er gilt hier noch nicht, weil diese Angaben fehlen')
+    for (const angabe of ['Gerät', 'Alter', 'Geschlecht', 'Sportart']) await expect(hinweis).toContainText(angabe)
+    await expect(hinweis).not.toContainText('Messverfahren')
+  })
+
   test('lange Zeiten stehen als Minuten und Sekunden', async ({ page }) => {
     await zeige(page, series('plank_hold', [90]), { plank_hold: 120 }, 'plank_hold-0')
     await expect(page.getByText(/2:00/)).toBeVisible()

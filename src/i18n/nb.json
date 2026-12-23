@@ -604,7 +604,7 @@
     "noScore": "Ingen brukbar verdi",
     "noBodyWeight": "Ingen kroppsvekt registrert — relativ styrke kan ikke beregnes",
     "noBenchmarkContext": "Kjønn eller alder mangler — ingen persentilsammenligning mulig",
-    "submaximal": "RPE under 8: ikke tatt til maksimum",
+    "submaximal": "KYDON-regel, ikke vitenskapelig vurdert: Ved RPE under 8 ble testen kanskje ikke tatt til maksimum.",
     "estimatedFromManyReps": "1RM estimert fra mange repetisjoner — større spredning",
     "runOutside": "Et løp under 2 eller over 15 minutter teller ikke; uten tre gyldige løp finnes det ingen estimeringsfeil."
   },
@@ -1458,7 +1458,7 @@
     },
     "thresholds": {
       "title": "Terskler",
-      "why": "Startverdiene kommer fra treningssystemet v4. De er parametere, ikke sannheter — sett dem slik de gir mening for denne personen.",
+      "why": "KYDON-regel, ikke vitenskapelig vurdert: Alle startverdier er valgt, ikke dokumentert; still dem inn så de passer denne personen. Ingen signal betyr ikke at alt er i orden.",
       "sleepDropPct": "Søvn under basis fra",
       "energyDropPct": "Energi under basis fra",
       "stressRisePct": "Stress over basis fra",

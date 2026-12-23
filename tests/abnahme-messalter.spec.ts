@@ -8,6 +8,7 @@ import { isMinor } from '../src/domain/minor'
 import { exclusionOf, subjectOf } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest, readDict } from './helpers'
+import { netz } from './ohneNetz'
 
 /**
  * Unabhängige Abnahme A02: Alter am Messtag (Auftrag D.3, Sprintauftrag §10).
@@ -247,7 +248,7 @@ test.describe('A02 Oberfläche', () => {
       await reload(page)
       await page.waitForFunction(() => !!navigator.serviceWorker.controller)
       for (const url of ['/ergebnis/r1', '/bericht']) await page.goto(url, { waitUntil: 'load' })
-      await context.setOffline(true)
+      await netz(context, false)
       await einordnung(page, 'r1')
       mkdirSync(SHOTS, { recursive: true })
       const fits = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
