@@ -5212,6 +5212,7 @@
       "restOver": "Rest is over"
     },
     "unitSave": {
+      "report": "You entered a complaint or feedback. So that it is not lost, the session is saved as on completion and counts as done in the plan. This needs your effort rating.",
       "button": "Save sets and finish",
       "why": "You can save it here. The sets go to the training log, and the planned session stays open in the plan.",
       "done": "Saved: {{title}}",

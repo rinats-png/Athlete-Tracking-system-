@@ -5212,6 +5212,7 @@
       "restOver": "Pause vorbei"
     },
     "unitSave": {
+      "report": "Du hast Beschwerden oder eine Rückmeldung eingetragen. Damit sie nicht verloren gehen, wird die Einheit wie beim Abschluss gespeichert und gilt im Plan als erledigt. Dafür braucht es die Anstrengung.",
       "button": "Sätze sichern und beenden",
       "why": "Du kannst sie hier sichern. Die Sätze kommen ins Trainingslog, die geplante Einheit bleibt im Plan offen.",
       "done": "Gesichert: {{title}}",

@@ -5212,6 +5212,7 @@
       "restOver": "Pausen er over"
     },
     "unitSave": {
+      "report": "Du har lagt inn plager eller tilbakemelding. For at det ikke skal gå tapt, lagres økten som ved avslutning og regnes som gjennomført i planen. Da trengs anstrengelsen.",
       "button": "Lagre sett og avslutt",
       "why": "Du kan lagre den her. Settene havner i treningsloggen, og den planlagte økten står fortsatt åpen i planen.",
       "done": "Lagret: {{title}}",

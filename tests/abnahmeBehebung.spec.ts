@@ -86,6 +86,34 @@ test.describe('M1 Begonnene Einheit eines gesperrten Plans', () => {
     expect(a.diary[0].sessions[0]).toMatchObject({ rpe: 7, durationMin: 45 })
   })
 
+  test('Eingetragene Beschwerden und Rückmeldung gehen wie beim Abschluss mit und sperren Steigerungen', async ({ page }) => {
+    await seed(page, [block(true)], runningUnit({ finish: { rpe: 7, minutes: 45, feedback: 4, pain: true } }))
+    await page.goto(unitPath)
+    await page.getByTestId('unit-save').dblclick()
+    await expect.poll(() => read(page, ACTIVE)).toBeNull()
+    const a = await athlete(page)
+    expect(a.trainingBlocks[0].completions).toHaveLength(1)
+    expect(a.trainingBlocks[0].completions[0]).toMatchObject({ sessionId: 's-heute', rpe: 7, durationMin: 45, feedback: 4, pain: true })
+    expect(a.trainingBlocks[0].completions[0].sets).toHaveLength(2)
+    expect(a.workouts).toHaveLength(1)
+    expect(a.diary.flatMap((d: Any) => d.sessions)).toHaveLength(1)
+    expect(painRecently(a.trainingBlocks, a.trainingBlocks[0].completions[0].day)).toBe(true)
+  })
+
+  test('Beschwerden ohne gewählte Anstrengung: erst wählen, nichts wird erfunden oder verworfen', async ({ page }) => {
+    await seed(page, [block(true)], runningUnit({ finish: { rpe: null, minutes: null, feedback: null, pain: true } }))
+    await page.goto(unitPath)
+    await page.getByTestId('unit-save').click()
+    await expect(page.getByTestId('unit-save-rpe-6')).toBeVisible()
+    expect((await read(page, ACTIVE)).data.sets).toHaveLength(2)
+    expect((await athlete(page)).workouts).toHaveLength(0)
+    await page.getByTestId('unit-save-rpe-6').click()
+    await expect.poll(() => read(page, ACTIVE)).toBeNull()
+    const a = await athlete(page)
+    expect(a.trainingBlocks[0].completions[0]).toMatchObject({ rpe: 6, pain: true, feedback: null })
+    expect(a.workouts).toHaveLength(1)
+  })
+
   for (const [name, path] of [['Rundenuhr', '/plan/uhr'], ['freies Training', '/plan/frei/neu']] as const) {
     test(`Wo nur «Verwerfen» stand (${name}): sichern geht auch dort`, async ({ page }) => {
       await seed(page, [block(true)], runningUnit())

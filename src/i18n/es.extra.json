@@ -5212,6 +5212,7 @@
       "restOver": "Se acabó el descanso"
     },
     "unitSave": {
+      "report": "Has anotado una molestia o una valoración. Para no perderlas, la sesión se guarda como al finalizar y cuenta como hecha en el plan. Para ello hace falta el esfuerzo percibido.",
       "button": "Guardar series y terminar",
       "why": "Puedes guardarla aquí. Las series van al registro de entrenamiento y la sesión prevista sigue abierta en el plan.",
       "done": "Guardado: {{title}}",

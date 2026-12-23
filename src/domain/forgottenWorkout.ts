@@ -52,6 +52,17 @@ export function forgottenWorkout(w: ActiveWorkout, ctx: { id: string; now: strin
   }
 }
 
+/**
+ * Beschwerden und Rückmeldung aus dem Abschluss einer begonnenen Planeinheit
+ * (`data.finish`). `null`: nichts eingetragen.
+ */
+export function reportedFinish(data: unknown): { pain: boolean; feedback: number | null } | null {
+  const f = (data as { finish?: { pain?: unknown; feedback?: unknown } } | null)?.finish
+  const pain = f?.pain === true
+  const feedback = typeof f?.feedback === 'number' && Number.isInteger(f.feedback) && f.feedback >= 1 && f.feedback <= 5 ? f.feedback : null
+  return pain || feedback != null ? { pain, feedback } : null
+}
+
 /** Erfasste Sätze aus dem Zwischenstand (Player und freies Training legen sie unter `sets` ab). */
 export function setsOf(data: unknown): SetLogEntry[] {
   const list = (data as { sets?: unknown } | null)?.sets

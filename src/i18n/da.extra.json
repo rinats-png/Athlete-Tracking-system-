@@ -5212,6 +5212,7 @@
       "restOver": "Pausen er slut"
     },
     "unitSave": {
+      "report": "Du har angivet gener eller tilbagemelding. For at det ikke skal gå tabt, gemmes passet som ved afslutning og tæller som gennemført i planen. Det kræver din anstrengelse.",
       "button": "Gem sæt og afslut",
       "why": "Du kan gemme den her. Sættene kommer i træningsloggen, og det planlagte pas står fortsat åbent i planen.",
       "done": "Gemt: {{title}}",

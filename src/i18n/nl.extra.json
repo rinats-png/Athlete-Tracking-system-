@@ -5212,6 +5212,7 @@
       "restOver": "Pauze voorbij"
     },
     "unitSave": {
+      "report": "Je hebt klachten of een terugkoppeling ingevuld. Om die niet te verliezen wordt de training opgeslagen zoals bij het afronden en telt ze in het plan als gedaan. Daarvoor is je inspanning nodig.",
       "button": "Sets opslaan en beëindigen",
       "why": "Je kunt haar hier opslaan. De sets gaan naar het trainingslogboek, de geplande training blijft open in het plan.",
       "done": "Opgeslagen: {{title}}",

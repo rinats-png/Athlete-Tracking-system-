@@ -5212,6 +5212,7 @@
       "restOver": "Vilan är slut"
     },
     "unitSave": {
+      "report": "Du har angett besvär eller återkoppling. För att inget ska gå förlorat sparas passet som vid avslut och räknas som genomfört i planen. Då behövs ansträngningen.",
       "button": "Spara set och avsluta",
       "why": "Du kan spara det här. Seten hamnar i träningsloggen och det planerade passet förblir öppet i planen.",
       "done": "Sparat: {{title}}",
