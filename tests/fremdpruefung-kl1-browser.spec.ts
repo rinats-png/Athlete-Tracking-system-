@@ -27,7 +27,7 @@ async function netz(c: BrowserContext, o: { weg?: () => boolean; halt?: (m: stri
     const q = route.request(), pfad = q.url().replace('https://pruef.supabase.co', ''), kopf = { ...q.headers(), origin: 'https://kydon.app' }
     if (q.method() !== 'OPTIONS' && q.method() !== 'GET') o.log?.push(`${q.method()} ${pfad.split('?')[0]}`)
     if (q.method() !== 'OPTIONS') await o.halt?.(q.method(), pfad)
-    const a = await fetch(API + pfad, { method: q.method(), headers: kopf, body: q.method() === 'GET' || q.method() === 'HEAD' ? undefined : q.postDataBuffer() ?? undefined }).catch(() => null)
+    const a = await fetch(API + pfad, { method: q.method(), headers: kopf, body: q.method() === 'GET' || q.method() === 'HEAD' ? undefined : (q.postDataBuffer() ?? undefined) as BodyInit | undefined }).catch(() => null)
     if (!a || (pfad.includes('delete-account') && o.weg?.())) return route.abort().catch(() => {})
     const h: Record<string, string> = {}
     a.headers.forEach((v, k) => { if (!/^(content-encoding|content-length|transfer-encoding|access-control)/.test(k)) h[k] = v })
