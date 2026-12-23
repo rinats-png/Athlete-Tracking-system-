@@ -106,15 +106,28 @@ export function SafetyNotice({ test, part, field = false }: {
     </>
   )
 
+  const title = (
+    <>
+      {t('prep.abort')}
+      {source === 'generic' && <span className="ml-1.5 text-[12px] font-normal">({t('procedure.genericTag')})</span>}
+    </>
+  )
+
   return (
     <div className={frame} data-testid="safety-notice" data-field={field ? 'abort' : undefined}>
-      {(procedure.abort.length > 0 || gated || hot) && (
-        <h2 className="text-[15px] leading-snug font-bold">
-          {t('prep.abort')}
-          {source === 'generic' && <span className="ml-1.5 text-[12px] font-normal">({t('procedure.genericTag')})</span>}
-        </h2>
+      {field ? (
+        // Liste aus einem Begriff und seiner Angabe, wie in der Vorbereitung.
+        // Die Überschrift bleibt eine: in <dt> darf kein <h2> stehen.
+        <dl>
+          <dt><span role="heading" aria-level={2} className="block text-[15px] leading-snug font-bold">{title}</span></dt>
+          <dd>{body}</dd>
+        </dl>
+      ) : (
+        <>
+          {(procedure.abort.length > 0 || gated || hot) && <h2 className="text-[15px] leading-snug font-bold">{title}</h2>}
+          {body}
+        </>
       )}
-      {field ? <dl><dd>{body}</dd></dl> : body}
     </div>
   )
 }
