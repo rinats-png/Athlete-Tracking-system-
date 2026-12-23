@@ -128,9 +128,10 @@ export function powerAtLactateThreshold(
 
   for (let i = 0; i < usable.length; i++) {
     const lac = usable[i].lactateMmolL as number
-    if (lac === thresholdMmolL) return usable[i][key] as number
+    // Genau auf der Schwelle zählt nur, wenn die Kurve von unten kommt oder von dort weiter steigt.
+    if (lac === thresholdMmolL && (i > 0 ? (usable[i - 1].lactateMmolL as number) < thresholdMmolL : (usable[1].lactateMmolL as number) > thresholdMmolL)) return usable[i][key] as number
     const next = usable[i + 1]
-    if (!next || lac > thresholdMmolL) continue
+    if (!next || lac >= thresholdMmolL) continue
     const nextLac = next.lactateMmolL as number
     if (nextLac < thresholdMmolL) continue
     const ratio = (thresholdMmolL - lac) / (nextLac - lac)

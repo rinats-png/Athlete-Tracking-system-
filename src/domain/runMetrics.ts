@@ -461,8 +461,15 @@ export function consistency(acts: StoredActivity[], today: string): Consistency 
 
 const QUALITY = /×|\d\s*x\s*\d|schwelle|tempo|intervall|rennen|wettkampf|steigerung|einlaufen|threshold|interval|race|umbral|seuil|fraction|drempel|tærskel|terskel|tröskel|wedstrijd|competici|compétition|konkurr|tävling/i
 const HARD = /×|\d\s*x\s*\d|intervall|schwelle|tempo|threshold|interval|umbral|seuil|fraction|drempel|tærskel|terskel|tröskel/i
-export const soundsLikeQuality = (name: string) => QUALITY.test(name)
-export const soundsHard = (name: string) => HARD.test(name)
+// «Ohne Tempovorgabe», «sans seuil»: was der Name verneint, zählt nicht, auch in Aufzählungen («ohne Tempo und Intervalle»).
+const WORD = String.raw`(?:schwelle|tempo|intervall?|steigerung|threshold|interval|umbral|seuil|fraction|drempel|tærskel|terskel|tröskel)\p{L}*`
+const NEGATED = new RegExp(
+  String.raw`(?<!\p{L})(?:ohne|kein\p{L}*|without|no|sans|sin|zonder|geen|uden|uten|utan|ingen|inga)\s+${WORD}(?:(?:\s*[,/]\s*|\s+(?:und|oder|and|or|et|ni|y|o|en|of|og|och|eller)\s+)${WORD})*`,
+  'giu',
+)
+const affirmed = (name: string) => name.replace(NEGATED, ' ')
+export const soundsLikeQuality = (name: string) => QUALITY.test(affirmed(name))
+export const soundsHard = (name: string) => HARD.test(affirmed(name))
 
 // --- Tempo bei gleichem Puls -------------------------------------------------------
 

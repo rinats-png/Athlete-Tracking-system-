@@ -363,7 +363,7 @@
     "fatigue_index_percent": "Prestationsfallet över insatsen, i procent. Det beskriver förloppet inom just detta test, inte uttröttbarhet i allmänhet.",
     "ftp_watt": "Den effekt som kan hållas under längre tid, skattad från ett 20-minutersavsnitt. Den beror på den effektmätare som används.",
     "grip_asymmetry_percent": "Skillnaden mellan händerna, i procent. En sidoskillnad är en observation, ingen diagnos.",
-    "grip_relative": "Greppstyrka per kilo kroppsvikt. Bara jämförbart med samma apparat och samma armposition.",
+    "grip_relative": "Höger hands greppstyrka per kilo kroppsvikt. Bara jämförbart med samma apparat och samma armposition.",
     "hr_drift_percent": "Hur mycket pulsen stiger vid konstant tempo. Värme, vätskestatus och dagsform förskjuter värdet oberoende av uthålligheten.",
     "one_rm_kg": "Den belastning som kan flyttas en gång. Skattad från flera repetitioner är den ett beräknat värde, ingen lyft vikt.",
     "relative_strength_bw": "Belastning i förhållande till kroppsvikt. Den stiger också när bara kroppsvikten sjunker — därför står den bredvid den absoluta belastningen, inte i dess ställe.",
@@ -7405,7 +7405,7 @@
       "note": "Spridningen växer med antalet repetitioner. Reynolds et al. (2006): högst tio repetitioner för linjära ekvationer. Testinmatningen tillåter högst tio; i träningsloggen räknas set över tio repetitioner plus RIR inte som bästa värde. Gränsen tio har bara visats för bröstpress och benpress; appen tillämpar den även på andra övningar."
     },
     "fight_endurance_score": {
-      "formula": "Medelvärde av två delvärden (0–100): lägsta SJFT- eller SWFT-index och minsta fall över upprepade aktioner",
+      "formula": "Medelvärde av två delvärden (0–100): lägsta index från det senast mätta testet (SJFT eller SWFT) och minsta fall över upprepade aktioner",
       "note": "Ska ersättas av ett validerat mått på kampnära uttröttningsmotstånd. SJFT-indexet ensamt är belagt; sammanvägningen med fallet över repetitionerna är det inte."
     },
     "fatigue_index_percent": {
@@ -7702,11 +7702,25 @@
     "criticalSpeedRuns": "Här räknas bara 1,5 mile, 2 miles, 5 km och Cooper. Critical speed-testet och 3-minuterstestet visar sitt eget värde vid testet."
   },
   "caveat": {
+    "noTransitions": "Utan växlingstid: totaltiden innehåller bara löpningar och stationer.",
     "noDistance": "Sträcka inte angiven. Jämförs bara med resultat där den också saknas; sträckorna kan ha varit olika.",
     "vo2maxIft": "VO2max är här en uppskattning utifrån data från spelare omkring 16 år. Redan vid 19,5 år låg den i genomsnitt omkring 4 ml/kg/min för högt; för andra åldersgrupper är den inte prövad.",
     "pmax": "Pmax kommer från förlängningen av en rät linje. Ligger hopphöjderna med och utan extra last nära varandra överskattas den kraftigt: välj belastningar som tydligt sänker höjden.",
     "ruffierOrder": "Pulsen efter belastningen ligger under vilopulsen. Kontrollera uppgifterna.",
     "dropHeight": "Hopphöjden är beräknad från flygtiden; den inmatade höjden räknas inte.",
     "boscoFlight": "Den genomsnittliga flygtiden per hopp är orealistiskt lång. Kontrollera flygtiden och antalet hopp."
+  },
+  "quality": {
+    "partialReps": "Det kan inte bli mer än 2 extra repetitioner: den tredje fullbordar rundan. Ingen jämförelse.",
+    "roundGap": "En rond saknas i följden. Lägg till den; tills dess jämförs inget.",
+    "powerOrder": "Effektvärdena motsäger varandra: lägsta ≤ medel ≤ topp. Ingen jämförelse.",
+    "jumpMean": "I genomsnitt över 1,2 m per hopp: kontrollera antal hopp och total höjd.",
+    "climbOverDistance": "Fler höjdmeter än sträcka är inte möjligt. Kontrollera båda uppgifterna; ingen jämförelse.",
+    "rsiNoHeight": "Flygtid eller hopphöjd saknas. Utan någon av dem finns inget reaktivt styrkeindex.",
+    "repsFirst30": "Fler repetitioner under de första 30 s än totalt. Kontrollera båda talen.",
+    "fvPair": "Extra belastning och hopphöjd hör ihop. Med bara den ena räknas inte hoppet."
+  },
+  "metrics": {
+    "peakForceWeakerN": "Kraft på den svagare sidan"
   }
 }

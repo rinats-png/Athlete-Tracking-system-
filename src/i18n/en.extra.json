@@ -363,7 +363,7 @@
     "fatigue_index_percent": "The drop in performance across the effort, in percent. It describes the course within this one test, not fatigability in general.",
     "ftp_watt": "The power sustainable over a longer period, estimated from a 20-minute segment. It depends on the power meter used.",
     "grip_asymmetry_percent": "The difference between both hands, in percent. A side difference is an observation, not a diagnosis.",
-    "grip_relative": "Grip strength per kilogram of body weight. Comparable only with the same device and the same arm position.",
+    "grip_relative": "Right-hand grip strength per kilogram of body weight. Comparable only with the same device and the same arm position.",
     "hr_drift_percent": "How much heart rate rises at constant pace. Heat, hydration and daily form shift the value independently of endurance.",
     "one_rm_kg": "The load that can be moved once. Estimated from several repetitions, it is a computed value, not a lifted weight.",
     "relative_strength_bw": "Load relative to body weight. It also rises when only body weight falls — which is why it stands beside the absolute load, not in its place.",
@@ -7405,7 +7405,7 @@
       "note": "Scatter grows with the number of repetitions. Reynolds et al. (2006): at most ten repetitions for linear equations. The test input allows at most ten; in the training log, sets of more than ten repetitions plus RIR do not count as a best value. The limit of ten has only been shown for chest press and leg press; the app applies it to other exercises too."
     },
     "fight_endurance_score": {
-      "formula": "Mean of two partial values (0–100): lowest SJFT or SWFT index and smallest drop across repeated actions",
+      "formula": "Mean of two partial values (0–100): lowest index of the most recently measured test (SJFT or SWFT) and smallest drop across repeated actions",
       "note": "To be replaced by a validated measure of combat-specific fatigue resistance. The SJFT index alone is supported; combining it with the drop across repetitions is not."
     },
     "fatigue_index_percent": {
@@ -7702,11 +7702,25 @@
     "criticalSpeedRuns": "Only 1.5 miles, 2 miles, 5 km and Cooper count here. The critical speed test and the 3-minute test show their own value with the test."
   },
   "caveat": {
+    "noTransitions": "No transition time: the total contains only runs and stations.",
     "noDistance": "Distance not stated. Compared only with results where it is also missing; the distances may have been different.",
     "vo2maxIft": "VO2max here is an estimate from data on players around 16 years old. Already at 19.5 years it was on average about 4 ml/kg/min too high; it has not been tested for other age groups.",
     "pmax": "Pmax comes from extending a straight line. If the jump heights with and without added load are close together, it is strongly overestimated: choose loads that clearly lower the height.",
     "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.",
     "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.",
     "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."
+  },
+  "quality": {
+    "partialReps": "There cannot be more than 2 extra repetitions: the third completes the round. No comparison.",
+    "roundGap": "A round is missing from the sequence. Add it; until then there is no comparison.",
+    "powerOrder": "The power values contradict each other: minimum ≤ mean ≤ peak. No comparison.",
+    "jumpMean": "Over 1.2 m per jump on average: check the jump count and the total height.",
+    "climbOverDistance": "More elevation than distance is not possible. Check both entries; no comparison.",
+    "rsiNoHeight": "Flight time or jump height is missing. Without one of them there is no reactive strength index.",
+    "repsFirst30": "More repetitions in the first 30 s than in total. Check both numbers.",
+    "fvPair": "Added load and jump height belong together. With only one of them this jump does not count."
+  },
+  "metrics": {
+    "peakForceWeakerN": "Force of the weaker side"
   }
 }

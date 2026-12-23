@@ -363,7 +363,7 @@
     "fatigue_index_percent": "De prestatiedaling over de inspanning, in procenten. Ze beschrijft het verloop binnen deze ene test, niet vermoeibaarheid in het algemeen.",
     "ftp_watt": "Het vermogen dat over langere tijd vol te houden is, geschat uit een segment van 20 minuten. Het hangt af van de gebruikte vermogensmeter.",
     "grip_asymmetry_percent": "Het verschil tussen beide handen, in procenten. Een zijverschil is een observatie, geen diagnose.",
-    "grip_relative": "Knijpkracht per kilogram lichaamsgewicht. Alleen vergelijkbaar met hetzelfde apparaat en dezelfde armpositie.",
+    "grip_relative": "Knijpkracht van de rechterhand per kilogram lichaamsgewicht. Alleen vergelijkbaar met hetzelfde apparaat en dezelfde armpositie.",
     "hr_drift_percent": "Hoeveel de hartslag stijgt bij constant tempo. Hitte, vochtbalans en dagvorm verschuiven de waarde los van het uithoudingsvermogen.",
     "one_rm_kg": "De belasting die één keer verplaatst kan worden. Geschat uit meerdere herhalingen is het een berekende waarde, geen getild gewicht.",
     "relative_strength_bw": "Belasting ten opzichte van het lichaamsgewicht. Ze stijgt ook als alleen het lichaamsgewicht daalt — daarom staat ze naast de absolute belasting, niet in de plaats ervan.",
@@ -7405,7 +7405,7 @@
       "note": "De spreiding neemt toe met het aantal herhalingen. Reynolds et al. (2006): hoogstens tien herhalingen voor lineaire vergelijkingen. De testinvoer staat hoogstens tien toe; in het trainingslog tellen sets van meer dan tien herhalingen plus RIR niet als beste waarde. De grens van tien is alleen voor borstpers en beenpers aangetoond; de app past haar ook op andere oefeningen toe."
     },
     "fight_endurance_score": {
-      "formula": "Gemiddelde van twee deelwaarden (0–100): laagste SJFT- of SWFT-index en kleinste terugval over herhaalde acties",
+      "formula": "Gemiddelde van twee deelwaarden (0–100): laagste index van de laatst gemeten test (SJFT of SWFT) en kleinste terugval over herhaalde acties",
       "note": "Te vervangen door een gevalideerde maat voor vermoeidheidsweerstand in de gevechtssport. De SJFT-index alleen is onderbouwd; de verrekening met de terugval over herhalingen niet."
     },
     "fatigue_index_percent": {
@@ -7702,11 +7702,25 @@
     "criticalSpeedRuns": "Hier tellen alleen 1,5 mijl, 2 mijl, 5 km en Cooper. De Critical speed-test en de 3-minutentest tonen hun eigen waarde bij de test."
   },
   "caveat": {
+    "noTransitions": "Zonder wisseltijd: de totaaltijd bevat alleen loopstukken en stations.",
     "noDistance": "Afstand niet opgegeven. Er wordt alleen vergeleken met resultaten waarbij die ook ontbreekt; de afstanden kunnen verschillend zijn geweest.",
     "vo2maxIft": "VO2max is hier een schatting uit gegevens van spelers van rond de 16 jaar. Al bij 19,5 jaar lag die gemiddeld ongeveer 4 ml/kg/min te hoog; voor andere leeftijdsgroepen is die niet getoetst.",
     "pmax": "Pmax komt uit de verlenging van een rechte lijn. Liggen de spronghoogtes met en zonder extra last dicht bij elkaar, dan wordt ze sterk overschat: kies lasten die de hoogte duidelijk verlagen.",
     "ruffierOrder": "De hartslag na de belasting ligt onder de rusthartslag. Controleer je invoer.",
     "dropHeight": "De spronghoogte is berekend uit de vluchttijd; de ingevoerde hoogte telt niet.",
     "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen."
+  },
+  "quality": {
+    "partialReps": "Meer dan 2 losse herhalingen kan niet: de derde maakt de ronde vol. Geen vergelijking.",
+    "roundGap": "Er ontbreekt een ronde in de reeks. Vul die aan; tot dan wordt er niet vergeleken.",
+    "powerOrder": "De vermogens spreken elkaar tegen: laagste ≤ gemiddelde ≤ piek. Geen vergelijking.",
+    "jumpMean": "Gemiddeld meer dan 1,2 m per sprong: controleer het aantal sprongen en de totale hoogte.",
+    "climbOverDistance": "Meer hoogtemeters dan afstand kan niet. Controleer beide waarden; geen vergelijking.",
+    "rsiNoHeight": "Vluchttijd of spronghoogte ontbreekt. Zonder een van beide is er geen reactieve-krachtindex.",
+    "repsFirst30": "Meer herhalingen in de eerste 30 s dan in totaal. Controleer beide getallen.",
+    "fvPair": "Extra gewicht en spronghoogte horen bij elkaar. Met maar één van beide telt deze sprong niet."
+  },
+  "metrics": {
+    "peakForceWeakerN": "Kracht van de zwakste zijde"
   }
 }

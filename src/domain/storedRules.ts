@@ -35,6 +35,8 @@ export function derivedAt(result: RuleSource, ageYears: number | null): Record<s
 const RECHECKED: Record<string, string[]> = {
   swim_css_test: ['css_pace_s_100m', 'css_speed_m_s'],
   brick_bike_run: ['avg_pace_s_per_km'],
+  // Mehr als zwei Restwiederholungen sind seit der Feldgrenze unmöglich: keine Gesamtzahl daraus.
+  grappling_circuit_5min: ['total_reps'],
   critical_speed_run: ['critical_speed_m_s', 'd_prime_m', 'cs_see_m'],
   fv_profile_jump: ['f0_n_per_kg', 'v0_m_s', 'pmax_w_per_kg_fv'],
   cooper_12min: ['vo2max_ml_kg_min'],
@@ -70,8 +72,9 @@ export function underCurrentRules<T extends RuleSource>(result: T): T & { former
   // Seitenvergleiche: 0 gegen 0 ist keine gemessene Gleichheit.
   const keys = RECHECKED[result.testSlug] ?? (test.derivedMetrics.includes('asymmetryPercent') ? ['asymmetryPercent'] : [])
   if (!keys.some((key) => result.metrics[key] != null)) return result
-  // Der Ermüdungsindex braucht nur Summe und erste 30 s; sonst zählt jede Pflichteingabe.
-  if (keys[0] === 'fatigue_index_percent' ? result.values.reps == null || result.values.repsFirst30 == null : inputMissing(test, result.values)) return result
+  // Ermüdungsindex und Zirkelsumme brauchen nur ihre eigenen Eingaben; sonst zählt jede Pflichteingabe.
+  const needed = keys[0] === 'fatigue_index_percent' ? ['reps', 'repsFirst30'] : keys[0] === 'total_reps' ? ['rounds', 'partialReps'] : null
+  if (needed ? needed.some((key) => result.values[key] == null) : inputMissing(test, result.values)) return result
   // Ohne Gewicht lässt sich Pmax nicht nachrechnen.
   if (result.testSlug === 'fv_profile_jump' && result.bodyWeightKg == null) return result
 

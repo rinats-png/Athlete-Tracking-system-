@@ -85,7 +85,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'fight_endurance_score',
     source: 'provisional',
-    formula: 'Mittel aus zwei Teilwerten (0–100): kleinster SJFT- oder SWFT-Index und kleinster Abfall über wiederholte Aktionen',
+    formula: 'Mittel aus zwei Teilwerten (0–100): kleinster Index des zuletzt gemessenen Tests (SJFT oder SWFT) und kleinster Abfall über wiederholte Aktionen',
     reference: null,
     note: 'Zu ersetzen durch eine validierte Kennzahl für kampfnahe Ermüdungsresistenz. Der SJFT-Index allein ist belegt, seine Verrechnung mit dem Wiederholungsabfall ist es nicht.',
   },

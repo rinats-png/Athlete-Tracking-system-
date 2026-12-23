@@ -363,7 +363,7 @@
     "fatigue_index_percent": "Faldet i præstation gennem indsatsen, i procent. Det beskriver forløbet inden for denne ene test, ikke udtrætbarhed generelt.",
     "ftp_watt": "Den effekt, der kan holdes over længere tid, estimeret fra et 20-minutters afsnit. Den afhænger af den anvendte effektmåler.",
     "grip_asymmetry_percent": "Forskellen mellem de to hænder, i procent. En sideforskel er en observation, ikke en diagnose.",
-    "grip_relative": "Gribestyrke pr. kilogram kropsvægt. Kun sammenlignelig med samme apparat og samme armposition.",
+    "grip_relative": "Højre hånds gribestyrke pr. kilogram kropsvægt. Kun sammenlignelig med samme apparat og samme armposition.",
     "hr_drift_percent": "Hvor meget pulsen stiger ved konstant pace. Varme, væskebalance og dagsform forskyder værdien uafhængigt af udholdenhed.",
     "one_rm_kg": "Den belastning, der kan flyttes én gang. Estimeret fra flere gentagelser er den en beregnet værdi, ikke en løftet vægt.",
     "relative_strength_bw": "Belastning i forhold til kropsvægt. Den stiger også, når kun kropsvægten falder — derfor står den ved siden af den absolutte belastning, ikke i stedet for.",
@@ -7405,7 +7405,7 @@
       "note": "Spredningen vokser med antallet af gentagelser. Reynolds et al. (2006): højst ti gentagelser for lineære ligninger. Testindtastningen tillader højst ti; i træningsloggen tæller sæt over ti gentagelser plus RIR ikke som bedste værdi. Grænsen på ti er kun vist for brystpres og benpres; appen anvender den også på andre øvelser."
     },
     "fight_endurance_score": {
-      "formula": "Gennemsnit af to delværdier (0–100): laveste SJFT- eller SWFT-indeks og mindste fald over gentagne aktioner",
+      "formula": "Gennemsnit af to delværdier (0–100): laveste indeks fra den senest målte test (SJFT eller SWFT) og mindste fald over gentagne aktioner",
       "note": "Skal erstattes af et valideret mål for kampnær træthedsmodstand. SJFT-indekset alene er belagt; dets sammenregning med faldet over gentagelser er det ikke."
     },
     "fatigue_index_percent": {
@@ -7702,11 +7702,25 @@
     "criticalSpeedRuns": "Her tæller kun 1,5 mile, 2 miles, 5 km og Cooper. Critical speed-testen og 3-minutters-testen viser deres egen værdi ved testen."
   },
   "caveat": {
+    "noTransitions": "Uden skiftetid: Den samlede tid indeholder kun løb og stationer.",
     "noDistance": "Distance ikke angivet. Der sammenlignes kun med resultater, hvor den også mangler; distancerne kan have været forskellige.",
     "vo2maxIft": "VO2max er her et skøn ud fra data fra spillere på omkring 16 år. Allerede ved 19,5 år lå det i gennemsnit omkring 4 ml/kg/min for højt; for andre aldersgrupper er det ikke afprøvet.",
     "pmax": "Pmax kommer fra forlængelsen af en ret linje. Ligger springhøjderne med og uden ekstra belastning tæt på hinanden, overvurderes den kraftigt: Vælg belastninger, der sænker højden tydeligt.",
     "ruffierOrder": "Pulsen efter belastningen ligger under hvilepulsen. Tjek venligst indtastningerne.",
     "dropHeight": "Springhøjden er beregnet ud fra flyvetiden; den indtastede højde tæller ikke.",
     "boscoFlight": "Den gennemsnitlige flyvetid pr. spring er urealistisk lang. Tjek venligst flyvetid og antal spring."
+  },
+  "quality": {
+    "partialReps": "Der kan ikke være mere end 2 ekstra gentagelser: den tredje afslutter runden. Ingen sammenligning.",
+    "roundGap": "Der mangler en runde i rækkefølgen. Tilføj den; indtil da sammenlignes der ikke.",
+    "powerOrder": "Effektværdierne modsiger hinanden: laveste ≤ gennemsnit ≤ top. Ingen sammenligning.",
+    "jumpMean": "I gennemsnit over 1,2 m pr. spring: Tjek antal spring og samlet højde.",
+    "climbOverDistance": "Flere højdemeter end distance er ikke muligt. Tjek begge angivelser; ingen sammenligning.",
+    "rsiNoHeight": "Flyvetid eller springhøjde mangler. Uden en af dem er der intet reaktivstyrkeindeks.",
+    "repsFirst30": "Flere gentagelser i de første 30 s end i alt. Tjek begge tal.",
+    "fvPair": "Ekstra belastning og springhøjde hører sammen. Med kun den ene tæller dette spring ikke."
+  },
+  "metrics": {
+    "peakForceWeakerN": "Kraft på den svageste side"
   }
 }

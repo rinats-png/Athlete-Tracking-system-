@@ -363,7 +363,7 @@
     "fatigue_index_percent": "La caída del rendimiento a lo largo del esfuerzo, en porcentaje. Describe la evolución dentro de este único test, no la fatigabilidad en general.",
     "ftp_watt": "La potencia sostenible durante un periodo largo, estimada a partir de un tramo de 20 minutos. Depende del potenciómetro usado.",
     "grip_asymmetry_percent": "La diferencia entre ambas manos, en porcentaje. Una diferencia entre lados es una observación, no un diagnóstico.",
-    "grip_relative": "Fuerza de prensión por kilogramo de peso corporal. Solo comparable con el mismo dispositivo y la misma posición del brazo.",
+    "grip_relative": "Fuerza de prensión de la mano derecha por kilogramo de peso corporal. Solo comparable con el mismo dispositivo y la misma posición del brazo.",
     "hr_drift_percent": "Cuánto sube la frecuencia cardíaca a ritmo constante. Calor, hidratación y forma del día desplazan el valor con independencia de la resistencia.",
     "one_rm_kg": "La carga que se puede mover una vez. Estimada a partir de varias repeticiones, es un valor calculado, no un peso levantado.",
     "relative_strength_bw": "Carga relativa al peso corporal. Sube también cuando solo baja el peso corporal — por eso está junto a la carga absoluta, no en su lugar.",
@@ -7405,7 +7405,7 @@
       "note": "La dispersión crece con el número de repeticiones. Reynolds et al. (2006): como máximo diez repeticiones para ecuaciones lineales. La entrada del test admite como máximo diez; en el registro, las series de más de diez repeticiones más RIR no cuentan como mejor valor. El límite de diez solo se ha mostrado en press de pecho y prensa de piernas; la aplicación lo aplica también a otros ejercicios."
     },
     "fight_endurance_score": {
-      "formula": "Media de dos valores parciales (0–100): el menor índice SJFT o SWFT y la menor caída en acciones repetidas",
+      "formula": "Media de dos valores parciales (0–100): el menor índice de la prueba medida más recientemente (SJFT o SWFT) y la menor caída en acciones repetidas",
       "note": "Debe sustituirse por una medida validada de la resistencia a la fatiga propia del combate. El índice SJFT por sí solo está respaldado; su combinación con la caída en las repeticiones no."
     },
     "fatigue_index_percent": {
@@ -7702,11 +7702,25 @@
     "criticalSpeedRuns": "Aquí solo cuentan 1,5 millas, 2 millas, 5 km y Cooper. El test de velocidad crítica y el test de 3 minutos muestran su propio valor en el test."
   },
   "caveat": {
+    "noTransitions": "Sin tiempo de transición: el total solo incluye carreras y estaciones.",
     "noDistance": "Distancia no indicada. Solo se compara con resultados en los que también falta; las distancias pueden haber sido distintas.",
     "vo2maxIft": "Aquí la VO2max es una estimación basada en datos de jugadores de unos 16 años. Ya a los 19,5 años quedaba de media unos 4 ml/kg/min demasiado alta; para otros grupos de edad no está comprobada.",
     "pmax": "La Pmax sale de prolongar una recta. Si las alturas de salto con y sin carga adicional están muy próximas, se sobrestima mucho: elige cargas que reduzcan claramente la altura.",
     "ruffierOrder": "El pulso tras el esfuerzo está por debajo del pulso en reposo. Revisa los datos introducidos.",
     "dropHeight": "La altura de salto se calcula a partir del tiempo de vuelo; la altura introducida no cuenta.",
     "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos."
+  },
+  "quality": {
+    "partialReps": "No puede haber más de 2 repeticiones sueltas: la tercera completa la ronda. Sin comparación.",
+    "roundGap": "Falta un asalto en la secuencia. Añádelo; hasta entonces no se compara.",
+    "powerOrder": "Las potencias se contradicen: mínima ≤ media ≤ máxima. Sin comparación.",
+    "jumpMean": "Más de 1,2 m por salto de media: comprueba el número de saltos y la suma de alturas.",
+    "climbOverDistance": "Más desnivel que distancia no es posible. Comprueba ambos datos; sin comparación.",
+    "rsiNoHeight": "Falta el tiempo de vuelo o la altura del salto. Sin uno de ellos no hay índice de fuerza reactiva.",
+    "repsFirst30": "Hay más repeticiones en los primeros 30 s que en total. Comprueba ambas cifras.",
+    "fvPair": "La carga añadida y la altura del salto van juntas. Con solo una, este salto no cuenta."
+  },
+  "metrics": {
+    "peakForceWeakerN": "Fuerza del lado más débil"
   }
 }

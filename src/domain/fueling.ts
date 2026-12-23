@@ -164,8 +164,10 @@ export interface SessionFueling {
 export function sessionFueling(s: StoredDiarySession, day: string): SessionFueling {
   const hours = s.durationMin / 60
   const band = intraSessionBand(s.durationMin)
-  const carbsPerHour = s.carbsG != null && hours > 0 ? Math.round(s.carbsG / hours) : null
-  const belowBand = carbsPerHour == null || band.kind !== 'range' ? null : carbsPerHour < band.lo
+  // Verglichen wird die ungerundete Zufuhr; gerundet ist nur die Zahl zum Anzeigen.
+  const rate = s.carbsG != null && hours > 0 ? s.carbsG / hours : null
+  const carbsPerHour = rate == null ? null : Math.round(rate)
+  const belowBand = rate == null || band.kind !== 'range' ? null : rate < band.lo
   let sweatRateLph: number | null = null
   let massLossPct: number | null = null
   if (s.massBeforeKg != null && s.massAfterKg != null && s.massBeforeKg > 0 && hours > 0) {
