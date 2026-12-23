@@ -112,6 +112,9 @@ export function valueIssues(test: TestDefinition, fieldKey: string, value: numbe
   return !field || value == null || !Number.isFinite(value) ? [] : checkRange(field, value)
 }
 
+/** Ein gültiger Tag, der nicht in der Zukunft liegt. */
+export const isPastDay = (day: string): boolean => isDay(day) && day <= localDay()
+
 /** Regeln über mehrere Felder; gelten im Einzeltest wie im Gruppentest. */
 export function crossIssues(values: Record<string, number | null | undefined>, testSlug = '', bodyWeightKg?: number | null): ValidationIssue[] {
   const hints = entryHints(testSlug, values, bodyWeightKg).map((hint): ValidationIssue => ({ ...hint, severity: 'warning' }))

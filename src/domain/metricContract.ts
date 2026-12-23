@@ -173,7 +173,8 @@ export function buildMetric<T = number>(
 // 2026.12.3: Ermüdungszirkel 4 × 30 s erster gegen letzten Satz (vorher bester
 // gegen schwächsten); ältere Ergebnisse behalten ihre gespeicherte Zahl.
 // 2026.12.4: kein Wattwert beim Sprung mit Anlauf (Anlaufsprung, Reichhöhe mit
-// Anlaufschritt); gespeicherte Zahlen bleiben stehen.
+// Anlaufschritt); gespeicherte Zahlen bleiben stehen. CSS, Koppeltest und
+// Seitenvergleich rechnen anders; alte Stände liest storedRules.ts neu.
 export const DERIVE_VERSION = '2026.12.4'
 
 /** Kennzahlen, deren Formel sich geändert hat: die gespeicherte Zahl zählt erst ab dieser Fassung. */

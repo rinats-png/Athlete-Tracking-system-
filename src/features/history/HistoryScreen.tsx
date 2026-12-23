@@ -19,6 +19,7 @@ import { pick } from '@/i18n/pick'
 import { VariantMark } from '@/features/shared/VariantFields'
 import { MethodMark } from '@/features/shared/MethodMark'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
+import { assessQuality } from '@/domain/dataQuality'
 import { useLocale } from '@/features/shared/useLocale'
 import { resultMark } from '@/domain/resultCaveats'
 
@@ -133,6 +134,19 @@ export function HistoryScreen() {
         <Panel className="lg:col-span-5">
           <PanelHeader title={t('history.allResults')} />
           <RecentTests tests={summaries} locale={locale} />
+          {/* Ohne Wert stehen sie nicht in der Tabelle, aber sichtbar mit Grund. */}
+          {filtered.some((r) => r.score == null) && (
+            <ul className="divide-y divide-line border-t border-line" data-testid="history-without-value">
+              {filtered.filter((r) => r.score == null).map((r) => (
+                <li key={r.id} className="px-4 py-2.5">
+                  <Link to={`/ergebnis/${r.id}`} className="block text-[13px]">
+                    {pick(getTest(r.testSlug)?.name, locale) ?? r.testSlug} · {formatDate(r.performedAt, locale)} · —
+                  </Link>
+                  <p className="text-[11px] text-warning">{assessQuality(r, data.profile).reasons.map((k) => t(k)).join(' ')}</p>
+                </li>
+              ))}
+            </ul>
+          )}
         </Panel>
 
         <Panel className="lg:col-span-5">

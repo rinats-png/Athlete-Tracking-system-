@@ -6,8 +6,8 @@ import type { EvidenceStrength, EvidenceType, ReviewState, TrainingSource } from
  * Quelle, Evidenzangabe, Grenzen, Prüfstatus. Ungeprüft erscheint eine Regel
  * nur im Vorschaubau (`VITE_TRAINING_PLAN=preview`).
  *
- * Eine Progressionsregel DOSIERT NICHT. Sie sagt, wann die Quelle eine
- * Laststeigerung für angezeigt hält, und nennt die Bedingung. Um wie viel,
+ * Eine Progressionsregel DOSIERT NICHT. Sie sagt, wann die Bedingung der
+ * Quelle erfüllt ist, und fordert nicht zum Steigern auf. Ob und um wie viel,
  * entscheidet der Mensch — die Steigerungsbeträge der Quelle sind nicht
  * übernommen, solange niemand den Volltext gegengelesen hat.
  */
@@ -47,7 +47,7 @@ export const PROGRESSION_RULES: ProgressionRule[] = [
         'Lehrbuchempfehlung der NSCA, keine Interventionsstudie zu genau dieser Regel.',
         'Gilt für Übungen mit Wiederholungsziel und Last; nicht für Halte-, Sprung- oder Ausdauerübungen.',
         'Die Steigerungsbeträge der Quelle sind bewusst nicht übernommen (Volltext nicht geprüft).',
-        'Zwei freie Studien (10.1371/journal.pone.0354725, 10.7717/peerj.21376) haben die Regel bei krafterfahrenen jungen Erwachsenen angewandt; geprüft haben sie ihre Wirkung nicht.',
+        'Zwei freie Studien (10.1371/journal.pone.0354725, 10.7717/peerj.21376) haben die Regel bei krafterfahrenen jungen Erwachsenen angewandt; ihre Wirkung haben sie nicht geprüft. Der Hinweis ist keine Empfehlung zu mehr Last.',
       ],
     },
     review: { state: 'unreviewed' },

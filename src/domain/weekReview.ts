@@ -1,5 +1,7 @@
+import type { RatingContext } from '@/domain/referenceSelection'
+import { judgedChange } from '@/domain/performanceAssessment'
 import { checkinsOf } from '@/domain/checkin'
-import { changeReport, type ChangeReport } from '@/domain/change'
+import { type ChangeReport } from '@/domain/change'
 import { busyDays, fullLoadMean, knownDayLoad, loadDiary, loadSum, localDay, window as diaryWindow } from '@/domain/diary'
 import { overdueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
 import type { StoredDiaryEntry, StoredResult } from '@/lib/store/localStore'
@@ -36,6 +38,7 @@ export function weekReview(
     reminders: ReminderSettings
     activities?: readonly { day: string }[]
     workouts?: readonly { day: string }[]
+    context?: RatingContext
   },
   asOf: Date = new Date(),
 ): WeekReview {
@@ -49,9 +52,9 @@ export function weekReview(
   const priorMean = weekKnown ? fullLoadMean(trusted, shift(from, -1), 28) : null
   const previousWeeklyMean = priorMean == null ? null : Math.round(priorMean * 70) / 10
 
-  const inWindow = input.results.filter((r) => r.score != null && r.performedAt.slice(0, 10) >= from && r.performedAt.slice(0, 10) <= to)
+  const inWindow = input.results.filter((r) => r.score != null && localDay(new Date(r.performedAt)) >= from && localDay(new Date(r.performedAt)) <= to)
   const wins = inWindow
-    .map((r) => ({ slug: r.testSlug, report: changeReport(input.results, r) }))
+    .map((r) => ({ slug: r.testSlug, report: judgedChange(input.results, r, input.context) }))
     .filter((c) => c.report.verdict === 'better')
     .sort((a, b) => (b.report.changePercent ?? 0) - (a.report.changePercent ?? 0))
 

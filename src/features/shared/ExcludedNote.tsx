@@ -18,9 +18,12 @@ export function ExcludedNote({ results, comparable, className }: { results: Stor
   // Mit nichts vergleichbar ist nicht «anders gemessen».
   const unfit = left.filter((r) => !(renewed && isOutdatedProtocol(r)) && incomparableReason(r) != null).length
   const other = left.length - outdated - unfit
-  if (left.length === 0) return null
+  // Nach heutiger Regel ohne Wert: nicht stillschweigend weglassen.
+  const dropped = results.filter((r) => r.testSlug === comparable[0].testSlug && r.score == null && 'formerly' in r).length
+  if (left.length === 0 && dropped === 0) return null
   return (
     <div className={className}>
+      {dropped > 0 && <p data-testid="history-dropped">{t('history.dropped', { count: dropped })}</p>}
       {outdated > 0 && <p data-testid="protocol-excluded">{t('protocol.excluded')}</p>}
       {other > 0 && <p data-testid="history-protocol">{t('historyHome.otherProtocol', { count: other })}</p>}
       {unfit > 0 && <p data-testid="history-not-comparable">{t('protocol.notComparableLeft', { count: unfit })}</p>}

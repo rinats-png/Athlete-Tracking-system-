@@ -132,12 +132,9 @@ export function bikeThresholdScore(
 }
 
 /**
- * Schwimm-Technikwert aus Zuglänge und Geschwindigkeit.
- *
- * VORLÄUFIG (§81): Produkt aus Zuglänge (m) und Schwellengeschwindigkeit
- * (m/s), gestreckt über 0,8–3,2. Beide Rohwerte sind messbar, ihre
- * Verrechnung zu einem Technikwert ist hier gesetzt und durch einen belegten
- * Schwimmwirkungsgrad zu ersetzen. Siehe Formelregister.
+ * Zuglänge (m) × Schwellengeschwindigkeit (m/s), der Stroke Index, gestreckt
+ * über 0,8–3,2. Die Streckung hat keine Quelle; der Wert ist ausgeblendet
+ * (`retiredMetrics.ts`). Kein Wirkungsgrad: Er steigt schon mit dem Tempo.
  */
 export const SWIM_TECHNIQUE_SCALE = { low: 0.8, high: 3.2 } as const
 

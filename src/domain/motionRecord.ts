@@ -230,9 +230,8 @@ export function condenseFeatures(list: RepFeatures[] | null | undefined): Motion
 }
 
 /**
- * Links gegen rechts je Merkmal, das beide Seiten hat. Unsicherheit je Seite:
- * die größere aus gemessener Unsicherheit (Median) und 95-%-Band des Mittels;
- * «beyond» nur, wenn der Unterschied die Summe beider Seiten übersteigt
+ * Links gegen rechts je Merkmal, das beide Seiten hat. «beyond» nur, wenn der
+ * Unterschied das 95-%-Band der Differenz (Welch) und den Messfehler übersteigt
  * (Vertrag `Observation.beyondError`). Kein Urteil, keine Bewertung.
  */
 export function sideDifferences(feat: MotionSetSummaryV1['feat']): MotionSetSummaryV1['lr'] {
@@ -243,7 +242,13 @@ export function sideDifferences(feat: MotionSetSummaryV1['feat']): MotionSetSumm
   for (const [id, { L, R }] of byId) {
     if (!L || !R || L.unit !== R.unit) continue
     const d = R.m - L.m
-    const u = unc(L) + unc(R)
+    // Band der Differenz (Welch), nie unter dem Messfehler beider Seiten. Ohne Streuung die Summe.
+    let u = unc(L) + unc(R)
+    if (L.sd != null && R.sd != null && L.n >= 2 && R.n >= 2) {
+      const [a, b] = [L.sd ** 2 / L.n, R.sd ** 2 / R.n]
+      const df = a + b > 0 ? (a + b) ** 2 / (a ** 2 / (L.n - 1) + b ** 2 / (R.n - 1)) : L.n + R.n - 2
+      u = Math.max(studentT975At(df) * Math.sqrt(a + b), L.u + R.u)
+    }
     out.push({ id, unit: L.unit, l: L.m, r: R.m, d: r3(d), u: r3(u), beyond: Math.abs(d) > u })
   }
   return out.slice(0, MOTION_FEATURE_MAX)

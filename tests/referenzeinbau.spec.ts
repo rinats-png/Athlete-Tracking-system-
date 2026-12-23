@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { REFERENZBASIS } from '../src/data/referenceBase/index'
 import { REFERENCES, WITHHELD_REFERENCES, type ReferenceEntry } from '../src/data/references'
 import { readByAi } from '../src/data/referencesBase'
+import { referenceAt } from '../src/data/referencesArchive'
 import { possibleReferences, profileWouldHelp } from '../src/features/tests/preparation'
 import { selectReferences, type RatingGap, type SubjectContext } from '../src/domain/referenceSelection'
 import { getTest } from '../src/data/testCatalog'
@@ -297,16 +298,6 @@ test.describe('Gruppe C: Kraft und Kraftausdauer', () => {
     expect(selectReferences('modified_push_up_test', { reps: 9, pushUpForm: 1 }, s(55, frau)).all).toEqual([])
   })
 
-  test('Unterarmstütz: nur mit einer erlaubten Korrektur und nur 8 bis 12 Jahre', () => {
-    const kind = (alter: number) => person(null, null, alter)
-    expect(befund('plank_hold', { durationSeconds: 60, stopRule: 2 }, kind(10))).toEqual(['plank-capl-male-10'])
-    keinVergleich('plank_hold', { durationSeconds: 60 }, [
-      ['erstes Absinken', kind(10), 'other_variant', { stopRule: 1 }],
-      ['Regel offen', kind(10), 'no_variant'],
-      ['Erwachsene', kind(30), 'no_reference', { stopRule: 2 }],
-    ])
-  })
-
   test('Griffkraft stehend mit gestrecktem Arm: Mittel beider Hände; gebeugt oder sitzend nie gegen diese Gruppe', () => {
     const s = person(null, null, 45)
     const werte = { gripKg: 50, grip_mean_kg: 48, posture: 3 }
@@ -545,24 +536,6 @@ test.describe('Feste Messvarianten', () => {
       nicht: [['hüfthohe Stange', { rowForm: 1 }], ['Ausführung fehlt', { rowForm: undefined }], ['11 Jahre', {}, { ageYears: 11 }], ['16 Jahre', {}, { ageYears: 16 }], ['Junge', {}, { sex: 'male' }]],
     },
     {
-      id: 'bank10rm-piper-male-bis150lb', slug: 'strength_10rm', werte: { squat10RmKg: 80, press10RmKg: 55, total10RmKg: 135, pressExercise: 1 }, s: person(null, null, 20, { bodyWeightKg: 65 }), mitte: 52.2, klein: false,
-      nicht: [['andere Drückübung', { pressExercise: 2 }], ['Übung fehlt', { pressExercise: undefined }], ['Drückwert fehlt', { press10RmKg: undefined }], ['Körpergewicht 61,2: Gruppe darunter', {}, { bodyWeightKg: 61.2 }],
-        ['Körpergewicht 68,1: Gruppe darüber', {}, { bodyWeightKg: 68.1 }], ['Körpergewicht fehlt', {}, { bodyWeightKg: null }], ['26 Jahre', {}, { ageYears: 26 }], ['Frau', {}, { sex: 'female' }]],
-    },
-    {
-      id: 'bank10rm-piper-male-ab270lb', slug: 'strength_10rm', werte: { squat10RmKg: 120, press10RmKg: 80, total10RmKg: 200, pressExercise: 1 }, s: person(null, null, 20, { bodyWeightKg: 130 }), mitte: 72.6, klein: true,
-      nicht: [['Körpergewicht 122,5 gehört zur Gruppe darunter', {}, { bodyWeightKg: 122.5 }]],
-    },
-    {
-      id: 'carry-lockie-male', slug: 'farmers_carry', werte: { durationSeconds: 28, loadKg: 36, carryForm: 1 }, s: sport('firefighter', null, 25), mitte: 28.46, klein: false,
-      nicht: [['andere Last', { carryForm: 2 }], ['Angabe fehlt', { carryForm: undefined }], ['10 kg trotz Angabe 18 kg', { loadKg: 10 }], ['20 m trotz Angabe 91 m', { distanceM: 20 }], ['keine Feuerwehr', {}, haupt(null, null)], ['17 Jahre', {}, { ageYears: 17 }], ['41 Jahre', {}, { ageYears: 41 }]],
-    },
-    { id: 'carry-lockie-female', slug: 'farmers_carry', werte: { durationSeconds: 33, loadKg: 36, carryForm: 1 }, s: sport('firefighter', null, 25, { sex: 'female' }), mitte: 32.67, klein: true, nicht: [] },
-    {
-      id: 'sprung105-freizeit-male', slug: 'multiple_jump_test', werte: { meanJumpHeightCm: 30, meanContactTimeMs: 200, rsi: 1.3, jumpForm: 2 }, s: person(null, null, 30, { method: 'optical_system' }), mitte: 1.2, klein: true,
-      nicht: [['Mittel aller zehn', { jumpForm: 1 }], ['Auswertung fehlt', { jumpForm: undefined }], ['RSI fehlt', { rsi: undefined }], ['Flugzeit durch Kontaktzeit', { rsi: 2.47 }], ['Kontaktmatte', {}, { method: 'contact_mat' }], ['Verfahren fehlt', {}, { method: null }], ['17 Jahre', {}, { ageYears: 17 }], ['61 Jahre', {}, { ageYears: 61 }]],
-    },
-    {
       id: 'klimmzug1rm-polizei-male-gesamt', slug: 'weighted_pull_up_1rm', werte: { total_load_kg: 125, total_load_bw: 1.4, reps: 1, pullGrip: 1 }, s: sport('special_forces', null, 35), mitte: 121.43, klein: true,
       nicht: [['2 Wiederholungen', { reps: 2 }], ['anderer Griff', { pullGrip: 2 }], ['Griff fehlt', { pullGrip: undefined }], ['andere Sportart', {}, haupt('judo', null)], ['Frau', {}, { sex: 'female' }], ['20 Jahre', {}, { ageYears: 20 }], ['51 Jahre', {}, { ageYears: 51 }]],
     },
@@ -644,11 +617,27 @@ test.describe('Feste Messvarianten', () => {
   })
 })
 
-test('Ergebnis 10RM: verglichen wird das Bankdrücken, nicht die Summe des Tests', async ({ page }) => {
+// Der Ablauf der Quelle weicht ab (docs/forschung/orientierung/gegenpruefung.md); bis zur Entscheidung des Betreibers kein Fremdvergleich.
+test('Unterarmstütz, 10RM, 10/5-Sprungtest und Farmer’s Carry: kein Fremdvergleich, der Grund steht da, die alte Fassung bleibt nachrechenbar', () => {
+  const faelle: [string, string, Record<string, number>, SubjectContext][] = [
+    ['plank-capl-male-10', 'plank_hold', { durationSeconds: 60, stopRule: 2 }, person(null, null, 10)],
+    ['bank10rm-piper-male-bis150lb', 'strength_10rm', { squat10RmKg: 80, press10RmKg: 55, total10RmKg: 135, pressExercise: 1 }, person(null, null, 20, { bodyWeightKg: 65 })],
+    ['sprung105-freizeit-male', 'multiple_jump_test', { meanJumpHeightCm: 30, meanContactTimeMs: 200, rsi: 1.3, jumpForm: 2 }, person(null, null, 30, { method: 'optical_system' })],
+    ['carry-lockie-male', 'farmers_carry', { durationSeconds: 28, loadKg: 36, carryForm: 1 }, person('firefighter', null, 25)],
+    ['carry-lockie-female', 'farmers_carry', { durationSeconds: 33, loadKg: 36, carryForm: 1 }, person('firefighter', null, 25, { sex: 'female' })],
+  ]
+  for (const [id, slug, werte, s] of faelle) {
+    const sel = selectReferences(slug, werte, s)
+    expect([sel.all, sel.gap], slug).toEqual([[], 'comparison_locked'])
+    expect(REFERENCES.some((e) => e.testSlug === slug), slug).toBe(false)
+    expect(referenceAt(id, '2026-12-22T23:30', REFERENCES)?.testSlug, id).toBe(slug)
+  }
+})
+
+test('Ergebnis 10RM: kein Vergleich mit anderen, dafür der Grund', async ({ page }) => {
   await zeigeErgebnis(page, { sex: 'male', birthDate: '2006-01-01' }, { slug: 'strength_10rm', werte: { squat10RmKg: 80, press10RmKg: 55, pressExercise: 1 }, metrics: { total10RmKg: 135 }, score: 135, alter: 20, gewicht: 65 })
-  await expect(page.getByTestId('result-comparison')).toHaveAttribute('data-rule', 'bank10rm-piper-male-bis150lb')
-  await expect(page.getByTestId('result-comparison')).toContainText('Drücken 10RM')
-  await expect(page.getByTestId('result-comparison')).toContainText('55')
+  await expect(page.getByText(/ihr Protokoll weicht von dem der App ab/).first()).toBeVisible()
+  await expect(page.locator('[data-rule^="bank10rm"]')).toHaveCount(0)
 })
 
 test('Ergebnis Standweitsprung, Jiu-Jitsu: eigener Wert und Mittel der Gruppe stehen in derselben Einheit', async ({ page }) => {

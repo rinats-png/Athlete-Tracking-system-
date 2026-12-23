@@ -1,6 +1,8 @@
+import type { RatingContext } from '@/domain/referenceSelection'
+import { judgedBetween } from '@/domain/performanceAssessment'
 import { incomparableReason, protocolKey } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
-import { comparableResults, judgeAgainst } from '@/domain/change'
+import { comparableResults } from '@/domain/change'
 import type { StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { comparableByProtocol } from '@/domain/protocolRevision'
@@ -69,6 +71,7 @@ export function yearReview(
   results: StoredResult[],
   assessments: { performedOn: string; status: string }[],
   year: number,
+  context?: RatingContext,
 ): YearReview {
   const inYear = results.filter(
     (r) => r.score != null && yearOf(r.performedAt) === year,
@@ -100,7 +103,7 @@ export function yearReview(
     // Das Mass kommt aus der GESAMTEN Historie davor, nicht nur aus dem Jahr:
     // die Streuung eines Tests ist eine Eigenschaft des Tests und des
     // Athleten, keine des Kalenders.
-    const { verdict, changePercent, difference } = judgeAgainst(results, last, [first])
+    const { verdict, changePercent, difference } = judgedBetween(results, last, [first], context)
     changes.push({
       testSlug,
       first: first.score as number,

@@ -4,7 +4,7 @@ import { getTest } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
 import { entryHints } from '@/domain/entryHints'
 import { criticalSpeedFromRuns, CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
-import { lowEffortIsFine } from '@/domain/testEffort'
+import { lowEffortIsFine, SUBMAXIMAL_RPE } from '@/domain/testEffort'
 
 /**
  * Datenqualität je Ergebnis.
@@ -24,9 +24,6 @@ export interface QualityAssessment {
   /** i18n-Schlüssel der Begründungen. */
   reasons: string[]
 }
-
-/** Unterhalb dieses RPE gilt ein Maximaltest als nicht ausbelastet. */
-const SUBMAXIMAL_RPE = 8
 
 /** Hauptwerte, die aus dem Puls am Ende und nach der Pause gerechnet sind. */
 const HR_SCORED = new Set(['hrDropBpm', 'sjft_index', 'swft_index', 'dickson_index'])
@@ -55,16 +52,18 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
   const hints = entryHints(result.testSlug, result.values, result.bodyWeightKg)
     .map((hint) => hint.messageKey)
     .filter((key) => key !== 'quality.hrRise' || HR_SCORED.has(test.primaryMetric))
+  // Sicht aus storedRules: nach einer früheren Regel gespeichert.
+  const old = 'formerly' in result ? ['quality.storedUnderOldRule'] : []
   if (result.score == null) {
-    return { status: 'incomplete', reasons: ['quality.noScore', ...hints, ...criticalRunReasons(result)] }
+    return { status: 'incomplete', reasons: ['quality.noScore', ...hints, ...criticalRunReasons(result), ...old] }
   }
-  reasons.push(...hints, ...criticalRunReasons(result))
+  reasons.push(...hints, ...criticalRunReasons(result), ...old)
 
-  // Mit nichts vergleichbar: fehlende Vorgabe (nachtragbar unter «Wert korrigieren»), unmögliche Zeit oder Sprungprofil.
+  // Mit nichts vergleichbar: fehlende Vorgabe (nachtragbar unter «Wert korrigieren»), nicht nachprüfbar, unmögliche Zeit oder Sprungprofil.
   const incomparable = incomparableReason(result)
   if (incomparable) {
     if (!reasons.includes(incomparable)) reasons.push(incomparable)
-    status = incomparable === 'quality.missingCondition' ? 'incomplete' : 'questionable'
+    status = incomparable === 'quality.missingCondition' || incomparable === 'quality.unverifiable' ? 'incomplete' : 'questionable'
   }
 
   // Relativkraft ohne Körpergewicht ist schlicht nicht berechenbar.

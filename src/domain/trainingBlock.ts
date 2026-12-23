@@ -1,4 +1,6 @@
-import { changeReport, type ChangeReport } from '@/domain/change'
+import type { RatingContext } from '@/domain/referenceSelection'
+import { judgedChange } from '@/domain/performanceAssessment'
+import { type ChangeReport } from '@/domain/change'
 import type { BlockPlan } from '@/domain/trainingPlan'
 import type { SportFamily, Phase } from '@/domain/trainingTypes'
 import type { StoredPlanCompletion, StoredPlannedSession, StoredResult, StoredTrainingBlock } from '@/lib/store/localStore'
@@ -270,6 +272,8 @@ export function findOpenOccurrence(block: StoredTrainingBlock, sessionId: string
   return occurrences(block).find((o) => o.session.id === sessionId && o.planned === planned && !o.done) ?? null
 }
 
+// Tagesfenster (Nachholen 14, Vorschau 14, Nachbartag 1, Wettkampf 2, voll ab 2,
+// Bericht +14): Festlegungen von KYDON ohne Studienbeleg.
 /** Wie weit ein Termin nach Blockende noch liegen darf: zwei Wochen zum Nachholen. */
 export const MOVE_GRACE_DAYS = 14
 
@@ -451,7 +455,7 @@ export interface BlockReport {
  * Blockwoche bis zwei Wochen danach; verglichen wird mit der Messung davor
  * gegen den typischen Messfehler (`changeReport`).
  */
-export function blockReport(block: StoredTrainingBlock, results: StoredResult[], today: string): BlockReport {
+export function blockReport(block: StoredTrainingBlock, results: StoredResult[], today: string, context?: RatingContext): BlockReport {
   const done = uniqueCompletions(block).length
   const planned = plannedTotal(block)
   const from = dayNum(block.startDay) + (block.weeks - 1) * 7
@@ -461,7 +465,7 @@ export function blockReport(block: StoredTrainingBlock, results: StoredResult[],
     const final = results
       .filter((r) => r.testSlug === metric && r.score != null && dayNum(r.performedAt.slice(0, 10)) >= from && dayNum(r.performedAt.slice(0, 10)) <= to)
       .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
-    return final ? { metric, status: 'measured', report: changeReport(results, final) } : { metric, status: 'open', report: null }
+    return final ? { metric, status: 'measured', report: judgedChange(results, final, context) } : { metric, status: 'open', report: null }
   })
   return { planned, done, metrics, finished }
 }

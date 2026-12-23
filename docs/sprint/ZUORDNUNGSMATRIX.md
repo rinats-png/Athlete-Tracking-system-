@@ -14,7 +14,7 @@ Der Auftrag nennt 52 Registereinträge; das ist der Stand von `cloud/integration
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
 76 der 342 Rechenwege gehören zu mindestens einem Registereintrag, 266 zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
 Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (`WEGE` im Skript) und in Stichproben gegengeprüft (155 von 342 Wegen); die dort gefundenen Fehler sind berichtigt, die übrigen Zeilen sind ungeprüft. Alles Übrige liest das Skript.
-Stand auf diesem Zweig: 289 geprüft, 32 behoben, 1 entfallen, 4 weiter abweichend, 16 nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
+Stand auf diesem Zweig: 289 geprüft, 33 behoben, 1 entfallen, 3 weiter abweichend, 16 nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
 Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfstand; heutige Zeilennummern können abweichen.
 
 ## A. Vom Register aus
@@ -282,7 +282,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | C-22 | Tempo je km und Anzeige | `domain/runTrack.ts:151` | geprüft (22.12.) | – |  |
 | C-23 | Riegel mit Gruppenexponenten | `domain/riegel.ts:23` | geprüft (22.12.) | `run_race_riegel` |  |
 | C-24 | VDOT, Zeit zum VDOT, Tempo zum VO2-Anteil | `domain/runMetrics.ts:61` | geprüft (22.12.) | `run_vdot` |  |
-| C-25 | Aktueller VDOT, Prognose, Spanne, lockeres Tempo | `domain/runMetrics.ts:142` | offen: abweichend (M-C14) | `run_vdot`, `run_race_riegel` |  |
+| C-25 | Aktueller VDOT, Prognose, Spanne, lockeres Tempo | `domain/runMetrics.ts:142` | behoben (M-C14), Prüffall verlangt den richtigen Wert | `run_vdot`, `run_race_riegel` |  |
 | C-26 | Maximalpuls, Schwellenpuls, Zonen | `domain/runMetrics.ts:183` | geprüft (22.12.) | `run_threshold_hr` |  |
 | C-27 | Trainingslast Lauf | `domain/runMetrics.ts:213` | geprüft (22.12.) | `run_load` |  |
 | C-28 | Fitness/Ermüdung/Form, Rampe, akut/chronisch, Monotonie | `domain/runMetrics.ts:233` | geprüft (22.12.) | `run_form_banister`, `load_monotony`, `acute_chronic_ratio` |  |

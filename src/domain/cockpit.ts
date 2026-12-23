@@ -55,6 +55,7 @@ export interface CockpitThresholds {
 export const GEWICHTSTREND_SIGNAL_AKTIV = false
 
 /** Die Vorgaben aus v4, Blatt Athleten-Profil — Startwerte, keine Wahrheiten. */
+// KYDON-Regel ohne Quelle: Startwerte. Prozent auf Stufenskalen (Energie, Stress) ist eine Vereinfachung.
 export const DEFAULT_THRESHOLDS: CockpitThresholds = {
   sleepDropPct: 15,
   energyDropPct: 15,
@@ -78,6 +79,8 @@ export interface Signal {
   values: Record<string, number | string>
 }
 
+// KYDON-Festlegung ohne Literaturbeleg: 7 gegen 28 Tage, mindestens 3 bzw. 10 Werte; Wirkung ab 4 Werten davor
+// (wie MIN_POINTS_FOR_ERROR in change.ts) und 2 danach. Die 28 Tage enthalten die letzten 7; das dämpft die Abweichung.
 const BASELINE_DAYS = 28
 const RECENT_DAYS = 7
 /** Ein Vergleich von sieben gegen achtundzwanzig Tage braucht in beiden Fenstern Substanz. */
@@ -240,7 +243,7 @@ export function metricSeries(
       .filter((p): p is { day: string; value: number } => p.value != null)
   }
   // Davor gegen danach nur unter einem Protokoll (Verfahren, Last, Strecke …).
-  return comparableResults(results, metric.key).map((r) => ({ day: r.performedAt.slice(0, 10), value: r.score as number }))
+  return comparableResults(results, metric.key).map((r) => ({ day: localDay(new Date(r.performedAt)), value: r.score as number }))
 }
 
 /** Die Wirkung einer Entscheidung: Fenster davor gegen Fenster danach. */

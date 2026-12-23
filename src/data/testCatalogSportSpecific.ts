@@ -681,8 +681,8 @@ export const SWIM_TESTS: TestBlueprint[] = [
       en: 'A step test in the water recording stroke rate and length. Swimming performance can only be captured properly in water — no dry-land test replaces it.',
     },
     instructions: {
-      de: 'Stufen über je 100 oder 200 m mit fester Steigerung. Erfasst wird die Pace an der Schwelle je 100 m; Zugfrequenz und Zuglänge sind freiwillig, machen aber erst den Technikwert möglich.',
-      en: 'Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional but are what make the technique measure possible.',
+      de: 'Stufen über je 100 oder 200 m mit fester Steigerung. Erfasst wird die Pace an der Schwelle je 100 m; Zugfrequenz und Zuglänge sind freiwillig.',
+      en: 'Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional.',
     },
     equipmentIds: [['pool'], ['stopwatch'], ['counter']],
     equipment: { de: 'Schwimmbahn, Stoppuhr, Zähler für Zugzahl', en: 'Pool lane, stopwatch, stroke counter' },

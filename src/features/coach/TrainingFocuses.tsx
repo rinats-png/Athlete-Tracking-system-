@@ -174,7 +174,7 @@ function FocusRow({
 }) {
   const { t } = useTranslation()
   const { data } = useAppData()
-  const outcome = useMemo(() => focusOutcome(focus, data.results), [focus, data.results])
+  const outcome = useMemo(() => focusOutcome(focus, data.results, ratingContextOf(data.profile)), [focus, data.results, data.profile])
 
   return (
     <li className="py-3">
@@ -262,7 +262,7 @@ function FocusForm({
   onSave,
   onCancel,
 }: {
-  axes: { axisId: string; dimension: StoredFocus['dimension']; score: number | null; hasData?: boolean }[]
+  axes: { axisId: string; dimension: StoredFocus['dimension']; score: number | null; hasData: boolean }[]
   locale: AppLocale
   taken: (axisId: string) => boolean
   onSave: (focus: StoredFocus) => void
@@ -308,7 +308,7 @@ function FocusForm({
             <option key={axis.axisId} value={axis.axisId}>
               {axisLabel(axis.axisId, t, locale)}
               {axis.score == null
-                ? ` — ${t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : axis.hasData ? 'compare.noValue' : 'focus.unmeasured')}`
+                ? ` — ${t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : axis.hasData ? 'performance.status.noReference' : 'focus.unmeasured')}`
                 : ` — ${formatNumber(axis.score, locale, 0)}`}
             </option>
           ))}

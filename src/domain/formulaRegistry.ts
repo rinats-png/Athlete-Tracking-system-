@@ -80,7 +80,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'provisional',
     formula: 'Mittel aus Griffkraft je Körpergewicht und Haltezeit, je auf 0–100 skaliert',
     reference: null,
-    note: 'Zu ersetzen durch eine belegte Kombination aus Maximalkraft und Ausdauer der Griffmuskulatur, idealerweise mit sportartspezifischen Referenzwerten für Griffkampfsportarten.',
+    note: 'Ausgeblendet: Die Streckung auf 0–100 hat keine Quelle. Einen veröffentlichten Ersatz gibt es nicht; Griffkraft und Haltezeit stehen getrennt da (docs/forschung/punktwerte).',
   },
   {
     metricKey: 'fight_endurance_score',
@@ -94,21 +94,21 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'provisional',
     formula: 'Verhältnis der Wettkampfpace zur geschätzten Schwellenpace, auf 0–100 skaliert',
     reference: null,
-    note: 'Echte Laufökonomie ist der Sauerstoffverbrauch bei submaximaler Geschwindigkeit und braucht eine Spiroergometrie. Diese Näherung ersetzt sie nicht und ist entsprechend gekennzeichnet.',
+    note: 'Echte Laufökonomie ist der Sauerstoffverbrauch bei submaximaler Geschwindigkeit und braucht eine Spiroergometrie. Ausgeblendet: Dieses Verhältnis misst sie nicht, und die Streckung auf 0–100 hat keine Quelle.',
   },
   {
     metricKey: 'bike_threshold_score',
     source: 'provisional',
     formula: 'FTP je Körpergewicht, auf 0–100 skaliert',
     reference: null,
-    note: 'W/kg an der Schwelle ist etabliert; die Skalierung auf 0–100 ist eine Festlegung dieser App und braucht ein belegtes Referenzkollektiv.',
+    note: 'W/kg an der Schwelle ist etabliert; die Skalierung auf 0–100 ist eine Festlegung dieser App ohne Quelle. Ausgeblendet; Watt und Watt je Kilogramm bleiben sichtbar.',
   },
   {
     metricKey: 'swim_technique_score',
     source: 'provisional',
-    formula: 'Stroke Index (Zuglänge × Geschwindigkeit), auf 0–100 skaliert',
+    formula: 'Zuglänge × Geschwindigkeit (Stroke Index), auf 0–100 skaliert',
     reference: null,
-    note: 'Das Produkt ist als Stroke Index veröffentlicht (Post et al. 2023); die Skalierung auf 0–100 ist eine Festlegung dieser App. Offen ist, ob die Zuglänge je Armzyklus oder je Armzug erfasst wird.',
+    note: 'Ausgeblendet: Die Skalierung hat keine Quelle, und das Produkt steigt schon mit dem Tempo. Kein Wirkungsgrad und kein Urteil über die Technik.',
   },
   {
     metricKey: 'fatigue_index_percent',
@@ -136,12 +136,12 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Kohlenhydrate je Tag nach Belastungsstufe: 3–5 / 5–7 / 6–10 / 8–12 g je kg; Protein 1,6–2,2 g je kg',
     reference: 'Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) für Protein',
-    note: 'Spannen, keine Ziele. Wie die Stufe aus den Trainingsminuten entsteht, ist unter fuel_load_level als vorläufig geführt. Das Proteinband stammt aus Daten zum Krafttraining (Morton); 2,2 ist die Obergrenze des Vertrauensbereichs; Morton et al. nennen etwa 2,2 g je kg als vorsichtige Empfehlung für maximalen Zuwachs an fettfreier Masse durch Krafttraining. Thomas nennt 1,2–2,0 g je kg.',
+    note: 'Spannen, keine Ziele. Wie die Stufe aus den Trainingsminuten entsteht, ist unter fuel_load_level als vorläufig geführt. Protein: eigene Festlegung, auf alle Sportarten übertragen, unter 18 keine Zahl. Das Proteinband stammt aus Daten zum Krafttraining (Morton); 2,2 ist die Obergrenze des Vertrauensbereichs; Morton et al. nennen etwa 2,2 g je kg als vorsichtige Empfehlung für maximalen Zuwachs an fettfreier Masse durch Krafttraining. Thomas nennt 1,2–2,0 g je kg.',
   },
   {
     metricKey: 'fuel_sport_carbs_g_per_kg',
     source: 'provisional',
-    formula: 'Kohlenhydrate je Tag nach Disziplin. Ausdauer: Lauf 5–10 km 5–8, Marathon/Ultra 6–10, Rad 5–12, Schwimmen 5–8, Triathlon kurz 5–10, lang 6–12, Rudern 5–8 g je kg. Für Kampfsport, Fechten und Mannschaftssport gelten eigene Spannen in den Regeln',
+    formula: 'Kohlenhydrate je Tag nach Disziplin. Ausdauer: Lauf 5–10 km 5–8, Marathon/Ultra 6–10, Rad 5–12, Schwimmen 5–8, Triathlon kurz 5–10, lang 6–12, Rudern 5–8 g je kg. Für Kampfsport, Fechten und Mannschaftssport gelten eigene Spannen in den Regeln (KYDON-Regel, nicht wissenschaftlich geprüft)',
     reference: null,
     note: 'Arbeitsbereiche der Master-Spezifikation Fuel Management v2.0, aus den Konsensuspapieren auf die Disziplin übertragen, nicht am Primärtext geprüft. Jede Regel trägt ihr Evidenzobjekt; ohne Regel zeigt die App nichts.',
   },
@@ -150,21 +150,21 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'VO2 = −4,60 + 0,182258·v + 0,000104·v² (v in m/min); Anteil = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / Anteil',
     reference: 'Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels\' Running Formula; Wiedergabe der Gleichungen: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028',
-    note: 'Aktueller VDOT: bester Lauf ab 3 km in den letzten 150 Tagen, mit Bewegungszeit. Trail ist ausgeschlossen. Der Wert gilt für das Niveau des Beleglaufs. Festlegungen dieser App: ab 3 km, 150 Tage, auch Trainingsläufe. Ein Trainingslauf ergibt eher einen zu niedrigen Wert, Bewegungszeit ohne Pausen eher einen zu hohen. Werte über 90 gelten in KYDON als Messfehler und zählen nicht (eigene Grenze).',
+    note: 'Aktueller VDOT: bester Lauf ab 3 km in den letzten 150 Tagen, mit Bewegungszeit. Trail ist ausgeschlossen. Der Wert gilt für das Niveau des Beleglaufs. Festlegungen dieser App: ab 3 km, 150 Tage, auch Trainingsläufe. Ein Trainingslauf ergibt eher einen zu niedrigen Wert, Bewegungszeit ohne Pausen eher einen zu hohen. Werte über 90 gelten in KYDON als Messfehler und zählen nicht (eigene Grenze). Angezeigt wird der VDOT des jüngsten Rennens der letzten 150 Tage, ohne Rennen der des stärksten Laufs.',
   },
   {
     metricKey: 'run_race_riegel',
     source: 'published',
     formula: 't2 = t1 · (d2 / d1)^k; k: Männer 1,07732, Frauen 1,08283, Männer ab 40 1,05352, ohne Geschlechtsangabe 1,06',
     reference: 'Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), Tabelle 1 (wiedergegeben bei Drake 2022, bioRxiv 10.1101/2022.08.31.506028)',
-    note: 'Exponent je Gruppe aus Riegels Tabelle; Frauen ab 40 ohne eigene Gruppe (Wert der Frauen), ohne Geschlechtsangabe die gebräuchliche Näherung 1,06. Aus dem längsten Rennen der zwölf Monate. Zusammen mit der VDOT-Zeit ergibt sich eine Spanne; eine Chance in Prozent gibt es nicht. Beim Marathon bei Freizeitläufern oft mindestens 10 Minuten zu schnell (Vickers & Vertosick 2016). Die Spanne nutzt den stärksten Lauf und das längste Rennen der zwölf Monate.',
+    note: 'Exponent je Gruppe aus Riegels Tabelle; Frauen ab 40 ohne eigene Gruppe (Wert der Frauen), ohne Geschlechtsangabe die gebräuchliche Näherung 1,06. Beide Enden kommen aus demselben Lauf: dem jüngsten Rennen der letzten 150 Tage, sonst dem stärksten Lauf. Die 150 Tage sind eine Festlegung dieser App. Zusammen mit der VDOT-Zeit ergibt sich eine Spanne; eine Chance in Prozent gibt es nicht. Beim Marathon bei Freizeitläufern oft mindestens 10 Minuten zu schnell (Vickers & Vertosick 2016).',
   },
   {
     metricKey: 'run_form_banister',
     source: 'published',
     formula: 'Fitness: exponentiell gewichtetes Mittel mit Faktor 1/42; Ermüdung: mit 1/7; Form = Fitness − Ermüdung (beide Gewichte 1); Start: Mittel der ersten 28 Tage',
     reference: 'Banister et al. (1975), A systems model of training for athletic performance; Grenzen: Hellard et al. (2006), J Sports Sci 24(5):509–520',
-    note: 'Das Impuls-Antwort-Modell ist veröffentlicht. Diese Fassung setzt beide Gewichte auf 1 und die Zeitkonstanten auf die Praxiskonvention 42/7 Tage, statt sie je Athlet an Leistungen anzupassen — das ist die vereinfachte Form der Trainingspraxis, kein individuell bestimmtes Modell. Hellard et al. (2006) fanden selbst bei angepassten Modellen sehr weite Vertrauensbereiche der Parameter. Die Wortgrenzen der Form (−25, −10, +5, +15) sind eine Festlegung dieser App. Angezeigt erst ab 28 Tagen Verlauf (eigene Grenze). Ist einer der letzten 35 Tage ungeklärt, zeigt die App keine Form und keine Zunahme. Die 35 Tage sind eine eigene Festlegung: Bei 42 Tagen Zeitkonstante wirkt eine ältere Lücke noch zu rund 43 % nach.',
+    note: 'Das Impuls-Antwort-Modell ist veröffentlicht. Diese Fassung setzt beide Gewichte auf 1 und die Zeitkonstanten auf die Praxiskonvention 42/7 Tage, statt sie je Athlet an Leistungen anzupassen — das ist die vereinfachte Form der Trainingspraxis, kein individuell bestimmtes Modell. Hellard et al. (2006) fanden selbst bei angepassten Modellen sehr weite Vertrauensbereiche der Parameter. Die Wortgrenzen der Form (−25, −10, +5, +15) sind eine Festlegung dieser App. Angezeigt erst ab 28 Tagen Verlauf (eigene Grenze). Ist einer der letzten 35 Tage ungeklärt, zeigt die App keine Form und keine Zunahme. Die 35 Tage sind eine eigene Festlegung: Bei 42 Tagen Zeitkonstante wirkt eine ältere Lücke noch zu rund 43 % nach. Gegenrechnung (Festlegung dieser App): Sind Tage ohne Angabe im Verlauf, wird zusätzlich mit dem Schnitt der bekannten Tage gerechnet; ergibt das eine andere Einordnung, werden keine Zahlen gezeigt.',
   },
   {
     metricKey: 'run_load',
@@ -204,9 +204,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'intra_carbs_g_per_h',
     source: 'published',
-    formula: 'Kohlenhydrate in der Einheit / Stunden; Spanne 30–60 g/h für 75–150 min, darüber bis etwa 90 g/h',
+    formula: 'Kohlenhydrate in der Einheit / Stunden; Spanne 30–60 g/h für 75–150 min, darüber bis etwa 90 g/h (die Untergrenze 30 über 150 min ist eine KYDON-Setzung, die Quelle nennt dort keine)',
     reference: 'Thomas et al. (2016); Jeukendrup (2014)',
-    note: 'Unter 45 min ist keine Zufuhr nötig, 45–75 min kleine Mengen oder Mundspülung. 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus.',
+    note: 'Unter 45 min ist keine Zufuhr nötig, 45–75 min kleine Mengen oder Mundspülung. 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus. Prüfstatus: KI-Lesung der Fassung der Dietitians of Canada von Thomas et al., keine Fachfreigabe.',
   },
   {
     metricKey: 'sweat_rate_l_per_h',
@@ -260,9 +260,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'run_volume_jump',
     source: 'provisional',
-    formula: 'Jüngste abgeschlossene Woche ab 30 km mehr als 30 % über dem Schnitt der vier Wochen davor',
+    formula: 'Jüngste abgeschlossene Woche ab 30 km mehr als 30 % über dem Schnitt der gezählten unter den vier Wochen davor',
     reference: null,
-    note: 'Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747. Explorative Kohorte mit Laufanfängern: über 30 % Steigerung ging mit mehr umfangsbedingten Verletzungen einher (HR 1,59; 95-%-KI 0,96–2,66, nicht signifikant). Vergleichsbasis vier Wochen und die 30-km-Untergrenze sind Festlegungen dieser App. Hinweis, kein Risikowert.',
+    note: 'Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747. Explorative Kohorte mit Laufanfängern: über 30 % Steigerung ging mit mehr umfangsbedingten Verletzungen einher (HR 1,59; 95-%-KI 0,96–2,66, nicht signifikant). Eine Vorwoche zählt mit mindestens einem eingetragenen Lauf oder mit sieben belegten Tagen, die erste Woche nur bei Beginn am Montag, und die Woche direkt davor muss zählen. Diese Vergleichsregeln und die 30-km-Untergrenze sind Festlegungen dieser App. Hinweis, kein Risikowert.',
   },
   {
     metricKey: 'run_taper_projection',
@@ -416,12 +416,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
 
 export const FORMULA_BY_METRIC = new Map(FORMULA_REGISTRY.map((f) => [f.metricKey, f]))
 
-/** Alle Kennzahlen, deren Formel noch durch eine belegte zu ersetzen ist. */
-/** Im Register geführt, aber auf keinem Bildschirm gerechnet. */
-const NOT_COMPUTED = new Set(['grip_score', 'run_economy_score'])
-
+/** Alle gezeigten Kennzahlen, deren Formel noch durch eine belegte zu ersetzen ist. */
 export function provisionalFormulas(): FormulaEntry[] {
-  return FORMULA_REGISTRY.filter((f) => f.source === 'provisional' && !NOT_COMPUTED.has(f.metricKey) && isMetricShown(f.metricKey))
+  return FORMULA_REGISTRY.filter((f) => f.source === 'provisional' && isMetricShown(f.metricKey))
 }
 
 export function formulaFor(metricKey: string): FormulaEntry | undefined {

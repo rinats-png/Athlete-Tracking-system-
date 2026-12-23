@@ -90,9 +90,10 @@ test('I1: Lücken sind kein Ruhetag, belegte Ruhetage zählen', () => {
   expect(alt.acuteChronic!).toBeLessThan(0.5)
 })
 
-test('I3: kein Umfangssprung und kein Wochenziel aus Wochen ohne Eintrag', () => {
+// Der Sprung folgt der Schutzregel (ab zwei abgeschlossenen Wochen, schutz-lauf.spec.ts).
+test('I3: kein Wochenziel aus zwei Wochen Bestand', () => {
   const neu = computeRunMetrics(Array.from({ length: 8 }, (_, i) => lauf(tag('2026-12-22', i * 2), 10000, 3000)), { now: '2026-12-23' })!
-  expect([neu.jump, neu.weeklyGoal]).toEqual([null, null])
+  expect(neu.weeklyGoal).toBeNull()
 })
 
 test('K1: ein Tagebuchtag mit Training ohne Aktivität ist ungeklärt', () => {

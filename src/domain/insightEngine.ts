@@ -1,5 +1,7 @@
+import type { RatingContext } from '@/domain/referenceSelection'
+import { judgedChange } from '@/domain/performanceAssessment'
 import { getTest } from '@/data/testCatalog'
-import { changeReport, comparableResults, detectionLimit, directionOf, hasRatioScale, ownScatter, readingStep } from '@/domain/change'
+import { comparableResults, detectionLimit, directionOf, hasRatioScale, ownScatter, readingStep } from '@/domain/change'
 import { overdueDecisions } from '@/domain/cockpit'
 import { assessQuality } from '@/domain/dataQuality'
 import { completeness, localDay, toDay } from '@/domain/diary'
@@ -94,6 +96,8 @@ export interface InsightContext {
   results: StoredResult[]
   assessments: StoredAssessment[]
   profile: { sex: string | null; birthDate: string | null }
+  /** Für das Änderungsurteil: dieselbe Person wie am Ergebnis. */
+  ratingContext?: RatingContext
   diary: StoredDiaryEntry[]
   workouts: StoredWorkout[]
   /** Importierte Aktivitäten: ein Tag damit und ohne Einheit ist kein Ruhetag. */
@@ -269,12 +273,13 @@ const performancePr: InsightRule = {
       const best = lowerIsBetter ? Math.min(...earlier) : Math.max(...earlier)
       const isPr = lowerIsBetter ? (latest.score as number) < best : (latest.score as number) > best
       if (!isPr) continue
-      const change = changeReport(ctx.results, latest)
+      const change = judgedChange(ctx.results, latest, ctx.ratingContext)
       hits.push({
         subject: slug,
         values: { previousBest: best, value: latest.score as number, verdict: change.verdict },
         evidence: [{ kind: 'result', id: latest.id, key: slug, value: latest.score as number, day: latest.performedAt.slice(0, 10) }],
-        whyNow: change.verdict === 'better' ? 'pr_beyond_noise' : 'pr_within_noise',
+        // Ohne bekannte Schwankung heisst es nicht «innerhalb»: das wäre ein Urteil.
+        whyNow: change.verdict === 'better' ? 'pr_beyond_noise' : change.verdict === 'within_noise' ? 'pr_within_noise' : 'pr_noise_unknown',
         confidence: change.verdict === 'better' ? 0.9 : 0.4,
         link: { kind: 'test', target: slug },
       })
@@ -424,6 +429,7 @@ const sleepDeviation = deviationRule('sleep_deviation', 'sleepHours', 'several_d
 const hrvDeviation = deviationRule('hrv_deviation', 'hrv', 'several_days_below')
 const rhrDeviation = deviationRule('rhr_deviation', 'restingHr', 'several_days_above')
 
+// KYDON-Regel: Cockpit meldet unter 70 % (einstellbar), dieser Hinweis erst unter 50 %. Zwei Stufen, gewollt.
 const dataIncomplete: InsightRule = {
   id: 'data_incomplete',
   version: '1.0.0',
@@ -476,6 +482,8 @@ const decisionReviewDue: InsightRule = {
  * eine neue `version` — so bleibt nachvollziehbar, welche Fassung einen
  * Hinweis erzeugt hat.
  */
+// Zeitfenster und Mindestzahlen der Auslöser sind KYDON-Regeln, nicht aus der Literatur.
+// Ein Rückgang zählt nur jenseits der Nachweisgrenze (change.ts).
 export const INSIGHT_RULES: InsightRule[] = [
   addProfileData,
   measureMissingAxis,

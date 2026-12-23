@@ -283,7 +283,8 @@ test('Alles zusammen: Kennzahlen aus einem Jahr; leer ergibt nichts', () => {
   expect(m.weeks).toHaveLength(53)
   expect(m.totals.runs).toBe(acts.filter((a) => new Date(a.day) >= new Date(shiftDay(TODAY, -364))).length)
   expect(m.shoes.map((s) => s.name).sort()).toEqual(['Pegasus', 'Vomero'])
-  expect(m.form!.word).toMatch(/very_loaded|building|balanced|fresh|very_fresh/)
+  // Ältere Tage ohne Angabe wirken noch nach: weder Zahl noch Wort (Registerprüfung M1).
+  expect([m.form, m.formOld]).toEqual([null, true])
   // Ohne Puls bleibt die Rechnung stehen, mit Schätzung gezählt.
   const noHr = computeRunMetrics(acts.map((a) => ({ ...a, avgHr: null, maxHr: null })))!
   expect(noHr.threshold).toBeNull()

@@ -218,6 +218,8 @@
     "chooseTest": "Choose test",
     "manage": "Manage entries",
     "manageHint": "Delete individual results",
+    "dropped_one": "{{count}} measurement has no value under today’s rule. It is listed with the reason under “My values”.",
+    "dropped_other": "{{count}} measurements have no value under today’s rule. They are listed with the reason under “My values”.",
     "deleteResult": "Delete {{test}}",
     "search": "Search",
     "searchPlaceholder": "Test name or note",
@@ -473,6 +475,8 @@
     "run_economy_score": "Run economy (approximation)",
     "css_speed_m_s": "Critical swim speed",
     "css_pace_s_100m": "CSS pace per 100 m",
+    "thresholdPaceS100": "Threshold pace per 100 m",
+    "strokeLengthM": "Stroke length",
     "total_time_s": "Total time",
     "run_total_s": "Total run time",
     "station_total_s": "Total station time",
@@ -524,7 +528,6 @@
     "race_station_change": "Smallest change per station",
     "press10RmKg": "Press 10RM",
     "rsi": "Reactive strength index (RSI)",
-    "reps": "Repetitions",
     "durationSeconds": "Time",
     "peakForceN": "Peak force",
     "reboundHeightCm": "Jump height",
@@ -604,16 +607,19 @@
     "unknownTest": "Test not in catalogue",
     "noScore": "No usable value",
     "cssOrder": "The 400 m time is less than twice the 200 m time. One of the two swims was then not maximal, and there is no threshold pace.",
+    "storedUnderOldRule": "Calculated under an earlier rule: what is shown is what today’s rule gives. Your entries stay unchanged.",
     "cssSpread": "The 400 m is very slow relative to the 200 m. It was then probably not maximal, and there is no threshold pace (KYDON rule, not scientifically validated).",
     "missingCondition": "A test condition is missing, such as load, distance, pool length or bike time. Without it, this result cannot be compared with any other. You can add it under “Correct value”.",
     "brickTotal": "This is the total time of bike and run. After subtracting the bike time, no possible run time remains, so there is no running pace and no comparison. Check the times.",
+    "unverifiable": "A required entry is missing, so the value cannot be checked. It stays visible but counts in no comparison.",
+    "droppedValues": "Dropped: {{list}}.",
     "fvOrder": "With more load, jump height must drop, by more than 0.5 cm overall. This gives no profile. Check loads and jump heights.",
     "fvUncertain": "From two or three loads the profile is only a rough estimate: just 1 cm in one jump height can change the value a lot. No measurement error is known for this procedure. That is why KYDON shows the value but does not compare it.",
     "fvNarrow": "The added load is smaller than the instructions suggest. The closer the loads are to each other, the less certain the profile.",
     "hrRise": "Heart rate after the rest is higher than at the end of the effort. Are the two values swapped?",
     "noBodyWeight": "No body weight on file — relative strength cannot be computed",
     "noBenchmarkContext": "Sex or age missing — no percentile comparison possible",
-    "submaximal": "RPE below 8: not taken to maximum",
+    "submaximal": "KYDON rule, not scientifically reviewed: With an RPE below 8, the test was possibly not taken to maximum.",
     "estimatedFromManyReps": "1RM estimated from many repetitions — wider spread",
     "runOutside": "A run shorter than 2 or longer than 15 minutes does not count; without three valid runs there is no estimation error."
   },
@@ -753,6 +759,7 @@
       "no_reference": "There is no robust reference for this test. The value stays comparable with yourself.",
       "anchor_only": "The source names only a single anchor, no distribution — that shows a distance, not a level.",
       "median_only": "The source names only the group median, no spread — that shows a distance, not a level.",
+      "source_band": "The source uses its own bands. KYDON does not convert them into a level.",
       "orientation_only": "The source’s protocol or group does not match your measurement exactly. The comparison is therefore shown for orientation only, with a note on the difference — it does not yield a level.",
       "small_sample": "The comparison group has only 30 to 49 people. Only its middle value is therefore shown as a rough orientation; a level or rank would not be reliable with so few people.",
       "field_only": "The comparison is only with people who entered competitions, not with everyone who trains. It therefore shows the comparison with the competition field, but no level.",
@@ -800,6 +807,7 @@
     "axisNoRatingShort": "no reference",
     "axisUnmeasured": "not measured yet",
     "strengths": "Your strengths",
+    "unrated": "Measured axes without a level: {{count}}. The available comparison values are not sufficient for one; each result states the reason.",
     "noStrengths": "Strengths need at least three measured axes.",
     "potential": "Biggest potential",
     "potentialBody": "The diagnostics so far show the largest room for improvement here.",
@@ -815,7 +823,7 @@
     "why": "Why?",
     "reasons": {
       "never_measured": "This test is still missing from the profile.",
-      "overdue": "The last measurement is older than the set interval.",
+      "overdue": "The last measurement is older than the interval: your setting, otherwise the KYDON default.",
       "feeds_weak_axis": "The test feeds the axis with the largest open information need.",
       "questionable_last": "The last result stands with reservations.",
       "reference": "There is a reference for you — the value can be rated.",
@@ -994,6 +1002,7 @@
     "step3Hint": "Only after this is anything written.",
     "willImport": "{{count}} values will be imported.",
     "willSkip": "{{count}} rows will be left out — usually the date is missing or the row holds no number.",
+    "outside": "Not imported because the value is outside the limits of the test or the date is in the future: {{count}}",
     "needDate": "Without a date column nothing can be imported: a measurement without a point in time has no history.",
     "day": "Date",
     "value": "Value",
@@ -1144,8 +1153,9 @@
     "evidence_one": "from {{count}} measurement",
     "evidence_other": "from {{count}} measurements",
     "noDiscipline": "Without a chosen discipline there is no requirement to read the profile against. Choose one in your profile.",
+    "unrated": "Measured, but without a level:",
     "tooFew": "As soon as one axis of your discipline is covered, this shows where the time belongs.",
-    "unmeasured": "Not measured yet — the biggest unknown, not a finding:", "unrated": "Measured, but without a reference:",
+    "unmeasured": "Not measured yet — the biggest unknown, not a finding:", 
     "pending": "KYDON has no measure for this yet:",
     "unweighted": "Metric axes without a requirement level, so not ranked:",
     "where": "The app says where the time belongs. What to do there is your call — with your coach.",
@@ -1470,7 +1480,7 @@
     },
     "thresholds": {
       "title": "Thresholds",
-      "why": "Starting values come from the coaching system v4. They are parameters, not truths — set them the way they make sense for this person.",
+      "why": "KYDON rule, not scientifically reviewed: All starting values were chosen, not proven; set them to suit this person. No signal does not mean that everything is fine.",
       "sleepDropPct": "Sleep below baseline from",
       "energyDropPct": "Energy below baseline from",
       "stressRisePct": "Stress above baseline from",
@@ -1746,6 +1756,7 @@
       "title": "Largest measurable gap",
       "body": "In your current profile this axis is at percentile {{score}}, with a high requirement for the discipline. A measurable gap is not a cause of competition performance.",
       "none": "In your current profile no axis with a high requirement is below the reference midpoint.",
+      "unknown": "Cannot be determined yet.",
       "open": "To the performance profile"
     },
     "session": {
@@ -1797,6 +1808,7 @@
       "retest": {
         "chip": "Retest due",
         "sub": "Last measured on {{date}} · interval {{days}} days",
+        "subDefault": "Last measured on {{date}} · interval {{days}} days (KYDON default)",
         "go": "Measure again"
       },
       "state": {
@@ -2059,7 +2071,10 @@
     "unnamed": "Unnamed"
   },
   "coachDash": {
-    "title": "Coach area"
+    "title": "Coach area",
+    "emptyBody": "Tap “Add athlete” in the coach area. A name is enough.",
+    "emptyTitle": "No athletes yet",
+    "name": "Name"
   },
   "lib": {
     "minutes": "{{n}} min",
@@ -2217,5 +2232,130 @@
       "tournament": "Tournament-day planner for combat sports: food and fluid between bouts."
     },
     "title": "New in KYDON:"
+  },
+  "aiConsent": {
+    "accept": "Consent and phrase",
+    "age": "I am at least 16 years old.",
+    "decline": "Not now",
+    "failed": "Your consent could not be saved. This needs a connection and an account. Nothing was sent.",
+    "grantButton": "Give consent …",
+    "more": "More in the privacy policy",
+    "point": {
+      "label": "Texts from the language model are labelled as such. The model only rephrases: it evaluates nothing, makes no diagnosis and takes no training decision.",
+      "notSent": "What is not sent: your name, your email address, notes, diary and other free text, data from the health layer and identifiers of your account.",
+      "voluntary": "Voluntary: without consent KYDON works in full – answers then appear as fixed texts. The legal basis is your consent (Art. 6(1)(a) GDPR).",
+      "what": "What is sent: only the facts of this answer – fixed keywords and numbers, such as “change +3.2 %, threshold 2.8 %”. The language model phrases a text from them. KYDON checks every number in it and otherwise shows the fixed answer.",
+      "who": "Recipient: Anthropic (language model Claude) as processor. Processing may take place in the United States; the transfer relies on standard contractual clauses. The provider does not use the data to train its models. KYDON stores neither facts nor text – only how often you used the feature this month, and this consent."
+    },
+    "settingTitle": "Texts from the language model",
+    "state": {
+      "granted": "Consent given. On tap, facts are sent to Anthropic to be phrased.",
+      "unset": "No consent. Nothing is sent.",
+      "withdrawn": "Withdrawn. Nothing is sent any more."
+    },
+    "title": "Consent: have texts phrased by a language model",
+    "withdraw": "You can withdraw your consent at any time in your profile under “Data”, with effect for the future.",
+    "withdrawButton": "Withdraw consent",
+    "withdrawnLocal": "On this device the withdrawal applies at once. The server receives it as soon as there is a connection."
+  },
+  "coachToday": {
+    "actions": {
+      "report": "Group report",
+      "review": "Review athletes",
+      "testDay": "Plan test day",
+      "title": "Quick access"
+    },
+    "checkins": {
+      "count": "{{done}} of {{total}} athletes",
+      "dev": {
+        "energy": "Energy lower than in the 28 days before",
+        "soreness": "Soreness higher than in the 28 days before",
+        "stress": "Stress higher than in the 28 days before"
+      },
+      "none": "No check-ins this week yet.",
+      "noneFlagged": "Nobody deviates from their own baseline.",
+      "note": "Describes only the deviation from the athlete's own baseline (last 3 days against the 28 days before). Self-assessment, not a measurement, no cause.",
+      "title": "Check-ins this week",
+      "values": "Avg {{recent}} instead of {{baseline}}"
+    },
+    "copilot": {
+      "copied": "Copied",
+      "copy": "Copy",
+      "draft": {
+        "declining": "Hi {{name}}, I see a declining trend in your latest measurements. Let's look at the data together.",
+        "no_assessment": "Hi {{name}}, there is no measurement of you yet. When would a first session suit you?",
+        "overdue": "Hi {{name}}, your next measurement has been due for {{days}} days. Does an appointment this week suit you?",
+        "thin_data": "Hi {{name}}, a reliable assessment still needs more measurements. Shall we plan a session?"
+      },
+      "draftsTitle": "Message drafts",
+      "noName": "Athlete",
+      "none": "No drafts needed.",
+      "priority_one": "Look at {{count}} athlete first.",
+      "priority_other": "Look at {{count}} athletes first.",
+      "status": "{{current}} current, {{review}} to review, {{overdue}} overdue, out of {{total}} athletes.",
+      "sub": "KYDON writes drafts, you send them yourself.",
+      "testDay": "Next test day: {{title}} on {{on}} with {{athletes}} athletes.",
+      "title": "Summary and drafts"
+    },
+    "eyebrow": "Team overview",
+    "matrix": {
+      "noData": "no data",
+      "open": "Open heatmap",
+      "sub": "Percentile per axis, darker means higher",
+      "title": "Team heatmap"
+    },
+    "pattern": {
+      "body": "For {{open}} of {{covered}} athletes, “{{axis}}” is below the discipline's requirement. That is an observation about the group, not a cause.",
+      "none": "No pattern: no axis where at least 4 athletes and half of those rated are below the requirement.",
+      "title": "Pattern in the team"
+    },
+    "priority": {
+      "all": "All athletes",
+      "flagged_one": "{{count}} flagged",
+      "flagged_other": "{{count}} flagged",
+      "none": "Nobody needs a data review this week.",
+      "title": "Look at first"
+    },
+    "reason": {
+      "declining": "Trend falling across several tests",
+      "no_assessment": "No measurement yet",
+      "overdue": "Measurement overdue",
+      "overdueDays": "Measurement overdue for {{days}} days",
+      "thin_data": "Data still thin"
+    },
+    "status": {
+      "athletes_one": "{{count}} athlete",
+      "athletes_other": "{{count}} athletes",
+      "current": "Up to date",
+      "note": "The three groups only describe the data: when someone was last measured and whether a trend or the data basis should be reviewed. They are not a judgement of a person.",
+      "overdue": "Overdue",
+      "review": "To review",
+      "title": "Team status"
+    },
+    "testDay": {
+      "body": "{{athletes}} athletes · {{stations}} stations",
+      "none": "No test day planned.",
+      "open": "Open test day",
+      "title": "Next test day"
+    },
+    "title": "Today",
+    "week": "Week {{from}} to {{to}}"
+  },
+  "phrase": {
+    "button": "Phrase as text",
+    "note": "Phrased by a language model. All numbers come from the facts and were checked.",
+    "reason": {
+      "disabled": "Rephrasing is not switched on.",
+      "failed": "That did not work. The fixed answer stays.",
+      "limit_reached": "The 30 rephrasings of this month are used up. The fixed answer stays.",
+      "no_consent": "Without your consent nothing is sent to the language model. The fixed answer stays.",
+      "not_entitled": "Rephrasing is part of Pro. The fixed answer stays.",
+      "rejected": "The text failed the number check and is not shown. The fixed answer stays.",
+      "unavailable": "This needs an account and a connection. The fixed answer stays."
+    },
+    "usage": "{{used}} of {{limit}} calls this month."
+  },
+  "testDay": {
+    "plural": "Test days"
   }
 }

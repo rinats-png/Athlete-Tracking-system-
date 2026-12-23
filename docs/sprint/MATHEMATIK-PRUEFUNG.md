@@ -25,6 +25,10 @@ hat nichts davon gebaut. **Keine menschliche Fachprüfung.** Am Produktcode wurd
 - Wirksamkeit: In jedem Teil wurden Sollwerte absichtlich verfälscht (z. B. n statt n−1, Epley 31 statt 30, 1,96 statt t); die zugehörigen Fälle wurden rot. Verfälscht wurde die Nachrechnung, nicht der Produktcode.
 - Abweichungen stehen als `test.fail(true, 'Mangel M-…')` und werden von selbst rot, sobald sie behoben sind.
 
+## Nachtrag 23.12.2026: Stand der Korrekturen
+
+Die Tabellen unten beschreiben den Prüfstand. Auf `cloud/s-korrektur-3` sind behoben: M-A01–A03, B25, B49, C03–C05, C14, C15, D03, D05–D07, E01, E02 (M-B11 im Registerzweig). Als Mangel markiert bleiben die Fälle, die in `tests/mathematik-*.spec.ts` noch `test.fail` tragen. Die ersten 15 sind gegengeprüft (Bericht auf dem Zweig der Prüfsitzung); M-C14 und die Nachbesserungen R1, R3–R6 sind noch nicht gegengeprüft.
+
 ## Abweichungen
 
 Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist nicht behoben.

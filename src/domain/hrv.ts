@@ -164,8 +164,9 @@ export function analyzeHrv(beats: Beat[]): HrvResult {
   return {
     beats: rr.length,
     valid: validRr.length,
-    artifactPct,
-    analysisSeconds,
+    // Bei Ablehnung darf die Anzeige nicht die Grenze selbst zeigen («60 s», «5,0 %»).
+    artifactPct: rawPct > HRV_MAX_ARTIFACT_PCT ? Math.ceil(rawPct * 10) / 10 : artifactPct,
+    analysisSeconds: rawSeconds < HRV_MIN_ANALYSIS_S ? Math.floor(rawSeconds) : analysisSeconds,
     rmssd: metric,
     meanHr: meanRr ? Math.round(60000 / meanRr) : null,
     rejected,

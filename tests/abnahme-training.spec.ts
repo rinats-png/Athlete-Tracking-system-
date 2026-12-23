@@ -9,6 +9,7 @@ import { TRAINING_RULES } from '../src/data/trainingRules'
 import { exportPlan } from '../src/domain/planFile'
 import { blocksFor, familyOfDiscipline } from '../src/domain/trainingPlan'
 import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { netz } from './ohneNetz'
 
 /**
  * Unabhängige Abnahme A10: Trainingsfehler T1 bis T11 (Auftrag F.7,
@@ -174,6 +175,8 @@ test.describe('A10 Oberfläche', () => {
       await page.getByTestId('player-rpe-8').click()
       await page.getByTestId('player-done').click()
       await expect(page).toHaveURL(/\/plan\/fertig/)
+      // Erst die Seite selbst abwarten: sonst bricht der Wechsel dorthin den nächsten Aufruf ab.
+      await expect(page.locator('main h1').first()).toBeVisible()
       await go(page, '/training')
       await page.getByRole('button', { name: /löschen: Einheit A/i }).click()
       const a = await athlete(page)
@@ -875,7 +878,7 @@ test.describe('A10 Oberflächenbedingungen', () => {
     await page.evaluate(() => navigator.serviceWorker.ready)
     await page.reload({ waitUntil: 'load' })
     await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true)
-    await context.setOffline(true)
+    await netz(context, false)
     await go(page, '/plan/heute')
     await page.getByTestId('setlog-0-0-weightKg').fill('97,5')
     await page.getByTestId('setlog-tick-0-0').click()
@@ -885,6 +888,7 @@ test.describe('A10 Oberflächenbedingungen', () => {
     await page.getByTestId('player-rpe-7').click()
     await page.getByTestId('player-done').click()
     await expect(page).toHaveURL(/\/plan\/fertig/)
+    await expect(page.locator('main h1').first()).toBeVisible()
     await page.reload({ waitUntil: 'domcontentloaded' })
     const a = await athlete(page)
     expect(a.trainingBlocks[0].completions).toHaveLength(1)

@@ -27,6 +27,6 @@ export function resultMark(result: Pick<StoredResult, 'testSlug' | 'protocol' | 
   if (isOutdatedProtocol(result)) return 'protocol.outdatedShort'
   const reason = incomparableReason(result)
   // Wie die Datenqualität: fehlt eine Pflichtangabe, ist es «unvollständig».
-  if (reason === 'quality.missingCondition') return 'protocol.incompleteShort'
+  if (reason === 'quality.missingCondition' || reason === 'quality.unverifiable') return 'protocol.incompleteShort'
   return reason ? 'protocol.notComparableShort' : null
 }

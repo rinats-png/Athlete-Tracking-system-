@@ -34,7 +34,7 @@ export function brickPace(totalS: number, bikeMin: number, runM: number): number
  */
 export function swimCssIssue(t400: number, t200: number): 'quality.cssOrder' | 'quality.cssSpread' | null {
   if (t400 < 2 * t200) return 'quality.cssOrder'
-  return 200 / (t400 - t200) < CS_MIN_SHARE_OF_LONGEST * (400 / t400) ? 'quality.cssSpread' : null
+  return 200 / (t400 - t200) < CS_MIN_SHARE_OF_LONGEST * (400 / t400) - 1e-9 ? 'quality.cssSpread' : null
 }
 
 /** Kleinste Zusatzlast, die die Anleitung des Sprungprofils vorschlägt, als Anteil der Körpermasse. Keine Gültigkeitsgrenze. */

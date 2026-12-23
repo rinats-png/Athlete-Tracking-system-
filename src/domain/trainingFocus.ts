@@ -1,5 +1,7 @@
+import type { RatingContext } from '@/domain/referenceSelection'
+import { judgedChange } from '@/domain/performanceAssessment'
 import { latestComparable } from '@/domain/protocolMatch'
-import { changeReport, type ChangeReport } from '@/domain/change'
+import { type ChangeReport } from '@/domain/change'
 import { testsForDimension } from '@/domain/insights'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { ValidatedFocus } from '@/lib/store/schema'
@@ -94,12 +96,12 @@ export interface FocusOutcome {
  * nichts. Eine hilfsweise Zuordnung würde eine andere Fähigkeit messen und
  * das Ergebnis diesem Schwerpunkt zuschreiben.
  */
-export function focusOutcome(focus: ValidatedFocus, results: StoredResult[]): FocusOutcome {
+export function focusOutcome(focus: ValidatedFocus, results: StoredResult[], context?: RatingContext): FocusOutcome {
   if (!focus.dimension) return { result: null, change: null }
   const slugs = new Set(testsForDimension(focus.dimension))
   const after = results
     .filter((r) => slugs.has(r.testSlug) && r.score != null && r.performedAt > focus.createdAt)
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   const latest = latestComparable(after) ?? null
-  return { result: latest, change: latest ? changeReport(results, latest) : null }
+  return { result: latest, change: latest ? judgedChange(results, latest, context) : null }
 }

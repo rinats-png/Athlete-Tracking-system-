@@ -1,0 +1,2831 @@
+{
+ "schema": 1,
+ "stand": "2026-12-23",
+ "zahlen": {
+  "doi_im_bestand": 1651,
+  "pmid_im_bestand": 399,
+  "pmcid_im_bestand": 374,
+  "in_pubmed_geprueft": 1355,
+  "nur_crossref_geprueft": 185,
+  "ohne_antwort": 0,
+  "uebersichten": 144,
+  "uebersichten_in_der_app": 41,
+  "zitierte_arbeiten_geprueft": 7371,
+  "ohne_kennung_app": 33,
+  "ohne_kennung_register": 223
+ },
+ "quellen": [
+  {
+   "pmid": "25682164",
+   "doi": "10.1007/s00167-015-3529-4",
+   "titel": "Functional assessments for decision-making regarding return to sports following ACL reconstruction. Part I: development of a new test battery.",
+   "zeitschrift": "Knee Surg Sports Traumatol Arthrosc",
+   "jahr": "2015",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Knee Surg Sports Traumatol Arthrosc. 2015 May;23(5):1282. doi: 10.1007/s00167-015-3560-5.",
+     "pmid": "25749655"
+    }
+   ],
+   "stellen": [
+    "docs/forschung/zweitlesung/reliabilitaet.json:299",
+    "docs/forschung/zweitlesung/reliabilitaet.json:301",
+    "src/data/references.ts:150",
+    "docs/forschung/QUELLEN-REGISTER.csv:102",
+    "docs/forschung/dossiers/C06-sprung-sprint-agilitaet.md:33",
+    "docs/forschung/zweitlesung/reliabilitaet.json:298"
+   ]
+  },
+  {
+   "pmid": "34993576",
+   "doi": "10.1007/s00421-021-04880-5",
+   "titel": "Effect of protocol on peak power output in continuous incremental cycle exercise tests.",
+   "zeitschrift": "Eur J Appl Physiol",
+   "jahr": "2022",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Eur J Appl Physiol. 2022 Apr;122(4):1109. doi: 10.1007/s00421-022-04910-w.",
+     "pmid": "35138448"
+    }
+   ],
+   "stellen": [
+    "wissenschaft/lauf/config/beobachtet.json:10",
+    "docs/forschung/welle2/abgleich-zweitrecherche-b.json:2926",
+    "docs/forschung/welle2/abgleich-zweitrecherche-b.json:2927",
+    "docs/forschung/welle2/abgleich-zweitrecherche-b.md:261",
+    "docs/forschung/welle2/gruppe-b.json:9025",
+    "docs/forschung/welle2/gruppe-b.json:9026",
+    "docs/forschung/welle2/gruppe-b.md:181"
+   ]
+  },
+  {
+   "pmid": "29926369",
+   "doi": "10.1007/s40279-018-0947-8",
+   "titel": "The Effectiveness of Resisted Sled Training (RST) for Sprint Performance: A Systematic Review and Meta-analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2018",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Sports Med. 2018 Sep;48(9):2167-2168. doi: 10.1007/s40279-018-0957-6.",
+     "pmid": "29987674"
+    }
+   ],
+   "stellen": [
+    "src/data/library/exerciseTexts/PLYO.json:1",
+    "src/data/library/exerciseTexts/SPD.json:1",
+    "src/data/library/exerciseTexts/STR_BAR.json:1",
+    "content/library/kydon_exercise_registry_128_v1_1.json:460",
+    "content/library/kydon_exercise_registry_128_v1_1.json:2776",
+    "content/library/kydon_exercise_registry_128_v1_1.json:3794",
+    "docs/r12/abnahmemappe/katalog-korrekturen.md:104"
+   ]
+  },
+  {
+   "pmid": "40887564",
+   "doi": "10.1007/s40279-025-02251-0",
+   "titel": "Benchmarking the Physical Performance Qualities in Women's Football: A Systematic Review and Meta-analysis Across the Performance Scale.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2026",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Sports Med. 2026 Jun;56(Suppl 1):157-159. doi: 10.1007/s40279-025-02337-9.",
+     "pmid": "41160240"
+    }
+   ],
+   "stellen": [
+    "docs/forschung/zweitlesung/ausdauer.json:864",
+    "docs/forschung/zweitlesung/fussball.json:515",
+    "docs/forschung/zweitlesung/ausdauer.json:865",
+    "docs/forschung/QUELLEN-REGISTER.csv:258",
+    "docs/forschung/dossiers/C01-ausdauer.md:35",
+    "docs/forschung/dossiers/C13-mannschaftssport-fussball.md:47",
+    "docs/forschung/zweitlesung/ausdauer.json:863",
+    "docs/forschung/zweitlesung/ausdauer.md:14",
+    "docs/forschung/zweitlesung/entscheide.md:58",
+    "docs/forschung/zweitlesung/fussball.json:514"
+   ]
+  },
+  {
+   "pmid": null,
+   "doi": "10.1007/s42978-025-00333-z",
+   "titel": "Determining the Relationship Between Change of Direction Speed and Agility in Team Sport Athletes: Meta-Analysis",
+   "zeitschrift": "",
+   "jahr": "",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Crossref: 10.1007/s42978-025-00341-z (publisher)",
+     "pmid": null
+    }
+   ],
+   "stellen": [
+    "src/data/library/exerciseTexts/SPD.json:1",
+    "content/library/kydon_exercise_registry_128_v1_1.json:3889",
+    "content/library/kydon_exercise_registry_korrekturen.json:823",
+    "content/library/kydon_exercise_registry_korrekturen.json:824",
+    "docs/r12/abnahmemappe/katalog-korrekturen.md:88"
+   ]
+  },
+  {
+   "pmid": "3379084",
+   "doi": "10.1016/0021-9290(88)90175-3",
+   "titel": "Coordination in vertical jumping.",
+   "zeitschrift": "J Biomech",
+   "jahr": "1988",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "J Biomech 1988;21(9):784",
+     "pmid": null
+    }
+   ],
+   "stellen": [
+    "src/domain/biomech/sources.ts:275",
+    "src/domain/biomech/sources.ts:274",
+    "docs/r12/biomechanik.md:181",
+    "docs/r12/biomechanik.md:244"
+   ]
+  },
+  {
+   "pmid": "16594792",
+   "doi": "10.1037/0882-7974.21.1.62",
+   "titel": "Age and sex differences in reaction time in adulthood: results from the United Kingdom Health and Lifestyle Survey.",
+   "zeitschrift": "Psychol Aging",
+   "jahr": "2006",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Psychol Aging. 2009 Mar;24(1):229",
+     "pmid": null
+    }
+   ],
+   "stellen": [
+    "docs/forschung/welle2/abgleich-zweitrecherche-b.json:3451",
+    "wissenschaft/lauf/config/beobachtet.json:40",
+    "docs/forschung/welle2/PAKETFEHLER.md:103",
+    "docs/forschung/welle2/abgleich-zweitrecherche-b.json:3450",
+    "docs/forschung/welle2/abgleich-zweitrecherche-b.json:3491",
+    "docs/forschung/welle2/abgleich-zweitrecherche-b.md:282",
+    "docs/forschung/welle2/paketfehler.json:754"
+   ]
+  },
+  {
+   "pmid": "29070812",
+   "doi": "10.1038/s41393-017-0017-3",
+   "titel": "Evidence-based scientific exercise guidelines for adults with spinal cord injury: an update and a new guideline.",
+   "zeitschrift": "Spinal Cord",
+   "jahr": "2018",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Spinal Cord. 2018 Nov;56(11):1114. doi: 10.1038/s41393-018-0194-8.",
+     "pmid": "30287872"
+    }
+   ],
+   "stellen": [
+    "docs/training/QUELLENPRUEFUNG-METHODEN-2.md:681",
+    "wissenschaft/lauf/config/beobachtet.json:41"
+   ]
+  },
+  {
+   "pmid": "40643226",
+   "doi": "10.1080/02640414.2025.2523671",
+   "titel": "Normative data and objective benchmarks for selected force plate tests for professional and youth soccer players in the English Football League.",
+   "zeitschrift": "J Sports Sci",
+   "jahr": "2025",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "J Sports Sci. 2025 Oct;43(20):2510. doi: 10.1080/02640414.2025.2538974.",
+     "pmid": "40708259"
+    }
+   ],
+   "stellen": [
+    "docs/forschung/QUELLEN-REGISTER.csv:256",
+    "docs/forschung/dossiers/C13-mannschaftssport-fussball.md:73",
+    "docs/forschung/welle2/gruppe-b.json:1729",
+    "docs/forschung/welle2/gruppe-b.json:1730",
+    "docs/forschung/welle2/gruppe-b.json:1752",
+    "docs/forschung/welle2/gruppe-b.md:52",
+    "docs/forschung/welle2/gruppe-b.md:94"
+   ]
+  },
+  {
+   "pmid": "42875873",
+   "doi": "10.1080/24733938.2026.2726165",
+   "titel": "UEFA consensus guidelines on anterior cruciate ligament (ACL) injury in women's football - Part Two: rehabilitation, return to play, and players' perceptions.",
+   "zeitschrift": "Sci Med Footb",
+   "jahr": "2026",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Sci Med Footb. 2026 Oct 30:i-ii. doi: 10.1080/24733938.2026.2756704.",
+     "pmid": "42960504"
+    }
+   ],
+   "stellen": [
+    "docs/training/QUELLENPRUEFUNG-METHODEN-2.md:161"
+   ]
+  },
+  {
+   "pmid": "37078755",
+   "doi": "10.1093/ageing/afad054",
+   "titel": "Normative values for grip strength, gait speed, timed up and go, single leg balance, and chair rise derived from the Canadian longitudinal study on ageing.",
+   "zeitschrift": "Age Ageing",
+   "jahr": "2023",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Age Ageing. 2024 Feb 1;53(2):afae027. doi: 10.1093/ageing/afae027.",
+     "pmid": "38366351"
+    }
+   ],
+   "stellen": [
+    "docs/forschung/QUELLEN-REGISTER.csv:215",
+    "docs/forschung/dossiers/C12-aeltere.md:40"
+   ]
+  },
+  {
+   "pmid": "30312372",
+   "doi": "10.1093/ageing/afy169",
+   "titel": "Sarcopenia: revised European consensus on definition and diagnosis.",
+   "zeitschrift": "Age Ageing",
+   "jahr": "2019",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Age Ageing. 2019 Jul 1;48(4):601. doi: 10.1093/ageing/afz046.",
+     "pmid": "31081853"
+    }
+   ],
+   "stellen": [
+    "docs/forschung/QUELLEN-REGISTER.csv:143",
+    "docs/forschung/dossiers/C12-aeltere.md:48"
+   ]
+  },
+  {
+   "pmid": "38556845",
+   "doi": "10.1111/sms.14615",
+   "titel": "Effects of far-infrared radiation lamp therapy on recovery from a simulated soccer-match in elite female soccer players.",
+   "zeitschrift": "Scand J Med Sci Sports",
+   "jahr": "2024",
+   "vermerke": [
+    {
+     "art": "rueckzug",
+     "fundstelle": "Scand J Med Sci Sports. 2026 Jan;36(1):e70195. doi: 10.1111/sms.70195.",
+     "pmid": "41545896"
+    }
+   ],
+   "stellen": [
+    "docs/forschung/zweitlesung/ausdauer.json:868",
+    "docs/forschung/zweitlesung/ausdauer.md:26",
+    "docs/forschung/zweitlesung/entscheide.md:58"
+   ]
+  },
+  {
+   "pmid": "40827942",
+   "doi": "10.1111/sms.70119",
+   "titel": "The Copenhagen Adduction Exercise Effect on Sport Performance and Injury Prevention: A Systematic Review With Meta-Analysis.",
+   "zeitschrift": "Scand J Med Sci Sports",
+   "jahr": "2025",
+   "vermerke": [
+    {
+     "art": "rueckzug",
+     "fundstelle": "Scand J Med Sci Sports. 2026 Apr;36(4):e70287. doi: 10.1111/sms.70287.",
+     "pmid": "41975640"
+    }
+   ],
+   "stellen": [
+    "content/library/kydon_exercise_registry_korrekturen.json:888",
+    "docs/r12/abnahmemappe/katalog-korrekturen.md:97",
+    "docs/r12/abnahmemappe/quellenpruefung.md:27",
+    "content/library/kydon_exercise_registry_128_v1_1.json:4803",
+    "content/library/kydon_exercise_registry_korrekturen.json:886"
+   ]
+  },
+  {
+   "pmid": "28698222",
+   "doi": "10.1136/bjsports-2017-097608",
+   "titel": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults.",
+   "zeitschrift": "Br J Sports Med",
+   "jahr": "2018",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Br J Sports Med. 2020 Oct;54(19):e7. doi: 10.1136/bjsports-2017-097608corr1.",
+     "pmid": "32943392"
+    }
+   ],
+   "stellen": [
+    "src/data/fuelRules.ts:65",
+    "docs/fuel.md:157",
+    "docs/r11/sportwissenschaft.md:378",
+    "docs/r12/abnahmemappe/methodenregeln.md:979",
+    "docs/forschung/formeln/formeln.json:1221",
+    "docs/forschung/schwellen/schwellen.json:6111",
+    "src/data/library/programIndex.json:1",
+    "content/library/kydon_program_seed_korrekturen.json:375",
+    "docs/forschung/formeln/formeln.json:1220",
+    "docs/forschung/formeln/formeln.md:335",
+    "docs/forschung/schwellen/schwellen.json:6109",
+    "docs/forschung/schwellen/schwellen.json:6110",
+    "docs/training-engine-pruefung.json:812",
+    "docs/training-engine-pruefung.md:54"
+   ]
+  },
+  {
+   "pmid": "37752011",
+   "doi": "10.1136/bjsports-2023-106994",
+   "titel": "2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs).",
+   "zeitschrift": "Br J Sports Med",
+   "jahr": "2023",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Br J Sports Med. 2024 Feb 7;58(3):e4. doi: 10.1136/bjsports-2023-106994corr1.",
+     "pmid": "38325885"
+    }
+   ],
+   "stellen": [
+    "src/data/fuelRules.ts:115"
+   ]
+  },
+  {
+   "pmid": "40269929",
+   "doi": "10.1186/s13018-025-05600-x",
+   "titel": "Shoulder range of motion and strength in beach tennis athletes compared to volleyball and tennis players: implications for injury risk and performance.",
+   "zeitschrift": "J Orthop Surg Res",
+   "jahr": "2025",
+   "vermerke": [
+    {
+     "art": "rueckzug",
+     "fundstelle": "J Orthop Surg Res. 2025 Sep 22;20(1):822. doi: 10.1186/s13018-025-06295-w.",
+     "pmid": "40983957"
+    }
+   ],
+   "stellen": [
+    "docs/forschung/referenzdb/verzeichnis-bewegung.json:3225",
+    "docs/forschung/referenzdb/verzeichnis-bewegung.json:3226",
+    "docs/forschung/referenzdb/verzeichnis-bewegung.json:3227",
+    "docs/forschung/referenzdb/verzeichnis-bewegung.json:3236"
+   ]
+  },
+  {
+   "pmid": "30026952",
+   "doi": "10.1186/s13102-018-0103-7",
+   "titel": "How to squat? Effects of various stance widths, foot placement angles and level of experience on knee, hip and trunk motion and loading.",
+   "zeitschrift": "BMC Sports Sci Med Rehabil",
+   "jahr": "2018",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "BMC Sports Sci Med Rehabil. 2020 Jan 29;12:7. doi: 10.1186/s13102-020-0160-6.",
+     "pmid": "32021692"
+    }
+   ],
+   "stellen": [
+    "src/domain/biomech/sources.ts:123",
+    "src/domain/biomech/sources.ts:122",
+    "docs/r12/biomechanik.md:175",
+    "docs/r12/biomechanik.md:177",
+    "docs/r12/biomechanik.md:225"
+   ]
+  },
+  {
+   "pmid": "26891166",
+   "doi": "10.1249/mss.0000000000000852",
+   "titel": "American College of Sports Medicine Joint Position Statement. Nutrition and Athletic Performance.",
+   "zeitschrift": "Med Sci Sports Exerc",
+   "jahr": "2016",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Med Sci Sports Exerc. 2017 Jan;49(1):222. doi: 10.1249/MSS.0000000000001162.",
+     "pmid": "27992398"
+    }
+   ],
+   "stellen": [
+    "src/data/fuelRules.ts:50",
+    "docs/r11/sportwissenschaft.md:375",
+    "docs/forschung/formeln/GEGENPRUEFUNG-1.md:181",
+    "docs/forschung/formeln/formeln.json:1208",
+    "docs/forschung/formeln/formeln.json:1312",
+    "docs/forschung/formeln/formeln.json:2042",
+    "docs/forschung/formeln/formeln.json:2123",
+    "docs/forschung/formeln/formeln.json:2290",
+    "docs/forschung/formeln/formeln.md:334",
+    "docs/forschung/formeln/formeln.md:355",
+    "docs/forschung/formeln/formeln.md:515",
+    "docs/forschung/formeln/formeln.md:534",
+    "docs/forschung/formeln/formeln.md:560",
+    "docs/forschung/schwellen/schwellen.json:5964",
+    "docs/forschung/schwellen/schwellen.json:5965",
+    "docs/forschung/schwellen/schwellen.json:6006",
+    "docs/forschung/schwellen/schwellen.json:6007",
+    "docs/forschung/schwellen/schwellen.json:6067",
+    "docs/forschung/schwellen/schwellen.json:6068",
+    "docs/forschung/schwellen/schwellen.json:6121",
+    "docs/forschung/schwellen/schwellen.json:6122",
+    "docs/forschung/schwellen/schwellen.json:6170",
+    "docs/forschung/schwellen/schwellen.json:6171",
+    "docs/sprint/MATHEMATIK-PRUEFUNG.md:320",
+    "docs/sprint/MATHEMATIK-PRUEFUNG.md:321",
+    "docs/sprint/MATHEMATIK-PRUEFUNG.md:323",
+    "docs/sprint/MATHEMATIK-PRUEFUNG.md:324",
+    "docs/sprint/MATHEMATIK-PRUEFUNG.md:326"
+   ]
+  },
+  {
+   "pmid": "23691196",
+   "doi": "10.1371/journal.pone.0064319",
+   "titel": "Aerobic capacity reference data in 3816 healthy men and women 20-90 years.",
+   "zeitschrift": "PLoS One",
+   "jahr": "2013",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "PLoS One. 2013;8(11). doi:10.1371/annotation/e3115a8e-ca9d-4d33-87ef-f355f07db28e",
+     "pmid": null
+    }
+   ],
+   "stellen": [
+    "src/data/referenceBase/forschung.generated.ts:108",
+    "docs/forschung/zweitlesung/ausdauer.json:381",
+    "docs/forschung/zweitlesung/ausdauer.json:382",
+    "src/data/referenceBase/forschung.generated.ts:107",
+    "docs/forschung/EINBAU.md:80",
+    "docs/forschung/EINBAULISTE.md:152",
+    "docs/forschung/QUELLEN-REGISTER.csv:88",
+    "docs/forschung/STUFEN-JE-QUELLE.md:47",
+    "docs/forschung/TESTSTATUS.md:34",
+    "docs/forschung/anfragen.md:85",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:2",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:3",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:4",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:5",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:6",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:7",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:8",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:9",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:10",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:11",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:12",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:13",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:14",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:15",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:16",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:17",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:18",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:19",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:20",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:21",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:22",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:23",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:24",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:25",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:26",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:27",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:28",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:29",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:30",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:31",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:32",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:33",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:34",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:35",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:36",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:37",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:38",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:39",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:40",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:41",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:42",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:43",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:44",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:45",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:46",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:47",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:48",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:49",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:50",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:51",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:52",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:53",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:54",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:55",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:56",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:57",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:58",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:59",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:60",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:61",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:62",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:63",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:64",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:65",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:66",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:67",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:68",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:69",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:70",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:71",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:72",
+    "docs/forschung/blindlesung/hunt3_vo2max.csv:73",
+    "docs/forschung/blindlesung/notizen.md:15",
+    "docs/forschung/dossiers/C01-ausdauer.md:31",
+    "docs/forschung/teststatus.json:96",
+    "docs/forschung/zweitlesung/ausdauer.json:380",
+    "docs/forschung/zweitlesung/ausdauer.md:11",
+    "docs/forschung/zweitlesung/entscheide.md:48",
+    "wissenschaft/lauf/PROBELAUF.md:51"
+   ]
+  },
+  {
+   "pmid": "36744201",
+   "doi": "10.1589/jpts.35.146",
+   "titel": "Effect of ukemi practice in judo on fear of falling and mobility skills in healthy older adults.",
+   "zeitschrift": "J Phys Ther Sci",
+   "jahr": "2023",
+   "vermerke": [
+    {
+     "art": "rueckzug",
+     "fundstelle": "J Phys Ther Sci. 2025 Mar;37(3):r2. doi: 10.1589/jpts.35.146r1.",
+     "pmid": "40034554"
+    }
+   ],
+   "stellen": [
+    "docs/forschung/referenzdb/UEBUNGEN-PRUEFUNG.md:44",
+    "docs/forschung/referenzdb/uebungen/vorschlaege.json:809",
+    "docs/forschung/referenzdb/uebungen/vorschlaege.json:887"
+   ]
+  },
+  {
+   "pmid": "33919800",
+   "doi": "10.3390/ijerph18084134",
+   "titel": "RETRACTED: Muscle Damage and Performance after Single and Multiple Simulated Matches in University Elite Female Soccer Players.",
+   "zeitschrift": "Int J Environ Res Public Health",
+   "jahr": "2021",
+   "vermerke": [
+    {
+     "art": "rueckzug",
+     "fundstelle": "Int J Environ Res Public Health. 2025 Dec 05;22(12):1821. doi: 10.3390/ijerph22121821.",
+     "pmid": "41348518"
+    }
+   ],
+   "stellen": [
+    "docs/forschung/zweitlesung/ausdauer.json:868",
+    "docs/forschung/zweitlesung/ausdauer.md:26",
+    "docs/forschung/zweitlesung/entscheide.md:58"
+   ]
+  },
+  {
+   "pmid": "39767396",
+   "doi": "10.3390/ijerph21121554",
+   "titel": "Global Comparisons of Age, Gender and Socioeconomic Status Differences of Physical Fitness Health Risk in South African Primary School Children: Longitudinal Data from the NW-CHILD Study.",
+   "zeitschrift": "Int J Environ Res Public Health",
+   "jahr": "2024",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Int J Environ Res Public Health. 2026 Jul 29;23(8):988. doi: 10.3390/ijerph23080988.",
+     "pmid": "42652407"
+    }
+   ],
+   "stellen": [
+    "docs/forschung/welle2/gruppe-b.json:1897",
+    "docs/forschung/welle2/gruppe-b.json:1887",
+    "docs/forschung/welle2/gruppe-b.json:1888",
+    "docs/forschung/welle2/gruppe-b.json:1967",
+    "docs/forschung/welle2/gruppe-b.md:101"
+   ]
+  },
+  {
+   "pmid": "30781535",
+   "doi": "10.3390/sports7020046",
+   "titel": "Physical Fitness Characteristics of High-level Youth Football Players: Influence of Playing Position.",
+   "zeitschrift": "Sports (Basel)",
+   "jahr": "2019",
+   "vermerke": [
+    {
+     "art": "berichtigung",
+     "fundstelle": "Sports (Basel). 2019 Dec 11;7(12):E250. doi: 10.3390/sports7120250.",
+     "pmid": "31835901"
+    }
+   ],
+   "stellen": [
+    "docs/forschung/welle2/gruppe-b.json:11408",
+    "docs/forschung/TESTSTATUS.md:83",
+    "docs/forschung/teststatus.json:142",
+    "docs/forschung/welle2/gruppe-b.json:11398",
+    "docs/forschung/welle2/gruppe-b.json:11399",
+    "docs/forschung/welle2/gruppe-b.md:206"
+   ]
+  },
+  {
+   "pmid": "38045739",
+   "doi": "10.52082/jssm.2023.614",
+   "titel": "Adequate Interval between Matches in Elite Female Soccer Players.",
+   "zeitschrift": "J Sports Sci Med",
+   "jahr": "2023",
+   "vermerke": [
+    {
+     "art": "rueckzug",
+     "fundstelle": "J Sports Sci Med. 2025 Sep 01;24(3):712. doi: 10.52082/jssm.2025.712.",
+     "pmid": "40933323"
+    }
+   ],
+   "stellen": [
+    "docs/forschung/zweitlesung/ausdauer.json:868",
+    "docs/forschung/zweitlesung/ausdauer.md:26",
+    "docs/forschung/zweitlesung/entscheide.md:58"
+   ]
+  }
+ ],
+ "in_uebersichten": [
+  {
+   "pmid": "31666220",
+   "doi": "10.1136/bjsports-2019-100886",
+   "titel": "Which specific modes of exercise training are most effective for treating low back pain? Network meta-analysis.",
+   "zeitschrift": "Br J Sports Med",
+   "jahr": "2020",
+   "vermerke": [
+    {
+     "art": "bedenken",
+     "fundstelle": "Br J Sports Med. 2020 Sep 3:bjsports-2019-100886eoc1. doi: 10.1136/bjsports-2019-100886eoc1.",
+     "pmid": "32139370"
+    }
+   ],
+   "zitiert_in": [
+    "38244921"
+   ],
+   "in_app": false
+  },
+  {
+   "pmid": "33919800",
+   "doi": "10.3390/ijerph18084134",
+   "titel": "RETRACTED: Muscle Damage and Performance after Single and Multiple Simulated Matches in University Elite Female Soccer Players.",
+   "zeitschrift": "Int J Environ Res Public Health",
+   "jahr": "2021",
+   "vermerke": [
+    {
+     "art": "rueckzug",
+     "fundstelle": "Int J Environ Res Public Health. 2025 Dec 05;22(12):1821. doi: 10.3390/ijerph22121821.",
+     "pmid": "41348518"
+    }
+   ],
+   "zitiert_in": [
+    "40887564"
+   ],
+   "in_app": false
+  },
+  {
+   "pmid": "34974500",
+   "doi": "10.1249/mss.0000000000002851",
+   "titel": "New Predictive Resting Metabolic Rate Equations for High-Level Athletes: A Cross-validation Study.",
+   "zeitschrift": "Med Sci Sports Exerc",
+   "jahr": "2021",
+   "vermerke": [
+    {
+     "art": "rueckzug",
+     "fundstelle": "Med Sci Sports Exerc. 2023 Feb 1;55(2):334. doi: 10.1249/MSS.0000000000003088.",
+     "pmid": "36635862"
+    }
+   ],
+   "zitiert_in": [
+    "37632665"
+   ],
+   "in_app": true
+  },
+  {
+   "pmid": "38045739",
+   "doi": "10.52082/jssm.2023.614",
+   "titel": "Adequate Interval between Matches in Elite Female Soccer Players.",
+   "zeitschrift": "J Sports Sci Med",
+   "jahr": "2023",
+   "vermerke": [
+    {
+     "art": "rueckzug",
+     "fundstelle": "J Sports Sci Med. 2025 Sep 01;24(3):712. doi: 10.52082/jssm.2025.712.",
+     "pmid": "40933323"
+    }
+   ],
+   "zitiert_in": [
+    "40887564"
+   ],
+   "in_app": false
+  },
+  {
+   "pmid": "38556845",
+   "doi": "10.1111/sms.14615",
+   "titel": "Effects of far-infrared radiation lamp therapy on recovery from a simulated soccer-match in elite female soccer players.",
+   "zeitschrift": "Scand J Med Sci Sports",
+   "jahr": "2024",
+   "vermerke": [
+    {
+     "art": "rueckzug",
+     "fundstelle": "Scand J Med Sci Sports. 2026 Jan;36(1):e70195. doi: 10.1111/sms.70195.",
+     "pmid": "41545896"
+    }
+   ],
+   "zitiert_in": [
+    "40887564"
+   ],
+   "in_app": false
+  }
+ ],
+ "uebersichten": [
+  {
+   "pmid": "12618576",
+   "doi": "10.1249/01.mss.0000053727.63505.d4",
+   "titel": "A meta-analysis to determine the dose response for strength development.",
+   "zeitschrift": "Med Sci Sports Exerc",
+   "jahr": "2003",
+   "in_app": true,
+   "literaturangaben": 145,
+   "mit_kennung": 103
+  },
+  {
+   "pmid": "15673040",
+   "doi": "10.1080/02701367.2004.10609174",
+   "titel": "A meta-analysis of periodized versus nonperiodized strength and power training programs.",
+   "zeitschrift": "Res Q Exerc Sport",
+   "jahr": "2004",
+   "in_app": true,
+   "literaturangaben": 125,
+   "mit_kennung": 71
+  },
+  {
+   "pmid": "15883556",
+   "doi": "10.1016/j.jada.2005.02.005",
+   "titel": "Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review.",
+   "zeitschrift": "J Am Diet Assoc",
+   "jahr": "2005",
+   "in_app": false,
+   "literaturangaben": 44,
+   "mit_kennung": 36
+  },
+  {
+   "pmid": "17037663",
+   "doi": "10.2466/pms.103.1.215-222",
+   "titel": "Reference values for the five-repetition sit-to-stand test: a descriptive meta-analysis of data from elders.",
+   "zeitschrift": "Percept Mot Skills",
+   "jahr": "2006",
+   "in_app": false,
+   "literaturangaben": 25,
+   "mit_kennung": 22
+  },
+  {
+   "pmid": "17762369",
+   "doi": "10.1249/mss.0b013e31806010e0",
+   "titel": "Effects of tapering on performance: a meta-analysis.",
+   "zeitschrift": "Med Sci Sports Exerc",
+   "jahr": "2007",
+   "in_app": true,
+   "literaturangaben": 67,
+   "mit_kennung": 63
+  },
+  {
+   "pmid": "21820535",
+   "doi": "10.1016/j.physio.2010.12.004",
+   "titel": "Normal walking speed: a descriptive meta-analysis.",
+   "zeitschrift": "Physiotherapy",
+   "jahr": "2011",
+   "in_app": false,
+   "literaturangaben": 66,
+   "mit_kennung": 59
+  },
+  {
+   "pmid": "22002517",
+   "doi": "10.1519/jsc.0b013e31823a3e2d",
+   "titel": "Concurrent training: a meta-analysis examining interference of aerobic and resistance exercises.",
+   "zeitschrift": "J Strength Cond Res",
+   "jahr": "2012",
+   "in_app": false,
+   "literaturangaben": 50,
+   "mit_kennung": 43
+  },
+  {
+   "pmid": "22819143",
+   "doi": "10.1016/j.knee.2012.06.010",
+   "titel": "A systematic review to determine the reliability of knee joint position sense assessment measures.",
+   "zeitschrift": "Knee",
+   "jahr": "2013",
+   "in_app": false,
+   "literaturangaben": 37,
+   "mit_kennung": 33
+  },
+  {
+   "pmid": "24570599",
+   "doi": null,
+   "titel": "Criterion-Related Validity of Sit-and-Reach Tests for Estimating Hamstring and Lumbar Extensibility: a Meta-Analysis.",
+   "zeitschrift": "J Sports Sci Med",
+   "jahr": "2014",
+   "in_app": false,
+   "literaturangaben": 70,
+   "mit_kennung": 36
+  },
+  {
+   "pmid": "24910957",
+   "doi": "10.1519/jsc.0000000000000561",
+   "titel": "Establishing normative data for the special judo fitness test in female athletes using systematic review and meta-analysis.",
+   "zeitschrift": "J Strength Cond Res",
+   "jahr": "2014",
+   "in_app": false,
+   "literaturangaben": 40,
+   "mit_kennung": 22
+  },
+  {
+   "pmid": "25059334",
+   "doi": "10.1007/s40279-014-0227-1",
+   "titel": "Increases in lower-body strength transfer positively to sprint performance: a systematic review with meta-analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2014",
+   "in_app": true,
+   "literaturangaben": 34,
+   "mit_kennung": 34
+  },
+  {
+   "pmid": "25474696",
+   "doi": "10.1371/journal.pone.0113637",
+   "titel": "Grip strength across the life course: normative data from twelve British studies.",
+   "zeitschrift": "PLoS One",
+   "jahr": "2014",
+   "in_app": true,
+   "literaturangaben": 57,
+   "mit_kennung": 48
+  },
+  {
+   "pmid": "25704110",
+   "doi": "10.1016/j.math.2015.01.004",
+   "titel": "Reliability and minimal detectable change of the weight-bearing lunge test: A systematic review.",
+   "zeitschrift": "Man Ther",
+   "jahr": "2015",
+   "in_app": false,
+   "literaturangaben": 33,
+   "mit_kennung": 29
+  },
+  {
+   "pmid": "26336340",
+   "doi": null,
+   "titel": "Criterion-Related Validity of the 20-M Shuttle Run Test for Estimating Cardiorespiratory Fitness: A Meta-Analysis.",
+   "zeitschrift": "J Sports Sci Med",
+   "jahr": "2015",
+   "in_app": false,
+   "literaturangaben": 103,
+   "mit_kennung": 55
+  },
+  {
+   "pmid": "26508319",
+   "doi": "10.1007/s40279-015-0415-7",
+   "titel": "Factors Modulating Post-Activation Potentiation of Jump, Sprint, Throw, and Upper-Body Ballistic Performances: A Systematic Review with Meta-Analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2016",
+   "in_app": false,
+   "literaturangaben": 32,
+   "mit_kennung": 32
+  },
+  {
+   "pmid": "26553497",
+   "doi": "10.1007/s40279-015-0422-8",
+   "titel": "Resisted Sled Sprint Training to Improve Sprint Performance: A Systematic Review.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2016",
+   "in_app": false,
+   "literaturangaben": 67,
+   "mit_kennung": 67
+  },
+  {
+   "pmid": "26626268",
+   "doi": "10.1136/bjsports-2015-094951",
+   "titel": "Olympic weightlifting training improves vertical jump height in sportspeople: a systematic review with meta-analysis.",
+   "zeitschrift": "Br J Sports Med",
+   "jahr": "2016",
+   "in_app": true,
+   "literaturangaben": 59,
+   "mit_kennung": 51
+  },
+  {
+   "pmid": "26642915",
+   "doi": "10.1139/apnm-2015-0235",
+   "titel": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review.",
+   "zeitschrift": "Appl Physiol Nutr Metab",
+   "jahr": "2016",
+   "in_app": true,
+   "literaturangaben": 124,
+   "mit_kennung": 113
+  },
+  {
+   "pmid": "26767837",
+   "doi": "10.1007/s40279-015-0468-7",
+   "titel": "Return to Play After Hamstring Injuries: A Qualitative Systematic Review of Definitions and Criteria.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2016",
+   "in_app": false,
+   "literaturangaben": 59,
+   "mit_kennung": 55
+  },
+  {
+   "pmid": "26777566",
+   "doi": "10.1016/j.ptsp.2015.12.002",
+   "titel": "The interrater and intrarater reliability of the functional movement screen: A systematic review with meta-analysis.",
+   "zeitschrift": "Phys Ther Sport",
+   "jahr": "2016",
+   "in_app": false,
+   "literaturangaben": 27,
+   "mit_kennung": 19
+  },
+  {
+   "pmid": "26987118",
+   "doi": "10.1371/journal.pone.0151671",
+   "titel": "Criterion-Related Validity of the Distance- and Time-Based Walk/Run Field Tests for Estimating Cardiorespiratory Fitness: A Systematic Review and Meta-Analysis.",
+   "zeitschrift": "PLoS One",
+   "jahr": "2016",
+   "in_app": false,
+   "literaturangaben": 161,
+   "mit_kennung": 108
+  },
+  {
+   "pmid": "27159297",
+   "doi": "10.1177/0363546516641937",
+   "titel": "Reliability, Validity, and Injury Predictive Value of the Functional Movement Screen: A Systematic Review and Meta-analysis.",
+   "zeitschrift": "Am J Sports Med",
+   "jahr": "2017",
+   "in_app": false,
+   "literaturangaben": 41,
+   "mit_kennung": 38
+  },
+  {
+   "pmid": "27433992",
+   "doi": "10.1080/02640414.2016.1210197",
+   "titel": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis.",
+   "zeitschrift": "J Sports Sci",
+   "jahr": "2017",
+   "in_app": true,
+   "literaturangaben": 42,
+   "mit_kennung": 36
+  },
+  {
+   "pmid": "27497600",
+   "doi": "10.1007/s40279-016-0604-z",
+   "titel": "Explosive Training and Heavy Weight Training are Effective for Improving Running Economy in Endurance Athletes: A Systematic Review and Meta-Analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2017",
+   "in_app": true,
+   "literaturangaben": 44,
+   "mit_kennung": 44
+  },
+  {
+   "pmid": "27752982",
+   "doi": "10.1007/s40279-016-0638-2",
+   "titel": "Effect of Injury Prevention Programs that Include the Nordic Hamstring Exercise on Hamstring Injury Rates in Soccer Players: A Systematic Review and Meta-Analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2017",
+   "in_app": false,
+   "literaturangaben": 55,
+   "mit_kennung": 55
+  },
+  {
+   "pmid": "28087568",
+   "doi": "10.1136/bjsports-2016-097066",
+   "titel": "Effect of specific exercise-based football injury prevention programmes on the overall injury rate in football: a systematic review and meta-analysis of the FIFA 11 and 11+ programmes.",
+   "zeitschrift": "Br J Sports Med",
+   "jahr": "2017",
+   "in_app": false,
+   "literaturangaben": 56,
+   "mit_kennung": 48
+  },
+  {
+   "pmid": "28095074",
+   "doi": "10.1123/ijspp.2016-0574",
+   "titel": "Effects of Cycling Training at Imposed Low Cadences: A Systematic Review.",
+   "zeitschrift": "Int J Sports Physiol Perform",
+   "jahr": "2017",
+   "in_app": false,
+   "literaturangaben": 0,
+   "mit_kennung": 0
+  },
+  {
+   "pmid": "28187164",
+   "doi": "10.1371/journal.pone.0171578",
+   "titel": "Biomechanics of fencing sport: A scoping review.",
+   "zeitschrift": "PLoS One",
+   "jahr": "2017",
+   "in_app": false,
+   "literaturangaben": 74,
+   "mit_kennung": 53
+  },
+  {
+   "pmid": "28194734",
+   "doi": "10.1186/s40798-016-0069-5",
+   "titel": "Physical and Physiological Profiles of Brazilian Jiu-Jitsu Athletes: a Systematic Review.",
+   "zeitschrift": "Sports Med Open",
+   "jahr": "2017",
+   "in_app": true,
+   "literaturangaben": 115,
+   "mit_kennung": 66
+  },
+  {
+   "pmid": "28360142",
+   "doi": "10.1136/bjsports-2016-096938",
+   "titel": "Do Functional Movement Screen (FMS) composite scores predict subsequent injury? A systematic review with meta-analysis.",
+   "zeitschrift": "Br J Sports Med",
+   "jahr": "2017",
+   "in_app": false,
+   "literaturangaben": 94,
+   "mit_kennung": 87
+  },
+  {
+   "pmid": "28698222",
+   "doi": "10.1136/bjsports-2017-097608",
+   "titel": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults.",
+   "zeitschrift": "Br J Sports Med",
+   "jahr": "2018",
+   "in_app": true,
+   "literaturangaben": 88,
+   "mit_kennung": 83
+  },
+  {
+   "pmid": "28755103",
+   "doi": "10.1007/s40279-017-0762-7",
+   "titel": "The Effect of Weekly Set Volume on Strength Gain: A Meta-Analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2017",
+   "in_app": true,
+   "literaturangaben": 42,
+   "mit_kennung": 32
+  },
+  {
+   "pmid": "28767317",
+   "doi": "10.1080/02640414.2017.1361894",
+   "titel": "Effects of inter-limb asymmetries on physical and sports performance: a systematic review.",
+   "zeitschrift": "J Sports Sci",
+   "jahr": "2018",
+   "in_app": true,
+   "literaturangaben": 66,
+   "mit_kennung": 61
+  },
+  {
+   "pmid": "28917030",
+   "doi": "10.1007/s40279-017-0784-1",
+   "titel": "The Role of Intra-Session Exercise Sequence in the Interference Effect: A Systematic Review with Meta-Analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2018",
+   "in_app": true,
+   "literaturangaben": 37,
+   "mit_kennung": 36
+  },
+  {
+   "pmid": "29191931",
+   "doi": "10.1136/bjsports-2017-098253",
+   "titel": "European normative values for physical fitness in children and adolescents aged 9-17 years: results from 2 779 165 Eurofit performances representing 30 countries.",
+   "zeitschrift": "Br J Sports Med",
+   "jahr": "2018",
+   "in_app": false,
+   "literaturangaben": 70,
+   "mit_kennung": 60
+  },
+  {
+   "pmid": "29199782",
+   "doi": "10.23736/s0022-4707.17.07950-6",
+   "titel": "Anthropometric and physiological characteristics of male soccer players according to their competitive level, playing position and age group: a systematic review.",
+   "zeitschrift": "J Sports Med Phys Fitness",
+   "jahr": "2019",
+   "in_app": false,
+   "literaturangaben": 94,
+   "mit_kennung": 78
+  },
+  {
+   "pmid": "29209504",
+   "doi": "10.1186/s13102-017-0083-z",
+   "titel": "The FIFA 11+ injury prevention program for soccer players: a systematic review.",
+   "zeitschrift": "BMC Sports Sci Med Rehabil",
+   "jahr": "2017",
+   "in_app": false,
+   "literaturangaben": 44,
+   "mit_kennung": 41
+  },
+  {
+   "pmid": "29210933",
+   "doi": "10.1519/jpt.0000000000000164",
+   "titel": "Two-Minute Step Test of Exercise Capacity: Systematic Review of Procedures, Performance, and Clinimetric Properties.",
+   "zeitschrift": "J Geriatr Phys Ther",
+   "jahr": "2019",
+   "in_app": false,
+   "literaturangaben": 35,
+   "mit_kennung": 32
+  },
+  {
+   "pmid": "29249084",
+   "doi": "10.1007/s40279-017-0833-9",
+   "titel": "Return to Sport in Athletes with Midportion Achilles Tendinopathy: A Qualitative Systematic Review Regarding Definitions and Criteria.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2018",
+   "in_app": false,
+   "literaturangaben": 54,
+   "mit_kennung": 51
+  },
+  {
+   "pmid": "29470825",
+   "doi": "10.1007/s40279-018-0872-x",
+   "titel": "Effect of Resistance Training Frequency on Gains in Muscular Strength: A Systematic Review and Meta-Analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2018",
+   "in_app": true,
+   "literaturangaben": 58,
+   "mit_kennung": 58
+  },
+  {
+   "pmid": "29692739",
+   "doi": "10.3389/fphys.2018.00386",
+   "titel": "Tests for the Assessment of Sport-Specific Performance in Olympic Combat Sports: A Systematic Review With Practical Recommendations.",
+   "zeitschrift": "Front Physiol",
+   "jahr": "2018",
+   "in_app": false,
+   "literaturangaben": 81,
+   "mit_kennung": 55
+  },
+  {
+   "pmid": "29755363",
+   "doi": "10.3389/fphys.2018.00403",
+   "titel": "An Evidence-Based Approach for Choosing Post-exercise Recovery Techniques to Reduce Markers of Muscle Damage, Soreness, Fatigue, and Inflammation: A Systematic Review With Meta-Analysis.",
+   "zeitschrift": "Front Physiol",
+   "jahr": "2018",
+   "in_app": false,
+   "literaturangaben": 106,
+   "mit_kennung": 101
+  },
+  {
+   "pmid": "29926369",
+   "doi": "10.1007/s40279-018-0947-8",
+   "titel": "The Effectiveness of Resisted Sled Training (RST) for Sprint Performance: A Systematic Review and Meta-analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2018",
+   "in_app": true,
+   "literaturangaben": 66,
+   "mit_kennung": 66
+  },
+  {
+   "pmid": "29996668",
+   "doi": "10.1177/0269215518788683",
+   "titel": "Effects of proprioceptive training on the incidence of ankle sprain in athletes: systematic review and meta-analysis.",
+   "zeitschrift": "Clin Rehabil",
+   "jahr": "2018",
+   "in_app": false,
+   "literaturangaben": 36,
+   "mit_kennung": 35
+  },
+  {
+   "pmid": "30026706",
+   "doi": "10.3389/fphys.2018.00870",
+   "titel": "The Yo-Yo Intermittent Tests: A Systematic Review and Structured Compendium of Test Results.",
+   "zeitschrift": "Front Physiol",
+   "jahr": "2018",
+   "in_app": true,
+   "literaturangaben": 263,
+   "mit_kennung": 236
+  },
+  {
+   "pmid": "30373471",
+   "doi": "10.1080/02640414.2018.1535821",
+   "titel": "A systematic review on small-sided games in football players: Acute and chronic adaptations.",
+   "zeitschrift": "J Sports Sci",
+   "jahr": "2019",
+   "in_app": false,
+   "literaturangaben": 102,
+   "mit_kennung": 85
+  },
+  {
+   "pmid": "30580468",
+   "doi": "10.1111/sms.13375",
+   "titel": "Isometric training and long-term adaptations: Effects of muscle length, intensity, and intent: A systematic review.",
+   "zeitschrift": "Scand J Med Sci Sports",
+   "jahr": "2019",
+   "in_app": false,
+   "literaturangaben": 120,
+   "mit_kennung": 108
+  },
+  {
+   "pmid": "30808663",
+   "doi": "10.1136/bjsports-2018-100045",
+   "titel": "Including the Nordic hamstring exercise in injury prevention programmes halves the rate of hamstring injuries: a systematic review and meta-analysis of 8459 athletes.",
+   "zeitschrift": "Br J Sports Med",
+   "jahr": "2019",
+   "in_app": false,
+   "literaturangaben": 43,
+   "mit_kennung": 40
+  },
+  {
+   "pmid": "31202616",
+   "doi": "10.1016/j.jsams.2019.05.016",
+   "titel": "Normative Yo-Yo Intermittent Recovery Level 1 and Yo-Yo Intermittent Endurance Level 1 test values of boys aged 9-16years.",
+   "zeitschrift": "J Sci Med Sport",
+   "jahr": "2019",
+   "in_app": false,
+   "literaturangaben": 60,
+   "mit_kennung": 55
+  },
+  {
+   "pmid": "31270753",
+   "doi": "10.1007/s40279-019-01143-4",
+   "titel": "Test-Retest Reliability of the Yo-Yo Test: A Systematic Review.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2019",
+   "in_app": false,
+   "literaturangaben": 30,
+   "mit_kennung": 30
+  },
+  {
+   "pmid": "31275606",
+   "doi": "10.1136/bmjsem-2019-000541",
+   "titel": "Visual assessment of movement quality in the single leg squat test: a review and meta-analysis of inter-rater and intrarater reliability.",
+   "zeitschrift": "BMJ Open Sport Exerc Med",
+   "jahr": "2019",
+   "in_app": false,
+   "literaturangaben": 74,
+   "mit_kennung": 69
+  },
+  {
+   "pmid": "31426342",
+   "doi": "10.3390/sports7080194",
+   "titel": "Meta-Analysis to Determine Normative Values for the Special Judo Fitness Test in Male Athletes: 20+ Years of Sport-Specific Data and the Lasting Legacy of Stanisław Sterkowicz.",
+   "zeitschrift": "Sports (Basel)",
+   "jahr": "2019",
+   "in_app": true,
+   "literaturangaben": 65,
+   "mit_kennung": 27
+  },
+  {
+   "pmid": "31493664",
+   "doi": "10.1016/j.autneu.2019.102582",
+   "titel": "Reproducibility of post-exercise heart rate recovery indices: A systematic review.",
+   "zeitschrift": "Auton Neurosci",
+   "jahr": "2019",
+   "in_app": false,
+   "literaturangaben": 43,
+   "mit_kennung": 39
+  },
+  {
+   "pmid": "31817252",
+   "doi": "10.3390/ijerph16244897",
+   "titel": "Maximizing Muscle Hypertrophy: A Systematic Review of Advanced Resistance Training Techniques and Methods.",
+   "zeitschrift": "Int J Environ Res Public Health",
+   "jahr": "2019",
+   "in_app": false,
+   "literaturangaben": 76,
+   "mit_kennung": 75
+  },
+  {
+   "pmid": "31858292",
+   "doi": "10.1186/s40798-019-0223-y",
+   "titel": "Effect of Different Physical Training Forms on Change of Direction Ability: a Systematic Review and Meta-analysis.",
+   "zeitschrift": "Sports Med Open",
+   "jahr": "2019",
+   "in_app": false,
+   "literaturangaben": 126,
+   "mit_kennung": 116
+  },
+  {
+   "pmid": "32216524",
+   "doi": "10.1080/02640414.2020.1745502",
+   "titel": "Effects of strength training on physical fitness and sport-specific performance in recreational, sub-elite, and elite rowers: A systematic review with meta-analysis.",
+   "zeitschrift": "J Sports Sci",
+   "jahr": "2020",
+   "in_app": true,
+   "literaturangaben": 38,
+   "mit_kennung": 33
+  },
+  {
+   "pmid": "32422345",
+   "doi": "10.1016/j.jshs.2020.04.010",
+   "titel": "Test-retest reliability of the 30-15 Intermittent Fitness Test: A systematic review.",
+   "zeitschrift": "J Sport Health Sci",
+   "jahr": "2021",
+   "in_app": false,
+   "literaturangaben": 34,
+   "mit_kennung": 29
+  },
+  {
+   "pmid": "32497130",
+   "doi": "10.1371/journal.pone.0233796",
+   "titel": "Testing methods and physical qualities of male age grade rugby union players: A systematic review.",
+   "zeitschrift": "PLoS One",
+   "jahr": "2020",
+   "in_app": false,
+   "literaturangaben": 104,
+   "mit_kennung": 83
+  },
+  {
+   "pmid": "32516908",
+   "doi": "10.3390/nu12061685",
+   "titel": "Nutritional Strategies to Optimize Performanceand Recovery in Rowing Athletes.",
+   "zeitschrift": "Nutrients",
+   "jahr": "2020",
+   "in_app": false,
+   "literaturangaben": 71,
+   "mit_kennung": 71
+  },
+  {
+   "pmid": "32681399",
+   "doi": "10.1186/s40798-020-00260-z",
+   "titel": "Test-Retest Reliability of the One-Repetition Maximum (1RM) Strength Assessment: a Systematic Review.",
+   "zeitschrift": "Sports Med Open",
+   "jahr": "2020",
+   "in_app": false,
+   "literaturangaben": 70,
+   "mit_kennung": 56
+  },
+  {
+   "pmid": "32943392",
+   "doi": "10.1136/bjsports-2017-097608corr1",
+   "titel": "Correction: A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults.",
+   "zeitschrift": "Br J Sports Med",
+   "jahr": "2020",
+   "in_app": false,
+   "literaturangaben": 0,
+   "mit_kennung": 0
+  },
+  {
+   "pmid": "33033621",
+   "doi": "10.1136/bmjsem-2020-000791",
+   "titel": "Systematic development of an injury prevention programme for judo athletes: the IPPON intervention.",
+   "zeitschrift": "BMJ Open Sport Exerc Med",
+   "jahr": "2020",
+   "in_app": false,
+   "literaturangaben": 40,
+   "mit_kennung": 35
+  },
+  {
+   "pmid": "33064878",
+   "doi": "10.1002/ejp.1679",
+   "titel": "Evidence-based treatment recommendations for neck and low back pain across Europe: A systematic review of guidelines.",
+   "zeitschrift": "Eur J Pain",
+   "jahr": "2021",
+   "in_app": false,
+   "literaturangaben": 47,
+   "mit_kennung": 32
+  },
+  {
+   "pmid": "33475986",
+   "doi": "10.1007/s40279-020-01408-3",
+   "titel": "Chronic Effects of Altering Resistance Training Set Configurations Using Cluster Sets: A Systematic Review and Meta-Analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2021",
+   "in_app": false,
+   "literaturangaben": 71,
+   "mit_kennung": 71
+  },
+  {
+   "pmid": "33520457",
+   "doi": "10.7717/peerj.10663",
+   "titel": "Effects of subjective and objective autoregulation methods for intensity and volume on enhancing maximal strength during resistance-training interventions: a systematic review.",
+   "zeitschrift": "PeerJ",
+   "jahr": "2021",
+   "in_app": false,
+   "literaturangaben": 104,
+   "mit_kennung": 85
+  },
+  {
+   "pmid": "33555822",
+   "doi": "10.1519/jsc.0000000000003936",
+   "titel": "Effects of Resistance Training Performed to Failure or Not to Failure on Muscle Strength, Hypertrophy, and Power Output: A Systematic Review With Meta-Analysis.",
+   "zeitschrift": "J Strength Cond Res",
+   "jahr": "2021",
+   "in_app": false,
+   "literaturangaben": 58,
+   "mit_kennung": 55
+  },
+  {
+   "pmid": "33917802",
+   "doi": "10.3390/ijerph18083906",
+   "titel": "Monitoring Accumulated Training and Match Load in Football: A Systematic Review.",
+   "zeitschrift": "Int J Environ Res Public Health",
+   "jahr": "2021",
+   "in_app": false,
+   "literaturangaben": 131,
+   "mit_kennung": 125
+  },
+  {
+   "pmid": "34542869",
+   "doi": "10.1007/s40279-021-01559-x",
+   "titel": "Accuracy in Predicting Repetitions to Task Failure in Resistance Exercise: A Scoping Review and Exploratory Meta-analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 44,
+   "mit_kennung": 44
+  },
+  {
+   "pmid": "34631241",
+   "doi": "10.26603/001c.27634",
+   "titel": "Systematic Review and Meta-Analysis of the Y-Balance Test Lower Quarter: Reliability, Discriminant Validity, and Predictive Validity.",
+   "zeitschrift": "Int J Sports Phys Ther",
+   "jahr": "2021",
+   "in_app": false,
+   "literaturangaben": 79,
+   "mit_kennung": 75
+  },
+  {
+   "pmid": "34757594",
+   "doi": "10.1007/s40279-021-01587-7",
+   "titel": "Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function: An Updated Systematic Review and Meta-Analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 84,
+   "mit_kennung": 74
+  },
+  {
+   "pmid": "34878640",
+   "doi": "10.1007/s40279-021-01615-6",
+   "titel": "Acute Effects of Aerobic Exercise on Muscle Strength and Power in Trained Male Individuals: A Systematic Review with Meta-analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 89,
+   "mit_kennung": 85
+  },
+  {
+   "pmid": "35025093",
+   "doi": "10.1007/s40279-021-01627-2",
+   "titel": "Comparison of Weightlifting, Traditional Resistance Training and Plyometrics on Strength, Power and Speed: A Systematic Review with Meta-Analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 109,
+   "mit_kennung": 95
+  },
+  {
+   "pmid": "35044672",
+   "doi": "10.1007/s40279-021-01636-1",
+   "titel": "Effects of Periodization on Strength and Muscle Hypertrophy in Volume-Equated Resistance Training Programs: A Systematic Review and Meta-analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2022",
+   "in_app": true,
+   "literaturangaben": 61,
+   "mit_kennung": 61
+  },
+  {
+   "pmid": "35061213",
+   "doi": "10.1007/s40279-021-01637-0",
+   "titel": "The Effects of Trunk Muscle Training on Physical Fitness and Sport-Specific Performance in Young and Adult Athletes: A Systematic Review and Meta-Analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2022",
+   "in_app": true,
+   "literaturangaben": 103,
+   "mit_kennung": 90
+  },
+  {
+   "pmid": "35119683",
+   "doi": "10.1007/s40279-021-01626-3",
+   "titel": "A Systematic Review on Fitness Testing in Adult Male Basketball Players: Tests Adopted, Characteristics Reported and Recommendations for Practice.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 194,
+   "mit_kennung": 160
+  },
+  {
+   "pmid": "35134061",
+   "doi": "10.1371/journal.pone.0262023",
+   "titel": "Exercise-based rehabilitation reduces reinjury following acute lateral ankle sprain: A systematic review update with meta-analysis.",
+   "zeitschrift": "PLoS One",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 65,
+   "mit_kennung": 59
+  },
+  {
+   "pmid": "35309521",
+   "doi": "10.5114/biolsport.2022.106149",
+   "titel": "Test-retest reliability of isometric mid-thigh pull maximum strength assessment: a systematic review.",
+   "zeitschrift": "Biol Sport",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 49,
+   "mit_kennung": 39
+  },
+  {
+   "pmid": "35380511",
+   "doi": "10.1080/02640414.2022.2059320",
+   "titel": "Comparison of the effects of velocity-based vs. traditional resistance training methods on adaptations in strength, power, and sprint speed: A systematic review, meta-analysis, and quality of evidence appraisal.",
+   "zeitschrift": "J Sports Sci",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 79,
+   "mit_kennung": 64
+  },
+  {
+   "pmid": "35409940",
+   "doi": "10.3390/ijerph19074259",
+   "titel": "A Systematic Review on the Biomechanics of Breakfall Technique (Ukemi) in Relation to Injury in Judo within the Adult Judoka Population.",
+   "zeitschrift": "Int J Environ Res Public Health",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 67,
+   "mit_kennung": 45
+  },
+  {
+   "pmid": "35456339",
+   "doi": "10.3390/jcm11082244",
+   "titel": "Criteria for Return-to-Play (RTP) after Rotator Cuff Surgery: A Systematic Review of Literature.",
+   "zeitschrift": "J Clin Med",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 57,
+   "mit_kennung": 55
+  },
+  {
+   "pmid": "35614520",
+   "doi": "10.1186/s40337-022-00595-w",
+   "titel": "Patterns of weight cycling in youth Olympic combat sports: a systematic review.",
+   "zeitschrift": "J Eat Disord",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 42,
+   "mit_kennung": 37
+  },
+  {
+   "pmid": "35736820",
+   "doi": "10.3390/sports10060080",
+   "titel": "Exploratory Systematic Review of Mixed Martial Arts: An Overview of Performance of Importance Factors with over 20,000 Athletes.",
+   "zeitschrift": "Sports (Basel)",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 134,
+   "mit_kennung": 127
+  },
+  {
+   "pmid": "36157901",
+   "doi": "10.3389/fspor.2022.952779",
+   "titel": "Development and trainability of agility in youth: A systematic scoping review.",
+   "zeitschrift": "Front Sports Act Living",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 130,
+   "mit_kennung": 101
+  },
+  {
+   "pmid": "36178597",
+   "doi": "10.1007/s40279-022-01754-4",
+   "titel": "The Acute and Chronic Effects of Implementing Velocity Loss Thresholds During Resistance Training: A Systematic Review, Meta-Analysis, and Critical Evaluation of the Literature.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2023",
+   "in_app": true,
+   "literaturangaben": 112,
+   "mit_kennung": 107
+  },
+  {
+   "pmid": "36370207",
+   "doi": "10.1186/s40798-022-00511-1",
+   "titel": "Heavy Resistance Training Versus Plyometric Training for Improving Running Economy and Running Time Trial Performance: A Systematic Review and Meta-analysis.",
+   "zeitschrift": "Sports Med Open",
+   "jahr": "2022",
+   "in_app": true,
+   "literaturangaben": 103,
+   "mit_kennung": 96
+  },
+  {
+   "pmid": "36622555",
+   "doi": "10.1007/s40279-022-01804-x",
+   "titel": "Resistance Training Induces Improvements in Range of Motion: A Systematic Review and Meta-Analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2023",
+   "in_app": false,
+   "literaturangaben": 113,
+   "mit_kennung": 100
+  },
+  {
+   "pmid": "36731908",
+   "doi": "10.1136/bjsports-2022-106158",
+   "titel": "Aspetar clinical practice guideline on rehabilitation after anterior cruciate ligament reconstruction.",
+   "zeitschrift": "Br J Sports Med",
+   "jahr": "2023",
+   "in_app": false,
+   "literaturangaben": 179,
+   "mit_kennung": 175
+  },
+  {
+   "pmid": "36828318",
+   "doi": "10.3390/sports11020033",
+   "titel": "A Systematic Review with Meta-Analysis on the Effects of Plyometric-Jump Training on the Physical Fitness of Combat Sport Athletes.",
+   "zeitschrift": "Sports (Basel)",
+   "jahr": "2023",
+   "in_app": true,
+   "literaturangaben": 142,
+   "mit_kennung": 132
+  },
+  {
+   "pmid": "36834211",
+   "doi": "10.3390/ijerph20043516",
+   "titel": "Effects of Strength Training on Physical Fitness of Olympic Combat Sports Athletes: A Systematic Review.",
+   "zeitschrift": "Int J Environ Res Public Health",
+   "jahr": "2023",
+   "in_app": true,
+   "literaturangaben": 56,
+   "mit_kennung": 52
+  },
+  {
+   "pmid": "37163550",
+   "doi": "10.1371/journal.pone.0282838",
+   "titel": "Effects of tapering on performance in endurance athletes: A systematic review and meta-analysis.",
+   "zeitschrift": "PLoS One",
+   "jahr": "2023",
+   "in_app": true,
+   "literaturangaben": 92,
+   "mit_kennung": 77
+  },
+  {
+   "pmid": "37222864",
+   "doi": "10.1007/s40279-023-01853-w",
+   "titel": "The Acute Demands of Repeated-Sprint Training on Physiological, Neuromuscular, Perceptual and Performance Outcomes in Team Sport Athletes: A Systematic Review and Meta-analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2023",
+   "in_app": false,
+   "literaturangaben": 312,
+   "mit_kennung": 282
+  },
+  {
+   "pmid": "37301370",
+   "doi": "10.1016/j.jshs.2023.06.002",
+   "titel": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: A systematic review with meta-analysis.",
+   "zeitschrift": "J Sport Health Sci",
+   "jahr": "2024",
+   "in_app": true,
+   "literaturangaben": 52,
+   "mit_kennung": 48
+  },
+  {
+   "pmid": "37523092",
+   "doi": "10.1186/s40798-023-00620-5",
+   "titel": "Effects of Drop Sets on Skeletal Muscle Hypertrophy: A Systematic Review and Meta-analysis.",
+   "zeitschrift": "Sports Med Open",
+   "jahr": "2023",
+   "in_app": true,
+   "literaturangaben": 39,
+   "mit_kennung": 34
+  },
+  {
+   "pmid": "37632665",
+   "doi": "10.1007/s40279-023-01896-z",
+   "titel": "Accuracy of Resting Metabolic Rate Prediction Equations in Athletes: A Systematic Review with Meta-analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2023",
+   "in_app": true,
+   "literaturangaben": 104,
+   "mit_kennung": 98
+  },
+  {
+   "pmid": "37640059",
+   "doi": "10.1055/a-2161-4867",
+   "titel": "Olympic Weightlifting Training for Sprint Performance in Athletes: A Systematic Review with Meta-analysis.",
+   "zeitschrift": "Int J Sports Med",
+   "jahr": "2024",
+   "in_app": true,
+   "literaturangaben": 45,
+   "mit_kennung": 33
+  },
+  {
+   "pmid": "37847373",
+   "doi": "10.1007/s40279-023-01943-9",
+   "titel": "Concurrent Strength and Endurance Training: A Systematic Review and Meta-Analysis on the Impact of Sex and Training Status.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2024",
+   "in_app": true,
+   "literaturangaben": 170,
+   "mit_kennung": 161
+  },
+  {
+   "pmid": "37867742",
+   "doi": "10.5114/biolsport.2023.123319",
+   "titel": "Core training and performance: a systematic review with meta-analysis.",
+   "zeitschrift": "Biol Sport",
+   "jahr": "2023",
+   "in_app": true,
+   "literaturangaben": 75,
+   "mit_kennung": 70
+  },
+  {
+   "pmid": "37978338",
+   "doi": "10.1038/s41598-023-46935-x",
+   "titel": "Validity and reliability of \"My Jump app\" to assess vertical jump performance: a meta-analytic review.",
+   "zeitschrift": "Sci Rep",
+   "jahr": "2023",
+   "in_app": false,
+   "literaturangaben": 63,
+   "mit_kennung": 57
+  },
+  {
+   "pmid": "38041768",
+   "doi": "10.1007/s40279-023-01959-1",
+   "titel": "The Effects of Repeated-Sprint Training on Physical Fitness and Physiological Adaptation in Athletes: A Systematic Review and Meta-Analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2024",
+   "in_app": true,
+   "literaturangaben": 67,
+   "mit_kennung": 67
+  },
+  {
+   "pmid": "38162697",
+   "doi": "10.3389/fspor.2023.1269870",
+   "titel": "Risk factors and injury prevention strategies for overuse injuries in adult climbers: a systematic review.",
+   "zeitschrift": "Front Sports Act Living",
+   "jahr": "2023",
+   "in_app": false,
+   "literaturangaben": 67,
+   "mit_kennung": 65
+  },
+  {
+   "pmid": "38165636",
+   "doi": "10.1007/s40279-023-01978-y",
+   "titel": "Effect of Strength Training Programs in Middle- and Long-Distance Runners' Economy at Different Running Speeds: A Systematic Review with Meta-analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2024",
+   "in_app": false,
+   "literaturangaben": 146,
+   "mit_kennung": 140
+  },
+  {
+   "pmid": "38244921",
+   "doi": "10.1016/j.jshs.2024.01.006",
+   "titel": "Foam rolling and stretching do not provide superior acute flexibility and stiffness improvements compared to any other warm-up intervention: A systematic review with meta-analysis.",
+   "zeitschrift": "J Sport Health Sci",
+   "jahr": "2024",
+   "in_app": false,
+   "literaturangaben": 120,
+   "mit_kennung": 107
+  },
+  {
+   "pmid": "38577282",
+   "doi": "10.3389/fpubh.2024.1335311",
+   "titel": "Functional fitness benchmark values for older adults: a systematic review.",
+   "zeitschrift": "Front Public Health",
+   "jahr": "2024",
+   "in_app": false,
+   "literaturangaben": 29,
+   "mit_kennung": 25
+  },
+  {
+   "pmid": "38627351",
+   "doi": "10.1007/s40279-024-02018-z",
+   "titel": "The Effect of Strength Training Methods on Middle-Distance and Long-Distance Runners' Athletic Performance: A Systematic Review with Meta-analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2024",
+   "in_app": false,
+   "literaturangaben": 153,
+   "mit_kennung": 145
+  },
+  {
+   "pmid": "38717713",
+   "doi": "10.1007/s40279-024-02034-z",
+   "titel": "Comparison of Polarized Versus Other Types of Endurance Training Intensity Distribution on Athletes' Endurance Performance: A Systematic Review with Meta-analysis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2024",
+   "in_app": true,
+   "literaturangaben": 120,
+   "mit_kennung": 118
+  },
+  {
+   "pmid": "39048094",
+   "doi": "10.1123/ijspp.2024-0101",
+   "titel": "The Relationship Between the Moderate-Heavy Boundary and Critical Speed in Running.",
+   "zeitschrift": "Int J Sports Physiol Perform",
+   "jahr": "2024",
+   "in_app": false,
+   "literaturangaben": 130,
+   "mit_kennung": 124
+  },
+  {
+   "pmid": "39076925",
+   "doi": "10.31083/j.rcm2307225",
+   "titel": "Application and Measurement Properties of the Talk Test in Cardiopulmonary Patients: A Systematic Review.",
+   "zeitschrift": "Rev Cardiovasc Med",
+   "jahr": "2022",
+   "in_app": false,
+   "literaturangaben": 45,
+   "mit_kennung": 35
+  },
+  {
+   "pmid": "39129754",
+   "doi": "10.3389/fphys.2024.1406518",
+   "titel": "The methodology of resistance training is crucial for improving short-medium distance front crawl performance in competitive swimmers: a systematic review and meta-analysis.",
+   "zeitschrift": "Front Physiol",
+   "jahr": "2024",
+   "in_app": true,
+   "literaturangaben": 57,
+   "mit_kennung": 47
+  },
+  {
+   "pmid": "39156827",
+   "doi": "10.3389/fphys.2024.1415887",
+   "titel": "Influence of protocol variables on outcomes of the star excursion balance test group (SEBT, mSEBT, YBT-LQ) in healthy individuals: a systematic review.",
+   "zeitschrift": "Front Physiol",
+   "jahr": "2024",
+   "in_app": false,
+   "literaturangaben": 41,
+   "mit_kennung": 40
+  },
+  {
+   "pmid": "39333341",
+   "doi": "10.1186/s40798-024-00771-z",
+   "titel": "What do we Know about Complex-Contrast Training? A Systematic Scoping Review.",
+   "zeitschrift": "Sports Med Open",
+   "jahr": "2024",
+   "in_app": false,
+   "literaturangaben": 101,
+   "mit_kennung": 94
+  },
+  {
+   "pmid": "39392558",
+   "doi": "10.1186/s40798-024-00777-7",
+   "titel": "The Longitudinal Effects of Resisted and Assisted Sprint Training on Sprint Kinematics, Acceleration, and Maximum Velocity: A Systematic Review and Meta-analysis.",
+   "zeitschrift": "Sports Med Open",
+   "jahr": "2024",
+   "in_app": false,
+   "literaturangaben": 63,
+   "mit_kennung": 48
+  },
+  {
+   "pmid": "39401870",
+   "doi": "10.1136/bjsports-2024-108110",
+   "titel": "Best practice guide for patellofemoral pain based on synthesis of a systematic review, the patient voice and expert clinical reasoning.",
+   "zeitschrift": "Br J Sports Med",
+   "jahr": "2024",
+   "in_app": false,
+   "literaturangaben": 41,
+   "mit_kennung": 39
+  },
+  {
+   "pmid": "39520628",
+   "doi": "10.1186/s40798-024-00785-7",
+   "titel": "The Effect of Specific Strength Training on Throwing Velocity in Overarm Throwing: A Systematic Review.",
+   "zeitschrift": "Sports Med Open",
+   "jahr": "2024",
+   "in_app": true,
+   "literaturangaben": 40,
+   "mit_kennung": 29
+  },
+  {
+   "pmid": "39647778",
+   "doi": "10.1016/j.jshs.2024.101014",
+   "titel": "International norms for adult handgrip strength: A systematic review of data on 2.4 million adults aged 20 to 100+ years from 69 countries and regions.",
+   "zeitschrift": "J Sport Health Sci",
+   "jahr": "2025",
+   "in_app": true,
+   "literaturangaben": 92,
+   "mit_kennung": 79
+  },
+  {
+   "pmid": "39903375",
+   "doi": "10.1007/s40279-025-02176-8",
+   "titel": "Superset Versus Traditional Resistance Training Prescriptions: A Systematic Review and Meta-analysis Exploring Acute and Chronic Effects on Mechanical, Metabolic, and Perceptual Variables.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2025",
+   "in_app": true,
+   "literaturangaben": 85,
+   "mit_kennung": 82
+  },
+  {
+   "pmid": "40134905",
+   "doi": "10.3389/fspor.2025.1520914",
+   "titel": "Field-based tests for determining critical speed among runners and its practical application: a systematic review.",
+   "zeitschrift": "Front Sports Act Living",
+   "jahr": "2025",
+   "in_app": false,
+   "literaturangaben": 58,
+   "mit_kennung": 58
+  },
+  {
+   "pmid": "40220211",
+   "doi": "10.1007/s40279-025-02188-4",
+   "titel": "Assessment of Aerobic Fitness and Repeated Sprint Ability in Elite Male Soccer: A Systematic Review of Test Protocols Used in Practice and Research.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2025",
+   "in_app": false,
+   "literaturangaben": 201,
+   "mit_kennung": 191
+  },
+  {
+   "pmid": "40325684",
+   "doi": "10.1016/j.jbmt.2024.12.032",
+   "titel": "Effects of resisted sled training on sprint performance in team sports. A systematic review and meta-analysis.",
+   "zeitschrift": "J Bodyw Mov Ther",
+   "jahr": "2025",
+   "in_app": false,
+   "literaturangaben": 0,
+   "mit_kennung": 0
+  },
+  {
+   "pmid": "40332702",
+   "doi": "10.1186/s40798-025-00842-9",
+   "titel": "Effects of Different Training Methods on Open-Skill and Closed-Skill Agility in Basketball Players: A Systematic Review and Meta-Analysis.",
+   "zeitschrift": "Sports Med Open",
+   "jahr": "2025",
+   "in_app": false,
+   "literaturangaben": 87,
+   "mit_kennung": 70
+  },
+  {
+   "pmid": "40415789",
+   "doi": "10.3389/fphys.2025.1576676",
+   "titel": "Effects of high-intensity interval training on aerobic and anaerobic capacity in olympic combat sports: a systematic review and meta-analysis.",
+   "zeitschrift": "Front Physiol",
+   "jahr": "2025",
+   "in_app": false,
+   "literaturangaben": 50,
+   "mit_kennung": 46
+  },
+  {
+   "pmid": "40510458",
+   "doi": "10.1136/bmjsem-2024-002389",
+   "titel": "Lower extremity functional performance tests and their measurement properties in athletes: a systematic review and narrative synthesis.",
+   "zeitschrift": "BMJ Open Sport Exerc Med",
+   "jahr": "2025",
+   "in_app": false,
+   "literaturangaben": 96,
+   "mit_kennung": 95
+  },
+  {
+   "pmid": "40632222",
+   "doi": "10.1007/s00421-025-05883-2",
+   "titel": "Heavy strength training effects on physiological determinants of endurance cyclist performance: a systematic review with meta-analysis.",
+   "zeitschrift": "Eur J Appl Physiol",
+   "jahr": "2026",
+   "in_app": true,
+   "literaturangaben": 147,
+   "mit_kennung": 141
+  },
+  {
+   "pmid": "40827942",
+   "doi": "10.1111/sms.70119",
+   "titel": "The Copenhagen Adduction Exercise Effect on Sport Performance and Injury Prevention: A Systematic Review With Meta-Analysis.",
+   "zeitschrift": "Scand J Med Sci Sports",
+   "jahr": "2025",
+   "in_app": false,
+   "literaturangaben": 55,
+   "mit_kennung": 55
+  },
+  {
+   "pmid": "40887564",
+   "doi": "10.1007/s40279-025-02251-0",
+   "titel": "Benchmarking the Physical Performance Qualities in Women's Football: A Systematic Review and Meta-analysis Across the Performance Scale.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 347,
+   "mit_kennung": 294
+  },
+  {
+   "pmid": "40933322",
+   "doi": "10.52082/jssm.2025.543",
+   "titel": "Impact of Potential Moderating Factors on Absolute Test-Retest Reliability of Grip Strength Measurements in Healthy Populations: A Systematic Review with Meta-Analysis.",
+   "zeitschrift": "J Sports Sci Med",
+   "jahr": "2025",
+   "in_app": false,
+   "literaturangaben": 73,
+   "mit_kennung": 73
+  },
+  {
+   "pmid": "41027267",
+   "doi": "10.1016/j.archger.2025.106026",
+   "titel": "Normative reference values for the six-minute walk test in older adults: A systematic review and meta-analysis.",
+   "zeitschrift": "Arch Gerontol Geriatr",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 93,
+   "mit_kennung": 87
+  },
+  {
+   "pmid": "41160240",
+   "doi": "10.1007/s40279-025-02337-9",
+   "titel": "Correction: Benchmarking the Physical Performance Qualities in Women's Football: A Systematic Review and Meta-analysis Across the Performance Scale.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 0,
+   "mit_kennung": 0
+  },
+  {
+   "pmid": "41196455",
+   "doi": "10.1186/s40798-025-00909-7",
+   "titel": "Strategies to Augment the Cardiovascular System and Acutely Enhance Exercise Performance in Individuals with Spinal Cord Injury: A Systematic Scoping Review.",
+   "zeitschrift": "Sports Med Open",
+   "jahr": "2025",
+   "in_app": false,
+   "literaturangaben": 161,
+   "mit_kennung": 158
+  },
+  {
+   "pmid": "41384249",
+   "doi": "10.3389/fphys.2025.1711992",
+   "titel": "Effects of resisted sprint training on sprint, jump, and change-of-direction performance in athletes: a systematic review and meta-analysis.",
+   "zeitschrift": "Front Physiol",
+   "jahr": "2025",
+   "in_app": true,
+   "literaturangaben": 66,
+   "mit_kennung": 64
+  },
+  {
+   "pmid": "41625863",
+   "doi": "10.7759/cureus.100463",
+   "titel": "The Impact of the FIFA 11+ Injury Prevention Program on Injury Incidence in Football Athletes: A Systematic Review of Randomized Controlled Trials.",
+   "zeitschrift": "Cureus",
+   "jahr": "2025",
+   "in_app": false,
+   "literaturangaben": 21,
+   "mit_kennung": 20
+  },
+  {
+   "pmid": "41710443",
+   "doi": "10.52082/jssm.2026.84",
+   "titel": "Optimizing Agility Training in Team Sport Players-The Role of Perception- Action Coupling: A Systematic Review with Multi-Level Meta-Analysis.",
+   "zeitschrift": "J Sports Sci Med",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 89,
+   "mit_kennung": 88
+  },
+  {
+   "pmid": "41718208",
+   "doi": "10.3390/jfmk11010080",
+   "titel": "Effects of Advanced Resistance Training Systems on Muscle Hypertrophy and Strength in Recreationally Trained Adults: A Systematic Review and Meta-Analysis.",
+   "zeitschrift": "J Funct Morphol Kinesiol",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 70,
+   "mit_kennung": 68
+  },
+  {
+   "pmid": "41724878",
+   "doi": "10.1186/s40798-026-00984-4",
+   "titel": "Upper Extremity Return to Sport Functional Testing: A Systematic Review.",
+   "zeitschrift": "Sports Med Open",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 73,
+   "mit_kennung": 72
+  },
+  {
+   "pmid": "41762427",
+   "doi": "10.1007/s40279-026-02401-y",
+   "titel": "Maximizing Adaptations in Concurrent Training: An Umbrella Review of Meta-analyses.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2026",
+   "in_app": true,
+   "literaturangaben": 193,
+   "mit_kennung": 193
+  },
+  {
+   "pmid": "41851593",
+   "doi": "10.1007/s40279-026-02404-9",
+   "titel": "Return-to-Play Criteria Following Lower Limb Muscle Injuries in Soccer: A Systematic Review with Evidence Synthesis.",
+   "zeitschrift": "Sports Med",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 194,
+   "mit_kennung": 191
+  },
+  {
+   "pmid": "41896967",
+   "doi": "10.1186/s13102-026-01616-w",
+   "titel": "Validity and agreement of the 30-15 Intermittent Fitness Test for estimating aerobic and performance-related parameters: a systematic review and meta-analysis.",
+   "zeitschrift": "BMC Sports Sci Med Rehabil",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 39,
+   "mit_kennung": 35
+  },
+  {
+   "pmid": "41900503",
+   "doi": "10.3390/jfmk11010095",
+   "titel": "Relationship and Training Effects of Horizontal Multi-Step Jumps on Sprint Performance: A Systematic Review.",
+   "zeitschrift": "J Funct Morphol Kinesiol",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 32,
+   "mit_kennung": 27
+  },
+  {
+   "pmid": "41940023",
+   "doi": "10.3389/fphys.2026.1770925",
+   "titel": "Effects of respiratory muscle training on swimming performance, respiratory muscle function, and pulmonary function of competitive swimmers: a systematic review and meta-analysis.",
+   "zeitschrift": "Front Physiol",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 45,
+   "mit_kennung": 41
+  },
+  {
+   "pmid": "42479066",
+   "doi": "10.1007/s00421-026-06356-w",
+   "titel": "The 3-min all-out test in cycling: a systematic review and meta-analysis on its reliability and validity.",
+   "zeitschrift": "Eur J Appl Physiol",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 92,
+   "mit_kennung": 91
+  },
+  {
+   "pmid": "42647354",
+   "doi": "10.3390/jfmk11030313",
+   "titel": "Position-Specific Differences in Physical Fitness Characteristics Among Adult Male Rugby Players-Systematic Review.",
+   "zeitschrift": "J Funct Morphol Kinesiol",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 48,
+   "mit_kennung": 47
+  },
+  {
+   "pmid": "42783648",
+   "doi": "10.3390/jfmk11030354",
+   "titel": "Effects of Task Constraint Manipulation on Physical, Physiological and Technical-Tactical Demands of Small-Sided Games in Soccer: A Systematic Review.",
+   "zeitschrift": "J Funct Morphol Kinesiol",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 45,
+   "mit_kennung": 45
+  },
+  {
+   "pmid": "42783664",
+   "doi": "10.3390/jfmk11030370",
+   "titel": "Effects of Different Paired-Set Configurations and Rest Intervals on Acute Volume Load, Repetitions, and Training Efficiency: A Systematic Review.",
+   "zeitschrift": "J Funct Morphol Kinesiol",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 55,
+   "mit_kennung": 49
+  },
+  {
+   "pmid": "42784391",
+   "doi": "10.3390/sports14090395",
+   "titel": "Exploratory Analyses of Distance, Load, and Reported Training Surface as Potential Moderators of Resisted Sled Sprint Training: A Systematic Review and Meta-Analysis.",
+   "zeitschrift": "Sports (Basel)",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 61,
+   "mit_kennung": 59
+  },
+  {
+   "pmid": "43083391",
+   "doi": "10.3390/sports14110523",
+   "titel": "Physical Demands in Policing: A Systematic Review of Obstacle Course-Based Assessments.",
+   "zeitschrift": "Sports (Basel)",
+   "jahr": "2026",
+   "in_app": false,
+   "literaturangaben": 105,
+   "mit_kennung": 93
+  }
+ ],
+ "ohne_kennung": {
+  "app": [
+   {
+    "zitat": "Sánchez-Medina L, González-Badillo JJ (2011). Velocity loss as an indicator of neuromuscular fatigue during resistance training. Medicine & Science in Sports & Exercise 43(9): 1725–1734.",
+    "stelle": "src/data/barPathValidation.ts:38"
+   },
+   {
+    "zitat": "Hartley R, Zisserman A (2004). Multiple View Geometry in Computer Vision, 2. Auflage. Cambridge University Press (affine Kamera, Abbildung von Kreisen).",
+    "stelle": "src/data/barPathValidation.ts:62"
+   },
+   {
+    "zitat": "Riegel PS (1981). Athletic Records and Human Endurance. American Scientist 69(3): 285–290.",
+    "stelle": "src/data/paceRules.ts:50"
+   },
+   {
+    "zitat": "Haff GG, Triplett NT (Hrsg.) (2016). Essentials of Strength Training and Conditioning, 4. Aufl. NSCA, Human Kinetics. Kapitel «Program Design for Resistance Training»: 2-für-2-Regel.",
+    "stelle": "src/data/progressionRules.ts:29"
+   },
+   {
+    "zitat": "Epley (1985); Gültigkeitsgrenze: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
+    "stelle": "src/domain/formulaRegistry.ts:38"
+   },
+   {
+    "zitat": "Cooper (1968), JAMA 203(3):201–204; Léger, Mercier, Gadoury & Lambert (1988), J Sports Sci 6(2):93–101",
+    "stelle": "src/domain/formulaRegistry.ts:45"
+   },
+   {
+    "zitat": "Sayers et al. (1999)",
+    "stelle": "src/domain/formulaRegistry.ts:52"
+   },
+   {
+    "zitat": "Allen & Coggan — Trainingsmethodik mit Leistungsmessung; Prüfung: Borszcz et al. (2018), Int J Sports Med 39(10):737–742",
+    "stelle": "src/domain/formulaRegistry.ts:66"
+   },
+   {
+    "zitat": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) für Protein",
+    "stelle": "src/domain/formulaRegistry.ts:131"
+   },
+   {
+    "zitat": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels\\",
+    "stelle": "src/domain/formulaRegistry.ts:145"
+   },
+   {
+    "zitat": "Banister et al. (1975), A systems model of training for athletic performance; Grenzen: Hellard et al. (2006), J Sports Sci 24(5):509–520",
+    "stelle": "src/domain/formulaRegistry.ts:159"
+   },
+   {
+    "zitat": "Thomas et al. (2016); Jeukendrup (2014)",
+    "stelle": "src/domain/formulaRegistry.ts:201"
+   },
+   {
+    "zitat": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement",
+    "stelle": "src/domain/formulaRegistry.ts:208"
+   },
+   {
+    "zitat": "Task Force of the ESC and NASPE (1996); Plews et al. (2013)",
+    "stelle": "src/domain/formulaRegistry.ts:215"
+   },
+   {
+    "zitat": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15",
+    "stelle": "src/domain/formulaRegistry.ts:236"
+   },
+   {
+    "zitat": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115",
+    "stelle": "src/domain/formulaRegistry.ts:243"
+   },
+   {
+    "zitat": "Kritik: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
+    "stelle": "src/domain/formulaRegistry.ts:250"
+   },
+   {
+    "zitat": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365",
+    "stelle": "src/domain/formulaRegistry.ts:264"
+   },
+   {
+    "zitat": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130",
+    "stelle": "src/domain/formulaRegistry.ts:271"
+   },
+   {
+    "zitat": "Monod & Scherrer (1965); Galbraith et al. (2014); Pettitt, Jamnick & Clark (2012)",
+    "stelle": "src/domain/formulaRegistry.ts:307"
+   },
+   {
+    "zitat": "Monod & Scherrer (1965); Pettitt, Jamnick & Clark (2012); Galbraith et al. (2014); Busso et al. (2024)",
+    "stelle": "src/domain/formulaRegistry.ts:314"
+   },
+   {
+    "zitat": "Galbraith et al. (2014)",
+    "stelle": "src/domain/formulaRegistry.ts:321"
+   },
+   {
+    "zitat": "Dabonneville et al. (2003); Berthon et al. (1997)",
+    "stelle": "src/domain/formulaRegistry.ts:328"
+   },
+   {
+    "zitat": "Buchheit (2008); Prüfung der Gültigkeit: Cheng et al. (2025)",
+    "stelle": "src/domain/formulaRegistry.ts:335"
+   },
+   {
+    "zitat": "Ruffier (1950)",
+    "stelle": "src/domain/formulaRegistry.ts:342"
+   },
+   {
+    "zitat": "Dickson (1950); Sartor et al. (2016)",
+    "stelle": "src/domain/formulaRegistry.ts:349"
+   },
+   {
+    "zitat": "Margaria, Aghemo & Rovelli (1966); Kalamen (1968); Huskey et al. (1989)",
+    "stelle": "src/domain/formulaRegistry.ts:356"
+   },
+   {
+    "zitat": "Young (1995); Bosco, Luhtanen & Komi (1983); Markwick et al. (2015)",
+    "stelle": "src/domain/formulaRegistry.ts:363"
+   },
+   {
+    "zitat": "Bosco, Luhtanen & Komi (1983)",
+    "stelle": "src/domain/formulaRegistry.ts:370"
+   },
+   {
+    "zitat": "Samozino et al. (2008, 2014)",
+    "stelle": "src/domain/formulaRegistry.ts:377"
+   },
+   {
+    "zitat": "Sandford et al. (2019, 2021)",
+    "stelle": "src/domain/formulaRegistry.ts:384"
+   },
+   {
+    "zitat": "McGuigan et al. (2006)",
+    "stelle": "src/domain/formulaRegistry.ts:391"
+   },
+   {
+    "zitat": "Hunter et al. (2024); Poole et al. (2016)",
+    "stelle": "src/domain/formulaRegistry.ts:398"
+   }
+  ],
+  "register": {
+   "docs/forschung/dauer/dauer.json": [
+    "ATP 7-22.01 Holistic Health and Fitness Testing (Stand 1.10.2020, Vorgängertest ACFT)",
+    "Concurrent validity and reliability of a single short all-out cycle test for the determination of maximal power output in physically active male and female adults (angenommenes Manuskript)",
+    "IPF Technical Rules Book, gültig ab 1.3.2026",
+    "Margaria-Kalamen Power Test (private Testseite, kein Originalprotokoll)",
+    "Submaximal Talk Test for VT1 Protocol"
+   ],
+   "docs/forschung/formeln/formeln.json": [
+    "2017-2020 Female Sinclair Coefficients",
+    "Female / Male Sinclair Coefficients (2021-2024), Tabellenblätter",
+    "Normalizing the performances of athletes in Olympic weightlifting",
+    "Poundage chart, in: Boyd Epley Workout",
+    "Reliability (A New View of Statistics), precision.html und relycalc.html",
+    "Sinclair Calculator",
+    "Sinclair coefficient (Lexikonartikel)",
+    "The role of starting knee angle in squat jump force-velocity profiles: interactions with subjects’ strength levels and imputed push-off distance",
+    "Total Sinclair 2021-2024 / Femmes (und / Hommes)",
+    "Ultra-Short-Term Heart Rate Variability Indexes at Rest and Post-Exercise in Athletes: Evaluating the Agreement with Accepted Recommendations",
+    "Watts Calculator"
+   ],
+   "docs/forschung/messfehler/messfehler.json": [
+    "Ballweg J u. a. Reliability of the talk test as a surrogate of ventilatory and respiratory compensation thresholds. J Sports Sci Med 2013",
+    "Beckham GK et al. The reliability of the seated medicine ball throw for distance. J Phys Act Res 2019",
+    "Calabrese et al. 2026, Sport Sci Health, Kickboxing Progressive Maximal Punch Test",
+    "Cohen M et al. (2002). Reliability and validity of the Bosco mechanical power jump test. Med Sci Sports Exerc (Kongressbeitrag)",
+    "Deuchrass et al. 2019, The 1.2 km shuttle run test: Reliability and comparison with the Yo-Yo IR1 in young elite rugby union players (Lincoln University Research Archive)",
+    "Dissertation/Thesis: reliability of 10 km treadmill time trial (Univ. Cape Town)",
+    "Dunn et al. 2019, Translational Sports Medicine, 3-Minuten-Schlagprotokoll mit Punch Integrator",
+    "Franchini E, Miarka B, Matheus L, Del Vecchio FB. Endurance in judogi grip strength tests: comparison between elite and non-elite judo players. Arch Budo 2011",
+    "Karimi 2016, Int J Wrestl Sci 6:34–8, Validity of SJFT in Iranian male wrestlers",
+    "Karsten B et al. 2014, Zuverlässigkeit/Gültigkeit von CP-Feldtests (Repositoriumsfassung)",
+    "Karsten et al. 2014/2015, reliability and validity of critical power testing in the field",
+    "Negrete RJ et al. J Strength Cond Res 2010 (Timed Push-up, Modified Pull-up)",
+    "Penry et al. 2011, Validity and reliability analysis of Cooper's 12-minute run and the multistage shuttle run in healthy adults, J Strength Cond Res (PubMed 20647946)",
+    "Seo DI et al. 2012, J Sports Sci Med: Reliability of the one-repetition maximum test based on muscle group and gender",
+    "Smith TB, Hopkins WG. Measures of rowing performance. Sports Med 2012",
+    "Trul-Kreuze IA et al. Steep ramp test, Eur J Appl Physiol 2026",
+    "Van Dam et al. J Strength Cond Res 2026 (Bewerter-Zuverlässigkeit HRPU)"
+   ],
+   "docs/forschung/referenzdb/teil-inventur.json": [
+    "Chronojump",
+    "Dexie.js",
+    "FitTrackee",
+    "Gadgetbridge",
+    "Garmin FIT JavaScript SDK",
+    "Garmin FIT Python SDK",
+    "GoldenCheetah",
+    "HeartPy",
+    "Laurie on Tracking",
+    "NeuroKit2",
+    "OpenLifter",
+    "OpenSplitTime",
+    "OpenTracks",
+    "Polar BLE SDK",
+    "Race Horology",
+    "Workbox",
+    "fitdecode",
+    "gpxpy",
+    "js-lenex",
+    "kloppy",
+    "pyHRV",
+    "pyrox-client",
+    "pytrainer"
+   ],
+   "docs/forschung/referenzdb/teil-kern.json": [
+    "CHDR1514: Laktat und Leistung bei trainierten Radfahrern",
+    "OpenPowerlifting"
+   ],
+   "docs/forschung/referenzdb/teil-quellen.json": [
+    "Concept2 Logbook Rankings",
+    "HYROX Results",
+    "Metrica Sports Sample Data",
+    "NeuromecHAHNics Counter-Movement-Jump",
+    "OWLCMS 4",
+    "OpenWeightlifting",
+    "SJSU D1 Swim Dataset (SwimmerVision)",
+    "StatsBomb Open Data (Hudl)",
+    "Tennis Match Charting Project",
+    "World Aquatics Rankings",
+    "World Athletics Top Lists"
+   ],
+   "docs/forschung/referenzdb/teil-suche-ausdauer.json": [
+    "NHANES Cardiovascular Fitness (CVX) 1999–2004",
+    "NHANES National Youth Fitness Survey 2012, Cardiorespiratory Endurance (Y_CEX)",
+    "Pace Notes",
+    "Reference standards for power at fixed and individual anaerobic lactate thresholds for cycle ergometry (KiGGS und DEGS)",
+    "VO2max und Laktatschwelle bei 495 Läufern und 393 Radsportlern"
+   ],
+   "docs/forschung/referenzdb/teil-suche-kraft.json": [
+    "CMJ und 10–5-Sprünge, Gaelic Football U14–U16",
+    "NHANES Muscle Strength (Griffkraft) 2011–2014",
+    "NNYFS 2012: Plank, modifizierter Klimmzug, Griffkraft"
+   ],
+   "docs/forschung/referenzdb/verzeichnis-bewegung.json": [
+    "Admidio",
+    "BJJ Graph",
+    "BoxingClock über F-Droid",
+    "Clubnetz",
+    "Dojo",
+    "DrawTactics",
+    "Easy Gym Timer",
+    "FineDiving",
+    "Fit3D",
+    "Grappling Position ML",
+    "Hitobito",
+    "Intervals.icu Workout Builder",
+    "Ipponboard",
+    "Judo Stats",
+    "JudoShiai",
+    "Kinovea",
+    "Liftosaur",
+    "MMAction2",
+    "MMPose",
+    "MediaPipe",
+    "ONNX Runtime",
+    "Open Exercise Catalogue",
+    "Open Food Facts JS SDK",
+    "Open Sports Scheduling Standard",
+    "Open Workout",
+    "OpenAthlete",
+    "PhysTimer",
+    "PsychoPy",
+    "React Aria Live Announcer",
+    "Single-Sensor Boxing Dataset",
+    "TensorFlow.js Models",
+    "Training Timer von plinkr",
+    "Workout Converter",
+    "a11y-dialog",
+    "brackets-manager.js",
+    "exercemus/exercises",
+    "free-exercise-db",
+    "hasaneyldrm/exercises-dataset",
+    "open-rehab-exercises",
+    "wger (öffentliche API)",
+    "wrkout/exercises.json"
+   ],
+   "docs/forschung/referenzdb/verzeichnis.json": [
+    "CHDR1514: Laktat und Leistung bei trainierten Radfahrern",
+    "CMJ und 10–5-Sprünge, Gaelic Football U14–U16",
+    "Chronojump",
+    "Concept2 Logbook Rankings",
+    "Dexie.js",
+    "FitTrackee",
+    "Gadgetbridge",
+    "Garmin FIT JavaScript SDK",
+    "Garmin FIT Python SDK",
+    "GoldenCheetah",
+    "HYROX Results",
+    "HeartPy",
+    "Laurie on Tracking",
+    "Metrica Sports Sample Data",
+    "NHANES Cardiovascular Fitness (CVX) 1999–2004",
+    "NHANES Muscle Strength (Griffkraft) 2011–2014",
+    "NHANES National Youth Fitness Survey 2012, Cardiorespiratory Endurance (Y_CEX)",
+    "NNYFS 2012: Plank, modifizierter Klimmzug, Griffkraft",
+    "NeuroKit2",
+    "NeuromecHAHNics Counter-Movement-Jump",
+    "OWLCMS 4",
+    "OpenLifter",
+    "OpenPowerlifting",
+    "OpenSplitTime",
+    "OpenTracks",
+    "OpenWeightlifting",
+    "Pace Notes",
+    "Polar BLE SDK",
+    "Race Horology",
+    "Reference standards for power at fixed and individual anaerobic lactate thresholds for cycle ergometry (KiGGS und DEGS)",
+    "SJSU D1 Swim Dataset (SwimmerVision)",
+    "StatsBomb Open Data (Hudl)",
+    "Tennis Match Charting Project",
+    "VO2max und Laktatschwelle bei 495 Läufern und 393 Radsportlern",
+    "Workbox",
+    "World Aquatics Rankings",
+    "World Athletics Top Lists",
+    "fitdecode",
+    "gpxpy",
+    "js-lenex",
+    "kloppy",
+    "pyHRV",
+    "pyrox-client",
+    "pytrainer"
+   ],
+   "docs/forschung/schwellen/schwellen.json": [
+    "Aerobic Short or Long High Intensity Interval Training",
+    "Appendix: Critical Values for Dixon's Q-Test (Lehrbuch, LibreTexts, nach Rorabacher 1991, doi 10.1021/ac00002a010)",
+    "Army Fitness Test (amtliche Seite)",
+    "Autonomic Responses of Amateur Child Athletes to Aerobic Exercise Test",
+    "Easy Run Training: Jack Daniels’ E Pace & Heart Rate Zones",
+    "Effects of Neuroathletic Training on Judokas",
+    "Female Sinclair Coefficients (2021-2024)",
+    "Female Sinclair Coefficients (2025-2028)",
+    "HYROX Singles Rulebook Season 26/27",
+    "Human energy requirements (FAO/WHO/UNU)",
+    "IPF Technical Rules Book, Version 3 (gültig ab 01.03.2026)",
+    "Inspiratory Muscle Training in Elite Freestyle Female Wrestling Athletes",
+    "Male Sinclair Coefficients (2021-2024)",
+    "Male Sinclair Coefficients (2025-2028)",
+    "Recovery Kinetics After Different Sprint Training Protocols",
+    "Sinclair Formula (Zyklus 2021–2024)",
+    "Sinclair calculator",
+    "Sports2D, Config_demo.toml",
+    "The Sinclair Coefficients for the Olympiad January 1, 2017 to December 31, 2020",
+    "Ultra-short-term heart rate variability indexes at rest and post-exercise in athletes: evaluating the agreement with accepted recommendations",
+    "Validation of the Drillis & Contini correlation model in current anthropometric data",
+    "ltqnorm.h (Implementierung nach Acklam), Debian-Quellpaket imms"
+   ],
+   "docs/forschung/welle2/abgleich-zweitrecherche-a.json": [
+    "Comparison between player specialization, anthropometric and jumping ability in top-level volleyball players. Med Sport 2008;61(1):24-43",
+    "Franchini u. a. 2011, Judogi-Griffausdauer zweier Leistungsgruppen, Arch Budo 7(1)",
+    "HYROX-Regelwerk des Betreibers",
+    "Normative data for hop tests in high school and collegiate basketball and soccer players. Int J Sports Phys Ther 2014",
+    "TestMi Test Library, Eintrag 4 × 10 m (Anbieterseite)",
+    "UKK-Institut: Testi: Muunneltu punnerrus (Testanleitung, Stand 7.1.2025)"
+   ],
+   "docs/forschung/welle2/abgleich-zweitrecherche-b.json": [
+    "About the race",
+    "An Investigation of the Sled Push Exercise: Quantification of Work, Kinematics, and Related Physical Characteristics",
+    "Are plyometric push-ups a reliable power assessment tool? (Poster 11)",
+    "Army Fitness Test (Übungsbeschreibungen)",
+    "Army Fitness Test Score Tables (HQDA EXORD 218-25, Annex B), genehmigt 1.5.2025, gültig ab 1.6.2025",
+    "Army Fitness Test Score Tables, gültig ab 1.6.2025 (Fassung genehmigt 15.5.2025)",
+    "Baseline Soldier Physical Readiness Requirements Study",
+    "Bear Complex (Benchmark-WOD)",
+    "CIOR-Seite (US Army Reserve)",
+    "Championship battle heats up as Algeria and Norway excel in obstacle run",
+    "Changes in blood lactate concentrations during different treadmill exercise test protocols",
+    "Concept2 Logbook, RowErg 1000 m, 2026",
+    "Concept2 Logbook, RowErg 2000 m, 2026",
+    "Concept2 Logbook, RowErg 500 m, 2025",
+    "Concept2 Logbook, SkiErg 1000 m, 2025 (beide Adressen)",
+    "Consistency of the talk test for exercise prescription",
+    "Determinant factors of pull-up performance in trained athletes",
+    "El tocado con fondo en la esgrima de alto nivel: estudio biomecánico del fondo en competición (Dissertation; das ist der Eintrag oa.upm.es/1623)",
+    "Endurance in judogi grip strength tests: comparison between elite and non-elite judo players",
+    "Extended arm hang test",
+    "ForceDecks Test Protocol: Plyometric Push-Up",
+    "HYROX Single Rulebook 2023/24",
+    "HYROX Single Rulebook 2025/26",
+    "HYROX Single Rulebook 2025/26 (Farmers Carry)",
+    "HYROX Singles Rulebook 2026/27 (Kopie eines Landesablegers)",
+    "HumanTrak Test Protocol: Single Leg Pistol Squat",
+    "IJRU Rule Book, Competition Manual, Version 1.1.0",
+    "Marine Corps Physical Fitness and Combat Fitness Tests (MCO 6100.13A, Änderung 4)",
+    "Monitoring and evaluating fitness levels",
+    "Motor Skills Assessment of Canadian School Boys and Girls Aged 6 to 12 Years Old (Testmanual)",
+    "Muskelaktivering vid chin-ups med pronerat respektive supinerat underarmsgrepp hos unga friska män",
+    "NHANES National Youth Fitness Survey 2012: Modified Pull-Up (Y_MPX) Data Documentation, Codebook, and Frequencies",
+    "NNYFS Modified Pull-up Procedures Manual",
+    "Results, 2024 World Triathlon Age-Group Championships Torremolinos",
+    "Rulebooks | HYROX",
+    "Single-Leg Wall Sit Test (Herkunftsseite der Tabelle)",
+    "Special Olympics British Columbia – Functional Testing Manual (April 2022)",
+    "The Cindy Workout",
+    "The Reliability of 1- and 3RM Tests of Unilateral Strength in Trained and Untrained Men and Women",
+    "The age-related decline in Olympic distance triathlon performance differs between males and females",
+    "Yokohama 2024 Age Group Sprint Official Results",
+    "nflverse data dictionary (Felder forty, shuttle)",
+    "国家学生体质健康标准 (Punktetabellen, Sportabteilung Tongji)"
+   ],
+   "docs/forschung/welle2/gruppe-b.json": [
+    "(ohne Titel)",
+    "3 Repetition Maximum Deadlift (MDL)",
+    "Cardiometabolic and Muscular Fatigue Responses to Different CrossFit® Workouts",
+    "London Marathon Data (Zenodo, Ergebnisse 2018-2023)",
+    "Measures of Muscular Strength in U.S. Children and Adolescents, 2012 (NCHS Data Brief 139)",
+    "National Testing Protocols, Version 2014.D (Cycling Canada)",
+    "Norms for the 5-Minute Run Test for College Men and Women",
+    "OpenPowerlifting – Wettkampfdaten, Stand 19.12.2026 (eigene Auswertung)",
+    "Pace Notes marathon race results corpus (5 km splits)",
+    "Reliability and Validity of Physiological Data Obtained Within a Cycle-Run Transition Test in Age-Group Triathletes",
+    "Приказ Минспорта России от 22.11.2022 N 1055 (Föderaler Standard der Sportausbildung Boxen)",
+    "体育专项考试方法与评分标准（2023版）, Abschnitt Ringen/Judo (Aufnahmeprüfung Sporttraining)"
+   ],
+   "docs/forschung/welle2/paketfehler.json": [
+    "(ohne Titel)"
+   ],
+   "docs/forschung/welle2/varianten.json": [
+    "C21 Fundstellen R06/R07 (Dossier)",
+    "Centeno Prada RA (2013). Valores de referencia para saltos en plataforma dinamométrica en una población de deportistas andaluces. Dissertation UPO",
+    "Cohen M et al. (2002). Reliability and validity of the Bosco mechanical power jump test. Med Sci Sports Exerc (Kongressbeitrag)",
+    "DTIC: NHRC-Bericht ADA554498 und NPS-Arbeit ADA607887 (Klimmzüge Marine Corps, Frauen)",
+    "Ervin RB, Wang CY, Fryar CD, Miller IM, Ogden CL. Measures of muscular strength in U.S. children and adolescents, 2012. NCHS Data Brief No. 139, 2013",
+    "Ervin RB, Wang CY, Fryar CD, Miller IM, Ogden CL. Measures of muscular strength in U.S. children and adolescents, 2012. NCHS Data Brief No. 139, 2013; Protokoll: NNYFS Modified Pull-up Procedures Manu",
+    "Greenberg EM et al. (2020). Height normalized hop distances in healthy youth athletes",
+    "Harper D, Hobbs S, Moore J (2011). The 10 to 5 repeated jump test. BASES Student Conference",
+    "Jandová S et al. (2018). Take-off efficiency … Bosco test. Human Movement",
+    "Japan Sports Agency, Survey on Physical Strength and Athletic Ability, Haushaltsjahr 2025 (体力・運動能力調査 令和7年度), Tab. 1-1, e-Stat statInfId=000040514896, veröffentlicht 2026-10-11; Protokoll: 新体力テスト実施要項, ",
+    "Joussellin: Le test de Ruffier, improprement appelé test de Ruffier-Dickson. Médecins du sport 2007",
+    "Kaur J et al. (2026). Establishing Normative Values for Single Leg Hop Test in School-going Children Aged 8-15 years. JCDR",
+    "Lisee CM et al. (2018). Effect of Sex and Level of Activity on … Limb Symmetry. J Sport Rehabil",
+    "McDonough u. a. 2026, NNYFS-Perzentile 6–15 J., Int J Phys Act Health 5(2):3",
+    "NHANES 2011–2014 (CDC, gemeinfreie Rohdaten)",
+    "NHRC-Berichte ADA328021, ADA375322, ADA400158 (DTIC)",
+    "National Center for Health Statistics. Measures of Muscular Strength in U.S. Children and Adolescents, 2012. NCHS Data Brief No. 139, Dezember 2013",
+    "Nunan D. Development of a sports specific aerobic capacity test for karate – a pilot study. J Sports Sci Med. 2006;CSSI:47–53.",
+    "PAPE-Studie mit StrikeTec, Jab/Cross, 29 Boxer (PMC12567706)",
+    "Ramírez-Vélez u. a. J Strength Cond Res 2016; Zupan u. a. 2009 (Perzentile m/w)",
+    "US Navy, Guide-5A Physical Readiness Test (Dez. 2025 laut Suchtreffer)",
+    "World Aquatics, Swimming Points (Webseite)",
+    "de Carvalho AR et al. (2024). Estimated lower limb mechanical muscular power … Bosco equation. Contrib Cienc Soc"
+   ]
+  }
+ },
+ "nicht_zuordenbar": {
+  "pmid": [
+   "28614062"
+  ],
+  "pmcid": [
+   "PMC4584684"
+  ],
+  "doi": [
+   "10.1007/s40279-013-0029-y",
+   "10.1007/s40279-014-0159-6",
+   "10.1080/001401365089",
+   "10.1080/02640414.2020.1800927",
+   "10.1136/bjsports-2018-099661",
+   "10.13012/b2idb-9371397_v1",
+   "10.13026/7ezk-j442",
+   "10.15125/bath-00965",
+   "10.15125/bath-01258",
+   "10.17605/osf.io/6hfpz",
+   "10.17605/osf.io/ahekq",
+   "10.17605/osf.io/r4ue9",
+   "10.17605/osf.io/tgp94",
+   "10.17632/2nb48n3673",
+   "10.17632/2z96524k6x",
+   "10.17632/3v8ssjs8cs",
+   "10.17632/4w7rzkcnt7",
+   "10.17632/5dmw3nj8nb.1",
+   "10.17632/5grhbgtd46",
+   "10.17632/9cr3fjhrzy.1",
+   "10.17632/c73c36956s",
+   "10.17632/cjnv7m9tdx.1",
+   "10.17632/d4py3vnnzw",
+   "10.17632/d88r6svvds",
+   "10.17632/fbtbc38fhr",
+   "10.17632/hnv22pyt4f",
+   "10.17632/j3htgdk4pn",
+   "10.17632/j4bwjsyggc",
+   "10.17632/jbfhmz2xh7",
+   "10.17632/kgbb3yn47p.3",
+   "10.17632/n6mst95499",
+   "10.17632/s9k2p7x2wv",
+   "10.17632/sw3s886gfn",
+   "10.17632/w5prmmxyt9.1",
+   "10.17632/w6wnxj42b9",
+   "10.17632/xrr4mrphsv",
+   "10.17632/xrr4mrphsv.1",
+   "10.17632/y9zd9w4g5x",
+   "10.17632/y9zd9w4g5x.1",
+   "10.17632/ymw68zrnhk",
+   "10.17632/z3jvnj78nx",
+   "10.17632/z727frmfdw",
+   "10.17632/zxgt7jsjz8",
+   "10.18152/moredata/192",
+   "10.18710/pjonbm",
+   "10.18725/oparu-16425",
+   "10.18725/oparu-4274",
+   "10.18746/bmth.data.00000536",
+   "10.18746/bmth.data.00000593",
+   "10.21227/239d-y988",
+   "10.21227/tzck-3179",
+   "10.21943/auas.20352897.v2",
+   "10.23673/re-318",
+   "10.24432/c5jk60",
+   "10.24432/c5nw2h",
+   "10.25421/yorksj.25686483.v1",
+   "10.25421/yorksj.32825528.v1",
+   "10.25452/figshare.plus.24255795.v2",
+   "10.25824/redu/ehagxn",
+   "10.25824/redu/iodq8g",
+   "10.25824/redu/p9oboc",
+   "10.25824/redu/pbvxvc",
+   "10.25826/data20251217-134202-0",
+   "10.34894/lzpy3b",
+   "10.34961/5905",
+   "10.35090/gatech/70296",
+   "10.4227/39/58dc40a141223",
+   "10.48510/fk2/qwx8um",
+   "10.5061/dryad.8qb118r",
+   "10.5061/dryad.j6q573ndg",
+   "10.5061/dryad.kb8203f",
+   "10.5061/dryad.qbzkh18sd",
+   "10.5061/dryad.vh610",
+   "10.5281/zenodo.10033832",
+   "10.5281/zenodo.10076568",
+   "10.5281/zenodo.10559504",
+   "10.5281/zenodo.10785384",
+   "10.5281/zenodo.10841412",
+   "10.5281/zenodo.10975077",
+   "10.5281/zenodo.10976289",
+   "10.5281/zenodo.11522050",
+   "10.5281/zenodo.13305826",
+   "10.5281/zenodo.14518979",
+   "10.5281/zenodo.14783011",
+   "10.5281/zenodo.14965635",
+   "10.5281/zenodo.15205417",
+   "10.5281/zenodo.15525532",
+   "10.5281/zenodo.15542515",
+   "10.5281/zenodo.15551081",
+   "10.5281/zenodo.15600034",
+   "10.5281/zenodo.15689261",
+   "10.5281/zenodo.15783466",
+   "10.5281/zenodo.16930067",
+   "10.5281/zenodo.17098833",
+   "10.5281/zenodo.17186871",
+   "10.5281/zenodo.17784133",
+   "10.5281/zenodo.17863720",
+   "10.5281/zenodo.17881835",
+   "10.5281/zenodo.17935737",
+   "10.5281/zenodo.18190244",
+   "10.5281/zenodo.18399031",
+   "10.5281/zenodo.18658001",
+   "10.5281/zenodo.18844906",
+   "10.5281/zenodo.18903598",
+   "10.5281/zenodo.19254008",
+   "10.5281/zenodo.19469588",
+   "10.5281/zenodo.19702684",
+   "10.5281/zenodo.19744002",
+   "10.5281/zenodo.20282050",
+   "10.5281/zenodo.20646144",
+   "10.5281/zenodo.20721060",
+   "10.5281/zenodo.22029635",
+   "10.5281/zenodo.22184533",
+   "10.5281/zenodo.22261061",
+   "10.5281/zenodo.22299415",
+   "10.5281/zenodo.22309771",
+   "10.5281/zenodo.22543795",
+   "10.5281/zenodo.23018128",
+   "10.5281/zenodo.23041222",
+   "10.5281/zenodo.23041223",
+   "10.5281/zenodo.23100863",
+   "10.5281/zenodo.23104965",
+   "10.5281/zenodo.23556259",
+   "10.5281/zenodo.23946553",
+   "10.5281/zenodo.23979972",
+   "10.5281/zenodo.24013266",
+   "10.5281/zenodo.24095393",
+   "10.5281/zenodo.24265019",
+   "10.5281/zenodo.24918574",
+   "10.5281/zenodo.25172972",
+   "10.5281/zenodo.25478112",
+   "10.5281/zenodo.3253731",
+   "10.5281/zenodo.4492585",
+   "10.5281/zenodo.5558333",
+   "10.5281/zenodo.5796004",
+   "10.5281/zenodo.60743",
+   "10.5281/zenodo.6325735",
+   "10.5281/zenodo.6457677",
+   "10.5281/zenodo.6527283",
+   "10.5281/zenodo.6959864",
+   "10.5281/zenodo.7233714",
+   "10.5281/zenodo.7419967",
+   "10.5281/zenodo.7672767",
+   "10.5683/sp3/f03i0p",
+   "10.57745/lqi2mj",
+   "10.57760/sciencedb.09412",
+   "10.57760/sciencedb.18072",
+   "10.57760/sciencedb.37242",
+   "10.57910/ipvc-ese-978-989-8756-66-4-art20",
+   "10.6084/m9.figshare.13333937.v1",
+   "10.6084/m9.figshare.16373142.v5",
+   "10.6084/m9.figshare.19945802.v1",
+   "10.6084/m9.figshare.20481129",
+   "10.6084/m9.figshare.20481129.v1",
+   "10.6084/m9.figshare.21528798.v1",
+   "10.6084/m9.figshare.21989768",
+   "10.6084/m9.figshare.22306735.v4",
+   "10.6084/m9.figshare.22615546",
+   "10.6084/m9.figshare.24347143.v1",
+   "10.6084/m9.figshare.24961617.v1",
+   "10.6084/m9.figshare.25138943.v1",
+   "10.6084/m9.figshare.25139216",
+   "10.6084/m9.figshare.25139216.v1",
+   "10.6084/m9.figshare.26131117",
+   "10.6084/m9.figshare.26131117.v2",
+   "10.6084/m9.figshare.28063481.v1",
+   "10.6084/m9.figshare.28508259",
+   "10.6084/m9.figshare.28890545",
+   "10.6084/m9.figshare.28890545.v1",
+   "10.6084/m9.figshare.29085200.v1",
+   "10.6084/m9.figshare.30971245",
+   "10.6084/m9.figshare.32056185.v3",
+   "10.6084/m9.figshare.32956007.v1",
+   "10.6084/m9.figshare.33368107",
+   "10.6084/m9.figshare.35077213",
+   "10.6084/m9.figshare.35314444",
+   "10.6084/m9.figshare.35314444.v6",
+   "10.6084/m9.figshare.4442066",
+   "10.6084/m9.figshare.4543435",
+   "10.6084/m9.figshare.5388298",
+   "10.6084/m9.figshare.5705479",
+   "10.6084/m9.figshare.5705479.v1",
+   "10.6084/m9.figshare.5722711",
+   "10.6084/m9.figshare.c.3636602_d1.v1",
+   "10.7910/dvn/grrrom",
+   "10.7910/dvn/movzkf"
+  ],
+  "uebersicht_ohne_literaturliste": [
+   "41160240",
+   "32943392",
+   "40325684",
+   "28095074"
+  ],
+  "zitierte_pmid": [
+   "23487864",
+   "25187939",
+   "26180873",
+   "26985522",
+   "27929617"
+  ]
+ },
+ "ohne_antwort": []
+}

@@ -1,6 +1,25 @@
 {
-  "sportModule": {"criticalSpeedRuns": "Only 1.5 miles, 2 miles, 5 km and Cooper count here. The critical speed test and the 3-minute test show their own value with the test."},
-  "caveat": {"noDistance": "Distance not stated. Compared only with results where it is also missing; the distances may have been different.", "vo2maxIft": "VO2max here is an estimate from data on players around 16 years old. Already at 19.5 years it was on average about 4 ml/kg/min too high; it has not been tested for other age groups.", "pmax": "Pmax comes from extending a straight line. If the jump heights with and without added load are close together, it is strongly overestimated: choose loads that clearly lower the height.", "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.", "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.", "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."},
+  "evaluation": {
+    "gap": {
+      "no_norm": "There is no verified norm for this test.",
+      "no_dataset": "There is no suitable dataset for this test.",
+      "first": "This is your first comparable measurement. Your development will show from the next one.",
+      "no_goal": "You have not set a goal for this test.",
+      "undefined_measure": "This test does not define what its value counts, so two results cannot be compared reliably."
+    },
+    "limit": {
+      "protocol_differs": "The protocol or group in the source differs from your measurement.",
+      "small_sample": "Small group of only 30 to 49 people. Its middle is for orientation only, with no distance and no rank.",
+      "center_only": "For this group only the distance to the middle is supported, not a rank.",
+      "coarse_rank": "At this group size only the quarter is supported, not an exact rank.",
+      "outside_range": "Your value lies outside the documented values. An exact rank is not documented.",
+      "competition_field": "You are compared only with people who took part in competitions.",
+      "low_source_quality": "The source is only of limited reliability for a comparison.",
+      "machine_read": "The values were read from the source by machine and have not yet been checked by a person."
+    },
+    "rank": "Rank about {{rank}} of 100, possible range {{from}} to {{to}}",
+    "rankNote": "The range reflects only the number of people in the group, not the variation of your own measurement."
+  },
   "observation": {
     "title": "Observations",
     "intro": "Numbers that are not performance: recovery, environment, sensors, body, screening. They are recorded and shown over time — but never rated and never counted into the performance profile.",
@@ -134,7 +153,8 @@
     "scoring": "Scoring and evaluation",
     "scoringNote": "The app classifies a result only where a sourced reference is stored.",
     "figure": "Sketch",
-    "imageAlt": "Illustration for the test: {{name}}"
+    "imageAlt": "Illustration for the test: {{name}}",
+    "houseRule": "KYDON rule, not scientifically reviewed: KYDON sets warm-up, warm-up sets, rests and retest intervals."
   },
   "compare": {
     "title": "Athlete comparison",
@@ -147,7 +167,8 @@
     "axesHint": "Share of personal best, not of a norm. Two athletes at 100 are both at their own peak — not equally strong.",
     "tests": "Shared tests",
     "coverage": "{{covered}} of {{selected}}",
-    "noValue": "Measured, no comparison value", "notMeasured": "not measured",
+    "noValue": "Measured, no comparison value",
+    "notMeasured": "not measured",
     "rank": "Rank",
     "value": "Value",
     "date": "Measured on",
@@ -179,7 +200,6 @@
     "presentOf": "{{present}} of {{total}} taking part",
     "tooMany": "At most {{max}} participants per test day.",
     "title": "Test day",
-    "plural": "Test days",
     "intro": "One session, several athletes, several stations. The app splits the groups and says who is where, when.",
     "new": "Create test day",
     "none": "No test day is planned.",
@@ -510,7 +530,6 @@
     "sortedBy": "Whoever needs attention comes first.",
     "filterAttention": "Flagged only",
     "noneFlagged": "Nobody is flagged right now.",
-    "name": "Name",
     "lastAssessment": "Last assessment",
     "attention": "Flag",
     "results_one": "{{count}} measurement",
@@ -523,8 +542,6 @@
       "no_assessment": "No measurement yet"
     },
     "method": "The trend is a majority decision across the tests for which one can be computed at all — deliberately not a mean of slopes, because percent per 30 days cannot be meaningfully averaged across different tests. “Needs attention” is not a judgement of the person but a pointer to one of the stated reasons. A test only counts if its change exceeds the athlete’s own measurement error.",
-    "emptyTitle": "No athletes yet",
-    "emptyBody": "Tap “Add athlete” in the coach area. A name is enough.",
     "soloTitle": "Coach mode is off",
     "soloBody": "This area shows several coached athletes side by side. In solo mode it would be a table with exactly one row — the dashboard says that better.",
     "switchMode": "Change mode",
@@ -859,7 +876,7 @@
     },
     "nextDate": "Next session",
     "nextFixed": "Set by you. This overrides the app's suggestion everywhere the next session is shown.",
-    "nextSuggested": "The app's suggestion based on the usual interval. As soon as you pick a date, your choice applies.",
+    "nextSuggested": "The app's suggestion following the KYDON default. As soon as you pick a date, your choice applies.",
     "suggested": "Suggested",
     "fromDocument": "from the source list",
     "addedForDiscipline": "added",
@@ -1101,13 +1118,13 @@
     "overdueEmpty": "Nothing is due.",
     "overdueLine": "{{test}} has not been tested for {{weeks}} weeks.",
     "intervals": "Repeat intervals",
-    "intervalsHint": "Interval in days per test. Without a value the default of {{days}} days applies.",
+    "intervalsHint": "Interval in days per test. Without an entry, the KYDON default of {{days}} days applies.",
     "interval": "Interval",
     "suggest": "Suggestion from your history: {{days}} days",
     "apply": "Apply",
     "noSuggestion": "A suggestion appears from three measurements on.",
     "dueOn": "due on {{date}}",
-    "default": "Default",
+    "default": "KYDON default",
     "calendar": "Download calendar file",
     "calendarHint": "One all-day event per due re-test, with an alarm three days ahead. Works in any calendar and offline — this is the reliable route.",
     "calendarEmpty": "No re-test is due yet. As soon as a test should be repeated, the file will be ready here.",
@@ -1204,7 +1221,7 @@
     "age": {
       "title": "From eighteen",
       "subtitle": "The health layer unlocks at {{age}}",
-      "tooYoung": "This data falls under the special categories of Art. 9 GDPR. For minors, guardians would have to consent — a question this app would rather avoid than half-answer. From {{age}} the section is open.",
+      "tooYoung": "This data falls under the special categories of Art. 9 GDPR. For minors, guardians would have to consent — a question this app would rather avoid than half-answer. From {{age}} the section is open. KYDON rule, not scientifically reviewed: KYDON set the limit of {{age}} years.",
       "noBirthDate": "Without a date of birth in your profile the section stays closed: an unknown age is not a reached age."
     },
     "consent": {
@@ -1677,7 +1694,7 @@
     "doneWhy": "Acknowledged hints whose finding still stands. After the rest period they are re-evaluated.",
     "suppressed_one": "{{count}} hidden hint is currently paused.",
     "suppressed_other": "{{count}} hidden hints are currently paused.",
-    "noAdvice": "A hint is a reason to take a look, not an instruction and not a diagnosis. Whether and what should change is decided by a person.",
+    "noAdvice": "A hint is a reason to take a look, not an instruction and not a diagnosis. Whether and what should change is decided by a person. KYDON rule, not scientifically tested: KYDON chose how many values and days it takes before a hint appears. No hint does not mean all clear.",
     "summaryTitle_one": "{{count}} hint",
     "summaryTitle_other": "{{count}} hints",
     "summaryNew_one": "{{count}} of them new",
@@ -1740,6 +1757,7 @@
       "quality_flags_recent": "{{count}} of {{total}} measurements from the last 60 days carry a caveat.",
       "pr_beyond_noise": "The new personal best lies outside your measurement variation.",
       "pr_within_noise": "The new personal best still lies within your measurement variation.",
+      "pr_noise_unknown": "Whether the new personal best exceeds the measurement variation is not yet known.",
       "two_declines_beyond_noise": "The two most recent measurements are further below your earlier level than your measurement variation explains.",
       "week_above_own_level_atLeast": "This week is at least {{pct}} % above your usual week.",
       "week_above_own_level": "This week is {{pct}} % above your typical week.",
@@ -1776,7 +1794,7 @@
       },
       "measurement_quality_low": {
         "title": "Measurements with a caveat",
-        "body": "{{count}} of {{total}} recent measurements are not fully valid, for instance because a maximal test was not taken to exhaustion. The values remain; they just carry less weight."
+        "body": "{{count}} of {{total}} recent measurements are not fully valid, for instance because a maximal test was possibly not taken to exhaustion. The values remain; they just carry less weight."
       },
       "benchmark_gap": {
         "title": "{{subject}} is below your other axes",
@@ -1814,7 +1832,7 @@
       },
       "data_incomplete": {
         "title": "Diary incomplete",
-        "body": "{{pct}} % of the last 14 days are recorded. Below half, trends are hard to read."
+        "body": "KYDON rule, not scientifically reviewed: Below half, KYDON points out gaps in the diary. {{pct}} % of the last 14 days are recorded."
       },
       "decision_review_due": {
         "title": "Review decision",
@@ -1842,15 +1860,15 @@
       },
       "fueling_below_plan": {
         "title": "Intake in long sessions below the range",
-        "body": "{{count}} sessions in the last two weeks were below the published range for their duration (most recently {{perHour}} g/h). A reason to look at fuelling — not a finding."
+        "body": "{{count}} sessions in the last two weeks were below the range for their duration (above 2.5 hours the lower limit is set by KYDON) (most recently {{perHour}} g/h). A reason to look at fuelling — not a finding. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
       },
       "gi_issue_pattern": {
         "title": "Repeated gastrointestinal symptoms",
-        "body": "{{count}} sessions in the last two weeks with marked symptoms. A reason to look at fuelling and timing — if symptoms persist, have them checked by a doctor."
+        "body": "{{count}} sessions in the last two weeks with marked symptoms. A reason to look at fuelling and timing — if symptoms persist, have them checked by a doctor. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
       },
       "weight_rate_outside_target": {
         "title": "Weight outside your band for two weeks",
-        "body": "This week {{rate}} %, the week before {{previous}} %; your band is {{min}} to {{max}} % per week."
+        "body": "This week {{rate}} %, the week before {{previous}} %; your band is {{min}} to {{max}} % per week. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
       }
     }
   },
@@ -1920,7 +1938,9 @@
     "noAnswers": "No question answered yet.",
     "save": "Apply",
     "skip": "Skip",
-    "disclaimer": "All entries are self-assessments on one day, not measurements. Readiness is the unweighted mean of the questions answered — a weighting could not be justified. KYDON derives no training clearance and no health assessment from this."
+    "disclaimer": "All entries are self-assessments on one day, not measurements. Readiness is the unweighted mean of the questions answered — a weighting could not be justified. KYDON derives no training clearance and no health assessment from this.",
+    "sleepRule": "KYDON rule, not scientifically reviewed: For this single night, under 6 h counts as “unfavourable”, 7 h or more as “favourable”.",
+    "sleepRuleMinor": "KYDON rule, not scientifically reviewed: For this single night, under 8 h (up to age 12, under 9 h) counts as “unfavourable”. The US agency CDC uses these hour limits for usual sleep."
   },
   "load": {
     "gaps": "Data is missing in {{weeks}} of the last 4 weeks (missing days: {{days}}; most recently {{list}}). A rest day is an entry without a session with at least one value; you can add it later in the diary. Days before your first session and days with training or activity but no session count as unknown. If there was training or activity on a day, enter the session.",
@@ -2065,9 +2085,10 @@
       "noWeight": "No range without body mass — enter your weight in the diary.",
       "noDiary": "Without a diary entry in the last seven days, the load is unknown.",
       "eaten": "Eaten today: {{value}} g",
-      "adults": "The protein range applies to adults; the date of birth is missing.",
-      "source": "Ranges per kg body mass after Thomas, Erdman & Burke (2016, ACSM position stand) and Burke et al. (2011); protein: Morton et al. (2018): carbohydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg by level, protein 1.6–2.2 g/kg. The level from training minutes is a KYDON setting. A yardstick, not a target — what you eat is your decision.",
-      "sourceYouth": "Ranges per kg body mass after Thomas, Erdman & Burke (2016, ACSM position stand) and Burke et al. (2011): carbohydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg by level. The level from training minutes is a KYDON setting. A yardstick, not a target — what you eat is your decision."
+      "source": "Ranges per kg body mass after Thomas, Erdman & Burke (2016, ACSM position stand) and Burke et al. (2011): carbohydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg by level. The level from training minutes is a KYDON setting. A yardstick, not a target — what you eat is your decision.",
+      "proteinSource": "Protein: range set by KYDON, based on Morton et al. (2018, strength training). The International Society of Sports Nutrition gives 1.4–2.0 g/kg for most people who exercise (Jäger et al. 2017, CC BY 4.0).",
+      "proteinRule": "KYDON rule, not scientifically reviewed: Protein 1.6–2.2 g/kg applies here to all sports alike. The research behind it concerns strength training in adults.",
+      "proteinMinor": "KYDON rule, not scientifically reviewed: Under 18, or without a date of birth in the profile, KYDON shows no protein range. Ask a nutrition professional about this."
     },
     "band": {
       "none": "under 45 min: no intake needed",
@@ -2113,8 +2134,8 @@
       "title": "Rule for your discipline",
       "noDiscipline": "No discipline selected",
       "noDisciplineBody": "Pick your discipline in the profile and KYDON shows the matching rule.",
-      "none": "There is no sourced rule for this discipline yet. KYDON does not derive one — until then the range by training load applies.",
-      "scope": "A yardstick based on consensus papers, not an individual target and not nutrition advice. For weight classes, weight loss or signs of low energy availability the decision belongs with sports medicine and qualified nutrition professionals; KYDON calculates nothing on this (IOC REDs consensus 2023).",
+      "none": "There is no rule for this discipline yet. KYDON does not derive one — until then the range by training load applies.",
+      "scope": "A rough yardstick, not an individual target and not nutrition advice. For weight classes, weight loss or signs of low energy availability the decision belongs with sports medicine and qualified nutrition professionals; KYDON calculates nothing on this (IOC REDs consensus 2023).",
       "carbsHow": "Within the range the day follows the load: easy days low, hard days and the days before competition high.",
       "hyponatremia": "Do not drink more than needed: gaining body mass during a long session is a warning sign, not a goal.",
       "version": "Rule version {{version}}, reviewed {{date}}",
@@ -2122,7 +2143,7 @@
         "none_in_race": "Usually not needed during the race itself; what comes before matters more.",
         "g30_60": "During competition 30–60 g carbohydrate per hour, depending on duration and tolerance.",
         "g30_90": "During competition 30–60 g per hour, from about 2.5 hours up to about 90 g per hour with several carbohydrate types.",
-        "g60_90": "During competition up to about 90 g carbohydrate per hour, with several carbohydrate types and rehearsed beforehand.",
+        "g60_90": "During competition, only above 2.5 hours up to about 90 g carbohydrate per hour, with several carbohydrate types and rehearsed beforehand; for 1 to 2.5 hours 30–60 g.",
         "advanced": "90–120 g per hour only after gut training and never as a default; the evidence for it is clearly weaker.",
         "between_bouts": "Usually nothing during the bout; between bouts small, easily digestible carbohydrate and fluid, as tolerated.",
         "breaks": "In breaks, timeouts and at half-time small amounts of carbohydrate and fluid, as tolerated."
@@ -2158,7 +2179,8 @@
           "secondary_verified": "Checked via secondary source",
           "not_reverified": "Not yet checked against primary text"
         }
-      }
+      },
+      "houseBand": "KYDON rule, not scientifically reviewed: KYDON set this range for your sport. Hard days can call for more."
     },
     "plan": {
       "title": "Plan for a session",
@@ -2186,7 +2208,9 @@
       "proteinMeal": "Protein per meal (0.3 g/kg)",
       "rehydrate": "Replacing the measured loss (125–150 %), over several hours",
       "note": "A range from consensus papers, not a target. Not guidance for weight classes or weight loss.",
-      "duringBouts": "No intake during the bout itself, usually — see tournament day below."
+      "duringBouts": "No intake during the bout itself, usually — see tournament day below.",
+      "basis": "Source: Thomas, Erdman & Burke 2016. Check status: AI reading of the Dietitians of Canada version, not approved by a specialist.",
+      "kydonFloor": "The lower limit of 30 g above 2.5 hours is set by KYDON; the source gives none there."
     },
     "profile": {
       "title": "Your values",
@@ -2198,9 +2222,9 @@
       "gut": "Gut limit",
       "tolerated": "Tolerated up to {{value}} g/h",
       "trouble": "Symptoms from {{value}} g/h",
-      "gutN": "From {{n}} sessions of 45 minutes or more with intake and symptom rating.",
+      "gutN": "From {{n}} sessions of 45 minutes or more with intake and symptom rating. KYDON rule, not scientifically reviewed: Only mild symptoms at most (0 or 1 of 3) count as tolerated.",
       "feel": "Energy by intake",
-      "feelWithin": "within range: {{mean}} of 5 ({{n}} sessions)",
+      "feelWithin": "within or above range: {{mean}} of 5 ({{n}} sessions)",
       "feelBelow": "below: {{mean}} of 5 ({{n}} sessions)",
       "feelNote": "Descriptive: two groups with a mean, not proof of a cause.",
       "source": "Self-report and measurements from your diary. Sweat rate after Sawka et al. (2007), gut course after Costa et al. (2017)."
@@ -2275,7 +2299,7 @@
         "small": "Short break (10–29 minutes): small, easily digestible carbohydrate and fluid.",
         "snack": "Longer break (30 minutes or more): a small snack with carbohydrate, little fat and fibre, plus fluid."
       },
-      "evidence": "The amounts are transferred from endurance studies (30–60 g per hour, scaled to the break) — evidence low. The combat-sport sources only say “small and easily digestible”.",
+      "evidence": "The amounts are transferred from endurance studies (30–60 g per hour, scaled to the break) — evidence low. The combat-sport sources only say “small and easily digestible”. KYDON rule, not scientifically reviewed: KYDON set the limits of 10 and 30 minutes.",
       "scope": "Only food and fluid between bouts. Nothing on weigh-in, weight or the time after."
     },
     "weightClass": {
@@ -2407,7 +2431,7 @@
     },
     "error": {
       "unreadable": "The video could not be read.",
-      "model": "The detection could not be loaded.",
+      "model": "Detection failed. Please try again.",
       "no_person": "No person was detected in the video.",
       "too_few_frames": "Too few frames with a detected person.",
       "no_motion": "No running movement detected.",
@@ -2713,9 +2737,12 @@
         "evidenced": "Backed by your data",
         "hint": "A hint, not a diagnosis"
       },
-      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning.",
+      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning. It also needs two completed weeks of data. The comparison is with the average of the counted weeks among the four before (logged runs or recorded rest); the week directly before must count.",
       "period": "Period",
-      "unrealistic_one": "{{count}} run looks like a measurement error and does not count for VDOT, prediction or records.", "unrealistic_other": "{{count}} runs look like measurement errors and do not count for VDOT, prediction or records.", "tooOld": "The last imported run is over a year old; the analysis covers only the last 365 days.", "sourceNote": "All values are calculated from your imported sessions on this device.",
+      "unrealistic_one": "{{count}} run looks like a measurement error and does not count for VDOT, prediction or records.",
+      "unrealistic_other": "{{count}} runs look like measurement errors and do not count for VDOT, prediction or records.",
+      "tooOld": "The last imported run is over a year old; the analysis covers only the last 365 days.",
+      "sourceNote": "All values are calculated from your imported sessions on this device.",
       "form": {
         "title": "Form curve",
         "sub": "Fitness and fatigue from your load",
@@ -2732,8 +2759,15 @@
         "fitness": "Fitness",
         "fatigue": "Fatigue",
         "ramp": "7-day change",
-        "asOf": "As of your last session on {{date}}. Nothing is calculated beyond that.", "tooShort": "Form appears after 28 days of history (KYDON’s own limit).", "gap_one": "{{count}} day of the last 35 is unaccounted for, so there is no form value, no increase and no load ratio (monotony needs the last 7 days). You enter rest days in the diary.", "gap_other": "{{count}} days of the last 35 are unaccounted for, so there is no form value, no increase and no load ratio (monotony needs the last 7 days). You enter rest days in the diary.", "gapLink": "To the diary", "gapDiary_one": "Of these, {{count}} with training only in the diary: its load is missing here. It counts once the session is imported as an activity.", "gapDiary_other": "Of these, {{count}} with training only in the diary: its load is missing here. It counts once the session is imported as an activity.",
-        "note": "Form = fitness minus fatigue (Banister, 42 and 7 days). Load is duration times heart-rate fraction squared.",
+        "asOf": "As of your last session on {{date}}. Nothing is calculated beyond that.",
+        "tooShort": "Form appears after 28 days of history (KYDON’s own limit).",
+        "gap_one": "{{count}} day of the last 35 is unaccounted for, so there is no form value, no increase and no load ratio (monotony needs the last 7 days). You enter rest days in the diary.",
+        "gap_other": "{{count}} days of the last 35 are unaccounted for, so there is no form value, no increase and no load ratio (monotony needs the last 7 days). You enter rest days in the diary.",
+        "gapLink": "To the diary",
+        "gapOld": "Older days without an entry still have an effect: depending on what happened on them, the result would differ. So KYDON shows neither figures nor a form word.",
+        "gapDiary_one": "Of these, {{count}} with training only in the diary: its load is missing here. It counts once the session is imported as an activity.",
+        "gapDiary_other": "Of these, {{count}} with training only in the diary: its load is missing here. It counts once the session is imported as an activity.",
+        "note": "Form = fitness minus fatigue (Banister, 42 and 7 days). Load is duration times heart-rate fraction squared. KYDON rule, not scientifically tested: KYDON chose the limits of these words itself. “Fresh” only means less load than before and is not a clearance.",
         "estimated": "For {{n}} sessions without heart rate the load is estimated."
       },
       "year": {
@@ -2749,23 +2783,24 @@
         "title": "Weekly volume",
         "sub": "Kilometres per week and weeks with at least three runs",
         "noGoal": "No weekly goal can be derived yet",
-        "ringsAlt": "This week {{week}} percent of the distance goal, {{hits}} of 6 weeks with at least three runs",
+        "ringsAlt": "This week {{week}} percent of the distance target; weeks with at least three runs: {{hits}} of {{weeks}}",
         "ringWeek": "This week",
-        "ringConsistency": "Last 6 weeks with 3+ runs",
+        "ringConsistency": "Recent weeks with 3+ runs",
         "derived": "The goal is derived from your recent weeks, not preset.",
         "w12": "12 weeks",
         "w26": "26 weeks",
         "w52": "52 weeks",
         "barsAlt": "Weekly kilometres, this week {{km}} km",
         "goalLine": "Weekly goal {{km}} km",
-        "active": "Active days"
+        "active": "Active days",
+        "ringsAltNoGoal": "Weeks with at least three runs: {{hits}} of {{weeks}}"
       },
       "pred": {
         "title": "Race forecast",
-        "sub": "From your strongest run: VDOT {{vdot}} ({{km}} km on {{date}})",
+        "sub": "From your latest race in the last 150 days, otherwise your strongest run: VDOT {{vdot}} ({{km}} km on {{date}})",
         "half": "Half marathon",
         "marathon": "Marathon",
-        "easy": "Easy pace: {{fast}} to {{slow}} per km",
+        "easy": "KYDON rule, not scientifically tested: easy here means no faster than {{fast}} per km. If it does not feel easy, run slower.",
         "target": "Target distance",
         "outlook": {
           "ambitious": "Ambitious",
@@ -2773,7 +2808,7 @@
           "safe": "Conservative"
         },
         "outlookText": "Your goal {{target}} compared with the range {{low}} to {{high}}.",
-        "note": "The times are a range, not a promise. They assume flat courses, good days and fitting training; heat, terrain and daily form shift them. For the marathon, the estimate is often at least 10 minutes too fast for recreational runners (Vickers & Vertosick 2016). One end of the range comes from your strongest run, the other from your longest race of the last twelve months (Riegel)."
+        "note": "The times are a range, not a promise. They assume flat courses, good days and fitting training; heat, terrain and daily form shift them. For the marathon, the estimate is often at least 10 minutes too fast for recreational runners (Vickers & Vertosick 2016). Both ends of the range come from the same run (distance and date above): one via VDOT, one via Riegel."
       },
       "pace": {
         "title": "Pace at the same heart rate",
@@ -2810,7 +2845,7 @@
       },
       "shoes": {
         "title": "Shoes",
-        "sub": "Kilometres per pair — the line marks 700 km"
+        "sub": "Kilometres per pair. KYDON rule, not scientifically tested: highlighted in colour from 600 km."
       },
       "data": {
         "title": "Data and assumptions",
@@ -2820,7 +2855,7 @@
         "noHr": "Sessions without heart rate",
         "assumed": "assumed",
         "none": "not derivable",
-        "formula": "Formulas: VDOT after Daniels and Gilbert, race times after Riegel, form after Banister. Threshold heart rate, load without heart rate and run classification are own, provisional assumptions."
+        "formula": "Formulas: VDOT after Daniels and Gilbert, race times after Riegel, form after Banister. Threshold heart rate, load without heart rate and run classification are own, provisional assumptions. KYDON rule, not scientifically tested: without your own resting heart rate in the profile, KYDON calculates with 50 beats. This changes load and form curve."
       },
       "weather": {
         "title": "Weather on race day (optional)",
@@ -2854,7 +2889,7 @@
       "volume_jump": {
         "lead": "Your volume",
         "accent": "jumped",
-        "text": "Last week was {{pct}} percent above the average before it: {{km}} km. KYDON rule, not scientifically reviewed. A hint, not a rating."
+        "text": "Last week was {{pct}} percent above the average before it: {{km}} km. Comparison weeks with logged runs or recorded rest: {{weeks}}. KYDON rule, not scientifically reviewed: a hint, not a rating."
       },
       "hard_too_hard": {
         "lead": "Hard sessions sit",
@@ -2874,7 +2909,8 @@
       "steady": {
         "lead": "Right now",
         "accent": "no note",
-        "text": "You ran at least three times in {{hits}} of the last 6 completed weeks. No note is not an all-clear."
+        "text": "Completed weeks with at least three runs: {{hits}} of {{weeks}}. No hint does not mean all clear.",
+        "textNoWeek": "No completed week of data yet. No note is not an all-clear."
       },
       "num": {
         "easyAboveZ3": "above zone 2",
@@ -2900,7 +2936,7 @@
     "insight": {
       "progress": {
         "title": "Progress",
-        "text": "Your strongest run gives VDOT {{vdot}}; it is {{days}} days old."
+        "text": "Your latest race in the last 150 days, otherwise your strongest run, gives VDOT {{vdot}}; that run is {{days}} days old."
       },
       "risk": {
         "title": "Load ratio",
@@ -2909,11 +2945,11 @@
       },
       "race": {
         "title": "Half marathon",
-        "text": "A range from {{low}} to {{high}}, calculated from your strongest runs."
+        "text": "A range from {{low}} to {{high}}, calculated from the latest race in the last 150 days, otherwise the strongest run."
       },
       "consistency": {
         "title": "Consistency",
-        "text": "{{hits}} of 6 weeks with at least three runs."
+        "text": "Weeks with at least three runs: {{hits}} of {{weeks}}."
       },
       "habit": {
         "title": "Early-run share",
@@ -2921,7 +2957,7 @@
       },
       "gear": {
         "title": "Shoe in use",
-        "text": "{{name}} has {{km}} km. From about 600 to 800 km it is worth checking its condition."
+        "text": "{{name}} has {{km}} recorded km. KYDON rule, not scientifically tested: from 600 km it is worth checking their condition. The number alone is no reason for new shoes."
       }
     },
     "fileError": {
@@ -2932,89 +2968,6 @@
       "no_time": "no timestamps, so the duration cannot be determined",
       "out_of_range": "implausible start time (before 2000 or in the future)",
       "unsafe_xml": "contains declarations that are not read for security reasons"
-    }
-  },
-  "coachToday": {
-    "eyebrow": "Team overview",
-    "title": "Today",
-    "week": "Week {{from}} to {{to}}",
-    "status": {
-      "title": "Team status",
-      "athletes_one": "{{count}} athlete",
-      "athletes_other": "{{count}} athletes",
-      "current": "Up to date",
-      "review": "To review",
-      "overdue": "Overdue",
-      "note": "The three groups only describe the data: when someone was last measured and whether a trend or the data basis should be reviewed. They are not a judgement of a person."
-    },
-    "priority": {
-      "title": "Look at first",
-      "flagged_one": "{{count}} flagged",
-      "flagged_other": "{{count}} flagged",
-      "all": "All athletes",
-      "none": "Nobody needs a data review this week."
-    },
-    "reason": {
-      "declining": "Trend falling across several tests",
-      "overdue": "Measurement overdue",
-      "overdueDays": "Measurement overdue for {{days}} days",
-      "thin_data": "Data still thin",
-      "no_assessment": "No measurement yet"
-    },
-    "matrix": {
-      "title": "Team heatmap",
-      "sub": "Percentile per axis, darker means higher",
-      "open": "Open heatmap",
-      "noData": "no data"
-    },
-    "testDay": {
-      "title": "Next test day",
-      "body": "{{athletes}} athletes · {{stations}} stations",
-      "open": "Open test day",
-      "none": "No test day planned."
-    },
-    "pattern": {
-      "title": "Pattern in the team",
-      "body": "For {{open}} of {{covered}} athletes, “{{axis}}” is below the discipline's requirement. That is an observation about the group, not a cause.",
-      "none": "No pattern: no axis where at least 4 athletes and half of those rated are below the requirement."
-    },
-    "actions": {
-      "title": "Quick access",
-      "testDay": "Plan test day",
-      "review": "Review athletes",
-      "report": "Group report"
-    },
-    "checkins": {
-      "title": "Check-ins this week",
-      "count": "{{done}} of {{total}} athletes",
-      "none": "No check-ins this week yet.",
-      "noneFlagged": "Nobody deviates from their own baseline.",
-      "dev": {
-        "soreness": "Soreness higher than in the 28 days before",
-        "stress": "Stress higher than in the 28 days before",
-        "energy": "Energy lower than in the 28 days before"
-      },
-      "values": "Avg {{recent}} instead of {{baseline}}",
-      "note": "Describes only the deviation from the athlete's own baseline (last 3 days against the 28 days before). Self-assessment, not a measurement, no cause."
-    },
-    "copilot": {
-      "title": "Summary and drafts",
-      "sub": "KYDON writes drafts, you send them yourself.",
-      "status": "{{current}} current, {{review}} to review, {{overdue}} overdue, out of {{total}} athletes.",
-      "priority_one": "Look at {{count}} athlete first.",
-      "priority_other": "Look at {{count}} athletes first.",
-      "testDay": "Next test day: {{title}} on {{on}} with {{athletes}} athletes.",
-      "draftsTitle": "Message drafts",
-      "copy": "Copy",
-      "copied": "Copied",
-      "none": "No drafts needed.",
-      "noName": "Athlete",
-      "draft": {
-        "overdue": "Hi {{name}}, your next measurement has been due for {{days}} days. Does an appointment this week suit you?",
-        "declining": "Hi {{name}}, I see a declining trend in your latest measurements. Let's look at the data together.",
-        "thin_data": "Hi {{name}}, a reliable assessment still needs more measurements. Shall we plan a session?",
-        "no_assessment": "Hi {{name}}, there is no measurement of you yet. When would a first session suit you?"
-      }
     }
   },
   "more": {
@@ -3304,20 +3257,6 @@
       "note": "You set the target yourself. KYDON only compares and does not judge."
     }
   },
-  "phrase": {
-    "button": "Phrase as text",
-    "note": "Phrased by a language model. All numbers come from the facts and were checked.",
-    "usage": "{{used}} of {{limit}} calls this month.",
-    "reason": {
-      "disabled": "Rephrasing is not switched on.",
-      "unavailable": "This needs an account and a connection. The fixed answer stays.",
-      "not_entitled": "Rephrasing is part of Pro. The fixed answer stays.",
-      "limit_reached": "The 30 rephrasings of this month are used up. The fixed answer stays.",
-      "rejected": "The text failed the number check and is not shown. The fixed answer stays.",
-      "failed": "That did not work. The fixed answer stays.",
-      "no_consent": "Without your consent nothing is sent to the language model. The fixed answer stays."
-    }
-  },
   "weeklyReport": {
     "eyebrow": "Weekly report",
     "title": "Weekly report",
@@ -3424,7 +3363,7 @@
       "text": "At the end of week {{week}} you measure again: {{tests}}.",
       "none": "Without sessions there is no measurement at the end of the block."
     },
-    "budget": "High intensity: {{used}} of {{max}} sessions per week (hard rounds count).",
+    "budget": "KYDON rule, not scientifically reviewed: KYDON only plans up to {{max}} hard sessions per week. With your hard rounds that makes {{used}}.",
     "note": "This plan is a suggestion from stored rules and not medical or therapeutic advice. The coach changes and decides.",
     "hint": {
       "title": "About the evidence",
@@ -3438,7 +3377,12 @@
       "toBlock": "To the active block",
       "pauses": "Your current plan will be paused. You will find it under “Paused plans” and can resume it there."
     },
-    "supervision": "KYDON rule, not scientifically reviewed: Under 18, train only with qualified supervision and clean technique. No maximal attempts on your own."
+    "supervision": "KYDON rule, not scientifically reviewed: Under 18, train only with qualified supervision and clean technique. No maximal attempts on your own.",
+    "rules": {
+      "vo2_4x4": {
+        "limit3": "KYDON rule, not scientifically reviewed: only one session per week and only after one year of training. The evidence rating applies to the study programme, not to this lower frequency."
+      }
+    }
   },
   "block": {
     "eyebrow": "Block",
@@ -3612,7 +3556,7 @@
     "openDose": "Open: no sourced dose, the session only names the intent",
     "unknown": "This template does not exist.",
     "structure": "Structure",
-    "structureNote": "Numbers appear only where a rule in the registry gives them. Everything else is up to you or your coach.",
+    "structureNote": "KYDON rule, not scientifically reviewed: block length, starting weeks and frequency of open sessions. You or your coach set the dose.",
     "fit": {
       "cta": "Adjust and adopt",
       "title": "Adjust plan",
@@ -3674,15 +3618,15 @@
       },
       "grappling_return": {
         "name": "Return after a break grappling",
-        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose."
+        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose. After injury or illness, get medical clearance first."
       },
       "striking_return": {
         "name": "Return after a break striking",
-        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose."
+        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose. After injury or illness, get medical clearance first."
       },
       "hybrid_return": {
         "name": "Return after a break hybrid",
-        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose."
+        "sum": "Four weeks back into training: recovery first, then base and strength. Structure only, no sourced dose. After injury or illness, get medical clearance first."
       }
     }
   },
@@ -3782,7 +3726,7 @@
     "singleNote": "Applies to this one date only; other weeks stay as they are.",
     "warn": {
       "key_adjacent": "A hard session is already on the day before or after — plan back-to-back hard days on purpose.",
-      "event_close": "Close to the competition — hard sessions right before cost freshness.",
+      "event_close": "Close to the competition: plan this session deliberately.",
       "crowded": "There are already two sessions on this day.",
       "outside_block": "The day lies outside the block; weekly check and report still count the session."
     },
@@ -3824,7 +3768,8 @@
       "update": "Update calendar",
       "done": "File created. Open it now so your calendar takes over the events – on a later export it replaces existing events instead of duplicating them.",
       "cancelled": "Included as cancelled: {{count}}."
-    }
+    },
+    "warnNote": "KYDON rule, not scientifically reviewed: these notes are meant to draw your attention. They block nothing and clear nothing."
   },
   "own": {
     "title": "Create your own plan",
@@ -3948,7 +3893,7 @@
     "intent": "Intent: {{intent}}",
     "template": "From the template “{{name}}”.",
     "rule": "The dose comes from the rule “{{rule}}” (version {{version}}). KYDON did not change it.",
-    "day": "The day follows the planning rules: at most one session per day, no high-intensity session next to hard rounds, at most three high-intensity sessions per week. These are the app’s rules, not study values.",
+    "day": "KYDON rule, not scientifically reviewed: at most one session per day, no high-intensity session next to hard rounds, at most three high-intensity efforts per week. If a rule states no frequency, KYDON plans one session per week.",
     "own": "You created this session yourself. It is your decision and not backed by studies.",
     "open": "This session only names the intent. No sourced dose exists for it, so there are no numbers here.",
     "retest": "Measured at the end of the block: {{test}}",
@@ -4194,7 +4139,12 @@
       "high_velocity": "High velocity",
       "high_contact_plyometric": "High jump contacts",
       "high_technical_complexity": "Technically demanding",
-      "avoid_forced_rom": "No forced range"
+      "avoid_forced_rom": "No forced range",
+      "head_contact_fall": "Fall risk",
+      "cervical_load": "Neck",
+      "fall_from_height": "Height",
+      "pregnancy": "Pregnancy",
+      "partner_contact": "Partner"
     },
     "caution": {
       "knee_load": "Knee: with knee complaints, check depth and load or choose a variation.",
@@ -4207,7 +4157,12 @@
       "high_velocity": "High velocity: only when rested and with clean technique.",
       "high_contact_plyometric": "Many jump contacts: limit total contacts, keep landings clean.",
       "high_technical_complexity": "Technically demanding: technique before load, best learned with a coach.",
-      "avoid_forced_rom": "No forced range: only as far as it goes without pain."
+      "avoid_forced_rom": "No forced range: only as far as it goes without pain.",
+      "pregnancy": "During pregnancy: check exercises with a risk of falling or impact, and exercises lying on your back or front, with a doctor or midwife first.",
+      "partner_contact": "Partner: agree on a stop signal beforehand and avoid collisions and hits. After a head or neck injury, get medical clearance first.",
+      "head_contact_fall": "Fall risk: you can lose your balance. Choose a clear, non-slip area with nothing hard in the direction of a fall.",
+      "cervical_load": "Neck: the cervical spine can take load. Do not let your head hit or bear your weight; stop with pain, dizziness or tingling. After a head or neck injury, get medical clearance first.",
+      "fall_from_height": "Height: a fall from a box, bar or parallel bars is possible. Check that it stands firmly, keep the landing area clear, and only go as high as you can safely get down."
     },
     "param": {
       "added_load_optional": "Added load (optional)",
@@ -4274,7 +4229,9 @@
       "handball": "Handball: a shoulder programme in the warm-up helped elite teams a little; a second study in amateurs found no difference.",
       "wrestling": "Wrestling: in 20 juniors, extra trunk training improved bridging and the overhead throw. The study is small.",
       "running": "Running: beginners had fewer leg injuries with supervised hip and trunk training than with stretching. Without supervision this is open."
-    }
+    },
+    "safetyTitle": "Safety note",
+    "safetyRule": "KYDON rule, not scientifically reviewed."
   },
   "fuelPlan": {
     "title": "Planned today",
@@ -4415,7 +4372,7 @@
       "too_early": "A suggestion based on your feedback comes no earlier than 3 days after the start.",
       "too_few": "Not enough feedback yet ({{n}} of at least 2 in the last 14 days).",
       "fits": "Your feedback ({{n}}) says: about right. No suggestion needed.",
-      "too_easy": "Your feedback ({{n}}) says: rather easy. Suggestion: a little harder.",
+      "too_easy": "Your feedback ({{n}}) says: rather easy. Whether to change anything is up to you or your coach.",
       "too_hard": "Your feedback ({{n}}) says: rather hard. Suggestion: a little easier.",
       "pain": "You reported pain. Increases are locked; suggestion: a little easier. If complaints persist, see a doctor.",
       "too_easy_held": "Your feedback ({{n}}) says: rather easy. KYDON does not suggest an increase here."
@@ -4494,7 +4451,8 @@
     "progression": {
       "title": "Preview · unreviewed: 2-for-2 rule met",
       "why": "In your last {{n}} sessions your final set was at least {{over}} reps above the target ({{target}}): {{reps}}. This is not a recommendation: whether and how much to add is your call, and only with clean technique.",
-      "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Applied in studies, but its effect has not been tested. Not yet reviewed by an expert."
+      "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Applied in studies, but its effect has not been tested. Not yet reviewed by an expert.",
+      "short": "Not a recommendation: whether to add load is your call, and only with clean technique."
     },
     "superset": "Superset {{letter}}",
     "gear": "What do you have here?",
@@ -4611,31 +4569,6 @@
     "restDefault": "Rest: default",
     "restN": "{{s}} s rest",
     "pair": "Alternate with the exercise before"
-  },
-  "aiConsent": {
-    "title": "Consent: have texts phrased by a language model",
-    "point": {
-      "what": "What is sent: only the facts of this answer – fixed keywords and numbers, such as “change +3.2 %, threshold 2.8 %”. The language model phrases a text from them. KYDON checks every number in it and otherwise shows the fixed answer.",
-      "notSent": "What is not sent: your name, your email address, notes, diary and other free text, data from the health layer and identifiers of your account.",
-      "who": "Recipient: Anthropic (language model Claude) as processor. Processing may take place in the United States; the transfer relies on standard contractual clauses. The provider does not use the data to train its models. KYDON stores neither facts nor text – only how often you used the feature this month, and this consent.",
-      "label": "Texts from the language model are labelled as such. The model only rephrases: it evaluates nothing, makes no diagnosis and takes no training decision.",
-      "voluntary": "Voluntary: without consent KYDON works in full – answers then appear as fixed texts. The legal basis is your consent (Art. 6(1)(a) GDPR)."
-    },
-    "withdraw": "You can withdraw your consent at any time in your profile under “Data”, with effect for the future.",
-    "more": "More in the privacy policy",
-    "age": "I am at least 16 years old.",
-    "accept": "Consent and phrase",
-    "decline": "Not now",
-    "failed": "Your consent could not be saved. This needs a connection and an account. Nothing was sent.",
-    "settingTitle": "Texts from the language model",
-    "state": {
-      "granted": "Consent given. On tap, facts are sent to Anthropic to be phrased.",
-      "withdrawn": "Withdrawn. Nothing is sent any more.",
-      "unset": "No consent. Nothing is sent."
-    },
-    "withdrawButton": "Withdraw consent",
-    "grantButton": "Give consent …",
-    "withdrawnLocal": "On this device the withdrawal applies at once. The server receives it as soon as there is a connection."
   },
   "storage": {
     "newerTitle": "Newer KYDON version detected",
@@ -5494,8 +5427,10 @@
       "gate_closed": "KYDON recommends a plan only after the assessment gate is passed.",
       "tests_missing": "For a recommendation, each required test needs a measurement within its maximum age.",
       "no_plan": "The library has no matching plan for your sport yet.",
-      "unreviewed_hidden": "Matching plans exist, but their rules have not been reviewed yet. They will appear after review."
-    }
+      "unreviewed_hidden": "Matching plans exist, but their rules have not been reviewed yet. They will appear after review.",
+      "only_advanced": "The matching plans are for advanced athletes only. KYDON does not recommend any of them to you."
+    },
+    "ruleNote": "KYDON rule, not scientifically reviewed: the selection follows our own settings, for example competition phase from 12 weeks before the date. With less than one year of training, no advanced plan is ranked first."
   },
   "coachMaxAge": {
     "title": "Maximum age of measurements",
@@ -6184,7 +6119,7 @@
       "model": "Loading pose model …",
       "reading": "Frame by frame: {{percent}} %"
     },
-    "modelError": "The pose model could not be loaded. You can set take-off and landing by hand below.",
+    "modelError": "Automatic detection failed. You can set take-off and landing by hand below.",
     "settingsTitle": "Test and slow-motion factor",
     "settingsNote": "A change recalculates from the same frames; your corrections then start over.",
     "calib": {
@@ -6642,12 +6577,24 @@
     "action": "Rest times and effort targets may be missing too. An earlier saving error caused this. Nothing was deleted. Create the plan again from the library."
   },
   "development": {
+    "literatureMissing": "A published measurement error exists for this test. It does not apply here yet because these details are missing: {{list}}. Once there are enough measurements of your own, your own variation counts.",
+    "literatureGap": {
+      "method": "measurement method",
+      "variant": "execution",
+      "attempts": "number of valid attempts, best one counts",
+      "equipment": "device",
+      "age": "age",
+      "sex": "sex",
+      "level": "performance level",
+      "discipline": "sport"
+    },
     "title": "Your development",
     "count_one": "{{count}} comparable measurement.",
     "count_other": "{{count}} comparable measurements.",
     "otherProtocol": "Not counted because measured differently: {{count}}.",
     "first": "This is your starting value: {{value}} on {{date}}. You compare everything you measure later under the same conditions with it.",
-    "retest": "Suggestion: measure again after about {{days}} days. Same method, same device, similar time of day.",
+    "retest": "Measure again later: same method, same device, similar time of day.",
+    "retestOwn": "Your interval: {{days}} days. Then measure again: same method, same device, similar time of day.",
     "compareWith": "Compare with",
     "option": {
       "previous": "Last measurement",
@@ -6899,7 +6846,7 @@
     "overdue": "overdue",
     "nextBasis": {
       "last_assessment": "{{days}} days after your last completed assessment. The interval is a default of this app, not a prescription from the literature.",
-      "last_result": "{{days}} days after your last measurement — there is no completed assessment yet.",
+      "last_result": "{{days}} days after your last measurement — there is no completed assessment yet. The interval is the KYDON default.",
       "none": "No basis for a suggestion yet.",
       "planned": "Set by you."
     },
@@ -6911,14 +6858,13 @@
       "measure_missing_axis": "{{dimension}} has not been measured. While this axis is missing, the profile is a fragment.",
       "retest_stale": "The last measurement is {{days}} days old. It no longer necessarily describes where you stand today.",
       "deepen_axis": "{{dimension}} rests on a single measurement. A second value shows whether the first was the rule or the outlier.",
-      "improve_data_quality": "{{count}} of {{total}} measurements read only with caveats — usually body weight is missing or the test was not taken to maximum.",
+      "improve_data_quality": "{{count}} of {{total}} measurements read only with caveats — usually body weight is missing or the test was possibly not taken to maximum.",
       "address_limiter": "{{dimension}} sits {{gap}} points below your other axes, based on {{measurements}} measurements. KYDON measures and contextualises; what you conclude for your training is up to you or your coach."
     }
   },
   "dashboard": {
     "greeting": "Performance profile",
     "lastAssessment": "Last assessment",
-    "nextDue": "Next assessment due",
     "testsLogged": "Tests recorded",
     "strongest": "Strongest axis",
     "weakest": "Biggest gap",
@@ -6935,7 +6881,6 @@
     "demoNotice": "Demo data — no session connected yet.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
-    "retestHint": "Recommended interval: 4 months",
     "keyData": "Key data",
     "strongestIs": "Strongest axis: {{dimension}}",
     "anonymousAthlete": "Athlete",
@@ -7026,7 +6971,7 @@
     "significant_improvement": "Improvement beyond your usual variation: {{change}}",
     "significant_regression": "Decline beyond your usual variation: {{change}}",
     "insufficient_data": "First measurement of this test",
-    "submaximal_effort": "Not taken to maximum (RPE {{rpe}})",
+    "submaximal_effort": "KYDON rule, not scientifically reviewed: RPE {{rpe}} is below 8, possibly not taken to maximum.",
     "missing_context": "Details incomplete",
     "outlier": "Unusual value — please verify the measurement",
     "efficiency_gain": "{{change}} more output at {{rpeDelta}} points lower perceived effort",
@@ -7067,7 +7012,7 @@
     "startHint": "Creates a session with these tests. Each test is started individually; progress is kept.",
     "duration": "Estimated duration: {{minutes}} min",
     "notFound": "This battery does not exist.",
-    "doneWithin": "A result from the last {{days}} days counts as measured.",
+    "doneWithin": "A result from the last {{days}} days counts as measured (KYDON default).",
     "summary": "After completion the app creates a summarised evaluation."
   },
   "calendar": {
@@ -7264,39 +7209,206 @@
     "reversed": "On average in your earlier measurements it was the other side."
   },
   "formulaText": {
-    "race_station_change": {"formula": "Time of a station against your own median of earlier simulations (without the two most recent); “slower”/“faster” only from six comparable simulations on different days and only if the two most recent ones differ by more than your own scatter and by more than 3 %", "note": "The 3 % lower limit, the minimum of six and the confirmation by two simulations are settings of this app without a source. The 3 % only applies if your own scatter is smaller. To be replaced by a published measurement error per station."},
-    "run_race_riegel": {"formula": "t2 = t1 · (d2 / d1)^k; k: men 1.07732, women 1.08283, men from 40 1.05352, no sex given 1.06", "note": "Exponent per group from Riegel’s table; women from 40 have no group of their own (value for women), without a sex given the common approximation 1.06. From the longest race of the twelve months. Together with the VDOT time this gives a range; there is no chance in percent. For the marathon, in recreational runners often at least 10 minutes too fast (Vickers & Vertosick 2016). The range uses the strongest run and the longest race of the twelve months.", "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), Table 1 (reproduced in Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"},
-    "run_form_banister": {"formula": "Fitness: exponentially weighted mean with factor 1/42; fatigue: with 1/7; form = fitness − fatigue (both weights 1); start: mean of the first 28 days", "note": "The impulse-response model is published. This version sets both weights to 1 and the time constants to the practical convention of 42/7 days instead of fitting them to each athlete’s performances — this is the simplified form used in training practice, not an individually determined model. Hellard et al. (2006) found very wide confidence intervals for the parameters even with fitted models. The limits of the form wording (−25, −10, +5, +15) are a choice made by this app. Shown only from 28 days of history (own limit). If one of the last 35 days is unaccounted for, the app shows no form and no increase. The 35 days are its own choice: with a time constant of 42 days an older gap still carries about 43 % of its effect.", "reference": "Banister et al. (1975), A systems model of training for athletic performance; limitations: Hellard et al. (2006), J Sports Sci 24(5):509–520"},
-    "run_load": {"formula": "Hours · heart rate share² · 100 with heart rate share = (average heart rate − resting heart rate) / (threshold heart rate − resting heart rate); without heart rate hours · factor² · 100 (strength 0.55, cycling 0.65, hiking 0.6, running 0.75, trail 0.8, other 0.6)", "note": "Based on the TRIMP idea (Banister 1991); the squared heart rate share and the factors without heart rate are choices made by this app. The number of sessions estimated this way is shown with it."},
-    "run_threshold_hr": {"formula": "Average heart rate of the strongest run (highest VDOT) between 9.5 and 21.5 km; under 15 km times 0.98; zones at 85/90/95/100 % of it", "note": "An estimate from one run, not a lactate threshold test. Zones are shares of this value, not an individual measurement. Only runs from the last 365 days (own limit)."},
-    "run_pace_same_hr": {"formula": "Median pace per month of the clean runs in the 6-beat band with the most runs; first against last quarter of the twelve months", "note": "Clean runs: 6–25 km, at most 12 metres of climb per km, pace at most 25 % from the median, no race, no quality name. The limits are choices made by this app; weather and day-to-day form are not factored out."},
-    "run_intensity_rules": {"formula": "Easy run: run of 5–22 km, slower than the predicted marathon pace, name without quality words; hard session: name with interval, threshold, tempo or ×; each session counts entirely in the zone of its average heart rate", "note": "Rules of this app based on the names, not a measurement of intensity within the session. Intervals with warm-up and rests have a lower average heart rate than their fast sections. The last 12 weeks are evaluated (own limit)."},
-    "fuel_load_level": {"formula": "Mean training minutes per recorded day of the last 7 days: under 45 light, under 90 moderate, under 240 high, above that very high", "note": "The source describes the levels by duration and intensity (about 1 h/day moderate, 1–3 h/day moderate to high, over 4–5 h/day). The minute limits without intensity are a translation made by this app; a version with session RPE would have to replace them."},
-    "intra_carbs_g_per_h": {"formula": "Carbohydrate in the session / hours; range 30–60 g/h for 75–150 min, above that up to about 90 g/h", "note": "Under 45 min no intake is needed, 45–75 min small amounts or mouth rinse. 90 g/h require glucose-fructose mixtures and habituation.", "reference": "Thomas et al. (2016); Jeukendrup (2014)"},
-    "sweat_rate_l_per_h": {"formula": "(body mass before − after + amount drunk) / hours", "note": "Urine and respiratory water are not subtracted. In the source, a mass loss over 2 % is the mark for impaired endurance performance.", "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"},
-    "hrv_rmssd_ms": {"formula": "Square root of the mean of the squared differences of adjacent RR intervals, after 30 s of settling, at least 60 s evaluated", "note": "Read only against your own range. Time of measurement, body position and device shift the value considerably — so always measure the same way.", "reference": "Task Force of the ESC and NASPE (1996); Plews et al. (2013)"},
-    "sinclair_points": {"formula": "Estimated 1RM of the single exercise × 10^(A · (log10(body mass / b))²) below b, otherwise × 1; A and b 2021–2024, for women b = 153.655 from 2017–2020 (deviation under 0.1 %)", "note": "Currently switched off (retiredMetrics.ts). The formula is meant for the two-lift total. Here it is applied to an estimated single exercise; do not compare with official Sinclair points. There are new tables for 2025–2028, the app still calculates with 2021–2024.", "reference": "Tables of the Alberta Weightlifting Association and BC Weightlifting (secondary sources; IWF document not consulted)"},
-    "avg_power_w": {"formula": "Rowing: watts = 2.80 / (seconds per metre)³", "note": "Definition by the ergometer manufacturer, applies to Concept2 ergometers. Other ergometers calculate differently; values from different devices are not comparable.", "reference": "Concept2, conversion of pace to watts (manufacturer information)"},
-    "typical_error_percent": {"formula": "s = √(Σ difference² / 2(n − 1)) from consecutive earlier measurements, in percent of the mean; more than fluctuation only above t(0.975) · s · √(1 + 1/k) against the mean of k earlier measurements, at least one reading step", "note": "Hopkins determines the typical error from repeat measurements without training in between. Here it comes from the history: a single jump increases it, a slow, steady rise hardly does. The threshold is a choice made by this app, not by the source; the t value accounts for the uncertain estimate from few measurements. From four earlier measurements.", "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"},
-    "run_volume_jump": {"formula": "Latest completed week of 30 km or more, more than 30 % above the average of the four weeks before", "note": "Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747. Exploratory cohort of novice runners: an increase of over 30 % went along with more volume-related injuries (HR 1.59; 95 % CI 0.96–2.66, not significant). The four-week comparison base and the 30 km lower limit are choices made by this app. A hint, not a risk value."},
-    "run_taper_projection": {"formula": "From 14 days before the race, load 55 % of the mean daily load of the last 28 days, form model as run_form_banister", "note": "Bosquet: two weeks, volume reduced by 41–60 %, intensity maintained. Reducing in one step instead of exponentially is a simplification made by this app; the number is a model projection, not a prescription. Currently not shown on any screen.", "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"},
-    "lactate_threshold_4mmol": {"formula": "Linear interpolation between the stages that bracket 4 mmol/l; read in stage order (first rise above 4 mmol/l)", "note": "A fixed threshold, not an individual one. Depending on the person and the sport, the maximal lactate steady state lies below or above 4 mmol/l. A method with an individual threshold needs more stages and curve fitting. Currently not shown on any screen.", "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"},
-    "e1rm_block_compare": {"formula": "Mean of the best e1RM per training day, 28 days against the 28 days before; a difference only above its own detection limit (the larger of two spreads, at most four days counted per block), at least one repetition", "note": "KYDON rule, not scientifically validated. The windows and the minimum number of training days (four earlier, two recent) are choices made by this app. Capping at four days accounts for the fact that neighbouring days are related. If neighbouring days are strongly related, false alarms are still more frequent; the cap only mitigates this."},
-    "hrv_artifact_rule": {"formula": "RR outside 300–2000 ms or deviating more than 20 % from the previous valid interval (at the start: from the median of the first five beats) counts as an artefact; above 5 % artefacts the measurement cannot be evaluated", "note": "Choices common in HRV practice, but not a standard. To be replaced by a published correction method (e.g. Lipponen & Tarvainen 2019) if measurement goes beyond short morning readings. The rigid 20 % limit also discards clean measurements when breathing-related variation is strong, especially in younger people and with high HRV (Karlsson et al. 2012, doi 10.1186/1475-925X-11-2)."},
-    "d_prime_m": {"formula": "Intercept of the line distance = CS · time + D′; in the 3-minute test: distance above CS", "note": "Poorly reproducible (CV 13 %, Galbraith 2014; SEM 27 % in the 3-minute test, Busso 2024) and not a measure of anaerobic capacity (Zagatto & Gobatto 2012). Shown only as a raw value, without classification. Validity is weak too: field against treadmill, 88 m error of estimate without a significant correlation (Galbraith 2014, 10 runners); the finding on anaerobic capacity comes from table tennis with 9 people.", "reference": "Monod & Scherrer (1965); Pettitt, Jamnick & Clark (2012); Galbraith et al. (2014); Busso et al. (2024)"},
-    "cs_see_m": {"formula": "Standard error of the estimate of the linear regression of distance against time, from three runs", "note": "With two runs there is none — the line passes through both points. The cited work supports the field test with three runs, not this figure.", "reference": "Galbraith et al. (2014)"},
-    "css_pace_s_100m": {"formula": "(400 m time − 200 m time) / 2, in seconds per 100 m", "note": "An approximation from two times, without an error estimate. Set by KYDON without a source, provisional: if the result is below 70% of the 400 m speed, there is no value, because the 400 m was then probably not maximal.", "reference": "Scott et al. (2024), J Hum Kinet, doi:10.5114/jhk/170882"},
-    "mas_kmh": {"formula": "Distance in 5 min / 300 s · 3.6", "note": "Measurement error on repetition: SEM 0.15–0.34 km/h (Dabonneville 2003). Validity: r = 0.94 against treadmill MAS (Berthon 1997a). A VO2max is deliberately not estimated from it — Berthon and colleagues (1997b) do not consider that accurate enough.", "reference": "Dabonneville et al. (2003); Berthon et al. (1997a, 1997b)"},
-    "vo2max_ift_ml_kg_min": {"formula": "28.3 − 2.15·G − 0.741·age − 0.0357·mass + 0.0586·age·V_IFT + 1.03·V_IFT (G = 1 men, 2 women)", "note": "An estimate. Validity against spiroergometry in football players: standard error 4.9 ml/kg/min, bias +4.1 (Cheng 2025) — not a measurement error between test days. The equation comes from players around 16 years old (Buchheit 2008); already at 19.5 years it was on average about 4 ml/kg/min too high, and it has not been tested for other age groups. Requires age, sex and body weight.", "reference": "Buchheit (2008); validity check: Cheng et al. (2025)"},
-    "ruffier_index": {"formula": "(resting heart rate + heart rate after 30 squats + heart rate after 1 min − 200) / 10", "note": "The index only. Class limits cannot be found in the primary literature.", "reference": "Ruffier (1950)"},
-    "dickson_index": {"formula": "((heart rate after exercise − 70) + 2 · (heart rate after 1 min − resting heart rate)) / 10", "note": "The index only, no classes (see Ruffier index). The relationship with absolute VO2max is weak (r = −0.40, Sartor et al. 2016, 81 healthy people).", "reference": "Dickson (1950); Sartor et al. (2016)"},
-    "stair_power_w": {"formula": "Body mass · 9.81 · height between step 3 and 9 / time", "note": "Ramp and stairs give values about 9 % apart (Huskey 1989) — a difference in the type of ascent, not a measurement error. Hence device-dependent. The formula favours heavy athletes (Nedeljkovic 2007).", "reference": "Margaria, Aghemo & Rovelli (1966); Kalamen (1968); Huskey et al. (1989)"},
-    "rsi_m_s": {"formula": "Jump height (m) / ground contact time (s); height from flight time h = g·t²/8 if the measuring system provides it", "note": "CV 2–3 % at 20–50 cm drop height, measured within one day (Markwick 2015) — not a measurement error between test days; no value is established for 30 cm. Values from different drop heights are not comparable.", "reference": "Young (1995); Bosco, Luhtanen & Komi (1983); Markwick et al. (2015)"},
-    "bosco_power_w_per_kg": {"formula": "g² · total flight time · test duration / (4 · jumps · (test duration − total flight time))", "note": "Reproducibility r = 0.95; measurement error in W/kg not published.", "reference": "Bosco, Luhtanen & Komi (1983)"},
-    "pmax_w_per_kg_fv": {"formula": "Per load F = m·g·(h/hPO + 1), v = √(g·h/2); line F(v) across all loads; Pmax = F0 · v0 / 4", "note": "In Lindberg (2021), with five loads up to 80 kg, Pmax varied by 4.4–5.8 % (flight time method); this is not established for two loads. The error is large for the slope (CV 14–30 %) and v0. If the jump heights are close together, Pmax is strongly overestimated. The optimal profile and the FV imbalance are deliberately missing until the original equation has been checked.", "reference": "Samozino et al. (2008, 2014)"},
-    "speed_reserve_ratio": {"formula": "ASR = MSS − MAS; SRR = MSS / MAS (MSS is taken as the mean speed of the flying 20 m sprint, MAS from the 5-minute run)", "note": "The numbers only. Published profile limits apply only to male elite middle-distance runners; fibre types cannot be derived from them.", "reference": "Sandford et al. (2019, 2021)"},
-    "eccentric_utilization_ratio": {"formula": "CMJ height / squat jump height", "note": "A ratio without rating; its reliability has been little studied (Newbould 2025, 17 women: ICC 0.74, CV 4.4 %). Both jumps should come from the same day and measuring system.", "reference": "McGuigan et al. (2006)"},
-    "cs_intensity_domains": {"formula": "moderate up to 82.3 % CS, heavy up to CS, above that severe", "note": "Only these two limits are supported. Fixed zones in percent of CS (e.g. 65/76/87/96/102/112 %) are not published.", "reference": "Hunter et al. (2024); Poole et al. (2016)"},
+    "one_rm_kg": {
+      "reference": "Epley (1985); validity limit: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
+      "formula": "Load × (1 + repetitions / 30); a single repetition is the load itself. In the training log, repetitions plus RIR count",
+      "note": "Scatter grows with the number of repetitions. Reynolds et al. (2006): at most ten repetitions for linear equations. The test input allows at most ten; in the training log, sets of more than ten repetitions plus RIR do not count as a best value. The limit of ten has only been shown for chest press and leg press; the app applies it to other exercises too."
+    },
+    "fight_endurance_score": {
+      "formula": "Mean of two partial values (0–100): lowest SJFT or SWFT index and smallest drop across repeated actions",
+      "note": "To be replaced by a validated measure of combat-specific fatigue resistance. The SJFT index alone is supported; combining it with the drop across repetitions is not."
+    },
+    "fatigue_index_percent": {
+      "formula": "Circuit 4 × 30 s: (first − last set) / first × 100. Sprint and power tests: (best − worst or last value) / best × 100. Striking and repetition tests: first 30 s against the rest per 30 s. No value if performance increases",
+      "note": "The calculation itself is common in the sprint literature, but first against last set repeats poorly (Glaister et al. 2004, on sprints); what counts as a notable drop is set here and needs reference values per sport."
+    },
+    "load_spike": {
+      "formula": "Weekly load (sRPE, 7 days) more than 30 % above the mean weekly load of the preceding weeks (last four, at least two of them). Only weeks in which all seven days are known are compared (a rest day is an entry without a session; no entry and sessions without RPE are unknown). If the current day is still open, the week ends yesterday. If data is missing in the current week but all four preceding weeks are complete, it is only reported when the recorded sessions alone are already more than 30 % above («at least»). An entry without a session counts as a rest day only from the first session on, and never on days with training or activity",
+      "note": "Session load itself is published (Foster 1998/2001). The threshold of 30 % is set by this app for the «check your load» hint; it is not a limit for injury risk, and no such limit is established."
+    },
+    "durability_retention_pct": {
+      "formula": "fatigued / fresh performance × 100 (set 4 / set 1, last / best sprint, throw rate C / A, fresh 5 km pace / brick pace, HYROX runs 1–2 / 7–8, combat last / first round)",
+      "note": "The ratio is common; which change is detectable comes from your own scatter (the same threshold as for typical error), never smaller than one reading step of the two measurements. A published measurement error per test is missing."
+    },
+    "fuel_sport_carbs_g_per_kg": {
+      "formula": "Carbohydrate per day by discipline. Endurance: running 5–10 km 5–8, marathon/ultra 6–10, cycling 5–12, swimming 5–8, short triathlon 5–10, long 6–12, rowing 5–8 g per kg. Combat sports, fencing and team sports have their own ranges in the rules (KYDON rule, not scientifically reviewed)",
+      "note": "Working ranges of the Master Specification Fuel Management v2.0, transferred from the consensus papers to the discipline and not checked against the primary text. Each rule carries its evidence record; without a rule the app shows nothing."
+    },
+    "load_monotony": {
+      "formula": "Session load = duration (min) × session RPE; monotony = mean of daily loads / standard deviation over 7 days (all seven days, otherwise no value); strain = weekly load × monotony. An entry without a session counts as a rest day only from the first session on, and never on days with training or activity",
+      "note": "The diary needs all seven days with an entry and complete RPE: a missing day is not a rest day; a rest day is an entry without a session. The running analysis uses heart-rate based load; there too, a day without activity is a rest day only if the diary records it as one. KYDON rule, not scientifically reviewed: if the days vary by less than 5 % of the mean, there is no value. Standard deviation with n; the source does not specify this. Foster gives no general limits, only individually recognisable ones.",
+      "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115"
+    },
+    "acute_chronic_ratio": {
+      "reference": "Criticism: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
+      "formula": "Diary: mean of the last 7 days / mean of the last 28 days (coupled), only when all 28 days are known (a rest day is an entry without a session; no entry or a session without RPE is unknown); if the current day is still open, the window ends yesterday. Runs: load of the last 7 days / weekly average of the 28 days before (uncoupled), from 35 days including the first activity, and only when all 35 days are known (an activity or a rest day entered in the diary; at most the current day is open). An entry without a session counts as a rest day only from the first session on, and never on days with training or activity",
+      "note": "Descriptive only, without a corridor and without a traffic light. Impellizzeri et al. (2020): no evidence that steering the ratio prevents injuries; the coupled form produces spurious correlations (Lolli 2019). The two versions in the product are not the same number."
+    },
+    "readiness_band": {
+      "formula": "Latest value against median and MAD × 1.4826 of the last 28 days; outside from |z| > 1; from seven values, the latest at most 2 days old; the scatter has a lower limit per measure; weekly load against the rolling weekly sums of days 7 to 34 back. An entry without a session counts as a rest day only from the first session on, and never on days with training or activity. Only fully known weeks count; a current day that is still open is left out",
+      "note": "The robust scale is standard statistics; |z| > 1 and the window length are set by this app. For HRV the literature recommends log-transformed RMSSD and a rolling 7-day mean instead of the single value (Plews et al. 2012, 2013); a version based on that would be closer to the literature, but it would not be validated either."
+    },
+    "critical_speed_m_s": {
+      "formula": "Slope of the line distance = CS · time + D′ over at least two maximal runs of 2–15 min each, the most recent per distance, at most 90 days before the newest run; in the 3-minute test: mean speed of the last 30 s",
+      "note": "Validity: estimation error against the treadmill 0.14 m/s (Galbraith 2014), not a measurement error between test days. On average CS lies about 8 % above MLSS (Nixon et al. 2021) and is not the same. Runs under 2 min or over 15 min do not count, nor do runs recognised as not maximal. From two runs it is an approximation; the estimation error is not calculated. If the result is below 70 % of the pace of the longest run, there is no value (limit set by KYDON, provisional). D′ is the intercept of the same line. Repeatability according to Galbraith: CV 0.4 % (10 runners). In the sport module the value is shown only if two times differ by more than 60 s (a choice made by KYDON).",
+      "reference": "Monod & Scherrer (1965); Galbraith et al. (2014); Pettitt, Jamnick & Clark (2012)"
+    },
+    "race_station_change": {
+      "formula": "Time of a station against your own median of earlier simulations (without the two most recent); “slower”/“faster” only from six comparable simulations on different days and only if the two most recent ones differ by more than your own scatter and by more than 3 %",
+      "note": "The 3 % lower limit, the minimum of six and the confirmation by two simulations are settings of this app without a source. The 3 % only applies if your own scatter is smaller. To be replaced by a published measurement error per station."
+    },
+    "run_race_riegel": {
+      "formula": "t2 = t1 · (d2 / d1)^k; k: men 1.07732, women 1.08283, men from 40 1.05352, no sex given 1.06",
+      "note": "Exponent per group from Riegel’s table; women from 40 have no group of their own (value for women), without a sex given the common approximation 1.06. Both ends come from the same run: the most recent race of the last 150 days, otherwise the strongest run. The 150 days are a choice made by this app. Together with the VDOT time this gives a range; there is no chance in percent. For the marathon, in recreational runners often at least 10 minutes too fast (Vickers & Vertosick 2016).",
+      "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), Table 1 (reproduced in Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
+    },
+    "run_form_banister": {
+      "formula": "Fitness: exponentially weighted mean with factor 1/42; fatigue: with 1/7; form = fitness − fatigue (both weights 1); start: mean of the first 28 days",
+      "note": "The impulse-response model is published. This version sets both weights to 1 and the time constants to the practical convention of 42/7 days instead of fitting them to each athlete’s performances — this is the simplified form used in training practice, not an individually determined model. Hellard et al. (2006) found very wide confidence intervals for the parameters even with fitted models. The limits of the form wording (−25, −10, +5, +15) are a choice made by this app. Shown only from 28 days of history (own limit). If one of the last 35 days is unaccounted for, the app shows no form and no increase. The 35 days are its own choice: with a time constant of 42 days an older gap still carries about 43 % of its effect. Cross-check (a choice made by this app): if days without an entry are in the history, it is also calculated with the average of the known days; if that gives a different rating, no figures are shown.",
+      "reference": "Banister et al. (1975), A systems model of training for athletic performance; limitations: Hellard et al. (2006), J Sports Sci 24(5):509–520"
+    },
+    "run_load": {
+      "formula": "Hours · heart rate share² · 100 with heart rate share = (average heart rate − resting heart rate) / (threshold heart rate − resting heart rate); without heart rate hours · factor² · 100 (strength 0.55, cycling 0.65, hiking 0.6, running 0.75, trail 0.8, other 0.6)",
+      "note": "Based on the TRIMP idea (Banister 1991); the squared heart rate share and the factors without heart rate are choices made by this app. The number of sessions estimated this way is shown with it."
+    },
+    "run_threshold_hr": {
+      "formula": "Average heart rate of the strongest run (highest VDOT) between 9.5 and 21.5 km; under 15 km times 0.98; zones at 85/90/95/100 % of it",
+      "note": "An estimate from one run, not a lactate threshold test. Zones are shares of this value, not an individual measurement. Only runs from the last 365 days (own limit)."
+    },
+    "run_pace_same_hr": {
+      "formula": "Median pace per month of the clean runs in the 6-beat band with the most runs; first against last quarter of the twelve months",
+      "note": "Clean runs: 6–25 km, at most 12 metres of climb per km, pace at most 25 % from the median, no race, no quality name. The limits are choices made by this app; weather and day-to-day form are not factored out."
+    },
+    "run_intensity_rules": {
+      "formula": "Easy run: run of 5–22 km, slower than the predicted marathon pace, name without quality words; hard session: name with interval, threshold, tempo or ×; each session counts entirely in the zone of its average heart rate",
+      "note": "Rules of this app based on the names, not a measurement of intensity within the session. Intervals with warm-up and rests have a lower average heart rate than their fast sections. The last 12 weeks are evaluated (own limit)."
+    },
+    "fuel_load_level": {
+      "formula": "Mean training minutes per recorded day of the last 7 days: under 45 light, under 90 moderate, under 240 high, above that very high",
+      "note": "The source describes the levels by duration and intensity (about 1 h/day moderate, 1–3 h/day moderate to high, over 4–5 h/day). The minute limits without intensity are a translation made by this app; a version with session RPE would have to replace them."
+    },
+    "intra_carbs_g_per_h": {
+      "formula": "Carbohydrate in the session / hours; range 30–60 g/h for 75–150 min, above that up to about 90 g/h (the lower limit of 30 beyond 150 min is set by KYDON; the source gives none there)",
+      "note": "Under 45 min no intake is needed, 45–75 min small amounts or mouth rinse. 90 g/h require glucose-fructose mixtures and habituation. Review status: AI reading of the Dietitians of Canada version of Thomas et al., no expert approval.",
+      "reference": "Thomas et al. (2016); Jeukendrup (2014)"
+    },
+    "sweat_rate_l_per_h": {
+      "formula": "(body mass before − after + amount drunk) / hours",
+      "note": "Urine and respiratory water are not subtracted. In the source, a mass loss over 2 % is the mark for impaired endurance performance.",
+      "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
+    },
+    "hrv_rmssd_ms": {
+      "formula": "Square root of the mean of the squared differences of adjacent RR intervals, after 30 s of settling, at least 60 s evaluated",
+      "note": "Read only against your own range. Time of measurement, body position and device shift the value considerably — so always measure the same way.",
+      "reference": "Task Force of the ESC and NASPE (1996); Plews et al. (2013)"
+    },
+    "sinclair_points": {
+      "formula": "Estimated 1RM of the single exercise × 10^(A · (log10(body mass / b))²) below b, otherwise × 1; A and b 2021–2024, for women b = 153.655 from 2017–2020 (deviation under 0.1 %)",
+      "note": "Currently switched off (retiredMetrics.ts). The formula is meant for the two-lift total. Here it is applied to an estimated single exercise; do not compare with official Sinclair points. There are new tables for 2025–2028, the app still calculates with 2021–2024.",
+      "reference": "Tables of the Alberta Weightlifting Association and BC Weightlifting (secondary sources; IWF document not consulted)"
+    },
+    "avg_power_w": {
+      "formula": "Rowing: watts = 2.80 / (seconds per metre)³",
+      "note": "Definition by the ergometer manufacturer, applies to Concept2 ergometers. Other ergometers calculate differently; values from different devices are not comparable.",
+      "reference": "Concept2, conversion of pace to watts (manufacturer information)"
+    },
+    "typical_error_percent": {
+      "formula": "s = √(Σ difference² / 2(n − 1)) from consecutive earlier measurements, in percent of the mean; more than fluctuation only above t(0.975) · s · √(1 + 1/k) against the mean of k earlier measurements, at least one reading step",
+      "note": "Hopkins determines the typical error from repeat measurements without training in between. Here it comes from the history: a single jump increases it, a slow, steady rise hardly does. The threshold is a choice made by this app, not by the source; the t value accounts for the uncertain estimate from few measurements. From four earlier measurements.",
+      "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"
+    },
+    "run_volume_jump": {
+      "formula": "Latest completed week of 30 km or more, more than 30 % above the average of the counted weeks among the four before",
+      "note": "Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747. Exploratory cohort of novice runners: an increase of over 30 % went along with more volume-related injuries (HR 1.59; 95 % CI 0.96–2.66, not significant). An earlier week counts with at least one logged run or with all seven days accounted for, the first week only if the record starts on a Monday, and the week directly before must count. These comparison rules and the 30 km lower limit are choices made by this app. A hint, not a risk value."
+    },
+    "run_taper_projection": {
+      "formula": "From 14 days before the race, load 55 % of the mean daily load of the last 28 days, form model as run_form_banister",
+      "note": "Bosquet: two weeks, volume reduced by 41–60 %, intensity maintained. Reducing in one step instead of exponentially is a simplification made by this app; the number is a model projection, not a prescription. Currently not shown on any screen.",
+      "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
+    },
+    "lactate_threshold_4mmol": {
+      "formula": "Linear interpolation between the stages that bracket 4 mmol/l; read in stage order (first rise above 4 mmol/l)",
+      "note": "A fixed threshold, not an individual one. Depending on the person and the sport, the maximal lactate steady state lies below or above 4 mmol/l. A method with an individual threshold needs more stages and curve fitting. Currently not shown on any screen.",
+      "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"
+    },
+    "e1rm_block_compare": {
+      "formula": "Mean of the best e1RM per training day, 28 days against the 28 days before; a difference only above its own detection limit (the larger of two spreads, at most four days counted per block), at least one repetition",
+      "note": "KYDON rule, not scientifically validated. The windows and the minimum number of training days (four earlier, two recent) are choices made by this app. Capping at four days accounts for the fact that neighbouring days are related. If neighbouring days are strongly related, false alarms are still more frequent; the cap only mitigates this."
+    },
+    "hrv_artifact_rule": {
+      "formula": "RR outside 300–2000 ms or deviating more than 20 % from the previous valid interval (at the start: from the median of the first five beats) counts as an artefact; above 5 % artefacts the measurement cannot be evaluated",
+      "note": "Choices common in HRV practice, but not a standard. To be replaced by a published correction method (e.g. Lipponen & Tarvainen 2019) if measurement goes beyond short morning readings. The rigid 20 % limit also discards clean measurements when breathing-related variation is strong, especially in younger people and with high HRV (Karlsson et al. 2012, doi 10.1186/1475-925X-11-2)."
+    },
+    "d_prime_m": {
+      "formula": "Intercept of the line distance = CS · time + D′; in the 3-minute test: distance above CS",
+      "note": "Poorly reproducible (CV 13 %, Galbraith 2014; SEM 27 % in the 3-minute test, Busso 2024) and not a measure of anaerobic capacity (Zagatto & Gobatto 2012). Shown only as a raw value, without classification. Validity is weak too: field against treadmill, 88 m error of estimate without a significant correlation (Galbraith 2014, 10 runners); the finding on anaerobic capacity comes from table tennis with 9 people.",
+      "reference": "Monod & Scherrer (1965); Pettitt, Jamnick & Clark (2012); Galbraith et al. (2014); Busso et al. (2024)"
+    },
+    "cs_see_m": {
+      "formula": "Standard error of the estimate of the linear regression of distance against time, from three runs",
+      "note": "With two runs there is none — the line passes through both points. The cited work supports the field test with three runs, not this figure.",
+      "reference": "Galbraith et al. (2014)"
+    },
+    "css_pace_s_100m": {
+      "formula": "(400 m time − 200 m time) / 2, in seconds per 100 m",
+      "note": "An approximation from two times, without an error estimate. Set by KYDON without a source, provisional: if the result is below 70% of the 400 m speed, there is no value, because the 400 m was then probably not maximal.",
+      "reference": "Scott et al. (2024), J Hum Kinet, doi:10.5114/jhk/170882"
+    },
+    "mas_kmh": {
+      "formula": "Distance in 5 min / 300 s · 3.6",
+      "note": "Measurement error on repetition: SEM 0.15–0.34 km/h (Dabonneville 2003). Validity: r = 0.94 against treadmill MAS (Berthon 1997a). A VO2max is deliberately not estimated from it — Berthon and colleagues (1997b) do not consider that accurate enough.",
+      "reference": "Dabonneville et al. (2003); Berthon et al. (1997a, 1997b)"
+    },
+    "vo2max_ift_ml_kg_min": {
+      "formula": "28.3 − 2.15·G − 0.741·age − 0.0357·mass + 0.0586·age·V_IFT + 1.03·V_IFT (G = 1 men, 2 women)",
+      "note": "An estimate. Validity against spiroergometry in football players: standard error 4.9 ml/kg/min, bias +4.1 (Cheng 2025) — not a measurement error between test days. The equation comes from players around 16 years old (Buchheit 2008); already at 19.5 years it was on average about 4 ml/kg/min too high, and it has not been tested for other age groups. Requires age, sex and body weight.",
+      "reference": "Buchheit (2008); validity check: Cheng et al. (2025)"
+    },
+    "ruffier_index": {
+      "formula": "(resting heart rate + heart rate after 30 squats + heart rate after 1 min − 200) / 10",
+      "note": "The index only. Class limits cannot be found in the primary literature.",
+      "reference": "Ruffier (1950)"
+    },
+    "dickson_index": {
+      "formula": "((heart rate after exercise − 70) + 2 · (heart rate after 1 min − resting heart rate)) / 10",
+      "note": "The index only, no classes (see Ruffier index). The relationship with absolute VO2max is weak (r = −0.40, Sartor et al. 2016, 81 healthy people).",
+      "reference": "Dickson (1950); Sartor et al. (2016)"
+    },
+    "stair_power_w": {
+      "formula": "Body mass · 9.81 · height between step 3 and 9 / time",
+      "note": "Ramp and stairs give values about 9 % apart (Huskey 1989) — a difference in the type of ascent, not a measurement error. Hence device-dependent. The formula favours heavy athletes (Nedeljkovic 2007).",
+      "reference": "Margaria, Aghemo & Rovelli (1966); Kalamen (1968); Huskey et al. (1989)"
+    },
+    "rsi_m_s": {
+      "formula": "Jump height (m) / ground contact time (s); height from flight time h = g·t²/8 if the measuring system provides it",
+      "note": "CV 2–3 % at 20–50 cm drop height, measured within one day (Markwick 2015) — not a measurement error between test days; no value is established for 30 cm. Values from different drop heights are not comparable.",
+      "reference": "Young (1995); Bosco, Luhtanen & Komi (1983); Markwick et al. (2015)"
+    },
+    "bosco_power_w_per_kg": {
+      "formula": "g² · total flight time · test duration / (4 · jumps · (test duration − total flight time))",
+      "note": "Reproducibility r = 0.95; measurement error in W/kg not published.",
+      "reference": "Bosco, Luhtanen & Komi (1983)"
+    },
+    "pmax_w_per_kg_fv": {
+      "formula": "Per load F = m·g·(h/hPO + 1), v = √(g·h/2); line F(v) across all loads; Pmax = F0 · v0 / 4",
+      "note": "In Lindberg (2021), with five loads up to 80 kg, Pmax varied by 4.4–5.8 % (flight time method); this is not established for two loads. The error is large for the slope (CV 14–30 %) and v0. If the jump heights are close together, Pmax is strongly overestimated. The optimal profile and the FV imbalance are deliberately missing until the original equation has been checked.",
+      "reference": "Samozino et al. (2008, 2014)"
+    },
+    "speed_reserve_ratio": {
+      "formula": "ASR = MSS − MAS; SRR = MSS / MAS (MSS is taken as the mean speed of the flying 20 m sprint, MAS from the 5-minute run)",
+      "note": "The numbers only. Published profile limits apply only to male elite middle-distance runners; fibre types cannot be derived from them.",
+      "reference": "Sandford et al. (2019, 2021)"
+    },
+    "eccentric_utilization_ratio": {
+      "formula": "CMJ height / squat jump height",
+      "note": "A ratio without rating; its reliability has been little studied (Newbould 2025, 17 women: ICC 0.74, CV 4.4 %). Both jumps should come from the same day and measuring system.",
+      "reference": "McGuigan et al. (2006)"
+    },
+    "cs_intensity_domains": {
+      "formula": "moderate up to 82.3 % CS, heavy up to CS, above that severe",
+      "note": "Only these two limits are supported. Fixed zones in percent of CS (e.g. 65/76/87/96/102/112 %) are not published.",
+      "reference": "Hunter et al. (2024); Poole et al. (2016)"
+    },
     "vo2max_ml_kg_min": {
       "reference": "Cooper (1968), JAMA 203(3):201–204; Léger, Mercier, Gadoury & Lambert (1988), J Sports Sci 6(2):93–101",
       "formula": "Cooper test: (distance in m − 504.9) / 44.73. 20 m shuttle run: 31.025 + 3.238·v − 3.248·A + 0.1536·v·A with v = 8 + 0.5·stage (km/h) and A = age, fixed at 18 from 18 years on",
@@ -7324,73 +7436,83 @@
     },
     "grip_score": {
       "formula": "Mean of grip strength per body weight and hang time, each scaled to 0–100",
-      "note": "To be replaced by an evidence-based combination of maximal strength and endurance of the grip muscles, ideally with sport-specific reference values for grappling sports."
+      "note": "Hidden: the 0–100 scaling has no source. There is no published replacement; grip strength and hang time are shown separately (docs/forschung/punktwerte)."
     },
     "run_economy_score": {
       "formula": "Ratio of race pace to estimated threshold pace, scaled to 0–100",
-      "note": "True running economy is oxygen consumption at submaximal speed and requires spiroergometry. This approximation does not replace it and is labelled accordingly."
+      "note": "True running economy is oxygen uptake at submaximal speed and needs gas-exchange testing. Hidden: this ratio does not measure it, and the 0–100 scaling has no source."
     },
     "bike_threshold_score": {
       "formula": "FTP per body weight, scaled to 0–100",
-      "note": "W/kg at threshold is established; the scaling to 0–100 is a choice of this app and needs a documented reference population."
+      "note": "W/kg at threshold is established; the 0–100 scaling is this app’s own choice without a source. Hidden; watts and watts per kilogram stay visible."
     },
     "swim_technique_score": {
       "formula": "Stroke index (stroke length × speed), scaled to 0–100",
-      "note": "The product is published as the stroke index (Post et al. 2023); the scaling to 0–100 is a choice of this app. It is open whether stroke length is recorded per arm cycle or per arm stroke."
+      "note": "Hidden: the scaling has no source, and the product rises with pace alone. Not an efficiency figure and no verdict on technique."
     },
     "fuel_carbs_g_per_kg": {
       "formula": "Carbohydrate per day by load level: 3–5 / 5–7 / 6–10 / 8–12 g per kg; protein 1.6–2.2 g per kg",
-      "note": "Ranges, not targets. How the level is derived from training minutes is listed as provisional under fuel_load_level. The protein band comes from strength-training data (Morton); 2.2 is the upper limit of the confidence interval; Morton et al. name about 2.2 g per kg as a prudent recommendation for maximal gains in fat-free mass from strength training. Thomas gives 1.2–2.0 g per kg.",
+      "note": "Ranges, not targets. How the level is derived from training minutes is listed as provisional under fuel_load_level. Protein: own setting, applied to all sports, no figure under 18. The protein band comes from strength-training data (Morton); 2.2 is the upper limit of the confidence interval; Morton et al. name about 2.2 g per kg as a prudent recommendation for maximal gains in fat-free mass from strength training. Thomas gives 1.2–2.0 g per kg.",
       "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) for protein"
     },
     "run_vdot": {
       "formula": "VO2 = −4.60 + 0.182258·v + 0.000104·v² (v in m/min); fraction = 0.8 + 0.1894393·e^(−0.012778·t) + 0.2989558·e^(−0.1932605·t); VDOT = VO2 / fraction",
-      "note": "Current VDOT: best run of 3 km or more in the last 150 days, using moving time. Trail runs are excluded. The value applies to the level of the run it comes from. Choices of this app: from 3 km, 150 days, training runs included. A training run tends to give a value that is too low, moving time without pauses one that is too high. KYDON treats values above 90 as measurement errors and ignores them (its own limit).",
+      "note": "Current VDOT: best run of 3 km or more in the last 150 days, using moving time. Trail runs are excluded. The value applies to the level of the run it comes from. Choices of this app: from 3 km, 150 days, training runs included. A training run tends to give a value that is too low, moving time without pauses one that is too high. KYDON treats values above 90 as measurement errors and ignores them (its own limit). Shown is the VDOT of the latest race in the last 150 days, without a race that of the strongest run.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; equations reproduced in: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
-    },
-    "one_rm_kg": {
-      "reference": "Epley (1985); validity limit: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
-      "formula": "Load × (1 + repetitions / 30); a single repetition is the load itself. In the training log, repetitions plus RIR count",
-      "note": "Scatter grows with the number of repetitions. Reynolds et al. (2006): at most ten repetitions for linear equations. The test input allows at most ten; in the training log, sets of more than ten repetitions plus RIR do not count as a best value. The limit of ten has only been shown for chest press and leg press; the app applies it to other exercises too."
-    },
-    "fight_endurance_score": {
-      "formula": "Mean of two partial values (0–100): lowest SJFT or SWFT index and smallest drop across repeated actions",
-      "note": "To be replaced by a validated measure of combat-specific fatigue resistance. The SJFT index alone is supported; combining it with the drop across repetitions is not."
-    },
-    "fatigue_index_percent": {
-      "formula": "Circuit 4 × 30 s: (first − last set) / first × 100. Sprint and power tests: (best − worst or last value) / best × 100. Striking and repetition tests: first 30 s against the rest per 30 s. No value if performance increases",
-      "note": "The calculation itself is common in the sprint literature, but first against last set repeats poorly (Glaister et al. 2004, on sprints); what counts as a notable drop is set here and needs reference values per sport."
-    },
-    "load_spike": {
-      "formula": "Weekly load (sRPE, 7 days) more than 30 % above the mean weekly load of the preceding weeks (last four, at least two of them). Only weeks in which all seven days are known are compared (a rest day is an entry without a session; no entry and sessions without RPE are unknown). If the current day is still open, the week ends yesterday. If data is missing in the current week but all four preceding weeks are complete, it is only reported when the recorded sessions alone are already more than 30 % above («at least»). An entry without a session counts as a rest day only from the first session on, and never on days with training or activity",
-      "note": "Session load itself is published (Foster 1998/2001). The threshold of 30 % is set by this app for the «check your load» hint; it is not a limit for injury risk, and no such limit is established."
-    },
-    "durability_retention_pct": {
-      "formula": "fatigued / fresh performance × 100 (set 4 / set 1, last / best sprint, throw rate C / A, fresh 5 km pace / brick pace, HYROX runs 1–2 / 7–8, combat last / first round)",
-      "note": "The ratio is common; which change is detectable comes from your own scatter (the same threshold as for typical error), never smaller than one reading step of the two measurements. A published measurement error per test is missing."
-    },
-    "fuel_sport_carbs_g_per_kg": {
-      "formula": "Carbohydrate per day by discipline. Endurance: running 5–10 km 5–8, marathon/ultra 6–10, cycling 5–12, swimming 5–8, short triathlon 5–10, long 6–12, rowing 5–8 g per kg. Combat sports, fencing and team sports have their own ranges in the rules",
-      "note": "Working ranges of the Master Specification Fuel Management v2.0, transferred from the consensus papers to the discipline and not checked against the primary text. Each rule carries its evidence record; without a rule the app shows nothing."
-    },
-    "load_monotony": {
-      "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115",
-      "formula": "Session load = duration (min) × session RPE; monotony = mean of daily loads / standard deviation over 7 days (all seven days, otherwise no value); strain = weekly load × monotony. An entry without a session counts as a rest day only from the first session on, and never on days with training or activity",
-      "note": "The diary needs all seven days with an entry and complete RPE: a missing day is not a rest day; a rest day is an entry without a session. The running analysis uses heart-rate based load; there too, a day without activity is a rest day only if the diary records it as one. KYDON rule, not scientifically reviewed: if the days vary by less than 5 % of the mean, there is no value. Standard deviation with n; the source does not specify this. Foster gives no general limits, only individually recognisable ones."
-    },
-    "acute_chronic_ratio": {
-      "reference": "Criticism: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Diary: mean of the last 7 days / mean of the last 28 days (coupled), only when all 28 days are known (a rest day is an entry without a session; no entry or a session without RPE is unknown); if the current day is still open, the window ends yesterday. Runs: load of the last 7 days / weekly average of the 28 days before (uncoupled), from 35 days including the first activity, and only when all 35 days are known (an activity or a rest day entered in the diary; at most the current day is open). An entry without a session counts as a rest day only from the first session on, and never on days with training or activity",
-      "note": "Descriptive only, without a corridor and without a traffic light. Impellizzeri et al. (2020): no evidence that steering the ratio prevents injuries; the coupled form produces spurious correlations (Lolli 2019). The two versions in the product are not the same number."
-    },
-    "readiness_band": {
-      "formula": "Latest value against median and MAD × 1.4826 of the last 28 days; outside from |z| > 1; from seven values, the latest at most 2 days old; the scatter has a lower limit per measure; weekly load against the rolling weekly sums of days 7 to 34 back. An entry without a session counts as a rest day only from the first session on, and never on days with training or activity. Only fully known weeks count; a current day that is still open is left out",
-      "note": "The robust scale is standard statistics; |z| > 1 and the window length are set by this app. For HRV the literature recommends log-transformed RMSSD and a rolling 7-day mean instead of the single value (Plews et al. 2012, 2013); a version based on that would be closer to the literature, but it would not be validated either."
-    },
-    "critical_speed_m_s": {
-      "reference": "Monod & Scherrer (1965); Galbraith et al. (2014); Pettitt, Jamnick & Clark (2012)",
-      "formula": "Slope of the line distance = CS · time + D′ over at least two maximal runs of 2–15 min each, the most recent per distance, at most 90 days before the newest run; in the 3-minute test: mean speed of the last 30 s",
-      "note": "Validity: estimation error against the treadmill 0.14 m/s (Galbraith 2014), not a measurement error between test days. On average CS lies about 8 % above MLSS (Nixon et al. 2021) and is not the same. Runs under 2 min or over 15 min do not count, nor do runs recognised as not maximal. From two runs it is an approximation; the estimation error is not calculated. If the result is below 70 % of the pace of the longest run, there is no value (limit set by KYDON, provisional). D′ is the intercept of the same line. Repeatability according to Galbraith: CV 0.4 % (10 runners). In the sport module the value is shown only if two times differ by more than 60 s (a choice made by KYDON)."
     }
+  },
+  "outlook": {
+    "title": "What comes next",
+    "retest": {
+      "title": "When to test again",
+      "from": "From {{date}}.",
+      "due": "Due since {{date}}.",
+      "own": "{{days}} days after your last measurement, your own interval.",
+      "none": "No interval is backed by evidence for this test. Decide yourself when to measure again.",
+      "change": "Set interval"
+    },
+    "training": {
+      "title": "Train on your own",
+      "hint": "Not a training recommendation: KYDON derives neither exercises nor load from a test result. Here you find content on what this test measures; you choose and set it up yourself.",
+      "search": "View {{focus}}"
+    },
+    "reliability": {
+      "title": "How certain is this",
+      "own": "Whether something has changed is judged against your own variation from {{count}} earlier measurements.",
+      "published": "Whether something has changed is judged against a published measurement error, not your own variation.",
+      "missing": "A single value is a snapshot. Comparable measurements still needed before a change can be judged: {{count}}.",
+      "none": "There is no basis yet for judging a change."
+    },
+    "goal": {
+      "time": "Target time",
+      "remaining": "{{amount}} to go",
+      "one": "Your starting value. Progress towards the goal shows from the next measurement.",
+      "close": "The distance to the goal is smaller than your variation: a repeat could turn out differently.",
+      "variant": "You performed this test in different ways, for example with another load, distance or measuring method. Your goal applies to the test as a whole, so KYDON does not check it off here.",
+      "almost": "just short",
+      "other_one": "{{count}} measurement of this test recorded differently does not count here.",
+      "other_other": "{{count}} measurements of this test recorded differently do not count here.",
+      "metAtStart": "Your first measurement already met this goal.",
+      "since": {
+        "better": "The improvement since your first measurement is larger than your variation.",
+        "worse": "Since your first measurement the value has worsened by more than your variation.",
+        "within_noise": "The change since your first measurement is still within the variation.",
+        "unknown_error": "It cannot be said yet whether the change since your first measurement is more than variation."
+      }
+    }
+  },
+  "competition": {
+    "houseRule": "KYDON rule, not scientifically reviewed: The test dates 12, 6 and 2 weeks before the competition are a suggestion."
+  },
+  "sportModule": {
+    "criticalSpeedRuns": "Only 1.5 miles, 2 miles, 5 km and Cooper count here. The critical speed test and the 3-minute test show their own value with the test."
+  },
+  "caveat": {
+    "noDistance": "Distance not stated. Compared only with results where it is also missing; the distances may have been different.",
+    "vo2maxIft": "VO2max here is an estimate from data on players around 16 years old. Already at 19.5 years it was on average about 4 ml/kg/min too high; it has not been tested for other age groups.",
+    "pmax": "Pmax comes from extending a straight line. If the jump heights with and without added load are close together, it is strongly overestimated: choose loads that clearly lower the height.",
+    "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.",
+    "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.",
+    "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."
   }
 }
