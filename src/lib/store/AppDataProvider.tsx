@@ -1651,7 +1651,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         setStore(fresh)
         setStorageBlocked(false)
       },
-      loadDemo: () => void ladeDemo().then((d) => commitStore(d.buildDemoData(), { plain: true })),
+      loadDemo: () => {
+        const vorher = storeRef.current
+        // Wurde inzwischen etwas eingetragen, ersetzt der Beispielsatz es nicht.
+        void ladeDemo().then(
+          (d) => void (storeRef.current === vorher && commitStore(d.buildDemoData(), { plain: true })),
+          () => {},
+        )
+      },
       store,
       currentStore: () => storeRef.current,
       syncTarget,

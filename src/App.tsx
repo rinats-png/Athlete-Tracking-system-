@@ -317,8 +317,12 @@ export default function App() {
   // Rücksprung aus der Mail «Passwort vergessen» — einmal beim Start gelesen.
   const [recovery, setRecovery] = useState<RecoveryLink>(() => (typeof window === 'undefined' ? null : recoveryLinkOf(window.location.hash)))
 
+  // Es gilt die letzte Wahl: der Beispielsatz darf eine spätere nicht überholen.
+  const wahl = useRef(0)
   const enter = useCallback((next: AppMode) => {
+    const diese = ++wahl.current
     const weiter = () => {
+      if (diese !== wahl.current) return
       writeMode(next)
       setMode(next)
     }

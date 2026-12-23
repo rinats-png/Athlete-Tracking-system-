@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, openGuest } from './helpers'
+import { openDemo, openGuest, resetState } from './helpers'
 
 /**
  * Die Startseite darf beim Start nicht auf etwas warten, das erst NACH dem
@@ -120,4 +120,22 @@ test('Trainer: «Heute» erscheint ohne Lade-Platzhalter davor', async ({ page }
   await page.goto('/', { waitUntil: 'domcontentloaded' })
   await expect(page.locator('main h1').first()).toBeVisible()
   expect(await page.evaluate(() => (window as unknown as { platzhalter?: boolean }).platzhalter ?? false)).toBe(false)
+})
+
+test('Demo getippt, dann doch eigener Bestand: der späte Beispielsatz ändert den Modus nicht', async ({ page }) => {
+  await resetState(page)
+  let frei = () => {}
+  const tor = new Promise<void>((r) => (frei = r))
+  await page.route(/\/assets\/demoSeed-[^/]*\.js$/, async (route) => {
+    await tor
+    await route.continue()
+  })
+  await page.getByRole('button', { name: /Demo ansehen/ }).click()
+  await page.getByRole('button', { name: /Eigenen Bestand anlegen/ }).click()
+  await expect(page.getByRole('button', { name: /Demo ansehen/ })).toHaveCount(0)
+  const geladen = page.waitForResponse(/demoSeed/)
+  frei()
+  await geladen
+  await page.waitForTimeout(500)
+  expect(await page.evaluate(() => localStorage.getItem('kydon.mode'))).toBe('own')
 })

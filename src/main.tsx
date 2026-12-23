@@ -39,7 +39,8 @@ installErrorCapture()
 // englischer Start für einen Moment deutschen Text. Deutsch ist bereits da,
 // die Zusage löst dann sofort auf.
 // Im Demo-Modus gehört der Beispielsatz zum ersten Bild; scheitert er, startet die App ohne ihn.
-const beispiel = readMode() === 'demo' ? ladeDemo().catch(() => null) : null
+// Hängt die Anfrage, bleibt die Seite trotzdem nicht leer.
+const beispiel = readMode() === 'demo' ? Promise.race([ladeDemo().catch(() => null), new Promise((r) => setTimeout(r, 4000))]) : null
 
 let trainer = false
 try {
