@@ -346,7 +346,8 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | KM-1 | gering | Laut Bauseite behoben (`61388680`). Landungstraining war «Pflicht-Grundlage» vor Depth Jumps, jetzt «Grundlage»; das war eine Trainingsvoraussetzung, keine Medizinaussage | `cloud/s-beschwerden`, `EX_PLYO_065`, Feld Transfer |
 | TF-1 | gering | Sportmodul zeigt unter der Zahl die Kennung des Tests («fatigue_circuit_4x30s», «special_judo_fitness_test») statt seines Namens, in allen Sprachen; dem Ermüdungsindex fehlt das Prozentzeichen | Judo-Profil mit Zirkel, `/sportmodul`. `SportModuleScreen.tsx`: `tests.<slug>.name` gibt es nicht, `testName` steht in derselben Datei |
 | TF-2 | mittel | Der Wochenbericht vergleicht mit dem Mittel der vier Vorwochen, sobald 21 Tage erfasst sind, und zählt die bis zu 7 fehlenden Tage als 0. Das Mittel kann so bis zu ein Viertel zu tief liegen und eine Steigerung vortäuschen. «Belastung» verweigert denselben Vergleich. Der Bericht ist auch für Eltern und Verband gedacht; `/woche` und der Montagsbrief nutzen dieselbe Rechnung | In jeder Vorwoche einen Tag ohne Eintrag lassen, `/trainer/wochenbericht`: «im Mittel der vier Wochen davor 1.800 AU». `weekReview.ts:42` |
-| PW-5 | mittel | Auf einem neuen Gerät verschwindet eine angefangene Eingabe, sobald der Bestand vom Server eintrifft: Feld leer, kein Hinweis, keine Sicherung. Trifft Trainer und Athleten mit nur einer Person. `AppShell.tsx` setzt den Bildschirm neu auf (`screenKeyFor`), weil sich mit dem Eintreffen die gewählte Person ändert; ohne diesen Schlüssel grün. `abnahme-eingabe-neues-geraet`, Chromium, auf `e630a69b` und `cloud/p0-gesamt` `3e8bc32d` Im Stand `fcb5f5c8` nicht möglich: dort startet der Abgleich nur von Hand im Profil, und der Schlüssel fehlt (Quelltext, nicht im Browser) | Neues Gerät anmelden, bei langsamem Netz sofort `/tests/cooper_12min` öffnen, Distanz eintippen, Abgleich abwarten |
+| PW-5 | mittel | Auf einem neuen Gerät verschwindet eine angefangene Eingabe, sobald der Bestand vom Server eintrifft: Feld leer, kein Hinweis, keine Sicherung. Trifft Trainer und Athleten mit nur einer Person. `AppShell.tsx` setzt den Bildschirm neu auf (`screenKeyFor`), weil sich mit dem Eintreffen die gewählte Person ändert; ohne diesen Schlüssel grün. `abnahme-eingabe-neues-geraet`, Chromium, auf `e630a69b` und `cloud/p0-gesamt` `3e8bc32d`. Im Stand `fcb5f5c8` nicht möglich: dort startet der Abgleich nur von Hand im Profil, und der Schlüssel fehlt (Quelltext, nicht im Browser) | Neues Gerät anmelden, bei langsamem Netz sofort `/tests/cooper_12min` öffnen, Distanz eintippen, Abgleich abwarten |
+| VA-1 | mittel, vorläufig | Videoauswertung (Sprung, Hantelweg): Trifft ein Bild ein, bevor der Browser `play()` bestätigt hat, hält die App an, der Browser lehnt das `play()` ab, und `videoFrames.ts:252` und `:259` werten das als Ende oder Lesefehler. Folge: «Dieses Video lässt sich hier nicht lesen», oder die Auswertung gilt nach 2 bis 10 von rund 88 Bildern als fertig, beim Sprung ohne Hinweis. In Chromium nachgestellt, auf `e630a69b` und `437e9274`; einmal in Firefox passend dazu gescheitert, Ursache dort noch nicht belegt (Lauf 51240689845). Nicht in `fcb5f5c8`. `videoPose.ts:255` und `:260` (Laufanalyse) sind ähnlich gebaut, ungeprüft | `abnahme-video-start`: Bestätigung von `play()` um 50 ms verzögert, Sprungvideo auswerten |
 | A14-16 | gering | Zehnerskalen (Peak Week gemessen; Körperbild, Libido und RPE nutzen dasselbe Element): Tasten 18,6 px breit bei 22,6 px Abstand statt 24 px (WCAG 2.5.8) | Peak Week, Tag eintragen, 320 px |
 | A17-1 | gering | Der Befund «Tempo bei gleichem Puls hat sich bewegt» trägt ab 10 Läufen «Belegt durch deine Daten»; 10 s/km und 10 Läufe sind eigene Setzungen. `schwellen.md:554` schlägt «Hinweis» vor, in `vorschlaege.md` fehlt der Punkt | `runFinding.ts:85`, 10 Läufe im selben Pulsband, 10 s/km schneller |
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |
@@ -389,7 +390,7 @@ auf `9e3ceb23`, 22.12.: 764 Ausführungen (382 Fälle je Browser), 722 wie erwar
 | Gedrosselte CPU (CDP) | 1 | 1 | Prüffall, geht nur in Chromium |
 | Aufruf abgebrochen (`NS_BINDING_ABORTED`, `NS_ERROR_FAILURE`, unterbrochene Navigation) | 6 | 1 | wahrscheinlich Prüffall: ruft die nächste Seite auf, während die App noch wechselt |
 | Namen unterscheidbar (Gruppentest) | 1 | 1 | wahrscheinlich Prüffall: zählt die Zeilen, ohne auf die Liste zu warten (4 bzw. 0 von 12) |
-| Tastatur: `/suche` und Ablauf bis zum Bericht | 3 | – | **Prüffall, richtiggestellt**: Tab verlässt in Firefox am Ende die Seite. Mit nachgestelltem Verhalten in Chromium scheitert der alte Ablauf mit demselben Fehlertext, der neue besteht und wird bei Fokusfalle und unerreichbarem Ziel rot. Neu: Umschalt+Tab ab dem Suchfeld. Bestätigung im echten Firefox steht aus |
+| Tastatur: `/suche` und Ablauf bis zum Bericht | 3 | – | **Prüffall, richtiggestellt**: Tab verlässt in Firefox am Ende die Seite. Mit nachgestelltem Verhalten in Chromium scheitert der alte Ablauf mit demselben Fehlertext, der neue besteht und wird bei Fokusfalle und unerreichbarem Ziel rot. Neu: Umschalt+Tab ab dem Suchfeld. Im echten Firefox bestätigt (Lauf 51232119364) |
 | Uhr nach dem Neuladen | 2 | – | Laut Koordination im zweiten Lauf (51217908758) in beiden Browsern grün; von mir nicht nachgesehen |
 | Widerruf K-046 | – | 2 | **Prüfweg**: Mit Service Worker erreicht der zweite Abgleich den nachgebildeten Server nicht; ohne ihn beide grün (Lauf 51230783596) |
 | Gegenprobe Kontrast | – | 1 | **ungeklärt**: Die Messung erkennt blasse Schrift dort nicht, Kontrastwerte aus WebKit zählen daher nicht |
@@ -406,7 +407,7 @@ Der Lauf hat keine Bilder oder Aufzeichnungen abgelegt. Zur Klärung braucht es 
 |---|---|
 | `sync-konflikte` «Ungesendetes bleibt als eigene Sicherung» | **Prüffall.** Der Server des Inhabers nannte ein anderes Konto als Eigner; der erste Abgleich nimmt ihm den Bestand, die Ladezeit entscheidet. Bei erzwungener Reihenfolge in Chromium alt rot, richtiggestellt grün (`cloud/browserlauf-2`) |
 | `sync-zuordnung` «frisches Gerät, zwei Personen» | **Mangel der App (PW-5)**, auch in Chromium rot, nicht Firefox |
-| `sync-zuordnung` «Video» | **offen**: Firefox zeigt das Standbild der im Test aufgenommenen Datei und bricht das Lesen dann ab. Klärung mit einer echten Videodatei läuft |
+| `sync-zuordnung` «Video» | **wahrscheinlich Mangel der App (VA-1)**, nicht das Prüfvideo: Dieselbe Aufnahme und eine echte Datei wurden danach in Firefox je dreimal fertig ausgewertet, der Fehler ist also ein Wettlauf |
 
 K-043 gilt im Protokoll als erwartet rot (K-043-1) und verhält sich in Chromium gleich: Nichts wird übertragen, das zweite Konto sieht einen Hinweis und weiter die Leistungswerte.
 
@@ -414,4 +415,15 @@ K-043 gilt im Protokoll als erwartet rot (K-043-1) und verhält sich in Chromium
 **Kein Beleg gegen die App, sondern Prüfweg** (Lauf 51230783596 der Koordination, Protokoll nachgesehen): Ab dem zweiten Laden steuert der Service Worker die Seite, und in WebKit gehen deren Anfragen am nachgebildeten Server vorbei. Ein echter Dienst bekommt GET und POST auch dann, und die Sperre des Abgleichs ist nach dem Neuladen frei.
 Ohne Service Worker bis zum Abbruch 76 grün, rot nur K-043 (bekannt); beide Fälle zu K-046 grün. Der übrige Abgleich läuft als 51233119122. **Offen:** ein seltener Stillstand in WebKit beim ersten Einrichten des Service Workers (1 von 5 und 1 von 3).
 WebKit heisst hier: geprüft ohne Service Worker gegen einen nachgebildeten Server, **nicht abgenommen**.
-Der eigene Lauf 51232119364 (`cloud/browserlauf-2`) prüft Tastatur, Sprungvideo und die berichtigte Sicherung.
+
+### Eigener Lauf 51232119364 (`782d7999`), je drei Wiederholungen
+
+| Fälle | Firefox | WebKit |
+|---|---|---|
+| Tab-Lauf über alle Routen | 2 von 3 | 3 von 3 |
+| Suche: Umschalt+Tab ab dem Suchfeld | 2 von 3 | 3 von 3 |
+| Ablauf nur mit Tastatur, hell und dunkel | 6 von 6 | 6 von 6 |
+| Sprungvideo, Datei / Aufnahme | 3 von 3 / 3 von 3 | 3 von 3 / nicht möglich, dieser WebKit-Bau kann nicht aufnehmen |
+| `sync-konflikte` «eigene Sicherung», richtiggestellt | 3 von 3 | 0 von 3, wohl Prüfweg wie oben (Service Worker) |
+
+Die beiden roten Tastaturfälle in Firefox brachen im Aufbau ab (`page.reload: NS_BINDING_ABORTED` in `helpers.ts`), nicht an der Tastatur. Die Tastaturbedienung ist damit in beiden Browsern belegt.
