@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { compareToEntry, REFERENCES } from '../src/data/references'
@@ -6,6 +7,7 @@ import type { StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
 import { exclusionOf } from '../src/domain/referenceSelection'
 import { resetState } from './helpers'
+import { netz } from './ohneNetz'
 import { withReference } from './referenceFixture'
 
 /**
@@ -158,3 +160,75 @@ for (const theme of ['light', 'dark'] as const)
     if (theme === 'light') await page.screenshot({ path: `${process.env.TMPDIR ?? '/tmp'}/a15-${theme}.png`, fullPage: true })
     fertig()
   })
+
+/** Zeilen der heruntergeladenen Tabelle, nur Griffkraft, als Feldname → Wert. */
+async function tabelle(page: Page) {
+  await page.goto('/bericht')
+  const [datei] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /CSV/ }).first().click()])
+  const [kopf, ...zeilen] = readFileSync(await datei.path(), 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/).map((z) => z.split(/[;,](?=(?:[^"]*"[^"]*")*[^"]*$)/).map((f) => f.replace(/^"|"$/g, '')))
+  expect(kopf).toContain('percentile')
+  const griffe = zeilen.filter((z) => z.includes('grip_strength')).map((z) => Object.fromEntries(kopf.map((k, i) => [k, z[i]])))
+  expect(griffe).toHaveLength(5)
+  return griffe
+}
+for (const n of [29, 49, 119, 199, 400])
+  test(`V13: die Tabelle zum Herunterladen erfindet bei ${n} Personen keinen Rang`, async ({ page }) => {
+    const fertig = await mitPersonen(page, n)
+    await lade(page, OBEN)
+    for (const z of await tabelle(page)) {
+      expect(z.percentile).toBe('')
+      if (n < 30) expect([z.reference_group, z.reference_rule_id, z.percentile_kind]).toEqual(['', '', ''])
+    }
+    fertig()
+  })
+test('V13: die Tabelle nennt die Vergleichsgruppe, die das Ergebnis zeigt', async ({ page }) => {
+  test.fail(true, 'Mangel VG-2: alle fünf Vergleichsspalten der CSV-Datei bleiben leer, obwohl das Ergebnis Gruppe und Bereich nennt; der Export kennt nur Vergleiche mit Stufe, davon hat der Bestand keinen')
+  await lade(page, OBEN)
+  expect(await text(page, '/ergebnis/griff-4')).toContain(NAME)
+  for (const z of await tabelle(page)) expect(z.reference_group).toBe(NAME)
+})
+
+test('V8: Wettkampfeinträge sind keine Personen; eine mitgespeicherte alte Einstufung erscheint nirgends', async ({ page }) => {
+  test.setTimeout(120_000)
+  // Quelle, die Einträge statt Personen zählt (van den Hoek 2024), steht nicht mehr im Bestand.
+  expect(REFERENCES.filter((e) => /van den Hoek/.test(e.source.study) && (e.persons ?? e.source.n) != null).map((e) => e.id)).toEqual([])
+  await lade(page, 68)
+  await page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const vorlage = d.athletes[0].results[4]
+    d.athletes[0].results.push({ ...vorlage, id: 'kniebeuge', testSlug: 'back_squat_1rm', values: { weightKg: 180, reps: 1 }, metrics: { one_rm_kg: 180, relative_strength_bw: 2.25 }, score: 180, ageYears: null,
+      percentile: 97, rating: 'excellent', level: 'excellent', evaluation: { percentile: 97, level: 'excellent', entryId: 'kdk_kniebeuge' }, benchmark: { percentile: 97 } })
+    localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+  })
+  for (const p of ['/ergebnis/kniebeuge', '/verlauf/test/back_squat_1rm', '/tests/back_squat_1rm', '/bericht', '/einseiter', '/performance']) expect(await text(page, p), p).not.toMatch(/\b97\b|[Hh]ervorragend|[Ss]ehr gut/)
+})
+
+test('V16: ohne Gruppe bleiben Entwicklung, Bestwert und eigener Verlauf vollständig', async ({ page }) => {
+  const fertig = await mitPersonen(page, 12)
+  await lade(page, OBEN)
+  const s = await text(page, '/ergebnis/griff-4')
+  expect(s).toContain('71')
+  expect(s).toMatch(/5 (Messungen|vergleichbare)/)
+  expect(s).toMatch(/Ausgangswert|erste[rn]? Messung|Bestwert|Bestleistung/)
+  await expect(page.locator('main svg').first()).toBeVisible()
+  fertig()
+})
+
+test.describe('ohne Netz', () => {
+  test.use({ serviceWorkers: 'allow' })
+  test('V13: Bezugswert der grossen Gruppe steht auch nach Neuladen ohne Netz da', async ({ page, context }) => {
+    await lade(page, OBEN)
+    await page.goto('/ergebnis/griff-4')
+    await page.evaluate(() => navigator.serviceWorker.ready)
+    await page.reload()
+    await expect(page.locator('main')).toContainText('über Perzentil 95')
+    await netz(context, false)
+    try {
+      await page.reload({ waitUntil: 'load' })
+      await expect(page.locator('main')).toContainText(NAME, { timeout: 15_000 })
+      await expect(page.locator('main')).toContainText('über Perzentil 95')
+    } finally {
+      await netz(context, true)
+    }
+  })
+})
