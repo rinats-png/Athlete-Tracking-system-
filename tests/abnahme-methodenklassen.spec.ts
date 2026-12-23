@@ -898,9 +898,8 @@ test.describe('16 Suche und Formatadresse', () => {
 })
 
 /**
- * Zweite Prüfung (nach den Behebungen). `test.fail` heisst: Der beschriebene
- * Soll-Zustand ist heute nicht erfüllt; wird der Mangel behoben, schlägt der
- * Fall an und gehört umgestellt.
+ * Zweite Prüfung (nach den Behebungen). Die Mängel N1 bis N4 lagen als
+ * `test.fail` vor und sind behoben; die Fälle prüfen jetzt den Soll-Zustand.
  */
 const ON = process.env.VITE_TRAINING_PLAN === 'on'
 type Finish = { rpe: number | null; minutes: number | null; feedback: number | null; pain: boolean }
@@ -1004,17 +1003,18 @@ test.describe('17 «Sätze sichern und beenden», Bau off', () => {
   })
 
   test('Planeinheit gelöscht: Beschwerden gehen nicht still verloren', async ({ page }) => {
-    test.fail()
     await held(page, withFinish({ pain: true, rpe: 7 }), [], '/plan/uhr')
     await expect(page.getByTestId('unit-save-report')).toContainText('nicht verloren')
     await page.getByTestId('unit-save').click()
     await expect.poll(async () => (await athlete(page)).workouts.length).toBe(1)
     const a = await athlete(page)
-    expect(/schmerz|beschwerde/i.test(JSON.stringify([a.workouts, a.diary])) || (await painSaved(page))).toBe(true)
+    // Ohne Planeinheit gibt es kein Feld im Bestand: die Meldung bleibt auf dem Gerät (`kydon.workout.reports.v1`).
+    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.workout.reports.v1') ?? '[]'))
+    expect(a.workouts.length === 1 && kept.map((r: Any) => r.pain)).toEqual([true])
+    await expect(page.getByTestId('forgotten-report')).toContainText('nur auf diesem Gerät')
   })
 
   test('Termin schon erledigt: Beschwerden der zweiten Einheit gehen nicht still verloren', async ({ page }) => {
-    test.fail()
     const done = { sessionId: 's-heute', day: isoDay(0), diarySessionId: null, rpe: 7, durationMin: 60, sets: [], feedback: null, pain: false, avgHr: null, maxHr: null, planDay: isoDay(0), swaps: [] }
     await held(page, withFinish({ pain: true, rpe: 7 }), [{ ...planToday(true), completions: [done] }], '/plan/uhr')
     await page.getByTestId('unit-save').click()
@@ -1023,7 +1023,6 @@ test.describe('17 «Sätze sichern und beenden», Bau off', () => {
   })
 
   test('Hinweistext widerspricht sich bei Beschwerden nicht (bleibt offen / gilt als erledigt)', async ({ page }) => {
-    test.fail()
     await held(page, withFinish({ pain: true }))
     const box = page.getByTestId('unit-unfinished')
     await expect(box).toContainText('gilt im Plan als erledigt')
@@ -1031,7 +1030,6 @@ test.describe('17 «Sätze sichern und beenden», Bau off', () => {
   })
 
   test('Beschwerden ohne abgehakten Satz: auch im Konflikt gibt es einen Weg zum Sichern', async ({ page }) => {
-    test.fail()
     await held(page, withFinish({ pain: true, rpe: 7 }, { data: { sets: [] } }), [planToday(true)], '/plan/uhr')
     await expect(page.getByTestId('workout-conflict')).toBeVisible()
     await expect(page.getByTestId('unit-save')).toBeVisible({ timeout: 3_000 })
@@ -1081,26 +1079,24 @@ test.describe('18 Drei Stunden ohne Eingabe, Beschwerden waren angekreuzt', () =
   }
 
   test('Beschwerden bleiben erhalten', async ({ page }) => {
-    test.fail()
     await auto(page)
     expect(await painSaved(page)).toBe(true)
   })
 
-  test('Die Meldung sagt, dass Beschwerden nicht übernommen sind', async ({ page }) => {
-    test.fail()
+  test('Die Meldung sagt, was mit den Beschwerden geschah', async ({ page }) => {
     await auto(page)
     await expect(page.getByTestId('forgotten-notice')).toContainText(/Beschwerden|Schmerz/, { timeout: 3_000 })
   })
 
   test('Danach bleibt «+10 %» gesperrt', async ({ page }) => {
-    test.fail()
     await auto(page)
     await page.goto('/plan/block')
     await page.getByTestId('own-adjust-10').click()
     const outcome = page.locator('[data-testid="own-adjust-blocked"], [data-testid="own-adjust-preview"]')
     await outcome.first().waitFor()
     test.info().annotations.push({ type: 'Befund', description: await outcome.first().innerText() })
-    await expect(outcome.first()).toHaveAttribute('data-testid', 'own-adjust-blocked', { timeout: 1_000 })
+    // Die Sperrmeldung steht in der Vorschau-Box: nach ihr selbst fragen, nicht nach dem ersten Treffer.
+    await expect(page.getByTestId('own-adjust-blocked')).toBeVisible({ timeout: 1_000 })
   })
 
   test('Gegenprobe: dieselbe Angabe als Erledigung gespeichert sperrt «+10 %»', async ({ page }) => {
@@ -1114,7 +1110,6 @@ test.describe('18 Drei Stunden ohne Eingabe, Beschwerden waren angekreuzt', () =
 
   test('Vorschau: nach dem Verlust schlägt die App keine Steigerung vor', async ({ page }) => {
     test.skip(!PREVIEW, 'Vorschläge gibt es nur in der Vorschau')
-    test.fail()
     await openGuest(page)
     await allowPainNotes(page)
     await putBlocks(page, [{ ...own(), completions: [done(-7), done(-5)] }])
@@ -1243,4 +1238,7 @@ test('21 Trainingsschwerpunkt je Achse: was Analyse und Bericht von sich aus nen
   }
   check()
   test.info().annotations.push({ type: 'Befund', description: JSON.stringify(seen) })
+  // Die Empfehlung zum Schwerpunkt nur in der Vorschau, die Diagnose in jedem Bau.
+  expect(Object.values(seen)).toEqual(PREVIEW ? [true, true] : [false, false])
+  await expect(page.locator('main')).toContainText(/Griffkraft|Kraft|Ausdauer/)
 })

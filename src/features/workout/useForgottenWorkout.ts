@@ -13,9 +13,9 @@ import { useAppData } from '@/lib/store/AppDataProvider'
  * nachgeladen, wenn es nötig ist (Startpaket).
  */
 export function useForgottenWorkout(): void {
-  const { saveWorkout } = useAppData()
-  const save = useRef(saveWorkout)
-  save.current = saveWorkout
+  const data = useAppData()
+  const app = useRef(data)
+  app.current = data
   useEffect(() => {
     let busy = false
     const check = () => {
@@ -23,7 +23,7 @@ export function useForgottenWorkout(): void {
       if (busy || !w || !isForgotten(w, Date.now())) return
       busy = true
       void import('./saveForgotten')
-        .then((m) => m.saveForgotten(w, (x, opts) => save.current(x, opts)))
+        .then((m) => m.saveForgotten(w, (x, opts) => app.current.saveWorkout(x, opts), { app: app.current }))
         .finally(() => {
           busy = false
         })

@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
 import { planMode } from '@/domain/planMode'
+import { useLockBlocks } from '@/features/plan/useLockBlocks'
 
 /**
  * «Training anpassen» für eigene und berechnete Pläne (Bereich 9): dieselbe
@@ -22,16 +23,18 @@ import { planMode } from '@/domain/planMode'
 export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
   const { data, trainingBlocks, saveTrainingBlock, saveOwnBounds } = useAppData()
+  // Für die Sperren: samt noch nicht gespeicherter Beschwerden.
+  const lockBlocks = useLockBlocks()
   const today = localDay()
   // Ausserhalb der Vorschau weder Steigerungs- noch Entlastungsvorschlag; der eigene Wunsch bleibt.
-  const review = useMemo(() => shownReview(reviewFeedback(block, today, painKnownHere(), trainingBlocks, isMinor(data.profile.birthDate, today)), planMode(import.meta.env?.VITE_TRAINING_PLAN)), [block, today, trainingBlocks, data.profile.birthDate])
+  const review = useMemo(() => shownReview(reviewFeedback(lockBlocks.find((b) => b.id === block.id) ?? block, today, painKnownHere(), lockBlocks, isMinor(data.profile.birthDate, today)), planMode(import.meta.env?.VITE_TRAINING_PLAN)), [block, today, trainingBlocks, lockBlocks, data.profile.birthDate])
   // Eigene Grenzen liegen ab Schema 48 am Block (`ownBounds`). Hier lokal
   // gehalten, damit eine halb eingetippte Spanne nicht verschwindet; gespeichert
   // wird bereinigt (`cleanBounds` in `saveOwnBounds`).
   const [bounds, setBounds] = useState<OwnBounds>(() => cleanBounds(block.ownBounds ?? {}))
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
-  const proposal = useMemo(() => (pct != null ? proposeOwnAdjustment(block, pct, { today, bounds, rules: TRAINING_RULES, blocks: trainingBlocks }) : null), [pct, block, today, bounds, trainingBlocks])
+  const proposal = useMemo(() => (pct != null ? proposeOwnAdjustment(block, pct, { today, bounds, rules: TRAINING_RULES, blocks: lockBlocks }) : null), [pct, block, today, bounds, lockBlocks])
   const positions = useMemo(() => ownPositions(block, today), [block, today])
 
   const label = (sessionId: string, part: number) => {

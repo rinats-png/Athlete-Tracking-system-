@@ -131,13 +131,15 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 
 ## Mängel aus der unabhängigen Abnahme (Zweig `agent/abnahme-behebung`)
 
-M1, M2, M5 und L1 bis L9 sind bearbeitet, nicht neu abgenommen. Offen:
+M1, M2, M5, L1 bis L10, N1 bis N4 und E2 sind bearbeitet, nicht neu abgenommen. Offen:
 
 | Was | Wartet auf |
 |---|---|
-| Das automatische Sichern nach drei Stunden übernimmt Schmerz und Rückmeldung nicht (nur «Sätze sichern und beenden»: Einheit gilt dann wie beim Abschluss als erledigt) | Betreiber (Umfang) |
-| «Sätze sichern und beenden»: Ohne passende Planeinheit (gelöscht) oder bei schon erledigtem Termin gehen nur Sätze, Anstrengung und Dauer ins Trainingslog, Schmerz und Rückmeldung nicht | Betreiber (braucht Schemaänderung) |
-| Hinweis zu Nr. 31 und 34 im Planentwurf `/plan/neu` nicht am Bildschirm geprüft (kein Bestand, der Kraft und Ausdauer zugleich plant) | Sitzung Methoden |
+| E1: In `on` sind ungeprüfte Planvorlagen wählbar (Wochenstruktur und Tage, Dosis offen), der Kommentar in `PlanTemplatesScreen.tsx` sagt «nur hinter dem Vorschauschalter». Durch Betreiberentscheidung 08 Nr. 10 berührt | Sitzung Trainingsmethoden |
+| N5: Beschwerden einer anderen, zuvor angesehenen Einheit (`data.units`, ohne abgehakten Satz) werden beim Sichern nicht gespeichert; kleinste Lösung wäre ein Hinweis beim Wechsel | Betreiber |
+| Gelöschte Planeinheit: Beschwerden und Rückmeldung bleiben nur auf dem Gerät (`kydon.workout.reports.v1`; kein Abgleich, kein Export, Sperre 14 Tage). Für Abgleich braucht es ein Feld: `pain` (optional) an der Tagebuch-Einheit, mit Schema-Version +1 | Betreiber |
+| «Verwerfen und hier starten» verwirft auch angekreuzte Beschwerden einer begonnenen Einheit | Betreiber |
+| Hinweis zu Nr. 31 und 34 im Planentwurf `/plan/neu`: mit ausgeliefertem Bestand nicht erreichbar (keine Referenz trägt eine Stufe), geprüft nur mit nachgebauten Daten | Sitzung Methoden |
 | Neue Texte und geänderte Übungstexte in sieben Sprachen ohne muttersprachliche Prüfung | Betreiber |
 
 ## Stand Sitzung Methoden (übernommen mit f10a3a7a, Fortsetzung auf `cloud/s-methoden-2`)

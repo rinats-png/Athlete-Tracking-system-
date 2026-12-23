@@ -5222,7 +5222,20 @@
     "say": {
       "restOver": "Pausen er over"
     },
+    "report": {
+      "done": "Opplysningene dine om plager og tilbakemelding er lagret med; økten regnes som gjennomført i planen.",
+      "noted": "Opplysningene dine om plager og tilbakemelding er lagt til på den allerede gjennomførte økten.",
+      "ask": "Opplysningene dine om plager og tilbakemelding er tatt vare på på denne enheten. I planen lagres de først med anstrengelsen. En avkrysset plage sperrer allerede økninger.",
+      "gone": "Den planlagte økten finnes ikke lenger. Opplysningene dine blir bare tatt vare på på denne enheten; en avkrysset plage sperrer økninger her i 14 dager.",
+      "noSets": "Avsluttet uten avhukede sett; dagboken viser {{min}} min.",
+      "askTitle": "Anstrengelse mangler: {{title}} {{day}}",
+      "askBody": "Du har lagt inn plager eller tilbakemelding for denne økten. Med anstrengelsen lagres de i planen.",
+      "later": "Senere"
+    },
     "unitSave": {
+      "reportNoted": "Du har lagt inn plager eller tilbakemelding. Økten er allerede gjennomført i planen; for at det ikke skal gå tapt, legges det til der. Da trengs anstrengelsen.",
+      "reportGone": "Den planlagte økten finnes ikke lenger. Opplysningene dine går ikke tapt, men blir bare på denne enheten; en avkrysset plage sperrer økninger her i 14 dager.",
+      "buttonReport": "Lagre opplysningene og avslutt",
       "report": "Du har lagt inn plager eller tilbakemelding. For at det ikke skal gå tapt, lagres økten som ved avslutning og regnes som gjennomført i planen. Da trengs anstrengelsen.",
       "button": "Lagre sett og avslutt",
       "why": "Du kan lagre den her. Settene havner i treningsloggen, og den planlagte økten står fortsatt åpen i planen.",

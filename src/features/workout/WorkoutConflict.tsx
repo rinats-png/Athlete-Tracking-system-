@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { ActiveWorkout } from '@/domain/activeWorkout'
-import { setsOf } from '@/domain/forgottenWorkout'
+import { reportedFinish, setsOf } from '@/domain/forgottenWorkout'
 import { useOtherAthlete } from './useOtherAthlete'
 import { SaveUnitButton } from './SaveUnitButton'
 
@@ -20,7 +20,7 @@ export function WorkoutConflict({ other, onReplace, onSaved }: { other: ActiveWo
       <p className="mt-1 text-[13px] text-ink-secondary">{t('workout.conflict.body')}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Link to={other.path} onClick={owner.open} className="k-action inline-flex min-h-11 items-center px-4 text-[13px] font-semibold">{t('workout.conflict.continue')}</Link>
-        {!other.parent && setsOf(other.data).length > 0 && <SaveUnitButton unit={other} onSaved={onSaved} />}
+        {!other.parent && (setsOf(other.data).length > 0 || (other.kind === 'plan' && reportedFinish(other.data) != null)) && <SaveUnitButton unit={other} onSaved={onSaved} />}
         <button type="button" onClick={onReplace} data-testid="workout-conflict-replace" className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('workout.conflict.replace')}</button>
       </div>
     </div>

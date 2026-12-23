@@ -5222,7 +5222,20 @@
     "say": {
       "restOver": "Fin du repos"
     },
+    "report": {
+      "done": "Tes indications de gêne et ton retour sont enregistrés avec la séance ; elle compte comme faite dans le plan.",
+      "noted": "Tes indications de gêne et ton retour ont été ajoutés à la séance déjà faite.",
+      "ask": "Tes indications de gêne et ton retour sont gardés sur cet appareil. Ils ne sont enregistrés dans le plan qu’avec l’effort ressenti. Une gêne cochée bloque déjà les augmentations de charge.",
+      "gone": "La séance prévue n’existe plus. Tes indications restent gardées uniquement sur cet appareil ; une gêne cochée y bloque les augmentations de charge pendant 14 jours.",
+      "noSets": "Terminée sans série cochée ; le journal indique {{min}} min.",
+      "askTitle": "Effort manquant : {{title}} du {{day}}",
+      "askBody": "Tu as saisi une gêne ou un retour pour cette séance. Avec l’effort ressenti, ils sont enregistrés dans le plan.",
+      "later": "Plus tard"
+    },
     "unitSave": {
+      "reportNoted": "Tu as saisi une gêne ou un retour. Cette séance est déjà faite dans le plan ; pour ne pas les perdre, ils y sont ajoutés. Il faut pour cela l’effort ressenti.",
+      "reportGone": "La séance prévue n’existe plus. Tes indications ne sont pas perdues, mais restent uniquement sur cet appareil ; une gêne cochée y bloque les augmentations de charge pendant 14 jours.",
+      "buttonReport": "Enregistrer les indications et terminer",
       "report": "Tu as saisi une gêne ou un retour. Pour ne pas les perdre, la séance est enregistrée comme à la clôture et compte comme faite dans le plan. Il faut pour cela l’effort ressenti.",
       "button": "Enregistrer les séries et terminer",
       "why": "Tu peux l’enregistrer ici. Les séries vont dans le journal d’entraînement, la séance prévue reste ouverte dans le plan.",

@@ -5222,7 +5222,20 @@
     "say": {
       "restOver": "Se acabó el descanso"
     },
+    "report": {
+      "done": "Tus datos de molestias y tu valoración se han guardado; la sesión cuenta como hecha en el plan.",
+      "noted": "Tus datos de molestias y tu valoración se han añadido a la sesión que ya estaba hecha.",
+      "ask": "Tus datos de molestias y tu valoración quedan guardados en este dispositivo. En el plan solo se guardan con el esfuerzo percibido. Una molestia marcada ya bloquea las subidas de carga.",
+      "gone": "La sesión prevista ya no existe. Tus datos quedan guardados solo en este dispositivo; una molestia marcada bloquea aquí las subidas de carga durante 14 días.",
+      "noSets": "Finalizada sin series marcadas; en el diario constan {{min}} min.",
+      "askTitle": "Falta el esfuerzo: {{title}} del {{day}}",
+      "askBody": "Has anotado una molestia o una valoración en esta sesión. Con el esfuerzo percibido se guardan en el plan.",
+      "later": "Más tarde"
+    },
     "unitSave": {
+      "reportNoted": "Has anotado una molestia o una valoración. Esta sesión ya está hecha en el plan; para no perderlas, se añaden allí. Para ello hace falta el esfuerzo percibido.",
+      "reportGone": "La sesión prevista ya no existe. Tus datos no se pierden, pero quedan solo en este dispositivo; una molestia marcada bloquea aquí las subidas de carga durante 14 días.",
+      "buttonReport": "Guardar los datos y finalizar",
       "report": "Has anotado una molestia o una valoración. Para no perderlas, la sesión se guarda como al finalizar y cuenta como hecha en el plan. Para ello hace falta el esfuerzo percibido.",
       "button": "Guardar series y terminar",
       "why": "Puedes guardarla aquí. Las series van al registro de entrenamiento y la sesión prevista sigue abierta en el plan.",

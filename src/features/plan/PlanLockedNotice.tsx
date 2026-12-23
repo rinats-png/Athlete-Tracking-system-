@@ -4,6 +4,7 @@ import { Panel } from '@/components/ui/Panel'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
+import { uniqueCompletions } from '@/domain/trainingBlock'
 
 /**
  * Ein gespeicherter Plan, den dieser Bau nicht öffnet (`domain/selfMadePlan.ts`):
@@ -19,7 +20,7 @@ export function PlanLockedNotice({ block, onPause }: { block: StoredTrainingBloc
         <h2 className="text-[17px] font-semibold">{t('planOff.title')}</h2>
         <p className="text-[14px]">{t('planOff.locked')}</p>
         <p className="text-[13px] break-words text-ink-secondary">
-          {block.name || t(`plan.phase.${block.phase}`)} · {t('planChoice.line', { date: formatDate(`${block.startDay}T12:00:00Z`, locale), weeks: block.weeks, done: block.completions.length })}
+          {block.name || t(`plan.phase.${block.phase}`)} · {t('planChoice.line', { date: formatDate(`${block.startDay}T12:00:00Z`, locale), weeks: block.weeks, done: uniqueCompletions(block).length })}
         </p>
         <p className="text-[12px] text-ink-muted">{t('planOff.kept')}</p>
         {onPause ? (
