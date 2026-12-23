@@ -201,3 +201,11 @@ test('nächste Messung nicht über der Grenze: Satz mit Verweis auf die Richtung
     expect(await page.evaluate(() => document.documentElement.scrollWidth), lang).toBeLessThanOrEqual(320)
   }
 })
+
+test('nächste Messung weit in der Gegenrichtung: «nicht in derselben Richtung», neben dem Urteil «schlechter»', async ({ page }) => {
+  const block = await open(page, series('cooper_12min', [2500, 2520, 2480, 2500, 2600, 2300]))
+  await expect(block.getByTestId('development-comparison')).toHaveAttribute('data-verdict', 'worse')
+  await expect(block.getByTestId('development-note-confirmation')).toContainText('nicht in derselben Richtung')
+  await page.goto('/ergebnis/m4', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('development-confirmation')).toContainText('nicht in derselben Richtung ausserhalb')
+})

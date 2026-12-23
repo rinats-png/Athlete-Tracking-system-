@@ -6692,7 +6692,7 @@
     "confirmation": {
       "pending": "Hittills visar bara den här mätningen det. Nästa mätning en annan dag visar om den stöder skillnaden.",
       "confirmed": "Även nästa mätning ligger i sig utanför din vanliga variation, i samma riktning. Det talar för en förändring men bevisar den inte.",
-      "not_confirmed": "Nästa mätning ligger i sig inte utanför din vanliga variation.",
+      "not_confirmed": "Nästa mätning ligger i sig inte utanför din vanliga variation i samma riktning.",
       "seeDirection": "Hela seriens riktning säger mer."
     },
     "detection": {
@@ -6701,7 +6701,7 @@
     },
     "previousConfirmation": {
       "confirmed": "Mätningen före låg utanför din vanliga variation. Den här mätningen ligger också tydligt på samma sida. Det talar för en förändring men bevisar den inte.",
-      "not_confirmed": "Mätningen före låg utanför din vanliga variation, den här gör det inte i sig."
+      "not_confirmed": "Mätningen före låg utanför din vanliga variation, den här gör det i sig inte i samma riktning."
     },
     "deviceMissing": "Utrustning inte angiven. Ett byte av utrustning skulle här se ut som en förändring. Ange utrustningen vid kommande mätningar.",
     "literatureMissing": "Det finns ett publicerat mätfel för det här testet. Det gäller ännu inte här eftersom följande uppgifter saknas: {{list}}. När det finns tillräckligt många egna mätningar räknas din egen variation.",

@@ -6692,7 +6692,7 @@
     "confirmation": {
       "pending": "De momento solo lo muestra esta medición. La próxima, otro día, mostrará si respalda la diferencia.",
       "confirmed": "La siguiente medición, por sí sola, también queda fuera de tu variación habitual, en la misma dirección. Esto apunta a un cambio, pero no lo demuestra.",
-      "not_confirmed": "La siguiente medición, por sí sola, no queda fuera de tu variación habitual.",
+      "not_confirmed": "La siguiente medición, por sí sola, no queda fuera de tu variación habitual en la misma dirección.",
       "seeDirection": "La dirección de toda la serie dice más."
     },
     "detection": {
@@ -6701,7 +6701,7 @@
     },
     "previousConfirmation": {
       "confirmed": "La medición anterior quedó fuera de tu variación habitual. Esta también queda claramente del mismo lado. Esto apunta a un cambio, pero no lo demuestra.",
-      "not_confirmed": "La medición anterior quedó fuera de tu variación habitual; esta, por sí sola, no."
+      "not_confirmed": "La medición anterior quedó fuera de tu variación habitual; esta, por sí sola, no lo está en la misma dirección."
     },
     "deviceMissing": "Aparato no indicado. Un cambio de aparato parecería aquí un cambio de rendimiento. Indica el aparato en las próximas mediciones.",
     "literatureMissing": "Para este test existe un error de medición publicado. Aquí todavía no se aplica porque faltan estos datos: {{list}}. En cuanto haya suficientes mediciones tuyas, cuenta tu propia variación.",

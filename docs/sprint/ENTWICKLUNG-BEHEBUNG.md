@@ -40,7 +40,7 @@ Annahmen: das Trendwort im Verlauf, nicht das Urteil am einzelnen Ergebnis; acht
 - Gestützt ist sie, wenn auch die nächste Messung für sich allein in derselben Richtung über der **ganzen** Grenze der ersten Meldung liegt, gegen dieselben vier davor. Entscheid der Koordination vom 23.12.: Regel 7 lässt Aussagen über eine Veränderung nur gegen den Messfehler zu; eine übersehene echte Veränderung ist der kleinere Fehler. Vorher galten das Mittel beider und die halbe Grenze.
 - Das Wort «Bestätigt» steht nicht mehr da. Auch von Meldungen aus reinem Zufall erfüllen 13 bis 21 % die Regel; der Text sagt deshalb, wo die nächste Messung liegt, und dass das für eine Veränderung spricht, sie aber nicht beweist.
 - Genommen wird die nächste Messung an einem anderen Tag unter gleichen Bedingungen, wie sie kommt. Eine spätere auszusuchen geht nicht.
-- Sonst heisst es «Die nächste Messung liegt für sich allein nicht ausserhalb deiner üblichen Schwankung.», nicht «schlechter». Steht darunter eine Richtung der Messreihe, folgt: «Mehr sagt die Richtung der ganzen Messreihe.» Der Satz sagt nicht, es sei nichts verändert, denn daneben kann zu Recht «besser» stehen.
+- Sonst heisst es «Die nächste Messung liegt für sich allein nicht in derselben Richtung ausserhalb deiner üblichen Schwankung.», nicht «schlechter». «In derselben Richtung» gehört dazu: Schlägt sie weit zur anderen Seite aus, liegt sie sehr wohl ausserhalb. Steht darunter eine Richtung der Messreihe, folgt: «Mehr sagt die Richtung der ganzen Messreihe.» Der Satz sagt nicht, es sei nichts verändert, denn daneben kann zu Recht «besser» stehen.
 
 Anteil der ersten Meldungen, die danach als gestützt gelten (4 / 8 Messungen davor). Die letzte Spalte ist mit der gebauten Regel neu gerechnet: ohne Veränderung aus rund 15 000 bis 18 000 Meldungen (Unsicherheit unter 1 Prozentpunkt), sonst aus 12 000 Läufen. Die beiden anderen stammen aus 12 000 Läufen.
 
@@ -51,7 +51,7 @@ Anteil der ersten Meldungen, die danach als gestützt gelten (4 / 8 Messungen da
 | bleibend 2 Schwankungsbreiten | 91 / 91 % | 84 / 84 % | 54 / 52 % |
 | bleibend 3 Schwankungsbreiten | 97 / 98 % | 95 / 95 % | 69 / 73 % |
 
-Der Preis: Bei einer bleibenden Veränderung um 2 Schwankungsbreiten steht rund jedes zweite Mal da, die nächste Messung liege für sich allein nicht ausserhalb der üblichen Schwankung.
+Der Preis: Bei einer bleibenden Veränderung um 2 Schwankungsbreiten steht rund jedes zweite Mal da, die nächste Messung liege für sich allein nicht in derselben Richtung ausserhalb der üblichen Schwankung.
 
 Gerechnet mit acht Messungen vor einer bleibenden Veränderung, 10 000 Läufe je Zeile (`scripts/bestaetigungSim.ts`). Anteil, der spätestens bei der 2. und 6. Messung danach erkannt ist:
 

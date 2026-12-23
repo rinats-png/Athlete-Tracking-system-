@@ -6692,7 +6692,7 @@
     "confirmation": {
       "pending": "Pour l’instant, seule cette mesure le montre. La prochaine, un autre jour, montrera si elle appuie l’écart.",
       "confirmed": "La mesure suivante, à elle seule, se situe elle aussi hors de ta variation habituelle, dans le même sens. Cela plaide pour un changement, sans le prouver.",
-      "not_confirmed": "La mesure suivante, à elle seule, ne se situe pas hors de ta variation habituelle.",
+      "not_confirmed": "La mesure suivante, à elle seule, ne se situe pas hors de ta variation habituelle dans le même sens.",
       "seeDirection": "La direction de toute la série en dit plus."
     },
     "detection": {
@@ -6701,7 +6701,7 @@
     },
     "previousConfirmation": {
       "confirmed": "La mesure précédente se situait hors de ta variation habituelle. Celle-ci se situe elle aussi nettement du même côté. Cela plaide pour un changement, sans le prouver.",
-      "not_confirmed": "La mesure précédente se situait hors de ta variation habituelle ; celle-ci, à elle seule, non."
+      "not_confirmed": "La mesure précédente se situait hors de ta variation habituelle ; celle-ci, à elle seule, ne l’est pas dans le même sens."
     },
     "deviceMissing": "Appareil non indiqué. Un changement d’appareil ressemblerait ici à une évolution. Indique l’appareil lors des prochaines mesures.",
     "literatureMissing": "Une erreur de mesure publiée existe pour ce test. Elle ne s'applique pas encore ici, car ces informations manquent : {{list}}. Dès qu'il y a assez de mesures à toi, c'est ta propre variation qui compte.",
