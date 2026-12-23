@@ -1,0 +1,30 @@
+# Nur auf dem Belegzweig; gehört nicht in die Integration. Die Cloud-Umgebung hat nur Chromium:
+# hier laufen die Prüffälle zum Zeitfeld in Firefox und WebKit.
+name: Beleg Zeitfeld
+on:
+  push:
+    branches: ['cloud/b-zeitfeld-beleg']
+permissions:
+  contents: read
+jobs:
+  zeitfeld:
+    name: Zeitfeld ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: scripts/cloud/bau.sh "$PWD/dist"
+      - run: npx playwright test tests/zeitfeld.spec.ts --project=${{ matrix.browser }} --workers=2 --retries=0 --trace off --reporter=list
+        env:
+          KYDON_DIST: ${{ github.workspace }}/dist
+          KYDON_ALLE_BROWSER: '1'
