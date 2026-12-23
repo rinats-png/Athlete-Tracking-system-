@@ -46,7 +46,8 @@
   "src/lib/supabase/healthPerson.ts",
   "src/lib/supabase/healthRun.ts",
   "tests/alteAppAktualisiert.spec.ts",
-  "tests/fremdpruefung-loeschen.spec.ts"
+  "tests/fremdpruefung-loeschen.spec.ts",
+  "tests/security.spec.ts"
  ],
  "haengtAb": [
   "P0-S1"
