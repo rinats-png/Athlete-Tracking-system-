@@ -24,7 +24,7 @@ import gemeinsam as g  # noqa: E402
 REPO = HIER.parents[1]
 WERTE = REPO / 'docs' / 'forschung' / 'referenzdb' / 'werte'
 STANDARD = REPO.parent / 'forschungsdaten'
-OHNE = ('gemeinsam', 'laden', 'abgleich', 'verzeichnis')
+OHNE = ('gemeinsam', 'laden', 'abgleich', 'verzeichnis', 'fastgleich', 'fastgleich_opl')
 
 
 def module():

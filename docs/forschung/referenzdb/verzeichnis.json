@@ -3187,7 +3187,7 @@
    "personen": 1215,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "Unterarmstütz und Standweitsprung (13 Jahre) doppelt gerechnet, zurückgestellt: andere Abbruchregel (eine Korrektur erlaubt) und zwei statt drei Versuche. Häufung bei genau 180 s, wahrscheinlich Abbruch in einzelnen Schulen. Griffkraft (Mittel beider Hände, Arm gestreckt) und 4×10 m (mit Schwämmen) passen nicht.",
+   "grund": "Unterarmstütz und Standweitsprung (13 Jahre) doppelt gerechnet, zurückgestellt: andere Abbruchregel (eine Korrektur erlaubt) und zwei statt drei Versuche. Häufung bei genau 180 s, wahrscheinlich Abbruch in einzelnen Schulen. Griffkraft (Mittel beider Hände, Arm gestreckt) und 4×10 m (mit Schwämmen) passen nicht. Zusätzlich stimmen 97 von 1215 Zeilen fast ganz mit einer anderen überein (23.12.2026, FASTGLEICH.md).",
    "tests": [
     "plank_hold",
     "standing_broad_jump",
