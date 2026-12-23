@@ -124,17 +124,23 @@ test('G4 Wiederbeleben ohne Nutzlast gegen Widerruf: keine Verklemmung, nichts b
   expect(fehler).toEqual([])
 })
 
-test('G5 Gesundheitsschicht gesperrt: auch Abschriften für den Trainer legt und liest die alte App nicht', async () => {
+test('G5 Gesundheitsschicht gesperrt: auch Abschriften für den Trainer legt die alte App nicht mehr an; auflisten und beenden kann sie sie', async () => {
   const [trainer, k] = [await konto('g5t', 'coach'), await konto('g5')]
   await verknuepfen(trainer, k)
   await zusagen(k, 'a')
   ausfuehren(`select public.set_consent_rule('health', false)`)
   try {
     const nurGrenze = await teilen(k, trainer, 'a', ALT)
-    const lesen = await anfrage(trainer.token, 'GET', '/rest/v1/health_shares?select=payload', undefined, ALT)
-    festhalten('g5', { nurGrenze: nurGrenze.status, lesen })
+    const geaendert = await anfrage(k.token, 'PATCH', `/rest/v1/health_shares?owner_id=eq.${k.id}`, { payload: 'v1.y' }, ALT)
+    const neu = await teilen(k, trainer, 'a')
+    const lesen = await anfrage(k.token, 'GET', '/rest/v1/health_shares?select=category', undefined, ALT)
+    const beendet = await anfrage(k.token, 'DELETE', `/rest/v1/health_shares?owner_id=eq.${k.id}`, undefined, ALT)
+    festhalten('g5', { nurGrenze: nurGrenze.status, geaendert: geaendert.status, neu: neu.status, lesen, beendet })
     expect.soft(nurGrenze.status, 'schreiben').toBe(426)
-    expect(lesen.status, 'lesen').toBe(426)
+    expect.soft(geaendert.status, 'ändern').toBe(426)
+    expect.soft(neu.status, 'die neue App').toBe(201)
+    expect.soft([lesen.status, lesen.body], 'auflisten').toEqual([200, [{ category: 'lab' }]])
+    expect(beendet.body, 'beenden').toHaveLength(1)
   } finally { ausfuehren(`select public.set_consent_rule('health', true)`) }
 })
 
@@ -170,6 +176,29 @@ test('G8 gesundheitsnahe Zusage ohne Netz gegen einen fremden Widerruf', async (
   const gilt = zahl(`public.sensitive_consents where user_id = '${k.id}' and withdrawn_at is null`)
   festhalten('g8', { spaet: spaet.status, gilt })
   expect(gilt, 'die alte Zusage hebt den Widerruf auf').toBe(0)
+})
+
+test('G8b neue Zusage gegen den gelesenen Stand, die Uhr geht zwei Stunden nach: sie gilt, und ein zweiter Widerruf danach bleibt', async () => {
+  const k = await konto('g8b')
+  const nach = () => new Date(Date.now() - 7_200_000).toISOString()
+  const gegen = (gesehen: string, zeit: string) => anfrage(k.token, 'PATCH', `/rest/v1/sensitive_consents?user_id=eq.${k.id}&withdrawn_at=eq.${encodeURIComponent(gesehen)}`, { version: '2026-10-13', granted_at: zeit, age_confirmed: true, withdrawn_at: null }, NEU)
+  const stand = () => sql<{ w: string | null; g: string }>(`select withdrawn_at as w, granted_at as g from public.sensitive_consents where user_id = '${k.id}'`)[0]
+  await nahZusage(k)
+  await nahWiderruf(k)
+  const w = stand().w!
+  const zeit = nach()
+  const neu = await gegen(w, zeit)
+  const gilt = stand()
+  await nahWiderruf(k)
+  // Dieselbe Zusage noch einmal, etwa nach verlorener Antwort: Sie nennt den ersten Widerruf, nicht den zweiten.
+  const nochmal = await gegen(w, zeit)
+  const ende = stand()
+  festhalten('g8b', { w, neu, gilt, nochmal, ende })
+  expect.soft(neu.body).toHaveLength(1)
+  expect.soft(gilt.w).toBeNull()
+  expect.soft(Date.parse(gilt.g), 'die Zusage liegt nach dem Widerruf').toBeGreaterThanOrEqual(Date.parse(w))
+  expect.soft(nochmal.body).toEqual([])
+  expect(ende.w, 'der zweite Widerruf').toBeTruthy()
 })
 
 test('G9 ein gesundheitsnaher Tag ohne Zusage hält die übrigen Tage derselben Sendung nicht auf', async () => {
