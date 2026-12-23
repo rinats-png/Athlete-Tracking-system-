@@ -26,3 +26,7 @@ Alle sechs Vorschläge sind richtig übernommen (acht Stellen in fünf Sprachen)
 Gelesen: K8, TS21, TS2, K5, TS1 und der 2-%-Satz in sieben Sprachen. Zahlen, Quellen und Einschränkungen stimmen mit dem Deutschen überein. **Übersetzungen übernehmbar.** Den deutschen Inhalt habe ich nicht geprüft.
 
 K8 ist davon ausgenommen: Der Satz zur Sauerstoffaufnahme wird noch geändert und dann neu gelesen.
+
+## K8 im Stand beb33a74
+
+**Übernehmbar.** K8 ist der einzige Hinweis, dessen Text sich seit c678f41e geändert hat. sv, da und nb gelesen: Zahlen, «in allen drei Gruppen, mit 24 h am stärksten» und die Tendenz für Kraft zuerst stimmen mit dem Deutschen überein. Den deutschen Inhalt und en/fr/es/nl hat Wissenschaft 1 geprüft. Ein Vorschlag ohne Eile, es: «sobre todo con 24 h» heisst eher «vor allem»; genauer ist «y el mayor aumento se dio con 24 h».
