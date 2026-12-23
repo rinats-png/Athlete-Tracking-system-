@@ -17,7 +17,8 @@
   "src/i18n/de.extra.json",
   "src/i18n/en.extra.json",
   "src/i18n/fr.extra.json",
-  "src/i18n/es.extra.json"
+  "src/i18n/es.extra.json",
+  "src/i18n/sv.extra.json"
  ],
  "haengtAb": [
   "P0-S1"
