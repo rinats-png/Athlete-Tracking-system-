@@ -65,8 +65,8 @@
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
  "aktiv": "2026-12-23T22:56Z",
- "verdichtungen": 4,
- "ergebnis": "Z2, Z3a, Z1 der Fremdprüfung an b672f1e1 rot nachgestellt und behoben, Nachprüfung offen. Grenze: Uhr geht nach und Einheit/Tag/Mahlzeit gelöscht, kommt weiter zurück. Nicht abgenommen.",
+ "verdichtungen": 5,
+ "ergebnis": "BR-a/b/c und die sechs geerbten roten Fälle behoben oder angeglichen; wartet auf Fremdprüfung",
  "gleich": 0,
- "commit": "0a6da0641103f3620b4baf40f8718c98e65be2cf"
+ "commit": "3e44215c"
 }
