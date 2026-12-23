@@ -30,8 +30,7 @@ jobs:
         include:
           - { browser: firefox, nr: 1 }
           - { browser: firefox, nr: 2 }
-          - { browser: firefox, nr: 3 }
-          - { browser: firefox, nr: 4 }
+          - { browser: webkit, nr: 1 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,7 +60,8 @@ jobs:
           for bau in neu; do
             echo "######## Bau $bau"
             export KYDON_DIST=/tmp/$bau; [ "${{ matrix.nr }}" -gt 2 ] && export KYDON_OHNE_SW=1
-            if [ "$B" = firefox ]; then lauf 20m tests/sync-zuordnung -g 'Video:' --repeat-each=10 --workers=1 || rot=1; fi
+            if [ "$B" = firefox ]; then lauf 15m tests/sync-zuordnung -g 'Video:' --repeat-each=10 --workers=1 || rot=1; fi
+            lauf 15m tests/abnahme-video-ausfall tests/abnahme-video-erkennung --repeat-each=2 --workers=2 || rot=1
           done
           exit $rot
       - name: Seitenzustand der roten Fälle

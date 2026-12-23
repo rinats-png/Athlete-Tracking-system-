@@ -72,6 +72,9 @@ export function detectorClock(detector: VideoPoseDetector): (mediaMs: number) =>
   }
 }
 
+/** Die Erkennung ist ausgefallen; das Video selbst ist lesbar. */
+export class DetectionFailed extends Error {}
+
 /**
  * Erkennung eines Bildes; scheitert sie, wird der Detektor verworfen (R12.16):
  * sein Graph bleibt sonst im Fehlerzustand, und jede weitere Auswertung der
@@ -86,7 +89,7 @@ export function detectOrDiscard(detector: VideoPoseDetector, source: HTMLVideoEl
     } catch {
       // schon geschlossen
     }
-    throw e
+    throw new DetectionFailed('detection failed', { cause: e })
   }
 }
 

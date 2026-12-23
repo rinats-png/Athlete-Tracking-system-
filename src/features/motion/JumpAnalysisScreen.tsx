@@ -143,7 +143,7 @@ export function JumpAnalysisScreen() {
       })
       if (!read) setPhase({ kind: 'ready', handle, still, sw, sh })
       else if (read.t.length < 2) setPhase({ kind: 'error', reason: 'empty' })
-      else setPhase({ kind: 'done', handle, read, still, sw, sh, modelFailed })
+      else setPhase({ kind: 'done', handle, read, still, sw, sh, modelFailed: modelFailed || read.poseFailed })
     } catch {
       setPhase({ kind: 'error', reason: 'unreadable' })
     }

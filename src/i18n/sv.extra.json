@@ -2404,7 +2404,7 @@
     },
     "error": {
       "unreadable": "Videon kunde inte läsas.",
-      "model": "Igenkänningen kunde inte laddas.",
+      "model": "Igenkänningen misslyckades. Försök igen.",
       "no_person": "Ingen person upptäcktes i videon.",
       "too_few_frames": "För få bilder med en upptäckt person.",
       "no_motion": "Ingen löprörelse upptäcktes.",
@@ -6211,7 +6211,7 @@
       "model": "Laddar posemodell …",
       "reading": "Bild för bild: {{percent}} %"
     },
-    "modelError": "Posemodellen kunde inte laddas. Du kan sätta upphopp och landning för hand nedan.",
+    "modelError": "Den automatiska igenkänningen misslyckades. Du kan sätta upphopp och landning för hand nedan.",
     "settingsTitle": "Test och slowmotion-faktor",
     "settingsNote": "En ändring räknar om från samma bilder; dina korrigeringar börjar då om.",
     "calib": {

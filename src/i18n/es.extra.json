@@ -2404,7 +2404,7 @@
     },
     "error": {
       "unreadable": "No se pudo leer el vídeo.",
-      "model": "No se pudo cargar la detección.",
+      "model": "La detección ha fallado. Inténtalo de nuevo.",
       "no_person": "No se detectó ninguna persona en el vídeo.",
       "too_few_frames": "Muy pocos fotogramas con una persona detectada.",
       "no_motion": "No se detectó movimiento de carrera.",
@@ -6211,7 +6211,7 @@
       "model": "Cargando el modelo de pose …",
       "reading": "Fotograma a fotograma: {{percent}} %"
     },
-    "modelError": "No se pudo cargar el modelo de pose. Puedes marcar despegue y aterrizaje a mano más abajo.",
+    "modelError": "La detección automática ha fallado. Puedes marcar despegue y aterrizaje a mano más abajo.",
     "settingsTitle": "Test y factor de cámara lenta",
     "settingsNote": "Un cambio recalcula con los mismos fotogramas; tus correcciones empiezan de nuevo.",
     "calib": {
