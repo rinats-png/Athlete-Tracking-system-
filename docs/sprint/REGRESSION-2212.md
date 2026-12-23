@@ -293,3 +293,20 @@ dem Bildschirmrand, ohne dass man dorthin rollen konnte; die Kalibrierung liess
 sich nicht sichern. Die Felder für Wiederholungen und Ergebnis rollen jetzt in
 sich (`CalibrationScreen.tsx`). Danach quer und hochkant grün, dazu je 4 Fälle
 aus `biomechCalibrationUi.spec.ts`.
+
+## Gesamtlauf «phone» auf 80a82696
+
+| Lauf | bestanden | rot | ausgelassen |
+|---|---|---|---|
+| Teil 1 von 2 (ohne `a11y-axe`) | 2690 | 0 | 10 |
+| Teil 2 von 2 (ohne `a11y-axe`) | 2691 | 2 | 6 |
+| `a11y-axe` (23.12.) | 24 | 0 | 0 |
+| **Summe** | **5405** | **2** | **16** |
+
+| roter Fall | Einordnung | Beleg |
+|---|---|---|
+| `r12BandWorker.spec.ts:96` | Prüfbau (CSP mit Platzhalteradresse) | in dieser Umgebung immer rot |
+| `sync-konflikte.spec.ts:489` | Last | einzeln 5 von 5 grün |
+
+Kalibrierfälle auf `01771932` (nur `CalibrationScreen.tsx` geändert): `referenceRepsUi` und
+`biomechCalibrationUi`, 5 von 5 grün.
