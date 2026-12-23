@@ -21,6 +21,7 @@ import { methodChoicesFor } from '@/data/protocolV1'
 import { crossIssues, hasErrors, isDay, valueIssues, type ValidationIssue } from '@/domain/validation'
 import { DurationField } from '@/components/ui/DurationField'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
+import { ExclusionLines } from '@/features/shared/ExclusionLines'
 import { kioskSupported } from '@/domain/kiosk'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { formatNumber } from '@/lib/format'
@@ -347,6 +348,7 @@ export function GroupTestScreen() {
                 value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
               />
               {stats.otherMethod > 0 && <Row label={t(slug === 'combat_rounds' ? 'group.otherRounds' : 'group.otherMethod')} value={String(stats.otherMethod)} />}
+              <ExclusionLines excluded={stats.excluded} reasons={['noValue', 'incomparable', 'outdated']} />
               {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
             </dl>
             <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>

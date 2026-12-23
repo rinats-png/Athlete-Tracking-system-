@@ -208,7 +208,8 @@ export function formatMeasurement(
       return { value: formatNumber(value, locale, value < 10 ? 2 : 1), unit }
 
     default:
-      return { value: formatNumber(value, locale, value < 10 ? 2 : 0), unit }
+      // Gemessene Nachkommastellen bleiben, sonst stünde oben «12» und darunter «12,26».
+      return { value: value < 10 ? formatNumber(value, locale, 2) : formatAmount(value, locale), unit }
   }
 }
 

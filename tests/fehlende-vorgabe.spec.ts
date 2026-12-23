@@ -71,13 +71,13 @@ test.describe('Pflichtvorgabe fehlt', () => {
     const blindTeam = [person('a', blind(20, day)), person('b', blind(15, day))]
     expect(compareOnTest('sled_push', blindTeam)).toBeNull()
     expect(comparableTests(blindTeam)).toEqual([])
-    expect(groupStats(blindTeam, 'sled_push', day)).toMatchObject({ measured: 0, median: null, otherMethod: 2 })
+    expect(groupStats(blindTeam, 'sled_push', day)).toMatchObject({ measured: 0, median: null, otherMethod: 0, excluded: { incomparable: 2 } })
 
     const mixed = [...blindTeam, person('c', known(18, day)), person('d', known(22, day))]
     expect(compareOnTest('sled_push', mixed)).toMatchObject({ covered: 2, otherMethod: 2 })
     expect(compareOnTest('sled_push', mixed)!.entries.map((e) => e.value)).toEqual([18, 22])
     expect(compareOnTest('sled_push', mixed, blindTeam[0].results[0])).toBeNull()
-    expect(groupStats(mixed, 'sled_push', day)).toMatchObject({ measured: 2, median: 20, otherMethod: 2 })
+    expect(groupStats(mixed, 'sled_push', day)).toMatchObject({ measured: 2, median: 20, otherMethod: 0, excluded: { incomparable: 2 } })
   })
 })
 
