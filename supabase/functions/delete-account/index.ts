@@ -229,6 +229,15 @@ Deno.serve(async (req: Request) => {
     }
   } else if (markError) console.error('delete-account: Vermerk', markError.message)
 
+  // ENTWURF (Migration B nicht freigegeben): das Konto nimmt ab jetzt nichts mehr an. Als EIGENE Anfrage, in einer
+  // Transaktion mit dem Löschen verklemmt es sich (docs/sync/EINSPIELREIHENFOLGE.md, Abschnitt 2). Nach den Abos:
+  // scheitert deren Ende, darf das Konto nicht gesperrt zurückbleiben. Ohne die Funktion (PGRST202) wie bisher.
+  const { error: lockError } = await admin.rpc('begin_account_deletion', { p_user_id: userId })
+  if (lockError && lockError.code !== 'PGRST202') {
+    console.error('delete-account: Löschschutz', lockError.message)
+    return json(req, { error: 'delete_failed' }, 500)
+  }
+
   // Dateien (ZK-3): welche Athleten mitgehen, weiss man nur VOR dem Löschen.
   const athletes = await athleteFolders(admin, userId)
 

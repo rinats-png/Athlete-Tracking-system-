@@ -35,12 +35,13 @@ async function load(name: string, params: string[]) {
 }
 
 /** Eine Function mit Bestand beim Anbieter und in der Datenbank. */
-async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk', authErrors = 0, authGone = false, teamOthers = 0, noTeamTable = false, customers = [] as string[] }) {
+async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk', authErrors = 0, authGone = false, teamOthers = 0, noTeamTable = false, customers = [] as string[], lock = null as { code: string; message: string } | null }) {
   const stripe = new Map(subs.map((s) => [s.id, { ...s }]))
   const calls: string[] = []
   const logged: Record<string, unknown>[] = []
   const state = { deleted: false }
   const flags: unknown[] = []
+  const rpcs: string[] = []
   const sessions = new Map<string, { id: string; status: string; created: number; customer: string; metadata: { user_id: string; product: string } }>()
   const idempotent = new Map<string, string>()
   const removedFiles: string[] = []
@@ -108,6 +109,8 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     },
     rpc: async (fn: string, args: Record<string, unknown>) => {
       if (fn === 'log_security_event' && !markFails) logged.push(args)
+      rpcs.push(fn)
+      if (fn === 'begin_account_deletion') return { data: null, error: lock }
       if (fn === 'delete_account_data') state.deleted = true
       return { data: {}, error: null }
     },
@@ -125,7 +128,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
   const make = await load(name, ['Deno', 'fetch', '__client', 'console'])
   make({ env: { get: (k: string) => env[k] }, serve: (h: typeof serve) => { serve = h } }, fetch, client, { ...console, error: () => {} })
   const online = () => { offline = false; down = '' }
-  return { online, stripe, serve: serve!, calls, logged, state, flags, sessions, customers, removedFiles, status: () => Object.fromEntries([...stripe].map(([id, s]) => [id, s.status])) }
+  return { online, stripe, serve: serve!, calls, logged, state, flags, rpcs, sessions, customers, removedFiles, status: () => Object.fromEntries([...stripe].map(([id, s]) => [id, s.status])) }
 }
 
 const remove = (serve: (req: Request) => Promise<Response>) => serve(new Request('http://f/delete-account', { method: 'POST', headers: { Authorization: 'Bearer t' } }))
@@ -376,4 +379,31 @@ test.describe('Ungültige Angaben an der Kasse (ZK-2)', () => {
       expect((await kasse(f.serve, body)).status).toBe(400)
     })
   }
+})
+
+test.describe('Löschschutz in eigener Anfrage (Entwurf, Migration B)', () => {
+  test('der Vermerk kommt vor dem Löschen', async () => {
+    const f = await run('delete-account', {})
+    expect((await remove(f.serve)).status).toBe(200)
+    expect(f.rpcs.filter((n) => n !== 'log_security_event')).toEqual(['begin_account_deletion', 'delete_account_data'])
+  })
+
+  test('ohne die Funktion wird wie bisher vollständig gelöscht', async () => {
+    const f = await run('delete-account', { lock: { code: 'PGRST202', message: 'fehlt' } })
+    expect((await remove(f.serve)).status).toBe(200)
+    expect(f.state.deleted).toBe(true)
+  })
+
+  test('jeder andere Fehler: nichts löschen', async () => {
+    const f = await run('delete-account', { lock: { code: '57014', message: 'abgebrochen' } })
+    const res = await remove(f.serve)
+    expect([res.status, (await res.json()).error]).toEqual([500, 'delete_failed'])
+    expect([f.state.deleted, f.removedFiles]).toEqual([false, []])
+  })
+
+  test('Abo nicht beendet: kein Vermerk, das Konto bleibt offen', async () => {
+    const f = await run('delete-account', { subs: [sub('sub_1', 'active')], rows: [row('sub_1', 'active')], down: 'DELETE' })
+    expect((await remove(f.serve)).status).toBe(502)
+    expect(f.rpcs).not.toContain('begin_account_deletion')
+  })
 })
