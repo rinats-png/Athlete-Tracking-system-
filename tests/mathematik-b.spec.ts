@@ -877,13 +877,13 @@ test.describe('Sammelwerte und Hilfsrechnungen', () => {
     const r1 = (x: number) => Math.round(x * 10) / 10
     const one = (slug: string, values: Record<string, number>) => durabilityPoints([res(slug, {}, { values, score: 1 })])[0]?.retentionPct
     near(one('fatigue_circuit_4x30s', { repsSet1: 30, repsSet4: 21 }), 70, 1e-9)
-    near(one('repeated_sprint_bike', { peakPowerW: 900, lastSprintPowerW: 700 }), r1(700 / 9), 1e-9)
+    near(one('repeated_sprint_bike', { sprintCount: 6, peakPowerW: 900, lastSprintPowerW: 700 }), r1(700 / 9), 1e-9)
     near(one('special_judo_fitness_test', { throwsA: 6, throwsC: 9 }), 75, 1e-9) // (9/30)/(6/15)
     near(one('hyrox_simulation', { run1Seconds: 300, run2Seconds: 310, run7Seconds: 340, run8Seconds: 360 }), r1((305 / 350) * 100), 1e-9)
-    near(one('combat_rounds', { round1Actions: 60, round2Actions: 50, round3Actions: 45 }), 75, 1e-9)
+    near(one('combat_rounds', { roundSeconds: 180, restSeconds: 60, round1Actions: 60, round2Actions: 50, round3Actions: 45 }), 75, 1e-9)
     const brick = durabilityPoints([
       res('run_5k', {}, { values: { durationSeconds: 1150 }, score: 1, performedAt: '2026-11-25T10:00:00.000Z' }),
-      res('brick_bike_run', { avg_pace_s_per_km: 240 }, { values: { runDistanceM: 5000 }, score: 1 }),
+      res('brick_bike_run', { avg_pace_s_per_km: 240 }, { values: { durationSeconds: 3600, bikeMinutes: 40, runDistanceM: 5000 }, score: 1 }),
     ])[0]
     near(brick?.retentionPct, r1((230 / 240) * 100), 1e-9)
   })

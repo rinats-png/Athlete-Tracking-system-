@@ -1,3 +1,4 @@
+import { incomparableReason } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { directionOf } from '@/data/metricDirection'
 import { procedureFor } from '@/data/testProcedure'
@@ -173,7 +174,8 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   // --- 2. Gegenüber der eigenen Vorgeschichte ------------------------------
   const change = changeReport(results, result)
   if (change.verdict === 'first') {
-    lines.push({ key: change.otherProtocol > 0 ? 'changeFirstProtocol' : 'changeFirst' })
+    // Mit nichts vergleichbar: kein «Ausgangspunkt». Der Grund steht unter «Deine Entwicklung» und bei der Datenqualität.
+    if (!incomparableReason(result)) lines.push({ key: change.otherProtocol > 0 ? 'changeFirstProtocol' : 'changeFirst' })
   } else if (change.verdict === 'unknown_error') {
     lines.push(change.points < MIN_POINTS_FOR_VERDICT ? { key: 'changeUnknown', params: { points: change.points } } : { key: 'changeNoBasis' })
   } else {

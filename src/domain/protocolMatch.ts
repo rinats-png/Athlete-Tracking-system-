@@ -1,3 +1,4 @@
+import { brickPace } from '@/domain/entryHints'
 import { sameDevice } from '@/domain/reactionTime'
 import { PRESET_METHODS, PROTOCOL_VERSION } from '@/data/protocolV1'
 import { getTest } from '@/data/testCatalog'
@@ -121,6 +122,23 @@ export function distanceNotStated({ testSlug, values }: Pick<StoredResult, 'test
   return !!CONDITION_FIELDS[testSlug]?.includes('distanceM') && !getTest(testSlug)?.fields.find((f) => f.key === 'distanceM')?.required && values?.distanceM == null
 }
 
+/**
+ * Warum ein Ergebnis mit keinem anderen verglichen wird, als Textschlüssel:
+ * eine Pflichtvorgabe fehlt, oder die Gesamtzeit im Koppeltest kann keine sein.
+ * Es bleibt sichtbar, ist aber weder Bestleistung noch Ausgangswert.
+ */
+export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'values'>): 'quality.missingCondition' | 'quality.brickTotal' | null {
+  if (missingConditions(result).length > 0) return 'quality.missingCondition'
+  const { durationSeconds, bikeMinutes, runDistanceM } = result.values ?? {}
+  if (result.testSlug === 'brick_bike_run' && durationSeconds != null && brickPace(durationSeconds, bikeMinutes, runDistanceM) == null) return 'quality.brickTotal'
+  return null
+}
+
+/** Die jüngste vergleichbare Messung einer Reihe in zeitlicher Folge; gibt es keine, die jüngste. */
+export function latestComparable<T extends Pick<StoredResult, 'testSlug' | 'values'>>(sorted: T[]): T | undefined {
+  return sorted.filter((r) => incomparableReason(r) == null).at(-1) ?? sorted.at(-1)
+}
+
 /** Alles ausser dem Gerät. Gleicher Schlüssel = gleiches Protokoll. */
 export function protocolKey(result: StoredResult): string {
   const { protocol } = result
@@ -135,8 +153,8 @@ export function protocolKey(result: StoredResult): string {
     // Andere Vorgaben sind eine andere Messung (Regel wie in change.ts). Bei Runden zählen auch Pause und Rundenzahl.
     roundCount(result),
     hasTransitions(result),
-    // Unbekannte Vorgabe: nur sich selbst gleich.
-    missingConditions(result).length > 0 ? result.id : null,
+    // Unbekannte Vorgabe oder unmögliche Zeit: nur sich selbst gleich.
+    incomparableReason(result) ? result.id : null,
     ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice' && !VARIANT_NOT_SEPARATING.has(f.key)).map((f) => result.values[f.key] ?? null),
   ])
 }

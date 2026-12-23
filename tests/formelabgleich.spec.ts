@@ -4,6 +4,7 @@ import { getTest } from '../src/data/testCatalog'
 import { changeReport, comparableResults } from '../src/domain/change'
 import { assessQuality } from '../src/domain/dataQuality'
 import { durabilityPoints } from '../src/domain/durability'
+import { JUMP_HEIGHT_STEP_CM } from '../src/domain/fieldPhysiology'
 import { leadingMethod } from '../src/domain/groupStats'
 import { kioskSupported } from '../src/domain/kiosk'
 import { hyroxBreakdown } from '../src/domain/raceSim'
@@ -98,8 +99,8 @@ test.describe('E-3 Kraft-Geschwindigkeits-Profil', () => {
     expect(derive('fv_profile_jump', jump({ load2Kg: 40, sjHeight2Cm: 18 })).pmax_w_per_kg_fv).toBeCloseTo(derive('fv_profile_jump', jump({})).pmax_w_per_kg_fv, 9)
   })
 
-  test('5 kg Zusatzlast: Hinweis und «mit Vorbehalt» statt stiller 63 W/kg', () => {
-    const values = jump({ load1Kg: 5, sjHeight1Cm: 34.5 })
+  test('5 kg Zusatzlast: Hinweis und «mit Vorbehalt» statt stillem Wert', () => {
+    const values = jump({ load1Kg: 5, sjHeight1Cm: 34 })
     expect(hints('fv_profile_jump', values)).toEqual(['warning:load1Kg:quality.fvNarrow'])
     const quality = assessQuality(stored('fv_profile_jump', values, '2026-10-01'))
     expect(quality.status).toBe('questionable')
@@ -267,4 +268,17 @@ test('Bildschirm: Gruppentest zeigt dieselben Hinweise', async ({ page }) => {
   await swim.getByLabel(/400/).first().fill('8')
   await swim.getByLabel(/200/).first().fill('2')
   await expect(swim.getByText(/im Verhältnis zu den 200 m sehr langsam/)).toBeVisible()
+})
+
+test('Sprungprofil: kleiner Höhenunterschied ist nie belastbar, innerhalb des Ableseschritts gibt es keinen Wert', () => {
+  const values = (load1Kg: number, sjHeight1Cm: number) => ({ pushOffCm: 35, sjHeight0Cm: 35, load1Kg, sjHeight1Cm })
+  const at = (v: Record<string, number>) => deriveMetrics(getTest('fv_profile_jump')!, v, { bodyWeightKg: 80, ageYears: 30, sex: 'male' }).pmax_w_per_kg_fv
+  expect(getTest('fv_profile_jump')!.fields.find((f) => f.key === 'sjHeight0Cm')!.step).toBe(JUMP_HEIGHT_STEP_CM)
+  expect(at(values(20, 34.5))).toBeUndefined()
+  expect(at(values(40, 34))).toBeCloseTo(226.8, 0)
+  for (const v of [values(40, 34), values(40, 25)]) {
+    const quality = assessQuality({ testSlug: 'fv_profile_jump', values: v, metrics: {}, score: at(v), bodyWeightKg: 80, ageYears: 30, sex: 'male', performedAt: '2026-01-10T10:00:00.000Z' } as never)
+    expect(quality.status).toBe('questionable')
+    expect(quality.reasons).toContain('quality.fvUncertain')
+  }
 })

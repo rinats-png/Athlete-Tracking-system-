@@ -1,3 +1,4 @@
+import { latestComparable } from '@/domain/protocolMatch'
 import { changeReport, type ChangeReport } from '@/domain/change'
 import { testsForDimension } from '@/domain/insights'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -99,6 +100,6 @@ export function focusOutcome(focus: ValidatedFocus, results: StoredResult[]): Fo
   const after = results
     .filter((r) => slugs.has(r.testSlug) && r.score != null && r.performedAt > focus.createdAt)
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
-  const latest = after.at(-1) ?? null
+  const latest = latestComparable(after) ?? null
   return { result: latest, change: latest ? changeReport(results, latest) : null }
 }

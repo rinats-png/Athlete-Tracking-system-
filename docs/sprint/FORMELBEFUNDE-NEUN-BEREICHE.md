@@ -151,9 +151,20 @@ Behoben in `GroupTestScreen.tsx` (`rawFieldsOf`): Alle Pflichtfelder werden abge
 
 Kiosk: Er bietet keinen der betroffenen Tests an, weil er nur Tests mit einem einzigen Pflichtwert zulässt (`kioskSupported`). Das hält ein Prüffall fest.
 
+## Nach der Gegenprüfung berichtigt
+
+Die Sitzung Wissenschaft 1 hat den Stand `ef773cea` gegengeprüft. Drei Befunde galten auf `020410ed` noch. Je Befund gibt es Prüffälle, die dort rot sind.
+
+| Befund | Berichtigung |
+|---|---|
+| Sprungprofil: Die Warnung hing nur an der Last. 80 kg, 35 cm ohne Last und 34 cm mit 40 kg ergaben 226,8 W/kg als «Belastbar» | Das Profil gilt immer als «mit Vorbehalt», mit Begründung: Für zwei oder drei Lasten ist kein passender Messfehler veröffentlicht. Eine Grenze für den Höhenunterschied steht deshalb nicht da. Unterscheiden sich erster und letzter Sprung nur um den Eingabeschritt des Felds (0,5 cm), gibt es kein Profil, weil das schon durch Runden entsteht. Das ist eine Folge der Eingabe, keine Messgenauigkeit |
+| Koppeltest: Eine unmögliche Gesamtzeit wurde Bestleistung (25:00, danach 35:00 als «−40,0 %») | Solche Ergebnisse bleiben sichtbar, werden aber mit nichts verglichen: keine Bestleistung, kein Bezug, kein Rang (`incomparableReason` in `protocolMatch.ts`) |
+| Ergebnis ohne Pflichtangabe: Es hiess «Ausgangswert», mit dem alles Spätere verglichen werde. War es das jüngste, fielen die vergleichbaren aus der Kurve | Statt «Ausgangswert» steht der Grund da. Bezug für Kurve, Bestwert, Fragen, Jahresrückblick, Schwerpunkte und Sportprofil ist die jüngste vergleichbare Messung |
+
 ## Was offen bleibt
 
 - **Alte Ergebnisse mit falscher Kennzahl** (Lauftempo im Koppeltest, «0 %» bei 0/0): Sie werden beim Lesen neu abgeleitet, der Bestand bleibt unverändert. Das baut die Sitzung Korrekturen auf `cloud/s-korrektur-3`; auf diesem Zweig ist es nicht enthalten.
-- **Alte Gruppenergebnisse ohne Pflichtvorgabe** (Last, Bahnlänge, Radzeit …) gelten als unbekannt (`missingConditions` in `protocolMatch.ts`): sichtbar, aber ohne Vergleich, Bestleistung, Einordnung, Profilachse, Rang und Gruppenmedian. Die Angabe lässt sich unter «Wert korrigieren» nachtragen. Prüffälle: `tests/fehlende-vorgabe.spec.ts`. Vorläufige Fassung bis zur Entscheidung des Betreibers.
+- **Alte Gruppenergebnisse ohne Pflichtvorgabe** (Last, Bahnlänge, Radzeit …) gelten als unbekannt (`incomparableReason` in `protocolMatch.ts`): sichtbar, aber ohne Vergleich, Bestleistung, Einordnung, Profilachse, Rang und Gruppenmedian. Die Angabe lässt sich unter «Wert korrigieren» nachtragen. Prüffälle: `tests/fehlende-vorgabe.spec.ts`. Vorläufige Fassung bis zur Entscheidung des Betreibers.
 - **Freiwillige Strecke** bei Tragetest, Schlitten, Treppe und Marsch: Das Feld ist kein Pflichtfeld. Ergebnisse ohne Strecke werden nur untereinander verglichen, nie mit solchen mit Strecke, und tragen den Hinweis «Strecke nicht angegeben» (Ergebnis, Gruppenvergleich, Gruppentest, Testtagbericht). Beim Tragetest nach fester Vorschrift (2 × 18 kg, 4 × 22,86 m) nennt die Variante Last und Strecke schon; dort fehlt nichts.
 - Die Schranke 0,7 (E-1b) und die Schwelle für den Lasthinweis (E-3a) sind nicht wissenschaftlich belegt.
+- **Sprungprofil:** Auch mit Vorbehalt zeigt die App den Wert und den Unterschied zur letzten Messung. Bei 34 statt 35 cm sind das weiterhin 226,8 W/kg. Eine Grenze braucht eine Quelle zur Messgenauigkeit der Sprunghöhe.

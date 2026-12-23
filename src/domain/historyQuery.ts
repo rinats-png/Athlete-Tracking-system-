@@ -1,5 +1,5 @@
 import { comparableResults } from '@/domain/change'
-import { missingConditions, protocolKey } from '@/domain/protocolMatch'
+import { incomparableReason, protocolKey } from '@/domain/protocolMatch'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import type { AppLocale, PerformanceDimension, TestCategory } from '@/types/domain'
 import type { AthleteData, StoredResult } from '@/lib/store/localStore'
@@ -69,7 +69,7 @@ function relativeToBest(all: StoredResult[]): (result: StoredResult) => number {
   }
   return (result) => {
     const reference = best.get(keys.get(result.id) ?? '')
-    if (!reference || result.score == null || missingConditions(result).length > 0) return 0
+    if (!reference || result.score == null || incomparableReason(result) != null) return 0
     return getTest(result.testSlug)?.direction === 'higher_is_better' ? result.score / reference : reference / result.score
   }
 }
@@ -148,7 +148,9 @@ export function personalBests(results: StoredResult[]): PersonalBest[] {
     if (!test) continue
     // Nur unter dem Protokoll der jüngsten Messung: 20 kg über 400 m sind
     // keine Bestzeit gegenüber 40 kg.
-    const list = comparableResults(results, testSlug)
+    // Ohne Pflichtangabe ist auch eine einzelne Messung kein Bestwert.
+    const list = comparableResults(results, testSlug).filter((r) => incomparableReason(r) == null)
+    if (list.length === 0) continue
     const best = list.reduce((acc, r) =>
       test.direction === 'higher_is_better'
         ? (r.score as number) > (acc.score as number)

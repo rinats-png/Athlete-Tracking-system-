@@ -706,10 +706,10 @@ test.describe('Puls und Messung', () => {
       const b = int(r, 1, 60)
       const pts = durabilityPoints([
         result('fatigue_circuit_4x30s', TODAY, { repsSet1: a, repsSet4: b }),
-        result('repeated_sprint_bike', TODAY, { peakPowerW: 10 * a, lastSprintPowerW: 10 * b }),
+        result('repeated_sprint_bike', TODAY, { sprintCount: 6, peakPowerW: 10 * a, lastSprintPowerW: 10 * b }),
         result('special_judo_fitness_test', TODAY, { throwsA: a, throwsC: b }),
         result('hyrox_simulation', TODAY, { run1Seconds: 250 + a, run2Seconds: 260 + a, run7Seconds: 300 + b, run8Seconds: 310 + b }),
-        result('combat_rounds', TODAY, { round1Actions: a, round2Actions: 7, round3Actions: b }),
+        result('combat_rounds', TODAY, { roundSeconds: 180, restSeconds: 60, round1Actions: a, round2Actions: 7, round3Actions: b }),
       ].map((x) => ({ ...x, score: 1 })))
       const get = (s: string) => pts.find((p) => p.source === s)?.retentionPct
       near(get('fatigue_circuit_4x30s'), r1((b / a) * 100), 1e-9)
@@ -719,7 +719,7 @@ test.describe('Puls und Messung', () => {
       near(get('combat_rounds'), r1((b / a) * 100), 1e-9)
     }
     // Brick: frische 5-km-Pace höchstens 56 Tage davor
-    const brick = result('brick_bike_run', TODAY, { runDistanceM: 5000 }, { metrics: { avg_pace_s_per_km: 300 }, score: 1 })
+    const brick = result('brick_bike_run', TODAY, { durationSeconds: 3900, bikeMinutes: 40, runDistanceM: 5000 }, { metrics: { avg_pace_s_per_km: 300 }, score: 1 })
     const at = (n: number) => durabilityPoints([result('run_5k', add(TODAY, -n), { durationSeconds: 1350 }, { score: 1 }), brick]).find((p) => p.source === 'brick_bike_run')
     near(at(56)?.retentionPct, 90, 1e-9)
     expect(at(57)).toBeUndefined()

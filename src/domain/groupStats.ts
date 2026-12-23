@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { CONDITION_FIELDS, distanceNotStated, hasTransitions, missingConditions, roundCount, statedMethod } from '@/domain/protocolMatch'
+import { CONDITION_FIELDS, distanceNotStated, hasTransitions, incomparableReason, roundCount, statedMethod } from '@/domain/protocolMatch'
 import { variantKeyOf } from '@/domain/testVariants'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
@@ -62,7 +62,7 @@ export const methodKey = (hit: StoredResult): string =>
 export function leadingMethod(hits: StoredResult[]): StoredResult[] {
   const groups = new Map<string, StoredResult[]>()
   for (const hit of hits) {
-    if (missingConditions(hit).length > 0) continue
+    if (incomparableReason(hit) != null) continue
     const key = methodKey(hit)
     groups.set(key, [...(groups.get(key) ?? []), hit])
   }

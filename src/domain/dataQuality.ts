@@ -60,6 +60,12 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
   }
   reasons.push(...hints, ...criticalRunReasons(result))
 
+  // Kein veröffentlichter Messfehler passt zu zwei oder drei Lasten (docs/forschung/messfehler); die Steigung hängt an wenigen Zentimetern.
+  if (result.testSlug === 'fv_profile_jump') {
+    reasons.push('quality.fvUncertain')
+    status = 'questionable'
+  }
+
   // Ältere Gruppentests: Last, Bahnlänge oder Radzeit fehlt. Nachtragbar unter «Wert korrigieren».
   if (missingConditions(result).length > 0) {
     reasons.push('quality.missingCondition')

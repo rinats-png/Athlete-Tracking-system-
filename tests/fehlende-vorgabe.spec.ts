@@ -5,7 +5,8 @@ import { changeReport, comparableResults } from '../src/domain/change'
 import { assessQuality } from '../src/domain/dataQuality'
 import { comparableTests, compareOnTest } from '../src/domain/groupCompare'
 import { groupStats } from '../src/domain/groupStats'
-import { distanceNotStated, missingConditions } from '../src/domain/protocolMatch'
+import { distanceNotStated, incomparableReason, missingConditions } from '../src/domain/protocolMatch'
+import { personalBests } from '../src/domain/historyQuery'
 import { resultCaveats } from '../src/domain/resultCaveats'
 import { selectForResult } from '../src/domain/referenceSelection'
 import { isPersonalBest, radarProfile } from '../src/lib/scoring'
@@ -96,7 +97,7 @@ const saved = (page: Page, id: string) =>
 test('Bildschirm: fehlende Last wird genannt und lässt sich nachtragen', async ({ page }) => {
   await seed(page, [{ ...stored('sled_push', { durationSeconds: 18 }, '2026-01-10'), id: 'alt-schlitten' }])
   await page.goto('/ergebnis/alt-schlitten', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByText(/Eine Vorgabe fehlt, zum Beispiel Last/)).toBeVisible()
+  await expect(page.getByText(/Eine Vorgabe fehlt, zum Beispiel Last/).first()).toBeVisible()
   await page.getByRole('button', { name: 'Wert korrigieren' }).click()
   await page.getByLabel(/Last|Gewicht/).first().fill('102')
   await page.locator('form').getByRole('button', { name: /speichern/i }).click()
@@ -141,4 +142,33 @@ test('Tragetest nach fester Vorschrift: Last und Strecke stehen in der Variante,
     expect(missingConditions(carry(values))).toEqual(['loadKg'])
     expect(distanceNotStated(carry(values))).toBe(true)
   }
+})
+
+test('jüngstes Ergebnis ohne Last: die mit Last bleiben in Kurve, Bestwert und Antwort', () => {
+  const sled = (seconds: number, day: string, loadKg?: number) => stored('sled_push', { durationSeconds: seconds, ...(loadKg == null ? {} : { loadKg }) }, day)
+  const [a, b, c] = [sled(20, '2026-01-10', 100), sled(18, '2026-02-10', 100), sled(9, '2026-03-10')]
+  expect(comparableResults([a, b, c], 'sled_push')).toEqual([a, b])
+  expect(personalBests([a, b, c]).find((p) => p.result.testSlug === 'sled_push')).toMatchObject({ result: b, attempts: 2 })
+  // Gibt es nur solche, bleibt der Wert sichtbar, aber es entsteht keine Bestleistung.
+  expect(comparableResults([c], 'sled_push')).toEqual([c])
+  expect(personalBests([c])).toEqual([])
+})
+
+test('Koppeltest mit unmöglicher Gesamtzeit: weder Bestleistung noch Bezug', () => {
+  const brick = (durationSeconds: number, day: string) => stored('brick_bike_run', { durationSeconds, bikeMinutes: 40, runDistanceM: 5000 }, day)
+  const [wrong, next, valid] = [brick(1500, '2026-01-10'), brick(2100, '2026-02-10'), brick(3900, '2026-03-10')]
+  expect(incomparableReason(wrong)).toBe('quality.brickTotal')
+  expect(incomparableReason(valid)).toBeNull()
+  expect(isPersonalBest([wrong], wrong)).toBe(false)
+  expect(personalBests([wrong, next])).toEqual([])
+  expect(changeReport([wrong, next], next)).toMatchObject({ previous: null, changePercent: null })
+  expect(changeReport([wrong, valid], valid)).toMatchObject({ previous: null, changePercent: null })
+  expect(comparableResults([valid, wrong], 'brick_bike_run')).toEqual([valid])
+})
+
+test('Bildschirm: ein Ergebnis ohne Last heisst nicht Ausgangswert', async ({ page }) => {
+  await seed(page, [{ ...stored('sled_push', { durationSeconds: 18 }, '2026-01-10'), id: 'ohne-last' }])
+  await page.goto('/ergebnis/ohne-last', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('development-not-comparable')).toContainText('Eine Vorgabe fehlt')
+  await expect(page.getByText(/Ausgangswert/)).toHaveCount(0)
 })
