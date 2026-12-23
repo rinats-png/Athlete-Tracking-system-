@@ -7456,6 +7456,52 @@
         "name": "Contraste",
         "about": "D’abord un exercice lourd, puis un exercice rapide, en alternance. Tu choisis la charge et la pause."
       }
+    },
+    "builtIn": {
+      "double_progression": {
+        "name": "Double progression",
+        "note": "D’abord les répétitions jusqu’au haut de la fourchette, puis plus de charge. La règle elle-même n’a été testée par aucune source."
+      },
+      "isometric": {
+        "name": "Maintien isométrique",
+        "note": "Revue de 26 travaux. La durée de maintien et les séries d’ici n’en sont pas tirées."
+      },
+      "running_strength": {
+        "name": "Course avec force",
+        "note": "L’effet dépend de charges lourdes ou de combinaisons ; le plan de la semaine ne les fixe pas."
+      },
+      "concurrent": {
+        "name": "Force et endurance",
+        "note": "43 études sur la compatibilité des deux, pas sur ce plan de semaine."
+      },
+      "taper": {
+        "name": "Affûtage",
+        "note": "Étudié chez des athlètes d’endurance, pas en sports de combat. Aucun chiffre de volume n’est enregistré."
+      },
+      "session_load": {
+        "name": "Durée × ressenti",
+        "note": "Une méthode de mesure de la charge, pas une forme d’entraînement. Elle ne prédit pas les blessures."
+      },
+      "warmup": {
+        "name": "Échauffement dynamique",
+        "note": "L’étirement dynamique a donné environ 1,3 % de performance immédiate en plus, sans effet net quand d’autres exercices suivaient. Cet enchaînement n’a pas été étudié."
+      },
+      "anti_rotation": {
+        "name": "Gainage anti-rotation",
+        "note": "La source traite du gainage en général ; le Pallof press n’y figure pas."
+      },
+      "nordic": {
+        "name": "Nordic curl",
+        "note": "Deux méta-analyses : environ 51 % de blessures en moins avec des programmes incluant l’exercice. Une réanalyse juge cette preuve non concluante."
+      },
+      "split_sessions": {
+        "name": "Séparer les séances",
+        "note": "Une répartition dans ton propre plan, sans source."
+      },
+      "ankle_squat": {
+        "name": "Squat profond, genou au mur",
+        "note": "La source traite des étirements en général, pas de ces deux exercices."
+      }
     }
   },
   "sides": {

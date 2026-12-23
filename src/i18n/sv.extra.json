@@ -7456,6 +7456,52 @@
         "name": "Kontrast",
         "about": "Först en tung, sedan en snabb övning, växelvis. Vikt och vila väljer du själv."
       }
+    },
+    "builtIn": {
+      "double_progression": {
+        "name": "Dubbel progression",
+        "note": "Först repetitionerna upp till övre gränsen, sedan mer vikt. Ingen källa har prövat själva regeln."
+      },
+      "isometric": {
+        "name": "Hålla isometriskt",
+        "note": "Översikt över 26 arbeten. Hålltid och set här kommer inte därifrån."
+      },
+      "running_strength": {
+        "name": "Löpning med styrka",
+        "note": "Effekten beror på tung belastning eller kombinationer; veckoplanen fastställer inte det."
+      },
+      "concurrent": {
+        "name": "Styrka och uthållighet",
+        "note": "43 studier om hur väl de går ihop, inte om denna veckoplan."
+      },
+      "taper": {
+        "name": "Formtoppning",
+        "note": "Studerad hos uthållighetsidrottare, inte i kampsport. Ingen volymsiffra är angiven."
+      },
+      "session_load": {
+        "name": "Tid × ansträngning",
+        "note": "Ett sätt att mäta belastning, ingen träningsform. Den förutsäger inga skador."
+      },
+      "warmup": {
+        "name": "Dynamisk uppvärmning",
+        "note": "Dynamisk stretching gav direkt cirka 1,3 % högre prestation, utan tydlig effekt när fler övningar följde. Den här följden är inte studerad."
+      },
+      "anti_rotation": {
+        "name": "Bål mot rotation",
+        "note": "Källan behandlar bålträning i allmänhet; Pallof press förekommer inte."
+      },
+      "nordic": {
+        "name": "Nordic curl",
+        "note": "Två metaanalyser: cirka 51 % färre skador med program som innehåller övningen. En omanalys kallar detta underlag inte övertygande."
+      },
+      "split_sessions": {
+        "name": "Dela upp passen",
+        "note": "En indelning i din egen plan, utan källa."
+      },
+      "ankle_squat": {
+        "name": "Djup knäböj, knä mot vägg",
+        "note": "Källan behandlar stretching i allmänhet, inte dessa två övningar."
+      }
     }
   },
   "sides": {

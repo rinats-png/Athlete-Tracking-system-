@@ -7456,6 +7456,52 @@
         "name": "Kontrast",
         "about": "Erst eine schwere, dann eine schnelle Übung im Wechsel. Last und Pause wählst du selbst."
       }
+    },
+    "builtIn": {
+      "double_progression": {
+        "name": "Doppelte Progression",
+        "note": "Erst die Wiederholungen bis zum oberen Ende, dann mehr Last. Die Regel selbst hat keine Quelle geprüft."
+      },
+      "isometric": {
+        "name": "Isometrisch halten",
+        "note": "Übersicht über 26 Arbeiten. Haltezeit und Sätze hier sind nicht daraus."
+      },
+      "running_strength": {
+        "name": "Laufen mit Kraft",
+        "note": "Die Wirkung hängt an hoher Last oder Kombinationen; der Wochenplan legt das nicht fest."
+      },
+      "concurrent": {
+        "name": "Kraft und Ausdauer",
+        "note": "43 Studien zur Verträglichkeit beider, nicht zu diesem Wochenplan."
+      },
+      "taper": {
+        "name": "Taper",
+        "note": "Untersucht bei Ausdauersportlern, nicht im Kampfsport. Eine Umfangszahl ist nicht hinterlegt."
+      },
+      "session_load": {
+        "name": "Dauer × Empfinden",
+        "note": "Ein Messverfahren für die Belastung, keine Trainingsform. Es sagt keine Verletzung voraus."
+      },
+      "warmup": {
+        "name": "Bewegtes Aufwärmen",
+        "note": "Bewegtes Dehnen brachte sofort rund 1,3 % mehr Leistung, mit weiteren Übungen ohne klaren Effekt. Diese Folge ist nicht untersucht."
+      },
+      "anti_rotation": {
+        "name": "Rumpf gegen Rotation",
+        "note": "Die Quelle behandelt Rumpftraining allgemein; der Pallof Press kommt darin nicht vor."
+      },
+      "nordic": {
+        "name": "Nordic Curl",
+        "note": "Zwei Metaanalysen: rund 51 % weniger Verletzungen mit Programmen, die die Übung enthalten. Eine Neuauswertung nennt diesen Beleg nicht schlüssig."
+      },
+      "split_sessions": {
+        "name": "Einheiten trennen",
+        "note": "Eine Einteilung im eigenen Plan, ohne Quelle."
+      },
+      "ankle_squat": {
+        "name": "Tiefe Hocke, Knie zur Wand",
+        "note": "Die Quelle behandelt Dehnen allgemein, nicht diese beiden Übungen."
+      }
     }
   },
   "sides": {

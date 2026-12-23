@@ -30,6 +30,8 @@ import { nextPart, restAfter, supersetGroups } from '@/domain/superset'
 import { formatAmount, formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { DecimalInput } from '@/components/ui/DecimalInput'
+import { methodsForExercise } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 
 // Die Kameraerkennung (MediaPipe) wird erst geladen, wenn jemand sie öffnet.
 const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
@@ -713,6 +715,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           />
         </Suspense>
       )}
+      {(warmParts?.length ?? 0) > 0 && <BuiltInMethodNotes ids={['warmup']} testId="setlog-method" className="mb-3" />}
       <ol className="space-y-3">
         {parts.map(({ p, i }) => {
           const c = current(i, p)
@@ -743,6 +746,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                   </button>
                 )}
               </div>
+
+              {c.id && <BuiltInMethodNotes ids={methodsForExercise(c.id).map((m) => m.id)} testId={`setlog-method-${i}`} className="mt-2" />}
 
               {picking === i && (
                 <div className="mt-2 rounded-md bg-surface-raised p-2" data-testid={`setlog-options-${i}`}>

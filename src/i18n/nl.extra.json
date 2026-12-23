@@ -7456,6 +7456,52 @@
         "name": "Contrast",
         "about": "Eerst een zware, dan een snelle oefening, afwisselend. Gewicht en rust kies je zelf."
       }
+    },
+    "builtIn": {
+      "double_progression": {
+        "name": "Dubbele progressie",
+        "note": "Eerst de herhalingen tot de bovengrens, dan meer gewicht. Geen bron heeft de regel zelf getoetst."
+      },
+      "isometric": {
+        "name": "Isometrisch vasthouden",
+        "note": "Overzicht van 26 studies. Houdtijd en sets hier komen daar niet uit."
+      },
+      "running_strength": {
+        "name": "Lopen met kracht",
+        "note": "Het effect hangt af van zware belasting of combinaties; het weekplan legt dat niet vast."
+      },
+      "concurrent": {
+        "name": "Kracht en duur",
+        "note": "43 studies over hoe goed beide samengaan, niet over dit weekplan."
+      },
+      "taper": {
+        "name": "Taper",
+        "note": "Onderzocht bij duursporters, niet in vechtsport. Er is geen volumecijfer vastgelegd."
+      },
+      "session_load": {
+        "name": "Duur × zwaarte",
+        "note": "Een manier om belasting te meten, geen trainingsvorm. Het voorspelt geen blessures."
+      },
+      "warmup": {
+        "name": "Dynamische warming-up",
+        "note": "Dynamisch rekken gaf direct ongeveer 1,3 % meer prestatie, zonder duidelijk effect als er nog oefeningen volgden. Deze reeks is niet onderzocht."
+      },
+      "anti_rotation": {
+        "name": "Romp tegen rotatie",
+        "note": "De bron gaat over romptraining in het algemeen; de Pallof press komt er niet in voor."
+      },
+      "nordic": {
+        "name": "Nordic curl",
+        "note": "Twee meta-analyses: ongeveer 51 % minder blessures met programma’s waarin de oefening zit. Een heranalyse noemt dit bewijs niet overtuigend."
+      },
+      "split_sessions": {
+        "name": "Trainingen scheiden",
+        "note": "Een indeling in je eigen plan, zonder bron."
+      },
+      "ankle_squat": {
+        "name": "Diepe squat, knie naar de muur",
+        "note": "De bron gaat over rekken in het algemeen, niet over deze twee oefeningen."
+      }
     }
   },
   "sides": {

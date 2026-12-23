@@ -17,6 +17,7 @@ import type { DerivedMetric } from '@/domain/metricContract'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { DurabilityPanel } from './DurabilityPanel'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 
 /**
  * Belastung — Trainingslast und Ermüdungsresistenz (Master-Spezifikation D4, D6).
@@ -101,6 +102,8 @@ function LoadPanels({ summary }: { summary: LoadSummary }) {
         </ul>
         <p className="border-t border-line px-5 py-3 text-[12.5px] leading-relaxed text-ink-secondary">{t('load.sums.why')}</p>
       </section>
+
+      <BuiltInMethodNotes ids={['session_load']} testId="load-method" className="mb-4" />
 
       <Panel className="mb-4" data-testid="load-weeks">
         <PanelHeader

@@ -11,6 +11,8 @@ import { resolveByName, substitutes } from '@/domain/library'
 import { exerciseImageUrl } from '@/data/exerciseImages'
 import { useExerciseText, useLibrary } from './useLibrary'
 import { CoachPill, ComplexityDot } from './bits'
+import { methodsForExercise } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 
 /**
  * Übungsdetail: der kanonische Datensatz der Übungsdatenbank. Ausführung als
@@ -46,6 +48,8 @@ export function ExerciseDetailScreen() {
         <CoachPill gate={e.coachGate} />
         {e.coachGate === 'SELF_GUIDED_WITH_CUES' && <span className="rounded-pill border border-line px-3 py-1">{t('lib.coach.SELF_GUIDED_WITH_CUES')}</span>}
       </div>
+
+      <BuiltInMethodNotes ids={methodsForExercise(e.id).map((m) => m.id)} testId="ex-method" open className="mb-4" />
 
       {e.caution.length > 0 && (
         <div data-testid="ex-caution" className="mb-4 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]">

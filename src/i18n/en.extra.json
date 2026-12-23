@@ -7456,6 +7456,52 @@
         "name": "Contrast",
         "about": "First a heavy, then a fast exercise, in alternation. You choose load and rest."
       }
+    },
+    "builtIn": {
+      "double_progression": {
+        "name": "Double progression",
+        "note": "Reps up to the top of the range first, then more load. No source has tested the rule itself."
+      },
+      "isometric": {
+        "name": "Isometric holds",
+        "note": "A review of 26 studies. Hold time and sets here are not taken from it."
+      },
+      "running_strength": {
+        "name": "Running with strength",
+        "note": "The effect depends on heavy load or combinations; the weekly plan does not prescribe that."
+      },
+      "concurrent": {
+        "name": "Strength and endurance",
+        "note": "43 studies on how well the two go together, not on this weekly plan."
+      },
+      "taper": {
+        "name": "Taper",
+        "note": "Studied in endurance athletes, not in combat sports. No volume figure is stored."
+      },
+      "session_load": {
+        "name": "Duration × effort",
+        "note": "A way to measure load, not a form of training. It does not predict injury."
+      },
+      "warmup": {
+        "name": "Dynamic warm-up",
+        "note": "Dynamic stretching gave about 1.3 % more immediate performance, with no clear effect once further exercises followed. This sequence has not been studied."
+      },
+      "anti_rotation": {
+        "name": "Anti-rotation core",
+        "note": "The source covers core training in general; the Pallof press does not appear in it."
+      },
+      "nordic": {
+        "name": "Nordic curl",
+        "note": "Two meta-analyses: about 51 % fewer injuries with programmes that include the exercise. A re-analysis calls this evidence inconclusive."
+      },
+      "split_sessions": {
+        "name": "Separating sessions",
+        "note": "A way of arranging your own plan, without a source."
+      },
+      "ankle_squat": {
+        "name": "Deep squat, knee to wall",
+        "note": "The source covers stretching in general, not these two exercises."
+      }
     }
   },
   "sides": {

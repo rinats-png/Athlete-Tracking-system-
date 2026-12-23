@@ -7456,6 +7456,52 @@
         "name": "Contraste",
         "about": "Primero un ejercicio pesado y luego uno rápido, alternados. La carga y la pausa las eliges tú."
       }
+    },
+    "builtIn": {
+      "double_progression": {
+        "name": "Doble progresión",
+        "note": "Primero las repeticiones hasta el límite alto, luego más carga. Ninguna fuente ha probado la regla en sí."
+      },
+      "isometric": {
+        "name": "Mantener en isometría",
+        "note": "Revisión de 26 trabajos. El tiempo y las series de aquí no salen de ella."
+      },
+      "running_strength": {
+        "name": "Carrera con fuerza",
+        "note": "El efecto depende de cargas altas o combinaciones; el plan semanal no las fija."
+      },
+      "concurrent": {
+        "name": "Fuerza y resistencia",
+        "note": "43 estudios sobre la compatibilidad de ambas, no sobre este plan semanal."
+      },
+      "taper": {
+        "name": "Puesta a punto",
+        "note": "Estudiada en deportistas de resistencia, no en deportes de combate. No hay una cifra de volumen guardada."
+      },
+      "session_load": {
+        "name": "Duración × esfuerzo",
+        "note": "Una forma de medir la carga, no una forma de entrenar. No predice lesiones."
+      },
+      "warmup": {
+        "name": "Calentamiento dinámico",
+        "note": "El estiramiento dinámico dio de inmediato cerca de un 1,3 % más de rendimiento, sin efecto claro cuando seguían más ejercicios. Esta secuencia no se ha estudiado."
+      },
+      "anti_rotation": {
+        "name": "Core antirrotación",
+        "note": "La fuente trata el entrenamiento del core en general; el press Pallof no aparece."
+      },
+      "nordic": {
+        "name": "Nordic curl",
+        "note": "Dos metaanálisis: cerca de un 51 % menos de lesiones con programas que incluyen el ejercicio. Un reanálisis considera que esta prueba no es concluyente."
+      },
+      "split_sessions": {
+        "name": "Separar sesiones",
+        "note": "Una forma de repartir tu propio plan, sin fuente."
+      },
+      "ankle_squat": {
+        "name": "Sentadilla profunda, rodilla a la pared",
+        "note": "La fuente trata los estiramientos en general, no estos dos ejercicios."
+      }
     }
   },
   "sides": {

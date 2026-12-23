@@ -7456,6 +7456,52 @@
         "name": "Kontrast",
         "about": "Først en tung, så en rask øvelse, vekselvis. Vekt og pause velger du selv."
       }
+    },
+    "builtIn": {
+      "double_progression": {
+        "name": "Dobbel progresjon",
+        "note": "Først repetisjonene opp til øvre grense, så mer vekt. Ingen kilde har testet selve regelen."
+      },
+      "isometric": {
+        "name": "Holde isometrisk",
+        "note": "Oversikt over 26 arbeider. Holdetid og sett her er ikke hentet derfra."
+      },
+      "running_strength": {
+        "name": "Løping med styrke",
+        "note": "Effekten avhenger av tung belastning eller kombinasjoner; ukeplanen fastsetter ikke det."
+      },
+      "concurrent": {
+        "name": "Styrke og utholdenhet",
+        "note": "43 studier om hvor godt de to går sammen, ikke om denne ukeplanen."
+      },
+      "taper": {
+        "name": "Formtopping",
+        "note": "Undersøkt hos utholdenhetsutøvere, ikke i kampsport. Ingen volumtall er oppgitt."
+      },
+      "session_load": {
+        "name": "Varighet × opplevd",
+        "note": "En måte å måle belastning på, ingen treningsform. Den forutsier ikke skader."
+      },
+      "warmup": {
+        "name": "Dynamisk oppvarming",
+        "note": "Dynamisk tøying ga umiddelbart rundt 1,3 % bedre prestasjon, uten klar effekt når flere øvelser fulgte. Denne rekkefølgen er ikke undersøkt."
+      },
+      "anti_rotation": {
+        "name": "Kjerne mot rotasjon",
+        "note": "Kilden handler om kjernetrening generelt; Pallof press forekommer ikke."
+      },
+      "nordic": {
+        "name": "Nordic curl",
+        "note": "To metaanalyser: rundt 51 % færre skader med programmer som inneholder øvelsen. En ny analyse kaller dette grunnlaget ikke overbevisende."
+      },
+      "split_sessions": {
+        "name": "Skille øktene",
+        "note": "En inndeling i din egen plan, uten kilde."
+      },
+      "ankle_squat": {
+        "name": "Dyp knebøy, kne mot vegg",
+        "note": "Kilden handler om tøying generelt, ikke disse to øvelsene."
+      }
     }
   },
   "sides": {
