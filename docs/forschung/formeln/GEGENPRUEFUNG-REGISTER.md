@@ -75,7 +75,7 @@ A8 (mittel): Die Kennzahl wird gerechnet und gezeigt, steht aber nicht im Regist
 A9 (mittel): Die Quelle prüft Suplex an einer Wurfpuppe (22, 27 oder 32 kg nach Körpergewicht), die App verlangt einen Partner und lässt die Technik offen. Die Werte sind damit nicht mit der Quelle vergleichbar; das muss dastehen.
 
 **ftp_watt — Rechnung richtig, Text unvollständig.**
-A10 (mittel): Der Faktor 0,95 gehört zu einem Protokoll mit 5-min-Zeitfahren vorher; das steht nur im Code. Die App beschreibt ein anderes Aufwärmen (20 min mit drei Antritten). In der Quelle liegt die 20-min-Leistung ohne das Zeitfahren rund 5 % höher. Die Anleitung verlangt gleiches Rad und gleiche Position, aber nicht gleiches Aufwärmen.
+A10 (leicht): Der Faktor 0,95 gehört zu einem Protokoll mit 5-min-Zeitfahren vorher; das steht nur im Code. Die App beschreibt ein anderes Aufwärmen (20 min mit drei Antritten). In der Quelle liegt die 20-min-Leistung ohne das Zeitfahren rund 5 % höher. Die ausführliche Anleitung schreibt ein festes Aufwärmen vor; die Kurzfassung sagt nur «gründlich», und in der Liste der gleich zu haltenden Bedingungen fehlt es.
 A11 (leicht): «±40 bis ±60 W» ist gerundet; die Quelle nennt −40 bis 32 und −62 bis 60 W.
 
 **grip_score, run_economy_score — werden nie gezeigt.** Kein Bildschirm ruft sie auf. Trotzdem listet das Profil sie als «vorläufig gerechnete Werte».
@@ -111,13 +111,13 @@ Geändert sind Registertexte, acht Sprachdateien, die Bedingung für den Wattwer
 | peak_power_w | **nein** | **nein** | B1, B2, B3 |
 | sjft_index | ja | ja | – |
 | swft_index | ja | **nein** | B4 |
-| ftp_watt | ja | **nein** | B5 |
-| grip_score | nicht in Gebrauch | **nein** | B6 |
-| run_economy_score | nicht in Gebrauch | **nein** | B6 |
-| bike_threshold_score | **nein** | ja | B7 |
-| swim_technique_score | **nein** | **nein** | B7, B8 |
-| fuel_carbs_g_per_kg | ja | **nein** | B9, B10 |
-| run_vdot | **nein** | ja | B11 |
+| ftp_watt | ja | ja | Wunsch W1 |
+| grip_score | nicht in Gebrauch | **nein** | B5 |
+| run_economy_score | nicht in Gebrauch | **nein** | B5 |
+| bike_threshold_score | **nein** | ja | B6 |
+| swim_technique_score | **nein** | **nein** | B6, B7 |
+| fuel_carbs_g_per_kg | ja | **nein** | B8, B9 |
+| run_vdot | **nein** | ja | B10 |
 
 «Ja» heisst rechnerisch oder textlich freigabereif, nicht abgenommen.
 
@@ -134,19 +134,17 @@ Geändert sind Registertexte, acht Sprachdateien, die Bedingung für den Wattwer
 
 **B4. swft_index: «Eigene Referenzwerte» stimmt nicht.** Die Werte der Quelle sind in der App gesperrt; ein Ergebnis hat keine Einordnung. Es fehlt der entscheidende Satz: Die Quelle wirft eine Puppe (22, 27 oder 32 kg), die App einen Partner, deshalb sind die Werte nicht vergleichbar. Die Formel stimmt mit der Quelle überein.
 
-**B5. ftp_watt: Die Folge fehlt.** Der Text sagt neu, dass der 5-min-Abschnitt fehlt, aber nicht, dass die FTP dadurch eher zu hoch ausfällt (Tramontin: 270 statt rund 256 W). Die Testanleitung verlangt weiterhin kein gleiches Aufwärmen. Siehe Teil C.
+**B5. grip_score und run_economy_score** stehen im Profil weiter unter den vorläufig gerechneten Werten, obwohl kein Bildschirm sie rechnet.
 
-**B6. grip_score und run_economy_score** stehen im Profil weiter unter den vorläufig gerechneten Werten, obwohl kein Bildschirm sie rechnet.
+**B6. bike_threshold_score und swim_technique_score** werden unverändert mit erfundenen Spannen angezeigt. Siehe Teil C.
 
-**B7. bike_threshold_score und swim_technique_score** werden unverändert mit erfundenen Spannen angezeigt. Siehe Teil C.
+**B7. swim_technique_score, Achsentext.** Der Registertext ist richtig (Stroke Index, Post et al. 2023, [10.3389/fphys.2023.1221567](https://doi.org/10.3389/fphys.2023.1221567), Volltext gelesen: Geschwindigkeit mal Zuglänge). Der Text der Profilachse sagt weiter «Zuglänge im Verhältnis zur Geschwindigkeit». Post rechnet je Armzyklus; die App fragt das nicht ab.
 
-**B8. swim_technique_score, Achsentext.** Der Registertext ist richtig (Stroke Index, Post et al. 2023, [10.3389/fphys.2023.1221567](https://doi.org/10.3389/fphys.2023.1221567), Volltext gelesen: Geschwindigkeit mal Zuglänge). Der Text der Profilachse sagt weiter «Zuglänge im Verhältnis zur Geschwindigkeit». Post rechnet je Armzyklus; die App fragt das nicht ab.
+**B8. fuel_carbs: falsche Aussage in allen acht Sprachen.** «2,2 ist … keine Empfehlung der Autoren» stimmt nicht. Morton et al. schreiben: «it may be prudent to recommend ~2.2 g protein/kg/d for those seeking to maximise resistance training-induced gains in FFM». Richtig wäre: Obergrenze des Vertrauensbereichs; die Autoren nennen sie als vorsichtige Empfehlung für maximalen Zuwachs an fettfreier Masse durch Krafttraining.
 
-**B9. fuel_carbs: falsche Aussage in allen acht Sprachen.** «2,2 ist … keine Empfehlung der Autoren» stimmt nicht. Morton et al. schreiben: «it may be prudent to recommend ~2.2 g protein/kg/d for those seeking to maximise resistance training-induced gains in FFM». Richtig wäre: Obergrenze des Vertrauensbereichs; die Autoren nennen sie als vorsichtige Empfehlung für maximalen Zuwachs an fettfreier Masse durch Krafttraining.
+**B9. fuel_carbs: Geltung.** Die Proteinspanne stammt von Erwachsenen und erscheint ohne Altersabfrage auch Minderjährigen.
 
-**B10. fuel_carbs: Geltung.** Die Proteinspanne stammt von Erwachsenen und erscheint ohne Altersabfrage auch Minderjährigen.
-
-**B11. run_vdot: unmögliche Läufe.** 5 km in 5 min ergeben weiter VDOT 258 und damit eine unsinnige Rennprognose. Die App erkennt solche Läufe beim Import bereits.
+**B10. run_vdot: unmögliche Läufe.** 5 km in 5 min ergeben weiter VDOT 258 und damit eine unsinnige Rennprognose. Die App erkennt solche Läufe beim Import bereits.
 
 ### Erledigt gegenüber Teil A
 
@@ -154,6 +152,7 @@ A7, A8, A20 und der Registerteil von A15 sind behoben. Aus A19 steht der Hinweis
 
 ### Wünsche, kein Hindernis
 
+- W1, ftp: Der Text nennt neu den fehlenden 5-min-Abschnitt, aber nicht die mögliche Folge: Ohne ihn lag die 20-min-Leistung bei Tramontin höher (270 statt rund 256 W), die FTP fällt also eher zu hoch aus. Ob das bei KYDONs Aufwärmen gleich gross ist, ist nicht belegt.
 - vo2max: Plausibilitätsgrenze nach oben und unten (A1), Unterschied zur Spiroergometrie (A2), Startgeschwindigkeit in der Anleitung (A3).
 - peak_power: Population nennen (A5), Quelle mit Heft und Seiten (A6).
 - ftp: genaue Grenzen statt «±40 bis ±60 W» (A11).
@@ -162,7 +161,7 @@ A7, A8, A20 und der Registerteil von A15 sind behoben. Aus A19 steht der Hinweis
 
 ### Übersetzungen
 
-Alle elf Schlüssel haben in acht Sprachen Formel und Einschränkung; die Zahlen stimmen überall mit dem Deutschen überein. Die Falschaussage aus B9 steht in allen acht. Bericht und Profil laufen bei 320 px in keiner Sprache über den Rand.
+Alle elf Schlüssel haben in acht Sprachen Formel und Einschränkung; die Zahlen stimmen überall mit dem Deutschen überein. Die Falschaussage aus B8 steht in allen acht. Bericht und Profil laufen bei 320 px in keiner Sprache über den Rand.
 
 ### Prüfläufe
 
@@ -175,7 +174,7 @@ Alle elf Schlüssel haben in acht Sprachen Formel und Einschränkung; die Zahlen
 **1. Punktwerte aus grip, run_economy, bike_threshold und swim entfernen**
 - *bike und swim: Mangel, kein Entscheid.* Eine Skala von 0 bis 100 mit den Enden 1,5–6,0 W/kg und 0,8–3,2 ist eine Norm. Sie hat keine Quelle und wird angezeigt; das verstösst gegen Regel 6. Der Vermerk «vorläufig» heilt das nicht, denn die Regel verbietet Platzhalter-Normen ausdrücklich. Beide Werte dürfen nicht mehr angezeigt werden, und swim darf keine Achse speisen.
 - Bei bike geht nichts verloren: FTP je kg steht daneben und trägt bereits die Achse.
-- *grip und run_economy: kein Verstoss in der Anzeige, aber ein Textmangel (B6).*
+- *grip und run_economy: kein Verstoss in der Anzeige, aber ein Textmangel (B5).*
 - *Echter Entscheid:* ob beim Schwimmen der Stroke Index als Rohwert (m²/s) erscheint, und ob der ungenutzte Code ganz entfällt. Für den Rohwert spricht die veröffentlichte Definition; vorher muss klar sein, ob die Zuglänge je Armzyklus gemessen wird. Gespeicherte Werte sollten wie bei Sinclair erhalten bleiben.
 
 **2. Reichhöhe mit Anlaufschritt**
@@ -184,8 +183,9 @@ Alle elf Schlüssel haben in acht Sprachen Formel und Einschränkung; die Zahlen
 - *Echter Entscheid:* ob die Variante im Katalog bleibt. Dafür spricht, dass sie sauber getrennt ist.
 
 **3. FTP-Aufwärmen**
-- *Mangel:* Die Anleitung verlangt kein gleiches Aufwärmen. In der Quelle verschiebt das Aufwärmen die 20-min-Leistung um rund 5 %. Ein Wechsel kann damit wie eine Leistungsänderung aussehen; das untergräbt Regel 7. Ein Satz «immer gleich aufwärmen» und der Hinweis aus B5 genügen.
-- *Regel 6:* kein Verstoss, der Faktor hat eine Quelle.
+- *Kein Verstoss gegen Regel 6:* Der Faktor hat eine Quelle, und das Register nennt die Abweichung vom Protokoll.
+- *Kein Verstoss gegen Regel 7:* Die Anleitung schreibt ein festes Aufwärmen vor. Wer sich daran hält, vergleicht Gleiches mit Gleichem.
+- *Kleine Textlücke:* Die Kurzfassung sagt nur «nach gründlichem Aufwärmen». «Immer gleich aufwärmen» gehört zu den gleich zu haltenden Bedingungen, weil das Aufwärmen in der Quelle rund 5 % ausmacht.
 - *Echter Entscheid:* welches Aufwärmen gilt. Für das Originalprotokoll mit 5-min-Zeitfahren spricht, dass der Faktor 0,95 dazu gehört und die Wiederholbarkeit geprüft ist (CV 2,9 %). Dagegen spricht die höhere Belastung. Ein Wechsel braucht eine neue Protokollversion, damit alte und neue Werte getrennt bleiben.
 
 ## Nicht geprüft
