@@ -7308,5 +7308,45 @@
   },
   "competition": {
     "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die Testtermine 12, 6 und 2 Wochen vor dem Wettkampf sind ein Vorschlag."
+  },
+  "variants": {
+    "stopRule": {
+      "3": "Mit Band, eine Verwarnung",
+      "4": "Jeder Formfehler zählt, eine Korrektur"
+    },
+    "pressExercise": {
+      "3": "Bankdrücken, festgelegtes Herantasten",
+      "4": "Frontdrücken im Sitzen, festgelegtes Herantasten"
+    },
+    "jumpForm": {
+      "3": "5 beste Sprünge, bester von 3 Durchgängen"
+    }
+  },
+  "variantSteps": {
+    "stopRule": {
+      "3": "Vorher dreimal 20 s Unterarmstütz, Mobilisation, zehn Beckenheber. Band 3 cm unter den Beckenkämmen spannen. Ellbogen 90°, Handflächen flach, Füsse zusammen. Die Zeit läuft, sobald die Knie abheben. Erste Berührung des Bands: Verwarnung. Zweite: Ende.",
+      "4": "Ellbogen unter den Schultern, Hände und Füsse zusammen, Blick auf die Hände. Als Fehler zählen: Hüfte zu hoch oder zu tief, Kopf aus der Linie, Schultern nicht über den Ellbogen, Knie gebeugt. Beim ersten Fehler korrigieren, die Uhr läuft weiter. Ende beim zweiten Fehler, nach 10 s ohne Korrektur oder bei Aufgabe."
+    },
+    "pressExercise": {
+      "3": "5 bis 10 min aufwärmen. Mit einer Last beginnen, die sicher 5- bis 8-mal gelingt. Rund 3 min Pause, dann mehr Gewicht, insgesamt 5 bis 8 Sätze. Es zählt die höchste Last für 10 saubere Wiederholungen, nicht bis zum Versagen. Hilfe macht den Versuch ungültig. Nur mit Sicherungsperson oder Ablagen.",
+      "4": "Lehne auf 75°, Stange vor dem Gesicht bis direkt unter das Kinn. 5 bis 10 min aufwärmen. Mit einer Last beginnen, die sicher 5- bis 8-mal gelingt. Rund 3 min Pause, dann mehr Gewicht, insgesamt 5 bis 8 Sätze. Es zählt die höchste Last für 10 saubere Wiederholungen, nicht bis zum Versagen. Nur mit Sicherungsperson oder Ablagen."
+    },
+    "jumpForm": {
+      "3": "15 min aufwärmen, dann drei maximale Einzelsprünge, 4 min Pause und ein lockerer Probedurchgang. Danach drei Durchgänge mit 90 s Pause: ein Sprung zum Start, der nicht zählt, dann zehn Sprünge ohne Pause, Hände an den Hüften, Knie und Hüfte steif. Je Durchgang das Mittel der fünf Sprünge mit dem höchsten Index; der beste Durchgang zählt. Hohe Belastung: nur ausgeruht und beschwerdefrei."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Tritte im Intervall 1",
+    "taaaKicks2": "Tritte im Intervall 2",
+    "taaaKicks3": "Tritte im Intervall 3",
+    "taaaKicks4": "Tritte im Intervall 4",
+    "taaaKicks5": "Tritte im Intervall 5",
+    "taaaKicks6": "Tritte im Intervall 6"
+  },
+  "metrics": {
+    "taaa_kicks_mean": "Tritte je Intervall, Mittel",
+    "taaa_kicks_max": "Tritte, bestes Intervall",
+    "taaa_kicks_min": "Tritte, schwächstes Intervall",
+    "taaa_fatigue_percent": "Ermüdungsindex (%)"
   }
 }

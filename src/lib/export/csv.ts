@@ -1,5 +1,5 @@
 import { statedMethod } from '@/domain/protocolMatch'
-import { getTest } from '@/data/testCatalog'
+import { testOf } from '@/data/testCatalog'
 import { lookupCandidate } from '@/domain/benchmark'
 import { rankShort } from '@/domain/rankDisplay'
 import { isModelPercentile, ratingContextOf, subjectOf } from '@/domain/referenceSelection'
@@ -96,7 +96,7 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
   const rows = [...data.results]
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
     .map((result) => {
-      const test = getTest(result.testSlug)
+      const test = testOf(result.testSlug, result.values)
       const quality = assessQuality(result, data.profile)
       const context = ratingContextOf(data.profile)
       const reference = lookupCandidate(result, context)

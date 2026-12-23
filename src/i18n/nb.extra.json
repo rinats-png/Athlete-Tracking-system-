@@ -7308,5 +7308,45 @@
   },
   "competition": {
     "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Testdatoene 12, 6 og 2 uker før konkurransen er et forslag."
+  },
+  "variants": {
+    "stopRule": {
+      "3": "Med bånd, én advarsel",
+      "4": "Hver holdningsfeil teller, én korreksjon"
+    },
+    "pressExercise": {
+      "3": "Benkpress, fast opptrapping",
+      "4": "Sittende frontpress, fast opptrapping"
+    },
+    "jumpForm": {
+      "3": "5 beste hopp, beste av 3 runder"
+    }
+  },
+  "variantSteps": {
+    "stopRule": {
+      "3": "På forhånd tre ganger 20 s planke, bevegelighet, ti hofteløft. Spenn båndet 3 cm under hoftekammene. Albuer 90°, håndflater flatt, føttene samlet. Tiden starter når knærne løftes. Første kontakt med båndet: advarsel. Andre: slutt.",
+      "4": "Albuer under skuldrene, hender og føtter samlet, blikket på hendene. Feil: hofte for høy eller lav, hode ute av linje, skuldre ikke over albuene, bøyde knær. Korriger ved første feil, tiden går videre. Slutt ved andre feil, etter 10 s uten korreksjon eller når man gir seg."
+    },
+    "pressExercise": {
+      "3": "Varm opp i 5 til 10 min. Start med en vekt du sikkert klarer 5 til 8 ganger. Rundt 3 min pause, så mer vekt, totalt 5 til 8 sett. Den tyngste vekten med 10 rene repetisjoner teller, ikke til utmattelse. Hjelp gjør forsøket ugyldig. Bare med sikrer eller sikringsstenger.",
+      "4": "Ryggstø på 75°, stang foran ansiktet til rett under haken. Varm opp i 5 til 10 min. Start med en vekt du sikkert klarer 5 til 8 ganger. Rundt 3 min pause, så mer vekt, totalt 5 til 8 sett. Den tyngste vekten med 10 rene repetisjoner teller, ikke til utmattelse. Bare med sikrer eller sikringsstenger."
+    },
+    "jumpForm": {
+      "3": "15 min oppvarming, så tre maksimale enkelthopp, 4 min pause og en lett prøverunde. Deretter tre runder med 90 s pause: ett starthopp som ikke teller, så ti hopp uten pause, hendene på hoftene, stive knær og hofter. Per runde snittet av de fem hoppene med høyest indeks; beste runde teller. Høy belastning: bare uthvilt og uten plager."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Spark i intervall 1",
+    "taaaKicks2": "Spark i intervall 2",
+    "taaaKicks3": "Spark i intervall 3",
+    "taaaKicks4": "Spark i intervall 4",
+    "taaaKicks5": "Spark i intervall 5",
+    "taaaKicks6": "Spark i intervall 6"
+  },
+  "metrics": {
+    "taaa_kicks_mean": "Spark per intervall, snitt",
+    "taaa_kicks_max": "Spark, beste intervall",
+    "taaa_kicks_min": "Spark, svakeste intervall",
+    "taaa_fatigue_percent": "Tretthetsindeks (%)"
   }
 }

@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { REFERENCES } from '../src/data/references'
 import type { ReferenceEntry } from '../src/data/referenceModel'
-import { COMPARISON_LIMITS, comparisonKindsOf, comparisonLimitKey, evaluateResult, evaluationGapKey, kindOfEntry, rankInterval, UNDEFINED_MEASURE, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
+import { COMPARISON_LIMITS, comparisonKindsOf, comparisonLimitKey, evaluateResult, evaluationGapKey, kindOfEntry, rankInterval, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
 import { PROTOCOL_DEVIATIONS, protocolDeviationKey } from '../src/domain/protocolDeviation'
 import { isEmpirical } from '../src/domain/referenceClass'
 import { shownRank } from '../src/domain/rankDisplay'
@@ -238,8 +238,8 @@ test.describe('Persönliche Entwicklung', () => {
     expect(werte([ergebnis(LEER, null)], { goal: 4 })).toMatchObject({ development: { reason: 'no_value' }, goal: { reason: 'no_value' } })
   })
 
-  test('ein Test ohne Rechenregel trägt weder Entwicklung noch Ziel, der Rest bleibt', () => {
-    const e = werte(reihe('taaa_test', [10, 20, 30]), { goal: 40 })
+  test('ein alter Wert ohne Rechenregel trägt weder Entwicklung noch Ziel, der Rest bleibt', () => {
+    const e = werte(reihe('taaa_test', [10, 20, 30], (i) => ({ values: { taaaScore: [10, 20, 30][i] } })), { goal: 40 })
     expect(e.development).toEqual({ kind: 'development', available: false, reason: 'undefined_measure' })
     expect(e.goal).toEqual({ kind: 'goal', available: false, reason: 'undefined_measure' })
     expect(e.measurement).toBeTruthy()
@@ -295,7 +295,7 @@ test.describe('Bestand', () => {
   })
 
   test('jeder Test: Entwicklung und Ziel lassen sich rechnen, ohne Absturz und ohne Stufe ausserhalb der Norm', () => {
-    for (const { slug } of TEST_CATALOG.filter((t) => !UNDEFINED_MEASURE.has(t.slug))) {
+    for (const { slug } of TEST_CATALOG) {
       const rs = reihe(slug, [10, 11, 10.5, 10.8, 12])
       const e = werte(rs, { goal: 13 })
       expect(e.development, slug).toMatchObject({ available: true, strength: 'judged' })

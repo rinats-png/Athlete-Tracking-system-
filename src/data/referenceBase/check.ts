@@ -23,6 +23,12 @@ export const KENNZAHLEN: Record<
     swft_index: { einheit: 'bpm/Wurf', richtung: 'lower_is_better', min: 5, max: 40 },
     totalThrows: { einheit: 'Würfe', richtung: 'higher_is_better', min: 1, max: 80 },
   },
+  cooper_12min: {
+    distanceM: { einheit: 'm', richtung: 'higher_is_better', min: 500, max: 6000 },
+  },
+  taaa_test: {
+    taaa_kicks_mean: { einheit: 'Kicks', richtung: 'higher_is_better', min: 1, max: 30 },
+  },
   vo2max_ergospirometry: {
     vo2max_ml_kg_min: { einheit: 'ml/kg/min', richtung: 'higher_is_better', min: 10, max: 95 },
   },

@@ -25,7 +25,7 @@ const fachlich = json('auswertungsarten.json')
 const feldname = JSON.parse(readFileSync(path.resolve(import.meta.dirname, '../src/i18n/de.json'), 'utf8')).fields
 const register = new Map(json('teststatus.json').map((z) => [z.test, z]))
 
-const [{ TEST_CATALOG }, { WITHHELD_REFERENCES }, { selectReferences }, { REFERENCE_VERSION, ruleIdOf }, { entriesForTest, kindOfEntry, UNDEFINED_MEASURE }, { CONDITION_FIELDS }, { REFERENZBASIS }, { BINDUNG }, { shownOf }] =
+const [{ TEST_CATALOG }, { WITHHELD_REFERENCES }, { selectReferences }, { REFERENCE_VERSION, ruleIdOf }, { entriesForTest, kindOfEntry }, { CONDITION_FIELDS }, { REFERENZBASIS }, { BINDUNG }, { shownOf }] =
   await ladeModule(['data/testCatalog', 'data/references', 'domain/referenceSelection', 'data/referenceModel', 'domain/evaluation', 'domain/protocolMatch', 'data/referenceBase/index', 'data/referencesBase', 'domain/groupSize'])
 
 const fehler = []
@@ -34,7 +34,6 @@ for (const [liste, eintraege] of Object.entries(fachlich)) {
   if (typeof eintraege === 'string' || liste === 'orientierung_bedarf') continue
   for (const slug of Object.keys(eintraege)) if (!slugs.has(slug)) fehler.push(`auswertungsarten.json, ${liste}: ${slug} ist kein Test im Katalog`)
 }
-if ([...UNDEFINED_MEASURE].sort().join() !== Object.keys(fachlich.eigenvergleich_nein).sort().join()) fehler.push('eigenvergleich_nein und UNDEFINED_MEASURE (src/domain/evaluation.ts) sind verschieden')
 for (const slug of slugs) if (!register.has(slug)) fehler.push(`${slug}: fehlt in teststatus.json`)
 
 const basis = new Map(REFERENZBASIS.eintraege.map((e) => [e.id, e]))

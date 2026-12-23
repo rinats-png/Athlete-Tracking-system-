@@ -11,7 +11,7 @@ import { demo, ladeDemo } from '@/data/demo'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
 import { exportAthlete, importAthlete } from '@/lib/store/handover'
 import type { HandoverOutcome } from '@/lib/store/handover'
-import { getTest } from '@/data/testCatalog'
+import { getTest, isFormerMeasure, testOf } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { athleteAtMeasurementAge } from '@/domain/measurementAge'
 import { ageAt, ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
@@ -1391,14 +1391,16 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
        * Deshalb baut diese Aktion den gesamten Bestand in einem Zug.
        */
       recordForGroup: (testSlug, performedAt, values, conditions, method = null) => {
-        const test = getTest(testSlug)
-        if (!test) return 0
+        const current = getTest(testSlug)
+        if (!current) return 0
         const source = latest()
         let written = 0
         const saved = new Set<string>()
         const athletes = source.athletes.map((athlete) => {
           const input = values[athlete.id]
           if (!input || Object.keys(input).length === 0) return athlete
+          // Eine Liste mit alten Punktwerten bleibt eine Messung nach der früheren Anleitung.
+          const test = testOf(testSlug, input) ?? current
           // Unmögliche Werte erreichen den Bestand auf keinem Weg.
           if (hasErrors(crossIssues(input)) || Object.entries(input).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return athlete
           // Doppeltes Speichern derselben Aktion: zählt als gespeichert, entsteht aber nicht neu.
@@ -1435,7 +1437,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             attempts: [],
             attemptSelection: null,
             context: { ...EMPTY_CONTEXT, ...(conditions ?? {}) },
-            protocol: { ...EMPTY_PROTOCOL, version: revisedVersionOf(testSlug), method },
+            protocol: { ...EMPTY_PROTOCOL, version: isFormerMeasure(testSlug, input) ? null : revisedVersionOf(testSlug), method },
             notes: undefined,
             photo: null,
             deriveVersion: DERIVE_VERSION,
@@ -1550,7 +1552,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const data = viewOf(latest())
         const previous = data.results.find((r) => r.id === id)
         if (!previous) return null
-        const test = getTest(previous.testSlug)
+        const test = testOf(previous.testSlug, patch.values ?? previous.values)
         if (!test) return null
 
         const performedAt = patch.performedAt ?? previous.performedAt

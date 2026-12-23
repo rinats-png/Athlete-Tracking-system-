@@ -35,7 +35,6 @@
     "opener_simulation": "Nur vier mögliche Werte (0 bis 3): eine Veränderung lässt sich kaum von Zufall trennen"
   },
   "eigenvergleich_nein": {
-    "taaa_test": "Der Punktwert hat in der Quelle keine Rechenregel. Zwei Ergebnisse sind nicht nachweislich dieselbe Grösse (Umstellung auf Tritte je Intervall offen, docs/offen.md)"
   },
   "fremdvergleich_nein": {
     "combat_rounds": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: die Aktion ist frei wählbar",
@@ -97,7 +96,6 @@
       "ckcuest",
       "isometric_mid_thigh_pull",
       "shuttle_4x10m",
-      "taaa_test",
       "illinois_agility",
       "mcgill_flexor_endurance"
     ],

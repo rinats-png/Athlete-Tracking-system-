@@ -112,6 +112,10 @@ export const BINDUNG: Record<string, Bindung> = {
   // Tremblay et al. 2018 (CAPL): eine Korrektur erlaubt; Jungen nicht über das Alter geglättet.
   // Ausgeblendet am 23.12.2026: Die Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte (docs/offen.md).
   plank_kanada: 'gesperrt', // vorher 'orientierung'
+  // Dieselben Werte mit der Fehlerregel der Quelle: Perzentile aus einem Modell, nie eine Stufe.
+  plank_formfehler: 'orientierung',
+  // Rodríguez-Perea et al. 2025: nur die gedruckte Gesamtzeile; die Zahl der Frauen und Männer nennt die Tabelle nicht.
+  plank_band: 'mittelwert',
   // Nikolaidis et al. 2018: 7,5 % Bremslast; Start und Haltung offen.
   wingate_fussball_jung: 'orientierung',
   wingate_fussball_erw: 'orientierung',
@@ -136,10 +140,19 @@ export const BINDUNG: Record<string, Bindung> = {
   // Piper et al. 2021: Studenten einer Hochschule in einem Kraftkurs, je Klasse des Körpergewichts.
   // Ausgeblendet am 23.12.2026: Die App legt nicht fest, wie man sich an das Gewicht herantastet (docs/offen.md).
   bank10rm_studenten: 'gesperrt', // vorher 'orientierung'
+  // Dieselbe Quelle mit festgelegtem Herantasten, nur Klassen ab 50 Personen.
+  bank10rm_gefuehrt: 'orientierung',
+  front10rm_gefuehrt: 'orientierung',
   // Ausgeblendet am 23.12.2026: In der Quelle letzter von acht Tests, in der App ein einzelner Test (docs/offen.md).
   carry_feuerwehr: 'gesperrt', // vorher 'mittelwert'
   // Ausgeblendet am 23.12.2026: Bester von drei Sätzen in der Quelle, ein Satz in der App (docs/offen.md).
   sprung105_freizeit: 'gesperrt', // vorher 'mittelwert'
+  sprung105_drei_durchgaenge: 'mittelwert',
+  // Taati et al. 2022: 39 Personen, Mittel je Intervall selbst gerechnet.
+  taaa_taekwondo: 'mittelwert',
+  // Lee et al. 2025: Strecke auf der Bahn, nicht die der Uhr. Nikolakaros et al. 2017: Strecken unter 1200 m fehlen.
+  cooper_korea: 'mittelwert',
+  cooper_finnland: 'orientierung',
   // Talaber et al. 2022: eine einzige Einheit, Alter nicht genannt.
   klimmzug1rm_polizei: 'mittelwert',
   // Schwesig et al. 2019: Laufband, 4 mmol/l, dritte und vierte Liga.

@@ -648,7 +648,7 @@ export const TEST_CLASSIFICATION: Record<string, TestClassification> = {
   taaa_test: {
     category: 'conditioning',
     dimension: 'endurance',
-    dimensionMetrics: { endurance: 'taaaScore' },
+    dimensionMetrics: { endurance: 'taaa_kicks_mean' },
     direction: 'higher_is_better',
   },
   fencing_endurance_test: {

@@ -163,7 +163,7 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
     },
   },
   klimmzug_norwegen: {
-    name: { de: 'Musterung in Norwegen, 17 bis 21 Jahre', en: 'Conscription testing in Norway, 17 to 21 years' },
+    name: { de: 'Vorausgewählte Stellungspflichtige in Norwegen, 17 bis 21 Jahre', en: 'Preselected conscripts in Norway, 17 to 21 years' },
     hinweis: H_KLIMMZUG,
   },
   reichhoehe_norwegen: {
@@ -299,6 +299,62 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
     hinweis: {
       de: 'Landesweite Erhebung von 2012. Obergriff, Fersen am Boden, gezählt wird, wenn die Brust das Band 20 cm unter der Stange berührt. Tempo und Abbruchregel nennt die Quelle nicht.',
       en: 'Nationwide survey from 2012. Overhand grip, heels on the floor; a repetition counts when the chest touches the band 20 cm below the bar. The source does not state pace or stopping rule.',
+    },
+  },
+  plank_formfehler: {
+    name: { de: 'Kinder aus Kanada, gleiches Lebensjahr, jeder Formfehler zählt', en: 'Children in Canada, same year of age, every form fault counts' },
+    hinweis: {
+      de: 'Elf Standorte, keine Zufallsauswahl. Die Perzentile stammen aus einem Modell. Welche Formfehler zählen, steht im Handbuch zum Test; gelesen wurde dessen Ausgabe von 2017, gemessen wurde nach der Ausgabe davor.',
+      en: 'Eleven sites, no random sample. The percentiles come from a model. Which faults count is set out in the test manual; its 2017 edition was read, while testing followed the edition before.',
+    },
+  },
+  plank_band: {
+    name: { de: 'Erwachsene in Spanien, Männer und Frauen zusammen', en: 'Adults in Spain, men and women together' },
+    hinweis: {
+      de: 'Geschlechter gemischt, überwiegend jung (im Mittel 28 Jahre), sehr grosse Streuung. Werte der zweiten Sitzung, eine Woche nach der ersten. Vorher dreimal 20 s Unterarmstütz, Mobilisation und zehn Beckenheber.',
+      en: 'Both sexes mixed, mostly young (28 years on average), very wide spread. Values from the second session, one week after the first. Preceded by three 20 s planks, mobility work and ten hip raises.',
+    },
+  },
+  bank10rm_gefuehrt: {
+    name: { de: 'Studenten in den USA, Bankdrücken mit Herantasten, gleiche Gewichtsklasse', en: 'Students in the USA, bench press worked up in sets, same weight class' },
+    hinweis: {
+      de: 'Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge; wer nur Bankdrücken testet, ist frischer. Gilt nicht für die Summe des Tests.',
+      en: 'Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only the bench press is fresher. Does not apply to the test total.',
+    },
+  },
+  front10rm_gefuehrt: {
+    name: { de: 'Studenten in den USA, Frontdrücken im Sitzen, gleiche Gewichtsklasse', en: 'Students in the USA, seated front press, same weight class' },
+    hinweis: {
+      de: 'Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge; wer nur diese Übung testet, ist frischer. Gilt nicht für die Summe des Tests.',
+      en: 'Men at one university at the start of a strength course. The source tested five exercises in random order; anyone testing only this exercise is fresher. Does not apply to the test total.',
+    },
+  },
+  sprung105_drei_durchgaenge: {
+    name: { de: 'Freizeitaktive Erwachsene, bester von drei Durchgängen, gleiches Geschlecht', en: 'Recreationally active adults, best of three rounds, same sex' },
+    hinweis: {
+      de: 'Mehr als vier Stunden Training je Woche, im Mittel 37 Jahre. Mit einem optischen Gitter gemessen; andere Geräte hat die Quelle nicht verglichen. Ohne obere Altersgrenze in der Quelle; 60 ist eine Annahme von KYDON.',
+      en: 'More than four hours of training a week, 37 years on average. Measured with an optical grid; the source did not compare other devices. It gives no upper age limit; 60 is an assumption by KYDON.',
+    },
+  },
+  taaa_taekwondo: {
+    name: { de: 'Taekwondo, Männer mit Rot- oder Schwarzgurt aus dem Iran', en: 'Taekwondo, men with a red or black belt from Iran' },
+    hinweis: {
+      de: 'Mindestens drei Jahre Training. Von KYDON aus den Einzelwerten der Quelle gerechnet, ohne die 17-Jährigen. Ob ein Tritt beim Schlusssignal noch zählt, sagt die Quelle nicht.',
+      en: 'At least three years of training. Calculated by KYDON from the individual values of the source, without the 17-year-olds. The source does not say whether a kick at the final signal still counts.',
+    },
+  },
+  cooper_korea: {
+    name: { de: 'Gesunde Erwachsene in Südkorea, gleiches Geschlecht', en: 'Healthy adults in South Korea, same sex' },
+    hinweis: {
+      de: 'Auf der 400-m-Bahn nach 10 min lockerem Einlaufen. Alter 23 bis 54 Jahre, im Mittel 35. Keine Zufallsauswahl.',
+      en: 'On a 400 m track after 10 min of easy running. Ages 23 to 54, 35 on average. No random sample.',
+    },
+  },
+  cooper_finnland: {
+    name: { de: 'Junge Männer im Wehrdienst, Finnland', en: 'Young men in military service, Finland' },
+    hinweis: {
+      de: 'Jahrgang 1981, gemessen in den ersten Wochen des Wehrdienstes, im Mittel 19,5 Jahre. Wer unter 1200 m blieb, ist nicht dabei; der Median liegt deshalb eher zu hoch. Den Ablauf beschreibt die Quelle kaum.',
+      en: 'Born in 1981, measured in the first weeks of military service, 19.5 years on average. Anyone below 1200 m is excluded, so the median tends to be too high. The source says little about the procedure.',
     },
   },
   bank10rm_studenten: {

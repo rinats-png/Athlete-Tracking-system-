@@ -95,6 +95,13 @@ const ABLAUF: ArchivedReference[] = [
   ...frueherAngebunden(['sprung105_freizeit', 'carry_feuerwehr'], 'mittelwert'),
 ].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T07:45', entry }))
 
+/** Klimmzug (Aandstad 2021): bis dahin nannte der Name die Auswahl vor dem Test nicht. Die Werte sind dieselben. */
+const KLIMMZUG_NAME: ArchivedReference[] = frueherAngebunden(['klimmzug_norwegen']).map((entry) => ({
+  from: '2026-12-22T23:30',
+  until: '2026-12-23T14:00',
+  entry: { ...entry, cohortLabel: { de: 'Musterung in Norwegen, 17 bis 21 Jahre', en: 'Conscription testing in Norway, 17 to 21 years' } },
+}))
+
 /**
  * Frühere Fassungen von Referenzregeln, damit eine gespeicherte Einordnung mit
  * dem Stand nachrechenbar bleibt, nach dem sie entstanden ist.
@@ -113,6 +120,7 @@ const ABLAUF: ArchivedReference[] = [
 export const ARCHIVED_REFERENCES: ArchivedReference[] = [
   ...NACH_GROESSE,
   ...ABLAUF,
+  ...KLIMMZUG_NAME,
   ...DODDS_FRUEHER.map(ohneHaltung),
   ...DODDS_FRUEHER.map((entry): ArchivedReference => ({ from: GRIFFKRAFT_HALTUNG, until: GRIFFKRAFT_BIS, entry })),
   ...frueherAngebunden(['international_bevoelkerung']).flatMap(tomkinson),

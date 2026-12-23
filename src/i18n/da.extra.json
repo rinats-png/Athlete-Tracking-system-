@@ -7308,5 +7308,45 @@
   },
   "competition": {
     "houseRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Testdatoerne 12, 6 og 2 uger før konkurrencen er et forslag."
+  },
+  "variants": {
+    "stopRule": {
+      "3": "Med bånd, én advarsel",
+      "4": "Hver holdningsfejl tæller, én rettelse"
+    },
+    "pressExercise": {
+      "3": "Bænkpres, fast optrapning",
+      "4": "Siddende frontpres, fast optrapning"
+    },
+    "jumpForm": {
+      "3": "5 bedste hop, bedste af 3 runder"
+    }
+  },
+  "variantSteps": {
+    "stopRule": {
+      "3": "Forinden tre gange 20 s planke, mobilitet, ti hofteløft. Spænd båndet 3 cm under hoftekammene. Albuer 90°, håndflader fladt, fødder samlet. Tiden starter, når knæene løftes. Første kontakt med båndet: advarsel. Anden: slut.",
+      "4": "Albuer under skuldrene, hænder og fødder samlet, blik på hænderne. Fejl: hofte for høj eller lav, hoved ude af linje, skuldre ikke over albuerne, bøjede knæ. Ret ved første fejl, tiden løber videre. Slut ved anden fejl, efter 10 s uden rettelse eller når man giver op."
+    },
+    "pressExercise": {
+      "3": "Varm op i 5 til 10 min. Start med en vægt, du sikkert kan løfte 5 til 8 gange. Cirka 3 min pause, så mere vægt, i alt 5 til 8 sæt. Den tungeste vægt med 10 rene gentagelser tæller, ikke til udmattelse. Hjælp gør forsøget ugyldigt. Kun med hjælper eller sikringsstænger.",
+      "4": "Ryglæn på 75°, stang foran ansigtet til lige under hagen. Varm op i 5 til 10 min. Start med en vægt, du sikkert kan løfte 5 til 8 gange. Cirka 3 min pause, så mere vægt, i alt 5 til 8 sæt. Den tungeste vægt med 10 rene gentagelser tæller, ikke til udmattelse. Kun med hjælper eller sikringsstænger."
+    },
+    "jumpForm": {
+      "3": "15 min opvarmning, så tre maksimale enkelthop, 4 min pause og en let prøverunde. Derefter tre runder med 90 s pause: ét starthop, der ikke tæller, så ti hop uden pause, hænder på hofterne, stive knæ og hofter. Pr. runde gennemsnittet af de fem hop med højest indeks; bedste runde tæller. Høj belastning: kun udhvilet og uden gener."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Spark i interval 1",
+    "taaaKicks2": "Spark i interval 2",
+    "taaaKicks3": "Spark i interval 3",
+    "taaaKicks4": "Spark i interval 4",
+    "taaaKicks5": "Spark i interval 5",
+    "taaaKicks6": "Spark i interval 6"
+  },
+  "metrics": {
+    "taaa_kicks_mean": "Spark pr. interval, gennemsnit",
+    "taaa_kicks_max": "Spark, bedste interval",
+    "taaa_kicks_min": "Spark, svageste interval",
+    "taaa_fatigue_percent": "Træthedsindeks (%)"
   }
 }

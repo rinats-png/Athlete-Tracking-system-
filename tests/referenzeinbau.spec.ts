@@ -628,15 +628,45 @@ test('Unterarmstütz, 10RM, 10/5-Sprungtest und Farmer’s Carry: kein Fremdverg
   ]
   for (const [id, slug, werte, s] of faelle) {
     const sel = selectReferences(slug, werte, s)
-    expect([sel.all, sel.gap], slug).toEqual([[], 'comparison_locked'])
-    expect(REFERENCES.some((e) => e.testSlug === slug), slug).toBe(false)
+    expect([sel.all, sel.gap], slug).toEqual([[], slug === 'farmers_carry' ? 'comparison_locked' : 'other_variant'])
+    expect(REFERENCES.some((e) => e.id === id), id).toBe(false)
     expect(referenceAt(id, '2026-12-22T23:30', REFERENCES)?.testSlug, id).toBe(slug)
   }
 })
 
+// Entscheidung 25 des Betreibers: dieselben Quellen, als eigene Variante mit ihrem Ablauf.
+test('Zusatzvarianten: Vergleich nur mit dem Ablauf der Quelle, nie eine Stufe', () => {
+  const faelle: [string, string, Record<string, number>, SubjectContext][] = [
+    ['plank-formfehler-male-10', 'plank_hold', { durationSeconds: 60, stopRule: 4 }, person(null, null, 10)],
+    ['plank-band-erwachsene', 'plank_hold', { durationSeconds: 150, stopRule: 3 }, person(null, null, 30)],
+    ['bank10rm-gefuehrt-male-bis150lb', 'strength_10rm', { squat10RmKg: 80, press10RmKg: 55, total10RmKg: 135, pressExercise: 3 }, person(null, null, 20, { bodyWeightKg: 65 })],
+    ['front10rm-gefuehrt-male-bis150lb', 'strength_10rm', { squat10RmKg: 80, press10RmKg: 40, total10RmKg: 120, pressExercise: 4 }, person(null, null, 20, { bodyWeightKg: 65 })],
+    ['sprung105-drei-male', 'multiple_jump_test', { meanJumpHeightCm: 30, meanContactTimeMs: 200, rsi: 1.3, jumpForm: 3 }, person(null, null, 30, { method: 'optical_system' })],
+  ]
+  for (const [id, slug, werte, s] of faelle) {
+    const sel = selectReferences(slug, werte, s)
+    expect(sel.all.map((x) => x.ruleId), id).toEqual([id])
+    const [key, form] = Object.entries(werte).find(([k]) => ['stopRule', 'pressExercise', 'jumpForm'].includes(k))!
+    expect(selectReferences(slug, { ...werte, [key]: form === 4 ? 3 : 1 }, s).all.map((x) => x.ruleId), `${id}, andere Variante`).not.toContain(id)
+    expect(selectReferences(slug, { ...werte, [key]: undefined as unknown as number }, s).all, `${id}, ohne Angabe`).toEqual([])
+  }
+  // Anderes Gerät als in der Quelle, zu kleine Gewichtsklassen: kein Vergleich.
+  expect(selectReferences('multiple_jump_test', { rsi: 1.3, meanJumpHeightCm: 30, meanContactTimeMs: 200, jumpForm: 3 }, person(null, null, 30, { method: 'contact_mat' })).all).toEqual([])
+  expect(selectReferences('strength_10rm', { press10RmKg: 90, pressExercise: 3 }, person(null, null, 20, { bodyWeightKg: 130 })).all).toEqual([])
+  expect(selectReferences('strength_10rm', { press10RmKg: 40, pressExercise: 4 }, person(null, null, 20, { bodyWeightKg: 55 })).all).toEqual([])
+})
+
+test('Cooper-Test: Mittel aus Korea und Median aus Finnland, nur zur Orientierung', () => {
+  const ids = (alter: number, sex: 'male' | 'female') => selectReferences('cooper_12min', { distanceM: 2500 }, person(null, null, alter, { sex })).all.map((x) => x.ruleId).sort()
+  expect(ids(20, 'male')).toEqual(['cooper-finnland-male'])
+  expect(ids(24, 'male')).toEqual(['cooper-finnland-male', 'cooper-korea-male'])
+  expect(ids(40, 'female')).toEqual(['cooper-korea-female'])
+  expect(ids(60, 'male')).toEqual([])
+})
+
 test('Ergebnis 10RM: kein Vergleich mit anderen, dafür der Grund', async ({ page }) => {
   await zeigeErgebnis(page, { sex: 'male', birthDate: '2006-01-01' }, { slug: 'strength_10rm', werte: { squat10RmKg: 80, press10RmKg: 55, pressExercise: 1 }, metrics: { total10RmKg: 135 }, score: 135, alter: 20, gewicht: 65 })
-  await expect(page.getByText(/ihr Protokoll weicht von dem der App ab/).first()).toBeVisible()
+  await expect(page.getByText(/gelten für eine andere Ausführung des Tests/).first()).toBeVisible()
   await expect(page.locator('[data-rule^="bank10rm"]')).toHaveCount(0)
 })
 

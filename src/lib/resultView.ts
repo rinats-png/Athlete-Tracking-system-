@@ -1,4 +1,4 @@
-import { getTest } from '@/data/testCatalog'
+import { getTest, testOf } from '@/data/testCatalog'
 import { changeReport, readingStep } from '@/domain/change'
 import { isPersonalBest } from '@/lib/scoring'
 import { formatAmount, formatMeasurement, formatNumber, formatSigned, type UnitSystem } from '@/lib/format'
@@ -20,13 +20,16 @@ const METRIC_UNITS: Record<string, string> = {
   total_reps: 'Wdh.',
   reps_per_minute: '/min',
   calories_per_minute: 'kcal/min',
+  taaa_kicks_max: 'Kicks',
+  taaa_kicks_min: 'Kicks',
+  taaa_fatigue_percent: '%',
 }
 
 /** Übersetzt gespeicherte Ergebnisse in die Darstellungsform der Listen. */
 export function toSummaries(results: StoredResult[], locale: AppLocale): TestSummary[] {
   return results
     .map((result): TestSummary | null => {
-      const test = getTest(result.testSlug)
+      const test = testOf(result.testSlug, result.values)
       if (!test || result.score == null) return null
 
       // Die aussagekräftigste abgeleitete Metrik als Zusatz unter dem Namen.
@@ -71,7 +74,7 @@ export function formatResultValue(
   locale: AppLocale,
   units: UnitSystem = 'metric',
 ): string {
-  const test = getTest(result.testSlug)
+  const test = testOf(result.testSlug, result.values)
   if (!test || result.score == null) return '—'
   const { value, unit } = formatMeasurement(result.score, test.primaryUnit, locale, units)
   return `${value}${unit ? `\u00a0${unit}` : ''}`

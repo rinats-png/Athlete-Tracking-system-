@@ -64,7 +64,9 @@ test.describe('Pflichtfelder', () => {
 
   test('jeder Eintrag trägt Kategorien, die zu seinen Merkmalen passen', () => {
     const je = (kohorte: string) => new Set(REFERENZBASIS.eintraege.filter((e) => e.gruppe.kohorte === kohorte).map((e) => e.kategorien.join()))
-    expect([...je('population')]).toEqual(['R3'])
+    // R2 nur, wo die Quelle Männer und Frauen zusammen ausweist.
+    expect([...je('population')].sort()).toEqual(['R2', 'R3'])
+    expect(REFERENZBASIS.eintraege.filter((e) => e.kategorien.includes('R2')).every((e) => e.geschlecht === 'all')).toBe(true)
     expect([...je('athlete')].sort()).toEqual(['R4', 'R4,R5', 'R4,R6'])
     const m = { kohorte: 'population', alter: false, geschlecht: false, niveau: false, position: false } as const
     expect(kategorienAus(m)).toEqual(['R1'])
@@ -344,7 +346,7 @@ test.describe('Bauprüfung der Referenzstände', () => {
     pruefeStaende({ version: REFERENCE_VERSION, aktiv: REFERENCES, staende: REFERENZSTAENDE, archiv: ARCHIVED_REFERENCES, zurueckgezogen: WITHDRAWN_REFERENCES, ...over }).join('\n')
   const NEU = '2099-01-01'
   /** Eine Regel ohne frühere Fassung im Archiv. */
-  const STANDREGEL = GROSS
+  const STANDREGEL = 'bjj-sprung-male'
   const alt = REFERENCES.find((e) => e.id === STANDREGEL)!
   const geaendert = REFERENCES.map((e) => (e === alt ? { ...e, ageMax: 11 } : e))
   const entfernt = REFERENCES.filter((e) => e !== alt)

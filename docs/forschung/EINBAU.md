@@ -288,7 +288,7 @@ Die Angaben liegen in den Messwerten, eine Schemaänderung ist dafür nicht nöt
 **Grenzen**
 
 - **Bronco:** gelesen ist das frei lizenzierte Autorenmanuskript, nicht die Verlagsfassung. Weitere Frauenpositionen haben unter 30 Personen oder nur Modellwerte, die die Messwerte verfehlen.
-- **Farmers Carry:** Der Tabellenkopf nennt 274 Männer, nachgerechnet haben 269 einen Wert. Für die Grössenregel macht das keinen Unterschied. Last und Strecke prüft die App nicht gegen die gewählte Variante.
+- **Farmers Carry:** Die Quelle misst 274 Personen, 269 davon haben einen Wert: 238 Männer und 31 Frauen. Für die Grössenregel macht das keinen Unterschied. Last und Strecke prüft die App nicht gegen die gewählte Variante.
 - **10RM:** Zwei Tabellen der Quelle weichen je Klasse um höchstens zwei Personen ab; eingetragen ist die kleinere Zahl. Männer in derselben Klasse werden mit dem Körpergewicht am Messtag zugeordnet.
 - **Altersgrenzen** nennt nicht jede Quelle. Wo KYDON eine gesetzt hat (Farmers Carry, Sprungtest, Klimmzug, Bronco), steht das im Hinweis.
 - **NCHS:** Der Server des Herausgebers wies den direkten Abruf ab; gelesen wurde dieselbe öffentliche Datei über einen anderen Abruf. Weitere Abrufe dort unterbleiben.
@@ -297,7 +297,7 @@ Die Angaben liegen in den Messwerten, eine Schemaänderung ist dafür nicht nöt
 
 - `fv_profile_jump`: Die Quelle braucht mindestens fünf Zusatzlasten, die App ein bis zwei; eine Tabelle ist in sich fehlerhaft.
 - `run_1000m`: gesperrt, siehe oben.
-- `taaa_test`: Die Quelle zählt Tritte, die App «Punkte» ohne Definition. Das Ersetzen der Hauptkennzahl ist eine Schemaänderung und braucht vorher eine fachliche Festlegung.
+- `taaa_test`: inzwischen umgestellt, siehe «Zusatzvarianten, 23.12.».
 - `reactive_agility`: nur Vorschlag, siehe `offen.md`.
 
 ## Bestehende Vergleiche berichtigt
@@ -408,3 +408,20 @@ auf dem Ergometer, 10RM, Marathon u. a.) stehen je Test in [TESTSTATUS.md](TESTS
 - Mehrere Sportarten in einer Gruppe: nur als Orientierung und mit verlangtem Niveau, sonst schlägt `tests/references.spec.ts` an.
 - `tests/umbau-sperren.spec.ts` und `tests/bewertungsengine.spec.ts` erfassen neue Einträge selbst; nicht abschwächen.
 - Kiosk und Gruppenaufnahme speichern keine Protokollfassung. Vergleiche, die eine Fassung verlangen, erscheinen dort nicht.
+
+## Zusatzvarianten, 23.12. (Entscheide 17, 22 und 25 des Betreibers)
+
+Der Ablauf der Quelle ist je eine eigene Variante. Bestehende Varianten und Altdaten bleiben, wie sie sind, und werden nie umgeordnet. Jeder Wert steht in zwei getrennten Lesungen (`welle2/`, `blindlesung/varianten.csv`). Nirgends eine Stufe, eine Note oder ein Viertelwort.
+
+| Test und Variante | Quelle | Gruppe | Anzeige |
+|---|---|---|---|
+| Unterarmstütz, Formfehler nach Handbuch | Tremblay, Kinder in Kanada | 8–12 Jahre, je Geschlecht | modellierte Perzentile |
+| Unterarmstütz mit Band als Höhenmarke | 10.3390/app15052722 | Erwachsene, n = 82, nur die gedruckte Gesamtzeile | Mittel und Streuung |
+| 10RM Bankdrücken und Frontdrücken, geführter Suchweg | Piper, Tabelle 7 (Vortest) | Männer 18–25 je Gewichtsklasse, nur ab 50 Personen | Median |
+| Mehrfachsprung 10/5, bester von drei Durchgängen | Freizeitsportler, optisches Gitter | je Geschlecht | Mittel und Streuung |
+| TAAA, Tritte je Intervall | 10.1371/journal.pone.0264910 | Taekwondo, Männer ab 18, n = 39 | Mittel und Streuung |
+| Cooper-Test | 10.3390/healthcare13070722 (mit Berichtigung), 10.3389/fpubh.2017.00206 | Südkorea 23–54 Jahre; Finnland, junge Männer, n = 1629 | Mittel; Median |
+
+- **TAAA:** Sechs Trittzahlen sind Pflicht, das Ergebnis ist ihr Mittel. Alte Punktwerte behalten Zahl und Einheit, gelten als frühere Anleitung und tragen weder Entwicklung noch Ziel. Es braucht keine Migration: Die früheren Felder stehen in `FORMER_DEFINITION` (`src/data/testCatalog.ts`), gelesen wird über `testOf`. Ein altes Ziel in Punkten bleibt gespeichert.
+- **Klimmzug, Norwegen:** Die Gruppe heisst jetzt «vorausgewählt»; «bis zur Erschöpfung» ist gestrichen, das steht nicht in der Quelle.
+- **Farmers Carry:** kein Fremdvergleich.

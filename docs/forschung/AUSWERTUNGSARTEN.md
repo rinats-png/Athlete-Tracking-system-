@@ -1,6 +1,6 @@
 # Auswertungsarten je Test
 
-Erzeugt mit `npm run status:auswertungen -- --stand`. Nicht von Hand ändern. Referenzstand 2026-12-23T07:45. Bedeutung und Regeln: `docs/BEWERTUNGSARCHITEKTUR.md`.
+Erzeugt mit `npm run status:auswertungen -- --stand`. Nicht von Hand ändern. Referenzstand 2026-12-23T14:00. Bedeutung und Regeln: `docs/BEWERTUNGSARCHITEKTUR.md`.
 
 - **ja**: Die App kann die Auswertung heute für mindestens eine passende Person zeigen. Es heisst nicht, dass jede Person sie bekommt.
 - **bedingt**: Quelle oder Nutzen vorhanden, eine benannte Bedingung ist offen. Bei Entwicklung und Ziel heisst es: nur aussagekräftig, wenn die Bedingung bei jeder Messung gleich ist.
@@ -21,12 +21,12 @@ Ein Test kann mehrere Arten tragen; die Spalten ergeben zusammen nicht 161.
 |---|---|---|---|---|
 | Norm | 0 | 15 | 141 | 5 |
 | Empirisch | 4 | 10 | 142 | 5 |
-| Orientierung | 13 | 32 | 111 | 5 |
-| Modelliert | 3 | 0 | 153 | 5 |
-| Entwicklung | 88 | 72 | 0 | 1 |
-| Ziel | 88 | 72 | 0 | 1 |
+| Orientierung | 15 | 31 | 110 | 5 |
+| Modelliert | 4 | 0 | 152 | 5 |
+| Entwicklung | 89 | 72 | 0 | 0 |
+| Ziel | 89 | 72 | 0 | 0 |
 
-Keine sinnvolle Auswertung: **1** von 161 Tests (`taaa_test`). Heute nur Entwicklung und Ziel, kein Fremdvergleich: 143.
+Keine sinnvolle Auswertung: **0** von 161 Tests. Heute nur Entwicklung und Ziel, kein Fremdvergleich: 141.
 
 ## Was für die bedingten Orientierungen fehlt
 
@@ -34,7 +34,7 @@ Keine sinnvolle Auswertung: **1** von 161 Tests (`taaa_test`). Heute nur Entwick
 |---|---|---|
 | Ablauf der App an die Quelle angleichen | 3 | `plank_hold`, `strength_10rm`, `multiple_jump_test` |
 | Entscheid des Betreibers: Genügt ein Hinweis auf die Abweichung? | 6 | `farmers_carry`, `pull_up_max_reps`, `vertical_jump_reach`, `judogi_chin_up_reps`, `shuttle_5x5m`, `seated_med_ball_throw` |
-| Variante oder Angabe in der App festlegen | 14 | `sprint_10m`, `sprint_20m`, `sprint_30m`, `hand_release_push_up`, `sprint_drag_carry`, `run_2_mile`, `deadlift_3rm_aft`, `side_plank_endurance`, `ckcuest`, `isometric_mid_thigh_pull`, `shuttle_4x10m`, `taaa_test`, `illinois_agility`, `mcgill_flexor_endurance` |
+| Variante oder Angabe in der App festlegen | 13 | `sprint_10m`, `sprint_20m`, `sprint_30m`, `hand_release_push_up`, `sprint_drag_carry`, `run_2_mile`, `deadlift_3rm_aft`, `side_plank_endurance`, `ckcuest`, `isometric_mid_thigh_pull`, `shuttle_4x10m`, `illinois_agility`, `mcgill_flexor_endurance` |
 | Auskunft: Die Quelle lässt eine nötige Angabe offen | 2 | `shuttle_5_10_5`, `special_judo_fitness_test` |
 | Nutzungsrechte klären | 4 | `gi_grip_hang`, `judogi_chin_up_hold`, `row_500m`, `dips_max_reps` |
 | Volltext beschaffen und lesen | 2 | `trunk_peak_torque`, `bosco_jump_60s` |
@@ -44,7 +44,7 @@ Keine sinnvolle Auswertung: **1** von 161 Tests (`taaa_test`). Heute nur Entwick
 
 | Test | Norm | Empirisch | Orientierung | Modelliert | Entwicklung | Ziel |
 |---|---|---|---|---|---|---|
-| Cooper-Test (12 Minuten) (`cooper_12min`) | nein | nein | nein | nein | ja | ja |
+| Cooper-Test (12 Minuten) (`cooper_12min`) | nein | nein | ja | nein | ja | ja |
 | 20 m Shuttle Run (Beep-Test) (`beep_test_20m`) | bedingt | nein | nein | nein | ja | ja |
 | 2000 m Rudern (`row_2000m`) | nein | nein | ja | nein | ja | ja |
 | Kniebeuge (Back Squat) 1RM (`back_squat_1rm`) | nein | ja | nein | nein | ja | ja |
@@ -82,7 +82,7 @@ Keine sinnvolle Auswertung: **1** von 161 Tests (`taaa_test`). Heute nur Entwick
 | Wiederholte Würfe 30 s (`repeated_throws_30s`) | nein | nein | nein | nein | ja | ja |
 | Schlagtest 60 s (`punch_test_60s`) | nein | nein | nein | nein | ja | ja |
 | Tritttest 60 s (`kick_test_60s`) | nein | nein | nein | nein | ja | ja |
-| Unterarmstütz (isometrisch) (`plank_hold`) | bedingt | nein | bedingt | nein | ja | ja |
+| Unterarmstütz (isometrisch) (`plank_hold`) | bedingt | nein | bedingt | ja | ja | ja |
 | Farmers Carry (`farmers_carry`) | nein | nein | bedingt | nein | bedingt | bedingt |
 | Sled Push (`sled_push`) | nein | nein | nein | nein | bedingt | bedingt |
 | Sled Drag / Ziehen (`sled_drag`) | nein | nein | nein | nein | bedingt | bedingt |
@@ -142,7 +142,7 @@ Keine sinnvolle Auswertung: **1** von 161 Tests (`taaa_test`). Heute nur Entwick
 | Karate Specific Aerobic Test (KSAT) (`ksat_karate`) | nein | nein | nein | nein | bedingt | bedingt |
 | Kraft-Geschwindigkeits-Sprungprofil (Messsystem) (`force_velocity_jump_profile`) | unzulässig | unzulässig | unzulässig | unzulässig | bedingt | bedingt |
 | TAIKT (Taekwondo-Kicktest) (`taikt_kick_test`) | nein | nein | nein | nein | ja | ja |
-| TAAA-Test (Taekwondo) (`taaa_test`) | nein | nein | bedingt | nein | unzulässig | unzulässig |
+| TAAA-Test (Taekwondo) (`taaa_test`) | nein | nein | ja | nein | ja | ja |
 | Fencing Endurance Test (FET) (`fencing_endurance_test`) | nein | nein | nein | nein | ja | ja |
 | 5×5-m-Shuttle (`shuttle_5x5m`) | nein | nein | bedingt | nein | bedingt | bedingt |
 | Ausfallzeit (Fechten) (`lunge_time`) | nein | nein | nein | nein | bedingt | bedingt |
@@ -212,7 +212,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 
 | Test | Norm | Empirisch | Orientierung | Modelliert | Entwicklung und Ziel |
 |---|---|---|---|---|---|
-| `cooper_12min` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Freie Werte gibt es nur für 6 und 9 Minuten bei Kindern (BEDARF-98.md, Rang 33) [10.1371/journal.pone.0142393] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
+| `cooper_12min` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 51 bis 1629 Personen je Gruppe [10.3389/fpubh.2017.00206, 10.3390/healthcare13070722] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `beep_test_20m` | bedingt: Verteilung vorhanden, gesperrt: Personenzahl zu klein oder nicht belegt [10.3389/fpsyg.2021.627834] | nein: Kein geeigneter Datensatz im Bestand | nein: Ablauf passt, aber die Quelle nennt keine Personenzahl je Altersjahr und Geschlecht [10.3389/fpsyg.2021.627834] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `row_2000m` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 36 bis 75 Personen je Gruppe [10.3390/ijerph19138115, 10.3390/jfmk11010039] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `back_squat_1rm` | nein: Keine geprüfte Norm im Bestand | ja: Einordnung im Wettkampffeld, so fein wie die Gruppengrösse zulässt, 32 bis 67609 Personen je Gruppe [openpowerlifting.org] | nein: Nur Wettkampfdaten, siehe empirischer Vergleich [10.1016/j.jsams.2024.07.005] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
@@ -250,7 +250,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `repeated_throws_30s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Keine Vergleichswerte für 30 s Partnerwürfe gefunden. Gleiche Dauer nur an der Wurfpuppe: DT30 (Bai u. a. 2024, CC BY, 28 Elite-Ringerinnen) [10.5114/jhk/187855] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `punch_test_60s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Keine Vergleichswerte für die maximale Schlagzahl am Sack in 60 s gefunden. Gefundene Verfahren dauern 8 s, 30 s oder 3 min oder sind taktgeführt | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `kick_test_60s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Keine Vergleichswerte für die Trittzahl in 60 s gefunden (auch koreanische Elite-Taekwondo-Referenzwerte, 10.24985/kjss.2025.36.1.110, enthalten keine Trittzahl) | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
-| `plank_hold` | bedingt: Verteilung vorhanden, gesperrt: Protokoll weicht ab [10.1186/s12889-018-5891-x] | nein: Kein geeigneter Datensatz im Bestand | bedingt: Die Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich [10.1186/s12889-018-5891-x] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
+| `plank_hold` | bedingt: Verteilung vorhanden, gesperrt: Protokoll weicht ab [10.1186/s12889-018-5891-x] | nein: Kein geeigneter Datensatz im Bestand | bedingt: Die Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich [10.3390/app15052722] | ja: Platz zwischen den Marken eines Modells, ohne Stufe und nie als Norm, 531 bis 1580 Personen je Gruppe [10.1186/s12889-018-5891-x] | ja: Gleiche Anleitung genügt |
 | `farmers_carry` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: In der Quelle der letzte von acht Tests, unter anderem nach einem Lauf bis zum Abbruch. Der Betreiber entscheidet, die Gegenlesung empfiehlt: kein Vergleich [10.3390/ijerph192113918] | nein: Keine modellierte Quelle in der App | bedingt: Nur bei gleicher Vorgabe (Gewicht, Distanz) |
 | `sled_push` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Eine frische 50-m-Messung mit HYROX-Open-Last gefunden, aber nur 15 Männer je Gruppe, Lizenz unklar und Qualität zweifelhaft. Sonst Rennzeiten. Nichts einbaufähig [10.25236/fsr.2026.080302] | nein: Keine modellierte Quelle in der App | bedingt: Nur bei gleicher Vorgabe (Gewicht, Distanz) |
 | `sled_drag` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Keine Werte für Schlitten-/Gurtzug mit freier Last und Strecke. Freie Daten nur zu Puppenzug (Polizei, gemischte Geschlechter) und Rennzeiten des HYROX-Seilzugs [10.3390/ijerph15112477] | nein: Keine modellierte Quelle in der App | bedingt: Nur bei gleicher Vorgabe (Gewicht, Distanz) |
@@ -310,7 +310,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `ksat_karate` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Nur sechs Personen veröffentlicht, gezeigt wird erst ab 30 (BEDARF-98.md, Rang 85) [10.3389/fspor.2024.1433117] | nein: Keine modellierte Quelle in der App | bedingt: Der Test nennt weder Schlag- und Trittfolge noch Stufen; nur bei gleichem Ablauf |
 | `force_velocity_jump_profile` | unzulässig: Kein Vergleich mit anderen möglich, solange der Test so offen ist: Laststufen und Sprungform sind nicht festgelegt | unzulässig: Kein Vergleich mit anderen möglich, solange der Test so offen ist: Laststufen und Sprungform sind nicht festgelegt | unzulässig: Kein Vergleich mit anderen möglich, solange der Test so offen ist: Laststufen und Sprungform sind nicht festgelegt | unzulässig: Kein Vergleich mit anderen möglich, solange der Test so offen ist: Laststufen und Sprungform sind nicht festgelegt | bedingt: Der Test legt weder Laststufen noch Sprungform fest. Nur mit demselben Gerät |
 | `taikt_kick_test` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Nur 22 Personen veröffentlicht, gezeigt wird erst ab 30 (BEDARF-98.md, Rang 86) [10.3389/fphys.2026.1825858] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
-| `taaa_test` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: TAAA steht für Taekwondo-specific Aerobic-Anaerobic-Agility (Taati u. a. 2022, CC BY); der Ablauf ist vollständig beschrieben. Einen Punktwert kennt die Quelle nicht, die App-Kennzahl «TAAA Score» ist unbelegt. [10.1371/journal.pone.0264910] | nein: Keine modellierte Quelle in der App | unzulässig: Der Punktwert hat in der Quelle keine Rechenregel. Zwei Ergebnisse sind nicht nachweislich dieselbe Grösse (Umstellung auf Tritte je Intervall offen, docs/offen.md) |
+| `taaa_test` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 39 Personen [10.1371/journal.pone.0264910] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `fencing_endurance_test` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Für die App-Fassung ohne Stufen passt keine Quelle. Werte deutscher Kaderfechter (Ulmer Fassung) stehen nicht unter freier Lizenz, die polnische Fassung nennt den Signaltakt nicht. Neu prüfen, sobald die App ein Stufenprotokoll festlegt [10.18725/oparu-4274] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `shuttle_5x5m` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Die Quelle beschreibt die Zeitnahme nicht. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt [10.3390/ijerph22030417] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
 | `lunge_time` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Keine freie Quelle | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |
@@ -339,7 +339,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `deadlift_3rm_aft` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Belegt, aber noch nicht eingebaut. Für Frauen 18–29 Jahre freie Werte (CC0, 83 Kadettinnen), erste Disziplin und damit ausgeruht. Männer dort durch die Obergrenze von 340 lb verfälscht. Nur für Ergebnisse mit höchstens zwei Wertungsversuchen. [10.1371/journal.pone.0283566] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `strength_5rm` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Keine Vergleichswerte für die Summe oder die Einzellifts als direktes 5RM unter passendem Protokoll gefunden | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `strength_3rm` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Für die 3RM-Summe der drei Langhantel-Lifts keine Quelle [10.1371/journal.pone.0283566] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
-| `strength_10rm` | bedingt: Verteilung vorhanden, gesperrt: Protokoll weicht ab [10.47206/ijsc.v1i1.40] | nein: Kein geeigneter Datensatz im Bestand | bedingt: Die App legt nicht fest, wie man sich an das Gewicht herantastet. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich [10.47206/ijsc.v1i1.40] | nein: Keine modellierte Quelle in der App | bedingt: Nur bei gleicher Kniebeuge- und Drückvariante; beide sind frei wählbar |
+| `strength_10rm` | bedingt: Verteilung vorhanden, als Orientierung gebunden; für eine Norm müssten Protokoll und Gruppe zur Quelle passen [10.47206/ijsc.v1i1.40] | nein: Kein geeigneter Datensatz im Bestand | bedingt: Die App legt nicht fest, wie man sich an das Gewicht herantastet. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich [10.47206/ijsc.v1i1.40] | nein: Keine modellierte Quelle in der App | bedingt: Nur bei gleicher Kniebeuge- und Drückvariante; beide sind frei wählbar |
 | `hyrox_half_sim` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Eigenes Format (4 × 1 km + verkürzte Stationen); keine Studie dazu gefunden. Daten voller HYROX-Rennen sind nicht übertragbar | nein: Keine modellierte Quelle in der App | bedingt: Nur bei gleichem Aufbau und gleichen Lasten. Nur mit demselben Gerät |
 | `gpp_circuit` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Eigener Zirkel; keine Studie zu 3 × (10 Goblet Squats, 10 Liegestütze, 250 m Rudern) gefunden | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `hr_recovery_60s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Für die Intervallbelastung der App gibt es keine Referenzwerte. Freie Mittelwerte nur nach dem Bruce-Laufbandtest, ohne Personenzahl der Teilgruppe [10.3389/fphys.2024.1437962] | nein: Keine modellierte Quelle in der App | bedingt: Nur mit demselben Gerät |

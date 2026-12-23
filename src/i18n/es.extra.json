@@ -7308,5 +7308,45 @@
   },
   "competition": {
     "houseRule": "Regla de KYDON, sin revisión científica: Las fechas de test 12, 6 y 2 semanas antes de la competición son una propuesta."
+  },
+  "variants": {
+    "stopRule": {
+      "3": "Con banda, un aviso",
+      "4": "Cuenta cada fallo de postura, una corrección"
+    },
+    "pressExercise": {
+      "3": "Press de banca, progresión fijada",
+      "4": "Press frontal sentado, progresión fijada"
+    },
+    "jumpForm": {
+      "3": "5 mejores saltos, mejor de 3 series"
+    }
+  },
+  "variantSteps": {
+    "stopRule": {
+      "3": "Antes: tres planchas de 20 s, movilidad, diez elevaciones de cadera. Tensar la banda 3 cm por debajo de las crestas ilíacas. Codos a 90°, palmas planas, pies juntos. El tiempo empieza al despegar las rodillas. Primer contacto con la banda: aviso. Segundo: fin.",
+      "4": "Codos bajo los hombros, manos y pies juntos, mirada en las manos. Fallos: cadera demasiado alta o baja, cabeza fuera de línea, hombros no sobre los codos, rodillas flexionadas. Al primer fallo, corregir sin parar el tiempo. Fin al segundo fallo, tras 10 s sin corregir o al abandonar."
+    },
+    "pressExercise": {
+      "3": "Calentar de 5 a 10 min. Empezar con una carga que seguro sale de 5 a 8 veces. Unos 3 min de pausa y más peso, de 5 a 8 series en total. Cuenta la carga más alta con 10 repeticiones limpias, sin llegar al fallo. Cualquier ayuda anula el intento. Solo con ayudante o topes de seguridad.",
+      "4": "Respaldo a 75°, barra delante de la cara hasta justo debajo de la barbilla. Calentar de 5 a 10 min. Empezar con una carga que seguro sale de 5 a 8 veces. Unos 3 min de pausa y más peso, de 5 a 8 series en total. Cuenta la carga más alta con 10 repeticiones limpias, sin llegar al fallo. Solo con ayudante o topes de seguridad."
+    },
+    "jumpForm": {
+      "3": "15 min de calentamiento, tres saltos máximos sueltos, 4 min de pausa y una serie de prueba suave. Después tres series con 90 s de pausa: un salto inicial que no cuenta y diez saltos sin pausa, manos en la cadera, rodillas y cadera rígidas. Por serie, media de los cinco saltos con el índice más alto; cuenta la mejor serie. Carga alta: solo descansado y sin molestias."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Patadas en el intervalo 1",
+    "taaaKicks2": "Patadas en el intervalo 2",
+    "taaaKicks3": "Patadas en el intervalo 3",
+    "taaaKicks4": "Patadas en el intervalo 4",
+    "taaaKicks5": "Patadas en el intervalo 5",
+    "taaaKicks6": "Patadas en el intervalo 6"
+  },
+  "metrics": {
+    "taaa_kicks_mean": "Patadas por intervalo, media",
+    "taaa_kicks_max": "Patadas, mejor intervalo",
+    "taaa_kicks_min": "Patadas, intervalo más flojo",
+    "taaa_fatigue_percent": "Índice de fatiga (%)"
   }
 }

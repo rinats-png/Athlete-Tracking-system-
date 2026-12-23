@@ -32,8 +32,8 @@ export const VARIANT_CODES = {
   raceTime: { 1: 'official_competition', 2: 'test_or_training' },
   /** Bremslast in Promille des Körpergewichts (75 = 7,5 %) */
   brakeLoad: { 75: '7_5_percent', 90: '9_percent', 100: '10_percent' },
-  /** Wann die Haltezeit endet: beim ersten Absinken oder nach einer erlaubten Korrektur */
-  stopRule: { 1: 'first_drop', 2: 'one_correction' },
+  /** Wann die Haltezeit endet: beim ersten Absinken, nach einer erlaubten Korrektur oder nach dem Ablauf von 10.3390/app15052722 (Band 3 cm unter dem Becken, Ende beim zweiten Kontakt); 4 zählt jeden Formfehler, eine Korrektur (10.1186/s12889-018-5891-x) */
+  stopRule: { 1: 'first_drop', 2: 'one_correction', 3: 'one_warning_hip_band', 4: 'one_warning_any_fault' },
   /** Last eines festen Workouts: wie in der Anleitung oder abgeändert */
   workoutLoad: { 1: 'as_prescribed', 2: 'scaled' },
   /** Rahmen eines Maximalversuchs: Wettkampf im Dreikampf, Wettkampf nur in dieser Übung oder kein Wettkampf */
@@ -52,12 +52,12 @@ export const VARIANT_CODES = {
   lineRule: { 1: 'both_feet_over', 2: 'touch_only' },
   /** Körperrudern an hüfthoher Stange oder modifizierter Klimmzug mit Band 20 cm unter der Stange */
   rowForm: { 1: 'hip_height_bar', 2: 'modified_pull_up' },
-  /** Die Drückvariante im 10RM-Test; sie gilt für «Drücken 10RM», nicht für die Summe */
-  pressExercise: { 1: 'barbell_bench_press', 2: 'other_press' },
+  /** Die Drückvariante im 10RM-Test; sie gilt für «Drücken 10RM», nicht für die Summe. 3 und 4: mit dem festgelegten Herantasten von 10.47206/ijsc.v1i1.40 */
+  pressExercise: { 1: 'barbell_bench_press', 2: 'other_press', 3: 'bench_press_guided', 4: 'seated_front_press_guided' },
   /** Tragetest der Feuerwehr (Last, Strecke und Absetzen festgelegt) oder eigene Last und Strecke */
   carryForm: { 1: '2x18_kg_4x22_86_m', 2: 'other_load_or_course' },
-  /** Zehn Sprünge: Mittel aller Sprünge oder der fünf besten */
-  jumpForm: { 1: 'all_ten', 2: 'best_five' },
+  /** Zehn Sprünge: Mittel aller Sprünge, der fünf besten oder der fünf besten aus dem besten von drei Durchgängen (10.3390/sports14110482) */
+  jumpForm: { 1: 'all_ten', 2: 'best_five', 3: 'best_five_of_three_sets' },
   /** Kraft-Geschwindigkeits-Test: Reibungsergometer, 4 × 7 s gegen 2 bis 5 kg, oder anders */
   fvForm: { 1: 'friction_4x7_s_2_to_5_kg', 2: 'other' },
   /** Stufung und Schwellenmodell gehören zusammen: jede andere Verbindung ist ein anderer Test */

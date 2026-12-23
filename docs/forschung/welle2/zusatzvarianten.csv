@@ -1,0 +1,10 @@
+test,geschlecht,schluessel,n,statistik,wert,einheit,doi,fundstelle
+plank_hold,alle,wiederholung,82,mittel,162.72,s,10.3390/app15052722,"Tabelle 3, Total, Wiederholungssitzung"
+plank_hold,alle,wiederholung,82,sd,76.88,s,10.3390/app15052722,"Tabelle 3, Total, Wiederholungssitzung"
+taaa_test,m,mittel_je_intervall,39,mittel,11.07,Tritte,10.1371/journal.pone.0264910,"Zusatzdatei s003, ab 18 Jahren"
+taaa_test,m,mittel_je_intervall,39,sd,1.01,Tritte,10.1371/journal.pone.0264910,"Zusatzdatei s003, ab 18 Jahren"
+cooper_12min,m,korea,53,mittel,2683.32,m,10.3390/healthcare13070722,"Tabelle 2, Traditional Cooper test"
+cooper_12min,m,korea,53,sd,499.40,m,10.3390/healthcare13070722,"Tabelle 2, Traditional Cooper test"
+cooper_12min,w,korea,51,mittel,2264.55,m,10.3390/healthcare13070722,"Tabelle 2, Traditional Cooper test"
+cooper_12min,w,korea,51,sd,367.21,m,10.3390/healthcare13070722,"Tabelle 2, Traditional Cooper test"
+cooper_12min,m,finnland,1629,median,2550,m,10.3389/fpubh.2017.00206,"Tabelle 1"

@@ -17,6 +17,7 @@ import { isPersonalBest } from '../src/lib/scoring'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { emptyData, parseStoredData } from '../src/lib/store/schema'
 import de from '../src/i18n/de.json' with { type: 'json' }
+import extra from '../src/i18n/de.extra.json' with { type: 'json' }
 import { mitStufe } from './referenceFixture'
 import { openGuest } from './helpers'
 
@@ -43,6 +44,11 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['weighted_pull_up_1rm', 'addedLoadKg', { pullGrip: 1 }, { pullGrip: 3 }],
   ['modified_push_up_test', 'reps', { pushUpForm: 1 }, { pushUpForm: 3 }],
   ['plank_hold', 'durationSeconds', { stopRule: 1 }, { stopRule: 2 }],
+  ['plank_hold', 'durationSeconds', { stopRule: 2 }, { stopRule: 4 }],
+  ['plank_hold', 'durationSeconds', { stopRule: 3 }, { stopRule: 4 }],
+  ['strength_10rm', 'total10RmKg', { pressExercise: 1 }, { pressExercise: 3 }],
+  ['strength_10rm', 'total10RmKg', { pressExercise: 3 }, { pressExercise: 4 }],
+  ['multiple_jump_test', 'meanJumpHeightCm', { jumpForm: 2 }, { jumpForm: 3 }],
   ['wingate_30s', 'avgPowerW', { brakeLoad: 75 }, { brakeLoad: 90 }],
   ['swim_50m', 'durationSeconds', { raceTime: 1, poolLengthM: 25 }, { raceTime: 2, poolLengthM: 25 }],
   ['swim_100m', 'durationSeconds', { raceTime: 1, poolLengthM: 25 }, { raceTime: 1, poolLengthM: 50 }],
@@ -80,12 +86,16 @@ test.describe('Fachlogik', () => {
       expect(hasErrors(valueIssues(t, f.key, 9))).toBe(true)
       expect(Object.keys(de.fields)).toContain(f.key)
     }
+    // Neuere Varianten stehen im nachgeladenen Zusatzwörterbuch; doppelt steht keine da.
+    const namen = (d: unknown, key: string) => Object.keys((d as Record<string, object | undefined>)[key] ?? {})
     for (const [key, codes] of Object.entries(VARIANT_CODES))
-      expect(Object.keys((de.variants as unknown as Record<string, object>)[key])).toEqual(Object.keys(codes))
+      expect([...namen(de.variants, key), ...namen(extra.variants, key)].sort(), key).toEqual(Object.keys(codes).sort())
+    // Was nur im Zusatzwörterbuch steht, legt einen ganzen Ablauf fest: Er steht unter der Auswahl.
+    for (const key of ['stopRule', 'pressExercise', 'jumpForm']) expect(namen(extra.variantSteps, key), key).toEqual(namen(extra.variants, key))
   })
 
   for (const [slug, metric, a, b] of WECHSEL) {
-    test(`${slug}: andere Variante ist weder Veränderung noch Bestwert, dieselbe schon`, () => {
+    test(`${slug} ${JSON.stringify(a)}/${JSON.stringify(b)}: andere Variante ist weder Veränderung noch Bestwert, dieselbe schon`, () => {
       const old = result('a', slug, '2026-01-01', 40, { [metric]: 40, ...a })
       const next = result('b', slug, '2026-02-01', 50, { [metric]: 50, ...b })
       const again = result('c', slug, '2026-03-01', 45, { [metric]: 45, ...a })

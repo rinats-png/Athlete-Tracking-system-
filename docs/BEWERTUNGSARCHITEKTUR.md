@@ -44,7 +44,7 @@ Grundlage: Betreiberentscheidungen 23.12. ([Abschnitt 2](masterauftraege/08-BETR
 5. **Entwicklung nur gegen den Messfehler** (`src/domain/change.ts`). Vorher heisst es «beobachtet» oder «vorläufig».
 6. **Ziel mit Sicherheit.** `certainty` sagt, ob der Abstand grösser ist als die Schwankung einer Messung.
 7. **Güte der Messung und Güte der Quelle bleiben zwei Angaben.**
-8. **Ohne Rechenregel keine Auswertung.** Für Tests in `UNDEFINED_MEASURE` (heute `taaa_test`) gibt es weder Entwicklung noch Ziel; der Wert bleibt sichtbar.
+8. **Ohne Rechenregel keine Auswertung.** Für Messungen, deren Zahl keine Rechenregel hat (`isUndefinedMeasure`, heute nur alte Punktwerte von `taaa_test`), gibt es weder Entwicklung noch Ziel; der Wert bleibt sichtbar.
 
 ## Zählung
 

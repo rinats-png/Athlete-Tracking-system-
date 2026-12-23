@@ -1,3 +1,4 @@
+import { testOf } from '@/data/testCatalog'
 import { comparableResults } from '@/domain/change'
 import { useMemo } from 'react'
 import { ScrollRegion } from '@/components/ui/ScrollRegion'
@@ -67,6 +68,8 @@ export function TestDetailScreen() {
   const latest = history[0] ?? null
   const rating = latest ? rateResult(latest, context) : null
   const comparable = comparableResults(data.results, slug ?? '')
+  // Alte Messungen behalten die Einheit ihrer Fassung.
+  const shownUnit = testOf(test.slug, comparable[0]?.values)?.primaryUnit ?? test.primaryUnit
   const points = comparable.map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
 
   return (
@@ -243,11 +246,11 @@ export function TestDetailScreen() {
 
           {points.length >= 2 && (
             <Panel>
-              <PanelHeader title={t('testInfo.history')} subtitle={test.primaryUnit} />
+              <PanelHeader title={t('testInfo.history')} subtitle={shownUnit} />
               <div className="px-2 py-3">
                 {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
                 <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
-                  <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} showFit />
+                  <TrendChart points={points} unit={shownUnit} locale={locale} label={pick(test.name, locale)} showFit />
                 </div>
                 <ExcludedNote results={history} comparable={comparable} className="px-2 pt-2 text-[11px] text-ink-muted" />
               </div>

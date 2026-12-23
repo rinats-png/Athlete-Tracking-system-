@@ -7308,5 +7308,45 @@
   },
   "competition": {
     "houseRule": "KYDON-regel, inte vetenskapligt granskad: Testdatumen 12, 6 och 2 veckor före tävlingen är ett förslag."
+  },
+  "variants": {
+    "stopRule": {
+      "3": "Med band, en varning",
+      "4": "Varje hållningsfel räknas, en rättelse"
+    },
+    "pressExercise": {
+      "3": "Bänkpress, fast upptrappning",
+      "4": "Sittande frontpress, fast upptrappning"
+    },
+    "jumpForm": {
+      "3": "5 bästa hopp, bästa av 3 omgångar"
+    }
+  },
+  "variantSteps": {
+    "stopRule": {
+      "3": "Innan: tre plankor på 20 s, rörlighet, tio höftlyft. Spänn bandet 3 cm under höftbenskammarna. Armbågar 90°, handflator platt, fötterna ihop. Tiden startar när knäna lyfter. Första kontakten med bandet: varning. Andra: slut.",
+      "4": "Armbågar under axlarna, händer och fötter ihop, blick på händerna. Fel: höft för hög eller låg, huvudet ur linje, axlar inte över armbågarna, böjda knän. Rätta vid första felet, tiden går vidare. Slut vid andra felet, efter 10 s utan rättelse eller när man ger upp."
+    },
+    "pressExercise": {
+      "3": "Värm upp i 5 till 10 min. Börja med en vikt som säkert går 5 till 8 gånger. Cirka 3 min vila, sedan tyngre, totalt 5 till 8 set. Den tyngsta vikten med 10 rena repetitioner räknas, inte till utmattning. Hjälp gör försöket ogiltigt. Bara med passare eller säkerhetsstöd.",
+      "4": "Ryggstöd på 75°, stången framför ansiktet till strax under hakan. Värm upp i 5 till 10 min. Börja med en vikt som säkert går 5 till 8 gånger. Cirka 3 min vila, sedan tyngre, totalt 5 till 8 set. Den tyngsta vikten med 10 rena repetitioner räknas, inte till utmattning. Bara med passare eller säkerhetsstöd."
+    },
+    "jumpForm": {
+      "3": "15 min uppvärmning, sedan tre maximala enkelhopp, 4 min vila och en lätt provomgång. Därefter tre omgångar med 90 s vila: ett starthopp som inte räknas, sedan tio hopp utan paus, händerna på höfterna, stela knän och höfter. Per omgång medlet av de fem hoppen med högst index; bästa omgången räknas. Hög belastning: bara utvilad och utan besvär."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Sparkar i intervall 1",
+    "taaaKicks2": "Sparkar i intervall 2",
+    "taaaKicks3": "Sparkar i intervall 3",
+    "taaaKicks4": "Sparkar i intervall 4",
+    "taaaKicks5": "Sparkar i intervall 5",
+    "taaaKicks6": "Sparkar i intervall 6"
+  },
+  "metrics": {
+    "taaa_kicks_mean": "Sparkar per intervall, medel",
+    "taaa_kicks_max": "Sparkar, bästa intervall",
+    "taaa_kicks_min": "Sparkar, svagaste intervall",
+    "taaa_fatigue_percent": "Trötthetsindex (%)"
   }
 }

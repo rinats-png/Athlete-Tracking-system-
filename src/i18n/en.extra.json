@@ -7308,5 +7308,45 @@
   },
   "competition": {
     "houseRule": "KYDON rule, not scientifically reviewed: The test dates 12, 6 and 2 weeks before the competition are a suggestion."
+  },
+  "variants": {
+    "stopRule": {
+      "3": "With band, one warning",
+      "4": "Every form fault counts, one correction"
+    },
+    "pressExercise": {
+      "3": "Bench press, set build-up",
+      "4": "Seated front press, set build-up"
+    },
+    "jumpForm": {
+      "3": "5 best jumps, best of 3 rounds"
+    }
+  },
+  "variantSteps": {
+    "stopRule": {
+      "3": "First three 20 s planks, mobility work, ten hip raises. Stretch the band 3 cm below the hip bones. Elbows at 90°, palms flat, feet together. Time starts when the knees leave the floor. First contact with the band: warning. Second: end.",
+      "4": "Elbows under the shoulders, hands and feet together, eyes on the hands. Faults: hips too high or too low, head out of line, shoulders not over the elbows, knees bent. Correct at the first fault while the clock runs. Ends at the second fault, after 10 s without correction, or on giving up."
+    },
+    "pressExercise": {
+      "3": "Warm up for 5 to 10 min. Start with a load you can surely lift 5 to 8 times. Rest about 3 min, then add weight, 5 to 8 sets in all. The heaviest load for 10 clean repetitions counts, not to failure. Any help makes the attempt invalid. Only with a spotter or safety bars.",
+      "4": "Backrest at 75°, bar in front of the face down to just below the chin. Warm up for 5 to 10 min. Start with a load you can surely lift 5 to 8 times. Rest about 3 min, then add weight, 5 to 8 sets in all. The heaviest load for 10 clean repetitions counts, not to failure. Only with a spotter or safety bars."
+    },
+    "jumpForm": {
+      "3": "Warm up for 15 min, then three maximal single jumps, 4 min rest and one easy practice round. Then three rounds with 90 s rest: one jump to start, which does not count, then ten jumps without a pause, hands on hips, knees and hips stiff. Per round, the mean of the five jumps with the highest index; the best round counts. High load: only when rested and free of complaints."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Kicks in interval 1",
+    "taaaKicks2": "Kicks in interval 2",
+    "taaaKicks3": "Kicks in interval 3",
+    "taaaKicks4": "Kicks in interval 4",
+    "taaaKicks5": "Kicks in interval 5",
+    "taaaKicks6": "Kicks in interval 6"
+  },
+  "metrics": {
+    "taaa_kicks_mean": "Kicks per interval, mean",
+    "taaa_kicks_max": "Kicks, best interval",
+    "taaa_kicks_min": "Kicks, weakest interval",
+    "taaa_fatigue_percent": "Fatigue index (%)"
   }
 }
