@@ -187,10 +187,12 @@ export interface Threshold {
 }
 
 /** Schwellenpuls: Durchschnittspuls des stärksten Laufs (höchster VDOT) zwischen 9,5 und 21,5 km; unter 15 km mal 0,98. */
-export function thresholdHr(acts: StoredActivity[]): Threshold | null {
+export function thresholdHr(acts: StoredActivity[], now: string | null = todayOf(acts)): Threshold | null {
   let best: { a: StoredActivity; v: number } | null = null
   for (const a of acts) {
     if (!isRun(a) || a.avgHr == null || a.distanceM == null || a.distanceM < 9500 || a.distanceM > 21500) continue
+    // Festlegung der App: ältere Läufe beschreiben die heutige Schwelle nicht mehr.
+    if (now != null && diffDays(now, a.day) >= 365) continue
     const v = activityVdot(a)
     if (v != null && (best == null || v > best.v)) best = { a, v }
   }
@@ -235,6 +237,8 @@ export interface DailySeries {
   fatigue: number[]
   form: number[]
 }
+
+const FORM_MIN_DAYS = 28
 
 /** Tageslast, Fitness (42 Tage), Ermüdung (7 Tage). Start: Mittel der ersten 28 Tage. */
 export function dailySeries(acts: StoredActivity[], p: LoadParams, today: string): DailySeries | null {
@@ -501,8 +505,8 @@ export function intensity(acts: StoredActivity[], today: string, thr: number | n
   const within = (a: StoredActivity, days: number) => diffDays(today, a.day) >= 0 && diffDays(today, a.day) < days
   const bounds = thr ? zoneBounds(thr) : null
   const zm: [number, number, number, number, number] = [0, 0, 0, 0, 0]
-  const runs12m = acts.filter((a) => isRunOrTrail(a) && within(a, 365))
-  if (bounds) for (const a of runs12m) if (a.avgHr != null && seconds(a)) zm[zoneOf(a.avgHr, bounds) - 1] += seconds(a)! / 60
+  const runs12w = acts.filter((a) => isRunOrTrail(a) && within(a, 84))
+  if (bounds) for (const a of runs12w) if (a.avgHr != null && seconds(a)) zm[zoneOf(a.avgHr, bounds) - 1] += seconds(a)! / 60
   const total = zm.reduce((x, y) => x + y, 0)
   const races = new Set(raceActivities(acts, today).map((a) => a.id))
   const easy = acts.filter(
@@ -644,6 +648,7 @@ export function shoes(acts: StoredActivity[], today: string): ShoeRow[] {
 
 export interface RunMetrics {
   today: string
+  now: string
   restHr: number
   restHrAssumed: boolean
   maxHr: number | null
@@ -671,17 +676,21 @@ export interface RunMetrics {
 
 /** `restHr` fehlt: 50 und als «angenommen» gekennzeichnet. */
 /** `riegelExponent`: Exponent der Gruppe (`riegel.ts`); fehlt er, die Näherung 1,06. */
-export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number } = {}): RunMetrics | null {
+export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number; now?: string } = {}): RunMetrics | null {
   const today = todayOf(acts)
   if (!today) return null
+  // `today` ist der Tag der letzten Einheit (bis dahin reichen die Daten),
+  // `now` der wirkliche Tag: Alter und Verfall zählen ab ihm.
+  const now = opts.now != null && opts.now > today ? opts.now : today
   const restHr = opts.restHr ?? 50
-  const thr = thresholdHr(acts)
+  const thr = thresholdHr(acts, now)
   const series = dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, today)
-  const pred = predictions(acts, today, opts.riegelExponent)
+  const pred = predictions(acts, now, opts.riegelExponent)
   const marathon = pred?.list.find((p) => p.key === 'marathon')
   const marathonPace = marathon ? marathon.vdotTime / 42.195 : null
   return {
     today,
+    now,
     restHr,
     restHrAssumed: opts.restHr == null,
     maxHr: maxHeartRate(acts),
@@ -689,10 +698,11 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     zones: thr ? zoneBounds(thr.hr) : null,
     series,
     estimatedLoadCount: acts.filter((a) => activityLoad(a, { restHr, thresholdHr: thr?.hr ?? null }).estimated).length,
-    form: series
+    // Unter 28 Tagen Verlauf ist der Startwert die Last selbst: keine Form (eigene Grenze).
+    form: series && series.days.length >= FORM_MIN_DAYS
       ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
       : null,
-    ramp: series ? ramp(series) : null,
+    ramp: series && series.days.length >= FORM_MIN_DAYS ? ramp(series) : null,
     acuteChronic: series ? acuteChronic(series) : null,
     monotony: series ? monotony(series) : null,
     weeks: weeklyVolume(acts, today),

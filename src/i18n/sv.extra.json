@@ -2717,6 +2717,7 @@
         "fitness": "Kondition",
         "fatigue": "Trötthet",
         "ramp": "Ändring 7 dagar",
+        "asOf": "Läge vid senaste passet {{date}}. Inget räknas längre fram.",
         "note": "Form = kondition minus trötthet (Banister, 42 och 7 dagar). Belastning är tid gånger pulsandel i kvadrat.",
         "estimated": "För {{n}} pass utan puls är belastningen uppskattad."
       },
@@ -2757,7 +2758,7 @@
           "safe": "Försiktigt"
         },
         "outlookText": "Ditt mål {{target}} jämfört med spannet {{low}} till {{high}}.",
-        "note": "Tiderna är ett spann, inget löfte. De förutsätter platt bana, en bra dag och lämplig träning; värme, terräng och dagsform förskjuter dem."
+        "note": "Tiderna är ett spann, inget löfte. De förutsätter platt bana, en bra dag och lämplig träning; värme, terräng och dagsform förskjuter dem. I maraton är skattningen för motionärer ofta minst 10 minuter för snabb (Vickers & Vertosick 2016). Ena änden av intervallet kommer från ditt starkaste lopp, den andra enligt Riegel från det längsta loppet de senaste tolv månaderna."
       },
       "pace": {
         "title": "Tempo vid samma puls",
@@ -2765,7 +2766,7 @@
         "text": "I början {{first}}, på sistone {{last}} per km — vid samma puls.",
         "axis": "min/km",
         "alt": "Tempo vid samma puls över {{n}} löpturer",
-        "note": "{{n}} löpturer med stopp, backar eller avvikare är undantagna. Vind, värme och sömn påverkar pulsen; utvecklingen är en fingervisning."
+        "note": "{{n}} lopp räknas inte med: utan puls, under 6 eller över 25 km, tävlingar, hårda pass, mycket stigning eller mycket avvikande fart. KYDON upptäcker inte pauser. Vind, värme och sömn påverkar pulsen; utvecklingen är en fingervisning."
       },
       "int": {
         "title": "Intensitet",
@@ -2893,7 +2894,7 @@
       },
       "race": {
         "title": "Halvmaraton",
-        "text": "Ett spann på {{low}} till {{high}}, beräknat från din starkaste löptur."
+        "text": "Ett intervall från {{low}} till {{high}}, beräknat från dina starkaste lopp."
       },
       "consistency": {
         "title": "Jämnhet",

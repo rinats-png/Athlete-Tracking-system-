@@ -117,7 +117,7 @@ export function findInsights(m: RunMetrics): Insight[] {
   const out: Insight[] = []
   if (m.predictions) {
     const v = Math.round(m.predictions.vdot.vdot * 10) / 10
-    const age = daysBetween(m.today, m.predictions.vdot.day)
+    const age = daysBetween(m.now, m.predictions.vdot.day)
     out.push({ key: 'progress', value: { type: 'number', n: v, digits: 1 }, unit: 'vdot', params: { vdot: v, days: age }, basis: age <= 90 ? 'evidenced' : 'hint' })
   }
   if (m.acuteChronic != null) {

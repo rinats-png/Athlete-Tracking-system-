@@ -2717,6 +2717,7 @@
         "fitness": "Fitness",
         "fatigue": "Ermüdung",
         "ramp": "Anstieg 7 Tage",
+        "asOf": "Stand: letzte Einheit am {{date}}. Danach wird nicht weitergerechnet.",
         "note": "Form = Fitness minus Ermüdung (Banister, 42 und 7 Tage). Die Belastung ist Dauer mal Pulsanteil zum Quadrat.",
         "estimated": "Bei {{n}} Einheiten ohne Puls ist die Belastung geschätzt."
       },
@@ -2757,7 +2758,7 @@
           "safe": "Zurückhaltend"
         },
         "outlookText": "Dein Ziel {{target}} liegt gegenüber der Spanne {{low}} bis {{high}}.",
-        "note": "Die Zeiten sind eine Spanne, keine Zusage. Sie gelten für flache Strecken, gute Tage und passendes Training; Hitze, Gelände und Tagesform verschieben sie."
+        "note": "Die Zeiten sind eine Spanne, keine Zusage. Sie gelten für flache Strecken, gute Tage und passendes Training; Hitze, Gelände und Tagesform verschieben sie. Beim Marathon ist die Schätzung bei Freizeitläufern oft mindestens 10 Minuten zu schnell (Vickers & Vertosick 2016). Ein Ende der Spanne kommt aus deinem stärksten Lauf, das andere nach Riegel aus dem längsten Rennen der letzten zwölf Monate."
       },
       "pace": {
         "title": "Tempo bei gleichem Puls",
@@ -2765,7 +2766,7 @@
         "text": "Zu Beginn {{first}}, zuletzt {{last}} pro km — bei gleichem Puls.",
         "axis": "min/km",
         "alt": "Tempo bei gleichem Puls über {{n}} Läufe",
-        "note": "{{n}} Läufe mit Pausen, Steigung oder Ausreißern sind ausgenommen. Wind, Hitze und Schlaf verändern den Puls; der Verlauf ist ein Hinweis."
+        "note": "{{n}} Läufe zählen nicht mit: ohne Puls, unter 6 oder über 25 km, Rennen, harte Einheiten, viel Steigung oder stark abweichendes Tempo. Pausen erkennt KYDON nicht. Wind, Hitze und Schlaf verändern den Puls; der Verlauf ist ein Hinweis."
       },
       "int": {
         "title": "Intensität",
@@ -2893,7 +2894,7 @@
       },
       "race": {
         "title": "Halbmarathon",
-        "text": "Eine Spanne von {{low}} bis {{high}}, aus deinem stärksten Lauf gerechnet."
+        "text": "Eine Spanne von {{low}} bis {{high}}, aus deinen stärksten Läufen gerechnet."
       },
       "consistency": {
         "title": "Beständigkeit",

@@ -2717,6 +2717,7 @@
         "fitness": "Fitness",
         "fatigue": "Fatiga",
         "ramp": "Cambio 7 días",
+        "asOf": "Situación en tu última sesión, {{date}}. No se calcula más allá.",
         "note": "Forma = fitness menos fatiga (Banister, 42 y 7 días). La carga es la duración por la fracción de frecuencia cardiaca al cuadrado.",
         "estimated": "En {{n}} sesiones sin frecuencia cardiaca la carga es una estimación."
       },
@@ -2757,7 +2758,7 @@
           "safe": "Conservador"
         },
         "outlookText": "Tu objetivo {{target}} frente al rango {{low}} a {{high}}.",
-        "note": "Los tiempos son un rango, no una promesa. Suponen recorrido llano, buen día y entrenamiento adecuado; calor, terreno y forma del día los desplazan."
+        "note": "Los tiempos son un rango, no una promesa. Suponen recorrido llano, buen día y entrenamiento adecuado; calor, terreno y forma del día los desplazan. En maratón, la estimación suele ser al menos 10 minutos demasiado rápida en corredores aficionados (Vickers & Vertosick 2016). Un extremo del margen sale de tu mejor carrera, el otro, según Riegel, de la competición más larga de los últimos doce meses."
       },
       "pace": {
         "title": "Ritmo con la misma frecuencia cardiaca",
@@ -2765,7 +2766,7 @@
         "text": "Al principio {{first}}, últimamente {{last}} por km — con la misma frecuencia cardiaca.",
         "axis": "min/km",
         "alt": "Ritmo con la misma frecuencia cardiaca en {{n}} salidas",
-        "note": "{{n}} salidas con paradas, cuestas o valores atípicos quedan fuera. Viento, calor y sueño cambian la frecuencia cardiaca; la tendencia es un indicio."
+        "note": "{{n}} carreras no cuentan: sin pulso, menos de 6 o más de 25 km, competiciones, sesiones duras, mucho desnivel o un ritmo muy distinto. KYDON no detecta pausas. El viento, el calor y el sueño cambian el pulso; la evolución es un indicio."
       },
       "int": {
         "title": "Intensidad",
@@ -2893,7 +2894,7 @@
       },
       "race": {
         "title": "Media maratón",
-        "text": "Un rango de {{low}} a {{high}}, calculado desde tu salida más fuerte."
+        "text": "Un margen de {{low}} a {{high}}, calculado a partir de tus mejores carreras."
       },
       "consistency": {
         "title": "Constancia",
