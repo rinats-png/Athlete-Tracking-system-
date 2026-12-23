@@ -1,4 +1,4 @@
-import { VARIANT_CODES, type VariantKey } from '@/data/testVariants'
+import { VARIANT_CODES, VARIANT_NOT_SEPARATING, VARIANT_ONLY_WITH, type VariantKey } from '@/data/testVariants'
 import { getTest, type TestField } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -12,6 +12,20 @@ type Measured = Pick<StoredResult, 'testSlug' | 'values'>
 /** Die Variantenfelder eines Tests; leer, wo es nur eine Durchführung gibt. */
 export const variantFieldsOf = (testSlug: string): TestField[] =>
   getTest(testSlug)?.fields.filter((f) => f.type === 'choice') ?? []
+
+/** Die Felder, die bei diesen Angaben überhaupt eine Bedeutung haben (`VARIANT_ONLY_WITH`). */
+export const askedVariantFields = (testSlug: string, values: Record<string, number | null | undefined>): TestField[] =>
+  variantFieldsOf(testSlug).filter(({ key }) => {
+    const only = VARIANT_ONLY_WITH[key]
+    return !only || only.values.includes(values[only.key] ?? NaN)
+  })
+
+/** Eine geänderte Angabe samt allem, was mit ihr seine Bedeutung verliert und deshalb geleert wird. */
+export function variantChange(testSlug: string, values: Record<string, number | null | undefined>, key: string, value: number | null): Record<string, number | null> {
+  const asked = new Set(askedVariantFields(testSlug, { ...values, [key]: value }).map((f) => f.key))
+  const dropped = variantFieldsOf(testSlug).filter((f) => values[f.key] != null && !asked.has(f.key))
+  return { [key]: value, ...Object.fromEntries(dropped.map((f) => [f.key, null])) }
+}
 
 export const isVariantKey = (testSlug: string, key: string): boolean => variantFieldsOf(testSlug).some((f) => f.key === key)
 
@@ -42,7 +56,7 @@ export function parseVariants(testSlug: string, text: string): Record<string, nu
 
 /** Gleicher Text = gleiche Variante; unbekannt ist nur sich selbst gleich. */
 export const variantKeyOf = (result: Measured): string =>
-  variantFieldsOf(result.testSlug).map(({ key }) => result.values?.[key] ?? '').join('/')
+  variantFieldsOf(result.testSlug).filter(({ key }) => !VARIANT_NOT_SEPARATING.has(key)).map(({ key }) => result.values?.[key] ?? '').join('/')
 
 /** Die Varianten dieses Tests aus einer Wertemenge, für Stationen mit einer Wahl für alle. */
 export const variantValues = (testSlug: string, values: Record<string, number | null>): Record<string, number> =>

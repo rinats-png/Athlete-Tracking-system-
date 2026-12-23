@@ -1,7 +1,7 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
 import { isEstimatedMax } from '@/domain/protocolMatch'
 import { ageAt } from '@/domain/age'
-import { compareToEntry, REFERENCES, withheldFor, type ReferenceComparison } from '@/data/references'
+import { compareToEntry, REFERENCES, WITHHELD_REFERENCES, withheldFor, type ReferenceComparison } from '@/data/references'
 import { directionOf } from '@/data/metricDirection'
 import { REFERENCE_VERSION, ruleIdOf, type ReferenceEntry, type WithheldReference } from '@/data/referenceModel'
 import { referenceAt } from '@/data/referencesArchive'
@@ -9,6 +9,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 import type { PerformanceLevel, ScoringDirection, Sex } from '@/types/domain'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
 import { isVariantKey } from '@/domain/testVariants'
+import { entryConflict } from '@/domain/variantCheck'
 
 /**
  * Die EINE Auswahl der Referenz — für Ergebnis, Testdetail, Profil, Bericht,
@@ -101,6 +102,8 @@ export interface SubjectContext {
   protocolVersion?: string | null
   /** An der Messung ist eine Abweichung vom Protokoll oder ein Abbruch vermerkt. */
   protocolDeviated?: boolean
+  /** Körpergewicht an der Messung; fehlend oder null: unbekannt. */
+  bodyWeightKg?: number | null
   /** Die Eingaben der Messung; `selectReferences` trägt sie ein. */
   values?: Record<string, number>
 }
@@ -143,6 +146,7 @@ export function subjectOf(result: StoredResult, context: RatingContext): Subject
     mainSport: context.mainSport,
     method: isEstimatedMax(result) ? 'estimated_e1rm' : (result.protocol?.method ?? null),
     protocolVersion: result.protocol?.version ?? null,
+    bodyWeightKg: result.bodyWeightKg ?? null,
     protocolDeviated: !!((result.protocol?.deviation ?? '').trim() || (result.protocol?.abortReason ?? '').trim()),
   }
 }
@@ -166,6 +170,9 @@ export type ExclusionReason =
  *
  *   orientation_only    nur ein Perzentil zur Orientierung (Protokoll oder Gruppe weicht ab)
  *   mean_only           die Quelle erlaubt nur den Abstand zum Gruppenmittel
+ *   small_sample        30 bis 49 Personen: nur der Mittelpunkt der Gruppe (groupSize.ts)
+ *   field_only          Vergleich nur innerhalb des Wettkampffelds
+ *   sample_unproven     die Gruppe ist zu klein oder ihre Personenzahl nicht belegt
  *   above_range, below_range  die Leistung liegt über dem höchsten oder unter
  *                       dem niedrigsten belegten Wert der Gruppe
  *   range_only          belegt ist nur ein Bereich, kein Rang (gesperrte Stützstelle)
@@ -174,6 +181,7 @@ export type ExclusionReason =
  *   comparison_locked   belegte Norm, Fremdvergleich gesperrt (Protokoll weicht ab)
  *   old_protocol        nach einer früheren Anleitung gemessen (protocolRevision.ts)
  *   license_pending     belegte Norm, Nutzung nicht geklärt (etwa CC BY-NC)
+ *   data_doubt       an den Ausgangsdaten der Quelle besteht ein begründeter Zweifel
  *   reference_withdrawn der frühere Vergleichswert ist zurückgezogen (Quellenprüfung)
  *   no_level …          die Quelle verlangt eine Angabe, die am Profil oder an der Messung fehlt
  *   other_method        die Norm gilt für ein anderes Messverfahren oder eine andere Anleitung
@@ -186,7 +194,7 @@ export type ExclusionReason =
 export type RatingGap =
   | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only' | 'mean_only'
   | 'above_range' | 'below_range' | 'range_only' | 'implausible_value' | 'age_open'
-  | 'orientation_only' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn'
+  | 'orientation_only' | 'small_sample' | 'field_only' | 'sample_unproven' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn' | 'data_doubt'
   | 'no_level' | 'no_position' | 'no_weight_class' | 'no_method' | 'other_method' | 'other_group'
   | 'protocol_deviation' | 'other_setting' | 'no_variant' | 'other_variant'
 
@@ -194,7 +202,9 @@ const WITHHELD_GAP: Record<WithheldReference['reason'], RatingGap> = {
   protocol: 'comparison_locked',
   license: 'license_pending',
   review: 'reference_withdrawn',
+  data_doubt: 'data_doubt',
   age: 'age_open',
+  sample: 'sample_unproven',
 }
 
 /**
@@ -221,9 +231,12 @@ const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
 ]
 
 /** Was die Quelle hergibt, wenn daraus keine Stufe folgt. */
-function gapOfComparison({ entry, percentileRange }: ReferenceComparison): RatingGap {
+function gapOfComparison({ entry, percentileRange, shown }: ReferenceComparison): RatingGap {
+  if (shown?.tier === 'orientation') return 'small_sample'
+  if (entry.fieldRanking) return 'field_only'
+  if (entry.orientationOnly) return 'orientation_only'
   if (percentileRange) return percentileRange.to == null ? 'above_range' : percentileRange.from == null ? 'below_range' : 'range_only'
-  return entry.method === 'median' ? 'median_only' : entry.method === 'mean' ? 'mean_only' : 'anchor_only'
+  return shown?.center?.kind === 'median' ? 'median_only' : shown?.center ? 'mean_only' : 'anchor_only'
 }
 
 export interface Candidate {
@@ -247,7 +260,7 @@ export interface Selection {
 
 /** Kennzahlen eines Tests in der Reihenfolge, in der eine Referenz gesucht wird. */
 export function metricKeysFor(test: TestDefinition): string[] {
-  const keys = [test.primaryMetric, ...Object.values(test.dimensionMetrics), ...test.derivedMetrics]
+  const keys = [test.primaryMetric, ...Object.values(test.dimensionMetrics), ...test.derivedMetrics, ...(test.referenceMetrics ?? [])]
   return keys.filter((key, index) => keys.indexOf(key) === index)
 }
 
@@ -270,7 +283,7 @@ function rank(c: ReferenceComparison, disciplineIds: string[]): number {
   }
   score += { A: 30, B: 20, C: 10, D: 0 }[entry.quality]
   if (ratable(c)) score += 5
-  else if (entry.method === 'median' || entry.method === 'mean') score += 2
+  else if (c.percentFromMedian != null || c.percentFromMean != null || c.nearCenter) score += 2
   return score
 }
 
@@ -297,21 +310,23 @@ const plain = (value: string | null | undefined) =>
 /** «-73 kg» und «−73» sind dieselbe Klasse; «73» ohne Vorzeichen bleibt eine andere Angabe. */
 const plainClass = (value: string | null | undefined) => plain(value).replace(/kg$/, '').replace(/\s/g, '')
 
+/** Code «Kniebandagen oder Stützanzug» aus `VARIANT_CODES.liftGear`. */
+const LIFT_GEAR_SUPPORTED = 2
+
 /**
  * Weitere Merkmale, die die Quelle verlangt und die fehlen oder abweichen.
  * Freitext zählt nur bei gleicher Angabe: ein ähnlich klingendes Wort ist
  * keine Bestätigung.
  */
 function requirementsNotMet(entry: ReferenceEntry, subject: SubjectContext): ExclusionReason[] {
-  const { requires } = entry
-  if (!requires) return []
+  const requires = entry.requires ?? {}
   const reasons: ExclusionReason[] = []
+  // Jede Quelle meint den vollständigen Ablauf: vermerkte Abweichung und Abbruch sperren immer.
+  if (subject.protocolDeviated) reasons.push('protocol_deviation')
   if (requires.protocolVersions) {
     if (!subject.protocolVersion) reasons.push('protocol_unknown')
     else if (!requires.protocolVersions.includes(subject.protocolVersion)) reasons.push('protocol_mismatch')
   }
-  // Wer Verfahren oder Fassung verlangt, meint den vollständigen Ablauf: Abbruch und Abweichung zählen.
-  if ((requires.protocolVersions || requires.methods) && subject.protocolDeviated) reasons.push('protocol_deviation')
   if (requires.methods) {
     if (!subject.method) reasons.push('method_unknown')
     else if (!(requires.methods as string[]).includes(subject.method)) reasons.push('method_mismatch')
@@ -321,6 +336,15 @@ function requirementsNotMet(entry: ReferenceEntry, subject: SubjectContext): Exc
     const kind = isVariantKey(entry.testSlug, key) ? 'variant' : 'setting'
     if (value == null) reasons.push(`${kind}_unknown`)
     else if (value !== wanted) reasons.push(`${kind}_mismatch`)
+  }
+  // Alle Vergleichswerte zur Maximalkraft sind ohne Stützausrüstung gehoben; ohne Angabe bleibt es beim Hinweis der Gruppe.
+  if (subject.values?.liftGear === LIFT_GEAR_SUPPORTED && requires.values?.liftGear == null) reasons.push('variant_mismatch')
+  if (entryConflict(entry.testSlug, subject.values)) reasons.push('setting_mismatch')
+  if (requires.bodyWeightKg) {
+    const { above, upTo } = requires.bodyWeightKg
+    const weight = subject.bodyWeightKg
+    if (weight == null) reasons.push('setting_unknown')
+    else if (weight <= above || (upTo != null && weight > upTo)) reasons.push('setting_mismatch')
   }
   const main = subject.mainSport
   const own = !entry.disciplineIds || (main?.disciplineId != null && entry.disciplineIds.includes(main.disciplineId))
@@ -396,6 +420,18 @@ function candidateOf(comparison: ReferenceComparison, metricKey: string, directi
 }
 
 /**
+ * Bei OpenPowerlifting stehen dieselben Personen in ihrer Gewichtsklasse und in
+ * der Gruppe über alle Klassen: ein Beleg, kein zweiter. Gezeigt wird der erste
+ * in der Rangfolge — die Gewichtsklasse, sonst alle Klassen zusammen.
+ */
+const SAME_DATASET = /^opl-/
+
+function oncePerDataset(ranked: Candidate[]): Candidate[] {
+  const first = ranked.find((c) => SAME_DATASET.test(c.ruleId))
+  return ranked.filter((c) => c === first || !SAME_DATASET.test(c.ruleId))
+}
+
+/**
  * Alle Vergleiche zu einem Ergebnis, in fester Rangfolge. `metricKeys`
  * schränkt auf bestimmte Kennzahlen ein (eine Profilachse).
  */
@@ -421,8 +457,11 @@ export function selectReferences(
         continue
       }
       const own = entry.disciplineIds?.includes(subject.disciplineIds[0] ?? '')
+      const comparison = compareToEntry(entry, values[key], metricDirection)
+      // Zu kleine Gruppe: im Bestand schon ausgeschieden, hier nur zur Sicherheit.
+      if (!comparison.shown) continue
       found.push(
-        candidateOf(compareToEntry(entry, values[key], metricDirection), key, metricDirection, [
+        candidateOf(comparison, key, metricDirection, [
           entry.cohort === 'population' ? 'population' : own ? 'own_discipline' : 'other_discipline',
           'age_match',
           ...(entry.sex === 'all' ? [] : (['sex_match'] as const)),
@@ -434,14 +473,13 @@ export function selectReferences(
     }
   }
 
-  const all = found.sort(compareCandidates(keys, subject.disciplineIds))
+  const all = oncePerDataset(found.sort(compareCandidates(keys, subject.disciplineIds)))
   const primary = all.find((c) => ratable(c.comparison)) ?? null
   let gap: RatingGap | null = null
   const missing = REQUIREMENT_GAPS.find(([reason]) => excluded[reason])
   const withheld = !primary && !all.length && keys.length ? withheldOf(testSlug, keys, subject) : null
   if (!primary) {
-    if (all.some((c) => c.comparison.entry.orientationOnly)) gap = 'orientation_only'
-    else if (all.length) gap = gapOfComparison(all[0].comparison)
+    if (all.length) gap = gapOfComparison(all[0].comparison)
     else if (!keys.length) gap = 'no_value'
     else if (missing?.[0].endsWith('_unknown')) gap = missing[1]
     // Fehlt nur Geschlecht oder Alter, passt sonst alles: das geht jeder Norm vor, die nicht passt oder gesperrt ist.
@@ -472,6 +510,15 @@ function withheldOf(testSlug: string, keys: string[], subject: SubjectContext) {
 }
 
 /**
+ * Darunter gilt ein SJFT-Index als Eingabefehler. FESTLEGUNG DER APP, nicht der
+ * Quelle: vier Standardabweichungen unter dem Mittel der Senioren, beides aus
+ * den Klassengrenzen P20 und P80 der Metaanalyse zurückgerechnet
+ * ((11,68 + 14,22) / 2 − 4 · 2,54 / 1,683). Die oberste Klasse ist nach unten
+ * offen; ohne diese Grenze ergäbe jeder Tippfehler die höchste Stufe.
+ */
+export const SJFT_INDEX_MIN = 6.9
+
+/**
  * Kann das Gespeicherte ein Messwert sein? Formular, Kiosk und CSV-Übernahme
  * prüfen die Grenzen des Katalogfelds beim Speichern; eine Sicherung, ein
  * Abgleich oder ein alter Bestand kommt ungeprüft herein. Für abgeleitete
@@ -485,7 +532,8 @@ function isImplausible(result: StoredResult): boolean {
   const all = { ...result.values, ...result.metrics }
   return (
     test.fields.some(({ key, min, max }) => all[key] != null && ((min != null && all[key] < min) || (max != null && all[key] > max))) ||
-    REFERENCES.some((entry) => (entry.testSlug === '*' || entry.testSlug === test.slug) && all[entry.metricKey] <= 0)
+    REFERENCES.some((entry) => (entry.testSlug === '*' || entry.testSlug === test.slug) && all[entry.metricKey] <= 0) ||
+    (test.slug === 'special_judo_fitness_test' && all.sjft_index < SJFT_INDEX_MIN)
   )
 }
 
@@ -532,11 +580,16 @@ export function ruleById(ruleId: string): ReferenceEntry | null {
 export function formerRatingOf(result: StoredResult): Candidate | null {
   const stamp = result.reference
   if (!stamp || typeof stamp.ruleId !== 'string' || typeof stamp.referenceVersion !== 'string') return null
+  // Trägt die Gruppe heute keinen Fremdvergleich mehr (zu klein, Personen mehrfach), wird auch der frühere nicht wiederholt.
+  if (WITHHELD_REFERENCES.some((w) => w.reason === 'sample' && w.basisId === stamp.ruleId)) return null
   const entry = referenceAt(stamp.ruleId, stamp.referenceVersion, REFERENCES)
   const value = entry ? (result.metrics[entry.metricKey] ?? result.values[entry.metricKey]) : undefined
   if (!entry || value == null || !Number.isFinite(value)) return null
   const direction = directionOf(result.testSlug, entry.metricKey)
-  return candidateOf(compareToEntry(entry, value, direction), entry.metricKey, direction, [])
+  // Wie viele Personen die Gruppe zählt, ist oft erst später belegt worden; die Regel der Gruppengrössen gilt auch rückwirkend.
+  const persons = REFERENCES.find((e) => ruleIdOf(e) === stamp.ruleId)?.persons ?? entry.persons ?? entry.source.n
+  const comparison = compareToEntry(persons == null ? entry : { ...entry, persons }, value, direction)
+  return comparison.shown ? candidateOf(comparison, entry.metricKey, direction, []) : null
 }
 
 /**

@@ -205,7 +205,9 @@
     "equipmentNoneDoable": "Ingenting her kan måles med dette utstyret. Én ting til, og katalogen fylles igjen.",
     "attachToOpen": "Tell med i den åpne økten «{{title}}». Uten avkrysning forblir resultatet en enkelttest og økten forblir åpen.",
     "phaseSet": "Serie {{n}} av {{of}}",
-    "phaseRest": "Pause"
+    "phaseRest": "Pause",
+    "splitTime": "Målestrekning ut fra mellomtidene: {{time}} s",
+    "splitHint": "Legg inn enten tiden for målestrekningen eller begge mellomtidene fra en 40 m sprint."
   },
   "history": {
     "title": "Historikk",
@@ -403,6 +405,27 @@
     "punchType": "Slagtype",
     "bodySide": "Kroppsside",
     "pullGrip": "Grep",
+    "raceTime": "Type tid",
+    "brakeLoad": "Bremselast",
+    "stopRule": "Stoppregel",
+    "pushUpForm": "Form på armhevingen",
+    "workoutLoad": "Belastning i økten",
+    "liftEvent": "Hvor løftet",
+    "liftGear": "Utstyr",
+    "dopingTested": "Dopingkontroll",
+    "broncoForm": "Gjennomføring",
+    "rugbyPosition": "Posisjon (rugby union)",
+    "lineRule": "Vending ved linjen",
+    "rowForm": "Utførelse",
+    "pressExercise": "Pressøvelse",
+    "carryForm": "Vekt og strekning",
+    "jumpForm": "Beregning",
+    "fvForm": "Opplegg",
+    "lactateForm": "Trinn og terskel",
+    "dragFactor": "Drag factor (vises på apparatet)",
+    "split20S": "Tid ved 20 m",
+    "split40S": "Tid ved 40 m",
+    "flyingRunUp": "Tilløp",
     "turnLeftS": "Tid, vending på venstre bein",
     "turnRightS": "Tid, vending på høyre bein"
   },
@@ -429,6 +452,7 @@
     "totalThrows": "Kast totalt",
     "grip_relative": "Gripestyrke per kroppsvekt",
     "grip_asymmetry_percent": "Gripeasymmetri",
+    "grip_mean_kg": "Gripestyrke, gjennomsnitt av begge hender",
     "load_relative": "Belastning per kroppsvekt",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP per kg",
@@ -496,6 +520,10 @@
     "lactate_threshold_4mmol": "Laktatterskel 4 mmol/l",
     "readiness_band": "Beredskap mot ditt eget spenn",
     "e1rm_block_compare": "e1RM-blokksammenligning",
+    "race_station_change": "Minste endring per stasjon",
+    "press10RmKg": "Press 10RM",
+    "rsi": "Reaktiv styrkeindeks (RSI)",
+    "reps": "Repetisjoner",
     "durationSeconds": "Tid",
     "peakForceN": "Toppkraft",
     "reboundHeightCm": "Hopphøyde",
@@ -530,6 +558,12 @@
     "notANumber": "Ikke et entydig tall – f.eks. {{example}}",
     "date": "Oppgi en gyldig dato",
     "choice": "Velg ett av alternativene",
+    "splitBoth": "Legg inn begge mellomtidene",
+    "splitOrder": "Tiden ved 40 m må være større enn tiden ved 20 m",
+    "splitConflict": "Tiden stemmer ikke med mellomtidene. Legg bare inn det ene",
+    "splitRunUp": "Med mellomtider er tilløpet 20 m fra stående. Endre oppgitt tilløp",
+    "carryMismatch": "Vekten eller distansen stemmer ikke med 2 × 18 kg og 4 × 22,86 m (91 m). Slik blir det ingen sammenligning.",
+    "rsiMismatch": "Indeksen stemmer ikke med hopphøyde og kontakttid. Den er høyde i meter delt på kontakttid i sekunder. Slik blir det ingen sammenligning.",
     "flightPerJump": "Mer enn 1 s svevetid per hopp er ikke mulig. Sjekk antall hopp og svevetid."
   },
   "attempts": {
@@ -711,9 +745,13 @@
       "anchor_only": "Kilden oppgir bare ett ankerpunkt, ingen fordeling — det viser en avstand, ikke et nivå.",
       "median_only": "Kilden oppgir bare gruppens median, ingen spredning — det viser en avstand, ikke et nivå.",
       "orientation_only": "Kildens protokoll eller gruppe passer ikke helt til målingen din. Sammenligningen vises derfor bare til orientering, med en merknad om forskjellen — den gir ikke et nivå.",
+      "small_sample": "Sammenligningsgruppen har bare 30 til 49 personer. Derfor vises bare gruppens midtverdi som grov orientering; et nivå eller en rangering ville ikke vært pålitelig med så få personer.",
+      "field_only": "Det sammenlignes bare med personer som har deltatt i konkurranser, ikke med alle som trener. Derfor står sammenligningen med konkurransefeltet her, men ikke noe nivå.",
+      "sample_unproven": "Det finnes sammenligningsverdier for denne målingen, men gruppen er for liten, eller kilden dokumenterer ikke hvor mange ulike personer den omfatter. Derfor sammenligner KYDON her bare med dine egne verdier.",
       "comparison_locked": "Det finnes en publisert norm for denne testen, men protokollen avviker fra appens — en sammenligning ville ikke vært gyldig. Verdien forblir sammenlignbar med deg selv.",
       "license_pending": "Det finnes en publisert norm for denne gruppen, men bruken er ikke avklart — den vises ikke. Verdien forblir sammenlignbar med deg selv.",
       "reference_withdrawn": "Den tidligere sammenligningsverdien for denne testen er trukket tilbake: gjennomgangen av kilden bekreftet den ikke for denne gruppen. Verdien forblir sammenlignbar med deg selv.",
+      "data_doubt": "Det finnes sammenligningsverdier for denne testen, men det er tvil om de opprinnelige dataene i kilden som ikke lot seg avklare. Derfor sammenligner KYDON her bare med dine egne verdier.",
       "old_protocol": "Målt etter en tidligere instruksjon — ingen vurdering mot referanseverdier.",
       "no_level": "Sammenligningsverdiene gjelder for et bestemt prestasjonsnivå. Profilen din oppgir ikke noe for denne idretten.",
       "no_position": "Sammenligningsverdiene gjelder for en bestemt posisjon eller øvelse. Profilen din oppgir ingen for denne idretten.",
@@ -1559,7 +1597,7 @@
     "domains": "Moderat opp til {{moderate}} per km, hard opp til {{heavy}} per km, raskere er svært hard.",
     "combined": "Fra to tester",
     "combinedSub": "Nøkkeltall som forbinder to målinger.",
-    "speedReserve": "Sprint {{mss}} km/t (flygende 20 m), aerob {{mas}} km/t (5-minuttersløp).",
+    "speedReserve": "Sprint Ø {{mss}} km/t (flygende 20 m), aerob {{mas}} km/t (5-minuttersløp).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, {{date}}.",
     "combinedNote": "Bare tallene og formelen deres. Publiserte grenser finnes bare for enkelte grupper — derfor klassifiserer appen ingenting her."
@@ -1854,11 +1892,13 @@
     "suggestion": "Forslag: {{variant}}. Det finnes dokumenterte referanseverdier for dette.",
     "posture": {
       "1": "Sittende",
-      "2": "Stående"
+      "2": "Stående",
+      "3": "Stående, strak arm"
     },
     "holdSeconds": {
       "2": "2 s",
-      "3": "3 s"
+      "3": "3 s",
+      "4": "4 s"
     },
     "takeOff": {
       "1": "Fra stillestående",
@@ -1878,6 +1918,92 @@
       "1": "Overhåndsgrep",
       "2": "Nøytralt grep",
       "3": "Underhåndsgrep"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Offisiell konkurranse",
+      "2": "Test eller trening"
+    },
+    "brakeLoad": {
+      "75": "7,5 % av kroppsvekten",
+      "90": "9 % av kroppsvekten",
+      "100": "10 % av kroppsvekten"
+    },
+    "stopRule": {
+      "1": "Første fall i hoftene",
+      "2": "Én korreksjon tillatt"
+    },
+    "workoutLoad": {
+      "1": "Som foreskrevet",
+      "2": "Tilpasset"
+    },
+    "liftEvent": {
+      "1": "Konkurranse, tre løft",
+      "2": "Konkurranse, bare dette løftet",
+      "3": "Test eller trening"
+    },
+    "liftGear": {
+      "1": "Raw (knesleeves tillatt)",
+      "2": "Med knebind eller støttedrakt"
+    },
+    "dopingTested": {
+      "1": "Dopingtestet kategori",
+      "2": "Ikke oppført som testet"
+    },
+    "pushUpForm": {
+      "1": "40 s, strak kropp",
+      "2": "40 s, på knærne",
+      "3": "Uten tidsgrense, strak kropp",
+      "4": "Uten tidsgrense, på knærne"
+    },
+    "broncoForm": {
+      "1": "Gress, sko med knotter, fot på linjen ved hver vending",
+      "2": "Annet"
+    },
+    "rugbyPosition": {
+      "1": "Første rekke (props, hooker)",
+      "2": "Andre rekke",
+      "3": "Tredje rekke",
+      "4": "Halvbacker",
+      "5": "Sentere",
+      "6": "Vinger og fullback"
+    },
+    "lineRule": {
+      "1": "Begge føtter over linjen",
+      "2": "Linjen bare berørt"
+    },
+    "rowForm": {
+      "1": "Stang i hoftehøyde, hælene i gulvet",
+      "2": "Modifisert pull-up: brystet til et bånd 20 cm under stangen"
+    },
+    "pressExercise": {
+      "1": "Benkpress med vektstang",
+      "2": "Annen pressøvelse"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, lov å sette ned",
+      "2": "Annen vekt eller strekning"
+    },
+    "jumpForm": {
+      "1": "Gjennomsnitt av alle 10 hopp",
+      "2": "Gjennomsnitt av de 5 beste av 10 hopp"
+    },
+    "fvForm": {
+      "1": "Friksjonsergometer, 4 × 7 s mot 2, 3, 4 og 5 kg",
+      "2": "Annet"
+    },
+    "lactateForm": {
+      "1": "Tredemølle 0 %, fra 7,2 km/t, +1,8 km/t hvert 3. min, terskel 4 mmol/l",
+      "2": "Tredemølle 1 %, fra 8,6 km/t, +1,4 km/t hvert 5. min, terskel etter modifisert Dmax",
+      "3": "Annet"
+    },
+    "flyingRunUp": {
+      "1": "20 m fra stående",
+      "2": "30 m fra stående",
+      "3": "Annet tilløp"
     }
   },
   "assessments": {
