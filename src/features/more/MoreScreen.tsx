@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { Row, RowGroup } from '@/components/ui/Row'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { planEnabled } from '@/domain/planMode'
 import { navPick, navSoundEnabled, primeNavSound, setNavSoundEnabled } from '@/lib/navSound'
 
 /**
@@ -14,7 +13,7 @@ import { navPick, navSoundEnabled, primeNavSound, setNavSoundEnabled } from '@/l
  * dabei, weil dort der Testkatalog nicht mehr in der Leiste liegt.
  */
 /** `label`: vorhandener Navigationsname, wo die Seite früher in der Leiste stand. */
-type MoreItem = { key: string; to: string; label?: string; coach?: boolean; plan?: boolean }
+type MoreItem = { key: string; to: string; label?: string; coach?: boolean }
 const GROUPS: { key: string; items: MoreItem[] }[] = [
   {
     key: 'measure',
@@ -42,7 +41,7 @@ const GROUPS: { key: string; items: MoreItem[] }[] = [
   {
     key: 'between',
     items: [
-      { key: 'plan', to: '/plan', label: 'planHub.title', plan: true },
+      { key: 'plan', to: '/plan', label: 'planHub.title' },
       { key: 'diary', to: '/tagebuch' },
       { key: 'training', to: '/training' },
       { key: 'load', to: '/belastung' },
@@ -90,7 +89,6 @@ export function MoreScreen() {
           const items = group.items
             .filter((i) => i.key !== 'weeklyReport' || role === 'coach')
             .filter((i) => !i.coach || role === 'coach')
-            .filter((i) => !i.plan || planEnabled())
           if (items.length === 0) return null
           return (
             <RowGroup key={group.key} testId={`more-${group.key}`} title={group.key === 'team' ? t('nav.short.coachTeam') : t(`more.group.${group.key}`)}>

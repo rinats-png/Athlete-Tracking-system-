@@ -37,10 +37,10 @@ netlify_env() {
 }
 
 schalter_ablegen() {
-  env | grep -E '^VITE_(TRAINING_PLAN|BILLING|PLAN_ASSIGN|RACE_WEATHER|CHECKIN_SHARE|AI_PHRASE)=' | sort > "${1%/}.env" || true
+  env | grep -E '^VITE_(TRAINING_PLAN|BILLING|PLAN_ASSIGN|PLAN_ADVICE|RACE_WEATHER|CHECKIN_SHARE|AI_PHRASE)=' | sort > "${1%/}.env" || true
   # Ungesetzte Schalter ausdrücklich leer ablegen: sonst nähme die Prüfkonfiguration
   # womöglich einen Wert aus der Shell an.
-  for k in TRAINING_PLAN BILLING PLAN_ASSIGN RACE_WEATHER CHECKIN_SHARE AI_PHRASE; do
+  for k in TRAINING_PLAN BILLING PLAN_ASSIGN PLAN_ADVICE RACE_WEATHER CHECKIN_SHARE AI_PHRASE; do
     grep -q "^VITE_$k=" "${1%/}.env" || echo "VITE_$k=" >> "${1%/}.env"
   done
 }

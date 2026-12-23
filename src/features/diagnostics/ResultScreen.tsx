@@ -13,7 +13,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { isModelPercentile } from '@/domain/referenceSelection'
-import { BenchmarkRow, centerLine, centerText, percentileLabel, personsText, standingText } from '@/features/shared/BenchmarkRow'
+import { BenchmarkRow, centerLine, centerText, DeviationNote, percentileLabel, personsText, standingText } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
@@ -32,6 +32,7 @@ import { formatDate, formatDuration, formatNumber, formatSigned } from '@/lib/fo
 import { formatReferenceValue, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
+import { OutlookPanel } from './OutlookPanel'
 import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
@@ -123,6 +124,11 @@ export function ResultScreen() {
             <p className="readout text-[64px] leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px]">
               {formatResultValue(result, locale)}
             </p>
+            {/* Was gemessen wurde: derselbe Satz wie auf der Testseite. */}
+            <MetricMeaning
+              description={pick(test.summary, locale) ?? ''}
+              metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && result.metrics[key] != null) ?? test.primaryMetric}
+            />
             {pace && (
               <p className="mt-2 text-[16px] font-medium" data-testid="result-pace">
                 {t('result.pace', { pace: pace.pace, unit: pace.unit })}
@@ -173,7 +179,7 @@ export function ResultScreen() {
             )}
             <ContextLine context={result.context} />
           </div>
-          <GoalBlock testSlug={result.testSlug} />
+          <GoalBlock key={result.testSlug} result={result} />
           <PhotoBlock
             photo={result.photo}
             onChange={(dataUrl) => setResultPhoto(result.id, dataUrl)}
@@ -186,18 +192,20 @@ export function ResultScreen() {
         </Panel>
 
         <Panel>
-          <div data-testid="result-comparison" data-rule={primary ? ruleIdOf(primary.entry) : ''}>
-          <PanelHeader title={t('result.comparison')} subtitle={primary ? pick(primary.entry.cohortLabel, locale) : undefined} />
+          {/* Ohne Vergleichsgruppe steht oben, was der Wert für die eigene Entwicklung leistet; der Grund folgt einmal, darunter. */}
+          {!primary && <DevelopmentBlock results={data.results} result={result} hideReference className="px-4 py-4" />}
+          <div data-testid="result-comparison" data-rule={primary ? ruleIdOf(primary.entry) : ''} className={primary ? undefined : 'border-t border-line'}>
+          {primary && <PanelHeader title={t('result.comparison')} subtitle={pick(primary.entry.cohortLabel, locale)} />}
           {reclassified && (
             <p className="mx-4 mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="reclassified" data-status={reclassified}>
               {reclassified === 'withdrawn' && <strong className="block font-semibold">{t('rating.ruleWithdrawn')}</strong>}
               {t(`result.${reclassified}`, { version: formatDate(result.reference?.referenceVersion, locale), current: formatDate(REFERENCE_VERSION, locale) })}
               {former && ` ${t('result.formerGroup', { group: pick(former.comparison.entry.cohortLabel, locale) })}`}
-              {former?.level && (
+              {former && (former.level || former.comparison.band) && (
                 <span className="block" data-testid="former-rating">
                   {t('result.formerRating', {
                     rating: [
-                      t(`rating.levels.${former.level}`),
+                      ...(former.level ? [t(`rating.levels.${former.level}`)] : []),
                       former.comparison.percentile != null ? percentileShort(former.comparison) : pick(former.comparison.band?.label, locale),
                     ].join(' · '),
                   })}
@@ -225,11 +233,14 @@ export function ResultScreen() {
               }
             />
           ) : (
-            <p className="px-4 py-3 text-[13px] text-ink-secondary">{t(gapKey(result.testSlug, rating.gap))}</p>
+            <div className="px-4 py-3 text-[12px] leading-relaxed text-ink-muted">
+              <h3 className="label-tag">{t('result.comparison')}</h3>
+              <p className="mt-1">{t(gapKey(result.testSlug, rating.gap))}</p>
+            </div>
           )}
           </div>
           {/* Der Vergleich mit sich selbst trägt auch dort, wo es keine Norm gibt. */}
-          <DevelopmentBlock results={data.results} result={result} className="border-t border-line px-4 py-4" />
+          {primary && <DevelopmentBlock results={data.results} result={result} className="border-t border-line px-4 py-4" />}
         </Panel>
 
         <MeaningPanel result={result} rating={rating} />
@@ -243,50 +254,46 @@ export function ResultScreen() {
           }
         />
         <GroupStandingPanel result={result} />
+        <OutlookPanel result={result} />
 
         {/*
-          Stufe, Benchmark und Quellen sind Nachschlagewerk und zugeklappt. Fehlt
-          die Referenz, steht die Auskunft offen da — eine Lücke versteckt man nicht.
+          Stufe, Benchmark und Quellen sind Nachschlagewerk und zugeklappt. Ohne
+          jede passende Gruppe entfallen sie: den Grund nennen der
+          Referenzvergleich und die Bedeutung, eine leere Skala sagt nichts.
         */}
-        <Panel className="lg:col-span-2">
+        {primary && <Panel className="lg:col-span-2">
           <Disclosure title={t('rating.title')} aside={<RatingWord level={rating.level} />} open={!rating.level}>
             <div className="px-4 pb-4">
-              <RatingScale level={rating.level} />
+              {rating.level && rating.basis !== 'band' && <RatingScale level={rating.level} />}
               <p className="mt-3 text-[12px] leading-relaxed text-ink-secondary">
-                {rating.level && primary
-                  ? primary.percentile != null
-                    ? t('rating.basisPercentile', {
-                        percentile: `${isModelPercentile(primary) ? '≈' : ''}${percentileLabel(primary.percentile, locale)}`,
-                        group: pick(primary.entry.cohortLabel, locale),
-                      })
-                    : t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })
-                  : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap))}`}
+                {rating.level && primary?.percentile != null
+                  ? t('rating.basisPercentile', {
+                      percentile: `${isModelPercentile(primary) ? '≈' : ''}${percentileLabel(primary.percentile, locale)}`,
+                      group: pick(primary.entry.cohortLabel, locale),
+                    })
+                  : rating.basis === 'band' && primary
+                    ? `${t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })}. ${t('rating.gap.source_band')}`
+                    : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap))}`}
                 {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
               </p>
-              <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>
+              {rating.level && rating.basis !== 'band' && <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>}
             </div>
           </Disclosure>
-          {/* Auch ohne passende Gruppe (etwa ohne Alter) bleibt die Kennzahl erklärt. */}
-          <MetricMeaning metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && result.metrics[key] != null) ?? test.primaryMetric} />
-        </Panel>
+        </Panel>}
 
-        <Panel className="lg:col-span-2">
-          <Disclosure title={t('result.benchmark')} open={all.length === 0 || all.some((c) => c.entry.orientationOnly)}>
+        {all.length > 0 && <Panel className="lg:col-span-2">
+          <Disclosure title={t('result.benchmark')} open={all.some((c) => c.entry.orientationOnly)}>
             <p className="px-4 pb-2 text-[12px] text-ink-muted">{t('result.benchmarkHint')}</p>
-            {all.length === 0 ? (
-              <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('result.noSociety')}</p>
-            ) : (
-              <ul className="divide-y divide-line">
-                {all.map((comparison) => (
-                  <BenchmarkRow key={ruleIdOf(comparison.entry)} comparison={comparison} />
-                ))}
-              </ul>
-            )}
-            {!all.some((c) => c.entry.cohort === 'population') && all.length > 0 && (
+            <ul className="divide-y divide-line">
+              {all.map((comparison) => (
+                <BenchmarkRow key={ruleIdOf(comparison.entry)} comparison={comparison} />
+              ))}
+            </ul>
+            {!all.some((c) => c.entry.cohort === 'population') && (
               <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('result.noSociety')}</p>
             )}
           </Disclosure>
-        </Panel>
+        </Panel>}
       </div>
 
       {/* Aktionsleiste: Messtag, Rohdaten, Nochmals, Wiederholung, Bericht — immer erreichbar. */}
@@ -451,6 +458,7 @@ function ComparisonBlock({
         {standingText(comparison, t, locale)}
       </p>
       {center && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="result-center">{center}</p>}
+      <DeviationNote entry={entry} />
       {isModelPercentile(comparison) && (
         <p className="text-[12px] text-ink-muted">{t('result.modelPercentile')}</p>
       )}
@@ -634,7 +642,7 @@ function AgeNote({ result }: { result: StoredResult & { asStored?: AsStored } })
   const locale = useLocale()
   const stored = result.asStored
   if (!stored) return null
-  const changed = Object.keys({ ...stored.metrics, ...result.metrics }).filter((key) => stored.metrics[key] !== result.metrics[key])
+  const changed = Object.keys({ ...stored.metrics, ...result.metrics }).filter((key) => isMetricShown(key) && stored.metrics[key] !== result.metrics[key])
   return changed.map((key) => (
     <p key={key} className="mt-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="age-recalculated">
       {t(`result.${stored.metrics[key] == null ? 'ageAdded' : result.metrics[key] == null ? 'ageNoEstimate' : 'ageRecalculated'}`, {

@@ -7,6 +7,38 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+
+**Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
+
+## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
+
+Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvariante, getrennt davon die Aussage gegen die Schwankung), Wiederholungstermin, Verweise auf selbst einstellbares Training (keine Empfehlung) und worauf ein Urteil sich stützt. Nutzt `domain/evaluation.ts` aus `cloud/b-bewertung`. Nicht abgenommen.
+
+| Offen | Wartet auf |
+|---|---|
+| Zielbereich: vorerst kein neues Schema (Koordination, 23.12.). Die Fachlogik kann ihn, die Oberfläche bietet ihn nicht an. Alle 161 Tests haben eine Richtung («mehr» oder «weniger ist besser»), keiner verlangt heute fachlich einen Bereich; Bedarf hätte erst ein Wert mit Zielkorridor (etwa ein Körpermass). Vorschlag dann: additives Feld `testGoalRanges {slug: {min, max}}` samt Migration | später, Betreiber |
+| Wiederholungsabstand 42 Tage: keine übernehmbare Quelle, KYDON-Regel (Recherche 23.12.). Am Ergebnis nicht genannt; wo die Oberfläche ihn nutzt, heisst er «KYDON-Vorgabe». Offen: ob der Wert bleibt | Betreiber |
+| Ein Ziel gilt je Test, nicht je Ausführung: liegen nachweislich andere Ausführungen vor, meldet KYDON kein «erreicht» und sagt das am Ziel. Spätere Fassung (Koordination, 23.12.: jetzt nicht bauen), Skizze: additives Feld `profile.testGoalBasis {slug: Messungs-Id}`, gesetzt beim Speichern des Ziels auf die angezeigte Messung; Migration füllt nichts (alte Ziele bleiben ohne Bezug und wie heute); `goalVariantUnclear` entfällt, sobald ein Bezug da ist. Beim Abgleich AB-2 (alle Ziele sind ein Feld) mitdenken | Koordination |
+| Bei doppelter Schrift rollt die Ergebnisseite quer (Kopf- und Fussleiste, 320 px: 33 px) | Oberfläche/Marke |
+| Das Änderungsurteil kommt jetzt überall aus `judgedChange`/`judgedBetween` (mit dem veröffentlichten Messfehler, wo er passt). Ausgenommen: Formprognose und Ausdauer-Stabilität, die nur mit eigener Streuung rechnen. Der Messfehler zur Reichhöhe ist nicht freigegeben und nicht im Bestand; die verbleibenden Einträge gelten derzeit nirgends, weil ihr Verfahren nicht vollständig erfasst wird | Messfehler-Sitzung |
+| BW-9: Das Ergebnis nennt den Abstand der Erinnerung (eigener, sonst 42 Tage KYDON-Vorgabe, als nicht belegt benannt). Die 42 Tage selbst bleiben eine Festlegung ohne Quelle | Wissenschaft, später |
+| BW-7: Am Ergebnis steht die Testbeschreibung aus dem Katalog; ihre Deutungen haben keine eigene Quelle je Test (Liste: `docs/forschung/ergebnis-beschreibungen.md`) | Wissenschaft 1 (Stichprobe) |
+| Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
+
+## Bewertungsarchitektur (Zweig `cloud/b-bewertung`, [Bericht](BEWERTUNGSARCHITEKTUR.md))
+
+Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der Gruppengrössen gebaut, nicht abgenommen, noch auf keinem Bildschirm.
+
+| Offen | Wartet auf |
+|---|---|
+| 47 bedingte Orientierungen einzeln geprüft: 23 bleiben mit benanntem Bedarf, 24 gestrichen; bis auf `bosco_jump_60s` gegengelesen oder abgeglichen, alles KI-Lesung | Fachliche Prüfung |
+| Neun Vergleiche mit offener Frage zum Ablauf. Bis zur Antwort gesperrt: `plank_hold`, `strength_10rm`, `multiple_jump_test` (Anleitung angleichen?), `farmers_carry`. Weiter gezeigt: `pull_up_max_reps`, `vertical_jump_reach`, `judogi_chin_up_reps`, `shuttle_5x5m`, `seated_med_ball_throw`, mit eigener Hinweiszeile (genügt sie?). Sechs gebündelte Fragen in `gegenpruefung.md` auf `cloud/b-recherche` | Betreiber |
+| Sollen 43 Studiengruppen ihr Viertel in Worten nennen? 12 davon (Pratt) als empirischer Vergleich statt Orientierung? | Betreiber |
+| Griffkraft (Tomkinson) als erste Norm: simulierte Daten zulässig, zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
+| Rang zwischen den Marken («P62») oder nur der Bereich? `BenchmarkRow.tsx` zeigt heute den Rang. Beide Fassungen liegen bereit (`src/domain/rankDisplay.ts`) | Betreiber |
+| Mängel BW-5 und BW-6 behoben (BW-1 bis BW-4 erledigt) | Nachprüfung Abnahme |
+| Bereich zum Rang anzeigen ([Statistik](forschung/GRUPPENSTATISTIK.md)), Texte in acht Sprachen liegen bereit | Bereich C |
+
 ## Stand 23.12., 07:00 — Nachtlauf ([Bericht](sprint/berichte/2026-12-23_0700.md))
 
 Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen», zehn korrigierte Formeln (sechs unabhängige Prüfrunden, `docs/forschung/formeln/GEGENPRUEFUNG-1.md`). Dazu das Referenzpaket (e6b2735e): 26 statt 9 Tests mit Fremdvergleich (17 Median oder Mittelwert, 9 Orientierung), keiner mit Einstufung. Nichts davon ist abgenommen.
@@ -33,18 +65,18 @@ Stand: 23. Dezember 2026
 | Externes Paket «Formelvergleich V2»: lag dem Auftrag vom 23.12. nicht lesbar bei | Betreiber |
 | Freigabe an den Trainer bei unklarer Einwilligung: **entschieden 23.12.**, erneute ausdrückliche Zustimmung | mit dem Abgleich |
 | Netzdiagramm, Leistungsprofil, Schwächenanalyse: **entschieden 23.12.**, bleiben und werden weiterentwickelt; fünf getrennte Auswertungsarten für 161 Tests | `cloud/b-bewertung`, `cloud/b-entwicklung`, `cloud/b-profil` |
-| Referenzen, technische Reste: CSV-Import ohne Grenzprüfung; ein alter Versuch bleibt nach einer Korrektur «bester»; Schlüssel `reps` doppelt in 8 Sprachdateien | Sitzung Referenzen |
+| Athletenvergleich und Gruppenbericht schreiben «nicht gemessen», wenn nur die zweite Messung fehlt (`AthleteCompare.tsx`, `GroupReportScreen.tsx`). Bestand schon vor dem Referenzpaket; beide Dateien überarbeitet das Design | `cloud/b-profil` oder Referenzen |
+| `plank_hold`, `strength_10rm`, `multiple_jump_test`, `farmers_carry`: Fremdvergleich ausgeblendet, weil der Ablauf der Quelle abweicht; die App nennt den Grund. Wieder einschalten: je Test eine Zeile in `BINDUNG` (`src/data/referencesBase.ts`) und ein neuer Referenzstand. Anleitung ändern (jeder Formfehler zählt, Suchweg festlegen, drei Sätze)? `farmers_carry`: ausgeblendet lassen, die Quelle misst ihn als letzten von acht Tests (sie nennt ausreichende Erholung, räumt aber mögliche Reihenfolge-Effekte ein). Beim Wiedereinschalten die gelöschten Variantenfälle aus `tests/referenzeinbau.spec.ts` (Stand 87b10c78) zurückholen | Betreiber |
 | A14-5: Ab dem zweiten Besuch beginnt eine Seite nicht oben, sondern an der alten Rollposition. Behoben auf `cloud/s-design-konto` | Übernahme des Designs |
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Ruhetag mit einem Tipp: **entschieden 23.12.**, wird gebaut (Schema 55); Ruhetag, fehlender Tag und Belastung null getrennt | `cloud/b-ruhetag` |
 | Ungesendetes beim Abmelden (K-043): **entschieden 23.12.**, geschützt und kontogebunden aufbewahren | `cloud/p0-kontobindung`, nach dem Abgleich |
 | Alte App-Fassungen nach der Auslieferung kontrolliert abweisen: **entschieden 23.12.**, Konzept in Arbeit | Sitzung Supabase |
 | Drei Migrationen mit Rückweg, 90-Tage-Aufbewahrung getrennt bewerten: **entschieden 23.12.** | Sitzung Supabase |
-| Vier Punktwerte ohne Quelle: **entschieden 23.12.**, ausblenden, Alternativen suchen | `cloud/b-punktwerte`, `cloud/b-recherche` |
+| Vier Punktwerte ohne Quelle (Griff, Laufökonomie, Radschwelle, Schwimmtechnik): **entschieden 23.12.**, ausgeblendet; Rohwerte bleiben sichtbar, gespeicherte Zahlen im Bestand. Alternativen suchen | `cloud/b-recherche` |
 | 37 ungeprüfte Trainingsregeln: **entschieden 23.12.**, keine automatische Empfehlung; Methoden bleiben von Hand einstellbar. Die Auslieferung setzt den Vorschauschalter, er allein hält sie nicht zurück | `cloud/b-methoden-regeln` |
 | Echtes iPhone: App installieren, Flugmodus, neu öffnen | externer Prüffall, Betreiber |
 | Hängt die kleine Startdatei `theme-init.js`, startet die App nicht. Abhilfe wäre, sie mit Prüfsumme in die Seite zu schreiben; das ändert die Sicherheitskopfzeile (`public/_headers`) | Betreiber |
-| Vier Punktwerte ohne Quelle (Griff, Laufökonomie, Radschwelle, Schwimmtechnik): behalten oder ausblenden? | Betreiber |
 | Alte App (fcb5f5c8): Dort gelöschte Befunde kehren nach dem Aktualisieren zurück (A1), ebenso nach einem Widerruf (A3) | P0, vor der Auslieferung |
 ## Zur Kenntnis des Betreibers: Lastvergleiche nur bei vollständigen Angaben
 
@@ -88,7 +120,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | **Kontowechsel auf einem Gerät:** nach normalem Abmelden bleiben Einwilligung und Bestand liegen. Meldet sich ein anderes Konto an, sieht es den fremden Plan samt Schmerzmeldung, und «Schmerz unbekannt» fehlt (im Prüfbau nachgestellt). Eine nie abgeglichene Einwilligung ohne E-Mail könnte als die des nächsten Kontos hochgehen (nur gelesen). Vorschlag: Einwilligung an die Kontokennung binden. «Abmelden und Gerät räumen» ist sauber. Vor einer Freigabe für geteilte Geräte zu beheben | Bearbeiter Abgleich |
 | Schutzregeln, Reste zu Abschnitt 3 und 4: Kohlenhydrate im Rennen: Regelkarte und Plan nennen jetzt die Dauer (bis 90 g erst über 2,5 h); Quelle nur als KI-Lesung geprüft (Fassung Dietitians of Canada, Korrekturen von 2017 nicht gelesen), Fachfreigabe offen; die Bereitschaft in % rechnet auch für Kinder mit Ziel 8 h. Der Abnahmefall S14 (`abnahme-schutzregeln.spec.ts`) erwartet den mit Nr. 115 entfernten Vorschlag und bleibt rot; die Suche «Laufen» (`umbau-w3-nav.spec.ts`) war schon vor diesem Stand rot | Sitzung Schutzregeln, Abnahme |
 | Schutzregeln, nach der Zusammenführung: das Formelregister führt «Protein 1,6–2,2 g je kg» (mit «unter 18 keine Zahl»); ein Anzeigeweg zu Minderjährigen wurde nicht gefunden (Profil zeigt nur vorläufige Formeln, Bericht und Ergebnis nur Kennzahlen aus Tests). Prüffälle rot: S14 (grün erst mit `cloud/s-abnahme` 63946f98); R12.19e und die Fehlererwartung A14-5 («Expected to fail, but passed») sind auch auf `cloud/integration` so | Koordination, Abnahme |
-| Schutzregeln, Reste zu den Lauf-Befunden: Hinweis unter jedem Befund sagt «was am deutlichsten steht», es gilt aber eine feste Rangfolge; Form −25,3 erscheint als «−25 … unter −25»; bei Überlast entfällt der Satz zum Umfangssprung; Wochen vor der ersten Einheit zählen jetzt nicht mehr als 0 (vorher falscher Sprung schon ab 2 Wochen); die Sprungwarnung gilt ab 2 abgeschlossenen Wochen Bestand (Schnitt der bekannten Vorwochen, höchstens 4), das Wochenziel ab 4 – die Grenze fürs Wochenziel steht nirgends; eine einzelne alte Einheit plus 3 gleiche Wochen ergibt weiter «+300 %» (die Lücke zählt als Pause); die erste, womöglich angebrochene Bestandswoche zählt als volle Vorwoche; die Formkurve rechnet bei kurzem Bestand weiter ohne Vorgeschichte | Sitzung Schutzregeln, Fachperson |
+| Schutzregeln, Reste zu den Lauf-Befunden: Hinweis unter jedem Befund sagt «was am deutlichsten steht», es gilt aber eine feste Rangfolge; Form −25,3 erscheint als «−25 … unter −25»; bei Überlast entfällt der Satz zum Umfangssprung; Wochen vor der ersten Einheit zählen jetzt nicht mehr als 0 (vorher falscher Sprung schon ab 2 Wochen); Sprungwarnung und Wochenziel rechnen nur mit Vorwochen, die eingetragene Läufe oder sieben belegte Tage haben (Registerprüfung Teil M) – die Grenze fürs Wochenziel steht nirgends; fehlen in einer Woche einzelne Läufe, bleibt sie unbemerkt zu niedrig; die Formkurve rechnet bei kurzem Bestand weiter ohne Vorgeschichte | Sitzung Schutzregeln, Fachperson |
 | Schutzregeln, niedrige Befunde zu Abschnitt 1: bei Judo unter einem Jahr Trainingsalter fällt der Grappling-Plan aus der Liste, drei Einsteigerpläne verdrängen ihn (`coachRecommend.ts`); ohne Angabe zum Trainingsalter steht ein Plan «Fortgeschritten (≥ 1 Jahr)» weiter vorn, ohne Warnung; Nr. 78 weicht vom Vorschlag ab (die zwei Studien fehlen, weil ungeprüft, dafür «Wirkung ist hier nicht belegt»); Nr. 18 «Die Dosis legst du oder dein Trainer fest» ist bei Vorlagen mit Regel-Einheiten missverständlich | Sitzung Schutzregeln, Fachperson |
 | Schutzregeln, Hitze: `wall_balls_75`, `fran`, `grace` und `burpee_test_3min` haben keinen Hitzehinweis (`cindy_20min_amrap` hat ihn). Nicht geändert, Entscheidung einer Fachperson | Fachperson |
 | Schutzregeln, Warnhinweise an Übungen (Nacken, Partner, Sturz, Höhe, Schwangerschaft) umgesetzt, KI-Zuordnung in `src/domain/exerciseCaution.ts`, im Zweifel mit Hinweis, keine Fachfreigabe. Für die Fachperson unklar: Nacken nur beim Pike-/Handstand-Liegestütz (Shrugs, Crunches ohne); Medizinball-Brustwurf und reaktive Agilität als Partnerübung; Maximal- und Bergsprints, Sprintstart nur mit Schwangerschaftshinweis; Schwangerschaft bei Hyperextension, brustgestütztem Rudern, Pigeon Pose, Inverted Row, Beinpresse, Hackenschmidt, Russian Twist, Zercher; Sturz bei Laufband, Stepper, einbeinigem RDL, Bulgarian Split Squat, Overhead Squat, Reissen und Stossen. Ohne Hinweis: Kamera- und Sprungbildschirme, Trainingslog, Trainer-Zuweisung, Tests, frei benannte Übungen. Übersetzungen nicht muttersprachlich geprüft | Fachperson, Sitzung Schutzregeln |
@@ -105,8 +137,9 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Datensatz Dublin-Stufentests: Archiv nennt CC BY, die Beschreibung nur Forschung und Lehre. Ausgeschlossen; auch die neuere Fassung trägt denselben Widerspruch. Autoren anfragen? | Betreiber |
 | Startpaket 1483 von 1500 KiB | Sitzung Training |
 | Monatslauf beobachtet jetzt auch 211 Veröffentlichungen der Zweitrecherche, 12 Datensätze und neue offene Datensätze je Testbereich (60 Prüfungen ohne Netz grün, dazu eine Teilprobe mit Netz). Offen: der Befehl zum Neuladen der Referenzdatenbank in `wissenschaft/CLOUD-LAUF.md` §3b, sobald `scripts/referenzdb/` integriert ist | Koordination, erster fälliger Lauf 03.01.2027 |
+| Rückzüge und Berichtigungen aller Quellen geprüft ([Liste](forschung/RUECKZUEGE.md)): kein Wert der App hängt an einer zurückgezogenen Arbeit. Offen: Berichtigungen lesen zur ACSM-Stellungnahme Ernährung 2016 (Bezahlschranke, Beleg für 16 Regeln) und zur IOC-Stellungnahme REDs 2023 (Seite sperrt den Abruf, als Quelle beim Hinweis für Gewichtsklassen gezeigt); 33 Quellen der App ohne Kennung zuordnen; `rueckzuege.py` steht in der Anleitung des Monatslaufs | Volltext: Betreiber; Rest: Koordination |
 | Korrekturhinweise zu zwei Quellen der Gruppe B: `ramp_test_bike` (falscher Faktor in Gleichung 2, in der App nicht verwendet), `reaction_choice_tap` (Inhalt der Korrektur unbekannt, bis dahin keine Werte) | Sitzung Wissenschaft 2 |
-| Erwachsene bekommen aus der Griffkraft keine Lücke mehr für den berechneten Plan, weil der Vergleich ab 18 nur Orientierung ist (gewollt). Der Hinweis «keine Einheit» nennt den Grund nicht | Sitzung Training |
+| Keine Vergleichsgruppe im Bestand ergibt eine der fünf Stufen (bewusst, je Quelle in `referencesBase.ts` begründet). Deshalb bleiben Netzdiagramm, Stärken, grösste Lücke, Schwerpunkt und Planeinheiten leer; die App nennt dort jetzt den Grund. Darf die Vierteleinstufung im Wettkampffeld (Kraftdreikampf) künftig eine Lücke tragen? | Betreiber (Produkt) |
 | Fremden Bestand nach einem Kontowechsel sperren oder sichtbar lassen? Geräte, die sich noch mit der alten Fassung abgemeldet haben: hinnehmen oder einmal nachfragen? Zweitschrift ohne bekannten Besitzer anzeigen? | Betreiber |
 | Nie abgeglichene Symptome oder Schlafwerte, wenn der Athlet auf einem anderen Gerät gelöscht wird: heute gesichert und angezeigt | Betreiber (Grundsatz) |
 | Schwellen (245 Einträge, 15 dringlich), Formeln (51 von 51, 11 dringlich) und Testdauern (108 von 108) auf Quellen geprüft (`docs/forschung/schwellen`, `formeln`, `dauer`). Darunter: Belastungsverhältnis zeigt bei gleicher Last an Tag 14 den Wert 2,0; Schweissrate rechnet fehlende Trinkmenge als 0; 4 × 30 s; Kampfrunden 3 gegen 5; 1-%-Regel | Sitzung Korrekturen |
@@ -129,7 +162,11 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Formelregister (rund 100 Texte in Profil, Bericht, Sportmodul) ist nur deutsch. Übersetzung in 7 Sprachen als eigenes Paket, sobald die Referenzen übernommen sind | Entwicklung |
 | Website: Der Abschnitt Brustgurte nennt den Polar H10 noch «Empfohlen». Die App tut das nicht mehr, weil KYDON keinen Gurt geprüft hat. Fertiger Text in 8 Sprachen liegt auf `cloud/s-schwellen-bau-4` (Ordner `landing/`). Übernehmen? | Betreiber (Website) |
 | Einwilligung auf einem Gerät, Widerruf auf einem anderen ohne Netz, Reihenfolge nicht feststellbar: Gebaut wird die vorsichtige Fassung (nichts löschen, nichts senden, einmal nachfragen). Einverstanden? | Betreiber |
-| Auslieferung mit `preview` oder `off` (`netlify.toml`)? Werkzeuge sind entschieden (22.12.): Uhr- und Satzformen in jedem Bau, nur 17, 20 und 63 hinter dem Schalter. Offen bleiben nur Pläne und Regeln, die selbst eine Belastung vorschlagen (37 Regeln, fachlich ungeprüft). Empfehlung: `off`, bis eine Fachperson geprüft hat | Betreiber |
+| Auslieferung (`netlify.toml`) bleibt `preview`: Nach Betreiberentscheidung 08 Nr. 10 sind automatische Empfehlungen aus ungeprüften Regeln dort durch einen eigenen Schalter aus ([Wege](training/EMPFEHLUNGSWEGE.md)). Offen: unbeteiligte Gegenprüfung | Entwicklung |
+| Planvorlagen anpassen: Dosis und Auswahl nach Alter und Trainingsjahren sind in der Auslieferung aus; die Vorlage bleibt nutzbar und von Hand zu füllen ([Wege](training/EMPFEHLUNGSWEGE.md)) | Betreiber (zur Kenntnis) |
+| Methoden 17, 20 und 63 ([Einzelbewertung](training/EINZELBEWERTUNG-17-20-63.md), Freigabe je Nummer). In der Auslieferung bis zum Entscheid nicht neu wählbar. Empfehlung: 17 und 20 als einstellbare Uhr mit Hinweis freigeben, 63 bis zur Fachprüfung zurückhalten | Betreiber |
+| Persönliche Trainingsaussagen ausserhalb der 37 Regeln ([Tabelle](training/EMPFEHLUNGSWEGE.md)): «Lockeres Tempo» in der Auslieferung aus, Wirkungsversprechen bei der «Anforderungslücke» gestrichen. das Wochenziel heisst «Schnitt der letzten vier Wochen». Offen: 70 % am Original bei Daniels prüfen, Rang und «Hebel»-Zahl entfernen (Sitzung Profil, in Arbeit) | Entwicklung |
+| Preistext zur «Anforderungslücke»: «Welche Achse für deine Disziplin am meisten bringt» verspricht eine Wirkung. Vorschlag: «Anforderung deiner Disziplin gegen dein Profil». Ändern? | Betreiber (Preistext) |
 | Technikstufe je Übung (Methode Nr. 14) braucht ein neues Datenfeld. Aufnehmen? | Betreiber |
 | Ohne Geburtsdatum zeigt die App jetzt auch Erwachsenen weder Kalorienumsatz noch Gewichtsband, mit Verweis aufs Profil (Schutz unter 18) | Betreiber (zur Kenntnis) |
 | Abmelden auf einem Gerät meldet das Konto auf allen Geräten ab. Gewollt? Daten gehen dabei nicht verloren; bis zur Antwort unverändert | Betreiber (Produkt) |
@@ -144,7 +181,27 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 |---|---|
 | Nr. 13, neuer Test `agility_505` (505 je Bein): ohne Norm, Verlauf nur gegen eigene Messungen, Seitenunterschied nur gegen die eigene Schwankung. Eigene Festlegungen, nicht aus der Studie: die langsamere Seite zählt als Gesamtwert, Versuch ohne Berühren der Linie ist ungültig | Fachperson |
 | 505 benutzt vorerst Motiv 41 mit; eigenes Bild ist in `docs/bildauftrag.md` vermerkt | Betreiber (Bild) |
+| Zweig `cloud/s-methoden-5` (über `cloud/s-methoden-klassen`): Nr. 71, 82, 83 als vier Übungen, Nr. 80 Hebelstufen berichtigt. Klassen in [METHODENKLASSEN.md](training/METHODENKLASSEN.md). Die vier Übungen tragen Klasse, Herkunft und Quelle in der App | Fachperson (Texte) |
+| Nr. 12: Schlittenrechner zurückgenommen, weil die Quellenprüfung den Vergleich beladener mit freien Zeiten untersagt ([METHODENKLASSEN.md](training/METHODENKLASSEN.md)). Wieder einbauen? | Betreiber, Fachperson |
+| Nr. 80: Hinweis «Knie» bei der Copenhagen-Adduktion ergänzt; Stufe «Unterschenkel» ist nur biomechanisch abgeleitet | Fachperson |
+| Vier Übungen ohne Bild, sie zeigen das neutrale Bild; Motive in [bildauftrag.md](bildauftrag.md) §8 beschrieben | Betreiber (Bild) |
 | Nr. 39, Knie zur Wand: heute Winkel in Grad als Beobachtungswert. Vorschlag Abstand Zehe–Wand in Zentimetern je Seite; die beiden Werte lassen sich nicht umrechnen | Betreiber (Einheit) |
+
+## Mängel aus der unabhängigen Abnahme (Zweig `agent/abnahme-behebung`)
+
+M1, M2, M5, L1 bis L10, N1 bis N4 und E2 sind bearbeitet, nicht neu abgenommen. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| E1: In `on` sind ungeprüfte Planvorlagen wählbar (Wochenstruktur und Tage, Dosis offen), der Kommentar in `PlanTemplatesScreen.tsx` sagt «nur hinter dem Vorschauschalter». Durch Betreiberentscheidung 08 Nr. 10 berührt | Sitzung Trainingsmethoden |
+| N5: Beschwerden einer anderen, zuvor angesehenen Einheit (`data.units`, ohne abgehakten Satz) werden beim Sichern nicht gespeichert; kleinste Lösung wäre ein Hinweis beim Wechsel | Betreiber |
+| Gelöschte Planeinheit: Beschwerden und Rückmeldung bleiben nur auf dem Gerät (`kydon.workout.reports.v1`, an Konto und Athlet gebunden; kein Abgleich, kein Export, Sperre 14 Tage; «Gerät leeren» löscht sie, auch die anderer Konten; «Alle Daten löschen» und Athlet löschen nehmen die eigenen mit). Für Abgleich braucht es ein Feld: `pain` (optional) an der Tagebuch-Einheit, mit Schema-Version +1 | Betreiber |
+| Eine **laufende** Einheit (`kydon.workout.active.v1`) samt angekreuzten Beschwerden sieht auch ein anderes Konto am selben Gerät und kann sie beenden oder verwerfen; gebunden ist erst die daraus entstandene Meldung | Betreiber |
+| Eine gemerkte Frage ohne Antwort verfällt nie. Passend wäre das Fenster der Schmerzsperre (14 Tage): danach sperrt die Meldung nichts mehr | Betreiber |
+| Entfernt der **Abgleich** einen Athleten (auf anderem Gerät gelöscht, Team verlassen), bleiben seine gemerkten Meldungen ohne Anzeige auf dem Gerät liegen | Betreiber |
+| «Verwerfen und hier starten» verwirft auch angekreuzte Beschwerden einer begonnenen Einheit | Betreiber |
+| Hinweis zu Nr. 31 und 34 im Planentwurf `/plan/neu`: mit ausgeliefertem Bestand nicht erreichbar (keine Referenz trägt eine Stufe), geprüft nur mit nachgebauten Daten | Sitzung Methoden |
+| Neue Texte und geänderte Übungstexte in sieben Sprachen ohne muttersprachliche Prüfung | Betreiber |
 
 ## Stand Sitzung Methoden (übernommen mit f10a3a7a, Fortsetzung auf `cloud/s-methoden-2`)
 
@@ -152,8 +209,11 @@ Uhr und Kampfsport, Satzformen, Beweglichkeit bewegt/gehalten sind umgesetzt, ni
 
 Unabhängige Prüfung der 40 eingebauten Methoden ([Bericht](training/PRUEFUNG-METHODEN-2.md)): 20 stimmen, 15 kennzeichnen, 5 ändern, keine streichen. Offen daraus:
 
-- App-Code: sieben alte Uhr-Voreinstellungen kennzeichnen; Wortlaut bei 19, 21, 22; Übungstexte Nordic Curl und tiefe Hocke berichtigen; sechs Übersetzungsfehler.
-- Sitzung Methoden: `METHODENSTAND.md` und `ABGLEICH-METHODEN.md` nachführen.
+- Auf `cloud/s-methoden-3` umgesetzt, nicht abgenommen: Uhrformate und Satzformen nur noch mit Vorschauschalter, dort mit Herkunft und Prüfstatus; ohne Schalter vier neutrale Zeitgeber. Wortlaut, Übungstexte und Übersetzungsfehler berichtigt, Prüffall `regel11Schalter` in beiden Bauarten.
+- Betreiber: `netlify.toml` baut mit `preview`. Solange das so ist, sieht auch die Auslieferung die ungeprüften Formate (Entscheidung `off` steht aus, siehe unten).
+- Übersetzung da/nb: «Rumpf» heisst in vielen weiteren Übungstexten «overkroppen/overkropp» (Oberkörper); bei Pallof Press, Dead Bug, Bird Dog und Suitcase Carry berichtigt, der Rest braucht eine Durchsicht Satz für Satz.
+- Fachperson oder Quellensuche: gleichartige Aussagen ohne Quelle in weiteren Übungstexten («sicherste Form» bei Landmine-Rotation, Katze-Kuh und Bergsprints, «einzige Übung» beim Beinstrecker, «direkteste» an zwei Stellen).
+
 Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei Funde im Gesundheitsabgleich an den Bearbeiter des Abgleichs weitergegeben. **K-046 (Widerruf) ist damit offen**.
 
 | Was | Wartet auf |
@@ -162,7 +222,10 @@ Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei 
 | Einzeln gelöschte Gesundheitseinträge erreichen den Server nicht: `planHealthPush` bildet dafür nie einen Löschvermerk. Auch der Widerruf einer Kategorie räumt den Server nicht in jedem Fall | Bearbeiter des Abgleichs (P0) |
 | Kampfzeiten Judo, Ringen, BJJ, Taekwondo, Karate, Muay Thai: Verbandsseiten untersagen das Auslesen oder waren nicht prüfbar. Die Uhr startet neutral, die Zeit stellt der Nutzer ein. Zahlen von Hand nachtragen oder Verbände anfragen? | Betreiber |
 | Alle Uhr- und Satzformate sind ungeprüft (nur Lesung durch Modelle) | Fachperson |
-| Freies Training: Ein abgehakter Satz ohne Wiederholungen, Zeit oder Strecke (zum Beispiel nur mit Last) zählt auf dem Bildschirm als erfasst, fehlt danach aber ohne Hinweis im Trainingslog. Vorschlag: Hinweis am Satz, neuer Text in 8 Sprachen | Sitzung Training |
+| Doppelte Progression («jeder Satz am oberen Ende, zwei in Reserve») und «Technik vor Last» unter 18: Bedingung und Wortlaut prüfen. Beide nur im Vorschaubau | Fachperson |
+| Ältere Einsteiger (Nr. 15): eine eigene Einstiegseinheit wäre eine Dosierung; der gelesene Konsens (Izquierdo 2021) verlangt einzelne Anpassung und Aufsicht. Nicht gebaut; wer legt den Einstieg fachlich fest? | Betreiber, Fachprüfung |
+| Gerade Schläge 30 s (K-029): Test ist gebaut, ohne Norm; Übersetzungen und Ablauf brauchen einen Blick aus dem Boxen | Fachprüfung |
+| Nachwuchs: Technikstufe je Übung festhalten braucht ein neues Datenfeld (Bestandsfassung, Sichtbarkeit für Trainer) | Betreiber |
 | `bear_complex`: Die Pause im Katalog der Datenbank (`rest_seconds: 120`) weicht vom Protokoll ab (3–5 Minuten). Ob der Wert irgendwo wirkt, ist nicht geprüft; Migration nicht nebenbei ändern | Cloud |
 
 ## Stand 22.12. — Referenzdatenbank, Teil Leistungsdaten (Zweig `cloud/r-daten-verzeichnis`)
@@ -320,8 +383,10 @@ Alle 50 Tests der Gruppen A, D und Ziffer 2 sind entschieden, dazu 3 Schwimmtest
 | Vor einem Vergleich beim 3RM-Kreuzheben die Versuchszahl prüfen (Quelle: höchstens zwei). Der Beep-Test nimmt noch halbe Stufen an, obwohl nur ganze zählen | Referenzsitzung |
 | Zurzeit trägt keine Referenz eine Stufe (0 mit Stufe, 9 nur Orientierung, 17 nur Mittel). Folge: Das Netzdiagramm im Profil und die Rangfolge der Anforderungslücken bleiben bei allen leer, auch im Kraftdreikampf; die Bildschirme nennen den Grund. Die Prüffälle dazu laufen mit einer nur im Test gesetzten Stufe | Entscheidung des Nutzers, ob das so bleibt |
 | Der Satz «Abstand kleiner als die angezeigte Genauigkeit» (`targetLineClose`) ist ohne Referenz mit Stufe am Bildschirm nicht erreichbar und dort ungeprüft; der Rechenkern ist geprüft | mit der Entscheidung über die Karte «Nächstes Ziel» |
-| Schlüssel `reps` steht in allen acht `src/i18n/*.json` doppelt im selben Objekt (gleicher Text, ohne Folge); `checkLocale` meldet das nicht | Koordination |
-| CSV-Import übernimmt Werte ohne Prüfung der Grenzen (99 s und −3 s über 20 m lassen sich speichern, `CsvImportScreen.tsx`, `apply`); der Weg ist für alle Tests derselbe | Koordination, eigener Auftrag |
+| Bänder einer Quelle ergeben keine App-Stufe mehr (Schwellenvorschlag 10, SJFT). Zurzeit führt kein aktiver Vergleich Bänder, der SJFT vergleicht mangels Personenzahl nicht. Ergebnisseite und Benchmark zeigen den Bandnamen; Bericht, Einseiter, Terminübersicht, Testkarte, Sportansicht und Testdetail zeigen dann nur «—» (das Testdetail nennt dazu den Grund und zeigt eine leere Stufenleiter). Kommt wieder eine Bandquelle dazu, schlägt `mathematik-a.spec.ts` (A-63/64) an: dann dort den Bandnamen ergänzen, die Leiter weglassen und am Bildschirm prüfen | wer die Quelle einbaut |
+| CSV-Import: berechnete Kennzahlen (39 Tests) gelten in der Spanne, die das Formular ergeben kann (`src/domain/derivedLimits.ts`). Beim Sprung-Kraftprofil ist sie sehr weit und nur dort enger als das Formular (fast gleiche Sprünge ergeben Rechenunsinn). Die Vorschau nennt abgelehnte Werte (die ersten acht einzeln), aber nicht je Zeile den Grund oder die Grenze | Design-Sitzung, falls gewünscht |
+| Zeitzonen ab UTC+12/+13 (Neuseeland): 12 Uhr Ortszeit wird als Vortag in UTC gespeichert; Export und Korrekturfeld zeigen dann einen Tag früher. Schon vorher so, betrifft alle Erfassungswege | eigener Auftrag |
+| Früher berichtigte Ergebnisse können noch «bester Versuch» heissen, obwohl der Wert nicht zu den Versuchen passt; neu berichtigte nicht mehr (`attemptsAfterEdit`). Kein rückwirkender Eingriff in Nutzerdaten | bewusst so, Hinweis |
 | Startpaket: Prüfangaben der Referenzbasis bleiben beim Bau draussen (`scripts/referenzpaket.ts`), Daten als Listen (`paket.ts`), zusammen rund 1483 KB bei einer Grenze von 1500; die Ladezeit-Arbeit hat Heute-Ansicht und Diagnostik ins Startpaket zurückgeholt (gut 100 KB). Der nächste grössere Datenzuwachs braucht das Nachladen der Referenzbasis oder eine höhere Grenze | Entwicklung, Grenze mit dem Betreiber |
 | Ringertest: Das Geschlecht der Gruppe ist unbekannt, nicht «für beide belegt». Vor einem Entsperren neu entscheiden | Referenzsitzung |
 | Reaktive Agilität: Die Anleitung nennt Median und Bestwert, gespeichert wird eine Auswahl, vorbelegt mit dem Bestwert. Der Ablauf ist ein App-Standard ohne Quelle. Vorschlag: nur bei diesem Test den Median vorbelegen, ältere Ergebnisse unverändert lassen und als eigene Reihe führen. Das ändert künftige Werte und ist deshalb nicht gebaut | Koordination |
@@ -379,7 +444,15 @@ Umgesetzt nach [entscheidungen/LEISTUNGSBEWERTUNG.md](entscheidungen/LEISTUNGSBE
 
 | Was | Wartet auf |
 |---|---|
-| Neue Regel im Prüfbogen U1 und die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT; `src/data/measurementError.ts`) freigeben | fachliche Abnahme |
+| Neue Regel im Prüfbogen U1 freigeben | fachliche Abnahme |
+| Die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT) ergeben seit 23.12. kein Urteil mehr: Ein veröffentlichter Messfehler gilt nur bei bekanntem und passendem Messverfahren, bekannter Variante und Gruppe, und die App erfasst bei beiden Tests weder Verfahren noch Ausführung (Zweig `cloud/b-messfehler-verfahren`). Beide bleiben wirkungslos im Bestand (Koordination, 23.12.). Vorschlag, welche Angaben ein Tipp erfassen könnte: [EINBAU-MESSFEHLER.md](forschung/messfehler/EINBAU-MESSFEHLER.md) | Entscheid zum Vorschlag; Regel: Abnahme A25 |
+| Fehlt für ein Urteil mit Literaturwert nur eine Angabe, kennt die Fachlogik sie (`reliable.literatureMissing`); angezeigt wird sie noch nicht (Abnahme A25, M2 und M11) | Koordination: wer baut die Anzeige |
+| Neuer Literaturwert Vertikalsprung (Reichhöhe), männlich, 16 bis 18 Jahre, Rugby: nur maschinell geprüft, nicht menschlich fachgeprüft | Gegenprüfung, dann fachliche Abnahme |
+
+| Die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT) ergeben seit 23.12. kein Urteil mehr: Ein veröffentlichter Messfehler gilt nur bei bekanntem und passendem Messverfahren, bekannter Variante und Gruppe, und die App erfasst bei beiden Tests weder Verfahren noch Ausführung (Zweig `cloud/b-messfehler-regel`). Beide bleiben wirkungslos im Bestand (Koordination, 23.12.). Vorschlag, welche Angaben ein Tipp erfassen könnte: [EINBAU-MESSFEHLER.md](forschung/messfehler/EINBAU-MESSFEHLER.md) | Entscheid zum Vorschlag; Regel: Abnahme A25 |
+| Fehlt für ein Urteil mit Literaturwert nur eine Angabe, kennt die Fachlogik sie (`reliable.literatureMissing`); angezeigt wird sie noch nicht (Abnahme A25, M2 und M11) | Sitzung Entwicklung |
+| Literaturwert Vertikalsprung (Reichhöhe), 0,97 cm, männlich, 16 bis 18 Jahre, Rugby: vorbereitet auf `cloud/b-messfehler-wert`, nicht menschlich fachgeprüft, nicht eingebaut | Freigabe des Betreibers (Frage am 23.12., 13 Uhr) |
+| Messfehler für Sit-and-Reach, Schulter, Sprunggelenk und Countermovement Jump: nicht übernommen, Felder fehlen ([Liste](forschung/messfehler/EINBAU-MESSFEHLER.md)) | Schemaänderung nach Fassung 55 |
 | Vergleich mit Anforderungen einer Organisation: Der Schalter erscheint erst, wenn welche hinterlegt sind; heute gibt es keine | Betreiber (Festlegung «keine Dienststandards») |
 | Countermovement Jump: Literaturwert gilt für das Mittel der Versuche, die App nimmt den besten. 400 m Schwimmen: Bahnlänge wird nicht erfasst. Beide ohne Literaturgrenze | Entscheid zur Erfassung |
 | Ableseschritt je Test ist der Eingabeschritt, keine geprüfte Ablesegenauigkeit | Nachlesen an der Quelle |
@@ -778,8 +851,20 @@ Trainer «Heute» gleichzeitig mit dem Startpaket an: Englisch 3,65 → 3,23 s, 
 - Französisch (und die übrigen Fremdsprachen): vor dem ersten Bild sind rund 635 KB
   nötig, das sind bei 1,6 Mbit allein 3,2 s. Weg nur über ein kleineres Startpaket oder
   darüber, die Kataloginhalte nach dem ersten Bild nachzutragen (Namen kurz englisch).
-- Trainer: wartet auf das 116-KB-Zusatzwörterbuch. Weg: die rund 90 Schlüssel von «Heute»
-  ins Hauptwörterbuch (6 KiB) und das React-Aufdecken von 0,3 s vermeiden.
-- Startpaket hat rund 12 KiB Luft. Vorschlag: `referenceBase/*.generated.ts` (rund 175 KiB)
-  nachladen, braucht eine asynchrone Bewertung; `demoSeed.ts` (10 KiB) erst im Demo-Modus,
-  braucht einen asynchronen Demo-Start. Beides ist nicht umgesetzt.
+- Vorschlag für mehr Luft im Startpaket, nicht umgesetzt: `referenceBase/*.generated.ts`
+  und `staende` (rund 175 KiB) nachladen. Aufwand etwa ein bis zwei Arbeitstage:
+  `references.ts`, `referencesBase.ts`, `referencesArchive.ts` und alle Bewertungsstellen
+  müssen mit «noch nicht geladen» umgehen, ohne eine Bewertung falsch zu zeigen.
+  Erst nach dem Referenzen-Zweig.
+- `theme-init.js` blockiert bei Hänger den Start (Frage zur Sicherheitskopfzeile liegt beim Betreiber).
+- **Umfangssprung: behoben und unabhängig geprüft** (65a59489): Wochen ohne Eintrag zählen nicht mehr als 0, Fehlwarnungen in der Simulation 5 bis 7 statt 43 %. Restlücke: Fehlen in einer Woche einzelne Läufe, kann weiter falsch gewarnt werden (bei 20 % fehlenden Läufen in 42 % der simulierten Fälle).
+
+## Folgebesuch mit Service Worker (23.12.)
+
+Gemessen wie in `docs/sprint/REGRESSION-2212.md` (CPU 4x, 150 ms, neue Seite im selben
+Kontext), hier Median aus 7 bis 15: Trainer vor der Aufteilung 750, 27db9475 792,
+jetzt 709 ms. Athlet (Demo) vorher 685 und 746, jetzt 725 und 769 ms; mit eigenem
+Bestand vorher 578 bis 699, jetzt 574 ms. Ursache beim Trainer: Die Teile kommen in
+Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
+aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
+für Athleten (643 → 810) liessen sich so nicht nachstellen.

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { planMode } from '@/domain/planMode'
+import { openPlan } from '@/domain/selfMadePlan'
 import { loadExtra } from '@/i18n'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { isSupabaseConfigured } from '@/lib/supabase/client'
@@ -26,7 +27,8 @@ export function useCalendarFeedRefresh(): void {
     window.addEventListener(CALENDAR_FEED_CHANGED, bump)
     return () => window.removeEventListener(CALENDAR_FEED_CHANGED, bump)
   }, [])
-  const block = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' ? null : trainingBlocks.find((b) => b.status === 'active') ?? null
+  // Ohne Plan-Schalter zählen nur selbst erstellte Pläne (`domain/selfMadePlan.ts`).
+  const block = openPlan(trainingBlocks.find((b) => b.status === 'active') ?? null, planMode(import.meta.env?.VITE_TRAINING_PLAN))
 
   useEffect(() => {
     if (!active || mode === 'demo' || !isSupabaseConfigured() || !hasStoredSession()) return

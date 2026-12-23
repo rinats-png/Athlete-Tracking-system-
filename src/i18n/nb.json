@@ -472,6 +472,8 @@
     "run_economy_score": "Løpsøkonomi (tilnærming)",
     "css_speed_m_s": "Kritisk svømmehastighet",
     "css_pace_s_100m": "CSS-tempo per 100 m",
+    "thresholdPaceS100": "Terskelfart per 100 m",
+    "strokeLengthM": "Taklengde",
     "total_time_s": "Total tid",
     "run_total_s": "Total løpstid",
     "station_total_s": "Total stasjonstid",
@@ -523,7 +525,6 @@
     "race_station_change": "Minste endring per stasjon",
     "press10RmKg": "Press 10RM",
     "rsi": "Reaktiv styrkeindeks (RSI)",
-    "reps": "Repetisjoner",
     "durationSeconds": "Tid",
     "peakForceN": "Toppkraft",
     "reboundHeightCm": "Hopphøyde",
@@ -744,6 +745,7 @@
       "no_reference": "Det finnes ingen robust referanse for denne testen. Verdien forblir sammenlignbar med deg selv.",
       "anchor_only": "Kilden oppgir bare ett ankerpunkt, ingen fordeling — det viser en avstand, ikke et nivå.",
       "median_only": "Kilden oppgir bare gruppens median, ingen spredning — det viser en avstand, ikke et nivå.",
+      "source_band": "Kilden bruker sine egne bånd. KYDON regner dem ikke om til et nivå.",
       "orientation_only": "Kildens protokoll eller gruppe passer ikke helt til målingen din. Sammenligningen vises derfor bare til orientering, med en merknad om forskjellen — den gir ikke et nivå.",
       "small_sample": "Sammenligningsgruppen har bare 30 til 49 personer. Derfor vises bare gruppens midtverdi som grov orientering; et nivå eller en rangering ville ikke vært pålitelig med så få personer.",
       "field_only": "Det sammenlignes bare med personer som har deltatt i konkurranser, ikke med alle som trener. Derfor står sammenligningen med konkurransefeltet her, men ikke noe nivå.",
@@ -789,6 +791,7 @@
     "axisNoRatingShort": "ingen referanse",
     "axisUnmeasured": "ikke målt ennå",
     "strengths": "Dine styrker",
+    "unrated": "Målte akser uten nivå: {{count}}. De tilgjengelige sammenligningsverdiene er ikke tilstrekkelige; hvert resultat oppgir årsaken.",
     "noStrengths": "Styrker krever minst tre målte akser.",
     "potential": "Største potensial",
     "potentialBody": "Diagnostikken så langt viser størst rom for forbedring her.",
@@ -804,7 +807,7 @@
     "why": "Hvorfor?",
     "reasons": {
       "never_measured": "Denne testen mangler fortsatt i profilen.",
-      "overdue": "Siste måling er eldre enn det satte intervallet.",
+      "overdue": "Den siste målingen er eldre enn intervallet: din innstilling, ellers KYDONs standardverdi.",
       "feeds_weak_axis": "Testen inngår i aksen med størst udekket informasjonsbehov.",
       "questionable_last": "Siste resultat står med forbehold.",
       "reference": "Det finnes en referanse for deg — verdien kan vurderes.",
@@ -982,6 +985,7 @@
     "step3Hint": "Først etter dette skrives noe.",
     "willImport": "{{count}} verdier importeres.",
     "willSkip": "{{count}} rader utelates — vanligvis mangler datoen, eller raden inneholder ikke noe tall.",
+    "outside": "Ikke overført fordi verdien ligger utenfor testens grenser, eller datoen ligger i fremtiden: {{count}}",
     "needDate": "Uten datokolonne kan ingenting importeres: en måling uten tidspunkt har ingen historikk.",
     "day": "Dato",
     "value": "Verdi",
@@ -1124,7 +1128,7 @@
   },
   "lever": {
     "title": "Kravgap",
-    "intro": "Der åtte uker gir mest: kravet i disiplinen din mot din målte profil, akse for akse.",
+    "intro": "Kravet i disiplinen din mot din målte profil, akse for akse.",
     "requirement": "Krav",
     "yours": "Du",
     "open": "åpent",
@@ -1132,11 +1136,12 @@
     "evidence_one": "fra {{count}} måling",
     "evidence_other": "fra {{count}} målinger",
     "noDiscipline": "Uten valgt disiplin finnes det ikke noe krav å lese profilen mot. Velg én i profilen din.",
-    "tooFew": "Så snart én akse i disiplinen din er dekket, viser dette hvor tiden hører hjemme.",
+    "unrated": "Målt, men uten nivå:",
+    "tooFew": "Så snart én akse i disiplinen din er dekket, vises sammenligningen her.",
     "unmeasured": "Ikke målt ennå — den største ukjente, ikke et funn:",
     "pending": "KYDON har ennå ingen måleverdi for dette:",
     "unweighted": "Metriske akser uten kravnivå, derfor ikke rangert:",
-    "where": "Appen sier hvor tiden hører hjemme. Hva du gjør der, er ditt valg — sammen med treneren din.",
+    "where": "Hva som følger av det, er ditt valg — sammen med treneren din.",
     "all": "Full rangering",
     "method": "Hevstang = disiplinens kravnivå (0–1, en standard i denne appen, ikke en litteraturverdi) × handlingsrom (100 − persentil). «Åpent» betyr: krav fra {{req}} og persentil under {{score}}."
   },
@@ -1731,6 +1736,7 @@
       "title": "Største målbare gap",
       "body": "I den nåværende profilen ligger denne aksen på persentil {{score}}, ved høyt krav i disiplinen. Et målbart gap er ingen årsak til konkurranseprestasjonen.",
       "none": "I den nåværende profilen ligger ingen akse med høyt krav under referansens midtpunkt.",
+      "unknown": "Kan ikke fastslås ennå.",
       "open": "Til prestasjonsprofilen"
     },
     "session": {
@@ -1782,6 +1788,7 @@
       "retest": {
         "chip": "Tid for ny test",
         "sub": "Sist målt {{date}} · intervall {{days}} dager",
+        "subDefault": "Sist målt {{date}} · intervall {{days}} dager (KYDONs standardverdi)",
         "go": "Mål på nytt"
       },
       "state": {
@@ -2044,7 +2051,10 @@
     "unnamed": "Uten navn"
   },
   "coachDash": {
-    "title": "Trenerområde"
+    "title": "Trenerområde",
+    "emptyBody": "Trykk på «Legg til utøver» i trenerområdet. Et navn er nok.",
+    "emptyTitle": "Ingen utøvere ennå",
+    "name": "Navn"
   },
   "lib": {
     "minutes": "{{n}} min",
@@ -2202,5 +2212,132 @@
       "tournament": "Konkurransedagsplanlegger for kampsport: mat og væske mellom kampene."
     },
     "title": "Nytt i KYDON:"
+  },
+  "aiConsent": {
+    "accept": "Gi samtykke og formuler",
+    "age": "Jeg er minst 16 år.",
+    "decline": "Ikke nå",
+    "failed": "Samtykket kunne ikke lagres. Det krever tilkobling og en konto. Ingenting ble sendt.",
+    "grantButton": "Gi samtykke …",
+    "more": "Mer i personvernerklæringen",
+    "point": {
+      "label": "Tekster fra språkmodellen er merket som det. Modellen omformulerer bare: den vurderer ingenting, stiller ingen diagnose og tar ingen treningsbeslutning.",
+      "notSent": "Hva som ikke sendes: navnet ditt, e-postadressen din, notater, dagbok og annen fritekst, data fra helselaget og identifikatorer for kontoen din.",
+      "voluntary": "Frivillig: uten samtykke fungerer KYDON fullt ut – svarene vises da som faste tekster. Rettsgrunnlaget er samtykket ditt (art. 6 nr. 1 bokstav a GDPR).",
+      "what": "Hva som sendes: bare faktaene i dette svaret – faste nøkkelord og tall, for eksempel «endring +3,2 %, terskel 2,8 %». Språkmodellen formulerer en tekst av dem. KYDON kontrollerer hvert tall og viser ellers det faste svaret.",
+      "who": "Mottaker: Anthropic (språkmodellen Claude) som databehandler. Behandlingen kan skje i USA; overføringen bygger på standard personvernbestemmelser. Leverandøren bruker ikke dataene til å trene modellene sine. KYDON lagrer verken fakta eller tekst – bare hvor ofte du har brukt funksjonen denne måneden, og dette samtykket."
+    },
+    "settingTitle": "Tekster fra språkmodellen",
+    "state": {
+      "granted": "Samtykke gitt. Ved trykk sendes fakta til Anthropic for å formuleres.",
+      "unset": "Ikke samtykke. Ingenting sendes.",
+      "withdrawn": "Trukket tilbake. Ingenting sendes lenger."
+    },
+    "title": "Samtykke: la en språkmodell formulere tekster",
+    "withdraw": "Du kan når som helst trekke tilbake samtykket i profilen din under «Data», med virkning for fremtiden.",
+    "withdrawButton": "Trekk tilbake samtykke",
+    "withdrawnLocal": "På denne enheten gjelder tilbaketrekkingen med en gang. Serveren får den så snart det er tilkobling."
+  },
+  "coachToday": {
+    "actions": {
+      "report": "Grupperapport",
+      "review": "Gå gjennom utøvere",
+      "testDay": "Planlegg testdag",
+      "title": "Hurtigtilgang"
+    },
+    "checkins": {
+      "count": "{{done}} av {{total}} utøvere",
+      "dev": {
+        "energy": "Energi lavere enn de 28 dagene før",
+        "soreness": "Muskelsårhet høyere enn de 28 dagene før",
+        "stress": "Stress høyere enn de 28 dagene før"
+      },
+      "none": "Ingen innsjekker denne uken ennå.",
+      "noneFlagged": "Ingen avviker fra sin egen baseline.",
+      "note": "Beskriver bare avviket fra utøverens egen baseline (siste 3 dager mot de 28 før). Selvvurdering, ikke en måling, ingen årsak.",
+      "title": "Innsjekker denne uken",
+      "values": "Snitt {{recent}} i stedet for {{baseline}}"
+    },
+    "copilot": {
+      "copied": "Kopiert",
+      "copy": "Kopier",
+      "draft": {
+        "declining": "Hei {{name}}, jeg ser en fallende utvikling i de siste målingene dine. La oss se på dataene sammen.",
+        "no_assessment": "Hei {{name}}, det finnes ingen måling av deg ennå. Når passer en første økt?",
+        "overdue": "Hei {{name}}, din neste måling har vært aktuell i {{days}} dager. Passer en time denne uken?",
+        "thin_data": "Hei {{name}}, for en pålitelig vurdering mangler det flere målinger. Skal vi planlegge en økt?"
+      },
+      "draftsTitle": "Meldingsutkast",
+      "noName": "Utøver",
+      "none": "Ingen utkast nødvendig.",
+      "priority_one": "Se først på {{count}} utøver.",
+      "priority_other": "Se først på {{count}} utøvere.",
+      "status": "{{current}} oppdatert, {{review}} å se på, {{overdue}} forfalt, av {{total}} utøvere.",
+      "sub": "KYDON skriver utkast, du sender dem selv.",
+      "testDay": "Neste testdag: {{title}} den {{on}} med {{athletes}} utøvere.",
+      "title": "Oppsummering og utkast"
+    },
+    "eyebrow": "Lagoversikt",
+    "matrix": {
+      "noData": "ingen data",
+      "open": "Åpne varmekartet",
+      "sub": "Persentil per akse, mørkere betyr høyere",
+      "title": "Lagets varmekart"
+    },
+    "pattern": {
+      "body": "For {{open}} av {{covered}} utøvere ligger «{{axis}}» under kravet for disiplinen. Det er en observasjon om gruppen, ikke en årsak.",
+      "none": "Ingen mønster: ingen akse der minst 4 utøvere og halvparten av de vurderte ligger under kravet.",
+      "title": "Mønster i laget",
+      "unknown": "Kan ikke fastslås ennå."
+    },
+    "priority": {
+      "all": "Alle utøvere",
+      "flagged_one": "{{count}} merket",
+      "flagged_other": "{{count}} merket",
+      "none": "Ingen trenger datagjennomgang denne uken.",
+      "title": "Se først"
+    },
+    "reason": {
+      "declining_one": "Utvikling faller: {{test}}",
+      "declining_other": "Utvikling faller i {{count}} tester",
+      "no_assessment": "Ingen måling ennå",
+      "overdue": "Måling forfalt",
+      "overdueDays": "Måling forfalt for {{days}} dager siden",
+      "thin_data": "Datagrunnlaget er fortsatt tynt"
+    },
+    "status": {
+      "athletes_one": "{{count}} utøver",
+      "athletes_other": "{{count}} utøvere",
+      "current": "Oppdatert",
+      "note": "De tre gruppene beskriver bare dataene: når siste måling ble gjort og om en utvikling eller datagrunnlaget bør sjekkes. De er ingen vurdering av en person.",
+      "overdue": "Forfalt",
+      "review": "Bør sjekkes",
+      "title": "Lagstatus"
+    },
+    "testDay": {
+      "body": "{{athletes}} utøvere · {{stations}} stasjoner",
+      "none": "Ingen testdag planlagt.",
+      "open": "Åpne testdagen",
+      "title": "Neste testdag"
+    },
+    "title": "I dag",
+    "week": "Uke {{from}} til {{to}}"
+  },
+  "phrase": {
+    "button": "Formuler som tekst",
+    "note": "Formulert av en språkmodell. Alle tall kommer fra fakta og er kontrollert.",
+    "reason": {
+      "disabled": "Omformulering er ikke slått på.",
+      "failed": "Det gikk ikke. Det faste svaret blir stående.",
+      "limit_reached": "De 30 omformuleringene denne måneden er brukt opp. Det faste svaret blir stående.",
+      "no_consent": "Uten samtykket ditt sendes ingenting til språkmodellen. Det faste svaret blir stående.",
+      "not_entitled": "Omformulering hører til Pro. Det faste svaret blir stående.",
+      "rejected": "Teksten besto ikke tallkontrollen og vises ikke. Det faste svaret blir stående.",
+      "unavailable": "Det krever en konto og tilkobling. Det faste svaret blir stående."
+    },
+    "usage": "{{used}} av {{limit}} kall denne måneden."
+  },
+  "testDay": {
+    "plural": "Testdager"
   }
 }

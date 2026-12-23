@@ -47,7 +47,7 @@ test('erste Messung: Ausgangswert und Vorschlag zur Wiederholung, kein Vergleich
   const block = await open(page, series(JUMP, [40]))
   await expect(block).toHaveAttribute('data-stage', 'first')
   await expect(block.getByTestId('development-baseline')).toContainText('40')
-  await expect(block.getByTestId('development-retest')).toContainText(/nach etwa \d+ Tagen/)
+  await expect(block.getByTestId('development-retest')).toContainText('Miss später noch einmal')
   await expect(block.getByRole('link', { name: 'Wiederholung planen' })).toHaveAttribute('href', `/verlauf/erinnerungen?test=${JUMP}`)
   await expect(block.getByTestId('self-comparison')).toHaveCount(0)
   await expect(block.getByTestId('development-best')).toHaveCount(0)
@@ -150,18 +150,10 @@ test('von null aus steht nur die Differenz, keine Prozentangabe', async ({ page 
   expect(await block.innerText()).not.toMatch(/%/)
 })
 
-test('Literaturwert: nur für die Gruppe der Quelle, mit Quelle, Gruppe und Vorbehalt', async ({ page }) => {
-  const rs = series('ift_30_15', [18, 18, 19.5])
-  const block = await open(page, rs, { birthDate: '2006-06-01', disciplineId: 'football' })
-  await expect(block.getByTestId('development-comparison')).toHaveAttribute('data-verdict', 'better')
-  const source = block.getByTestId('development-literature')
-  await expect(source).toContainText('20 männliche Hochschul-Fussballer')
-  await expect(source).toContainText('kleine Gruppe')
-  await expect(source.getByRole('link')).toHaveAttribute('href', 'https://doi.org/10.3389/fphys.2025.1668250')
-
-  const other = await open(page, rs, { birthDate: '2006-06-01', disciplineId: 'football', sex: 'female' })
-  await expect(other.getByTestId('development-comparison')).toHaveAttribute('data-verdict', 'unknown_error')
-  await expect(other.getByTestId('development-literature')).toHaveCount(0)
+test('Literaturwert: ohne Angabe von Verfahren und Ausführung kein Urteil, auch in der Gruppe der Quelle', async ({ page }) => {
+  const block = await open(page, series('ift_30_15', [18, 18, 19.5]), { birthDate: '2006-06-01', disciplineId: 'football' })
+  await expect(block.getByTestId('development-comparison')).toHaveAttribute('data-verdict', 'unknown_error')
+  await expect(block.getByTestId('development-literature')).toHaveCount(0)
 })
 
 test('320 px, acht Sprachen: kein Überlauf, kein Schlüssel, jede Stufe übersetzt', async ({ page }) => {
@@ -175,9 +167,10 @@ test('320 px, acht Sprachen: kein Überlauf, kein Schlüssel, jede Stufe überse
     for (const id of ['m0', 'm1', 'm2', 'm4']) {
       await page.goto(`/ergebnis/${id}`, { waitUntil: 'domcontentloaded' })
       const block = page.getByTestId('development')
-      await expect(block.getByRole('heading', { name: texts.title }), `${lang} ${id}`).toBeVisible()
+      await expect(block.getByRole('heading', { name: texts.title }), `${lang} ${id}`).toBeVisible({ timeout: 15_000 })
       for (const radio of await block.getByRole('radio').all()) {
         await radio.click()
+        await expect(radio, `${lang} ${id}`).toHaveAttribute('aria-checked', 'true')
         expect(await block.innerText(), `${lang} ${id}`).not.toMatch(/development\.|change\.|result\.|\{\{/)
         expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${lang} ${id}`).toBeLessThanOrEqual(0)
       }

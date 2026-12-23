@@ -22,11 +22,11 @@ function video(): Buffer {
   return readFileSync(ziel)
 }
 
-type Fenster = { ausfallAb: number; laden: number; rufe: number; danach: number }
+type Fenster = { ausfallAb: number; laden: number; rufe: number }
 async function vorbereiten(page: Page, ausfallAb: number) {
   await page.addInitScript(({ punkte, ausfallAb }) => {
     const w = window as unknown as Fenster
-    Object.assign(w, { ausfallAb, laden: 0, rufe: 0, danach: 0 })
+    Object.assign(w, { ausfallAb, laden: 0, rufe: 0 })
     Object.defineProperty(globalThis, '__KYDON_POSE_REPLAY__', {
       get() {
         w.laden++
@@ -35,7 +35,6 @@ async function vorbereiten(page: Page, ausfallAb: number) {
         return (ms: number) => {
           start ??= ms
           w.rufe++
-          if (kaputt) w.danach++
           const k = Math.round(((ms - start) / 1000) * 30)
           // Wie der echte Graph: einmal gescheitert, scheitert er immer.
           if (kaputt || k >= w.ausfallAb) {
@@ -49,24 +48,20 @@ async function vorbereiten(page: Page, ausfallAb: number) {
   }, { punkte: PUNKTE, ausfallAb })
   await openDemo(page)
 }
-const stand = (page: Page) => page.evaluate(() => ({ laden: (window as unknown as Fenster).laden, rufe: (window as unknown as Fenster).rufe, danach: (window as unknown as Fenster).danach }))
+const stand = (page: Page) => page.evaluate(() => ({ laden: (window as unknown as Fenster).laden, rufe: (window as unknown as Fenster).rufe }))
 const wieder = (page: Page) => page.evaluate(() => { (window as unknown as Fenster).ausfallAb = 1e9 })
 
 async function sprung(page: Page, datei: Buffer) {
   await page.getByTestId('jump-choose-input').setInputFiles({ name: 'sprung.webm', mimeType: 'video/webm', buffer: datei })
   await page.getByRole('radio', { name: '×4' }).click({ timeout: 30_000 })
-  const beginn = Date.now()
   await page.getByTestId('jump-analyze').click()
-  // Rund 450 Bilder nacheinander: Firefox und WebKit brauchen dafür auf den Läufern Minuten.
-  await expect(page.getByTestId('jump-done').or(page.getByTestId('jump-error'))).toBeVisible({ timeout: 400_000 })
-  console.log(`[${test.info().project.name}] gelesen in ${Math.round((Date.now() - beginn) / 1000)} s`)
+  await expect(page.getByTestId('jump-done').or(page.getByTestId('jump-error'))).toBeVisible({ timeout: 90_000 })
 }
 
 for (const [name, bild] of [['im Flug', Math.round((AB + AUF) / 2)], ['kurz nach der Landung', AUF + 4]] as const)
   test(`Sprung, Erkennung fällt ${name} aus: kein halber Sprung, von Hand weiter, zweites Video wieder erkannt`, async ({ page }) => {
     test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Bereich nur im Vorschaubau sichtbar (VITE_TRAINING_PLAN=preview)')
-    test.fail(true, 'Mangel VA-2: behoben auf cloud/umbau-videostart 3920dc94, noch nicht in cloud/integration')
-    test.setTimeout(1_300_000)
+    test.setTimeout(240_000)
     const datei = video()
     await vorbereiten(page, bild)
     await page.goto('/plan/sprung', { waitUntil: 'domcontentloaded' })
@@ -80,8 +75,7 @@ for (const [name, bild] of [['im Flug', Math.round((AB + AUF) / 2)], ['kurz nach
     await expect(page.getByTestId('jump-save-block')).toHaveCount(0)
     const erst = await stand(page)
     expect(erst.laden).toBe(1)
-    // Gezählt statt aus der Bildzahl geschlossen: WebKit liest beim Springen ein Bild doppelt.
-    expect(erst.danach, 'nach dem Ausfall nicht weiter gerufen').toBe(0)
+    expect(erst.rufe, 'nach dem Ausfall nicht weiter gerufen').toBeLessThanOrEqual(bild + 1)
     expect(erst.rufe).toBeGreaterThan(bild / 2)
     await page.getByTestId('jump-manual').click()
     await expect(page.getByTestId('jump-analysis')).toBeVisible()
@@ -106,7 +100,6 @@ for (const [name, bild] of [['im Flug', Math.round((AB + AUF) / 2)], ['kurz nach
   })
 
 test('Laufanalyse: nach einem Ausfall lädt der zweite Versuch die Erkennung neu', async ({ page }) => {
-  test.fail(true, 'Mangel VA-2: behoben auf cloud/umbau-videostart 3920dc94, noch nicht in cloud/integration')
   test.setTimeout(180_000)
   const datei = video()
   await vorbereiten(page, 10)

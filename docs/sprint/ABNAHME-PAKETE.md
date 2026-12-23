@@ -339,7 +339,7 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | K-020, 021 | Vergleichswerte exzentrische Adduktion mit Regel für die schwächere Seite | Datenlücke, niemandem zugeteilt |
 | K-023 | Sprintzeiten aus Andrašić 2021 mit sichtbarem Widerspruch in n | Forschung, nach Freigabe der Reihenfolge |
 | K-024 | 10-km-Tabelle Männer (Brasilien) | Datenlücke, niemandem zugeteilt |
-| K-029 | 30 s gerade Schläge als eigener Test neben den 60 s | Produktlücke, niemandem zugeteilt |
+| K-029 | 30 s gerade Schläge als eigener Test neben den 60 s | gebaut als `straight_punches_30s`, ohne Vergleichswerte; nicht abgenommen |
 | K-044, 045 | Oberfläche und Speicherort für den Wiedereinstieg | wartet auf Betreiber, rechtliche Prüfung und Fachperson |
 
 ### Mängel und Nachstellen

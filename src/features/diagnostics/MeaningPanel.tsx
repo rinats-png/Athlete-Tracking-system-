@@ -1,3 +1,4 @@
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -33,6 +34,7 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
         rating,
         results: data.results,
         locale,
+        context: ratingContextOf(profile),
         nextInput: {
           disciplineId: profile.disciplineId,
           additionalDisciplineIds: profile.additionalDisciplineIds,
@@ -42,7 +44,8 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
           reminderIntervalDays: profile.reminderIntervalDays,
           results: data.results,
         },
-      }),
+        // Ohne jede Vergleichsgruppe nennt der Ergebnisbildschirm den Grund schon einmal.
+      }).filter((line) => rating.comparison || (line.key !== 'noReference' && line.key !== 'noLevel')),
     [result, rating, data.results, locale, profile],
   )
 

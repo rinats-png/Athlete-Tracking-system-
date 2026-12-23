@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUp, Minus } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ConfidencePanel } from './ConfidencePanel'
 import { CoveragePanel } from './CoveragePanel'
+import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { InsightsPanel } from './InsightsPanel'
 import { FlagList } from './FlagList'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -19,8 +20,9 @@ import {
 import { coverageByDimension } from '@/domain/benchmark'
 import { flagsFor, largestRegression } from '@/domain/flags'
 import { buildInsights } from '@/domain/insights'
+import { adviceMode } from '@/lib/adviceMode'
 import { radarProfile } from '@/lib/scoring'
-import { axisLabel } from '@/data/profileAxes'
+import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { formatDate, formatNumber } from '@/lib/format'
 import { DirectionNote } from '@/features/shared/DirectionNote'
@@ -58,11 +60,14 @@ export function AnalysisDeepDive() {
   const balance = useMemo(() => performanceBalance(axes), [axes])
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const insights = useMemo(
-    () => buildInsights(axes, data.results, data.assessments, data.profile),
+    () => buildInsights(axes, data.results, data.assessments, data.profile, new Date(), adviceMode()),
     [axes, data.results, data.assessments, data.profile],
   )
-  const comparisons = useMemo(() => baselineComparisons(data.results), [data.results])
-  const regression = useMemo(() => largestRegression(data.results), [data.results])
+  // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
+  const unmeasured = balance.unmeasured.filter((id) => !isPendingAxis(id))
+  const balanceUnrated = unratedAxesBlocking(axes, 2)
+  const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
+  const regression = useMemo(() => largestRegression(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
 
   const completed = useMemo(
     () =>
@@ -90,7 +95,7 @@ export function AnalysisDeepDive() {
           <PanelHeader title={t('analysis.balance')} note={t('analysis.balanceHint')} />
           <div className="px-4 py-4">
             {balance.balance == null ? (
-              <p className="text-[13px] text-ink-secondary">{t('analysis.balanceTooFew')}</p>
+              <p className="text-[13px] text-ink-secondary" data-testid="balance-empty">{balanceUnrated > 0 ? t('overview.unrated', { count: balanceUnrated }) : t('analysis.balanceTooFew')}</p>
             ) : (
               <>
                 <div className="flex items-baseline gap-2">
@@ -125,10 +130,10 @@ export function AnalysisDeepDive() {
                 </dl>
               </>
             )}
-            {balance.unmeasured.length > 0 && (
+            {unmeasured.length > 0 && (
               <p className="mt-4 border-t border-line pt-3 text-[12px] leading-relaxed text-ink-muted">
                 {t('analysis.unmeasuredNote', {
-                  axes: balance.unmeasured.map((d) => axisLabel(d, t, locale)).join(', '),
+                  axes: unmeasured.map((d) => axisLabel(d, t, locale)).join(', '),
                 })}
               </p>
             )}
@@ -159,7 +164,7 @@ export function AnalysisDeepDive() {
       )}
 
       <div className="mt-4">
-        <InsightsPanel report={insights} locale={locale} />
+        <InsightsPanel report={insights} unrated={unratedAxesBlocking(axes, MIN_AXES_FOR_SCORE)} locale={locale} />
       </div>
 
       <Panel className="mt-4">
@@ -217,7 +222,7 @@ export function AnalysisDeepDive() {
                         <TrendBadge trend={trend} />
                         <FlagList
                           slug={row.testSlug}
-                          flags={flagsFor(row.current, data.results, data.profile)}
+                          flags={flagsFor(row.current, data.results, data.profile, ratingContextOf(data.profile))}
                           className="mt-1"
                         />
                       </td>

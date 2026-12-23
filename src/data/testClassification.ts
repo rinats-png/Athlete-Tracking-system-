@@ -266,6 +266,13 @@ export const TEST_CLASSIFICATION: Record<string, TestClassification> = {
     dimensionMetrics: { strength_endurance: 'reps', power: 'reps' },
     direction: 'higher_is_better',
   },
+  straight_punches_30s: {
+    category: 'conditioning',
+    dimension: 'strength_endurance',
+    // Nur Ausdauer: Die Zahl der Schläge sagt nichts über ihre Kraft.
+    dimensionMetrics: { strength_endurance: 'reps' },
+    direction: 'higher_is_better',
+  },
   punch_test_60s: {
     category: 'conditioning',
     dimension: 'strength_endurance',
@@ -389,7 +396,8 @@ export const TEST_CLASSIFICATION: Record<string, TestClassification> = {
   swim_incremental: {
     category: 'endurance',
     dimension: 'endurance',
-    dimensionMetrics: { endurance: 'thresholdPaceS100', strength_endurance: 'strokeLengthM' },
+    // Die Zuglänge trägt keine Achse: Ohne festes Tempo ist länger nicht besser.
+    dimensionMetrics: { endurance: 'thresholdPaceS100' },
     direction: 'lower_is_better',
   },
   hyrox_simulation: {

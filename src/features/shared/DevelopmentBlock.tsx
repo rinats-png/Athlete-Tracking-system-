@@ -7,10 +7,9 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { getTest } from '@/data/testCatalog'
 import { gapKey } from '@/domain/meaning'
 import { assessPerformance, type ComparisonKey, type ComparisonOption, type PerformanceAssessment } from '@/domain/performanceAssessment'
-import { intervalFor } from '@/domain/reminders'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { DirectionNote } from '@/features/shared/DirectionNote'
-import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
+import { ratingContextOf } from '@/features/shared/profileContext'
 import { useLocale } from '@/features/shared/useLocale'
 import { pick } from '@/i18n/pick'
 import { formatDate } from '@/lib/format'
@@ -28,7 +27,7 @@ const TONE = { better: 'text-good', worse: 'text-critical', within_noise: 'text-
  * wohin die Reihe zeigt und wo der Wert gegenüber anderen steht — vier
  * getrennte Aussagen.
  */
-export function DevelopmentBlock({ results, result, chart = true, className }: { results: StoredResult[]; result: StoredResult; /** Kurve ab der dritten Messung; aus, wo schon eine steht. */ chart?: boolean; className?: string }) {
+export function DevelopmentBlock({ results, result, chart = true, hideReference = false, className }: { results: StoredResult[]; result: StoredResult; /** Kurve ab der dritten Messung; aus, wo schon eine steht. */ chart?: boolean; /** Ohne jede Vergleichsgruppe steht der Grund schon daneben. */ hideReference?: boolean; className?: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, coachMaxAge } = useAppData()
@@ -39,7 +38,7 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
   const slug = result.testSlug
   const test = getTest(slug)
   const offered = a.comparisons.filter((c) => c.available)
-  const missing = a.comparisons.filter((c) => !c.available)
+  const missing = a.comparisons.filter((c) => !c.available && !(hideReference && c.reason === 'no_reference'))
   const main = a.reliable.comparedTo
   const selected = offered.find((c) => c.key === picked) ?? offered.find((c) => c.key === main) ?? offered[0] ?? null
   const dated = (value: number, at: string) => `${formatDifference(slug, value, locale, { near: value, signed: false })} · ${formatDate(at, locale)}`
@@ -55,14 +54,18 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
       {a.stage === 'first' && (
         <div className="mt-2 space-y-1.5 text-[13px] leading-relaxed">
           <p data-testid="development-baseline">{t('development.first', { value: formatResultValue(result, locale), date: formatDate(result.performedAt, locale) })}</p>
-          <p className="text-ink-secondary" data-testid="development-retest">
-            {t('development.retest', { days: intervalFor(slug, reminderSettingsOf(data.profile)) })}{' '}
-            <Link to={`/verlauf/erinnerungen?test=${slug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">
-              {t('result.planRetest')}
-            </Link>
-          </p>
         </div>
       )}
+
+      {/* Wann wieder messen gehört zu jeder Messung, nicht nur zur ersten. */}
+      <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="development-retest">
+        {data.profile.reminderIntervalDays[slug] == null
+          ? t('development.retest')
+          : t('development.retestOwn', { days: data.profile.reminderIntervalDays[slug] })}{' '}
+        <Link to={`/verlauf/erinnerungen?test=${slug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">
+          {t('result.planRetest')}
+        </Link>
+      </p>
 
       {offered.length > 1 && (
         <div className="mt-3">
@@ -81,6 +84,13 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
         <div className="mt-3" aria-live="polite" data-testid="development-comparison" data-key={selected.key} data-verdict={selected.verdict ?? 'none'}>
           {selected.personal ? <OwnComparison a={a} option={selected} result={result} /> : <OtherComparison option={selected} />}
         </div>
+      )}
+
+      {/* Warum der veröffentlichte Messfehler noch kein Urteil trägt. Nur eine Auskunft, keine Aufforderung. */}
+      {a.reliable.literatureMissing.length > 0 && (
+        <p className="mt-2 text-[12px] leading-relaxed text-ink-muted" data-testid="literature-missing">
+          {t('development.literatureMissing', { list: a.reliable.literatureMissing.map((gap) => t(`development.literatureGap.${gap}`)).join(', ') })}
+        </p>
       )}
 
       {a.best && (

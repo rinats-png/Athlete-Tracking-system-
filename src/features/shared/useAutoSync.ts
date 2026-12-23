@@ -5,7 +5,6 @@ import { hasStoredSession, onSessionLost, sessionLost } from '@/lib/supabase/ses
 import { onUnsentChange, readUnsent } from '@/lib/store/unsent'
 import { onSyncPreferenceChange, syncEnabled } from '@/lib/supabase/syncPreference'
 import { onSyncStateChange, readSyncOwner, readSyncState } from '@/lib/supabase/syncState'
-import { planMode } from '@/domain/planMode'
 
 /**
  * Der automatische Abgleich.
@@ -148,7 +147,7 @@ export function useAutoSync(): SyncAttention {
   )
 
   // Nach einem Abgleich können zwei Pläne laufen: das entscheidet ein Mensch.
-  const plansOpen = planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off' && (store.athletes.find((a) => a.id === store.activeAthleteId)?.trainingBlocks.filter((b) => b.status === 'active').length ?? 0) > 1
+  const plansOpen = (store.athletes.find((a) => a.id === store.activeAthleteId)?.trainingBlocks.filter((b) => b.status === 'active').length ?? 0) > 1
   if (lost && enabled && mode !== 'demo') return 'signedOut'
   return (active ? attention : null) ?? (unsent ? 'unsent' : null) ?? (plansOpen ? 'plans' : null)
 }

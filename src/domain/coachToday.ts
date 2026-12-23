@@ -1,5 +1,5 @@
 import { athleteRows, type AthleteRow, type AttentionReason } from '@/domain/coach'
-import { groupHeatmap, type HeatmapCell, type HeatmapColumn } from '@/domain/groupHeatmap'
+import { patternKnown, unratedColumns, groupHeatmap, type HeatmapCell, type HeatmapColumn } from '@/domain/groupHeatmap'
 import type { StoredAthlete, StoredTestDay } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 
@@ -31,6 +31,8 @@ export interface PriorityAthlete {
   reason: AttentionReason
   /** Tage seit dem fälligen Termin, nur bei `overdue`. */
   daysOverdue: number | null
+  /** Die fallenden Tests, nur bei `declining`. */
+  declining?: string[]
 }
 
 export interface TodayMatrix {
@@ -63,6 +65,10 @@ export interface CoachToday {
   priority: PriorityAthlete[]
   matrix: TodayMatrix | null
   pattern: TodayPattern | null
+  /** Gemessene Achsen der Gruppe, solange niemand eingestuft ist: der Grund für ein fehlendes Muster. */
+  patternUnrated: number
+  /** Falsch, solange niemand aktuell eingestuft ist: dann gibt es zu einem Muster keine Aussage. */
+  patternKnown: boolean
   testDay: UpcomingTestDay | null
 }
 
@@ -104,7 +110,7 @@ export function coachToday(athletes: StoredAthlete[], testDays: StoredTestDay[],
     .map((r) => {
       const reason = REASON_RANK.find((x) => r.attention.includes(x)) ?? r.attention[0]
       const overdueBy = reason === 'overdue' && r.nextAssessmentOn ? Math.max(0, Math.round(dayNumber(today) - dayNumber(r.nextAssessmentOn))) : null
-      return { id: r.id, name: r.name, reason, daysOverdue: overdueBy, count: r.attention.length }
+      return { id: r.id, name: r.name, reason, daysOverdue: overdueBy, count: r.attention.length, ...(reason === 'declining' && { declining: r.declining }) }
     })
     .sort((a, b) => b.count - a.count || REASON_RANK.indexOf(a.reason) - REASON_RANK.indexOf(b.reason) || a.name.localeCompare(b.name))
     .slice(0, PRIORITY_LIMIT)
@@ -135,5 +141,5 @@ export function coachToday(athletes: StoredAthlete[], testDays: StoredTestDay[],
     ? { id: next.id, title: next.title, plannedOn: next.plannedOn, athletes: next.athleteIds.length, stations: next.testSlugs.length, firstTestSlug: next.testSlugs[0] ?? null }
     : null
 
-  return { week: weekOf(asOf), status, priority, matrix, pattern, testDay }
+  return { week: weekOf(asOf), status, priority, matrix, pattern, patternUnrated: group ? unratedColumns(group) : 0, patternKnown: group != null && patternKnown(group), testDay }
 }

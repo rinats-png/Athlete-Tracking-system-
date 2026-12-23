@@ -50,7 +50,7 @@ test.describe('Der Satz zum Wert', () => {
     await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
     await page.waitForURL('**/ergebnis/**')
 
-    await expect(page.getByText(/keine publizierte Vergleichsgruppe/)).toBeVisible()
+    await expect(page.getByTestId('result-comparison')).toContainText('keine belastbare Referenz')
   })
 
   test('der nächste Schritt ist eine Messung, kein Training', async ({ page }) => {

@@ -109,6 +109,9 @@ export function valueIssues(test: TestDefinition, fieldKey: string, value: numbe
   return !field || value == null || !Number.isFinite(value) ? [] : checkRange(field, value)
 }
 
+/** Ein gültiger Tag, der nicht in der Zukunft liegt. */
+export const isPastDay = (day: string): boolean => isDay(day) && day <= localDay()
+
 /** Regeln über mehrere Felder; gelten im Einzeltest wie im Gruppentest. */
 export function crossIssues(values: Record<string, number | null | undefined>): ValidationIssue[] {
   // Eine Sekunde Flug je Sprung hiesse gut 1,2 m Sprunghöhe im Mittel einer ganzen Serie: Ablesefehler.

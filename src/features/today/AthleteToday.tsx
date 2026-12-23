@@ -5,7 +5,9 @@ import { ArrowDown, ArrowUp, ChevronRight, Clock, Flag, Gauge, Target, TrendingU
 import { Disclosure, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
-import { catchUpOccurrences, occurrences, openOccurrencesOn } from '@/domain/trainingBlock'
+import { catchUpOccurrences, occurrences, openOccurrencesOn, shownBlock } from '@/domain/trainingBlock'
+import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
+import { PlanLockedNotice } from '@/features/plan/PlanLockedNotice'
 import { sessionThumbImage } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { DirectionNote } from '@/features/shared/DirectionNote'
@@ -50,13 +52,15 @@ const quickFallback = (className: string) => <div className={`${className} h-[10
  * trainieren ist.
  */
 export function AthleteToday() {
-  const { data } = useAppData()
+  const { data, trainingBlocks } = useAppData()
+  const locked = lockedPlan(trainingBlocks.find((b) => b.status === 'active') ?? shownBlock(trainingBlocks), planMode(import.meta.env?.VITE_TRAINING_PLAN))
   if (!data.results.some((r) => r.score != null))
     return (
       <>
         {/* Vor der H1 der Übersicht: der Kartentitel ist hier keine Überschrift. */}
         <div className="mb-5">
           <MeasureCard titleAs="p" />
+          {locked && <div className="mt-3"><PlanLockedNotice block={locked} /></div>}
         </div>
         <OverviewScreen />
         <Suspense fallback={quickFallback('mt-5')}>
@@ -93,7 +97,7 @@ function MeasureCard({ titleAs }: { titleAs?: 'h2' | 'p' }) {
   } else if (focus.kind === 'retest') {
     to = `/tests/${focus.due.slug}`
     title = testName(focus.due.slug)
-    sub = t('athleteToday.measure.retest.sub', { date: formatDate(focus.due.lastPerformedAt, locale), days: focus.due.intervalDays })
+    sub = t(data.profile.reminderIntervalDays[focus.due.slug] == null ? 'athleteToday.measure.retest.subDefault' : 'athleteToday.measure.retest.sub', { date: formatDate(focus.due.lastPerformedAt, locale), days: focus.due.intervalDays })
     go = t('athleteToday.measure.retest.go')
     slug = focus.due.slug
   } else if (focus.kind === 'state') {
@@ -143,7 +147,10 @@ function TodayWithData() {
 
   // Der Plan des Tages (aktiver Block): heute offen, zuletzt verpasst, als Nächstes.
   const day = localDay()
-  const block = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' ? null : trainingBlocks.find((b) => b.status === 'active') ?? null
+  const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+  const active = trainingBlocks.find((b) => b.status === 'active') ?? null
+  const block = openPlan(active, mode)
+  const locked = lockedPlan(active ?? shownBlock(trainingBlocks), mode)
   const plan = useMemo(() => {
     if (!block) return null
     const open = openOccurrencesOn(block, day)[0] ?? null
@@ -281,13 +288,14 @@ function TodayWithData() {
             title={today.gap ? axisLabel(today.gap.axisId, t, locale) : t('athleteToday.gap.title')}
             sub={today.gap ? `${t('athleteToday.gap.title')} · ${t('look.today.percentile', { score: Math.round(today.gap.score ?? 0) })}` : t('athleteToday.gap.title')}
           >
-            <p className="max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">{today.gap ? t('athleteToday.gap.body', { score: Math.round(today.gap.score ?? 0) }) : t('athleteToday.gap.none')}</p>
+            <p className="max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">{today.gap ? t('athleteToday.gap.body', { score: Math.round(today.gap.score ?? 0) }) : t(today.anyRated ? 'athleteToday.gap.none' : today.unrated > 0 ? 'overview.unrated' : 'athleteToday.gap.unknown', { count: today.unrated })}</p>
             <Link to="/performance" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.gap.open')}</Link>
           </Disclosure>
         </RowGroup>
 
         {/* Ab hier Training: die Einheit des Tages als Fokuskarte. */}
         <div data-testid="today-session" className="md:col-span-2">
+          {locked && <PlanLockedNotice block={locked} />}
           {plan?.open ? (
             <TodayFocus
               testId="today-start"
