@@ -10,6 +10,10 @@
  "abnahme": "Gegenprüfung, menschliche Rechtsprüfung offen",
  "angelegt": "2026-12-23T17:52Z",
  "seit": "2026-12-23T17:55Z",
- "aktiv": "2026-12-23T17:55Z",
- "uebergaben": 1
+ "aktiv": "2026-12-23T18:11Z",
+ "uebergaben": 1,
+ "verdichtungen": 0,
+ "ergebnis": "Gebaut und betroffene Fälle grün; wartet auf Gegenprüfung",
+ "gleich": 0,
+ "commit": "98706272"
 }
