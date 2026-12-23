@@ -7,6 +7,18 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 23.12., 01:30 — Nachtlauf
+
+Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen». Nichts davon ist abgenommen.
+
+| Offen | Wartet auf |
+|---|---|
+| Wechsel der App-Fassung im offenen Fenster: behoben auf `cloud/umbau-fassungswechsel`, muss vor der ersten Auslieferung hinein | Fremdprüfung |
+| Trainer-Start 4,6 s, Französisch 4,7 s, Englisch 3,7 s (Ziel 3,2 s); nur rund 12 KiB Luft im Startpaket | Sitzung Training |
+| Firefox: angefangene Einheit fehlt womöglich nach dem Neuladen (2 Fälle), dazu 6 weitere ungeklärte Fälle; Betrieb ohne Netz in Firefox und WebKit nicht nachgewiesen | zweiter Browserlauf |
+| Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
+| Feld «Ruhetag» mit einem Tipp? Ohne Angabe gilt ein Tag als Lücke in der Wochenlast | Betreiber |
+
 ## Stand 22.12. — Trainingslog «mehr als 5 in Reserve»
 
 - Grenze: Eine ältere App-Fassung behält den Satz, schreibt das Feld `rirOver5` beim Speichern aber nicht zurück. Der Satz zählt dann wieder wie ohne Angabe.
@@ -62,6 +74,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Rolle «Beides»: Trägt das eigene Profil einen Namen, erscheint es im Trainerbereich wie ein Athlet; ohne Namen fehlt es dort überall. Soll es auch mit Namen nie als Athlet zählen? Empfehlung: ja | Betreiber (Grundsatz) |
 | Zur Kenntnis: Nach Auftrag 07 («alle anderen Werkzeuge bleiben zugänglich») werden in «off» Übungsliste, selbst erstellte Pläne samt Kalender und Tagesansicht geöffnet; Pläne aus KYDON-Regeln, Programme und Steigerungsvorschläge bleiben gesperrt. Im Bau bei der Sitzung Wissenschaft 1 | Entwicklung, Betreiber zur Kenntnis |
 | Schlittenrechner (Methode Nr. 12): vergleicht beladene mit freien Sprintzeiten; die eigene Quellenprüfung untersagt genau das. Bis zu einer Entscheidung bleibt er draussen. Empfehlung: weglassen | Betreiber (Grundsatz) |
+| Haftungstext (`disclaimer`, Auswertung und Bericht) endet mit «Die hinterlegten Referenzwerte sind vorläufige Platzhalter und noch nicht gegen eine publizierte Normstichprobe abgeglichen.» Das ist überholt: alle aktiven Einträge haben eine Studie. Vorschlag: «Referenzwerte sind eine Vergleichsgrundlage und kein physiologischer Grenzwert; wo keine publizierte Referenz vorliegt, steht das an der Zeile.» | Betreiber (Rechtstext) |
 | Formelregister (rund 100 Texte in Profil, Bericht, Sportmodul) ist nur deutsch. Übersetzung in 7 Sprachen als eigenes Paket, sobald die Referenzen übernommen sind | Entwicklung |
 | Website: Der Abschnitt Brustgurte nennt den Polar H10 noch «Empfohlen». Die App tut das nicht mehr, weil KYDON keinen Gurt geprüft hat. Fertiger Text in 8 Sprachen liegt auf `cloud/s-schwellen-bau-4` (Ordner `landing/`). Übernehmen? | Betreiber (Website) |
 | Einwilligung auf einem Gerät, Widerruf auf einem anderen ohne Netz, Reihenfolge nicht feststellbar: Gebaut wird die vorsichtige Fassung (nichts löschen, nichts senden, einmal nachfragen). Einverstanden? | Betreiber |
@@ -687,3 +700,17 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 - Gegengelesen, nicht abgenommen; die letzte Drop-Jump-Korrektur im Gruppentest ist noch nicht gegengelesen.
 - Gruppentest mit sehr vielen Feldern (Hyrox, 16 je Person): bei 250 Personen 39–209 ms je Eingabe, auf dem Telefon nicht gemessen; «Pflichtfeld» erscheint sofort an allen übrigen Feldern.
 - Eigene Pläne: bei 3 Sätzen gibt es keinen ganzen Satz mehr dazu (wäre +33 %).
+
+## Ladezeit nach der Teilung des Startpakets (22.12.)
+
+Startseite und Diagnostik liegen wieder im Startpaket, ihre Texte im Hauptwörterbuch;
+Wörterbücher anderer Sprachen werden gleichzeitig geholt, Leistenziele im Leerlauf.
+Gemessen (CPU 4x, 150 ms, 1,6 Mbit, ohne Service Worker, Median aus 5), Kaltstart
+vor der Teilung / jetzt: Deutsch 3,12 / 3,12 s, Englisch 3,61 / 3,65 s,
+Französisch 5,16 / 4,67 s. /plan jetzt rund 0,37 s (vor der Teilung 1,0 s),
+/diagnostik 0,11 bis 0,16 s.
+
+**Offen:** Trainerstart 4,6 s (Stand vor dieser Änderung ebenso): «Heute» und das
+Zusatzwörterbuch werden erst nach dem Startpaket angefordert. Englisch und
+Französisch liegen über 3,2 s. Das Startpaket hat nur noch rund 12 KiB Luft bis
+1500 KiB. Nicht auf einem echten Telefon gemessen.

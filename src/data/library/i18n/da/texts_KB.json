@@ -32,8 +32,6 @@
 "15ka15v": "Tempo frem for kontrol, armen vakler/afviger fra lodret, skulderen hænger passivt i leddet, springe trin over.",
 "baup5k": "Primært: rotatormanchet/deltoideus (isometrisk-dynamisk), hele overkroppen (rul, bro, udfald). Sekundært: gluteus, hoftebøjere, quadriceps, underarme.",
 "1b2fy0y": "Skulderstabilitet under belastning (roterende), mobilitet (hofte, brysthvirvelsøjle), koordination/helkropsmotorik, isometrisk styrke i overgangene.",
-"1rlayus": "Kampsport (BJJ/judo – teknik til at rejse sig fra gulvet!), tactical (rejse sig under belastning), kettlebellsport, svømning (robuste skuldre), motionsidræt/genoptræning, holdsport (generel atletik).",
-"du2swt": "TGU er på én gang en mobilitets-, stabilitets- og motorisk læringsøvelse: den gennemløber alle overgange fra liggende til stående med en fastholdt byrde over hovedet og styrker rotatormanchetten i alle vinkler. For gulvkæmpere er rejse-sig-sekvensen direkte sportsspecifik (teknisk rejsning fra guarden); for alle andre er den et diagnose- og korrektionsværktøj for asymmetrier og skulder-/hofteunderskud.",
 "1ks376i": "KB holdes med begge hænder om håndtagets sider foran brystet (hornene).",
 "3jeul9": "Dyb squat, albuerne rører knæenes inderside, overkroppen oprejst.",
 "1eup3fd": "Pres op, KB forbliver tæt på kroppen.",
@@ -69,7 +67,6 @@
 "10qd77c": "Primært: underarme/grebsstyrke, trapezius (isometrisk), overkrop (anti-lateralfleksion). Sekundært: ben (gang under belastning), baller, lægge.",
 "x3b8vc": "Grebsstyrke/-udholdenhed, stivhed i overkroppen under belastning, gangstabilitet, helkrops-styrkeudholdenhed.",
 "1r2fddt": "Strongman (konkurrencedisciplin), tactical (transport af byrder!), kampsport (grebsstyrke), HYROX (farmers carry-station), rugby, CrossFit, robusthed i hverdagen.",
-"r3xzgn": "Farmers walk er den mest specifikke øvelse for transport af byrder: den træner grebsudholdenhed, isometri i øvre ryg/trapezius og stivhed i overkroppen under aksial belastning under gang – præcis kravene ved at bære udstyr, sårede eller vægte. Litteratur om byrdebæring anbefaler samtidig styrke-udholdenhedstræning inkl. bæremønstre for at øge præstationen og forebygge skader i tactical-området (Orr et al., IJERPH).",
 "l4m92h": "Stå på ét ben, KB i den modsatte hånd (kontralateralt).",
 "18eys1m": "Hoftehængsel: det frie ben strækkes bagud, KB glider ned langs standbenet, ryggen neutral, bækkenet forbliver lige.",
 "1fukukl": "Ned til udstrækning af hamstrings, derefter hoftestrækning tilbage.",
@@ -77,8 +74,11 @@
 "1sh7fyr": "Bækkenrotation (tab af udstrækning), overkroppen drejer mod KB-siden, for hurtig bevægelse uden kontrol.",
 "bmmr44": "Primært: hamstrings, gluteus (standben, unilateralt). Sekundært: stabilisatorer i fod/ankel, overkrop (anti-rotation), lænd.",
 "1qh3tf9": "Unilateral hinge-styrke, balance/proprioception, hamstringstyrke i strakt position, anti-rotation.",
-"1y7ukc9": "Løb (styrke i standbenet!), holdsport, skisport, kampsport, atletik, cykling (supplement), tæt på genoptræning.",
-"1ouv47m": "Den etbenede hinge-variant rammer standbenets mekanik i løb: hamstring-/gluteusstyrke i strakt position plus anti-rotation i bækkenet mod en ensidig belastning. Den lukker hullet mellem bilateral styrketræning og etbenet sportsspecificitet og er samtidig en balancetest (sammenligning af siderne) til skadesforebyggelse hos løbere.",
 "wbtrux": "Swinget træner den eksplosive hoftestrækning i hinge-mønstret med høj gentagelsesfrekvens – broen mellem eksplosiv styrke og styrkeudholdenhed i den bageste kæde. 12 minutters kontinuerlige swings giver ~87 % HRmax / 65 % VO2max – en metabolisk intensitet, der er tilstrækkelig for den aerobe form (Farrar et al., J Strength Cond Res / PubMed); højintensive KB-protokoller (15:15 snatch) øgede VO2max hos kvindelige fodboldspillere med ~6 % (Falatic et al., J Strength Cond Res).",
-"2njybv": "KB snatch er den mest krævende ballistiske kettlebelløvelse: den kombinerer hofteeksplosion med etarmet stabilisering over hovedet ved høj hastighed og udgør i snatch-testen et validt mål for styrkeudholdenhed. 15:15-MVO2-snatch-protokollen er en af de få KB-interventioner med dokumenteret VO2max-effekt hos atleter (Falatic et al., J Strength Cond Res)."
+"2njybv": "KB snatch er den mest krævende ballistiske kettlebelløvelse: den kombinerer hofteeksplosion med etarmet stabilisering over hovedet ved høj hastighed og udgør i snatch-testen et validt mål for styrkeudholdenhed. 15:15-MVO2-snatch-protokollen er en af de få KB-interventioner med dokumenteret VO2max-effekt hos atleter (Falatic et al., J Strength Cond Res).",
+"klutlh": "Kampsport (BJJ/judo – teknik til at rejse sig fra gulvet!), tactical (rejse sig under belastning), kettlebellsport, svømning, motionsidræt, holdsport (generel fysisk træning).",
+"1tsjnfq": "TGU er på én gang en mobilitets-, stabilitets- og motorisk læringsøvelse: den gennemløber alle overgange fra liggende til stående med en fastholdt byrde over hovedet og styrker rotatormanchetten i alle vinkler. For gulvkæmpere er rejse-sig-sekvensen direkte sportsspecifik (teknisk rejsning fra guarden); for alle andre viser den ved sammenligning af siderne, hvilken side der har sværest ved det.",
+"1np5shu": "Farmers walk er den mest specifikke øvelse for transport af byrder: den træner grebsudholdenhed, isometri i øvre ryg/trapezius og stivhed i overkroppen under aksial belastning under gang – præcis kravene ved at bære udstyr, sårede eller vægte. Litteratur om byrdebæring anbefaler samtidig styrke-udholdenhedstræning inkl. bæremønstre for at øge præstationen i tactical-området (Orr et al., IJERPH).",
+"1jwmu25": "Løb (styrke i standbenet!), holdsport, skisport, kampsport, atletik, cykling (supplement).",
+"1bdom29": "Den etbenede hinge-variant rammer standbenets mekanik i løb: hamstring-/gluteusstyrke i strakt position plus anti-rotation i bækkenet mod en ensidig belastning. Den lukker hullet mellem bilateral styrketræning og etbenet sportsspecificitet og viser samtidig balancen i sammenligning af siderne."
 }

@@ -182,7 +182,7 @@ export function AssessmentCreateScreen() {
     const checked = selected.includes(test.slug)
     const why = disciplineId ? additionReason(disciplineId, test.slug) : null
     // Sichtbar ist der erste Satz; der Rest der Begründung steht hinter dem ⓘ.
-    const [lead, rest] = splitLead(why ?? pick(test.summary, locale))
+    const [lead, rest] = splitLead(pick(why ?? test.summary, locale))
     return (
       <li key={test.slug} className="flex items-start gap-2 border-t border-line pr-[18px] first:border-t-0">
         <label className="flex min-w-0 flex-1 cursor-pointer gap-3 py-3 pl-[18px]">
