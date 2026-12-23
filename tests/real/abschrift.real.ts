@@ -236,7 +236,7 @@ test.describe('alte App-Fassung daneben', () => {
     await schichtAbgleichen(eins, phrase)
     await starten(eins)
     const nachher = await liest(k)
-    festhalten('s7', { alte, nachher })
+    festhalten('s7', { alte: alte?.werte, nachher: nachher?.werte, neu: await befunde(eins), alt: await befunde(zwei) })
     expect(alte?.werte, 'Ausgangslage: die alte App lässt ihn stehen').toEqual([48, 52])
     expect(nachher?.werte).toEqual([52])
   })

@@ -153,7 +153,7 @@ test.describe('alte App-Fassung daneben', () => {
   }
 
   test('E6 die alte App widerruft und lässt die Freigabe stehen: das neue Gerät zieht sie zurück, sobald es abgleicht', async ({ browser }) => {
-    const { trainer } = await trainerMitSchluessel(browser, 'e6-tr')
+    const { trainer, liest } = await trainerMitSchluessel(browser, 'e6-tr')
     const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'e6')
     // Beide waren alt und abgeglichen; jetzt wird eines aktualisiert, wie nach einer Auslieferung.
     await aktualisieren(eins)
@@ -167,7 +167,34 @@ test.describe('alte App-Fassung daneben', () => {
     const alte = zahl(k)
     await schichtAbgleichen(eins, phrase)
     await starten(eins)
-    festhalten('e6', { alte, ende: zahl(k) })
+    festhalten('e6', {
+      alte,
+      ende: zahl(k),
+      trainerLiest: await liest(),
+      neu: { befunde: await befunde(eins), erlaubt: await laborErlaubt(eins) },
+      alt: { befunde: await befunde(zwei), erlaubt: await laborErlaubt(zwei) },
+    })
+    expect(zahl(k)).toBe(0)
+  })
+
+  test('E6b wie E6, aber die alte App hat nach der Freigabe schon einmal abgeglichen: ihr Widerruf kommt an, die Freigabe endet', async ({ browser }) => {
+    const { trainer, liest } = await trainerMitSchluessel(browser, 'e6b-tr')
+    const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'e6b')
+    await aktualisieren(eins)
+    await eins.page.goto('/', { waitUntil: 'domcontentloaded' })
+    await eins.page.waitForTimeout(1_000)
+    await verknuepfen(trainer, k)
+    await freigeben(eins, k)
+    await schichtAbgleichen(zwei, phrase)
+    zwei.netz = true
+    await laborWiderrufen(zwei)
+    await schichtAbgleichen(zwei, phrase)
+    const alte = zahl(k)
+    await schichtAbgleichen(eins, phrase)
+    await starten(eins)
+    const neu = { befunde: await befunde(eins), erlaubt: await laborErlaubt(eins) }
+    festhalten('e6b', { alte, ende: zahl(k), trainerLiest: await liest(), neu })
+    expect(neu).toEqual({ befunde: [], erlaubt: false })
     expect(zahl(k)).toBe(0)
   })
 
@@ -204,7 +231,7 @@ test.describe('alte App-Fassung daneben', () => {
   })
 
   test('E8 die alte App, deren Uhr 1 h nachgeht, widerruft und willigt neu ein: die alte Freigabe bleibt nicht stehen', async ({ browser }) => {
-    const { trainer } = await trainerMitSchluessel(browser, 'e8-tr')
+    const { trainer, liest } = await trainerMitSchluessel(browser, 'e8-tr')
     const { k, eins: alt, phrase } = await einGeraet(browser, 'e8', { uhrMs: -STUNDE })
     const neues = await neu(browser, 'Gerät mit neuer App')
     await aktualisieren(neues)
@@ -219,7 +246,7 @@ test.describe('alte App-Fassung daneben', () => {
     const vorher = zahl(k)
     await schichtAbgleichen(neues, phrase)
     await starten(neues)
-    festhalten('e8', { vorher, ende: zahl(k), einwilligung: (await aktiver(neues)).health.consents })
+    festhalten('e8', { vorher, ende: zahl(k), trainerLiest: await liest(), alt: { befunde: await befunde(alt), erlaubt: await laborErlaubt(alt) }, neu: { befunde: await befunde(neues), erlaubt: await laborErlaubt(neues) }, einwilligung: (await aktiver(neues)).health.consents })
     expect(vorher, 'Ausgangslage: die alte App lässt sie stehen').toBe(1)
     expect(zahl(k)).toBe(0)
   })

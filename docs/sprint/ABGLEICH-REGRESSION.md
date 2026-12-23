@@ -179,7 +179,7 @@ Kennung mit Absicht 365 Tage (`docs/sicherheit.md`). Ungeprüft: das Beenden ein
 | Fall | Ergebnis | Bedeutung |
 |---|---|---|
 | E7, G14, G14b | grün (1 Lauf) | das neue Gerät verliert nichts und schickt nichts ungefragt |
-| E6, E8, S7 | rot (1 Lauf) | die alte App schickt den Widerruf oder die Löschung nie; das neue Gerät kann es nicht wissen |
+| E6, E8, S7 | rot (2 von 2) | die alte App schickt den Widerruf oder die Löschung nie; das neue Gerät kann es nicht wissen |
 | A2 | grün (2 Läufe) | Widerruf mit nachgehender Uhr, dann aktualisiert: er gilt, auch auf dem Server |
 | **A1** | **rot (2 von 2)** | Befund in der alten App gelöscht, dann aktualisiert: **er kommt zurück** |
 | **A3** | **rot (2 von 2)** | in der alten App widerrufen, während ein neues Gerät freigab, dann aktualisiert: **Befunde und Einwilligung kommen zurück**, die Freigabe bleibt |
@@ -187,15 +187,22 @@ Kennung mit Absicht 365 Tage (`docs/sicherheit.md`). Ungeprüft: das Beenden ein
 
 Was ein Mensch erlebt, der die alte und die neue App nebeneinander nutzt:
 
-- **E6:** Er widerruft in der alten App, dort sind die Laborwerte weg und der Abgleich meldet sich fertig;
-  auf dem neuen Gerät stehen sie weiter, die Einwilligung gilt dort noch, und der Trainer liest weiter mit.
+- **E6:** Das neue Gerät hat freigegeben, das alte hat seither nicht abgeglichen. Er widerruft im alten: dort
+  sind die Laborwerte weg, der Abgleich meldet sich fertig, und die Einwilligung steht wieder auf erteilt. Auf
+  dem neuen Gerät stehen die Werte weiter, und der Trainer liest weiter mit.
 - **E8:** Geht die Uhr des alten Geräts nach und er widerruft und willigt dort neu ein, erfährt kein anderes
-  Gerät davon: die Freigabe von vor dem Widerruf läuft weiter, obwohl er sie für beendet halten darf.
+  Gerät davon: die Werte stehen auf dem neuen Gerät weiter, und der Trainer liest weiter über die Freigabe
+  von vor dem Widerruf.
 - **S7:** Er löscht in der alten App einen einzelnen Befund, dort ist er weg; auf dem neuen Gerät und beim
-  Trainer steht er weiter, ohne Hinweis auf einem der Geräte.
+  Trainer steht er weiter. Das braucht keine besondere Lage, es trifft jede einzelne Löschung nach dem ersten
+  Abgleich.
 
-In allen drei Fällen hilft nur, auf dem neuen Gerät selbst zu widerrufen oder zu löschen. Eine Änderung der
-neuen App allein behebt sie nicht, solange die alte Fassung weiterläuft.
+Gegenprobe **E6b**, grün (1 Lauf): Hat das alte Gerät nach der Freigabe schon einmal abgeglichen und die Uhr
+stimmt, kommt sein Widerruf an, die Werte gehen auf dem neuen Gerät und die Freigabe endet. Ein Widerruf in
+der alten App ist also nicht immer wirkungslos, einzelne Löschungen sind es.
+
+In den drei roten Fällen hilft nur, auf dem neuen Gerät selbst zu widerrufen oder zu löschen. Die neue App
+allein kann das nicht beheben, solange die alte Fassung weiterläuft.
 
 Ursache in der alten Fassung, an den entschlüsselten Serverzeilen nachgesehen: ihr Abgleich holt nur, was
 seit dem letzten Lauf neu ist, und sucht nur darin nach Gelöschtem. Eine einzeln gelöschte Zeile findet er
