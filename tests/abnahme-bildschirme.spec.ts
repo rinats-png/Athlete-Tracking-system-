@@ -7,6 +7,7 @@ import { deriveMetrics } from '../src/lib/metrics/derive'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
 import { resetState } from './helpers'
+import { netz } from './ohneNetz'
 
 /** Unabhängige Abnahme A18, B12 und B15 bis B22: was am Bildschirm steht. Erfundene Personen und Werte. */
 type Angaben = { values?: Record<string, number>; metrics?: Record<string, number>; method?: string | null; version?: string | null }
@@ -88,56 +89,128 @@ test('B12: in 8 Sprachen keine der vier Punktzahlen an Ergebnis und Bericht', as
 
 /** Fünf Vergleiche mit abweichendem Ablauf, aus der Nachricht der Bewertungs-Sitzung und den Quellen, nicht aus dem Code. */
 const ABWEICHEND = { pull_up_max_reps: /Balken/, vertical_jump_reach: /Armschwung/, judogi_chin_up_reps: /Ellbogen/, shuttle_5x5m: /Zeitmessung/, seated_med_ball_throw: /zwei Versuchen/ }
+async function ladeAbweichend(page: Page, slug: string, locale = 'de') {
+  const e = REFERENCES.find((r) => r.testSlug === slug)!
+  const q = (e.requires ?? {}) as { values?: Record<string, number>; methods?: string[]; protocolVersions?: string[]; performanceLevels?: string[] }
+  const alter = Math.floor((e.ageMin + Math.min(e.ageMax, 60)) / 2)
+  const mitte = (e.median ?? e.mean ?? 10) as number
+  const rs = [0, 1].map((i) => {
+    const r = mess(slug, i, 1, { values: { ...q.values, [TEST_BY_SLUG.get(slug)!.primaryMetric]: mitte * (1.05 + i / 50) }, method: q.methods?.[0] ?? null, version: q.protocolVersions?.[0] ?? null })
+    return { ...r, sex: e.sex, ageYears: alter } as StoredResult
+  })
+  await lade(page, rs, { sex: e.sex === 'all' ? 'male' : e.sex, birthDate: `${2026 - alter}-01-15`, disciplineId: e.disciplineIds?.[0] ?? 'mma', performanceLevel: q.performanceLevels?.[0] ?? null }, { locale })
+  return e
+}
 for (const [slug, hinweis] of Object.entries(ABWEICHEND))
   test(`Abweichender Ablauf (${slug}): Wo der Vergleich steht, steht die Einzelheit daneben`, async ({ page }) => {
     test.setTimeout(150_000)
-    const e = REFERENCES.find((r) => r.testSlug === slug)!
-    const q = (e.requires ?? {}) as Record<string, never> & { values?: Record<string, number>; methods?: string[]; protocolVersions?: string[]; performanceLevels?: string[] }
-    const alter = Math.floor((e.ageMin + Math.min(e.ageMax, 60)) / 2)
-    const mitte = (e.median ?? e.mean ?? 10) as number
-    const rs = [0, 1].map((i) => {
-      const r = mess(slug, i, 1, { values: { ...q.values, [TEST_BY_SLUG.get(slug)!.primaryMetric]: mitte * (1.05 + i / 50) }, method: q.methods?.[0] ?? null, version: q.protocolVersions?.[0] ?? null })
-      return { ...r, sex: e.sex, ageYears: alter } as StoredResult
-    })
-    await lade(page, rs, { sex: e.sex === 'all' ? 'male' : e.sex, birthDate: `${2026 - alter}-01-15`, disciplineId: e.disciplineIds?.[0] ?? 'mma', performanceLevel: q.performanceLevels?.[0] ?? null })
+    const e = await ladeAbweichend(page, slug)
     const mit: string[] = [], ohne: string[] = []
     for (const pfad of [`/ergebnis/${slug}-1`, `/tests/${slug}/details`, `/tests/${slug}`, `/verlauf/test/${slug}`, ...SEITEN]) {
       const s = await text(page, pfad)
       // Ein Vergleich ist eine Zahl zur Gruppe; Bericht und Einseiter nennen nur ihren Namen und «—».
-      if (!s.includes(e.cohortLabel.de) || !/% gegenüber|(über|unter)? ?Perzentil \d|(Median|Mittel|Mittelwert)( der Gruppe)?:? \d/.test(s)) continue
-      ;(hinweis.test(s) ? mit : ohne).push(pfad)
+      const details = pfad.endsWith('/details')
+      if (!s.includes(e.cohortLabel.de) || (!details && !/% gegenüber|(über|unter)? ?Perzentil \d|(Median|Mittel|Mittelwert)( der Gruppe)?:? \d/.test(s))) continue
+      // Die Zeile selbst, nicht das Stichwort: Es steht bei manchen auch in der Protokollnotiz.
+      const zeilen = await page.getByTestId('protocol-deviation').allInnerTexts()
+      ;(zeilen.some((z) => hinweis.test(z)) ? mit : ohne).push(pfad)
     }
     expect(mit, 'Der Vergleich muss überhaupt erscheinen').toEqual(expect.arrayContaining([`/ergebnis/${slug}-1`, `/tests/${slug}/details`]))
     expect(ohne).toEqual([])
   })
 
-test('B13, B15 bis B22: Bestandsaufnahme über alle Tests', async ({ page }) => {
-  test.setTimeout(600_000)
+test('Abweichender Ablauf: Hinweiszeile in 8 Sprachen übersetzt, bei 320 px ganz lesbar, hell und dunkel, ohne Netz', async ({ page, context }) => {
+  test.setTimeout(240_000)
+  await page.setViewportSize({ width: 320, height: 700 })
+  for (const slug of Object.keys(ABWEICHEND)) {
+    const texte = new Set<string>()
+    for (const locale of APP_LOCALES) for (const thema of ['light', 'dark']) {
+      await ladeAbweichend(page, slug, locale)
+      await page.evaluate((t) => localStorage.setItem('kydon.theme', t), thema)
+      await page.goto(`/ergebnis/${slug}-1`, { waitUntil: 'load' })
+      const zeile = page.getByTestId('protocol-deviation').first()
+      await expect(zeile, `${slug} ${locale}`).toBeVisible()
+      const m = await zeile.evaluate((n) => {
+        const r = n.getBoundingClientRect()
+        return { text: (n as HTMLElement).innerText, links: r.left, rechts: r.right, breit: document.documentElement.scrollWidth, abgeschnitten: n.scrollWidth > n.clientWidth + 1 && getComputedStyle(n).overflow !== 'visible' }
+      })
+      expect(m.text, `${slug} ${locale}`).not.toMatch(/evaluation\.|\{\{/)
+      expect([m.links >= 0, m.rechts <= 320, m.breit <= 320, m.abgeschnitten], `${slug} ${locale} ${thema}`).toEqual([true, true, true, false])
+      texte.add(m.text)
+    }
+    expect(texte.size, slug).toBe(APP_LOCALES.length)
+  }
+  // Ohne Netz: Seite war einmal offen, danach ist der Server weg.
+  await ladeAbweichend(page, 'pull_up_max_reps')
+  await page.goto('/ergebnis/pull_up_max_reps-1', { waitUntil: 'load' })
+  if (test.info().project.name !== 'webkit') {
+    await page.evaluate(() => navigator.serviceWorker?.ready.then(() => new Promise((r) => setTimeout(r, 1500))))
+    await netz(context, false)
+    await page.reload({ waitUntil: 'load' })
+    await expect(page.getByTestId('protocol-deviation').first()).toBeVisible()
+    await netz(context, true)
+  }
+})
+
+/** Jeder Test des Katalogs mit einer und mit fünf Messungen am Ergebnisbildschirm. */
+async function reihe(page: Page, i: 0 | 4, pruefe: (slug: string, text: string, m: { wert: string; vergleich: string; wdh: boolean }) => void) {
   const slugs = TEST_CATALOG.map((t) => t.slug)
-  await lade(page, slugs.flatMap((s) => [0, 1, 2, 3, 4].map((i) => mess(s, i, 1 + i / 30))))
-  const fehlt: Record<string, string[]> = { wert: [], bedeutung: [], entwicklung: [], vergleich: [], ziel: [], naechstes: [], wiederholung1: [], wiederholung5: [], zuverlaessig: [] }
-  const skala: string[] = [], mehrfach: string[] = []
-  await page.goto('/ergebnis/cooper_12min-0', { waitUntil: 'load' })
-  for (const s of slugs) for (const i of [0, 4]) {
+  await lade(page, slugs.flatMap((s) => (i === 0 ? [0] : [0, 1, 2, 3, 4]).map((k) => mess(s, k, 1 + k / 30))))
+  await page.goto(`/ergebnis/cooper_12min-${i}`, { waitUntil: 'load' })
+  for (const s of slugs) {
     await page.evaluate((p) => { history.pushState({}, '', p); dispatchEvent(new PopStateEvent('popstate')) }, `/ergebnis/${s}-${i}`)
     await expect(page.locator('main h1')).toHaveText(TEST_BY_SLUG.get(s)!.name.de!)
     const x = await page.locator('main').evaluate((m) => ({
-      alles: (m as HTMLElement).innerText, vergleich: m.querySelector('[data-testid=result-comparison]')?.textContent ?? '', wert: m.querySelector('p.readout')?.textContent ?? '',
-      wdh: m.querySelector('[data-testid=development-retest]') != null, meta: [...m.querySelectorAll('*')].map((n) => (n as HTMLElement).textContent ?? '').join(' ').slice(0, 1),
+      text: (m as HTMLElement).innerText, vergleich: m.querySelector('[data-testid=result-comparison]')?.textContent ?? '', wert: m.querySelector('p.readout')?.textContent ?? '', wdh: m.querySelector('[data-testid=development-retest]') != null,
     }))
-    const merke = (k: string, ok: boolean) => { if (!ok && !fehlt[k].includes(s)) fehlt[k].push(s) }
-    merke('wert', /\d/.test(x.wert))
-    merke('bedeutung', /Was die Kennzahl|Was diese|Kennzahl bedeutet/i.test(x.alles))
-    merke('entwicklung', /Deine Entwicklung/.test(x.alles) && (i === 0 ? /Ausgangswert/ : /vergleichbare Messungen/).test(x.alles))
-    merke('vergleich', x.vergleich.length > 40)
-    merke('ziel', /Ziel setzen/.test(x.alles))
-    merke('naechstes', /Als Nächstes sinnvoll/.test(x.alles))
-    merke(i === 0 ? 'wiederholung1' : 'wiederholung5', x.wdh)
-    if (i === 4) merke('zuverlaessig', /übliche Schwankung|Messfehler/.test(x.alles))
-    if (i === 0) {
-      if (/Schwach\s+Durchschnitt/.test(x.alles) && /Keine zuverlässige Bewertung möglich/.test(x.alles)) skala.push(s)
-      if ((x.alles.match(/keine belastbare Referenz|keine publizierte Vergleichsgruppe|Keine belastbare Gesellschaftsreferenz/g) ?? []).length >= 4) mehrfach.push(s)
-    }
+    pruefe(s, x.text, x)
   }
-  console.log(JSON.stringify({ gesamt: slugs.length, skala: skala.length, mehrfach: mehrfach.length, ...Object.fromEntries(Object.entries(fehlt).map(([k, v]) => [k, [v.length, v.slice(0, 6)]])) }))
+}
+/** Ohne Hauptwert aus einem einzelnen Feld: Die erfundenen Eingaben ergeben hier keinen Wert. */
+const OHNE_WERT = ['critical_speed_run', 'drop_jump_rsi']
+/** Hier ändern die erfundenen Eingaben auch die Bedingungen; die App vergleicht dann zu Recht nicht. */
+const ANDERE_BEDINGUNG = ['combat_rounds', 'submax_efficiency_bike']
+
+test('B15, B17 bis B20, B22: jeder der 161 Tests beantwortet die Fragen bei erster und fünfter Messung', async ({ page }) => {
+  test.setTimeout(240_000)
+  const fehlt: string[] = []
+  for (const i of [0, 4] as const) await reihe(page, i, (s, text, m) => {
+    const merke = (frage: string, ok: boolean) => { if (!ok) fehlt.push(`${s} ${i + 1}: ${frage}`) }
+    merke('Ziel', /Ziel setzen/.test(text))
+    merke('Vergleich oder Grund', m.vergleich.length > 40)
+    merke('Nächstes', /Als Nächstes sinnvoll/.test(text))
+    if (OHNE_WERT.includes(s)) return
+    merke('Wert', /\d/.test(m.wert))
+    merke('Entwicklung', i === 0 ? /Ausgangswert/.test(text) && m.wdh : /vergleichbare Messung/.test(text))
+    if (i === 4 && !ANDERE_BEDINGUNG.includes(s)) merke('Zuverlässigkeit', /übliche Schwankung|Messfehler/.test(text))
+  })
+  expect(fehlt).toEqual([])
+})
+
+test('B16: zu jedem Test steht am Ergebnis, was der Wert misst', async ({ page }) => {
+  test.fail(true, 'Mangel BW-7: Bei 134 von 161 Tests steht am Ergebnis nicht, was der Wert misst, und auch kein Grund dafür.')
+  test.setTimeout(120_000)
+  const ohne: string[] = []
+  await reihe(page, 0, (s, text) => { if (!/Was diese Kennzahl ist/i.test(text)) ohne.push(s) })
+  expect(ohne).toEqual([])
+})
+
+test('B13: fehlt jede Vergleichsgruppe, steht das höchstens zweimal da und ohne leere Stufenskala', async ({ page }) => {
+  test.fail(true, 'Mangel BW-8: Ohne Vergleichsgruppe steht dieselbe Absage bis zu viermal da, dazu eine leere Stufenskala.')
+  test.setTimeout(120_000)
+  const wiederholt: string[] = [], skala: string[] = []
+  await reihe(page, 0, (s, text) => {
+    if ((text.match(/keine belastbare Referenz|keine publizierte Vergleichsgruppe|Keine belastbare Gesellschaftsreferenz/g) ?? []).length > 2) wiederholt.push(s)
+    if (/Schwach\s+Durchschnitt/.test(text) && /Keine zuverlässige Bewertung möglich/.test(text)) skala.push(s)
+  })
+  expect.soft(wiederholt).toEqual([])
+  expect(skala).toEqual([])
+})
+
+test('B21: auch nach der fünften Messung steht da, wann die nächste sinnvoll ist', async ({ page }) => {
+  test.fail(true, 'Mangel BW-9: Ab der zweiten Messung nennt das Ergebnis keinen Abstand bis zur nächsten.')
+  test.setTimeout(120_000)
+  const ohne: string[] = []
+  await reihe(page, 4, (s, text) => { if (!/nach etwa \d+ Tagen|in etwa \d+ Tagen|alle \d+ Tage/.test(text)) ohne.push(s) })
+  expect(ohne).toEqual([])
 })

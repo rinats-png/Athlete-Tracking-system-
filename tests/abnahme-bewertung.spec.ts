@@ -129,7 +129,10 @@ test('B1, B14: Übersicht vollständig, Zählung der Fremdvergleiche selbst gere
   const ja = (i: number) => [...zeilen].filter(([, u]) => u[i] === 'ja').map(([k]) => k).sort()
   expect(ja(1)).toEqual([...feld].sort())
   // Kleine Wettkampfgruppen sind keine Orientierung (BW-2, behoben).
-  expect(ja(2)).toEqual([...sonst].sort())
+  // Fünf Vergleiche weichen im Ablauf von der Quelle ab: gezeigt mit Hinweis, deshalb «bedingt» und nicht «ja».
+  const abweichend = ['judogi_chin_up_reps', 'pull_up_max_reps', 'seated_med_ball_throw', 'shuttle_5x5m', 'vertical_jump_reach']
+  for (const s of abweichend) { expect([...sonst], s).toContain(s); expect(zeilen.get(s)![2], s).toBe('bedingt') }
+  expect(ja(2)).toEqual([...sonst].filter((s) => !abweichend.includes(s)).sort())
 })
 
 test('D: Ziel und Entwicklung, zufällige Reihen in beide Richtungen', () => {
@@ -178,11 +181,10 @@ test('B4, strenge Lesart: Ab 200 Personen steht der Bereich zwischen zwei Marken
 })
 
 test('Schlüssel: Prozentabstände verschiedener Tests teilen nie eine Bezugsgrösse', () => {
-  test.fail(true, 'Mangel BW-5: Der Schlüssel nennt den Test nicht; 5 % beim Sprint und 5 % beim Sprung gelten als dieselbe Zahl')
   const e = { method: 'median', median: 40, orientationOnly: true, source: { study: 'Eine Studie', n: 100, license: 'published_values' } } as const
-  const sprung = withReference({ ...e, testSlug: 'countermovement_jump', metricKey: 'heightCm' } as never, () => {
-    const r = mess('countermovement_jump', 44, 0, { values: { heightCm: 44 }, metrics: { heightCm: 44 } } as Partial<StoredResult>)
-    return fremd(evaluateResult([r], r, { context: PERSON })).find((c) => c.metricKey === 'heightCm')
+  const sprung = withReference({ ...e, testSlug: 'countermovement_jump', metricKey: 'jumpHeightCm' } as never, () => {
+    const r = mess('countermovement_jump', 44, 0, { values: { jumpHeightCm: 44 }, metrics: { jumpHeightCm: 44 } } as Partial<StoredResult>)
+    return fremd(evaluateResult([r], r, { context: PERSON })).find((c) => c.metricKey === 'jumpHeightCm')
   })
   const sprint = fremd(mitGruppe(100, 4.5, { ...e, median: 4.8, values: undefined, percentileAnchors: undefined }))[0]
   expect(sprung?.place.percentFromCenter).toBeCloseTo(10, 6)
@@ -191,7 +193,6 @@ test('Schlüssel: Prozentabstände verschiedener Tests teilen nie eine Bezugsgr�
 })
 
 test('Hinweise: Unter 50 Personen ist nie von einem Abstand die Rede', () => {
-  test.fail(true, 'Mangel BW-6: Bei 30 bis 49 Personen steht «Die Quelle erlaubt nur den Abstand zur Mitte», obwohl kein Abstand gezeigt wird')
   const [c] = fremd(mitGruppe(40, 4.5, { orientationOnly: true }))
   expect(c.place.percentFromCenter).toBeNull()
   expect(c.limits).toContain('small_sample')
