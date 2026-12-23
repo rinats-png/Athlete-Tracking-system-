@@ -7,6 +7,18 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12. — Messfehler und Testabstände: Bewegung, Kampfsport, Sprung, Schnelligkeit (Zweig `cloud/b-messfehler`)
+
+[Bericht](forschung/messfehler/welle3-bewegung.md). Sieben Messfehler für fünf Messgrössen sind brauchbar, ohne Änderung an der App keiner. KI-geprüft, nicht freigegeben.
+
+| Offen | Wartet auf |
+|---|---|
+| `publishedErrorFor` muss Messverfahren und Variante prüfen, bevor ein weiterer Messfehler eingebaut wird; Screeningwerte brauchen Felder für Seite, Richtung, Ausführung und Auswertung | Sitzung für den Einbau |
+| Die 42 Tage bis zur Wiederholung sind nur für Kraft und Schnellkraft als Mindestzeitraum gestützt. Vorschlag: in der App als Voreinstellung von KYDON kennzeichnen | Betreiber |
+| Handballstudie 10.1016/j.jsams.2024.11.008: Lizenzzeile auf der Verlagsseite ansehen (Verzeichnisse CC BY, PDF alle Rechte vorbehalten). Frei wären Werte für Squat Jump und Counter Movement Jump möglich | Betreiber (von Hand) |
+| Messfehler des Counter Movement Jump aus dem Australian Football: auf andere Sportarten übertragbar? | Fachperson |
+| Gi-Griff und Judogi-Klimmzüge: Rechte an 10.12659/AOB.883023 klären | Betreiber (Rechteanfrage) |
+
 ## Stand 23.12., 07:00 — Nachtlauf ([Bericht](sprint/berichte/2026-12-23_0700.md))
 
 Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen», zehn korrigierte Formeln (sechs unabhängige Prüfrunden, `docs/forschung/formeln/GEGENPRUEFUNG-1.md`). Dazu das Referenzpaket (e6b2735e): 26 statt 9 Tests mit Fremdvergleich (17 Median oder Mittelwert, 9 Orientierung), keiner mit Einstufung. Nichts davon ist abgenommen.
@@ -109,7 +121,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Weg, Athleten mit eigenem Konto einzuladen und zu verknüpfen, fehlt in der Oberfläche. Vorschlag: [VORSCHLAG-ATHLETENEINLADUNG.md](sprint/VORSCHLAG-ATHLETENEINLADUNG.md) | Betreiber (berührt Nutzerdaten und RLS) |
 | Firefox und WebKit: laufen über GitHub (`.github/workflows/browser-abnahme.yml`, Zweig `cloud/browserlauf`), erstes Ergebnis steht aus. Echter Bildschirmleser und echtes Telefon fehlen weiter | Cloud, danach Betreiber (Gerät) |
 | Security Gate auf GitHub neu aufgeteilt: schnelles Tor auf jedem Zweig, alle Browserfälle in 10 Teilen auf `main`, Pull Requests und den Integrationszweigen. Teilzweige unter `cloud/` ohne Browserfälle. Erster vollständiger Lauf steht aus; letzter ganz grüner Lauf davor am 07.12. | Cloud (Regression) |
-| Beobachtungswerte (Y-Balance, Schulterbeweglichkeit, Knie zur Wand) werden laut `src/data/observations.ts` nie gegen eine Norm bewertet. Dürfen geprüfte Gruppenwerte dort als Orientierung ohne Note und Rang stehen? Bis zur Antwort nicht | Betreiber (Grundsatz) |
+| Beobachtungswerte als Orientierung ohne Note und Rang: laut Koordination durch den Betreiberauftrag vom 23.12. (Auswertungsart C) gedeckt. Vorbereitet in [BEOBACHTUNGSWERTE-ART-C.md](forschung/referenzdb/BEOBACHTUNGSWERTE-ART-C.md), wartet auf den Einbau | Sitzung cloud/b-bewertung |
 | Zwei Prüffälle unter hoher Last rot, allein grün: `langzeit-ui` (Seite nach 5 s noch leer) und Bedienzeiten bei 250 Personen (Testtagbericht über 10 s, gedrosselt). Ladezeit der nachgeladenen Teile messen | Cloud (Regression) |
 | Gilt die Grenze von 30 Personen auch für die Rangliste innerhalb des eigenen Trainerteams? Bis zur Antwort bleibt sie, aber ohne wissenschaftlichen Anstrich | Betreiber (Grundsatz) |
 | Rolle «Beides»: Trägt das eigene Profil einen Namen, erscheint es im Trainerbereich wie ein Athlet; ohne Namen fehlt es dort überall. Soll es auch mit Namen nie als Athlet zählen? Empfehlung: ja | Betreiber (Grundsatz) |
@@ -123,7 +135,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Technikstufe je Übung (Methode Nr. 14) braucht ein neues Datenfeld. Aufnehmen? | Betreiber |
 | Ohne Geburtsdatum zeigt die App jetzt auch Erwachsenen weder Kalorienumsatz noch Gewichtsband, mit Verweis aufs Profil (Schutz unter 18) | Betreiber (zur Kenntnis) |
 | Abmelden auf einem Gerät meldet das Konto auf allen Geräten ab. Gewollt? Daten gehen dabei nicht verloren; bis zur Antwort unverändert | Betreiber (Produkt) |
-| Beobachtungswerte, genauer Umfang: Ein Ja brächte vier Messgrössen mit Vergleich (Y-Balance Beine und Arme, Schulterbeweglichkeit, FMS), Sit-and-Reach erst mit abgefragtem Nullpunkt | Betreiber (gehört zur Grundsatzfrage) |
+| Beobachtungswerte, Hindernis: Die App speichert Seite, Richtung, Ausführung und Nullpunkt nicht. Ohne diese Angaben kein Vergleich für Schulter und Sit-and-Reach (Schemaänderung) | Sitzung cloud/b-bewertung |
 | Zyklusphase am Laborbefund: Gehört sie zur Einwilligung «Zyklus»? Bis zur Antwort gilt die vorsichtige Fassung: ohne Zyklus-Einwilligung nicht abfragen und nicht mit der Laborfreigabe an den Trainer geben (in Arbeit, `cloud/p0-gesamt`) | Betreiber (Datenschutz) |
 | «Nächstes Ziel» aus der Einstufung erscheint nach der Grössenregel bei keinem Test mehr. Karte entfernen oder bis zu passenden Referenzen stehen lassen? Bis zur Antwort bleibt der Code, sichtbar ist nichts | Betreiber (Produkt) |
 | Plateau-Meldung entfernt, HYROX-Station erst nach zwei gleichgerichteten Abweichungen beurteilt: in der empfohlenen Fassung gebaut, Widerspruch möglich | Betreiber (zur Kenntnis) |

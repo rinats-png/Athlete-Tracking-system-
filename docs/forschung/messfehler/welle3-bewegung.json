@@ -1,0 +1,3432 @@
+{
+ "stand": "2026-12-23",
+ "hinweis": "Nachsuche zu messfehler.json: Bewegung, Gleichgewicht, Kampfsport, Sprung und Schnelligkeit. Nur Forschung, kein Einbau, keine menschliche Fachprüfung. Zahlen nur aus frei lizenzierten Quellen; massgeblich ist je Eintrag das Feld endurteil, nicht der gedruckte Wert.",
+ "regel": "traegt_urteil = true heisst: brauchbar, sobald die App die genannte Variante erfasst und prüft. Ohne Änderung an der App ist keiner dieser Werte nutzbar.",
+ "zaehlung": {
+  "tests": 50,
+  "status": {
+   "nur_verweis": 8,
+   "nur_variante": 7,
+   "protokoll_abweichend": 10,
+   "quelle_ungeprueft": 1,
+   "keine_quelle": 24
+  },
+  "eintraege": 66,
+  "eintraege_mit_tragendem_wert": 7,
+  "tests_mit_tragendem_wert": 5
+ },
+ "nicht_neu_gesucht": [
+  "five_bound_test",
+  "repeated_jump_15s",
+  "single_leg_hop",
+  "bosco_jump_60s",
+  "multiple_jump_test",
+  "force_velocity_jump_profile",
+  "fv_profile_jump",
+  "margaria_kalamen_stair",
+  "plyo_push_up_10s",
+  "sprint_40yd",
+  "flying_sprint_20m",
+  "repeated_sprint_ability",
+  "shuttle_4x10m",
+  "shuttle_5x5m",
+  "reactive_agility_test",
+  "reaction_simple_tap",
+  "reaction_choice_tap",
+  "stair_climb"
+ ],
+ "tests": [
+  {
+   "slug": "squat_jump",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "nur_verweis",
+   "kurzbefund": "Kein tragender Wert. Handball 2025 wäre fachlich mit Auflage brauchbar, die Rechte sind aber widersprüchlich (PDF: alle Rechte vorbehalten). Football 2025: Kniewinkel und Handhaltung nicht genannt, Messfehler falsch gedruckt.",
+   "gesucht": "EPMC, OpenAlex, offener Kandidat 10.1016/j.jsams.2024.11.008",
+   "eintraege": [
+    {
+     "id": "squat_jump__osborne2025_handball_w",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Osborne JO, Kildalsen I, Pedersen S et al. Test-retest reliability of strength, power, agility, and sprint performance in female team handball players. J Sci Med Sport 28 (2025) 249-255",
+      "doi": "10.1016/j.jsams.2024.11.008",
+      "lizenz": "widersprüchlich: Verzeichnisse CC BY 4.0, PDF alle Rechte vorbehalten; engere Angabe gilt",
+      "version": "Endfassung (UniSC Research Bank)",
+      "gelesen": "voll (ohne Supplement)",
+      "rueckzug_korrektur": "OpenAlex: nicht zurückgezogen; Crossref nicht erreicht (429)"
+     },
+     "design": {
+      "population": "trainierte Handballerinnen",
+      "geschlecht": "w",
+      "hinweis": "Einzelangaben wegen der Rechte nicht übernommen"
+     },
+     "werte": [],
+     "nachrechnung": null,
+     "quellenfehler": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": false,
+     "grund": "Allein durch die Rechte blockiert. Fachlich tragfähig mit Auflage: Fehler einer Messung über drei Termine. Zyklusphasen vergrössern ihn eher; Abstände sind nur aus der Zykluslogik ableitbar.",
+     "endurteil": {
+      "kategorie": "nein",
+      "grund": "Allein durch die Rechte blockiert. Fachlich tragfähig mit Auflage: Fehler einer Messung über drei Termine. Zyklusphasen vergrössern ihn eher; Abstände sind nur aus der Zykluslogik ableitbar.",
+      "lizenz": "widersprüchlich: nur Verweis, keine Zahlen"
+     },
+     "hinweis_werte": "Keine Zahlen übernommen: Rechte widersprüchlich."
+    },
+    {
+     "id": "squat_jump__jenner2025_aflw",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Jenner et al. Reliability and profiling of physical performance tests in Australian Football League Women's (AFLW) athletes. Journal of science and medicine in sport 2025;29:195",
+      "doi": "10.1016/j.jsams.2025.09.004",
+      "lizenz": "CC BY 4.0",
+      "gelesen": "voll (Repositorium Adelaide)",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "design": {
+      "population": "AFLW-Profis eines Vereins",
+      "n": 26,
+      "geschlecht": "w",
+      "alter": "23,8 ± 3,9",
+      "niveau": "Profiliga",
+      "sitzungen": 2,
+      "abstand": "7 Tage (zwei Personen 10 und 14)",
+      "eingewoehnung": "mit den Tests vertraut; 3 Probeversuche",
+      "auswertung": "bester von 3",
+      "fundstelle": "2.3, 2.4, Tab. 1"
+     },
+     "werte": [
+      {
+       "kennzahl": "Sprunghöhe (Impuls), bester von 3",
+       "einheit": "cm",
+       "mittel_1": 29.2,
+       "sd_1": 2.9,
+       "mittel_2": 28.1,
+       "sd_2": 3.3,
+       "icc": 0.63,
+       "sem": 1.5,
+       "mdc": 4.2,
+       "mdc_niveau": "95",
+       "cv_prozent": 5.8
+      }
+     ],
+     "nachrechnung": "SD√(1-ICC) mit SD 3,1 = 1,9; CV 5,8 % = 1,7; gedruckt 1,5.",
+     "quellenfehler": [],
+     "abweichung_app": [
+      "4 s Halten (App erlaubt das), Winkel nicht genannt"
+     ],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": false,
+     "grund": "Kniewinkel und Handhaltung beim Squat Jump nicht genannt, bedeutsamer Tagesunterschied 1,1 cm. Abgeleitet 1,80 cm, nur zur Einordnung.",
+     "endurteil": {
+      "kategorie": "nein",
+      "variante": null,
+      "sem": null,
+      "sem_art": null,
+      "einheit": "cm",
+      "schwelle_bei_einem_frueheren_wert": null,
+      "gruppe": {
+       "sex": "female",
+       "ageMin": 16,
+       "ageMax": 31,
+       "niveau": "elite, Vertragsspielerinnen",
+       "sport": "Australian Football (kein Sport in der App)",
+       "n": 26,
+       "hinweis": "23,8 ± 3,9; Spanne nicht gedruckt"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [
+       "Kniewinkel",
+       "Haltezeit 4 s",
+       "Handhaltung"
+      ],
+      "quellenfehler": [
+       "Gedruckter SEM 1,5 falsch"
+      ],
+      "nachrechnung": null,
+      "grund": "Kniewinkel und Handhaltung beim Squat Jump nicht genannt, bedeutsamer Tagesunterschied 1,1 cm. Abgeleitet 1,80 cm, nur zur Einordnung.",
+      "lizenz": "CC BY 4.0"
+     }
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "verweis": "abstaende.nur_verweis: ais_v3",
+    "art": "Mindestzeitraum, Empfehlung einer Institution ohne Studienbeleg"
+   }
+  },
+  {
+   "slug": "countermovement_jump",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "nur_variante",
+   "kurzbefund": "Zusätzlich ein abgeleiteter Wert für Elitespielerinnen im Australian Football (Kraftmessplatte, Impulsverfahren). Er greift in der App vorerst für niemanden, weil die Sportart fehlt. Handball 2025 nur Verweis (Rechte). Die Lücken Matte, optisch und Video bleiben.",
+   "gesucht": "PMC11595741, PMC6193468, PMC6162675 (nur innerhalb einer Sitzung bzw. kein Tag-zu-Tag-Fehler)",
+   "eintraege": [
+    {
+     "id": "countermovement_jump__osborne2025_handball_w",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Osborne JO, Kildalsen I, Pedersen S et al. Test-retest reliability of strength, power, agility, and sprint performance in female team handball players. J Sci Med Sport 28 (2025) 249-255",
+      "doi": "10.1016/j.jsams.2024.11.008",
+      "lizenz": "widersprüchlich: Verzeichnisse CC BY 4.0, PDF alle Rechte vorbehalten; engere Angabe gilt",
+      "version": "Endfassung (UniSC Research Bank)",
+      "gelesen": "voll (ohne Supplement)",
+      "rueckzug_korrektur": "OpenAlex: nicht zurückgezogen; Crossref nicht erreicht (429)"
+     },
+     "design": {
+      "population": "trainierte Handballerinnen",
+      "geschlecht": "w",
+      "hinweis": "Einzelangaben wegen der Rechte nicht übernommen"
+     },
+     "werte": [],
+     "nachrechnung": null,
+     "quellenfehler": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": false,
+     "grund": "Wie squat_jump: fachlich tragfähig mit Auflage, blockiert allein durch die Rechte.",
+     "endurteil": {
+      "kategorie": "nein",
+      "grund": "Wie squat_jump: fachlich tragfähig mit Auflage, blockiert allein durch die Rechte.",
+      "lizenz": "widersprüchlich: nur Verweis, keine Zahlen"
+     },
+     "hinweis_werte": "Keine Zahlen übernommen: Rechte widersprüchlich."
+    },
+    {
+     "id": "countermovement_jump__jenner2025_aflw",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Jenner et al. Reliability and profiling of physical performance tests in Australian Football League Women's (AFLW) athletes. Journal of science and medicine in sport 2025;29:195",
+      "doi": "10.1016/j.jsams.2025.09.004",
+      "lizenz": "CC BY 4.0",
+      "gelesen": "voll (Repositorium Adelaide)",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "design": {
+      "population": "AFLW-Profis eines Vereins",
+      "n": 26,
+      "geschlecht": "w",
+      "alter": "23,8 ± 3,9",
+      "niveau": "Profiliga",
+      "sitzungen": 2,
+      "abstand": "7 Tage (zwei Personen 10 und 14)",
+      "eingewoehnung": "mit den Tests vertraut; 3 Probeversuche",
+      "auswertung": "bester von 3",
+      "fundstelle": "2.3, 2.4, Tab. 1"
+     },
+     "werte": [
+      {
+       "kennzahl": "Sprunghöhe (Impuls)",
+       "einheit": "cm",
+       "mittel_1": 30.7,
+       "sd_1": 3.2,
+       "mittel_2": 30.9,
+       "sd_2": 3.2,
+       "icc": 0.85,
+       "sem": 0.7,
+       "mdc": 1.9,
+       "mdc_niveau": "95",
+       "cv_prozent": 4.0
+      }
+     ],
+     "nachrechnung": "3,2·√0,15 = 1,24 und CV 4 % = 1,23, gedruckt 0,7.",
+     "quellenfehler": [
+      "SEM/MDC zu klein"
+     ],
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": true,
+     "grund": "Ableitung zulässig: Grenzen, abgelesene Einzelpunkte, SD/ICC und CV stimmen überein, der Druckfehler ist erklärt. Ohne passenden Sport in der App greift der Wert vorerst für niemanden.",
+     "endurteil": {
+      "kategorie": "erst nach Festlegung der Variante",
+      "variante": "Kraftplatte, Impulsverfahren",
+      "sem": 1.3,
+      "sem_art": "abgeleitet aus Übereinstimmungsgrenzen, aufgerundet",
+      "einheit": "cm",
+      "schwelle_bei_einem_frueheren_wert": 3.603,
+      "gruppe": {
+       "sex": "female",
+       "ageMin": 16,
+       "ageMax": 31,
+       "niveau": "elite, Vertragsspielerinnen",
+       "sport": "Australian Football (kein Sport in der App)",
+       "n": 26,
+       "hinweis": "23,8 ± 3,9; Spanne nicht gedruckt"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [
+       "method = force_plate",
+       "Rechenweg der Platte = Impulsverfahren (nicht erfasst)",
+       "Sport: Übertragung auf andere Sportarten ist eine fachliche Entscheidung, nicht still setzen",
+       "Kennzeichnung «abgeleitet»"
+      ],
+      "quellenfehler": [
+       "Gedruckter SEM 0,7 falsch"
+      ],
+      "nachrechnung": "(3,4+3,7)/2/(1,96·√2) = 1,28; Einzelpunkte 1,27; SD/ICC 1,24; SDdiff·√(1−ICC) = 0,70 ergibt den falschen Druckwert",
+      "grund": "Ableitung zulässig: Grenzen, abgelesene Einzelpunkte, SD/ICC und CV stimmen überein, der Druckfehler ist erklärt. Ohne passenden Sport in der App greift der Wert vorerst für niemanden.",
+      "lizenz": "CC BY 4.0"
+     }
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "verweis": "abstaende.nur_verweis: ais_v3",
+    "art": "Mindestzeitraum, Empfehlung einer Institution ohne Studienbeleg"
+   }
+  },
+  {
+   "slug": "vertical_jump_reach",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "nur_variante",
+   "kurzbefund": "Erster freier Wert zwischen Tagen, für U19-Rugbyspieler aus dem Stand. Bester von 2 statt 3 Versuchen.",
+   "gesucht": "EPMC: jump and reach, Vertec, Sargent; SCRuM-Batterie",
+   "eintraege": [
+    {
+     "id": "vertical_jump_reach__chiwaridzo2021_u19",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Chiwaridzo et al. Absolute and relative reliability of SCRuM test battery components assembled for schoolboy rugby players playing competitive rugby in low-resource settings: A pragmatic in-season test-retest approach. South African Journal of Sports Medicine 2021;33:v33i1a12220",
+      "doi": "10.17159/2078-516x/2021/v33i1a12220",
+      "lizenz": "CC BY 4.0",
+      "pmcid": "PMC10883676",
+      "gelesen": "voll inkl. Supplement 1 und 2",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "design": {
+      "population": "U19-Schulrugbyspieler (Simbabwe)",
+      "n": 41,
+      "geschlecht": "m",
+      "alter": "17,5 ± 0,9",
+      "niveau": "Schulliga, kompetitiv",
+      "sitzungen": 2,
+      "abstand": "7 Tage",
+      "eingewoehnung": "2 Sitzungen",
+      "auswertung": "bester von 2",
+      "fundstelle": "Methoden, Tab. 1-3, Suppl. 1/2"
+     },
+     "werte": [
+      {
+       "kennzahl": "Sprunghöhe Reichhöhe, bester von 2",
+       "einheit": "cm",
+       "mittel_1": 47.8,
+       "sd_1": 3.8,
+       "mittel_2": 48.2,
+       "sd_2": 3.8,
+       "icc": 0.93,
+       "sem": 0.97,
+       "mdc": 2.7,
+       "mdc_niveau": "95",
+       "cv_prozent": 2.03
+      }
+     ],
+     "nachrechnung": "3,8·√0,07 = 1,01; CV 2,03 % von 48 = 0,97; 2,77·0,97 = 2,69. Stimmig.",
+     "quellenfehler": [],
+     "abweichung_app": [
+      "2 statt 3 Versuche",
+      "aus dem Stand mit Hocke ~90°, Kreidemarke seitlich an der Wand"
+     ],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": true,
+     "grund": "7 Tage, gleiche Uhrzeit, gleicher Prüfer. Bester von 2 statt 3 macht den Wert unter unabhängigen Versuchen eher vorsichtig; keine Umrechnung.",
+     "endurteil": {
+      "kategorie": "erst nach Festlegung der Variante",
+      "variante": "Reichhöhe, beidbeinig aus dem Stand",
+      "sem": 0.97,
+      "sem_art": "gedruckt",
+      "einheit": "cm",
+      "schwelle_bei_einem_frueheren_wert": 2.689,
+      "gruppe": {
+       "sex": "male",
+       "ageMin": 16,
+       "ageMax": 18,
+       "niveau": "höchste Schulliga U19; levels in der App nicht gesetzt",
+       "sport": "rugby",
+       "n": 41,
+       "hinweis": "17,5 ± 0,9, Spanne 15,6–18,9"
+      },
+      "minEarlier": 2,
+      "pflichtangaben": [
+       "method = reach_height (wird erfasst)",
+       "takeOff = 1, beidbeinig aus dem Stand (wird erfasst)",
+       "PublishedError braucht eine Methoden- und Variantenbedingung; publishedErrorFor prüft beides heute nicht"
+      ],
+      "quellenfehler": [
+       "Gedrucktes Vertrauensintervall des SEM nicht verwenden"
+      ],
+      "nachrechnung": "1,4/√2 = 0,99; aus p = 0,15: 0,77–1,08; stimmig",
+      "grund": "7 Tage, gleiche Uhrzeit, gleicher Prüfer. Bester von 2 statt 3 macht den Wert unter unabhängigen Versuchen eher vorsichtig; keine Umrechnung.",
+      "lizenz": "CC BY 4.0"
+     }
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "sprint_20m",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Kein tragender Wert: Auslösung der Handzeit beziehungsweise Startabstand nicht beschrieben.",
+   "gesucht": "EPMC, SCRuM, Handball 2025",
+   "eintraege": [
+    {
+     "id": "sprint_20m__chiwaridzo2021_handzeit",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Chiwaridzo et al. Absolute and relative reliability of SCRuM test battery components assembled for schoolboy rugby players playing competitive rugby in low-resource settings: A pragmatic in-season test-retest approach. South African Journal of Sports Medicine 2021;33:v33i1a12220",
+      "doi": "10.17159/2078-516x/2021/v33i1a12220",
+      "lizenz": "CC BY 4.0",
+      "pmcid": "PMC10883676",
+      "gelesen": "voll inkl. Supplement 1 und 2",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "design": {
+      "population": "U19-Schulrugbyspieler (Simbabwe)",
+      "n": 41,
+      "geschlecht": "m",
+      "alter": "17,5 ± 0,9",
+      "niveau": "Schulliga, kompetitiv",
+      "sitzungen": 2,
+      "abstand": "7 Tage",
+      "eingewoehnung": "2 Sitzungen",
+      "auswertung": "bester von 2",
+      "fundstelle": "Methoden, Tab. 1-3, Suppl. 1/2"
+     },
+     "werte": [
+      {
+       "kennzahl": "Sprintzeit, Handstoppuhr, bester von 2",
+       "einheit": "s",
+       "mittel_1": 3.3,
+       "sd_1": 0.2,
+       "mittel_2": 3.22,
+       "sd_2": null,
+       "icc": 0.9,
+       "sem": 0.06,
+       "mdc": 0.16,
+       "mdc_niveau": "95",
+       "cv_prozent": 1.83
+      }
+     ],
+     "nachrechnung": "SDC = 2,77·SEM; SEM zu CV stimmig (SD nur auf 0,1 gedruckt).",
+     "quellenfehler": [],
+     "abweichung_app": [
+      "2 statt 3 Läufe",
+      "Handzeit, Rasen, Rugbyschuhe"
+     ],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": false,
+     "grund": "Auslösung der Uhr nicht beschrieben, die App beginnt mit der ersten Bewegung: Protokoll nicht nachweisbar gleich. Gedruckt 0.06 s, nur zur Einordnung.",
+     "endurteil": {
+      "kategorie": "nein",
+      "variante": "Handzeit",
+      "sem": null,
+      "sem_art": null,
+      "einheit": "s",
+      "schwelle_bei_einem_frueheren_wert": null,
+      "gruppe": {
+       "sex": "male",
+       "ageMin": 16,
+       "ageMax": 18,
+       "niveau": "höchste Schulliga U19; levels in der App nicht gesetzt",
+       "sport": "rugby",
+       "n": 41,
+       "hinweis": "17,5 ± 0,9, Spanne 15,6–18,9"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [
+       "Auslösung der Handzeit",
+       "stoppende Person"
+      ],
+      "quellenfehler": [],
+      "nachrechnung": null,
+      "grund": "Auslösung der Uhr nicht beschrieben, die App beginnt mit der ersten Bewegung: Protokoll nicht nachweisbar gleich. Gedruckt 0.06 s, nur zur Einordnung.",
+      "lizenz": "CC BY 4.0"
+     }
+    },
+    {
+     "id": "sprint_20m__j.jsams.2025.09.004",
+     "status": "protokoll_abweichend",
+     "quelle": {
+      "doi": "10.1016/j.jsams.2025.09.004",
+      "lizenz": "CC BY 4.0",
+      "zitat": "Jenner et al. Reliability and profiling of physical performance tests in Australian Football League Women's (AFLW) athletes. Journal of science and medicine in sport 2025;29:195",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "werte": [],
+     "traegt_urteil": false,
+     "grund": "Startabstand nicht genannt, wie beim früheren knappen Ausschluss. Abgeleitet 0,038 s, nur zur Einordnung.",
+     "lesestand": "zweite Lesung und Endurteil am Original",
+     "endurteil": {
+      "variante": "Lichtschranke",
+      "kategorie": "nein",
+      "sem": null,
+      "sem_art": null,
+      "einheit": "s",
+      "schwelle_bei_einem_frueheren_wert": null,
+      "gruppe": {
+       "sex": "female",
+       "ageMin": 16,
+       "ageMax": 31,
+       "niveau": "elite, Vertragsspielerinnen",
+       "sport": "Australian Football (kein Sport in der App)",
+       "n": 26,
+       "hinweis": "23,8 ± 3,9; Spanne nicht gedruckt"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [
+       "Startabstand",
+       "Zwischenzeit oder eigener Lauf"
+      ],
+      "quellenfehler": [
+       "Gedruckter SEM 0,01 falsch"
+      ],
+      "nachrechnung": null,
+      "grund": "Startabstand nicht genannt, wie beim früheren knappen Ausschluss. Abgeleitet 0,038 s, nur zur Einordnung.",
+      "lizenz": "CC BY 4.0"
+     }
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "sprint_10m",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Kein tragender Wert: Auslösung der Handzeit beziehungsweise Startabstand nicht beschrieben oder anders.",
+   "gesucht": "EPMC, SCRuM, Handball 2025",
+   "eintraege": [
+    {
+     "id": "sprint_10m__chiwaridzo2021_handzeit",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Chiwaridzo et al. Absolute and relative reliability of SCRuM test battery components assembled for schoolboy rugby players playing competitive rugby in low-resource settings: A pragmatic in-season test-retest approach. South African Journal of Sports Medicine 2021;33:v33i1a12220",
+      "doi": "10.17159/2078-516x/2021/v33i1a12220",
+      "lizenz": "CC BY 4.0",
+      "pmcid": "PMC10883676",
+      "gelesen": "voll inkl. Supplement 1 und 2",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "design": {
+      "population": "U19-Schulrugbyspieler (Simbabwe)",
+      "n": 41,
+      "geschlecht": "m",
+      "alter": "17,5 ± 0,9",
+      "niveau": "Schulliga, kompetitiv",
+      "sitzungen": 2,
+      "abstand": "7 Tage",
+      "eingewoehnung": "2 Sitzungen",
+      "auswertung": "bester von 2",
+      "fundstelle": "Methoden, Tab. 1-3, Suppl. 1/2"
+     },
+     "werte": [
+      {
+       "kennzahl": "Sprintzeit, Handstoppuhr, bester von 2",
+       "einheit": "s",
+       "mittel_1": 2.0,
+       "sd_1": 0.1,
+       "mittel_2": 2.03,
+       "sd_2": null,
+       "icc": 0.64,
+       "sem": 0.09,
+       "mdc": 0.25,
+       "mdc_niveau": "95",
+       "cv_prozent": 4.5
+      }
+     ],
+     "nachrechnung": "SDC = 2,77·SEM; SEM zu CV stimmig (SD nur auf 0,1 gedruckt).",
+     "quellenfehler": [],
+     "abweichung_app": [
+      "2 statt 3 Läufe",
+      "Handzeit, Rasen, Rugbyschuhe"
+     ],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": false,
+     "grund": "Auslösung der Uhr nicht beschrieben, die App beginnt mit der ersten Bewegung: Protokoll nicht nachweisbar gleich. Zudem bezweifelt die Quelle selbst die Eignung (ICC 0,64). Gedruckt 0.09 s, nur zur Einordnung.",
+     "endurteil": {
+      "kategorie": "nein",
+      "variante": "Handzeit",
+      "sem": null,
+      "sem_art": null,
+      "einheit": "s",
+      "schwelle_bei_einem_frueheren_wert": null,
+      "gruppe": {
+       "sex": "male",
+       "ageMin": 16,
+       "ageMax": 18,
+       "niveau": "höchste Schulliga U19; levels in der App nicht gesetzt",
+       "sport": "rugby",
+       "n": 41,
+       "hinweis": "17,5 ± 0,9, Spanne 15,6–18,9"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [
+       "Auslösung der Handzeit",
+       "stoppende Person"
+      ],
+      "quellenfehler": [],
+      "nachrechnung": null,
+      "grund": "Auslösung der Uhr nicht beschrieben, die App beginnt mit der ersten Bewegung: Protokoll nicht nachweisbar gleich. Zudem bezweifelt die Quelle selbst die Eignung (ICC 0,64). Gedruckt 0.09 s, nur zur Einordnung.",
+      "lizenz": "CC BY 4.0"
+     }
+    },
+    {
+     "id": "sprint_10m__osborne2025",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Osborne JO, Kildalsen I, Pedersen S et al. Test-retest reliability of strength, power, agility, and sprint performance in female team handball players. J Sci Med Sport 28 (2025) 249-255",
+      "doi": "10.1016/j.jsams.2024.11.008",
+      "lizenz": "widersprüchlich: Verzeichnisse CC BY 4.0, PDF alle Rechte vorbehalten; engere Angabe gilt",
+      "version": "Endfassung (UniSC Research Bank)",
+      "gelesen": "voll (ohne Supplement)",
+      "rueckzug_korrektur": "OpenAlex: nicht zurückgezogen; Crossref nicht erreicht (429)"
+     },
+     "design": {
+      "population": "trainierte Handballerinnen",
+      "geschlecht": "w",
+      "hinweis": "Einzelangaben wegen der Rechte nicht übernommen"
+     },
+     "werte": [],
+     "nachrechnung": null,
+     "quellenfehler": null,
+     "abweichung_app": [
+      "Protokoll weicht ab"
+     ],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": false,
+     "grund": "Rechte ungeklärt und Protokoll anders: anderer Startabstand, Zwischenzeit eines längeren Laufs. Auch bei geklärten Rechten nein.",
+     "endurteil": {
+      "kategorie": "nein",
+      "grund": "Rechte ungeklärt und Protokoll anders: anderer Startabstand, Zwischenzeit eines längeren Laufs. Auch bei geklärten Rechten nein.",
+      "lizenz": "widersprüchlich: nur Verweis, keine Zahlen"
+     },
+     "hinweis_werte": "Keine Zahlen übernommen: Rechte widersprüchlich."
+    },
+    {
+     "id": "sprint_10m__j.jsams.2025.09.004",
+     "status": "protokoll_abweichend",
+     "quelle": {
+      "doi": "10.1016/j.jsams.2025.09.004",
+      "lizenz": "CC BY 4.0",
+      "zitat": "Jenner et al. Reliability and profiling of physical performance tests in Australian Football League Women's (AFLW) athletes. Journal of science and medicine in sport 2025;29:195",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "werte": [],
+     "traegt_urteil": false,
+     "grund": "Startabstand nicht genannt, wie beim früheren knappen Ausschluss. Abgeleitet 0,032 s, nur zur Einordnung.",
+     "lesestand": "zweite Lesung und Endurteil am Original",
+     "endurteil": {
+      "variante": "Lichtschranke",
+      "kategorie": "nein",
+      "sem": null,
+      "sem_art": null,
+      "einheit": "s",
+      "schwelle_bei_einem_frueheren_wert": null,
+      "gruppe": {
+       "sex": "female",
+       "ageMin": 16,
+       "ageMax": 31,
+       "niveau": "elite, Vertragsspielerinnen",
+       "sport": "Australian Football (kein Sport in der App)",
+       "n": 26,
+       "hinweis": "23,8 ± 3,9; Spanne nicht gedruckt"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [
+       "Startabstand",
+       "Zwischenzeit oder eigener Lauf"
+      ],
+      "quellenfehler": [
+       "Gedruckter SEM 0,02 falsch"
+      ],
+      "nachrechnung": null,
+      "grund": "Startabstand nicht genannt, wie beim früheren knappen Ausschluss. Abgeleitet 0,032 s, nur zur Einordnung.",
+      "lizenz": "CC BY 4.0"
+     }
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "seated_med_ball_throw",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "SCRuM: Wurfart und Wand nicht beschrieben.",
+   "gesucht": "EPMC seated medicine ball; SCRuM",
+   "eintraege": [
+    {
+     "id": "seated_med_ball_throw__chiwaridzo2021",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Chiwaridzo et al. Absolute and relative reliability of SCRuM test battery components assembled for schoolboy rugby players playing competitive rugby in low-resource settings: A pragmatic in-season test-retest approach. South African Journal of Sports Medicine 2021;33:v33i1a12220",
+      "doi": "10.17159/2078-516x/2021/v33i1a12220",
+      "lizenz": "CC BY 4.0",
+      "pmcid": "PMC10883676",
+      "gelesen": "voll inkl. Supplement 1 und 2",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "design": {
+      "population": "U19-Schulrugbyspieler (Simbabwe)",
+      "n": 41,
+      "geschlecht": "m",
+      "alter": "17,5 ± 0,9",
+      "niveau": "Schulliga, kompetitiv",
+      "sitzungen": 2,
+      "abstand": "7 Tage",
+      "eingewoehnung": "2 Sitzungen",
+      "auswertung": "bester von 2",
+      "fundstelle": "Methoden, Tab. 1-3, Suppl. 1/2"
+     },
+     "werte": [
+      {
+       "kennzahl": "Weite 2 kg, sitzend, bester von 2",
+       "einheit": "m",
+       "mittel_1": 9.3,
+       "sd_1": 1.3,
+       "mittel_2": 9.41,
+       "sd_2": 1.3,
+       "icc": 0.89,
+       "sem": 0.42,
+       "mdc": 1.16,
+       "mdc_niveau": "95",
+       "cv_prozent": 4.48
+      }
+     ],
+     "nachrechnung": "1,3·√0,11 = 0,43. Stimmig.",
+     "quellenfehler": [],
+     "abweichung_app": [
+      "Wand/Brustpass fehlen",
+      "2 Versuche"
+     ],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": false,
+     "grund": "Keine Wand genannt, Messung ab Sitzlinie, Ball 2 kg. Protokoll nicht nachweisbar gleich. Gedruckt 0,42 m, nur zur Einordnung.",
+     "endurteil": {
+      "kategorie": "nein",
+      "variante": null,
+      "sem": null,
+      "sem_art": null,
+      "einheit": "m",
+      "schwelle_bei_einem_frueheren_wert": null,
+      "gruppe": {
+       "sex": "male",
+       "ageMin": 16,
+       "ageMax": 18,
+       "niveau": "höchste Schulliga U19; levels in der App nicht gesetzt",
+       "sport": "rugby",
+       "n": 41,
+       "hinweis": "17,5 ± 0,9, Spanne 15,6–18,9"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [
+       "Wand ja/nein",
+       "Messpunkt",
+       "ballKg = 2 (wird erfasst)"
+      ],
+      "quellenfehler": [
+       "Gedruckte Differenz passt knapp nicht zu den Mittelwerten"
+      ],
+      "nachrechnung": null,
+      "grund": "Keine Wand genannt, Messung ab Sitzlinie, Ball 2 kg. Protokoll nicht nachweisbar gleich. Gedruckt 0,42 m, nur zur Einordnung.",
+      "lizenz": "CC BY 4.0"
+     }
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "t_test_agility",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Nur modifizierter Kurz-T-Test (Handball).",
+   "gesucht": "EPMC, PubMed; Raya 2013 nicht abrufbar",
+   "eintraege": [
+    {
+     "id": "t_test_agility__osborne2025_modifiziert",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Osborne JO, Kildalsen I, Pedersen S et al. Test-retest reliability of strength, power, agility, and sprint performance in female team handball players. J Sci Med Sport 28 (2025) 249-255",
+      "doi": "10.1016/j.jsams.2024.11.008",
+      "lizenz": "widersprüchlich: Verzeichnisse CC BY 4.0, PDF alle Rechte vorbehalten; engere Angabe gilt",
+      "version": "Endfassung (UniSC Research Bank)",
+      "gelesen": "voll (ohne Supplement)",
+      "rueckzug_korrektur": "OpenAlex: nicht zurückgezogen; Crossref nicht erreicht (429)"
+     },
+     "design": {
+      "population": "trainierte Handballerinnen",
+      "geschlecht": "w",
+      "hinweis": "Einzelangaben wegen der Rechte nicht übernommen"
+     },
+     "werte": [],
+     "nachrechnung": null,
+     "quellenfehler": null,
+     "abweichung_app": [
+      "Protokoll weicht ab"
+     ],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen",
+     "traegt_urteil": false,
+     "grund": "Rechte ungeklärt, ausserdem kürzerer Kurs als in der App.",
+     "hinweis_werte": "Keine Zahlen übernommen: Rechte widersprüchlich."
+    },
+    {
+     "id": "t_test_agility__raya2013",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "doi": "10.1682/JRRD.2012.05.0096",
+      "zitat": "Raya MA et al. J Rehabil Res Dev 50(7), 2013",
+      "lizenz": "ungeklärt"
+     },
+     "design": {
+      "n": 97,
+      "geschlecht": "m",
+      "abstand": "24-48 h (Abstract)"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen",
+     "traegt_urteil": false,
+     "grund": "Volltext nicht abrufbar (HTTP 503; curl: Serverzertifikat zu schwach, Prüfung nicht abgeschaltet). Enthält laut Schlagworten SEM/MDC für T-Test und Illinois."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "illinois_agility",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Nur Raya 2013 neu als Kandidat, nicht lesbar.",
+   "gesucht": "EPMC, PubMed",
+   "eintraege": [
+    {
+     "id": "illinois_agility__raya2013",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "doi": "10.1682/JRRD.2012.05.0096"
+     },
+     "design": {
+      "n": 97
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen",
+     "traegt_urteil": false,
+     "grund": "wie bei t_test_agility"
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "standing_broad_jump",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Korrektur zum Bestand: Die AFLW-Batterie 2025 enthält keinen Standweitsprung; Kandidat entfällt.",
+   "gesucht": "Jenner 2025 voll gelesen; EPMC broad jump (Beach-Soccer PMC7940533: Sand, 2 Versuche, kein SEM)",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "approach_vertical_jump",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "keine_quelle",
+   "kurzbefund": "Nur Zuverlässigkeit innerhalb einer Sitzung (10.3389/fphys.2026.1950623).",
+   "gesucht": "EPMC",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "drop_jump_rsi",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "keine_quelle",
+   "kurzbefund": "Neu gesichtet: Kontaktmatte (nur Kontaktzeit, 24 cm) und My Jump Lab (40 cm): unpassend.",
+   "gesucht": "PMC6572231, PMC13211155",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "verweis": "abstaende.nur_verweis: ais_v3",
+    "art": "Mindestzeitraum, Empfehlung einer Institution ohne Studienbeleg"
+   }
+  },
+  {
+   "slug": "shuttle_5_10_5",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "keine_quelle",
+   "kurzbefund": "Nichts Neues.",
+   "gesucht": "EPMC, PubMed",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "ckcuest",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "keine_quelle",
+   "kurzbefund": "Nichts Neues mit Einzelmessfehler zwischen Tagen.",
+   "gesucht": "EPMC",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "special_judo_fitness_test",
+   "bereich": "Kampfsport",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Nichts Neues. Spätere Arbeiten zitieren nur ICC/α aus Štefanovský 2021.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "special_wrestling_fitness_test",
+   "bereich": "Kampfsport",
+   "status": "nur_verweis",
+   "kurzbefund": "Keine neue Quelle mit Test-Retest.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "uchi_komi_fitness_test",
+   "bereich": "Kampfsport",
+   "status": "nur_verweis",
+   "kurzbefund": "Zusätzlich nur eine Pilotstudie (n = 7) zum anderen Protokoll.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [
+    {
+     "id": "uchi_komi_fitness_test__almansba2012",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Almansba R, Sterkowicz S, Sterkowicz-Przybycien K, Comtois AS. Reliability of the Uchikomi Fitness Test: a pilot study. Sci Sports 2012;27:115-118",
+      "doi": "10.1016/j.scispo.2011.09.001",
+      "version": "Endfassung",
+      "lizenz": "keine freie Lizenz",
+      "lizenz_beleg": "Verlagsartikel",
+      "gelesen": "nein",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Judo",
+      "n": 7,
+      "geschlecht": "",
+      "alter": "",
+      "niveau": "",
+      "sitzungen": 3,
+      "abstand": "48 h (laut Suchtreffer, nicht geprüft)",
+      "eingewoehnung": "",
+      "verfahren": "UFT nach Almansba (intermittierend)",
+      "auswertung": "",
+      "fundstelle": "nur Titel/Suchtreffer"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Pilotstudie mit n unter 15 und anderes Protokoll als die 120 s der App."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "jjapt",
+   "bereich": "Kampfsport",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Keine neue Quelle.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "taikt_kick_test",
+   "bereich": "Kampfsport",
+   "status": "nur_verweis",
+   "kurzbefund": "Die CC-BY-Übersicht (Sports 2024;12:278) nennt nur Spannen über alle Kenngrössen; nicht verwendbar.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "taaa_test",
+   "bereich": "Kampfsport",
+   "status": "keine_quelle",
+   "kurzbefund": "Originalarbeit gelesen: keine Wiederholungsmessung.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [
+    {
+     "id": "taaa_test__taati2022",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Taati B, Arazi H, Bridge CA, Franchini E. A new taekwondo-specific field test for estimating aerobic power, anaerobic fitness, and agility performance. PLoS One 2022;17:e0264910",
+      "doi": "10.1371/journal.pone.0264910",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Taekwondo, Rot-/Schwarzgurt, Iran",
+      "n": null,
+      "geschlecht": "m",
+      "alter": "18–35 J.",
+      "niveau": "mind. 3 J. Training",
+      "sitzungen": 1,
+      "abstand": "keine Testwiederholung",
+      "eingewoehnung": "",
+      "verfahren": "TAAA (Originalarbeit)",
+      "auswertung": "",
+      "fundstelle": "Volltext"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Originalarbeit des TAAA: keine Test-Retest-Messung. Der berichtete CV ist die Streuung zwischen Personen."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "ksat_karate",
+   "bereich": "Kampfsport",
+   "status": "nur_verweis",
+   "kurzbefund": "Zwei Test-Retest-Arbeiten, beide nicht frei oder ungeklärt. Eine freie Übersicht gibt die Zahlen fehlerhaft wieder.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [
+    {
+     "id": "ksat_karate__chaabene2012_biolsport",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Chaabène H, Hachana Y, Attia A, Mkaouer B, Chaabouni S, Chamari K. Relative and absolute reliability of karate specific aerobic test (KSAT) in experienced male athletes. Biol Sport 2012;29:211-215",
+      "doi": "10.5604/20831862.1003485",
+      "version": "Endfassung",
+      "lizenz": "ungeklärt",
+      "lizenz_beleg": "Crossref ohne Lizenz; DOAJ-Artikeleintrag ohne Lizenzfeld; OpenAlex «closed»; Termedia-Seite zeigt nur Abstract",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "männliche Karatekas",
+      "n": 16,
+      "geschlecht": "m",
+      "alter": "22,2 ± 3,7 J.",
+      "niveau": "erfahren (9,2 J. Karate)",
+      "sitzungen": 2,
+      "abstand": "im Abstract nicht genannt",
+      "eingewoehnung": "",
+      "verfahren": "KSAT, Zeit bis Erschöpfung",
+      "auswertung": "",
+      "fundstelle": "Abstract (DOAJ/OpenAlex)"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Lizenz ungeklärt, Abstand unbekannt. Neben der JSCR-Arbeit (n = 19) zweite eigenständige Test-Retest-Angabe: Kandidat für Volltext und Rechteklärung."
+    },
+    {
+     "id": "ksat_karate__chaabene2018_review",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Chaabène H, Negra Y, Capranica L, et al. Tests for the assessment of sport-specific performance in olympic combat sports: a systematic review. Front Physiol 2018;9:386 (PMC5902544), Tab. 4 – gibt Chaabène 2012 (JSCR und Biol Sport) wieder",
+      "doi": "10.3389/fphys.2018.00386",
+      "version": "Endfassung",
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Europe PMC Lizenzfeld und XML",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "männliche Karatekas",
+      "n": null,
+      "geschlecht": "m",
+      "alter": "siehe Primärarbeiten",
+      "niveau": "erfahren",
+      "sitzungen": 2,
+      "abstand": "in der Übersicht je Zeile nicht angegeben",
+      "eingewoehnung": "",
+      "verfahren": "KSAT, Zeit bis Erschöpfung",
+      "auswertung": "",
+      "fundstelle": "Tab. 4"
+     },
+     "werte": [],
+     "nachrechnung": null,
+     "quellenfehler": null,
+     "abweichung_app": [],
+     "auflagen": [
+      "Primärvolltext lesen (Abstand, Ablauf, Audiodatei)",
+      "App-Text nennt die KSAT-Sequenz nicht vollständig"
+     ],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Zweitwiedergabe; Abstand zwischen den Sitzungen nicht belegt, Zeilen in der Übersicht falsch zugeordnet. Kein tragender Wert ohne Primärvolltext. Status: nur Sekundärbeleg.",
+     "hinweis_werte": "Keine Zahlen übernommen: fehlerhafte Zweitwiedergabe unfreier Arbeiten."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "peak_punch_force",
+   "bereich": "Kampfsport",
+   "status": "nur_variante",
+   "kurzbefund": "Keine neue Quelle. Finlay 2023 bleibt (n = 10).",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "powerkube_punch_power",
+   "bereich": "Kampfsport",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Nur in-vitro-Gerätewiederholbarkeit.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [
+    {
+     "id": "powerkube_punch_power__delvecchio2022",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Del Vecchio L, Whitting J, Hollier J, Keene A, Climstein M. Reliability and practical use of a commercial device for measuring punch and kick impact kinetics. Sports 2022;10:206 (PMC9784821)",
+      "doi": "10.3390/sports10120206",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "PMC-Artikel (MDPI)",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "kein Mensch: Fallgewicht auf PowerKube (in vitro)",
+      "n": 0,
+      "geschlecht": "-",
+      "alter": "-",
+      "niveau": "-",
+      "sitzungen": 1,
+      "abstand": "Serien am selben Versuchsaufbau, nicht zwischen Tagen",
+      "eingewoehnung": "",
+      "verfahren": "Fallgewicht 8,04 kg, je Bedingung 2 × 20 Fälle",
+      "auswertung": "",
+      "fundstelle": "Methods; Tab. 3"
+     },
+     "werte": [
+      {
+       "kennzahl": "TEM relativ (Bereich über Bedingungen und Grössen)",
+       "wert": "0,8–3,6",
+       "einheit": "%"
+      }
+     ],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Gerätefehler allein, ohne biologische Streuung und nicht zwischen Tagen: keine Schwelle."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "fencing_endurance_test",
+   "bereich": "Kampfsport",
+   "status": "keine_quelle",
+   "kurzbefund": "Laut Übersicht Chaabène 2018 wurde für Weichenberger 2012 keine Test-Retest-Reliabilität berichtet.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "punch_test_60s",
+   "bereich": "Kampfsport",
+   "status": "keine_quelle",
+   "kurzbefund": "Kein Messfehler zur Schlagzahl gefunden.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "punch_test_180s",
+   "bereich": "Kampfsport",
+   "status": "keine_quelle",
+   "kurzbefund": "Kein Messfehler zur Schlagzahl zwischen Tagen.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [
+    {
+     "id": "punch_test_180s__dunn_thesis",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Dunn EC. The manifestations of fatigue in amateur boxing performance. Dissertation, Edith Cowan University (ro.ecu.edu.au/theses/2195)",
+      "doi": "",
+      "version": "Endfassung",
+      "lizenz": "ungeklärt",
+      "lizenz_beleg": "Repository-Seite ohne Lizenz",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "männliche Amateurboxer",
+      "n": null,
+      "geschlecht": "m",
+      "alter": "",
+      "niveau": "hochtrainiert",
+      "sitzungen": 2,
+      "abstand": "nur innerhalb eines Tages berichtet",
+      "eingewoehnung": "",
+      "verfahren": "3-min-Schlagtest mit Kraftmessung",
+      "auswertung": "",
+      "fundstelle": "Zusammenfassung der Repository-Seite"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Im Abstract nur Reliabilität innerhalb eines Tages für Schlagkraft, nichts zur Schlagzahl."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "kick_test_60s",
+   "bereich": "Kampfsport",
+   "status": "keine_quelle",
+   "kurzbefund": "Nur Werte zu anderen Tests (FSKT, 10-s-Serien), nicht 60 s.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "sprawl_test_60s",
+   "bereich": "Kampfsport",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine neue Quelle.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "repeated_throws_30s",
+   "bereich": "Kampfsport",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Keine neue Quelle.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "grappling_circuit_5min",
+   "bereich": "Kampfsport",
+   "status": "keine_quelle",
+   "kurzbefund": "Eigenes Verfahren; keine Quelle.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "combat_rounds",
+   "bereich": "Kampfsport",
+   "status": "keine_quelle",
+   "kurzbefund": "Eigenes Verfahren; keine Quelle.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "fatigue_circuit_4x30s",
+   "bereich": "Kampfsport",
+   "status": "keine_quelle",
+   "kurzbefund": "Eigenes Verfahren; keine Quelle.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "pencak_silat_agility",
+   "bereich": "Kampfsport",
+   "status": "keine_quelle",
+   "kurzbefund": "Kein Test-Retest zu einem definierten Parcours; Treffer (Retos 2025, angepasster Illinois-Test u. a.) nicht gelesen, anderes Verfahren.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026; auch indonesisch",
+   "eintraege": [],
+   "abstand": null
+  },
+  {
+   "slug": "gi_grip_hang",
+   "bereich": "Kampfsport",
+   "status": "nur_verweis",
+   "kurzbefund": "Neu: Silva 2012 (BJJ, n = 20, 24 h), Lizenz ungeklärt.",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [
+    {
+     "id": "gi_grip_hang__silva2012",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Silva BVC, Junior MM, Simim MAM, Rezende FN, Franchini E, Mota GR. Reliability in kimono grip strength tests and comparison between elite and non-elite Brazilian Jiu-Jitsu players. Arch Budo 2012;8:103-107",
+      "doi": "10.12659/AOB.883023",
+      "version": "Endfassung",
+      "lizenz": "ungeklärt",
+      "lizenz_beleg": "Crossref ohne Lizenzfeld; OpenAlex «closed»; Verlagsseite am 23.12.2026 HTTP 503",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Brasilianisches Jiu-Jitsu; Reliabilitätsteil",
+      "n": 20,
+      "geschlecht": "im Abstract nicht angegeben",
+      "alter": "im Abstract nicht angegeben",
+      "niveau": "BJJ",
+      "sitzungen": 2,
+      "abstand": "24 h",
+      "eingewoehnung": "",
+      "verfahren": "Kimono-Griff: maximale Haltezeit (MSL) und 15 min später maximale Wiederholungen (MNR)",
+      "auswertung": "",
+      "fundstelle": "Abstract (über OpenAlex)"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "abweichung_app": [],
+     "auflagen": [
+      "Volltext lesen: Geschlecht, Alter, Griffweite, Abbruchkriterium",
+      "Wiederholungstest lief 15 min nach dem Haltetest (Vorbelastung)"
+     ],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Lizenz ungeklärt, nur Abstract. Inhaltlich stärkster Kandidat (zwischen Tagen, n über 15, Protokoll nah, Bland-Altman-Grenzen gedruckt): Volltext und Nutzungsrecht klären."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "judogi_chin_up_hold",
+   "bereich": "Kampfsport",
+   "status": "nur_verweis",
+   "kurzbefund": "Neu: Silva 2012 (BJJ, nicht Judo).",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [
+    {
+     "id": "judogi_chin_up_hold__silva2012",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Silva BVC, Junior MM, Simim MAM, Rezende FN, Franchini E, Mota GR. Reliability in kimono grip strength tests and comparison between elite and non-elite Brazilian Jiu-Jitsu players. Arch Budo 2012;8:103-107",
+      "doi": "10.12659/AOB.883023",
+      "version": "Endfassung",
+      "lizenz": "ungeklärt",
+      "lizenz_beleg": "Crossref ohne Lizenzfeld; OpenAlex «closed»; Verlagsseite am 23.12.2026 HTTP 503",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Brasilianisches Jiu-Jitsu; Reliabilitätsteil",
+      "n": 20,
+      "geschlecht": "im Abstract nicht angegeben",
+      "alter": "im Abstract nicht angegeben",
+      "niveau": "BJJ",
+      "sitzungen": 2,
+      "abstand": "24 h",
+      "eingewoehnung": "",
+      "verfahren": "Kimono-Griff: maximale Haltezeit (MSL) und 15 min später maximale Wiederholungen (MNR)",
+      "auswertung": "",
+      "fundstelle": "Abstract (über OpenAlex)"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "abweichung_app": [
+      "Gruppe BJJ, nicht Judo"
+     ],
+     "auflagen": [
+      "Volltext lesen: Geschlecht, Alter, Griffweite, Abbruchkriterium",
+      "Wiederholungstest lief 15 min nach dem Haltetest (Vorbelastung)"
+     ],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Lizenz ungeklärt, nur Abstract. Inhaltlich stärkster Kandidat (zwischen Tagen, n über 15, Protokoll nah, Bland-Altman-Grenzen gedruckt): Volltext und Nutzungsrecht klären."
+    },
+    {
+     "id": "judogi_chin_up_hold__zweitzitat_jgst",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Zweitzitat in PMC9220037 (Biology 2022, Dehydration … judo), Methods, Verweise [32] Franchini 2011 (Arch Budo 7:1) und [33] Silva 2012",
+      "doi": "10.3390/biology11060872",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0 (zitierende Arbeit); Primärquellen ungeklärt",
+      "lizenz_beleg": "Europe PMC Volltext/Lizenzfeld",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "zitierte Werte, Gruppe nicht genannt",
+      "n": null,
+      "geschlecht": "",
+      "alter": "",
+      "niveau": "",
+      "sitzungen": 2,
+      "abstand": "nicht genannt",
+      "eingewoehnung": "",
+      "verfahren": "Judogi grip strength test dynamisch und isometrisch",
+      "auswertung": "",
+      "fundstelle": "Methods"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [
+      "Die als «limits of agreement» zitierten zwei Zahlen entsprechen im Abstract von Silva 2012 den mittleren Differenzen (Bias), nicht den Übereinstimmungsgrenzen. Daraus darf kein SEM abgeleitet werden."
+     ],
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Nur Zweitzitat und fehlerhaft: als nicht verwendbar führen."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "judogi_chin_up_reps",
+   "bereich": "Kampfsport",
+   "status": "nur_verweis",
+   "kurzbefund": "Neu: Silva 2012 (BJJ, nicht Judo).",
+   "gesucht": "Europe PMC, PubMed, WebSearch (en/pt/es/pl/fr), 23.12.2026",
+   "eintraege": [
+    {
+     "id": "judogi_chin_up_reps__silva2012",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Silva BVC, Junior MM, Simim MAM, Rezende FN, Franchini E, Mota GR. Reliability in kimono grip strength tests and comparison between elite and non-elite Brazilian Jiu-Jitsu players. Arch Budo 2012;8:103-107",
+      "doi": "10.12659/AOB.883023",
+      "version": "Endfassung",
+      "lizenz": "ungeklärt",
+      "lizenz_beleg": "Crossref ohne Lizenzfeld; OpenAlex «closed»; Verlagsseite am 23.12.2026 HTTP 503",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Brasilianisches Jiu-Jitsu; Reliabilitätsteil",
+      "n": 20,
+      "geschlecht": "im Abstract nicht angegeben",
+      "alter": "im Abstract nicht angegeben",
+      "niveau": "BJJ",
+      "sitzungen": 2,
+      "abstand": "24 h",
+      "eingewoehnung": "",
+      "verfahren": "Kimono-Griff: maximale Haltezeit (MSL) und 15 min später maximale Wiederholungen (MNR)",
+      "auswertung": "",
+      "fundstelle": "Abstract (über OpenAlex)"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "abweichung_app": [
+      "Gruppe BJJ; Wiederholungen nach Vorbelastung durch den Haltetest"
+     ],
+     "auflagen": [
+      "Volltext lesen: Geschlecht, Alter, Griffweite, Abbruchkriterium",
+      "Wiederholungstest lief 15 min nach dem Haltetest (Vorbelastung)"
+     ],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Lizenz ungeklärt, nur Abstract. Inhaltlich stärkster Kandidat (zwischen Tagen, n über 15, Protokoll nah, Bland-Altman-Grenzen gedruckt): Volltext und Nutzungsrecht klären."
+    },
+    {
+     "id": "judogi_chin_up_reps__zweitzitat_jgst",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Zweitzitat in PMC9220037 (Biology 2022, Dehydration … judo), Methods, Verweise [32] Franchini 2011 (Arch Budo 7:1) und [33] Silva 2012",
+      "doi": "10.3390/biology11060872",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0 (zitierende Arbeit); Primärquellen ungeklärt",
+      "lizenz_beleg": "Europe PMC Volltext/Lizenzfeld",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "zitierte Werte, Gruppe nicht genannt",
+      "n": null,
+      "geschlecht": "",
+      "alter": "",
+      "niveau": "",
+      "sitzungen": 2,
+      "abstand": "nicht genannt",
+      "eingewoehnung": "",
+      "verfahren": "Judogi grip strength test dynamisch und isometrisch",
+      "auswertung": "",
+      "fundstelle": "Methods"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [
+      "Die als «limits of agreement» zitierten zwei Zahlen entsprechen im Abstract von Silva 2012 den mittleren Differenzen (Bias), nicht den Übereinstimmungsgrenzen. Daraus darf kein SEM abgeleitet werden."
+     ],
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Nur Zweitzitat und fehlerhaft: als nicht verwendbar führen."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "y_balance_composite",
+   "bereich": "Beobachtungswerte",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Kein tragender Wert. Die Studie an Sportstudierenden widerspricht sich rechnerisch, die andere betrifft nur Personen mit Plattfuss.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "y_balance_composite__flatfoot2024",
+     "status": "passt_mit_auflage",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.1186/s13102-024-00819-3",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Studierende mit flexiblem Plattfuss",
+      "n": 30,
+      "abstand": "14 Tage, gleicher Prüfer",
+      "geschlecht": "16 w, 14 m",
+      "alter": "18-24",
+      "auswertung": "(AT+PM+PL)/(3*Beinlänge)*100"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM",
+       "einheit": "% Beinlänge",
+       "gruppe": "betroffene Seite",
+       "sem": 1.8,
+       "mdc": 4.98,
+       "mdc_niveau": 95,
+       "icc": 0.92,
+       "icc_ki": "0.83-0.96",
+       "icc_typ": "ICC(3,1)",
+       "mittel_1": 98.27,
+       "sd_1": 6.37,
+       "mittel_2": 97.51,
+       "sd_2": 6.2
+      }
+     ],
+     "nachrechnung": "6.3*sqrt(0.08)=1.78; 2.77*1.8=4.99",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [
+      "Nur flexibler Plattfuss; Übertragung entscheiden",
+      "Zwischen Prüfern (gleicher Tag) SEM 2.01"
+     ],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": false,
+     "grund": "Sondergruppe, sechs Probeversuche, kleinerer Fehler (1,80). Nur Bestätigung.",
+     "endurteil": {
+      "kategorie": "nein",
+      "variante": null,
+      "sem": null,
+      "sem_art": null,
+      "einheit": "% Beinlänge",
+      "schwelle_bei_einem_frueheren_wert": null,
+      "gruppe": {
+       "sex": null,
+       "ageMin": 19,
+       "ageMax": 24,
+       "niveau": "Studierende mit flexiblem Plattfuss",
+       "sport": "keiner",
+       "n": 30,
+       "hinweis": "SD aus Standardfehler gerechnet"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [],
+      "quellenfehler": [],
+      "nachrechnung": null,
+      "grund": "Sondergruppe, sechs Probeversuche, kleinerer Fehler (1,80). Nur Bestätigung.",
+      "lizenz": "CC BY 4.0"
+     }
+    },
+    {
+     "id": "y_balance_composite__dshs2021",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Scinicarelli et al. The Reliability of Common Functional Performance Tests within an Experimental Test Battery for the Lower Extremities. Sports 2021;9:100",
+      "doi": "10.3390/sports9070100",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "design": {
+      "population": "Sportstudierende/Athleten",
+      "n": 22,
+      "abstand": "7 Tage, gleicher Prüfer",
+      "geschlecht": "14 m, 8 w",
+      "alter": "23.3±3.9",
+      "verfahren": "Move2Perform, barfuss, Hände an Hüfte, bester von 3"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM",
+       "einheit": "% Beinlänge",
+       "gruppe": "dominant",
+       "sem": 1.46,
+       "mdc": 4.03,
+       "icc": 0.89,
+       "mittel_1": 86.8,
+       "sd_1": 4.7,
+       "mittel_2": 87.4,
+       "sd_2": 4.1
+      },
+      {
+       "kennzahl": "SEM",
+       "einheit": "% Beinlänge",
+       "gruppe": "nicht dominant",
+       "sem": 2.21,
+       "mdc": 6.11,
+       "icc": 0.71,
+       "mittel_1": 85.8,
+       "sd_1": 4.6,
+       "mittel_2": 87.2,
+       "sd_2": 3.5
+      }
+     ],
+     "nachrechnung": "4.4*sqrt(0.11)=1.46; 4.05*sqrt(0.29)=2.18",
+     "quellenfehler": [
+      "ICC-KI für n=22 unplausibel eng",
+      "CV-Spalte offenbar SD/Mittel zwischen Personen"
+     ],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [
+      "Zweitlesung; konservativ den grösseren Seitenwert"
+     ],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": false,
+     "grund": "Gedruckte Zuverlässigkeit, Alpha und p-Wert ergeben drei verschiedene Fehler (2,21, 2,36 und 2,53), der Widerspruch ist nicht erklärbar. Nach der eigenen Regel kein tragender Wert.",
+     "endurteil": {
+      "kategorie": "nein",
+      "variante": "Summenwert, bester von 3",
+      "sem": null,
+      "sem_art": null,
+      "einheit": "% Beinlänge",
+      "schwelle_bei_einem_frueheren_wert": null,
+      "gruppe": {
+       "sex": null,
+       "ageMin": 18,
+       "ageMax": 30,
+       "niveau": "Sportstudierende",
+       "sport": "nicht festgelegt",
+       "n": 22,
+       "hinweis": "23,3 ± 3,9, Einschluss 18–30"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [
+       "Beobachtungswerte haben heute kein Urteil: Urteilsfunktion und Felder für Verfahren und Prüfer fehlen",
+       "Bein (Seite)",
+       "Y-Gerät, barfuss, Hände an der Hüfte",
+       "bester von 3",
+       "Beinlänge gleich gemessen"
+      ],
+      "quellenfehler": [
+       "ICC und Alpha unvereinbar",
+       "Vertrauensintervalle der ICC für n = 22 zu eng"
+      ],
+      "nachrechnung": "nicht dominant: aus p = 0,081 und Differenz 1,4 → 2,53 (Rundung 2,35–2,71); aus Alpha 0,80 → 2,36; dominant 1,77 bzw. 1,70",
+      "grund": "Gedruckte Zuverlässigkeit, Alpha und p-Wert ergeben drei verschiedene Fehler (2,21, 2,36 und 2,53), der Widerspruch ist nicht erklärbar. Nach der eigenen Regel kein tragender Wert.",
+      "lizenz": "CC BY 4.0",
+      "hinweis": "Entscheid der Schlussprüfung, ersetzt das Endurteil"
+     }
+    },
+    {
+     "id": "y_balance_composite__trail2025",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.3390/sports13100352",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Trailläufer",
+      "n": 35,
+      "abstand": "7-14 Tage"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen",
+     "traegt_urteil": false,
+     "grund": "Nur Richtungen in cm, kein Composite, grosser Lerneffekt."
+    },
+    {
+     "id": "y_balance_composite__novice2023",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.3390/mps6020041",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Laufanfänger",
+      "n": 16,
+      "abstand": "7-12 Tage"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Nur je Richtung."
+    },
+    {
+     "id": "y_balance_composite__soccer2020",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.1371/journal.pone.0236341",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Jugendfussball",
+      "n": 14,
+      "abstand": "3-7 Tage"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Intra-rater n=14 Personen (<15), Widerspruch CV/LoA."
+    },
+    {
+     "id": "y_balance_composite__kein_sem2025",
+     "status": "verworfen",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.3390/jfmk10040455",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "",
+      "n": 42,
+      "abstand": null
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Kein SEM, Rohsumme cm, Druckfehler."
+    },
+    {
+     "id": "y_balance_composite__powden2019",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.26603/ijspt20190683",
+      "version": null,
+      "lizenz": null,
+      "lizenz_beleg": null,
+      "gelesen": "nur Verweis",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Lizenz unbekannt"
+    },
+    {
+     "id": "y_balance_composite__plisky2021",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.26603/001c.27634",
+      "version": null,
+      "lizenz": null,
+      "lizenz_beleg": null,
+      "gelesen": "nur Verweis",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "NC"
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "fms_total",
+   "bereich": "Beobachtungswerte",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine frei lizenzierte Test-Retest-Studie zwischen Tagen; nur Verweise.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "fms_total__teyhen2012",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "The Functional Movement Screen: a reliability study",
+      "doi": "10.2519/jospt.2012.3838",
+      "version": null,
+      "lizenz": null,
+      "lizenz_beleg": null,
+      "gelesen": "nur Verweis",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Lizenz unbekannt; zwischen Tagen, gleicher Prüfer: erster Kandidat für Rechteklärung"
+    },
+    {
+     "id": "fms_total__smith2017",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.1016/j.ptsp.2017.07.001",
+      "version": null,
+      "lizenz": null,
+      "lizenz_beleg": null,
+      "gelesen": "nur Verweis",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Lizenz unbekannt; männliche Schulathleten"
+    },
+    {
+     "id": "fms_total__jat2013",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Test-retest and interrater reliability of the functional movement screen",
+      "doi": "10.4085/1062-6050-48.2.11",
+      "version": null,
+      "lizenz": null,
+      "lizenz_beleg": null,
+      "gelesen": "nur Verweis",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Lizenz nicht frei belegt"
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "ankle_dorsiflexion_deg",
+   "bereich": "Beobachtungswerte",
+   "status": "nur_variante",
+   "kurzbefund": "Je ein Wert für den Ausfallschritt mit gebeugtem und mit gestrecktem Knie. Die App legt die Variante nicht fest.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "ankle_dorsiflexion_deg__trail2025",
+     "status": "passt_mit_auflage",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.3390/sports13100352",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Amateur-Trailläufer, Männer",
+      "n": 35,
+      "abstand": "7-14 Tage",
+      "alter": "40.5±8.3",
+      "verfahren": "WBLT, Smartphone-App AngleMeter"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM",
+       "einheit": "°",
+       "gruppe": "rechts",
+       "sem": 1.94,
+       "mdc": 5.39,
+       "icc": 0.941,
+       "mittel_1": 56.0,
+       "sd_1": 7.97,
+       "mittel_2": 55.23,
+       "sd_2": 8.03
+      },
+      {
+       "kennzahl": "SEM",
+       "einheit": "°",
+       "gruppe": "links",
+       "sem": 1.37,
+       "mdc": 3.8,
+       "icc": 0.958,
+       "mittel_1": 54.89,
+       "sd_1": 6.71,
+       "mittel_2": 54.09,
+       "sd_2": 6.68
+      }
+     ],
+     "nachrechnung": "8.0*sqrt(0.059)=1.94",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [
+      "Versuchszahl, Zählweise und Messposition nicht genannt"
+     ],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": false,
+     "grund": "Messstelle, Versuchszahl und Auswertung nicht beschrieben; Winkel um 55° auffällig. 1,94° rechts bestätigt nur die Grössenordnung.",
+     "endurteil": {
+      "kategorie": "nein",
+      "variante": null,
+      "sem": null,
+      "sem_art": null,
+      "einheit": "Grad",
+      "schwelle_bei_einem_frueheren_wert": null,
+      "gruppe": {
+       "sex": "male",
+       "ageMin": 24,
+       "ageMax": 57,
+       "niveau": "Freizeit bis trainiert",
+       "sport": "trail_running",
+       "n": 35,
+       "hinweis": "40,49 ± 8,30"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [],
+      "quellenfehler": [],
+      "nachrechnung": null,
+      "grund": "Messstelle, Versuchszahl und Auswertung nicht beschrieben; Winkel um 55° auffällig. 1,94° rechts bestätigt nur die Grössenordnung.",
+      "lizenz": "CC BY 4.0"
+     }
+    },
+    {
+     "id": "ankle_dorsiflexion_deg__peerj2021",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Zunko et al. Reliability of the weight-bearing ankle dorsiflexion range of motion measurement using a smartphone goniometer application. PeerJ 2021;9:e11977",
+      "doi": "10.7717/peerj.11977",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "design": {
+      "population": "Junge Gesunde",
+      "n": 32,
+      "abstand": "mindestens 24 h, gleicher Prüfer",
+      "geschlecht": "23 w, 9 m",
+      "alter": "~21",
+      "verfahren": "WBLT Knie gebeugt, Smartphone an Achillessehne, 1 Versuch je Seite"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM",
+       "einheit": "°",
+       "gruppe": "rechts",
+       "sem": 1.89,
+       "mdc": 5.24,
+       "icc": 0.72,
+       "icc_ki": "0.49-0.85"
+      },
+      {
+       "kennzahl": "SEM",
+       "einheit": "°",
+       "gruppe": "links",
+       "sem": 1.8,
+       "mdc": 4.99,
+       "icc": 0.82,
+       "icc_ki": "0.66-0.91"
+      }
+     ],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [
+      "1 Versuch statt 3; zwischen Prüfern SEM 1.89-2.34"
+     ],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": true,
+     "grund": "Eine Messung je Termin, mindestens 24 h. Der grössere Wert (rechts) gilt für beide Seiten.",
+     "endurteil": {
+      "kategorie": "erst nach Festlegung der Variante",
+      "variante": "Lunge, Knie gebeugt",
+      "sem": 1.89,
+      "sem_art": "gedruckt",
+      "einheit": "Grad",
+      "schwelle_bei_einem_frueheren_wert": 5.239,
+      "gruppe": {
+       "sex": null,
+       "ageMin": 19,
+       "ageMax": 24,
+       "niveau": "gesunde Erwachsene",
+       "sport": "nicht festgelegt",
+       "n": 32,
+       "hinweis": "20,9 ± 1,7, Spanne 19–27"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [
+       "Beobachtungswerte haben heute kein Urteil: Urteilsfunktion und Felder für Verfahren und Prüfer fehlen",
+       "Belastungstest (Lunge), Knie gebeugt",
+       "Neigungsmesser an der Achillessehne",
+       "Grad, nicht cm",
+       "Seite",
+       "gleicher Prüfer; bei Prüferwechsel sem 2,34"
+      ],
+      "quellenfehler": [],
+      "nachrechnung": null,
+      "grund": "Eine Messung je Termin, mindestens 24 h. Der grössere Wert (rechts) gilt für beide Seiten.",
+      "lizenz": "CC BY 4.0 (Version nur im Lizenzverweis)"
+     }
+    },
+    {
+     "id": "ankle_dorsiflexion_deg__searle2018",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Searle et al. Weight bearing versus non-weight bearing ankle dorsiflexion measurement in people with diabetes: a cross sectional study. BMC Musculoskeletal Disorders 2018;19:183",
+      "doi": "10.1186/s12891-018-2113-8",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "design": {
+      "population": "Erwachsene ohne Diabetes; zweite Gruppe mit Diabetes",
+      "n": 30,
+      "abstand": "5-10 Tage, gleicher Prüfer",
+      "verfahren": "Lunge, Knie GESTRECKT, Digitalwinkelmesser vorne an der Tibia, Mittel aus 3, dominantes Bein",
+      "alter": "28,0 ± 6,8",
+      "geschlecht": "14 von 30 weiblich"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM",
+       "einheit": "°",
+       "gruppe": "ohne Diabetes, Prüfer 1",
+       "sem": 3.2,
+       "mdc": 7.6,
+       "mdc_niveau": null,
+       "icc": 0.85
+      },
+      {
+       "kennzahl": "SEM",
+       "einheit": "°",
+       "gruppe": "ohne Diabetes, Prüfer 2",
+       "sem": 2.6,
+       "mdc": 6.4,
+       "icc": 0.89
+      },
+      {
+       "kennzahl": "SEM",
+       "einheit": "°",
+       "gruppe": "mit Diabetes, Prüfer 1/2",
+       "definition": "2.6 / 2.4; MDC 6.5 / 6.2; ICC 0.83 / 0.85"
+      }
+     ],
+     "nachrechnung": "SD 7.2-8.2*sqrt(0.15)≈2.8-3.2",
+     "quellenfehler": [
+      "Klammerwerte in der SEM-Spalte sind keine KI des SEM (liegen beim Mittelwert)"
+     ],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [
+      "Knie gestreckt (misst Gastrocnemius); nicht auf Kniebeuge-Lunge übertragen"
+     ],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": true,
+     "grund": "5–10 Tage. Grösserer Wert der beiden Prüfer (3,2 statt 2,6).",
+     "endurteil": {
+      "kategorie": "erst nach Festlegung der Variante",
+      "variante": "Lunge, Knie gestreckt",
+      "sem": 3.2,
+      "sem_art": "gedruckt",
+      "einheit": "Grad",
+      "schwelle_bei_einem_frueheren_wert": 8.87,
+      "gruppe": {
+       "sex": null,
+       "ageMin": 22,
+       "ageMax": 41,
+       "niveau": "ohne Diabetes",
+       "sport": "nicht festgelegt",
+       "n": 30,
+       "hinweis": "28,0 ± 6,8, Spanne 21,7–55,9"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [
+       "Beobachtungswerte haben heute kein Urteil: Urteilsfunktion und Felder für Verfahren und Prüfer fehlen",
+       "Belastungstest (Lunge), Knie gestreckt",
+       "Winkelmesser vorn an der Tibia",
+       "dominantes Bein",
+       "Mittel aus 3",
+       "gleicher Prüfer"
+      ],
+      "quellenfehler": [
+       "Gedruckte MDC 7,6 falsch, richtig 8,9"
+      ],
+      "nachrechnung": "Prüfer 2 aus p = 0,17: 2,48, passt zu gedruckt 2,6",
+      "grund": "5–10 Tage. Grösserer Wert der beiden Prüfer (3,2 statt 2,6).",
+      "lizenz": "CC BY 4.0"
+     }
+    },
+    {
+     "id": "ankle_dorsiflexion_deg__wimu2020",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.3390/s20020399",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Profifussballer",
+      "n": 16,
+      "abstand": "2 Wochen",
+      "verfahren": "Inklinometer"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM gedruckt",
+       "einheit": "°",
+       "gruppe": "links/rechts",
+       "definition": "Inklinometer 0.58/0.80"
+      }
+     ],
+     "nachrechnung": "SD_diff/sqrt(2) = 1.75 links, 2.43 rechts (abgeleitet, nicht gedruckt)",
+     "quellenfehler": [
+      "SEM entspricht vermutlich Standardfehler des Mittelwerts"
+     ],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Gedruckter SEM ist nicht SD*sqrt(1-ICC) (ergäbe ~1.3-1.8)."
+    },
+    {
+     "id": "ankle_dorsiflexion_deg__legmotion2017",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.7717/peerj.2820",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Über 65-Jährige",
+      "n": 33,
+      "abstand": "2 Wochen",
+      "verfahren": "Leg Motion, Mittel aus 3"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM",
+       "einheit": "cm",
+       "gruppe": "rechts/links",
+       "definition": "0.43 / 0.29; MDC 1.19 / 0.79"
+      }
+     ],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "cm statt Grad."
+    },
+    {
+     "id": "ankle_dorsiflexion_deg__session2019",
+     "status": "verworfen",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.1186/s13047-019-0347-9",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Nur eine Sitzung."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "sit_and_reach_cm",
+   "bereich": "Beobachtungswerte",
+   "status": "nur_variante",
+   "kurzbefund": "Zwei brauchbare Quellen für verschiedene Varianten: Bestwert und Mittel aus drei Versuchen. Der gedruckte Fehler der zweiten ist sehr wahrscheinlich zu klein.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "sit_and_reach_cm__fphys2022",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Liu et al. Psychometric Properties of Four Common Clinical Tests for Assessing Hamstring Flexibility in Young Adults. Frontiers in Physiology 2022;13:911240",
+      "doi": "10.3389/fphys.2022.911240",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "design": {
+      "population": "Junge sportlich aktive Erwachsene",
+      "n": 40,
+      "abstand": "3 Tage, gleicher Prüfer",
+      "geschlecht": "22 m von 43",
+      "alter": "Tabelle 1: 22,35 ± 2,80; Zusammenfassung nennt dagegen 27,4",
+      "verfahren": "Box, Hände übereinander, ~6 s, Mittel aus 3, mit Aufwärmen inkl. Dehnen"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM",
+       "einheit": "cm",
+       "gruppe": "alle",
+       "sem": 1.62,
+       "mdc": 4.5,
+       "mdc_niveau": 95,
+       "icc": 0.974,
+       "icc_ki": "0.951-0.986",
+       "mittel_1": 4.88,
+       "sd_1": 9.86,
+       "mittel_2": 5.62,
+       "sd_2": 10.28
+      }
+     ],
+     "nachrechnung": "10.07*sqrt(0.026)=1.62",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [
+      "Mittel statt bester Wert",
+      "Zwischen Prüfern (gleicher Tag) SEM 1.23"
+     ],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": true,
+     "grund": "2,27, nicht 1,62. Der gedruckte ICC ist nach den Vertrauensintervallen sehr wahrscheinlich ein Mittelwert-ICC; der Fehler einer Sitzung ist dann √2-mal grösser.",
+     "endurteil": {
+      "kategorie": "erst nach Festlegung der Variante",
+      "variante": "Mittel aus 3",
+      "sem": 2.27,
+      "sem_art": "gerechnet",
+      "einheit": "cm",
+      "schwelle_bei_einem_frueheren_wert": 6.292,
+      "gruppe": {
+       "sex": null,
+       "ageMin": 17,
+       "ageMax": 27,
+       "niveau": "Studierende",
+       "sport": "nicht festgelegt",
+       "n": 40,
+       "hinweis": "22,35 ± 2,80"
+      },
+      "minEarlier": null,
+      "pflichtangaben": [
+       "Beobachtungswerte haben heute kein Urteil: Urteilsfunktion und Felder für Verfahren und Prüfer fehlen",
+       "Auswertung Mittel aus 3 (App: Bestwert)",
+       "gleicher Kasten und Nullpunkt",
+       "Aufwärmen mit Dehnen",
+       "gleicher Prüfer"
+      ],
+      "quellenfehler": [
+       "SEM 1,62 und MDD 4,50 zu klein",
+       "Altersangabe in Zusammenfassung und Tabelle verschieden; verwendet ist die Tabelle"
+      ],
+      "nachrechnung": "Vertrauensintervalle nachgerechnet: Beinheben gedruckt 0,886–0,971, Mittelform (absolut) 0,886–0,971, Einzelform 0,855–0,975; Zehenberührung gedruckt 0,885–0,985, Mittelform 0,885–0,985, Einzelform 0,616–0,990. Für Sit-and-reach selbst trennt das Intervall die Formen nicht. Einzelsitzung 2,24 (absolut) bzw. 2,27 (konsistent)",
+      "grund": "2,27, nicht 1,62. Der gedruckte ICC ist nach den Vertrauensintervallen sehr wahrscheinlich ein Mittelwert-ICC; der Fehler einer Sitzung ist dann √2-mal grösser.",
+      "lizenz": "CC BY (Version nicht genannt)"
+     }
+    },
+    {
+     "id": "sit_and_reach_cm__kampf2025",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.3390/sports13080238",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Ringer, Taekwondo, Nichtsportler 8-15 J.",
+      "n": 240,
+      "abstand": "72 h",
+      "geschlecht": "beide, ~20 je Zelle"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM gedruckt",
+       "einheit": "cm",
+       "gruppe": "alle Zellen",
+       "definition": "meist 0.28-0.51"
+      }
+     ],
+     "nachrechnung": "LoA-Halbbreite 2.2-2.9 cm ergäbe SEM ~0.8-1.0 cm",
+     "quellenfehler": [
+      "SEM und LoA passen nicht zusammen",
+      "Formel im Text SD*(1-ICC)"
+     ],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen",
+     "traegt_urteil": false,
+     "grund": "Widerspruch SEM gegen LoA unerklärt; Drittentscheid (Kampfsport relevant)."
+    },
+    {
+     "id": "sit_and_reach_cm__rugby2021",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Chiwaridzo et al. Absolute and relative reliability of SCRuM test battery components assembled for schoolboy rugby players playing competitive rugby in low-resource settings: A pragmatic in-season test-retest approach. South African Journal of Sports Medicine 2021;33:v33i1a12220",
+      "doi": "10.17159/2078-516x/2021/v33i1a12220",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "design": {
+      "population": "U19 Rugby",
+      "n": 41,
+      "abstand": "7 Tage, gleicher Prüfer",
+      "geschlecht": "m",
+      "alter": "17,5 ± 0,9",
+      "auswertung": "bester von 2",
+      "verfahren": "Kasten mit Nulllinie, Hände übereinander"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM",
+       "einheit": "cm",
+       "gruppe": "alle",
+       "sem": 1.42,
+       "mdc": 3.93,
+       "icc": 0.91
+      }
+     ],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [
+      "2 statt 3 Versuche prüfen",
+      "Zweiter Termin im Mittel 0,6 cm besser (p = 0,05), möglicher Lerneffekt"
+     ],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": true,
+     "grund": "Bestwert, 7 Tage, gleicher Prüfer, damit nah an der App. Zahl von drei Lesungen bestätigt.",
+     "endurteil": {
+      "kategorie": "erst nach Festlegung der Variante",
+      "variante": "Bestwert aus 2",
+      "sem": 1.42,
+      "sem_art": "gedruckt",
+      "einheit": "cm",
+      "schwelle_bei_einem_frueheren_wert": 3.936,
+      "gruppe": {
+       "sex": "male",
+       "ageMin": 16,
+       "ageMax": 18,
+       "niveau": "höchste Schulliga U19; levels in der App nicht gesetzt",
+       "sport": "rugby",
+       "n": 41,
+       "hinweis": "17,5 ± 0,9, Spanne 15,6–18,9"
+      },
+      "minEarlier": 2,
+      "pflichtangaben": [
+       "Beobachtungswerte haben heute kein Urteil: Urteilsfunktion und Felder für Verfahren und Prüfer fehlen",
+       "Bestwert",
+       "gleicher Kasten und Nullpunkt",
+       "gleicher Prüfer",
+       "Eingewöhnung vor dem ersten gewerteten Termin"
+      ],
+      "quellenfehler": [],
+      "nachrechnung": "2,0/√2 = 1,41",
+      "grund": "Bestwert, 7 Tage, gleicher Prüfer, damit nah an der App. Zahl von drei Lesungen bestätigt.",
+      "lizenz": "CC BY 4.0"
+     }
+    },
+    {
+     "id": "sit_and_reach_cm__kosovo2021",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.1016/j.dib.2021.106988",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Erwachsene 18-35",
+      "n": 57,
+      "abstand": "Median 14 Tage"
+     },
+     "werte": [
+      {
+       "kennzahl": "TE",
+       "einheit": "cm",
+       "gruppe": "18-35",
+       "te": 0.89,
+       "icc": 0.98
+      },
+      {
+       "kennzahl": "TE",
+       "einheit": "cm",
+       "gruppe": "60+ (n=61)",
+       "te": 1.9
+      }
+     ],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Methode beschreibt Stuhl-Sit-and-Reach."
+    },
+    {
+     "id": "sit_and_reach_cm__kjaer2016",
+     "status": "verworfen",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.1186/s13102-016-0059-4",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Norwegische Erwachsene",
+      "n": null,
+      "abstand": null
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Volltext enthält keinen Test-Retest (nur Normwerte)."
+    },
+    {
+     "id": "sit_and_reach_cm__ncnd",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "PMC12241607",
+      "version": null,
+      "lizenz": null,
+      "lizenz_beleg": null,
+      "gelesen": "nur Verweis",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "NC-ND"
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "shoulder_rom_deg",
+   "bereich": "Beobachtungswerte",
+   "status": "nur_variante",
+   "kurzbefund": "Nur passive Innenrotation in 90° Abduktion. Für alle anderen Richtungen und für aktive Messung nichts.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "shoulder_rom_deg__pst2020",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Hall et al. Posterior shoulder tightness; an intersession reliability study of 3 clinical tests. Archives of Physiotherapy 2020;10:14",
+      "doi": "10.1186/s40945-020-00084-w",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "OpenAlex 23.12.2026: nicht zurückgezogen; Korrekturen nicht gesondert geprüft"
+     },
+     "design": {
+      "population": "Beschwerdefreie Erwachsene (26 Personen, 52 Schultern)",
+      "n": 26,
+      "abstand": "6-10 Wochen, gleicher Prüfer",
+      "geschlecht": "65% w",
+      "alter": "35±12.7",
+      "verfahren": "IR in 90° Abduktion, Digitalinklinometer, 1 kg Überdruck, Mittel aus 2-3"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM",
+       "einheit": "°",
+       "gruppe": "Innenrotation",
+       "sem": 4.8,
+       "mdc": 13.3,
+       "mdc_niveau": 95,
+       "icc": 0.869,
+       "icc_ki": "0.753-0.928"
+      }
+     ],
+     "nachrechnung": "2.77*4.8=13.3",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [
+      "Schultern nicht unabhängig",
+      "Nur IR; Schiene und Überdruck",
+      "Langer Abstand enthält echte Schwankung (konservativ)"
+     ],
+     "lesestand": "zwei Lesungen und Endurteil am Original",
+     "traegt_urteil": true,
+     "grund": "Linke Schulter, Verschiebung zwischen den Terminen eingerechnet, als vorsichtigster Wert für beide Seiten. Zweimal unabhängig aus den Rohdaten gerechnet. Gilt nicht für Aussenrotation, Gesamtbogen, aktive Messung oder Seitendifferenz.",
+     "endurteil": {
+      "kategorie": "erst nach Festlegung der Variante",
+      "variante": "passive Innenrotation, 90° Abduktion",
+      "sem": 5.84,
+      "sem_art": "aus Rohdaten der Quelle, mit Verschiebung",
+      "einheit": "Grad",
+      "schwelle_bei_einem_frueheren_wert": 16.19,
+      "gruppe": {
+       "sex": null,
+       "ageMin": 18,
+       "ageMax": 60,
+       "niveau": "beschwerdefreie Erwachsene",
+       "sport": "nicht festgelegt",
+       "n": 26,
+       "hinweis": "35 ± 12,7; 52 Schultern. Untergrenze 18 ist eine Setzung («Erwachsene»), nicht gedruckt."
+      },
+      "minEarlier": null,
+      "pflichtangaben": [
+       "Beobachtungswerte haben heute kein Urteil: Urteilsfunktion und Felder für Verfahren und Prüfer fehlen",
+       "passive Innenrotation, 90° Abduktion",
+       "1 kg Überdruck",
+       "Mittel aus 2",
+       "Seite",
+       "gleicher Prüfer"
+      ],
+      "quellenfehler": [
+       "52 Schultern als unabhängig behandelt",
+       "Zunahme um 3,3° nicht berichtet; mit Verschiebung links 5,84"
+      ],
+      "nachrechnung": "rechts 4,46, links 5,51, beide 4,97; links mit Verschiebung 5,84; gedruckt 4,8",
+      "grund": "Linke Schulter, Verschiebung zwischen den Terminen eingerechnet, als vorsichtigster Wert für beide Seiten. Zweimal unabhängig aus den Rohdaten gerechnet. Gilt nicht für Aussenrotation, Gesamtbogen, aktive Messung oder Seitendifferenz.",
+      "lizenz": "CC BY 4.0"
+     }
+    },
+    {
+     "id": "shoulder_rom_deg__photo2022",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.3390/ijerph192114442",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Erwachsene",
+      "n": 24,
+      "abstand": "14 Tage"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Kein IR/ER-Winkel (Flexion, Schürzengriff)."
+    },
+    {
+     "id": "shoulder_rom_deg__imu",
+     "status": "verworfen",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "PMC10490745",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Gesunde",
+      "n": 15,
+      "abstand": "1 Tag"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "IMU, kein SEM für die Tageswiederholung geprüft."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "shoulder_er_ir_ratio",
+   "bereich": "Beobachtungswerte",
+   "status": "keine_quelle",
+   "kurzbefund": "Kein Messfehler des Verhältnisses zwischen Tagen gefunden.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "shoulder_er_ir_ratio__surf2018",
+     "status": "verworfen",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.3390/sports6020052",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Kontrollgruppe",
+      "n": 21,
+      "abstand": null
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "SEM nur für Kraft (N), nicht Verhältnis."
+    },
+    {
+     "id": "shoulder_er_ir_ratio__offen_dynamometer",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.1016/j.jse.2023.03.025",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "nicht gelesen",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Kein PMC-Volltext; ebenso PMC8871015 (EasyForce) nicht ausgewertet."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "shoulder_jps_deg",
+   "bereich": "Beobachtungswerte",
+   "status": "keine_quelle",
+   "kurzbefund": "Nur Wiederholung am selben Tag.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "shoulder_jps_deg__handball2024",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.1177/17585732221139795",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext PubMed/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Aktive Erwachsene/Handballer",
+      "n": 40,
+      "abstand": "10 Minuten",
+      "verfahren": "Laserpointer, 90° Flexion, 5 Versuche"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM",
+       "einheit": "°",
+       "gruppe": "dominant",
+       "sem": 0.7,
+       "mdc": 1.9,
+       "icc": 0.78
+      }
+     ],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Nicht zwischen Tagen."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "jps_knee_deg",
+   "bereich": "Beobachtungswerte",
+   "status": "keine_quelle",
+   "kurzbefund": "Nichts Tragendes.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "jps_knee_deg__luna2022",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.3390/ijerph192315885",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Studenten, Männer",
+      "n": 24,
+      "abstand": "1 Woche",
+      "verfahren": "Luna-Roboter, Mittel aus 2"
+     },
+     "werte": [],
+     "nachrechnung": "2.40/sqrt(24)=0.49 = gedruckt; SD*sqrt(1-ICC)=0.88",
+     "quellenfehler": [
+      "SEM = SD/sqrt(n)"
+     ],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Gedruckter SEM ist Standardfehler des Mittelwerts."
+    },
+    {
+     "id": "jps_knee_deg__egonio2022",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.1038/s41598-022-26932-2",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Aktive Erwachsene",
+      "n": 20,
+      "abstand": "2 Wochen",
+      "verfahren": "Elektrogoniometer, 2x3 min Dauerreproduktion (19-92 Wiederholungen)"
+     },
+     "werte": [
+      {
+       "kennzahl": "MDC",
+       "einheit": "°",
+       "gruppe": "Absolutfehler",
+       "mdc": 6.8,
+       "icc": 0.424,
+       "definition": "MDC laut Quelle = 2*SEM"
+      }
+     ],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Protokoll weicht stark von 3 Versuchen ab."
+    },
+    {
+     "id": "jps_knee_deg__app_inklino",
+     "status": "verworfen",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "PMC11419353",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Nur innerhalb einer Sitzung."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "lateral_scapular_slide_cm",
+   "bereich": "Beobachtungswerte",
+   "status": "nur_variante",
+   "kurzbefund": "SEM nur für Einzelabstand je Seite, nicht für die Seitendifferenz der App.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "lateral_scapular_slide_cm__shadmehr2014",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.1155/2014/384149",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Männliche Sportler (Basketball u. a.)",
+      "n": 30,
+      "abstand": "1 Woche, gleicher Prüfer",
+      "verfahren": "modifizierter LSST, Digitalschieblehre"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM",
+       "einheit": "cm",
+       "gruppe": "P1 Arm hängend",
+       "sem": 0.32,
+       "icc": 0.94
+      },
+      {
+       "kennzahl": "SEM",
+       "einheit": "cm",
+       "gruppe": "P2 90° Abduktion",
+       "sem": 0.74,
+       "icc": 0.79
+      },
+      {
+       "kennzahl": "SEM",
+       "einheit": "cm",
+       "gruppe": "P3 90° Skaption",
+       "sem": 0.59,
+       "icc": 0.82
+      },
+      {
+       "kennzahl": "SEM",
+       "einheit": "cm",
+       "gruppe": "zwischen Prüfern P1-P3",
+       "definition": "0.71 / 1.08 / 0.82"
+      }
+     ],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [
+      "App wertet Seitendifferenz"
+     ],
+     "auflagen": [],
+     "lesestand": "zwei Lesungen",
+     "traegt_urteil": false,
+     "grund": "Messgrösse passt nicht; nicht still auf Differenz hochrechnen."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "stork_balance_s",
+   "bereich": "Beobachtungswerte",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine passende Studie zwischen Tagen.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "stork_balance_s__pelvis",
+     "status": "verworfen",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "PMC6495002",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "'Standing stork test' ist dort ein Beckentest."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "flamingo_falls",
+   "bereich": "Beobachtungswerte",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine passende Studie zwischen Tagen.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "flamingo_falls__children2020",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.3390/ijerph17155474",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Kinder",
+      "n": null,
+      "abstand": "selbe Sitzung"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Drei Versuche in einer Sitzung."
+    },
+    {
+     "id": "flamingo_falls__eurofit2002",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.2466/pms.2002.95.3f.1295",
+      "version": null,
+      "lizenz": null,
+      "lizenz_beleg": null,
+      "gelesen": "nur Verweis",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Lizenz unbekannt; Eurofit-Test-Retest bei Studierenden"
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "stability_index",
+   "bereich": "Beobachtungswerte",
+   "status": "keine_quelle",
+   "kurzbefund": "Gerätespezifisch; kein gemeinsamer Wert möglich.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "stability_index__geraete",
+     "status": "nur_variante",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.3390/s26216757",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "heruntergeladen/Suchtreffer, nicht ausgewertet",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Herstellerindex; ebenso 10.1155/2021/9233453 und 10.1016/j.heliyon.2021.e06647 (nicht ausgewertet)."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "sebt_composite_pct",
+   "bereich": "Beobachtungswerte",
+   "status": "keine_quelle",
+   "kurzbefund": "Kein CC-BY-Composite zwischen Tagen gefunden; App-Protokoll (Richtungszahl) unbestimmt.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "sebt_composite_pct__intrasession",
+     "status": "verworfen",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "PMC6571006",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Abstract/Suchtreffer",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {},
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Nur innerhalb einer Sitzung."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "uq_y_balance_pct",
+   "bereich": "Beobachtungswerte",
+   "status": "keine_quelle",
+   "kurzbefund": "Kein tragender Wert. Teixeira 2022 (CC BY) nachprüfen.",
+   "gesucht": "Europe PMC REST, PubMed, WebSearch, Bestand; 2026-12-23",
+   "eintraege": [
+    {
+     "id": "uq_y_balance_pct__teixeira2022",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.1590/s1980-657420220009921",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "nicht gelesen",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Junge Erwachsene",
+      "n": 35,
+      "abstand": "7 Tage"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Deckt laut Titel UQ-Y-Balance ab; hier nicht gelesen (SciELO 403, nicht umgangen). Im Bestand beim CKCUEST: SEM wohl aus ICC gemittelter Sitzungen."
+    },
+    {
+     "id": "uq_y_balance_pct__octobalance2021",
+     "status": "verworfen",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.3390/ijerph18105057",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "Männliche Sportler",
+      "n": 25,
+      "abstand": "1 Woche"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Kein SEM, kein Composite in % Armlänge."
+    },
+    {
+     "id": "uq_y_balance_pct__youth2021",
+     "status": "verworfen",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "",
+      "doi": "10.1371/journal.pone.0253144",
+      "version": null,
+      "lizenz": "CC BY",
+      "lizenz_beleg": "Lizenzangabe Volltext/Europe PMC",
+      "gelesen": "Volltext Europe PMC/PMC",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "10-17 Jahre",
+      "n": 665,
+      "abstand": null
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": null,
+     "abweichung_app": [],
+     "auflagen": [],
+     "lesestand": "einfach",
+     "traegt_urteil": false,
+     "grund": "Normwertstudie; eigener Test-Retest nicht berichtet."
+    }
+   ],
+   "abstand": null
+  },
+  {
+   "slug": "sprint_30m",
+   "bereich": "Sprung und Schnelligkeit",
+   "status": "keine_quelle",
+   "kurzbefund": "Nachsuche ohne neuen Fund; der Stand in messfehler.json gilt weiter.",
+   "gesucht": "",
+   "eintraege": [],
+   "abstand": null
+  }
+ ],
+ "abstaende": {
+  "frage": "Ausdrückliche Empfehlungen, wann/wie oft ein Leistungstest wiederholt werden soll",
+  "stand": "2026-12-23",
+  "abstand_empfehlung": null,
+  "gesamtbefund": "Kein allgemeiner Wiederholungsabstand für alle Leistungstests gefunden. Für Kraft und Schnellkraft nennt eine Institution einen Mindestzeitraum (ais_v3).",
+  "empfehlungen_frei": [
+   {
+    "id": "army_aft",
+    "quelle": "U.S. Army, Seite Army Fitness Test, FAQ Combat Field Test (https://www.army.mil/aft/)",
+    "lizenz": "Werk der US-Regierung (gemeinfrei angenommen; auf der Seite nicht eigens geprüft)",
+    "wortlaut": "will take one AFT and one CFT annually",
+    "tests": "Army Fitness Test, Combat Field Test",
+    "population": "Vollzeit-Soldaten in Kampfverwendungen",
+    "art": "Dienstvorschrift, keine wissenschaftliche Empfehlung",
+    "lesestand": "nur über WebFetch-Auswertung, nicht am Originaltext geprüft"
+   }
+  ],
+  "nur_verweis": [
+   {
+    "id": "fis_konsens",
+    "quelle": "International Ski and Snowboard Federation consensus statement on training and testing, BMJ Open Sport Exerc Med (PMC12410619)",
+    "lizenz": "CC BY-NC 4.0",
+    "fundstelle": "Abschnitt Re-testing considerations und Aussagen um #140 und #204",
+    "tests": "Testbatterie Ski/Snowboard",
+    "population": "alpine und Freestyle-Skirennläufer und Snowboarder",
+    "art": "Konsens (Expertenmeinung mit Literatur)",
+    "hinweis": "Enthält ausdrückliche Angaben zum Wiederholungszeitpunkt; sportartspezifisch, nicht als allgemeiner Abstand verwendbar. Kein Wortlaut, keine Zahl."
+   },
+   {
+    "id": "nata2014",
+    "quelle": "bereits bekannt, siehe kampfsport/funde.json",
+    "lizenz": "keine freie Lizenz"
+   },
+   {
+    "id": "ais_v3",
+    "quelle": "Australian Institute of Sport, National Protocols for the Assessment of Strength and Power, Version 3, Abschnitt 2.3 (Frequency and Scheduling of Testing), S. 6; ausport.gov.au, Position statements",
+    "lizenz": "CC BY-NC-ND 4.0 (Rechteseite der Website); im Dokument kein eigener Vermerk gefunden",
+    "tests": "Kraft- und Schnellkrafttests des Dokuments, darunter Squat Jump, Counter Movement Jump und Drop Jump",
+    "population": "Athletinnen und Athleten, auch Para",
+    "art": "Empfehlung einer Institution, im Text ohne Studienbeleg",
+    "lesestand": "zweimal am Original gelesen, in zwei Sitzungen",
+    "hinweis": "Nennt ausdrücklich einen Mindestzeitraum, um eine echte Leistungsveränderung zu beurteilen. Er stützt die Grössenordnung der 42 Tage für diese Testarten als Untergrenze, nicht als Fälligkeit und nicht für andere Tests. Kein Wortlaut, keine Zahl."
+   }
+  ],
+  "bereits_bekannt_frei": [
+   "buchheit2014 (CC BY), siehe kampfsport/funde.json: HF-/HRV-Monitoring, kein Maximaltest"
+  ],
+  "praxis_keine_empfehlung": [
+   {
+    "id": "fussball_umfrage_2024",
+    "quelle": "A survey into the current fitness testing practices of elite male soccer practitioners, Front Physiol 2024 (PMC10985349)",
+    "lizenz": "CC BY",
+    "wortlaut": "optimal formalized fitness testing frequency should be 4.5 ± 2 times per season",
+    "art": "Meinungsumfrage unter Praktikern (Wunschhäufigkeit), keine Leitlinie",
+    "population": "Elitefussball Männer",
+    "tests": "Fitnesstests allgemein"
+   },
+   {
+    "id": "fitback_2024",
+    "quelle": "Joensuu et al., Scand J Med Sci Sports 2024, 10.1111/sms.14593",
+    "lizenz": "CC BY",
+    "wortlaut": "majority of systems assess fitness annually",
+    "art": "Beschreibung bestehender Schulsysteme; in den durchsuchten Stellen keine Empfehlung",
+    "population": "Schulkinder, Europa"
+   },
+   {
+    "id": "surveillance_scoping_2024",
+    "quelle": "Physical Fitness Surveillance ... Scoping Review, Sports Med (PMC11258155)",
+    "lizenz": "CC BY",
+    "wortlaut": "Most systems identified were conducted annually",
+    "art": "Beschreibung",
+    "population": "Kinder/Jugendliche"
+   }
+  ],
+  "gelesen_ohne_abstand": {
+   "hinweis": "per Stichwortsuche im Volltext geprüft, nicht vollständig gelesen",
+   "quellen": [
+    "PMC9213321 Basketball-Testreview (CC BY)",
+    "PMC12369211 ICFSR ältere Menschen (CC BY)",
+    "PMC8343059 30-15-Review (CC BY-NC-ND)",
+    "PMC11511587 Basketball-Monitoring (CC BY)",
+    "PMC12367151 Rugby-League-Delphi (CC BY)",
+    "PMC12460515 deutsche Sporttauglichkeits-Leitlinie (CC BY)",
+    "PMC11863322 YFIT (CC BY-NC-ND)",
+    "CASES Expert Statement Sport Testing 2026 (Berichtsleitlinie)"
+   ]
+  },
+  "nicht_gelesen": [
+   "Weakley et al., Testing and profiling athletes, Strength Cond J (NSCA 403, Repositorium MMU HTTP 202 leer) - wichtigste offene Quelle",
+   "Haugen & Buchheit 2016, 10.1007/s40279-015-0446-0 (nur Abstract, dort kein Abstand)",
+   "CDC STEADI Algorithmus (www.cdc.gov 403; nur Suchausschnitt: jährliches Sturz-Screening ab 65, betrifft Screening, nicht Testwiederholung; ungeprüft)",
+   "DoDI 1308.03 (esd.whs.mil 403)",
+   "Senior Fitness Test, FitnessGram, Eurofit, ALPHA-FIT, BASES-Handbücher (nicht frei zugänglich bzw. nicht gefunden)",
+   "PROESP-Br Tutorial (Verbindung abgebrochen)"
+  ],
+  "ohne_fund": [
+   "1RM",
+   "IMTP",
+   "Sprung",
+   "Sprint",
+   "Ausdauer/Laktat/FTP/CSS/30-15",
+   "Beweglichkeit",
+   "Gleichgewicht",
+   "FMS/Y-Balance",
+   "Seniorentests"
+  ],
+  "mindestdauer_bis_messbare_veraenderung": {
+   "funde": [],
+   "hinweis": "Keine Übersicht gefunden, die Trainingswochen bis zu einer Veränderung über dem Messfehler angibt (wenige gezielte Suchen, keine systematische Suche)."
+  },
+  "42_tage": {
+   "allgemein_belegt": false,
+   "teilweise_gestuetzt": "Kraft und Schnellkraft, als Mindestzeitraum: siehe ais_v3",
+   "datei": "src/domain/nextTest.ts DEFAULT_RETEST_DAYS",
+   "empfehlung": "Als Voreinstellung von KYDON ausweisen. Ein Beleg fehlt für alle übrigen Testarten."
+  },
+  "aus_kampfsportsuche": [
+   {
+    "id": "buchheit2014",
+    "quelle": "Buchheit M. Monitoring training status with HR measures: do all roads lead to Rome? Front Physiol 2014;5:73 (PMC3936188)",
+    "doi": "10.3389/fphys.2014.00073",
+    "art": "Übersichtsarbeit",
+    "test": "submaximaler Belastungstest (Belastungs-HF, HF-Erholung); Ruhe-HRV",
+    "population": "Ausdauer- und Mannschaftssportler",
+    "wortlaut": "«supplement these measures once a week with HRex (and HRR)»; Mannschaftssport: «collect HRex (and eventually HRR) each week on a standardized training day»; Ruhe-HRV «at least 3–4 days per week»",
+    "fundstelle": "Abschnitt zur Wahl der Messgrössen (bei Abb. 8) und Conclusion",
+    "lizenz": "CC BY",
+    "einschraenkung": "Trainingsmonitoring über Herzfrequenz, keine Wiederholung eines Maximal-Leistungstests"
+   },
+   {
+    "id": "nata2014",
+    "quelle": "Broglio SP et al. National Athletic Trainers' Association position statement: management of sport concussion. J Athl Train 2014;49:245-265 (PMC3975780)",
+    "doi": "10.4085/1062-6050-49.1.07",
+    "art": "Leitlinie (Positionspapier)",
+    "test": "Baseline vor Saison nach Gehirnerschütterungs-Protokoll, einschliesslich Gleichgewichtsprüfung",
+    "population": "Jugendliche Athleten, Athleten nach kürzlicher Gehirnerschütterung, wenn machbar alle",
+    "wortlaut": null,
+    "fundstelle": "Recommendations, Evaluation and Return to Play, Nr. 11; Nr. 33 (Kinder)",
+    "lizenz": "© NATA, keine freie Lizenz (nur Verweis, Kurzzitat)",
+    "einschraenkung": "Klinische Ausgangsmessung, keine Leistungsentwicklung; über WebFetch gelesen (erste 100 000 Zeichen)"
+   }
+  ],
+  "offen_kampfsportsuche": [
+   "Haugen & Buchheit 2016, Sprint running performance monitoring (10.1007/s40279-015-0446-0): nicht gelesen, nicht frei in PMC",
+   "Lehrbücher/Testhandbücher (NSCA, Tanner & Gore, FitnessGram, Senior Fitness Test) nicht gelesen",
+   "Für Sprung, Sprint, Kraft, Kampfsport und Beweglichkeit keine gelesene Quelle mit ausdrücklichem Wiederholungsabstand; Suche nicht erschöpfend"
+  ]
+ }
+}

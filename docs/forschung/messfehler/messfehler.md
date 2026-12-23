@@ -93,7 +93,7 @@ Kein tragender Wert. Einzige passende Quelle ist die Video-App bei Kindern; dort
 
 ### `standing_broad_jump` — protokoll_abweichend
 
-Kein tragender Wert. Die freien Kinderstudien (alle CC BY 4.0) weichen im Protokoll ab oder beschreiben es nicht; die Erwachsenenstudie ist CC BY-NC und wertet den besten von 2. Bester offener Kandidat: AFLW-Testbatterie 2025 (CC BY, Volltext nicht erreichbar).
+Kein tragender Wert. Die freien Kinderstudien (alle CC BY 4.0) weichen im Protokoll ab oder beschreiben es nicht; die Erwachsenenstudie ist CC BY-NC und wertet den besten von 2. Der frühere Kandidat AFLW-Testbatterie 2025 entfällt: Sie enthält keinen Standweitsprung (Nachsuche 23.12., [welle3-bewegung.md](welle3-bewegung.md)).
 
 - **standing_broad_jump__sotosanchez2025_vorschule** — protokoll_abweichend, trägt ein Urteil: nein
   - Quelle: Soto-Sánchez J et al. Reliability of the PREFIT fitness-test battery in Chilean preschoolers. Front Pediatr 2025;13 · 10.3389/fped.2025.1654731 · CC BY 4.0 · Endfassung · gelesen: voll
