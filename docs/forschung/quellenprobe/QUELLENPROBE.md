@@ -2,6 +2,8 @@
 
 Stand 23.12.2026, geprüft am Stand `cloud/basis-formel` 38820c8e. **KI-Lesung, keine Fachfreigabe.** Am Code ist nichts geändert.
 
+**Nachtrag vom selben Tag:** Beide falschen Links sind in `cloud/basis-2` berichtigt. Alle Angaben sind inzwischen gegen das Verzeichnis geprüft: [ABGLEICH.md](ABGLEICH.md). Vorschläge zum Wortlaut: [WORTLAUT.md](WORTLAUT.md). Dort sind die weiteren Quellen von drei Regeln nachgelesen; Nr. 32 und 36 stehen dadurch besser da als unten, Nr. 28 schlechter.
+
 ## Ergebnis
 
 Von 40 zufällig gezogenen Quellenangaben tragen 19 ihre Aussage ganz und 11 teilweise. 10 sind mit frei zugänglichem Text nicht prüfbar. Eine erfundene oder zurückgezogene Arbeit war nicht dabei, eine falsche Zahl wurde nicht gefunden.
