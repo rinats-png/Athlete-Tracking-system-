@@ -44,7 +44,7 @@ Grundlage: Betreiberentscheidungen 23.12. ([Abschnitt 2](masterauftraege/08-BETR
 5. **Entwicklung nur gegen den Messfehler** (`src/domain/change.ts`). Vorher heisst es «beobachtet» oder «vorläufig».
 6. **Ziel mit Sicherheit.** `certainty` sagt, ob der Abstand grösser ist als die Schwankung einer Messung.
 7. **Güte der Messung und Güte der Quelle bleiben zwei Angaben.**
-8. **Ohne Rechenregel keine Auswertung.** Für Tests in `UNDEFINED_MEASURE` (heute `taaa_test`) gibt es weder Entwicklung noch Ziel; der Wert bleibt sichtbar.
+8. **Ohne Rechenregel keine Auswertung.** Für Messungen, deren Zahl keine Rechenregel hat (`isUndefinedMeasure`, heute nur alte Punktwerte von `taaa_test`), gibt es weder Entwicklung noch Ziel; der Wert bleibt sichtbar.
 
 ## Zählung
 
@@ -52,25 +52,27 @@ Aus dem Skript. Ein Test kann mehrere Arten tragen, die Zeilen ergeben zusammen 
 
 | Art | ja | bedingt | nein, keine passende Quelle | fachlich nicht sinnvoll |
 |---|---|---|---|---|
-| Norm | 0 | 15 | 142 | 5 |
+| Norm | 0 | 18 | 139 | 5 |
 | Empirisch | 3 | 10 | 144 | 5 |
 | Modelliert | 3 | 0 | 154 | 5 |
-| Orientierung | 14 | 32 | 111 | 5 |
-| Entwicklung | 89 | 72 | 0 | 1 |
-| Ziel | 89 | 72 | 0 | 1 |
+| Orientierung | 17 | 32 | 108 | 5 |
+| Entwicklung | 90 | 72 | 0 | 0 |
+| Ziel | 90 | 72 | 0 | 0 |
 
-Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 144 Tests gibt es Entwicklung und Ziel, aber keinen Fremdvergleich.
+Ohne sinnvolle Auswertung ist kein Test. Für 142 Tests gibt es Entwicklung und Ziel, aber keinen Fremdvergleich.
 
 - Kniebeuge und Kreuzheben zählen nur noch als empirisch: Kleine Wettkampfgruppen (unter 120 Personen) galten vorher als Orientierung (Mangel BW-2 der Abnahme).
 - **ja** heisst: für mindestens eine passende Person heute möglich, mit einer passenden Messung nachgerechnet.
 - **bedingt** bei Norm, Empirisch und Orientierung: Quelle vorhanden, noch nicht eingebaut oder mit offener Bedingung. Bei Entwicklung und Ziel: möglich, wenn Gerät, Vorgabe oder Aufbau gleich bleiben.
 - Die ursprünglich 47 bedingten Orientierungen sind einzeln geprüft: **24 sind «nein»**, 23 bleiben bedingt. Neun gestrichene hat der Erbauer am Bestand bestimmt und die Sitzung Referenzen mit ihren Akten abgeglichen.
   39 hat eine weitere Sitzung an den Originalarbeiten gegengelesen (`docs/forschung/orientierung/gegenpruefung.md` auf `cloud/b-recherche`, Stand a64bbf53). Die übrigen acht (sieben gestrichene und `bosco_jump_60s`) sind nur mit den Akten abgeglichen.
-- Neun Tests, die die App heute mit Vergleich zeigt, gelten als bedingt statt «ja», weil die Gegenlesung sie dem Betreiber vorlegt. Regel: «ja» nur, wenn keine Entscheidung zum Ablauf offen ist.
-  `plank_hold`, `strength_10rm`, `multiple_jump_test`: Anleitung angleichen. `farmers_carry`: Die Gegenlesung empfiehlt Ausblenden. Diese vier sind bis zur Antwort gesperrt.
-  `pull_up_max_reps`, `vertical_jump_reach`, `shuttle_5x5m` (nur mit bestätigter Halle), `seated_med_ball_throw`: Sie empfiehlt einen sichtbaren Hinweis. Er steht jetzt in 8 Sprachen als eigene Zeile an jedem dieser Vergleiche (`src/domain/protocolDeviation.ts`); genügt er dem Betreiber, werden sie wieder «ja».
-  `judogi_chin_up_reps` ist zurückgehalten, weil die Quelle anders zählt. Die App zeigt nur noch die vier genannten. Deshalb nennt `status:referenzen` 21 nutzbare Vergleiche: 14 «ja» der Orientierung (mit Griffkraft), diese vier, zwei nur mit Wettkampffeld (Kniebeuge, Kreuzheben) und zwei, deren Quelle jetzt als modelliert gilt.
-- Von den ursprünglich 15 «ja» der Orientierung sind 14 gegengelesen. `inverted_row_max_reps` war nicht prüfbar (nur Kurzfassung zugänglich). `t_test_agility`: Die App erfasst nicht, ob die Kegel berührt wurden.
+- **Regel bei abweichendem Ablauf (Koordination, 23.12.2026):** Fragt die App jede Bedingung ab, die die Quelle nennt, bleibt der Vergleich («ja»). Sonst ist er «bedingt» und wird zurückgehalten. Eine andere Versuchszahl sperrt nicht, sie wird gekennzeichnet (Betreiberentscheid 25).
+  Die Bedingungen je Test stehen in `docs/forschung/auswertungsarten.json` unter `quelle_bedingungen`; das Skript prüft am Code, ob die App sie verlangt.
+  «Ja» sind damit `vertical_jump_reach`, `seated_med_ball_throw`, `pull_up_max_reps` (mit sichtbarem Hinweis auf den Balken) und `shuttle_5x5m` (nur mit der Variante «in der Halle»). `judogi_chin_up_reps` ist zurückgehalten, weil die Quelle anders zählt.
+  `plank_hold`, `strength_10rm`, `shuttle_5_10_5`: Vergleich nur in der eigenen Variante mit dem Ablauf der Quelle. `farmers_carry`: kein Fremdvergleich.
+- **Regel bei angenommener Altersgrenze (Koordination, 23.12.2026):** Nennt die Quelle eine Grenze nicht, gibt es keinen Fremdvergleich, auch nicht mit Hinweis. Das betrifft ganz `run_1_5_mile`, `squat_jump`, `weighted_pull_up_1rm`, `lactate_step_test`, `fv_profile_ergometer`, `bronco_shuttle_1200m`, `multiple_jump_test` und je eine Gruppe bei `row_2000m` und `wingate_30s`. Regel und Ausnahmen: `alterAngenommen` in `src/data/referencesBase.ts`.
+  Wie viele Vergleiche nutzbar sind, sagt `npm run status:referenzen`.
+- Nicht alle «ja» sind schon von einer zweiten Sitzung geprüft (Zusatzvarianten, TAAA, Cooper-Test, 5-10-5, 2,4 km: offen). `inverted_row_max_reps` war nicht prüfbar (nur Kurzfassung zugänglich). `t_test_agility`: Die App erfasst nicht, ob die Kegel berührt wurden.
 - Ohne weitere Entscheidung einbauen lässt sich nur `deadlift_3rm_aft` (Frauen 18 bis 29). Alles ist KI-Lesung, keine fachliche Freigabe.
 
 ## Warum zurzeit keine Gruppe eine Einstufung ergibt

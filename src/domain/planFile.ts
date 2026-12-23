@@ -1,10 +1,11 @@
+import { withheldReason } from '@/domain/withheldPlans'
 import { z } from 'zod'
 import { exerciseByKey } from '@/data/exercises'
 import { TRAINING_RULES } from '@/data/trainingRules'
 import { INTENTS, type Phase } from '@/domain/trainingTypes'
 import { blocksFor, durationOf } from '@/domain/trainingPlan'
 import type { EvidenceRule } from '@/domain/trainingTypes'
-import { INTENT_OF_TEMPLATE, libraryPlanUsable, materializePlan } from '@/domain/library'
+import { heldRules, INTENT_OF_TEMPLATE, libraryPlanUsable, materializePlan } from '@/domain/library'
 import { libraryMatcher, type FileContent, type ImportLibrary } from '@/domain/planLibraryMatch'
 import { eligibleRules, specificityFor, type PlanMode } from '@/domain/trainingRules'
 import { createOwnBlock, mondayOnOrAfter } from '@/domain/trainingBlock'
@@ -217,8 +218,8 @@ export interface ImportReport {
   /** Einheiten, die an einem belegten Tag lagen oder falsche Wochen hatten. */
   skipped: number
 }
-/** `newer`: neuere Fassung der Datei. `library`: Bibliotheksplan fehlt auf diesem Gerät. `unreviewed`: ohne Vorschauschalter nicht übernehmbar. */
-export type ImportError = 'too_big' | 'not_json' | 'not_a_plan' | 'newer' | 'library' | 'unreviewed'
+/** `newer`: neuere Fassung der Datei. `library`: Bibliotheksplan fehlt auf diesem Gerät. `unreviewed`: ohne Vorschauschalter nicht übernehmbar. `withheld`: bis zur Fachprüfung zurückgehalten. */
+export type ImportError = 'too_big' | 'not_json' | 'not_a_plan' | 'newer' | 'library' | 'unreviewed' | 'withheld'
 export type ImportResult = { ok: true; block: StoredTrainingBlock; report: ImportReport } | { ok: false; error: ImportError }
 
 export interface ImportContext {
@@ -398,8 +399,12 @@ function importVersion2(raw: unknown, ctx: ImportContext): ImportResult {
   if (!parsed.success) return { ok: false, error: 'not_a_plan' }
   const f = parsed.data
   if (f.sessions.some((s) => s.parts.some((i) => i >= f.parts.length))) return { ok: false, error: 'not_a_plan' }
+  // Annehmen, Vorlage verwenden und Datei laden sind neue Starts.
+  if (withheldReason(f.library?.planId)) return { ok: false, error: 'withheld' }
   const lib = f.library ? (ctx.library ?? null) : null
   if (f.library && lib?.plan.plan_id !== f.library.planId) return { ok: false, error: 'library' }
+  // Zurückgehaltene Regel: auch über Datei, Vorlage oder Zuweisung nicht neu übernehmen.
+  if (lib && heldRules(lib.plan, lib.index.methodRules).length > 0) return { ok: false, error: 'unreviewed' }
   const reference = lib ? materializePlan(lib.plan, lib.weeks, lib.index, lib.exercises, { id: 'ref', startDay: ctx.startDay, now: ctx.now, disciplineId: null }) : null
   const sameVersion = lib != null && lib.plan.version === f.library?.version
   const match = sameVersion && reference ? libraryMatcher(reference.sessions, lib) : null

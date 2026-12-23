@@ -1,3 +1,4 @@
+import { basisLineOfFacts } from '@/features/shared/basisLine'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -41,8 +42,7 @@ export function AskScreen() {
     if (f.key === 'verdict' || f.key === 'changed') key = `ask.fact.${f.key}_${String(p.verdict)}`
     if (f.key === 'heldAbove' || f.key === 'heldBelow') return situationText(f, t, locale)!
     if (f.key === 'changedOf') return t('change.counts', p)
-    if (f.key === 'level') return t('ask.fact.level', { level: t(`performance.level.${String(p.level)}`) })
-    if (f.key === 'component') p.name = t(`ask.comp.${String(p.name)}`)
+    if (f.key === 'basis') return basisLineOfFacts(t, p)
     return t(key, p)
   }
 

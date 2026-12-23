@@ -143,11 +143,15 @@ Eigene Einheiten nehmen **Übungen** auf: Suche im Katalog (`src/data/exercises.
 
 `/plan/pruefung` (`src/domain/planGate.ts`, `PlanGateScreen`): der Weg «Plan berechnen» führt zuerst hierher.
 
-- **Pflicht** ist jede Fähigkeit, die die Disziplin stark verlangt (Anforderungshöhe ≥ 0,7 wie bei der Anforderungslücke). **Ausreichend** heißt mindestens zwei Messungen, die jüngste höchstens `GATE_MAX_AGE_DAYS` (120) Tage alt. Beides sind Festlegungen der App, keine Literaturwerte, und Teil der fachlichen Prüfung.
-- **Drei Stufen:** Erklären (immer), Analysieren (Datenzuverlässigkeit ≥ MODERATE und mindestens die Hälfte der Pflichtbereiche), Verordnen (alle Pflichtbereiche ausreichend und Zuverlässigkeit ≥ MODERATE). Erst dann führt der Bildschirm zu «Plan berechnen».
-- **Abdeckung als Anzahl**, nie als Prozent («3 von 4 Pflichtbereichen», Doktrin §14, §22). Je Bereich Status (ausreichend, zu wenig, zu alt, nicht gemessen) und Zuverlässigkeit (HIGH ab drei aktuellen Messungen, MODERATE bei zwei, LOW, INSUFFICIENT).
-- Gesperrt: die Liste nennt, was noch fehlt, mit Weg zu den Tests. Hinter dem Vorschauschalter (nur Entwicklung) gibt es einen kleinen Link «trotzdem rechnen»; im Betrieb ohne Schalter fehlt er.
-- Die Planvorschau (`/plan/neu`) bleibt ohne Freigabe erreichbar, wenn man ihre Adresse kennt; ihr eigener Bauer prüft weiter je Lücke Messzahl und Regel (`data_thin`, `no_rule`).
+- **Pflicht** ist jede Fähigkeit, die die Disziplin stark verlangt (Anforderungshöhe ≥ 0,7 wie bei der Anforderungslücke).
+- **Ausreichend** heißt: mindestens EIN Test des Bereichs ist verwertbar an zwei verschiedenen Ortstagen in vergleichbarem Verfahren gemessen, die jüngere Messung höchstens `GATE_MAX_AGE_DAYS` (120) Tage alt. Die Wiederholung hat keine Altersgrenze; ihr Alter steht dabei. Beanstandete Messungen zählen nicht.
+- **Lücken je Test** (`src/domain/testGaps.ts`): nicht gemessen · nicht verwertbar · Verfahren weicht ab · keine Wiederholung · zu alt · Schwankung unbekannt · keine Vergleichsgruppe. Die ersten fünf sperren; die letzten beiden werden nur genannt. Eine Stufe oder Mischzahl für das ganze Profil gibt es nicht.
+- **Drei Stufen:** Erklären (immer), Analysieren (mindestens die Hälfte der Pflichtbereiche), Verordnen (alle Pflichtbereiche).
+- Alle Grenzen sind **KYDON-Regeln** ohne wissenschaftliche Quelle und Teil der fachlichen Prüfung.
+- **Abdeckung als Anzahl**, nie als Prozent («3 von 4 Pflichtbereichen»; KYDON-Festlegung).
+- Gesperrt: die Liste nennt, was noch fehlt, mit Weg zu den Tests. Hinter dem Vorschauschalter gibt es den Link «trotzdem rechnen».
+- `/plan/neu` zählt je Lücke wie das Tor (`data_thin`); ausserhalb der Vorschau führt ein gesperrtes Tor auch über die Adresse zurück zur Prüfung.
+- Das Tor gilt nur für neue Berechnungen: laufende Blöcke, Trainer- und eigene Pläne fragen es nicht.
 
 ## «Warum diese Einheit?» (Trainingsbereich Etappe 7)
 
@@ -223,6 +227,8 @@ Fünf Vorlagen, nur Struktur (Entscheidung des Inhabers): `grappling_taper`, `st
 adaptive Anpassung mit Planversionen, 7 neue Tests, Muay Thai, 800 m und
 1500 m. Regelkette, Entscheidungen und offene Bereiche:
 [trainingsbibliothek.md](trainingsbibliothek.md).
+
+**Zurückgehaltene Regeln (23. Dezember 2026):** Gibt es gegen eine Regel einen fachlichen Einwand, steht sie unter `holds` in `content/library/kydon_program_seed_korrekturen.json` mit Datum und Grund. Kein Bau bietet einen Plan mit dieser Regel neu an, auch die Vorschau nicht: weder in Liste, Suche und freiem Training noch über Datei, Vorlage oder Zuweisung. Ein schon laufender Block bleibt bedienbar. Aufheben kann das nur die Fachprüfung. Zurzeit ist keine Regel zurückgehalten: `MR_TS2` (Blockperiodisierung) stand am 23. Dezember kurz auf der Liste; die Gegenprüfung sah den Einwand für Kampf- und Mannschaftssport. Dass er den Kraftdreikampf nicht trifft, ist unsere Auslegung; die Quelle nennt ihn nicht. Prüffall: `tests/quellenwortlaut.spec.ts`.
 
 ## Progressionsregeln (27. Oktober 2026)
 

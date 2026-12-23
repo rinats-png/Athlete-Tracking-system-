@@ -10,7 +10,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { coachProof } from '@/domain/coachProof'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate } from '@/lib/format'
 import { formatChange } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
@@ -66,11 +66,7 @@ export function CoachProofScreen() {
             <Stat label={t('coachDash.proof.gains')} value={`${proof.totalGains} / ${judged}`} tone="good" />
             <Stat label={t('coachDash.proof.drops')} value={`${proof.totalDrops} / ${judged}`} tone={proof.totalDrops > 0 ? 'warn' : 'neutral'} />
             <Stat label={t('coachDash.proof.withinNoise')} value={`${proof.totalWithinNoise} / ${judged}`} />
-            <Stat label={t('coachDash.proof.unknown')} value={String(proof.totalUnknown)} />
-            <Stat
-              label={t('coachDash.proof.medianGain')}
-              value={proof.medianGainPercent == null ? '—' : `+${formatNumber(proof.medianGainPercent, locale, 1)} %`}
-            />
+            <Stat label={t('coachDash.proof.unknown')} value={String(proof.totalUnknown)} wide />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
@@ -150,9 +146,9 @@ export function CoachProofScreen() {
   )
 }
 
-function Stat({ label, value, tone = 'neutral' }: { label: string; value: string; tone?: 'neutral' | 'good' | 'warn' }) {
+function Stat({ label, value, tone = 'neutral', wide }: { label: string; value: string; tone?: 'neutral' | 'good' | 'warn'; wide?: boolean }) {
   return (
-    <div className="bg-plane px-4 py-3">
+    <div className={cn('bg-plane px-4 py-3', wide && 'sm:col-span-2')}>
       <span className="label-tag">{label}</span>
       <p
         className={cn(

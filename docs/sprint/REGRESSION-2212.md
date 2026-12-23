@@ -293,3 +293,41 @@ dem Bildschirmrand, ohne dass man dorthin rollen konnte; die Kalibrierung liess
 sich nicht sichern. Die Felder für Wiederholungen und Ergebnis rollen jetzt in
 sich (`CalibrationScreen.tsx`). Danach quer und hochkant grün, dazu je 4 Fälle
 aus `biomechCalibrationUi.spec.ts`.
+
+## Gesamtlauf «phone» auf 80a82696
+
+| Lauf | bestanden | rot | ausgelassen |
+|---|---|---|---|
+| Teil 1 von 2 (ohne `a11y-axe`) | 2690 | 0 | 10 |
+| Teil 2 von 2 (ohne `a11y-axe`) | 2691 | 2 | 6 |
+| `a11y-axe` (23.12.) | 24 | 0 | 0 |
+| **Summe** | **5405** | **2** | **16** |
+
+| roter Fall | Einordnung | Beleg |
+|---|---|---|
+| `r12BandWorker.spec.ts:96` | Prüfbau (CSP mit Platzhalteradresse) | in dieser Umgebung immer rot |
+| `sync-konflikte.spec.ts:489` | Last | einzeln 5 von 5 grün |
+
+Kalibrierfälle auf `01771932` (nur `CalibrationScreen.tsx` geändert): `referenceRepsUi` und
+`biomechCalibrationUi`, 5 von 5 grün.
+
+## Gesamtlauf «phone» auf 38820c8e (`cloud/basis-formel`) und Nachläufe auf 85939b6c (`cloud/basis-2`)
+
+| Lauf | Stand | Ergebnis |
+|---|---|---|
+| Telefonsuite Teil 1 (`--shard=1/2`, ohne a11y-axe, 197 Dateien) | 38820c8e | 2885 Fälle: 2823 bestanden, 62 ausgelassen, 0 unerwartet rot, 0 wackelig (58 min) |
+| Telefonsuite Teil 2 | — | nicht von dieser Sitzung gefahren (an die koordinierende Sitzung abgegeben) |
+| a11y-axe | 85939b6c | 24/24 bestanden |
+| Kalibrierfälle (`referenceRepsUi`, `biomechCalibrationUi`, `-g "[Kk]alibr"`) | 85939b6c | 5/5 bestanden |
+
+## Gegenprüfung der Kasse (`cloud/b-kasse`)
+
+Nur nachgestellt (Funktionen mit nachgestellter Datenbank und nachgestelltem Zahlungsanbieter), nicht gegen Stripe.
+
+- `b37aa7f2`: nicht abnahmefähig. Bei gescheitertem Schliessen der alten Kasse waren zwei Abo-Kassen zahlbar;
+  nach Ende des eingetragenen Abos blieb ein zweites, weiter bezahltes ohne Zugang; der Einmalkauf war vor dem
+  Eintrag doppelt möglich.
+- `02971b1f`: alle drei behoben; 429 beim Schliessen löscht nichts. `konto-abo-server`, `r11-sicherheit`,
+  `r11-bezahlweg` (22/22 gegen den Bau dieses Stands) grün.
+- Rest: Das zweite Abo wird nur beim selben Zahlungskunden gesucht; beim Umhängen der Zeile bleiben
+  `scheduled_product`/`scheduled_at` des alten Abos stehen.

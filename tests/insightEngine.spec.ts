@@ -171,7 +171,7 @@ test.describe('Zustand', () => {
 
   test('verworfen: ruht während der Sperrfrist, danach wieder da', () => {
     const insight = runInsights(ctx(), [], [rule]).active[0]
-    const state = applyInsightAction([], insight, 'dismiss', 7, new Date(`${TODAY}T12:00:00Z`))
+    const state = applyInsightAction([], insight, 'dismiss', 7, new Date(`${TODAY}T12:00:00`))
     expect(runInsights(ctx(), state, [rule]).active).toHaveLength(0)
     expect(runInsights(ctx(), state, [rule]).suppressed).toBe(1)
     // Zwei Tage später: gleiche Regel, kein Duplikat, weiter ausgeblendet.

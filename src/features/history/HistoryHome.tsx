@@ -1,4 +1,5 @@
 import { testTrend } from '@/domain/analytics'
+import { incomparableReason } from '@/domain/protocolMatch'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { judgedBetween } from '@/domain/performanceAssessment'
 import { useMemo, useState } from 'react'
@@ -18,7 +19,7 @@ import { WithoutValueList } from '@/features/shared/WithoutValueList'
 import { useLocale } from '@/features/shared/useLocale'
 import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { getTest } from '@/data/testCatalog'
+import { getTest, testOf } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
 import { comparableDevice, comparableResults, heldChange } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
@@ -72,7 +73,6 @@ export function HistoryHome() {
   }, [data.results])
 
   const activeSlug = selected ?? measured[0]?.slug ?? null
-  const test = activeSlug ? getTest(activeSlug) : null
   const device = activeSlug ? comparableDevice(data.results, activeSlug) : null
   const shown = useMemo(() => {
     if (!activeSlug) return []
@@ -80,12 +80,18 @@ export function HistoryHome() {
     const cutoff = days == null ? 0 : Date.now() - days * 86_400_000
     return comparableResults(data.results, activeSlug, device).filter((r) => new Date(r.performedAt).getTime() >= cutoff)
   }, [data.results, activeSlug, range, device])
+  // Die Einheit der gezeigten Messungen; alte und neue Fassung stehen nie zusammen in einer Kurve.
+  const test = activeSlug ? testOf(activeSlug, shown[0]?.values) : null
   const points = useMemo(() => shown.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol, values: r.values })), [shown])
   const line = useMemo(() => (activeSlug ? testTrend(shown, activeSlug).line : null), [shown, activeSlug])
   // Andere Geräte nennt schon der Gerätehinweis; hier zählt nur, was am selben Gerät anders gemessen ist.
   const onDevice = device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results
   const comparable = activeSlug ? comparableResults(data.results, activeSlug, device) : []
   const rate = device ? rateRenamed(device, data.results.filter((r) => r.testSlug === activeSlug).map((r) => r.context?.equipment)) : null
+  // «Keine Messung» nur, wenn im Zeitraum auch keine ohne Wert oder ohne Vergleich liegt.
+  const unrankedInRange = data.results.filter(
+    (r) => r.testSlug === activeSlug && (r.score == null || incomparableReason(r) != null) && (RANGE_DAYS[range] == null || Date.parse(r.performedAt) >= Date.now() - RANGE_DAYS[range]! * 86_400_000),
+  )
 
   if (measured.length === 0) {
     // Ergebnisse ohne Wert sind trotzdem da: zeigen statt «Noch kein Verlauf».
@@ -168,7 +174,9 @@ export function HistoryHome() {
             options={RANGES.map((key) => ({ value: key, label: t(`historyHome.range.${key}`) }))}
           />
         </div>
-        {points.length === 0 ? (
+        {points.length === 0 && unrankedInRange.length > 0 ? (
+          <WithoutValueList results={unrankedInRange} profile={data.profile} unranked />
+        ) : points.length === 0 ? (
           <p className="px-4 py-6 text-[13px] text-ink-secondary">{t('historyHome.noneInRange')}</p>
         ) : (
           <>

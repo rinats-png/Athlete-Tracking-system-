@@ -2,7 +2,6 @@ import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { Row as UiRow, RowGroup } from '@/components/ui/Row'
@@ -11,7 +10,7 @@ import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { LatestTrend } from './LatestTrend'
 import { useLocale } from '@/features/shared/useLocale'
-import { confidenceTone } from '@/features/today/AthleteToday'
+import { basisLine } from '@/features/shared/basisLine'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { athleteToday } from '@/domain/performanceView'
 import { radarProfile } from '@/lib/scoring'
@@ -19,7 +18,6 @@ import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
-import { cn } from '@/lib/utils'
 import type { AxisBasis, ScoreMode } from '@/types/domain'
 import { ratingContextOf, ratingFromPercentile } from '@/domain/referenceSelection'
 import { formatNumber } from '@/lib/format'
@@ -35,9 +33,9 @@ import { formatNumber } from '@/lib/format'
 export function PerformanceScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, workouts } = useAppData()
+  const { data, coachMaxAge, workouts } = useAppData()
   const { profile, results } = data
-  const today = useMemo(() => athleteToday({ profile, results, workouts }), [profile, results, workouts])
+  const today = useMemo(() => athleteToday({ profile, results, workouts }, new Date(), coachMaxAge), [profile, results, workouts, coachMaxAge])
   const [mode, setMode] = useState<ScoreMode>('population')
   const axes = useMemo(() => radarProfile(results.filter((r) => r.score != null), mode, new Date(), profile.disciplineId, ratingContextOf(profile)), [results, profile, mode])
   // Nie ein einzelner Rang (Entscheid 02): nur die Stufe, die aus ihm folgt.
@@ -65,14 +63,8 @@ export function PerformanceScreen() {
         <Panel float data-testid="perf-basis">
           <PanelHeader
             title={t('performance.basis.title')}
-            className="flex-wrap"
-            action={
-              <span className={cn('inline-flex items-center gap-1.5 rounded-pill bg-accent-quiet px-3 py-1 text-[12px] font-medium', confidenceTone(today.confidence.level))} data-testid="perf-confidence">
-                <ShieldCheck size={14} aria-hidden />
-                {t('performance.confidence', { level: t(`performance.level.${today.confidence.level}`) })}
-              </span>
-            }
           />
+          <p className="px-4 pb-2 text-[13px]" data-testid="perf-confidence">{t('performance.confidence', { line: basisLine(t, today.basis) })}</p>
           <dl className="px-4 pb-3 text-[14px]">
             {today.coverage && (
               <Row label={t('performance.basis.coverage')} value={t('athleteToday.coverage', { measured: today.coverage.measured, total: today.coverage.total })} testId="perf-coverage" />
@@ -134,7 +126,9 @@ export function PerformanceScreen() {
                   <div className="mt-3 h-[9px] rounded-pill" aria-hidden style={{ background: 'repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 6px)' }} />
                 )}
                 <p className="mt-1 text-[12px] text-ink-muted">
-                  {d.status === 'unmeasured'
+                  {d.status === 'unvalued'
+                    ? t('performance.dimensions.unvalued')
+                    : d.status === 'unmeasured'
                     ? t(isPendingAxis(d.axisId) ? 'performance.dimensions.pending' : 'performance.dimensions.unmeasured')
                     : [
                         d.status === 'noReference' ? t('performance.dimensions.noReference') : (groupOf(d.basis) ?? t('performance.dimensions.reference')),

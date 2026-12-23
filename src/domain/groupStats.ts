@@ -1,7 +1,7 @@
 import { resultDay } from '@/domain/diary'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { conditionValues, distanceNotStated, hasTransitions, incomparableReason, roundCount, statedMethod } from '@/domain/protocolMatch'
+import { conditionValues, hasTransitions, incomparableReason, roundCount, statedMethod } from '@/domain/protocolMatch'
 import { variantKeyOf } from '@/domain/testVariantEntry'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { nothingExcluded, unusableReason, type Excluded } from '@/domain/resultCoverage'
@@ -32,8 +32,6 @@ export interface GroupStats {
   excluded: Excluded
   /** Rundenzahl, für die Median und Werte gelten (Kampfsport-Runden); sonst null. */
   rounds: number | null
-  /** Die eingerechneten Werte nennen keine Strecke; sie kann verschieden gewesen sein. */
-  noDistance: boolean
   /** Zahl der Athleten in der Gruppe insgesamt. */
   total: number
   median: number | null
@@ -107,7 +105,6 @@ export function groupStats(
     otherMethod: excluded.method,
     excluded,
     rounds: leading.length > 0 ? roundCount(leading[0]) : null,
-    noDistance: leading.length > 0 && distanceNotStated(leading[0]),
     total: athletes.length,
     median: null,
     best: null,

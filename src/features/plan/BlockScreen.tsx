@@ -19,6 +19,7 @@ import { SessionWhy } from '@/features/plan/SessionWhy'
 import { blockText, sessionName, sessionSource, verdictLine } from '@/features/plan/planText'
 import { adviceMode } from '@/lib/adviceMode'
 import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
+import { WithheldPlanNote } from '@/features/plan/WithheldPlanNote'
 import { lockedPlan } from '@/domain/selfMadePlan'
 import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
 import { NoPlanOff } from '@/features/plan/NoPlanOff'
@@ -114,6 +115,8 @@ export function BlockScreen() {
 
       {!readOnly && <AssignmentShares block={block} />}
       {!readOnly && <TimeReminderPanel block={block} />}
+
+      {block.status !== 'closed' && <WithheldPlanNote planId={block.libraryPlanId} className="mb-4" />}
 
       <Panel className="mb-4" data-testid="block-week">
         {readOnly && <p className="px-4 pt-3 text-[12px] text-ink-secondary" data-testid="block-closed">{t('block.closedNote')}</p>}

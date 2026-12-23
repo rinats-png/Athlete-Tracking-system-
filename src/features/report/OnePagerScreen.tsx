@@ -1,3 +1,4 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { useMemo } from 'react'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { JudgedLimit } from '@/features/shared/JudgedLimit'
@@ -7,12 +8,13 @@ import { ArrowLeft, Printer } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useLocale } from '@/features/shared/useLocale'
-import { RuleStatusNote } from '@/features/report/RuleStatusNote'
+import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { radarProfile } from '@/lib/scoring'
 import { isPendingAxis, axisLabel } from '@/data/profileAxes'
-import { confidenceScore } from '@/domain/analytics'
+import { basisSummary } from '@/domain/performanceView'
+import { basisLine } from '@/features/shared/basisLine'
 import { rateResult } from '@/domain/rating'
 import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
@@ -48,7 +50,7 @@ const MAX_ROWS = 8
 export function OnePagerScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, athletes, activeAthleteId } = useAppData()
+  const { data, coachMaxAge, athletes, activeAthleteId } = useAppData()
 
   const context = ratingContextOf(data.profile)
   const discipline = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : null
@@ -57,7 +59,7 @@ export function OnePagerScreen() {
     () => radarProfile(comparableByProtocol(data.results), 'personal_best', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)),
     [data.results, data.profile],
   )
-  const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
+  const basis = useMemo(() => basisSummary(data.profile.disciplineId, data.results, ratingContextOf(data.profile), new Date(), coachMaxAge), [data.results, data.profile, coachMaxAge])
 
   /** Die jüngste Messung je Test — nicht die beste: der Einseiter ist ein Stand. */
   const latest = useMemo(() => {
@@ -122,8 +124,8 @@ export function OnePagerScreen() {
           {t('onePager.summaryLine', {
             measured: covered,
             planned: axes.length,
-            confidence: confidence.score,
-          })}
+          })}{' '}
+          {basisLine(t, basis)}
         </p>
 
         {/* --- Profil ----------------------------------------------------- */}
@@ -142,7 +144,7 @@ export function OnePagerScreen() {
               {axes.map((axis) => (
                 <tr key={axis.axisId} className="border-b border-line/50">
                   <td className="py-1 pr-2">{axisLabel(axis.axisId, t, locale)}</td>
-                  <td className="readout py-1 pr-2">{axis.hasData ? (axis.score ?? '—') : t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : 'performance.status.unmeasured')}</td>
+                  <td className="readout py-1 pr-2">{axis.hasData ? (axis.score ?? '—') : t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : unvaluedAxis(data.results, axis.axisId) ? 'performance.dimensions.unvalued' : 'performance.status.unmeasured')}</td>
                   <td className="py-1">
                     <span
                       className="coverage-bar align-middle"

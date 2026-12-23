@@ -164,7 +164,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Fitness: exponentiell gewichtetes Mittel mit Faktor 1/42; Ermüdung: mit 1/7; Form = Fitness − Ermüdung (beide Gewichte 1); Start: Mittel der ersten 28 Tage',
     reference: 'Banister et al. (1975), A systems model of training for athletic performance; Grenzen: Hellard et al. (2006), J Sports Sci 24(5):509–520',
-    note: 'Das Impuls-Antwort-Modell ist veröffentlicht. Diese Fassung setzt beide Gewichte auf 1 und die Zeitkonstanten auf die Praxiskonvention 42/7 Tage, statt sie je Athlet an Leistungen anzupassen — das ist die vereinfachte Form der Trainingspraxis, kein individuell bestimmtes Modell. Hellard et al. (2006) fanden selbst bei angepassten Modellen sehr weite Vertrauensbereiche der Parameter. Die Wortgrenzen der Form (−25, −10, +5, +15) sind eine Festlegung dieser App. Angezeigt erst ab 28 Tagen Verlauf (eigene Grenze). Ist einer der letzten 35 Tage ungeklärt, zeigt die App keine Form und keine Zunahme. Die 35 Tage sind eine eigene Festlegung: Bei 42 Tagen Zeitkonstante wirkt eine ältere Lücke noch zu rund 43 % nach. Gegenrechnung (Festlegung dieser App): Sind Tage ohne Angabe im Verlauf, wird zusätzlich mit dem Schnitt der bekannten Tage gerechnet; ergibt das eine andere Einordnung, werden keine Zahlen gezeigt.',
+    note: 'Das Impuls-Antwort-Modell ist veröffentlicht. Diese Fassung setzt beide Gewichte auf 1 und die Zeitkonstanten auf die Praxiskonvention 42/7 Tage, statt sie je Athlet an Leistungen anzupassen — das ist die vereinfachte Form der Trainingspraxis, kein individuell bestimmtes Modell. Hellard et al. (2006) fanden selbst bei angepassten Modellen sehr weite Vertrauensbereiche der Parameter. Die Wortgrenzen der Form (−25, −10, +5, +15) sind eine Festlegung dieser App. Angezeigt erst ab 28 Tagen Verlauf (eigene Grenze). Ist einer der letzten 35 Tage ungeklärt, zeigt die App keine Form und keine Zunahme. Die 35 Tage sind eine eigene Festlegung: Bei 42 Tagen Zeitkonstante wirkt eine ältere Lücke noch zu rund 43 % nach. Gegenrechnung (Festlegung dieser App): Sind Tage ohne Angabe im Verlauf, wird zusätzlich mit dem Schnitt der bekannten Tage gerechnet; ergibt das eine andere Einordnung, werden keine Zahlen gezeigt. Der Startwert (Mittel der ersten 28 Tage) ist eine Festlegung dieser App, ohne Quelle. Bis Tag 84 ist die Form vorläufig; auch diese Grenze hat KYDON selbst gewählt.',
   },
   {
     metricKey: 'run_load',
@@ -213,7 +213,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: '(Körpermasse vorher − nachher + Trinkmenge) / Stunden',
     reference: 'Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement',
-    note: 'Urin und Atemwasser sind nicht abgezogen. Ein Masseverlust über 2 % gilt in der Quelle als Marke für eingeschränkte Ausdauerleistung.',
+    note: 'Urin und Atemwasser sind nicht abgezogen. Die Quelle rät, beim Sport nicht mehr als 2 % der Körpermasse an Wasser zu verlieren, damit die Leistung nicht leidet.',
   },
   {
     metricKey: 'hrv_rmssd_ms',
@@ -241,7 +241,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 's = √(Σ Differenz² / 2(n − 1)) aus aufeinanderfolgenden früheren Messungen, in Prozent des Mittels; mehr als Schwankung erst über t(0,975) · s · √(1 + 1/k) gegen das Mittel aus k früheren Messungen, mindestens ein Ableseschritt',
     reference: 'Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15',
-    note: 'Hopkins bestimmt den typischen Fehler aus Wiederholungsmessungen ohne Training dazwischen. Hier stammt er aus dem Verlauf: ein einzelner Sprung vergrössert ihn, ein langsamer gleichmässiger Anstieg kaum. Die Schwelle ist eine Festlegung der App, nicht der Quelle; der t-Wert trägt der unsicheren Schätzung aus wenigen Messungen Rechnung. Ab vier früheren Messungen.',
+    note: 'Hopkins bestimmt den typischen Fehler aus Wiederholungsmessungen ohne Training dazwischen. Hier stammt er aus dem Verlauf: ein einzelner Sprung vergrössert ihn. Auch ein gleichmässiger Anstieg vergrössert ihn, umso mehr, je grösser die Schritte sind; das Urteil fällt dann vorsichtiger aus. Für so wenige Messungen einer Person ist kein Verfahren belegt. Die Schwelle ist eine Festlegung der App, nicht der Quelle; der t-Wert trägt der unsicheren Schätzung aus wenigen Messungen Rechnung. Ab vier früheren Messungen.',
   },
   {
     metricKey: 'load_monotony',
@@ -269,7 +269,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Ab 14 Tagen vor dem Rennen Last 55 % der mittleren Tageslast der letzten 28 Tage, Formmodell wie run_form_banister',
     reference: 'Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365',
-    note: 'Bosquet: zwei Wochen, Umfang um 41–60 % gesenkt, Intensität gehalten. Die Absenkung in einem Schritt statt exponentiell ist eine Vereinfachung dieser App; die Zahl ist eine Modellprojektion, keine Vorgabe. Wird zurzeit auf keinem Bildschirm angezeigt.',
+    note: 'Bosquet: zwei Wochen, Umfang um 41–60 % gesenkt, Intensität gehalten. Die Absenkung in einem Schritt statt exponentiell ist eine Vereinfachung dieser App; die Zahl ist eine Modellprojektion, keine Vorgabe. Wird zurzeit auf keinem Bildschirm angezeigt. KYDON-Regel: Gerechnet wird bis zum Vortag; die Last am Renntag zählt nicht.',
   },
   {
     metricKey: 'lactate_threshold_4mmol',
@@ -288,7 +288,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'e1rm_block_compare',
     source: 'provisional',
-    formula: 'Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (grössere von zwei Streuungen, je Block höchstens vier Tage angerechnet), mindestens eine Wiederholung',
+    formula: 'Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (grössere von zwei Streuungen, je Block höchstens vier Tage angerechnet), mindestens ein Dreissigstel des früheren Blockmittels, etwas mehr als eine Wiederholung',
     reference: null,
     note: 'KYDON-Regel, nicht wissenschaftlich geprüft. Fenster und Mindestzahl der Trainingstage (vier früher, zwei zuletzt) sind Festlegungen der App. Die Deckelung auf vier Tage berücksichtigt, dass benachbarte Tage zusammenhängen. Hängen benachbarte Tage stark zusammen, sind Fehlalarme trotzdem häufiger; die Deckelung mildert das nur.',
   },
@@ -410,7 +410,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'moderat bis 82,3 % CS, schwer bis CS, darüber sehr schwer',
     reference: 'Hunter et al. (2024); Poole et al. (2016)',
-    note: 'Belegt sind nur diese zwei Grenzen. Feste Zonen in Prozent der CS (z. B. 65/76/87/96/102/112 %) sind nicht publiziert.',
+    note: 'Belegt sind nur diese zwei Grenzen. Die erste ist eine Schätzung aus Gruppenmitteln: Bei einzelnen Personen kann sie deutlich anders liegen; genauer ist ein Test. Für feinere feste Zonen in Prozent der CS hat KYDON keine Quelle gefunden.',
   },
 ]
 

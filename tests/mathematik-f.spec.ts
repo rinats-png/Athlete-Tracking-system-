@@ -501,7 +501,7 @@ test.describe('D-73 Montagsbericht und Bedeutungszeilen', () => {
 
   test('D-73 Last der Woche, Mittel der vier Wochen davor, Wochenziel, leerer Bestand', () => {
     const empty = brief({})
-    expect(get(empty, 'form')).toEqual({ level: 'INSUFFICIENT', score: 0 })
+    expect(get(empty, 'form')).toEqual({ sport: 0, measured: 0, total: 0, unusable: 0, otherProcedure: 0, noRepeat: 0, stale: 0, noScatter: 0, noGroup: 0 })
     expect(get(empty, 'noFinding')).toEqual({ results: 0 })
     expect(get(empty, 'loadNoBaseline')).toEqual({ week: 0 })
     expect(get(empty, 'plan')).toBeUndefined()

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { toAppLocale } from '@/i18n/locales'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -46,9 +47,8 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
   const [sets, setSets] = useState('3')
   const [reps, setReps] = useState('')
   const [load, setLoad] = useState('')
-  const de = i18n.language.startsWith('de')
   const { customExercises } = useAppData()
-  const hits = query.trim() ? searchLibrary(query, customExercises, null, de ? 'de' : 'en', 5) : []
+  const hits = query.trim() ? searchLibrary(query, customExercises, null, toAppLocale(i18n.language), 5) : []
   const now = () => new Date().toISOString()
   const groups = supersetGroups(session.blocks)
   const linkable = (i: number) => i > 0 && ['exercise', 'library_exercise'].includes(session.blocks[i].type) && ['exercise', 'library_exercise'].includes(session.blocks[i - 1].type)

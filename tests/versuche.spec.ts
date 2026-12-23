@@ -5,6 +5,7 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { attemptContextFor } from '../src/domain/assessment'
 import { kioskSupported } from '../src/domain/kiosk'
 import de from '../src/i18n/de.json' with { type: 'json' }
+import extra from '../src/i18n/de.extra.json' with { type: 'json' }
 
 /**
  * Die Versuchstabelle schreibt den gewerteten Versuch in EIN Feld. Sie darf
@@ -27,12 +28,15 @@ const WITHOUT_TABLE = [
   'strength_10rm',
   'strength_3rm',
   'strength_5rm',
+  // Sechs Intervalle in einem Durchgang: eine Tabelle mit einem Feld je Versuch überschriebe sie.
+  'taaa_test',
 ]
 
 /** Pflichtfelder, die für alle Versuche gelten und einmal eingetragen werden. */
 const SAME_FOR_ALL = ['reps', 'ballKg']
 
-const fieldLabels = de.fields as Record<string, string>
+// Der Zusatzteil ist geladen, bevor ein nachgeladener Bildschirm rendert (`loadExtra`).
+const fieldLabels = { ...de.fields, ...extra.fields } as Record<string, string>
 
 test.describe('Versuchstabelle — Regel', () => {
   test('genau diese Tests im Versuchs-Modus haben keine Tabelle', () => {
@@ -64,7 +68,7 @@ test.describe('Versuchstabelle — Regel', () => {
 
   test('jede angezeigte Kennzahl des Katalogs hat eine Beschriftung', () => {
     // Sonst steht auf dem Ergebnis der rohe Schlüssel («metrics.durationSeconds»).
-    const labels = de.metrics as Record<string, string>
+    const labels = { ...de.metrics, ...extra.metrics } as Record<string, string>
     const missing = TEST_CATALOG.flatMap((t) => t.derivedMetrics.filter((k) => isMetricShown(k) && !labels[k]).map((k) => `${t.slug}: ${k}`))
     expect(missing).toEqual([])
   })

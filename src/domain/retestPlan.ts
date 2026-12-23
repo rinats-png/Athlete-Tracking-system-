@@ -1,5 +1,6 @@
 import type { StoredResult } from '@/lib/store/localStore'
-import { type ReminderSettings, type DueTest, dueTests, DAY } from './reminders'
+import { type ReminderSettings, type DueTest, dueTests } from './reminders'
+import { daysSince } from './diary'
 
 /** Teil von `reminders.ts`, den der Start nicht braucht. Von dort weitergereicht. */
 
@@ -25,15 +26,16 @@ export const SUGGESTED_INTERVAL_BOUNDS: [number, number] = [14, 180]
 
 /**
  * Abstand aus dem eigenen Verlauf: der Median der Abstände zwischen den
- * Messungen, auf zwei Wochen bis ein halbes Jahr begrenzt.
+ * Messungen, auf zwei Wochen bis ein halbes Jahr begrenzt. Gezählt werden
+ * Kalendertage, wie bei `dueTests`: eine Zeitumstellung verschiebt nichts.
  */
 export function suggestedIntervalDays(results: StoredResult[], slug: string): number | null {
   const dates = results
     .filter((r) => r.testSlug === slug && r.score != null)
-    .map((r) => new Date(r.performedAt).getTime())
-    .sort((a, b) => a - b)
+    .map((r) => r.performedAt)
+    .sort((a, b) => Date.parse(a) - Date.parse(b))
   if (dates.length < MIN_RESULTS_FOR_SUGGESTION) return null
-  const gaps = dates.slice(1).map((t, i) => (t - dates[i]) / DAY).sort((a, b) => a - b)
+  const gaps = dates.slice(1).map((t, i) => daysSince(dates[i], new Date(t))).sort((a, b) => a - b)
   const middle = gaps.length / 2
   const median = gaps.length % 2 === 1 ? gaps[Math.floor(middle)] : (gaps[middle - 1] + gaps[middle]) / 2
   const [min, max] = SUGGESTED_INTERVAL_BOUNDS

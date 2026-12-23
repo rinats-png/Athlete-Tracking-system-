@@ -81,7 +81,7 @@ test.describe('Montagsbrief mit Demodaten (H04)', () => {
   test('Datenlage, Last, Check-ins, Wettkampf und nächste Messung', async ({ page }) => {
     await openDemo(page)
     await page.goto('/brief')
-    await expect(page.getByTestId('brief-form')).toContainText('Datenlage deiner Messungen: hoch.')
+    await expect(page.getByTestId('brief-form')).toContainText(/Datenlage deiner Messungen: 5 von 6 Kerntests in den letzten 18 Monaten gemessen\./)
     await expect(page.getByTestId('brief-finding')).toContainText('Diese Woche keine Messung mit Ergebnis.')
     const load = page.getByTestId('brief-load')
     await expect(load).toContainText('Diese Woche 2.725 AU. Für einen Vergleich fehlen Angaben im Tagebuch.')
@@ -121,13 +121,13 @@ test.describe('Leistungsprofil mit Demodaten (V10)', () => {
   test('Abdeckung, fehlender Kerntest und Dimensionen', async ({ page }) => {
     await openDemo(page)
     await page.goto('/performance')
-    await expect(page.getByTestId('perf-confidence')).toContainText('hoch')
+    await expect(page.getByTestId('perf-confidence')).toContainText('5 von 6 Kerntests in den letzten 18 Monaten gemessen.')
     const coverage = page.getByTestId('perf-coverage')
     await expect(coverage).toContainText('5 von 6 Kerntests')
     await expect(page.getByTestId('perf-missing')).toContainText('Es fehlen: Uchi-komi Fitness Test.')
     // Griffhang und Gi-Griffhang haben keine geprüfte Referenz mehr: gemessen,
     // aber ohne Perzentil — und das steht so da.
-    await expect(page.getByTestId('dim-strength_endurance')).toContainText('keine Referenz')
+    await expect(page.getByTestId('dim-strength_endurance')).toContainText('ohne Einstufung')
     await expect(page.getByTestId('dim-strength_endurance')).not.toContainText(/P\d/)
     await expect(page.getByTestId('perf-strongest')).not.toContainText(/P\d/)
     await expect(page.getByTestId('perf-change')).toContainText('Noch keine belegte Veränderung.')

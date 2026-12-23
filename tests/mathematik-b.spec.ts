@@ -278,6 +278,7 @@ test.describe('Sprung', () => {
 
   test('B-16 Kraft-Geschwindigkeits-Profil (Samozino)', () => {
     let checked = 0
+    let refused = 0
     for (let i = 0; i < N; i++) {
       const bw = num(50, 120)
       const po = int(25, 50)
@@ -286,20 +287,32 @@ test.describe('Sprung', () => {
       const h0 = num(30, 55)
       const h1 = num(18, h0 - 5)
       const h2 = num(5, h1 - 4)
-      const pts = [[0, h0], [l1, h1], [l2, h2]].map(([add, h]) => ({ v: Math.sqrt(9.81 * (h / 100) / 2), f: (bw + add) * 9.81 * (h / 100 / (po / 100) + 1) }))
       // Normalgleichungen
-      const s = pts.reduce((a, p) => ({ x: a.x + p.v, y: a.y + p.f, xx: a.xx + p.v * p.v, xy: a.xy + p.v * p.f }), { x: 0, y: 0, xx: 0, xy: 0 })
-      const slope = (3 * s.xy - s.x * s.y) / (3 * s.xx - s.x * s.x)
-      const f0 = (s.y - slope * s.x) / 3
-      if (!(slope < 0 && f0 > 0)) continue
-      const v0 = -f0 / slope
+      const fit = (heights: number[]) => {
+        const pts = [0, l1, l2].map((add, k) => ({ v: Math.sqrt(9.81 * (heights[k] / 100) / 2), f: (bw + add) * 9.81 * (heights[k] / 100 / (po / 100) + 1) }))
+        const s = pts.reduce((a, p) => ({ x: a.x + p.v, y: a.y + p.f, xx: a.xx + p.v * p.v, xy: a.xy + p.v * p.f }), { x: 0, y: 0, xx: 0, xy: 0 })
+        const slope = (3 * s.xy - s.x * s.y) / (3 * s.xx - s.x * s.x)
+        const f0 = (s.y - slope * s.x) / 3
+        return { f0, v0: -f0 / slope, pmax: slope < 0 && f0 > 0 ? (f0 * (-f0 / slope)) / 4 : null }
+      }
+      const { f0, v0, pmax } = fit([h0, h1, h2])
+      if (pmax == null) continue
+      // KYDON-Festlegungen: schwerste Zusatzlast mindestens halbe Körpermasse minus 2,5 kg, Pmax höchstens 100 W/kg.
+      const enough = l2 >= bw / 2 - 2.5
       const m = d('fv_profile_jump', { pushOffCm: po, sjHeight0Cm: h0, load1Kg: l1, sjHeight1Cm: h1, load2Kg: l2, sjHeight2Cm: h2 }, { bodyWeightKg: bw })
+      if (!enough || pmax / bw > 100) {
+        expect('pmax_w_per_kg_fv' in m).toBe(false)
+        refused++
+        continue
+      }
       near(m.f0_n_per_kg, f0 / bw)
       near(m.v0_m_s, v0)
       near(m.pmax_w_per_kg_fv, (f0 * v0) / 4 / bw)
       checked++
     }
-    expect(checked).toBeGreaterThan(120)
+    expect(checked + refused).toBeGreaterThan(120)
+    expect(checked).toBeGreaterThan(50)
+    expect(refused).toBeGreaterThan(0)
     // Höhere Last, höherer Sprung: keine fallende Gerade, keine Zahl.
     expect('pmax_w_per_kg_fv' in d('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 20, load1Kg: 20, sjHeight1Cm: 40 })).toBe(false)
   })
@@ -342,7 +355,8 @@ test.describe('Sprung', () => {
   test('B-18 CMJ/SJ-Verhältnis und Speed Reserve', () => {
     for (let i = 0; i < 100; i++) {
       const [c, s] = [num(15, 70), num(15, 70)]
-      const eur = eurReadout([res('countermovement_jump', { jumpHeightCm: c }), res('squat_jump', { jumpHeightCm: s })])
+      const mess = { protocol: { version: '1.0', method: 'force_plate' } } as never
+      const eur = eurReadout([res('countermovement_jump', { jumpHeightCm: c }, mess), res('squat_jump', { jumpHeightCm: s }, mess)])
       near(eur?.ratio, c / s, 1e-12)
       const sprint = num(1.9, 3.2, 2)
       const dist = int(900, 1800)
@@ -1192,7 +1206,8 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
 
     // Taper: 20 Tage bis zum Rennen, ab Tag −14 nur 55 % der mittleren Last der letzten 28 Tage.
     const base = mean(L.slice(-28))
-    for (let i = 1; i <= 20; i++) {
+    // Der Renntag (Tag 20) trägt keine Last mehr ein.
+    for (let i = 1; i < 20; i++) {
       const x = i >= 6 ? 0.55 * base : base
       fit = (fit * 41 + x) / 42
       fat = (fat * 6 + x) / 7
@@ -1295,7 +1310,7 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
     // Drei frühere Tage reichen nicht, ein jüngster auch nicht.
     expect(blockCompare([w(0, 100), w(9, 100), w(18, 100), w(28, 100), w(55, 100)], 'x', day(55)).verdict).toBe('insufficient')
     expect(blockCompare([w(0, 100), w(9, 100), w(18, 100), w(27, 100), w(55, 100)], 'x', day(55)).verdict).toBe('insufficient')
-    expect(text('e1rm_block_compare')).toContain('mindestens eine Wiederholung')
+    expect(text('e1rm_block_compare')).toContain('mindestens ein Dreissigstel')
     expect(text('e1rm_block_compare')).not.toContain('unter 1 %')
   })
 

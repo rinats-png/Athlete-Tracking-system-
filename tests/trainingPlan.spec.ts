@@ -293,7 +293,7 @@ test.describe('Pilot Striking (Etappe 9e)', () => {
     expect(plan.notes).toEqual([{ key: 'combat_scope', sourceIds: [] }])
   })
 
-  test('Spezifität je Disziplin: Boxen und Judo direkt bei Kraft, Kickboxen und Ringen nur verwandt; Plyometrie direkt für Ringen und Judo', () => {
+  test('Spezifität je Disziplin: Boxen und Judo direkt bei Kraft, Kickboxen und Ringen nur verwandt; Plyometrie für keine Disziplin direkt', () => {
     const strength = TRAINING_RULES.find((r) => r.id === 'max_strength_80')!
     const plyo = TRAINING_RULES.find((r) => r.id === 'plyo_combat')!
     expect(specificityFor(strength, 'combat_striking', 'boxing')).toBe('DIRECT')
@@ -301,7 +301,8 @@ test.describe('Pilot Striking (Etappe 9e)', () => {
     expect(specificityFor(strength, 'combat_grappling', 'judo')).toBe('DIRECT')
     expect(specificityFor(strength, 'combat_grappling', 'wrestling')).toBe('RELATED')
     expect(specificityFor(strength, 'combat_grappling', 'bjj')).toBe('RELATED')
-    expect(specificityFor(plyo, 'combat_grappling', 'wrestling')).toBe('DIRECT')
+    expect(specificityFor(plyo, 'combat_grappling', 'wrestling')).toBe('RELATED')
+    expect(specificityFor(plyo, 'combat_grappling', 'judo')).toBe('RELATED')
     expect(specificityFor(plyo, 'combat_striking', 'boxing')).toBe('RELATED')
     // Ohne Disziplin zählt die Familie; ohne Eintrag nie DIRECT.
     expect(specificityFor(strength, 'hybrid')).toBe('GENERAL')

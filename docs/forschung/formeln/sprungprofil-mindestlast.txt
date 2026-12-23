@@ -1,0 +1,64 @@
+Prozent Abweichung vom wahren Pmax. Median (5–95 %) | mehr als 10 % daneben | keine fallende Gerade | Höhen nicht fallend | Höhe bei grösster Last
+
+=== zwei Lasten (0, grösste); 80 kg, Abdruckweg 35 cm: schlechtestes und mittleres von 12 Profilen (25/35/45 cm ohne Last, v0 2,4/3,0/3,7/4,5 m/s)
+ 12.5 %  Median schlechtester 18.6; >10 % daneben 60, schlechtester 89; keine Gerade schlechtester 20.8; Höhen nicht fallend 7.8; kleinste Höhe 20.1 cm
+   20 %  Median schlechtester 7.5; >10 % daneben 55, schlechtester 81; keine Gerade schlechtester 9.2; Höhen nicht fallend 1.1; kleinste Höhe 17.6 cm
+   25 %  Median schlechtester 5.2; >10 % daneben 53, schlechtester 81; keine Gerade schlechtester 4.8; Höhen nicht fallend 0.2; kleinste Höhe 16.1 cm
+   30 %  Median schlechtester 3.7; >10 % daneben 52, schlechtester 81; keine Gerade schlechtester 2.1; Höhen nicht fallend 0.0; kleinste Höhe 14.7 cm
+   40 %  Median schlechtester 2.3; >10 % daneben 53, schlechtester 76; keine Gerade schlechtester 0.4; Höhen nicht fallend 0.0; kleinste Höhe 12.1 cm
+   50 %  Median schlechtester 1.9; >10 % daneben 41, schlechtester 70; keine Gerade schlechtester 0.0; Höhen nicht fallend 0.0; kleinste Höhe 9.9 cm
+   60 %  Median schlechtester 1.2; >10 % daneben 40, schlechtester 68; keine Gerade schlechtester 0.0; Höhen nicht fallend 0.0; kleinste Höhe 7.9 cm
+   75 %  Median schlechtester 1.3; >10 % daneben 34, schlechtester 66; keine Gerade schlechtester 0.0; Höhen nicht fallend 0.0; kleinste Höhe 5.3 cm
+  100 %  Median schlechtester -1.5; >10 % daneben 33, schlechtester 56; keine Gerade schlechtester 0.0; Höhen nicht fallend 10.4; kleinste Höhe 2.0 cm
+
+=== drei Lasten (0, Hälfte, grösste); 80 kg, Abdruckweg 35 cm: schlechtestes und mittleres von 12 Profilen (25/35/45 cm ohne Last, v0 2,4/3,0/3,7/4,5 m/s)
+ 12.5 %  Median schlechtester 117.8; >10 % daneben 69, schlechtester 90; keine Gerade schlechtester 35.3; Höhen nicht fallend 48.9; kleinste Höhe 20.1 cm
+   20 %  Median schlechtester 22.6; >10 % daneben 60, schlechtester 85; keine Gerade schlechtester 14.4; Höhen nicht fallend 26.2; kleinste Höhe 17.6 cm
+   25 %  Median schlechtester 14.2; >10 % daneben 57, schlechtester 83; keine Gerade schlechtester 7.4; Höhen nicht fallend 14.9; kleinste Höhe 16.1 cm
+   30 %  Median schlechtester 8.2; >10 % daneben 57, schlechtester 81; keine Gerade schlechtester 3.4; Höhen nicht fallend 8.8; kleinste Höhe 14.7 cm
+   40 %  Median schlechtester 5.0; >10 % daneben 51, schlechtester 77; keine Gerade schlechtester 0.7; Höhen nicht fallend 1.9; kleinste Höhe 12.1 cm
+   50 %  Median schlechtester 3.6; >10 % daneben 43, schlechtester 70; keine Gerade schlechtester 0.0; Höhen nicht fallend 0.3; kleinste Höhe 9.9 cm
+   60 %  Median schlechtester 3.0; >10 % daneben 42, schlechtester 68; keine Gerade schlechtester 0.0; Höhen nicht fallend 0.1; kleinste Höhe 7.9 cm
+   75 %  Median schlechtester 1.8; >10 % daneben 36, schlechtester 64; keine Gerade schlechtester 0.0; Höhen nicht fallend 0.0; kleinste Höhe 5.3 cm
+  100 %  Median schlechtester 1.1; >10 % daneben 33, schlechtester 57; keine Gerade schlechtester 0.0; Höhen nicht fallend 10.1; kleinste Höhe 2.0 cm
+
+=== je Profil, zwei Lasten
+25 cm, v0 2.4: 25 %: 5.5 (-6 bis 74) 37 | 40 %: 1.7 (-8 bis 27) 24 | 50 %: 0.6 (-9 bis 23) 22 | 60 %: 0.3 (-9 bis 19) 19 | 75 %: 1.0 (-10 bis 18) 20 | 100 %: 0.1 (-10 bis 16) 17
+25 cm, v0 3: 25 %: 1.4 (-14 bis 135) 54 | 40 %: -0.0 (-15 bis 53) 53 | 50 %: 0.0 (-15 bis 38) 45 | 60 %: 0.9 (-15 bis 34) 46 | 75 %: -0.0 (-15 bis 29) 42 | 100 %: 0.3 (-14 bis 25) 36
+25 cm, v0 3.7: 25 %: 4.0 (-22 bis 328) 77 | 40 %: -0.3 (-23 bis 90) 66 | 50 %: -1.5 (-22 bis 60) 62 | 60 %: -0.4 (-21 bis 49) 57 | 75 %: -0.2 (-20 bis 42) 54 | 100 %: 0.9 (-19 bis 36) 48
+25 cm, v0 4.5: 25 %: 1.7 (-31 bis 2601) 81 | 40 %: 1.1 (-30 bis 144) 77 | 50 %: -0.4 (-28 bis 89) 69 | 60 %: -0.8 (-26 bis 70) 68 | 75 %: 0.2 (-25 bis 58) 66 | 100 %: -1.5 (-24 bis 36) 57
+35 cm, v0 2.4: 25 %: 4.6 (-3 bis 45) 28 | 40 %: 2.3 (-3 bis 14) 10 | 50 %: 1.9 (-4 bis 10) 5 | 60 %: 1.2 (-5 bis 9) 4 | 75 %: 1.1 (-5 bis 8) 3 | 100 %: 0.7 (-5 bis 8) 2
+35 cm, v0 3: 25 %: 2.7 (-6 bis 64) 31 | 40 %: 0.6 (-7 bis 26) 22 | 50 %: 0.7 (-8 bis 22) 18 | 60 %: 0.5 (-9 bis 19) 18 | 75 %: 0.1 (-9 bis 17) 16 | 100 %: 0.4 (-9 bis 14) 15
+35 cm, v0 3.7: 25 %: -0.0 (-14 bis 134) 55 | 40 %: 0.5 (-15 bis 49) 52 | 50 %: 0.3 (-15 bis 36) 42 | 60 %: -0.4 (-14 bis 32) 44 | 75 %: -0.2 (-14 bis 27) 34 | 100 %: -0.1 (-13 bis 23) 34
+35 cm, v0 4.5: 25 %: 2.8 (-22 bis 333) 77 | 40 %: 0.1 (-22 bis 83) 62 | 50 %: -1.1 (-20 bis 58) 56 | 60 %: -0.3 (-20 bis 47) 56 | 75 %: -0.3 (-19 bis 39) 52 | 100 %: 0.2 (-17 bis 32) 46
+45 cm, v0 2.4: 25 %: 1.7 (-5 bis 42) 26 | 40 %: 1.0 (-4 bis 16) 11 | 50 %: 1.0 (-4 bis 10) 5 | 60 %: 0.6 (-4 bis 8) 3 | 75 %: 0.9 (-4 bis 7) 1 | 100 %: 0.3 (-4 bis 6) 0
+45 cm, v0 3: 25 %: 3.4 (-3 bis 36) 23 | 40 %: 1.3 (-4 bis 15) 10 | 50 %: 0.6 (-5 bis 12) 7 | 60 %: 0.5 (-5 bis 10) 6 | 75 %: 0.4 (-5 bis 9) 4 | 100 %: 0.3 (-6 bis 8) 3
+45 cm, v0 3.7: 25 %: 1.0 (-8 bis 68) 31 | 40 %: -0.2 (-9 bis 32) 25 | 50 %: 0.4 (-10 bis 23) 22 | 60 %: 0.1 (-9 bis 19) 23 | 75 %: -0.1 (-9 bis 17) 22 | 100 %: 0.3 (-9 bis 16) 18
+45 cm, v0 4.5: 25 %: -1.0 (-16 bis 152) 65 | 40 %: 0.5 (-16 bis 51) 54 | 50 %: 0.1 (-16 bis 38) 45 | 60 %: -0.9 (-15 bis 32) 41 | 75 %: 1.3 (-14 bis 28) 37 | 100 %: -0.6 (-13 bis 23) 33
+
+=== je Profil, drei Lasten
+25 cm, v0 2.4: 25 %: 7.2 (-5 bis 100) 43 | 40 %: 2.7 (-6 bis 34) 27 | 50 %: 1.6 (-7 bis 25) 22 | 60 %: 1.3 (-8 bis 21) 20 | 75 %: 0.9 (-8 bis 19) 18 | 100 %: 1.0 (-9 bis 16) 17
+25 cm, v0 3: 25 %: 8.1 (-12 bis 259) 58 | 40 %: 2.8 (-14 bis 63) 52 | 50 %: 1.9 (-14 bis 44) 46 | 60 %: 1.7 (-14 bis 36) 45 | 75 %: 0.8 (-14 bis 31) 42 | 100 %: 1.1 (-14 bis 26) 36
+25 cm, v0 3.7: 25 %: 9.1 (-21 bis 956) 75 | 40 %: 3.7 (-22 bis 103) 67 | 50 %: 3.6 (-21 bis 67) 62 | 60 %: 2.4 (-20 bis 56) 58 | 75 %: 0.8 (-20 bis 45) 54 | 100 %: 0.9 (-18 bis 35) 50
+25 cm, v0 4.5: 25 %: 14.2 (-30 bis ∞) 82 | 40 %: 3.8 (-28 bis 178) 76 | 50 %: 3.3 (-26 bis 103) 70 | 60 %: 2.2 (-25 bis 80) 67 | 75 %: 2.0 (-24 bis 62) 64 | 100 %: -1.1 (-23 bis 37) 57
+35 cm, v0 2.4: 25 %: 4.3 (-3 bis 40) 28 | 40 %: 2.2 (-3 bis 14) 10 | 50 %: 1.5 (-3 bis 10) 5 | 60 %: 1.2 (-3 bis 9) 3 | 75 %: 1.0 (-4 bis 8) 2 | 100 %: 0.7 (-4 bis 7) 2
+35 cm, v0 3: 25 %: 4.7 (-5 bis 92) 39 | 40 %: 1.7 (-7 bis 32) 25 | 50 %: 1.3 (-7 bis 23) 20 | 60 %: 0.8 (-8 bis 19) 18 | 75 %: 0.7 (-8 bis 18) 17 | 100 %: 0.5 (-8 bis 15) 14
+35 cm, v0 3.7: 25 %: 6.0 (-13 bis 213) 59 | 40 %: 1.9 (-14 bis 58) 52 | 50 %: 1.1 (-14 bis 39) 43 | 60 %: 1.7 (-13 bis 34) 43 | 75 %: 0.9 (-13 bis 29) 36 | 100 %: 1.0 (-13 bis 24) 34
+35 cm, v0 4.5: 25 %: 6.4 (-21 bis 823) 75 | 40 %: 2.5 (-21 bis 101) 63 | 50 %: 2.3 (-20 bis 62) 59 | 60 %: 0.9 (-19 bis 51) 57 | 75 %: 1.0 (-18 bis 42) 53 | 100 %: 0.5 (-17 bis 34) 47
+45 cm, v0 2.4: 25 %: 0.4 (-5 bis 28) 18 | 40 %: 0.3 (-4 bis 13) 8 | 50 %: 0.3 (-4 bis 9) 4 | 60 %: 0.4 (-3 bis 7) 2 | 75 %: 0.5 (-3 bis 6) 1 | 100 %: 0.4 (-3 bis 5) 0
+45 cm, v0 3: 25 %: 3.6 (-2 bis 41) 27 | 40 %: 1.5 (-3 bis 16) 12 | 50 %: 0.8 (-4 bis 12) 8 | 60 %: 0.6 (-4 bis 11) 6 | 75 %: 0.6 (-4 bis 10) 4 | 100 %: 0.5 (-5 bis 9) 3
+45 cm, v0 3.7: 25 %: 3.6 (-8 bis 91) 38 | 40 %: 1.4 (-9 bis 35) 28 | 50 %: 0.8 (-9 bis 24) 23 | 60 %: 0.5 (-9 bis 21) 22 | 75 %: 0.5 (-9 bis 18) 20 | 100 %: 0.5 (-9 bis 16) 16
+45 cm, v0 4.5: 25 %: 4.9 (-15 bis 226) 65 | 40 %: 1.2 (-15 bis 60) 54 | 50 %: 0.8 (-15 bis 43) 45 | 60 %: 1.9 (-14 bis 35) 42 | 75 %: 1.1 (-14 bis 29) 39 | 100 %: 0.8 (-13 bis 25) 33
+
+=== Empfindlichkeit, 35 cm ohne Last, v0 3,7 m/s, zwei Lasten: Körpermasse/Abdruckweg
+55 kg/30 cm: 25 %: 3.4, 58 >10 | 40 %: -0.3, 51 >10 | 50 %: -0.2, 48 >10 | 60 %: 1.1, 47 >10 | 75 %: -0.4, 38 >10
+80 kg/30 cm: 25 %: 0.1, 57 >10 | 40 %: -0.3, 51 >10 | 50 %: -0.2, 47 >10 | 60 %: 0.3, 47 >10 | 75 %: -0.4, 43 >10
+80 kg/35 cm: 25 %: -0.0, 56 >10 | 40 %: 0.5, 52 >10 | 50 %: 0.3, 41 >10 | 60 %: -0.4, 44 >10 | 75 %: -0.2, 34 >10
+80 kg/42 cm: 25 %: -0.3, 57 >10 | 40 %: 0.8, 49 >10 | 50 %: 0.3, 39 >10 | 60 %: 0.4, 37 >10 | 75 %: -0.0, 31 >10
+110 kg/42 cm: 25 %: -0.3, 58 >10 | 40 %: 0.8, 49 >10 | 50 %: 0.3, 40 >10 | 60 %: 0.4, 38 >10 | 75 %: -0.0, 32 >10
+
+=== Eichung an Lindberg: 0/20/40/60/80 kg, 80 kg, 35 cm; VK von Pmax in % (robust aus 16–84 %), Fehleranteil gemeinsam 0/50/80 %
+v0 2.4: fünf Lasten 2.8 / 3.6 / 4.0; zwei Lasten 0/20 kg (25 %) Streuung 9.3 / 5.8 / 4.8, Median 4.6 / 3.1 / 1.7; 0/40 kg (50 %) Streuung 3.9 / 3.8 / 4.2, Median 1.9 / 0.7 / 0.6
+v0 3: fünf Lasten 6.0 / 5.1 / 4.5; zwei Lasten 0/20 kg (25 %) Streuung 13.2 / 9.4 / 7.3, Median 2.5 / 1.4 / 0.7; 0/40 kg (50 %) Streuung 8.1 / 6.9 / 6.4, Median 0.7 / 0.0 / 0.0
+v0 3.7: fünf Lasten 9.6 / 7.1 / 5.2; zwei Lasten 0/20 kg (25 %) Streuung 26.3 / 17.5 / 11.7, Median -0.0 / -0.0 / -0.0; 0/40 kg (50 %) Streuung 14.8 / 11.3 / 8.2, Median 0.3 / 0.3 / 0.3
+v0 4.5: fünf Lasten 13.3 / 9.3 / 6.3; zwei Lasten 0/20 kg (25 %) Streuung 44.6 / 29.0 / 17.2, Median 2.8 / 2.8 / 2.8; 0/40 kg (50 %) Streuung 20.3 / 15.0 / 11.6, Median -1.1 / -1.1 / -1.1

@@ -1,3 +1,4 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, FileText, TriangleAlert } from 'lucide-react'
@@ -18,6 +19,7 @@ import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { lookupCandidate } from '@/domain/benchmark'
 import { isModelPercentile, ratingContextOf } from '@/domain/referenceSelection'
+import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { rankShort } from '@/domain/rankDisplay'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
@@ -84,12 +86,18 @@ export function AssessmentSummaryScreen() {
         </Button>
       </header>
 
-      {missing.length > 0 && (
+      {missing.some((d) => unvaluedAxis(results, d)) && (
+        <p className="mb-4 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-snug text-ink-secondary">
+          {t('analysis.unvaluedNote', { axes: missing.filter((d) => unvaluedAxis(results, d)).map((d) => t(`dimensions.${d}`)).join(', ') })}
+        </p>
+      )}
+
+      {missing.some((d) => !unvaluedAxis(results, d)) && (
         <p className="mb-4 flex gap-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-snug text-ink-secondary">
           <TriangleAlert size={15} className="mt-px shrink-0" aria-hidden />
           <span>
             {t('assessments.summaryGaps', {
-              axes: missing.map((d) => t(`dimensions.${d}`)).join(', '),
+              axes: missing.filter((d) => !unvaluedAxis(results, d)).map((d) => t(`dimensions.${d}`)).join(', '),
             })}
           </span>
         </p>
@@ -138,6 +146,7 @@ export function AssessmentSummaryScreen() {
                             {isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
                           </span>
                         )}
+                        {candidate && <RuleStatusNote result={result} context={ratingContextOf(data.profile)} />}
                       </td>
                       <td className="px-4 py-2.5">
                         <span

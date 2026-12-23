@@ -4,6 +4,7 @@ import { openGuest, openDemo } from "./helpers";
 import { bodyComposition, compositionChange } from "../src/domain/bodyComposition";
 import { coverageByDimension, lookupPercentile } from "../src/domain/benchmark";
 import { rateResult } from "../src/domain/rating";
+import { selectForResult } from "../src/domain/referenceSelection";
 import { emptyData } from "../src/lib/store/schema";
 import { VO2_POPULATION, withReference } from "./referenceFixture";
 import type { AthleteData, StoredResult } from "../src/lib/store/localStore";
@@ -151,10 +152,16 @@ test.describe("Einordnung eines Ergebnisses", () => {
   test("ohne geprüfte Bevölkerungsnorm gibt es keinen VO2max-Median mehr", () => {
     // Die FRIEND-Mediane (Peterman 2019) sind entfernt: zwei Dekaden belegt,
     // vier fortgeschrieben. Auch die übrigen VO2max-Kohorten sind zurückgezogen.
-    const rating = rateResult(result(), { sex: "male", birthDate: null, disciplineIds: [] });
+    const context = { sex: "male" as const, birthDate: null, disciplineIds: [] };
+    const rating = rateResult(result(), context);
     const all = [rating.comparison, ...rating.alternatives];
     expect(all.some((c) => c?.entry.method === "median")).toBe(false);
-    expect(rating.gap).toBe("reference_withdrawn");
+    expect(all.some((c) => c?.entry.metricKey === "vo2max_ml_kg_min")).toBe(false);
+    const vo2 = selectForResult(result(), context, ["vo2max_ml_kg_min"]);
+    expect([vo2.all.length, vo2.gap]).toEqual([0, "reference_withdrawn"]);
+    // Was bleibt, gilt der Cooper-Strecke selbst: Mittel einer Gruppe (Lee 2025), ohne Rang und Stufe.
+    expect(all.map((c) => c?.entry.id)).toEqual(["cooper-korea-male"]);
+    expect([rating.level, rating.comparison?.percentile, rating.gap]).toEqual([null, null, "mean_only"]);
   });
 
   test("ohne Referenz gibt es kein Perzentil im Export", () => {

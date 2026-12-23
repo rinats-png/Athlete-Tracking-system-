@@ -1,5 +1,6 @@
 import { unverifiable } from '@/domain/storedRules'
 import { brickPace, impossibleEntry } from '@/domain/entryHints'
+import { comparedVariant } from '@/domain/testVariants'
 import { entryConflict } from '@/domain/variantCheck'
 import { sameDevice } from '@/domain/reactionTime'
 import { PRESET_METHODS, PROTOCOL_VERSION } from '@/data/protocolV1'
@@ -106,7 +107,7 @@ export const hasTransitions = ({ testSlug, values }: Pick<StoredResult, 'testSlu
   testSlug === 'hyrox_simulation' && Number(values?.roxzoneSeconds) > 0
 
 /** Tragetest nach fester Vorschrift (2 × 18 kg, 4 × 22,86 m): die Variante nennt Last und Strecke schon. */
-const variantFixesConditions = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean => testSlug === 'farmers_carry' && values?.carryForm === 1
+export const variantFixesConditions = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean => testSlug === 'farmers_carry' && values?.carryForm === 1
 
 /**
  * Die Vorgaben eines Ergebnisses, wie sie im Vergleich zählen. Bei der festen
@@ -123,22 +124,13 @@ export function conditionValues({ testSlug, values }: Pick<StoredResult, 'testSl
  * Pflichtvorgaben, die am Ergebnis fehlen: ältere Gruppentests fragten nur den
  * Hauptwert ab. Ohne Last oder Bahnlänge ist unbekannt, was gemessen wurde; ein
  * solches Ergebnis ist mit keinem anderen vergleichbar, auch nicht mit einem
- * ohne Angabe. Freiwillige Vorgaben (Strecke beim Schlitten) zählen nicht dazu.
+ * ohne Angabe. Nachtragen lässt sie sich am Ergebnis («Wert korrigieren»).
  */
 export function missingConditions({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): string[] {
   const keys = CONDITION_FIELDS[testSlug]
   if (!keys || variantFixesConditions({ testSlug, values })) return []
   const required = new Set(getTest(testSlug)?.fields.filter((f) => f.required).map((f) => f.key))
   return keys.filter((key) => required.has(key) && values?.[key] == null)
-}
-
-/**
- * Die freiwillige Strecke (Tragetest, Schlitten, Treppe, Marsch) fehlt. Solche
- * Ergebnisse stehen nur untereinander im Vergleich, und die Oberfläche sagt es dazu.
- */
-export function distanceNotStated({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean {
-  if (variantFixesConditions({ testSlug, values })) return false
-  return !!CONDITION_FIELDS[testSlug]?.includes('distanceM') && !getTest(testSlug)?.fields.find((f) => f.key === 'distanceM')?.required && values?.distanceM == null
 }
 
 /**
@@ -150,12 +142,15 @@ export function distanceNotStated({ testSlug, values }: Pick<StoredResult, 'test
  * Es bleibt mit Vorbehalt sichtbar, aber ohne Veränderung, Bestleistung, Ziel,
  * Rang und Urteil. Jede Stelle fragt hier, keine entscheidet selbst.
  */
-export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'values'>): 'quality.missingCondition' | 'quality.brickTotal' | 'quality.unverifiable' | 'quality.fvUncertain' | NonNullable<ReturnType<typeof impossibleEntry>>['messageKey'] | null {
+export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'values'>): 'quality.missingCondition' | 'quality.brickTotal' | 'quality.unverifiable' | 'quality.fvUncertain' | 'quality.exerciseUnknown' | NonNullable<ReturnType<typeof impossibleEntry>>['messageKey'] | null {
   if (missingConditions(result).length > 0) return 'quality.missingCondition'
   if (unverifiable(result)) return 'quality.unverifiable'
   const { durationSeconds, bikeMinutes, runDistanceM } = result.values ?? {}
   if (result.testSlug === 'brick_bike_run' && durationSeconds != null && brickPace(durationSeconds, bikeMinutes, runDistanceM) == null) return 'quality.brickTotal'
   if (result.testSlug === 'fv_profile_jump') return 'quality.fvUncertain'
+  // Summe zweier gewählter Übungen: ohne beide Angaben oder mit «andere» ist unbekannt, was addiert wurde.
+  const { squatExercise, pressExercise } = result.values ?? {}
+  if (result.testSlug === 'strength_10rm' && (![1, 2, 3].includes(squatExercise) || ![1, 3, 4].includes(pressExercise))) return 'quality.exerciseUnknown'
   return impossibleEntry(result.testSlug, result.values ?? {})?.messageKey ?? null
 }
 
@@ -180,7 +175,7 @@ export function protocolKey(result: StoredResult): string {
     hasTransitions(result),
     // Unbekannte Vorgabe oder unmögliche Zeit: nur sich selbst gleich.
     incomparableReason(result) ? result.id : null,
-    ...variantKeys(result.testSlug).map((key) => result.values[key] ?? null),
+    ...variantKeys(result.testSlug).map((key) => comparedVariant(result.values, key)),
   ])
 }
 

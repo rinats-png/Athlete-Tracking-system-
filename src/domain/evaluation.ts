@@ -1,7 +1,7 @@
 import { readByAi } from '@/data/referencesBase'
 import { REFERENCES, type ReferenceComparison } from '@/data/references'
 import type { ReferenceBand, ReferenceEntry, ReferenceQuality } from '@/data/referenceModel'
-import { getTest } from '@/data/testCatalog'
+import { getTest, isFormerMeasure } from '@/data/testCatalog'
 import type { PublishedError } from '@/data/measurementError'
 import { baselineComparisons } from '@/domain/analytics'
 import { type ChangeJudgement, earlierComparable, judgeDifference, onePerDay, ownScatter, readingStep } from '@/domain/change'
@@ -60,7 +60,7 @@ export type EvaluationGap =
   /** Erste vergleichbare Messung. */
   | 'first'
   | 'no_goal'
-  /** Der Test legt nicht fest, was der Wert zählt ({@link UNDEFINED_MEASURE}). */
+  /** Der Test legt nicht fest, was der Wert zählt ({@link isUndefinedMeasure}). */
   | 'undefined_measure'
 
 export const COMPARISON_LIMITS = [
@@ -291,7 +291,7 @@ function comparisonEvaluation<K extends ComparisonKind>(kind: K, testSlug: strin
   const shown = c.shown!
   const { range, quarters } = shownRank(c)
   const limits: EvaluationLimit[] = []
-  if (entry.orientationOnly && !entry.fieldRanking) limits.push('protocol_differs')
+  if (entry.orientationOnly && !entry.fieldRanking && entry.method !== 'mean') limits.push('protocol_differs')
   if (entry.fieldRanking) limits.push('competition_field')
   if (shown.tier === 'orientation') limits.push('small_sample')
   // Unter 50 Personen steht nicht einmal der Abstand da; das sagt schon `small_sample`.
@@ -353,11 +353,11 @@ function comparisonGap(kind: ComparisonKind, result: StoredResult, context: Rati
 // --- Entwicklung und Ziel -----------------------------------------------------
 
 /**
- * Tests, deren Zahl keine Rechenregel hat: Zwei Ergebnisse sind nicht nachweislich
- * dieselbe Grösse, also auch kein Vergleich mit sich selbst. Der gemessene Wert
- * bleibt sichtbar. Begründung je Test: docs/forschung/auswertungsarten.json.
+ * Messungen, deren Zahl keine Rechenregel hat (heute nur alte Punktwerte des
+ * TAAA-Tests): Zwei Ergebnisse sind nicht nachweislich dieselbe Grösse, also
+ * auch kein Vergleich mit sich selbst. Der gemessene Wert bleibt sichtbar.
  */
-export const UNDEFINED_MEASURE: ReadonlySet<string> = new Set(['taaa_test'])
+export const isUndefinedMeasure = (result: Pick<StoredResult, 'testSlug' | 'values'>): boolean => isFormerMeasure(result.testSlug, result.values)
 
 /** Dasselbe Urteil wie im Profil (`baselineComparisons`), Stand dieser Messung. */
 function developmentNet(results: StoredResult[], result: StoredResult, context: RatingContext): DevelopmentNet | null {
@@ -367,7 +367,7 @@ function developmentNet(results: StoredResult[], result: StoredResult, context: 
 }
 
 function developmentOf(results: StoredResult[], result: StoredResult, assessment: PerformanceAssessment, context: RatingContext): ResultEvaluation['development'] {
-  if (UNDEFINED_MEASURE.has(result.testSlug)) return { kind: 'development', available: false, reason: 'undefined_measure' }
+  if (isUndefinedMeasure(result)) return { kind: 'development', available: false, reason: 'undefined_measure' }
   if (result.score == null) return { kind: 'development', available: false, reason: 'no_value' }
   if (!assessment.observed) return { kind: 'development', available: false, reason: 'first' }
   const { reliable, tendency } = assessment
@@ -388,7 +388,7 @@ function developmentOf(results: StoredResult[], result: StoredResult, assessment
 }
 
 function goalOf(results: StoredResult[], result: StoredResult, goal: number | undefined, assessment: PerformanceAssessment, context: RatingContext): ResultEvaluation['goal'] {
-  if (UNDEFINED_MEASURE.has(result.testSlug)) return { kind: 'goal', available: false, reason: 'undefined_measure' }
+  if (isUndefinedMeasure(result)) return { kind: 'goal', available: false, reason: 'undefined_measure' }
   if (result.score == null) return { kind: 'goal', available: false, reason: 'no_value' }
   const earlier = earlierComparable(results, result)
   // Stand der Messung: spätere zählen nicht mit.

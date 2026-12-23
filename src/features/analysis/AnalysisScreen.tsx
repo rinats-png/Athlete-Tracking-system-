@@ -1,9 +1,12 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowDown, ArrowRight, ArrowUp, Minus } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { ConfidencePanel } from './ConfidencePanel'
+import { BasisPanel } from './BasisPanel'
+import { basisSummary } from '@/domain/performanceView'
 import { CoveragePanel } from './CoveragePanel'
+import { coverageLine } from '@/features/shared/coverageLine'
 import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { InsightsPanel } from './InsightsPanel'
 import { FlagList } from './FlagList'
@@ -11,7 +14,6 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import {
   baselineComparisons,
   compareAssessments,
-  confidenceScore,
   latestComparablePair,
   performanceBalance,
   testTrend,
@@ -51,9 +53,9 @@ import { ratingContextOf } from '@/domain/referenceSelection'
 export function AnalysisDeepDive() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data } = useAppData()
+  const { data, coachMaxAge } = useAppData()
 
-  const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
+  const basis = useMemo(() => basisSummary(data.profile.disciplineId, data.results, ratingContextOf(data.profile), new Date(), coachMaxAge), [data.results, data.profile, coachMaxAge])
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)), [
     data.results,
     data.profile,
@@ -65,7 +67,9 @@ export function AnalysisDeepDive() {
     [axes, data.results, data.assessments, data.profile],
   )
   // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
-  const unmeasured = balance.unmeasured.filter((id) => !isPendingAxis(id))
+  const open = balance.unmeasured.filter((id) => !isPendingAxis(id))
+  const unmeasured = open.filter((id) => !unvaluedAxis(data.results, id))
+  const unvalued = open.filter((id) => unvaluedAxis(data.results, id))
   const balanceUnrated = unratedAxesBlocking(axes, 2)
   const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
   const regression = useMemo(() => largestRegression(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
@@ -89,8 +93,8 @@ export function AnalysisDeepDive() {
   return (
     <>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <ConfidencePanel confidence={confidence} />
-        <CoveragePanel coverage={coverage} />
+        <BasisPanel basis={basis} />
+        <CoveragePanel coverage={coverage} headline={coverageLine(t, data.profile.disciplineId, data.results)} />
 
         <Panel>
           <PanelHeader title={t('analysis.balance')} note={t('analysis.balanceHint')} />
@@ -136,6 +140,11 @@ export function AnalysisDeepDive() {
                 {t('analysis.unmeasuredNote', {
                   axes: unmeasured.map((d) => axisLabel(d, t, locale)).join(', '),
                 })}
+              </p>
+            )}
+            {unvalued.length > 0 && (
+              <p className="mt-4 border-t border-line pt-3 text-[12px] leading-relaxed text-ink-muted">
+                {t('analysis.unvaluedNote', { axes: unvalued.map((d) => axisLabel(d, t, locale)).join(', ') })}
               </p>
             )}
           </div>

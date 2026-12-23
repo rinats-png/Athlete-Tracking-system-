@@ -1,3 +1,4 @@
+import { withheldReason } from '@/domain/withheldPlans'
 import { ROM_KIND, type RomKind } from '@/data/mobility'
 import type {
   Autonomy,
@@ -308,14 +309,21 @@ export function libraryBlockReviewed(plan: PlanHead, libraryVersion: string | nu
   return libraryVersion === plan.version && planReviewed(plan, rules)
 }
 
+/** Regeln des Plans, die wegen eines fachlichen Einwands zurückgehalten sind (`review_hold`). */
+export const heldRules = (plan: PlanHead, rules: MethodRule[]): string[] => plan.method_rule_ids.filter((id) => rules.some((r) => r.rule_id === id && r.review_hold))
+
 /**
  * Darf ein Bibliotheksplan in diesem Bau gezeigt und übernommen werden?
  * Vorschau: jeder (als ungeprüft gekennzeichnet). Ohne Vorschauschalter
  * (`live`): nur geprüfte Pläne — dieselbe Regel wie `ruleUsable` für das
  * Regelregister (Produktdoktrin Nachtrag 1, Punkt 4). Aus: keiner.
+ * Ein Plan mit zurückgehaltener Regel fehlt in jedem Bau. Ein schon laufender
+ * Block bleibt bedienbar: er hängt nicht an dieser Sperre.
+ *
+ * Zurückgehaltene Pläne (`withheldPlans.ts`): in keinem Bau.
  */
 export function libraryPlanUsable(plan: PlanHead, rules: MethodRule[], mode: 'off' | 'preview' | 'live'): boolean {
-  if (mode === 'off') return false
+  if (mode === 'off' || heldRules(plan, rules).length > 0 || withheldReason(plan.plan_id)) return false
   return mode === 'preview' || planReviewed(plan, rules)
 }
 

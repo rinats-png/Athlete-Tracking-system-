@@ -116,7 +116,6 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
                       {stats.otherMethod > 0 && (
                         <span className="block font-sans text-[11px] font-normal text-ink-muted">{t(station.slug === 'combat_rounds' ? 'group.otherRounds' : 'group.otherMethod')}: {stats.otherMethod}</span>
                       )}
-                      {stats.noDistance && <span className="block font-sans text-[11px] font-normal text-ink-muted">{t('compare.gaps.no_distance')}</span>}
                     </td>
                     <td className="readout px-3 py-2">{num(stats.best)}</td>
                     <td className="readout px-3 py-2">{num(stats.worst)}</td>

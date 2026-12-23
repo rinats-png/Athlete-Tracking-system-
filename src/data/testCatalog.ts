@@ -495,3 +495,34 @@ export const TEST_BY_SLUG = new Map(TEST_CATALOG.map((test) => [test.slug, test]
 export function getTest(slug: string): TestDefinition | undefined {
   return TEST_BY_SLUG.get(slug)
 }
+
+/**
+ * Tests, deren Kennzahl neu bestimmt ist, mit ihrer früheren Fassung. Ein
+ * alter Wert bleibt, was er war: gleiche Zahl, gleiche Einheit, nie umgerechnet.
+ */
+const FORMER_DEFINITION: Record<string, Pick<TestDefinition, 'primaryMetric' | 'primaryUnit' | 'fields' | 'derivedMetrics' | 'derive'>> = {
+  // TAAA bis Protokoll 1.0: ein Punktwert, dessen Rechenregel keine Quelle nennt.
+  taaa_test: {
+    primaryMetric: 'taaaScore',
+    primaryUnit: 'Punkte',
+    fields: [
+      { key: 'taaaScore', type: 'number', unit: 'Punkte', required: true, min: 0, max: 1000, step: 1 },
+      { key: 'hrDifference', type: 'integer', unit: 'bpm', required: false, min: 0, max: 120 },
+    ],
+    derivedMetrics: [],
+    derive: undefined,
+  },
+}
+
+/** Wurde die Kennzahl dieses Tests neu bestimmt? Dann sagt eine blosse Zahl nicht, was sie zählt. */
+export const hasFormerDefinition = (testSlug: string): boolean => FORMER_DEFINITION[testSlug] != null
+
+/** Nach der früheren Fassung erfasst: der alte Leitwert steht da. */
+export const isFormerMeasure = (testSlug: string, values: Record<string, unknown> | null | undefined): boolean =>
+  FORMER_DEFINITION[testSlug] != null && values?.[FORMER_DEFINITION[testSlug].primaryMetric] != null
+
+/** Der Test, wie DIESE Messung ihn erfasst hat. Überall richtig, wo ein gespeicherter Wert gelesen oder gerechnet wird. */
+export function testOf(testSlug: string, values: Record<string, unknown> | null | undefined): TestDefinition | undefined {
+  const test = getTest(testSlug)
+  return test && isFormerMeasure(testSlug, values) ? { ...test, ...FORMER_DEFINITION[testSlug] } : test
+}

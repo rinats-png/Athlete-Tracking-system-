@@ -3,6 +3,7 @@ import { PUBLISHED_ERRORS, type PublishedError } from '@/data/measurementError'
 import type { ReferenceComparison } from '@/data/references'
 import { type Tendency, type Trend } from '@/domain/analytics'
 import { changeReport, heldChange, type HeldChange, type ChangeReport, type Confirmation, earlierComparable, type ChangeJudgement, type ComparisonBase, type ErrorBasis, type JudgeOptions, type NoVerdictReason } from '@/domain/change'
+import { VARIANT_ASKED_WHEN } from '@/data/testVariants'
 import { procedureKeys, statedMethod } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
 import { subjectOf, type RatingContext, type RatingGap, type RatingLevel } from '@/domain/referenceSelection'
@@ -142,7 +143,7 @@ export function literatureGaps({ procedure, group }: PublishedError, measured: S
   const matches = measured.every((r) => {
     const person = subjectOf(r, context)
     // Eine Angabe, die der Test führt und die Quelle nicht nennt, passt nicht.
-    if (person.protocolDeviated || procedureKeys(r.testSlug).some((key) => variant[key] == null)) return false
+    if (person.protocolDeviated || procedureKeys(r.testSlug).some((key) => variant[key] == null && VARIANT_ASKED_WHEN[key]?.(variant) !== false)) return false
     const invalid = new Set((r.protocol?.invalidAttempts ?? []).map((a) => a.index))
     const valid = r.attemptSelection == null && r.attempts.length === 0 ? null : r.attempts.filter((_, i) => !invalid.has(i)).length
     return (

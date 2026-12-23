@@ -143,7 +143,7 @@ for (const breite of [320, 390, 1280]) {
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('radar-none').first()).toBeVisible()
     await expect(page.getByRole('img', { name: /Leistungsprofil —/ })).toHaveCount(0)
-    await expect(page.getByText(/^0 von \d Achsen belegt · Gemessen, aber ohne Referenz: \d$/).first()).toBeVisible()
+    await expect(page.getByText(/^0 von \d Achsen belegt · Gemessen, aber ohne Einstufung: \d$/).first()).toBeVisible()
     await expect(page.getByText(/Perzentil gegenüber der genannten/)).toHaveCount(0)
     const namen = page.locator('ul.grid > li > span:first-child')
     expect(await namen.count()).toBeGreaterThan(3)

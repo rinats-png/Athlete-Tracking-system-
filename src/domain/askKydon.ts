@@ -2,10 +2,9 @@ import { resultDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/rating'
 import { judgedChange, type JudgedChange } from '@/domain/performanceAssessment'
 import { heldFact } from '@/domain/changeSituation'
-import { confidenceScore } from '@/domain/analytics'
 import { comparableResults, type ChangeReport } from '@/domain/change'
 import { overdueTests, type ReminderSettings } from '@/domain/reminders'
-import { changeCounts, athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
+import { changeCounts, athleteToday, basisFacts, basisSummary, recentChanges } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { latestComparable } from '@/domain/protocolMatch'
@@ -169,10 +168,8 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       return base(differing, '/verlauf')
     }
     case 'confidence': {
-      const conf = dataConfidence(results, asOf, athlete.profile)
-      const facts: Fact[] = [fact('level', { level: conf.level as ConfidenceLevel, score: Math.round(conf.score) })]
-      if (conf.level !== 'INSUFFICIENT') for (const c of confidenceScore(results, asOf, athlete.profile).components) facts.push(fact('component', { name: c.key, value: Math.round(c.value * 100) }))
-      return base(facts, '/performance', conf.level === 'INSUFFICIENT')
+      const basis = basisSummary(athlete.profile.disciplineId, results, ratingContextOf(athlete.profile), asOf)
+      return base([fact('basis', basisFacts(basis))], '/performance', basis.measured === 0)
     }
   }
 }

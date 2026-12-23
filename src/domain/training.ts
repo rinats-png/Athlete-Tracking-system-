@@ -232,7 +232,7 @@ export function blockCompare(
   const current = mean([...cur.values()])
   const previous = mean(before)
   const delta = (current - previous) / previous
-  // Nachweisgrenze wie change.ts, mindestens eine Wiederholung (Epley: 1/30). Tage statt Einheiten, damit zwei Einheiten am selben Tag nicht doppelt zählen.
+  // Nachweisgrenze wie change.ts, mindestens 1/30 des früheren Blockmittels (etwas mehr als eine Wiederholung). Tage statt Einheiten, damit zwei Einheiten am selben Tag nicht doppelt zählen.
   // Folgedifferenzen unterschätzen die Streuung, wenn Tage zusammenhängen, darum auch die Standardabweichung (df = n − 1).
   const plain = { sd: Math.sqrt(before.reduce((a, v) => a + (v - previous) ** 2, 0) / (before.length - 1)), df: before.length - 1 }
   const limit = Math.max(

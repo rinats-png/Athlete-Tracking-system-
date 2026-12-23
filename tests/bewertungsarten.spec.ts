@@ -4,8 +4,8 @@ import { expect, test } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { REFERENCES } from '../src/data/references'
 import type { ReferenceEntry } from '../src/data/referenceModel'
-import { COMPARISON_LIMITS, comparisonKindsOf, comparisonLimitKey, evaluateResult, evaluationGapKey, kindOfEntry, rankInterval, UNDEFINED_MEASURE, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
-import { PROTOCOL_DEVIATIONS, protocolDeviationKey } from '../src/domain/protocolDeviation'
+import { COMPARISON_LIMITS, comparisonKindsOf, comparisonLimitKey, evaluateResult, evaluationGapKey, kindOfEntry, rankInterval, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
+import { PROTOCOL_DEVIATIONS, protocolAssumed, protocolDeviationKey } from '../src/domain/protocolDeviation'
 import { shownRank } from '../src/domain/rankDisplay'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
@@ -29,6 +29,8 @@ const LEER_KEY = 'durationSeconds'
 const pflicht = (slug: string): Record<string, number> => ({
   ...Object.fromEntries((TEST_CATALOG.find((t) => t.slug === slug)?.fields ?? []).filter((f) => f.required).map((f) => [f.key, f.min ?? 1])),
   ...(slug === 'brick_bike_run' ? { durationSeconds: 3600, runDistanceM: 5000 } : {}),
+  // Die Summe der 10RM wird nur mit benanntem Übungspaar verglichen.
+  ...(slug === 'strength_10rm' ? { squatExercise: 1, pressExercise: 1 } : {}),
 })
 
 const ergebnis = (slug: string, score: number | null, i = 0, over: Partial<StoredResult> = {}) =>
@@ -243,8 +245,8 @@ test.describe('Persönliche Entwicklung', () => {
     expect(werte([ergebnis(LEER, null)], { goal: 4 })).toMatchObject({ development: { reason: 'no_value' }, goal: { reason: 'no_value' } })
   })
 
-  test('ein Test ohne Rechenregel trägt weder Entwicklung noch Ziel, der Rest bleibt', () => {
-    const e = werte(reihe('taaa_test', [10, 20, 30]), { goal: 40 })
+  test('ein alter Wert ohne Rechenregel trägt weder Entwicklung noch Ziel, der Rest bleibt', () => {
+    const e = werte(reihe('taaa_test', [10, 20, 30], (i) => ({ values: { taaaScore: [10, 20, 30][i] } })), { goal: 40 })
     expect(e.development).toEqual({ kind: 'development', available: false, reason: 'undefined_measure' })
     expect(e.goal).toEqual({ kind: 'goal', available: false, reason: 'undefined_measure' })
     expect(e.measurement).toBeTruthy()
@@ -297,14 +299,15 @@ test.describe('Bestand', () => {
     for (const e of REFERENCES) {
       const kind = kindOfEntry(e)
       if (kind === 'norm') expect(e.orientationOnly, e.id).toBeFalsy()
-      if (kind !== 'orientation') expect(['percentiles', 'bands'], e.id).toContain(e.method)
+      // Ein modellierter Median allein (Griffkraft mit 5 Jahren) bleibt eine modellierte Referenz.
+      if (kind !== 'orientation') expect(kind === 'modelled' ? ['percentiles', 'bands', 'median'] : ['percentiles', 'bands'], e.id).toContain(e.method)
       if (e.fieldRanking && kind) expect(kind, e.id).toBe('empirical')
       if (kind === 'empirical' && e.orientationOnly) expect(e.fieldRanking, e.id).toBe(true)
     }
   })
 
   test('jeder Test: Entwicklung und Ziel lassen sich rechnen, ohne Absturz und ohne Stufe ausserhalb der Norm', () => {
-    for (const { slug } of TEST_CATALOG.filter((t) => !UNDEFINED_MEASURE.has(t.slug) && t.slug !== 'fv_profile_jump')) { // Sprungprofil: nie verglichen.
+    for (const { slug } of TEST_CATALOG.filter((t) => t.slug !== 'fv_profile_jump')) { // Sprungprofil: nie verglichen.
       const rs = reihe(slug, [10, 11, 10.5, 10.8, 12], () => ({ values: pflicht(slug) }))
       const e = werte(rs, { goal: 13 })
       expect(e.development, slug).toMatchObject({ available: true, strength: 'judged' })
@@ -325,17 +328,36 @@ test.describe('Bestand', () => {
       const keys = [
         ...COMPARISON_LIMITS.map((l) => comparisonLimitKey(l)!),
         ...(['no_norm', 'no_dataset', 'first', 'no_goal', 'undefined_measure', 'no_reference', 'license_pending'] as const).map((g) => evaluationGapKey(LEER, g)),
-        ...Object.keys(PROTOCOL_DEVIATIONS).map((slug) => `evaluation.deviation.${slug}`),
+        ...PROTOCOL_DEVIATIONS.map((d) => `evaluation.deviation.${d.key}`),
+        'evaluation.deviationAssumed', 'evaluation.levelAssigned',
       ]
       for (const k of keys) expect(typeof text(k), `${lang}: ${k}`).toBe('string')
     }
     expect(comparisonLimitKey('within_noise')).toBeNull()
   })
 
-  test('abweichender Ablauf: Hinweis an jedem Eintrag der fünf Tests, an keinem anderen, und nicht für eine andere Quelle', () => {
-    for (const slug of Object.keys(PROTOCOL_DEVIATIONS)) expect(REFERENCES.some((e) => e.testSlug === slug), slug).toBe(true)
-    for (const e of REFERENCES) expect(protocolDeviationKey(e), e.id).toBe(e.testSlug in PROTOCOL_DEVIATIONS ? `evaluation.deviation.${e.testSlug}` : null)
-    expect(protocolDeviationKey({ testSlug: 'pull_up_max_reps', source: quelle(500) })).toBeNull()
+  test('abweichender oder angenommener Ablauf: jede Angabe trifft Einträge im Bestand, eine andere Quelle erbt sie nicht', () => {
+    for (const d of PROTOCOL_DEVIATIONS) {
+      const own = REFERENCES.filter((e) => e.testSlug === d.test && e.source.study.includes(d.source))
+      expect(own.length, `${d.test} ${d.source}`).toBeGreaterThan(0)
+      for (const e of own) {
+        expect(protocolDeviationKey(e), e.id).toBe(`evaluation.deviation.${d.key}`)
+        expect(protocolAssumed(e), e.id).toBe(d.assumed)
+        // Gesetzte Bedingungen: nur Orientierung, nie Stufe oder Rang.
+        expect(e.orientationOnly, e.id).toBe(true)
+      }
+      expect(protocolDeviationKey({ testSlug: d.test, source: quelle(500) })).toBeNull()
+    }
+    // Schweigt die Quelle laut Hinweis zum Ablauf, steht der Satz auch sichtbar da (Ausnahmen: anderes Thema des Hinweises).
+    const offen = REFERENCES.filter((e) => /(nennt|sagt|beschreibt) die Quelle (nicht|kaum)/.test(e.protocolNote?.de ?? '') && !protocolDeviationKey(e))
+    // VO₂max ab 70: Der Satz betrifft die Altersverteilung, nicht den Ablauf.
+    expect([...new Set(offen.map((e) => e.id))].sort()).toEqual(['vo2max-hunt3-female-70plus', 'vo2max-hunt3-male-70plus'])
+  })
+
+  test('zugeordnetes Leistungsniveau: nur zur Orientierung', () => {
+    const own = REFERENCES.filter((e) => e.requires?.performanceLevels)
+    expect(own.length).toBeGreaterThan(0)
+    for (const e of own) expect(e.orientationOnly, e.id).toBe(true)
   })
 
   test('die Übersicht je Test passt zum Code (npm run status:auswertungen -- --stand)', () => {

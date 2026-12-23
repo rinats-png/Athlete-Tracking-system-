@@ -1,15 +1,4 @@
 {
-  "exclusion": {
-    "used_one": "Av {{count}} verdi",
-    "used_other": "Av {{count}} verdier",
-    "noValue": "{{count}} uten gyldig verdi",
-    "incomparable": "{{count}} ikke sammenlignbare (opplysning mangler eller kan ikke kontrolleres)",
-    "outdated": "{{count}} etter en tidligere veiledning",
-    "method": "{{count}} målt på annen måte",
-    "older": "{{count}} gang(er) teller en eldre måling, den nyeste utelates",
-    "unused": "Målt, teller ikke med",
-    "title": "Ikke medregnet"
-  },
   "evaluation": {
     "gap": {
       "no_norm": "Det finnes ingen kontrollert norm for denne testen.",
@@ -32,13 +21,25 @@
       "pull_up_max_reps": "Annen utførelse: i kilden ble det trukket opp i en bjelke, ikke i en stang.",
       "vertical_jump_reach": "Utførelsen er ikke fullt kjent: kilden oppgir ikke antall forsøk, hvordan resultatet ble regnet eller armsving.",
       "shuttle_5x5m": "Utførelsen er ikke fullt kjent: kilden oppgir verken tidtaking eller start.",
-      "seated_med_ball_throw": "Utførelsen er ikke fullt kjent: kilden oppgir verken beinstilling eller målepunkt."
+      "seated_med_ball_throw": "Utførelsen er ikke fullt kjent: kilden oppgir verken beinstilling eller målepunkt.",
+      "cooper_12min": "Utførelsen er ikke fullt kjent: kilden beskriver knapt gjennomføringen og stedet for løpet.",
+      "standing_broad_jump": "Utførelsen er ikke fullt kjent: kilden oppgir ikke målepunktet for landingen.",
+      "shuttle_5_10_5": "Utførelsen er ikke fullt kjent: kilden oppgir verken høyde, plassering eller utløsing av lysporten.",
+      "row_2000m_time": "Utførelsen er ikke fullt kjent: kilden oppgir verken spjeldinnstilling eller antall forsøk.",
+      "row_2000m_power": "Utførelsen er ikke fullt kjent: kilden oppgir verken spjeldinnstilling eller tretthet på forhånd.",
+      "wingate_30s": "Utførelsen er ikke fullt kjent: kilden oppgir verken start eller sittestilling.",
+      "inverted_row_max_reps": "Utførelsen er ikke fullt kjent: kilden oppgir verken tempo eller stoppregel.",
+      "bench_press_1rm": "Utførelsen er ikke fullt kjent: kilden oppgir ikke om stangen måtte berøre brystet og armene være strake.",
+      "taaa_test": "Utførelsen er ikke fullt kjent: kilden oppgir ikke om et spark ved sluttsignalet teller.",
+      "squat_jump": "Utførelsen er ikke fullt kjent: Kilden oppgir ikke om det beste eller det gjennomsnittlige forsøket teller."
     },
     "class": {
       "modelled": "Modellert referanse: kilden har beregnet verdiene med en statistisk modell og ikke talt dem direkte blant de målte personene. De er ikke en norm.",
       "simulated": "Modellert referanse: kilden har simulert enkeltverdier ut fra andre studiers gjennomsnitt og spredning og beregnet en modell på dem. De er ikke en norm."
     },
-    "attempts": "Annet antall forsøk: {{source}} i kilden, {{app}} i appen. Flere forsøk forbedrer i snitt den beste verdien litt."
+    "attempts": "Annet antall forsøk: {{source}} i kilden, {{app}} i appen. Flere forsøk forbedrer i snitt den beste verdien litt.",
+    "deviationAssumed": "KYDON antar at utførelsen ellers tilsvarer appens.",
+    "levelAssigned": "Nivå: kilden bruker ikke appens nivåer. KYDON har plassert gruppen under «{{levels}}»."
   },
   "observation": {
     "title": "Observasjoner",
@@ -181,7 +182,9 @@
     "scoringNote": "Appen plasserer bare et resultat der en dokumentert referanse er lagret.",
     "figure": "Skisse",
     "imageAlt": "Illustrasjon til testen: {{name}}",
-    "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Oppvarming, oppvarmingssett, pauser og intervaller før ny test fastsetter KYDON."
+    "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Oppvarming, oppvarmingssett, pauser og intervaller før ny test fastsetter KYDON.",
+    "variantRule": "Velger du en variant med eget opplegg når du fører inn resultatet, gjelder det opplegget i stedet for denne veiledningen.",
+    "variantFirst": "Noen varianter av denne testen har sitt eget opplegg. Velg varianten din før du måler: Da gjelder opplegget for den i stedet for denne korte veiledningen."
   },
   "compare": {
     "title": "Utøversammenligning",
@@ -206,7 +209,6 @@
       "surface": "Målingene ble tatt på ulike underlag.",
       "equipment": "Ulikt utstyr er registrert.",
       "time_of_day": "Målingene ble tatt til ulike tider på dagen.",
-      "no_distance": "Distanse ikke oppgitt.",
       "age_spread": "Det er {{days}} dager mellom eldste og nyeste måling."
     },
     "group": {
@@ -344,7 +346,7 @@
     "change": "Endring",
     "noChange": "Første måling — en endring finnes fra den andre.",
     "summary": "Kort sagt",
-    "summaryLine": "{{measured}} av {{planned}} akser dekket. Profilkonfidens: {{confidence}} %.",
+    "summaryLine": "{{measured}} av {{planned}} akser dekket.",
     "noData": "Ingen målinger finnes for denne utøveren ennå.",
     "disclaimer": "KYDON er ingen medisinsk diagnostikk. Denne rapporten stiller ingen diagnose, gir ingen behandlingsanbefaling og vurderer ingen klinisk tilstand. Referanseverdier er et sammenligningsgrunnlag, ikke en fysiologisk grense; der ingen publisert referanse finnes, sier raden det.",
     "generated": "Opprettet {{date}} med KYDON"
@@ -592,8 +594,17 @@
     "reason": {
       "overdue": "Testøkt forfalt",
       "declining": "Fallende trend",
-      "thin_data": "Tynt datagrunnlag",
-      "no_assessment": "Ingen måling ennå"
+      "no_assessment": "Ingen måling ennå",
+      "thin": {
+        "unmeasured": "Kjernetester ikke målt",
+        "unusable": "Målinger kan ikke brukes",
+        "otherProcedure": "Tester med skiftende framgangsmåte",
+        "noRepeat": "Kjernetester uten gjentakelse",
+        "stale": "Målinger for gamle"
+      },
+      "thinNoSport": {
+        "noRepeat": "Tester uten gjentakelse"
+      }
     },
     "method": "Kolonnen viser i hvor mange tester prestasjonen har endret seg mer enn den vanlige variasjonen. KYDON oppgir ingen samlet retning: Med mange tester gir tilfeldigheter alene enkelte endringer. «Trenger oppmerksomhet» er ingen dom over personen, men en peker til én av de oppgitte grunnene.",
     "soloTitle": "Trenermodus er av",
@@ -607,7 +618,7 @@
       "pattern": "Gruppens mønster",
       "patternBody": "{{open}} av {{covered}} ligger under kravet på «{{axis}}».",
       "noPattern": "Ikke noe mønster: ingen akse der minst {{min}} utøvere og halvparten av de vurderte ligger under kravet.",
-      "noReference": "ingen referanse",
+      "noReference": "uten vurdering",
       "general": "Ingen disiplin",
       "athletes_one": "{{count}} utøver",
       "athletes_other": "{{count}} utøvere",
@@ -624,7 +635,6 @@
       "drops": "påviste nedganger",
       "withinNoise": "innenfor variasjonen",
       "unknown": "ennå ukjent",
-      "medianGain": "median av framgangene",
       "perAthlete": "Per utøver",
       "perTest": "Per test",
       "compared": "sammenlignet",
@@ -636,10 +646,10 @@
     },
     "signals": {
       "availability": "Tilgjengelighet",
-      "availabilityIntro": "Egenvurdering på tvers av økter. En grunn til en samtale — ikke en klarering, ikke et forbud.",
-      "declining": "{{name}}: {{latest}} etter {{baseline}} før — {{drop}} poeng under egen linje, to økter på rad.",
+      "availabilityIntro": "Egenvurdering på tvers av økter. Bare økter med de samme besvarte spørsmålene sammenlignes. En grunn til en samtale — ikke en klarering, ikke et forbud.",
+      "declining": "{{name}}: egenvurderingen ligger tydelig under egen linje i to økter på rad.",
       "steady": "Ingen ligger for tiden under egen linje.",
-      "insufficient": "En trend krever tre egenvurderinger per utøver.",
+      "insufficient": "En trend krever tre egenvurderinger per utøver med de samme besvarte spørsmålene.",
       "newcomers": "Nykommere",
       "newcomersIntro": "Plassert etter én økt — ikke etter seks måneders observasjon.",
       "newcomer": "i {{days}} dager · {{results}} målinger · {{covered}} av {{total}} akser dekket",
@@ -972,7 +982,6 @@
     "measurements": "Målinger",
     "date": "Dato",
     "method": "Om metoden",
-    "methodConfidence": "Konfidens består i like deler av aksedekning, aktualitet, datakvalitet og dybde. Den er uvektet fordi en vekting ikke lot seg begrunne.",
     "methodNorms": "Hver persentil gjelder sammenligningsgruppen som er nevnt ved verdien. Persentiler fra ulike grupper slås ikke sammen.",
     "methodDerived": "Avledede verdier: 1RM etter Epley, VO2max etter Cooper fra løpsdistanse. Begge er estimeringsformler; spredningen øker med henholdsvis antall repetisjoner og ujevnt terreng.",
     "branding": "Tilpass rapport",
@@ -1007,21 +1016,6 @@
     "intro": "Hva som endret seg over tid — og hvor mye det utsagnet tåler. Rekkefølgen er bevisst: en endring på 4 % over to målinger med ti dagers mellomrom er støy.",
     "emptyTitle": "Ingenting å analysere ennå",
     "emptyBody": "En utvikling krever minst to målinger av samme test. Opprett en testøkt og gjenta den etter noen uker.",
-    "confidence": "Konfidens",
-    "confidenceHint": "Hvor godt er denne profilen belagt?",
-    "confidenceFormula": "Fire deler med lik vekt. Bevisst uvektet: en vekting som ikke kan begrunnes, ville vært oppdiktet presisjon.",
-    "component": {
-      "coverage": "Dekning",
-      "recency": "Aktualitet",
-      "quality": "Datakvalitet",
-      "depth": "Dybde"
-    },
-    "detail": {
-      "coverage": "{{covered}} av {{total}} akser",
-      "recency": "siste måling for {{days}} dager siden",
-      "quality": "{{valid}} av {{total}} uten forbehold",
-      "depth": "{{deepEnough}} av {{total}} akser målt mer enn én gang"
-    },
     "balance": "Balanse",
     "balanceHint": "Gap mellom sterkeste og svakeste målte akse.",
     "balanceTooFew": "Dette krever minst to akser med måleverdier.",
@@ -1073,7 +1067,8 @@
       "better": "foreløpig heller bedre",
       "worse": "foreløpig heller dårligere",
       "mixed": "ikke noe klart bilde ennå"
-    }
+    },
+    "unvaluedNote": "Ikke regnet med i balansen fordi det mangler verdi: {{axes}}."
   },
   "result": {
     "outdatedNote": "Tidligere sirkelverdier for utmattelsesindeksen er beregnet annerledes og telles ikke med.",
@@ -1142,6 +1137,8 @@
     "withdrawn": "Den daværende referanseregelen (referansestand {{version}}) brukes ikke lenger. Det som står her, følger dagens stand ({{current}}). Måleverdien din er uendret.",
     "formerGroup": "Den gang sammenlignet med: {{group}}.",
     "formerRating": "Vurderingen den gang: {{rating}}.",
+    "stampMissing": "Det er ikke lagret noen tidligere referansestand for denne målingen. Sammenligningen følger dagens stand ({{current}}).",
+    "stampState": "Vurdering etter referansestanden fra {{version}}.",
     "targetLineClose": "For «{{level}}» krever denne referansen {{value}}. Avstanden til verdien din er mindre enn den viste nøyaktigheten.",
     "ageRecalculated": "{{metric}}: beregnet på nytt med alderen på måledatoen ({{age}} år). Lagret verdi er {{value}}.",
     "ageAdded": "{{metric}}: beregnet med alderen på måledatoen ({{age}} år). Det fantes ingen verdi da det ble lagret.",
@@ -1833,7 +1830,8 @@
       "sessions_below_band": "Minst to økter med opplysning lå under den nedre grensen.",
       "gi_repeated": "Minst to økter med plager 2 eller 3 av 3.",
       "two_weeks_below_band": "To uker på rad under båndet.",
-      "two_weeks_above_band": "To uker på rad over båndet."
+      "two_weeks_above_band": "To uker på rad over båndet.",
+      "axis_unmeasured_unvalued": "Denne aksen har en måling, men ingen brukbar verdi."
     },
     "rule": {
       "version": "Regel {{rule}}, versjon {{version}}",
@@ -1843,7 +1841,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} er ikke målt ennå",
-        "body": "Uten måling forblir denne aksen tom i profilen. Manglende betyr ikke svak."
+        "body": "Uten måling forblir denne aksen tom i profilen. Manglende betyr ikke svak.",
+        "title_unvalued": "{{subject}}: målt, men uten verdi",
+        "body_unvalued": "Ingen verdi beregnes eller sammenlignes fra den lagrede målingen. Historikken viser hvorfor."
       },
       "stale_test": {
         "title": "{{subject}} på nytt",
@@ -1966,10 +1966,6 @@
     "measureStrap": "Mål HRV med pulsbelte"
   },
   "readiness": {
-    "summary": "Sammendrag",
-    "summaryBasis_one": "fra {{count}} opplysning, likt vektet",
-    "summaryBasis_other": "fra {{count}} opplysninger, likt vektet",
-    "equalWeights": "likt vektet",
     "lean": {
       "favourable": "gunstig",
       "middle": "middels",
@@ -1994,12 +1990,11 @@
       "soreness": "1 = ingen, 10 = kraftig",
       "motivation": "1 = ingen, 10 = svært høy"
     },
-    "score": "Dagsform",
     "basis": "{{answered}} av {{total}} spørsmål besvart",
     "noAnswers": "Ingen spørsmål besvart ennå.",
     "save": "Bruk",
     "skip": "Hopp over",
-    "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Dagsform er det uvektede snittet av de besvarte spørsmålene — en vekting lot seg ikke begrunne. KYDON utleder verken treningsklarering eller helsevurdering av dette.",
+    "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Hvert svar står for seg. KYDON utleder verken treningsklarering eller helsevurdering av dette.",
     "sleepRule": "KYDON-regel, ikke vitenskapelig vurdert: For denne ene natten regnes under 6 t som «ugunstig» og fra 7 t som «gunstig».",
     "sleepRuleMinor": "KYDON-regel, ikke vitenskapelig vurdert: For denne ene natten regnes under 8 t (til og med 12 år under 9 t) som «ugunstig». Den amerikanske etaten CDC bruker disse timegrensene for vanlig søvn."
   },
@@ -2048,7 +2043,7 @@
     "title": "Tretthetsresistens",
     "why": "Hvor mye av den uthvilte prestasjonen din som blir igjen under tretthet — sliten i prosent av uthvilt.",
     "empty": "Tallet kommer fra tester som har både uthvilt og sliten i seg. Én av dem er nok til å begynne med:",
-    "method": "Tretthetssirkel: sett 4 mot sett 1. Gjentatt sprint: siste mot høyeste sprint. SJFT: kastrate i serie C mot serie A. Brick: uthvilt 5 km-tempo (høyst 56 dager før) mot løpstempo etter sykkel. En endring gjelder først når de to siste verdiene avviker mer fra din egen tidligere median enn spredningen din forklarer (aldri mindre enn ett telletrinn i måleverdiene). Bare målinger med samme forutsetninger sammenlignes, én per dag. For brick teller bare et løp på nøyaktig 5 km, mot et friskt 5 km-løp som ikke ble avbrutt. HYROX: løp 1–2 mot løp 7–8. Kamprunder: siste mot første runde.",
+    "method": "Tretthetssirkel: sett 4 mot sett 1. Gjentatt sprint: siste mot høyeste sprint. SJFT: kastefrekvens i serie C mot serie A. Brick: uthvilt 5 km-tempo (høyst 56 dager før) mot løpstempo etter sykkel. En endring gjelder først når de to siste verdiene avviker mer fra din egen tidligere median enn spredningen din forklarer (aldri mindre enn ett telletrinn i måleverdiene). Bare målinger med samme forutsetninger sammenlignes, én per dag. For brick teller bare et løp på nøyaktig 5 km, mot et friskt 5 km-løp som ikke ble avbrutt. HYROX: løp 1–2 mot løp 7–8. Kamprunder: siste mot første runde.",
     "detail": {
       "reps": "uthvilt {{fresh}} rep., sliten {{fatigued}} rep.",
       "W": "høyeste sprint {{fresh}} W, siste {{fatigued}} W",
@@ -2805,7 +2800,6 @@
       "tooOld": "Det siste importerte løpet er over et år gammelt; analysen dekker bare de siste 365 dagene.",
       "sourceNote": "Alle verdier beregnes fra øktene du har importert, på denne enheten.",
       "form": {
-        "estimatedRest": "Uten din egen hvilepuls i profilen er belastningen for {{n}} økter med puls et anslag (antatt: 50).",
         "title": "Formkurve",
         "sub": "Form og tretthet ut fra belastningen din",
         "words": {
@@ -2831,7 +2825,8 @@
         "gapDiary_one": "Av disse {{count}} med trening bare i dagboken: belastningen mangler her. Den teller når økten er importert som aktivitet.",
         "gapDiary_other": "Av disse {{count}} med trening bare i dagboken: belastningen mangler her. Den teller når økten er importert som aktivitet.",
         "note": "Form = kondisjon minus tretthet (Banister, 42 og 7 dager). Belastning er varighet ganger pulsandel i andre. KYDON-regel, ikke vitenskapelig prøvd: KYDON har selv valgt grensene for ordene. «Uthvilt» betyr bare mindre belastning enn før og er ingen klarering.",
-        "estimated": "For {{n}} økter uten puls er belastningen anslått."
+        "estimated": "For {{n}} økter uten puls er belastningen anslått.",
+        "estimatedRest": "Uten din egen hvilepuls i profilen er belastningen for {{n}} økter med puls et anslag (antatt: 50)."
       },
       "year": {
         "title": "Året ditt",
@@ -2859,8 +2854,6 @@
         "ringsAltNoGoal": "Uker med minst tre løpeturer: {{hits}} av {{weeks}}"
       },
       "pred": {
-        "timeTotal": "Beregnet med totaltiden {{total}}; bevegelsestiden var {{moving}}.",
-        "timeMoving": "Dette løpet mangler totaltid: beregnet med bevegelsestiden.",
         "title": "Løpsprognose",
         "sub": "Fra ditt siste konkurranseløp de siste 150 dagene, ellers ditt sterkeste løp: VDOT {{vdot}} ({{km}} km {{date}})",
         "half": "Halvmaraton",
@@ -2873,7 +2866,9 @@
           "safe": "Forsiktig"
         },
         "outlookText": "Målet ditt {{target}} sammenlignet med spennet {{low}} til {{high}}.",
-        "note": "Tidene er et spenn, ikke et løfte. De forutsetter flat løype, en god dag og passende trening; varme, terreng og dagsform forskyver dem. På maraton er anslaget for mosjonister ofte minst 10 minutter for raskt (Vickers & Vertosick 2016). Begge endene av spennet kommer fra det samme løpet (distanse og dato over): den ene etter VDOT, den andre etter Riegel."
+        "note": "Tidene er et spenn, ikke et løfte. De forutsetter flat løype, en god dag og passende trening; varme, terreng og dagsform forskyver dem. På maraton er anslaget for mosjonister ofte minst 10 minutter for raskt (Vickers & Vertosick 2016). Begge endene av spennet kommer fra det samme løpet (distanse og dato over): den ene etter VDOT, den andre etter Riegel.",
+        "timeTotal": "Beregnet med totaltiden {{total}}; bevegelsestiden var {{moving}}.",
+        "timeMoving": "Dette løpet mangler totaltid: beregnet med bevegelsestiden."
       },
       "pace": {
         "title": "Tempo ved samme puls",
@@ -2901,14 +2896,14 @@
         "alt": "Turer etter ukedag"
       },
       "rec": {
-        "movingOnly": "bevegelsestid",
-        "movingAlso": "i bevegelse {{time}}",
         "title": "Rekorder",
         "longest": "Lengste tur",
         "week": "Største uke",
         "elev": "Flest høydemeter",
         "early": "Tidligste start",
-        "month": "Største måned"
+        "month": "Største måned",
+        "movingOnly": "bevegelsestid",
+        "movingAlso": "i bevegelse {{time}}"
       },
       "shoes": {
         "title": "Sko",
@@ -3135,10 +3130,11 @@
       "age_one": "Test for {{count}} dag siden",
       "age_other": "Test for {{count}} dager siden",
       "open": "under referansens midtpunkt ved høyt krav",
-      "personal": "{{percent}} % av din personlige rekord"
+      "personal": "{{percent}} % av din personlige rekord",
+      "unvalued": "målt, uten verdi"
     },
     "status": {
-      "noReference": "ingen referanse",
+      "noReference": "uten vurdering",
       "unmeasured": "ingen data"
     },
     "cards": {
@@ -3273,20 +3269,12 @@
       "missingTest": "Mangler: {{name}}",
       "stale": "{{count}} målinger er utdaterte.",
       "dimsUnmeasured": "{{count}} dimensjoner er ikke målt ennå.",
-      "dimsNoReference": "{{count}} dimensjoner mangler referanseverdier.",
+      "dimsNoReference": "{{count}} dimensjoner er målt, men uten vurdering.",
       "nothingMissing": "Ingenting mangler.",
       "noRepeats": "Ingen test har gjentakelse ennå.",
       "methodsDiffer": "{{name}}: {{n}} ulike målebetingelser, sammenligningen er begrenset.",
       "allComparable": "For {{count}} tester med gjentakelse stemmer de registrerte betingelsene overens.",
-      "level": "Datagrunnlag: {{level}}.",
-      "component": "{{name}}: {{value}} %",
       "otherProtocol": "Målt under andre betingelser og derfor ikke sammenlignet: {{n}}."
-    },
-    "comp": {
-      "coverage": "Dekning",
-      "recency": "Aktualitet",
-      "quality": "Målekvalitet",
-      "depth": "Dybde"
     }
   },
   "brief": {
@@ -3295,7 +3283,7 @@
     "range": "{{from}} til {{to}}",
     "form": {
       "title": "Datagrunnlag",
-      "text": "Datagrunnlaget for målingene dine: {{level}}."
+      "text": "Datagrunnlag for målingene dine: {{line}}"
     },
     "finding": {
       "title": "Ukens funn",
@@ -3901,7 +3889,7 @@
       },
       "ANALYZE": {
         "name": "Analysere",
-        "body": "Styrker, solide områder og utviklingspotensial. Ved god datapålitelighet og halvparten av de obligatoriske områdene."
+        "body": "Styrker, solide områder og utviklingspotensial. Fra halvparten av de påkrevde områdene."
       },
       "PRESCRIBE": {
         "name": "Forskrive",
@@ -3912,20 +3900,18 @@
     "locked": "fortsatt låst",
     "profile": "Prestasjonsprofil",
     "coverage": "{{ok}} av {{total}} obligatoriske områder målt tilstrekkelig",
-    "reliability": "Samlet datapålitelighet: {{level}}",
     "required": "Obligatorisk",
     "recommended": "Anbefalt",
     "status": {
-      "ok": "{{n}} målinger, aktuelle",
-      "thin": "{{n}} måling, minst to trengs",
-      "stale": "{{n}} målinger, siste for {{days}} dager siden (grense {{max}})",
+      "ok": "målt tilstrekkelig",
+      "thin": "ennå ikke tilstrekkelig",
+      "stale": "for gammel",
       "missing": "ikke målt"
     },
-    "note": "Tilstrekkelig betyr: minst to målinger, den siste ikke eldre enn {{max}} dager. Obligatorisk er det idretten din krever sterkt. Dette er appens valg, ikke litteraturverdier.",
+    "note": "Tilstrekkelig betyr: én test i området er målt brukbart på to forskjellige dager med samme framgangsmåte, og den nyeste målingen er høyst {{max}} dager gammel. Påkrevd er det idretten din stiller store krav til. Dette er KYDON-regler uten vitenskapelig kilde.",
     "open": "Alle obligatoriske områder er målt tilstrekkelig. Planen kan beregnes.",
     "compute": "Beregn plan",
     "closed": "For en beregnet plan mangler fortsatt:",
-    "reliabilityMissing": "Den samlede datapåliteligheten er fortsatt for lav.",
     "planTests": "Planlegg tester",
     "preview": "Utviklerforhåndsvisning: beregn likevel",
     "alt": {
@@ -3979,7 +3965,8 @@
       "not_a_plan": "Filen er ikke en KYDON-plan.",
       "newer": "Planen kommer fra en nyere versjon av appen. Oppdater appen og prøv igjen.",
       "library": "Planen bygger på en biblioteksplan som denne versjonen av appen ikke har. Oppdater appen og prøv igjen.",
-      "unreviewed": "Planen inneholder biblioteksinnhold som ikke er faglig vurdert ennå, eller som er endret. Denne versjonen av appen tar den ikke over."
+      "unreviewed": "Planen inneholder biblioteksinnhold som ikke er faglig vurdert ennå, eller som er endret. Denne versjonen av appen tar den ikke over.",
+      "withheld": "Denne planen holdes tilbake til en fagperson har vurdert den."
     },
     "loss": {
       "intro": "Dette kan ikke gjøres uten tap, så ingenting eksporteres, lagres eller tildeles. Planen inneholder:",
@@ -4345,6 +4332,15 @@
     }
   },
   "prog": {
+    "withheld": {
+      "title": "Holdt tilbake",
+      "body": "Denne planen holdes tilbake til en fagperson har vurdert den.",
+      "running": "Du kan beholde planen du har begynt på. Den kan ikke startes på nytt før en fagperson har vurdert den.",
+      "why": {
+        "peaking": "Den siste tunge økten er 14 dager før konkurransen. Om denne avstanden passer, er ikke vurdert.",
+        "hyroxDeload": "Avlastningsukene 4 og 8 inneholder mer belastning enn planen lover."
+      }
+    },
     "link": "Programbibliotek",
     "title": "Ferdige planer",
     "intro": "Ferdige planer uke for uke. Hver dose ligger under en metoderegel med grenser; det du tar over, kan du justere senere.",
@@ -4572,8 +4568,8 @@
         "reverse_pyramid": "Omvendt pyramide"
       },
       "about": {
-        "gvt_10x10": "Ti sett med ti repetisjoner på samme vekt, 90 s pause. I to små studier ga ti sett ikke mer enn fem.",
-        "volume_5x10": "Fem sett med ti repetisjoner på samme vekt, 90 s pause. Slik trente sammenligningsgruppen i to små studier.",
+        "gvt_10x10": "Ti sett med ti repetisjoner, 90 s pause. I to små studier ga ti sett ikke mer enn fem; der ble ti sett bare brukt i enkelte øvelser.",
+        "volume_5x10": "Fem sett med ti repetisjoner, som i sammenligningsgruppen i to små studier. 90 s pause er innstillingen her; en av studiene oppgir 60–90 s.",
         "cluster": "Tre blokker med 3 × 2, 20 s pause i blokken, deretter full pause.",
         "rest_pause": "Ett sett, 20 s pause, videre med samme vekt, en gang til. Du skriver inn repetisjonene.",
         "drop_sets": "Ett sett, så lettere uten pause. Vekten er et forslag, tilpass den.",
@@ -5075,6 +5071,9 @@
         "grappling": "Fem runder på seks minutter med ett minutts pause mellom.",
         "tabata": "Åtte runder med 20 sekunders arbeid og 10 sekunders pause. I treningsstudien fra 1996 var det sju til åtte svært harde runder på sykkel.",
         "kickboxing": "Kamptid etter reglene ({{name}}) for ringen. På matten gjelder kortere tider avhengig av alder og turnering."
+      },
+      "caution": {
+        "max_60_60": "Veldig hardt. Bare hvis du allerede er vant til harde intervaller, og bare når du er godt varmet opp. Ikke ved feber, infeksjon eller plager. Ved hjertesykdom, graviditet eller legens treningsforbud må det avklares med lege først. Stopp straks ved svimmelhet eller smerter."
       },
       "cap": "Høyst (sek)",
       "blocks": "Blokker",
@@ -6544,8 +6543,8 @@
         "wrongView": "feil visning",
         "romOutlier": "bevegelsesutslaget avviker mye fra de andre",
         "tempoOutlier": "varigheten avviker mye fra de andre",
-        "ambiguous": "uklart hvilke forsøk som gjelder – ta opp på nytt",
-        "extra": "mer enn {{max}} repetisjoner, ikke nødvendig"
+        "extra": "mer enn {{max}} repetisjoner, ikke nødvendig",
+        "ambiguous": "uklart hvilke forsøk som gjelder – ta opp på nytt"
       },
       "doneTitle": "Referanse tatt opp: {{name}}",
       "failed": "For få brukbare repetisjoner ({{ok}}, minst {{min}} trengs). Gjenta opptaket eller lagre bare utgangsstillingen.",
@@ -6784,6 +6783,7 @@
     "title": "Din utvikling",
     "count_one": "{{count}} sammenlignbar måling.",
     "count_other": "{{count}} sammenlignbare målinger.",
+    "uncounted": "Ikke talt med fordi det mangler en sammenlignbar verdi: {{count}}.",
     "otherProtocol": "Ikke talt med, fordi de er målt på en annen måte: {{count}}.",
     "first": "Dette er startverdien din: {{value}} den {{date}}. Med den sammenligner du alt du måler senere under de samme forholdene.",
     "retest": "Mål igjen senere: samme metode, samme utstyr, omtrent samme tid på dagen.",
@@ -7053,7 +7053,8 @@
       "retest_stale": "Siste måling er {{days}} dager gammel. Den beskriver ikke nødvendigvis lenger hvor du står i dag.",
       "deepen_axis": "{{dimension}} bygger på én enkelt måling. En andre verdi viser om den første var regelen eller unntaket.",
       "improve_data_quality": "{{count}} av {{total}} målinger leses bare med forbehold — vanligvis mangler kroppsvekt, eller testen ble kanskje ikke tatt til maksimum.",
-      "address_limiter": "{{dimension}} ligger {{gap}} poeng under dine andre akser, basert på {{measurements}} målinger. KYDON måler og setter i kontekst; hva du slutter av det for treningen, er opp til deg eller treneren din."
+      "address_limiter": "{{dimension}} ligger {{gap}} poeng under dine andre akser, basert på {{measurements}} målinger. KYDON måler og setter i kontekst; hva du slutter av det for treningen, er opp til deg eller treneren din.",
+      "measure_missing_axis_unvalued": "{{dimension}}: målt, men uten verdi. Historikken viser hvorfor."
     }
   },
   "dashboard": {
@@ -7082,7 +7083,6 @@
     "emptyBody": "Fullfør din første test, så begynner prestasjonsprofilen å bygges. Relativ styrke og persentiler trenger i tillegg kjønn, fødselsdato og kroppsvekt i profilen.",
     "completeProfile": "Fullfør profil",
     "overall": "Samlet prestasjon",
-    "overallNote": "Konfidens {{confidence}} %",
     "primaryLimiter": "Primær begrensning",
     "noLimiter": "Ingen akse ligger tydelig bak",
     "biggestChange": "Største endring",
@@ -7095,7 +7095,6 @@
     "noSportHint": "KYDON foreslår da nøyaktig de testene som måles for din disiplin."
   },
   "historyHome": {
-    "rateRenamed": "Serien begynner på nytt: for denne skjermen oppgir appen nå {{now}} Hz i stedet for {{before}} Hz. Tidligere målinger beholdes, men sammenlignes ikke med de nye.",
     "eyebrow": "Historikk",
     "title": "Utvikling",
     "intro": "Hver test over tid — absolutt og, der det gir mening, i prosent.",
@@ -7132,7 +7131,8 @@
     "errorUnknown": "Din vanlige variasjon er kjent fra fem målinger. Fram til da står det verken bedre eller dårligere her.",
     "deviceOnly": "Bare målinger på denne enheten: {{device}}. Andre enheter måler annerledes og sammenlignes ikke.",
     "otherProtocol": "Ikke i kurven fordi det er målt annerledes (metode, utførelse, protokoll eller belastning): {{count}}. Bare målinger under samme betingelser sammenlignes.",
-    "noBasis": "Om dette er mer enn variasjon, kan ikke sies her."
+    "noBasis": "Om dette er mer enn variasjon, kan ikke sies her.",
+    "rateRenamed": "Serien begynner på nytt: for denne skjermen oppgir appen nå {{now}} Hz i stedet for {{before}} Hz. Tidligere målinger beholdes, men sammenlignes ikke med de nye."
   },
   "radar": {
     "title": "Prestasjonsprofil",
@@ -7157,7 +7157,7 @@
     "otherBasisTests": "Ikke med i akseverdien fordi de er vurdert mot en annen gruppe – tester: {{count}}.",
     "noneRated": "Ingen akse har en referanse ennå, derfor vises det ikke noe radardiagram.",
     "noneRatedPersonal": "Ingen akse er målt to ganger ennå, derfor vises det ikke noe radardiagram.",
-    "measuredUnrated": "Målt, men uten referanse: {{count}}",
+    "measuredUnrated": "Målt, men uten vurdering: {{count}}",
     "measuredOnce": "Målt bare én gang: {{count}}",
     "measured": "{{count}} av {{total}} akser målt"
   },
@@ -7180,7 +7180,7 @@
   "analysisHome": {
     "eyebrow": "Analyse",
     "title": "Hvor er jeg sterk — og hvor ligger potensialet?",
-    "intro": "Styrker, potensial, neste fornuftige test og prestasjonsprofilen per idrett. Den dypere vurderingen — konfidens, balanse, øktsammenligning — ligger nedenfor.",
+    "intro": "Styrker, potensial, neste fornuftige test og prestasjonsprofilen per idrett. Den dypere vurderingen — datagrunnlag, balanse, øktsammenligning — ligger nedenfor.",
     "recommendation": "Anbefaling",
     "reasonLabel": "Grunn",
     "profiles": "Prestasjonsprofil",
@@ -7195,7 +7195,6 @@
   },
   "body": {
     "figureLabel": "Kroppsvisning med uthevede prestasjonsdimensjoner",
-    "index": "Kydon-indeks",
     "detail_population_one": "Fra {{count}} test, sammenlignet med trente voksne med din alder og ditt kjønn.",
     "detail_population_other": "Fra {{count}} tester, sammenlignet med trente voksne med din alder og ditt kjønn.",
     "detail_personalBest_one": "Fra {{count}} test, målt mot din personlige rekord.",
@@ -7581,7 +7580,7 @@
     },
     "run_form_banister": {
       "formula": "Fitness: eksponentielt vektet gjennomsnitt med faktor 1/42; tretthet: med 1/7; form = fitness − tretthet (begge vekter 1); start: gjennomsnittet av de første 28 dagene",
-      "note": "Impuls-respons-modellen er publisert. Denne utgaven setter begge vektene til 1 og tidskonstantene til praksiskonvensjonen 42/7 dager i stedet for å tilpasse dem til hver utøvers prestasjoner — dette er den forenklede formen fra treningspraksis, ikke en individuelt bestemt modell. Hellard et al. (2006) fant selv med tilpassede modeller svært vide konfidensintervaller for parameterne. Ordgrensene for formen (−25, −10, +5, +15) er fastsatt av denne appen. Vises først fra 28 dager med forløp (egen grense). Er en av de siste 35 dagene uavklart, viser appen verken form eller økning. De 35 dagene er appens egen fastsettelse: med en tidskonstant på 42 dager virker et eldre hull fortsatt med rundt 43 %. Kontrollberegning (fastsatt av denne appen): Finnes det dager uten opplysning, regnes det også med snittet av de kjente dagene; gir det en annen vurdering, vises ingen tall.",
+      "note": "Impuls-respons-modellen er publisert. Denne utgaven setter begge vektene til 1 og tidskonstantene til praksiskonvensjonen 42/7 dager i stedet for å tilpasse dem til hver utøvers prestasjoner — dette er den forenklede formen fra treningspraksis, ikke en individuelt bestemt modell. Hellard et al. (2006) fant selv med tilpassede modeller svært vide konfidensintervaller for parameterne. Ordgrensene for formen (−25, −10, +5, +15) er fastsatt av denne appen. Vises først fra 28 dager med forløp (egen grense). Er en av de siste 35 dagene uavklart, viser appen verken form eller økning. De 35 dagene er appens egen fastsettelse: med en tidskonstant på 42 dager virker et eldre hull fortsatt med rundt 43 %. Kontrollberegning (fastsatt av denne appen): Finnes det dager uten opplysning, regnes det også med snittet av de kjente dagene; gir det en annen vurdering, vises ingen tall. Startverdien (gjennomsnittet av de første 28 dagene) er appens egen fastsettelse uten kilde. Fram til dag 84 er formen foreløpig; også den grensen har KYDON valgt selv.",
       "reference": "Banister et al. (1975), A systems model of training for athletic performance; begrensninger: Hellard et al. (2006), J Sports Sci 24(5):509–520"
     },
     "run_load": {
@@ -7611,7 +7610,7 @@
     },
     "sweat_rate_l_per_h": {
       "formula": "(kroppsmasse før − etter + drikkemengde) / timer",
-      "note": "Urin og utåndet vann er ikke trukket fra. Et massetap over 2 % regnes i kilden som merket for nedsatt utholdenhetsprestasjon.",
+      "note": "Urin og utåndet vann er ikke trukket fra. Kilden råder til ikke å tape mer enn 2 % av kroppsmassen som vann under trening, så prestasjonen ikke blir dårligere.",
       "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
     },
     "hrv_rmssd_ms": {
@@ -7631,7 +7630,7 @@
     },
     "typical_error_percent": {
       "formula": "s = √(Σ differanse² / 2(n − 1)) fra påfølgende tidligere målinger, i prosent av gjennomsnittet; mer enn svingning først over t(0,975) · s · √(1 + 1/k) mot gjennomsnittet av k tidligere målinger, minst ett avlesningstrinn",
-      "note": "Hopkins bestemmer den typiske feilen fra gjentatte målinger uten trening imellom. Her kommer den fra forløpet: et enkelt hopp gjør den større, en langsom, jevn økning nesten ikke. Terskelen er fastsatt av appen, ikke av kilden; t-verdien tar høyde for det usikre anslaget fra få målinger. Fra fire tidligere målinger.",
+      "note": "Hopkins bestemmer den typiske feilen fra gjentatte målinger uten trening imellom. Her kommer den fra forløpet: et enkelt hopp gjør den større. Også en jevn økning gjør den større, desto mer jo større stegene er; vurderingen blir da mer forsiktig. For så få målinger av én person er ingen metode belagt. Terskelen er fastsatt av appen, ikke av kilden; t-verdien tar høyde for det usikre anslaget fra få målinger. Fra fire tidligere målinger.",
       "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"
     },
     "run_volume_jump": {
@@ -7640,7 +7639,7 @@
     },
     "run_taper_projection": {
       "formula": "Fra 14 dager før løpet belastning 55 % av gjennomsnittlig dagsbelastning de siste 28 dagene, formmodell som run_form_banister",
-      "note": "Bosquet: to uker, volum redusert med 41–60 %, intensiteten holdt. Å redusere i ett trinn i stedet for eksponentielt er en forenkling i denne appen; tallet er en modellprojeksjon, ikke en føring. Vises for tiden ikke på noen skjerm.",
+      "note": "Bosquet: to uker, volum redusert med 41–60 %, intensiteten holdt. Å redusere i ett trinn i stedet for eksponentielt er en forenkling i denne appen; tallet er en modellprojeksjon, ikke en føring. Vises for tiden ikke på noen skjerm. KYDON-regel: Det regnes til og med dagen før; belastningen på konkurransedagen teller ikke.",
       "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
     },
     "lactate_threshold_4mmol": {
@@ -7649,7 +7648,7 @@
       "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"
     },
     "e1rm_block_compare": {
-      "formula": "Gjennomsnitt av beste e1RM per treningsdag, 28 dager mot de 28 dagene før; forskjell først over egen påvisningsgrense (den største av to spredninger, høyst fire dager regnet med per blokk), minst én repetisjon",
+      "formula": "Gjennomsnitt av beste e1RM per treningsdag, 28 dager mot de 28 dagene før; forskjell først over egen påvisningsgrense (den største av to spredninger, høyst fire dager regnet med per blokk), minst en trettiendedel av det tidligere blokkgjennomsnittet, litt mer enn én repetisjon",
       "note": "KYDON-regel, ikke vitenskapelig prøvd. Vinduene og minsteantallet treningsdager (fire tidligere, to sist) er fastsatt av appen. Taket på fire dager tar hensyn til at nabodager henger sammen. Henger nabodager sterkt sammen, er falske alarmer likevel hyppigere; taket demper det bare."
     },
     "hrv_artifact_rule": {
@@ -7723,7 +7722,7 @@
     },
     "cs_intensity_domains": {
       "formula": "moderat opp til 82,3 % CS, tung opp til CS, over det svært tung",
-      "note": "Bare disse to grensene er dokumentert. Faste soner i prosent av CS (f.eks. 65/76/87/96/102/112 %) er ikke publisert.",
+      "note": "Bare disse to grensene er belagt. Den første er et anslag fra gruppegjennomsnitt: for den enkelte kan den ligge tydelig annerledes; en test er mer presis. KYDON har ikke funnet noen kilde til finere faste soner i prosent av CS.",
       "reference": "Hunter et al. (2024); Poole et al. (2016)"
     },
     "vo2max_ml_kg_min": {
@@ -7826,13 +7825,13 @@
     "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Testdatoene 12, 6 og 2 uker før konkurransen er et forslag."
   },
   "sportModule": {
+    "eurNoMethod": "CMJ/SJ: målemetoden er ikke oppgitt, derfor ikke noe forhold.",
     "criticalSpeedRuns": "Her teller bare 1,5 mile, 2 miles, 5 km og Cooper. Critical speed-testen og 3-minutterstesten viser sin egen verdi ved testen."
   },
   "caveat": {
     "noTransitions": "Uten byttetid: Totaltiden inneholder bare løp og stasjoner.",
-    "noDistance": "Distanse ikke oppgitt. Det sammenlignes bare med resultater der den også mangler; distansene kan ha vært ulike.",
     "vo2maxIft": "VO2max er her et anslag fra data om spillere rundt 16 år. Allerede ved 19,5 år lå det i snitt rundt 4 ml/kg/min for høyt; for andre aldersgrupper er det ikke prøvd.",
-    "pmax": "Pmax kommer fra forlengelsen av en rett linje. Ligger hopphøydene med og uten tilleggslast nær hverandre, blir den kraftig overvurdert: Velg laster som senker høyden tydelig.",
+    "pmax": "Målefeilen er stor. Pmax er beregnet fra en rett linje gjennom to eller tre hopp; KYDON tolker ikke verdien.",
     "ruffierOrder": "Pulsen etter belastningen ligger under hvilepulsen. Sjekk inntastingene.",
     "dropHeight": "Hopphøyden er beregnet fra flytiden; den oppgitte høyden teller ikke.",
     "boscoFlight": "Gjennomsnittlig flytid per hopp er urealistisk lang. Sjekk flytiden og antall hopp."
@@ -7840,9 +7839,123 @@
   "variants": {
     "lineRule": {
       "3": "Begge føttene over linjen, innendørs"
+    },
+    "stopRule": {
+      "3": "Med bånd, én advarsel",
+      "4": "Hver holdningsfeil teller, én korreksjon"
+    },
+    "pressExercise": {
+      "3": "Benkpress, fast opptrapping",
+      "4": "Sittende frontpress, fast opptrapping"
+    },
+    "jumpForm": {
+      "3": "5 beste hopp, beste av 3 runder"
+    },
+    "runDistance": {
+      "1": "1,5 miles (2414 m)",
+      "2": "2,4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Annen utførelse",
+      "2": "Trepunktsstart, 30 s pause"
+    },
+    "loadBasis": {
+      "1": "Per hånd",
+      "2": "Begge hender til sammen"
+    },
+    "strokeUnit": {
+      "1": "Hvert armtak",
+      "2": "Hel syklus (venstre og høyre)"
+    },
+    "squatExercise": {
+      "1": "Knebøy bak (vektstang)",
+      "2": "Frontbøy",
+      "3": "Gobletbøy",
+      "4": "Annen knebøy"
     }
   },
+  "variantSteps": {
+    "stopRule": {
+      "3": "På forhånd tre ganger 20 s planke, bevegelighet, ti hofteløft. Spenn båndet 3 cm under hoftekammene. Albuer 90°, håndflater flatt, føttene samlet. Tiden starter når knærne løftes. Første kontakt med båndet: advarsel. Andre: slutt.",
+      "4": "Albuer under skuldrene, hender og føtter samlet, blikket på hendene. Feil: hofte for høy eller lav, hode ute av linje, skuldre ikke over albuene, bøyde knær. Korriger ved første feil, tiden går videre. Slutt ved andre feil, etter 10 s uten korreksjon eller når man gir seg."
+    },
+    "pressExercise": {
+      "3": "Varm opp i 5 til 10 min. Start med en vekt du sikkert klarer 5 til 8 ganger. Rundt 3 min pause, så mer vekt, totalt 5 til 8 sett. Den tyngste vekten med 10 rene repetisjoner teller, ikke til utmattelse. Hjelp gjør forsøket ugyldig. Bare med sikrer eller sikringsstenger.",
+      "4": "Ryggstø på 75°, stang foran ansiktet til rett under haken. Varm opp i 5 til 10 min. Start med en vekt du sikkert klarer 5 til 8 ganger. Rundt 3 min pause, så mer vekt, totalt 5 til 8 sett. Den tyngste vekten med 10 rene repetisjoner teller, ikke til utmattelse. Hjelp gjør forsøket ugyldig. Bare med sikrer eller sikringsstenger."
+    },
+    "jumpForm": {
+      "3": "15 min oppvarming, så tre maksimale enkelthopp, 4 min pause og en lett prøverunde. Deretter tre runder med 90 s pause: ett starthopp som ikke teller, så ti hopp uten pause, hendene på hoftene, stive knær og hofter. Per runde snittet av de fem hoppene med høyest indeks; beste runde teller. Høy belastning: bare uthvilt og uten plager."
+    },
+    "lineRule": {
+      "3": "Innendørs over 5 m, fem lengder. Begge føttene helt over hver linje. Det sammenlignes med det raskeste av to løp."
+    },
+    "runDistance": {
+      "2": "Seks hele runder i indre bane på en 400 m-bane, så fort som mulig. Tid fra start til slutten av sjette runde."
+    },
+    "startForm": {
+      "2": "Innendørs, markører med 4,57 m avstand. Trepunktsstart, på kommando først mot høyre. Berør hver linje med hånden. Tid med lysport. Tre forsøk med 30 s pause, det raskeste teller."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Spark i intervall 1",
+    "taaaKicks2": "Spark i intervall 2",
+    "taaaKicks3": "Spark i intervall 3",
+    "taaaKicks4": "Spark i intervall 4",
+    "taaaKicks5": "Spark i intervall 5",
+    "taaaKicks6": "Spark i intervall 6",
+    "runDistance": "Løpt distanse",
+    "startForm": "Start og pauser",
+    "loadBasis": "Telling av vekten",
+    "strokeUnit": "Telling av tak",
+    "squatExercise": "Knebøyvariant"
+  },
+  "metrics": {
+    "taaa_kicks_mean": "Spark per intervall, snitt",
+    "taaa_kicks_max": "Spark, beste intervall",
+    "taaa_kicks_min": "Spark, svakeste intervall",
+    "taaa_fatigue_percent": "Tretthetsindeks (%)",
+    "peakForceWeakerN": "Kraft på den svakeste siden"
+  },
+  "gaps": {
+    "unmeasured": "{{test}}: ikke målt ennå.",
+    "unusable": "{{test}}: målt, men kan ikke brukes. {{reason}}",
+    "otherProcedure": "{{test}}: tidligere målinger fulgte en annen framgangsmåte. Gjenta testen på samme måte.",
+    "noRepeat": "{{test}}: målt på én dag. Det mangler en måling en annen dag.",
+    "stale": "{{test}}: siste måling for {{days}} dager siden, grense {{max}} dager.",
+    "noScatter": "{{test}}: hvor mye verdien varierer fra dag til dag, er ennå ukjent.",
+    "noGroup": "{{test}}: ingen passende sammenligningsgruppe.",
+    "repeat": "Gjentakelse fra {{date}}, {{age}}.",
+    "ageDays_one": "{{count}} dag gammel",
+    "ageDays_other": "{{count}} dager gammel",
+    "ageMonths_one": "{{count}} måned gammel",
+    "ageMonths_other": "{{count}} måneder gammel"
+  },
+  "basis": {
+    "title": "Datagrunnlag",
+    "core": "{{measured}} av {{total}} kjernetester målt de siste {{months}} månedene.",
+    "tests_one": "{{count}} test målt.",
+    "tests_other": "{{count}} tester målt.",
+    "unusable": "{{n}} kan ikke brukes",
+    "otherProcedure": "{{n}} med en annen framgangsmåte",
+    "noRepeat": "{{n}} uten gjentakelse",
+    "stale": "{{n}} for gamle",
+    "noScatter": "{{n}} med ukjent variasjon",
+    "noGroup": "{{n}} uten passende sammenligningsgruppe",
+    "rules": "Grensene (to forskjellige dager, den nyeste målingen høyst 120 dager gammel, kan justeres per test) er KYDON-regler uten vitenskapelig kilde."
+  },
+  "exclusion": {
+    "used_one": "Av {{count}} verdi",
+    "used_other": "Av {{count}} verdier",
+    "noValue": "{{count}} uten gyldig verdi",
+    "incomparable": "{{count}} ikke sammenlignbare (opplysning mangler eller kan ikke kontrolleres)",
+    "outdated": "{{count}} etter en tidligere veiledning",
+    "method": "{{count}} målt på annen måte",
+    "older": "{{count}} gang(er) teller en eldre måling, den nyeste utelates",
+    "unused": "Målt, teller ikke med",
+    "title": "Ikke medregnet"
+  },
   "quality": {
+    "exerciseUnknown": "Knebøy- eller pressøvelse ikke oppgitt eller «annen»: summen sammenlignes ikke med noe.",
     "partialReps": "Det kan ikke være mer enn 2 ekstra repetisjoner: den tredje fullfører runden. Ingen sammenligning.",
     "roundGap": "Det mangler en runde i rekkefølgen. Legg den til; inntil da sammenlignes det ikke.",
     "powerOrder": "Effektverdiene motsier hverandre: laveste ≤ snitt ≤ topp. Ingen sammenligning.",
@@ -7850,9 +7963,7 @@
     "climbOverDistance": "Flere høydemeter enn distanse er ikke mulig. Sjekk begge verdiene; ingen sammenligning.",
     "rsiNoHeight": "Flytid eller hopphøyde mangler. Uten en av dem finnes ingen reaktiv styrkeindeks.",
     "repsFirst30": "Flere repetisjoner i de første 30 s enn totalt. Sjekk begge tallene.",
-    "fvPair": "Ekstra belastning og hopphøyde hører sammen. Med bare den ene teller ikke dette hoppet."
-  },
-  "metrics": {
-    "peakForceWeakerN": "Kraft på den svakeste siden"
+    "fvPair": "Ekstra belastning og hopphøyde hører sammen. Med bare den ene teller ikke dette hoppet.",
+    "aborted": "Forsøket ble avbrutt."
   }
 }
