@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -18,12 +18,30 @@ import { DecimalInput } from '@/components/ui/DecimalInput'
 export function ContextFields({
   value,
   onChange,
+  deviceError,
+  jump = 0,
 }: {
   value: Partial<ValidatedContext>
   onChange: (patch: Partial<ValidatedContext>) => void
+  /** Bei diesem Test ist das Gerät Pflicht und fehlt: Bereich offen, Feld markiert.
+   *  Der Wert ist die Kennung der Meldung, die schon dasteht (nicht zweimal sagen). */
+  deviceError?: string
+  /** Zählt hoch, wenn zum Feld gesprungen werden soll. */
+  jump?: number
 }) {
   const { t } = useTranslation()
-  const [open, setOpen] = useState(false)
+  const [toggled, setOpen] = useState(false)
+  // Bleibt offen, sobald das Pflichtfeld einmal verlangt war: es klappt nicht
+  // beim ersten Buchstaben wieder zu.
+  const [demanded, setDemanded] = useState(false)
+  if (deviceError && !demanded) setDemanded(true)
+  const open = toggled || demanded
+  useEffect(() => {
+    if (!jump) return
+    const field = document.getElementById('messgeraet')
+    field?.scrollIntoView({ block: 'center' })
+    field?.focus({ preventScroll: true })
+  }, [jump])
 
   const filled = [
     value.surface,
@@ -37,7 +55,7 @@ export function ContextFields({
     <div className="border-t border-line pt-3">
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => { setDemanded(false); setOpen(!open) }}
         aria-expanded={open}
         className="flex min-h-11 w-full items-center justify-between gap-2 text-left"
       >
@@ -64,7 +82,7 @@ export function ContextFields({
               maxLength={60}
               placeholder={t('context.surfacePlaceholder')}
               onChange={(e) => onChange({ surface: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
 
@@ -74,7 +92,7 @@ export function ContextFields({
               <DecimalInput
                 value={value.temperatureC}
                 onValue={(x) => onChange({ temperatureC: x == null ? null : Math.min(55, Math.max(-30, x)) })}
-                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
               />
             </label>
             <label className="block">
@@ -83,7 +101,7 @@ export function ContextFields({
                 type="time"
                 value={value.timeOfDay ?? ''}
                 onChange={(e) => onChange({ timeOfDay: e.target.value || null })}
-                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
               />
             </label>
           </div>
@@ -91,12 +109,15 @@ export function ContextFields({
           <label className="block">
             <span className="label-tag">{t('context.equipment')}</span>
             <input
+              id="messgeraet"
               type="text"
+              aria-invalid={deviceError ? true : undefined}
+              aria-describedby={deviceError}
               value={value.equipment ?? ''}
               maxLength={80}
               placeholder={t('context.equipmentPlaceholder')}
               onChange={(e) => onChange({ equipment: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
 
@@ -108,7 +129,7 @@ export function ContextFields({
               maxLength={60}
               placeholder={t('context.trainingStatusPlaceholder')}
               onChange={(e) => onChange({ trainingStatus: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
         </div>

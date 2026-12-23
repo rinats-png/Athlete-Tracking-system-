@@ -206,6 +206,8 @@
     "attachToOpen": "Tæl med i den åbne session \"{{title}}\". Uden markering forbliver resultatet en enkelt test, og sessionen forbliver åben.",
     "phaseSet": "Serie {{n}} af {{of}}",
     "phaseRest": "Pause",
+    "showMore": "Vis {{count}} flere",
+    "showLess": "Vis færre",
     "splitTime": "Målestrækning ud fra mellemtiderne: {{time}} s",
     "splitHint": "Indtast enten tiden for målestrækningen eller begge mellemtider fra en 40 m sprint."
   },
@@ -405,6 +407,8 @@
     "punchType": "Slagtype",
     "bodySide": "Kropsside",
     "pullGrip": "Greb",
+    "turnLeftS": "Tid, vending på venstre ben",
+    "turnRightS": "Tid, vending på højre ben",
     "raceTime": "Type tid",
     "brakeLoad": "Bremsebelastning",
     "stopRule": "Stopregel",
@@ -425,12 +429,9 @@
     "dragFactor": "Drag factor (vises på maskinen)",
     "split20S": "Tid ved 20 m",
     "split40S": "Tid ved 40 m",
-    "flyingRunUp": "Tilløb",
-    "turnLeftS": "Tid, vending på venstre ben",
-    "turnRightS": "Tid, vending på højre ben"
+    "flyingRunUp": "Tilløb"
   },
   "metrics": {
-    "reps": "Gentagelser",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrke",
@@ -452,7 +453,6 @@
     "totalThrows": "Kast i alt",
     "grip_relative": "Gribestyrke pr. kropsvægt",
     "grip_asymmetry_percent": "Gribeasymmetri",
-    "grip_mean_kg": "Gribestyrke, gennemsnit af begge hænder",
     "load_relative": "Belastning pr. kropsvægt",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP pr. kg",
@@ -520,9 +520,6 @@
     "lactate_threshold_4mmol": "Laktattærskel 4 mmol/l",
     "readiness_band": "Parathed i forhold til dit eget spænd",
     "e1rm_block_compare": "e1RM-blokammenligning",
-    "race_station_change": "Mindste ændring pr. station",
-    "press10RmKg": "Pres 10RM",
-    "rsi": "Reaktivstyrkeindeks (RSI)",
     "reps": "Gentagelser",
     "durationSeconds": "Tid",
     "peakForceN": "Spidskraft",
@@ -535,7 +532,11 @@
     "hrDropBpm": "Pulsfald (bpm)",
     "total3RmKg": "Sum af de tre 3RM (kg)",
     "total10RmKg": "Sum af de tre 10RM (kg)",
-    "slowerSideTimeS": "Tid, langsommere side (s)"
+    "slowerSideTimeS": "Tid, langsommere side (s)",
+    "grip_mean_kg": "Gribestyrke, gennemsnit af begge hænder",
+    "race_station_change": "Mindste ændring pr. station",
+    "press10RmKg": "Pres 10RM",
+    "rsi": "Reaktivstyrkeindeks (RSI)"
   },
   "categoriesShort": {
     "endurance": "Udholdenhed",
@@ -558,13 +559,13 @@
     "notANumber": "Intet entydigt tal – f.eks. {{example}}",
     "date": "Angiv en gyldig dato",
     "choice": "Vælg en af mulighederne",
+    "flightPerJump": "Mere end 1 s svævetid pr. spring er ikke muligt. Tjek antal spring og svævetid.",
     "splitBoth": "Indtast begge mellemtider",
     "splitOrder": "Tiden ved 40 m skal være større end tiden ved 20 m",
     "splitConflict": "Tiden passer ikke til mellemtiderne. Indtast kun den ene del",
     "splitRunUp": "Med mellemtider er tilløbet 20 m fra stående. Ret angivelsen af tilløbet",
     "carryMismatch": "Vægten eller distancen passer ikke til 2 × 18 kg og 4 × 22,86 m (91 m). Sådan er der ingen sammenligning.",
-    "rsiMismatch": "Indekset passer ikke til springhøjde og kontakttid. Det er højde i meter divideret med kontakttid i sekunder. Sådan er der ingen sammenligning.",
-    "flightPerJump": "Mere end 1 s svævetid pr. spring er ikke muligt. Tjek antal spring og svævetid."
+    "rsiMismatch": "Indekset passer ikke til springhøjde og kontakttid. Det er højde i meter divideret med kontakttid i sekunder. Sådan er der ingen sammenligning."
   },
   "attempts": {
     "title": "Forsøg",
@@ -593,7 +594,6 @@
     "hintSides": "Hver række er ét forsøg pr. side (forsøg 1, 2, 3). For hver side tæller det bedste eller gennemsnittet, og alle forsøg gemmes. Er kun den ene side ugyldig, så lad dens felt stå tomt."
   },
   "quality": {
-    "csImplausible": "Disse løb giver ingen plausibel værdi: mindst ét var sandsynligvis ikke maksimalt (KYDON-regel, ikke videnskabeligt efterprøvet).",
     "status": {
       "valid": "Pålidelig",
       "questionable": "Med forbehold",
@@ -606,6 +606,7 @@
     "noBenchmarkContext": "Køn eller alder mangler — ingen percentilsammenligning mulig",
     "submaximal": "KYDON-regel, ikke videnskabeligt efterprøvet: Ved RPE under 8 blev testen måske ikke ført til maksimum.",
     "estimatedFromManyReps": "1RM estimeret fra mange gentagelser — større spredning",
+    "csImplausible": "Disse løb giver ingen plausibel værdi: mindst ét var sandsynligvis ikke maksimalt (KYDON-regel, ikke videnskabeligt efterprøvet).",
     "runOutside": "Et løb under 2 eller over 15 minutter tæller ikke; uden tre gyldige løb er der ingen estimationsfejl."
   },
   "charts": {
@@ -663,7 +664,15 @@
     "lower_is_better": "Lavere er bedre",
     "attempts": "Forsøg ifølge protokol",
     "needs": "Kræver",
-    "bodyWeight": "Kropsvægt i profilen"
+    "bodyWeight": "Kropsvægt i profilen",
+    "measuredHead": "Hvad måles der?",
+    "need": "Du skal bruge",
+    "compareRow": "Sammenligning",
+    "ownMeasurements": "Dine tidligere målinger",
+    "guide": "Vejledning og egnethed",
+    "guideOpen": "Åbn",
+    "guideHint": "Læs vejledningen og stopkriterierne før start.",
+    "prepareStart": "Forbered start"
   },
   "emphasis": {
     "title": "Fokus",
@@ -745,13 +754,9 @@
       "anchor_only": "Kilden angiver kun et enkelt ankerpunkt, ingen fordeling — det viser en afstand, ikke et niveau.",
       "median_only": "Kilden angiver kun gruppens median, ingen spredning — det viser en afstand, ikke et niveau.",
       "orientation_only": "Kildens protokol eller gruppe passer ikke helt til din måling. Sammenligningen vises derfor kun til orientering, med en bemærkning om forskellen — den giver ikke et niveau.",
-      "small_sample": "Sammenligningsgruppen har kun 30 til 49 personer. Derfor vises kun gruppens midterste værdi som grov orientering; et niveau eller en rang ville ikke være pålidelig med så få personer.",
-      "field_only": "Der sammenlignes kun med personer, som har deltaget i konkurrencer, ikke med alle, der træner. Derfor står her sammenligningen med konkurrencefeltet, men intet niveau.",
-      "sample_unproven": "Der findes sammenligningsværdier for denne måling, men gruppen er for lille, eller kilden dokumenterer ikke, hvor mange forskellige personer den omfatter. Derfor sammenligner KYDON her kun med dine egne værdier.",
       "comparison_locked": "Der findes en publiceret norm for denne test, men dens protokol afviger fra appens — en sammenligning ville ikke være gyldig. Værdien forbliver sammenlignelig med dig selv.",
       "license_pending": "Der findes en publiceret norm for denne gruppe, men brugen er ikke afklaret — den vises ikke. Værdien forbliver sammenlignelig med dig selv.",
       "reference_withdrawn": "Den tidligere sammenligningsværdi for denne test er trukket tilbage: gennemgangen af kilden bekræftede den ikke for denne gruppe. Værdien forbliver sammenlignelig med dig selv.",
-      "data_doubt": "Der findes sammenligningsværdier for denne test, men der er tvivl om kildens oprindelige data, som ikke kunne afklares. Derfor sammenligner KYDON her kun med dine egne værdier.",
       "old_protocol": "Målt efter en tidligere instruktion — ingen vurdering mod referenceværdier.",
       "no_level": "Sammenligningsværdierne gælder for et bestemt præstationsniveau. Din profil angiver ikke noget for denne sportsgren.",
       "no_position": "Sammenligningsværdierne gælder for en bestemt position eller disciplin. Din profil angiver ikke nogen for denne sportsgren.",
@@ -768,7 +773,11 @@
       "protocol_deviation": "Der er noteret en afvigelse fra protokollen eller en afbrydelse for denne måling. Sammenligningsværdierne gælder kun for den fulde udførelse.",
       "other_setting": "Sammenligningsværdierne gælder kun for en bestemt betingelse, for eksempel en enkelt gentagelse eller en fast boldvægt. Din måling afviger og forbliver sammenlignelig med dig selv.",
       "no_variant": "Referenceværdierne gælder for en bestemt udførelse af testen. Ved denne måling er det ikke noteret, hvordan den blev udført; du kan tilføje det ved at rette værdien.",
-      "other_variant": "Referenceværdierne gælder for en anden udførelse af testen end din måling. Værdien kan stadig sammenlignes med dig selv."
+      "other_variant": "Referenceværdierne gælder for en anden udførelse af testen end din måling. Værdien kan stadig sammenlignes med dig selv.",
+      "small_sample": "Sammenligningsgruppen har kun 30 til 49 personer. Derfor vises kun gruppens midterste værdi som grov orientering; et niveau eller en rang ville ikke være pålidelig med så få personer.",
+      "field_only": "Der sammenlignes kun med personer, som har deltaget i konkurrencer, ikke med alle, der træner. Derfor står her sammenligningen med konkurrencefeltet, men intet niveau.",
+      "sample_unproven": "Der findes sammenligningsværdier for denne måling, men gruppen er for lille, eller kilden dokumenterer ikke, hvor mange forskellige personer den omfatter. Derfor sammenligner KYDON her kun med dine egne værdier.",
+      "data_doubt": "Der findes sammenligningsværdier for denne test, men der er tvivl om kildens oprindelige data, som ikke kunne afklares. Derfor sammenligner KYDON her kun med dine egne værdier."
     },
     "basisPercentile": "fra percentil {{percentile}} mod {{group}}",
     "basisBand": "fra kildens bånd \"{{band}}\", mod {{group}}",
@@ -1587,8 +1596,6 @@
     "criticalSpeedPace": "{{pace}} pr. km",
     "reserve": "Distancereserve {{meters}} m",
     "fromTwoRuns": "Fra {{first}} og {{second}}. Tilnærmelse: to løb viser ikke, hvor godt linjen passer.",
-    "fromRuns": "Fra {{n}} løb.",
-    "runsOutside": "Ikke medregnet, fordi de er kortere end 2 eller længere end 15 minutter: {{n}}.",
     "toHistory": "Om en ændring overstiger måleusikkerheden, ses i den enkelte tests forløb.",
     "domains": "Moderat op til {{moderate}} pr. km, hård op til {{heavy}} pr. km, hurtigere er meget hård.",
     "combined": "Fra to tests",
@@ -1596,7 +1603,9 @@
     "speedReserve": "Sprint Ø {{mss}} km/t (flyvende 20 m), aerob {{mas}} km/t (5-minutters løb).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, den {{date}}.",
-    "combinedNote": "Kun tallene og deres formel. Offentliggjorte grænser findes kun for enkelte grupper — derfor klassificerer appen ikke noget her."
+    "combinedNote": "Kun tallene og deres formel. Offentliggjorte grænser findes kun for enkelte grupper — derfor klassificerer appen ikke noget her.",
+    "fromRuns": "Fra {{n}} løb.",
+    "runsOutside": "Ikke medregnet, fordi de er kortere end 2 eller længere end 15 minutter: {{n}}."
   },
   "analytics": {
     "consent": {

@@ -154,7 +154,7 @@ export function RemindersScreen() {
                     })}
                   </span>
                   <Button asChild variant="outline" size="sm" className="shrink-0 whitespace-nowrap">
-                    <Link to={`/tests/${d.slug}`}>{t('testCard.run')}</Link>
+                    <Link to={`/tests/${d.slug}`} aria-label={`${t('testCard.run')}: ${pick(getTest(d.slug)?.name, locale) ?? d.slug}`}>{t('testCard.run')}</Link>
                   </Button>
                 </li>
               ))}

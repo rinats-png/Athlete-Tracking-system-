@@ -293,7 +293,7 @@ test.describe('A03 Oberfläche', () => {
     await page.getByLabel('Test', { exact: false }).first().selectOption('sprint_30m')
     await expect(page.getByTestId('method-field').getByLabel('Messmethode')).toHaveValue('')
     await page.getByLabel('Mara', { exact: true }).fill('4.5')
-    await page.getByRole('button', { name: /Werte? speichern/ }).click()
+    await page.getByRole('button', { name: /Werte speichern/ }).click()
     await expect.poll(async () => (await stored(page)).flatMap((a) => a.results.map((r) => r.protocol.method))).toEqual([null])
   })
 

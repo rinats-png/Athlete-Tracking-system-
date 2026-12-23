@@ -111,7 +111,8 @@
       "dxa_fat_mass_percent": "Der Körperfettanteil aus einer DXA-Messung. DXA und BIA nicht mischen: vergleiche nur Werte desselben Verfahrens und Geräts; Hydration und Zeitpunkt gehören in die Notiz.",
       "bia_fat_mass_percent": "Der Körperfettanteil aus einer Bioimpedanz-Messung. Nur mit demselben Gerät, derselben Tageszeit und ähnlicher Hydration vergleichbar; nicht mit DXA mischen.",
       "rmr_kcal_day": "Der Energiebedarf des Körpers in Ruhe, per indirekter Kalorimetrie gemessen, in kcal pro Tag. Nur mit demselben Gerät, derselben Nüchternzeit und Tageszeit vergleichbar; keine Leistungsmessung."
-    }
+    },
+    "ofMax": "{{value}} von {{max}}"
   },
   "procedure": {
     "title": "Durchführung",
@@ -922,7 +923,9 @@
     "axesWord": "Achsen",
     "scopeHint": "Jeder zusätzliche Test erweitert die Grundlage: mehr abgedeckte Achsen bedeuten eine belastbarere Einordnung und einen vollständigeren Verlauf. Die Genauigkeit der einzelnen Messung ändert sich dadurch nicht.",
     "alsoIncluded": "Ausserdem in diesem Termin",
-    "alsoIncludedHint": "Aus einer Batterie oder dem übrigen Katalog dazugenommen."
+    "alsoIncludedHint": "Aus einer Batterie oder dem übrigen Katalog dazugenommen.",
+    "finishNeedsResult": "Erfasse mindestens ein Ergebnis, dann kannst du abschliessen.",
+    "nextPast": "Dieses Datum liegt in der Vergangenheit."
   },
   "report": {
     "open": "Bericht",
@@ -7406,5 +7409,25 @@
   },
   "competition": {
     "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die Testtermine 12, 6 und 2 Wochen vor dem Wettkampf sind ein Vorschlag."
+  },
+  "metrics": {
+    "hopDistanceCm": "Sprungweite",
+    "meanSprintTimeS": "Mittlere Sprintzeit",
+    "total3RmKg": "Summe 3RM",
+    "total5RmKg": "Summe 5RM",
+    "total10RmKg": "Summe 10RM",
+    "hrDropBpm": "Pulsabfall"
+  },
+  "entryDraft": {
+    "restored": "Deine begonnene Eingabe wurde wiederhergestellt.",
+    "discard": "Verwerfen",
+    "discardQuestion": "Die begonnene Eingabe wirklich verwerfen?",
+    "otherAppointment": "Diese Eingabe wurde für einen anderen Termin begonnen. Zum laufenden Termin zählt sie nur, wenn du den Haken setzt."
+  },
+  "diag": {
+    "areaNotFound": "Diesen Bereich gibt es nicht."
+  },
+  "tests": {
+    "fromAttempts": "Aus den Versuchen berechnet."
   }
 }

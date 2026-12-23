@@ -53,11 +53,12 @@ test.describe('Stufentests', () => {
     await up.click()
     await up.click()
     await up.click()
-    // Schrittweite 0,5 ab Stufe 1 — drei Schritte sind Stufe 2,5.
-    await expect(page.getByRole('status').or(page.locator('output')).first()).toHaveText('2.5')
+    // Ganze Stufen (das Shuttle hat ein eigenes Feld): drei Tipps sind Stufe 3.
+    await expect(page.locator('output').first()).toHaveText('3')
 
     await page.getByRole('button', { name: 'Zurücksetzen' }).click()
-    await expect(page.locator('output').first()).toHaveText('1')
+    // Nichts gezählt heisst leer, nicht «Stufe 1»: der nächste Tipp ist die erste.
+    await expect(page.locator('output').first()).toHaveText('—')
   })
 
   test('die App gibt keinen eigenen Takt vor und sagt das auch', async ({ page }) => {

@@ -490,6 +490,13 @@
   }
 }
 
+/* Eingabefelder: Rahmen mit mindestens 3:1 zur Karte (WCAG 1.4.11). Eigene
+   Klasse ausserhalb der Ebenen, weil die Regel oben sonst jede Rahmenfarbe
+   aus den Hilfsklassen übertrifft. */
+.field-box { border-color: var(--line-strong); }
+.field-box:is(:focus, :focus-within) { border-color: var(--accent); }
+.field-box:is([aria-invalid='true'], [data-invalid]) { border-color: var(--critical); }
+
 html {
   -webkit-text-size-adjust: 100%;
 }
@@ -1293,6 +1300,13 @@ h2.font-display { letter-spacing: -0.025em; }
   background:
     radial-gradient(70% 80% at 0% 30%, var(--k-reflex), transparent 70%),
     linear-gradient(20deg, rgb(15 17 20 / 0.86) 8%, rgb(15 17 20 / 0.42) 52%, rgb(15 17 20 / 0.04) 82%);
+}
+/* Bildkarte ohne Schrift: kein Kontrastverlauf, das Bild bleibt hell. */
+.photo-card--plain::before { content: none; }
+/* Waagrechte Filterbahn auf schmalen Geräten: rechts auslaufend, damit man
+   weitere Einträge erkennt. */
+@media (max-width: 639px) {
+  .rail-fade { padding-right: 28px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
 }
 .photo-card::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;

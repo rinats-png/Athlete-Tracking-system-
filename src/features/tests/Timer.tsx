@@ -117,7 +117,7 @@ export function Timer({ seconds, phases, locked = false }: { seconds: number; ph
     <div className="flex flex-col items-center gap-3">
       <span className="label-tag">{t('tests.timer')}</span>
 
-      <div className="relative size-[180px]">
+      <div className="relative size-[212px]">
         <svg viewBox="0 0 160 160" className="size-full -rotate-90" aria-hidden>
           <circle
             cx="80"
@@ -148,7 +148,7 @@ export function Timer({ seconds, phases, locked = false }: { seconds: number; ph
           // Nicht jede Sekunde vorlesen; Ansagen macht das Statusfeld darunter.
           aria-live="off"
           className={
-            'readout absolute inset-0 flex items-center justify-center text-[46px] leading-none font-semibold tabular-nums ' +
+            'readout absolute inset-0 flex items-center justify-center text-[54px] leading-none font-semibold tabular-nums ' +
             (done ? 'text-accent-text' : '')
           }
         >
@@ -162,14 +162,14 @@ export function Timer({ seconds, phases, locked = false }: { seconds: number; ph
           <span className="ml-2 tabular-nums text-ink-secondary">{formatDuration(Math.ceil(phase.left))}</span>
         </p>
       )}
-      <div className="flex gap-2">
+      <div className="flex w-full flex-col items-center gap-1">
         {running ? (
-          <Button variant="outline" size="sm" onClick={pause}>
+          <Button variant="outline" size="lg" className="w-full max-w-[280px]" onClick={pause}>
             <Pause size={14} aria-hidden />
             {t('tests.pause')}
           </Button>
         ) : (
-          <Button variant="primary" size="sm" onClick={start} disabled={done || locked}>
+          <Button variant="primary" size="lg" className="min-h-[52px] w-full max-w-[280px]" onClick={start} disabled={done || locked}>
             <Play size={14} aria-hidden />
             {t('tests.start')}
           </Button>

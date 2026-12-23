@@ -206,6 +206,8 @@
     "attachToOpen": "Meetellen bij de open sessie \"{{title}}\". Zonder vinkje blijft het resultaat een losse test en blijft de sessie open.",
     "phaseSet": "Serie {{n}} van {{of}}",
     "phaseRest": "Rust",
+    "showMore": "Nog {{count}} tonen",
+    "showLess": "Minder tonen",
     "splitTime": "Meetstuk uit de tussentijden: {{time}} s",
     "splitHint": "Vul de tijd van het meetstuk in, of beide tussentijden van een sprint van 40 m."
   },
@@ -405,6 +407,8 @@
     "punchType": "Stoottype",
     "bodySide": "Lichaamszijde",
     "pullGrip": "Greep",
+    "turnLeftS": "Tijd, draai op het linkerbeen",
+    "turnRightS": "Tijd, draai op het rechterbeen",
     "raceTime": "Soort tijd",
     "brakeLoad": "Remlast",
     "stopRule": "Stopregel",
@@ -425,12 +429,9 @@
     "dragFactor": "Drag factor (te zien op het toestel)",
     "split20S": "Tijd op 20 m",
     "split40S": "Tijd op 40 m",
-    "flyingRunUp": "Aanloop",
-    "turnLeftS": "Tijd, draai op het linkerbeen",
-    "turnRightS": "Tijd, draai op het rechterbeen"
+    "flyingRunUp": "Aanloop"
   },
   "metrics": {
-    "reps": "Herhalingen",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relatieve kracht",
@@ -452,7 +453,6 @@
     "totalThrows": "Totaal worpen",
     "grip_relative": "Knijpkracht per lichaamsgewicht",
     "grip_asymmetry_percent": "Knijpkracht-asymmetrie",
-    "grip_mean_kg": "Knijpkracht, gemiddelde van beide handen",
     "load_relative": "Belasting per lichaamsgewicht",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP per kg",
@@ -520,9 +520,6 @@
     "lactate_threshold_4mmol": "Lactaatdrempel 4 mmol/l",
     "readiness_band": "Paraatheid ten opzichte van je eigen bandbreedte",
     "e1rm_block_compare": "e1RM-blokvergelijking",
-    "race_station_change": "Kleinste verandering per station",
-    "press10RmKg": "Press 10RM",
-    "rsi": "Reactieve krachtindex (RSI)",
     "reps": "Herhalingen",
     "durationSeconds": "Tijd",
     "peakForceN": "Piekkracht",
@@ -535,7 +532,11 @@
     "hrDropBpm": "Hartslagdaling (bpm)",
     "total3RmKg": "Som van de drie 3RM (kg)",
     "total10RmKg": "Som van de drie 10RM (kg)",
-    "slowerSideTimeS": "Tijd, langzamere kant (s)"
+    "slowerSideTimeS": "Tijd, langzamere kant (s)",
+    "grip_mean_kg": "Knijpkracht, gemiddelde van beide handen",
+    "race_station_change": "Kleinste verandering per station",
+    "press10RmKg": "Press 10RM",
+    "rsi": "Reactieve krachtindex (RSI)"
   },
   "categoriesShort": {
     "endurance": "Uithouding",
@@ -558,13 +559,13 @@
     "notANumber": "Geen eenduidig getal – bijv. {{example}}",
     "date": "Vul een geldige datum in",
     "choice": "Kies een van de mogelijkheden",
+    "flightPerJump": "Meer dan 1 s vluchttijd per sprong kan niet. Controleer het aantal sprongen en de vluchttijd.",
     "splitBoth": "Vul beide tussentijden in",
     "splitOrder": "De tijd op 40 m moet groter zijn dan de tijd op 20 m",
     "splitConflict": "De tijd past niet bij de tussentijden. Vul maar een van beide in",
     "splitRunUp": "Bij tussentijden is de aanloop 20 m uit stand. Pas de aanloop aan",
     "carryMismatch": "Het gewicht of de afstand past niet bij 2 × 18 kg en 4 × 22,86 m (91 m). Zo is er geen vergelijking.",
-    "rsiMismatch": "De index past niet bij spronghoogte en contacttijd. Bedoeld is hoogte in meters gedeeld door contacttijd in seconden. Zo is er geen vergelijking.",
-    "flightPerJump": "Meer dan 1 s vluchttijd per sprong kan niet. Controleer het aantal sprongen en de vluchttijd."
+    "rsiMismatch": "De index past niet bij spronghoogte en contacttijd. Bedoeld is hoogte in meters gedeeld door contacttijd in seconden. Zo is er geen vergelijking."
   },
   "attempts": {
     "title": "Pogingen",
@@ -593,7 +594,6 @@
     "hintSides": "Elke rij is één poging per kant (poging 1, 2, 3). Per kant telt de beste of het gemiddelde; alle pogingen blijven bewaard. Is maar één kant ongeldig, laat dat veld dan leeg."
   },
   "quality": {
-    "csImplausible": "Deze lopen geven geen plausibele waarde: minstens één was waarschijnlijk niet maximaal (KYDON-regel, niet wetenschappelijk getoetst).",
     "status": {
       "valid": "Betrouwbaar",
       "questionable": "Met voorbehoud",
@@ -606,6 +606,7 @@
     "noBenchmarkContext": "Geslacht of leeftijd ontbreekt — geen percentielvergelijking mogelijk",
     "submaximal": "KYDON-regel, niet wetenschappelijk getoetst: Bij een RPE onder 8 is de test misschien niet tot het maximum uitgevoerd.",
     "estimatedFromManyReps": "1RM geschat uit veel herhalingen — grotere spreiding",
+    "csImplausible": "Deze lopen geven geen plausibele waarde: minstens één was waarschijnlijk niet maximaal (KYDON-regel, niet wetenschappelijk getoetst).",
     "runOutside": "Een loop korter dan 2 of langer dan 15 minuten telt niet; zonder drie geldige lopen is er geen schattingsfout."
   },
   "charts": {
@@ -663,7 +664,15 @@
     "lower_is_better": "Lager is beter",
     "attempts": "Pogingen volgens protocol",
     "needs": "Vereist",
-    "bodyWeight": "Lichaamsgewicht in profiel"
+    "bodyWeight": "Lichaamsgewicht in profiel",
+    "measuredHead": "Wat wordt gemeten?",
+    "need": "Je hebt nodig",
+    "compareRow": "Vergelijking",
+    "ownMeasurements": "Je eerdere metingen",
+    "guide": "Uitleg en geschiktheid",
+    "guideOpen": "Openen",
+    "guideHint": "Lees voor de start de uitleg en de stopcriteria.",
+    "prepareStart": "Start voorbereiden"
   },
   "emphasis": {
     "title": "Accent",
@@ -745,13 +754,9 @@
       "anchor_only": "De bron noemt slechts één ankerwaarde, geen verdeling — dat toont een afstand, geen niveau.",
       "median_only": "De bron noemt alleen de groepsmediaan, geen spreiding — dat toont een afstand, geen niveau.",
       "orientation_only": "Het protocol of de groep van de bron past niet precies bij je meting. De vergelijking staat er daarom alleen ter oriëntatie, met een opmerking over het verschil — een niveau volgt daar niet uit.",
-      "small_sample": "De vergelijkingsgroep telt maar 30 tot 49 personen. Daarom zie je alleen de middelste waarde als grove oriëntatie; een niveau of rang zou met zo weinig personen niet betrouwbaar zijn.",
-      "field_only": "Er wordt alleen vergeleken met mensen die aan wedstrijden hebben meegedaan, niet met iedereen die traint. Daarom staat hier de vergelijking met het wedstrijdveld, maar geen niveau.",
-      "sample_unproven": "Voor deze meting zijn er vergelijkingswaarden, maar de groep is te klein of de bron toont niet aan hoeveel verschillende personen erin zitten. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
       "comparison_locked": "Voor deze test bestaat een gepubliceerde norm, maar het protocol wijkt af van dat van de app — een vergelijking zou niet geldig zijn. De waarde blijft vergelijkbaar met jezelf.",
       "license_pending": "Voor deze groep bestaat een gepubliceerde norm, maar het gebruik is niet geklaard — ze wordt niet getoond. De waarde blijft vergelijkbaar met jezelf.",
       "reference_withdrawn": "De eerdere vergelijkingswaarde voor deze test is ingetrokken: de controle van de bron bevestigde die niet voor deze groep. De waarde blijft vergelijkbaar met jezelf.",
-      "data_doubt": "Er zijn vergelijkingswaarden voor deze test, maar er bestaat twijfel over de oorspronkelijke gegevens van de bron die niet kon worden weggenomen. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
       "old_protocol": "Gemeten volgens een eerdere instructie — geen beoordeling ten opzichte van referentiewaarden.",
       "no_level": "De vergelijkingswaarden gelden voor een bepaald prestatieniveau. In je profiel staat er geen voor deze sport.",
       "no_position": "De vergelijkingswaarden gelden voor een bepaalde positie of discipline. In je profiel staat er geen voor deze sport.",
@@ -768,7 +773,11 @@
       "protocol_deviation": "Bij deze meting is een afwijking van het protocol of een afbreking genoteerd. De vergelijkingswaarden gelden alleen voor de volledige uitvoering.",
       "other_setting": "De vergelijkingswaarden gelden alleen voor een bepaalde instelling, zoals één herhaling of een vast balgewicht. Je meting wijkt daarvan af en blijft vergelijkbaar met jezelf.",
       "no_variant": "De vergelijkingswaarden gelden voor één bepaalde uitvoering van de test. Bij deze meting is niet vastgelegd hoe die is uitgevoerd; je kunt dat aanvullen door de waarde te corrigeren.",
-      "other_variant": "De vergelijkingswaarden gelden voor een andere uitvoering van de test dan jouw meting. De waarde blijft vergelijkbaar met jezelf."
+      "other_variant": "De vergelijkingswaarden gelden voor een andere uitvoering van de test dan jouw meting. De waarde blijft vergelijkbaar met jezelf.",
+      "small_sample": "De vergelijkingsgroep telt maar 30 tot 49 personen. Daarom zie je alleen de middelste waarde als grove oriëntatie; een niveau of rang zou met zo weinig personen niet betrouwbaar zijn.",
+      "field_only": "Er wordt alleen vergeleken met mensen die aan wedstrijden hebben meegedaan, niet met iedereen die traint. Daarom staat hier de vergelijking met het wedstrijdveld, maar geen niveau.",
+      "sample_unproven": "Voor deze meting zijn er vergelijkingswaarden, maar de groep is te klein of de bron toont niet aan hoeveel verschillende personen erin zitten. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
+      "data_doubt": "Er zijn vergelijkingswaarden voor deze test, maar er bestaat twijfel over de oorspronkelijke gegevens van de bron die niet kon worden weggenomen. Daarom vergelijkt KYDON hier alleen met je eigen waarden."
     },
     "basisPercentile": "uit percentiel {{percentile}} ten opzichte van {{group}}",
     "basisBand": "uit de band \"{{band}}\" van de bron, ten opzichte van {{group}}",
@@ -1587,8 +1596,6 @@
     "criticalSpeedPace": "{{pace}} per km",
     "reserve": "Afstandsreserve {{meters}} m",
     "fromTwoRuns": "Uit {{first}} en {{second}}. Benadering: twee lopen laten niet zien hoe goed de lijn past.",
-    "fromRuns": "Uit {{n}} lopen.",
-    "runsOutside": "Niet meegeteld omdat ze korter dan 2 of langer dan 15 minuten zijn: {{n}}.",
     "toHistory": "Of een verandering boven de meetfout uitkomt, zie je in het verloop van de losse test.",
     "domains": "Matig tot {{moderate}} per km, zwaar tot {{heavy}} per km, sneller is zeer zwaar.",
     "combined": "Uit twee tests",
@@ -1596,7 +1603,9 @@
     "speedReserve": "Sprint Ø {{mss}} km/u (vliegende 20 m), aeroob {{mas}} km/u (5-minutenloop).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, op {{date}}.",
-    "combinedNote": "Alleen de getallen en hun formule. Gepubliceerde grenzen bestaan alleen voor afzonderlijke groepen — daarom deelt de app hier niets in."
+    "combinedNote": "Alleen de getallen en hun formule. Gepubliceerde grenzen bestaan alleen voor afzonderlijke groepen — daarom deelt de app hier niets in.",
+    "fromRuns": "Uit {{n}} lopen.",
+    "runsOutside": "Niet meegeteld omdat ze korter dan 2 of langer dan 15 minuten zijn: {{n}}."
   },
   "analytics": {
     "consent": {

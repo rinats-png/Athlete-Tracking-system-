@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openGuest } from './helpers'
+import { openGuest, openDetails } from './helpers'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { LIBRARY_PROCEDURES, OBSERVATION_PROCEDURES } from '../src/data/testProcedureLibrary'
 import { OBSERVATIONS } from '../src/data/observations'
@@ -204,6 +204,7 @@ test.describe('Testbibliothek — Anzeige', () => {
   test('die Detailseite zeigt Ziel, Aufbau, nummerierte Schritte, Skizze und Bewertung', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/judogi_chin_up_hold/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
 
     await expect(page.getByText('Durchführung', { exact: true })).toBeVisible()
     await expect(page.getByText('Material und Aufbau', { exact: true })).toBeVisible()
@@ -219,6 +220,7 @@ test.describe('Testbibliothek — Anzeige', () => {
   test('ein vorhandener Test bekommt die neuen Abschnitte, ohne die alten zu verlieren', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/sprint_10m/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
 
     // Aus dem Dokument neu:
     await expect(page.getByText('Ziel', { exact: true })).toBeVisible()
@@ -232,6 +234,7 @@ test.describe('Testbibliothek — Anzeige', () => {
   test('Welle 2: ein neuer Triathlon-Test zeigt sein Bild', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/triathlon_sprint_time/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
     await expect(page.getByText('Durchführung Schritt für Schritt', { exact: true })).toBeVisible()
     await expect(page.getByRole('img', { name: /Illustration zum Test: Sprint-Triathlon/ })).toBeVisible()
   })
@@ -239,6 +242,7 @@ test.describe('Testbibliothek — Anzeige', () => {
   test('Welle 3: der Yo-Yo-Test zeigt sein Bild', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/yo_yo_ir1/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
     await expect(page.getByText('Durchführung Schritt für Schritt', { exact: true })).toBeVisible()
     await expect(page.getByRole('img', { name: /Illustration zum Test: Yo-Yo/ })).toBeVisible()
   })
@@ -246,8 +250,10 @@ test.describe('Testbibliothek — Anzeige', () => {
   test('Welle 4: HYROX zeigt die acht Abschnitte, der 3RM-Test hat keine Referenz erfunden', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/hyrox_simulation/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
     await expect(page.getByRole('img', { name: /Illustration zum Test: HYROX/ })).toBeVisible()
     await page.goto('/tests/deadlift_3rm_aft/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
     await expect(page.getByText('Durchführung Schritt für Schritt', { exact: true })).toBeVisible()
   })
 

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight, Play } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { Play } from 'lucide-react'
+import { TestThumb } from './TestRows'
 import { RatingWord } from './RatingScale'
 import { useLocale } from './useLocale'
 import { describeTest } from '@/domain/testModel'
@@ -67,76 +67,48 @@ export function TestCard({
         : 'measured'
 
   return (
-    <article className={cn('panel flex min-w-0 flex-col hyphens-auto [overflow-wrap:anywhere]', className)}>
-      <div className="flex items-start justify-between gap-3 px-4 pt-3">
-        <div className="min-w-0">
-          <span className="label-tag">
-            {t(`categories.${test.category}`)} · {t(`testCard.mode.${model.mode}`)}
+    <article className={cn('flex min-w-0 items-center gap-3 border-b border-line py-3 hyphens-auto [overflow-wrap:anywhere]', className)}>
+      <TestThumb slug={slug} category={test.category} />
+      <Link to={`/tests/${slug}/details`} className="block min-h-11 min-w-0 flex-1">
+        <h3 className="text-[16px] leading-snug font-semibold tracking-[-0.01em]">{pick(test.name, locale)}</h3>
+        {/* Der Trennpunkt steht fest am Folgewort, nie lose am Zeilenende. */}
+        <p className="text-[13px] leading-snug text-ink-secondary">
+          <span
+            className={cn(
+              'font-semibold',
+              status === 'measured' && 'text-accent-text',
+              (status === 'overdue' || status === 'questionable') && 'text-warning',
+            )}
+          >
+            {t(`testCard.status.${status}`)}
           </span>
-          <h3 className="mt-0.5 text-[16px] leading-tight font-semibold">
-            <Link to={`/tests/${slug}/details`} className="hover:underline">
-              {pick(test.name, locale)}
-            </Link>
-          </h3>
-        </div>
-        <span
-          className={cn(
-            'label-tag shrink-0 rounded-pill border px-2 py-0.5',
-            status === 'measured' && 'border-accent/50 text-accent-text',
-            status === 'overdue' && 'border-warning text-warning',
-            status === 'questionable' && 'border-warning text-warning',
-            status === 'open' && 'border-line text-ink-muted',
-          )}
-        >
-          {t(`testCard.status.${status}`)}
-        </span>
-      </div>
-
-      <p className="mt-1.5 px-4 text-[12px] leading-relaxed text-ink-secondary">
-        {reason ?? pick(test.summary, locale)}
-      </p>
-
-      <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line px-4 py-2.5 text-[12px]">
-        <dt className="text-ink-muted">{t('testCard.lastValue')}</dt>
-        <dd className="text-right">
-          {latest ? (
-            <>
-              <span className="readout text-[15px]">{formatResultValue(latest, locale)}</span>
-              <span className="ml-1.5 text-ink-muted">{formatDate(latest.performedAt, locale)}</span>
-              <OutdatedMark result={latest} />
-            </>
-          ) : (
-            <span className="text-ink-muted">{t('testCard.noValue')}</span>
-          )}
-        </dd>
-        <dt className="text-ink-muted">{t('rating.title')}</dt>
-        <dd className="text-right">
-          <RatingWord level={rating?.level ?? null} />
-        </dd>
-        <dt className="text-ink-muted">{t('testCard.evidence', { quality: '' }).trim()}</dt>
-        <dd className="text-right">
-          {model.evidence.quality ? (
-            <span className="label-tag text-ink">{t('testCard.evidence', { quality: model.evidence.quality })}</span>
-          ) : (
-            <span className="text-ink-muted">{t('testCard.noEvidence')}</span>
-          )}
-        </dd>
-      </dl>
-
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-line px-2 py-1.5">
-        <Button asChild variant="ghost" size="sm">
-          <Link to={`/tests/${slug}/details`}>
-            {t('testCard.details')}
-            <ChevronRight size={14} aria-hidden />
-          </Link>
-        </Button>
-        <Button asChild variant="primary" size="sm">
-          <Link to={`/tests/${slug}`}>
-            <Play size={13} strokeWidth={2.5} aria-hidden />
-            {t('testCard.run')}
-          </Link>
-        </Button>
-      </div>
+          {' '}
+          {`·\u00a0${t(`categories.${test.category}`)} ·\u00a0${t(`testCard.mode.${model.mode}`)}`}
+        </p>
+        {reason && <p className="mt-0.5 text-[13px] leading-snug text-ink-secondary">{reason}</p>}
+        {latest && (
+          <p className="mt-0.5 text-[13px] leading-snug text-ink-secondary">
+            {t('testCard.lastValue')}: <span className="readout font-semibold text-ink">{formatResultValue(latest, locale)}</span>
+            {` ·\u00a0${formatDate(latest.performedAt, locale)}`}
+            <OutdatedMark result={latest} />
+          </p>
+        )}
+        <p className="flex flex-wrap items-center gap-x-1.5 text-[12px] leading-snug text-ink-muted">
+          {rating?.level && <RatingWord level={rating.level} />}
+          <span>
+            {rating?.level && '·\u00a0'}
+            {model.evidence.quality ? t('testCard.evidence', { quality: model.evidence.quality }) : t('testCard.noEvidence')}
+          </span>
+        </p>
+      </Link>
+      <Link
+        to={`/tests/${slug}`}
+        aria-label={`${t('testCard.run')}: ${pick(test.name, locale)}`}
+        title={t('testCard.run')}
+        className="inline-flex size-11 shrink-0 items-center justify-center rounded-pill bg-accent-quiet text-accent-text transition-[filter] hover:brightness-95"
+      >
+        <Play size={17} strokeWidth={2.5} aria-hidden />
+      </Link>
     </article>
   )
 }

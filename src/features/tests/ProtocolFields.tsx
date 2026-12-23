@@ -52,7 +52,7 @@ export function ProtocolFields({
           <select
             value={method}
             onChange={(e) => onChange({ method: e.target.value })}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
           >
             {spec.methods.map((m) => (
               <option key={m} value={m}>
@@ -76,7 +76,7 @@ export function ProtocolFields({
           maxLength={80}
           placeholder={t('protocol.testerPlaceholder')}
           onChange={(e) => onChange({ tester: e.target.value })}
-          className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+          className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
         />
       </label>
 
@@ -88,7 +88,7 @@ export function ProtocolFields({
           rows={2}
           placeholder={t('protocol.deviationPlaceholder')}
           onChange={(e) => onChange({ deviation: e.target.value })}
-          className="mt-1.5 w-full resize-y rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]"
+          className="mt-1.5 w-full resize-y field-box rounded-[14px] border bg-surface-raised px-3 py-2 text-[16px]"
         />
       </label>
 
@@ -100,7 +100,7 @@ export function ProtocolFields({
           maxLength={300}
           placeholder={t('protocol.abortPlaceholder')}
           onChange={(e) => onChange({ abortReason: e.target.value })}
-          className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+          className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
         />
         <span className="mt-1 block text-[11px] text-ink-muted" data-testid="abort-no-health">
           {t('prep.abortNoHealth')}

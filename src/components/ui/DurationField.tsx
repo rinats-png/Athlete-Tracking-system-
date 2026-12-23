@@ -16,12 +16,16 @@ export function DurationField({
   onChange,
   required = false,
   issues = [],
+  readOnly = false,
+  note,
 }: {
   label: string
   value: number | null
   onChange: (seconds: number | null) => void
   required?: boolean
   issues?: ValidationIssue[]
+  readOnly?: boolean
+  note?: string
 }) {
   const id = useId()
   const { t } = useTranslation()
@@ -54,18 +58,20 @@ export function DurationField({
           placeholder="min"
           value={minutes}
           min={0}
+          readOnly={readOnly}
           onChange={(e) => {
             setMinutes(e.target.value)
             push(e.target.value, seconds)
           }}
-          className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
+          className="readout h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px] outline-none focus:border-accent"
         />
         <span className="readout text-ink-muted">:</span>
         <DecimalInput
           placeholder="sek"
           value={seconds}
+          readOnly={readOnly}
           onValue={(s) => push(minutes, s)}
-          className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
+          className="readout h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px] outline-none focus:border-accent"
         />
       </div>
       {errors.length > 0 && (
@@ -73,6 +79,7 @@ export function DurationField({
           {errors.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
         </p>
       )}
+      {note && <p className="mt-1 text-[11px] text-ink-muted">{note}</p>}
     </div>
   )
 }

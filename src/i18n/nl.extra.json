@@ -111,7 +111,8 @@
       "dxa_fat_mass_percent": "Aandeel lichaamsvet uit een DXA-scan. Meng DXA en BIA niet: vergelijk alleen waarden van dezelfde methode en hetzelfde apparaat; noteer hydratatie en tijdstip in de opmerking.",
       "bia_fat_mass_percent": "Aandeel lichaamsvet uit een bio-impedantiemeting. Alleen vergelijkbaar met hetzelfde apparaat, hetzelfde tijdstip van de dag en vergelijkbare hydratatie; meng niet met DXA.",
       "rmr_kcal_day": "De energie die het lichaam in rust verbruikt, gemeten met indirecte calorimetrie, in kcal per dag. Alleen vergelijkbaar bij hetzelfde apparaat, dezelfde nuchtere tijd en hetzelfde tijdstip van de dag; geen prestatiemaat."
-    }
+    },
+    "ofMax": "{{value}} van {{max}}"
   },
   "procedure": {
     "title": "Uitvoering",
@@ -922,7 +923,9 @@
     "axesWord": "assen",
     "scopeHint": "Elke extra test verbreedt de basis: meer gedekte assen betekenen een betrouwbaardere classificatie en een vollediger historie. Het verandert niets aan de precisie van de afzonderlijke meting.",
     "alsoIncluded": "Ook in deze sessie",
-    "alsoIncludedHint": "Toegevoegd uit een batterij of de rest van de catalogus."
+    "alsoIncludedHint": "Toegevoegd uit een batterij of de rest van de catalogus.",
+    "finishNeedsResult": "Leg minstens één resultaat vast, dan kun je afronden.",
+    "nextPast": "Deze datum ligt in het verleden."
   },
   "report": {
     "open": "Rapport",
@@ -7406,5 +7409,25 @@
   },
   "competition": {
     "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: De testmomenten 12, 6 en 2 weken voor de wedstrijd zijn een voorstel."
+  },
+  "metrics": {
+    "hopDistanceCm": "Sprongafstand",
+    "meanSprintTimeS": "Gemiddelde sprinttijd",
+    "total3RmKg": "Totaal 3RM",
+    "total5RmKg": "Totaal 5RM",
+    "total10RmKg": "Totaal 10RM",
+    "hrDropBpm": "Daling van de hartslag"
+  },
+  "entryDraft": {
+    "restored": "Je begonnen invoer is hersteld.",
+    "discard": "Wissen",
+    "discardQuestion": "De begonnen invoer verwijderen?",
+    "otherAppointment": "Deze invoer is voor een andere afspraak begonnen. Hij telt alleen voor de lopende afspraak als je het vakje aanvinkt."
+  },
+  "diag": {
+    "areaNotFound": "Dit gebied bestaat niet."
+  },
+  "tests": {
+    "fromAttempts": "Berekend uit de pogingen."
   }
 }

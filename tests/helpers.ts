@@ -367,3 +367,12 @@ export async function querBlickDannHochkant(page: Page, querAusgeblendet: string
 export const PLAN_ON = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
 export const PLAN_LIVE = process.env.VITE_TRAINING_PLAN === 'on'
 export const PLAN_OFF_REASON = 'Trainingsbereich in diesem Bau aus'
+
+/**
+ * Öffnet die aufklappbaren Karten einer Seite (17B): das Ausführliche der
+ * Testseiten steht erst nach dem Antippen da.
+ */
+export async function openDetails(page: Page) {
+  await page.locator('main details').first().waitFor()
+  await page.$$eval('main details', (nodes) => nodes.forEach((n) => ((n as HTMLDetailsElement).open = true)))
+}

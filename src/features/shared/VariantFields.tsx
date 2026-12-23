@@ -51,7 +51,7 @@ export function VariantFields({
             <select
               value={values[key] ?? ''}
               onChange={(e) => onChange(variantChange(slug, values, key, e.target.value === '' ? null : Number(e.target.value)))}
-              className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
               data-testid={`variant-${key}`}
             >
               <option value="">{t('protocol.methodUnstated')}</option>

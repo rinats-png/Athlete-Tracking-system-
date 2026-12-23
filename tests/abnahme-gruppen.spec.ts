@@ -1,7 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { athleteNames } from '../src/domain/athleteName'
-import { codeFirst } from '../src/features/coach/nameCode'
 import { emptyAthlete, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredTestDay } from '../src/lib/store/localStore'
 import { messung, openStore } from './trainerDemo'
@@ -211,15 +210,11 @@ test('Gruppentest 250: jeder Wert bei der richtigen Person, doppeltes Speichern 
   // Dieselben Werte gleich noch einmal: kein zweiter Eintrag. Anderer Wert: Neuversuch bleibt erhalten.
   await page.getByRole('button', { name: /Nächste Station/ }).click()
   await zeilen.nth(0).fill('20,0')
-  // Ein weiterer Wert am selben Tag entsteht nur bewusst.
-  await page.getByTestId('group-again').check()
   await page.getByRole('button', { name: /1.*speichern|speichern.*1/i }).click()
   const nach = (await lies(page)).athletes.find((a) => a.id === personen[0].id)!.results.filter((r) => r.testSlug === 'grip_strength')
   expect(nach.length).toBe(1)
   await page.getByRole('button', { name: /Nächste Station/ }).click()
   await zeilen.nth(0).fill('33')
-  // Ein weiterer Wert am selben Tag entsteht nur bewusst.
-  await page.getByTestId('group-again').check()
   await page.getByRole('button', { name: /1.*speichern|speichern.*1/i }).click()
   const neuversuch = (await lies(page)).athletes.find((a) => a.id === personen[0].id)!.results.filter((r) => r.testSlug === 'grip_strength')
   expect(neuversuch.map((r) => r.values.gripKg).sort()).toEqual([20, 33])
@@ -365,10 +360,7 @@ async function abgeschnitten(page: Page, sel: string) {
       .filter((e) => /#[0-9A-Z]+/.test(e.textContent ?? ''))
       .map((e) => {
         const t = e.textContent!
-        // Die Kennung darf in einem eigenen Element stehen: den Textknoten in der Tiefe suchen.
-        const lauf = document.createTreeWalker(e, NodeFilter.SHOW_TEXT)
-        let knoten = lauf.nextNode()!
-        while (!knoten.textContent!.includes('#')) knoten = lauf.nextNode()!
+        const knoten = [...document.createTreeWalker(e, NodeFilter.SHOW_TEXT).currentNode.childNodes].find((n) => n.nodeType === 3 && n.textContent!.includes('#')) ?? e.firstChild!
         const r = document.createRange()
         const ab = knoten.textContent!.indexOf('#')
         r.setStart(knoten, ab)
@@ -491,7 +483,7 @@ test('CSV-Import mit Vorschau geht an die gewählte von zwei gleichnamigen Perso
   const namen = athleteNames(store.athletes, 'ohne Namen')
   await openStore(page, store)
   await geh(page, '/profil/import')
-  await page.locator('main select').first().selectOption({ label: codeFirst(namen.get(b.id)!) })
+  await page.locator('main select').first().selectOption({ label: namen.get(b.id)! })
   await page.setInputFiles('input[type="file"]', { name: 'werte.csv', mimeType: 'text/csv', buffer: Buffer.from('Datum;Griffkraft (Handdynamometer)\n01.05.2026;52,5\n') })
   await expect(page.getByText(/1 Wert/).first()).toBeVisible()
   expect((await lies(page)).athletes.flatMap((a) => a.results).filter((r) => r.values.gripKg === 52.5)).toHaveLength(0)

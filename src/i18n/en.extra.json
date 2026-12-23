@@ -111,7 +111,8 @@
       "dxa_fat_mass_percent": "Body fat share from a DXA scan. Do not mix DXA and BIA: only compare values from the same method and device; note hydration and time in the note.",
       "bia_fat_mass_percent": "Body fat share from a bioimpedance measurement. Only comparable with the same device, time of day and similar hydration; do not mix with DXA.",
       "rmr_kcal_day": "The energy the body uses at rest, measured by indirect calorimetry, in kcal per day. Only comparable with the same device, fasting time and time of day; not a performance measure."
-    }
+    },
+    "ofMax": "{{value}} out of {{max}}"
   },
   "procedure": {
     "title": "How to perform it",
@@ -922,7 +923,9 @@
     "axesWord": "axes",
     "scopeHint": "Every additional test widens the basis: more covered axes mean a more dependable classification and a more complete history. It does not change the precision of the individual measurement.",
     "alsoIncluded": "Also in this session",
-    "alsoIncludedHint": "Added from a battery or the rest of the catalogue."
+    "alsoIncludedHint": "Added from a battery or the rest of the catalogue.",
+    "finishNeedsResult": "Record at least one result, then you can finish.",
+    "nextPast": "This date is in the past."
   },
   "report": {
     "open": "Report",
@@ -7406,5 +7409,25 @@
   },
   "competition": {
     "houseRule": "KYDON rule, not scientifically reviewed: The test dates 12, 6 and 2 weeks before the competition are a suggestion."
+  },
+  "metrics": {
+    "hopDistanceCm": "Hop distance",
+    "meanSprintTimeS": "Mean sprint time",
+    "total3RmKg": "3RM total",
+    "total5RmKg": "5RM total",
+    "total10RmKg": "10RM total",
+    "hrDropBpm": "Heart rate drop"
+  },
+  "entryDraft": {
+    "restored": "Your unfinished entry has been restored.",
+    "discard": "Discard",
+    "discardQuestion": "Discard the entry you started?",
+    "otherAppointment": "This entry was started for a different appointment. It only counts towards the current one if you tick the box."
+  },
+  "diag": {
+    "areaNotFound": "This area does not exist."
+  },
+  "tests": {
+    "fromAttempts": "Calculated from the attempts."
   }
 }

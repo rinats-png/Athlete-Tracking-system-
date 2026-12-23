@@ -111,7 +111,8 @@
       "dxa_fat_mass_percent": "Part de masse grasse issue d'un scan DXA. Ne mélange pas DXA et BIA : compare uniquement des valeurs obtenues avec la même méthode et le même appareil ; note l'hydratation et l'heure dans la remarque.",
       "bia_fat_mass_percent": "Part de masse grasse issue d'une mesure par bioimpédance. Comparable uniquement avec le même appareil, le même moment de la journée et une hydratation similaire ; ne mélange pas avec la DXA.",
       "rmr_kcal_day": "L'énergie que le corps utilise au repos, mesurée par calorimétrie indirecte, en kcal par jour. Comparable uniquement avec le même appareil, la même durée de jeûne et la même heure ; ce n'est pas une mesure de performance."
-    }
+    },
+    "ofMax": "{{value}} sur {{max}}"
   },
   "procedure": {
     "title": "Comment le réaliser",
@@ -922,7 +923,9 @@
     "axesWord": "axes",
     "scopeHint": "Chaque test supplémentaire élargit la base : plus d'axes couverts donnent un classement plus fiable et un historique plus complet. Cela ne change pas la précision de la mesure individuelle.",
     "alsoIncluded": "Aussi dans cette session",
-    "alsoIncludedHint": "Ajouté depuis une batterie ou le reste du catalogue."
+    "alsoIncludedHint": "Ajouté depuis une batterie ou le reste du catalogue.",
+    "finishNeedsResult": "Saisis au moins un résultat, puis tu pourras terminer.",
+    "nextPast": "Cette date est déjà passée."
   },
   "report": {
     "open": "Rapport",
@@ -7406,5 +7409,25 @@
   },
   "competition": {
     "houseRule": "Règle KYDON, non vérifiée scientifiquement : Les dates de test 12, 6 et 2 semaines avant la compétition sont une proposition."
+  },
+  "metrics": {
+    "hopDistanceCm": "Distance de saut",
+    "meanSprintTimeS": "Temps de sprint moyen",
+    "total3RmKg": "Total 3RM",
+    "total5RmKg": "Total 5RM",
+    "total10RmKg": "Total 10RM",
+    "hrDropBpm": "Baisse de la fréquence cardiaque"
+  },
+  "entryDraft": {
+    "restored": "Ta saisie commencée a été restaurée.",
+    "discard": "Effacer",
+    "discardQuestion": "Abandonner la saisie commencée ?",
+    "otherAppointment": "Cette saisie a été commencée pour un autre rendez-vous. Elle ne compte pour le rendez-vous en cours que si tu coches la case."
+  },
+  "diag": {
+    "areaNotFound": "Ce domaine n’existe pas."
+  },
+  "tests": {
+    "fromAttempts": "Calculé à partir des essais."
   }
 }
