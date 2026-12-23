@@ -94,7 +94,7 @@ export function dailyFuelNeed(diary: StoredDiaryEntry[], today: string, weightKg
   for (let i = 0; i < 7; i++) {
     const e = byDay.get(shift(today, -i))
     // Der laufende Tag ohne Einheit ist noch kein Ruhetag.
-    if (!e || (i === 0 && today === openDay && e.sessions.length === 0)) continue
+    if (!e || (i === 0 && today === openDay && e.sessions.length === 0 && e.restDay !== true)) continue
     days++
     minutes += e.sessions.reduce((a, s) => a + s.durationMin, 0)
   }
