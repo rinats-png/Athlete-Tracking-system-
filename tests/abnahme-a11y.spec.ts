@@ -546,15 +546,41 @@ for (const z of ZOOM) {
 
 // --- Tastatur -----------------------------------------------------------------------
 
+/**
+ * Startpunkt der Tab-Reihenfolge ausdrücklich an den Seitenanfang setzen, wie nach dem Weg
+ * durch die Browserleiste. `blur()` genügt nicht: Der Startpunkt bleibt beim zuletzt
+ * fokussierten Feld (Seiten mit Autofokus), und Firefox geht am Seitenende in seine
+ * Leiste, statt vorn weiterzumachen.
+ */
+async function anSeitenanfang(page: Page) {
+  await page.evaluate(() => {
+    const start = document.createElement('span')
+    start.tabIndex = -1
+    document.body.prepend(start)
+    start.focus({ preventScroll: true })
+    // Entfernt bleibt der Startpunkt an dieser Stelle; der Kopf der Seite kommt als Nächstes.
+    start.remove()
+    window.scrollTo(0, 0)
+  })
+}
+
+/** Ist das Seitenende erreicht? Kein Fokus, oder nach dem fokussierten Element folgt kein Ziel mehr. */
+const amSeitenende = (page: Page) =>
+  page.evaluate(() => {
+    const e = document.activeElement
+    if (!e || e === document.body) return true
+    return ![...document.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([type=hidden]):not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex="0"]')]
+      .some((x) => x.tabIndex >= 0 && x.getClientRects().length && x.checkVisibility({ visibilityProperty: true }) && !x.closest('[inert]') && !!(e.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING))
+  })
+
 type Halt = { id: number; text: string; ring: boolean; verdeckt: boolean; y: number }
 
 /** Alle Ziele mit Tab ablaufen; je Halt Fokuszeichen und Verdeckung festhalten. */
 async function tabLauf(page: Page, max = 400) {
   await page.evaluate(() => {
     ;(window as any).__n = 0
-    ;(document.activeElement as HTMLElement | null)?.blur()
-    window.scrollTo(0, 0)
   })
+  await anSeitenanfang(page)
   const halte: Halt[] = []
   const gesehen = new Set<number>()
   let gleich = 0
@@ -844,15 +870,45 @@ test('Nach Seitenwechsel steht der Fokus nicht im Nichts und der Wechsel wird an
 
 // --- Fachlicher Ablauf nur mit Tastatur -----------------------------------------------------
 
-/** Tab (oder Umschalt+Tab), bis das Ziel den Fokus hat. */
+/**
+ * Tab, bis das Ziel den Fokus hat. Verlässt Tab die Seite am Ende, geht es genau einmal vorn
+ * weiter; bleibt der Fokus vorher hängen, ist das eine Falle und der Fall schlägt fehl.
+ */
 async function tabBis(page: Page, ziel: ReturnType<Page['locator']>, max = 200) {
   await ziel.waitFor()
+  let vorn = false
   for (let i = 0; i < max; i++) {
     if (await ziel.evaluate((e) => e === document.activeElement)) return i
+    const vorher = await page.evaluateHandle(() => document.activeElement)
     await page.keyboard.press('Tab')
+    const steht = await vorher.evaluate((e) => e === document.activeElement || document.activeElement === document.body)
+    if (steht && !vorn && (await amSeitenende(page))) {
+      vorn = true
+      await anSeitenanfang(page)
+      await page.keyboard.press('Tab')
+    }
   }
   throw new Error(`per Tab nicht erreichbar: ${ziel}`)
 }
+
+test('Suche: vom automatisch fokussierten Feld führt Umschalt+Tab zu jedem Element davor', async ({ page }) => {
+  await openStore(page, athlet().store)
+  await lade(page, '/suche')
+  await expect(page.getByTestId('search-input')).toBeFocused()
+  const davor = await page.evaluate(() => {
+    const feld = document.activeElement!
+    const z = [...document.querySelectorAll<HTMLElement>('a[href],button:not([disabled])')].filter((x) => x.getClientRects().length && x.checkVisibility({ visibilityProperty: true }) && !!(feld.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_PRECEDING))
+    z.forEach((x, i) => (x.dataset.davor = String(i)))
+    return z.length
+  })
+  expect(davor).toBeGreaterThanOrEqual(5)
+  const erreicht: (string | undefined)[] = []
+  for (let i = 0; i < davor; i++) {
+    await page.keyboard.press('Shift+Tab')
+    erreicht.push(await page.evaluate(() => (document.activeElement as HTMLElement).dataset.davor))
+  }
+  expect(erreicht).toEqual([...Array(davor).keys()].reverse().map(String))
+})
 
 for (const thema of ['light', 'dark'] as const) {
   test(`Ablauf nur mit Tastatur: Test suchen, eintragen, speichern, Bericht öffnen (${thema}, 320 px)`, async ({ page }) => {
@@ -961,26 +1017,31 @@ test('Athletenwahl: gültige ARIA-Struktur im offenen Zustand', async ({ page })
   expect(f.map((x) => x.regel)).toEqual([])
 })
 
-test('Nach einem Seitenwechsel beginnt die neue Seite oben', async ({ page }) => {
-  test.fail(true, 'Mangel A14-5: beim Seitenwechsel bleibt die Rollposition der alten Seite stehen')
-  await openStore(page, athlet().store)
-  await lade(page, '/mehr')
-  const link = page.locator('main a[href="/profil"]').first()
-  // Erst einmal hin und zurück: beim ersten Besuch staucht die Ladeanzeige der
-  // nachgeladenen Seite die Höhe und setzt die Rollposition zufällig zurück.
-  await link.click()
-  await page.waitForURL('**/profil')
-  await lade(page, null)
-  await page.goBack()
-  await page.waitForURL('**/mehr')
-  await lade(page, null)
-  await link.focus()
-  await page.keyboard.press('Enter')
-  await page.waitForURL('**/profil')
-  await lade(page, null)
-  merke('rollposition', await page.evaluate(() => ({ scrollY, h1: document.querySelector('h1')?.getBoundingClientRect().top })))
-  expect(await page.evaluate(() => scrollY)).toBeLessThan(50)
-})
+for (const besuch of ['erster', 'zweiter'] as const)
+  test(`Nach einem Seitenwechsel beginnt die neue Seite oben (${besuch} Besuch)`, async ({ page }) => {
+    // Beim ersten Besuch ist die neue Seite kurz leer, weil sie noch lädt; nur dadurch steht sie oben.
+    test.fail(besuch === 'zweiter', 'Mangel A14-5: ab dem zweiten Besuch bleibt die Rollposition der alten Seite stehen')
+    await openStore(page, athlet().store)
+    await lade(page, '/mehr')
+    const zumProfil = page.locator('main a[href="/profil"]').first()
+    if (besuch === 'zweiter') {
+      await zumProfil.click()
+      await page.waitForURL('**/profil')
+      await lade(page, null)
+      await page.goBack()
+      await page.waitForURL('**/mehr')
+      await lade(page, null)
+    }
+    // Ohne gerollte alte Seite wäre «oben» kein Beleg.
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
+    await expect.poll(() => page.evaluate(() => scrollY), 'alte Seite ist gerollt').toBeGreaterThan(50)
+    await zumProfil.evaluate((e: HTMLElement) => e.focus({ preventScroll: true }))
+    await page.keyboard.press('Enter')
+    await page.waitForURL('**/profil')
+    await lade(page, null)
+    merke('rollposition', await page.evaluate(() => ({ scrollY, h1: document.querySelector('h1')?.getBoundingClientRect().top })))
+    expect(await page.evaluate(() => scrollY)).toBeLessThan(50)
+  })
 
 test('Textvergrösserung 200 %: Name der Trainingseinheit bleibt sichtbar', async ({ page }) => {
   test.fail((page.viewportSize()?.width ?? 0) < 700, 'Mangel A14-6: bei Schriftgrösse 200 % ist der Name der Einheit 0 px breit')

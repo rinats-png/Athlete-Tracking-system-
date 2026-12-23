@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import * as Ch from '../src/domain/change'
 import { studentT975, studentT975At } from '../src/domain/studentT'
 import { assessPerformance, publishedErrorFor } from '../src/domain/performanceAssessment'
+import { PUBLISHED_ERRORS } from '../src/data/measurementError'
 import { bandScale, outwardBand, projectForm, projectableTests } from '../src/domain/formProjection'
 import * as An from '../src/domain/analytics'
 import { groupStats, leadingMethod } from '../src/domain/groupStats'
@@ -182,6 +183,9 @@ function res(testSlug: string, score: number | null, day: number, extra: Partial
     ...extra,
   } as unknown as StoredResult
 }
+/** Literaturwerte, als erfasste die App Verfahren und Ausführung; die Bedingungen selbst prüft messfehler-verfahren.spec.ts. */
+const CAPTURED_ERRORS = PUBLISHED_ERRORS.map((e) => ({ ...e, procedure: { ...e.procedure, variant: {} } }))
+const measuredBy = (method: string) => ({ protocol: { version: null, method, tester: '', deviation: '', abortReason: '', invalidAttempts: [] } }) as unknown as Partial<StoredResult>
 const ctxEq = (equipment: string) => ({ context: { surface: '', temperatureC: null, timeOfDay: null, equipment, trainingStatus: '' } }) as Partial<StoredResult>
 const lowerIsBetter = (slug: string) => TEST_CATALOG.find((x) => x.slug === slug)!.direction === 'lower_is_better'
 /** Reihe mit Raster des Tests. */
@@ -479,9 +483,9 @@ test.describe('Veränderungsregel', () => {
 
 test.describe('Leistungsbewertung', () => {
   test('A-17 passender Literaturwert: Gruppe und Eingewöhnung', () => {
-    const result = res('ift_30_15', 19, 30, { ageYears: null })
+    const result = res('ift_30_15', 19, 30, { ageYears: null, ...measuredBy('audio_protocol') })
     const fits = (age: number, sex: 'male' | 'female', d: string[], earlier: number) =>
-      publishedErrorFor(result, { sex, birthDate: `${2025 - age}-01-01`, disciplineIds: d }, earlier)
+      publishedErrorFor(result, { sex, birthDate: `${2025 - age}-01-01`, disciplineIds: d }, Array.from({ length: earlier }, (_, i) => res('ift_30_15', 18, i * 7, measuredBy('audio_protocol'))), CAPTURED_ERRORS)
     result.sex = null as never
     for (let age = 10; age <= 30; age++) {
       for (const sex of ['male', 'female'] as const) {
@@ -1879,8 +1883,8 @@ test.describe('Vergleichsliste der Bewertung', () => {
       const k = 1 + Math.floor(r() * 6)
       const step = ift ? 0.5 : 1
       const v = series(r, k + 1, ift ? 19 : 60, ift ? 0.8 : 6, step)
-      const list = v.map((x, d) => res(ift ? 'ift_30_15' : 'burpee_test_3min', x, d * 7, { ageYears: 19 }))
-      const a = assessPerformance(list, list[k], { context: male(['football'], 'elite') })
+      const list = v.map((x, d) => res(ift ? 'ift_30_15' : 'burpee_test_3min', x, d * 7, { ageYears: 19, ...measuredBy(ift ? 'audio_protocol' : 'rep_count') }))
+      const a = assessPerformance(list, list[k], { published: CAPTURED_ERRORS, context: male(['football'], 'elite') })
       const earlier = v.slice(0, -1)
       const base = k >= 4 ? avg(earlier.slice(-4)) : earlier[k - 1]
       const count = k >= 4 ? 4 : 1

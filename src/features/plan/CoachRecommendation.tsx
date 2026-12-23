@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { coachRecommendation, type PlanRecommendation, type Reason } from '@/domain/coachRecommend'
+import { coachRecommendation, shownWarnings, type PlanRecommendation, type Reason } from '@/domain/coachRecommend'
 import type { GateResult } from '@/domain/planGate'
 import type { RequirementGap } from '@/domain/requirementGap'
 import type { PlanMode } from '@/domain/planMode'
@@ -77,6 +77,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
           )}
         </>
       )}
+      {!main && shownWarnings(rec, false, result.status).map((w, i) => <p key={i} data-code={w.code} className="mt-1 text-[12px] text-ink-secondary">{reasonText(w)}</p>)}
       <p className="mt-2 text-[12px]" data-testid={main ? 'coach-review' : undefined} data-reviewed={rec.reviewed}>
         {rec.reviewed ? t('coachRec.reviewed') : t('coachRec.unreviewed', { n: rec.unreviewedRules, total: rec.totalRules })}
       </p>
@@ -110,10 +111,18 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
           {card(result.best, true)}
           {result.alternatives.length > 0 && <p className="border-t border-line px-4 pt-3 label-tag">{t('coachRec.alternatives')}</p>}
           {result.alternatives.map((a) => card(a, false))}
-          <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('coachRec.noAuto')}</p>
         </>
       ) : (
-        <p className="border-t border-line px-4 py-3 text-[13px]" data-testid="coach-blocked">{t(`coachRec.status.${result.status}`)}</p>
+        <>
+          <p className="border-t border-line px-4 py-3 text-[13px]" data-testid="coach-blocked">{t(`coachRec.status.${result.status}`)}</p>
+          {result.alternatives.map((a) => card(a, false))}
+        </>
+      )}
+      {(result.best || result.alternatives.length > 0) && (
+        <div className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">
+          <p>{t('coachRec.noAuto')}</p>
+          <p className="mt-1" data-testid="coach-rule-note">{t('coachRec.ruleNote')}</p>
+        </div>
       )}
     </Panel>
   )

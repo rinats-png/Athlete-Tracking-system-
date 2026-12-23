@@ -153,7 +153,8 @@
     "scoring": "Scoring and evaluation",
     "scoringNote": "The app classifies a result only where a sourced reference is stored.",
     "figure": "Sketch",
-    "imageAlt": "Illustration for the test: {{name}}"
+    "imageAlt": "Illustration for the test: {{name}}",
+    "houseRule": "KYDON rule, not scientifically reviewed: KYDON sets warm-up, warm-up sets, rests and retest intervals."
   },
   "compare": {
     "title": "Athlete comparison",
@@ -1221,7 +1222,7 @@
     "age": {
       "title": "From eighteen",
       "subtitle": "The health layer unlocks at {{age}}",
-      "tooYoung": "This data falls under the special categories of Art. 9 GDPR. For minors, guardians would have to consent — a question this app would rather avoid than half-answer. From {{age}} the section is open.",
+      "tooYoung": "This data falls under the special categories of Art. 9 GDPR. For minors, guardians would have to consent — a question this app would rather avoid than half-answer. From {{age}} the section is open. KYDON rule, not scientifically reviewed: KYDON set the limit of {{age}} years.",
       "noBirthDate": "Without a date of birth in your profile the section stays closed: an unknown age is not a reached age."
     },
     "consent": {
@@ -1694,7 +1695,7 @@
     "doneWhy": "Acknowledged hints whose finding still stands. After the rest period they are re-evaluated.",
     "suppressed_one": "{{count}} hidden hint is currently paused.",
     "suppressed_other": "{{count}} hidden hints are currently paused.",
-    "noAdvice": "A hint is a reason to take a look, not an instruction and not a diagnosis. Whether and what should change is decided by a person.",
+    "noAdvice": "A hint is a reason to take a look, not an instruction and not a diagnosis. Whether and what should change is decided by a person. KYDON rule, not scientifically tested: KYDON chose how many values and days it takes before a hint appears. No hint does not mean all clear.",
     "summaryTitle_one": "{{count}} hint",
     "summaryTitle_other": "{{count}} hints",
     "summaryNew_one": "{{count}} of them new",
@@ -1793,7 +1794,7 @@
       },
       "measurement_quality_low": {
         "title": "Measurements with a caveat",
-        "body": "{{count}} of {{total}} recent measurements are not fully valid, for instance because a maximal test was not taken to exhaustion. The values remain; they just carry less weight."
+        "body": "{{count}} of {{total}} recent measurements are not fully valid, for instance because a maximal test was possibly not taken to exhaustion. The values remain; they just carry less weight."
       },
       "benchmark_gap": {
         "title": "{{subject}} is below your other axes",
@@ -1831,7 +1832,7 @@
       },
       "data_incomplete": {
         "title": "Diary incomplete",
-        "body": "{{pct}} % of the last 14 days are recorded. Below half, trends are hard to read."
+        "body": "KYDON rule, not scientifically reviewed: Below half, KYDON points out gaps in the diary. {{pct}} % of the last 14 days are recorded."
       },
       "decision_review_due": {
         "title": "Review decision",
@@ -1859,15 +1860,15 @@
       },
       "fueling_below_plan": {
         "title": "Intake in long sessions below the range",
-        "body": "{{count}} sessions in the last two weeks were below the published range for their duration (most recently {{perHour}} g/h). A reason to look at fuelling — not a finding."
+        "body": "{{count}} sessions in the last two weeks were below the range for their duration (above 2.5 hours the lower limit is set by KYDON) (most recently {{perHour}} g/h). A reason to look at fuelling — not a finding. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
       },
       "gi_issue_pattern": {
         "title": "Repeated gastrointestinal symptoms",
-        "body": "{{count}} sessions in the last two weeks with marked symptoms. A reason to look at fuelling and timing — if symptoms persist, have them checked by a doctor."
+        "body": "{{count}} sessions in the last two weeks with marked symptoms. A reason to look at fuelling and timing — if symptoms persist, have them checked by a doctor. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
       },
       "weight_rate_outside_target": {
         "title": "Weight outside your band for two weeks",
-        "body": "This week {{rate}} %, the week before {{previous}} %; your band is {{min}} to {{max}} % per week."
+        "body": "This week {{rate}} %, the week before {{previous}} %; your band is {{min}} to {{max}} % per week. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
       }
     }
   },
@@ -1937,7 +1938,9 @@
     "noAnswers": "No question answered yet.",
     "save": "Apply",
     "skip": "Skip",
-    "disclaimer": "All entries are self-assessments on one day, not measurements. Readiness is the unweighted mean of the questions answered — a weighting could not be justified. KYDON derives no training clearance and no health assessment from this."
+    "disclaimer": "All entries are self-assessments on one day, not measurements. Readiness is the unweighted mean of the questions answered — a weighting could not be justified. KYDON derives no training clearance and no health assessment from this.",
+    "sleepRule": "KYDON rule, not scientifically reviewed: For this single night, under 6 h counts as “unfavourable”, 7 h or more as “favourable”.",
+    "sleepRuleMinor": "KYDON rule, not scientifically reviewed: For this single night, under 8 h (up to age 12, under 9 h) counts as “unfavourable”. The US agency CDC uses these hour limits for usual sleep."
   },
   "load": {
     "gaps": "Data is missing in {{weeks}} of the last 4 weeks (missing days: {{days}}; most recently {{list}}). A rest day is an entry without a session with at least one value; you can add it later in the diary. Days before your first session and days with training or activity but no session count as unknown. If there was training or activity on a day, enter the session.",
@@ -2082,7 +2085,10 @@
       "noWeight": "No range without body mass — enter your weight in the diary.",
       "noDiary": "Without a diary entry in the last seven days, the load is unknown.",
       "eaten": "Eaten today: {{value}} g",
-      "source": "Ranges per kg body mass after Thomas, Erdman & Burke (2016, ACSM position stand) and Burke et al. (2011); protein: Morton et al. (2018): carbohydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg by level, protein 1.6–2.2 g/kg. The level from training minutes is a KYDON setting. A yardstick, not a target — what you eat is your decision."
+      "source": "Ranges per kg body mass after Thomas, Erdman & Burke (2016, ACSM position stand) and Burke et al. (2011): carbohydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg by level. The level from training minutes is a KYDON setting. A yardstick, not a target — what you eat is your decision.",
+      "proteinSource": "Protein: range set by KYDON, based on Morton et al. (2018, strength training). The International Society of Sports Nutrition gives 1.4–2.0 g/kg for most people who exercise (Jäger et al. 2017, CC BY 4.0).",
+      "proteinRule": "KYDON rule, not scientifically reviewed: Protein 1.6–2.2 g/kg applies here to all sports alike. The research behind it concerns strength training in adults.",
+      "proteinMinor": "KYDON rule, not scientifically reviewed: Under 18, or without a date of birth in the profile, KYDON shows no protein range. Ask a nutrition professional about this."
     },
     "band": {
       "none": "under 45 min: no intake needed",
@@ -2128,8 +2134,8 @@
       "title": "Rule for your discipline",
       "noDiscipline": "No discipline selected",
       "noDisciplineBody": "Pick your discipline in the profile and KYDON shows the matching rule.",
-      "none": "There is no sourced rule for this discipline yet. KYDON does not derive one — until then the range by training load applies.",
-      "scope": "A yardstick based on consensus papers, not an individual target and not nutrition advice. For weight classes, weight loss or signs of low energy availability the decision belongs with sports medicine and qualified nutrition professionals; KYDON calculates nothing on this (IOC REDs consensus 2023).",
+      "none": "There is no rule for this discipline yet. KYDON does not derive one — until then the range by training load applies.",
+      "scope": "A rough yardstick, not an individual target and not nutrition advice. For weight classes, weight loss or signs of low energy availability the decision belongs with sports medicine and qualified nutrition professionals; KYDON calculates nothing on this (IOC REDs consensus 2023).",
       "carbsHow": "Within the range the day follows the load: easy days low, hard days and the days before competition high.",
       "hyponatremia": "Do not drink more than needed: gaining body mass during a long session is a warning sign, not a goal.",
       "version": "Rule version {{version}}, reviewed {{date}}",
@@ -2137,7 +2143,7 @@
         "none_in_race": "Usually not needed during the race itself; what comes before matters more.",
         "g30_60": "During competition 30–60 g carbohydrate per hour, depending on duration and tolerance.",
         "g30_90": "During competition 30–60 g per hour, from about 2.5 hours up to about 90 g per hour with several carbohydrate types.",
-        "g60_90": "During competition up to about 90 g carbohydrate per hour, with several carbohydrate types and rehearsed beforehand.",
+        "g60_90": "During competition, only above 2.5 hours up to about 90 g carbohydrate per hour, with several carbohydrate types and rehearsed beforehand; for 1 to 2.5 hours 30–60 g.",
         "advanced": "90–120 g per hour only after gut training and never as a default; the evidence for it is clearly weaker.",
         "between_bouts": "Usually nothing during the bout; between bouts small, easily digestible carbohydrate and fluid, as tolerated.",
         "breaks": "In breaks, timeouts and at half-time small amounts of carbohydrate and fluid, as tolerated."
@@ -2173,7 +2179,8 @@
           "secondary_verified": "Checked via secondary source",
           "not_reverified": "Not yet checked against primary text"
         }
-      }
+      },
+      "houseBand": "KYDON rule, not scientifically reviewed: KYDON set this range for your sport. Hard days can call for more."
     },
     "plan": {
       "title": "Plan for a session",
@@ -2201,7 +2208,9 @@
       "proteinMeal": "Protein per meal (0.3 g/kg)",
       "rehydrate": "Replacing the measured loss (125–150 %), over several hours",
       "note": "A range from consensus papers, not a target. Not guidance for weight classes or weight loss.",
-      "duringBouts": "No intake during the bout itself, usually — see tournament day below."
+      "duringBouts": "No intake during the bout itself, usually — see tournament day below.",
+      "basis": "Source: Thomas, Erdman & Burke 2016. Check status: AI reading of the Dietitians of Canada version, not approved by a specialist.",
+      "kydonFloor": "The lower limit of 30 g above 2.5 hours is set by KYDON; the source gives none there."
     },
     "profile": {
       "title": "Your values",
@@ -2213,9 +2222,9 @@
       "gut": "Gut limit",
       "tolerated": "Tolerated up to {{value}} g/h",
       "trouble": "Symptoms from {{value}} g/h",
-      "gutN": "From {{n}} sessions of 45 minutes or more with intake and symptom rating.",
+      "gutN": "From {{n}} sessions of 45 minutes or more with intake and symptom rating. KYDON rule, not scientifically reviewed: Only mild symptoms at most (0 or 1 of 3) count as tolerated.",
       "feel": "Energy by intake",
-      "feelWithin": "within range: {{mean}} of 5 ({{n}} sessions)",
+      "feelWithin": "within or above range: {{mean}} of 5 ({{n}} sessions)",
       "feelBelow": "below: {{mean}} of 5 ({{n}} sessions)",
       "feelNote": "Descriptive: two groups with a mean, not proof of a cause.",
       "source": "Self-report and measurements from your diary. Sweat rate after Sawka et al. (2007), gut course after Costa et al. (2017)."
@@ -2290,7 +2299,7 @@
         "small": "Short break (10–29 minutes): small, easily digestible carbohydrate and fluid.",
         "snack": "Longer break (30 minutes or more): a small snack with carbohydrate, little fat and fibre, plus fluid."
       },
-      "evidence": "The amounts are transferred from endurance studies (30–60 g per hour, scaled to the break) — evidence low. The combat-sport sources only say “small and easily digestible”.",
+      "evidence": "The amounts are transferred from endurance studies (30–60 g per hour, scaled to the break) — evidence low. The combat-sport sources only say “small and easily digestible”. KYDON rule, not scientifically reviewed: KYDON set the limits of 10 and 30 minutes.",
       "scope": "Only food and fluid between bouts. Nothing on weigh-in, weight or the time after."
     },
     "weightClass": {
@@ -2728,7 +2737,7 @@
         "evidenced": "Backed by your data",
         "hint": "A hint, not a diagnosis"
       },
-      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning.",
+      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning. It also needs two completed weeks of data; the comparison is with the average of up to four weeks before.",
       "period": "Period",
       "sourceNote": "All values are calculated from your imported sessions on this device.",
       "form": {
@@ -2747,7 +2756,7 @@
         "fitness": "Fitness",
         "fatigue": "Fatigue",
         "ramp": "7-day change",
-        "note": "Form = fitness minus fatigue (Banister, 42 and 7 days). Load is duration times heart-rate fraction squared.",
+        "note": "Form = fitness minus fatigue (Banister, 42 and 7 days). Load is duration times heart-rate fraction squared. KYDON rule, not scientifically tested: KYDON chose the limits of these words itself. “Fresh” only means less load than before and is not a clearance.",
         "estimated": "For {{n}} sessions without heart rate the load is estimated."
       },
       "year": {
@@ -2763,23 +2772,24 @@
         "title": "Weekly volume",
         "sub": "Kilometres per week and weeks with at least three runs",
         "noGoal": "No weekly goal can be derived yet",
-        "ringsAlt": "This week {{week}} percent of the distance goal, {{hits}} of 6 weeks with at least three runs",
+        "ringsAlt": "This week {{week}} percent of the distance target; weeks with at least three runs: {{hits}} of {{weeks}}",
         "ringWeek": "This week",
-        "ringConsistency": "Last 6 weeks with 3+ runs",
+        "ringConsistency": "Recent weeks with 3+ runs",
         "derived": "The goal is derived from your recent weeks, not preset.",
         "w12": "12 weeks",
         "w26": "26 weeks",
         "w52": "52 weeks",
         "barsAlt": "Weekly kilometres, this week {{km}} km",
         "goalLine": "Weekly goal {{km}} km",
-        "active": "Active days"
+        "active": "Active days",
+        "ringsAltNoGoal": "Weeks with at least three runs: {{hits}} of {{weeks}}"
       },
       "pred": {
         "title": "Race forecast",
         "sub": "From your strongest run: VDOT {{vdot}} ({{km}} km on {{date}})",
         "half": "Half marathon",
         "marathon": "Marathon",
-        "easy": "Easy pace: {{fast}} to {{slow}} per km",
+        "easy": "KYDON rule, not scientifically tested: easy here means no faster than {{fast}} per km. If it does not feel easy, run slower.",
         "target": "Target distance",
         "outlook": {
           "ambitious": "Ambitious",
@@ -2824,7 +2834,7 @@
       },
       "shoes": {
         "title": "Shoes",
-        "sub": "Kilometres per pair — the line marks 700 km"
+        "sub": "Kilometres per pair. KYDON rule, not scientifically tested: highlighted in colour from 600 km."
       },
       "data": {
         "title": "Data and assumptions",
@@ -2834,7 +2844,7 @@
         "noHr": "Sessions without heart rate",
         "assumed": "assumed",
         "none": "not derivable",
-        "formula": "Formulas: VDOT after Daniels and Gilbert, race times after Riegel, form after Banister. Threshold heart rate, load without heart rate and run classification are own, provisional assumptions."
+        "formula": "Formulas: VDOT after Daniels and Gilbert, race times after Riegel, form after Banister. Threshold heart rate, load without heart rate and run classification are own, provisional assumptions. KYDON rule, not scientifically tested: without your own resting heart rate in the profile, KYDON calculates with 50 beats. This changes load and form curve."
       },
       "weather": {
         "title": "Weather on race day (optional)",
@@ -2888,7 +2898,8 @@
       "steady": {
         "lead": "Right now",
         "accent": "no note",
-        "text": "You ran at least three times in {{hits}} of the last 6 completed weeks. No note is not an all-clear."
+        "text": "Completed weeks with at least three runs: {{hits}} of {{weeks}}. No hint does not mean all clear.",
+        "textNoWeek": "No completed week of data yet. No note is not an all-clear."
       },
       "num": {
         "easyAboveZ3": "above zone 2",
@@ -2927,7 +2938,7 @@
       },
       "consistency": {
         "title": "Consistency",
-        "text": "{{hits}} of 6 weeks with at least three runs."
+        "text": "Weeks with at least three runs: {{hits}} of {{weeks}}."
       },
       "habit": {
         "title": "Early-run share",
@@ -2935,7 +2946,7 @@
       },
       "gear": {
         "title": "Shoe in use",
-        "text": "{{name}} has {{km}} km. From about 600 to 800 km it is worth checking its condition."
+        "text": "{{name}} has {{km}} recorded km. KYDON rule, not scientifically tested: from 600 km it is worth checking their condition. The number alone is no reason for new shoes."
       }
     },
     "fileError": {
@@ -3436,7 +3447,7 @@
       "text": "At the end of week {{week}} you measure again: {{tests}}.",
       "none": "Without sessions there is no measurement at the end of the block."
     },
-    "budget": "High intensity: {{used}} of {{max}} sessions per week (hard rounds count).",
+    "budget": "KYDON rule, not scientifically reviewed: KYDON only plans up to {{max}} hard sessions per week. With your hard rounds that makes {{used}}.",
     "note": "This plan is a suggestion from stored rules and not medical or therapeutic advice. The coach changes and decides.",
     "hint": {
       "title": "About the evidence",
@@ -3450,7 +3461,12 @@
       "toBlock": "To the active block",
       "pauses": "Your current plan will be paused. You will find it under “Paused plans” and can resume it there."
     },
-    "supervision": "KYDON rule, not scientifically reviewed: Under 18, train only with qualified supervision and clean technique. No maximal attempts on your own."
+    "supervision": "KYDON rule, not scientifically reviewed: Under 18, train only with qualified supervision and clean technique. No maximal attempts on your own.",
+    "rules": {
+      "vo2_4x4": {
+        "limit3": "KYDON rule, not scientifically reviewed: only one session per week and only after one year of training. The evidence rating applies to the study programme, not to this lower frequency."
+      }
+    }
   },
   "block": {
     "eyebrow": "Block",
@@ -3624,7 +3640,7 @@
     "openDose": "Open: no sourced dose, the session only names the intent",
     "unknown": "This template does not exist.",
     "structure": "Structure",
-    "structureNote": "Numbers appear only where a rule in the registry gives them. Everything else is up to you or your coach.",
+    "structureNote": "KYDON rule, not scientifically reviewed: block length, starting weeks and frequency of open sessions. You or your coach set the dose.",
     "fit": {
       "cta": "Adjust and adopt",
       "title": "Adjust plan",
@@ -3686,15 +3702,15 @@
       },
       "grappling_return": {
         "name": "Return after a break grappling",
-        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose."
+        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose. After injury or illness, get medical clearance first."
       },
       "striking_return": {
         "name": "Return after a break striking",
-        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose."
+        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose. After injury or illness, get medical clearance first."
       },
       "hybrid_return": {
         "name": "Return after a break hybrid",
-        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose."
+        "sum": "Four weeks back into training: recovery first, then base and strength. Structure only, no sourced dose. After injury or illness, get medical clearance first."
       }
     }
   },
@@ -3794,7 +3810,7 @@
     "singleNote": "Applies to this one date only; other weeks stay as they are.",
     "warn": {
       "key_adjacent": "A hard session is already on the day before or after — plan back-to-back hard days on purpose.",
-      "event_close": "Close to the competition — hard sessions right before cost freshness.",
+      "event_close": "Close to the competition: plan this session deliberately.",
       "crowded": "There are already two sessions on this day.",
       "outside_block": "The day lies outside the block; weekly check and report still count the session."
     },
@@ -3836,7 +3852,8 @@
       "update": "Update calendar",
       "done": "File created. Open it now so your calendar takes over the events – on a later export it replaces existing events instead of duplicating them.",
       "cancelled": "Included as cancelled: {{count}}."
-    }
+    },
+    "warnNote": "KYDON rule, not scientifically reviewed: these notes are meant to draw your attention. They block nothing and clear nothing."
   },
   "own": {
     "title": "Create your own plan",
@@ -3960,7 +3977,7 @@
     "intent": "Intent: {{intent}}",
     "template": "From the template “{{name}}”.",
     "rule": "The dose comes from the rule “{{rule}}” (version {{version}}). KYDON did not change it.",
-    "day": "The day follows the planning rules: at most one session per day, no high-intensity session next to hard rounds, at most three high-intensity sessions per week. These are the app’s rules, not study values.",
+    "day": "KYDON rule, not scientifically reviewed: at most one session per day, no high-intensity session next to hard rounds, at most three high-intensity efforts per week. If a rule states no frequency, KYDON plans one session per week.",
     "own": "You created this session yourself. It is your decision and not backed by studies.",
     "open": "This session only names the intent. No sourced dose exists for it, so there are no numbers here.",
     "retest": "Measured at the end of the block: {{test}}",
@@ -4206,7 +4223,12 @@
       "high_velocity": "High velocity",
       "high_contact_plyometric": "High jump contacts",
       "high_technical_complexity": "Technically demanding",
-      "avoid_forced_rom": "No forced range"
+      "avoid_forced_rom": "No forced range",
+      "head_contact_fall": "Fall risk",
+      "cervical_load": "Neck",
+      "fall_from_height": "Height",
+      "pregnancy": "Pregnancy",
+      "partner_contact": "Partner"
     },
     "caution": {
       "knee_load": "Knee: with knee complaints, check depth and load or choose a variation.",
@@ -4219,7 +4241,12 @@
       "high_velocity": "High velocity: only when rested and with clean technique.",
       "high_contact_plyometric": "Many jump contacts: limit total contacts, keep landings clean.",
       "high_technical_complexity": "Technically demanding: technique before load, best learned with a coach.",
-      "avoid_forced_rom": "No forced range: only as far as it goes without pain."
+      "avoid_forced_rom": "No forced range: only as far as it goes without pain.",
+      "pregnancy": "During pregnancy: check exercises with a risk of falling or impact, and exercises lying on your back or front, with a doctor or midwife first.",
+      "partner_contact": "Partner: agree on a stop signal beforehand and avoid collisions and hits. After a head or neck injury, get medical clearance first.",
+      "head_contact_fall": "Fall risk: you can lose your balance. Choose a clear, non-slip area with nothing hard in the direction of a fall.",
+      "cervical_load": "Neck: the cervical spine can take load. Do not let your head hit or bear your weight; stop with pain, dizziness or tingling. After a head or neck injury, get medical clearance first.",
+      "fall_from_height": "Height: a fall from a box, bar or parallel bars is possible. Check that it stands firmly, keep the landing area clear, and only go as high as you can safely get down."
     },
     "param": {
       "added_load_optional": "Added load (optional)",
@@ -4286,7 +4313,9 @@
       "handball": "Handball: a shoulder programme in the warm-up helped elite teams a little; a second study in amateurs found no difference.",
       "wrestling": "Wrestling: in 20 juniors, extra trunk training improved bridging and the overhead throw. The study is small.",
       "running": "Running: beginners had fewer leg injuries with supervised hip and trunk training than with stretching. Without supervision this is open."
-    }
+    },
+    "safetyTitle": "Safety note",
+    "safetyRule": "KYDON rule, not scientifically reviewed."
   },
   "fuelPlan": {
     "title": "Planned today",
@@ -4427,7 +4456,7 @@
       "too_early": "A suggestion based on your feedback comes no earlier than 3 days after the start.",
       "too_few": "Not enough feedback yet ({{n}} of at least 2 in the last 14 days).",
       "fits": "Your feedback ({{n}}) says: about right. No suggestion needed.",
-      "too_easy": "Your feedback ({{n}}) says: rather easy. Suggestion: a little harder.",
+      "too_easy": "Your feedback ({{n}}) says: rather easy. Whether to change anything is up to you or your coach.",
       "too_hard": "Your feedback ({{n}}) says: rather hard. Suggestion: a little easier.",
       "pain": "You reported pain. Increases are locked; suggestion: a little easier. If complaints persist, see a doctor.",
       "too_easy_held": "Your feedback ({{n}}) says: rather easy. KYDON does not suggest an increase here."
@@ -4506,7 +4535,8 @@
     "progression": {
       "title": "Preview · unreviewed: 2-for-2 rule met",
       "why": "In your last {{n}} sessions your final set was at least {{over}} reps above the target ({{target}}): {{reps}}. This is not a recommendation: whether and how much to add is your call, and only with clean technique.",
-      "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Applied in studies, but its effect has not been tested. Not yet reviewed by an expert."
+      "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Applied in studies, but its effect has not been tested. Not yet reviewed by an expert.",
+      "short": "Not a recommendation: whether to add load is your call, and only with clean technique."
     },
     "superset": "Superset {{letter}}",
     "gear": "What do you have here?",
@@ -5506,8 +5536,10 @@
       "gate_closed": "KYDON recommends a plan only after the assessment gate is passed.",
       "tests_missing": "For a recommendation, each required test needs a measurement within its maximum age.",
       "no_plan": "The library has no matching plan for your sport yet.",
-      "unreviewed_hidden": "Matching plans exist, but their rules have not been reviewed yet. They will appear after review."
-    }
+      "unreviewed_hidden": "Matching plans exist, but their rules have not been reviewed yet. They will appear after review.",
+      "only_advanced": "The matching plans are for advanced athletes only. KYDON does not recommend any of them to you."
+    },
+    "ruleNote": "KYDON rule, not scientifically reviewed: the selection follows our own settings, for example competition phase from 12 weeks before the date. With less than one year of training, no advanced plan is ranked first."
   },
   "coachMaxAge": {
     "title": "Maximum age of measurements",
@@ -6654,6 +6686,17 @@
     "action": "Rest times and effort targets may be missing too. An earlier saving error caused this. Nothing was deleted. Create the plan again from the library."
   },
   "development": {
+    "literatureMissing": "A published measurement error exists for this test. It does not apply here yet because these details are missing: {{list}}. Once there are enough measurements of your own, your own variation counts.",
+    "literatureGap": {
+      "method": "measurement method",
+      "variant": "execution",
+      "attempts": "number of valid attempts, best one counts",
+      "equipment": "device",
+      "age": "age",
+      "sex": "sex",
+      "level": "performance level",
+      "discipline": "sport"
+    },
     "title": "Your development",
     "count_one": "{{count}} comparable measurement.",
     "count_other": "{{count}} comparable measurements.",
@@ -6705,6 +6748,7 @@
     "literature": {
       "burpee_tai_2022": "Value from the literature: 20 women and men competing at national level, 23 years old on average, after familiarisation.",
       "ift_cheng_2025": "Value from the literature: 20 male university football players, 19.5 years old on average (pilot study).",
+      "reach_chiwaridzo_2021": "Value from the literature: 41 male school rugby players (U19), 17.5 years old on average, after familiarisation. Not reviewed by a human expert.",
       "caution": "A small group: your limit may differ."
     },
     "noCause": "The measurement does not say why the value changed.",
@@ -6924,7 +6968,7 @@
       "measure_missing_axis": "{{dimension}} has not been measured. While this axis is missing, the profile is a fragment.",
       "retest_stale": "The last measurement is {{days}} days old. It no longer necessarily describes where you stand today.",
       "deepen_axis": "{{dimension}} rests on a single measurement. A second value shows whether the first was the rule or the outlier.",
-      "improve_data_quality": "{{count}} of {{total}} measurements read only with caveats — usually body weight is missing or the test was not taken to maximum.",
+      "improve_data_quality": "{{count}} of {{total}} measurements read only with caveats — usually body weight is missing or the test was possibly not taken to maximum.",
       "address_limiter": "{{dimension}} sits {{gap}} points below your other axes, based on {{measurements}} measurements. KYDON measures and contextualises; what you conclude for your training is up to you or your coach."
     }
   },
@@ -7037,7 +7081,7 @@
     "significant_improvement": "Improvement beyond your usual variation: {{change}}",
     "significant_regression": "Decline beyond your usual variation: {{change}}",
     "insufficient_data": "First measurement of this test",
-    "submaximal_effort": "Not taken to maximum (RPE {{rpe}})",
+    "submaximal_effort": "KYDON rule, not scientifically reviewed: RPE {{rpe}} is below 8, possibly not taken to maximum.",
     "missing_context": "Details incomplete",
     "outlier": "Unusual value — please verify the measurement",
     "efficiency_gain": "{{change}} more output at {{rpeDelta}} points lower perceived effort",
@@ -7297,7 +7341,7 @@
       "note": "The ratio is common; which change is detectable comes from your own scatter (the same threshold as for typical error), never smaller than one reading step of the two measurements. A published measurement error per test is missing."
     },
     "fuel_sport_carbs_g_per_kg": {
-      "formula": "Carbohydrate per day by discipline. Endurance: running 5–10 km 5–8, marathon/ultra 6–10, cycling 5–12, swimming 5–8, short triathlon 5–10, long 6–12, rowing 5–8 g per kg. Combat sports, fencing and team sports have their own ranges in the rules",
+      "formula": "Carbohydrate per day by discipline. Endurance: running 5–10 km 5–8, marathon/ultra 6–10, cycling 5–12, swimming 5–8, short triathlon 5–10, long 6–12, rowing 5–8 g per kg. Combat sports, fencing and team sports have their own ranges in the rules (KYDON rule, not scientifically reviewed)",
       "note": "Working ranges of the Master Specification Fuel Management v2.0, transferred from the consensus papers to the discipline and not checked against the primary text. Each rule carries its evidence record; without a rule the app shows nothing."
     },
     "load_monotony": {
@@ -7354,5 +7398,8 @@
         "unknown_error": "It cannot be said yet whether the change since your first measurement is more than variation."
       }
     }
+  },
+  "competition": {
+    "houseRule": "KYDON rule, not scientifically reviewed: The test dates 12, 6 and 2 weeks before the competition are a suggestion."
   }
 }

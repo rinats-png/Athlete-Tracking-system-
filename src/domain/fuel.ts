@@ -29,14 +29,15 @@ export function fuelRuleFor(disciplineId: string | null): FuelRuleMatch | null {
 export interface SportDailyNeed {
   carbsPerKg: [number, number]
   carbsG: [number, number]
-  proteinG: [number, number]
+  /** Null unter 18 (KYDON-Regel, nicht wissenschaftlich geprüft). */
+  proteinG: [number, number] | null
 }
 
 /** Tagesspanne der Disziplin in Gramm. Null ohne Körpermasse. */
-export function sportDailyNeed(rule: FuelRule, weightKg: number | null): SportDailyNeed | null {
+export function sportDailyNeed(rule: FuelRule, weightKg: number | null, minor = false): SportDailyNeed | null {
   if (weightKg == null || weightKg <= 0) return null
   const g = (band: [number, number]): [number, number] => [Math.round(band[0] * weightKg), Math.round(band[1] * weightKg)]
-  return { carbsPerKg: rule.carbsPerKg, carbsG: g(rule.carbsPerKg), proteinG: g(PROTEIN_BAND) }
+  return { carbsPerKg: rule.carbsPerKg, carbsG: g(rule.carbsPerKg), proteinG: minor ? null : g(PROTEIN_BAND) }
 }
 
 /** Das Abzeichen verspricht nie mehr als die Regel selbst belegt: es gilt die schwächere Angabe. */

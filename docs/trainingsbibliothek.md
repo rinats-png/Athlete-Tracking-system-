@@ -55,10 +55,11 @@ danach im Service-Worker-Cache: offline nutzbar.
 **Woher ±10/20/30 kommt.** Nicht aus einer Studie: aus dem Produktkonzept
 (KYDON Trainingsplan-Gesamtmaster v3, Abschnitt E «±10/20/30 %», §10.4
 «Manuelle Änderung», §11 «Adaptive Review»: Skala 1–5, frühester Review nach
-3 Tagen, «Änderungswunsch, kein Multiplikator»). Die App weicht davon bei der
-Dauer ab: Ausdauerteile und reine Dauer-Einheiten ändern sich um die
-Prozentzahl. Welche Stellgröße sich bewegt,
-ist eine Produktfestlegung von KYDON (`adaptation.ts`). Die Mechanik ist damit
+3 Tagen, «Änderungswunsch, kein Multiplikator»). Welche Stellgröße sich bewegt,
+ist eine Produktfestlegung von KYDON (`adaptation.ts`); Ausdauerteile und reine
+Dauer-Einheiten ändern sich um die Prozentzahl, anders als im Konzept. Aus
+leichten Rückmeldungen schlägt KYDON keine Steigerung mehr vor (nur
+Rücknahmen). Die Mechanik ist damit
 **keine Trainingsregel mit Quelle** im Sinne von Regel 11; sie dosiert nie
 selbst, sondern bleibt in Grenzen, die anderswo herkommen. So steht es auch im
 Bildschirm: «Eigene Grenzen, keine geprüfte Regel».
