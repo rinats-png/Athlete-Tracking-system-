@@ -12,7 +12,7 @@ import { dayTrigger, type SeriesVersion } from './tagesAusloeser'
  */
 const A = '00000000-0000-4000-8000-00000000000a'
 const B = '00000000-0000-4000-8000-00000000000b'
-const MIGRATIONEN = ['20260921120000_athlete_series.sql', '20261011100000_document_tombstones.sql', '20261013100000_sensitive_consents.sql', '20261222100000_sync_revisions.sql', '20261223100000_series_day_lists.sql']
+const MIGRATIONEN = ['20260921120000_athlete_series.sql', '20261011100000_document_tombstones.sql', '20261013100000_sensitive_consents.sql', '20261222100000_sync_revisions.sql', '20261222130000_consent_cleared.sql', '20261223100000_series_day_lists.sql']
 const TAG = '2026-12-01'
 
 let pg: Postgres
@@ -85,8 +85,63 @@ test('widerrufen: die alte App bringt keine gesundheitsnahen Angaben zurück', (
   pg.sql(`delete from public.sensitive_consents;`)
 })
 
+/** Fund TR1 der Fremdprüfung: Der Auslöser setzte beim Räumen wieder ein, was die App eben entfernt hatte. */
+const widerruft = (sql: string) => { pg.sql(`insert into public.sensitive_consents (user_id, version, withdrawn_at) values ('${A}', '1', now());`); try { return lies(pg.sql(sql)) } finally { pg.sql('delete from public.sensitive_consents;') } }
+const einheit = { id: 's1', type: 'run', durationMin: 30, rpe: 5, note: '' }
+
+test('widerrufen: die App ohne Listen räumt eine gefüllte Zeile, im Klartext und in den Listen', () => {
+  pg.sql(alsNutzer(altSchreibt('w2', tag('w2', { weightKg: 70, sleepHours: 7.25, stress: 4, sessions: [{ ...einheit, giScore: 2, energyFeel: 4 }] }), 'alt')))
+  const row = widerruft(alsNutzer(neuSchreibt('w2', tag('w2', { weightKg: 70, sessions: [{ ...einheit, giScore: null, energyFeel: null }] }, 2), 'alt') + '\n' + zeig('w2')))
+  expect(row.payload).toMatchObject({ weightKg: 70, sleepHours: null, stress: null })
+  expect(Object.keys(row.payload[LISTS] as DayLists).sort()).toEqual(['s:s1', 'weightKg'])
+  expect(JSON.stringify(row.payload)).not.toMatch(/7\.25|giScore|energyFeel/)
+})
+
+test('widerrufen: auch ein Tag, den eine andere App-Fassung mit Listen schrieb, wird geräumt', () => {
+  const l = enter(enter({}, 'weightKg', 71, [], 'e1'), 'sleepHours', 6.75, [], 'e2')
+  pg.sql(alsNutzer(neuSchreibt('w3', rowPayload(l, tag('w3', { weightKg: 71, sleepHours: 6.75 })), 'b')))
+  const row = widerruft(alsNutzer(neuSchreibt('w3', tag('w3', { weightKg: 71 }, 2), 'alt') + '\n' + zeig('w3')))
+  expect(JSON.stringify(row.payload)).not.toContain('6.75')
+  expect(lebt(row, 'weightKg')).toContain(71)
+})
+
+test('widerrufen und schon geräumt: was jemand mit Einwilligung eintrug, geht unverändert mit zurück und bleibt', () => {
+  pg.sql(alsNutzer(altSchreibt('w4', tag('w4', { weightKg: 70, sleepHours: 8 }), 'trainer')))
+  const row = widerruft(alsNutzer(neuSchreibt('w4', tag('w4', { weightKg: 72, sleepHours: 8 }, 2), 'alt') + '\n' + zeig('w4')))
+  expect(row.payload).toMatchObject({ weightKg: 72, sleepHours: 8 })
+  expect(lebt(row, 'sleepHours')).toEqual([8])
+})
+
+test('als geräumt vermerkt: auch, was nur noch in den Listen steht, ist weg', () => {
+  const l = enter({}, 'sleepHours', 6.75, [], 'e1')
+  pg.sql(alsNutzer(neuSchreibt('w5', rowPayload(l, tag('w5', { sleepHours: 6.75 })), 'b')))
+  // Eine App ohne Listen leert den Schlaf: Im Klartext steht nichts mehr, in den Listen noch beide Aussagen.
+  const vorher = lies(pg.sql(alsNutzer(neuSchreibt('w5', tag('w5', { weightKg: 70 }, 2), 'alt') + '\n' + zeig('w5'))))
+  expect(vorher.payload.sleepHours).toBeNull()
+  expect(lebt(vorher, 'sleepHours')).toEqual([6.75, null])
+  pg.sql(alsNutzer(altSchreibt('w6', tag('w6', { sleepHours: 8 }), 'trainer')))
+  const w = "'2026-12-20T10:00:00Z'"
+  pg.sql(`insert into public.sensitive_consents (user_id, version, withdrawn_at) values ('${A}', '1', ${w});` + alsNutzer(`update public.sensitive_consents set cleared_withdrawal = ${w} where user_id = '${A}';`))
+  const nachher = lies(pg.sql(alsNutzer(zeig('w5'))))
+  expect(nachher.revision).toBeGreaterThan(vorher.revision)
+  expect(Object.keys(nachher.payload[LISTS] as DayLists)).toEqual(['weightKg'])
+  expect(lies(pg.sql(alsNutzer(zeig('w6')))).payload).toMatchObject({ sleepHours: 8 })
+  pg.sql('delete from public.sensitive_consents;')
+})
+
+test('widerrufen im fremden Bestand: ein Trainer räumt nicht, was der Inhaber eingetragen hat', () => {
+  pg.sql(alsNutzer(altSchreibt('t1', tag('t1', { weightKg: 70, sleepHours: 7.5 }), 'inhaber')))
+  pg.sql(`create or replace function public.can_use_pool(p_owner uuid) returns boolean language sql stable as $$ select true $$;
+    create policy pruef_team on public.athlete_series to authenticated using (true) with check (true);
+    insert into public.sensitive_consents (user_id, version, withdrawn_at) values ('${B}', '1', now());`)
+  const row = lies(pg.sql(alsNutzer(neuSchreibt('t1', tag('t1', { weightKg: 71, sleepHours: 9 }, 2), 'trainer') + '\n' + zeig('t1'), B)))
+  expect(row.payload).toMatchObject({ weightKg: 71, sleepHours: 7.5 })
+  expect(lebt(row, 'sleepHours')).toEqual([7.5])
+  pg.sql(`create or replace function public.can_use_pool(p_owner uuid) returns boolean language sql stable as $$ select p_owner = auth.uid() $$; drop policy pruef_team on public.athlete_series; delete from public.sensitive_consents;`)
+})
+
 test('die Funktionen sind für niemanden aufrufbar, Fremdes bleibt gesperrt', () => {
-  for (const f of ['public.diary_day_fields(jsonb)', 'public.series_day_lists()']) for (const rolle of ['anon', 'authenticated']) expect(pg.sql(`select has_function_privilege('${rolle}', '${f}', 'execute');`).trim()).toBe('f')
+  for (const f of ['public.diary_day_fields(jsonb)', 'public.series_day_lists()', 'public.series_clear_lists()']) for (const rolle of ['anon', 'authenticated']) expect(pg.sql(`select has_function_privilege('${rolle}', '${f}', 'execute');`).trim()).toBe('f')
   expect(() => pg.sql(alsNutzer(altSchreibt('fremd', tag('fremd', { weightKg: 70 }), 'alt'), B))).toThrow(/row-level security/)
 })
 
@@ -107,27 +162,31 @@ test('gewürfelt: jede Zeile wie im Gegenstück', () => {
     out.sessions = ['s1', 's2'].filter(() => zufall(2)).map((id) => ({ id, type: 'run', durationMin: 30 + zufall(2), rpe: null, note: '', ...(zufall(2) ? { giScore: zufall(4) } : {}), ...(zufall(3) ? {} : { energyFeel: null }) }))
     return out
   }
-  type Schritt = { id: string; art: 'alt' | 'löscht' | 'neu' | 'neu löscht'; geraet: string; payload: Entry; widerrufen: boolean }
+  type Schritt = { id: string; art: 'alt' | 'alt geprüft' | 'löscht' | 'neu' | 'neu löscht'; geraet: string; payload: Entry; widerrufen: boolean }
   const schritte: Schritt[] = []
   const teile: string[] = []
   let widerrufen = false
   for (let lauf = 0; lauf < laeufe; lauf++) {
     const id = `r${lauf}`
     let l: DayLists = {}
+    let zuletzt: Entry = {}
     for (let n = 0; n < 5; n++) {
       if (zufall(8) === 0) {
         widerrufen = !widerrufen
         teile.push(widerrufen ? `insert into public.sensitive_consents (user_id, version, withdrawn_at) values ('${A}', '1', now()) on conflict (user_id) do update set withdrawn_at = now();` : `update public.sensitive_consents set withdrawn_at = null;`)
       }
-      const art = (['alt', 'alt', 'alt', 'löscht', 'neu', 'neu', 'neu löscht'] as const)[zufall(7)]
+      const art = (['alt', 'alt', 'alt geprüft', 'alt geprüft', 'löscht', 'neu', 'neu', 'neu löscht'] as const)[zufall(8)]
       const geraet = ['x', 'y'][zufall(2)]
       let payload = tag(id, felder(), n + 1)
       if (art === 'neu') {
         for (const [key, v] of dayFields(payload)) l = enter(l, key, v, (l[key]?.live ?? []).filter(() => zufall(2)).map((e) => e.id), `e${n}`)
         payload = rowPayload(l, payload)
       }
+      // Wie eine App nach dem Räumen: was dort gesundheitsnah steht, geht manchmal unverändert mit zurück.
+      if (art.startsWith('alt') && zufall(2)) for (const key of ['sleepHours', 'stress']) payload = { ...payload, [key]: zuletzt[key] ?? null }
+      if (art !== 'neu löscht' && art !== 'löscht') zuletzt = payload
       schritte.push({ id, art, geraet, payload, widerrufen })
-      teile.push(alsNutzer((art === 'alt' ? altSchreibt(id, payload, geraet) : art === 'löscht' ? altLoescht(id, geraet) : neuSchreibt(id, art === 'neu' ? payload : null, geraet)) + '\n' + zeig(id)).replace(/$/, '\n\\echo ---'))
+      teile.push(alsNutzer((art === 'alt' ? altSchreibt(id, payload, geraet) : art === 'löscht' ? altLoescht(id, geraet) : neuSchreibt(id, art === 'neu löscht' ? null : payload, geraet)) + '\n' + zeig(id)).replace(/$/, '\n\\echo ---'))
     }
   }
   const antworten = pg.sql(teile.join('\n')).split('---\n').slice(0, schritte.length)
@@ -141,7 +200,7 @@ test('gewürfelt: jede Zeile wie im Gegenstück', () => {
     // `push_series` schreibt Gleiches kein zweites Mal, und zweimal löschen ist einmal.
     if (ist.revision === alt?.revision) return
     const next = { payload: s.art === 'löscht' ? alt!.payload : s.art === 'neu löscht' ? {} : s.payload, deleted: s.art.endsWith('löscht'), device: s.geraet, revision: ist.revision }
-    const soll = dayTrigger(alt, next, A, s.widerrufen)
+    const soll = dayTrigger(alt, next, A, s.widerrufen, { upsert: s.art === 'alt' })
     expect(ist.deleted, `Schritt ${i}`).toBe(soll.deleted)
     // Die Listen ohne Reihenfolge; alles andere wörtlich, wie `jsonb` es ablegt.
     const ordne = (p: Entry) => canonicalJson({ ...p, [LISTS]: p[LISTS] && Object.fromEntries(Object.entries(p[LISTS] as DayLists).map(([key, f]) => [key, { live: [...f.live].sort((a, b) => (a.id < b.id ? -1 : 1)), over: [...f.over].sort() }])) })

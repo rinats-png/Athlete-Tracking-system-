@@ -1,5 +1,5 @@
 import { FOREIGN, LISTS, dayFields, derivedId, isSensitiveKey, listsOfRow, type DayLists } from '../src/domain/syncDay'
-import type { Entry } from '../src/domain/syncRecords'
+import { hashOf, type Entry } from '../src/domain/syncRecords'
 
 /**
  * Der Auslöser `athlete_series_tagesregel`, nachgebaut für Modell und Prüfserver. Massgeblich ist die Migration;
@@ -7,7 +7,11 @@ import type { Entry } from '../src/domain/syncRecords'
  */
 export interface SeriesVersion { payload: Entry; deleted: boolean; device: string; revision: number }
 
-export function dayTrigger(old: SeriesVersion | null, next: SeriesVersion, owner: string, withdrawn = false): { payload: Entry; deleted: boolean } {
+/**
+ * `own`: Es schreibt, wem der Bestand gehört. `upsert`: Der Weg der ausgelieferten App. Dort läuft der Auslöser zuerst fürs
+ * Einfügen und kennt die alte Zeile noch nicht; «unverändert zurückgegeben» gibt es auf ihm deshalb nicht.
+ */
+export function dayTrigger(old: SeriesVersion | null, next: SeriesVersion, owner: string, withdrawn = false, { own = true, upsert = false } = {}): { payload: Entry; deleted: boolean } {
   const empty = Object.keys(next.payload).length === 0
   // Die App mit Listen löscht mit leerem Inhalt, ebenso der Grabstein einer Person.
   if (empty || (next.payload[LISTS] !== undefined && next.payload[FOREIGN] === undefined && !next.deleted)) return { payload: next.payload, deleted: next.deleted }
@@ -18,6 +22,7 @@ export function dayTrigger(old: SeriesVersion | null, next: SeriesVersion, owner
   const written: Entry = next.deleted ? { id: next.payload.id, day: next.payload.day, createdAt: next.payload.createdAt, updatedAt: next.payload.updatedAt, sessions: [] } : next.payload
   const lists: DayLists = before ? listsOfRow(before, owner, old!.revision) : {}
   const said = dayFields(written)
+  const shown = dayFields(before ?? {})
   // Zuletzt schrieb dasselbe Gerät, und seither niemand: Sein eigener letzter Eintrag ist damit ersetzt, und nur der.
   // Was sonst dort steht, hat es vielleicht nie gelesen, auch bei gleichem Wert.
   const same = before !== null && old!.device === next.device && (before[LISTS] === undefined || before[FOREIGN] === true)
@@ -26,9 +31,10 @@ export function dayTrigger(old: SeriesVersion | null, next: SeriesVersion, owner
   for (const key of new Set([...Object.keys(lists), ...said.keys()])) {
     const { live, over } = lists[key] ?? { live: [], over: [] }
     const v = said.get(key) ?? null
-    // Widerrufen: Was diese App noch mitschickt, kommt nicht ins Konto. Was andere mit Einwilligung eintrugen, bleibt.
+    // Widerrufen: Was diese App noch mitschickt, kommt nicht ins Konto. Im fremden Bestand bleibt, was andere mit Einwilligung
+    // eintrugen. Im eigenen bleibt nur, was sie unverändert zurückgibt; was sie weglässt, ist geräumt, auch in den Listen.
     if (withdrawn && isSensitiveKey(key)) {
-      if (lists[key]) out[key] = lists[key]
+      if (lists[key] && (!own || (!upsert && said.has(key) && hashOf(said.get(key)) === hashOf(shown.get(key))))) out[key] = lists[key]
       continue
     }
     if (v === null && live.length === 0) {
@@ -40,12 +46,21 @@ export function dayTrigger(old: SeriesVersion | null, next: SeriesVersion, owner
   }
   const payload: Entry = { ...written }
   if (withdrawn) {
-    for (const key of Object.keys({ ...written, ...before })) if (isSensitiveKey(key)) payload[key] = before?.[key] ?? null
+    for (const key of Object.keys({ ...written, ...before })) if (isSensitiveKey(key)) payload[key] = (out[key] && before?.[key]) ?? null
     const known = new Map(((before?.sessions ?? []) as Entry[]).map((s) => [s.id, s]))
     payload.sessions = ((written.sessions ?? []) as Entry[]).map(({ giScore: _g, energyFeel: _f, ...rest }) => {
-      const own = known.get(rest.id) ?? {}
-      return { ...rest, ...('giScore' in own ? { giScore: own.giScore } : {}), ...('energyFeel' in own ? { energyFeel: own.energyFeel } : {}) }
+      const theirs = known.get(rest.id) ?? {}
+      return { ...rest, ...('giScore' in theirs && out[`g:${String(rest.id)}`] ? { giScore: theirs.giScore } : {}), ...('energyFeel' in theirs && out[`f:${String(rest.id)}`] ? { energyFeel: theirs.energyFeel } : {}) }
     })
   }
   return { payload: { ...payload, [LISTS]: out, [FOREIGN]: true }, deleted: false }
+}
+
+/** Der zweite Auslöser: Ist das Räumen nach einem Widerruf vermerkt, gehen Reste, die nur noch in den Listen stehen. `null`: nichts zu tun. */
+export function clearLists(payload: Entry): Entry | null {
+  const lists = payload[LISTS] as DayLists | undefined
+  if (!lists) return null
+  const shown = dayFields(payload)
+  const rest = Object.entries(lists).filter(([key]) => !isSensitiveKey(key) || shown.has(key))
+  return rest.length === Object.keys(lists).length ? null : { ...payload, [LISTS]: Object.fromEntries(rest) }
 }
