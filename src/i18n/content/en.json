@@ -1091,9 +1091,9 @@
     "en": "Illinois",
     "de": "Illinois"
   },
-  "Standardised agility course of 10 × 5 m including a slalom. The faster of two runs counts.": {
-    "en": "Standardised agility course of 10 × 5 m including a slalom. The faster of two runs counts.",
-    "de": "Standardisierter Wendigkeitsparcours über 10 × 5 m mit Slalom. Der schnellere von zwei Läufen zählt."
+  "Standardised agility course on a 10 × 5 m area including a slalom. The faster of two runs counts.": {
+    "en": "Standardised agility course on a 10 × 5 m area including a slalom. The faster of two runs counts.",
+    "de": "Standardisierter Wendigkeitsparcours auf einer Fläche von 10 × 5 m mit Slalom. Der schnellere von zwei Läufen zählt."
   },
   "Start lying prone. Time to hundredths. Two attempts with full recovery.": {
     "en": "Start lying prone. Time to hundredths. Two attempts with full recovery.",
@@ -1203,9 +1203,9 @@
     "en": "CMJ",
     "de": "CMJ"
   },
-  "Vertical jump with a countermovement. Uses the stretch-shortening cycle and therefore exceeds the squat jump.": {
-    "en": "Vertical jump with a countermovement. Uses the stretch-shortening cycle and therefore exceeds the squat jump.",
-    "de": "Vertikalsprung mit Ausholbewegung. Nutzt den Dehnungs-Verkürzungs-Zyklus und liegt deshalb über dem Squat Jump."
+  "Vertical jump with a countermovement.": {
+    "en": "Vertical jump with a countermovement.",
+    "de": "Vertikalsprung mit Ausholbewegung."
   },
   "From standing, dip quickly and jump maximally without pausing. Hands on hips so arm swing does not distort the result. Land on both feet.": {
     "en": "From standing, dip quickly and jump maximally without pausing. Hands on hips so arm swing does not distort the result. Land on both feet.",
@@ -1223,9 +1223,9 @@
     "en": "SJ",
     "de": "SJ"
   },
-  "Vertical jump from a held squat, without a countermovement. The gap to the CMJ shows how well the stretch-shortening cycle is used.": {
-    "en": "Vertical jump from a held squat, without a countermovement. The gap to the CMJ shows how well the stretch-shortening cycle is used.",
-    "de": "Vertikalsprung aus gehaltener Hocke, ohne Ausholbewegung. Die Differenz zum CMJ zeigt, wie gut der Dehnungs-Verkürzungs-Zyklus genutzt wird."
+  "Vertical jump from a held squat, without a countermovement.": {
+    "en": "Vertical jump from a held squat, without a countermovement.",
+    "de": "Vertikalsprung aus gehaltener Hocke, ohne Ausholbewegung."
   },
   "Hold a squat position still for two, three or four seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.": {
     "en": "Hold a squat position still for two, three or four seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.",
@@ -1503,9 +1503,9 @@
     "en": "Plank",
     "de": "Unterarmstütz"
   },
-  "Isometric trunk endurance. In combat sports, trail and endurance disciplines the quantity that efficiency over duration depends on.": {
-    "en": "Isometric trunk endurance. In combat sports, trail and endurance disciplines the quantity that efficiency over duration depends on.",
-    "de": "Isometrische Rumpfausdauer. In Kampfsport, Trail und Ausdauerdisziplinen die Grösse, an der der Wirkungsgrad über die Dauer hängt."
+  "Isometric trunk endurance.": {
+    "en": "Isometric trunk endurance.",
+    "de": "Isometrische Rumpfausdauer."
   },
   "Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure. If one correction is allowed and the clock stops only at the second drop, state this under “Stopping rule”.": {
     "en": "Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure. If one correction is allowed and the clock stops only at the second drop, state this under “Stopping rule”.",
@@ -1535,9 +1535,9 @@
     "en": "Sled Push",
     "de": "Sled Push"
   },
-  "Pushing a loaded sled. Purely concentric leg work with no eccentric component, hence little soreness and frequently testable.": {
-    "en": "Pushing a loaded sled. Purely concentric leg work with no eccentric component, hence little soreness and frequently testable.",
-    "de": "Schieben eines beladenen Schlittens. Reine konzentrische Beinarbeit ohne exzentrischen Anteil, dadurch wenig muskelkatererzeugend und häufig testbar."
+  "Pushing a loaded sled. Purely concentric leg work with no eccentric component.": {
+    "en": "Pushing a loaded sled. Purely concentric leg work with no eccentric component.",
+    "de": "Schieben eines beladenen Schlittens. Reine konzentrische Beinarbeit ohne exzentrischen Anteil."
   },
   "Sled, plates, measured distance": {
     "en": "Sled, plates, measured distance",
@@ -1583,9 +1583,9 @@
     "en": "Marsch",
     "de": "Marsch"
   },
-  "Walking or running with pack load over long distance. The combination of added load and duration separates the military profile from any sporting one.": {
-    "en": "Walking or running with pack load over long distance. The combination of added load and duration separates the military profile from any sporting one.",
-    "de": "Gehen oder Laufen mit Rucksacklast über lange Distanz. Die Kombination aus Zusatzlast und Dauer unterscheidet das militärische Profil von jedem Sportprofil."
+  "Walking or running with pack load over long distance.": {
+    "en": "Walking or running with pack load over long distance.",
+    "de": "Gehen oder Laufen mit Rucksacklast über lange Distanz."
   },
   "A fixed route with fixed load, as fast as possible. Load, distance and elevation must match between measurements.": {
     "en": "A fixed route with fixed load, as fast as possible. Load, distance and elevation must match between measurements.",
@@ -1723,9 +1723,9 @@
     "en": "Lactate test",
     "de": "Laktattest"
   },
-  "A step test with lactate sampling. Separates threshold from maximal oxygen uptake — no field test does that. Requires equipment and supervision.": {
-    "en": "A step test with lactate sampling. Separates threshold from maximal oxygen uptake — no field test does that. Requires equipment and supervision.",
-    "de": "Stufentest mit Laktatmessung. Trennt die Schwelle von der maximalen Sauerstoffaufnahme — das leistet kein Feldtest. Braucht Messgerät und Betreuung."
+  "A step test with lactate sampling to determine the threshold. Requires equipment and supervision.": {
+    "en": "A step test with lactate sampling to determine the threshold. Requires equipment and supervision.",
+    "de": "Stufentest mit Laktatmessung zur Bestimmung der Schwelle. Braucht Messgerät und Betreuung."
   },
   "Steps of 3–5 minutes with a fixed increment, blood sample at the end of each step. Recorded here is the outcome of the analysis: speed at threshold. Note step length and threshold model — without them two tests are not comparable.": {
     "en": "Steps of 3–5 minutes with a fixed increment, blood sample at the end of each step. Recorded here is the outcome of the analysis: speed at threshold. Note step length and threshold model — without them two tests are not comparable.",
@@ -1743,9 +1743,9 @@
     "en": "100 m",
     "de": "100 m"
   },
-  "A short distance with a high anaerobic share. Separates swimmers of equal aerobic base through start and turn technique.": {
-    "en": "A short distance with a high anaerobic share. Separates swimmers of equal aerobic base through start and turn technique.",
-    "de": "Kurzdistanz mit hohem anaeroben Anteil. Trennt Schwimmer mit gleicher Grundlagenausdauer über Antritt und Wendetechnik."
+  "A short distance with a high anaerobic share.": {
+    "en": "A short distance with a high anaerobic share.",
+    "de": "Kurzdistanz mit hohem anaeroben Anteil."
   },
   "Freestyle from a dive start, maximal effort. State the pool length: short and long course are not directly comparable.": {
     "en": "Freestyle from a dive start, maximal effort. State the pool length: short and long course are not directly comparable.",
@@ -1915,9 +1915,9 @@
     "en": "Grappling 5′",
     "de": "Grappling 5′"
   },
-  "A fixed circuit of throw, position change and stand-up, five minutes straight. Standardises what the document calls \"combined circuits\".": {
-    "en": "A fixed circuit of throw, position change and stand-up, five minutes straight. Standardises what the document calls \"combined circuits\".",
-    "de": "Fester Zirkel aus Wurf, Positionswechsel und Aufstehen, fünf Minuten am Stück. Standardisiert das, was das Dokument als «kombinierte Zirkel» beschreibt."
+  "A fixed circuit of throw, position change and stand-up, five minutes straight.": {
+    "en": "A fixed circuit of throw, position change and stand-up, five minutes straight.",
+    "de": "Fester Zirkel aus Wurf, Positionswechsel und Aufstehen, fünf Minuten am Stück."
   },
   "One round: one throw or takedown, one complete position change on the ground, one stand-up. As many complete rounds as possible in five minutes. Keep partner, throw and position constant across sessions — the circuit compares against yourself, not against other athletes.": {
     "en": "One round: one throw or takedown, one complete position change on the ground, one stand-up. As many complete rounds as possible in five minutes. Keep partner, throw and position constant across sessions — the circuit compares against yourself, not against other athletes.",
@@ -1971,9 +1971,9 @@
     "en": "Skipping",
     "de": "Seilspringen"
   },
-  "Ankle stiffness and rhythm over a full round. In boxing it is part of the warm-up, so it is measurable without extra effort.": {
-    "en": "Ankle stiffness and rhythm over a full round. In boxing it is part of the warm-up, so it is measurable without extra effort.",
-    "de": "Fussgelenkssteifigkeit und Rhythmus über eine volle Runde. Im Boxen Teil des Aufwärmens und deshalb ohne Zusatzaufwand messbar."
+  "Rope skipping over a full round; the jumps are counted. In boxing it is part of the warm-up, so it is measurable without extra effort.": {
+    "en": "Rope skipping over a full round; the jumps are counted. In boxing it is part of the warm-up, so it is measurable without extra effort.",
+    "de": "Seilsprünge über eine volle Runde; gezählt werden die Sprünge. Im Boxen Teil des Aufwärmens und deshalb ohne Zusatzaufwand messbar."
   },
   "Skipping rope, level floor": {
     "en": "Skipping rope, level floor",
@@ -2175,9 +2175,9 @@
     "en": "SDC",
     "de": "SDC"
   },
-  "Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint. The only test in the battery that loads strength and endurance in one run.": {
-    "en": "Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint. The only test in the battery that loads strength and endurance in one run.",
-    "de": "Fünf Pendelstrecken über je 50 m mit wechselnder Aufgabe: Sprint, Schlittenziehen, seitliches Laufen, Tragen, Sprint. Der einzige Test der Batterie, der Kraft und Ausdauer im selben Durchgang belastet."
+  "Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint.": {
+    "en": "Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint.",
+    "de": "Fünf Pendelstrecken über je 50 m mit wechselnder Aufgabe: Sprint, Schlittenziehen, seitliches Laufen, Tragen, Sprint."
   },
   "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle without crossing the feet · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.": {
     "en": "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle without crossing the feet · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.",
@@ -2195,9 +2195,9 @@
     "en": "2 miles",
     "de": "2 Meilen"
   },
-  "The running event of the US Army Fitness Test over 3.22 km. It is not shorter than the 1.5 mile run — it is the distance the official scoring tables apply to.": {
-    "en": "The running event of the US Army Fitness Test over 3.22 km. It is not shorter than the 1.5 mile run — it is the distance the official scoring tables apply to.",
-    "de": "Die Laufdisziplin des US Army Fitness Test über 3,22 km. Kürzer als der 1,5-Meilen-Lauf ist sie nicht — sie ist die Distanz, für die die offiziellen Punktetabellen gelten."
+  "The running event of the US Army Fitness Test over 3.22 km. The official scoring tables apply to this distance.": {
+    "en": "The running event of the US Army Fitness Test over 3.22 km. The official scoring tables apply to this distance.",
+    "de": "Die Laufdisziplin des US Army Fitness Test über 3,22 km. Für diese Distanz gelten die offiziellen Punktetabellen."
   },
   "Track or measured course, stopwatch": {
     "en": "Track or measured course, stopwatch",
@@ -4699,9 +4699,9 @@
     "en": "Single-leg hop",
     "de": "Einbeinsprung"
   },
-  "Unilateral horizontal explosive strength and functional symmetry.": {
-    "en": "Unilateral horizontal explosive strength and functional symmetry.",
-    "de": "Unilaterale horizontale Explosivkraft und funktionelle Symmetrie."
+  "Unilateral horizontal explosive strength and the side difference in jump distance.": {
+    "en": "Unilateral horizontal explosive strength and the side difference in jump distance.",
+    "de": "Unilaterale horizontale Explosivkraft und Seitenunterschied der Sprungweite."
   },
   "Stand on one leg behind the line. Jump forward maximally. Land stably on the same leg and hold the position.": {
     "en": "Stand on one leg behind the line. Jump forward maximally. Land stably on the same leg and hold the position.",
@@ -4751,9 +4751,9 @@
     "en": "1000 m",
     "de": "1000 m"
   },
-  "General aerobic running performance in youth rowing test batteries.": {
-    "en": "General aerobic running performance in youth rowing test batteries.",
-    "de": "Allgemeine aerobe Laufleistung in Ruderjugend-Testbatterien."
+  "A 1000 m time trial.": {
+    "en": "A 1000 m time trial.",
+    "de": "Zeitlauf über 1000 m."
   },
   "Run 1,000 m at maximal effort. Record the time.": {
     "en": "Run 1,000 m at maximal effort. Record the time.",
@@ -5759,9 +5759,9 @@
     "en": "CKCUEST",
     "de": "CKCUEST"
   },
-  "Closed kinetic chain: shoulder stability, speed and upper-body control.": {
-    "en": "Closed kinetic chain: shoulder stability, speed and upper-body control.",
-    "de": "Geschlossene kinetische Kette: Schulterstabilität, Schnelligkeit und Oberkörperkontrolle."
+  "Closed kinetic chain: number of touches in the support position.": {
+    "en": "Closed kinetic chain: number of touches in the support position.",
+    "de": "Geschlossene kinetische Kette: Zahl der Berührungen im Stütz."
   },
   "Assume the push-up position with hands on the markers. On start, alternately touch the opposite marker with one hand. Maximum number of valid touches in 15 s.": {
     "en": "Assume the push-up position with hands on the markers. On start, alternately touch the opposite marker with one hand. Maximum number of valid touches in 15 s.",
@@ -5799,9 +5799,9 @@
     "en": "Adductors ecc.",
     "de": "Adduktoren exz."
   },
-  "Eccentric adductor strength, relevant for performance tracking and groin function.": {
-    "en": "Eccentric adductor strength, relevant for performance tracking and groin function.",
-    "de": "Exzentrische Adduktorenkraft, relevant für Leistungsverfolgung und Leistenfunktion."
+  "Eccentric adductor strength.": {
+    "en": "Eccentric adductor strength.",
+    "de": "Exzentrische Adduktorenkraft."
   },
   "Standardised side-lying/supine position according to the chosen protocol. Apply the dynamometer at a defined point. Hold maximal adduction against increasing external pressure.": {
     "en": "Standardised side-lying/supine position according to the chosen protocol. Apply the dynamometer at a defined point. Hold maximal adduction against increasing external pressure.",
@@ -7359,9 +7359,9 @@
     "en": "Critical speed",
     "de": "Critical Speed"
   },
-  "Critical speed from two or three maximal runs of 2 to 15 minutes each. The speed that can be sustained for a long time, and the reserve above it.": {
-    "en": "Critical speed from two or three maximal runs of 2 to 15 minutes each. The speed that can be sustained for a long time, and the reserve above it.",
-    "de": "Kritische Geschwindigkeit aus zwei oder drei maximalen Läufen von je 2 bis 15 Minuten. Die Geschwindigkeit, die sich lange halten lässt, und die Reserve darüber."
+  "Critical speed from two or three maximal runs of 2 to 15 minutes each. An estimate from a calculation model, plus the reserve above it.": {
+    "en": "Critical speed from two or three maximal runs of 2 to 15 minutes each. An estimate from a calculation model, plus the reserve above it.",
+    "de": "Kritische Geschwindigkeit aus zwei oder drei maximalen Läufen von je 2 bis 15 Minuten. Ein Schätzwert aus einem Rechenmodell, dazu die Reserve darüber."
   },
   "Two or three maximal runs of different length on the track, e.g. 1200, 2400 and 3600 m, with at least 30 minutes of rest in between. Each run must last between 2 and 15 minutes; shorter or longer runs do not count. Enter distance and time for each run.": {
     "en": "Two or three maximal runs of different length on the track, e.g. 1200, 2400 and 3600 m, with at least 30 minutes of rest in between. Each run must last between 2 and 15 minutes; shorter or longer runs do not count. Enter distance and time for each run.",
@@ -7735,9 +7735,9 @@
     "en": "FV profile jump",
     "de": "FV-Profil Sprung"
   },
-  "Squat jumps without and with added load. From them, after Samozino, theoretical maximal force (F0), maximal velocity (v0) and power (Pmax). The measurement error is large — for tracking, not as a diagnosis.": {
-    "en": "Squat jumps without and with added load. From them, after Samozino, theoretical maximal force (F0), maximal velocity (v0) and power (Pmax). The measurement error is large — for tracking, not as a diagnosis.",
-    "de": "Squat Jumps ohne und mit Zusatzlast. Daraus nach Samozino die theoretische Maximalkraft (F0), Maximalgeschwindigkeit (v0) und Leistung (Pmax). Der Messfehler ist gross — für den Verlauf, nicht als Diagnose."
+  "Squat jumps without and with added load. From them, after Samozino, theoretical maximal force (F0), maximal velocity (v0) and power (Pmax). The measurement error is large — not a diagnosis.": {
+    "en": "Squat jumps without and with added load. From them, after Samozino, theoretical maximal force (F0), maximal velocity (v0) and power (Pmax). The measurement error is large — not a diagnosis.",
+    "de": "Squat Jumps ohne und mit Zusatzlast. Daraus nach Samozino die theoretische Maximalkraft (F0), Maximalgeschwindigkeit (v0) und Leistung (Pmax). Der Messfehler ist gross — keine Diagnose."
   },
   "Measure the push-off distance once: extended leg length (hip to toe) minus hip-to-floor distance in the 90° squat. Then squat jumps from 90° without a countermovement: unloaded and with one or two added loads (e.g. 25 % and 50 % of body mass). Enter the best of two jumps per load.": {
     "en": "Measure the push-off distance once: extended leg length (hip to toe) minus hip-to-floor distance in the 90° squat. Then squat jumps from 90° without a countermovement: unloaded and with one or two added loads (e.g. 25 % and 50 % of body mass). Enter the best of two jumps per load.",
@@ -9075,6 +9075,10 @@
     "en": "Close to threshold over the whole distance.",
     "de": "Nahe an der Schwelle über die volle Distanz."
   },
+  "A 10 km time trial.": {
+    "en": "A 10 km time trial.",
+    "de": "Zeitlauf über 10 km."
+  },
   "21.1 km, a little more than twice 10 km. A 10 km time predicts the half marathon time only roughly.": {
     "en": "21.1 km, a little more than twice 10 km. A 10 km time predicts the half marathon time only roughly.",
     "de": "21,1 km, gut doppelt so lang wie 10 km. Die 10-km-Zeit sagt die Halbmarathonzeit nur ungefähr voraus."
@@ -9315,9 +9319,9 @@
     "en": "505 change of direction (each leg)",
     "de": "505-Richtungswechsel (je Bein)"
   },
-  "One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.": {
-    "en": "One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.",
-    "de": "Ein Sprint mit einer Wende um 180°, einmal über das linke und einmal über das rechte Bein. Zeigt, wie schnell du abbremst, drehst und wieder antrittst."
+  "One sprint with a single 180° turn, once off the left leg and once off the right. The time includes the straight sprint, braking, turning and accelerating.": {
+    "en": "One sprint with a single 180° turn, once off the left leg and once off the right. The time includes the straight sprint, braking, turning and accelerating.",
+    "de": "Ein Sprint mit einer Wende um 180°, einmal über das linke und einmal über das rechte Bein. Die Zeit enthält den geraden Sprint, das Abbremsen, Drehen und Antreten."
   },
   "Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.": {
     "en": "Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.",
