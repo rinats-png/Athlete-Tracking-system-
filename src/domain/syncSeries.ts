@@ -1,7 +1,7 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { arrange, entriesOf, listOf, markKey, newerMark, packMarks, signatureOf, twinKey, withList, SERIES_AREAS, type DeletionMark, type Entry, type SeriesArea } from './syncRecords'
-import { GONE, OPEN, decide, isShared, learned, sharedOf, standing, type Conflict, type Shared } from './syncMerge'
-import { hasCleared, learnedDay, plainShared, reconcileDay } from './syncDay'
+import { GONE, OPEN, decide, isOpen, isShared, learned, sharedOf, standing, type Conflict, type Shared } from './syncMerge'
+import { hasReplaced, learnedDay, plainShared, reconcileDay } from './syncDay'
 
 /**
  * Tägliche Einträge abgleichen: eine Zeile je Eintrag, dieselben drei Stände
@@ -39,6 +39,8 @@ export interface SeriesPush {
   shared: Shared | null
   /** Erst schreiben, wenn diese Zeile («Bereich/Kennung») im selben Lauf bestätigt ist: Vorher stünde dort nicht, was diese hier trägt. */
   after?: string
+  /** Geht in derselben Anfrage wie diese Zeile: Erst wenn beide bestätigt sind, ist hier Ersetztes dort wirklich weg (`settledDay`). */
+  with?: string
   /** Dazu ist eine Frage offen: Gelingt das Schreiben, ist DIES die dortige Fassung, um die es geht. */
   theirs?: Entry
 }
@@ -160,8 +162,14 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
       for (const { entries, rows } of days.values()) {
         const ids = new Set([...entries.map((e) => e.id), ...rows.map((r) => r.id)])
         const [first, ...doubles] = entries.sort((p, q) => (p.id < q.id ? -1 : 1))
-        const strange = entries.length === 0 && rows.some((r) => r.value && base[`diary/${r.id}`] === undefined)
-        if (ids.size < 2 && !(strange && deletedUnread) && ![...ids].some((id) => hasCleared(base[`diary/${id}`]?.[1]))) continue
+        // Neu hier oder dort, und zu diesem Tag kann eine Zeile gehören, die diesmal nicht dabei ist.
+        const strange = deletedUnread && (rows.some((r) => r.value && base[`diary/${r.id}`] === undefined) || entries.some((e) => base[`diary/${e.id}`] === undefined && !read.has(e.id)))
+        const special = rows.some((r) => {
+          const known = base[`diary/${r.id}`]?.[1]
+          // Eine offene Frage, oder hier gelöscht und dort geändert: Was dieses Gerät je Feld kannte, geht nur hier nicht verloren.
+          return known !== undefined && (isOpen(known) || hasReplaced(known) || (r.value !== null && entries.length === 0 && marks.get(`diary/${r.id}`)?.gone === true))
+        })
+        if (ids.size < 2 && !strange && !special) continue
         const leave = (which: Iterable<string>) => {
           for (const id of which) {
             done.add(id)
@@ -170,12 +178,12 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
             if (c) conflicts.push(c)
           }
         }
-        if (!options.full) {
+        if (!options.full && (ids.size > 1 || strange)) {
           leave(ids)
           incomplete = true
           continue
         }
-        waiting = true
+        if (rows.filter((r) => r.value).length > 1) waiting = true
         const alive = (r: ReadRow) => r.value !== null || options.revive !== true
         // Steht der Tag hier zweimal (alte Fassung, zurückgeholt), geht erst jeder Eintrag für sich hinauf; dann wird verglichen.
         if (doubles.length > 0) {
@@ -209,6 +217,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
           if (id !== plan.local?.id) forget(id, now)
         }
         Object.assign(nextBase, plan.base)
+        if (Object.values(plan.base).some(([, shared]) => hasReplaced(shared))) waiting = true
         const dead = options.revive ? new Map(rows.filter((r) => r.value === null).map((r) => [r.id, r.revision])) : null
         for (const p of plan.pushes) pushes.push(dead?.has(p.id) ? { ...p, expected: dead.get(p.id)! } : p)
         if (plan.conflict) conflicts.push({ athleteId: own.id, ...plan.conflict })

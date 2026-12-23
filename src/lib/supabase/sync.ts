@@ -21,6 +21,7 @@ import {
   type SeriesArea,
 } from '@/domain/syncRecords'
 import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isOpen, isShared, learnedDocument, mergeDocuments, settleShared, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
+import { takeDay } from '@/domain/syncDay'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
 import { nextActive } from '@/domain/goneAthletes'
@@ -1719,10 +1720,14 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
     else put(mine, copyOf(c))
   } else if (choice === 'theirs') {
     // Was hier zurückgehalten wird, hat die dortige Fassung nicht: es bleibt.
-    const taken = takeTheirs(c, mine)
-    put(taken)
-    if (!c.theirs) mark(true)
-    else if (c.mineGone || (!mine && taken)) mark(false)
+    const today = c.area === 'diary' && !mine && c.theirs ? next.diary.find((e) => e.day === c.theirs!.day) : undefined
+    if (today) next = { ...next, diary: next.diary.map((e) => (e === today ? (takeDay(c, e as unknown as Entry) as unknown as typeof e) : e)) }
+    else {
+      const taken = takeTheirs(c, mine)
+      put(taken)
+      if (!c.theirs) mark(true)
+      else if (c.mineGone || (!mine && taken)) mark(false)
+    }
     if (!base.documents[c.athleteId]?.sensitive) next = adoptRemote(athlete, next, false)
   } else if (!c.theirs) mark(false)
 

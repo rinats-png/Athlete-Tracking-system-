@@ -10,24 +10,37 @@ import type { SeriesBase, SeriesPush } from './syncSeries'
  * steht. Ersetzt wird ein Wert nur von jemandem, der ihn kannte; sonst wird gefragt.
  * Es bleibt die kleinste lebende Kennung, auf jedem Gerät dieselbe.
  *
- * Im gemeinsamen Stand einer Zeile steht je Feld ein Fingerabdruck, ohne Zeichen
- * davor: bekannt, und hier gilt er oder wurde hier ersetzt. Dazu:
- *   `?…`  offen: gelesen, aber dazu steht eine Frage. `?` allein: Dort steht nichts, oder es ist nicht bekannt, was.
- *   `~…`  überholt: Dort noch zu lesen, aber anderswo wissentlich ersetzt; niemand hier hat das entschieden.
- *   `!…`  hier geleert, während eine andere Zeile es noch trägt (mehrere durch Komma). Steht genau das später hier, kann es
- *         Altes sein, das ein anderes Gerät eben noch umgelegt hat: Das wird gefragt.
+ * Im gemeinsamen Stand einer Zeile steht je Feld ein Fingerabdruck: bekannt, und hier gilt er oder wurde hier ersetzt. Dazu:
+ *   `?…`    offen: gelesen, aber dazu steht eine Frage. `?` allein: Dort steht nichts, oder es ist nicht bekannt, was.
+ *   `~…`    überholt: Dort noch zu lesen, aber anderswo wissentlich ersetzt; niemand hier hat das entschieden.
+ *   `…!x,y` hier ersetzt oder geleert, und noch nicht bestätigt, dass es dort weg ist. Steht genau das später wieder da, kann
+ *           es Altes sein, das ein anderes Gerät eben noch umgelegt hat, oder jemand hat es zurückgestellt: Das wird gefragt.
  *
  * Rein: kein Speicher, kein Netz.
  */
 
 const OUTDATED = '~'
-const CLEARED = '!'
-const isAsked = (h: string | undefined): boolean => h !== undefined && h.startsWith(OPEN)
-const clearedHere = (h: string | undefined): string[] => (h?.startsWith(CLEARED) ? h.slice(1).split(',') : [])
-/** Ist hier etwas geleert, das eine andere Zeile noch trug? Dann gilt weiter die Tagesregel, auch wenn nur noch eine Zeile lebt. */
-export const hasCleared = (shared: Shared | undefined): boolean => typeof shared === 'object' && Object.values(shared).some((h) => h.startsWith(CLEARED))
-/** Der Fingerabdruck ohne Zeichen davor. */
-export const bare = (h: string): string => ([OPEN, OUTDATED, CLEARED].some((mark) => h.startsWith(mark)) ? h.slice(1) : h)
+const REPLACED = '!'
+interface Mark {
+  open: boolean
+  outdated: boolean
+  /** Was dort steht; '' = nichts. */
+  hash: string
+  /** Hier ersetzt, noch nicht bestätigt. */
+  replaced: string[]
+}
+function markOf(h: string): Mark {
+  const [front, rest] = h.split(REPLACED) as [string, string | undefined]
+  const open = front.startsWith(OPEN)
+  const outdated = front.startsWith(OUTDATED)
+  return { open, outdated, hash: open || outdated ? front.slice(1) : front, replaced: rest ? rest.split(',') : [] }
+}
+const withReplaced = (hash: string, replaced: Iterable<string>): string => {
+  const list = [...new Set(replaced)].filter((x) => x && x !== hash)
+  return list.length > 0 ? `${hash}${REPLACED}${list.sort().join(',')}` : hash
+}
+/** Ist hier etwas ersetzt, das dort noch nicht bestätigt weg ist? Dann gilt weiter die Tagesregel, auch wenn nur noch eine Zeile lebt. */
+export const hasReplaced = (shared: Shared | undefined): boolean => typeof shared === 'object' && Object.values(shared).some((h) => h.includes(REPLACED))
 
 export interface DayRow {
   id: string
@@ -53,6 +66,8 @@ interface Verdict {
   open: Map<string, string>
   /** Hier entschieden (oder eingetragen) und noch nicht überall im Konto. */
   own: boolean
+  /** Hier geändert, auch wenn dann ein fremder Wert übernommen ist: Was dieses Gerät kannte, ist damit ersetzt. */
+  changed: boolean
 }
 
 export function reconcileDay(input: {
@@ -83,9 +98,10 @@ export function reconcileDay(input: {
   }
   const here = hashes(mine?.value)
   const there = new Map(alive.map((r) => [r.id, hashes(r.value)]))
-  const had = (id: string, f: string): string | undefined => {
+  const had = (id: string, f: string): Mark | undefined => {
     const b = base.get(id)
-    return typeof b === 'object' ? b[f] : b === OPEN ? OPEN : undefined
+    const h = typeof b === 'object' ? b[f] : b === OPEN ? OPEN : undefined
+    return h === undefined ? undefined : markOf(h)
   }
   const known = (id: string) => base.get(id) !== undefined && base.get(id) !== GONE
   const fields = new Set([...here.keys(), ...[...there.values()].flatMap((t) => [...t.keys()]), ...rows.flatMap((r) => (typeof base.get(r.id) === 'object' ? Object.keys(base.get(r.id) as object) : []))])
@@ -97,11 +113,11 @@ export function reconcileDay(input: {
     // Danach hier neu eingetragen oder zurückgeholt ist kein Rest des Gelöschten: Das geht hinauf.
     const removed = known(mine.id) || (base.get(mine.id) === undefined && !input.revived && dead.some((r) => r.id === mine.id))
     const at = dead.find((r) => r.id === mine.id)?.revision ?? null
-    const push = (): SeriesPush => ({ area: 'diary', id: mine.id, value: mine.value, expected: at, shared: Object.fromEntries(here) })
-    if (!removed) return { ...plan, pushes: [push()] }
+    if (!removed) return { ...plan, pushes: [{ area: 'diary', id: mine.id, value: mine.value, expected: at, shared: Object.fromEntries(here) }] }
     const agreed = [...fields].every((f) => {
-      const plain = new Set(dead.map((r) => had(r.id, f)).filter((h): h is string => h !== undefined && !h.startsWith(OUTDATED) && !h.startsWith(CLEARED)))
-      return here.has(f) ? plain.size === 1 && plain.has(here.get(f)!) : plain.size === 0
+      const marks = dead.flatMap((r) => had(r.id, f) ?? []).filter((w) => !w.outdated)
+      const said = new Set(marks.map((w) => (w.open ? OPEN : w.hash)))
+      return marks.every((w) => w.replaced.length === 0) && (here.has(f) ? said.size === 1 && said.has(here.get(f)!) : said.size === 0)
     })
     if (here.size === 0 || agreed) return { ...plan, local: undefined }
     // Hier steht etwas, das der Löschende nicht kannte: gefragt ist nach dem ganzen Eintrag.
@@ -115,17 +131,20 @@ export function reconcileDay(input: {
   /** Der Eintrag selbst stand schon in Frage («dort gelöscht»), und inzwischen lebt der Tag unter anderer Kennung. */
   const wasGone = dead.some((r) => base.get(r.id) === OPEN)
   const outside = (f: string) => {
+    /** Was dieses Gerät von diesem Feld kennt: gültig oder hier ersetzt, überholt, offen. */
     const plain = new Set<string>()
     const old = new Set<string>()
     const asked = new Set<string>()
+    let unsettled = false
     for (const r of rows) {
       const w = had(r.id, f)
-      if (isAsked(w)) asked.add(bare(w!))
-      if (w === undefined || isAsked(w) || w.startsWith(CLEARED)) continue
-      if (w.startsWith(OUTDATED)) old.add(bare(w))
-      else plain.add(w)
+      if (!w) continue
+      // Hier ersetzt, und hier steht etwas anderes, als in dieser Zeile zuletzt bekannt war: eine eigene Angabe.
+      if (w.replaced.length > 0 && r.value && w.hash !== (here.get(f) ?? '')) unsettled = true
+      if (w.hash === '') continue
+      ;(w.open ? asked : w.outdated ? old : plain).add(w.hash)
     }
-    return { plain, old, asked }
+    return { plain, old, asked, unsettled }
   }
   // Eine neue Zeile, die weiterführt, was hier gelöscht ist: Was sie darüber hinaus sagt, wird gefragt.
   const successors = new Set(
@@ -135,24 +154,24 @@ export function reconcileDay(input: {
   const judge = (f: string): Verdict => {
     const m = here.get(f) ?? ''
     const at = alive.map((r) => ({ id: r.id, v: there.get(r.id)!.get(f) ?? '', was: had(r.id, f) }))
-    const { plain, old, asked } = outside(f)
+    const { plain, old, asked, unsettled } = outside(f)
     const live = new Set(at.map((x) => x.v).filter(Boolean))
-    // Hier geleert und danach wieder eingetragen ist eine eigene Angabe, auch wenn eine andere Zeile denselben Wert trug.
-    const own = m ? !plain.has(m) || plain.size > 1 || at.some((x) => x.was?.startsWith(CLEARED)) : plain.size > 0
+    const own = unsettled || (m ? !plain.has(m) || plain.size > 1 : plain.size > 0)
     const open = new Map<string, string>()
     const rivals = at.flatMap((x) => {
       if (!x.v || x.v === m) return []
+      const { was } = x
       // Offen ist der Wert, nicht die Zeile: Auch umgelegt bleibt die Frage dazu stehen.
-      if (isAsked(x.was) || doubt.has(x.id) || clearedHere(x.was).includes(x.v)) return { ...x, kind: 'open' as const }
-      if (x.was !== undefined && bare(x.was) === x.v) return []
+      if (was?.open || doubt.has(x.id) || was?.replaced.includes(x.v)) return { ...x, kind: 'open' as const }
+      if (was?.hash === x.v) return []
       if (asked.has(x.v) && !plain.has(x.v)) return { ...x, kind: 'open' as const }
-      if (x.was !== undefined) return { ...x, kind: 'changed' as const }
+      if (was?.hash) return { ...x, kind: 'changed' as const }
       // Kommt ein bekannter Wert in einer Zeile dazu, die ihn nicht hatte, wurde er nur umgelegt.
       if (plain.has(x.v) || (old.has(x.v) && (own || !known(x.id)))) return []
       return { ...x, kind: successors.has(x.id) ? ('open' as const) : ('added' as const) }
     })
     /** Eine Zeile hat verloren, was sie hatte: Dort hat es jemand geleert, der es kannte. */
-    const cleared = at.filter((x) => x.v === '' && x.was !== undefined && !x.was.startsWith(OUTDATED) && !x.was.startsWith(CLEARED) && (x.was === OPEN || !isAsked(x.was)))
+    const cleared = at.filter((x) => x.v === '' && x.was && !x.was.outdated && (x.was.open ? x.was.hash === '' : x.was.hash !== ''))
     let value = m
     const settle = (list: typeof rivals) => {
       if (list.length > 0) value = list[0].v
@@ -161,29 +180,29 @@ export function reconcileDay(input: {
     if (!own && m && !live.has(m)) {
       // Unser Wert ist dort nirgends mehr: wissentlich abgelöst oder geleert.
       value = ''
-      settle([...rivals.filter((x) => x.kind === 'changed' && x.was === m), ...rivals.filter((x) => !(x.kind === 'changed' && x.was === m) && !doubt.has(x.id))])
+      const next = (x: (typeof rivals)[number]) => x.kind === 'changed' && x.was?.hash === m
+      // Was hier selbst ersetzt wurde, rückt nicht still nach.
+      settle([...rivals.filter(next), ...rivals.filter((x) => !next(x) && !doubt.has(x.id) && !x.was?.replaced.includes(x.v))])
     } else if (!own && m) {
-      settle(rivals.filter((x) => x.kind === 'changed' && x.was === m))
+      settle(rivals.filter((x) => x.kind === 'changed' && x.was?.hash === m))
       // Eine Zeile verlor ihn, eine andere trägt ihn noch: geleert, oder nur noch nicht fertig. Das fragt.
       if (value === m) for (const x of cleared) open.set(x.id, '')
     } else {
       settle(m ? [] : rivals.filter((x) => x.kind !== 'open' && (x.kind === 'added' || !own)))
-      if (own && value === m) {
+      if (own && m && value === m && !live.has(m)) {
         const others = [...plain].filter((p) => p !== m)
         const holders = at.filter((x) => others.includes(x.v))
-        if (m) {
-          // Geändert wurde hier, was dort jemand geleert hat.
-          if (!live.has(m)) for (const x of cleared) if (x.was === OPEN || others.includes(x.was!)) open.set(x.id, '')
-          // Gewählt wurde hier, was dort jemand wissentlich weggenommen hat: noch einmal.
-          if (open.size === 0 && !live.has(m)) {
-            if (plain.has(m)) for (const x of holders) open.set(x.id, x.v)
-            if (others.length > 0 && holders.length === 0) open.set(keep.id, '')
-          }
+        // Geändert wurde hier, was dort jemand geleert hat.
+        for (const x of cleared) if (x.was!.open || others.includes(x.was!.hash)) open.set(x.id, '')
+        // Gewählt wurde hier, was dort jemand wissentlich weggenommen hat: noch einmal.
+        if (open.size === 0) {
+          if (plain.has(m)) for (const x of holders) open.set(x.id, x.v)
+          if (others.length > 0 && holders.length === 0) open.set(keep.id, '')
         }
       }
     }
     if (wasGone && m && value === m && open.size === 0 && !live.has(m)) open.set(keep.id, '')
-    return { value, open, own: own && value === m }
+    return { value, open, own: own && value === m, changed: own }
   }
 
   let verdicts = new Map([...fields].map((f) => [f, judge(f)]))
@@ -210,7 +229,7 @@ export function reconcileDay(input: {
     const apart = (f: string): Verdict => {
       const m = here.get(f) ?? ''
       const open = new Map(alive.flatMap((r) => { const v = there.get(r.id)!.get(f) ?? ''; return v !== m && (v || r.id === keep.id) ? [[r.id, v] as [string, string]] : [] }))
-      return { value: m, open, own: verdicts.get(f)!.own }
+      return { value: m, open, own: verdicts.get(f)!.own, changed: verdicts.get(f)!.changed }
     }
     const wanted = verdicts
     verdicts = new Map([...wanted].map(([f, v]) => [f, differs.includes(f) ? apart(f) : v]))
@@ -220,26 +239,27 @@ export function reconcileDay(input: {
     }
   }
 
-  /** Hier geleert, und andere Zeilen tragen es noch. */
-  const marksFor = (f: string): string => {
-    const v = verdicts.get(f)!
-    const others = new Set(alive.slice(1).flatMap((r) => there.get(r.id)!.get(f) ?? []))
-    return v.own && !v.value && v.open.size === 0 && others.size > 0 ? CLEARED + [...others].join(',') : ''
-  }
   const disputed = [...verdicts].filter(([, v]) => v.open.size > 0).map(([f]) => f)
+  /** Hier ersetzt oder geleert, und eine Zeile trägt es noch, oder ob sie es noch trägt, ist nicht bestätigt. */
+  const replacing = (f: string): Set<string> => {
+    const v = verdicts.get(f)!
+    if (v.open.size > 0) return new Set()
+    const carried = v.changed ? alive.slice(1).map((r) => there.get(r.id)!.get(f) ?? '').filter((h) => v.own || outside(f).plain.has(h)) : []
+    return new Set([...(had(keep.id, f)?.replaced ?? []), ...carried].filter((h) => h && h !== v.value))
+  }
   /** Was dieses Gerät ab jetzt von einer Zeile weiss, so wie sie dort steht. */
   const standing = (id: string, whole = false): Record<string, string> => {
     const out: Record<string, string> = {}
     for (const [f, v] of verdicts) {
       const h = there.get(id)!.get(f) ?? ''
       const was = had(id, f)
-      if (v.open.get(id) === h || (whole && h && (was === undefined || bare(was) !== h))) out[f] = OPEN + h
-      else if (!h && id === keep.id && marksFor(f)) out[f] = marksFor(f)
-      else if (!h) continue
-      else if (h === v.value) out[f] = h
-      else if (was === OUTDATED + h) out[f] = was
-      // Hier entschieden, oder hier geleert, bevor etwas Neues kam: Das bleibt eine eigene Entscheidung, bis die Zeile weg ist.
-      else out[f] = v.own || (!here.has(f) && outside(f).plain.has(h)) ? h : OUTDATED + h
+      const plain = !h ? '' : h === v.value || v.own ? h : OUTDATED + h
+      if (v.open.get(id) === h || (whole && h && (!was || was.open || was.hash !== h))) out[f] = OPEN + h
+      else if (was?.outdated && was.hash === h && h !== v.value) out[f] = OUTDATED + h
+      else {
+        const noted = id === keep.id ? withReplaced(plain, replacing(f)) : plain
+        if (noted) out[f] = noted
+      }
     }
     return out
   }
@@ -282,63 +302,67 @@ export function reconcileDay(input: {
   const stands = there.get(keep.id)!
   const target = keepWants(verdicts)
   const later: SeriesPush[] = []
-  let rejects = false
+  // Auch wenn sich an ihr nichts ändert: Verliert eine andere Zeile, was hier ersetzt ist, wird die bleibende mitgeschrieben,
+  // in derselben Anfrage. Wer dazwischen beide las und das Alte umlegen will, prallt an ihr ab.
+  let touched = [...fields].some((f) => (had(keep.id, f)?.replaced.length ?? 0) > 0)
   for (const r of alive.slice(1)) {
     const t = there.get(r.id)!
     const is = standing(r.id)
     const next = new Map(t)
-    let waits = false
     let blocked = false
     let carried = false
     for (const [f, h] of t) {
       const v = verdicts.get(f)!
-      if (v.open.size > 0) {
-        blocked = true
-        continue
+      if (v.open.size > 0) blocked = true
+      else if (v.value === h) carried ||= stands.get(f) !== h
+      else {
+        touched = true
+        if (v.value) next.set(f, v.value)
+        else next.delete(f)
       }
-      const k = stands.get(f) ?? ''
-      if (v.value && !k) carried = true
-      if (v.value === h) continue
-      rejects = true
-      if (v.value) next.set(f, v.value)
-      else next.delete(f)
-      /*
-       * Steht der neue Wert schon in der bleibenden Zeile, geht das Alte erst, wenn die bestätigt ist: Sonst wüsste dieses
-       * Gerät nach einer Ablehnung nicht mehr, dass es das Alte selbst ersetzt hat. Geleertes geht zugleich: Läse jemand
-       * dazwischen, legte er das Geleerte um, und die Bedingung an der bleibenden Zeile hielte ihn nicht auf.
-       */
-      if (k && k === v.value) waits = true
     }
     const reduced = [...next].some(([f, h]) => t.get(f) !== h) || next.size !== t.size
-    const write = (value: Entry | null, late: boolean) => {
-      const shared = value && Object.fromEntries([...next].map(([f, h]) => [f, t.get(f) === h && is[f] !== undefined ? is[f] : h]))
-      ;(late ? later : plan.pushes).push({ area: 'diary', id: r.id, value, expected: r.revision, shared, ...(late ? { after: key(keep.id) } : {}) })
+    const reduce = () => {
+      const shared = Object.fromEntries([...next].map(([f, h]) => [f, t.get(f) === h && is[f] !== undefined ? is[f] : h]))
+      plan.pushes.push({ area: 'diary', id: r.id, value: build(next, r.id, r.value), expected: r.revision, shared, with: key(keep.id) })
     }
+    const remove = (): SeriesPush => ({ area: 'diary', id: r.id, value: null, expected: r.revision, shared: null })
     if (blocked) {
-      if (reduced) write(build(next, r.id, r.value), waits)
-    } else if (!carried || waits) {
-      // Umgelegtes steht erst in der bleibenden Zeile, dann geht diese.
-      write(null, carried || waits)
-    } else if (reduced) {
-      write(build(next, r.id, r.value), false)
+      if (reduced) reduce()
+    } else if (!carried) plan.pushes.push({ ...remove(), with: key(keep.id) })
+    else if (reduced) {
+      reduce()
       plan.again = true
-    } else write(null, true)
+    } else later.push({ ...remove(), after: key(keep.id) }) // Umgelegtes steht erst in der bleibenden Zeile, dann geht diese.
   }
   const moves = target.size !== stands.size || [...target].some(([f, h]) => stands.get(f) !== h)
-  if (moves || rejects || later.length > 0) {
+  if (moves || touched || later.length > 0) {
     const value = build(target, keep.id, moves ? plan.local.value : keep.value)
     if (!moves) value.updatedAt = now
     const shared: Record<string, string> = {}
     for (const [f, v] of verdicts) {
       const h = target.get(f) ?? ''
-      if (v.open.get(keep.id) === h) shared[f] = OPEN + h
-      else if (h) shared[f] = h
-      else if (marksFor(f)) shared[f] = marksFor(f)
+      const noted = v.open.get(keep.id) === h ? OPEN + h : withReplaced(h, replacing(f))
+      if (noted) shared[f] = noted
     }
-    if (moves || rejects) plan.pushes.unshift({ area: 'diary', id: keep.id, value, expected: keep.revision, shared })
+    plan.pushes.unshift({ area: 'diary', id: keep.id, value, expected: keep.revision, shared })
   }
   plan.pushes.push(...later)
   return plan
+}
+
+/**
+ * Die Antwort «dort» gilt für den Tag. Ist der hiesige Eintrag seit der Frage gelöscht und für diesen Tag schon ein neuer da,
+ * geht sie in den: Zwei Einträge für einen Tag legt keine Antwort an.
+ */
+export function takeDay(c: Pick<Conflict, 'fields' | 'theirs'>, today: Entry): Entry {
+  const theirs = fieldsOf('diary', c.theirs!)
+  const own = fieldsOf('diary', today)
+  for (const f of c.fields.length > 0 ? c.fields : theirs.keys()) {
+    if (theirs.has(f)) own.set(f, theirs.get(f))
+    else own.delete(f)
+  }
+  return valueOf('diary', own, today)
 }
 
 /** Eine Frage ist beantwortet: Was sie nannte, ist gesehen. Eine dritte Fassung bleibt offen und wird danach gefragt. */
@@ -350,7 +374,8 @@ export function answerDay(series: SeriesBase, c: Pick<Conflict, 'fields' | 'thei
     const next = { ...row[1] }
     for (const f of c.fields.length > 0 ? c.fields : Object.keys(next)) {
       const h = theirs.has(f) ? hashOf(theirs.get(f)) : ''
-      if (!isAsked(next[f]) || (next[f] !== OPEN && bare(next[f]) !== h)) continue
+      const w = next[f] === undefined ? undefined : markOf(next[f])
+      if (!w?.open || (w.hash !== '' && w.hash !== h)) continue
       if (h) next[f] = h
       else delete next[f]
     }
@@ -361,34 +386,49 @@ export function answerDay(series: SeriesBase, c: Pick<Conflict, 'fields' | 'thei
 /**
  * Was dieses Gerät von einer Zeile weiss, das Gesendete ohne Antwort eingerechnet: `learned` (`syncMerge.ts`) mit den Zeichen
  * von oben. `later`: Dort wurde seither geschrieben. Steht trotzdem das Alte da, kam das Gesendete nie an, oder jemand hat
- * es gesehen und zurückgestellt. Zu unterscheiden ist das nicht, also ist es offen.
+ * es gesehen und zurückgestellt. Zu unterscheiden ist das nicht: Hier ist es ersetzt, dort steht es, also wird gefragt.
  */
 export function learnedDay(theirs: Entry | null, base: Shared | undefined, sent: Shared | undefined, later: boolean): Shared | undefined {
   if (sent === undefined || base === OPEN) return base
-  if (!theirs) return sent === GONE ? GONE : base
+  if (sent === GONE && (!theirs || typeof base !== 'object')) return theirs ? base : GONE
   const old = typeof base === 'object' ? base : {}
-  const gone = typeof sent !== 'object'
-  if (gone && typeof base !== 'object') return base
-  const there = fieldsOf('diary', theirs)
-  const said = (h: string | undefined) => (h === undefined || h.startsWith(CLEARED) ? '' : bare(h))
+  const there = theirs ? fieldsOf('diary', theirs) : null
+  const said = (h: string | undefined) => (h === undefined ? '' : markOf(h).hash)
   const out = { ...old }
   let changed = false
-  for (const f of new Set([...Object.keys(old), ...(gone ? [] : Object.keys(sent))])) {
-    const s = gone ? undefined : sent[f]
-    if (isAsked(old[f]) || isAsked(s) || said(s) === said(old[f])) continue
-    const now = there.has(f) ? hashOf(there.get(f)) : ''
-    if (now === said(s)) {
+  for (const f of new Set([...Object.keys(old), ...(typeof sent === 'object' ? Object.keys(sent) : [])])) {
+    const s = typeof sent === 'object' ? sent[f] : undefined
+    if (old[f]?.startsWith(OPEN) || s?.startsWith(OPEN) || said(s) === said(old[f])) continue
+    const now = there?.has(f) ? hashOf(there.get(f)) : ''
+    // Dort gelöscht: Ob der Löschende das Gesendete vor sich hatte oder das davor, weiss niemand.
+    if (!there) {
+      if (base === undefined) continue
+      out[f] = withReplaced('', [said(old[f]), said(s)])
+    } else if (now === said(s)) {
       if (s === undefined) delete out[f]
       else out[f] = s
-    } else if (later && now === said(old[f])) out[f] = OPEN + now
-    else continue
+    } else if (later && now === said(old[f])) {
+      if (now) out[f] = withReplaced('', [now])
+      else out[f] = OPEN
+    } else continue
     changed = true
   }
   return changed ? out : base
 }
 
-/** Für den Weg je Kennung: Dort gibt es weder «überholt» noch «hier geleert». */
+/** Die bleibende Zeile ist geschrieben, und alles, was mit ihr gehen sollte, ist bestätigt: Ersetztes kann nicht mehr zurückkommen. */
+export function settledDay(shared: Shared): Shared {
+  if (typeof shared !== 'object' || !hasReplaced(shared)) return shared
+  return Object.fromEntries(Object.entries(shared).flatMap(([f, h]) => (h.split(REPLACED)[0] ? [[f, h.split(REPLACED)[0]]] : [])))
+}
+
+/** Für den Weg je Kennung: Dort gibt es weder «überholt» noch «hier ersetzt». */
 export function plainShared(shared: Shared): Shared {
-  if (typeof shared !== 'object' || !Object.values(shared).some((h) => h.startsWith(OUTDATED) || h.startsWith(CLEARED))) return shared
-  return Object.fromEntries(Object.entries(shared).flatMap(([f, h]) => (h.startsWith(CLEARED) ? [] : [[f, h.startsWith(OUTDATED) ? bare(h) : h]])))
+  if (typeof shared !== 'object' || !Object.values(shared).some((h) => h.startsWith(OUTDATED) || h.includes(REPLACED))) return shared
+  return Object.fromEntries(
+    Object.entries(shared).flatMap(([f, h]) => {
+      const w = markOf(h)
+      return w.open ? [[f, OPEN + w.hash]] : w.hash ? [[f, w.hash]] : []
+    }),
+  )
 }

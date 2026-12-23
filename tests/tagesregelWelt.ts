@@ -1,6 +1,6 @@
 import { emptyAthlete } from '../src/lib/store/schema'
 import { GONE, standing, takeTheirs, type Conflict, type Shared } from '../src/domain/syncMerge'
-import { answerDay } from '../src/domain/syncDay'
+import { answerDay, settledDay, takeDay } from '../src/domain/syncDay'
 import { reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '../src/domain/syncSeries'
 import { fieldsOf, hashOf, remark, type DeletionMark, type Entry } from '../src/domain/syncRecords'
 
@@ -27,7 +27,7 @@ interface Zeile {
   /** Welche Ereignisse kannte, wer sie zuletzt schrieb. */
   kannte: number[]
 }
-interface Lauf { pushes: SeriesPush[]; bestaetigt: string[]; zweiter: boolean; runde: number; nochmal: boolean; sauber: boolean }
+interface Lauf { wissen: Record<string, number[]>; pushes: SeriesPush[]; bestaetigt: string[]; zweiter: boolean; runde: number; nochmal: boolean; sauber: boolean }
 interface Geraet {
   diary: Entry[]
   marks: DeletionMark[]
@@ -116,7 +116,9 @@ export function antworte(w: Welt, i: number, wahl: 'mine' | 'theirs') {
     const n = Math.max(m?.n ?? 0, c.markN) + (gone && c.markN > (m?.n ?? 0) ? 0 : 1)
     g.marks = [...g.marks.filter((x) => x !== m), { area: 'diary', id: c.id, at: T0, n, gone }]
   }
-  if (wahl === 'theirs') {
+  const heute = !mine && c.theirs ? g.diary[0] : undefined
+  if (wahl === 'theirs' && heute) g.diary = g.diary.map((e) => (e === heute ? takeDay(c, e) : e))
+  else if (wahl === 'theirs') {
     const next = takeTheirs(c, mine)
     g.diary = [...g.diary.filter((e) => e.id !== c.id), ...(next ? [next] : [])]
     if (!c.theirs) mark(true)
@@ -126,7 +128,7 @@ export function antworte(w: Welt, i: number, wahl: 'mine' | 'theirs') {
   // Wer antwortet, hat beide Fassungen vor sich, und mit der dortigen, was ihr Schreiber abgelöst hat.
   for (const f of orte as Feld[]) for (const id of c.rows ?? [c.id]) merke(g, w, f, g.las[id] ?? [])
   const kannte = [...g.sah].sort((a, b) => a - b)
-  for (const f of FELDER) if (orte.includes(f)) w.buch.push({ feld: f, wert: wertVon(g.diary.find((e) => e.id === c.id) ?? (wahl === 'mine' ? g.diary[0] : null), f), geraet: i, kannte })
+  for (const f of FELDER) if (orte.includes(f)) w.buch.push({ feld: f, wert: wertVon(g.diary.find((e) => e.id === c.id) ?? (wahl === 'mine' || heute ? g.diary[0] : null), f), geraet: i, kannte })
   eigene(w, i)
 }
 
@@ -136,7 +138,8 @@ const ATHLET = emptyAthlete()
 
 function lies(w: Welt, i: number, runde = 0) {
   const g = w.geraete[i]
-  const full = g.cursor === null
+  // Steht eine Frage offen, liest die App diesen Bestand ganz (`history` in `sync.ts`).
+  const full = g.cursor === null || g.conflicts.length > 0
   const rows: ReadRow[] = w.zeilen.filter((z) => full || z.rev > g.cursor!).map((z) => ({ area: 'diary', id: z.id, revision: z.rev, value: z.value, day: DAY }))
   const plan = reconcileSeries({ ...ATHLET, diary: g.diary, deletions: g.marks } as never, rows, g.base, g.conflicts, { full, purgedThrough: 0, halfway: g.halfway, sent: g.sent })
   for (const r of rows) if (r.revision !== g.base[`diary/${r.id}`]?.[0] && !plan.left.has(`diary/${r.id}`)) delete g.sent[`diary/${r.id}`]
@@ -148,15 +151,16 @@ function lies(w: Welt, i: number, runde = 0) {
   if (plan.incomplete || plan.waiting) g.cursor = null
   else g.cursor = w.rev
   g.halfway = plan.pushes.length > 0
-  g.lauf = { pushes: plan.pushes, bestaetigt: [], zweiter: false, runde, nochmal: plan.incomplete, sauber: true }
   g.fertig = false
   for (const z of w.zeilen) {
     if (!rows.some((x) => x.id === z.id)) continue
     g.las[z.id] = [...z.kannte]
     // Übernommen und zu sehen: Dann kennt dieser Mensch auch, was der Schreiber dabei abgelöst hat.
-    const c = g.conflicts.find((x) => x.id === z.id || x.rows?.includes(z.id))
-    for (const f of FELDER) if (z.value && wertVon(z.value, f) === zeigt(g, f) && !(c && (c.fields.length === 0 || c.fields.includes(f)))) merke(g, w, f, z.kannte)
+    for (const f of FELDER) if (z.value && wertVon(z.value, f) === zeigt(g, f)) merke(g, w, f, z.kannte)
   }
+  // Was der Mensch zu einem Feld weiss, steckt nur dann in der Zeile, wenn dort steht, was er sieht. Zu einer offenen Frage nicht.
+  const wissen = Object.fromEntries(plan.pushes.map((p) => [p.id, FELDER.filter((f) => wertVon(p.value, f) === zeigt(g, f)).flatMap((f) => g.sah.filter((n) => w.buch[n].feld === f))]))
+  g.lauf = { wissen, pushes: plan.pushes, bestaetigt: [], zweiter: false, runde, nochmal: plan.incomplete, sauber: true }
   if (plan.pushes.length === 0) ende(w, i)
 }
 const unterwegs = (g: Geraet, p: SeriesPush) => {
@@ -189,11 +193,12 @@ function sende(w: Welt, i: number, was: 'kommt an' | 'Antwort verloren' | 'Abbru
   const l = g.lauf!
   const batch = naechsteAnfrage(l)
   if (l.zweiter) for (const p of batch) unterwegs(g, p)
-  const antworten = was === 'Abbruch' ? [] : batch.map((p) => server(w, p, [...g.sah]))
+  const antworten = was === 'Abbruch' ? [] : batch.map((p) => server(w, p, l.wissen[p.id]))
   if (was !== 'kommt an') {
     g.lauf = null
     return
   }
+  const erledigt = new Set<string>()
   batch.forEach((p, n) => {
     const a = antworten[n]
     const key = `${p.area}/${p.id}`
@@ -204,8 +209,11 @@ function sende(w: Welt, i: number, was: 'kommt an' | 'Antwort verloren' | 'Abbru
         g.cursor = null
         // Inzwischen hier zurückgeholt: Gelöscht ist es dort, und damit ist dieses Löschen erledigt.
         if (g.diary.some((e) => e.id === p.id)) delete g.base[key]
-      } else if (p.shared == null || a.revision == null) delete g.base[key]
-      else g.base[key] = [a.revision, p.shared]
+      } else {
+        erledigt.add(p.id)
+        if (p.shared == null || a.revision == null) delete g.base[key]
+        else g.base[key] = [a.revision, p.shared]
+      }
       l.bestaetigt.push(key)
       const { theirs } = p
       if (theirs) g.conflicts = g.conflicts.map((c) => (c.id === p.id ? { ...c, theirs, revision: a.revision } : c))
@@ -214,6 +222,8 @@ function sende(w: Welt, i: number, was: 'kommt an' | 'Antwort verloren' | 'Abbru
     l.sauber = false
     if (a.status === 'gone' || (a.revision != null && g.cursor != null && a.revision <= g.cursor)) g.cursor = null
   })
+  const fehlt = new Set(batch.filter((p) => !erledigt.has(p.id)).map((p) => p.with))
+  for (const p of batch) if (erledigt.has(p.id) && p.value && !p.with && !fehlt.has(`diary/${p.id}`)) g.base[`diary/${p.id}`] = [g.base[`diary/${p.id}`][0], settledDay(g.base[`diary/${p.id}`][1])]
   if (!l.zweiter && l.pushes.some((p) => p.after)) {
     l.zweiter = true
     if (naechsteAnfrage(l).length > 0) return
@@ -280,10 +290,7 @@ for (let v = 0; v < 400; v++) abdruecke.set(hashOf(v), v)
 export function gestalt(w: Welt): string {
   const namen = new Map<number, number>()
   const v = (x: number | null) => (x === null ? '-' : (namen.get(x) ?? namen.set(x, namen.size).get(x)!))
-  const h = (s: string) => {
-    const bare = /^[?~!]/.test(s) ? s.slice(1) : s
-    return `${s.slice(0, s.length - bare.length)}${bare === '' ? '' : bare.split(',').map((x) => v(abdruecke.get(x) ?? -1)).join()}`
-  }
+  const h = (s: string) => s.replace(/2-[0-9a-z]+-[0-9a-z]+/g, (x) => String(v(abdruecke.get(x) ?? -1)))
   const sh = (s: Shared) => (typeof s === 'string' ? `"${s}"` : FELDER.map((f) => (s[f] === undefined ? '-' : h(s[f]))).join(','))
   const e = (x: Entry | null | undefined) => (x ? `${String(x.id)}:${v(wertVon(x, 'weightKg'))},${v(wertVon(x, 'steps'))}` : '0')
   const revs = [...new Set([0, w.rev, ...w.zeilen.map((z) => z.rev), ...w.geraete.flatMap((g) => [g.cursor ?? 0, ...Object.values(g.base).map((b) => b[0]), ...(g.lauf?.pushes ?? []).map((p) => p.expected ?? 0)])])].sort((a, b) => a - b)
