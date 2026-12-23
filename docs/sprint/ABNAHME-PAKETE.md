@@ -64,7 +64,7 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 | A10 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A10-1 bis A10-8 behoben) | T1 bis T13 nach den Audit-Schritten behoben; `abnahme-training` |
 | A11 | **nicht abnahmefähig** (geringer Mangel A11-5) | Formelschutz hält bei 20 000 Zufallstexten, auch an Semikolon und Tabulator getrennt; negative Zahlen bleiben Zahlen. A11-1 bis A11-4 behoben. Nicht in Excel geprüft; `abnahme-csv` |
 | A12 | **nicht prüfbar** (Messung am Telefon fehlt), in Chromium kein Mangel | 20 Laufanalysen je Bau, JS-Objekte: vorher +13,8 ± 0,9 KB je Analyse, nachher +0,5 ± 0,1 KB. Punkte bei 22 von 22 Bildern bitgleich, CPU und GPU. Der gesamte JS-Speicher wächst in beiden Bauten weiter (0,063 und 0,052 MB je Analyse), Ursache nicht geklärt. Im Prüfvideo der Messung wurde keine Person erkannt |
-| A17 | **nicht abnahmefähig** (geringer Mangel A17-1; Nachweis fehlt: Firefox, WebKit) | Schutzregeln, 19 Kriterien, siehe Abschnitt A17 unten; `abnahme-schutzregeln` |
+| A17 | **nicht abnahmefähig** (A17-1 inzwischen behoben; Nachweis fehlt: Firefox, WebKit) | Schutzregeln, 19 Kriterien, siehe Abschnitt A17 unten; `abnahme-schutzregeln` |
 
 ### Nachprüfung auf `61e7ad20` (mit `cloud/integration` `609b11a`)
 
@@ -223,7 +223,7 @@ cloud/s-schutz-2 eingemischt ist. Die übrigen Änderungen des Zweigs sind nicht
 
 ### A17 Schutzregeln
 
-**Nicht abnahmefähig** (geringer Mangel A17-1; Nachweis fehlt: Firefox, WebKit). KI-Prüfung; die in `vorschlaege.md` verlangte Fachprüfung fehlt weiter.
+**Nicht abnahmefähig** (A17-1 inzwischen behoben; Nachweis fehlt: Firefox, WebKit). KI-Prüfung; die in `vorschlaege.md` verlangte Fachprüfung fehlt weiter.
 Eigene Fälle `abnahme-schutzregeln`, dazu `schutz-*` der Bauseite.
 
 | Kriterien | Ergebnis |
@@ -350,6 +350,7 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | VA-1 | mittel, vorläufig | Videoauswertung (Sprung, Hantelweg): Trifft ein Bild ein, bevor der Browser `play()` bestätigt hat, hält die App an, der Browser lehnt das `play()` ab, und `videoFrames.ts:252` und `:259` werten das als Ende oder Lesefehler. Folge: «Dieses Video lässt sich hier nicht lesen», oder die Auswertung gilt nach 2 bis 10 von rund 88 Bildern als fertig, beim Sprung ohne Hinweis. In Chromium nachgestellt, auf `e630a69b` und `437e9274`; einmal in Firefox passend dazu gescheitert, Ursache dort noch nicht belegt (Lauf 51240689845). Nicht in `fcb5f5c8`. `videoPose.ts:255` und `:260` (Laufanalyse) sind ähnlich gebaut, ungeprüft | `abnahme-video-start`: Bestätigung von `play()` um 50 ms verzögert, Sprungvideo auswerten |
 | A14-16 | gering | Zehnerskalen (Peak Week gemessen; Körperbild, Libido und RPE nutzen dasselbe Element): Tasten 18,6 px breit bei 22,6 px Abstand statt 24 px (WCAG 2.5.8) | Peak Week, Tag eintragen, 320 px |
 | A17-1 | gering | Der Befund «Tempo bei gleichem Puls hat sich bewegt» trägt ab 10 Läufen «Belegt durch deine Daten»; 10 s/km und 10 Läufe sind eigene Setzungen. `schwellen.md:554` schlägt «Hinweis» vor, in `vorschlaege.md` fehlt der Punkt | `runFinding.ts:85`, 10 Läufe im selben Pulsband, 10 s/km schneller |
+| A17-1, Nachprüfung auf `e630a69b` | **behoben** | Der Befund trägt jetzt immer «Hinweis» (`runFinding.ts`), je dreimal grün auf Telefon und Desktop | `abnahme-schutzregeln` |
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |
 | A11-3 | mittel | Die eigene Export-CSV wird beim Einlesen nicht erkannt | Bericht-CSV einlesen |
 | A11-4 | mittel | Notizen gehen beim Wiedereinlesen verloren | wie A11-3 |
@@ -363,6 +364,7 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | A14-3 | mittel | Athletenwahl: Escape schliesst nicht; falsche Listenrollen (axe critical) | Trainermodus |
 | A14-1 | mittel | «Grundlage»-Blatt: Tab läuft hinaus, Fokus kehrt nicht zurück | Grundlage öffnen, Tab, Escape |
 | A14-4, A14-5, A14-2 | mittel | Alle Seiten gleicher Titel; Rollposition bleibt beim Seitenwechsel stehen; Fokus fällt auf `body` | `/mehr` nach `/profil` |
+| A14-5, Nachprüfung auf `e630a69b` | mittel, **nicht behoben** | Nur der erste Besuch einer Seite beginnt oben, weil sie da noch lädt und kurz leer ist. Ab dem zweiten Besuch bleibt die Rollposition stehen, Telefon und Desktop; der frühere Prüffall sah nur den ersten | `/mehr` → `/profil` → zurück → rollen → `/profil`: beginnt bei 600 px statt oben |
 | A14-6, A14-7 | mittel, gering | Schrift 200 %: Name der Einheit 0 px breit; `/training`, `/sportmodul`, `/impressum` rollen waagrecht | Schriftgrösse 200 % |
 | A14-8, A14-9 | mittel, gering | Kontrast: Nachbarmonat 2,7:1 hell, 3,7:1 dunkel; gesperrte Stufen 4,0:1; Zeitangabe 4,45:1 hell, 4,15:1 dunkel | Kalender, Tarifseite, neue Diagnostik |
 | A14-10, A14-12 | gering | Verweise 19,5 px hoch; Liste im Neuigkeiten-Fenster ohne Tastaturzugang | Testdetails, Neuigkeiten |
