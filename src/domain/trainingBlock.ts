@@ -506,7 +506,7 @@ const NEXT_PHASE: Record<Phase, Phase> = { GPP: 'BUILD', BUILD: 'SPECIFIC', SPEC
 
 export interface NextBlockSuggestion {
   phase: Phase
-  /** Messungen ohne belegte Verbesserung. Hält eine frühere Verbesserung an, steht der Test nicht hier. */
+  /** Messungen ohne belegte Verbesserung. Hält eine Verbesserung an, die im Block begann, steht der Test nicht hier. */
   unproven: string[]
   missing: string[]
 }
@@ -517,9 +517,11 @@ export interface NextBlockSuggestion {
  * Retests nichts belegt haben oder fehlen, und die nächste Phase als Vorschlag.
  */
 export function nextBlockSuggestion(block: StoredTrainingBlock, report: BlockReport): NextBlockSuggestion {
+  // Eine Verbesserung von vor dem Block sagt nichts über den Block.
+  const heldInBlock = (held: JudgedChange['held']) => held?.verdict === 'better' && resultDay(held.since) >= block.startDay
   return {
     phase: NEXT_PHASE[block.phase],
-    unproven: report.metrics.filter((m) => m.status === 'measured' && m.report && m.report.verdict !== 'better' && m.report.held?.verdict !== 'better').map((m) => m.metric),
+    unproven: report.metrics.filter((m) => m.status === 'measured' && m.report && m.report.verdict !== 'better' && !heldInBlock(m.report.held)).map((m) => m.metric),
     missing: report.metrics.filter((m) => m.status === 'open').map((m) => m.metric),
   }
 }

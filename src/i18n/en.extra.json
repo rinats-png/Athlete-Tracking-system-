@@ -564,10 +564,10 @@
     "repeat": "Repeating the test on another day helps to clarify whether it lasts: a single drop can also be chance.",
     "declined": "{{name}}: {{amount}} {{unit}} worse, beyond measurement error (proven from {{limit}} {{unit}}).",
     "held": {
-      "above": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly above the average of the {{n}} measurements before.",
-      "below": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly below the average of the {{n}} measurements before.",
-      "aboveLower": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly above the average of the {{n}} measurements before. In this test, lower is better.",
-      "belowLower": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly below the average of the {{n}} measurements before. In this test, lower is better."
+      "above": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly above the average of the {{n}} measurements before {{from}}.",
+      "below": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly below the average of the {{n}} measurements before {{from}}.",
+      "aboveLower": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly above the average of the {{n}} measurements before {{from}}. In this test, lower is better.",
+      "belowLower": "From {{from}} to {{to}}, every comparable measurement (the last of each day) was clearly below the average of the {{n}} measurements before {{from}}. In this test, lower is better."
     },
     "otherWithin": "Other judged tests: no change beyond the measurement error ({{count}})."
   },

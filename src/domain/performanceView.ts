@@ -183,6 +183,8 @@ export interface AthleteToday {
   basis: BasisSummary
   coverage: Coverage | null
   changes: RecentChange[]
+  /** Der jüngste Test, bei dem eine Veränderung anhält, auch wenn er nicht unter `changes` steht. */
+  held: RecentChange | null
   changeCounts: ReturnType<typeof changeCounts>
   /** Größte messbare Lücke im vorhandenen Profil — nur wenn eine Achse offen ist. */
   gap: RequirementRow | null
@@ -234,6 +236,7 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     basis: basisSummary(profile.disciplineId, results, ratingContextOf(profile), asOf, maxAge),
     coverage: assessmentCoverage(profile.disciplineId, results, asOf),
     changes: changes.slice(0, 3),
+    held: changes.find((c) => c.report.held) ?? null,
     changeCounts: changeCounts(changes),
     gap,
     strongest,

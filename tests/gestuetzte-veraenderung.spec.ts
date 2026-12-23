@@ -3,8 +3,9 @@ import { baselineComparisons } from '../src/domain/analyticsCompare'
 import { coachProof } from '../src/domain/coachProof'
 import { mondayBrief } from '../src/domain/mondayBrief'
 import { assessPerformance } from '../src/domain/performanceAssessment'
-import { changeCounts, recentChanges } from '../src/domain/performanceView'
+import { athleteToday, changeCounts, recentChanges } from '../src/domain/performanceView'
 import { ratingContextOf } from '../src/domain/referenceSelection'
+import { blockReport, nextBlockSuggestion } from '../src/domain/trainingBlock'
 import { goalProgress } from '../src/domain/testGoal'
 import { yearReview } from '../src/domain/yearReview'
 import { readFileSync } from 'node:fs'
@@ -47,10 +48,10 @@ const haelt = (werte: number[]) => { const r = reihe(werte); return heldChange(r
 /** Zeitraum mit Anfang und Ende, vergleichbare Messungen, benannter Vergleichswert. `tage`: Abstand der Messungen in Zehnerschritten. */
 const satzBis = (schritte: number, ende = 0) => {
   const tag = (d: number) => new Intl.DateTimeFormat('de', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(HEUTE.getTime() - d * 86_400_000)).replace(/\./g, '\\.')
-  return new RegExp(`Vom ${tag(1 + (ende + schritte) * 10)} bis ${tag(1 + ende * 10)} lag jede vergleichbare Messung \\(je Tag die letzte\\) deutlich unter dem Mittel der 4 Messungen davor\\.`)
+  return new RegExp(`Vom ${tag(1 + (ende + schritte) * 10)} bis ${tag(1 + ende * 10)} lag jede vergleichbare Messung \\(je Tag die letzte\\) deutlich unter dem Mittel der 4 Messungen vor dem ${tag(1 + (ende + schritte) * 10)}\\.`)
 }
 /** Sätze, die der Angabe daneben widersprechen. */
-const WIDERSPRUCH = /Veränderung ist nicht belegt|zählt deshalb nicht als Veränderung|nicht belegen lässt|Kein beurteilter Test hat sich/
+const WIDERSPRUCH = /Veränderung ist nicht belegt|zählt deshalb nicht als Veränderung|nicht belegen lässt|Kein beurteilter Test hat sich|Noch keine belegte Veränderung|keine Veränderung über der Messschwankung belegt|keine klare Veränderung/i
 
 test.describe('Regel', () => {
   for (const [name, neu, verdict, above] of [['Rückgang', [2200, 2190, 2195, 2205, 2198], 'worse', false], ['Fortschritt', [3200, 3210, 3190, 3205, 3195], 'better', true]] as const) {
@@ -146,8 +147,10 @@ for (const [name, werte] of [['zweite', ZWEITE], ['dritte', DRITTE]] as const) {
       for (const [pfad, ort] of [['/woche', 'week-win'], ['/brief', 'brief-finding'], ['/analyse/jahr', 'year-development'], ['/verlauf/test/cooper_12min', 'history-held'], ['/performance', 'perf-trend-held']] as const) {
         await page.goto(pfad)
         await expect(page.getByTestId(ort), pfad).toContainText(satz)
-        await expect(page.getByTestId(ort), pfad).not.toContainText(WIDERSPRUCH)
+        await expect(page.locator('main'), pfad).not.toContainText(WIDERSPRUCH)
       }
+      await page.goto('/performance')
+      await expect(page.getByTestId('perf-change')).toContainText(satz)
       await page.goto(`/ergebnis/c-${werte.length - 1}`)
       await expect(page.getByTestId('development-held')).toContainText(satz)
       await expect(page.getByTestId('noise-advantage')).toHaveCount(0)
@@ -156,6 +159,7 @@ for (const [name, werte] of [['zweite', ZWEITE], ['dritte', DRITTE]] as const) {
       for (const pfad of ['/einseiter', '/bericht']) {
         await page.goto(pfad)
         await expect(page.locator('main'), pfad).toContainText(satz)
+        await expect(page.locator('main'), pfad).not.toContainText(WIDERSPRUCH)
       }
     })
   })
@@ -211,7 +215,11 @@ test.describe('Spätere Messungen wieder auf dem alten Niveau', () => {
 for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'sv', 'nb', 'da']) {
   test(`Sprache ${lang}: Zeitraum, Zahl der Vergleichsmessungen und kein Widerspruch`, async ({ page }) => {
     const texte = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8'))
-    for (const satz of Object.values(texte.change.held) as string[]) for (const p of ['{{from}}', '{{to}}', '{{n}}']) expect(satz).toContain(p)
+    for (const satz of Object.values(texte.change.held) as string[]) {
+      for (const p of ['{{to}}', '{{n}}']) expect(satz).toContain(p)
+      // Anfang des Zeitraums und Grenze des Vergleichswerts.
+      expect(satz.split('{{from}}')).toHaveLength(3)
+    }
     await page.clock.setFixedTime(HEUTE)
     await openStore(page, bestand(reihe(ZWEITE)))
     await page.evaluate((l) => localStorage.setItem('kydon.locale', l), lang)
@@ -226,3 +234,22 @@ for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'sv', 'nb', 'da']) {
     await expect(page.locator('main')).not.toContainText(nein)
   })
 }
+
+test('Leistungsprofil: die Angabe zählt auch, wenn drei Tests jünger sind', () => {
+  const andere = ['sprint_10m', 'sprint_20m', 'sprint_30m'].flatMap((testSlug, k) =>
+    [3.2, 3.24, 3.19, 3.22, 3.2, 3.21].map((v, i) => ({ ...reihe([...VORHER, 2700])[i], id: `${testSlug}-${i}`, testSlug, score: v, protocol: undefined, performedAt: new Date(HEUTE.getTime() - (6 - i) * 7_200_000 - (5 - i) * 86_400_000 - k * 1000).toISOString() }) as unknown as StoredResult),
+  )
+  const heute = athleteToday({ profile: emptyData().athletes[0].profile, results: [...reihe(ZWEITE), ...andere], workouts: [] }, HEUTE)
+  expect(heute.changes.map((c) => c.slug)).not.toContain('cooper_12min')
+  expect(heute.held).toMatchObject({ slug: 'cooper_12min', report: { held: { verdict: 'worse' } } })
+})
+
+test('Nächster Block: eine anhaltende Verbesserung zählt nur, wenn sie im Block begann', () => {
+  const r = reihe([...VORHER, 3200, 3210])
+  const block = (startDay: string, weeks: number) => ({ id: 'b1', family: 'combat_grappling', disciplineId: 'judo', phase: 'BUILD', startDay, weeks, retestMetrics: ['cooper_12min'], sessions: [], completions: [], status: 'closed', createdAt: startDay, updatedAt: startDay }) as never
+  const offen = (b: never) => nextBlockSuggestion(b, blockReport(b, r, '2026-06-15')).unproven
+  expect(heldChange(r, r.at(-1)!)).toMatchObject({ verdict: 'better', since: r[5].performedAt })
+  // Die Verbesserung kam am 4. Juni: vor dem Block ab 8. Juni, im Block ab 1. Juni.
+  expect(offen(block('2026-06-08', 1))).toEqual(['cooper_12min'])
+  expect(offen(block('2026-06-01', 2))).toEqual([])
+})

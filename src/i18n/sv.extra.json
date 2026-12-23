@@ -564,10 +564,10 @@
     "repeat": "Att upprepa testet en annan dag hjälper till att klargöra om den består: En enstaka nedgång kan också vara slump.",
     "declined": "{{name}}: {{amount}} {{unit}} sämre, över mätfelet (belagt från {{limit}} {{unit}}).",
     "held": {
-      "above": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt över medelvärdet av de {{n}} mätningarna innan.",
-      "below": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt under medelvärdet av de {{n}} mätningarna innan.",
-      "aboveLower": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt över medelvärdet av de {{n}} mätningarna innan. I det här testet är lägre bättre.",
-      "belowLower": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt under medelvärdet av de {{n}} mätningarna innan. I det här testet är lägre bättre."
+      "above": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt över medelvärdet av de {{n}} mätningarna före {{from}}.",
+      "below": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt under medelvärdet av de {{n}} mätningarna före {{from}}.",
+      "aboveLower": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt över medelvärdet av de {{n}} mätningarna före {{from}}. I det här testet är lägre bättre.",
+      "belowLower": "Från {{from}} till {{to}} låg varje jämförbar mätning (den sista per dag) tydligt under medelvärdet av de {{n}} mätningarna före {{from}}. I det här testet är lägre bättre."
     },
     "otherWithin": "Övriga bedömda tester: ingen förändring utöver mätfelet ({{count}})."
   },
