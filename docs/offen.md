@@ -16,12 +16,11 @@ Ruhetag mit einem Fingertipp (Betreiberentscheidung Nr. 5 und Nr. 30): setzen un
 
 | Was | Wartet auf |
 |---|---|
-| Schema: hier 52→55. Beim Einbau des Abgleichs (52→53) und der Rolle «Beides» (53→54) diese Stufen davorsetzen und die Ruhetag-Stufe auf 54→55 ändern; vorher nichts ausliefern, was schon auf 55 steht | Koordination |
+| **Vor Auslieferung:** Schema springt hier 52→55. Stufen 52→53 (Einwilligungen) und 53→54 («Beides») davorsetzen und die Ruhetag-Stufe auf 54→55 ändern. Bis dahin ist «die Kette ist lückenlos …» in `tests/persistence.spec.ts` absichtlich rot | Koordination |
 | `tests/ruhetag-abgleich.spec.ts` lief nur gegen den Abgleich von basis-8; mit den Korrekturen aus `cloud/p0-gesamt` erneut laufen lassen | Koordination |
 | Verbundene Trainer sehen keinen Ruhetag; Entwurf in `docs/entwurf-ruhetag-trainerfreigabe.md` | Betreiber |
 | Ausgelieferte Fassung (`fcb5f5c8`, Schema 42) lässt `restDay` und `loadZero` beim Zurückschreiben weg (`tests/ruhetag-altfassung.spec.ts`, hier nicht erneut gelaufen) | Betreiber, Entscheidung Nr. 3 |
 | Importierte Aktivitäten liegen nur auf dem Gerät, das sie eingelesen hat; anderswo bleibt der Ruhetag dieses Tages stehen | zur Kenntnis |
-| Französische Bildschirme zeigen neben «UA» noch «AU», wo die Einheit fest im Code steht (Belastung, Tagebuch, Wochenrückblick, Cockpit, Training, Profil) | Entwicklung |
 
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 

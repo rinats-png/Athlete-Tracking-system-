@@ -73,9 +73,9 @@ test.describe("Migration", () => {
     let version = 1;
     for (const step of MIGRATIONS) {
       expect(step.from).toBe(version);
-      // 53 (Einwilligungen je Zusage) und 54 (Rolle «Beides») sind vergeben, aber nicht in diesem Stand:
-      // bis sie da sind, springt die Ruhetag-Stufe von 52 auf 55.
-      expect(step.to).toBe(version === 52 ? 55 : version + 1);
+      // Jede Stufe hebt genau um eins: eine übersprungene Nummer liefe für
+      // Bestände, die schon darüber stehen, später nie.
+      expect(step.to, `Lücke in der Stufenkette: ${step.from}→${step.to}. Die Stufen dazwischen (53 Einwilligungen je Zusage, 54 Rolle «Beides») gehören vor die Ruhetag-Stufe; bis dahin nicht ausliefern.`).toBe(step.from + 1);
       version = step.to;
     }
     expect(version).toBe(CURRENT_SCHEMA_VERSION);

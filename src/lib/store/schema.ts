@@ -2713,7 +2713,9 @@ export const MIGRATIONS: Migration[] = [
   {
     // 53 (Einwilligungen je Zusage, Abgleich) und 54 (Rolle «Beides») sind
     // vergeben, aber nicht in diesem Stand: wer sie einbaut, setzt 52→53 und
-    // 53→54 davor und macht diese Stufe zu 54→55.
+    // 53→54 davor und macht diese Stufe zu 54→55. Bis dahin ist der Prüffall
+    // zur Stufenkette (tests/persistence.spec.ts) absichtlich rot: ein Bestand,
+    // der schon auf 55 steht, durchliefe 53 und 54 nie. So nicht ausliefern.
     from: 52,
     to: 55,
     describe: 'Tagebuch: ausdrücklich erklärter Ruhetag (restDay)',
