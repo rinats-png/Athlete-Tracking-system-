@@ -68,6 +68,10 @@ nichts mehr ändern. Was bleibt:
 - PostgREST schickt die Freigabe für den Browser auch bei 426 mit; Lesen, Schreiben und `push_series` sind als 426 lesbar (V10).
 - Fehlt sie, meldet der Browser nur einen Netzfehler (V10). Die neue App zeigt dann keinen Hinweis zum Aktualisieren, die Daten
   bleiben (V9). Abweisen darf darum nur die Datenbank, nicht eine vorgeschaltete Stelle ohne diese Freigabe.
+- **Regel: Unter `/auth/v1/` wird nie abgewiesen.** Eine 426 beim Erneuern der Anmeldung meldet die alte App ab (V12b; die
+  Messungen auf dem Gerät bleiben). Die neue App liest sie dort als 503 und bleibt angemeldet (V12); das schützt nur Geräte,
+  die sie schon haben, und die Abweisung zielt auf die anderen.
+- **Regel: Jede 426 trägt dieselben CORS-Köpfe wie eine gewöhnliche Antwort**, auch die Antwort auf die Voranfrage.
 - Ob die Schnittstelle des Hosters sie bei 426 durchreicht, ist vor dem Scharfschalten an einem Testprojekt nachzusehen.
 
 ## Ablauf und Rücknahme

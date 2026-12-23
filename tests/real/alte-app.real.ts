@@ -1,7 +1,7 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Request } from '@playwright/test'
 import { abgleichen, aktiver, anmelden, ruhe, uhrStellen, type Geraet } from './geraet'
 import { antworten, befund, befunde, befundLoeschen, einGeraet, gesundheit, laborErlaubt, laborWiderrufen, neu, offen, schichtAbgleichen, serverLabor, trainerMitSchluessel, verknuepfen, zeigt, zweiGeraete } from './schicht'
-import { APP, festhalten, sql, type Konto } from './stack'
+import { API, APP, ausfuehren, festhalten, sql, type Konto } from './stack'
 
 /**
  * Was ein Mensch in der alten App gelöscht oder widerrufen hat, muss gelten,
@@ -262,3 +262,61 @@ for (const zuerst of ['neu', 'alt'] as const)
       expect.soft(ja?.zwei, 'nach «Ja»').toMatchObject({ geraet: [61], erlaubt: true, einwilligungGefragt: 0, server: [61] })
       expect.soft(ja?.eins, 'nach «Ja», auf dem anderen Gerät').toMatchObject({ geraet: [61], erlaubt: true, einwilligungGefragt: 0 })
     })
+
+/**
+ * «Endgültig löschen» trifft nur die Fassung, die der Mensch vor sich hatte: der
+ * Server vergleicht `updated_at` auf Gleichheit. Die Datenbank führt Mikrosekunden;
+ * ginge unterwegs eine Stelle verloren, träfe die Löschung nie (A7) oder zu viel (A7b).
+ */
+const stempel = (k: Konto) => sql<{ entry_id: string; at: string; mikro: number; weg: boolean; payload: string }>(`select entry_id, updated_at::text as at, (extract(microseconds from updated_at)::bigint % 1000)::int as mikro, deleted_at is not null as weg, payload from public.health_entries where owner_id = '${k.id}'`)
+for (const [nr, titel] of [
+  ['a7', 'A7 «Endgültig löschen» trifft die Zeile, obwohl ihr Zeitstempel Mikrosekunden trägt'],
+  ['a7b', 'A7b die Zeile ist nach der Frage um eine Mikrosekunde jünger: «Endgültig löschen» trifft sie nicht, es wird noch einmal gefragt'],
+  ['a7c', 'A7c die Zeile wird um eine Mikrosekunde jünger, während die Löschung schon unterwegs ist: der Server weist sie ab'],
+] as const)
+  test(titel, async ({ browser }) => {
+    const { k, eins, phrase } = await einGeraet(browser, nr)
+    await befundLoeschen(eins, 48)
+    await schichtAbgleichen(eins, phrase)
+    await danach(eins, k, phrase)
+    const id = await eins.page.evaluate(() => {
+      const personen = Object.values(JSON.parse(localStorage.getItem('kydon.health.sync.v1')!).athletes) as { rows: Record<string, { held?: string; at: string }> }[]
+      return personen.flatMap((p) => Object.entries(p.rows)).filter(([, zeile]) => zeile.held).map(([zeile, { at }]) => ({ zeile, at }))
+    })
+    expect(id, 'Ausgangslage: genau eine Zeile ist zurückgehalten').toHaveLength(1)
+    const diese = () => stempel(k).find((z) => z.entry_id === id[0].zeile)!
+    const vorher = diese()
+    expect(vorher.mikro, 'Ausgangslage: der Zeitstempel ist feiner als Millisekunden').not.toBe(0)
+    // Ohne den Auslöser, sonst setzte er die Uhrzeit neu.
+    const verschieben = () => ausfuehren(`begin; set local session_replication_role = replica; update public.health_entries set updated_at = updated_at + interval '1 microsecond' where owner_id = '${k.id}' and entry_id = '${id[0].zeile}'; commit`)
+    if (nr === 'a7b') verschieben()
+    const trifft = (r: Request) => r.method() === 'PATCH' && new URL(r.url()).pathname.endsWith('/health_entries') && new URL(r.url()).searchParams.get('entry_id') === `eq.${id[0].zeile}`
+    if (nr === 'a7c')
+      await eins.context.route(`${API}/rest/v1/health_entries**`, async (route) => {
+        if (trifft(route.request()) && gesendet.length === 0) verschieben()
+        await route.fallback()
+      })
+    const gesendet: { filter: string | null; antwort: string }[] = []
+    eins.page.on('response', async (r) => {
+      if (trifft(r.request())) gesendet.push({ filter: new URL(r.url()).searchParams.get('updated_at'), antwort: await r.text().catch(() => '?') })
+    })
+    eins.netz = true
+    await gesundheit(eins)
+    await eins.page.getByTestId('health-missing-drop').click()
+    await ruhe(eins)
+    await schichtAbgleichen(eins, phrase)
+    const nachher = diese()
+    const ende = await lage(eins, k, phrase)
+    festhalten(nr, { gemerkt: id[0].at, vorher: vorher.at, nachher: { at: nachher.at, weg: nachher.weg, inhaltErsetzt: nachher.payload !== vorher.payload }, gesendet, ende })
+    if (nr !== 'a7') {
+      // A7b: schon die App sieht die andere Fassung und schickt nichts. A7c: der Server trifft keine Zeile.
+      expect(gesendet).toEqual(nr === 'a7b' ? [] : [{ filter: `eq.${id[0].at}`, antwort: '[]' }])
+      expect([nachher.weg, nachher.payload === vorher.payload]).toEqual([false, true])
+      expect(ende).toMatchObject({ server: [48, 52], fehltGefragt: 1 })
+      return
+    }
+    expect(gesendet[0]?.filter, 'der Vergleich trägt alle Stellen').toBe(`eq.${id[0].at}`)
+    expect([nachher.weg, nachher.payload !== vorher.payload], 'gelöscht vermerkt, und der Inhalt ist ersetzt').toEqual([true, true])
+    expect(ende).toMatchObject({ geraet: [52], server: [52], fehltGefragt: 0 })
+    expect((await serverLabor(k, phrase)).vermerkt, 'auch im Vermerk ist der Wert nicht mehr lesbar').toEqual([])
+  })

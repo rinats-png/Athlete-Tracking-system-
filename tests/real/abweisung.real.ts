@@ -256,3 +256,49 @@ test('V11 Widerruf der gesundheitsnahen Angaben in der abgewiesenen neuen App: d
   expect.soft(waehrend.gilt, 'der Widerruf selbst').toEqual([false])
   expect(danach).toEqual({ gilt: [false], puls: [null] })
 })
+
+/**
+ * Eine 426 beim Erneuern der Anmeldung (`/auth/v1/token`). Unser Vorschlag weist dort
+ * nie ab; gemessen ist, was geschähe, wenn doch, etwa durch eine Regel vor allen Diensten.
+ */
+async function abweisungBeimErneuern(browser: Parameters<typeof neu>[0], nr: string, neueFassung: boolean) {
+  const k = await konto(nr)
+  const g = await neu(browser, neueFassung ? 'neue App' : 'alte App')
+  if (neueFassung) await g.context.route(`${APP}/**`, (route) => route.continue({ headers: { ...route.request().headers(), 'x-fassung': 'neu' } }))
+  await anmelden(g, k)
+  await messen(g, 3000)
+  await abgleichen(g)
+  const erneuert: string[] = []
+  await g.context.route(`${API}/auth/v1/token**`, async (route) => {
+    if (route.request().method() === 'OPTIONS') return route.fallback()
+    erneuert.push(new URL(route.request().url()).searchParams.get('grant_type') ?? '')
+    await route.fulfill({ status: 426, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"message":"Diese Fassung ist zu alt."}' })
+  })
+  // Die Anmeldung ist abgelaufen: beim nächsten Start muss sie erneuert werden.
+  await g.page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('kydon.auth')!)
+    s.expires_at = Math.floor(Date.now() / 1000) - 60
+    localStorage.setItem('kydon.auth', JSON.stringify(s))
+  })
+  g.netz = true
+  await g.page.goto('/', { waitUntil: 'domcontentloaded' })
+  await expect.poll(() => erneuert.length, { timeout: 20_000, message: 'die App versucht zu erneuern' }).toBeGreaterThan(0)
+  // Der Client versucht es bei 503 bis zu einer halben Minute lang wieder.
+  await g.page.waitForTimeout(35_000)
+  const angemeldet = await g.page.evaluate(() => localStorage.getItem('kydon.auth') != null)
+  const stand = { angemeldet, erneuert: [...new Set(erneuert)], anmeldemaske: await g.page.locator('input[type=password]').count(), werte: await werte(g) }
+  await g.context.unroute(`${API}/auth/v1/token**`)
+  festhalten(nr, stand)
+  return { k, g, stand }
+}
+test('V12 die neue App wird beim Erneuern der Anmeldung abgewiesen: sie bleibt angemeldet und gleicht danach wieder ab', async ({ browser }) => {
+  const { k, g, stand } = await abweisungBeimErneuern(browser, 'v12', true)
+  expect(stand).toEqual({ angemeldet: true, erneuert: ['refresh_token'], anmeldemaske: 0, werte: [3000] })
+  await messen(g, 3111)
+  await abgleichen(g)
+  expect(dokumente(k.id).map((d) => (d.document.results ?? []).map((r) => r.score))).toEqual([[3000, 3111]])
+})
+test('V12b die alte App in derselben Lage verliert ihre Anmeldung, die Messung bleibt: unter /auth/v1/ darf der Server nie abweisen', async ({ browser }) => {
+  const { stand } = await abweisungBeimErneuern(browser, 'v12b', false)
+  expect(stand).toMatchObject({ angemeldet: false, erneuert: ['refresh_token'], werte: [3000] })
+})
