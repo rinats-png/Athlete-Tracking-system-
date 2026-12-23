@@ -12,9 +12,9 @@
  "ausgang": "3d3ff24c",
  "angelegt": "2026-12-23T17:56Z",
  "seit": "2026-12-23T17:56Z",
- "aktiv": "2026-12-23T18:30Z",
+ "aktiv": "2026-12-23T18:38Z",
  "verdichtungen": 1,
- "ergebnis": "B10-B14 auf 9a782573 behoben; Uebernahme nein wegen B15 (laufende Einheit kehrt beim Zuruecknehmen nicht zurueck). Bericht b1126423. Offen: zwei Plaene",
+ "ergebnis": "Alle Teile geprueft. Plaene 2.1: uebernehmen ja, Sperre bleibt. Beschwerden: Uebernahme nein wegen B15. Offen: Nachpruefung B15",
  "gleich": 0,
- "commit": "b1126423"
+ "commit": "5cef2ff5"
 }
