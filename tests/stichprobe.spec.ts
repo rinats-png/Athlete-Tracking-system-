@@ -200,3 +200,16 @@ test('S-8 Planseite und Zusammenfassung nennen gleich viele Tage bis zum Retest'
   await page.reload()
   await expect(page.getByTestId('workout-summary')).toContainText('in 13 Tagen')
 })
+
+test.describe('Kraftverlauf nennt den Trainingstag', () => {
+  test.use({ timezoneId: 'Pacific/Auckland' })
+  // Der Punkt trägt den Trainingstag als «12 Uhr UTC», keinen Zeitpunkt: als Ortstag gelesen stünde hier der 3. Februar.
+  test('auch ab UTC+12 steht im Hinweistext der Tag der Einheit', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-02-10T00:00:00.000Z'))
+    await openGuest(page)
+    const at = '2026-02-02T06:00:00.000Z'
+    await seed(page, { workouts: [{ id: 'w1', day: '2026-02-02', title: 'Kraft', durationMin: null, rpe: null, diarySessionId: null, note: '', createdAt: at, updatedAt: at, exercises: [{ id: 'e1', exerciseKey: 'back_squat', customName: '', sets: [{ id: 's1', weightKg: 100, reps: 5, rir: 0 }] }] }] })
+    await page.goto('/training')
+    await expect(page.locator('svg title', { hasText: /kg$/ }).first()).toHaveText(/^2026-02-02: /)
+  })
+})
