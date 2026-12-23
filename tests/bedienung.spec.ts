@@ -41,3 +41,12 @@ test('A14-4 und A14-2: eigener Titel je Seite, ohne Namen; der Fokus folgt auf d
   await expect(page.locator('main h1')).toBeFocused()
   await expect(page).not.toHaveTitle(vorher)
 })
+
+test('/profil/import rollt bei 320 px nicht quer, auch mit gelesener Datei', async ({ page }) => {
+  await openGuest(page)
+  await page.setViewportSize({ width: 320, height: 693 })
+  await page.goto('/profil/import', { waitUntil: 'domcontentloaded' })
+  await page.locator('input[type="file"]').setInputFiles({ name: 'a.csv', mimeType: 'text/csv', buffer: Buffer.from('Datum;run_5k\n2025-03-01;1234') })
+  await expect(page.locator('ul select').first()).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+})

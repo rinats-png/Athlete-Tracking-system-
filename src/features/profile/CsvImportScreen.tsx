@@ -138,7 +138,7 @@ export function CsvImportScreen() {
           <PanelHeader title={t('csvImport.step2')} note={t('csvImport.step2Hint')} />
           <ul className="divide-y divide-line">
             {table.headers.map((header, index) => (
-              <li key={`${header}-${index}`} className="grid gap-2 px-4 py-3 sm:grid-cols-2 sm:items-center">
+              <li key={`${header}-${index}`} className="grid grid-cols-1 gap-2 px-4 py-3 sm:grid-cols-2 sm:items-center">
                 <span className="min-w-0 text-[14px] font-medium [overflow-wrap:anywhere]">
                   {header || t('csvImport.unnamedColumn')}
                   <span className="block text-[13px] font-normal text-ink-secondary">
