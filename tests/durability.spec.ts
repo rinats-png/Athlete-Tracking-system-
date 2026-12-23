@@ -60,7 +60,7 @@ function ctx(results: StoredResult[]): InsightContext {
 test.describe('Erhalt je Quelle', () => {
   test('Kampfrunden: verglichen wird nur bei gleicher Rundenzahl', () => {
     const rounds = (n: number, offset: number) =>
-      result('combat_rounds', Object.fromEntries(Array.from({ length: n }, (_, i) => [`round${i + 1}Actions`, 40 - i * 3])), offset, {}, 100)
+      result('combat_rounds', { roundSeconds: 180, restSeconds: 60, ...Object.fromEntries(Array.from({ length: n }, (_, i) => [`round${i + 1}Actions`, 40 - i * 3])) }, offset, {}, 100)
     const pts = durabilityPoints([rounds(3, -50), rounds(5, -40), rounds(3, -30), rounds(5, -20), rounds(3, -1)])
     const series = durabilitySeries(pts, 'combat_rounds')
     expect(series.points.map((p) => p.day)).toEqual([day(-50), day(-30), day(-1)])
@@ -134,7 +134,7 @@ test('eine Wiederholung Unterschied ist auch bei ruhiger Vorgeschichte kein Rüc
 })
 
 test('andere Vorgaben gehen nicht in die Reihe ein', () => {
-  const rounds = (seconds: number, offset: number) => result('combat_rounds', { roundSeconds: seconds, round1Actions: 40, round2Actions: 36, round3Actions: 30 }, offset, {}, 100)
+  const rounds = (seconds: number, offset: number) => result('combat_rounds', { roundSeconds: seconds, restSeconds: 60, round1Actions: 40, round2Actions: 36, round3Actions: 30 }, offset, {}, 100)
   const pts = durabilityPoints([rounds(180, -30), rounds(120, -20), rounds(180, -1)])
   expect(pts.map((p) => p.day)).toEqual([day(-30), day(-1)])
 })
@@ -161,7 +161,7 @@ test.describe('Im Bildschirm', () => {
 })
 
 test('Wiederholungen am selben Tag sind weder Streuung noch Trend', () => {
-  const at = (third: number, offset: number, i: number) => ({ ...result('combat_rounds', { round1Actions: 40, round2Actions: 36, round3Actions: third / 5 }, offset, {}, 100), id: `same-${i}` })
+  const at = (third: number, offset: number, i: number) => ({ ...result('combat_rounds', { roundSeconds: 180, restSeconds: 60, round1Actions: 40, round2Actions: 36, round3Actions: third / 5 }, offset, {}, 100), id: `same-${i}` })
   const pts = durabilityPoints([at(180, -30, 1), at(150, -30, 2), at(180, -30, 3), at(150, -30, 4), at(170, -2, 5), at(169, -1, 6)])
   const series = durabilitySeries(pts, pts[0].source)
   expect(series.points.map((p) => p.day)).toEqual([day(-30), day(-2), day(-1)])

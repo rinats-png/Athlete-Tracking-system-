@@ -4,7 +4,7 @@ import { outdatedMetric } from '@/domain/metricContract'
 import { RUN_DISTANCES, moduleFor, type ModuleMetric, type SportModule } from '@/data/sportModules'
 import type { SportCategoryId } from '@/data/sportProfiles'
 import type { StoredResult } from '@/lib/store/localStore'
-import { sameProtocol } from '@/domain/protocolMatch'
+import { incomparableReason, sameProtocol } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { isMetricShown } from '@/domain/retiredMetrics'
 
@@ -51,8 +51,8 @@ function pick(results: StoredResult[], metric: ModuleMetric): MetricReadout {
     .filter((r) => metric.fromTests.includes(r.testSlug) && typeof r.metrics[metric.key] === 'number' && !outdatedMetric(r, metric.key))
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
 
-  const latest = matching[0] ?? null
-  const previous = latest ? (matching.slice(1).find((r) => sameProtocol(r, latest)) ?? null) : null
+  const latest = matching.find((r) => incomparableReason(r) == null) ?? matching[0] ?? null
+  const previous = latest ? (matching.find((r) => r !== latest && r.performedAt <= latest.performedAt && sameProtocol(r, latest)) ?? null) : null
   const latestValue = latest ? latest.metrics[metric.key] : null
   const previousValue = previous ? previous.metrics[metric.key] : null
 

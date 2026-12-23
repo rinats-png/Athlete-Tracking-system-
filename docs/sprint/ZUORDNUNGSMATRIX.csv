@@ -116,7 +116,7 @@ rechenweg_nr;rechenweg;datei;stand;registereintraege;externe_schluessel
 "B-23e";"Sekunden je Station";"data/testCatalogDocument.ts:333";"geprüft";"";""
 "B-23f";"Herzfrequenzdrift";"lib/metrics/index.ts:178";"geprüft";"";""
 "B-23g";"Effizienz Watt/Schlag und W/kg";"data/testCatalogDocument.ts:484";"geprüft";"";""
-"B-24a";"Critical Swim Speed";"data/testCatalogExtended.ts:38";"geprüft";"";""
+"B-24a";"Critical Swim Speed";"data/testCatalogExtended.ts:38";"geprüft";"css_pace_s_100m";""
 "B-24b";"Schwimm-Technikwert";"lib/metrics/index.ts:143";"geprüft";"swim_technique_score";""
 "B-24c";"Züge je 100 m";"data/testDeriveShared.ts:48";"geprüft";"";""
 "B-25";"CSS bei t400 < 2·t200";"data/testCatalogExtended.ts:38";"abweichend M-B25";"";""

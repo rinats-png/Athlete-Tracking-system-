@@ -1,3 +1,4 @@
+import { brickPace } from '@/domain/entryHints'
 import { sameDevice } from '@/domain/reactionTime'
 import { PRESET_METHODS, PROTOCOL_VERSION } from '@/data/protocolV1'
 import { getTest } from '@/data/testCatalog'
@@ -96,6 +97,48 @@ export const roundCount = ({ testSlug, values }: Pick<StoredResult, 'testSlug' |
 export const hasTransitions = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean =>
   testSlug === 'hyrox_simulation' && Number(values?.roxzoneSeconds) > 0
 
+/** Tragetest nach fester Vorschrift (2 × 18 kg, 4 × 22,86 m): die Variante nennt Last und Strecke schon. */
+const variantFixesConditions = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean => testSlug === 'farmers_carry' && values?.carryForm === 1
+
+/**
+ * Pflichtvorgaben, die am Ergebnis fehlen: ältere Gruppentests fragten nur den
+ * Hauptwert ab. Ohne Last oder Bahnlänge ist unbekannt, was gemessen wurde; ein
+ * solches Ergebnis ist mit keinem anderen vergleichbar, auch nicht mit einem
+ * ohne Angabe. Freiwillige Vorgaben (Strecke beim Schlitten) zählen nicht dazu.
+ */
+export function missingConditions({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): string[] {
+  const keys = CONDITION_FIELDS[testSlug]
+  if (!keys || variantFixesConditions({ testSlug, values })) return []
+  const required = new Set(getTest(testSlug)?.fields.filter((f) => f.required).map((f) => f.key))
+  return keys.filter((key) => required.has(key) && values?.[key] == null)
+}
+
+/**
+ * Die freiwillige Strecke (Tragetest, Schlitten, Treppe, Marsch) fehlt. Solche
+ * Ergebnisse stehen nur untereinander im Vergleich, und die Oberfläche sagt es dazu.
+ */
+export function distanceNotStated({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean {
+  if (variantFixesConditions({ testSlug, values })) return false
+  return !!CONDITION_FIELDS[testSlug]?.includes('distanceM') && !getTest(testSlug)?.fields.find((f) => f.key === 'distanceM')?.required && values?.distanceM == null
+}
+
+/**
+ * Warum ein Ergebnis mit keinem anderen verglichen wird, als Textschlüssel:
+ * eine Pflichtvorgabe fehlt, oder die Gesamtzeit im Koppeltest kann keine sein.
+ * Es bleibt sichtbar, ist aber weder Bestleistung noch Ausgangswert.
+ */
+export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'values'>): 'quality.missingCondition' | 'quality.brickTotal' | null {
+  if (missingConditions(result).length > 0) return 'quality.missingCondition'
+  const { durationSeconds, bikeMinutes, runDistanceM } = result.values ?? {}
+  if (result.testSlug === 'brick_bike_run' && durationSeconds != null && brickPace(durationSeconds, bikeMinutes, runDistanceM) == null) return 'quality.brickTotal'
+  return null
+}
+
+/** Die jüngste vergleichbare Messung einer Reihe in zeitlicher Folge; gibt es keine, die jüngste. */
+export function latestComparable<T extends Pick<StoredResult, 'testSlug' | 'values'>>(sorted: T[]): T | undefined {
+  return sorted.filter((r) => incomparableReason(r) == null).at(-1) ?? sorted.at(-1)
+}
+
 /** Alles ausser dem Gerät. Gleicher Schlüssel = gleiches Protokoll. */
 export function protocolKey(result: StoredResult): string {
   const { protocol } = result
@@ -110,6 +153,8 @@ export function protocolKey(result: StoredResult): string {
     // Andere Vorgaben sind eine andere Messung (Regel wie in change.ts). Bei Runden zählen auch Pause und Rundenzahl.
     roundCount(result),
     hasTransitions(result),
+    // Unbekannte Vorgabe oder unmögliche Zeit: nur sich selbst gleich.
+    incomparableReason(result) ? result.id : null,
     ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice' && !VARIANT_NOT_SEPARATING.has(f.key)).map((f) => result.values[f.key] ?? null),
   ])
 }

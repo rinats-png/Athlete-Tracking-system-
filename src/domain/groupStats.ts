@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { CONDITION_FIELDS, hasTransitions, roundCount, statedMethod } from '@/domain/protocolMatch'
+import { CONDITION_FIELDS, distanceNotStated, hasTransitions, incomparableReason, roundCount, statedMethod } from '@/domain/protocolMatch'
 import { variantKeyOf } from '@/domain/testVariants'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
@@ -28,6 +28,8 @@ export interface GroupStats {
   otherMethod: number
   /** Rundenzahl, für die Median und Werte gelten (Kampfsport-Runden); sonst null. */
   rounds: number | null
+  /** Die eingerechneten Werte nennen keine Strecke; sie kann verschieden gewesen sein. */
+  noDistance: boolean
   /** Zahl der Athleten in der Gruppe insgesamt. */
   total: number
   median: number | null
@@ -55,10 +57,12 @@ export const methodKey = (hit: StoredResult): string =>
 /**
  * Handzeiten und Lichtschranke oder sitzend und stehend an einer Station
  * ergeben keinen gemeinsamen Median. Es zählt das häufigste Verfahren; bei Gleichstand ein angegebenes.
+ * Ergebnisse ohne Pflichtvorgabe zählen nie mit.
  */
 export function leadingMethod(hits: StoredResult[]): StoredResult[] {
   const groups = new Map<string, StoredResult[]>()
   for (const hit of hits) {
+    if (incomparableReason(hit) != null) continue
     const key = methodKey(hit)
     groups.set(key, [...(groups.get(key) ?? []), hit])
   }
@@ -88,6 +92,7 @@ export function groupStats(
     measured: values.length,
     otherMethod: sameInstruction.length - values.length,
     rounds: leading.length > 0 ? roundCount(leading[0]) : null,
+    noDistance: leading.length > 0 && distanceNotStated(leading[0]),
     total: athletes.length,
     median: null,
     best: null,

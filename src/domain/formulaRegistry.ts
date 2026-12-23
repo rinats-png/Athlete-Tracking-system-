@@ -329,6 +329,13 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     note: 'Bei zwei Läufen gibt es keinen — die Gerade geht durch beide Punkte. Die genannte Arbeit belegt den Feldtest mit drei Läufen, nicht diese Kennzahl.',
   },
   {
+    metricKey: 'css_pace_s_100m',
+    source: 'published',
+    formula: '(Zeit 400 m − Zeit 200 m) / 2, in Sekunden je 100 m',
+    reference: 'Scott et al. (2024), J Hum Kinet, doi:10.5114/jhk/170882',
+    note: 'Aus zwei Zeiten eine Näherung ohne Schätzfehler. Festlegung von KYDON ohne Quelle, vorläufig: Liegt das Ergebnis unter 70 % des Tempos über 400 m, gibt es keinen Wert, weil die 400 m dann vermutlich nicht maximal waren.',
+  },
+  {
     metricKey: 'mas_kmh',
     source: 'published',
     formula: 'Strecke in 5 min / 300 s · 3,6',

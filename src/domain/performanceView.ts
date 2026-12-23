@@ -1,3 +1,4 @@
+import { incomparableReason } from '@/domain/protocolMatch'
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
 import { confidenceScore, RECENCY_FULL_DAYS } from '@/domain/analytics'
 import { changeReport, type ChangeReport } from '@/domain/change'
@@ -94,7 +95,7 @@ export interface RecentChange {
 export function recentChanges(results: StoredResult[], limit = 3): RecentChange[] {
   const latest = new Map<string, StoredResult>()
   for (const r of results) {
-    if (r.score == null) continue
+    if (r.score == null || incomparableReason(r)) continue
     const cur = latest.get(r.testSlug)
     if (!cur || r.performedAt > cur.performedAt) latest.set(r.testSlug, r)
   }
