@@ -1135,6 +1135,7 @@
     "science": "Base científica",
     "scienceHint": "Cada fila es un grupo con nombre y fuente. Un valor de referencia es una base de comparación, no un límite fisiológico absoluto.",
     "noScience": "No hay referencia publicada para este test. La app no inventa ninguna — el valor sigue siendo comparable contigo mismo.",
+    "noScienceOnly": "No hay referencia publicada para este test. La app no inventa ninguna.",
     "cols": {
       "group": "Grupo de referencia",
       "sex": "Sexo",
@@ -3254,7 +3255,9 @@
       "allComparable": "En {{count}} pruebas con repeticiones, las condiciones registradas coinciden.",
       "level": "Fiabilidad de los datos: {{level}}.",
       "component": "{{name}}: {{value}} %",
-      "otherProtocol": "Medidos en otras condiciones y, por tanto, no comparados: {{n}}."
+      "otherProtocol": "Medidos en otras condiciones y, por tanto, no comparados: {{n}}.",
+      "notComparable": "No comparables, tampoco entre sí: {{n}}. El motivo figura en cada resultado.",
+      "latest": "Última medición: {{value}} {{unit}} el {{day}}."
     },
     "comp": {
       "coverage": "Cobertura",

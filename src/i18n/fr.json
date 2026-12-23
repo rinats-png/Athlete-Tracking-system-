@@ -778,7 +778,8 @@
       "protocol_deviation": "Un écart au protocole ou un arrêt est noté pour cette mesure. Les valeurs de comparaison ne valent que pour l'exécution complète.",
       "other_setting": "Les valeurs de comparaison ne valent que pour une consigne précise, par exemple une seule répétition ou un poids de ballon fixe. Ta mesure s'en écarte et reste comparable avec toi-même.",
       "no_variant": "Les valeurs de référence valent pour une exécution précise du test. Cette mesure n’indique pas comment il a été exécuté ; tu peux le compléter en corrigeant la valeur.",
-      "other_variant": "Les valeurs de référence valent pour une autre exécution du test que ta mesure. La valeur reste comparable avec toi-même."
+      "other_variant": "Les valeurs de référence valent pour une autre exécution du test que ta mesure. La valeur reste comparable avec toi-même.",
+      "not_comparable": "KYDON ne compare ce résultat à rien, pas même à tes propres mesures. La raison figure sous la qualité des données."
     },
     "basisPercentile": "d'après le percentile {{percentile}} par rapport à {{group}}",
     "basisBand": "d'après la bande « {{band}} » de la source, par rapport à {{group}}",
@@ -970,7 +971,8 @@
     "reversed": "Cet objectif se situe derrière ta dernière valeur. Si c'est voulu, très bien — mais dans les tests où moins vaut mieux, le sens s'inverse facilement.",
     "reached": "atteint",
     "remaining": "encore {{amount}} {{unit}}",
-    "fromStart": "{{percent}} % du chemin depuis ta première mesure ({{start}}). Compté depuis zéro, ce serait presque toujours un chiffre élevé — qui ne dit rien."
+    "fromStart": "{{percent}} % du chemin depuis ta première mesure ({{start}}). Compté depuis zéro, ce serait presque toujours un chiffre élevé — qui ne dit rien.",
+    "notComparable": "Pas de progression : tes mesures pour ce test ne sont pas comparables. La raison figure avec le résultat."
   },
   "csvImport": {
     "title": "Importer depuis un tableur",
@@ -1662,6 +1664,8 @@
     "outdated": "Mesuré selon une consigne antérieure ; la réalisation de ce test a depuis été corrigée. La valeur est conservée, mais elle n’est comparée ni aux mesures plus récentes ni aux valeurs de référence.",
     "outdatedShort": "Ancienne consigne",
     "notComparableShort": "Avec réserve, sans comparaison",
+    "incompleteShort": "Incomplet, sans comparaison",
+    "notComparableLeft": "Non comparables, même entre elles : {{count}}. La raison figure avec chaque résultat.",
     "excluded": "Les mesures plus anciennes, faites selon une consigne antérieure, sont absentes de cette comparaison : elles ne sont pas comparables aux nouvelles.",
     "methodUnstated": "Non indiquée",
     "methodHint": "La méthode de mesure modifie la valeur. Seules les mesures faites de la même manière sont comparées ; sans indication, uniquement avec d’autres mesures sans indication.",

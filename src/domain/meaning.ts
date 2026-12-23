@@ -126,9 +126,12 @@ export function reclassification(result: StoredResult, context: RatingContext): 
 /**
  * Warum es keine Stufe gibt, als i18n-Schlüssel. «Keine Referenz» gilt nur,
  * wenn für den Test wirklich keine hinterlegt ist — passt bloss keine Gruppe
- * zu Sportart, Alter oder Geschlecht, steht das da.
+ * zu Sportart, Alter oder Geschlecht, steht das da. Die übrigen Gründe sagen
+ * «vergleichbar mit dir selbst»; für ein Ergebnis, das mit nichts vergleichbar
+ * ist, wäre das falsch.
  */
-export function gapKey(testSlug: string, gap: Rating['gap']): string {
+export function gapKey(testSlug: string, gap: Rating['gap'], result?: Pick<StoredResult, 'testSlug' | 'values'>): string {
+  if (result && incomparableReason(result)) return 'rating.gap.not_comparable'
   const test = getTest(testSlug)
   if ((gap ?? 'no_reference') === 'no_reference' && test && referencesForTest(test).length > 0) return 'prep.selfNoMatch'
   return `rating.gap.${gap ?? 'no_reference'}`
@@ -167,7 +170,7 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
     // Keine Referenz ist auch eine Auskunft — und die häufigste. Gibt es eine,
     // die nur keine Stufe trägt (Orientierung, gesperrte Norm, fehlende
     // Profilangabe), steht dieser Grund da statt «es gibt keine».
-    const reason = gapKey(result.testSlug, rating.gap)
+    const reason = gapKey(result.testSlug, rating.gap, result)
     lines.push(reason === 'rating.gap.no_reference' ? { key: 'noReference' } : { key: 'noLevel', fullKey: reason })
   }
 

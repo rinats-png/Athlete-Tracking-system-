@@ -1135,6 +1135,7 @@
     "science": "Wissenschaftliche Grundlage",
     "scienceHint": "Jede Zeile ist eine benannte Gruppe mit Quelle. Ein Referenzwert ist eine Vergleichsgrundlage und kein absoluter physiologischer Grenzwert.",
     "noScience": "Für diesen Test liegt keine publizierte Referenz vor. Die App erfindet keine — der Wert bleibt mit dir selbst vergleichbar.",
+    "noScienceOnly": "Für diesen Test liegt keine publizierte Referenz vor. Die App erfindet keine.",
     "cols": {
       "group": "Referenzgruppe",
       "sex": "Geschlecht",
@@ -3254,7 +3255,9 @@
       "allComparable": "Bei {{count}} Tests mit Wiederholung stimmen die erfassten Bedingungen überein.",
       "level": "Datenlage: {{level}}.",
       "component": "{{name}}: {{value}} %",
-      "otherProtocol": "Unter anderen Bedingungen gemessen und deshalb nicht verglichen: {{n}}."
+      "otherProtocol": "Unter anderen Bedingungen gemessen und deshalb nicht verglichen: {{n}}.",
+      "notComparable": "Nicht vergleichbar, auch nicht untereinander: {{n}}. Der Grund steht am jeweiligen Ergebnis.",
+      "latest": "Neueste Messung: {{value}} {{unit}} am {{day}}."
     },
     "comp": {
       "coverage": "Abdeckung",

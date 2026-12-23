@@ -20,6 +20,7 @@ import { comparableDevice, comparableResults, judgeAgainst } from '@/domain/chan
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { sameDevice } from '@/domain/reactionTime'
+import { resultMark } from '@/domain/resultCaveats'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { formatDate, formatMeasurement } from '@/lib/format'
 import { formatChange, formatDifference, formatLimit } from '@/lib/resultView'
@@ -193,7 +194,7 @@ export function HistoryHome() {
               <div>
                 <dt className="label-tag">{t('historyHome.development')}</dt>
                 <dd className={cn('mt-0.5 font-semibold', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')} data-testid="history-verdict" data-verdict={improved ?? 'insufficient'}>
-                  {improved ? t(`historyHome.${improved}`) : t('historyHome.insufficient')}
+                  {improved ? t(`historyHome.${improved}`) : t((last && resultMark(last)) || 'historyHome.insufficient')}
                 </dd>
                 {improved && (
                   <dd className="text-[11px] text-ink-muted" data-testid="history-error">

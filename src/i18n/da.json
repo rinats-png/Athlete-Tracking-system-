@@ -778,7 +778,8 @@
       "protocol_deviation": "Der er noteret en afvigelse fra protokollen eller en afbrydelse for denne måling. Sammenligningsværdierne gælder kun for den fulde udførelse.",
       "other_setting": "Sammenligningsværdierne gælder kun for en bestemt betingelse, for eksempel en enkelt gentagelse eller en fast boldvægt. Din måling afviger og forbliver sammenlignelig med dig selv.",
       "no_variant": "Referenceværdierne gælder for en bestemt udførelse af testen. Ved denne måling er det ikke noteret, hvordan den blev udført; du kan tilføje det ved at rette værdien.",
-      "other_variant": "Referenceværdierne gælder for en anden udførelse af testen end din måling. Værdien kan stadig sammenlignes med dig selv."
+      "other_variant": "Referenceværdierne gælder for en anden udførelse af testen end din måling. Værdien kan stadig sammenlignes med dig selv.",
+      "not_comparable": "KYDON sammenligner ikke dette resultat med noget, heller ikke med dine egne målinger. Årsagen står under datakvalitet."
     },
     "basisPercentile": "fra percentil {{percentile}} mod {{group}}",
     "basisBand": "fra kildens bånd \"{{band}}\", mod {{group}}",
@@ -970,7 +971,8 @@
     "reversed": "Dette mål ligger bag din seneste værdi. Er det, hvad du ønsker, fint — men i tests, hvor mindre er bedre, vendes retningen let om.",
     "reached": "nået",
     "remaining": "{{amount}} {{unit}} tilbage",
-    "fromStart": "{{percent}} % af vejen fra din første måling ({{start}}). Talt fra nul ville dette næsten altid være et højt tal — som intet siger."
+    "fromStart": "{{percent}} % af vejen fra din første måling ({{start}}). Talt fra nul ville dette næsten altid være et højt tal — som intet siger.",
+    "notComparable": "Ingen fremgang: Dine målinger for denne test kan ikke sammenlignes. Årsagen står ved resultatet."
   },
   "csvImport": {
     "title": "Import fra et regneark",
@@ -1662,6 +1664,8 @@
     "outdated": "Målt efter en tidligere instruktion; udførelsen af denne test er siden blevet rettet. Værdien bevares, men sammenlignes ikke med nyere målinger eller referenceværdier.",
     "outdatedShort": "Tidligere instruktion",
     "notComparableShort": "Med forbehold, ingen sammenligning",
+    "incompleteShort": "Ufuldstændig, ingen sammenligning",
+    "notComparableLeft": "Kan ikke sammenlignes, heller ikke indbyrdes: {{count}}. Årsagen står ved det enkelte resultat.",
     "excluded": "Ældre målinger efter en tidligere instruktion mangler i denne sammenligning: de kan ikke sammenlignes med de nye.",
     "methodUnstated": "Ikke angivet",
     "methodHint": "Målemetoden ændrer værdien. Kun det, der er målt på samme måde, sammenlignes; uden angivelse kun med målinger uden angivelse.",

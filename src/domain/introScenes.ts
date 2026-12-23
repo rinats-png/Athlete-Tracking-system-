@@ -1,5 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import { UNIVERSAL_TEST_SLUGS } from '@/domain/diagnosticProfile'
+import { incomparableReason } from '@/domain/protocolMatch'
 import { rateResult, type RatingContext } from '@/domain/rating'
 import type { PerformanceDimension } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -53,7 +54,8 @@ export function introScenes(
   locale: AppLocale,
   formatValue: (result: StoredResult) => string,
 ): IntroScene[] {
-  const measured = results.filter((r) => r.score != null)
+  // Der Start zeigt Zahlen ohne Platz für einen Vorbehalt, also nur solche ohne.
+  const measured = results.filter((r) => r.score != null && incomparableReason(r) == null)
 
   /** Der jüngste Wert je Test, damit keine zwei Callouts dasselbe zeigen. */
   const latestPerTest = new Map<string, StoredResult>()

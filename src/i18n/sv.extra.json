@@ -1135,6 +1135,7 @@
     "science": "Vetenskaplig grund",
     "scienceHint": "Varje rad är en namngiven grupp med källa. Ett referensvärde är en jämförelsegrund, ingen absolut fysiologisk gräns.",
     "noScience": "Det finns ingen publicerad referens för det här testet. Appen hittar inte på någon — värdet förblir jämförbart med dig själv.",
+    "noScienceOnly": "Det finns ingen publicerad referens för det här testet. Appen hittar inte på någon.",
     "cols": {
       "group": "Referensgrupp",
       "sex": "Kön",
@@ -3254,7 +3255,9 @@
       "allComparable": "För {{count}} test med upprepning stämmer de registrerade förhållandena överens.",
       "level": "Datakvalitet: {{level}}.",
       "component": "{{name}}: {{value}} %",
-      "otherProtocol": "Uppmätta under andra förhållanden och därför inte jämförda: {{n}}."
+      "otherProtocol": "Uppmätta under andra förhållanden och därför inte jämförda: {{n}}.",
+      "notComparable": "Går inte att jämföra, inte heller sinsemellan: {{n}}. Orsaken står vid varje resultat.",
+      "latest": "Senaste mätning: {{value}} {{unit}} den {{day}}."
     },
     "comp": {
       "coverage": "Täckning",

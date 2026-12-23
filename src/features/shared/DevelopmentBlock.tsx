@@ -60,7 +60,8 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
       <h3 className="label-tag">{t('development.title')}</h3>
       <p className="mt-0.5 text-[12px] text-ink-muted" data-testid="development-count">
         {t('development.count', { count: a.count })}
-        {a.otherProtocol > 0 && ` ${t('development.otherProtocol', { count: a.otherProtocol })}`}
+        {a.otherProtocol > a.notComparable && ` ${t('development.otherProtocol', { count: a.otherProtocol - a.notComparable })}`}
+        {a.notComparable > 0 && ` ${t('protocol.notComparableLeft', { count: a.notComparable })}`}
       </p>
 
       {a.stage === 'first' && (

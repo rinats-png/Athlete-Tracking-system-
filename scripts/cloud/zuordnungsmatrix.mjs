@@ -16,7 +16,7 @@ import { createServer } from 'vite'
 
 const WEGE = {
   one_rm_kg: ['B-01', 'B-06', 'C-50'],
-  vo2max_ml_kg_min: ['B-19', 'B-20'],
+  vo2max_ml_kg_min: ['A-72', 'B-19', 'B-20'],
   peak_power_w: ['B-10a', 'B-11'],
   sjft_index: ['B-37'],
   ftp_watt: ['B-26a'],
@@ -24,7 +24,7 @@ const WEGE = {
   fight_endurance_score: ['B-46'],
   run_economy_score: ['B-47'],
   bike_threshold_score: ['B-26b'],
-  css_pace_s_100m: ['B-24a'],
+  css_pace_s_100m: ['B-24a', 'B-25'],
   swim_technique_score: ['B-24b'],
   fatigue_index_percent: ['B-38a', 'B-38b', 'B-39', 'B-40a', 'B-40b', 'B-40c', 'B-41'],
   load_spike: ['C-03'],
@@ -32,7 +32,7 @@ const WEGE = {
   fuel_carbs_g_per_kg: ['C-40'],
   fuel_sport_carbs_g_per_kg: ['C-39'],
   run_vdot: ['C-24', 'C-25'],
-  run_race_riegel: ['C-23'],
+  run_race_riegel: ['C-23', 'C-25'],
   run_form_banister: ['C-28'],
   run_load: ['C-27'],
   run_threshold_hr: ['C-26'],
@@ -50,12 +50,12 @@ const WEGE = {
   run_volume_jump: ['C-30'],
   run_taper_projection: ['A-34', 'C-29'],
   lactate_threshold_4mmol: ['B-33'],
-  readiness_band: ['C-09'],
+  readiness_band: ['C-09', 'C-10'],
   e1rm_block_compare: ['C-52'],
   race_station_change: ['C-35'],
   hrv_artifact_rule: ['C-15'],
   critical_speed_m_s: ['B-28a', 'B-29', 'B-35', 'B-36'],
-  d_prime_m: ['B-28b', 'B-29'],
+  d_prime_m: ['B-28b', 'B-29', 'B-35', 'B-36'],
   cs_see_m: ['B-28c'],
   mas_kmh: ['B-30a'],
   vo2max_ift_ml_kg_min: ['A-72', 'B-30b'],
@@ -69,6 +69,16 @@ const WEGE = {
   eccentric_utilization_ratio: ['B-18a'],
   cs_intensity_domains: ['B-34b'],
   swft_index: ['B-37'],
+}
+
+/**
+ * Was sich seit der Mathematikprüfung am Weg selbst geändert hat oder dort
+ * ungenau benannt ist. Das Protokoll vom 22.12. bleibt stehen, die Matrix nennt den heutigen Code.
+ */
+const HEUTE = {
+  'B-34a': { stand: 'entfallen: Rechenweg nicht mehr im Code' },
+  'B-35': { name: 'Sportmodul: Zeitfenster 2 bis 15 min für CS und D′' },
+  'B-36': { name: 'Sportmodul: Regression über alle passenden Läufe (CS, D′)' },
 }
 
 /** Externe Schlüssel je Rechenweg. Leer, bis der Abgleich gemacht ist. */
@@ -97,14 +107,14 @@ const paths = read('docs/sprint/MATHEMATIK-PRUEFUNG.md')
  */
 const tests = readdirSync(new URL('tests/', root)).filter((f) => /^mathematik.*\.spec\.ts$/.test(f)).flatMap((f) => read(`tests/${f}`).split('\n'))
 const standVon = ({ nr, result }) => {
-  if (!result.startsWith('**abweichend**')) return result.replace(/\*\*/g, '')
+  if (!result.startsWith('**abweichend**')) return result.replace(/\*\*/g, '').replace(/^geprüft/, 'geprüft (22.12.)')
   const id = result.match(/M-[A-E]\d+/)?.[0]
   if (!id) fail(`Abweichung ohne Mangelnummer: ${nr}`)
   if (tests.some((l) => /test\.fail\(/.test(l) && new RegExp(`${id}(?!\\d)`).test(l))) return `offen: abweichend (${id})`
   if (!tests.some((l) => /^\s*test\(/.test(l) && new RegExp(`\\b${nr}(?![0-9a-z])`).test(l))) fail(`Kein Prüffall und kein offener Vermerk: ${nr} ${id}`)
   return `behoben (${id}), Prüffall verlangt den richtigen Wert`
 }
-for (const p of paths) p.stand = standVon(p)
+for (const p of paths) Object.assign(p, { stand: standVon(p) }, HEUTE[p.nr])
 const zahl = (re) => paths.filter((p) => re.test(p.stand)).length
 
 // Der Katalog selbst, nicht sein Quelltext: viele Tests entstehen aus Fabrikfunktionen.
@@ -153,8 +163,8 @@ Erzeugt mit \`node scripts/cloud/zuordnungsmatrix.mjs\`. Nicht von Hand ändern.
 Der Auftrag nennt 52 Registereinträge; das ist der Stand von \`cloud/integration\`. Mit \`cloud/s-korrektur-register\` kommt \`swft_index\` dazu, mit diesem Zweig \`css_pace_s_100m\`.
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
 ${linked} der ${paths.length} Rechenwege gehören zu mindestens einem Registereintrag, ${paths.length - linked} zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
-Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (\`WEGE\` im Skript) und noch nicht gegengeprüft. Alles Übrige liest das Skript.
-Stand auf diesem Zweig: ${zahl(/^geprüft/)} geprüft, ${zahl(/^behoben/)} behoben, ${zahl(/^offen: abweichend/)} weiter abweichend, ${zahl(/^offen(?!: abweichend)/)} nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
+Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (\`WEGE\` im Skript) und in Stichproben gegengeprüft (155 von ${paths.length} Wegen); die dort gefundenen Fehler sind berichtigt, die übrigen Zeilen sind ungeprüft. Alles Übrige liest das Skript.
+Stand auf diesem Zweig: ${zahl(/^geprüft/)} geprüft, ${zahl(/^behoben/)} behoben, ${zahl(/^entfallen/)} entfallen, ${zahl(/^offen: abweichend/)} weiter abweichend, ${zahl(/^offen(?!: abweichend)/)} nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
 Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfstand; heutige Zeilennummern können abweichen.
 
 ## A. Vom Register aus

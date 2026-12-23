@@ -71,6 +71,8 @@ export interface PerformanceAssessment {
   /** Vergleichbare Messungen bis zu dieser, sie eingeschlossen. */
   count: number
   otherProtocol: number
+  /** Anteil von `otherProtocol`, der mit nichts vergleichbar ist. */
+  notComparable: number
   previous: StoredResult | null
   observed: { difference: number; changePercent: number | null; days: number } | null
   tendency: { direction: Tendency; provisional: boolean; points: number; spanDays: number } | null
@@ -185,6 +187,7 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
     stage: stageOf(count),
     count,
     otherProtocol: report.otherProtocol,
+    notComparable: report.notComparable,
     previous,
     observed: report.sincePrevious && { ...report.sincePrevious, days: report.daysSincePrevious ?? 0 },
     tendency: trending && trend.tendency ? { direction: trend.tendency, provisional: trend.label === 'unclear', points: trend.points, spanDays: trend.spanDays } : null,

@@ -3,6 +3,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { protocolKey } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
+import { resultMark } from '@/domain/resultCaveats'
 
 /**
  * Die Performance Journey: der Verlauf als Folge von EREIGNISSEN.
@@ -27,6 +28,8 @@ export interface JourneyNode {
   testSlug: string | null
   /** Messwert am Knoten, soweit einer dazugehört. */
   value: number | null
+  /** Kurzvermerk zum Wert als Textschlüssel (`resultMark`). */
+  mark?: string | null
 }
 
 /** Höchstens so viele Knoten: eine Achse mit dreissig Punkten ist eine Liste. */
@@ -48,6 +51,7 @@ export function journey(
       on: scored[0].performedAt.slice(0, 10),
       testSlug: scored[0].testSlug,
       value: scored[0].score,
+      mark: resultMark(scored[0]),
     },
   ]
 

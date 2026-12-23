@@ -778,7 +778,8 @@
       "protocol_deviation": "För den här mätningen är en avvikelse från protokollet eller ett avbrott noterat. Jämförelsevärdena gäller bara för det fullständiga genomförandet.",
       "other_setting": "Jämförelsevärdena gäller bara för en viss förutsättning, till exempel en enda repetition eller en fast bollvikt. Din mätning avviker och förblir jämförbar med dig själv.",
       "no_variant": "Referensvärdena gäller för ett visst utförande av testet. För den här mätningen framgår inte hur det utfördes; du kan lägga till det genom att korrigera värdet.",
-      "other_variant": "Referensvärdena gäller för ett annat utförande av testet än din mätning. Värdet går fortfarande att jämföra med dig själv."
+      "other_variant": "Referensvärdena gäller för ett annat utförande av testet än din mätning. Värdet går fortfarande att jämföra med dig själv.",
+      "not_comparable": "KYDON jämför inte det här resultatet med något, inte heller med dina egna mätningar. Orsaken står under datakvalitet."
     },
     "basisPercentile": "från percentil {{percentile}} mot {{group}}",
     "basisBand": "från källans band \"{{band}}\", mot {{group}}",
@@ -970,7 +971,8 @@
     "reversed": "Målet ligger bakom ditt senaste värde. Är det vad du vill, gott så — men i tester där lägre är bättre förväxlas riktningen lätt.",
     "reached": "uppnått",
     "remaining": "{{amount}} {{unit}} kvar",
-    "fromStart": "{{percent}} % av vägen från din första mätning ({{start}}). Räknat från noll vore det nästan alltid en hög siffra — som inte säger något."
+    "fromStart": "{{percent}} % av vägen från din första mätning ({{start}}). Räknat från noll vore det nästan alltid en hög siffra — som inte säger något.",
+    "notComparable": "Ingen utveckling: Dina mätningar för det här testet går inte att jämföra. Orsaken står vid resultatet."
   },
   "csvImport": {
     "title": "Importera från ett kalkylblad",
@@ -1662,6 +1664,8 @@
     "outdated": "Uppmätt enligt en tidigare instruktion; utförandet av testet har sedan dess rättats. Värdet sparas men jämförs inte med nyare mätningar eller referensvärden.",
     "outdatedShort": "Tidigare instruktion",
     "notComparableShort": "Med förbehåll, ingen jämförelse",
+    "incompleteShort": "Ofullständigt, ingen jämförelse",
+    "notComparableLeft": "Går inte att jämföra, inte heller sinsemellan: {{count}}. Orsaken står vid varje resultat.",
     "excluded": "Äldre mätningar enligt en tidigare instruktion saknas i den här jämförelsen: de går inte att jämföra med de nya.",
     "methodUnstated": "Inte angiven",
     "methodHint": "Mätmetoden påverkar värdet. Endast det som mätts på samma sätt jämförs; utan uppgift endast med mätningar utan uppgift.",

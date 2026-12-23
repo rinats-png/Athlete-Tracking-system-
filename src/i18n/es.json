@@ -778,7 +778,8 @@
       "protocol_deviation": "En esta medición consta una desviación del protocolo o una interrupción. Los valores de comparación solo valen para la ejecución completa.",
       "other_setting": "Los valores de comparación solo valen para una condición concreta, por ejemplo una sola repetición o un peso de balón fijo. Tu medición difiere y sigue siendo comparable contigo mismo.",
       "no_variant": "Los valores de referencia valen para una ejecución concreta del test. En esta medición no consta cómo se ejecutó; puedes añadirlo al corregir el valor.",
-      "other_variant": "Los valores de referencia valen para una ejecución del test distinta de la tuya. El valor sigue siendo comparable contigo mismo."
+      "other_variant": "Los valores de referencia valen para una ejecución del test distinta de la tuya. El valor sigue siendo comparable contigo mismo.",
+      "not_comparable": "KYDON no compara este resultado con nada, tampoco con tus propias mediciones. El motivo figura en la calidad de los datos."
     },
     "basisPercentile": "desde el percentil {{percentile}} frente a {{group}}",
     "basisBand": "desde la banda «{{band}}» de la fuente, frente a {{group}}",
@@ -970,7 +971,8 @@
     "reversed": "Este objetivo queda por detrás de tu último valor. Si es lo que quieres, bien — pero en tests donde menos es mejor es fácil invertir la dirección.",
     "reached": "alcanzado",
     "remaining": "faltan {{amount}} {{unit}}",
-    "fromStart": "{{percent}} % del camino desde tu primera medición ({{start}}). Contado desde cero sería casi siempre una cifra alta — que no dice nada."
+    "fromStart": "{{percent}} % del camino desde tu primera medición ({{start}}). Contado desde cero sería casi siempre una cifra alta — que no dice nada.",
+    "notComparable": "Sin progreso: tus mediciones de este test no se pueden comparar. El motivo figura en el resultado."
   },
   "csvImport": {
     "title": "Importar desde una hoja de cálculo",
@@ -1662,6 +1664,8 @@
     "outdated": "Medido con unas instrucciones anteriores; desde entonces se ha corregido la ejecución de este test. El valor se conserva, pero no se compara con mediciones más recientes ni con valores de referencia.",
     "outdatedShort": "Instrucciones anteriores",
     "notComparableShort": "Con reservas, sin comparación",
+    "incompleteShort": "Incompleto, sin comparación",
+    "notComparableLeft": "No comparables, tampoco entre sí: {{count}}. El motivo figura en cada resultado.",
     "excluded": "Las mediciones antiguas hechas con instrucciones anteriores no figuran en esta comparación: no son comparables con las nuevas.",
     "methodUnstated": "No indicado",
     "methodHint": "El método de medición cambia el valor. Solo se compara lo medido de la misma forma; sin indicación, solo con mediciones que tampoco la tienen.",

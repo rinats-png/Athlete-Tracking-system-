@@ -4,7 +4,7 @@ import { overdueTests, type ReminderSettings } from '@/domain/reminders'
 import { athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { latestComparable } from '@/domain/protocolMatch'
+import { incomparableReason, latestComparable } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { statedMethod } from '@/domain/protocolMatch'
 import { variantKeyOf } from '@/domain/testVariants'
@@ -92,12 +92,19 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       const same = comparableResults(results, slug, undefined, last)
       const first = same[0]
       const facts = [fact('count', { n: s.length, unit })]
-      if (s.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) })], `/verlauf/test/${slug}`)
-      if (same.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) }), fact('otherProtocol', { n: s.length - 1 })], `/verlauf/test/${slug}`)
+      const unfit = s.filter((r) => incomparableReason(r) != null).length
+      const value = { value: last.score as number, unit, day: day(last.performedAt) }
+      // Mit nichts vergleichbar: eine weitere Messung änderte daran nichts.
+      if (unfit === s.length) return base([...facts, fact('latest', value), fact('notComparable', { n: unfit })], `/verlauf/test/${slug}`)
+      const left = [
+        ...(s.length - same.length > unfit ? [fact('otherProtocol', { n: s.length - same.length - unfit })] : []),
+        ...(unfit > 0 ? [fact('notComparable', { n: unfit })] : []),
+      ]
+      if (same.length === 1) return base([...facts, fact('single', value), ...left], `/verlauf/test/${slug}`)
       const rep = changeReport(results, last)
       facts.push(fact('firstLast', { first: first.score as number, last: last.score as number, unit, firstDay: day(first.performedAt), lastDay: day(last.performedAt) }))
       facts.push(...verdictFacts(slug, rep))
-      if (s.length > same.length) facts.push(fact('otherProtocol', { n: s.length - same.length }))
+      facts.push(...left)
       return base(facts, `/verlauf/test/${slug}`)
     }
     case 'changed': {
@@ -119,7 +126,15 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
       const last = latestComparable(s)!
       const rep = changeReport(results, last)
-      if (rep.verdict === 'first') return base([rep.otherProtocol > 0 ? fact('otherProtocol', { n: rep.otherProtocol }) : fact('first')], `/verlauf/test/${slug}`)
+      if (rep.verdict === 'first') {
+        const unfit = s.filter((r) => incomparableReason(r) != null).length
+        const other = rep.otherProtocol - rep.notComparable
+        const facts = [
+          ...(other > 0 ? [fact('otherProtocol', { n: other })] : unfit < s.length ? [fact('first')] : []),
+          ...(unfit > 0 ? [fact('notComparable', { n: unfit })] : []),
+        ]
+        return base(facts, `/verlauf/test/${slug}`)
+      }
       if (rep.verdict === 'unknown_error') return base([fact('errorUnknown', { points: rep.points }), fact('change', changeNumbers(slug, rep))], `/verlauf/test/${slug}`)
       if (rep.verdict === 'within_noise') {
         return base(
@@ -149,17 +164,21 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
     case 'methods': {
       const differing: Fact[] = []
       let checked = 0
+      let unfit = 0
       for (const slugOf of askableTests(results)) {
-        const s = series(results, slugOf)
+        const all = series(results, slugOf)
+        const s = all.filter((r) => incomparableReason(r) == null)
+        if (all.length > 1) unfit += all.length - s.length
         if (s.length < 2) continue
         checked++
         const combos = new Set(s.map((r) => [statedMethod(r) ?? '', variantKeyOf(r).replaceAll('/', '') && variantKeyOf(r), r.context.surface, r.context.equipment].join('|')))
         const known = [...combos].filter((c) => c.replace(/\|/g, '') !== '')
         if (known.length > 1) differing.push(fact('methodsDiffer', { slug: slugOf, n: known.length }))
       }
-      if (checked === 0) return base([fact('noRepeats')], '/verlauf', true)
-      if (differing.length === 0) return base([fact('allComparable', { count: checked })], '/verlauf')
-      return base(differing, '/verlauf')
+      const left = unfit > 0 ? [fact('notComparable', { n: unfit })] : []
+      if (checked === 0) return left.length > 0 ? base(left, '/verlauf') : base([fact('noRepeats')], '/verlauf', true)
+      if (differing.length === 0) return base([fact('allComparable', { count: checked }), ...left], '/verlauf')
+      return base([...differing, ...left], '/verlauf')
     }
     case 'confidence': {
       const conf = dataConfidence(results, asOf, athlete.profile)

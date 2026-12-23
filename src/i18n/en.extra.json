@@ -1135,6 +1135,7 @@
     "science": "Scientific basis",
     "scienceHint": "Every row is a named group with a source. A reference value is a basis for comparison, not an absolute physiological limit.",
     "noScience": "There is no published reference for this test. The app invents none — the value stays comparable with yourself.",
+    "noScienceOnly": "There is no published reference for this test. The app invents none.",
     "cols": {
       "group": "Reference group",
       "sex": "Sex",
@@ -3254,7 +3255,9 @@
       "allComparable": "For {{count}} tests with repeats, the recorded conditions match.",
       "level": "Data confidence: {{level}}.",
       "component": "{{name}}: {{value}} %",
-      "otherProtocol": "Measured under different conditions and therefore not compared: {{n}}."
+      "otherProtocol": "Measured under different conditions and therefore not compared: {{n}}.",
+      "notComparable": "Not comparable, not even with each other: {{n}}. The reason is given with each result.",
+      "latest": "Latest measurement: {{value}} {{unit}} on {{day}}."
     },
     "comp": {
       "coverage": "Coverage",

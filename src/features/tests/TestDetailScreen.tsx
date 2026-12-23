@@ -1,3 +1,4 @@
+import { incomparableReason } from '@/domain/protocolMatch'
 import { comparableResults } from '@/domain/change'
 import { useMemo } from 'react'
 import { ScrollRegion } from '@/components/ui/ScrollRegion'
@@ -65,6 +66,8 @@ export function TestDetailScreen() {
   }
   const { test } = model
   const latest = history[0] ?? null
+  // Dann stimmte «vergleichbar mit dir selbst» nicht.
+  const notCompared = latest != null && incomparableReason(latest) != null
   const rating = latest ? rateResult(latest, context) : null
   const comparable = comparableResults(data.results, slug ?? '')
   const points = comparable.map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
@@ -194,7 +197,7 @@ export function TestDetailScreen() {
           <Panel>
             <PanelHeader title={t('testInfo.science')} subtitle={t('testInfo.scienceHint')} />
             {model.references.length === 0 ? (
-              <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('testInfo.noScience')}</p>
+              <p className="px-4 py-3 text-[13px] text-ink-secondary">{t(notCompared ? 'testInfo.noScienceOnly' : 'testInfo.noScience')}</p>
             ) : (
 
               <ScrollRegion label={t('testInfo.science')}>
@@ -231,7 +234,7 @@ export function TestDetailScreen() {
                   <RatingScale level={rating?.level ?? null} />
                 </div>
                 {rating && !rating.level && (
-                  <p className="mt-2 text-[12px] text-ink-secondary">{t(`rating.gap.${rating.gap ?? 'no_reference'}`)}</p>
+                  <p className="mt-2 text-[12px] text-ink-secondary">{t(notCompared ? 'rating.gap.not_comparable' : `rating.gap.${rating.gap ?? 'no_reference'}`)}</p>
                 )}
                 <DevelopmentBlock results={data.results} result={latest} chart={false} className="mt-4 border-t border-line pt-3" />
                 <Button asChild variant="outline" size="sm" className="mt-3">

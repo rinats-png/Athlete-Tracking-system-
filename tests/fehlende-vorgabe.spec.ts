@@ -5,11 +5,15 @@ import { changeReport, comparableResults } from '../src/domain/change'
 import { assessQuality } from '../src/domain/dataQuality'
 import { comparableTests, compareOnTest } from '../src/domain/groupCompare'
 import { groupStats } from '../src/domain/groupStats'
-import { distanceNotStated, incomparableReason, missingConditions, protocolKey } from '../src/domain/protocolMatch'
+import { CONDITION_FIELDS, distanceNotStated, incomparableReason, missingConditions, protocolKey } from '../src/domain/protocolMatch'
 import { personalBests } from '../src/domain/historyQuery'
 import { recentChanges } from '../src/domain/performanceView'
 import { goalLooksReversed, goalProgress } from '../src/domain/testGoal'
-import { resultCaveats } from '../src/domain/resultCaveats'
+import { resultCaveats, resultMark } from '../src/domain/resultCaveats'
+import { answer } from '../src/domain/askKydon'
+import { introScenes } from '../src/domain/introScenes'
+import { journey } from '../src/domain/journey'
+import { gapKey } from '../src/domain/meaning'
 import { selectForResult } from '../src/domain/referenceSelection'
 import { isPersonalBest, radarProfile } from '../src/lib/scoring'
 import { deriveMetrics } from '../src/lib/metrics/derive'
@@ -245,4 +249,59 @@ test('Bildschirm: der Vorbehalt steht auf jeder Seite, die den Wert zeigt', asyn
     expect.soft(text.includes('Mit Vorbehalt, kein Vergleich'), `${path}: Vorbehalt`).toBe(shown)
     expect.soft(text, path).not.toContain('704')
   }
+})
+
+const profil = (id: string, sjHeight1Cm: number, day: string) => ({ ...stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm }, day), id })
+const schlitten = (id: string, values: Record<string, number>, day: string) => ({ ...stored('sled_push', { durationSeconds: 18, ...values }, day), id })
+
+test('Fragen an KYDON: nicht vergleichbar heisst weder «braucht eine zweite» noch «andere Bedingungen»', () => {
+  const ask = (q: 'development' | 'whyUnchanged' | 'methods', results: StoredResult[], testSlug: string) =>
+    answer(q, { athlete: { profile: {}, results, workouts: [] } as never, reminders: {} as never, testSlug }).facts.map((f) => [f.key, f.params.n])
+  const spruenge = [profil('p1', 25, '2026-01-10'), profil('p2', 24, '2026-02-10'), profil('p3', 34, '2026-03-10')]
+  expect(ask('development', spruenge, 'fv_profile_jump')).toEqual([['count', 3], ['latest', undefined], ['notComparable', 3]])
+  expect(ask('development', spruenge.slice(0, 1), 'fv_profile_jump')).toEqual([['count', 1], ['latest', undefined], ['notComparable', 1]])
+  expect(ask('whyUnchanged', spruenge, 'fv_profile_jump')).toEqual([['notComparable', 3]])
+  expect(ask('methods', spruenge, 'fv_profile_jump')).toEqual([['notComparable', 3]])
+  // Gemischt: ohne Last, mit 100 kg und mit 120 kg. Jede Messung steht genau einmal da, mit ihrem Grund.
+  const last = CONDITION_FIELDS.sled_push!.find((k) => /load|kg/i.test(k))!
+  const gemischt = [schlitten('s1', {}, '2026-01-10'), schlitten('s2', { [last]: 120 }, '2026-02-10'), schlitten('s3', { [last]: 100 }, '2026-03-10')]
+  expect(ask('development', gemischt, 'sled_push')).toEqual([['count', 3], ['single', undefined], ['otherProtocol', 1], ['notComparable', 1]])
+  expect(ask('whyUnchanged', gemischt, 'sled_push')).toEqual([['otherProtocol', 1], ['notComparable', 1]])
+})
+
+test('Kein Text verspricht einen Vergleich mit dir selbst, den es nicht gibt', () => {
+  const p = profil('p1', 34, '2026-03-10')
+  for (const gap of ['no_reference', 'comparison_locked', null] as const) expect(gapKey('fv_profile_jump', gap, p)).toBe('rating.gap.not_comparable')
+  const ohneLast = schlitten('s1', {}, '2026-01-10')
+  expect(gapKey('sled_push', 'no_reference', ohneLast)).toBe('rating.gap.not_comparable')
+  expect(resultMark(ohneLast)).toBe('protocol.incompleteShort')
+  expect(resultMark(p)).toBe('protocol.notComparableShort')
+  expect(journey([p], [])[0]).toMatchObject({ kind: 'start', mark: 'protocol.notComparableShort' })
+  expect(introScenes([p], { sex: 'male', birthDate: '1996-01-01', disciplineIds: [] }, 'de', () => 'WERT').flatMap((s) => s.callouts).filter((c) => c.value != null)).toEqual([])
+})
+
+test('Bildschirm: Verlauf, Ergebnis, Testdetail und Fragen nennen denselben Grund', async ({ page }) => {
+  test.setTimeout(60_000)
+  await openGuest(page)
+  await page.evaluate((list) => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '1996-01-01', testGoals: { fv_profile_jump: 40 } })
+    store.athletes[0].results = list
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  }, [profil('p3', 34, '2026-05-03'), profil('p2', 24, '2026-05-02'), profil('p1', 25, '2026-05-01')])
+  const main = page.locator('main')
+  await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('history-not-comparable').first()).toContainText('2')
+  await expect(page.getByTestId('history-protocol')).toHaveCount(0)
+  await expect(page.getByTestId('history-verdict')).toHaveText('Mit Vorbehalt, kein Vergleich')
+  await page.goto('/ergebnis/p3', { waitUntil: 'domcontentloaded' })
+  await expect(main).toContainText('vergleicht KYDON mit nichts')
+  await expect(main).not.toContainText(/vergleichbar mit dir selbst|im Vergleich zu dir selbst/)
+  await page.goto('/tests/fv_profile_jump/details', { waitUntil: 'domcontentloaded' })
+  await expect(main).toContainText('Die App erfindet keine.')
+  await expect(main).not.toContainText('mit dir selbst vergleichbar')
+  await page.goto('/fragen', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('ask-q-development').click()
+  await expect(page.getByTestId('ask-answer')).toContainText('Nicht vergleichbar, auch nicht untereinander: 3')
+  await expect(main).not.toContainText(/braucht es eine zweite|Unter anderen Bedingungen/)
 })

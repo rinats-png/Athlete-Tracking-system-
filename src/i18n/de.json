@@ -778,7 +778,8 @@
       "protocol_deviation": "An dieser Messung ist eine Abweichung vom Protokoll oder ein Abbruch vermerkt. Die Vergleichswerte gelten nur für die vollständige Durchführung.",
       "other_setting": "Die Vergleichswerte gelten nur für eine bestimmte Vorgabe, etwa eine einzelne Wiederholung oder ein festes Ballgewicht. Deine Messung weicht davon ab und bleibt vergleichbar mit dir selbst.",
       "no_variant": "Die Vergleichswerte gelten für eine bestimmte Ausführung des Tests. An dieser Messung ist nicht festgehalten, wie er ausgeführt wurde; unter «Wert korrigieren» lässt sich das nachtragen.",
-      "other_variant": "Die Vergleichswerte gelten für eine andere Ausführung des Tests als deine Messung. Der Wert bleibt vergleichbar mit dir selbst."
+      "other_variant": "Die Vergleichswerte gelten für eine andere Ausführung des Tests als deine Messung. Der Wert bleibt vergleichbar mit dir selbst.",
+      "not_comparable": "Dieses Ergebnis vergleicht KYDON mit nichts, auch nicht mit deinen eigenen Messungen. Der Grund steht bei der Datenqualität."
     },
     "basisPercentile": "aus Perzentil {{percentile}} gegenüber {{group}}",
     "basisBand": "aus dem Band «{{band}}» der Quelle, gegenüber {{group}}",
@@ -970,7 +971,8 @@
     "reversed": "Dieses Ziel liegt hinter deinem letzten Wert. Wenn du das so willst, ist es in Ordnung — bei Tests, wo weniger besser ist, verwechselt man aber leicht die Richtung.",
     "reached": "erreicht",
     "remaining": "noch {{amount}} {{unit}}",
-    "fromStart": "{{percent}} % der Strecke ab deiner ersten Messung ({{start}}). Ab null gerechnet stünde hier fast immer ein hoher Wert — das sagte nichts."
+    "fromStart": "{{percent}} % der Strecke ab deiner ersten Messung ({{start}}). Ab null gerechnet stünde hier fast immer ein hoher Wert — das sagte nichts.",
+    "notComparable": "Kein Fortschritt: Deine Messungen zu diesem Test lassen sich nicht vergleichen. Der Grund steht am Ergebnis."
   },
   "csvImport": {
     "title": "Aus einer Tabelle übernehmen",
@@ -1662,6 +1664,8 @@
     "outdated": "Gemessen nach einer früheren Anleitung; die Durchführung dieses Tests wurde seither berichtigt. Der Wert bleibt erhalten, wird aber nicht mit neueren Messungen oder Referenzwerten verglichen.",
     "outdatedShort": "Frühere Anleitung",
     "notComparableShort": "Mit Vorbehalt, kein Vergleich",
+    "incompleteShort": "Unvollständig, kein Vergleich",
+    "notComparableLeft": "Nicht vergleichbar, auch nicht untereinander: {{count}}. Der Grund steht am jeweiligen Ergebnis.",
     "excluded": "Ältere Messungen nach früherer Anleitung fehlen in diesem Vergleich: Sie sind nicht mit den neuen vergleichbar.",
     "methodUnstated": "Nicht angegeben",
     "methodHint": "Die Messmethode ändert den Wert. Verglichen wird nur, was gleich gemessen wurde; ohne Angabe nur mit Messungen ohne Angabe.",

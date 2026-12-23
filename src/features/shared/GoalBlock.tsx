@@ -6,6 +6,7 @@ import { NumberField } from '@/components/ui/NumberField'
 import { useLocale } from './useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
+import { incomparableReason } from '@/domain/protocolMatch'
 import { goalLooksReversed, goalProgress } from '@/domain/testGoal'
 import { formatNumber } from '@/lib/format'
 
@@ -26,6 +27,7 @@ export function GoalBlock({ testSlug }: { testSlug: string }) {
 
   if (!test) return null
   const progress = goalProgress(data.results, testSlug, goal)
+  const unfit = data.results.some((r) => r.testSlug === testSlug && r.score != null && incomparableReason(r) != null)
 
   const save = () => {
     const next = { ...data.profile.testGoals }
@@ -104,6 +106,7 @@ export function GoalBlock({ testSlug }: { testSlug: string }) {
           </span>
         )}
       </p>
+      {!progress && unfit && <p className="mt-1 text-[12px] text-ink-muted">{t('goal.notComparable')}</p>}
       {progress?.percent != null && (
         <>
           <div className="mt-2 h-1.5 overflow-hidden rounded-pill bg-surface-sunken" aria-hidden>

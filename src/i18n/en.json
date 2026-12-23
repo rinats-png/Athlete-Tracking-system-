@@ -778,7 +778,8 @@
       "protocol_deviation": "A deviation from the protocol or an early stop is noted for this measurement. The comparison values apply only to the complete procedure.",
       "other_setting": "The comparison values apply only to a specific setting, such as a single repetition or a fixed ball weight. Your measurement differs and stays comparable with yourself.",
       "no_variant": "The reference values apply to one specific way of performing the test. This measurement does not record how it was performed; you can add it under “Correct value”.",
-      "other_variant": "The reference values apply to a different way of performing the test than your measurement. The value stays comparable with yourself."
+      "other_variant": "The reference values apply to a different way of performing the test than your measurement. The value stays comparable with yourself.",
+      "not_comparable": "KYDON does not compare this result with anything, not even with your own measurements. The reason is given under data quality."
     },
     "basisPercentile": "from percentile {{percentile}} against {{group}}",
     "basisBand": "from the source's band \"{{band}}\", against {{group}}",
@@ -970,7 +971,8 @@
     "reversed": "This goal sits behind your last value. If that is what you want, fine — but in tests where less is better the direction is easily reversed.",
     "reached": "reached",
     "remaining": "{{amount}} {{unit}} to go",
-    "fromStart": "{{percent}} % of the way from your first measurement ({{start}}). Counted from zero this would nearly always be a high number — which says nothing."
+    "fromStart": "{{percent}} % of the way from your first measurement ({{start}}). Counted from zero this would nearly always be a high number — which says nothing.",
+    "notComparable": "No progress shown: your measurements for this test cannot be compared. The reason is given with the result."
   },
   "csvImport": {
     "title": "Import from a spreadsheet",
@@ -1662,6 +1664,8 @@
     "outdated": "Measured under earlier instructions; how this test is performed has since been corrected. The value is kept but is not compared with newer measurements or reference values.",
     "outdatedShort": "Earlier instructions",
     "notComparableShort": "With caveat, no comparison",
+    "incompleteShort": "Incomplete, no comparison",
+    "notComparableLeft": "Not comparable, not even with each other: {{count}}. The reason is given with each result.",
     "excluded": "Older measurements taken under earlier instructions are left out of this comparison: they are not comparable with the new ones.",
     "methodUnstated": "Not stated",
     "methodHint": "The measurement method changes the value. Only measurements taken the same way are compared; without a method, only with others that have none.",

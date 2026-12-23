@@ -778,7 +778,8 @@
       "protocol_deviation": "Bij deze meting is een afwijking van het protocol of een afbreking genoteerd. De vergelijkingswaarden gelden alleen voor de volledige uitvoering.",
       "other_setting": "De vergelijkingswaarden gelden alleen voor een bepaalde instelling, zoals één herhaling of een vast balgewicht. Je meting wijkt daarvan af en blijft vergelijkbaar met jezelf.",
       "no_variant": "De vergelijkingswaarden gelden voor één bepaalde uitvoering van de test. Bij deze meting is niet vastgelegd hoe die is uitgevoerd; je kunt dat aanvullen door de waarde te corrigeren.",
-      "other_variant": "De vergelijkingswaarden gelden voor een andere uitvoering van de test dan jouw meting. De waarde blijft vergelijkbaar met jezelf."
+      "other_variant": "De vergelijkingswaarden gelden voor een andere uitvoering van de test dan jouw meting. De waarde blijft vergelijkbaar met jezelf.",
+      "not_comparable": "KYDON vergelijkt dit resultaat met niets, ook niet met je eigen metingen. De reden staat bij de datakwaliteit."
     },
     "basisPercentile": "uit percentiel {{percentile}} ten opzichte van {{group}}",
     "basisBand": "uit de band \"{{band}}\" van de bron, ten opzichte van {{group}}",
@@ -970,7 +971,8 @@
     "reversed": "Dit doel ligt achter je laatste waarde. Als je dat wilt, prima — maar bij tests waar minder beter is, is de richting snel omgekeerd.",
     "reached": "bereikt",
     "remaining": "nog {{amount}} {{unit}}",
-    "fromStart": "{{percent}} % van de weg sinds je eerste meting ({{start}}). Vanaf nul geteld zou dit bijna altijd een hoog getal zijn — dat zegt niets."
+    "fromStart": "{{percent}} % van de weg sinds je eerste meting ({{start}}). Vanaf nul geteld zou dit bijna altijd een hoog getal zijn — dat zegt niets.",
+    "notComparable": "Geen voortgang: je metingen voor deze test zijn niet te vergelijken. De reden staat bij het resultaat."
   },
   "csvImport": {
     "title": "Importeren uit een spreadsheet",
@@ -1662,6 +1664,8 @@
     "outdated": "Gemeten volgens een eerdere instructie; de uitvoering van deze test is sindsdien gecorrigeerd. De waarde blijft bewaard, maar wordt niet vergeleken met nieuwere metingen of referentiewaarden.",
     "outdatedShort": "Eerdere instructie",
     "notComparableShort": "Onder voorbehoud, geen vergelijking",
+    "incompleteShort": "Onvolledig, geen vergelijking",
+    "notComparableLeft": "Niet vergelijkbaar, ook niet onderling: {{count}}. De reden staat bij elk resultaat.",
     "excluded": "Oudere metingen volgens een eerdere instructie ontbreken in deze vergelijking: ze zijn niet vergelijkbaar met de nieuwe.",
     "methodUnstated": "Niet opgegeven",
     "methodHint": "De meetmethode verandert de waarde. Alleen wat op dezelfde manier is gemeten, wordt vergeleken; zonder opgave alleen met metingen zonder opgave.",

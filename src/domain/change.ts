@@ -138,6 +138,8 @@ export interface ChangeReport {
   sincePrevious: { difference: number; changePercent: number | null } | null
   /** Frühere Messungen dieses Tests, die unter anderen Bedingungen entstanden und nicht verglichen werden. */
   otherProtocol: number
+  /** Davon mit nichts vergleichbar (`incomparableReason`), also nicht «anders gemessen». */
+  notComparable: number
 }
 
 // --- Streuung und Schwelle ----------------------------------------------------
@@ -437,13 +439,15 @@ export function judgeAgainst(results: StoredResult[], result: StoredResult, base
 export function changeReport(results: StoredResult[], result: StoredResult, options: JudgeOptions = {}): ChangeReport {
   const earlier = result.score == null || !getTest(result.testSlug) ? [] : earlierComparable(results, result)
   const previous = earlier[earlier.length - 1] ?? null
-  const otherProtocol = results.filter((r) => r.testSlug === result.testSlug && r.score != null && isBefore(result)(r)).length - earlier.length
+  const before = results.filter((r) => r.testSlug === result.testSlug && r.score != null && isBefore(result)(r))
+  const otherProtocol = before.length - earlier.length
+  const notComparable = before.filter((r) => incomparableReason(r) != null).length
   if (!previous) {
     return {
       verdict: result.score == null || !getTest(result.testSlug) ? 'unknown_error' : 'first',
       basis: null, reason: null, comparedTo: null, base: null, difference: null, changePercent: null,
       detectable: null, detectablePercent: null, typicalErrorPercent: null,
-      points: 1, previous: null, daysSincePrevious: null, sincePrevious: null, otherProtocol,
+      points: 1, previous: null, daysSincePrevious: null, sincePrevious: null, otherProtocol, notComparable,
     }
   }
   const single = judgeAgainst(results, result, [previous], options)
@@ -458,6 +462,7 @@ export function changeReport(results: StoredResult[], result: StoredResult, opti
     daysSincePrevious: daysBetween(previous.performedAt, result.performedAt),
     sincePrevious: { difference: single.difference, changePercent: single.changePercent },
     otherProtocol,
+    notComparable,
   }
 }
 

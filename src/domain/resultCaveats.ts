@@ -23,7 +23,10 @@ export function resultCaveats(result: StoredResult): string[] {
  * früherer Anleitung gemessen oder mit nichts vergleichbar (`incomparableReason`).
  * Der ausführliche Grund steht am Ergebnis.
  */
-export function resultMark(result: Pick<StoredResult, 'testSlug' | 'protocol' | 'values'>): 'protocol.outdatedShort' | 'protocol.notComparableShort' | null {
+export function resultMark(result: Pick<StoredResult, 'testSlug' | 'protocol' | 'values'>): 'protocol.outdatedShort' | 'protocol.incompleteShort' | 'protocol.notComparableShort' | null {
   if (isOutdatedProtocol(result)) return 'protocol.outdatedShort'
-  return incomparableReason(result) ? 'protocol.notComparableShort' : null
+  const reason = incomparableReason(result)
+  // Wie die Datenqualität: fehlt eine Pflichtangabe, ist es «unvollständig».
+  if (reason === 'quality.missingCondition') return 'protocol.incompleteShort'
+  return reason ? 'protocol.notComparableShort' : null
 }

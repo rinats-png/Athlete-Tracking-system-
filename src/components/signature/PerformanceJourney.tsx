@@ -71,6 +71,7 @@ export function PerformanceJourney({
                   {node.value != null && ` · ${formatNumber(node.value, locale, 1)}`}
                 </span>
               )}
+              {node.mark && <span className="mt-0.5 block text-[9px] text-ink-muted">{t(node.mark)}</span>}
             </li>
           )
         })}

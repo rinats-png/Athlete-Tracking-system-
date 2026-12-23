@@ -238,7 +238,7 @@ export function ResultScreen() {
               }
             />
           ) : (
-            <p className="px-4 py-3 text-[13px] text-ink-secondary">{t(gapKey(result.testSlug, rating.gap))}</p>
+            <p className="px-4 py-3 text-[13px] text-ink-secondary">{t(gapKey(result.testSlug, rating.gap, result))}</p>
           )}
           </div>
           {/* Der Vergleich mit sich selbst trägt auch dort, wo es keine Norm gibt. */}
@@ -273,7 +273,7 @@ export function ResultScreen() {
                         group: pick(primary.entry.cohortLabel, locale),
                       })
                     : t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })
-                  : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap))}`}
+                  : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap, result))}`}
                 {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
               </p>
               <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>

@@ -1135,6 +1135,7 @@
     "science": "Videnskabeligt grundlag",
     "scienceHint": "Hver række er en navngivet gruppe med kilde. En referenceværdi er et sammenligningsgrundlag, ikke en absolut fysiologisk grænse.",
     "noScience": "Der findes ingen publiceret reference for denne test. Appen opfinder ingen — værdien forbliver sammenlignelig med dig selv.",
+    "noScienceOnly": "Der findes ingen publiceret reference for denne test. Appen opfinder ingen.",
     "cols": {
       "group": "Referencegruppe",
       "sex": "Køn",
@@ -3254,7 +3255,9 @@
       "allComparable": "For {{count}} tests med gentagelse stemmer de registrerede betingelser overens.",
       "level": "Datagrundlag: {{level}}.",
       "component": "{{name}}: {{value}} %",
-      "otherProtocol": "Målt under andre betingelser og derfor ikke sammenlignet: {{n}}."
+      "otherProtocol": "Målt under andre betingelser og derfor ikke sammenlignet: {{n}}.",
+      "notComparable": "Kan ikke sammenlignes, heller ikke indbyrdes: {{n}}. Årsagen står ved det enkelte resultat.",
+      "latest": "Seneste måling: {{value}} {{unit}} den {{day}}."
     },
     "comp": {
       "coverage": "Dækning",

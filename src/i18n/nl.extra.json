@@ -1135,6 +1135,7 @@
     "science": "Wetenschappelijke basis",
     "scienceHint": "Elke rij is een benoemde groep met een bron. Een referentiewaarde is een vergelijkingsbasis, geen absolute fysiologische grens.",
     "noScience": "Voor deze test bestaat geen gepubliceerde referentie. De app verzint er geen — de waarde blijft vergelijkbaar met jezelf.",
+    "noScienceOnly": "Voor deze test bestaat geen gepubliceerde referentie. De app verzint er geen.",
     "cols": {
       "group": "Referentiegroep",
       "sex": "Geslacht",
@@ -3254,7 +3255,9 @@
       "allComparable": "Bij {{count}} tests met herhaling komen de vastgelegde omstandigheden overeen.",
       "level": "Betrouwbaarheid van de gegevens: {{level}}.",
       "component": "{{name}}: {{value}} %",
-      "otherProtocol": "Onder andere omstandigheden gemeten en daarom niet vergeleken: {{n}}."
+      "otherProtocol": "Onder andere omstandigheden gemeten en daarom niet vergeleken: {{n}}.",
+      "notComparable": "Niet vergelijkbaar, ook niet onderling: {{n}}. De reden staat bij elk resultaat.",
+      "latest": "Nieuwste meting: {{value}} {{unit}} op {{day}}."
     },
     "comp": {
       "coverage": "Dekking",

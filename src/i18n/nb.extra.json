@@ -1135,6 +1135,7 @@
     "science": "Vitenskapelig grunnlag",
     "scienceHint": "Hver rad er en navngitt gruppe med kilde. En referanseverdi er et sammenligningsgrunnlag, ikke en absolutt fysiologisk grense.",
     "noScience": "Det finnes ingen publisert referanse for denne testen. Appen finner ikke opp noen — verdien forblir sammenlignbar med deg selv.",
+    "noScienceOnly": "Det finnes ingen publisert referanse for denne testen. Appen finner ikke opp noen.",
     "cols": {
       "group": "Referansegruppe",
       "sex": "Kjønn",
@@ -3254,7 +3255,9 @@
       "allComparable": "For {{count}} tester med gjentakelse stemmer de registrerte betingelsene overens.",
       "level": "Datagrunnlag: {{level}}.",
       "component": "{{name}}: {{value}} %",
-      "otherProtocol": "Målt under andre betingelser og derfor ikke sammenlignet: {{n}}."
+      "otherProtocol": "Målt under andre betingelser og derfor ikke sammenlignet: {{n}}.",
+      "notComparable": "Kan ikke sammenlignes, heller ikke innbyrdes: {{n}}. Årsaken står ved hvert resultat.",
+      "latest": "Siste måling: {{value}} {{unit}} den {{day}}."
     },
     "comp": {
       "coverage": "Dekning",

@@ -1135,6 +1135,7 @@
     "science": "Base scientifique",
     "scienceHint": "Chaque ligne est un groupe nommé avec une source. Une valeur de référence est une base de comparaison, pas une limite physiologique absolue.",
     "noScience": "Il n'existe pas de référence publiée pour ce test. L'app n'en invente pas — la valeur reste comparable avec toi-même.",
+    "noScienceOnly": "Il n'existe pas de référence publiée pour ce test. L'app n'en invente pas.",
     "cols": {
       "group": "Groupe de référence",
       "sex": "Sexe",
@@ -3254,7 +3255,9 @@
       "allComparable": "Pour {{count}} tests répétés, les conditions enregistrées concordent.",
       "level": "Fiabilité des données : {{level}}.",
       "component": "{{name}} : {{value}} %",
-      "otherProtocol": "Mesurés dans d’autres conditions et donc non comparés : {{n}}."
+      "otherProtocol": "Mesurés dans d’autres conditions et donc non comparés : {{n}}.",
+      "notComparable": "Non comparables, même entre elles : {{n}}. La raison figure avec chaque résultat.",
+      "latest": "Dernière mesure : {{value}} {{unit}} le {{day}}."
     },
     "comp": {
       "coverage": "Couverture",

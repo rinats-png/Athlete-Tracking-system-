@@ -18,7 +18,7 @@ export interface EntryHint {
  * Lauftempo im Koppeltest, dessen Zeit Rad und Lauf umfasst. Keine Zahl, wenn
  * nach Abzug der Radzeit keine mögliche Laufzeit bleibt; meist wurde dann nur
  * die Laufzeit eingetragen. 2:00 min je km ist dieselbe Untergrenze wie beim
- * Lauf der HYROX-Simulation und schneller als der Weltrekord über 1000 m (2:11,96).
+ * Lauf der HYROX-Simulation und schneller als jeder bekannte Lauf über 1000 m.
  */
 const FASTEST_RUN_S_PER_KM = 120
 export function brickPace(totalS: number, bikeMin: number, runM: number): number | null {
