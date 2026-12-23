@@ -1,0 +1,12 @@
+{
+ "schluessel": "e160ee2559f547da3780",
+ "commit": "9e69e788",
+ "baum": "ca4d3d2ce829c1b1",
+ "projekt": "phone",
+ "tests": "tests/kunstzahlen.spec.ts tests/coach-dashboard.spec.ts tests/coachToday.spec.ts tests/r12-ablauf-trainer.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:44Z"
+}
