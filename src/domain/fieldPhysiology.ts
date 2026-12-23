@@ -311,9 +311,10 @@ export function samozinoJumpProfile(
 
 /**
  * Über diesem Pmax ist das Ergebnis kein Messwert: fast gleiche Sprunghöhen trotz
- * Zusatzlast lassen die Rechnung beliebig wachsen. KYDON-Festlegung, weit über
- * dem, was Menschen leisten; sie schneidet keine echten Werte ab und verzerrt
- * deshalb nichts.
+ * Zusatzlast lassen die Rechnung beliebig wachsen. KYDON-Festlegung ohne Studie
+ * und ohne Quelle: gewählt mit grossem Abstand zwischen den gerechneten Profilen
+ * der Mindestlast-Simulation (bis rund 40 W/kg) und den Ausreissern bei fast
+ * gleichen Höhen (über 200 W/kg). Eine Fachperson soll sie prüfen.
  */
 export const JUMP_PMAX_LIMIT_W_PER_KG = 100
 

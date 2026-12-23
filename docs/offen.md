@@ -999,7 +999,7 @@ Behoben: Eine gespeicherte Messung ohne verwertbaren Wert lässt die Achse nicht
 
 ## Sprungprofil: Mindestlast (23.12.2026, für die Fachperson)
 
-Kein Pmax, F0 und v0, wenn die schwerste Zusatzlast unter **50 % der Körpermasse minus 2,5 kg** liegt. KYDON-Festlegung ohne Quelle; sie ersetzt die Sperre nach der Ablesung (5,8 %), die bevorzugt zu niedrige Werte durchliess. Zusätzlich ergibt ein Pmax über 100 W/kg keinen Wert (fast gleiche Höhen trotz Last; ebenfalls Festlegung).
+Kein Pmax, F0 und v0, wenn die schwerste Zusatzlast unter **50 % der Körpermasse minus 2,5 kg** liegt. KYDON-Festlegung ohne Quelle; sie ersetzt die Sperre nach der Ablesung (5,8 %), die bevorzugt zu niedrige Werte durchliess. Zusätzlich ergibt ein Pmax über 100 W/kg keinen Wert (fast gleiche Höhen trotz Last). Herkunft: keine Studie, keine Quelle; gewählt zwischen den gerechneten Profilen (bis rund 40 W/kg) und den Ausreissern (über 200 W/kg). Bitte mitprüfen.
 
 - Rechnung: `scripts/forschung/sprungprofil-mindestlast.mjs`, Ausgabe `docs/forschung/formeln/sprungprofil-mindestlast.txt`; Einordnung in `gegenpruefung-pflichttexte.md`.
 - Einzelwerte streuen auch darüber stark (im mittleren Profil rund 41 % mehr als 10 % daneben). Kein Vergleich, keine Deutung, keine Bestleistung, kein Ziel.
