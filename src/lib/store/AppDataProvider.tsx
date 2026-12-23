@@ -519,7 +519,9 @@ export function writeMode(mode: AppMode | null) {
   }
 }
 
-export function AppDataProvider({ mode, children }: { mode: AppMode; children: React.ReactNode }) {
+/** `areaPerWindow`: Trainer- und Athletenbereich wählt jedes Fenster für sich («Beides»), sonst gilt die Rolle auf dem ganzen Gerät. */
+export function AppDataProvider({ mode, areaPerWindow = () => false, children }: { mode: AppMode; areaPerWindow?: () => boolean; children: React.ReactNode }) {
+  const ownArea = useRef(areaPerWindow)
   /**
    * Beim ersten Betreten des Demomodus einmalig befüllen — synchron beim
    * ersten Rendern, nicht nachgeladen. Ein nachgereichter Bestand liesse erst
@@ -590,7 +592,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   /**
    * Den von einem anderen Tab geschriebenen Stand übernehmen (R11.6). Der
    * aktive Athlet bleibt der dieses Tabs: eine Messung darf nicht bei der
-   * Person landen, die gerade im anderen Tab ausgewählt ist.
+   * Person landen, die gerade im anderen Tab ausgewählt ist. Mit der Rolle
+   * «Beides» bleibt es auch der Bereich: sonst stellte der Wechsel dort dieses
+   * Fenster auf das eigene Profil um, mitten in einer Eingabe für jemand anderen.
    */
   const adoptExternal = useCallback((raw: string | null) => {
     lastRawRef.current = raw
@@ -616,7 +620,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     // Tab nicht gelesen hat: lieber der eigene, bekannte Stand.
     if (outcome.absent || outcome.unavailable) return
     const activeId = goneRef.current.shown ?? storeRef.current.activeAthleteId
-    const data = outcome.data.athletes.some((a) => a.id === activeId) ? { ...outcome.data, activeAthleteId: activeId } : outcome.data
+    const theirs = ownArea.current() ? { ...outcome.data, role: storeRef.current.role } : outcome.data
+    const data = theirs.athletes.some((a) => a.id === activeId) ? { ...theirs, activeAthleteId: activeId } : theirs
     setGone(departed(goneRef.current, storeRef.current, data))
     storeRef.current = data
     setStore(data)

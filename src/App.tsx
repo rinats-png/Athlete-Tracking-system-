@@ -273,6 +273,9 @@ router.subscribe((state) => {
   applyPendingUpdate()
 })
 
+/** «Beides»: jedes Fenster bleibt in seinem Bereich, auch wenn ein anderes wechselt. */
+const areaPerWindow = () => isBoth(readAccount())
+
 export default function App() {
   const [account, setAccount] = useState<Account | null>(() => readAccount())
   const [mode, setMode] = useState<AppMode | null>(() => readMode())
@@ -361,7 +364,7 @@ export default function App() {
   }
 
   return (
-    <AppDataProvider mode={mode}>
+    <AppDataProvider mode={mode} areaPerWindow={areaPerWindow}>
       <BillingProvider>
         <RoleFromAccount role={account.role} both={isBoth(account)} />
         <OnboardingGate />
