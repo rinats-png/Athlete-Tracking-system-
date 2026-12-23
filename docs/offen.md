@@ -796,3 +796,5 @@ Trainer «Heute» gleichzeitig mit dem Startpaket an: Englisch 3,65 → 3,23 s, 
 - Startpaket hat rund 12 KiB Luft. Vorschlag: `referenceBase/*.generated.ts` (rund 175 KiB)
   nachladen, braucht eine asynchrone Bewertung; `demoSeed.ts` (10 KiB) erst im Demo-Modus,
   braucht einen asynchronen Demo-Start. Beides ist nicht umgesetzt.
+
+- **Umfangssprung (Schutzregel) warnt falsch, seit cc43f39c in der Integration:** Fehlen Wochen, zählt `volumeJump` in `runMetrics.ts` sie als 0; laut Gegenprüfung 42 bis 43 % Fehlwarnungen ohne echten Sprung (`cloud/s-register-pruefung-2`, Teil M). Behebung bei der Sitzung Korrekturen, Übernahme mit dem Formelpaket. Nicht ausgeliefert.
