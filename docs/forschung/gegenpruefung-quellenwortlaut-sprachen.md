@@ -20,3 +20,7 @@ Nicht geprüft: ob die deutschen Aussagen die Studien richtig wiedergeben, und d
 ## Zuwachs bis 6f83e0fd
 
 Alle sechs Vorschläge sind richtig übernommen (acht Stellen in fünf Sprachen). Sonst hat sich an den Übersetzungen nichts geändert. **Übersetzungen übernehmbar.** Den deutschen Inhalt und die Ableitung der Stufe je Plan (75b16432) prüft eine andere Sitzung.
+
+## Zuwachs bis c678f41e
+
+Gelesen: K8, TS21, TS2, K5, TS1 und der 2-%-Satz in sieben Sprachen. Zahlen, Quellen und Einschränkungen stimmen mit dem Deutschen überein. **Übersetzungen übernehmbar.** Den deutschen Inhalt habe ich nicht geprüft.

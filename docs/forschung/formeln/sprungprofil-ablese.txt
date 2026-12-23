@@ -1,0 +1,25 @@
+80 kg, Abdruckweg 35 cm; Ablesung auf 0,5 cm; je 20 000 Durchgänge
+
+wahres Profil F0 36 N/kg, v0 3 m/s, Pmax 27.0
+0/5       Reihenfolge falsch 15 %, sonst sperrt die Regel immer
+0/10      Höhen 36.3/31.7       Reihenfolge falsch 2 %, Regel sperrt 71 %, Wert 27 %; Pmax 5–95 %: 25.4–28.0; Median 26.7, ohne Regel 30.3; mehr als 10 % daneben: 0 %
+0/20      Höhen 36.3/27.8       Reihenfolge falsch 0 %, Regel sperrt 29 %, Wert 71 %; Pmax 5–95 %: 25.3–29.5; Median 27.1, ohne Regel 27.7; mehr als 10 % daneben: 5 %
+0/40      Höhen 36.3/21.4       Reihenfolge falsch 0 %, Regel sperrt 1 %, Wert 99 %; Pmax 5–95 %: 25.0–32.0; Median 27.2, ohne Regel 27.1; mehr als 10 % daneben: 16 %
+0/20/40   Höhen 36.3/27.8/21.4  Reihenfolge falsch 0 %, Regel sperrt 2 %, Wert 98 %; Pmax 5–95 %: 25.2–32.0; Median 27.2, ohne Regel 27.2; mehr als 10 % daneben: 17 %
+0/30/60   Höhen 36.3/24.4/16.4  Reihenfolge falsch 0 %, Regel sperrt 0 %, Wert 100 %; Pmax 5–95 %: 25.0–31.1; Median 27.2, ohne Regel 27.2; mehr als 10 % daneben: 13 %
+
+wahres Profil F0 28 N/kg, v0 4.5 m/s, Pmax 31.5
+0/5       Reihenfolge falsch 10 %, sonst sperrt die Regel immer
+0/10      Höhen 35.6/29.9       Reihenfolge falsch 0 %, Regel sperrt 83 %, Wert 17 %; Pmax 5–95 %: 24.3–27.0; Median 25.8, ohne Regel 34.5; mehr als 10 % daneben: 100 %
+0/20      Höhen 35.6/25.2       Reihenfolge falsch 0 %, Regel sperrt 68 %, Wert 32 %; Pmax 5–95 %: 23.9–28.4; Median 25.8, ohne Regel 32.0; mehr als 10 % daneben: 94 %
+0/40      Höhen 35.6/17.8       Reihenfolge falsch 0 %, Regel sperrt 42 %, Wert 58 %; Pmax 5–95 %: 24.6–32.2; Median 28.5, ohne Regel 32.0; mehr als 10 % daneben: 48 %
+0/20/40   Höhen 35.6/25.2/17.8  Reihenfolge falsch 0 %, Regel sperrt 57 %, Wert 43 %; Pmax 5–95 %: 24.6–32.0; Median 28.2, ohne Regel 32.1; mehr als 10 % daneben: 54 %
+0/30/60   Höhen 35.6/21.2/12.3  Reihenfolge falsch 0 %, Regel sperrt 27 %, Wert 73 %; Pmax 5–95 %: 25.6–35.0; Median 30.2, ohne Regel 31.8; mehr als 10 % daneben: 35 %
+
+wahres Profil F0 46 N/kg, v0 2.4 m/s, Pmax 27.6
+0/5       Reihenfolge falsch 21 %, sonst sperrt die Regel immer
+0/10      Höhen 37.0/33.3       Reihenfolge falsch 4 %, Regel sperrt 71 %, Wert 25 %; Pmax 5–95 %: 26.4–28.7; Median 27.7, ohne Regel 30.7; mehr als 10 % daneben: 0 %
+0/20      Höhen 37.0/30.0       Reihenfolge falsch 0 %, Regel sperrt 22 %, Wert 78 %; Pmax 5–95 %: 26.6–30.6; Median 28.3, ohne Regel 28.7; mehr als 10 % daneben: 10 %
+0/40      Höhen 37.0/24.5       Reihenfolge falsch 0 %, Regel sperrt 0 %, Wert 100 %; Pmax 5–95 %: 26.6–30.0; Median 28.0, ohne Regel 28.0; mehr als 10 % daneben: 4 %
+0/20/40   Höhen 37.0/30.0/24.5  Reihenfolge falsch 0 %, Regel sperrt 0 %, Wert 100 %; Pmax 5–95 %: 26.8–29.9; Median 28.0, ohne Regel 28.0; mehr als 10 % daneben: 3 %
+0/30/60   Höhen 37.0/27.1/20.1  Reihenfolge falsch 0 %, Regel sperrt 0 %, Wert 100 %; Pmax 5–95 %: 26.7–29.3; Median 27.9, ohne Regel 27.8; mehr als 10 % daneben: 1 %

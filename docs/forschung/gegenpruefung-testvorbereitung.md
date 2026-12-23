@@ -29,3 +29,7 @@ Stand `cloud/b-testvorbereitung` f6ac427c, 23.12.2026. Unbeteiligte KI-Sitzung, 
 - 71 Prüffälle aus drei Dateien bestanden, Typprüfung und Sprachdateien ohne Befund, keine Baudateien. Die ganze Suite lief nicht.
 
 Kein Hindernis: «Ohne Aufwärmen» lässt sich als Aufforderung missverstehen, vor allem bei maximalen Tests. Eindeutiger wäre «Aufwärmen nicht eingerechnet: Die Anleitung nennt keins.» Offen bleibt Befund 4 (Critical Power).
+
+## Nachtrag 6ca21889
+
+«Aufwärmen nicht eingerechnet: Die Anleitung nennt keins.» in acht Sprachen gelesen: richtig, **übernehmbar**.
