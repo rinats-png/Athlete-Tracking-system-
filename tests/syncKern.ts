@@ -167,6 +167,8 @@ export class Geraet {
   /** Fehler auf Bestellung: bekommt die laufende Nummer der Anfrage. */
   plan: ((n: number, method: string, url: string) => Fehler | undefined) | null = null
   n = 0
+  /** Wartet vor jeder Anfrage: so geschieht dazwischen etwas auf einem anderen Gerät. */
+  vor: ((method: string, url: string) => Promise<void> | void) | null = null
   private cache: [string | null, StoredData | null] = [null, null]
 
   private constructor(
@@ -190,6 +192,7 @@ export class Geraet {
     const fetch = async (input: string | { url: string }, init?: RequestInit) => {
       const d = ref.d!
       const url = typeof input === 'string' ? input : input.url
+      if (d.vor && !seite.zu) await d.vor(init?.method ?? 'GET', url)
       const what = d.plan?.(d.n++, init?.method ?? 'GET', url)
       if (what === 'offline') throw new TypeError('fetch failed')
       if (what === 'stop' || seite.zu) return new Promise(() => {})

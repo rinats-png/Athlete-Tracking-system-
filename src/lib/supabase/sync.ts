@@ -146,6 +146,9 @@ interface DocumentHead {
   device_id: string
   deleted_at: string | null
 }
+interface DocumentRow extends DocumentHead {
+  document: unknown
+}
 
 interface SeriesRow {
   athlete_id: string
@@ -536,16 +539,21 @@ class Run {
     }
   }
 
-  private async documents(ids: string[]): Promise<Map<string, { document: unknown; revision: number }>> {
-    const out = new Map<string, { document: unknown; revision: number }>()
+  /**
+   * Ganze Zeilen, Kopf und Inhalt: zwischen zwei Anfragen schreibt vielleicht ein
+   * anderes Gerät. Wer den Schreiber aus der einen und die Fassung aus der anderen
+   * nimmt, hält dessen Fassung für die eigene und überschreibt sie ohne Frage.
+   */
+  private async documents(ids: string[]): Promise<Map<string, DocumentRow>> {
+    const out = new Map<string, DocumentRow>()
     for (const group of idGroups(ids, 20)) {
       const { data, error } = await this.supabase
         .from('athlete_documents')
-        .select('athlete_id, document, revision')
+        .select(`${HEAD_COLUMNS}, document`)
         .eq('owner_id', this.uid)
         .in('athlete_id', group)
       if (error || !data) throw new Interrupted()
-      for (const row of data as { athlete_id: string; document: unknown; revision: number }[]) out.set(row.athlete_id, row)
+      for (const row of data as DocumentRow[]) out.set(row.athlete_id, row)
     }
     return out
   }
@@ -566,6 +574,19 @@ class Run {
     }
   }
 
+  /**
+   * Wer lange fort war, erfährt aus `purged_through`, dass Löschmarken fehlen. Räumt
+   * der Dienst sie genau nach dem ersten Lesen, fehlten sie, ohne dass es jemand merkt.
+   * Jünger als 90 Tage räumt er keine: wer öfter abgleicht, braucht nicht nachzusehen.
+   */
+  private async purgedMeanwhile(before: number): Promise<boolean> {
+    const last = readSyncState().lastSyncedAt
+    if (last == null || Date.now() - Date.parse(last) < 80 * 86_400_000) return false
+    const { data, error } = await this.supabase.from('sync_revisions').select('purged_through').eq('owner_id', this.uid).maybeSingle()
+    if (error) throw new Interrupted()
+    return Number(data?.purged_through ?? 0) !== before
+  }
+
   // --- Ein Durchgang -------------------------------------------------------------------
 
   /** `true`: Gerät und Server stimmen überein, soweit niemand entscheiden muss. */
@@ -581,14 +602,16 @@ class Run {
     const full = base.cursor == null || purgedThrough > base.cursor
     const delta = await this.rowsAfter(full ? 0 : base.cursor!)
 
-    const legacy = readSyncState().legacy
+    const { legacy, deleted: waiting } = readSyncState()
     const planned = this.target.read()
     const wanted: string[] = []
     const history: string[] = []
     for (const [id, head] of heads) {
       const known = base.documents[id]
       const own = planned.athletes.find((a) => a.id === id)
-      if (!full && (!known || known.confirmed != null || this.rereads(id))) history.push(id)
+      // Hier gelöscht und noch nicht dort: jede Zeile zählt, nicht nur die neuen. Sonst wäre, wonach der letzte Lauf
+      // fragte, in diesem schon «gesehen», und der Athlet ginge, ohne dass jemand geantwortet hat.
+      if (!full && (!known || known.confirmed != null || id in waiting || this.rereads(id))) history.push(id)
       if (head.deleted_at || head.schema_version > CURRENT_SCHEMA_VERSION) continue
       const open = base.conflicts.some((c) => c.athleteId === id)
       if (!own || !known || known.revision !== head.revision || open || this.rereads(id) || known.mine !== fingerprint(this.documentOf(own))) wanted.push(id)
@@ -603,6 +626,9 @@ class Run {
       if (unsure || typeof pool !== 'string') throw new Interrupted()
       if (pool !== this.uid) throw new PoolChanged()
     }
+    // Was seit den Köpfen verschwunden ist, sagt der nächste Durchgang. Sonst gilt je Athlet EINE Antwort.
+    if (wanted.some((id) => !contents.has(id)) || (await this.purgedMeanwhile(purgedThrough))) return false
+    for (const [id, row] of contents) heads.set(id, row)
 
     this.check()
     const plan = this.reconcile({ heads, contents, delta, past, history: new Set(history), full, purgedThrough, revision, legacy })
@@ -654,7 +680,7 @@ class Run {
    */
   private reconcile(input: {
     heads: Map<string, DocumentHead>
-    contents: Map<string, { document: unknown; revision: number }>
+    contents: Map<string, DocumentRow>
     delta: SeriesRow[]
     past: SeriesRow[]
     history: Set<string>
@@ -1063,7 +1089,7 @@ class Run {
    * Grabstein eines früher gelöschten —, bekommt der hiesige eine neue Kennung.
    * Sonst flössen die Messwerte zweier Menschen zusammen.
    */
-  private separate(store: StoredData, heads: Map<string, DocumentHead>, contents: Map<string, { document: unknown }>, legacy: LegacyState | null): StoredData {
+  private separate(store: StoredData, heads: Map<string, DocumentHead>, contents: Map<string, DocumentRow>, legacy: LegacyState | null): StoredData {
     const renamed = new Map<string, string>()
     for (const a of store.athletes) {
       const head = heads.get(a.id)
@@ -1091,6 +1117,12 @@ class Run {
     const missed = new Set<string>()
 
     for (const t of plan.tombstones) {
+      // Der Grabstein leert auch die Zeilen, und seine Bedingung gilt nur dem Dokument: unmittelbar davor noch einmal
+      // nachsehen, ob inzwischen jemand etwas eingetragen hat. Dann fragt der nächste Durchgang.
+      if (base.cursor == null || (await this.rowsAfter(base.cursor, [t.id])).some((r) => !r.deleted_at && r.device_id !== this.device)) {
+        clean = false
+        continue
+      }
       this.check()
       const { data, error } = await supabase
         .from('athlete_documents')
@@ -1166,11 +1198,10 @@ class Run {
     const upTo = this.base.cursor ?? Infinity
     const due = (row: { device_id: string | null; revision: number; deleted_at: string | null }) => !row.deleted_at && (what === 'mine' ? row.device_id === this.device : Number(row.revision) <= upTo)
     let clean = true
-    const heads = (await this.heads()).filter(due)
-    const contents = await this.documents(heads.map((h) => h.athlete_id))
-    for (const { athlete_id: id, schema_version: version } of heads) {
-      const content = contents.get(id)
-      const athlete = content && readRemote(content.document, version)
+    const contents = await this.documents((await this.heads()).filter(due).map((h) => h.athlete_id))
+    for (const [id, content] of contents) {
+      if (!due(content)) continue
+      const athlete = readRemote(content.document, content.schema_version)
       if (!athlete) {
         // Unlesbar: ob dort etwas steht, weiss niemand.
         clean = false
