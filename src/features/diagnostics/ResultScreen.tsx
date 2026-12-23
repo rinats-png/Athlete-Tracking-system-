@@ -1,3 +1,5 @@
+import { METRIC_UNITS } from '@/lib/resultView'
+import { resultCaveats } from '@/domain/resultCaveats'
 import { isApproachWatt, outdatedMetric } from '@/domain/metricContract'
 import { useMemo, useState } from 'react'
 import { hasUnsourcedScore, isMetricShown } from '@/domain/retiredMetrics'
@@ -120,7 +122,8 @@ export function ResultScreen() {
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%]"><KydonCurve type="exercise" /></div>
             {/* Der Messwert ist der Held der Oberfläche — vor Überschrift,
                 Symbol und Fläche. Deshalb diese Grösse. */}
-            <p className="readout text-[64px] leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px]">
+            {/* Lange Werte («29,5 W/kg») liefen bei 320 px über den Rand. */}
+            <p className={`readout leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px] ${formatResultValue(result, locale).length > 8 ? 'text-[48px]' : 'text-[64px]'}`}>
               {formatResultValue(result, locale)}
             </p>
             {pace && (
@@ -160,12 +163,17 @@ export function ResultScreen() {
                         {/* Ein Tempo liest man als Minuten und Sekunden, nicht als «285,00». */}
                         {key.startsWith('avg_pace_s_')
                           ? formatDuration(result.metrics[key])
-                          : formatNumber(result.metrics[key], locale, 2)}
+                          : `${formatNumber(result.metrics[key], locale, 2)}${METRIC_UNITS[key] ? `\u00a0${METRIC_UNITS[key]}` : ''}`}
                       </dd>
                     </div>
                   ))}
               </dl>
             )}
+            {resultCaveats(result).map((key) => (
+              <p key={key} className="mt-2 text-[12px] leading-relaxed text-ink-muted" data-testid="result-caveat">
+                {t(key)}
+              </p>
+            ))}
             <SideBlock results={data.results} result={result} />
             <AgeNote result={result} />
             {result.notes && <p className="mt-3 text-[12px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}

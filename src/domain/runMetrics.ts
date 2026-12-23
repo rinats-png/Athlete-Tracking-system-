@@ -687,7 +687,7 @@ export interface RunMetrics {
 
 /** `restHr` fehlt: 50 und als «angenommen» gekennzeichnet. */
 /** `riegelExponent`: Exponent der Gruppe (`riegel.ts`); fehlt er, die Näherung 1,06. */
-export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number; now?: string; restDays?: ReadonlySet<string> } = {}): RunMetrics | null {
+export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number; now?: string; /** Tagebuchtage mit Einheit: bekannt, für die Lauflast 0. */ trainedDays?: ReadonlySet<string>; restDays?: ReadonlySet<string> } = {}): RunMetrics | null {
   const today = todayOf(acts)
   if (!today) return null
   // `today` ist der Tag der letzten Einheit (bis dahin reichen die Daten),
@@ -700,8 +700,10 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
   const marathon = pred?.list.find((p) => p.key === 'marathon')
   const marathonPace = marathon ? marathon.vdotTime / 42.195 : null
   // Ein Tag ist bekannt, wenn er eine Aktivität trägt oder im Tagebuch als Ruhetag steht; höchstens heute ist offen.
-  const known = new Set<string>([...acts.map((a) => a.day), ...(opts.restDays ?? [])])
-  const end = known.has(now) ? now : shiftDay(now, -1)
+  // Heute gilt wie im Tagebuch: ohne Einheit und ohne Aktivität noch offen.
+  const active = new Set<string>([...acts.map((a) => a.day), ...(opts.trainedDays ?? [])])
+  const known = new Set<string>([...active, ...(opts.restDays ?? [])])
+  const end = active.has(now) ? now : shiftDay(now, -1)
   const unknown = (n: number) => Array.from({ length: n }, (_, i) => shiftDay(end, -i)).filter((d) => !known.has(d)).length
   const loads = series && dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, end)
   const first = acts.reduce((m, a) => (a.day < m ? a.day : m), acts[0].day)

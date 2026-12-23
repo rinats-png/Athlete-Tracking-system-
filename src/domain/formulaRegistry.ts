@@ -326,7 +326,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Standardfehler der Schätzung der linearen Regression Strecke gegen Zeit, ab drei Läufen',
     reference: 'Galbraith et al. (2014)',
-    note: 'Bei zwei Läufen gibt es keinen — die Gerade geht durch beide Punkte.',
+    note: 'Bei zwei Läufen gibt es keinen — die Gerade geht durch beide Punkte. Die genannte Arbeit belegt den Feldtest mit drei Läufen, nicht diese Kennzahl.',
   },
   {
     metricKey: 'mas_kmh',
@@ -340,21 +340,21 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: '28,3 − 2,15·G − 0,741·Alter − 0,0357·Masse + 0,0586·Alter·V_IFT + 1,03·V_IFT (G = 1 Männer, 2 Frauen)',
     reference: 'Buchheit (2008); Prüfung der Gültigkeit: Cheng et al. (2025)',
-    note: 'Ein Schätzwert. Gültigkeit gegen Spiroergometrie bei Fussballern: Standardfehler 4,9 ml/kg/min, Bias +4,1 (Cheng 2025) — kein Messfehler zwischen Testtagen. Braucht Alter, Geschlecht und Körpergewicht.',
+    note: 'Ein Schätzwert. Gültigkeit gegen Spiroergometrie bei Fussballern: Standardfehler 4,9 ml/kg/min, Bias +4,1 (Cheng 2025) — kein Messfehler zwischen Testtagen. Die Gleichung stammt von Spielern um 16 Jahre (Buchheit 2008); schon mit 19,5 Jahren lag sie im Mittel rund 4 ml/kg/min zu hoch, für andere Altersgruppen ist sie nicht geprüft. Braucht Alter, Geschlecht und Körpergewicht.',
   },
   {
     metricKey: 'ruffier_index',
     source: 'published',
     formula: '(Ruhepuls + Puls nach 30 Kniebeugen + Puls nach 1 min − 200) / 10',
     reference: 'Ruffier (1950)',
-    note: 'Nur der Index. Klassengrenzen sind in der Primärliteratur nicht auffindbar; der Zusammenhang mit der Ausdauerleistung ist schwach (r = −0,40, Sartor et al. 2016).',
+    note: 'Nur der Index. Klassengrenzen sind in der Primärliteratur nicht auffindbar.',
   },
   {
     metricKey: 'dickson_index',
     source: 'published',
     formula: '((Puls nach Belastung − 70) + 2 · (Puls nach 1 min − Ruhepuls)) / 10',
     reference: 'Dickson (1950); Sartor et al. (2016)',
-    note: 'Nur der Index, keine Klassen (siehe ruffier_index).',
+    note: 'Nur der Index, keine Klassen (siehe Ruffier-Index). Der Zusammenhang mit der absoluten VO2max ist schwach (r = −0,40, Sartor et al. 2016, 81 Gesunde).',
   },
   {
     metricKey: 'stair_power_w',
@@ -382,7 +382,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Je Last F = m·g·(h/hPO + 1), v = √(g·h/2); Gerade F(v) über alle Lasten; Pmax = F0 · v0 / 4',
     reference: 'Samozino et al. (2008, 2014)',
-    note: 'Grosser Messfehler (Sfv CV 14–30 %, Lindberg 2021). Das optimale Profil und die FV-Imbalance fehlen bewusst, bis die Originalgleichung geprüft ist.',
+    note: 'Pmax streute bei Lindberg (2021) mit fünf Lasten bis 80 kg um 4,4–5,8 % (Flugzeitmethode); für zwei Lasten ist das nicht belegt. Gross ist der Fehler bei Steigung (CV 14–30 %) und v0. Liegen die Sprunghöhen nahe beieinander, wird Pmax stark überschätzt. Das optimale Profil und die FV-Imbalance fehlen bewusst, bis die Originalgleichung geprüft ist.',
   },
   {
     metricKey: 'speed_reserve_ratio',
@@ -396,7 +396,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'CMJ-Höhe / Squat-Jump-Höhe',
     reference: 'McGuigan et al. (2006)',
-    note: 'Ein Verhältnis ohne Bewertung; eine Reliabilität ist nicht publiziert. Beide Sprünge sollten vom selben Tag und Messsystem stammen.',
+    note: 'Ein Verhältnis ohne Bewertung; die Reliabilität ist wenig untersucht (Newbould 2025, 17 Frauen: ICC 0,74, CV 4,4 %). Beide Sprünge sollten vom selben Tag und Messsystem stammen.',
   },
   {
     metricKey: 'cs_intensity_domains',

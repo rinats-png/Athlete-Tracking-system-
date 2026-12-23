@@ -10,8 +10,15 @@ import { isMetricShown } from '@/domain/retiredMetrics'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /** Kurzformen der abgeleiteten Metriken für die Ergebnisliste. */
-const METRIC_UNITS: Record<string, string> = {
+export const METRIC_UNITS: Record<string, string> = {
   d_prime_m: 'm',
+  cs_see_m: 'm',
+  f0_n_per_kg: 'N/kg',
+  v0_m_s: 'm/s',
+  pmax_w_per_kg_fv: 'W/kg',
+  bosco_power_w_per_kg: 'W/kg',
+  reboundHeightCm: 'cm',
+  vo2max_ift_ml_kg_min: 'ml/kg/min',
   critical_speed_m_s: 'm/s',
   vo2max_ml_kg_min: 'ml/kg/min',
   one_rm_kg: 'kg',

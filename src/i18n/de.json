@@ -1381,8 +1381,8 @@
       "energy": "Ø Energie 7 Tage",
       "weight": "Ø Gewicht 7 Tage",
       "load": "Last 7 Tage",
-      "vs28": "Ø 28 Tage: {{value}}",
-      "noBase": "kein Vergleich: in den 28 Tagen fehlen Angaben",
+      "vs28": "Ø der 4 Wochen davor: {{value}}",
+      "noBase": "kein Vergleich: in den 4 Wochen davor fehlen Angaben",
       "completeness": "{{pct}} % der letzten 14 Tage erfasst"
     },
     "signals": {

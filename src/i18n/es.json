@@ -1381,8 +1381,8 @@
       "energy": "Energía media 7 d",
       "weight": "Peso medio 7 d",
       "load": "Carga 7 d",
-      "vs28": "Media 28 d: {{value}}",
-      "noBase": "sin comparación: faltan datos en los 28 días",
+      "vs28": "Media de las 4 semanas anteriores: {{value}}",
+      "noBase": "sin comparación: faltan datos en las 4 semanas anteriores",
       "completeness": "{{pct}} % de los últimos 14 días registrados"
     },
     "signals": {

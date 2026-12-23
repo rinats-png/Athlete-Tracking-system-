@@ -1381,8 +1381,8 @@
       "energy": "Medelenergi 7 d",
       "weight": "Medelvikt 7 d",
       "load": "Belastning 7 d",
-      "vs28": "Medel 28 d: {{value}}",
-      "noBase": "ingen jämförelse: uppgifter saknas under de 28 dagarna",
+      "vs28": "Medel för de 4 veckorna före: {{value}}",
+      "noBase": "ingen jämförelse: uppgifter saknas under de 4 veckorna före",
       "completeness": "{{pct}} % av de senaste 14 dagarna registrerade"
     },
     "signals": {

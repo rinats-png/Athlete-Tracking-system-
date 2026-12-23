@@ -1381,8 +1381,8 @@
       "energy": "Énergie moyenne 7 j",
       "weight": "Poids moyen 7 j",
       "load": "Charge 7 j",
-      "vs28": "Moy. 28 j : {{value}}",
-      "noBase": "pas de comparaison : des données manquent sur les 28 jours",
+      "vs28": "Moy. des 4 semaines précédentes : {{value}}",
+      "noBase": "pas de comparaison : des données manquent sur les 4 semaines précédentes",
       "completeness": "{{pct}} % des 14 derniers jours saisis"
     },
     "signals": {

@@ -1381,8 +1381,8 @@
       "energy": "Gns. energi 7 d",
       "weight": "Gns. vægt 7 d",
       "load": "Belastning 7 d",
-      "vs28": "Gns. 28 d: {{value}}",
-      "noBase": "ingen sammenligning: der mangler oplysninger i de 28 dage",
+      "vs28": "Gns. af de 4 uger før: {{value}}",
+      "noBase": "ingen sammenligning: der mangler oplysninger i de 4 uger før",
       "completeness": "{{pct}} % af de sidste 14 dage registreret"
     },
     "signals": {

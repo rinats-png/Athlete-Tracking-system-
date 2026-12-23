@@ -1381,8 +1381,8 @@
       "energy": "Gem. energie 7 d",
       "weight": "Gem. gewicht 7 d",
       "load": "Belasting 7 d",
-      "vs28": "Gem. 28 d: {{value}}",
-      "noBase": "geen vergelijking: in de 28 dagen ontbreken gegevens",
+      "vs28": "Gem. van de 4 weken ervoor: {{value}}",
+      "noBase": "geen vergelijking: in de 4 weken ervoor ontbreken gegevens",
       "completeness": "{{pct}} % van de laatste 14 dagen vastgelegd"
     },
     "signals": {

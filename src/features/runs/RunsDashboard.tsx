@@ -42,8 +42,9 @@ export function RunsDashboard({ activities }: { activities: StoredActivity[] }) 
   const { t } = useTranslation()
   const { data, diary, workouts } = useAppData()
   const restDays = useMemo(() => documentedRestDays(diary, busyDays(activities, workouts)), [diary, activities, workouts])
+  const trainedDays = useMemo(() => new Set(diary.filter((e) => e.sessions.length > 0).map((e) => e.day)), [diary])
   const exponent = riegelExponent(riegelGroup(data.profile.sex, ageFromBirthDate(data.profile.birthDate)))
-  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent, now: localDay(), restDays }), [activities, data.profile.restingHr, exponent, restDays])
+  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent, now: localDay(), restDays, trainedDays }), [activities, data.profile.restingHr, exponent, restDays, trainedDays])
   if (!m) return null
   if (m.totals.runs === 0) return <p className="mb-4 text-[12px] leading-relaxed text-ink-muted" data-testid="runs-too-old">{t('runs.dash.tooOld')}</p>
   return (

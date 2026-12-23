@@ -1381,8 +1381,8 @@
       "energy": "Snittenergi 7 d",
       "weight": "Snittvekt 7 d",
       "load": "Belastning 7 d",
-      "vs28": "Snitt 28 d: {{value}}",
-      "noBase": "ingen sammenligning: det mangler opplysninger i de 28 dagene",
+      "vs28": "Snitt av de 4 ukene før: {{value}}",
+      "noBase": "ingen sammenligning: det mangler opplysninger i de 4 ukene før",
       "completeness": "{{pct}} % av de siste 14 dagene registrert"
     },
     "signals": {

@@ -5,6 +5,9 @@ import { validBeats } from '../src/domain/hrv'
 import { compareOnAxes } from '../src/domain/groupCompare'
 import { requirementGap } from '../src/domain/requirementGap'
 import { computeRunMetrics } from '../src/domain/runMetrics'
+import { speedReserveReadout } from '../src/domain/combinedMetrics'
+import { resultCaveats } from '../src/domain/resultCaveats'
+import type { StoredResult } from '../src/lib/store/localStore'
 import type { StoredActivity } from '../src/lib/store/localStore'
 import type { RadarAxis } from '../src/types/domain'
 
@@ -81,12 +84,36 @@ test('I1: Lücken sind kein Ruhetag, belegte Ruhetage zählen', () => {
   expect(ohne.loadGap).toBe(17)
   const ruhe = new Set(Array.from({ length: 30 }, (_, i) => tag('2026-12-23', i * 2 + 1)))
   expect(computeRunMetrics(jeden2, { now: '2026-12-23', restDays: ruhe })!.acuteChronic).not.toBeNull()
-  // bis heute belegt geruht: gerechnet bis heute
+  // seit Tagen belegt geruht: gerechnet bis gestern (heute ist noch offen)
   const alt = computeRunMetrics(serie('2026-12-18', 60), { now: '2026-12-23', restDays: new Set([0, 1, 2, 3, 4].map((i) => tag('2026-12-23', i))) })!
-  expect(alt.acuteChronic!).toBeLessThan(0.4)
+  expect(alt.acuteChronic!).toBeLessThan(0.5)
 })
 
 test('I3: kein Umfangssprung und kein Wochenziel aus Wochen ohne Eintrag', () => {
   const neu = computeRunMetrics(Array.from({ length: 8 }, (_, i) => lauf(tag('2026-12-22', i * 2), 10000, 3000)), { now: '2026-12-23' })!
   expect([neu.jump, neu.weeklyGoal]).toEqual([null, null])
+})
+
+test('I1: ein Tagebuchtag mit Training ohne Lauf ist bekannt', () => {
+  const jeden2 = Array.from({ length: 30 }, (_, i) => lauf(tag('2026-12-23', i * 2), 10000, 3000))
+  const kraft = new Set(Array.from({ length: 30 }, (_, i) => tag('2026-12-23', i * 2 + 1)))
+  expect(computeRunMetrics(jeden2, { now: '2026-12-23', trainedDays: kraft })!.acuteChronic).not.toBeNull()
+})
+
+test('J5: ein abgebrochener Lauf trägt keine Tempo-Reserve', () => {
+  const r = (testSlug: string, values: object, metrics: object, abort?: string) =>
+    ({ id: testSlug, testSlug, performedAt: '2026-12-01T10:00:00Z', values, metrics, score: 1, protocol: abort ? { abortReason: abort } : undefined }) as unknown as StoredResult
+  const liste = (abort?: string) => [r('flying_sprint_20m', {}, { avg_velocity_m_s: 9 }), r('run_5min_mas', {}, { mas_kmh: 18 }, abort)]
+  expect(speedReserveReadout(liste())).not.toBeNull()
+  expect(speedReserveReadout(liste('pain'))).toBeNull()
+})
+
+test('J2, J3, J11: Vorbehalte am Ergebnis', () => {
+  const c = (testSlug: string, values: object, metrics: object = {}) => resultCaveats({ testSlug, values, metrics } as unknown as StoredResult)
+  expect(c('ift_30_15', {}, { vo2max_ift_ml_kg_min: 50 })).toEqual(['caveat.vo2maxIft'])
+  expect(c('fv_profile_jump', {}, { pmax_w_per_kg_fv: 30 })).toEqual(['caveat.pmax'])
+  expect(c('ruffier_dickson_test', { hrRest: 100, hrEnd: 60 })).toEqual(['caveat.ruffierOrder'])
+  expect(c('drop_jump_rsi', { flightTimeMs: 500, reboundHeightCm: 50 })).toEqual(['caveat.dropHeight'])
+  expect(c('bosco_jump_60s', { totalFlightTimeS: 50, jumpCount: 10 })).toEqual(['caveat.boscoFlight'])
+  expect(c('bosco_jump_60s', { totalFlightTimeS: 28, jumpCount: 60 })).toEqual([])
 })
