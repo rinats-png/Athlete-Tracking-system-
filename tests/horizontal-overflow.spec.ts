@@ -126,3 +126,24 @@ test("R12.0 Quellenlinks in Fuel sind mindestens 24 px hoch (WCAG 2.5.8)", async
     if (b) expect(b.height).toBeGreaterThanOrEqual(24);
   }
 });
+
+// Lange Übungsnamen ohne Trennstelle («Kurzhantel/Langhantel») schoben den Satzlogger über den Rand.
+for (const width of [320, 390]) {
+  test(`Satzlogger mit langem Übungsnamen bleibt bei ${width} px in der Breite`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await openDemo(page);
+    await page.goto("/plan/frei/neu", { waitUntil: "domcontentloaded" });
+    await page.getByTestId("free-search").fill("Thruster");
+    await page.getByTestId("free-add-EX_OLY_076_FRONT_SQUAT_THRUSTER").click();
+    await page.getByTestId("free-build-start").click();
+    await page.getByTestId("setlog-stage-close").click();
+    const name = page.getByTestId("setlog-focus-name");
+    await expect(name).toBeVisible();
+    const box = (await name.evaluate((el) => {
+      const r = document.createRange(); r.selectNodeContents(el);
+      return r.getBoundingClientRect().right;
+    }));
+    expect(box).toBeLessThanOrEqual(width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  });
+}

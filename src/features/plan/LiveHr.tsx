@@ -55,14 +55,14 @@ export function LiveHr({ hrMax, target, running, onSummary }: { hrMax: number | 
           <HeartPulse size={22} aria-hidden />
           <p className="readout text-[36px] leading-none" data-testid="hr-bpm">{bpm ?? '–'}</p>
           <span className="text-[12px] text-ink-secondary">{t('hr.unit')}</span>
-          {status && <span className={cn('inline-flex min-h-6 items-center rounded-pill border px-2.5 text-[11px]', status === 'in' ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')} data-testid="hr-zone">{t(`hr.zone.${status}`, { min: target?.min, max: target?.max })}</span>}
+          {status && <span className={cn('inline-flex min-h-6 items-center rounded-pill border px-2.5 text-[12px]', status === 'in' ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')} data-testid="hr-zone">{t(`hr.zone.${status}`, { min: target?.min, max: target?.max })}</span>}
         </div>
         {bluetoothHrSupported() ? (
           !device && <button type="button" data-testid="hr-connect" onClick={() => void connect()} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('hr.connect')}</button>
         ) : (
           <p className="text-[12px] text-ink-secondary" data-testid="hr-unsupported">{t('hr.unsupported')}</p>
         )}
-        <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); const v = Number(manual); if (plausibleHr(v)) { push(Math.round(v)); setManual('') } else setError(t('hr.implausible')) }}>
+        <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); const v = Number(manual); if (plausibleHr(v)) { push(Math.round(v)); setManual('') } else setError(t('hr.implausible')) }}>
           <label className="text-[13px]">
             <span className="label-tag">{t('hr.manual')}</span>
             <input type="number" inputMode="numeric" value={manual} onChange={(e) => setManual(e.target.value)} data-testid="hr-manual" className="mt-1.5 block min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
@@ -71,7 +71,7 @@ export function LiveHr({ hrMax, target, running, onSummary }: { hrMax: number | 
         </form>
         {hrMax == null && <p className="text-[12px] text-ink-secondary">{t('hr.noMax')}</p>}
         {error && <p role="alert" className="text-[12px] text-accent-text" data-testid="hr-error">{error}</p>}
-        <p className="text-[11px] text-ink-muted">{t('hr.note')}</p>
+        <p className="text-[12px] text-ink-muted">{t('hr.note')}</p>
       </div>
     </Panel>
   )

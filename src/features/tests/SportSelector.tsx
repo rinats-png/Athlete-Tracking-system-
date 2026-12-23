@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Search } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -31,7 +31,7 @@ import { searchSports } from '@/domain/search'
  * einen Ort für diese Angabe; nur der Weg dorthin ist jetzt der, den die
  * Leute tatsächlich gehen.
  */
-export function SportSelector({ compact = false }: { compact?: boolean }) {
+export function SportSelector({ compact = false, progress }: { compact?: boolean; progress?: ReactNode }) {
   const { t } = useTranslation()
   const { data, saveProfile } = useAppData()
   const lang = useLocale()
@@ -94,31 +94,32 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
     return (
       <div
         className={cn(
-          'flex flex-wrap items-center justify-between gap-3 border border-line bg-plane px-4 py-3',
+          'panel flex flex-wrap items-center justify-between gap-3 px-[18px] py-3',
           compact && 'py-2.5',
         )}
       >
         <div className="min-w-0">
           <span className="label-tag">{t('tests.yourSport')}</span>
-          <p className="mt-0.5 font-display text-[20px] leading-none font-semibold">
+          <p className="mt-0.5 text-[17px] leading-tight font-bold">
             {pick(selected.name, lang)}
           </p>
         </div>
         <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
           {t('tests.changeSport')}
         </Button>
+        {progress}
       </div>
     )
   }
 
   return (
-    <div className="overflow-hidden rounded-[var(--radius-md)] border border-line bg-surface-sunken">
+    <div className="panel overflow-hidden">
       <div className="border-b border-line px-4 py-3">
         <span className="label-tag">{t('tests.chooseSport')}</span>
         <p className="mt-1 text-[13px] leading-snug text-ink-secondary">
           {t('tests.chooseSportHint')}
         </p>
-        <label className="mt-2.5 flex h-11 items-center gap-2 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3">
+        <label className="mt-2.5 flex h-11 items-center gap-2 field-box rounded-[14px] border bg-surface-raised px-3">
           <Search size={15} className="shrink-0 text-ink-muted" aria-hidden />
           <span className="sr-only">{t('tests.searchSport')}</span>
           <input
@@ -126,7 +127,7 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('tests.searchSportPlaceholder')}
-            className="h-full w-full min-w-0 bg-transparent text-[16px] outline-none"
+            className="h-full min-h-11 w-full min-w-0 bg-transparent text-[16px] outline-none"
           />
         </label>
       </div>

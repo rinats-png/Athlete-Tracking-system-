@@ -74,7 +74,7 @@ export function KeyPanel() {
                 <p className="readout border border-line-strong bg-surface-sunken px-3 py-2 text-[18px]" data-testid="health-phrase">
                   {phrase}
                 </p>
-                <p role="alert" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]">
+                <p role="alert" className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[12px]">
                   {t('health.key.phraseWarn')}
                 </p>
                 <label className="flex items-start gap-2 text-[13px]">
@@ -115,7 +115,7 @@ export function KeyPanel() {
                 onChange={(e) => setInput(e.target.value)}
                 autoComplete="off"
                 spellCheck={false}
-                className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
               />
             </label>
             <Button
@@ -196,7 +196,7 @@ export function KeyPanel() {
           </Button>
         </div>
         {asking === 'reset' && (
-          <div role="alert" className="mt-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]">
+          <div role="alert" className="mt-2 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[12px]">
             <p>{t('health.key.resetConfirm')}</p>
             <Button
               type="button"
@@ -222,7 +222,7 @@ export function KeyPanel() {
           </div>
         )}
         {asking === 'drop' && (
-          <div role="alert" className="mt-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]">
+          <div role="alert" className="mt-2 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[12px]">
             <p>{t('health.key.dropConfirm')}</p>
             <Button
               type="button"

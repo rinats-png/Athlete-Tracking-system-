@@ -1,10 +1,12 @@
+import { PersonName } from './PersonName'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, CalendarClock, CheckCircle2, ChevronRight, ClipboardList, Eye, FileText, Flag } from 'lucide-react'
+import { CalendarClock, CheckCircle2, ChevronRight, ClipboardList, Eye, FileText, Flag } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { KydonCurve } from '@/components/kydon/KydonFormen'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { MeasureHero } from '@/features/today/TodayHero'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -16,7 +18,6 @@ import { checkinsOf, teamCheckins } from '@/domain/checkin'
 import { coachCopilot, type DraftSpec } from '@/domain/coachCopilot'
 import { PhraseButton } from '@/components/PhraseButton'
 import { checkinShareEnabled } from '@/lib/checkinShare'
-import { CoverImage } from '@/components/ui/CoverImage'
 import { fetchLinkedCheckins, type LinkedCheckins } from '@/lib/supabase/checkinShare'
 import { localDay, shiftDay } from '@/domain/diary'
 import { ScrollRegion } from '@/components/ui/ScrollRegion'
@@ -55,60 +56,47 @@ export function CoachToday() {
 
   return (
     <div data-testid="coach-today">
-      <header className="mb-4">
-        <p className="label-tag">{t('coachToday.eyebrow')}</p>
-        <h1 className="mt-1 font-display text-[30px] leading-tight font-semibold sm:text-[36px]">{data.branding.organisation || t('coachToday.title')}</h1>
+      <header className="mb-5">
+        <p className="eyebrow">{t('coachToday.eyebrow')}</p>
+        <h1 className="mt-1 font-display text-[32px] leading-[1.12] font-bold [overflow-wrap:anywhere] hyphens-auto sm:text-[40px]">{data.branding.organisation || t('coachToday.title')}</h1>
         <p className="mt-1 text-[14px] text-ink-secondary">{t('coachToday.week', { from: d(today.week.from), to: d(today.week.to) })}</p>
       </header>
 
-      <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
-        {/* Blickfang: die nächste Gruppenaufgabe (Testtag) als breite Fotofläche — Text links unten, Pfeil rechts. */}
-        <section data-testid="today-testday" className="photo-card min-h-[200px] p-5 lg:col-span-2">
-          <CoverImage src={testThumbImage('sprint_30m')} className="photo-card__img" />
-          <p className="text-[13.5px] text-white/85">{t('coachToday.testDay.title')}</p>
-          {today.testDay ? (
-            <>
-              <p className="mt-0.5 max-w-[78%] text-[24px] leading-tight font-semibold text-white">{today.testDay.title || t('testDay.plural')}</p>
-              <p className="mt-1 max-w-[78%] text-[14px] text-white/85">
-                {t('coachToday.testDay.body', { athletes: today.testDay.athletes, stations: today.testDay.stations })} · {d(today.testDay.plannedOn)}
-              </p>
-              <Link to={`/trainer/testtag/${today.testDay.id}`} className="mt-3 inline-flex min-h-11 w-fit items-center gap-2 rounded-pill bg-white/90 px-4 text-[14px] font-medium text-[var(--k-ink)]">
-                {t('coachToday.testDay.open')}
-                <ArrowRight size={16} aria-hidden />
-              </Link>
-            </>
-          ) : (
-            <>
-              <p className="mt-0.5 max-w-[78%] text-[22px] leading-tight font-semibold text-white">{t('coachToday.testDay.none')}</p>
-              <Link to="/trainer/testtag" className="mt-3 inline-flex min-h-11 w-fit items-center gap-2 rounded-pill bg-white/90 px-4 text-[14px] font-medium text-[var(--k-ink)]">
-                {t('coachToday.actions.testDay')}
-                <ArrowRight size={16} aria-hidden />
-              </Link>
-            </>
-          )}
-        </section>
+      <div className="grid grid-cols-1 gap-3 [overflow-wrap:anywhere] lg:grid-cols-2 lg:gap-4">
+        {/* Blickfang: die nächste Gruppenaufgabe (Testtag) als Bildkarte mit einer Taste. */}
+        <div className="min-w-0 lg:col-span-2">
+          <MeasureHero
+            testId="today-testday"
+            chip={t('coachToday.testDay.title')}
+            title={today.testDay ? today.testDay.title || t('testDay.plural') : t('coachToday.testDay.none')}
+            sub={today.testDay ? `${t('coachToday.testDay.body', { athletes: today.testDay.athletes, stations: today.testDay.stations })} · ${d(today.testDay.plannedOn)}` : undefined}
+            to={today.testDay ? `/trainer/testtag/${today.testDay.id}` : '/trainer/testtag'}
+            go={t(today.testDay ? 'coachToday.testDay.open' : 'coachToday.actions.testDay')}
+            image={testThumbImage('sprint_30m')}
+          />
+        </div>
 
         {/* Statuszeilen: drei ruhige Zeilen statt Kachelwand; Anteil als feine Spur. */}
-        <section data-testid="today-status" className="k-glass lg:col-span-2">
-          <div className="flex items-baseline justify-between gap-3 px-5 pt-4">
-            <h2 className="text-[17px] font-semibold text-ink">{t('coachToday.status.title')}</h2>
+        <section data-testid="today-status" className="panel p-[18px] lg:col-span-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <h2 className="section-title">{t('coachToday.status.title')}</h2>
             <p className="text-[13px] text-ink-secondary">{t('coachToday.status.athletes', { count: status.total })}</p>
           </div>
-          <ul className="mt-1 divide-y divide-line px-5">
+          <ul className="mt-2 divide-y divide-line">
             {(
               [
-                ['current', CheckCircle2, status.current, 'var(--k-green)'],
+                ['current', CheckCircle2, status.current, 'var(--k-progress)'],
                 ['review', Eye, status.review, 'var(--k-signal-note)'],
                 ['overdue', CalendarClock, status.overdue, 'var(--ink-muted)'],
               ] as const
             ).map(([key, Icon, n, color]) => (
               <li key={key} className="flex min-h-14 items-center gap-3 py-2" data-testid={`status-${key}`}>
-                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-glass-border bg-glass-strong shadow-[inset_0_1px_0_var(--glass-edge)]">
-                  <Icon size={19} style={{ color }} />
-                </span>
+                <RowThumb>
+                  <Icon aria-hidden />
+                </RowThumb>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] text-ink">{t(`coachToday.status.${key}`)}</span>
-                  <span className="mt-1.5 block h-1.5 rounded-pill bg-[var(--k-track)]" aria-hidden>
+                  <span className="block text-[15px] font-semibold text-ink">{t(`coachToday.status.${key}`)}</span>
+                  <span className="mt-1.5 block h-1.5 rounded-pill bg-[var(--k-progress-track)]" aria-hidden>
                     <i className="block h-full rounded-pill" style={{ width: share(n), background: color }} />
                   </span>
                 </span>
@@ -116,7 +104,7 @@ export function CoachToday() {
               </li>
             ))}
           </ul>
-          <p className="px-5 pt-1 pb-4 text-[12px] leading-relaxed text-ink-muted">{t('coachToday.status.note')}</p>
+          <p className="pt-2 text-[12px] leading-relaxed text-ink-muted">{t('coachToday.status.note')}</p>
         </section>
 
         <Panel data-testid="today-priority">
@@ -132,15 +120,15 @@ export function CoachToday() {
           {today.priority.length === 0 ? (
             <p className="px-4 pb-4 text-[14px] text-ink-secondary">{t('coachToday.priority.none')}</p>
           ) : (
-            <ul className="px-2 pb-2">
+            <ul className="divide-y divide-line px-4 pb-2">
               {today.priority.map((p) => (
                 <li key={p.id}>
-                  <button type="button" onClick={() => open(p.id)} className="flex min-h-14 w-full items-center gap-3 rounded-md px-2 py-2 text-left hover:bg-surface-sunken">
-                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-pill bg-accent-quiet font-display text-[14px] font-semibold text-accent-text">
+                  <button type="button" onClick={() => open(p.id)} className="flex min-h-14 w-full items-center gap-3 rounded-[14px] py-2 text-left hover:bg-surface-sunken">
+                    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet font-display text-[15px] font-semibold text-accent-text">
                       {(p.name || '?').slice(0, 1).toUpperCase()}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[14px] font-medium">{p.name || t('coach.unnamed')}</span>
+                      <span className="block text-[15px] font-semibold [overflow-wrap:anywhere]"><PersonName name={p.name || t('coach.unnamed')} /></span>
                       <span className="block text-[12px] text-ink-secondary">{reasonText(p, t)}</span>
                     </span>
                     <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" />
@@ -179,7 +167,7 @@ export function CoachToday() {
                 <tbody>
                   {today.matrix.athletes.map((a) => (
                     <tr key={a.id}>
-                      <th scope="row" className="truncate pr-2 text-left font-normal">{a.name || t('coach.unnamed')}</th>
+                      <th scope="row" className="max-w-0 pr-2 text-left font-normal"><PersonName name={a.name || t('coach.unnamed')} clip /></th>
                       {today.matrix!.axisIds.map((axis) => {
                         const cell = today.matrix!.cells.find((c) => c.athleteId === a.id && c.axisId === axis)
                         const score = cell?.score ?? null
@@ -207,47 +195,37 @@ export function CoachToday() {
           </Panel>
         )}
 
-        <section data-testid="today-pattern" className="k-glass relative overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%]"><KydonCurve type="exercise" /></div>
-          <div className="relative px-5 pt-4 pb-10">
-            <p className="text-[14px] font-medium text-ink-secondary">{t('coachToday.pattern.title')}</p>
-            {today.pattern && mixed && <p className="mt-1 text-[12px] text-ink-secondary">{sportName(today.pattern.disciplineId)}</p>}
-            {today.pattern ? (
-              <p className="mt-1 text-[14px] leading-relaxed">
-                {t('coachToday.pattern.body', {
-                  open: today.pattern.openCount,
-                  covered: today.pattern.covered,
-                  axis: axisLabel(today.pattern.axisId, t, locale),
-                })}
-              </p>
-            ) : (
-              <p className="mt-1 text-[14px] leading-relaxed text-ink-secondary">{t('coachToday.pattern.none')}</p>
-            )}
-          </div>
-        </section>
+        <Panel data-testid="today-pattern" className="p-[18px]">
+          <h2 className="text-[17px] font-bold tracking-[-0.015em]">{t('coachToday.pattern.title')}</h2>
+          {today.pattern && mixed && <p className="mt-1 text-[12px] text-ink-secondary">{sportName(today.pattern.disciplineId)}</p>}
+          {today.pattern ? (
+            <p className="mt-1.5 text-[14px] leading-relaxed">
+              {t('coachToday.pattern.body', {
+                open: today.pattern.openCount,
+                covered: today.pattern.covered,
+                axis: axisLabel(today.pattern.axisId, t, locale),
+              })}
+            </p>
+          ) : (
+            <p className="mt-1.5 text-[14px] leading-relaxed text-ink-secondary">{t('coachToday.pattern.none')}</p>
+          )}
+        </Panel>
 
         <CheckinsCard />
 
         <CopilotCard today={today} />
 
-        <Panel className="lg:col-span-2" data-testid="today-actions">
-          <PanelHeader title={t('coachToday.actions.title')} />
-          <div className="grid gap-2 px-4 pb-4 sm:grid-cols-3">
-            {(
-              [
-                ['/trainer/testtag', ClipboardList, 'testDay'],
-                ['/trainer', Flag, 'review'],
-                ['/trainer/gruppenbericht', FileText, 'report'],
-              ] as const
-            ).map(([to, Icon, key]) => (
-              <Link key={key} to={to} className="flex min-h-12 items-center gap-3 rounded-md border border-line px-3 text-[14px] hover:bg-surface-sunken">
-                <Icon size={18} aria-hidden className="text-accent-text" />
-                <span className="flex-1">{t(`coachToday.actions.${key}`)}</span>
-                <ChevronRight size={16} aria-hidden className="text-ink-muted" />
-              </Link>
-            ))}
-          </div>
-        </Panel>
+        <RowGroup flat title={t('coachToday.actions.title')} testId="today-actions" className="mt-2 lg:col-span-2">
+          {(
+            [
+              ['/trainer/testtag', ClipboardList, 'testDay'],
+              ['/trainer', Flag, 'review'],
+              ['/trainer/gruppenbericht', FileText, 'report'],
+            ] as const
+          ).map(([to, Icon, key]) => (
+            <Row key={key} to={to} lead={<RowThumb><Icon aria-hidden /></RowThumb>} title={t(`coachToday.actions.${key}`)} />
+          ))}
+        </RowGroup>
       </div>
     </div>
   )
@@ -298,7 +276,7 @@ function CheckinsCard() {
           <ul>
             {team.flagged.map((r) => (
               <li key={r.id} className="border-t border-line py-2 first:border-t-0" data-testid={`checkin-flag-${r.id}`}>
-                <p className="text-[14px] font-medium">{r.name || t('coach.unnamed')}</p>
+                <p className="text-[14px] font-medium [overflow-wrap:anywhere]"><PersonName name={r.name || t('coach.unnamed')} /></p>
                 {r.deviations.map((d) => (
                   <p key={d.field} className="text-[12px] text-ink-secondary">
                     {dev(d.field)} · {t('coachToday.checkins.values', { recent: formatNumber(d.recent, locale, 1), baseline: formatNumber(d.baseline, locale, 1) })}
@@ -321,6 +299,7 @@ function CheckinsCard() {
  */
 function CopilotCard({ today }: { today: CoachTodayView }) {
   const { t } = useTranslation()
+  const locale = useLocale()
   const copilot = useMemo(() => coachCopilot(today), [today])
   const draftOf = (d: DraftSpec) => t(`coachToday.copilot.draft.${d.template}`, { ...d.params, name: d.name || t('coachToday.copilot.noName') })
   const [edited, setEdited] = useState<Record<string, string>>({})
@@ -338,7 +317,7 @@ function CopilotCard({ today }: { today: CoachTodayView }) {
       <PanelHeader title={t('coachToday.copilot.title')} subtitle={t('coachToday.copilot.sub')} />
       <ul className="space-y-1 px-4 pb-2 text-[14px]" data-testid="copilot-summary">
         {copilot.summary.map((f) => (
-          <li key={f.key}>{t(`coachToday.copilot.${f.key}`, f.params)}</li>
+          <li key={f.key}>{t(`coachToday.copilot.${f.key}`, f.key === 'testDay' ? { ...f.params, on: formatDate(`${f.params.on}T12:00:00Z`, locale) } : f.params)}</li>
         ))}
       </ul>
       <div className="px-4 pb-4">
@@ -351,14 +330,14 @@ function CopilotCard({ today }: { today: CoachTodayView }) {
             return (
               <div key={d.athleteId} className="mt-2" data-testid={`draft-${d.athleteId}`}>
                 <label className="block text-[12px] text-ink-secondary" htmlFor={`draft-${d.athleteId}-text`}>
-                  {d.name || t('coach.unnamed')}
+                  <PersonName name={d.name || t('coach.unnamed')} />
                 </label>
                 <textarea
                   id={`draft-${d.athleteId}-text`}
                   value={value}
                   onChange={(e) => setEdited((m) => ({ ...m, [d.athleteId]: e.target.value }))}
                   rows={3}
-                  className="mt-1 w-full rounded-md border border-line bg-surface px-3 py-2 text-[14px]"
+                  className="mt-1 w-full rounded-[14px] border border-line bg-surface px-3 py-2 text-[16px]"
                 />
                 <PhraseButton
                   kind="draft"

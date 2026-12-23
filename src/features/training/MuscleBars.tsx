@@ -21,7 +21,7 @@ export function MuscleBars({ sets }: { sets: Record<Muscle, number> }) {
   return (
     <ul className="space-y-2 px-4 py-3" aria-label={t('training.muscles.title')}>
       {rows.map((m) => (
-        <li key={m} className="grid grid-cols-[7rem_1fr_2.5rem] items-center gap-3 text-[13px]">
+        <li key={m} className="grid grid-cols-[minmax(0,112px)_minmax(0,1fr)_40px] items-center gap-[12px] text-[13px]">
           <span className="truncate text-ink-secondary">{t(`training.muscles.names.${m}`)}</span>
           <div className="h-3 bg-surface-sunken" role="img" aria-label={`${t(`training.muscles.names.${m}`)}: ${sets[m]}`}>
             <div className="h-full bg-accent" style={{ width: `${(sets[m] / max) * 100}%` }} />

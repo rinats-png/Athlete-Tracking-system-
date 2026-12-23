@@ -54,7 +54,7 @@ test('Gruppentest: das Messverfahren übersteht das Neuladen mit den Werten', as
   await page.getByLabel('Person 0', { exact: true }).fill('1.8')
   await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('method-field').locator('select')).toHaveValue('light_gate')
-  await page.getByRole('button', { name: /Werte speichern/ }).click()
+  await page.getByRole('button', { name: /Werte? speichern/ }).click()
   await expect
     .poll(async () => (await stored(page)).athletes.flatMap((a: { results: { protocol?: { method?: string } }[] }) => a.results.map((r) => r.protocol?.method ?? null)))
     .toEqual(['light_gate'])

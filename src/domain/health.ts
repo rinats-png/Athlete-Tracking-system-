@@ -169,7 +169,6 @@ export function symptomsUsed(entries: StoredSymptomEntry[]): string[] {
  * Ohne ihn gibt es keine Zahl.
  */
 export const EA_SOURCE = 'Loucks, Kiens, Wright 2011'
-export const EA_FORMULA = '(Zufuhr − Trainingsumsatz) ÷ fettfreie Masse'
 
 export function energyAvailability(input: { intakeKcal: number | null; trainingKcal: number | null; fatFreeMassKg: number | null }): number | null {
   const { intakeKcal, trainingKcal, fatFreeMassKg } = input

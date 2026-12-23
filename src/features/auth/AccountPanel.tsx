@@ -4,6 +4,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { clearAccount, isBoth, plansForRole, readAccount } from './account'
 import { deleteAccount, signOut } from '@/lib/supabase/auth'
+import { clearAllRunDrafts } from '@/features/tests/runDraft'
 import { clearSyncState } from '@/lib/supabase/sync'
 import { wipeDevice } from '@/lib/store/wipeDevice'
 import { useBilling } from '@/features/billing/BillingProvider'
@@ -97,6 +98,7 @@ export function AccountPanel() {
               // Auch die Sitzung beim Dienst beenden, nicht nur die lokale
               // Marke: sonst wäre man beim nächsten Start wieder angemeldet,
               // ohne es gewollt zu haben.
+              clearAllRunDrafts()
               await signOut()
               clearSyncState()
               clearAccount()
@@ -198,6 +200,7 @@ export function AccountPanel() {
                   // räumen. Andersherum könnte ein fehlgeschlagenes Abmelden
                   // ein geräumtes Gerät zurücklassen, auf dem noch jemand
                   // angemeldet ist.
+                  clearAllRunDrafts()
                   await signOut()
                   await wipeDevice()
                   window.location.assign('/')

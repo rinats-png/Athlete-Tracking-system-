@@ -290,7 +290,7 @@ export function ReportScreen() {
         </dl>
 
         {missing.length > 0 && (
-          <p className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+          <p className="mt-3 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[12px] leading-relaxed">
             {t('report.gaps', { axes: missing.map((d) => t(`dimensions.${d}`)).join(', ') })}
           </p>
         )}

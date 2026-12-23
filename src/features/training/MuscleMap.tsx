@@ -70,14 +70,14 @@ export default function MuscleMap({ sets, sex }: { sets: Record<Muscle, number>;
       <p className="mt-2 min-h-5 text-center text-[13px]" role="status" data-testid="muscle-map-picked">
         {picked ? t('training.map.region', { name: t(`training.muscles.names.${picked}`), count: sets[picked] ?? 0 }) : t('training.map.hint')}
       </p>
-      <div className="mt-2 flex items-center justify-center gap-2 text-[11px] text-ink-muted" aria-hidden>
+      <div className="mt-2 flex items-center justify-center gap-2 text-[12px] text-ink-muted" aria-hidden>
         <span>{t('training.map.less')}</span>
         {([0, 1, 2, 3] as HeatLevel[]).map((l) => (
           <svg key={l} viewBox="0 0 10 10" className="size-3"><rect width="10" height="10" rx="2" className={FILL[l]} /></svg>
         ))}
         <span>{t('training.map.more')}</span>
       </div>
-      <p className="mt-1 text-center text-[11px] text-ink-muted">{t('training.map.relative')}</p>
+      <p className="mt-1 text-center text-[12px] text-ink-muted">{t('training.map.relative')}</p>
     </div>
   )
 }

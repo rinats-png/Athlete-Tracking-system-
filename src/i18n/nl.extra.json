@@ -111,7 +111,8 @@
       "dxa_fat_mass_percent": "Aandeel lichaamsvet uit een DXA-scan. Meng DXA en BIA niet: vergelijk alleen waarden van dezelfde methode en hetzelfde apparaat; noteer hydratatie en tijdstip in de opmerking.",
       "bia_fat_mass_percent": "Aandeel lichaamsvet uit een bio-impedantiemeting. Alleen vergelijkbaar met hetzelfde apparaat, hetzelfde tijdstip van de dag en vergelijkbare hydratatie; meng niet met DXA.",
       "rmr_kcal_day": "De energie die het lichaam in rust verbruikt, gemeten met indirecte calorimetrie, in kcal per dag. Alleen vergelijkbaar bij hetzelfde apparaat, dezelfde nuchtere tijd en hetzelfde tijdstip van de dag; geen prestatiemaat."
-    }
+    },
+    "ofMax": "{{value}} van {{max}}"
   },
   "procedure": {
     "title": "Uitvoering",
@@ -169,7 +170,8 @@
       "print": "Rapport afdrukken",
       "generated": "Aangemaakt op {{date}}",
       "medianHint": "Mediaan in plaats van gemiddelde: één uitschieter verschuift het gemiddelde."
-    }
+    },
+    "noVerdict": "Gesorteerd op meetwaarde, zonder meetfout: een verschil zegt niet wie beter is."
   },
   "testDay": {
     "attendance": "Deelname",
@@ -240,7 +242,39 @@
     "skippedCount": "Overgeslagen: {{count}}",
     "report": "Rapport van de testdag",
     "reportIntro": "Deelname en resultaten per station.",
-    "reportHint": "Vastgelegd wordt geteld tegen de aanwezigen zonder wie overslaat. Mediaan, beste en zwakste waarde gelden alleen voor wie gemeten is."
+    "reportHint": "Vastgelegd wordt geteld tegen de aanwezigen zonder wie overslaat. Mediaan, beste en zwakste waarde gelden alleen voor wie gemeten is.",
+    "countMeasured_one": "{{count}} gemeten",
+    "countMeasured_other": "{{count}} gemeten",
+    "countOpen_one": "{{count}} open",
+    "countOpen_other": "{{count}} open",
+    "countSkipped_one": "{{count}} overgeslagen",
+    "countSkipped_other": "{{count}} overgeslagen",
+    "countAbsent_one": "{{count}} afwezig",
+    "countAbsent_other": "{{count}} afwezig",
+    "stationN": "Station {{n}}",
+    "switchStation": "Station wisselen",
+    "entry": "Huidige invoer",
+    "valueLabel": "Waarde ({{unit}})",
+    "saveFor": "Opslaan voor {{name}}",
+    "savedFor": "Opgeslagen voor {{name}}.",
+    "markAbsent": "Als afwezig markeren",
+    "noneOpen": "Bij dit station staat niemand meer open.",
+    "results": "Resultaten",
+    "colPerson": "Persoon",
+    "colValue": "Waarde",
+    "colStatus": "Status",
+    "savedState": "Opgeslagen",
+    "enter": "Invoeren",
+    "change": "Wijzigen",
+    "emptyTitle": "Plan je eerste testdag",
+    "noParticipants": "Niemand is als deelnemer gekozen voor deze testdag.",
+    "draftLoss": "Niet-opgeslagen waarde verwerpen? {{values}}",
+    "unsavedState": "Niet opgeslagen",
+    "notSaved": "Niet opgeslagen: de opslag van het apparaat is vol. De invoer blijft staan, sla opnieuw op.",
+    "valueExists": "Er is intussen al een waarde: {{value}}",
+    "saveAgain": "Als extra waarde opslaan",
+    "deleteConfirm": "Deze testdag verwijderen? De metingen blijven bij de atleten.",
+    "deleteLoses": "Niet opgeslagen invoer gaat verloren: {{values}}"
   },
   "consent": {
     "title": "Toestemming",
@@ -477,7 +511,11 @@
     "noAthletes": "Er bestaan nog geen atleten. Je kunt ze toevoegen in het trainersgedeelte.",
     "rowHint": "Lege velden worden overgeslagen — wie afwezig was, krijgt geen waarde.",
     "unnamed": "naamloos",
-    "save": "{{count}} waarden opslaan",
+    "save_one": "{{count}} waarde opslaan",
+    "save_other": "{{count}} waarden opslaan",
+    "again_one": "{{count}} persoon heeft vandaag al een waarde. Als extra waarde opslaan",
+    "again_other": "{{count}} personen hebben vandaag al een waarde. Als extra waarden opslaan",
+    "measuredValue": "Gemeten: {{value}}",
     "progress": "{{filled}} van {{total}} ingevoerd",
     "result": "De groep op dit station",
     "resultHint": "Mediaan en spreiding, niet het gemiddelde.",
@@ -500,7 +538,10 @@
     "openFields_other": "Verplichte velden nog open: {{count}}",
     "otherRounds": "Ander of ontbrekend aantal rondes of andere voorwaarden, niet meegerekend",
     "forRounds_one": "voor {{count}} ronde",
-    "forRounds_other": "voor {{count}} rondes"
+    "forRounds_other": "voor {{count}} rondes",
+    "againDay_one": "{{count}} persoon heeft op deze dag al een waarde. Als extra waarde opslaan",
+    "againDay_other": "{{count}} personen hebben op deze dag al een waarde. Als extra waarden opslaan",
+    "typedValue": "Ingevoerd: {{value}}"
   },
   "coachDash": {
     "intro": "Eén rij per atleet, gesorteerd op wie aandacht nodig heeft. De lijst moet het werk bepalen, niet het alfabet.",
@@ -668,6 +709,7 @@
     "importFailed": "Het bestand kon niet worden gelezen.",
     "loadDemo": "Demodata laden",
     "reset": "Alle gegevens verwijderen",
+    "resetWhat": "Metingen, profielen en instellingen verdwijnen van dit apparaat. Bewaar eerst wat je wilt houden.",
     "resetConfirm": "Werkelijk alles verwijderen?",
     "resetYes": "Ja, verwijderen",
     "importError": {
@@ -881,7 +923,9 @@
     "axesWord": "assen",
     "scopeHint": "Elke extra test verbreedt de basis: meer gedekte assen betekenen een betrouwbaardere classificatie en een vollediger historie. Het verandert niets aan de precisie van de afzonderlijke meting.",
     "alsoIncluded": "Ook in deze sessie",
-    "alsoIncludedHint": "Toegevoegd uit een batterij of de rest van de catalogus."
+    "alsoIncludedHint": "Toegevoegd uit een batterij of de rest van de catalogus.",
+    "finishNeedsResult": "Leg minstens één resultaat vast, dan kun je afronden.",
+    "nextPast": "Deze datum ligt in het verleden."
   },
   "report": {
     "open": "Rapport",
@@ -1351,6 +1395,7 @@
       "ffmMissing": "Zonder vetpercentagemeting niet bekend",
       "training": "Geschat trainingsverbruik per dag",
       "trainingHint": "Een eigen opgave, zoals het PAL bij voeding. De app meet je trainingsverbruik niet — het schatten zou betekenen dat de grootste fout van deze berekening wordt verzonnen.",
+      "formula": "(inname − trainingsverbruik) ÷ vetvrije massa",
       "noThreshold": "Bewust zonder drempel. De bekende grenswaarde uit de literatuur is een klinische waarde voor een ziekterisico; die hier tonen zou betekenen dat je wordt ingedeeld. Wat het getal betekent, zegt een mens."
     },
     "markers": {
@@ -3068,7 +3113,7 @@
       "report": "Rapport",
       "hints": "Aanwijzingen",
       "diary": "Dagboek",
-      "training": "Training",
+      "training": "Trainingslog",
       "load": "Belasting",
       "cockpit": "Cockpit",
       "fuel": "Fuel",
@@ -3104,7 +3149,7 @@
       },
       "compare": {
         "title": "Vergelijking",
-        "body": "Atleten naast elkaar, met meetmethode en fout."
+        "body": "Atleten naast elkaar, elke waarde met datum."
       },
       "report": {
         "title": "Groepsrapport",
@@ -3235,7 +3280,9 @@
     "saveNext": "Opslaan, volgende atleet",
     "backToList": "Terug naar lijst",
     "rule": "De beste geldige poging telt. Ongeldige pogingen blijven bewaard maar worden niet gescoord.",
-    "offline": "Werkt zonder netwerk. Er wordt eerst op dit apparaat opgeslagen en gesynchroniseerd zodra er weer netwerk is."
+    "offline": "Werkt zonder netwerk. Er wordt eerst op dit apparaat opgeslagen en gesynchroniseerd zodra er weer netwerk is.",
+    "discard": "Ingevoerde pogingen verwerpen?",
+    "existing": "Op deze dag is er al een waarde: {{value}}"
   },
   "ask": {
     "eyebrow": "Vragen",
@@ -5196,7 +5243,7 @@
       "lost": "Hier is geen training. Opgeslagen trainingen vind je in het dagboek.",
       "toTraining": "Naar training",
       "saved": "Opgeslagen · {{date}}",
-      "duration": "Gemeten duur",
+      "duration": "Duur",
       "sets": "Sets",
       "distance": "Afstand",
       "pace": "Tempo",
@@ -5242,7 +5289,7 @@
     "title": "Vind wat je wilt trainen",
     "intro": "Sport, test, training of trainingsdoel: één veld voor alles.",
     "label": "Zoekterm",
-    "placeholder": "Zoek sport, test, training of doel",
+    "placeholder": "Zoek sport, test of doel",
     "focusLabel": "Wat wil je trainen?",
     "hint": "Typ een naam, bijvoorbeeld Norwegian 4×4, Cooper of Judo, of kies een doel.",
     "none": "Niets gevonden. Probeer een andere term of een doel.",
@@ -6806,7 +6853,7 @@
       "title": "Je hoofdsport",
       "body": "Die bepaalt welke tests eerst worden voorgesteld en met welke groepen sporters je wordt vergeleken. Meer sporten voeg je later toe in je profiel.",
       "search": "Sport zoeken",
-      "searchPlaceholder": "Zoeken — bijv. judo, marathon, brandweer",
+      "searchPlaceholder": "Sport zoeken",
       "noMatch": "Geen sport gevonden voor \"{{query}}\". \"Algemene fitheid\" past bij alles wat niet in de lijst staat.",
       "selected": "Gekozen: {{name}}",
       "main": "Hoofdsport",
@@ -7362,5 +7409,25 @@
   },
   "competition": {
     "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: De testmomenten 12, 6 en 2 weken voor de wedstrijd zijn een voorstel."
+  },
+  "metrics": {
+    "hopDistanceCm": "Sprongafstand",
+    "meanSprintTimeS": "Gemiddelde sprinttijd",
+    "total3RmKg": "Totaal 3RM",
+    "total5RmKg": "Totaal 5RM",
+    "total10RmKg": "Totaal 10RM",
+    "hrDropBpm": "Daling van de hartslag"
+  },
+  "entryDraft": {
+    "restored": "Je begonnen invoer is hersteld.",
+    "discard": "Wissen",
+    "discardQuestion": "De begonnen invoer verwijderen?",
+    "otherAppointment": "Deze invoer is voor een andere afspraak begonnen. Hij telt alleen voor de lopende afspraak als je het vakje aanvinkt."
+  },
+  "diag": {
+    "areaNotFound": "Dit gebied bestaat niet."
+  },
+  "tests": {
+    "fromAttempts": "Berekend uit de pogingen."
   }
 }

@@ -126,7 +126,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
               {field.unit ? ` (${field.unit})` : ''}
             </span>
             <input
-              className="w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]"
+              className="w-full field-box rounded-[14px] border bg-surface-raised px-3 py-2 text-[16px]"
               inputMode="decimal"
               value={values[field.key] ?? ''}
               onChange={(e) => setValues((v) => ({ ...v, [field.key]: e.target.value }))}
@@ -143,7 +143,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
         <label className="block">
           <span className="label-tag">{t('editResult.day')}</span>
           <input
-            className="w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]"
+            className="w-full field-box rounded-[14px] border bg-surface-raised px-3 py-2 text-[16px]"
             type="date"
             value={day}
             onChange={(e) => setDay(e.target.value)}

@@ -197,7 +197,7 @@ export function JumpAnalysisScreen() {
     <div data-testid="jump-analysis">
       <Link to="/plan" className="mb-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text"><X size={16} aria-hidden />{t('workout.close')}</Link>
       <ScreenHeader eyebrow={t('jump.eyebrow')} title={t('jump.title')} intro={t('jump.intro')} />
-      <p className="-mt-2 mb-4 inline-flex rounded-pill bg-warning/10 px-3 py-1 text-[12px] font-medium text-warning" data-testid="jump-unvalidated">{t('jump.unvalidated')}</p>
+      <p className="-mt-2 mb-4 inline-flex rounded-pill bg-[var(--k-tone-note)] px-3 py-1 text-[12px] font-medium text-[var(--k-tone-note-ink)]" data-testid="jump-unvalidated">{t('jump.unvalidated')}</p>
 
       {(phase.kind === 'idle' || phase.kind === 'loading' || phase.kind === 'error') && (
         <div className="space-y-4">
@@ -332,8 +332,8 @@ function Analysis({
 
   return (
     <div className="space-y-4" data-testid="jump-done">
-      {phase.modelFailed && <p className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]" role="alert" data-testid="jump-model-failed">{t('jump.modelError')}</p>}
-      {clip.signalsIssue && <p className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]" data-testid="jump-signals-issue" data-issue={clip.signalsIssue}>{t(`jump.signals.${clip.signalsIssue}`)}</p>}
+      {phase.modelFailed && <p className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px]" role="alert" data-testid="jump-model-failed">{t('jump.modelError')}</p>}
+      {clip.signalsIssue && <p className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px]" data-testid="jump-signals-issue" data-issue={clip.signalsIssue}>{t(`jump.signals.${clip.signalsIssue}`)}</p>}
       {!events && (
         <Panel data-testid="jump-no-events">
           <PanelHeader title={t('jump.result.title')} />

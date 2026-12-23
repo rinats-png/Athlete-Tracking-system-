@@ -347,4 +347,48 @@ test.describe('Training starten: Bildschirme', () => {
     await page.getByTestId('forgotten-close').click()
     await expect(page.getByTestId('forgotten-notice')).toHaveCount(0)
   })
+
+  const TRAGEN = exercises.find((e) => /farmer/i.test(e.name))!
+
+  test('Strecke statt Wiederholungen: das Blatt nennt Meter, und die Änderung kommt in der Bühne an', async ({ page }) => {
+    await openDemo(page)
+    const url = await seedSession(page, 'PLN_HYROX_PERF_12W', (b) => b[0]?.exerciseId === THRUSTER, { blocks: [libEx(TRAGEN.id, TRAGEN.name, 4, '30 m schwer')] })
+    await page.goto(url, { waitUntil: 'domcontentloaded' })
+    const feld = page.getByTestId('start-sheet-reps-0')
+    await expect(feld).toHaveValue('30')
+    await expect(page.locator('label').filter({ has: feld })).toContainText('Strecke (m)')
+    await feld.fill('25')
+    await page.getByTestId('start-sheet-go').click()
+    await expect(page.getByTestId('setlog-stage-distanceM')).toContainText('25')
+    // Name der grossen Zahl statt eines zweiten «m»; die Spalten der Karte überdecken sich nicht.
+    await expect(page.getByTestId('setlog-stage')).toContainText('Strecke')
+    const ueber = await page.getByTestId('setlog-stage-card').evaluate((k) => [...k.querySelectorAll('.kt-stat')].filter((e) => e.scrollWidth > e.clientWidth + 1).length)
+    expect(ueber).toBe(0)
+  })
+
+  test('Tastatur bleibt in Blatt und Bühne; Esc schliesst; der Prüfstatus steht am Blatt', async ({ page }) => {
+    await openDemo(page)
+    const url = await seedSession(page, 'PLN_HYROX_PERF_12W', (b) => b[0]?.exerciseId === THRUSTER)
+    await page.goto(url, { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('start-sheet')).toBeVisible()
+    await expect(page.getByTestId('start-sheet-unreviewed')).toBeVisible()
+    const dahinter = async (id: string) => {
+      let raus = 0
+      for (let i = 0; i < 14; i++) {
+        await page.keyboard.press('Tab')
+        raus += await page.evaluate((x) => { const a = document.activeElement; return a && a !== document.body && a !== document.documentElement && !document.querySelector(`[data-testid="${x}"]`)?.contains(a) && !a.contains(document.querySelector(`[data-testid="${x}"]`)) ? 1 : 0 }, id)
+      }
+      return raus
+    }
+    expect(await dahinter('start-sheet')).toBe(0)
+    await page.getByTestId('start-sheet-go').click()
+    await expect(page.getByTestId('setlog-stage')).toBeVisible()
+    expect(await dahinter('setlog-stage')).toBe(0)
+    await page.getByTestId('setlog-stage-done').focus()
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('setlog-stage')).toHaveCount(0)
+    // Die klebende Taste sagt, welche Werte sie abhakt.
+    await expect(page.getByTestId('setlog-done-dose')).toContainText('6')
+    expect(await page.evaluate(() => document.getElementById('root')!.inert)).toBe(false)
+  })
 })

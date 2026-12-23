@@ -206,6 +206,8 @@
     "attachToOpen": "Zum laufenden Termin «{{title}}» zählen. Ohne Haken bleibt das Ergebnis ein Einzeltest und der Termin offen.",
     "phaseSet": "Serie {{n}} von {{of}}",
     "phaseRest": "Pause",
+    "showMore": "{{count}} weitere anzeigen",
+    "showLess": "Weniger anzeigen",
     "splitTime": "Messstrecke aus den Zwischenzeiten: {{time}} s",
     "splitHint": "Entweder die Zeit der Messstrecke eintragen oder beide Zwischenzeiten eines 40-m-Sprints."
   },
@@ -405,6 +407,8 @@
     "punchType": "Schlagart",
     "bodySide": "Körperseite",
     "pullGrip": "Griff",
+    "turnLeftS": "Zeit, Wende auf dem linken Bein",
+    "turnRightS": "Zeit, Wende auf dem rechten Bein",
     "raceTime": "Art der Zeit",
     "brakeLoad": "Bremslast",
     "stopRule": "Abbruchregel",
@@ -425,12 +429,9 @@
     "dragFactor": "Drag Factor (Anzeige am Gerät)",
     "split20S": "Zeit bei 20 m",
     "split40S": "Zeit bei 40 m",
-    "flyingRunUp": "Anlauf",
-    "turnLeftS": "Zeit, Wende auf dem linken Bein",
-    "turnRightS": "Zeit, Wende auf dem rechten Bein"
+    "flyingRunUp": "Anlauf"
   },
   "metrics": {
-    "reps": "Wiederholungen",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativkraft",
@@ -452,7 +453,6 @@
     "totalThrows": "Würfe gesamt",
     "grip_relative": "Griffkraft je Körpergewicht",
     "grip_asymmetry_percent": "Seitenunterschied Griffkraft",
-    "grip_mean_kg": "Griffkraft, Mittel beider Hände",
     "load_relative": "Last je Körpergewicht",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP je kg",
@@ -520,9 +520,6 @@
     "lactate_threshold_4mmol": "Laktatschwelle 4 mmol/l",
     "readiness_band": "Bereitschaft gegen das eigene Band",
     "e1rm_block_compare": "e1RM-Blockvergleich",
-    "race_station_change": "Kleinste Veränderung je Station",
-    "press10RmKg": "Drücken 10RM",
-    "rsi": "Reaktivkraftindex (RSI)",
     "reps": "Wiederholungen",
     "durationSeconds": "Zeit",
     "peakForceN": "Spitzenkraft",
@@ -535,7 +532,11 @@
     "hrDropBpm": "Pulsabfall (bpm)",
     "total3RmKg": "Summe der drei 3RM (kg)",
     "total10RmKg": "Summe der drei 10RM (kg)",
-    "slowerSideTimeS": "Zeit, langsamere Seite (s)"
+    "slowerSideTimeS": "Zeit, langsamere Seite (s)",
+    "grip_mean_kg": "Griffkraft, Mittel beider Hände",
+    "race_station_change": "Kleinste Veränderung je Station",
+    "press10RmKg": "Drücken 10RM",
+    "rsi": "Reaktivkraftindex (RSI)"
   },
   "categoriesShort": {
     "endurance": "Ausdauer",
@@ -558,13 +559,13 @@
     "notANumber": "Keine eindeutige Zahl – z. B. {{example}}",
     "date": "Bitte ein gültiges Datum eintragen",
     "choice": "Bitte eine der Möglichkeiten wählen",
+    "flightPerJump": "Mehr als 1 s Flugzeit je Sprung ist nicht möglich. Bitte Sprungzahl und Flugzeit prüfen.",
     "splitBoth": "Bitte beide Zwischenzeiten eintragen",
     "splitOrder": "Die Zeit bei 40 m muss grösser sein als die Zeit bei 20 m",
     "splitConflict": "Die Zeit passt nicht zu den Zwischenzeiten. Bitte nur eines davon eintragen",
     "splitRunUp": "Mit Zwischenzeiten ist der Anlauf 20 m aus dem Stand. Bitte die Angabe beim Anlauf anpassen",
     "carryMismatch": "Gewicht oder Distanz passt nicht zu 2 × 18 kg und 4 × 22,86 m (91 m). So gibt es keinen Vergleich.",
-    "rsiMismatch": "Der Index passt nicht zu Sprunghöhe und Kontaktzeit. Gemeint ist Höhe in Metern durch Kontaktzeit in Sekunden. So gibt es keinen Vergleich.",
-    "flightPerJump": "Mehr als 1 s Flugzeit je Sprung ist nicht möglich. Bitte Sprungzahl und Flugzeit prüfen."
+    "rsiMismatch": "Der Index passt nicht zu Sprunghöhe und Kontaktzeit. Gemeint ist Höhe in Metern durch Kontaktzeit in Sekunden. So gibt es keinen Vergleich."
   },
   "attempts": {
     "title": "Versuche",
@@ -593,7 +594,6 @@
     "hintSides": "Jede Zeile ist ein Versuch je Seite (Versuch 1, 2, 3). Gewertet wird je Seite der Bestwert oder der Mittelwert, alle Versuche bleiben erhalten. Ist nur eine Seite ungültig, ihr Feld leer lassen."
   },
   "quality": {
-    "csImplausible": "Aus diesen Läufen entsteht kein plausibler Wert: Mindestens einer war vermutlich nicht maximal (KYDON-Regel, nicht wissenschaftlich geprüft).",
     "status": {
       "valid": "Belastbar",
       "questionable": "Mit Vorbehalt",
@@ -606,6 +606,7 @@
     "noBenchmarkContext": "Geschlecht oder Alter fehlt — kein Perzentilvergleich möglich",
     "submaximal": "KYDON-Regel, nicht wissenschaftlich geprüft: Bei RPE unter 8 war der Test vielleicht nicht ausbelastet.",
     "estimatedFromManyReps": "1RM aus vielen Wiederholungen geschätzt — grössere Streuung",
+    "csImplausible": "Aus diesen Läufen entsteht kein plausibler Wert: Mindestens einer war vermutlich nicht maximal (KYDON-Regel, nicht wissenschaftlich geprüft).",
     "runOutside": "Ein Lauf unter 2 oder über 15 Minuten zählt nicht; ohne drei gültige Läufe gibt es keinen Schätzfehler."
   },
   "charts": {
@@ -663,7 +664,15 @@
     "lower_is_better": "Weniger ist besser",
     "attempts": "Versuche laut Protokoll",
     "needs": "Voraussetzung",
-    "bodyWeight": "Körpergewicht im Profil"
+    "bodyWeight": "Körpergewicht im Profil",
+    "measuredHead": "Was wird gemessen?",
+    "need": "Du brauchst",
+    "compareRow": "Vergleich",
+    "ownMeasurements": "Deine bisherigen Messungen",
+    "guide": "Anleitung & Eignung",
+    "guideOpen": "Öffnen",
+    "guideHint": "Lies vor dem Start Anleitung und Abbruchhinweise.",
+    "prepareStart": "Start vorbereiten"
   },
   "emphasis": {
     "title": "Schwerpunkt",
@@ -745,13 +754,9 @@
       "anchor_only": "Die Quelle nennt nur einen Bezugswert, keine Verteilung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
       "median_only": "Die Quelle nennt nur den Median der Gruppe, keine Streuung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
       "orientation_only": "Das Protokoll oder die Gruppe der Quelle passt nicht genau zu deiner Messung. Der Vergleich steht deshalb nur zur Orientierung da, mit Hinweis auf den Unterschied — eine Stufe ergibt sich daraus nicht.",
-      "small_sample": "Die Vergleichsgruppe hat nur 30 bis 49 Personen. Zu sehen ist deshalb nur ihr mittlerer Wert als grobe Orientierung; eine Stufe oder ein Rang wäre bei so wenigen Personen nicht verlässlich.",
-      "field_only": "Verglichen wird nur mit Personen, die bei Wettkämpfen angetreten sind, nicht mit allen Trainierenden. Deshalb steht hier der Vergleich mit dem Wettkampffeld, aber keine Stufe.",
-      "sample_unproven": "Für diese Messung gibt es Vergleichswerte, aber die Gruppe ist zu klein oder die Quelle belegt nicht, wie viele verschiedene Personen sie umfasst. Deshalb vergleicht KYDON hier nur mit deinen eigenen Werten.",
       "comparison_locked": "Für diesen Test gibt es eine publizierte Norm, aber ihr Protokoll weicht von dem der App ab — ein Vergleich wäre nicht zulässig. Der Wert bleibt vergleichbar mit dir selbst.",
       "license_pending": "Für diese Gruppe gibt es eine publizierte Norm, ihre Nutzung ist aber nicht geklärt — sie wird nicht angezeigt. Der Wert bleibt vergleichbar mit dir selbst.",
       "reference_withdrawn": "Der frühere Vergleichswert für diesen Test ist zurückgezogen: Die Prüfung der Quelle hat ihn für diese Gruppe nicht bestätigt. Der Wert bleibt vergleichbar mit dir selbst.",
-      "data_doubt": "Für diesen Test gibt es Vergleichswerte, aber an den Ausgangsdaten der Quelle bestehen Zweifel, die sich nicht klären liessen. Deshalb vergleicht KYDON hier nur mit deinen eigenen Werten.",
       "old_protocol": "Nach einer früheren Anleitung gemessen — keine Einordnung gegenüber Referenzwerten.",
       "no_level": "Die Vergleichswerte gelten für ein bestimmtes Leistungsniveau. Für diese Sportart ist im Profil keines angegeben.",
       "no_position": "Die Vergleichswerte gelten für eine bestimmte Position oder Disziplin. Für diese Sportart ist im Profil keine angegeben.",
@@ -768,7 +773,11 @@
       "protocol_deviation": "An dieser Messung ist eine Abweichung vom Protokoll oder ein Abbruch vermerkt. Die Vergleichswerte gelten nur für die vollständige Durchführung.",
       "other_setting": "Die Vergleichswerte gelten nur für eine bestimmte Vorgabe, etwa eine einzelne Wiederholung oder ein festes Ballgewicht. Deine Messung weicht davon ab und bleibt vergleichbar mit dir selbst.",
       "no_variant": "Die Vergleichswerte gelten für eine bestimmte Ausführung des Tests. An dieser Messung ist nicht festgehalten, wie er ausgeführt wurde; unter «Wert korrigieren» lässt sich das nachtragen.",
-      "other_variant": "Die Vergleichswerte gelten für eine andere Ausführung des Tests als deine Messung. Der Wert bleibt vergleichbar mit dir selbst."
+      "other_variant": "Die Vergleichswerte gelten für eine andere Ausführung des Tests als deine Messung. Der Wert bleibt vergleichbar mit dir selbst.",
+      "small_sample": "Die Vergleichsgruppe hat nur 30 bis 49 Personen. Zu sehen ist deshalb nur ihr mittlerer Wert als grobe Orientierung; eine Stufe oder ein Rang wäre bei so wenigen Personen nicht verlässlich.",
+      "field_only": "Verglichen wird nur mit Personen, die bei Wettkämpfen angetreten sind, nicht mit allen Trainierenden. Deshalb steht hier der Vergleich mit dem Wettkampffeld, aber keine Stufe.",
+      "sample_unproven": "Für diese Messung gibt es Vergleichswerte, aber die Gruppe ist zu klein oder die Quelle belegt nicht, wie viele verschiedene Personen sie umfasst. Deshalb vergleicht KYDON hier nur mit deinen eigenen Werten.",
+      "data_doubt": "Für diesen Test gibt es Vergleichswerte, aber an den Ausgangsdaten der Quelle bestehen Zweifel, die sich nicht klären liessen. Deshalb vergleicht KYDON hier nur mit deinen eigenen Werten."
     },
     "basisPercentile": "aus Perzentil {{percentile}} gegenüber {{group}}",
     "basisBand": "aus dem Band «{{band}}» der Quelle, gegenüber {{group}}",
@@ -1022,10 +1031,6 @@
     "cardWithinNoise": "innerhalb der Schwankung",
     "cardProfile": "Profil",
     "noVerdict": "Bei {{count}} weiteren Tests keine Aussage: Dafür braucht es mindestens fünf vergleichbare Messungen an verschiedenen Tagen."
-  },
-  "orb": {
-    "alt": "Leistungsprofil als Form: Wert {{score}}, aus {{rated}} von {{total}} Achsen mit belegter Referenz.",
-    "altNoScore": "Leistungsprofil als Form. Für eine Zusammenfassung fehlen noch belegte Achsen."
   },
   "actionOrb": {
     "open": "Schnellaktionen öffnen",
@@ -1591,8 +1596,6 @@
     "criticalSpeedPace": "{{pace}} je km",
     "reserve": "Distanzreserve {{meters}} m",
     "fromTwoRuns": "Aus {{first}} und {{second}}. Näherung: Zwei Läufe zeigen nicht, wie gut die Gerade passt.",
-    "fromRuns": "Aus {{n}} Läufen.",
-    "runsOutside": "Nicht berücksichtigt, weil kürzer als 2 oder länger als 15 Minuten: {{n}}.",
     "toHistory": "Ob eine Veränderung über dem Messfehler liegt, steht im Verlauf des einzelnen Tests.",
     "domains": "Moderat bis {{moderate}} je km, schwer bis {{heavy}} je km, schneller ist sehr schwer.",
     "combined": "Aus zwei Tests",
@@ -1600,7 +1603,9 @@
     "speedReserve": "Sprint Ø {{mss}} km/h (fliegend 20 m), aerob {{mas}} km/h (5-Minuten-Lauf).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, Squat Jump {{sj}} cm, am {{date}}.",
-    "combinedNote": "Nur die Zahlen und ihre Formel. Publizierte Profilgrenzen gibt es dafür nur für einzelne Gruppen — deshalb ordnet die App hier nichts ein."
+    "combinedNote": "Nur die Zahlen und ihre Formel. Publizierte Profilgrenzen gibt es dafür nur für einzelne Gruppen — deshalb ordnet die App hier nichts ein.",
+    "fromRuns": "Aus {{n}} Läufen.",
+    "runsOutside": "Nicht berücksichtigt, weil kürzer als 2 oder länger als 15 Minuten: {{n}}."
   },
   "analytics": {
     "consent": {

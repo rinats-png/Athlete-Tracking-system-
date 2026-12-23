@@ -92,7 +92,7 @@ export function PlanPreviewScreen() {
         <div className="space-y-4 px-4 pb-4">
           <label className="block text-[13px]">
             <span className="label-tag">{t('plan.phase.label')}</span>
-            <select data-testid="plan-phase" value={phase} onChange={(e) => setPhase(e.target.value as Phase)} className="mt-1.5 block min-h-11 rounded-md border border-line bg-surface px-3 text-[16px]">
+            <select data-testid="plan-phase" value={phase} onChange={(e) => setPhase(e.target.value as Phase)} className="mt-1.5 block min-h-11 max-w-full rounded-md border border-line bg-surface px-3 text-[16px]">
               {PHASES.map((p) => (
                 <option key={p} value={p}>
                   {t(`plan.phase.${p}`)}
@@ -137,7 +137,7 @@ export function PlanPreviewScreen() {
                   {s.plannedDurationMin != null && <p className="text-[12px] text-ink-muted">{t('plan.session.minutes', { count: s.plannedDurationMin })}</p>}
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {[t('plan.evidence.strength', { level: t(`plan.strength.${s.evidenceStrength}`) }), t('plan.evidence.specificity', { level: t(`plan.specificity.${s.evidenceSpecificity}`) }), rule.review.state === 'reviewed' ? t('plan.review.reviewed', { name: rule.review.reviewer, date: rule.review.reviewedOn }) : t('plan.review.unreviewed')].map((b) => (
-                      <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary">
+                      <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[12px] text-ink-secondary">
                         {b}
                       </span>
                     ))}
@@ -174,7 +174,7 @@ export function PlanPreviewScreen() {
             {plan.notes.map((n) => (
               <li key={n.key} className="border-t border-line py-2 first:border-t-0">
                 <p>{t(n.key === 'concurrent' ? 'plan.hint.concurrent' : n.key === 'combat_scope' ? 'plan.hint.combatScope' : 'plan.hint.noStationDose')}</p>
-                <ul className="mt-1 list-disc pl-5 text-[11px] text-ink-muted">
+                <ul className="mt-1 list-disc pl-5 text-[12px] text-ink-muted">
                   {n.sourceIds.map((id) => {
                     const src = TRAINING_SOURCES[id]
                     return <li key={id}>{src.url ? <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{src.citation}</a> : src.citation}</li>
@@ -228,7 +228,7 @@ export function PlanPreviewScreen() {
       <Panel data-testid="plan-retest">
         <PanelHeader title={t('plan.retest.title')} />
         <p className="px-4 pb-3 text-[14px]">{plan.retest.metrics.length > 0 ? t('plan.retest.text', { week: plan.retest.week, tests: plan.retest.metrics.map(testName).join(', ') }) : t('plan.retest.none')}</p>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('plan.note')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('plan.note')}</p>
       </Panel>
     </div>
   )

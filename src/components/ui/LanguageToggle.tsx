@@ -21,7 +21,7 @@ export function LanguageToggle() {
   const active = toAppLocale(i18n.resolvedLanguage)
 
   return (
-    <label className="inline-flex items-center gap-2 border border-line bg-surface-sunken pl-3 pr-2">
+    <label className="inline-flex items-center gap-2 rounded-pill border border-line-strong bg-surface-raised pl-4 pr-3">
       <Languages size={14} className="shrink-0 text-ink-muted" aria-hidden />
       <span className="sr-only">{t('language.label')}</span>
       <select
@@ -31,7 +31,7 @@ export function LanguageToggle() {
           trackEvent('language_changed', { lang: e.target.value })
         }}
         aria-label={t('language.label')}
-        className="min-h-11 appearance-none bg-transparent pr-6 font-display text-[12px] font-semibold text-ink outline-none"
+        className="min-h-11 appearance-none bg-transparent pr-6 font-display text-[14px] font-semibold text-ink outline-none"
         data-testid="language-select"
       >
         {APP_LOCALES.map((code) => (

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, openDetails } from './helpers'
 import { REFERENCE_GAPS, gapsForTest } from '../src/data/references'
 import { getTest } from '../src/data/testCatalog'
 
@@ -57,6 +57,7 @@ test.describe('Am Test sichtbar', () => {
   test('ein Test ohne Referenz nennt die bekannte Norm und verlinkt sie', async ({ page }) => {
     await openDemo(page)
     await page.goto('/tests/beep_test_20m/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
 
     await expect(page.getByText('Bekannte Lücke').first()).toBeVisible()
     const link = page.getByRole('link', { name: /doi:10\.1136/ })
@@ -68,6 +69,7 @@ test.describe('Am Test sichtbar', () => {
     // Für diesen Test ist keine Lücke hinterlegt — dann darf auch keine
     // erfunden dastehen.
     await page.goto('/tests/rope_climb/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
     await expect(page.getByText(/keine publizierte Referenz vor/)).toBeVisible()
     await expect(page.getByText('Bekannte Lücke')).toHaveCount(0)
   })

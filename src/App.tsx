@@ -325,7 +325,7 @@ export default function App() {
   const legal = typeof window === 'undefined' ? undefined : LEGAL_ROUTES[window.location.pathname]
   if (legal) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-8">
+      <main className="mx-auto max-w-3xl px-5 py-8">
         {screen(() => import('@/features/legal/LegalScreen'), legal)}
       </main>
     )

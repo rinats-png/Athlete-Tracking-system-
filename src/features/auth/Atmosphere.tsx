@@ -45,9 +45,10 @@ export function Atmosphere({ className, lasur = 'seite' }: { className?: string;
         draggable={false}
         className={cn(
           'size-full object-cover object-[72%_32%] select-none lg:object-[70%_28%]',
-          // Hell dezent zurückgenommen (Morgendunst), dunkel voll: der
+          // Hell entsättigt und zurückgenommen: die Marke 17B ist grün-neutral, das
+          // Morgenrot des Fotos soll keine zweite Farbe einführen, dunkel voll: der
           // Lichtsaum am Grat trägt die Stimmung.
-          dark ? 'opacity-95' : 'opacity-90',
+          dark ? 'opacity-60 saturate-[0.6]' : 'opacity-70 saturate-[0.45]',
         )}
       />
       {/* Lasur: links und oben ein Hauch Grund, damit Kopfzeile und

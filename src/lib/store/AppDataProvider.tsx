@@ -406,6 +406,12 @@ export interface AppDataValue {
   undoRestore: () => Promise<{ undone: number; kept: number } | null>
   /** Meldet, ob der letzte Schreibvorgang gescheitert ist. */
   storageBlocked: boolean
+  /** Erfasste Ergebnisse, die das Gerät noch nicht angenommen hat. */
+  unsavedResults: ReadonlySet<string>
+  /** Davon die einer Person für Test und Tag. */
+  unsavedOf: (athleteId: string, testSlug: string, day: string) => StoredResult[]
+  /** Verworfenes Ungesichertes aus Arbeitsspeicher und Zweitschrift nehmen; Gesichertes bleibt immer. */
+  discardUnsaved: (athleteId: string, testSlug: string, day: string) => void
   /** Ob und warum eine Sicherung fällig ist (§32). */
   backupDue: BackupReminder
   /** Der Export ist erfolgt — Grundlage der nächsten Erinnerung. */
@@ -496,6 +502,15 @@ export function writeMode(mode: AppMode | null) {
   }
 }
 
+const NO_RESULTS: ReadonlySet<string> = new Set()
+
+/** Ein Ergebnis samt seinem Protokolleintrag aus der Person nehmen. */
+const withoutResult = <A extends StoredData['athletes'][number]>(athlete: A, id: string): A => ({
+  ...athlete,
+  results: athlete.results.filter((r) => r.id !== id),
+  audit: athlete.audit.filter((e) => e.entityId !== id),
+})
+
 export function AppDataProvider({ mode, children }: { mode: AppMode; children: React.ReactNode }) {
   /**
    * Beim ersten Betreten des Demomodus einmalig befüllen — synchron beim
@@ -508,6 +523,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     mode === 'demo' ? (countResults(initial.data) === 0 ? buildDemoData() : repairDemoTexts(initial.data)) : initial.data,
   )
   const [storageBlocked, setStorageBlocked] = useState(initial.unavailable)
+  /**
+   * Trainer-Erfassung bei vollem Speicher: die Kennungen der Ergebnisse, die
+   * nicht auf dem Gerät liegen, je mit Person, Test und Zeitpunkt. Ein neuer
+   * Versuch ersetzt genau dieses, ohne Zeitfenster — sonst stünden nach dem
+   * Freiwerden mehrere (auch der unberichtigte) Werte im Bestand.
+   */
+  const pendingRef = useRef(new Map<string, string>())
+  const [unsavedResults, setUnsavedResults] = useState<ReadonlySet<string>>(NO_RESULTS)
   /**
    * Bericht des Ladens. Ein zweiter Tab kann ihn ändern: schreibt dort eine
    * neuere Fassung, gilt die Sperre auch hier — und die Meldung dazu (R11.6).
@@ -541,6 +564,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    * aktive Athlet bleibt der dieses Tabs: eine Messung darf nicht bei der
    * Person landen, die gerade im anderen Tab ausgewählt ist.
    */
+  /** Kennt der gespeicherte Bestand ein Ergebnis, ist es nicht mehr ungesichert (anderes Fenster). */
+  const settleUnsaved = useCallback((stored: StoredData) => {
+    if (pendingRef.current.size === 0) return
+    let changed = false
+    for (const athlete of stored.athletes) for (const r of athlete.results) changed = pendingRef.current.delete(r.id) || changed
+    if (changed) setUnsavedResults(new Set(pendingRef.current.keys()))
+  }, [])
+
   const adoptExternal = useCallback((raw: string | null) => {
     lastRawRef.current = raw
     if (raw == null) {
@@ -567,7 +598,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     const data = outcome.data.athletes.some((a) => a.id === activeId) ? { ...outcome.data, activeAthleteId: activeId } : outcome.data
     storeRef.current = data
     setStore(data)
-  }, [])
+    settleUnsaved(data)
+  }, [settleUnsaved])
 
   /**
    * Der Stand, auf dem ein Schreibvorgang aufbaut. Das `storage`-Ereignis
@@ -618,7 +650,12 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // vollen Quote war er das nicht — dort steht der Speicherhinweis.
       if (!newer) setRecoveredAt(recovery.savedAt)
       if (persist(recovery.data)) clearBackupNewer()
-      else if (!isWriteLocked()) setStorageBlocked(true)
+      else if (!isWriteLocked()) {
+        setStorageBlocked(true)
+        // Was nur aus der Zweitschrift kommt, liegt nicht auf dem Gerät.
+        const onDevice = new Set(initial.data.athletes.flatMap((a) => a.results.map((r) => r.id)))
+        keepUnsaved(new Map(recovery.data.athletes.flatMap((a) => a.results.filter((r) => !onDevice.has(r.id)).map((r) => [`${a.id}|${r.testSlug}|${r.performedAt}`, r.id] as const))))
+      }
     })
     return () => {
       abgebrochen = true
@@ -686,6 +723,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // die Meldung verschwindet — sie zeigt den Zustand, nicht die
       // Vergangenheit (R11.6).
       setStorageBlocked(false)
+      // Mit dem ganzen Stand ist auch alles bisher Ungesicherte angekommen.
+      pendingRef.current.clear()
+      setUnsavedResults(NO_RESULTS)
       clearBackupNewer()
       // Die Zweitschrift läuft nebenher: sie darf die Eingabe nicht bremsen,
       // und ihr Scheitern ist kein Fehler der Sitzung. Gedrosselt — Folgen
@@ -695,6 +735,37 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       return true
     },
     [mode, persist],
+  )
+
+  /** Was nicht aufs Gerät kam (Schlüssel → Kennung), für den nächsten Versuch merken. */
+  const keepUnsaved = useCallback((created: Map<string, string>) => {
+    if (created.size === 0) return
+    for (const [key, id] of created) pendingRef.current.set(id, key)
+    setUnsavedResults(new Set(pendingRef.current.keys()))
+  }, [])
+
+  const pendingId = useCallback((key: string) => [...pendingRef.current].reverse().find(([, k]) => k === key)?.[0], [])
+
+
+  const unsavedOf = useCallback(
+    (athleteId: string, testSlug: string, day: string) =>
+      (latest().athletes.find((a) => a.id === athleteId)?.results ?? []).filter(
+        (r) => pendingRef.current.has(r.id) && r.testSlug === testSlug && r.performedAt.slice(0, 10) === day,
+      ),
+    [latest],
+  )
+
+  const discardUnsaved = useCallback(
+    (athleteId: string, testSlug: string, day: string) => {
+      const ids = new Set(unsavedOf(athleteId, testSlug, day).map((r) => r.id))
+      if (ids.size === 0) return
+      for (const id of ids) pendingRef.current.delete(id)
+      setUnsavedResults(new Set(pendingRef.current.keys()))
+      const source = latest()
+      // Mit Löschmarke: der Abgleich darf es nicht zurückbringen.
+      commitStore({ ...source, athletes: source.athletes.map((a) => (a.id === athleteId ? [...ids].reduce(withoutResult, a) : a)) })
+    },
+    [unsavedOf, latest, commitStore],
   )
 
   /** Sicht auf den aktiven Athleten eines beliebigen Stands. */
@@ -1395,11 +1466,16 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const source = latest()
         let written = 0
         const saved = new Set<string>()
-        const athletes = source.athletes.map((athlete) => {
+        const created = new Map<string, string>()
+        const athletes = source.athletes.map((entryBefore) => {
+          let athlete = entryBefore
           const input = values[athlete.id]
           if (!input || Object.keys(input).length === 0) return athlete
           // Unmögliche Werte erreichen den Bestand auf keinem Weg.
           if (hasErrors(crossIssues(input)) || Object.entries(input).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return athlete
+          const pendingKey = `${athlete.id}|${testSlug}|${performedAt}`
+          const pending = pendingId(pendingKey)
+          if (pending) athlete = withoutResult(athlete, pending)
           // Doppeltes Speichern derselben Aktion: zählt als gespeichert, entsteht aber nicht neu.
           if (isRepeatSave(athlete.results, { testSlug, performedAt, values: input, attempts: [] })) {
             written++
@@ -1421,7 +1497,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           // Ohne Leitwert entstünde ein leeres Ergebnis.
           if (primaryValue(test, input, metrics) == null) return athlete
           const result: StoredResult = {
-            id: newId(),
+            id: pending ?? newId(),
             testSlug,
             performedAt,
             values: input,
@@ -1441,6 +1517,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             createdAt: new Date().toISOString(),
           }
           saved.add(athlete.id)
+          created.set(pendingKey, result.id)
           result.reference = referenceStampOf(result, ratingContextOf(athlete.profile)) ?? undefined
           written++
           const entry: ValidatedAudit = {
@@ -1459,18 +1536,24 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             audit: [entry, ...athlete.audit].slice(0, AUDIT_LIMIT),
           }
         })
-        if (athletes.some((a, i) => a !== source.athletes[i])) {
-          commitStore({ ...source, athletes, testDays: clearSkipped(source.testDays, saved, testSlug, performedAt.slice(0, 10)) })
+        // Auch ohne neuen Wert schreiben: eine Wiederholung nach vollem Speicher
+        // darf erst «gespeichert» heissen, wenn sie wirklich auf dem Gerät liegt.
+        if (written > 0 && !commitStore({ ...source, athletes, testDays: clearSkipped(source.testDays, saved, testSlug, performedAt.slice(0, 10)) })) {
+          keepUnsaved(created)
+          return 0
         }
         return written
       },
       recordKioskResult: (athleteId, testSlug, performedAt, res, conditions, method = null) => {
         const test = getTest(testSlug)
         const source = latest()
-        const athlete = source.athletes.find((a) => a.id === athleteId)
+        const pendingKey = `${athleteId}|${testSlug}|${performedAt}`
+        const pending = pendingId(pendingKey)
+        const stored = source.athletes.find((a) => a.id === athleteId)
+        const athlete = stored && pending ? withoutResult(stored, pending) : stored
         if (!test || !athlete || res.attempts.length === 0) return false
         if (Object.entries(res.values).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return false
-        if (isRepeatSave(athlete.results, { testSlug, performedAt, values: res.values, attempts: res.attempts })) return true
+        if (isRepeatSave(athlete.results, { testSlug, performedAt, values: res.values, attempts: res.attempts })) return commitStore(source)
         const view = {
           branding: source.branding,
           profile: athlete.profile,
@@ -1485,7 +1568,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         }
         const metrics = deriveMetrics(test, res.values, context)
         const result: StoredResult = {
-          id: newId(),
+          id: pending ?? newId(),
           testSlug,
           performedAt,
           values: res.values,
@@ -1513,16 +1596,17 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           entityId: result.id,
           label: test.name.de,
         }
-        commitStore({
+        const ok = commitStore({
           ...source,
           testDays: clearSkipped(source.testDays, new Set([athleteId]), testSlug, performedAt.slice(0, 10)),
           athletes: source.athletes.map((a) =>
             a.id === athleteId
-              ? { ...a, results: [result, ...a.results].sort((x, y) => y.performedAt.localeCompare(x.performedAt)), audit: [entry, ...a.audit].slice(0, AUDIT_LIMIT) }
+              ? { ...athlete, results: [result, ...athlete.results].sort((x, y) => y.performedAt.localeCompare(x.performedAt)), audit: [entry, ...athlete.audit].slice(0, AUDIT_LIMIT) }
               : a,
           ),
         })
-        return true
+        if (!ok) keepUnsaved(new Map([[pendingKey, result.id]]))
+        return ok
       },
       setResultPhoto: (id, dataUrl) => {
         const data = viewOf(latest())
@@ -1716,8 +1800,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         return { undone, kept }
       },
       storageBlocked,
+      unsavedResults,
+      unsavedOf,
+      discardUnsaved,
     }),
-    [mode, data, store, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt],
+    [mode, data, store, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, unsavedResults, keepUnsaved, pendingId, unsavedOf, discardUnsaved, loadReport, recoveredAt],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

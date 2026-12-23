@@ -111,7 +111,8 @@
       "dxa_fat_mass_percent": "Kroppsfettandel från en DXA-skanning. Blanda inte DXA och BIA: jämför bara värden från samma metod och samma apparat; notera vätskestatus och tidpunkt i anteckningen.",
       "bia_fat_mass_percent": "Kroppsfettandel från en bioimpedansmätning. Jämförbar endast med samma apparat, tid på dagen och liknande vätskestatus; blanda inte med DXA.",
       "rmr_kcal_day": "Den energi kroppen förbrukar i vila, mätt med indirekt kalorimetri, i kcal per dag. Jämförbar endast med samma enhet, fastetid och tid på dygnet; inte ett prestationsmått."
-    }
+    },
+    "ofMax": "{{value}} av {{max}}"
   },
   "procedure": {
     "title": "Så genomförs testet",
@@ -169,7 +170,8 @@
       "print": "Skriv ut rapport",
       "generated": "Skapad {{date}}",
       "medianHint": "Median i stället för medelvärde: en enda avvikare förskjuter medelvärdet."
-    }
+    },
+    "noVerdict": "Sorterat efter värde, utan mätfel: en skillnad säger inte vem som är bäst."
   },
   "testDay": {
     "attendance": "Deltagande",
@@ -240,7 +242,39 @@
     "skippedCount": "Överhoppade: {{count}}",
     "report": "Rapport för testdagen",
     "reportIntro": "Deltagande och resultat per station.",
-    "reportHint": "Registrerat räknas mot de närvarande utom de överhoppade. Median, bästa och svagaste värde gäller bara de uppmätta."
+    "reportHint": "Registrerat räknas mot de närvarande utom de överhoppade. Median, bästa och svagaste värde gäller bara de uppmätta.",
+    "countMeasured_one": "{{count}} uppmätt",
+    "countMeasured_other": "{{count}} uppmätta",
+    "countOpen_one": "{{count}} återstår",
+    "countOpen_other": "{{count}} återstår",
+    "countSkipped_one": "{{count}} överhoppad",
+    "countSkipped_other": "{{count}} överhoppade",
+    "countAbsent_one": "{{count}} frånvarande",
+    "countAbsent_other": "{{count}} frånvarande",
+    "stationN": "Station {{n}}",
+    "switchStation": "Byt station",
+    "entry": "Aktuell inmatning",
+    "valueLabel": "Värde ({{unit}})",
+    "saveFor": "Spara för {{name}}",
+    "savedFor": "Sparat för {{name}}.",
+    "markAbsent": "Markera som frånvarande",
+    "noneOpen": "Ingen återstår vid den här stationen.",
+    "results": "Resultat",
+    "colPerson": "Person",
+    "colValue": "Värde",
+    "colStatus": "Status",
+    "savedState": "Sparat",
+    "enter": "Mata in",
+    "change": "Ändra",
+    "emptyTitle": "Planera din första testdag",
+    "noParticipants": "Ingen är vald som deltagare på den här testdagen.",
+    "draftLoss": "Kasta värdet som inte har sparats? {{values}}",
+    "unsavedState": "Inte sparat",
+    "notSaved": "Inte sparat: enhetens lagring är full. Inmatningen står kvar, spara igen.",
+    "valueExists": "Det finns nu ett värde: {{value}}",
+    "saveAgain": "Spara som ett extra värde",
+    "deleteConfirm": "Ta bort testdagen? Mätvärdena finns kvar hos idrottarna.",
+    "deleteLoses": "Inmatningar som inte har sparats går förlorade: {{values}}"
   },
   "consent": {
     "title": "Samtycke",
@@ -477,7 +511,11 @@
     "noAthletes": "Inga atleter finns ännu. Du kan lägga till dem i tränarområdet.",
     "rowHint": "Tomma fält hoppas över — den som var frånvarande får inget värde.",
     "unnamed": "namnlös",
-    "save": "Spara {{count}} värden",
+    "save_one": "Spara {{count}} värde",
+    "save_other": "Spara {{count}} värden",
+    "again_one": "{{count}} person har redan ett värde i dag. Spara som ett extra värde",
+    "again_other": "{{count}} personer har redan ett värde i dag. Spara som extra värden",
+    "measuredValue": "Uppmätt: {{value}}",
     "progress": "{{filled}} av {{total}} angivna",
     "result": "Gruppen vid den här stationen",
     "resultHint": "Median och spridning, inte medelvärde.",
@@ -500,7 +538,10 @@
     "openFields_other": "Obligatoriska fält kvar: {{count}}",
     "otherRounds": "Annat eller saknat antal ronder eller andra förutsättningar, inte medräknat",
     "forRounds_one": "för {{count}} rond",
-    "forRounds_other": "för {{count}} ronder"
+    "forRounds_other": "för {{count}} ronder",
+    "againDay_one": "{{count}} person har redan ett värde den här dagen. Spara som ett extra värde",
+    "againDay_other": "{{count}} personer har redan ett värde den här dagen. Spara som extra värden",
+    "typedValue": "Inskrivet: {{value}}"
   },
   "coachDash": {
     "intro": "En rad per atlet, sorterad efter vem som behöver uppmärksamhet. Listan ska styra arbetet, inte alfabetet.",
@@ -668,6 +709,7 @@
     "importFailed": "Filen kunde inte läsas.",
     "loadDemo": "Ladda demodata",
     "reset": "Radera alla data",
+    "resetWhat": "Mätvärden, profiler och inställningar försvinner från den här enheten. Spara först det du vill behålla.",
     "resetConfirm": "Verkligen radera allt?",
     "resetYes": "Ja, radera",
     "importError": {
@@ -881,7 +923,9 @@
     "axesWord": "axlar",
     "scopeHint": "Varje ytterligare test breddar underlaget: fler täckta axlar ger en mer pålitlig klassning och en mer komplett historik. Det ändrar inte precisionen i den enskilda mätningen.",
     "alsoIncluded": "Också i det här tillfället",
-    "alsoIncludedHint": "Tillagt från ett batteri eller resten av katalogen."
+    "alsoIncludedHint": "Tillagt från ett batteri eller resten av katalogen.",
+    "finishNeedsResult": "Registrera minst ett resultat så kan du avsluta.",
+    "nextPast": "Det här datumet har redan passerat."
   },
   "report": {
     "open": "Rapport",
@@ -1351,6 +1395,7 @@
       "ffmMissing": "Okänd utan kroppsfettmätning",
       "training": "Uppskattad träningsförbrukning per dag",
       "trainingHint": "En egen uppgift, som PAL vid kosten. Appen mäter inte din träningsförbrukning — att uppskatta den vore att uppfinna det största felet i den här beräkningen.",
+      "formula": "(intag − träningsförbrukning) ÷ fettfri massa",
       "noThreshold": "Medvetet utan gräns. Det kända gränsvärdet i litteraturen är ett kliniskt värde för en sjukdomsrisk; att visa det här vore att dela in dig. Vad siffran betyder säger en människa."
     },
     "markers": {
@@ -3068,7 +3113,7 @@
       "report": "Rapport",
       "hints": "Tips",
       "diary": "Dagbok",
-      "training": "Träning",
+      "training": "Träningslogg",
       "load": "Belastning",
       "cockpit": "Cockpit",
       "fuel": "Fuel",
@@ -3104,7 +3149,7 @@
       },
       "compare": {
         "title": "Jämförelse",
-        "body": "Atleter sida vid sida, med mätmetod och fel."
+        "body": "Idrottare sida vid sida, varje värde med datum."
       },
       "report": {
         "title": "Grupprapport",
@@ -3235,7 +3280,9 @@
     "saveNext": "Spara, nästa atlet",
     "backToList": "Tillbaka till listan",
     "rule": "Det bästa giltiga försöket räknas. Ogiltiga försök sparas men poängsätts inte.",
-    "offline": "Fungerar utan nät. Sparas först på den här enheten och synkas så snart nätet är tillbaka."
+    "offline": "Fungerar utan nät. Sparas först på den här enheten och synkas så snart nätet är tillbaka.",
+    "discard": "Kasta de inmatade försöken?",
+    "existing": "Det finns redan ett värde den här dagen: {{value}}"
   },
   "ask": {
     "eyebrow": "Frågor",
@@ -5196,7 +5243,7 @@
       "lost": "Här finns inget pass. Sparade pass hittar du i dagboken.",
       "toTraining": "Till träningen",
       "saved": "Sparat · {{date}}",
-      "duration": "Uppmätt tid",
+      "duration": "Tid",
       "sets": "Set",
       "distance": "Sträcka",
       "pace": "Tempo",
@@ -5242,7 +5289,7 @@
     "title": "Hitta det du vill träna",
     "intro": "Idrott, test, pass eller träningsmål: ett fält för allt.",
     "label": "Sökord",
-    "placeholder": "Sök idrott, test, pass eller mål",
+    "placeholder": "Sök idrott, test eller mål",
     "focusLabel": "Vad vill du träna?",
     "hint": "Skriv ett namn, till exempel Norwegian 4×4, Cooper eller Judo, eller välj ett mål.",
     "none": "Inget hittades. Prova ett annat ord eller ett mål.",
@@ -6806,7 +6853,7 @@
       "title": "Din huvudidrott",
       "body": "Den avgör vilka tester som föreslås först och vilka idrottargrupper du jämförs med. Fler idrotter lägger du till senare i profilen.",
       "search": "Sök idrott",
-      "searchPlaceholder": "Sök — t.ex. judo, maraton, brandman",
+      "searchPlaceholder": "Sök idrott",
       "noMatch": "Ingen idrott hittades för \"{{query}}\". \"Allmän fitness\" passar allt som inte finns i listan.",
       "selected": "Vald: {{name}}",
       "main": "Huvudidrott",
@@ -7362,5 +7409,25 @@
   },
   "competition": {
     "houseRule": "KYDON-regel, inte vetenskapligt granskad: Testdatumen 12, 6 och 2 veckor före tävlingen är ett förslag."
+  },
+  "metrics": {
+    "hopDistanceCm": "Hopplängd",
+    "meanSprintTimeS": "Genomsnittlig sprinttid",
+    "total3RmKg": "3RM totalt",
+    "total5RmKg": "5RM totalt",
+    "total10RmKg": "10RM totalt",
+    "hrDropBpm": "Pulsfall"
+  },
+  "entryDraft": {
+    "restored": "Din påbörjade inmatning har återställts.",
+    "discard": "Kasta",
+    "discardQuestion": "Vill du kasta den påbörjade inmatningen?",
+    "otherAppointment": "Den här inmatningen påbörjades för ett annat tillfälle. Den räknas bara till det pågående om du kryssar i rutan."
+  },
+  "diag": {
+    "areaNotFound": "Det här området finns inte."
+  },
+  "tests": {
+    "fromAttempts": "Beräknat från försöken."
   }
 }

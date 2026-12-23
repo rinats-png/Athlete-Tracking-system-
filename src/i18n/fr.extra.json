@@ -111,7 +111,8 @@
       "dxa_fat_mass_percent": "Part de masse grasse issue d'un scan DXA. Ne mélange pas DXA et BIA : compare uniquement des valeurs obtenues avec la même méthode et le même appareil ; note l'hydratation et l'heure dans la remarque.",
       "bia_fat_mass_percent": "Part de masse grasse issue d'une mesure par bioimpédance. Comparable uniquement avec le même appareil, le même moment de la journée et une hydratation similaire ; ne mélange pas avec la DXA.",
       "rmr_kcal_day": "L'énergie que le corps utilise au repos, mesurée par calorimétrie indirecte, en kcal par jour. Comparable uniquement avec le même appareil, la même durée de jeûne et la même heure ; ce n'est pas une mesure de performance."
-    }
+    },
+    "ofMax": "{{value}} sur {{max}}"
   },
   "procedure": {
     "title": "Comment le réaliser",
@@ -169,7 +170,8 @@
       "print": "Imprimer le rapport",
       "generated": "Créé le {{date}}",
       "medianHint": "La médiane plutôt que la moyenne : une seule valeur aberrante déplace la moyenne."
-    }
+    },
+    "noVerdict": "Trié par valeur, sans erreur de mesure : un écart ne dit pas qui est meilleur."
   },
   "testDay": {
     "attendance": "Participation",
@@ -240,7 +242,39 @@
     "skippedCount": "Passés : {{count}}",
     "report": "Rapport de la journée de tests",
     "reportIntro": "Participation et résultats par station.",
-    "reportHint": "Le nombre saisi est rapporté aux personnes présentes, hors stations passées. La médiane, la meilleure et la moins bonne valeur ne portent que sur les personnes mesurées."
+    "reportHint": "Le nombre saisi est rapporté aux personnes présentes, hors stations passées. La médiane, la meilleure et la moins bonne valeur ne portent que sur les personnes mesurées.",
+    "countMeasured_one": "{{count}} mesuré",
+    "countMeasured_other": "{{count}} mesurés",
+    "countOpen_one": "{{count}} en attente",
+    "countOpen_other": "{{count}} en attente",
+    "countSkipped_one": "{{count}} ignoré",
+    "countSkipped_other": "{{count}} ignorés",
+    "countAbsent_one": "{{count}} absent",
+    "countAbsent_other": "{{count}} absents",
+    "stationN": "Station {{n}}",
+    "switchStation": "Changer de station",
+    "entry": "Saisie en cours",
+    "valueLabel": "Valeur ({{unit}})",
+    "saveFor": "Enregistrer pour {{name}}",
+    "savedFor": "Enregistré pour {{name}}.",
+    "markAbsent": "Marquer comme absent",
+    "noneOpen": "Plus personne n’est en attente à cette station.",
+    "results": "Résultats",
+    "colPerson": "Personne",
+    "colValue": "Valeur",
+    "colStatus": "Statut",
+    "savedState": "Enregistré",
+    "enter": "Saisir",
+    "change": "Modifier",
+    "emptyTitle": "Planifiez votre première journée de tests",
+    "noParticipants": "Personne n’est sélectionné comme participant pour cette journée de tests.",
+    "draftLoss": "Abandonner la valeur non enregistrée ? {{values}}",
+    "unsavedState": "Non enregistré",
+    "notSaved": "Non enregistré : la mémoire de l’appareil est pleine. La saisie reste en place, veuillez enregistrer à nouveau.",
+    "valueExists": "Une valeur existe désormais : {{value}}",
+    "saveAgain": "Enregistrer comme valeur supplémentaire",
+    "deleteConfirm": "Supprimer cette journée de test ? Les mesures restent chez les athlètes.",
+    "deleteLoses": "Les saisies non enregistrées seront perdues : {{values}}"
   },
   "consent": {
     "title": "Consentement",
@@ -477,7 +511,11 @@
     "noAthletes": "Aucun athlète pour l'instant. Tu peux en ajouter dans l'espace entraîneur.",
     "rowHint": "Les champs vides sont ignorés — qui était absent n'a pas de valeur.",
     "unnamed": "sans nom",
-    "save": "Enregistrer {{count}} valeurs",
+    "save_one": "Enregistrer {{count}} valeur",
+    "save_other": "Enregistrer {{count}} valeurs",
+    "again_one": "{{count}} personne a déjà une valeur aujourd’hui. Enregistrer comme valeur supplémentaire",
+    "again_other": "{{count}} personnes ont déjà une valeur aujourd’hui. Enregistrer comme valeurs supplémentaires",
+    "measuredValue": "Mesuré : {{value}}",
     "progress": "{{filled}} sur {{total}} saisis",
     "result": "Le groupe à cette station",
     "resultHint": "Médiane et dispersion, pas la moyenne.",
@@ -500,7 +538,10 @@
     "openFields_other": "Champs obligatoires restants : {{count}}",
     "otherRounds": "Nombre de rounds différent ou manquant, ou autres conditions, non pris en compte",
     "forRounds_one": "pour {{count}} round",
-    "forRounds_other": "pour {{count}} rounds"
+    "forRounds_other": "pour {{count}} rounds",
+    "againDay_one": "{{count}} personne a déjà une valeur à cette date. Enregistrer comme valeur supplémentaire",
+    "againDay_other": "{{count}} personnes ont déjà une valeur à cette date. Enregistrer comme valeurs supplémentaires",
+    "typedValue": "Saisi : {{value}}"
   },
   "coachDash": {
     "intro": "Une ligne par athlète, triée par qui demande de l'attention. C'est la liste qui doit organiser le travail, pas l'alphabet.",
@@ -668,6 +709,7 @@
     "importFailed": "Le fichier n'a pas pu être lu.",
     "loadDemo": "Charger les données de démo",
     "reset": "Supprimer toutes les données",
+    "resetWhat": "Les mesures, les profils et les réglages disparaissent de cet appareil. Sauvegarde d'abord ce que tu veux garder.",
     "resetConfirm": "Vraiment tout supprimer ?",
     "resetYes": "Oui, supprimer",
     "importError": {
@@ -881,7 +923,9 @@
     "axesWord": "axes",
     "scopeHint": "Chaque test supplémentaire élargit la base : plus d'axes couverts donnent un classement plus fiable et un historique plus complet. Cela ne change pas la précision de la mesure individuelle.",
     "alsoIncluded": "Aussi dans cette session",
-    "alsoIncludedHint": "Ajouté depuis une batterie ou le reste du catalogue."
+    "alsoIncludedHint": "Ajouté depuis une batterie ou le reste du catalogue.",
+    "finishNeedsResult": "Saisis au moins un résultat, puis tu pourras terminer.",
+    "nextPast": "Cette date est déjà passée."
   },
   "report": {
     "open": "Rapport",
@@ -1351,6 +1395,7 @@
       "ffmMissing": "Inconnue sans mesure de la masse grasse",
       "training": "Dépense estimée à l'entraînement par jour",
       "trainingHint": "Une auto-déclaration, comme le NAP en nutrition. L'application ne mesure pas ta dépense à l'entraînement — l'estimer reviendrait à inventer la plus grande erreur de ce calcul.",
+      "formula": "(apport − dépense à l'entraînement) ÷ masse maigre",
       "noThreshold": "Délibérément sans seuil. La valeur limite connue de la littérature est une valeur clinique portant sur un risque de maladie ; l'afficher ici reviendrait à te classer. Ce que signifie ce chiffre, c'est à une personne de le dire."
     },
     "markers": {
@@ -3068,7 +3113,7 @@
       "report": "Rapport",
       "hints": "Indications",
       "diary": "Journal",
-      "training": "Entraînement",
+      "training": "Journal d'entraînement",
       "load": "Charge",
       "cockpit": "Cockpit",
       "fuel": "Fuel",
@@ -3104,7 +3149,7 @@
       },
       "compare": {
         "title": "Comparaison",
-        "body": "Athlètes côte à côte, avec méthode de mesure et erreur."
+        "body": "Athlètes côte à côte, chaque valeur avec sa date."
       },
       "report": {
         "title": "Rapport de groupe",
@@ -3235,7 +3280,9 @@
     "saveNext": "Enregistrer, athlète suivant",
     "backToList": "Retour à la liste",
     "rule": "Le meilleur essai valide compte. Les essais invalides restent enregistrés mais ne sont pas notés.",
-    "offline": "Fonctionne hors ligne. Tout est d’abord enregistré sur cet appareil, puis synchronisé dès que le réseau revient."
+    "offline": "Fonctionne hors ligne. Tout est d’abord enregistré sur cet appareil, puis synchronisé dès que le réseau revient.",
+    "discard": "Abandonner les essais saisis ?",
+    "existing": "Une valeur existe déjà à cette date : {{value}}"
   },
   "ask": {
     "eyebrow": "Questions",
@@ -5196,7 +5243,7 @@
       "lost": "Il n’y a pas de séance ici. Tu trouves les séances enregistrées dans le journal.",
       "toTraining": "Vers l’entraînement",
       "saved": "Enregistré · {{date}}",
-      "duration": "Durée mesurée",
+      "duration": "Durée",
       "sets": "Séries",
       "distance": "Distance",
       "pace": "Allure",
@@ -5242,7 +5289,7 @@
     "title": "Trouver ce que tu veux entraîner",
     "intro": "Sport, test, séance ou objectif : un seul champ pour tout.",
     "label": "Terme de recherche",
-    "placeholder": "Chercher un sport, un test, une séance ou un objectif",
+    "placeholder": "Sport, test ou objectif",
     "focusLabel": "Que veux-tu entraîner ?",
     "hint": "Tape un nom, par exemple Norwegian 4×4, Cooper ou Judo, ou choisis un objectif.",
     "none": "Aucun résultat. Essaie un autre terme ou un objectif.",
@@ -6806,7 +6853,7 @@
       "title": "Ton sport principal",
       "body": "Il détermine les tests proposés en premier et les groupes d’athlètes auxquels tu es comparé. Tu peux ajouter d’autres sports plus tard dans le profil.",
       "search": "Chercher un sport",
-      "searchPlaceholder": "Chercher — p. ex. judo, marathon, pompier",
+      "searchPlaceholder": "Chercher un sport",
       "noMatch": "Aucun sport trouvé pour « {{query}} ». « Condition physique générale » convient à tout ce qui n'est pas dans la liste.",
       "selected": "Sélectionné : {{name}}",
       "main": "Sport principal",
@@ -7362,5 +7409,25 @@
   },
   "competition": {
     "houseRule": "Règle KYDON, non vérifiée scientifiquement : Les dates de test 12, 6 et 2 semaines avant la compétition sont une proposition."
+  },
+  "metrics": {
+    "hopDistanceCm": "Distance de saut",
+    "meanSprintTimeS": "Temps de sprint moyen",
+    "total3RmKg": "Total 3RM",
+    "total5RmKg": "Total 5RM",
+    "total10RmKg": "Total 10RM",
+    "hrDropBpm": "Baisse de la fréquence cardiaque"
+  },
+  "entryDraft": {
+    "restored": "Ta saisie commencée a été restaurée.",
+    "discard": "Effacer",
+    "discardQuestion": "Abandonner la saisie commencée ?",
+    "otherAppointment": "Cette saisie a été commencée pour un autre rendez-vous. Elle ne compte pour le rendez-vous en cours que si tu coches la case."
+  },
+  "diag": {
+    "areaNotFound": "Ce domaine n’existe pas."
+  },
+  "tests": {
+    "fromAttempts": "Calculé à partir des essais."
   }
 }

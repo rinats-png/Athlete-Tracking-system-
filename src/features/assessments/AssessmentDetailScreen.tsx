@@ -44,7 +44,7 @@ export function AssessmentDetailScreen() {
   if (!assessment) {
     return (
       <Panel className="p-6">
-        <p className="text-ink-secondary">{t('assessments.notFound')}</p>
+        <h1 className="section-title">{t('assessments.notFound')}</h1>
         <Button asChild variant="outline" size="sm" className="mt-4">
           <Link to="/diagnostik">{t('assessments.back')}</Link>
         </Button>
@@ -82,31 +82,35 @@ export function AssessmentDetailScreen() {
       </Button>
 
       <header className="mb-4">
-        <span className="label-tag">{t(`assessments.status.${assessment.status}`)}</span>
-        <h1 className="mt-1 font-display text-[28px] leading-tight font-semibold sm:text-[34px]">
+        <span className="eyebrow block">{t(`assessments.status.${assessment.status}`)}</span>
+        <h1 className="font-display text-[32px] leading-[1.12] font-bold hyphens-auto [overflow-wrap:anywhere] sm:text-[40px]">
           {assessment.title ?? formatDate(assessment.performedOn, locale)}
         </h1>
-        <p className="mt-1.5 text-[14px] text-ink-secondary">
-          {formatDate(assessment.performedOn, locale)} ·{' '}
-          {t('assessments.testsDone', {
-            done: progress.completed.length + progress.additional.length,
-            planned: progress.planned.length,
-          })}
-        </p>
       </header>
 
       {/* Fortschritt als Balken: die einzige Zahl, die während des Termins
           laufend gebraucht wird. */}
-      <div
-        role="progressbar"
-        aria-valuenow={progress.percent}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label={t('assessments.progress')}
-        className="mb-4 h-1.5 w-full overflow-hidden rounded-pill bg-[var(--k-track)]"
-      >
-        <div className="h-full rounded-pill bg-[var(--k-green)] transition-[width]" style={{ width: `${progress.percent}%` }} />
-      </div>
+      <Panel className="mb-4 p-[18px]">
+        <p className="text-[14px] font-semibold">
+          {formatDate(assessment.performedOn, locale)} ·{' '}
+          <span className="text-accent-text">
+            {t('assessments.testsDone', {
+              done: progress.completed.length + progress.additional.length,
+              planned: progress.planned.length,
+            })}
+          </span>
+        </p>
+        <div
+          role="progressbar"
+          aria-valuenow={progress.percent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={t('assessments.progress')}
+          className="mt-3 h-2 w-full overflow-hidden rounded-pill bg-[var(--k-progress-track)]"
+        >
+          <div className="h-full rounded-pill bg-[var(--k-progress)] transition-[width]" style={{ width: `${progress.percent}%` }} />
+        </div>
+      </Panel>
 
       {/* Selbsteinschätzung vor dem Testen. Sie steht vor dem Testplan,
           weil sie danach nicht mehr ehrlich erhebbar ist — wer schon
@@ -140,14 +144,14 @@ export function AssessmentDetailScreen() {
               if (!test) return null
               return (
                 <li key={slug} className="border-t border-line first:border-t-0">
-                  <div className="flex min-h-16 items-center gap-3 px-4 py-3">
+                  <div className="flex min-h-16 items-center gap-3 px-[18px] py-3">
                     {result ? (
                       <CircleCheck size={18} className="shrink-0 text-good" aria-hidden />
                     ) : (
                       <Circle size={18} className="shrink-0 text-ink-muted" aria-hidden />
                     )}
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[14px] font-medium">{pick(test.name, locale)}</span>
+                      <span className="block text-[15px] leading-snug font-semibold hyphens-auto [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
                       <span className="block text-[11px] text-ink-muted">
                         {t(`dimensions.${test.dimension}`)}
                         {progress.additional.includes(slug) && ` · ${t('assessments.unplanned')}`}
@@ -226,11 +230,17 @@ export function AssessmentDetailScreen() {
                     size="md"
                     className="w-full"
                     disabled={results.length === 0}
+                    aria-describedby={results.length === 0 ? 'abschluss-grund' : undefined}
                     onClick={finish}
                   >
                     <Check size={15} strokeWidth={2.5} aria-hidden />
                     {t('assessments.finish')}
                   </Button>
+                  {results.length === 0 && (
+                    <p id="abschluss-grund" className="text-[13px] text-ink-secondary">
+                      {t('assessments.finishNeedsResult')}
+                    </p>
+                  )}
                 </>
               )}
 
@@ -290,7 +300,7 @@ function ReadinessSummary({
   const score = readinessScore(readiness)
 
   return (
-    <div className="mb-4 rounded-[var(--radius-md)] border border-line px-3 py-2.5" data-testid="readiness-summary">
+    <div className="panel mb-4 px-[18px] py-3" data-testid="readiness-summary">
       <div className="flex flex-wrap items-center gap-3">
         <span className="label-tag">{t('readiness.title')}</span>
         {score.score == null && <span className="text-[13px] text-ink-secondary">{t('readiness.notRecorded')}</span>}

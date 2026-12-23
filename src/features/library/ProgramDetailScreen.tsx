@@ -12,6 +12,8 @@ import { fuelNoteFor } from '@/domain/minor'
 import type { MethodRule } from '@/domain/libraryTypes'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
+import { formatDate } from '@/lib/format'
+import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
 import { SEED_TEST_TO_SLUG } from '@/data/library/testMap'
 import { useLibrary, usePlanWeeks } from './useLibrary'
@@ -38,6 +40,7 @@ const bounds = (r: MethodRule) =>
 export function ProgramDetailScreen() {
   const { id } = useParams()
   const { t } = useTranslation()
+  const locale = useLocale()
   const navigate = useNavigate()
   const { data, saveTrainingBlock, trainingBlocks } = useAppData()
   const active = trainingBlocks.find((b) => b.status === 'active') ?? null
@@ -82,7 +85,7 @@ export function ProgramDetailScreen() {
       <Panel float className="mb-4 border-accent" data-testid="prog-adopt">
         <div className="space-y-3 px-4 py-4">
           <label className="block text-[13px]"><span className="label-tag">{t('prog.start')}</span><input type="date" value={startDay} min={today} onChange={(e) => setStartDay(e.target.value || today)} className={field} data-testid="prog-start" /></label>
-          <p className="text-[12px] text-ink-secondary">{t('prog.startNote', { day: nextMonday(startDay) })}</p>
+          <p className="text-[12px] text-ink-secondary">{t('prog.startNote', { day: formatDate(nextMonday(startDay), locale) })}</p>
           {replace && <p className="text-[13px]" data-testid="prog-replace-note">{t('prog.replaceNote')}</p>}
           <button type="button" onClick={adopt} data-testid="prog-adopt-button" className="k-action min-h-11 w-full px-5 text-[14px] font-semibold">{t(active ? (replace ? 'prog.replaceConfirm' : 'prog.replaceButton') : 'prog.adoptButton')}</button>
         </div>
@@ -108,7 +111,7 @@ export function ProgramDetailScreen() {
                   {s.items.map((it, j) =>
                     it.kind === 'exercise' ? (
                       <li key={j} className="flex flex-wrap gap-x-2">
-                        <Link to={`/plan/uebungen/${it.exercise_id}`} className="text-accent-text underline underline-offset-2">{names.get(it.exercise_id) ?? it.exercise_id}</Link>
+                        <Link to={`/plan/uebungen/${it.exercise_id}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">{names.get(it.exercise_id) ?? it.exercise_id}</Link>
                         <span className="text-ink-secondary">{[it.sets != null && it.reps ? `${it.sets} × ${it.reps}` : it.reps, it.intensity, it.rpe != null ? `RPE ${it.rpe}` : null, it.rest_s != null ? t('lib.restS', { s: it.rest_s }) : null].filter(Boolean).join(' · ')}</span>
                         <SafetyTags id={it.exercise_id} />
                       </li>
@@ -192,7 +195,7 @@ export function ProgramDetailScreen() {
                 <p className="text-ink-secondary">{bounds(r)}</p>
                 <p className="text-ink-secondary">{t('prog.cutoff')}: {r.quality_cutoff}</p>
                 {r.evidence_note && <p className="mt-1 text-[12px] text-ink-muted" data-testid={`prog-rule-note-${r.rule_id}`}>{r.evidence_note.trim()}</p>}
-                <p className="mt-1 flex flex-wrap gap-1.5 text-[11px]">
+                <p className="mt-1 flex flex-wrap gap-1.5 text-[12px]">
                   <span className="rounded-pill border border-line px-2 py-0.5">{t('plan.evidence.specificity', { level: t(`plan.specificity.${r.evidence_default}`) })}</span>
                   <span className="rounded-pill border border-warning px-2 py-0.5 text-warning">{t('plan.review.unreviewed')}</span>
                   {!r.evidence_refs?.length && <span className="rounded-pill border border-line px-2 py-0.5" data-testid={`prog-rule-nosource-${r.rule_id}`}>{t('prog.noSource')}</span>}

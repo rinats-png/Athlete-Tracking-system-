@@ -100,7 +100,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
             </li>
           ))}
         </ul>
-        <p className="mt-1 text-[11px] text-ink-muted">{t('coachRec.maxAgeNote', { days: effectiveDefault(maxAge) })}</p>
+        <p className="mt-1 text-[12px] text-ink-muted">{t('coachRec.maxAgeNote', { days: effectiveDefault(maxAge) })}</p>
         <button type="button" data-testid="coach-maxage-open" onClick={() => setMaxAgeOpen(true)} className="mt-1 inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
           {t('coachRec.maxAgeOpen')}
         </button>
@@ -119,7 +119,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
         </>
       )}
       {(result.best || result.alternatives.length > 0) && (
-        <div className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">
+        <div className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">
           <p>{t('coachRec.noAuto')}</p>
           <p className="mt-1" data-testid="coach-rule-note">{t('coachRec.ruleNote')}</p>
         </div>

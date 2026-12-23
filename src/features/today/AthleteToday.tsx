@@ -54,11 +54,7 @@ export function AthleteToday() {
   if (!data.results.some((r) => r.score != null))
     return (
       <>
-        {/* Vor der H1 der Übersicht: der Kartentitel ist hier keine Überschrift. */}
-        <div className="mb-5">
-          <MeasureCard titleAs="p" />
-        </div>
-        <OverviewScreen />
+        <OverviewScreen lead={<MeasureCard titleAs="p" />} />
         <Suspense fallback={quickFallback('mt-5')}>
           <QuickStarts className="mt-5" />
         </Suspense>
@@ -247,7 +243,7 @@ function TodayWithData() {
                   value={
                     // Etikett unter der Zahl: bei 320 px bleibt dem Testnamen die Breite.
                     <span className="inline-flex flex-col-reverse items-end gap-1">
-                      {unsure && <span className="rounded-md bg-surface-raised px-1.5 py-0.5 text-[11px] font-semibold text-ink-secondary" title={t(`athleteToday.changes.verdict.${v}`)}>{t('athleteToday.changes.unsure')}</span>}
+                      {unsure && <span className="rounded-md bg-surface-raised px-1.5 py-0.5 text-[12px] font-semibold text-ink-secondary" title={t(`athleteToday.changes.verdict.${v}`)}>{t('athleteToday.changes.unsure')}</span>}
                       <span className={cn('inline-flex items-center gap-1 font-display text-[22px] leading-none font-semibold', tone)}>
                         {Icon && <Icon size={16} aria-hidden />}
                         {formatChange(c.slug, c.report, locale)}
@@ -279,7 +275,7 @@ function TodayWithData() {
             testId="today-gap"
             lead={<RowThumb><TrendingUp aria-hidden /></RowThumb>}
             title={today.gap ? axisLabel(today.gap.axisId, t, locale) : t('athleteToday.gap.title')}
-            sub={today.gap ? `${t('athleteToday.gap.title')} · ${t('look.today.percentile', { score: Math.round(today.gap.score ?? 0) })}` : t('athleteToday.gap.title')}
+            sub={today.gap ? `${t('athleteToday.gap.title')} · ${t('look.today.percentile', { score: Math.round(today.gap.score ?? 0) })}` : undefined}
           >
             <p className="max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">{today.gap ? t('athleteToday.gap.body', { score: Math.round(today.gap.score ?? 0) }) : t('athleteToday.gap.none')}</p>
             <Link to="/performance" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.gap.open')}</Link>

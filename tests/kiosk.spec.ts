@@ -184,7 +184,7 @@ test('Bildschirm: der Testtag zeigt Uhrzeiten und führt in den Kiosk', async ({
   await expect(page).toHaveURL(/\/trainer\/kiosk\?test=standing_broad_jump/)
   await expect(page.getByTestId('kiosk-progress')).toContainText('von 4')
   await page.getByTestId('kiosk-exit').click()
-  await expect(page).toHaveURL(/\/trainer\/testtag\/td$/)
+  await expect(page).toHaveURL(/\/trainer\/testtag\/td\?station=standing_broad_jump(&|$)/)
 })
 
 test('Bildschirm: Testtag anlegen mit Startzeit und Pause', async ({ page }) => {

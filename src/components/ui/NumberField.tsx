@@ -22,6 +22,8 @@ export function NumberField({
   required = false,
   issues = [],
   className,
+  readOnly = false,
+  note,
 }: {
   label: string
   unit?: string
@@ -35,6 +37,9 @@ export function NumberField({
   /** Meldungen zu genau diesem Feld. */
   issues?: ValidationIssue[]
   className?: string
+  readOnly?: boolean
+  /** Ein Satz unter dem Feld, etwa woher der Wert kommt. */
+  note?: string
 }) {
   const id = useId()
   const { t } = useTranslation()
@@ -49,9 +54,11 @@ export function NumberField({
       </label>
       <div
         className={cn(
-          'mt-1.5 flex items-center border bg-surface-sunken focus-within:border-accent',
-          errors.length > 0 ? 'border-critical' : 'border-line',
+          'field-box mt-1.5 flex items-center rounded-[14px] border bg-surface-raised focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-[var(--focus)]',
         )}
+        // Roter Rahmen erst bei einem eingetragenen Wert: ein noch leeres
+        // Pflichtfeld meldet sich durch den Text darunter, nicht als Fehler.
+        data-invalid={(errors.length > 0 && value != null) || undefined}
       >
         <DecimalInput
           id={id}
@@ -63,8 +70,9 @@ export function NumberField({
           aria-invalid={errors.length > 0 || undefined}
           aria-describedby={errors.length > 0 ? errorId : undefined}
           onValue={onChange}
+          readOnly={readOnly}
           className={cn(
-            'readout h-11 w-full bg-transparent px-3 text-[16px] outline-none',
+            'readout h-12 w-full min-w-0 bg-transparent px-3.5 text-[16px] outline-none!',
             // 16 px verhindert den Auto-Zoom von iOS Safari beim Fokus.
           )}
         />
@@ -73,16 +81,17 @@ export function NumberField({
       {errors.length > 0 ? (
         // role="alert" statt stiller roter Rahmen: Farbe allein erreicht
         // niemanden, der die Seite vorgelesen bekommt.
-        <p id={errorId} role="alert" className="mt-1 text-[11px] text-critical">
+        <p id={errorId} role="alert" className="mt-1 text-[12px] text-critical">
           {errors.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
         </p>
       ) : (
         (min != null || max != null) && (
-          <p className="mt-1 text-[11px] text-ink-muted">
+          <p className="mt-1 text-[12px] text-ink-muted">
             {min ?? '—'} – {max ?? '—'} {unit}
           </p>
         )
       )}
+      {note && <p className="mt-1 text-[11px] text-ink-muted">{note}</p>}
     </div>
   )
 }
