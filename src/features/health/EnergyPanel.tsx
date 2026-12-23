@@ -6,11 +6,9 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatNumber } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { bodyComposition } from '@/domain/bodyComposition'
-import { dayMacros } from '@/domain/nutrition'
+import { EA_INTAKE_MIN_DAYS, EA_INTAKE_WINDOW_DAYS, intakeForEnergyAvailability } from '@/domain/nutrition'
 import { EA_FORMULA, EA_SOURCE, energyAvailability } from '@/domain/health'
-import { localDay, shiftDay } from '@/domain/diary'
-
-const WINDOW_DAYS = 7
+import { localDay } from '@/domain/diary'
 
 /**
  * Energieverfügbarkeit — eine Rechengrösse mit Formel und Quelle.
@@ -31,20 +29,12 @@ export function EnergyPanel() {
   const locale = useLocale()
   const { data, meals, health, updateHealth } = useAppData()
 
-  const days = useMemo(() => {
-    const out: string[] = []
-    const today = localDay()
-    for (let i = WINDOW_DAYS - 1; i >= 0; i--) out.push(shiftDay(today, -i))
-
-    return out
-  }, [])
-
-  const withMeals = days.filter((d) => meals.some((m) => m.day === d))
-  const intake = withMeals.length > 0 ? withMeals.reduce((sum, d) => sum + dayMacros(meals, d).kcal, 0) / withMeals.length : null
+  const today = localDay()
+  const intake = useMemo(() => intakeForEnergyAvailability(meals, today), [meals, today])
   const composition = bodyComposition(data)
   const ffm = composition?.fatFreeMassKg ?? null
   const training = health.trainingKcalPerDay
-  const ea = energyAvailability({ intakeKcal: intake, trainingKcal: training, fatFreeMassKg: ffm })
+  const ea = energyAvailability({ intakeKcal: intake.mean, trainingKcal: training, fatFreeMassKg: ffm })
 
   return (
     <Panel data-testid="energy-panel">
@@ -57,7 +47,11 @@ export function EnergyPanel() {
               {ea != null ? formatNumber(ea, locale, 0) : '—'}
               <span className="ml-1 text-[13px] text-ink-secondary">{t('health.energy.unit')}</span>
             </p>
-            <p className="mt-1 text-[12px] text-ink-muted">{ea != null ? t('health.energy.basis', { days: withMeals.length }) : t('health.energy.missing')}</p>
+            <p className="mt-1 text-[12px] text-ink-muted">{ea != null
+              ? t('health.energy.basis', { days: intake.days })
+              : ffm != null && training != null && !intake.enough
+                ? t('health.energy.tooFew', { days: intake.days, window: EA_INTAKE_WINDOW_DAYS, min: EA_INTAKE_MIN_DAYS })
+                : t('health.energy.missing')}</p>
           </div>
           <div>
             <p className="label-tag">{t('health.energy.ffm')}</p>

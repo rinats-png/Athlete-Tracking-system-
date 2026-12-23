@@ -2,7 +2,7 @@ import { resultDay } from '@/domain/diary'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { conditionValues, distanceNotStated, hasTransitions, incomparableReason, roundCount, statedMethod } from '@/domain/protocolMatch'
-import { variantKeyOf } from '@/domain/testVariants'
+import { variantKeyOf } from '@/domain/testVariantEntry'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { nothingExcluded, unusableReason, type Excluded } from '@/domain/resultCoverage'
 

@@ -31,6 +31,9 @@ export const BLOCK_V41_DEFAULTS: Pick<StoredTrainingBlock, 'libraryPlanId' | 'li
 
 export const blockEndDay = (b: Pick<StoredTrainingBlock, 'startDay' | 'weeks'>): string => dayStr(dayNum(b.startDay) + b.weeks * 7 - 1)
 
+/** Tage bis zum letzten Blocktag, dem Tag des Retests; negativ = vorbei. */
+export const daysToRetest = (b: Pick<StoredTrainingBlock, 'startDay' | 'weeks'>, today: string): number => dayNum(blockEndDay(b)) - dayNum(today)
+
 export function adoptBlock(plan: BlockPlan, ctx: { id: string; family: SportFamily; disciplineId: string | null; phase: Phase; startDay: string; now: string }): StoredTrainingBlock {
   return {
     ...BLOCK_V41_DEFAULTS,

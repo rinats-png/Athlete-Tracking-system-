@@ -1,3 +1,4 @@
+import { GROUPED, markOf, type DecimalMark } from '@/domain/numberText'
 import { parseCsv, type CsvTable } from '@/lib/csvImport'
 
 /**
@@ -67,7 +68,7 @@ export interface ImportReport {
   implausible: number
 }
 
-export type DecimalMark = ',' | '.'
+export type { DecimalMark }
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, '')
 
@@ -87,21 +88,6 @@ const ROLE_NAMES: Record<ColumnRoleKey, string[]> = {
 }
 
 const clean = (raw: string) => raw.trim().replace(/\s/g, '').replace(/[^\d.,\-−]/g, '').replace('−', '-')
-/** «5,125» oder «1.500»: kann Dezimalzahl oder Tausendertrennung sein. Eine führende Null ist nie ein Tausender. */
-const GROUPED = /^-?[1-9]\d{0,2}[.,]\d{3}$/
-
-/** Was ein einzelner Wert über das Dezimalzeichen verrät. */
-function markOf(text: string): DecimalMark | null {
-  const comma = text.lastIndexOf(',')
-  const dot = text.lastIndexOf('.')
-  if (comma >= 0 && dot >= 0) return comma > dot ? ',' : '.'
-  const mark: DecimalMark | null = comma >= 0 ? ',' : dot >= 0 ? '.' : null
-  if (mark == null || GROUPED.test(text)) return null
-  // «1.234.567»: das wiederholte Zeichen trennt Tausender.
-  if (text.indexOf(mark) !== text.lastIndexOf(mark)) return mark === ',' ? '.' : ','
-  return mark
-}
-
 /** Das Dezimalzeichen vieler Werte; `null`, wenn keiner es verrät oder sie sich widersprechen. */
 function detectDecimal(values: (string | undefined)[]): DecimalMark | null {
   const marks = new Set(values.map((v) => (v == null ? null : markOf(clean(v)))).filter((m) => m != null))

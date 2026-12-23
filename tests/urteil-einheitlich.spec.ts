@@ -9,7 +9,7 @@ import { resetState } from './helpers'
 /** Derselbe Vergleich heisst in Verlauf, Ergebnis, Bericht und Hinweisen dasselbe. Erfundene Messungen. */
 const reihe = (werte: number[]) =>
   werte.map((v, i) => ({
-    id: `u${i}`, testSlug: 'vertical_jump_reach', performedAt: new Date(Date.UTC(2026, 8, 1 + i * 14, 9)).toISOString(), createdAt: '2026-09-01T09:00:00.000Z',
+    id: `u${i}`, testSlug: 'vertical_jump_reach', performedAt: new Date(Date.UTC(2026, 8, 1 + i * 7, 9)).toISOString(), createdAt: '2026-09-01T09:00:00.000Z',
     values: { jumpHeightCm: v, takeOff: 1 }, metrics: {}, score: v, bodyWeightKg: 80, ageYears: null, sex: null, assessmentId: null, photo: null,
     attempts: [{ jumpHeightCm: v - 1 }, { jumpHeightCm: v }, { jumpHeightCm: v - 2 }], attemptSelection: 'best',
     protocol: { version: null, method: 'reach_height', tester: 'A', deviation: '', abortReason: '', invalidAttempts: [] },

@@ -1,5 +1,6 @@
 import type { TestDefinition } from '@/data/testCatalog'
-import { validateTestInput, type ValidationIssue } from '@/domain/validation'
+import { type ValidationIssue } from '@/domain/validation'
+import { validateTestInput } from '@/domain/inputValidation'
 
 /**
  * Messstrecke aus zwei kumulierten Zeiten: beim fliegenden 20-m-Sprint darf

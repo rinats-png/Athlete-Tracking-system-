@@ -1,3 +1,4 @@
+import { comparableResults, deviceStated } from '@/domain/change'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { activeFocuses } from '@/domain/trainingFocus'
@@ -32,8 +33,8 @@ export interface AthleteRow {
   overall: number | null
   /** Belastbarkeit des Profils in Prozent. */
   confidence: number
-  /** Richtung über alle Tests mit ausreichender Historie (Urteil aus change.ts). */
-  trend: 'improving' | 'stable' | 'declining' | 'unclear' | 'insufficient'
+  /** Belegte Veränderungen über alle Tests mit Verlauf (Urteil aus change.ts). */
+  trend: TrendCounts
   /** Tests, deren Verlauf ausserhalb des Messfehlers fällt. */
   declining: string[]
   primaryLimiter: PerformanceDimension | null
@@ -79,36 +80,46 @@ function toView(athlete: StoredAthlete): AthleteData {
 const testTrends = (data: AthleteData) =>
   [...new Set(data.results.map((r) => r.testSlug))]
     .filter((slug) => getTest(slug))
-    .map((slug) => ({ slug, label: testTrend(data.results, slug).label }))
+    .map((slug) => {
+      const { label, chance } = testTrend(data.results, slug)
+      // Ohne Geräteangabe bei gerätegebundenen Tests kein Urteil in der Übersicht (change.ts).
+      const latest = comparableResults(data.results, slug).at(-1)
+      return { slug, chance, label: latest && !deviceStated(latest) && label !== 'insufficient' ? ('unclear' as const) : label }
+    })
     .filter((t) => t.label !== 'insufficient')
 
-/** Die Tests hinter «Verlauf fällt»: nur, was ausserhalb des Messfehlers liegt (`testTrend`). */
-export const decliningTests = (data: AthleteData): string[] =>
-  testTrends(data).filter((t) => t.label === 'declining').map((t) => t.slug)
+/**
+ * Die Tests hinter dem Hinweis «Verlauf fällt»: dasselbe Urteil wie im Verlauf,
+ * aber 5 % für alle beurteilbaren Tests zusammen statt je Test (Bonferroni).
+ * Sonst träfe der Hinweis ohne jede Veränderung bei 20 Tests jeden dritten
+ * Athleten. Die übrigen fallenden Verläufe stehen als «x von y» in der Zeile.
+ */
+export function decliningTests(data: AthleteData): string[] {
+  const judged = testTrends(data).filter((t) => t.label !== 'unclear')
+  // 0,1 % Spielraum: `testTrend` urteilt mit Tabellenwerten auf drei Stellen.
+  return judged.filter((t) => t.label === 'declining' && (t.chance ?? 1) <= (0.05 / judged.length) * 1.001).map((t) => t.slug)
+}
 
 /**
- * Gesamtrichtung eines Athleten.
- *
- * Mehrheitsentscheid über die Tests, für die ein Trend überhaupt gerechnet
- * werden kann. Bewusst kein Mittelwert der Steigungen: ein Test in Prozent
- * je 30 Tage lässt sich nicht sinnvoll mit einem anderen mitteln, und der
- * gemittelte Wert würde eine Genauigkeit vortäuschen, die er nicht hat.
+ * In wie vielen Tests eine Veränderung belegt ist. Bewusst KEINE
+ * Gesamtrichtung: entschied ein einziger von zehn Tests, zeigte sie ohne jede
+ * Veränderung in 36 bis 38 % der Fälle nach oben oder unten
+ * (docs/sprint/ENTWICKLUNG-PRUEFUNG.md, E-5).
  */
-export function overallTrend(data: AthleteData): AthleteRow['trend'] {
+export interface TrendCounts {
+  improving: number
+  declining: number
+  /** Tests, deren Verlauf sich beurteilen lässt. */
+  judged: number
+  /** Tests mit Verlauf, aber noch ohne Urteil. */
+  open: number
+}
+
+export function trendCounts(data: AthleteData): TrendCounts {
   const labels = testTrends(data).map((t) => t.label)
-
-  if (labels.length === 0) return 'insufficient'
-  // Zählen dürfen nur Tests mit bekanntem Messfehler. Sind es keine, gibt es
-  // kein Urteil — auch keins aus einer Mehrheit unbeurteilter Geraden.
-  if (labels.every((l) => l === 'unclear')) return 'unclear'
-
   const count = (label: string) => labels.filter((l) => l === label).length
-  const improving = count('improving')
-  const declining = count('declining')
-
-  if (improving > declining) return 'improving'
-  if (declining > improving) return 'declining'
-  return 'stable'
+  const open = count('unclear')
+  return { improving: count('improving'), declining: count('declining'), judged: labels.length - open, open }
 }
 
 export function athleteRows(
@@ -121,7 +132,8 @@ export function athleteRows(
       const data = toView(athlete)
       const axes = radarProfile(data.results, 'population', asOf, data.profile.disciplineId, ratingContextOf(data.profile))
       const confidence = confidenceScore(data.results, asOf, data.profile).score
-      const trend = overallTrend(data)
+      const trend = trendCounts(data)
+      const declining = decliningTests(data)
       const limiter = limiters(axes, data.results)[0] ?? null
 
       const completed = data.assessments
@@ -139,7 +151,7 @@ export function athleteRows(
       if (data.results.length === 0) attention.push('no_assessment')
       else {
         if (next.overdue) attention.push('overdue')
-        if (trend === 'declining') attention.push('declining')
+        if (declining.length > 0) attention.push('declining')
         if (confidence < THIN_DATA_CONFIDENCE) attention.push('thin_data')
       }
 
@@ -149,7 +161,7 @@ export function athleteRows(
         overall: performanceScore(axes).value,
         confidence,
         trend,
-        declining: decliningTests(data),
+        declining,
         primaryLimiter: limiter?.dimension ?? null,
         lastAssessmentOn: completed[0]?.performedOn ?? null,
         nextAssessmentOn: next.date,
@@ -174,7 +186,9 @@ export interface CoachSummary {
   athletes: number
   assessmentsThisMonth: number
   needsAttention: number
-  improving: number
+  /** Belegte Verbesserungen und beurteilbare Tests über alle Athleten. */
+  improvingTests: number
+  judgedTests: number
 }
 
 export function coachSummary(
@@ -201,6 +215,7 @@ export function coachSummary(
     athletes: rows.length,
     assessmentsThisMonth,
     needsAttention: rows.filter((r) => r.attention.length > 0).length,
-    improving: rows.filter((r) => r.trend === 'improving').length,
+    improvingTests: rows.reduce((sum, r) => sum + r.trend.improving, 0),
+    judgedTests: rows.reduce((sum, r) => sum + r.trend.judged, 0),
   }
 }

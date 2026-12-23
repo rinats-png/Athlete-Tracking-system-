@@ -96,7 +96,8 @@ test.describe('Regeln', () => {
   })
 
   test('Bezug des Rückgangs ist der Median: bei gerader Anzahl das Mittel der beiden mittleren, für beide Richtungen gleich', () => {
-    const series = (slug: string, scores: number[]) => scores.map((s, i) => result(slug, s, -200 + i * 38))
+    const series = (slug: string, scores: number[], equipment = '') =>
+      scores.map((s, i) => result(slug, s, -200 + i * 38, { context: { surface: '', temperatureC: null, timeOfDay: null, equipment, trainingStatus: '' } }))
     // Davor 198, 206, 199, 205: Median (199 + 205) / 2 = 202; Schwankung √(149 / 6) = 4,98,
     // Schwelle 3,93 · 4,98 · √(1 + 1/4) = 21,9. 183 und 182 liegen 19 und 20 darunter: im Rauschen.
     // Gegen 205 wären es 22 und 23.
@@ -104,7 +105,10 @@ test.describe('Regeln', () => {
     expect(onlyRule('performance_regression', ctx({ results: higher }))).toHaveLength(0)
     // Kleiner ist besser: Median 2,02 s, Schwelle 0,219 s; 2,24 und 2,25 s sind 0,22 und 0,23 s langsamer.
     // Gegen 2,05 wären es nur 0,19 und 0,20 s: der Rückgang bliebe unerwähnt.
-    const lower = series('sprint_10m', [1.98, 2.06, 1.99, 2.05, 2.24, 2.25])
+    const times = [1.98, 2.06, 1.99, 2.05, 2.24, 2.25]
+    // Der Sprint ist gerätegebunden: ohne angegebenes Gerät keine Meldung «Rückgang».
+    expect(onlyRule('performance_regression', ctx({ results: series('sprint_10m', times) }))).toHaveLength(0)
+    const lower = series('sprint_10m', times, 'Lichtschranke A')
     const hits = onlyRule('performance_regression', ctx({ results: lower }))
     expect(hits).toHaveLength(1)
     expect(hits[0].values).toMatchObject({ change: -11.4, unit: '%' })
