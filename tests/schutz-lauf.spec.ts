@@ -3,7 +3,7 @@ import { findFinding, findInsights } from '../src/domain/runFinding'
 import { easyPaceVisible } from '../src/domain/planMode'
 import { computeRunMetrics, shiftDay } from '../src/domain/runMetrics'
 import type { StoredActivity } from '../src/lib/store/localStore'
-import { openDemo, readDict } from './helpers'
+import { EXPERIMENTAL_ON, openDemo, readDict } from './helpers'
 
 /**
  * Belastung und Laufen (docs/forschung/schwellen/vorschlaege.md, Abschnitt 2:
@@ -82,8 +82,8 @@ test('Nr. 13, 64, 223, 224: die Laufauswertung sagt, was gezählt und angenommen
   await expect(week).not.toContainText('Wochenziel erreichst')
   await expect(page.getByTestId('runs-form')).toContainText('ist keine Freigabe')
   await expect(page.getByTestId('runs-data')).toContainText('mit 50 Schlägen')
-  // Nr. 224: ungeprüft, also nur in der Vorschau (Regel 11).
-  if (process.env.VITE_TRAINING_PLAN === 'preview') await expect(page.getByTestId('runs-pred')).toContainText(/nicht schneller als \d+:\d\d/)
+  // Nr. 224: ungeprüft, also nur mit dem Empfehlungsschalter (Regel 11).
+  if (EXPERIMENTAL_ON) await expect(page.getByTestId('runs-pred')).toContainText(/nicht schneller als \d+:\d\d/)
   else await expect(page.getByTestId('runs-pred')).not.toContainText('nicht schneller als')
   await expect(page.getByTestId('runs-pred')).not.toContainText('Lockeres Tempo:')
   const shoes = page.getByTestId('runs-shoes')
@@ -169,8 +169,8 @@ test('Kurzer Bestand auf dem Bildschirm: kein Ziel, kein Sprung', async ({ page 
   await page.getByTestId('runs-file').setInputFiles({ name: 'activities.csv', mimeType: 'text/csv', buffer: Buffer.from(rows.join('\n'), 'utf-8') })
   await page.getByTestId('runs-apply').click()
   const week = page.getByTestId('runs-week')
-  await expect(week).toContainText('Noch kein Wochenziel ableitbar')
+  await expect(week).toContainText('Noch kein Schnitt aus vier Wochen')
   await expect(week).toContainText('2/2')
   await expect(week).not.toContainText('/6')
-  await expect(week.locator('svg[aria-label*="Kilometerziel"]')).toHaveCount(0)
+  await expect(week.locator('svg[aria-label*="Schnitts der letzten vier Wochen"]')).toHaveCount(0)
 })

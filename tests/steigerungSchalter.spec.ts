@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
-import { openGuest, PLAN_LIVE, PLAN_OFF_REASON, PLAN_ON } from './helpers'
+import { EXPERIMENTAL_ON, openGuest, PLAN_OFF_REASON, PLAN_ON } from './helpers'
 
 /**
  * Betreiberentscheidung 07, Abschnitt 2: Eine ungeprüfte KYDON-Regel schlägt
@@ -21,7 +21,7 @@ function rated(feedback: number) {
 }
 
 for (const [name, feedback] of [['leicht', 1], ['schwer', 5]] as const) {
-  test(`Rückmeldung «${name}»: Vorschlag nur in der Vorschau, eigener Wunsch immer`, async ({ page }) => {
+  test(`Rückmeldung «${name}»: Vorschlag nur mit dem Empfehlungsschalter, eigener Wunsch immer`, async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await openGuest(page)
     await page.evaluate((b) => {
@@ -35,10 +35,12 @@ for (const [name, feedback] of [['leicht', 1], ['schwer', 5]] as const) {
     await page.goto('/plan/block')
     await expect(page.getByTestId('own-adjust-panel')).toBeVisible()
     const suggested = page.getByTestId('own-adjust-suggested')
-    if (PLAN_LIVE) {
+    if (!EXPERIMENTAL_ON) {
       await expect(page.getByTestId('own-adjust-review')).toContainText(feedback === 5 ? 'schlägt hier daraus nichts vor' : 'keine Steigerung')
       await expect(suggested).toHaveCount(0)
-    } else await expect(suggested).toContainText(feedback === 5 ? '-10' : '+10')
+    } else if (feedback === 5) await expect(suggested).toContainText('-10')
+    // Zu mehr Belastung rät die App in keinem Bau (Schutzregeln).
+    else await expect(suggested).toHaveCount(0)
     await page.getByTestId('own-adjust-10').click()
     await expect(page.getByTestId('own-adjust-preview')).toBeVisible()
   })
