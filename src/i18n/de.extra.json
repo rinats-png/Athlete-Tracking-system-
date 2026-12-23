@@ -145,7 +145,7 @@
     "axesHint": "Anteil an der eigenen Bestleistung, nicht an einer Norm. Zwei Athleten mit 100 sind beide auf ihrem eigenen Höchststand — nicht gleich stark.",
     "tests": "Gemeinsame Tests",
     "coverage": "{{covered}} von {{selected}}",
-    "notMeasured": "nicht gemessen",
+    "noValue": "Gemessen, ohne Vergleichswert", "notMeasured": "nicht gemessen",
     "rank": "Rang",
     "value": "Wert",
     "date": "Gemessen am",
@@ -2700,7 +2700,7 @@
       },
       "findingNote": "Ein Befund beschreibt, was in deinen Daten am deutlichsten steht. Er ersetzt weder Training noch ärztlichen Rat. KYDON-Regel, nicht wissenschaftlich geprüft: Einen Umfangssprung meldet KYDON erst ab 30 Wochenkilometern und mehr als 30 % Zuwachs. Darunter gibt es keine Warnung.",
       "period": "Zeitraum",
-      "unrealistic_one": "{{count}} Lauf sieht nach einem Messfehler aus und zählt nicht für VDOT, Prognose und Rekorde.", "unrealistic_other": "{{count}} Läufe sehen nach Messfehlern aus und zählen nicht für VDOT, Prognose und Rekorde.", "sourceNote": "Alle Werte werden aus deinen importierten Einheiten auf diesem Gerät berechnet.",
+      "unrealistic_one": "{{count}} Lauf sieht nach einem Messfehler aus und zählt nicht für VDOT, Prognose und Rekorde.", "unrealistic_other": "{{count}} Läufe sehen nach Messfehlern aus und zählen nicht für VDOT, Prognose und Rekorde.", "tooOld": "Der letzte importierte Lauf ist über ein Jahr her; die Auswertung umfasst nur die letzten 365 Tage.", "sourceNote": "Alle Werte werden aus deinen importierten Einheiten auf diesem Gerät berechnet.",
       "form": {
         "title": "Formkurve",
         "sub": "Fitness und Ermüdung aus deiner Belastung",
@@ -2717,7 +2717,7 @@
         "fitness": "Fitness",
         "fatigue": "Ermüdung",
         "ramp": "Anstieg 7 Tage",
-        "asOf": "Stand: letzte Einheit am {{date}}. Danach wird nicht weitergerechnet.", "tooShort": "Die Form erscheint ab 28 Tagen Verlauf (eigene Grenze von KYDON).",
+        "asOf": "Stand: letzte Einheit am {{date}}. Danach wird nicht weitergerechnet.", "tooShort": "Die Form erscheint ab 28 Tagen Verlauf (eigene Grenze von KYDON).", "stale": "Seit dem {{date}} ist kein Lauf importiert: Belastungsverhältnis, Monotonie und Zunahme werden nicht gerechnet, weil KYDON einen Ruhetag nicht von einem fehlenden Import unterscheiden kann.",
         "note": "Form = Fitness minus Ermüdung (Banister, 42 und 7 Tage). Die Belastung ist Dauer mal Pulsanteil zum Quadrat.",
         "estimated": "Bei {{n}} Einheiten ohne Puls ist die Belastung geschätzt."
       },
@@ -2889,8 +2889,8 @@
       },
       "risk": {
         "title": "Belastungsverhältnis",
-        "text": "Letzte 7 Tage gegen die 4 Wochen davor: {{ac}}. Monotonie {{mono}}. Beschreibend, keine Ampel.",
-        "textNoMono": "Letzte 7 Tage gegen die 4 Wochen davor: {{ac}}. Beschreibend, keine Ampel."
+        "text": "Letzte 7 Tage gegen die 4 Wochen davor: {{ac}}. Monotonie {{mono}}. Beschreibend, keine Ampel. Nur Läufe; Tage ohne importierten Lauf zählen als lauffrei.",
+        "textNoMono": "Letzte 7 Tage gegen die 4 Wochen davor: {{ac}}. Beschreibend, keine Ampel. Nur Läufe; Tage ohne importierten Lauf zählen als lauffrei."
       },
       "race": {
         "title": "Halbmarathon",

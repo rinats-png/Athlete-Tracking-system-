@@ -34,7 +34,7 @@ export const RUN_METRICS_VERSION = '1.0.0'
 const DAY = 86_400_000
 const dayMs = (d: string) => Date.parse(`${d}T00:00:00Z`)
 export const shiftDay = (d: string, n: number): string => new Date(dayMs(d) + n * DAY).toISOString().slice(0, 10)
-const diffDays = (a: string, b: string) => Math.round((dayMs(a) - dayMs(b)) / DAY)
+export const diffDays = (a: string, b: string) => Math.round((dayMs(a) - dayMs(b)) / DAY)
 /** Montag = 0 … Sonntag = 6. */
 export const weekdayOf = (d: string): number => (new Date(dayMs(d)).getUTCDay() + 6) % 7
 export const weekStart = (d: string): string => shiftDay(d, -weekdayOf(d))
@@ -584,12 +584,13 @@ function bestOver(acts: StoredActivity[], lo: number, hi: number, norm: number):
 }
 
 export function records(acts: StoredActivity[], today: string): Records {
-  const w = weeklyVolume(acts, today)
+  const valid = acts.filter((a) => !isUnrealisticRun(a))
+  const w = weeklyVolume(valid, today)
   const wk = w.reduce<WeekRow | null>((b, r) => (b == null || r.km > b.km ? r : b), null)
-  const runs = acts.filter((a) => isRunOrTrail(a) && !isUnrealisticRun(a))
+  const runs = valid.filter(isRunOrTrail)
   const longest = runs.reduce<StoredActivity | null>((b, a) => (b == null || km(a) > km(b) ? a : b), null)
-  const elev = acts.reduce<StoredActivity | null>((b, a) => (a.elevM != null && (b == null || a.elevM > (b.elevM ?? 0)) ? a : b), null)
-  const early = acts.reduce<StoredActivity | null>((b, a) => (b == null || a.hour < b.hour ? a : b), null)
+  const elev = valid.reduce<StoredActivity | null>((b, a) => (a.elevM != null && (b == null || a.elevM > (b.elevM ?? 0)) ? a : b), null)
+  const early = valid.reduce<StoredActivity | null>((b, a) => (b == null || a.hour < b.hour ? a : b), null)
   const months = new Map<string, number>()
   for (const a of runs) months.set(a.day.slice(0, 7), (months.get(a.day.slice(0, 7)) ?? 0) + km(a))
   const bm = [...months.entries()].sort((a, b) => b[1] - a[1])[0]
@@ -710,9 +711,10 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     form: series && series.days.length >= FORM_MIN_DAYS
       ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
       : null,
-    ramp: series && series.days.length >= FORM_MIN_DAYS && diffDays(now, today) < 7 ? ramp(series) : null,
-    acuteChronic: series && diffDays(now, today) < 7 ? acuteChronic(series) : null,
-    monotony: series && diffDays(now, today) < 7 ? monotony(series) : null,
+    ramp: series && series.days.length >= FORM_MIN_DAYS && diffDays(now, today) <= 1 ? ramp(series) : null,
+    // Nach dem letzten Lauf ist ungeklärt, ob Ruhetag oder fehlender Import; nur heute darf offen sein.
+    acuteChronic: series && diffDays(now, today) <= 1 ? acuteChronic(series) : null,
+    monotony: series && diffDays(now, today) <= 1 ? monotony(series) : null,
     weeks: weeklyVolume(acts, now),
     jump: volumeJump(weeklyVolume(acts, now)),
     weeklyGoal: derivedWeeklyGoal(weeklyVolume(acts, now)),

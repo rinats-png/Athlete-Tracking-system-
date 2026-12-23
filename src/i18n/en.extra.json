@@ -145,7 +145,7 @@
     "axesHint": "Share of personal best, not of a norm. Two athletes at 100 are both at their own peak — not equally strong.",
     "tests": "Shared tests",
     "coverage": "{{covered}} of {{selected}}",
-    "notMeasured": "not measured",
+    "noValue": "Measured, no comparison value", "notMeasured": "not measured",
     "rank": "Rank",
     "value": "Value",
     "date": "Measured on",
@@ -2700,7 +2700,7 @@
       },
       "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning.",
       "period": "Period",
-      "unrealistic_one": "{{count}} run looks like a measurement error and does not count for VDOT, prediction or records.", "unrealistic_other": "{{count}} runs look like measurement errors and do not count for VDOT, prediction or records.", "sourceNote": "All values are calculated from your imported sessions on this device.",
+      "unrealistic_one": "{{count}} run looks like a measurement error and does not count for VDOT, prediction or records.", "unrealistic_other": "{{count}} runs look like measurement errors and do not count for VDOT, prediction or records.", "tooOld": "The last imported run is over a year old; the analysis covers only the last 365 days.", "sourceNote": "All values are calculated from your imported sessions on this device.",
       "form": {
         "title": "Form curve",
         "sub": "Fitness and fatigue from your load",
@@ -2717,7 +2717,7 @@
         "fitness": "Fitness",
         "fatigue": "Fatigue",
         "ramp": "7-day change",
-        "asOf": "As of your last session on {{date}}. Nothing is calculated beyond that.", "tooShort": "Form appears after 28 days of history (KYDON’s own limit).",
+        "asOf": "As of your last session on {{date}}. Nothing is calculated beyond that.", "tooShort": "Form appears after 28 days of history (KYDON’s own limit).", "stale": "No run imported since {{date}}: load ratio, monotony and ramp are not calculated, because KYDON cannot tell a rest day from a missing import.",
         "note": "Form = fitness minus fatigue (Banister, 42 and 7 days). Load is duration times heart-rate fraction squared.",
         "estimated": "For {{n}} sessions without heart rate the load is estimated."
       },
@@ -2889,8 +2889,8 @@
       },
       "risk": {
         "title": "Load ratio",
-        "text": "Last 7 days against the 4 weeks before: {{ac}}. Monotony {{mono}}. Descriptive, not a traffic light.",
-        "textNoMono": "Last 7 days against the 4 weeks before: {{ac}}. Descriptive, not a traffic light."
+        "text": "Last 7 days against the 4 weeks before: {{ac}}. Monotony {{mono}}. Descriptive, not a traffic light. Runs only; days without an imported run count as run-free.",
+        "textNoMono": "Last 7 days against the 4 weeks before: {{ac}}. Descriptive, not a traffic light. Runs only; days without an imported run count as run-free."
       },
       "race": {
         "title": "Half marathon",

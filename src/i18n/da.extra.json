@@ -145,7 +145,7 @@
     "axesHint": "Andel af personlig rekord, ikke af en norm. To atleter på 100 er begge på deres eget toppunkt — ikke lige stærke.",
     "tests": "Fælles tests",
     "coverage": "{{covered}} af {{selected}}",
-    "notMeasured": "ikke målt",
+    "noValue": "Målt, uden sammenligningsværdi", "notMeasured": "ikke målt",
     "rank": "Placering",
     "value": "Værdi",
     "date": "Målt den",
@@ -2700,7 +2700,7 @@
       },
       "findingNote": "Et fund beskriver det, der træder tydeligst frem i dine data. Det erstatter hverken træning eller lægelig rådgivning. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON melder først et spring i mængden fra 30 km om ugen og mere end 30 % stigning. Derunder er der ingen advarsel.",
       "period": "Periode",
-      "unrealistic_one": "{{count}} løb ligner en målefejl og tæller ikke med i VDOT, prognose og rekorder.", "unrealistic_other": "{{count}} løb ligner målefejl og tæller ikke med i VDOT, prognose og rekorder.", "sourceNote": "Alle værdier beregnes ud fra dine importerede pas på denne enhed.",
+      "unrealistic_one": "{{count}} løb ligner en målefejl og tæller ikke med i VDOT, prognose og rekorder.", "unrealistic_other": "{{count}} løb ligner målefejl og tæller ikke med i VDOT, prognose og rekorder.", "tooOld": "Det seneste importerede løb er over et år gammelt; analysen dækker kun de seneste 365 dage.", "sourceNote": "Alle værdier beregnes ud fra dine importerede pas på denne enhed.",
       "form": {
         "title": "Formkurve",
         "sub": "Kondition og træthed ud fra din belastning",
@@ -2717,7 +2717,7 @@
         "fitness": "Kondition",
         "fatigue": "Træthed",
         "ramp": "Ændring 7 dage",
-        "asOf": "Status: seneste pas {{date}}. Der regnes ikke videre derefter.", "tooShort": "Formen vises efter 28 dages forløb (KYDONs egen grænse).",
+        "asOf": "Status: seneste pas {{date}}. Der regnes ikke videre derefter.", "tooShort": "Formen vises efter 28 dages forløb (KYDONs egen grænse).", "stale": "Intet løb importeret siden {{date}}: belastningsforhold, monotoni og stigning beregnes ikke, fordi KYDON ikke kan skelne en hviledag fra en manglende import.",
         "note": "Form = kondition minus træthed (Banister, 42 og 7 dage). Belastning er varighed gange pulsandel i anden.",
         "estimated": "For {{n}} pas uden puls er belastningen anslået."
       },
@@ -2889,8 +2889,8 @@
       },
       "risk": {
         "title": "Belastningsforhold",
-        "text": "Seneste 7 dage mod de 4 uger før: {{ac}}. Ensformighed {{mono}}. Beskrivende, ikke et trafiklys.",
-        "textNoMono": "De sidste 7 dage mod de 4 uger før: {{ac}}. Beskrivende, ikke et trafiklys."
+        "text": "Seneste 7 dage mod de 4 uger før: {{ac}}. Ensformighed {{mono}}. Beskrivende, ikke et trafiklys. Kun løb; dage uden importeret løb tæller som løbefri.",
+        "textNoMono": "De sidste 7 dage mod de 4 uger før: {{ac}}. Beskrivende, ikke et trafiklys. Kun løb; dage uden importeret løb tæller som løbefri."
       },
       "race": {
         "title": "Halvmaraton",

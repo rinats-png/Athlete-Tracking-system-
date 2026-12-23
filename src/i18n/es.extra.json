@@ -145,7 +145,7 @@
     "axesHint": "Proporción de la mejor marca personal, no de una norma. Dos atletas en 100 están ambos en su propio máximo — no son igual de fuertes.",
     "tests": "Tests compartidos",
     "coverage": "{{covered}} de {{selected}}",
-    "notMeasured": "sin medir",
+    "noValue": "Medido, sin valor de comparación", "notMeasured": "sin medir",
     "rank": "Puesto",
     "value": "Valor",
     "date": "Medido el",
@@ -2700,7 +2700,7 @@
       },
       "findingNote": "Un hallazgo describe lo que más destaca en tus datos. No sustituye ni el entrenamiento ni el consejo médico. Regla de KYDON, sin revisión científica: KYDON solo señala un salto de volumen a partir de 30 km semanales y un aumento de más del 30 %. Por debajo no hay aviso.",
       "period": "Periodo",
-      "unrealistic_one": "{{count}} carrera parece un error de medición y no cuenta para VDOT, pronóstico ni récords.", "unrealistic_other": "{{count}} carreras parecen errores de medición y no cuentan para VDOT, pronóstico ni récords.", "sourceNote": "Todos los valores se calculan con tus sesiones importadas en este dispositivo.",
+      "unrealistic_one": "{{count}} carrera parece un error de medición y no cuenta para VDOT, pronóstico ni récords.", "unrealistic_other": "{{count}} carreras parecen errores de medición y no cuentan para VDOT, pronóstico ni récords.", "tooOld": "La última carrera importada tiene más de un año; el análisis solo abarca los últimos 365 días.", "sourceNote": "Todos los valores se calculan con tus sesiones importadas en este dispositivo.",
       "form": {
         "title": "Curva de forma",
         "sub": "Fitness y fatiga a partir de tu carga",
@@ -2717,7 +2717,7 @@
         "fitness": "Fitness",
         "fatigue": "Fatiga",
         "ramp": "Cambio 7 días",
-        "asOf": "Situación en tu última sesión, {{date}}. No se calcula más allá.", "tooShort": "La forma aparece tras 28 días de historial (límite propio de KYDON).",
+        "asOf": "Situación en tu última sesión, {{date}}. No se calcula más allá.", "tooShort": "La forma aparece tras 28 días de historial (límite propio de KYDON).", "stale": "No se ha importado ninguna carrera desde el {{date}}: no se calculan la relación de carga, la monotonía ni el incremento, porque KYDON no puede distinguir un día de descanso de una importación que falta.",
         "note": "Forma = fitness menos fatiga (Banister, 42 y 7 días). La carga es la duración por la fracción de frecuencia cardiaca al cuadrado.",
         "estimated": "En {{n}} sesiones sin frecuencia cardiaca la carga es una estimación."
       },
@@ -2889,8 +2889,8 @@
       },
       "risk": {
         "title": "Relación de carga",
-        "text": "Últimos 7 días frente a las 4 semanas anteriores: {{ac}}. Monotonía {{mono}}. Descriptivo, no un semáforo.",
-        "textNoMono": "Últimos 7 días frente a las 4 semanas anteriores: {{ac}}. Descriptivo, no es un semáforo."
+        "text": "Últimos 7 días frente a las 4 semanas anteriores: {{ac}}. Monotonía {{mono}}. Descriptivo, no un semáforo. Solo carreras; los días sin carrera importada cuentan como sin correr.",
+        "textNoMono": "Últimos 7 días frente a las 4 semanas anteriores: {{ac}}. Descriptivo, no es un semáforo. Solo carreras; los días sin carrera importada cuentan como sin correr."
       },
       "race": {
         "title": "Media maratón",

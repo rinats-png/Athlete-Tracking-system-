@@ -57,3 +57,17 @@ test('G3: jeder Registereintrag hat Texte in allen sieben Sprachen', () => {
   const de = JSON.parse(readFileSync('src/i18n/de.extra.json', 'utf8')).formulaText
   for (const f of FORMULA_REGISTRY) expect(de[f.metricKey]?.note ?? f.note, f.metricKey).toBe(f.note)
 })
+
+const serie = (bis: string, n: number) => Array.from({ length: n }, (_, i) => lauf(new Date(Date.parse(bis) - i * 86_400_000).toISOString().slice(0, 10), 10000, 3000))
+
+test('H2: nach ungeklärten Tagen kein Belastungsverhältnis, gestern zählt noch', () => {
+  const frisch = computeRunMetrics(serie('2026-12-22', 60), { now: '2026-12-23' })!
+  expect(frisch.acuteChronic).not.toBeNull()
+  const alt = computeRunMetrics(serie('2026-12-18', 60), { now: '2026-12-23' })!
+  expect([alt.acuteChronic, alt.monotony, alt.ramp]).toEqual([null, null, null])
+})
+
+test('H2: ein verworfener Lauf zählt auch nicht für Woche, Höhenmeter und Start', () => {
+  const m = computeRunMetrics([lauf('2026-12-01', 5000, 1500), { ...lauf('2026-12-02', 60000, 4980), hour: 4, elevM: 900 }], { now: '2026-12-23' })!
+  expect([m.records.biggestWeek!.km, m.records.mostElevation, m.records.earliestHour!.hour]).toEqual([5, null, 9])
+})

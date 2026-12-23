@@ -145,7 +145,7 @@
     "axesHint": "Aandeel van het persoonlijk record, niet van een norm. Twee atleten op 100 zitten beiden op hun eigen top — niet even sterk.",
     "tests": "Gedeelde tests",
     "coverage": "{{covered}} van {{selected}}",
-    "notMeasured": "niet gemeten",
+    "noValue": "Gemeten, zonder vergelijkingswaarde", "notMeasured": "niet gemeten",
     "rank": "Rang",
     "value": "Waarde",
     "date": "Gemeten op",
@@ -2700,7 +2700,7 @@
       },
       "findingNote": "Een bevinding beschrijft wat het sterkst opvalt in je gegevens. Ze vervangt noch training noch medisch advies. KYDON-regel, niet wetenschappelijk getoetst: KYDON meldt een sprong in omvang pas vanaf 30 km per week en meer dan 30 % toename. Daaronder is er geen waarschuwing.",
       "period": "Periode",
-      "unrealistic_one": "{{count}} loop lijkt een meetfout en telt niet mee voor VDOT, prognose en records.", "unrealistic_other": "{{count}} lopen lijken meetfouten en tellen niet mee voor VDOT, prognose en records.", "sourceNote": "Alle waarden worden berekend uit je geïmporteerde sessies op dit apparaat.",
+      "unrealistic_one": "{{count}} loop lijkt een meetfout en telt niet mee voor VDOT, prognose en records.", "unrealistic_other": "{{count}} lopen lijken meetfouten en tellen niet mee voor VDOT, prognose en records.", "tooOld": "De laatst geïmporteerde loop is meer dan een jaar oud; de analyse omvat alleen de laatste 365 dagen.", "sourceNote": "Alle waarden worden berekend uit je geïmporteerde sessies op dit apparaat.",
       "form": {
         "title": "Vormcurve",
         "sub": "Fitheid en vermoeidheid uit je belasting",
@@ -2717,7 +2717,7 @@
         "fitness": "Fitheid",
         "fatigue": "Vermoeidheid",
         "ramp": "Verschil 7 dagen",
-        "asOf": "Stand bij je laatste training op {{date}}. Daarna wordt niet verder gerekend.", "tooShort": "De vorm verschijnt na 28 dagen geschiedenis (eigen grens van KYDON).",
+        "asOf": "Stand bij je laatste training op {{date}}. Daarna wordt niet verder gerekend.", "tooShort": "De vorm verschijnt na 28 dagen geschiedenis (eigen grens van KYDON).", "stale": "Sinds {{date}} is er geen loop geïmporteerd: belastingsverhouding, monotonie en toename worden niet berekend, omdat KYDON een rustdag niet van een ontbrekende import kan onderscheiden.",
         "note": "Vorm = fitheid min vermoeidheid (Banister, 42 en 7 dagen). Belasting is duur maal hartslagfractie in het kwadraat.",
         "estimated": "Bij {{n}} sessies zonder hartslag is de belasting geschat."
       },
@@ -2889,8 +2889,8 @@
       },
       "risk": {
         "title": "Belastingsverhouding",
-        "text": "Laatste 7 dagen tegenover de 4 weken ervoor: {{ac}}. Eentonigheid {{mono}}. Beschrijvend, geen stoplicht.",
-        "textNoMono": "Laatste 7 dagen tegenover de 4 weken ervoor: {{ac}}. Beschrijvend, geen stoplicht."
+        "text": "Laatste 7 dagen tegenover de 4 weken ervoor: {{ac}}. Eentonigheid {{mono}}. Beschrijvend, geen stoplicht. Alleen lopen; dagen zonder geïmporteerde loop tellen als loopvrij.",
+        "textNoMono": "Laatste 7 dagen tegenover de 4 weken ervoor: {{ac}}. Beschrijvend, geen stoplicht. Alleen lopen; dagen zonder geïmporteerde loop tellen als loopvrij."
       },
       "race": {
         "title": "Halve marathon",

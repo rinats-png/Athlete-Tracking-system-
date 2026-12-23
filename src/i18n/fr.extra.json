@@ -145,7 +145,7 @@
     "axesHint": "Part du record personnel, pas d'une norme. Deux athlètes à 100 sont chacun à leur propre sommet — pas également forts.",
     "tests": "Tests communs",
     "coverage": "{{covered}} sur {{selected}}",
-    "notMeasured": "non mesuré",
+    "noValue": "Mesuré, sans valeur de comparaison", "notMeasured": "non mesuré",
     "rank": "Rang",
     "value": "Valeur",
     "date": "Mesuré le",
@@ -2700,7 +2700,7 @@
       },
       "findingNote": "Un constat décrit ce qui ressort le plus de tes données. Il ne remplace ni l'entraînement ni un avis médical. Règle KYDON, non vérifiée scientifiquement : KYDON ne signale un bond de volume qu’à partir de 30 km par semaine et plus de 30 % d’augmentation. En dessous, aucune alerte.",
       "period": "Période",
-      "unrealistic_one": "{{count}} course ressemble à une erreur de mesure et ne compte pas pour le VDOT, la prévision ni les records.", "unrealistic_other": "{{count}} courses ressemblent à des erreurs de mesure et ne comptent pas pour le VDOT, la prévision ni les records.", "sourceNote": "Toutes les valeurs sont calculées à partir de tes séances importées, sur cet appareil.",
+      "unrealistic_one": "{{count}} course ressemble à une erreur de mesure et ne compte pas pour le VDOT, la prévision ni les records.", "unrealistic_other": "{{count}} courses ressemblent à des erreurs de mesure et ne comptent pas pour le VDOT, la prévision ni les records.", "tooOld": "La dernière course importée date de plus d’un an ; l’analyse ne couvre que les 365 derniers jours.", "sourceNote": "Toutes les valeurs sont calculées à partir de tes séances importées, sur cet appareil.",
       "form": {
         "title": "Courbe de forme",
         "sub": "Fitness et fatigue à partir de ta charge",
@@ -2717,7 +2717,7 @@
         "fitness": "Fitness",
         "fatigue": "Fatigue",
         "ramp": "Variation 7 jours",
-        "asOf": "État à ta dernière séance, le {{date}}. Rien n’est calculé au-delà.", "tooShort": "La forme apparaît après 28 jours d’historique (limite propre à KYDON).",
+        "asOf": "État à ta dernière séance, le {{date}}. Rien n’est calculé au-delà.", "tooShort": "La forme apparaît après 28 jours d’historique (limite propre à KYDON).", "stale": "Aucune course importée depuis le {{date}} : le rapport de charge, la monotonie et la progression ne sont pas calculés, car KYDON ne peut pas distinguer un jour de repos d’un import manquant.",
         "note": "Forme = fitness moins fatigue (Banister, 42 et 7 jours). La charge est la durée multipliée par la fraction de fréquence cardiaque au carré.",
         "estimated": "Pour {{n}} séances sans fréquence cardiaque, la charge est estimée."
       },
@@ -2889,8 +2889,8 @@
       },
       "risk": {
         "title": "Rapport de charge",
-        "text": "7 derniers jours contre les 4 semaines précédentes : {{ac}}. Monotonie {{mono}}. Descriptif, pas un feu tricolore.",
-        "textNoMono": "7 derniers jours par rapport aux 4 semaines précédentes : {{ac}}. Descriptif, pas un feu tricolore."
+        "text": "7 derniers jours contre les 4 semaines précédentes : {{ac}}. Monotonie {{mono}}. Descriptif, pas un feu tricolore. Courses uniquement ; les jours sans course importée comptent comme sans course.",
+        "textNoMono": "7 derniers jours par rapport aux 4 semaines précédentes : {{ac}}. Descriptif, pas un feu tricolore. Courses uniquement ; les jours sans course importée comptent comme sans course."
       },
       "race": {
         "title": "Semi-marathon",
