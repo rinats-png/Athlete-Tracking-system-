@@ -196,7 +196,7 @@ Alle elf Schlüssel haben in acht Sprachen Formel und Einschränkung; die Zahlen
 
 ## Teil D: Nachprüfung von 9b6823da
 
-Der Nachtrag hält fest, was seit `6cb48e28` erledigt ist. B6 (Punktwerte Rad und Schwimmen) ist bewusst nicht gebaut und bleibt offen, bis der Betreiber entschieden hat.
+Der Nachtrag hält fest, was seit `6cb48e28` erledigt ist. B6 kam mit `fee3e0d9` nach, siehe unten.
 
 ### Stand der Hindernisse
 
@@ -263,8 +263,109 @@ Klein: Wer nach früheren Einheiten 28 vollständige Ruhetage hat, liest im Cock
 | peak_power_w | ja für neue Messungen | **nein** (D1) |
 | fuel_carbs_g_per_kg | ja | **nein** (D2) |
 | run_vdot | **nein** (D3) | ja |
-| bike_threshold_score, swim_technique_score | offen (B6) | ja |
+| bike_threshold_score, swim_technique_score | ausgeblendet; **nein** wegen D4 | **nein** (D5) |
 
-## Paket 2: Auswahl
+### B6 in fee3e0d9: Punktwerte Rad und Schwimmen ausgeblendet
 
-Die nächsten zehn noch unbearbeiteten Schlüssel in Registerreihenfolge: `run_race_riegel`, `run_form_banister`, `run_load`, `run_threshold_hr`, `run_pace_same_hr`, `run_intensity_rules`, `fuel_load_level`, `intra_carbs_g_per_h`, `sweat_rate_l_per_h`, `hrv_rmssd_ms`.
+Geprüft mit einem alten Bestand bei 320 px: 37 Seiten je für Schwimmen, Triathlon und Laufen, 12 Seiten in der Trainerrolle, dazu der CSV-Export.
+
+| Frage | Ergebnis |
+|---|---|
+| Zahl noch sichtbar? | nein, auf keiner Seite; auch nicht im CSV |
+| Name noch sichtbar? | ja, am Ergebnis: «Technikwert Schwimmen: Keine zuverlässige Bewertung möglich», ebenso «Schwellenwert Rad». Der Schwimmwert bleibt ausserdem Name einer Achse |
+| Schwimmachse mit 0 oder Ersatz? | nein, sie bleibt leer |
+| Radachse | rechnet wie bisher mit Watt je kg, nicht mit dem Punktwert |
+| Rohwerte (FTP, Zuglänge, Tempo) | vollständig; Werte, Kennzahlen und Ergebnis im Bestand nach dem Durchgang gleich |
+| Alter Bestand | öffnet ohne Fehler |
+| Rücknahme | derselbe Bestand zeigt im Bau davor wieder 66,14 und 35,28 |
+| Fragen an KYDON | alle sieben Fragen geöffnet, keine nennt die Werte |
+
+**D4. Alter Punktwert überlebt die Korrektur.** Wer an einem Schwimmtest die Zuglänge löscht und speichert, behält den alten Punktwert (59,259) im Bestand. `carryRetiredMetrics` vergleicht nur Last, Wiederholungen, Gewicht und Geschlecht. Folge heute: der Hinweis «Keine zuverlässige Bewertung» ohne Grundlage und eine falsche Zahl im Datenexport. Folge bei einer Rücknahme: Die falsche Zahl wird wieder angezeigt. Die zwei Punktwerte werden weiter gerechnet und müssen gar nicht mitgenommen werden.
+
+**D5. Die gemessene Schwimmachse heisst «nicht gemessen».** Trainervergleich: «Technikwert Schwimmen: nicht gemessen». Gruppenbericht: «0 von 2 – Für diese Achse liegt in der Gruppe keine Messung vor». Beide Athleten hatten je zwei Messungen. Der Vergleich zeigte vor der Änderung einen Wert. Auch die Analyse führt die Achse unter «Noch nicht gemessen», das war schon vorher so. Kein weiterer Test kann die Achse füllen. Für die Laufökonomie gibt es dafür schon den Satz «Dafür hat KYDON noch keinen Messwert».
+
+**Griffwert und Laufökonomie.** Kein Test speichert sie, und in der Geschichte des Codes habe ich keine Stelle gefunden, die sie je gespeichert hat. Es gibt also keine Zahl auf einem Bildschirm. Zwei Einschränkungen:
+- «Laufökonomie (Näherung)» steht als leere Achse auf Übersicht, Leistungsprofil, Analyse und Einseiter.
+- Legt man die Schlüssel künstlich in einen Bestand, führt der Bericht beide Formeln auf. `usedFormulas` prüft `NOT_COMPUTED` nicht.
+
+## Teil E: Paket 2 vorab, Stand fee3e0d9
+
+Schlüssel: `run_race_riegel`, `run_form_banister`, `run_load`, `run_threshold_hr`, `run_pace_same_hr`, `run_intensity_rules`, `fuel_load_level`, `intra_carbs_g_per_h`, `sweat_rate_l_per_h`, `hrv_rmssd_ms`.
+
+### Quellen
+
+V = Volltext gelesen, A = nur Abstract, Z = über eine andere gelesene Arbeit. Angaben zu PubMed-Arbeiten stammen aus PubMed bzw. PubMed Central.
+
+| Schlüssel | Gelesen | Ergebnis |
+|---|---|---|
+| run_race_riegel | Drake 2022 (Tabelle 1 und Formel gelesen, [DOI](https://doi.org/10.1101/2022.08.31.506028)); Vickers & Vertosick 2016 (V, [DOI](https://doi.org/10.1186/s13102-016-0052-y)); Riegel 1981 (Z) | Exponenten stimmen auf alle Stellen |
+| run_form_banister | Hellard 2006 (A, [DOI](https://doi.org/10.1080/02640410500244697)); Banister 1975 nicht gelesen | Aussage über weite Vertrauensbereiche stimmt: 38 (17–59) und 19 (6–32) Tage |
+| intra_carbs_g_per_h | Jeukendrup 2014 (V, Abbildung 1 nicht sichtbar, [DOI](https://doi.org/10.1007/s40279-014-0148-z)); Vitale & Getzin 2019 (Auszüge aus dem Volltext, PMC6628334); Thomas 2016 (A, Z) | Spannen vereinbar |
+| fuel_load_level | Vitale & Getzin 2019 (Auszüge); Thomas 2016 (A, Z) | 1 h moderat, 1–3 h, 4–5 h stimmen; Minutengrenzen richtig als eigene Festlegung geführt |
+| sweat_rate_l_per_h | Sawka 2007 (A, [DOI](https://doi.org/10.1249/mss.0b013e31802ca597)); Baker 2017 (Auszüge aus dem Volltext, PMC5371639) | Formel stimmt bis auf den Urin |
+| hrv_rmssd_ms | Shaffer & Ginsberg 2017 (Auszüge aus dem Volltext, PMC5624990); Esco & Flatt 2014 (A, PMC4126289); Plews 2013 (A, [DOI](https://doi.org/10.1007/s40279-013-0071-8)); Task Force 1996 nicht gelesen | Formel stimmt; 60 s nur für die logarithmierte Fassung bei Collegesportlern geprüft |
+| übrige | keine Quelle im Register | richtig als vorläufig geführt |
+
+Drake 2022 gibt auch die VDOT-Gleichungen mit allen Beiwerten wieder. Damit ist die Formel von `run_vdot` (Paket 1) an einer gelesenen Quelle bestätigt.
+
+### Referenzrechnung
+
+| Fall | App | Von Hand |
+|---|---|---|
+| 10 km 40:00 auf Marathon, Mann 39 / Mann 40 / Frau 45 / ohne Angabe | 3:08:39 / 3:02:18 / 3:10:09 / 3:04:00 | gleich |
+| Last 1 h, Puls 160 und 150, Schwelle 160, Ruhe 50 | 100 und 82,64 | gleich |
+| Last 1 h Lauf ohne Puls | 56,25, als geschätzt markiert | gleich |
+| Schwelle: 12 km mit 171, 15 km mit 171 | 168 und 171 | gleich |
+| Schweissrate 70 auf 69 kg, 500 ml, 1 h | 1,5 l/h; ohne Trinkmenge kein Wert | gleich |
+| RMSSD 800, 810, 790, 805 | 15,55 | gleich |
+| Kohlenhydrate 44 / 45 / 75 / 150 / 151 min | keine / klein / 30–60 / 30–60 / 30–90 | wie Register |
+
+### Hindernisse
+
+«bekannt» heisst: Ein Prüffall des Projekts führt den Mangel schon als erwarteten Fehler.
+
+**E1. Marathonprognose zu schnell (`run_race_riegel`).** Vickers & Vertosick (2016) prüften die Formel an Freizeitläufern: bis zum Halbmarathon brauchbar, beim Marathon für etwa die Hälfte mindestens 10 Minuten zu schnell. Die App zeigt aus einem 10-km-Lauf eine Marathonspanne von 4 Minuten (3:04:38–3:08:39) und ordnet ein Ziel von 3:06 als realistisch ein. Weder Register noch Bildschirm sagen das.
+
+**E2. Spanne aus zwei verschiedenen Läufen (`run_race_riegel`, bekannt: C-25).** Der Bildschirm sagt «aus deinem stärksten Lauf». Das Riegel-Ende stammt aber aus dem längsten Rennen der zwölf Monate.
+
+**E3. «Heute» ist der Tag der letzten Einheit (`run_form_banister`, `run_vdot`).** Ein Lauf vom 3. Dezember heisst am 23. Dezember «10 Tage alt», weil die letzte Einheit am 13. war. Nach 30 Tagen Pause steht die Form auf 0, «balanced»; bis heute gerechnet wären es +33, «very_fresh». Der Bildschirm nennt den Stichtag nicht.
+
+**E4. Form ab dem ersten Lauf (`run_form_banister`).** Eine einzige Einheit ergibt Fitness 70,9, Ermüdung 70,9, Form 0, «balanced». Der Startwert ist die Last selbst, eine Mindestdauer gibt es nicht.
+
+**E5. Schwellenpuls ohne Verfallsdatum (`run_threshold_hr`).** Ein fast fünf Jahre alter Lauf bestimmt Zonen und Last, wenn er der stärkste war. Der VDOT gilt nur 150 Tage. Das Register nennt keine Frist, der Bildschirm nur das Datum.
+
+**E6. Zonen über 365 Tage, Text sagt 12 Wochen (`run_intensity_rules`, bekannt: C-32).** In acht Sprachen. Ein Lauf vor 300 Tagen zählt mit.
+
+**E7. Pausen werden nicht ausgenommen (`run_pace_same_hr`).** Der Bildschirm sagt in acht Sprachen, Läufe mit Pausen seien ausgenommen. Zwölf Läufe mit je einer Stunde Pause blieben alle im Vergleich. Ausgenommen werden dagegen kurze und lange Läufe, Rennen und Läufe ohne Puls, was der Text nicht sagt.
+
+**E8. Check-in am Morgen senkt die Tagesspanne (`fuel_load_level`).** Sechs Tage mit je 100 Minuten: Stufe hoch, 420–700 g. Mit einem Check-in von heute ohne Einheit: Stufe moderat, 350–490 g. Der laufende Tag zählt als Ruhetag. Bei den Lastvergleichen ist das schon anders gelöst.
+
+**E9. Ein falscher erster Schlag verwirft die ganze HRV-Messung (`hrv_rmssd_ms`, bekannt: C-14).** Erster Abstand 400 oder 1500 ms, danach 110 saubere Schläge: 99,1 % verworfen, Meldung «Zu wenig verwertbare Schläge». Es entsteht kein falscher Wert, aber eine falsche Begründung.
+
+### Kleineres
+
+- `sweat_rate_l_per_h`: Baker zieht den Urin ab; ohne Abzug lag die Schweissmenge dort 16 bis 37 % zu hoch. Die App nennt die Lücke, aber nicht die Richtung. Als Quelle der Formel passt Baker besser als Sawka. Unter etwa 30 Minuten entscheidet die Auflösung der Waage: 0,1 kg in 10 Minuten ergibt 0,6 l/h.
+- `intra_carbs_g_per_h`: Die Spanne gilt in der App auch für Krafteinheiten; 90 Minuten mit 20 g gelten als «unter der Spanne». Jeukendrup leitet sie vor allem aus Lauf- und Radstudien ab und will sie bei geringer Intensität senken. Beides fehlt im Register.
+- `run_race_riegel`: Am 40. Geburtstag wird die Marathonprognose eines Mannes um gut 6 Minuten schneller. Folge der Gruppen, sollte dabeistehen.
+- `run_load`: Eine Einheit ohne jede Zeitangabe zählt als Last 0 und gilt nicht als geschätzt, sobald ein Puls vorliegt.
+- Zu den zehn Schlüsseln fehlen übersetzte Registertexte.
+
+### Urteil je Schlüssel
+
+| Schlüssel | Rechnung | Text |
+|---|---|---|
+| run_race_riegel | ja | **nein** (E1, E2) |
+| run_form_banister | **nein** (E3, E4) | **nein** (E3) |
+| run_load | ja | ja |
+| run_threshold_hr | **nein** (E5) | **nein** (E5) |
+| run_pace_same_hr | ja | **nein** (E7) |
+| run_intensity_rules | **nein** (E6) | **nein** (E6) |
+| fuel_load_level | **nein** (E8) | ja |
+| intra_carbs_g_per_h | ja | ja, mit Ergänzung |
+| sweat_rate_l_per_h | ja | ja, mit Ergänzung |
+| hrv_rmssd_ms | **nein** (E9) | ja |
+
+### Läufe und Nichtgeprüftes
+
+- Auf `fee3e0d9`: Typprüfung ohne Fehler; 20 Prüfdateien, 625 Fälle wie erwartet, darunter 15 als bekannter Mangel geführte. Auf `9b6823da`: Sprachprüfung für sieben Sprachen ohne Fehler (die Sprachdateien sind seither unverändert).
+- Paket 2 habe ich in der Rechnung und auf dem Laufbildschirm (Deutsch) geprüft. Nicht am Bildschirm: die Hinweise E4, E5, E7 bis E9, die HRV-Messung mit echtem Gurt und die übrigen sieben Sprachen ausser den genannten Sätzen.
