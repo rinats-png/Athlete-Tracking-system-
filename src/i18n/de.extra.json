@@ -1871,7 +1871,7 @@
       "benchmark_gap": {
         "title": "{{subject}}: Entwicklungsmöglichkeit",
         "body": "Grundlage: $t(staerken.grundlage.{{grundlage}}). Ein Befund aus deinen Messungen, kein Trainingsplan.",
-        "title_entwicklung": "{{test}}: Miss noch einmal.",
+        "title_entwicklung": "{{subject}}: Miss noch einmal.",
         "body_entwicklung": "Aus einer einzelnen Messung folgt nur: noch einmal messen."
       },
       "performance_pr": {
@@ -7066,7 +7066,7 @@
       "deepen_axis": "{{dimension}} beruht auf einer einzigen Messung. Ein zweiter Wert zeigt, ob der erste die Regel oder der Ausreisser war.",
       "improve_data_quality": "{{count}} von {{total}} Messungen sind nur mit Vorbehalt lesbar — meist fehlt Körpergewicht oder der Test war vielleicht nicht ausbelastet.",
       "address_limiter": "{{test}}: Entwicklungsmöglichkeit. Grundlage: $t(staerken.grundlage.{{grundlage}}). KYDON misst und ordnet ein; welche Schlüsse du fürs Training ziehst, entscheidest du oder dein Trainer.",
-      "address_limiter_entwicklung": "{{test}}: gesunken gegenüber früheren Messungen. Wiederhole die Messung, bevor du etwas daraus ableitest.",
+      "address_limiter_entwicklung": "{{test}}: schlechter als in früheren Messungen. Wiederhole die Messung, bevor du etwas daraus ableitest.",
       "measure_missing_axis_unvalued": "{{dimension}}: gemessen, aber ohne Wert. Den Grund zeigt der Verlauf."
     }
   },
@@ -7896,8 +7896,8 @@
       "vergleich": "Vergleich mit einer Gruppe",
       "anforderung": "Anforderung der Disziplin (Festlegung von KYDON)"
     },
-    "gestiegen": "Gestiegen, mehr als der Messfehler.",
-    "gesunken": "Gesunken, mehr als der Messfehler.",
+    "gestiegen": "Besser geworden, mehr als der Messfehler.",
+    "gesunken": "Schlechter geworden, mehr als der Messfehler.",
     "zielErreicht": "Eigenes Ziel {{goal}} erreicht (zuletzt {{current}}).",
     "zielOffen": "Noch {{rest}} bis zum Ziel {{goal}}.",
     "knapp": "Knapp: innerhalb der Messschwankung.",
@@ -7927,7 +7927,7 @@
     "verlauf": "Verlauf ohne Befund",
     "ohneDisziplin": "Ohne gewählte Disziplin prüft KYDON keine Anforderungen.",
     "kurz": {
-      "entwicklung": "gesunken",
+      "entwicklung": "schlechter",
       "ziel": "Ziel offen",
       "vergleich": "Lage"
     },

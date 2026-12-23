@@ -32,6 +32,8 @@ export function AussageZeile({ aussage }: { aussage: Aussage }) {
       {aussage.grundlage === 'vergleich' && (
         <>
           <p className="text-[12px] text-ink-muted">{centerLine(aussage.vergleich.comparison, t, locale)}</p>
+          {/* Die Lage in einer Gruppe steht nie ohne ihre Quelle da. */}
+          <p className="text-[12px] text-ink-muted [overflow-wrap:anywhere]">{t('result.source', { study: aussage.vergleich.comparison.entry.source.study })}</p>
           <DeviationNote entry={aussage.vergleich.comparison.entry} />
         </>
       )}
@@ -69,7 +71,9 @@ function befund(a: Aussage, t: TFunction, locale: ReturnType<typeof useLocale>):
   if (a.grundlage === 'ziel') {
     const { goal, remaining, reached, current } = a.progress
     const value = (v: number) => formatGoalValue(a.testSlug, v, goal, locale)
-    const text = reached ? t('staerken.zielErreicht', { goal: value(goal), current: value(current) }) : t('staerken.zielOffen', { rest: formatGoalValue(a.testSlug, remaining, remaining, locale), goal: value(goal) })
+    const text = reached ? t('staerken.zielErreicht', { goal: value(goal), current: value(current) })
+      // Ein Rest, der gerundet null ist, heisst «fast», nicht «noch 0».
+      : remaining === 0 ? t('outlook.goal.almost') : t('staerken.zielOffen', { rest: formatGoalValue(a.testSlug, remaining, remaining, locale), goal: value(goal) })
     // Einheiten wie «Wdh.» enden selbst auf einen Punkt.
     return (a.knapp ? `${text} ${t('staerken.knapp')}` : text).replaceAll('..', '.')
   }

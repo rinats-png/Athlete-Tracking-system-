@@ -1871,7 +1871,7 @@
       "benchmark_gap": {
         "title": "{{subject}} : axe de progrès",
         "body": "Base : $t(staerken.grundlage.{{grundlage}}). Un constat tiré de tes mesures, pas un plan d’entraînement.",
-        "title_entwicklung": "{{test}}: Mesure à nouveau.",
+        "title_entwicklung": "{{subject}}: Mesure à nouveau.",
         "body_entwicklung": "D’une seule mesure il ne découle qu’une chose : mesurer à nouveau."
       },
       "performance_pr": {
@@ -7066,7 +7066,7 @@
       "deepen_axis": "{{dimension}} repose sur une seule mesure. Une deuxième valeur montre si la première était la règle ou l'exception.",
       "improve_data_quality": "{{count}} mesures sur {{total}} ne se lisent que sous réserve — en général le poids de corps manque ou le test n'a peut-être pas été mené au maximum.",
       "address_limiter": "{{test}} : axe de progrès. Base : $t(staerken.grundlage.{{grundlage}}). KYDON mesure et situe ; les conclusions pour l’entraînement reviennent à toi ou à ton entraîneur.",
-      "address_limiter_entwicklung": "{{test}} : inférieur aux mesures précédentes. Refais la mesure avant d’en tirer des conclusions.",
+      "address_limiter_entwicklung": "{{test}} : en retrait par rapport aux mesures précédentes. Refais la mesure avant d’en tirer des conclusions.",
       "measure_missing_axis_unvalued": "{{dimension}} : mesuré, mais sans valeur. L’historique en donne la raison."
     }
   },
@@ -7896,8 +7896,8 @@
       "vergleich": "Comparaison avec un groupe",
       "anforderung": "Exigence de la discipline (fixée par KYDON)"
     },
-    "gestiegen": "En hausse, au-delà de l’erreur de mesure.",
-    "gesunken": "En baisse, au-delà de l’erreur de mesure.",
+    "gestiegen": "En progrès, au-delà de l’erreur de mesure.",
+    "gesunken": "En retrait, au-delà de l’erreur de mesure.",
     "zielErreicht": "Objectif personnel {{goal}} atteint (dernier {{current}}).",
     "zielOffen": "Il reste {{rest}} jusqu’à l’objectif {{goal}}.",
     "knapp": "De justesse : dans la variation de mesure.",
@@ -7927,7 +7927,7 @@
     "verlauf": "Évolution sans constat",
     "ohneDisziplin": "Sans discipline choisie, KYDON ne vérifie aucune exigence.",
     "kurz": {
-      "entwicklung": "en baisse",
+      "entwicklung": "en retrait",
       "ziel": "objectif ouvert",
       "vergleich": "position"
     },

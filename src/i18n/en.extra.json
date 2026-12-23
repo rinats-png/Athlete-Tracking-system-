@@ -1871,7 +1871,7 @@
       "benchmark_gap": {
         "title": "{{subject}}: area to develop",
         "body": "Basis: $t(staerken.grundlage.{{grundlage}}). A finding from your measurements, not a training plan.",
-        "title_entwicklung": "{{test}}: Measure again.",
+        "title_entwicklung": "{{subject}}: Measure again.",
         "body_entwicklung": "A single measurement only tells you to measure again."
       },
       "performance_pr": {
@@ -7066,7 +7066,7 @@
       "deepen_axis": "{{dimension}} rests on a single measurement. A second value shows whether the first was the rule or the outlier.",
       "improve_data_quality": "{{count}} of {{total}} measurements read only with caveats — usually body weight is missing or the test was possibly not taken to maximum.",
       "address_limiter": "{{test}}: area to develop. Basis: $t(staerken.grundlage.{{grundlage}}). KYDON measures and classifies; what you make of it in training is up to you or your coach.",
-      "address_limiter_entwicklung": "{{test}}: lower than earlier measurements. Repeat the measurement before drawing conclusions.",
+      "address_limiter_entwicklung": "{{test}}: worse than in earlier measurements. Repeat the measurement before drawing conclusions.",
       "measure_missing_axis_unvalued": "{{dimension}}: measured, but no value. The history shows why."
     }
   },
@@ -7896,8 +7896,8 @@
       "vergleich": "Comparison with a group",
       "anforderung": "Discipline requirement (set by KYDON)"
     },
-    "gestiegen": "Up by more than the measurement error.",
-    "gesunken": "Down by more than the measurement error.",
+    "gestiegen": "Better, by more than the measurement error.",
+    "gesunken": "Worse, by more than the measurement error.",
     "zielErreicht": "Own goal {{goal}} reached (latest {{current}}).",
     "zielOffen": "{{rest}} left to the goal of {{goal}}.",
     "knapp": "Close: within measurement variation.",
@@ -7927,7 +7927,7 @@
     "verlauf": "Trend without a finding",
     "ohneDisziplin": "Without a chosen discipline KYDON checks no requirements.",
     "kurz": {
-      "entwicklung": "down",
+      "entwicklung": "worse",
       "ziel": "goal open",
       "vergleich": "standing"
     },

@@ -120,7 +120,8 @@ export function staerkenProfil(
         out.push({ grundlage: 'entwicklung', art: reliable.verdict === 'within_noise' ? 'unveraendert' : 'ohne_urteil', testSlug, performedAt })
       }
     }
-    if (goal.available && !goal.variantUnclear) {
+    // Schon beim Ausgangswert erfüllt ist kein Erfolg (wie in der Zielanzeige am Test).
+    if (goal.available && !goal.variantUnclear && !(goal.progress.reached && goal.progress.metAtStart)) {
       out.push({
         grundlage: 'ziel', art: goal.progress.reached ? 'staerke' : 'moeglichkeit', testSlug, performedAt,
         progress: goal.progress, knapp: goal.certainty === 'within_noise',

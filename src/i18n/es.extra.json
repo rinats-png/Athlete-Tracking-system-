@@ -1871,7 +1871,7 @@
       "benchmark_gap": {
         "title": "{{subject}}: área de mejora",
         "body": "Base: $t(staerken.grundlage.{{grundlage}}). Un resultado de tus mediciones, no un plan de entrenamiento.",
-        "title_entwicklung": "{{test}}: Vuelve a medir.",
+        "title_entwicklung": "{{subject}}: Vuelve a medir.",
         "body_entwicklung": "De una sola medición solo se deduce: medir de nuevo."
       },
       "performance_pr": {
@@ -7066,7 +7066,7 @@
       "deepen_axis": "{{dimension}} se apoya en una sola medición. Un segundo valor muestra si el primero fue la regla o la excepción.",
       "improve_data_quality": "{{count}} de {{total}} mediciones se leen solo con reservas — normalmente falta el peso corporal o el test quizá no se llevó al máximo.",
       "address_limiter": "{{test}}: área de mejora. Base: $t(staerken.grundlage.{{grundlage}}). KYDON mide y clasifica; las conclusiones para el entrenamiento las sacas tú o tu entrenador.",
-      "address_limiter_entwicklung": "{{test}}: por debajo de mediciones anteriores. Repite la medición antes de sacar conclusiones.",
+      "address_limiter_entwicklung": "{{test}}: peor que en mediciones anteriores. Repite la medición antes de sacar conclusiones.",
       "measure_missing_axis_unvalued": "{{dimension}}: medido, pero sin valor. El historial muestra el motivo."
     }
   },
@@ -7896,8 +7896,8 @@
       "vergleich": "Comparación con un grupo",
       "anforderung": "Exigencia de la disciplina (fijada por KYDON)"
     },
-    "gestiegen": "Ha subido más que el error de medición.",
-    "gesunken": "Ha bajado más que el error de medición.",
+    "gestiegen": "Ha mejorado más que el error de medición.",
+    "gesunken": "Ha empeorado más que el error de medición.",
     "zielErreicht": "Objetivo propio {{goal}} alcanzado (último {{current}}).",
     "zielOffen": "Faltan {{rest}} para el objetivo {{goal}}.",
     "knapp": "Por poco: dentro de la variación de la medición.",
@@ -7927,7 +7927,7 @@
     "verlauf": "Evolución sin hallazgos",
     "ohneDisziplin": "Sin una disciplina elegida, KYDON no comprueba requisitos.",
     "kurz": {
-      "entwicklung": "ha bajado",
+      "entwicklung": "peor",
       "ziel": "objetivo pendiente",
       "vergleich": "posición"
     },

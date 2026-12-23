@@ -1871,7 +1871,7 @@
       "benchmark_gap": {
         "title": "{{subject}}: utviklingsområde",
         "body": "Grunnlag: $t(staerken.grundlage.{{grundlage}}). Et funn fra målingene dine, ikke en treningsplan.",
-        "title_entwicklung": "{{test}}: Mål på nytt.",
+        "title_entwicklung": "{{subject}}: Mål på nytt.",
         "body_entwicklung": "Av én enkelt måling følger bare: mål på nytt."
       },
       "performance_pr": {
@@ -7066,7 +7066,7 @@
       "deepen_axis": "{{dimension}} bygger på én enkelt måling. En andre verdi viser om den første var regelen eller unntaket.",
       "improve_data_quality": "{{count}} av {{total}} målinger leses bare med forbehold — vanligvis mangler kroppsvekt, eller testen ble kanskje ikke tatt til maksimum.",
       "address_limiter": "{{test}}: utviklingsområde. Grunnlag: $t(staerken.grundlage.{{grundlage}}). KYDON måler og plasserer; hva det betyr for treningen, avgjør du eller treneren din.",
-      "address_limiter_entwicklung": "{{test}}: lavere enn tidligere målinger. Gjenta målingen før du trekker konklusjoner.",
+      "address_limiter_entwicklung": "{{test}}: dårligere enn i tidligere målinger. Gjenta målingen før du trekker konklusjoner.",
       "measure_missing_axis_unvalued": "{{dimension}}: målt, men uten verdi. Historikken viser hvorfor."
     }
   },
@@ -7896,8 +7896,8 @@
       "vergleich": "Sammenligning med en gruppe",
       "anforderung": "Disiplinens krav (fastsatt av KYDON)"
     },
-    "gestiegen": "Økt mer enn målefeilen.",
-    "gesunken": "Gått ned mer enn målefeilen.",
+    "gestiegen": "Bedre, mer enn målefeilen.",
+    "gesunken": "Dårligere, mer enn målefeilen.",
     "zielErreicht": "Eget mål {{goal}} nådd (sist {{current}}).",
     "zielOffen": "{{rest}} igjen til målet {{goal}}.",
     "knapp": "Knapt: innenfor målevariasjonen.",
@@ -7927,7 +7927,7 @@
     "verlauf": "Forløp uten funn",
     "ohneDisziplin": "Uten valgt disiplin kontrollerer KYDON ingen krav.",
     "kurz": {
-      "entwicklung": "gått ned",
+      "entwicklung": "dårligere",
       "ziel": "mål åpent",
       "vergleich": "plassering"
     },

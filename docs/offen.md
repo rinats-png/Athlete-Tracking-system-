@@ -49,6 +49,11 @@ Stand: 23. Dezember 2026
 - Die Viertelgrenze bei Norm und die Anforderungsschwelle 0,7 sind Festlegungen ohne Quelle.
 - Wartet auf: Bewertung A (Vorgabe und Bau). `abnahme-trainer-formeln.spec.ts:63` ist schon auf e79ff7ad rot.
 
+Nachtrag (zweite Runde): Prüfbefunde 2–6 behoben; nicht abgenommen. Offen:
+- Befund 1 («Veränderung hält an») wartet auf `cloud/b-gestuetzt` in `cloud/integration`.
+- Entscheidung Koordination: `abnahme-methodenklassen.spec.ts:1237` erwartet einen Trainingsschwerpunkt, den die Vorgabe streicht.
+- Schon auf `cloud/integration` rot (nicht aus diesem Zweig): `diagnostics:118`, `profile-context:151`, `import-korrektur` (2), `versuche` (3), `zeitfeld:227`.
+
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 
 Umgesetzt und fachlich gegengeprüft ohne Auflage (Stand 62a28368; Barrierefreiheit dort nicht geprüft), nicht abgenommen: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone. Testkarte, Wiederholungsplaner, Testbatterie und Testvorschläge rechnen Alter und Fälligkeit mit denselben Funktionen (`daysSince`, `retestDue`); die Tage bis zum Retest kommen überall aus `daysToRetest`.

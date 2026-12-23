@@ -1871,7 +1871,7 @@
       "benchmark_gap": {
         "title": "{{subject}}: ontwikkelpunt",
         "body": "Basis: $t(staerken.grundlage.{{grundlage}}). Een bevinding uit je metingen, geen trainingsplan.",
-        "title_entwicklung": "{{test}}: Meet opnieuw.",
+        "title_entwicklung": "{{subject}}: Meet opnieuw.",
         "body_entwicklung": "Uit één enkele meting volgt alleen: opnieuw meten."
       },
       "performance_pr": {
@@ -7066,7 +7066,7 @@
       "deepen_axis": "{{dimension}} berust op één meting. Een tweede waarde laat zien of de eerste de regel was of de uitschieter.",
       "improve_data_quality": "{{count}} van {{total}} metingen zijn alleen met voorbehoud te lezen — meestal ontbreekt het lichaamsgewicht of is de test misschien niet tot het maximum uitgevoerd.",
       "address_limiter": "{{test}}: ontwikkelpunt. Basis: $t(staerken.grundlage.{{grundlage}}). KYDON meet en plaatst; welke conclusies je voor de training trekt, bepaal jij of je trainer.",
-      "address_limiter_entwicklung": "{{test}}: lager dan eerdere metingen. Herhaal de meting voordat je er iets uit afleidt.",
+      "address_limiter_entwicklung": "{{test}}: slechter dan bij eerdere metingen. Herhaal de meting voordat je er iets uit afleidt.",
       "measure_missing_axis_unvalued": "{{dimension}}: gemeten, maar zonder waarde. De geschiedenis toont waarom."
     }
   },
@@ -7896,8 +7896,8 @@
       "vergleich": "Vergelijking met een groep",
       "anforderung": "Eis van de discipline (vastgesteld door KYDON)"
     },
-    "gestiegen": "Gestegen, meer dan de meetfout.",
-    "gesunken": "Gedaald, meer dan de meetfout.",
+    "gestiegen": "Beter, meer dan de meetfout.",
+    "gesunken": "Slechter, meer dan de meetfout.",
     "zielErreicht": "Eigen doel {{goal}} bereikt (laatst {{current}}).",
     "zielOffen": "Nog {{rest}} tot het doel {{goal}}.",
     "knapp": "Krap: binnen de meetvariatie.",
@@ -7927,7 +7927,7 @@
     "verlauf": "Verloop zonder bevinding",
     "ohneDisziplin": "Zonder gekozen discipline controleert KYDON geen eisen.",
     "kurz": {
-      "entwicklung": "gedaald",
+      "entwicklung": "slechter",
       "ziel": "doel open",
       "vergleich": "positie"
     },

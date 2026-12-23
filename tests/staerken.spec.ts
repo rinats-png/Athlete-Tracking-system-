@@ -30,8 +30,11 @@ test('Vergleich: nur eine geprüfte Norm gibt ein Etikett', () => {
 })
 
 test('Ziel und Entwicklung tragen ihre Grundlage, derselbe Test darf zweimal stehen', () => {
-  const results = [r('back_squat_1rm', '2026-01-10', 150), r('back_squat_1rm', '2026-02-10', 151), r('back_squat_1rm', '2026-03-10', 149), r('back_squat_1rm', '2026-03-24', 150), r('back_squat_1rm', '2026-04-20', 120), r('pull_up_max_reps', '2026-04-20', 14)]
-  const p = staerkenProfil({ profile: profile({ testGoals: { back_squat_1rm: 115, pull_up_max_reps: 18 } }), results }, asOf)
+  // Der Ausgangswert liegt unter dem Ziel: ein von Anfang an erfülltes Ziel wäre keine Stärke.
+  // Viele gleiche Werte halten die eigene Streuung klein, damit der Rückgang beurteilbar bleibt.
+  const plateau = ['01-20', '01-30', '02-10', '02-20', '03-01', '03-10', '03-17', '03-24', '04-01', '04-08'].map((d) => r('back_squat_1rm', `2026-${d}`, 160))
+  const results = [r('back_squat_1rm', '2026-01-10', 148), ...plateau, r('back_squat_1rm', '2026-04-20', 149), r('pull_up_max_reps', '2026-04-20', 14)]
+  const p = staerkenProfil({ profile: profile({ testGoals: { back_squat_1rm: 149, pull_up_max_reps: 18 } }), results }, asOf)
   expect(p.staerken.map((a) => [a.grundlage, a.grundlage !== 'anforderung' && a.testSlug])).toEqual([['ziel', 'back_squat_1rm']])
   expect(p.moeglichkeiten.map((a) => [a.grundlage, a.grundlage !== 'anforderung' && a.testSlug])).toEqual([['entwicklung', 'back_squat_1rm'], ['ziel', 'pull_up_max_reps']])
   expect(p.naechsterSchritt).toBeNull()

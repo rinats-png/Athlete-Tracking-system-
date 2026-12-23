@@ -1871,7 +1871,7 @@
       "benchmark_gap": {
         "title": "{{subject}}: utvecklingsområde",
         "body": "Grund: $t(staerken.grundlage.{{grundlage}}). Ett fynd från dina mätningar, inte en träningsplan.",
-        "title_entwicklung": "{{test}}: Mät igen.",
+        "title_entwicklung": "{{subject}}: Mät igen.",
         "body_entwicklung": "Av en enda mätning följer bara: mät igen."
       },
       "performance_pr": {
@@ -7066,7 +7066,7 @@
       "deepen_axis": "{{dimension}} vilar på en enda mätning. Ett andra värde visar om det första var regel eller undantag.",
       "improve_data_quality": "{{count}} av {{total}} mätningar läses bara med förbehåll — oftast saknas kroppsvikt eller så utfördes testet kanske inte till max.",
       "address_limiter": "{{test}}: utvecklingsområde. Grund: $t(staerken.grundlage.{{grundlage}}). KYDON mäter och placerar; vad det betyder för träningen avgör du eller din tränare.",
-      "address_limiter_entwicklung": "{{test}}: lägre än tidigare mätningar. Upprepa mätningen innan du drar slutsatser.",
+      "address_limiter_entwicklung": "{{test}}: sämre än i tidigare mätningar. Upprepa mätningen innan du drar slutsatser.",
       "measure_missing_axis_unvalued": "{{dimension}}: mätt, men utan värde. Historiken visar varför."
     }
   },
@@ -7896,8 +7896,8 @@
       "vergleich": "Jämförelse med en grupp",
       "anforderung": "Grenens krav (fastställt av KYDON)"
     },
-    "gestiegen": "Ökat mer än mätfelet.",
-    "gesunken": "Minskat mer än mätfelet.",
+    "gestiegen": "Bättre, mer än mätfelet.",
+    "gesunken": "Sämre, mer än mätfelet.",
     "zielErreicht": "Eget mål {{goal}} uppnått (senast {{current}}).",
     "zielOffen": "{{rest}} kvar till målet {{goal}}.",
     "knapp": "Knappt: inom mätvariationen.",
@@ -7927,7 +7927,7 @@
     "verlauf": "Förlopp utan fynd",
     "ohneDisziplin": "Utan vald disciplin kontrollerar KYDON inga krav.",
     "kurz": {
-      "entwicklung": "sjunkit",
+      "entwicklung": "sämre",
       "ziel": "mål öppet",
       "vergleich": "placering"
     },
