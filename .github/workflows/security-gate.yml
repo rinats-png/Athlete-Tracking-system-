@@ -115,9 +115,10 @@ jobs:
     needs: tor
     if: needs.tor.outputs.nurtor != 'true'
     runs-on: ubuntu-latest
-    # Der längste Teil (er enthält die Barrierefreiheitsprüfung) brauchte auf
-    # einem 4-Kern-Rechner rechnerisch rund 31 Minuten, die übrigen 5 bis 26.
-    timeout-minutes: 45
+    # Gemessen am 23.12.2026: Teil 1 (Barrierefreiheit) war nach 45 Minuten mit rund
+    # 520 von 551 Fällen des Profils phone noch nicht fertig. Der volle Umfang fährt je
+    # Teil doppelt so viele Fälle, daher der Abstand nach oben.
+    timeout-minutes: 90
     strategy:
       # Ein roter Teil bricht die anderen nicht ab: sonst blieben Fälle ungelaufen.
       fail-fast: false
