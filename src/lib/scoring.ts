@@ -62,6 +62,15 @@ const bestKey = (m: Measurement) => {
   return [m.testSlug, m.axisId, m.metricKey, device, protocolKey(m.result)].join('|')
 }
 
+/** Trägt dieser Test grundsätzlich etwas zur Achse bei? */
+export function touchesAxis(slug: string, axisId: string): boolean {
+  const test = getTest(slug)
+  if (!test) return false
+  if (axisId in test.dimensionMetrics) return true
+  const source = axisById(axisId)?.source
+  return source?.kind === 'metric' && (source.metricKey === test.primaryMetric || test.derivedMetrics.includes(source.metricKey) || test.fields.some((f) => f.key === source.metricKey))
+}
+
 /**
  * Löst je Ergebnis alle Achsen auf, auf die es einzahlt.
  *

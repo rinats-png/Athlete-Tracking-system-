@@ -10,6 +10,7 @@ import { pick } from '@/i18n/pick'
 import { formatDate } from '@/lib/format'
 import { formatChange } from '@/lib/resultView'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { TestLink } from './Zeilen'
 import { GoalLine } from './ZielAnsicht'
 
 /** So viele Einträge je Liste in der knappen Fassung. */
@@ -27,19 +28,17 @@ export function Schwerpunkte({ compact = false, className }: { compact?: boolean
   const focus = focusWithoutComparison(results, profile.testGoals, profile.disciplineId, reminderSettingsOf(profile))
   const cut = <T,>(list: T[]) => (compact ? list.slice(0, COMPACT) : list)
   const name = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
-  const link = (slug: string) => (
-    <Link to={`/verlauf/test/${slug}`} className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{name(slug)}</Link>
-  )
+  const link = (slug: string) => <TestLink slug={slug} name={name(slug)} />
 
   return (
     <Panel className={className} data-testid="schwerpunkte">
       <PanelHeader title={t('profilBezug.focus.title')} subtitle={t('profilBezug.focus.sub')} />
       <Block testId="fokus-rueckschritt" title={t('profilBezug.focus.regression')} empty={t('profilBezug.focus.regressionNone')} count={focus.regressions.length} shown={compact ? COMPACT : undefined}>
         {cut(focus.regressions).map((r) => (
-          <li key={r.testSlug} className="text-[12px] text-ink-secondary">
+          <li key={r.testSlug} className="text-[13px] leading-relaxed text-ink-secondary">
             {link(r.testSlug)}
             <p>
-              {formatChange(r.testSlug, r.report, locale)} · {t(`athleteToday.changes.sub_${r.report.comparedTo}`)} {formatDate(r.result.performedAt, locale)}
+              {formatChange(r.testSlug, r.report, locale)} · {t(`athleteToday.changes.sub_${r.report.comparedTo}`)} · {formatDate(r.result.performedAt, locale)}
             </p>
           </li>
         ))}
@@ -49,7 +48,7 @@ export function Schwerpunkte({ compact = false, className }: { compact?: boolean
       </Block>
       <Block testId="fokus-faellig" title={t('profilBezug.focus.due')} empty={t('profilBezug.focus.dueNone')} count={focus.due.length} shown={compact ? COMPACT : undefined}>
         {cut(focus.due).map((d) => (
-          <li key={d.slug} className="text-[12px] text-ink-secondary">
+          <li key={d.slug} className="text-[13px] leading-relaxed text-ink-secondary">
             {link(d.slug)}
             <p>{t(data.profile.reminderIntervalDays[d.slug] != null ? 'profilBezug.focus.dueLine' : 'profilBezug.focus.dueLinePreset', { date: formatDate(d.lastPerformedAt, locale), days: d.intervalDays })}</p>
           </li>
@@ -66,9 +65,9 @@ export function Schwerpunkte({ compact = false, className }: { compact?: boolean
 function Block({ title, empty, count, shown, testId, children }: { title: string; empty: string; count: number; shown?: number; testId: string; children: ReactNode }) {
   const { t } = useTranslation()
   return (
-    <div className="border-t border-line px-4 py-2 first-of-type:border-t-0" data-testid={testId}>
+    <div className="border-t border-line px-4 py-3 first-of-type:border-t-0" data-testid={testId}>
       <h3 className="label-tag">{title}</h3>
-      {count === 0 ? <p className="py-1 text-[13px] text-ink-secondary">{empty}</p> : <ul>{children}</ul>}
+      {count === 0 ? <p className="py-1 text-[13px] text-ink-secondary">{empty}</p> : <ul className="[&>li+li]:mt-2">{children}</ul>}
       {shown != null && count > shown && <p className="text-[12px] text-ink-secondary">{t('profilBezug.focus.more', { count: count - shown })}</p>}
     </div>
   )

@@ -2360,5 +2360,9 @@
   },
   "testDay": {
     "plural": "Testdager"
+  },
+  "result": {
+    "vsPrevious": "mot forrige måling",
+    "vsAverage": "mot snittet av de {{count}} før"
   }
 }

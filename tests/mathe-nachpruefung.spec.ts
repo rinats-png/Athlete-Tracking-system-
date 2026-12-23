@@ -8,6 +8,7 @@ import type { StoredActivity, StoredTrainingBlock } from '../src/lib/store/local
 
 // Gegenprüfung der Rechenkorrekturen, R3–R6, und M-C14.
 
+// Der einzelne Buchstabe fällt dabei weg (so führt es der Stand in `superset.ts`).
 test('R3: ein übrig gebliebener Buchstabe zieht keine fremde Übung in die neue Gruppe', () => {
   const ex = (superset?: string) => ({ type: 'exercise', ...(superset ? { superset } : {}) })
   const block = { sessions: [{ id: 's', blocks: [ex('A'), ex(), ex()] }] } as unknown as StoredTrainingBlock

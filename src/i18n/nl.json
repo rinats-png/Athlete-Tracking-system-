@@ -2360,5 +2360,9 @@
   },
   "testDay": {
     "plural": "Testdagen"
+  },
+  "result": {
+    "vsPrevious": "t.o.v. de vorige meting",
+    "vsAverage": "t.o.v. het gemiddelde van de {{count}} ervoor"
   }
 }

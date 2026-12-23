@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "A partir de {{count}} valor",
+    "used_other": "A partir de {{count}} valores",
+    "noValue": "{{count}} sin valor válido",
+    "incomparable": "{{count}} no comparable(s) (falta un dato o no es verificable)",
+    "outdated": "{{count}} según una instrucción anterior",
+    "method": "{{count}} medido(s) de otra forma",
+    "older": "{{count}} vez/veces cuenta una medición anterior; la más reciente no se incluye",
+    "unused": "Medido, no incluido",
+    "title": "No incluidos"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "No hay ninguna norma verificada para este test.",
@@ -1187,8 +1198,6 @@
     "errorPublished": "Tu variación propia aún no se puede estimar; el juicio usa un valor publicado",
     "refPrevious": "vs. la última",
     "refFirst": "desde la primera",
-    "vsPrevious": "frente a la última medición",
-    "vsAverage": "frente a la media de las {{count}} anteriores",
     "ageRange": "Edades de la fuente: {{from}}–{{to}} años",
     "ageFrom": "Edades de la fuente: desde {{from}} años",
     "ageTo": "Edades de la fuente: hasta {{to}} años",
@@ -7387,8 +7396,7 @@
   },
   "lever": {
     "requirementOf": "{{value}} de 1",
-    "requirementSource": "Fijado por KYDON, sin fuente científica",
-    "noneRanked": "Ningún eje de tu disciplina tiene una posición, por eso no hay orden."
+    "requirementSource": "Fijado por KYDON, sin fuente científica"
   },
   "formulaText": {
     "one_rm_kg": {

@@ -36,6 +36,8 @@ export function BezugsProfil({ className }: { className?: string }) {
           label={t('profilBezug.choose')}
           value={bezug}
           onChange={setChosen}
+          // Vier Wörter passen auf dem Telefon nicht in eine Zeile: zwei mal zwei statt drei und eins, bei großer Schrift untereinander.
+          className="[&>button]:basis-[40%] sm:[&>button]:basis-0"
           options={[
             { value: 'population', label: t('profilBezug.option.population') },
             { value: 'development', label: t('profilBezug.option.development') },

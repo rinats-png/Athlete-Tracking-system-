@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "Aus {{count}} Wert",
+    "used_other": "Aus {{count}} Werten",
+    "noValue": "{{count}} ohne gültigen Wert",
+    "incomparable": "{{count}} nicht vergleichbar (Angabe fehlt oder nicht nachprüfbar)",
+    "outdated": "{{count}} nach früherer Anleitung",
+    "method": "{{count}} anders gemessen",
+    "older": "{{count}}-mal zählt eine ältere Messung, die jüngste fliesst nicht ein",
+    "unused": "Gemessen, fliesst nicht ein",
+    "title": "Nicht eingeflossen"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "Für diesen Test gibt es keine geprüfte Norm.",
@@ -1187,8 +1198,6 @@
     "errorPublished": "Eigene Messschwankung noch nicht schätzbar; das Urteil nutzt einen Literaturwert",
     "refPrevious": "zur letzten",
     "refFirst": "seit der ersten",
-    "vsPrevious": "zur letzten Messung",
-    "vsAverage": "zum Mittel der {{count}} davor",
     "ageRange": "Altersspanne der Quelle: {{from}}–{{to}} Jahre",
     "ageFrom": "Altersspanne der Quelle: ab {{from}} Jahren",
     "ageTo": "Altersspanne der Quelle: bis {{to}} Jahre",
@@ -7387,8 +7396,7 @@
   },
   "lever": {
     "requirementOf": "{{value}} von 1",
-    "requirementSource": "Festlegung von KYDON, ohne Studienquelle",
-    "noneRanked": "Keine Achse deiner Disziplin ist eingeordnet, deshalb gibt es keine Reihenfolge."
+    "requirementSource": "Festlegung von KYDON, ohne Studienquelle"
   },
   "formulaText": {
     "one_rm_kg": {

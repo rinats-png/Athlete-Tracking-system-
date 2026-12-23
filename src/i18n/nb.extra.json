@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "Av {{count}} verdi",
+    "used_other": "Av {{count}} verdier",
+    "noValue": "{{count}} uten gyldig verdi",
+    "incomparable": "{{count}} ikke sammenlignbare (opplysning mangler eller kan ikke kontrolleres)",
+    "outdated": "{{count}} etter en tidligere veiledning",
+    "method": "{{count}} målt på annen måte",
+    "older": "{{count}} gang(er) teller en eldre måling, den nyeste utelates",
+    "unused": "Målt, teller ikke med",
+    "title": "Ikke medregnet"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "Det finnes ingen kontrollert norm for denne testen.",
@@ -1187,8 +1198,6 @@
     "errorPublished": "Din egen målevariasjon kan ikke anslås ennå; vurderingen bruker en litteraturverdi",
     "refPrevious": "mot forrige",
     "refFirst": "siden første",
-    "vsPrevious": "mot forrige måling",
-    "vsAverage": "mot snittet av de {{count}} før",
     "ageRange": "Kildens aldersspenn: {{from}}–{{to}} år",
     "ageFrom": "Kildens aldersspenn: fra {{from}} år",
     "ageTo": "Kildens aldersspenn: opptil {{to}} år",
@@ -7387,8 +7396,7 @@
   },
   "lever": {
     "requirementOf": "{{value}} av 1",
-    "requirementSource": "Fastsatt av KYDON, uten studiekilde",
-    "noneRanked": "Ingen akse i disiplinen din er plassert, derfor finnes det ingen rekkefølge."
+    "requirementSource": "Fastsatt av KYDON, uten studiekilde"
   },
   "formulaText": {
     "one_rm_kg": {

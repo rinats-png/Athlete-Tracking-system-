@@ -17,6 +17,8 @@ Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppe
 |---|---|
 | Zwei Prüffälle zum Literaturwert rot seit dem neuen Messfehler-Stand | Sitzung Entwicklung und Design |
 | Betreibervorgabe 23.12. 13:00 (Profil nie leer ohne Norm) eingebaut (`fc2cf5a5`), Bilder in `docs/design/profil-bezug-bilder/`; Quartile ab 120 Personen noch nicht | Abnahme; Referenzen |
+| Bei «erst eine Messung»: Ziel setzen und zweiten Termin planen (`8242d8e8`), im Designstand `6a978527` enthalten; Gestaltung von `src/features/profil` liegt jetzt bei Design | Abnahme; Design |
+| Am Designstand `6a978527` rot: `design-befunde:92` (Stufenkarte fehlt ohne Vergleichsgruppe) und `design-nachpruefung:171` (Wiederholungskarte steht unter der Entwicklung). Ergebnisbildschirm, Anpassung bei Design | Design |
 | P9 umgesetzt: keine Rangziffer, keine «Hebel»-Zahl, feste Profilreihenfolge in Karte, Trainerübersicht, «Heute», Leistungsprofil, Planvorschlag und Empfehlung: Bestätigung | Abnahme |
 | Preistext zur Anforderungslücke («am meisten bringt») verspricht eine Rangfolge, die es nicht mehr gibt | Betreiber |
 | Schwerpunktwahl bei mehreren offenen Achsen (Planvorschlag, Empfehlung): am Bildschirm ungeprüft, weil zurzeit keine zwei Achsen eine Einstufung haben | Abnahme |
@@ -39,7 +41,9 @@ Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvari
 | Bei doppelter Schrift rollt die Ergebnisseite quer (Kopf- und Fussleiste, 320 px: 33 px) | Oberfläche/Marke |
 | Das Änderungsurteil kommt jetzt überall aus `judgedChange`/`judgedBetween` (mit dem veröffentlichten Messfehler, wo er passt). Ausgenommen: Formprognose und Ausdauer-Stabilität, die nur mit eigener Streuung rechnen. Der Messfehler zur Reichhöhe ist nicht freigegeben und nicht im Bestand; die verbleibenden Einträge gelten derzeit nirgends, weil ihr Verfahren nicht vollständig erfasst wird | Messfehler-Sitzung |
 | BW-9: Das Ergebnis nennt den Abstand der Erinnerung (eigener, sonst 42 Tage KYDON-Vorgabe, als nicht belegt benannt). Die 42 Tage selbst bleiben eine Festlegung ohne Quelle | Wissenschaft, später |
-| BW-7: Am Ergebnis steht die Testbeschreibung aus dem Katalog; ihre Deutungen haben keine eigene Quelle je Test (Liste: `docs/forschung/ergebnis-beschreibungen.md`) | Wissenschaft 1 (Stichprobe) |
+| BW-7: Deutungen in den Testbeschreibungen am Ergebnis gestrichen oder umformuliert, von Wissenschaft 1 bestätigt (Deutsch; Englisch und Französisch durchgesehen, übrige Sprachen nicht) | erledigt |
+| Der 10-km-Satz «Nahe an der Schwelle über die volle Distanz» bleibt in der Sportart-Begründung (`src/data/sportRationale.ts`, frühere Entscheidung) | Fachperson |
+| R3-1/R3-2: Testtagbericht, Gruppentest, Athletenvergleich und Einseiter nennen nicht eingeflossene Ergebnisse mit Grund. Wochenbericht, Wirksamkeitsnachweis und Heatmap nicht geprüft | Wissenschaft 1 |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 
 ## Bewertungsarchitektur (Zweig `cloud/b-bewertung`, [Bericht](BEWERTUNGSARCHITEKTUR.md))

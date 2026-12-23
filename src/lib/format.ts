@@ -219,8 +219,8 @@ export function formatMeasurement(
       return { value: formatNumber(value, locale, value < 10 ? 2 : 1), unit }
 
     default:
-      // 19,5 km/h sind nicht 20: wo eine Nachkommastelle da ist, bleibt sie stehen.
-      return { value: formatNumber(value, locale, value < 10 ? 2 : Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1), unit }
+      // Gemessene Nachkommastellen bleiben, sonst stünde oben «12» und darunter «12,26».
+      return { value: value < 10 ? formatNumber(value, locale, 2) : formatAmount(value, locale), unit }
   }
 }
 

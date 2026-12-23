@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "From {{count}} value",
+    "used_other": "From {{count}} values",
+    "noValue": "{{count}} without a valid value",
+    "incomparable": "{{count}} not comparable (missing or unverifiable detail)",
+    "outdated": "{{count}} under an earlier instruction",
+    "method": "{{count}} measured differently",
+    "older": "{{count}} time(s) an older measurement counts, the latest is left out",
+    "unused": "Measured, not included",
+    "title": "Not included"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "There is no verified norm for this test.",
@@ -1187,8 +1198,6 @@
     "errorPublished": "Your own measurement variation cannot be estimated yet; the verdict uses a published value",
     "refPrevious": "vs. last",
     "refFirst": "since the first",
-    "vsPrevious": "compared with the last test",
-    "vsAverage": "compared with the average of the {{count}} before",
     "ageRange": "Source age range: {{from}}–{{to}} years",
     "ageFrom": "Source age range: {{from}} years and over",
     "ageTo": "Source age range: up to {{to}} years",
@@ -7387,8 +7396,7 @@
   },
   "lever": {
     "requirementOf": "{{value}} of 1",
-    "requirementSource": "Set by KYDON, no study source",
-    "noneRanked": "No axis of your discipline has a placement, so there is no order."
+    "requirementSource": "Set by KYDON, no study source"
   },
   "formulaText": {
     "one_rm_kg": {

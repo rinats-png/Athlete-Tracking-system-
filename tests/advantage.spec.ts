@@ -78,7 +78,7 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     await expect(lever).toBeVisible()
     await expect(lever.getByText('Anforderungslücke')).toBeVisible()
     // Judo hat seit dem Rückzug unbelegter Referenzen kein Perzentil mehr: keine Rangfolge, sondern der Grund.
-    await expect(lever.getByText(/Keine Achse deiner Disziplin ist eingeordnet/)).toBeVisible()
+    await expect(lever.getByText(/Gemessene Achsen ohne Einstufung: \d+/)).toBeVisible()
     await expect(lever.getByText(/Hebel \d+/)).toHaveCount(0)
     // Ein Vergleich, kein Versprechen über die Wirkung von Training.
     await expect(lever.getByText(/acht Wochen|wo die Zeit hingehört/)).toHaveCount(0)

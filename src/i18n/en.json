@@ -2360,5 +2360,9 @@
   },
   "testDay": {
     "plural": "Test days"
+  },
+  "result": {
+    "vsPrevious": "compared with the last test",
+    "vsAverage": "compared with the average of the {{count}} before"
   }
 }

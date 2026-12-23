@@ -86,9 +86,9 @@ export function ResultViews({
   // Die Einheit darf bei grosser Schrift in die nächste Zeile; die Zahl bleibt ganz.
   const value = formatResultValue(result, locale, units).replace(/\u00a0/g, ' ')
   const eyebrow = (
-    <span className="eyebrow block">
+    <h2 className="eyebrow">
       <span>{t('result.yourValue')}</span> · {pick(test.name, locale)}
-    </span>
+    </h2>
   )
   const big = 'font-display text-[clamp(36px,12vw,52px)] leading-none font-bold tracking-[-0.03em] tabular-nums'
   const previous = a.previous

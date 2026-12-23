@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "Uit {{count}} waarde",
+    "used_other": "Uit {{count}} waarden",
+    "noValue": "{{count}} zonder geldige waarde",
+    "incomparable": "{{count}} niet vergelijkbaar (gegeven ontbreekt of is niet te controleren)",
+    "outdated": "{{count}} volgens een eerdere instructie",
+    "method": "{{count}} anders gemeten",
+    "older": "{{count}} keer telt een oudere meting; de nieuwste telt niet mee",
+    "unused": "Gemeten, telt niet mee",
+    "title": "Niet meegeteld"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "Voor deze test is er geen gecontroleerde norm.",
@@ -1187,8 +1198,6 @@
     "errorPublished": "Je eigen meetschommeling is nog niet te schatten; het oordeel gebruikt een literatuurwaarde",
     "refPrevious": "t.o.v. vorige",
     "refFirst": "sinds de eerste",
-    "vsPrevious": "t.o.v. de vorige meting",
-    "vsAverage": "t.o.v. het gemiddelde van de {{count}} ervoor",
     "ageRange": "Leeftijden in de bron: {{from}}–{{to}} jaar",
     "ageFrom": "Leeftijden in de bron: vanaf {{from}} jaar",
     "ageTo": "Leeftijden in de bron: tot {{to}} jaar",
@@ -7387,8 +7396,7 @@
   },
   "lever": {
     "requirementOf": "{{value}} van 1",
-    "requirementSource": "Vastgesteld door KYDON, zonder studiebron",
-    "noneRanked": "Geen as van je discipline is ingeschaald, daarom is er geen volgorde."
+    "requirementSource": "Vastgesteld door KYDON, zonder studiebron"
   },
   "formulaText": {
     "one_rm_kg": {

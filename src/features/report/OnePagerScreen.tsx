@@ -24,6 +24,10 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
+import { ExclusionLines } from '@/features/shared/ExclusionLines'
+import { WithoutValueList } from '@/features/shared/WithoutValueList'
+import { latestComparable } from '@/domain/protocolMatch'
+import { nothingExcluded, unusableReason } from '@/domain/resultCoverage'
 
 /** So viele Messwerte passen auf eine Seite, ohne dass sie zwei wird. */
 const MAX_ROWS = 8
@@ -57,18 +61,25 @@ export function OnePagerScreen() {
 
   /** Die jüngste Messung je Test — nicht die beste: der Einseiter ist ein Stand. */
   const latest = useMemo(() => {
-    const byTest = new Map<string, StoredResult>()
-    for (const result of data.results) {
+    const byTest = new Map<string, StoredResult[]>()
+    for (const result of [...data.results].sort((a, b) => a.performedAt.localeCompare(b.performedAt))) {
       if (result.score == null) continue
-      const current = byTest.get(result.testSlug)
-      if (!current || result.performedAt > current.performedAt) byTest.set(result.testSlug, result)
+      byTest.set(result.testSlug, [...(byTest.get(result.testSlug) ?? []), result])
     }
+    // Eine nicht vergleichbare Messung verdrängt die gültige ältere nicht.
     return [...byTest.values()]
+      .map((series) => latestComparable(series)!)
       .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
       .slice(0, MAX_ROWS)
   }, [data.results])
 
-  if (latest.length === 0) {
+  const excluded = nothingExcluded()
+  for (const result of data.results) {
+    const reason = unusableReason(result)
+    if (reason) excluded[reason]++
+  }
+
+  if (data.results.length === 0) {
     return (
       <>
         <BackLink />
@@ -171,6 +182,7 @@ export function OnePagerScreen() {
                 const test = getTest(result.testSlug)
                 const rating = rateResult(result, context)
                 const change = judgedChange(data.results, result, context)
+                const unusable = unusableReason(result) != null
                 return (
                   <tr role="row" key={result.id} className="border-b border-line/50">
                     <td role="cell" className="py-1 pr-2 hyphens-auto max-sm:font-semibold max-sm:[overflow-wrap:anywhere]">{pick(test?.name, locale) ?? result.testSlug}</td>
@@ -186,10 +198,12 @@ export function OnePagerScreen() {
                       <RuleStatusNote result={result} context={context} />
                     </td>
                     <td role="cell" data-label={t('onePager.change')} className="py-1 text-right text-ink-secondary max-sm:text-left">
-                      {change.verdict === 'first'
+                      {unusable
+                        ? t('protocol.notComparableShort')
+                        : change.verdict === 'first'
                         ? t('onePager.noChange')
                         : `${formatChange(result.testSlug, change, locale)} ${comparedToText(t, change)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
-                      {change.verdict !== 'first' && <JudgedLimit result={result} judged={change} short />}
+                      {!unusable && change.verdict !== 'first' && <JudgedLimit result={result} judged={change} short />}
                     </td>
                   </tr>
                 )
@@ -199,6 +213,14 @@ export function OnePagerScreen() {
           </div>
           {latest.some((r) => judgedChange(data.results, r, context).detectable != null) && <p className="mt-1 text-[12px] text-ink-muted">{t('development.limit.shortNote')}</p>}
         </section>
+
+        {excluded.noValue + excluded.incomparable > 0 && (
+          <section className="mt-4" data-testid="onepager-excluded">
+            <h2 className="label-tag">{t('exclusion.title')}</h2>
+            <ExclusionLines excluded={excluded} />
+            <WithoutValueList results={data.results} profile={data.profile} />
+          </section>
+        )}
 
         {/* --- Was das hier nicht ist ------------------------------------- */}
         <footer className="mt-4 border-t border-line pt-2">

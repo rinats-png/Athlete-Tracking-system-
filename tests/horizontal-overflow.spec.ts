@@ -93,7 +93,7 @@ test("R11.8 Übersicht passt bei 320 px auch auf Niederländisch", async ({ page
   await page.setViewportSize({ width: 320, height: 800 });
   await page.evaluate(() => localStorage.setItem("kydon.locale", "nl"));
   await page.goto("/uebersicht", { waitUntil: "domcontentloaded" });
-  await page.getByText("Grootste potentieel").waitFor();
+  await page.getByTestId("lever-panel").getByText(/Wedstrijduithoudingsvermogen/).first().waitFor();
   await page.waitForTimeout(300);
   const { scrollWidth, clientWidth } = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
