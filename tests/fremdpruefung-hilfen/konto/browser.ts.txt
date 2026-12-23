@@ -1,0 +1,128 @@
+// Kontolöschung mit zwei Geräten im Browser am echten lokalen Stapel. Zum Laufen nach tests/zz.spec.ts des
+// geprüften Stands kopieren (Import des Schemas). STAPEL = Arbeitsordner von aufbau.sh, OUT = Ausgabedatei,
+// APP = alt (main, 5901) oder neu (5902). Die App verlangt https: davor ein Umleiter 127.0.0.1:5443 → 54321.
+// ROH=1 ohne Abfangregeln: nur so beantwortet Playwright die Voranfrage (CORS) nicht selbst; dann muss der Umleiter
+// die Funktionen direkt an der Edge Runtime (8081) ansprechen, das lokale Vorschaltgerät erlaubt sonst alles.
+import { expect, test, type Browser, type Page } from '@playwright/test'
+import { execFileSync } from 'node:child_process'
+import { appendFileSync, readFileSync } from 'node:fs'
+import { emptyData } from '../src/lib/store/schema'
+const S = process.env.STAPEL!
+const env = Object.fromEntries(readFileSync(`${S}/zugang.env`, 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)))
+const API = env.API_URL, KEY = env.ANON_KEY, NEU = process.env.APP === 'neu', BASE = NEU ? 'http://127.0.0.1:5902' : 'http://127.0.0.1:5901'
+const sql = (q: string) => execFileSync('docker', ['exec', '-i', 'supabase_db_projekt', 'psql', '-U', 'supabase_admin', '-d', 'postgres', '-qAtX', '-v', 'ON_ERROR_STOP=1'], { encoding: 'utf8', input: q }).trim()
+const z = (l: string, w: unknown) => { const s = `  ${l.padEnd(46)} ${typeof w === 'string' ? w : JSON.stringify(w)}`; console.log(s); appendFileSync(process.env.OUT!, s + '\n') }
+async function konto() {
+  const email = `z.${crypto.randomUUID().slice(0, 12)}@pruef.test`
+  const s = await (await fetch(`${API}/auth/v1/signup`, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify({ email, password: 'Pruef-12345678', data: { role: 'athlete', display_name: 'P' } }) })).json()
+  return { ...s, id: s.user.id as string, email }
+}
+type K = Awaited<ReturnType<typeof konto>>
+function bestand() {
+  const d = emptyData(); const a = d.athletes[0] as any
+  a.id = 'pruef-a'; d.activeAthleteId = 'pruef-a'; a.name = 'QBESTAND'; a.notes = 'QBESTAND'; a.profile.onboardingCompletedAt = '2026-01-01T00:00:00.000Z'
+  a.results = [{ id: 'r1', testSlug: 'cooper_12min', performedAt: '2026-12-01T08:00:00.000Z', values: { distance_m: 3000 }, metrics: {}, score: 3000, bodyWeightKg: 75, ageYears: 30, sex: 'male', assessmentId: null, createdAt: '2026-12-01T08:00:00.000Z' }]
+  return d
+}
+async function geraet(browser: Browser, k: K, leer = false) {
+  const context = await browser.newContext({ serviceWorkers: 'block', ignoreHTTPSErrors: true, locale: 'de-DE' })
+  if (!process.env.ROH) await context.route('**/fonts.g**', (r) => r.abort())
+  const page = await context.newPage()
+  await page.goto(BASE, { waitUntil: 'domcontentloaded' })
+  await page.evaluate(({ store, session, email }) => {
+    localStorage.clear()
+    const set = (a: string, b: string) => localStorage.setItem(a, b)
+    set('kydon.theme', 'dark'); set('kydon.locale', 'de'); set('kydon.intro', 'off'); set('kydon.whatsnew.seen', '9999-12-31'); set('kydon.mode', 'guest')
+    set('kydon.analytics.consent.v1', JSON.stringify({ state: 'denied', at: '2026-01-01T00:00:00.000Z' }))
+    set('kydon.account.v1', JSON.stringify({ name: 'P', email, role: 'athlete', planId: null, createdAt: '2026-01-01T00:00:00.000Z', dpaAcceptedAt: null, dpaVersion: null }))
+    set('kydon.auth', JSON.stringify(session)); if (store) set('kydon.data.v1', JSON.stringify(store))
+  }, { store: leer ? (() => { const d = emptyData(); d.athletes[0].profile.onboardingCompletedAt = '2026-01-01T00:00:00.000Z'; return d })() : bestand(), session: { access_token: k.access_token, refresh_token: k.refresh_token, token_type: 'bearer', expires_in: k.expires_in, expires_at: k.expires_at, user: k.user }, email: k.email })
+  if (!NEU) await page.evaluate(() => localStorage.setItem('kydon.sync.enabled', 'on'))
+  await profil(page)
+  return { page, context }
+}
+async function profil(page: Page) { await page.goto(`${BASE}/profil`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(3500); if (process.env.BILD) { await page.screenshot({ path: process.env.BILD }); console.log(page.url(), (await page.locator('body').innerText()).slice(0, 600)) } }
+/** Alte App: Knopf. Neue App: neu laden, der Abgleich läuft selbst. */
+async function abgleich(page: Page) {
+  if (NEU) { await profil(page); return }
+  if (!page.url().includes('/profil')) await profil(page)
+  const b = page.getByRole('button', { name: 'Jetzt abgleichen' })
+  if (await b.count()) { await b.click(); await page.waitForTimeout(2500) } else z('Abgleichknopf', 'nicht da')
+}
+const stand = (k: K) => sql(`select 'Anmeldekonto '||(select count(*) from auth.users where id='${k.id}')||', Dokumente '||(select count(*) from athlete_documents where owner_id='${k.id}')||', Reihen '||(select count(*) from athlete_series where owner_id='${k.id}')`)
+const sperre = (an: boolean, sek = 0) => sql(an ? `create or replace function public.zz_sperre() returns trigger language plpgsql as $$ begin perform pg_sleep(${sek}); raise exception 'Prüfsperre'; end $$; drop trigger if exists zz_sperre on auth.users; create trigger zz_sperre before delete on auth.users for each row execute function public.zz_sperre();` : 'drop trigger if exists zz_sperre on auth.users')
+async function loeschen(page: Page, warte = 5000) { await page.getByTestId('delete-account').click(); await page.getByTestId('delete-account-confirm').click(); await page.waitForTimeout(warte) }
+const anzeige = async (page: Page) => { const t: string[] = []; for (const l of ['[role=alert]', '[data-testid=delete-partial]', '[data-testid=delete-unclear]']) for (const e of await page.locator(l).all()) t.push((await e.innerText()).replace(/\s+/g, ' ')); return t.length ? [...new Set(t)].join(' || ') : `(keine Meldung, Seite ${new URL(page.url()).pathname}, ${(await page.locator('h1').allInnerTexts()).join('/')})` }
+const da = (page: Page) => page.evaluate(() => `Bestand auf dem Gerät ${JSON.stringify({ ...localStorage }).includes('QBESTAND') ? 'ja' : 'nein'}, Sitzung ${localStorage.getItem('kydon.auth') ? 'ja' : 'nein'}, Abgleich ${localStorage.getItem('kydon.sync.enabled') ?? '—'}, Vermerk ${localStorage.getItem('kydon.account.deleting.v1') ? 'ja' : 'nein'}`)
+const syncText = async (page: Page) => (await page.locator(NEU ? '[data-testid=sync-panel]' : 'section,div').filter({ hasText: /abgeglichen|hochgeladen|angemeldet sein|Keine Verbindung/ }).last().innerText().catch(() => '—')).replace(/\s+/g, ' ').slice(0, 220)
+const fall = (n: string, f: (b: Browser) => Promise<void>) => test(n, async ({ browser }) => { test.setTimeout(75_000); appendFileSync(process.env.OUT!, `\n## ${n}\n`); try { await f(browser) } finally { sperre(false) } })
+
+fall('L1 alles gut, zweites Gerät danach', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); await abgleich(A.page); z('vorher', stand(k)); const B = await geraet(b, k, true); await abgleich(B.page); z('B vorher', await da(B.page))
+  await loeschen(A.page); z('A zeigt', await anzeige(A.page)); z('A', await da(A.page)); z('Server', stand(k))
+  await abgleich(B.page); z('B nach Abgleich: Server', stand(k)); z('B', await da(B.page)); z('B zeigt', await anzeige(B.page)); z('B Abgleich', await syncText(B.page)); expect(stand(k)).toContain('Dokumente 0')
+  if (await B.page.getByTestId('delete-account').count()) { await loeschen(B.page); z('B löscht selbst: zeigt', await anzeige(B.page)) } })
+fall('L2 Anmeldekonto bleibt stehen (halb)', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); await abgleich(A.page); const B = await geraet(b, k, true); await abgleich(B.page); z('vorher', stand(k)); sperre(true)
+  await loeschen(A.page); z('A zeigt', await anzeige(A.page)); z('A', await da(A.page)); z('Server', stand(k))
+  await abgleich(A.page); z('A gleicht ab / lädt neu: Server', stand(k)); await abgleich(B.page); z('B gleicht ab: Server', stand(k)); z('B Abgleich', await syncText(B.page))
+  sperre(false); await profil(A.page); await loeschen(A.page); z('A zweiter Versuch zeigt', await anzeige(A.page)); z('Server', stand(k)) })
+fall('L3 gelöscht, Antwort verloren', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); await abgleich(A.page); z('vorher', stand(k))
+  await A.context.route('**/functions/v1/delete-account', async (r) => { if (r.request().method() === 'POST') await r.fetch(); await r.abort() })
+  await loeschen(A.page); z('A zeigt', await anzeige(A.page)); z('A', await da(A.page)); z('Server', stand(k)); await A.context.unroute('**/functions/v1/delete-account')
+  await abgleich(A.page); z('A gleicht ab: Server', stand(k)); await loeschen(A.page); z('A zweiter Versuch zeigt', await anzeige(A.page)); z('A', await da(A.page)) })
+fall('L4 halb und Antwort verloren, dann Zahlungsdienst gestört', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); await abgleich(A.page); z('vorher', stand(k)); sperre(true)
+  await A.context.route('**/functions/v1/delete-account', async (r) => { if (r.request().method() === 'POST') await r.fetch(); await r.abort() })
+  await loeschen(A.page); z('A zeigt', await anzeige(A.page)); z('Server', stand(k)); await A.context.unroute('**/functions/v1/delete-account')
+  await abgleich(A.page); z('A lädt neu: Server', stand(k)); z('A zeigt', await anzeige(A.page))
+  await fetch('http://127.0.0.1:12111/_set', { method: 'POST', body: JSON.stringify({ subs: { sub_z: { id: 'sub_z', status: 'active', customer: 'cus_z', metadata: { user_id: k.id }, items: { data: [{ price: { id: 'price_athlete_plus_y' } }] } } }, fail: { 'DELETE /v1/sub': 500, 'GET /v1/sub': 500 } }) })
+  sql(`insert into entitlements(user_id,product,status,stripe_subscription_id,stripe_customer_id,current_period_end) values('${k.id}','athlete_plus','active','sub_z','cus_z',now()+interval '1 year') on conflict do nothing`)
+  await loeschen(A.page); z('A zweiter Versuch zeigt', await anzeige(A.page)); z('A', await da(A.page)); z('Server', stand(k)); await fetch('http://127.0.0.1:12111/_set', { method: 'POST', body: JSON.stringify({ reset: true }) }) })
+fall('L5 anderes Fenster ändert, während gelöscht wird (halb)', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); await abgleich(A.page); z('vorher', stand(k)); const F = await A.context.newPage(); await profil(F); sperre(true, 2.5)
+  await loeschen(A.page, 700); await abgleich(F); await A.page.waitForTimeout(9000); z('A zeigt', await anzeige(A.page)); z('A', await da(A.page)); z('Server', stand(k)); await profil(F); z('Fenster 2 zeigt', await anzeige(F)); z('Server', stand(k)) })
+fall('L6 Voranfrage aus dem Browser', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); const log: string[] = []; A.page.on('console', (m) => { if (/CORS|delete-account/.test(m.text())) log.push(m.text().slice(0, 260)) }); await loeschen(A.page); z('Browser', log); z('A zeigt', await anzeige(A.page)); z('Server', stand(k)) })
+async function aendern(page: Page, wert: string) { await page.evaluate((w) => { const d = JSON.parse(localStorage.getItem('kydon.data.v1')!); d.athletes[0].notes = w; d.athletes[0].workouts = [...(d.athletes[0].workouts ?? [])]; localStorage.setItem('kydon.data.v1', JSON.stringify(d)) }, wert); await profil(page) }
+const status = async (page: Page) => page.locator('[data-testid=sync-status]').evaluate((e) => `${(e as HTMLElement).dataset.state} «${(e as HTMLElement).innerText}»`).catch(() => '—')
+const lokal = (page: Page) => page.evaluate(() => { const d = JSON.parse(localStorage.getItem('kydon.data.v1') ?? '{"athletes":[]}'); return d.athletes.map((a: any) => `${a.name}: Notiz ${a.notes}, ${a.results.length} Ergebnis`).join('; ') })
+const oben = (k: K) => sql(`select coalesce(string_agg((document->>'name')||': Notiz '||coalesce(document->>'notes','')||', '||coalesce(jsonb_array_length(document->'results'),0)||' Ergebnis','; '),'nichts') from athlete_documents where owner_id='${k.id}'`)
+fall('M1 halb gelöscht, zweites Gerät ändert danach', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); await abgleich(A.page); const B = await geraet(b, k, true); await abgleich(B.page); sperre(true); await loeschen(A.page); z('A zeigt', await anzeige(A.page)); z('Server', oben(k))
+  await profil(B.page); z('B ohne Änderung', await status(B.page)); z('Server', oben(k)); await aendern(B.page, 'NEU-B'); await B.page.waitForTimeout(4000); z('B nach Änderung', await status(B.page)); z('B lokal', await lokal(B.page)); z('Server', oben(k)); z('A zeigt weiter', (await anzeige(A.page)).slice(0, 120)) })
+fall('M2 anderes Fenster ändert WÄHREND der Löschung (halb)', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); await abgleich(A.page); const F = await A.context.newPage(); await profil(F); sperre(true, 3)
+  await loeschen(A.page, 800); await aendern(F, 'NEU-F'); z('während: Server', oben(k)); await A.page.waitForTimeout(11000); z('A zeigt', await anzeige(A.page)); z('A', await da(A.page)); z('Server', oben(k)) })
+fall('M3 nach «wurde nicht gelöscht» (L4) ändert A weiter', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); await abgleich(A.page); sperre(true)
+  await A.context.route('**/functions/v1/delete-account', async (r) => { if (r.request().method() === 'POST') await r.fetch(); await r.abort() }); await loeschen(A.page); await A.context.unroute('**/functions/v1/delete-account')
+  sql(`create or replace function public.zz_nein() returns trigger language plpgsql as $$ begin raise exception 'Prüfsperre'; end $$; create trigger zz_nein before update or delete on public.profiles for each row execute function public.zz_nein()`)
+  sperre(false); sql(`create or replace function public.zz_acc() returns trigger language plpgsql as $$ begin raise exception 'Prüfsperre'; end $$`)
+  sql(`drop trigger if exists zz_nein on public.profiles; insert into entitlements(user_id,product,status,stripe_subscription_id,stripe_customer_id,current_period_end) values('${k.id}','athlete_plus','active','sub_m','cus_m',now()+interval '1 year')`)
+  await fetch('http://127.0.0.1:12111/_set', { method: 'POST', body: JSON.stringify({ fail: { 'DELETE /v1/sub': 500, 'GET /v1/sub': 500 } }) })
+  await loeschen(A.page); z('A zeigt', await anzeige(A.page)); await fetch('http://127.0.0.1:12111/_set', { method: 'POST', body: JSON.stringify({ reset: true }) })
+  await profil(A.page); z('A Abgleich', await status(A.page)); z('Server', oben(k)); z('A Hinweis noch da?', await anzeige(A.page)); await aendern(A.page, 'NEU-A'); await A.page.waitForTimeout(4000); z('A nach Änderung', await status(A.page)); z('A lokal', await lokal(A.page)); z('Server', oben(k)) })
+fall('T1 Teaminhaber löscht, Gerät des Mitglieds', async (b) => {
+  const t = await konto(), m = await konto(); const T = await geraet(b, t); await abgleich(T.page); z('Inhaber', stand(t))
+  sql(`update accounts set role='coach' where id in ('${t.id}','${m.id}'); insert into entitlements(user_id,product,status,current_period_end) values('${t.id}','coach_team','active',now()+interval '1 year'); with x as (insert into teams(owner_id,name) values('${t.id}','T') returning id) insert into team_members(team_id,user_id,role) select id,'${m.id}','coach' from x`)
+  const M = await geraet(b, m, true); await abgleich(M.page); await abgleich(M.page); z('Mitglied lokal', await lokal(M.page))
+  await loeschen(T.page); z('Inhaber zeigt', await anzeige(T.page)); z('Inhaber', stand(t)); await abgleich(M.page); z('Mitglied lokal danach', await lokal(M.page)); z('Mitglied zeigt', await anzeige(M.page)); z('Mitglied im Konto', oben(m)) })
+fall('K1 Kontrolle: ändern ohne Löschung', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); await abgleich(A.page); z('A lokal', await lokal(A.page)); await aendern(A.page, 'NEU-A'); await A.page.waitForTimeout(4000); z('A lokal danach', await lokal(A.page)); z('Server', oben(k)) })
+fall('K2 halb gelöscht, B öffnet, dann ändert', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); await abgleich(A.page); const B = await geraet(b, k, true); await abgleich(B.page); z('B lokal vorher', await lokal(B.page)); sperre(true); await loeschen(A.page)
+  await profil(B.page); z('B lokal nach Öffnen', await lokal(B.page)); z('B sichtbar', (await B.page.locator('h1').allInnerTexts()).join('/')); await profil(B.page); z('B lokal nach zweitem Öffnen', await lokal(B.page))
+  const f = B.page.getByRole('textbox').first(); z('Feld', await f.getAttribute('aria-label') ?? await f.getAttribute('name')); await f.fill('Neuer Name'); await f.blur(); await B.page.waitForTimeout(6000); z('B lokal nach Eintippen', await lokal(B.page)); z('B', await status(B.page)); z('Server', oben(k)); z('B Meldungen', await anzeige(B.page)) })
+fall('K3 nur Abgleich aus/ohne halbe Löschung: Tippen', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); await abgleich(A.page); const f = A.page.getByRole('textbox').first(); await f.fill('Neuer Name'); await f.blur(); await A.page.waitForTimeout(6000); z('A lokal', await lokal(A.page)); z('Server', oben(k)) })
+const reste = (page: Page) => page.evaluate(async () => { const out = Object.entries({ ...localStorage }).filter(([, v]) => String(v).includes('QBESTAND')).map(([k]) => k); const db = await new Promise<IDBDatabase>((r) => { const q = indexedDB.open('kydon'); q.onsuccess = () => r(q.result) }); for (const n of db.objectStoreNames) { const s = db.transaction(n).objectStore(n); const [ks, vs] = await Promise.all([s.getAllKeys(), s.getAll()].map((q) => new Promise<any[]>((r) => { (q as IDBRequest).onsuccess = () => r((q as IDBRequest).result) }))); vs.forEach((v, i) => { if (JSON.stringify(v).includes('QBESTAND')) out.push(`${n}:${ks[i]}`) }) } return out })
+fall('N1 A: unklar, neu laden, dann Nein vom Zahlungsdienst', async (b) => {
+  const k = await konto(); const A = await geraet(b, k); await abgleich(A.page); z('A lokal vorher', await lokal(A.page)); sperre(true)
+  await A.context.route('**/functions/v1/delete-account', async (r) => { if (r.request().method() === 'POST') await r.fetch(); await r.abort() }); await loeschen(A.page); await A.context.unroute('**/functions/v1/delete-account'); sperre(false)
+  z('A lokal nach unklar', await lokal(A.page)); await profil(A.page); z('A lokal nach Neuladen', await lokal(A.page)); z('Reste von A', await reste(A.page))
+  sql(`insert into entitlements(user_id,product,status,stripe_subscription_id,stripe_customer_id,current_period_end) values('${k.id}','athlete_plus','active','sub_n','cus_n',now()+interval '1 year')`)
+  await fetch('http://127.0.0.1:12111/_set', { method: 'POST', body: JSON.stringify({ fail: { 'DELETE /v1/sub': 500, 'GET /v1/sub': 500 } }) })
+  await loeschen(A.page); z('A zeigt', await anzeige(A.page)); await fetch('http://127.0.0.1:12111/_set', { method: 'POST', body: JSON.stringify({ reset: true }) }); z('A lokal', await lokal(A.page)); z('Server', oben(k))
+  await A.page.goto(BASE); await A.page.waitForTimeout(3000); z('Startseite', (await A.page.locator('main').innerText()).replace(/\s+/g, ' ').slice(0, 300)) })

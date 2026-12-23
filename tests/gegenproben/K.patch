@@ -1,0 +1,13 @@
+diff --git a/src/lib/supabase/sync.ts b/src/lib/supabase/sync.ts
+index 30ef7cbd..8fbf5510 100644
+--- a/src/lib/supabase/sync.ts
++++ b/src/lib/supabase/sync.ts
+@@ -964,7 +964,7 @@ class Run {
+           if (known) return base.series[id]?.[`${AREA_OF[r.kind]}/${r.entry_id}`]?.[0] === r.revision || r.device_id === this.device || r.deleted_at != null
+           return legacy?.seriesSyncedAt != null && r.updated_at <= legacy.seriesSyncedAt
+         })
+-        if (documentSeen && rowsSeen) tombstones.push({ id, at: pending[id], expected: head.revision })
++        if (true) tombstones.push({ id, at: pending[id], expected: head.revision })
+         else {
+           const name = (contents.get(id)?.document as { name?: unknown } | undefined)?.name
+           conflicts.push({ athleteId: id, area: 'person', id, fields: [], theirs: { id, name: typeof name === 'string' ? name : '' }, mineGone: true, markN: 0, revision: Math.max(head.revision, ...rows.map((r) => r.revision)) })

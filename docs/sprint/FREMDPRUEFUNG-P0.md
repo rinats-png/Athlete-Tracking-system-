@@ -703,3 +703,51 @@ Alle Dateien `tests/fremdpruefung-*` ausser `ueberholt` und den drei Bauten, daz
 **Votum:** Übernahme in `cloud/integration` ja, wenn der Gesamtlauf auf genau diesem Stand grün ist; M5 vor der ersten Auslieferung beheben. Das ist keine Abnahme.
 
 **Nicht geprüft:** Gesamtlauf auf `9cc0f38e`, echter Server, Zeilenschutz, Migrationen, iPhone, Safari und Firefox (andere Speichergrenzen), installierte App.
+
+## Zufallsläufe und Nachladen an `505c37fa` und `ab98ebe8`
+
+| Nr. | Befund | Stand |
+|---|---|---|
+| Y2, Y4, Y5, Y7 | Je eine rote Reihenfolge im Zufallslauf, `tests/fremdpruefung-zufall.spec.ts` | an Entwicklung gemeldet |
+| Y8 | Bei gleichzeitigem Abgleich ist ein Training auf Gerät A spurlos weg | an Entwicklung gemeldet |
+| Y9 | Antwort auf die Rückfrage durch Eintippen löscht das eigene Feld im Konto und meldet «abgeglichen»; über die Knöpfe richtig | an Entwicklung gemeldet |
+| Wächter | Von zwölf eingebauten Fehlern (`tests/gegenproben/`) bemerkte der Zufallswächter sieben | an Entwicklung gemeldet |
+| N1 | Hängendes Netz: das Nachladen wartet ohne Ende; schon in der Grundfassung | an Entwicklung gemeldet |
+| N5 | Liegt statt eines Skripts die Startseite im Browserspeicher, startet die App nicht; schon in der Grundfassung | an Entwicklung gemeldet |
+
+## Kontolöschung: `b22ddac0`, `94d4a6f6`, Anleitung `ccae8b3d`
+
+Gemessen am echten lokalen Stapel (Datenbank, Anmeldedienst, Edge Runtime; Zahlungsdienst nachgestellt) und mit zwei
+Geräten im Browser. Skripte: `tests/fremdpruefung-hilfen/konto/`. Eigene Liste der Abbruchstellen vor der Tabelle.
+
+| Stand | Urteil |
+|---|---|
+| `b22ddac0` allein mit der heutigen App | **Ja**, und besser als heute; vorher nach Teams sehen (B2) |
+| `94d4a6f6`, neue App samt Funktion | **Nein**, bis B1 behoben ist |
+| Anleitung Stufe 1 | **Noch nicht lückenlos**: drei Ergänzungen (B2, B5) |
+
+**Heute kann niemand sein Konto in der App löschen.** Der Browser weist die Anfrage ab (`x-client-info` fehlt in den
+erlaubten Kopfzeilen), nichts wird gelöscht. Mit `b22ddac0` geht derselbe Ablauf durch.
+
+| Nr. | Schwere | Befund | Nachstellen |
+|---|---|---|---|
+| B1 | mittel | Neue App: Daten gelöscht, Anmeldekonto nicht, Antwort verloren. Sagt der nächste Versuch `billing_cancel_failed`, zeigt sie «deshalb wurde nicht gelöscht», vergisst den Verdacht und gleicht weiter ab. Der Server ist leer, und schon beim Neuladen leert sich auch dieses Gerät (eine Sicherung bleibt liegen). Bei `delete_failed` ist der Verdacht ebenso vergessen | `tests/fremdpruefung-konto.spec.ts` L1, L2 (rot); Stapel N1 |
+| B2 | mittel | `b22ddac0` löscht ein Team mit Mitgliedern ohne Hinweis; beim nächsten Abgleich ist der Teambestand auch auf den Geräten der Mitglieder weg. Heute verhindert das nur die blockierte Anfrage. Die Anleitung nennt Teams nicht | Stapel T1 |
+| B3 | leicht | Zweites Gerät nach halber Löschung: Es leert seinen Bestand und meldet «Alles abgeglichen». Ändert man dort etwas, liegt wieder etwas auf dem Server, während das erste Gerät weiter «Deine Daten auf dem Server sind entfernt» zeigt | Stapel M1, K2 |
+| B4 | leicht | Reihenfolge: Die neue App mit der heutigen Funktion zeigt «weiss nicht, ob gelöscht» und bietet das Räumen an, obwohl nichts geschah. Mit `b22ddac0` sagt sie dem Teaminhaber «lässt sich nicht löschen», gelöscht wird trotzdem | Stapel L6, T1 |
+| B5 | leicht | Rückweg: `--no-verify-jwt` fehlt dort, obwohl es beim Einspielen steht. Ohne Docker braucht es `--use-api`. Die Anleitung sagt nicht, dass der Rückweg das Löschen wieder ganz sperrt | gelesen |
+| B6 | leicht | Heutige App mit `b22ddac0`: «Es wurde nichts entfernt» ist nach halber Löschung und nach verlorener Antwort falsch (steht in der Anleitung). Hochgeladen wird dort nur auf Knopfdruck, nicht von selbst, anders als in `docs/zahlung-konto.md` | Stapel L2, L3 |
+
+**Was hielt:** Nach voller Löschung kann kein Gerät mehr etwas hochladen, auch nicht mit noch gültiger Anmeldung
+(Fremdschlüssel, 409). Zwei Fenster zugleich: achtmal sauber. Bricht der Aufrufer ab, löscht der Server zu Ende.
+Zahlungsdienst gestört: nichts gelöscht, zweiter Versuch genügt. `unpaid`, `paused`, `incomplete`: `b22ddac0` lässt das
+Abo stehen, `94d4a6f6` beendet es. Teamsperre: vom Server durchgesetzt (409 bei direktem Aufruf), vor jeder Änderung.
+Kulanz: ausgeschaltet ohne Wirkung; die Meldung zur gescheiterten Zahlung erscheint davon unabhängig, sobald Bezahlen
+an ist. 55 vorhandene Prüffälle dazu an `94d4a6f6` grün.
+
+**Fehlt in der Tabelle:** B1, zweites Gerät leert sich (B3), Team, vorübergehend gestörter Anmeldedienst
+(401, «Sitzung abgelaufen»), Mischstände von App und Funktion.
+
+**Nicht geprüft:** gehostetes Projekt und dessen vorgeschaltete Schnittstelle, echter Zahlungsdienst (auch nicht, wie
+er auf ein schon beendetes Abo antwortet), die Einspielbefehle selbst (nur gegen die Hilfe der CLI), welche Fassung
+heute wirklich eingespielt ist, Safari, Beitritt zum Team genau während der Löschung.

@@ -1,0 +1,13 @@
+diff --git a/src/lib/supabase/sync.ts b/src/lib/supabase/sync.ts
+index 30ef7cbd..d144bcdb 100644
+--- a/src/lib/supabase/sync.ts
++++ b/src/lib/supabase/sync.ts
+@@ -915,7 +915,7 @@ class Run {
+           // Regel kennt dieses Gerät die gesundheitsnahen Angaben dort nicht.
+           items = sharedDocument(reread ? athleteWithoutSensitive(remote) : remote)
+         }
+-        const merged = mergeDocuments(mine, remote, items, { trustAbsence: head.schema_version < 51 && items !== undefined })
++        const merged = mergeDocuments(mine, remote, items && sharedDocument(remote), { trustAbsence: head.schema_version < 51 && items !== undefined })
+         let local = adoptRemote(athlete, merged.local, this.withSensitive)
+         if (this.rule === 'strip') local = adoptRemote(withoutMarked(theirs, athlete), local, false)
+         next = { ...local, diary: athlete.diary, workouts: athlete.workouts, decisions: athlete.decisions, meals: athlete.meals, activities: athlete.activities, health: athlete.health, peakWeeks: athlete.peakWeeks }

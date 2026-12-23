@@ -1,0 +1,13 @@
+diff --git a/src/domain/syncSeries.ts b/src/domain/syncSeries.ts
+index dcb35b23..70c0b6fb 100644
+--- a/src/domain/syncSeries.ts
++++ b/src/domain/syncSeries.ts
+@@ -202,7 +202,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
+       // ausser der gemeinsame Stand fehlt oder ist unvollständig: dann entscheidet ein Mensch.
+       const mm = row.value && !before && !options.unsure && !options.halfway && !recalled(row) ? undefined : mark
+       const tm = row.value ? undefined : tombstone(area, id, mark, shared)
+-      const v = decide(area, m, row.value ?? undefined, shared, mm, tm)
++      const v = m && row.value ? { local: m, server: m, conflict: null } : decide(area, m, row.value ?? undefined, shared, mm, tm)
+       const same = m && v.local && isShared(area, v.local, sharedOf(area, m))
+       if (!same && (m || v.local)) pulled += 1
+       if (v.local) out.set(id, same ? m : v.local)

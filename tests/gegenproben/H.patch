@@ -1,0 +1,13 @@
+diff --git a/src/domain/syncSeries.ts b/src/domain/syncSeries.ts
+index dcb35b23..b19d137c 100644
+--- a/src/domain/syncSeries.ts
++++ b/src/domain/syncSeries.ts
+@@ -165,7 +165,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
+             conflicts.push({ ...was, fields: v.conflict.fields, theirs: v.conflict.theirs })
+             // Ohne gemeinsamen Stand steht unter dieser Kennung dort noch nichts: der Tag kam beim Zusammenführen
+             // unter die hiesige, und das Schreiben brach ab. Die andere wird gelöscht, also muss es diese geben.
+-            const missing = !before && m !== undefined
++            const missing = false
+             if (v.server && was.theirs && (missing || !isShared(area, v.server, sharedOf(area, was.theirs)))) {
+               pushes.push({ area, id, value: v.server, expected: before?.[0] ?? null, shared: sharedOf(area, v.server, v.conflict.fields) })
+             }

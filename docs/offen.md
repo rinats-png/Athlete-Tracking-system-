@@ -13,6 +13,11 @@ Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die l
 
 | Was | Wartet auf |
 |---|---|
+| Kontolöschung Stufe 1 (`b22ddac0`) einspielen? Fremdprüfung: Ja, vorher nach Teams mit Mitgliedern sehen; heute kann niemand sein Konto in der App löschen | Betreiber |
+| Anleitung Stufe 1 ergänzen: Abfrage nach Teams, `--no-verify-jwt` auch im Rückweg, `--use-api` ohne Docker (B2, B5) | Entwicklung |
+| Neue App sagt nach halber Löschung mit verlorener Antwort «wurde nicht gelöscht», obwohl die Daten weg sind (B1); vor der Auslieferung beheben | Entwicklung |
+| Zweites Gerät meldet nach halber Löschung «Alles abgeglichen» und lädt nach einer Änderung wieder hoch (B3) | Entwicklung |
+| Abgleich: Y2, Y4, Y5, Y7, Y8, Y9 und fünf unbemerkte Fehlerarten; Nachladen: N1, N5. Nachprüfung am genannten Endstand steht aus | Entwicklung |
 | Mittel, vor der ersten Auslieferung: Ist der Gerätespeicher voll und im anderen Fenster läuft schon die neue Fassung, überschreibt das alte Fenster deren letzte Eingabe still (M5) | Entwicklung |
 | Mittel: Ist der Gerätespeicher ganz voll, bleibt die Anmeldung ohne Grund bei «Einen Moment …» stehen (M9) | Entwicklung |
 | Leicht, vor der ersten Auslieferung: Weist der Server eine alte Fassung auch beim Erneuern der Anmeldung ab (426), wird der Mensch abgemeldet statt zum Aktualisieren aufgefordert (R1) | Entwicklung |

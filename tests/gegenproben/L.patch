@@ -1,0 +1,13 @@
+diff --git a/src/lib/supabase/sync.ts b/src/lib/supabase/sync.ts
+index 30ef7cbd..d1fbc8d1 100644
+--- a/src/lib/supabase/sync.ts
++++ b/src/lib/supabase/sync.ts
+@@ -932,7 +932,7 @@ class Run {
+         if (next !== athlete) this.pulled += 1
+         const print = fingerprint(this.documentOf(next))
+         base.documents[id] = { revision: content.revision, items: merged.base, mine: differs ? '' : print, sensitive: this.withSensitive }
+-        if (differs) documents.push({ id, document, expected: content.revision, revive: false, items: withOpen(sharedDocument(this.shape(merged.server)), merged.server, merged.conflicts), mine: print })
++        if (differs && false) documents.push({ id, document, expected: content.revision, revive: false, items: withOpen(sharedDocument(this.shape(merged.server)), merged.server, merged.conflicts), mine: print })
+       } else {
+         // Nichts gelesen, weil sich nichts geändert hatte. Hat sich INZWISCHEN
+         // hier etwas geändert, ist es im nächsten Lauf dran.

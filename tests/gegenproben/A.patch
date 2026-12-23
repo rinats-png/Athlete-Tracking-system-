@@ -1,0 +1,13 @@
+diff --git a/src/domain/syncSeries.ts b/src/domain/syncSeries.ts
+index dcb35b23..413fec3c 100644
+--- a/src/domain/syncSeries.ts
++++ b/src/domain/syncSeries.ts
+@@ -183,7 +183,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
+           if (!isShared(area, m, shared)) pushes.push({ area, id, value: m, expected: before[0], shared: sharedOf(area, m) })
+         } else if (shared === GONE) {
+           delete nextBase[key]
+-        } else if (mark?.gone) {
++        } else if (mark?.gone || true) {
+           pushes.push({ area, id, value: null, expected: before[0], shared: null })
+         } else {
+           delete nextBase[key]

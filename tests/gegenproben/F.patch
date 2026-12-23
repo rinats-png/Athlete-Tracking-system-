@@ -1,0 +1,13 @@
+diff --git a/src/domain/syncSeries.ts b/src/domain/syncSeries.ts
+index dcb35b23..8638fabf 100644
+--- a/src/domain/syncSeries.ts
++++ b/src/domain/syncSeries.ts
+@@ -200,7 +200,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
+       if (row.value && ((row.own && before && !isOpen(shared) && !options.reread) || recalled(row))) shared = sharedOf(area, row.value)
+       // Lebt die Zeile und kennt dieses Gerät sie nicht (mehr), gilt sie, nicht die alte Marke —
+       // ausser der gemeinsame Stand fehlt oder ist unvollständig: dann entscheidet ein Mensch.
+-      const mm = row.value && !before && !options.unsure && !options.halfway && !recalled(row) ? undefined : mark
++      const mm = row.value && !before && !options.unsure && !recalled(row) ? undefined : mark
+       const tm = row.value ? undefined : tombstone(area, id, mark, shared)
+       const v = decide(area, m, row.value ?? undefined, shared, mm, tm)
+       const same = m && v.local && isShared(area, v.local, sharedOf(area, m))

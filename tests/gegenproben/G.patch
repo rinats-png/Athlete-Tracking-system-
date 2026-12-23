@@ -1,0 +1,13 @@
+diff --git a/src/domain/syncSeries.ts b/src/domain/syncSeries.ts
+index dcb35b23..17431d38 100644
+--- a/src/domain/syncSeries.ts
++++ b/src/domain/syncSeries.ts
+@@ -86,7 +86,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
+     const now = new Date().toISOString()
+     // Von diesem Gerät geschrieben, die Antwort ging verloren, und seither hier gelöscht: die Löschung ist die jüngere
+     // Aussage. Ohne das käme der Eintrag still zurück, denn einen gemeinsamen Stand mit dieser Zeile gibt es nicht.
+-    const recalled = (r: ReadRow) => r.own && !options.unsure && base[`${area}/${r.id}`] === undefined && marks.get(`${area}/${r.id}`)?.gone === true
++    const recalled = (r: ReadRow) => false && r.own && !options.unsure && base[`${area}/${r.id}`] === undefined && marks.get(`${area}/${r.id}`)?.gone === true
+ 
+     /*
+      * Derselbe Eintrag unter zwei Kennungen: ein Tagebuchtag, den zwei Geräte

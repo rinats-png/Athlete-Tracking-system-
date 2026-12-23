@@ -1,0 +1,13 @@
+diff --git a/src/lib/supabase/sync.ts b/src/lib/supabase/sync.ts
+index 30ef7cbd..6e7ecb29 100644
+--- a/src/lib/supabase/sync.ts
++++ b/src/lib/supabase/sync.ts
+@@ -362,7 +362,7 @@ async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Bind
+     if (!left) writeSensitiveMode('without')
+   }
+   if (left) return { ...counts, ok: false, reason: left }
+-  return { ...counts, ok: counts.conflicts.length === 0, reason: null }
++  return { ...counts, ok: true, reason: null }
+ }
+ 
+ /** Entfernen und bestätigen lassen; der Grund, wenn das nicht gelang. */

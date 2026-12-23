@@ -1,0 +1,13 @@
+diff --git a/src/lib/supabase/sync.ts b/src/lib/supabase/sync.ts
+index 30ef7cbd..ee8691b5 100644
+--- a/src/lib/supabase/sync.ts
++++ b/src/lib/supabase/sync.ts
+@@ -892,7 +892,7 @@ class Run {
+       const leave = () => {
+         this.unreadable = true
+         conflicts.push(...previous.filter((c) => c.athleteId === id && !(known && (SERIES_AREAS as readonly string[]).includes(c.area))))
+-        const rest = known ? withSeries(athlete, { first: false, reread }) : athlete
++        const rest = athlete
+         kept.push(rest)
+         changed ||= rest !== athlete
+       }
