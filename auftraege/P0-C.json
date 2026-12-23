@@ -22,7 +22,8 @@
   "src/i18n/da.extra.json",
   "src/i18n/nb.extra.json",
   "src/i18n/nl.extra.json",
-  "tests/besitzer-rueckfrage.spec.ts"
+  "tests/besitzer-rueckfrage.spec.ts",
+  "tests/kontobindung.spec.ts"
  ],
  "haengtAb": [
   "P0-S1"
