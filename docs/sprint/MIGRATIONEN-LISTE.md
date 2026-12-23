@@ -17,6 +17,9 @@ Alles Gemessene stammt von einem lokalen Stapel, nicht vom gehosteten Dienst.
 | 7 | Schlüssel für versiegelte Reste nach dem Abmelden ([Entwurf 09](ENTWURF-ABMELDEN-VERSCHLUESSELT.md)) | Entwurf, SQL geprüft, App nicht gebaut | – |
 | 8 | Aufbewahrung Stufe 1 ([Konzept](AUFBEWAHRUNG-90-TAGE.md)) | Konzept, Rechtsprüfung offen | 1 |
 | 9 | Rolle «Beides», eigenes Profil (`cloud/s-supabase-rolle`) | Entwurf, Einbau erst nach P0; Datei jetzt `20261223100000_personal_profile.sql` | 1 und 5a |
+| 10 | Löschsperre für Zusagen, Termine, Freigaben und Quellen ([Entwurf](entwuerfe/loeschsperre-ergaenzung.sql), [SRV-1](SRV-1.md)) | Entwurf, geprüft, Fremdprüfung offen; nach 12 noch einmal | 2 |
+| 11 | Fassungsgrenze `20261224100000_app_gate.sql` ([SRV-1](SRV-1.md)) | lokal geprüft, Fremdprüfung offen; wirkt erst nach dem Einschalten | 1 |
+| 12 | Einwilligung am Server `20261224110000_health_consent.sql` ([SRV-1](SRV-1.md)) | wie 11; Regel `health` erst mit einer App, die den Nachweis schreibt | 11 |
 | – | Schutz des Widerrufs ([Entwurf](entwuerfe/einwilligung-schutz.sql)) | **nicht nötig**, solange nur ausgelieferte Fassungen im Umlauf sind: die heutige App kennt die Tabelle nicht | – |
 
 5 bis 7 hängen nicht voneinander ab. Jede bekommt beim Einbau eine neue Nummer **nach** `20261222150000`.
@@ -46,9 +49,9 @@ Der Löschschutz aus B für die neuen Tabellen steht am Ende von 5a. Dafür muss
 - Registrierung über den Anmeldedienst (Athlet, Trainer), Konto ganz löschen, Löschen nach einem Abbruch wiederholen: in Ordnung.
 - Nach dem Räumen sind geltende KI-Einwilligung, offene Einladungen ins eigene Team, Kalender-Abo, Gesundheitsquellen und Erinnerungstermine weg. Der Widerruf und die Push-Anmeldung der Geräte bleiben, ein Nachbarkonto verliert nichts (B7).
 - **Kalender-Abo:** Anlegen während der Sperre 403. Die alte Adresse liefert nach dem Räumen noch bis zu einer Minute aus dem Zwischenspeicher der Function, danach 404; ein neues Abo nach dem Weiternutzen geht.
-- **Lücke:** Ein noch angemeldetes Gerät kann während der Sperre weiter `ai_consents`, `push_due`, `push_agenda` und `push_training` schreiben (201). Nach dem Weiternutzen gelten diese Zeilen. Bei der KI-Einwilligung wäre das eine Zusage aus der Zeit der Sperre. Vorschlag: `a_refuse_deleted` auch dort.
+- **Lücke:** Ein noch angemeldetes Gerät kann während der Sperre weiter `ai_consents`, `push_due`, `push_agenda` und `push_training` schreiben (201). Nach dem Weiternutzen gelten diese Zeilen. Bei der KI-Einwilligung wäre das eine Zusage aus der Zeit der Sperre. Vorschlag: `a_refuse_deleted` auch dort. **Entworfen: Nr. 10**, dort auch `health_shares` und `health_connections`.
 - **Für die App zu wissen:** Nach «Konto weiter nutzen» fehlt der Schlüssel der Gesundheitsangaben am Konto. Die alte Phrase gilt nicht mehr, das Gerät legt eine neue an; danach sind alle Angaben vom Gerät wieder im Konto und auf einem neuen Gerät lesbar. Die App muss das sagen.
-- **Schon heute so, nicht durch B:** Der Server verlangt für `health_entries` keine Einwilligung. Das hält nur die App ein.
+- **Schon heute so, nicht durch B:** Der Server verlangt für `health_entries` keine Einwilligung. Das hält nur die App ein. **Entworfen: Nr. 12.**
 
 **Einladung**
 - Kein zweiter Lauf möglich (`relation "coach_invites" already exists`), keine Transaktion darum.

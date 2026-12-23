@@ -17,13 +17,13 @@ Stand: 23. Dezember 2026
 | Stiller Verlust: zwei Geräte senden dasselbe Feld gleichzeitig, eine Antwort geht verloren | Sitzung Architektur (Entwurf), dann Fremdprüfung |
 | Löschschutz (neue Fassung) leert in kurzem Zeitfenster ein Gerät ohne Hinweis | Sitzung Zahlung/Konto |
 | Bestätigter Rückgang verschwindet: Zusatzhinweis einführen? | Betreiber (Nr. 5) |
-| Server soll Gesundheitsangaben ohne Einwilligung abweisen? | Betreiber (Nr. 6) |
+| Gesundheitsangaben ohne Einwilligung am Server abweisen: entworfen und lokal geprüft ([SRV-1](sprint/SRV-1.md)) | Fremdprüfung, Rechtstext, App-Teil, dann Freigabe |
 | Altersgrenze für alte Messungen im Gruppenrang? | Betreiber (Nr. 7) |
 | Verbrauch: 15 % übrig oder verbraucht? | Betreiber |
 | «Konto löschen», einfache Serverfunktion einspielen | Betreiber (Bericht, Abschnitt I, Nr. 1) |
 | Methoden 17 und 20: genügt eine KI-Prüfung? | Betreiber (Nr. 2) |
 | Rechtstext Trainerpläne, Freigabe (4) nicht vorauswählen | Betreiber (Nr. 3), danach Rechtsprüfung |
-| Alte App-Fassungen vom Abgleich abweisen | Betreiber (Nr. 4) |
+| Alte App-Fassungen vom Abgleich abweisen: entworfen und lokal geprüft ([SRV-1](sprint/SRV-1.md)) | Fremdprüfung, Versuch am Testprojekt, dann Freigabe |
 | Abgleich, Prüfcommit Stufe 1 und Stufe 2, dann 2000 Zufallsläufe und echte lokale Datenbank auf dem Endstand | Sitzung Abgleich, Fremdprüfung, Supabase |
 | Tagesregel (gleichzeitige Änderungen am selben Tag): zurückgestellt, Vorschlag mit Serverteil | Architektur |
 | Rückfallfassung lässt sich nicht sauber ausliefern; alte und neue App in zwei Reitern verlieren Ungesendetes | Entwicklung B; **vor der ersten Auslieferung** |

@@ -1,5 +1,7 @@
 # Konzept: alte App-Fassungen kontrolliert abweisen
 
+**Umsetzung am Server (Entwurf, nicht eingespielt):** [SRV-1.md](SRV-1.md).
+
 Entwurf für die Koordination. Grundsatzentscheidung des Betreibers vom 23.12.2026: abweisen, **nach** erfolgreicher
 Auslieferung. Keine Migration gebaut. Gemessen am lokalen Stack mit einer zweiten Schnittstelle
 (`tests/real/abweisung.real.ts`, `abweisung.sql`); Vorgeschichte in [ABGLEICH-REGRESSION.md](ABGLEICH-REGRESSION.md).

@@ -1,0 +1,339 @@
+// Prüffälle zu SRV-1 am echten lokalen Stapel (stapel.sh): Anmeldedienst, PostgREST und Datenbank, keine Nachbauten.
+//   set -a; . <arbeitsordner>/srv1.env; set +a; node --test tests/real/srv1/srv1.test.mjs
+// Spielt die Ergänzung zur Löschsperre selbst ein, NACHDEM die Lücke ohne sie gezeigt ist. Für einen zweiten Lauf den Stapel neu bauen.
+import assert from 'node:assert/strict'
+import { execFileSync, spawn } from 'node:child_process'
+import { createHmac } from 'node:crypto'
+import { mkdtempSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { pathToFileURL } from 'node:url'
+import { build } from 'esbuild'
+
+const { SRV1_REST: REST, SRV1_AUTH: AUTH, SRV1_REPO: REPO, SRV1_JWT: JWT } = process.env
+for (const u of [REST, AUTH]) if (!/^http:\/\/(127|172|192\.168|10)\.[\d.]+:\d+$/.test(u ?? '')) throw new Error('nur der lokale Stapel')
+
+const psql = (q, rolle = 'postgres') => execFileSync('docker', ['exec', '-i', 'srv1_db', 'psql', '-U', rolle, '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-qAt'], { input: q, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }).trim()
+const sqlFehler = (q) => { try { psql(q); return null } catch (e) { return String(e.stderr) } }
+const warte = (ms) => new Promise((r) => setTimeout(r, ms))
+const NEU = 'kydon-schema/53', ALT = 'supabase-js-web/2.45.0', KUENFTIG = 'kydon-schema/60'
+const VERSION = '2026-12-24'
+
+let n = 0
+async function konto(rolle = 'athlete') {
+  const email = `srv1.${Date.now().toString(36)}.${n++}@pruef.test`
+  const r = await (await fetch(`${AUTH}/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, password: 'Pruef-lokal-1', data: { display_name: 'P', role: rolle } }) })).json()
+  assert.ok(r.access_token, JSON.stringify(r))
+  return { id: r.user.id, email, token: r.access_token, refresh: r.refresh_token }
+}
+async function ruf(k, methode, pfad, body, kopf = {}) {
+  const { app = KUENFTIG, ...mehr } = kopf
+  const r = await fetch(`${REST}${pfad}`, { method: methode, headers: { ...(k ? { authorization: `Bearer ${k.token}` } : {}), 'content-type': 'application/json', prefer: 'return=representation', 'x-client-info': app, ...mehr }, body: body === undefined ? undefined : JSON.stringify(body) })
+  const t = await r.text()
+  return { status: r.status, body: t ? JSON.parse(t) : null, kopf: r.headers }
+}
+const rpc = (k, name, a = {}, kopf) => ruf(k, 'POST', `/rpc/${name}`, a, kopf)
+const UPSERT = { prefer: 'resolution=merge-duplicates,return=representation' }
+const gesund = (k, a, id, mehr = {}, kopf = {}) => ruf(k, 'POST', '/health_entries?on_conflict=owner_id,athlete_id,entry_id', { owner_id: k.id, athlete_id: a, entry_id: id, payload: 'v1.x', device_id: 'p', deleted_at: null, ...mehr }, { ...UPSERT, ...kopf })
+const dok = (k, a, document, kopf = {}, owner = k.id) => ruf(k, 'POST', '/athlete_documents?on_conflict=owner_id,athlete_id', { owner_id: owner, athlete_id: a, schema_version: 53, document }, { ...UPSERT, ...kopf })
+const tag = (k, a, payload, expected = null, kopf) => rpc(k, 'push_series', { p_owner: k.id, p_rows: [{ athlete_id: a, kind: 'diary', entry_id: 'e1', day: '2026-12-01', payload, device_id: 'p', schema_version: 53, expected, deleted: false }] }, kopf)
+const zusage = (k, mehr = {}) => ruf(k, 'POST', '/sensitive_consents?on_conflict=user_id', { user_id: k.id, version: '2026-10-13', age_confirmed: true, withdrawn_at: null, ...mehr }, UPSERT)
+const grenze = (a, m, grund = 'Prüffall: belegte Gefahr, Widerrufenes kommt wieder') => psql(`select public.set_app_gate('${a}', ${m}, '${grund}')`)
+const zeilen = (k, a) => Number(psql(`select count(*) from public.health_entries where owner_id='${k.id}' and athlete_id='${a}'`))
+
+// --- Löschsperre --------------------------------------------------------------------------------------
+const sperrSchreiben = async (k) => ({
+  ki: (await ruf(k, 'POST', '/ai_consents?on_conflict=user_id', { user_id: k.id, version: 'x', age_confirmed: true, withdrawn_at: null }, UPSERT)).status,
+  nah: (await zusage(k)).status,
+  termin: (await ruf(k, 'POST', '/push_due?on_conflict=user_id', { user_id: k.id, due_at: '2027-01-01T00:00:00Z' }, UPSERT)).status,
+  agenda: (await ruf(k, 'POST', '/push_agenda?on_conflict=user_id,kind', { user_id: k.id, kind: psql("select (regexp_match(pg_get_constraintdef(oid), '''([a-z_]+)'''))[1] from pg_constraint where conrelid='public.push_agenda'::regclass and contype='c' and pg_get_constraintdef(oid) like '%kind%'"), due_at: '2027-01-01T00:00:00Z' }, UPSERT)).status,
+  training: (await ruf(k, 'POST', '/push_training', { user_id: k.id, due_at: '2027-01-01T00:00:00Z' })).status,
+  quelle: (await ruf(k, 'POST', '/health_connections?on_conflict=user_id,provider', { user_id: k.id, provider: 'apple_health' }, UPSERT)).status,
+  freigabe: (await ruf(k, 'POST', '/health_shares?on_conflict=owner_id,coach_id,athlete_id,category', { owner_id: k.id, coach_id: trainer.id, athlete_id: 'a', category: 'lab', envelope: 'e'.repeat(120), payload: 'v1.x' }, UPSERT)).status,
+})
+let trainer
+test('L1 vorher: während der Löschsperre nimmt der Server Zusagen, Termine und Freigaben an', async () => {
+  trainer = await konto('coach')
+  const k = await konto()
+  psql(`select public.begin_account_deletion('${k.id}')`)
+  assert.deepEqual(await sperrSchreiben(k), { ki: 201, nah: 201, termin: 201, agenda: 201, training: 201, quelle: 201, freigabe: 201 })
+})
+test('L2 mit der Ergänzung: alles 403, Widerruf und Löschen gehen, der Server selbst schreibt weiter, danach geht es wieder', async () => {
+  const datei = readFileSync(join(REPO, 'docs/sprint/entwuerfe/loeschsperre-ergaenzung.sql'), 'utf8')
+  psql(datei); psql(datei)
+  const k = await konto()
+  const vor = await sperrSchreiben(k)
+  psql("select public.set_consent_rule('health', false, '{" + VERSION + "}', 60)")
+  assert.equal((await rpc(k, 'grant_health_consent', { p_athlete_id: 'a', p_version: VERSION, p_age_confirmed: true })).body.status, 'ok')
+  psql(`select public.begin_account_deletion('${k.id}')`)
+  assert.deepEqual(Object.values(vor), Array(7).fill(201), 'ohne Sperre unverändert')
+  assert.deepEqual(Object.values(await sperrSchreiben(k)), Array(7).fill(403))
+  assert.equal((await rpc(k, 'grant_health_consent', { p_athlete_id: 'b', p_version: VERSION, p_age_confirmed: true })).status, 403)
+  const jetzt = new Date().toISOString()
+  for (const t of ['ai_consents', 'sensitive_consents']) assert.equal((await ruf(k, 'PATCH', `/${t}?user_id=eq.${k.id}`, { withdrawn_at: jetzt })).body.length, 1, `${t}: Widerruf`)
+  assert.equal((await rpc(k, 'withdraw_health_consent', { p_athlete_id: 'a' })).body.shares, 1, 'Widerruf nimmt die Freigabe mit')
+  assert.equal((await rpc(k, 'withdraw_health_consent', { p_athlete_id: 'c' })).body.status, 'ok', 'auch ohne Nachweis')
+  psql(`update public.push_due set sent_for = due_at where user_id = '${k.id}'`)
+  for (const t of ['push_due', 'push_agenda', 'push_training', 'health_connections']) assert.ok((await ruf(k, 'DELETE', `/${t}?user_id=eq.${k.id}`)).body.length > 0, `${t}: löschen`)
+  await rpc(k, 'resume_account')
+  assert.ok(Object.values(await sperrSchreiben(k)).every((s) => s < 300), 'nach «Konto weiter nutzen»')
+})
+test('L3 Kontodaten löschen: geltende Zusage weg, Widerruf bleibt', async () => {
+  const k = await konto()
+  await rpc(k, 'grant_health_consent', { p_athlete_id: 'a', p_version: VERSION, p_age_confirmed: true })
+  await rpc(k, 'withdraw_health_consent', { p_athlete_id: 'b' })
+  psql(`select public.begin_account_deletion('${k.id}')`); psql(`select public.delete_account_data('${k.id}')`)
+  assert.equal(psql(`select string_agg(athlete_id || ':' || coalesce(ended_by,'gilt'), ',') from public.health_layer_consents where owner_id='${k.id}'`), 'b:withdrawn')
+})
+
+// --- Fassungsgrenze --------------------------------------------------------------------------------------
+test('G1 ausgeliefert, aber nicht eingeschaltet: niemand wird abgewiesen, nichts lässt sich heben', async () => {
+  const k = await konto()
+  assert.equal((await dok(k, 'a', { results: [] }, { app: ALT })).status, 201)
+  assert.match(sqlFehler("select public.set_app_gate('documents', 53)"), /nicht eingeschaltet/)
+  psql("alter role authenticator set pgrst.db_pre_request = 'public.check_app_version'; notify pgrst, 'reload config'", 'supabase_admin')
+  await warte(1500)
+  assert.equal((await dok(k, 'a', { results: [] }, { app: ALT })).status, 200, 'Grenze 0')
+})
+test('G2 heben nur nach 14 Tagen und unter 2 %; früher nur mit Beleg; ohne Auslieferung nie', async () => {
+  const heben = (g = 'null') => sqlFehler(`begin; select public.set_app_gate('documents', 53, ${g}); rollback;`)
+  assert.match(heben("'Prüffall: belegte Gefahr, Widerrufenes'"), /nicht als ausgeliefert/)
+  psql("insert into public.app_releases values (53, now() - interval '13 days'), (60, now())")
+  assert.match(heben(), /Übergangsfrist/)
+  assert.equal(heben("'Prüffall: belegte Gefahr, Widerrufenes'"), null)
+  assert.match(heben("'kurz'"), /Übergangsfrist/)
+  psql("update public.app_releases set released_at = now() - interval '15 days' where schema_version = 53")
+  assert.match(heben(), /Anteil alter Geräte/)
+  // 100 Sitzungen: 1 von 100 alt geht, 2 von 100 (genau 2 %) nicht.
+  const k = await konto()
+  const probe = (alt) => sqlFehler(`begin; delete from public.app_sessions; delete from auth.sessions;
+    insert into auth.sessions (id, user_id, created_at) select gen_random_uuid(), '${k.id}', now() from generate_series(1, 100);
+    insert into auth.sessions (id, user_id, created_at, refreshed_at) select gen_random_uuid(), '${k.id}', now() - interval '40 days', (now() - interval '8 days') at time zone 'utc' from generate_series(1, 50);
+    insert into public.app_sessions select id, user_id, 53 from auth.sessions where created_at > now() - interval '1 day' order by id limit ${100 - alt};
+    select public.set_app_gate('documents', 53); rollback;`)
+  assert.equal(probe(1), null, '1 %, die 50 seit 8 Tagen stillen zählen nicht')
+  assert.match(probe(2), /Anteil alter Geräte: 0.0200/)
+})
+test('G3 zählen: je Sitzung einmal, Lesen zählt nicht, Aktualisieren zählt um', async () => {
+  const k = await konto()
+  const steht = () => psql(`select string_agg(schema_version::text, ',') from public.app_sessions where user_id='${k.id}'`)
+  await ruf(k, 'GET', '/accounts', undefined, { app: NEU }); assert.equal(steht(), '')
+  await rpc(k, 'note_app_version', {}, { app: ALT }); assert.equal(steht(), '')
+  await rpc(k, 'note_app_version', {}, { app: NEU }); await rpc(k, 'note_app_version', {}, { app: NEU }); assert.equal(steht(), '53')
+  await rpc(k, 'note_app_version', {}, { app: KUENFTIG }); assert.equal(steht(), '60')
+  assert.equal((await ruf(k, 'GET', '/app_sessions')).status, 403)
+  assert.equal((await rpc(k, 'set_app_gate', { p_area: 'documents', p_min_schema: 0 })).status, 403)
+})
+test('G4 Grenze 53: die alte App liest und schreibt nicht mehr, alles Übrige bleibt erreichbar', async () => {
+  const k = await konto()
+  await dok(k, 'a', { results: [1] }); await gesund(k, 'a', 'x')
+  await ruf(k, 'POST', '/health_shares', { owner_id: k.id, coach_id: trainer.id, athlete_id: 'a', category: 'lab', envelope: 'e'.repeat(120), payload: 'v1.x' })
+  grenze('documents', 53); grenze('health', 53)
+  const st = async (m, p, b, app) => (await ruf(k, m, p, b, { app })).status
+  for (const app of [ALT, 'kydon-schema/52', 'kydon-schema/x', '']) {
+    assert.equal(await st('GET', '/athlete_documents', undefined, app), 426)
+    assert.equal(await st('GET', '/athlete_series', undefined, app), 426)
+    assert.equal(await st('GET', '/health_entries', undefined, app), 426)
+    assert.equal((await tag(k, 'a', {}, null, { app })).status, 426)
+    assert.equal((await gesund(k, 'a', 'y', {}, { app })).status, 426)
+  }
+  assert.equal(await st('GET', '/athlete_documents', undefined, NEU), 200)
+  assert.equal((await tag(k, 'a', { weightKg: 70 }, null, { app: NEU })).status, 200)
+  // Frei für die alte App: Bestandsfrage, Konto, Widerruf, Zusage, Freigabe beenden, Zweitschrift löschen.
+  assert.equal((await rpc(k, 'my_pool_owner', {}, { app: ALT })).status, 200)
+  assert.equal(await st('GET', '/accounts', undefined, ALT), 200)
+  assert.equal((await zusage(k)).status, 201)
+  assert.equal((await ruf(k, 'PATCH', `/sensitive_consents?user_id=eq.${k.id}`, { withdrawn_at: new Date().toISOString() }, { app: ALT })).body.length, 1)
+  assert.equal((await ruf(k, 'DELETE', `/health_shares?owner_id=eq.${k.id}`, undefined, { app: ALT })).body.length, 1)
+  assert.equal((await ruf(k, 'DELETE', `/health_entries?owner_id=eq.${k.id}`, undefined, { app: ALT })).body.length, 1)
+  // Anmeldung: eigener Dienst, die Prüfung erreicht ihn nicht. Der Service-Schlüssel ist ausgenommen.
+  for (const [art, b] of [['password', { email: k.email, password: 'Pruef-lokal-1' }], ['refresh_token', { refresh_token: k.refresh }]])
+    assert.equal((await fetch(`${AUTH}/token?grant_type=${art}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) })).status, 200)
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url')
+  const t = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ role: 'service_role', exp: 4e9 })}`
+  assert.equal((await ruf({ token: `${t}.${createHmac('sha256', JWT).update(t).digest('base64url')}` }, 'GET', '/athlete_documents?limit=1', undefined, { app: ALT })).status, 200)
+})
+test('G5 der Browser kann die 426 lesen: dieselben Freigaben wie bei 200', async () => {
+  const k = await konto()
+  const kopf = async (app) => { const r = await ruf(k, 'GET', '/athlete_documents', undefined, { app, origin: 'http://127.0.0.1:4803' }); return [r.status, r.kopf.get('access-control-allow-origin')] }
+  const [a, frei] = await kopf(NEU), [b, zu] = await kopf(ALT)
+  assert.deepEqual([a, b, zu], [200, 426, frei]); assert.ok(frei)
+})
+test('G6 nur der betroffene Bereich: Gesundheitsschicht gesperrt, Messwerte gehen weiter', async () => {
+  const k = await konto()
+  psql("select public.set_app_gate('documents', 0)")
+  assert.equal((await dok(k, 'a', { results: [] }, { app: ALT })).status, 201)
+  assert.equal((await ruf(k, 'GET', '/health_entries', undefined, { app: ALT })).status, 426)
+})
+test('G7 ein Fehler in der Prüfung lässt die Anfrage durch', async () => {
+  const k = await konto()
+  psql('alter table public.app_sessions rename to app_sessions_weg')
+  try { assert.equal((await dok(k, 'a', { results: [] }, { app: NEU })).status, 201) } finally { psql('alter table public.app_sessions_weg rename to app_sessions') }
+  assert.equal((await ruf(k, 'GET', '/health_entries', undefined, { app: ALT })).status, 426, 'danach gilt sie wieder')
+})
+
+// --- Gesundheitsnahe Angaben im Klartext ------------------------------------------------------------------
+test('S0 die Regel lässt sich nicht ohne Fassungsgrenze einschalten und ruht, wenn die Grenze sinkt', async () => {
+  psql("select public.set_app_gate('documents', 0)")
+  assert.match(sqlFehler("select public.set_consent_rule('sensitive', true)"), /Fassungsgrenze/)
+  grenze('documents', 53); psql("select public.set_consent_rule('sensitive', true)")
+  const k = await konto()
+  assert.equal((await dok(k, 'a', { profile: { restingHr: 50 } })).status, 403)
+  psql("select public.set_app_gate('documents', 0)")
+  assert.equal((await dok(k, 'a', { profile: { restingHr: 50 } })).status, 201)
+  grenze('documents', 53)
+})
+test('S1 ohne, mit, nach Widerruf, falsche Fassung, ohne Altersbestätigung', async () => {
+  const k = await konto()
+  const r = await dok(k, 'a', { profile: { restingHr: 50 } })
+  assert.deepEqual([r.status, r.body.hint, r.body.details], [403, 'consent_required', 'sensitive'])
+  assert.equal((await tag(k, 'a', { sleepHours: 7.5 })).status, 403)
+  assert.equal((await dok(k, 'a', { profile: { restingHr: null }, results: [{ score: 3 }] })).status, 201, 'Leistungsdaten gehen')
+  assert.equal((await tag(k, 'a', { weightKg: 70, sleepHours: null })).status, 200)
+  await zusage(k, { version: '2025-01-01' }); assert.equal((await tag(k, 'b', { stress: 3 })).status, 403)
+  await zusage(k, { age_confirmed: false }); assert.equal((await tag(k, 'b', { stress: 3 })).status, 403)
+  await zusage(k); assert.equal((await tag(k, 'b', { stress: 3 })).status, 200)
+  assert.equal((await dok(k, 'c', { profile: { restingHr: 50 } })).status, 201)
+  await ruf(k, 'PATCH', `/sensitive_consents?user_id=eq.${k.id}`, { withdrawn_at: new Date().toISOString() })
+  assert.equal((await dok(k, 'c', { profile: { restingHr: 51 } })).status, 403)
+  assert.equal((await dok(k, 'c', { profile: { restingHr: 50 }, results: [1] })).status, 200, 'Unverändertes darf mit zurück')
+  assert.equal((await dok(k, 'c', { profile: {}, results: [1] })).status, 200, 'räumen geht')
+  assert.equal((await dok(k, 'c', { profile: { restingHr: 50 } })).status, 403, 'und kommt nicht wieder')
+})
+test('S2 Team: gefragt wird, wer schreibt', async () => {
+  const inhaber = await konto('coach'), t = await konto('coach')
+  psql(`insert into public.entitlements (user_id, product, status, source, started_at) values ('${inhaber.id}', 'coach_team', 'active', 'pruefung', now())`)
+  await rpc(inhaber, 'create_team', { p_name: 'P' })
+  await rpc(t, 'accept_team_invite', { p_token: (await rpc(inhaber, 'create_team_invite')).body })
+  await zusage(inhaber, { kind: 'coach' })
+  assert.equal((await dok(inhaber, 'a', { profile: { restingHr: 50 } })).status, 201)
+  assert.equal((await dok(t, 'a', { profile: { restingHr: 50 }, results: [1] }, {}, inhaber.id)).status, 200, 'unverändert')
+  assert.equal((await dok(t, 'a', { profile: { restingHr: 60 } }, {}, inhaber.id)).status, 403)
+})
+test('S3 dieselbe Liste wie die App (src/domain/sensitiveData.ts)', async () => {
+  const datei = join(mkdtempSync(join(tmpdir(), 'srv1-')), 'app.mjs')
+  await build({ stdin: { contents: "export { athleteWithoutSensitive, SENSITIVE_OBSERVATION_KEYS } from '@/domain/sensitiveData'", resolveDir: REPO }, bundle: true, format: 'esm', platform: 'node', outfile: datei, alias: { '@': join(REPO, 'src') }, logLevel: 'error' })
+  const app = await import(pathToFileURL(datei))
+  const voll = {
+    profile: { restingHr: 50, maxHr: 190 }, biometrics: [{ id: 'b', measuredOn: '2026-12-01', bodyWeightKg: 70, bodyFatPercent: 12, restingHr: 51 }],
+    assessments: [{ id: 'as', readiness: { sleep: 3 } }], observations: [...app.SENSITIVE_OBSERVATION_KEYS, 'body_mass_kg'].map((key) => ({ id: key, key, value: 1 })),
+    diary: [{ id: 'd', day: '2026-12-01', weightKg: 70, sleepHours: 7, sleepQuality: 3, energy: 3, stress: 3, soreness: 3, sessions: [{ id: 's', giScore: 0, energyFeel: 3, carbs: 60 }] }],
+    trainingBlocks: [{ id: 't', completions: [{ sessionId: 'x', day: '2026-12-01', avgHr: 140, maxHr: 170, pain: true }] }],
+  }
+  const liste = (d) => JSON.parse(psql(`select coalesce(json_agg(x), '[]') from public.sensitive_in_document('${JSON.stringify(d)}') x`))
+  assert.deepEqual(liste(app.athleteWithoutSensitive(voll)), [], 'was die App ohne Zusage schickt, geht durch')
+  // Umgekehrt: jedes Feld, das die App entfernt, erkennt der Server.
+  const blaetter = (v, p = '') => (v && typeof v === 'object' ? Object.entries(v).flatMap(([k, w]) => blaetter(w, `${p}/${Array.isArray(v) && w?.id ? w.id : k}`)) : v == null || v === false ? [] : [p])
+  const ohne = new Set(blaetter(app.athleteWithoutSensitive(voll)))
+  const entfernt = new Set(blaetter(voll).filter((p) => !ohne.has(p)).map((p) => (p.startsWith('/observations/') ? p.split('/').slice(0, 3).join('/') : p)))
+  assert.equal(liste(voll).length, entfernt.size, [...entfernt].join(' '))
+})
+
+// --- Verschlüsselte Gesundheitsschicht -------------------------------------------------------------------------
+const zusagen = (k, a, gesehen = null, v = VERSION) => rpc(k, 'grant_health_consent', { p_athlete_id: a, p_version: v, p_age_confirmed: true, p_seen_withdrawal: gesehen })
+const widerrufen = (k, a) => rpc(k, 'withdraw_health_consent', { p_athlete_id: a })
+test('H0 einschalten verlangt die Grenze der Fassung, die den Nachweis schreibt', () => {
+  assert.match(sqlFehler("select public.set_consent_rule('health', true)"), /Fassungsgrenze/)
+  grenze('health', 60); psql("select public.set_consent_rule('health', true)")
+})
+test('H1 abweisen ohne Zusage, je Person; `sensitive_consents` gilt hier nicht', async () => {
+  const k = await konto()
+  await zusage(k)
+  const r = await gesund(k, 'a', 'x')
+  assert.deepEqual([r.status, r.body.hint, r.body.details], [403, 'consent_required', 'health'])
+  assert.equal((await rpc(k, 'grant_health_consent', { p_athlete_id: 'a', p_version: VERSION, p_age_confirmed: false })).body.status, 'age')
+  assert.equal((await zusagen(k, 'a', null, 'alt')).body.status, 'version')
+  assert.equal((await zusagen(k, 'a')).body.status, 'ok'); assert.equal((await zusagen(k, 'a')).body.status, 'same')
+  assert.equal((await gesund(k, 'a', 'x')).status, 201)
+  assert.equal((await gesund(k, 'b', 'x')).status, 403, 'andere Person')
+  assert.equal((await ruf(k, 'POST', '/health_shares', { owner_id: k.id, coach_id: trainer.id, athlete_id: 'b', category: 'lab', envelope: 'e'.repeat(120), payload: 'v1.x' })).status, 403)
+  assert.equal((await ruf(k, 'POST', '/health_layer_consents', { owner_id: k.id, athlete_id: 'b', version: VERSION, granted_at: new Date().toISOString() })).status, 403, 'kein direkter Schreibzugriff')
+  const fremd = await konto()
+  assert.deepEqual((await ruf(fremd, 'GET', '/health_layer_consents')).body, [])
+})
+test('H2 Widerruf: sofort, nimmt Zweitschrift und Freigabe mit, zweites Gerät schreibt nicht zurück, alte Zusage ohne Netz hebt ihn nicht auf', async () => {
+  const k = await konto()
+  await zusagen(k, 'a'); await gesund(k, 'a', 'x'); await zusagen(k, 'b'); await gesund(k, 'b', 'x')
+  await ruf(k, 'POST', '/health_shares', { owner_id: k.id, coach_id: trainer.id, athlete_id: 'a', category: 'lab', envelope: 'e'.repeat(120), payload: 'v1.x' })
+  const w = (await widerrufen(k, 'a')).body
+  assert.deepEqual([w.entries, w.shares, zeilen(k, 'a'), zeilen(k, 'b')], [1, 1, 0, 1])
+  assert.equal((await gesund(k, 'a', 'x')).status, 403)
+  const z = (await zusagen(k, 'a')).body
+  assert.deepEqual([z.status, z.withdrawn_at], ['withdrawn', w.withdrawn_at])
+  assert.equal((await widerrufen(k, 'a')).body.withdrawn_at, w.withdrawn_at, 'zweimal: derselbe Zeitpunkt')
+  assert.equal((await zusagen(k, 'a', w.withdrawn_at)).body.status, 'ok')
+  assert.equal(zeilen(k, 'a'), 0, 'eine neue Zusage bringt nichts zurück')
+})
+test('H3 Bestand ohne Nachweis: lesen, löschen und vermerken gehen; Inhalt und Wiederbeleben nicht', async () => {
+  const k = await konto()
+  psql("select public.set_consent_rule('health', false)")
+  for (const id of ['x', 'y', 'z']) await gesund(k, 'a', id, { payload: `v1.${'g'.repeat(9000)}` })
+  psql("select public.set_consent_rule('health', true)")
+  const wo = (id) => `/health_entries?owner_id=eq.${k.id}&entry_id=eq.${id}`
+  assert.equal((await ruf(k, 'GET', '/health_entries')).body.length, 3)
+  assert.equal((await ruf(k, 'PATCH', wo('x'), { payload: 'v1.neu' })).status, 403)
+  assert.equal((await ruf(k, 'PATCH', wo('x'), { deleted_at: new Date().toISOString() })).status, 200)
+  assert.equal((await ruf(k, 'PATCH', wo('x'), { deleted_at: null })).status, 403)
+  assert.equal((await gesund(k, 'a', 'm', { payload: 'v1.widerrufe', deleted_at: new Date().toISOString() })).status, 201, 'Vermerk über Widerrufe')
+  assert.equal((await gesund(k, 'a', 'g', { payload: `v1.${'g'.repeat(9000)}`, deleted_at: new Date().toISOString() })).status, 403, 'kein Inhalt als Vermerk getarnt')
+  assert.equal((await ruf(k, 'PATCH', wo('y'), { athlete_id: 'b' })).status, 403, 'nicht auf eine andere Person umhängen')
+  assert.equal((await ruf(k, 'DELETE', wo('z'))).body.length, 1)
+  assert.equal((await dok(k, 'a', {})).status, 201)
+  assert.equal((await ruf(k, 'PATCH', `/athlete_documents?owner_id=eq.${k.id}&athlete_id=eq.a`, { deleted_at: new Date().toISOString() })).status, 200, 'Person löschen')
+  assert.equal((await widerrufen(k, 'a')).body.entries, 3)
+})
+test('H4 neue Textfassung: alte Zusage gilt nicht mehr, neue löst sie ab, Verlauf bleibt', async () => {
+  const k = await konto()
+  await zusagen(k, 'a')
+  psql("select public.set_consent_rule('health', true, '{2027-01-01}')")
+  assert.equal((await gesund(k, 'a', 'x')).status, 403)
+  assert.equal((await zusagen(k, 'a', null, '2027-01-01')).body.status, 'ok')
+  assert.equal((await gesund(k, 'a', 'x')).status, 201)
+  assert.equal(psql(`select string_agg(coalesce(ended_by, 'gilt'), ',' order by id) from public.health_layer_consents where owner_id='${k.id}'`), 'replaced,gilt')
+  psql(`select public.set_consent_rule('health', true, '{${VERSION}}')`)
+})
+
+// --- Gleichzeitigkeit --------------------------------------------------------------------------------------------
+/** Eine Sitzung an der Datenbank, die als dieses Konto schreibt und offen bleibt. */
+function sitzung(k) {
+  const p = spawn('docker', ['exec', '-i', 'srv1_db', 'psql', '-U', 'authenticator', '-h', '127.0.0.1', '-d', 'postgres', '-qAt'], { env: { ...process.env } })
+  let aus = ''
+  p.stdout.on('data', (d) => (aus += d)); p.stderr.on('data', (d) => (aus += d))
+  const sende = async (q, bis = 'FERTIG') => { aus = ''; p.stdin.write(`${q}\n\\echo ${bis}\n`); for (let i = 0; i < 400 && !aus.includes(bis); i++) await warte(20); return aus }
+  return { sende, start: () => sende(`begin; set local role authenticated; select set_config('request.jwt.claims', '${JSON.stringify({ sub: k.id, role: 'authenticated' })}', true);`), zu: () => p.stdin.end() }
+}
+test('N1 Schreiber vor dem Widerruf: der Widerruf wartet und nimmt die Zeile mit', async () => {
+  const k = await konto()
+  await zusagen(k, 'a'); await gesund(k, 'a', 'x')
+  const s = sitzung(k); await s.start()
+  assert.doesNotMatch(await s.sende(`update public.health_entries set payload='v1.spaet' where owner_id='${k.id}'; insert into public.health_entries(owner_id,athlete_id,entry_id,payload) values ('${k.id}','a','neu','v1.neu');`), /ERROR/)
+  let fertig = false
+  const w = widerrufen(k, 'a').then((r) => { fertig = true; return r })
+  await warte(500); assert.equal(fertig, false, 'der Widerruf wartet')
+  await s.sende('commit;'); s.zu()
+  assert.equal((await w).body.entries, 2); assert.equal(zeilen(k, 'a'), 0)
+})
+test('N2 50 Läufe Schreiben gegen Widerruf: nie bleibt etwas, nie eine Verklemmung', async () => {
+  const stand = {}
+  await Promise.all(Array.from({ length: 50 }, async () => {
+    const k = await konto()
+    await zusagen(k, 'a'); await gesund(k, 'a', 'x')
+    const r = await Promise.all([gesund(k, 'a', 'x', { payload: 'v1.a' }), ruf(k, 'PATCH', `/health_entries?owner_id=eq.${k.id}`, { payload: 'v1.b' }), widerrufen(k, 'a'), gesund(k, 'a', 'y')])
+    for (const x of r) stand[x.status] = (stand[x.status] ?? 0) + 1
+    assert.equal(r[2].status, 200, JSON.stringify(r[2].body)); assert.equal(zeilen(k, 'a'), 0)
+  }))
+  assert.deepEqual(Object.keys(stand).filter((s) => !['200', '201', '403'].includes(s)), [], JSON.stringify(stand))
+})
+test('N3 gesundheitsnah: der Widerruf wartet auf den laufenden Schreiber, danach geht nichts mehr', async () => {
+  const k = await konto()
+  await zusage(k)
+  const s = sitzung(k); await s.start()
+  assert.doesNotMatch(await s.sende(`insert into public.athlete_documents(owner_id,athlete_id,schema_version,document) values ('${k.id}','a',53,'{"profile":{"restingHr":50}}');`), /ERROR/)
+  let fertig = false
+  const w = ruf(k, 'PATCH', `/sensitive_consents?user_id=eq.${k.id}`, { withdrawn_at: new Date().toISOString() }).then((r) => { fertig = true; return r })
+  await warte(500); assert.equal(fertig, false)
+  await s.sende('commit;'); s.zu()
+  assert.equal((await w).body.length, 1)
+  assert.equal((await dok(k, 'b', { profile: { restingHr: 50 } })).status, 403)
+})
