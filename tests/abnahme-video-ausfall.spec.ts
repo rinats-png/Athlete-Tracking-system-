@@ -22,11 +22,11 @@ function video(): Buffer {
   return readFileSync(ziel)
 }
 
-type Fenster = { ausfallAb: number; laden: number; rufe: number }
+type Fenster = { ausfallAb: number; laden: number; rufe: number; danach: number }
 async function vorbereiten(page: Page, ausfallAb: number) {
   await page.addInitScript(({ punkte, ausfallAb }) => {
     const w = window as unknown as Fenster
-    Object.assign(w, { ausfallAb, laden: 0, rufe: 0 })
+    Object.assign(w, { ausfallAb, laden: 0, rufe: 0, danach: 0 })
     Object.defineProperty(globalThis, '__KYDON_POSE_REPLAY__', {
       get() {
         w.laden++
@@ -35,6 +35,7 @@ async function vorbereiten(page: Page, ausfallAb: number) {
         return (ms: number) => {
           start ??= ms
           w.rufe++
+          if (kaputt) w.danach++
           const k = Math.round(((ms - start) / 1000) * 30)
           // Wie der echte Graph: einmal gescheitert, scheitert er immer.
           if (kaputt || k >= w.ausfallAb) {
@@ -48,7 +49,7 @@ async function vorbereiten(page: Page, ausfallAb: number) {
   }, { punkte: PUNKTE, ausfallAb })
   await openDemo(page)
 }
-const stand = (page: Page) => page.evaluate(() => ({ laden: (window as unknown as Fenster).laden, rufe: (window as unknown as Fenster).rufe }))
+const stand = (page: Page) => page.evaluate(() => ({ laden: (window as unknown as Fenster).laden, rufe: (window as unknown as Fenster).rufe, danach: (window as unknown as Fenster).danach }))
 const wieder = (page: Page) => page.evaluate(() => { (window as unknown as Fenster).ausfallAb = 1e9 })
 
 async function sprung(page: Page, datei: Buffer) {
@@ -79,7 +80,8 @@ for (const [name, bild] of [['im Flug', Math.round((AB + AUF) / 2)], ['kurz nach
     await expect(page.getByTestId('jump-save-block')).toHaveCount(0)
     const erst = await stand(page)
     expect(erst.laden).toBe(1)
-    expect(erst.rufe, 'nach dem Ausfall nicht weiter gerufen').toBeLessThanOrEqual(bild + 1)
+    // Gezählt statt aus der Bildzahl geschlossen: WebKit liest beim Springen ein Bild doppelt.
+    expect(erst.danach, 'nach dem Ausfall nicht weiter gerufen').toBe(0)
     expect(erst.rufe).toBeGreaterThan(bild / 2)
     await page.getByTestId('jump-manual').click()
     await expect(page.getByTestId('jump-analysis')).toBeVisible()

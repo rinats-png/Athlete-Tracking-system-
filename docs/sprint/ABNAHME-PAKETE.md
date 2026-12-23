@@ -245,6 +245,19 @@ Offen, gering: Unter dem Hinweis der Laufanalyse stehen weiter Tipps zur Aufnahm
 Erkennungsfälle sind in Firefox und WebKit grün; zwei Firefox-Fälle brachen beim Neuladen im Prüfaufbau ab (`NS_BINDING_ABORTED`) und waren in anderen Durchgängen grün. Die Fälle «Ausfall mitten im Sprung» liefen
 dort in die Frist von 90 Sekunden (rund 450 Bilder je Video) und laufen mit längerer Frist neu: **in Firefox und WebKit noch ohne Nachweis.**
 
+**A18, erste Prüfung der Fachlogik** (`cloud/b-bewertung` `f5080218`, eigene Fälle `abnahme-bewertung` auf `cloud/s-abnahme-bewertung` `4337864f`): **noch nicht abnahmefähig**, es gibt noch keinen Bildschirm.
+Hält stand: keine Stufe aus Datensatz oder Orientierung (alle Grenzen, 36 Werte je Fall), Darstellung je Gruppengrösse, Norm nur mit Anspruch (zurzeit keine), Arten unabhängig, keine Zusammenlegung, Ziel und
+Entwicklung für 160 Tests in beide Richtungen mit Zufallsreihen, Rangbereich gegen eigene Simulation, Übersicht mit 161 × 5 Einträgen und Grund. Bei fünf eingebauten Fehlern wurde jeweils der passende Fall rot.
+
+| Mangel | Schwere | Was | Nachstellen |
+|---|---|---|---|
+| BW-1 | mittel, wirkt erst mit dem Profil | Der Schlüssel der Bezugsgrösse enthält nur Gruppenname, Kohorte und Sportart. Studie, Geschlecht, Alter und Art der Zahl fehlen: «P62» und «6 % über dem Median» tragen denselben Schlüssel, ebenso Männer und Frauen. Im Bestand haben 27 von 67 Schlüsseln mehrere Arten von Zahlen; mehrere Studien unter einem Schlüssel gibt es heute nicht. Verstösst gegen P2 und P5, sobald ein Diagramm sich darauf verlässt | `Schlüssel: Gleicher Schlüssel …` |
+| BW-2 | mittel | Die Art wechselt mit der Personenzahl. Dieselbe Wettkampfquelle ist ab 120 Personen «Datensatz» und darunter «Orientierung»; auch eine Norm würde unter 120 zur Orientierung. Kniebeuge und Kreuzheben zählen nur deshalb als Orientierung: ohne sie 24 statt 26 | `B7: Die Art hängt an der Quelle …` |
+| BW-4 | vorläufig, Betreiber entscheidet | Ab 200 Personen rechnet die App einen Rang zwischen den Marken («P62,5»). Entscheidung 06 nennt nur P10, Viertel und P90, ab 400 P5 und P95 | `B4, strenge Lesart …` |
+| BW-3 | Lücke für `cloud/b-profil` | Bei Entwicklung und Ziel steht der Test im Schlüssel. Nach der Regel «nur gleicher Schlüssel in ein Diagramm» lässt sich damit kein Netzdiagramm über mehrere Tests bauen, das Entscheidung 08 ausdrücklich erlaubt | Schlüssel zweier Tests vergleichen |
+
+Die acht Fragen (B15 bis B22), die Ausblendung der vier Punktwerte (B12) und alle Anzeigen sind auf diesem Stand nicht prüfbar.
+
 **Kriterien für die neuen Pakete A18 bis A24** stehen in [ABNAHMEKRITERIEN-2312.md](ABNAHMEKRITERIEN-2312.md), die Anleitung für das echte iPhone in [PRUEFUNG-IPHONE.md](PRUEFUNG-IPHONE.md).
 
 ### Schutzregeln auf `bffee9b0` (cloud/s-schutz-2, noch nicht in cloud/integration)
