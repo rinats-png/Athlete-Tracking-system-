@@ -204,7 +204,7 @@ function Fold({ summary, children }: { summary: string | null; children: ReactNo
   }
   return (
     <details
-      className="mt-4 rounded-[18px] bg-surface text-ink"
+      className="mt-4 on-page rounded-[18px] bg-surface text-ink"
       open={open}
       onKeyDown={(e) => {
         if (e.target instanceof HTMLSelectElement) byKey.current = true

@@ -131,9 +131,9 @@ export function BlockScreen() {
         <SafetyNote ids={block.sessions.filter((s) => !s.removed && (!block.libraryPlanId || sessionInWeek(s, shownWeek, block.weeks))).flatMap((s) => s.blocks.map(safetyIdOfBlock))} className="mx-4 mb-2" />
         <ul>
           {[...block.sessions].filter((s) => !block.libraryPlanId || sessionInWeek(s, shownWeek, block.weeks)).sort((a, b) => a.day - b.day).map((s) => (
-            <li key={s.id} className={cn('border-t border-line px-4 py-3 first:border-t-0', s.removed && 'opacity-60')} data-testid={`block-session-${s.id}`}>
+            <li key={s.id} className={cn('border-t border-line px-4 py-3 first:border-t-0', s.removed && 'bg-surface-sunken')} data-testid={`block-session-${s.id}`}>
               <p className="font-display text-[15px] font-semibold">
-                {slot(s)} · {sessionName(s, t)}
+                <span className={cn(s.removed && 'line-through')}>{slot(s)} · {sessionName(s, t)}</span>
                 {s.removed && <span className="ml-2 text-[12px] font-normal text-ink-muted">{t('block.removed')}</span>}
               </p>
               <p className="text-[12px] text-ink-secondary">{sessionSource(s, t)}</p>

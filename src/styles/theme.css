@@ -588,6 +588,27 @@ main { overflow-wrap: break-word; }
 }
 @media (forced-colors: active) { .deep-card { border: 1px solid CanvasText; } }
 
+/* Helle Fläche in einer dunklen Karte (Aufklapper der Stationskarte): dort
+   gelten wieder die Schriftrollen der Seite, gemerkt am Wurzelelement. */
+:root {
+  --page-ink: var(--ink);
+  --page-ink-secondary: var(--ink-secondary);
+  --page-ink-muted: var(--ink-muted);
+  --page-accent-text: var(--accent-text);
+  --page-warning: var(--warning);
+  --page-line: var(--line);
+  --page-eyebrow: var(--eyebrow);
+}
+.on-page {
+  --ink: var(--page-ink);
+  --ink-secondary: var(--page-ink-secondary);
+  --ink-muted: var(--page-ink-muted);
+  --accent-text: var(--page-accent-text);
+  --warning: var(--page-warning);
+  --line: var(--page-line);
+  --eyebrow-ink: var(--page-eyebrow);
+}
+
 /* Hauptkarte der Übersicht (Vorschau 17B): Testbild rechts, Schleier von
    links, Schrift immer hell — auch ohne Bild (offline) lesbar. */
 .measure-hero {
