@@ -1,0 +1,31 @@
+# Nur auf dem Prüfzweig; gehört nicht in die Integration. Bildschirmfälle zum Abgleich in WebKit und Firefox.
+# Playwright-WebKit ist nicht Safari auf dem Gerät.
+name: Abgleich Browser
+on:
+  push:
+    branches: ['cloud/s-abgleich-browser']
+permissions:
+  contents: read
+jobs:
+  faelle:
+    name: ${{ matrix.browser }} ${{ matrix.teil }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, firefox]
+        teil: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: scripts/cloud/bau.sh "$PWD/dist"
+      - run: npx playwright test $(cat scripts/cloud/abgleich-faelle.txt) --project=${{ matrix.browser }} --shard=${{ matrix.teil }}/4 --workers=2 --retries=0 --trace off
+        env:
+          KYDON_DIST: ${{ github.workspace }}/dist
+          KYDON_ALLE_BROWSER: '1'
