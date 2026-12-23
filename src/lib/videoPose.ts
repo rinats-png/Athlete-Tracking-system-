@@ -89,7 +89,7 @@ export function detectOrDiscard(detector: VideoPoseDetector, source: HTMLVideoEl
     } catch {
       // schon geschlossen
     }
-    throw new DetectionFailed('detection failed', { cause: e })
+    throw new DetectionFailed(e instanceof Error ? e.message : 'detection failed', { cause: e })
   }
 }
 
