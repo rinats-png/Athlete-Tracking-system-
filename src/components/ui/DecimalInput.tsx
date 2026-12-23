@@ -29,12 +29,15 @@ import { formatInputNumber, readInputNumber, stepInputNumber } from '@/lib/forma
 export function DecimalInput({
   value,
   onValue,
+  draft,
   whole = false,
   ...rest
 }: {
   value: number | null | undefined
   /** `invalid`: es steht Text da, der keine eindeutige Zahl ist, auch «+» oder «-» allein (nicht dasselbe wie leer). */
-  onValue: (value: number | null, invalid?: boolean) => void
+  onValue: (value: number | null, invalid?: boolean, text?: string) => void
+  /** Unlesbarer Text von früher (Zwischenstand): steht beim Öffnen wieder da, solange `value` leer ist. */
+  draft?: string
   /** Ganze Zahlen erwartet: Zifferntastatur ohne Komma. Geprüft und gemeldet wird in `CheckedNumberInput`. */
   whole?: boolean
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange' | 'inputMode'>) {
@@ -42,7 +45,7 @@ export function DecimalInput({
   const locale = toAppLocale(i18n.resolvedLanguage)
   const hintId = useId()
   const current = value ?? null
-  const [text, setText] = useState(() => formatInputNumber(current, locale))
+  const [text, setText] = useState(() => (current == null && draft ? draft : formatInputNumber(current, locale)))
   const [seen, setSeen] = useState<{ value: number | null; locale: string }>({ value: current, locale })
 
   if (seen.value !== current || seen.locale !== locale) {
@@ -91,7 +94,7 @@ export function DecimalInput({
           const raw = e.target.value
           setText(raw)
           const next = readInputNumber(raw, locale)
-          onValue(next.value, next.value == null && next.state !== 'empty')
+          onValue(next.value, next.value == null && next.state !== 'empty', raw)
         }}
         onKeyDown={(e) => {
           rest.onKeyDown?.(e)

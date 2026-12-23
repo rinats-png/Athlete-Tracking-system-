@@ -5215,6 +5215,7 @@
       "later": "Plus tard"
     },
     "unitSave": {
+      "unread": "Non repris, car la saisie n’est pas un nombre valable : {{sets}}.",
       "reportNoted": "Tu as saisi une gêne ou un retour. Cette séance est déjà faite dans le plan ; pour ne pas les perdre, ils y sont ajoutés. Il faut pour cela l’effort ressenti.",
       "reportGone": "La séance prévue n’existe plus. Tes indications ne sont pas perdues, mais restent uniquement sur cet appareil ; une gêne cochée y bloque les augmentations de charge pendant 14 jours.",
       "buttonReport": "Enregistrer les indications et terminer",

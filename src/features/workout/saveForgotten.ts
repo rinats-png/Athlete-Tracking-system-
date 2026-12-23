@@ -1,6 +1,6 @@
 import i18n from 'i18next'
 import { forgottenAssumedPlanned, forgottenElapsedS, lastActivity, type ActiveWorkout } from '@/domain/activeWorkout'
-import { forgottenWorkout, reportedFinish, setsOf } from '@/domain/forgottenWorkout'
+import { forgottenWorkout, reportedFinish, setsOf, unreadSetsOf } from '@/domain/forgottenWorkout'
 import { catalogKeyOf } from '@/domain/catalogKey'
 import { loadExtra } from '@/i18n'
 import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
@@ -42,8 +42,11 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
     const report = unit.kind === 'plan' ? reportedFinish(unit.data) : null
     const minutes = given(finish?.minutes, 600) ?? Math.min(600, Math.max(1, Math.round(forgottenElapsedS(unit, now.getTime()) / 60)))
     const sets = setsOf(unit.data)
+    // Abgehakte Sätze, deren Zahl nicht zu lesen war: sie fehlen im Trainingslog, die Notiz nennt sie wörtlich.
+    const unread = unreadSetsOf(unit.data)
+    const noted = (text: string) => (unread.length > 0 ? `${text} ${i18n.t('workout.unitSave.unread', { sets: unread.join('; '), interpolation: { escapeValue: false } })}` : text)
     const planned = !manual && forgottenAssumedPlanned(unit, now.getTime())
-    const outcome = report && chosen != null ? bookUnit(app, unit, { rpe: chosen, minutes }, i18n.t('workout.unitSave.note')) : false
+    const outcome = report && chosen != null ? bookUnit(app, unit, { rpe: chosen, minutes }, noted(i18n.t('workout.unitSave.note'))) : false
     if (outcome === 'booked') {
       notice = { title: unit.title, minutes, sets: sets.length, planned, ...(manual ? { manual: true, rated: true } : {}), report: 'done', ...(sets.length === 0 ? { body: 'noSets' as const } : {}) }
       continue
@@ -55,8 +58,8 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
       now: now.toISOString(),
       newId,
       legacyOf: catalogKeyOf,
-      note: i18n.t(manual ? 'workout.unitSave.note' : 'workout.forgotten.note'),
-      notePlanned: manual ? undefined : i18n.t('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 }),
+      note: noted(i18n.t(manual ? 'workout.unitSave.note' : 'workout.forgotten.note')),
+      notePlanned: manual ? undefined : noted(i18n.t('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 })),
     })
     if (entry) saveWorkout(entry, { rpeNotRecorded: entry.rpe == null, origin: unit, athleteId: unit.athleteId ?? cur.athleteId })
     let kept: AutoSaved['report'] = outcome === 'noted' ? 'noted' : undefined

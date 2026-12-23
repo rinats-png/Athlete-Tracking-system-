@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
+import de from '../src/i18n/de.extra.json' with { type: 'json' }
 import { exportAthlete, importAthlete } from '../src/lib/store/handover'
 import type { StoredData } from '../src/lib/store/localStore'
 import { readAthlete } from '../src/lib/store/readAthlete'
@@ -60,6 +61,20 @@ test.describe('Zuordnung', () => {
     const s = bestand(0) as unknown as Lose
     s.deletions = [{ area: 'person', id: 'weg', at: '2026-10-12T00:00:00.000Z', n: 1, gone: true }]
     await mitQ(page, s as unknown as StoredData, [abgewiesen('athlete-1', wert('fremd'))])
+    expect(await eigene(page)).toEqual([])
+  })
+
+  test('«Alles löschen» nimmt auch Abgewiesenes mit: die neue «athlete-1» bekommt nichts davon', async ({ page }) => {
+    await openStore(page, bestand(0))
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await page.locator('h1').first().waitFor()
+    await page.evaluate(([k, h]) => localStorage.setItem(k as string, JSON.stringify(h)), [Q, [abgewiesen('athlete-1', wert('alt'))]] as const)
+    await page.getByRole('button', { name: de.profile.reset, exact: true }).click()
+    await page.getByRole('button', { name: de.profile.resetYes, exact: true }).click()
+    await expect.poll(() => liesQ(page)).toEqual([])
+    // Die nächste Person beginnt neu, wieder als «athlete-1».
+    await page.evaluate((neu) => localStorage.setItem('kydon.data.v1', JSON.stringify(neu)), bestand(0))
+    await neuLaden(page)
     expect(await eigene(page)).toEqual([])
   })
 
@@ -182,7 +197,8 @@ test('Speichern scheitert beim Laden einmal: die Meldung kommt beim nächsten St
 })
 
 test.describe('Unlesbares geht an keiner Maske still verloren', () => {
-  test('Trainingslog: abgehakter Satz mit «90kg» wird nicht ohne Gewicht gespeichert', async ({ page }) => {
+  /** Freie Einheit «Probe» mit einer Übung starten, zurück aus dem Vollbild zur Liste. */
+  const starte = async (page: Page) => {
     await openDemo(page)
     await page.addInitScript(() => localStorage.setItem('kydon.workout.startCard', 'on'))
     await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
@@ -190,27 +206,90 @@ test.describe('Unlesbares geht an keiner Maske still verloren', () => {
     await page.getByTestId('free-search').fill('Kniebeuge')
     await page.locator('[data-testid^="free-add-EX_"]').first().click()
     await page.getByTestId('free-build-start').click()
+    await ausVollbild(page)
+  }
+  const ausVollbild = async (page: Page) => {
     await expect(page.getByTestId('free-player')).toBeVisible()
     const zu = page.getByTestId('setlog-stage-close').first()
     if (await zu.isVisible().catch(() => false)) await zu.click()
+  }
+  const speichere = async (page: Page) => {
+    await page.getByTestId('free-minutes').fill('10')
+    await page.getByTestId('free-rpe-5').click()
+    await page.getByTestId('free-save').click()
+  }
+  const zwischenstand = (page: Page) => page.evaluate(() => localStorage.getItem('kydon.workout.active.v1') ?? '')
+  const saetze = async (page: Page) => (await lies(page)).athletes[0].workouts.find((w) => w.title === 'Probe')!.exercises.flatMap((e) => e.sets.map((x) => [x.weightKg, x.reps]))
+
+  test('Trainingslog: abgehakter Satz mit «90kg» hält das Speichern auf; berichtigt steht der Haken wieder', async ({ page }) => {
+    await starte(page)
     const kg = page.getByTestId('setlog-0-0-weightKg')
     await kg.fill('80')
     await page.getByTestId('setlog-0-0-reps').fill('5')
     await page.getByTestId('setlog-tick-0-0').click()
     await kg.fill('90kg')
     await expect(page.getByTestId('setlog-invalid-0-0')).toBeVisible()
-    await expect(kg).toHaveValue('90kg')
-    await page.getByTestId('free-minutes').fill('10')
-    await page.getByTestId('free-rpe-5').click()
-    await page.getByTestId('free-save').click()
+    await speichere(page)
     await expect(kg).toBeFocused()
+    await expect(kg).toHaveValue('90kg')
     await expect(page.getByTestId('workout-summary')).toHaveCount(0)
     await kg.fill('90')
-    await page.getByTestId('setlog-tick-0-0').click()
+    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'true')
     await page.getByTestId('free-save').click()
     await expect(page.getByTestId('workout-summary')).toBeVisible()
-    const saetze = (await lies(page)).athletes[0].workouts.find((w) => w.title === 'Probe')!.exercises[0].sets
-    expect(saetze.map((s) => [s.weightKg, s.reps])).toEqual([[90, 5]])
+    expect(await saetze(page)).toEqual([[90, 5]])
+  })
+
+  test('Trainingslog: «90kg» und 1500 stehen nach dem Neuladen noch da und halten das Speichern auf', async ({ page }) => {
+    await starte(page)
+    const kg = (n: number) => page.getByTestId(`setlog-0-${n}-weightKg`)
+    for (const n of [0, 1]) {
+      await kg(n).fill('80')
+      await page.getByTestId(`setlog-0-${n}-reps`).fill('5')
+      await page.getByTestId(`setlog-tick-0-${n}`).click()
+    }
+    await kg(0).fill('90kg')
+    await kg(1).fill('1500')
+    // Offener Satz: ohne den Text stünde er nach dem Neuladen leer da und liesse sich ohne Gewicht abhaken.
+    await kg(2).fill('70kg')
+    await expect.poll(() => zwischenstand(page)).toContain('70kg')
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await ausVollbild(page)
+    await expect(kg(0)).toHaveValue('90kg')
+    await expect(kg(2)).toHaveValue('70kg')
+    await page.getByTestId('setlog-tick-0-2').click()
+    await expect(page.getByTestId('setlog-tick-0-2')).toHaveAttribute('aria-pressed', 'false')
+    await speichere(page)
+    await expect(kg(0)).toBeFocused()
+    await kg(0).fill('90')
+    await page.getByTestId('free-save').click()
+    await expect(kg(1)).toBeFocused()
+    await kg(1).fill('100')
+    await page.getByTestId('free-save').click()
+    await expect(page.getByTestId('workout-summary')).toBeVisible()
+    expect(await saetze(page)).toEqual([[90, 5], [100, 5]])
+  })
+
+  test('Trainingslog: vergessene Einheit nennt den unlesbaren Satz in der Notiz', async ({ page }) => {
+    await starte(page)
+    for (const n of [0, 1]) {
+      await page.getByTestId(`setlog-0-${n}-weightKg`).fill('80')
+      await page.getByTestId(`setlog-0-${n}-reps`).fill('5')
+      await page.getByTestId(`setlog-tick-0-${n}`).click()
+    }
+    await page.getByTestId('setlog-0-0-weightKg').fill('90kg')
+    await expect.poll(() => zwischenstand(page)).toContain('90kg')
+    // Vier Stunden ohne Aktivität. Beim Verlassen schreibt die Seite noch einmal: darum erst danach ändern.
+    await page.goto('/heute', { waitUntil: 'domcontentloaded' })
+    await page.evaluate(() => {
+      const k = 'kydon.workout.active.v1'
+      const w = JSON.parse(localStorage.getItem(k)!)
+      const alt = Date.now() - 4 * 3_600_000
+      localStorage.setItem(k, JSON.stringify({ ...w, startedAt: alt, lastActiveAt: alt + 600_000 }))
+    })
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect.poll(async () => (await lies(page)).athletes[0].workouts.find((w) => w.title === 'Probe')?.note ?? '').toMatch(/keine gültige Zahl: .* 1: 90kg/)
+    expect(await saetze(page)).toEqual([[80, 5]])
   })
 
   for (const text of ['55kg', '-']) {

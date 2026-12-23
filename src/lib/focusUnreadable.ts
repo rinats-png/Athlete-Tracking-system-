@@ -1,8 +1,8 @@
 /** Felder, die nach aussen als leer gelten, obwohl etwas dasteht. */
 export const UNREAD = 'main input:is([data-unreadable], [data-refused])'
 
-/** Unlesbares in einem Satz, der schon abgehakt war: ohne Halt fehlte der Satz im Trainingslog. */
-export const UNREAD_SET = 'main input[data-ticked][data-unreadable]'
+/** Ungültiges in einem Satz, der schon abgehakt war: ohne Halt fehlte der Satz im Trainingslog. */
+export const UNREAD_SET = 'main input[data-ticked]'
 
 /**
  * Steht irgendwo auf dem Bildschirm unlesbarer Text in einem Zahlenfeld («150bpm», «-») oder ein

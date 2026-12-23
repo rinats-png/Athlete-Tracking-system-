@@ -1,6 +1,6 @@
 import { resultDay } from '@/domain/diary'
 import { OFF_NOTICE } from '@/lib/offNotice'
-import { reviveFromQuarantine } from './reviveQuarantine'
+import { QUARANTINE_KEY, reviveFromQuarantine } from './reviveQuarantine'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
   CURRENT_SCHEMA_VERSION,
@@ -264,6 +264,8 @@ export function clearData(): void {
   writeLocked = false
   try {
     localStorage.removeItem(STORAGE_KEY)
+    // Auch Abgewiesenes: es sind dieselben Messwerte, und die nächste Person heisst wieder «athlete-1».
+    localStorage.removeItem(QUARANTINE_KEY)
   } catch {
     /* Der Speicher war ohnehin nicht verfügbar. */
   }

@@ -5215,6 +5215,7 @@
       "later": "Später"
     },
     "unitSave": {
+      "unread": "Nicht übernommen, weil keine gültige Zahl: {{sets}}.",
       "reportNoted": "Du hast Beschwerden oder eine Rückmeldung eingetragen. Der Termin ist im Plan schon erledigt; damit sie nicht verloren gehen, werden sie dort ergänzt. Dafür braucht es die Anstrengung.",
       "reportGone": "Die geplante Einheit gibt es nicht mehr. Deine Angaben zu Beschwerden und Rückmeldung gehen nicht verloren, bleiben aber nur auf diesem Gerät gemerkt; angekreuzte Beschwerden sperren hier 14 Tage lang Steigerungen.",
       "buttonReport": "Angaben sichern und beenden",
