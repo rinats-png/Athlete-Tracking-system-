@@ -927,6 +927,7 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Strecke bei Tragetest, Schlitten, Treppe und Marsch ist freiwillig; ohne Angabe wird nur untereinander verglichen, mit Hinweis. Zum Pflichtfeld machen? | Betreiber |
 | Ziele: Dieser Zweig lässt unbrauchbare Messungen nicht zählen, `cloud/b-entwicklung` sperrt «erreicht» bei verschiedenen Ausführungen. Beide Regeln gelten zusammen und treffen sich in `testGoal.ts` | Zusammenführung |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |
+| Rechenwege der Kamera, K-1, K-2, K-3, K-5 (gebaut auf `cloud/b-kamerarechnen-2`): im Mittel höchstens 30 und nie unter 15 Erkennungen/s auch bei 24 bis 44 Bildern/s; lange Verluste nur als Teil der gezählten; 720 nur bei wirklich grösserem Bild; keine Verzögerung am Rand des Suchbereichs. K-1 am Telefon mit wenig Licht (24 Bilder/s) nachmessen: Langsame Geräte erkennen dort jetzt jedes Bild | Gegenprüfung Bewertung A; Gerät |
 
 ## Startpaket: Reserve von 80 KB (Zweig `cloud/b-startpaket`)
 
