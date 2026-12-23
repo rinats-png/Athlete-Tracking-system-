@@ -1,0 +1,33 @@
+studentTTwoSided gegen eigene Integration, grösste Abweichung 4.1e-5
+4 Messungen,  1 Tests, nichts verändert         Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen,  1 Tests, ein Test, stetig −3 SD   Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen,  1 Tests, ein Test, stetig −5 SD   Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen,  1 Tests, alle Tests stetig −3 SD  Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen,  5 Tests, nichts verändert         Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen,  5 Tests, ein Test, stetig −3 SD   Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen,  5 Tests, ein Test, stetig −5 SD   Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen,  5 Tests, alle Tests stetig −3 SD  Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen, 10 Tests, nichts verändert         Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen, 10 Tests, ein Test, stetig −3 SD   Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen, 10 Tests, ein Test, stetig −5 SD   Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen, 10 Tests, alle Tests stetig −3 SD  Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen, 20 Tests, nichts verändert         Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen, 20 Tests, ein Test, stetig −3 SD   Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen, 20 Tests, ein Test, stetig −5 SD   Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+4 Messungen, 20 Tests, alle Tests stetig −3 SD  Hinweis   0.0 % | mindestens ein Verlauf fällt   0.0 %
+8 Messungen,  1 Tests, nichts verändert         Hinweis   2.2 % | mindestens ein Verlauf fällt   2.2 %
+8 Messungen,  1 Tests, ein Test, stetig −3 SD   Hinweis  61.5 % | mindestens ein Verlauf fällt  61.5 %
+8 Messungen,  1 Tests, ein Test, stetig −5 SD   Hinweis  96.7 % | mindestens ein Verlauf fällt  96.7 %
+8 Messungen,  1 Tests, alle Tests stetig −3 SD  Hinweis  63.9 % | mindestens ein Verlauf fällt  63.9 %
+8 Messungen,  5 Tests, nichts verändert         Hinweis   2.6 % | mindestens ein Verlauf fällt  12.3 %
+8 Messungen,  5 Tests, ein Test, stetig −3 SD   Hinweis  32.2 % | mindestens ein Verlauf fällt  67.5 %
+8 Messungen,  5 Tests, ein Test, stetig −5 SD   Hinweis  78.1 % | mindestens ein Verlauf fällt  97.5 %
+8 Messungen,  5 Tests, alle Tests stetig −3 SD  Hinweis  83.3 % | mindestens ein Verlauf fällt  99.5 %
+8 Messungen, 10 Tests, nichts verändert         Hinweis   3.1 % | mindestens ein Verlauf fällt  22.1 %
+8 Messungen, 10 Tests, ein Test, stetig −3 SD   Hinweis  20.1 % | mindestens ein Verlauf fällt  71.6 %
+8 Messungen, 10 Tests, ein Test, stetig −5 SD   Hinweis  62.8 % | mindestens ein Verlauf fällt  97.7 %
+8 Messungen, 10 Tests, alle Tests stetig −3 SD  Hinweis  88.1 % | mindestens ein Verlauf fällt  99.9 %
+8 Messungen, 20 Tests, nichts verändert         Hinweis   2.5 % | mindestens ein Verlauf fällt  40.3 %
+8 Messungen, 20 Tests, ein Test, stetig −3 SD   Hinweis  15.1 % | mindestens ein Verlauf fällt  78.7 %
+8 Messungen, 20 Tests, ein Test, stetig −5 SD   Hinweis  48.5 % | mindestens ein Verlauf fällt  98.8 %
+8 Messungen, 20 Tests, alle Tests stetig −3 SD  Hinweis  93.3 % | mindestens ein Verlauf fällt 100.0 %

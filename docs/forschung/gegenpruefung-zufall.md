@@ -110,3 +110,15 @@ Mit nur 4 Messungen davor sind es 54 %. Bei 1 SD sind es mit 8 davor 29 %.
 Vorschlag für den Text der App: «Verändert sich dein Wert auf Dauer um das Doppelte deiner typischen Abweichung, zeigt der Verlauf das nach sechs weiteren Messungen in rund drei von vier Fällen. Vorausgesetzt sind acht Messungen davor. Kleinere Veränderungen bleiben oft unerkannt.»
 
 Skript `scripts/forschung/zufall-erkennung.mjs`, Ausgabe `zufall/erkennung-f777d6a2.txt`.
+
+# Zwischenstand c7d8b159
+
+23.12.2026. Ein weiterer Stand ist angekündigt (die nächste Messung muss über die ganze Grenze gehen); das Urteil folgt dort. Prüffälle und Bildschirm stehen für diese Fassung noch aus.
+
+- **«Braucht Aufmerksamkeit»: behoben.** Ohne Veränderung bei 1 bis 20 Tests 2,2 bis 3,1 % der Athleten (vorher bis 30 %). Die neue Wahrscheinlichkeitsrechnung stimmt mit einer eigenen Integration überein (Abweichung höchstens 0,00004).
+  Der Preis: Fällt bei 10 Tests ein einziger stetig um 5 SD, erscheint der Hinweis zu 63 %, bei 3 SD zu 20 %. Fallen alle zehn um 3 SD, sind es 88 %.
+- **«Bestätigt»: Regel und Text geändert.** Ein einmaliger Ausreisser von 4 SD gilt noch in 14 % der Fälle als gestützt (vorher 55 %), eine Zufallsmeldung in 32 % (45 %), eine bleibende Veränderung von 2 SD in 85 % (92 %). Der Text sagt «spricht für eine Veränderung, beweist sie aber nicht».
+- **505-Seitenvergleich und Startseite: behoben**, der Satz der Startseite in acht Sprachen.
+- **Übrige Rechnungen:** unverändert gegenüber f777d6a2.
+- **Klein, Text davor:** «Noch nicht bestätigt. Erst die nächste Messung … zeigt, ob der Unterschied bleibt.» Das verspricht noch die Bestätigung, die es danach nicht mehr gibt.
+- **Klein, Bericht der Sitzung:** «Cockpit bei grober Skala 7 bis 12 % Falschmeldungen» ist überholt. Seit es bei gleichen Werten davor kein Urteil gibt, sind es höchstens 0,2 %.

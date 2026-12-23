@@ -1,0 +1,57 @@
+--- P: Vorhersageband: Anteil der wirklichen Messung am Stichtag im Band (Soll 95 %)
+ 4 Tage, 1 je Tag, gleiche Abstände  Steigung 0: 95.1% (ohne Band 0.0%)
+ 4 Tage, 1 je Tag, gleiche Abstände  Steigung 0.05: 94.8% (ohne Band 0.0%)
+ 4 Tage, 3 je Tag                    Steigung 0: 95.0% (ohne Band 0.0%)
+ 4 Tage, 3 je Tag                    Steigung 0.05: 94.8% (ohne Band 0.0%)
+ 4 Tage, ungleiche Abstände          Steigung 0: 94.8% (ohne Band 0.2%)
+ 4 Tage, ungleiche Abstände          Steigung 0.05: 94.1% (ohne Band 0.2%)
+ 5 Tage, 1 je Tag, gleiche Abstände  Steigung 0: 95.3% (ohne Band 0.0%)
+ 5 Tage, 1 je Tag, gleiche Abstände  Steigung 0.05: 94.8% (ohne Band 0.0%)
+ 5 Tage, 3 je Tag                    Steigung 0: 95.2% (ohne Band 0.0%)
+ 5 Tage, 3 je Tag                    Steigung 0.05: 95.1% (ohne Band 0.0%)
+ 5 Tage, ungleiche Abstände          Steigung 0: 94.7% (ohne Band 0.0%)
+ 5 Tage, ungleiche Abstände          Steigung 0.05: 95.2% (ohne Band 0.0%)
+ 8 Tage, 1 je Tag, gleiche Abstände  Steigung 0: 95.2% (ohne Band 0.0%)
+ 8 Tage, 1 je Tag, gleiche Abstände  Steigung 0.05: 95.4% (ohne Band 0.0%)
+ 8 Tage, 3 je Tag                    Steigung 0: 94.9% (ohne Band 0.0%)
+ 8 Tage, 3 je Tag                    Steigung 0.05: 95.4% (ohne Band 0.0%)
+ 8 Tage, ungleiche Abstände          Steigung 0: 95.2% (ohne Band 0.0%)
+ 8 Tage, ungleiche Abstände          Steigung 0.05: 95.0% (ohne Band 0.0%)
+15 Tage, 1 je Tag, gleiche Abstände  Steigung 0: 95.2% (ohne Band 0.0%)
+15 Tage, 1 je Tag, gleiche Abstände  Steigung 0.05: 95.4% (ohne Band 0.0%)
+15 Tage, 3 je Tag                    Steigung 0: 94.3% (ohne Band 0.0%)
+15 Tage, 3 je Tag                    Steigung 0.05: 95.4% (ohne Band 0.0%)
+15 Tage, ungleiche Abstände          Steigung 0: 95.2% (ohne Band 0.0%)
+15 Tage, ungleiche Abstände          Steigung 0.05: 95.1% (ohne Band 0.0%)
+--- Q: Kamerasätze, nichts verändert
+5 Tage, 1 je Tag: Verlauf 2.1% (ohne 0.0%) | Satz gegen früher 2.1% | zwei Zeiträume – (ohne 100.0%)
+8 Tage, 1 je Tag: Verlauf 4.1% (ohne 0.0%) | Satz gegen früher 4.1% | zwei Zeiträume 3.8% (ohne 0.0%)
+8 Tage, 3 je Tag: Verlauf 3.5% (ohne 0.0%) | Satz gegen früher 3.5% | zwei Zeiträume 4.0% (ohne 0.0%)
+15 Tage, 3 je Tag: Verlauf 4.5% (ohne 0.0%) | Satz gegen früher 4.5% | zwei Zeiträume 4.1% (ohne 0.0%)
+--- R: Hantel: Tempoverlust gegen die schnellste Wiederholung (Faktor selbst gelost: 97,5 % von (max − Wert)/√2)
+ 2 Wdh.: Faktor App 1.960, gelost 1.974 | gleiches Tempo: letzte 3.1%, irgendeine 6.2% | ungleich genau: letzte 2.6%, irgendeine 5.8% | echter Verlust 10 %: 72.7%, 20 %: 100.0%
+ 3 Wdh.: Faktor App 2.212, gelost 2.223 | gleiches Tempo: letzte 3.5%, irgendeine 8.9% | ungleich genau: letzte 2.9%, irgendeine 8.1% | echter Verlust 10 %: 66.5%, 20 %: 99.9%
+ 5 Wdh.: Faktor App 2.442, gelost 2.435 | gleiches Tempo: letzte 3.2%, irgendeine 13.4% | ungleich genau: letzte 2.8%, irgendeine 11.9% | echter Verlust 10 %: 64.6%, 20 %: 100.0%
+ 8 Wdh.: Faktor App 2.613, gelost 2.601 | gleiches Tempo: letzte 3.2%, irgendeine 20.8% | ungleich genau: letzte 3.2%, irgendeine 17.6% | echter Verlust 10 %: 65.2%, 20 %: 100.0%
+12 Wdh.: Faktor App 2.743, gelost 2.737 | gleiches Tempo: letzte 3.7%, irgendeine 28.7% | ungleich genau: letzte 3.4%, irgendeine 24.5% | echter Verlust 10 %: 66.8%, 20 %: 100.0%
+--- T: Geräteangabe: Urteil bei neuem Gerät, +10 % ab der letzten Messung (8 davor)
+none      cooper_12min             A → A        Ergebnis better                     Verlauf stable        Vorhersage projected  Verschlechterung nein Seiten –
+none      cooper_12min             A → B        Ergebnis better                     Verlauf stable        Vorhersage projected  Verschlechterung nein Seiten –
+none      cooper_12min             A → leer     Ergebnis better                     Verlauf stable        Vorhersage projected  Verschlechterung nein Seiten –
+none      cooper_12min             leer → B     Ergebnis better                     Verlauf stable        Vorhersage projected  Verschlechterung nein Seiten –
+none      cooper_12min             leer → leer  Ergebnis better                     Verlauf stable        Vorhersage projected  Verschlechterung nein Seiten –
+high      countermovement_jump     A → A        Ergebnis better                     Verlauf stable        Vorhersage projected  Verschlechterung nein Seiten –
+high      countermovement_jump     A → B        Ergebnis unknown_error/equipment    Verlauf unclear       Vorhersage too_few    Verschlechterung nein Seiten –
+high      countermovement_jump     A → leer     Ergebnis unknown_error/equipment    Verlauf unclear       Vorhersage too_few    Verschlechterung nein Seiten –
+high      countermovement_jump     leer → B     Ergebnis unknown_error/equipment    Verlauf unclear       Vorhersage too_few    Verschlechterung nein Seiten –
+high      countermovement_jump     leer → leer  Ergebnis better                     Verlauf stable        Vorhersage projected  Verschlechterung nein Seiten –
+critical  grip_strength            A → A        Ergebnis better                     Verlauf stable        Vorhersage projected  Verschlechterung nein Seiten –
+critical  grip_strength            A → B        Ergebnis first                      Verlauf insufficient  Vorhersage too_few    Verschlechterung nein Seiten –
+critical  grip_strength            A → leer     Ergebnis first                      Verlauf stable        Vorhersage projected  Verschlechterung nein Seiten –
+critical  grip_strength            leer → B     Ergebnis first                      Verlauf insufficient  Vorhersage too_few    Verschlechterung nein Seiten –
+critical  grip_strength            leer → leer  Ergebnis better                     Verlauf stable        Vorhersage projected  Verschlechterung nein Seiten –
+seiten    agility_505              A → A        Ergebnis worse                      Verlauf stable        Vorhersage projected  Verschlechterung ja Seiten left_slower
+seiten    agility_505              A → B        Ergebnis unknown_error/equipment    Verlauf unclear       Vorhersage too_few    Verschlechterung nein Seiten open
+seiten    agility_505              A → leer     Ergebnis unknown_error/equipment    Verlauf unclear       Vorhersage too_few    Verschlechterung nein Seiten open
+seiten    agility_505              leer → B     Ergebnis unknown_error/equipment    Verlauf unclear       Vorhersage too_few    Verschlechterung nein Seiten open
+seiten    agility_505              leer → leer  Ergebnis worse                      Verlauf stable        Vorhersage projected  Verschlechterung nein Seiten left_slower
