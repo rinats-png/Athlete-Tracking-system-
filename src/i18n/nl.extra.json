@@ -1,6 +1,6 @@
 {
   "sportModule": {"criticalSpeedRuns": "Hier tellen alleen 1,5 mijl, 2 mijl, 5 km en Cooper. De Critical speed-test en de 3-minutentest tonen hun eigen waarde bij de test."},
-  "caveat": {"vo2maxIft": "VO2max is hier een schatting uit gegevens van spelers van rond de 16 jaar. Al bij 19,5 jaar lag die gemiddeld ongeveer 4 ml/kg/min te hoog; voor andere leeftijdsgroepen is die niet getoetst.", "pmax": "Pmax komt uit de verlenging van een rechte lijn. Liggen de spronghoogtes met en zonder extra last dicht bij elkaar, dan wordt ze sterk overschat: kies lasten die de hoogte duidelijk verlagen.", "ruffierOrder": "De hartslag na de belasting ligt onder de rusthartslag. Controleer je invoer.", "dropHeight": "De spronghoogte is berekend uit de vluchttijd; de ingevoerde hoogte telt niet.", "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen."},
+  "caveat": {"noDistance": "Afstand niet opgegeven. Er wordt alleen vergeleken met resultaten waarbij die ook ontbreekt; de afstanden kunnen verschillend zijn geweest.", "vo2maxIft": "VO2max is hier een schatting uit gegevens van spelers van rond de 16 jaar. Al bij 19,5 jaar lag die gemiddeld ongeveer 4 ml/kg/min te hoog; voor andere leeftijdsgroepen is die niet getoetst.", "pmax": "Pmax komt uit de verlenging van een rechte lijn. Liggen de spronghoogtes met en zonder extra last dicht bij elkaar, dan wordt ze sterk overschat: kies lasten die de hoogte duidelijk verlagen.", "ruffierOrder": "De hartslag na de belasting ligt onder de rusthartslag. Controleer je invoer.", "dropHeight": "De spronghoogte is berekend uit de vluchttijd; de ingevoerde hoogte telt niet.", "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen."},
   "observation": {
     "title": "Observaties",
     "intro": "Getallen die geen prestatie zijn: herstel, omgeving, sensoren, lichaam, screening. Ze worden vastgelegd en in de tijd getoond — maar nooit beoordeeld en nooit meegeteld in het prestatieprofiel.",
@@ -158,6 +158,7 @@
       "surface": "De metingen zijn op verschillende ondergronden gedaan.",
       "equipment": "Er is verschillend materiaal vastgelegd.",
       "time_of_day": "De metingen zijn op verschillende tijdstippen gedaan.",
+      "no_distance": "Afstand niet opgegeven.",
       "age_spread": "Tussen de oudste en de meest recente meting liggen {{days}} dagen."
     },
     "group": {

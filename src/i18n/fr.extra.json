@@ -1,6 +1,6 @@
 {
   "sportModule": {"criticalSpeedRuns": "Ici seuls comptent 1,5 mile, 2 miles, 5 km et Cooper. Le test de vitesse critique et le test de 3 minutes affichent leur propre valeur dans le test."},
-  "caveat": {"vo2maxIft": "La VO2max est ici une estimation à partir de données de joueurs d’environ 16 ans. Dès 19,5 ans, elle était en moyenne trop élevée d’environ 4 ml/kg/min ; elle n’est pas vérifiée pour d’autres tranches d’âge.", "pmax": "La Pmax vient du prolongement d’une droite. Si les hauteurs de saut avec et sans charge additionnelle sont proches, elle est fortement surestimée : choisis des charges qui réduisent nettement la hauteur.", "ruffierOrder": "La fréquence cardiaque après l’effort est inférieure à celle de repos. Vérifie les saisies.", "dropHeight": "La hauteur de saut est calculée à partir du temps de vol ; la hauteur saisie ne compte pas.", "boscoFlight": "Le temps de vol moyen par saut est d’une longueur irréaliste. Vérifie le temps de vol et le nombre de sauts."},
+  "caveat": {"noDistance": "Distance non indiquée. La comparaison ne porte que sur des résultats où elle manque aussi ; les distances ont pu être différentes.", "vo2maxIft": "La VO2max est ici une estimation à partir de données de joueurs d’environ 16 ans. Dès 19,5 ans, elle était en moyenne trop élevée d’environ 4 ml/kg/min ; elle n’est pas vérifiée pour d’autres tranches d’âge.", "pmax": "La Pmax vient du prolongement d’une droite. Si les hauteurs de saut avec et sans charge additionnelle sont proches, elle est fortement surestimée : choisis des charges qui réduisent nettement la hauteur.", "ruffierOrder": "La fréquence cardiaque après l’effort est inférieure à celle de repos. Vérifie les saisies.", "dropHeight": "La hauteur de saut est calculée à partir du temps de vol ; la hauteur saisie ne compte pas.", "boscoFlight": "Le temps de vol moyen par saut est d’une longueur irréaliste. Vérifie le temps de vol et le nombre de sauts."},
   "observation": {
     "title": "Observations",
     "intro": "Des chiffres qui ne sont pas de la performance : récupération, environnement, capteurs, corps, dépistage. Ils sont enregistrés et affichés dans le temps — mais jamais évalués et jamais comptés dans le profil de performance.",
@@ -158,6 +158,7 @@
       "surface": "Les mesures ont été prises sur des surfaces différentes.",
       "equipment": "Du matériel différent a été noté.",
       "time_of_day": "Les mesures ont été prises à des moments différents de la journée.",
+      "no_distance": "Distance non indiquée.",
       "age_spread": "Il y a {{days}} jours entre la mesure la plus ancienne et la plus récente."
     },
     "group": {

@@ -1,6 +1,6 @@
 {
   "sportModule": {"criticalSpeedRuns": "Aquí solo cuentan 1,5 millas, 2 millas, 5 km y Cooper. El test de velocidad crítica y el test de 3 minutos muestran su propio valor en el test."},
-  "caveat": {"vo2maxIft": "Aquí la VO2max es una estimación basada en datos de jugadores de unos 16 años. Ya a los 19,5 años quedaba de media unos 4 ml/kg/min demasiado alta; para otros grupos de edad no está comprobada.", "pmax": "La Pmax sale de prolongar una recta. Si las alturas de salto con y sin carga adicional están muy próximas, se sobrestima mucho: elige cargas que reduzcan claramente la altura.", "ruffierOrder": "El pulso tras el esfuerzo está por debajo del pulso en reposo. Revisa los datos introducidos.", "dropHeight": "La altura de salto se calcula a partir del tiempo de vuelo; la altura introducida no cuenta.", "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos."},
+  "caveat": {"noDistance": "Distancia no indicada. Solo se compara con resultados en los que también falta; las distancias pueden haber sido distintas.", "vo2maxIft": "Aquí la VO2max es una estimación basada en datos de jugadores de unos 16 años. Ya a los 19,5 años quedaba de media unos 4 ml/kg/min demasiado alta; para otros grupos de edad no está comprobada.", "pmax": "La Pmax sale de prolongar una recta. Si las alturas de salto con y sin carga adicional están muy próximas, se sobrestima mucho: elige cargas que reduzcan claramente la altura.", "ruffierOrder": "El pulso tras el esfuerzo está por debajo del pulso en reposo. Revisa los datos introducidos.", "dropHeight": "La altura de salto se calcula a partir del tiempo de vuelo; la altura introducida no cuenta.", "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos."},
   "observation": {
     "title": "Observaciones",
     "intro": "Cifras que no son rendimiento: recuperación, entorno, sensores, cuerpo, cribado. Se registran y se muestran en el tiempo — pero nunca se valoran ni entran en el perfil de rendimiento.",
@@ -158,6 +158,7 @@
       "surface": "Las mediciones se hicieron en superficies distintas.",
       "equipment": "Se registró equipamiento distinto.",
       "time_of_day": "Las mediciones se hicieron a horas distintas del día.",
+      "no_distance": "Distancia no indicada.",
       "age_spread": "Hay {{days}} días entre la medición más antigua y la más reciente."
     },
     "group": {

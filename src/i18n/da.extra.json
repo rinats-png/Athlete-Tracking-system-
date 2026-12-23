@@ -1,6 +1,6 @@
 {
   "sportModule": {"criticalSpeedRuns": "Her tæller kun 1,5 mile, 2 miles, 5 km og Cooper. Critical speed-testen og 3-minutters-testen viser deres egen værdi ved testen."},
-  "caveat": {"vo2maxIft": "VO2max er her et skøn ud fra data fra spillere på omkring 16 år. Allerede ved 19,5 år lå det i gennemsnit omkring 4 ml/kg/min for højt; for andre aldersgrupper er det ikke afprøvet.", "pmax": "Pmax kommer fra forlængelsen af en ret linje. Ligger springhøjderne med og uden ekstra belastning tæt på hinanden, overvurderes den kraftigt: Vælg belastninger, der sænker højden tydeligt.", "ruffierOrder": "Pulsen efter belastningen ligger under hvilepulsen. Tjek venligst indtastningerne.", "dropHeight": "Springhøjden er beregnet ud fra flyvetiden; den indtastede højde tæller ikke.", "boscoFlight": "Den gennemsnitlige flyvetid pr. spring er urealistisk lang. Tjek venligst flyvetid og antal spring."},
+  "caveat": {"noDistance": "Distance ikke angivet. Der sammenlignes kun med resultater, hvor den også mangler; distancerne kan have været forskellige.", "vo2maxIft": "VO2max er her et skøn ud fra data fra spillere på omkring 16 år. Allerede ved 19,5 år lå det i gennemsnit omkring 4 ml/kg/min for højt; for andre aldersgrupper er det ikke afprøvet.", "pmax": "Pmax kommer fra forlængelsen af en ret linje. Ligger springhøjderne med og uden ekstra belastning tæt på hinanden, overvurderes den kraftigt: Vælg belastninger, der sænker højden tydeligt.", "ruffierOrder": "Pulsen efter belastningen ligger under hvilepulsen. Tjek venligst indtastningerne.", "dropHeight": "Springhøjden er beregnet ud fra flyvetiden; den indtastede højde tæller ikke.", "boscoFlight": "Den gennemsnitlige flyvetid pr. spring er urealistisk lang. Tjek venligst flyvetid og antal spring."},
   "observation": {
     "title": "Observationer",
     "intro": "Tal, der ikke er præstation: restitution, omgivelser, sensorer, krop, screening. De registreres og vises over tid — men vurderes aldrig og indgår aldrig i præstationsprofilen.",
@@ -158,6 +158,7 @@
       "surface": "Målingerne blev taget på forskelligt underlag.",
       "equipment": "Der er registreret forskelligt udstyr.",
       "time_of_day": "Målingerne blev taget på forskellige tidspunkter af dagen.",
+      "no_distance": "Distance ikke angivet.",
       "age_spread": "Der er {{days}} dage mellem den ældste og den nyeste måling."
     },
     "group": {

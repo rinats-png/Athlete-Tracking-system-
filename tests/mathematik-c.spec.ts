@@ -2434,7 +2434,7 @@ test.describe('Hinweisregeln', () => {
     const decay = (run78: number) => hit(ctx({ results: [...sims(3, [300, 200]), sim(10, run78, 200), sim(11, run78, 200)] }), 'hyrox_run_decay')
     expect(decay(310)[0].values).toEqual({ latest: 96.8, baseline: 100, detectable: 0.3 })
     expect(decay(300)).toHaveLength(0)
-    const fight = (last: number) => hit(ctx({ results: [800, 800, 800, 800, last, last].map((v, i) => result('combat_rounds', add(TODAY, -60 + i), { round1Actions: 1000, round2Actions: 900, round3Actions: v }, { score: 1 })) }), 'combat_round_decay')
+    const fight = (last: number) => hit(ctx({ results: [800, 800, 800, 800, last, last].map((v, i) => result('combat_rounds', add(TODAY, -60 + i), { roundSeconds: 180, restSeconds: 60, round1Actions: 1000, round2Actions: 900, round3Actions: v }, { score: 1 })) }), 'combat_round_decay')
     expect(fight(797)).toHaveLength(1)
     expect(fight(800)).toHaveLength(0)
     expect(hit(ctx({ results: circuit([800, 800, 800, 800, 700, 700]) }), 'combat_round_decay')).toHaveLength(0)

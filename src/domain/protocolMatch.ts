@@ -96,6 +96,9 @@ export const roundCount = ({ testSlug, values }: Pick<StoredResult, 'testSlug' |
 export const hasTransitions = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean =>
   testSlug === 'hyrox_simulation' && Number(values?.roxzoneSeconds) > 0
 
+/** Tragetest nach fester Vorschrift (2 × 18 kg, 4 × 22,86 m): die Variante nennt Last und Strecke schon. */
+const variantFixesConditions = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean => testSlug === 'farmers_carry' && values?.carryForm === 1
+
 /**
  * Pflichtvorgaben, die am Ergebnis fehlen: ältere Gruppentests fragten nur den
  * Hauptwert ab. Ohne Last oder Bahnlänge ist unbekannt, was gemessen wurde; ein
@@ -104,9 +107,18 @@ export const hasTransitions = ({ testSlug, values }: Pick<StoredResult, 'testSlu
  */
 export function missingConditions({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): string[] {
   const keys = CONDITION_FIELDS[testSlug]
-  if (!keys) return []
+  if (!keys || variantFixesConditions({ testSlug, values })) return []
   const required = new Set(getTest(testSlug)?.fields.filter((f) => f.required).map((f) => f.key))
   return keys.filter((key) => required.has(key) && values?.[key] == null)
+}
+
+/**
+ * Die freiwillige Strecke (Tragetest, Schlitten, Treppe, Marsch) fehlt. Solche
+ * Ergebnisse stehen nur untereinander im Vergleich, und die Oberfläche sagt es dazu.
+ */
+export function distanceNotStated({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean {
+  if (variantFixesConditions({ testSlug, values })) return false
+  return !!CONDITION_FIELDS[testSlug]?.includes('distanceM') && !getTest(testSlug)?.fields.find((f) => f.key === 'distanceM')?.required && values?.distanceM == null
 }
 
 /** Alles ausser dem Gerät. Gleicher Schlüssel = gleiches Protokoll. */

@@ -1,6 +1,6 @@
 {
   "sportModule": {"criticalSpeedRuns": "Her teller bare 1,5 mile, 2 miles, 5 km og Cooper. Critical speed-testen og 3-minutterstesten viser sin egen verdi ved testen."},
-  "caveat": {"vo2maxIft": "VO2max er her et anslag fra data om spillere rundt 16 år. Allerede ved 19,5 år lå det i snitt rundt 4 ml/kg/min for høyt; for andre aldersgrupper er det ikke prøvd.", "pmax": "Pmax kommer fra forlengelsen av en rett linje. Ligger hopphøydene med og uten tilleggslast nær hverandre, blir den kraftig overvurdert: Velg laster som senker høyden tydelig.", "ruffierOrder": "Pulsen etter belastningen ligger under hvilepulsen. Sjekk inntastingene.", "dropHeight": "Hopphøyden er beregnet fra flytiden; den oppgitte høyden teller ikke.", "boscoFlight": "Gjennomsnittlig flytid per hopp er urealistisk lang. Sjekk flytiden og antall hopp."},
+  "caveat": {"noDistance": "Distanse ikke oppgitt. Det sammenlignes bare med resultater der den også mangler; distansene kan ha vært ulike.", "vo2maxIft": "VO2max er her et anslag fra data om spillere rundt 16 år. Allerede ved 19,5 år lå det i snitt rundt 4 ml/kg/min for høyt; for andre aldersgrupper er det ikke prøvd.", "pmax": "Pmax kommer fra forlengelsen av en rett linje. Ligger hopphøydene med og uten tilleggslast nær hverandre, blir den kraftig overvurdert: Velg laster som senker høyden tydelig.", "ruffierOrder": "Pulsen etter belastningen ligger under hvilepulsen. Sjekk inntastingene.", "dropHeight": "Hopphøyden er beregnet fra flytiden; den oppgitte høyden teller ikke.", "boscoFlight": "Gjennomsnittlig flytid per hopp er urealistisk lang. Sjekk flytiden og antall hopp."},
   "observation": {
     "title": "Observasjoner",
     "intro": "Tall som ikke er prestasjon: restitusjon, miljø, sensorer, kropp, screening. De registreres og vises over tid — men vurderes aldri og telles aldri inn i prestasjonsprofilen.",
@@ -158,6 +158,7 @@
       "surface": "Målingene ble tatt på ulike underlag.",
       "equipment": "Ulikt utstyr er registrert.",
       "time_of_day": "Målingene ble tatt til ulike tider på dagen.",
+      "no_distance": "Distanse ikke oppgitt.",
       "age_spread": "Det er {{days}} dager mellom eldste og nyeste måling."
     },
     "group": {

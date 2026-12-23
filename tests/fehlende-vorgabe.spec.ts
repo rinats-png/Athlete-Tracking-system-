@@ -5,7 +5,8 @@ import { changeReport, comparableResults } from '../src/domain/change'
 import { assessQuality } from '../src/domain/dataQuality'
 import { comparableTests, compareOnTest } from '../src/domain/groupCompare'
 import { groupStats } from '../src/domain/groupStats'
-import { missingConditions } from '../src/domain/protocolMatch'
+import { distanceNotStated, missingConditions } from '../src/domain/protocolMatch'
+import { resultCaveats } from '../src/domain/resultCaveats'
 import { selectForResult } from '../src/domain/referenceSelection'
 import { isPersonalBest, radarProfile } from '../src/lib/scoring'
 import { deriveMetrics } from '../src/lib/metrics/derive'
@@ -101,4 +102,43 @@ test('Bildschirm: fehlende Last wird genannt und lässt sich nachtragen', async 
   await page.locator('form').getByRole('button', { name: /speichern/i }).click()
   await expect(page.getByText(/Eine Vorgabe fehlt, zum Beispiel Last/)).toHaveCount(0)
   expect((await saved(page, 'alt-schlitten')).values.loadKg).toBe(102)
+})
+
+test('freiwillige Strecke: ohne Angabe nur untereinander verglichen, nie mit Angabe, und es steht dabei', () => {
+  const sled = (seconds: number, day: string, distanceM?: number) => stored('sled_push', { durationSeconds: seconds, loadKg: 100, ...(distanceM == null ? {} : { distanceM }) }, day)
+  const [a, b, c] = [sled(20, '2026-01-10'), sled(18, '2026-02-10', 20), sled(19, '2026-03-10')]
+  expect(comparableResults([a, b, c], 'sled_push')).toEqual([a, c])
+  expect(comparableResults([a, b], 'sled_push')).toEqual([b])
+  expect([a, b].map(distanceNotStated)).toEqual([true, false])
+  expect(distanceNotStated(stored('sprint_30m', { durationSeconds: 4.5 }, '2026-01-10'))).toBe(false)
+  expect(resultCaveats(a)).toEqual(['caveat.noDistance'])
+  expect(resultCaveats(b)).toEqual([])
+
+  const day = '2026-01-10'
+  const team = [person('a', sled(20, day)), person('b', sled(18, day)), person('c', sled(15, day, 10))]
+  expect(compareOnTest('sled_push', team)).toMatchObject({ covered: 2, otherMethod: 1 })
+  expect(compareOnTest('sled_push', team)!.gaps).toContain('no_distance')
+  expect(groupStats(team, 'sled_push', day)).toMatchObject({ measured: 2, median: 19, noDistance: true })
+  const known = [person('a', sled(20, day, 20)), person('b', sled(18, day, 20))]
+  expect(compareOnTest('sled_push', known)!.gaps).not.toContain('no_distance')
+  expect(groupStats(known, 'sled_push', day).noDistance).toBe(false)
+})
+
+test('Bildschirm: «Strecke nicht angegeben» steht am Ergebnis', async ({ page }) => {
+  await seed(page, [{ ...stored('sled_push', { durationSeconds: 18, loadKg: 102 }, '2026-01-10'), id: 'ohne-strecke' }])
+  await page.goto('/ergebnis/ohne-strecke', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByText(/Strecke nicht angegeben/)).toBeVisible()
+})
+
+test('Tragetest nach fester Vorschrift: Last und Strecke stehen in der Variante, nichts fehlt', () => {
+  const carry = (values: Record<string, number>, day = '2026-01-10') => stored('farmers_carry', { durationSeconds: 28, ...values }, day)
+  const [fixed, later] = [carry({ carryForm: 1 }), carry({ carryForm: 1 }, '2026-02-10')]
+  expect(missingConditions(fixed)).toEqual([])
+  expect(distanceNotStated(fixed)).toBe(false)
+  expect(resultCaveats(fixed)).toEqual([])
+  expect(comparableResults([fixed, later], 'farmers_carry')).toEqual([fixed, later])
+  for (const values of [{}, { carryForm: 2 }] as Record<string, number>[]) {
+    expect(missingConditions(carry(values))).toEqual(['loadKg'])
+    expect(distanceNotStated(carry(values))).toBe(true)
+  }
 })

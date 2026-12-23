@@ -1,6 +1,6 @@
 {
   "sportModule": {"criticalSpeedRuns": "Only 1.5 miles, 2 miles, 5 km and Cooper count here. The critical speed test and the 3-minute test show their own value with the test."},
-  "caveat": {"vo2maxIft": "VO2max here is an estimate from data on players around 16 years old. Already at 19.5 years it was on average about 4 ml/kg/min too high; it has not been tested for other age groups.", "pmax": "Pmax comes from extending a straight line. If the jump heights with and without added load are close together, it is strongly overestimated: choose loads that clearly lower the height.", "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.", "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.", "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."},
+  "caveat": {"noDistance": "Distance not stated. Compared only with results where it is also missing; the distances may have been different.", "vo2maxIft": "VO2max here is an estimate from data on players around 16 years old. Already at 19.5 years it was on average about 4 ml/kg/min too high; it has not been tested for other age groups.", "pmax": "Pmax comes from extending a straight line. If the jump heights with and without added load are close together, it is strongly overestimated: choose loads that clearly lower the height.", "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.", "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.", "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."},
   "observation": {
     "title": "Observations",
     "intro": "Numbers that are not performance: recovery, environment, sensors, body, screening. They are recorded and shown over time — but never rated and never counted into the performance profile.",
@@ -158,6 +158,7 @@
       "surface": "The measurements were taken on different surfaces.",
       "equipment": "Different equipment was recorded.",
       "time_of_day": "The measurements were taken at different times of day.",
+      "no_distance": "Distance not stated.",
       "age_spread": "There are {{days}} days between the oldest and the most recent measurement."
     },
     "group": {
