@@ -1732,7 +1732,6 @@
     "notifyCoachHint": "Er du knyttet til en træner, får han via push at vide, AT du har registreret noget — ikke hvad. Du kan slå det fra her."
   },
   "athleteToday": {
-    "eyebrow": "Din diagnostik",
     "greeting": {
       "morning": "Godmorgen{{name}}",
       "day": "God dag{{name}}",
@@ -1741,7 +1740,6 @@
     "confidence": "Datapålidelighed: {{level}}",
     "coverage": "{{measured}} af {{total}} kernetests",
     "changes": {
-      "title": "Ændringer",
       "all": "Historik",
       "none": "Fra den anden måling af en test vises ændringen her.",
       "verdict": {
@@ -1751,7 +1749,6 @@
         "unknown_error": "målestøj endnu ukendt",
         "first": "første måling"
       },
-      "unsure": "ubelagt",
       "sub_average": "sammenlignet med gennemsnittet af de fire målinger før",
       "sub_previous": "sammenlignet med målingen før"
     },
@@ -1782,16 +1779,13 @@
       "days_other": "om {{count}} dage",
       "none": "Ingen konkurrence registreret.",
       "set": "Registrér konkurrence",
-      "open": "Ændr konkurrence",
-      "daysShort_one": "{{count}} d",
-      "daysShort_other": "{{count}} d"
+      "open": "Ændr konkurrence"
     },
     "week": {
       "link": "Se din uge"
     },
     "confidenceLabel": "Datagrundlag",
     "coverageLabel": "Kernetests",
-    "nextTitle": "Det næste",
     "hero": {
       "ready": "Dit overblik for i dag.",
       "focus": "I fokus i dag",
@@ -1811,8 +1805,6 @@
       },
       "retest": {
         "chip": "Gentest er forfalden",
-        "sub": "Sidst målt {{date}} · interval {{days}} dage",
-        "subDefault": "Sidst målt {{date}} · interval {{days}} dage (KYDONs standardværdi)",
         "go": "Mål igen"
       },
       "state": {
@@ -1821,20 +1813,70 @@
       },
       "first": {
         "chip": "Diagnostik",
-        "title": "Vælg din første test",
-        "sub": "Efter den første måling med en værdi ser du din status her.",
-        "go": "Vælg test"
+        "sub": "Efter den første måling med en værdi ser du din status her."
       }
     },
     "training": {
-      "title": "Træning"
+      "title": "I træningen"
     },
     "coverageMissing": "Mangler endnu: {{names}}.",
     "coverageComplete": "Alle kernetests er registreret.",
-    "singles": {
-      "title": "Enkelttests",
-      "all": "Alle tests"
-    }
+    "start": {
+      "interval": "Interval {{days}} dage",
+      "intervalDefault": "Interval {{days}} dage (KYDON-standard)",
+      "planned": "Planlagt i dag",
+      "daysLeft_one": "dag til konkurrencen",
+      "daysLeft_other": "dage til konkurrencen",
+      "baseline": {
+        "chip": "Din udgangsværdi",
+        "title": "Dit udgangspunkt er sat.",
+        "note": "Hver ny måling under samme forhold sammenlignes med denne.",
+        "next": "Mål den næste test",
+        "nextName": "Derefter: {{name}}",
+        "result": "Se resultatet"
+      },
+      "competition": {
+        "title_one": "{{count}} dag til konkurrencen",
+        "title_other": "{{count}} dage til konkurrencen",
+        "today": "I dag er det konkurrence.",
+        "go": "Se hvor du står"
+      },
+      "comeback": {
+        "chip": "Tilbage igen",
+        "title": "Godt at se dig igen.",
+        "sub": "Seneste måling den {{date}}",
+        "go": "Mål igen"
+      },
+      "goal": {
+        "chip": "Dit mål",
+        "sub": "Mål {{goal}} · nu {{current}}"
+      },
+      "first": {
+        "title": "Find ud af, hvor du står.",
+        "step": "Din første test: {{name}}",
+        "go": "Start den første test",
+        "all": "Alle tests"
+      },
+      "lastValue": "Senest {{value}} den {{date}}"
+    },
+    "development": {
+      "title": "Dine seneste tests",
+      "baseline": "Første måling, udgangsværdi",
+      "better": "Bedre, mere end den sædvanlige variation",
+      "worse": "Dårligere, mere end den sædvanlige variation",
+      "within_noise": "Inden for den sædvanlige variation",
+      "tooFew_one": "Vurdering mulig efter {{count}} måling mere",
+      "tooFew_other": "Vurdering mulig efter {{count}} målinger mere",
+      "same_day": "Ingen vurdering endnu: målinger fra samme dag",
+      "equipment": "Ingen vurdering endnu: andet eller manglende udstyr",
+      "attempts": "Ingen vurdering endnu: et andet antal forsøg",
+      "no_scatter": "Ingen vurdering endnu: altid samme værdi indtil nu",
+      "open": "Ingen vurdering mulig endnu",
+      "line": "Forløb over {{count}} målinger",
+      "all": "Alle værdier"
+    },
+    "dataTitle": "Dine målinger indtil nu",
+    "coverageIn": "Kernetests · {{sport}}"
   },
   "performance": {
     "confidence": "Datapålidelighed: {{level}}",

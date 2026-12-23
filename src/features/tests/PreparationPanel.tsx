@@ -7,7 +7,8 @@ import { statedMethod } from '@/domain/protocolMatch'
 import type { TestDefinition } from '@/data/testCatalog'
 import { describeTest } from '@/domain/testModel'
 import { disciplineById } from '@/data/sportProfiles'
-import { suitabilityOf, timeNeeded, type Suitability, type TimeNeeded, type TimeSpan } from '@/domain/testPreparation'
+import { suitabilityOf, timeNeeded, type Suitability, type TimeNeeded } from '@/domain/testPreparation'
+import { showSpan, timeSummary } from './timeText'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -151,21 +152,13 @@ export function PreparationPanel({ test, measuredOn, part, inGuide = false }: {
   )
 }
 
-const showSpan = ({ lo, hi, unit }: TimeSpan, t: TFunction) =>
-  lo == null ? t('prep.time.upTo', { time: `${hi} ${unit}` }) : `${lo === hi ? hi : `${lo}–${hi}`} ${unit}`
-
 /** «Etwa 10–15 min + deine Zeit über die Strecke», darunter die Teile der Summe. */
 function TimeLines({ time }: { time: TimeNeeded }) {
   const { t } = useTranslation()
-  const sum = [
-    ...(time.total ? [time.total.lo == null ? showSpan(time.total, t) : t(time.atLeast ? 'prep.time.atLeast' : 'prep.time.about', { time: showSpan(time.total, t) })] : []),
-    ...(time.own ? [t(`prep.time.own.${time.own}`)] : []),
-    ...time.extra.map((key) => t(`prep.time.extra.${key}`)),
-  ].join(' + ')
   const parts = time.parts.map(({ key, span }) => t(`prep.time.part.${key}`, { time: showSpan(span, t) }))
   return (
     <>
-      <span className="block">{sum.charAt(0).toLocaleUpperCase() + sum.slice(1)}</span>
+      <span className="block">{timeSummary(time, t)}</span>
       {time.noWarmup && <span className="block">{t('prep.time.noWarmup')}</span>}
       {parts.length > 0 && <span className="block text-[12px]">{parts.join(' · ')}</span>}
       <span className="block text-[12px] text-ink-muted">{t('prep.time.note')}</span>

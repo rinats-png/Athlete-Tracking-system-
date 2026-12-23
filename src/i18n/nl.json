@@ -1732,7 +1732,6 @@
     "notifyCoachHint": "Ben je gekoppeld aan een trainer, dan hoort hij per push DAT je iets hebt vastgelegd — niet wat. Hier kun je dat uitzetten."
   },
   "athleteToday": {
-    "eyebrow": "Jouw diagnostiek",
     "greeting": {
       "morning": "Goedemorgen{{name}}",
       "day": "Goedemiddag{{name}}",
@@ -1741,7 +1740,6 @@
     "confidence": "Betrouwbaarheid van de gegevens: {{level}}",
     "coverage": "{{measured}} van {{total}} kerntests",
     "changes": {
-      "title": "Veranderingen",
       "all": "Verloop",
       "none": "Vanaf de tweede meting van een test verschijnt hier de verandering.",
       "verdict": {
@@ -1751,7 +1749,6 @@
         "unknown_error": "meetruis nog onbekend",
         "first": "eerste meting"
       },
-      "unsure": "onbewezen",
       "sub_average": "vergeleken met het gemiddelde van de vier metingen ervoor",
       "sub_previous": "vergeleken met de meting ervoor"
     },
@@ -1782,16 +1779,13 @@
       "days_other": "over {{count}} dagen",
       "none": "Geen wedstrijd ingevoerd.",
       "set": "Wedstrijd invoeren",
-      "open": "Wedstrijd wijzigen",
-      "daysShort_one": "{{count}} d",
-      "daysShort_other": "{{count}} d"
+      "open": "Wedstrijd wijzigen"
     },
     "week": {
       "link": "Bekijk je week"
     },
     "confidenceLabel": "Databasis",
     "coverageLabel": "Kerntests",
-    "nextTitle": "Hierna",
     "hero": {
       "ready": "Je overzicht voor vandaag.",
       "focus": "Vandaag in focus",
@@ -1811,8 +1805,6 @@
       },
       "retest": {
         "chip": "Hertest nodig",
-        "sub": "Laatst gemeten op {{date}} · interval {{days}} dagen",
-        "subDefault": "Laatst gemeten op {{date}} · interval {{days}} dagen (KYDON-standaard)",
         "go": "Opnieuw meten"
       },
       "state": {
@@ -1821,20 +1813,70 @@
       },
       "first": {
         "chip": "Diagnostiek",
-        "title": "Kies je eerste test",
-        "sub": "Na de eerste meting met een waarde zie je hier je stand.",
-        "go": "Test kiezen"
+        "sub": "Na de eerste meting met een waarde zie je hier je stand."
       }
     },
     "training": {
-      "title": "Training"
+      "title": "In de training"
     },
     "coverageMissing": "Nog open: {{names}}.",
     "coverageComplete": "Alle kerntests zijn vastgelegd.",
-    "singles": {
-      "title": "Losse tests",
-      "all": "Alle tests"
-    }
+    "start": {
+      "interval": "Interval {{days}} dagen",
+      "intervalDefault": "Interval {{days}} dagen (KYDON-standaard)",
+      "planned": "Vandaag gepland",
+      "daysLeft_one": "dag tot de wedstrijd",
+      "daysLeft_other": "dagen tot de wedstrijd",
+      "baseline": {
+        "chip": "Je uitgangswaarde",
+        "title": "Je startpunt staat.",
+        "note": "Elke volgende meting onder dezelfde omstandigheden wordt hiermee vergeleken.",
+        "next": "Volgende test meten",
+        "nextName": "Hierna: {{name}}",
+        "result": "Resultaat bekijken"
+      },
+      "competition": {
+        "title_one": "Nog {{count}} dag tot de wedstrijd",
+        "title_other": "Nog {{count}} dagen tot de wedstrijd",
+        "today": "Vandaag is de wedstrijd.",
+        "go": "Bekijk hoe je ervoor staat"
+      },
+      "comeback": {
+        "chip": "Weer terug",
+        "title": "Fijn dat je er weer bent.",
+        "sub": "Laatste meting op {{date}}",
+        "go": "Opnieuw meten"
+      },
+      "goal": {
+        "chip": "Je doel",
+        "sub": "Doel {{goal}} · nu {{current}}"
+      },
+      "first": {
+        "title": "Ontdek waar je staat.",
+        "step": "Je eerste test: {{name}}",
+        "go": "Eerste test starten",
+        "all": "Alle tests"
+      },
+      "lastValue": "Laatst {{value}} op {{date}}"
+    },
+    "development": {
+      "title": "Je laatste tests",
+      "baseline": "Eerste meting, uitgangswaarde",
+      "better": "Beter, meer dan de gebruikelijke schommeling",
+      "worse": "Minder, meer dan de gebruikelijke schommeling",
+      "within_noise": "Binnen de gebruikelijke schommeling",
+      "tooFew_one": "Oordeel mogelijk na nog {{count}} meting",
+      "tooFew_other": "Oordeel mogelijk na nog {{count}} metingen",
+      "same_day": "Nog geen oordeel: metingen van dezelfde dag",
+      "equipment": "Nog geen oordeel: ander of niet ingevuld toestel",
+      "attempts": "Nog geen oordeel: ander aantal pogingen",
+      "no_scatter": "Nog geen oordeel: tot nu toe steeds dezelfde waarde",
+      "open": "Nog geen oordeel mogelijk",
+      "line": "Verloop van {{count}} metingen",
+      "all": "Alle waarden"
+    },
+    "dataTitle": "Je metingen tot nu toe",
+    "coverageIn": "Kerntests · {{sport}}"
   },
   "performance": {
     "confidence": "Betrouwbaarheid van de gegevens: {{level}}",

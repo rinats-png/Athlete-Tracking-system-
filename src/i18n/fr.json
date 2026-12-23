@@ -1732,7 +1732,6 @@
     "notifyCoachHint": "Si tu es connecté à un entraîneur, il apprend par push QUE tu as saisi quelque chose — pas quoi. Tu peux le désactiver ici."
   },
   "athleteToday": {
-    "eyebrow": "Ton diagnostic",
     "greeting": {
       "morning": "Bonjour{{name}}",
       "day": "Bonne journée{{name}}",
@@ -1741,7 +1740,6 @@
     "confidence": "Fiabilité des données : {{level}}",
     "coverage": "{{measured}} tests clés sur {{total}}",
     "changes": {
-      "title": "Évolutions",
       "all": "Historique",
       "none": "Dès la deuxième mesure d'un test, l'évolution apparaît ici.",
       "verdict": {
@@ -1751,7 +1749,6 @@
         "unknown_error": "bruit de mesure encore inconnu",
         "first": "première mesure"
       },
-      "unsure": "non établi",
       "sub_average": "comparé à la moyenne des quatre mesures précédentes",
       "sub_previous": "comparé à la mesure précédente"
     },
@@ -1782,16 +1779,13 @@
       "days_other": "dans {{count}} jours",
       "none": "Aucune compétition saisie.",
       "set": "Saisir une compétition",
-      "open": "Modifier la compétition",
-      "daysShort_one": "{{count}} j",
-      "daysShort_other": "{{count}} j"
+      "open": "Modifier la compétition"
     },
     "week": {
       "link": "Voir ta semaine"
     },
     "confidenceLabel": "Base de données",
     "coverageLabel": "Tests clés",
-    "nextTitle": "À suivre",
     "hero": {
       "ready": "Ton aperçu du jour.",
       "focus": "Au programme aujourd’hui",
@@ -1811,9 +1805,7 @@
       },
       "retest": {
         "chip": "Nouveau test à faire",
-        "sub": "Dernière mesure le {{date}} · intervalle de {{days}} jours",
-        "subDefault": "Dernière mesure le {{date}} · intervalle de {{days}} jours (réglage par défaut de KYDON)",
-        "go": "Refaire la mesure"
+        "go": "Mesurer à nouveau"
       },
       "state": {
         "chip": "Ton niveau actuel",
@@ -1821,20 +1813,70 @@
       },
       "first": {
         "chip": "Diagnostic",
-        "title": "Choisir le premier test",
-        "sub": "Après la première mesure avec une valeur, ton état apparaît ici.",
-        "go": "Choisir un test"
+        "sub": "Après la première mesure avec une valeur, ton état apparaît ici."
       }
     },
     "training": {
-      "title": "Entraînement"
+      "title": "À l’entraînement"
     },
     "coverageMissing": "Encore à faire : {{names}}.",
     "coverageComplete": "Tous les tests de base sont saisis.",
-    "singles": {
-      "title": "Tests individuels",
-      "all": "Tous les tests"
-    }
+    "start": {
+      "interval": "Intervalle {{days}} jours",
+      "intervalDefault": "Intervalle {{days}} jours (réglage KYDON)",
+      "planned": "Prévu aujourd’hui",
+      "daysLeft_one": "jour avant la compétition",
+      "daysLeft_other": "jours avant la compétition",
+      "baseline": {
+        "chip": "Ta valeur de départ",
+        "title": "Ton point de départ est posé.",
+        "note": "Chaque nouvelle mesure dans les mêmes conditions sera comparée à celle-ci.",
+        "next": "Mesurer le test suivant",
+        "nextName": "Ensuite : {{name}}",
+        "result": "Voir le résultat"
+      },
+      "competition": {
+        "title_one": "Encore {{count}} jour avant la compétition",
+        "title_other": "Encore {{count}} jours avant la compétition",
+        "today": "C’est le jour de la compétition.",
+        "go": "Voir où tu en es"
+      },
+      "comeback": {
+        "chip": "Reprise",
+        "title": "Content de te revoir.",
+        "sub": "Dernière mesure le {{date}}",
+        "go": "Mesurer à nouveau"
+      },
+      "goal": {
+        "chip": "Ton objectif",
+        "sub": "Objectif {{goal}} · actuel {{current}}"
+      },
+      "first": {
+        "title": "Découvre où tu en es.",
+        "step": "Ton premier test : {{name}}",
+        "go": "Lancer le premier test",
+        "all": "Tous les tests"
+      },
+      "lastValue": "Dernier : {{value}} le {{date}}"
+    },
+    "development": {
+      "title": "Tes derniers tests",
+      "baseline": "Première mesure, valeur de départ",
+      "better": "Mieux, au-delà de la variation habituelle",
+      "worse": "Moins bien, au-delà de la variation habituelle",
+      "within_noise": "Dans la variation habituelle",
+      "tooFew_one": "Avis possible après {{count}} mesure de plus",
+      "tooFew_other": "Avis possible après {{count}} mesures de plus",
+      "same_day": "Pas encore d’avis : mesures du même jour",
+      "equipment": "Pas encore d’avis : appareil différent ou non indiqué",
+      "attempts": "Pas encore d’avis : autre nombre d’essais",
+      "no_scatter": "Pas encore d’avis : toujours la même valeur jusqu’ici",
+      "open": "Pas encore d’avis possible",
+      "line": "Courbe de {{count}} mesures",
+      "all": "Toutes les valeurs"
+    },
+    "dataTitle": "Tes mesures à ce jour",
+    "coverageIn": "Tests clés · {{sport}}"
   },
   "performance": {
     "confidence": "Fiabilité des données : {{level}}",

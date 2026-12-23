@@ -1732,7 +1732,6 @@
     "notifyCoachHint": "If you are connected to a coach, they learn by push THAT you logged something — not what. You can turn this off here."
   },
   "athleteToday": {
-    "eyebrow": "Your diagnostics",
     "greeting": {
       "morning": "Good morning{{name}}",
       "day": "Good afternoon{{name}}",
@@ -1741,7 +1740,6 @@
     "confidence": "Data confidence: {{level}}",
     "coverage": "{{measured}} of {{total}} core tests",
     "changes": {
-      "title": "Changes",
       "all": "History",
       "none": "From the second measurement of a test, the change appears here.",
       "verdict": {
@@ -1751,7 +1749,6 @@
         "unknown_error": "measurement noise not yet known",
         "first": "first measurement"
       },
-      "unsure": "unproven",
       "sub_average": "compared with the average of the four measurements before",
       "sub_previous": "compared with the measurement before"
     },
@@ -1782,16 +1779,13 @@
       "days_other": "in {{count}} days",
       "none": "No competition entered.",
       "set": "Add competition",
-      "open": "Change competition",
-      "daysShort_one": "{{count}} d",
-      "daysShort_other": "{{count}} d"
+      "open": "Change competition"
     },
     "week": {
       "link": "View your week"
     },
     "confidenceLabel": "Data basis",
     "coverageLabel": "Core tests",
-    "nextTitle": "Up next",
     "hero": {
       "ready": "Your overview for today.",
       "focus": "Today’s focus",
@@ -1811,8 +1805,6 @@
       },
       "retest": {
         "chip": "Retest due",
-        "sub": "Last measured on {{date}} · interval {{days}} days",
-        "subDefault": "Last measured on {{date}} · interval {{days}} days (KYDON default)",
         "go": "Measure again"
       },
       "state": {
@@ -1821,20 +1813,70 @@
       },
       "first": {
         "chip": "Diagnostics",
-        "title": "Choose your first test",
-        "sub": "After your first measurement with a value, your status appears here.",
-        "go": "Choose a test"
+        "sub": "After your first measurement with a value, your status appears here."
       }
     },
     "training": {
-      "title": "Training"
+      "title": "In training"
     },
     "coverageMissing": "Still open: {{names}}.",
     "coverageComplete": "All core tests are recorded.",
-    "singles": {
-      "title": "Individual tests",
-      "all": "All tests"
-    }
+    "start": {
+      "interval": "Interval {{days}} days",
+      "intervalDefault": "Interval {{days}} days (KYDON default)",
+      "planned": "Planned today",
+      "daysLeft_one": "day to the competition",
+      "daysLeft_other": "days to the competition",
+      "baseline": {
+        "chip": "Your baseline",
+        "title": "You have your starting point.",
+        "note": "Every further measurement under the same conditions is compared with it.",
+        "next": "Measure the next test",
+        "nextName": "Up next: {{name}}",
+        "result": "View result"
+      },
+      "competition": {
+        "title_one": "{{count}} day to the competition",
+        "title_other": "{{count}} days to the competition",
+        "today": "Competition day.",
+        "go": "See where you stand"
+      },
+      "comeback": {
+        "chip": "Back again",
+        "title": "Good to have you back.",
+        "sub": "Last measurement on {{date}}",
+        "go": "Measure again"
+      },
+      "goal": {
+        "chip": "Your goal",
+        "sub": "Goal {{goal}} · now {{current}}"
+      },
+      "first": {
+        "title": "Find out where you stand.",
+        "step": "Your first test: {{name}}",
+        "go": "Start the first test",
+        "all": "All tests"
+      },
+      "lastValue": "Last {{value}} on {{date}}"
+    },
+    "development": {
+      "title": "Your latest tests",
+      "baseline": "First measurement, baseline",
+      "better": "Better, more than the usual variation",
+      "worse": "Worse, more than the usual variation",
+      "within_noise": "Within the usual variation",
+      "tooFew_one": "A verdict is possible after {{count}} more measurement",
+      "tooFew_other": "A verdict is possible after {{count}} more measurements",
+      "same_day": "No verdict yet: measurements from the same day",
+      "equipment": "No verdict yet: different or missing device",
+      "attempts": "No verdict yet: different number of attempts",
+      "no_scatter": "No verdict yet: always the same value so far",
+      "open": "No verdict possible yet",
+      "line": "Trend of {{count}} measurements",
+      "all": "All results"
+    },
+    "dataTitle": "Your measurements so far",
+    "coverageIn": "Core tests · {{sport}}"
   },
   "performance": {
     "confidence": "Data confidence: {{level}}",
