@@ -43,13 +43,13 @@ export function OutlookPanel({ result }: { result: StoredResult }) {
       <div className="divide-y divide-line text-[13px] leading-relaxed" data-testid="outlook">
         <section className="px-4 py-3" data-testid="outlook-retest">
           <h3 className="label-tag">{t('outlook.retest.title')}</h3>
-          {retest ? (
+          {retest && (
             <>
-              <p className="mt-1">{t(retest.due ? 'outlook.retest.due' : 'outlook.retest.from', { date: formatDate(`${retest.dueDay}T12:00:00`, locale) })}</p>
-              <p className="mt-0.5 text-[12px] text-ink-muted">{t('outlook.retest.own', { days: retest.intervalDays })}</p>
+              <p className="mt-1">{t(retest.own ? 'outlook.retest.own' : 'outlook.retest.preset', { count: retest.intervalDays })}</p>
+              <p className="mt-0.5 text-[12px] text-ink-muted">
+                {retest.dueDay ? t(retest.due ? 'outlook.retest.due' : 'outlook.retest.from', { date: formatDate(`${retest.dueDay}T12:00:00`, locale) }) : t('outlook.retest.off')}
+              </p>
             </>
-          ) : (
-            <p className="mt-1 text-ink-secondary">{t('outlook.retest.none')}</p>
           )}
           <Button asChild variant="outline" size="sm" className="mt-2">
             <Link to={`/verlauf/erinnerungen?test=${result.testSlug}`}>{t('outlook.retest.change')}</Link>

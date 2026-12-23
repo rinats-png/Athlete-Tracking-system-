@@ -7246,13 +7246,16 @@
   "outlook": {
     "title": "Et ensuite",
     "retest": {
-      "title": "Quand retester",
-      "from": "À partir du {{date}}.",
-      "due": "Prévu depuis le {{date}}.",
-      "own": "{{days}} jours après ta dernière mesure, ton propre intervalle.",
-      "none": "Aucun intervalle n’est validé pour ce test. Décide toi-même quand mesurer à nouveau.",
-      "change": "Définir l’intervalle"
-    },
+        "title": "Quand retester",
+        "from": "À partir du {{date}}.",
+        "due": "Prévu depuis le {{date}}.",
+        "own_one": "Votre intervalle : tous les {{count}} jour.",
+        "own_other": "Votre intervalle : tous les {{count}} jours.",
+        "preset_one": "Réglage KYDON : tous les {{count}} jour – sans fondement scientifique, modifiable.",
+        "preset_other": "Réglage KYDON : tous les {{count}} jours – sans fondement scientifique, modifiable.",
+        "off": "Le rappel est désactivé.",
+        "change": "Définir l’intervalle"
+      },
     "training": {
       "title": "T’entraîner par toi-même",
       "hint": "Ce n’est pas une recommandation d’entraînement : KYDON ne déduit ni exercices ni charge d’un résultat de test. Tu trouves ici des contenus sur ce que ce test mesure ; tu choisis et règles toi-même.",
