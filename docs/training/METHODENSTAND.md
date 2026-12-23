@@ -2,18 +2,18 @@
 
 Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.md](ABGLEICH-METHODEN.md).
 
-**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 42 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2, 29 und 37 mit `cloud/s-methoden-3`; diese 33 sind **fachlich ungeprüft**. **Nachtrag 23.12.2026:** Hinter dem Vorschauschalter liegen davon nur noch Nr. 17, 20 und 63 (`methodSelectable`, `src/domain/methodClass.ts:38`; angewendet in `src/features/workout/ClockFormats.tsx:13`, `:27` und `src/features/plan/SetFormatPicker.tsx:21`). Die übrigen 30 sind in jedem Bau wählbar, mit Klasse, Herkunft und Prüfstatus. Die frühere Angabe «29 davon hinter dem Schalter» stimmte nicht mehr für den Code. Nr. 7, 11, 25 und 26 (Abwechseln, Supersatz, Minutentakt, Runden zählen) sind reine Bedienung oder Zeitgeber und in jedem Bau da. Nichts ist abgenommen.
+**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 46 von 84.** Nr. 13, 71, 82 und 83 kamen mit `cloud/s-methoden-4` und `-5` dazu (505-Test, Übungen; fachlich ungeprüft, ohne Kennzeichnung der Methode in der App). 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2, 29 und 37 mit `cloud/s-methoden-3`; diese 33 sind **fachlich ungeprüft**. **Nachtrag 23.12.2026:** Hinter dem Vorschauschalter liegen davon nur noch Nr. 17, 20 und 63 (`methodSelectable`, `src/domain/methodClass.ts:38`; angewendet in `src/features/workout/ClockFormats.tsx:13`, `:27` und `src/features/plan/SetFormatPicker.tsx:21`). Die übrigen 30 sind in jedem Bau wählbar, mit Klasse, Herkunft und Prüfstatus. Die frühere Angabe «29 davon hinter dem Schalter» stimmte nicht mehr für den Code. Nr. 7, 11, 25 und 26 (Abwechseln, Supersatz, Minutentakt, Runden zählen) sind reine Bedienung oder Zeitgeber und in jedem Bau da. Nichts ist abgenommen.
 
 | Stand | Anzahl |
 |---|---|
-| in der Integration bedienbar | 42 |
-| in der Integration nur teilweise | 20 |
+| in der Integration bedienbar | 46 |
+| in der Integration nur teilweise | 16 |
 | nur Entwurf | 10 |
 | fehlt, nicht hier geplant | 8 |
 | nicht geplant | 4 |
 | Summe | 84 |
 
-- «In der Integration bedienbar» heisst: Ein Athlet kann die Methode durchführen und das Ergebnis steht danach im Training, im Plan oder im Tagebuch. Für jede der 42 geht ein Prüffall im Browser diesen Weg bis zum gespeicherten Eintrag. Die Uhr läuft dabei nicht in voller Länge; Runden und Wiederholungen trägt der Prüffall ein.
+- «In der Integration bedienbar» heisst: Ein Athlet kann die Methode durchführen und das Ergebnis steht danach im Training, im Plan oder im Tagebuch. Für jede der 46 geht ein Prüffall im Browser diesen Weg bis zum gespeicherten Eintrag. Die Uhr läuft dabei nicht in voller Länge; Runden und Wiederholungen trägt der Prüffall ein.
 - Bei 58 bis 62 und 65 bis 70 heisst «bedienbar»: Runden, Seite und gezählte Aktionen. Ob die Aufgabe der Methode selbst ausgeführt wurde, sieht die App nicht. Die Paare 59/60, 61/62 und 65/66 teilen sich eine Uhr und einen Prüffall.
 - 2 ist eine eigene Praxisregel: keine Quelle hat sie geprüft. Sie erhöht keine Last und nennt keinen Betrag.
 - 14 bleibt teilweise: Unter 18 ersetzt «Technik vor Last» jeden Steigerungshinweis (ohne Geburtsdatum greift das nicht). Eine festgehaltene Technikstufe fehlt; sie braucht ein neues Datenfeld.
@@ -21,7 +21,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 - 37 ist eine feste Folge aus vier bewegten Übungen vor dem freien Training. Auswahl und Wiederholungen sind unsere Vorgabe; belegt ist nur das kleine, kurze Leistungsplus durch bewegtes Dehnen.
 - 46 zählt als teilweise: «Technik» ist nur der Name der Einheit, einen eigenen Schwerpunkt dafür gibt es im Plan nicht.
 - «Nur teilweise» zählt nicht als eingebaut. `methodenTeilweise` belegt, dass die Übungen heute ausgeführt und festgehalten werden können, und nennt je Methode, was fehlt. Ein grüner Fall macht sie nicht vollständig.
-- Ohne den Vorschauschalter (`VITE_TRAINING_PLAN`) bleiben die Rundenuhr mit vier neutralen Zeitgebern (Runden, Minutentakt, Runden zählen, Intervalle), das freie Training und schon gespeicherte Einheiten benutzbar. **Nachtrag 23.12.2026 (berichtigt):** Benannte Uhrformate und Satzformen sind in jedem Bau wählbar, jeweils mit Methodenklasse, Herkunft der Zahlen, Quellen und Prüfstatus (`ClockFormats.tsx:27`, `src/features/plan/SetFormatPicker.tsx:21`). Nur 17, 20 und 63 sind ohne Schalter nicht wählbar; eine schon laufende Uhr läuft in jedem Bau weiter. Hinter dem Schalter bleiben die Pläne: Die Plan-Navigation fehlt ohne Schalter (`src/features/dashboard/BottomNav.tsx:106`), die Vorlagenseite zeigt «aus» (`src/features/plan/PlanTemplatesScreen.tsx:55`). Lasthinweise: Steigerungen aus Rückmeldungen nur in der Vorschau (`suggestsMoreLoad`, `src/domain/planMode.ts:24`, angewendet in `src/features/plan/OwnAdjustPanel.tsx:26` und `src/features/library/AdjustPanel.tsx:25`); Entlastungen und eigene Wünsche nicht. Die Übungstexte sind in jedem Bau sichtbar und tragen, wo Ausführung oder Merksätze Zeiten, Strecken oder Wiederholungen nennen, den Hinweis «unsere Vorgabe, keine belegte Dosis».
+- Ohne den Vorschauschalter (`VITE_TRAINING_PLAN`) bleiben die Rundenuhr mit vier neutralen Zeitgebern (Runden, Minutentakt, Runden zählen, Intervalle), das freie Training und schon gespeicherte Einheiten benutzbar. **Nachtrag 23.12.2026 (berichtigt):** Benannte Uhrformate und Satzformen sind in jedem Bau wählbar, jeweils mit Methodenklasse, Herkunft der Zahlen, Quellen und Prüfstatus (`ClockFormats.tsx:27`, `src/features/plan/SetFormatPicker.tsx:21`). Nur 17, 20 und 63 sind ohne Schalter nicht wählbar; eine schon laufende Uhr läuft in jedem Bau weiter. Hinter dem Schalter bleiben die Pläne: Die Plan-Navigation fehlt ohne Schalter (`src/features/dashboard/BottomNav.tsx:106`), die Vorlagenseite zeigt «aus» (`src/features/plan/PlanTemplatesScreen.tsx:55`). Lasthinweise: Vorschläge aus Rückmeldungen, Steigerung wie Entlastung, nur in der Vorschau (`suggestsFromFeedback`, `src/domain/planMode.ts`; `shownReview` in `src/domain/adaptation.ts`); eigene Wünsche, übernommene Anpassungen und die Schmerzsperre bleiben in jedem Bau. Die Übungstexte sind in jedem Bau sichtbar und tragen, wo Ausführung oder Merksätze Zeiten, Strecken oder Wiederholungen nennen, den Hinweis «unsere Vorgabe, keine belegte Dosis».
 - Unabhängige Prüfung der eingebauten Methoden: [PRUEFUNG-METHODEN-2.md](PRUEFUNG-METHODEN-2.md).
 
 | Nr. | Methode | Stand | Bildschirm | Commit | Prüffall |
@@ -38,7 +38,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | 10 | Schwungradtraining | nicht geplant | — | — | — |
 | 11 | Komplex- und Kontrasttraining | in der Integration bedienbar | Freies Training | f10a3a7a | methodenDurchfuehrung, satzformen (Kontrast) |
 | 12 | Schlittensprints | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
-| 13 | Geplanter und reaktiver Richtungswechsel | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
+| 13 | Geplanter und reaktiver Richtungswechsel | in der Integration bedienbar | Freies Training, Übungsdatenbank, Test 505 je Bein | cloud/s-methoden-4 | methodenTeilweise, seitenvergleich |
 | 14 | Nachwuchs · Technik vor Last | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | doppelteProgression, methodenTeilweise |
 | 15 | Ältere Einsteiger · Alltagskraft | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
 | 16 | Rollstuhlsport · Belastung der oberen Extremität | fehlt, nicht hier geplant | — | — | — |
@@ -96,7 +96,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | 68 | Muay Thai · Beobachten und entscheiden | in der Integration bedienbar | Rundenuhr | f10a3a7a | methodenDurchfuehrung, uhrFormate (Kampfsport) |
 | 69 | Kickboxen · Kurze Kombination mit Ausstieg | in der Integration bedienbar | Rundenuhr | f10a3a7a | methodenDurchfuehrung, uhrFormate (Kampfsport) |
 | 70 | Karate · Distanzwechsel im Kumite | in der Integration bedienbar | Rundenuhr | f10a3a7a | methodenDurchfuehrung, uhrFormate (Kampfsport) |
-| 71 | Klettern · Schulterblattkontrolle im Stütz | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
+| 71 | Klettern · Schulterblattkontrolle im Stütz | in der Integration bedienbar | Freies Training, Übungsdatenbank | cloud/s-methoden-5 | methodenTeilweise |
 | 72 | Golf · Rotation der vorderen Hüfte | in der Integration nur teilweise | Freies Training, Übungsdatenbank | f10a3a7a (Einteilung und Hinweis) | methodenTeilweise |
 | 73 | Tennis · Innenrotation der Schlagarmschulter | fehlt, nicht hier geplant | — | — | — |
 | 74 | Schwimmen · Schulterrotation mit Band oder Hantel | fehlt, nicht hier geplant | — | — | — |
@@ -107,13 +107,13 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | 79 | Gerätturnen · Bewegungsweite und Sprungleistung | in der Integration nur teilweise | Freies Training, Übungsdatenbank | f10a3a7a (Einteilung und Hinweis) | methodenTeilweise |
 | 80 | Fussball · Adduktoren mit stufenweisem Hebel | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
 | 81 | Laufen · Hüfte und Rumpf im Einstieg | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
-| 82 | Hürdensprint · Schwungbein und Nachziehbein | in der Integration nur teilweise | Freies Training, Übungsdatenbank | f10a3a7a (Einteilung und Hinweis) | methodenTeilweise |
-| 83 | Tanz und Ballett · Aktive Arabesque | in der Integration nur teilweise | Freies Training, Übungsdatenbank | f10a3a7a (Einteilung und Hinweis) | methodenTeilweise |
+| 82 | Hürdensprint · Schwungbein und Nachziehbein | in der Integration bedienbar | Freies Training, Übungsdatenbank | cloud/s-methoden-5 | methodenTeilweise |
+| 83 | Tanz und Ballett · Aktive Arabesque | in der Integration bedienbar | Freies Training, Übungsdatenbank | cloud/s-methoden-5 | methodenTeilweise |
 | 84 | Volleyball · Sprunggelenk und Gleichgewicht | fehlt, nicht hier geplant | — | — | — |
 
 ## Methodenklasse je Methode (Stand Code, 23.12.2026)
 
-Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichungen zu [METHODENKLASSEN.md](METHODENKLASSEN.md) stehen unten. Im Code sind 47 Einträge mit Klasse (die elf übrigen weiter unten); davon 36 mit Uhr-, Satz- oder Paarform: 19 Uhrformate, 4 Zeitgeber, 4 alte Voreinstellungen, 7 Satzformen, Supersatz und Kontrast. Verteilung: belegt 0, untersucht 14, Praxis 9, konfigurierbar 10, experimentell 3. Alle 36 tragen den Prüfstatus «ungeprüft» (`tests/regel11Schalter.spec.ts:28`).
+Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichungen zu [METHODENKLASSEN.md](METHODENKLASSEN.md) stehen unten. Im Code sind 47 Einträge mit Klasse (die elf übrigen weiter unten); davon 36 mit Uhr-, Satz- oder Paarform: 19 Uhrformate, 4 Zeitgeber, 4 alte Voreinstellungen, 7 Satzformen, Supersatz und Kontrast. Verteilung: belegt 0, untersucht 13, Praxis 9, konfigurierbar 11, experimentell 3. Alle 36 tragen den Prüfstatus «ungeprüft» (`tests/regel11Schalter.spec.ts:28`).
 
 | Nr. | Code-ID | Klasse | Herkunft | Fundstelle (`src/data/`) |
 |---|---|---|---|---|
@@ -123,7 +123,7 @@ Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichung
 | 19 | `sit_30_240` | untersucht | Studie | `clockFormats.ts:50` |
 | 22 | `blocks_30_15` | untersucht | teils | `clockFormats.ts:52` |
 | 20 | `sprints_30m` | experimentell | teils | `clockFormats.ts:53` |
-| 27 | `for_time` | untersucht | Startwert | `clockFormats.ts:54` |
+| 27 | `for_time` | konfigurierbar | Startwert | `clockFormats.ts:54` |
 | 29 | `run_station` | Praxis | Startwert | `clockFormats.ts:56` |
 | 28 | `ladder` | Praxis | Startwert | `clockFormats.ts:57` |
 | 58 | `boxing_olympic` | Praxis | Regelwerk | `clockFormats.ts:59` |
@@ -171,7 +171,7 @@ Offen: `OwnPlanScreen` und `PlanCalendarScreen` (Nr. 31, 34, 46 im eigenen Plan)
 
 Keine Medizin: Die Kurztexte in der App nennen weder Verletzungszahlen noch Vorbeugung, auch nicht mit Studie. Nr. 43 sagt nur, dass Programme mit der Übung untersucht wurden; die Quellen stehen als Fundstelle da. Die Übungstexte selbst bereinigt die Integration (`docs/sprint/KEINE-MEDIZIN.md`).
 
-**Abweichungen METHODENKLASSEN.md zum Code:** keine bei den 36 Einträgen (Klasse, Herkunft und Vorschau-Schalter stimmen) und den 11 übrigen (tests/methodenElf.spec.ts). METHODENKLASSEN.md zählt Supersatz und Kontrast neben den 34 übrigen Einträgen: 34 + 2 + 11 = 47.
+**Abweichungen METHODENKLASSEN.md zum Code:** keine bei den 36 Einträgen (Klasse, Herkunft und Vorschau-Schalter stimmen) und den 11 übrigen (tests/methodenElf.spec.ts). METHODENKLASSEN.md zählt Supersatz und Kontrast neben den 34 übrigen Einträgen: 34 + 2 + 11 = 47. Dazu ordnet es vier Übungen ohne Kennzeichnung in der App ein (Nr. 71, 82, 83 «Praxis», Nr. 80 «untersucht»), zusammen 51: belegt 0, untersucht 21, Praxis 15, konfigurierbar 12, experimentell 3. Nr. 13 ist ein Messverfahren ohne Klasse, Nr. 12 nicht gebaut.
 
 ## Bekannte Lücken
 

@@ -114,8 +114,8 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 |---|---|
 | Nr. 13, neuer Test `agility_505` (505 je Bein): ohne Norm, Verlauf nur gegen eigene Messungen, Seitenunterschied nur gegen die eigene Schwankung. Eigene Festlegungen, nicht aus der Studie: die langsamere Seite zählt als Gesamtwert, Versuch ohne Berühren der Linie ist ungültig | Fachperson |
 | 505 benutzt vorerst Motiv 41 mit; eigenes Bild ist in `docs/bildauftrag.md` vermerkt | Betreiber (Bild) |
-| Zweig `cloud/s-methoden-5` (über `cloud/s-methoden-klassen`): Nr. 71, 82, 83 als vier Übungen, Nr. 80 Hebelstufen berichtigt. Klassen im [Nachtrag](training/METHODENKLASSEN-NACHTRAG.md); METHODENSTAND, ABGLEICH und Summen noch nachführen | Sitzung Wissenschaft 1; Fachperson (Texte) |
-| Nr. 12: Schlittenrechner zurückgenommen, weil die Quellenprüfung den Vergleich beladener mit freien Zeiten untersagt ([Nachtrag](training/METHODENKLASSEN-NACHTRAG.md)). Wieder einbauen? | Betreiber, Fachperson |
+| Zweig `cloud/s-methoden-5` (über `cloud/s-methoden-klassen`): Nr. 71, 82, 83 als vier Übungen, Nr. 80 Hebelstufen berichtigt. Klassen in [METHODENKLASSEN.md](training/METHODENKLASSEN.md). Die vier Übungen zeigen in der App keine Kennzeichnung der Methode | Fachperson (Texte); Betreiber (Kennzeichnung) |
+| Nr. 12: Schlittenrechner zurückgenommen, weil die Quellenprüfung den Vergleich beladener mit freien Zeiten untersagt ([METHODENKLASSEN.md](training/METHODENKLASSEN.md)). Wieder einbauen? | Betreiber, Fachperson |
 | Nr. 80: Hinweis «Knie» bei der Copenhagen-Adduktion ergänzt; Stufe «Unterschenkel» ist nur biomechanisch abgeleitet | Fachperson |
 | Vier Übungen ohne Bild, sie zeigen das neutrale Bild; Motive in [bildauftrag.md](bildauftrag.md) §8 beschrieben | Betreiber (Bild) |
 | Nr. 39, Knie zur Wand: heute Winkel in Grad als Beobachtungswert. Vorschlag Abstand Zehe–Wand in Zentimetern je Seite; die beiden Werte lassen sich nicht umrechnen | Betreiber (Einheit) |

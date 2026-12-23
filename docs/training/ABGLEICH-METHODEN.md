@@ -20,8 +20,8 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 9 | Kraft | Isometrisch halten oder gegen Widerstand drücken | vorhanden | Haltezeit je Satz, Stoppuhr, Last optional | — |
 | 10 | Kraft | Schwungradtraining | fehlt | Kein Schwungradgerät im Gerätekatalog | nicht geplant |
 | 11 | Schnellkraft | Komplex- und Kontrasttraining | teilweise | Schwere und schnelle Übung als Supersatz im Plan, ohne Pause innerhalb des Paars | **Im freien Training mit der Übung davor abwechseln** |
-| 12 | Schnellkraft | Schlittensprints | teilweise | Übung Schlittensprint mit Last und Strecke; keine Last aus dem Tempoverlust | bleibt |
-| 13 | Schnellkraft | Geplanter und reaktiver Richtungswechsel | teilweise | Übungen für geplante und reaktive Richtungswechsel, Reaktionstest; keine Auswertung Seite gegen Seite | bleibt |
+| 12 | Schnellkraft | Schlittensprints | teilweise | Übung Schlittensprint mit Last und Strecke; keine Last aus dem Tempoverlust | bleibt (Nachtrag 23.12.2026: Rechner gebaut und zurückgenommen, Entscheid offen) |
+| 13 | Schnellkraft | Geplanter und reaktiver Richtungswechsel | teilweise | Übungen für geplante und reaktive Richtungswechsel, Reaktionstest; keine Auswertung Seite gegen Seite | **Test 505 je Bein, ohne Norm; Seitenunterschied nur gegen die eigene Schwankung** (Messverfahren) |
 | 14 | Zielgruppen | Nachwuchs · Technik vor Last | teilweise | Altersgrenzen und Schutzregeln, keine eigene Technikstufe | bleibt |
 | 15 | Zielgruppen | Ältere Einsteiger · Alltagskraft | teilweise | Übungen und Tests vorhanden, kein eigener Einstieg | bleibt: Der gelesene Konsens ([Izquierdo 2021](https://doi.org/10.1007/s12603-021-1665-8), Abstract) verlangt eine einzeln angepasste und überwachte Dosis; eine feste Einstiegseinheit wäre eine Dosierung ohne Beleg |
 | 16 | Zielgruppen | Rollstuhlsport · Belastung der oberen Extremität | fehlt | Keine Übungen und keine Lastzählung für den Rollstuhl | fachlich offen |
@@ -79,7 +79,7 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 68 | Kampfsport | Muay Thai · Beobachten und entscheiden | teilweise | Runden | **Uhr mit neutraler Vorgabe (3 × 3 min), Auslage, Aktionen** |
 | 69 | Kampfsport | Kickboxen · Kurze Kombination mit Ausstieg | teilweise | Runden | **Kickboxzeiten, Auslage, Aktionen** |
 | 70 | Kampfsport | Karate · Distanzwechsel im Kumite | fehlt | Keine Kampfzeit für Karate | **Uhr mit neutraler Vorgabe (3 × 3 min), Auslage, Aktionen** |
-| 71 | Stabilität | Klettern · Schulterblattkontrolle im Stütz | teilweise | Liegestütz; Ringe fehlen | Sitzung Referenzdatenbank 2 |
+| 71 | Stabilität | Klettern · Schulterblattkontrolle im Stütz | teilweise | Liegestütz; Ringe fehlen | **Übung «Stütz an Ringen halten», ohne Dosis** |
 | 72 | Beweglichkeit | Golf · Rotation der vorderen Hüfte | teilweise | 90/90 Hip Switch, Open Book | **Aktiv und passiv getrennt, Hinweis je Sportart** |
 | 73 | Beweglichkeit | Tennis · Innenrotation der Schlagarmschulter | fehlt | Dehnung der hinteren Schulter fehlt | Sitzung Referenzdatenbank 2, Fachperson |
 | 74 | Stabilität | Schwimmen · Schulterrotation mit Band oder Hantel | fehlt | Innen- und Aussenrotation mit Band fehlen | Sitzung Referenzdatenbank 2 |
@@ -88,21 +88,22 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 77 | Stabilität | Basketball · Landen und Richtungswechsel | teilweise | Drop Landing, Abbremsen; kein Programm | bleibt |
 | 78 | Stabilität | Ski alpin · Beinachse und Rumpf unter einseitiger Last | teilweise | Nordic, Dead Bug; kein Programm | bleibt |
 | 79 | Beweglichkeit | Gerätturnen · Bewegungsweite und Sprungleistung | teilweise | Dehnübungen und Sprünge; aktiv und passiv nicht getrennt | **Aktiv und passiv getrennt, Hinweis je Sportart** |
-| 80 | Stabilität | Fussball · Adduktoren mit stufenweisem Hebel | teilweise | Copenhagen-Adduktion, Stufen nicht benannt | bleibt |
+| 80 | Stabilität | Fussball · Adduktoren mit stufenweisem Hebel | teilweise | Copenhagen-Adduktion, Stufen nicht benannt | **Drei Hebelstufen benannt** (Stufe festhalten fehlt) |
 | 81 | Stabilität | Laufen · Hüfte und Rumpf im Einstieg | teilweise | Einzelübungen | bleibt |
-| 82 | Beweglichkeit | Hürdensprint · Schwungbein und Nachziehbein | teilweise | Beinschwingen, Hürden-Hops | **Aktiv und passiv getrennt, Hinweis je Sportart** |
-| 83 | Beweglichkeit | Tanz und Ballett · Aktive Arabesque | teilweise | Beinschwingen; aktiv und passiv nicht getrennt | **Aktiv und passiv getrennt, Hinweis je Sportart** |
+| 82 | Beweglichkeit | Hürdensprint · Schwungbein und Nachziehbein | teilweise | Beinschwingen, Hürden-Hops | **Übungen Schwungbein und Nachziehbein** |
+| 83 | Beweglichkeit | Tanz und Ballett · Aktive Arabesque | teilweise | Beinschwingen; aktiv und passiv nicht getrennt | **Übung Aktive Arabesque** |
 | 84 | Stabilität | Volleyball · Sprunggelenk und Gleichgewicht | fehlt | Weder Gleichgewichtstest noch Übungen auf dem Brett | Sitzung Referenzdatenbank 2 |
 
-## Was den 20 teilweisen Methoden fehlt
+## Was den 16 teilweisen Methoden fehlt
+
+Nachtrag 23.12.2026: Nr. 13, 71, 82 und 83 sind seit `cloud/s-methoden-4` und `-5` gebaut und hier gestrichen.
 
 «Ohne neues Datenfeld» heisst: ohne Änderung am gespeicherten Bestand. Ein neuer Katalogtest oder Übungseintrag zählt nicht als Datenfeld. «Technisch» heisst: baubar, aber ohne Beleg oder Rechte nicht zu bauen.
 
 | Nr. | Was fehlt | Ohne neues Datenfeld | Bemerkung |
 |---|---|---|---|
 | 8 | Tempo je Satz im Training und ein Hinweis beim Tempoverlust | nein | Messwert je Satz ist ein neues Feld; vorher den Messfehler der Kamera klären |
-| 12 | Schlittenlast aus dem eigenen Tempoverlust | ja, nur als Rechner | Zeit ohne und mit Schlitten eintippen, Verlust in Prozent zeigen; keine Zielzone, solange keine belegt ist. Ergebnis würde nicht gespeichert |
-| 13 | Zeiten links und rechts getrennt | ja | Eigener Katalogtest mit zwei Zeiten, ohne Norm; ein Urteil zur Seite nur gegen den eigenen Messfehler |
+| 12 | Schlittenlast aus dem eigenen Tempoverlust | ja, nur als Rechner | War gebaut und ist zurückgenommen: Beladene Zeiten sollen nicht mit freien verglichen werden. Entscheid bei Betreiber und Fachperson |
 | 14 | Technikstufe je Übung | nein | Betreiberfrage in `docs/offen.md` |
 | 15 | Eigener Einstieg | bleibt ungebaut | Einzeln angepasste Dosis nötig; Fachperson |
 | 30 | Spielerzahl und Feldgrösse als eigene Angaben | nein | Heute Notiz (höchstens 200 Zeichen) |
@@ -111,15 +112,12 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 44 | Zusammengestelltes Fussball-Aufwärmen | ja, technisch | Weg wie bei Nr. 37 vorhanden; wartet auf Rechte am Programm oder eine Folge von einer Fachperson |
 | 46 | Beleg, dass die Trennung nützt | nichts zu bauen | Einheiten sind nach Art getrennt; Nutzen wurde nicht untersucht |
 | 64 | Eigene Folge für aktive Hüftbeweglichkeit | ja, technisch | Kein Beleg: Untersucht wurde Dehnen mit Partner |
-| 71 | Stützübungen an Ringen | ja | Katalogeintrag und Bild; geht heute als eigene Übung. Zahlen der Studie widersprechen sich |
 | 72 | Hüftrotation messen | offen | Winkel braucht Messverfahren mit bekanntem Fehler |
 | 77 | Programm Landen und Richtungswechsel | ja, technisch | Beleg gilt dem ganzen Aufwärmprogramm der Studie; Rechte und Fachperson |
 | 78 | Heimprogramm Beinachse und Rumpf | ja, technisch | Wie Nr. 77, Dosis aus dem Volltext nicht geprüft |
 | 79 | Bewegungsweite festhalten | offen | Braucht ein Messverfahren; Studien mit 8 und 18 Turnerinnen |
-| 80 | Hebelstufen benennen | ja, als Text | Haltezeit links/rechts gibt es als Test. Stufen brauchen den Volltext der Studie |
+| 80 | Die geübte Stufe festhalten | nein | Die drei Stufen sind benannt; die Stufe «Unterschenkel» ist nur biomechanisch abgeleitet |
 | 81 | Programm Hüfte und Rumpf | ja, technisch | Beleg nur mit Anleitung; ohne Anleitung laut Autoren offen |
-| 82 | Schwung- und Nachziehbein getrennt | ja | Zwei Übungseinträge; kein Beleg für den Nutzen (nur Wettkampfanalyse) |
-| 83 | Aktive Arabesque als Übung | ja | Ein Übungseintrag; nicht untersucht |
 
 ## Die zehn Uhren
 

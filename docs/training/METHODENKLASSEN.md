@@ -1,24 +1,24 @@
 # Methodenklassen
 
-Stand 22. Dezember 2026, geprüft an 031e8f59. Grundlage: [Betreiberentscheidung 07](../masterauftraege/07-TRAININGSMETHODEN-UND-FORMELPRUEFUNG.md), Abschnitt 2.
+Stand 23. Dezember 2026, Zuordnung geprüft an 031e8f59; Nr. 12, 13, 71, 80, 82 und 83 sowie die Änderungen nach der [unabhängigen Abnahme](ABNAHME-METHODENKLASSEN.md) nachgetragen. Grundlage: [Betreiberentscheidung 07](../masterauftraege/07-TRAININGSMETHODEN-UND-FORMELPRUEFUNG.md), Abschnitt 2.
 Die Einordnung stammt von einer KI. **Eine fachliche Freigabe durch einen Menschen liegt bei keiner Methode vor.**
 
 | Klasse | Anzahl |
 |---|---|
 | Wissenschaftlich belegt (`proven`) | 0 |
 | Wissenschaftlich untersucht (`studied`) | 21 |
-| Praxisorientierte Trainingsmethode (`practice`) | 12 |
-| Individuell konfigurierbar (`configurable`) | 11 |
+| Praxisorientierte Trainingsmethode (`practice`) | 15 |
+| Individuell konfigurierbar (`configurable`) | 12 |
 | Experimentell / fachlich ungeprüft (`experimental`) | 3 |
-| Summe | 47 |
+| Summe | 51 |
 
-Die 47 Einträge sind 34 im Code (19 Uhrformate, 4 Zeitgeber, 4 alte Voreinstellungen, 7 Satzformen), dazu Supersatz und Kontrast sowie 11 weitere eingebaute Methoden. Sie decken alle 40 Methoden des Prüfberichts ab, dazu Nr. 2, 29 und 37.
+Von den 51 Einträgen tragen 47 die Kennzeichnung in der App: 34 im Code (19 Uhrformate, 4 Zeitgeber, 4 alte Voreinstellungen, 7 Satzformen), dazu Supersatz und Kontrast sowie 11 weitere eingebaute Methoden. Sie decken alle 40 Methoden des Prüfberichts ab, dazu Nr. 2, 29 und 37. Die vier übrigen (71, 80, 82, 83) sind Übungen ohne Kennzeichnung in der App. Nr. 12 ist nicht gebaut, Nr. 13 ist ein Messverfahren; beide zählen nicht mit.
 
 ## Kriterien
 
 Es zählt, was die App **anbietet**, nicht der Name. Geprüft wird in dieser Reihenfolge; die erste zutreffende Klasse gilt.
 
-1. **Experimentell:** ungeprüfte Studienvorlage, die der Betreiber hinter den Schalter gestellt hat. Genau 17, 20 und 63.
+1. **Experimentell:** Vorlage nach einer Studie, fachlich nicht geprüft, darum vom Betreiber bis zur Prüfung zurückgehalten. Genau 17, 20 und 63.
 2. **Konfigurierbar:** neutrales Werkzeug. Die App sagt nur, wie es bedient wird, und nennt keine Methode als Vorgabe. Die Werte sind Startwerte. Das gilt auch, wenn es zu dem Werkzeug Studien gibt.
 3. **Belegt:** Alle fünf Punkte sind erfüllt.
    - Eine gelesene systematische Übersicht oder Metaanalyse kontrollierter Studien stützt die Wirkung, oder mindestens drei unabhängige kontrollierte Studien. Eine Einzelstudie genügt nie.
@@ -26,8 +26,8 @@ Es zählt, was die App **anbietet**, nicht der Name. Geprüft wird in dieser Rei
    - Die angebotene Form entspricht der untersuchten, **einschliesslich Intensität und Art der Belastung**. Gleiche Minuten allein reichen nicht.
    - Verglichen wurde mit einer Gruppe ohne diese Methode. «Kein Unterschied zu normalen Sätzen» ist kein Beleg.
    - Keine gelesene Arbeit gleicher Güte widerspricht in der Hauptaussage.
-4. **Untersucht:** Die Form kommt in mindestens einer gelesenen Studie vor. Bei Intervallen müssen Arbeits- und Pausenzeit übereinstimmen, denn sie sind die Methode. Bei Satz- und Zirkelformen genügt der Aufbau. Abweichende Zahlen sind als eigener Startwert gekennzeichnet. Keine Wirkaussage.
-5. **Praxis:** alles Übrige mit einer Methode dahinter, aus Sport, Regelwerk oder eigener Zusammenstellung. Ein Regelwerk belegt eine Kampfdauer, keine Wirkung.
+4. **Untersucht:** Die Form kommt in mindestens einer gelesenen Studie vor. Bei Intervallen müssen Arbeits- und Pausenzeit übereinstimmen, denn sie sind die Methode. Bei Satz- und Zirkelformen genügt der Aufbau. Abweichende Zahlen sind als eigener Startwert gekennzeichnet. Keine Wirkaussage. «Untersucht» meint also die Form, nicht jede Zahl: Was nicht aus der Quelle stammt, steht in der App bei der Herkunft als «unser Startwert».
+5. **Praxis:** alles Übrige mit einer Methode dahinter, aus Sport oder Regelwerk. Auch eigene Zusammenstellungen fallen darunter; dann steht bei der Herkunft «unser Startwert», und eine Verbreitung im Sport ist damit nicht behauptet. Ein Regelwerk belegt eine Kampfdauer, keine Wirkung.
 
 **Geschärft gegenüber dem Entwurf:** die Reihenfolge, die Intensität als Teil der Form, der Vergleich ohne die Methode, der Umgang mit Widerspruch und die Regel zu Intervallzeiten. Ohne diese Punkte liesse sich fast jede Uhr mit passenden Minuten als belegt ausgeben.
 
@@ -56,7 +56,7 @@ Gelesen als: **V** = einschlägige Stellen im Volltext, **A** = nur Abstract, **
 | 19 · `sit_30_240` | studied | Studie | [Hazell 2014](https://pubmed.ncbi.nlm.nih.gov/25350032/), [Hazell 2010](https://doi.org/10.1007/s00421-010-1474-y) | A | 2014 prüft genau 4 × 30 s mit 4 min Pause, aber nur sofort bei 8 Männern; 2010 ist die Trainingsstudie und steigert von 4 auf 6 Sprints. |
 | 22 · `blocks_30_15` | studied | teils | [Rønnestad 2020](https://doi.org/10.1111/sms.13627) | A | Arbeits-, Pausen- und Blockpausenzeit wie dort, Runden und Blöcke nicht; Lizenz CC BY-NC, nur Verweis. |
 | 20 · `sprints_30m` | experimental | teils | [Thurlow 2023](https://doi.org/10.1007/s40279-023-01853-w) | V | 6 × 30 m mit 20 s ist dort die häufigste Form; die Höchstzeit von 30 s ist unsere; Betreiberentscheid. |
-| 27 · `for_time` | studied | Startwert | [Smith 2025](https://doi.org/10.3389/fphys.2024.1511961), [Barba-Ruíz 2024](https://doi.org/10.3389/fphys.2024.1358191) | V | Feste Runden so schnell wie möglich, je 12 Trainierte, nur einzelne Einheiten; 3 Runden und 20 min sind unsere. |
+| 27 · `for_time` | configurable | Startwert | Hintergrund: [Smith 2025](https://doi.org/10.3389/fphys.2024.1511961), [Barba-Ruíz 2024](https://doi.org/10.3389/fphys.2024.1358191) | V | Zeitgeber ohne Übungsvorgabe, wie EMOM und AMRAP; in den Studien nur einzelne Einheiten, 3 Runden und 20 min sind unsere. |
 | 29 · `run_station` | practice | Startwert | [Brandt 2025](https://doi.org/10.3389/fphys.2025.1519240) nur als Hintergrund | A | Eigene Variante; untersucht wurde ein ganzer simulierter Wettkampf mit 11 Personen. |
 | 28 · `ladder` | practice | Startwert | keine | — | Keine gelesene Studie zur Leiter. |
 | 58 · `boxing_olympic` | practice | Regelwerk | [World Boxing, Februar 2024](https://boksing.no/media/vzifckvx/world-boxing-competition-rules-feb-2024-v3-9-clean.pdf), 1.1.5–1.1.7 | R | 3 × 3 min, 1 min Pause für Elite und U19; U17 boxt 2 min. |
@@ -115,6 +115,27 @@ Im Code: `src/data/builtInMethods.ts` (Kurztexte `method.builtIn.<id>`, Orte in 
 | 46 · Einheiten trennen | configurable | keine | keine | — | Reine Einteilung im eigenen Plan. |
 | 75 · Tiefe Hocke, Knie zur Wand | practice | Startwert | [Konrad 2024](https://doi.org/10.1016/j.jshs.2023.06.002) nur als Verweis (CC BY-NC-ND) | A | Die Arbeit behandelt Dehnen allgemein, nicht diese beiden Übungen. |
 
+### Übungen und Test aus dem Abgleich (Nr. 12, 13, 71, 80, 82, 83)
+
+Zu diesen zeigt die App keine Kennzeichnung der Methode; die Zeilen ordnen sie nur im Dokument ein.
+
+| Nr. | Klasse | Herkunft | Quelle | Gelesen | Was eingebaut ist |
+|---|---|---|---|---|---|
+| 12 · Tempoverlust mit Schlitten | keine, nicht eingebaut | – | – | — | Nur die Übung Schlittensprint. Die Spanne «10–25 %» im Übungstext ist gestrichen. Der Rechner ist zurückgenommen, siehe unten. |
+| 13 · Richtungswechsel je Bein | keine, Messverfahren | teils | [Bishop 2019](https://doi.org/10.3390/sports7010029), [Bishop 2022](https://doi.org/10.1519/JSC.0000000000003567) | V, A | Test `agility_505` ohne Norm. Die fünf Klassen ordnen Trainingsformen ein und passen darauf nicht. Seitenunterschied nur gegen die eigene Schwankung. |
+| 71 · Stütz an Ringen | practice | keine | [Kozin 2021](https://pubmed.ncbi.nlm.nih.gov/34846050/) prüft nur ein Mischprogramm | A | Eine Übung ohne Dosis und ohne Wirkungsaussage. |
+| 80 · Adduktoren, Hebelstufen | studied | teils | [Harøy 2019](https://doi.org/10.1136/bjsports-2017-098937), [Polglass 2019](https://doi.org/10.1136/bmjsem-2019-000570) | A, V | Drei benannte Stufen vom kurzen zum langen Hebel, eigener Wortlaut. Die Stufen der Studien sind nicht übernommen. |
+| 82 · Schwungbein, Nachziehbein | practice | keine | keine | — | Zwei Übungen ohne Dosis; die gelesene Arbeit war eine Wettkampfanalyse. |
+| 83 · Aktive Arabesque | practice | keine | keine | — | Eine Übung ohne Dosis; als Training nicht untersucht. |
+
+**Berichtigt bei Nr. 80:** Die Stufen standen verkehrt herum («Unterschenkel → Knie → Oberschenkel» als schwerer werdend). Eine Auflage näher am Fuß verlängert den Hebel und macht die Übung schwerer.
+
+**Zurückgenommen, bis der Betreiber entscheidet (Nr. 12):** [QUELLENPRUEFUNG-METHODEN-2.md](QUELLENPRUEFUNG-METHODEN-2.md) verlangt, beladene Zeiten nicht mit freien Sprintzeiten zu vergleichen. Ein Rechner für den Tempoverlust täte genau das. Er war gebaut (ohne Zielzone, Lastvorschlag, Verlauf oder Bewertung) und ist wieder entfernt; der letzte Stand mit Rechner ist Commit `b506d758`. Er kommt nur zurück, wenn Betreiber und Fachperson zustimmen.
+
+**Bewusst nicht gebaut (Nr. 39, Knie zur Wand):** Heute lässt sich ein Winkel in Grad als Beobachtungswert eintragen, ein Wert ohne Seitenvergleich. Neu wäre ein eigener Test mit dem Abstand von der Zehe zur Wand in Zentimetern, links und rechts getrennt; die beiden Werte lassen sich nicht ineinander umrechnen. Die Einheit entscheidet der Betreiber.
+
+**Offen:** Eine Fachperson prüft Übungstexte, Hebelstufen und den 505-Test. Bilder für die vier Übungen und den 505-Test fehlen ([Bildauftrag](../bildauftrag.md)); bis dahin steht das neutrale Bild.
+
 ## Nahe an belegt
 
 Die Klasse «belegt» bleibt leer. Zwei Uhren erfüllen den Studienteil, aber nicht den Rest:
@@ -128,8 +149,8 @@ Nordic Curl (43) bleibt trotz zweier Metaanalysen bei «untersucht», weil eine 
 
 ## Strittig, Entscheid offen
 
-1. **`emom` und `amrap`:** Beide kommen in Studien vor. Als neutrale Zeitgeber stehen sie hier bei «konfigurierbar».
-2. **`for_time`:** nach derselben Quelle «untersucht», weil die App es als Format anbietet. Wer alle drei gleich behandeln will, setzt auch dieses auf «konfigurierbar».
+1. **`emom`, `amrap`, `for_time`:** Alle drei kommen in Studien vor. Als neutrale Zeitgeber stehen sie bei «konfigurierbar», die Studien als Hintergrund.
+2. **Nr. 36, Dauer × Empfinden:** ein Messverfahren wie Nr. 13, in der App aber als «untersucht» gekennzeichnet. Ob die Kennzeichnung bleibt, ist offen.
 3. **`box_bursts`:** Kurze Schlagserien sind untersucht, unsere Zeiten nicht. Darum «Praxis».
 4. **`max_60_60`, `run_station`, `grappling`:** eigene Zusammenstellungen. Ob sie im Sport verbreitet sind, ist nicht belegt; sie stehen mangels passenderer Klasse bei «Praxis».
 5. **`sprints_30m`:** Zum Training mit wiederholten Sprints gibt es eine eigene Metaanalyse ([Thurlow 2024](https://doi.org/10.1007/s40279-023-01959-1), Abstract; Vergleichsprogramm 3 × 6 × 30 m). «Experimentell» folgt dem Entscheid, nicht der Studienlage.
