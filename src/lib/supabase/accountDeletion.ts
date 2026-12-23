@@ -5,6 +5,7 @@
  */
 import { getSupabase } from './client'
 import { readDeletion } from './deletionNote'
+import { outgoing } from './outgoing'
 import { serverDeletion } from './serverDeletion'
 import { hasStoredSession, storedUser } from './session'
 import { forgetSharedState } from './syncState'
@@ -61,9 +62,10 @@ export function onDeletionRecheck(listener: () => void): () => void {
 /** «Konto weiter nutzen», nur auf ausdrücklichen Tipp. Den Abgleich schaltet das nicht ein, falls er aus ist. */
 export async function resumeAccount(): Promise<boolean> {
   try {
-    const supabase = await getSupabase()
-    if (!supabase) return false
-    const { error } = await supabase.rpc('resume_account')
+    const out = await outgoing('account')
+    if (!out.ok) return false
+    const { supabase } = out
+    const { error } = await out.send((client) => client.rpc('resume_account'))
     if (error) return false
     // Gibt es den Zeitpunkt nicht, weiss dieses Gerät nicht, ob Daten fehlen: nichts gilt als «dort gelöscht».
     const user = storedUser()?.id
