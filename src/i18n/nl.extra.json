@@ -4290,7 +4290,8 @@
       "eq_sled": "Slee",
       "eq_smith_machine": "Smithmachine",
       "eq_stability_ball": "Fitnessbal",
-      "eq_track": "Atletiekbaan"
+      "eq_track": "Atletiekbaan",
+      "eq_rings": "Turnringen"
     },
     "cat": {
       "STR_BAR": "Kracht met halter",

@@ -4290,7 +4290,8 @@
       "eq_sled": "Schlitten",
       "eq_smith_machine": "Multipresse",
       "eq_stability_ball": "Gymnastikball",
-      "eq_track": "Laufbahn"
+      "eq_track": "Laufbahn",
+      "eq_rings": "Turnringe"
     },
     "cat": {
       "STR_BAR": "Langhantel",

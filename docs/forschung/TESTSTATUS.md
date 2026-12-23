@@ -9,8 +9,8 @@ Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «ta
 | Quelle gefunden, aber nicht ausreichend geprüft | 17 |
 | Quelle vorhanden, Protokoll abweichend | 18 |
 | Nutzungsstatus ungeklärt | 13 |
-| keine Quelle gefunden | 98 |
-| **Summe** | **161** |
+| keine Quelle gefunden | 99 |
+| **Summe** | **162** |
 
 Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 5 dieser Tests gibt es eine Stufe, bei 4 nur eine Orientierung oder ein Gruppenmittel.
 

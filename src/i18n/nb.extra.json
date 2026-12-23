@@ -4290,7 +4290,8 @@
       "eq_sled": "Slede",
       "eq_smith_machine": "Smithmaskin",
       "eq_stability_ball": "Treningsball",
-      "eq_track": "Løpebane"
+      "eq_track": "Løpebane",
+      "eq_rings": "Turnringer"
     },
     "cat": {
       "STR_BAR": "Vektstangstyrke",

@@ -20,9 +20,9 @@ const PATTERNS = ['SQUAT_KNEE_DOMINANT', 'HINGE_HIP_EXTENSION', 'HORIZONTAL_PUSH
 const CAUTION = ['knee_load', 'lumbar_trunk_load', 'shoulder_load', 'elbow_grip_load', 'hamstring_high_tension', 'achilles_foot_impact', 'wrist_front_rack_or_overhead', 'high_velocity', 'high_contact_plyometric', 'high_technical_complexity', 'avoid_forced_rom']
 
 test.describe('Übungsdatenbank', () => {
-  test('128 Übungen, eindeutige Kennungen, kontrollierte Vokabulare (Golden Cases Kap. 20)', () => {
-    expect(exercises).toHaveLength(128)
-    expect(new Set(exercises.map((e) => e.id)).size).toBe(128)
+  test('132 Übungen, eindeutige Kennungen, kontrollierte Vokabulare (Golden Cases Kap. 20)', () => {
+    expect(exercises).toHaveLength(132)
+    expect(new Set(exercises.map((e) => e.id)).size).toBe(132)
     for (const e of exercises) {
       expect(e.name.trim(), e.id).not.toBe('')
       expect(e.patterns.length, e.id).toBeGreaterThan(0)
@@ -210,12 +210,12 @@ test.describe('Übungsdatenbank: Bildschirm', () => {
     await expect(off).toBeVisible()
     await expect(page.getByTestId('program-library')).toHaveCount(0)
   })
-  test('128 Übungen, Filter nach Muster und «allein ausführbar», Detail mit Belastungshinweis, Schritten, Ersatz und ungeprüftem Transfer', async ({ page }) => {
+  test('132 Übungen, Filter nach Muster und «allein ausführbar», Detail mit Belastungshinweis, Schritten, Ersatz und ungeprüftem Transfer', async ({ page }) => {
     test.skip(!PREVIEW, OFF)
     const { openDemo } = await import('./helpers')
     await openDemo(page)
     await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('exdb-list')).toContainText('128')
+    await expect(page.getByTestId('exdb-list')).toContainText('132')
     await page.getByTestId('exdb-pattern-JUMP_PLYOMETRIC').click()
     await expect(page.getByTestId('exdb-item-EX_PLYO_053_DEPTH_JUMP')).toBeVisible()
     await expect(page.getByTestId('exdb-item-EX_STR_BAR_001_KNIEBEUGE')).toHaveCount(0)
@@ -248,7 +248,7 @@ test.describe('Übungsdatenbank: Bildschirm', () => {
     await openDemo(page)
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('exdb-list')).toContainText('128')
+    await expect(page.getByTestId('exdb-list')).toContainText('132')
     // Mehrere Übungen ganz sichtbar oberhalb der Navigation, ohne zu scrollen.
     const visible = await page.evaluate(() => {
       const bottom = Math.min(document.querySelector('[data-testid="nav-dock"]')?.getBoundingClientRect().top ?? innerHeight, innerHeight)

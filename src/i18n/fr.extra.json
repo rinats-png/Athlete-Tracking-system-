@@ -4290,7 +4290,8 @@
       "eq_sled": "Traîneau",
       "eq_smith_machine": "Smith machine",
       "eq_stability_ball": "Ballon de stabilité",
-      "eq_track": "Piste"
+      "eq_track": "Piste",
+      "eq_rings": "Anneaux de gymnastique"
     },
     "cat": {
       "STR_BAR": "Force à la barre",

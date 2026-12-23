@@ -4290,7 +4290,8 @@
       "eq_sled": "Släde",
       "eq_smith_machine": "Smithmaskin",
       "eq_stability_ball": "Pilatesboll",
-      "eq_track": "Löparbana"
+      "eq_track": "Löparbana",
+      "eq_rings": "Gymnastikringar"
     },
     "cat": {
       "STR_BAR": "Skivstångsstyrka",

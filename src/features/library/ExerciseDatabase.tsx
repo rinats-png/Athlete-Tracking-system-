@@ -18,7 +18,7 @@ const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-sur
 const QUICK_PATTERNS = ['SQUAT_KNEE_DOMINANT', 'HINGE_HIP_EXTENSION', 'HORIZONTAL_PUSH', 'VERTICAL_PULL', 'JUMP_PLYOMETRIC', 'ANTI_EXTENSION_STABILITY', 'MOBILITY_ROM', 'CONDITIONING_CYCLIC_MIXED']
 
 /**
- * Übungsdatenbank (128 kuratierte Übungen, v1.1): Suche und kontrollierte
+ * Übungsdatenbank (132 Übungen: 128 geliefert, v1.1, dazu 4 eigene): Suche und kontrollierte
  * Filter. Mobil (R10.4): Suche oben, Schnellmuster in einer scrollbaren
  * Zeile, erweiterte Filter in einem zuklappbaren Glasfeld; aktive Filter als
  * entfernbare Marken mit «Alle zurücksetzen». Die Filter entsprechen den Feldern der Datenbank — keine freie

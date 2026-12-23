@@ -4290,7 +4290,8 @@
       "eq_sled": "Trineo",
       "eq_smith_machine": "Máquina Smith",
       "eq_stability_ball": "Fitball",
-      "eq_track": "Pista"
+      "eq_track": "Pista",
+      "eq_rings": "Anillas de gimnasia"
     },
     "cat": {
       "STR_BAR": "Fuerza con barra",

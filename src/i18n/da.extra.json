@@ -4290,7 +4290,8 @@
       "eq_sled": "Slæde",
       "eq_smith_machine": "Smithmaskine",
       "eq_stability_ball": "Træningsbold",
-      "eq_track": "Løbebane"
+      "eq_track": "Løbebane",
+      "eq_rings": "Gymnastikringe"
     },
     "cat": {
       "STR_BAR": "Vægtstangsstyrke",
