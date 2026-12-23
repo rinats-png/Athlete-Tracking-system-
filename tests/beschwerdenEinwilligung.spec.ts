@@ -139,6 +139,28 @@ test.describe('Angekreuzte Beschwerden an erledigten Einheiten', () => {
     await expect.poll(() => copy(null)).toEqual([false, false])
   })
 
+  // Lesen dürfen den Bestand nur das Konto selbst und die Trainer seines Teams (`can_use_pool`); ein verbundener
+  // Trainer bekommt die Angabe nirgends (`assignSync.ts`, `checkinShare.ts`).
+  for (const [name, team] of [['Konto allein', false], ['Konto mit Team', true]] as const) {
+    test(`mit Abgleich steht da, dass sie auch im Konto bleiben: ${name}`, async ({ page }) => {
+      await seed(page, { consent: 'granted', savedPain: 'both' })
+      await page.evaluate(([version, team]) => {
+        const { id } = JSON.parse(localStorage.getItem('kydon.auth')!).user
+        localStorage.setItem(`kydon.sensitive.consent.v1:${id}`, JSON.stringify({ state: 'granted', kind: 'self', pending: false, ageConfirmed: true, email: null, at: '2026-12-01T08:00:00.000Z', version }))
+        // Ein Team hat nur, wer als Trainer arbeitet.
+        if (team) localStorage.setItem('kydon.account.v1', JSON.stringify({ ...JSON.parse(localStorage.getItem('kydon.account.v1')!), role: 'coach' }))
+        if (team) localStorage.setItem('kydon.coachStatus.v1', JSON.stringify({ checkedAt: new Date().toISOString(), raw: { pool_owner: id, is_owner: true, product: 'coach_team', limit: 30, seats: 3, team: { id: 't', name: 'Team', role: 'owner', members: [{ user_id: id, role: 'owner', name: 'A' }, { user_id: 'x', role: 'coach', name: 'B' }] } } }))
+      }, [SENSITIVE_CONSENT_VERSION, team] as const)
+      await openWithdrawal(page)
+      await expect(page.getByTestId('consent-unit-pain')).toHaveText('An 2 erledigten Einheiten hast du Beschwerden angekreuzt. Sie gehören zur Einheit und bleiben gespeichert, auf diesem Gerät und in deinem Konto. Auch löschen?')
+      const seen = page.getByTestId('consent-pain-team')
+      if (!team) return expect(seen).toHaveCount(0)
+      await expect(seen).toHaveText('Die Trainer deines Teams sehen sie weiter.')
+      await page.getByTestId('consent-unit-pain').getByRole('checkbox').check()
+      await expect(seen).toHaveCount(0)
+    })
+  }
+
   test('zwei Geräte: das zweite verliert die Angabe auch und bringt sie nicht zurück', async ({ browser }) => {
     test.setTimeout(120_000)
     const server = new FakeServer()
@@ -200,7 +222,7 @@ test.describe('Steigerung ohne Einwilligung «Symptome»', () => {
     for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'sv', 'nb', 'da']) {
       expect(readDict(lang).adapt.painNoConsent, lang).toBeTruthy()
       const c = readDict(lang).health.consent
-      for (const key of ['endsPause', 'keepsPause', 'unitPain_one', 'unitPain_other']) expect(c[key], `${lang} ${key}`).toBeTruthy()
+      for (const key of ['endsPause', 'keepsPause', 'unitPain_one', 'unitPain_other', 'unitPainSynced_one', 'unitPainSynced_other', 'unitPainTeam']) expect(c[key], `${lang} ${key}`).toBeTruthy()
     }
   })
 })

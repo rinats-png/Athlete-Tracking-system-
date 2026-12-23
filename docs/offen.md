@@ -24,7 +24,7 @@ Mit dem Widerruf «Symptome» gehen gemerkte Beschwerden samt ihrer Sperre, und 
 
 Beschwerden, die an erledigten Einheiten angekreuzt sind: der Mensch wählt beim Widerruf selbst, ob sie mitgehen (nicht vorausgewählt). Gelöscht wird nur die Angabe, auch im Konto, auf den anderen Geräten und in den Kopien auf diesem Gerät.
 
-- [ ] Der Satz «bleiben auf diesem Gerät» stimmt nur ohne Abgleich-Einwilligung: mit ihr stehen diese Angaben auch im Konto. Wortlaut anpassen? (Betreiber)
+Mit Abgleich-Einwilligung sagt der Dialog, dass sie auch im Konto bleiben, und im Team, dass dessen Trainer sie weiter sehen. Ein über Einladung verbundener Trainer bekommt die Angabe nirgends.
 
 ## Stand 23.12., mittags — Widerruf und offene Rückfragen im Abgleich (Zweig `cloud/p0-nachtrag`)
 

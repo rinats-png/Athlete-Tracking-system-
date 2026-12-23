@@ -8,6 +8,8 @@ import { formatDate } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { painMarks, painRecently } from '@/domain/adaptation'
 import { localDay } from '@/domain/diary'
+import { useBilling } from '@/features/billing/BillingProvider'
+import { painKnownHere } from '@/features/plan/PainUnknownNote'
 import { useLockBlocks } from '@/features/plan/useLockBlocks'
 import { allConsents, answerConsent, entryCount, grantConsent, openConsents, withdrawConsent } from '@/domain/health'
 import { HEALTH_CONSENT_VERSION, type HealthCategory } from '@/lib/store/schema'
@@ -46,6 +48,11 @@ export function ConsentPanel({ withdrawOnly = false }: { withdrawOnly?: boolean 
   const unitPain = painMarks(trainingBlocks)
   const keepsPause = !dropPain && painRecently(trainingBlocks, localDay())
   const endsPause = !keepsPause && painRecently(lockBlocks, localDay())
+  // Mit Abgleich-Einwilligung stehen sie auch im Konto. Dort lesen sie die Trainer des eigenen Teams (`can_use_pool`),
+  // ein verbundener Trainer nicht.
+  const synced = painKnownHere()
+  const { coach } = useBilling()
+  const inTeam = coach != null && coach.seats > 1 && (coach.team?.members.length ?? 0) > 1
   const ask = (category: HealthCategory | null) => {
     setDropPain(false)
     setConfirming(category)
@@ -128,9 +135,10 @@ export function ConsentPanel({ withdrawOnly = false }: { withdrawOnly?: boolean 
                     {row.category === 'symptoms' && unitPain > 0 && (
                       <label className="mt-2 flex items-start gap-2" data-testid="consent-unit-pain">
                         <input type="checkbox" className="size-5 shrink-0" checked={dropPain} onChange={(e) => setDropPain(e.target.checked)} />
-                        <span>{t('health.consent.unitPain', { count: unitPain })}</span>
+                        <span>{t(synced ? 'health.consent.unitPainSynced' : 'health.consent.unitPain', { count: unitPain })}</span>
                       </label>
                     )}
+                    {row.category === 'symptoms' && unitPain > 0 && !dropPain && synced && inTeam && <p className="mt-1" data-testid="consent-pain-team">{t('health.consent.unitPainTeam')}</p>}
                     {row.category === 'symptoms' && keepsPause && <p className="mt-1" data-testid="consent-keeps-pause">{t('health.consent.keepsPause')}</p>}
                     {row.category === 'symptoms' && endsPause && <p className="mt-1" data-testid="consent-ends-pause">{t('health.consent.endsPause')}</p>}
                     <div className="mt-2 flex gap-2">

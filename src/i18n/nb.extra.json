@@ -1269,6 +1269,9 @@
       "keepsPause": "Hvis de blir stående, setter de økningen på pause i opptil 14 dager til.",
       "unitPain_one": "Du har krysset av for plager på én fullført økt. Opplysningen hører til økten og blir på denne enheten. Slette den også?",
       "unitPain_other": "Du har krysset av for plager på {{count}} fullførte økter. De hører til økten og blir på denne enheten. Slette dem også?",
+      "unitPainSynced_one": "Du har krysset av for plager på én fullført økt. Opplysningen hører til økten og blir lagret, på denne enheten og i kontoen din. Slette den også?",
+      "unitPainSynced_other": "Du har krysset av for plager på {{count}} fullførte økter. De hører til økten og blir lagret, på denne enheten og i kontoen din. Slette dem også?",
+      "unitPainTeam": "Trenerne i teamet ditt ser dem fortsatt.",
       "confirmYes": "Trekk tilbake og slett",
       "local": "Disse dataene blir på enheten din. De når andrekopien bare ende-til-ende-kryptert med frasen din — uten frasen forlater ingenting av det denne enheten. Eksporten din inneholder dem fullstendig.",
       "open": {

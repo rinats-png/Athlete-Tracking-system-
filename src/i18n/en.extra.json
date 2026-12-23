@@ -1269,6 +1269,9 @@
       "keepsPause": "If they stay, they pause increases for up to 14 more days.",
       "unitPain_one": "You ticked pain or symptoms on one completed session. The entry belongs to the session and stays on this device. Delete it too?",
       "unitPain_other": "You ticked pain or symptoms on {{count}} completed sessions. They belong to the session and stay on this device. Delete them too?",
+      "unitPainSynced_one": "You ticked pain or symptoms on one completed session. The entry belongs to the session and stays saved, on this device and in your account. Delete it too?",
+      "unitPainSynced_other": "You ticked pain or symptoms on {{count}} completed sessions. They belong to the session and stay saved, on this device and in your account. Delete them too?",
+      "unitPainTeam": "The coaches in your team can still see this.",
       "confirmYes": "Withdraw and delete",
       "local": "This data stays on your device. It only reaches the second copy end-to-end encrypted with your phrase — without the phrase none of it leaves this device. Your export contains it in full.",
       "open": {

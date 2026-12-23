@@ -1269,6 +1269,9 @@
       "keepsPause": "Hvis de bliver stående, sætter de øgningen på pause i op til 14 dage endnu.",
       "unitPain_one": "Du har markeret gener ved én gennemført træning. Oplysningen hører til træningen og bliver på denne enhed. Skal den også slettes?",
       "unitPain_other": "Du har markeret gener ved {{count}} gennemførte træninger. De hører til træningen og bliver på denne enhed. Skal de også slettes?",
+      "unitPainSynced_one": "Du har markeret gener ved én gennemført træning. Oplysningen hører til træningen og bliver gemt, på denne enhed og i din konto. Skal den også slettes?",
+      "unitPainSynced_other": "Du har markeret gener ved {{count}} gennemførte træninger. De hører til træningen og bliver gemt, på denne enhed og i din konto. Skal de også slettes?",
+      "unitPainTeam": "Trænerne i dit team kan stadig se dem.",
       "confirmYes": "Tilbagekald og slet",
       "local": "Disse data bliver på din enhed. De når kun frem til andenkopien totalsikret krypteret med din frase — uden frasen forlader intet af det denne enhed. Din eksport indeholder dem fuldstændigt.",
       "open": {

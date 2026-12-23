@@ -1269,6 +1269,9 @@
       "keepsPause": "Si elles restent, elles suspendent les augmentations jusqu’à 14 jours encore.",
       "unitPain_one": "Tu as coché des douleurs pour une séance terminée. L’indication fait partie de la séance et reste sur cet appareil. La supprimer aussi ?",
       "unitPain_other": "Tu as coché des douleurs pour {{count}} séances terminées. Elles font partie de la séance et restent sur cet appareil. Les supprimer aussi ?",
+      "unitPainSynced_one": "Tu as coché des douleurs pour une séance terminée. L’indication fait partie de la séance et reste enregistrée, sur cet appareil et dans ton compte. La supprimer aussi ?",
+      "unitPainSynced_other": "Tu as coché des douleurs pour {{count}} séances terminées. Elles font partie de la séance et restent enregistrées, sur cet appareil et dans ton compte. Les supprimer aussi ?",
+      "unitPainTeam": "Les entraîneurs de ton équipe continuent de les voir.",
       "confirmYes": "Retirer et supprimer",
       "local": "Ces données restent sur ton appareil. Elles ne rejoignent la copie de sécurité que chiffrées de bout en bout avec ta phrase — sans la phrase, rien ne quitte cet appareil. Ton export les contient intégralement.",
       "open": {

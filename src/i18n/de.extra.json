@@ -1269,6 +1269,9 @@
       "keepsPause": "Bleiben sie stehen, pausieren sie die Steigerung noch bis zu 14 Tage.",
       "unitPain_one": "An einer erledigten Einheit hast du Beschwerden angekreuzt. Die Angabe gehört zur Einheit und bleibt auf diesem Gerät. Auch löschen?",
       "unitPain_other": "An {{count}} erledigten Einheiten hast du Beschwerden angekreuzt. Sie gehören zur Einheit und bleiben auf diesem Gerät. Auch löschen?",
+      "unitPainSynced_one": "An einer erledigten Einheit hast du Beschwerden angekreuzt. Die Angabe gehört zur Einheit und bleibt gespeichert, auf diesem Gerät und in deinem Konto. Auch löschen?",
+      "unitPainSynced_other": "An {{count}} erledigten Einheiten hast du Beschwerden angekreuzt. Sie gehören zur Einheit und bleiben gespeichert, auf diesem Gerät und in deinem Konto. Auch löschen?",
+      "unitPainTeam": "Die Trainer deines Teams sehen sie weiter.",
       "confirmYes": "Widerrufen und löschen",
       "local": "Diese Daten bleiben auf deinem Gerät. In die Zweitschrift gehen sie nur Ende-zu-Ende-verschlüsselt mit deiner Phrase — ohne Phrase verlässt nichts davon dieses Gerät. Dein Export enthält sie vollständig.",
       "open": {
