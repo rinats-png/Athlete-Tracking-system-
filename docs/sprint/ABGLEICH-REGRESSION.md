@@ -277,7 +277,7 @@ bereit:
 
 | Fall | Was geschieht | Ursache |
 |---|---|---|
-| H1 ohne Netz neu geladen | der Hinweis fehlt | `SharePanel` zeigt ohne Verbindung zum Konto gar nichts (`ready === 'off'`) |
+| H1 ohne Netz neu geladen (H1 bis H3 behoben mit `29827aa3`) | der Hinweis fehlt | `SharePanel` zeigt ohne Verbindung zum Konto gar nichts (`ready === 'off'`) |
 | H2 Name noch nicht geladen | es steht «Trainerkonto ohne Namen» da | der Ersatztext gilt auch, solange die Liste der Trainer noch unterwegs ist |
 | H3 Gesundheitsbereich zu, weil das Alter nicht passt | der Hinweis fehlt, solange keine andere Freigabe läuft | `SharePanel revokeOnly` zeigt ohne laufende Freigabe nichts. Nach dem Code trifft das auch zu, wenn die Stufe endete (nicht gemessen) |
 
@@ -317,6 +317,24 @@ Typprüfung und `npm run security` ohne Fehler.
 Im letzten Fall ist nichts verloren, solange das alte Gerät irgendwann aktualisiert wird. Dass die alte App den
 Befund nicht sendet, lässt sich in ihr nicht mehr ändern.
 
+### Stand `a2b83a05`: Hinweis auf beendete Freigaben, Schemanummer in jeder Anfrage
+
+- **H1, H2, H3 behoben**, H4 grün, je 2 Läufe. Ohne Netz und solange der Name lädt, steht «ein Trainerkonto» da.
+- **«kydon-schema/53» kommt durch** (`tests/real/kopfzeile.real.ts`, je 2 Läufe, im Browser ohne abgefangene
+  Anfragen, also mit echter Voranfrage):
+
+| Weg | Ergebnis |
+|---|---|
+| K1 App durch die lokale Schnittstelle: Anmeldung, Daten, `delete-account` | jede Anfrage trägt die Nummer, keine scheitert an der Freigabe |
+| K2 PostgREST unmittelbar | lässt den Kopf zu und hat ihn erhalten |
+| K2 Anmeldedienst unmittelbar | lässt den Kopf zu |
+| K2 `delete-account` unmittelbar, Stand `a2b83a05` | läuft und weist die ungültige Anmeldung ab (401) |
+| K2 `delete-account` unmittelbar, Stand davor | **der Browser bricht ab, ehe die Function läuft** |
+
+Die lokale Schnittstelle beantwortet Voranfragen selbst und verdeckt den letzten Fall. Reicht der gehostete Dienst
+sie an die Function weiter, scheitert dort heute «Konto löschen»; gemessen ist das nicht. Die vier anderen
+geänderten Functions (`create-checkout`, `billing-portal`, `change-plan`, `phrase`) sind hier nicht gelaufen.
+
 ## Alte App-Fassungen: welche Geräte übrig bleiben, und ob der Server sie abweisen kann
 
 Prüfung und Vorschlag, **nichts gebaut**; die Entscheidung liegt beim Betreiber. Anlass: E6, E8 und S7 oben.
@@ -343,7 +361,9 @@ Ungeprüft: iPhone, installierte App, Firefox.
 
 **Ja, aber nur, wenn genau das Richtige abgewiesen wird.** Gemessen mit einer zweiten Schnittstelle am
 lokalen Stack, die Anfragen ohne Fassungsangabe mit 426 beantwortet (`tests/real/abweisung.real.ts`,
-`abweisung.sql`). V1 bis V3 je 2 Läufe, V4 1 Lauf:
+`abweisung.sql`). V1 bis V3 je 2 Läufe, V4 1 Lauf. Am Stand `a2b83a05` wiederholt (alle 6 Fälle, 1 Lauf), diesmal
+mit der Kennung aus `X-Client-Info`: die alte App nennt dort nur ihre Bibliothek und wird abgewiesen, die
+aktualisierte kommt durch dieselbe Schnittstelle:
 
 | Fall | Abgewiesen wird | Ergebnis |
 |---|---|---|
@@ -352,7 +372,7 @@ lokalen Stack, die Anfragen ohne Fassungsangabe mit 426 beantwortet (`tests/real
 | V3 dieselbe Lage | **nur Schreiben** | **der Widerruf geht verloren**: die alte App hat die fremde Einwilligung schon übernommen, ehe sie abgewiesen wird |
 | V4 Teamtrainer mit ungesendeter Messung | nur die drei Tabellen | die Messung bleibt |
 | V4 dasselbe | **alles, auch `my_pool_owner`** | **die Messung ist weg**: ohne Antwort hält sich die alte App für aus dem Team ausgeschieden und leert das Gerät |
-| V2 Befund gelöscht | Lesen und Schreiben | die alte App meldet nicht mehr «fertig», nach dem Aktualisieren kommt der Befund aber zurück (A1). Die Korrektur zu A1 braucht es trotzdem |
+| V2 Befund gelöscht | Lesen und Schreiben | die alte App meldet nicht mehr «fertig». Nach dem Aktualisieren bleibt der Befund seit der Korrektur zu A1 auf dem Gerät weg; auf dem Server steht er noch, bis die Rückfrage beantwortet ist |
 
 Grenzen:
 
@@ -364,8 +384,8 @@ Grenzen:
 
 ### Vorschlag
 
-1. **Die erste neue Fassung schickt mit jeder Anfrage ihre Schemanummer mit** (eigene Kopfzeile). Das ist die
-   einzige Angabe, an der der Server alte Fassungen sicher erkennt; in `health_entries` steht keine Fassung.
+1. **Die erste neue Fassung schickt mit jeder Anfrage ihre Schemanummer mit.** Erledigt mit `f8f91e45`:
+   «kydon-schema/53» in `X-Client-Info`, kein eigener Kopf. Das ist die einzige Angabe, an der der Server alte Fassungen sicher erkennt; in `health_entries` steht keine Fassung.
    Fehlt sie bei der ersten Auslieferung, ist die Abweisung erst eine Fassung später möglich. Der Schritt ist
    klein, ändert für sich allein nichts und hält die Entscheidung offen.
 2. **Die neue App versteht die Abweisung** und sagt «Bitte aktualisieren», damit es beim nächsten Mal nicht
@@ -375,8 +395,8 @@ Grenzen:
    `health_entries`. Nie `my_pool_owner`, Anmeldung, Konto löschen oder Freigabe zurückziehen.
 4. Der Zeitpunkt ist eine Betreiberentscheidung. Wie viele Geräte noch alt sind, ist hier nicht bekannt.
 
-Vor einer Umsetzung zu prüfen: ob der gehostete Dienst diese Einstellung und die eigene Kopfzeile zulässt
-(lokal ja), und die Edge Functions, die mit eigenem Schlüssel zugreifen. Die Kopfzeile ist kein Schutz gegen
+Vor einer Umsetzung zu prüfen: ob der gehostete Dienst diese Einstellung zulässt und die Kopfzeile bis zur
+Datenbank durchreicht (lokal beides ja), und die Edge Functions, die mit eigenem Schlüssel zugreifen. Die Kopfzeile ist kein Schutz gegen
 Missbrauch; die Zugriffsrechte bleiben allein bei den RLS-Regeln.
 
 ## Stand vor den Korrekturen

@@ -10,7 +10,8 @@ import { API, APP, ausfuehren, dokumente, festhalten, konto, rpc, sql } from './
  *
  * Braucht REAL_FASSUNGEN=1, REAL_ALT_BAUM und REAL_ABWEISUNG=http://127.0.0.1:<port>:
  * ein zweites PostgREST an derselben Datenbank mit `PGRST_DB_PRE_REQUEST=probe.fassung`
- * (`abweisung.sql`). Es weist mit 426 ab, was keine Fassung nennt.
+ * (`abweisung.sql`). Es weist mit 426 ab, was in X-Client-Info nicht «kydon-schema/53»
+ * oder höher nennt; die alte App nennt dort nur ihre Bibliothek.
  */
 const PROBE = process.env.REAL_ABWEISUNG ?? ''
 test.skip(process.env.REAL_FASSUNGEN !== '1' || !process.env.REAL_ALT_BAUM || !/^http:\/\/127\.0\.0\.1:\d+$/.test(PROBE), 'REAL_ABWEISUNG fehlt')
@@ -32,8 +33,8 @@ async function abweisen(g: Geraet, modus: Modus) {
   })
   return abgewiesen
 }
+/** Auch die neue App spricht weiter mit der abweisenden Schnittstelle: sie kommt nur durch, weil sie ihre Nummer nennt. */
 const aktualisieren = async (g: Geraet) => {
-  await g.context.unroute(`${API}/rest/v1/**`)
   await g.context.route(`${APP}/**`, (route) => route.continue({ headers: { ...route.request().headers(), 'x-fassung': 'neu' } }))
   await g.page.goto('/', { waitUntil: 'domcontentloaded' })
   await g.page.waitForTimeout(1_000)

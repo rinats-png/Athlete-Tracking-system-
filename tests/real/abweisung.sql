@@ -7,8 +7,12 @@ declare
   p text := coalesce(current_setting('request.path', true), '');
   m text := coalesce(current_setting('request.method', true), '');
   modus text := coalesce(h ->> 'x-probe-modus', 'tabellen');
+  -- Die Kennung, die jede Anfrage der neuen App trägt: «kydon-schema/53». Die alte nennt nur ihre Bibliothek.
+  fassung int := substring(h ->> 'x-client-info' from '^kydon-schema/([0-9]{1,4})$')::int;
 begin
-  if h ->> 'x-kydon-schema' ~ '^[0-9]{1,4}$' and (h ->> 'x-kydon-schema')::int >= 53 then return; end if;
+  -- Was hier ankam, sagt die Antwort (tests/real/kopfzeile.real.ts).
+  perform set_config('response.headers', jsonb_build_array(jsonb_build_object('x-probe-ankunft', coalesce(h ->> 'x-client-info', 'nichts')))::text, true);
+  if fassung >= 53 then return; end if;
   if (modus = 'alles')
      or (p ~ '^/(athlete_documents|athlete_series|health_entries)$' and (modus = 'tabellen' or (modus = 'schreiben' and m not in ('GET','HEAD'))))
   then raise sqlstate 'PT426' using message = 'App-Fassung zu alt'; end if;
