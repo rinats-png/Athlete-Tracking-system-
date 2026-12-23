@@ -94,10 +94,14 @@ export function paceAtVo2Fraction(vdot: number, fraction: number): number {
 export const RACE_DISTANCES = { '5k': 5000, '10k': 10000, half: 21097.5, marathon: 42195 } as const
 export type RaceKey = keyof typeof RACE_DISTANCES
 
+/** Festlegung der App: Weltspitze liegt bei rund 87; darüber ist es ein Messfehler. */
+export const VDOT_MAX = 90
+
 const activityVdot = (a: StoredActivity): number | null => {
   const s = seconds(a)
   // Unmögliche Läufe (Messfehler) wie beim Import aussortieren.
-  return isRun(a) && !isImplausible(a) && a.distanceM != null && a.distanceM >= 3000 && s ? vdotOf(a.distanceM, s / 60) : null
+  const v = isRun(a) && !isImplausible(a) && a.distanceM != null && a.distanceM >= 3000 && s ? vdotOf(a.distanceM, s / 60) : null
+  return v != null && v <= VDOT_MAX ? v : null
 }
 
 export interface VdotEvidence {

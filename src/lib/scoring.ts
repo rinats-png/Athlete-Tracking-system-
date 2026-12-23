@@ -117,6 +117,12 @@ function toMeasurements(results: StoredResult[], axisIds: string[]): Measurement
   return out
 }
 
+/** Achse, deren Kennzahl nicht eingeordnet wird: gemessen oder nicht, sie bekommt keine Zahl. */
+export function isUnratedAxis(axisId: string): boolean {
+  const source = axisById(axisId)?.source
+  return source?.kind === 'metric' && !isMetricShown(source.metricKey)
+}
+
 export function radarProfile(
   results: StoredResult[],
   mode: ScoreMode,

@@ -1,4 +1,5 @@
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
+import { isApproachWatt } from '@/domain/metricContract'
 import { useMemo } from 'react'
 import { MethodLine } from '@/features/shared/MethodMark'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
@@ -88,7 +89,7 @@ export function ReportScreen() {
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const usedFormulas = useMemo(() => {
     // Wattwerte, die ein Test nicht (mehr) führt, stehen nirgends; dann auch keine Formel.
-    const keys = new Set(results.flatMap((r) => Object.keys(r.metrics ?? {}).filter((k) => !k.startsWith('peak_power_w') || getTest(r.testSlug)?.derivedMetrics.includes(k))))
+    const keys = new Set(results.flatMap((r) => Object.keys(r.metrics ?? {}).filter((k) => !k.startsWith('peak_power_w') || (!isApproachWatt(r, k) && getTest(r.testSlug)?.derivedMetrics.includes(k)))))
     return FORMULA_REGISTRY.filter((f) => keys.has(f.metricKey) && isMetricShown(f.metricKey))
   }, [results])
 
