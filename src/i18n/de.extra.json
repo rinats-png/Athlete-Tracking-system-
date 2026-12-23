@@ -3523,7 +3523,10 @@
     "startNote": "Danach geht es hierher zurück; eingetragen wird die Einheit hier, einmal.",
     "goNext": "Weiter: nächster Block",
     "goOn": "Weiter im Vollbild",
-    "switchLocked": "Sätze abgehakt oder Dauer gemessen: zum Wechseln die Einheit erst abschliessen oder die Haken lösen."
+    "switchLocked": "Sätze abgehakt oder Dauer gemessen: zum Wechseln die Einheit erst abschliessen oder die Haken lösen.",
+    "viewedPain": "Beschwerden bei «{{title}}» angekreuzt, diese Einheit ist noch nicht gespeichert. KYDON übernimmt sie nicht in die gezeigte Einheit.",
+    "viewedPainKeep": "Beschwerden trotzdem festhalten",
+    "viewedPainKept": "Ohne Einheit festgehalten, nur auf diesem Gerät. Steigerungen sind hier 14 Tage lang gesperrt."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4831,7 +4834,8 @@
       "title": "Es läuft schon: {{title}}",
       "body": "Mach dort weiter — oder verwirf es und starte hier neu.",
       "continue": "Dort weitermachen",
-      "replace": "Verwerfen und hier starten"
+      "replace": "Verwerfen und hier starten",
+      "absent": "Sie gehört zu einer Person, die hier gerade nicht vorliegt. «Verwerfen und hier starten» löscht ihre Sätze und Angaben, auch angekreuzte Beschwerden."
     },
     "focus": {
       "exercise": "Übung {{n}} von {{of}}",
@@ -5059,12 +5063,12 @@
         "combat": "Kampfsport"
       },
       "about": {
-        "steady_60_60": "Alle Runden gleich schnell. Der Versuch dazu lief auf dem Rad.",
+        "steady_60_60": "Experimentell, fachlich nicht geprüft. Untersucht an 12 gesunden, aktiven Männern von 18 bis 28 Jahren, auf dem Rad und unter Aufsicht. Für andere ist das nicht untersucht. Nur auf Rad oder Ergometer. Fahr dich vorher etwa 10 Minuten locker ein. Fahr hart, aber so, dass du alle Runden gleich schaffst, und in der Pause ganz leicht weiter. Neu damit? Beginne mit weniger Runden.",
         "max_60_60": "Jede Runde so viel wie möglich. Nicht dasselbe wie 60/60 gleichmäßig.",
         "four_by_four": "Vier lange Intervalle, dazwischen drei Minuten locker. Diese Zeiten kommen in Studien vor.",
         "sit_30_240": "Vier Sprints mit langer Pause. Sehr anstrengend, vorher gut aufwärmen. Diese Zeiten kommen in Studien vor.",
         "blocks_30_15": "Kurze Belastung, kürzere Pause. 30/15 und drei Minuten Blockpause kommen in Studien vor. Runden und Blöcke sind unser Startwert.",
-        "sprints_30m": "Nach jedem Sprint tippen, dann läuft die Pause. Die Höchstzeit je Sprint ist unser Startwert.",
+        "sprints_30m": "Experimentell, fachlich nicht geprüft. Untersucht fast nur an trainierten Mannschaftssportlern. Für Ungeübte ist das nicht untersucht. Nur, wenn du Sprints schon trainierst. Wärm dich vorher gründlich auf, mit mehreren Läufen, die schneller werden. Ebener, griffiger Boden, nach dem Ziel mehr als 10 Meter zum Auslaufen. Starte abwechselnd von beiden Seiten. Leg das Handy weg oder lass jemanden tippen: Nach jedem Sprint tippen, dann läuft die Pause. Du kannst sie verlängern. Die Höchstzeit je Sprint ist unser Startwert.",
         "for_time": "Die Uhr zählt hoch, bis alle Runden angetippt sind.",
         "ladder": "Eine Übung, die Wiederholungen steigen und fallen.",
         "box_bursts": "Fünf Sekunden schnelle Schläge am Sandsack, fünfzehn Sekunden locker.",
@@ -5141,7 +5145,23 @@
       "tapRun": "Lauf fertig",
       "runMetres": "Laufstrecke je Runde (m)",
       "openWork": "Arbeit endet mit einem Tipp (Sprint)",
-      "sprintMetres": "Strecke je Sprint (m)"
+      "sprintMetres": "Strecke je Sprint (m)",
+      "guard": {
+        "alsoPain": "Hör auch bei Schwindel oder Schmerz sofort auf.",
+        "notToday": "Nicht bei Fieber, Infekt oder Beschwerden. Bei Herzleiden, Schwangerschaft oder ärztlichem Sportverbot vorher ärztlich abklären. Alle Angaben gelten für die Person, die trainiert; KYDON prüft nur das gewählte Profil.",
+        "ask": "Hattest du in den letzten 14 Tagen Beschwerden? Ohne deine Einwilligung zu Gesundheitsangaben weiss KYDON das nicht. Deine Antwort wird nicht gespeichert.",
+        "confirm": {
+          "steady": "Ich bin aufgewärmt und habe keine Beschwerden.",
+          "sprint": "Ich bin aufgewärmt, habe keine Beschwerden und trainiere Sprints regelmässig."
+        },
+        "block": {
+          "birthDate": "Diese Vorlage startet nur, wenn dein Profil ein Alter ab 18 Jahren belegt. Trag dein Geburtsdatum ein. KYDON-Regel, nicht wissenschaftlich geprüft.",
+          "minor": "Diese Vorlage gibt es erst ab 18 Jahren. KYDON-Regel, nicht wissenschaftlich geprüft.",
+          "pain": "Gesperrt: In den letzten 14 Tagen gab es Beschwerden. KYDON-Regel, nicht wissenschaftlich geprüft. Auch danach sagt KYDON nicht, ob du wieder belastbar bist.",
+          "ask": "Beantworte zuerst die Frage.",
+          "confirm": "Bestätige zuerst, dann kannst du starten."
+        }
+      }
     },
     "punch": {
       "enable": "Schläge zählen (Mikrofon, Vorschau)",
@@ -5248,7 +5268,14 @@
       "noSets": "Beendet ohne abgehakte Sätze; im Tagebuch stehen {{min}} min.",
       "askTitle": "Anstrengung fehlt: {{title}} vom {{day}}",
       "askBody": "Du hast zu dieser Einheit Beschwerden oder eine Rückmeldung eingetragen. Mit der Anstrengung werden sie im Plan gespeichert.",
-      "later": "Später"
+      "later": "Später",
+      "unansweredTitle": "Nicht beantwortet: {{title}} vom {{day}}",
+      "unansweredPain": "Du hattest Beschwerden angekreuzt. Die Sperre für Steigerungen galt 14 Tage ab diesem Tag und ist abgelaufen. Halten die Beschwerden an, lass sie ärztlich abklären.",
+      "unansweredNoPain": "Zu Beschwerden war nichts angekreuzt. Das heisst nicht, dass es keine gab.",
+      "unansweredBody": "Die Anstrengung fehlt seit mehr als 14 Tagen; KYDON fragt nicht mehr danach. Die Angaben sind nicht im Plan gespeichert, und die Einheit zählt nicht als beschwerdefrei.",
+      "understood": "Verstanden",
+      "loose": "Beschwerden angekreuzt, aber keine gespeicherte Einheit: KYDON ordnet sie keiner Einheit zu. Sie sind auf diesem Gerät festgehalten; Steigerungen sind hier 14 Tage lang gesperrt.",
+      "looseTitle": "Geöffnete Einheit beendet: {{title}}"
     },
     "unitSave": {
       "unread": "Nicht übernommen, weil keine gültige Zahl: {{sets}}.",
@@ -7414,7 +7441,7 @@
       "studied": "Diese Form kommt in mindestens einer gelesenen Studie vor. Das ist keine Aussage darüber, ob sie wirkt.",
       "practice": "Eine Methode aus Sport oder Regelwerk, auch eine eigene Zusammenstellung; dann steht bei der Herkunft «unser Startwert». Ob sie wirkt, ist damit nicht gesagt.",
       "configurable": "Ein neutrales Werkzeug mit Startwerten. Die App gibt keine Methode vor, du stellst alles selbst ein.",
-      "experimental": "Eine Vorlage nach einer Studie, fachlich nicht geprüft. Darum hält der Betreiber sie bis zur Prüfung zurück."
+      "experimental": "Eine Vorlage nach einer Studie, fachlich nicht geprüft. Der Betreiber entscheidet für jede einzeln, ob du sie selbst wählen kannst."
     },
     "origin": {
       "study": "aus der Quelle",

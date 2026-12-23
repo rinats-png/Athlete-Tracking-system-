@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown } from 'lucide-react'
 import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
-import { CLOCK_FORMATS, clockFormat, clockMethod, CLOCK_TIMERS, type ClockFormatGroup, NAMED_PRESETS } from '@/data/clockFormats'
+import { CLOCK_FORMATS, clockFormat, clockMethod, CLOCK_TIMERS, type ClockFormat, type ClockFormatGroup, NAMED_PRESETS } from '@/data/clockFormats'
 import { MASS_LIMITS, type FightSetup } from '@/domain/fightLog'
 import { methodSelectable } from '@/domain/methodClass'
 import { MethodClassInfo } from '@/features/shared/MethodClassInfo'
@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
 import { CLOCK_CAUTIONS } from '@/data/clockFormats'
 
 const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-4 text-[14px]', on ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface')
-const selectable = (f: { klass: Parameters<typeof methodSelectable>[0] }) => methodSelectable(f.klass, adviceMode())
+const selectable = (f: ClockFormat) => methodSelectable(f.klass, adviceMode(), f.released === true && f.guard != null)
 /** Obere Reihe: neutrale Zeitgeber und die benannten Voreinstellungen. */
 export const clockPresetIds = (): string[] => [...Object.keys(CLOCK_TIMERS), ...NAMED_PRESETS.filter(selectable).map((f) => f.id)]
 /** Alles, was dieser Bau an der Uhr neu zur Wahl stellt. */

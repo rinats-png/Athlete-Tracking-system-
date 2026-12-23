@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
-import { ADVICE_ON, EXPERIMENTAL_ON, openDemo, openGuest, PLAN_LIVE, PLAN_ON, stubSession } from './helpers'
+import { ADVICE_ON, EXPERIMENTAL_ON, openDemo, openGuest, PLAN_LIVE, PLAN_ON, stubSession, uhrBestaetigen, erwachsen } from './helpers'
 
 /**
  * Dritte unabhängige Prüfung (docs/training/ABNAHME-METHODENKLASSEN.md): eigene
@@ -293,8 +293,10 @@ test.describe('24 Empfehlungen und Planwege', () => {
       const hidden = ids.filter((x) => /steady_60_60|sprints_30m|kick_bursts/.test(x))
       if (!EXPERIMENTAL_ON) expect(hidden, q).toEqual([])
     }
+    await erwachsen(page)
     for (const id of ['steady_60_60', 'sprints_30m', 'kick_bursts']) for (const key of ['format', 'preset']) {
       await page.goto(`/plan/uhr?${key}=${id}`)
+      await uhrBestaetigen(page)
       await page.getByTestId('clock-start').click()
       await expect(page.getByTestId('clock-run')).toBeVisible()
       const preset = (await read(page, ACTIVE)).data.preset

@@ -349,6 +349,8 @@ class Run {
   /** Etwas im Konto liess sich nicht lesen; es blieb dort unverändert liegen. */
   unreadable = false
   private readonly withSensitive: boolean
+  /** Kennungen, die `separate` in diesem Lauf neu vergeben hat (alt → neu). */
+  private renamed = new Map<string, string>()
 
   constructor(
     private readonly supabase: SupabaseClient,
@@ -837,7 +839,7 @@ class Run {
       throw error
     }
     writeSyncState({ ...readSyncState(), pool: this.uid, deleted: stillPending(readSyncState().deleted, state.deleted, pending), conflicts: this.counts().conflicts })
-    followRenamedAthletes(stored.athletes, written.athletes)
+    followRenamedAthletes(stored.athletes, written.athletes, this.renamed, this.uid === this.me)
     return { documents, tombstones, series, embedded, repeat }
   }
 
@@ -850,7 +852,7 @@ class Run {
    * Sonst flössen die Messwerte zweier Menschen zusammen.
    */
   private separate(store: StoredData, heads: Map<string, DocumentHead>, contents: Map<string, { document: unknown }>, legacy: LegacyState | null): StoredData {
-    const renamed = new Map<string, string>()
+    const renamed = (this.renamed = new Map<string, string>())
     for (const a of store.athletes) {
       const head = heads.get(a.id)
       if (!head || this.base.documents[a.id] || legacy?.seen[a.id] !== undefined || isBlankPlaceholder(a)) continue

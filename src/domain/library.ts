@@ -11,6 +11,7 @@ import type {
   ProgramIndex,
   SessionTemplate,
 } from '@/domain/libraryTypes'
+import { calendarDay } from '@/domain/age'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import { SEED_TEST_TO_SLUG } from '@/data/library/testMap'
 
@@ -287,17 +288,21 @@ export function auditPlan(plan: PlanHead, weeks: PlanWeek[], index: ProgramIndex
 }
 
 /**
+ * Geprüft ist eine Regel nur mit Studienquelle, Rolle der prüfenden Person und
+ * gültigem Tag; fehlt etwas davon, gilt sie als ungeprüft.
+ */
+export const ruleReviewed = (rule: MethodRule | undefined): boolean =>
+  rule?.review_status === 'REVIEWED' && (rule.evidence_refs?.length ?? 0) > 0 && !!rule.reviewed_role?.trim() && calendarDay(rule.reviewed_on ?? '') != null
+
+/**
  * Ein Plan gilt erst als geprüft, wenn ALLE seine Regeln fachlich geprüft
- * sind UND eine Studienquelle tragen (Regel 11: keine Trainingsregel ohne
+ * sind (`ruleReviewed`) UND eine Studienquelle tragen (Regel 11: keine Trainingsregel ohne
  * Quelle). Ein Plan ohne Regeln ist nicht «geprüft», sondern unbelegt —
  * bis R11 ergab `every` auf der leeren Liste hier `true`.
  */
 export function planReviewed(plan: PlanHead, rules: MethodRule[]): boolean {
   if (plan.method_rule_ids.length === 0) return false
-  return plan.method_rule_ids.every((id) => {
-    const rule = rules.find((r) => r.rule_id === id)
-    return rule?.review_status === 'REVIEWED' && (rule.evidence_refs?.length ?? 0) > 0
-  })
+  return plan.method_rule_ids.every((id) => ruleReviewed(rules.find((r) => r.rule_id === id)))
 }
 
 /**

@@ -120,7 +120,7 @@ test.describe('KYDON-Coach: Fachlogik', () => {
   test('Regel 11: ohne Vorschauschalter keine ungeprüften Pläne', () => {
     expect(coachRecommendation(base({ mode: 'live' })).status).toBe('unreviewed_hidden')
     expect(coachRecommendation(base({ mode: 'off' })).status).toBe('unreviewed_hidden')
-    // Geprüft heisst seit R11.4: Prüfstatus UND Quelle (`planReviewed`).
+    // Geprüft heisst seit R11.4: Prüfstatus UND Quelle (`ruleReviewed`), dazu Rolle und Tag.
     // Ohne Quelle bleibt ein Plan auch mit REVIEWED verborgen.
     const reviewedNoSource: MethodRule[] = index.methodRules.map((m) => ({ ...m, review_status: 'REVIEWED', evidence_refs: [] }))
     expect(coachRecommendation(base({ mode: 'live', rules: reviewedNoSource })).status).toBe('unreviewed_hidden')
@@ -128,6 +128,8 @@ test.describe('KYDON-Coach: Fachlogik', () => {
       ...m,
       review_status: 'REVIEWED',
       evidence_refs: m.evidence_refs?.length ? m.evidence_refs : [{ doi: '10.0000/prueffall', cite: 'Prüffall', fulltext_checked: false }],
+      reviewed_role: 'Sportwissenschaft',
+      reviewed_on: '2026-12-01',
     }))
     const r = coachRecommendation(base({ mode: 'live', rules: reviewed }))
     expect(r.status).toBe('ready')
