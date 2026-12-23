@@ -58,9 +58,11 @@ export function WeeklyReportScreen() {
       case 'noFinding':
         return t('brief.finding.none')
       case 'load':
-        return t('brief.load.compare', { week: num(p.week, 0), mean: num(p.mean, 0) })
-      case 'loadNoBaseline':
-        return t('brief.load.noBaseline', { week: num(p.week, 0) })
+      case 'loadNoBaseline': {
+        if (Number(p.days) === 0 && Number(p.week) === 0) return t('brief.load.unknown')
+        const text = f.key === 'load' ? t('brief.load.compare', { week: num(p.week, 0), mean: num(p.mean, 0) }) : t('brief.load.noBaseline', { week: num(p.week, 0) })
+        return p.days != null ? `${text} ${t('brief.load.partial', { days: Number(p.days) })}` : text
+      }
       case 'checkins':
         return t('brief.checkins', { count: Number(p.days) })
       case 'plan': {

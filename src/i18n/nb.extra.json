@@ -1960,6 +1960,7 @@
     "gapsShort": "Opplysninger mangler i {{weeks}} av 4 uker",
     "spikeUnchecked": "En høy uke kan derfor ikke utelukkes.",
     "restDays": "Regnet som hviledager (siste {{weeks}} uker): {{list}}",
+    "daysKnown": "{{known}} av 7 dager dokumentert",
     "restCount": "Medregnede hviledager: {{n}}",
     "limits": "Begrensninger",
     "evenLoad": "Dagene varierer med mindre enn 5 % av gjennomsnittet eller har ingen belastning; da finnes det ingen monotoni (KYDON-regel).",
@@ -1972,7 +1973,7 @@
     "noAdvice": "Beskrivende. Ingen trafikklys, ingen skaderisiko, ingen treningsanbefaling — en RPE på 7 betyr ikke det samme for to mennesker, derfor teller bare sammenligningen med deg selv.",
     "sums": {
       "title": "Summer",
-      "why": "Øktbelastning etter Foster i AU. Dager uten oppføring teller som ikke registrert, ikke som hviledag.",
+      "why": "Øktbelastning etter Foster i AU. Dager uten økt og uten hviledag regnes som ikke registrert, ikke som hviledag.",
       "days": "{{days}} dager"
     },
     "weeks": {
@@ -1981,7 +1982,7 @@
       "noTypical": "En vanlig uke krever minst to av de fire foregående ukene, fullstendig registrert.",
       "aria": "Ukebelastning de siste tolv ukene som søyler",
       "thisWeek": "denne uken",
-      "legend": "Blek: uke med færre enn tre oppføringer. Strek: uke uten oppføring."
+      "legend": "Blek: uke med færre enn tre dokumenterte dager (økt eller hviledag). Strek: uke uten dokumentert dag."
     },
     "detail": {
       "title": "Denne uken",
@@ -3314,6 +3315,8 @@
     "load": {
       "title": "Belastning",
       "compare": "Denne uken {{week}} AU, i snitt {{mean}} AU de fire ukene før.",
+      "partial": "Delsum: {{days}} av 7 dager dokumentert.",
+      "unknown": "Ukens belastning er ukjent: ingen dag med økt eller hviledag.",
       "noBaseline": "Denne uken {{week}} AU. Det mangler opplysninger i dagboken til en sammenligning.",
       "note": "Øktbelastning etter Foster, en beskrivelse uten korridor."
     },

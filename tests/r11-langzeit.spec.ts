@@ -797,7 +797,8 @@ test.describe('R11.5 Langzeitsimulation: Tagebuch, Last, Körpergewicht', () => 
         const diary = upTo(s.diary, day)
         const win = (end: string, n: number) => sum(Array.from({ length: n }, (_, i) => s.loadByDay.get(plus(end, -i)) ?? 0))
         // Mindestumfang (metricContract): unter min erfassten Tagen kein Wert.
-        const days = new Set(diary.map((e) => e.day))
+        // Belegt ist ein Tag mit Einheit oder gesetztem Ruhetag; ein Eintrag bloss mit Gewicht nicht.
+        const days = new Set(diary.filter((e) => e.sessions.length > 0 || e.restDay === true).map((e) => e.day))
         const filled = (end: string, n: number) => Array.from({ length: n }, (_, i) => plus(end, -i)).filter((x) => days.has(x)).length
         const expectSum = (n: number, min: number) => (filled(day, n) >= min ? win(day, n) : null)
         const ls = loadSummary(diary, day)

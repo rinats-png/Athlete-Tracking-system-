@@ -1960,6 +1960,7 @@
     "gapsShort": "Gegevens ontbreken in {{weeks}} van 4 weken",
     "spikeUnchecked": "Een zware week is daarom niet uit te sluiten.",
     "restDays": "Als rustdag geteld (laatste {{weeks}} weken): {{list}}",
+    "daysKnown": "{{known}} van 7 dagen vastgelegd",
     "restCount": "Meegerekende rustdagen: {{n}}",
     "limits": "Beperkingen",
     "evenLoad": "De dagen variëren minder dan 5 % van hun gemiddelde of hebben geen belasting; dan is er geen monotonie (KYDON-regel).",
@@ -1972,7 +1973,7 @@
     "noAdvice": "Beschrijvend. Geen stoplicht, geen blessurerisico, geen trainingsadvies — een RPE van 7 betekent bij twee mensen niet hetzelfde, daarom telt alleen de vergelijking met jezelf.",
     "sums": {
       "title": "Sommen",
-      "why": "Sessiebelasting volgens Foster in AU. Dagen zonder invoer tellen als niet vastgelegd, niet als rustdag.",
+      "why": "Sessiebelasting volgens Foster in AU. Dagen zonder sessie of rustdag tellen als niet vastgelegd, niet als rustdag.",
       "days": "{{days}} dagen"
     },
     "weeks": {
@@ -1981,7 +1982,7 @@
       "noTypical": "Voor een gebruikelijke week zijn minstens twee van de vier weken ervoor nodig, volledig ingevuld.",
       "aria": "Weekbelasting van de laatste twaalf weken als balken",
       "thisWeek": "deze week",
-      "legend": "Vaag: week met minder dan drie invoeren. Streepje: week zonder invoer."
+      "legend": "Flets: week met minder dan drie vastgelegde dagen (sessie of rustdag). Streep: week zonder vastgelegde dag."
     },
     "detail": {
       "title": "Deze week",
@@ -3314,6 +3315,8 @@
     "load": {
       "title": "Belasting",
       "compare": "Deze week {{week}} AU, gemiddeld {{mean}} AU in de vier weken ervoor.",
+      "partial": "Deelsom: {{days}} van 7 dagen vastgelegd.",
+      "unknown": "De belasting van deze week is onbekend: geen dag met sessie of rustdag.",
       "noBaseline": "Deze week {{week}} AU. Voor een vergelijking ontbreken gegevens in het dagboek.",
       "note": "Sessiebelasting volgens Foster, een beschrijving zonder corridor."
     },

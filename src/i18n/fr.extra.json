@@ -1960,6 +1960,7 @@
     "gapsShort": "Données manquantes : {{weeks}} semaines sur 4",
     "spikeUnchecked": "Une semaine chargée ne peut donc pas être exclue.",
     "restDays": "Comptés comme jours de repos ({{weeks}} dernières semaines) : {{list}}",
+    "daysKnown": "{{known}} jours documentés sur 7",
     "restCount": "Jours de repos inclus : {{n}}",
     "limits": "Limites",
     "evenLoad": "Les jours varient de moins de 5 % de leur moyenne ou n’ont aucune charge ; il n’y a alors pas de monotonie (règle KYDON).",
@@ -1972,7 +1973,7 @@
     "noAdvice": "Descriptif. Pas de feu tricolore, pas de risque de blessure, pas de recommandation d'entraînement — un RPE de 7 ne signifie pas la même chose chez deux personnes, c'est pourquoi seule compte la comparaison avec toi-même.",
     "sums": {
       "title": "Sommes",
-      "why": "Charge de séance selon Foster, en AU. Les jours sans entrée comptent comme non renseignés, pas comme jours de repos.",
+      "why": "Charge de séance selon Foster en UA. Les jours sans séance ni repos comptent comme non saisis, pas comme repos.",
       "days": "{{days}} jours"
     },
     "weeks": {
@@ -1981,7 +1982,7 @@
       "noTypical": "Une semaine habituelle demande au moins deux des quatre semaines précédentes, entièrement saisies.",
       "aria": "Charge hebdomadaire des douze dernières semaines en barres",
       "thisWeek": "cette semaine",
-      "legend": "Pâle : semaine avec moins de trois entrées. Trait : semaine sans entrée."
+      "legend": "Pâle : semaine avec moins de trois jours documentés (séance ou repos). Trait : semaine sans jour documenté."
     },
     "detail": {
       "title": "Cette semaine",
@@ -3314,6 +3315,8 @@
     "load": {
       "title": "Charge",
       "compare": "Cette semaine {{week}} UA, en moyenne {{mean}} UA sur les quatre semaines précédentes.",
+      "partial": "Somme partielle : {{days}} jours documentés sur 7.",
+      "unknown": "La charge de cette semaine est inconnue : aucun jour avec séance ou repos.",
       "noBaseline": "Cette semaine {{week}} UA. Des données manquent dans le journal pour une comparaison.",
       "note": "Charge de séance selon Foster, une description sans corridor."
     },

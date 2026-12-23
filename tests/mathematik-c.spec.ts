@@ -249,7 +249,7 @@ test.describe('Belastung', () => {
           ss.push(session(dur, rpe))
         }
         truth.set(day, load)
-        diary.push(entry(day, ss))
+        diary.push(entry(day, ss, ss.length === 0 ? { restDay: true } : {}))
       }
       const s = loadSummary(diary, TODAY)
       for (const [days, min, metric] of [

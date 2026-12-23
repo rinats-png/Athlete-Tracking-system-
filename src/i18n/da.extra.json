@@ -1960,6 +1960,7 @@
     "gapsShort": "Oplysninger mangler i {{weeks}} af 4 uger",
     "spikeUnchecked": "En høj uge kan derfor ikke udelukkes.",
     "restDays": "Regnet som hviledage (sidste {{weeks}} uger): {{list}}",
+    "daysKnown": "{{known}} af 7 dage dokumenteret",
     "restCount": "Medregnede hviledage: {{n}}",
     "limits": "Begrænsninger",
     "evenLoad": "Dagene varierer mindre end 5 % af gennemsnittet eller har ingen belastning; så er der ingen monotoni (KYDON-regel).",
@@ -1972,7 +1973,7 @@
     "noAdvice": "Beskrivende. Intet trafiklys, ingen skaderisiko, ingen træningsanbefaling — en RPE på 7 betyder ikke det samme for to mennesker, derfor tæller kun sammenligningen med dig selv.",
     "sums": {
       "title": "Summer",
-      "why": "Pasbelastning efter Foster i AU. Dage uden indtastning tæller som ikke registreret, ikke som hviledag.",
+      "why": "Pasbelastning efter Foster i AU. Dage uden pas og uden hviledag tæller som ikke registreret, ikke som hviledag.",
       "days": "{{days}} dage"
     },
     "weeks": {
@@ -1981,7 +1982,7 @@
       "noTypical": "En sædvanlig uge kræver mindst to af de fire foregående uger, fuldt registreret.",
       "aria": "Ugebelastning for de sidste tolv uger som søjler",
       "thisWeek": "denne uge",
-      "legend": "Bleg: uge med færre end tre indtastninger. Streg: uge uden indtastning."
+      "legend": "Bleg: uge med færre end tre dokumenterede dage (pas eller hviledag). Streg: uge uden dokumenteret dag."
     },
     "detail": {
       "title": "Denne uge",
@@ -3314,6 +3315,8 @@
     "load": {
       "title": "Belastning",
       "compare": "Denne uge {{week}} AU, i gennemsnit {{mean}} AU de fire uger før.",
+      "partial": "Delsum: {{days}} af 7 dage dokumenteret.",
+      "unknown": "Ugens belastning er ukendt: ingen dag med pas eller hviledag.",
       "noBaseline": "Denne uge {{week}} AU. Der mangler oplysninger i dagbogen til en sammenligning.",
       "note": "Sessionsbelastning efter Foster, en beskrivelse uden korridor."
     },

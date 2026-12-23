@@ -1960,6 +1960,7 @@
     "gapsShort": "In {{weeks}} von 4 Wochen fehlen Angaben",
     "spikeUnchecked": "Eine hohe Woche ist deshalb nicht ausgeschlossen.",
     "restDays": "Als Ruhetag gezählt (letzte {{weeks}} Wochen): {{list}}",
+    "daysKnown": "{{known}} von 7 Tagen belegt",
     "restCount": "Ruhetage eingerechnet: {{n}}",
     "limits": "Einschränkungen",
     "evenLoad": "Die Tage streuen um weniger als 5 % ihres Mittels oder haben keine Last; dann gibt es keine Monotonie (Regel von KYDON).",
@@ -1972,7 +1973,7 @@
     "noAdvice": "Beschreibend. Keine Ampel, kein Verletzungsrisiko, keine Trainingsempfehlung — ein RPE von 7 heisst bei zwei Menschen nicht dasselbe, deshalb zählt nur der Vergleich mit dir selbst.",
     "sums": {
       "title": "Summen",
-      "why": "Session-Last nach Foster in AU. Tage ohne Eintrag zählen als nicht erfasst, nicht als Ruhetag.",
+      "why": "Session-Last nach Foster in AU. Tage ohne Einheit und ohne Ruhetag zählen als nicht erfasst, nicht als Ruhetag.",
       "days": "{{days}} Tage"
     },
     "weeks": {
@@ -1981,7 +1982,7 @@
       "noTypical": "Für eine übliche Woche braucht es mindestens zwei der vier Vorwochen, vollständig erfasst.",
       "aria": "Wochenlast der letzten zwölf Wochen als Balken",
       "thisWeek": "diese Woche",
-      "legend": "Blass: Woche mit weniger als drei Einträgen. Strich: Woche ohne Eintrag."
+      "legend": "Blass: Woche mit weniger als drei belegten Tagen (Einheit oder Ruhetag). Strich: Woche ohne belegten Tag."
     },
     "detail": {
       "title": "Diese Woche",
@@ -3314,6 +3315,8 @@
     "load": {
       "title": "Belastung",
       "compare": "Diese Woche {{week}} AU, im Mittel der vier Wochen davor {{mean}} AU.",
+      "partial": "Teilsumme: {{days}} von 7 Tagen belegt.",
+      "unknown": "Die Last dieser Woche ist unbekannt: kein Tag mit Einheit oder Ruhetag.",
       "noBaseline": "Diese Woche {{week}} AU. Für einen Vergleich fehlen Angaben im Tagebuch.",
       "note": "Sitzungslast nach Foster, eine Beschreibung ohne Korridor."
     },

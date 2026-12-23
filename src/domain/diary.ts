@@ -134,6 +134,14 @@ export function loadSum(entries: StoredDiaryEntry[], endDay: string, days = 7): 
 }
 
 /**
+ * Wie viele der Tage bis `endDay` vollständig belegt sind (Einheit mit RPE oder Ruhetag). Eine Summe
+ * über weniger Tage ist nur eine Teilsumme und wird so ausgewiesen.
+ */
+export function documentedDays(entries: StoredDiaryEntry[], endDay: string, days = 7, busy?: ReadonlySet<string>): number {
+  return window(loadDiary(entries, busy), endDay, days).filter(({ entry }) => knownDayLoad(entry) != null).length
+}
+
+/**
  * Tageslast, soweit bekannt. Kein Eintrag oder eine Einheit ohne RPE heisst
  * unbekannt, nicht 0. Ein Eintrag ohne Einheit kommt hier nur als erklärter
  * Ruhetag an (`loadDiary`).

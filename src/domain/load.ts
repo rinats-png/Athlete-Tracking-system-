@@ -74,11 +74,13 @@ function sumWindow(byDay: Map<string, StoredDiaryEntry>, end: string, days: numb
 }
 
 export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(), busy?: ReadonlySet<string>): LoadSummary {
-  const byDay = new Map(diary.map((e) => [e.day, e]))
+  // Nur belegte Tage (Einheit oder Ruhetag): ein Eintrag bloss mit Schlaf ist nicht «erfasst».
+  const trusted = loadDiary(diary, busy)
+  const trustedByDay = new Map(trusted.map((e) => [e.day, e]))
   const period = (days: number) => ({ from: shift(today, -(days - 1)), to: today })
 
   const sum = (days: number, min: number) => {
-    const w = sumWindow(byDay, today, days)
+    const w = sumWindow(trustedByDay, today, days)
     return buildMetric(
       { key: `load_${days}d`, algorithm: LOAD_ALGORITHM, algorithmVersion: LOAD_VERSION, unit: 'AU', minSample: min, targetSample: Math.ceil(days * 0.8) },
       { value: w.load, sampleSize: w.daysWithEntry, period: period(days), completeness: w.daysWithEntry / days, warnings: ['self_report'] },
@@ -88,14 +90,11 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
   const weeks: WeekLoad[] = []
   for (let i = 11; i >= 0; i--) {
     const end = shift(today, -7 * i)
-    const w = sumWindow(byDay, end, 7)
+    const w = sumWindow(trustedByDay, end, 7)
     weeks.push({ end, ...w })
   }
 
   // Vergleiche nur zwischen ganz bekannten Wochen, bis zum letzten abgeschlossenen Tag.
-  // Summen oben lesen das ganze Tagebuch, Vergleiche nur die belastbaren Einträge.
-  const trusted = loadDiary(diary, busy)
-  const trustedByDay = new Map(trusted.map((e) => [e.day, e]))
   const end = closedEnd(trusted, today)
   const week = weekLoad(trusted, end)
   const before = [1, 2, 3, 4].map((k) => weekLoad(trusted, shift(end, -7 * k)))
@@ -155,7 +154,7 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
     // Ungerundet, damit die Schwelle nicht an der Rundung kippt; gerundet wird bei der Anzeige.
     week,
     typicalWeek,
-    knownWeek: sumWindow(byDay, end, 7).load,
+    knownWeek: sumWindow(trustedByDay, end, 7).load,
     beforeComplete: previousFour.length === 4,
     monotony,
     strain,

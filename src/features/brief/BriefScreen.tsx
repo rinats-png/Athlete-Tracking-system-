@@ -57,7 +57,15 @@ export function BriefScreen() {
         <Panel data-testid="brief-load">
           <PanelHeader title={t('brief.load.title')} />
           <div className="px-4 pb-4 text-[14px]">
-            <p>{load.key === 'load' ? t('brief.load.compare', { week: num(load.params.week, 0), mean: num(load.params.mean, 0) }) : t('brief.load.noBaseline', { week: num(load.params.week, 0) })}</p>
+            {/* Ohne belegten Tag keine Zahl; unter sieben belegten Tagen als Teilsumme gekennzeichnet. */}
+            {Number(load.params.days) === 0 && Number(load.params.week) === 0 ? (
+              <p>{t('brief.load.unknown')}</p>
+            ) : (
+              <p>
+                {load.key === 'load' ? t('brief.load.compare', { week: num(load.params.week, 0), mean: num(load.params.mean, 0) }) : t('brief.load.noBaseline', { week: num(load.params.week, 0) })}
+                {load.params.days != null && ` ${t('brief.load.partial', { days: Number(load.params.days) })}`}
+              </p>
+            )}
             <p className="mt-1 text-ink-secondary">{t('brief.checkins', { count: Number(checkins.params.days) })}</p>
             <p className="mt-2 text-[11px] text-ink-muted">{t('brief.load.note')}</p>
           </div>

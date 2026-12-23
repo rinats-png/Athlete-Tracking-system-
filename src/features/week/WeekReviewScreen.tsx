@@ -69,8 +69,9 @@ export function WeekReviewScreen() {
           </div>
           <p className="mt-1 max-w-[64%] text-[14px] font-medium text-ink">{t('week.load.title')}</p>
           <p className="readout text-[clamp(30px,9vw,38px)] leading-none font-semibold text-ink">
-            {formatNumber(review.load.week, locale, 0)} <span className="text-[14px] font-normal text-ink-secondary">AU</span>
+            {review.loadDays === 0 && review.load.week === 0 ? '—' : formatNumber(review.load.week, locale, 0)} <span className="text-[14px] font-normal text-ink-secondary">AU</span>
           </p>
+          {review.loadDays < 7 && <p className="mt-1 max-w-[62%] text-[13.5px] text-ink-secondary" data-testid="week-load-days">{t('load.daysKnown', { known: review.loadDays })}</p>}
           <p className="mt-2 max-w-[62%] text-[13.5px] leading-snug text-ink-secondary">
             {review.load.previousWeeklyMean != null ? t('week.load.compare', { mean: formatNumber(review.load.previousWeeklyMean, locale, 0) }) : t('week.load.noBaseline')}
           </p>
