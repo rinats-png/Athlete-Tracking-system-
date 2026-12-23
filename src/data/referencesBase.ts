@@ -156,6 +156,8 @@ export const BINDUNG: Record<string, Bindung> = {
   // Huttunen et al. 2023: nur drei gezählte Grenzen. Gorny et al. 2023: Grenzen der Fünftel, nur bei 2,4 km.
   cooper_finnland_anteile: 'orientierung',
   lauf24_singapur: 'orientierung',
+  // Lazić et al. 2021: 84 Personen, nur Mittelwert und Streuung.
+  shuttle5105_volleyball: 'mittelwert',
   // Talaber et al. 2022: eine einzige Einheit, Alter nicht genannt.
   klimmzug1rm_polizei: 'mittelwert',
   // Schwesig et al. 2019: Laufband, 4 mmol/l, dritte und vierte Liga.

@@ -7749,6 +7749,10 @@
     "runDistance": {
       "1": "1.5 miles (2414 m)",
       "2": "2.4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Other execution",
+      "2": "Three-point start, 30 s rest"
     }
   },
   "variantSteps": {
@@ -7768,6 +7772,9 @@
     },
     "runDistance": {
       "2": "Six full laps in the inside lane of a 400 m track, as fast as possible. Time from the start to the end of the sixth lap."
+    },
+    "startForm": {
+      "2": "Indoors, markers 4.57 m apart. Three-point start, on command run to the right first. Touch every line with the hand. Time with a light gate. Three attempts with 30 s rest, the fastest counts."
     }
   },
   "fields": {
@@ -7777,7 +7784,8 @@
     "taaaKicks4": "Kicks in interval 4",
     "taaaKicks5": "Kicks in interval 5",
     "taaaKicks6": "Kicks in interval 6",
-    "runDistance": "Distance run"
+    "runDistance": "Distance run",
+    "startForm": "Start and rest"
   },
   "metrics": {
     "taaa_kicks_mean": "Kicks per interval, mean",

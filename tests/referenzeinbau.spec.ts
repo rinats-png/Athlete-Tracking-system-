@@ -564,6 +564,10 @@ test.describe('Feste Messvarianten', () => {
       id: 'lauf24-singapur-male', slug: 'run_1_5_mile', werte: { durationSeconds: 650, runDistance: 2 }, s: person(null, null, 20), mitte: 643, klein: false,
       nicht: [['1,5 Meilen', { runDistance: 1 }], ['Strecke fehlt', { runDistance: undefined }], ['17 Jahre', {}, { ageYears: 17 }], ['25 Jahre', {}, { ageYears: 25 }], ['Frau', {}, { sex: 'female' }]],
     },
+    {
+      id: 'shuttle5105-volleyball-female', slug: 'shuttle_5_10_5', werte: { durationSeconds: 5.8, startForm: 2 }, s: person('volleyball', null, 15, { sex: 'female', method: 'light_gate' }), mitte: 5.96, klein: false,
+      nicht: [['andere Ausführung', { startForm: 1 }], ['Start fehlt', { startForm: undefined }], ['Handzeit', {}, { method: 'hand_stopwatch' }], ['Verfahren fehlt', {}, { method: null }], ['11 Jahre', {}, { ageYears: 11 }], ['21 Jahre', {}, { ageYears: 21 }], ['Mann', {}, { sex: 'male' }]],
+    },
   ]
 
   for (const f of FAELLE) {

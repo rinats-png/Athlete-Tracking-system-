@@ -364,6 +364,13 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
       en: 'Born 1990 to 1992. The source counts how many stayed below 2200 and below 2800 m; KYDON calculated the percentages from this, nothing is known in between. Of 13,564 men, 2,756 have no run result. The source says little about the procedure.',
     },
   },
+  shuttle5105_volleyball: {
+    name: { de: 'Volleyballerinnen eines Vereins, 12 bis 20 Jahre', en: 'Female volleyball players of one club, 12 to 20 years' },
+    hinweis: {
+      de: 'Mit der Lichtschranke gemessen. Deren Höhe, Ort und Auslösung nennt die Quelle nicht. Im Mittel waren die Spielerinnen 15 Jahre alt. Zur Testreihe gehörten auch Sprünge, Sprint und T-Test; die Reihenfolge nennt die Quelle nicht.',
+      en: 'Measured with a light gate. The source does not state its height, position or trigger. The players were 15 years old on average. The test series also included jumps, sprints and a T-test; the source does not state the order.',
+    },
+  },
   lauf24_singapur: {
     name: { de: 'Wehrpflichtige Männer in Singapur, 2,4 km', en: 'Male conscripts in Singapore, 2.4 km' },
     hinweis: {

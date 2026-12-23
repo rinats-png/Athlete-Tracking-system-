@@ -998,7 +998,7 @@ const QUELLEN = [
   klimmzug, sprungReichhoehe, liegestuetzGestreckt, liegestuetzKnie, lauf1000, rudern, squatJump, beepTest, medizinball, sprungFussball, crossfit, plank, wingate, griffStehend,
   sportstudierende, taekwondoTTest, jiuJitsu,
   bronco, shuttle55, klimmzugModifiziert, bankdruecken10, carry, sprung105, klimmzugZusatz, laktat, fvErgometer,
-  plankBand, taaa, cooper, cooperAnteile, lauf24,
+  plankBand, taaa, cooper, cooperAnteile, lauf24, shuttle5105,
   ...(SCHWIMMEN_FREIGEGEBEN ? [schwimmen] : []),
 ]
 
@@ -1482,6 +1482,23 @@ function lauf24() {
     punkt: 'welle2/zusatzvarianten.csv; blindlesung/varianten.csv',
     ...beleg({ kurz: 'Gorny et al.', band: 'Front Public Health 11:1076065', jahr: 2023, doi: '10.3389/fpubh.2023.1076065', titel: 'Cardiorespiratory fitness, body mass index, cardiovascular disease, and mortality in young men: A cohort study' }),
     fund: { tabelle: 'Table 1', zeile: 'Run-time in s, Range', spalte: 'Q1–Q5' },
+  })]
+}
+
+/** 5-10-5, Volleyballerinnen eines Vereins (Lazić et al. 2021): nur Mittel und Streuung, Durchgang ohne Knieschoner. */
+function shuttle5105() {
+  const erst = (statistik) => zusatz()({ test: 'shuttle_5_10_5', statistik })
+  const blind = (statistik) => variante('shuttle_5_10_5')('w', 'ohne_knieschoner', statistik)
+  return [eintrag({
+    id: 'shuttle5105-volleyball-female', gruppe: 'shuttle5105_volleyball', test: 'shuttle_5_10_5', kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better',
+    kohorte: 'athlete', sport: 'volleyball', methoden: ['light_gate'], vorgaben: { startForm: 2 },
+    messverfahren: '5-10-5 yd auf dem Hallenboden, Dreipunktstart, zuerst nach rechts, drei Versuche mit 30 s Pause, der schnellste', geraet: 'Lichtschranke',
+    bereich: 'Volleyballerinnen eines Vereins', alter: { min: 12, max: 20, angabeQuelle: '12 bis 20 Jahre, im Mittel 14,83 (SD 0,72)', annahme: null }, geschlecht: 'female',
+    statistik: mittelUndSd('5-10-5', (s) => erst(s).wert, (s) => blind(s).wert),
+    n: beide('5-10-5 n', erst('mittel').n, blind('mittel').n), nBedeutung: 'Personen', qualitaet: 'C',
+    punkt: 'welle2/zusatzvarianten.csv; blindlesung/varianten.csv',
+    ...beleg({ kurz: 'Lazić et al.', band: 'Children 8(9):748', jahr: 2021, doi: '10.3390/children8090748', titel: 'Knee Pads Do Not Affect Physical Performance in Young Female Volleyball Players' }),
+    fund: { tabelle: 'Table 2', zeile: '5-10-5 test (s)', spalte: 'ohne Knieschoner' },
   })]
 }
 

@@ -7749,6 +7749,10 @@
     "runDistance": {
       "1": "1,5 miles (2414 m)",
       "2": "2,4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Annen utførelse",
+      "2": "Trepunktsstart, 30 s pause"
     }
   },
   "variantSteps": {
@@ -7768,6 +7772,9 @@
     },
     "runDistance": {
       "2": "Seks hele runder i indre bane på en 400 m-bane, så fort som mulig. Tid fra start til slutten av sjette runde."
+    },
+    "startForm": {
+      "2": "Innendørs, markører med 4,57 m avstand. Trepunktsstart, på kommando først mot høyre. Berør hver linje med hånden. Tid med lysport. Tre forsøk med 30 s pause, det raskeste teller."
     }
   },
   "fields": {
@@ -7777,7 +7784,8 @@
     "taaaKicks4": "Spark i intervall 4",
     "taaaKicks5": "Spark i intervall 5",
     "taaaKicks6": "Spark i intervall 6",
-    "runDistance": "Løpt distanse"
+    "runDistance": "Løpt distanse",
+    "startForm": "Start og pauser"
   },
   "metrics": {
     "taaa_kicks_mean": "Spark per intervall, snitt",

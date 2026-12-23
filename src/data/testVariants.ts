@@ -66,6 +66,8 @@ export const VARIANT_CODES = {
   flyingRunUp: { 1: 'standing_20_m', 2: 'standing_30_m', 3: 'other' },
   /** Gelaufene Strecke im 1,5-Meilen-Lauf: 2414 m wie in der Anleitung oder 2,4 km als sechs Bahnrunden (10.3389/fpubh.2023.1076065); nie ineinander umgerechnet */
   runDistance: { 1: '1_5_miles_2414_m', 2: '2_4_km_2400_m' },
+  /** 5-10-5: anderer Start oder andere Pausen, oder der Ablauf von 10.3390/children8090748 */
+  startForm: { 1: 'other', 2: 'three_point_right_first_30_s_rest' },
 } as const satisfies Record<string, Record<number, string>>
 
 export type VariantKey = keyof typeof VARIANT_CODES

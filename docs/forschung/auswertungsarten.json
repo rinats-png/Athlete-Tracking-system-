@@ -96,7 +96,6 @@
       "mcgill_flexor_endurance"
     ],
     "Auskunft: Die Quelle lässt eine nötige Angabe offen": [
-      "shuttle_5_10_5",
       "special_judo_fitness_test"
     ],
     "Nutzungsrechte klären": [
@@ -119,8 +118,7 @@
     "multiple_jump_test": "Die Quelle wertet den besten von drei Durchgängen, die App einen. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich",
     "farmers_carry": "In der Quelle der letzte von acht Tests, unter anderem nach einem Lauf bis zum Abbruch. Der Betreiber entscheidet, die Gegenlesung empfiehlt: kein Vergleich",
     "illinois_agility": "237 Männer einer US-Feuerwehr, Stoppuhr ab der ersten Bewegung; die App legt den Zeitstart nicht fest. Nur als eigene Variante und nur für Männer",
-    "mcgill_flexor_endurance": "51 Frauen in den Rohdaten; die Füsse waren laut Abbildung frei, in der App sind sie fixiert. Nur als eigene Variante",
-    "shuttle_5_10_5": "Nutzbar wären nur 80 Jungen aus dem Eishockey; der Frauenwert gehört zu einer Teilgruppe und bleibt draussen. Den Linienabstand schreibt die Quelle nicht aus"
+    "mcgill_flexor_endurance": "51 Frauen in den Rohdaten; die Füsse waren laut Abbildung frei, in der App sind sie fixiert. Nur als eigene Variante"
   },
   "orientierung_vorbehalt": {
     "inverted_row_max_reps": "Von der Gegenprüfung nicht bestätigt: nur die Kurzfassung war zugänglich",

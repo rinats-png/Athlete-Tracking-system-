@@ -7749,6 +7749,10 @@
     "runDistance": {
       "1": "1,5 Meilen (2414 m)",
       "2": "2,4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Andere Ausführung",
+      "2": "Dreipunktstart, 30 s Pause"
     }
   },
   "variantSteps": {
@@ -7768,6 +7772,9 @@
     },
     "runDistance": {
       "2": "Sechs volle Runden auf der Innenbahn einer 400-m-Bahn, so schnell wie möglich. Zeit vom Start bis zum Ende der sechsten Runde."
+    },
+    "startForm": {
+      "2": "In der Halle, Marken 4,57 m auseinander. Dreipunktstart, auf Kommando zuerst nach rechts. Jede Linie mit der Hand berühren. Zeit mit der Lichtschranke. Drei Versuche mit 30 s Pause, der schnellste zählt."
     }
   },
   "fields": {
@@ -7777,7 +7784,8 @@
     "taaaKicks4": "Tritte im Intervall 4",
     "taaaKicks5": "Tritte im Intervall 5",
     "taaaKicks6": "Tritte im Intervall 6",
-    "runDistance": "Gelaufene Strecke"
+    "runDistance": "Gelaufene Strecke",
+    "startForm": "Start und Pausen"
   },
   "metrics": {
     "taaa_kicks_mean": "Tritte je Intervall, Mittel",

@@ -7749,6 +7749,10 @@
     "runDistance": {
       "1": "1,5 millas (2414 m)",
       "2": "2,4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Otra ejecución",
+      "2": "Salida de tres puntos, 30 s de pausa"
     }
   },
   "variantSteps": {
@@ -7768,6 +7772,9 @@
     },
     "runDistance": {
       "2": "Seis vueltas completas por la calle interior de una pista de 400 m, lo más rápido posible. Tiempo desde la salida hasta el final de la sexta vuelta."
+    },
+    "startForm": {
+      "2": "En sala, marcas a 4,57 m entre sí. Salida de tres puntos; a la señal, primero hacia la derecha. Tocar cada línea con la mano. Tiempo con fotocélula. Tres intentos con 30 s de pausa; cuenta el más rápido."
     }
   },
   "fields": {
@@ -7777,7 +7784,8 @@
     "taaaKicks4": "Patadas en el intervalo 4",
     "taaaKicks5": "Patadas en el intervalo 5",
     "taaaKicks6": "Patadas en el intervalo 6",
-    "runDistance": "Distancia recorrida"
+    "runDistance": "Distancia recorrida",
+    "startForm": "Salida y pausas"
   },
   "metrics": {
     "taaa_kicks_mean": "Patadas por intervalo, media",

@@ -17,3 +17,5 @@ cooper_12min,m,unter 2200,10808,anzahl,2230,Personen,10.1007/s10266-022-00717-5,
 cooper_12min,m,2200-2799,10808,anzahl,6468,Personen,10.1007/s10266-022-00717-5,"Tabelle 3, Cooper, Total (n)"
 cooper_12min,m,2800-3099,10808,anzahl,1790,Personen,10.1007/s10266-022-00717-5,"Tabelle 3, Cooper, Total (n)"
 cooper_12min,m,ueber 3099,10808,anzahl,320,Personen,10.1007/s10266-022-00717-5,"Tabelle 3, Cooper, Total (n)"
+shuttle_5_10_5,w,ohne_knieschoner,84,mittel,5.96,s,10.3390/children8090748,"Tabelle 2, ohne Knieschoner"
+shuttle_5_10_5,w,ohne_knieschoner,84,sd,0.35,s,10.3390/children8090748,"Tabelle 2, ohne Knieschoner"

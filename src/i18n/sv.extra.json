@@ -7749,6 +7749,10 @@
     "runDistance": {
       "1": "1,5 miles (2414 m)",
       "2": "2,4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Annat utförande",
+      "2": "Trepunktsstart, 30 s vila"
     }
   },
   "variantSteps": {
@@ -7768,6 +7772,9 @@
     },
     "runDistance": {
       "2": "Sex hela varv på innerbanan på en 400 m-bana, så snabbt som möjligt. Tid från start till slutet av sjätte varvet."
+    },
+    "startForm": {
+      "2": "Inomhus, markeringar 4,57 m isär. Trepunktsstart, på kommando först åt höger. Rör varje linje med handen. Tid med ljusgrind. Tre försök med 30 s vila, det snabbaste räknas."
     }
   },
   "fields": {
@@ -7777,7 +7784,8 @@
     "taaaKicks4": "Sparkar i intervall 4",
     "taaaKicks5": "Sparkar i intervall 5",
     "taaaKicks6": "Sparkar i intervall 6",
-    "runDistance": "Löpt sträcka"
+    "runDistance": "Löpt sträcka",
+    "startForm": "Start och pauser"
   },
   "metrics": {
     "taaa_kicks_mean": "Sparkar per intervall, medel",

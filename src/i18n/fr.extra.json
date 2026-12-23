@@ -7749,6 +7749,10 @@
     "runDistance": {
       "1": "1,5 mile (2414 m)",
       "2": "2,4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Autre exécution",
+      "2": "Départ trois points, 30 s de pause"
     }
   },
   "variantSteps": {
@@ -7768,6 +7772,9 @@
     },
     "runDistance": {
       "2": "Six tours complets au couloir intérieur d’une piste de 400 m, le plus vite possible. Temps du départ à la fin du sixième tour."
+    },
+    "startForm": {
+      "2": "En salle, repères espacés de 4,57 m. Départ trois points, au signal d’abord vers la droite. Toucher chaque ligne de la main. Temps mesuré par cellule photoélectrique. Trois essais avec 30 s de pause, le plus rapide compte."
     }
   },
   "fields": {
@@ -7777,7 +7784,8 @@
     "taaaKicks4": "Coups de pied, intervalle 4",
     "taaaKicks5": "Coups de pied, intervalle 5",
     "taaaKicks6": "Coups de pied, intervalle 6",
-    "runDistance": "Distance courue"
+    "runDistance": "Distance courue",
+    "startForm": "Départ et pauses"
   },
   "metrics": {
     "taaa_kicks_mean": "Coups de pied par intervalle, moyenne",

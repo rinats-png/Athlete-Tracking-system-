@@ -72,6 +72,7 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['lactate_step_test', 'thresholdSpeed', { lactateForm: 1 }, { lactateForm: 2 }],
   ['flying_sprint_20m', 'durationSeconds', { flyingRunUp: 1 }, { flyingRunUp: 2 }],
   ['run_1_5_mile', 'durationSeconds', { runDistance: 1 }, { runDistance: 2 }],
+  ['shuttle_5_10_5', 'durationSeconds', { startForm: 1 }, { startForm: 2 }],
 ]
 
 /** Pflichtangaben, ohne die ein Ergebnis als unbekannt gilt und gar nicht verglichen wird. */

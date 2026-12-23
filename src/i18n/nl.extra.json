@@ -7749,6 +7749,10 @@
     "runDistance": {
       "1": "1,5 mijl (2414 m)",
       "2": "2,4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Andere uitvoering",
+      "2": "Driepuntsstart, 30 s pauze"
     }
   },
   "variantSteps": {
@@ -7768,6 +7772,9 @@
     },
     "runDistance": {
       "2": "Zes volledige ronden in de binnenbaan van een 400 m-baan, zo snel mogelijk. Tijd van de start tot het einde van de zesde ronde."
+    },
+    "startForm": {
+      "2": "In de zaal, markeringen 4,57 m uit elkaar. Driepuntsstart, op commando eerst naar rechts. Raak elke lijn met de hand aan. Tijd met een lichtpoort. Drie pogingen met 30 s pauze, de snelste telt."
     }
   },
   "fields": {
@@ -7777,7 +7784,8 @@
     "taaaKicks4": "Trappen in interval 4",
     "taaaKicks5": "Trappen in interval 5",
     "taaaKicks6": "Trappen in interval 6",
-    "runDistance": "Gelopen afstand"
+    "runDistance": "Gelopen afstand",
+    "startForm": "Start en pauzes"
   },
   "metrics": {
     "taaa_kicks_mean": "Trappen per interval, gemiddelde",
