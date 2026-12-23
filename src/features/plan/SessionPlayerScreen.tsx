@@ -56,7 +56,8 @@ import { keepLeftPain } from '@/features/workout/keepLeftPain'
 import { newId } from '@/lib/store/localStore'
 import { deviceAccount } from '@/lib/deviceAccount'
 import { onPendingReportsChange, ownPendingReports, readPendingReports, writePendingReports } from '@/lib/pendingReports'
-import { hasPainTick, painTickId, setPainTick } from '@/features/plan/painTick'
+import { draftHasPain, hasPainTick, setPainTick, untickPain } from '@/features/plan/painTick'
+import type { TickUnit } from '@/domain/pendingReport'
 
 /**
  * Session Player: führt durch die Einheit des Tages. Läuft ohne Netz. Für
@@ -228,12 +229,17 @@ function SessionPlayer() {
   const [reports, setReports] = useState(ownPendingReports)
   useEffect(() => onPendingReportsChange(() => setReports(ownPendingReports())), [])
   const tickAthlete = athletes.find((a) => a.id === activeAthleteId)
-  const tickOf = (unit: string) => (tickAthlete && block ? painTickId(`${block.id}|${unit}`, tickAthlete) : null)
-  const tickId = occurrence ? tickOf(unitKey(occurrence)) : null
-  const pain = tickId != null && hasPainTick(reports, tickId)
-  const tick = (unit: string, on: boolean) => {
-    const id = tickOf(unit)
-    if (id && tickAthlete) setPainTick(id, tickAthlete, on)
+  const active = useActiveWorkout()
+  const tickOf = (key: string): TickUnit | null => {
+    const [sessionId, planned] = key.split('|')
+    const weekday = block?.sessions.find((s) => s.id === sessionId)?.day
+    return block && weekday != null ? { blockId: block.id, sessionId, weekday, rotation: block.rotation === true, planned: planned ?? null } : null
+  }
+  const shownTick = occurrence ? tickOf(unitKey(occurrence)) : null
+  const pain = tickAthlete != null && shownTick != null && (hasPainTick(reports, tickAthlete, shownTick) || draftHasPain(active, tickAthlete, shownTick))
+  const tick = (key: string, on: boolean) => {
+    const unit = tickOf(key)
+    if (unit && tickAthlete) (on ? setPainTick : untickPain)(tickAthlete, unit)
   }
   // Ein Zwischenstand von vorher trägt den Haken nur in sich: einmal ablegen, vor dem ersten Schreiben unten.
   useEffect(() => {

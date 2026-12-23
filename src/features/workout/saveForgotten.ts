@@ -10,6 +10,7 @@ import { deviceAccount } from '@/lib/deviceAccount'
 import { newId, type StoredWorkout } from '@/lib/store/localStore'
 import { writeAutoSaved, type AutoSaved } from '@/lib/workoutPrefs'
 import { addPendingReport } from '@/lib/pendingReports'
+import { consumePainTicks } from '@/features/plan/painTick'
 import { keepLeftPain } from './keepLeftPain'
 import { bookUnit, unitLog, unitPlan, type Booker } from './bookUnit'
 
@@ -54,9 +55,12 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
     // Verlassene Einheiten zuerst: ihre Entwürfe verschwinden mit dieser.
     const person = app.athletes.find((a) => a.id === unitPlan(app, unit).athleteId)
     const left = unit.kind === 'plan' && person ? keepLeftPain(unit.data, unit.path, person, owner, localDay(new Date(unit.lastActiveAt ?? unit.startedAt)), i18n.t) : []
+    // Was festgehalten ist, liegt nicht zusätzlich als Haken im Gerät: sonst wäre die nächste Runde vorangekreuzt.
+    const consume = () => { if (person) consumePainTicks(unit, person) }
     const leftKept: AutoSaved['report'] = left.length === 0 ? undefined : left.includes('ask') ? 'ask' : 'loose'
     const outcome = report && chosen != null ? bookUnit(app, unit, { rpe: chosen, minutes }, i18n.t('workout.unitSave.note')) : false
     if (outcome === 'booked') {
+      consume()
       notice = { title: unit.title, minutes, sets: sets.length, planned, ...(manual ? { manual: true, rated: true } : {}), report: 'done', ...(sets.length === 0 ? { body: 'noSets' as const } : {}) }
       continue
     }
@@ -84,6 +88,7 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
       addPendingReport({ id: newId(), athleteId, ...(createdAt ? { athleteCreatedAt: createdAt } : {}), owner, sessionId, blockId: block?.id ?? null, slot, day, title: unit.title, ...report, minutes, sets, swaps, workoutId: entry?.id ?? null, ask: block != null })
       kept = block ? 'ask' : 'gone'
     }
+    consume()
     kept ??= leftKept
     if (!entry && !kept) continue
     if (notice?.report && !kept) continue

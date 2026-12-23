@@ -161,3 +161,18 @@ export function withReports(blocks: StoredTrainingBlock[], reports: PendingRepor
   if (loose.length === 0) return merged
   return [...merged, { id: 'pending-reports', status: 'replaced', startDay: loose[0].day, weeks: 1, sessions: [], completions: loose.map(synthetic) } as unknown as StoredTrainingBlock]
 }
+
+/** Die Planeinheit, zu der ein Haken gehören kann. `planned`: Termin des gezeigten Vorkommens, in der Rotation ohne Bedeutung. */
+export type TickUnit = { blockId: string; sessionId: string; weekday: number; rotation: boolean; planned: string | null }
+
+/**
+ * Gehört die Kennung `blockId|sessionId[|Termin]` zu diesem Vorkommen? Der Termin
+ * trennt nur die Wochen einer festen Planung. Liegt er nicht mehr auf dem
+ * Wochentag der Einheit (Serie verschoben), oder läuft der Block als Rotation,
+ * zählt er nicht: sonst bliebe ein Haken, den niemand mehr lösen kann.
+ */
+export function sameUnit(key: string, u: TickUnit): boolean {
+  const [blockId, sessionId, date] = key.split('|')
+  if (blockId !== u.blockId || sessionId !== u.sessionId) return false
+  return u.rotation || !date || date === u.planned || (new Date(`${date}T12:00:00`).getDay() || 7) !== u.weekday
+}

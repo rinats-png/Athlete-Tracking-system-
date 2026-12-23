@@ -418,7 +418,7 @@ test.describe('Haken, während eine andere Uhr läuft', () => {
     await expect(page.getByTestId('player-pain')).not.toBeChecked()
   })
 
-  test('automatisch gesichert: die Meldung steht neben dem Haken und bleibt, wenn er abgewählt wird', async ({ page }) => {
+  test('automatisch gesichert: die Meldung ersetzt den Haken und bleibt, auch wenn im Player an- und abgewählt wird', async ({ page }) => {
     await heute(page)
     await page.getByTestId('player-pain').check()
     await expect.poll(() => haken(page)).toBe(true)
@@ -430,6 +430,8 @@ test.describe('Haken, während eine andere Uhr läuft', () => {
     await page.goto('/')
     await expect.poll(() => running(page)).toBeNull()
     await einheit(page)
+    await expect(page.getByTestId('player-pain')).not.toBeChecked()
+    await page.getByTestId('player-pain').check()
     await page.getByTestId('player-pain').uncheck()
     await open(page, 'steady_60_60')
     await expect(block(page)).toContainText('Gesperrt')
@@ -582,4 +584,86 @@ test('Zwischenstand: der Haken gilt für den Athleten seiner Einheit, nicht für
   expect(draftPain(clock, 'a', athletes, () => true)).toBe(true)
   expect(draftPain(clock, 'b', athletes, () => true)).toBe(false)
   expect(draftPain(clock, 'a', athletes, () => false)).toBe(false)
+})
+
+test.describe('Kennung des Hakens ohne starren Termin (dritte Gegenprüfung)', () => {
+  const plan = (page: Page, change: { rotation?: boolean; weekday?: number }) => page.evaluate((c) => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const b = s.athletes.find((x: { id: string }) => x.id === s.activeAthleteId).trainingBlocks[0]
+    if (c.rotation) b.rotation = true
+    if (c.weekday) b.sessions[0].day = c.weekday
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  }, change)
+  const player = async (page: Page) => {
+    await page.goto('/plan/heute?s=s1')
+    await expect(page.getByTestId('player-pain')).toBeVisible()
+  }
+  const frei = async (page: Page) => {
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Bestätige zuerst')
+  }
+
+  test('Rotation, automatisch gesichert: die nächste Runde ist nicht vorangekreuzt, die Meldung sperrt weiter', async ({ page }) => {
+    await heute(page)
+    await plan(page, { rotation: true })
+    await player(page)
+    await page.getByTestId('player-pain').check()
+    await expect.poll(() => haken(page)).toBe(true)
+    await page.evaluate((k) => {
+      const w = JSON.parse(localStorage.getItem(k)!)
+      const at = Date.now() - 4 * 3_600_000
+      localStorage.setItem(k, JSON.stringify({ ...w, startedAt: at - 20_000, lastActiveAt: at }))
+    }, ACTIVE)
+    await page.goto('/')
+    await expect.poll(() => running(page)).toBeNull()
+    await player(page)
+    await expect(page.getByTestId('player-pain')).not.toBeChecked()
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Gesperrt')
+  })
+
+  test('ein abgelaufener Haken ist nicht mehr vorangekreuzt', async ({ page }) => {
+    await heute(page)
+    await plan(page, { rotation: true })
+    await player(page)
+    await page.getByTestId('player-pain').check()
+    await page.goto('/plan')
+    await page.evaluate(([k, d]) => {
+      localStorage.removeItem(k)
+      const r = JSON.parse(localStorage.getItem('kydon.workout.reports.v1')!)
+      localStorage.setItem('kydon.workout.reports.v1', JSON.stringify(r.map((x: object) => ({ ...x, day: d }))))
+    }, [ACTIVE, day(-20)])
+    await player(page)
+    await expect(page.getByTestId('player-pain')).not.toBeChecked()
+  })
+
+  test('Rotation, laufende Einheit mit anderem Datum: Abwählen löst auch den Entwurf', async ({ page }) => {
+    await heute(page)
+    await plan(page, { rotation: true })
+    await player(page)
+    await page.getByTestId('player-pain').check()
+    await expect.poll(() => haken(page)).toBe(true)
+    await page.goto('/plan')
+    await page.evaluate(([k, d]) => {
+      const w = JSON.parse(localStorage.getItem(k)!)
+      localStorage.setItem(k, JSON.stringify({ ...w, path: `/plan/heute?s=s1&d=${d}` }))
+    }, [ACTIVE, day(-1)])
+    await player(page)
+    await expect(page.getByTestId('player-pain')).toBeChecked()
+    await page.getByTestId('player-pain').uncheck()
+    await frei(page)
+  })
+
+  test('Wochentag geändert: der Haken bleibt sichtbar und lösbar', async ({ page }) => {
+    await heute(page)
+    await page.getByTestId('player-pain').check()
+    await page.goto('/plan')
+    await page.evaluate((k) => localStorage.removeItem(k), ACTIVE)
+    const yesterday = new Date(`${day(-1)}T12:00:00`).getDay() || 7
+    await plan(page, { weekday: yesterday })
+    await page.goto(`/plan/heute?s=s1&d=${day(-1)}`)
+    await expect(page.getByTestId('player-pain')).toBeChecked()
+    await page.getByTestId('player-pain').uncheck()
+    await frei(page)
+  })
 })
