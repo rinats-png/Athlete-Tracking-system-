@@ -192,8 +192,10 @@ export function ResultScreen() {
         </Panel>
 
         <Panel>
-          <div data-testid="result-comparison" data-rule={primary ? ruleIdOf(primary.entry) : ''}>
-          <PanelHeader title={t('result.comparison')} subtitle={primary ? pick(primary.entry.cohortLabel, locale) : undefined} />
+          {/* Ohne Vergleichsgruppe steht oben, was der Wert für die eigene Entwicklung leistet; der Grund folgt einmal, darunter. */}
+          {!primary && <DevelopmentBlock results={data.results} result={result} hideReference className="px-4 py-4" />}
+          <div data-testid="result-comparison" data-rule={primary ? ruleIdOf(primary.entry) : ''} className={primary ? undefined : 'border-t border-line'}>
+          {primary && <PanelHeader title={t('result.comparison')} subtitle={pick(primary.entry.cohortLabel, locale)} />}
           {reclassified && (
             <p className="mx-4 mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="reclassified" data-status={reclassified}>
               {reclassified === 'withdrawn' && <strong className="block font-semibold">{t('rating.ruleWithdrawn')}</strong>}
@@ -231,11 +233,14 @@ export function ResultScreen() {
               }
             />
           ) : (
-            <p className="px-4 py-3 text-[13px] text-ink-secondary">{t(gapKey(result.testSlug, rating.gap))}</p>
+            <div className="px-4 py-3 text-[12px] leading-relaxed text-ink-muted">
+              <h3 className="label-tag">{t('result.comparison')}</h3>
+              <p className="mt-1">{t(gapKey(result.testSlug, rating.gap))}</p>
+            </div>
           )}
           </div>
           {/* Der Vergleich mit sich selbst trägt auch dort, wo es keine Norm gibt. */}
-          <DevelopmentBlock results={data.results} result={result} className="border-t border-line px-4 py-4" />
+          {primary && <DevelopmentBlock results={data.results} result={result} className="border-t border-line px-4 py-4" />}
         </Panel>
 
         <MeaningPanel result={result} rating={rating} />

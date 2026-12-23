@@ -27,7 +27,7 @@ const TONE = { better: 'text-good', worse: 'text-critical', within_noise: 'text-
  * wohin die Reihe zeigt und wo der Wert gegenüber anderen steht — vier
  * getrennte Aussagen.
  */
-export function DevelopmentBlock({ results, result, chart = true, className }: { results: StoredResult[]; result: StoredResult; /** Kurve ab der dritten Messung; aus, wo schon eine steht. */ chart?: boolean; className?: string }) {
+export function DevelopmentBlock({ results, result, chart = true, hideReference = false, className }: { results: StoredResult[]; result: StoredResult; /** Kurve ab der dritten Messung; aus, wo schon eine steht. */ chart?: boolean; /** Ohne jede Vergleichsgruppe steht der Grund schon daneben. */ hideReference?: boolean; className?: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, coachMaxAge } = useAppData()
@@ -38,7 +38,7 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
   const slug = result.testSlug
   const test = getTest(slug)
   const offered = a.comparisons.filter((c) => c.available)
-  const missing = a.comparisons.filter((c) => !c.available)
+  const missing = a.comparisons.filter((c) => !c.available && !(hideReference && c.reason === 'no_reference'))
   const main = a.reliable.comparedTo
   const selected = offered.find((c) => c.key === picked) ?? offered.find((c) => c.key === main) ?? offered[0] ?? null
   const dated = (value: number, at: string) => `${formatDifference(slug, value, locale, { near: value, signed: false })} · ${formatDate(at, locale)}`

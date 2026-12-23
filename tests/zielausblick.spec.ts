@@ -170,13 +170,13 @@ test.describe('Zielanzeige: behobene Fehler', () => {
     await expect(page.getByTestId('outlook-training').getByRole('link')).toHaveCount(0)
   })
 
-  test('ohne jede Vergleichsgruppe: Erklärung da, keine leere Stufenskala, Absage höchstens zweimal', async ({ page }) => {
+  test('ohne jede Vergleichsgruppe: Erklärung da, keine leere Stufenskala, Absage höchstens einmal', async ({ page }) => {
     await zeige(page, series('farmers_carry', [40, 41]), { farmers_carry: 60 }, 'farmers_carry-1')
     await expect(page.getByTestId('result-measures')).toContainText('Was diese Kennzahl ist', { ignoreCase: true })
     await expect(page.getByTestId('development-retest')).toBeVisible()
     const text = await page.locator('main').innerText()
     expect(text).not.toMatch(/Schwach\s+Durchschnitt/)
-    expect((text.match(/keine belastbare Referenz|keine publizierte Vergleichsgruppe|Keine belastbare Gesellschaftsreferenz/g) ?? []).length).toBeLessThanOrEqual(2)
+    expect((text.match(/keine belastbare Referenz|keine publizierte Vergleichsgruppe|Keine belastbare Gesellschaftsreferenz/g) ?? []).length).toBeLessThanOrEqual(1)
   })
 
   test('lange Zeiten stehen als Minuten und Sekunden', async ({ page }) => {
