@@ -40,6 +40,7 @@
  * Prüfung gegen ein Messgerät NICHT freigegeben (`src/data/barPathValidation.ts`).
  */
 
+import { bestOfZ975 } from './studentT'
 import type { ReviewState } from '@/domain/trainingTypes'
 import type { PlanMode } from '@/domain/planMode'
 import type { StoredMotionEntry } from '@/lib/store/localStore'
@@ -1662,10 +1663,11 @@ export function analyzeBarPath(track: PlateTrack, opts: AnalyzeOptions = {}): Ba
     const full = (r.errRel95 - 0.02) / 1.96
     return Math.sqrt(Math.max(0, full * full - scale * scale))
   }
+  // Bezug ist die schnellste von allen: das Band wächst mit der Zahl der Wiederholungen (`bestOfZ975`).
   const compare = (r: Draft): RepCompare | null => {
     if (!best || !r.velocityOk) return null
     const percent = 100 * (1 - r.meanVelocity / best.meanVelocity)
-    const bandPct = best === r ? 0 : 100 * 1.96 * Math.hypot(relOnly(best), relOnly(r)) * (r.meanVelocity / best.meanVelocity)
+    const bandPct = best === r ? 0 : 100 * bestOfZ975(measuredReps.length) * Math.hypot(relOnly(best), relOnly(r)) * (r.meanVelocity / best.meanVelocity)
     return { percent, bandPct, withinNoise: percent <= bandPct }
   }
   const reps: BarRep[] = drafts.map((r) => ({
@@ -1854,7 +1856,7 @@ function std(v: number[]): number {
  * wenn sich an Erkennung, Glättung oder Fehlerband etwas ändert, das Werte
  * verschiebt.
  */
-export const BAR_PATH_ANALYSIS_VERSION = '1.1.0'
+export const BAR_PATH_ANALYSIS_VERSION = '1.2.0'
 
 export type BarPathEntry = Extract<StoredMotionEntry, { kind: 'bar_path' }>
 

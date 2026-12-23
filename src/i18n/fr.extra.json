@@ -548,12 +548,27 @@
     "forRounds_one": "pour {{count}} round",
     "forRounds_other": "pour {{count}} rounds"
   },
+  "cockpit": {
+    "effect": {
+      "observed": "avant moy {{before}}, après moy {{after}} ({{pct}} % d’écart). Ces valeurs sont liées d’un jour à l’autre. C’est une observation, pas la preuve d’un effet.",
+      "no_scatter": "avant toujours {{before}}, après moy {{after}} ({{pct}} % d’écart). Toutes les valeurs d’avant étaient identiques, on ne peut donc pas en déduire ta variation habituelle. Un effet reste à démontrer."
+    }
+  },
+  "change": {
+    "counts": "Tests évalués – mieux : {{better}} sur {{count}}, moins bien : {{worse}} sur {{count}}."
+  },
   "coachDash": {
     "intro": "Une ligne par athlète, triée par qui demande de l'attention. C'est la liste qui doit organiser le travail, pas l'alphabet.",
     "athletes": "Athlètes",
     "thisMonth": "Bilans ce mois-ci",
     "needsAttention": "Demande de l'attention",
-    "improving": "En progression",
+    "testsImproving": "Tests améliorés",
+    "trendBetter_one": "{{n}} sur {{count}} test : mieux",
+    "trendBetter_other": "{{n}} sur {{count}} tests : mieux",
+    "trendWorse_one": "{{n}} sur {{count}} test : moins bien",
+    "trendWorse_other": "{{n}} sur {{count}} tests : moins bien",
+    "trendNone_one": "Pas de changement clair ({{count}} test)",
+    "trendNone_other": "Pas de changement clair ({{count}} tests)",
     "roster": "Athlètes",
     "sortedBy": "Qui demande de l'attention vient en premier.",
     "filterAttention": "Signalés seulement",
@@ -569,7 +584,7 @@
       "thin_data": "Données minces",
       "no_assessment": "Pas encore de mesure"
     },
-    "method": "La tendance est une décision majoritaire sur les tests pour lesquels on peut en calculer une — volontairement pas une moyenne de pentes, car des pourcents par 30 jours ne se moyennent pas de façon sensée entre tests différents. « Demande de l'attention » n'est pas un jugement sur la personne mais un renvoi à l'une des raisons indiquées. Un test ne compte que si son changement dépasse la propre erreur de mesure.",
+    "method": "La colonne de tendance indique dans combien de tests la performance a changé plus que la fluctuation habituelle. KYDON ne donne pas de direction globale : avec beaucoup de tests, le hasard suffit à produire quelques changements. « Demande de l’attention » n’est pas un jugement sur la personne mais un renvoi à l’une des raisons indiquées.",
     "soloTitle": "Le mode entraîneur est désactivé",
     "soloBody": "Cet espace montre plusieurs athlètes entraînés côte à côte. En mode solo, ce serait un tableau avec exactement une ligne — le tableau de bord le dit mieux.",
     "switchMode": "Changer de mode",
@@ -1374,6 +1389,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Apport moyen sur {{days}} jours avec repas",
       "missing": "Il manque l'apport, la masse maigre ou la dépense à l'entraînement.",
+      "tooFew": "Trop peu de saisies : {{days}} jours avec repas sur {{window}}, il en faut {{min}}. Aujourd'hui ne compte pas encore.",
       "ffm": "Masse maigre",
       "ffmFrom": "À partir du poids et de la mesure de la masse grasse",
       "ffmMissing": "Inconnue sans mesure de la masse grasse",
@@ -3212,7 +3228,7 @@
       "development": "Comment ce test a-t-il évolué ?",
       "changed": "Qu'est-ce qui a changé de façon prouvée ?",
       "overdue": "Qu'est-ce qui est en retard ?",
-      "whyUnchanged": "Pourquoi ce test est-il considéré comme inchangé ?",
+      "whyUnchanged": "Pourquoi aucun changement n’est-il détectable pour ce test ?",
       "missing": "Que manque-t-il encore ?",
       "methods": "Mes mesures sont-elles comparables ?",
       "confidence": "Quelle est la fiabilité des données ?"
@@ -3236,7 +3252,7 @@
       "errorUnknown": "L'erreur de mesure est inconnue ({{points}} points de mesure), une variation ne peut pas encore être interprétée.",
       "change": "Variation calculée : {{amount}} {{unit}}.",
       "withinNoise": "La variation de {{amount}} {{unit}} est inférieure à la limite de {{limit}} {{unit}}. La limite est estimée à partir de tes propres mesures précédentes ({{points}} points de mesure avec celle-ci).",
-      "notUnchanged": "Ce test n'est pas considéré comme inchangé : variation de {{amount}} {{unit}}.",
+      "notUnchanged": "Un changement est détectable pour ce test : {{amount}} {{unit}}.",
       "noDiscipline": "Aucune discipline n'est choisie, il n'y a donc pas de liste de tests manquants.",
       "coverage": "{{measured}} tests sur {{total}} de la discipline sont mesurés.",
       "missingTest": "Manque : {{name}}",
@@ -6444,10 +6460,10 @@
     "notMeasured": "non mesuré",
     "unnamed": "Exercice sans nom",
     "change": {
-      "higher": "plus élevé que la série comparable précédente : +{{pct}} % (détectable à partir de {{min}} %)",
-      "lower": "plus bas que la série comparable précédente : −{{pct}} % (détectable à partir de {{min}} %)",
-      "within_noise": "comme la série comparable précédente – dans l’erreur de mesure (détectable à partir de {{min}} %)",
-      "unknown_error": "Un changement ne peut être évalué qu’à partir de cinq séries comparables"
+      "higher": "plus élevé que le jour de mesure précédent : +{{pct}} % (détectable à partir de {{min}} %)",
+      "lower": "plus bas que le jour de mesure précédent : −{{pct}} % (détectable à partir de {{min}} %)",
+      "within_noise": "aucun écart détectable avec le jour de mesure précédent (détectable à partir de {{min}} %)",
+      "unknown_error": "Un changement ne peut être évalué qu’à partir de cinq jours avec des séries comparables"
     }
   },
   "calib": {
@@ -6542,7 +6558,6 @@
     "suitability": "Aptitude",
     "abort": "Quand arrêter",
     "context": "Comparaison",
-    "notStored": "non renseigné",
     "suitabilityNote": "KYDON ne vérifie pas si ce test te convient. Remarque générale, pas un avis médical.",
     "compare": "Comparaison possible avec : {{groups}}",
     "selfNoReference": "Comparaison avec toi-même seulement : aucun groupe de référence n’est enregistré pour ce test.",
@@ -6564,7 +6579,49 @@
     "warningSigns": "Règle KYDON, non vérifiée scientifiquement : Arrête immédiatement en cas de douleur dans la poitrine, d’essoufflement inhabituel, de palpitations ou de sensation de malaise. En cas d’évanouissement ou si cela ne passe pas vite, appelle les secours.",
     "groupWarning": "Règle KYDON, non vérifiée scientifiquement : Toute personne ayant de la fièvre, une infection ou des symptômes ne passe pas de test maximal aujourd’hui. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demander d’abord un avis médical. Arrêter immédiatement en cas de douleur dans la poitrine, d’essoufflement, de palpitations, de vertiges ou de douleur ; appeler les secours en cas d’évanouissement ou si cela ne passe pas vite.",
     "abortNoHealth": "N’indique pas de données de santé, par exemple des symptômes ou des diagnostics.",
-    "notToday": "Règle KYDON, non vérifiée scientifiquement : Ne passe pas le test avec de la fièvre ou une infection. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical."
+    "notToday": "Règle KYDON, non vérifiée scientifiquement : Ne passe pas le test avec de la fièvre ou une infection. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical.",
+    "time": {
+      "about": "environ {{time}}",
+      "atLeast": "au moins {{time}}",
+      "noWarmup": "Échauffement non compté : les consignes n’en mentionnent pas.",
+      "upTo": "jusqu’à {{time}}",
+      "part": {
+        "warmup": "échauffement {{time}}",
+        "ease": "calme avant le départ {{time}}",
+        "test": "test {{time}}",
+        "pause": "pauses pendant le test {{time}}",
+        "after": "mesure après l’effort {{time}}"
+      },
+      "own": {
+        "distance": "ton temps sur la distance",
+        "workout": "ton temps pour tout le circuit",
+        "hold": "aussi longtemps que tu tiens la position",
+        "holdSides": "aussi longtemps que tu tiens la position, par côté",
+        "reps": "une série jusqu’à ce qu’aucune répétition propre ne passe",
+        "repsSides": "une série par côté jusqu’à ce qu’aucune répétition propre ne passe",
+        "stages": "des paliers jusqu’à ton arrêt",
+        "stageRow": "autant de paliers que le test en demande pour toi",
+        "rounds": "les rounds et pauses de ta compétition"
+      },
+      "extra": {
+        "warmup": "échauffement",
+        "tries": "les essais eux-mêmes",
+        "rest": "récupération entre les deux",
+        "load": "l’effort préalable"
+      },
+      "note": "Indication de KYDON, calculée à partir des consignes de ce test. Installation non comprise."
+    },
+    "fit": {
+      "sports": "Conçu pour : {{sports}}",
+      "experienced": "Réservé aux personnes expérimentées, avec une technique sûre et une parade.",
+      "teamSport": "Vient des sports collectifs.",
+      "lab": "Demande du matériel ou du personnel qu’on ne trouve en général que dans un institut.",
+      "submaximal": "Selon ses consignes, il ne va pas jusqu’à ta limite.",
+      "raceWeek": "Pas dans la semaine avant une compétition.",
+      "otherMax": "Pas le même jour que d’autres tests maximaux.",
+      "otherEndurance": "Pas le même jour que d’autres tests d’endurance.",
+      "hardOrHot": "Pas après des séances dures ni par forte chaleur."
+    }
   },
   "retest": {
     "title": "Planifier un nouveau test",
@@ -6683,6 +6740,21 @@
     "action": "Les récupérations et les consignes d’effort peuvent aussi manquer. La cause est une ancienne erreur d’enregistrement. Rien n’a été supprimé. Recréez le plan depuis la bibliothèque."
   },
   "development": {
+    "confirmation": {
+      "pending": "Pour l’instant, seule cette mesure le montre. La prochaine, un autre jour, montrera si elle appuie l’écart.",
+      "confirmed": "La mesure suivante, à elle seule, se situe elle aussi hors de ta variation habituelle, dans le même sens. Cela plaide pour un changement, sans le prouver.",
+      "not_confirmed": "La mesure suivante, à elle seule, ne se situe pas hors de ta variation habituelle dans le même sens.",
+      "seeDirection": "La direction de toute la série en dit plus."
+    },
+    "detection": {
+      "title": "Que détecte l’évolution, et que manque-t-elle ?",
+      "body": "Si ta valeur change durablement de deux fois ton écart typique d’un jour à l’autre, l’évolution le montre après six mesures supplémentaires dans environ trois cas sur quatre. Cela suppose huit mesures avant le changement. Les changements plus petits passent souvent inaperçus."
+    },
+    "previousConfirmation": {
+      "confirmed": "La mesure précédente se situait hors de ta variation habituelle. Celle-ci se situe elle aussi nettement du même côté. Cela plaide pour un changement, sans le prouver.",
+      "not_confirmed": "La mesure précédente se situait hors de ta variation habituelle ; celle-ci, à elle seule, ne l’est pas dans le même sens."
+    },
+    "deviceMissing": "Appareil non indiqué. Un changement d’appareil ressemblerait ici à une évolution. Indique l’appareil lors des prochaines mesures.",
     "literatureMissing": "Une erreur de mesure publiée existe pour ce test. Elle ne s'applique pas encore ici, car ces informations manquent : {{list}}. Dès qu'il y a assez de mesures à toi, c'est ta propre variation qui compte.",
     "literatureGap": {
       "method": "méthode de mesure",
@@ -6753,7 +6825,8 @@
       "too_few_one": "On ne sait pas encore si c'est plus que la forme du jour. On pourra l'estimer après {{count}} mesure de plus.",
       "too_few_other": "On ne sait pas encore si c'est plus que la forme du jour. On pourra l'estimer après {{count}} mesures de plus.",
       "same_day": "Plusieurs mesures datent du même jour. Elles ne montrent pas à quel point tes valeurs varient d'un jour à l'autre.",
-      "equipment": "L'appareil n'est pas le même qu'avant. L'écart peut venir de l'appareil.",
+      "equipment": "L’appareil n’est pas le même qu’avant ou n’est indiqué que pour une des mesures. L’écart peut venir de l’appareil.",
+      "attempts": "Le nombre d’essais n’est pas le même qu’avant. Plus d’essais donnent souvent un meilleur résultat, même sans progrès.",
       "no_scatter": "Jusqu'ici, la valeur était toujours la même. Cela ne montre pas à quel point tes valeurs varient."
     },
     "bestNote": "Seulement l'écart, sans jugement : à côté d'un record, même une mesure normale paraît plus faible.",
@@ -7021,7 +7094,7 @@
     "development": "Évolution",
     "improved": "En progression",
     "declined": "En recul",
-    "stable": "Stable",
+    "stable": "Pas de changement net",
     "insufficient": "Encore trop peu de mesures",
     "first": "Première",
     "latest": "Dernière",
@@ -7085,7 +7158,9 @@
     "efficiency_gain": "{{change}} de plus pour un effort perçu inférieur de {{rpeDelta}} points",
     "threshold": "Un changement n'est nommé que s'il dépasse ta propre variation habituelle dans ce test. Il faut pour cela au moins cinq mesures comparables. Ce seuil est un choix de l’app.",
     "regressionTitle": "Plus grand recul",
-    "regressionNeutral": "Un recul est nommé ici au même titre qu'une amélioration. Il peut avoir bien des causes — forme du jour, maladie, bloc d'entraînement avec un autre objectif."
+    "regressionNeutral": "Un recul est nommé ici au même titre qu'une amélioration. Il peut avoir bien des causes — forme du jour, maladie, bloc d'entraînement avec un autre objectif.",
+    "regressionCompared_one": "Comparé : la dernière mesure de {{count}} test.",
+    "regressionCompared_other": "Comparé : la dernière mesure de chacun des {{count}} tests."
   },
   "analysisHome": {
     "eyebrow": "Analyse",
@@ -7212,7 +7287,7 @@
       "missionA": "Un diagnostic pour chaque",
       "missionB": "ambition",
       "systemNote": "Des systèmes de mesure pour les athlètes d'aujourd'hui.",
-      "missionBody": "Nous transformons des mesures brutes en profils clairs — du protocole de test au profil de performance jusqu'à l'évolution à long terme. Nous n'affirmons pas ce qui ne peut être montré : sans référence documentée, pas de percentile, et en dessous de ta propre erreur typique, pas de changement."
+      "missionBody": "Nous transformons des mesures brutes en profils clairs — du protocole de test au profil de performance jusqu'à l'évolution à long terme. Nous n'affirmons pas ce qui ne peut être montré : sans référence documentée, pas de percentile, et en dessous de ta propre erreur typique, aucun changement ne peut être démontré."
     },
     "legalTerms": "Conditions d'utilisation",
     "legalPrivacy": "Politique de confidentialité",

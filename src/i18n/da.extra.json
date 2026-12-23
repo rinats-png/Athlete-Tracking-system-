@@ -548,12 +548,27 @@
     "forRounds_one": "for {{count}} runde",
     "forRounds_other": "for {{count}} runder"
   },
+  "cockpit": {
+    "effect": {
+      "observed": "før gns. {{before}}, efter gns. {{after}} ({{pct}} % forskel). Disse værdier hænger sammen fra dag til dag. Det er en iagttagelse, ikke bevis for en virkning.",
+      "no_scatter": "før altid {{before}}, efter gns. {{after}} ({{pct}} % forskel). Alle værdier før var ens, så din normale variation kan ikke beregnes. Om det er en virkning, er uvist."
+    }
+  },
+  "change": {
+    "counts": "Vurderede tests – bedre: {{better}} af {{count}}, dårligere: {{worse}} af {{count}}."
+  },
   "coachDash": {
     "intro": "Én række pr. atlet, sorteret efter hvem der kræver opmærksomhed. Listen skal sætte arbejdet, ikke alfabetet.",
     "athletes": "Atleter",
     "thisMonth": "Testrunder denne måned",
     "needsAttention": "Kræver opmærksomhed",
-    "improving": "I fremgang",
+    "testsImproving": "Tests forbedret",
+    "trendBetter_one": "{{n}} af {{count}} test bedre",
+    "trendBetter_other": "{{n}} af {{count}} tests bedre",
+    "trendWorse_one": "{{n}} af {{count}} test dårligere",
+    "trendWorse_other": "{{n}} af {{count}} tests dårligere",
+    "trendNone_one": "Ingen klar ændring ({{count}} test)",
+    "trendNone_other": "Ingen klar ændring ({{count}} tests)",
     "roster": "Atleter",
     "sortedBy": "Den, der kræver opmærksomhed, kommer først.",
     "filterAttention": "Kun markerede",
@@ -569,7 +584,7 @@
       "thin_data": "Tynde data",
       "no_assessment": "Ingen måling endnu"
     },
-    "method": "Tendensen er en flertalsafgørelse på tværs af de tests, hvor en overhovedet kan beregnes — bevidst ikke et gennemsnit af hældninger, fordi procent pr. 30 dage ikke meningsfuldt kan midles på tværs af forskellige tests. “Kræver opmærksomhed” er ikke en bedømmelse af personen, men en henvisning til en af de nævnte årsager. En test tæller kun, hvis ændringen er større end den egen målefejl.",
+    "method": "Kolonnen viser, i hvor mange tests præstationen har ændret sig mere end det sædvanlige udsving. KYDON angiver ingen samlet retning: Med mange tests giver tilfældet alene enkelte ændringer. “Kræver opmærksomhed” er ikke en bedømmelse af personen, men en henvisning til en af de nævnte årsager.",
     "soloTitle": "Trænertilstand er slået fra",
     "soloBody": "Dette område viser flere trænede atleter side om side. I solotilstand ville det være en tabel med præcis én række — det siger oversigten bedre.",
     "switchMode": "Skift tilstand",
@@ -1374,6 +1389,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Gennemsnitligt indtag fra {{days}} dage med måltider",
       "missing": "Der mangler indtag, fedtfri masse eller træningsforbrug.",
+      "tooFew": "For få registreringer: {{days}} af {{window}} dage med måltider, der kræves {{min}}. I dag tæller endnu ikke med.",
       "ffm": "Fedtfri masse",
       "ffmFrom": "Ud fra vægt og fedtprocentmåling",
       "ffmMissing": "Ukendt uden fedtprocentmåling",
@@ -3212,7 +3228,7 @@
       "development": "Hvordan har denne test udviklet sig?",
       "changed": "Hvad har påviseligt ændret sig?",
       "overdue": "Hvad er forfaldent?",
-      "whyUnchanged": "Hvorfor regnes denne test som uændret?",
+      "whyUnchanged": "Hvorfor kan der ikke påvises en ændring i denne test?",
       "missing": "Hvad mangler endnu?",
       "methods": "Er mine målinger sammenlignelige?",
       "confidence": "Hvor pålidelige er data?"
@@ -3236,7 +3252,7 @@
       "errorUnknown": "Målefejlen er ukendt ({{points}} målepunkter), en ændring kan endnu ikke vurderes.",
       "change": "Beregnet ændring: {{amount}} {{unit}}.",
       "withinNoise": "Ændringen på {{amount}} {{unit}} ligger under grænsen på {{limit}} {{unit}}. Grænsen er anslået ud fra dine egne målinger før ({{points}} målepunkter med denne).",
-      "notUnchanged": "Denne test regnes ikke som uændret: {{amount}} {{unit}} ændring.",
+      "notUnchanged": "Der kan påvises en ændring i denne test: {{amount}} {{unit}}.",
       "noDiscipline": "Der er ikke valgt nogen disciplin, derfor findes der ingen liste over manglende tests.",
       "coverage": "{{measured}} af {{total}} tests i disciplinen er målt.",
       "missingTest": "Mangler: {{name}}",
@@ -6444,10 +6460,10 @@
     "notMeasured": "ikke målt",
     "unnamed": "Øvelse uden navn",
     "change": {
-      "higher": "højere end det forrige sammenlignelige sæt: +{{pct}} % (påviselig fra {{min}} %)",
-      "lower": "lavere end det forrige sammenlignelige sæt: −{{pct}} % (påviselig fra {{min}} %)",
-      "within_noise": "som det forrige sammenlignelige sæt – inden for målefejlen (påviselig fra {{min}} %)",
-      "unknown_error": "En ændring kan først vurderes fra fem sammenlignelige sæt"
+      "higher": "højere end på den forrige måledag: +{{pct}} % (påviselig fra {{min}} %)",
+      "lower": "lavere end på den forrige måledag: −{{pct}} % (påviselig fra {{min}} %)",
+      "within_noise": "ingen påviselig forskel fra den forrige måledag (påviselig fra {{min}} %)",
+      "unknown_error": "En ændring kan først vurderes fra fem dage med sammenlignelige sæt"
     }
   },
   "calib": {
@@ -6542,7 +6558,6 @@
     "suitability": "Egnethed",
     "abort": "Hvornår du skal stoppe",
     "context": "Sammenligning",
-    "notStored": "ikke angivet",
     "suitabilityNote": "KYDON vurderer ikke, om testen er egnet for dig. Generel bemærkning, ikke lægelig rådgivning.",
     "compare": "Kan sammenlignes med: {{groups}}",
     "selfNoReference": "Kun sammenligning med dig selv: der er ingen sammenligningsgruppe for denne test.",
@@ -6564,7 +6579,49 @@
     "warningSigns": "KYDON-regel, ikke videnskabeligt efterprøvet: Stop straks ved brystsmerter, usædvanlig åndenød, hjertebanken eller følelse af at besvime. Ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager.",
     "groupWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Den, der har feber, infektion eller gener, laver ikke maksimaltest i dag. Ved hjertesygdom, graviditet eller lægeligt sportsforbud skal man først tale med en læge. Stop straks ved brystsmerter, åndenød, hjertebanken, svimmelhed eller smerter; ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager.",
     "abortNoHealth": "Skriv ikke helbredsoplysninger, for eksempel symptomer eller diagnoser.",
-    "notToday": "KYDON-regel, ikke videnskabeligt efterprøvet: Test ikke med feber eller infektion. Ved hjertesygdom, under graviditet eller hvis en læge har forbudt dig at dyrke sport, skal du først tale med en læge."
+    "notToday": "KYDON-regel, ikke videnskabeligt efterprøvet: Test ikke med feber eller infektion. Ved hjertesygdom, under graviditet eller hvis en læge har forbudt dig at dyrke sport, skal du først tale med en læge.",
+    "time": {
+      "about": "ca. {{time}}",
+      "atLeast": "mindst {{time}}",
+      "noWarmup": "Opvarmning ikke medregnet: vejledningen nævner ingen.",
+      "upTo": "op til {{time}}",
+      "part": {
+        "warmup": "opvarmning {{time}}",
+        "ease": "roligt før start {{time}}",
+        "test": "test {{time}}",
+        "pause": "pauser i testen {{time}}",
+        "after": "eftermåling {{time}}"
+      },
+      "own": {
+        "distance": "din tid over distancen",
+        "workout": "din tid for hele gennemløbet",
+        "hold": "så længe du holder positionen",
+        "holdSides": "så længe du holder positionen, pr. side",
+        "reps": "ét sæt, til der ikke længere lykkes en ren gentagelse",
+        "repsSides": "ét sæt pr. side, til der ikke længere lykkes en ren gentagelse",
+        "stages": "trin, indtil du stopper",
+        "stageRow": "så mange trin, som testen kræver for dig",
+        "rounds": "runderne og pauserne fra din konkurrence"
+      },
+      "extra": {
+        "warmup": "opvarmning",
+        "tries": "selve forsøgene",
+        "rest": "restitution imellem",
+        "load": "belastningen inden"
+      },
+      "note": "Angivet af KYDON, beregnet ud fra testens vejledning. Opstilling er ikke medregnet."
+    },
+    "fit": {
+      "sports": "Beregnet til: {{sports}}",
+      "experienced": "Kun for erfarne, med sikker teknik og sikring.",
+      "teamSport": "Stammer fra holdsport.",
+      "lab": "Kræver udstyr eller personale, som normalt kun findes på et institut.",
+      "submaximal": "Går ifølge vejledningen ikke til din grænse.",
+      "raceWeek": "Ikke i ugen før en konkurrence.",
+      "otherMax": "Ikke samme dag som andre maksimaltests.",
+      "otherEndurance": "Ikke samme dag som andre udholdenhedstests.",
+      "hardOrHot": "Ikke efter hårde træningspas og ikke i varme."
+    }
   },
   "retest": {
     "title": "Planlæg gentest",
@@ -6683,6 +6740,21 @@
     "action": "Pauser og anstrengelsesmål kan også mangle. Årsagen var en tidligere fejl ved lagring. Intet er slettet. Opret planen igen fra biblioteket."
   },
   "development": {
+    "confirmation": {
+      "pending": "Indtil videre viser kun denne ene måling det. Den næste på en anden dag viser, om den støtter forskellen.",
+      "confirmed": "Også den næste måling ligger i sig selv uden for dit sædvanlige udsving, i samme retning. Det peger på en ændring, men beviser den ikke.",
+      "not_confirmed": "Den næste måling ligger ikke i sig selv uden for dit sædvanlige udsving i samme retning.",
+      "seeDirection": "Hele måleseriens retning siger mere."
+    },
+    "detection": {
+      "title": "Hvad opdager udviklingen, og hvad ikke?",
+      "body": "Hvis din værdi ændrer sig varigt med det dobbelte af din typiske afvigelse fra dag til dag, viser udviklingen det efter seks målinger mere i omkring tre ud af fire tilfælde. Det forudsætter otte målinger før ændringen. Mindre ændringer bliver ofte ikke opdaget."
+    },
+    "previousConfirmation": {
+      "confirmed": "Målingen før lå uden for dit sædvanlige udsving. Denne måling ligger også tydeligt på samme side. Det peger på en ændring, men beviser den ikke.",
+      "not_confirmed": "Målingen før lå uden for dit sædvanlige udsving, denne gør det ikke i sig selv i samme retning."
+    },
+    "deviceMissing": "Udstyr ikke angivet. Et skift af udstyr ville her ligne en ændring. Angiv udstyret ved de næste målinger.",
     "literatureMissing": "Der findes en offentliggjort målefejl for denne test. Den gælder endnu ikke her, fordi disse oplysninger mangler: {{list}}. Når der er nok af dine egne målinger, tæller din egen variation.",
     "literatureGap": {
       "method": "målemetode",
@@ -6753,7 +6825,8 @@
       "too_few_one": "Om det er mere end dagsform, er åbent. Efter {{count}} måling mere kan det anslås.",
       "too_few_other": "Om det er mere end dagsform, er åbent. Efter {{count}} målinger mere kan det anslås.",
       "same_day": "Flere målinger er fra samme dag. De viser ikke, hvor meget dine værdier svinger fra dag til dag.",
-      "equipment": "Udstyret er et andet end før. Forskellen kan skyldes udstyret.",
+      "equipment": "Udstyret er et andet end før eller kun angivet ved den ene måling. Forskellen kan skyldes udstyret.",
+      "attempts": "Antallet af forsøg er et andet end før. Flere forsøg giver ofte en bedre bedste værdi, også uden fremgang.",
       "no_scatter": "Indtil nu har værdien altid været den samme. Det viser ikke, hvor meget dine værdier svinger."
     },
     "bestNote": "Kun afstanden, ingen vurdering: ved siden af en rekord ser selv en normal måling svagere ud.",
@@ -7021,7 +7094,7 @@
     "development": "Udvikling",
     "improved": "Forbedret",
     "declined": "Forringet",
-    "stable": "Stabil",
+    "stable": "Ingen klar ændring",
     "insufficient": "For få målinger endnu",
     "first": "Første",
     "latest": "Seneste",
@@ -7085,7 +7158,9 @@
     "efficiency_gain": "{{change}} mere ydelse ved {{rpeDelta}} point lavere oplevet anstrengelse",
     "threshold": "En ændring nævnes først, når den er større end din egen sædvanlige variation i testen. Det kræver mindst fem sammenlignelige målinger. Denne tærskel er appens eget valg.",
     "regressionTitle": "Største tilbagegang",
-    "regressionNeutral": "En tilbagegang nævnes her på samme måde som en fremgang. Den kan have mange årsager — dagsform, sygdom, en træningsblok med et andet fokus."
+    "regressionNeutral": "En tilbagegang nævnes her på samme måde som en fremgang. Den kan have mange årsager — dagsform, sygdom, en træningsblok med et andet fokus.",
+    "regressionCompared_one": "Sammenlignet: den seneste måling fra {{count}} test.",
+    "regressionCompared_other": "Sammenlignet: den seneste måling fra hver af {{count}} tests."
   },
   "analysisHome": {
     "eyebrow": "Analyse",
@@ -7212,7 +7287,7 @@
       "missionA": "Diagnostik for enhver",
       "missionB": "ambition",
       "systemNote": "Målesystemer til moderne atleter.",
-      "missionBody": "Vi omsætter rå målinger til klare profiler — fra testprotokol over præstationsprofil til langsigtet udvikling. Vi påstår ikke, hvad der ikke kan vises: uden en dokumenteret reference er der ingen percentil, og under din egen typiske målefejl er der ingen ændring."
+      "missionBody": "Vi omsætter rå målinger til klare profiler — fra testprotokol over præstationsprofil til langsigtet udvikling. Vi påstår ikke, hvad der ikke kan vises: uden en dokumenteret reference er der ingen percentil, og under din egen typiske målefejl kan ingen ændring påvises."
     },
     "legalTerms": "Brugsbetingelser",
     "legalPrivacy": "Privatlivspolitik",
