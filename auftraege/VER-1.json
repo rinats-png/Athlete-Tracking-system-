@@ -3,7 +3,7 @@
  "prio": 1,
  "schreibt": [],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "VER-1",
  "titel": "Rückgang nicht mehr verneinen (b-veraenderung-lagen 7d0e4b9c): unabhängige Prüfung",
  "wer": "Regression",
@@ -13,9 +13,9 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:56Z",
  "seit": "2026-12-23T16:56Z",
- "aktiv": "2026-12-23T17:06Z",
+ "aktiv": "2026-12-23T17:08Z",
  "verdichtungen": 36,
- "ergebnis": "M1 behoben in 8c4d476f6, Nachprüfung",
+ "ergebnis": "M1 behoben, Nein wegen M2 (belegter Rückgang verschwiegen), Stand 8c4d476f",
  "gleich": 0,
  "commit": "8c4d476f"
 }
