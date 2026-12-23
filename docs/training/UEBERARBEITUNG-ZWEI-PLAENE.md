@@ -38,6 +38,15 @@ Die Wochen 6 und 8 liegen weiter ausserhalb; ihre Dosis entscheidet eine Fachper
 
 Ausserhalb dieser zwei Pläne: `PLN_RUN5K_PERF_8W` setzt in der Taperwoche Intervalle mit RPE 9. `auditDeload` liest RPE nur an Kraftübungen; `maxRpeInWeek` (`src/domain/planLoad.ts`) liest auch den Text. Nicht geändert.
 
+### Nachtrag: Gegenprüfung von 34f58300 (`cloud/s-wissenschaft-3`, 5cef2ff5, KI-Prüfung)
+
+Urteil: Fassung 2.1 übernehmen, solange die Sperre bleibt; Sperre nicht aufheben (beide Pläne).
+
+- Die Summe verdeckt das Kreuzheben. Woche 7 gegen das Mittel der Wochen 3–5: Kniebeuge und Bank je −53 %, **Kreuzheben −88 %**, Summe −62 %.
+- Der Bezug «Wochen 4–6» ist zu günstig, weil Woche 6 selbst um 76 % gesenkt ist. Massgeblicher sind die Wochen 3–5.
+- Berichtigt: Montag Woche 7 ohne «Singles»; Block 1 nennt 82,5 % statt 85 %; Titel der Wochen 4 und 8 ohne «Schwelle»; Kennzeichen am Plan nicht mehr stärker als an der Regel (Peaking TS2, TS25 → RELATED, TS5 → GENERAL; HYROX H1, H2 → RELATED).
+- **Nicht geändert, Fachperson:** «sonst zweite Taperwoche» in der Entscheidungsregel der Woche 8 ist dort nicht mehr möglich; was stattdessen gilt, braucht eine Quelle. `MR_TS25` verlangt Priming nur nach individueller Erprobung; keiner der Pläne sieht sie vor.
+
 ## HYROX Performance
 
 Massstab ist das Versprechen des Plans (−40 %, keine Intervalle über RPE 6) und `MR_TS5` (50–70 % Umfang, RPE ≤ 6). `MR_TS5` hat nur das interne Gesamtdokument als Quelle, **keine Studie**.
@@ -52,6 +61,6 @@ Massstab ist das Versprechen des Plans (−40 %, keine Intervalle über RPE 6) u
 Woche 12: Donnerstag (48 h vor dem Test) Priming 2×2 bei 60 % statt Ergometer-Schwelle. `MR_TS25` hat ebenfalls **keine Studie**. `TS22` («polarisiert») ist an diesem Plan gestrichen: Die Einheit ist Schwellenarbeit.
 
 Offen für die Fachprüfung:
-- Dienstag bis Donnerstag sind drei harte Tage in Folge; der Plan führt den Deckel «höchstens 2 harte Einheiten je 72 h».
+- Wochen 9–11: Montag bis Donnerstag sind vier harte Tage in Folge (RPE 8, 8–9, bis 8, 7–8), Samstag wieder 8; in den Wochen 5–7 Montag bis Mittwoch ab RPE 8. Der Plan führt den Deckel «höchstens 2 harte Einheiten je 72 h».
 - Wochen 9–11: Intervalle bei RPE 8–9, die Planregel nennt «RPE-Deckel 8 ausser Taper» (bei der Kniebeuge).
 - Die Höhe der Senkung je Übung ist eine Festlegung von KYDON innerhalb der Spanne.

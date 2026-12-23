@@ -50,3 +50,30 @@ test('HYROX: Woche 12 Erhaltung mit Priming 48 h vor dem Test; kein «polarisier
 test('beide Pläne bleiben bis zur Fachprüfung zurückgehalten', () => {
   expect(['PLN_PL_PEAK_8W', 'PLN_HYROX_PERF_12W'].map(withheldReason)).toEqual(['peaking', 'hyroxDeload'])
 })
+
+// Gegenprüfung Wissenschaft 3 (5cef2ff5): Text und Kennzeichen sagen nicht mehr, als Einheit und Regel hergeben.
+const seedIndex = () => JSON.parse(readFileSync(new URL('../src/data/library/programIndex.json', import.meta.url), 'utf8'))
+const planHead = (id: string) => seedIndex().plans.find((p: { plan_id: string }) => p.plan_id === id)
+
+test('Kennzeichen am Plan ist nie stärker als an der Regel', () => {
+  const rank: Record<string, number> = { DIRECT: 3, RELATED: 2, GENERAL: 1 }
+  const rules: { method_id: string; evidence_default: string }[] = seedIndex().methodRules
+  for (const id of ['PLN_PL_PEAK_8W', 'PLN_HYROX_PERF_12W']) {
+    for (const [method, label] of Object.entries(planHead(id).evidence as Record<string, string>)) {
+      const rule = rules.find((r) => r.method_id === method)!
+      expect(rank[label], `${id} ${method}`).toBeLessThanOrEqual(rank[rule.evidence_default])
+    }
+  }
+})
+
+test('Powerlifting: Blocktext nennt die erreichte Last, Woche 7 spricht nicht von Singles bei 2er-Sätzen', () => {
+  const weeks = weeksOf('PLN_PL_PEAK_8W')
+  const top = Math.max(...weeks.slice(0, 3).flatMap((w) => w.sessions.flatMap((s) => s.items.flatMap((i) => (i.kind === 'exercise' ? [percent1Rm(i.intensity) ?? 0] : [])))))
+  expect(planHead('PLN_PL_PEAK_8W').blocks[0].focus).toContain(`→${String(top).replace('.', ',')} %`)
+  for (const s of weeks[6].sessions) for (const i of s.items) if (i.kind === 'exercise' && i.reps !== '1') expect(i.notes, s.day).not.toContain('Singles')
+})
+
+test('HYROX: in den Entlastungswochen heisst keine Einheit «Schwelle»', () => {
+  const weeks = weeksOf('PLN_HYROX_PERF_12W')
+  for (const w of [4, 8, 12]) expect(weeks[w - 1].sessions.map((s) => s.name).filter((n) => /Schwelle/.test(n)), `W${w}`).toEqual([])
+})
