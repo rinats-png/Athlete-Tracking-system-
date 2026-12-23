@@ -8,8 +8,11 @@ export interface HealthTable {
   /** Kennungen aller nicht gelöschten Zeilen eines Athleten, gleich wie alt. */
   liveIds: (athleteId: string) => Promise<string[] | null>
   payloads: (athleteId: string, ids: string[]) => Promise<{ id: string; payload: string }[] | null>
-  /** Zeile als gelöscht vermerken und ihren Inhalt ersetzen. */
-  bury: (athleteId: string, id: string, payload: string) => Promise<boolean>
+  /**
+   * Zeile als gelöscht vermerken und ihren Inhalt ersetzen. `seenOnly`: nur in der Fassung, die dieses Gerät gelesen
+   * hat. Wer löscht, meint, was er vor sich hatte; ein Widerruf trifft jede.
+   */
+  bury: (athleteId: string, id: string, payload: string, seenOnly: boolean) => Promise<boolean>
   /** Die Löschung galt einer anderen Fassung dieser Zeile (`supabase/healthRun.ts`). Ein Widerruf trifft jede. */
   spared?: (id: string) => boolean
 }
@@ -37,9 +40,9 @@ export async function purgeWithdrawn(athlete: StoredAthlete, key: HealthKeys, ta
   const mine = new Set(await Promise.all(healthRecords(athlete).map((r) => opaqueId(key, r.entryId))))
   const gone = live.filter((id) => !mine.has(id))
   let buried = 0
-  const bury = async (id: string, entryId: string) => {
+  const bury = async (id: string, entryId: string, seenOnly: boolean) => {
     const empty = await encryptJson(key, { e: entryId, d: null })
-    if (!empty || !(await table.bury(athlete.id, id, empty))) return false
+    if (!empty || !(await table.bury(athlete.id, id, empty, seenOnly))) return false
     buried += 1
     return true
   }
@@ -48,7 +51,7 @@ export async function purgeWithdrawn(athlete: StoredAthlete, key: HealthKeys, ta
     const id = await opaqueId(key, entryId)
     if (id && !table.spared?.(id)) marked.set(id, entryId)
   }
-  for (const id of gone) if (marked.has(id) && !(await bury(id, marked.get(id)!))) return null
+  for (const id of gone) if (marked.has(id) && !(await bury(id, marked.get(id)!, true))) return null
   // Was sonst noch da ist, kann von einem anderen Gerät stammen: erst öffnen, dann entscheiden.
   const unknown = withdrawn ? gone.filter((id) => !marked.has(id)) : []
   for (let i = 0; i < unknown.length; i += PAGE) {
@@ -57,7 +60,7 @@ export async function purgeWithdrawn(athlete: StoredAthlete, key: HealthKeys, ta
     for (const row of rows) {
       const { e, d } = ((await decryptJson(key, row.payload)) ?? {}) as { e?: unknown; d?: unknown }
       if (typeof e !== 'string' || recordStanding(athlete.health, e, d) !== 'ended') continue
-      if (!(await bury(row.id, e))) return null
+      if (!(await bury(row.id, e, false))) return null
     }
   }
   return buried

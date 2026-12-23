@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import { downloadFile } from '@/lib/export/csv'
+import { isVersionCopy } from '@/lib/health/bothVersions'
+import { dayOf, healthRecords } from '@/lib/health/sync'
 import { exportData } from '@/lib/store/localStore'
 import { dropUnsent, onUnsentChange, readUnsent, unsentData, type UnsentCopy } from '@/lib/store/unsent'
 
@@ -18,6 +20,17 @@ export function UnsentCopies() {
   const [asking, setAsking] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
   useEffect(() => onUnsentChange(() => setCopies(readUnsent())), [])
+  // Der Tag steht nur im Inhalt der Sicherung: mit einem Widerruf geht er mit.
+  const [days, setDays] = useState<Record<string, string[]>>({})
+  useEffect(() => {
+    let gone = false
+    void Promise.all(copies.filter(isVersionCopy).map(async (c) => [c.at, [...new Set((await unsentData(c.at))?.athletes.flatMap(healthRecords).map((r) => dayOf(r.data)).filter(Boolean) ?? [])].sort()] as const)).then((found) => {
+      if (!gone) setDays(Object.fromEntries(found))
+    })
+    return () => {
+      gone = true
+    }
+  }, [copies])
 
   const save = async (c: UnsentCopy) => {
     const data = await unsentData(c.at)
@@ -30,7 +43,9 @@ export function UnsentCopies() {
       <p className="text-ink-secondary">
         {c.deleted
           ? t('sync.unsentDeleted', { count: c.count, date: formatDate(c.at, locale), name: c.deleted.name || t('coach.unnamed') })
-          : t(c.kind === 'store' ? 'sync.unsentStore' : c.kind === 'entered' ? 'sync.unsentEntered' : c.kind === 'gone' ? 'sync.unsentGone' : c.owner ? 'sync.unsent' : 'sync.unsentUnknown', { count: c.count, date: formatDate(c.at, locale) })}
+          : isVersionCopy(c)
+            ? t('sync.unsentHealth', { date: formatDate(c.at, locale), days: (days[c.at] ?? []).map((day) => formatDate(day, locale)).join(', ') || '–' })
+            : t(c.kind === 'store' ? 'sync.unsentStore' : c.kind === 'entered' ? 'sync.unsentEntered' : c.kind === 'gone' ? 'sync.unsentGone' : c.owner ? 'sync.unsent' : 'sync.unsentUnknown', { count: c.count, date: formatDate(c.at, locale) })}
       </p>
       {!c.deleted && c.who && (
         <p className="font-medium" data-testid="sync-unsent-who">

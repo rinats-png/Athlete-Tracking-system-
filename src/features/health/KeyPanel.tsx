@@ -180,6 +180,7 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
               <p role="status" className="text-[12px] text-ink-secondary">
                 {t('health.key.result', { pushed: report.pushed, pulled: report.pulled })}
                 {report.unreadable > 0 ? ` · ${t('health.key.unreadable', { count: report.unreadable })}` : ''}
+                {report.kept > 0 && <span className="mt-1 block text-warning" data-testid="health-kept">{t('health.key.kept', { count: report.kept })}</span>}
               </p>
             )}
             <LostPath />

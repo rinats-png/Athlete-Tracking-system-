@@ -105,13 +105,16 @@ test('jede Art: Befund, Symptom, Zyklus, Körperbild, Supplement, Foto, Peak Wee
 })
 
 for (const order of ['zuerst das ändernde Gerät', 'zuerst das löschende Gerät']) {
-  test(`gelöscht hier, inzwischen dort geändert, ${order}: die Löschung gilt`, async () => {
+  test(`gelöscht hier, inzwischen dort geändert, ${order}: die Änderung bleibt, denn wer löschte, kannte sie nicht`, async () => {
     const { server, a, b } = await pair()
     drop(a, 'l1')
     change(b, (h) => ({ ...h, labs: h.labs.map((l) => (l.id === 'l1' ? lab('l1', 99, new Date().toISOString()) : l)) }))
     await ok(order.includes('ändernde') ? b : a)
     await ok(order.includes('ändernde') ? a : b)
-    await gone(server, a, b)
+    await ok(a)
+    await ok(b)
+    for (const g of [a, b]) expect(g.athlete('athlete-1')!.health.labs.find((l) => l.id === 'l1')?.value).toBe(99)
+    expect((await onServer(server)).get('lab:l1')).toMatchObject({ deleted: false, data: { value: 99 } })
   })
 }
 

@@ -93,7 +93,6 @@ test.describe('Gesundheitsschicht: gleichzeitige Änderungen', () => {
   }
 
   test('beide ändern denselben Eintrag: keine Fassung verschwindet still', async () => {
-    test.fail()
     const { a, b, key } = await paarG()
     // Die Uhr von B geht einen Tag vor; A ändert in Wahrheit zuletzt.
     notiz(b, 'von B', '2026-12-11T10:00:00.000Z')
@@ -103,7 +102,6 @@ test.describe('Gesundheitsschicht: gleichzeitige Änderungen', () => {
   })
 
   test('hier gelöscht, dort geändert: die Änderung verschwindet nicht still', async () => {
-    test.fail()
     const { a, b, key } = await paarG()
     notiz(b, 'von B', '2026-12-10T10:00:00.000Z')
     a.edit(ID, (x) => ({ health: { ...x.health, symptoms: [] } }))
