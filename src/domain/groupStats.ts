@@ -1,7 +1,8 @@
+import { resultDay } from '@/domain/diary'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { conditionValues, distanceNotStated, hasTransitions, incomparableReason, roundCount, statedMethod } from '@/domain/protocolMatch'
-import { variantKeyOf } from '@/domain/testVariants'
+import { variantKeyOf } from '@/domain/testVariantEntry'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { nothingExcluded, unusableReason, type Excluded } from '@/domain/resultCoverage'
 
@@ -81,7 +82,7 @@ export function groupStats(
   const test = getTest(testSlug)
   let noValue = 0
   const hits = athletes.flatMap((athlete) => {
-    const onDay = athlete.results.filter((r) => r.testSlug === testSlug && r.performedAt.slice(0, 10) === performedOn)
+    const onDay = athlete.results.filter((r) => r.testSlug === testSlug && resultDay(r.performedAt) === performedOn)
     // Ein verwendbarer Versuch geht vor einem, der nicht zählt.
     const hit = onDay.find((r) => unusableReason(r) == null) ?? onDay.find((r) => r.score != null)
     if (!hit && onDay.length > 0) noValue++

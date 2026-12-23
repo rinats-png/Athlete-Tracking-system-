@@ -38,9 +38,12 @@ export interface Amount {
  * Der Seed trägt Strecke und Zeit teils im Wiederholungsfeld (v4: 12 Fälle);
  * die Einheit entscheidet, gegen welche Grenze geprüft wird.
  */
+/** Dezimalkomma → Punkt, an jeder Stelle: «72,5–77,5» hat zwei. */
+const decimalPoint = (s: string) => s.replace(/(\d),(?=\d)/g, '$1.')
+
 export function parseAmount(raw: string | number | null | undefined): Amount | null {
   if (raw == null) return null
-  const s = String(raw).replace(',', '.').trim()
+  const s = decimalPoint(String(raw)).trim()
   const m = s.match(/^(\d+(?:\.\d+)?)\s*(?:[–-]\s*(\d+(?:\.\d+)?))?\s*(.*)$/)
   if (!m) return null
   const a = Number(m[1])
@@ -105,7 +108,7 @@ export interface DoseFinding {
 /** «70 % 1RM», «72,5 % 1RM», «Opener (≈92 % 1RM)» → 70; «60–65 %» ohne 1RM-Angabe zählt nicht. */
 export function parsePct1rm(raw: string | null | undefined): { min: number; max: number } | null {
   if (!raw || !/1\s*RM|NRM/i.test(raw) && !/rm\b/i.test(raw)) return null
-  const m = raw.replace(',', '.').match(/(\d+(?:\.\d+)?)\s*(?:[–-]\s*(\d+(?:\.\d+)?))?\s*%/)
+  const m = decimalPoint(raw).match(/(\d+(?:\.\d+)?)\s*(?:[–-]\s*(\d+(?:\.\d+)?))?\s*%/)
   if (!m) return null
   const a = Number(m[1])
   return { min: a, max: m[2] != null ? Number(m[2]) : a }
@@ -541,9 +544,11 @@ export function plannedDose(text: string | null | undefined): { reps: number | n
   const none = { reps: null, durationS: null, distanceM: null }
   // «AMRAP−2»: so viele wie möglich minus zwei. Die 2 ist keine Wiederholungszahl.
   if (n == null || !text || /amrap/i.test(text)) return none
-  if (/\d\s*min\b/i.test(text)) return { ...none, durationS: n * 60 }
-  if (/\d\s*(s|sek|sec)\b/i.test(text)) return { ...none, durationS: n }
-  if (/\d\s*m\b/i.test(text)) return { ...none, distanceM: n }
+  // Zeit und Strecke dürfen Kommazahlen sein («2,5 min»); Wiederholungen bleiben ganze Zahlen.
+  const exact = Number(decimalPoint(text).match(/\d+(\.\d+)?/)![0])
+  if (/\d\s*min\b/i.test(text)) return { ...none, durationS: Math.round(exact * 60) }
+  if (/\d\s*(s|sek|sec)\b/i.test(text)) return { ...none, durationS: exact }
+  if (/\d\s*m\b/i.test(text)) return { ...none, distanceM: exact }
   return { ...none, reps: n }
 }
 

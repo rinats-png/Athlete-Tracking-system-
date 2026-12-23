@@ -1,4 +1,3 @@
-import { DEFAULT_TEST_MAX_AGE_DAYS, TEST_MAX_AGE_DAYS } from '@/data/coachSettings'
 
 /**
  * Höchstalter einer Messung für den KYDON-Coach — einstellbar
@@ -35,8 +34,6 @@ export interface MaxAgeSettings {
 
 export type MaxAgeSource = 'test' | 'product_test' | 'default' | 'product'
 
-export const EMPTY_MAX_AGE: MaxAgeSettings = { defaultDays: null, perTest: {} }
-
 /** Ganze Tage innerhalb der Grenzen; null, wenn es keine Zahl ist. */
 export function clampMaxAge(value: unknown): number | null {
   const n = typeof value === 'string' && value.trim() !== '' ? Number(value) : value
@@ -58,35 +55,5 @@ export function cleanMaxAgeSettings(raw: unknown): MaxAgeSettings {
   return { defaultDays: clampMaxAge(r.defaultDays), perTest }
 }
 
-export function resolveMaxAge(
-  slug: string,
-  settings: MaxAgeSettings = EMPTY_MAX_AGE,
-  productPerTest: Record<string, number> = TEST_MAX_AGE_DAYS,
-): { days: number; source: MaxAgeSource } {
-  const own = clampMaxAge(settings.perTest[slug])
-  if (own != null) return { days: own, source: 'test' }
-  const product = productPerTest[slug]
-  if (product != null && Number.isFinite(product) && product > 0) return { days: product, source: 'product_test' }
-  const def = clampMaxAge(settings.defaultDays)
-  if (def != null) return { days: def, source: 'default' }
-  return { days: DEFAULT_TEST_MAX_AGE_DAYS, source: 'product' }
-}
-
-/** Standard für alle Tests, der gerade gilt. */
-export function effectiveDefault(settings: MaxAgeSettings = EMPTY_MAX_AGE): number {
-  return clampMaxAge(settings.defaultDays) ?? DEFAULT_TEST_MAX_AGE_DAYS
-}
-
-/** Standard setzen; null setzt auf den Standard des Produkts zurück. */
-export function withDefaultMaxAge(settings: MaxAgeSettings, days: unknown): MaxAgeSettings {
-  return { ...settings, defaultDays: clampMaxAge(days) }
-}
-
-/** Wert für einen Test setzen; null (oder keine Zahl) setzt ihn zurück. */
-export function withTestMaxAge(settings: MaxAgeSettings, slug: string, days: unknown): MaxAgeSettings {
-  const perTest = { ...settings.perTest }
-  const v = clampMaxAge(days)
-  if (v == null) delete perTest[slug]
-  else perTest[slug] = v
-  return { ...settings, perTest }
-}
+// Erst mit den Bildschirmen gebraucht, steht darum ausserhalb des Startpakets: `testMaxAgeEdit.ts`.
+export { EMPTY_MAX_AGE, resolveMaxAge, effectiveDefault, withDefaultMaxAge, withTestMaxAge } from './testMaxAgeEdit'

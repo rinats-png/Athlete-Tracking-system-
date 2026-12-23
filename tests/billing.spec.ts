@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { ATHLETE_PLANS, COACH_TIERS, FREE_CORE, athletePlan, coachTier, productOfPlan } from '../src/data/pricing'
+import { ATHLETE_PLANS, COACH_TIERS, FREE_CORE, athletePlan, coachTier } from '../src/data/pricing'
+import { productOfPlan } from '../src/data/pricingOffers'
 import { accessFor, activeProducts, canUse, coachGrantAfterRead, smallestPlanWith, type Entitlement } from '../src/domain/entitlement'
 import { productOf, priceEnvName, signForTest, statusOf, verifyStripeSignature } from '../supabase/functions/_shared/stripe'
 import { openGuest } from './helpers'

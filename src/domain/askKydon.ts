@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/rating'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { confidenceScore } from '@/domain/analytics'
@@ -9,7 +10,7 @@ import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { latestComparable } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { statedMethod } from '@/domain/protocolMatch'
-import { variantKeyOf } from '@/domain/testVariants'
+import { variantKeyOf } from '@/domain/testVariantEntry'
 import { isPendingAxis } from '@/data/profileAxes'
 
 /**
@@ -66,7 +67,7 @@ export interface AskInput {
 }
 
 const fact = (key: string, params: Record<string, FactValue> = {}): Fact => ({ key, params })
-const day = (iso: string) => iso.slice(0, 10)
+const day = resultDay
 
 /** Tests, zu denen es mindestens eine bewertete Messung gibt — die Auswahl für Fragen mit Test. */
 export function askableTests(results: StoredResult[]): string[] {

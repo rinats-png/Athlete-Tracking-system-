@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
-import { PROTOCOL_V1, PROTOCOL_VERSION } from '../src/data/protocolV1'
+import { PROTOCOL_VERSION } from '../src/data/protocolV1'
+import { PROTOCOL_V1 } from '../src/data/protocolTexts'
 import { getTest } from '../src/data/testCatalog'
 import { procedureFor } from '../src/data/testProcedure'
 import { resultsToCsv } from '../src/lib/export/csv'

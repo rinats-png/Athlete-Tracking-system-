@@ -16,7 +16,7 @@ import {
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import { getTest } from '../src/data/testCatalog'
 import { bestE1rmInWorkout, blockCompare, e1rm, e1rmReliable, E1RM_RELIABLE_MAX_REPS, exerciseSummary } from '../src/domain/training'
-import { REPS_RELIABLE_LIMIT } from '../src/domain/validation'
+import { REPS_RELIABLE_LIMIT } from '../src/domain/inputValidation'
 import { DETECTION_FACTOR, typicalErrorPercent } from '../src/domain/change'
 import { loadSummary } from '../src/domain/load'
 import { rmssd } from '../src/domain/hrv'

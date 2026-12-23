@@ -7,7 +7,7 @@ import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
 import { PainUnknownNote, painKnownHere } from '@/features/plan/PainUnknownNote'
 import { useLibrary } from './useLibrary'
-import { localDay } from '@/domain/diary'
+import { localDay, resultDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
 import { adviceMode } from '@/lib/adviceMode'
 import { useLockBlocks } from '@/features/plan/useLockBlocks'
@@ -103,7 +103,7 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
             <span className="label-tag">{t('adapt.history')}</span>
             <ul className="mt-1 space-y-1 text-[12px] text-ink-secondary">
               {[...block.adjustments].reverse().slice(0, 5).map((a) => (
-                <li key={a.id}>{t('adapt.historyRow', { from: a.fromVersion, to: a.toVersion, pct: a.intentPct > 0 ? `+${a.intentPct}` : a.intentPct, n: a.changes.length, date: a.at.slice(0, 10) })}</li>
+                <li key={a.id}>{t('adapt.historyRow', { from: a.fromVersion, to: a.toVersion, pct: a.intentPct > 0 ? `+${a.intentPct}` : a.intentPct, n: a.changes.length, date: resultDay(a.at) })}</li>
               ))}
             </ul>
             {canRevert(block) && (
