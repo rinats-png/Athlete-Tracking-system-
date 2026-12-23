@@ -1,0 +1,18 @@
+{
+ "art": "bau",
+ "prio": 2,
+ "schreibt": [
+  "tests/sync-zufall.spec.ts",
+  "tests/sync-verschraenkt.spec.ts"
+ ],
+ "haengtAb": [
+  "P0-S1"
+ ],
+ "status": "offen",
+ "id": "P0-F",
+ "titel": "F Zufallstests und Unterbrechungen: neue Saaten, jeder Fund als fester Fall",
+ "abnahme": "2000 neue Läufe auf dem Endstand",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:55Z"
+}
