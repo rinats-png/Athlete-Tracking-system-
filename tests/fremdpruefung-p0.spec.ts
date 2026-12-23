@@ -211,6 +211,15 @@ test('FP8 nach «Eigenen Bestand beginnen» steht ausser in der Sicherung nichts
   store.athletes[0].notes = 'MARKE-A'
   const { page } = await handOver(browser, store)
   await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('foreign-begin')).toBeVisible({ timeout: 20_000 })
+  // Zweitschriften früherer Fassungen der App: auch sie sind von A.
+  await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((r) => { const o = indexedDB.open('kydon'); o.onsuccess = () => r(o.result) })
+    const tx = db.transaction('snapshots', 'readwrite')
+    for (const key of ['current', 'current:52']) tx.objectStore('snapshots').put({ savedAt: '2026-12-01T08:00:00.000Z', data: { notes: 'MARKE-A' } }, key)
+    await new Promise<void>((r) => { tx.oncomplete = () => r() })
+    db.close()
+  })
   await page.getByTestId('foreign-begin').click()
   await expect.poll(async () => JSON.stringify(await storeOf(page))).not.toMatch(/MARKE-A/)
   await page.waitForTimeout(3_000)

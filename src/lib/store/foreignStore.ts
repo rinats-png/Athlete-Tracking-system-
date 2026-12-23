@@ -246,6 +246,26 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
     [foreignNow, openedBy],
   )
 
+  /** Den Stand einer älteren Fassung in den hiesigen einarbeiten ({@link joinOlder}) und speichern. `null`: kein Platz. */
+  const join = useCallback((mine: StoredData, theirs: StoredData): StoredData | null => {
+    const { data, other } = joinOlder(mine, theirs, new Date().toISOString())
+    const print = other && hashOf(other.athletes.map((a) => ({ ...a, createdAt: '' }))) + hashOf(other.testDays)
+    if (print && !setAsideOnce.has(print)) {
+      setAsideOnce.add(print)
+      const entry = noteCopy(other!)
+      running.current = running.current.then(loadKeep).then((m) => m.keepEntered(entry)).then(() => null, () => null)
+    }
+    if (saveData(data)) return data
+    // Kein Platz: Dann gilt der andere Stand, und was nur hier stand, wird eine Sicherung.
+    running.current = running.current
+      .then(() => Promise.all([loadKeep(), import('@/domain/unsent')]))
+      .then(([m, { entered }]) => {
+        const more = entered(theirs, mine, true)
+        return more ? m.keepEntered(noteCopy(more)) : null
+      })
+      .then(() => null, () => null)
+    return null
+  }, [])
   /**
    * Vor jedem Übernehmen: Hat ein Reiter mit älterer Fassung geschrieben, steht
    * danach der zusammengeführte Stand im Speicher ({@link joinOlder}) — sofort:
@@ -258,25 +278,8 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
     const now = readRaw()
     const theirs = now == null ? null : olderStand(now)
     if (!theirs) return raw
-    const mine = store.current
-    const { data, other } = joinOlder(mine, theirs, new Date().toISOString())
-    const print = other && hashOf(other.athletes.map((a) => ({ ...a, createdAt: '' }))) + hashOf(other.testDays)
-    if (print && !setAsideOnce.has(print)) {
-      setAsideOnce.add(print)
-      const entry = noteCopy(other!)
-      running.current = running.current.then(loadKeep).then((m) => m.keepEntered(entry)).then(() => null, () => null)
-    }
-    if (saveData(data)) return readRaw()
-    // Kein Platz: Dann gilt der andere Stand, und was nur hier stand, wird eine Sicherung.
-    running.current = running.current
-      .then(() => Promise.all([loadKeep(), import('@/domain/unsent')]))
-      .then(([m, { entered }]) => {
-        const more = entered(theirs, mine, true)
-        return more ? m.keepEntered(noteCopy(more)) : null
-      })
-      .then(() => null, () => null)
-    return raw
-  }, [mode, store, foreignNow])
+    return join(store.current, theirs) ? readRaw() : raw
+  }, [mode, store, foreignNow, join])
 
-  return { foreign, foreignNow, joinedRaw, refused, refusedGone, setRefusedGone, refuse, refusing: running }
+  return { foreign, foreignNow, join, joinedRaw, refused, refusedGone, setRefusedGone, refuse, refusing: running }
 }

@@ -111,7 +111,7 @@ test.describe('Zweitschrift auf dem Gerät', () => {
               const open = indexedDB.open('kydon')
               open.onsuccess = () => {
                 const db = open.result
-                const get = db.transaction('snapshots', 'readonly').objectStore('snapshots').get('current')
+                const get = db.transaction('snapshots', 'readonly').objectStore('snapshots').get(IDBKeyRange.bound('current:', 'current:~'))
                 get.onsuccess = () => {
                   const record = get.result as { data?: { athletes?: { profile?: { firstName?: string } }[] } }
                   resolve(record?.data?.athletes?.[0]?.profile?.firstName ?? null)

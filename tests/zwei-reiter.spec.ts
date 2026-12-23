@@ -4,6 +4,7 @@ import { openGuest } from './helpers'
 /**
  * Zwei Reiter mit verschiedenen Fassungen der App: Der ältere kennt nicht, was im neueren
  * eingetragen wurde, und schreibt seinen Arbeitsstand darüber. Beide Eingaben müssen bleiben.
+ * War der neuere schon zu: `zwei-reiter-start.spec.ts`.
  */
 const KEY = 'kydon.data.v1'
 type Lose = Record<string, any>
@@ -137,17 +138,4 @@ test('kein Platz zum Zusammenführen: was nur hier stand, liegt als Sicherung be
   }, KEY)
   await aelterSchreibt(context, alt)
   await expect.poll(async () => (await page.evaluate(() => localStorage.getItem('kydon.unsent.v1') ?? '[]')) !== '[]' && (await sicherungen(page)).includes('3000')).toBe(true)
-})
-
-test('der neuere Reiter ist zu, wenn der ältere schreibt: die Messung ist beim nächsten Start noch da', async ({ page, context }) => {
-  // Offener Rest: Niemand ist da, der zusammenführt, und der Start liest den älteren Stand als den gültigen.
-  test.fail()
-  await openGuest(page)
-  const alt = await stand(page)
-  await messen(page, 3000)
-  await page.goto('/manifest.webmanifest')
-  await aelterSchreibt(context, alt)
-  await page.goto('/')
-  await expect(page.locator('#root > *').first()).toBeVisible()
-  await expect.poll(() => strecken(page), { timeout: 3000 }).toEqual([3000])
 })

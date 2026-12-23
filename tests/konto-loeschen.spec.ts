@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { grantConsent } from '../src/domain/health'
+import { CURRENT_SCHEMA_VERSION } from '../src/lib/store/schema'
 import { stubSession } from './helpers'
 import { AT, FakeServer, TRAINER, USER, device, filledStore } from './syncServer'
 
@@ -57,6 +58,9 @@ async function open(browser: Parameters<Parameters<typeof test>[2]>[0]['browser'
   await expect(page.getByTestId('delete-account')).toBeVisible({ timeout: 20_000 })
   await idb(page, 'write', [
     ...copies.map((c) => ['snapshots', `unsent:${c.at}`, { text: `Sicherung ${c.at}` }] as const),
+    // Zweitschriften früherer Fassungen: eine nennt das Konto, eine niemanden.
+    ['snapshots', 'current:52', { savedAt: AT, data: { notes: 'QALT' }, ownership: { user: TRAINER, pool: TRAINER, lastSyncedAt: null } }],
+    ['snapshots', 'current', { savedAt: AT, data: { notes: 'QALT' } }],
     ['snapshots', 'restore:2026-12-01', { text: 'vor einer Wiederherstellung' }],
     ['healthKeys', USER, 'schluessel'],
     ['healthKeys', TRAINER, 'schluessel'],
@@ -80,6 +84,15 @@ const idb = (page: Page, what: 'write' | 'read', rows: Row[] = []) =>
     return out.sort()
   }, { what, rows: rows as [string, string, unknown][] })
 
+/** Der Inhalt aller Ablagen als Text. */
+const inhalt = (page: Page) =>
+  page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((done) => { const r = indexedDB.open('kydon'); r.onsuccess = () => done(r.result) })
+    const all = await new Promise<unknown[]>((done) => { const r = db.transaction('snapshots').objectStore('snapshots').getAll(); r.onsuccess = () => done(r.result) })
+    db.close()
+    return JSON.stringify(all)
+  })
+
 async function remove(page: Page) {
   await page.getByTestId('delete-account').click()
   const asked = await page.getByRole('alertdialog').innerText()
@@ -102,7 +115,9 @@ test('vor dem Bestand eines anderen Kontos: es geht nur, was dem gelöschten geh
   for (const key of ['kydon.auth', 'kydon.account.v1']) expect(left[key], key).toBeUndefined()
   expect(Object.entries(left).filter(([k, v]) => `${k}${v}`.includes(TRAINER)).map(([k]) => k)).toEqual([])
   const db = await idb(page, 'read')
-  expect(db).toContain('snapshots/current')
+  expect(db).toContain(`snapshots/current:${CURRENT_SCHEMA_VERSION}`)
+  expect(db).not.toContain('snapshots/current:52')
+  expect(await inhalt(page)).not.toContain('QALT')
   expect(db).toContain('snapshots/unsent:2026-12-03T08:00:00.000Z')
   expect(db).toContain(`healthKeys/${USER}`)
   expect(db).not.toContain('snapshots/unsent:2026-12-02T08:00:00.000Z')
@@ -117,7 +132,8 @@ test('der Bestand ist der eigene: er geht mit allem; die Sicherung eines anderen
   expect(Object.entries(left).filter(([k, v]) => `${k}${v}`.includes(TRAINER)).map(([k]) => k)).toEqual([])
   expect((JSON.parse(left['kydon.unsent.v1']) as { user: string }[]).map((c) => c.user)).toEqual([USER])
   for (const key of Object.keys(accountKeys(USER))) expect(left[key], key).toBeTruthy()
-  const db = (await idb(page, 'read')).filter((k) => k !== 'snapshots/current')
+  const db = (await idb(page, 'read')).filter((k) => !k.startsWith('snapshots/current'))
+  expect(await inhalt(page)).not.toContain('QALT')
   expect(db).toEqual([`healthKeys/${USER}`, 'snapshots/unsent:2026-12-03T08:00:00.000Z'])
 })
 

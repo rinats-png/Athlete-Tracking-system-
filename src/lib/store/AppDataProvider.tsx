@@ -5,7 +5,7 @@ import { isEstimatedMax } from '@/domain/protocolMatch'
 import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
 import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, dropSnapshot, isBackupFromNewerVersion, isBackupNewer, lastRestorePoint, onBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
+import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, dropSnapshot, isBackupFromNewerVersion, isBackupNewer, lastRestorePoint, onBackupNewer, ownStand, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { isUntouched } from './placeholder'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -573,7 +573,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
   const storeRef = useRef<StoredData>(stored)
   /** Der Stand beim Start; in der Demo die eben angelegten Beispieldaten. */
   const [start] = useState(stored)
-  const { foreign, foreignNow, joinedRaw, refused, refusedGone, setRefusedGone, refuse, refusing } = useForeignStore(mode, storeRef)
+  const { foreign, foreignNow, join, joinedRaw, refused, refusedGone, setRefusedGone, refuse, refusing } = useForeignStore(mode, storeRef)
   /** Wer verschwunden ist, während dieser Reiter offen war (`domain/goneAthletes.ts`). */
   const [gone, setGoneState] = useState<Gone>(() => (mode === 'demo' ? NOBODY : recallGone(stored)))
   const goneRef = useRef(gone)
@@ -772,6 +772,20 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     recovering.current = (async () => {
       if (!initial.absent && (await yieldToNewer())) return
       const newer = !initial.absent && (await isBackupNewer(startRaw))
+      // Zuletzt hat hier eine ältere Fassung geschrieben: Was diese davor gespeichert hatte, kennt sie nicht.
+      if (!initial.absent && !newer && mode !== 'demo' && initial.report.migratedFrom != null && initial.report.quarantine.length === 0) {
+        const own = await ownStand()
+        if (!own || abgebrochen || foreignNow() != null || isWriteLocked()) return
+        const theirs = latest()
+        // Keine gemeinsame Person: Dort wurde alles gelöscht und neu begonnen. Das bleibt so.
+        if (!own.athletes.some((a) => theirs.athletes.some((b) => a.id === b.id && a.createdAt === b.createdAt))) return
+        const data = join(own, theirs)
+        if (!data) return
+        lastRawRef.current = readRaw()
+        adoptData(data)
+        scheduleBackup(data)
+        return
+      }
       if (abgebrochen || (!initial.absent && !newer)) return
       const recovery = await recoverFromBackup()
       if (abgebrochen) return

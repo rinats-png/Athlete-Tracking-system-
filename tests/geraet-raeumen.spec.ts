@@ -37,7 +37,7 @@ async function open(browser: Browser, owner: string) {
     const db = await new Promise<IDBDatabase>((done) => { const r = indexedDB.open('kydon'); r.onsuccess = () => done(r.result) })
     for (const [name, key, value] of rows) await new Promise<void>((done) => { const tx = db.transaction(name, 'readwrite'); tx.objectStore(name).put(value, key); tx.oncomplete = () => done() })
     db.close()
-  }, [['snapshots', `unsent:${ANDERE}`, { text: 'QANDERE' }], ['healthKeys', TRAINER, 'QSCHLUESSEL']] as [string, string, unknown][])
+  }, [['snapshots', `unsent:${ANDERE}`, { text: 'QANDERE' }], ['snapshots', 'current:52', { savedAt: AT, data: { notes: 'QBESTAND' } }], ['healthKeys', TRAINER, 'QSCHLUESSEL']] as [string, string, unknown][])
   return { page, context }
 }
 async function profile(page: Page) {

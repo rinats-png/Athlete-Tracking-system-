@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { grantConsent, withdrawConsent } from '../src/domain/health'
+import { CURRENT_SCHEMA_VERSION } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { FakeServer, TRAINER, USER, device } from './syncServer'
 import { person, storeOf } from './syncKern'
@@ -38,6 +39,8 @@ async function putCopies(page: Page) {
     await new Promise<void>((done) => {
       const tx = db.transaction('snapshots', 'readwrite')
       tx.objectStore('snapshots').put({ at, before: older, applied: [] }, `restore:${at}`)
+      // Zweitschriften früherer Fassungen bleiben liegen; auch sie sind Kopien.
+      for (const key of ['current', 'current:52']) tx.objectStore('snapshots').put({ savedAt: at, data: older }, key)
       for (const c of copies) tx.objectStore('snapshots').put(older, `unsent:${c.at}`)
       tx.oncomplete = () => done()
     })
@@ -70,6 +73,8 @@ const where = (page: Page) =>
 const EVERYTHING = ['N-L-athlete-1', 'N-L-b2', 'N-S-athlete-1', 'N-S-b2']
 const LEFT = ['N-L-b2', 'N-S-athlete-1', 'N-S-b2']
 const cleared = {
+  current: LEFT,
+  'current:52': LEFT,
   [`restore:${AT}`]: LEFT,
   'unsent:2026-12-02T08:00:00.000Z': LEFT,
   'unsent:2026-12-03T08:00:00.000Z': LEFT,
@@ -83,7 +88,7 @@ test('Laborwerte widerrufen: sie fehlen danach in jeder Kopie, Symptome und eine
   expect((await where(page))[`restore:${AT}`], 'vorher').toEqual(EVERYTHING)
   await page.getByRole('button', { name: 'Widerrufen', exact: true }).first().click()
   await page.getByRole('button', { name: 'Widerrufen und löschen' }).click()
-  await expect.poll(() => where(page), { timeout: 15_000 }).toMatchObject({ ...cleared, current: ['N-S-athlete-1'] })
+  await expect.poll(() => where(page), { timeout: 15_000 }).toMatchObject({ ...cleared, [`current:${CURRENT_SCHEMA_VERSION}`]: ['N-S-athlete-1'] })
   // Die Liste der Sicherungen bleibt: weg ist nur, was widerrufen wurde.
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.unsent.v1')!).length)).toBe(2)
 })

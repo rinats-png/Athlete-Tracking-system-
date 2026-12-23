@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
-import { emptyData } from '../src/lib/store/schema'
+import { CURRENT_SCHEMA_VERSION, emptyData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { DELETIONS_KEEP, markDeletions, packMarks, type DeletionMark } from '../src/domain/syncRecords'
 import { stubSession } from './helpers'
@@ -115,19 +115,19 @@ async function evict(page: Page) {
 interface BackupShape { savedAt: string; data: StoredData; ownership?: { user: string | null; pool: string | null; lastSyncedAt: string | null } }
 
 /** Die laufende Zweitschrift lesen oder — mit `record` — ersetzen. */
-const backup = (page: Page, record: BackupShape | null): Promise<BackupShape | null> =>
-  page.evaluate((record) => new Promise<BackupShape | null>((resolve, reject) => {
+const backup = (page: Page, record: BackupShape | null, schluessel = `current:${CURRENT_SCHEMA_VERSION}`): Promise<BackupShape | null> =>
+  page.evaluate(([record, schluessel]) => new Promise<BackupShape | null>((resolve, reject) => {
     const open = indexedDB.open('kydon', 2)
     open.onupgradeneeded = () => { for (const n of ['snapshots', 'healthKeys']) if (!open.result.objectStoreNames.contains(n)) open.result.createObjectStore(n) }
     open.onerror = () => reject(open.error)
     open.onsuccess = () => {
       const tx = open.result.transaction('snapshots', 'readwrite')
       const store = tx.objectStore('snapshots')
-      if (record) store.put(record, 'current')
-      const value = store.get('current')
+      if (record) store.put(record, schluessel)
+      const value = store.get(schluessel)
       tx.oncomplete = () => { open.result.close(); resolve((value.result as BackupShape | undefined) ?? null) }
     }
-  }), record)
+  }), [record, schluessel] as const)
 const putBackup = (page: Page, record: BackupShape) => backup(page, record)
 const readBackup = (page: Page) => backup(page, null)
 
@@ -303,7 +303,7 @@ test.describe('Mitten im Abgleich geleert', () => {
     expect.soft(left).not.toContain('Bea')
     expect.soft(left).not.toContain('Einheit')
     expect.soft(await first.evaluate(() => [localStorage.getItem('kydon.sync.base.v1'), localStorage.getItem('kydon.sync.user')])).toEqual([null, null])
-    expect(JSON.stringify(await snapshot(first, 'current')) ?? '', 'auch nicht in der Zweitschrift').not.toContain('Bea')
+    expect(JSON.stringify(await snapshot(first, `current:${CURRENT_SCHEMA_VERSION}`)) ?? '', 'auch nicht in der Zweitschrift').not.toContain('Bea')
     expect(live(server)).toEqual(['b-w1', 'w1', 'w2', 'w9'])
   })
 
@@ -663,8 +663,8 @@ test.describe('Der Browser hat den Gerätespeicher geräumt', () => {
     server.pools = ownPools()
     const { page } = await device(browser, server, emptyData(), {}, TRAINER)
     await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
-    // Wie sie Fassungen vor der Besitzermarke ablegten.
-    await putBackup(page, { savedAt: '2026-12-20T10:00:00.000Z', data: twoAthletes() })
+    // Wie sie Fassungen vor der Besitzermarke ablegten: unter dem alten Schlüssel.
+    await backup(page, { savedAt: '2026-12-20T10:00:00.000Z', data: twoAthletes() }, 'current')
     await page.evaluate(() => localStorage.removeItem('kydon.data.v1'))
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await page.waitForTimeout(8_000)
