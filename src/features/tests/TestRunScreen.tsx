@@ -670,7 +670,7 @@ function TestRun() {
 
             <ContextFields
               value={measurementContext}
-              deviceError={deviceIssue && (touched || showDevice > 0) ? t(deviceIssue.messageKey) : undefined}
+              deviceError={deviceIssue && (touched || showDevice > 0) ? 'messgeraet-fehler' : undefined}
               jump={showDevice}
               onChange={(patch) => setMeasurementContext((c) => ({ ...c, ...patch }))}
             />
@@ -725,7 +725,7 @@ function TestRun() {
               </p>
             )}
             {blocked && !saved && deviceIssue && (
-              <button type="button" className="min-h-11 w-full text-center text-[12px] text-critical underline underline-offset-2" onClick={() => setShowDevice((n) => n + 1)}>
+              <button type="button" id="messgeraet-fehler" className="min-h-11 w-full text-center text-[12px] text-critical underline underline-offset-2" onClick={() => setShowDevice((n) => n + 1)}>
                 {t(deviceIssue.messageKey)}
               </button>
             )}

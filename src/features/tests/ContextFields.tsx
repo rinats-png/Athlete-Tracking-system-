@@ -23,7 +23,8 @@ export function ContextFields({
 }: {
   value: Partial<ValidatedContext>
   onChange: (patch: Partial<ValidatedContext>) => void
-  /** Bei diesem Test ist das Gerät Pflicht und fehlt: Bereich offen, Feld markiert. */
+  /** Bei diesem Test ist das Gerät Pflicht und fehlt: Bereich offen, Feld markiert.
+   *  Der Wert ist die Kennung der Meldung, die schon dasteht (nicht zweimal sagen). */
   deviceError?: string
   /** Zählt hoch, wenn zum Feld gesprungen werden soll. */
   jump?: number
@@ -111,14 +112,13 @@ export function ContextFields({
               id="messgeraet"
               type="text"
               aria-invalid={deviceError ? true : undefined}
-              aria-describedby={deviceError ? 'messgeraet-fehler' : undefined}
+              aria-describedby={deviceError}
               value={value.equipment ?? ''}
               maxLength={80}
               placeholder={t('context.equipmentPlaceholder')}
               onChange={(e) => onChange({ equipment: e.target.value })}
               className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
-            {deviceError && <span id="messgeraet-fehler" className="mt-1 block text-[11px] text-critical">{deviceError}</span>}
           </label>
 
           <label className="block">
