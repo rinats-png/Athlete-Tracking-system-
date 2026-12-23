@@ -81,6 +81,8 @@ Der Preis: Bei vielen Tests löst ein einzelner Rückgang den Hinweis seltener a
 
 Der Faktor bei S-6 (1,96 bei zwei, 2,21 bei drei, 2,44 bei fünf, 2,74 bei zwölf Wiederholungen) entspricht dem einseitigen Dunnett-Vergleich und ist in Python unabhängig nachgerechnet. Er nimmt an, dass alle Wiederholungen gleich genau gemessen sind. Gespeicherte Hanteleinträge behalten ihr altes Band; neue tragen die Fassung 1.2.0.
 
+Der Seitenvergleich beim 505 urteilt ebenfalls nicht mehr, wenn das Gerät nur bei einer der Messungen angegeben ist. Auf der Startseite heisst es jetzt «lässt sich keine Veränderung nachweisen».
+
 ## Aus der Gegenprüfung noch offen (klein)
 
 - Die Wirkung einer Entscheidung im Cockpit kennt den Ableseschritt nicht: bei sehr grober Skala 7 bis 12 % Falschmeldungen.
