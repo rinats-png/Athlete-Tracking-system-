@@ -131,11 +131,13 @@ async function keepConsents(supabase: SupabaseClient, uid: string): Promise<bool
   if (key && stands == null) return false
   const metaId = key && stands ? await opaqueId(key, 'meta') : null
   if (!key || !metaId) return true
-  for (let n = 0; ; ) {
-    const { data, error: failed } = await supabase.from('health_entries').select('athlete_id, payload').eq('owner_id', uid).eq('entry_id', metaId).order('athlete_id').range(n, n + PAYLOADS - 1)
+  // Jede Seite beginnt hinter der letzten Person: nach Position gelesen fiele eine aus, wenn dazwischen eine Zeile geht.
+  for (let last: string | null = null; ; ) {
+    const query = supabase.from('health_entries').select('athlete_id, payload').eq('owner_id', uid).eq('entry_id', metaId)
+    const { data, error: failed }: { data: { athlete_id: unknown; payload: unknown }[] | null; error: unknown } = await (last == null ? query : query.gt('athlete_id', last)).order('athlete_id').limit(PAYLOADS)
     if (failed || !data) return false
     if (data.length === 0) return true
-    n += data.length
+    last = String(data[data.length - 1].athlete_id)
     for (const row of data) {
       const meta = metaOf(((await decryptJson(key, String(row.payload))) as { d?: unknown } | null)?.d)
       if (meta) remember(String(row.athlete_id), { consents: meta.consents, shares: meta.shares }, uid)
