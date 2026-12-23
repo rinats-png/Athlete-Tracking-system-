@@ -28,10 +28,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { browser: webkit, teil: ruhetag, nr: 1 }
-          - { browser: firefox, teil: ruhetag, nr: 1 }
-          - { browser: webkit, teil: regeln, nr: 1 }
-          - { browser: firefox, teil: regeln, nr: 1 }
+          - { browser: webkit, teil: bewertung, nr: 1 }
+          - { browser: firefox, teil: bewertung, nr: 1 }
+          - { browser: webkit, teil: profil, nr: 1 }
+          - { browser: firefox, teil: profil, nr: 1 }
+          - { browser: webkit, teil: basis, nr: 1 }
+          - { browser: firefox, teil: basis, nr: 1 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,7 +78,11 @@ jobs:
             profil)
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181 KYDON_ACHSENBAU=1
-              lauf 30m tests/abnahme-profil-p9.spec.ts -g 'Ohne Netz' --repeat-each=5 --workers=1 ;;
+              lauf 45m tests/abnahme-profil-p9.spec.ts --workers=1 ;;
+            basis)
+              node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
+              export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
+              lauf 45m tests/abnahme-gruppengroesse.spec.ts --workers=1 ;;
             ruhetag)
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
