@@ -1,4 +1,8 @@
 {
+  "variants": {"squatExercise": {"1": "Knebøy bak (vektstang)", "2": "Frontbøy", "3": "Gobletbøy", "4": "Annen knebøy"}},
+  "fields": {
+    "squatExercise": "Knebøyvariant"
+  },
   "exclusion": {
     "used_one": "Av {{count}} verdi",
     "used_other": "Av {{count}} verdier",
@@ -4912,6 +4916,7 @@
       "flip": "Bytt kamera",
       "stats": "{{fps}} gjenkjenninger/s · {{ms}} ms",
       "quality": {
+    "exerciseUnknown": "Knebøy- eller pressøvelse ikke oppgitt eller «annen»: summen sammenlignes ikke med noe.",
         "title": "Bilde",
         "hint": "Merk",
         "over": "For lyst – ikke film mot lyset",

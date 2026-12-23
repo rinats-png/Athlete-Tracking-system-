@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { getTest } from '../src/data/testCatalog'
 import { eurReadout, eurMethodMissing } from '../src/domain/combinedMetrics'
 import { cohortContribution } from '../src/domain/communityCohort'
 import { protocolSpecFor } from '../src/data/protocolV1'
 import { formulaFor } from '../src/domain/formulaRegistry'
+import { incomparableReason, sameProtocol } from '../src/domain/protocolMatch'
 import { taperProjection, type DailySeries } from '../src/domain/runMetrics'
 import type { StoredResult } from '../src/lib/store/localStore'
 
@@ -48,6 +50,20 @@ test('Texte: Startwert, Messfehler, Blockvergleich und Laufbereiche', () => {
     const texts = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8')).formulaText
     for (const k of ['run_form_banister', 'typical_error_percent', 'cs_intensity_domains', 'run_taper_projection']) expect(texts[k].note, `${lang} ${k}`).toBeTruthy()
     if (lang !== 'de') expect(texts.cs_intensity_domains.note, lang).not.toBe(note('cs_intensity_domains'))
+  }
+})
+
+test('10RM: die Summe wird nur bei gleichem, benanntem Übungspaar verglichen', () => {
+  const zehn = (values: Record<string, number>) => res('strength_10rm', { squat10RmKg: 100, press10RmKg: 60, total10RmKg: 160, ...values })
+  expect(getTest('strength_10rm')!.fields.find((f) => f.key === 'squatExercise')?.choices).toEqual([1, 2, 3, 4])
+  const benannt = { squatExercise: 1, pressExercise: 1 }
+  expect(incomparableReason(zehn(benannt))).toBeNull()
+  expect(sameProtocol(zehn(benannt), zehn(benannt))).toBe(true)
+  expect(sameProtocol(zehn(benannt), zehn({ squatExercise: 2, pressExercise: 1 }))).toBe(false)
+  // Alte Messungen und «andere»: unbekannt, also auch untereinander kein Vergleich.
+  for (const values of [{ pressExercise: 1 }, {}, { squatExercise: 4, pressExercise: 1 }, { squatExercise: 1, pressExercise: 2 }] as Record<string, number>[]) {
+    expect(incomparableReason(zehn(values))).toBe('quality.exerciseUnknown')
+    expect(sameProtocol(zehn(values), zehn(values))).toBe(false)
   }
 })
 

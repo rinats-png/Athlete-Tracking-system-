@@ -1,4 +1,8 @@
 {
+  "variants": {"squatExercise": {"1": "Back squat (halterstang)", "2": "Front squat", "3": "Goblet squat", "4": "Andere squat"}},
+  "fields": {
+    "squatExercise": "Squatvariant"
+  },
   "exclusion": {
     "used_one": "Uit {{count}} waarde",
     "used_other": "Uit {{count}} waarden",
@@ -4912,6 +4916,7 @@
       "flip": "Camera wisselen",
       "stats": "{{fps}} herkenningen/s · {{ms}} ms",
       "quality": {
+    "exerciseUnknown": "Squat- of drukoefening niet opgegeven of ‘anders’: de som wordt nergens mee vergeleken.",
         "title": "Beeld",
         "hint": "Let op",
         "over": "Te licht – niet tegen het licht in filmen",

@@ -1,4 +1,8 @@
 {
+  "variants": {"squatExercise": {"1": "Back squat (barbell)", "2": "Front squat", "3": "Goblet squat", "4": "Other squat"}},
+  "fields": {
+    "squatExercise": "Squat variation"
+  },
   "exclusion": {
     "used_one": "From {{count}} value",
     "used_other": "From {{count}} values",
@@ -4912,6 +4916,7 @@
       "flip": "Switch camera",
       "stats": "{{fps}} detections/s · {{ms}} ms",
       "quality": {
+    "exerciseUnknown": "Squat or press exercise not stated or “other”: the total is not compared with anything.",
         "title": "Picture",
         "hint": "Note",
         "over": "Too bright – don’t film into the light",

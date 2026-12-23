@@ -1,4 +1,8 @@
 {
+  "variants": {"squatExercise": {"1": "Back squat (vægtstang)", "2": "Front squat", "3": "Goblet squat", "4": "Anden squat"}},
+  "fields": {
+    "squatExercise": "Squatvariant"
+  },
   "exclusion": {
     "used_one": "Ud fra {{count}} værdi",
     "used_other": "Ud fra {{count}} værdier",
@@ -4912,6 +4916,7 @@
       "flip": "Skift kamera",
       "stats": "{{fps}} genkendelser/s · {{ms}} ms",
       "quality": {
+    "exerciseUnknown": "Squat- eller pressøvelse ikke angivet eller «anden»: summen sammenlignes ikke med noget.",
         "title": "Billede",
         "hint": "Bemærk",
         "over": "For lyst – film ikke mod lyset",
