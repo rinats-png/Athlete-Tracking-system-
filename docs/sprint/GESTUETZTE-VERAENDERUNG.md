@@ -1,0 +1,58 @@
+# VER-2: Gestützte Veränderung verschwindet
+
+Stand 23.12.2026, Grundlage `cloud/b-veraenderung-lagen` 71781902a. Nur Befund, rote Fälle und Vorschlag; am Rechenweg ist nichts geändert.
+
+## Befund
+
+Cooper-Test, fünfmal rund 2700 m, dann 2200 m: Die App meldet den Rückgang und rät zur Wiederholung. Die Wiederholung ergibt 2190 m. Jetzt meldet die App «innerhalb der üblichen Schwankung». Ein Fortschritt (3200, 3210 m) verschwindet genauso.
+
+Ursache: Der neue Wert geht sofort in die Streuung und in den Vergleichswert ein. Die Bewertung erkennt die Stützung (`previousConfirmation`), aber nur die Seite des einzelnen Ergebnisses liest sie, und nur bei der direkt folgenden Messung.
+
+| Messung auf neuem Niveau | Ergebnis, Woche | Jahr, Anfangsvergleich, Ziel | Richtung der Reihe |
+|---|---|---|---|
+| 1. | gesunken | gesunken | stabil |
+| 2. | innerhalb | innerhalb | sinkend |
+| 3. | innerhalb | innerhalb | sinkend |
+| 4. bis 6. | innerhalb | gesunken | sinkend |
+
+Mit zwölf statt fünf Messungen davor bleibt der Rückgang in diesem Beispiel auch bei der zweiten sichtbar.
+
+## Betroffene Anzeigen
+
+- **Urteil der jüngsten Messung** (`changeReport`, `judgedChange`, `recentChanges`): Wochenbilanz, Montagsbrief, Wochenbericht, Heute, Leistung, Fragen an KYDON («Was hat sich verändert?», «Warum hat sich nichts verändert?»), Bedeutung am Ergebnis, Einseiter, Hinweise, Warnzeichen, Blockbericht, Trainingsschwerpunkt, Stärken und Entwicklungsmöglichkeiten.
+- **Letzte gegen erste Messung** (`judgedBetween`): Jahresrückblick und Jahreskarte, Trainernachweis, Anfangsvergleich in Analyse und Bericht, Testziel, Verlauf.
+- **Widerspruch auf einer Seite:** «Deine Entwicklung» sagt «innerhalb» und darunter «Diese Messung liegt ebenfalls deutlich auf derselben Seite».
+
+Durch Fälle belegt sind Woche, Montagsbrief, letzte Veränderungen, Jahr, Nachweis, Anfangsvergleich und Ziel. Die übrigen Stellen sind aus dem Code abgeleitet.
+
+## Vorschlag
+
+Eine zusätzliche Angabe neben dem Urteil, das Urteil selbst bleibt: **gestützte Veränderung hält an**. Sie gilt, wenn
+
+1. eine der letzten vier Messungen (je Tag eine) «besser» oder «schlechter» war und die Messung danach sie stützt (`confirmationOf` = `confirmed`), und
+2. die jüngste Messung für sich allein weiter über derselben Grenze liegt, in derselben Richtung, unter denselben Bedingungen.
+
+Sie endet, wenn die Meldung aus den letzten vier Messungen herausfällt. Dann ist das neue Niveau der eigene Massstab. Die vier ist das vorhandene Vergleichsfenster, keine neue Zahl. Anzeige: «Gesunken seit {{datum}}, weitere Messungen stützen das.» Kein «bewiesen». Für den Vergleich mit dem Anfang gilt dieselbe Angabe, sofern der Anfang vor der Meldung liegt.
+
+## Nachgerechnet
+
+Zufallszahlen, Normalverteilung, 4000 Reihen je Zeile, eigene Streuung, Messungen im Abstand von zehn Tagen. Anteil in Prozent aller Reihen.
+
+| Echte Änderung (in typischen Abweichungen) | Messungen davor | neue Messung | heute besser/schlechter | Angabe käme dazu |
+|---|---|---|---|---|
+| keine | 5 | 2. | 4,3 | 0,7 |
+| keine | 8 | 2. | 4,7 | 0,8 |
+| keine | 12 | 2. | 4,6 | 0,7 |
+| 3 | 8 | 2. | 21,1 | 29,9 |
+| 3 | 8 | 3. | 10,3 | 32,3 |
+| 5 | 8 | 1. | 94,0 | 0,0 |
+| 5 | 8 | 2. | 31,7 | 60,3 |
+| 5 | 8 | 3. | 12,3 | 75,5 |
+| 5 | 8 | 4. | 2,8 | 79,4 |
+
+Lesart: Selbst eine sehr grosse Änderung nennt die App bei der dritten Messung nur noch in 12 % der Fälle; mit der Angabe wären es rund 88 %. Ohne echte Änderung käme in weniger als 1 % der Reihen eine falsche Angabe dazu. Nicht gerechnet: allmähliche Änderungen, abhängige Messungen, Tests mit veröffentlichtem Messfehler.
+
+## Zu entscheiden
+
+- Regel wie vorgeschlagen, oder nur der zweite Messwert (`previousConfirmation`, kleiner, aber ab der dritten Messung wieder still).
+- Wer baut. `change.ts` und `performanceAssess.ts` haben viele Verwender; die Fälle in `tests/gestuetzte-veraenderung.spec.ts` sind bis dahin absichtlich rot und dürfen nicht vorher übernommen werden.

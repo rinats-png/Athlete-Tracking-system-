@@ -904,6 +904,11 @@ Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
 aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
 für Athleten (643 → 810) liessen sich so nicht nachstellen.
 
+## Gestützte Veränderung verschwindet (Zweig `cloud/b-gestuetzt`, nur Befund)
+
+- Nach einem belegten Rückgang oder Fortschritt meldet die App bei der bestätigenden Messung «innerhalb der Schwankung». Befund, Vorschlag und Zahlen: `docs/sprint/GESTUETZTE-VERAENDERUNG.md`. Entscheid liegt bei der Koordination.
+- Die Fälle in `tests/gestuetzte-veraenderung.spec.ts` sind bis dahin absichtlich rot; den Zweig vorher nicht übernehmen.
+
 ## Lagen einer Veränderung (Zweig `cloud/b-veraenderung-lagen`, 23.12.)
 
 Wochenrückblick, Montagsbrief, Wochenbericht, Jahresrückblick mit Jahreskarte und Trainernachweis verneinten einen belegten Rückgang
