@@ -113,28 +113,19 @@ async function fremdeZweitschrift(browser: Browser) {
   }, stubSession(undefined, TRAINER))
   const netz = await gekappt(context, /\/assets\/unsent-[^/]+\.js/)
   await page.goto('/', { waitUntil: 'domcontentloaded' })
-  await expect.poll(() => netz.gefragt, { timeout: 15_000 }).toBeGreaterThan(0)
-  await page.waitForTimeout(1_500)
   const abgelegt = () => page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.unsent.v1') ?? '[]') as { user: string }[]).map((c) => c.user))
-  expect(await abgelegt()).toEqual([])
   return { page, netz, abgelegt }
 }
 
-test('Fremde Zweitschrift: sie liegt als Sicherung da, sobald der Baustein ankommt', async ({ browser }) => {
+test('Fremde Zweitschrift: sie liegt sofort als Sicherung da, auch wenn kein Baustein ankommt, und geht mit «Alle Daten löschen»', async ({ browser }) => {
   const { page, netz, abgelegt } = await fremdeZweitschrift(browser)
-  netz.an()
-  await netzDa(page)
-  await expect.poll(abgelegt, { timeout: 15_000 }).toEqual([USER])
-})
-
-test('Fremde Zweitschrift: inzwischen ist alles gelöscht, dann kommt sie nicht zurück', async ({ browser }) => {
-  const { page, netz, abgelegt } = await fremdeZweitschrift(browser)
+  // Wartete sie auf den Baustein, überschriebe der Bestand des neuen Kontos sie inzwischen.
+  await expect.poll(abgelegt, { timeout: 5_000 }).toEqual([USER])
   // Ein anderes Fenster hat inzwischen einen eigenen Bestand angelegt: sonst stünde hier der Einstieg.
   await page.evaluate((newValue) => {
     localStorage.setItem('kydon.data.v1', newValue)
     window.dispatchEvent(new StorageEvent('storage', { key: 'kydon.data.v1', newValue, storageArea: localStorage }))
   }, JSON.stringify(bestand()))
-  // Das Netz ist wieder da, ohne dass der Browser es meldet.
   netz.an()
   await page.evaluate(() => { history.pushState(null, '', '/profil'); window.dispatchEvent(new PopStateEvent('popstate')) })
   await page.getByRole('button', { name: 'Alle Daten löschen' }).click()
@@ -142,6 +133,29 @@ test('Fremde Zweitschrift: inzwischen ist alles gelöscht, dann kommt sie nicht 
   await netzDa(page)
   await page.waitForTimeout(3_000)
   expect(await abgelegt()).toEqual([])
+})
+
+test('Verlassen der Seite: ein abgebrochener Baustein lädt nicht neu und zeigt keine Fehleransicht', async ({ browser }) => {
+  const { context, page } = await device(browser, new FakeServer(), bestand())
+  await ohneWorker(context)
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await abgeglichen(page)
+  // Der Bildschirm ist unterwegs, als die Seite verlassen wird; das Ziel antwortet langsam.
+  let weg = () => {}
+  const gegangen = new Promise<void>((da) => { weg = da })
+  let gefragt = 0
+  await context.route(/\/assets\/[^/]+\.js/, async (route) => { gefragt++; await gegangen; await route.abort().catch(() => undefined) })
+  await context.route('**/ziel.html', async (route) => { await new Promise((da) => setTimeout(da, 3_000)); await route.fulfill({ contentType: 'text/html', body: '<h1>Ziel</h1>' }) })
+  const seiten: string[] = []
+  page.on('request', (r) => { if (r.isNavigationRequest()) seiten.push(new URL(r.url()).pathname) })
+  await page.evaluate(() => { history.pushState(null, '', '/tagebuch'); window.dispatchEvent(new PopStateEvent('popstate')) })
+  await expect.poll(() => gefragt, { timeout: 10_000 }).toBeGreaterThan(0)
+  await page.evaluate(() => { setTimeout(() => window.location.assign('/ziel.html'), 0) })
+  await page.waitForTimeout(500)
+  weg()
+  await page.waitForTimeout(1_000)
+  await expect(page.getByRole('heading', { name: 'Ziel' })).toBeVisible({ timeout: 10_000 })
+  expect(seiten).toEqual(['/ziel.html'])
 })
 
 test('Sprache: fehlten alle Wörterbücher beim Start, kommt sie ohne Neuladen', async ({ page, context }) => {

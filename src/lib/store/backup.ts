@@ -4,6 +4,7 @@ import { readRaw, STORAGE_KEY, type StoredData } from './localStore'
 import type { AppliedEntry } from '@/domain/restore'
 import { fingerprint } from '@/domain/fingerprint'
 import { readOwnership, readSyncOwner, type Ownership } from '@/lib/supabase/syncState'
+import { storedUser } from '@/lib/supabase/session'
 
 /**
  * Zweitschrift des Bestands in IndexedDB.
@@ -56,17 +57,33 @@ export interface Clearing {
 export const CLEARING_KEY = 'kydon.clearing.v1'
 type Noted = Clearing & { id: string }
 
-function readClearings(): Noted[] {
+function readClearings(text?: string | null): Noted[] {
   try {
-    const list = JSON.parse(localStorage.getItem(CLEARING_KEY) ?? '[]') as unknown
+    const list = JSON.parse((text === undefined ? localStorage.getItem(CLEARING_KEY) : text) ?? '[]') as unknown
     return Array.isArray(list) ? (list as Noted[]) : []
   } catch {
     return []
   }
 }
 
+/**
+ * Was geräumt wurde, seit dieses Fenster offen ist, auch in einem anderen. Arbeit,
+ * die auf Netz oder IndexedDB wartet, merkt sich vorher den Stand und sieht vor
+ * dem Schreiben nach: Gelöschtes darf danach nicht wiederkommen.
+ */
+const cleared: Clearing[] = []
+export const clearingMark = (): number => cleared.length
+export const clearedSince = (mark: number, key: string = KEY): boolean => cleared.slice(mark).some(({ only, except }) => (only ? only.includes(key) : except != null && !except.includes(key)))
+if (typeof window !== 'undefined')
+  window.addEventListener('storage', (e) => {
+    if (e.key !== CLEARING_KEY || !e.newValue) return
+    const before = new Set(readClearings(e.oldValue).map((c) => c.id))
+    cleared.push(...readClearings(e.newValue).filter((c) => !before.has(c.id)))
+  })
+
 /** Vormerken, sofort und ohne zu warten. `false`: kein Platz. */
 export function noteClearing(what: Clearing): boolean {
+  cleared.push(what)
   try {
     localStorage.setItem(CLEARING_KEY, JSON.stringify([...readClearings(), { ...what, id: `${Date.now()}-${Math.random()}` }]))
     return true
@@ -225,7 +242,9 @@ function sameStore(): () => boolean {
   }
   const had = here()
   const owner = readSyncOwner()
-  return () => (!had || here()) && (owner == null || readSyncOwner() === owner)
+  const mark = clearingMark()
+  // «Alle Daten löschen» legt sofort einen leeren Bestand an: am `localStorage` sieht man es dann nicht mehr.
+  return () => !clearedSince(mark) && (!had || here()) && (owner == null || readSyncOwner() === owner)
 }
 
 /**
@@ -661,6 +680,11 @@ export async function recoverFromBackup(): Promise<Recovery | null> {
 export async function putHealthKey(userId: string, key: HealthKeys): Promise<boolean> {
   const db = await openDb()
   if (!db) return false
+  // Das Ableiten dauert: Hat sich inzwischen jemand abgemeldet oder das Gerät geleert, bleibt kein Schlüssel zurück.
+  if (storedUser()?.id !== userId) {
+    db.close()
+    return false
+  }
   try {
     return await new Promise<boolean>((resolve) => {
       const tx = db.transaction(KEY_STORE, 'readwrite')
