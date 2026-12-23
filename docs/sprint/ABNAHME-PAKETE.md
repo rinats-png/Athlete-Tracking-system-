@@ -686,7 +686,7 @@ Der Zweig enthält die Integration `676b2643` und ändert daneben fünf Dateien 
 | B15, B17 bis B20, B22 | erfüllt | Alle 161 Tests bei erster und fünfter Messung: Wert, Entwicklung, Vergleich oder Grund, Weg zum Ziel, nächster Schritt, Zuverlässigkeit. Bei zwei Tests ergaben die erfundenen Eingaben keinen Wert, bei zwei weiteren keine vergleichbare Reihe; dort nur eingeschränkt geprüft |
 | B13, B16, B21 | **Mangel** | BW-7 bis BW-9 |
 
-**Browserlauf 51303160267:** Firefox 87 von 87. WebKit 86 von 87: Der Reihenfall über alle 161 Tests brach ab, weil WebKit nur 100 Seitenwechsel in 10 s zulässt. Das ist ein Fehler des Prüffalls. Aus demselben Grund zählen dort die Fälle zu BW-7 bis BW-9 nicht. Alle vier laufen gedrosselt noch einmal.
+**Browserlauf 51303160267:** Firefox 87 von 87. WebKit 86 von 87: Der Reihenfall über alle 161 Tests brach ab, weil WebKit nur 100 Seitenwechsel in 10 s zulässt. Das ist ein Fehler des Prüffalls. Aus demselben Grund zählen dort die Fälle zu BW-7 bis BW-9 nicht. Gedrosselt wiederholt (Lauf 51307271623): In Firefox und WebKit besteht der Reihenfall, die drei Mängelfälle laufen ohne die Sperre von WebKit durch und bleiben wie erwartet rot.
 
 Von Hand durchgesehen sind 5 der verlangten 20 Tests. Fälle: `cloud/s-abnahme-bewertung` `5511a47b`, `tests/abnahme-bildschirme.spec.ts`, `tests/abnahme-bewertung.spec.ts`.
 
