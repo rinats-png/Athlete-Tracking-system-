@@ -194,3 +194,44 @@ Vollständiger Durchlauf `desktop`, 2 Worker, 1,8 h: **4996 bestanden, 9 rot, 63
 Gegenprüfung nach den Korrekturen (Stand cloud/integration 6f391d64, neuer Prüfbau): die fünf betroffenen
 Prüfdateien bzw. Fälle auf `desktop` und `tablet` je 42 bestanden, auf `phone` 41 bestanden und 1 ausgelassen,
 0 rot. Kein Gesamtlauf auf diesem Stand; `tablet` und `phone-landscape` sind als Gesamtlauf nicht gelaufen.
+
+## Nachmessung der Ladezeit (Stand 27db9475)
+
+Gleiche Methode wie oben, alle drei Stände neu auf derselben Maschine, Median aus 5 Runden, Millisekunden.
+Trainer: Bestand `trainerDemo()`. Folgebesuch: Service Worker zugelassen, neue Seite im selben Kontext.
+
+| | vor Aufteilung (94cd7fa1) | vor Korrektur (6f391d64) | neu (27db9475) |
+|---|---|---|---|
+| Athlet kalt, Start | 3094 | 4969 | 3058 |
+| Athlet, /plan | 735 | 853 | 336 |
+| Athlet, /diagnostik | 53 | 390 | 42 |
+| Trainer kalt, Start | 3060 | 4701 | 4704 |
+| Trainer, /plan | 744 | 1092 | 338 |
+| Trainer, /diagnostik | 54 | 426 | 58 |
+| Athlet, Folgebesuch | 643 | 879 | 810 |
+| Trainer, Folgebesuch | 544 | 840 | 871 |
+
+Befunde: Der Kaltstart der Athleten ist behoben. Der Kaltstart der Trainer ist es nicht; `COACH_TODAY`
+wird in `src/App.tsx` weiter nachgeladen (naheliegende Ursache, nicht einzeln belegt). Folgebesuche sind
+noch langsamer als vor der Aufteilung.
+
+## Gesamtlauf «phone» auf e630a69b
+
+5205 Fälle. Der Lauf erreichte die Zeitgrenze (7150 s); die 14 offenen Fälle
+wurden in einem zweiten Lauf über die drei betroffenen Dateien nachgeholt
+(16 bestanden, 0 rot).
+
+| | Anzahl |
+|---|---|
+| bestanden (einschliesslich erwarteter Fehlschläge) | 5182 |
+| rot | 4 |
+| ausgelassen | 19 |
+
+| Prüffall | Einordnung |
+|---|---|
+| `quickTimer.spec.ts:34` | Prüffallfehler: «quick-timer» trägt Feld und Kachel; grün, solange das Feld später kam. Prüft jetzt den Dialog |
+| `abnahme-a11y.spec.ts:964` (Rollposition, Mangel A14-5) | Mangel besteht weiter; nur beim ersten Besuch setzt die Ladeanzeige die Position zurück (nachgemessen: 0, dann 1226 und 1226 px). Prüffall besucht die Seite jetzt zweimal |
+| `r12BandWorker.spec.ts:96` | Umgebung: CSP mit Platzhalteradresse, wie zuvor |
+| `sync-konflikte.spec.ts:427` | Last: einzeln 3 von 3 grün |
+
+Neuere Stände von `cloud/integration` sind mit diesem Lauf nicht abgedeckt.

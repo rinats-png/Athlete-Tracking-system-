@@ -966,6 +966,14 @@ test('Nach einem Seitenwechsel beginnt die neue Seite oben', async ({ page }) =>
   await openStore(page, athlet().store)
   await lade(page, '/mehr')
   const link = page.locator('main a[href="/profil"]').first()
+  // Erst einmal hin und zurück: beim ersten Besuch staucht die Ladeanzeige der
+  // nachgeladenen Seite die Höhe und setzt die Rollposition zufällig zurück.
+  await link.click()
+  await page.waitForURL('**/profil')
+  await lade(page, null)
+  await page.goBack()
+  await page.waitForURL('**/mehr')
+  await lade(page, null)
   await link.focus()
   await page.keyboard.press('Enter')
   await page.waitForURL('**/profil')
