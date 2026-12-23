@@ -24,6 +24,20 @@ Für die Fachprüfung:
 - «7–10 Tage» ist Praxis aus Befragungen (nur als Kurzfassung gelesen, Bankdrücken dort unter 7 Tagen), kein Wirknachweis.
 - Kein Sicherheitshinweis an der Maximaltest-Einheit.
 
+### Nachtrag: Urteil WIS-3 (`cloud/s-wissenschaft-3`, 9bd50dcb, KI-Prüfung)
+
+Urteil: Peaking bleibt zurückgehalten. Wiederholungen der Wettkampfübungen gegen das Mittel der Wochen 3–5, Richtwert nach Travis 2020 (Übersicht) etwa −30 bis −70 %:
+
+| Woche | 2.0 | 2.1 |
+|---|---|---|
+| 6 | −76 % | −76 % |
+| 7 | −80 % | −62 % |
+| 8 | −73 % | −73 % |
+
+Die Wochen 6 und 8 liegen weiter ausserhalb; ihre Dosis entscheidet eine Fachperson. Ausserdem belegt nach WIS-3 keine Quelle den Deckel «RPE 3–6» aus `MR_K6`. Er war der Grund, die Eröffnungsversuche nicht in Woche 7 zu verlegen, und ist als KYDON-Festlegung zu lesen. `MR_TS8` (85–95 %) ist in dieser Form ebenfalls nicht belegt. Travis 2020 ist noch nicht als Quelle an `MR_K6` eingetragen.
+
+Ausserhalb dieser zwei Pläne: `PLN_RUN5K_PERF_8W` setzt in der Taperwoche Intervalle mit RPE 9. `auditDeload` liest RPE nur an Kraftübungen; `maxRpeInWeek` (`src/domain/planLoad.ts`) liest auch den Text. Nicht geändert.
+
 ## HYROX Performance
 
 Massstab ist das Versprechen des Plans (−40 %, keine Intervalle über RPE 6) und `MR_TS5` (50–70 % Umfang, RPE ≤ 6). `MR_TS5` hat nur das interne Gesamtdokument als Quelle, **keine Studie**.
