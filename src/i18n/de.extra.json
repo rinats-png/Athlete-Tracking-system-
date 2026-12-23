@@ -7926,14 +7926,6 @@
   "basis": {
     "title": "Datenlage",
     "core": "{{measured}} von {{total}} Kerntests in den letzten {{months}} Monaten gemessen.",
-    "tests_one": "{{count}} Test gemessen.",
-    "tests_other": "{{count}} Tests gemessen.",
-    "unusable": "{{n}} nicht verwertbar",
-    "otherProcedure": "{{n}} nach anderem Verfahren",
-    "noRepeat": "{{n}} ohne Wiederholung",
-    "stale": "{{n}} zu alt",
-    "noScatter": "{{n}} mit unbekannter Schwankung",
-    "noGroup": "{{n}} ohne passende Vergleichsgruppe",
     "rules": "Die Grenzen (zwei verschiedene Tage, die jüngere Messung höchstens 120 Tage alt, je Test anpassbar) sind KYDON-Regeln ohne wissenschaftliche Quelle."
   },
   "exclusion": {
