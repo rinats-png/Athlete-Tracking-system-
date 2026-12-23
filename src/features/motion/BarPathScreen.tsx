@@ -92,7 +92,13 @@ export function BarPathScreen() {
   useEffect(() => () => {
     generation.current++
     abort.current?.abort()
-    handleRef.current?.close()
+    const handle = handleRef.current
+    handle?.close()
+    // React hält die letzte Zustandsänderung eines verlassenen Bildschirms in seiner
+    // internen Warteliste, bis eine andere sie überschreibt. Ohne diese Zeile bliebe
+    // darüber auch das Video im Speicher.
+    // `close` wird mitgetauscht: auch dessen Rumpf hält das Video fest.
+    if (handle) Object.assign(handle, { video: undefined, close: () => {} })
   }, [])
 
   const plateM = useMemo(() => {
