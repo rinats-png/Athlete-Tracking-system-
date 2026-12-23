@@ -176,7 +176,7 @@ test.describe('S-5 Alter der Messung in Kalendertagen', () => {
     // Gemessen am 2. Juni um 20:00, Abstand 28 Tage: fällig am 30. Juni, geöffnet um 8:00.
     await page.clock.setFixedTime(new Date('2026-06-30T06:00:00.000Z'))
     await openGuest(page)
-    await seed(page, { results: [result('plank_hold', '2026-06-02T18:00:00.000Z', 60)] }, { reminderIntervalDays: { plank_hold: 28 }, remindersEnabled: true })
+    await seed(page, { results: [result('plank_hold', '2026-06-02T18:00:00.000Z', 60)] }, { sex: 'female', birthDate: '1995-01-01', reminderIntervalDays: { plank_hold: 28 }, remindersEnabled: true })
     await page.goto('/verlauf/erinnerungen?test=plank_hold')
     await expect(page.getByTestId('retest-weeks-6')).toBeVisible()
     await expect(page.getByTestId('retest-weeks-4')).toHaveCount(0)
