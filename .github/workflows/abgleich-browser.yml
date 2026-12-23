@@ -4,6 +4,8 @@ name: Abgleich Browser
 on:
   push:
     branches: ['cloud/s-abgleich-browser']
+    # Der grosse Lauf nur, wenn sich die Fallliste ändert.
+    paths: ['scripts/cloud/abgleich-faelle.txt']
 permissions:
   contents: read
 jobs:
