@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { adviceMode } from '@/lib/adviceMode'
 import { useLocale } from '@/features/shared/useLocale'
 import { busyDays, documentedRestDays } from '@/domain/diary'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -11,7 +12,7 @@ import { forecastWindow, msToKmh, type Place, type RaceWeather } from '@/domain/
 import { findPlaces, METEO_ATTRIBUTION, raceDayWeather, raceWeatherEnabled } from '@/lib/openMeteo'
 import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
 import { riegelExponent, riegelGroup } from '@/domain/riegel'
-import { easyPaceVisible, planMode } from '@/domain/planMode'
+import { easyPaceVisible } from '@/domain/planMode'
 import type { StoredActivity } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 
@@ -352,7 +353,7 @@ function PredictionPanel({ m }: { m: RunMetrics }) {
             <b className="readout text-[20px] font-light">{clock(x.low)}{x.low !== x.high ? `–${clock(x.high)}` : ''}</b>
           </div>
         ))}
-        {m.easyPace && easyPaceVisible(planMode(import.meta.env?.VITE_TRAINING_PLAN)) && <p className="mt-1 text-[12px] text-ink-secondary">{t('runs.dash.pred.easy', { fast: pace(m.easyPace.fast) })}</p>}
+        {m.easyPace && easyPaceVisible(adviceMode()) && <p className="mt-1 text-[12px] text-ink-secondary" data-testid="pred-easy">{t('runs.dash.pred.easy', { fast: pace(m.easyPace.fast) })}</p>}
       </div>
       <div className="border-t border-line px-4 py-3">
         <Label>{t('runs.dash.pred.target')}</Label>

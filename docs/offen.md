@@ -162,7 +162,11 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Formelregister (rund 100 Texte in Profil, Bericht, Sportmodul) ist nur deutsch. Übersetzung in 7 Sprachen als eigenes Paket, sobald die Referenzen übernommen sind | Entwicklung |
 | Website: Der Abschnitt Brustgurte nennt den Polar H10 noch «Empfohlen». Die App tut das nicht mehr, weil KYDON keinen Gurt geprüft hat. Fertiger Text in 8 Sprachen liegt auf `cloud/s-schwellen-bau-4` (Ordner `landing/`). Übernehmen? | Betreiber (Website) |
 | Einwilligung auf einem Gerät, Widerruf auf einem anderen ohne Netz, Reihenfolge nicht feststellbar: Gebaut wird die vorsichtige Fassung (nichts löschen, nichts senden, einmal nachfragen). Einverstanden? | Betreiber |
-| Auslieferung mit `preview` oder `off` (`netlify.toml`)? Werkzeuge sind entschieden (22.12.): Uhr- und Satzformen in jedem Bau, nur 17, 20 und 63 hinter dem Schalter. Offen bleiben nur Pläne und Regeln, die selbst eine Belastung vorschlagen (37 Regeln, fachlich ungeprüft). Empfehlung: `off`, bis eine Fachperson geprüft hat | Betreiber |
+| Auslieferung (`netlify.toml`) bleibt `preview`: Nach Betreiberentscheidung 08 Nr. 10 sind automatische Empfehlungen aus ungeprüften Regeln dort durch einen eigenen Schalter aus ([Wege](training/EMPFEHLUNGSWEGE.md)). Offen: unbeteiligte Gegenprüfung | Entwicklung |
+| Planvorlagen anpassen: Dosis und Auswahl nach Alter und Trainingsjahren sind in der Auslieferung aus; die Vorlage bleibt nutzbar und von Hand zu füllen ([Wege](training/EMPFEHLUNGSWEGE.md)) | Betreiber (zur Kenntnis) |
+| Methoden 17, 20 und 63 ([Einzelbewertung](training/EINZELBEWERTUNG-17-20-63.md), Freigabe je Nummer). In der Auslieferung bis zum Entscheid nicht neu wählbar. Empfehlung: 17 und 20 als einstellbare Uhr mit Hinweis freigeben, 63 bis zur Fachprüfung zurückhalten | Betreiber |
+| Persönliche Trainingsaussagen ausserhalb der 37 Regeln ([Tabelle](training/EMPFEHLUNGSWEGE.md)): «Lockeres Tempo» in der Auslieferung aus, Wirkungsversprechen bei der «Anforderungslücke» gestrichen. das Wochenziel heisst «Schnitt der letzten vier Wochen». Offen: 70 % am Original bei Daniels prüfen, Rang und «Hebel»-Zahl entfernen (Sitzung Profil, in Arbeit) | Entwicklung |
+| Preistext zur «Anforderungslücke»: «Welche Achse für deine Disziplin am meisten bringt» verspricht eine Wirkung. Vorschlag: «Anforderung deiner Disziplin gegen dein Profil». Ändern? | Betreiber (Preistext) |
 | Technikstufe je Übung (Methode Nr. 14) braucht ein neues Datenfeld. Aufnehmen? | Betreiber |
 | Ohne Geburtsdatum zeigt die App jetzt auch Erwachsenen weder Kalorienumsatz noch Gewichtsband, mit Verweis aufs Profil (Schutz unter 18) | Betreiber (zur Kenntnis) |
 | Abmelden auf einem Gerät meldet das Konto auf allen Geräten ab. Gewollt? Daten gehen dabei nicht verloren; bis zur Antwort unverändert | Betreiber (Produkt) |
@@ -177,7 +181,27 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 |---|---|
 | Nr. 13, neuer Test `agility_505` (505 je Bein): ohne Norm, Verlauf nur gegen eigene Messungen, Seitenunterschied nur gegen die eigene Schwankung. Eigene Festlegungen, nicht aus der Studie: die langsamere Seite zählt als Gesamtwert, Versuch ohne Berühren der Linie ist ungültig | Fachperson |
 | 505 benutzt vorerst Motiv 41 mit; eigenes Bild ist in `docs/bildauftrag.md` vermerkt | Betreiber (Bild) |
+| Zweig `cloud/s-methoden-5` (über `cloud/s-methoden-klassen`): Nr. 71, 82, 83 als vier Übungen, Nr. 80 Hebelstufen berichtigt. Klassen in [METHODENKLASSEN.md](training/METHODENKLASSEN.md). Die vier Übungen tragen Klasse, Herkunft und Quelle in der App | Fachperson (Texte) |
+| Nr. 12: Schlittenrechner zurückgenommen, weil die Quellenprüfung den Vergleich beladener mit freien Zeiten untersagt ([METHODENKLASSEN.md](training/METHODENKLASSEN.md)). Wieder einbauen? | Betreiber, Fachperson |
+| Nr. 80: Hinweis «Knie» bei der Copenhagen-Adduktion ergänzt; Stufe «Unterschenkel» ist nur biomechanisch abgeleitet | Fachperson |
+| Vier Übungen ohne Bild, sie zeigen das neutrale Bild; Motive in [bildauftrag.md](bildauftrag.md) §8 beschrieben | Betreiber (Bild) |
 | Nr. 39, Knie zur Wand: heute Winkel in Grad als Beobachtungswert. Vorschlag Abstand Zehe–Wand in Zentimetern je Seite; die beiden Werte lassen sich nicht umrechnen | Betreiber (Einheit) |
+
+## Mängel aus der unabhängigen Abnahme (Zweig `agent/abnahme-behebung`)
+
+M1, M2, M5, L1 bis L10, N1 bis N4 und E2 sind bearbeitet, nicht neu abgenommen. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| E1: In `on` sind ungeprüfte Planvorlagen wählbar (Wochenstruktur und Tage, Dosis offen), der Kommentar in `PlanTemplatesScreen.tsx` sagt «nur hinter dem Vorschauschalter». Durch Betreiberentscheidung 08 Nr. 10 berührt | Sitzung Trainingsmethoden |
+| N5: Beschwerden einer anderen, zuvor angesehenen Einheit (`data.units`, ohne abgehakten Satz) werden beim Sichern nicht gespeichert; kleinste Lösung wäre ein Hinweis beim Wechsel | Betreiber |
+| Gelöschte Planeinheit: Beschwerden und Rückmeldung bleiben nur auf dem Gerät (`kydon.workout.reports.v1`, an Konto und Athlet gebunden; kein Abgleich, kein Export, Sperre 14 Tage; «Gerät leeren» löscht sie, auch die anderer Konten; «Alle Daten löschen» und Athlet löschen nehmen die eigenen mit). Für Abgleich braucht es ein Feld: `pain` (optional) an der Tagebuch-Einheit, mit Schema-Version +1 | Betreiber |
+| Eine **laufende** Einheit (`kydon.workout.active.v1`) samt angekreuzten Beschwerden sieht auch ein anderes Konto am selben Gerät und kann sie beenden oder verwerfen; gebunden ist erst die daraus entstandene Meldung | Betreiber |
+| Eine gemerkte Frage ohne Antwort verfällt nie. Passend wäre das Fenster der Schmerzsperre (14 Tage): danach sperrt die Meldung nichts mehr | Betreiber |
+| Entfernt der **Abgleich** einen Athleten (auf anderem Gerät gelöscht, Team verlassen), bleiben seine gemerkten Meldungen ohne Anzeige auf dem Gerät liegen | Betreiber |
+| «Verwerfen und hier starten» verwirft auch angekreuzte Beschwerden einer begonnenen Einheit | Betreiber |
+| Hinweis zu Nr. 31 und 34 im Planentwurf `/plan/neu`: mit ausgeliefertem Bestand nicht erreichbar (keine Referenz trägt eine Stufe), geprüft nur mit nachgebauten Daten | Sitzung Methoden |
+| Neue Texte und geänderte Übungstexte in sieben Sprachen ohne muttersprachliche Prüfung | Betreiber |
 
 ## Stand Sitzung Methoden (übernommen mit f10a3a7a, Fortsetzung auf `cloud/s-methoden-2`)
 
@@ -185,8 +209,11 @@ Uhr und Kampfsport, Satzformen, Beweglichkeit bewegt/gehalten sind umgesetzt, ni
 
 Unabhängige Prüfung der 40 eingebauten Methoden ([Bericht](training/PRUEFUNG-METHODEN-2.md)): 20 stimmen, 15 kennzeichnen, 5 ändern, keine streichen. Offen daraus:
 
-- App-Code: sieben alte Uhr-Voreinstellungen kennzeichnen; Wortlaut bei 19, 21, 22; Übungstexte Nordic Curl und tiefe Hocke berichtigen; sechs Übersetzungsfehler.
-- Sitzung Methoden: `METHODENSTAND.md` und `ABGLEICH-METHODEN.md` nachführen.
+- Auf `cloud/s-methoden-3` umgesetzt, nicht abgenommen: Uhrformate und Satzformen nur noch mit Vorschauschalter, dort mit Herkunft und Prüfstatus; ohne Schalter vier neutrale Zeitgeber. Wortlaut, Übungstexte und Übersetzungsfehler berichtigt, Prüffall `regel11Schalter` in beiden Bauarten.
+- Betreiber: `netlify.toml` baut mit `preview`. Solange das so ist, sieht auch die Auslieferung die ungeprüften Formate (Entscheidung `off` steht aus, siehe unten).
+- Übersetzung da/nb: «Rumpf» heisst in vielen weiteren Übungstexten «overkroppen/overkropp» (Oberkörper); bei Pallof Press, Dead Bug, Bird Dog und Suitcase Carry berichtigt, der Rest braucht eine Durchsicht Satz für Satz.
+- Fachperson oder Quellensuche: gleichartige Aussagen ohne Quelle in weiteren Übungstexten («sicherste Form» bei Landmine-Rotation, Katze-Kuh und Bergsprints, «einzige Übung» beim Beinstrecker, «direkteste» an zwei Stellen).
+
 Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei Funde im Gesundheitsabgleich an den Bearbeiter des Abgleichs weitergegeben. **K-046 (Widerruf) ist damit offen**.
 
 | Was | Wartet auf |
@@ -195,7 +222,10 @@ Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei 
 | Einzeln gelöschte Gesundheitseinträge erreichen den Server nicht: `planHealthPush` bildet dafür nie einen Löschvermerk. Auch der Widerruf einer Kategorie räumt den Server nicht in jedem Fall | Bearbeiter des Abgleichs (P0) |
 | Kampfzeiten Judo, Ringen, BJJ, Taekwondo, Karate, Muay Thai: Verbandsseiten untersagen das Auslesen oder waren nicht prüfbar. Die Uhr startet neutral, die Zeit stellt der Nutzer ein. Zahlen von Hand nachtragen oder Verbände anfragen? | Betreiber |
 | Alle Uhr- und Satzformate sind ungeprüft (nur Lesung durch Modelle) | Fachperson |
-| Freies Training: Ein abgehakter Satz ohne Wiederholungen, Zeit oder Strecke (zum Beispiel nur mit Last) zählt auf dem Bildschirm als erfasst, fehlt danach aber ohne Hinweis im Trainingslog. Vorschlag: Hinweis am Satz, neuer Text in 8 Sprachen | Sitzung Training |
+| Doppelte Progression («jeder Satz am oberen Ende, zwei in Reserve») und «Technik vor Last» unter 18: Bedingung und Wortlaut prüfen. Beide nur im Vorschaubau | Fachperson |
+| Ältere Einsteiger (Nr. 15): eine eigene Einstiegseinheit wäre eine Dosierung; der gelesene Konsens (Izquierdo 2021) verlangt einzelne Anpassung und Aufsicht. Nicht gebaut; wer legt den Einstieg fachlich fest? | Betreiber, Fachprüfung |
+| Gerade Schläge 30 s (K-029): Test ist gebaut, ohne Norm; Übersetzungen und Ablauf brauchen einen Blick aus dem Boxen | Fachprüfung |
+| Nachwuchs: Technikstufe je Übung festhalten braucht ein neues Datenfeld (Bestandsfassung, Sichtbarkeit für Trainer) | Betreiber |
 | `bear_complex`: Die Pause im Katalog der Datenbank (`rest_seconds: 120`) weicht vom Protokoll ab (3–5 Minuten). Ob der Wert irgendwo wirkt, ist nicht geprüft; Migration nicht nebenbei ändern | Cloud |
 
 ## Stand 22.12. — Referenzdatenbank, Teil Leistungsdaten (Zweig `cloud/r-daten-verzeichnis`)

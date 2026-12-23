@@ -1128,7 +1128,7 @@
   },
   "lever": {
     "title": "Brecha de exigencia",
-    "intro": "Dónde rinden más ocho semanas: la exigencia de tu disciplina frente a tu perfil medido, eje por eje.",
+    "intro": "La exigencia de tu disciplina frente a tu perfil medido, eje por eje.",
     "requirement": "Exigencia",
     "yours": "Tú",
     "open": "abierto",
@@ -1137,11 +1137,11 @@
     "evidence_other": "de {{count}} mediciones",
     "noDiscipline": "Sin disciplina elegida no hay exigencia contra la que leer el perfil. Elige una en tu perfil.",
     "unrated": "Medidos, pero sin nivel:",
-    "tooFew": "En cuanto un eje de tu disciplina esté cubierto, aquí se muestra dónde va el tiempo.",
+    "tooFew": "En cuanto un eje de tu disciplina esté cubierto, aquí aparece la comparación.",
     "unmeasured": "Aún sin medir — la mayor incógnita, no un hallazgo:",
     "pending": "KYDON todavía no tiene una medición para esto:",
     "unweighted": "Ejes métricos sin nivel de exigencia, por eso sin clasificar:",
-    "where": "La app dice dónde va el tiempo. Qué hacer ahí es decisión tuya — con tu entrenador.",
+    "where": "Qué se deriva de ello es decisión tuya — con tu entrenador.",
     "all": "Clasificación completa",
     "method": "Palanca = nivel de exigencia de la disciplina (0–1, valor por defecto de esta app, no un valor de la literatura) × margen (100 − percentil). «Abierto» significa: exigencia desde {{req}} y percentil por debajo de {{score}}."
   },

@@ -39,29 +39,32 @@ const EX = {
   cmj: ['countermovement', 'EX_PLYO_054_COUNTERMOVEMENT_JUMP'],
   goblet: ['goblet', 'EX_STR_ACC_021_GOBLET_SQUAT'],
   stepUp: ['step-up', 'EX_STR_BAR_017_STEP_UP'],
+  ring: ['stütz an ringen', 'EX_BW_129_RINGSTUTZ_HALTEN'],
+  lead: ['schwungbein', 'EX_MOB_130_HURDEN_SCHWUNGBEIN'],
+  trail: ['nachziehbein', 'EX_MOB_131_HURDEN_NACHZIEHBEIN'],
+  arabesque: ['arabesque', 'EX_MOB_132_AKTIVE_ARABESQUE'],
   pushUp: ['liegestütz', 'EX_BW_034_LIEGESTUTZ'],
   squat: ['kniebeuge', 'EX_STR_BAR_001_KNIEBEUGE'],
 } as const
 
 const CASES: { method: string; missing: string; does: (keyof typeof EX)[] }[] = [
-  { method: 'Nr. 37 dynamisches Aufwärmen', missing: 'geführter Ablauf', does: ['stretch', 'swings'] },
   { method: 'Nr. 44 Fussball, strukturiertes Aufwärmen', missing: 'zusammengestelltes Programm (Rechte offen)', does: ['nordic', 'landing'] },
-  { method: 'Nr. 80 Fussball, Adduktoren', missing: 'benannte Hebelstufen', does: ['copenhagen'] },
+  { method: 'Nr. 80 Fussball, Adduktoren', missing: 'Stufe festhalten', does: ['copenhagen'] },
   { method: 'Nr. 81 Laufen, Hüfte und Rumpf im Einstieg', missing: 'Programm', does: ['birdDog', 'deadBug'] },
   { method: 'Nr. 15 ältere Einsteiger', missing: 'eigener Einstieg', does: ['stepUp', 'goblet'] },
   { method: 'Nr. 14 Nachwuchs, Technik vor Last', missing: 'Technikstufe', does: ['goblet', 'pushUp'] },
-  { method: 'Nr. 13 geplanter und reaktiver Richtungswechsel', missing: 'Auswertung Seite gegen Seite', does: ['shuttle', 'reactive'] },
+  { method: 'Nr. 13 geplanter und reaktiver Richtungswechsel', missing: 'nichts, Seitenvergleich siehe seitenvergleich', does: ['shuttle', 'reactive'] },
   { method: 'Nr. 77 Basketball, Landen und Richtungswechsel', missing: 'Programm', does: ['landing', 'brake'] },
   { method: 'Nr. 38 Kraft im nutzbaren Bewegungsumfang', missing: 'Bewegungsumfang festhalten', does: ['squat'] },
-  { method: 'Nr. 12 Schlittensprints', missing: 'Last aus dem Tempoverlust', does: ['sled'] },
+  { method: 'Nr. 12 Schlittensprints', missing: 'Last aus dem Tempoverlust, Entscheid offen', does: ['sled'] },
   { method: 'Nr. 39 Knie zur Wand', missing: 'Messung in Zentimetern', does: ['ankle'] },
   { method: 'Nr. 64 Taekwondo, aktive Hüftbeweglichkeit', missing: 'Programm', does: ['swings', 'hip'] },
   { method: 'Nr. 78 Ski alpin, Beinachse und Rumpf', missing: 'Programm', does: ['nordic', 'deadBug'] },
   { method: 'Nr. 72 Golf, Rotation der vorderen Hüfte', missing: 'Messung der Rotation', does: ['hip', 'book'] },
-  { method: 'Nr. 71 Klettern, Stütz', missing: 'Ringe', does: ['pushUp'] },
-  { method: 'Nr. 82 Hürdensprint', missing: 'Schwung- und Nachziehbein getrennt', does: ['swings', 'hops'] },
+  { method: 'Nr. 71 Klettern, Stütz', missing: 'nichts, ohne Wirkungsbeleg', does: ['pushUp', 'ring'] },
+  { method: 'Nr. 82 Hürdensprint', missing: 'nichts, ohne Wirkungsbeleg', does: ['lead', 'trail'] },
   { method: 'Nr. 79 Gerätturnen', missing: 'Bewegungsweite festhalten', does: ['stretch', 'cmj'] },
-  { method: 'Nr. 83 Tanz, aktive Arabesque', missing: 'eigene Übung', does: ['swings'] },
+  { method: 'Nr. 83 Tanz, aktive Arabesque', missing: 'nichts, ohne Wirkungsbeleg', does: ['arabesque'] },
 ]
 
 for (const { method, missing, does } of CASES) {
@@ -96,7 +99,7 @@ for (const { method, missing, does } of CASES) {
 test('Nr. 30 kleine Spielformen: Blöcke mit der Uhr, Spielerzahl als Notiz (fehlt: eigene Felder)', async ({ page }) => {
   await openGuest(page)
   await page.goto('/plan/uhr')
-  await page.getByTestId('clock-preset-tabata').click()
+  await page.getByTestId('clock-preset-intervals').click()
   await page.getByTestId('clock-start').click()
   await expect(page.getByTestId('clock-run')).toBeVisible()
   await querBlickDannHochkant(page, ['clock-pause'])

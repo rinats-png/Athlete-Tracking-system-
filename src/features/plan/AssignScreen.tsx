@@ -75,7 +75,7 @@ export function AssignScreen() {
     reload()
   }, [])
 
-  if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' || !planAssignEnabled()) return <EmptyState title={t('plan.title')} body={t('assign.off')} />
+  if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' || !planAssignEnabled()) return <EmptyState title={t('assign.off')} body={t('planOff.assignLocked')} />
   const nameOf = (id: string) => names.get(id) || t('assign.athlete')
   const dm = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`
   const sessionLabel = (key: string) => t('assign.sessionN', { n: Number(key.split('-').pop()) + 1 })

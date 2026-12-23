@@ -70,6 +70,7 @@ test.describe('F1/F3 in der Oberfläche', () => {
     await page.getByTestId('free-build-start').click()
     await expect(page.getByTestId('free-player')).toBeVisible()
     await expect(page.getByText('Türrahmen-Rudern').first()).toBeVisible()
+    await page.getByTestId('setlog-stage-plus-reps').click()
     await page.getByTestId('setlog-stage-done').click()
     await expect(page.getByTestId('rest-clock').first()).toContainText(/3:00|2:5\d/)
   })

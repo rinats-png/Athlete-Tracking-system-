@@ -158,7 +158,7 @@ test.describe('Progression: 2-für-2-Regel', () => {
       block = r.block
     }
     const target = targetRepsOf((o.session.blocks[0] as { reps: string }).reps)!
-    const done = (day: string) => ({ sessionId: 'frueher', day, durationMin: 50, rpe: 7, diarySessionId: null, avgHr: null, maxHr: null, feedback: null, pain: false, planDay: null, swaps: [], sets: [
+    const done = (day: string) => ({ sessionId: o.session.id, day, durationMin: 50, rpe: 7, diarySessionId: null, avgHr: null, maxHr: null, feedback: null, pain: false, planDay: null, swaps: [], sets: [
       { part: 0, exerciseId: 'EX_STR_BAR_001_KNIEBEUGE', name: 'Kniebeuge', set: 1, reps: target + 2, weightKg: 100, rir: null, rpe: null, durationS: null, distanceM: null },
     ] })
     const past = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString().slice(0, 10)
@@ -167,6 +167,8 @@ test.describe('Progression: 2-für-2-Regel', () => {
     await page.evaluate((b) => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
       d.athletes[0].trainingBlocks = [b]
+      // Ein späteres freies Training mit der Übung liesse den Hinweis schweigen.
+      d.athletes[0].workouts = []
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
     }, block)
     await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })

@@ -16,7 +16,8 @@ test('Sätze: Quelle, ungeprüft, nur für vorhandene Disziplinen und die eigene
   const known = DISCIPLINE_BY_ID as unknown as Map<string, unknown> | Record<string, unknown>
   const has = (id: string) => (known instanceof Map ? known.has(id) : id in known)
   for (const n of METHOD_NOTES) {
-    expect(n.source.url).toMatch(/^https:\/\/pubmed/)
+    for (const s of n.sources) expect(s.url).toMatch(/^https:\/\/pubmed/)
+    if (n.id === 'handball') expect(n.sources).toHaveLength(2)
     expect(n.status).toBe('unreviewed')
     for (const d of n.disciplines ?? []) expect(has(d), d).toBe(true)
   }
@@ -36,7 +37,7 @@ test('Übungsdatenbank: Beweglichkeit getrennt nach bewegt und gehalten', async 
   await expect(page.locator('[data-testid^="exdb-item-"]')).toHaveCount(3)
   await expect(page.getByTestId('exdb-item-EX_MOB_102_COUCH_STRETCH')).toContainText('Gehalten')
   await page.getByTestId('exdb-rom-active').click()
-  await expect(page.locator('[data-testid^="exdb-item-"]')).toHaveCount(7)
+  await expect(page.locator('[data-testid^="exdb-item-"]')).toHaveCount(10)
   await expect(page.getByTestId('exdb-note-warmup')).toContainText('ungeprüft')
   // Anderes Muster: die Trennung gilt dort nicht weiter.
   await page.getByTestId('exdb-pattern-HORIZONTAL_PUSH').click()

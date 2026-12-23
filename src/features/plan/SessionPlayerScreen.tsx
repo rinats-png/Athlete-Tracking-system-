@@ -9,7 +9,10 @@ import { Maximize2, Pause as PauseIcon, Play, SkipForward, Timer, X } from 'luci
 import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, StageHeader, StagePortal } from '@/features/workout/Stage'
 import { KydonArc } from '@/components/kydon/KydonFormen'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { findOpenOccurrence, openOccurrencesOn, planDayFor, type Occurrence } from '@/domain/trainingBlock'
+import { findOpenOccurrence, openOccurrencesOn, planDayFor, shownBlock, type Occurrence } from '@/domain/trainingBlock'
+import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
+import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
+import { NoPlanOff } from '@/features/plan/NoPlanOff'
 import { syncAssignedCompletions } from '@/lib/assignSync'
 import { LiveHr } from '@/features/plan/LiveHr'
 import type { HrSummary } from '@/domain/liveHr'
@@ -22,6 +25,8 @@ import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/loca
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
+import { SaveUnitButton } from '@/features/workout/SaveUnitButton'
+import { useOtherAthlete } from '@/features/workout/useOtherAthlete'
 import { measuredMinutes, validMinutes, type ActiveWorkout } from '@/domain/activeWorkout'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
@@ -43,6 +48,8 @@ import { useLocale } from '@/features/shared/useLocale'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { cyclicDefaults, paceOffers, runDefaults, sessionHasLoad, sheetParts, sheetProgression, startHref, targetKey } from '@/features/plan/startFlow'
 import { localDay } from '@/domain/diary'
+import { isMinor } from '@/domain/minor'
+import { useLockBlocks } from '@/features/plan/useLockBlocks'
 
 /**
  * Session Player: führt durch die Einheit des Tages. Läuft ohne Netz. Für
@@ -107,6 +114,19 @@ function heldBlock(blocks: StoredTrainingBlock[], active: StoredTrainingBlock | 
   return null
 }
 
+function UnfinishedUnit({ unit }: { unit: ActiveWorkout }) {
+  const { t } = useTranslation()
+  const owner = useOtherAthlete(unit)
+  return (
+    <Panel className="mb-4" data-testid="unit-unfinished">
+      <div className="space-y-2 px-4 py-4">
+        <p className="text-[14px] font-semibold break-words">{t('workout.conflict.title', { title: owner.title })}</p>
+        <SaveUnitButton unit={unit} why={t('workout.unitSave.why')} />
+      </div>
+    </Panel>
+  )
+}
+
 /** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
 export function SessionPlayerScreen() {
   const { activeAthleteId } = useAppData()
@@ -117,14 +137,19 @@ function SessionPlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { data, trainingBlocks, completePlannedSession, workouts } = useAppData()
+  // Für die Sperren: samt noch nicht gespeicherter Beschwerden.
+  const lockBlocks = useLockBlocks()
   const locale = useLocale()
   const activeBlock = trainingBlocks.find((b) => b.status === 'active') ?? null
   const today = localDay()
+  const minor = isMinor(data.profile.birthDate, today)
   // Gewählt über die Startauswahl oder den Kalender: auch eine Einheit eines anderen Tages.
   const [params, setParams] = useSearchParams()
   // Läuft die verlangte Einheit noch, während ihr Plan schon abgelöst ist (neuer Block übernommen), wird sie dort beendet.
   const heldUnit = useActiveWorkout()
-  const block = heldBlock(trainingBlocks, activeBlock, heldUnit?.parent ?? heldUnit, params.get('s'), params.get('d')) ?? activeBlock
+  const chosen = heldBlock(trainingBlocks, activeBlock, heldUnit?.parent ?? heldUnit, params.get('s'), params.get('d')) ?? activeBlock
+  // Gesperrter Plan (`off`): er zählt hier nicht, damit keine Einheit von selbst startet.
+  const block = openPlan(chosen, trainingPlanMode())
   const wanted = block && params.get('s') && params.get('d') ? findOpenOccurrence(block, params.get('s') as string, params.get('d') as string) : null
   const keyOf = (o: { session: StoredPlannedSession; planned: string }) => `${o.session.id}|${o.planned}`
   // Kennung des Satz-Logs: in der Rotation wandert das Datum, die Einheit bleibt dieselbe.
@@ -298,7 +323,12 @@ function SessionPlayer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveHr])
 
-  if (trainingPlanMode() === 'off' || !block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
+  const lockedStored = lockedPlan(chosen ?? shownBlock(trainingBlocks), trainingPlanMode())
+  // Begonnene Einheit, die hier niemand mehr öffnen kann: sichern und beenden.
+  const unfinished = heldUnit?.kind === 'plan' && trainingPlanMode() === 'off' ? <UnfinishedUnit unit={heldUnit} /> : null
+  if (lockedStored) return <PlanLockedPage title={t('player.title')} block={lockedStored}>{unfinished}</PlanLockedPage>
+  if (trainingPlanMode() === 'off' && !block) return <>{<NoPlanOff title={t('player.title')} stored={trainingBlocks.length > 0} />}{unfinished}</>
+  if (!block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
   if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
 
   const toggle = (openStage = true) => {
@@ -484,7 +514,7 @@ function SessionPlayer() {
         <span className="mt-2 block"><ReviewMark state={review} testId="player-unreviewed" /></span>
         <InfoNote text={t('player.intro')} />
       </header>
-      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace()} />}
+      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace()} onSaved={() => run.replace()} />}
       {open.length > 1 && (
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('player.pick')}>
           {open.map((o) => (
@@ -531,7 +561,8 @@ function SessionPlayer() {
             session={session}
             exercises={exercises}
             planSubs={planSubs}
-            blocks={trainingBlocks}
+            minor={minor}
+            blocks={lockBlocks}
             workouts={workouts}
             initial={initial}
             overrides={overrides}
@@ -614,7 +645,7 @@ function SessionPlayer() {
             title={sessionName(session, t)}
             kind={plan.kind}
             parts={parts}
-            progression={parts ? sheetProgression(session, parts, trainingBlocks, today) : undefined}
+            progression={parts ? sheetProgression(session, parts, { byId, blocks: lockBlocks, workouts, today, minor }) : undefined}
             run={isRun ? runDefaults(sug) : undefined}
             paceOffers={isRun ? paceOffers(sug, data.results, locale, today, data.profile) : undefined}
             cyclic={plan.kind === 'cyclic' ? (cyclicDefaults(session, plan) ?? undefined) : undefined}
