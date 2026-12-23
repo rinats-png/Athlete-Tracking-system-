@@ -14,6 +14,18 @@ Stand: 23. Dezember 2026
 - Behoben: PR-6, A13-2, A13-4, A14-1, A14-2, A14-3, A14-4, A14-12. Gezielte Prüffälle grün (nur Chromium); der volle Telefonlauf steht noch aus. Nicht abgenommen.
 - Wartet auf: Design (einmischen), Abnahme (prüfen).
 
+**Voller Telefonlauf (Bau 0e9c5ae2): 6201 grün, 20 rot, 4 abgebrochen, 117 nicht ausgeführt.** Die 20 roten:
+
+| Fälle | Zahl | Einordnung |
+|---|---|---|
+| a11y, a11yFormulare, kraftdreikampf «Expected to fail, but passed» | 9 | überholt: behoben, Markierung nimmt die Abnahme weg |
+| bedienung.spec PR-6 | 1 | überholt: Lauf auf älterem Bau, jetzt grün |
+| abnahme-trainer-formeln:118 | 1 | echt (mein Sportartfilter steht vor der Athletenwahl): Prüffall wählt die Athletenwahl jetzt beim Namen |
+| methodenklassen:1169 | 1 | echt, schon auf 2453de52 rot |
+| cameraModeFake, netz-messbetrieb, r12-Lecks, Skelett-Rechenzeit, sync-konflikte (4), r12Belastung (4) | 8 bzw. 12 Zeilen | Last: einzeln grün (r12Belastung 543 nicht nachgeprüft) |
+
+Offen: die nicht ausgeführten Fälle.
+
 ## Stand 23.12. — Leistungsprofil ohne Fremdvergleich (`cloud/b-profil`)
 
 Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppenansicht ([Bestand, Entwurf, acht Fragen](design/PROFIL-BEZUGSGROESSEN.md)). Auf den vorläufigen Designstand zusammengeführt (zuletzt `00c6e863`). Nicht abgenommen.

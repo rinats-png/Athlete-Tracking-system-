@@ -121,7 +121,7 @@ test('Wochenbericht: kein Vergleich mit lückenhaften Vorwochen, wie auf «Belas
   await wechsle(page, 'Emil')
   await expect(haupt(page)).toContainText('mindestens zwei der vier Vorwochen')
   await page.goto('/trainer/wochenbericht')
-  await haupt(page).getByRole('combobox').first().selectOption({ label: 'Emil Teils' })
+  await haupt(page).getByRole('combobox', { name: 'Athlet' }).selectOption({ label: 'Emil Teils' })
   await expect(haupt(page)).toContainText('Wochenbericht für Emil Teils')
   const text = await haupt(page).innerText()
   if (process.env.ABNAHME_TEXT) console.log(text)
