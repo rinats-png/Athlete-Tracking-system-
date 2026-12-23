@@ -83,7 +83,7 @@ export function goalProgress(
   if (!test || !validGoal(goal)) return null
 
   // Abgebrochene Messungen zählen weder als Start noch als Stand.
-  const series = comparableResults(results.filter((r) => !r.protocol?.abortReason?.trim()), testSlug).filter((r) => incomparableReason(r) == null)
+  const series = comparableResults(results.filter(notAborted), testSlug).filter((r) => incomparableReason(r) == null)
   if (series.length === 0) return null
 
   const first = series[0]
@@ -134,9 +134,12 @@ export function goalVariantUnclear(results: StoredResult[], result: StoredResult
   return differ(statedMethod) || differ(roundCount) || procedureKeys(result.testSlug).some((key) => differ((r) => comparedVariant(r.values, key)))
 }
 
+/** Ein abgebrochener Versuch ist kein Stand: er erfüllt nichts und ersetzt nichts. */
+export const notAborted = (r: StoredResult): boolean => !r.protocol?.abortReason?.trim()
+
 /** Messungen dieses Tests, die nicht wie `result` erfasst sind und deshalb für sein Ziel nicht zählen. */
 export function goalOtherCount(results: StoredResult[], result: StoredResult): number {
-  return results.filter((r) => r.testSlug === result.testSlug && r.score != null && r.id !== result.id && !sameProtocol(r, result)).length
+  return results.filter((r) => r.testSlug === result.testSlug && r.score != null && r.id !== result.id && notAborted(r) && !sameProtocol(r, result)).length
 }
 
 /**
@@ -153,7 +156,7 @@ export function goalLooksReversed(
   goal: number,
 ): boolean {
   const test = getTest(testSlug)
-  const latest = comparableByProtocol(results)
+  const latest = comparableByProtocol(results.filter(notAborted))
     .filter((r) => r.testSlug === testSlug && r.score != null && incomparableReason(r) == null)
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
   if (!test || !latest || latest.score == null) return false

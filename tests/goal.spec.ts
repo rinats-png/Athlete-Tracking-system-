@@ -1,7 +1,8 @@
+import { projectForm } from '../src/domain/formProjection'
 import { expect, test } from '@playwright/test'
 import { evaluateResult } from '../src/domain/evaluation'
 import { ratingContextOf } from '../src/domain/referenceSelection'
-import { goalLooksReversed, goalProgress } from '../src/domain/testGoal'
+import { goalLooksReversed, goalProgress, goalOtherCount } from '../src/domain/testGoal'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
 
@@ -149,4 +150,33 @@ test('eine abgebrochene Messung erfüllt kein Ziel und ist kein Startwert', () =
   expect([progress.current, progress.reached, progress.metAtStart]).toEqual([40, false, false])
   expect(goalProgress([abbruch], 'grip_strength', 50)).toBeNull()
   expect(evaluateResult([gueltig, abbruch], abbruch, { context: ratingContextOf({ sex: 'male', birthDate: '1996-01-01' } as never), goal: 50 }).goal.available).toBe(false)
+})
+
+test('eine abgebrochene letzte Messung ersetzt den Stand nicht', () => {
+  const [a, b, c, d] = series('grip_strength', [40, 42, 44, 90])
+  const abbruch = { ...d, protocol: { ...d.protocol!, abortReason: 'Schmerz' } }
+  const alle = [a, b, c, abbruch]
+  expect(goalLooksReversed(alle, 'grip_strength', 50)).toBe(false)
+  expect(goalOtherCount([c, abbruch], c)).toBe(0)
+  const target = new Date(new Date(d.performedAt).getTime() + 7 * 86_400_000).toISOString().slice(0, 10)
+  const form = projectForm(alle, 'grip_strength', target, 50, new Date(d.performedAt))
+  expect([form.latest, form.points]).toEqual([44, 3])
+})
+
+test('die Testseite hält den gültigen Stand, wenn die letzte Messung abgebrochen ist', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const m = (id: string, ago: number, score: number, abortReason: string) => {
+      const at = new Date(Date.now() - ago * 86_400_000).toISOString()
+      return { id, testSlug: 'plank_hold', performedAt: at, createdAt: at, values: { durationSeconds: score }, metrics: {}, score, protocol: { abortReason } }
+    }
+    data.athletes[0].results = [m('z1', 30, 90, ''), m('z2', 1, 20, 'Schmerz')]
+    data.athletes[0].profile.testGoals = { plank_hold: 120 }
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.goto('/tests/plank_hold/details')
+  await expect(page.getByTestId('goal-state')).toContainText('30')
+  await expect(page.getByTestId('goal-state')).not.toContainText('1:40')
+  await expect(page.getByText(/anders erfasst/)).toHaveCount(0)
 })
