@@ -40,6 +40,8 @@ const InsightsSummary = lazy(() => import('@/features/insights/InsightsSummary')
 const ReadinessContextPanel = lazy(() => import('@/features/readiness/ReadinessContextPanel').then((m) => ({ default: m.ReadinessContextPanel })))
 import { pick } from '@/i18n/pick'
 
+const Schwerpunkte = lazy(() => import('@/features/profil/Schwerpunkte').then((m) => ({ default: m.Schwerpunkte })))
+
 // Die Wettkampfkarte steht weit unten und erscheint verzögert (rise 600 ms) —
 // sie wird nachgeladen, damit das Startpaket unter 1100 KB bleibt.
 const CompetitionPanel = lazy(() => import('./CompetitionPanel').then((m) => ({ default: m.CompetitionPanel })))
@@ -223,7 +225,11 @@ export function OverviewScreen() {
        * Rahmen). Beides sagt nicht, WAS zu tun ist — §81.
        */}
       <div className="mb-4 grid gap-4 md:grid-cols-2 md:items-start">
-        <LeverPanel gap={gap} compact className="rise" style={{ ['--rise-delay' as string]: '520ms' }} />
+        {gap.ranked.length > 0 ? (
+          <LeverPanel gap={gap} compact className="rise" style={{ ['--rise-delay' as string]: '520ms' }} />
+        ) : (
+          <Suspense fallback={null}><Schwerpunkte compact /></Suspense>
+        )}
         <Suspense fallback={null}>
           <CompetitionPanel data={data} className="rise" style={{ ['--rise-delay' as string]: '600ms' }} />
         </Suspense>

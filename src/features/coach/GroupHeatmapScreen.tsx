@@ -10,6 +10,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
+import { GruppenBezug } from '@/features/profil/GruppenBezug'
 import { groupHeatmap, PATTERN_MIN_ATHLETES, type HeatmapGroup } from '@/domain/groupHeatmap'
 import { OPEN_AXIS_MAX_SCORE, OPEN_AXIS_MIN_REQUIREMENT } from '@/domain/requirementGap'
 import { formatNumber } from '@/lib/format'
@@ -46,7 +47,9 @@ export function GroupHeatmapScreen() {
       {role !== 'coach' || measured < 2 ? (
         <EmptyState title={t('coachDash.heatmap.title')} body={t('coachDash.heatmap.empty')} />
       ) : (
-        groups.map((group) => <GroupBlock key={group.disciplineId ?? 'general'} group={group} />)
+        <GruppenBezug athletes={athletes}>
+          {groups.map((group) => <GroupBlock key={group.disciplineId ?? 'general'} group={group} />)}
+        </GruppenBezug>
       )}
 
       <p className="mt-4 max-w-[70ch] text-[12px] leading-relaxed text-ink-muted">

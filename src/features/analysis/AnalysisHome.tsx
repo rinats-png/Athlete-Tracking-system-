@@ -21,6 +21,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
 import { axisLabel } from '@/data/profileAxes'
+import { Schwerpunkte } from '@/features/profil/Schwerpunkte'
 import { radarProfile } from '@/lib/scoring'
 import { limiters, strengths } from '@/domain/insights'
 import { requirementGap } from '@/domain/requirementGap'
@@ -121,6 +122,8 @@ export function AnalysisHome() {
           <p className="relative mt-1.5 text-[14px] text-ink-secondary">{t('insights.noFindings')}</p>
         )}
       </section>
+
+      <Schwerpunkte className="mb-3" />
 
       <div className="grid gap-3 md:grid-cols-2 md:items-start md:gap-4">
         <Panel>

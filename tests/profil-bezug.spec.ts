@@ -1,0 +1,230 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+import { openGuest } from './helpers'
+
+/**
+ * Leistungsprofil ohne Fremdvergleich (Betreiberentscheidung 23.12., Abschnitt 2):
+ * Entwicklung gegen den Ausgangswert, eigene Ziele, getrennte Schwerpunkte.
+ */
+const result = (slug: string, key: string, value: number, day: string) => ({
+  id: `${slug}-${day}`,
+  testSlug: slug,
+  performedAt: `${day}T12:00:00.000Z`,
+  createdAt: `${day}T12:00:00.000Z`,
+  values: { [key]: value },
+  metrics: slug === 'cooper_12min' ? { vo2max_ml_kg_min: Math.round((value - 504.9) / 4.473) / 10 * 10 } : {},
+  score: value,
+  bodyWeightKg: 75,
+  ageYears: 26,
+  sex: 'male',
+  attempts: [],
+  attemptSelection: null,
+  protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+  photo: null,
+  context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+  assessmentId: null,
+})
+
+const RESULTS = [
+  // Fünf Messungen mit Einbruch am Ende: Rückschritt über dem Messfehler.
+  ...[2400, 2420, 2410, 2430, 2150].map((v, i) => result('cooper_12min', 'distanceM', v, `2026-${String(6 + i).padStart(2, '0')}-10`)),
+  // Stetiger Zuwachs, weit über dem Messfehler gegen den Ausgangswert.
+  ...[8, 9, 10, 11, 18].map((v, i) => result('pull_up_max_reps', 'reps', v, `2026-${String(6 + i).padStart(2, '0')}-12`)),
+  // Zwei Messungen: noch kein Urteil.
+  result('grip_strength', 'gripKg', 50, '2026-02-01'),
+  result('grip_strength', 'gripKg', 52, '2026-03-01'),
+  // Eine Messung: nichts zu vergleichen.
+  result('plank_hold', 'durationSeconds', 120, '2026-11-01'),
+]
+
+async function seed(page: Page, { goals = true, locale = 'de', theme = 'dark', coach = false } = {}) {
+  await openGuest(page)
+  await page.evaluate(({ results, goals, locale, theme, coach }) => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const athlete = data.athletes[0]
+    Object.assign(athlete.profile, { disciplineId: 'judo', sex: 'male', birthDate: '2000-03-01', firstName: 'Prüf' })
+    athlete.results = [...results].reverse()
+    athlete.profile.testGoals = goals ? { cooper_12min: 2800, pull_up_max_reps: 22, deadlift_1rm: 180 } : {}
+    if (coach) {
+      data.role = 'coach'
+      const second = JSON.parse(JSON.stringify(athlete))
+      second.id = 'zweite'
+      second.isSelf = false
+      second.name = 'B'
+      athlete.name = 'A'
+      athlete.isSelf = false
+      data.athletes.push(second)
+      const account = JSON.parse(localStorage.getItem('kydon.account.v1')!)
+      localStorage.setItem('kydon.account.v1', JSON.stringify({ ...account, role: 'coach', planId: 'coach_pro' }))
+    }
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    localStorage.setItem('kydon.locale', locale)
+    localStorage.setItem('kydon.theme', theme)
+  }, { results: RESULTS, goals, locale, theme, coach })
+}
+
+async function open(page: Page, path: string) {
+  await page.goto(path, { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('h1').first()).toBeVisible()
+}
+
+const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+
+const BILDER = process.env.PROFIL_BILDER
+
+test.describe('Bilder', () => {
+  test.skip(!BILDER, 'nur für Aufnahmen: PROFIL_BILDER=<Verzeichnis>')
+  for (const theme of ['light', 'dark']) {
+    for (const [name, path] of [['profil', '/performance'], ['analyse', '/analyse'], ['uebersicht', '/uebersicht'], ['bericht', '/bericht'], ['heatmap', '/trainer/heatmap']]) {
+      test(`${name} ${theme}`, async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 })
+        await seed(page, { theme, coach: name === 'heatmap' })
+        await open(page, path)
+        await page.waitForTimeout(1500)
+        await page.screenshot({ path: `${BILDER}/${name}-${theme}.png`, fullPage: true })
+      })
+    }
+  }
+})
+
+test.describe('Profil ohne Fremdvergleich', () => {
+  test('Entwicklung: jede Achse sagt ihren Stand, fehlende sind nicht null', async ({ page }) => {
+    await seed(page)
+    await open(page, '/performance')
+    const panel = page.getByTestId('bezugs-profil')
+    await panel.getByRole('radio', { name: 'Entwicklung' }).click()
+    await expect(panel).toContainText('Gegen deinen eigenen Ausgangswert')
+    await expect(panel.getByTestId('bezug-test-pull_up_max_reps').first()).toContainText('mehr als deine übliche Schwankung')
+    await expect(panel.getByTestId('bezug-test-plank_hold').first()).toContainText('Eine Messung')
+    await expect(panel.locator('[data-kind="missing"]').first()).toBeAttached()
+    await expect(panel).toContainText('nicht gemessen')
+    // Kein Fremdvergleich in dieser Ansicht.
+    await expect(panel.getByTestId('bezug-entwicklung')).not.toContainText(/P\d\d|Perzentil/)
+  })
+
+  test('Ziele: Anteil des eigenen Wegs, Ziel ohne Messung bleibt ohne Zahl', async ({ page }) => {
+    await seed(page)
+    await open(page, '/performance')
+    const panel = page.getByTestId('bezugs-profil')
+    await panel.getByRole('radio', { name: 'Ziele' }).click()
+    await expect(panel).toContainText('Gegen deine eigenen Ziele')
+    // Von 8 auf 18 von 22: 10 von 14 Schritten.
+    await expect(panel.getByTestId('bezug-ziel-pull_up_max_reps').first()).toContainText('71 % des Wegs')
+    await expect(panel.getByTestId('bezug-ziel-deadlift_1rm').first()).toContainText('noch keine Messung')
+    // Von 18 auf 22 ist mehr als die Schwankung: kein Vorbehalt.
+    await expect(panel.getByTestId('bezug-ziel-pull_up_max_reps').first().getByTestId('bezug-ziel-schwankung')).toHaveCount(0)
+  })
+
+  test('ohne Ziele steht da, wo man eines setzt', async ({ page }) => {
+    await seed(page, { goals: false })
+    await open(page, '/performance')
+    await page.getByRole('radio', { name: 'Ziele' }).click()
+    await expect(page.getByTestId('bezug-keine-ziele')).toBeVisible()
+  })
+
+  test('Umschalter mit der Tastatur', async ({ page }) => {
+    await seed(page)
+    await open(page, '/performance')
+    const group = page.getByTestId('bezugs-profil').getByRole('radiogroup')
+    await group.getByRole('radio', { name: 'Entwicklung' }).click()
+    await page.keyboard.press('ArrowRight')
+    await expect(group.getByRole('radio', { name: 'Ziele' })).toBeFocused()
+    await expect(group.getByRole('radio', { name: 'Ziele' })).toHaveAttribute('aria-checked', 'true')
+  })
+
+  test('Schwerpunkte: drei getrennte Listen, keine Gesamtrangfolge', async ({ page }) => {
+    await seed(page)
+    await open(page, '/performance')
+    const box = page.getByTestId('schwerpunkte')
+    await expect(box.getByTestId('fokus-rueckschritt')).toContainText('Cooper')
+    await expect(box.getByTestId('fokus-rueckschritt')).not.toContainText('Klimm')
+    // Ziele: der grösste offene Anteil zuerst (Cooper liegt hinter dem Start).
+    await expect(box.getByTestId('fokus-ziele').getByRole('listitem').first()).toContainText('Cooper')
+    await expect(box.getByTestId('fokus-faellig')).toContainText('Zuletzt am')
+    await expect(box.getByTestId('fokus-grenzen')).toContainText('nicht gegeneinander reihen')
+  })
+
+  test('Bericht führt Entwicklung und Ziele als eigene Abschnitte', async ({ page }) => {
+    await seed(page)
+    await open(page, '/bericht')
+    await expect(page.getByTestId('bericht-entwicklung')).toBeVisible()
+    await expect(page.getByTestId('bericht-ziele')).toBeVisible()
+  })
+
+  test('Trainer: Gruppenansicht zählt Rückschritte und erreichte Ziele', async ({ page }) => {
+    await seed(page, { coach: true })
+    await open(page, '/trainer/heatmap')
+    const view = page.getByTestId('gruppen-bezug')
+    await view.getByRole('radio', { name: 'Entwicklung' }).click()
+    await expect(view.getByTestId('bezug-basis')).toContainText('eigenen Ausgangswert')
+    await expect(view.locator('tfoot')).toContainText('/ 2')
+    await view.getByRole('radio', { name: 'Ziele' }).click()
+    await expect(view.locator('tbody')).toContainText('71 %')
+  })
+
+  for (const theme of ['light', 'dark']) {
+    for (const bezug of ['Entwicklung', 'Ziele']) {
+      test(`320 px und axe: ${bezug}, ${theme}`, async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 700 })
+        await seed(page, { theme })
+        await open(page, '/performance')
+        await page.getByRole('radio', { name: bezug }).click()
+        await expect(page.getByTestId('bezug-basis')).toBeVisible()
+        expect(await overflow(page)).toBeLessThanOrEqual(0)
+        await page.waitForTimeout(800)
+        const scan = await new AxeBuilder({ page }).include('[data-testid="bezugs-profil"]').include('[data-testid="schwerpunkte"]').analyze()
+        expect(scan.violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([])
+      })
+    }
+  }
+
+  for (const locale of ['en', 'fr', 'es', 'sv', 'da', 'nb', 'nl']) {
+    test(`320 px ohne fehlende Schlüssel: ${locale}`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 700 })
+      await seed(page, { locale })
+      await open(page, '/performance')
+      for (const i of [1, 2]) {
+        await page.getByTestId('bezugs-profil').getByRole('radio').nth(i).click()
+        await expect(page.getByTestId('bezug-basis')).toBeVisible()
+        await expect(page.locator('main')).not.toContainText('profilBezug.')
+        expect(await overflow(page)).toBeLessThanOrEqual(0)
+      }
+    })
+  }
+
+  test('320 px: Gruppenansicht bleibt in der Seite, die Tabelle rollt in sich', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 })
+    await seed(page, { coach: true })
+    await open(page, '/trainer/heatmap')
+    for (const bezug of ['Entwicklung', 'Ziele']) {
+      await page.getByTestId('gruppen-bezug').getByRole('radio', { name: bezug }).click()
+      await expect(page.getByTestId('bezug-basis')).toBeVisible()
+      expect(await overflow(page)).toBeLessThanOrEqual(0)
+      await page.waitForTimeout(800)
+      const scan = await new AxeBuilder({ page }).include('[data-testid="gruppen-bezug"]').analyze()
+      expect(scan.violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([])
+    }
+  })
+
+  for (const [path, testid] of [['/analyse', 'schwerpunkte'], ['/uebersicht', 'schwerpunkte'], ['/bericht', 'bericht-entwicklung']]) {
+    test(`320 px: ${path}`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 700 })
+      await seed(page)
+      await open(page, path)
+      await expect(page.getByTestId(testid)).toBeVisible()
+      expect(await overflow(page)).toBeLessThanOrEqual(0)
+    })
+  }
+
+  test('ein Ziel knapp neben dem Stand sagt, dass es in der Schwankung liegt', async ({ page }) => {
+    await seed(page)
+    await page.addInitScript(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      for (const a of data.athletes) a.profile.testGoals = { cooper_12min: 2160 }
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    })
+    await open(page, '/performance')
+    await page.getByRole('radio', { name: 'Ziele' }).click()
+    await expect(page.getByTestId('bezug-ziel').getByTestId('bezug-ziel-schwankung')).toContainText('kleiner als deine Schwankung')
+  })
+})
