@@ -316,8 +316,9 @@ export interface WithdrawnReference {
  *                     Reihenfolge aus T17:00 gilt nur noch beim Cooper-Test; T17:00 und T17:30 waren Zwischenstände auf einem
  *                     Arbeitszweig und wurden nie ausgeliefert.
  *   2026-12-23T18:30  Squat Jump (Handball, Fussball) wieder als Orientierung, nur 18 bis 34 Jahre, als «Spanne aller Sportarten» benannt.
+ *   2026-12-23T19:00  Wingate, Erwachsene wieder frei: Die Quelle nennt 22 bis 39 Jahre, am Original gegengelesen.
  */
-export const REFERENCE_VERSION = '2026-12-23T18:30'
+export const REFERENCE_VERSION = '2026-12-23T19:00'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

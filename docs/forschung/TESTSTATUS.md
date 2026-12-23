@@ -1,6 +1,6 @@
 # Status je Test: wissenschaftlicher Fremdvergleich
 
-Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-23T18:30.
+Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-23T19:00.
 
 | Status | Tests |
 |---|---|
@@ -30,7 +30,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `pull_up_max_reps` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-021-04784-4 | Nur Orientierung für m+w 17–21 J. | – |
 | `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s11357-021-00410-5, 10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014 | Nur Orientierung für m+w 18–79 J.; m+w genau 5, 10, 15 J.; m+w 25–79 J. | – |
 | `plank_hold` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/app15052722, 10.1186/s12889-018-5891-x | Nur Orientierung für m/w 18–62 J.; m+w 8–12 J. | – |
-| `wingate_30s` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.01619 | Nur Orientierung für m 12–20 J. (football) | – |
+| `wingate_30s` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.01619 | Nur Orientierung für m 12–39 J. (football) | – |
 | `vo2max_ergospirometry` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-025-05978-w, 10.1371/journal.pone.0064319 | Nur Gruppenmittel für m+w 55–75 J.; m+w 20–90 J. | – |
 | `taaa_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1371/journal.pone.0264910 | Nur Gruppenmittel für m 18–35 J. (taekwondo) | – |
 | `shuttle_5x5m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/ijerph22030417 | Nur Gruppenmittel für m+w 6–12 J. | – |

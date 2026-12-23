@@ -395,7 +395,7 @@ test.describe('Gruppe C: Ausdauer und Zeiten', () => {
     const s = (alter: number, niveau: PerformanceLevel = 'competitive', sport = 'football') => person(sport, niveau, alter)
     const werte = { avgPowerW: 600, brakeLoad: 75 }
     expect([15, 20, 21, 22, 39, 40].map((a) => selectReferences('wingate_30s', werte, s(a)).all.map((c) => c.ruleId)[0] ?? null)).toEqual([
-      'wingate-nikolaidis-male-15', 'wingate-nikolaidis-male-20', null, null, null, null,
+      'wingate-nikolaidis-male-15', 'wingate-nikolaidis-male-20', null, 'wingate-nikolaidis-male-ab22', 'wingate-nikolaidis-male-ab22', null,
     ])
     for (const [was, w, wer] of [['9 %', { ...werte, brakeLoad: 90 }, s(15)], ['Radsport', werte, s(15, 'competitive', 'road_cycling')], ['Freizeit', werte, s(25, 'recreational')]] as const) {
       expect(selectReferences('wingate_30s', w, wer).all, was).toEqual([])
@@ -830,4 +830,17 @@ test('Anleitung: Bei Tests mit eigenem Ablauf je Variante steht, dass dieser gil
   await page.goto('/tests/grip_strength')
   await expect(page.getByTestId('procedure-house-rule').first()).toBeAttached()
   await expect(page.getByTestId('procedure-variant-rule')).toHaveCount(0)
+})
+
+test('Wingate, Erwachsene: 22 bis 39 Jahre stehen in der Quelle, der Vergleich ist frei', () => {
+  const alter = REFERENZBASIS.eintraege.find((e) => e.id === 'wingate-nikolaidis-male-ab22')!.alter
+  expect(alter).toMatchObject({ min: 22, max: 39, annahme: null })
+  expect(alter.angabeQuelle).toContain('22–39 years old')
+  const bei = (a: number, niveau: PerformanceLevel | null = 'competitive') => selectReferences('wingate_30s', { avgPowerW: 600, brakeLoad: 75 }, person('football', niveau, a))
+  for (const a of [22, 30, 39]) {
+    expect(bei(a).all.map((c) => c.ruleId), String(a)).toEqual(['wingate-nikolaidis-male-ab22'])
+    expect(bei(a).primary, String(a)).toBeNull()
+  }
+  for (const a of [21, 40]) expect(bei(a).all, String(a)).toEqual([])
+  expect(bei(30, null).all).toEqual([])
 })

@@ -19,12 +19,11 @@ Seit Commit 34b93e03 ohne Vergleich. **Entschieden am 23.12.2026 (Urteil Wissens
 | `lactate_step_test` | `laktat_dmax_kader` | 10.1007/s00421-022-05084-1 | 15,8 ± 1,4 und 15,2 ± 1,1 Jahre, unter 19 | ab 13 | 2 | keiner |
 | `lactate_step_test` | `laktat4_fussball` | 10.3389/fphys.2019.00886 | über 18,0 Jahre, 24,7 ± 4,4 | bis 35 | 1 | keiner |
 | `multiple_jump_test` | `sprung105_drei_durchgaenge` | 10.3390/sports14110482 | ab 18 Jahren, im Mittel 37 Jahre, SD 8 bis 11 | bis 60 | 2 | keiner |
-| `wingate_30s` | `wingate_fussball_erw` | 10.3389/fphys.2018.01619 | ≥ 22 Jahre | bis 39 | 1 | 9 |
 | `row_2000m` | `rudern_regatta` | 10.3390/jfmk11010039 | über 18 Jahre | bis 39 (nur Gruppe ab 19) | 1 | 4 |
 
-Zusammen waren es 21 Vergleiche; Squat Jump (2) ist seit T18:30 wieder frei. Sechs Tests bleiben ohne ihren einzigen Fremdvergleich.
+Zusammen waren es 21 Vergleiche; Squat Jump (2) und Wingate Erwachsene (1) sind wieder frei. Sechs Tests bleiben ohne ihren einzigen Fremdvergleich.
 
-**Berichtigung `wingate_fussball_erw`:** Die Obergrenze 39 ist nicht von KYDON gesetzt. Zusammenfassung und Schlussfolgerung der Quelle nennen «a single adult age group (22–39 years old)», nur die Tabelle schreibt «≥ 22». Unsere erste Lesung hatte das übersehen. Die Gruppe gehört damit nicht unter A. Sie bleibt gesperrt, bis jemand anderes die Stelle gegengelesen hat.
+**Berichtigung `wingate_fussball_erw`:** Die Obergrenze 39 ist nicht von KYDON gesetzt. Zusammenfassung und Schlussfolgerung der Quelle nennen «a single adult age group (22–39 years old)», nur die Tabelle schreibt «≥ 22». Unsere erste Lesung hatte das übersehen. Referenzdatenbank 2 hat die Stellen am Original bestätigt. Die Gruppe gehört damit nicht unter A und vergleicht seit T19:00 wieder.
 
 ## B. Aus Angaben der Quelle abgeleitet
 

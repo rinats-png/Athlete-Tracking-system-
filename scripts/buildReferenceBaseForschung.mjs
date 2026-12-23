@@ -25,7 +25,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.19'
+const VERSION = 'forschung.20'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -953,7 +953,7 @@ function wingate() {
       vorgaben: { brakeLoad: 75 },
       messverfahren: 'Wingate 30 s, Bremslast 0,075 × Körpergewicht; Start und Haltung nicht genannt', geraet: 'Monark 874', land: 'Griechenland',
       bereich: 'Fussballer aus Vereinen der Region Athen, Vorbereitungsphase 2009–2018',
-      alter: { min: alter, max: erw ? 39 : alter, angabeQuelle: erw ? '≥ 22 Jahre' : `${alter} Jahre`, ...(erw ? { annahme: 'Die Quelle nennt keine obere Grenze; 39 ist eine Annahme von KYDON.' } : {}) },
+      alter: { min: alter, max: erw ? 39 : alter, angabeQuelle: erw ? '«22–39 years old» (Zusammenfassung und Schluss), in den Tabellen «≥ 22»' : `${alter} Jahre` },
       geschlecht: 'male',
       statistik: perzentile('Perzentile P5–P95 der mittleren Leistung', P.map((p) => [p, beide(`Nikolaidis ${alter} P${p}`, e(p).wert, b(p).wert)])),
       n: beide(`Nikolaidis ${alter} n`, e(50).n, b(50).n), nBedeutung: 'Personen je Altersgruppe (Table 2)', qualitaet: 'C',
