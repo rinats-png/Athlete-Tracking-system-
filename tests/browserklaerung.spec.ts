@@ -91,3 +91,62 @@ test('Ohne Netz: Der Server ist abgeschaltet, die App startet neu und behält de
     server.close()
   }
 })
+
+/**
+ * Der Abgleich hängt in WebKit ab dem zweiten Laden, also sobald der Service Worker die Seite
+ * steuert. App oder Prüfwerkzeug? Hier antwortet ein echter Server auf fremder Herkunft, einmal
+ * unmittelbar und einmal hinter `route` des Prüfwerkzeugs.
+ */
+test('Gesteuerte Seite: Anfragen an eine fremde Herkunft kommen an, mit und ohne Nachstellung', async ({ browser }) => {
+  test.setTimeout(120_000)
+  const gesehen: string[] = []
+  const dienst = createServer((req, res) => {
+    let koerper = ''
+    req.on('data', (d) => { koerper += d })
+    req.on('end', () => {
+      gesehen.push(`${req.method} ${req.url} ${koerper}`)
+      res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type, apikey, x-client-info', 'access-control-allow-methods': 'GET, POST, DELETE' })
+      res.end('"echt"')
+    })
+  })
+  await new Promise<void>((ok) => dienst.listen(0, 'localhost', ok))
+  const ziel = `http://localhost:${(dienst.address() as AddressInfo).port}`
+  const ctx = await browser.newContext({ serviceWorkers: 'allow', baseURL: test.info().project.use.baseURL, viewport: { width: 390, height: 844 } })
+  try {
+    const page = await ctx.newPage()
+    await openDemo(page)
+    const frage = (pfad: string, method: string) =>
+      page.evaluate(async ([u, m]) => {
+        const lauf = fetch(u, { method: m, headers: { authorization: 'Bearer x', 'content-type': 'application/json' }, ...(m === 'POST' ? { body: '{"a":1}' } : {}) }).then((r) => r.json(), (e) => `Fehler ${e}`)
+        return Promise.race([lauf, new Promise((r) => setTimeout(() => r('hängt'), 8_000))])
+      }, [`${ziel}${pfad}`, method] as const)
+    const gesteuert = () => page.evaluate(() => navigator.serviceWorker.controller != null)
+    const zeile = async (wann: string) => {
+      const steht = await gesteuert()
+      const echt = [await frage('/echt', 'GET'), await frage('/echt', 'POST')]
+      await ctx.route(`${ziel}/nach**`, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: '"nachgestellt"' }))
+      const nach = [await frage('/nach', 'GET'), await frage('/nach', 'POST')]
+      await ctx.unroute(`${ziel}/nach**`)
+      console.log(`[${test.info().project.name}] ${wann}: gesteuert ${steht}; echt ${JSON.stringify(echt)}; hinter route ${JSON.stringify(nach)}`)
+      return echt
+    }
+    await zeile('erstes Laden')
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+    await page.waitForTimeout(2_000)
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect.poll(gesteuert, { timeout: 20_000 }).toBe(true)
+    const echt = await zeile('zweites Laden')
+    console.log(`[${test.info().project.name}] beim echten Dienst angekommen: ${gesehen.join(' | ')}`)
+    expect(echt).toEqual(['echt', 'echt'])
+    // Dieselbe Seite noch einmal: eine Sperre des verlassenen Dokuments darf den nächsten Lauf nicht aufhalten.
+    await page.evaluate(() => { void navigator.locks.request('klaerung', () => new Promise(() => {})) })
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    const frei = await page.evaluate(() => Promise.race([navigator.locks.request('klaerung', () => 'frei'), new Promise((r) => setTimeout(() => r('gesperrt'), 8_000))]))
+    console.log(`[${test.info().project.name}] Sperre nach dem Neuladen: ${frei}`)
+    expect(frei).toBe('frei')
+  } finally {
+    await ctx.close()
+    dienst.closeAllConnections()
+    dienst.close()
+  }
+})

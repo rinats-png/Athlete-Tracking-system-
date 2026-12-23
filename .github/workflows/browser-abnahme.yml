@@ -45,11 +45,14 @@ jobs:
           KYDON_DIST: /tmp/kydon-bau
           KYDON_PORT: '4173'
           KYDON_ALLE_BROWSER: '1'
-        # Dritter Lauf: der umgebaute Abgleich (cloud/p0-gesamt aaad00fd) in beiden Browsern.
+        # Vierter Lauf: derselbe Stand wie der dritte (P0 aaad00fd), aber ohne Service Worker. Dazu die
+        # Klärung, ob eine gesteuerte Seite einen echten Dienst erreicht.
         run: |
           set +e
-          npx playwright test tests/browserklaerung -g 'Ohne Netz' --project=${{ matrix.browser }} --retries=0 --repeat-each=5 --workers=1 --trace off --reporter=list --output=/tmp/erg-a; a=$?
-          npx playwright test tests/abnahme-k-faelle tests/abnahme-abgleich tests/abnahme-p0-sync tests/fremdpruefung- tests/sync- tests/gesundheit tests/konto-loeschen --project=${{ matrix.browser }} --retries=0 --workers=2 --trace off --reporter=list --output=/tmp/erg-b; b=$?
+          npx playwright test tests/browserklaerung -g 'Gesteuerte Seite' --project=${{ matrix.browser }} --retries=0 --repeat-each=3 --workers=1 --trace off --reporter=list --output=/tmp/erg-a; a=$?
+          # Firefox hatte im dritten Lauf keinen gemeinsamen Ausfall, nur vier Einzelfälle.
+          [ '${{ matrix.browser }}' = webkit ] || exit $a
+          KYDON_OHNE_SW=1 npx playwright test tests/abnahme-k-faelle tests/abnahme-abgleich tests/abnahme-p0-sync tests/fremdpruefung- tests/sync- tests/gesundheit tests/konto-loeschen --project=${{ matrix.browser }} --retries=0 --workers=2 --trace off --reporter=list --output=/tmp/erg-b; b=$?
           exit $((a + b))
       - name: Seitenzustand der roten Fälle
         if: failure()

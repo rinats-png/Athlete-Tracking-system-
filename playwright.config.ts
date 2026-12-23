@@ -137,6 +137,8 @@ export default defineConfig({
         viewport: { width: 412, height: 915 },
         hasTouch: true,
         launchOptions: {},
+        // Klärung: in WebKit erreicht `page.route` womöglich nichts, was eine vom Service Worker gesteuerte Seite abruft.
+        ...(process.env.KYDON_OHNE_SW === '1' ? { serviceWorkers: 'block' as const } : {}),
       },
     })),
   ],
