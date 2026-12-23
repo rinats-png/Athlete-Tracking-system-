@@ -7,16 +7,17 @@ Erzeugt mit `node scripts/cloud/zuordnungsmatrix.mjs`. Nicht von Hand ändern.
 | Zählweise | Anzahl | Was gezählt wird | Quelle |
 |---|---|---|---|
 | Formelregister | 54 | Kennzahlen, für die das Register Formel und Beleg führt | `src/domain/formulaRegistry.ts` |
-| Rechenwege | 342 | Stellen im Code, an denen gerechnet, geschwellt oder gerundet wird | `docs/sprint/MATHEMATIK-PRUEFUNG.md` |
+| Rechenwege | 359 | Stellen im Code, an denen gerechnet, geschwellt oder gerundet wird | `docs/sprint/MATHEMATIK-PRUEFUNG.md`, `RECHENWEGE-NACHTRAG.md` |
 | Externe Kennzahlenschlüssel | 100 | Schlüssel, die eine externe Prüfung beurteilt hat; hier steht nur unser eigenes Urteil | `docs/sprint/EXTERNER-ABGLEICH.csv` |
 
 Der Auftrag nennt 52 Registereinträge; das ist der Stand von `cloud/integration`. Mit `cloud/s-korrektur-register` kommt `swft_index` dazu, mit diesem Zweig `css_pace_s_100m`.
-Von den 100 externen Schlüsseln heissen 53 wie ein Registereintrag, 47 gibt es nur im Testkatalog. Keinen externen Schlüssel haben im Register `race_station_change` und 236 der Rechenwege; für sie sagt der Abgleich nichts.
+Von den 100 externen Schlüsseln heissen 53 wie ein Registereintrag, 47 gibt es nur im Testkatalog. Keinen externen Schlüssel haben im Register `race_station_change` und 251 der Rechenwege; für sie sagt der Abgleich nichts.
+Bis zum 23.12. nannte diese Matrix 342 Rechenwege. Dazu kommen 17 aus Dateien, die seit dem Prüfstand neu sind; Änderungen in älteren Dateien sind nicht nachgezählt.
 Die Nummern 00 bis 99 sind Prüfnummern des Abgleichs, keine Kennungen von KYDON.
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
-76 der 342 Rechenwege gehören zu mindestens einem Registereintrag, 266 zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
-Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (`WEGE` im Skript) und in Stichproben gegengeprüft (155 von 342 Wegen); die dort gefundenen Fehler sind berichtigt, die übrigen Zeilen sind ungeprüft. Alles Übrige liest das Skript.
-Stand auf diesem Zweig: 289 geprüft, 33 behoben, 1 entfallen, 3 weiter abweichend, 16 nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
+78 der 359 Rechenwege gehören zu mindestens einem Registereintrag, 281 zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
+Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (`WEGE` im Skript) und in Stichproben gegengeprüft (155 von 359 Wegen); die dort gefundenen Fehler sind berichtigt, die übrigen Zeilen sind ungeprüft. Alles Übrige liest das Skript.
+Stand auf diesem Zweig: 299 geprüft, 33 behoben, 1 entfallen, 4 weiter abweichend, 22 nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12., bei den Nummern F aus dem Nachtrag vom 23.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
 Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfstand; heutige Zeilennummern können abweichen.
 
 ## A. Vom Register aus
@@ -52,7 +53,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | `hrv_rmssd_ms` | publiziert | C-14 | – | 25 |
 | `sinclair_points` | publiziert | B-04, B-05 | `clean_and_jerk_1rm`, `snatch_1rm`, `clean_1rm` | 26 |
 | `avg_power_w` | publiziert | B-21b | `row_2000m`, `row_1000m`, `row_500m` | 27 |
-| `typical_error_percent` | publiziert | A-04, A-05, A-11 | – | 28 |
+| `typical_error_percent` | publiziert | A-04, A-05, A-11, A-21, D-19 | – | 28 |
 | `load_monotony` | publiziert | C-04, C-28 | – | 29 |
 | `acute_chronic_ratio` | publiziert | C-05, C-28 | – | 30 |
 | `run_volume_jump` | vorläufig | C-30 | – | 31 |
@@ -99,7 +100,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | A-16 | Veränderungsbericht | `domain/change.ts:432` | geprüft (22.12.) | – | – |
 | A-17 | passender veröffentlichter Messfehler | `domain/performanceAssessment.ts:112` | geprüft (22.12.) | – | – |
 | A-18 | Stufe, persönliche Beste, Ausreisser (Dixon), langer Abstand | `domain/performanceAssessment.ts:139` | geprüft (22.12.) | – | – |
-| A-21 | Trend: Gerade, Änderung, %, Urteil | `domain/analytics.ts:109` | geprüft (22.12.) | – | – |
+| A-21 | Trend: Gerade, Änderung, %, Urteil | `domain/analytics.ts:109` | geprüft (22.12.) | `typical_error_percent` | 28 |
 | A-22 | vorläufige Richtung | `domain/analytics.ts:171` | geprüft (22.12.) | – | – |
 | A-23 | erste gegen letzte Messung; Terminvergleich | `domain/analytics.ts:207` | geprüft (22.12.) | – | – |
 | A-24 | Belastbarkeit des Profils | `domain/analytics.ts:342` | geprüft (22.12.) | – | – |
@@ -238,7 +239,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | B-43e | Seilklettern Höhenmeter | `data/testCatalogDocument.ts:212` | geprüft (22.12.) | – | 76 |
 | B-43f | Kampfrunden Summe und Abfall | `data/testCatalogRaceSim.ts:87` | geprüft (22.12.) | – | 72, 73 |
 | B-44a | beidseitig: schwächere Seite und Asymmetrie (Pistol, Brücke, Copenhagen) | `data/testCatalogFieldV2.ts:63` | geprüft (22.12.) | – | 75, 85, 86 |
-| B-44b | Seitstütz und Adduktorenkraft | `data/testCatalogLibrary.ts:98` | geprüft (22.12.) | – | 85, 86, 91 |
+| B-44b | Seitstütz und Adduktorenkraft | `data/testCatalogLibrary.ts` (Seitstütz und `peakForceN`, zwei Stellen) | geprüft (22.12.) | – | 85, 86, 91 |
 | B-44c | Einbeinsprung LSI | `data/testCatalogLibrary.ts:565` | geprüft (22.12.) | – | 87, 88 |
 | B-45 | Griffwert | `domain/sportScores.ts:88` | geprüft (22.12.) | `grip_score` | 05 |
 | B-46 | Kampfausdauerwert | `domain/sportScores.ts:117` | geprüft (22.12.) | `fight_endurance_score` | 06 |
@@ -357,7 +358,7 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | D-16 | Laufende Einheit: Dauer, Pausen, vergessen | `domain/activeWorkout.ts:130` | geprüft (22.12.) | – | – |
 | D-17 | Freie Einheit: Sätze, Wiederholungen, Pause | `domain/freeSession.ts:29` | geprüft (22.12.) | – | – |
 | D-18 | Cockpit-Signale 7 gegen 28 Tage, Datenlücken | `domain/cockpit.ts:100` | geprüft (22.12.) | – | – |
-| D-19 | Übersicht, Wirkungsbericht, Entscheidungsfenster | `domain/cockpit.ts:208` | geprüft (22.12.) | – | – |
+| D-19 | Übersicht, Wirkungsbericht, Entscheidungsfenster | `domain/cockpit.ts:208` | geprüft (22.12.) | `typical_error_percent` | 28 |
 | D-20 | Montagsbericht: Countdown, nächste Messung, leer | `domain/mondayBrief.ts:31` | geprüft (22.12.) | – | – |
 | D-21 | Wochenziel: vier Fenster und Abweichung | `domain/weeklyPlan.ts:35` | geprüft (22.12.) | – | – |
 | D-22 | Verfügbarkeit und Neuzugänge | `domain/availability.ts:73` | geprüft (22.12.) | – | – |
@@ -424,6 +425,23 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 | E-22 | Supersatz nach Lösen der mittleren Übung | `domain/superset.ts:74` | behoben (M-E02), Prüffall verlangt den richtigen Wert | – | – |
 | E-23 | Uhr: trainierte Zeit, Tagebuchminuten, Zeit-Notiz «auf Zeit» | `features/workout/ClockScreen.tsx:110` | offen: Steckt in der Komponente, nicht als reine Funktion erreichbar. | – | – |
 | E-24 | Vergessene Einheit bei Trainer mit mehreren Athleten | `features/workout/saveForgotten.ts:17` | offen: Braucht Speicher und Sprachdaten; nur gelesen. | – | – |
+| F-01 | Hinweis zum Sprungprofil: Zusatzlast unter 25 % des Körpergewichts | `domain/entryHints.ts` | geprüft (22.12.) (23.12.), 2 Grenzfälle | – | – |
+| F-02 | Hinweis: Puls nach einer Minute höher als am Ende | `domain/entryHints.ts` | geprüft (22.12.) (23.12.), 2 Grenzfälle | – | – |
+| F-03 | Fliegende 20 m aus zwei Zwischenzeiten | `domain/flyingSplits.ts` | geprüft (22.12.) (23.12.), 2000 Zufallspaare | – | – |
+| F-04 | Stufen der Gruppengrösse (30, 50, 120, 200, 400) | `domain/groupSize.ts` | geprüft (22.12.) (23.12.), alle Grenzen | – | – |
+| F-05 | Viertel der Gruppe | `domain/groupSize.ts` | geprüft (22.12.) (23.12.), alle Grenzen | – | – |
+| F-06 | 95-%-Bereich eines Rangs (Wilson) | `domain/rankDisplay.ts` | geprüft (22.12.) (23.12.), 500 Fälle gegen die quadratische Gleichung | – | – |
+| F-07 | Rang nur auf Marken der Quelle, sonst Spanne | `domain/rankDisplay.ts` | offen: Regel gelesen, nicht gerechnet | – | – |
+| F-08 | Seitenunterschied beim 505 gegen die eigene Schwankung | `domain/sideDifference.ts` | geprüft (22.12.) (23.12.), Fehlalarm 4,1 % in 6000 Reihen | – | – |
+| F-09 | Termin der nächsten Messung am Ergebnis | `domain/outlook.ts` | offen: abweichend (S-5) | – | – |
+| F-10 | Abstand zum Ziel gegen die Schwankung | `domain/evaluation.ts` | offen: noch nicht unabhängig gerechnet | – | – |
+| F-11 | Grenzen berechneter Werte beim Import | `domain/derivedLimits.ts` | offen: noch nicht unabhängig gerechnet | – | – |
+| F-12 | Vorbehalt «nicht ausbelastet» unter RPE 8 | `domain/testEffort.ts` | offen: Regel gelesen, nicht gerechnet | – | – |
+| F-13 | Tragetest: Last und Strecke passen zur Durchführung | `domain/variantCheck.ts` | geprüft (22.12.) (23.12.), 5 Fälle | – | – |
+| F-14 | Mehrfachsprung: Index passt zu Höhe und Kontaktzeit | `domain/variantCheck.ts` | geprüft (22.12.) (23.12.), Höhen 5 bis 60 cm | – | – |
+| F-15 | Bosco: mittlere Flugzeit ab 1 s ist ein Eingabefehler | `domain/resultCaveats.ts` | offen: Regel gelesen, nicht gerechnet | – | – |
+| F-16 | Gespeicherte Werte nach heutiger Regel, Toleranz 0,002 | `domain/storedRules.ts` | offen: im Ablauf angesehen, Toleranz nicht gerechnet | – | – |
+| F-17 | Gewichtsklassen im Kraftdreikampf, unter 120 Personen nur der Median | `data/referenceBase/openpowerlifting.ts` | geprüft (22.12.) (23.12.), 5 Klassengrenzen; Median-Regel nur gelesen | – | – |
 
 ## C. Kennzahlen im Testkatalog ohne Registereintrag
 
@@ -509,7 +527,7 @@ Hilfsliste für den Abgleich, keine vierte Zählung der Formeln: 74 Haupt- und a
 ## D. Die 100 externen Schlüssel
 
 Verglichen auf `eb14f416` (Stand der externen Prüfung) und `a3197399`. Begründung und Abläufe: [EXTERNER-ABGLEICH.md](EXTERNER-ABGLEICH.md).
-57 bestätigt, 31 bereits behoben, 4 nur einseitig beobachtet, 6 methodisch strittig, 2 offen. «Bestätigt» heisst: unsere Prüfung kommt zum selben Ergebnis, auch wenn es keinen Mangel gibt. Bei 27 Schlüsseln bleibt am 23.12. noch etwas zu tun.
+57 bestätigt, 31 bereits behoben, 4 nur einseitig beobachtet, 6 methodisch strittig, 2 offen. «Bestätigt» heisst: unsere Prüfung kommt zum selben Ergebnis, auch wenn es keinen Mangel gibt. Bei 29 Schlüsseln bleibt am 23.12. noch etwas zu tun.
 
 | Nr. | Schlüssel | Rechenwege | Betrifft | Unser Befund | Gleich? | Gefunden | Entscheidung | Heute noch Mangel |
 |---|---|---|---|---|---|---|---|---|
@@ -529,9 +547,9 @@ Verglichen auf `eb14f416` (Stand der externen Prüfung) und `a3197399`. Begründ
 | 13 | `fuel_carbs_g_per_kg` | C-40 | – | Spannen wie in der Quelle; die Proteinspanne ist als eigene Festlegung aus Krafttrainingsdaten bezeichnet | ja | – | bestätigt | nein |
 | 14 | `fuel_sport_carbs_g_per_kg` | C-39 | – | Umrechnung stimmt; Zuordnung zu Sportarten ist als Übertragung bezeichnet | ja | – | bestätigt | nein |
 | 15 | `run_vdot` | C-24, C-25 | Eingabe | Formel stimmt. Bewegungszeit hat Vorrang vor der verstrichenen Zeit, lange Pausen können den Wert heben | ja | erst durch den Abgleich | methodisch strittig | nein |
-| 16 | `run_race_riegel` | C-23, C-25 | – | Potenzgesetz stimmt; Modellprognose, keine Sicherheit | ja | – | bestätigt | nein |
+| 16 | `run_race_riegel` | C-23, C-25 | Beschreibung | Potenzgesetz stimmt. Gerechnet wird wie beim VDOT (15) mit der Bewegungszeit: 10 km in 46:00 bewegt und 50:00 gesamt ergibt 5 km in 22:04 statt 24:00. Der Registertext sagt das nur beim VDOT | ja | Gegenprüfung vom 23.12. | bestätigt | ja |
 | 17 | `run_form_banister` | C-28 | Rechnung | Der Startwert mittelt bis zu 28 spätere Tage, frühe Tage ändern sich also nachträglich. Gezeigt wird die Form erst ab 28 Tagen, dann ist der Startwert fest | teilweise | – | methodisch strittig | nein |
-| 18 | `run_load` | C-27 | – | Eigener Lastwert, so bezeichnet; geschätzte Lasten werden gezählt | ja | – | bestätigt | nein |
+| 18 | `run_load` | C-27 | Beschreibung | Eigener Lastwert, so bezeichnet. Fehlt der Ruhepuls, gilt 50: Puls 140 bei Schwelle 170 ergibt 56 je Stunde, mit Ruhepuls 70 wären es 49. Die Datenkarte sagt «angenommen», die Zahl der geschätzten Einheiten zählt diese nicht mit | ja | Gegenprüfung vom 23.12. | bestätigt | ja |
 | 19 | `run_threshold_hr` | C-26 | – | Näherung aus einem Lauf, so bezeichnet; heute nur Läufe der letzten 365 Tage | ja | selbst, vor dem Paket | bereits behoben | nein |
 | 20 | `run_pace_same_hr` | C-31 | Eingabe | Fehlen die Höhenmeter, gilt der Lauf als flach; am Wert steht das nicht | ja | erst durch den Abgleich | nur einseitig beobachtet | ja |
 | 21 | `run_intensity_rules` | C-32 | Rechnung | «Locker ohne Tempovorgabe» gilt als harte Einheit, weil das Wort Tempo vorkommt | ja | erst durch den Abgleich | bestätigt | ja |
@@ -541,7 +559,7 @@ Verglichen auf `eb14f416` (Stand der externen Prüfung) und `a3197399`. Begründ
 | 25 | `hrv_rmssd_ms` | C-14 | Rechnung | 59,625 s galten als volle Minute; heute wird ungerundet geprüft | ja | selbst, vor dem Paket | bereits behoben | nein |
 | 26 | `sinclair_points` | B-04, B-05 | Rechnung | Der Frauen-Beiwert weicht vom Zyklus 2021–2024 ab (rund 0,06 Punkte). Kennzahl abgeschaltet, deshalb folgenlos | ja | selbst, vor dem Paket | bestätigt | ja |
 | 27 | `avg_power_w` | B-21b | – | 2,8 durch Tempo hoch drei stimmt; Leistung zur mittleren Pace | ja | – | bestätigt | nein |
-| 28 | `typical_error_percent` | A-04, A-05, A-11 | Verfahren | Ein gleichmässiger Anstieg zählt als Streuung: 100/102/104/106 ergibt 1,41 statt 0. Das macht das Urteil vorsichtiger, nicht kühner. Der Registertext «kaum» trifft nur kleine Schritte | ja | erst durch den Abgleich | methodisch strittig | ja |
+| 28 | `typical_error_percent` | A-04, A-05, A-11, A-21, D-19 | Verfahren | Ein gleichmässiger Anstieg zählt als Streuung: 100/102/104/106 ergibt 1,41 statt 0. Das macht das Urteil vorsichtiger, nicht kühner. Der Registertext «kaum» trifft nur kleine Schritte | ja | erst durch den Abgleich | methodisch strittig | ja |
 | 29 | `load_monotony` | C-04, C-28 | Rechnung | Strain wird aus der gerundeten Monotonie gerechnet: 2516 statt 2520 (Tageslasten 60/480/300/0/420/90/600). Lücken gelten nicht mehr als Ruhe | ja | Lücken selbst, Rundung erst durch den Abgleich | bestätigt | ja |
 | 30 | `acute_chronic_ratio` | C-05, C-28 | Rechnung | Eine leere laufende Woche ergab 0; heute kein Wert | ja | selbst, vor dem Paket | bereits behoben | nein |
 | 31 | `run_volume_jump` | C-30 | – | Eigene Schwelle, so bezeichnet; unvollständige Wochen zählen nicht | ja | selbst, vor dem Paket | bereits behoben | nein |

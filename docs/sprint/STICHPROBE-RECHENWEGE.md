@@ -1,6 +1,6 @@
 # Stichprobe: Rechenwege ohne externen Schlüssel
 
-Teil 1 und 2, 23.12.2026. 236 Rechenwege haben keinen Schlüssel im externen Paket. Zuerst geprüft: Wege mit sichtbarem Urteil, Bereich oder Warnung. Teil 1 gerechnet an `f5facbee`, Teil 2 am eigenen Zweig (Stand `ab55f075`), unabhängig in Python mit eigenem t-Quantil. **Nicht abgenommen.**
+Teil 1 und 2, 23.12.2026. 251 von 359 Rechenwegen haben keinen Schlüssel im externen Paket. Zuerst geprüft: Wege mit sichtbarem Urteil, Bereich oder Warnung. Teil 1 gerechnet an `f5facbee`, Teil 2 am eigenen Zweig (Stand `ab55f075`), unabhängig in Python mit eigenem t-Quantil. **Nicht abgenommen.**
 
 ## Neue Befunde
 
@@ -22,6 +22,17 @@ Soll sind rund 5 %. Das 95-%-Band der Vorhersage trifft bei fünf Tagen mit je e
 **S-3, Vergleich von Kamerasätzen (leicht; D-50 und der Rückblick nach dem Satz, `motionRecord.ts`, `feedback/history.ts`).** Dieselbe Ursache wie S-1: Mehrere Sätze einer Einheit zählen als unabhängige Werte. Simulation ohne echte Veränderung (vier Einheiten mit je drei Sätzen, Streuung zwischen den Einheiten 2, innerhalb 1): Beim ersten Satz der fünften Einheit steht in 18 % der Fälle «höher» oder «niedriger», bei den folgenden Sätzen in 1 %. Soll sind rund 5 %. Die Aussage ist richtungsneutral, deshalb leicht. Vorschlag: gegen je einen Wert pro Einheit vergleichen.
 
 **S-4, «% des besten Werts» im Gruppenvergleich (leicht; A-51, `groupCompare.ts`).** Der Anteil wird auch für Kennzahlen ohne echten Nullpunkt gerechnet. Beispiele: Dickson-Index −1, 2 und 8 ergibt 100, −50 und −12 %; Index 0 und 5 ergibt 0 % für den Besten. Bei Stufen (Beep-Test 6 gegen 12) stehen 50 %, obwohl das kein halbes Ergebnis ist. Die Ränge stimmen. Vorschlag: den Anteil dort weglassen, wo `hasRatioScale` schon heute keine Prozente zulässt.
+
+**S-5, Termin der nächsten Messung um einen Tag verschoben (leicht; D-26, F-09, `reminders.ts`, `outlook.ts`).** Zwei Ursachen:
+
+- Erinnerungen, Kalender, Kalenderdatei, Bericht und Push-Termin nehmen den UTC-Tag statt des Ortstags. Messung in Los Angeles am 1. Juni um 20:00, Abstand 14 Tage: 16. statt 15. Juni. In Auckland am 2. Juni um 8:00: 15. statt 16. Juni. In Berlin betrifft es nur Messungen kurz nach Mitternacht.
+- Die Ergebnisseite nimmt den Ortstag, zählt aber Tage zu 24 Stunden. Liegt die Zeitumstellung dazwischen, kippt eine Messung nahe Mitternacht: 20. März 23:30 plus 14 Tage ergibt 4. statt 3. April.
+
+Beide Stellen können deshalb verschiedene Tage nennen. Vorschlag: an beiden den Ortstag nehmen und Kalendertage zählen (`localDay`, `shiftDay` gibt es schon).
+
+## Neue Rechenwege seit der Mathematikprüfung
+
+17 Wege stehen neu in [RECHENWEGE-NACHTRAG.md](RECHENWEGE-NACHTRAG.md): 10 nachgerechnet und richtig, einer abweichend (S-5), 6 noch nicht unabhängig gerechnet.
 
 ## Bestätigt
 

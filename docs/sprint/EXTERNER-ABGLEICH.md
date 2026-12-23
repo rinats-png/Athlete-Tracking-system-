@@ -21,13 +21,13 @@ Bei Widerspruch entschied die Rechnung oder die Quelle, nicht die Mehrheit. Kein
 
 | Entscheidung | Schlüssel |
 |---|---|
-| bestätigt | 57, davon 36 ohne Mangel |
+| bestätigt | 57, davon 34 ohne Mangel |
 | bereits behoben | 31 |
 | methodisch strittig | 6 |
 | nur einseitig beobachtet | 4 |
 | offen | 2 |
 
-Bei 27 Schlüsseln bleibt noch etwas zu tun. «Bestätigt» heisst: gleiches Ergebnis wie die externe Prüfung, mit oder ohne Mangel.
+Bei 29 Schlüsseln bleibt noch etwas zu tun. «Bestätigt» heisst: gleiches Ergebnis wie die externe Prüfung, mit oder ohne Mangel.
 
 Alle Behebungen stammen aus der Zeit vor dem Paket; sie gehen auf unsere eigenen Prüfungen zurück. Einen Fall, in dem die externe Rechnung falsch war, haben wir nicht gefunden. Bei neun Schlüsseln stimmen wir nur teilweise zu, meist weil der Mangel an anderer Stelle sitzt oder ohne Folgen bleibt.
 
@@ -88,6 +88,8 @@ Der Bericht nennt bei allen zehn Tests «keine Vergleichsgruppe, nur Eigenvergle
 
 - **28 Eigene Schwankung.** Ein gleichmässiger Anstieg zählt als Streuung. Das Urteil «besser» kommt dadurch später, nicht früher. Eine Änderung träfe jede Veränderungsaussage; sie braucht eine eigene Prüfung mit echten Verläufen.
 - **15 VDOT.** Bewegungszeit vor verstrichener Zeit: Ein Lauf mit langen Pausen wirkt schneller. Wie oft das vorkommt, ist nicht untersucht.
+- **16 Riegel.** Rechnet ebenfalls mit der Bewegungszeit. 10 km in 46:00 bewegt und 50:00 gesamt ergibt 5 km in 22:04 statt 24:00. Der Registertext sagt das nur beim VDOT.
+- **18 Trainingslast.** Ohne Ruhepuls gilt 50; das steht auf der Datenkarte, nicht neben der Formkurve.
 - **17 Formkurve.** Der Startwert hängt an den ersten 28 Tagen. Ab dann ist er fest.
 - **32 Taper, 35 Blockvergleich, 50 Laufbereiche.** Modell- und Textfragen ohne falsche Zahl auf dem Bildschirm.
 - **49 CMJ/SJ.** Fehlt bei beiden Sprüngen die Messmethode, rechnet KYDON trotzdem, ohne es dort zu sagen.
@@ -108,6 +110,6 @@ Nur Entwurf, nicht gebaut.
 ## Grenzen dieses Abgleichs
 
 - Die Literaturangaben der externen Prüfung haben wir nicht einzeln nachgelesen. Wo nur sie eine Aussage tragen, steht das Urteil auf unserer Rechnung oder auf den schon früher gelesenen Quellen (`docs/forschung/formeln`).
-- 236 der 342 Rechenwege und der Registereintrag `race_station_change` haben keinen externen Schlüssel. Für sie ist nichts zusätzlich belegt.
+- 251 der 359 Rechenwege (bis 23.12. gezählt: 236 von 342) und der Registereintrag `race_station_change` haben keinen externen Schlüssel. Für sie ist nichts zusätzlich belegt.
 - Der Trainervergleich wurde über den Rang am Ergebnis gelesen, nicht über Gruppenbericht oder Übersicht.
 - Prüfungen im Browser: Deutsch, Telefongrösse. Die Namen in den übrigen Sprachen wurden für die Schlüssel 81, 88, 90 und 91 gelesen.

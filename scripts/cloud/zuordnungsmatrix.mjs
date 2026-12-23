@@ -44,7 +44,7 @@ const WEGE = {
   hrv_rmssd_ms: ['C-14'],
   sinclair_points: ['B-04', 'B-05'],
   avg_power_w: ['B-21b'],
-  typical_error_percent: ['A-04', 'A-05', 'A-11'],
+  typical_error_percent: ['A-04', 'A-05', 'A-11', 'A-21', 'D-19'],
   load_monotony: ['C-04', 'C-28'],
   acute_chronic_ratio: ['C-05', 'C-28'],
   run_volume_jump: ['C-30'],
@@ -76,6 +76,7 @@ const WEGE = {
  * ungenau benannt ist. Das Protokoll vom 22.12. bleibt stehen, die Matrix nennt den heutigen Code.
  */
 const HEUTE = {
+  'B-44b': { file: '`data/testCatalogLibrary.ts` (Seitstütz und `peakForceN`, zwei Stellen)' },
   'B-34a': { stand: 'entfallen: Rechenweg nicht mehr im Code' },
   'B-35': { name: 'Sportmodul: Zeitfenster 2 bis 15 min für CS und D′' },
   'B-36': { name: 'Sportmodul: Regression über alle passenden Läufe (CS, D′)' },
@@ -89,9 +90,9 @@ const fail = (m) => {
 }
 
 const registry = [...read('src/domain/formulaRegistry.ts').matchAll(/metricKey: '([^']+)',\s*source: '(\w+)'/g)].map(([, key, source]) => ({ key, source }))
-const paths = read('docs/sprint/MATHEMATIK-PRUEFUNG.md')
+const paths = ['MATHEMATIK-PRUEFUNG.md', 'RECHENWEGE-NACHTRAG.md'].map((f) => read(`docs/sprint/${f}`)).join('\n')
   .split('\n')
-  .filter((l) => /^\| [A-E]-[0-9]+[a-z]* \|/.test(l))
+  .filter((l) => /^\| [A-F]-[0-9]+[a-z]* \|/.test(l))
   .map((l) => {
     const c = l.slice(1, -1).split(/(?<!\\)\|/).map((x) => x.trim())
     return { nr: c[0], name: c[1], file: c[2], result: c.at(-1) }
@@ -171,16 +172,17 @@ Erzeugt mit \`node scripts/cloud/zuordnungsmatrix.mjs\`. Nicht von Hand ändern.
 | Zählweise | Anzahl | Was gezählt wird | Quelle |
 |---|---|---|---|
 | Formelregister | ${registry.length} | Kennzahlen, für die das Register Formel und Beleg führt | \`src/domain/formulaRegistry.ts\` |
-| Rechenwege | ${paths.length} | Stellen im Code, an denen gerechnet, geschwellt oder gerundet wird | \`docs/sprint/MATHEMATIK-PRUEFUNG.md\` |
+| Rechenwege | ${paths.length} | Stellen im Code, an denen gerechnet, geschwellt oder gerundet wird | \`docs/sprint/MATHEMATIK-PRUEFUNG.md\`, \`RECHENWEGE-NACHTRAG.md\` |
 | Externe Kennzahlenschlüssel | ${extern.length} | Schlüssel, die eine externe Prüfung beurteilt hat; hier steht nur unser eigenes Urteil | \`docs/sprint/EXTERNER-ABGLEICH.csv\` |
 
 Der Auftrag nennt 52 Registereinträge; das ist der Stand von \`cloud/integration\`. Mit \`cloud/s-korrektur-register\` kommt \`swft_index\` dazu, mit diesem Zweig \`css_pace_s_100m\`.
 Von den ${extern.length} externen Schlüsseln heissen ${anzahl((e) => keys.has(e.key))} wie ein Registereintrag, ${anzahl((e) => !keys.has(e.key))} gibt es nur im Testkatalog. Keinen externen Schlüssel haben im Register ${code(ohneExtern)} und ${paths.length - extPaths} der Rechenwege; für sie sagt der Abgleich nichts.
+Bis zum 23.12. nannte diese Matrix 342 Rechenwege. Dazu kommen ${paths.filter((p) => p.nr.startsWith('F-')).length} aus Dateien, die seit dem Prüfstand neu sind; Änderungen in älteren Dateien sind nicht nachgezählt.
 Die Nummern 00 bis 99 sind Prüfnummern des Abgleichs, keine Kennungen von KYDON.
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
 ${linked} der ${paths.length} Rechenwege gehören zu mindestens einem Registereintrag, ${paths.length - linked} zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
 Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (\`WEGE\` im Skript) und in Stichproben gegengeprüft (155 von ${paths.length} Wegen); die dort gefundenen Fehler sind berichtigt, die übrigen Zeilen sind ungeprüft. Alles Übrige liest das Skript.
-Stand auf diesem Zweig: ${zahl(/^geprüft/)} geprüft, ${zahl(/^behoben/)} behoben, ${zahl(/^entfallen/)} entfallen, ${zahl(/^offen: abweichend/)} weiter abweichend, ${zahl(/^offen(?!: abweichend)/)} nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
+Stand auf diesem Zweig: ${zahl(/^geprüft/)} geprüft, ${zahl(/^behoben/)} behoben, ${zahl(/^entfallen/)} entfallen, ${zahl(/^offen: abweichend/)} weiter abweichend, ${zahl(/^offen(?!: abweichend)/)} nicht geprüft. «Geprüft» stammt aus der Mathematikprüfung vom 22.12., bei den Nummern F aus dem Nachtrag vom 23.12.; ob eine Abweichung noch besteht, bestimmt das Skript aus den Prüffällen.
 Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfstand; heutige Zeilennummern können abweichen.
 
 ## A. Vom Register aus
