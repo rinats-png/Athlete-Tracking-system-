@@ -286,7 +286,27 @@ export function jumpProfilePoints<T extends { addedKg: number; jumpHeightCm: num
     : null
 }
 
+/** Zulässige Abweichung von Pmax bei Ablesefehlern. ENTWURF: KYDON-Regel, Zahl noch nicht bestätigt. */
+export const JUMP_PMAX_TOLERANCE = 0.121
+
 export function samozinoJumpProfile(
+  bodyMassKg: number,
+  pushOffM: number,
+  points: { addedKg: number; jumpHeightCm: number }[],
+): FvProfile | null {
+  const nominal = jumpProfileLine(bodyMassKg, pushOffM, points)
+  const used = nominal && jumpProfilePoints(points.filter((p) => finite(p.addedKg, p.jumpHeightCm) && p.addedKg >= 0 && p.jumpHeightCm > 0))
+  if (!nominal || !used) return null
+  // Jede Höhe um einen halben Ableseschritt nach oben und unten, alle Kombinationen.
+  const half = JUMP_HEIGHT_STEP_CM / 2
+  for (let mask = 0; mask < 1 << used.length; mask++) {
+    const moved = jumpProfileLine(bodyMassKg, pushOffM, used.map((p, i) => ({ addedKg: p.addedKg, jumpHeightCm: p.jumpHeightCm + (mask & (1 << i) ? half : -half) })))
+    if (!moved || Math.abs(moved.pmaxWPerKg / nominal.pmaxWPerKg - 1) > JUMP_PMAX_TOLERANCE) return null
+  }
+  return nominal
+}
+
+function jumpProfileLine(
   bodyMassKg: number,
   pushOffM: number,
   points: { addedKg: number; jumpHeightCm: number }[],
