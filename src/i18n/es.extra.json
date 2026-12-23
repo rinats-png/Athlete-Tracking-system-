@@ -877,7 +877,7 @@
     },
     "nextDate": "Próxima sesión",
     "nextFixed": "Fijada por ti. Anula la sugerencia de la app dondequiera que se muestre la próxima sesión.",
-    "nextSuggested": "La sugerencia de la app según el intervalo habitual. En cuanto elijas una fecha, vale tu elección.",
+    "nextSuggested": "Sugerencia de la app según el valor predeterminado de KYDON. En cuanto elijas una fecha, vale tu elección.",
     "suggested": "Sugerida",
     "fromDocument": "de la lista de fuentes",
     "addedForDiscipline": "añadido",
@@ -1119,7 +1119,7 @@
     "overdueEmpty": "Nada pendiente.",
     "overdueLine": "{{test}} lleva {{weeks}} semanas sin testarse.",
     "intervals": "Intervalos de repetición",
-    "intervalsHint": "Intervalo en días por test. Sin valor aplica el predeterminado de {{days}} días.",
+    "intervalsHint": "Intervalo en días por test. Sin indicación, se aplica el valor predeterminado de KYDON de {{days}} días.",
     "interval": "Intervalo",
     "suggest": "Sugerencia según tu historial: {{days}} días",
     "apply": "Aplicar",
@@ -6912,7 +6912,7 @@
     "overdue": "vencida",
     "nextBasis": {
       "last_assessment": "{{days}} días después de tu última evaluación completada. El intervalo es un valor por defecto de esta app, no una prescripción de la literatura.",
-      "last_result": "{{days}} días después de tu última medición — aún no hay ninguna evaluación completada.",
+      "last_result": "{{days}} días después de tu última medición — aún no hay ninguna evaluación completada. El intervalo es el valor predeterminado de KYDON.",
       "none": "Aún no hay base para una sugerencia.",
       "planned": "Fijada por ti."
     },
@@ -6931,7 +6931,6 @@
   "dashboard": {
     "greeting": "Perfil de rendimiento",
     "lastAssessment": "Última evaluación",
-    "nextDue": "Próxima evaluación prevista",
     "testsLogged": "Tests registrados",
     "strongest": "Eje más fuerte",
     "weakest": "Mayor brecha",
@@ -6948,7 +6947,6 @@
     "demoNotice": "Datos de demostración — aún sin sesión conectada.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
-    "retestHint": "Intervalo recomendado: 4 meses",
     "keyData": "Datos clave",
     "strongestIs": "Eje más fuerte: {{dimension}}",
     "anonymousAthlete": "Atleta",

@@ -877,7 +877,7 @@
     },
     "nextDate": "Prochaine session",
     "nextFixed": "Fixée par toi. Elle remplace la suggestion de l'app partout où la prochaine session est affichée.",
-    "nextSuggested": "La suggestion de l'app d'après l'intervalle habituel. Dès que tu choisis une date, c'est ton choix qui vaut.",
+    "nextSuggested": "Suggestion de l'app selon le réglage par défaut de KYDON. Dès que tu choisis une date, c'est ton choix qui vaut.",
     "suggested": "Suggéré",
     "fromDocument": "d'après la liste source",
     "addedForDiscipline": "ajouté",
@@ -1119,7 +1119,7 @@
     "overdueEmpty": "Rien n'est dû.",
     "overdueLine": "{{test}} n'a pas été testé depuis {{weeks}} semaines.",
     "intervals": "Intervalles de répétition",
-    "intervalsHint": "Intervalle en jours par test. Sans valeur, le réglage par défaut de {{days}} jours s'applique.",
+    "intervalsHint": "Intervalle en jours par test. Sans indication, le réglage par défaut de KYDON de {{days}} jours s’applique.",
     "interval": "Intervalle",
     "suggest": "Suggestion d'après ton historique : {{days}} jours",
     "apply": "Appliquer",
@@ -6912,7 +6912,7 @@
     "overdue": "en retard",
     "nextBasis": {
       "last_assessment": "{{days}} jours après ton dernier bilan terminé. L'intervalle est un réglage par défaut de cette app, pas une prescription de la littérature.",
-      "last_result": "{{days}} jours après ta dernière mesure — il n'y a pas encore de bilan terminé.",
+      "last_result": "{{days}} jours après ta dernière mesure — il n'y a pas encore de bilan terminé. L'intervalle est le réglage par défaut de KYDON.",
       "none": "Pas encore de base pour une suggestion.",
       "planned": "Fixé par toi."
     },
@@ -6931,7 +6931,6 @@
   "dashboard": {
     "greeting": "Profil de performance",
     "lastAssessment": "Dernier bilan",
-    "nextDue": "Prochain bilan prévu",
     "testsLogged": "Tests enregistrés",
     "strongest": "Axe le plus fort",
     "weakest": "Plus grand écart",
@@ -6948,7 +6947,6 @@
     "demoNotice": "Données de démonstration — aucune session connectée.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
-    "retestHint": "Intervalle recommandé : 4 mois",
     "keyData": "Données clés",
     "strongestIs": "Axe le plus fort : {{dimension}}",
     "anonymousAthlete": "Athlète",

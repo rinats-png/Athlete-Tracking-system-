@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { goalProgress } from '../src/domain/testGoal'
 import { retestFor, trainingFociOf } from '../src/domain/outlook'
@@ -158,4 +159,13 @@ test.describe('Zielanzeige: behobene Fehler', () => {
     await expect(page.getByText(/2:00/)).toBeVisible()
     await expect(page.getByText(/\b120\s?s\b/)).toHaveCount(0)
   })
+})
+
+/** Zum Testabstand gibt es keine übernehmbare Quelle: die Oberfläche nennt ihn als KYDON-Vorgabe. */
+test('ein voreingestellter Abstand heisst in jeder Sprache KYDON-Vorgabe', () => {
+  for (const sprache of ['de', 'en', 'fr', 'es', 'sv', 'da', 'nb', 'nl']) {
+    const texte = JSON.parse(readFileSync(`src/i18n/${sprache}.extra.json`, 'utf8'))
+    for (const text of [texte.assessments.nextSuggested, texte.reminders.intervalsHint]) expect(text, sprache).toContain('KYDON')
+    expect(texte.dashboard?.retestHint, sprache).toBeUndefined()
+  }
 })

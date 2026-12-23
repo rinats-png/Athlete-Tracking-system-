@@ -14,7 +14,7 @@ Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvari
 | Offen | Wartet auf |
 |---|---|
 | Zielbereich: vorerst kein neues Schema (Koordination, 23.12.). Die Fachlogik kann ihn, die Oberfläche bietet ihn nicht an. Alle 161 Tests haben eine Richtung («mehr» oder «weniger ist besser»), keiner verlangt heute fachlich einen Bereich; Bedarf hätte erst ein Wert mit Zielkorridor (etwa ein Körpermass). Vorschlag dann: additives Feld `testGoalRanges {slug: {min, max}}` samt Migration | später, Betreiber |
-| Voreingestellter Wiederholungsabstand (42 Tage) ist nicht belegt: am Ergebnis wird er nicht mehr genannt, Erinnerungen und Verlauf nutzen ihn weiter | Sitzungen Wissenschaft 2, Referenzdatenbank 2 |
+| Wiederholungsabstand 42 Tage: keine übernehmbare Quelle, KYDON-Regel (Recherche 23.12.). Am Ergebnis nicht genannt; wo die Oberfläche ihn nutzt, heisst er «KYDON-Vorgabe». Offen: ob der Wert bleibt | Betreiber |
 | Ein Ziel gilt je Test, nicht je Messvariante (etwa links und rechts) | Koordination |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 

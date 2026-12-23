@@ -877,7 +877,7 @@
     },
     "nextDate": "Volgende sessie",
     "nextFixed": "Door jou vastgelegd. Dit overschrijft het voorstel van de app overal waar de volgende sessie wordt getoond.",
-    "nextSuggested": "Het voorstel van de app op basis van het gebruikelijke interval. Zodra je een datum kiest, geldt jouw keuze.",
+    "nextSuggested": "Het voorstel van de app volgens de KYDON-standaard. Zodra je een datum kiest, geldt jouw keuze.",
     "suggested": "Voorgesteld",
     "fromDocument": "uit de bronnenlijst",
     "addedForDiscipline": "toegevoegd",
@@ -1119,7 +1119,7 @@
     "overdueEmpty": "Niets is verschuldigd.",
     "overdueLine": "{{test}} is al {{weeks}} weken niet getest.",
     "intervals": "Herhaalintervallen",
-    "intervalsHint": "Interval in dagen per test. Zonder waarde geldt de standaard van {{days}} dagen.",
+    "intervalsHint": "Interval in dagen per test. Zonder opgave geldt de KYDON-standaard van {{days}} dagen.",
     "interval": "Interval",
     "suggest": "Voorstel uit je historie: {{days}} dagen",
     "apply": "Toepassen",
@@ -6912,7 +6912,7 @@
     "overdue": "achterstallig",
     "nextBasis": {
       "last_assessment": "{{days}} dagen na je laatste afgeronde testsessie. Het interval is een standaardwaarde van deze app, geen voorschrift uit de literatuur.",
-      "last_result": "{{days}} dagen na je laatste meting — er is nog geen afgeronde testsessie.",
+      "last_result": "{{days}} dagen na je laatste meting — er is nog geen afgeronde testsessie. Het interval is de KYDON-standaard.",
       "none": "Nog geen basis voor een voorstel.",
       "planned": "Door jou vastgelegd."
     },
@@ -6931,7 +6931,6 @@
   "dashboard": {
     "greeting": "Prestatieprofiel",
     "lastAssessment": "Laatste testsessie",
-    "nextDue": "Volgende testsessie gepland",
     "testsLogged": "Tests vastgelegd",
     "strongest": "Sterkste as",
     "weakest": "Grootste achterstand",
@@ -6948,7 +6947,6 @@
     "demoNotice": "Demodata — nog geen sessie gekoppeld.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
-    "retestHint": "Aanbevolen interval: 4 maanden",
     "keyData": "Kerngegevens",
     "strongestIs": "Sterkste as: {{dimension}}",
     "anonymousAthlete": "Atleet",

@@ -877,7 +877,7 @@
     },
     "nextDate": "Next session",
     "nextFixed": "Set by you. This overrides the app's suggestion everywhere the next session is shown.",
-    "nextSuggested": "The app's suggestion based on the usual interval. As soon as you pick a date, your choice applies.",
+    "nextSuggested": "The app's suggestion following the KYDON default. As soon as you pick a date, your choice applies.",
     "suggested": "Suggested",
     "fromDocument": "from the source list",
     "addedForDiscipline": "added",
@@ -1119,7 +1119,7 @@
     "overdueEmpty": "Nothing is due.",
     "overdueLine": "{{test}} has not been tested for {{weeks}} weeks.",
     "intervals": "Repeat intervals",
-    "intervalsHint": "Interval in days per test. Without a value the default of {{days}} days applies.",
+    "intervalsHint": "Interval in days per test. Without an entry, the KYDON default of {{days}} days applies.",
     "interval": "Interval",
     "suggest": "Suggestion from your history: {{days}} days",
     "apply": "Apply",
@@ -6912,7 +6912,7 @@
     "overdue": "overdue",
     "nextBasis": {
       "last_assessment": "{{days}} days after your last completed assessment. The interval is a default of this app, not a prescription from the literature.",
-      "last_result": "{{days}} days after your last measurement — there is no completed assessment yet.",
+      "last_result": "{{days}} days after your last measurement — there is no completed assessment yet. The interval is the KYDON default.",
       "none": "No basis for a suggestion yet.",
       "planned": "Set by you."
     },
@@ -6931,7 +6931,6 @@
   "dashboard": {
     "greeting": "Performance profile",
     "lastAssessment": "Last assessment",
-    "nextDue": "Next assessment due",
     "testsLogged": "Tests recorded",
     "strongest": "Strongest axis",
     "weakest": "Biggest gap",
@@ -6948,7 +6947,6 @@
     "demoNotice": "Demo data — no session connected yet.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
-    "retestHint": "Recommended interval: 4 months",
     "keyData": "Key data",
     "strongestIs": "Strongest axis: {{dimension}}",
     "anonymousAthlete": "Athlete",

@@ -877,7 +877,7 @@
     },
     "nextDate": "Næste session",
     "nextFixed": "Fastsat af dig. Dette tilsidesætter appens forslag overalt, hvor næste session vises.",
-    "nextSuggested": "Appens forslag ud fra det sædvanlige interval. Så snart du vælger en dato, gælder dit valg.",
+    "nextSuggested": "Appens forslag efter KYDONs standardværdi. Så snart du vælger en dato, gælder dit valg.",
     "suggested": "Foreslået",
     "fromDocument": "fra kildelisten",
     "addedForDiscipline": "tilføjet",
@@ -1119,7 +1119,7 @@
     "overdueEmpty": "Intet forfalder.",
     "overdueLine": "{{test}} er ikke testet i {{weeks}} uger.",
     "intervals": "Gentagelsesintervaller",
-    "intervalsHint": "Interval i dage pr. test. Uden værdi gælder standarden på {{days}} dage.",
+    "intervalsHint": "Interval i dage pr. test. Uden angivelse gælder KYDONs standardværdi på {{days}} dage.",
     "interval": "Interval",
     "suggest": "Forslag fra din historik: {{days}} dage",
     "apply": "Anvend",
@@ -6912,7 +6912,7 @@
     "overdue": "forfalden",
     "nextBasis": {
       "last_assessment": "{{days}} dage efter din seneste afsluttede testrunde. Intervallet er en standard i denne app, ikke en forskrift fra litteraturen.",
-      "last_result": "{{days}} dage efter din seneste måling — der er ingen afsluttet testrunde endnu.",
+      "last_result": "{{days}} dage efter din seneste måling — der er ingen afsluttet testrunde endnu. Intervallet er KYDONs standardværdi.",
       "none": "Intet grundlag for et forslag endnu.",
       "planned": "Fastsat af dig."
     },
@@ -6931,7 +6931,6 @@
   "dashboard": {
     "greeting": "Præstationsprofil",
     "lastAssessment": "Seneste testrunde",
-    "nextDue": "Næste testrunde forfalder",
     "testsLogged": "Registrerede tests",
     "strongest": "Stærkeste akse",
     "weakest": "Største gab",
@@ -6948,7 +6947,6 @@
     "demoNotice": "Demodata — ingen session forbundet endnu.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
-    "retestHint": "Anbefalet interval: 4 måneder",
     "keyData": "Nøgletal",
     "strongestIs": "Stærkeste akse: {{dimension}}",
     "anonymousAthlete": "Atlet",

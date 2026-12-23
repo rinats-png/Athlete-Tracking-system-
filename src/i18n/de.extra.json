@@ -877,7 +877,7 @@
     },
     "nextDate": "Nächster Termin",
     "nextFixed": "Von dir festgelegt. Diese Festlegung überschreibt den Vorschlag der App überall dort, wo der nächste Termin angezeigt wird.",
-    "nextSuggested": "Vorschlag der App auf Basis des üblichen Abstands. Sobald du ein Datum wählst, gilt deine Festlegung.",
+    "nextSuggested": "Vorschlag der App nach der KYDON-Vorgabe. Sobald du ein Datum wählst, gilt deine Festlegung.",
     "suggested": "Vorschlag",
     "fromDocument": "aus der Quellliste",
     "addedForDiscipline": "ergänzt",
@@ -1119,7 +1119,7 @@
     "overdueEmpty": "Nichts ist fällig.",
     "overdueLine": "{{test}} wurde seit {{weeks}} Wochen nicht mehr getestet.",
     "intervals": "Wiederholungsabstände",
-    "intervalsHint": "Abstand in Tagen je Test. Ohne Angabe gilt die Vorgabe von {{days}} Tagen.",
+    "intervalsHint": "Abstand in Tagen je Test. Ohne Angabe gilt die KYDON-Vorgabe von {{days}} Tagen.",
     "interval": "Abstand",
     "suggest": "Vorschlag aus deinem Verlauf: {{days}} Tage",
     "apply": "Übernehmen",
@@ -6912,7 +6912,7 @@
     "overdue": "überfällig",
     "nextBasis": {
       "last_assessment": "{{days}} Tage nach der letzten abgeschlossenen Diagnostik. Der Abstand ist eine Voreinstellung dieser App, keine Vorgabe aus der Literatur.",
-      "last_result": "{{days}} Tage nach deiner letzten Messung — es liegt noch keine abgeschlossene Diagnostik vor.",
+      "last_result": "{{days}} Tage nach deiner letzten Messung — es liegt noch keine abgeschlossene Diagnostik vor. Der Abstand ist die KYDON-Vorgabe.",
       "none": "Noch keine Grundlage für einen Vorschlag.",
       "planned": "Von dir festgelegt."
     },
@@ -6931,7 +6931,6 @@
   "dashboard": {
     "greeting": "Leistungsprofil",
     "lastAssessment": "Letzte Diagnostik",
-    "nextDue": "Nächste Diagnostik empfohlen",
     "testsLogged": "Tests erfasst",
     "strongest": "Stärkste Achse",
     "weakest": "Grösste Reserve",
@@ -6948,7 +6947,6 @@
     "demoNotice": "Demodaten — noch keine Sitzung verbunden.",
     "testCount_one": "{{count}} Test",
     "testCount_other": "{{count}} Tests",
-    "retestHint": "Empfohlener Abstand: 4 Monate",
     "keyData": "Stammdaten",
     "strongestIs": "Stärkste Achse: {{dimension}}",
     "anonymousAthlete": "Athlet",

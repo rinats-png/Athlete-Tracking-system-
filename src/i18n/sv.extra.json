@@ -877,7 +877,7 @@
     },
     "nextDate": "Nästa tillfälle",
     "nextFixed": "Satt av dig. Det ersätter appens förslag överallt där nästa tillfälle visas.",
-    "nextSuggested": "Appens förslag utifrån det vanliga intervallet. Så snart du väljer ett datum gäller ditt val.",
+    "nextSuggested": "Appens förslag enligt KYDON:s standardvärde. Så snart du väljer ett datum gäller ditt val.",
     "suggested": "Föreslaget",
     "fromDocument": "från källistan",
     "addedForDiscipline": "tillagt",
@@ -1119,7 +1119,7 @@
     "overdueEmpty": "Inget är aktuellt.",
     "overdueLine": "{{test}} har inte testats på {{weeks}} veckor.",
     "intervals": "Omtestintervall",
-    "intervalsHint": "Intervall i dagar per test. Utan värde gäller standarden på {{days}} dagar.",
+    "intervalsHint": "Intervall i dagar per test. Utan uppgift gäller KYDON:s standardvärde på {{days}} dagar.",
     "interval": "Intervall",
     "suggest": "Förslag ur din historik: {{days}} dagar",
     "apply": "Använd",
@@ -6912,7 +6912,7 @@
     "overdue": "försenat",
     "nextBasis": {
       "last_assessment": "{{days}} dagar efter ditt senaste slutförda testtillfälle. Intervallet är ett standardvärde i appen, inte en föreskrift från litteraturen.",
-      "last_result": "{{days}} dagar efter din senaste mätning — det finns inget slutfört testtillfälle ännu.",
+      "last_result": "{{days}} dagar efter din senaste mätning — det finns inget slutfört testtillfälle ännu. Intervallet är KYDON:s standardvärde.",
       "none": "Ingen grund för ett förslag ännu.",
       "planned": "Satt av dig."
     },
@@ -6931,7 +6931,6 @@
   "dashboard": {
     "greeting": "Prestationsprofil",
     "lastAssessment": "Senaste testtillfälle",
-    "nextDue": "Nästa testtillfälle",
     "testsLogged": "Registrerade tester",
     "strongest": "Starkaste axel",
     "weakest": "Största gap",
@@ -6948,7 +6947,6 @@
     "demoNotice": "Demodata — ingen session ansluten ännu.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tester",
-    "retestHint": "Rekommenderat intervall: 4 månader",
     "keyData": "Nyckeldata",
     "strongestIs": "Starkaste axel: {{dimension}}",
     "anonymousAthlete": "Atlet",
