@@ -27,7 +27,7 @@ hat nichts davon gebaut. **Keine menschliche Fachprüfung.** Am Produktcode wurd
 
 ## Nachtrag 23.12.2026: Stand der Korrekturen
 
-Die Tabellen unten beschreiben den Prüfstand. Auf `cloud/s-korrektur-3` sind behoben: M-A01–A03, B25, B49, C03–C05, C14, C15, D03, D05–D07, E01, E02 (M-B11 im Registerzweig). Als Mangel markiert bleiben die Fälle, die in `tests/mathematik-*.spec.ts` noch `test.fail` tragen. Die ersten 15 sind gegengeprüft (Bericht auf dem Zweig der Prüfsitzung); M-C14 und die Nachbesserungen R1, R3–R6 sind noch nicht gegengeprüft.
+Die Tabellen unten beschreiben den Prüfstand. Auf `cloud/s-korrektur-3` sind behoben: M-A01–A03, B25, B49, C03–C05, C14, C15, D03, D05–D07, E01, E02 (M-B11 im Registerzweig). Als Mangel markiert bleiben die Fälle, die in `tests/mathematik-*.spec.ts` noch `test.fail` tragen. Die ersten 15 sind gegengeprüft (Bericht auf dem Zweig der Prüfsitzung); M-C14 und die Nachbesserungen R1, R3–R6 sind in zwei weiteren Runden gegengeprüft (`cloud/s-k3-pruefung`); offen blieben Darstellungsreste, keine Rechenfehler.
 
 ## Abweichungen
 
