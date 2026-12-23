@@ -1,5 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from './client'
-import { outgoing } from './outgoing'
+import { outgoing, type Outgoing } from './outgoing'
+import { keyStands } from './healthMetaRow'
 import { clearPeople, gonePeople, scopeOf } from './healthPerson'
 import { keyChange, othersKnow, readMemory, remember, rememberKeyChange } from './healthMemory'
 import { readHealthRun, writeHealthRun, type KnownRow } from './healthRun'
@@ -124,10 +125,10 @@ export async function unlockHealthKey(phrase: string): Promise<KeyOutcome> {
  * Ohne den bisherigen Schlüssel ist es nicht zu lesen. `false`: keine Antwort.
  */
 async function keepConsents(supabase: SupabaseClient, uid: string): Promise<boolean> {
-  const { data: acc, error } = await supabase.from('accounts').select('health_verifier').eq('id', uid).maybeSingle()
-  if (error) return false
   const key = await getHealthKey(uid)
-  const metaId = key && typeof acc?.health_verifier === 'string' && (await checkVerifier(key, acc.health_verifier)) ? await opaqueId(key, 'meta') : null
+  const stands = key && (await keyStands(supabase, uid, key))
+  if (key && stands == null) return false
+  const metaId = key && stands ? await opaqueId(key, 'meta') : null
   if (!key || !metaId) return true
   for (let n = 0; ; ) {
     const { data, error: failed } = await supabase.from('health_entries').select('athlete_id, payload').eq('owner_id', uid).eq('entry_id', metaId).order('athlete_id').range(n, n + PAYLOADS - 1)
@@ -145,6 +146,14 @@ async function confirmHere(uid: string, key: HealthKeys): Promise<void> {
   const metaId = await opaqueId(key, 'meta')
   if (metaId) rememberKeyChange(uid, metaId)
 }
+
+/**
+ * Noch einmal leeren, nachdem der neue Schlüssel gilt: ein Gerät, das gerade
+ * abgleicht, hat vielleicht zwischen dem Leeren und dem Wechsel Zeilen mit dem
+ * alten angelegt. Was danach kommt, räumt es selbst (`insert`). Scheitert es,
+ * gilt der neue Schlüssel trotzdem.
+ */
+const sweepOld = (out: Outgoing) => out.send((supabase) => supabase.from('health_entries').delete().eq('owner_id', out.userId))
 
 /**
  * Eine neue Phrase, wenn die alte verloren ist.
@@ -172,6 +181,7 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
   if (wipeError) return { ok: false, reason: 'failed' }
   const { error } = await out.send((supabase) => supabase.from('accounts').update({ health_salt: salt, health_verifier: verifier }).eq('id', out.userId))
   if (error) return { ok: false, reason: 'failed' }
+  await sweepOld(out)
   await putHealthKey(out.userId, key)
   await confirmHere(out.userId, key)
   // Der nächste Abgleich schreibt alles neu: ohne Stand gilt «alles ist neu».
@@ -186,6 +196,7 @@ export async function dropHealthOnServer(): Promise<boolean> {
   const { error } = await out.send((supabase) => supabase.from('health_entries').delete().eq('owner_id', out.userId))
   if (error) return false
   await out.send((supabase) => supabase.from('accounts').update({ health_salt: null, health_verifier: null }).eq('id', out.userId))
+  await sweepOld(out)
   writeHealthRun(null)
   return true
 }
@@ -258,8 +269,7 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
   if (!uid) return fail('not_signed_in')
   if (foreignHere()) return fail('other_account')
   // Auf einem anderen Gerät neu angelegt oder gelöscht: mit dem alten Schlüssel Geschriebenes könnte niemand mehr lesen.
-  const { data: acc } = await supabase.from('accounts').select('health_verifier').eq('id', uid).maybeSingle()
-  if (acc && !(typeof acc.health_verifier === 'string' && (await checkVerifier(key, acc.health_verifier)))) return fail('locked')
+  if ((await keyStands(supabase, uid, key)) === false) return fail('locked')
   claimStore(uid)
   // Abgemeldet oder alles gelöscht, während der Lauf wartet: dann rührt er nichts mehr an.
   const epoch = readEpoch() ?? renewEpoch()
@@ -271,6 +281,8 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
   if (!metaId) return fail('failed')
   const report = { pushed: 0, pulled: 0 }
   const unreadable = new Set<string>()
+  /** Während des Laufs hat ein anderes Gerät den Schlüssel gewechselt oder gelöscht. */
+  let locked = false
 
   const scope = scopeOf(supabase, uid, read, holds)
   const table = () => supabase.from('health_entries')
@@ -289,12 +301,30 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     const { data, error } = await table().update({ ...change, device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id).eq('updated_at', seen).select('updated_at')
     return error || !data ? 'failed' : data[0] ? String(data[0].updated_at) : null
   }
-  /** Zeilen anlegen, die es noch nicht gibt. Zurück kommt, welche es wurden. */
+  const keyHolds = async (): Promise<boolean> => {
+    const stands = await keyStands(supabase, uid, key)
+    locked = stands === false
+    return stands === true
+  }
+  /**
+   * Zeilen anlegen, die es noch nicht gibt. Zurück kommt, welche es wurden.
+   *
+   * DER SCHLÜSSEL wird davor und danach geprüft: legt ein anderes Gerät gerade
+   * eine neue Phrase fest, leert es den Server, und was dieser Lauf danach noch
+   * anlegte, könnte niemand mehr lesen. Kommt der Wechsel genau während des
+   * Schreibens, räumt der Lauf seine Zeilen wieder; ihre Kennungen stammen aus
+   * dem alten Schlüssel, also trifft das keine neuen. Nur hier entstehen Zeilen:
+   * alles andere ändert solche, die nach dem Wechsel weg sind.
+   */
   const insert = async (athleteId: string, rows: { entry_id: string; payload: string }[]): Promise<Map<string, string> | null> => {
-    if (!holds()) return null
+    if (!(await keyHolds()) || !holds()) return null
     const { data, error } = await table()
       .upsert(rows.map((row) => ({ owner_id: uid, athlete_id: athleteId, ...row, device_id: device, deleted_at: null })), { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true })
       .select('entry_id, updated_at')
+    if (!(await keyHolds())) {
+      if (locked && holds()) await table().delete().eq('owner_id', uid).eq('athlete_id', athleteId).in('entry_id', rows.map((row) => row.entry_id))
+      return null
+    }
     return error || !data ? null : new Map(data.map((row) => [String(row.entry_id), String(row.updated_at)]))
   }
   const open = async (athleteId: string, ids: string[]) => {
@@ -597,5 +627,5 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     if (step === 'failed') break
     if (step === 'ok') return { ok: true, ...report, unreadable: unreadable.size, reason: null }
   }
-  return { ok: false, ...report, unreadable: unreadable.size, reason: 'failed' }
+  return { ok: false, ...report, unreadable: unreadable.size, reason: locked ? 'locked' : 'failed' }
 }
