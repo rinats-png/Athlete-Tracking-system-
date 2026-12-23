@@ -105,21 +105,19 @@ for (const locale of APP_LOCALES) {
 }
 
 test('Ohne Netz: Testtagbericht und Wochenbericht trennen genauso', async ({ page, context }) => {
+  // Zuerst den Service Worker fertig einrichten lassen: Wird die Seite mitten darin neu geladen, bleibt er in WebKit
+  // stehen (docs/sprint/ABNAHME-PAKETE.md, Lauf 51268170927). `resetState` lädt sofort neu.
+  await page.goto('/')
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
   await openStore(page, bestand(DREI_VERFAHREN))
   await page.goto('/trainer/gruppenbericht?testtag=tag')
   await expect(zeile(page)).toBeVisible()
-  // Der WebKit-Bau hier meldet keinen bereiten Service Worker: dort nur ohne Netz weiterbedienen, NICHT neu laden. Das Neuladen bleibt in WebKit ohne Nachweis.
-  const neuLaden = test.info().project.name !== 'webkit'
-  if (neuLaden) {
-    await page.evaluate(() => navigator.serviceWorker.ready)
-    await page.reload()
-    await expect(zeile(page)).toBeVisible()
-  }
+  await page.reload()
+  await expect(zeile(page)).toBeVisible()
   await netz(context, false)
-  if (neuLaden) await page.reload()
+  await page.reload()
   await expect(zeile(page)).toContainText('nicht eingerechnet: 2')
-  if (neuLaden) await page.goto('/trainer/wochenbericht')
-  else return netz(context, true)
+  await page.goto('/trainer/wochenbericht')
   await expect(page.getByTestId('report-body')).toContainText('keine Veränderung über der Messschwankung')
   await netz(context, true)
 })
