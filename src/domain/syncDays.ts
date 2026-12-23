@@ -220,17 +220,21 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
       plan.crowded = true
     }
     if (!same) plan.pulled += 1
-    if (shown !== (entries[0] ?? null) || entries.length > 1) out.set(day, shown)
 
     const stamp = dayStamp(day, mine)
     const clears = options.strip === true && there.some((r) => r.id === target && Object.keys(r.lists).some((key) => !visible(key)))
     const writes = clears || Object.keys(hidden).length > 0 || (Object.keys(mine).length > 0 && standing[0]?.stamp !== stamp)
+    // Hier zusammengeführt und gleich gesendet: Für eine App ohne Listen gilt der jüngere Eintrag, also dieser.
+    const at = same ? newest : now
+    if (writes && !same && shown) shown = { ...shown, updatedAt: at }
+    if (shown !== (entries[0] ?? null) || entries.length > 1) out.set(day, shown)
+
     if (writes) {
       // T2: Was gleich hinausgeht, kann danach jeder kennen. Gespeichert wird das vorher.
       const tried = attempted(mine)
       if (tried !== mine) lists = question ? attempted(lists) : { ...lists, ...tried }
       mine = tried
-      const payload = rowPayload(mine, { ...like, ...(shown ?? {}), id: target, day, updatedAt: now })
+      const payload = rowPayload(mine, { ...like, ...(shown ?? {}), id: target, day, updatedAt: at })
       const expected = read.get(target)?.revision ?? standing[0]?.revision ?? null
       plan.pushes.push({ area: 'diary', id: target, value: payload, expected, shared: stamp, ...(Object.keys(hidden).length > 0 ? { hidden } : {}) })
       if (standing.length > 1) plan.repeat = true

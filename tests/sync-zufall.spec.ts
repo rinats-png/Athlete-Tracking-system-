@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import type { StoredAthlete } from '../src/lib/store/localStore'
 import { sharedDocument, sharedOf, type Conflict } from '../src/domain/syncMerge'
 import { SERIES_AREAS, entriesOf, fieldsOf, hashOf, type Entry, type RecordArea } from '../src/domain/syncRecords'
+import { dayFields } from '../src/domain/syncDay'
 import { KIND_OF } from '../src/domain/syncSeries'
 import { athleteWithoutSensitive, showsNothing } from '../src/domain/sensitiveData'
 import { isBlankPlaceholder } from '../src/lib/store/placeholder'
@@ -68,11 +69,13 @@ function offersNothing(d: Geraet, c: Conflict): boolean {
 }
 
 type Areas = readonly RecordArea[]
+/** Ein geleerter oder gelöschter Tag: Seine Zeile bleibt, damit jedes Gerät weiss, was abgelöst ist. */
+const leererTag = (r: { kind?: unknown; payload?: unknown }) => r.kind === 'diary' && dayFields(r.payload as Entry).size === 0
 /** Ein Athlet, wie er im Konto steht: Dokument und Zeilen. */
 function inAccount(server: KernServer, id: string): StoredAthlete | null {
   const row = server.documents.find((r) => r.athlete_id === id && !r.deleted_at)
   if (!row) return null
-  const lists = Object.fromEntries(SERIES_AREAS.map((area) => [area, server.series.filter((r) => r.athlete_id === id && r.kind === KIND_OF[area] && !r.deleted_at).map((r) => r.payload)]))
+  const lists = Object.fromEntries(SERIES_AREAS.map((area) => [area, server.series.filter((r) => r.athlete_id === id && r.kind === KIND_OF[area] && !r.deleted_at && !leererTag(r)).map((r) => r.payload)]))
   return parseAthlete({ ...(row.document as object), ...lists })
 }
 /** Alles, was der Abgleich an einem Athleten vergleicht, je Datensatz mit seinem Fingerabdruck. */
@@ -363,7 +366,10 @@ async function play(seed: number): Promise<string[]> {
   for (let round = 0; round < 12; round++) {
     for (let i = 0; i < devices.length; i++) {
       await together([i], () => false, false)
-      for (const c of devices[i].conflicts) await answer(i, c)
+      const asked = devices[i].conflicts
+      for (const c of asked) await answer(i, c)
+      // Wie in der App: Nach einer Antwort gleicht sie sofort ab (`SyncPanel.tsx`).
+      if (asked.length > 0) await devices[i].sync()
     }
   }
   const quiet = server.writes.length
@@ -515,7 +521,7 @@ for (const { area, id, add, change, empty } of ROWS) {
     await Promise.race([first.sync(), close])
     first.plan = null
     const a = how === 'lost' ? first : await first.neuGeladen()
-    const there = () => server.series.filter((r) => r.entry_id === id && !r.deleted_at).length
+    const there = () => server.series.filter((r) => r.entry_id === id && !r.deleted_at && !leererTag(r)).length
     const here = (d: Geraet) => entriesOf(d.athlete('athlete-1')!, area).has(id)
     expect(there()).toBe(1)
     return { a, b, here, there }
@@ -588,7 +594,7 @@ for (const { area, id, add, change, empty } of ROWS) {
       expect(entriesOf(a.athlete('athlete-1')!, area).has(id), `nach ${after} mal Speichern`).toBe(false)
       for (const c of a.conflicts) await a.decide(c, 'mine')
       for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
-      expect(server.series.filter((r) => r.entry_id === id && !r.deleted_at), `nach ${after} mal Speichern`).toEqual([])
+      expect(server.series.filter((r) => r.entry_id === id && !r.deleted_at && !leererTag(r)), `nach ${after} mal Speichern`).toEqual([])
     }
     // Auch nicht, wenn der Bestand gespeichert war und der gemeinsame Stand noch nicht: Er ist vorgemerkt.
     expect(asked).toBe(0)
@@ -628,12 +634,13 @@ for (const vorher of ['beide neu', 'dort ersetzt, hier geändert'] as const) {
         await b.sync()
         b.edit('athlete-1', () => ({ diary: [dayOf('d2', 87)] }))
         await b.sync()
-        // Die Kennung hier ist die kleinere und bleibt.
+        // Es bleibt die Zeile, die im Konto schon steht: So braucht es kein zweites Schreiben.
+        const bleibt = vorher === 'beide neu' ? 'd2' : 'd1'
         a.edit('athlete-1', () => ({ diary: [dayOf('d1', 82)] }))
         a.plan = (_n, _method, url) => (url.includes('push_series') ? 'offline' : undefined)
         await a.sync()
         a.plan = null
-        expect(a.conflicts).toMatchObject([{ area: 'diary', id: 'd1', fields: ['weightKg'] }])
+        expect(a.conflicts).toMatchObject([{ area: 'diary', id: bleibt, fields: ['weightKg'] }])
         if (erst === 'abgeglichen, dann geantwortet') {
           await a.sync()
           expect(a.conflicts).toHaveLength(1)
@@ -643,8 +650,8 @@ for (const vorher of ['beide neu', 'dort ersetzt, hier geändert'] as const) {
         expect(await a.decide(a.conflicts[0], choice)).toBe(true)
         for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
         const kg = choice === 'mine' ? 82 : 87
-        for (const d of [a, b]) expect(d.athlete('athlete-1')!.diary.map((e) => [e.id, e.weightKg])).toEqual([['d1', kg]])
-        expect(server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => [r.entry_id, (r.payload as { weightKg: number }).weightKg])).toEqual([['d1', kg]])
+        for (const d of [a, b]) expect(d.athlete('athlete-1')!.diary.map((e) => [e.id, e.weightKg])).toEqual([[bleibt, kg]])
+        expect(server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => [r.entry_id, (r.payload as { weightKg: number }).weightKg])).toEqual([[bleibt, kg]])
       })
     }
   }
@@ -655,14 +662,21 @@ for (const vorher of ['beide neu', 'dort ersetzt, hier geändert'] as const) {
  * ist. Rot, sobald er hält: Dann fällt die Zeile weg. Gilt nur, solange `play` dieselben Zufallszahlen gleich verbraucht.
  */
 for (const [saat, art] of [
-  [52463, 'ein eingetragener Wert ist still weg'],
-  [8000087, 'ein geleerter Wert ist still wieder da'],
-  [8000037, 'ein ganzer Tag verschwindet'],
-  [8000520, '«abgeglichen», obwohl hier ein Eintrag fehlt'],
-  [52477, 'eine Rückfrage ohne Inhalt'],
   [8000717, 'ein Körpergewicht ist still weg'],
 ] as const)
   test(`bekannter Rest, Startwert ${saat}: ${art}`, async () => {
     test.fail()
+    expect(await play(saat)).toEqual([])
+  })
+
+/** Dieselben Reste im Tagebuch, behoben mit der Tagesregel (docs/sync/TAGESREGEL.md): bleiben als Regression. */
+for (const [saat, art] of [
+  [52463, 'ein eingetragener Wert war still weg'],
+  [8000087, 'ein geleerter Wert war still wieder da'],
+  [8000037, 'ein ganzer Tag verschwand'],
+  [8000520, '«abgeglichen», obwohl hier ein Eintrag fehlte'],
+  [52477, 'eine Rückfrage ohne Inhalt'],
+] as const)
+  test(`behoben, Startwert ${saat}: ${art}`, async () => {
     expect(await play(saat)).toEqual([])
   })

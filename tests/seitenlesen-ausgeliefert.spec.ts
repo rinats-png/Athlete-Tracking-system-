@@ -234,7 +234,7 @@ for (const [was, hier, feld, erwartet] of [
   ['ergänzt', { note: 'hier' }, 'note', 'hier'],
 ] as const)
   for (const dortNeu of [false, true])
-    test(`ausgeliefert, dann aktualisiert: hier an einem fremden Tag ein Feld ${was}${dortNeu ? ', dort seither ein anderes ergänzt' : ''}: gefragt, und «hier» gilt`, async () => {
+    test(`ausgeliefert, dann aktualisiert: hier an einem fremden Tag ein Feld ${was}${dortNeu ? ', dort seither ein anderes ergänzt' : ''}: was strittig ist, wird gefragt, und «hier» gilt`, async () => {
       const server = new KernServer()
       server.consentOf(USER, true)
       const andere = new AltesGeraet(server)
@@ -253,8 +253,10 @@ for (const [was, hier, feld, erwartet] of [
       const lies = () => neu.athlete('athlete-1')!.diary.find((e) => e.id === 'd-1') as unknown as Record<string, unknown>
       expect(lies()[feld] || null, 'die eigene Eingabe steht noch hier').toBe(erwartet)
       // Ob hier jemand auch das dort Ergänzte geleert hatte, ist nicht bekannt: Es steht mit in der Frage.
-      expect(neu.conflicts.map((c) => [c.id, [...c.fields].sort()])).toEqual([['d-1', [feld, ...(dortNeu ? ['soreness'] : [])].sort()]])
-      await neu.decide(neu.conflicts[0], 'mine')
+      // Wo dort nichts steht und nichts geleert wurde, ist an der eigenen Eingabe nichts strittig.
+      const strittig = [...(was === 'ergänzt' ? [] : [feld]), ...(dortNeu ? ['soreness'] : [])].sort()
+      expect(neu.conflicts.map((c) => [c.id, [...c.fields].sort()])).toEqual(strittig.length > 0 ? [['d-1', strittig]] : [])
+      if (strittig.length > 0) await neu.decide(neu.conflicts[0], 'mine')
       expect(await neu.sync()).toMatchObject({ ok: true, conflicts: [] })
       const dort = server.series.find((r) => r.entry_id === 'd-1')!.payload as Record<string, unknown>
       expect([dort[feld] || null, dort.soreness]).toEqual([erwartet, null])
@@ -273,7 +275,8 @@ test('ausgeliefert, dann aktualisiert: drüben geleert, hier nie gesehen und unb
   const neu = await alt.aktualisiert()
   await neu.sync()
   expect(neu.conflicts.map((c) => [c.id, c.fields])).toEqual([['d-1', ['weightKg']]])
-  expect((server.series.find((r) => r.entry_id === 'd-1')!.payload as { weightKg: number | null }).weightKg, 'dort bleibt es geleert').toBe(null)
+  const listen = (server.series.find((r) => r.entry_id === 'd-1')!.payload as { felder: Record<string, { live: { v: unknown }[] }> }).felder
+  expect(listen.weightKg.live.some((e) => e.v === null), 'das Geleerte gilt weiter, neben dem Hiesigen').toBe(true)
 })
 
 /** Zur Kenntnis, kein Fehler der neuen App: Die alte sendet das Löschen nie und vermerkt es nicht. */

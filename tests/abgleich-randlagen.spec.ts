@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test'
 import type { StoredAthlete } from '../src/lib/store/localStore'
 import { localDay } from '../src/domain/diary'
-import { hashOf } from '../src/domain/syncRecords'
+import { dayFields } from '../src/domain/syncDay'
+import { hashOf, type Entry } from '../src/domain/syncRecords'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
 import { USER, workout } from './syncServer'
 
@@ -16,7 +17,8 @@ const AT = '2026-12-05T10:00:00.000Z'
 type Tag = StoredAthlete['diary'][number]
 const tag = (id: string, extra: Partial<Tag>, day = '2026-12-05'): Tag => ({ id, day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: AT, updatedAt: AT, ...extra })
 const ich = (d: Geraet) => d.athlete('athlete-1')!
-const lebend = (s: KernServer, id: string) => s.series.filter((r) => r.entry_id === id && !r.deleted_at)
+/** Zeilen, in denen etwas steht: Ein gelöschter Tag im Tagebuch bleibt als leere Zeile, damit jedes Gerät weiss, was abgelöst ist. */
+const lebend = (s: KernServer, id: string) => s.series.filter((r) => r.entry_id === id && !r.deleted_at && (r.kind !== 'diary' || dayFields(r.payload as Entry).size > 0))
 
 async function geraete(n: number, extra: Partial<StoredAthlete> = {}, ...andere: StoredAthlete[]) {
   const server = new KernServer()
@@ -82,8 +84,12 @@ for (const [name, w] of Object.entries(BEREICHE)) {
         const { server, a, b } = await lage(w.hier as never, w.leer as never)
         await b.sync()
         expect(b.conflicts.map((c) => c.id)).toEqual(['x'])
-        expect(lebend(server, 'x'), 'vor der Antwort kommt nichts zurück').toEqual([])
+        // Im Tagebuch steht beides im Konto, das Leere und das Geänderte; auf dem anderen Gerät bleibt der Tag weg, bis jemand entscheidet.
+        if (name === 'Training') expect(lebend(server, 'x'), 'vor der Antwort kommt nichts zurück').toEqual([])
+        await a.sync()
+        expect(hat(a, 'x'), 'dort kommt vor der Antwort nichts zurück').toBeUndefined()
         await b.decide(b.conflicts[0], choice)
+        await b.sync()
         await ruhe(server, [a, b])
         expect([a, b].map((d) => inhalt(hat(d, 'x')))).toEqual(Array(2).fill(choice === 'mine' ? inhalt(Object.values(w.hier)[0][0]) : undefined))
       })
@@ -220,6 +226,8 @@ test('vier Geräte, vier Gewichte für denselben Tag: gefragt wird, und nach den
     for (let runde = 0; runde < 8; runde++) for (const d of alle) {
       await d.sync()
       for (const c of [...d.conflicts]) { gefragt++; await d.decide(c, 'theirs') }
+      // Wie in der App: Nach einer Antwort gleicht sie sofort ab (`SyncPanel.tsx`).
+      await d.sync()
     }
     const da = alle.map((d) => ich(d).diary.map((e) => e.weightKg))
     if (gefragt === 0 || new Set(da.map(String)).size !== 1 || da[0].length !== 1 || server.live('diary').length !== 1) falsch.push(`${folge}: Fragen ${gefragt}, ${JSON.stringify(da)}, Zeilen ${server.live('diary').length}`)
