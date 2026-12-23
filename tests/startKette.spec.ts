@@ -49,3 +49,22 @@ for (const [was, locale, coach, erwartet] of [
     }
   })
 }
+
+// Befund LZ-1: vorab.js ist nur Beschleunigung. Was immer damit geschieht, die App muss starten.
+for (const [was, antwort] of [
+  ['hängt', null],
+  ['fehlt', { status: 404, contentType: 'text/html', body: '<!doctype html>' }],
+  ['ist veraltet', { contentType: 'text/javascript', body: "var e=document.createElement('link');e.rel='modulepreload';e.href='/assets/CoachToday-veraltet.js';document.head.appendChild(e)" }],
+] as const) {
+  test(`vorab.js ${was}: die App startet trotzdem`, async ({ page }) => {
+    await openGuest(page)
+    let angefragt = false
+    await page.route('**/vorab.js', (route) => {
+      angefragt = true
+      if (antwort) void route.fulfill(antwort)
+    })
+    await page.goto('/', { waitUntil: 'commit' })
+    await expect(page.locator('main h1').first()).toBeVisible({ timeout: 10_000 })
+    expect(angefragt).toBe(true)
+  })
+}

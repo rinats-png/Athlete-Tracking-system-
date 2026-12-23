@@ -7,6 +7,8 @@ import { APP_LOCALES } from '../src/i18n/locales'
  * an, was die Startseite dieses Geräts sonst erst danach nachforderte — die
  * Wörterbücher der gewählten Sprache und beim Trainer «Heute».
  *
+ * `async`: sie beschleunigt nur und darf den Start nie aufhalten (Befund LZ-1).
+ *
  * Eine eigene Datei statt Zeilen im HTML: die Inhaltsrichtlinie erlaubt keine
  * Inline-Skripte, und welche Teile gebraucht werden, weiss erst das Gerät.
  */
@@ -14,7 +16,7 @@ export function vorab(): Plugin {
   return {
     name: 'kydon-vorab',
     apply: 'build',
-    transformIndexHtml: () => [{ tag: 'script', attrs: { src: '/vorab.js' }, injectTo: 'head' }],
+    transformIndexHtml: () => [{ tag: 'script', attrs: { src: '/vorab.js', async: true }, injectTo: 'head' }],
     generateBundle(_, bundle) {
       const chunks = Object.values(bundle).filter((c) => c.type === 'chunk')
       const entry = new Set(chunks.filter((c) => c.isEntry).map((c) => c.fileName))
