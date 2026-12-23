@@ -85,6 +85,7 @@ import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
 import { withTracking } from './trackedActions'
+import { isWindowOutdated } from '@/lib/pwaUpdate'
 import type {
   AttemptSelection,
   LoadReport,
@@ -406,6 +407,10 @@ export interface AppDataValue {
   undoRestore: () => Promise<{ undone: number; kept: number } | null>
   /** Meldet, ob der letzte Schreibvorgang gescheitert ist. */
   storageBlocked: boolean
+  /** Ein anderes Fenster hat den Bestand mit einer neueren Fassung angehoben: hier wird nichts mehr gespeichert (OutdatedWindow). */
+  overtaken: boolean
+  /** Dasselbe sofort, auch wenn das Speicherereignis noch aussteht. */
+  isOvertaken: () => boolean
   /** Ob und warum eine Sicherung fällig ist (§32). */
   backupDue: BackupReminder
   /** Der Export ist erfolgt — Grundlage der nächsten Erinnerung. */
@@ -513,6 +518,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    * neuere Fassung, gilt die Sperre auch hier — und die Meldung dazu (R11.6).
    */
   const [loadReport, setLoadReport] = useState(initial.report)
+  const [overtaken, setOvertaken] = useState(false)
+  const overtakenRef = useRef(false)
   /**
    * Der jeweils letzte geschriebene Stand, synchron.
    *
@@ -556,6 +563,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     // Derselbe Weg wie beim Start: Migration, Prüfung, Quarantäne — und
     // die Schreibsperre, falls der andere Tab eine neuere Fassung ist.
     const outcome = loadData()
+    overtakenRef.current = outcome.locked
+    setOvertaken(outcome.locked)
     if (outcome.locked) {
       setLoadReport(outcome.report)
       return
@@ -578,6 +587,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     if (raw !== lastRawRef.current) adoptExternal(raw)
     return storeRef.current
   }, [adoptExternal])
+
+  const isOvertaken = useCallback(() => {
+    if (isWindowOutdated()) latest()
+    return overtakenRef.current
+  }, [latest])
 
   /**
    * Wiederherstellung nach einer Räumung des Gerätespeichers.
@@ -1716,8 +1730,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         return { undone, kept }
       },
       storageBlocked,
+      overtaken,
+      isOvertaken,
     }),
-    [mode, data, store, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt],
+    [mode, data, store, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, overtaken, isOvertaken, loadReport, recoveredAt],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

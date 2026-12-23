@@ -2,7 +2,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { screenKeyFor } from '@/routes/screenKey'
 import { AppHeader } from '@/features/dashboard/AppHeader'
 import { BottomNav, dockItemsFor, dockKeyForPath, headerProfileFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
-import { Fragment, lazy, Suspense, useEffect, useState } from 'react'
+import { Fragment, lazy, useEffect, useState } from 'react'
 import { loadExtra } from '@/i18n'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useTranslation } from 'react-i18next'
@@ -23,6 +23,7 @@ import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
 import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
 import { onAutoSavedChange, readAutoSaved } from '@/lib/workoutPrefs'
 import { lokalerMessbetrieb, sitzungsaktualisierungAn } from '@/lib/supabase/client'
+import { LoadablePart } from '@/features/shared/LoadablePart'
 
 // Nur nachgeladen, wenn beim Laden etwas zu melden war — das Startpaket
 // bleibt so unter seiner Grenze (tests/loading.spec.ts).
@@ -66,7 +67,7 @@ export function AppShell() {
     void syncAccountRole()
   }, [])
   usePageTracking(pathname)
-  const { mode, storageBlocked, role, loadReport, activeAthleteId } = useAppData()
+  const { mode, storageBlocked, overtaken, role, loadReport, activeAthleteId } = useAppData()
   const workout = useActiveWorkout()
   useForgottenWorkout()
   const [autoSaved, setAutoSaved] = useState(() => readAutoSaved() != null)
@@ -128,35 +129,35 @@ export function AppShell() {
             {t('storage.blocked')}
           </p>
         )}
-        {(loadReport.migratedFrom != null || loadReport.fromNewerVersion || loadReport.rejected.length > 0) && (
-          <Suspense fallback={null}>
+        {(loadReport.migratedFrom != null || (loadReport.fromNewerVersion && !overtaken) || loadReport.rejected.length > 0) && (
+          <LoadablePart>
             <DataLoadNotice />
-          </Suspense>
+          </LoadablePart>
         )}
         <SyncAttentionNotice attention={syncAttention} />
         <AdminBar />
         <AnalyticsConsentStrip />
         {autoSaved && (
-          <Suspense fallback={null}>
+          <LoadablePart>
             <ForgottenNotice />
-          </Suspense>
+          </LoadablePart>
         )}
         <AreaSwitch show={pathname === '/' || pathname === '/mehr'} />
         <Fragment key={screenKeyFor(pathname, role, activeAthleteId)}>
           <Outlet />
         </Fragment>
         {showWorkout && (
-          <Suspense fallback={null}>
+          <LoadablePart>
             <ActiveWorkoutBar workout={workout} />
-          </Suspense>
+          </LoadablePart>
         )}
       </main>
 
       <WhatsNewDialog />
       {(timer || timerOpen) && (
-        <Suspense fallback={null}>
+        <LoadablePart onDismiss={timerOpen ? () => setTimerOpen(false) : undefined}>
           <QuickTimerPanel timer={timer} open={timerOpen} onOpen={() => setTimerOpen(true)} onClose={() => setTimerOpen(false)} />
-        </Suspense>
+        </LoadablePart>
       )}
       <BottomNav active={dockActive} items={dock} onNavigate={(key) => navigate(pathForNavKey(key))} />
     </div>

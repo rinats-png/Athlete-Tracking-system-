@@ -4,6 +4,7 @@ import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
 import { AthleteToday } from '@/features/today/AthleteToday'
 import { DiagnosticsHub } from '@/features/diagnostics/DiagnosticsHub'
+import { OutdatedWindow } from '@/features/shared/OutdatedWindow'
 import { ChunkBoundary, RouteError } from '@/routes/RouteError'
 
 /*
@@ -445,5 +446,10 @@ function OnboardingGate() {
     // gesetzt, bevor der Router übernimmt.
     window.history.replaceState(null, '', target)
   }
-  return <RouterProvider router={router} />
+  return (
+    <>
+      <OutdatedWindow />
+      <RouterProvider router={router} />
+    </>
+  )
 }

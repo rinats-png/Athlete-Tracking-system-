@@ -4,6 +4,7 @@
     "tagline": "Leistungsdiagnose",
     "fullName": "KYDON – Performance Diagnostics",
     "routeError": {
+      "part": "Dieser Teil konnte nicht geladen werden. Deine Eingaben bleiben stehen. Speichere sie zuerst und lade dann neu.",
       "title": "Dieser Bereich lässt sich gerade nicht öffnen",
       "chunk": "Ein Teil der App konnte nicht geladen werden, meist nach einer neuen Fassung. Neu laden behebt das. Deine gespeicherten Daten bleiben erhalten.",
       "offline": "Dieser Bereich liegt auf diesem Gerät noch nicht vor und braucht einmal eine Verbindung. Messen und alle schon geöffneten Bereiche funktionieren weiter.",
@@ -137,6 +138,7 @@
     "percentOfBest": "% Bestleistung"
   },
   "storage": {
+    "overtaken": "In einem anderen Fenster läuft schon eine neuere KYDON-Version. In diesem Fenster wird nichts mehr gespeichert. Notiere, was hier noch offen steht, und lade dann neu.",
     "reimportRuns": "Abgewiesene Läufe: Importiere die ursprüngliche Datei unter Analyse → Läufe noch einmal. Die alten Einträge bleiben aufbewahrt.",
     "blocked": "Der Gerätespeicher ist voll oder nicht verfügbar (privater Modus). Neue Eingaben sind nicht sicher gespeichert — exportiere deine Daten jetzt.",
     "migrated": "Deine Daten stammen aus einer älteren Version (Stand {{from}}) und wurden übernommen. Es ist nichts verloren gegangen.",

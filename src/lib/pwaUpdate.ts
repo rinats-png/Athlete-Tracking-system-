@@ -53,6 +53,8 @@ const RELOAD_WINDOW_MS = 3000
 /** Übernommen, aber nicht in diesem Augenblick bestellt: hier läuft noch der alte Code. */
 let outdated = false
 
+export const isWindowOutdated = () => outdated
+
 /** Die bereitliegende Fassung. Ohne steuernden Worker (erster Besuch) gibt es nichts zu ersetzen. */
 const waiting = () => (navigator.serviceWorker?.controller ? (registration?.waiting ?? null) : null)
 
