@@ -1,4 +1,7 @@
 import { PersonName } from './PersonName'
+import { useAthleteNames } from './useAthleteNames'
+import { RosterFilter } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -9,6 +12,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { coachProof } from '@/domain/coachProof'
 import { formatDate, formatNumber } from '@/lib/format'
@@ -31,6 +35,9 @@ export function CoachProofScreen() {
   const { athletes, role, store } = useAppData()
   const proof = useMemo(() => coachProof(athletes), [athletes])
   const nothing = proof.athletes.every((a) => a.testsCompared === 0)
+  // Der Filter sucht Zeilen; die Zahlen oben und je Test gelten weiter für alle.
+  const filter = useRosterFilter(teamRoster(athletes), useAthleteNames())
+  const shown = new Set(filter.filtered.map((a) => a.id))
 
   return (
     <>
@@ -73,6 +80,7 @@ export function CoachProofScreen() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Panel>
               <PanelHeader title={t('coachDash.proof.perAthlete')} />
+              <RosterFilter filter={filter} className="px-3 pb-2" />
               <ScrollRegion label={t('coachDash.proof.perAthlete')}>
                 <table className="w-full min-w-[680px] text-[13px]">
                   <thead>
@@ -86,7 +94,7 @@ export function CoachProofScreen() {
                     </tr>
                   </thead>
                   <tbody>
-                    {proof.athletes.map((a) => (
+                    {proof.athletes.filter((a) => !filter.active || shown.has(a.athleteId)).map((a) => (
                       <tr key={a.athleteId} className="border-b border-line last:border-b-0" data-testid="proof-row">
                         <th scope="row" className="min-w-40 px-3 py-2 text-left font-normal"><PersonName name={a.name || t('coach.unnamed')} /></th>
                         <td className="readout px-2 py-2 text-right tabular-nums">{a.testsCompared}</td>
