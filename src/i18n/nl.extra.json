@@ -3981,7 +3981,8 @@
       "not_a_plan": "Het bestand is geen KYDON-plan.",
       "newer": "Dit plan komt uit een nieuwere versie van de app. Werk de app bij en probeer het opnieuw.",
       "library": "Dit plan bouwt op een bibliotheekplan dat deze versie van de app niet heeft. Werk de app bij en probeer het opnieuw.",
-      "unreviewed": "Dit plan bevat bibliotheekinhoud die nog niet beoordeeld of aangepast is. Deze versie van de app neemt het niet over."
+      "unreviewed": "Dit plan bevat bibliotheekinhoud die nog niet beoordeeld of aangepast is. Deze versie van de app neemt het niet over.",
+      "withheld": "Dit plan wordt achtergehouden tot een deskundige het heeft beoordeeld."
     },
     "loss": {
       "intro": "Dit kan niet zonder verlies, dus er wordt niets geëxporteerd, opgeslagen of toegewezen. Het plan bevat:",
@@ -4347,6 +4348,15 @@
     }
   },
   "prog": {
+    "withheld": {
+      "title": "Achtergehouden",
+      "body": "Dit plan wordt achtergehouden tot een deskundige het heeft beoordeeld.",
+      "running": "Je kunt het plan houden waarmee je bent begonnen. Opnieuw starten kan pas als een deskundige het heeft beoordeeld.",
+      "why": {
+        "peaking": "De laatste zware training is 14 dagen voor de wedstrijd. Of die tussentijd klopt, is niet beoordeeld.",
+        "hyroxDeload": "De ontlastingsweken 4 en 8 bevatten meer belasting dan het plan belooft."
+      }
+    },
     "link": "Programmabibliotheek",
     "title": "Kant-en-klare plannen",
     "intro": "Kant-en-klare plannen, week voor week. Elke dosis valt onder een methoderegel met grenzen; wat je overneemt, kun je later aanpassen.",

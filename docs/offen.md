@@ -38,9 +38,20 @@ Stand: 23. Dezember 2026
 | Rückfallfassung lässt sich nicht sauber ausliefern; alte und neue App in zwei Reitern verlieren Ungesendetes | Entwicklung B; **vor der ersten Auslieferung** |
 | Migration B und neue Fassung der Kontolöschung (Entwurf, nicht freigabereif) | Architektur, Zahlung/Konto |
 | Wochenrückblick und Montagsbrief verneinen einen belegten Rückgang (auch ausgeliefert) | Bewertung A, `cloud/b-veraenderung-lagen` |
-| Powerlifting Peaking und HYROX Performance zurückhalten; acht Pläne behaupten mehr, als sie einhalten | Methoden, danach Fachperson |
+| Powerlifting Peaking und HYROX Performance: gebaut, siehe unten; acht weitere Pläne behaupten mehr, als sie einhalten | unabhängige Prüfung, danach Fachperson |
 | Widerruf bei mehr als 1000 Freigaben wirkt nicht vollständig; Erinnerungen ab 500 vergangenen Terminen | Supabase, `cloud/b-freigaben-seiten`, `cloud/b-push-menge` |
 | 144 von 162 Tests ohne Fremdvergleich, sie zeigen nur Entwicklung und Ziel | Quellenlage |
+
+## Stand 23.12. — Zwei Pläne zurückgehalten (`cloud/b-plaene-zurueckhalten`)
+
+Gebaut, nicht abgenommen. «Powerlifting Peaking» und «HYROX Performance» lassen sich in keinem Bau neu starten oder empfehlen (Bibliothek, Suche, freies Training, Coach, Datei, Vorlage, Zuweisung); die Bibliothek nennt den Grund. Begonnene Pläne laufen mit Hinweis weiter. Liste: `src/domain/withheldPlans.ts`.
+
+| Offen | Wartet auf |
+|---|---|
+| Unabhängige Prüfung des Zurückhaltens | Koordination |
+| Peaking: Ist die letzte schwere Einheit 14 Tage vor dem Wettkampf richtig? HYROX: Entlastung in Woche 4 und 8. Danach Eintrag streichen | Fachperson |
+| Schon verschickte Zuweisungen dieser zwei Pläne lassen sich nicht mehr annehmen; die Trainerliste zeigt das nicht | Koordination (zur Kenntnis) |
+| Für HYROX und Wettkampf in etwa 10 Wochen bleibt als Vorschlag nur der Grundlagenplan | Fachperson |
 
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 

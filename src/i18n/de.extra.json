@@ -3981,7 +3981,8 @@
       "not_a_plan": "Die Datei ist kein KYDON-Plan.",
       "newer": "Der Plan stammt aus einer neueren App-Fassung. Aktualisiere die App und versuche es erneut.",
       "library": "Der Plan stützt sich auf einen Bibliotheksplan, den diese App-Fassung nicht hat. Aktualisiere die App und versuche es erneut.",
-      "unreviewed": "Der Plan enthält fachlich noch nicht geprüfte oder veränderte Bibliotheksinhalte. Diese App-Fassung übernimmt ihn nicht."
+      "unreviewed": "Der Plan enthält fachlich noch nicht geprüfte oder veränderte Bibliotheksinhalte. Diese App-Fassung übernimmt ihn nicht.",
+      "withheld": "Dieser Plan ist zurückgehalten, bis eine Fachperson ihn geprüft hat."
     },
     "loss": {
       "intro": "Verlustfrei geht das nicht, deshalb wird nichts exportiert, gespeichert oder zugewiesen. Der Plan hat:",
@@ -4347,6 +4348,15 @@
     }
   },
   "prog": {
+    "withheld": {
+      "title": "Zurückgehalten",
+      "body": "Dieser Plan ist zurückgehalten, bis eine Fachperson ihn geprüft hat.",
+      "running": "Du kannst deinen begonnenen Plan behalten. Neu starten lässt er sich nicht, bis eine Fachperson ihn geprüft hat.",
+      "why": {
+        "peaking": "Die letzte schwere Einheit liegt 14 Tage vor dem Wettkampf. Ob dieser Abstand passt, ist nicht geprüft.",
+        "hyroxDeload": "Die Entlastungswochen 4 und 8 enthalten mehr Belastung, als der Plan verspricht."
+      }
+    },
     "link": "Programmbibliothek",
     "title": "Fertige Pläne",
     "intro": "Fertige Pläne in voller Wochentiefe. Jede Dosis steht unter einer Methodenregel mit Grenzen; was du übernimmst, kannst du später anpassen.",

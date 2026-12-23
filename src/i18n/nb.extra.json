@@ -3981,7 +3981,8 @@
       "not_a_plan": "Filen er ikke en KYDON-plan.",
       "newer": "Planen kommer fra en nyere versjon av appen. Oppdater appen og prøv igjen.",
       "library": "Planen bygger på en biblioteksplan som denne versjonen av appen ikke har. Oppdater appen og prøv igjen.",
-      "unreviewed": "Planen inneholder biblioteksinnhold som ikke er faglig vurdert ennå, eller som er endret. Denne versjonen av appen tar den ikke over."
+      "unreviewed": "Planen inneholder biblioteksinnhold som ikke er faglig vurdert ennå, eller som er endret. Denne versjonen av appen tar den ikke over.",
+      "withheld": "Denne planen holdes tilbake til en fagperson har vurdert den."
     },
     "loss": {
       "intro": "Dette kan ikke gjøres uten tap, så ingenting eksporteres, lagres eller tildeles. Planen inneholder:",
@@ -4347,6 +4348,15 @@
     }
   },
   "prog": {
+    "withheld": {
+      "title": "Holdt tilbake",
+      "body": "Denne planen holdes tilbake til en fagperson har vurdert den.",
+      "running": "Du kan beholde planen du har begynt på. Den kan ikke startes på nytt før en fagperson har vurdert den.",
+      "why": {
+        "peaking": "Den siste tunge økten er 14 dager før konkurransen. Om denne avstanden passer, er ikke vurdert.",
+        "hyroxDeload": "Avlastningsukene 4 og 8 inneholder mer belastning enn planen lover."
+      }
+    },
     "link": "Programbibliotek",
     "title": "Ferdige planer",
     "intro": "Ferdige planer uke for uke. Hver dose ligger under en metoderegel med grenser; det du tar over, kan du justere senere.",
