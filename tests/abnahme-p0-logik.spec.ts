@@ -75,7 +75,7 @@ test('die Referenzgruppe folgt dem Alter am Messtag (29), nicht dem heutigen (30
 test('Oberfläche: beim Messen 29, heute 30 — keine Seite ordnet in die Gruppe ab 30 ein', async ({ page }) => {
   await put(page, iso(year - 30, now.getMonth() + 1, 1), [result('c1', 'grip_strength', { gripKg: 50, ...SITZEND }, {}, 50)], [session('grip_strength')])
   // Die Seite nennt keine Altersgruppe, wohl aber deren Median: 49,3 kg mit 25–29 Jahren, 49,7 kg in der Gruppe ab 30.
-  expect(await textOf(page, '/ergebnis/c1')).toContain('Median der Gruppe 49,3 kg')
+  expect(await textOf(page, '/ergebnis/c1')).toMatch(/Median der Gruppe 49,3\skg/)
   for (const route of ['/ergebnis/c1', '/bericht', '/bericht/t1', '/einseiter', '/uebersicht', '/analyse', '/performance', '/verlauf']) {
     const text = await textOf(page, route)
     expect.soft(text, route).not.toMatch(/30–3[49]/)
