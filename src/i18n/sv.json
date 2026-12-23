@@ -603,7 +603,7 @@
     "noScore": "Inget användbart värde",
     "noBodyWeight": "Ingen kroppsvikt registrerad — relativ styrka kan inte beräknas",
     "noBenchmarkContext": "Kön eller ålder saknas — ingen percentiljämförelse möjlig",
-    "submaximal": "RPE under 8: inte utfört till max",
+    "submaximal": "KYDON-regel, inte vetenskapligt granskad: Vid RPE under 8 utfördes testet kanske inte till max.",
     "estimatedFromManyReps": "1RM skattat från många repetitioner — större spridning",
     "runOutside": "Ett lopp under 2 eller över 15 minuter räknas inte; utan tre giltiga lopp finns inget skattningsfel."
   },
@@ -1461,7 +1461,7 @@
     },
     "thresholds": {
       "title": "Trösklar",
-      "why": "Startvärdena kommer från coachingsystemet v4. De är parametrar, inte sanningar — ställ in dem så de passar den här personen.",
+      "why": "KYDON-regel, inte vetenskapligt granskad: Alla startvärden är valda, inte belagda; ställ in dem så de passar den här personen. Ingen signal betyder inte att allt är bra.",
       "sleepDropPct": "Sömn under bas från",
       "energyDropPct": "Energi under bas från",
       "stressRisePct": "Stress över bas från",
