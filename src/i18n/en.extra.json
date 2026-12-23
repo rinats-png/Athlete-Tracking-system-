@@ -1084,7 +1084,9 @@
       "better": "so far rather better",
       "worse": "so far rather worse",
       "mixed": "no clear picture yet"
-    }
+    },
+    "changeFirstLatest": "Latest vs first",
+    "trendAll": "Trend, all results"
   },
   "result": {
     "modelPercentile": "Model estimate from mean and standard deviation",
@@ -7046,7 +7048,7 @@
   },
   "flags": {
     "personal_best": "New personal best",
-    "personal_best_change": "New personal best — previously {{previous}}, {{change}}",
+    "personal_best_change": "New personal best — previous best {{previous}}, {{change}} against it",
     "significant_improvement": "Improvement beyond your usual variation: {{change}}",
     "significant_regression": "Decline beyond your usual variation: {{change}}",
     "insufficient_data": "First measurement of this test",

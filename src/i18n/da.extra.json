@@ -1084,7 +1084,9 @@
       "better": "foreløbig snarere bedre",
       "worse": "foreløbig snarere dårligere",
       "mixed": "endnu intet klart billede"
-    }
+    },
+    "changeFirstLatest": "Seneste mod første",
+    "trendAll": "Udvikling, alle målinger"
   },
   "result": {
     "modelPercentile": "Modelskøn ud fra middelværdi og spredning",
@@ -7046,7 +7048,7 @@
   },
   "flags": {
     "personal_best": "Ny personlig rekord",
-    "personal_best_change": "Ny personlig rekord — tidligere {{previous}}, {{change}}",
+    "personal_best_change": "Ny personlig rekord — tidligere rekord {{previous}}, {{change}} mod den",
     "significant_improvement": "Fremgang ud over din sædvanlige variation: {{change}}",
     "significant_regression": "Tilbagegang ud over din sædvanlige variation: {{change}}",
     "insufficient_data": "Første måling i denne test",

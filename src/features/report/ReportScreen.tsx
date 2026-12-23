@@ -421,8 +421,8 @@ export function ReportScreen() {
                 <th scope="col">{t('table.test')}</th>
                 <th scope="col">{t('analysis.first')}</th>
                 <th scope="col">{t('analysis.latest')}</th>
-                <th scope="col">{t('analysis.change')}</th>
-                <th scope="col">{t('analysis.trend')}</th>
+                <th scope="col">{t('analysis.changeFirstLatest')}</th>
+                <th scope="col">{t('analysis.trendAll')}</th>
               </tr>
             </thead>
             <tbody>

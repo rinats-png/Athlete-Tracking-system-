@@ -1084,7 +1084,9 @@
       "better": "hittills snarare bättre",
       "worse": "hittills snarare sämre",
       "mixed": "ingen tydlig bild ännu"
-    }
+    },
+    "changeFirstLatest": "Senaste mot första",
+    "trendAll": "Trend, alla mätningar"
   },
   "result": {
     "modelPercentile": "Modellskattning utifrån medelvärde och spridning",
@@ -7046,7 +7048,7 @@
   },
   "flags": {
     "personal_best": "Nytt personbästa",
-    "personal_best_change": "Nytt personbästa — tidigare {{previous}}, {{change}}",
+    "personal_best_change": "Nytt personbästa — tidigare bästa {{previous}}, {{change}} mot det",
     "significant_improvement": "Förbättring utöver din vanliga variation: {{change}}",
     "significant_regression": "Försämring utöver din vanliga variation: {{change}}",
     "insufficient_data": "Första mätningen i det här testet",

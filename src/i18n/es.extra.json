@@ -1084,7 +1084,9 @@
       "better": "por ahora más bien mejor",
       "worse": "por ahora más bien peor",
       "mixed": "aún sin una imagen clara"
-    }
+    },
+    "changeFirstLatest": "Última y primera",
+    "trendAll": "Tendencia, todas las mediciones"
   },
   "result": {
     "modelPercentile": "Estimación por modelo a partir de media y desviación estándar",
@@ -7046,7 +7048,7 @@
   },
   "flags": {
     "personal_best": "Nueva mejor marca",
-    "personal_best_change": "Nueva mejor marca — antes {{previous}}, {{change}}",
+    "personal_best_change": "Nueva marca personal — marca anterior {{previous}}, {{change}} respecto a ella",
     "significant_improvement": "Mejora por encima de tu variación habitual: {{change}}",
     "significant_regression": "Descenso por encima de tu variación habitual: {{change}}",
     "insufficient_data": "Primera medición de este test",

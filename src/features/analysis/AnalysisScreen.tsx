@@ -18,6 +18,7 @@ import {
   type Trend,
 } from '@/domain/analytics'
 import { coverageByDimension } from '@/domain/benchmark'
+import { judgedChange } from '@/domain/performanceAssessment'
 import { flagsFor, largestRegression } from '@/domain/flags'
 import { buildInsights } from '@/domain/insights'
 import { radarProfile } from '@/lib/scoring'
@@ -181,8 +182,8 @@ export function AnalysisDeepDive() {
                   <th scope="col" className="px-4 py-2 font-medium">{t('table.test')}</th>
                   <th scope="col" className="px-4 py-2 font-medium">{t('analysis.first')}</th>
                   <th scope="col" className="px-4 py-2 font-medium">{t('analysis.latest')}</th>
-                  <th scope="col" className="px-4 py-2 font-medium">{t('analysis.change')}</th>
-                  <th scope="col" className="px-4 py-2 font-medium">{t('analysis.trend')}</th>
+                  <th scope="col" className="px-4 py-2 font-medium">{t('analysis.changeFirstLatest')}</th>
+                  <th scope="col" className="px-4 py-2 font-medium">{t('analysis.trendAll')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -225,6 +226,7 @@ export function AnalysisDeepDive() {
                         <FlagList
                           slug={row.testSlug}
                           flags={flagsFor(row.current, data.results, data.profile, ratingContextOf(data.profile))}
+                          report={judgedChange(data.results, row.current, ratingContextOf(data.profile))}
                           className="mt-1"
                         />
                       </td>

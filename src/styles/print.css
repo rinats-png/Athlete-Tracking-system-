@@ -129,7 +129,7 @@
   }
 
   @page {
-    margin: 16mm 14mm;
+    margin: 12mm;
   }
 
   html,
@@ -180,6 +180,22 @@
   .k-curve,
   .k-sculpt::before {
     display: none !important;
+  }
+
+  /* Dichtere Tabellenzeilen statt kleinerer Schrift: Einseiter und Bericht
+     bleiben so in allen Sprachen bei einer bzw. fünf Seiten. */
+  .report-table td {
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+  }
+  .onepager-sheet td,
+  .onepager-sheet th {
+    padding-top: 1px;
+    padding-bottom: 1px;
+  }
+  .onepager-sheet section,
+  .onepager-sheet footer {
+    margin-top: 8px;
   }
 
   /* Ein Abschnitt soll nicht mitten in der Überschrift umbrechen. */

@@ -1084,7 +1084,9 @@
       "better": "vorläufig eher besser",
       "worse": "vorläufig eher schlechter",
       "mixed": "noch kein klares Bild"
-    }
+    },
+    "changeFirstLatest": "Letzte gegen erste",
+    "trendAll": "Verlauf aller Messungen"
   },
   "result": {
     "modelPercentile": "Modellschätzung aus Mittelwert und Streuung",
@@ -7046,7 +7048,7 @@
   },
   "flags": {
     "personal_best": "Neue Bestleistung",
-    "personal_best_change": "Neue Bestleistung — vorher {{previous}}, {{change}}",
+    "personal_best_change": "Neue Bestleistung — bisherige Bestleistung {{previous}}, {{change}} dagegen",
     "significant_improvement": "Verbesserung über deiner üblichen Schwankung: {{change}}",
     "significant_regression": "Verschlechterung über deiner üblichen Schwankung: {{change}}",
     "insufficient_data": "Erste Messung dieses Tests",
