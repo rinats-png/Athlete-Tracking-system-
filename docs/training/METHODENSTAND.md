@@ -153,7 +153,7 @@ Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichung
 
 Nicht im Code: die übrigen elf Methoden der METHODENKLASSEN-Tabelle (Nr. 2, 9, 31, 34, 35, 36, 37, 41, 43, 46, 75). Ihre Klasse steht nur dort, ein Feld dafür gibt es im Code nicht. Die Anzeige «Klasse und Quelle in jedem Bau» gilt deshalb für sie nicht.
 
-**Abweichungen METHODENKLASSEN.md zum Code:** keine bei den 36 Einträgen (Klasse, Herkunft und Vorschau-Schalter stimmen). Die Zahl «34 im Code» dort ist um Supersatz und Kontrast zu niedrig: beide tragen ebenfalls eine Klasse im Code (`setFormats.ts:44`–`45`).
+**Abweichungen METHODENKLASSEN.md zum Code:** keine bei den 36 Einträgen (Klasse, Herkunft und Vorschau-Schalter stimmen). METHODENKLASSEN.md zählt Supersatz und Kontrast neben den 34 übrigen Einträgen: 34 + 2 + 11 = 47.
 
 ## Bekannte Lücken
 

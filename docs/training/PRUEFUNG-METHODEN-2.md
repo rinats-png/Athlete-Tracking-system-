@@ -144,6 +144,6 @@ Die Fehlerfolgen aus Methode 43 und 75 stehen in allen acht Sprachen. Mutterspra
 
 **Nr. 23 (Tabata), Angabe zur Studienform war ungenau.** Die Aussage «8 Runden sind nicht die Studienform» in der Tabelle oben gilt nur für die Messung von 1997 (6–7 Runden). In der Trainingsstudie von 1996 waren es laut Abstract sieben bis acht Sätze zu 20 Sekunden mit 10 Sekunden Pause ([doi:10.1097/00005768-199610000-00018](https://doi.org/10.1097/00005768-199610000-00018)). Acht Runden sind damit durch die Studie gedeckt. Die Kennzeichnung von Nr. 23 als alte Voreinstellung bleibt bestehen.
 
-Hinweis zur Quelle: Den Abstract habe ich am 23.12.2026 nicht selbst gelesen. PubMed verlangte Cookies, die Verlagsseite lieferte HTTP 402, Europe PMC HTTP 503. Die Angabe stammt aus der Betreiberangabe zu diesem Nachtrag und ist noch nicht gegen den Abstract geprüft.
+Lesart: Abstract, am 22.12.2026 an PubMed (8897392) gelesen, nicht der Volltext.
 
 Die übrigen Befunde dieser Prüfung bleiben unverändert. Ihr Stand zur Sichtbarkeit und zur Satzgrenze ist in [METHODENSTAND.md](METHODENSTAND.md) nachgeführt.

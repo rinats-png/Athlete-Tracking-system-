@@ -144,7 +144,7 @@ Nordic Curl (43) bleibt trotz zweier Metaanalysen bei «untersucht», weil eine 
 | Satzformen, Zusatz «Aufteilung ist unser Startwert» | Stimmt nicht für 10 × 10 und 5 × 10. | Text unten | behoben |
 | `vo2_4x4` in `trainingRules.ts`, `strength: 'HIGH'` | Einzige Quelle ist Helgerud 2007; dieselbe Quelle steht bei der Uhr mit `LOW`. | angleichen, bei einer Einzelstudie nicht `HIGH` | behoben (`LOW`) |
 | Übungstext Nordic Curl, «evidenzstärkste Einzelübung» | Die widersprechende Neuauswertung fehlt. | Satz streichen oder Widerspruch nennen | behoben durch den Übungstexte-Auftrag (der Satz steht nicht mehr im Code) |
-| `PRUEFUNG-METHODEN-2.md`, Nr. 23 | «8 Runden sind nicht die Studienform» gilt nur für 1997. | Hinweis auf 1996 ergänzen | offen |
+| `PRUEFUNG-METHODEN-2.md`, Nr. 23 | «8 Runden sind nicht die Studienform» gilt nur für 1997. | Hinweis auf 1996 ergänzen | erledigt, Nachtrag vom 23.12.2026 |
 
 ## Texte für die Oberfläche
 
