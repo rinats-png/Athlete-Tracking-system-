@@ -553,7 +553,13 @@
     }
   },
   "change": {
-    "counts": "Bedömda tester – bättre: {{better}} av {{count}}, sämre: {{worse}} av {{count}}."
+    "counts": "Bedömda tester – bättre: {{better}} av {{count}}, sämre: {{worse}} av {{count}}.",
+    "within": "Inget bedömt test har förändrats utöver mätfelet (bedömda: {{count}}).",
+    "unknown": "Variationen är ännu okänd, därför inget omdöme än – tester: {{count}}. Det kräver minst fem jämförbara mätningar på olika dagar.",
+    "incomparable": "Ingen jämförelse möjlig – tester: {{count}}, till exempel för att det är den första mätningen eller förhållandena var annorlunda.",
+    "noResult": "Ingen mätning med resultat den här veckan.",
+    "repeat": "Att upprepa testet en annan dag hjälper till att klargöra om den består: En enstaka nedgång kan också vara slump.",
+    "declined": "{{name}}: {{amount}} {{unit}} sämre, över mätfelet (belagt från {{limit}} {{unit}})."
   },
   "coachDash": {
     "intro": "En rad per atlet, sorterad efter vem som behöver uppmärksamhet. Listan ska styra arbetet, inte alfabetet.",
@@ -610,7 +616,7 @@
       "gains": "belagda förbättringar",
       "drops": "belagda nedgångar",
       "withinNoise": "inom variationen",
-      "unknown": "variation okänd",
+      "unknown": "ännu okänd",
       "medianGain": "median av förbättringarna",
       "perAthlete": "Per atlet",
       "perTest": "Per test",
@@ -618,7 +624,8 @@
       "bestGain": "Största belagda förbättring",
       "print": "Skriv ut bevis",
       "caveat": "Belagd betyder här: större än atletens vanliga variation i testet, uppskattad från minst fyra mätningar innan. Att något förändrades medan någon tränades är en observation — ingen orsak. Nedgångarna listas av samma skäl som förbättringarna.",
-      "empty": "Utan två mätningar av samma test inom tolv månader finns inget att belägga."
+      "empty": "Utan två mätningar av samma test inom tolv månader finns inget att belägga.",
+      "unknownNote": "”Ännu okänd” betyder att det inte finns något omdöme än, eftersom det finns för få jämförbara mätningar eller förhållandena var annorlunda. De fyra kolumnerna ger tillsammans antalet jämförelser."
     },
     "signals": {
       "availability": "Tillgänglighet",
@@ -3166,8 +3173,7 @@
     "win": {
       "title": "Största belagda framsteg",
       "beyond": "över mätbruset (gräns {{limit}})",
-      "note": "Jämfört med dina mätningar innan i samma test.",
-      "none": "Ingen förändring över mätbruset den här veckan."
+      "note": "Jämfört med dina mätningar innan i samma test."
     },
     "due": {
       "title": "Att granska",
@@ -3185,6 +3191,12 @@
       "results": "{{count}} nya mätningar",
       "ring": "Check-ins",
       "due": "Förfallen"
+    },
+    "drop": {
+      "title": "Största belagda nedgång"
+    },
+    "change": {
+      "title": "Veckans förändring"
     }
   },
   "kiosk": {
@@ -3279,9 +3291,8 @@
       "text": "Datakvalitet för dina mätningar: {{level}}."
     },
     "finding": {
-      "title": "Det enda fyndet",
-      "text": "{{name}}: {{amount}} {{unit}} bättre, över mätfelet (belagt från {{limit}} {{unit}}).",
-      "none": "Den här veckan finns ingen förändring över mätfelet."
+      "title": "Veckans fynd",
+      "text": "{{name}}: {{amount}} {{unit}} bättre, över mätfelet (belagt från {{limit}} {{unit}})."
     },
     "load": {
       "title": "Belastning",
@@ -7140,7 +7151,8 @@
     "noneRated": "Ingen axel har någon referens ännu, därför visas inget radardiagram.",
     "noneRatedPersonal": "Ingen axel har mätts två gånger ännu, därför visas inget radardiagram.",
     "measuredUnrated": "Mätta men utan referens: {{count}}",
-    "measuredOnce": "Mätta bara en gång: {{count}}"
+    "measuredOnce": "Mätta bara en gång: {{count}}",
+    "measured": "{{count}} av {{total}} axlar mätta"
   },
   "flags": {
     "personal_best": "Nytt personbästa",

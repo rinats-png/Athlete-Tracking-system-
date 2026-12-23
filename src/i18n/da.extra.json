@@ -553,7 +553,13 @@
     }
   },
   "change": {
-    "counts": "Vurderede tests – bedre: {{better}} af {{count}}, dårligere: {{worse}} af {{count}}."
+    "counts": "Vurderede tests – bedre: {{better}} af {{count}}, dårligere: {{worse}} af {{count}}.",
+    "within": "Ingen vurderet test har ændret sig ud over målefejlen (vurderet: {{count}}).",
+    "unknown": "Variationen er endnu ukendt, derfor endnu ingen vurdering – tests: {{count}}. Det kræver mindst fem sammenlignelige målinger på forskellige dage.",
+    "incomparable": "Ingen sammenligning mulig – tests: {{count}}, for eksempel fordi det er den første måling, eller forholdene var anderledes.",
+    "noResult": "Ingen måling med resultat i denne uge.",
+    "repeat": "At gentage testen en anden dag hjælper med at afklare, om den varer ved: En enkelt tilbagegang kan også være tilfældig.",
+    "declined": "{{name}}: {{amount}} {{unit}} dårligere, over målefejlen (påvist fra {{limit}} {{unit}})."
   },
   "coachDash": {
     "intro": "Én række pr. atlet, sorteret efter hvem der kræver opmærksomhed. Listen skal sætte arbejdet, ikke alfabetet.",
@@ -610,7 +616,7 @@
       "gains": "påviste fremgange",
       "drops": "påviste tilbagegange",
       "withinNoise": "inden for variation",
-      "unknown": "variation ukendt",
+      "unknown": "endnu ukendt",
       "medianGain": "median af fremgange",
       "perAthlete": "Pr. atlet",
       "perTest": "Pr. test",
@@ -618,7 +624,8 @@
       "bestGain": "Største påviste fremgang",
       "print": "Udskriv dokumentation",
       "caveat": "Påvist betyder her: større end atletens sædvanlige variation i denne test, anslået ud fra mindst fire målinger før. At noget ændrede sig, mens nogen blev trænet, er en observation — ikke en årsag. Tilbagegangene vises af samme grund som fremgangene.",
-      "empty": "Uden to målinger af samme test inden for tolv måneder er der intet at påvise."
+      "empty": "Uden to målinger af samme test inden for tolv måneder er der intet at påvise.",
+      "unknownNote": "»Endnu ukendt« betyder, at der endnu ikke er en vurdering, fordi der er for få sammenlignelige målinger, eller forholdene var anderledes. De fire kolonner giver tilsammen antallet af sammenligninger."
     },
     "signals": {
       "availability": "Tilgængelighed",
@@ -3166,8 +3173,7 @@
     "win": {
       "title": "Største påviste fremgang",
       "beyond": "over målestøjen (grænse {{limit}})",
-      "note": "Sammenlignet med dine målinger før i samme test.",
-      "none": "Ingen ændring over målestøjen denne uge."
+      "note": "Sammenlignet med dine målinger før i samme test."
     },
     "due": {
       "title": "Bør gennemgås",
@@ -3185,6 +3191,12 @@
       "results": "{{count}} nye målinger",
       "ring": "Check-ins",
       "due": "Forfalden"
+    },
+    "drop": {
+      "title": "Største påviste tilbagegang"
+    },
+    "change": {
+      "title": "Ugens ændring"
     }
   },
   "kiosk": {
@@ -3279,9 +3291,8 @@
       "text": "Datagrundlaget for dine målinger: {{level}}."
     },
     "finding": {
-      "title": "Det ene fund",
-      "text": "{{name}}: {{amount}} {{unit}} bedre, over målefejlen (påvist fra {{limit}} {{unit}}).",
-      "none": "Denne uge er der ingen ændring over målefejlen."
+      "title": "Ugens fund",
+      "text": "{{name}}: {{amount}} {{unit}} bedre, over målefejlen (påvist fra {{limit}} {{unit}})."
     },
     "load": {
       "title": "Belastning",
@@ -7140,7 +7151,8 @@
     "noneRated": "Ingen akse har endnu en reference, derfor er der intet radardiagram.",
     "noneRatedPersonal": "Ingen akse er endnu målt to gange, derfor er der intet radardiagram.",
     "measuredUnrated": "Målt, men uden reference: {{count}}",
-    "measuredOnce": "Kun målt én gang: {{count}}"
+    "measuredOnce": "Kun målt én gang: {{count}}",
+    "measured": "{{count}} af {{total}} akser målt"
   },
   "flags": {
     "personal_best": "Ny personlig rekord",

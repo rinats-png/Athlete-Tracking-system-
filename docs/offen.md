@@ -904,13 +904,24 @@ Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
 aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
 für Athleten (643 → 810) liessen sich so nicht nachstellen.
 
+## Lagen einer Veränderung (Zweig `cloud/b-veraenderung-lagen`, 23.12.)
+
+Wochenrückblick, Montagsbrief, Wochenbericht, Jahresrückblick mit Jahreskarte und Trainernachweis verneinten einen belegten Rückgang
+oder nannten Offenes «keine Veränderung» (Regel 7). Gebaut, nicht abgenommen: eine Fachfunktion (`src/domain/changeSituation.ts`) für
+Fortschritt, Rückgang, innerhalb, Schwankung unbekannt und kein Vergleich; die Zahlen gehen überall auf (`tests/veraenderung-lagen.spec.ts`). Offen:
+- Unabhängige Prüfung durch die Sitzung Regression.
+- Der Text für das Sprachmodell (`supabase/functions/_shared/phrase.ts`) ist geändert, aber nicht ausgeliefert. Bis dahin kann die umformulierte Fassung Offenes noch «innerhalb des Messfehlers» nennen.
+- Die Jahreskarte ist aus 20fe433a übernommen; der übrige Zweig der Gestaltung nicht.
+- Stehen Fortschritt und Rückgang zusammen, wird die Karte im Wochenrückblick am Telefon lang (schmale Spalte): Gestaltung.
+- `tests/abnahme-trainer-formeln.spec.ts` («Belastung: Werte von Hand gerechnet») ist schon auf basis-12 rot, nicht durch diese Änderung.
+- Muttersprachliche Prüfung der neuen Sätze.
+
 ## Veränderungen gegen den Zufall (Zweig cloud/b-zufall, 23.12.)
 
 E-1 bis E-8, S-1, S-2, S-3, S-6, «Grösste Verschlechterung» und die Bestätigung durch die nächste Messung sind gebaut
 (`docs/sprint/ENTWICKLUNG-BEHEBUNG.md`). Offen:
 - Nachprüfung der zwei Punkte aus der Gegenprüfung (Regel und Worte zur nächsten Messung, Hinweis «Verlauf fallend»).
 - Die nächste Messung stützt eine Veränderung erst über der ganzen Grenze. Auch echte Veränderungen um 2 Schwankungsbreiten verfehlen das rund jedes zweite Mal; dann steht dort nur, dass die nächste Messung für sich allein nicht in derselben Richtung ausserhalb der üblichen Schwankung liegt, dazu der Verweis auf die Richtung der Messreihe.
-- Klein, aus der Gegenprüfung: Jahresrückblick sagt «keine Veränderung» auch über einem genannten Rückgang.
 - Bestätigung auch in Berichten, Trainernachweis und Jahresrückblick nennen.
 - Das Wort «belegt» für die erste, unbestätigte Meldung: Wortwahl noch nicht entschieden.
 - Die App übersieht viele echte Veränderungen (Tabelle im Bericht); ein festes Vergleichsfenster könnte helfen, ist aber nicht gerechnet.

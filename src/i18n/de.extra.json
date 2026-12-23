@@ -553,7 +553,13 @@
     }
   },
   "change": {
-    "counts": "Beurteilte Tests – besser: {{better}} von {{count}}, schlechter: {{worse}} von {{count}}."
+    "counts": "Beurteilte Tests – besser: {{better}} von {{count}}, schlechter: {{worse}} von {{count}}.",
+    "within": "Kein beurteilter Test hat sich über die Messschwankung hinaus verändert (beurteilt: {{count}}).",
+    "unknown": "Schwankung noch unbekannt, darum noch kein Urteil – Tests: {{count}}. Dafür braucht es mindestens fünf vergleichbare Messungen an verschiedenen Tagen.",
+    "incomparable": "Kein Vergleich möglich – Tests: {{count}}, etwa weil es die erste Messung ist oder die Bedingungen andere waren.",
+    "noResult": "Diese Woche keine Messung mit Ergebnis.",
+    "repeat": "Eine Wiederholung an einem anderen Tag hilft zu klären, ob er bleibt: Ein einzelner Rückgang kann auch Zufall sein.",
+    "declined": "{{name}}: {{amount}} {{unit}} schlechter, über der Messschwankung (belegt ab {{limit}} {{unit}})."
   },
   "coachDash": {
     "intro": "Eine Zeile je Athlet, sortiert nach Aufmerksamkeitsbedarf. Die Liste soll die Arbeit vorgeben, nicht das Alphabet.",
@@ -610,7 +616,7 @@
       "gains": "belegte Verbesserungen",
       "drops": "belegte Rückgänge",
       "withinNoise": "innerhalb der Schwankung",
-      "unknown": "Streuung unbekannt",
+      "unknown": "noch unbekannt",
       "medianGain": "Median der Verbesserungen",
       "perAthlete": "Je Athlet",
       "perTest": "Je Test",
@@ -618,7 +624,8 @@
       "bestGain": "Grösste belegte Verbesserung",
       "print": "Nachweis drucken",
       "caveat": "Belegt heisst hier: grösser als die übliche Schwankung des Athleten in diesem Test, geschätzt aus mindestens vier Messungen davor. Dass sich etwas verändert hat, während jemand betreut wurde, ist eine Beobachtung — keine Ursache. Die Rückgänge stehen aus demselben Grund dabei wie die Verbesserungen.",
-      "empty": "Ohne zwei Messungen desselben Tests in zwölf Monaten gibt es nichts zu belegen."
+      "empty": "Ohne zwei Messungen desselben Tests in zwölf Monaten gibt es nichts zu belegen.",
+      "unknownNote": "«Noch unbekannt» heisst: Es gibt noch kein Urteil, weil zu wenige vergleichbare Messungen vorliegen oder die Bedingungen andere waren. Die vier Spalten ergeben zusammen die Zahl der Vergleiche."
     },
     "signals": {
       "availability": "Verfügbarkeit",
@@ -3166,8 +3173,7 @@
     "win": {
       "title": "Größter belegter Fortschritt",
       "beyond": "über der Messschwankung (Grenze {{limit}})",
-      "note": "Verglichen mit deinen Messungen davor im selben Test.",
-      "none": "Diese Woche keine Veränderung über der Messschwankung."
+      "note": "Verglichen mit deinen Messungen davor im selben Test."
     },
     "due": {
       "title": "Zu prüfen",
@@ -3185,6 +3191,12 @@
       "results": "{{count}} neue Messungen",
       "ring": "Check-ins",
       "due": "Fällig"
+    },
+    "drop": {
+      "title": "Größter belegter Rückgang"
+    },
+    "change": {
+      "title": "Veränderung der Woche"
     }
   },
   "kiosk": {
@@ -3279,9 +3291,8 @@
       "text": "Datenlage deiner Messungen: {{level}}."
     },
     "finding": {
-      "title": "Der eine Befund",
-      "text": "{{name}}: {{amount}} {{unit}} besser, über der Messschwankung (belegt ab {{limit}} {{unit}}).",
-      "none": "In dieser Woche gibt es keine Veränderung über der Messschwankung."
+      "title": "Befund der Woche",
+      "text": "{{name}}: {{amount}} {{unit}} besser, über der Messschwankung (belegt ab {{limit}} {{unit}})."
     },
     "load": {
       "title": "Belastung",
@@ -7140,7 +7151,8 @@
     "noneRated": "Noch hat keine Achse eine Referenz – darum gibt es kein Netzdiagramm.",
     "noneRatedPersonal": "Noch ist keine Achse zweimal gemessen – darum gibt es kein Netzdiagramm.",
     "measuredUnrated": "Gemessen, aber ohne Referenz: {{count}}",
-    "measuredOnce": "Gemessen, aber erst einmal: {{count}}"
+    "measuredOnce": "Gemessen, aber erst einmal: {{count}}",
+    "measured": "{{count}} von {{total}} Achsen gemessen"
   },
   "flags": {
     "personal_best": "Neue Bestleistung",

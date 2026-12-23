@@ -553,7 +553,13 @@
     }
   },
   "change": {
-    "counts": "Tests evaluados – mejor: {{better}} de {{count}}, peor: {{worse}} de {{count}}."
+    "counts": "Tests evaluados – mejor: {{better}} de {{count}}, peor: {{worse}} de {{count}}.",
+    "within": "Ningún test evaluado cambió por encima del error de medición (evaluados: {{count}}).",
+    "unknown": "Variación aún desconocida, por eso todavía no hay veredicto – tests: {{count}}. Hacen falta al menos cinco mediciones comparables en días distintos.",
+    "incomparable": "No es posible comparar – tests: {{count}}, por ejemplo porque es la primera medición o las condiciones eran distintas.",
+    "noResult": "Esta semana no hay ninguna medición con resultado.",
+    "repeat": "Repetir el test otro día ayuda a aclarar si se mantiene: un descenso aislado también puede ser casualidad.",
+    "declined": "{{name}}: {{amount}} {{unit}} peor, por encima del error de medición (demostrado a partir de {{limit}} {{unit}})."
   },
   "coachDash": {
     "intro": "Una fila por atleta, ordenada por quién necesita atención. La lista debe marcar el trabajo, no el alfabeto.",
@@ -610,7 +616,7 @@
       "gains": "mejoras demostradas",
       "drops": "descensos demostrados",
       "withinNoise": "dentro de la variación",
-      "unknown": "variación desconocida",
+      "unknown": "aún desconocido",
       "medianGain": "mediana de las mejoras",
       "perAthlete": "Por atleta",
       "perTest": "Por test",
@@ -618,7 +624,8 @@
       "bestGain": "Mayor mejora demostrada",
       "print": "Imprimir prueba",
       "caveat": "Demostrado significa aquí: mayor que la variación habitual del atleta en este test, estimada a partir de al menos cuatro mediciones anteriores. Que algo cambiara mientras alguien era entrenado es una observación — no una causa. Los descensos se listan por el mismo motivo que las mejoras.",
-      "empty": "Sin dos mediciones del mismo test en doce meses no hay nada que demostrar."
+      "empty": "Sin dos mediciones del mismo test en doce meses no hay nada que demostrar.",
+      "unknownNote": "«Aún desconocido» significa que todavía no hay veredicto, porque hay pocas mediciones comparables o las condiciones eran distintas. Las cuatro columnas suman el número de comparaciones."
     },
     "signals": {
       "availability": "Disponibilidad",
@@ -3166,8 +3173,7 @@
     "win": {
       "title": "Mayor progreso demostrado",
       "beyond": "por encima del ruido de medición (límite {{limit}})",
-      "note": "Comparado con tus mediciones anteriores del mismo test.",
-      "none": "Esta semana ningún cambio por encima del ruido de medición."
+      "note": "Comparado con tus mediciones anteriores del mismo test."
     },
     "due": {
       "title": "A revisar",
@@ -3185,6 +3191,12 @@
       "results": "{{count}} mediciones nuevas",
       "ring": "Check-ins",
       "due": "Pendiente"
+    },
+    "drop": {
+      "title": "Mayor descenso demostrado"
+    },
+    "change": {
+      "title": "Cambio de la semana"
     }
   },
   "kiosk": {
@@ -3279,9 +3291,8 @@
       "text": "Fiabilidad de los datos de tus mediciones: {{level}}."
     },
     "finding": {
-      "title": "El hallazgo",
-      "text": "{{name}}: {{amount}} {{unit}} mejor, por encima del error de medición (demostrado a partir del {{limit}} {{unit}}).",
-      "none": "Esta semana no hay ningún cambio por encima del error de medición."
+      "title": "Hallazgo de la semana",
+      "text": "{{name}}: {{amount}} {{unit}} mejor, por encima del error de medición (demostrado a partir del {{limit}} {{unit}})."
     },
     "load": {
       "title": "Carga",
@@ -7140,7 +7151,8 @@
     "noneRated": "Todavía ningún eje tiene referencia, por eso no hay diagrama radial.",
     "noneRatedPersonal": "Todavía ningún eje se ha medido dos veces, por eso no hay diagrama radial.",
     "measuredUnrated": "Medidos, pero sin referencia: {{count}}",
-    "measuredOnce": "Medidos solo una vez: {{count}}"
+    "measuredOnce": "Medidos solo una vez: {{count}}",
+    "measured": "{{count}} de {{total}} ejes medidos"
   },
   "flags": {
     "personal_best": "Nueva mejor marca",

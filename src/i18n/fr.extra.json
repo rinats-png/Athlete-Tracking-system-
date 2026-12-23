@@ -553,7 +553,13 @@
     }
   },
   "change": {
-    "counts": "Tests évalués – mieux : {{better}} sur {{count}}, moins bien : {{worse}} sur {{count}}."
+    "counts": "Tests évalués – mieux : {{better}} sur {{count}}, moins bien : {{worse}} sur {{count}}.",
+    "within": "Aucun test évalué n'a changé au-delà de l'erreur de mesure (évalués : {{count}}).",
+    "unknown": "Variation encore inconnue, donc pas encore de verdict – tests : {{count}}. Il faut au moins cinq mesures comparables à des jours différents.",
+    "incomparable": "Aucune comparaison possible – tests : {{count}}, par exemple parce que c'est la première mesure ou que les conditions étaient différentes.",
+    "noResult": "Aucune mesure avec résultat cette semaine.",
+    "repeat": "Répéter le test un autre jour aide à savoir s'il persiste : un recul isolé peut aussi être dû au hasard.",
+    "declined": "{{name}} : {{amount}} {{unit}} moins bien, au-delà de l'erreur de mesure (prouvé à partir de {{limit}} {{unit}})."
   },
   "coachDash": {
     "intro": "Une ligne par athlète, triée par qui demande de l'attention. C'est la liste qui doit organiser le travail, pas l'alphabet.",
@@ -610,7 +616,7 @@
       "gains": "gains établis",
       "drops": "reculs établis",
       "withinNoise": "dans la variation",
-      "unknown": "variation inconnue",
+      "unknown": "encore inconnu",
       "medianGain": "médiane des gains",
       "perAthlete": "Par athlète",
       "perTest": "Par test",
@@ -618,7 +624,8 @@
       "bestGain": "Plus grand gain établi",
       "print": "Imprimer la preuve",
       "caveat": "Établi signifie ici : supérieur à la variation habituelle de l'athlète dans ce test, estimée à partir d'au moins quatre mesures précédentes. Que quelque chose ait changé pendant qu'une personne était entraînée est une observation — pas une cause. Les reculs sont listés pour la même raison que les gains.",
-      "empty": "Sans deux mesures du même test en douze mois, il n'y a rien à établir."
+      "empty": "Sans deux mesures du même test en douze mois, il n'y a rien à établir.",
+      "unknownNote": "« Encore inconnu » signifie qu'il n'y a pas encore de verdict, faute de mesures comparables suffisantes ou parce que les conditions étaient différentes. La somme des quatre colonnes donne le nombre de comparaisons."
     },
     "signals": {
       "availability": "Disponibilité",
@@ -3166,8 +3173,7 @@
     "win": {
       "title": "Plus grand progrès prouvé",
       "beyond": "au-dessus du bruit de mesure (limite {{limit}})",
-      "note": "Par rapport à tes mesures précédentes du même test.",
-      "none": "Cette semaine, aucun changement au-dessus du bruit de mesure."
+      "note": "Par rapport à tes mesures précédentes du même test."
     },
     "due": {
       "title": "À examiner",
@@ -3185,6 +3191,12 @@
       "results": "{{count}} nouvelles mesures",
       "ring": "Check-ins",
       "due": "À faire"
+    },
+    "drop": {
+      "title": "Plus grand recul prouvé"
+    },
+    "change": {
+      "title": "Changement de la semaine"
     }
   },
   "kiosk": {
@@ -3279,9 +3291,8 @@
       "text": "Fiabilité des données de tes mesures : {{level}}."
     },
     "finding": {
-      "title": "L'unique constat",
-      "text": "{{name}} : {{amount}} {{unit}} mieux, au-delà de l'erreur de mesure (prouvé à partir de {{limit}} {{unit}}).",
-      "none": "Cette semaine, aucune variation au-delà de l'erreur de mesure."
+      "title": "Constat de la semaine",
+      "text": "{{name}} : {{amount}} {{unit}} mieux, au-delà de l'erreur de mesure (prouvé à partir de {{limit}} {{unit}})."
     },
     "load": {
       "title": "Charge",
@@ -7140,7 +7151,8 @@
     "noneRated": "Aucun axe n’a encore de référence : pas de diagramme radar.",
     "noneRatedPersonal": "Aucun axe n’a encore été mesuré deux fois : pas de diagramme radar.",
     "measuredUnrated": "Mesurés, mais sans référence : {{count}}",
-    "measuredOnce": "Mesurés une seule fois : {{count}}"
+    "measuredOnce": "Mesurés une seule fois : {{count}}",
+    "measured": "{{count}} axes sur {{total}} mesurés"
   },
   "flags": {
     "personal_best": "Nouveau record personnel",

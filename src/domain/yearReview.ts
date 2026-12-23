@@ -5,6 +5,7 @@ import { getTest } from '@/data/testCatalog'
 import { comparableResults } from '@/domain/change'
 import type { StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { changeSituation, countSituations, type ChangeSituation, type SituationCounts } from '@/domain/changeSituation'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -48,6 +49,7 @@ export interface YearTestChange {
   up: boolean
   /** Grösser als die eigene Streuung? Null, wenn die Streuung unbekannt ist. */
   proven: boolean | null
+  situation: ChangeSituation
 }
 
 export interface YearReview {
@@ -63,6 +65,8 @@ export interface YearReview {
   biggestDrop: YearTestChange | null
   /** Alle Tests mit zwei Messungen im Jahr, stärkste Veränderung zuerst. */
   changes: YearTestChange[]
+  /** Alle Tests des Jahres nach Lage; ohne zweite vergleichbare Messung im Jahr: kein Vergleich. */
+  situations: SituationCounts
   /** Monate mit mindestens einer Messung, 0–12. */
   activeMonths: number
 }
@@ -103,7 +107,7 @@ export function yearReview(
     // Das Mass kommt aus der GESAMTEN Historie davor, nicht nur aus dem Jahr:
     // die Streuung eines Tests ist eine Eigenschaft des Tests und des
     // Athleten, keine des Kalenders.
-    const { verdict, changePercent, difference } = judgedBetween(results, last, [first], context)
+    const { verdict, reason, changePercent, difference } = judgedBetween(results, last, [first], context)
     changes.push({
       testSlug,
       first: first.score as number,
@@ -112,6 +116,7 @@ export function yearReview(
       difference,
       up: difference > 0 !== (test.direction === 'lower_is_better'),
       proven: verdict === 'unknown_error' ? null : verdict !== 'within_noise',
+      situation: changeSituation({ verdict, reason }),
     })
   }
   changes.sort((a, b) => Math.abs(b.changePercent ?? 0) - Math.abs(a.changePercent ?? 0))
@@ -133,6 +138,7 @@ export function yearReview(
     biggestGain,
     biggestDrop,
     changes,
+    situations: countSituations([...changes.map((c) => c.situation), ...Array.from({ length: bySlug.size - changes.length }, () => 'incomparable' as const)]),
     activeMonths: new Set(inYear.map((r) => monthOf(r.performedAt))).size,
   }
 }
