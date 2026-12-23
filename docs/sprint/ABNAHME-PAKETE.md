@@ -487,7 +487,7 @@ WebKit heisst hier: geprüft ohne Service Worker gegen einen nachgebildeten Serv
 
 Die beiden roten Tastaturfälle in Firefox brachen im Aufbau ab (`page.reload: NS_BINDING_ABORTED` in `helpers.ts`), nicht an der Tastatur. Die Tastaturbedienung ist damit in beiden Browsern belegt.
 
-## Stand 23.12., 06:50 UTC: Läufe auf der neuen Integration
+## Stand 23.12., 06:45 UTC: Läufe auf der neuen Integration
 
 - **Chromium:** alle übrigen Abnahmefälle 420 von 420 wie erwartet, dazu 78 von 78 aus Schutz- und Trainingsregeln. Keine Mängelmarke ist überholt.
 - **Firefox und WebKit, Schutz- und Trainingsregeln** (Lauf 51263183625): Rot blieben nur die zwei Fälle «ohne Netz». Ursache ist der Prüfaufbau: Der Lauf hatte den Netzschalter nicht eingeschaltet. Ein weiterer Fall in Firefox brach beim Seitenaufruf ab und war in der Wiederholung grün. Beide Fälle laufen neu.
