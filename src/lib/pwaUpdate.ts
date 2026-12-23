@@ -1,10 +1,8 @@
-import { registerSW } from 'virtual:pwa-register'
-
 /**
  * Aktualisierung der installierten App.
  *
  * Ohne diese Datei erreicht ein neuer Build zurückkehrende Nutzer nicht:
- * die von `vite-plugin-pwa` erzeugte Registrierung ruft einmal beim Laden
+ * die von `vite-plugin-pwa` angebotene Registrierung ruft einmal beim Laden
  * `register()` auf und fragt danach nie wieder nach einer neuen Fassung. Der
  * Browser prüft von sich aus nur unzuverlässig — gemessen blieb ein
  * Besucher auch nach drei Reloads auf dem alten Stand, und erst ein
@@ -41,53 +39,69 @@ const CHECK_INTERVAL_MS = 60 * 60 * 1000
  * Arbeitsstand des alten Bildschirms ohnehin — ein Neuladen in diesem
  * Moment kostet nichts, was nicht gespeichert ist. Kein Hinweis, kein Knopf:
  * der Nutzer merkt nur, dass er auf dem neuesten Stand ist.
+ *
+ * MEHRERE FENSTER. Eine Fassung gilt für alle Fenster zugleich. Übernimmt sie
+ * eines, lädt nur dieses neu; die anderen merken sich den Wechsel und laden
+ * bei ihrem eigenen nächsten Bildschirmwechsel, nie mitten in einer Eingabe.
  */
-let pendingUpdate: ((reloadPage?: boolean) => Promise<void>) | null = null
+let registration: ServiceWorkerRegistration | null = null
+/** Wann dieses Fenster um die Übernahme gebeten hat. */
+let requestedAt = -Infinity
+/** Der Browser schiebt die Übernahme auf, solange der alte Worker noch arbeitet, auch
+ *  minutenlang. Kommt sie später als hier, tippt womöglich schon wieder jemand. */
+const RELOAD_WINDOW_MS = 3000
+/** Übernommen, aber nicht in diesem Augenblick bestellt: hier läuft noch der alte Code. */
+let outdated = false
+
+/** Die bereitliegende Fassung. Ohne steuernden Worker (erster Besuch) gibt es nichts zu ersetzen. */
+const waiting = () => (navigator.serviceWorker?.controller ? (registration?.waiting ?? null) : null)
 
 /** Eine bereitliegende Fassung übernehmen. Ohne bereitliegende Fassung: nichts. */
 export function applyPendingUpdate(): boolean {
-  if (!pendingUpdate) return false
-  const apply = pendingUpdate
-  pendingUpdate = null
-  void apply(true)
+  if (outdated) {
+    window.location.reload()
+    return true
+  }
+  const next = typeof navigator === 'undefined' ? null : waiting()
+  if (!next) return false
+  requestedAt = performance.now()
+  next.postMessage({ type: 'SKIP_WAITING' })
   return true
 }
 
-/** Nur für Prüffälle: liegt eine neue Fassung bereit? */
-export function hasPendingUpdate(): boolean {
-  return pendingUpdate != null
-}
-
 export function setupPwaUpdates() {
-  // In der Testumgebung und bei deaktiviertem Service Worker gibt es nichts
-  // zu registrieren — dann still zurückkehren statt zu werfen.
-  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return
+  // In der Entwicklung und ohne Service Worker gibt es nichts zu registrieren —
+  // dann still zurückkehren statt zu werfen.
+  if (!import.meta.env.PROD || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return
 
-  const updateSW = registerSW({
-    immediate: true,
+  let controlled = navigator.serviceWorker.controller != null
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // Beim ersten Besuch übernimmt der Worker eine Seite, die schon aktuell ist.
+    if (!controlled) controlled = true
+    else if (performance.now() - requestedAt < RELOAD_WINDOW_MS) window.location.reload()
+    else outdated = true
+  })
 
-    onNeedRefresh() {
-      pendingUpdate = updateSW
-    },
+  const check = () => {
+    // Ein Update-Abruf ohne Netz erzeugt nur einen Fehler im Protokoll.
+    if (navigator.onLine === false) return
+    void registration?.update().catch(() => {
+      /* Netzfehler sind hier folgenlos: beim nächsten Anlass erneut. */
+    })
+  }
 
-    onRegisteredSW(_swUrl, registration) {
-      if (!registration) return
-
-      const check = () => {
-        // Ein Update-Abruf ohne Netz erzeugt nur einen Fehler im Protokoll.
-        if (navigator.onLine === false) return
-        void registration.update().catch(() => {
-          /* Netzfehler sind hier folgenlos: beim nächsten Anlass erneut. */
-        })
-      }
-
+  // Das Registrieren selbst fragt schon nach einer neuen Fassung.
+  void navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(
+    (r) => {
+      registration = r
       window.setInterval(check, CHECK_INTERVAL_MS)
-
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') check()
       })
-
       window.addEventListener('online', check)
     },
-  })
+    () => {
+      /* Ohne Service Worker läuft die App weiter, nur nicht ohne Netz. */
+    },
+  )
 }
