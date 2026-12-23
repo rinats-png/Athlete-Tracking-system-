@@ -187,11 +187,11 @@ export function unmarkAthleteDeleted(athleteId: string): void {
  * werden muss (`deleted`). Vergässe das Abmelden ihn, hielte der nächste
  * Abgleich den Teambestand für den eigenen und Gelöschtes für neu.
  */
-const OWNER_KEY = 'kydon.sync.user'
+export const OWNER_KEY = 'kydon.sync.user'
 
 export function readSyncOwner(): string | null {
   try {
-    return localStorage.getItem(OWNER_KEY)
+    return localStorage.getItem(OWNER_KEY) ?? unnoted
   } catch {
     return null
   }
@@ -211,6 +211,28 @@ export function writeSyncOwner(userId: string): void {
   } catch {
     /* Ohne Speicher gilt die Marke für diese Sitzung. */
   }
+}
+
+/**
+ * Kennungen für einen Bestand, der kein Konto nennt (`store/unowned.ts`). Sie
+ * stehen, wo sonst das Konto steht: So gilt er überall schon als der eines
+ * anderen und wird weder gezeigt noch gesendet, bis jemand geantwortet hat. Je
+ * Bestand eine eigene, damit zwei davon nebeneinander liegen können. Die Form
+ * ist die eines Kontos (`accountOf`), die Versionsziffer 0 hat aber keines.
+ */
+const UNOWNED = 'ffffffff-ffff-0000-0000-'
+export const isUnowned = (id: string | null | undefined): boolean => id?.startsWith(UNOWNED) ?? false
+export const newUnowned = (): string => UNOWNED + Math.random().toString(16).slice(2, 14).padEnd(12, '0')
+/** Passt sie nicht mehr auf das Gerät, gilt sie bis zum Neuladen. Dann passt auch keine Anmeldung darauf, und der nächste Start vermerkt von neuem. */
+let unnoted: string | null = null
+export function noteUnownedAs(id: string): void {
+  writeSyncOwner(id)
+  if (readSyncOwner() == null) unnoted = id
+}
+/** Nur eine solche Kennung: Den Besitzer eines Kontos nimmt niemand weg. */
+export function releaseUnowned(): void {
+  unnoted = null
+  if (isUnowned(readSyncOwner())) localStorage.removeItem(OWNER_KEY)
 }
 
 /**

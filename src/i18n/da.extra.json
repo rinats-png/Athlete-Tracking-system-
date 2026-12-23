@@ -7238,6 +7238,16 @@
     "planChosen": "Valgt pakke: {{plan}}",
     "planNone": "Ingen pakke valgt endnu.",
     "signOutKeepsData": "Log ud afslutter login på denne enhed. Dine målinger bliver her og er sikret på din konto — efter næste login fortsætter du, hvor du slap. Logger en anden konto ind i mellemtiden, viser appen den intet af det.",
+    "owner": {
+      "title": "Er det dine data?",
+      "what": "På denne enhed ligger der data fra en tidligere version af KYDON. Det fremgår ikke, hvilken konto de hører til.",
+      "until": "Indtil du svarer, viser og overfører KYDON intet af dem.",
+      "yes": "Ja, de er mine",
+      "no": "Nej, ikke mine",
+      "yesHint": "Med »Ja« kommer de ind på din konto og synkroniseres der, hvis synkronisering er slået til. Svar kun »Ja«, hvis det var dig, der sidst brugte KYDON her.",
+      "noHint": "Med »Nej« bliver de liggende skjult på enheden. Intet slettes. Hver gang nogen logger ind her igen, spørger KYDON på ny, også dig. Så kan du rette et forkert »Nej«.",
+      "failed": "Det lykkedes ikke. Intet er slettet. Frigør plads på enheden, og prøv igen."
+    },
     "leave": {
       "title": "Noget bliver tilbage på denne enhed",
       "pending_one": "{{count}} post er endnu ikke på din konto.",

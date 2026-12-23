@@ -34,6 +34,9 @@ const LEGAL_ROUTES: Record<string, 'ImprintScreen' | 'PrivacyScreen' | 'TermsScr
   '/nutzungsbedingungen': 'TermsScreen',
 }
 
+const OwnerQuestion = lazy(() =>
+  Promise.all([import('@/features/auth/OwnerQuestion'), loadExtra()]).then(([m]) => ({ default: m.OwnerQuestion })),
+)
 const WelcomeScreen = lazy(() =>
   Promise.all([import('@/features/auth/WelcomeScreen'), loadExtra()]).then(([m]) => ({ default: m.WelcomeScreen })),
 )
@@ -78,7 +81,7 @@ import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
 import { isBoth, readAccount, type Account } from '@/features/auth/account'
 import { hasStoredSession, sessionLost } from '@/lib/supabase/session'
-import { placeDue } from '@/lib/store/place'
+import { noteUnowned, placeDue } from '@/lib/store/place'
 import { BillingProvider } from '@/features/billing/BillingProvider'
 import { Gate } from '@/features/billing/Gate'
 
@@ -352,21 +355,27 @@ export default function App() {
   }, [])
 
   /** Vor dem ersten Lesen des Bestands: gehört er dem, der hier arbeitet (`lib/store/place.ts`)? */
-  const [unsettled, setUnsettled] = useState(placeDue)
+  const [unsettled, setUnsettled] = useState(() => {
+    noteUnowned()
+    return placeDue()
+  })
+  /** Ein Bestand ohne Konto: erst die Antwort, dann der Platz (`lib/store/unowned.ts`). */
+  const [unowned, setUnowned] = useState<string | null>(null)
   const inside = account != null && (hasStoredSession() || sessionLost())
   useEffect(() => {
-    if (!inside || !unsettled) return
+    if (!inside || !unsettled || unowned) return
     let ended = false
     // Geht es nicht, sagt es die App selbst: Der fremde Bestand bleibt dann zu, eingeben lässt sich trotzdem.
-    void import('@/lib/store/parkedStore').then((m) => m.settlePlace()).catch(() => false).then(() => {
+    void import('@/lib/store/unowned').then((m) => m.arrive()).catch(() => null).then((ask) => {
       if (ended) return
+      if (ask) return setUnowned(ask)
       setMode(readMode())
       setUnsettled(false)
     })
     return () => {
       ended = true
     }
-  }, [inside, unsettled])
+  }, [inside, unsettled, unowned])
 
   const signedIn = useCallback((next: Account) => {
     setAccount(next)
@@ -430,6 +439,13 @@ export default function App() {
   }
 
   // 3. Der Platz dieses Kontos auf dem Gerät.
+  if (unsettled && unowned) {
+    return (
+      <ChunkBoundary><Suspense fallback={null}>
+        <OwnerQuestion key={unowned} id={unowned} onAnswered={() => setUnowned(null)} />
+      </Suspense></ChunkBoundary>
+    )
+  }
   if (unsettled) return <div aria-busy="true" data-testid="settling" className="min-h-dvh" />
 
   // 4. Welcher Bestand: der eigene oder der Beispielsatz.

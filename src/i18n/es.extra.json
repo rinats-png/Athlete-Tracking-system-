@@ -7238,6 +7238,16 @@
     "planChosen": "Nivel elegido: {{plan}}",
     "planNone": "Aún no se ha elegido nivel.",
     "signOutKeepsData": "Cerrar sesión termina la sesión en este dispositivo. Tus mediciones se quedan aquí y guardadas en tu cuenta: al volver a iniciar sesión sigues donde lo dejaste. Si mientras tanto inicia sesión otra cuenta, la app no le muestra nada de esto.",
+    "owner": {
+      "title": "¿Estos datos son tuyos?",
+      "what": "En este dispositivo hay datos de una versión anterior de KYDON. No consta a qué cuenta pertenecen.",
+      "until": "Hasta que respondas, KYDON no muestra ni transmite nada de ellos.",
+      "yes": "Sí, son míos",
+      "no": "No, no son míos",
+      "yesHint": "Con «Sí» pasan a tu cuenta y se sincronizan allí si la sincronización está activada. Responde «Sí» solo si fuiste la última persona que usó KYDON aquí.",
+      "noHint": "Con «No» quedan ocultos en este dispositivo. No se borra nada. Cada vez que alguien inicie sesión aquí de nuevo, KYDON volverá a preguntar, también a ti. Así puedes corregir un «No» equivocado.",
+      "failed": "No ha funcionado. No se ha borrado nada. Libera espacio en el dispositivo e inténtalo de nuevo."
+    },
     "leave": {
       "title": "Algo se queda en este dispositivo",
       "pending_one": "{{count}} entrada todavía no está en tu cuenta.",

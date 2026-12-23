@@ -22,7 +22,7 @@ import { holdReserve, setWithReserve, storedUser } from '@/lib/supabase/session'
  * Geschützt heisst: die App zeigt es keinem anderen Konto und sendet es unter
  * keinem anderen. Verschlüsselt ist es nicht.
  */
-interface Place {
+export interface Place {
   at: string
   /** Aus dem Gerätespeicher, Schlüssel für Schlüssel. */
   keys: Record<string, string>
@@ -51,6 +51,7 @@ const STAYS = [
   'device', 'locale', 'theme', 'intro', 'navSound', 'whatsnew', 'camera', 'notify', 'analytics', // das Gerät
   'devicecheck', 'deviceprotocol', 'pruefmodus', 'pose',
   'clearing', 'push', 'reserve', 'moving', 'parked', // was noch zu Ende zu bringen ist
+  'unowned', // wer schon gefragt wurde (`place.ts`)
   'unsent', 'workout.reports', // nennt je Eintrag sein Konto
 ]
 export function goesWithStore(key: string): boolean {
@@ -64,18 +65,25 @@ const storeKeys = (): string[] => allKeys().filter(goesWithStore)
  * Dem angemeldeten Konto seinen Platz einräumen. `false`: es ging nicht, und es
  * ist nichts verändert.
  */
-export async function settlePlace(): Promise<boolean> {
+export const settlePlace = (): Promise<boolean> => onePlace(settle)
+
+/** Immer nur ein Fenster räumt um. */
+export async function onePlace<T>(run: () => Promise<T>): Promise<T> {
   dropPendingBackup()
-  const run = async (): Promise<boolean> => {
-    // Erst zu Ende, was beim letzten Mal unterbrochen wurde, auch wenn der Browser den Vermerk seither geräumt hat.
-    if ((localStorage.getItem(MOVING_KEY) != null || (readRaw() == null && (await readSnapshot(MOVING)) != null)) && !(await finishMove())) return false
-    const user = storedUser()?.id
-    if (!user) return true
-    const from = occupant()
-    if (from === user) return true
-    return from != null || (await waiting(user)) ? move(from, user) : true
-  }
   return navigator.locks ? navigator.locks.request('kydon.place', run) : run()
+}
+/** Erst zu Ende, was beim letzten Mal unterbrochen wurde, auch wenn der Browser den Vermerk seither geräumt hat. */
+export async function resume(): Promise<boolean> {
+  return !(localStorage.getItem(MOVING_KEY) != null || (readRaw() == null && (await readSnapshot(MOVING)) != null)) || finishMove()
+}
+/** Nur innerhalb von {@link onePlace}. */
+export async function settle(): Promise<boolean> {
+  if (!(await resume())) return false
+  const user = storedUser()?.id
+  if (!user) return true
+  const from = occupant()
+  if (from === user) return true
+  return from != null || (await waiting(user)) ? move(from, user) : true
 }
 
 /** Wem die Zweitschrift gehört, wenn der Gerätespeicher geräumt wurde. */

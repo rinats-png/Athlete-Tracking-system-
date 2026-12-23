@@ -7238,6 +7238,16 @@
     "planChosen": "Gewählte Stufe: {{plan}}",
     "planNone": "Noch keine Stufe gewählt.",
     "signOutKeepsData": "Abmelden beendet die Anmeldung auf diesem Gerät. Deine Messwerte bleiben hier liegen und in deinem Konto gesichert — nach der nächsten Anmeldung geht es weiter, wo du warst. Meldet sich inzwischen ein anderes Konto an, zeigt ihm die App nichts davon.",
+    "owner": {
+      "title": "Gehören diese Daten dir?",
+      "what": "Auf diesem Gerät liegen Daten aus einer früheren Fassung von KYDON. Zu welchem Konto sie gehören, ist nicht vermerkt.",
+      "until": "Bis du antwortest, zeigt und überträgt KYDON nichts davon.",
+      "yes": "Ja, das sind meine",
+      "no": "Nein, nicht meine",
+      "yesHint": "Bei «Ja» kommen sie in dein Konto und werden dort abgeglichen, wenn der Abgleich eingeschaltet ist. Antworte nur dann mit «Ja», wenn du selbst hier zuletzt mit KYDON gearbeitet hast.",
+      "noHint": "Bei «Nein» bleiben sie verdeckt auf diesem Gerät. Gelöscht wird nichts. Meldet sich hier jemand neu an, fragt KYDON wieder, auch dich. So kannst du eine falsche Antwort «Nein» berichtigen.",
+      "failed": "Das ging nicht. Es wurde nichts gelöscht. Schaffe Platz auf dem Gerät und versuche es noch einmal."
+    },
     "leave": {
       "title": "Auf diesem Gerät bleibt etwas zurück",
       "pending_one": "{{count}} Eintrag ist noch nicht in deinem Konto.",

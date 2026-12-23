@@ -7238,6 +7238,16 @@
     "planChosen": "Vald nivå: {{plan}}",
     "planNone": "Ingen nivå vald ännu.",
     "signOutKeepsData": "Logga ut avslutar inloggningen på den här enheten. Dina mätningar ligger kvar här och säkrade i ditt konto — efter nästa inloggning fortsätter du där du var. Om ett annat konto loggar in under tiden visar appen inget av detta för det.",
+    "owner": {
+      "title": "Är det här dina data?",
+      "what": "På den här enheten finns data från en tidigare version av KYDON. Det framgår inte vilket konto de hör till.",
+      "until": "Tills du svarar visar och överför KYDON ingenting av dem.",
+      "yes": "Ja, de är mina",
+      "no": "Nej, inte mina",
+      "yesHint": "Med ”Ja” hamnar de i ditt konto och synkas där om synkningen är på. Svara bara ”Ja” om det var du som senast använde KYDON här.",
+      "noHint": "Med ”Nej” ligger de kvar dolda på enheten. Inget raderas. Varje gång någon loggar in här på nytt frågar KYDON igen, även dig. Då kan du rätta ett felaktigt ”Nej”.",
+      "failed": "Det gick inte. Inget har raderats. Frigör utrymme på enheten och försök igen."
+    },
     "leave": {
       "title": "Något blir kvar på den här enheten",
       "pending_one": "{{count}} post finns ännu inte i ditt konto.",

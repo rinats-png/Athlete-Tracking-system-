@@ -1,8 +1,9 @@
 import { PARKED, clearingOpen } from './backup'
 import { readRaw } from './localStore'
 import { STORAGE_PREFIX } from './migrateStorage'
-import { MOVING_KEY, occupant } from '@/lib/supabase/syncState'
-import { storedUser } from '@/lib/supabase/session'
+import { WORKOUT_KEY } from '@/lib/activeWorkout'
+import { MOVING_KEY, isUnowned, newUnowned, noteUnownedAs, occupant } from '@/lib/supabase/syncState'
+import { hasStoredSession, sessionLost, setWithReserve, storedUser } from '@/lib/supabase/session'
 
 /**
  * Jedes Konto hat auf diesem Gerät seinen eigenen Platz.
@@ -31,6 +32,46 @@ export const accountOf = (key: string): string | undefined => /:([\da-f]{8}-[\da
 /** Erst sammeln, dann ändern: beim Entfernen verschiebt sich `localStorage.key(i)`. */
 export const allKeys = (): string[] => Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i) ?? '')
 
+/** Wer zu welchem Bestand ohne Konto schon geantwortet hat; gilt bis zur nächsten Anmeldung. */
+const ASKED_KEY = `${STORAGE_PREFIX}unowned.v1`
+export function wasAsked(user: string, id: string): boolean {
+  try {
+    const asked = JSON.parse(localStorage.getItem(ASKED_KEY) ?? 'null') as { user?: unknown; ids?: unknown } | null
+    return asked?.user === user && Array.isArray(asked.ids) && asked.ids.includes(id)
+  } catch {
+    return false
+  }
+}
+export function noteAsked(user: string, id: string): void {
+  try {
+    const asked = JSON.parse(localStorage.getItem(ASKED_KEY) ?? 'null') as { user?: unknown; ids?: string[] } | null
+    setWithReserve(ASKED_KEY, JSON.stringify({ user, ids: [...(asked?.user === user ? (asked.ids ?? []) : []), id] }))
+  } catch {
+    /* Dann fragt der nächste Start noch einmal. */
+  }
+}
+
+/**
+ * Vor dem Tor, bei jedem Start ohne Anmeldung: Liegt hier ein Bestand, der kein
+ * Konto nennt, weiss niemand, ob er dem gehört, der sich gleich anmeldet.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: Die bis Dezember 2026 ausgelieferte Fassung
+ * vermerkte keinen Besitzer. Wer sich dort abgemeldet hatte, dessen Bestand
+ * bekam nach der Aktualisierung das nächste Konto, zu sehen und ins eigene
+ * Konto. Wer über die Aktualisierung hinweg angemeldet bleibt, wird nicht
+ * gefragt: Seinen Bestand hat er vor sich.
+ */
+export function noteUnowned(): void {
+  try {
+    if (hasStoredSession() || sessionLost()) return
+    // Eine neue Anmeldung fragt neu: So lässt sich eine falsche Antwort berichtigen.
+    localStorage.removeItem(ASKED_KEY)
+    if (occupant() == null && localStorage.getItem(MOVING_KEY) == null && !clearingOpen() && (readRaw() != null || localStorage.getItem(WORKOUT_KEY) != null)) noteUnownedAs(newUnowned())
+  } catch {
+    /* Ohne Speicher liegt hier auch kein Bestand. */
+  }
+}
+
 /** Ob vor dem ersten Lesen des Bestands etwas umzuräumen ist, oder es sein könnte. */
 export function placeDue(): boolean {
   try {
@@ -38,7 +79,8 @@ export function placeDue(): boolean {
     const user = storedUser()?.id
     if (!user) return false
     const here = occupant()
-    if (here != null) return here !== user
+    const open = allKeys().some((key) => key.startsWith(`${PARKED_KEY}:`) && isUnowned(accountOf(key)) && !wasAsked(user, accountOf(key)!))
+    if (open || here != null) return open || here !== user
     // Nach einer Räumung des Gerätespeichers weiss nur noch IndexedDB, für wen etwas da ist.
     return localStorage.getItem(`${PARKED_KEY}:${user}`) != null || (readRaw() == null && !clearingOpen())
   } catch {

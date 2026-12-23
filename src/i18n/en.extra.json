@@ -7238,6 +7238,16 @@
     "planChosen": "Chosen tier: {{plan}}",
     "planNone": "No tier chosen yet.",
     "signOutKeepsData": "Signing out ends the sign-in on this device. Your measurements stay here and backed up in your account — after your next sign-in you carry on where you left off. If another account signs in meanwhile, the app shows it none of this.",
+    "owner": {
+      "title": "Is this data yours?",
+      "what": "This device holds data from an earlier version of KYDON. There is no record of which account it belongs to.",
+      "until": "Until you answer, KYDON shows and sends none of it.",
+      "yes": "Yes, it is mine",
+      "no": "No, not mine",
+      "yesHint": "If you choose “Yes”, it goes into your account and is synced there if sync is on. Only choose “Yes” if you were the last person to use KYDON here.",
+      "noHint": "If you choose “No”, it stays hidden on this device. Nothing is deleted. Whenever someone signs in here again, KYDON asks once more, including you. That lets you correct a mistaken “No”.",
+      "failed": "That did not work. Nothing was deleted. Free up space on the device and try again."
+    },
     "leave": {
       "title": "Something stays behind on this device",
       "pending_one": "{{count}} entry is not in your account yet.",

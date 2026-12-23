@@ -7238,6 +7238,16 @@
     "planChosen": "Gekozen niveau: {{plan}}",
     "planNone": "Nog geen niveau gekozen.",
     "signOutKeepsData": "Uitloggen beëindigt de aanmelding op dit apparaat. Je metingen blijven hier staan en geback-upt in je account — na de volgende keer inloggen ga je verder waar je was. Logt intussen een ander account in, dan laat de app daar niets van zien.",
+    "owner": {
+      "title": "Zijn deze gegevens van jou?",
+      "what": "Op dit apparaat staan gegevens uit een eerdere versie van KYDON. Er is niet vastgelegd bij welk account ze horen.",
+      "until": "Tot je antwoordt, toont en verstuurt KYDON er niets van.",
+      "yes": "Ja, ze zijn van mij",
+      "no": "Nee, niet van mij",
+      "yesHint": "Bij ‘Ja’ komen ze in je account en worden ze daar gesynchroniseerd als synchronisatie aanstaat. Antwoord alleen ‘Ja’ als jij hier als laatste met KYDON hebt gewerkt.",
+      "noHint": "Bij ‘Nee’ blijven ze verborgen op dit apparaat. Er wordt niets verwijderd. Meldt zich hier opnieuw iemand aan, dan vraagt KYDON het weer, ook aan jou. Zo kun je een verkeerde ‘Nee’ herstellen.",
+      "failed": "Dat lukte niet. Er is niets verwijderd. Maak ruimte vrij op het apparaat en probeer het opnieuw."
+    },
     "leave": {
       "title": "Er blijft iets achter op dit apparaat",
       "pending_one": "{{count}} item staat nog niet in je account.",

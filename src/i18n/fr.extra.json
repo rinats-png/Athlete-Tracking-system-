@@ -7238,6 +7238,16 @@
     "planChosen": "Offre choisie : {{plan}}",
     "planNone": "Aucune offre choisie pour l'instant.",
     "signOutKeepsData": "Te déconnecter met fin à la connexion sur cet appareil. Tes mesures restent ici et sauvegardées dans ton compte — à ta prochaine connexion, tu reprends là où tu en étais. Si un autre compte se connecte entre-temps, l’app ne lui en montre rien.",
+    "owner": {
+      "title": "Ces données sont-elles à toi ?",
+      "what": "Cet appareil contient des données d’une version antérieure de KYDON. Rien n’indique à quel compte elles appartiennent.",
+      "until": "Tant que tu n’as pas répondu, KYDON n’en affiche et n’en transmet rien.",
+      "yes": "Oui, elles sont à moi",
+      "no": "Non, pas à moi",
+      "yesHint": "Avec « Oui », elles passent dans ton compte et y sont synchronisées si la synchronisation est activée. Ne réponds « Oui » que si tu es la dernière personne à avoir utilisé KYDON ici.",
+      "noHint": "Avec « Non », elles restent masquées sur cet appareil. Rien n’est supprimé. À chaque nouvelle connexion ici, KYDON repose la question, à toi aussi. Tu peux ainsi corriger un « Non » donné par erreur.",
+      "failed": "Cela n’a pas fonctionné. Rien n’a été supprimé. Libère de l’espace sur l’appareil et réessaie."
+    },
     "leave": {
       "title": "Des données restent sur cet appareil",
       "pending_one": "{{count}} entrée n’est pas encore dans ton compte.",

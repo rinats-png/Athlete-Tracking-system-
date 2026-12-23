@@ -575,9 +575,6 @@ test.describe('Wechsel zwischen einer früheren Fassung und dieser', () => {
 
   test('abgemeldet aktualisiert: das nächste Konto sieht nichts vom Bestand, dessen Besitzer die alte Fassung nicht vermerkt hat', async ({ browser, baseURL }) => {
     test.skip(ohne(ALT), 'KYDON_ALT fehlt')
-    // B bekommt ihn heute, zu sehen und ins Konto: Nichts auf dem Gerät sagt, wem er gehört. Entscheid des Betreibers offen
-    // (`docs/offen.md`, «nennt kein Konto»). Wird das behoben, meldet sich dieser Fall und die Zeile entfällt.
-    test.fail()
     const { server, page, context, lage } = await geraet(browser, baseURL!, ALT, true)
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await workOffline(page, context)
@@ -585,10 +582,30 @@ test.describe('Wechsel zwischen einer früheren Fassung und dieser', () => {
     expect(alles(await storeOf(page))).toEqual(VON_A)
     lage.alt = false
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await comeB(page, context, server)
-    await page.waitForTimeout(1_500)
+    await dataAgain(context)
+    await serverAs(context, server, TRAINER)
+    await signIn(page)
+    // Nichts auf dem Gerät sagt, wem er gehört: also fragt die App (`src/lib/store/unowned.ts`).
+    await expect(page.getByTestId('owner-question')).toBeVisible({ timeout: 20_000 })
+    await page.waitForTimeout(3_000)
+    expect.soft(await page.locator('body').innerText()).not.toMatch(OF_A)
+    await page.getByTestId('owner-no').click()
+    await settled(page)
+    await page.waitForTimeout(3_000)
     expect.soft(await page.locator('body').innerText()).not.toMatch(OF_A)
     expect.soft(rowsOf(server, TRAINER)).not.toMatch(OF_A)
+    // B arbeitet weiter; A meldet sich an, sagt «Ja» und hat alles.
+    await setKeys(page, { 'kydon.data.v1': JSON.stringify(storeOfB()), 'kydon.mode': 'own' })
+    await syncRun(page)
+    await leaveAccount(page)
+    await serverAs(context, server, USER)
+    await signIn(page)
+    await page.getByTestId('owner-yes').click()
+    await expect.poll(async () => alles(await storeOf(page)), { timeout: 20_000 }).toEqual(VON_A)
+    await setKeys(page, { 'kydon.sync.enabled': 'on' })
+    await syncRun(page)
+    expect(ids(doc(server).results)).toEqual(['r1', 'r77'])
+    expect(rowsOf(server, TRAINER)).not.toMatch(OF_A)
   })
 
   for (const mitBestand of [true, false])

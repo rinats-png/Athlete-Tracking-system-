@@ -184,6 +184,16 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   (`kydon.moving.v1`). Kommt das erste Konto zurück, ist alles wie vorher, und
   Ungesendetes geht hinaus. Verschlüsselt ist der Platz nicht: die App zeigt und
   sendet ihn unter keinem anderen Konto, mehr verspricht er nicht.
+- **Bestand ohne Konto** (`store/unowned.ts`, `features/auth/OwnerQuestion.tsx`):
+  Die bis Dezember 2026 ausgelieferte Fassung vermerkte keinen Besitzer. Steht
+  beim Start niemand angemeldet und nennt der Bestand kein Konto, bekommt er
+  statt eines Kontos eine eigene Kennung (`isUnowned`) und gilt damit überall als
+  fremd. Nach der Anmeldung fragt die App, vor dem ersten Lesen: «Ja» übernimmt
+  ihn (hat das Konto hier schon einen eigenen, kommt er als Sicherung dazu),
+  «Nein» legt ihn unter seiner Kennung beiseite, gelöscht wird nichts. Gefragt
+  wird nach jeder neuen Anmeldung wieder, auch nach einem falschen «Nein». Leere
+  Bestände und reine Beispieldaten sind keine Frage wert. Wer angemeldet bleibt,
+  behält seinen Bestand ohne Frage.
 - **Fremder Bestand** (`store/foreignStore.ts`): Ging der Wechsel nicht (kein
   IndexedDB, kein Platz), liegt der fremde Bestand noch da. `loadData` gibt ihn
   nicht heraus, `commitStore` schreibt nicht hinein. Der Hinweis steht über

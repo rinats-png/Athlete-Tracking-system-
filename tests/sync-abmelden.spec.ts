@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import { CURRENT_SCHEMA_VERSION, emptyData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
@@ -690,21 +689,31 @@ test.describe('Der Browser hat den Gerätespeicher geräumt', () => {
     await backup(page, { savedAt: '2026-12-20T10:00:00.000Z', data: twoAthletes() }, 'current')
     await page.evaluate(() => localStorage.removeItem('kydon.data.v1'))
     await page.goto('/', { waitUntil: 'domcontentloaded' })
+    // Niemand weiss, wem sie gehört: also fragt die App (`src/lib/store/unowned.ts`), und bis zur Antwort geht nichts hinaus.
+    await expect(page.getByTestId('owner-question')).toBeVisible({ timeout: 20_000 })
     await page.waitForTimeout(8_000)
-    expect(JSON.stringify(rowsOf(server, TRAINER)), 'im Konto des Nächsten').not.toMatch(/Ada|Bea|Einheit/)
-    expect(JSON.stringify(await storeOf(page)) ?? '').not.toContain('Bea')
-    // Noch einmal starten, solange nichts gespeichert ist: es bleibt bei einer Sicherung.
+    const nirgends = async () => {
+      expect(JSON.stringify(rowsOf(server, TRAINER)), 'im Konto des Nächsten').not.toMatch(/Ada|Bea|Einheit/)
+      expect(JSON.stringify(await storeOf(page)) ?? '').not.toContain('Bea')
+      expect(await page.locator('body').innerText()).not.toMatch(/Ada|Bea/)
+    }
+    await nirgends()
+    // Noch einmal starten, ohne geantwortet zu haben, dann «Nein»: sie liegt genau einmal beiseite.
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await page.waitForTimeout(1_500)
-    await setKeys(page, { 'kydon.data.v1': JSON.stringify(blankStore()) })
-    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
-    const row = page.getByTestId('sync-unsent')
-    await expect(row).toHaveCount(1)
-    await expect(row).toContainText('welchem Konto')
-    const [download] = await Promise.all([page.waitForEvent('download'), row.getByTestId('sync-unsent-save').click()])
-    const file = JSON.parse(readFileSync((await download.path())!, 'utf8')) as { data: StoredData; owner?: string }
-    expect(file.data.athletes.map((a) => a.name)).toEqual(['Ada', 'Bea'])
-    expect(file.owner, 'kein erfundener Besitzer').toBeUndefined()
+    await page.getByTestId('owner-no').click()
+    await expect(page.getByTestId('owner-question')).toHaveCount(0, { timeout: 20_000 })
+    await page.waitForTimeout(3_000)
+    await nirgends()
+    const beiseite = await page.evaluate(async () => {
+      const db = await new Promise<IDBDatabase>((done) => { const r = indexedDB.open('kydon'); r.onsuccess = () => done(r.result) })
+      const store = db.transaction('snapshots').objectStore('snapshots')
+      const [keys, values] = await Promise.all([store.getAllKeys(), store.getAll()].map((r) => new Promise<unknown[]>((done) => { r.onsuccess = () => done(r.result) })))
+      db.close()
+      return keys.flatMap((k, i) => (/"name":"Bea"/.test(JSON.stringify(values[i])) ? [[String(k), JSON.stringify(values[i])]] : []))
+    })
+    expect(beiseite.map(([k]) => k.split(':')[0])).toEqual(['parked'])
+    expect(beiseite[0][1]).toContain('"name":"Ada"')
+    expect(beiseite[0][1], 'kein erfundener Besitzer').not.toContain(TRAINER)
   })
 
   test('danach die Demo: der eigene Bestand kommt zurück, und die Zweitschrift behält ihn', async ({ browser }) => {

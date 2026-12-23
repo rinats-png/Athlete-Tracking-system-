@@ -317,17 +317,22 @@ export interface BackupRecord {
  *
  * DER FEHLER, DEN DAS BEHEBT: ein zweites Fenster legte eben seine Zweitschrift
  * ab, als hier das Gerät geleert oder das Konto gelöscht wurde. Antwortete
- * IndexedDB ihm erst danach, lag der gelöschte Bestand wieder da.
+ * IndexedDB ihm erst danach, lag der gelöschte Bestand wieder da. Ebenso, wenn
+ * es erst danach anfing: Sein zurückgehaltener Stand kann vor der Nachricht
+ * dran sein, dass geräumt wurde. Darum zählt, ob dieses Fenster hier je einen
+ * Bestand gesehen hat, nicht nur, ob beim Anfangen einer da war.
  */
-function sameStore(): () => boolean {
-  const here = () => {
-    try {
-      return localStorage.getItem(STORAGE_KEY) != null
-    } catch {
-      return true
-    }
+const storeHere = (): boolean => {
+  try {
+    return localStorage.getItem(STORAGE_KEY) != null
+  } catch {
+    return true
   }
-  const had = here()
+}
+let seenStore = storeHere()
+function sameStore(): () => boolean {
+  const here = storeHere
+  const had = (seenStore ||= here())
   const owner = readSyncOwner()
   // Wechselt hier gerade das Konto, liegt der Bestand schon auf seinem Platz (`parkedStore.ts`).
   return () => foreignHere() !== 'window' && (!had || here()) && (owner == null || readSyncOwner() === owner)
