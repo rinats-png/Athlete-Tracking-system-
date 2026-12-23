@@ -1,0 +1,12 @@
+{
+ "schluessel": "3ebdeb08494a0906b5d1",
+ "commit": "6449b0e0",
+ "baum": "9c4cacc34fd8edc3",
+ "projekt": "phone",
+ "tests": "abnahme-personenwechsel eingabeGehoertPerson gesundheit-person person-kenntnis r11-konto-daten geraet-raeumen",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:48Z"
+}
