@@ -117,6 +117,18 @@ Rückkehrcode 0 = kein neuer Vermerk. 1 = neuer Vermerk: in den KI-Nachtrag, mit
 2 = unvollständig geprüft: wiederholen, nie als «ohne Befund» melden. Steht in der Ausgabe «UNVOLLSTÄNDIG», gilt das auch bei 1. Neue Vermerke nach unabhängiger Zweitprüfung in
 [RUECKZUEGE.md](../docs/forschung/RUECKZUEGE.md) beurteilen, erst dann `--schreiben`.
 
+## 3d. Quellenangaben der App gegen das Verzeichnis prüfen
+
+    python3 -I scripts/referenzdb/quellenabgleich.py
+
+Löst jede sichtbare Quellenangabe auf und vergleicht Erstautor, Jahr, Titel, Zeitschrift, Band und Seite mit PubMed und Crossref.
+Wenige Minuten; braucht `node_modules` aus Schritt 1. Schreibt ohne `--schreiben` nichts und ändert nie Angaben der App.
+
+Rückkehrcode 0 = nichts offen. 1 = neue Abweichung, toter Link oder neue Angabe ohne Kennung: am Verzeichnis nachsehen, in den
+KI-Nachtrag, nichts in `src/` ändern. 2 = unvollständig: wiederholen, nie als «ohne Befund» melden. Ein Urteil gehört nach
+unabhängiger Zweitprüfung in `docs/forschung/quellenprobe/zuordnung.json`, mehr dazu in
+[ABGLEICH.md](../docs/forschung/quellenprobe/ABGLEICH.md).
+
 ## 4. KI-Warteschlange mit unabhängiger Zweitlesung
 
 ```bash
