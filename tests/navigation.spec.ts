@@ -99,6 +99,8 @@ test.describe('Navigation dauerhaft erreichbar', () => {
     await expect(page).toHaveURL(/\/performance$/)
 
     await page.reload({ waitUntil: 'domcontentloaded' })
+    // Die App startet erst nach der Bestandsprüfung.
+    await page.locator('#root > *').first().waitFor()
     const current = await page.evaluate(() =>
       [...document.querySelectorAll('[aria-current="page"]')].map((el) =>
         el.textContent?.trim(),

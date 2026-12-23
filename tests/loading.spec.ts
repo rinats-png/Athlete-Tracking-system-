@@ -30,7 +30,7 @@ test.describe('Auslieferung', () => {
     // Bibliothek. Die Sprachdateien und das Hauptpaket sind die Ausnahmen.
     const dir = new URL('../dist/assets/', import.meta.url)
     const gross = readdirSync(dir)
-      .filter((f) => f.endsWith('.js') && !/^(index|en|da|es|fr|nb|nl|sv)-/.test(f))
+      .filter((f) => f.endsWith('.js') && !/^(index|start|en|da|es|fr|nb|nl|sv)-/.test(f))
       .filter((f) => statSync(new URL(f, dir)).size > 200 * 1024)
     expect(gross, 'kein Baustein in der Grössenordnung einer Diagrammbibliothek').toEqual([])
   })
@@ -176,10 +176,14 @@ test.describe("Grösse des Startpakets", () => {
 
   test(`das Hauptpaket bleibt unter ${BUDGET_KB} KB`, () => {
     const dir = new URL("../dist/assets/", import.meta.url);
-    const entry = readdirSync(dir).find((f) => /^index-.*\.js$/.test(f));
-    expect(entry, "kein gebautes Hauptpaket gefunden").toBeTruthy();
-    const kb = statSync(new URL(entry!, dir)).size / 1024;
-    expect(Math.round(kb), `${entry} ist ${Math.round(kb)} KB`).toBeLessThanOrEqual(BUDGET_KB);
+    // Seit dem Schutz vor neueren Beständen zwei Teile: der Einstieg (laut
+    // `index.html`) und das gleich danach geladene `start`-Paket.
+    const html = readFileSync(new URL("../index.html", dir), "utf8");
+    const entry = /<script type="module"[^>]* src="\/assets\/([^"]+\.js)"/.exec(html)?.[1];
+    const start = readdirSync(dir).find((f) => /^start-.*\.js$/.test(f));
+    expect(entry && start, "Einstieg oder start-Paket fehlt").toBeTruthy();
+    const kb = (statSync(new URL(entry!, dir)).size + statSync(new URL(start!, dir)).size) / 1024;
+    expect(Math.round(kb), `${entry} + ${start} sind ${Math.round(kb)} KB`).toBeLessThanOrEqual(BUDGET_KB);
   });
 
   test("die zweite Sprache liegt in einem eigenen Paket", () => {

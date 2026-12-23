@@ -43,6 +43,8 @@ test.describe('Umzug der Speicherschlüssel', () => {
       )
     }, seeded)
     await page.reload({ waitUntil: 'domcontentloaded' })
+    // Die App startet erst nach der Bestandsprüfung.
+    await page.locator('#root > *').first().waitFor()
 
     // Der Bestand ist da — nicht «neu eingerichtet», sondern der alte.
     const keys = await page.evaluate(() => Object.keys(localStorage).sort())
@@ -71,6 +73,8 @@ test.describe('Umzug der Speicherschlüssel', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(newer))
     }, { older, newer })
     await page.reload({ waitUntil: 'domcontentloaded' })
+    // Die App startet erst nach der Bestandsprüfung.
+    await page.locator('#root > *').first().waitFor()
     const name = await page.evaluate(
       () => JSON.parse(localStorage.getItem('kydon.data.v1') ?? '{}').athletes?.[0]?.name,
     )

@@ -184,6 +184,8 @@ test.describe('Gerät leeren beim Abmelden', () => {
 
     await page.getByTestId('sign-out-wipe-confirm').click()
     await page.waitForURL('**/')
+    // Die App startet erst nach der Bestandsprüfung.
+    await page.locator('#root > *').first().waitFor()
 
     const left = await page.evaluate(() =>
       Object.keys(localStorage).filter((k) => k.startsWith('kydon.')),
