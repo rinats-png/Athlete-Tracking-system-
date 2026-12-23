@@ -114,7 +114,7 @@ export function SafetyNotice({ test, part, field = false }: {
           {source === 'generic' && <span className="ml-1.5 text-[12px] font-normal">({t('procedure.genericTag')})</span>}
         </h2>
       )}
-      {field ? <dl><dd>{body}</dd></dl> : body}
+      {field ? <dl><dt className="sr-only">{t('prep.abort')}</dt><dd>{body}</dd></dl> : body}
     </div>
   )
 }
