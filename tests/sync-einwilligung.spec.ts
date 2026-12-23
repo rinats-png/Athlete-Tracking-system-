@@ -548,8 +548,10 @@ test.describe('Ein Gerät kommt mit dem Bestand der ausgelieferten App dazu', ()
     return { sleepHours: sleepHours ?? null, stress: stress ?? null, weightKg: weightKg ?? null }
   }
   /** Ein neues Gerät hat eingewilligt, widerrufen und geräumt. */
-  async function geraeumt() {
+  async function geraeumt(mitAusloeser = false) {
     const server = new KernServer()
+    // Ohne 20261223100000_series_day_lists.sql räumt nur die App; mit ihr hält schon der Server die Angaben fern.
+    server.dayLists = mitAusloeser
     server.consentOf(USER, true)
     const b = await Geraet.neu(server, store())
     expect((await b.sync()).ok).toBe(true)
@@ -560,11 +562,11 @@ test.describe('Ein Gerät kommt mit dem Bestand der ausgelieferten App dazu', ()
     return { server, b }
   }
 
-  test('widerrufen und geräumt, danach schreibt die alte App: nach ihrem Aktualisieren steht nichts Gesundheitsnahes mehr im Konto', async () => {
-    const { server, b } = await geraeumt()
+  for (const mitAusloeser of [false, true]) test(`widerrufen und geräumt, danach schreibt die alte App${mitAusloeser ? ' (Server mit Tageslisten)' : ''}: nach ihrem Aktualisieren steht nichts Gesundheitsnahes mehr im Konto`, async () => {
+    const { server, b } = await geraeumt(mitAusloeser)
     await alteAppSchreibt(server)
     await b.sync()
-    expect(obenTag(server), 'bis dahin steht es dort').toEqual({ sleepHours: 7.5, stress: 4, weightKg: 80 })
+    expect(obenTag(server), 'bis dahin steht es dort').toEqual(mitAusloeser ? { sleepHours: null, stress: null, weightKg: 80 } : { sleepHours: 7.5, stress: 4, weightKg: 80 })
     const a = await aktualisiert(server)
     for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
     expect(obenTag(server)).toEqual({ sleepHours: null, stress: null, weightKg: 80 })

@@ -63,8 +63,8 @@ const stampOf = (area: RestoreArea, value: Entry | undefined): string => {
   if (!value) return ''
   if (area === 'athlete') return hashOf(athleteFields(value))
   if (area !== 'person') return `=${hashOf(value)}`
-  // Löschmarken und Nachweis schreibt auch der Abgleich fort.
-  const { deletions: _d, audit: _a, insightState: _i, ...rest } = value
+  // Löschmarken, Nachweis und die Listen des Tagebuchs schreibt auch der Abgleich fort.
+  const { deletions: _d, audit: _a, insightState: _i, tage: _t, ...rest } = value
   return `=${hashOf(rest)}`
 }
 

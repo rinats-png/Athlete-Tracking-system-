@@ -26,12 +26,14 @@ interface Fall {
   /** Wie der Mensch an B den alten Stand wiederherstellt. */
   zurueck: (a: StoredAthlete) => Partial<StoredAthlete>
   lies: (a: StoredAthlete) => unknown
+  /** Im Tagebuch steht in den Listen, dass B das Geänderte vor sich hatte: Dort gilt seine Entscheidung ohne Frage. */
+  belegt?: true
 }
 const FAELLE: Fall[] = [
-  { was: 'Gewicht im Tagebuch geändert', alt: { diary: [tag({ weightKg: 80 })] }, neu: () => ({ diary: [tag({ weightKg: 81 })] }), zurueck: () => ({ diary: [tag({ weightKg: 80 })] }), lies: (a) => a.diary[0]?.weightKg },
-  { was: 'Gewicht im Tagebuch geleert', alt: { diary: [tag({ weightKg: 80, steps: 9000 })] }, neu: () => ({ diary: [tag({ steps: 9000 })] }), zurueck: () => ({ diary: [tag({ weightKg: 80, steps: 9000 })] }), lies: (a) => a.diary[0]?.weightKg },
-  { was: 'Gewicht im Tagebuch ergänzt', alt: { diary: [tag({ steps: 9000 })] }, neu: () => ({ diary: [tag({ steps: 9000, weightKg: 80 })] }), zurueck: () => ({ diary: [tag({ steps: 9000 })] }), lies: (a) => a.diary[0]?.weightKg },
-  { was: 'ein neuer Tag, dort um ein Feld gekürzt', alt: {}, neu: () => ({ diary: [tag({ steps: 9000, weightKg: 80 })] }), zurueck: () => ({ diary: [tag({ steps: 9000 })] }), lies: (a) => a.diary[0]?.weightKg },
+  { was: 'Gewicht im Tagebuch geändert', alt: { diary: [tag({ weightKg: 80 })] }, neu: () => ({ diary: [tag({ weightKg: 81 })] }), zurueck: () => ({ diary: [tag({ weightKg: 80 })] }), lies: (a) => a.diary[0]?.weightKg, belegt: true },
+  { was: 'Gewicht im Tagebuch geleert', alt: { diary: [tag({ weightKg: 80, steps: 9000 })] }, neu: () => ({ diary: [tag({ steps: 9000 })] }), zurueck: () => ({ diary: [tag({ weightKg: 80, steps: 9000 })] }), lies: (a) => a.diary[0]?.weightKg, belegt: true },
+  { was: 'Gewicht im Tagebuch ergänzt', alt: { diary: [tag({ steps: 9000 })] }, neu: () => ({ diary: [tag({ steps: 9000, weightKg: 80 })] }), zurueck: () => ({ diary: [tag({ steps: 9000 })] }), lies: (a) => a.diary[0]?.weightKg, belegt: true },
+  { was: 'ein neuer Tag, dort um ein Feld gekürzt', alt: {}, neu: () => ({ diary: [tag({ steps: 9000, weightKg: 80 })] }), zurueck: () => ({ diary: [tag({ steps: 9000 })] }), lies: (a) => a.diary[0]?.weightKg, belegt: true },
   { was: 'eine Einheit umbenannt', alt: { workouts: einheit }, neu: (a) => ({ workouts: a.workouts.map((w) => ({ ...w, title: 'Neu' })) }), zurueck: () => ({ workouts: einheit }), lies: (a) => a.workouts[0]?.title },
   { was: 'eine Einheit gelöscht', alt: { workouts: einheit }, neu: () => ({ workouts: [] }), zurueck: () => ({ workouts: einheit }), lies: (a) => a.workouts.length },
   { was: 'ein Messergebnis berichtigt', alt: { results: bestand.results }, neu: (a) => ({ results: a.results.map((r, i) => (i === 0 ? { ...r, score: Number(r.score) + 7 } : r)) }), zurueck: () => ({ results: bestand.results }), lies: (a) => a.results[0]?.score },
@@ -49,8 +51,8 @@ async function paar(alt: Partial<StoredAthlete>) {
 }
 const ich = (d: Geraet) => d.athlete('athlete-1')!
 
-for (const { was, alt, neu, zurueck, lies } of FAELLE) {
-  test(`${was}, Antwort verloren; drüben gesehen und bewusst zurückgestellt: es wird gefragt`, async () => {
+for (const { was, alt, neu, zurueck, lies, belegt } of FAELLE) {
+  test(`${was}, Antwort verloren; drüben gesehen und bewusst zurückgestellt: ${belegt ? 'das gilt' : 'es wird gefragt'}`, async () => {
     const { a, b } = await paar(alt)
     const vorher = lies(ich(a))
     a.edit('athlete-1', neu)
@@ -61,9 +63,17 @@ for (const { was, alt, neu, zurueck, lies } of FAELLE) {
     await b.sync()
     expect(lies(ich(b)), 'B sieht das Geänderte').toEqual(geaendert)
     b.edit('athlete-1', zurueck)
+    const entschieden = lies(ich(b))
     await b.sync()
     for (const d of [a, b, a]) await d.sync()
     expect(lies(ich(b)), 'was B entschieden hat, steht noch').toEqual(vorher ?? lies(ich(b)))
+    if (belegt) {
+      for (const d of [a, b]) {
+        expect(d.conflicts).toEqual([])
+        expect(lies(ich(d))).toEqual(entschieden)
+      }
+      return
+    }
     expect(a.conflicts.length, 'A fragt').toBe(1)
     // Und die Antwort gilt, auf beiden Geräten.
     await a.decide(a.conflicts[0], 'mine')

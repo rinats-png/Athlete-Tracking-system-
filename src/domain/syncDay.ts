@@ -96,6 +96,8 @@ const same = (a: unknown, b: unknown) => hashOf(a) === hashOf(b)
 
 /** Zwei Fassungen werden eine. In beliebiger Reihenfolge und beliebig oft mit demselben Ergebnis. */
 export function union(a: DayLists, b: DayLists): DayLists {
+  // An fast jedem Tag kommt nichts dazu: Dann bleibt es dasselbe Verzeichnis, samt seinem gemerkten Fingerabdruck.
+  if (a === b || Object.keys(b).length === 0) return a
   const out: DayLists = {}
   for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
     const x = a[key]
@@ -142,7 +144,7 @@ export function attempted(lists: DayLists): DayLists {
 }
 
 /** Nur die Felder, die `keep` zulässt. */
-export const only = (lists: DayLists, keep: (key: string) => boolean): DayLists => Object.fromEntries(Object.entries(lists).filter(([key]) => keep(key)))
+export const only = (lists: DayLists, keep: (key: string) => boolean): DayLists => (Object.keys(lists).every(keep) ? lists : Object.fromEntries(Object.entries(lists).filter(([key]) => keep(key))))
 
 /** Felder, in denen verschiedene Werte gelten: hier entscheidet ein Mensch. */
 export const disputed = (lists: DayLists): string[] => Object.keys(lists).filter((key) => new Set(lists[key].live.map((e) => hashOf(e.v))).size > 1).sort()
@@ -158,6 +160,8 @@ export function shownFields(lists: DayLists, before: Map<string, unknown> = new 
     const pick = live.find((e) => same(e.v, before.get(key))) ?? live.find((e) => e.v !== null) ?? live[0]
     if (pick && pick.v !== null) out.set(key, pick.v)
   }
+  // Ohne ihre Einheit steht eine Angabe an ihr nirgends.
+  for (const key of [...out.keys()]) if (/^[gf]:/.test(key) && !out.has(`s:${key.slice(2)}`)) out.delete(key)
   return out
 }
 

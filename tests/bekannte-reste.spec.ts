@@ -104,6 +104,7 @@ for (const erstes of [0, 1] as const)
     const [frage] = lage.g[0].conflicts
     expect(lage.kg(lage.g[0]), 'A sieht seinen Wert').toBe(71)
     expect((frage.theirs as { weightKg?: number }).weightKg, 'und den anderen in der Frage').toBe(72)
+    lage.gefragt.add(72)
     await lage.g[0].decide(frage, 'mine')
     for (let runde = 0; runde < 3; runde++) for (const g of lage.g) await g.sync()
     expect(lage.konto, 'die Antwort steht im Konto').toEqual([71])

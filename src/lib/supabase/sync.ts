@@ -1,12 +1,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase, versionRefusals } from './client'
-import { CURRENT_SCHEMA_VERSION, emptyAthlete, parseAthlete } from '@/lib/store/schema'
+import { CURRENT_SCHEMA_VERSION, emptyAthlete, parseAthlete, parseDayLists } from '@/lib/store/schema'
 import { readAthlete } from '@/lib/store/readAthlete'
 import { isWriteLocked, newId, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder, isDemoOnly, isFreshSetup } from '@/lib/store/placeholder'
 import { canonicalJson, fingerprint, sameDocument } from '@/domain/fingerprint'
-import { adoptRemote, keepHidden, privateDiary, withPrivateDecision, withPrivateDiary } from '@/domain/documentMerge'
-import { athleteWithoutSensitive, sensitiveRule, showsNothing, type SensitiveRule } from '@/domain/sensitiveData'
+import { adoptRemote, keepHidden, withPrivateDecision } from '@/domain/documentMerge'
+import { athleteWithoutSensitive, sensitiveRule, type SensitiveRule } from '@/domain/sensitiveData'
 import {
   DOC_AREAS,
   LOCAL_AREAS,
@@ -20,8 +20,10 @@ import {
   type RecordArea,
   type SeriesArea,
 } from '@/domain/syncRecords'
-import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isOpen, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
+import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
+import { answerDay, dayStamp, hiddenLists, reconcileDays, unsentDays, withHiddenLists } from '@/domain/syncDays'
+import { LISTS, isSensitiveKey, listsHash, listsOfRow, only, union, type DayLists } from '@/domain/syncDay'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
 import { nextActive, withIds } from '@/domain/goneAthletes'
 import { dropUnsent, keepUnsent, readUnsent, type UnsentCopy } from '@/lib/store/unsent'
@@ -796,84 +798,73 @@ class Run {
         known = this.legacySeries(own, rows, read.rows, legacy, state.lastSyncedAt)
       }
       // Dokumente von vor der Trennung tragen Zeitreihen: was sonst nirgends steht, kommt dazu.
-      const onlyHidden: SeriesPush[] = []
+      let embeddedDays: Entry[] = []
       if (options.embedded) {
         if (this.rule === 'hold') embedded.set(raw.id, options.embedded)
         const there = new Set(read.rows.map((r) => `${r.area}/${r.id}`))
         for (const area of SERIES_AREAS) {
           const mine = entriesOf(own, area)
-          let extra = [...entriesOf(options.embedded, area)].filter(([id]) => !mine.has(id) && !there.has(`${area}/${id}`) && !own.deletions.some((m) => m.gone && m.area === area && m.id === id))
+          let extra = [...entriesOf(options.embedded, area)].filter(([id]) => (area === 'diary' || !mine.has(id)) && !there.has(`${area}/${id}`) && !own.deletions.some((m) => m.gone && m.area === area && m.id === id))
+          if (area === 'diary') {
+            embeddedDays = extra.map(([, e]) => e)
+            continue
+          }
           // Die zurückgehaltenen Angaben kommen nicht auf dieses Gerät, aber in ihre Zeile (`withHidden`).
           if (this.rule === 'hold') extra = extra.map(([id, e]) => [id, this.shapeEntry(area, e)])
-          if (this.rule === 'hold' && area === 'diary') {
-            onlyHidden.push(...extra.filter(([, e]) => showsNothing('diary', e)).map(([id, value]) => ({ area, id, value, expected: null, shared: null })))
-            extra = extra.filter(([, e]) => !showsNothing('diary', e))
-          }
           if (extra.length > 0) own = withList(own, area, [...listOf(own, area), ...extra.map(([, e]) => e)])
         }
       }
-      let shaped = this.shape(own)
-      let compared = read.rows
-      const resting: SeriesBase = {}
-      if (!this.withSensitive) {
-        // Ein Tag nur mit zurückgehaltenen Angaben ist hier kein Eintrag — auf keiner Seite.
-        known = { ...known }
-        const mine = entriesOf(shaped, 'diary')
-        const dropped = new Set(own.deletions.filter((m) => m.gone && m.area === 'diary').map((m) => `diary/${m.id}`))
-        // Hier gelöscht, dort verändert, und davon ist gerade nichts zu sehen: die Frage ruht. Ist wieder alles
-        // zu sehen, steht sie wieder da — still zurückkommen darf der gelöschte Tag nicht.
-        const rests = (key: string) => dropped.has(key) && isOpen(known[key]?.[1])
-        compared = read.rows.flatMap((row) => {
-          const key = `${row.area}/${row.id}`
-          if (row.area !== 'diary' || !row.value || !showsNothing('diary', row.value)) return row
-          const own = mine.get(row.id)
-          // Dort steht nichts Sichtbares mehr: für dieses Gerät ist das eine Löschung. Auch, wenn das Eigene unterwegs war und
-          // seither jemand anders schrieb: Vielleicht kam es an, und jemand hat es bewusst wieder geleert.
-          const sent = base.sent[raw.id]?.series?.[key] !== undefined && !row.own && row.revision > (base.cursor ?? 0)
-          if ((known[key] || sent) && own && !showsNothing('diary', own)) return { ...row, value: null }
-          if (rests(key) && this.rule === 'hold' && row.raw && !showsNothing('diary', row.raw)) resting[key] = [row.revision, OPEN]
-          delete known[key]
-          return []
-        })
-        const there = new Set(read.rows.map((row) => `${row.area}/${row.id}`))
-        for (const key of Object.keys(known)) {
-          if (!rests(key) || there.has(key) || previous.some((c) => c.athleteId === raw.id && `${c.area}/${c.id}` === key)) continue
-          resting[key] = known[key]
-          delete known[key]
-        }
-        // Gesendet, ohne eine Antwort zu bekommen, ist auch bekannt: Steht danach nichts Sichtbares mehr darin, ist das geleert.
-        const sent = base.sent[raw.id]?.series
-        shaped = { ...shaped, diary: shaped.diary.filter((e) => known[`diary/${e.id}`] || sent?.[`diary/${e.id}`] !== undefined || !showsNothing('diary', e)) }
-      }
-      const plan = reconcileSeries(shaped, compared, known, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure, halfway: state.halfway, sent: base.sent[raw.id]?.series })
+      // Das Tagebuch: je Tag, mit allem, was hier steht. Was dieses Gerät davon nicht senden darf, lässt der Vergleich liegen.
+      const heldDays = new Set(rows.filter((r) => r.kind === 'diary' && read.held.has(`diary/${r.entry_id}`)).map((r) => String(r.day)))
+      const days = reconcileDays(own, read.rows.flatMap((r) => (r.area === 'diary' ? [{ id: r.id, revision: r.revision, day: r.day ?? null, entry: r.value, lists: r.lists ?? {}, own: r.own === true }] : [])), known, {
+        owner: this.uid,
+        now,
+        newId,
+        full,
+        purgedThrough,
+        visible: this.visible,
+        strip: this.rule === 'strip',
+        revive: options.revive,
+        held: read.held,
+        heldDays,
+        stranger: state.lastSyncedAt == null && !legacy,
+        unsure: this.unsure || state.halfway,
+        sent: base.sent[raw.id]?.series,
+        embedded: embeddedDays,
+      })
+      if (days.unreadable) this.unreadable = true
+      if (days.repeat || days.incomplete) repeat = true
+      // Was hier nicht eingearbeitet ist, steht auch nicht im gemeinsamen Stand: Bis dahin jedes Mal alles lesen.
+      if (days.incomplete || days.unreadable || days.crowded || heldDays.size > 0) partial = true
+      if (days.changed || days.deletions !== own.deletions) own = { ...own, diary: days.diary, tage: days.tage, deletions: days.deletions }
+      conflicts.push(...days.conflicts, ...previous.filter((c) => c.athleteId === raw.id && c.area === 'diary' && (days.incomplete || heldDays.has(String(c.day)))))
+      this.seriesPulled += days.pulled
+
+      const plan = reconcileSeries(this.shape(own), read.rows, days.base, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure, halfway: state.halfway, sent: base.sent[raw.id]?.series })
+      plan.pushes.unshift(...days.pushes)
       // Dort steht eine neuere Fassung, und sie ist verglichen: ob das Gesendete ankam, ist geklärt.
       for (const row of read.rows) if (row.revision !== known[`${row.area}/${row.id}`]?.[0]) this.settle(raw.id, `${row.area}/${row.id}`)
-      base.series[raw.id] = { ...plan.base, ...resting }
+      base.series[raw.id] = plan.base
       if (this.rule === 'strip') {
         // Räumen: jede Zeile, an der dort noch etwas Zurückgehaltenes steht — auch, wenn sich sonst nichts geändert hat.
         const planned = new Set(plan.pushes.map((p) => `${p.area}/${p.id}`))
         for (const row of read.rows) {
-          if (!row.value || !row.raw || planned.has(`${row.area}/${row.id}`) || canonicalJson(row.raw) === canonicalJson(row.value)) continue
-          const shared = row.area === 'diary' && showsNothing('diary', row.value) ? null : (plan.base[`${row.area}/${row.id}`]?.[1] ?? sharedOf(row.area, row.value))
+          if (row.area === 'diary' || !row.value || !row.raw || planned.has(`${row.area}/${row.id}`) || canonicalJson(row.raw) === canonicalJson(row.value)) continue
+          const shared = plan.base[`${row.area}/${row.id}`]?.[1] ?? sharedOf(row.area, row.value)
           plan.pushes.push({ area: row.area, id: row.id, value: row.value, expected: row.revision, shared })
         }
         // Was dieses Gerät davon noch nicht hatte, behält es: danach steht es nirgends mehr.
-        const has = new Set([...own.diary.map((e) => `diary/${e.day}`), ...own.decisions.map((d) => `decisions/${d.id}`)])
-        const rescued = read.rows.filter((row) => row.raw && !has.has(`${row.area}/${row.area === 'diary' ? String(row.raw.day) : row.id}`) && !own.deletions.some((m) => m.gone && m.area === row.area && m.id === row.id))
-        for (const area of HIDING) {
-          const list = rescued.filter((row) => row.area === area).map((row) => row.raw!)
-          if (list.length > 0) own = withList(own, area, [...listOf(own, area), ...list])
-        }
+        const has = new Set(own.decisions.map((d) => d.id))
+        const rescued = read.rows.filter((row) => row.area === 'decisions' && row.raw && !has.has(row.id) && !own.deletions.some((m) => m.gone && m.area === row.area && m.id === row.id)).map((row) => row.raw!)
+        if (rescued.length > 0) own = withList(own, 'decisions', [...listOf(own, 'decisions'), ...rescued])
       }
-      plan.pushes.push(...onlyHidden)
       if (plan.pushes.length > 0) series.set(raw.id, plan.pushes)
       conflicts.push(...plan.conflicts)
       this.seriesPulled += plan.pulled
-      if (plan.incomplete || plan.waiting) partial = true
-      if (plan.incomplete) repeat = true
+      if (plan.incomplete) partial = repeat = true
       if (plan.pulled === 0 && plan.local.deletions === own.deletions) return own
       const merged = adoptRemote(own, plan.local, this.withSensitive)
-      return { ...own, diary: merged.diary, workouts: merged.workouts, decisions: merged.decisions, meals: merged.meals, deletions: merged.deletions }
+      return { ...own, workouts: merged.workouts, decisions: merged.decisions, meals: merged.meals, deletions: merged.deletions }
     }
 
     const insert = (athlete: StoredAthlete, expected: number | null, revive: boolean) => {
@@ -931,7 +922,8 @@ class Run {
         const untouched =
           known !== undefined
             ? changedInDocument(mine, known.items).length === 0 &&
-              reconcileSeries({ ...mine, diary: mine.diary.filter((e) => base.series[id]?.[`diary/${e.id}`] || !showsNothing('diary', e)) }, [], base.series[id] ?? {}, [], { full: false, purgedThrough: 0 }).pushes.length === 0
+              unsentDays(mine, base.series[id] ?? {}).length === 0 &&
+              reconcileSeries(mine, [], base.series[id] ?? {}, [], { full: false, purgedThrough: 0 }).pushes.length === 0
             : legacy?.base[id] !== undefined && legacy.base[id] === this.legacyPrint(athlete) && !this.legacyChanged(athlete, legacy)
         if (untouched && !unseen) {
           // Zurückgehaltenes und was das Gerät nie verlässt, stand dort nie: es geht nicht still mit.
@@ -1011,7 +1003,7 @@ class Run {
         const merged = mergeDocuments(mine, remote, items, { trustAbsence: head.schema_version < 51 && items !== undefined })
         let local = adoptRemote(athlete, merged.local, this.withSensitive)
         if (this.rule === 'strip') local = adoptRemote(withoutMarked(theirs, athlete), local, false)
-        next = { ...local, diary: athlete.diary, workouts: athlete.workouts, decisions: athlete.decisions, meals: athlete.meals, activities: athlete.activities, health: athlete.health, peakWeeks: athlete.peakWeeks }
+        next = { ...local, diary: athlete.diary, tage: athlete.tage, workouts: athlete.workouts, decisions: athlete.decisions, meals: athlete.meals, activities: athlete.activities, health: athlete.health, peakWeeks: athlete.peakWeeks }
         if (sameDocument(stripSeries(next), stripSeries(athlete))) next = athlete
         // Beim Zurückhalten geht mit, was dort schon steht; beim Räumen gerade nicht.
         const document = this.rule === 'hold' ? this.toDocument(keepHidden(theirs, merged.server)) : this.documentOf(merged.server)
@@ -1063,7 +1055,7 @@ class Run {
         const rowsSeen = rows.every((r) => {
           if (known?.confirmed != null) return r.revision <= known.confirmed
           const key = `${AREA_OF[r.kind]}/${r.entry_id}`
-          if (known) return base.series[id]?.[key]?.[0] === r.revision || r.deleted_at != null || (read.get(key)?.value != null && isShared(AREA_OF[r.kind], read.get(key)!.value!, sent?.series?.[key]))
+          if (known) return base.series[id]?.[key]?.[0] === r.revision || r.deleted_at != null || (read.get(key)?.value != null && this.isAsSent(read.get(key)!, sent?.series?.[key]))
           return legacy?.seriesSyncedAt != null && r.updated_at <= legacy.seriesSyncedAt
         })
         const health = input.health.get(id) ?? NOTHING
@@ -1099,7 +1091,7 @@ class Run {
       const strip = this.rule === 'strip'
       const arriving = strip ? theirs : this.shape(theirs)
       // Was hier vor einem Bestandswechsel gelöscht wurde, bleibt es: der Gesundheitsabgleich trägt es nach.
-      let athlete: StoredAthlete = { ...arriving, deletions: [...arriving.deletions, ...leftMarks(this.me, id)], diary: [], workouts: [], decisions: [], meals: [] }
+      let athlete: StoredAthlete = { ...arriving, deletions: [...arriving.deletions, ...leftMarks(this.me, id)], diary: [], tage: {}, workouts: [], decisions: [], meals: [] }
       // Gewicht und Termine aus dem Einstieg gehen mit, wo das Konto nichts hat.
       const setup = yielding.get(id)
       if (setup) {
@@ -1332,9 +1324,13 @@ class Run {
     for (const [id, list] of byAthlete) {
       const { rows, held } = this.readRows(id, list)
       if (held.size > 0) clean = false
-      const left = rows.filter((r) => r.raw && canonicalJson(r.raw) !== canonicalJson(r.value))
+      const left = rows.filter((r) => (r.raw && canonicalJson(r.raw) !== canonicalJson(r.value)) || Object.keys(hiddenLists(r.lists ?? {})).length > 0)
       if (left.length === 0) continue
-      const done = await this.pushSeries(id, left.map((r) => ({ area: r.area, id: r.id, value: r.value, expected: r.revision, shared: r.area === 'diary' && showsNothing('diary', r.value!) ? null : sharedOf(r.area, r.value!) })))
+      const done = await this.pushSeries(id, left.map((r) => {
+        if (r.area !== 'diary') return { area: r.area, id: r.id, value: r.value, expected: r.revision, shared: sharedOf(r.area, r.value!) }
+        const lists = only(r.lists!, this.visible)
+        return { area: r.area, id: r.id, value: { ...r.value, [LISTS]: lists }, expected: r.revision, shared: dayStamp(r.day!, lists) }
+      }))
       if (!done) clean = false
     }
     return clean
@@ -1344,10 +1340,11 @@ class Run {
     const { base, supabase, uid } = this
     let clean = true
     const known = (base.series[athleteId] ??= {})
-    const out: (SeriesPush & { from?: string })[] = this.rule === 'hold' ? await this.withHidden(athleteId, pushes, embedded) : pushes
+    const out: HeldPush[] = this.rule === 'hold' ? await this.withHidden(athleteId, pushes, embedded) : pushes
     for (const batch of batches(out)) {
       this.check()
       for (const p of batch) this.tried.add(`${athleteId}/${p.area}/${p.id}`)
+      if (batch.some((p) => p.again)) clean = false
       const { data, error } = await supabase.rpc('push_series', {
         p_owner: uid,
         p_rows: batch.map((p) => ({
@@ -1394,13 +1391,14 @@ class Run {
   /**
    * Was dieses Gerät nicht sehen darf, geht unverändert mit zurück: vor dem
    * Schreiben die Zeile holen, wie sie dort steht, und ihre gesundheitsnahen
-   * Angaben übernehmen. Einen gelöschten Tag lässt genau das stehen, eine
+   * Angaben übernehmen, beim Tagebuch samt ihren Listen. Eine zweite Zeile
+   * desselben Tages geht erst, wenn auch das in der bleibenden steht. Eine
    * gelöschte Entscheidung geht mit allem, was daran hängt. Geschrieben
    * wird gegen die gelesene Revision — ist sie nicht die erwartete, sagt der
    * Server Nein und der Lauf beginnt von vorn.
    */
-  private async withHidden(athleteId: string, pushes: SeriesPush[], embedded: StoredAthlete | undefined): Promise<(SeriesPush & { from?: string })[]> {
-    const ids = pushes.filter((p) => hides(p.area)).map((p) => p.id)
+  private async withHidden(athleteId: string, pushes: SeriesPush[], embedded: StoredAthlete | undefined): Promise<HeldPush[]> {
+    const ids = [...new Set(pushes.filter((p) => hides(p.area)).flatMap((p) => (p.into ? [p.id, p.into] : [p.id])))]
     if (ids.length === 0) return pushes
     const there = new Map<string, RawRow>()
     const locked = new Set<string>()
@@ -1422,19 +1420,44 @@ class Run {
       const key = `${p.area}/${p.id}`
       if (locked.has(key)) return []
       const row = there.get(key)
-      let { expected } = p
+      if (p.area === 'diary') return this.withHiddenDay(p, row, p.into === undefined ? undefined : there.get(`diary/${p.into}`))
+      const { expected } = p
       let raw = row?.raw
-      if (raw && p.area === 'diary' && expected == null && showsNothing('diary', row!.value!)) expected = row!.revision
       // Eine unerwartete Fassung: der Server lehnt ab, verglichen wird im nächsten Durchgang.
       if (raw && expected !== row!.revision) return p
       raw ??= embedded && entriesOf(embedded, p.area).get(p.id)
       if (!raw) return p
       const from = row?.raw && canonicalJson(row.raw) !== canonicalJson(row.value) ? row.from : undefined
-      if (p.area === 'decisions') return p.value ? { ...p, from, value: withPrivateDecision(p.value as unknown as Decision, raw as unknown as Decision) as unknown as Entry } : p
-      const hidden = raw as unknown as StoredAthlete['diary'][number]
-      const value = p.value ? withPrivateDiary(p.value as unknown as typeof hidden, hidden) : row?.raw ? privateDiary(hidden) : null
-      return { ...p, from, value: value as unknown as Entry | null, expected, shared: p.value && !showsNothing('diary', p.value) ? p.shared : null }
+      return p.value ? { ...p, from, value: withPrivateDecision(p.value as unknown as Decision, raw as unknown as Decision) as unknown as Entry } : p
     })
+  }
+
+  /** Dasselbe für einen Tag im Tagebuch. `into`: die Zeile, die statt dieser bleibt. */
+  private withHiddenDay(p: SeriesPush, row: RawRow | undefined, into: RawRow | undefined): HeldPush | [] {
+    // Eine unerwartete Fassung: der Server lehnt ab, verglichen wird im nächsten Durchgang.
+    if (row && p.expected !== row.revision) return p
+    const own = hiddenLists(row?.lists ?? {})
+    if (p.value) {
+      const hidden = union(own, p.hidden ?? {})
+      if (Object.keys(hidden).length === 0) return p
+      return { ...p, from: Object.keys(own).length > 0 ? row!.from : undefined, value: withHiddenLists(p.value, hidden, row?.raw) }
+    }
+    if (Object.keys(own).length === 0) return p
+    // Ohne die bleibende Zeile geht diese nicht: Hier steht etwas, das dieses Gerät nicht führt.
+    if (!into?.value) return []
+    const kept = hiddenLists(into.lists ?? {})
+    const all = union(kept, own)
+    if (listsHash(all) === listsHash(kept)) return p
+    const lists = only(into.lists!, this.visible)
+    return { area: 'diary', id: into.id, expected: into.revision, shared: dayStamp(into.day!, lists), from: Object.keys(kept).length > 0 ? into.from : row!.from, value: withHiddenLists({ ...into.value, [LISTS]: lists }, all, into.raw), again: true }
+  }
+
+  /** Welche Felder des Tagebuchs dieses Gerät senden und vergleichen darf. */
+  private readonly visible = (key: string): boolean => this.withSensitive || !isSensitiveKey(key)
+
+  /** Ob dort steht, was dieses Gerät zuletzt gesendet hat. */
+  private isAsSent(row: RawRow, sent: Shared | undefined): boolean {
+    return row.area === 'diary' && typeof sent === 'string' ? sent === dayStamp(row.day!, only(row.lists!, this.visible)) : isShared(row.area, row.value!, sent)
   }
 
   // --- Zeilen lesen ----------------------------------------------------------------------------
@@ -1465,7 +1488,9 @@ class Run {
       for (const r of group) {
         const area = AREA_OF[r.kind]
         const value = athlete && entriesOf(athlete, area).get(r.entry_id)
-        if (value) out.push({ area, id: r.entry_id, revision: Number(r.revision), value: this.shapeEntry(area, value), own: writerOf(r.device_id) === this.device, ...(hides(area) && !this.withSensitive ? { raw: value, from: originOf(r.device_id) } : {}) })
+        // Die Listen stehen nur in der rohen Zeile; `readAthlete` kennt sie nicht.
+        const lists = value && area === 'diary' ? parseDayLists(listsOfRow(r.payload as Entry, this.uid, Number(r.revision))) : undefined
+        if (value && lists !== null) out.push({ area, ...(lists ? { lists, day: String(value.day) } : {}), id: r.entry_id, revision: Number(r.revision), value: this.shapeEntry(area, value), own: writerOf(r.device_id) === this.device, ...(hides(area) && !this.withSensitive ? { raw: value, from: originOf(r.device_id) } : {}) })
         else {
           held.add(`${area}/${r.entry_id}`)
           this.unreadable = true
@@ -1555,10 +1580,15 @@ function newestEntry(athlete: StoredAthlete): string {
 
 /** Eine gelesene Zeile; ohne Einwilligung in {@link HIDING} zusätzlich, wie sie wirklich dort steht. */
 interface RawRow extends ReadRow {
+  /** Tagebuch: die Listen, mit allem, was dort steht. */
+  lists?: DayLists
   raw?: Entry
   /** Von welchem Gerät `raw` stammt. */
   from?: string
 }
+
+/** `from`: von wem die zurückgehaltenen Angaben stammen. `again`: Danach ist noch etwas zu tun, der Lauf beginnt von vorn. */
+type HeldPush = SeriesPush & { from?: string; again?: boolean }
 
 /** Ein Stand vom Server ohne das, was auf diesem Gerät ausdrücklich gelöscht ist. */
 function withoutMarked(theirs: StoredAthlete, own: StoredAthlete): StoredAthlete {
@@ -1667,6 +1697,7 @@ export function mineOf(store: StoredData, c: Conflict): Entry | undefined {
   if (c.area === 'person') return athlete as unknown as Entry
   if (c.area === 'profile') return athlete.profile as unknown as Entry
   if (c.area === 'athlete') return athlete as unknown as Entry
+  if (c.area === 'diary' && c.day) return athlete.diary.find((e) => e.day === c.day) as unknown as Entry | undefined
   return entriesOf(athlete, c.area).get(c.id)
 }
 
@@ -1726,6 +1757,12 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
   const athlete = store.athletes[index]
   const mine = mineOf(store, c)
   if (choice === 'both' && !canKeepBoth(c, mine)) return false
+  // Im Tagebuch löst die Antwort ab, was beim Fragen zu sehen war; der gemeinsame Stand bleibt, wie er ist.
+  if (c.area === 'diary' && c.day) {
+    const answered = answerDay(athlete, c, choice, newId(), at)
+    if (!answered || (!parseAthlete(answered) && parseAthlete(athlete))) return false
+    return finish({ ...store, athletes: store.athletes.map((a, i) => (i === index ? answered : a)) })
+  }
   const key = `${c.area}/${c.id}`
   const isSeries = (SERIES_AREAS as readonly string[]).includes(c.area)
 

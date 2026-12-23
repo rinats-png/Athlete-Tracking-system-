@@ -97,7 +97,8 @@ for (const { name, first, a: byA, b: byB, asks } of QUESTIONS) {
       if (!name.includes('dort gelöscht')) expect(dirty(server), 'Ausgangslage: im Konto steht etwas Gesundheitsnahes').toBe(true)
       const own = structuredClone(b.athlete('athlete-1')!)
       server.consentOf(USER, false)
-      expect(await a.sync()).toMatchObject({ ok: true })
+      // Im Tagebuch steht die Frage auf beiden Geräten; fehlgeschlagen ist nichts.
+      expect(await a.sync()).toMatchObject(name.startsWith('Tagebuch') && asks ? { conflicts: ['athlete-1'], reason: null } : { ok: true })
       clean(server, 'geräumt')
       for (const [i, d] of [b, a, b].entries()) {
         await d.sync()
@@ -132,7 +133,9 @@ async function asked({ first, a: byA, b: byB }: (typeof QUESTIONS)[number]) {
 }
 const question = (d: Geraet) => d.conflicts.map((c) => {
   const mine = d.athlete(c.athleteId)!
-  return { area: c.area, id: c.id, fields: [...c.fields].sort(), theirs: c.theirs, mineGone: c.mineGone, mine: c.area === 'profile' ? mine.profile : (entriesOf(mine, c.area as 'diary').get(c.id) ?? null) }
+  // Wann der andere Tag zuletzt geschrieben wurde, zeigt die Frage nicht; jedes Schreiben der Zeile ändert es.
+  const theirs = c.area === 'diary' && c.theirs ? { ...c.theirs, updatedAt: null } : c.theirs
+  return { area: c.area, id: c.id, fields: [...c.fields].sort(), theirs, mineGone: c.mineGone, mine: c.area === 'profile' ? mine.profile : (entriesOf(mine, c.area as 'diary').get(c.id) ?? null) }
 })
 
 for (const q of QUESTIONS) {
@@ -159,7 +162,7 @@ for (const q of QUESTIONS) {
   test(`offene Rückfrage (${q.name}), dann anderswo widerrufen und neu eingewilligt: keine Frage bietet Leeres an`, async () => {
     const { server, a, b } = await asked(q)
     server.consentOf(USER, false)
-    expect(await a.sync()).toMatchObject({ ok: true })
+    expect(await a.sync()).toMatchObject(q.name.startsWith('Tagebuch') && q.asks ? { conflicts: ['athlete-1'], reason: null } : { ok: true })
     server.consentOf(USER, true)
     for (const d of [b, a, b]) await d.sync()
     const filled = (area: 'diary', e: object | null) => e !== null && fieldsOf(area, e as Entry).size > 0
@@ -275,7 +278,8 @@ test('Tagebuch, dort gelöscht, hier geändert: die Frage steht, dann wird der T
   b.edit('athlete-1', diaryOf({ weightKg: null }))
   const writes = server.writes.length
   for (const d of [b, a, b]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
-  expect(server.writes.length, 'dort ist er schon weg').toBe(writes)
+  // Dass der Tag hier leer ist, erfährt das Konto einmal: Auf dem anderen Gerät stand dieselbe Frage.
+  expect(server.writes.length - writes).toBe(1)
   expect(b.athlete('athlete-1')!.diary).toEqual([])
 })
 

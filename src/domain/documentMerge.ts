@@ -98,6 +98,8 @@ export function adoptRemote(own: StoredAthlete, remote: StoredAthlete, withSensi
   })
   return {
     ...remote,
+    // Die Listen des Tagebuchs reisen nie im Dokument.
+    tage: own.tage,
     profile: { ...remote.profile, restingHr: remote.profile.restingHr ?? own.profile.restingHr },
     biometrics: hidden.length === 0 ? measured : [...measured, ...hidden].sort((a, b) => b.measuredOn.localeCompare(a.measuredOn)),
     assessments: remote.assessments.map((a) => ({ ...a, readiness: a.readiness ?? assessments.get(a.id)?.readiness ?? null })),

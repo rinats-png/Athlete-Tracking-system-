@@ -62,9 +62,6 @@ for (const [nurSchlaf, widerruf] of LAGEN) {
   })
 
   test(`${name(nurSchlaf, widerruf)}: im Konto steht eine Zeile für den Tag`, async () => {
-    // Bekannter Rest: Die geräumte Zeile bleibt leer neben der anderen stehen. Sie zu löschen hiesse für ein Gerät, das den
-    // Schlaf noch hat, er sei gelöscht. Zu sehen ist sie nirgends, verloren geht nichts.
-    test.fail(nurSchlaf && widerruf)
     expect((await derselbeTag(nurSchlaf, widerruf)).zeilen()).toHaveLength(1)
   })
 }

@@ -2,7 +2,9 @@ import { expect, test, type Browser, type BrowserContext, type Page, type Route 
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredWorkout } from '../src/lib/store/localStore'
 import { canonicalJson } from '../src/domain/fingerprint'
+import type { Entry } from '../src/domain/syncRecords'
 import { stubSession } from './helpers'
+import { clearLists, dayTrigger, type SeriesVersion } from './tagesAusloeser'
 
 /**
  * Gefälschter Server mit Zustand für den Abgleich, den sich mehrere Geräte
@@ -62,6 +64,8 @@ export class FakeServer {
   pools: Record<string, string> = {}
   /** Als wäre 20261222150000_health_person_tombstone.sql eingespielt: der Grabstein vermerkt die Gesundheitszeilen der Person als gelöscht, mit seinem Zeitpunkt. */
   clearsHealth = false
+  /** Als wäre 20261223100000_series_day_lists.sql eingespielt. Massgeblich ist die Migration (`tagesregel-postgres.spec.ts`). */
+  dayLists = true
   /** Höchstens so viele Zeilen je Antwort, wie beim echten Dienst. */
   maxRows = 1000
   /** Längere Adressen lehnt der Dienst ab — gemessen am lokalen Stack: 200 Kennungen gehen, 250 nicht. */
@@ -96,6 +100,36 @@ export class FakeServer {
     return Object.assign(row, { revision: ++this.revision, updated_at: this.now() })
   }
 
+  /**
+   * Eine Zeile schreiben, mit dem Auslöser der Tagesregel. `user`: wer schreibt; `upsert`: der Weg der ausgelieferten App,
+   * auf dem der Auslöser zuerst fürs Einfügen läuft, dann fürs Ändern, und sein eigenes Ergebnis bekommt.
+   */
+  private writeSeries(row: Row, next: Row, user: string, { fresh = false, upsert = false } = {}): Row {
+    const version = (r: Row, revision: number): SeriesVersion => ({ payload: r.payload as Entry, deleted: Boolean(r.deleted_at), device: String(r.device_id), revision })
+    const old = fresh ? null : version(JSON.parse(JSON.stringify(row)) as Row, Number(row.revision))
+    this.stamp(Object.assign(row, next))
+    if (row.kind !== 'diary' || !this.dayLists) return row
+    const withdrawn = this.consent.some((c) => c.user_id === user && c.withdrawn_at != null)
+    const own = row.owner_id === user
+    const put = ({ payload, deleted }: { payload: Entry; deleted: boolean }) => Object.assign(row, { payload, deleted_at: deleted ? row.deleted_at : null })
+    if (upsert) {
+      put(dayTrigger(null, version(row, Number(row.revision)), String(row.owner_id), withdrawn, { own }))
+      if (old) this.stamp(row)
+    }
+    if (!upsert || old) put(dayTrigger(old, version(row, Number(row.revision)), String(row.owner_id), withdrawn, { own, upsert }))
+    return row
+  }
+
+  /** Das Räumen ist vermerkt: Reste, die nur noch in den Listen stehen, gehen (`series_clear_lists`). */
+  private clearRest(consent: Row) {
+    if (!this.dayLists || consent.withdrawn_at == null || consent.cleared_withdrawal == null || micros(String(consent.withdrawn_at)) !== micros(String(consent.cleared_withdrawal))) return
+    for (const r of this.series) {
+      if (r.owner_id !== consent.user_id || r.kind !== 'diary' || r.deleted_at) continue
+      const payload = clearLists(r.payload as Entry)
+      if (payload) this.stamp(Object.assign(r, { payload }))
+    }
+  }
+
   /** Zeilen, die ein Prüffall direkt hineinlegt, bekommen ihre Nummer beim ersten Lesen. */
   private number() {
     for (const row of [...this.documents, ...this.series]) {
@@ -113,7 +147,7 @@ export class FakeServer {
     for (const r of this.series.filter((r) => r.athlete_id === id)) this.stamp(Object.assign(r, { deleted_at: r.deleted_at ?? row.deleted_at, payload: {} }))
   }
 
-  private pushSeries(body: { p_owner: string; p_rows: Row[] }): Row[] {
+  private pushSeries(body: { p_owner: string; p_rows: Row[] }, user: string): Row[] {
     return body.p_rows.map((r) => {
       const deleted = Boolean(r.deleted)
       const row = this.series.find((s) => s.owner_id === body.p_owner && s.athlete_id === r.athlete_id && s.kind === r.kind && s.entry_id === r.entry_id)
@@ -123,13 +157,13 @@ export class FakeServer {
       if (!row) {
         if (deleted) return { status: 'same', revision: null }
         if (r.expected != null) return { status: 'gone', revision: null }
-        const fresh = this.stamp({ owner_id: body.p_owner, athlete_id: r.athlete_id, kind: r.kind, entry_id: r.entry_id, day: r.day, payload: r.payload, device_id: r.device_id, schema_version: r.schema_version, deleted_at: null })
+        const fresh = this.writeSeries({}, { owner_id: body.p_owner, athlete_id: r.athlete_id, kind: r.kind, entry_id: r.entry_id, day: r.day, payload: r.payload, device_id: r.device_id, schema_version: r.schema_version, deleted_at: null }, user, { fresh: true })
         this.series.push(fresh)
         this.writes.push(`${r.kind}/${r.entry_id}`)
         return { status: 'ok', revision: fresh.revision }
       }
       if (r.expected !== row.revision) return { status: 'conflict', revision: row.revision }
-      this.stamp(Object.assign(row, { payload: deleted ? {} : r.payload, device_id: r.device_id, schema_version: r.schema_version, deleted_at: deleted ? this.now() : null }, deleted ? {} : { day: r.day }))
+      this.writeSeries(row, { payload: deleted ? {} : r.payload, device_id: r.device_id, schema_version: r.schema_version, deleted_at: deleted ? this.now() : null, ...(deleted ? {} : { day: r.day }) }, user)
       this.writes.push(`${r.kind}/${r.entry_id}${deleted ? ' gelöscht' : ''}`)
       return { status: 'ok', revision: row.revision }
     })
@@ -174,7 +208,7 @@ export class FakeServer {
     if (path.endsWith('/rest/v1/rpc/push_series')) {
       const body = req.postDataJSON() as { p_owner: string; p_rows: Row[] }
       if (!this.mayUse(user, body.p_owner)) return json(403, { code: '42501', message: 'nicht dein Bestand' })
-      const answers = this.pushSeries(body)
+      const answers = this.pushSeries(body, user)
       return fault === 'lost' ? route.abort('connectionreset') : json(200, answers)
     }
     const table: Row[] | null = path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : path.endsWith('/rest/v1/ai_consents') ? this.aiConsent : path.endsWith('/rest/v1/health_entries') ? this.health : path.endsWith('/rest/v1/health_shares') ? this.shares : null
@@ -238,7 +272,9 @@ export class FakeServer {
       for (const row of rows) {
         // Wie der Auslöser athlete_document_tombstone: ein Grabstein leert Dokument und Zeitreihen.
         const buried = table === this.documents && (body as Row).deleted_at && row.deleted_at !== (body as Row).deleted_at
-        this.stamp(Object.assign(row, body))
+        if (table === this.series) this.writeSeries(row, body as Row, user)
+        else this.stamp(Object.assign(row, body))
+        if (table === this.consent) this.clearRest(row)
         if (table === this.documents) this.writes.push(`document/${row.athlete_id}${buried ? ' gelöscht' : ''}`)
         if (!buried) continue
         row.document = {}
@@ -257,7 +293,9 @@ export class FakeServer {
         // `on conflict do nothing`: die vorhandene Zeile bleibt, und in der Antwort fehlt sie.
         if (found && (req.headers()['prefer'] ?? '').includes('ignore-duplicates')) continue
         const row = found ?? { deleted_at: null }
-        this.stamp(Object.assign(row, JSON.parse(JSON.stringify(incoming))))
+        if (table === this.series) this.writeSeries(row, JSON.parse(JSON.stringify(incoming)) as Row, user, { fresh: !found, upsert: true })
+        else this.stamp(Object.assign(row, JSON.parse(JSON.stringify(incoming))))
+        if (table === this.consent) this.clearRest(row)
         if (table === this.documents) this.writes.push(`document/${row.athlete_id}`)
         if (!found) table.push(row)
         written.push(row)

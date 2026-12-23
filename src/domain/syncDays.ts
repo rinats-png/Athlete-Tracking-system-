@@ -1,6 +1,6 @@
-import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
+import type { StoredAthlete } from '@/lib/store/localStore'
 import { isDiaryDay } from '@/lib/store/schema'
-import { attempted, dayEntry, dayFields, derivedId, disputed, enter, idsShowing, lift, listsHash, only, rowPayload, shownFields, union, type DayLists } from './syncDay'
+import { attempted, dayEntry, dayFields, derivedId, disputed, enter, idsShowing, isSensitiveKey, lift, listsHash, only, rowPayload, shownFields, union, LISTS, type DayLists } from './syncDay'
 import { hashOf, markKey, type DeletionMark, type Entry } from './syncRecords'
 import { isShared, learned, type Choice, type Conflict, type Shared } from './syncMerge'
 import type { SeriesBase, SeriesPush } from './syncSeries'
@@ -15,77 +15,20 @@ import type { SeriesBase, SeriesPush } from './syncSeries'
  * Der gemeinsame Stand hält je lebender Zeile «Tag|Fingerabdruck ihrer Listen». Er sagt nur, ob noch etwas zu schreiben
  * ist. Wer was kannte, steht in den Listen; geht er verloren, geht nichts still verloren.
  *
- * STAND: angefangen, von keinem Aufrufer benutzt und von keinem Prüffall gedeckt (docs/sync/UEBERGABE-P0-A2.md).
+ * Eingaben tragen sich in `trackDays.ts` ein.
  *
  * Rein: kein Speicher, kein Netz. Uhr und neue Kennungen gibt der Aufrufer.
  */
 
 type Diary = StoredAthlete['diary'][number]
-/** Was von einem Tag beim Beginn einer Eingabe zu sehen war, je Feld (T1). */
-export type SeenDay = Record<string, string[]>
+/** Welche Einträge ein Mensch bei einer Frage vor sich hatte, je Feld. */
+type SeenDay = Record<string, string[]>
 
 const asEntry = (e: Diary | undefined): Entry | undefined => e as unknown as Entry | undefined
 /** Der gemeinsame Stand einer Zeile. */
 export const dayStamp = (day: string, lists: DayLists): string => `${day}|${listsHash(lists)}`
 const stampDay = (shared: Shared | undefined): string | null => (typeof shared === 'string' && shared[10] === '|' ? shared.slice(0, 10) : null)
 const PREFIX = 'diary/'
-
-// --- Eingaben ----------------------------------------------------------------------------
-
-/** Was ein Mensch von diesem Tag gerade vor sich hat. */
-export function seenOf(athlete: StoredAthlete, day: string): SeenDay {
-  const lists = athlete.tage?.[day] ?? {}
-  const shown = dayFields(asEntry(athlete.diary.find((e) => e.day === day)) ?? {})
-  return Object.fromEntries(Object.keys(lists).map((key) => [key, idsShowing(lists[key], shown.get(key))]))
-}
-
-/**
- * Jede Änderung am Tagebuch in die Listen eintragen — zentral, wie die Löschmarken (`markDeletions`): Keine Handlung kann
- * es vergessen. `seen`: Was beim Beginn der Eingabe zu sehen war; ohne Angabe das, was eben noch dastand.
- *
- * Ein Bestand, der noch nicht mit dem Konto verglichen ist (`tage: null`), bekommt hier keine Listen: Sonst wüsste
- * niemand mehr, was davon schon dort stand. Wer neu dazukommt (Datei, Sicherung), beginnt ebenso.
- */
-export function trackDays(before: StoredData, after: StoredData, newId: () => string, seen?: { day: string; ids: SeenDay }): StoredData {
-  const known = new Map(before.athletes.map((a) => [a.id, a]))
-  let touched = false
-  const athletes = after.athletes.map((athlete) => {
-    const old = known.get(athlete.id)
-    if (old === athlete) return athlete
-    if (!old) {
-      const tage = athlete.diary.length > 0 ? null : {}
-      if (athlete.tage === null ? tage === null : Object.keys(athlete.tage).length === 0 && tage !== null) return athlete
-      touched = true
-      return { ...athlete, tage }
-    }
-    if (old.diary === athlete.diary || athlete.tage === null) return athlete
-    const was = new Map(old.diary.map((e) => [e.day, e]))
-    const is = new Map(athlete.diary.map((e) => [e.day, e]))
-    let { tage } = athlete
-    for (const day of new Set([...was.keys(), ...is.keys()])) {
-      const a = was.get(day)
-      const b = is.get(day)
-      if (a === b) continue
-      // Ein Tag ohne Listen, den es schon gab: Den klärt der nächste Vergleich mit dem Konto.
-      if (a && !tage[day]) continue
-      const then = dayFields(asEntry(a) ?? {})
-      const now = dayFields(asEntry(b) ?? {})
-      const changed = new Set([...then.keys(), ...now.keys()].filter((key) => hashOf(then.get(key)) !== hashOf(now.get(key))))
-      // Wer an einer Einheit etwas Gesundheitsnahes ändert, will die Einheit behalten: Gegen ein Löschen anderswo steht sie dann als geändert.
-      for (const key of [...changed]) if (/^[gf]:/.test(key) && now.has(`s:${key.slice(2)}`)) changed.add(`s:${key.slice(2)}`)
-      if (changed.size === 0) continue
-      const id = newId()
-      let lists: DayLists = tage[day] ?? {}
-      for (const key of changed) lists = enter(lists, key, now.get(key) ?? null, (seen?.day === day ? seen.ids[key] : undefined) ?? idsShowing(lists[key], then.get(key)), id)
-      const { [day]: _old, ...rest } = tage
-      tage = Object.keys(lists).length > 0 ? { ...rest, [day]: lists } : rest
-    }
-    if (tage === athlete.tage) return athlete
-    touched = true
-    return { ...athlete, tage }
-  })
-  return touched ? { ...after, athletes } : after
-}
 
 // --- Vergleichen ---------------------------------------------------------------------------
 
@@ -118,6 +61,8 @@ export interface DaysPlan {
   incomplete: boolean
   /** Ein Tag liesse sich zusammengeführt nicht mehr lesen; er blieb, wie er ist. */
   unreadable: boolean
+  /** Dasselbe, aber nur seiner Einheiten wegen: Danach ist gefragt, das Übrige ist zusammengeführt. Bis zur Antwort jedes Mal alles lesen. */
+  crowded: boolean
 }
 
 export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBase, options: {
@@ -137,13 +82,15 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
   heldDays?: ReadonlySet<string>
   /** Dieses Gerät hat noch nie mit einem Konto abgeglichen: Nichts von dort war hier je bekannt. */
   stranger?: boolean
+  /** Der gemeinsame Stand ging verloren: Was hier gelöscht ist und dort noch steht, entscheidet ein Mensch. */
+  unsure?: boolean
   /** Unterwegs und ohne Antwort, aus der Zeit vor den Listen. */
   sent?: Record<string, Shared>
   /** Tage aus einem alten Dokument, die in keiner Zeile stehen. */
   embedded?: Entry[]
 }): DaysPlan {
   const { owner, now, newId, full, visible } = options
-  const plan: DaysPlan = { diary: own.diary, tage: own.tage ?? {}, deletions: own.deletions, base: { ...base }, pushes: [], conflicts: [], pulled: 0, changed: own.tage === null, repeat: false, incomplete: false, unreadable: false }
+  const plan: DaysPlan = { diary: own.diary, tage: own.tage ?? {}, deletions: own.deletions, base: { ...base }, pushes: [], conflicts: [], pulled: 0, changed: own.tage === null, repeat: false, incomplete: false, unreadable: false, crowded: false }
   const read = new Map(rows.map((r) => [r.id, r]))
   const marks = new Map(own.deletions.filter((m) => m.area === 'diary').map((m) => [m.id, m]))
 
@@ -205,11 +152,16 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
     let dort = there.reduce<DayLists>((l, r) => union(l, only(r.lists, visible)), {})
     let hidden: DayLists = {}
     for (const e of embeddedOn.get(day) ?? []) {
+      // Steht der Tag hier, gilt das Hiesige; aus dem alten Dokument kommt nur dazu, was hier nicht zu sehen sein darf.
+      const known = entries.some((x) => x.id === e.id)
       // Dasselbe alte Dokument lesen alle: Die Kennung folgt aus der Zeile, damit überall derselbe Eintrag entsteht.
       const all: DayLists = Object.fromEntries([...dayFields(e)].map(([key, v]) => [key, { live: [{ id: `~doc.${String(e.id)}`.slice(0, 80), v }], over: [] }]))
-      dort = union(dort, only(all, visible))
+      if (!known) dort = union(dort, only(all, visible))
       hidden = union(hidden, only(all, (key) => !visible(key)))
     }
+    // Beim Räumen geht es nicht mit, sondern bleibt hier: Mit dem alten Dokument verschwände es sonst ganz.
+    const rescued = options.strip ? hidden : {}
+    if (options.strip) hidden = {}
     // Von diesem Tag lebt im Konto nichts mehr: Den hat eine App ohne Listen gelöscht. Das leert, was sie kannte.
     const removed = standing.length === 0 && !options.revive ? (gone.get(day) ?? []).slice().sort((a, b) => b.revision - a.revision).find((g) => base[PREFIX + g.id] !== undefined || entries.some((e) => e.id === g.id)) : undefined
     const emptied = removed && derivedId(owner, removed.revision)
@@ -239,36 +191,44 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
       const known = (id: string) => knownAt(id)
       for (const e of entries) lists = lift(dayFields(asEntry(e)!), lists, known(e.id), newId())
       // Hier gelöscht, bevor es Listen gab, und dort steht es noch.
-      for (const r of there) if (marks.get(r.id)?.gone && old.has(r.id) && !entries.some((e) => e.id === r.id)) lists = lift(new Map(), lists, known(r.id), newId())
+      for (const r of there) if (marks.get(r.id)?.gone && (old.has(r.id) || options.unsure || options.sent?.[PREFIX + r.id] !== undefined) && !entries.some((e) => e.id === r.id)) lists = lift(new Map(), lists, known(r.id), newId())
     }
+    lists = union(lists, rescued)
     if (options.strip) for (const r of there) if (was || !marks.get(r.id)?.gone) lists = union(lists, only(r.lists, (key) => !visible(key)))
 
-    // --- Schreiben ---
+    // --- Was hinausgeht, und wohin ---
     let mine = only(lists, visible)
-    const target = standing[0]?.id ?? entries[0]?.id ?? newId()
-    const stamp = dayStamp(day, mine)
-    const clears = options.strip === true && there.some((r) => r.id === target && Object.keys(r.lists).some((key) => !visible(key)))
-    const writes = clears || Object.keys(hidden).length > 0 || (Object.keys(mine).length > 0 && standing[0]?.stamp !== stamp)
+    const target = standing[0]?.id ?? entries[0]?.id ?? gone.get(day)?.[0].id ?? newId()
 
     // --- Anzeigen ---
     const before = entries.length > 0 ? dayFields(asEntry(entries[0])!) : new Map<string, unknown>()
     const fields = shownFields(lists, before)
     const same = fields.size === before.size && entries.length < 2 && [...fields].every(([key, v]) => before.has(key) && hashOf(before.get(key)) === hashOf(v))
     const newest = [...entries.map((e) => e.updatedAt), ...there.map((r) => String(r.entry!.updatedAt))].reduce((a, b) => (a > b ? a : b), '') || now
-    const like: Entry = { ...((asEntry(entries[0]) ?? there[0]?.entry ?? { createdAt: now }) as Entry), id: target, day, updatedAt: newest }
-    const shown = same && entries[0]?.id === target ? entries[0] : fields.size === 0 ? null : ((same ? { ...entries[0], id: target } : dayEntry(fields, like)) as unknown as Diary)
+    const like: Entry = { ...((asEntry(entries[0]) ?? there[0]?.entry ?? embeddedOn.get(day)?.[0] ?? { createdAt: now }) as Entry), id: target, day, updatedAt: newest }
+    // Ein Tag, an dem nichts steht, ist keiner: geleert und gelöscht ist hier dasselbe.
+    let shown = fields.size === 0 ? null : same && entries[0]?.id === target ? entries[0] : ((same ? { ...entries[0], id: target } : dayEntry(fields, like)) as unknown as Diary)
+    let question: Conflict | null = null
     if (shown && shown !== entries[0] && !isDiaryDay(shown)) {
-      if (was) tage[day] = was
-      plan.unreadable = true
-      continue
+      const apart = keepApart(own.id, lists, was, dort, before, like, visible, newId, read.get(target)?.revision ?? null)
+      if (!apart) {
+        if (was) tage[day] = was
+        plan.unreadable = true
+        continue
+      }
+      ;({ lists, mine, shown, question } = apart)
+      plan.crowded = true
     }
     if (!same) plan.pulled += 1
     if (shown !== (entries[0] ?? null) || entries.length > 1) out.set(day, shown)
 
+    const stamp = dayStamp(day, mine)
+    const clears = options.strip === true && there.some((r) => r.id === target && Object.keys(r.lists).some((key) => !visible(key)))
+    const writes = clears || Object.keys(hidden).length > 0 || (Object.keys(mine).length > 0 && standing[0]?.stamp !== stamp)
     if (writes) {
       // T2: Was gleich hinausgeht, kann danach jeder kennen. Gespeichert wird das vorher.
       const tried = attempted(mine)
-      if (tried !== mine) lists = { ...lists, ...tried }
+      if (tried !== mine) lists = question ? attempted(lists) : { ...lists, ...tried }
       mine = tried
       const payload = rowPayload(mine, { ...like, ...(shown ?? {}), id: target, day, updatedAt: now })
       const expected = read.get(target)?.revision ?? standing[0]?.revision ?? null
@@ -280,7 +240,8 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
       tage[day] = was && listsHash(was) === listsHash(lists) && attempted(was) === was ? was : lists
     }
 
-    const question = questionOf(own.id, target, lists, fields, like, standing[0]?.revision ?? null)
+    // Was dieses Gerät gerade nicht vergleichen darf, danach fragt es auch nicht: Die Frage ruht.
+    question ??= questionOf(own.id, target, mine, fields, like, standing[0]?.revision ?? null)
     if (question) plan.conflicts.push(question)
   }
 
@@ -313,14 +274,24 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
     // Diese Zeile kennt das Konto nicht: Dann kann auch niemand sie geändert haben.
     if (!row && !(gone.get(own.diary.find((e) => e.id === id)?.day ?? '') ?? []).some((g) => g.id === id)) return { fields: {}, ids: [] }
     const legacy = before !== undefined && before[0] < 0
-    const sent = options.sent?.[PREFIX + id]
+    const { [PREFIX + id]: way } = options.sent ?? {}
+    // Seit es Listen gibt, steht hier ihr Fingerabdruck; hier zählt nur, was die Fassung davor vermerkte.
+    const sent = typeof way === 'object' || way === '' ? way : undefined
     const shared = legacy ? before[1] : learned('diary', row?.entry ?? undefined, before?.[1], sent, before !== undefined && row?.revision !== before[0])
     if (typeof shared !== 'object') return options.stranger ? { fields: {}, ids: [] } : undefined
     const plain = dayFields(row?.entry ?? {})
     // Welche Einträge es kannte, sagt die Kennung, nicht der Wert: die gelesenen, sonst nur die der eigenen Fassung.
     const last = [...(before && before[0] >= 0 ? [derivedId(owner, before[0])] : []), ...(row?.own ? [derivedId(owner, row.revision)] : [])]
     const all = row !== undefined && (row.revision === before?.[0] || (legacy && !row.own))
-    return { fields: shared, ids: (key) => (shared[key] === '?' ? [] : all ? idsShowing(row.lists[key], plain.get(key)) : last) }
+    // Damals galt eine Einheit als ein Feld, mit allem, was an ihr steht: Ist sie noch dieselbe, ist es auch jeder Teil.
+    const fields = { ...shared }
+    for (const s of (own.diary.find((e) => e.id === id)?.sessions ?? []) as unknown as Entry[]) {
+      if (shared[`s:${String(s.id)}`] !== hashOf(s)) continue
+      for (const [key, v] of dayFields({ sessions: [s] })) fields[key] = hashOf(v)
+    }
+    // Was es gerade nicht vergleichen darf, bleibt hier als eigener Eintrag.
+    for (const key of Object.keys(fields)) if (!visible(key)) delete fields[key]
+    return { fields, ids: (key) => (shared[key] === '?' ? [] : all ? idsShowing(row.lists[key], plain.get(key)) : last) }
   }
 }
 
@@ -356,6 +327,32 @@ function questionOf(athleteId: string, id: string, lists: DayLists, shown: Map<s
     seen[key] = [...idsShowing(lists[key], shown.get(key)), ...idsShowing(lists[key], other)]
   }
   return { athleteId, area: 'diary', id, fields, theirs: theirs.size > 0 ? dayEntry(theirs, like) : null, mineGone: shown.size === 0, markN: 0, revision, seen, day: String(like.day) }
+}
+
+/**
+ * Beide Fassungen eines Tages sind lesbar, zusammen haben sie zu viele Einheiten: Hier bleiben die hiesigen, dort die
+ * dortigen, alles andere ist zusammengeführt. Welche Einheiten gelten, entscheidet ein Mensch.
+ */
+function keepApart(athleteId: string, lists: DayLists, was: DayLists | undefined, dort: DayLists, before: Map<string, unknown>, like: Entry, visible: (key: string) => boolean, newId: () => string, revision: number | null) {
+  const ofSession = (key: string) => /^[sgf]:/.test(key)
+  const rest = only(lists, (key) => !ofSession(key))
+  const here = was ? only(was, ofSession) : lift(new Map([...before].filter(([key]) => ofSession(key))), {}, { fields: {}, ids: [] }, newId())
+  const mineAll: DayLists = { ...rest, ...here }
+  const there: DayLists = { ...only(rest, visible), ...only(dort, ofSession) }
+  const fields = shownFields(mineAll, before)
+  const other = shownFields(there, before)
+  const shown = dayEntry(fields, like) as unknown as Diary
+  const theirs = dayEntry(other, like)
+  if (!isDiaryDay(shown) || !isDiaryDay(theirs)) return null
+  const c = questionOf(athleteId, String(like.id), only(rest, visible), fields, like, revision)
+  const seen = { ...c?.seen }
+  for (const key of new Set([...fields.keys(), ...other.keys()])) {
+    if (!ofSession(key) || !visible(key) || hashOf(fields.get(key)) === hashOf(other.get(key))) continue
+    seen[key] = [...idsShowing(here[key], fields.get(key)), ...idsShowing(there[key], other.get(key))]
+  }
+  const versus = new Map([...[...(c?.theirs ? dayFields(c.theirs) : fields)].filter(([key]) => !ofSession(key)), ...[...other].filter(([key]) => ofSession(key))])
+  const question: Conflict = { athleteId, area: 'diary', id: String(like.id), fields: Object.keys(seen).sort(), theirs: dayEntry(versus, like), mineGone: false, markN: 0, revision, seen, day: String(like.day) }
+  return { lists: mineAll, mine: there, shown, question }
 }
 
 /** Die Antwort auf eine Frage zum Tagebuch: Sie löst ab, was der Mensch dabei vor sich hatte, und sonst nichts. */
@@ -398,3 +395,14 @@ export function unsentDays(athlete: StoredAthlete, base: SeriesBase): string[] {
 
 /** Der gemeinsame Stand, wenn alles von diesem Athleten oben wäre. */
 export const sentDays = (athlete: StoredAthlete): SeriesBase => Object.fromEntries(Object.entries(athlete.tage ?? {}).map(([day, lists]) => [PREFIX + day, [0, dayStamp(day, lists)] as [number, Shared]]))
+
+// --- Was dieses Gerät nicht sehen darf ------------------------------------------------------------
+
+export const hiddenLists = (lists: DayLists): DayLists => only(lists, isSensitiveKey)
+
+/** Eine Nutzlast ohne gesundheitsnahe Angaben, dazu die, die dort schon stehen (`raw`: der Klartext jener Zeile). */
+export function withHiddenLists(value: Entry, hidden: DayLists, raw: Entry | undefined): Entry {
+  const lists = union((value[LISTS] ?? {}) as DayLists, hidden)
+  const shown = new Map([...[...dayFields(raw ?? {})].filter(([key]) => isSensitiveKey(key)), ...dayFields(value)])
+  return { ...dayEntry(shownFields(lists, shown), value), [LISTS]: attempted(lists) }
+}

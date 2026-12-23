@@ -279,10 +279,10 @@ export class Geraet {
     }
   }
 
-  /** Eine Handlung in der App: Löschmarken und Gedächtnis entstehen wie dort (`commitStore`). */
+  /** Eine Handlung in der App: Löschmarken, Listen des Tagebuchs und Gedächtnis entstehen wie dort (`commitStore`). */
   act(fn: (d: StoredData) => StoredData) {
     const before = this.data
-    this.put(this.k.keepMemory(before, this.k.markDeletions(before, fn(structuredClone(before)))))
+    this.put(this.k.keepMemory(before, this.k.trackDays(before, this.k.markDeletions(before, fn(structuredClone(before))), this.k.newId)))
   }
 
   edit(id: string, patch: (a: StoredAthlete) => Partial<StoredAthlete>) {

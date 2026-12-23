@@ -84,6 +84,7 @@ import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
 import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/blockDays'
 import { markDeletions } from '@/domain/syncRecords'
+import { trackDays } from '@/domain/trackDays'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restoreApply'
 import { QUARANTINE_KEY, adoptOwnership, claimStore, forgetQuarantine, forgetSharedState, handOverKey, leaveDeletions, markAthleteDeleted, onSyncStateChange, ownerPrint, readSyncOwner, releaseStore, storeIsForeign, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
@@ -934,7 +935,8 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         }
       // Was eine Handlung gelöscht hat, bekommt hier seine Löschmarke. Der
       // Abgleich und das Zurückspielen bringen ihre Marken selbst mit (`plain`).
-        next = markDeletions(now, next)
+        // Und was sie am Tagebuch änderte, steht je Feld in den Listen (`trackDays.ts`).
+        next = trackDays(now, markDeletions(now, next), newId)
         // Was dieses Gerät über Einwilligungen und Widerrufe weiss, überlebt den Bestand (`healthMemory.ts`).
         if (mode !== 'demo') next = keepMemory(now, next)
       }

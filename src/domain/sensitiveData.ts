@@ -1,4 +1,5 @@
 import type { StoredAthlete, StoredDecision, StoredDiaryEntry } from '@/lib/store/localStore'
+import { isSensitiveKey, only } from './syncDay'
 import { fieldsOf, type Entry } from './syncRecords'
 
 /**
@@ -97,6 +98,7 @@ export function athleteWithoutSensitive(athlete: StoredAthlete): StoredAthlete {
     assessments: athlete.assessments.map((a) => ({ ...a, readiness: null })),
     observations: athlete.observations.filter((o) => !sensitive.has(o.key)),
     diary: athlete.diary.map(diaryWithoutSensitive),
+    tage: athlete.tage && Object.fromEntries(Object.entries(athlete.tage).map(([day, lists]) => [day, only(lists, (key) => !isSensitiveKey(key))])),
     decisions: athlete.decisions.map(decisionWithoutSensitive),
     insightState: athlete.insightState.filter((s) => !sensitiveInsight(s)),
     trainingBlocks: athlete.trainingBlocks.map((b) => ({

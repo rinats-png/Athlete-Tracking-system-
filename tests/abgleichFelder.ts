@@ -31,6 +31,9 @@ export const FELDER: Record<string, { geht?: string; nah?: string; bleibt?: stri
   'observations[]': { geht: 'id key observedAt value device note createdAt' },
   'diary[]': { geht: 'id day weightKg steps adherence note createdAt updatedAt', nah: 'sleepHours sleepQuality energy stress soreness' },
   'diary[].sessions[]': { geht: 'id kind durationMin rpe rpeNotRecorded note carbsG fluidMl massBeforeKg massAfterKg rounds reps distanceM', nah: 'giScore energyFeel' },
+  // Die Listen des Tagebuchs reisen in ihrer Zeile, je Feld wie die Angabe selbst (`syncDays.ts`, `sync-tage.spec.ts`), nie im Dokument.
+  'tage{}{}': { bleibt: 'over[]' },
+  'tage{}{}.live[]': { bleibt: 'id v fresh' },
   'activities[]': { bleibt: 'id source startedAt day hour sport name distanceM movingS elapsedS avgHr maxHr elevM gear calories cadence' },
   'workouts[]': { geht: 'id day title durationMin rpe diarySessionId note origin createdAt updatedAt' },
   'workouts[].exercises[]': { geht: 'id exerciseKey customName' },

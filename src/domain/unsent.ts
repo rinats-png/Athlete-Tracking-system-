@@ -4,6 +4,7 @@ import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { DOC_AREAS, LIST_AREAS, LOCAL_AREAS, SERIES_AREAS, entriesOf, fieldsOf, hashOf, idOf, listOf, signatureOf, valueOf, withList, type Entry, type ListArea } from './syncRecords'
 import { GONE, changedInDocument, isShared, sharedDocument, sharedOf, type Conflict, type Shared } from './syncMerge'
 import type { SeriesBase } from './syncSeries'
+import { sentDays, unsentDays } from './syncDays'
 
 /** Was nie auf den Server geht und deshalb nur auf diesem Gerät steht. */
 const LOCAL_ONLY: ReadonlySet<ListArea> = new Set(LOCAL_AREAS)
@@ -27,15 +28,17 @@ export function unsentKeys(athlete: StoredAthlete, base: SharedState | null): st
   const out = changedInDocument(athlete, known.items)
   const series = base!.series[athlete.id] ?? {}
   const open = new Set(base!.conflicts.filter((c) => c.athleteId === athlete.id).map((c) => `${c.area}/${c.id}`))
+  // Das Tagebuch vergleicht je Tag die Listen, nicht je Zeile den Inhalt.
+  out.push(...unsentDays(athlete, series).filter((key) => !open.has(key)))
   for (const area of SERIES_AREAS) {
+    if (area === 'diary') continue
     for (const [id, entry] of entriesOf(athlete, area)) {
       const key = `${area}/${id}`
-      const shared = series[key]?.[1]
-      if (shared === undefined && area === 'diary' && fieldsOf('diary', entry).size === 0) continue
-      if (!open.has(key) && !isShared(area, entry, shared)) out.push(key)
+      if (!open.has(key) && !isShared(area, entry, series[key]?.[1])) out.push(key)
     }
   }
   for (const m of athlete.deletions) {
+    if (m.area === 'diary') continue
     const key = `${m.area}/${m.id}`
     if (m.gone && (series[key]?.[1] ?? GONE) !== GONE && !open.has(key)) out.push(key)
   }
@@ -107,7 +110,7 @@ export function unsentOnly(store: StoredData, base: SharedState | null, lost?: {
  * verlässt. `sent` ist der Athlet, wie er gesendet wurde. `null` = nichts.
  */
 export function onlyHere(store: StoredData, athlete: StoredAthlete, sent: StoredAthlete): { data: StoredData; count: number } | null {
-  const series: SeriesBase = Object.fromEntries(SERIES_AREAS.flatMap((area) => [...entriesOf(sent, area)].map(([id, e]) => [`${area}/${id}`, [0, sharedOf(area, e)] as [number, Shared]])))
+  const series: SeriesBase = Object.assign(sentDays(sent), Object.fromEntries(SERIES_AREAS.flatMap((area) => [...entriesOf(sent, area)].map(([id, e]) => [`${area}/${id}`, [0, sharedOf(area, e)] as [number, Shared]]))))
   return unsentOnly({ ...store, athletes: [athlete], testDays: [] }, { documents: { [athlete.id]: { items: sharedDocument(sent) } }, series: { [athlete.id]: series }, conflicts: [] })
 }
 
