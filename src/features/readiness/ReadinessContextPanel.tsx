@@ -7,7 +7,8 @@ import { MetricMeta } from '@/features/shared/MetricMeta'
 import { useLocale } from '@/features/shared/useLocale'
 import { useExtraReady } from '@/features/shared/useExtraReady'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { localDay, loadGaps } from '@/domain/diary'
+import { localDay, busyDays, loadGaps, restDays } from '@/domain/diary'
+import { gapText } from '@/features/shared/loadGapText'
 import { readinessContext, type ReadinessComponent } from '@/domain/readinessContext'
 import { formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -27,16 +28,18 @@ import { cn } from '@/lib/utils'
 export function ReadinessContextPanel({ className, compact = false }: { className?: string; compact?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { diary, observations } = useAppData()
+  const { diary, observations, activities, workouts } = useAppData()
+  const busy = useMemo(() => busyDays(activities, workouts), [activities, workouts])
   const today = localDay()
-  const context = useMemo(() => readinessContext(diary, observations, today), [diary, observations, today])
+  const context = useMemo(() => readinessContext(diary, observations, today, busy), [diary, observations, today, busy])
   const ready = useExtraReady()
 
   const assessed = context.components.filter((c) => c.status === 'within' || c.status === 'below' || c.status === 'above')
   const pending = context.components.filter((c) => c.status === 'insufficient' || c.status === 'no_current')
   if (!ready || (compact && assessed.length === 0)) return null
   // Fehlt die Wochenlast, steht da, warum — auch in der kurzen Fassung.
-  const gaps = loadGaps(diary, today)
+  const gaps = loadGaps(diary, today, busy)
+  const rest = restDays(diary, today, busy).length
   const loadMissing = diary.length > 0 && gaps.days > 0 && pending.some((c) => c.key === 'load7')
 
   // «Alle im Rahmen» nur, wenn wirklich alle im Rahmen liegen — auch die
@@ -67,8 +70,11 @@ export function ReadinessContextPanel({ className, compact = false }: { classNam
       )}
       {loadMissing && (
         <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted" data-testid="readiness-load-gaps">
-          {t('load.gaps', gaps)}
+          {t('load.gaps', gapText(gaps, locale))}
         </p>
+      )}
+      {rest > 0 && assessed.some((c) => c.key === 'load7') && (
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('load.restCount', { n: rest })}</p>
       )}
       {!compact && pending.length > 0 && (
         <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">

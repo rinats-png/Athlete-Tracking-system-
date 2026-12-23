@@ -11,7 +11,8 @@ import { MetricMeta } from '@/features/shared/MetricMeta'
 import { useLocale } from '@/features/shared/useLocale'
 import { Gate } from '@/features/billing/Gate'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { loadGaps, localDay } from '@/domain/diary'
+import { busyDays, loadGaps, localDay, restDays } from '@/domain/diary'
+import { dayList, gapText } from '@/features/shared/loadGapText'
 import { LOAD_SPIKE_PCT, loadSpike, loadSummary, type LoadSummary } from '@/domain/load'
 import type { DerivedMetric } from '@/domain/metricContract'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
@@ -31,9 +32,10 @@ import { DurabilityPanel } from './DurabilityPanel'
  */
 export function LoadScreen() {
   const { t } = useTranslation()
-  const { diary } = useAppData()
+  const { diary, activities, workouts } = useAppData()
+  const busy = useMemo(() => busyDays(activities, workouts), [activities, workouts])
   const today = localDay()
-  const summary = useMemo(() => loadSummary(diary, today), [diary, today])
+  const summary = useMemo(() => loadSummary(diary, today, busy), [diary, today, busy])
   const hasLoad = summary.weeks.some((w) => w.daysWithEntry > 0)
 
   return (
@@ -51,7 +53,7 @@ export function LoadScreen() {
           }
         />
       ) : (
-        <LoadPanels summary={summary} gaps={loadGaps(diary, today)} />
+        <LoadPanels summary={summary} gaps={loadGaps(diary, today, busy)} rest={restDays(diary, today, busy)} />
       )}
 
       <Gate feature="durability">
@@ -63,7 +65,7 @@ export function LoadScreen() {
   )
 }
 
-function LoadPanels({ summary, gaps }: { summary: LoadSummary; gaps: { weeks: number; days: number } }) {
+function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: ReturnType<typeof loadGaps>; rest: string[] }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const spike = loadSpike(summary)
@@ -147,14 +149,26 @@ function LoadPanels({ summary, gaps }: { summary: LoadSummary; gaps: { weeks: nu
           <StatTile label={t('load.detail.monotony')} value={n(summary.monotony, 2)} meta={<MetricMeta metric={summary.monotony} />} />
           <StatTile label={t('load.detail.strain')} value={n(summary.strain)} unit="AU" meta={<MetricMeta metric={summary.strain} />} />
         </div>
-        {gaps.days > 0 ? (
+        {gaps.days > 0 && (
           <p className="border-t border-line px-4 py-3 text-[12px] text-ink-secondary" data-testid="load-needs-full-weeks">
-            {t('load.gaps', gaps)}
+            {t('load.gaps', gapText(gaps, locale))}
             {spike.pct == null && ` ${t('load.spikeUnchecked')}`}
           </p>
-        ) : summary.monotony.value == null ? (
+        )}
+        {/* Die Woche ist vollständig, die Monotonie fehlt trotzdem: dann liegt es an der 5-%-Regel. */}
+        {summary.monotony.value == null && summary.monotony.sampleSize === 7 && (
           <p className="border-t border-line px-4 py-3 text-[12px] text-ink-secondary">{t('load.evenLoad')}</p>
-        ) : null}
+        )}
+        {rest.length > 0 && (
+          <p className="border-t border-line px-4 py-3 text-[12px] text-ink-secondary" data-testid="load-rest-days">
+            {t('load.restDays', { list: dayList(rest, locale) })}
+          </p>
+        )}
+        <details className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">
+          <summary className="min-h-11 cursor-pointer content-center">{t('load.limits')}</summary>
+          <p>{t('formulaText.load_monotony.note')}</p>
+          <p className="mt-1">{t('formulaText.acute_chronic_ratio.note')}</p>
+        </details>
         <div className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary">
           {spike.spike ? (
             <p data-testid="load-spike">{t('load.detail.spike', { pct: spike.pct, threshold: LOAD_SPIKE_PCT })}</p>

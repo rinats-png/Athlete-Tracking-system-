@@ -19,15 +19,20 @@ Kein Originaltext wurde übernommen.
 
 ## Fehlende Tage
 
-Ein Eintrag ohne Einheit ist ein Ruhetag (0). Kein Eintrag und Einheiten ohne
-RPE sind unbekannt: weder 0 noch der Durchschnitt. Belastungsverhältnis,
-Lastsprung, Erholungsband, Monotonie und Strain vergleichen nur ganz bekannte
-Wochen. Hat der laufende Tag keine Einheit, gilt er als offen und das Fenster
-endet gestern. Die Lauf-Auswertung zählt Tage ohne Aktivität weiter als 0.
+Ein Eintrag ohne Einheit ist ein Ruhetag (0), aber nur nach der ersten Einheit
+im Tagebuch und nicht an Tagen mit importierter Aktivität oder erfasstem
+Training. Kein Eintrag und Einheiten ohne RPE sind unbekannt: weder 0 noch der
+Durchschnitt. Belastungsverhältnis, Lastsprung, Monotonie, Strain und die
+Wochenlast der Bereitschaft (Nr. 34) vergleichen nur ganz bekannte Wochen. Hat
+der laufende Tag keine Einheit, gilt er als offen und das Fenster endet
+gestern, auch in der Bereitschaft. Neben dem Wert steht, welche Tage als
+Ruhetag zählen; fehlt er, steht, welche Tage fehlen. Die Lauf-Auswertung zählt
+Tage ohne Aktivität weiter als 0.
 
-Folge: Wer Ruhetage nicht einträgt, sieht diese Vergleiche nicht; die Seite
-«Belastung» sagt, warum. Ein Check-in ohne Einheit an einem früheren Tag zählt
-als Ruhetag, auch wenn eine Einheit nur vergessen wurde.
+Folge: Wer Ruhetage nicht einträgt, sieht diese Vergleiche nicht. Ein Check-in
+ohne Einheit an einem früheren Tag zählt weiter als Ruhetag, auch wenn eine von
+Hand zu erfassende Einheit nur vergessen wurde. Ein eigenes Feld «Ruhetag»
+bräuchte eine Migration (Entscheidung des Betreibers offen).
 
 ## Offen aus den Gegenprüfungen
 

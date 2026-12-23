@@ -1959,10 +1959,13 @@
     "disclaimer": "All entries are self-assessments on one day, not measurements. Readiness is the unweighted mean of the questions answered — a weighting could not be justified. KYDON derives no training clearance and no health assessment from this."
   },
   "load": {
-    "gaps": "Data is missing in {{weeks}} of the last 4 weeks (days without an entry or with a session without RPE: {{days}}). A rest day is an entry without a session.",
+    "gaps": "Data is missing in {{weeks}} of the last 4 weeks ({{days}} days, most recently {{list}}). A rest day is an entry without a session with at least one value; you can add it later in the diary. Days before your first session and days with training or activity but no session count as unknown.",
     "gapsShort": "Data missing in {{weeks}} of 4 weeks",
     "spikeUnchecked": "The hint about a high load week is therefore not checked either.",
-    "evenLoad": "The days carry almost the same load or all have no session; then there is no monotony.",
+    "restDays": "Counted as rest days (last 4 weeks): {{list}}",
+    "restCount": "Rest days included: {{n}}",
+    "limits": "Limitations",
+    "evenLoad": "The days vary by less than 5 % of their mean or carry no load; then there is no monotony (KYDON rule).",
     "eyebrow": "Load",
     "title": "Training load and fatigue resistance",
     "intro": "The load from your diary (duration × effort) over days and weeks, and below it, how much performance you retain under fatigue. Everything against yourself, not against others.",
@@ -1978,7 +1981,7 @@
     "weeks": {
       "title": "Twelve weeks",
       "typical": "Typical week (mean of the four weeks before): {{value}} AU",
-      "noTypical": "A typical week needs at least two of the four previous weeks with three entries each.",
+      "noTypical": "A usual week needs at least two of the four preceding weeks, fully recorded.",
       "aria": "Weekly load of the last twelve weeks as bars",
       "thisWeek": "this week",
       "legend": "Faded: week with fewer than three entries. Dash: week without an entry."
@@ -1991,7 +1994,7 @@
       "strain": "Strain",
       "spike": "This week is {{pct}} % above your typical week — more than the {{threshold}} % from which KYDON flags it. A reason to take a look, no statement about risk.",
       "vsTypical": "Against your typical week: {{pct}} %.",
-      "method": "Monotony = mean of daily loads / their spread (from 5 recorded days); strain = weekly load × monotony. The 30 % flag threshold is a KYDON setting, not a limit from the literature."
+      "method": "Monotony = mean of daily loads / their scatter (only when all seven days are known; below 5 % scatter no value, KYDON rule); strain = weekly load × monotony. The hint threshold of 30 % is set by KYDON, not a limit from the literature."
     }
   },
   "durability": {
@@ -7400,6 +7403,7 @@
   },
   "formulaText": {
     "one_rm_kg": {
+      "reference": "Epley (1985); validity limit: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
       "formula": "Load × (1 + repetitions / 30); a single repetition is the load itself. In the training log, repetitions plus RIR count",
       "note": "Scatter grows with the number of repetitions. Reynolds et al. (2006): at most ten repetitions for linear equations. The test input allows at most ten; in the training log, sets of more than ten repetitions plus RIR do not count as a best value. The limit of ten has only been shown for chest press and leg press; the app applies it to other exercises too."
     },
@@ -7428,6 +7432,7 @@
       "note": "The diary needs all seven days with an entry and complete RPE: a missing day is not a rest day; a rest day is an entry without a session. The running analysis uses heart-rate based load and counts days without activity as 0. KYDON rule, not scientifically reviewed: if the days vary by less than 5 % of the mean, there is no value. Standard deviation with n; the source does not specify this. Foster gives no general limits, only individually recognisable ones."
     },
     "acute_chronic_ratio": {
+      "reference": "Criticism: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
       "formula": "Diary: mean of the last 7 days / mean of the last 28 days (coupled), only when all 28 days are known (a rest day is an entry without a session; no entry or a session without RPE is unknown); if the current day is still open, the window ends yesterday. Runs: load of the last 7 days / weekly average of the 28 days before (uncoupled), from 35 days after the first run",
       "note": "Descriptive only, without a corridor and without a traffic light. Impellizzeri et al. (2020): no evidence that steering the ratio prevents injuries; the coupled form produces spurious correlations (Lolli 2019). The two versions in the product are not the same number."
     },
@@ -7436,8 +7441,8 @@
       "note": "The robust scale is standard statistics; |z| > 1 and the window length are set by this app. For HRV the literature recommends log-transformed RMSSD and a rolling 7-day mean instead of the single value (Plews et al. 2012, 2013); a version based on that would be closer to the literature, but it would not be validated either."
     },
     "critical_speed_m_s": {
-      "formula": "Slope of the line distance = CS · time + D′ over at least two maximal runs of 2–15 min each; in the 3-minute test: mean speed of the last 30 s",
-      "note": "Validity: estimation error against the treadmill 0.14 m/s (Galbraith 2014), not a measurement error between test days. On average CS lies about 8 % above MLSS (Nixon et al. 2021) and is not the same. Runs under 2 min or over 15 min do not count, nor do runs recognised as not maximal. From two runs it is an approximation without estimation error. If the result is below 70 % of the pace of the longest run, there is no value (limit set by KYDON, provisional). D′ is the intercept of the same line. Repeatability according to Galbraith: CV 0.4 % (10 runners)."
+      "formula": "Slope of the line distance = CS · time + D′ over at least two maximal runs of 2–15 min each, the most recent per distance, at most 90 days old; in the 3-minute test: mean speed of the last 30 s",
+      "note": "Validity: estimation error against the treadmill 0.14 m/s (Galbraith 2014), not a measurement error between test days. On average CS lies about 8 % above MLSS (Nixon et al. 2021) and is not the same. Runs under 2 min or over 15 min do not count, nor do runs recognised as not maximal. From two runs it is an approximation; the estimation error is not calculated. If the result is below 70 % of the pace of the longest run, there is no value (limit set by KYDON, provisional). D′ is the intercept of the same line. Repeatability according to Galbraith: CV 0.4 % (10 runners)."
     }
   }
 }

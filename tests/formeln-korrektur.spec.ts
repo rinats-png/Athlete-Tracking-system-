@@ -4,7 +4,7 @@ import { formulaFor } from '../src/domain/formulaRegistry'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import { loadSpike, loadSummary } from '../src/domain/load'
-import { acuteChronic, loadGaps } from '../src/domain/diary'
+import { acuteChronic, loadGaps, restDays } from '../src/domain/diary'
 import type { StoredDiaryEntry } from '../src/lib/store/localStore'
 import { readinessContext } from '../src/domain/readinessContext'
 import { criticalSpeed, criticalSpeedIssue, moduleReadout } from '../src/domain/sportModule'
@@ -172,7 +172,66 @@ test('Lücken: fehlende Tage und betroffene Wochen werden gezählt', () => {
   const tage = Array.from({ length: 28 }, (_, n) => new Date(Date.parse(heute) - n * 86_400_000).toISOString().slice(0, 10))
   const eintrag = (day: string) => ({ day, sessions: [] }) as unknown as StoredDiaryEntry
   const eintragMit = (day: string) => ({ day, sessions: [{ durationMin: 60, rpe: 5 }] }) as unknown as StoredDiaryEntry
-  const alle = tage.map((d, n) => (n === 0 ? eintragMit(d) : eintrag(d)))
-  expect(loadGaps(alle, heute)).toEqual({ weeks: 0, days: 0 })
-  expect(loadGaps(alle.filter((_, n) => n !== 3 && n !== 4 && n !== 20), heute)).toEqual({ weeks: 2, days: 3 })
+  // Einheit heute und am ältesten Tag: ab dort zählen Einträge ohne Einheit als Ruhetag.
+  const alle = tage.map((d, n) => (n === 0 || n === 27 ? eintragMit(d) : eintrag(d)))
+  expect(loadGaps(alle, heute)).toMatchObject({ weeks: 0, days: 0 })
+  expect(loadGaps(alle.filter((_, n) => n !== 3 && n !== 4 && n !== 20), heute)).toMatchObject({ weeks: 2, days: 3, missing: [tage[3], tage[4], tage[20]] })
+})
+
+// --- Zweite Nachprüfung ------------------------------------------------------
+
+const HEUTE = '2026-12-22'
+const vorTagen = (n: number) => new Date(Date.parse(HEUTE) - n * 86_400_000).toISOString().slice(0, 10)
+/** n Tage zurück: fünf Einheiten zu 300, zwei Ruhetage je Woche. */
+const woche = (n: number) =>
+  ({ day: vorTagen(n), sessions: n % 7 === 5 || n % 7 === 6 ? [] : [{ durationMin: 60, rpe: 5 }], sleepHours: 7, energy: null, stress: null, soreness: null }) as unknown as StoredDiaryEntry
+const nurSchlaf = (n: number) => ({ ...woche(n), sessions: [] }) as unknown as StoredDiaryEntry
+
+test('N3: ein Check-in am Morgen setzt die Wochenlast nicht «darunter»', () => {
+  const bisGestern = Array.from({ length: 45 }, (_, i) => woche(i + 1))
+  const last = readinessContext([...bisGestern, nurSchlaf(0)], [], HEUTE).components.find((c) => c.key === 'load7')!
+  expect(last.current).toBe(1500)
+  expect(last.status).not.toBe('below')
+})
+
+test('N4: Einträge vor der ersten Einheit sind keine Ruhetage', () => {
+  const tagebuch = [...Array.from({ length: 21 }, (_, i) => nurSchlaf(i + 7)), ...Array.from({ length: 7 }, (_, i) => woche(i))]
+  expect(acuteChronic(tagebuch, HEUTE)).toBeNull()
+})
+
+test('N4: ein Tag mit importierter Aktivität und ohne Einheit ist unbekannt', () => {
+  const tagebuch = Array.from({ length: 40 }, (_, i) => woche(i))
+  expect(acuteChronic(tagebuch, HEUTE)).not.toBeNull()
+  expect(acuteChronic(tagebuch, HEUTE, new Set([vorTagen(5)]))).toBeNull()
+})
+
+test('N5: bei fast gleicher Last nennt die Monotonie nicht «zu wenig Daten»', () => {
+  const gleich = Array.from({ length: 40 }, (_, i) => ({ ...woche(i), sessions: [{ durationMin: 60, rpe: 5 }] }) as unknown as StoredDiaryEntry)
+  const m = loadSummary(gleich, HEUTE).monotony
+  expect(m.value).toBeNull()
+  expect(m.warnings).not.toContain('insufficient_data')
+})
+
+test('N5, N6, M4: Texte nennen keine alten Regeln und die neuen überall', () => {
+  for (const lang of ['de', 'en', 'da', 'es', 'fr', 'nb', 'nl', 'sv']) {
+    const d = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8'))
+    expect(d.load.detail.method, lang).toContain('5 %')
+    expect(d.load.detail.method, lang).not.toMatch(/(^|[^\d])5 (erfassten|recorded)/)
+    expect(d.load.evenLoad, lang).toContain('5 %')
+    expect(d.formulaText.critical_speed_m_s.formula, lang).toContain('90')
+    expect(d.formulaText.one_rm_kg.reference, lang).toContain('Reynolds')
+    expect(d.formulaText.acute_chronic_ratio.reference, lang).toContain('Lolli')
+    if (lang !== 'de') {
+      expect(d.formulaText.one_rm_kg.reference, lang).not.toContain('Gültigkeitsgrenze')
+      expect(d.formulaText.acute_chronic_ratio.reference, lang).not.toContain('Kritik:')
+    }
+  }
+})
+
+test('N4: die als Ruhetag gezählten Tage lassen sich benennen', () => {
+  const tagebuch = Array.from({ length: 40 }, (_, i) => woche(i))
+  const tage = restDays(tagebuch, HEUTE)
+  expect(tage).toContain(vorTagen(5))
+  expect(tage).not.toContain(vorTagen(4))
+  expect(restDays(tagebuch, HEUTE, new Set([vorTagen(5)]))).not.toContain(vorTagen(5))
 })

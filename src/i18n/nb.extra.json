@@ -1959,10 +1959,13 @@
     "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Dagsform er det uvektede snittet av de besvarte spørsmålene — en vekting lot seg ikke begrunne. KYDON utleder verken treningsklarering eller helsevurdering av dette."
   },
   "load": {
-    "gaps": "Det mangler opplysninger i {{weeks}} av de siste 4 ukene (dager uten oppføring eller med økt uten RPE: {{days}}). En hviledag er en oppføring uten økt.",
+    "gaps": "Det mangler opplysninger i {{weeks}} av de siste 4 ukene ({{days}} dager, sist {{list}}). En hviledag er en oppføring uten økt med minst én opplysning; du kan legge den til senere i dagboken. Dager før din første økt og dager med trening eller aktivitet uten økt regnes som ukjente.",
     "gapsShort": "Opplysninger mangler i {{weeks}} av 4 uker",
     "spikeUnchecked": "Hintet om en høy belastningsuke blir derfor heller ikke kontrollert.",
-    "evenLoad": "Dagene er nesten likt belastet eller alle uten økt; da finnes det ingen monotoni.",
+    "restDays": "Regnet som hviledager (siste 4 uker): {{list}}",
+    "restCount": "Medregnede hviledager: {{n}}",
+    "limits": "Begrensninger",
+    "evenLoad": "Dagene varierer med mindre enn 5 % av gjennomsnittet eller har ingen belastning; da finnes det ingen monotoni (KYDON-regel).",
     "eyebrow": "Belastning",
     "title": "Treningsbelastning og tretthetsresistens",
     "intro": "Belastningen fra dagboken din (varighet × anstrengelse) over dager og uker, og under det hvor mye prestasjon du beholder under tretthet. Alt mot deg selv, ikke mot andre.",
@@ -1978,7 +1981,7 @@
     "weeks": {
       "title": "Tolv uker",
       "typical": "Vanlig uke (snitt av de fire ukene før): {{value}} AU",
-      "noTypical": "En vanlig uke krever minst to av de fire foregående ukene med tre oppføringer hver.",
+      "noTypical": "En vanlig uke krever minst to av de fire foregående ukene, fullstendig registrert.",
       "aria": "Ukebelastning de siste tolv ukene som søyler",
       "thisWeek": "denne uken",
       "legend": "Blek: uke med færre enn tre oppføringer. Strek: uke uten oppføring."
@@ -1991,7 +1994,7 @@
       "strain": "Strain",
       "spike": "Denne uken ligger {{pct}} % over din vanlige uke — mer enn de {{threshold}} % der KYDON gir en merknad. En anledning til å se nærmere, ingen uttalelse om risiko.",
       "vsTypical": "Mot din vanlige uke: {{pct}} %.",
-      "method": "Monotoni = snittet av dagsbelastningene / deres spredning (fra 5 registrerte dager); strain = ukebelastning × monotoni. Merknadsterskelen på 30 % er en fastsettelse fra KYDON, ingen grenseverdi fra litteraturen."
+      "method": "Monotoni = gjennomsnitt av dagsbelastningene / spredningen (bare når alle sju dager er kjent; under 5 % spredning ingen verdi, KYDON-regel); strain = ukesbelastning × monotoni. Terskelen på 30 % er satt av KYDON, ikke en grense fra litteraturen."
     }
   },
   "durability": {
@@ -7400,6 +7403,7 @@
   },
   "formulaText": {
     "one_rm_kg": {
+      "reference": "Epley (1985); gyldighetsgrense: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
       "formula": "Belastning × (1 + repetisjoner / 30); én repetisjon er selve belastningen. I treningsloggen teller repetisjoner pluss RIR",
       "note": "Spredningen øker med antall repetisjoner. Reynolds et al. (2006): høyst ti repetisjoner for lineære ligninger. Testinntastingen tillater høyst ti; i treningsloggen teller ikke sett over ti repetisjoner pluss RIR som bestenotering. Grensen på ti er bare vist for brystpress og beinpress; appen bruker den også på andre øvelser."
     },
@@ -7428,6 +7432,7 @@
       "note": "Dagboken krever alle sju dager med oppføring og fullstendig RPE: en manglende dag er ikke en hviledag, en hviledag er en oppføring uten økt. Løpsanalysen bruker pulsbasert belastning og teller dager uten aktivitet som 0. KYDON-regel, ikke vitenskapelig vurdert: varierer dagene med mindre enn 5 % av gjennomsnittet, finnes det ingen verdi. Standardavvik med n; kilden fastsetter ikke dette. Foster oppgir ingen generelle grenser, bare individuelt gjenkjennelige."
     },
     "acute_chronic_ratio": {
+      "reference": "Kritikk: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
       "formula": "Dagbok: gjennomsnitt av de siste 7 dagene / gjennomsnitt av de siste 28 dagene (koblet), bare når alle 28 dager er kjent (en hviledag er en oppføring uten økt; ingen oppføring eller en økt uten RPE er ukjent); er dagen i dag fortsatt åpen, slutter vinduet i går. Løp: belastningen de siste 7 dagene / ukesnittet for de 28 dagene før (frakoblet), fra 35 dager etter første løp",
       "note": "Bare beskrivende, uten korridor og uten trafikklys. Impellizzeri et al. (2020): ingen belegg for at styring av forholdstallet forebygger skader; den koblede formen gir skinnkorrelasjoner (Lolli 2019). De to utgavene i produktet er ikke samme tall."
     },
@@ -7436,8 +7441,8 @@
       "note": "Den robuste skalaen er statistisk standard; |z| > 1 og vinduslengden er satt av denne appen. For HRV anbefaler litteraturen logaritmert RMSSD og et glidende 7-dagers gjennomsnitt i stedet for enkeltverdien (Plews et al. 2012, 2013); en utgave etter det ville ligge nærmere litteraturen, men heller ikke være validert."
     },
     "critical_speed_m_s": {
-      "formula": "Stigningen til linjen distanse = CS · tid + D′ over minst to maksimale løp på 2–15 min hver; i 3-minutterstesten: gjennomsnittsfarten de siste 30 s",
-      "note": "Gyldighet: estimeringsfeil mot tredemøllen 0,14 m/s (Galbraith 2014), ikke en målefeil mellom testdager. CS ligger i snitt rundt 8 % over MLSS (Nixon et al. 2021) og er ikke det samme. Løp under 2 min eller over 15 min teller ikke, og heller ikke løp som vurderes som ikke maksimale. Ut fra to løp er det en tilnærming uten estimeringsfeil. Ligger resultatet under 70 % av farten i det lengste løpet, finnes det ingen verdi (grense satt av KYDON, foreløpig). D′ er skjæringspunktet for samme linje. Gjentakbarhet ifølge Galbraith: CV 0,4 % (10 løpere)."
+      "formula": "Stigningen til linjen distanse = CS · tid + D′ over minst to maksimale løp på 2–15 min hver, den nyeste per distanse, høyst 90 dager gammel; i 3-minutterstesten: gjennomsnittsfarten de siste 30 s",
+      "note": "Gyldighet: estimeringsfeil mot tredemøllen 0,14 m/s (Galbraith 2014), ikke en målefeil mellom testdager. CS ligger i snitt rundt 8 % over MLSS (Nixon et al. 2021) og er ikke det samme. Løp under 2 min eller over 15 min teller ikke, og heller ikke løp som vurderes som ikke maksimale. Ut fra to løp er det en tilnærming; estimeringsfeilen er ikke beregnet. Ligger resultatet under 70 % av farten i det lengste løpet, finnes det ingen verdi (grense satt av KYDON, foreløpig). D′ er skjæringspunktet for samme linje. Gjentakbarhet ifølge Galbraith: CV 0,4 % (10 løpere)."
     }
   }
 }

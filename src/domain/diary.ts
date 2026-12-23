@@ -142,6 +142,28 @@ export function knownDayLoad(entry: StoredDiaryEntry | null | undefined): number
 }
 
 /**
+ * Einträge, aus denen Last gelesen werden darf. Ohne Einheit ist ein Eintrag
+ * nur dann ein Ruhetag, wenn er nach der ersten Einheit liegt (wer erst nur
+ * den Schlaf führte, hat nicht geruht) und an dem Tag weder eine Aktivität
+ * noch ein Training vorliegt (`busy`). Sonst ist der Tag unbekannt.
+ */
+export function loadDiary(entries: StoredDiaryEntry[], busy: ReadonlySet<string> = new Set()): StoredDiaryEntry[] {
+  const first = entries.reduce<string | null>((m, e) => (e.sessions.length > 0 && (m == null || e.day < m) ? e.day : m), null)
+  return entries.filter((e) => e.sessions.length > 0 || (first != null && e.day > first && !busy.has(e.day)))
+}
+
+/** Tage mit importierter Aktivität oder erfasstem Training. */
+export function busyDays(...lists: (readonly { day: string }[] | undefined)[]): Set<string> {
+  return new Set(lists.flatMap((l) => (l ?? []).map((x) => x.day)))
+}
+
+/** Ruhetage der letzten vier Wochen, die in die Lastwerte eingehen. */
+export function restDays(entries: StoredDiaryEntry[], today: string, busy?: ReadonlySet<string>): string[] {
+  const trusted = loadDiary(entries, busy)
+  return window(trusted, closedEnd(trusted, today), 28).flatMap(({ day, entry }) => (entry && entry.sessions.length === 0 ? [day] : []))
+}
+
+/**
  * Letzter abgeschlossene Tag: ohne Eintrag oder ohne Einheit ist der laufende
  * Tag noch offen (ein Check-in am Morgen sagt nichts über den Nachmittag).
  */
@@ -170,14 +192,18 @@ export function weekLoad(entries: StoredDiaryEntry[], endDay: string): number | 
 }
 
 /**
- * Was dem Lastvergleich der letzten vier Wochen fehlt: Tage ohne Eintrag oder
- * mit Einheit ohne RPE, und in wie vielen der Wochen sie liegen. Damit an der
- * Stelle eines Werts steht, warum er fehlt.
+ * Was dem Lastvergleich der letzten vier Wochen fehlt: unbekannte Tage, in
+ * wie vielen der Wochen sie liegen und welche es sind (jüngste zuerst). Damit
+ * an der Stelle eines Werts steht, warum er fehlt.
  */
-export function loadGaps(entries: StoredDiaryEntry[], today: string): { weeks: number; days: number } {
-  const end = closedEnd(entries, today)
-  const missing = [0, 1, 2, 3].map((k) => window(entries, shiftDay(end, -7 * k), 7).filter(({ entry }) => knownDayLoad(entry) == null).length)
-  return { weeks: missing.filter((n) => n > 0).length, days: missing.reduce((a, b) => a + b, 0) }
+export function loadGaps(entries: StoredDiaryEntry[], today: string, busy?: ReadonlySet<string>): { weeks: number; days: number; missing: string[] } {
+  const trusted = loadDiary(entries, busy)
+  const end = closedEnd(trusted, today)
+  const perWeek = [0, 1, 2, 3].map((k) =>
+    window(trusted, shiftDay(end, -7 * k), 7).flatMap(({ day, entry }) => (knownDayLoad(entry) == null ? [day] : [])),
+  )
+  const missing = perWeek.flat().sort().reverse()
+  return { weeks: perWeek.filter((w) => w.length > 0).length, days: missing.length, missing }
 }
 
 /**
@@ -192,7 +218,8 @@ export function loadGaps(entries: StoredDiaryEntry[], today: string): { weeks: n
  */
 export const CHRONIC_DAYS = 28
 export const ACUTE_DAYS = 7
-export function acuteChronic(entries: StoredDiaryEntry[], endDay: string): number | null {
+export function acuteChronic(all: StoredDiaryEntry[], endDay: string, busy?: ReadonlySet<string>): number | null {
+  const entries = loadDiary(all, busy)
   const end = closedEnd(entries, endDay)
   const chronic = fullLoadMean(entries, end, CHRONIC_DAYS)
   if (chronic == null || chronic <= 0) return null

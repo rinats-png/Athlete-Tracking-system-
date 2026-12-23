@@ -23,6 +23,8 @@ import { shownNote } from '@/domain/activeWorkout'
 import {
   acuteChronic,
   loadGaps,
+  busyDays,
+  restDays,
   completeness,
   dayLoad,
   entryOn,
@@ -70,7 +72,7 @@ function shift(day: string, delta: number): string {
 export function DiaryScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { diary, saveDiaryEntry, diaryFields, setDiaryFields, role } = useAppData()
+  const { diary, activities, workouts, saveDiaryEntry, diaryFields, setDiaryFields, role } = useAppData()
   const billing = useBilling()
   const today = localDay()
   const [day, setDay] = useState(today)
@@ -134,8 +136,10 @@ export function DiaryScreen() {
   const sleep7 = rollingMean(diary, 'sleepHours', today, 7)
   const load7 = loadSum(diary, today, 7)
   const trend = weightTrend(diary, today)
-  const ratio = acuteChronic(diary, today)
-  const gaps = loadGaps(diary, today)
+  const busy = busyDays(activities, workouts)
+  const ratio = acuteChronic(diary, today, busy)
+  const gaps = loadGaps(diary, today, busy)
+  const rest = restDays(diary, today, busy).length
   const full = completeness(diary, today, 14)
 
   return (
@@ -487,7 +491,7 @@ export function DiaryScreen() {
             meta={
               ratio == null
                 ? gaps.days > 0 ? t('load.gapsShort', gaps) : t('diary.stats.ratioNeeds')
-                : t('diary.stats.ratio', { ratio: formatNumber(ratio, locale, 2) })
+                : `${t('diary.stats.ratio', { ratio: formatNumber(ratio, locale, 2) })}${rest > 0 ? ` · ${t('load.restCount', { n: rest })}` : ''}`
             }
           />
         </div>

@@ -1,5 +1,5 @@
 import type { StoredDiaryEntry } from '@/lib/store/localStore'
-import { closedEnd, dayLoad, knownDayLoad, localDay, toDay, weekLoad } from '@/domain/diary'
+import { closedEnd, dayLoad, knownDayLoad, loadDiary, localDay, toDay, weekLoad } from '@/domain/diary'
 import { monotonyFrom } from '@/domain/monotony'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 
@@ -69,7 +69,7 @@ function sumWindow(byDay: Map<string, StoredDiaryEntry>, end: string, days: numb
   return { load, daysWithEntry }
 }
 
-export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay()): LoadSummary {
+export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(), busy?: ReadonlySet<string>): LoadSummary {
   const byDay = new Map(diary.map((e) => [e.day, e]))
   const period = (days: number) => ({ from: shift(today, -(days - 1)), to: today })
 
@@ -89,9 +89,12 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
   }
 
   // Vergleiche nur zwischen ganz bekannten Wochen, bis zum letzten abgeschlossenen Tag.
-  const end = closedEnd(diary, today)
-  const week = weekLoad(diary, end)
-  const before = [1, 2, 3, 4].map((k) => weekLoad(diary, shift(end, -7 * k)))
+  // Summen oben lesen das ganze Tagebuch, Vergleiche nur die belastbaren Einträge.
+  const trusted = loadDiary(diary, busy)
+  const trustedByDay = new Map(trusted.map((e) => [e.day, e]))
+  const end = closedEnd(trusted, today)
+  const week = weekLoad(trusted, end)
+  const before = [1, 2, 3, 4].map((k) => weekLoad(trusted, shift(end, -7 * k)))
   const changeValue = week != null && before[0] != null && before[0] > 0 ? ((week - before[0]) / before[0]) * 100 : null
   const weeklyChangePct = buildMetric(
     { key: 'load_weekly_change_pct', algorithm: LOAD_ALGORITHM, algorithmVersion: LOAD_VERSION, unit: '%', minSample: 3, targetSample: 6 },
@@ -110,7 +113,7 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
   // Fehlt ein Tag, gibt es keinen Wert.
   const dayLoads: number[] = []
   for (let i = 0; i < 7; i++) {
-    const known = knownDayLoad(byDay.get(shift(end, -i)))
+    const known = knownDayLoad(trustedByDay.get(shift(end, -i)))
     if (known != null) dayLoads.push(known)
   }
   let monotonyValue: number | null = null

@@ -14,8 +14,9 @@ Wochenlast in der Bereitschaft erscheinen nur noch, wenn jeder Tag des
 Zeitraums bekannt ist (ein Ruhetag ist ein Eintrag ohne Einheit). Wer nur
 Trainingstage einträgt, sieht diese Werte und den Hinweis auf eine hohe Woche
 nicht mehr; an ihrer Stelle steht, was fehlt. Eine eigene Ein-Tipp-Eingabe
-«Ruhetag» gibt es im Tagebuch nicht (ein Check-in ohne Einheit zählt als
-Ruhetag). Offen: ob sie gebaut wird.
+«Ruhetag» gibt es im Tagebuch nicht (ein Check-in ohne Einheit nach der
+ersten Einheit zählt als Ruhetag, ausser an Tagen mit Training oder Aktivität).
+Offen: ob ein eigenes Feld gebaut wird (braucht eine Migration).
 
 ## Stand 22.12. — Formelbefunde (zehn Nummern)
 

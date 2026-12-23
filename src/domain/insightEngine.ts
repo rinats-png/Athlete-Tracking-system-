@@ -4,6 +4,7 @@ import { overdueDecisions } from '@/domain/cockpit'
 import { assessQuality } from '@/domain/dataQuality'
 import { completeness, localDay, toDay } from '@/domain/diary'
 import { recommendations, type Recommendation } from '@/domain/insights'
+import { busyDays } from '@/domain/diary'
 import { loadSpike, loadSummary } from '@/domain/load'
 import { DURABILITY_RULES } from '@/domain/durability'
 import { RACE_SIM_RULES } from '@/domain/raceSim'
@@ -95,6 +96,8 @@ export interface InsightContext {
   profile: { sex: string | null; birthDate: string | null }
   diary: StoredDiaryEntry[]
   workouts: StoredWorkout[]
+  /** Importierte Aktivitäten: ein Tag damit und ohne Einheit ist kein Ruhetag. */
+  activities?: readonly { day: string }[]
   decisions: StoredDecision[]
   observations: StoredObservation[]
   meals: StoredMeal[]
@@ -340,7 +343,7 @@ const loadSpikeReview: InsightRule = {
   cooldownDays: 7,
   requires: 'loadMonitoring',
   evaluate: (ctx) => {
-    const summary = loadSummary(ctx.diary, ctx.today)
+    const summary = loadSummary(ctx.diary, ctx.today, busyDays(ctx.activities, ctx.workouts))
     const spike = loadSpike(summary)
     if (!spike.spike) return []
     const week = summary.weeks[summary.weeks.length - 1]
@@ -372,9 +375,9 @@ const loadPlusRecovery: InsightRule = {
   cooldownDays: 7,
   requires: 'loadMonitoring',
   evaluate: (ctx) => {
-    const spike = loadSpike(loadSummary(ctx.diary, ctx.today))
+    const spike = loadSpike(loadSummary(ctx.diary, ctx.today, busyDays(ctx.activities, ctx.workouts)))
     if (!spike.spike) return []
-    const context = readinessContext(ctx.diary, ctx.observations, ctx.today)
+    const context = readinessContext(ctx.diary, ctx.observations, ctx.today, busyDays(ctx.activities, ctx.workouts))
     if (context.markers < 2) return []
     return [
       {

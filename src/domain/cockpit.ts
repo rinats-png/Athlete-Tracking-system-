@@ -1,5 +1,5 @@
 import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
-import { acuteChronic, completeness, dayLoad, loadGaps, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
+import { acuteChronic, completeness, dayLoad, loadGaps, restDays, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
 import { bestE1rmInWorkout } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 
@@ -147,7 +147,7 @@ export function cockpitSignals(
 }
 
 /** Beschreibende Kennzahlen für den Kopf des Cockpits — Ø7 gegen Ø28. */
-export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay()) {
+export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay(), busy?: ReadonlySet<string>) {
   const pair = (field: 'sleepHours' | 'energy' | 'weightKg') => ({
     recent: rollingMean(diary, field, today, RECENT_DAYS),
     base: rollingMean(diary, field, today, BASELINE_DAYS),
@@ -159,8 +159,9 @@ export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay()) {
     energy: pair('energy'),
     weight: pair('weightKg'),
     load: { recent: load7, baseWeekly: load28 / 4 },
-    ratio: acuteChronic(diary, today),
-    loadGaps: loadGaps(diary, today),
+    ratio: acuteChronic(diary, today, busy),
+    loadGaps: loadGaps(diary, today, busy),
+    restDays: restDays(diary, today, busy).length,
     completeness: completeness(diary, today, 14),
   }
 }

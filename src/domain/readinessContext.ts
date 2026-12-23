@@ -1,5 +1,5 @@
 import type { StoredDiaryEntry, StoredObservation } from '@/lib/store/localStore'
-import { localDay, toDay, weekLoad } from '@/domain/diary'
+import { closedEnd, loadDiary, localDay, toDay, weekLoad } from '@/domain/diary'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 
 /**
@@ -155,19 +155,22 @@ function observationSeries(observations: StoredObservation[], key: string): Poin
  * Belastung der letzten sieben Tage, und als Bezug die Wochenlasten der vier
  * Wochen davor. Gegen den Median dieser Wochen — nicht gegen einen Quotienten.
  */
-function loadComponent(diary: StoredDiaryEntry[], today: string): { current: number | null; baseline: number[] } {
-  if (diary.length === 0) return { current: null, baseline: [] }
+function loadComponent(all: StoredDiaryEntry[], today: string, busy?: ReadonlySet<string>): { current: number | null; currentDay: string; baseline: number[] } {
+  const diary = loadDiary(all, busy)
+  // Ein offener Tag zählt nicht: ein Check-in am Morgen senkt die Woche nicht.
+  const end = closedEnd(diary, today)
+  if (diary.length === 0) return { current: null, currentDay: end, baseline: [] }
   const weekSum = (end: string) => weekLoad(diary, end)
-  const current = weekSum(today)
+  const current = weekSum(end)
   const baseline: number[] = []
   // Nicht überlappende Wochen: 7–13, 14–20 … Tage zurück. Für die Bandbreite
   // reichen vier Wochen nicht (MIN_BASELINE_POINTS) — deshalb gleitend über
   // die Tage 7 bis 34 zurück, je ein Wochenwert pro Tag.
   for (let back = 7; back < 7 + BASELINE_DAYS; back++) {
-    const w = weekSum(shift(today, -back))
+    const w = weekSum(shift(end, -back))
     if (w != null) baseline.push(w)
   }
-  return { current, baseline }
+  return { current, currentDay: end, baseline }
 }
 
 function assess(spec: ComponentSpec, series: Point[], today: string): ReadinessComponent {
@@ -213,11 +216,12 @@ export function readinessContext(
   diary: StoredDiaryEntry[],
   observations: StoredObservation[],
   today: string = localDay(),
+  busy?: ReadonlySet<string>,
 ): ReadinessContext {
   const components = COMPONENTS.map((spec) => {
     if (spec.key === 'load7') {
-      const { current, baseline } = loadComponent(diary, today)
-      return evaluate(spec, current, current == null ? null : today, baseline)
+      const { current, currentDay, baseline } = loadComponent(diary, today, busy)
+      return evaluate(spec, current, current == null ? null : currentDay, baseline)
     }
     if (spec.key === 'hrv') return assess(spec, observationSeries(observations, HRV_OBSERVATION), today)
     if (spec.key === 'restingHr') return assess(spec, observationSeries(observations, RESTING_HR_OBSERVATION), today)

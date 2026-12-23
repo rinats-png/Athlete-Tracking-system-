@@ -1959,10 +1959,13 @@
     "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Gereedheid is het ongewogen gemiddelde van de beantwoorde vragen — een weging was niet te verantwoorden. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af."
   },
   "load": {
-    "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens (dagen zonder invoer of met een training zonder RPE: {{days}}). Een rustdag is een invoer zonder training.",
+    "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens ({{days}} dagen, laatst {{list}}). Een rustdag is een invoer zonder training met minstens één gegeven; je kunt hem later in het dagboek toevoegen. Dagen vóór je eerste training en dagen met training of activiteit zonder invoer van een training gelden als onbekend.",
     "gapsShort": "Gegevens ontbreken in {{weeks}} van 4 weken",
     "spikeUnchecked": "De hint over een zware week wordt daarom ook niet gecontroleerd.",
-    "evenLoad": "De dagen zijn bijna even zwaar belast of allemaal zonder training; dan is er geen monotonie.",
+    "restDays": "Als rustdag geteld (laatste 4 weken): {{list}}",
+    "restCount": "Meegerekende rustdagen: {{n}}",
+    "limits": "Beperkingen",
+    "evenLoad": "De dagen variëren minder dan 5 % van hun gemiddelde of hebben geen belasting; dan is er geen monotonie (KYDON-regel).",
     "eyebrow": "Belasting",
     "title": "Trainingsbelasting en vermoeidheidsresistentie",
     "intro": "De belasting uit je dagboek (duur × inspanning) over dagen en weken, daaronder hoeveel prestatie je onder vermoeidheid overhoudt. Alles ten opzichte van jezelf, niet van anderen.",
@@ -1978,7 +1981,7 @@
     "weeks": {
       "title": "Twaalf weken",
       "typical": "Gebruikelijke week (gemiddelde van de vier weken daarvoor): {{value}} AU",
-      "noTypical": "Voor een gebruikelijke week zijn minstens twee van de vier voorgaande weken met elk drie invoeren nodig.",
+      "noTypical": "Voor een gebruikelijke week zijn minstens twee van de vier weken ervoor nodig, volledig ingevuld.",
       "aria": "Weekbelasting van de laatste twaalf weken als balken",
       "thisWeek": "deze week",
       "legend": "Vaag: week met minder dan drie invoeren. Streepje: week zonder invoer."
@@ -1991,7 +1994,7 @@
       "strain": "Strain",
       "spike": "Deze week ligt {{pct}} % boven je gebruikelijke week — meer dan de {{threshold}} % vanaf waar KYDON erop wijst. Een aanleiding om te kijken, geen uitspraak over risico.",
       "vsTypical": "T.o.v. je gebruikelijke week: {{pct}} %.",
-      "method": "Monotonie = gemiddelde van de dagbelastingen / hun spreiding (vanaf 5 vastgelegde dagen); strain = weekbelasting × monotonie. De signaaldrempel van 30 % is een keuze van KYDON, geen grenswaarde uit de literatuur."
+      "method": "Monotonie = gemiddelde van de dagbelastingen / de spreiding (alleen als alle zeven dagen bekend zijn; onder 5 % spreiding geen waarde, KYDON-regel); strain = weekbelasting × monotonie. De drempel van 30 % is door KYDON vastgesteld, geen grens uit de literatuur."
     }
   },
   "durability": {
@@ -7400,6 +7403,7 @@
   },
   "formulaText": {
     "one_rm_kg": {
+      "reference": "Epley (1985); geldigheidsgrens: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
       "formula": "Last × (1 + herhalingen / 30); één herhaling is de last zelf. In het trainingslog tellen herhalingen plus RIR",
       "note": "De spreiding neemt toe met het aantal herhalingen. Reynolds et al. (2006): hoogstens tien herhalingen voor lineaire vergelijkingen. De testinvoer staat hoogstens tien toe; in het trainingslog tellen sets van meer dan tien herhalingen plus RIR niet als beste waarde. De grens van tien is alleen voor borstpers en beenpers aangetoond; de app past haar ook op andere oefeningen toe."
     },
@@ -7428,6 +7432,7 @@
       "note": "Het dagboek vraagt alle zeven dagen met invoer en volledige RPE: een ontbrekende dag is geen rustdag, een rustdag is een invoer zonder training. De loopanalyse gebruikt de op hartslag gebaseerde belasting en telt dagen zonder activiteit als 0. KYDON-regel, niet wetenschappelijk getoetst: variëren de dagen minder dan 5 % van het gemiddelde, dan is er geen waarde. Standaarddeviatie met n; de bron legt dat niet vast. Foster noemt geen algemene grenzen, alleen individueel herkenbare."
     },
     "acute_chronic_ratio": {
+      "reference": "Kritiek: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
       "formula": "Dagboek: gemiddelde van de laatste 7 dagen / gemiddelde van de laatste 28 dagen (gekoppeld), alleen als alle 28 dagen bekend zijn (een rustdag is een invoer zonder training; geen invoer of een training zonder RPE is onbekend); is de huidige dag nog open, dan eindigt het venster gisteren. Lopen: belasting van de laatste 7 dagen / weekgemiddelde van de 28 dagen ervoor (ontkoppeld), vanaf 35 dagen na de eerste loop",
       "note": "Alleen beschrijvend, zonder bandbreedte en zonder stoplicht. Impellizzeri et al. (2020): geen bewijs dat sturen op het quotiënt blessures voorkomt; de gekoppelde vorm levert schijncorrelaties op (Lolli 2019). De twee versies in het product zijn niet hetzelfde getal."
     },
@@ -7436,8 +7441,8 @@
       "note": "De robuuste maat is statistische standaard; |z| > 1 en de vensterlengte zijn vaststellingen van deze app. Voor HRV raadt de literatuur het gelogaritmeerde RMSSD en een voortschrijdend 7-daags gemiddelde aan in plaats van de losse waarde (Plews et al. 2012, 2013); een versie daarnaar zou dichter bij de literatuur liggen, maar evenmin gevalideerd zijn."
     },
     "critical_speed_m_s": {
-      "formula": "Helling van de lijn afstand = CS · tijd + D′ over minstens twee maximale lopen van elk 2–15 min; in de 3-minutentest: gemiddelde snelheid van de laatste 30 s",
-      "note": "Geldigheid: schattingsfout tegenover de loopband 0,14 m/s (Galbraith 2014), geen meetfout tussen testdagen. CS ligt gemiddeld ongeveer 8 % boven MLSS (Nixon et al. 2021) en is niet hetzelfde. Lopen onder 2 min of boven 15 min tellen niet, evenmin als niet maximaal herkende lopen. Uit twee lopen is het een benadering zonder schattingsfout. Ligt het resultaat onder 70 % van het tempo van de langste loop, dan is er geen waarde (grens door KYDON vastgesteld, voorlopig). D′ is het snijpunt van dezelfde lijn. Herhaalbaarheid volgens Galbraith: CV 0,4 % (10 lopers)."
+      "formula": "Helling van de lijn afstand = CS · tijd + D′ over minstens twee maximale lopen van elk 2–15 min, de recentste per afstand, hoogstens 90 dagen oud; in de 3-minutentest: gemiddelde snelheid van de laatste 30 s",
+      "note": "Geldigheid: schattingsfout tegenover de loopband 0,14 m/s (Galbraith 2014), geen meetfout tussen testdagen. CS ligt gemiddeld ongeveer 8 % boven MLSS (Nixon et al. 2021) en is niet hetzelfde. Lopen onder 2 min of boven 15 min tellen niet, evenmin als niet maximaal herkende lopen. Uit twee lopen is het een benadering; de schattingsfout is niet berekend. Ligt het resultaat onder 70 % van het tempo van de langste loop, dan is er geen waarde (grens door KYDON vastgesteld, voorlopig). D′ is het snijpunt van dezelfde lijn. Herhaalbaarheid volgens Galbraith: CV 0,4 % (10 lopers)."
     }
   }
 }

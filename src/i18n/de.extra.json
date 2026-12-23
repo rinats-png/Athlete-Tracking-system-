@@ -1959,10 +1959,13 @@
     "disclaimer": "Alle Angaben sind Selbsteinschätzungen an einem Tag, keine Messwerte. Die Bereitschaft ist das ungewichtete Mittel der beantworteten Fragen — eine Gewichtung liesse sich nicht begründen. KYDON leitet daraus keine Trainingsfreigabe und keine gesundheitliche Bewertung ab."
   },
   "load": {
-    "gaps": "In {{weeks}} der letzten 4 Wochen fehlen Angaben ({{days}} Tage ohne Eintrag oder mit Einheit ohne RPE). Ein Ruhetag ist ein Eintrag ohne Einheit.",
+    "gaps": "In {{weeks}} der letzten 4 Wochen fehlen Angaben ({{days}} Tage, zuletzt {{list}}). Ein Ruhetag ist ein Eintrag ohne Einheit mit mindestens einer Angabe; du kannst ihn im Tagebuch nachtragen. Tage vor deiner ersten Einheit und Tage mit Training oder Aktivität ohne Einheit gelten als unbekannt.",
     "gapsShort": "In {{weeks}} von 4 Wochen fehlen Angaben",
     "spikeUnchecked": "Auch der Hinweis auf eine hohe Belastungswoche wird deshalb nicht geprüft.",
-    "evenLoad": "Die Tage sind fast gleich belastet oder alle ohne Einheit; dann gibt es keine Monotonie.",
+    "restDays": "Als Ruhetag gezählt (letzte 4 Wochen): {{list}}",
+    "restCount": "Ruhetage eingerechnet: {{n}}",
+    "limits": "Einschränkungen",
+    "evenLoad": "Die Tage streuen um weniger als 5 % ihres Mittels oder haben keine Last; dann gibt es keine Monotonie (Regel von KYDON).",
     "eyebrow": "Belastung",
     "title": "Trainingslast und Ermüdungsresistenz",
     "intro": "Die Last aus deinem Tagebuch (Dauer × Anstrengung) über Tage und Wochen, darunter, wie viel Leistung dir unter Ermüdung bleibt. Alles gegen dich selbst, nicht gegen andere.",
@@ -1978,7 +1981,7 @@
     "weeks": {
       "title": "Zwölf Wochen",
       "typical": "Übliche Woche (Mittel der vier Wochen davor): {{value}} AU",
-      "noTypical": "Für eine übliche Woche braucht es mindestens zwei der vier Vorwochen mit je drei Einträgen.",
+      "noTypical": "Für eine übliche Woche braucht es mindestens zwei der vier Vorwochen, vollständig erfasst.",
       "aria": "Wochenlast der letzten zwölf Wochen als Balken",
       "thisWeek": "diese Woche",
       "legend": "Blass: Woche mit weniger als drei Einträgen. Strich: Woche ohne Eintrag."
@@ -1991,7 +1994,7 @@
       "strain": "Strain",
       "spike": "Diese Woche liegt {{pct}} % über deiner üblichen Woche — mehr als die {{threshold}} %, ab denen KYDON darauf hinweist. Ein Anlass hinzuschauen, keine Aussage über Risiko.",
       "vsTypical": "Gegen deine übliche Woche: {{pct}} %.",
-      "method": "Monotonie = Mittel der Tageslasten / deren Streuung (ab 5 erfassten Tagen); Strain = Wochenlast × Monotonie. Die Hinweisschwelle von 30 % ist eine Festlegung von KYDON, kein Grenzwert aus der Literatur."
+      "method": "Monotonie = Mittel der Tageslasten / deren Streuung (nur wenn alle sieben Tage bekannt sind; unter 5 % Streuung kein Wert, Regel von KYDON); Strain = Wochenlast × Monotonie. Die Hinweisschwelle von 30 % ist eine Festlegung von KYDON, kein Grenzwert aus der Literatur."
     }
   },
   "durability": {
@@ -7400,6 +7403,7 @@
   },
   "formulaText": {
     "one_rm_kg": {
+      "reference": "Epley (1985); Gültigkeitsgrenze: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
       "formula": "Last × (1 + Wiederholungen / 30); eine Wiederholung ist die Last selbst. Im Trainingslog zählen Wiederholungen plus RIR",
       "note": "Streuung wächst mit der Wiederholungszahl. Reynolds et al. (2006): für lineare Gleichungen höchstens zehn Wiederholungen. Die Testeingabe erlaubt höchstens zehn; im Trainingslog zählen Sätze über zehn Wiederholungen plus RIR nicht als Bestwert. Die Grenze von zehn ist nur an Brust- und Beinpresse gezeigt, die App wendet sie auch auf andere Übungen an."
     },
@@ -7428,6 +7432,7 @@
       "note": "Im Tagebuch braucht es alle sieben Tage mit Eintrag und vollständigem RPE: ein fehlender Tag ist kein Ruhetag, ein Ruhetag ist ein Eintrag ohne Einheit. Die Lauf-Auswertung nutzt die pulsbasierte Last und zählt Tage ohne Aktivität als 0. KYDON-Regel, nicht wissenschaftlich geprüft: streuen die Tage um weniger als 5 % des Mittels, gibt es keinen Wert. Standardabweichung durch n; die Quelle legt das nicht fest. Foster nennt keine allgemeinen Grenzwerte, nur individuell erkennbare."
     },
     "acute_chronic_ratio": {
+      "reference": "Kritik: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
       "formula": "Tagebuch: Mittel der letzten 7 Tage / Mittel der letzten 28 Tage (gekoppelt), nur wenn alle 28 Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag oder eine Einheit ohne RPE ist unbekannt); ist der laufende Tag noch offen, endet das Fenster gestern. Läufe: Last der letzten 7 Tage / Wochenschnitt der 28 Tage davor (entkoppelt), ab 35 Tagen seit dem ersten Lauf",
       "note": "Nur beschreibend, ohne Korridor und ohne Ampel. Impellizzeri et al. (2020): kein Beleg, dass das Steuern des Quotienten Verletzungen verhindert; die gekoppelte Form erzeugt Scheinkorrelationen (Lolli 2019). Die beiden Fassungen im Produkt sind nicht dieselbe Zahl."
     },
@@ -7436,8 +7441,8 @@
       "note": "Der robuste Massstab ist Statistik-Standard, |z| > 1 und die Fensterlänge sind Festlegungen dieser App. Für die HRV empfiehlt die Literatur das logarithmierte RMSSD und ein gleitendes 7-Tage-Mittel statt des Einzelwerts (Plews et al. 2012, 2013); eine Fassung danach läge näher an der Literatur, auch sie wäre nicht validiert."
     },
     "critical_speed_m_s": {
-      "formula": "Steigung der Geraden Strecke = CS · Zeit + D′ über mindestens zwei maximale Läufe von je 2–15 min; im 3-Minuten-Test: mittlere Geschwindigkeit der letzten 30 s",
-      "note": "Gültigkeit: Schätzfehler gegen das Laufband 0,14 m/s (Galbraith 2014), kein Messfehler zwischen Testtagen. CS liegt im Mittel rund 8 % über dem MLSS (Nixon et al. 2021) und ist nicht dasselbe. Läufe unter 2 min oder über 15 min zählen nicht, ebenso als nicht maximal erkannte. Aus zwei Läufen ist es eine Näherung ohne Schätzfehler. Liegt das Ergebnis unter 70 % des Tempos im längsten Lauf, gibt es keinen Wert (Grenze von KYDON gesetzt, vorläufig). D′ ist der Achsenabschnitt derselben Geraden. Wiederholungsstreuung nach Galbraith: CV 0,4 % (10 Läufer)."
+      "formula": "Steigung der Geraden Strecke = CS · Zeit + D′ über mindestens zwei maximale Läufe von je 2–15 min, je Strecke der jüngste, höchstens 90 Tage alt; im 3-Minuten-Test: mittlere Geschwindigkeit der letzten 30 s",
+      "note": "Gültigkeit: Schätzfehler gegen das Laufband 0,14 m/s (Galbraith 2014), kein Messfehler zwischen Testtagen. CS liegt im Mittel rund 8 % über dem MLSS (Nixon et al. 2021) und ist nicht dasselbe. Läufe unter 2 min oder über 15 min zählen nicht, ebenso als nicht maximal erkannte. Aus zwei Läufen ist es eine Näherung; der Schätzfehler ist nicht berechnet. Liegt das Ergebnis unter 70 % des Tempos im längsten Lauf, gibt es keinen Wert (Grenze von KYDON gesetzt, vorläufig). D′ ist der Achsenabschnitt derselben Geraden. Wiederholungsstreuung nach Galbraith: CV 0,4 % (10 Läufer)."
     }
   }
 }

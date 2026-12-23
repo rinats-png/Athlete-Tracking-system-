@@ -123,7 +123,7 @@ export function SportModuleScreen() {
               </p>
             )}
             <p className="mt-2 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">
-              {t('formulaText.critical_speed_m_s.formula')} — {CRITICAL_SPEED_SOURCE}
+              {t('formulaText.critical_speed_m_s.formula')} — {CRITICAL_SPEED_SOURCE}. {t('formulaText.critical_speed_m_s.note')}
               {domains && <> · {formulaFor('cs_intensity_domains')?.reference}</>}
             </p>
           </div>

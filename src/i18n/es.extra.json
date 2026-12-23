@@ -1959,10 +1959,13 @@
     "disclaimer": "Todas las entradas son autoevaluaciones de un día, no mediciones. La disposición es la media no ponderada de las preguntas respondidas — una ponderación no podría justificarse. KYDON no deriva de esto ninguna autorización para entrenar ni ninguna valoración de salud."
   },
   "load": {
-    "gaps": "Faltan datos en {{weeks}} de las últimas 4 semanas (días sin registro o con una sesión sin RPE: {{days}}). Un día de descanso es un registro sin sesión.",
+    "gaps": "Faltan datos en {{weeks}} de las últimas 4 semanas (días: {{days}}, los más recientes {{list}}). Un día de descanso es un registro sin sesión con al menos un dato; puedes añadirlo después en el diario. Los días anteriores a tu primera sesión y los días con entrenamiento o actividad sin sesión cuentan como desconocidos.",
     "gapsShort": "Faltan datos en {{weeks}} de 4 semanas",
     "spikeUnchecked": "Por eso tampoco se comprueba el aviso de una semana de carga alta.",
-    "evenLoad": "Los días tienen casi la misma carga o ninguno tiene sesión; entonces no hay monotonía.",
+    "restDays": "Contados como descanso (últimas 4 semanas): {{list}}",
+    "restCount": "Días de descanso incluidos: {{n}}",
+    "limits": "Limitaciones",
+    "evenLoad": "Los días varían menos del 5 % de su media o no tienen carga; entonces no hay monotonía (regla de KYDON).",
     "eyebrow": "Carga",
     "title": "Carga de entrenamiento y resistencia a la fatiga",
     "intro": "La carga de tu diario (duración × esfuerzo) a lo largo de días y semanas y, debajo, cuánto rendimiento conservas bajo fatiga. Todo frente a ti mismo, no frente a otros.",
@@ -1978,7 +1981,7 @@
     "weeks": {
       "title": "Doce semanas",
       "typical": "Semana habitual (media de las cuatro semanas anteriores): {{value}} AU",
-      "noTypical": "Para una semana habitual hacen falta al menos dos de las cuatro semanas anteriores con tres entradas cada una.",
+      "noTypical": "Una semana habitual necesita al menos dos de las cuatro semanas anteriores, registradas por completo.",
       "aria": "Carga semanal de las últimas doce semanas en barras",
       "thisWeek": "esta semana",
       "legend": "Pálida: semana con menos de tres entradas. Raya: semana sin entrada."
@@ -1991,7 +1994,7 @@
       "strain": "Strain",
       "spike": "Esta semana está un {{pct}} % por encima de tu semana habitual — más que el {{threshold}} % a partir del cual KYDON lo señala. Un motivo para mirar, sin afirmación sobre el riesgo.",
       "vsTypical": "Frente a tu semana habitual: {{pct}} %.",
-      "method": "Monotonía = media de las cargas diarias / su desviación (a partir de 5 días registrados); strain = carga semanal × monotonía. El umbral de aviso del 30 % es una convención de KYDON, no un valor límite de la literatura."
+      "method": "Monotonía = media de las cargas diarias / su dispersión (solo si se conocen los siete días; por debajo del 5 % de dispersión no hay valor, regla de KYDON); strain = carga semanal × monotonía. El umbral del 30 % lo fija KYDON, no es un límite de la literatura."
     }
   },
   "durability": {
@@ -7400,6 +7403,7 @@
   },
   "formulaText": {
     "one_rm_kg": {
+      "reference": "Epley (1985); límite de validez: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
       "formula": "Carga × (1 + repeticiones / 30); una sola repetición es la carga misma. En el registro de entrenamiento cuentan las repeticiones más RIR",
       "note": "La dispersión crece con el número de repeticiones. Reynolds et al. (2006): como máximo diez repeticiones para ecuaciones lineales. La entrada del test admite como máximo diez; en el registro, las series de más de diez repeticiones más RIR no cuentan como mejor valor. El límite de diez solo se ha mostrado en press de pecho y prensa de piernas; la aplicación lo aplica también a otros ejercicios."
     },
@@ -7428,6 +7432,7 @@
       "note": "El diario necesita los siete días con registro y RPE completo: un día que falta no es un día de descanso, un día de descanso es un registro sin sesión. El análisis de carrera usa la carga basada en el pulso y cuenta los días sin actividad como 0. Regla de KYDON, sin revisión científica: si los días varían menos del 5 % de la media, no hay valor. Desviación típica con n; la fuente no lo fija. Foster no da límites generales, solo reconocibles de forma individual."
     },
     "acute_chronic_ratio": {
+      "reference": "Crítica: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
       "formula": "Diario: media de los últimos 7 días / media de los últimos 28 días (acoplado), solo si se conocen los 28 días (un día de descanso es un registro sin sesión; la falta de registro o una sesión sin RPE es desconocida); si el día actual sigue abierto, la ventana termina ayer. Carreras: carga de los últimos 7 días / media semanal de los 28 días anteriores (desacoplado), a partir de 35 días desde la primera carrera",
       "note": "Solo descriptivo, sin banda y sin semáforo. Impellizzeri et al. (2020): no hay pruebas de que regular el cociente evite lesiones; la forma acoplada genera correlaciones espurias (Lolli 2019). Las dos versiones del producto no son el mismo número."
     },
@@ -7436,8 +7441,8 @@
       "note": "La escala robusta es estándar estadístico; |z| > 1 y la longitud de la ventana las fija esta aplicación. Para la VFC la literatura recomienda el RMSSD logarítmico y una media móvil de 7 días en lugar del valor aislado (Plews et al. 2012, 2013); una versión así estaría más cerca de la literatura, pero tampoco estaría validada."
     },
     "critical_speed_m_s": {
-      "formula": "Pendiente de la recta distancia = CS · tiempo + D′ sobre al menos dos carreras máximas de 2–15 min cada una; en el test de 3 minutos: velocidad media de los últimos 30 s",
-      "note": "Validez: error de estimación frente a la cinta 0,14 m/s (Galbraith 2014), no un error de medición entre días de test. CS está de media en torno a un 8 % por encima del MLSS (Nixon et al. 2021) y no es lo mismo. Las carreras de menos de 2 min o de más de 15 min no cuentan, ni tampoco las reconocidas como no máximas. Con dos carreras es una aproximación sin error de estimación. Si el resultado está por debajo del 70 % del ritmo de la carrera más larga, no hay valor (límite fijado por KYDON, provisional). D′ es la ordenada en el origen de la misma recta. Repetibilidad según Galbraith: CV 0,4 % (10 corredores)."
+      "formula": "Pendiente de la recta distancia = CS · tiempo + D′ sobre al menos dos carreras máximas de 2–15 min cada una, la más reciente por distancia, con 90 días como máximo; en el test de 3 minutos: velocidad media de los últimos 30 s",
+      "note": "Validez: error de estimación frente a la cinta 0,14 m/s (Galbraith 2014), no un error de medición entre días de test. CS está de media en torno a un 8 % por encima del MLSS (Nixon et al. 2021) y no es lo mismo. Las carreras de menos de 2 min o de más de 15 min no cuentan, ni tampoco las reconocidas como no máximas. Con dos carreras es una aproximación; el error de estimación no está calculado. Si el resultado está por debajo del 70 % del ritmo de la carrera más larga, no hay valor (límite fijado por KYDON, provisional). D′ es la ordenada en el origen de la misma recta. Repetibilidad según Galbraith: CV 0,4 % (10 corredores)."
     }
   }
 }
