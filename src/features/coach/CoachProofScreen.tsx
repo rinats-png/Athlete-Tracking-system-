@@ -10,7 +10,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { coachProof } from '@/domain/coachProof'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate } from '@/lib/format'
 import { formatChange } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
@@ -57,16 +57,12 @@ export function CoachProofScreen() {
         <EmptyState title={t('coachDash.proof.title')} body={t('coachDash.proof.empty')} />
       ) : (
         <>
-          <div className="mb-4 grid gap-px bg-line sm:grid-cols-3 lg:grid-cols-6" data-testid="proof-stats">
+          <div className="mb-4 grid gap-px bg-line sm:grid-cols-3 lg:grid-cols-5" data-testid="proof-stats">
             <Stat label={t('coachDash.proof.measured')} value={String(proof.athletesMeasured)} />
             <Stat label={t('coachDash.proof.withGain')} value={String(proof.athletesWithGain)} tone="good" />
             <Stat label={t('coachDash.proof.gains')} value={String(proof.totalGains)} tone="good" />
             <Stat label={t('coachDash.proof.drops')} value={String(proof.totalDrops)} tone={proof.totalDrops > 0 ? 'warn' : 'neutral'} />
             <Stat label={t('coachDash.proof.withinNoise')} value={String(proof.totalWithinNoise)} />
-            <Stat
-              label={t('coachDash.proof.medianGain')}
-              value={proof.medianGainPercent == null ? '—' : `+${formatNumber(proof.medianGainPercent, locale, 1)} %`}
-            />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
