@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, EXPERIMENTAL_ON } from './helpers'
 import { readFileSync, readdirSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { TEST_CATALOG } from '../src/data/testCatalog'
@@ -156,11 +156,11 @@ test.describe('Suche: Bildschirm', () => {
     await openDemo(page)
     await page.goto('/suche?q=60%2F60', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('search-clock-max_60_60')).toBeVisible()
-    await expect(page.getByTestId('search-clock-steady_60_60')).toHaveCount(PREVIEW ? 1 : 0)
+    await expect(page.getByTestId('search-clock-steady_60_60')).toHaveCount(EXPERIMENTAL_ON ? 1 : 0)
     for (const id of ['steady_60_60', 'sprints_30m', 'kick_bursts']) {
       await page.goto(`/plan/uhr?format=${id}`, { waitUntil: 'domcontentloaded' })
       await expect(page.getByTestId('clock-class')).toBeVisible()
-      await expect(page.getByTestId('clock-format-about')).toHaveCount(PREVIEW ? 1 : 0)
+      await expect(page.getByTestId('clock-format-about')).toHaveCount(EXPERIMENTAL_ON ? 1 : 0)
     }
   })
 

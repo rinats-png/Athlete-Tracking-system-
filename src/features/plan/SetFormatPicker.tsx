@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ListOrdered } from 'lucide-react'
 import { SET_FORMATS, setFormat, type SetFormat } from '@/data/setFormats'
 import { methodSelectable } from '@/domain/methodClass'
-import { planMode, statusVisible } from '@/domain/planMode'
+import { statusVisible } from '@/domain/planMode'
 import { adviceMode } from '@/lib/adviceMode'
 import { MethodClassInfo } from '@/features/shared/MethodClassInfo'
 import { currentFormat, repTotal, type FormatRow } from '@/domain/setFormats'
@@ -19,7 +19,7 @@ export function SetFormatPicker({ index, rows, onPick }: { index: number; rows: 
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const picked = setFormat(currentFormat(rows))
-  const formats = SET_FORMATS.filter((f) => methodSelectable(f.klass, planMode(import.meta.env?.VITE_TRAINING_PLAN)))
+  const formats = SET_FORMATS.filter((f) => methodSelectable(f.klass, adviceMode()))
   /** Eine ungeprüfte Form schlägt keine Last vor (Regel 11): die leichteren Stufen gehen ohne Anteil weiter. */
   const pick = (f: SetFormat) => onPick(statusVisible(f.status, adviceMode()) ? f : { ...f, steps: f.steps.map((s) => (s.share != null ? { ...s, share: 0 } : s)) })
   // Der Satz folgt den Zeilen: trägt eine einen Anteil, war die Last ein Vorschlag.

@@ -4,7 +4,7 @@ import { CLOCK_FORMATS, CLOCK_TIMERS, NAMED_PRESETS } from '../src/data/clockFor
 import { SET_FORMATS } from '../src/data/setFormats'
 import { textKey } from '../src/domain/libraryI18n'
 import { statusVisible } from '../src/domain/planMode'
-import { openGuest } from './helpers'
+import { openGuest, EXPERIMENTAL_ON } from './helpers'
 
 /**
  * Regel 11 bei Werkzeugen (Betreiberentscheidung 07): hinter dem Vorschauschalter
@@ -13,7 +13,6 @@ import { openGuest } from './helpers'
  * Prüfstatus. Läuft in allen drei Bauarten:
  * `VITE_TRAINING_PLAN=off|on|preview scripts/cloud/bau.sh <ausgabe>`.
  */
-const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
 const KEY = 'kydon.workout.active.v1'
 
 const sessions = (page: Page) => page.evaluate(() => {
@@ -32,7 +31,7 @@ test('Schalter: Ungeprüftes nur in der Vorschau, Geprüftes auch im Betrieb', (
 const HIDDEN = ['steady_60_60', 'sprints_30m', 'kick_bursts']
 const SELECTABLE = [
   'boxing', 'mma', 'grappling', 'tabata', 'max_60_60', 'four_by_four', 'sit_30_240', 'blocks_30_15', 'for_time', 'run_station', 'ladder',
-  'boxing_olympic', 'wrestling', 'judo', 'bjj', 'taekwondo', 'karate', 'muay_thai', 'kickboxing', 'box_bursts', ...(PREVIEW ? HIDDEN : []),
+  'boxing_olympic', 'wrestling', 'judo', 'bjj', 'taekwondo', 'karate', 'muay_thai', 'kickboxing', 'box_bursts', ...(EXPERIMENTAL_ON ? HIDDEN : []),
 ]
 
 test('Uhr: je Bau genau diese Formate, jedes mit Prüfstatus und Herkunft', async ({ page }) => {

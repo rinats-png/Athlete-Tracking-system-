@@ -4,7 +4,7 @@ import { clockPrefill, clockRoundsDone } from '../src/domain/clockResult'
 import { totalReps } from '../src/domain/workoutResult'
 import { clockFormat, CLOCK_FORMATS } from '../src/data/clockFormats'
 import { countAction, EMPTY_FIGHT, fightNote, parseFight, sideInRound } from '../src/domain/fightLog'
-import { openDemo, openGuest } from './helpers'
+import { openDemo, openGuest, EXPERIMENTAL_ON } from './helpers'
 
 /**
  * Trainingsformate der Rundenuhr: K-034 bis K-036, K-038 bis K-040 des
@@ -165,7 +165,7 @@ test.describe('Oberfläche', () => {
 
   test('Weitere Formate: 10 × 60/60 mit Auslaufen, Rückkehr nach Sperre fragt nach den Runden', async ({ page }) => {
     // Vorlage 17 gibt es nur in der Vorschau; sonst dieselben Zahlen von Hand im freien Zeitgeber.
-    if (process.env.VITE_TRAINING_PLAN === 'preview') {
+    if (EXPERIMENTAL_ON) {
       await page.getByTestId('clock-more').click()
       await page.getByTestId('clock-preset-steady_60_60').click()
     } else {

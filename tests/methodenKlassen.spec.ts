@@ -3,14 +3,13 @@ import { CLOCK_FORMATS, CLOCK_TIMERS, CLOCK_TIMER_METHODS, clockFormat, NAMED_PR
 import { PAIR_METHODS, SET_FORMATS } from '../src/data/setFormats'
 import { TRAINING_RULES } from '../src/data/trainingRules'
 import { METHOD_CLASSES, methodSelectable, type Method } from '../src/domain/methodClass'
-import { openGuest, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openGuest, PLAN_ON, PLAN_OFF_REASON, ADVICE_ON, EXPERIMENTAL_ON } from './helpers'
 
 /**
  * Methodenklassen (docs/training/METHODENKLASSEN.md, Betreiberentscheidung 07):
  * jede Methode hat eine Klasse, die Kennzeichnung steht in jedem Bau, und nur
  * die drei experimentellen Vorlagen hängen an der Vorschau.
  */
-const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
 const KEY = 'kydon.workout.active.v1'
 
 const ALL: [string, Method][] = [
@@ -89,7 +88,7 @@ test.describe('Uhr', () => {
       await expectClass(page, 'clock-class', m, NAMES[m.klass])
     }
     await page.getByTestId('clock-more').click()
-    for (const f of [...NAMED_PRESETS, ...CLOCK_FORMATS].filter((x) => PREVIEW || x.klass !== 'experimental')) {
+    for (const f of [...NAMED_PRESETS, ...CLOCK_FORMATS].filter((x) => EXPERIMENTAL_ON || x.klass !== 'experimental')) {
       await page.getByTestId(`clock-preset-${f.id}`).click()
       await expectClass(page, 'clock-class', f, NAMES[f.klass])
     }
@@ -189,10 +188,10 @@ test.describe('Freies Training und eigener Plan', () => {
     await page.getByTestId('setfmt-0-drop_sets').click()
     await page.getByTestId('setlog-0-0-reps').fill('8')
     await page.getByTestId('setlog-tick-0-0').click()
-    for (const [n, kg] of [[1, '80'], [2, '60']] as const) await expect(page.getByTestId(`setlog-0-${n}-weightKg`)).toHaveValue(PREVIEW ? kg : '')
-    await expect(page.getByTestId('setfmt-about-0')).toContainText(PREVIEW ? 'Die Last ist ein Vorschlag' : 'trägst du selbst ein')
+    for (const [n, kg] of [[1, '80'], [2, '60']] as const) await expect(page.getByTestId(`setlog-0-${n}-weightKg`)).toHaveValue(ADVICE_ON ? kg : '')
+    await expect(page.getByTestId('setfmt-about-0')).toContainText(ADVICE_ON ? 'Die Last ist ein Vorschlag' : 'trägst du selbst ein')
     await page.reload({ waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('setlog-0-1-weightKg')).toHaveValue(PREVIEW ? '80' : '')
+    await expect(page.getByTestId('setlog-0-1-weightKg')).toHaveValue(ADVICE_ON ? '80' : '')
   })
 
   test('Supersatz und Kontrast: Kennzeichnung beim Verbinden im freien Training', async ({ page }) => {

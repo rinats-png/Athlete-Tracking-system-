@@ -34,8 +34,8 @@ export type Method = Classification & { origin: NumberOrigin }
 export type Measure = { klass: null; status: 'unreviewed' | 'reviewed'; sources: readonly MethodSource[]; origin: NumberOrigin }
 
 /**
- * Was neu wählbar ist. An die Vorschau gebunden sind nur die experimentellen
- * Studienvorlagen; alles andere gibt es in jedem Bau. Gespeichertes und
+ * Was neu wählbar ist. An den Empfehlungsschalter (`adviceMode`) gebunden sind nur die
+ * experimentellen Studienvorlagen; alles andere gibt es in jedem Bau. Gespeichertes und
  * laufende Einheiten fragen hier nicht.
  */
 export const methodSelectable = (klass: MethodClass, mode: PlanMode): boolean => klass !== 'experimental' || mode === 'preview'

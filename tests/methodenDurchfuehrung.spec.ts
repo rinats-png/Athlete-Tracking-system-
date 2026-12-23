@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openGuest, ADVICE_ON } from './helpers'
+import { openGuest, ADVICE_ON, EXPERIMENTAL_ON } from './helpers'
 
 /**
  * Uhr- und Satzformate aus dem Paket Trainingsmethoden, je Methode einmal von
@@ -35,12 +35,11 @@ const CLOCKS: [string, string, boolean?][] = [
   ['Nr. 69 Kickboxen', 'kickboxing', true],
   ['Nr. 70 Karate', 'karate', true],
 ]
-const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
 /** Vorlagen 17, 20 und 63: nur in der Vorschau wählbar (Betreiberentscheidung 07). */
 const HIDDEN = ['steady_60_60', 'sprints_30m', 'kick_bursts']
 for (const [name, preset, fight] of CLOCKS) {
   test(`${name}: gestartet, beendet, im Tagebuch`, async ({ page }) => {
-    test.skip(!PREVIEW && HIDDEN.includes(preset), 'Vorlage nur im Vorschaubau, siehe regel11Schalter')
+    test.skip(!EXPERIMENTAL_ON && HIDDEN.includes(preset), 'Vorlage nur im Vorschaubau, siehe regel11Schalter')
     await openGuest(page)
     await page.goto('/plan/uhr')
     const button = page.getByTestId(`clock-preset-${preset}`)

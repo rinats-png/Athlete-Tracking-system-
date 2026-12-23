@@ -11,6 +11,8 @@ import { openDemo, openGuest } from './helpers'
  * und von Hand gewählte Methoden bleiben bedienbar.
  */
 const day = (off: number) => new Date(Date.now() + off * 86_400_000).toISOString().slice(0, 10)
+const EXPERIMENTAL = ['steady_60_60', 'sprints_30m', 'kick_bursts']
+const ACTIVE_KEY = 'kydon.workout.active.v1'
 const NOW = `${day(-10)}T08:00:00.000Z`
 const go = (page: Page, path: string) => page.goto(path, { waitUntil: 'domcontentloaded' })
 
@@ -86,6 +88,59 @@ test.describe('Bau wie die Auslieferung: Vorschau ohne automatische Empfehlungen
     await go(page, '/plan/block')
     await expect(page.getByTestId('block-report')).toBeVisible()
     await expect(page.getByTestId('block-next')).toHaveCount(0)
+  })
+
+  test('Vorlage anpassen: keine Dosis und keine Auswahl nach Alter oder Trainingsjahren, danach von Hand zu füllen', async ({ page }) => {
+    await openDemo(page)
+    const shape: string[] = []
+    // Mit 45 und ohne Trainingsjahre strich die Regel bisher Plätze; jetzt sieht jede Person dieselbe Vorlage.
+    for (const [birthDate, years] of [['1981-01-01', 0], ['2001-01-01', 10]] as const) {
+      await page.evaluate(([born, n]) => {
+        const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+        Object.assign(d.athletes[0].profile, { disciplineId: 'judo', trainingAgeYears: n, birthDate: born })
+        d.athletes[0].trainingBlocks = []
+        localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+      }, [birthDate, years] as const)
+      await go(page, '/plan/vorlagen/grappling_gpp/anpassen')
+      await expect(page.getByTestId('fit-sessions')).toContainText('Maximalkraft')
+      await expect(page.getByTestId('fit-sessions')).not.toContainText(/\d+ ?%|\d+ ?×/)
+      shape.push((await page.locator('[data-testid^="fit-session-"]').evaluateAll((xs) => xs.map((x) => (x as HTMLElement).dataset.testid))).join())
+    }
+    expect(shape[0]).toBe(shape[1])
+    await page.getByTestId('fit-adopt').click()
+    await expect(page).toHaveURL(/plan\/block/)
+    const sessions = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks[0].sessions as { id: string; kind: string; ruleId: string | null; blocks: unknown[]; plannedDurationMin: number | null; primaryIntent: string }[])
+    expect(sessions.every((s) => s.ruleId == null && s.blocks.length === 0 && s.plannedDurationMin == null)).toBe(true)
+    const strength = sessions.find((s) => s.primaryIntent === 'MAX_STRENGTH')!
+    expect(strength.kind).toBe('own')
+    await go(page, '/plan/eigen')
+    await page.getByTestId(`own-ex-search-${strength.id}`).fill('kniebeuge')
+    await page.getByTestId(`own-ex-${strength.id}`).locator('[data-testid^="own-ex-hit-"]').first().click()
+    await page.getByTestId(`own-ex-reps-${strength.id}`).fill('5')
+    await page.getByTestId(`own-ex-add-${strength.id}`).click()
+    await expect(page.getByTestId(`own-ex-del-${strength.id}-0`)).toBeVisible()
+  })
+
+  test('Methoden 17, 20 und 63: nicht neu wählbar, eine laufende Uhr bleibt bedienbar', async ({ page }) => {
+    await openDemo(page)
+    await go(page, '/plan/uhr')
+    await page.getByTestId('clock-more').click()
+    await expect(page.getByTestId('clock-preset-max_60_60')).toBeVisible()
+    for (const id of EXPERIMENTAL) await expect(page.getByTestId(`clock-preset-${id}`)).toHaveCount(0)
+    await page.getByTestId('clock-preset-max_60_60').click()
+    await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    for (const id of EXPERIMENTAL) {
+      // So sähe eine Uhr aus, die vor der Umstellung gestartet wurde.
+      await page.evaluate(([k, preset]) => {
+        const w = JSON.parse(localStorage.getItem(k) as string)
+        w.data.preset = preset
+        localStorage.setItem(k, JSON.stringify(w))
+      }, [ACTIVE_KEY, id] as const)
+      await go(page, '/plan/uhr')
+      await expect(page.getByTestId('clock-run')).toBeVisible()
+      await expect(page.getByTestId('clock-skip')).toBeEnabled()
+    }
   })
 
   test('Reduktionssätze: von Hand wählbar, die leichtere Last trägt der Mensch ein', async ({ page }) => {

@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { proposeAdjustment, reviewFeedback } from '../src/domain/adaptation'
 import { proposeOwnAdjustment } from '../src/domain/ownAdaptation'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE, readDict } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE, readDict, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
 
 /**
  * Schmerzmeldung auf dem zweiten Gerät (docs/forschung/schwellen/vorschlaege.md,
@@ -79,6 +79,7 @@ test.describe('Bildschirm', () => {
   })
 
   test('im Startblatt steht der Hinweis neben «Zeit für mehr Last?»', async ({ page }) => {
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     const { materializePlan } = await import('../src/domain/library')
     const { moveOccurrence, occurrences } = await import('../src/domain/trainingBlock')
     const dir = new URL('../src/data/library/', import.meta.url)

@@ -1,4 +1,5 @@
 import { ageAt } from '@/domain/age'
+import { adviceMode } from '@/lib/adviceMode'
 import { SupervisionNote } from '@/features/plan/SupervisionNote'
 import { BLOCK_V41_DEFAULTS } from '@/domain/trainingBlock'
 import { useMemo, useState } from 'react'
@@ -172,6 +173,8 @@ export function PlanTemplateFitScreen() {
             equipment,
             hrMaxPlausible: profile.maxHr != null,
             mode,
+            // Dosis und Auswahl aus ungeprüften Regeln sind Empfehlungen: nur mit deren Schalter.
+            useRules: adviceMode() !== 'off',
             startDay,
             eventDay: eventDay || null,
             today: today(),
@@ -256,7 +259,7 @@ export function PlanTemplateFitScreen() {
                   <span className="ml-2 text-[12px] font-normal text-ink-muted"><WeeksText from={s.weekFrom} to={s.weekTo} weeks={tpl.weeks} /></span>
                 </p>
                 <p className="text-[12px] text-ink-secondary">{s.ruleId ? t(`plan.rules.${s.ruleId}.title`) : t('tpl.openDose')}</p>
-                <SupervisionNote ruleId={s.ruleId} />
+                <SupervisionNote ruleId={s.ruleId ?? tpl.slots.find((x) => s.id.startsWith(`${x.key}-d`))?.ruleId} />
                 {s.blocks.map((b, i) => <p key={i} className="mt-1 text-[14px]">{blockText(b, t)}</p>)}
               </li>
             ))}
