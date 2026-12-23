@@ -156,6 +156,21 @@ Deno.serve(async (req: Request) => {
     }
   }
 
+  // Nachweis für den Webhook: nur was zu einem HIER gelöschten Konto gehört,
+  // darf er später beenden. Er steht VOR dem Löschen: Ist bezahlen eingerichtet
+  // und lässt er sich nicht schreiben, wird nichts gelöscht — sonst liefe eine
+  // danach bezahlte Kasse weiter. Zurückgelesen, weil `log_security_event`
+  // Fehler selbst verschluckt.
+  const account = await accountMark(userId)
+  const { error: markError } = await admin.rpc('log_security_event', { p_event: 'account_deleted', p_detail: { account } })
+  if (stripeKey) {
+    const { data: mark, error: readError } = await admin.from('security_events').select('id').eq('event', 'account_deleted').eq('detail->>account', account).limit(1)
+    if (markError || readError || !mark?.length) {
+      console.error('delete-account: Vermerk', markError?.message ?? readError?.message ?? 'fehlt')
+      return json(req, { error: 'delete_failed' }, 500)
+    }
+  } else if (markError) console.error('delete-account: Vermerk', markError.message)
+
   const { data: removed, error: dataError } = await admin.rpc('delete_account_data', {
     p_user_id: userId,
   })
@@ -163,11 +178,6 @@ Deno.serve(async (req: Request) => {
     console.error('delete-account: Fachdaten', dataError.message)
     return json(req, { error: 'delete_failed' }, 500)
   }
-
-  // Nachweis für den Webhook: nur was zu einem HIER gelöschten Konto gehört,
-  // darf er später beenden.
-  const { error: markError } = await admin.rpc('log_security_event', { p_event: 'account_deleted', p_detail: { account: await accountMark(userId) } })
-  if (markError) console.error('delete-account: Vermerk', markError.message)
 
   const { error: authError } = await admin.auth.admin.deleteUser(userId)
   if (authError) {

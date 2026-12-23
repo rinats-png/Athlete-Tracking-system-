@@ -35,7 +35,7 @@ async function load(name: string, params: string[]) {
 }
 
 /** Eine Function mit Bestand beim Anbieter und in der Datenbank. */
-async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, key = 'sk' }) {
+async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk' }) {
   const stripe = new Map(subs.map((s) => [s.id, { ...s }]))
   const calls: string[] = []
   const logged: Record<string, unknown>[] = []
@@ -65,7 +65,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     for (const m of ['update', 'upsert', 'delete']) chain[m] = () => { write = m; return chain }
     chain.maybeSingle = () => { single = true; return chain }
     chain.then = (done: (v: unknown) => unknown) => done(
-      table === 'security_events' ? { data: (deletedHere ?? userGone) ? [{ id: 1 }] : [], error: null }
+      table === 'security_events' ? { data: (name === 'delete-account' ? logged.length > 0 : deletedHere ?? userGone) ? [{ id: 1 }] : [], error: null }
         : write === 'upsert' ? { error: userGone ? foreignKey : null }
         : write ? { data: [], error: null }
           : { data: single ? null : rows, error: null })
@@ -74,7 +74,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
   const client = () => ({
     from: query,
     rpc: async (fn: string, args: Record<string, unknown>) => {
-      if (fn === 'log_security_event') logged.push(args)
+      if (fn === 'log_security_event' && !markFails) logged.push(args)
       if (fn === 'delete_account_data') state.deleted = true
       return { data: {}, error: null }
     },
@@ -204,6 +204,21 @@ test.describe('Fremdes im selben Stripe-Konto', () => {
     expect(f.status()).toEqual({ sub_fremd: 'active', sub_alt: 'canceled', sub_neu: 'canceled' })
     expect(f.logged.map((l) => l.p_event)).toEqual(['account_deleted'])
     expect(JSON.stringify(f.logged), 'nur der Fingerabdruck').not.toContain('"u1"')
+  })
+})
+
+test.describe('Löschvermerk', () => {
+  test('lässt er sich nicht schreiben, wird bei eingerichtetem Bezahlen nichts gelöscht', async () => {
+    const f = await run('delete-account', { markFails: true })
+    const answer = await remove(f.serve)
+    expect([answer.status, await answer.json()]).toEqual([500, { error: 'delete_failed' }])
+    expect(f.state.deleted).toBe(false)
+  })
+
+  test('ohne Bezahlen hängt das Löschen nicht an ihm', async () => {
+    const f = await run('delete-account', { markFails: true, key: '' })
+    expect((await remove(f.serve)).status).toBe(200)
+    expect(f.state.deleted).toBe(true)
   })
 })
 
