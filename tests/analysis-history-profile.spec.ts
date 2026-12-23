@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, openGuest } from './helpers'
+import { openDemo, openDemoGealtert, openGuest } from './helpers'
 
 /**
  * Analyse, Verlauf und Profil (Konzept §19–§27) als Abläufe.
@@ -31,7 +31,7 @@ test.describe('Analyse', () => {
 
 test.describe('Verlauf', () => {
   test('zeigt Zeiträume, erste und letzte Messung und die Entwicklung', async ({ page }) => {
-    await openDemo(page)
+    await openDemoGealtert(page)
     await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { level: 1, name: 'Entwicklung' })).toBeVisible()
     for (const label of ['1 Monat', '3 Monate', '6 Monate', '1 Jahr', 'Gesamt']) {
@@ -57,7 +57,7 @@ test.describe('Verlauf', () => {
   })
 
   test('Erinnerungen sind aus, bis man sie einschaltet — dann stehen die fälligen Tests', async ({ page }) => {
-    await openDemo(page)
+    await openDemoGealtert(page)
     await page.goto('/verlauf/erinnerungen', { waitUntil: 'domcontentloaded' })
     // Der Demobestand hat Erinnerungen an; ausschalten und wieder einschalten.
     const box = page.getByRole('checkbox', { name: 'Erinnerungen aktivieren' })

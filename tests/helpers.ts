@@ -398,3 +398,29 @@ export const PLAN_OFF_REASON = 'Trainingsbereich in diesem Bau aus'
 export async function uhr20zu10(page: Page): Promise<void> {
   await page.getByTestId('clock-preset-tabata').click()
 }
+
+/**
+ * Demo mit den früheren, festen Messtagen: der Beispielsatz wandert sonst mit
+ * dem Kalender, und überfällige oder zu alte Messungen gäbe es nie.
+ */
+export async function openDemoGealtert(page: Page) {
+  await openDemo(page)
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const a = data.athletes[0]
+    const days = (a.assessments.map((x: { performedOn: string }) => x.performedOn).sort().at(-1) as string)
+    const offset = Date.parse(days) - Date.parse('2026-06-14')
+    const back = (v: string | null) => {
+      if (!v) return v
+      const moved = new Date(Date.parse(v) - offset).toISOString()
+      return v.length === 10 ? moved.slice(0, 10) : moved
+    }
+    for (const r of a.results) Object.assign(r, { performedAt: back(r.performedAt), createdAt: back(r.createdAt) })
+    for (const x of a.assessments) Object.assign(x, { performedOn: back(x.performedOn), createdAt: back(x.createdAt), completedAt: back(x.completedAt) })
+    for (const b of a.biometrics) Object.assign(b, { measuredOn: back(b.measuredOn), createdAt: back(b.createdAt) })
+    for (const f of a.focuses) Object.assign(f, { reviewAt: back(f.reviewAt), createdAt: back(f.createdAt) })
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.getByRole('heading', { level: 1 }).first().waitFor()
+}

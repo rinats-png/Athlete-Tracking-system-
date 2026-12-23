@@ -334,6 +334,15 @@ const DEMO_FOCUSES: StoredFocus[] = [
   },
 ]
 
+/**
+ * Die Tage unten stehen so, wie der Satz geschrieben wurde. Beim Laden werden
+ * alle um denselben Betrag verschoben: der letzte Termin liegt dann zwei Wochen
+ * zurück, die Abstände untereinander bleiben. Sonst wäre jede Messung nach
+ * einigen Monaten «zu alt» und das Leistungsprofil der Demo leer.
+ */
+const WRITTEN_LAST_SESSION = '2026-06-14'
+const LAST_SESSION_AGE_DAYS = 14
+
 interface Session {
   date: string
   bodyWeightKg: number
@@ -398,6 +407,14 @@ const SESSIONS: Session[] = [
 ]
 
 export function buildDemoData(): StoredData {
+  const offset = Math.round((Date.parse(shiftDay(localDay(), -LAST_SESSION_AGE_DAYS)) - Date.parse(WRITTEN_LAST_SESSION)) / 86_400_000)
+  const moved = (day: string) => shiftDay(day, offset)
+  const sessions = SESSIONS.map((s) => ({ ...s, date: moved(s.date) }))
+  const focuses = DEMO_FOCUSES.map((f) => ({
+    ...f,
+    reviewAt: f.reviewAt && moved(f.reviewAt),
+    createdAt: `${moved(f.createdAt.slice(0, 10))}${f.createdAt.slice(10)}`,
+  }))
   const profile: AthleteData['profile'] = {
     firstName: 'Alex',
     lastName: 'Roth',
@@ -428,14 +445,14 @@ export function buildDemoData(): StoredData {
     // Der Demobestand zeigt, wie zwei Sportarten nebeneinander aussehen.
     additionalDisciplineIds: ['bjj'],
     goalKey: 'general_performance',
-    onboardingCompletedAt: '2025-01-05T09:00:00.000Z',
+    onboardingCompletedAt: `${moved('2025-01-05')}T09:00:00.000Z`,
     remindersEnabled: true,
     reminderIntervalDays: {},
     testGoals: {},
     onboardingStep: 0,
   }
 
-  const biometrics: StoredBiometric[] = SESSIONS.map((s) => ({
+  const biometrics: StoredBiometric[] = sessions.map((s) => ({
     id: newId(),
     measuredOn: s.date,
     bodyWeightKg: s.bodyWeightKg,
@@ -449,7 +466,7 @@ export function buildDemoData(): StoredData {
   const assessments: StoredAssessment[] = []
   const results: StoredResult[] = []
 
-  for (const session of SESSIONS) {
+  for (const session of sessions) {
     // Jeder Termin ist ein vollständiges Assessment — genau die Einheit, aus
     // der später ein Report entsteht.
     const assessment: StoredAssessment = {
@@ -537,7 +554,7 @@ export function buildDemoData(): StoredData {
     peakWeeks: [],
     notes: '',
     consent: { grantedAt: null, grantedBy: '', forMinor: false, withdrawnAt: null },
-        focuses: DEMO_FOCUSES,
+        focuses,
         audit: [],
         deletions: [],
         insightState: [],

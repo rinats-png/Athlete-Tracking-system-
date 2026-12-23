@@ -10,6 +10,12 @@ Stand: 23. Dezember 2026
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
+## Stand 23.12. — Beispieldaten wandern mit dem Kalender (`cloud/b-demo-frisch`)
+
+- Letzter Demo-Termin liegt beim Laden 14 Tage zurück, Abstände und Werte unverändert. Schon befüllte Demobestände behalten ihre alten Tage.
+- Prüffälle, die überfällige oder zu alte Messungen brauchen, nutzen `openDemoGealtert`.
+- Geprüft: Prüffälle mit Demo ohne a11y, r12 und layout (nur Chromium). Nicht abgenommen.
+
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 
 Umgesetzt und fachlich gegengeprüft ohne Auflage (Stand 62a28368; Barrierefreiheit dort nicht geprüft), nicht abgenommen: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone. Testkarte, Wiederholungsplaner, Testbatterie und Testvorschläge rechnen Alter und Fälligkeit mit denselben Funktionen (`daysSince`, `retestDue`); die Tage bis zum Retest kommen überall aus `daysToRetest`.

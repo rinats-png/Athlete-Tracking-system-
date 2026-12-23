@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
+import { openDemo, openDemoGealtert, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
 import { doddsMitStufe } from './referenceFixture'
 
 /**
@@ -30,7 +30,7 @@ const WEAK: Record<string, string[]> = {
 
 async function ringerMitLuecke(page: Page, opts: { aktuell: boolean; mitStufe?: boolean }) {
   const geprueft = opts.mitStufe === false ? () => {} : await doddsMitStufe(page)
-  await openDemo(page)
+  await (opts.aktuell ? openDemo(page) : openDemoGealtert(page))
   geprueft()
   const geburt = new Date()
   geburt.setUTCFullYear(geburt.getUTCFullYear() - 15)

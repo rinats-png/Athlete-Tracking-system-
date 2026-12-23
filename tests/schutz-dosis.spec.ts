@@ -11,7 +11,7 @@ import { exportPlan, importPlan, type ImportContext } from '../src/domain/planFi
 import { coreSlugs, disciplineById } from '../src/data/sportProfiles'
 import type { ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredResult, StoredTrainingBlock } from '../src/lib/store/localStore'
-import { openDemo, readDict } from './helpers'
+import { openDemoGealtert, readDict } from './helpers'
 
 /**
  * Risikogruppe «Trainingsdosis, Steigerung und Schmerz»
@@ -149,7 +149,7 @@ test('Nr. 63: die Zahl ist als eigene harte Runden mitgerechnet, nicht als «gep
 })
 
 test('Nr. 8: Hinweise nennen die Zahl der Messungen statt «gut belegt»', async ({ page }) => {
-  await openDemo(page)
+  await openDemoGealtert(page)
   for (const [path, id] of [['/analyse', 'recommendation'], ['/bericht', 'report-recommendation']]) {
     await page.goto(path, { waitUntil: 'domcontentloaded' })
     const rows = page.getByTestId(id)

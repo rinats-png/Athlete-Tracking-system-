@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemoGealtert } from './helpers'
 
 /**
  * Hinweise im Nutzerablauf (R11.0: E10).
@@ -22,7 +22,7 @@ const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString(
 
 test.describe('Hinweise: Erledigt, Ausblenden, Sperrfrist', () => {
   test('erledigt wandert nach «Erledigt», ausgeblendet ruht — beides übersteht das Neuladen', async ({ page }) => {
-    await openDemo(page)
+    await openDemoGealtert(page)
     await page.goto('/hinweise', { waitUntil: 'domcontentloaded' })
 
     const cooper = card(page, 'Cooper-Test (12 Minuten) wiederholen')
@@ -65,7 +65,7 @@ test.describe('Hinweise: Erledigt, Ausblenden, Sperrfrist', () => {
   })
 
   test('nach Ablauf der Sperrfrist sind beide wieder offen', async ({ page }) => {
-    await openDemo(page)
+    await openDemoGealtert(page)
     await page.goto('/hinweise', { waitUntil: 'domcontentloaded' })
     await card(page, 'Cooper-Test (12 Minuten) wiederholen').getByRole('button', { name: 'Erledigt' }).click()
     await card(page, 'Countermovement Jump wiederholen').getByRole('button', { name: 'Ausblenden' }).click()
@@ -87,7 +87,7 @@ test.describe('Hinweise: Erledigt, Ausblenden, Sperrfrist', () => {
   })
 
   test('eine neue Messung beantwortet den Hinweis — er verschwindet ohne Knopfdruck', async ({ page }) => {
-    await openDemo(page)
+    await openDemoGealtert(page)
     await page.goto('/hinweise', { waitUntil: 'domcontentloaded' })
     const cooper = card(page, 'Cooper-Test (12 Minuten) wiederholen')
     await expect(cooper).toHaveCount(1)

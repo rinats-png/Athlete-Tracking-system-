@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, openDemoGealtert } from './helpers'
 
 /**
  * Inhalte mit Demodaten (R11.0): Wochenrückblick (H03), Montagsbrief (H04)
@@ -29,7 +29,7 @@ async function messeCmj(page: Page, cm: string, vorTagen?: number) {
 
 test.describe('Wochenrückblick mit Demodaten (H03)', () => {
   test('Zeitraum, Last, Check-ins und überfällige Tests stimmen mit dem Tagebuch', async ({ page }) => {
-    await openDemo(page)
+    await openDemoGealtert(page)
     await page.goto('/woche')
     const now = new Date()
     await expect(page.getByTestId('week-review')).toContainText(`${dateDe(new Date(now.getTime() - 6 * DAY))} bis ${dateDe(now)}`)
@@ -79,7 +79,7 @@ test.describe('Wochenrückblick mit Demodaten (H03)', () => {
 
 test.describe('Montagsbrief mit Demodaten (H04)', () => {
   test('Datenlage, Last, Check-ins, Wettkampf und nächste Messung', async ({ page }) => {
-    await openDemo(page)
+    await openDemoGealtert(page)
     await page.goto('/brief')
     await expect(page.getByTestId('brief-form')).toContainText('Datenlage deiner Messungen: hoch.')
     await expect(page.getByTestId('brief-finding')).toContainText('In dieser Woche gibt es keine Veränderung')
@@ -119,7 +119,7 @@ test.describe('Montagsbrief mit Demodaten (H04)', () => {
 
 test.describe('Leistungsprofil mit Demodaten (V10)', () => {
   test('Abdeckung, fehlender Kerntest und Dimensionen', async ({ page }) => {
-    await openDemo(page)
+    await openDemoGealtert(page)
     await page.goto('/performance')
     await expect(page.getByTestId('perf-confidence')).toContainText('hoch')
     const coverage = page.getByTestId('perf-coverage')
