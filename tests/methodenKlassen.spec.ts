@@ -88,7 +88,7 @@ test.describe('Uhr', () => {
       await expectClass(page, 'clock-class', m, NAMES[m.klass])
     }
     await page.getByTestId('clock-more').click()
-    for (const f of [...NAMED_PRESETS, ...CLOCK_FORMATS].filter((x) => EXPERIMENTAL_ON || x.klass !== 'experimental' || x.released)) {
+    for (const f of [...NAMED_PRESETS, ...CLOCK_FORMATS].filter((x) => EXPERIMENTAL_ON || x.klass !== 'experimental')) {
       await page.getByTestId(`clock-preset-${f.id}`).click()
       await expectClass(page, 'clock-class', f, NAMES[f.klass])
     }

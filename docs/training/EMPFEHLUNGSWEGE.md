@@ -29,8 +29,7 @@ Die Auslieferung setzt `VITE_TRAINING_PLAN=preview` (`netlify.toml`). Dieser Sch
 | Zieltempo aus einem Laufzeittest | `paceRules.ts` | aus |
 | Vorgerechnete Last bei Reduktionssätzen | Startwerte in `setFormats.ts` | aus; die leichtere Last trägt der Mensch ein |
 | Planvorlage anpassen: Dosis aus der Regel, Auswahl der Plätze nach Alter, Trainingsjahren und Sportart | Generatorregeln (`trainingRules.ts`) | aus; der Platz wird eine eigene Einheit ohne Zahlen, die der Mensch füllt |
-| Methoden 17 und 20 als benannte Vorlage | Studienvorlagen, Klasse «experimentell» | vom Betreiber geöffnet (09, Nr. 13), fachlich ungeprüft: nur von Hand wählbar, mit Hinweis und Startsperre; nie in Plan, Tagesvorschlag oder Antwort |
-| Methode 63 als benannte Vorlage | Studienvorlage, Klasse «experimentell» | nicht neu wählbar bis zur Fachprüfung; eine laufende Uhr bleibt bedienbar, und dieselben Zeiten lassen sich von Hand einstellen (Prüffälle) |
+| Methoden 17, 20 und 63 als benannte Vorlage | Studienvorlagen, Klasse «experimentell» | nicht neu wählbar, bis der Betreiber je Nummer entscheidet; eine laufende Uhr bleibt bedienbar, und dieselben Zeiten lassen sich von Hand einstellen (Prüffälle) |
 | Entscheidungsregel zum Wiederholungstest auf der Planseite («> 2,5 kg → Split-Plan», «Wettkampf freigegeben») | `programIndex.json`, Schwellen ohne Messfehler | in **jedem** Bau nicht mehr angezeigt; das Urteil steht im Verlauf des Tests. Ausgelöst hat sie nie etwas; der Text bleibt in den Daten |
 | Vorschlag aus Rückmeldungen, den Plan anzupassen (Trainer und Athlet) | Grenzen der 37, Schwellen in `adaptation.ts` | aus (umgestellt durch Wissenschaft 1). Zu **mehr** Belastung rät die App in keinem Bau (Schutzregeln) |
 | «Schwerpunkt» in Auswertung und Bericht | `insights.ts` | aus (ebenda) |

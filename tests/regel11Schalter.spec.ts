@@ -8,7 +8,7 @@ import { openGuest, EXPERIMENTAL_ON } from './helpers'
 
 /**
  * Regel 11 bei Werkzeugen (Betreiberentscheidung 07): hinter dem Vorschauschalter
- * steht nur noch die Vorlage 63; 17 und 20 hat der Betreiber geöffnet (09, Nr. 13). Alle anderen Uhrformate und alle
+ * stehen nur die Vorlagen 17, 20 und 63. Alle anderen Uhrformate und alle
  * Satzformen sind in jedem Bau wählbar und tragen Einordnung, Quellen und
  * Prüfstatus. Läuft in allen drei Bauarten:
  * `VITE_TRAINING_PLAN=off|on|preview scripts/cloud/bau.sh <ausgabe>`.
@@ -27,11 +27,11 @@ test('Schalter: Ungeprüftes nur in der Vorschau, Geprüftes auch im Betrieb', (
   expect([...CLOCK_FORMATS, ...NAMED_PRESETS, ...SET_FORMATS].every((f) => f.status === 'unreviewed')).toBe(true)
 })
 
-/** Genau diese Formate sind wählbar; Nr. 63 nur in der Vorschau. */
-const HIDDEN = ['kick_bursts']
+/** Genau diese Formate sind wählbar; die drei experimentellen nur in der Vorschau. */
+const HIDDEN = ['steady_60_60', 'sprints_30m', 'kick_bursts']
 const SELECTABLE = [
   'boxing', 'mma', 'grappling', 'tabata', 'max_60_60', 'four_by_four', 'sit_30_240', 'blocks_30_15', 'for_time', 'run_station', 'ladder',
-  'boxing_olympic', 'wrestling', 'judo', 'bjj', 'taekwondo', 'karate', 'muay_thai', 'kickboxing', 'box_bursts', 'steady_60_60', 'sprints_30m', ...(EXPERIMENTAL_ON ? HIDDEN : []),
+  'boxing_olympic', 'wrestling', 'judo', 'bjj', 'taekwondo', 'karate', 'muay_thai', 'kickboxing', 'box_bursts', ...(EXPERIMENTAL_ON ? HIDDEN : []),
 ]
 
 test('Uhr: je Bau genau diese Formate, jedes mit Prüfstatus und Herkunft', async ({ page }) => {

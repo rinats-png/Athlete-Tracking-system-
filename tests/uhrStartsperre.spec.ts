@@ -5,15 +5,16 @@ import { draftPain } from '../src/domain/pendingReport'
 import { clockStartBlock, type GuardFacts } from '../src/domain/clockGuard'
 import { methodSelectable } from '../src/domain/methodClass'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
-import { erwachsen, openGuest, uhrBestaetigen } from './helpers'
+import { erwachsen, EXPERIMENTAL_ON, openGuest, uhrBestaetigen } from './helpers'
 
 /**
  * Uhrvorlagen 17 und 20: Hinweis und Startsperre (Betreiberentscheidung 09, Nr. 13;
  * Bedingungen A1 bis D3 und T1 bis T9 in docs/training/SICHERHEITSPRUEFUNG-17-20.md).
  */
 const GUARDED = ['steady_60_60', 'sprints_30m']
-/** Wörtlich die Menge, die der Betreiber geöffnet hat. */
-const RELEASED = ['steady_60_60', 'sprints_30m']
+/** Wörtlich die Menge, die der Betreiber geöffnet hat; leer, solange die Sicherheitsprüfung aussteht. */
+const RELEASED: string[] = []
+const OPEN = EXPERIMENTAL_ON || RELEASED.length === GUARDED.length
 const LANGS = ['de', 'en', 'fr', 'es', 'nl', 'da', 'sv', 'nb']
 const ACTIVE = 'kydon.workout.active.v1'
 const FORMATS = [...NAMED_PRESETS, ...CLOCK_FORMATS]
@@ -87,6 +88,8 @@ test.describe('Fachlogik', () => {
 })
 
 test.describe('Oberfläche', () => {
+  test.skip(!OPEN, 'Vorlagen 17 und 20 sind in diesem Bau nicht wählbar')
+
   for (const id of GUARDED) {
     test(`${id}: Hinweis offen, Start erst nach Antwort und Bestätigung, danach neu`, async ({ page }) => {
       await openGuest(page)
@@ -242,6 +245,7 @@ async function zweiterTab(page: Page, id: string) {
 }
 
 test.describe('Angekreuzt, aber noch nicht gespeichert', () => {
+  test.skip(!OPEN, 'Vorlagen 17 und 20 sind in diesem Bau nicht wählbar')
   for (const id of GUARDED) {
     test(`${id}: der Haken der laufenden Einheit sperrt den Start; Haken weg, Sperre weg, gespeichert wird nichts`, async ({ page }) => {
       await heute(page)
@@ -353,6 +357,7 @@ const wechsle = (page: Page, id: string) => page.evaluate((x) => {
 }, id)
 
 test.describe('Haken, während eine andere Uhr läuft', () => {
+  test.skip(!OPEN, 'Vorlagen 17 und 20 sind in diesem Bau nicht wählbar')
   test('der Haken bleibt nach Verlassen und Rückkehr stehen; abgewählt bleibt er weg', async ({ page }) => {
     await heute(page)
     await neutraleUhr(page)
@@ -497,6 +502,7 @@ test('eine laufende Uhr mit 17, 20 oder 63 läuft ohne Alter, mit Beschwerden un
 })
 
 test.describe('Haken nur im Zwischenstand der früheren Fassung (Gegenprüfung G1, G2)', () => {
+  test.skip(!OPEN, 'Vorlagen 17 und 20 sind in diesem Bau nicht wählbar')
   const vorher = async (page: Page) => {
     await heute(page)
     await page.getByTestId('player-pain').check()
@@ -534,6 +540,7 @@ test.describe('Haken nur im Zwischenstand der früheren Fassung (Gegenprüfung G
 })
 
 test.describe('Haken unter einer fremden Uhr und in der Rotation (zweite Gegenprüfung)', () => {
+  test.skip(!OPEN, 'Vorlagen 17 und 20 sind in diesem Bau nicht wählbar')
   /** A kreuzt an und startet die Uhr, B ersetzt sie: oben Bs Uhr, darunter As ruhende Einheit. */
   const unterB = async (page: Page) => {
     await heute(page)
@@ -587,6 +594,7 @@ test('Zwischenstand: der Haken gilt für den Athleten seiner Einheit, nicht für
 })
 
 test.describe('Kennung des Hakens ohne starren Termin (dritte Gegenprüfung)', () => {
+  test.skip(!OPEN, 'Vorlagen 17 und 20 sind in diesem Bau nicht wählbar')
   const plan = (page: Page, change: { rotation?: boolean; weekday?: number }) => page.evaluate((c) => {
     const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
     const b = s.athletes.find((x: { id: string }) => x.id === s.activeAthleteId).trainingBlocks[0]

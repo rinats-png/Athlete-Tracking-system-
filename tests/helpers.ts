@@ -389,7 +389,7 @@ export const PLAN_LIVE = process.env.VITE_TRAINING_PLAN === 'on'
 export const ADVICE_ON = PLAN_LIVE || (PLAN_ON && process.env.VITE_PLAN_ADVICE === 'preview')
 /** Fälle zu Empfehlungen überspringen: Bereich an, Empfehlungen aus. Bei ausgeschaltetem Bereich prüfen sie weiter die Sperre. */
 export const SKIP_ADVICE = PLAN_ON && !ADVICE_ON
-/** Sind die experimentellen Vorlagen ohne Freigabe des Betreibers (Methode 63) in diesem Bau neu wählbar? */
+/** Sind die experimentellen Vorlagen (Methoden 17, 20, 63) in diesem Bau neu wählbar? */
 export const EXPERIMENTAL_ON = ADVICE_ON && !PLAN_LIVE
 export const ADVICE_OFF_REASON = 'Automatische Empfehlungen in diesem Bau aus'
 export const PLAN_OFF_REASON = 'Trainingsbereich in diesem Bau aus'
