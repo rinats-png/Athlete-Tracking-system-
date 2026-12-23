@@ -7,6 +7,7 @@ import { comparableByProtocol, isOutdatedProtocol, revisedVersionOf } from '../s
 import { selectForResult } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { protocolInfoSchema } from '../src/lib/store/schema'
+import { mitSjftKlassen } from './referenceFixture'
 
 /**
  * Messungen nach der früheren Anleitung (SJFT 12 m, SWFT 30 s Pause,
@@ -62,10 +63,16 @@ test('Verlauf, Vergleich und Bestleistung mischen alt und neu nicht', () => {
 test('keine Referenz für Messungen nach der früheren Anleitung', () => {
   expect(selectForResult(old1, JUDO)).toMatchObject({ primary: null, percentile: null, gap: 'old_protocol' })
   expect(selectForResult(new1, JUDO).gap).not.toBe('old_protocol')
-  // Eine neue SJFT-Messung vergleicht wieder; für den Anzuggriff gibt es derzeit keine geprüfte Referenz.
+  // Der Bestand vergleicht den SJFT nicht mehr (zu wenige belegte Personen); mit den archivierten Klassen zählt die Fassung der Anleitung.
   const sjft = (version: string | null) => ({ ...make('s', 'special_judo_fitness_test', '2027-01-10', 12, version), metrics: { sjft_index: 12 } })
-  expect(selectForResult(sjft('1.1'), JUDO).all.length).toBeGreaterThan(0)
-  expect(selectForResult(sjft(null), JUDO)).toMatchObject({ primary: null, gap: 'old_protocol' })
+  expect(selectForResult(sjft('1.1'), JUDO).all).toEqual([])
+  const zurueck = mitSjftKlassen()
+  try {
+    expect(selectForResult(sjft('1.1'), JUDO).all.length).toBeGreaterThan(0)
+    expect(selectForResult(sjft(null), JUDO)).toMatchObject({ primary: null, gap: 'old_protocol' })
+  } finally {
+    zurueck()
+  }
 })
 
 test('Oberfläche: Hinweis am alten Ergebnis, neue Eingabe trägt die Version', async ({ page }) => {

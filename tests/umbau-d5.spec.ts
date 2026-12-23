@@ -268,20 +268,22 @@ test.describe('Abnahme M1 und M13', () => {
     expect(radarProfile([cooper()], 'population', new Date('2026-12-01'), null, ctx([])).find((a) => a.axisId === 'endurance')!.basis!.label.de).toBe(VO2_POPULATION.cohortLabel.de)
   }))
 
-  test('M1: SJFT — Ergebnis und Bericht nennen dieselbe Bandregel und Stufe', async ({ page }) => {
-    const sjft = result('s', 'special_judo_fitness_test', '2026-11-01', 13, {
-      values: { totalThrows: 27 }, metrics: { totalThrows: 27, sjft_index: 13 }, ageYears: 28, ...empty,
-      protocol: { ...empty.protocol, version: revisedVersionOf('special_judo_fitness_test') },
+  // Bis zur Mindestgrösse stand hier der SJFT; seine Gruppen belegen zu wenige Personen und vergleichen nicht mehr.
+  test('M1: Griffkraft — Ergebnis und Bericht nennen dieselbe Regel und Gruppe', async ({ page }) => {
+    const griff = result('s', 'grip_strength', '2026-11-01', 45, {
+      values: { gripKg: 45, gripLeftKg: 44, posture: 1 }, metrics: { gripKg: 45, grip_mean_kg: 44.5 }, ageYears: 28, ...empty,
+      protocol: { ...empty.protocol, version: revisedVersionOf('grip_strength') },
     } as unknown as Partial<StoredResult>)
-    const rating = rateResult(sjft, ctx(['judo']))
-    expect(rating.basis).toBe('band')
-    const group = rating.comparison!.entry.cohortLabel.de
-    await seed(page, [sjft], (data) => { data.athletes[0].profile.disciplineId = 'judo' })
+    const erste = selectForResult(griff, ctx([])).all[0]
+    expect(erste).toBeTruthy()
+    const group = erste.comparison.entry.cohortLabel.de
+    await seed(page, [griff])
     await page.goto('/ergebnis/s', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('result-comparison')).toContainText(group)
+    await expect(page.getByTestId('result-comparison')).toHaveAttribute('data-rule', erste.ruleId)
     await page.goto('/bericht', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('report-group-special_judo_fitness_test')).toHaveText(group)
-    await expect(page.getByRole('row').filter({ has: page.getByTestId('report-group-special_judo_fitness_test') })).toContainText({ weak: 'Schwach', average: 'Durchschnitt', good: 'Gut', very_good: 'Sehr gut', elite: 'Elite' }[rating.level!]!)
+    await expect(page.getByTestId('report-group-grip_strength')).toContainText(group)
+    await expect(page.getByTestId('report-group-grip_strength').locator('..')).toHaveAttribute('data-rule', erste.ruleId)
   })
 
   test('M13: das Eigenprofil des Trainers zählt im Gruppenrang nicht mit', async ({ page }) => {

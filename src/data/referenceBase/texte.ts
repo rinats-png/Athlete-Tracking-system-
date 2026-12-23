@@ -27,6 +27,75 @@ const YYIR1_HINWEIS = {
   en: 'Average across many studies, from age 16; therefore only the distance to the average and no rank. KYDON matched the levels in the source to your performance level.',
 }
 
+const H_KLIMMZUG = {
+  de: 'Obergriff, aus gestreckten Armen, ohne Schwung. In der Quelle an einem gewölbten Balken statt an einer Stange. Bei der Musterung sind Fittere überrepräsentiert. 10 bis 20 % der Männer und 80 bis 90 % der Frauen schafften dort keinen Klimmzug.',
+  en: 'Overhand grip, from straight arms, no swing. The source used a beam instead of a bar. Fitter people are over-represented at conscription testing. There, 10 to 20% of the men and 80 to 90% of the women managed no pull-up.',
+}
+const H_REICH = {
+  de: 'Sprunghöhe aus Reichhöhe, aus dem Stand. Zahl der Versuche, Wertung und Armschwung nennt die Quelle nicht. Die Gruppen sind klein; deshalb nur der Abstand zum Mittel.',
+  en: 'Jump height from reach height, from standing. The source does not state number of attempts, scoring or arm swing. The groups are small; therefore only the distance to the average.',
+}
+const H_LAUF = {
+  de: 'Teil einer Testreihe in Schule oder Hochschule; Bahn, Zahl der Versuche und Pausen davor nennt die Quelle nicht. Die Werte gelten für die benannte Gruppe in China und nur für Männer und Jungen; deshalb nur der Abstand zum Mittel.',
+  en: 'Part of a test battery at school or university; the source does not state track, number of attempts or rest beforehand. The values apply to the named group in China and only to men and boys; therefore only the distance to the average.',
+}
+const H_LAUF_STUDENTEN = {
+  de: 'Teil einer Testreihe in Schule oder Hochschule; Bahn, Zahl der Versuche und Pausen davor nennt die Quelle nicht. Die Werte gelten für die benannte Gruppe in China und nur für Männer und Jungen; deshalb nur der Abstand zum Mittel. Die Studenten waren im Mittel 19,4 Jahre alt.',
+  en: 'Part of a test battery at school or university; the source does not state track, number of attempts or rest beforehand. The values apply to the named group in China and only to men and boys; therefore only the distance to the average. The students were 19.4 years old on average.',
+}
+const H_RUDERN_ZEIT = {
+  de: 'Auf dem Concept2 gemessen. Dämpfer und Zahl der Versuche nennt die Quelle nicht. Lizenzierte Ruderer aus sieben Vereinen, 36 bis 55 Personen je Gruppe; deshalb nur der Abstand zum Mittel.',
+  en: 'Measured on a Concept2. The source does not state damper setting or number of attempts. Licensed rowers from seven clubs, 36 to 55 people per group; therefore only the distance to the average.',
+}
+const H_RUDERN_WATT = {
+  de: 'Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel. Gemessen während der Regatta, Dämpfer und Vorermüdung sind nicht angegeben; die Gruppe über 18 Jahre war im Mittel 21,5 Jahre alt. Auf einem anderen Ergometer gilt der Vergleich nicht.',
+  en: 'Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer\'s formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting and prior fatigue not stated; the group over 18 was 21.5 years old on average. On another ergometer the comparison does not apply.',
+}
+const H_SJ = {
+  de: 'Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei.',
+  en: 'Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average. Two attempts in the source, three in the app.',
+}
+const H_BEEP = {
+  de: 'Die Quelle zählt nur ganz gelaufene Stufen; die App rundet deine Stufe dafür ab. Schulkinder aus einer Region, keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung.',
+  en: 'The source counts only completed levels; the app rounds your level down for this. Schoolchildren from one region, not a random sample. The percentile is therefore for orientation only.',
+}
+const H_MEDBALL = {
+  de: 'Ball 2 kg, sitzend mit dem Rücken an der Wand, bester von zwei Versuchen. Beinstellung und Messpunkt nennt die Quelle nicht. Spieler aus Regionalauswahlen; das Perzentil dient deshalb nur zur Orientierung. Die App wertet den besten von drei Versuchen.',
+  en: '2 kg ball, seated with the back against the wall, best of two attempts. The source does not state leg position or measuring point. Players from regional selections; the percentile is therefore for orientation only. The app uses the best of three attempts.',
+}
+const H_SPRUNGFB = {
+  de: 'Mit Armschwung, bester von zwei Versuchen; die App wertet den besten von drei. Den Messpunkt nennt die Quelle nicht. Spieler einer einzigen Akademie; das Perzentil dient deshalb nur zur Orientierung.',
+  en: 'With arm swing, best of two attempts; the app uses the best of three. The source does not state the measuring point. Players from a single academy; the percentile is therefore for orientation only.',
+}
+const H_CROSSFIT = {
+  de: 'Selbst eingetragene Bestzeiten aus Online-Profilen, niemand hat sie überprüft. Der Vergleich gilt nur mit der Standardlast der Anleitung. Wie viele Personen je Workout zählen, nennt die Quelle nicht; deshalb nur der Abstand zum Mittel. Bei Fran nennt die Quelle die Art der Klimmzüge nicht.',
+  en: 'Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average. For Fran the source does not state the type of pull-up.',
+}
+const H_LIEGE = {
+  de: 'Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Gruppen sind klein; deshalb nur der Abstand zum Mittel. Die Werte liegen laut Quelle eher zu hoch. Gewertet ist die Form mit gestrecktem Körper. Frauen, die ihn nicht schafften, sind hier nicht enthalten.',
+  en: 'Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The groups are small; therefore only the distance to the average. According to the source the values are rather too high. This is the straight-body form. Women who could not do it are not included here.',
+}
+const H_LIEGE_KNIE = {
+  de: 'Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Gruppen sind klein; deshalb nur der Abstand zum Mittel. Die Werte liegen laut Quelle eher zu hoch. Auf den Knien gewertet wurden nur Frauen, die den gestreckten Liegestütz nicht schafften.',
+  en: 'Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The groups are small; therefore only the distance to the average. According to the source the values are rather too high. Only women who could not do the straight-body push-up were scored on the knees.',
+}
+const H_SCHWIMM = {
+  de: 'Offizielle Wettkampfzeiten auf der 25-m-Bahn, bei 50, 100 und 400 m ohne Lagenangabe Freistil. Verglichen wird mit den Jahresbestzeiten 2003 bis 2019; ein einzelnes Rennen fällt dagegen meist etwas tiefer aus. Das Perzentil dient deshalb nur zur Orientierung. Ob das Alter am Renntag oder nach Jahrgang gezählt ist, nennt die Quelle nicht.',
+  en: 'Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only. The source does not state whether age is counted on race day or by year of birth.',
+}
+const H_PLANK = {
+  de: 'Eine Korrektur der Haltung ist erlaubt, beim zweiten Verlust endet der Test. Kinder aus elf Orten, keine Zufallsauswahl; bei den Jungen verlaufen die Werte nicht gleichmässig mit dem Alter. Das Perzentil dient deshalb nur zur Orientierung.',
+  en: 'One correction of posture is allowed; the test ends at the second loss of form. Children from eleven sites, not a random sample; for boys the values do not change evenly with age. The percentile is therefore for orientation only.',
+}
+const H_WINGATE = {
+  de: 'Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung. Die App startet fliegend und fragt die Bremsart nicht ab; auf einem anders gebremsten Rad gilt der Vergleich nicht.',
+  en: 'Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app uses a flying start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.',
+}
+const H_GRIFF = {
+  de: 'Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche, in der App drei. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung.',
+  en: 'Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts, in the app three. Not a random sample. The percentile is therefore for orientation only.',
+}
+
 export const GRUPPENTEXT: Record<string, Gruppentext> = {
   kdk_kniebeuge: {
     name: { de: 'Kraftdreikampf ohne unterstützende Ausrüstung, Wettkampfeinträge: Kniebeuge', en: 'Powerlifting without supportive equipment, competition entries: squat' },
@@ -91,6 +160,201 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
     hinweis: {
       de: 'Kleine Gruppen von 40 bis 91 Personen aus einem Land, mindestens 6 Stunden Training pro Woche. Die körperliche Reife wurde nicht erfasst; das Perzentil dient deshalb nur zur Orientierung.',
       en: 'Small groups of 40 to 91 people from one country, at least 6 hours of training per week. Physical maturity was not recorded; the percentile is therefore for orientation only.',
+    },
+  },
+  klimmzug_norwegen: {
+    name: { de: 'Musterung in Norwegen, 17 bis 21 Jahre', en: 'Conscription testing in Norway, 17 to 21 years' },
+    hinweis: H_KLIMMZUG,
+  },
+  reichhoehe_norwegen: {
+    name: { de: 'Erwachsene in Norwegen, Sprung mit Reichhöhe', en: 'Adults in Norway, jump and reach' },
+    hinweis: H_REICH,
+  },
+  lauf1000_schueler: {
+    name: { de: 'Schüler im ländlichen China, 2019', en: 'Male school students in rural China, 2019' },
+    hinweis: H_LAUF,
+  },
+  lauf1000_studenten: {
+    name: { de: 'Studenten in Jiangsu, China, 2021', en: 'Male university students in Jiangsu, China, 2021' },
+    hinweis: H_LAUF_STUDENTEN,
+  },
+  rudern_ungarn: {
+    name: { de: 'Rudern, Vereine in Ungarn', en: 'Rowing, clubs in Hungary' },
+    hinweis: H_RUDERN_ZEIT,
+  },
+  rudern_regatta: {
+    name: { de: 'Rudern Männer, nationale Spitze aus zehn Ländern', en: 'Men\'s rowing, national elite from ten countries' },
+    hinweis: H_RUDERN_WATT,
+  },
+  sj2_handball: {
+    name: { de: 'Handball Männer, internationales Niveau: Squat Jump', en: 'Men\'s handball, international level: squat jump' },
+    hinweis: H_SJ,
+  },
+  sj2_fussball: {
+    name: { de: 'Fussball Männer, halbprofessionell: Squat Jump', en: 'Men\'s football, semi-professional: squat jump' },
+    hinweis: H_SJ,
+  },
+  beep_galicien: {
+    name: { de: 'Schulkinder in Galicien, Spanien', en: 'Schoolchildren in Galicia, Spain' },
+    hinweis: H_BEEP,
+  },
+  medball_basketball: {
+    name: { de: 'Basketball-Nachwuchs, Regionalauswahlen in Portugal', en: 'Youth basketball, regional selections in Portugal' },
+    hinweis: H_MEDBALL,
+  },
+  sprung_fussball: {
+    name: { de: 'Fussball-Nachwuchs, eine Akademie in Polen', en: 'Youth football, one academy in Poland' },
+    hinweis: H_SPRUNGFB,
+  },
+  crossfit_selbst: {
+    name: { de: 'CrossFit-Profile, selbst gemeldete Zeiten', en: 'CrossFit profiles, self-reported times' },
+    hinweis: H_CROSSFIT,
+  },
+  liege40_gestreckt: {
+    name: { de: 'Erwachsene in Norwegen, 40 s gestreckt', en: 'Adults in Norway, 40 s with straight body' },
+    hinweis: H_LIEGE,
+  },
+  liege40_knie: {
+    name: { de: 'Frauen in Norwegen, 40 s auf den Knien', en: 'Women in Norway, 40 s on the knees' },
+    hinweis: H_LIEGE_KNIE,
+  },
+  schwimmen_kurzbahn: {
+    name: { de: 'Wettkampfschwimmen in Europa, 25-m-Bahn', en: 'Competitive swimming in Europe, 25 m pool' },
+    hinweis: H_SCHWIMM,
+  },
+  plank_kanada: {
+    name: { de: 'Kinder in Kanada, 8 bis 12 Jahre', en: 'Children in Canada, 8 to 12 years' },
+    hinweis: H_PLANK,
+  },
+  wingate_fussball_jung: {
+    name: { de: 'Fussballer in Griechenland, 12 bis 20 Jahre', en: 'Male football players in Greece, 12 to 20 years' },
+    hinweis: H_WINGATE,
+  },
+  wingate_fussball_erw: {
+    name: { de: 'Fussballer in Griechenland, 3. und 4. Liga, ab 22 Jahren', en: 'Male football players in Greece, 3rd and 4th division, from 22 years' },
+    hinweis: H_WINGATE,
+  },
+  griff_stehend_irland: {
+    name: { de: 'Erwachsene in Irland, stehend gemessen', en: 'Adults in Ireland, measured standing' },
+    hinweis: H_GRIFF,
+  },
+  cmj_valencia: {
+    name: { de: 'Sportstudierende in Spanien, Männer von 18 bis 24 Jahren', en: 'Sport science students in Spain, men aged 18 to 24' },
+    hinweis: {
+      de: 'Studierende einer Universität, mindestens dreimal je Woche aktiv, keine Bevölkerungsstichprobe. Auf der Kontaktmatte gemessen, zwei Versuche statt drei wie in der App. Ob die Hände an der Hüfte lagen, sagt die Quelle für diesen Sprung nicht ausdrücklich. Quartile von KYDON aus den Einzelwerten gerechnet.',
+      en: 'Students of one university, active at least three times a week, not a population sample. Measured on a contact mat, two attempts instead of three as in the app. For this jump the source does not say explicitly whether the hands were on the hips. Quartiles calculated by KYDON from the individual values.',
+    },
+  },
+  sj4_valencia: {
+    name: { de: 'Sportstudierende in Spanien, Männer von 18 bis 24 Jahren', en: 'Sport science students in Spain, men aged 18 to 24' },
+    hinweis: {
+      de: 'Studierende einer Universität, mindestens dreimal je Woche aktiv, keine Bevölkerungsstichprobe. Vier Sekunden in der Hocke gehalten, Hände an der Hüfte, auf der Kontaktmatte gemessen. Zwei Versuche, in der App drei. Quartile von KYDON aus den Einzelwerten gerechnet.',
+      en: 'Students of one university, active at least three times a week, not a population sample. Held in the squat for four seconds, hands on hips, measured on a contact mat. Two attempts, three in the app. Quartiles calculated by KYDON from the individual values.',
+    },
+  },
+  ttest_taekwondo: {
+    name: { de: 'Taekwondo, regionale Kämpfer aus dem Iran', en: 'Taekwondo, regional fighters from Iran' },
+    hinweis: {
+      de: 'Von Hand gestoppt, zuerst nach links gelaufen, jede Markierung mit der Hand berührt. Der schnellere von zwei Versuchen zählt; die App lässt zwei bis drei zu. Nur Männer mit Rot- oder Schwarzgurt aus einem Land. Median von KYDON aus den Einzelwerten gerechnet.',
+      en: 'Timed by hand, first movement to the left, every marker touched with the hand. The faster of two attempts counts; the app allows two to three. Only men with a red or black belt from one country. Median calculated by KYDON from the individual values.',
+    },
+  },
+  bjj_sprung: {
+    name: { de: 'Brasilianisches Jiu-Jitsu, Wettkämpfer aus Polen', en: 'Brazilian jiu-jitsu, competitors from Poland' },
+    hinweis: {
+      de: 'Männer mit Blau- bis Schwarzgurt aus zwei Vereinen, von lokalem bis internationalem Niveau. Der weitere von zwei Sprüngen zählt, in der App von dreien. Gelandet wurde auf Turnmatten. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet.',
+      en: 'Men with a blue to black belt from two clubs, from local to international level. The longer of two jumps counts, of three in the app. Landing was on gym mats. Combined by KYDON from two published subgroups.',
+    },
+  },
+  bjj_bank: {
+    name: { de: 'Brasilianisches Jiu-Jitsu, Wettkämpfer aus Polen', en: 'Brazilian jiu-jitsu, competitors from Poland' },
+    hinweis: {
+      de: 'Männer mit Blau- bis Schwarzgurt aus zwei Vereinen, von lokalem bis internationalem Niveau. Ob die Stange die Brust berühren und die Arme ganz gestreckt sein mussten, beschreibt die Quelle nicht; in der App ist beides Pflicht. Das Körpergewicht ist nicht berücksichtigt. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet.',
+      en: 'Men with a blue to black belt from two clubs, from local to international level. The source does not describe whether the bar had to touch the chest and the arms had to be fully extended; the app requires both. Body weight is not taken into account. Combined by KYDON from two published subgroups.',
+    },
+  },
+  bjj_judogi: {
+    name: { de: 'Brasilianisches Jiu-Jitsu, Wettkämpfer aus Polen', en: 'Brazilian jiu-jitsu, competitors from Poland' },
+    hinweis: {
+      de: 'Männer mit Blau- bis Schwarzgurt aus zwei Vereinen, von lokalem bis internationalem Niveau. Die Quelle zählt eine Wiederholung bei grösster Beugung im Ellbogen, die App erst, wenn das Kinn über der Griffhöhe ist. Griffstelle, Tempo und Umgang mit Teilwiederholungen nennt die Quelle nicht. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet.',
+      en: 'Men with a blue to black belt from two clubs, from local to international level. The source counts a repetition at maximum elbow flexion, the app only when the chin is above the grip height. The source does not state the grip position, the tempo or how partial repetitions are handled. Combined by KYDON from two published subgroups.',
+    },
+  },
+  bronco_super_rugby: {
+    name: { de: 'Super Rugby, gleiche Position', en: 'Super Rugby, same position' },
+    hinweis: {
+      de: 'Profis im Rugby Union, 2015 bis 2025. Auf Rasen, in Rugbyschuhen, Fuss auf der Linie, nach rund 20 Minuten Aufwärmen. Die Perzentile hat die Quelle aus einem Modell gerechnet. Das Alter nennt sie nur als Mittel (22 bis 25 Jahre); 18 bis 35 ist eine Annahme von KYDON.',
+      en: 'Rugby union professionals, 2015 to 2025. On grass, in rugby boots, foot on the line, after about 20 minutes of warm-up. The source calculated the percentiles from a model. It gives age only as an average (22 to 25 years); 18 to 35 is an assumption by KYDON.',
+    },
+  },
+  shuttle55_quebec: {
+    name: { de: 'Schulkinder in Québec, gleiches Lebensjahr', en: 'Schoolchildren in Quebec, same year of age' },
+    hinweis: {
+      de: 'In der Halle, jede Linie mit beiden Füssen überquert, der schnellere von zwei Läufen. Wie die Zeit genommen wurde und wie der Start war, nennt die Quelle nicht.',
+      en: 'Indoors, each line crossed with both feet, the faster of two runs. The source does not state how the time was taken or how the run started.',
+    },
+  },
+  klimmzugband_usa: {
+    name: { de: 'Kinder und Jugendliche in den USA, gleiche Altersgruppe', en: 'Children and adolescents in the USA, same age group' },
+    hinweis: {
+      de: 'Landesweite Erhebung von 2012. Obergriff, Fersen am Boden, gezählt wird, wenn die Brust das Band 20 cm unter der Stange berührt. Tempo und Abbruchregel nennt die Quelle nicht.',
+      en: 'Nationwide survey from 2012. Overhand grip, heels on the floor; a repetition counts when the chest touches the band 20 cm below the bar. The source does not state pace or stopping rule.',
+    },
+  },
+  bank10rm_studenten: {
+    name: { de: 'Studenten in den USA im Kraftkurs, gleiche Gewichtsklasse', en: 'Students in the USA on a strength course, same weight class' },
+    hinweis: {
+      de: 'Männer einer Hochschule, zu Beginn eines Kraftkurses, im Mittel knapp vier Jahre Erfahrung. Gilt nur für das Bankdrücken mit der Langhantel, nicht für die Summe des Tests. Die Personenzahlen weichen in zwei Tabellen der Quelle um bis zu zwei voneinander ab; hier steht die kleinere.',
+      en: 'Men at one university at the start of a strength course, with almost four years of experience on average. Applies only to the barbell bench press, not to the test total. Two tables in the source differ by up to two people per group; the smaller number is shown.',
+    },
+  },
+  carry_feuerwehr: {
+    name: { de: 'Feuerwehr-Anwärter in Ausbildung, Kalifornien', en: 'Firefighter trainees in California' },
+    hinweis: {
+      de: 'Letzter Test einer Reihe, im Freien, Zeit von Hand. Zwei Kettlebells vom Boden aufnehmen, gehen oder laufen, Absetzen erlaubt. Alter nur als «über 18» genannt; die Grenze 40 ist eine Annahme von KYDON.',
+      en: 'Last test of a series, outdoors, hand-timed. Two kettlebells picked up from the floor, walking or running, setting down allowed. Age is given only as “over 18”; the limit of 40 is an assumption by KYDON.',
+    },
+  },
+  sprung105_freizeit: {
+    name: { de: 'Freizeitaktive Erwachsene, gleiches Geschlecht', en: 'Recreationally active adults, same sex' },
+    hinweis: {
+      de: 'Mehr als vier Stunden Training je Woche, im Mittel 37 Jahre. Mit einem optischen Gitter gemessen, Hände an der Hüfte, bester von drei Durchgängen. Ohne obere Altersgrenze in der Quelle; 60 ist eine Annahme von KYDON.',
+      en: 'More than four hours of training a week, 37 years on average. Measured with an optical grid, hands on hips, best of three rounds. The source gives no upper age limit; 60 is an assumption by KYDON.',
+    },
+  },
+  klimmzug1rm_polizei: {
+    name: { de: 'Spezialeinheit der Polizei in Australien, Männer', en: 'Special police unit in Australia, men' },
+    hinweis: {
+      de: 'Eine einzige Einheit mit betreutem Krafttraining. Griff weiter als schulterbreit, Gewicht am Gürtel, Kinn über die Stange. Ob aus gestreckten Armen begonnen wurde, sagt die Quelle nicht. Auch das Alter nennt sie nicht; 21 bis 50 ist eine Annahme von KYDON.',
+      en: 'A single unit with supervised strength training. Grip wider than shoulder width, weight on a belt, chin over the bar. The source does not say whether the pull started from straight arms. It does not state age either; 21 to 50 is an assumption by KYDON.',
+    },
+  },
+  laktat4_fussball: {
+    name: { de: 'Berufsfussballer, 3. und 4. Liga in Deutschland', en: 'Professional footballers, German third and fourth division' },
+    hinweis: {
+      de: 'Laufband ohne Steigung, Schwelle fest bei 4 mmol/l, alle Positionen mit Torhütern zusammen, zu Beginn der Vorbereitung. Alle über 18, im Mittel 25 Jahre; die obere Grenze 35 ist eine Annahme von KYDON.',
+      en: 'Treadmill without incline, threshold fixed at 4 mmol/l, all positions together including goalkeepers, at the start of pre-season. All over 18, 25 years on average; the upper limit of 35 is an assumption by KYDON.',
+    },
+  },
+  laktat_dmax_kader: {
+    name: { de: 'Nachwuchskader in Deutschland, verschiedene Sportarten', en: 'Youth squad athletes in Germany, various sports' },
+    hinweis: {
+      de: 'Laufband mit 1 % Steigung, Schwelle nach dem modifizierten Dmax-Verfahren, der erste Punkt liegt dort, wo die Kurve die Steigung 1 erreicht. Nur ausbelastete Tests, 100 von 248 Personen. Die Sportarten stehen in der Quelle nicht getrennt. Das Alter nennt sie nur als Mittel (15 bis 16 Jahre); die Grenze 13 ist eine Annahme von KYDON.',
+      en: 'Treadmill at 1% incline, threshold by the modified Dmax method, with the first point where the curve reaches a slope of 1. Only tests to exhaustion, 100 of 248 people. The source does not separate the sports. It gives age only as an average (15 to 16 years); the lower limit of 13 is an assumption by KYDON.',
+    },
+  },
+  fv_ergometer_fussball: {
+    name: { de: 'Fussballer regionaler Vereine, Männer', en: 'Regional-level footballers, men' },
+    hinweis: {
+      de: 'Verglichen wird nur die Leistung in Watt. Die Kraft misst die Quelle als Bremslast, nicht als Kraft am Pedal. Das Alter nennt sie nur als Mittel; die Grenzen 18 bis 35 sind eine Annahme von KYDON.',
+      en: 'Only the power in watts is compared. The source measures force as brake load, not as force on the pedal. It gives age only as an average; the limits 18 to 35 are an assumption by KYDON.',
+    },
+  },
+  fv_ergometer_marathon: {
+    name: { de: 'Freizeitläuferinnen, Marathon', en: 'Recreational runners, marathon, women' },
+    hinweis: {
+      de: 'Verglichen wird nur die Leistung in Watt. Die Kraft misst die Quelle als Bremslast, nicht als Kraft am Pedal. Das Alter nennt sie nur als Mittel; die Grenzen 22 bis 58 sind eine Annahme von KYDON.',
+      en: 'Only the power in watts is compared. The source measures force as brake load, not as force on the pedal. It gives age only as an average; the limits 22 to 58 are an assumption by KYDON.',
     },
   },
 }

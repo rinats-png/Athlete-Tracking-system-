@@ -77,6 +77,7 @@ export interface CriticalSpeedFit {
  * Keine Zahl, wenn weniger als zwei gültige Läufe, alle gleich lang oder
  * Steigung bzw. Achsenabschnitt negativ sind.
  */
+export const CS_MIN_SHARE_OF_LONGEST = 0.7
 export function criticalSpeedFromRuns(runs: RunPoint[]): CriticalSpeedFit | null {
   const valid = runs.filter((r) => finite(r.meters, r.seconds) && r.meters > 0 && r.seconds > 0)
   const used = valid.filter((r) => r.seconds >= CS_MIN_SECONDS && r.seconds <= CS_MAX_SECONDS)
@@ -90,6 +91,10 @@ export function criticalSpeedFromRuns(runs: RunPoint[]): CriticalSpeedFit | null
   const speed = sxy / sxx
   const reserve = md - speed * mt
   if (!(speed > 0) || reserve < 0) return null
+  // Plausibilitätsgrenze, von KYDON gesetzt (vorläufig): liegt die Steigung weit
+  // unter dem Tempo des längsten Laufs, war mindestens ein Lauf nicht maximal.
+  const longest = used.reduce((a, r) => (r.seconds > a.seconds ? r : a))
+  if (speed < CS_MIN_SHARE_OF_LONGEST * (longest.meters / longest.seconds)) return null
   let seeMeters: number | null = null
   if (n >= 3) {
     const ss = used.reduce((a, r) => a + (r.meters - (speed * r.seconds + reserve)) ** 2, 0)

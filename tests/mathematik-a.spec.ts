@@ -32,7 +32,7 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { disciplineById, DISCIPLINES } from '../src/data/sportProfiles'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import type { RadarAxis } from '../src/types/domain'
-import { withReference } from './referenceFixture'
+import { mitSjftKlassen, withReference } from './referenceFixture'
 
 /**
  * Unabhängige Nachrechnung (Teil A): Leistungsbewertung und Statistik.
@@ -1254,25 +1254,60 @@ test.describe('Gruppe und Team', () => {
 
 /**
  * Richtung je Kennzahl, von Hand aus der Bedeutung der Grösse: mehr Höhe,
- * Weite, Kraft, Würfe, Sauerstoffaufnahme ist besser; der SJFT-Index
- * (Herzfrequenz je Wurf) ist kleiner besser.
+ * Weite, Kraft, Leistung, Tempo, Sauerstoffaufnahme ist besser, auch länger im
+ * Unterarmstütz; Zeit für eine feste Strecke ist kleiner besser.
  */
 const OWN_DIRECTION: Record<string, 'higher_is_better' | 'lower_is_better'> = {
-  'countermovement_jump|jumpHeightCm': 'higher_is_better',
-  'grip_strength|gripKg': 'higher_is_better',
+  'bench_press_1rm|one_rm_kg': 'higher_is_better',
   'bench_press_1rm|relative_strength_bw': 'higher_is_better',
-  'deadlift_1rm|relative_strength_bw': 'higher_is_better',
+  'back_squat_1rm|one_rm_kg': 'higher_is_better',
   'back_squat_1rm|relative_strength_bw': 'higher_is_better',
-  'special_judo_fitness_test|sjft_index': 'lower_is_better',
-  'special_judo_fitness_test|totalThrows': 'higher_is_better',
+  'deadlift_1rm|one_rm_kg': 'higher_is_better',
+  'deadlift_1rm|relative_strength_bw': 'higher_is_better',
+  'strength_10rm|press10RmKg': 'higher_is_better',
+  'weighted_pull_up_1rm|total_load_kg': 'higher_is_better',
+  'weighted_pull_up_1rm|total_load_bw': 'higher_is_better',
+  'pull_up_max_reps|reps': 'higher_is_better',
+  'judogi_chin_up_reps|reps': 'higher_is_better',
+  'inverted_row_max_reps|reps': 'higher_is_better',
+  'modified_push_up_test|reps': 'higher_is_better',
+  'grip_strength|gripKg': 'higher_is_better',
+  'grip_strength|grip_mean_kg': 'higher_is_better',
+  'plank_hold|durationSeconds': 'higher_is_better',
+  'countermovement_jump|jumpHeightCm': 'higher_is_better',
+  'squat_jump|jumpHeightCm': 'higher_is_better',
+  'vertical_jump_reach|jumpHeightCm': 'higher_is_better',
+  'multiple_jump_test|rsi': 'higher_is_better',
   'standing_broad_jump|distanceM': 'higher_is_better',
+  'seated_med_ball_throw|distanceM': 'higher_is_better',
+  'fv_profile_ergometer|pmaxW': 'higher_is_better',
+  'wingate_30s|avgPowerW': 'higher_is_better',
+  'row_2000m|avg_power_w': 'higher_is_better',
+  'lactate_step_test|thresholdSpeed': 'higher_is_better',
   'vo2max_ergospirometry|vo2max_ml_kg_min': 'higher_is_better',
-  'yo_yo_ir1|totalDistanceM': 'higher_is_better',
+  'row_2000m|durationSeconds': 'lower_is_better',
+  'bronco_shuttle_1200m|durationSeconds': 'lower_is_better',
+  'farmers_carry|durationSeconds': 'lower_is_better',
+  'shuttle_5x5m|durationSeconds': 'lower_is_better',
+  't_test_agility|durationSeconds': 'lower_is_better',
 }
 function ownDirection(e: ReferenceEntry) {
   const d = OWN_DIRECTION[`${e.testSlug}|${e.metricKey}`]
   expect(d, `Richtung fehlt in der Liste: ${e.testSlug}|${e.metricKey}`).toBeTruthy()
   return d
+}
+
+/**
+ * Der Eintrag, als hätte die Quelle 500 Personen und trüge eine Stufe. So
+ * bleibt jede Wertereihe des Bestands gerechnet; was die wirkliche Grösse der
+ * Gruppe davon zeigt, prüft `gruppengroesse.spec.ts`. Ab 400 Personen gelten
+ * die Marken von P5 bis P95, hier von Hand ausgewählt.
+ */
+function vollGross(e: ReferenceEntry) {
+  const { orientationOnly: _o, fieldRanking: _f, medianCi: _c, ...rest } = e
+  const scale = e.percentileAnchors ?? [10, 25, 50, 75, 90, 99]
+  const keep = scale.map((_p, i) => i).filter((i) => scale[i] >= 5 && scale[i] <= 95)
+  return { entry: { ...rest, persons: 500 } as ReferenceEntry, scale: keep.map((i) => scale[i]), values: keep.map((i) => e.values![i]) }
 }
 
 /** Platz in einer Stützstellenreihe, nach der Beschreibung der Methode neu geschrieben. */
@@ -1317,7 +1352,9 @@ test.describe('Referenzen', () => {
     const r = rng(60)
     let inside = 0
     let outside = 0
-    for (const entry of list) {
+    const abweichend: string[] = []
+    for (const roh of list) {
+      const { entry, scale, values } = vollGross(roh)
       const lower = ownDirection(entry) === 'lower_is_better'
       for (let i = 0; i < entry.values!.length - 1; i++) expect(lower ? entry.values![i] >= entry.values![i + 1] : entry.values![i] <= entry.values![i + 1], entry.id).toBe(true)
       const min = Math.min(...entry.values!)
@@ -1325,25 +1362,30 @@ test.describe('Referenzen', () => {
       const probes = [...entry.values!, ...Array.from({ length: 25 }, () => min - (max - min) * 0.2 + r() * (max - min) * 1.4)]
       for (const v of probes) {
         const floored = entry.valueFloor ? Math.floor(v / entry.valueFloor + 1e-9) * entry.valueFloor : v
-        const mine = myPlace(entry, floored)
+        const mine = myPlace({ ...entry, values, percentileAnchors: scale }, floored)
         const got = compareToEntry(entry, v, ownDirection(entry))
-        const p = entry.orientationOnly ? got.orientationPercentile : got.percentile
-        if (entry.orientationOnly) expect(got.percentile).toBeNull()
+        const p = got.percentile
+        // Dieselbe Reihe nur zur Orientierung: gleiche Zahl im eigenen Feld, nie als Perzentil.
+        const nur = compareToEntry({ ...entry, orientationOnly: true }, v, ownDirection(entry))
+        let gleich = nur.percentile === null && (nur.orientationPercentile ?? null) === (p ?? null)
         if (mine.percentile == null) {
-          expect(p ?? null).toBeNull()
-          expect(got.percentileRange).toEqual(mine.range)
+          const range = got.percentileRange
+          gleich &&= p == null && range != null && range.from === mine.range!.from && range.to === mine.range!.to
           outside++
         } else {
-          close(p, mine.percentile, 1e-9, entry.id)
+          gleich &&= typeof p === 'number' && Math.abs(p - mine.percentile) <= 1e-9
           inside++
         }
+        // Gesammelt statt je Probe geprüft: über 15 000 Einzelprüfungen dauern Minuten.
+        if (!gleich) abweichend.push(`${entry.id} ${v}: App ${p} ${JSON.stringify(got.percentileRange)}, eigen ${JSON.stringify(mine)}, Orientierung ${nur.percentile}/${nur.orientationPercentile}`)
       }
     }
+    expect(abweichend).toEqual([])
     expect(inside).toBeGreaterThan(1500)
     expect(outside).toBeGreaterThan(300)
   })
 
-  const syn = (more: Partial<ReferenceEntry>) => ({ testSlug: 't', metricKey: 'm', cohort: 'population', cohortLabel: { de: 'x', en: 'x' }, sex: 'all', ageMin: 0, ageMax: 120, quality: 'A', source: { study: 's', n: 1, license: 'cc_by' }, method: 'mean_sd', ...more }) as ReferenceEntry
+  const syn = (more: Partial<ReferenceEntry>) => ({ testSlug: 't', metricKey: 'm', cohort: 'population', cohortLabel: { de: 'x', en: 'x' }, sex: 'all', ageMin: 0, ageMax: 120, quality: 'A', source: { study: 's', n: 500, license: 'cc_by' }, method: 'mean_sd', ...more }) as ReferenceEntry
 
   test('A-61 Perzentil aus Mittelwert und Streuung (Normalverteilung), beide Richtungen', () => {
     const r = rng(61)
@@ -1379,12 +1421,17 @@ test.describe('Referenzen', () => {
 
   test('A-63/64 Bänder: Rundung auf das Quellraster und Stufe', () => {
     const levels = ['weak', 'average', 'good', 'very_good', 'elite']
+    // Im Bestand steht keine Klasse mehr (Regel der Gruppengrössen); gerechnet wird mit den archivierten SJFT-Tabellen.
+    expect(REFERENCES.filter((e) => e.method === 'bands')).toEqual([])
+    const zurueck = mitSjftKlassen()
     const list = REFERENCES.filter((e) => e.method === 'bands')
-    expect(list.length).toBeGreaterThan(0)
+    zurueck()
+    expect(list).toHaveLength(4)
     const r = rng(63)
     for (const entry of list) {
       const b = entry.bands!
-      const lower = ownDirection(entry) === 'lower_is_better'
+      // SJFT: der Index (Herzfrequenz je Wurf) ist kleiner besser, die Zahl der Würfe grösser.
+      const lower = entry.metricKey === 'sjft_index'
       const edges = b.flatMap((x) => (x.upTo == null ? [] : [x.upTo]))
       const probes = [...edges, ...edges.map((e) => e + 0.004), ...edges.map((e) => e + 0.006), ...Array.from({ length: 200 }, () => Math.min(...edges) - 3 + r() * (Math.max(...edges) - Math.min(...edges) + 6))]
       for (const v of probes) {
@@ -1430,6 +1477,7 @@ test.describe('Referenzen', () => {
       method: e.requires?.methods?.[0] ?? null,
       protocolVersion: e.requires?.protocolVersions?.[0] ?? null,
       values: e.requires?.values,
+      bodyWeightKg: e.requires?.bodyWeightKg ? (e.requires.bodyWeightKg.upTo ?? e.requires.bodyWeightKg.above + 10) : null,
     }
   }
 
@@ -1449,6 +1497,13 @@ test.describe('Referenzen', () => {
       }
       if (e.disciplineIds) expect(exclusionOf(e, { ...p, disciplineIds: [] })).toBe('discipline_mismatch')
       if (e.requires?.methods) expect(exclusionOf(e, { ...p, method: null })).toBe('method_unknown')
+      if (e.requires?.bodyWeightKg) {
+        const { above, upTo } = e.requires.bodyWeightKg
+        // «über … bis …»: die untere Grenze gehört nicht dazu, die obere schon.
+        expect(exclusionOf(e, { ...p, bodyWeightKg: null }), e.id).toBe('setting_unknown')
+        expect(exclusionOf(e, { ...p, bodyWeightKg: above }), e.id).toBe('setting_mismatch')
+        if (upTo != null) expect(exclusionOf(e, { ...p, bodyWeightKg: upTo + 0.1 }), e.id).toBe('setting_mismatch')
+      }
       n++
     }
     expect(n).toBeGreaterThan(130)
@@ -1462,15 +1517,19 @@ test.describe('Referenzen', () => {
       return sport + { A: 30, B: 20, C: 10, D: 0 }[e.quality] + (rated ? 5 : e.method === 'median' || e.method === 'mean' ? 2 : 0)
     }
     let multi = 0
+    let mitStufe = 0
     const r = rng(67)
     const slugs = [...new Set(REFERENCES.map((e) => e.testSlug).filter((x) => x !== '*'))]
     for (let i = 0; i < 1200; i++) {
       const own = REFERENCES.filter((e) => e.testSlug === slugs[i % slugs.length])
+      // Im Bestand trägt zurzeit keine Regel eine Stufe; in jedem zweiten Durchgang tragen sie die Regeln dieses Tests.
+      const vorher = own.map((e) => ({ e, orientationOnly: e.orientationOnly, persons: e.persons }))
+      if (Math.floor(i / slugs.length) % 2) for (const e of own) { delete e.orientationOnly; e.persons = 500 }
       const base = own[Math.floor(r() * own.length)]
       const p = personFor(base)
       if (i % 3 === 0) p.ageYears = 18 + Math.floor(r() * 60)
       const values: Record<string, number> = { ...(base.requires?.values ?? {}) }
-      for (const e of own) values[e.metricKey] = e.values ? (e.values[1] + e.values[2]) / 2 : (e.mean ?? e.median ?? e.anchor ?? e.bands?.[0]?.upTo ?? 10)
+      for (const e of own) values[e.metricKey] = e.values ? (e.values.length > 2 ? (e.values[1] + e.values[2]) / 2 : e.values[0]) : (e.mean ?? e.median ?? e.anchor ?? e.bands?.[0]?.upTo ?? 10)
       const sel = selectReferences(base.testSlug, values, p)
       const ids = sel.all.map((c) => c.ruleId)
       REFERENCES.reverse()
@@ -1492,8 +1551,16 @@ test.describe('Referenzen', () => {
       const first = sel.all.find((c) => !c.comparison.entry.orientationOnly && (c.comparison.percentile != null || c.comparison.band != null))
       expect(sel.primary?.ruleId).toBe(first?.ruleId)
       expect(sel.percentile?.ruleId).toBe(sel.primary?.comparison.percentile != null ? sel.primary.ruleId : undefined)
+      if (first) mitStufe++
+      for (const { e, orientationOnly, persons } of vorher) {
+        if (orientationOnly == null) delete e.orientationOnly
+        else e.orientationOnly = orientationOnly
+        if (persons == null) delete e.persons
+        else e.persons = persons
+      }
     }
     expect(multi).toBeGreaterThan(20)
+    expect(mitStufe).toBeGreaterThan(100)
   })
 
   test('A-68 Gründe ohne Stufe, gesperrte Normen, Varianten, Nachschlagen', () => {
@@ -1533,18 +1600,19 @@ test.describe('Referenzen', () => {
       expect(got.level).toBe(level)
       done++
     }
-    const list = REFERENCES.filter((e) => e.method === 'percentiles' && !e.orientationOnly)
-    for (const entry of list) {
-      const scale = entry.percentileAnchors ?? [10, 25, 50, 75, 90, 99]
+    const list = REFERENCES.filter((e) => e.method === 'percentiles')
+    for (const roh of list) {
+      const { entry, scale, values } = vollGross(roh)
       const dir = ownDirection(entry)
       const sign = dir === 'higher_is_better' ? 1 : -1
       for (const level of ['average', 'good', 'very_good', 'elite'] as const) {
         const p = thresholds[level]
         const k = scale.findIndex((s) => s >= p)
         let want: number | null = null
-        if (k >= 0 && p >= scale[0]) {
-          if (scale[k] === p) want = entry.values![k]
-          else if (!entry.withheldAnchors?.some((w) => w > scale[k - 1] && w < scale[k])) want = entry.values![k - 1] + ((p - scale[k - 1]) / (scale[k] - scale[k - 1])) * (entry.values![k] - entry.values![k - 1])
+        // Aus dem Median allein entsteht kein Ziel: eine Stützstelle ist keine Verteilung.
+        if (k >= 0 && p >= scale[0] && scale.length > 1) {
+          if (scale[k] === p) want = values[k]
+          else if (!entry.withheldAnchors?.some((w) => w > scale[k - 1] && w < scale[k])) want = values[k - 1] + ((p - scale[k - 1]) / (scale[k] - scale[k - 1])) * (values[k] - values[k - 1])
         }
         const own = sign > 0 ? Math.min(...entry.values!) - 1 : Math.max(...entry.values!) + 1
         const got = targetForNextLevel({ entry } as never, current[level], own, dir)
@@ -1897,7 +1965,7 @@ test.describe('Nachkommastellen, führende Grundlage, Belegstufe, Kohorte', () =
       metricKey,
       method,
       ...(method === 'percentiles'
-        ? { values: testSlug === 'row_2000m' ? [520, 490, 460, 430, 400, 370] : [30, 35, 40, 45, 50, 55] }
+        ? { percentileAnchors: [10, 25, 50, 75, 90, 95], values: testSlug === 'row_2000m' ? [520, 490, 460, 430, 400, 370] : [30, 35, 40, 45, 50, 55] }
         : { mean: testSlug === 'row_2000m' ? 440 : 42, sd: testSlug === 'row_2000m' ? 40 : 7 }),
       cohort: (g === 'none' ? 'population' : 'athlete') as 'population' | 'athlete',
       disciplineIds: g === 'own' ? ['mma'] : g === 'other' ? ['judo'] : undefined,
@@ -1907,7 +1975,7 @@ test.describe('Nachkommastellen, führende Grundlage, Belegstufe, Kohorte', () =
       ageMax: 120,
     })
     const interpolate = (v: number[], x: number) => {
-      const ps = [10, 25, 50, 75, 90, 99]
+      const ps = [10, 25, 50, 75, 90, 95]
       for (let k = 0; k < 5; k++) if ((x - v[k]) * (x - v[k + 1]) <= 0) return ps[k] + ((x - v[k]) / (v[k + 1] - v[k])) * (ps[k + 1] - ps[k])
       throw new Error('ausserhalb')
     }

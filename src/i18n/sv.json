@@ -207,7 +207,9 @@
     "phaseSet": "Serie {{n}} av {{of}}",
     "phaseRest": "Vila",
     "showMore": "Visa {{count}} till",
-    "showLess": "Visa färre"
+    "showLess": "Visa färre",
+    "splitTime": "Mätsträcka enligt mellantiderna: {{time}} s",
+    "splitHint": "Fyll i antingen tiden för mätsträckan eller båda mellantiderna från en 40 m-sprint."
   },
   "history": {
     "title": "Historik",
@@ -406,7 +408,28 @@
     "bodySide": "Kroppssida",
     "pullGrip": "Grepp",
     "turnLeftS": "Tid, vändning på vänster ben",
-    "turnRightS": "Tid, vändning på höger ben"
+    "turnRightS": "Tid, vändning på höger ben",
+    "raceTime": "Typ av tid",
+    "brakeLoad": "Bromslast",
+    "stopRule": "Stoppregel",
+    "pushUpForm": "Armhävningens form",
+    "workoutLoad": "Belastning i passet",
+    "liftEvent": "Var lyftet gjordes",
+    "liftGear": "Utrustning",
+    "dopingTested": "Dopningskontroll",
+    "broncoForm": "Genomförande",
+    "rugbyPosition": "Position (rugby union)",
+    "lineRule": "Vändning vid linjen",
+    "rowForm": "Utförande",
+    "pressExercise": "Pressövning",
+    "carryForm": "Vikt och sträcka",
+    "jumpForm": "Beräkning",
+    "fvForm": "Upplägg",
+    "lactateForm": "Steg och tröskel",
+    "dragFactor": "Drag factor (visas på maskinen)",
+    "split20S": "Tid vid 20 m",
+    "split40S": "Tid vid 40 m",
+    "flyingRunUp": "Ansats"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -509,7 +532,11 @@
     "hrDropBpm": "Pulsfall (bpm)",
     "total3RmKg": "Summa av de tre 3RM (kg)",
     "total10RmKg": "Summa av de tre 10RM (kg)",
-    "slowerSideTimeS": "Tid, långsammare sida (s)"
+    "slowerSideTimeS": "Tid, långsammare sida (s)",
+    "grip_mean_kg": "Greppstyrka, medelvärde av båda händerna",
+    "race_station_change": "Minsta förändring per station",
+    "press10RmKg": "Press 10RM",
+    "rsi": "Reaktivt styrkeindex (RSI)"
   },
   "categoriesShort": {
     "endurance": "Uthållighet",
@@ -532,7 +559,13 @@
     "notANumber": "Inget entydigt tal – t.ex. {{example}}",
     "date": "Ange ett giltigt datum",
     "choice": "Välj ett av alternativen",
-    "flightPerJump": "Mer än 1 s flygtid per hopp är inte möjligt. Kontrollera antal hopp och flygtid."
+    "flightPerJump": "Mer än 1 s flygtid per hopp är inte möjligt. Kontrollera antal hopp och flygtid.",
+    "splitBoth": "Fyll i båda mellantiderna",
+    "splitOrder": "Tiden vid 40 m måste vara större än tiden vid 20 m",
+    "splitConflict": "Tiden stämmer inte med mellantiderna. Fyll bara i det ena",
+    "splitRunUp": "Med mellantider är ansatsen 20 m från stillastående. Ändra uppgiften om ansatsen",
+    "carryMismatch": "Vikten eller sträckan stämmer inte med 2 × 18 kg och 4 × 22,86 m (91 m). Så här blir det ingen jämförelse.",
+    "rsiMismatch": "Indexet stämmer inte med hopphöjd och kontakttid. Det avser höjd i meter delat med kontakttid i sekunder. Så här blir det ingen jämförelse."
   },
   "attempts": {
     "title": "Försök",
@@ -572,7 +605,9 @@
     "noBodyWeight": "Ingen kroppsvikt registrerad — relativ styrka kan inte beräknas",
     "noBenchmarkContext": "Kön eller ålder saknas — ingen percentiljämförelse möjlig",
     "submaximal": "RPE under 8: inte utfört till max",
-    "estimatedFromManyReps": "1RM skattat från många repetitioner — större spridning"
+    "estimatedFromManyReps": "1RM skattat från många repetitioner — större spridning",
+    "csImplausible": "De här loppen ger inget rimligt värde: minst ett var troligen inte maximalt (KYDON-regel, inte vetenskapligt granskad).",
+    "runOutside": "Ett lopp under 2 eller över 15 minuter räknas inte; utan tre giltiga lopp finns inget skattningsfel."
   },
   "charts": {
     "unavailable": "Diagrammet kunde inte laddas. Värdena finns i sin helhet i tabellvyn.",
@@ -738,7 +773,11 @@
       "protocol_deviation": "För den här mätningen är en avvikelse från protokollet eller ett avbrott noterat. Jämförelsevärdena gäller bara för det fullständiga genomförandet.",
       "other_setting": "Jämförelsevärdena gäller bara för en viss förutsättning, till exempel en enda repetition eller en fast bollvikt. Din mätning avviker och förblir jämförbar med dig själv.",
       "no_variant": "Referensvärdena gäller för ett visst utförande av testet. För den här mätningen framgår inte hur det utfördes; du kan lägga till det genom att korrigera värdet.",
-      "other_variant": "Referensvärdena gäller för ett annat utförande av testet än din mätning. Värdet går fortfarande att jämföra med dig själv."
+      "other_variant": "Referensvärdena gäller för ett annat utförande av testet än din mätning. Värdet går fortfarande att jämföra med dig själv.",
+      "small_sample": "Jämförelsegruppen har bara 30 till 49 personer. Därför visas bara gruppens mittvärde som grov orientering; en nivå eller en rang vore inte tillförlitlig med så få personer.",
+      "field_only": "Jämförelsen gäller bara personer som har deltagit i tävlingar, inte alla som tränar. Därför visas jämförelsen med tävlingsfältet, men ingen nivå.",
+      "sample_unproven": "Det finns jämförelsevärden för den här mätningen, men gruppen är för liten eller så styrker källan inte hur många olika personer den omfattar. Därför jämför KYDON här bara med dina egna värden.",
+      "data_doubt": "Det finns jämförelsevärden för det här testet, men det råder tvivel om källans ursprungliga data som inte har gått att reda ut. Därför jämför KYDON här bara med dina egna värden."
     },
     "basisPercentile": "från percentil {{percentile}} mot {{group}}",
     "basisBand": "från källans band \"{{band}}\", mot {{group}}",
@@ -1239,7 +1278,7 @@
       "trendMeta": "7-dagarsmedel mot de 7 innan",
       "trendNeeds": "kräver 3 vägningar i var och en av två veckor",
       "ratio": "Belastningskvot {{ratio}} (7 mot 28 dagar)",
-      "ratioNeeds": "kvot från 14 registrerade dagar av 28",
+      "ratioNeeds": "kvot efter fyra fullständigt registrerade veckor; en vilodag är en post utan pass",
       "completeness": "{{pct}} % av de senaste 14 dagarna registrerade",
       "noJudgement": "Inget här är en rekommendation."
     },
@@ -1557,18 +1596,20 @@
     "noCategory": "Ingen sport i profilen",
     "noCategoryBody": "En sportmodul behöver en sport. Ange den i profilen, så står dina siffror här.",
     "criticalSpeed": "Kritisk hastighet",
-    "criticalSpeedSub": "Från två maximala löpningar med olika längd.",
+    "criticalSpeedSub": "Från maximala lopp med olika längd (2 till 15 minuter).",
     "criticalSpeedPace": "{{pace}} per km",
     "reserve": "Distansreserv {{meters}} m",
-    "fromTwoRuns": "Från {{first}} och {{second}}.",
+    "fromTwoRuns": "Från {{first}} och {{second}}. Uppskattning: två lopp visar inte hur väl linjen passar.",
     "toHistory": "Om en förändring överstiger mätfelet syns i det enskilda testets historik.",
     "domains": "Måttlig upp till {{moderate}} per km, tung upp till {{heavy}} per km, snabbare är mycket tungt.",
     "combined": "Från två tester",
     "combinedSub": "Nyckeltal som förenar två mätningar.",
-    "speedReserve": "Sprint {{mss}} km/h (flygande 20 m), aerob {{mas}} km/h (5-minuterslopp).",
+    "speedReserve": "Sprint Ø {{mss}} km/h (flygande 20 m), aerob {{mas}} km/h (5-minuterslopp).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, den {{date}}.",
-    "combinedNote": "Bara siffrorna och deras formel. Publicerade gränser finns bara för enskilda grupper — därför klassar appen inget här."
+    "combinedNote": "Bara siffrorna och deras formel. Publicerade gränser finns bara för enskilda grupper — därför klassar appen inget här.",
+    "fromRuns": "Från {{n}} lopp.",
+    "runsOutside": "Inte medräknade eftersom de är kortare än 2 eller längre än 15 minuter: {{n}}."
   },
   "analytics": {
     "consent": {
@@ -1860,11 +1901,13 @@
     "suggestion": "Förslag: {{variant}}. För det finns belagda referensvärden.",
     "posture": {
       "1": "Sittande",
-      "2": "Stående"
+      "2": "Stående",
+      "3": "Stående, rak arm"
     },
     "holdSeconds": {
       "2": "2 s",
-      "3": "3 s"
+      "3": "3 s",
+      "4": "4 s"
     },
     "takeOff": {
       "1": "Från stillastående",
@@ -1884,6 +1927,92 @@
       "1": "Överhandsgrepp",
       "2": "Neutralt grepp",
       "3": "Underhandsgrepp"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Officiell tävling",
+      "2": "Test eller träning"
+    },
+    "brakeLoad": {
+      "75": "7,5 % av kroppsvikten",
+      "90": "9 % av kroppsvikten",
+      "100": "10 % av kroppsvikten"
+    },
+    "stopRule": {
+      "1": "Första sänkningen av höfterna",
+      "2": "En korrigering tillåten"
+    },
+    "workoutLoad": {
+      "1": "Enligt föreskrift",
+      "2": "Anpassad"
+    },
+    "liftEvent": {
+      "1": "Tävling, tre lyft",
+      "2": "Tävling, bara detta lyft",
+      "3": "Test eller träning"
+    },
+    "liftGear": {
+      "1": "Raw (knäsleeves tillåtna)",
+      "2": "Med knälindor eller stöddräkt"
+    },
+    "dopingTested": {
+      "1": "Dopningstestad kategori",
+      "2": "Inte angiven som testad"
+    },
+    "pushUpForm": {
+      "1": "40 s, rak kropp",
+      "2": "40 s, på knä",
+      "3": "Utan tidsgräns, rak kropp",
+      "4": "Utan tidsgräns, på knä"
+    },
+    "broncoForm": {
+      "1": "Gräs, dobbskor, fot på linjen vid varje vändning",
+      "2": "Annat"
+    },
+    "rugbyPosition": {
+      "1": "Första raden (props, hooker)",
+      "2": "Andra raden",
+      "3": "Tredje raden",
+      "4": "Halvbackar",
+      "5": "Centrar",
+      "6": "Wingar och fullback"
+    },
+    "lineRule": {
+      "1": "Båda fötterna över linjen",
+      "2": "Linjen bara vidrörd"
+    },
+    "rowForm": {
+      "1": "Stång i höfthöjd, hälarna i golvet",
+      "2": "Modifierat räckhäv: bröstet till ett band 20 cm under stången"
+    },
+    "pressExercise": {
+      "1": "Bänkpress med skivstång",
+      "2": "Annan pressövning"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, tillåtet att ställa ned",
+      "2": "Annan vikt eller sträcka"
+    },
+    "jumpForm": {
+      "1": "Medelvärde av alla 10 hopp",
+      "2": "Medelvärde av de 5 bästa av 10 hopp"
+    },
+    "fvForm": {
+      "1": "Friktionsergometer, 4 × 7 s mot 2, 3, 4 och 5 kg",
+      "2": "Annat"
+    },
+    "lactateForm": {
+      "1": "Löpband 0 %, från 7,2 km/h, +1,8 km/h var 3:e min, tröskel 4 mmol/l",
+      "2": "Löpband 1 %, från 8,6 km/h, +1,4 km/h var 5:e min, tröskel enligt modifierad Dmax",
+      "3": "Annat"
+    },
+    "flyingRunUp": {
+      "1": "20 m från stillastående",
+      "2": "30 m från stillastående",
+      "3": "Annan ansats"
     }
   },
   "assessments": {

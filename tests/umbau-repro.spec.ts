@@ -7,6 +7,7 @@ import { validateTestInput } from '../src/domain/validation'
 import { diaryKindOf } from '../src/features/plan/planText'
 import { emptyData } from '../src/lib/store/schema'
 import { openGuest } from './helpers'
+import { mitSjftKlassen } from './referenceFixture'
 
 /**
  * Umbau Welle 1: bestätigte Fehler der Basis d785cd0a als Regressionsfälle.
@@ -20,19 +21,30 @@ import { openGuest } from './helpers'
 const bandLabel = (slug: string, metric: string, value: number, age: number, sport: string | null) =>
   compareToReferences(slug, metric, value, getTest(slug)!.direction, 'male', age, sport).find((c) => c.band)?.band?.label.en
 
+/** Die Grenzen der archivierten Klassen; im Bestand steht seit der Regel der Gruppengrössen keine Klasse mehr. */
+const sjftKlasse = (value: number, age: number) => {
+  expect(bandLabel('special_judo_fitness_test', 'sjft_index', value, age, 'judo')).toBeUndefined()
+  const zurueck = mitSjftKlassen()
+  try {
+    return bandLabel('special_judo_fitness_test', 'sjft_index', value, age, 'judo')
+  } finally {
+    zurueck()
+  }
+}
+
 // Die Kadettentabelle (Agostinho, CC BY-NC) ist nicht mehr im Produkt; die
 // Grenze 15,92/15,93 gilt jetzt für die Junioren der Metaanalyse.
 for (const [age, poor, veryPoor] of [[19, 15.92, 15.93], [25, 15.43, 15.44]] as const) {
   test(`SJFT m ${age} J.: ${poor} ist noch «Poor», ${veryPoor} bereits «Very poor»`, () => {
-    expect(bandLabel('special_judo_fitness_test', 'sjft_index', poor, age, 'judo')).toBe('Poor')
-    expect(bandLabel('special_judo_fitness_test', 'sjft_index', veryPoor, age, 'judo')).toBe('Very poor')
+    expect(sjftKlasse(poor, age)).toBe('Poor')
+    expect(sjftKlasse(veryPoor, age)).toBe('Very poor')
   })
 }
 
 test('SJFT: der Index wird vor dem Vergleich auf 0,01 gerundet', () => {
   // 15,925 steht in der Tabelle als 15,93 — keine Zahl zwischen zwei Stufen.
-  expect(bandLabel('special_judo_fitness_test', 'sjft_index', 15.925, 19, 'judo')).toBe('Very poor')
-  expect(bandLabel('special_judo_fitness_test', 'sjft_index', 15.924, 19, 'judo')).toBe('Poor')
+  expect(sjftKlasse(15.925, 19)).toBe('Very poor')
+  expect(sjftKlasse(15.924, 19)).toBe('Poor')
 })
 
 for (const value of [2.625, 3.36]) {

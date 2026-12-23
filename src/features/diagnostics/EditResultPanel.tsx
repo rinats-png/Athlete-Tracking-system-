@@ -5,7 +5,8 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
-import { hasErrors, issuesFor, validateTestInput } from '@/domain/validation'
+import { hasErrors, issuesFor } from '@/domain/validation'
+import { checkEntry, enteredValues } from '@/domain/flyingSplits'
 import { PRESET_METHODS, PROTOCOL_VERSION, methodChoicesFor, protocolSpecFor } from '@/data/protocolV1'
 import { isEstimatedMax, statedMethod } from '@/domain/protocolMatch'
 import { VariantFields } from '@/features/shared/VariantFields'
@@ -38,7 +39,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
   const test = getTest(result.testSlug)
 
   const [values, setValues] = useState<Record<string, string>>(() =>
-    Object.fromEntries(Object.entries(result.values).map(([k, v]) => [k, String(v)])),
+    Object.fromEntries(Object.entries(enteredValues(result.values)).map(([k, v]) => [k, String(v)])),
   )
   const [day, setDay] = useState(() => result.performedAt.slice(0, 10))
 
@@ -79,7 +80,8 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
   }
   // Dieselben Grenzen wie beim Erfassen. Die Geräteangabe steht nicht in
   // diesem Formular und darf eine Korrektur nicht sperren.
-  const issues = validateTestInput(test, parsed, { performedOn: day, stored: result.values }).filter((i) => i.severity === 'error' && i.field !== 'equipment')
+  const entry = checkEntry(test, parsed, { performedOn: day, stored: result.values })
+  const issues = entry.issues.filter((i) => i.severity === 'error' && i.field !== 'equipment')
   const blocked = unreadable || hasErrors(issues)
 
   const submit = (event: React.FormEvent) => {
@@ -103,7 +105,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
     // Was eine neuere App-Fassung festgehalten hat und diese nicht kennt, bleibt stehen.
     const known = new Set(test.fields.map((f) => f.key))
     const unknown = Object.fromEntries(Object.entries(result.values).filter(([key]) => !known.has(key)))
-    editResult(result.id, { values: { ...unknown, ...parsed }, performedAt: `${day}${time}`, protocol })
+    editResult(result.id, { values: { ...unknown, ...entry.values }, performedAt: `${day}${time}`, protocol })
     setSaved(true)
     setOpen(false)
   }
@@ -114,8 +116,8 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
       <form className="space-y-3 px-4 py-4" onSubmit={submit}>
         <VariantFields
           slug={result.testSlug}
-          values={parsed}
-          onChange={(key, v) => setValues((s) => ({ ...s, [key]: v == null ? '' : String(v) }))}
+          values={entry.values}
+          onChange={(changed) => setValues((s) => ({ ...s, ...Object.fromEntries(Object.entries(changed).map(([key, v]) => [key, v == null ? '' : String(v)])) }))}
         />
         {test.fields.filter((f) => f.type !== 'choice').map((field) => (
           <label key={field.key} className="block">
