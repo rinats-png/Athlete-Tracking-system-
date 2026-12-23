@@ -3,7 +3,7 @@ import { confidenceScore, RECENCY_FULL_DAYS } from '@/domain/analytics'
 import { changeReport, type ChangeReport } from '@/domain/change'
 import type { QualityPerson } from '@/domain/dataQuality'
 import { nextTests, type NextTestSuggestion } from '@/domain/nextTest'
-import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
+import { OPEN_AXIS_MAX_SCORE, requirementGap, type RequirementRow } from '@/domain/requirementGap'
 import { radarProfile } from '@/lib/scoring'
 import type { StoredAthlete, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 import { axesByBasis } from '@/domain/comparisonBasis'
@@ -169,7 +169,9 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
   const openGaps = gapAll.ranked.filter((r) => r.open)
   const gap = openGaps.length === 1 ? openGaps[0] : null
   const group = axesByBasis(axes.filter((a) => gapAll.ranked.some((r) => r.axisId === a.axisId)))[0] ?? []
-  const top = group.length >= 2 ? [...group].sort((a, b) => b.score - a.score)[0] : null
+  const highest = group.length >= 2 ? [...group].sort((a, b) => b.score - a.score)[0] : null
+  // Unter der Referenzmitte ist auch der höchste Stand keine Stärke.
+  const top = highest && highest.score >= OPEN_AXIS_MAX_SCORE ? highest : null
   const topRow = top ? gapAll.ranked.find((r) => r.axisId === top.axisId) : null
   const strongest = top && topRow ? { ...topRow, basis: top.basis ?? null } : null
   const today = dayOf(asOf)

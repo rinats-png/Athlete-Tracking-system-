@@ -3564,7 +3564,8 @@
     },
     "focus": {
       "title": "Choisir une priorité",
-      "hint": "Plusieurs axes sont ouverts. KYDON n’en choisit aucun, c’est toi qui décides."
+      "hint": "Plusieurs axes sont ouverts. KYDON n’en choisit aucun, c’est toi qui décides.",
+      "first": "Choisis d’abord une priorité, la proposition sera ensuite établie."
     }
   },
   "block": {
@@ -4058,7 +4059,8 @@
       "block": {
         "name": "Bloc de développement",
         "why": "Un bloc limité dans le temps issu de la bibliothèque, puis une nouvelle mesure. Aucune lacune n’est encore établie ; vérifie que le plan convient à ton sport.",
-        "whyGap": "Un bloc limité dans le temps parce qu’un écart établi porte sur {{dimension}}. Vérifie que le plan convient à ton sport, puis mesure à nouveau."
+        "whyGap": "Un bloc limité dans le temps parce qu’un écart établi porte sur {{dimension}}. Vérifie que le plan convient à ton sport, puis mesure à nouveau.",
+        "whySeveral": "Un bloc limité dans le temps, puis une nouvelle mesure. Plusieurs axes sont ouverts : vérifie que le plan correspond à ta priorité."
       },
       "external": {
         "name": "Accompagnement externe",
@@ -5638,7 +5640,8 @@
       "unreviewed_hidden": "Des plans adaptés existent, mais leurs règles ne sont pas encore vérifiées. Ils apparaîtront après vérification.",
       "only_advanced": "Les plans adaptés sont réservés aux avancés. KYDON ne t’en recommande aucun."
     },
-    "ruleNote": "Règle KYDON, non vérifiée scientifiquement : la sélection suit nos propres choix, par exemple la phase de compétition à partir de 12 semaines avant la date. Avec moins d’un an d’entraînement, aucun plan avancé n’est placé en tête."
+    "ruleNote": "Règle KYDON, non vérifiée scientifiquement : la sélection suit nos propres choix, par exemple la phase de compétition à partir de 12 semaines avant la date. Avec moins d’un an d’entraînement, aucun plan avancé n’est placé en tête.",
+    "focusMissed": "Tu as choisi {{dimension}}. « {{plan}} » n’entraîne pas cet axe de façon ciblée."
   },
   "coachMaxAge": {
     "title": "Ancienneté maximale des mesures",

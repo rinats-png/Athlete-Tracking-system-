@@ -3564,7 +3564,8 @@
     },
     "focus": {
       "title": "Välj fokus",
-      "hint": "Flera axlar är öppna. KYDON väljer ingen av dem, det gör du."
+      "hint": "Flera axlar är öppna. KYDON väljer ingen av dem, det gör du.",
+      "first": "Välj först ett fokus, så skapas förslaget."
     }
   },
   "block": {
@@ -4058,7 +4059,8 @@
       "block": {
         "name": "Utvecklingsblock",
         "why": "Ett tidsbegränsat block från biblioteket, mät sedan igen. Ingen lucka är belagd än; kontrollera att planen passar din sport.",
-        "whyGap": "Ett tidsbegränsat block eftersom det finns en belagd lucka i {{dimension}}. Kontrollera att planen passar din idrott och mät sedan igen."
+        "whyGap": "Ett tidsbegränsat block eftersom det finns en belagd lucka i {{dimension}}. Kontrollera att planen passar din idrott och mät sedan igen.",
+        "whySeveral": "Ett tidsbegränsat block, mät sedan igen. Flera axlar är öppna: kontrollera att planen passar ditt fokus."
       },
       "external": {
         "name": "Extern coachning",
@@ -5638,7 +5640,8 @@
       "unreviewed_hidden": "Det finns passande planer, men deras regler är ännu inte granskade. De visas efter granskningen.",
       "only_advanced": "Passande program finns bara för avancerade. KYDON rekommenderar inget av dem till dig."
     },
-    "ruleNote": "KYDON-regel, inte vetenskapligt granskad: urvalet följer egna val, till exempel tävlingsfas från 12 veckor före datumet. Med mindre än ett års träning hamnar inget program för avancerade först."
+    "ruleNote": "KYDON-regel, inte vetenskapligt granskad: urvalet följer egna val, till exempel tävlingsfas från 12 veckor före datumet. Med mindre än ett års träning hamnar inget program för avancerade först.",
+    "focusMissed": "Du valde {{dimension}}. ”{{plan}}” tränar inte den axeln riktat."
   },
   "coachMaxAge": {
     "title": "Högsta ålder för mätningar",

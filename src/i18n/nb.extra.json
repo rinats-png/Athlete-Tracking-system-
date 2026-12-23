@@ -3564,7 +3564,8 @@
     },
     "focus": {
       "title": "Velg fokus",
-      "hint": "Flere akser er åpne. KYDON velger ingen av dem, det gjør du."
+      "hint": "Flere akser er åpne. KYDON velger ingen av dem, det gjør du.",
+      "first": "Velg først et fokus, så lages forslaget."
     }
   },
   "block": {
@@ -4058,7 +4059,8 @@
       "block": {
         "name": "Utviklingsblokk",
         "why": "En tidsbegrenset blokk fra biblioteket, mål deretter på nytt. Ingen svakhet er påvist ennå; sjekk at planen passer idretten din.",
-        "whyGap": "En tidsbegrenset blokk fordi det er et dokumentert hull i {{dimension}}. Sjekk at planen passer idretten din, og mål deretter på nytt."
+        "whyGap": "En tidsbegrenset blokk fordi det er et dokumentert hull i {{dimension}}. Sjekk at planen passer idretten din, og mål deretter på nytt.",
+        "whySeveral": "En tidsbegrenset blokk, mål deretter på nytt. Flere akser er åpne: sjekk at planen passer fokuset ditt."
       },
       "external": {
         "name": "Ekstern veiledning",
@@ -5638,7 +5640,8 @@
       "unreviewed_hidden": "Det finnes passende planer, men reglene deres er ennå ikke kontrollert. De vises etter kontrollen.",
       "only_advanced": "Passende planer finnes bare for viderekomne. KYDON anbefaler deg ingen av dem."
     },
-    "ruleNote": "KYDON-regel, ikke vitenskapelig vurdert: utvalget følger egne valg, for eksempel konkurransefase fra 12 uker før datoen. Med under ett års trening står ingen plan for viderekomne øverst."
+    "ruleNote": "KYDON-regel, ikke vitenskapelig vurdert: utvalget følger egne valg, for eksempel konkurransefase fra 12 uker før datoen. Med under ett års trening står ingen plan for viderekomne øverst.",
+    "focusMissed": "Du valgte {{dimension}}. «{{plan}}» trener ikke denne aksen målrettet."
   },
   "coachMaxAge": {
     "title": "Høyeste alder for målinger",

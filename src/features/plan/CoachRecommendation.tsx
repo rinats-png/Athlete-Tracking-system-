@@ -23,7 +23,7 @@ import { readGear } from '@/features/plan/gear'
  * Übernommen wird nichts hier — «Plan ansehen» führt zur Seite des Plans,
  * dort übernimmt der Mensch mit eigenem Tipp (und Rückfrage bei laufendem Block).
  */
-export function CoachRecommendation({ discipline, gate, gap, mode }: { discipline: Discipline; gate: GateResult; gap: RequirementGap; mode: PlanMode }) {
+export function CoachRecommendation({ discipline, gate, gap, mode, focus, onFocus }: { discipline: Discipline; gate: GateResult; gap: RequirementGap; mode: PlanMode; focus: PerformanceDimension | null; onFocus: (d: PerformanceDimension | null) => void }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, coachMaxAge: maxAge, saveCoachMaxAge } = useAppData()
@@ -34,7 +34,6 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
   const [maxAgeOpen, setMaxAgeOpen] = useState(false)
   const changeMaxAge = (next: MaxAgeSettings) => saveCoachMaxAge(next)
   // Bei mehreren offenen Achsen wählt der Mensch; die Wahl gilt nur auf diesem Bildschirm.
-  const [focus, setFocus] = useState<PerformanceDimension | null>(null)
   const open = useMemo(() => openDimensions(gap), [gap])
 
   const result = useMemo(() => {
@@ -114,8 +113,13 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
       </div>
       {open.length > 1 && (
         <div className="border-t border-line px-4 py-3">
-          <FocusChips options={open} value={focus ? [focus] : []} onToggle={(d) => setFocus(focus === d ? null : d)} />
+          <FocusChips options={open} value={focus ? [focus] : []} onToggle={(d) => onFocus(focus === d ? null : d)} />
         </div>
+      )}
+      {focus && result.best && !result.best.trainsGap && (
+        <p className="border-t border-line px-4 py-3 text-[13px]" data-testid="coach-focus-missed">
+          {t('coachRec.focusMissed', { dimension: t(`dimensions.${focus}`), plan: result.best.plan.title })}
+        </p>
       )}
       {result.status === 'ready' && result.best ? (
         <>

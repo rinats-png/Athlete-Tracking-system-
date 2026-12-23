@@ -3564,7 +3564,8 @@
     },
     "focus": {
       "title": "Schwerpunkt wählen",
-      "hint": "Mehrere Achsen sind offen. KYDON wählt keine davon aus, das entscheidest du."
+      "hint": "Mehrere Achsen sind offen. KYDON wählt keine davon aus, das entscheidest du.",
+      "first": "Wähle zuerst einen Schwerpunkt, dann entsteht der Vorschlag."
     }
   },
   "block": {
@@ -4058,7 +4059,8 @@
       "block": {
         "name": "Entwicklungsblock",
         "why": "Ein befristeter Block aus der Bibliothek, danach neu messen. Noch ist keine Lücke belegt; prüfe, ob der Plan zu deiner Sportart passt.",
-        "whyGap": "Ein befristeter Block, weil eine belegte Lücke bei {{dimension}} liegt. Prüfe, ob der Plan zu deiner Sportart passt, und miss danach neu."
+        "whyGap": "Ein befristeter Block, weil eine belegte Lücke bei {{dimension}} liegt. Prüfe, ob der Plan zu deiner Sportart passt, und miss danach neu.",
+        "whySeveral": "Ein befristeter Block, danach neu messen. Mehrere Achsen sind offen: Prüfe, ob der Plan zu deinem Schwerpunkt passt."
       },
       "external": {
         "name": "Externe Betreuung",
@@ -5638,7 +5640,8 @@
       "unreviewed_hidden": "Passende Pläne gibt es, aber ihre Regeln sind fachlich noch ungeprüft. Sie erscheinen erst nach der Prüfung.",
       "only_advanced": "Passende Pläne gibt es nur für Fortgeschrittene. KYDON empfiehlt dir keinen davon."
     },
-    "ruleNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Die Auswahl folgt eigenen Festlegungen, zum Beispiel Wettkampfphase ab 12 Wochen vor dem Termin. Unter einem Jahr Trainingsalter steht kein Plan für Fortgeschrittene an erster Stelle."
+    "ruleNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Die Auswahl folgt eigenen Festlegungen, zum Beispiel Wettkampfphase ab 12 Wochen vor dem Termin. Unter einem Jahr Trainingsalter steht kein Plan für Fortgeschrittene an erster Stelle.",
+    "focusMissed": "Du hast {{dimension}} gewählt. «{{plan}}» trainiert diese Achse nicht gezielt."
   },
   "coachMaxAge": {
     "title": "Höchstalter der Messungen",

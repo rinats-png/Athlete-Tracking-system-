@@ -3564,7 +3564,8 @@
     },
     "focus": {
       "title": "Choose a focus",
-      "hint": "Several axes are open. KYDON does not pick one of them, you decide."
+      "hint": "Several axes are open. KYDON does not pick one of them, you decide.",
+      "first": "Choose a focus first, then the suggestion is built."
     }
   },
   "block": {
@@ -4058,7 +4059,8 @@
       "block": {
         "name": "Development block",
         "why": "A time-limited block from the library, then measure again. No gap is established yet; check that the plan fits your sport.",
-        "whyGap": "A time-limited block because there is an evidenced gap in {{dimension}}. Check whether the plan suits your sport, then measure again."
+        "whyGap": "A time-limited block because there is an evidenced gap in {{dimension}}. Check whether the plan suits your sport, then measure again.",
+        "whySeveral": "A time-limited block, then measure again. Several axes are open: check whether the plan matches your focus."
       },
       "external": {
         "name": "Outside coaching",
@@ -5638,7 +5640,8 @@
       "unreviewed_hidden": "Matching plans exist, but their rules have not been reviewed yet. They will appear after review.",
       "only_advanced": "The matching plans are for advanced athletes only. KYDON does not recommend any of them to you."
     },
-    "ruleNote": "KYDON rule, not scientifically reviewed: the selection follows our own settings, for example competition phase from 12 weeks before the date. With less than one year of training, no advanced plan is ranked first."
+    "ruleNote": "KYDON rule, not scientifically reviewed: the selection follows our own settings, for example competition phase from 12 weeks before the date. With less than one year of training, no advanced plan is ranked first.",
+    "focusMissed": "You chose {{dimension}}. “{{plan}}” does not train this axis specifically."
   },
   "coachMaxAge": {
     "title": "Maximum age of measurements",

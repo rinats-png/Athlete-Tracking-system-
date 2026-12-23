@@ -3564,7 +3564,8 @@
     },
     "focus": {
       "title": "Kies een focus",
-      "hint": "Meerdere assen zijn open. KYDON kiest er geen, dat doe jij."
+      "hint": "Meerdere assen zijn open. KYDON kiest er geen, dat doe jij.",
+      "first": "Kies eerst een focus, dan wordt het voorstel gemaakt."
     }
   },
   "block": {
@@ -4058,7 +4059,8 @@
       "block": {
         "name": "Ontwikkelblok",
         "why": "Een tijdelijk blok uit de bibliotheek, daarna opnieuw meten. Er is nog geen tekort aangetoond; controleer of het plan bij je sport past.",
-        "whyGap": "Een blok voor beperkte tijd omdat er een aangetoond gat is bij {{dimension}}. Controleer of het plan bij je sport past en meet daarna opnieuw."
+        "whyGap": "Een blok voor beperkte tijd omdat er een aangetoond gat is bij {{dimension}}. Controleer of het plan bij je sport past en meet daarna opnieuw.",
+        "whySeveral": "Een blok voor beperkte tijd, meet daarna opnieuw. Meerdere assen zijn open: controleer of het plan bij je focus past."
       },
       "external": {
         "name": "Externe begeleiding",
@@ -5638,7 +5640,8 @@
       "unreviewed_hidden": "Er zijn passende plannen, maar hun regels zijn nog niet gecontroleerd. Ze verschijnen na de controle.",
       "only_advanced": "Passende schema’s zijn er alleen voor gevorderden. KYDON beveelt je er geen aan."
     },
-    "ruleNote": "KYDON-regel, niet wetenschappelijk getoetst: de keuze volgt eigen afspraken, bijvoorbeeld wedstrijdfase vanaf 12 weken voor de datum. Met minder dan een jaar training staat geen plan voor gevorderden bovenaan."
+    "ruleNote": "KYDON-regel, niet wetenschappelijk getoetst: de keuze volgt eigen afspraken, bijvoorbeeld wedstrijdfase vanaf 12 weken voor de datum. Met minder dan een jaar training staat geen plan voor gevorderden bovenaan.",
+    "focusMissed": "Je koos {{dimension}}. ‘{{plan}}’ traint deze as niet gericht."
   },
   "coachMaxAge": {
     "title": "Maximale leeftijd van metingen",

@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
+import type { PerformanceDimension } from '@/types/domain'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Lock, LockOpen } from 'lucide-react'
@@ -19,7 +20,7 @@ import { cn } from '@/lib/utils'
 import { GOALS_OF_DISCIPLINE } from '@/domain/library'
 import { CoachRecommendation } from '@/features/plan/CoachRecommendation'
 import { PlanAlternatives } from '@/features/plan/PlanAlternatives'
-import { focusDimension } from '@/domain/coachRecommend'
+import { focusDimension, openDimensions } from '@/domain/coachRecommend'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
@@ -35,6 +36,7 @@ export function PlanGateScreen() {
   const { data } = useAppData()
   const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
   const profile = data.profile
+  const [focus, setFocus] = useState<PerformanceDimension | null>(null)
   const discipline = disciplineById(profile.disciplineId)
   // Berechnen kann KYDON nur für die Pilotfamilien; empfehlen (KYDON-Coach) auch
   // für Sportarten, denen der Programm-Seed Bibliothekspläne zuordnet.
@@ -58,7 +60,7 @@ export function PlanGateScreen() {
   if (!discipline || (!supported && !hasLibrary)) return (
     <>
       <EmptyState title={t('gate.title')} body={discipline ? t('gate.alt.noPlan', { sport }) : t('plan.noDiscipline')} />
-      <PlanAlternatives mode={mode} gap={focusDimension(gap)} />
+      <PlanAlternatives mode={mode} gap={focusDimension(gap)} several={openDimensions(gap).length > 1} />
     </>
   )
 
@@ -127,9 +129,9 @@ export function PlanGateScreen() {
         </div>
       </Panel>
 
-      <CoachRecommendation discipline={discipline} gate={gate} gap={gap} mode={mode} />
+      <CoachRecommendation discipline={discipline} gate={gate} gap={gap} mode={mode} focus={focus} onFocus={setFocus} />
 
-      <PlanAlternatives mode={mode} gap={focusDimension(gap)} />
+      <PlanAlternatives mode={mode} gap={focusDimension(gap, focus)} several={openDimensions(gap).length > 1} />
     </div>
   )
 }
