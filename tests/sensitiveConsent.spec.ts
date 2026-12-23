@@ -266,6 +266,29 @@ test('ohne Netz zugestimmt, inzwischen anderswo widerrufen: das Profil sagt es u
   await expect.poll(() => writes.filter((w) => w.table === 'sensitive_consents' && w.method === 'PATCH').map((w) => (w.body as { withdrawn_at: null }).withdrawn_at)).toContain(null)
 })
 
+test('Texte vom Sprachmodell: anderswo widerrufen, hier unbekannt: die Frage bleibt stehen und nennt den Grund, die zweite Zusage gilt', async ({ page }) => {
+  await fakeServer(page, null)
+  let row = { version: '2026-10-11', withdrawn_at: '2026-12-01T08:00:00.123456+00:00' as string | null }
+  await page.route('**/rest/v1/ai_consents**', async (route) => {
+    const req = route.request()
+    const hit = req.method() === 'GET' || new URL(req.url()).searchParams.get('withdrawn_at') === (row.withdrawn_at ? `eq.${row.withdrawn_at}` : 'is.null')
+    if (hit && req.method() === 'PATCH') row = { ...row, ...req.postDataJSON() }
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify((req.headers()['accept'] ?? '').includes('pgrst.object') ? row : hit ? [row] : []) })
+  })
+  await seed(page)
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  const setting = page.getByTestId('ai-setting')
+  await setting.getByTestId('ai-ask').click()
+  await setting.getByTestId('ai-consent-age').check()
+  await setting.getByTestId('ai-consent-accept').click()
+  await expect(setting.getByTestId('ai-consent-overruled')).toBeVisible()
+  await expect(setting.getByTestId('ai-consent-failed')).toHaveCount(0)
+  expect(row.withdrawn_at, 'der Widerruf steht noch').not.toBeNull()
+  await setting.getByTestId('ai-consent-accept').click()
+  await expect(setting.getByTestId('ai-setting-state')).toContainText('Eingewilligt')
+  expect(row.withdrawn_at).toBeNull()
+})
+
 test.describe('Recht und Nachweis', () => {
   test('die Datenschutzerklärung nennt Felder, Einwilligung, Widerruf und Nachweis', () => {
     const de = privacyDocument('de').sections.flatMap((s) => s.body).join(' ')

@@ -363,6 +363,97 @@ test.describe('Eine zurückgestellte Zusage überschreibt keinen Widerruf, von d
   })
 })
 
+/** Dieselbe Regel für die Einwilligung in Texte eines Sprachmodells (`ai_consents`): dort gibt es keine wartende Zusage, aber denselben Überschreiber. */
+test.describe('Einwilligung in KI-Texte: sie überschreibt keinen Widerruf, von dem dieses Gerät nichts wusste', () => {
+  const zeile = (server: KernServer) => server.aiConsent.find((c) => c.user_id === USER)
+  const dort = (server: KernServer, granted: boolean) => {
+    const known = zeile(server)
+    const row = known ?? { user_id: USER, version: 'x', granted_at: server.now(), age_confirmed: true }
+    row.withdrawn_at = granted ? null : server.now()
+    if (!known) server.aiConsent.push(row)
+    return row.withdrawn_at
+  }
+  const geraet = async (server = new KernServer()) => ({ server, a: await Geraet.neu(server, store()) })
+
+  test('dort widerrufen, hier unbekannt: der Widerruf bleibt stehen, das Gerät sagt es, und die zweite Zusage gilt', async () => {
+    const { server, a } = await geraet()
+    dort(server, true)
+    const at = dort(server, false)
+    expect(await a.k.grantAiConsent(true)).toBe('withdrawn')
+    expect(zeile(server)!.withdrawn_at).toBe(at)
+    expect(a.k.aiConsentState()).toBe('withdrawn')
+    expect(await a.k.grantAiConsent(true)).toBe(true)
+    expect(zeile(server)!.withdrawn_at).toBeNull()
+    expect(a.k.aiConsentState()).toBe('granted')
+  })
+
+  test('der Widerruf kommt genau zwischen Lesen und Schreiben an: er gilt', async () => {
+    const { server, a } = await geraet()
+    dort(server, true)
+    let einmal = true
+    a.vor = (method, url) => {
+      if (!einmal || method === 'GET' || !url.includes('ai_consents')) return
+      einmal = false
+      dort(server, false)
+    }
+    expect(await a.k.grantAiConsent(true)).toBe('withdrawn')
+    a.vor = null
+    expect(einmal).toBe(false)
+    expect(zeile(server)!.withdrawn_at).not.toBeNull()
+    expect(a.k.aiConsentState()).toBe('withdrawn')
+  })
+
+  test('zugestimmt, die Antwort ging verloren, dann dort widerrufen: der Widerruf gilt', async () => {
+    const { server, a } = await geraet()
+    a.plan = (_n, method, url) => (method !== 'GET' && url.includes('ai_consents') ? 'lost' : undefined)
+    expect(await a.k.grantAiConsent(true)).toBe(false)
+    a.plan = null
+    expect(zeile(server)!.withdrawn_at, 'sie kam an').toBeNull()
+    const at = dort(server, false)
+    expect(await a.k.grantAiConsent(true)).toBe('withdrawn')
+    expect(zeile(server)!.withdrawn_at).toBe(at)
+  })
+
+  test('während der Antwort in einem zweiten Fenster widerrufen: es gilt der Widerruf', async () => {
+    const { server, a } = await geraet()
+    let einmal = true
+    a.vor = async (method, url) => {
+      if (!einmal || method === 'GET' || !url.includes('ai_consents')) return
+      einmal = false
+      a.plan = () => 'offline'
+      await a.k.withdrawAiConsent()
+      a.plan = null
+    }
+    await a.k.grantAiConsent(true)
+    a.vor = null
+    expect(a.k.aiConsentState()).toBe('withdrawn')
+    await a.k.retryPendingWithdrawal()
+    expect(zeile(server)!.withdrawn_at).not.toBeNull()
+  })
+
+  test('Gegenfall: ohne Zeile gilt die erste Zusage, und eine wiederholte ändert nichts', async () => {
+    const { server, a } = await geraet()
+    for (let i = 0; i < 2; i++) expect(await a.k.grantAiConsent(true)).toBe(true)
+    expect(server.aiConsent).toHaveLength(1)
+    expect(zeile(server)).toMatchObject({ withdrawn_at: null, age_confirmed: true })
+  })
+
+  for (const wie of ['mit Netz', 'ohne Netz, später nachgetragen', 'ohne Netz, und dort war schon widerrufen'] as const) {
+    test(`Gegenfall: hier widerrufen (${wie}) und danach neu zugestimmt: die Zusage gilt auf Anhieb`, async () => {
+      const { server, a } = await geraet()
+      expect(await a.k.grantAiConsent(true)).toBe(true)
+      if (wie !== 'mit Netz') a.plan = () => 'offline'
+      expect(await a.k.withdrawAiConsent()).toBe(wie === 'mit Netz')
+      a.plan = null
+      if (wie === 'ohne Netz, und dort war schon widerrufen') dort(server, false)
+      await a.k.retryPendingWithdrawal()
+      expect(zeile(server)!.withdrawn_at).not.toBeNull()
+      expect(await a.k.grantAiConsent(true)).toBe(true)
+      expect(zeile(server)!.withdrawn_at).toBeNull()
+    })
+  }
+})
+
 test('trifft der Vermerk «geräumt» nichts, ist der Widerruf nicht erledigt', async () => {
   const { server, a } = await first()
   server.consentOf(USER, false)

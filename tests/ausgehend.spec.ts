@@ -228,6 +228,7 @@ const AUSNAHMEN: Record<string, string> = {
   'lib/supabase/sync.ts': 'der Abgleich prüft seine Bindung selbst (`holds`)',
   'lib/supabase/healthSync.ts': 'der verschlüsselte Abgleich prüft seine Bindung selbst (`holds`)',
   'lib/supabase/sensitiveConsent.ts': 'je Konto geführt; geht nur für das Konto hinaus, für das der Server antwortet (`pushPending`)',
+  'lib/supabase/consentGrant.ts': 'schreibt nur mit dem `send`, das der Aufrufer mitgibt: das Tor (`aiConsent.ts`) oder der Abgleich (`sensitiveConsent.ts`)',
   'lib/supabase/accountRole.ts': 'fragt `mayLeave` selbst, wegen der Frist je Anfrage',
   'lib/supabase/auth.ts': 'Konto löschen: fragt `mayLeave` selbst; Abmelden: meldet nur das eigene Gerät vom Push ab',
   'lib/analytics.ts': 'anonyme Zählung, ohne Konto und ohne Inhalte des Bestands',

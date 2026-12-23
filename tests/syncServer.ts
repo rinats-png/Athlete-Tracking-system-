@@ -44,6 +44,7 @@ export class FakeServer {
   documents: Row[] = []
   series: Row[] = []
   consent: Row[] = []
+  aiConsent: Row[] = []
   /** Die verschlüsselte Gesundheitsschicht: nur das eigene Konto, auch kein Trainer. */
   health: Row[] = []
   /** Freigaben an Trainer: schreiben darf der Athlet, lesen auch der Trainer. Dessen Verknüpfung prüft die Nachbildung nicht. */
@@ -176,7 +177,7 @@ export class FakeServer {
       const answers = this.pushSeries(body)
       return fault === 'lost' ? route.abort('connectionreset') : json(200, answers)
     }
-    const table: Row[] | null = path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : path.endsWith('/rest/v1/health_entries') ? this.health : path.endsWith('/rest/v1/health_shares') ? this.shares : null
+    const table: Row[] | null = path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : path.endsWith('/rest/v1/ai_consents') ? this.aiConsent : path.endsWith('/rest/v1/health_entries') ? this.health : path.endsWith('/rest/v1/health_shares') ? this.shares : null
     if (!table) return path.includes('/rest/v1/') ? json(200, []) : route.abort()
 
     const filters = [...url.searchParams].filter(([k]) => !['select', 'order', 'limit', 'offset', 'on_conflict', 'columns'].includes(k))
