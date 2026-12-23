@@ -1,0 +1,38 @@
+# Nur auf den Belegzweigen; gehört nicht in die Integration. Fährt dieselben Prüffälle gegen den
+# Ausgangsstand (soll rot sein) und gegen die Behebung (soll grün sein), je Browser.
+name: Beleg Nachladen
+on:
+  push:
+    branches: ['cloud/b-nachladen-beleg*']
+permissions:
+  contents: read
+jobs:
+  vergleich:
+    name: ${{ matrix.stand }} ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        stand: [ohne, mit]
+        browser: [phone, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - if: matrix.stand == 'ohne' && matrix.browser == 'phone'
+        run: node scripts/cloud/messung-nachladen.mjs chromium firefox webkit
+      - name: Ausgangsstand der App, Prüffälle bleiben
+        if: matrix.stand == 'ohne'
+        run: git checkout 169c0b96 -- src scripts/vorab.ts vite.config.ts
+      - run: scripts/cloud/bau.sh "$PWD/dist"
+      - run: npx playwright test tests/nachladen.spec.ts tests/freigabe-entzug.spec.ts tests/widerrufKopien.spec.ts tests/abnahme-ladezeit.spec.ts --project=${{ matrix.browser }} --workers=2 --retries=0 --trace off -g "fehlt|Widerrufenes|Kein Baustein|nachgeladen|älteren Fassung|vorgezogene"
+        env:
+          KYDON_DIST: ${{ github.workspace }}/dist
+          KYDON_ALLE_BROWSER: '1'
