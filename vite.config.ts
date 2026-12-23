@@ -136,7 +136,8 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         // Empfang und Anzeige von Push-Nachrichten (public/push-sw.js).
         // Einmalige Ablösung der alten, selbst aktivierenden Fassung (public/sw-uebernahme.js).
-        importScripts: ['push-sw.js', 'sw-uebernahme.js'],
+        // Keine HTML-Seite an der Stelle einer Datei (public/sw-vorrat.js).
+        importScripts: ['sw-vorrat.js', 'push-sw.js', 'sw-uebernahme.js'],
       },
     }),
   ],

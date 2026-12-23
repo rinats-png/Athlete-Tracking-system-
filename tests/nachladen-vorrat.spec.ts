@@ -62,6 +62,20 @@ const offen = async (page: Page) => {
   await expect(page.getByTestId('route-error')).toHaveCount(0)
 }
 
+/** Unter dem Service Worker öffnet der Bildschirm erst mit, dann ohne Server. */
+async function ohneServer(page: Page) {
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller != null)).toBe(true)
+  await verlauf(page)
+  await page.waitForTimeout(3_000)
+  await offen(page)
+  server.close()
+  server.closeAllConnections()
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.waitForTimeout(2_000)
+  await offen(page)
+}
+
 test('der Browser hat die Startseite statt des Skripts aufgehoben: ist es wieder da, hilft «Neu laden»', async ({ browser }) => {
   const context = await browser.newContext()
   const page = await starte(context, false)
@@ -78,22 +92,35 @@ test('der Browser hat die Startseite statt des Skripts aufgehoben: ist es wieder
   await context.close()
 })
 
-test('der Service Worker hat die Startseite statt des Skripts vorgehalten: der Bildschirm öffnet, danach auch ohne Server', async ({ browser }) => {
+test('der Server schickt die Startseite statt des Skripts, während der Service Worker holt: er richtet sich nicht ein, danach schon', async ({ browser }) => {
   const context = await browser.newContext()
   lage = 'fehlt'
   const page = await starte(context, true)
-  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r?.active?.state === 'activated')), { timeout: 60_000 }).toBe(true)
+  await page.waitForTimeout(12_000)
+  expect(anfragen, 'der Fall ist eingetreten').toBeGreaterThan(0)
+  expect(await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r?.active ?? null))).toBeNull()
   lage = 'heil'
   await page.reload({ waitUntil: 'domcontentloaded' })
-  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller != null)).toBe(true)
-  await verlauf(page)
-  await page.waitForTimeout(3_000)
-  await offen(page)
-  server.close()
-  server.closeAllConnections()
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await page.waitForTimeout(2_000)
-  await offen(page)
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r?.active?.state === 'activated')), { timeout: 60_000 }).toBe(true)
+  await ohneServer(page)
+  await context.close()
+})
+
+test('die Startseite liegt noch aus einer früheren Fassung im Vorrat: der Bildschirm öffnet, danach auch ohne Server', async ({ browser }) => {
+  const context = await browser.newContext()
+  const page = await starte(context, true)
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r?.active?.state === 'activated')), { timeout: 60_000 }).toBe(true)
+  const ersetzt = await page.evaluate(async () => {
+    let n = 0
+    for (const name of await caches.keys()) {
+      const vorrat = await caches.open(name)
+      for (const anfrage of await vorrat.keys())
+        if (/\/assets\/HistoryScreen-.*\.js$/.test(new URL(anfrage.url).pathname)) { await vorrat.put(anfrage, new Response('<!doctype html>', { headers: { 'content-type': 'text/html' } })); n++ }
+    }
+    return n
+  })
+  expect(ersetzt, 'der Fall ist eingetreten').toBe(1)
+  await ohneServer(page)
   await context.close()
 })
 

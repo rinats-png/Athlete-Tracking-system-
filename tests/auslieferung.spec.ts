@@ -179,13 +179,10 @@ test('Service Worker, Offline-Start und Messen ohne Netz (harte Regel 3)', async
   await erwarteSauber(page, p, [/supabase\.co/])
 })
 
-test('Fehlende Assets: der SPA-Rückfall liefert index.html — wie im Betrieb, mit langer Cache-Dauer', async ({ request }) => {
-  // Dokumentiert das Verhalten der Auslieferung (Befund in docs/r12/auslieferungspruefung.md):
-  // ein nach einer neuen Fassung entferntes Teilpaket kommt als HTML zurück, nicht als 404.
-  // Der Browser weist es als Modul ab (nosniff, text/html). Ändert sich das an _redirects,
-  // muss dieser Fall nachgezogen werden.
+test('Fehlende Assets: 404 statt der Startseite', async ({ request }) => {
+  // Bis Dezember 2026 kam hier die Startseite mit Status 200, ein Jahr haltbar; der Service Worker
+  // legte sie unter dem Namen des Skripts ab (public/_redirects, public/sw-vorrat.js).
   const r = await request.get('/assets/gibt-es-nicht-123.js')
-  expect(r.status()).toBe(200)
-  expect(r.headers()['content-type']).toContain('text/html')
-  expect(r.headers()['cache-control']).toBe('public, max-age=31536000, immutable')
+  expect(r.status()).toBe(404)
+  expect(r.headers()['content-type']).not.toContain('text/html')
 })

@@ -20,3 +20,27 @@
     /* Private Mode o. ä. — dann gilt die Systemeinstellung. */
   }
 })();
+
+// Kommt das Startpaket nicht an, bleibt die Seite leer und nichts darin kann etwas dagegen tun: so
+// beim Neuladen ohne Netz, während der Service Worker die Fassung wechselt. Dann einmal neu laden,
+// und noch einmal, sobald ein anderer Service Worker übernimmt. Höchstens einmal je Minute.
+window.addEventListener('error', function (e) {
+  var s = e.target;
+  if (!s || s.tagName !== 'SCRIPT' || s.type !== 'module' || document.querySelector('#root > *')) return;
+  function neu() {
+    try {
+      var zuletzt = Number(sessionStorage.getItem('kydon.startNeu') || 0);
+      if (Date.now() - zuletzt < 60000) return;
+      sessionStorage.setItem('kydon.startNeu', String(Date.now()));
+    } catch (f) {
+      return;
+    }
+    location.reload();
+  }
+  var sw = navigator.serviceWorker;
+  if (sw) {
+    sw.addEventListener('controllerchange', function () { location.reload(); });
+    sw.getRegistration().then(function (r) { if (r) return r.update(); }).catch(function () {});
+  }
+  setTimeout(neu, 1000);
+}, true);

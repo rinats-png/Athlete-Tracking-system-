@@ -26,3 +26,21 @@ test('die getippte E-Mail übersteht ein Neuladen', async ({ page }) => {
   await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page.locator('input[type="email"]')).toHaveValue('probe@beispiel.test', { timeout: 15_000 })
 })
+
+for (const [was, mal, da] of [['einmal', 1, true], ['immer', Infinity, false]] as const)
+  test(`kommt das Startpaket ${was} nicht an: ${da ? 'die Seite lädt sich selbst noch einmal' : 'keine Ladeschleife'}`, async ({ page }) => {
+    await page.route('**fonts.g**', (route) => route.abort())
+    await page.context().route('**/*.supabase.co/**', (route) => route.abort())
+    let seiten = 0
+    let kern = ''
+    let gefragt = 0
+    page.on('request', (r) => { if (r.isNavigationRequest()) seiten++ })
+    await page.route('**/assets/index-*.js', async (route) => {
+      kern ||= /src="(\/assets\/index-[^"]+\.js)"/.exec(await (await page.request.get('/')).text())![1]
+      return new URL(route.request().url()).pathname === kern && ++gefragt <= mal ? route.abort() : route.continue()
+    })
+    await page.goto('/', { waitUntil: 'commit' })
+    if (da) await expect(page.locator('#root > *').first()).toBeAttached({ timeout: 15_000 })
+    else await page.waitForTimeout(6_000)
+    expect(seiten).toBe(2)
+  })

@@ -52,7 +52,10 @@ test.describe('Prüfserver: Lesart von _headers und _redirects', () => {
     expect(r[0]).toMatchObject({ von: '/*', nach: '/index.html', status: 200, erzwungen: false })
     expect(r[1]).toMatchObject({ status: 301, erzwungen: true })
     expect(r[2]).toMatchObject({ status: 301, erzwungen: false })
-    expect(leseRedirects(readFileSync('public/_redirects', 'utf8'))).toEqual([expect.objectContaining({ von: '/*', nach: '/index.html', status: 200 })])
+    expect(leseRedirects(readFileSync('public/_redirects', 'utf8'))).toEqual([
+      expect.objectContaining({ von: '/assets/*', nach: '/fehlt.txt', status: 404 }),
+      expect.objectContaining({ von: '/*', nach: '/index.html', status: 200 }),
+    ])
   })
 
   test('Bau ohne Erkennung (kein public/mediapipe, keine Modelle): der Server startet nicht', () => {

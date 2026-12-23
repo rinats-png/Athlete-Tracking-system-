@@ -33,6 +33,12 @@
 
 # Single-Page-App: jede Route muss auf index.html zeigen, sonst liefert ein
 # Direktaufruf oder ein Reload eine 404.
+# Fehlt eine Datei der App, ist das ein Fehler und nicht die Startseite (public/_redirects).
+[[redirects]]
+  from = "/assets/*"
+  to = "/fehlt.txt"
+  status = 404
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

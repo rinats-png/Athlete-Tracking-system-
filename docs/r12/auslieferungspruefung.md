@@ -123,6 +123,6 @@ geprüften Abläufe; keine Ausnahme wurde ergänzt. Vorschlag B3 betrifft `_redi
 - **O1** B2 (Fassung der Erkennungslaufzeit und Modelle im Zwischenspeicher) — Entscheidung Koordinator, vor dem nächsten Modell- oder Bibliothekswechsel.
 - **O2** HTTPS nachbilden (selbst signiertes Zertifikat; Service Worker brauchen dann `--ignore-certificate-errors`), damit HSTS/`upgrade-insecure-requests` mitgeprüft werden. Nutzen gering.
 - **O3** HEVC/`.mov` vom iPhone: kein Prüfbrowser kann es hier; gehört zum Echtgeräte-Ablauf (R12.19d).
-- **O4** B3 (`_redirects` für fehlende Assets) — Entscheidung Koordinator.
+- **O4** B3 (`_redirects` für fehlende Assets) — Entscheidung Koordinator. Seit 23.12. auf `cloud/b-nachladen-klein` umgesetzt: 404 unter `/assets/`.
 - **O5** Laufzeit mit echtem Supabase (Anmeldung, Abgleich, Echtzeit) unter Kopfzeilen: nur gegen ein eigenes Prüfprojekt, nie gegen das produktive.
 - **O6** Prüfung in die Pipeline aufnehmen (eigener Schritt nach dem Bau), sobald CI-Zeit dafür da ist.

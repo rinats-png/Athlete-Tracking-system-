@@ -1,4 +1,7 @@
 # Single-Page-App: jede Route muss auf index.html zeigen, sonst liefert ein
 # Direktaufruf oder ein Reload eine 404. Gilt auch beim manuellen Deploy per
 # Drag-and-drop, wo netlify.toml nicht ausgewertet wird.
+# Fehlt eine Datei der App, ist das ein Fehler und nicht die Startseite: sonst legt der Service
+# Worker HTML unter dem Namen eines Skripts ab (public/sw-vorrat.js). Steht vor der Regel für alles.
+/assets/*  /fehlt.txt  404
 /*  /index.html  200
