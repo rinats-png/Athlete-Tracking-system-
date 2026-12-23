@@ -46,6 +46,8 @@ export type FieldType = 'number' | 'integer' | 'duration' | 'rpe' | 'stages' | '
 
 export interface TestField {
   key: string
+  /** Eigene Beschriftung (`fields.<labelKey>`), wo die gemeinsame des Schlüssels missverständlich ist. */
+  labelKey?: string
   type: FieldType
   unit?: string
   required: boolean
@@ -420,8 +422,8 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
     name: { de: 'Illinois Agility Test', en: 'Illinois Agility Test' },
     shortName: { de: 'Illinois', en: 'Illinois' },
     summary: {
-      de: 'Standardisierter Wendigkeitsparcours über 10 × 5 m mit Slalom. Der schnellere von zwei Läufen zählt.',
-      en: 'Standardised agility course of 10 × 5 m including a slalom. The faster of two runs counts.',
+      de: 'Standardisierter Wendigkeitsparcours auf einer Fläche von 10 × 5 m mit Slalom. Der schnellere von zwei Läufen zählt.',
+      en: 'Standardised agility course on a 10 × 5 m area including a slalom. The faster of two runs counts.',
     },
     instructions: {
       de: 'Start in Bauchlage. Zeit auf Hundertstel erfassen. Zwei Versuche mit voller Pause.',

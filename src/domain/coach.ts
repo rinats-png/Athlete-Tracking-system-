@@ -34,6 +34,8 @@ export interface AthleteRow {
   confidence: number
   /** Richtung über alle Tests mit ausreichender Historie (Urteil aus change.ts). */
   trend: 'improving' | 'stable' | 'declining' | 'unclear' | 'insufficient'
+  /** Tests, deren Verlauf ausserhalb des Messfehlers fällt. */
+  declining: string[]
   primaryLimiter: PerformanceDimension | null
   lastAssessmentOn: string | null
   nextAssessmentOn: string | null
@@ -73,6 +75,17 @@ function toView(athlete: StoredAthlete): AthleteData {
   }
 }
 
+/** Die Verläufe aller Tests, für die einer gerechnet werden kann. */
+const testTrends = (data: AthleteData) =>
+  [...new Set(data.results.map((r) => r.testSlug))]
+    .filter((slug) => getTest(slug))
+    .map((slug) => ({ slug, label: testTrend(data.results, slug).label }))
+    .filter((t) => t.label !== 'insufficient')
+
+/** Die Tests hinter «Verlauf fällt»: nur, was ausserhalb des Messfehlers liegt (`testTrend`). */
+export const decliningTests = (data: AthleteData): string[] =>
+  testTrends(data).filter((t) => t.label === 'declining').map((t) => t.slug)
+
 /**
  * Gesamtrichtung eines Athleten.
  *
@@ -82,10 +95,7 @@ function toView(athlete: StoredAthlete): AthleteData {
  * gemittelte Wert würde eine Genauigkeit vortäuschen, die er nicht hat.
  */
 export function overallTrend(data: AthleteData): AthleteRow['trend'] {
-  const slugs = [...new Set(data.results.map((r) => r.testSlug))].filter((s) => getTest(s))
-  const labels = slugs
-    .map((slug) => testTrend(data.results, slug).label)
-    .filter((l) => l !== 'insufficient')
+  const labels = testTrends(data).map((t) => t.label)
 
   if (labels.length === 0) return 'insufficient'
   // Zählen dürfen nur Tests mit bekanntem Messfehler. Sind es keine, gibt es
@@ -139,6 +149,7 @@ export function athleteRows(
         overall: performanceScore(axes).value,
         confidence,
         trend,
+        declining: decliningTests(data),
         primaryLimiter: limiter?.dimension ?? null,
         lastAssessmentOn: completed[0]?.performedOn ?? null,
         nextAssessmentOn: next.date,

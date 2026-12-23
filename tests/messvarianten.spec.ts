@@ -72,6 +72,14 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['flying_sprint_20m', 'durationSeconds', { flyingRunUp: 1 }, { flyingRunUp: 2 }],
 ]
 
+/** Pflichtangaben, ohne die ein Ergebnis als unbekannt gilt und gar nicht verglichen wird. */
+const PFLICHT: Record<string, Record<string, number>> = {
+  swim_100m_backstroke: { poolLengthM: 25 },
+  swim_100m_breaststroke: { poolLengthM: 25 },
+  swim_100m_butterfly: { poolLengthM: 25 },
+  farmers_carry: { loadKg: 60 },
+}
+
 test.describe('Fachlogik', () => {
   test('jede Variante hat Namen, ist freiwillig und erlaubt nur bekannte Werte', () => {
     const felder = TEST_CATALOG.flatMap((t) => t.fields.filter((f) => f.type === 'choice').map((f) => ({ t, f })))
@@ -96,9 +104,9 @@ test.describe('Fachlogik', () => {
 
   for (const [slug, metric, a, b] of WECHSEL) {
     test(`${slug} ${JSON.stringify(a)}/${JSON.stringify(b)}: andere Variante ist weder Veränderung noch Bestwert, dieselbe schon`, () => {
-      const old = result('a', slug, '2026-01-01', 40, { [metric]: 40, ...a })
-      const next = result('b', slug, '2026-02-01', 50, { [metric]: 50, ...b })
-      const again = result('c', slug, '2026-03-01', 45, { [metric]: 45, ...a })
+      const old = result('a', slug, '2026-01-01', 40, { [metric]: 40, ...PFLICHT[slug], ...a })
+      const next = result('b', slug, '2026-02-01', 50, { [metric]: 50, ...PFLICHT[slug], ...b })
+      const again = result('c', slug, '2026-03-01', 45, { [metric]: 45, ...PFLICHT[slug], ...a })
       expect(sameProtocol(old, next)).toBe(false)
       expect(sameProtocol(old, again)).toBe(true)
       expect(changeReport([old, next], next)).toMatchObject({ verdict: 'first', otherProtocol: 1, previous: null })

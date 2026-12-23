@@ -4,7 +4,8 @@ import { getTest } from '../src/data/testCatalog'
 import { ARCHIVED_REFERENCES } from '../src/data/referencesArchive'
 import { WITHHELD_REFERENCES } from '../src/data/references'
 import { assessPerformance } from '../src/domain/performanceAssessment'
-import { formerRatingOf, referenceStampStatus, ruleIdOf, type RatingContext } from '../src/domain/referenceSelection'
+import { ruleIdOf, type RatingContext } from '../src/domain/referenceSelection'
+import { formerRatingOf, referenceStampStatus } from '../src/domain/referenceHistory'
 import { selectReferences } from '../src/domain/referenceSelection'
 import { summarizeSession } from '../src/domain/workoutSummary'
 import { aggregateAttempts, attemptContextFor } from '../src/domain/assessment'
@@ -15,7 +16,7 @@ import { resultFields, totalReps } from '../src/domain/workoutResult'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
-import { openGuest, querBlickDannHochkant } from './helpers'
+import { openGuest, querBlickDannHochkant, uhr20zu10 } from './helpers'
 import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, syncRun, withResult } from './syncServer'
 import { netz } from './ohneNetz'
 
@@ -92,7 +93,7 @@ test.describe('K-034 bis K-039 Uhr und Ergebnis', () => {
   test('Sperre in der Pause am Bildschirm: Phase und Runde stimmen, Wiederholungen bleiben leer', async ({ page }) => {
     await page.clock.install({ time: new Date('2026-12-10T10:00:00Z') })
     await open(page, '/plan/uhr')
-    await page.getByTestId('clock-preset-tabata').click()
+    await uhr20zu10(page)
     await page.getByTestId('clock-start').click()
     await expect(page.getByTestId('clock-run')).toBeVisible()
     await querBlickDannHochkant(page, ['clock-pause'])
@@ -118,7 +119,7 @@ test.describe('K-034 bis K-039 Uhr und Ergebnis', () => {
 
   test('übersprungene Arbeit zählt nicht als gemessene Runde', async ({ page }) => {
     await open(page, '/plan/uhr')
-    await page.getByTestId('clock-preset-tabata').click()
+    await uhr20zu10(page)
     await page.getByTestId('clock-start').click()
     await expect(page.getByTestId('clock-run')).toBeVisible()
     await querBlickDannHochkant(page, ['clock-pause'])

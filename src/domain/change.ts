@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
-import { protocolKey, sameProtocol } from '@/domain/protocolMatch'
+import { incomparableReason, protocolKey, sameProtocol } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { localDay } from '@/domain/diary'
@@ -309,7 +309,7 @@ export function comparableDevice(results: StoredResult[], testSlug: string): str
  * den Geräteunterschied. Für alle Tests nur die unter EINEM Protokoll
  * (`protocolMatch.ts`): Methode, Vorgaben und Zählweise müssen gleich sein.
  *
- * `like`: die Messung, deren Protokoll gilt; weggelassen = die jüngste.
+ * `like`: die Messung, deren Protokoll gilt; weggelassen = die jüngste vergleichbare.
  * `device`: weggelassen = {@link comparableDevice}; `null` oder leer = keine
  * Trennung (Messung ohne Geräteangabe, wie vor der Geräteangabe).
  */
@@ -320,7 +320,12 @@ export function comparableResults(results: StoredResult[], testSlug: string, dev
       .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   }
   // Berichtigte Anleitung: neue Messungen verdrängen ältere, auch wenn eine ältere später datiert ist.
-  if (!like) results = comparableByProtocol(results)
+  if (!like) {
+    results = comparableByProtocol(results)
+    // Eine jüngste ohne Last nähme sonst alle mit Last weg. Gibt es nur solche, bleibt die jüngste sichtbar.
+    const usable = results.filter((r) => r.testSlug === testSlug && r.score != null && incomparableReason(r) == null)
+    if (usable.length > 0) results = usable
+  }
   const on = device === undefined ? comparableDevice(results, testSlug) : (device ?? '').trim() || null
   const split = on != null && getTest(testSlug)?.deviceBound === 'critical'
   const series = results

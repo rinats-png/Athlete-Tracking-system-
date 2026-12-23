@@ -19,14 +19,14 @@ Ein Test kann mehrere Arten tragen; die Spalten ergeben zusammen nicht 161.
 
 | Auswertungsart | ja | bedingt | nein | unzulässig |
 |---|---|---|---|---|
-| Norm | 0 | 15 | 141 | 5 |
-| Empirisch | 4 | 10 | 142 | 5 |
-| Orientierung | 15 | 31 | 110 | 5 |
-| Modelliert | 4 | 0 | 152 | 5 |
-| Entwicklung | 89 | 72 | 0 | 0 |
-| Ziel | 89 | 72 | 0 | 0 |
+| Norm | 0 | 15 | 142 | 5 |
+| Empirisch | 4 | 10 | 143 | 5 |
+| Orientierung | 15 | 31 | 111 | 5 |
+| Modelliert | 4 | 0 | 153 | 5 |
+| Entwicklung | 90 | 72 | 0 | 0 |
+| Ziel | 90 | 72 | 0 | 0 |
 
-Keine sinnvolle Auswertung: **0** von 161 Tests. Heute nur Entwicklung und Ziel, kein Fremdvergleich: 141.
+Keine sinnvolle Auswertung: **0** von 162 Tests. Heute nur Entwicklung und Ziel, kein Fremdvergleich: 142.
 
 ## Was für die bedingten Orientierungen fehlt
 
@@ -80,6 +80,7 @@ Keine sinnvolle Auswertung: **0** von 161 Tests. Heute nur Entwicklung und Ziel,
 | Griffkraft (Handdynamometer) (`grip_strength`) | bedingt | ja | nein | ja | bedingt | bedingt |
 | Hang am gestreckten Arm (`grip_hang_time`) | nein | nein | nein | nein | ja | ja |
 | Wiederholte Würfe 30 s (`repeated_throws_30s`) | nein | nein | nein | nein | ja | ja |
+| Gerade Schläge 30 s (`straight_punches_30s`) | nein | nein | nein | nein | ja | ja |
 | Schlagtest 60 s (`punch_test_60s`) | nein | nein | nein | nein | ja | ja |
 | Tritttest 60 s (`kick_test_60s`) | nein | nein | nein | nein | ja | ja |
 | Unterarmstütz (isometrisch) (`plank_hold`) | bedingt | nein | bedingt | ja | ja | ja |
@@ -248,6 +249,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `grip_strength` | bedingt: Verteilung vorhanden, gesperrt: Personenzahl zu klein oder nicht belegt [10.1016/j.jshs.2024.101014] | ja: Viertel und belegter Bereich in der gemessenen Gruppe, so fein wie die Gruppengrösse zulässt, 120 bis 1353 Personen je Gruppe [10.1007/s11357-021-00410-5] | nein: Nur modellierte Werte, siehe modellierte Referenz | ja: Platz zwischen den Marken eines Modells, ohne Stufe und nie als Norm, 139 bis 3339 Personen je Gruppe [10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014] | bedingt: Nur mit demselben Gerät |
 | `grip_hang_time` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Keine Streckhang-Normen für Erwachsene. Vorhandenes ist gedeckelt und geschlechtsgemischt, klein oder in Wahrheit ein Beugehang [10.3390/jfmk11040400] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `repeated_throws_30s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Keine Vergleichswerte für 30 s Partnerwürfe gefunden. Gleiche Dauer nur an der Wurfpuppe: DT30 (Bai u. a. 2024, CC BY, 28 Elite-Ringerinnen) [10.5114/jhk/187855] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
+| `straight_punches_30s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Nur zwölf Personen veröffentlicht, gezeigt wird erst ab 30; dazu eigene Vorgaben für Sack und Handschuhe [10.3390/sports12090231] | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `punch_test_60s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Keine Vergleichswerte für die maximale Schlagzahl am Sack in 60 s gefunden. Gefundene Verfahren dauern 8 s, 30 s oder 3 min oder sind taktgeführt | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `kick_test_60s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Keine Vergleichswerte für die Trittzahl in 60 s gefunden (auch koreanische Elite-Taekwondo-Referenzwerte, 10.24985/kjss.2025.36.1.110, enthalten keine Trittzahl) | nein: Keine modellierte Quelle in der App | ja: Gleiche Anleitung genügt |
 | `plank_hold` | bedingt: Verteilung vorhanden, gesperrt: Protokoll weicht ab [10.1186/s12889-018-5891-x] | nein: Kein geeigneter Datensatz im Bestand | bedingt: Die Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich [10.3390/app15052722] | ja: Platz zwischen den Marken eines Modells, ohne Stufe und nie als Norm, 531 bis 1580 Personen je Gruppe [10.1186/s12889-018-5891-x] | ja: Gleiche Anleitung genügt |

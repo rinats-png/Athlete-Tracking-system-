@@ -921,7 +921,6 @@ test.describe('Trend und Analyse', () => {
   })
 
   test('A-42b Fenster 18 Monate: eine 17 Monate und 30 Tage alte Messung zählt (M-A01)', () => {
-    test.fail(true, 'Mangel M-A01: setMonth läuft am Monatsende über, Fenster endet 3 Tage zu früh')
     // Stichtag 31.08.2026, 18 Monate zurück = 28.02.2025 (Monatsende geklemmt); Messung am 01.03.2025 liegt darin.
     const list = [res('plank_hold', 100, 0, { performedAt: '2025-03-01T12:00:00.000Z' }), res('plank_hold', 80, 0, { performedAt: '2025-03-02T12:00:00.000Z' })]
     const a = radarProfile(list, 'personal_best', new Date('2026-08-31T12:00:00.000Z')).find((x) => x.axisId === 'strength_endurance')!
@@ -1103,7 +1102,6 @@ test.describe('Gruppe und Team', () => {
   })
 
   test('A-52b Median bei gerader Zahl ist das Mittel der beiden mittleren (M-A02)', () => {
-    test.fail(true, 'Mangel M-A02: bei gerader Zahl auf ganze Zahl gerundet')
     // Achswerte 50 und 51 → Median 50,5
     const s = groupAxisStats(teamWithScores([50, 51]), null, new Date(iso(9))).find((a) => a.axisId === 'strength_endurance')!
     close(s.median, 50.5, 0.0501)
@@ -1130,7 +1128,6 @@ test.describe('Gruppe und Team', () => {
   })
 
   test('A-53b Muster erst ab wirklich 50 % (M-A03)', () => {
-    test.fail(true, 'Mangel M-A03: Anteil wird vor dem 50-%-Vergleich gerundet')
     // 50 von 101 = 49,5 %
     const c = heat(50, 51)
     expect(c.openCount).toBe(50)

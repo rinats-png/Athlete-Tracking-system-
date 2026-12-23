@@ -6,11 +6,11 @@ Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «ta
 |---|---|
 | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 27 |
 | zusätzliche Testvariante möglich | 22 |
-| Quelle gefunden, aber nicht ausreichend geprüft | 20 |
+| Quelle gefunden, aber nicht ausreichend geprüft | 21 |
 | Quelle vorhanden, Protokoll abweichend | 59 |
 | Nutzungsstatus ungeklärt | 13 |
 | keine Quelle gefunden | 20 |
-| **Summe** | **161** |
+| **Summe** | **162** |
 
 Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 9 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 18 nur den Abstand zum Gruppenmittel.
 
@@ -73,6 +73,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `fran` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1186/s40798-018-0156-x | Quelle geprüft; sie nennt keine Personenzahl je Workout, deshalb kein Vergleich | – |
 | `grace` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1186/s40798-018-0156-x | Quelle geprüft; sie nennt keine Personenzahl je Workout, deshalb kein Vergleich | – |
 | `special_judo_fitness_test` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3390/sports7080194 | Metaanalyse geprüft; Personen können mehrfach zählen, deshalb kein Vergleich | – |
+| `straight_punches_30s` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3390/sports12090231 | Nur 12 Elite-Boxer mit eigener Sack- und Handschuhvorgabe; dient als Vorlage für den Aufbau, kein Vergleichswert | – |
 | `row_1000m` | Quelle gefunden, aber nicht ausreichend geprüft | 10.18276/cej.2022.1-09 | Keine freien, passenden Werte mit n ≥ 30 je Gruppe. Neu gefunden: 48 männliche Ruderer von 12–13 Jahren (Bezahlschranke, nur Abstract) und 43 estnische Kaderruderer in drei Gruppen um 14 | – |
 | `threshold_run_30min` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1519/15444.1 | Keine Normen für die 30-min-Distanz gefunden | – |
 | `mcgill_flexor_endurance` | Quelle gefunden, aber nicht ausreichend geprüft | 10.7717/peerj.14469 | Geschlechter in der Quelle zusammen | – |

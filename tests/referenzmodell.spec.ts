@@ -13,10 +13,8 @@ import { ARCHIVED_REFERENCES, referenceAt } from '../src/data/referencesArchive'
 import { referencesFromBase, withheldFromBase } from '../src/data/referencesBase'
 import { WITHDRAWN_REFERENCES } from '../src/data/referencesWithdrawn'
 import { directionOf } from '../src/data/metricDirection'
-import {
-  formerRatingOf, ratingContextOf, referenceStampOf, selectReferences, subjectOf,
-  type MainSport, type SubjectContext,
-} from '../src/domain/referenceSelection'
+import { ratingContextOf, referenceStampOf, selectReferences, subjectOf, type MainSport, type SubjectContext } from '../src/domain/referenceSelection'
+import { formerRatingOf } from '../src/domain/referenceHistory'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { mitStufe, withReference } from './referenceFixture'
 

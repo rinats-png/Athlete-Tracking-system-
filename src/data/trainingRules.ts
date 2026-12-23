@@ -65,7 +65,8 @@ export const TRAINING_RULES: EvidenceRule[] = [
       blockDurationWeeks: [6, 8],
     },
     evidence: {
-      strength: 'HIGH',
+      // Eine einzige Studie (Helgerud 2007): nicht höher als «niedrig», wie bei der Uhr.
+      strength: 'LOW',
       specificity: { hybrid: 'EXTRAPOLATED', combat_striking: 'EXTRAPOLATED', combat_grappling: 'EXTRAPOLATED' },
       evidenceTypes: ['rct'],
       sourceIds: ['helgerud_2007'],
@@ -95,7 +96,7 @@ export const TRAINING_RULES: EvidenceRule[] = [
       sets: [3, 3],
       repetitions: [6, 6],
       distanceM: [30, 30],
-      // Pause: die Studienlage nennt «höchstens 60 Sekunden»; eine genauere Pause legt sie nicht fest.
+      // Pause: eingeschlossen waren Versuche mit höchstens 60 Sekunden; am häufigsten waren 20 Sekunden (Thurlow 2023), eine Empfehlung ist das nicht.
       recoverySeconds: [0, 60],
       blockDurationWeeks: [6, 6],
     },

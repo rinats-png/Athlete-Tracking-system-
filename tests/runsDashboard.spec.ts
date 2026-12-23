@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { formulaFor } from '../src/domain/formulaRegistry'
-import { openDemo } from './helpers'
+import { openDemo, EXPERIMENTAL_ON } from './helpers'
 import { computeRunMetrics, shiftDay } from '../src/domain/runMetrics'
 import { findFinding, findInsights } from '../src/domain/runFinding'
 import type { StoredActivity } from '../src/lib/store/localStore'
@@ -116,7 +116,9 @@ test('Anzeige: Befund, Form, Jahr, Woche, Prognose, Daten und Annahmen erscheine
   await importCsv(page)
   await expect(page.getByTestId('runs-dashboard')).toBeVisible()
   await expect(page.getByTestId('runs-finding')).toBeVisible()
-  for (const id of ['runs-form', 'runs-year', 'runs-week', 'runs-pred', 'runs-insights', 'runs-data']) {
+  // Ohne belegte Ruhetage steht statt der Form der Grund.
+  await expect(page.getByTestId('form-missing').getByTestId('form-gap')).toBeVisible()
+  for (const id of ['runs-year', 'runs-week', 'runs-pred', 'runs-insights', 'runs-data']) {
     await expect(page.getByTestId(id)).toBeVisible()
   }
   // keine Rohschlüssel: jede Übersetzung ist aufgelöst
@@ -128,6 +130,12 @@ test('Anzeige: Befund, Form, Jahr, Woche, Prognose, Daten und Annahmen erscheine
   await expect(page.getByTestId('pred-outlook')).toBeVisible()
   const outlook = await page.getByTestId('pred-outlook').innerText()
   expect(outlook).not.toMatch(/\d\s?%/)
+})
+
+test('Anzeige: «Lockeres Tempo» nur mit dem Empfehlungsschalter, die Prognose bleibt', async ({ page }) => {
+  await importCsv(page)
+  await expect(page.getByTestId('pred-half')).toBeVisible()
+  await expect(page.getByTestId('pred-easy')).toHaveCount(EXPERIMENTAL_ON ? 1 : 0)
 })
 
 test('Anzeige: kein horizontales Überlaufen, hell und dunkel', async ({ page }) => {
@@ -162,7 +170,11 @@ test.describe('Befund: Rangfolge und Einstufung', () => {
 
   test('«stark belastet» wird nicht von harten oder lockeren Läufen verdeckt', () => {
     for (const [name, hr, base] of [['Intervalle', 176, 140], ['Lockerer Lauf', 172, 160]] as const) {
-      const m = computeRunMetrics(overloaded(name, hr, base))!
+      const acts = overloaded(name, hr, base)
+      const last = acts.reduce((x, a) => (a.day > x ? a.day : x), '')
+      // Lauffreie Tage sind als Ruhetage belegt; ungeklärt gäbe es keine Form und keinen Befund.
+      const restDays = new Set(Array.from({ length: 40 }, (_, i) => shiftDay(last, -i)).filter((d) => !acts.some((a) => a.day === d)))
+      const m = computeRunMetrics(acts, { restDays })!
       expect(m.form!.value, name).toBeLessThan(-25)
       // Der verdeckende Befund träfe ohne die Reihenfolge ebenfalls zu.
       const i = m.intensity
@@ -200,4 +212,22 @@ test('der Tempo-Befund bleibt auch ab 10 Läufen ein Hinweis (schwellen.md: ohne
   const f = findFinding({ ...m, jump: null, form: null, intensity: { ...m.intensity, easyRuns12w: [], hardSessions12w: 0 }, paceAtHr: { ...(m.paceAtHr ?? { bandLo: 135, bandHi: 145 }), deltaSPerKm: -20, runsInBand: 12 } as NonNullable<typeof m.paceAtHr> })
   expect(f.kind).toBe('progress')
   expect(f.basis).toBe('hint')
+})
+
+test('Anzeige: der Wochenvergleich heisst Schnitt, nicht Ziel', async ({ page }) => {
+  // Die Läufe der Datei enden am 6. September: nur in der Woche danach gibt es vier Vorwochen mit Läufen.
+  await page.clock.setFixedTime(new Date('2026-09-09T09:00:00Z'))
+  await importCsv(page)
+  const week = page.getByTestId('runs-week')
+  await expect(week.getByText(/Schnitt der letzten vier Wochen: \d+/)).toBeVisible()
+  await expect(week).toContainText('kein Ziel')
+  await expect(week).not.toContainText(/Wochenziel|Kilometerziel/)
+})
+
+test('Anzeige: ohne Läufe in den letzten vier Wochen gibt es keinen Schnitt', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-23T09:00:00Z'))
+  await importCsv(page)
+  const week = page.getByTestId('runs-week')
+  await expect(week).toContainText('Noch kein Schnitt aus vier Wochen')
+  await expect(week.getByText(/Schnitt der letzten vier Wochen: \d+/)).toHaveCount(0)
 })
