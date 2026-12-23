@@ -31,7 +31,7 @@ Am Produktcode wurde nichts geändert. Diese Prüfung ist keine Abnahme.
 
 | Schlüssel | Fall | Soll | Ist |
 |---|---|---|---|
-| vo2max | Cooper 2400 / 3000 m | 42,35 / 55,77 | 42,37 / 55,78 |
+| vo2max | Cooper 2400 / 3000 m (Soll über die gleichwertige Kilometerform, gerundete Koeffizienten) | 42,35 / 55,77 | 42,37 / 55,78 |
 | vo2max | Cooper 505 m; 6000 m (beides eingebbar) | kein sinnvoller Wert | **0,002; 122,9** |
 | vo2max | Shuttle Stufe 10, 18 / 30 / 12 / 8 Jahre | 50,60 / 50,60 / 58,10 / 63,11 | gleich |
 | vo2max | Shuttle ohne Alter, 7 Jahre | kein Wert | kein Wert |
@@ -98,3 +98,98 @@ A19 (mittel): Mit Bewegungszeit gilt ein Intervalltraining mit Pausen als durchg
 
 **Übersetzungen, alle zehn.**
 A20 (mittel, Regel 10): Für keinen der zehn Schlüssel gibt es `formulaText`. Profil und Bericht zeigen in allen acht Sprachen deutschen Text.
+
+## Teil B: Vergleich mit 6cb48e28
+
+Geändert sind Registertexte, acht Sprachdateien, die Bedingung für den Wattwert und ein Prüffall.
+
+### Urteil je Schlüssel
+
+| Schlüssel | Rechnung | Text | Was fehlt |
+|---|---|---|---|
+| vo2max_ml_kg_min | ja | ja | nichts Hinderndes |
+| peak_power_w | **nein** | **nein** | B1, B2, B3 |
+| sjft_index | ja | ja | – |
+| swft_index | ja | **nein** | B4 |
+| ftp_watt | ja | **nein** | B5 |
+| grip_score | nicht in Gebrauch | **nein** | B6 |
+| run_economy_score | nicht in Gebrauch | **nein** | B6 |
+| bike_threshold_score | **nein** | ja | B7 |
+| swim_technique_score | **nein** | **nein** | B7, B8 |
+| fuel_carbs_g_per_kg | ja | **nein** | B9, B10 |
+| run_vdot | **nein** | ja | B11 |
+
+«Ja» heisst rechnerisch oder textlich freigabereif, nicht abgenommen.
+
+### Hindernisse
+
+**B1. Reichhöhe mit Anlaufschritt bekommt weiter Watt.** 60 cm und 75 kg geben mit Anlaufschritt 4984,5 W, gleich viel wie aus dem Stand. Der neue Registertext sagt, die Quelle beschreibe keinen Anlauf. Die Bedingung prüft nur den Test, nicht die Eingabe `takeOff`.
+
+**B2. Alte Wattwerte des Anlaufsprungs.**
+- Als Zahl stehen sie nirgends: nicht am Ergebnis, im Verlauf oder in der CSV-Datei. Verglichen oder in Achsen gerechnet werden sie nicht.
+- Der Bericht führt aber die Formel auf, sobald ein alter Wert gespeichert ist. Er sagt dann, der Anlaufsprung bekomme keinen Wert, und zeigt auch keinen. Für den Leser ist unklar, worauf sich die Zeile bezieht.
+- Klein lösbar: im Bericht nur Kennzahlen zählen, die der jeweilige Test führt.
+
+**B3. `DERIVE_VERSION` ist nicht erhöht.** Derselbe Rohwert ergibt jetzt keine Kennzahl mehr. Die Regel in `metricContract.ts` verlangt dafür eine neue Nummer; beim Abschalten der Sinclair-Punkte geschah das. Ohne sie tragen alte und neue Anlaufsprünge dieselbe Version.
+
+**B4. swft_index: «Eigene Referenzwerte» stimmt nicht.** Die Werte der Quelle sind in der App gesperrt; ein Ergebnis hat keine Einordnung. Es fehlt der entscheidende Satz: Die Quelle wirft eine Puppe (22, 27 oder 32 kg), die App einen Partner, deshalb sind die Werte nicht vergleichbar. Die Formel stimmt mit der Quelle überein.
+
+**B5. ftp_watt: Die Folge fehlt.** Der Text sagt neu, dass der 5-min-Abschnitt fehlt, aber nicht, dass die FTP dadurch eher zu hoch ausfällt (Tramontin: 270 statt rund 256 W). Die Testanleitung verlangt weiterhin kein gleiches Aufwärmen. Siehe Teil C.
+
+**B6. grip_score und run_economy_score** stehen im Profil weiter unter den vorläufig gerechneten Werten, obwohl kein Bildschirm sie rechnet.
+
+**B7. bike_threshold_score und swim_technique_score** werden unverändert mit erfundenen Spannen angezeigt. Siehe Teil C.
+
+**B8. swim_technique_score, Achsentext.** Der Registertext ist richtig (Stroke Index, Post et al. 2023, [10.3389/fphys.2023.1221567](https://doi.org/10.3389/fphys.2023.1221567), Volltext gelesen: Geschwindigkeit mal Zuglänge). Der Text der Profilachse sagt weiter «Zuglänge im Verhältnis zur Geschwindigkeit». Post rechnet je Armzyklus; die App fragt das nicht ab.
+
+**B9. fuel_carbs: falsche Aussage in allen acht Sprachen.** «2,2 ist … keine Empfehlung der Autoren» stimmt nicht. Morton et al. schreiben: «it may be prudent to recommend ~2.2 g protein/kg/d for those seeking to maximise resistance training-induced gains in FFM». Richtig wäre: Obergrenze des Vertrauensbereichs; die Autoren nennen sie als vorsichtige Empfehlung für maximalen Zuwachs an fettfreier Masse durch Krafttraining.
+
+**B10. fuel_carbs: Geltung.** Die Proteinspanne stammt von Erwachsenen und erscheint ohne Altersabfrage auch Minderjährigen.
+
+**B11. run_vdot: unmögliche Läufe.** 5 km in 5 min ergeben weiter VDOT 258 und damit eine unsinnige Rennprognose. Die App erkennt solche Läufe beim Import bereits.
+
+### Erledigt gegenüber Teil A
+
+A7, A8, A20 und der Registerteil von A15 sind behoben. Aus A19 steht der Hinweis zur Bewegungszeit jetzt im Register, nicht auf dem Laufbildschirm.
+
+### Wünsche, kein Hindernis
+
+- vo2max: Plausibilitätsgrenze nach oben und unten (A1), Unterschied zur Spiroergometrie (A2), Startgeschwindigkeit in der Anleitung (A3).
+- peak_power: Population nennen (A5), Quelle mit Heft und Seiten (A6).
+- ftp: genaue Grenzen statt «±40 bis ±60 W» (A11).
+- Der neue Prüffall lässt `swft_index` bei der Sprachprüfung aus.
+- `fightEnduranceScore` nimmt den kleineren von SJFT und SWFT, obwohl das Register beide für nicht austauschbar erklärt. Der Wert wird nicht angezeigt; betrifft einen anderen Registereintrag.
+
+### Übersetzungen
+
+Alle elf Schlüssel haben in acht Sprachen Formel und Einschränkung; die Zahlen stimmen überall mit dem Deutschen überein. Die Falschaussage aus B9 steht in allen acht. Bericht und Profil laufen bei 320 px in keiner Sprache über den Rand.
+
+### Prüfläufe
+
+- `npm run lint`: bestanden. `checkLocale` für en, fr, es, nl, sv, nb, da: bestanden.
+- Playwright, Projekt phone, ein Arbeiter, Bau aus 6cb48e28: 555 bestanden, keiner fehlgeschlagen (13 betroffene Dateien, nicht die ganze Sammlung).
+- Eigener Bildschirmlauf (wieder gelöscht): 9 bestanden.
+
+## Teil C: die drei offenen Punkte
+
+**1. Punktwerte aus grip, run_economy, bike_threshold und swim entfernen**
+- *bike und swim: Mangel, kein Entscheid.* Eine Skala von 0 bis 100 mit den Enden 1,5–6,0 W/kg und 0,8–3,2 ist eine Norm. Sie hat keine Quelle und wird angezeigt; das verstösst gegen Regel 6. Der Vermerk «vorläufig» heilt das nicht, denn die Regel verbietet Platzhalter-Normen ausdrücklich. Beide Werte dürfen nicht mehr angezeigt werden, und swim darf keine Achse speisen.
+- Bei bike geht nichts verloren: FTP je kg steht daneben und trägt bereits die Achse.
+- *grip und run_economy: kein Verstoss in der Anzeige, aber ein Textmangel (B6).*
+- *Echter Entscheid:* ob beim Schwimmen der Stroke Index als Rohwert (m²/s) erscheint, und ob der ungenutzte Code ganz entfällt. Für den Rohwert spricht die veröffentlichte Definition; vorher muss klar sein, ob die Zuglänge je Armzyklus gemessen wird. Gespeicherte Werte sollten wie bei Sinclair erhalten bleiben.
+
+**2. Reichhöhe mit Anlaufschritt**
+- *Wattwert: Mangel, kein Entscheid.* Die Formel wird ausserhalb dessen angewandt, was die Quelle beschreibt; die App schliesst den Anlaufsprung aus genau diesem Grund aus. Regel 6 trifft nur sinngemäss, weil es eine Schätzformel und kein Referenzwert ist.
+- *Regel 7:* kein Verstoss. Stand und Anlaufschritt werden als verschiedene Varianten geführt und nicht verglichen.
+- *Echter Entscheid:* ob die Variante im Katalog bleibt. Dafür spricht, dass sie sauber getrennt ist.
+
+**3. FTP-Aufwärmen**
+- *Mangel:* Die Anleitung verlangt kein gleiches Aufwärmen. In der Quelle verschiebt das Aufwärmen die 20-min-Leistung um rund 5 %. Ein Wechsel kann damit wie eine Leistungsänderung aussehen; das untergräbt Regel 7. Ein Satz «immer gleich aufwärmen» und der Hinweis aus B5 genügen.
+- *Regel 6:* kein Verstoss, der Faktor hat eine Quelle.
+- *Echter Entscheid:* welches Aufwärmen gilt. Für das Originalprotokoll mit 5-min-Zeitfahren spricht, dass der Faktor 0,95 dazu gehört und die Wiederholbarkeit geprüft ist (CV 2,9 %). Dagegen spricht die höhere Belastung. Ein Wechsel braucht eine neue Protokollversion, damit alte und neue Werte getrennt bleiben.
+
+## Nicht geprüft
+
+- Cooper 1968, Allen & Coggan, Daniels & Gilbert sowie die Kohlenhydrattabelle bei Thomas und Burke: nicht im Volltext gelesen. Dazu gehören die «115 Männer der US Air Force», die Zuordnung des 5-min-Abschnitts zu Allen & Coggan (nur sekundär über Klitzke Borszcz) und die «1,2–2,0 g je kg» bei Thomas.
+- Drake et al. 2022: Der Preprint gibt die Gleichungen nach eigenem Text wieder, die Webfassung zeigt sie nur als Bild. Die Koeffizienten der Anteilsformel konnte ich dort nicht lesen.
+- Übersetzungen sind inhaltlich gelesen, nicht durch Muttersprachler geprüft.
