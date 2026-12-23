@@ -7,15 +7,27 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12., mittags — Widerruf und offene Rückfragen im Abgleich (Zweig `cloud/p0-nachtrag`)
+
+Nur gegen den nachgestellten Server geprüft: **keine Abnahme**. Fälle: `tests/widerruf-festgehalten.spec.ts`, `tests/sync-fangnetz.spec.ts`, `tests/sync-zufall.spec.ts`; für die echte Datenbank geschrieben, noch nicht gelaufen: `tests/real/widerruf-rueckfrage.real.ts`.
+
+- Behoben (Datenschutz, schwer; auch in allen Ständen davor): War auf Gerät B eine Rückfrage zu einem Tagebuchtag offen, der nur Schlaf und Befinden trägt, und wurde auf Gerät A die Einwilligung widerrufen, schrieb B die festgehaltene Fassung danach wieder ins geräumte Konto.
+- Behoben: Bleibt nach dem Widerruf von einer Rückfrage nichts Sichtbares übrig, verschwindet sie. Hat jemand den Tag gelöscht und ist nur der Wortlaut der Einwilligung neu, ruht sie und steht nach dem Ja wieder da; vorher kam der gelöschte Tag still zurück.
+- Behoben: Ein Tag oder Körperwert, der auf einem Gerät gelöscht und auf dem anderen geleert wurde, löst keine Rückfrage mehr aus.
+- Behoben: War das Dokument eines Athleten im Konto unlesbar, übersprang das Gerät auch dessen Trainingszeilen, und sie fehlten dort für immer. Sie gleichen jetzt weiter ab.
+- Behoben (Datenverlust, schwer; auch in allen Ständen davor): Legten zwei Geräte denselben Tagebuchtag mit verschiedenem Gewicht an und brach das Schreiben nach dem Zusammenführen ab, löschte der nächste Lauf die Zeile des anderen Geräts, ohne den Tag unter der bleibenden Kennung anzulegen. Er fehlte danach im Konto und auf dem anderen Gerät.
+- Neu (Fangnetz nach AB-3): Ergibt das eigene Zusammenführen etwas Unlesbares, wird nur das betroffene Feld nicht übernommen und als Rückfrage gezeigt; geht auch das nicht, wird nichts gespeichert und nichts gesendet, und der Abgleich meldet einen Fehler.
+- Zur Kenntnis: Übersteigt eine Liste erst durch das Zusammenführen die Obergrenze (etwa 150 eigene Übungen), steht der Abgleich dieses Athleten mit Fehlermeldung, bis jemand sie kürzt. Vorher ging der unlesbare Stand ins Konto.
+
 ## Stand 23.12., vormittags — Voller Gerätespeicher (Zweig `cloud/kandidat-abgleich`)
 
 - Behoben (M5, M6 der Fremdprüfung), wartet auf deren Nachprüfung: Konnte eine neuere Fassung bei vollem Speicher nur noch in die Zweitschrift schreiben, überschreibt ein Fenster der alten Fassung sie nicht mehr. Es ist gesperrt und bittet um Neuladen. Muss in der ersten Auslieferung stecken: Den Schaden richtet immer die alte Fassung an.
 - Behoben (M9): Bei ganz vollem Speicher hing die Anmeldung. Die App hält jetzt 12 000 Zeichen dafür frei (`kydon.reserve`); fehlen auch die, nennt sie den Grund.
 - Behoben: Bei ganz vollem Speicher ging auch ein Widerruf der Einwilligung still verloren (die alte Zustimmung blieb stehen), ebenso «Abgleich aus», der Besitzer des Bestands und der Vermerk einer gelöschten Person. Diese Einträge nutzen jetzt denselben freigehaltenen Platz.
 - Behoben (R1): Weist der Server eine zu alte Fassung auch beim Erneuern der Anmeldung ab, bleibt man angemeldet.
-- Behoben (AB-1 der Abnahme, schwer): Wurde das letzte eigene Ziel, der letzte eigene Testabstand oder die letzte eigene Altersgrenze entfernt, war der Athlet auf dem anderen Gerät unlesbar und der Abgleich stand dort dauerhaft.
+- Behoben (AB-1 und AB-3 der Abnahme, schwer): Wurde das letzte eigene Ziel, der letzte eigene Testabstand oder die letzte eigene Altersgrenze entfernt oder eine Auswahl im Profil geleert (Leistungsniveau, dominante Seite, Geburtsdatum, Geschlecht; AB-3), war der Athlet auf dem anderen Gerät unlesbar und der Abgleich stand dort dauerhaft.
 - Behoben (AB-2): Ziele und Abstände für verschiedene Tests, auf zwei Geräten gesetzt, bleiben beide. Bei zwei Fassungen desselben Ziels nennt die Rückfrage das Ziel.
-- Offen: Andere kleine, wichtige Einträge (wartende Widerrufe, Löschungen, Einwilligungen) nutzen den freigehaltenen Platz noch nicht (Bearbeiter des Abgleichs).
+- Offen: Noch ohne den freigehaltenen Platz schreiben die laufende Einheit, die Merkstände der verschlüsselten Gesundheitsschicht und der Vermerk «Kopien noch zu räumen» (Bearbeiter des Abgleichs).
 
 ## Stand 23.12. — Wechsel der App-Fassung (Zweig `cloud/umbau-fassungswechsel`)
 

@@ -191,29 +191,26 @@ export function valueOf(area: FieldArea, fields: Map<string, unknown>, like: Ent
     return { ...like, ...core, completions: pick('c:'), moves: pick('m:') }
   }
   const out: Entry = { ...like }
+  // Leer ist, was im leeren Bestand steht: Ein '' in einer Auswahl oder einem Datum macht den ganzen Athleten unlesbar, und der Abgleich steht.
   const blank: Entry | null = area === 'athlete' ? (emptyAthlete() as unknown as Entry) : area === 'profile' ? (emptyAthlete().profile as unknown as Entry) : null
   const keys = area === 'athlete' ? [...ATHLETE_FIELDS] : [...new Set([...Object.keys(like), ...fields.keys()])]
   for (const key of keys) {
     if (key.startsWith('s:') || (area !== 'profile' && area !== 'athlete' && BOOKKEEPING.has(key))) continue
     if (area === 'diary' && key === 'sessions') continue
     if (area === 'profile' && PER_TEST.some((k) => key === k || key.startsWith(`${k}:`))) continue
-    out[key] = fields.has(key) ? fields.get(key) : emptyLike(like[key], blank?.[key])
+    out[key] = fields.has(key) ? fields.get(key) : blank && key in blank ? blank[key] : emptyLike(like[key])
   }
   if (area === 'profile') for (const key of PER_TEST) out[key] = Object.fromEntries([...fields].filter(([k]) => k.startsWith(`${key}:`)).map(([k, v]) => [k.slice(key.length + 1), v]))
   if (area === 'diary') out.sessions = pick('s:')
   return out
 }
 
-/**
- * Der Leerwert eines Felds: Text bleibt Text, Liste bleibt Liste, Schalter bleibt
- * Schalter. Für eine Zuordnung gilt `blank`, der Wert eines leeren Bestands: Mit
- * `null` an ihrer Stelle wäre der ganze Athlet unlesbar, und der Abgleich stünde.
- */
-function emptyLike(value: unknown, blank: unknown = null): unknown {
+/** Der Leerwert eines Felds: Text bleibt Text, Liste bleibt Liste, Schalter bleibt Schalter. */
+function emptyLike(value: unknown): unknown {
   if (typeof value === 'string') return ''
   if (Array.isArray(value)) return []
   if (typeof value === 'boolean') return value
-  return value && typeof value === 'object' && hashOf(value) === '' ? value : blank
+  return value && typeof value === 'object' && hashOf(value) === '' ? value : null
 }
 
 // --- Löschmarken ---------------------------------------------------------------

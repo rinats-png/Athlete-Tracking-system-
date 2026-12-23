@@ -598,6 +598,10 @@ SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  sync_revisions, Köpfe, geänderte Dokumente, Zeilen über dem Lesestand holen
      (Kennungen in Gruppen: jede Adresse unter 4000 Zeichen)
   →  Drei-Wege-Vergleich und saveData() in einem Zug (SyncTarget.write)
+     Ein Ergebnis, das niemand lesen könnte, wird weder gespeichert noch
+     gesendet: das Feld wird zur Rückfrage, sonst meldet der Lauf unreadable.
+     Eine offene Rückfrage hält die dortige Fassung fest; ohne Einwilligung
+     gilt sie nur ohne ihre gesundheitsnahen Angaben
   →  gemeinsamen Stand speichern (kydon.sync.base.v1); passt er nicht in den
      Speicher: nichts Halbes, der Lauf endet mit storage_full und einem Hinweis
   →  schreiben: Grabsteine, Dokumente (.eq('revision', erwartet)), push_series
