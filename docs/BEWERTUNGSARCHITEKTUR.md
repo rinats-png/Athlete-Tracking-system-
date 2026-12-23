@@ -45,22 +45,22 @@ Aus dem Skript. Ein Test kann mehrere Arten tragen, die Zeilen ergeben zusammen 
 |---|---|---|---|---|
 | Norm | 0 | 15 | 141 | 5 |
 | Empirisch | 3 | 10 | 143 | 5 |
-| Orientierung | 24 | 35 | 97 | 5 |
+| Orientierung | 21 | 37 | 98 | 5 |
 | Entwicklung | 88 | 72 | 0 | 1 |
 | Ziel | 88 | 72 | 0 | 1 |
 
-Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 134 Tests gibt es heute Entwicklung und Ziel, aber keinen Fremdvergleich.
+Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 137 Tests gibt es Entwicklung und Ziel, aber keinen Fremdvergleich.
 
 - Kniebeuge und Kreuzheben zählen nur noch als empirisch: Kleine Wettkampfgruppen (unter 120 Personen) galten vorher als Orientierung (Mangel BW-2 der Abnahme).
 - **ja** heisst: für mindestens eine passende Person heute möglich, mit einer passenden Messung nachgerechnet.
 - **bedingt** bei Norm, Empirisch und Orientierung: Quelle vorhanden, noch nicht eingebaut oder mit offener Bedingung. Bei Entwicklung und Ziel: möglich, wenn Gerät, Vorgabe oder Aufbau gleich bleiben.
 - Die ursprünglich 47 bedingten Orientierungen sind einzeln gegen den Bestand geprüft (Register, `BEDARF-98.md`, Verzeichnis der Datensätze; Originalarbeiten nicht neu gelesen).
-  Zwölf sind jetzt «nein», weil es keine passenden Werte oder zu wenige Personen gibt oder dagegen entschieden ist: `cooper_12min`, `threshold_run_30min`, `ksat_karate`, `taikt_kick_test`,
-  `marathon_finish_time`, `hr_recovery_60s`, `fencing_endurance_test`, `jjapt`, `special_wrestling_fitness_test`, `single_leg_hop`, `fv_profile_jump`, `repeated_sprint_ability`. Bei den übrigen 35 nennt die Übersicht, was fehlt: Festlegung in der App 12, Auskunft 8, Rechte 7, Volltext 7, Rohdaten 1.
+  Dreizehn sind jetzt «nein», weil es keine passenden Werte oder zu wenige Personen gibt oder dagegen entschieden ist: `cooper_12min`, `threshold_run_30min`, `ksat_karate`, `taikt_kick_test`,
+  `marathon_finish_time`, `hr_recovery_60s`, `fencing_endurance_test`, `jjapt`, `special_wrestling_fitness_test`, `single_leg_hop`, `fv_profile_jump`, `repeated_sprint_ability`, `illinois_agility`. Bei den übrigen 34 nennt die Übersicht, was fehlt: Festlegung in der App 12, Auskunft 8, Rechte 7, Volltext 6, Rohdaten 1.
   Zwölf hat die Sitzung Referenzen mit ihren Akten abgeglichen. 18 hat eine weitere Sitzung an den Originalarbeiten gegengelesen (`docs/forschung/orientierung/gegenpruefung.md` auf `cloud/b-recherche`, Stand f66d827a),
   drei davon doppelt. 20 hat nur der Erbauer geprüft. Alles KI-Lesung, keine fachliche Freigabe. Nach der Gegenlesung kann nur `deadlift_3rm_aft` (Frauen 18 bis 29) ohne weitere Entscheidung eingebaut werden.
-- Vier der 24 «ja» weichen im Ablauf ab: `plank_hold` (Quelle zählt jeden Formfehler), `strength_10rm` (Suchweg in der App nicht festgelegt), `multiple_jump_test` (bester von drei Durchgängen gegen einen),
-  `t_test_agility` (die App erfasst nicht, ob die Kegel berührt wurden). Sie bleiben «ja», weil die App den Vergleich heute zeigt; Hinweis, neue Anleitung oder Ausblenden entscheidet der Betreiber.
+- Drei weitere gelten bis zur Antwort des Betreibers als bedingt statt «ja», weil der Ablauf der Quelle abweicht: `plank_hold` (Quelle zählt jeden Formfehler), `strength_10rm` (Suchweg in der App nicht festgelegt), `multiple_jump_test` (bester von drei Durchgängen gegen einen).
+  Die Sitzung Referenzen blendet diese Vergleiche aus; auf diesem Zweig stehen die Einträge noch im Bestand. `t_test_agility` bleibt «ja», die App erfasst aber nicht, ob die Kegel berührt wurden.
 
 ## Warum zurzeit keine Gruppe eine Einstufung ergibt
 

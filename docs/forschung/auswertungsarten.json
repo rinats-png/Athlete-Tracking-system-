@@ -57,9 +57,15 @@
     "ift_30_15": "Gelesene freie Quellen nennen keine zeigbaren Werte. Die Metaanalyse zum Frauenfussball (10.1007/s40279-025-02251-0) nennt für diesen Test keine Personenzahl und enthält drei zurückgezogene Studien, deshalb nur Fundstelle (zweitlesung/entscheide.md)",
     "single_leg_hop": "Nur 22 Frauen und 20 Männer, gezeigt wird erst ab 30; die Quelle wertet das Mittel statt der Bestweite",
     "fv_profile_jump": "Die Quelle bildet das Profil aus fünf bis acht Zusatzlasten, die App nutzt höchstens zwei",
-    "repeated_sprint_ability": "Keine freien Vergleichswerte für 6 × 30 m mit 20 s Pause gefunden"
+    "repeated_sprint_ability": "Keine freien Vergleichswerte für 6 × 30 m mit 20 s Pause gefunden",
+    "illinois_agility": "Vorerst nicht verwendbar: Volltext bei der Gegenprüfung nicht zugänglich; nach den Akten eine einzige Feuerwehr, Männer und Frauen gemeinsam, Personenzahl ungeklärt"
   },
   "orientierung_bedarf": {
+    "Ablauf der App an die Quelle angleichen": [
+      "plank_hold",
+      "strength_10rm",
+      "multiple_jump_test"
+    ],
     "Variante oder Angabe in der App festlegen": [
       "sprint_10m",
       "sprint_20m",
@@ -99,11 +105,15 @@
       "run_3min_all_out",
       "run_5min_mas",
       "trunk_peak_torque",
-      "bosco_jump_60s",
-      "illinois_agility"
+      "bosco_jump_60s"
     ],
     "Rohdaten prüfen": [
       "run_1000m"
     ]
+  },
+  "orientierung_ablauf": {
+    "plank_hold": "Die Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich",
+    "strength_10rm": "Die App legt nicht fest, wie man sich an das Gewicht herantastet. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich",
+    "multiple_jump_test": "Die Quelle wertet den besten von drei Durchgängen, die App einen. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich"
   }
 }

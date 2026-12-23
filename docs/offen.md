@@ -13,8 +13,8 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 
 | Offen | Wartet auf |
 |---|---|
-| 47 bedingte Orientierungen einzeln geprüft: 35 bleiben mit benanntem Bedarf, 12 gestrichen | Gegenprüfung von 20, die nur der Erbauer geprüft hat |
-| Vier gezeigte Orientierungen mit abweichendem Ablauf (`plank_hold`, `strength_10rm`, `multiple_jump_test`, `t_test_agility`): Hinweis, Anleitung ändern oder ausblenden? Dazu sechs gebündelte Fragen in `gegenpruefung.md` auf `cloud/b-recherche` | Betreiber |
+| 47 bedingte Orientierungen einzeln geprüft: 34 bleiben mit benanntem Bedarf, 13 gestrichen | Gegenprüfung von 20, die nur der Erbauer geprüft hat |
+| Orientierungen mit abweichendem Ablauf (`plank_hold`, `strength_10rm`, `multiple_jump_test`): Anleitung ändern? Bis dahin blendet die Sitzung Referenzen den Vergleich aus. `t_test_agility`: Kegelberührung erfassen? Dazu sechs gebündelte Fragen in `gegenpruefung.md` auf `cloud/b-recherche` | Betreiber |
 | Sollen 54 Studiengruppen ihr Viertel in Worten nennen? 12 davon (Pratt) als empirischer Vergleich statt Orientierung? | Betreiber |
 | Griffkraft (Tomkinson) als erste Norm: simulierte Daten zulässig, zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
 | Rang zwischen den Marken («P62») oder nur der Bereich? `BenchmarkRow.tsx` zeigt heute den Rang. Beide Fassungen liegen bereit (`src/domain/rankDisplay.ts`) | Betreiber |

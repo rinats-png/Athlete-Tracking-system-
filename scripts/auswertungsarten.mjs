@@ -74,7 +74,7 @@ function zeile(test) {
   const basisDoi = (ws) => [...new Set(ws.map((w) => basis.get(w.basisId)?.quelle.doi).filter(Boolean))].join(', ') || null
 
   const a = norm.length ? ja(personen(norm), quellen(norm))
-    : normOrientierung.length ? bedingt('Verteilung vorhanden und als Orientierung gezeigt; für eine Norm müssten Protokoll und Gruppe zur Quelle passen', quellen(normOrientierung))
+    : normOrientierung.length ? bedingt('Verteilung vorhanden, als Orientierung gebunden; für eine Norm müssten Protokoll und Gruppe zur Quelle passen', quellen(normOrientierung))
     : normGesperrt.length ? bedingt(`Verteilung vorhanden, gesperrt: ${[...new Set(normGesperrt.map((w) => HUERDE[w.reason]))].join('; ')}`, basisDoi(normGesperrt))
     : fachlich.norm_moeglich[slug] ? bedingt(fachlich.norm_moeglich[slug], z?.quelle)
     : nein('Keine geprüfte Norm im Bestand')
@@ -86,7 +86,9 @@ function zeile(test) {
   // Wettkampfdaten allein sind keine Orientierung: sie gehören zum empirischen Vergleich.
   const nurWettkampf = empirisch.length > 0 || !!fachlich.empirisch_moeglich[slug]
   const offen = ['variante_moeglich', 'nicht_ausreichend_geprueft', 'nutzung_ungeklaert'].includes(z?.status) && z.quelle && !nurWettkampf
-  const c = orientierung.length ? ja(`${orientierung.some((e) => shownOf(e).percentiles.length) ? 'Platz zwischen den Marken der Quelle, ohne Stufe' : 'Abstand zum Mittelpunkt der Gruppe'}, ${personen(orientierung)}`, quellen(orientierung))
+  // Abweichender Ablauf geht vor: der Vergleich wird ausgeblendet, auch solange der Eintrag noch im Bestand steht.
+  const c = fachlich.orientierung_ablauf[slug] ? bedingt(fachlich.orientierung_ablauf[slug], quellen(orientierung) || z?.quelle)
+    : orientierung.length ? ja(`${orientierung.some((e) => shownOf(e).percentiles.length) ? 'Platz zwischen den Marken der Quelle, ohne Stufe' : 'Abstand zum Mittelpunkt der Gruppe'}, ${personen(orientierung)}`, quellen(orientierung))
     : fachlich.orientierung_nein[slug] ? nein(fachlich.orientierung_nein[slug], z?.quelle)
     : offen ? bedingt(z.grund, z.quelle)
     : nein(z?.status === 'keine_quelle' ? z.grund : nurWettkampf ? 'Nur Wettkampfdaten, siehe empirischer Vergleich' : `Quelle misst etwas anderes: ${z?.grund}`, z?.status === 'keine_quelle' ? null : z?.quelle)
