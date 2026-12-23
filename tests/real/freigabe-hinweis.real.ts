@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { bestandSetzen } from './handgriffe'
 import { aktiver, type Geraet } from './geraet'
 import { einGeraet, offen, trainerMitSchluessel, verknuepfen } from './schicht'
-import { API, festhalten, type Konto } from './stack'
+import { API, ausfuehren, festhalten, type Konto } from './stack'
 
 /**
  * Hat die App eine Freigabe von sich aus beendet, muss der Hinweis darauf
@@ -36,7 +36,9 @@ test('H1 ohne Netz neu geladen: der Hinweis auf die beendete Freigabe steht noch
   festhalten('h1', { hinweis })
   expect(hinweis.length, 'der Hinweis ist sichtbar').toBe(1)
   expect(hinweis[0]).toContain('Die App hat diese Freigabe zurückgezogen')
+  // Der Name wird bewusst nicht auf dem Gerät vermerkt: ohne Netz steht «ein Trainerkonto» da.
   expect(hinweis[0], 'er behauptet nicht, das Konto habe keinen Namen').not.toContain('Trainerkonto ohne Namen')
+  expect(hinweis[0]).toMatch(/\bein(em)? Trainerkonto\b/)
 })
 
 test('H2 der Name des Trainers ist noch nicht geladen: der Hinweis nennt kein «Trainerkonto ohne Namen»', async ({ browser }) => {
@@ -59,6 +61,7 @@ test('H2 der Name des Trainers ist noch nicht geladen: der Hinweis nennt kein «
   await expect(g.page.getByTestId('share-ended-lab')).toContainText('Laborwerte an h2-tr:', { timeout: 20_000 })
   festhalten('h2', { gehalten, vorher })
   expect(vorher.join()).not.toContain('Trainerkonto ohne Namen')
+  expect(vorher.join(), 'der Hinweis wartet nicht auf den Namen').toMatch(/\bein(em)? Trainerkonto\b/)
 })
 
 test('H3 der Gesundheitsbereich ist zu (Alter passt nicht): der Hinweis steht bei den eigenen Angaben', async ({ browser }) => {
@@ -71,4 +74,11 @@ test('H3 der Gesundheitsbereich ist zu (Alter passt nicht): der Hinweis steht be
   const hinweis = await g.page.getByTestId('share-ended-lab').allInnerTexts()
   festhalten('h3', { hinweis })
   expect(hinweis.join()).toContain('Laborwerte an h3-tr: Die App hat diese Freigabe zurückgezogen')
+})
+
+test('H4 der Server kennt wirklich keinen Namen: dann, und nur dann, steht «Trainerkonto ohne Namen» da', async ({ browser }) => {
+  const { g, trainer } = await beendet(browser, 'h4')
+  ausfuehren(`update public.accounts set display_name = '' where id = '${trainer.id}'`)
+  await g.page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(g.page.getByTestId('share-ended-lab')).toContainText('Laborwerte an Trainerkonto ohne Namen:', { timeout: 20_000 })
 })

@@ -281,6 +281,10 @@ bereit:
 | H2 Name noch nicht geladen | es steht «Trainerkonto ohne Namen» da | der Ersatztext gilt auch, solange die Liste der Trainer noch unterwegs ist |
 | H3 Gesundheitsbereich zu, weil das Alter nicht passt | der Hinweis fehlt, solange keine andere Freigabe läuft | `SharePanel revokeOnly` zeigt ohne laufende Freigabe nichts. Nach dem Code trifft das auch zu, wenn die Stufe endete (nicht gemessen) |
 
+Entschieden: Der Name wird nicht auf dem Gerät vermerkt. Ohne Netz oder solange er lädt, steht «ein
+Trainerkonto» da; H1 und H2 verlangen das jetzt. «Trainerkonto ohne Namen» darf nur stehen, wenn der Server
+wirklich keinen kennt; das prüft H4 und ist schon grün.
+
 A2 (nachgehende Uhr) braucht weiter keine Frage: der Widerruf gilt sofort überall.
 
 ### Stand `3e8bc32d`: voller Satz
