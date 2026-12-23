@@ -17,7 +17,7 @@
 6. Vorschlag Tagesentscheidung `e8e65e0b`: Kern trägt, T1 bis T5 vor dem Bau klären. 
 7. P0-A1 `91d69116`: Nein zu «gelöst» (A1a), Übernahme als Verbesserung ja. Prüfcommit Stufe 1 `e850eea8`: Nein (S1a), eingebaute Fehler F bis X3 laufen noch.
 8. Löschschutz `a1a482ff`: Nein (L1c). Gesundheit `8defd0a9`: Nein (H1). Kasse `17b52735`: K1 bis K5 behoben, Nein wegen K6.
-9. Tagesregel `72afc76f`: Regeln tragen, Migration Nein (TR1). Kasse `97fee6d5`: K6 behoben. Nachladen `60ebbc06`: V5/V8 behoben, V9 offen. Zweitschrift `b672f1e1`: Nein (Z2, Z3a). Punkt 3 ist damit erledigt.
+9. Tagesregel `34e9f059`: TR1 behoben, `e0bb0b35` behoben (Einbau in den Abgleich ungeprüft). Kasse `97fee6d5`: K6 behoben. Nachladen `60ebbc06`: V5/V8 behoben, V9 offen. Zweitschrift `b672f1e1`: Nein (Z2, Z3a). Punkt 3 ist damit erledigt.
    Danach laut Steuerung: KL-1, P0-B2 (Commit fehlt), später P0-A2 und SRV-1.
 
 **Nachstellen:** `tests/fremdpruefung-*.spec.ts`, Aufruf im Kopf jeder Datei. Echter Stapel: `scripts/cloud/zahlung/aufbau.sh` auf

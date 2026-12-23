@@ -960,7 +960,7 @@ Fälle: `tests/fremdpruefung-zweitschrift.spec.ts`.
 | Z1 | leicht | Auf einem anderen Gerät gelöscht, dessen Uhr vor dem Anlegen des Eintrags steht: Beim Zusammenführen kommt eine Messung zurück, und zwar auf allen Geräten. Mit richtiger Uhr nicht, bei Einheiten auch mit falscher nicht | Z1 «geht nach», mit einer Uhr von 2020 |
 
 **Hält:** Ohne Z3a 20 000 Zufallsabfolgen mit neuem und altem Reiter ohne Fund (Tage, Einheiten, Löschungen), geprüft an der reinen Regel. Dass
-eine Löschung ohne Marke zurückkommt, steht im Zweig als bekannte Grenze.
+eine Löschung ohne Marke zurückkommt, steht im Zweig als bekannte Grenze. Prüffälle des Zweigs: 138 grün, 3 übersprungen, 0 rot.
 
 ## Nachladen an `60ebbc06`: V5 und V8 behoben, Nein wegen V9
 
@@ -979,7 +979,20 @@ anderen Kunden über, zieht `stripe_customer_id` mit, und `billing-portal` öffn
 `scripts/fremdpruefung/kasse-echt.mjs` erfüllt, 56 Prüffälle des Zweigs grün. **Nicht geprüft:** der echte Zahlungsanbieter, auch nicht dessen
 Testmodus. Dafür ist das keine Abnahme.
 
-## Tagesregel (Entwurf) an `72afc76f`: Regeln tragen, Migration `20261223100000` so nicht einspielen
+## Tagesregel (Entwurf) an `34e9f059`: TR1 behoben, Restfall 71/72 (`e0bb0b35`) behoben
+
+**TR1** (`c3f38cfc`): behoben, am echten lokalen Stapel mit der heutigen App gemessen, dieselbe Migration zweimal eingespielt. Nach dem Widerruf
+stehen Schlaf und Stress weder im Klartext noch in `felder` (TR1), auch nicht, wenn dort zwei Schlafwerte nebeneinander (TR5) oder nur noch in den
+Listen (TR6) standen. Was danach jemand anderes einträgt, bleibt, wenn der Inhaber das Gewicht ändert (TR4; den fremden Eintrag haben
+wir direkt in die Datenbank geschrieben, nicht aus einem Trainerkonto). TR2 und TR3 weiter grün, 34 von 34 Fällen des Zweigs grün.
+**Kein bekannter Mangel der Migration mehr. Vor dem Einspielen bleibt offen:** der Einbau in den Abgleich (eine App mit Listen räumt
+sie selbst, der Auslöser lässt ihre Zeilen durch), ein echter Teambestand mit Widerruf, die ausgelieferte Fassung am Stapel.
+
+**`e0bb0b35`:** behoben. Derselbe Tag neu auf zwei Geräten, alle Abfolgen bis drei Handlungen: 4491, keine rot (Gewicht und Gewicht 1624,
+vorher 4 rot). Am gemeinsamen Tag sind weiter 91 von 903 rot, **still**, alle mit «setzt zurück»; das nennt `RESTE-STUFE1.md`. S1a ist auch hier offen.
+Zufallslauf und Kernfälle wurden am Zeitlimit beendet und laufen neu.
+
+## Tagesregel (Entwurf) an `72afc76f`, überholt: Regeln tragen, Migration `20261223100000` so nicht einspielen
 
 Echter lokaler Stapel, Migration eingespielt, die heutige App ohne Listen aus demselben Stand. So stünde es zwischen Migration und
 neuer App. Fälle: `tests/fremdpruefung-tagesregel-echt.spec.ts`, Gegenlauf mit `OHNE_AUSLOESER=1`.

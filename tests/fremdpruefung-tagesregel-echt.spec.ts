@@ -4,7 +4,7 @@ import { expect, test, type Browser, type BrowserContext, type Page, type Route 
 import { filledStore } from './syncServer'
 
 /**
- * Fremdprüfung Tagesregel (`cloud/p0-a2` 72afc76f): die heutige App OHNE Listen am ECHTEN lokalen Stapel, auf dem die Migration
+ * Fremdprüfung Tagesregel (`cloud/p0-a2` 34e9f059, zuerst 72afc76f): die heutige App OHNE Listen am ECHTEN lokalen Stapel, auf dem die Migration
  * 20261223100000 schon eingespielt ist. So stünde es in der Zeit zwischen Migration und neuer App.
  * STAPEL=<ordner mit zugang.env> KYDON_DIST=<Bau aus scripts/cloud/bau.sh>. OHNE_AUSLOESER=1 schaltet den Auslöser ab (Gegenlauf).
  */
@@ -132,4 +132,61 @@ test('TR3 im Konto stehen schon zwei Zeilen desselben Tages (zugleich gesendet):
   expect(nachher, 'nach der Ruhe schreibt niemand mehr').toBe(vorher)
   expect([lebend, JSON.parse(tage).length, fragen]).toEqual([1, 1, 0])
   expect(tage).toContain('80,9000')
+})
+
+const gewicht = (page: Page, kg: number) => page.evaluate(([v, day]) => {
+  const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+  const e = d.athletes[0].diary.find((x: { day: string }) => x.day === day)
+  Object.assign(e, { weightKg: v, updatedAt: new Date().toISOString() })
+  localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+}, [kg, TAG] as const)
+
+test('TR4 nach dem Räumen trägt jemand mit eigener Einwilligung Schlaf ein: Der Inhaber ändert danach das Gewicht, und der Schlaf bleibt', async ({ browser }) => {
+  const k = await konto()
+  willigtEin(k)
+  const a = await geraet(browser, k)
+  await abgleich(a.page)
+  widerruft(k)
+  for (let i = 0; i < 2; i++) await abgleich(a.page)
+  expect(geraeumt(k)).toBe('t')
+  expect(zeilen(k)).not.toContain('7.25')
+  sql(`update public.athlete_series set device_id='trainer', payload=(payload - 'felder' - 'alt') || '{"sleepHours":8.5}' where owner_id='${k.id}' and kind='diary'`)
+  await abgleich(a.page)
+  await gewicht(a.page, 82)
+  for (let i = 0; i < 2; i++) await abgleich(a.page)
+  log(zeilen(k))
+  expect(zeilen(k)).toContain('"weightKg": 82')
+  expect(zeilen(k)).toContain('"sleepHours": 8.5')
+  expect(zeilen(k)).not.toContain('7.25')
+})
+
+test('TR5 Widerruf, während in den Listen zwei Schlafwerte stehen: danach steht keiner mehr im Konto, auch nicht in den Listen', async ({ browser }) => {
+  const k = await konto()
+  willigtEin(k)
+  const a = await geraet(browser, k)
+  await abgleich(a.page)
+  // Ein anderes Gerät mit alter App schreibt einen zweiten Wert daneben.
+  sql(`update public.athlete_series set device_id='anderes', payload=(payload - 'felder' - 'alt') || '{"sleepHours":6.125}' where owner_id='${k.id}' and kind='diary'`)
+  log('vorher', zeilen(k))
+  widerruft(k)
+  for (let i = 0; i < 3; i++) await abgleich(a.page)
+  log('nachher', zeilen(k), geraeumt(k))
+  expect(geraeumt(k)).toBe('t')
+  expect(zeilen(k)).not.toMatch(/7\.25|6\.125/)
+})
+
+test('TR6 Schlaf steht nur noch in den Listen: Der Widerruf räumt ihn mit dem Vermerk', async ({ browser }) => {
+  const k = await konto()
+  willigtEin(k)
+  const a = await geraet(browser, k)
+  await abgleich(a.page)
+  sql(`update public.athlete_series set device_id='anderes', payload=(payload - 'felder' - 'alt') || '{"sleepHours":null,"stress":null}' where owner_id='${k.id}' and kind='diary'`)
+  const vorher = zeilen(k)
+  log('vorher', vorher)
+  await abgleich(a.page)
+  widerruft(k)
+  for (let i = 0; i < 3; i++) await abgleich(a.page)
+  log('nachher', zeilen(k), geraeumt(k))
+  expect(vorher, 'Ausgangslage: nur noch in den Listen').toContain('7.25')
+  expect(zeilen(k)).not.toContain('7.25')
 })
