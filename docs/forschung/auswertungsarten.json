@@ -36,5 +36,73 @@
   },
   "eigenvergleich_nein": {
     "taaa_test": "Der Punktwert hat in der Quelle keine Rechenregel. Zwei Ergebnisse sind nicht nachweislich dieselbe Grösse (Umstellung auf Tritte je Intervall offen, docs/offen.md)"
+  },
+  "fremdvergleich_nein": {
+    "combat_rounds": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: die Aktion ist frei wählbar",
+    "fatigue_circuit_4x30s": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: die Technik ist frei wählbar",
+    "whole_body_isometric_force": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: Position, Gelenkwinkel und Gerät sind nicht festgelegt",
+    "force_velocity_jump_profile": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: Laststufen und Sprungform sind nicht festgelegt",
+    "pencak_silat_agility": "Kein Vergleich mit anderen möglich, solange der Test so offen ist: kein Parcours beschrieben"
+  },
+  "orientierung_nein": {
+    "cooper_12min": "Freie Werte gibt es nur für 6 und 9 Minuten bei Kindern (BEDARF-98.md, Rang 33)",
+    "threshold_run_30min": "Keine Normen für die 30-min-Distanz gefunden (BEDARF-98.md, Rang 50)",
+    "ksat_karate": "Nur sechs Personen veröffentlicht, gezeigt wird erst ab 30 (BEDARF-98.md, Rang 85)",
+    "taikt_kick_test": "Nur 22 Personen veröffentlicht, gezeigt wird erst ab 30 (BEDARF-98.md, Rang 86)",
+    "marathon_finish_time": "Entschieden: Wettkampfergebnis, kein Testwert (BEDARF-98.md, Rang 62)",
+    "hr_recovery_60s": "Für die Intervallbelastung der App gibt es keine Referenzwerte (teststatus.json)",
+    "fencing_endurance_test": "Die Quellen beschreiben ein Stufenprotokoll, aber keine verwendbaren Vergleichswerte; die App legt kein Stufenprotokoll fest (teststatus.json)"
+  },
+  "orientierung_bedarf": {
+    "Variante oder Angabe in der App festlegen": [
+      "illinois_agility",
+      "sprint_10m",
+      "sprint_20m",
+      "sprint_30m",
+      "hand_release_push_up",
+      "sprint_drag_carry",
+      "run_2_mile",
+      "deadlift_3rm_aft",
+      "side_plank_endurance",
+      "ckcuest",
+      "isometric_mid_thigh_pull",
+      "shuttle_4x10m",
+      "single_leg_hop",
+      "fv_profile_jump",
+      "taaa_test",
+      "special_wrestling_fitness_test",
+      "jjapt",
+      "repeated_sprint_ability"
+    ],
+    "Auskunft: Die Quelle lässt eine nötige Angabe offen": [
+      "shuttle_5_10_5",
+      "beep_test_20m",
+      "fran",
+      "grace",
+      "yo_yo_ir1",
+      "special_judo_fitness_test",
+      "trunk_extension_endurance",
+      "mcgill_flexor_endurance"
+    ],
+    "Nutzungsrechte klären": [
+      "overhead_press_1rm",
+      "gi_grip_hang",
+      "judogi_chin_up_hold",
+      "row_500m",
+      "row_30s_power",
+      "dips_max_reps",
+      "flying_sprint_20m"
+    ],
+    "Volltext beschaffen und lesen": [
+      "row_1000m",
+      "critical_speed_run",
+      "run_3min_all_out",
+      "run_5min_mas",
+      "trunk_peak_torque",
+      "bosco_jump_60s"
+    ],
+    "Rohdaten prüfen": [
+      "run_1000m"
+    ]
   }
 }

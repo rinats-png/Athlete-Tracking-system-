@@ -18,6 +18,19 @@ Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvari
 | Ein Ziel gilt je Test, nicht je Messvariante (etwa links und rechts) | Koordination |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 
+## Bewertungsarchitektur (Zweig `cloud/b-bewertung`, [Bericht](BEWERTUNGSARCHITEKTUR.md))
+
+Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der Gruppengrössen gebaut, nicht abgenommen, noch auf keinem Bildschirm.
+
+| Offen | Wartet auf |
+|---|---|
+| 47 bedingte Orientierungen einzeln geprüft: 40 bleiben mit benanntem Bedarf, 7 gestrichen | Gegenprüfung Sitzung Referenzen |
+| Sollen 54 Studiengruppen ihr Viertel in Worten nennen? 23 davon als empirischer Vergleich statt Orientierung? | Betreiber |
+| Griffkraft (Tomkinson) als erste Norm: simulierte Daten zulässig, zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
+| Rang zwischen den Marken («P62») oder nur der Bereich? `BenchmarkRow.tsx` zeigt heute den Rang | Betreiber |
+| Mängel BW-1 bis BW-3 behoben | Nachprüfung Abnahme |
+| Bereich zum Rang anzeigen ([Statistik](forschung/GRUPPENSTATISTIK.md)), Texte in acht Sprachen liegen bereit | Bereich C |
+
 ## Stand 23.12., 07:00 — Nachtlauf ([Bericht](sprint/berichte/2026-12-23_0700.md))
 
 Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen», zehn korrigierte Formeln (sechs unabhängige Prüfrunden, `docs/forschung/formeln/GEGENPRUEFUNG-1.md`). Dazu das Referenzpaket (e6b2735e): 26 statt 9 Tests mit Fremdvergleich (17 Median oder Mittelwert, 9 Orientierung), keiner mit Einstufung. Nichts davon ist abgenommen.

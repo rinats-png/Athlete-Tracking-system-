@@ -3,7 +3,8 @@ import { REFERENCES, type ReferenceComparison } from '@/data/references'
 import type { ReferenceBand, ReferenceEntry, ReferenceQuality } from '@/data/referenceModel'
 import { getTest } from '@/data/testCatalog'
 import type { PublishedError } from '@/data/measurementError'
-import { earlierComparable, judgeDifference, onePerDay, ownScatter, readingStep } from '@/domain/change'
+import { baselineComparisons } from '@/domain/analytics'
+import { type ChangeJudgement, earlierComparable, judgeDifference, onePerDay, ownScatter, readingStep } from '@/domain/change'
 import { basisOf } from '@/domain/comparisonBasis'
 import { assessQuality, type QualityAssessment } from '@/domain/dataQuality'
 import { shownOf, type GroupCenter, type GroupTier, type Quarter } from '@/domain/groupSize'
@@ -11,6 +12,7 @@ import { assessPerformance, type PerformanceAssessment } from '@/domain/performa
 import {
   exclusionOf, metricKeysFor, REQUIREMENT_GAPS, selectForResult, subjectOf,
   type Candidate, type RatingContext, type RatingGap, type RatingLevel, type Selection } from '@/domain/referenceSelection'
+import { gapKey } from '@/domain/meaning'
 import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { goalProgress, type GoalProgress } from '@/domain/testGoal'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -29,7 +31,9 @@ import type { StoredResult } from '@/lib/store/localStore'
  *
  * SIE WERDEN NIE VERRECHNET. Jede Auswertung nennt ihre Bezugsgrösse in
  * `basisKey`; nur Auswertungen mit gleichem Schlüssel dürfen in ein Diagramm
- * oder einen Mittelwert. Fehlt eine Art, steht da warum; eine andere springt
+ * oder einen Mittelwert. Ein Netz über mehrere Tests geht bei Entwicklung und
+ * Ziel nur mit den einheitenlosen Angaben in `net`, nie mit Rohwerten oder
+ * Prozentänderungen. Fehlt eine Art, steht da warum; eine andere springt
  * nie ersatzweise ein. Eine Stufe (Schwach bis Elite) gibt es nur bei `norm`.
  *
  * Hier wird nichts neu gerechnet: Vergleich, Veränderung und Ziel kommen aus
@@ -50,15 +54,33 @@ export type EvaluationGap =
   /** Erste vergleichbare Messung. */
   | 'first'
   | 'no_goal'
+  /** Der Test legt nicht fest, was der Wert zählt ({@link UNDEFINED_MEASURE}). */
+  | 'undefined_measure'
+
+export const COMPARISON_LIMITS = [
+  'protocol_differs', 'small_sample', 'center_only', 'coarse_rank', 'outside_range',
+  'competition_field', 'low_source_quality', 'machine_read',
+] as const
 
 /** Was die Aussage einschränkt. Einzelne Tatsachen, absichtlich keine gemeinsame Zahl. */
 export type EvaluationLimit =
-  // Fremdvergleich
-  | 'protocol_differs' | 'small_sample' | 'center_only' | 'coarse_rank' | 'outside_range'
-  | 'competition_field' | 'low_source_quality' | 'machine_read'
+  | (typeof COMPARISON_LIMITS)[number]
   // Entwicklung und Ziel
   | 'too_few' | 'same_day' | 'equipment' | 'no_scatter' | 'provisional_trend' | 'within_noise'
   | 'long_gap' | 'conditions_changed' | 'outlier' | 'literature_error'
+
+const OWN_GAP_TEXTS = ['no_norm', 'no_dataset', 'first', 'no_goal', 'undefined_measure'] as const
+
+/** Textschlüssel zu einem Grund (`<lang>.extra.json`, sonst die vorhandenen Texte aus {@link gapKey}). */
+export const evaluationGapKey = (testSlug: string, gap: EvaluationGap): string =>
+  (OWN_GAP_TEXTS as readonly string[]).includes(gap) ? `evaluation.gap.${gap}` : gapKey(testSlug, gap as RatingGap)
+
+/**
+ * Textschlüssel zu einer Einschränkung des Fremdvergleichs; null bei Entwicklung
+ * und Ziel, deren Sätze schreiben die Anzeigen dieser Bereiche selbst.
+ */
+export const comparisonLimitKey = (limit: EvaluationLimit): string | null =>
+  (COMPARISON_LIMITS as readonly string[]).includes(limit) ? `evaluation.limit.${limit}` : null
 
 export interface EvaluationGroup {
   label: { de: string; en: string }
@@ -76,6 +98,11 @@ export interface EvaluationGroup {
 
 /** Wo der Wert in der Gruppe liegt. Leer ist, was Quelle oder Gruppengrösse nicht hergeben. */
 export interface EvaluationPlace {
+  /**
+   * Nur, wenn der Wert genau auf einer Marke der Quelle liegt. Dazwischen steht
+   * `range`: ob ein gerechneter Rang wie «P62» gezeigt werden darf, entscheidet
+   * noch der Betreiber.
+   */
   percentile: number | null
   /**
    * 95-%-Bereich dieses Rangs, allein aus der Zahl der Personen
@@ -83,7 +110,7 @@ export interface EvaluationPlace {
    * Auswahl der Gruppe und Protokollunterschiede stecken nicht darin.
    */
   percentileInterval: [number, number] | null
-  /** Bereich statt Rang («über P90», «zwischen P25 und P50»). */
+  /** Bereich zwischen zwei Marken der Quelle, `null` = offenes Ende («zwischen P50 und P75», «über P90»). */
   range: { from: number | null; to: number | null } | null
   /** Nur im Wettkampffeld. */
   quarter: Quarter | null
@@ -131,7 +158,28 @@ export interface DevelopmentEvaluation {
    */
   strength: 'observed' | 'provisional' | 'judged'
   assessment: PerformanceAssessment
+  /** Für ein Netz über mehrere Tests; null ohne Ausgangswert unter denselben Bedingungen. */
+  net: DevelopmentNet | null
   limits: EvaluationLimit[]
+}
+
+/**
+ * Urteil gegen den eigenen Ausgangswert (erste vergleichbare Messung), nicht zu
+ * verwechseln mit `assessment.reliable`, das gegen die letzten Messungen urteilt.
+ * Der Zeitraum gehört an jede Achse: er ist je Test ein anderer.
+ */
+export interface DevelopmentNet {
+  key: 'development|own_baseline'
+  verdict: ChangeJudgement
+  from: string
+  to: string
+  days: number
+}
+
+export interface GoalNet {
+  key: 'goal|own_path_share'
+  /** Anteil des eigenen Wegs vom Ausgangswert zum Ziel, 0 bis 100; 100 nur, wenn erreicht. */
+  percent: number
 }
 
 export interface GoalEvaluation {
@@ -139,6 +187,8 @@ export interface GoalEvaluation {
   available: true
   basisKey: string
   progress: GoalProgress
+  /** Für ein Netz über mehrere Tests; null, wenn es keinen Weg gibt: erste Messung oder Ziel schon am Anfang erfüllt. */
+  net: GoalNet | null
   /**
    * Liegt der Abstand zum Ziel über der Schwankung einer Messung?
    *   clear         ja: klar erreicht oder klar noch offen
@@ -174,21 +224,21 @@ export interface EvaluationOptions {
 // --- Fremdvergleich -----------------------------------------------------------
 
 /**
- * Zu welcher Art ein Eintrag gehört; null: er zeigt nichts.
+ * Zu welcher Art ein Eintrag gehört; null: er zeigt nichts. Die Art hängt an
+ * Bindung und Güte der Quelle, nie an der Zahl der Personen. Die Grösse
+ * bestimmt nur, wie viel davon gezeigt wird (`groupSize.ts`).
  *
- *   norm         echte Verteilung oder Klassen der Quelle, passendes Protokoll, Güte A oder B
- *   empirical    Rang im Wettkampffeld, oder eine Verteilung geringerer Güte
+ *   norm         von der Quelle als Norm erhoben und so geprüft (`normative`), passendes Protokoll, Güte A oder B
+ *   empirical    Wettkampffeld, oder eine Verteilung ohne diesen Anspruch
  *   orientation  alles Übrige: abweichendes Protokoll, nur Mittel, Median oder Bezugswert.
  *                Auch Mittel mit Streuung: daraus wird kein Rang gerechnet.
  */
 export function kindOfEntry(entry: ReferenceEntry): ComparisonKind | null {
-  const shown = shownOf(entry)
-  if (!shown) return null
-  const ranks = (entry.method === 'percentiles' && shown.percentiles.length > 0) || (entry.method === 'bands' && shown.bands.length > 0)
-  if (!ranks) return 'orientation'
+  if (!shownOf(entry)) return null
+  if (entry.method !== 'percentiles' && entry.method !== 'bands') return 'orientation'
   if (entry.fieldRanking) return 'empirical'
   if (entry.orientationOnly) return 'orientation'
-  return entry.quality === 'A' || entry.quality === 'B' ? 'norm' : 'empirical'
+  return entry.normative && (entry.quality === 'A' || entry.quality === 'B') ? 'norm' : 'empirical'
 }
 
 /** Die Einträge des Bestands, die für einen Test in Frage kommen. */
@@ -219,26 +269,53 @@ export function rankInterval(percentile: number, persons: number): [number, numb
   return [Math.max(0, (middle - half) * 100), Math.min(100, (middle + half) * 100)]
 }
 
+/** Welche Sorte Zahl die Auswertung zeigt. Verschiedene Sorten sind nie vergleichbar. */
+function numberKind(c: ReferenceComparison): string {
+  const { percentiles, bands, center } = c.shown!
+  if (percentiles.length) return 'rank'
+  if (bands.length) return 'band'
+  if (c.percentOfAnchor != null) return 'anchor'
+  // Unter 50 Personen steht nur der Mittelpunkt da, kein Abstand.
+  return `${c.shown!.tier === 'orientation' ? 'center' : 'distance'}_${center?.kind ?? 'none'}`
+}
+
+/**
+ * Bezugsgrösse eines Fremdvergleichs: Art, Studie, Geschlecht, Alter,
+ * Gewichtsklasse, Sorte der Zahl und benannte Gruppe. Der Test steht absichtlich
+ * nicht darin: zwei Tests an derselben Gruppe dürfen nebeneinander stehen.
+ */
+function comparisonKey(kind: ComparisonKind, c: ReferenceComparison): string {
+  const { entry } = c
+  const weight = entry.requires?.bodyWeightKg
+  return [
+    kind, numberKind(c), entry.source.study, entry.sex, `${entry.ageMin}-${entry.ageMax}`,
+    weight ? `${weight.above ?? ''}-${weight.upTo ?? ''}` : '', basisOf(c).key,
+  ].join('|')
+}
+
 function comparisonEvaluation<K extends ComparisonKind>(kind: K, { comparison: c, ruleId, metricKey, level, reasons }: Candidate): ComparisonEvaluation<K> {
   const { entry } = c
   const shown = c.shown!
   // Aus Mittel und Streuung wird kein Rang gezeigt, auch wenn der Vergleich einen gerechnet hätte.
-  const percentile = entry.method === 'percentiles' ? (c.percentile ?? c.orientationPercentile ?? null) : null
-  const range = c.percentileRange ?? null
-  const basis = basisOf(c)
+  const computed = entry.method === 'percentiles' ? (c.percentile ?? c.orientationPercentile ?? null) : null
+  const marks = shown.percentiles.map(({ p }) => p)
+  const percentile = computed != null && marks.includes(computed) ? computed : null
+  const range = computed != null && percentile == null
+    ? { from: Math.max(...marks.filter((p) => p < computed)), to: Math.min(...marks.filter((p) => p > computed)) }
+    : (c.percentileRange ?? null)
   const limits: EvaluationLimit[] = []
   if (entry.orientationOnly && !entry.fieldRanking) limits.push('protocol_differs')
   if (entry.fieldRanking) limits.push('competition_field')
   if (shown.tier === 'orientation') limits.push('small_sample')
   if (!shown.percentiles.length && !shown.bands.length) limits.push('center_only')
   if (shown.tier === 'quartiles' && shown.percentiles.length) limits.push('coarse_rank')
-  if (range && shown.tier !== 'quartiles') limits.push('outside_range')
+  if (range && (range.from == null || range.to == null) && shown.tier !== 'quartiles') limits.push('outside_range')
   if (entry.quality === 'C' || entry.quality === 'D') limits.push('low_source_quality')
   if (readByAi(entry)) limits.push('machine_read')
 
   return {
     kind, available: true, ruleId, metricKey,
-    basisKey: `${kind}|${basis.key}`,
+    basisKey: comparisonKey(kind, c),
     ownDiscipline: reasons.includes('own_discipline'),
     group: {
       label: entry.cohortLabel, cohort: entry.cohort, persons: shown.persons, tier: shown.tier, sex: entry.sex, ageMin: entry.ageMin, ageMax: entry.ageMax,
@@ -289,7 +366,22 @@ function comparisonGap(kind: ComparisonKind, result: StoredResult, context: Rati
 
 // --- Entwicklung und Ziel -----------------------------------------------------
 
-function developmentOf(result: StoredResult, assessment: PerformanceAssessment): ResultEvaluation['development'] {
+/**
+ * Tests, deren Zahl keine Rechenregel hat: Zwei Ergebnisse sind nicht nachweislich
+ * dieselbe Grösse, also auch kein Vergleich mit sich selbst. Der gemessene Wert
+ * bleibt sichtbar. Begründung je Test: docs/forschung/auswertungsarten.json.
+ */
+export const UNDEFINED_MEASURE: ReadonlySet<string> = new Set(['taaa_test'])
+
+/** Dasselbe Urteil wie im Profil (`baselineComparisons`), Stand dieser Messung. */
+function developmentNet(results: StoredResult[], result: StoredResult): DevelopmentNet | null {
+  const found = baselineComparisons([...earlierComparable(results, result), result]).find((c) => c.current === result)
+  if (!found) return null
+  return { key: 'development|own_baseline', verdict: found.judged.verdict, from: found.baseline.performedAt, to: result.performedAt, days: found.daysBetween }
+}
+
+function developmentOf(results: StoredResult[], result: StoredResult, assessment: PerformanceAssessment): ResultEvaluation['development'] {
+  if (UNDEFINED_MEASURE.has(result.testSlug)) return { kind: 'development', available: false, reason: 'undefined_measure' }
   if (result.score == null) return { kind: 'development', available: false, reason: 'no_value' }
   if (!assessment.observed) return { kind: 'development', available: false, reason: 'first' }
   const { reliable, tendency } = assessment
@@ -305,11 +397,12 @@ function developmentOf(result: StoredResult, assessment: PerformanceAssessment):
     kind: 'development', available: true,
     basisKey: `development|${result.testSlug}|${reliable.comparedTo ?? 'previous'}`,
     strength: reliable.verdict ? 'judged' : tendency ? 'provisional' : 'observed',
-    assessment, limits,
+    assessment, net: developmentNet(results, result), limits,
   }
 }
 
 function goalOf(results: StoredResult[], result: StoredResult, goal: number | undefined, assessment: PerformanceAssessment): ResultEvaluation['goal'] {
+  if (UNDEFINED_MEASURE.has(result.testSlug)) return { kind: 'goal', available: false, reason: 'undefined_measure' }
   if (result.score == null) return { kind: 'goal', available: false, reason: 'no_value' }
   const earlier = earlierComparable(results, result)
   // Stand der Messung: spätere zählen nicht mit.
@@ -332,9 +425,13 @@ function goalOf(results: StoredResult[], result: StoredResult, goal: number | un
   }
   if (certainty === 'within_noise') limits.push('within_noise')
   if (judged.basis === 'published') limits.push('literature_error')
+  // Ohne zweite Messung oder mit schon erfülltem Ziel gibt es keinen Weg, dessen Anteil man nennen könnte.
+  const metAtStart = getTest(result.testSlug)?.direction === 'lower_is_better' ? progress.start <= progress.goal : progress.start >= progress.goal
+  const net: GoalNet | null = !earlier.length || metAtStart || progress.percent == null ? null
+    : { key: 'goal|own_path_share', percent: progress.reached ? 100 : Math.min(99, progress.percent) }
   return {
     kind: 'goal', available: true, basisKey: `goal|${result.testSlug}|${progress.goal}`,
-    progress, certainty, detectable: certainty === 'unknown' ? null : judged.detectable, limits,
+    progress, net, certainty, detectable: certainty === 'unknown' ? null : judged.detectable, limits,
   }
 }
 
@@ -352,7 +449,7 @@ export function evaluateResult(results: StoredResult[], result: StoredResult, { 
     norm: compared('norm'),
     empirical: compared('empirical'),
     orientation: compared('orientation'),
-    development: developmentOf(result, assessment),
+    development: developmentOf(results, result, assessment),
     goal: goalOf(results, result, goal, assessment),
     measurement: assessQuality(result, context),
   }

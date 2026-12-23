@@ -1,4 +1,25 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "Il n'existe pas de norme vérifiée pour ce test.",
+      "no_dataset": "Il n'existe pas de jeu de données adapté à ce test.",
+      "first": "C'est ta première mesure comparable. L'évolution apparaîtra dès la prochaine.",
+      "no_goal": "Tu n'as pas fixé d'objectif pour ce test.",
+      "undefined_measure": "Ce test ne définit pas ce que compte sa valeur. Deux résultats ne peuvent donc pas être comparés de façon fiable."
+    },
+    "limit": {
+      "protocol_differs": "Le protocole ou le groupe de la source diffère de ta mesure.",
+      "small_sample": "Petit groupe de 30 à 49 personnes seulement.",
+      "center_only": "La source ne permet que l'écart par rapport au milieu du groupe, pas de rang.",
+      "coarse_rank": "Avec cette taille de groupe, seul le quart est établi, pas un rang précis.",
+      "outside_range": "Ta valeur se situe en dehors des valeurs documentées. Aucun rang précis n'est établi.",
+      "competition_field": "La comparaison porte uniquement sur des personnes ayant participé à des compétitions.",
+      "low_source_quality": "La source n'est que partiellement fiable pour une comparaison.",
+      "machine_read": "Les valeurs ont été lues automatiquement dans la source et n'ont pas encore été vérifiées par une personne."
+    },
+    "rank": "Rang d'environ {{rank}} sur 100, plage possible de {{from}} à {{to}}",
+    "rankNote": "La plage tient compte uniquement du nombre de personnes dans le groupe, pas de la variation de ta mesure."
+  },
   "observation": {
     "title": "Observations",
     "intro": "Des chiffres qui ne sont pas de la performance : récupération, environnement, capteurs, corps, dépistage. Ils sont enregistrés et affichés dans le temps — mais jamais évalués et jamais comptés dans le profil de performance.",

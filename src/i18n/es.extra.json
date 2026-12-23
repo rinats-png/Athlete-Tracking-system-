@@ -1,4 +1,25 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "No hay ninguna norma verificada para este test.",
+      "no_dataset": "No hay ningún conjunto de datos adecuado para este test.",
+      "first": "Es tu primera medición comparable. La evolución se verá a partir de la siguiente.",
+      "no_goal": "No has fijado ningún objetivo para este test.",
+      "undefined_measure": "Este test no define qué cuenta su valor, por lo que dos resultados no se pueden comparar con seguridad."
+    },
+    "limit": {
+      "protocol_differs": "El protocolo o el grupo de la fuente difiere de tu medición.",
+      "small_sample": "Grupo pequeño, de solo 30 a 49 personas.",
+      "center_only": "La fuente solo permite la distancia al centro del grupo, no un rango.",
+      "coarse_rank": "Con este tamaño de grupo solo está respaldado el cuarto, no un rango exacto.",
+      "outside_range": "Tu valor está fuera de los valores documentados. No hay un rango exacto documentado.",
+      "competition_field": "La comparación es solo con personas que han participado en competiciones.",
+      "low_source_quality": "La fuente es fiable solo de forma limitada para una comparación.",
+      "machine_read": "Los valores se leyeron de la fuente de forma automática y ninguna persona los ha comprobado todavía."
+    },
+    "rank": "Rango de aproximadamente {{rank}} sobre 100, posible entre {{from}} y {{to}}",
+    "rankNote": "El intervalo solo tiene en cuenta el número de personas del grupo, no la variación de tu medición."
+  },
   "observation": {
     "title": "Observaciones",
     "intro": "Cifras que no son rendimiento: recuperación, entorno, sensores, cuerpo, cribado. Se registran y se muestran en el tiempo — pero nunca se valoran ni entran en el perfil de rendimiento.",
