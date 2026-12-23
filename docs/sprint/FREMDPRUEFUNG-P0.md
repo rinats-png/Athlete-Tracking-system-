@@ -990,7 +990,13 @@ sie selbst, der Auslöser lässt ihre Zeilen durch), ein echter Teambestand mit 
 
 **`e0bb0b35`:** behoben. Derselbe Tag neu auf zwei Geräten, alle Abfolgen bis drei Handlungen: 4491, keine rot (Gewicht und Gewicht 1624,
 vorher 4 rot). Am gemeinsamen Tag sind weiter 91 von 903 rot, **still**, alle mit «setzt zurück»; das nennt `RESTE-STUFE1.md`. S1a ist auch hier offen.
-Zufallslauf und Kernfälle wurden am Zeitlimit beendet und laufen neu.
+
+**Zufallslauf** (400 frische Startwerte ab 9400000, `sync-zufall`): 3 rot, dieselben drei auch auf `e850eea8`, also durch `e0bb0b35` weder neu noch behoben.
+
+- 9400115 (Gewicht) und 9400290 (Schlaf): Ein Tagebuchtag verschwindet, und der Wert steht nirgends mehr im Konto. **Verlust**; das Bild passt zu Zeile 3 der Resteliste («ein ganzer Tag fehlt»), den Ablauf haben wir nicht einzeln verfolgt.
+- 9400239 (`remindersEnabled`): kein Verlust. Gerät 2 antwortete nur auf «Person gelöscht» mit «behalten» und hatte die Angabe nie geändert; das Prüfbuch `getippt.ts` wertet das zu streng als eigene Aussage.
+
+Die Kernfälle wurden am Zeitlimit beendet und laufen neu.
 
 ## Tagesregel (Entwurf) an `72afc76f`, überholt: Regeln tragen, Migration `20261223100000` so nicht einspielen
 
