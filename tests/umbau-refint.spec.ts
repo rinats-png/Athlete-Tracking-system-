@@ -338,7 +338,7 @@ test('die neuen Texte stehen in allen 8 Sprachen', () => {
     for (const gap of ['orientation_only', 'comparison_locked', 'license_pending', 'reference_withdrawn', 'small_sample', 'field_only', 'sample_unproven']) {
       expect(dict.rating.gap[gap]?.length ?? 0, `${lang} ${gap}`).toBeGreaterThan(40)
     }
-    expect(dict.rating.orientationPercentile, lang).toContain('{{percentile}}')
+    expect(dict.rating.orientationRange, lang).toContain('{{range}}')
     expect(dict.rating.ruleWithdrawn?.length ?? 0, lang).toBeGreaterThan(5)
   }
 })
@@ -363,7 +363,7 @@ test('Ergebnis Griffkraft Erwachsener: Orientierung mit Protokollhinweis, keine 
   await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
   await page.waitForURL('**/ergebnis/**')
 
-  await expect(page.getByText(/· nur Orientierung$/).first()).toBeVisible()
+  await expect(page.getByText(/· modellierte Referenz$/).first()).toBeVisible()
   await expect(page.getByTestId('orientation-note').first()).toContainText('sitzend, hydraulisches Dynamometer')
   await expect(page.getByText(/Vergleich steht deshalb nur zur Orientierung/).first()).toBeVisible()
 })

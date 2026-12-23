@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { isModelPercentile } from '@/domain/referenceSelection'
-import { BenchmarkRow, centerLine, centerText, percentileLabel, personsText } from '@/features/shared/BenchmarkRow'
+import { BenchmarkRow, centerLine, centerText, personsText } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
 import { useLocale } from '@/features/shared/useLocale'
@@ -28,6 +28,7 @@ import { ResultViews } from './ResultViews'
 import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessPerformance } from '@/domain/performanceAssessment'
+import { metricLabelKey } from '@/domain/metricLabel'
 import { assessQuality } from '@/domain/dataQuality'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { formatMetric } from '@/features/shared/metricUnit'
@@ -39,7 +40,8 @@ import { OutlookPanel } from './OutlookPanel'
 import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
-import { percentileShort, ruleIdOf } from '@/domain/referenceSelection'
+import { rankShort } from '@/domain/rankDisplay'
+import { ruleIdOf } from '@/domain/referenceSelection'
 import { formerRatingOf } from '@/domain/referenceHistory'
 import { pick } from '@/i18n/pick'
 import { isVariantKey } from '@/domain/testVariants'
@@ -129,7 +131,7 @@ export function ResultScreen() {
             {quality && quality.reasons.length > 0 && (
               <p className="rounded-[var(--radius-md)] bg-[var(--k-tone-note)] px-4 py-3 text-[13px] text-[var(--k-tone-note-ink)]" data-testid="result-quality">
                 {t('result.dataQuality')}: {t(`quality.status.${quality.status}`)} — {quality.reasons.map((r) => t(r)).join(' ')}
-                {droppedKeys(result).length > 0 && ` ${t('quality.droppedValues', { list: droppedKeys(result).map((k) => t(`metrics.${k}`)).join(', ') })}`}
+                {droppedKeys(result).length > 0 && ` ${t('quality.droppedValues', { list: droppedKeys(result).map((k) => t(metricLabelKey(result.testSlug, k))).join(', ') })}`}
               </p>
             )}
             {resultCaveats(result).map((key) => (
@@ -157,7 +159,7 @@ export function ResultScreen() {
                   {t('result.formerRating', {
                     rating: [
                       ...(former.level ? [t(`rating.levels.${former.level}`)] : []),
-                      former.comparison.percentile != null ? percentileShort(former.comparison) : pick(former.comparison.band?.label, locale),
+                      former.comparison.percentile != null ? rankShort(former.comparison) : pick(former.comparison.band?.label, locale),
                     ].join(' · '),
                   })}
                 </span>
@@ -174,7 +176,7 @@ export function ResultScreen() {
             ownValue={rating.metricKey && value(rating.metricKey) != null ? value(rating.metricKey)! : (result.score ?? null)}
             valueLabel={
               rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null
-                ? `${formatReferenceValue({ testSlug: result.testSlug, metricKey: rating.metricKey }, value(rating.metricKey)!, locale)} (${t(`metrics.${rating.metricKey}`)})`
+                ? `${formatReferenceValue({ testSlug: result.testSlug, metricKey: rating.metricKey }, value(rating.metricKey)!, locale)} (${t(metricLabelKey(result.testSlug, rating.metricKey))})`
                 : formatResultValue(result, locale, data.profile.unitSystem)
             }
           />
@@ -198,7 +200,7 @@ export function ResultScreen() {
             )}
             {rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null && (
               <p className="mt-2 text-[13px] text-ink-secondary">
-                {t([`metrics.${rating.metricKey}`, `fields.${rating.metricKey}`])}: <span className="readout">{formatMetric(test, rating.metricKey, value(rating.metricKey)!, locale)}</span>
+                {t([metricLabelKey(result.testSlug, rating.metricKey), `fields.${rating.metricKey}`])}: <span className="readout">{formatMetric(test, rating.metricKey, value(rating.metricKey)!, locale)}</span>
               </p>
             )}
             {test.derivedMetrics.some((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) && (
@@ -208,7 +210,7 @@ export function ResultScreen() {
                   .map((key) => (
                     <div key={key} className="contents">
                       <dt className="min-w-0 text-ink-muted hyphens-auto [overflow-wrap:anywhere]">
-                        {t([`metrics.${key}`, `fields.${key}`])}
+                        {t([metricLabelKey(result.testSlug, key), `fields.${key}`])}
                         {outdatedMetric(result, key) && <span className="ml-1 text-[12px] text-warning">{t('result.outdatedMetric')}</span>}
                         {formulaFor(key)?.source === 'provisional' && (
                           <span className="ml-1 text-[11px]">{t('tests.provisional')}</span>
@@ -261,7 +263,7 @@ export function ResultScreen() {
               <p className="mt-3 text-[12px] leading-relaxed text-ink-secondary">
                 {rating.level && primary?.percentile != null
                     ? t('rating.basisPercentile', {
-                        percentile: `${isModelPercentile(primary) ? '≈' : ''}${percentileLabel(primary.percentile, locale)}`,
+                        percentile: rankShort(primary) ?? '—',
                         group: pick(primary.entry.cohortLabel, locale),
                       })
                   : rating.basis === 'band' && primary
@@ -624,7 +626,7 @@ function AgeNote({ result }: { result: StoredResult & { asStored?: AsStored } })
   return changed.map((key) => (
     <p key={key} className="text-[12px] leading-relaxed text-ink-secondary" data-testid="age-recalculated">
       {t(`result.${stored.metrics[key] == null ? 'ageAdded' : result.metrics[key] == null ? 'ageNoEstimate' : 'ageRecalculated'}`, {
-        metric: t(`metrics.${key}`),
+        metric: t(metricLabelKey(result.testSlug, key)),
         age: result.ageYears,
         value: stored.metrics[key] == null ? '' : formatNumber(stored.metrics[key], locale, 2),
       })}

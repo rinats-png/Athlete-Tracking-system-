@@ -147,3 +147,33 @@ for (const width of [320, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 }
+
+/** Der Tabellenimport lief bei 320 px quer, je nach Sprache leer oder mit geladener Datei. */
+for (const lang of ["de", "en", "es", "fr", "nl", "da", "nb", "sv"]) {
+  test(`Tabellenimport passt bei 320 px in die Breite (${lang})`, async ({ page }) => {
+    await openDemo(page);
+    await page.setViewportSize({ width: 320, height: 800 });
+    // Als Trainer, mit langem Namen ohne Trennstelle: dann steht auch die Zielperson da.
+    await page.evaluate((l) => {
+      localStorage.setItem("kydon.locale", l);
+      const store = JSON.parse(localStorage.getItem("kydon.data.v1")!);
+      Object.assign(store, { role: "coach", appMode: "coach" });
+      store.athletes[0].name = "Testpersonmitsehrlangemnamenohnetrennstelle";
+      localStorage.setItem("kydon.data.v1", JSON.stringify(store));
+    }, lang);
+    await page.goto("/profil/import", { waitUntil: "domcontentloaded" });
+    const file = page.locator('input[type="file"]');
+    await page.getByTestId("import-target").waitFor();
+    await file.waitFor({ state: "attached" });
+    const wide = () => page.evaluate(() => ({
+      over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      who: [...document.querySelectorAll("main *")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest("table"))
+        .slice(0, 4).map((e) => `${e.tagName}.${e.className} «${e.textContent?.slice(0, 40)}»`),
+    }));
+    expect(await wide(), "ohne Datei").toMatchObject({ over: 0 });
+    await file.setInputFiles({ name: "werte.csv", mimeType: "text/csv", buffer: Buffer.from("Datum;Griffkraft;Bemerkungsspalteohnetrennstelle\n2026-05-04;48,5;gut\n2026-06-04;999;hoch") });
+    await page.locator("select").first().waitFor();
+    await page.waitForTimeout(200);
+    expect(await wide(), "mit Datei").toMatchObject({ over: 0 });
+  });
+}

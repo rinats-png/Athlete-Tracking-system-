@@ -1,4 +1,5 @@
 import { PersonName } from './PersonName'
+import { resultDay } from '@/domain/diary'
 import { useId, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -77,7 +78,7 @@ export function StationResults({
         </div>
         <ul className={cn('divide-y divide-line @[40rem]:grid', ROW)} data-testid={`station-results-${testSlug}`}>
           {filter.filtered.slice(0, limit).map((athlete) => {
-            const results = athlete.results.filter((r) => r.testSlug === testSlug && r.performedAt.slice(0, 10) === day)
+            const results = athlete.results.filter((r) => r.testSlug === testSlug && resultDay(r.performedAt) === day)
             const absent = !!testDay?.absentIds.includes(athlete.id)
             const unsaved = hasUnsaved(athlete, testSlug, day, unsavedResults)
             const kept = savedOnly([athlete], unsavedResults)[0]

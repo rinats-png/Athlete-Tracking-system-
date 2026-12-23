@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import type { StoredAthlete } from '@/lib/store/localStore'
 
 /** Zählen und «gemessen» melden nur, was wirklich auf dem Gerät liegt. */
@@ -7,4 +8,4 @@ export function savedOnly(athletes: StoredAthlete[], unsaved: ReadonlySet<string
 }
 
 export const hasUnsaved = (athlete: StoredAthlete, slug: string, day: string, unsaved: ReadonlySet<string>): boolean =>
-  unsaved.size > 0 && athlete.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day && unsaved.has(r.id))
+  unsaved.size > 0 && athlete.results.some((r) => r.testSlug === slug && resultDay(r.performedAt) === day && unsaved.has(r.id))

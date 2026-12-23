@@ -19,10 +19,10 @@ export type UnitSystem = 'metric' | 'imperial'
  * Formatierer die Zeitzone beim Anlegen festhält.
  */
 const DATE_FORMATS = new Map<string, Intl.DateTimeFormat>()
-function dayFormat(locale: AppLocale): Intl.DateTimeFormat {
-  const key = `${locale}|${new Date().getTimezoneOffset()}`
+function dayFormat(locale: AppLocale, utc = false): Intl.DateTimeFormat {
+  const key = `${locale}|${utc ? 'UTC' : new Date().getTimezoneOffset()}`
   let format = DATE_FORMATS.get(key)
-  if (!format) DATE_FORMATS.set(key, (format = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', year: 'numeric' })))
+  if (!format) DATE_FORMATS.set(key, (format = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', year: 'numeric', timeZone: utc ? 'UTC' : undefined })))
   return format
 }
 
@@ -132,8 +132,14 @@ export function formatSigned(value: number | null | undefined, locale: AppLocale
 
 export function formatDate(iso: string | null | undefined, locale: AppLocale): string {
   if (!iso) return '—'
-  return dayFormat(locale).format(new Date(iso))
+  return dayFormat(locale, CALENDAR_DAY.test(iso)).format(new Date(iso))
 }
+
+/**
+ * Eine Tagesangabe («2026-01-15», auch als 12 Uhr UTC geschrieben) bezeichnet den Tag
+ * selbst, keinen Zeitpunkt: in Ortszeit stünde ab UTC+12 der Folgetag da.
+ */
+const CALENDAR_DAY = /^\d{4}-\d{2}-\d{2}(T12:00(:00(\.000)?)?Z)?$/
 
 /** "vor 3 Monaten" — im Diagnostikkontext die wichtigere Zeitangabe. */
 export function formatRelativeMonths(iso: string | null | undefined, locale: AppLocale): string {

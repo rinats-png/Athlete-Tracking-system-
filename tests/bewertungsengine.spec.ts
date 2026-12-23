@@ -372,7 +372,7 @@ test('jeder Eintrag: Eintragswerte ergeben genau ihr Perzentil, daneben nie extr
         const mitte = e.values![alle.indexOf(50)]
         for (const x of [...e.values!, 0, 1e9]) {
           const c = compareToEntry(e, x, richtung)
-          const rang = [c.percentile, c.orientationPercentile, c.percentileRange, c.band, c.quarter].every((y) => y == null)
+          const rang = [c.percentile, c.orientationPercentile, c.percentileRange, c.band].every((y) => y == null)
           pruefe(rang, () => `${id}: ${n} Personen, trotzdem ein Rang bei ${x}`)
           pruefe(n >= 50 || (c.smallSample?.value === mitte && c.percentFromMedian == null), () => `${id}: kleine Stichprobe zeigt mehr als den Median`)
         }
@@ -387,11 +387,10 @@ test('jeder Eintrag: Eintragswerte ergeben genau ihr Perzentil, daneben nie extr
         const steigend = richtung !== 'lower_is_better'
         const soll = (x: number) => werte.filter((w) => (steigend ? x >= w : x <= w)).length
         for (const x of [...werte, ...werte.map((w) => w + 0.01), ...werte.map((w) => w - 0.01), 0, 1e9]) {
-          const { p, percentileRange: b, quarter } = von(x)
+          const { p, percentileRange: b } = von(x)
           const v = soll(x) + 1
           pruefe(p == null, () => `${id}: ${n} Personen, trotzdem P${p}`)
           pruefe(JSON.stringify(b) === JSON.stringify({ from: v === 1 ? null : (v - 1) * 25, to: v === 4 ? null : v * 25 }), () => `${id}: ${x} nennt ${JSON.stringify(b)} statt Viertel ${v}`)
-          pruefe((quarter ?? null) === (e.fieldRanking ? v : null), () => `${id}: ${x} Viertel ${quarter} statt ${v}`)
         }
         continue
       }

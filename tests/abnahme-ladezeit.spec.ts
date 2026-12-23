@@ -68,7 +68,9 @@ for (const rolle of ['Athlet', 'Trainer'] as const)
         await lauschen(page)
         await page.route(/\/assets\/\w\w(\.extra)?-[^/]*\.js$/, async (r) => { await new Promise((f) => setTimeout(f, r.request().url().includes('extra') ? 2500 : 300)); await r.continue() })
         await page.goto('/', { waitUntil: 'domcontentloaded' })
-        const leiste = page.locator('nav').last().getByRole('button')
+        // Telefon und Tablet: Leiste unten. Ab 1024 px: dieselben Ziele in der Kopfzeile.
+        const breit = (page.viewportSize()?.width ?? 0) >= 1024
+        const leiste = (breit ? page.locator('header nav') : page.locator('nav').last()).getByRole('button')
         await expect(leiste.first()).toBeVisible()
         const n = await leiste.count()
         expect(n).toBeGreaterThan(3)

@@ -29,13 +29,13 @@ import { rawFieldsOf, rawIssues } from './rawFields'
 import { hasUnsaved, savedOnly } from './savedOnly'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
 import { ExclusionLines } from '@/features/shared/ExclusionLines'
-import { kioskSupported } from '@/domain/kiosk'
+import { kioskSupported, doneOnDay } from '@/domain/kiosk'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
-import { localDay } from '@/domain/diary'
+import { localDay, resultDay } from '@/domain/diary'
 import { stationState } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
 import { StationResults } from './StationResults'
@@ -152,7 +152,7 @@ export function GroupTestScreen() {
   // Am vollen Speicher Gescheitertes zählt nicht als gemessen.
   const stored = savedOnly(active, unsavedResults)
   const stats = written != null && slug ? groupStats(stored.filter((a) => !skipped.has(a.id)), slug, day) : null
-  const recorded = slug && active.some((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day))
+  const recorded = slug && doneOnDay(active, slug, day).size > 0
 
   // Ohne Einwilligung oder über der Stufe wird nicht geschrieben. Dann darf es
   // auch kein Feld geben, dessen Wert beim Speichern still verfällt.
@@ -166,7 +166,7 @@ export function GroupTestScreen() {
   const saveFailed = active.some((a) => hasUnsaved(a, slug, day, unsavedResults))
   const measuredValue = new Map(
     stored.flatMap((a) => {
-      const results = a.results.filter((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
+      const results = a.results.filter((r) => r.testSlug === slug && resultDay(r.performedAt) === day)
       return results.length ? [[a.id, results.map((r) => formatResultValue(r, locale)).join(' · ')] as const] : []
     }),
   )
@@ -268,8 +268,8 @@ export function GroupTestScreen() {
   // Kennung als Brotkrumen: Organisation (falls gesetzt), gemeinsame Sportart, Termin.
   const sports = new Set(active.map((a) => a.profile.disciplineId).filter(Boolean))
   const crumbs = [data.branding.organisation, sports.size === 1 ? sportName([...sports][0]!) : '', isDay(day) ? formatDate(`${day}T12:00:00Z`, locale) : ''].filter(Boolean).join(' / ')
-  const measured = test ? stored.filter((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)).length : 0
-  const openCount = stored.filter((a) => !skipped.has(a.id) && !a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)).length
+  const measured = test ? stored.filter((a) => a.results.some((r) => r.testSlug === slug && resultDay(r.performedAt) === day)).length : 0
+  const openCount = stored.filter((a) => !skipped.has(a.id) && !a.results.some((r) => r.testSlug === slug && resultDay(r.performedAt) === day)).length
   const entering = test && !lost && active.length > 0 && written == null
 
   return (

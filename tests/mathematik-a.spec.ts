@@ -20,7 +20,7 @@ import { coverageByDimension, lookupCandidate, lookupPercentile } from '../src/d
 import { goalLooksReversed, goalProgress } from '../src/domain/testGoal'
 import { nextLevel, targetForNextLevel } from '../src/domain/targetValue'
 import { compareToEntry, compareToReferences, roundTo, REFERENCES, withheldFor, WITHHELD_REFERENCES, type ReferenceEntry } from '../src/data/references'
-import { percentileShort, ratingFromPercentile, selectForResult, selectReferences, exclusionOf, referencedChoices, type SubjectContext } from '../src/domain/referenceSelection'
+import { ratingFromPercentile, selectForResult, selectReferences, exclusionOf, referencedChoices, type SubjectContext } from '../src/domain/referenceSelection'
 import { atMeasurementAge } from '../src/domain/measurementAge'
 import { ageAt } from '../src/domain/age'
 import { ageClass } from '../src/domain/ageClass'
@@ -185,7 +185,7 @@ function res(testSlug: string, score: number | null, day: number, extra: Partial
 }
 /** Literaturwerte, als erfasste die App Verfahren und Ausführung; die Bedingungen selbst prüft messfehler-verfahren.spec.ts. */
 const CAPTURED_ERRORS = PUBLISHED_ERRORS.map((e) => ({ ...e, procedure: { ...e.procedure, variant: {} } }))
-const measuredBy = (method: string) => ({ protocol: { version: null, method, tester: '', deviation: '', abortReason: '', invalidAttempts: [] } }) as unknown as Partial<StoredResult>
+const measuredBy = (method: string) => ({ protocol: { version: null, method, tester: 'Prüferin A', deviation: '', abortReason: '', invalidAttempts: [] } }) as unknown as Partial<StoredResult>
 const ctxEq = (equipment: string) => ({ context: { surface: '', temperatureC: null, timeOfDay: null, equipment, trainingStatus: '' } }) as Partial<StoredResult>
 const lowerIsBetter = (slug: string) => TEST_CATALOG.find((x) => x.slug === slug)!.direction === 'lower_is_better'
 /** Reihe mit Raster des Tests. */
@@ -1344,9 +1344,10 @@ test.describe('Referenzen', () => {
       expect(directionOf(e.testSlug, e.metricKey), e.id).toBe(want)
       if (e.direction) expect(e.direction, e.id).toBe(want)
     }
-    // Seit dem 23.12.2026 ohne Vergleich, weil Quelle und Anleitung nicht zusammenpassen: genau diese vier.
+    // Seit dem 23.12.2026 ohne Vergleich, weil Quelle und Anleitung nicht zusammenpassen: genau diese fünf
+    // (Klimmzug am Judogi: Die Quelle zählt anders, als die App anleitet).
     const used = new Set(REFERENCES.map((e) => `${e.testSlug}|${e.metricKey}`))
-    expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual(['farmers_carry|durationSeconds', 'multiple_jump_test|rsi', 'plank_hold|durationSeconds', 'strength_10rm|press10RmKg'])
+    expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual(['farmers_carry|durationSeconds', 'judogi_chin_up_reps|reps', 'multiple_jump_test|rsi', 'plank_hold|durationSeconds', 'strength_10rm|press10RmKg'])
   })
 
   test('A-60 Perzentil aus Stützstellen, alle Einträge', () => {
@@ -1462,8 +1463,6 @@ test.describe('Referenzen', () => {
     expect(ratingFromPercentile(NaN)).toBeNull()
     // Schwellen = ganze Standardabweichungen
     for (const [z, p] of [[-1, 15.9], [1, 84.1], [2, 97.7]] as const) close(phi(z) * 100, p, 0.05)
-    expect(percentileShort({ percentile: 81.5, entry: syn({}) } as never)).toBe('≈P82')
-    expect(percentileShort({ percentile: 81.4, entry: syn({ method: 'percentiles' }) } as never)).toBe('P81')
   })
 
   /** Eine Person, auf die der Eintrag passt. */

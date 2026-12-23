@@ -646,18 +646,19 @@ main { overflow-wrap: break-word; }
   border-radius: var(--radius-pill);
   background: linear-gradient(90deg, color-mix(in oklab, var(--k-green) 14%, var(--surface-sunken)), color-mix(in oklab, var(--k-green) 55%, var(--surface-sunken)) 55%, color-mix(in oklab, var(--k-green) 70%, #0c3b25));
 }
-.percentile-track__mark {
+.percentile-track__range {
   position: absolute;
   top: 50%;
-  width: 18px;
   height: 18px;
-  translate: -50% -50%;
+  min-width: 18px;
+  margin-inline: -9px;
+  translate: 0 -50%;
   border-radius: var(--radius-pill);
   border: 4px solid var(--surface-raised);
   background: var(--accent-text);
   box-shadow: 0 0 0 2px var(--accent-text);
 }
-@media (forced-colors: active) { .percentile-track { border: 1px solid CanvasText; } .percentile-track__mark { background: CanvasText; } }
+@media (forced-colors: active) { .percentile-track { border: 1px solid CanvasText; } .percentile-track__range { background: CanvasText; } }
 
 /* Messwerte. Tabellenziffern, damit Spalten und Verläufe nicht springen. */
 .readout {

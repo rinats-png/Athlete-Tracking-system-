@@ -353,7 +353,7 @@ test.describe('Belastung', () => {
       // Heute ohne Einheit ist der Tag offen; das Fenster endet dann gestern.
       if (x[0] === 0 || sd < 0.05 * m) continue
       near(s.monotony.value, r2(m / sd), 1e-9, 'monotonie')
-      near(s.strain.value, Math.round(sum(x) * r2(m / sd)), 0, 'strain')
+      near(s.strain.value, Math.round(sum(x) * (m / sd)), 0, 'strain')
     }
     expect(loadSummary([0, 1, 2, 3, 4, 5].map((i) => loadEntry(add(TODAY, -i), 100 + i * 20)), TODAY).monotony.value).toBeNull()
     expect(loadSummary([0, 1, 2, 3, 4, 5, 6].map((i) => loadEntry(add(TODAY, -i), 100)), TODAY).monotony.value).toBeNull()

@@ -73,7 +73,7 @@ import { attemptsAfterEdit } from '@/domain/assessment'
 import { crossIssues, hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
-import { isEmptyEntry } from '@/domain/diary'
+import { isEmptyEntry, resultDay } from '@/domain/diary'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
@@ -754,7 +754,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   const unsavedOf = useCallback(
     (athleteId: string, testSlug: string, day: string) =>
       (latest().athletes.find((a) => a.id === athleteId)?.results ?? []).filter(
-        (r) => pendingRef.current.has(r.id) && r.testSlug === testSlug && r.performedAt.slice(0, 10) === day,
+        (r) => pendingRef.current.has(r.id) && r.testSlug === testSlug && resultDay(r.performedAt) === day,
       ),
     [latest],
   )
@@ -1552,7 +1552,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         })
         // Auch ohne neuen Wert schreiben: eine Wiederholung nach vollem Speicher
         // darf erst «gespeichert» heissen, wenn sie wirklich auf dem Gerät liegt.
-        if (written > 0 && !commitStore({ ...source, athletes, testDays: clearSkipped(source.testDays, saved, testSlug, performedAt.slice(0, 10)) })) {
+        if (written > 0 && !commitStore({ ...source, athletes, testDays: clearSkipped(source.testDays, saved, testSlug, resultDay(performedAt)) })) {
           keepUnsaved(created)
           return 0
         }
@@ -1612,7 +1612,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         }
         const ok = commitStore({
           ...source,
-          testDays: clearSkipped(source.testDays, new Set([athleteId]), testSlug, performedAt.slice(0, 10)),
+          testDays: clearSkipped(source.testDays, new Set([athleteId]), testSlug, resultDay(performedAt)),
           athletes: source.athletes.map((a) =>
             a.id === athleteId
               ? { ...athlete, results: [result, ...athlete.results].sort((x, y) => y.performedAt.localeCompare(x.performedAt)), audit: [entry, ...athlete.audit].slice(0, AUDIT_LIMIT) }

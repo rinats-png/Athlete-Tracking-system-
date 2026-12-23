@@ -109,25 +109,39 @@ const griff = (gripKg: number, over: Partial<StoredResult> = {}) => result('grip
 const KIND_PROFIL = { birthDate: '2016-01-01' }
 const kind: RatingContext = { sex: 'male', birthDate: KIND_PROFIL.birthDate, disciplineIds: [] }
 
-test('5: Modellperzentil heisst Modell, publiziertes nicht; ausserhalb der Quelle steht keines', async ({ page }) => {
+test('5: aus Mittelwert und Streuung wird kein Platz; publiziert steht der belegte Bereich, ausserhalb der Quelle ein offenes Ende', async ({ page }) => {
   const zurueck = mitStufe('grip-dodds-male-10')
   const pruefeErsatz = await doddsMitStufe(page)
   const model = result('grip_strength', { gripKg: 35 })
   // Im Bestand gibt es keine Gruppe mit Mittelwert und Streuung mehr; hier nachgestellt.
   withReference({ testSlug: 'grip_strength', metricKey: 'gripKg', method: 'mean_sd', mean: 33, sd: 9, disciplineIds: ['fencing'] }, () => {
-    expect(lines(model, 'fencing')[0].key).toBe('percentileModel')
+    expect(lines(model, 'fencing').map((l) => l.key).filter((k) => /percentile|rank/i.test(k))).toEqual([])
   })
   const published = griff(17)
   expect(rateResult(published, kind).comparison?.entry.method).toBe('percentiles')
   const extreme = griff(60, { performedAt: '2026-05-02T09:00:00.000Z' })
   await seed(page, [published, extreme], null, null, KIND_PROFIL)
   await open(page, published)
-  await expect(page.getByTestId('result-standing')).toHaveText(/^Perzentil \d+$/)
+  await expect(page.getByTestId('result-standing')).toHaveText(/Perzentil \d+ und (Perzentil )?\d+|P\d+–P\d+/)
   await expect(page.getByTestId('result-comparison')).not.toContainText('Modellschätzung')
   await open(page, extreme)
   await expect(page.getByTestId('result-comparison')).not.toContainText(/Perzentil (0|100)\b/)
   pruefeErsatz()
   zurueck()
+})
+
+test('5b: die Skala zeigt denselben Bereich wie der Satz, nie einen einzelnen Punkt', async ({ page }) => {
+  const pruefeErsatz = await doddsMitStufe(page)
+  const r = griff(17)
+  await seed(page, [r], null, null, KIND_PROFIL)
+  await open(page, r)
+  await page.getByRole('radio', { name: 'Altersgruppe' }).click()
+  const satz = await page.getByTestId('result-standing').innerText()
+  const [von, bis] = satz.match(/\d+/g)!.map(Number)
+  const lage = await page.getByTestId('result-range').locator('.percentile-track__range').evaluate((e) => [(e as HTMLElement).style.left, (e as HTMLElement).style.right])
+  expect(lage, satz).toEqual([`${von}%`, `${100 - bis}%`])
+  expect(bis - von).toBeGreaterThan(0)
+  pruefeErsatz()
 })
 
 test('6: Ergebnisansicht und CSV nennen dieselbe Regel', async ({ page }) => {

@@ -38,7 +38,7 @@ import { MethodField } from '@/features/shared/MethodField'
 import { testImageUrl } from '@/data/testImages'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { AREA_IMAGES } from '@/data/visuals'
-import { localDay } from '@/domain/diary'
+import { localDay, resultDay } from '@/domain/diary'
 
 /**
  * Kiosk-Modus (Produktdoktrin §16): ein Gerät an der Station.
@@ -123,7 +123,7 @@ export function KioskScreen() {
   const selectedAthlete = listed ?? (open || (!!selected && kept === selected) ? (athletes.find((a) => a.id === selected) ?? null) : null)
   const existing = selectedAthlete
     ? savedOnly([selectedAthlete], unsavedResults)[0]
-        .results.filter((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
+        .results.filter((r) => r.testSlug === slug && resultDay(r.performedAt) === day)
         .map((r) => formatResultValue(r, locale))
         .join(' · ')
     : ''

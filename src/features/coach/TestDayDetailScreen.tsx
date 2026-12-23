@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import { formatResultValue } from '@/lib/resultView'
 import { PersonName, PersonNames } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
@@ -35,7 +36,7 @@ import { useDraftGuard } from './draftGuard'
 import { consentStatus } from '@/domain/consent'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { useSportName } from './RosterFilter'
-import { kioskSupported } from '@/domain/kiosk'
+import { kioskSupported, doneOnDay } from '@/domain/kiosk'
 import { heatSensitive, needsEffortConfirmation } from '@/features/tests/preparation'
 import { procedureFor } from '@/data/testProcedure'
 import { formatDate } from '@/lib/format'
@@ -147,7 +148,7 @@ export function TestDayDetailScreen() {
     const key = draftKeyFor(test.slug, day.plannedOn, day.id)
     for (const athlete of savedOnly(athletes, unsavedResults)) {
       const value = readDraft(key)[athlete.id]
-      if (value == null || !athlete.results.some((r) => r.testSlug === test.slug && r.performedAt.slice(0, 10) === day.plannedOn && r.values[test.primaryMetric] === value)) continue
+      if (value == null || !athlete.results.some((r) => r.testSlug === test.slug && resultDay(r.performedAt) === day.plannedOn && r.values[test.primaryMetric] === value)) continue
       writeDraftEntry(key, athlete.id, null)
       if (athlete.id === chosenPerson) {
         setPerson(null)
@@ -199,7 +200,7 @@ export function TestDayDetailScreen() {
   }
   const existing = person
     ? savedOnly([person], unsavedResults)[0]
-        .results.filter((r) => r.testSlug === current?.slug && r.performedAt.slice(0, 10) === day.plannedOn)
+        .results.filter((r) => r.testSlug === current?.slug && resultDay(r.performedAt) === day.plannedOn)
         .map((r) => formatResultValue(r, locale))
         .join(' · ')
     : ''
@@ -313,7 +314,7 @@ export function TestDayDetailScreen() {
                   existing={existing}
                   groupHref={rawFieldsOf(test) ? `/trainer/gruppentest?test=${current.slug}&tag=${day.plannedOn}&testtag=${day.id}` : undefined}
                   note={day.athleteIds.includes(person.id) ? undefined : t('group.notInDay')}
-                  onAbsent={!day.athleteIds.includes(person.id) || savedOnly([person], unsavedResults)[0].results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => {
+                  onAbsent={!day.athleteIds.includes(person.id) || savedOnly([person], unsavedResults)[0].results.some((r) => day.testSlugs.includes(r.testSlug) && resultDay(r.performedAt) === day.plannedOn) ? undefined : () => {
                     if (Date.now() < holdUntil || !confirmDraftLoss(day.plannedOn, day.testSlugs, person.id, day.id)) return
                     setPerson(nextAfter(person.id))
                     setHoldUntil(Date.now() + HOLD_MS)
@@ -564,7 +565,7 @@ export function TestDayDetailScreen() {
               const attendance = attendanceOf(day, athlete.id)
               const on = attendance === 'present'
               // Wer an diesem Tag schon einen Wert hat, war da.
-              const measured = savedOnly([athlete], unsavedResults)[0].results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn)
+              const measured = day.testSlugs.some((slug) => doneOnDay(savedOnly([athlete], unsavedResults), slug, day.plannedOn).size > 0)
               return (
                 <div key={athlete.id} className={`flex max-w-full items-stretch overflow-hidden rounded-pill border ${on ? 'border-[var(--line-strong)]' : 'border-line text-ink-secondary'}`}>
                   <label className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 px-3 text-[13px]">

@@ -182,17 +182,21 @@ test('M3: ohne Stufe steht der wahre Grund, «keine Vergleichsgruppe» nur, wenn
   expect(linesOf(result('rope_climb', { reps: 4, heightM: 5 }), { ...none, gap: 'no_reference' })[0]).toEqual({ key: 'noReference' })
 })
 
-test('M4: bei Zeiten liegen die Schwächeren über dem eigenen Wert, in 8 Sprachen', () => {
-  const sprint = result('sprint_10m', { durationSeconds: 1.95 })
-  expect(linesOf(sprint, ratingOn('sprint_10m', 'durationSeconds', 63, 'mean_sd'))[0]).toMatchObject({ key: 'percentileModelLower', params: { above: 63, below: 37 } })
-  expect(linesOf(sprint, ratingOn('sprint_10m', 'durationSeconds', 63, 'percentiles'))[0].key).toBe('percentileLower')
-  expect(linesOf(result('grip_strength', { gripKg: 40 }), ratingOn('grip_strength', 'gripKg', 63, 'percentiles'))[0]).toMatchObject({ key: 'percentile', params: { below: 63, above: 37 } })
+test('M4: bei Zeiten zählt schneller als besser, der Platz steht als Bereich, in 8 Sprachen', () => {
+  const placed = (slug: string, metricKey: string, value: number, marks: [number, number][]): Rating => {
+    const rating = ratingOn(slug, metricKey, 63, 'percentiles')
+    Object.assign(rating.comparison!.entry, { source: { study: 'Beispiel', n: 5000 } })
+    Object.assign(rating.comparison!, { value, shown: { persons: 5000, percentiles: marks.map(([p, v]) => ({ p, value: v })) } })
+    return rating
+  }
+  const sprint = result('sprint_10m', { durationSeconds: 1.85 })
+  expect(linesOf(sprint, placed('sprint_10m', 'durationSeconds', 1.85, [[25, 2], [50, 1.9], [75, 1.8]]))[0]).toMatchObject({ key: 'rankBetween', params: { from: 50, to: 75 } })
+  expect(linesOf(result('grip_strength', { gripKg: 45 }), placed('grip_strength', 'gripKg', 45, [[25, 30], [50, 40], [75, 50]]))[0]).toMatchObject({ key: 'rankBetween', params: { from: 50, to: 75 } })
+  // Aus Mittelwert und Streuung gerechnet: kein Platz.
+  expect(linesOf(sprint, ratingOn('sprint_10m', 'durationSeconds', 63, 'mean_sd'))[0].key).not.toMatch(/percentile|rank/i)
   for (const locale of LOCALES) {
-    for (const key of ['percentileLower', 'percentileModelLower']) {
-      const text: string = extra(locale).meaning[key]
-      expect(text.indexOf('{{above}}'), `${locale}.${key}`).toBeGreaterThan(0)
-      expect(text.indexOf('{{below}}'), `${locale}.${key}`).toBeGreaterThan(text.indexOf('{{above}}'))
-    }
+    const text: string = extra(locale).meaning.rankBetween
+    expect(text, locale).toMatch(/\{\{from\}\}[^]*\{\{to\}\}/)
   }
 })
 

@@ -18,7 +18,8 @@ import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { lookupCandidate } from '@/domain/benchmark'
-import { isModelPercentile, percentileShort, ratingContextOf } from '@/domain/referenceSelection'
+import { isModelPercentile, ratingContextOf } from '@/domain/referenceSelection'
+import { rankShort } from '@/domain/rankDisplay'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
@@ -138,7 +139,7 @@ export function AssessmentSummaryScreen() {
                         // Ohne Einordnung steht in der Zeilenliste kein verlorener Strich.
                         className={cn('px-2 py-2.5 tabular-nums text-ink-secondary max-sm:col-span-2 max-sm:p-0 max-sm:pt-1', !candidate && 'max-sm:sr-only')}
                       >
-                        {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
+                        {candidate?.comparison.percentile != null && rankShort(candidate.comparison) ? rankShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
                         {candidate && (
                           <span className="block text-[11px] text-ink-muted">
                             {pick(candidate.comparison.entry.cohortLabel, locale)}

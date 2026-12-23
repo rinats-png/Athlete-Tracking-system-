@@ -16,6 +16,7 @@ import { ProcedureContent } from '@/features/tests/ProcedurePanel'
 import type { LibraryProcedure } from '@/data/testProcedureLibrary'
 import type { TestProcedure } from '@/data/testProcedure'
 import { localDay } from '@/domain/diary'
+import { ageAt } from '@/domain/age'
 
 const GROUPS: ObservationGroup[] = ['recovery', 'load', 'environment', 'sensor', 'body', 'screening', 'skill']
 
@@ -24,7 +25,9 @@ const GROUPS: ObservationGroup[] = ['recovery', 'load', 'environment', 'sensor',
  *
  * DIE ENTSCHEIDUNG, DIE DIESEN BILDSCHIRM PRÄGT: hier wird nichts bewertet.
  * Keine Stufe, keine Farbe, kein Vergleich mit anderen. Für keinen dieser
- * Werte liegt eine belastbare Norm vor — und ausgerechnet bei einem
+ * Werte liegt eine belastbare Norm vor. Studienwerte stehen nur zur
+ * Orientierung dabei (`data/observationReferences.ts`), nie neben dem eigenen
+ * Wert — und ausgerechnet bei einem
  * Laborwert eine erfundene Einordnung anzuzeigen, hätte nicht nur fachliche,
  * sondern gesundheitliche Folgen (§81, §82).
  *
@@ -34,7 +37,7 @@ const GROUPS: ObservationGroup[] = ['recovery', 'load', 'environment', 'sensor',
 export function ObservationScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { observations, addObservation, deleteObservation } = useAppData()
+  const { data, observations, addObservation, deleteObservation } = useAppData()
 
   const [key, setKey] = useState(ACTIVE_OBSERVATIONS[0].key)
   const [value, setValue] = useState('')
@@ -57,6 +60,18 @@ export function ObservationScreen() {
     }
   }, [])
   const procedure = procedures?.[key]
+
+  const [references, setReferences] = useState<typeof import('@/data/observationReferences') | null>(null)
+  useEffect(() => {
+    let alive = true
+    void import('@/data/observationReferences').then((m) => {
+      if (alive) setReferences(m)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+  const orientation = references?.orientationFor(key, data.profile.sex, ageAt(data.profile.birthDate, observedAt)) ?? []
   const byKey = useMemo(() => {
     const map = new Map<string, typeof observations>()
     for (const entry of observations) {
@@ -203,6 +218,24 @@ export function ObservationScreen() {
               {t(`observation.sources.${definition.source}`)}
             </p>
             <p className="mt-1 text-[12px] text-ink-muted">{t('observation.deviceHint')}</p>
+          </div>
+        )}
+
+        {orientation.length > 0 && (
+          <div className="border-t border-line px-4 py-3" data-testid="observation-orientation">
+            <p className="text-[13px] font-semibold">{t('observation.orientation.title')}</p>
+            <ul className="mt-2 space-y-2">
+              {orientation.map((r) => (
+                <li key={r.id} className="text-[12px] leading-relaxed text-ink-secondary">
+                  <span className="block text-ink">{t('observation.orientation.median', { median: formatNumber(r.median, locale, 0), max: definition?.max, n: r.n })}</span>
+                  {t(`observation.orientation.${r.id}`)}{' '}
+                  <a href={`https://doi.org/${r.doi}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                    {t('observation.orientation.source', { source: r.source })}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-[12px] text-ink-muted">{t('observation.orientation.note')}</p>
           </div>
         )}
 

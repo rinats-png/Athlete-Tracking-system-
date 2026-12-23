@@ -316,7 +316,9 @@ test.describe('Bildschirm: Übersicht', () => {
       await expect(page.getByTestId('quick-starts')).toBeVisible()
       const hrefs = await page.evaluate(() => [...new Set([...document.querySelectorAll('main a[href^="/"]')].map((a) => a.getAttribute('href')!))])
       expect(hrefs.length).toBeGreaterThan(3)
-      await expect(page.getByTestId('dock-athletePlan')).toBeVisible()
+      // Ab 1024 px steht die Navigation in der Kopfzeile statt in der Leiste unten.
+      const breit = (page.viewportSize()?.width ?? 0) >= 1024
+      await expect(breit ? page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Entwickeln' }) : page.getByTestId('dock-athletePlan')).toBeVisible()
       for (const href of hrefs) {
         await page.goto(href, { waitUntil: 'domcontentloaded' })
         await expect(page.locator('main h1, main h2, [data-testid="free-player"]').first(), href).toBeVisible()

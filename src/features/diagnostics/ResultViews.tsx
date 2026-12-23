@@ -17,6 +17,7 @@ import { MeaningPanel } from './MeaningPanel'
 import { comparableResults } from '@/domain/change'
 import { gapKey } from '@/domain/meaning'
 import type { PerformanceAssessment } from '@/domain/performanceAssessment'
+import { shownRank } from '@/domain/rankDisplay'
 import { isModelPercentile, ruleIdOf } from '@/domain/referenceSelection'
 import type { Rating } from '@/domain/rating'
 import type { ReferenceComparison } from '@/data/references'
@@ -98,6 +99,7 @@ export function ResultViews({
   const gap = <p className="rounded-[var(--radius-card)] bg-[var(--k-tone-note)] p-[18px] text-[13px] leading-relaxed text-[var(--k-tone-note-ink)]">{t(gapKey(result.testSlug, rating.gap))}</p>
 
   const compare = view === 'own' ? null : groups[view]
+  const range = compare ? shownRank(compare).range : null
   // Ohne Vergleichsgruppe steht zuerst, was der Wert für die eigene Entwicklung leistet; der Grund folgt genau einmal.
   const developmentFirst = !primary && view === 'own'
   const development = (
@@ -191,10 +193,11 @@ export function ResultViews({
                   {standingText(compare, t, locale)}
                 </span>
               </div>
-              {compare.percentile != null && !compare.entry.orientationOnly && (
-                <div className="mt-6" aria-hidden>
+              {range && !compare.entry.orientationOnly && (
+                <div className="mt-6" aria-hidden data-testid="result-range">
                   <div className="percentile-track">
-                    <i className="percentile-track__mark" style={{ left: `${Math.max(0, Math.min(100, compare.percentile))}%` }} />
+                    {/* Der belegte Bereich, nie ein einzelner Punkt (rankDisplay). */}
+                    <i className="percentile-track__range" style={{ left: `${range.from ?? 0}%`, right: `${100 - (range.to ?? 100)}%` }} />
                   </div>
                   <div className="mt-3 flex justify-between text-[13px] text-ink-muted tabular-nums">
                     {[0, 25, 50, 75, 100].map((n) => <span key={n}>{n}</span>)}
