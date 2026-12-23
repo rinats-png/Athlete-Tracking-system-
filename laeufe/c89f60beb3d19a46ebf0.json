@@ -1,0 +1,12 @@
+{
+ "schluessel": "c89f60beb3d19a46ebf0",
+ "commit": "6449b0e0",
+ "baum": "9c4cacc34fd8edc3",
+ "projekt": "phone",
+ "tests": "beschwerdenEinwilligung beschwerdenKonto beschwerdenSichern langeEinheit laufende-einheit",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:20Z"
+}
