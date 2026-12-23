@@ -5,7 +5,7 @@
   "supabase/migrations/"
  ],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "P0-E",
  "titel": "E Datenbank und Migrationen: Migration B messen, gemeinsame Fassung der vier Funktionen",
  "wer": "Supabase",
@@ -15,5 +15,9 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
  "seit": "2026-12-23T16:55Z",
- "aktiv": "2026-12-23T16:55Z"
+ "aktiv": "2026-12-23T17:28Z",
+ "verdichtungen": 36,
+ "ergebnis": "Migration B 3e475c45: 9 Fälle grün; gemeinsame Funktionen Entwurf; Fremdprüfung offen",
+ "gleich": 0,
+ "commit": "5d9f5a73"
 }
