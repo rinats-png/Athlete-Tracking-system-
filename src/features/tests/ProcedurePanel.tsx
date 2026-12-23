@@ -58,8 +58,15 @@ export function SafetyNotice({ test, part }: { test: TestDefinition; part?: 'urg
   const gated = needsEffortConfirmation(test)
   const hot = heatSensitive(test)
   const frame = 'rounded-[14px] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-relaxed break-words hyphens-auto text-[color:var(--k-tone-note-ink)]'
+  // Braucht der Versuch eine zweite Person, steht das offen da — nicht nur in
+  // der zugeklappten Anleitung. Die Sätze sind die des Katalogs.
+  const spotting = [
+    /spotter/i.test(procedure.setup?.en ?? '') ? procedure.setup : undefined,
+    /spotting/i.test(test.instructions.en) ? test.instructions : undefined,
+  ].filter((item) => item != null)
   const urgent = (
     <>
+      {spotting.map((item) => <p key={item.de} className="font-semibold">{pick(item, locale)}</p>)}
       {gated && <p className="font-semibold">{t('prep.warningSigns')}</p>}
       {hot && <p className="mt-1.5">{t('prep.heat')}</p>}
     </>
@@ -84,7 +91,7 @@ export function SafetyNotice({ test, part }: { test: TestDefinition; part?: 'urg
           <li key={item.de}>{pick(item, locale)}</li>
         ))}
       </ul>
-      {!part && (gated || hot) && <div className="mt-2">{urgent}</div>}
+      {!part && (gated || hot || spotting.length > 0) && <div className="mt-2">{urgent}</div>}
       <p className="mt-2">{t('prep.suitabilityNote')}</p>
     </div>
   )

@@ -44,7 +44,7 @@ export function AttemptTable({
 
   return (
     <div className="border-t border-line pt-3">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="label-tag">{t('attempts.title')}</span>
         <Button
           variant="ghost"

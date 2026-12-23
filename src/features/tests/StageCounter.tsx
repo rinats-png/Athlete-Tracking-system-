@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Minus, Plus, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { useLocale } from '@/features/shared/useLocale'
 
 /**
  * Der Stufenzähler für Stufentests (Konzept §13).
@@ -35,6 +36,7 @@ export function StageCounter({
   locked?: boolean
 }) {
   const { t } = useTranslation()
+  const locale = useLocale()
   const [seconds, setSeconds] = useState(0)
   const [running, setRunning] = useState(false)
   const started = useRef<number | null>(null)
@@ -92,7 +94,7 @@ export function StageCounter({
           <Minus size={16} aria-hidden />
         </Button>
         <output className="readout min-w-16 text-center text-[28px] tabular-nums">
-          {value == null ? '—' : value}
+          {value == null ? '—' : new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)}
         </output>
         <Button variant="outline" size="sm" aria-label={t('stages.up')} onClick={() => bump(step)} disabled={locked}>
           <Plus size={16} aria-hidden />

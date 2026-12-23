@@ -108,7 +108,8 @@ export function TestDetailScreen() {
         <div className="space-y-3">
           {image && image !== NEUTRAL_IMAGE && (
             <div className="photo-card photo-card--plain aspect-[350/66] w-full sm:aspect-[350/110] lg:aspect-[350/173]" data-testid="test-detail-hero">
-              <CoverImage src={image} className="photo-card__img" lazy={false} />
+              {/* Schmaler Ausschnitt: die Köpfe liegen im oberen Drittel der Aufnahmen. */}
+              <CoverImage src={image} className="photo-card__img object-[50%_22%]" lazy={false} />
             </div>
           )}
 

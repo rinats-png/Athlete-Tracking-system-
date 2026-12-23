@@ -104,7 +104,7 @@ test('N5 Beep-Test: die Taste zählt ganze Stufen, halbe Handeingabe bleibt', as
   await expect(out).toHaveText('2')
   await page.getByLabel(/^Stufe/).first().fill('7,5')
   await up.click()
-  await expect(out).toHaveText('8.5')
+  await expect(out).toHaveText('8,5')
 })
 
 test.describe('N6 Entwurf der Erfassung', () => {
@@ -129,6 +129,7 @@ test.describe('N6 Entwurf der Erfassung', () => {
     await page.getByLabel(/^Distanz/).fill('2480')
     await page.reload({ waitUntil: 'domcontentloaded' })
     await page.getByRole('button', { name: 'Verwerfen' }).click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Verwerfen' }).click()
     await expect(page.getByLabel(/^Distanz/)).toHaveValue('')
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(page.getByLabel(/^Distanz/)).toHaveValue('')
