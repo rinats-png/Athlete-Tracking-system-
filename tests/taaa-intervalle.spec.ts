@@ -72,7 +72,8 @@ test('alte Messung ansehen und berichtigen: Punkte bleiben Punkte', async ({ pag
   }, data)
   await page.goto('/ergebnis/alt', { waitUntil: 'domcontentloaded' })
   await expect(page.getByText('Punkte').first()).toBeVisible()
-  await expect(page.getByText('Kicks')).toHaveCount(0)
+  // Die Einheit am Wert, nicht das Wort in der Beschreibung («Roundhouse-Kicks»).
+  await expect(page.getByText(/\d\s*Kicks/)).toHaveCount(0)
   await page.getByRole('button', { name: 'Wert korrigieren' }).click()
   const feld = page.getByLabel(/Punkte/).first()
   await feld.fill('74')
