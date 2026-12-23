@@ -1,3 +1,6 @@
+import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
+import type { RatingContext } from '@/domain/referenceSelection'
+import type { StoredResult } from '@/lib/store/localStore'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { RatingWord } from './RatingScale'
@@ -102,8 +105,13 @@ export function DeviationNote({ entry }: { entry: ReferenceComparison['entry'] }
   )
 }
 
-/** Eine Referenzgruppe mit dem eigenen Ergebnis darin (Konzept §17, §18). */
-export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }) {
+/**
+ * Eine Referenzgruppe mit dem eigenen Ergebnis darin (Konzept §17, §18).
+ *
+ * `rated` ist Pflicht, damit keine Stelle den Hinweis auf den Referenzstand
+ * vergisst: das eingeordnete Ergebnis, oder `null`, wenn er schon danebensteht.
+ */
+export function BenchmarkRow({ comparison, rated }: { comparison: ReferenceComparison; rated: { result: StoredResult; context: RatingContext } | null }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { entry } = comparison
@@ -128,6 +136,7 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
           </span>
         )}
         {readByAi(entry) && <span className="block text-[11px] text-ink-muted" data-testid="read-by-ai">{t('result.readByAi')}</span>}
+        {rated && <RuleStatusNote result={rated.result} context={rated.context} />}
       </span>
       <span className="flex items-center gap-3">
         {comparison.sdFromMean != null && (

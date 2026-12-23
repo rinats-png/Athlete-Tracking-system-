@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronRight, Play } from 'lucide-react'
@@ -14,6 +15,9 @@ import { retestDue, type ReminderSettings } from '@/domain/reminders'
 import type { StoredResult } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
+
+/** Nachgeladen: Der Hinweis braucht das Referenzarchiv, und die Karte gehört zum Startpaket. */
+const RuleStatusNote = lazy(() => import('./RuleStatusNote').then((m) => ({ default: m.RuleStatusNote })))
 
 export type TestStatus = 'open' | 'measured' | 'overdue' | 'questionable'
 
@@ -109,6 +113,7 @@ export function TestCard({
         <dt className="text-ink-muted">{t('rating.title')}</dt>
         <dd className="text-right">
           <RatingWord level={rating?.level ?? null} />
+          {latest && rating?.level && <Suspense fallback={null}><RuleStatusNote result={latest} context={context} /></Suspense>}
         </dd>
         <dt className="text-ink-muted">{t('testCard.evidence', { quality: '' }).trim()}</dt>
         <dd className="text-right">

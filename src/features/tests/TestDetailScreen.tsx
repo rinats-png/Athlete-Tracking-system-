@@ -17,6 +17,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { describeTest } from '@/domain/testModel'
+import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { rateResult } from '@/domain/rating'
 import { ProcedurePanel } from './ProcedurePanel'
 import { PreparationPanel } from './PreparationPanel'
@@ -233,6 +234,7 @@ export function TestDetailScreen() {
                 <div className="mt-3">
                   <RatingScale level={rating?.level ?? null} />
                 </div>
+                {rating?.level && <RuleStatusNote result={latest} context={context} />}
                 {rating && !rating.level && (
                   <p className="mt-2 text-[12px] text-ink-secondary">{t(`rating.gap.${rating.gap ?? 'no_reference'}`)}</p>
                 )}

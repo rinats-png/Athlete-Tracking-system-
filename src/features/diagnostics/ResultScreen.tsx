@@ -262,7 +262,7 @@ export function ResultScreen() {
           )}
           </div>
           {/* Der Vergleich mit sich selbst trägt auch dort, wo es keine Norm gibt. */}
-          {primary && <DevelopmentBlock results={data.results} result={result} className="border-t border-line px-4 py-4" />}
+          {primary && <DevelopmentBlock results={data.results} result={result} stateShown className="border-t border-line px-4 py-4" />}
         </Panel>
 
         <MeaningPanel result={result} rating={rating} />
@@ -308,7 +308,7 @@ export function ResultScreen() {
             <p className="px-4 pb-2 text-[12px] text-ink-muted">{t('result.benchmarkHint')}</p>
             <ul className="divide-y divide-line">
               {all.map((comparison) => (
-                <BenchmarkRow key={ruleIdOf(comparison.entry)} comparison={comparison} />
+                <BenchmarkRow key={ruleIdOf(comparison.entry)} comparison={comparison} rated={null} />
               ))}
             </ul>
             {!all.some((c) => c.entry.cohort === 'population') && (

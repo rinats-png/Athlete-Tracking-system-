@@ -12,7 +12,6 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { RatingWord } from '@/features/shared/RatingScale'
 import { ScoreSummary } from '@/features/shared/ScoreSummary'
 import { performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
-import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, disciplineIdsOf } from '@/features/shared/profileContext'
@@ -194,11 +193,10 @@ export function AnalysisHome() {
         ) : (
           <ul className="divide-y divide-line">
             {comparisons.map((c, i) => (
-              <BenchmarkRow key={i} comparison={c} />
+              <BenchmarkRow key={i} comparison={c} rated={i === 0 && latest ? { result: latest, context } : null} />
             ))}
           </ul>
         )}
-        {latest && comparisons.length > 0 && <div className="px-4 pb-2"><RuleStatusNote result={latest} context={context} /></div>}
         {latest && (
           <div className="border-t border-line px-2 py-1.5">
             <Button asChild variant="ghost" size="sm">

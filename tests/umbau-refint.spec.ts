@@ -7,7 +7,7 @@ import { compareToReferences, REFERENCES, roundTo, WITHHELD_REFERENCES } from '.
 import { BASIS_REFERENCES, BINDUNG, PROTOKOLLHINWEIS, referencesFromBase } from '../src/data/referencesBase'
 import { lookupCandidate } from '../src/domain/benchmark'
 import { rateResult } from '../src/domain/rating'
-import { referenceStampOf, ruleIdOf, selectReferences, type RatingContext, type SubjectContext } from '../src/domain/referenceSelection'
+import { referenceStampAfterEdit, referenceStampOf, ruleIdOf, selectReferences, type RatingContext, type SubjectContext } from '../src/domain/referenceSelection'
 import { formerRatingOf, REFERENCES_CHECKED_SINCE, referenceStampStatus, ruleById } from '../src/domain/referenceHistory'
 import { ARCHIVED_REFERENCES } from '../src/data/referencesArchive'
 import { REFERENZSTAENDE } from '../src/data/referenceBase/staende.generated'
@@ -472,7 +472,7 @@ test('RS-1: Bericht, Einseiter und Analyse sagen es ebenfalls, wenn der Referenz
     localStorage.setItem('kydon.locale', 'de')
   }, data)
   const satz = 'Kein früherer Referenzstand gespeichert'
-  for (const pfad of ['/bericht', '/einseiter', '/analyse']) {
+  for (const pfad of ['/bericht', '/einseiter', '/analyse', '/verlauf', '/verlauf/test/grip_strength', '/tests/grip_strength/details']) {
     await page.goto(pfad, { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('rule-status-grip_strength').first(), pfad).toHaveText(satz)
     await expect(page.getByTestId('rule-status-rope_climb'), pfad).toHaveCount(0)
@@ -532,4 +532,19 @@ test('RS-1: Bearbeiten behält den alten Nachweis, solange nichts Einordnendes �
   await speichern('alt', '51')
   await expect.poll(async () => (await nachweis('alt')).gripKg).toBe(51)
   expect((await nachweis('alt')).reference).toEqual({ ruleId: 'grip-intl-male-45-49', referenceVersion: REFERENCE_VERSION })
+})
+
+test('RS-1: jede Angabe, die in den Vergleich eingeht, erneuert den Nachweis; alles andere nicht', () => {
+  const context = ctx([], { birthDate: '1980-01-01' })
+  const alt = result('grip_strength', { gripKg: 50 }, { ageYears: 46, bodyWeightKg: 80, values: { gripKg: 50, posture: 1 }, reference: { ruleId: 'grip-intl-male-40-44', referenceVersion: REFERENCE_VERSION } })
+  const nach = (over: Partial<StoredResult>) => referenceStampAfterEdit(alt, { ...alt, ...over }, context)
+  const protokoll = (over: object) => ({ protocol: { ...alt.protocol, ...over } as StoredResult['protocol'] })
+  const neu = { ruleId: 'grip-intl-male-45-49', referenceVersion: REFERENCE_VERSION }
+  for (const gleich of [{}, { notes: 'müde' }, { deriveVersion: 'x' }, { values: { posture: 1, gripKg: 50 } }]) expect(nach(gleich), JSON.stringify(gleich)).toEqual(alt.reference)
+  for (const anders of [
+    { values: { gripKg: 51, posture: 1 }, metrics: { gripKg: 51 } }, { performedAt: '2026-05-02T09:00:00.000Z' }, { bodyWeightKg: 81 },
+  ]) expect(nach(anders), JSON.stringify(anders)).toEqual(neu)
+  for (const anders of [{ sex: 'female' as const }, { ageYears: 30 }, { values: { gripKg: 50, posture: 2 } }, protokoll({ method: 'x' }), protokoll({ version: 'alt' }), protokoll({ deviation: 'anders gesessen' }), protokoll({ abortReason: 'Schmerz' })]) {
+    expect(nach(anders), JSON.stringify(anders)).not.toEqual(alt.reference)
+  }
 })
