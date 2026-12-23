@@ -10,6 +10,7 @@ import { smallestPlanWith } from '@/domain/entitlement'
 import { pick } from '@/i18n/pick'
 import { formatNumber } from '@/lib/format'
 import { loadExtra } from '@/i18n'
+import { nachladen } from '@/lib/nachladen'
 import { useBilling } from './BillingProvider'
 import { trackEvent } from '@/lib/analytics'
 
@@ -46,7 +47,7 @@ export function GateNotice({ feature, compact = false }: { feature: PlanFeature;
   const [extraReady, setExtraReady] = useState(false)
   useEffect(() => {
     let alive = true
-    void loadExtra().then(() => {
+    void nachladen(loadExtra).then(() => {
       if (alive) setExtraReady(true)
     })
     return () => {

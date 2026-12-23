@@ -67,7 +67,7 @@ Mit eigenem Gegenfall: Bezahlstufe (gleiches und zweites Fenster), fremde Zweits
 | Vergessene Einheit speichern (`saveForgotten`) | jede Minute, App wieder vorn |
 | Kalender-Abo nachführen (`useCalendarFeedRefresh`) | Netz zurück, Änderung am Plan |
 | Neu anmelden (`SyncAttentionNotice`) | der Knopf versucht es erneut; der Bestand bleibt |
-| Wörterbücher (`i18n/index.ts`) | bis dahin Englisch oder Deutsch, fehlt der Zusatzteil ganz, Schlüsselnamen; `naechsterAnlass()` |
+| Wörterbücher (`i18n/index.ts`) | bis dahin eine Sprache, die schon da ist; `naechsterAnlass()`, auch auf dem offenen Bildschirm. Fehlt der Zusatzteil in jeder Sprache, gilt der Bildschirm als nicht geladen: Hinweis mit «Neu laden», nie Schlüsselnamen (`loadExtra`) |
 | «Noch nicht geprüft» am Plan (`ReviewMark`, Regel 11) | `nachladen()`; bis dahin fehlt der Hinweis |
 
 ## Alle übrigen Stellen
@@ -78,7 +78,8 @@ Mit eigenem Gegenfall: Bezahlstufe (gleiches und zweites Fenster), fremde Zweits
 | Ziele der unteren Leiste vorab (`ladeLeistenziele`), Trainerstart (`coachStart`) | Nichts zu sehen; der Wechsel auf den Bildschirm lädt selbst noch einmal. |
 | Teile von Übersicht, «Heute», Training und Anmeldung (`InsightsSummary`, `ReadinessContextPanel`, `CompetitionPanel`, `ReviewChip`, `QuickStarts`, `MuscleMap`, Einwilligungsfeld), Kamera im Prüfmodus | Kein eigener Auffang: der ganze Bildschirm geht in die Fehleransicht. |
 | Leiste der laufenden Einheit, Hinweis auf eine vergessene Einheit, Hinweis auf nicht lesbare Daten, Kurzzeitmesser (`AppShell`), Kamera im Satzprotokoll, Wiederherstellung im Profil | Der Bildschirm bleibt stehen, ein Hinweis bietet «Neu laden» an (`LoadablePart`). |
-| Push-Angebot (`PushOffer`), Hinweis auf eine gelöschte Person (`GoneNotice`) | Kein eigener Auffang: die Fehleransicht tritt an ihre Stelle; die Daten bleiben unberührt. |
+| Hinweis auf eine gelöschte Person (`GoneNotice`) | Der Bildschirm bleibt stehen, ein Hinweis bietet «Neu laden» an (`LoadablePart`). |
+| Push-Angebot (`PushOffer`), Mitteilungen über fällige Tests und Training | `nachladen()`: erscheinen, sobald es ankommt; nie mit Schlüsselnamen. |
 | Hinweis auf einen fremden Bestand (`ForeignStore`) | Eine kurze Fassung des Hinweises steht bis zum Neuladen; der Bestand bleibt geschützt. |
 | Beispieldaten (`demoSeed`) | Der Start wartet höchstens 4 Sekunden, dann lädt die Ansicht selbst; danach Fehleransicht. |
 | Trainingsbibliothek (`data/library`, `useLibrary`) | Die Liste bleibt im Ladezustand; beim nächsten Öffnen lädt sie neu. Fehlt nur die Übersetzung, erscheint der deutsche Text. |

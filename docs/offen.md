@@ -11,6 +11,7 @@ Stand: 23. Dezember 2026
 
 - Behoben, wartet auf die Fremdprüfung: Kam ein nachgeladener Teil einmal nicht an, blieb er in Chrome 151, Firefox und WebKit bis zum Neuladen gesperrt, auch mit Netz: kein Abgleich, eine widerrufene Freigabe blieb beim Trainer stehen. Messung, Behebung und Liste aller Stellen: [nachladen.md](nachladen.md).
 - Behoben beim Nachprüfen: Nach dem Abmelden konnte eine verspätete Antwort die Bezahlstufe wieder ablegen, das nächste Konto am Gerät erbte sie. Eine fremde Zweitschrift konnte verloren gehen, wenn das neue Konto begann, bevor sie weggelegt war. Ein Baustein, der beim Verlassen der Seite abbricht, lädt nicht mehr neu. Durchsicht aller späten Schreibstellen in [nachladen.md](nachladen.md).
+- Behoben: Kam das Zusatzwörterbuch nicht an, zeigten Bildschirme Schlüsselnamen statt Text. Jetzt steht eine Ausweichsprache da, bis die eigene nachkommt, oder der Hinweis mit «Neu laden». Auf «Heute» des Trainers fehlte beim langsamen Start ein Satz; er steht jetzt im Hauptwörterbuch.
 - Offen: echtes iPhone; der Augenblick zwischen Holen und Laden in WebKit; Teile von Übersicht und «Heute» ohne eigenen Auffang.
 
 ## Stand 23.12., vormittags — Voller Gerätespeicher (Zweig `cloud/kandidat-abgleich`)

@@ -3108,7 +3108,6 @@
       "gap": "Größte messbare Lücke",
       "change": "Größte Veränderung",
       "next": "Empfohlener nächster Test",
-      "none": "Noch nicht ermittelbar.",
       "gapNote": "Perzentil {{score}} im vorhandenen Profil",
       "gapNone": "Keine Achse mit hoher Anforderung unter der Referenzmitte.",
       "changeNone": "Noch keine belegte Veränderung."

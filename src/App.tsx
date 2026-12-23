@@ -48,12 +48,8 @@ const OnboardingFlow = lazy(() =>
 )
 // Anmeldung, Zurücksetzen und Vorspann sieht man nicht bei jedem Start; sie liegen
 // nicht im Startpaket (der Service Worker hält sie trotzdem für offline vor).
-// Fehlt der Zusatzteil, stünden hier Schlüsselnamen: dann lieber die Fehleransicht mit «Neu laden».
 function mitTexten<T>(load: () => Promise<T>): Promise<T> {
-  return Promise.all([load(), loadExtra()]).then(([m]) => {
-    if (!i18n.exists('auth.signIn')) throw new TypeError('Failed to fetch dynamically imported module (Wörterbuch)')
-    return m
-  })
+  return Promise.all([load(), loadExtra()]).then(([m]) => m)
 }
 const AuthScreen = lazy(() => mitTexten(() => import('@/features/auth/AuthScreen')).then((m) => ({ default: m.AuthScreen })))
 const RecoveryScreen = lazy(() => mitTexten(() => import('@/features/auth/RecoveryScreen')).then((m) => ({ default: m.RecoveryScreen })))
@@ -72,7 +68,7 @@ function DemoStart(props: DemoProps) {
 }
 const IntroSequence = lazy(() => mitTexten(() => import('@/features/intro/IntroSequence')).then((m) => ({ default: m.IntroSequence })))
 import { AppDataProvider, readMode, writeMode, useAppData, type AppDataProviderProps, type AppMode } from '@/lib/store/AppDataProvider'
-import i18n, { loadExtra } from '@/i18n'
+import { loadExtra } from '@/i18n'
 import { demo, ladeDemo } from '@/data/demo'
 import { coachStart } from '@/features/coach/coachStart'
 import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
