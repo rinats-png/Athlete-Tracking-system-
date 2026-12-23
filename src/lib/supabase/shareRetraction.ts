@@ -7,7 +7,7 @@ import { sha256Hex } from './calendarFeed'
 import { readMemory } from './healthMemory'
 import { readServerMeta } from './healthMetaRow'
 import { mayLeave, outgoing } from './outgoing'
-import { noteEnded, readRetractions, removedSoFar, withdrawalsOf, writeRetractions } from './retractionQueue'
+import { endingShares, forgetEnding, noteEnded, noteEnding, readRetractions, removedSoFar, withdrawalsOf, writeRetractions } from './retractionQueue'
 import { storedUser } from './session'
 import { placeCopy } from './shareCopy'
 
@@ -74,11 +74,17 @@ async function retract(store: () => Store): Promise<boolean> {
   /** Der Bestand sagt nur etwas über die Freigaben des Kontos, dem er gehört. */
   const own = () => mayLeave('store', userId)
   const asked = readRetractions(userId)
-  if (asked.length === 0 && !(own() && withdrawalsOf(store()) !== '')) return true
+  if (asked.length === 0 && endingShares(userId).length === 0 && !(own() && withdrawalsOf(store()) !== '')) return true
   const out = await outgoing('account')
   if (!out.ok || out.userId !== userId) return false
   const { data, error } = await out.supabase.from('health_shares').select('coach_id, athlete_id, category, envelope, updated_at').eq('owner_id', userId)
   if (error || !Array.isArray(data)) return false
+  // Beim letzten Mal kam die Antwort nicht mehr an: ist jene Fassung weg, hat die App sie beendet, und das gehört gesagt.
+  for (const { at, ...share } of endingShares(userId)) {
+    const now = (data as ShareHead[]).find((s) => s.coach_id === share.coachId && s.athlete_id === share.athleteId && s.category === share.category)
+    if (!now) noteEnded(userId, share)
+    if (now?.updated_at !== at) forgetEnding(userId, share)
+  }
 
   /** Je Person höchstens einmal nachsehen. `failed`: keine Antwort. */
   const looked = new Map<string, Awaited<ReturnType<typeof readServerMeta>>>()
@@ -151,7 +157,11 @@ async function retract(store: () => Store): Promise<boolean> {
   const open = new Set<string>()
   for (const share of data as ShareHead[]) {
     let verdict = await judge(share)
-    if (verdict === 'stays') continue
+    const its = { athleteId: share.athlete_id, category: share.category as HealthCategory, coachId: share.coach_id }
+    if (verdict === 'stays') {
+      forgetEnding(userId, its)
+      continue
+    }
     let settled = false
     if (verdict && typeof verdict === 'object') {
       const outcome = await shorten(share, verdict.without)
@@ -159,12 +169,19 @@ async function retract(store: () => Store): Promise<boolean> {
       verdict = outcome === 'end' ? 'entry' : null
     }
     if (verdict) {
+      const told = verdict === 'end' ? null : { ...its, ...(verdict === 'entry' ? { why: verdict } : {}) }
+      if (told) noteEnding(userId, { ...told, at: share.updated_at })
+      else forgetEnding(userId, its)
       // Nur diese Abschrift: eine inzwischen neu erteilte ist eine andere.
       const { error: kept } = await out.send((db) =>
         db.from('health_shares').delete().eq('owner_id', userId).eq('coach_id', share.coach_id).eq('athlete_id', share.athlete_id).eq('category', share.category).eq('updated_at', share.updated_at),
       )
       settled = !kept
-      if (settled && verdict !== 'end') noteEnded(userId, { athleteId: share.athlete_id, category: share.category as HealthCategory, coachId: share.coach_id, ...(verdict === 'entry' ? { why: verdict } : {}) })
+      // Erst der Hinweis, dann der Vermerk weg: reisst es dazwischen ab, steht er höchstens noch einmal da.
+      if (settled && told) {
+        noteEnded(userId, told)
+        forgetEnding(userId, told)
+      }
     }
     if (settled) continue
     done = false

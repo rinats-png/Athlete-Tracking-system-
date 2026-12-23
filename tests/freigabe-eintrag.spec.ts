@@ -300,3 +300,64 @@ test('App: ein Eintrag wird gelöscht, die Freigabe daneben geht mit, und der Bi
   await expect(page.getByTestId('share-ended-meds')).toContainText('Du hast einen Eintrag gelöscht')
   await expect(page.getByTestId('share-row-meds')).toHaveCount(0)
 })
+
+test.describe('die App beendet eine Freigabe, und dabei bricht etwas ab', () => {
+  const alt = (extra: Row = {}): Row => ({ owner_id: USER, coach_id: TRAINER, athlete_id: 'athlete-1', category: 'lab', envelope: 'alt', payload: 'v1.x', updated_at: '2026-12-02T08:00:00.000Z', ...extra })
+  const HINWEIS = [{ athleteId: 'athlete-1', category: 'lab', coachId: TRAINER, why: 'entry' }]
+  /** Der Entzug läuft los, und mit seiner Anfrage geschieht `was`. Danach ist die Seite neu geladen. */
+  async function abgebrochen(was: Fehler) {
+    const server = new MitTrainer()
+    server.shares = [alt()]
+    const a = ownTab(await Geraet.neu(server, start()))
+    remove(a, 'l1')
+    a.plan = (_, method, url) => (method === 'DELETE' && url.includes('/health_shares') ? was : undefined)
+    // Eine geschlossene Seite antwortet nie.
+    await Promise.race([look(a), new Promise((r) => setTimeout(r, 1500))])
+    a.plan = null
+    const again = await a.neuGeladen()
+    again.k.openTabFor(USER)
+    return { server, a, again }
+  }
+  for (const was of ['lost', 'stopAfter'] as const)
+    test(`angekommen, aber die Antwort fehlt (${was}): die App sagt es nach dem Neuladen trotzdem, und einmal`, async () => {
+      const { server, a, again } = await abgebrochen(was)
+      expect(server.shares, 'Ausgangslage: am Server beendet').toEqual([])
+      expect(a.k.nebenwege.endedShares(), 'vorher nichts behaupten').toEqual([])
+      expect(await look(again)).toBe(true)
+      expect(again.k.nebenwege.endedShares()).toEqual(HINWEIS)
+      again.k.nebenwege.dismissEnded('athlete-1', 'lab', TRAINER)
+      expect(await look(again)).toBe(true)
+      expect(again.k.nebenwege.endedShares(), 'gesehen ist gesehen').toEqual([])
+    })
+  for (const was of ['offline', 'stop', 500] as const)
+    test(`nicht angekommen (${was}): kein Hinweis, solange sie läuft; der nächste Versuch beendet sie und sagt es`, async () => {
+      const { server, a, again } = await abgebrochen(was)
+      expect(server.shares.length).toBe(1)
+      expect(a.k.nebenwege.endedShares()).toEqual([])
+      expect(await look(again)).toBe(true)
+      expect(server.shares).toEqual([])
+      expect(again.k.nebenwege.endedShares()).toEqual(HINWEIS)
+    })
+  test('von einem früheren Abbruch steht noch ein Vermerk zu einer anderen Fassung: die laufende bleibt, ohne Hinweis', async () => {
+    const { server, a } = await shared()
+    a.speicher.setItem(`kydon.health.ending.v1:${USER}`, JSON.stringify([{ ...HINWEIS[0], at: '2026-12-02T08:00:00.000Z' }]))
+    expect(await look(a)).toBe(true)
+    expect(server.shares.length).toBe(1)
+    expect(a.k.nebenwege.endedShares()).toEqual([])
+    expect(a.speicher.getItem(`kydon.health.ending.v1:${USER}`)).toBeNull()
+  })
+  test('nicht angekommen, dann zieht der Mensch sie selbst zurück: die App behauptet nicht, sie sei es gewesen', async () => {
+    const { server, again } = await abgebrochen('offline')
+    expect(await again.k.nebenwege.revokeShare('athlete-1', 'lab', TRAINER)).toBe(true)
+    expect(server.shares).toEqual([])
+    expect(await look(again)).toBe(true)
+    expect(again.k.nebenwege.endedShares()).toEqual([])
+  })
+  test('inzwischen neu freigegeben: der alte Entzug sagt nichts über die neue', async () => {
+    const { server, again } = await abgebrochen('stopAfter')
+    await give(again)
+    expect(await look(again)).toBe(true)
+    expect(server.shares.length).toBe(1)
+    expect(again.k.nebenwege.endedShares()).toEqual([])
+  })
+})

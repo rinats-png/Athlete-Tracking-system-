@@ -5,7 +5,7 @@ export { disablePush, saveNotifyCoach, sendCoachPush, syncPushAgenda, syncPushDu
 export { offerAssignment, reportCompletion, reportMoves, respondAssignment, setDetailsShare, setShares, withdrawAssignment } from '../src/lib/supabase/planAssign'
 export { publishCheckins, withdrawCheckins } from '../src/lib/supabase/checkinShare'
 export { ensureEnvelope, revokeShare, shareCategory } from '../src/lib/supabase/healthShare'
-export { endedShares, noteHealthChange, noteRetraction, retractionPending } from '../src/lib/supabase/retractionQueue'
+export { dismissEnded, endedShares, noteHealthChange, noteRetraction, retractionPending } from '../src/lib/supabase/retractionQueue'
 export { retractShares } from '../src/lib/supabase/shareRetraction'
 export { createHealthKey, dropHealthOnServer, resetHealthKey } from '../src/lib/supabase/healthSync'
 export { grantAiConsent, withdrawAiConsent } from '../src/lib/aiConsent'

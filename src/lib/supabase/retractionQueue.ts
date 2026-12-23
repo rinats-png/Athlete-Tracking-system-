@@ -19,6 +19,8 @@ const REMOVED = 'kydon.health.removed.v1'
 const REMOVED_KEPT = 200
 /** Freigaben, die die App von sich aus beendet hat, bis der Mensch es gesehen hat. */
 const ENDED = 'kydon.health.ended.v1'
+/** Was die App gerade beendet: vor der Anfrage vermerkt, damit der Hinweis nicht fehlt, wenn die Seite vor der Antwort geht. */
+const ENDING = 'kydon.health.ending.v1'
 
 interface Pair {
   athleteId: string
@@ -100,11 +102,20 @@ export const retractionPending = (athleteId: string, category: HealthCategory): 
 
 /** Welche Freigaben die App beendet hat, ohne dass hier jemand widerrufen hat. */
 export const endedShares = (): EndedShare[] => readList<EndedShare>(ENDED, storedUser()?.id ?? '')
-export const noteEnded = (userId: string, share: EndedShare): void => writeList(ENDED, userId, [...readList<EndedShare>(ENDED, userId).filter((x) => !same(x, share) || x.coachId !== share.coachId), share])
+const others = <T extends EndedShare>(list: T[], share: EndedShare): T[] => list.filter((x) => !same(x, share) || x.coachId !== share.coachId)
+export const noteEnded = (userId: string, share: EndedShare): void => writeList(ENDED, userId, [...others(readList<EndedShare>(ENDED, userId), share), share])
+/** `at`: welche Fassung der Freigabe gemeint ist. Gezeigt wird davon nichts, bis feststeht, dass sie weg ist. */
+export type EndingShare = EndedShare & { at: string }
+export const endingShares = (userId: string): EndingShare[] => readList<EndingShare>(ENDING, userId)
+export const noteEnding = (userId: string, share: EndingShare): void => writeList(ENDING, userId, [...others(endingShares(userId), share), share])
+export const forgetEnding = (userId: string, share: EndedShare): void => writeList(ENDING, userId, others(endingShares(userId), share))
 /** Gesehen, oder neu freigegeben. */
 export function dismissEnded(athleteId: string, category: HealthCategory, coachId?: string): void {
   const userId = storedUser()?.id
-  if (userId) writeList(ENDED, userId, readList<EndedShare>(ENDED, userId).filter((e) => !same(e, { athleteId, category }) || (coachId != null && e.coachId !== coachId)))
+  if (!userId) return
+  const stays = (e: EndedShare) => !same(e, { athleteId, category }) || (coachId != null && e.coachId !== coachId)
+  writeList(ENDED, userId, readList<EndedShare>(ENDED, userId).filter(stays))
+  writeList(ENDING, userId, endingShares(userId).filter(stays))
 }
 
 const LISTS = new Set<string>(Object.values(LIST_OF))

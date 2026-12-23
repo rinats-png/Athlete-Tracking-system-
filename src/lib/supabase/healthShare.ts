@@ -150,6 +150,8 @@ export async function revokeShare(athleteId: string, category: HealthCategory, c
   const { error } = await out.send((db) =>
     db.from('health_shares').delete().eq('owner_id', out.userId).eq('coach_id', coachId).eq('athlete_id', athleteId).eq('category', category),
   )
+  // Der Mensch war es selbst: kein Hinweis, die App habe sie beendet.
+  if (!error) dismissEnded(athleteId, category, coachId)
   return !error
 }
 
