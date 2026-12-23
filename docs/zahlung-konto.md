@@ -67,7 +67,7 @@ nichts entfernt», und das ist dann falsch. Behoben erst mit der nächsten App-A
 
 | Nr | Punkt | Wer |
 |---|---|---|
-| 1 | Abos in `unpaid`, `paused`, `incomplete` blieben beim Löschen bestehen: am lokalen Stapel nachgestellt, behoben auf `cloud/b-konto-abo` (`e5bd93bd`) | Gegenprüfung |
+| 1 | Abos in `unpaid`, `paused`, `incomplete` blieben beim Löschen bestehen: am lokalen Stapel nachgestellt, behoben auf `cloud/b-konto-abo` (`2ac710b0`) | Gegenprüfung |
 | 2 | Nach dem Löschen bezahlte Kasse lief als Abo ohne Konto weiter: nachgestellt, behoben ebenda | Gegenprüfung |
 | 3 | Zahlungsausfall nimmt die Stufe sofort weg, ohne Hinweis in der App. So gewollt? | Betreiber |
 | 4 | Löschen beendet das Abo sofort, ohne Erstattung; die Rückfrage sagt das nicht | Betreiber (Rechtstext) |
@@ -106,12 +106,14 @@ Prüffälle: `tests/konto-abo-server.spec.ts` (neun davon ohne die Behebung rot)
 `select occurred_at, detail from public.security_events where event = 'billing_without_account';`
 (365 Tage aufbewahrt; nur Stripe-Kennungen), dazu der Vermerk bei Stripe.
 
-Gegenargumente, die bleiben:
+### Nachtrag (`2ac710b0`)
 
-- Schicken zwei Projekte ihre Webhooks an **dasselbe** Stripe-Konto im selben Modus, sieht das eine die Konten
-  des anderen als gelöscht an und beendet deren Abos. Vor dem Einschalten prüfen: je Stripe-Modus genau ein Projekt.
-- Ist Stripe gestört, lässt sich ein Konto mit Kaufspur so lange nicht löschen (vorher nur bei laufendem Abo).
-- Gegen das echte Stripe ist nichts geprüft, auch nicht der Vermerk `cancellation_details[comment]`.
+- Beendet wird nur, was nachweislich von KYDON ist (Kennzeichnung `app` an Kasse und Abo oder Preis aus der
+  Preisliste), im Webhook zusätzlich nur für ein hier gelöschtes Konto (Fingerabdruck der Kennung im
+  Sicherheitsprotokoll, 365 Tage). Prüffall «fremdes Abo im selben Stripe-Konto bleibt unberührt», auf `e5bd93bd` rot.
+- Stripe gestört oder nicht erreichbar: vorher brach die Funktion bei einem Netzfehler ab, jetzt 502
+  `billing_cancel_failed`; nichts gelöscht, zweiter Versuch genügt.
+- Gegen das echte Stripe ist nichts geprüft.
 
 ## Empfehlungen zu den drei Betreiberfragen
 

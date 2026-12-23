@@ -3,22 +3,21 @@
 Erst nach deiner Freigabe und nach der unabhängigen Gegenprüfung. Befund: [zahlung-konto.md](zahlung-konto.md).
 Die Befehle sind gegen die Hilfe der CLI 3.8.0 geschrieben, **am gehosteten Projekt aber nicht ausprobiert**.
 
-**Stand zum Einspielen:** Zweig `cloud/b-konto-abo`, Commit `e5bd93bd`: die Fassungen des Abgleichs plus die
-Behebung der zwei Löschfälle. Eingespielt werden nur die unten genannten Funktionen (samt `_shared/stripe.ts`),
-keine App, keine Migration.
+Jede Stufe hat genau einen Stand. Eingespielt werden nur die genannten Funktionen (samt `_shared`), keine App,
+keine Migration.
 
-| Stufe | Was | Wann |
-|---|---|---|
-| 1 | nur `delete-account` | sofort möglich |
-| 2 | die vier Zahlungsfunktionen, danach `VITE_BILLING=on` | erst, wenn der Abgleich samt seinen Migrationen und seiner App eingespielt ist |
+| Stufe | Was | Stand | Wann |
+|---|---|---|---|
+| 1 | nur `delete-account` | `514f25d9` (`cloud/b-funktionen-einspielen`) | sofort möglich |
+| 2 | die vier Zahlungsfunktionen und `delete-account` erneut, danach `VITE_BILLING=on` | `2ac710b0` (`cloud/b-konto-abo`) | erst, wenn der Abgleich samt seinen Migrationen und seiner App eingespielt ist |
 
-`phrase` und `push` bleiben unberührt.
+`push` bleibt unberührt, `phrase` in Stufe 1 ebenfalls (siehe unten).
 
 ## Vorbereiten (einmal)
 
 ```bash
-git fetch origin cloud/b-konto-abo
-git worktree add ../kydon-einspielen e5bd93bd
+git fetch origin cloud/b-funktionen-einspielen
+git worktree add ../kydon-einspielen 514f25d9
 cd ../kydon-einspielen
 npx supabase@3.8.0 login
 npx supabase@3.8.0 link --project-ref <PROJEKT-REF>
@@ -54,14 +53,14 @@ eingerichtet war.
 
 ### Welche Fassung, und was bei Abos geschieht
 
-Eingespielt wird die Fassung aus `e5bd93bd`.
+Eingespielt wird die Fassung aus `514f25d9`.
 
 | Lage | Fassung des Abgleichs (empfohlen) | `main` mit Kopfzeilen allein |
 |---|---|---|
 | Kein Abo | löscht | löscht |
 | Abo `active`, `trialing`, `past_due` | beendet es sofort, ohne anteilige Erstattung, dann löschen | löscht, **das Abo bucht weiter** |
 | Abo vorhanden, `STRIPE_SECRET_KEY` fehlt | bricht ab, nichts gelöscht | löscht, das Abo bucht weiter |
-| Abo `unpaid`, `paused`, `incomplete` | beendet es, dann löschen; ohne Schlüssel Abbruch | löscht, das Abo bleibt |
+| Abo `unpaid`, `paused`, `incomplete` | löscht, das Abo bleibt bei Stripe: von Hand beenden (Stufe 2 behebt das) | ebenso |
 
 Gibt es laut Abfrage Abos, muss vorher `STRIPE_SECRET_KEY` gesetzt sein. Gibt es keine, braucht Stufe 1
 **kein** Geheimnis. Lokal gegen die Datenbank aus den Migrationen von `main` ohne Schlüssel belegt: ohne Abo
@@ -120,9 +119,26 @@ Von den vier Funktionen kann ein Nutzer in der ausgelieferten App heute nur `del
 ## Stufe 2: Bezahlen
 
 Voraussetzungen: Die Migrationen und die App des Abgleichs sind eingespielt (deren Anleitung), Stripe ist
-eingerichtet, und je Stripe-Modus schickt **nur dieses eine Projekt** Webhooks an das Stripe-Konto (sonst
-beendet der Webhook fremde Abos). Die vier Funktionen selbst brauchen keine neue Migration. Ist der Stand des Abgleichs bis
-dahin weiter als `df2e758e`, zuerst `git diff e5bd93bd <neuer Stand> -- supabase/functions` ansehen.
+eingerichtet. Die Funktionen selbst brauchen keine neue Migration. Ist der Stand des Abgleichs bis dahin weiter
+als `df2e758e`, zuerst `git diff 2ac710b0 <neuer Stand> -- supabase/functions` ansehen.
+
+```bash
+git fetch origin cloud/b-konto-abo
+git worktree add ../kydon-stufe2 2ac710b0 && cd ../kydon-stufe2
+npx supabase@3.8.0 link --project-ref <PROJEKT-REF>
+```
+
+Die Sicherung wie oben vorher noch einmal ziehen (in einen neuen Ordner).
+
+**Fremde Abos im selben Stripe-Konto** beendet diese Fassung nicht: nur was die Kennzeichnung der Kasse oder
+einen Preis aus `STRIPE_PRICE_…` trägt, und im Webhook nur für ein hier gelöschtes Konto. Alles andere wird nur
+festgehalten (`select occurred_at, detail from public.security_events where event = 'billing_without_account';`).
+Konten, die schon mit der Fassung aus Stufe 1 gelöscht wurden, haben keinen Löschvermerk; ihre Fälle stehen dort
+mit `proven: false` und sind von Hand zu prüfen.
+
+**Ist Stripe beim Löschen nicht erreichbar**, antwortet `delete-account` mit `billing_cancel_failed`: Die App sagt
+«Löschen fehlgeschlagen, nichts entfernt», ein neuer Versuch genügt. Bricht es zwischen zwei Abos ab, bleibt das
+erste beendet; Konto und Daten sind unverändert.
 
 Secrets (nur Namen): `STRIPE_SECRET_KEY` (auch für den Webhook), `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_…`
 je angebotener Stufe.
@@ -134,6 +150,7 @@ Reihenfolge: zuerst, was Ereignisse verarbeitet; dann, was Käufe beginnt.
 
 ```bash
 npx supabase@3.8.0 functions deploy stripe-webhook --no-verify-jwt
+npx supabase@3.8.0 functions deploy delete-account
 npx supabase@3.8.0 functions deploy create-checkout
 npx supabase@3.8.0 functions deploy billing-portal
 npx supabase@3.8.0 functions deploy change-plan
@@ -145,3 +162,9 @@ Webhook ohne Unterschrift (`curl -s -w ' %{http_code}\n' -X POST $B/stripe-webho
 
 Zurück: zuerst `VITE_BILLING` wieder weg, dann aus `../kydon-vorher` in umgekehrter Reihenfolge einspielen
 (`stripe-webhook` mit `--no-verify-jwt`).
+
+### `phrase`: eigene Entscheidung
+
+`phrase` ist heute nicht ausgeliefert (404). Die Behebung der Kopfzeilen bekäme sie nur über `_shared/stripe.ts`,
+also erst beim Einspielen. Sie gehört zu keiner der beiden Stufen: Dahinter kann ein kostenpflichtiger Dienst
+stehen, das entscheidest du gesondert.
