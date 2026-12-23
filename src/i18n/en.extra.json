@@ -9,7 +9,13 @@
     "older": "{{count}} time(s) an older measurement counts, the latest is left out",
     "unused": "Measured, not included",
     "incomparableBecause": "{{count}} not comparable: {{reason}}",
-    "why": {"missingCondition": "A setting is missing (load, distance or similar); you can add it", "unverifiable": "Required information is missing, cannot be checked", "brickTotal": "Total time and bike time do not fit together", "fvUncertain": "Jump profile: no suitable measurement error known", "impossible": "Entry not possible"},
+    "why": {
+      "missingCondition": "A setting is missing (load, distance or similar); you can add it",
+      "unverifiable": "Required information is missing, cannot be checked",
+      "brickTotal": "Total time and bike time do not fit together",
+      "fvUncertain": "Jump profile: no suitable measurement error known",
+      "impossible": "Entry not possible"
+    },
     "shownOlder": "Older measurement; a newer one is not included",
     "firstComparable": "First comparable measurement — a change appears from the second comparable one.",
     "title": "Not included"
@@ -223,6 +229,20 @@
       "print": "Print report",
       "generated": "Created on {{date}}",
       "medianHint": "Median rather than mean: a single outlier shifts the mean."
+    },
+    "period": {
+      "label": "Period",
+      "all": "All measurements",
+      "days": "Last {{count}} days",
+      "current": "current",
+      "historic": "historical",
+      "age_one": "{{count}} day ago",
+      "age_other": "{{count}} days ago",
+      "newer": "a newer measurement does not count",
+      "outside_one": "{{count}} person without a measurement in this period",
+      "outside_other": "{{count}} people without a measurement in this period",
+      "rankDate": "The ranking uses the measurement of {{date}}, not the one shown here.",
+      "hint": "Current means at most {{days}} days old. Older measurements still count."
     }
   },
   "testDay": {

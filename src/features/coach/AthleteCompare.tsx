@@ -15,6 +15,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { compareOnAxes, compareOnTest, comparableTests, coverageOnTest } from '@/domain/groupCompare'
 import { ExclusionLines } from '@/features/shared/ExclusionLines'
+import { Currency, PeriodSelect } from '@/features/shared/RankPeriod'
 import type { TestComparison } from '@/domain/groupCompare'
 import { axisLabel } from '@/data/profileAxes'
 import { formatDate, formatMeasurement } from '@/lib/format'
@@ -57,14 +58,15 @@ export function AthleteCompare() {
     () => (enough ? compareOnAxes(selected, commonDiscipline(selected)) : []),
     [enough, selected],
   )
+  const [sinceDays, setSinceDays] = useState<number | null>(null)
   const comparisons = useMemo(
     () =>
       enough
         ? comparableTests(selected)
-            .map((slug) => compareOnTest(slug, selected))
+            .map((slug) => compareOnTest(slug, selected, undefined, { sinceDays }))
             .filter((c): c is TestComparison => c != null)
         : [],
-    [enough, selected],
+    [enough, selected, sinceDays],
   )
 
   if (role !== 'coach' || roster.length < 2) {
@@ -158,14 +160,18 @@ export function AthleteCompare() {
             </ScrollRegion>
           </Panel>
 
-          <UnusedTests selected={selected} shown={comparisons.map((c) => c.slug)} />
+          <div className="mb-4">
+            <PeriodSelect value={sinceDays} onChange={setSinceDays} />
+          </div>
+
+          <UnusedTests selected={selected} shown={comparisons.map((c) => c.slug)} sinceDays={sinceDays} />
 
           {comparisons.length === 0 ? (
             <EmptyState title={t('compare.tests')} body={t('compare.noCommon')} />
           ) : (
             <div className="space-y-4">
               {comparisons.map((comparison) => (
-                <TestBlock key={comparison.slug} comparison={comparison} coverage={coverageOnTest(comparison.slug, selected)} locale={locale} />
+                <TestBlock key={comparison.slug} comparison={comparison} coverage={coverageOnTest(comparison.slug, selected, undefined, { sinceDays })} locale={locale} />
               ))}
             </div>
           )}
@@ -176,22 +182,23 @@ export function AthleteCompare() {
 }
 
 /** Tests ohne eigenen Vergleichsblock, in denen Ergebnisse nicht einfliessen. */
-function UnusedTests({ selected, shown }: { selected: StoredAthlete[]; shown: string[] }) {
+function UnusedTests({ selected, shown, sinceDays }: { selected: StoredAthlete[]; shown: string[]; sinceDays: number | null }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const slugs = [...new Set(selected.flatMap((a) => a.results.map((r) => r.testSlug)))].filter((slug) => !shown.includes(slug))
   const rows = slugs
-    .map((slug) => ({ slug, excluded: coverageOnTest(slug, selected).excluded }))
-    .filter(({ excluded }) => excluded.noValue + excluded.incomparable + excluded.outdated > 0)
+    .map((slug) => ({ slug, ...coverageOnTest(slug, selected, undefined, { sinceDays }) }))
+    .filter(({ excluded, outside }) => outside + excluded.noValue + excluded.incomparable + excluded.outdated > 0)
   if (rows.length === 0) return null
   return (
     <Panel className="mb-4">
       <PanelHeader title={t('exclusion.title')} />
       <ul className="space-y-2 px-4 py-3 text-[13px]" data-testid="compare-unused">
-        {rows.map(({ slug, excluded }) => (
+        {rows.map(({ slug, excluded, outside }) => (
           <li key={slug}>
             {pick(getTest(slug)?.name, locale) ?? slug}
             <ExclusionLines excluded={excluded} reasons={['noValue', 'incomparable', 'outdated']} />
+            {outside > 0 && <span className="block text-[11px] text-ink-muted">{t('compare.period.outside', { count: outside })}</span>}
           </li>
         ))}
       </ul>
@@ -249,6 +256,7 @@ function TestBlock({ comparison, coverage, locale }: { comparison: TestCompariso
                   </td>
                   <td className="px-3 py-2 text-ink-secondary">
                     {formatDate(entry.performedAt, locale)}
+                    <Currency entry={entry} />
                   </td>
                 </tr>
               )
@@ -257,6 +265,7 @@ function TestBlock({ comparison, coverage, locale }: { comparison: TestCompariso
         </table>
       </ScrollRegion>}
       <div className="px-4 pb-2 empty:hidden">
+        {coverage.outside > 0 && <span className="block text-[11px] text-ink-muted">{t('compare.period.outside', { count: coverage.outside })}</span>}
         {/* «anders gemessen» erklärt der Satz darunter; doppelt stünde dieselbe Person zweimal da. */}
         <ExclusionLines excluded={coverage.excluded} older={coverage.older} reasons={['noValue', 'incomparable', 'outdated']} />
       </div>

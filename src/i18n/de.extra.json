@@ -9,7 +9,13 @@
     "older": "{{count}}-mal zählt eine ältere Messung, die jüngste fliesst nicht ein",
     "unused": "Gemessen, fliesst nicht ein",
     "incomparableBecause": "{{count}} nicht vergleichbar: {{reason}}",
-    "why": {"missingCondition": "Vorgabe fehlt (Last, Strecke o. Ä.), nachtragbar", "unverifiable": "Pflichtangabe fehlt, nicht nachprüfbar", "brickTotal": "Gesamtzeit und Radzeit passen nicht zusammen", "fvUncertain": "Sprungprofil: kein passender Messfehler bekannt", "impossible": "Eingabe nicht möglich"},
+    "why": {
+      "missingCondition": "Vorgabe fehlt (Last, Strecke o. Ä.), nachtragbar",
+      "unverifiable": "Pflichtangabe fehlt, nicht nachprüfbar",
+      "brickTotal": "Gesamtzeit und Radzeit passen nicht zusammen",
+      "fvUncertain": "Sprungprofil: kein passender Messfehler bekannt",
+      "impossible": "Eingabe nicht möglich"
+    },
     "shownOlder": "Ältere Messung; eine neuere fliesst nicht ein",
     "firstComparable": "Erste vergleichbare Messung — eine Veränderung gibt es ab der zweiten vergleichbaren.",
     "title": "Nicht eingeflossen"
@@ -223,6 +229,20 @@
       "print": "Bericht drucken",
       "generated": "Erstellt am {{date}}",
       "medianHint": "Median statt Mittelwert: ein einzelner Ausreißer verschiebt den Mittelwert."
+    },
+    "period": {
+      "label": "Zeitraum",
+      "all": "Alle Messungen",
+      "days": "Letzte {{count}} Tage",
+      "current": "aktuell",
+      "historic": "historisch",
+      "age_one": "vor {{count}} Tag",
+      "age_other": "vor {{count}} Tagen",
+      "newer": "neuere Messung zählt nicht",
+      "outside_one": "{{count}} Person ohne Messung im Zeitraum",
+      "outside_other": "{{count}} Personen ohne Messung im Zeitraum",
+      "rankDate": "Im Rang steht die Messung vom {{date}}, nicht die hier angezeigte.",
+      "hint": "Aktuell heißt: höchstens {{days}} Tage alt. Ältere Messungen zählen weiter mit."
     }
   },
   "testDay": {

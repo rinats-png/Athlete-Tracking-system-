@@ -9,7 +9,13 @@
     "older": "{{count}} vez/veces cuenta una medición anterior; la más reciente no se incluye",
     "unused": "Medido, no incluido",
     "incomparableBecause": "{{count}} no comparable(s): {{reason}}",
-    "why": {"missingCondition": "Falta un parámetro (carga, distancia u otro); puedes añadirlo", "unverifiable": "Falta un dato obligatorio, no se puede comprobar", "brickTotal": "El tiempo total y el tiempo en bici no concuerdan", "fvUncertain": "Perfil de salto: no se conoce un error de medición adecuado", "impossible": "Entrada no posible"},
+    "why": {
+      "missingCondition": "Falta un parámetro (carga, distancia u otro); puedes añadirlo",
+      "unverifiable": "Falta un dato obligatorio, no se puede comprobar",
+      "brickTotal": "El tiempo total y el tiempo en bici no concuerdan",
+      "fvUncertain": "Perfil de salto: no se conoce un error de medición adecuado",
+      "impossible": "Entrada no posible"
+    },
     "shownOlder": "Medición anterior; una más reciente no cuenta",
     "firstComparable": "Primera medición comparable: habrá un cambio a partir de la segunda comparable.",
     "title": "No incluidos"
@@ -223,6 +229,20 @@
       "print": "Imprimir informe",
       "generated": "Creado el {{date}}",
       "medianHint": "Mediana en lugar de media: un solo valor atípico desplaza la media."
+    },
+    "period": {
+      "label": "Periodo",
+      "all": "Todas las mediciones",
+      "days": "Últimos {{count}} días",
+      "current": "actual",
+      "historic": "histórica",
+      "age_one": "hace {{count}} día",
+      "age_other": "hace {{count}} días",
+      "newer": "una medición más reciente no cuenta",
+      "outside_one": "{{count}} persona sin medición en el periodo",
+      "outside_other": "{{count}} personas sin medición en el periodo",
+      "rankDate": "La clasificación usa la medición del {{date}}, no la que se muestra aquí.",
+      "hint": "Actual significa de {{days}} días como máximo. Las mediciones más antiguas siguen contando."
     }
   },
   "testDay": {

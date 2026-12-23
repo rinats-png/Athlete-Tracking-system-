@@ -9,7 +9,13 @@
     "older": "{{count}} fois une mesure plus ancienne compte, la plus récente est écartée",
     "unused": "Mesuré, non pris en compte",
     "incomparableBecause": "{{count}} non comparable(s) : {{reason}}",
-    "why": {"missingCondition": "Une consigne manque (charge, distance, etc.) ; elle peut être ajoutée", "unverifiable": "Une indication obligatoire manque, vérification impossible", "brickTotal": "Le temps total et le temps à vélo ne concordent pas", "fvUncertain": "Profil de saut : aucune erreur de mesure adaptée connue", "impossible": "Saisie impossible"},
+    "why": {
+      "missingCondition": "Une consigne manque (charge, distance, etc.) ; elle peut être ajoutée",
+      "unverifiable": "Une indication obligatoire manque, vérification impossible",
+      "brickTotal": "Le temps total et le temps à vélo ne concordent pas",
+      "fvUncertain": "Profil de saut : aucune erreur de mesure adaptée connue",
+      "impossible": "Saisie impossible"
+    },
     "shownOlder": "Mesure plus ancienne ; une plus récente n’est pas prise en compte",
     "firstComparable": "Première mesure comparable — une évolution apparaît à partir de la deuxième comparable.",
     "title": "Non pris en compte"
@@ -223,6 +229,20 @@
       "print": "Imprimer le rapport",
       "generated": "Créé le {{date}}",
       "medianHint": "La médiane plutôt que la moyenne : une seule valeur aberrante déplace la moyenne."
+    },
+    "period": {
+      "label": "Période",
+      "all": "Toutes les mesures",
+      "days": "{{count}} derniers jours",
+      "current": "actuelle",
+      "historic": "historique",
+      "age_one": "il y a {{count}} jour",
+      "age_other": "il y a {{count}} jours",
+      "newer": "une mesure plus récente ne compte pas",
+      "outside_one": "{{count}} personne sans mesure sur la période",
+      "outside_other": "{{count}} personnes sans mesure sur la période",
+      "rankDate": "Le classement utilise la mesure du {{date}}, pas celle affichée ici.",
+      "hint": "Actuelle : {{days}} jours au plus. Les mesures plus anciennes comptent toujours."
     }
   },
   "testDay": {

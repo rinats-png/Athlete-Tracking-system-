@@ -28,6 +28,19 @@ import { exclude, nothingExcluded, unusableReason, type Excluded } from '@/domai
 /** Wie weit zwei Messungen zeitlich auseinanderliegen dürfen, in Tagen. */
 export const COMPARABLE_WINDOW_DAYS = 180
 
+/** Wählbare Zeiträume in Tagen; null = alle Messungen. Eine Altersgrenze gibt es nicht. */
+export const RANK_PERIODS = [null, 30, 90, 180, 365] as const
+
+export interface RankPeriod {
+  /** Nur Messungen, die höchstens so alt sind; fehlt oder null = alle. */
+  sinceDays?: number | null
+  asOf?: Date
+}
+
+const ageInDays = (performedAt: string, asOf: Date) => Math.max(0, Math.floor((asOf.getTime() - new Date(performedAt).getTime()) / 86_400_000))
+
+const inPeriod = (result: StoredResult, { sinceDays, asOf = new Date() }: RankPeriod) => sinceDays == null || ageInDays(result.performedAt, asOf) <= sinceDays
+
 export type ContextGap = 'method' | 'surface' | 'equipment' | 'time_of_day' | 'age_spread' | 'no_distance'
 
 export interface CompareEntry {
@@ -36,6 +49,10 @@ export interface CompareEntry {
   /** Der Rohwert in der Einheit des Tests. */
   value: number
   performedAt: string
+  /** Alter der Messung in ganzen Tagen. */
+  ageDays: number
+  /** Es gibt eine neuere Messung dieses Tests, die nicht zählt. */
+  newerNotCounted: boolean
   /** Rang innerhalb der Ausgewählten, 1 ist der beste. Gleiche Werte teilen den Rang. */
   rank: number
   /** Anteil am besten Wert der Gruppe, 0–100. Kein Perzentil und keine Norm. */
@@ -114,14 +131,14 @@ export function comparableTests(athletes: StoredAthlete[]): string[] {
  * Verfahren samt Messvariante, mit `like` das dieser Messung. Wer anders
  * gemessen hat, steht nicht im Rang, sondern in `otherMethod`.
  */
-export function compareOnTest(slug: string, athletes: StoredAthlete[], like?: StoredResult): TestComparison | null {
+export function compareOnTest(slug: string, athletes: StoredAthlete[], like?: StoredResult, period: RankPeriod = {}): TestComparison | null {
   const test = getTest(slug)
   if (!test) return null
 
   // Hat jemand schon nach der berichtigten Anleitung gemessen, zählen die
   // Werte nach der früheren auch zwischen Personen nicht mehr.
   const renewed = athletes.some((a) => a.results.some((r) => r.testSlug === slug && r.score != null && !isOutdatedProtocol(r)))
-  const current = athletes.map((athlete) => ({ athlete, results: renewed ? athlete.results.filter((r) => !isOutdatedProtocol(r)) : athlete.results }))
+  const current = athletes.map((athlete) => ({ athlete, results: athlete.results.filter((r) => inPeriod(r, period) && !(renewed && isOutdatedProtocol(r))) }))
   const all = current.flatMap(({ athlete, results }) => {
     // Mit Vorgabe die jüngste gleich gemessene, sonst die jüngste überhaupt.
     const result = (like && latestFor(results.filter((r) => methodKey(r) === methodKey(like)), slug)) ?? latestFor(results, slug)
@@ -158,6 +175,8 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[], like?: St
       name: names.get(r.athlete.id) ?? '',
       value,
       performedAt: r.result.performedAt,
+      ageDays: ageInDays(r.result.performedAt, period.asOf ?? new Date()),
+      newerNotCounted: r.athlete.results.some((x) => x.testSlug === slug && x.performedAt > r.result.performedAt),
       rank,
       shareOfBest: best === 0 ? 0 : Math.round((higher ? value / best : best / value) * 100),
     }
@@ -187,24 +206,20 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[], like?: St
 /**
  * Wer im Rang eines Tests fehlt, und warum (Grund seiner jüngsten Messung).
  * `older`: im Rang steht eine ältere Messung, weil die jüngste nicht zählt.
+ * `outside`: gemessen, aber nicht im gewählten Zeitraum.
  */
-export function coverageOnTest(slug: string, athletes: StoredAthlete[]): { excluded: Excluded; older: number } {
-  const comparison = compareOnTest(slug, athletes)
-  const used = new Map(comparison?.entries.map((e) => [e.athleteId, e.performedAt]))
+export function coverageOnTest(slug: string, athletes: StoredAthlete[], like?: StoredResult, period: RankPeriod = {}): { excluded: Excluded; older: number; outside: number } {
+  const entries = compareOnTest(slug, athletes, like, period)?.entries ?? []
+  const used = new Set(entries.map((e) => e.athleteId))
   const excluded = nothingExcluded()
-  let older = 0
+  let outside = 0
   for (const athlete of athletes) {
     const latest = athlete.results.filter((r) => r.testSlug === slug).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
-    if (!latest) continue
-    const reason = unusableReason(latest)
-    const since = used.get(athlete.id)
-    if (since != null) {
-      if (latest.performedAt > since && (reason != null || isOutdatedProtocol(latest))) older++
-      continue
-    }
-    exclude(excluded, reason ?? (isOutdatedProtocol(latest) ? 'outdated' : 'method'), latest)
+    if (!latest || used.has(athlete.id)) continue
+    if (!inPeriod(latest, period)) outside++
+    else exclude(excluded, unusableReason(latest) ?? (isOutdatedProtocol(latest) ? 'outdated' : 'method'), latest)
   }
-  return { excluded, older }
+  return { excluded, older: entries.filter((e) => e.newerNotCounted).length, outside }
 }
 
 /**

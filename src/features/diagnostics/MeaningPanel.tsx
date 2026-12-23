@@ -1,5 +1,5 @@
 import { ratingContextOf } from '@/domain/referenceSelection'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -7,10 +7,14 @@ import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { meaningLines } from '@/domain/meaning'
-import { compareOnTest } from '@/domain/groupCompare'
+import { compareOnTest, coverageOnTest } from '@/domain/groupCompare'
+import { incomparableReason } from '@/domain/protocolMatch'
+import { ExclusionLines } from '@/features/shared/ExclusionLines'
+import { Currency, PeriodSelect } from '@/features/shared/RankPeriod'
+import { useAthleteNames } from '@/features/coach/useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
-import { formatMeasurement } from '@/lib/format'
+import { formatDate, formatMeasurement } from '@/lib/format'
 import type { Rating } from '@/domain/rating'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -90,10 +94,16 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
   const { role, athletes, activeAthleteId } = useAppData()
 
   const roster = useMemo(() => teamRoster(athletes), [athletes])
-  const comparison = useMemo(
-    () => (role === 'coach' ? compareOnTest(result.testSlug, roster, result) : null),
-    [role, roster, result],
-  )
+  const nameOf = useAthleteNames()
+  const [sinceDays, setSinceDays] = useState<number | null>(null)
+  const { comparison, coverage } = useMemo(() => {
+    // Ist die angezeigte Messung selbst mit nichts vergleichbar, gilt das häufigste Verfahren wie im Athletenvergleich.
+    const like = incomparableReason(result) == null ? result : undefined
+    return {
+      comparison: compareOnTest(result.testSlug, roster, like, { sinceDays }),
+      coverage: coverageOnTest(result.testSlug, roster, like, { sinceDays }),
+    }
+  }, [roster, result, sinceDays])
 
   // Das Eigenprofil des Trainers gehört nicht zur Gruppe — weder im Rang noch als Leser.
   if (role !== 'coach' || roster.length < 2 || !roster.some((a) => a.id === activeAthleteId)) return null
@@ -110,38 +120,49 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
         ? sorted[(sorted.length - 1) / 2]
         : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2
 
+  const ranked = mine != null && comparison != null && comparison.covered >= 2
+  const { excluded, outside } = coverage
+  const unexplained = outside + excluded.noValue + excluded.incomparable + excluded.outdated + excluded.method === 0
+  const shownValue = (value: number) => {
+    const shown = formatMeasurement(value, test.primaryUnit, locale)
+    return `${shown.value}${shown.unit ? ` ${shown.unit}` : ''}`
+  }
+
   return (
-    <Panel className="lg:col-span-2">
+    <Panel className="lg:col-span-2" data-testid="group-standing">
       <PanelHeader title={t('meaning.group.title')} subtitle={t('meaning.group.hint')} />
-      <div className="px-4 py-3">
-        {mine == null || comparison == null || comparison.covered < 2 ? (
-          <p className="text-[13px] text-ink-secondary">
-            {comparison?.otherMethod ? t('compare.gaps.method', { count: comparison.otherMethod }) : t('meaning.group.alone')}
-          </p>
-        ) : (
+      <div className="space-y-2 px-4 py-3">
+        <PeriodSelect value={sinceDays} onChange={setSinceDays} />
+        {ranked ? (
           <>
-            <p className="readout text-[20px]">
-              {t('meaning.group.rank', { rank: mine.rank, count: comparison.covered })}
-            </p>
-            {median != null && (
-              <p className="mt-1 text-[13px] text-ink-secondary">
-                {t('meaning.group.median', {
-                  median: (() => {
-                    const shown = formatMeasurement(median, test.primaryUnit, locale)
-                    return `${shown.value}${shown.unit ? ` ${shown.unit}` : ''}`
-                  })(),
-                })}
-              </p>
-            )}
-            {comparison.gaps.length > 0 && (
-              <ul className="mt-2 space-y-1 text-[12px] text-ink-muted">
-                {comparison.gaps.map((gap) => (
-                  <li key={gap}>{t(`compare.gaps.${gap}`, { days: comparison.spreadDays, count: comparison.otherMethod })}</li>
-                ))}
-              </ul>
+            <p className="readout text-[20px]">{t('meaning.group.rank', { rank: mine.rank, count: comparison.covered })}</p>
+            {median != null && <p className="text-[13px] text-ink-secondary">{t('meaning.group.median', { median: shownValue(median) })}</p>}
+            {mine.performedAt !== result.performedAt && (
+              <p className="text-[13px] text-ink-secondary">{t('compare.period.rankDate', { date: formatDate(mine.performedAt, locale) })}</p>
             )}
           </>
+        ) : (
+          unexplained && <p className="text-[13px] text-ink-secondary">{t('meaning.group.alone')}</p>
         )}
+        {comparison != null && comparison.entries.length > 0 && (
+          <ol className="divide-y divide-line text-[13px]">
+            {comparison.entries.map((entry) => (
+              <li key={entry.athleteId} className="py-1">
+                <span className="readout mr-2">{entry.rank}</span>
+                {nameOf(entry.athleteId)} · <span className="readout">{shownValue(entry.value)}</span> · {formatDate(entry.performedAt, locale)}
+                <Currency entry={entry} />
+              </li>
+            ))}
+          </ol>
+        )}
+        <div className="text-[12px] text-ink-muted">
+          {outside > 0 && <p>{t('compare.period.outside', { count: outside })}</p>}
+          <ExclusionLines excluded={excluded} reasons={['noValue', 'incomparable', 'outdated']} />
+          {excluded.method > 0 && <p>{t('compare.gaps.method', { count: excluded.method })}</p>}
+          {comparison?.gaps.filter((gap) => gap !== 'method').map((gap) => (
+            <p key={gap}>{t(`compare.gaps.${gap}`, { days: comparison.spreadDays })}</p>
+          ))}
+        </div>
       </div>
     </Panel>
   )

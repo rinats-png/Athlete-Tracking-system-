@@ -9,7 +9,13 @@
     "older": "{{count}} keer telt een oudere meting; de nieuwste telt niet mee",
     "unused": "Gemeten, telt niet mee",
     "incomparableBecause": "{{count}} niet vergelijkbaar: {{reason}}",
-    "why": {"missingCondition": "Een voorwaarde ontbreekt (last, afstand of iets dergelijks); je kunt die aanvullen", "unverifiable": "Een verplichte gegeven ontbreekt, niet te controleren", "brickTotal": "Totale tijd en fietstijd passen niet bij elkaar", "fvUncertain": "Sprongprofiel: geen passende meetfout bekend", "impossible": "Deze invoer kan niet"},
+    "why": {
+      "missingCondition": "Een voorwaarde ontbreekt (last, afstand of iets dergelijks); je kunt die aanvullen",
+      "unverifiable": "Een verplichte gegeven ontbreekt, niet te controleren",
+      "brickTotal": "Totale tijd en fietstijd passen niet bij elkaar",
+      "fvUncertain": "Sprongprofiel: geen passende meetfout bekend",
+      "impossible": "Deze invoer kan niet"
+    },
     "shownOlder": "Oudere meting; een nieuwere telt niet mee",
     "firstComparable": "Eerste vergelijkbare meting — een verandering is er vanaf de tweede vergelijkbare.",
     "title": "Niet meegeteld"
@@ -223,6 +229,20 @@
       "print": "Rapport afdrukken",
       "generated": "Aangemaakt op {{date}}",
       "medianHint": "Mediaan in plaats van gemiddelde: één uitschieter verschuift het gemiddelde."
+    },
+    "period": {
+      "label": "Periode",
+      "all": "Alle metingen",
+      "days": "Laatste {{count}} dagen",
+      "current": "actueel",
+      "historic": "historisch",
+      "age_one": "{{count}} dag geleden",
+      "age_other": "{{count}} dagen geleden",
+      "newer": "een nieuwere meting telt niet mee",
+      "outside_one": "{{count}} persoon zonder meting in deze periode",
+      "outside_other": "{{count}} personen zonder meting in deze periode",
+      "rankDate": "In de rangschikking staat de meting van {{date}}, niet de hier getoonde.",
+      "hint": "Actueel betekent hoogstens {{days}} dagen oud. Oudere metingen tellen nog mee."
     }
   },
   "testDay": {

@@ -9,7 +9,13 @@
     "older": "{{count}} gang(e) tæller en ældre måling, den nyeste udelades",
     "unused": "Målt, tæller ikke med",
     "incomparableBecause": "{{count}} ikke sammenlignelige: {{reason}}",
-    "why": {"missingCondition": "En forudsætning mangler (belastning, distance o.l.); du kan tilføje den", "unverifiable": "En obligatorisk oplysning mangler og kan ikke efterprøves", "brickTotal": "Totaltid og cykeltid passer ikke sammen", "fvUncertain": "Springprofil: ingen passende målefejl kendt", "impossible": "Indtastningen er ikke mulig"},
+    "why": {
+      "missingCondition": "En forudsætning mangler (belastning, distance o.l.); du kan tilføje den",
+      "unverifiable": "En obligatorisk oplysning mangler og kan ikke efterprøves",
+      "brickTotal": "Totaltid og cykeltid passer ikke sammen",
+      "fvUncertain": "Springprofil: ingen passende målefejl kendt",
+      "impossible": "Indtastningen er ikke mulig"
+    },
     "shownOlder": "Ældre måling; en nyere tæller ikke med",
     "firstComparable": "Første sammenlignelige måling — en ændring ses fra den anden sammenlignelige.",
     "title": "Ikke medregnet"
@@ -223,6 +229,20 @@
       "print": "Udskriv rapport",
       "generated": "Oprettet den {{date}}",
       "medianHint": "Median frem for gennemsnit: en enkelt outlier flytter gennemsnittet."
+    },
+    "period": {
+      "label": "Periode",
+      "all": "Alle målinger",
+      "days": "Seneste {{count}} dage",
+      "current": "aktuel",
+      "historic": "historisk",
+      "age_one": "for {{count}} dag siden",
+      "age_other": "for {{count}} dage siden",
+      "newer": "en nyere måling tæller ikke",
+      "outside_one": "{{count}} person uden måling i perioden",
+      "outside_other": "{{count}} personer uden måling i perioden",
+      "rankDate": "Ranglisten bruger målingen fra {{date}}, ikke den, der vises her.",
+      "hint": "Aktuel betyder højst {{days}} dage gammel. Ældre målinger tæller stadig med."
     }
   },
   "testDay": {
